@@ -14,6 +14,7 @@ namespace TileStories.Editor
     {
         public const string Note = "AT-263 (U-CL KIT-U1): App tab level 1, from valores.md";
         public const string LineNote = "AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md";
+        public const string ElementNote = "AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours), from valores.md";
 
         [MenuItem("TileStories/Theme/Import the App tab's surfaces and lines (valores.md)")]
         public static void ImportShipped()
@@ -45,7 +46,8 @@ namespace TileStories.Editor
 
         private static void Put(ThemeTokenSet set, SurfaceValues.Cell c)
         {
-            string note = c.Token.StartsWith(SurfaceRule.Prefix) ? Note : LineNote;
+            string note = c.Token.StartsWith(SurfaceRule.Prefix) ? Note : c.Pick || c.Token.StartsWith(ButtonStateRule.FamilyPrefix) ? ElementNote : LineNote;
+            if (c.Pick) { Replace(set.picks, c.Token, c.Text, note); return; }
             if (c.Kind != TokenKind.Colours) set.colours.RemoveAll(t => t.name == c.Token);
             if (c.Kind != TokenKind.Lengths) set.lengths.RemoveAll(t => t.name == c.Token);
             if (c.Kind != TokenKind.Numbers) set.numbers.RemoveAll(t => t.name == c.Token);

@@ -189,11 +189,19 @@ namespace TileStories.Services
         {
             _track = new VisualElement { name = "track", pickingMode = PickingMode.Ignore };
             _track.AddToClassList(Block + "__track");
-            TsSurface.Wear(_track, "well", "s", false);
             _fill = new VisualElement { name = "fill", pickingMode = PickingMode.Ignore };
             _fill.AddToClassList(Block + "__fill");
             _track.Add(_fill);
             Add(_track);
+            ButtonStates.Hook(this, WearBar);
+        }
+
+        public const string TrackPick = ButtonStateRule.PickPrefix + "progress-track", FillPick = ButtonStateRule.PickPrefix + "progress-fill";
+
+        private void WearBar()
+        {
+            if (_track == null || !ButtonStates.Wear(_track, _track, TrackPick, null, null, LineMark.None, "s")) return;
+            ButtonStates.Wear(_fill, _fill, FillPick, null, null, LineMark.None, "s");
         }
 
         private void BuildTime()
@@ -261,6 +269,7 @@ namespace TileStories.Services
         private void Show()
         {
             if (_fill != null) _fill.style.width = Length.Percent(_value * 100f);
+            if (_track != null && !TsSurface.Worn(_track)) WearBar();
         }
 
         public static void StrokeArc(Painter2D p, Vector2 centre, float radius, float width, Color colour, float from, float to)

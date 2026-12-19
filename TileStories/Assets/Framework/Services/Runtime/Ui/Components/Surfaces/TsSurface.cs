@@ -1,6 +1,6 @@
 // TsSurface: the App tab's surfaces. Level 1 (AT-263/265): Wear(depth, tone, step), the step taken from the surface it sits in; its face,
 // relief, shadow and glass from SurfaceRule. Level 2 (AT-274/275): the lines and light LineRule picks for it (a mark adds the chosen ring
-// or the CTA, Bare keeps only those, Off none), drawn by its volume, its glint and, in Playful, its hand line. The old kinds (glass ... stack) stay for the clients until U6, reading the level-1 tokens.
+// or the CTA, Bare keeps only those, Off none), drawn by its volume, its glint and, in Playful, its hand line. Level 3 (KIT-U3): an element's pick.
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -45,6 +45,24 @@ namespace TileStories.Services
             if (el.panel != null) Settle(el);
         }
 
+        public const string ElementClass = "ts-el", HuePrefix = Level + "--hue-", InkPrefix = "ts-ink--";
+        public const string AccentInk = "accent", GoldInk = "gold", OkHue = "ok", InfoHue = "info", WarnHue = "warn";
+        public static readonly string[] Hues = { "about", "stories", "media", "play", "visit", "guides", "community", "animate", OkHue, InfoHue, WarnHue };
+        public static readonly string[] Inks = { AccentInk, GoldInk, "about", "stories", "media", "play", "visit", "guides", "community", "animate" };
+
+        public static void Wear(VisualElement el, ElementPick pick, string size = "round", string hue = null)
+        {
+            Wear(el, pick.Depth, pick.Tone, pick.Step, size, pick.Mark);
+            foreach (string h in Hues) el.EnableInClassList(HuePrefix + h, h == hue && pick.Tone == SurfaceTone.Chosen);
+        }
+
+        public static void Ink(VisualElement root, string ink)
+        {
+            if (root == null) throw new ArgumentNullException(nameof(root));
+            root.AddToClassList(ElementClass);
+            foreach (string i in Inks) root.EnableInClassList(InkPrefix + i, i == ink);
+        }
+
         public const string TopClass = Level + "-top";
 
         public static void Top(VisualElement el)
@@ -56,6 +74,22 @@ namespace TileStories.Services
             if (volume == null) Behind(el, volume = new TsVolume { name = "volume" });
             volume.TopBand = true;
         }
+
+        public static void Bare(VisualElement el)
+        {
+            if (el == null) throw new ArgumentNullException(nameof(el));
+            Picks.Remove(el);
+            foreach (string c in el.GetClasses().Where(c => c == Level || c.StartsWith(Level + "--", StringComparison.Ordinal)).ToList()) el.RemoveFromClassList(c);
+            foreach (var v in el.hierarchy.Children().OfType<TsVolume>()) { v.Surface = null; v.Lines = null; }
+        }
+
+        public static bool Worn(VisualElement el) => el != null && Picks.TryGetValue(el, out _);
+
+        public static LineMark MarkOf(VisualElement el) => el != null && Picks.TryGetValue(el, out var p) ? p.Mark : LineMark.None;
+
+        public static SurfaceTone ToneOf(VisualElement el) => el != null && Picks.TryGetValue(el, out var p) ? p.Tone : SurfaceTone.Normal;
+
+        public static SurfaceDepth? DepthOf(VisualElement el) => el != null && Picks.TryGetValue(el, out var p) ? p.Depth : null;
 
         public static SurfaceStep StepOf(VisualElement el) => el != null && Picks.TryGetValue(el, out var p) ? p.Settled : SurfaceStep.Auto;
 

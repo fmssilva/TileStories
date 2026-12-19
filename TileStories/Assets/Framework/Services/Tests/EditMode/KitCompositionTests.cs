@@ -105,9 +105,13 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheProgressTrack_IsAWell()
         {
+            var root = new VisualElement();
+            foreach (string c in new[] { ThemeController.AppClass, "ts-theme-default", "ts-mode-light", "ts-style-glass" }) root.AddToClassList(c);
             var bar = new TsProgress();
+            root.Add(bar);
+            bar.Value = 0.4f;
             var track = bar.Q(className: "ts-progress__track");
-            Assert.AreEqual("well", TsSurface.KindOf(track), "the track is the sunk well");
+            Assert.AreEqual(SurfaceDepth.Sunk, TsSurface.DepthOf(track), "the track is the sunk well (--ts-el-progress-track)");
         }
     }
 }

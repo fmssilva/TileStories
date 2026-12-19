@@ -36,6 +36,7 @@ namespace TileStories.Services
             Selected = selected;
             Size = "regular";
             Choose(chosen);
+            ButtonStates.Hook(this, Wear);
             RegisterCallback<GeometryChangedEvent>(_ => Fit());
         }
 
@@ -61,7 +62,7 @@ namespace TileStories.Services
             {
                 _size = Array.IndexOf(Sizes, value) >= 0 ? value : "regular";
                 TsParts.Modifier(this, Block, Sizes, _size);
-                if (_size == "compact") RemoveFromClassList(Block + "--list");
+                if (_size == "compact") { RemoveFromClassList(Block + "--list"); Wear(); }
             }
         }
 
@@ -76,6 +77,23 @@ namespace TileStories.Services
                 _items[i].EnableInClassList(Block + "__item--on", i == _chosen);
                 if (_items[i].Q<Label>("words") is TsText words) words.Weight = i == _chosen || _chosen < 0 ? "bold" : "regular";
             }
+            Wear();
+        }
+
+        public const string WellPick = ButtonStateRule.PickPrefix + "segmented-well", KeyPick = ButtonStateRule.PickPrefix + "segmented-key";
+
+        private void Wear()
+        {
+            if (IsList)
+            {
+                TsSurface.Bare(this);
+                foreach (var item in _items) TsSurface.Bare(item);
+                return;
+            }
+            if (!ButtonStates.Wear(this, this, WellPick)) return;
+            for (int i = 0; i < _items.Count; i++)
+                if (i == _chosen) ButtonStates.Wear(_items[i], _items[i], KeyPick);
+                else TsSurface.Bare(_items[i]);
         }
 
         public void SetCount(int index, int count)
@@ -124,6 +142,7 @@ namespace TileStories.Services
                     float need = label.MeasureTextSize(word, 0, MeasureMode.Undefined, 0, MeasureMode.Undefined).x;
                     if (need <= label.contentRect.width + 1f) continue;
                     AddToClassList(Block + "--list");
+                    Wear();
                     return;
                 }
             }

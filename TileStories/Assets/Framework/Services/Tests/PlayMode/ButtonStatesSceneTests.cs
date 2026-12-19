@@ -11,14 +11,11 @@ using TileStories.Services;
 namespace TileStories.Tests
 {
     // The App tab's button states on real parts in the four looks: the icon button, the Button, the Sub-row and the main bar's lit ✦.
-    // AT-25 / AT-32 / AT-43 (the OT5 board, design_review/ot5/st__*.jpg; the gallery's States page): built under the four look roots
-    // (ThemeController.ApplyLook) on a real runtime panel, read back; Premium Selected = the accent, Playful its role's strong tone in the look.
     [Category("Services")]
     public class ButtonStatesSceneTests
     {
         private const int MaxFrames = 240;
         private const float PageWidthPx = 390f, PageHeightPx = 900f;
-        private const float ColourTolerance = 0.02f;
 
         private static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -113,80 +110,32 @@ namespace TileStories.Tests
         private static VisualElement Disc(TsIconButton b) => b.Q(className: TsIconButton.Block + "__disc");
         private static TsHalo HaloOf(VisualElement face) => face.Query<TsHalo>(className: TsHalo.Block).Where(h => !h.Soft).First();
 
-        private static Color Token(VisualElement under, string token)
-        {
-            Assert.IsTrue(ThemeController.TryResolverFor(under, out var theme) && theme.TryColour(token, out var c), $"precondition: {token} resolves");
-            theme.TryColour(token, out var colour);
-            return colour;
-        }
-
-        private static Color StrongIn(VisualElement under, float hue)
-        {
-            float sat = 0f, lig = 0f;
-            Assert.IsTrue(ThemeController.TryResolverFor(under, out var theme) && theme.TryNumber("--ts-state-strong-saturation", out sat)
-                && theme.TryNumber("--ts-state-strong-lightness", out lig), "precondition: the look's strong tone resolves");
-            return ButtonStateRule.Hsl(hue, sat, lig);
-        }
-
-        private static float Distance(Color a, Color b) => Mathf.Abs(a.r - b.r) + Mathf.Abs(a.g - b.g) + Mathf.Abs(a.b - b.b);
-
-        private static void Near(Color expected, Color actual, string what) =>
-            Assert.Less(Distance(expected, actual), ColourTolerance * 3f, $"{what}: expected {expected}, got {actual}");
-
-        private static Color FaceOf(Look l, VisualElement face)
-        {
-            if (!l.Playful) return face.resolvedStyle.backgroundColor;
-            var frame = face.Q<TsRoughFrame>("frame");
-            Assert.IsNotNull(frame?.Spec, $"{l}: precondition: Playful draws the face with the hand frame");
-            return frame.Spec.Face;
-        }
-
         [Test]
-        public void Cta_TheGoldHaloWithTheLooksGlows_ATouchBigger_NormalAndSelectedUnlit()
+        public void Cta_WearsTheCtaLine_ATouchBigger_NormalAndSelectedUnlit()
         {
             foreach (var l in _looks)
             {
-                var expected = GlowRule.Of(Resources.Load<ThemeAsset>("TileStories/Themes/Theme.default").ResolverFor(l.Dark ? "dark" : "light", new[] { l.Playful ? "style-balloons" : "style-glass" }));
                 for (int k = 0; k < 4; k++)
                 {
-                    var halo = HaloOf(Disc(l.Media[k]));
                     bool lit = k % 2 == 1;
-                    Assert.AreEqual(lit, halo != null, $"{l}: {ComponentStateName(k)}: lit = {lit}");
-                    if (!lit) continue;
-                    Assert.AreEqual(1, Disc(l.Media[k]).Query<TsHalo>().ToList().Count, $"{l}: {ComponentStateName(k)}: one halo, however often the state is set");
-                    Assert.Greater(halo.Paints, 0, $"{l}: {ComponentStateName(k)}: the halo painted");
-                    Assert.AreEqual((expected.HaloA, expected.RingW, expected.Rim, expected.Drop1A), (halo.Look.HaloA, halo.Look.RingW, halo.Look.Rim, halo.Look.Drop1A),
-                        $"{l}: {ComponentStateName(k)}: the look's glows (AT-43)");
-                    Near(Token(l.Root, "--ts-wall-mark"), halo.Gold, $"{l}: the wall's gold");
-                    Assert.Greater(Disc(l.Media[k]).resolvedStyle.scale.value.x, 1.05f, $"{l}: {ComponentStateName(k)}: a touch bigger");
+                    Assert.AreEqual(lit, (TsSurface.MarkOf(Disc(l.Media[k])) & LineMark.Cta) != 0, $"{l}: {ComponentStateName(k)}: lit = {lit}");
+                    Assert.IsNull(HaloOf(Disc(l.Media[k])), $"{l}: {ComponentStateName(k)}: no second halo part (the line carries it)");
+                    if (lit) Assert.Greater(Disc(l.Media[k]).resolvedStyle.scale.value.x, 1.05f, $"{l}: {ComponentStateName(k)}: a touch bigger");
                 }
                 Assert.AreEqual(1f, Disc(l.Media[0]).resolvedStyle.scale.value.x, 0.001f, $"{l}: Normal at its size");
-                Assert.IsNotNull(HaloOf(l.GuideCta), $"{l}: the Button lit too");
-                Assert.AreEqual(TsHalo.Pill, HaloOf(l.GuideCta).Shape, $"{l}: the Button's halo follows its pill");
+                Assert.AreNotEqual(LineMark.None, TsSurface.MarkOf(l.GuideCta) & LineMark.Cta, $"{l}: the Button lit too");
             }
         }
 
         [Test]
-        public void Selected_TheStrongFace_PremiumTheAccent_PlayfulItsRolesStrongTone()
+        public void Selected_TheChosenTone_NormalStaysNormal()
         {
             foreach (var l in _looks)
             {
-                var normal = FaceOf(l, Disc(l.Media[0]));
-                var selected = FaceOf(l, Disc(l.Media[2]));
-                Near(selected, FaceOf(l, Disc(l.Media[3])), $"{l}: CTA + Selected wears the Selected face");
-                if (l.Playful)
-                {
-                    float hue = ButtonStateRule.HueOf("media", Token(l.Root, "--ts-role-media-lip")).Value;
-                    Near(StrongIn(l.Root, hue), selected, $"{l}: Media's strong tone in its look (AT-32, AT-227: dimmer in the dark)");
-                    Near(Token(l.Root, "--ts-role-media"), normal, $"{l}: Normal: Media's own role tone");
-                    Near(StrongIn(l.Root, ButtonStateRule.HueOf("guide", Token(l.Root, "--ts-role-guide-lip")).Value), FaceOf(l, l.Guide), $"{l}: the Button's strong Guide tone");
-                }
-                else
-                {
-                    Near(Token(l.Root, "--ts-accent"), selected, $"{l}: Premium (hues off): the accent (AT-25)");
-                    Near(Token(l.Root, "--ts-accent"), FaceOf(l, l.Guide), $"{l}: the Button too");
-                }
-                Assert.Greater(Distance(normal, selected), 0.2f, $"{l}: Selected never the Normal face");
+                Assert.AreEqual(SurfaceTone.Normal, TsSurface.ToneOf(Disc(l.Media[0])), $"{l}: Normal");
+                Assert.AreEqual(SurfaceTone.Chosen, TsSurface.ToneOf(Disc(l.Media[2])), $"{l}: Selected wears the chosen tone");
+                Assert.AreEqual(SurfaceTone.Chosen, TsSurface.ToneOf(Disc(l.Media[3])), $"{l}: CTA + Selected wears the Selected tone");
+                Assert.AreEqual(SurfaceTone.Chosen, TsSurface.ToneOf(l.Guide), $"{l}: the Button too");
                 Assert.IsTrue(l.Media[2].ClassListContains(TsIconButton.Block + "--strong") && !l.Media[0].ClassListContains(TsIconButton.Block + "--strong"), $"{l}: the state class");
             }
         }
@@ -198,30 +147,12 @@ namespace TileStories.Tests
             {
                 var lit = l.Bar;
                 Assert.IsTrue(lit.HighlightShown && !lit.HighlightChosen, $"{l}: precondition: ✦ lit, Explore chosen");
-                Assert.IsNotNull(HaloOf(lit.HiFace), $"{l}: lit: the gold halo");
-                Assert.IsFalse(lit.Hi.ClassListContains(TsNavBar.Block + "__hi--strong"), $"{l}: lit only: the normal face");
+                Assert.AreNotEqual(LineMark.None, TsSurface.MarkOf(lit.HiFace) & LineMark.Cta, $"{l}: lit: the CTA line");
+                Assert.AreEqual(SurfaceTone.Normal, TsSurface.ToneOf(lit.HiFace), $"{l}: lit only: the normal face");
                 var chosen = l.BarChosen;
-                Assert.IsNotNull(HaloOf(chosen.HiFace), $"{l}: chosen: still lit");
-                Assert.IsTrue(chosen.Hi.ClassListContains(TsNavBar.Block + "__hi--strong"), $"{l}: chosen: the strong face");
-                var accent = Token(l.Root, "--ts-accent");
-                Near(accent, FaceOf(l, chosen.HiFace), $"{l}: chosen: the accent face");
-                Assert.Greater(Distance(FaceOf(l, lit.HiFace), accent), 0.2f, $"{l}: lit only: never the filled accent (OT-78)");
-            }
-        }
-
-        [Test]
-        public void PlayfulCtaSelected_OneBoldLine_TheGlowOutside_NoSecondRing()
-        {
-            foreach (var l in _looks.Where(x => x.Playful))
-            {
-                for (int k = 0; k < 4; k++)
-                    Assert.Less(Disc(l.Media[k]).Q<TsRoughFrame>("frame").Spec.Ring.a, 0.01f, $"{l}: {ComponentStateName(k)}: no second ring");
-                double normal = Disc(l.Media[0]).Q<TsRoughFrame>("frame").Spec.Lw, both = Disc(l.Media[3]).Q<TsRoughFrame>("frame").Spec.Lw;
-                Assert.Greater(both, normal, $"{l}: CTA + Selected: the bold line ({both:0.00} over Normal's {normal:0.00})");
-                Assert.IsNotNull(HaloOf(Disc(l.Media[3])), $"{l}: CTA + Selected: the gold glow");
-                Assert.Less(l.BarChosen.HiFace.Q<TsRoughFrame>("frame").Spec.Ring.a, 0.01f, $"{l}: the bar's chosen ✦: no second ring");
-                Assert.IsNotNull(HaloOf(l.BarChosen.HiFace), $"{l}: the bar's chosen ✦: the gold glow");
-                Assert.Less(l.Bar.HiFace.Q<TsRoughFrame>("frame").Spec.Ring.a, 0.01f, $"{l}: the bar's lit ✦ alone: no ring");
+                Assert.AreNotEqual(LineMark.None, TsSurface.MarkOf(chosen.HiFace) & LineMark.Cta, $"{l}: chosen: still lit");
+                Assert.IsTrue(chosen.Hi.ClassListContains(TsIconButton.Block + "--strong"), $"{l}: chosen: the strong state");
+                Assert.AreEqual(SurfaceTone.Chosen, TsSurface.ToneOf(chosen.HiFace), $"{l}: chosen: the chosen tone");
             }
         }
 

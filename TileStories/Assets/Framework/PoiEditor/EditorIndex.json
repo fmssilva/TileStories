@@ -106,12 +106,14 @@
   "U-MD2a",
   "U-MD3a",
   "U-CL-U1",
-  "U-CL-U2"
+  "U-CL-U2",
+  "U-CL-U3"
  ],
  "indexParts": [
   "ap:look",
   "ap:surf",
   "ap:lines",
+  "ap:elements",
   "ap:motion",
   "ap:type",
   "ap:frames",
@@ -2597,6 +2599,2165 @@
           }
          ],
          "default": "normal"
+        }
+       ]
+      },
+      {
+       "id": "app.design-system.elements",
+       "number": "1.2.14",
+       "name": "Elements",
+       "scope": "app",
+       "role": "[D]",
+       "owner": "services",
+       "status": "decided",
+       "sub": "level 3: each element (discs, chevrons, buttons, fields, segmented, switch, slider, chips, time points, period keys, badge, progress) picks its surface and lines; disc sizes; group colours",
+       "help": "An element only picks a surface (depth, step, tone) and its lines; it never paints itself. The disc has seven states (disabled, light, normal, coloured, chosen, call to action, both). Its picks live in the theme per style and mode; an edit here restyles every element at once, the demo screens too. Numbered 1.2.14 until the Editor's renumbering (then 1.2.4).",
+       "block": "U-CL-U3",
+       "shown": "built",
+       "unity": "ButtonStateRule (disc states, picks) + ButtonStates.Wear on TsSurface; TsIconButton, TsChevron, TsButton, TsField, TsSegmented, TsSwitch, TsSlider, TsChip, TsStatusDot, TsPeriodKey, TsBadge, TsProgress; theme picks --ts-el-* and --ts-family-* (valores.md)",
+       "test": "ElementsEditorNodeTests",
+       "parts": [
+        {
+         "id": "ap:elements",
+         "name": "Elements",
+         "status": "decided",
+         "block": "U-CL-U3",
+         "inline": true
+        }
+       ],
+       "rows": [
+        {
+         "id": "app.design-system.elements.disc-normal",
+         "name": "Disc, normal",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The everyday round button: its surface. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.disc-light",
+         "name": "Disc, light",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The light disc (sub-row keys, chevrons): a light face with no outline and a bold icon. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.disc-coloured",
+         "name": "Disc, coloured",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "A disc that belongs to a group (the bar to choose from): the face of a normal disc, its icon and label in the group's colour. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.disc-chosen",
+         "name": "Disc, chosen",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "A chosen disc: filled with the accent, or with its group's colour. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.disc-cta",
+         "name": "Disc, call to action",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The most important disc of the screen: its surface; the gold call-to-action line and glow come with it. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.disc-cta-chosen",
+         "name": "Disc, call to action and chosen",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The open Guide's disc: filled, with the gold call-to-action line and glow. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.chevron-accent",
+         "name": "Chevron, accent line",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The chevron that opens from an accent line: a light disc, its icon in the accent. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.chevron-cta",
+         "name": "Chevron, gold line",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The chevron that opens from a gold (call-to-action) line: a see-through disc with a gold ring and icon. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.button-main",
+         "name": "Button, main",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The main button with words: its surface (filled with the accent). Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.button-glass",
+         "name": "Button, glass",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The glass button with words (outline buttons read as glass); a call-to-action button adds the gold line. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.button-tonal",
+         "name": "Button, tonal",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The tonal button with words: an opaque face. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.button-positive",
+         "name": "Button, positive",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The positive button with words: filled with the success colour. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.field-button",
+         "name": "Field button",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The field that opens a list («All · 12»): its surface; open or chosen adds the chosen ring. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.field-search",
+         "name": "Search bar",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The search bar over the camera: its surface. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.field-content",
+         "name": "Field in a panel",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "A text field inside a panel: its surface. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.segmented-well",
+         "name": "Segmented, well",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The well the segmented keys sit in. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.segmented-key",
+         "name": "Segmented, chosen key",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The chosen key of a segmented control (the others have no face). Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.switch-track",
+         "name": "Switch, track off",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The switch's track when off. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.switch-on",
+         "name": "Switch, track on",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The switch's track when on. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.switch-knob",
+         "name": "Switch, knob",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The switch's knob. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.slider-track",
+         "name": "Slider, track",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The slider's track. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.slider-fill",
+         "name": "Slider, fill",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The filled part of the slider's track. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.slider-knob",
+         "name": "Slider, knob",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The slider's knob. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.chip",
+         "name": "Chip",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "A chip (filter or suggestion): its surface. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.chip-on",
+         "name": "Chip, on",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "A chip that is on (with its check). Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.dot",
+         "name": "Time point",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "A point on the timeline: its surface; chosen fills it and adds the ring, the call to action adds the gold line. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.status-disc",
+         "name": "Status disc",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "A notice's state on a disc (offline, info, done): its surface, filled with the state's colour, the icon in the light ink. Pick a surface per theme and mode.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.period-key",
+         "name": "Period key",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The key that names a period on the timeline. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.period-key-on",
+         "name": "Period key, chosen",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The period key when chosen. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.badge",
+         "name": "Badge, strong",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The strong badge: its surface. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.progress-track",
+         "name": "Progress, track",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The progress bar's track. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.progress-fill",
+         "name": "Progress, fill",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The filled part of the progress bar. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.elements.disc-s",
+         "name": "Disc size, small",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The small disc's size, in points.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 24,
+          "max": 48,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.elements.disc-m",
+         "name": "Disc size, medium",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The medium disc's size, in points.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 32,
+          "max": 56,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.elements.disc-l",
+         "name": "Disc size, large",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The large disc's size, in points.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 44,
+          "max": 72,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.elements.disc-label-gap",
+         "name": "Disc label gap",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The gap between a disc and its label, in points.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 8,
+          "step": 0.5
+         }
+        },
+        {
+         "id": "app.design-system.elements.light-icon-stroke",
+         "name": "Light disc icon stroke",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The stroke of a light disc's bold icon.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 1.5,
+          "max": 3,
+          "step": 0.1
+         }
+        },
+        {
+         "id": "app.design-system.elements.group-about",
+         "name": "Group colour, About",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The colour of the About group: its discs' icons and labels, and their chosen face. One home for the bar, the balloon and the buttons; it moves to Base › Global colours at the Editor's renumbering.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.elements.group-stories",
+         "name": "Group colour, Stories",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The colour of the Stories group: its discs' icons and labels, and their chosen face. One home for the bar, the balloon and the buttons; it moves to Base › Global colours at the Editor's renumbering.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.elements.group-media",
+         "name": "Group colour, Media",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The colour of the Media group: its discs' icons and labels, and their chosen face. One home for the bar, the balloon and the buttons; it moves to Base › Global colours at the Editor's renumbering.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.elements.group-play",
+         "name": "Group colour, Games",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The colour of the Games group: its discs' icons and labels, and their chosen face. One home for the bar, the balloon and the buttons; it moves to Base › Global colours at the Editor's renumbering.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.elements.group-visit",
+         "name": "Group colour, Visit",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The colour of the Visit group: its discs' icons and labels, and their chosen face. One home for the bar, the balloon and the buttons; it moves to Base › Global colours at the Editor's renumbering.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.elements.demo-screen",
+         "name": "Demo screen",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "Opens the App tab's demo screen for elements (discs, chevrons, buttons, fields, segmented, time points, period keys, the bar) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. Every row above restyles it at once.",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "options": [
+          {
+           "key": "normal",
+           "name": "Normal wall"
+          },
+          {
+           "key": "sun",
+           "name": "Wall in the sun"
+          },
+          {
+           "key": "interior",
+           "name": "Dark interior"
+          }
+         ],
+         "default": "normal"
+        },
+        {
+         "id": "app.design-system.elements.element-sheets",
+         "name": "Element sheets",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "Opens a sheet of elements in the Game view, in the four looks: the disc's states (light, normal, coloured, chosen, call to action, both, disabled), its sizes and the two chevrons; or the controls page (segmented, switches, slider, buttons, chips).",
+         "block": "U-CL-U3",
+         "mark": "new (round U-CL KIT-U3)",
+         "options": [
+          {
+           "key": "disc-states",
+           "name": "Disc states"
+          },
+          {
+           "key": "controls",
+           "name": "Controls"
+          }
+         ],
+         "default": "disc-states"
         }
        ]
       },

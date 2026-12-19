@@ -1,6 +1,6 @@
 // Kit-use guards (G-L raw Label/TextField, G-C look from C#, G-P painter, G-H head outside TsTopBar, G-I icon outside TsIcon, G-K kit colour,
 // G-T look number in kit C#; type lines, K3a) per runtime file, held to KitUseAllowances; level owners and the demo: no face literal and G-W
-// no line/rim/glint/halo literal (CSS or numbered colour, width const, painter literal; a KeptNumbers name is shape; KIT-U2). Controls: G-B.
+// no line/rim/glint/halo literal (KIT-U2); element owners G-E no face or edge colour of their own (KIT-U3). Controls: G-B.
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -133,6 +133,37 @@ namespace TileStories.Editor.Tests
             var hits = CssColour.Matches(code).Cast<Match>().Concat(NumberedColour.Matches(bare).Cast<Match>()).Concat(NamedColour.Matches(bare).Cast<Match>())
                 .Concat(LineStyle.Matches(bare).Cast<Match>()).Concat(LineNumber.Matches(bare).Cast<Match>());
             return hits.Select(m => p + ": " + m.Value.Trim()).ToList();
+        }
+
+        public static readonly string[] ElementOwners =
+        {
+            Kit + "Buttons/TsButton.cs", Kit + "Buttons/TsIconButton.cs", Kit + "Buttons/TsStatusDot.cs", Kit + "Fields/TsField.cs",
+            Kit + "Controls/TsSegmented.cs", Kit + "Controls/TsSwitch.cs", Kit + "Controls/TsSlider.cs", Kit + "Chips/TsChip.cs",
+            Kit + "Timeline/TsPeriodKey.cs", Kit + "Messages/TsProgress.cs",
+            Kit + "Buttons/Buttons.uss", Kit + "Fields/Fields.uss", Kit + "Controls/Controls.uss", Kit + "Chips/Chips.uss",
+        };
+        public static readonly string[] ElementKeptRules =
+        {
+            "tone-system", "focus", "--error", "__pin", "seg--list", "face-seal", "face-round", "icon-disc",
+        };
+        private static readonly Regex ElementClass = new(@"\.ts-(?:btn|ibtn|field|seg|switch|slider|chip(?!row))(?:\b|__|--)");
+        private static readonly Regex ElementColourLine = new(@"(?:^|;|\{)\s*(background-color|border(?:-(?:top|right|bottom|left))?-color):(?!\s*var\(--ts-clear\))\s*[^;}]+");
+        private static readonly Regex ElementPaint = new(@"\bKitPaint\.Face\s*\(|\bstyle\.(?:backgroundColor|border(?:Top|Right|Bottom|Left)Color)\s*=(?!=)");
+
+        public static List<string> ElementLooks(string path, string text)
+        {
+            string p = (path ?? "").Replace('\\', '/');
+            if (p.EndsWith(".uss"))
+            {
+                string sheet = Regex.Replace(text ?? "", @"/\*.*?\*/", "", RegexOptions.Singleline);
+                return Rule.Matches(sheet).Cast<Match>()
+                    .Where(r => r.Groups[1].Value.Split(',').Any(s => ElementClass.IsMatch(s) && !ElementKeptRules.Any(s.Contains)))
+                    .SelectMany(r => ElementColourLine.Matches("{" + r.Groups[2].Value).Cast<Match>()
+                        .Select(m => p + ": " + r.Groups[1].Value.Trim() + " { " + m.Value.Trim(' ', ';', '{', '\n', '\r', '\t') + " }"))
+                    .ToList();
+            }
+            string code = StringLiteral.Replace(LiteralGuardSpec.StripComments(text ?? "", true), "\"\"");
+            return ElementPaint.Matches(code).Cast<Match>().Select(m => p + ": " + m.Value.Trim()).ToList();
         }
 
         public static int IconPictureLines(string path, string text)

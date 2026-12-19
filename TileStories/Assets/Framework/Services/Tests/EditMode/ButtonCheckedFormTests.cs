@@ -74,15 +74,25 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheSheet_DrawsTheRingInTheAccent_OnBothForms_AndPlayfulPaintsTheFace()
+        public void TheRing_IsTheChosenMark_OnBothForms_AndTheSheetDrawsNone()
         {
             string uss = File.ReadAllText(ButtonsUss);
             string Rule(string selector) => uss.Split('\n').FirstOrDefault(l => l.TrimStart().StartsWith(selector + " {")) ?? "";
-            StringAssert.Contains("border-color: var(--ts-accent)", Rule(".ts-ibtn--checked > .ts-ibtn__disc"), "the icon form's ring");
-            StringAssert.Contains("border-width: var(--ts-chosen-border)", Rule(".ts-ibtn--checked > .ts-ibtn__disc"));
-            StringAssert.Contains("border-color: var(--ts-accent)", Rule(".ts-btn.ts-btn--checked"), "the word form's ring");
-            StringAssert.Contains("--hand-face: var(--ts-ink)", Rule(".ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc > .ts-frame"),
-                "Playful: the dark ink face under the accent badge (ly_wall_w_yl)");
+            StringAssert.DoesNotContain("border-color", Rule(".ts-ibtn--checked > .ts-ibtn__disc"), "the icon form's ring is the pick's");
+            StringAssert.DoesNotContain("border-color", Rule(".ts-btn.ts-btn--checked"), "the word form's ring is the pick's");
+            foreach (string mode in new[] { "light", "dark" })
+            foreach (string style in new[] { "glass", "balloons" })
+            {
+                var root = new VisualElement();
+                foreach (string c in new[] { ThemeController.AppClass, "ts-theme-default", "ts-mode-" + mode, "ts-style-" + style }) root.AddToClassList(c);
+                var icon = new TsIconButton("full") { Form = ButtonStateRule.FormChecked };
+                var word = new TsButton("Parts - 4", "glass", "s") { Form = ButtonStateRule.FormChecked };
+                root.Add(icon); root.Add(word);
+                icon.Strong = true;
+                word.Strong = true;
+                Assert.AreEqual(LineMark.Chosen, TsSurface.MarkOf(icon.Q(className: "ts-ibtn__disc")) & LineMark.Chosen, $"{style} {mode}: the icon form's ring");
+                Assert.AreEqual(LineMark.Chosen, TsSurface.MarkOf(word) & LineMark.Chosen, $"{style} {mode}: the word form's ring");
+            }
         }
     }
 }

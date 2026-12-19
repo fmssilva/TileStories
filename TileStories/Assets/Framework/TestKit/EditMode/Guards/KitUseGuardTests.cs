@@ -285,6 +285,48 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(KitUseGuardSpec.LineLiterals(path, text).Count, KitUseGuardSpec.LineLiterals(path, text + "\n" + line + "\n").Count, line);
         }
 
+        [Test, Category("Core")]
+        public void TheLevel3Elements_WearTheirPick_HoldNoFaceOrEdgeColourOfTheirOwn()
+        {
+            Assert.IsTrue(KitUseGuardSpec.ElementOwners.All(File.Exists), "precondition: every element owner is read");
+            var hits = KitUseGuardSpec.ElementOwners.SelectMany(p => KitUseGuardSpec.ElementLooks(p, File.ReadAllText(p))).ToList();
+            Assert.IsEmpty(hits, "G-E: an element's face and edge are its level-3 pick (--ts-el-*, ButtonStateRule), never its own colour:\n" + string.Join("\n", hits));
+        }
+
+        [TestCase(".ts-chip--on { background-color: var(--ts-accent); }")]
+        [TestCase(".ts-style-glass .ts-btn--main { border-color: var(--ts-line); }")]
+        [TestCase(".ts-switch:checked > .unity-toggle__input { border-left-color: #F2B544; }")]
+        public void APlantedElementColour_TurnsG_E_Red(string rule)
+        {
+            foreach (string path in new[] { KitUseGuardSpec.ElementOwners[10], KitUseGuardSpec.ElementOwners[12] })
+            {
+                string text = File.ReadAllText(path);
+                Assert.AreEqual(KitUseGuardSpec.ElementLooks(path, text).Count + 1, KitUseGuardSpec.ElementLooks(path, text + "\n" + rule + "\n").Count, path + ": " + rule);
+            }
+        }
+
+        [TestCase("KitPaint.Face(this, face);")]
+        [TestCase("_knob.style.backgroundColor = Color.white;")]
+        [TestCase("style.borderTopColor = edge;")]
+        public void APlantedElementPaint_TurnsG_E_Red(string line)
+        {
+            string path = KitUseGuardSpec.ElementOwners[0];
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(KitUseGuardSpec.ElementLooks(path, text).Count + 1, KitUseGuardSpec.ElementLooks(path, text + "\n" + line + "\n").Count, line);
+        }
+
+        [TestCase(".ts-chip--on { background-color: var(--ts-clear); }")]
+        [TestCase(".ts-btn--tone-system.ts-btn--main { background-color: var(--ts-notice-main-face); }")]
+        [TestCase(".ts-field--focus { border-color: var(--ts-accent-ring); }")]
+        [TestCase(".ts-chiprow__fade { background-color: var(--ts-surface); }")]
+        [TestCase(".ts-chip--on { color: var(--ts-accent); }")]
+        public void AKeptRule_OrAClearOrAnInk_LeavesG_E_Green(string rule)
+        {
+            string path = KitUseGuardSpec.ElementOwners[13];
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(KitUseGuardSpec.ElementLooks(path, text).Count, KitUseGuardSpec.ElementLooks(path, text + "\n" + rule + "\n").Count, rule);
+        }
+
         [Test]
         public void DevToolsAndDevGalleries_AreExempt()
         {

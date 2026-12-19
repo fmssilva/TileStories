@@ -1,4 +1,5 @@
-// The Text field, search box and Field button: the kit's box, tools, clear X, message.
+// The Text field, search box and Field button: the kit's box, tools, clear X, message. Level 3 (KIT-U3): the box wears its pick
+// (--ts-el-field-content / -search / -button); open or chosen adds the chosen ring, no halo of its own.
 using System;
 using System.Text;
 using TileStories.LookKit;
@@ -47,7 +48,6 @@ namespace TileStories.Services
             _box.Add(TsParts.Frame());
             TsParts.Volume(_box);
             TsParts.Pill(_box);
-            _box.RegisterCallback<CustomStyleResolvedEvent>(_ => TintOpenHalo());
             _glass.AddToClassList(Block + "__glass");
             _input.AddToClassList(Block + "__input");
             _placeholder = placeholder ?? "";
@@ -85,13 +85,12 @@ namespace TileStories.Services
             Context = "content";
             Size = "regular";
             ShowParts();
+            ButtonStates.Hook(this, Wear);
         }
 
         public event Action Clicked;
         public Label Words => _words;
         public TsIcon FilterIcon => _filter;
-        public TsHalo OpenHalo { get; } = new() { Soft = true, Shape = TsHalo.Pill, name = "open-halo" };
-        public const string OpenHaloToken = "--ts-field-open-halo";
         public ButtonStateRule.State ButtonState => ButtonStateRule.Of(_open, _chosen || _open);
 
         [UxmlAttribute] public string Lead { get => _lead; set { _lead = value ?? ""; ShowWords(); } }
@@ -169,17 +168,13 @@ namespace TileStories.Services
             _box.EnableInClassList(Block + "--chosen", ButtonStateRule.Strong(state));
             _box.EnableInClassList(Block + "--open", _open);
             _filter.Key = _open ? "up" : "sliders";
-            if (ButtonStateRule.Lit(state) && OpenHalo.parent == null) _box.Insert(0, OpenHalo);
-            if (!ButtonStateRule.Lit(state)) OpenHalo.RemoveFromHierarchy();
-            TintOpenHalo();
+            Wear();
         }
 
-        private void TintOpenHalo()
-        {
-            if (!ThemeController.TryResolverFor(_box, out var theme)) return;
-            if (theme.TryColour("--ts-accent-ring", out var ring)) OpenHalo.SoftColour = ring;
-            if (theme.TryPixels(OpenHaloToken, out var band)) OpenHalo.BandWidth = band;
-        }
+        public string PickToken => ButtonStateRule.PickPrefix + (_kind == "button" ? "field-button" : _context == "chrome" ? "field-search" : "field-content");
+
+        private void Wear() => ButtonStates.Wear(_box, _box, PickToken, null, null,
+            _kind == "button" && (_open || _chosen) ? LineMark.Chosen : LineMark.None, _kind == "text" ? "s" : "round");
 
         public event Action<string> Changed;
 
@@ -189,8 +184,8 @@ namespace TileStories.Services
         public TsIconButton ClearButton => _clear;
         public VisualElement Message => _message;
 
-        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "text"; TsParts.Modifier(_box, Block, Kinds, _kind); EnableInClassList(Block + "-group--button", _kind == "button"); ShowParts(); } }
-        [UxmlAttribute] public string Context { get => _context; set { _context = Array.IndexOf(Contexts, value) >= 0 ? value : "content"; TsParts.Modifier(_box, Block, Contexts, _context); } }
+        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "text"; TsParts.Modifier(_box, Block, Kinds, _kind); EnableInClassList(Block + "-group--button", _kind == "button"); ShowParts(); Wear(); } }
+        [UxmlAttribute] public string Context { get => _context; set { _context = Array.IndexOf(Contexts, value) >= 0 ? value : "content"; TsParts.Modifier(_box, Block, Contexts, _context); Wear(); } }
         [UxmlAttribute] public string Material { get => _material; set { _material = Array.IndexOf(Materials, value) >= 0 ? value : ""; TsParts.Option(_box, Block, "material", Materials, _material); } }
         [UxmlAttribute] public string State { get => _state; set { _state = Array.IndexOf(States, value) >= 0 ? value : ""; TsParts.Modifier(_box, Block, States, _state); _input.SetEnabled(_state != "disabled"); ShowParts(); } }
         [UxmlAttribute] public string Value { get => _input.value; set { _input.value = value ?? ""; ShowParts(); } }

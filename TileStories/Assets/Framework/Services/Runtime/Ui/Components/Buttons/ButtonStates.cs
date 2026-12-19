@@ -1,4 +1,5 @@
-// Shows a button's state on its face: the state classes, the gold halo when lit, the strong role tone when selected.
+// Shows a button's state on its face: the state classes, the gold halo when lit, the strong role tone when selected. Level 3 (KIT-U3):
+// an element's face wears its state's pick (ButtonStateRule) through TsSurface, and its ink, instead of painting itself.
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -45,12 +46,52 @@ namespace TileStories.Services
                 if (e != null) KitPaint.Ink(e, inked ? ink : KitPaint.Sheet);
         }
 
+        public static void Mark(VisualElement root, string block, ButtonStateRule.State state)
+        {
+            root.EnableInClassList(block + "--cta", ButtonStateRule.Lit(state));
+            root.EnableInClassList(block + "--strong", ButtonStateRule.Strong(state));
+        }
+
+        public static bool Wear(VisualElement root, VisualElement face, string token, string hue = null, string ink = null, LineMark more = LineMark.None, string size = "round", bool chosen = false)
+        {
+            if (!ThemeController.TryResolverFor(root, out var theme)) return false;
+            var pick = ButtonStateRule.Pick(theme, token).With(more);
+            TsSurface.Wear(face, chosen ? pick.Chosen() : pick, size, hue);
+            TsSurface.Ink(root, ink);
+            face.Query<TsHalo>(className: TsHalo.Block).Where(h => !h.Soft).ForEach(h => h.RemoveFromHierarchy());
+            return true;
+        }
+
+        public static void WearDisc(VisualElement root, VisualElement face, ButtonStateRule.State state, bool light, string group, ButtonStateRule.ChevronLine? line, bool ring)
+        {
+            if (line is { } l)
+            {
+                Wear(root, face, ButtonStateRule.ChevronPick(l), null, ButtonStateRule.ChevronInk(l));
+                return;
+            }
+            var disc = ButtonStateRule.DiscOf(root.enabledSelf, light, group, state);
+            bool filled = disc == ButtonStateRule.DiscState.Chosen || disc == ButtonStateRule.DiscState.CtaChosen;
+            string ink = disc == ButtonStateRule.DiscState.Coloured ? group : filled ? (string.IsNullOrEmpty(group) ? TsSurface.AccentInk : group) : ring ? TsSurface.AccentInk : null;
+            Wear(root, face, ButtonStateRule.DiscPick[disc], group, ink, ring && !filled ? LineMark.Chosen : LineMark.None);
+        }
+
         public static void Hook(VisualElement root, System.Action show)
         {
             void Mode() => show();
-            root.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= Mode; ThemeController.ModeChanged += Mode; show(); });
-            root.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= Mode);
+            root.RegisterCallback<AttachToPanelEvent>(_ =>
+            {
+                ThemeController.ModeChanged -= Mode; ThemeController.ModeChanged += Mode;
+                Restyled -= Mode; Restyled += Mode;
+                show();
+            });
+            root.RegisterCallback<DetachFromPanelEvent>(_ => { ThemeController.ModeChanged -= Mode; Restyled -= Mode; });
         }
+
+        public static event System.Action Restyled;
+
+        public static void Restyle() => Restyled?.Invoke();
+
+        public static void ResetStaticState() => Restyled = null;
 
         public static bool HuesOn(VisualElement from)
         {

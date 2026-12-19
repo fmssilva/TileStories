@@ -10,13 +10,9 @@ namespace TileStories.Editor.Tests
     // StaticState's guard: every mutable runtime static is reset or allow-listed.
     // (_6.0 section 6, the red team's P6.)
     // The scan reads every runtime root (SourceRoots.Runtime: computed, so a new domain is scanned with no line to add) and every
-    // wall's Scripts/, through the one detector (MutableStaticScan). Each mutable static it finds is either reset by StaticState (an
-    // Entry names it) or in the allow-list below with why it is not visit state. A new mutable static without either fails here; an
-    // allow-list line the scan no longer needs fails too, so the list can only shrink.
     [Category("TestKit")]
     public class StaticStateGuardTests
     {
-        // - "Type.member": the statics that are not visit or session state, each with its reason
         private static readonly Dictionary<string, string> AllowList = new()
         {
             ["BlockRegistry._shared"] = "the shared registry of block kinds: composed at load (the built-ins, then the app's at BeforeSceneLoad); a reset would drop the app's kinds",
@@ -37,6 +33,9 @@ namespace TileStories.Editor.Tests
             ["DeviceStateStore._current"] = "the visitor-state seam: each test assembly's SetUpFixture (IsolatedVisitorState) owns it for the run; a reset would point the run at the app's files",
             ["DeviceStateStore._app"] = "the app's store, composed at boot and at the Editor's load (AppSaveSlices.ComposeStore); a reset would leave the app with none",
             ["DeviceStateStore._root"] = "the device folder seam: a test run points it at a temp folder (IsolatedVisitorState); null is persistentDataPath",
+            ["TsAvatarButton.DressFace"] = "the kit avatar's composition hook: the Guide's MascotProfile.Dress, set once at load (the kit never names the Guide), as PoiCardHost.DressGuideFace",
+            ["TsLiveGround.Baked"] = "a cache of the Live ground's baked light pictures by look and size: the same for every wall, no visit state",
+            ["ComponentGalleryLevels._elements"] = "the level demo page being built (set at the start of Build, read while it builds): the dev gallery only, not visit state",
             ["ComponentGalleryV12Page._wall"] = "the V8 mock's cached wall picture (loaded once, read-only after): the dev gallery only, not visit state",
             ["ComponentGalleryV12Page.Pictures"] = "the V12 demo pages' cached pictures (each loaded once, read-only after): the dev gallery only, not visit state",
             ["ComponentGalleryV11Page.Seconds"] = "the V11 demo page's print knob (the light's pinned time, U-CL GUIDE): GuideV11GalleryTests sets it per print and its TearDown puts it back; the dev gallery only, not visit state",
@@ -52,18 +51,15 @@ namespace TileStories.Editor.Tests
             ["FacetSelection.None"] = "an empty set returned for a group with no pick, never written",
         };
 
-        // The runtime's source folders: the Framework's runtime roots (computed: SourceRoots) and each wall's Scripts/
         private static IEnumerable<string> RuntimeFolders() =>
             SourceRoots.Runtime().Concat(Directory.GetDirectories(FrameworkPaths.Apps)
                 .Select(wall => Path.Combine(wall, "Scripts")).Where(Directory.Exists));
 
         private static List<string> Scan(IEnumerable<string> folders, out int filesScanned) => MutableStaticScan.Scan(folders, out filesScanned);
 
-        // What StaticState resets, as "Type.member"
         private static List<string> Reset() =>
             StaticState.Entries.SelectMany(e => e.Members.Select(m => e.Owner.Name + "." + m)).ToList();
 
-        // The roots are computed: today's twelve among them, and a new domain's Runtime/ and Dev/ join with no line to add
         [Test]
         public void TheRoots_AreComputed_TodaysTwelveAmongThem_AndANewDomainJoins()
         {
@@ -89,7 +85,6 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // The scan reads the real runtime: not vacuous (the folders hold the code, and a known static is found)
         [Test]
         public void TheScan_ReadsTheRealRuntime_AndFindsItsKnownStatics()
         {
@@ -101,7 +96,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.Contains(found, "ThemeController.Marked", "a readonly collection created empty");
         }
 
-        // Every mutable static is reset by StaticState or allow-listed with a reason, and neither list names one that is gone
         [Test]
         public void EveryMutableStatic_IsResetOrAllowListed_AndNoLineIsStale()
         {
@@ -118,7 +112,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(AllowList.Values.All(reason => !string.IsNullOrWhiteSpace(reason)), "every allow-list line says why");
         }
 
-        // The scan catches what it is for, on planted sources: each kind of mutable static by its type, nothing else
         [Test]
         public void ThePlantedStatics_AreFound_AndConstantsTablesAndCommentsAreNot()
         {

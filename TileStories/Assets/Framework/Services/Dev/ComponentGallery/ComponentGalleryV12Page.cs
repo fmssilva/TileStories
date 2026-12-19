@@ -117,15 +117,17 @@ namespace TileStories.DevTools
 
         private static VisualElement Controls(Texture2D wall)
         {
-            var phone = Phone("v12-controls", 720f, wall, 0.36f, 0.40f);
-            phone.Add(At(Head("Settings", "", false), 10f, 10f, 370f, float.NaN));
-            var panel = new TsPanel("glass") { name = "v12-settings" };
+            var phone = Phone("v12-controls", 720f, wall, 0.36f, 0.40f, true);
+            var head = Head("Settings", "", false);
+            head.Query<TsPanelBar>().ForEach(b => Level1(b, SurfaceStep.N1));
+            phone.Add(At(head, 10f, 10f, 370f, float.NaN));
+            var panel = Level1(new TsPanel("glass") { name = "v12-settings" }, SurfaceStep.N1);
             Place(panel, 10f, 80f, 370f, 430f);
             panel.Add(new TsText("Look", "eyebrow"));
             panel.Add(new TsSegmented(new[] { "Premium", "Playful" }, 0, "auto") { name = "v12-seg-look" });
             panel.Add(new TsListRow("Reduce motion", "Calm fades instead of moves", "motion") { Trailing = new TsSwitch(true) { name = "v12-switch-on" }, name = "v12-row-motion" });
             panel.Add(new TsListRow("Sound", "", "sound") { Trailing = new TsSwitch(false) { name = "v12-switch-off" }, name = "v12-row-sound" });
-            var sub = new TsPanel("nested") { name = "v12-settings-sub" };
+            var sub = Level1(new TsPanel("nested") { name = "v12-settings-sub" }, SurfaceStep.Auto);
             sub.Add(new TsSlider("Text size", 0.46f) { name = "v12-slider" });
             sub.Add(new TsListRow("Language", "English", "chat") { Trailing = new TsChevron(TsChevron.Right, TsChevron.Secondary), name = "v12-row-language" });
             panel.Add(sub);
@@ -135,7 +137,7 @@ namespace TileStories.DevTools
             line.Add(new TsButton("Map", "glass", "s") { Icon = "pin", name = "v12-map" });
             panel.Add(line);
             phone.Add(panel);
-            var ar = new TsPanel("glass") { name = "v12-ar" };
+            var ar = Level1(new TsPanel("glass") { name = "v12-ar" }, SurfaceStep.N1);
             Place(ar, 10f, 528f, 370f, 84f);
             var arRow = new TsStatusRow("ar", "ok", "AR status", "The wall is found", () => { }) { name = "v12-ar-row" };
             arRow.style.flexGrow = 1f;
@@ -412,7 +414,6 @@ namespace TileStories.DevTools
             return t;
         }
 
-        // App tab sub-domain 1 (surfaces, lines, buttons): every variant and state the kit has today, one named instance each
         private static VisualElement SubDomain1()
         {
             var phone = Phone("sub1", 844f, null, 0.36f, 0.40f);
@@ -455,7 +456,6 @@ namespace TileStories.DevTools
             return phone;
         }
 
-        // App tab sub-domain 1, part 2: surfaces, lines, halo, avatar, status dot, button stack
         private static VisualElement SubDomain1b()
         {
             var phone = Phone("sub1b", 844f, null, 0.36f, 0.40f);
@@ -513,7 +513,14 @@ namespace TileStories.DevTools
             return e;
         }
 
-        private static VisualElement Phone(string name, float height, Texture2D wall, float px, float py)
+        private static T Level1<T>(T panel, SurfaceStep step) where T : VisualElement
+        {
+            foreach (string k in TsSurface.Kinds) panel.RemoveFromClassList(TsSurface.Block + "--" + k);
+            TsSurface.Wear(panel, SurfaceDepth.Raised, SurfaceTone.Normal, step, "l");
+            return panel;
+        }
+
+        private static VisualElement Phone(string name, float height, Texture2D wall, float px, float py, bool glass = false)
         {
             var phone = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
             Place(phone, 0f, 0f, Width, height);
@@ -521,6 +528,15 @@ namespace TileStories.DevTools
             float width = wall != null ? WallHeight * wall.width / wall.height : Width;
             var photo = new VisualElement { name = name + "-wall", pickingMode = PickingMode.Ignore };
             Place(photo, (Width - width) * px, (height - WallHeight) * py, width, WallHeight);
+            if (glass && wall != null)
+            {
+                var world = new TsGlassSource { name = name + "-wall", pickingMode = PickingMode.Ignore };
+                Place(world, 0f, 0f, Width, height);
+                float x = (Width - width) * px, y = (height - WallHeight) * py;
+                world.Show(wall, new Vector4(Width / width, height / WallHeight, -x / width, (WallHeight - height + y) / WallHeight), new Vector4(1f, 1f, 1f, 0f));
+                phone.Add(world);
+                return phone;
+            }
             if (wall != null) photo.style.backgroundImage = wall;
             phone.Add(photo);
             return phone;

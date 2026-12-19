@@ -1,4 +1,5 @@
-// The kit's one round mark: a status on a disc's corner, the wall's gold dot, a family's dot, a notice's dot.
+// The kit's one round mark: a status on a disc's corner, the wall's gold dot, a family's dot, a notice's dot. Level 3 (KIT-U3): a time
+// point (kind event) wears --ts-el-dot (raised n3, bare); chosen fills with the coloured tone and its ring, CTA adds the CTA line.
 using System;
 using UnityEngine.UIElements;
 
@@ -10,7 +11,7 @@ namespace TileStories.Services
         public const string Block = "ts-status-dot";
         public const string BeatClass = Block + "--beat";
         public const string BeatToken = "--ts-duration-pulse";
-        public static readonly string[] Kinds = { "status", "wall", "family", "notice", "stop", "event", "record" };
+        public static readonly string[] Kinds = { "status", "wall", "family", "notice", "stop", "event", "record", "disc" };
         public static readonly string[] Statuses = { "ok", "look", "limited", "gone", "error", "off", "chosen" };
         public static readonly string[] Sizes = { "m", "s" };
         public static readonly string[] Families = { "stories", "media", "play", "guides", "visit", "community" };
@@ -19,7 +20,7 @@ namespace TileStories.Services
         private readonly VisualElement _half = new() { name = "half", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _mark = new() { name = "mark", pickingMode = PickingMode.Ignore };
         private IVisualElementScheduledItem _tick;
-        private string _status = "", _kind = "status", _size = "m", _tone = "";
+        private string _status = "", _kind = "status", _size = "m", _tone = "", _icon = "";
         private long _beatMs = -1;
 
         public bool Beating { get; private set; }
@@ -40,6 +41,23 @@ namespace TileStories.Services
             RegisterCallback<CustomStyleResolvedEvent>(_ => Retime());
             RegisterCallback<AttachToPanelEvent>(_ => schedule.Execute(Retime));
             RegisterCallback<DetachFromPanelEvent>(_ => Stop());
+            ButtonStates.Hook(this, Wear);
+        }
+
+        public const string Pick = ButtonStateRule.PickPrefix + "dot", DiscPick = ButtonStateRule.PickPrefix + "status-disc";
+
+        [UxmlAttribute] public bool Cta { get => ClassListContains(Block + "--cta"); set { EnableInClassList(Block + "--cta", value); Wear(); } }
+
+        private void Wear()
+        {
+            if (_kind == "disc")
+            {
+                ButtonStates.Wear(this, this, DiscPick, _tone);
+                return;
+            }
+            if (_kind != "event") return;
+            var more = (On ? LineMark.Chosen : LineMark.None) | (Cta ? LineMark.Cta : LineMark.None);
+            ButtonStates.Wear(this, this, Pick, null, null, more, "round", On);
         }
 
         [UxmlAttribute]
@@ -56,7 +74,18 @@ namespace TileStories.Services
                     Add(new TsRing());
                 }
                 Status = _kind == "status" ? _status : "";
+                ShowIcon();
+                Wear();
             }
+        }
+
+        [UxmlAttribute] public string Icon { get => _icon; set { _icon = value ?? ""; ShowIcon(); } }
+
+        private void ShowIcon()
+        {
+            if (_kind != "disc") return;
+            _mark.Key = _icon;
+            _mark.style.display = _icon != "" ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         [UxmlAttribute]
@@ -65,18 +94,19 @@ namespace TileStories.Services
             get => _tone;
             set
             {
-                string[] tones = _kind == "family" ? Families : _kind == "notice" ? NoticeTones : Array.Empty<string>();
-                _tone = Array.IndexOf(tones, value) >= 0 ? value : _kind == "notice" ? "info" : "";
+                string[] tones = _kind == "family" ? Families : _kind is "notice" or "disc" ? NoticeTones : Array.Empty<string>();
+                _tone = Array.IndexOf(tones, value) >= 0 ? value : _kind is "notice" or "disc" ? "info" : "";
                 foreach (var t in Families) RemoveFromClassList(Block + "--tone-" + t);
                 foreach (var t in NoticeTones) RemoveFromClassList(Block + "--tone-" + t);
                 if (_tone != "") AddToClassList(Block + "--tone-" + _tone);
+                Wear();
             }
         }
 
         [UxmlAttribute]
         public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Modifier(this, Block, Sizes, _size == "m" ? "" : _size); } }
 
-        [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set => EnableInClassList(Block + "--on", value); }
+        [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set { EnableInClassList(Block + "--on", value); Wear(); } }
 
         [UxmlAttribute] public bool Moment { get => ClassListContains(Block + "--moment"); set => EnableInClassList(Block + "--moment", value); }
 

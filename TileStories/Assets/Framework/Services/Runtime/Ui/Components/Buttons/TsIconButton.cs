@@ -1,4 +1,6 @@
-// The Icon button: a glass, solid or main disc in a 48 pt target; the on-the-wall glyph lights it (CTA) by default (AT-124).
+// The Icon button: the kit's disc in a 48 pt target; the on-the-wall glyph lights it (CTA) by default (AT-124). Level 3 (KIT-U3, AT-266/
+// 269/277): its face wears the pick of its state (disabled, light, normal, coloured, chosen, CTA, CTA + chosen) or of the line a chevron
+// opens from; glass and solid are the normal disc, main the chosen one, plain no face; the special faces (seal, round, balloon) stay theirs.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -63,14 +65,14 @@ namespace TileStories.Services
             localPoint.x >= -_slop.x && localPoint.x <= layout.width + _slop.x && localPoint.y >= -_slop.y && localPoint.y <= layout.height + _slop.y;
 
         [UxmlAttribute] public string Icon { get => _icon.Key; set { bool lit = ButtonStateRule.LitByDefault(_icon.Key); _icon.Key = value; _icon.Filled = _kind == "main" && (value == "play" || value == "pause"); if (ButtonStateRule.LitByDefault(value) != lit) Cta = !lit; } }
-        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Kinds, _kind); } }
+        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Kinds, _kind); ShowState(); } }
         [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Modifier(this, Block, Sizes, _size); } }
         [UxmlAttribute] public string Context
         {
             get => ClassListContains(Block + "--in-field") ? "field" : ClassListContains(Block + "--in-" + InHead) ? InHead : "chrome";
             set { EnableInClassList(Block + "--in-field", value == "field"); EnableInClassList(Block + "--in-" + InHead, value == InHead); }
         }
-        public string Face { get => _face; set { _face = Array.IndexOf(Faces, value) >= 0 ? value : ""; TsParts.Option(this, Block, "face", Faces, _face); } }
+        public string Face { get => _face; set { _face = Array.IndexOf(Faces, value) >= 0 ? value : ""; TsParts.Option(this, Block, "face", Faces, _face); ShowState(); } }
         private string _face = "";
         [UxmlAttribute] public bool OverMedia { get => ClassListContains(Block + "--over-media"); set => EnableInClassList(Block + "--over-media", value); }
 
@@ -113,7 +115,17 @@ namespace TileStories.Services
 
         private string _status = "";
 
-        public bool Selected { get => ClassListContains(Block + "--selected"); set => EnableInClassList(Block + "--selected", value); }
+        public bool Selected { get => ClassListContains(Block + "--selected"); set { EnableInClassList(Block + "--selected", value); ShowState(); } }
+        public bool Light { get => _light; set { _light = value; ShowState(); } }
+        public string Group { get => _group; set { _group = value ?? ""; ShowState(); } }
+        public ButtonStateRule.ChevronLine? Line { get => _line; set { _line = value; ShowState(); } }
+        private bool _light;
+        private string _group = "";
+        private ButtonStateRule.ChevronLine? _line;
+
+        public string GroupShown => _group != "" ? _group : ButtonStates.HuesOn(this) ? ButtonStateRule.GroupOf(Role) : "";
+        private bool OwnFace => _face == "" && !Hosted && _kind != "plain";
+        private bool Bare => _face == "" && !Hosted && _kind == "plain";
         public bool Fixed { get => ClassListContains(Block + "--fixed"); set => EnableInClassList(Block + "--fixed", value); }
         public bool Hosted { get => ClassListContains(Block + "--hosted"); set => EnableInClassList(Block + "--hosted", value); }
         public string HaloShape { get => _haloShape; set { _haloShape = value; ShowState(); } }
@@ -121,7 +133,19 @@ namespace TileStories.Services
         protected override void ShowState()
         {
             bool check = Checked;
-            ButtonStates.Show(this, Block, _disc, Shown, Role, _haloShape, _icon);
+            var shown = _kind == "main" ? ButtonStateRule.Of(Lit, true) : Shown;
+            if (OwnFace)
+            {
+                ButtonStates.Mark(this, Block, shown);
+                ButtonStates.WearDisc(this, _disc, shown, _light, GroupShown, _line, Selected || check);
+            }
+            else if (Bare)
+            {
+                ButtonStates.Mark(this, Block, shown);
+                TsSurface.Bare(_disc);
+                TsSurface.Ink(this, GroupShown == "" ? null : GroupShown);
+            }
+            else ButtonStates.Show(this, Block, _disc, Shown, Role, _haloShape, _icon);
             EnableInClassList(Block + "--checked", check);
             _dot.Status = check ? "chosen" : _status;
             ShowLabel();

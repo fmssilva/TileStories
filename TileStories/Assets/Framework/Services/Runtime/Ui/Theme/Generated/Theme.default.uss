@@ -2638,6 +2638,11 @@
     --ts-line-outline-cta-bottom: rgb(184, 128, 44);
     --ts-halo-state: rgb(240, 137, 74);
     --ts-divider: rgba(61, 54, 45, 0.3);
+    --ts-family-about: rgb(8, 74, 71);
+    --ts-family-stories: rgb(90, 58, 24);
+    --ts-family-media: rgb(19, 64, 128);
+    --ts-family-play: rgb(126, 31, 23);
+    --ts-family-visit: rgb(15, 74, 36);
     --ts-glow-ring-w: 2px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2665,6 +2670,10 @@
     --ts-halo-state-pool-drop: 16px;
     --ts-divider-width: 2px;
     --ts-line-outline-path-width: 1.25px;
+    --ts-disc-label-gap: 2px;
+    --ts-disc-s: 36px;
+    --ts-disc-m: 44px;
+    --ts-disc-l: 56px;
     --ts-glow-ring-a: 0;
     --ts-glow-halo-a: 0.42;
     --ts-glow-halo-blur: 14;
@@ -2701,6 +2710,8 @@
     --ts-halo-state-inset: 0.14;
     --ts-halo-state-pool-inset: 0.08;
     --ts-halo-state-pool-alpha: 0.55;
+    --ts-surf-disabled-alpha: 0.42;
+    --ts-disc-light-icon-stroke: 2.4;
     --ts-chosen-blur-alpha: 0.45;
 }
 
@@ -2778,6 +2789,11 @@
     --ts-line-outline-cta-bottom: rgb(184, 128, 44);
     --ts-halo-state: rgb(240, 137, 74);
     --ts-divider: rgba(217, 209, 195, 0.3);
+    --ts-family-about: rgb(127, 220, 212);
+    --ts-family-stories: rgb(230, 201, 163);
+    --ts-family-media: rgb(166, 198, 244);
+    --ts-family-play: rgb(246, 166, 158);
+    --ts-family-visit: rgb(146, 216, 162);
     --ts-glow-ring-w: 1.5px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2805,8 +2821,12 @@
     --ts-halo-state-pool-drop: 16px;
     --ts-divider-width: 2px;
     --ts-line-outline-path-width: 1.25px;
+    --ts-disc-label-gap: 2px;
+    --ts-disc-s: 36px;
+    --ts-disc-m: 44px;
+    --ts-disc-l: 56px;
     --ts-glow-ring-a: 0;
-    --ts-glow-halo-a: 0;
+    --ts-glow-halo-a: 0.3;
     --ts-glow-halo-blur: 14;
     --ts-glow-halo-spread: 0;
     --ts-glow-edge-peak: 0.4;
@@ -2842,6 +2862,8 @@
     --ts-halo-state-inset: 0.14;
     --ts-halo-state-pool-inset: 0.08;
     --ts-halo-state-pool-alpha: 0.55;
+    --ts-surf-disabled-alpha: 0.42;
+    --ts-disc-light-icon-stroke: 2.4;
     --ts-chosen-blur-alpha: 0.45;
 }
 
@@ -3006,6 +3028,11 @@
     --ts-divider: rgba(61, 54, 45, 0.3);
     --ts-hand-ink: rgb(27, 20, 70);
     --ts-hand-ink-fine: rgba(27, 20, 70, 0.35);
+    --ts-family-about: rgb(8, 74, 71);
+    --ts-family-stories: rgb(90, 58, 24);
+    --ts-family-media: rgb(19, 64, 128);
+    --ts-family-play: rgb(126, 31, 23);
+    --ts-family-visit: rgb(15, 74, 36);
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 1.6px;
     --ts-hand-nested: 1.3px;
@@ -3043,6 +3070,10 @@
     --ts-hand-overshoot-drift: 2.4px;
     --ts-hand-soft: 0.25px;
     --ts-line-outline-path-width: 1.25px;
+    --ts-disc-label-gap: 2px;
+    --ts-disc-s: 36px;
+    --ts-disc-m: 44px;
+    --ts-disc-l: 56px;
     --ts-glow-ring-a: 1;
     --ts-glow-halo-a: 0.4;
     --ts-glow-halo-blur: 11;
@@ -3088,6 +3119,8 @@
     --ts-hand-width-fast: 0.22;
     --ts-hand-taper: 9;
     --ts-hand-taper-floor: 0.12;
+    --ts-surf-disabled-alpha: 0.42;
+    --ts-disc-light-icon-stroke: 2.4;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
@@ -3230,6 +3263,11 @@
     --ts-divider: rgba(220, 214, 245, 0.3);
     --ts-hand-ink: rgb(255, 248, 236);
     --ts-hand-ink-fine: rgba(214, 226, 255, 0.45);
+    --ts-family-about: rgb(127, 220, 212);
+    --ts-family-stories: rgb(236, 208, 168);
+    --ts-family-media: rgb(169, 201, 246);
+    --ts-family-play: rgb(248, 170, 159);
+    --ts-family-visit: rgb(154, 221, 170);
     --ts-glow-ring-w: 1.5px;
     --ts-hand-normal: 1.6px;
     --ts-hand-nested: 1.3px;
@@ -3267,6 +3305,10 @@
     --ts-hand-overshoot-drift: 2.4px;
     --ts-hand-soft: 0.25px;
     --ts-line-outline-path-width: 1.25px;
+    --ts-disc-label-gap: 2px;
+    --ts-disc-s: 36px;
+    --ts-disc-m: 44px;
+    --ts-disc-l: 56px;
     --ts-glow-ring-a: 0.75;
     --ts-glow-halo-a: 0;
     --ts-glow-halo-blur: 9;
@@ -3280,7 +3322,7 @@
     --ts-glow-drop-1: 4;
     --ts-glow-drop-1-a: 0;
     --ts-glow-drop-2: 7;
-    --ts-glow-drop-2-a: 0;
+    --ts-glow-drop-2-a: 0.32;
     --ts-hand-lo: 0.6;
     --ts-hand-hi: 1.4;
     --ts-hand-swell: 1.4;
@@ -3316,6 +3358,8 @@
     --ts-hand-width-fast: 0.22;
     --ts-hand-taper: 9;
     --ts-hand-taper-floor: 0.12;
+    --ts-surf-disabled-alpha: 0.42;
+    --ts-disc-light-icon-stroke: 2.4;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {

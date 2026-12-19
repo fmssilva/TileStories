@@ -1,5 +1,6 @@
-// The App tab's level-1 and level-2 values read from valores.md (never retyped): each token per look, as the theme stores it («—» = the
-// look has none). The geometry the table states in words becomes its own token; a line's gradient becomes its stop colours and mid share.
+// The App tab's level-1 and level-2 values and level-3 picks and group colours, read from valores.md (never retyped): each token per look,
+// as the theme stores it («—» = the look has none). The geometry the table states in words becomes its own token; a line's gradient becomes
+// its stop colours and mid share; an element's pick («raised n2 +cta») stays words.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -19,16 +20,35 @@ namespace TileStories.Editor
         {
             public string Token, Style, Mode, Text;
             public TokenKind Kind;
+            public bool Pick;
         }
 
-        private static readonly Regex Row = new(@"^\|\s*`(--ts-[a-z0-9-]+)`\s*\|\s*[12]\s*\|([^|]*)\|(.*)\|\s*$");
+        private static readonly Regex Row = new(@"^\|\s*`(--ts-[a-z0-9-]+)`\s*\|\s*[123]\s*\|([^|]*)\|(.*)\|\s*$");
         public const string None = "—";
         private static readonly Regex Px = new(@"\(?(-?[\d]+(?:,\d+)?)\s*px");
         private static readonly Regex Spread = new(@"spread\s*[\u2212-]\s*([\d,]+)\s*px");
         private static readonly Regex Reach = new(@"0\s*\u2192\s*(\d+)\s*%");
         private static readonly Regex TopFade = new(@"^\|\s*--ts-surf-top-fade\s*\|\s*(\d+)\s*%\s*\u2192\s*(\d+)\s*%\s*a\s*(\d+)\s*%\s*\u2192\s*(\d+)\s*%\s*em\s*(\d+)\s*px;.*?m\u00e1scara\s*(\d+)\s*%");
 
+        public const string DiscPrefix = "--ts-disc-";
+        private static readonly Regex DiscMeasure = new(@"^\|\s*(--ts-(?:disc|navbar)-[^|]*?)\s*\|\s*([^|;]*?)\s*(?:;[^|]*)?\|[^|]*\|\s*$");
+
         public static string Text() => File.ReadAllText(ValoresPath);
+
+        private static void Measures(List<Cell> cells, string names, string values)
+        {
+            string[] n = names.Split('\u00b7').Select(x => x.Trim()).ToArray();
+            string[] v = values.Replace("px", "").Split('\u00b7').Select(x => x.Trim().Replace(',', '.')).ToArray();
+            if (n.Length != v.Length) throw new FormatException(names + ": " + n.Length + " names, " + v.Length + " values");
+            string stem = n[0].Substring(0, n[0].LastIndexOf('-'));
+            for (int i = 0; i < n.Length; i++)
+            {
+                string token = n[i].StartsWith("--") ? n[i] : stem + n[i];
+                if (!token.StartsWith(DiscPrefix)) continue;
+                bool stroke = token.EndsWith("stroke");
+                Each(cells, token, stroke ? v[i] : v[i] + "px", stroke ? TokenKind.Numbers : TokenKind.Lengths);
+            }
+        }
 
         public static List<Cell> Read(string text)
         {
@@ -40,6 +60,8 @@ namespace TileStories.Editor
                 if (m.Success) Table(cells, m.Groups[1].Value, m.Groups[2].Value, m.Groups[3].Value.Split('|').Select(v => v.Trim().Trim('`')).ToArray());
                 var f = TopFade.Match(line);
                 if (f.Success) Fade(cells, f);
+                var d = DiscMeasure.Match(line);
+                if (d.Success) Measures(cells, d.Groups[1].Value, d.Groups[2].Value);
             }
             return cells;
         }
@@ -50,6 +72,7 @@ namespace TileStories.Editor
             for (int i = 0; i < Looks.Length; i++)
             {
                 if (values[i] == None) continue;
+                if (token.StartsWith(ButtonStateRule.PickPrefix)) { cells.Add(new Cell { Token = token, Style = Looks[i].style, Mode = Looks[i].mode, Text = values[i], Pick = true }); continue; }
                 if (values[i].StartsWith(LineRule.GradientHead)) Stops(cells, token, i, values[i]);
                 else Add(cells, token, i, values[i], KindOf(values[i]));
             }

@@ -91,7 +91,6 @@ namespace TileStories.Editor.Tests
         public void TheGlowTable_TheDecidedTokensPerLookAndMode_DarkFarLessLight()
         {
             var pl = GlowRule.Of(Look("glass", "light"));
-            // - AT-247 (V11): the CTA light = its gold rim (TsVolume kind cta) + a short warm glow (0 0 14px 1px); no white ring
             Assert.AreEqual((2f, 0f, 0.42f, 14f, 1f, 0.72f, 0.24f, 1f), (pl.RingW, pl.RingA, pl.HaloA, pl.HaloBlur, pl.HaloSpread, pl.EdgePeak, pl.EdgeMid, pl.Burst), "Premium light (AT-247)");
             var pd = GlowRule.Of(Look("glass", "dark"));
             Assert.AreEqual((1.5f, 0f, 0.30f, 14f, 0f, 0.40f, 0.12f, 0.55f), (pd.RingW, pd.RingA, pd.HaloA, pd.HaloBlur, pd.HaloSpread, pd.EdgePeak, pd.EdgeMid, pd.Burst), "Premium dark (AT-247)");
@@ -107,6 +106,50 @@ namespace TileStories.Editor.Tests
                 Assert.Less(dark.EdgePeak, light.EdgePeak, "dark: a softer edge glow");
                 Assert.Less(dark.Burst, light.Burst, "dark: a softer burst");
             }
+        }
+
+        [Test]
+        public void TheDiscStates_WearTheirPicks_InTheFourLooks()
+        {
+            var want = new System.Collections.Generic.Dictionary<ButtonStateRule.DiscState, (SurfaceTone Tone, SurfaceStep Step, LineMark Mark)>
+            {
+                [ButtonStateRule.DiscState.Disabled] = (SurfaceTone.Normal, SurfaceStep.N2, LineMark.None),
+                [ButtonStateRule.DiscState.Light] = (SurfaceTone.Normal, SurfaceStep.Light, LineMark.None),
+                [ButtonStateRule.DiscState.Normal] = (SurfaceTone.Normal, SurfaceStep.N2, LineMark.None),
+                [ButtonStateRule.DiscState.Coloured] = (SurfaceTone.Normal, SurfaceStep.N2, LineMark.None),
+                [ButtonStateRule.DiscState.Chosen] = (SurfaceTone.Chosen, SurfaceStep.N2, LineMark.None),
+                [ButtonStateRule.DiscState.Cta] = (SurfaceTone.Normal, SurfaceStep.N2, LineMark.Cta),
+                [ButtonStateRule.DiscState.CtaChosen] = (SurfaceTone.Chosen, SurfaceStep.N2, LineMark.Cta),
+            };
+            foreach (var (style, mode) in new[] { ("glass", "light"), ("glass", "dark"), ("balloons", "light"), ("balloons", "dark") })
+            {
+                var look = Look(style, mode);
+                foreach (var kv in want)
+                {
+                    var pick = ButtonStateRule.Pick(look, ButtonStateRule.DiscPick[kv.Key]);
+                    Assert.AreEqual((SurfaceDepth.Raised, kv.Value.Tone, kv.Value.Step, kv.Value.Mark), (pick.Depth, pick.Tone, pick.Step, pick.Mark), $"{style} {mode} {kv.Key}");
+                }
+                var accent = ButtonStateRule.Pick(look, ButtonStateRule.ChevronPick(ButtonStateRule.ChevronLine.Accent));
+                var gold = ButtonStateRule.Pick(look, ButtonStateRule.ChevronPick(ButtonStateRule.ChevronLine.Cta));
+                Assert.AreEqual((SurfaceStep.Light, LineMark.None), (accent.Step, accent.Mark), $"{style} {mode}: the accent chevron is a light disc");
+                Assert.AreEqual((SurfaceStep.Light, LineMark.Path), (gold.Step, gold.Mark & LineMark.Path), $"{style} {mode}: the gold chevron wears the path line");
+                Assert.IsTrue(look.TryNumber(SurfaceRule.DisabledAlpha, out float faded) && faded > 0f && faded < 1f, $"{style} {mode}: disabled fades by the theme's alpha");
+            }
+            Assert.AreEqual(TsSurface.AccentInk, ButtonStateRule.ChevronInk(ButtonStateRule.ChevronLine.Accent), "an accent line: an accent icon");
+            Assert.AreEqual(TsSurface.GoldInk, ButtonStateRule.ChevronInk(ButtonStateRule.ChevronLine.Cta), "a gold line: a gold icon");
+        }
+
+        [Test]
+        public void TheDiscState_FollowsTheButton_DisabledOverCtaOverChosenOverLightOverGroup()
+        {
+            Assert.AreEqual(ButtonStateRule.DiscState.Disabled, ButtonStateRule.DiscOf(false, true, "media", ButtonStateRule.State.CtaSelected));
+            Assert.AreEqual(ButtonStateRule.DiscState.CtaChosen, ButtonStateRule.DiscOf(true, true, "", ButtonStateRule.State.CtaSelected));
+            Assert.AreEqual(ButtonStateRule.DiscState.Cta, ButtonStateRule.DiscOf(true, false, "", ButtonStateRule.State.Cta));
+            Assert.AreEqual(ButtonStateRule.DiscState.Chosen, ButtonStateRule.DiscOf(true, true, "media", ButtonStateRule.State.Selected));
+            Assert.AreEqual(ButtonStateRule.DiscState.Light, ButtonStateRule.DiscOf(true, true, "media", ButtonStateRule.State.Normal));
+            Assert.AreEqual(ButtonStateRule.DiscState.Coloured, ButtonStateRule.DiscOf(true, false, "media", ButtonStateRule.State.Normal));
+            Assert.AreEqual(ButtonStateRule.DiscState.Normal, ButtonStateRule.DiscOf(true, false, "", ButtonStateRule.State.Normal));
+            Assert.Throws<System.FormatException>(() => ElementPick.Parse("raised n9"), "a pick of unknown words is refused, never guessed");
         }
     }
 }

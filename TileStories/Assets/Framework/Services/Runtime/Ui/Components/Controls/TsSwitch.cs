@@ -1,4 +1,5 @@
-// The Switch: Unity's Toggle drawn as a track and a knob.
+// The Switch: Unity's Toggle drawn as a track and a knob. Level 3 (KIT-U3): the track sunk (on: the coloured tone), the knob raised n3
+// (--ts-el-switch-*); no «calha» of its own.
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -29,9 +30,27 @@ namespace TileStories.Services
             knob.Add(new TsVolume { name = "knob-volume" });
             track.Add(knob);
             SetValueWithoutNotify(on);
+            _track = track;
+            _knob = knob;
+            this.RegisterValueChangedCallback(_ => Wear());
+            ButtonStates.Hook(this, Wear);
         }
 
-        // A pill's ends are half its height: UI Toolkit shrinks a too-big corner on each axis apart, which draws an oval.
+        public const string TrackPick = ButtonStateRule.PickPrefix + "switch-track", OnPick = ButtonStateRule.PickPrefix + "switch-on", KnobPick = ButtonStateRule.PickPrefix + "switch-knob";
+        private readonly VisualElement _track, _knob;
+
+        public override void SetValueWithoutNotify(bool newValue)
+        {
+            base.SetValueWithoutNotify(newValue);
+            if (_track != null) Wear();
+        }
+
+        private void Wear()
+        {
+            if (!ButtonStates.Wear(this, _track, value ? OnPick : TrackPick)) return;
+            ButtonStates.Wear(this, _knob, KnobPick);
+        }
+
         private static void Round(VisualElement e) => e.RegisterCallback<GeometryChangedEvent>(_ =>
         {
             float r = e.layout.height / 2f;

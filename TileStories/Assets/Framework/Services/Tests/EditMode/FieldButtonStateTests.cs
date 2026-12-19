@@ -62,39 +62,44 @@ namespace TileStories.Editor.Tests
 
             f.Chosen = true;
             Assert.AreEqual(ButtonStateRule.State.Selected, f.ButtonState);
-            Assert.IsTrue(f.Box.ClassListContains("ts-field--chosen"), "the chosen ring");
-            Assert.IsNull(f.OpenHalo.parent, "no halo outside while only chosen");
+            Assert.IsTrue(f.Box.ClassListContains("ts-field--chosen"), "the chosen state");
 
             f.Open = true;
             Assert.AreEqual(ButtonStateRule.State.CtaSelected, f.ButtonState);
             Assert.AreEqual("up", f.FilterIcon.Key, "open: the up");
-            Assert.AreSame(f.Box, f.OpenHalo.parent, "open: the soft halo outside it (md-22)");
-            Assert.IsTrue(f.OpenHalo.Soft && f.OpenHalo.Shape == TsHalo.Pill, "a pill halo, never a second line (AT-64/96)");
-            Assert.AreEqual(0, f.Box.Children().OfType<TsRing>().Count(), "no ring drawn round the open field (AT-96)");
+            Assert.AreEqual(0, f.Box.Query<TsHalo>().ToList().Count, "no halo of its own (KIT-U3 E11: the chosen ring is the open state)");
+            Assert.AreEqual(0, f.Box.Children().OfType<TsRing>().Count(), "no ring element round the open field (AT-96)");
             Assert.IsNull(f.Box.Q(className: "ts-field__notch"), "no notch (MD-481)");
 
             f.Open = false;
             f.Chosen = false;
             Assert.AreEqual(ButtonStateRule.State.Normal, f.ButtonState);
-            Assert.IsNull(f.OpenHalo.parent);
         }
 
         [Test]
-        public void Open_TheHaloIsACrispBandOfItsToken_InTheAccentRing()
+        public void TheBox_WearsItsPick_OpenAddsTheChosenRing()
         {
             foreach (string mode in new[] { "light", "dark" })
             foreach (string style in new[] { "glass", "balloons" })
             {
                 var root = new VisualElement();
                 foreach (string c in new[] { ThemeController.AppClass, "ts-theme-default", "ts-mode-" + mode, "ts-style-" + style }) root.AddToClassList(c);
-                var f = new TsField("button") { Lead = "All" };
-                root.Add(f);
-                f.Open = true;
-                Assert.IsTrue(ThemeController.TryResolverFor(f.Box, out var theme), "precondition: the look resolves");
-                Assert.IsTrue(theme.TryPixels(TsField.OpenHaloToken, out float band) && band > 0f, $"{style} {mode}: the token holds a width");
-                Assert.AreEqual(band, f.OpenHalo.BandWidth, 0.01f, $"{style} {mode}: one crisp band of the token's width");
-                Assert.IsTrue(theme.TryColour("--ts-accent-ring", out var ring));
-                Assert.AreEqual((Color32)ring, (Color32)f.OpenHalo.SoftColour.Value, $"{style} {mode}: in the accent ring");
+                TsField button = new(), search = new(), content = new();
+                root.Add(button); root.Add(search); root.Add(content);
+                button.Kind = "button";
+                search.Kind = "search";
+                search.Context = "chrome";
+                content.Kind = "text";
+                Assert.IsTrue(ThemeController.TryResolverFor(button.Box, out var theme), "precondition: the look resolves");
+                Assert.AreEqual("--ts-el-field-button", button.PickToken);
+                Assert.AreEqual("--ts-el-field-search", search.PickToken);
+                Assert.AreEqual("--ts-el-field-content", content.PickToken);
+                Assert.AreEqual(SurfaceDepth.Raised, TsSurface.DepthOf(button.Box), $"{style} {mode}: the field button raised");
+                Assert.AreEqual(SurfaceDepth.Raised, TsSurface.DepthOf(search.Box), $"{style} {mode}: the search over the camera raised");
+                Assert.AreEqual(SurfaceDepth.Sunk, TsSurface.DepthOf(content.Box), $"{style} {mode}: the content field sunk");
+                Assert.AreEqual(LineMark.None, TsSurface.MarkOf(button.Box) & LineMark.Chosen, "closed: no ring");
+                button.Open = true;
+                Assert.AreEqual(LineMark.Chosen, TsSurface.MarkOf(button.Box) & LineMark.Chosen, $"{style} {mode}: open wears the chosen ring");
             }
         }
 

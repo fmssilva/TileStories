@@ -166,7 +166,7 @@ namespace TileStories.Editor
                 .Concat(s.durations.Select(t => (t.name, t.note))).Concat(s.easings.Select(t => (t.name, t.note))).Concat(s.tints.Select(t => (t.name, t.note)));
 
         private static IEnumerable<string> Names(ThemeTokenSet s) => Notes(s).Select(n => n.Item1)
-            .Concat(s.fontStyles.Select(t => t.name)).Concat(s.shadows.Select(t => t.name)).Concat(s.fadeStops.Select(t => t.name)).Concat(s.gradients.Select(t => t.name));
+            .Concat(s.fontStyles.Select(t => t.name)).Concat(s.shadows.Select(t => t.name)).Concat(s.fadeStops.Select(t => t.name)).Concat(s.gradients.Select(t => t.name)).Concat(s.picks.Select(t => t.name));
 
         private static void AppendNote(StringBuilder text, string note)
         {

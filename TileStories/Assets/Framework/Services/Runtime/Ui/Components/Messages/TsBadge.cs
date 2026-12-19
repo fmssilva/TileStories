@@ -1,4 +1,4 @@
-// The Badge: a picture's tag, or a caption on its ink plate.
+// The Badge: a picture's tag, or a caption on its ink plate. Level 3 (KIT-U3): the strong badge (selo) wears --ts-el-badge.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -34,6 +34,7 @@ namespace TileStories.Services
             foreach (var part in Children()) part.pickingMode = PickingMode.Ignore;
             Words = words;
             Form = form;
+            ButtonStates.Hook(this, WearStrong);
             RegisterCallback<CustomStyleResolvedEvent>(e =>
             {
                 _soon = e.customStyle.TryGetValue(SoonToken, out var c) ? c : default;
@@ -67,7 +68,16 @@ namespace TileStories.Services
                 ShowWords();
                 Glyph();
                 Wash();
+                WearStrong();
             }
+        }
+
+        public const string StrongPick = ButtonStateRule.PickPrefix + "badge";
+
+        private void WearStrong()
+        {
+            if (_form == "strong") ButtonStates.Wear(this, this, StrongPick, null, null, LineMark.None, "round");
+            else if (TsSurface.Worn(this)) TsSurface.Bare(this);
         }
 
         [UxmlAttribute] public bool Tight { get => ClassListContains(Pill + "--tight"); set { EnableInClassList(Pill + "--tight", value); Form = _form; } }

@@ -38,12 +38,13 @@ namespace TileStories.Services
         public const string Inverse = Prefix + "tone-inverse", CtaFrost = Prefix + "tone-cta-frost";
         public const string PageTop = "--ts-top-fade", Accent = "--ts-accent";
         public const string TopFade = Prefix + "top-fade", TopFadeHeight = Prefix + "top-fade-height", TopBlurMask = Prefix + "top-blur-mask";
+        public const string DisabledAlpha = Prefix + "disabled-alpha";
 
         public static readonly string[] Tokens =
         {
             N1Face, N2Face, N3Face, LightFace, FlatFace, Gradient, GradientReach, Blur, TopBlur, Saturate, Relief, N1Shadow, N2Shadow, N3Shadow,
             SunkFace, SunkShadowY, SunkShadowBlur, SunkShadowSpread, SunkShadow, SunkEdge, SunkRing, SunkLip, SunkLipOut,
-            SunkEdgeWidth, SunkRingWidth, SunkLipWidth, SunkLipOutWidth, Inverse, CtaFrost, TopFade, TopFadeHeight, TopBlurMask,
+            SunkEdgeWidth, SunkRingWidth, SunkLipWidth, SunkLipOutWidth, Inverse, CtaFrost, TopFade, TopFadeHeight, TopBlurMask, DisabledAlpha,
         };
 
         public static readonly IReadOnlyList<SurfaceDepth> Depths = (SurfaceDepth[])Enum.GetValues(typeof(SurfaceDepth));

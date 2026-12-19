@@ -1,4 +1,4 @@
-// The Button: main, tonal, glass, outline (hairline or bold), text, soft, positive or CTA.
+// The Button: main, tonal, glass, outline (hairline or bold), text, soft, positive or CTA. Its face wears the kind's level-3 pick (KIT-U3).
 using System;
 using UnityEngine.UIElements;
 
@@ -74,9 +74,27 @@ namespace TileStories.Services
         protected override void ShowState()
         {
             bool check = Checked;
-            ButtonStates.Show(this, Block, this, Shown, Role, TsHalo.Pill, _words, _icon);
+            var state = Shown;
+            bool system = ClassListContains(Block + "--tone-system");
+            if (system && TsSurface.Worn(this)) { TsSurface.Bare(this); TsSurface.Ink(this, null); }
+            if (system || !Worn(state, check))
+                ButtonStates.Show(this, Block, this, state, Role, TsHalo.Pill, _words, _icon);
             EnableInClassList(Block + "--checked", check);
             ShowCheck();
+        }
+
+        private bool Worn(ButtonStateRule.State state, bool check)
+        {
+            ButtonStates.Mark(this, Block, state);
+            if (ButtonStateRule.ButtonPick(_kind) == null)
+            {
+                TsSurface.Bare(this);
+                TsSurface.Ink(this, TsSurface.AccentInk);
+                return true;
+            }
+            var more = (ButtonStateRule.Lit(state) ? LineMark.Cta : LineMark.None) | (check ? LineMark.Chosen : LineMark.None);
+            return ButtonStates.Wear(this, this, ButtonStateRule.ButtonPick(_kind), _kind == "positive" ? TsSurface.OkHue : null,
+                _kind == "text" ? TsSurface.AccentInk : null, more, "round", ButtonStateRule.Strong(state));
         }
 
         private void ShowCheck()

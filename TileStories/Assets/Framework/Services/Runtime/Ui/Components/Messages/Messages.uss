@@ -119,6 +119,8 @@
     align-items: center;
     justify-content: center;
 }
+.ts-status-dot.ts-status-dot--disc { width: var(--ts-notice-disc); height: var(--ts-notice-disc); background-color: var(--ts-clear); }
+.ts-status-dot--disc > .ts-status-dot__mark { width: 55%; height: 55%; color: var(--ts-system-bg); }
 .ts-status-dot--corner { position: absolute; top: 0; right: 0; translate: 30% -30%; }
 .ts-status-dot--status {
     width: var(--ts-status-dot);
@@ -170,8 +172,8 @@
 .ts-status-dot--stop > .ts-halo { display: none; }
 .ts-status-dot--stop.ts-status-dot--on > .ts-halo { display: flex; }
 .ts-status-dot--moment > .ts-ring { display: flex; color: var(--ts-wall-mark); }
-.ts-status-dot--event { width: var(--ts-dot-event); height: var(--ts-dot-event); background-color: var(--ts-accent); }
-.ts-status-dot--event.ts-status-dot--on { width: var(--ts-timeline-now); height: var(--ts-timeline-now); border-width: var(--ts-timeline-rail); border-color: var(--ts-accent); background-color: var(--ts-surface); }
+.ts-status-dot--event { width: var(--ts-dot-event); height: var(--ts-dot-event); }
+.ts-status-dot--event.ts-status-dot--on { width: var(--ts-timeline-now); height: var(--ts-timeline-now); }
 
 .ts-pill { flex-direction: row; align-items: center; padding: var(--ts-space-1) var(--ts-space-2); }
 .ts-pill--round {
@@ -214,8 +216,7 @@
 .ts-badge--caption { flex-direction: row; align-items: center; }
 .ts-badge--wall { border-width: 0; background-color: var(--ts-wall-mark); }
 .ts-badge--wall > .ts-badge__words { color: var(--ts-on-wall-mark); }
-.ts-badge--strong { border-width: 0; background-color: var(--ts-accent); }
-.ts-badge--strong > .ts-badge__words { color: var(--ts-on-accent); }
+.ts-badge--strong { border-width: 0; }
 
 .ts-progress { flex-direction: row; align-items: center; width: 100%; }
 .ts-progress__track {
@@ -236,7 +237,6 @@
     border-top-right-radius: var(--ts-radius-s);
     border-bottom-left-radius: var(--ts-radius-s);
     border-bottom-right-radius: var(--ts-radius-s);
-    background-color: var(--ts-accent);
     transition-property: width;
     transition-duration: var(--ts-duration);
     transition-timing-function: var(--ts-ease);

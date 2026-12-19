@@ -44,7 +44,7 @@ namespace TileStories.Services
         }
 
         public static readonly string[] Tones = { "danger", "system" };
-        public string Tone { get => _tone; set { _tone = Array.IndexOf(Tones, value) >= 0 ? value : ""; TsParts.Option(this, _block, "tone", Tones, _tone); } }
+        public string Tone { get => _tone; set { _tone = Array.IndexOf(Tones, value) >= 0 ? value : ""; TsParts.Option(this, _block, "tone", Tones, _tone); ShowState(); } }
         private string _tone = "";
 
         public bool Cta { get => _cta; set { _cta = value; ShowState(); } }

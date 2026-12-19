@@ -28,6 +28,7 @@ As linhas de nível 2 depois de `--ts-glint-line` foram lidas (U-CL-KIT-U2) do C
 | `--ts-surf-sunk-lip-out` | 1 | lábio de baixo (1,5 px, fora) | `rgba(255,255,255,.70)` | `rgba(255,255,255,.18)` | `rgba(255,255,255,.70)` | `rgba(214,226,255,.22)` |
 | `--ts-surf-tone-inverse` | 1 | tom invertido (aviso) | `rgba(31,29,26,.94)` | `rgba(244,239,230,.96)` | `rgba(26,31,77,.94)` | `rgba(255,248,236,.96)` |
 | `--ts-surf-tone-cta-frost` | 1 | tom CTA: vidro sobre as luzes do Guia | `rgba(253,250,243,.86)` | `rgba(12,11,10,.70)` | `rgba(253,250,243,.86)` | `rgba(10,20,64,.70)` |
+| `--ts-surf-disabled-alpha` | 1 | elemento desativado: tudo a esta opacidade (kit_types §2 «desativado») | `0.42` | `0.42` | `0.42` | `0.42` |
 | `--ts-line-outline` | 2 | contorno normal (1,5 px, luz em cima → sombra em baixo) | `linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, rgba(20,17,13,.38) 100%)` | `linear-gradient(180deg, rgba(255,255,255,.60) 0%, rgba(255,255,255,.12) 40%, rgba(0,0,0,.55) 100%)` | `linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, rgba(20,17,13,.38) 100%)` | `linear-gradient(180deg, rgba(214,226,255,.70) 0%, rgba(214,226,255,.14) 40%, rgba(0,0,0,.5) 100%)` |
 | `--ts-line-outline-fine` | 2 | contorno fino (1 px; n2, n3) | `linear-gradient(180deg, rgba(255,255,255,.95), rgba(20,17,13,.26))` | `linear-gradient(180deg, rgba(255,255,255,.45), rgba(0,0,0,.4))` | `linear-gradient(180deg, rgba(255,255,255,.95), rgba(20,17,13,.26))` | `linear-gradient(180deg, rgba(214,226,255,.5), rgba(0,0,0,.4))` |
 | `--ts-glint-line` | 2 | linha de luz (esvanece nos cantos: 0 → 22 % → 78 % → 0) | `#fff` | `rgba(255,255,255,.80)` | `#fff` | `rgba(214,226,255,.85)` |
@@ -76,6 +77,55 @@ As linhas de nível 2 depois de `--ts-glint-line` foram lidas (U-CL-KIT-U2) do C
 | `--ts-hand-overshoot` | 2 | pincel: excesso no fecho | — | — | `10px` | `10px` |
 | `--ts-hand-overshoot-drift` | 2 | pincel: o excesso afasta-se da linha até | — | — | `2.4px` | `2.4px` |
 | `--ts-hand-soft` | 2 | pincel: bordo suave (desfoque) | — | — | `0.25px` | `0.25px` |
+
+
+## Escolhas (nível 3)
+Cada elemento só escolhe uma superfície (profundidade · passo · tom) e marcas de linha (`+cta`, `+chosen`, `+bare`, `+path`); nenhum valor (AT-272). Passo `auto` = o do sítio onde assenta. Lido do §2 de `kit_types.html` (tabela dos estados do disco e dos elementos).
+| Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
+|---|---|---|---|---|---|---|
+| `--ts-el-disc-normal` | 3 | disco normal | `raised n2` | `raised n2` | `raised n2` | `raised n2` |
+| `--ts-el-disc-light` | 3 | disco leve (sem contorno, ícone bold) | `raised light` | `raised light` | `raised light` | `raised light` |
+| `--ts-el-disc-coloured` | 3 | disco colorido (ícone e rótulo na cor do grupo) | `raised n2` | `raised n2` | `raised n2` | `raised n2` |
+| `--ts-el-disc-chosen` | 3 | disco Escolhido (acento, ou a cor do grupo) | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` |
+| `--ts-el-disc-cta` | 3 | disco CTA | `raised n2 +cta` | `raised n2 +cta` | `raised n2 +cta` | `raised n2 +cta` |
+| `--ts-el-disc-cta-chosen` | 3 | disco CTA + Escolhido (✦ do Guia aberto) | `raised n2 chosen +cta` | `raised n2 chosen +cta` | `raised n2 chosen +cta` | `raised n2 chosen +cta` |
+| `--ts-el-chevron-accent` | 3 | chevron de uma linha de acento (ícone de acento) | `raised light` | `raised light` | `raised light` | `raised light` |
+| `--ts-el-chevron-cta` | 3 | chevron de uma linha dourada (disco transparente, anel e ícone dourados) | `raised light +path` | `raised light +path` | `raised light +path` | `raised light +path` |
+| `--ts-el-button-main` | 3 | botão principal | `raised auto chosen` | `raised auto chosen` | `raised auto chosen` | `raised auto chosen` |
+| `--ts-el-button-glass` | 3 | botão vidro | `raised n2` | `raised n2` | `raised n2` | `raised n2` |
+| `--ts-el-button-tonal` | 3 | botão tonal (face opaca) | `raised n3` | `raised n3` | `raised n3` | `raised n3` |
+| `--ts-el-button-positive` | 3 | botão positivo (verde) | `raised auto chosen` | `raised auto chosen` | `raised auto chosen` | `raised auto chosen` |
+| `--ts-el-chip` | 3 | ficha | `raised n2` | `raised n2` | `raised n2` | `raised n2` |
+| `--ts-el-chip-on` | 3 | ficha ligada (+ ✓) | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` |
+| `--ts-el-field-button` | 3 | campo-botão («All · 12»; aberto = anel escolhido) | `raised n2` | `raised n2` | `raised n2` | `raised n2` |
+| `--ts-el-field-search` | 3 | barra de pesquisa sobre a câmara | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
+| `--ts-el-field-content` | 3 | campo dentro de um painel | `sunk` | `sunk` | `sunk` | `sunk` |
+| `--ts-el-segmented-well` | 3 | segmentado: poço | `sunk` | `sunk` | `sunk` | `sunk` |
+| `--ts-el-switch-track` | 3 | interruptor: trilho desligado | `sunk` | `sunk` | `sunk` | `sunk` |
+| `--ts-el-switch-on` | 3 | interruptor: trilho ligado | `sunk chosen` | `sunk chosen` | `sunk chosen` | `sunk chosen` |
+| `--ts-el-switch-knob` | 3 | interruptor: botão | `raised n3` | `raised n3` | `raised n3` | `raised n3` |
+| `--ts-el-slider-track` | 3 | deslizador: trilho | `sunk` | `sunk` | `sunk` | `sunk` |
+| `--ts-el-slider-fill` | 3 | deslizador: parte cheia | `flat chosen` | `flat chosen` | `flat chosen` | `flat chosen` |
+| `--ts-el-slider-knob` | 3 | deslizador: botão | `raised n3` | `raised n3` | `raised n3` | `raised n3` |
+| `--ts-el-azu` | 3 | Azu (disco do Guia) | `raised n2 +cta` | `raised n2 +cta` | `raised n2 +cta` | `raised n2 +cta` |
+| `--ts-el-dot` | 3 | ponto (estado · tempo) | `raised n3 +bare` | `raised n3 +bare` | `raised n3 +bare` | `raised n3 +bare` |
+| `--ts-el-status-disc` | 3 | disco de estado (aviso: a cor do estado, o ícone em tinta clara) | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` |
+| `--ts-el-period-key` | 3 | tecla de período | `raised n3` | `raised n3` | `raised n3` | `raised n3` |
+| `--ts-el-period-key-on` | 3 | tecla de período escolhida | `raised n3 +chosen` | `raised n3 +chosen` | `raised n3 +chosen` | `raised n3 +chosen` |
+| `--ts-el-badge` | 3 | selo | `raised n3 chosen` | `raised n3 chosen` | `raised n3 chosen` | `raised n3 chosen` |
+| `--ts-el-progress-track` | 3 | progresso: poço | `sunk` | `sunk` | `sunk` | `sunk` |
+| `--ts-el-progress-fill` | 3 | progresso: parte cheia | `flat chosen` | `flat chosen` | `flat chosen` | `flat chosen` |
+| `--ts-el-segmented-key` | 3 | segmentado: tecla escolhida (Premium levantada; Playful tom colorido + ✓) | `raised n3` | `raised n3` | `raised n3 chosen` | `raised n3 chosen` |
+
+## Cores dos grupos
+A única casa das cores dos grupos é o tema (AT-269): a barra, o balão e os botões leem estas. Lidas de `kit_types.html` l. 385 (`ROLE`); Guias, Comunidade e Animar ficam com as cores de hoje do tema.
+| Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
+|---|---|---|---|---|---|---|
+| `--ts-family-about` | 3 | cor do grupo About (ícone, rótulo, face escolhida) | `#084A47` | `#7FDCD4` | `#084A47` | `#7FDCD4` |
+| `--ts-family-stories` | 3 | cor do grupo Stories (ícone, rótulo, face escolhida) | `#5A3A18` | `#E6C9A3` | `#5A3A18` | `#ECD0A8` |
+| `--ts-family-media` | 3 | cor do grupo Media (ícone, rótulo, face escolhida) | `#134080` | `#A6C6F4` | `#134080` | `#A9C9F6` |
+| `--ts-family-play` | 3 | cor do grupo Games (ícone, rótulo, face escolhida) | `#7E1F17` | `#F6A69E` | `#7E1F17` | `#F8AA9F` |
+| `--ts-family-visit` | 3 | cor do grupo Visit (ícone, rótulo, face escolhida) | `#0F4A24` | `#92D8A2` | `#0F4A24` | `#9ADDAA` |
 
 ## Medidas
 | Medida | Valor | Onde |

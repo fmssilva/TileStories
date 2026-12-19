@@ -1,5 +1,5 @@
-// U-CL KIT-U1 (AT-263) + KIT-U2 (AT-274/275): the theme asset's level-1 and level-2 values equal valores.md in the 4 looks, cell by
-// cell («—» = the look has none); a changed cell turns it red.
+// U-CL KIT-U1 (AT-263) + KIT-U2 (AT-274/275) + KIT-U3 (AT-272/269): the theme asset's level-1 and level-2 values, level-3 picks, group
+// colours and disc measures equal valores.md in the 4 looks, cell by cell («—» = the look has none); a changed cell turns it red.
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -21,6 +21,7 @@ namespace TileStories.Tests
         {
             var set = SurfaceTokenImport.SetOf(asset, c.Style, c.Mode);
             if (set == null) return "no set";
+            if (c.Pick) return Find(set.picks, c.Token, v => v);
             return c.Kind switch
             {
                 TokenKind.Colours => Find(set.colours, c.Token, v => ColorUtility.ToHtmlStringRGBA(v)),
@@ -69,8 +70,8 @@ namespace TileStories.Tests
         public void TheThemesLevel2Values_EqualValoresMd_InTheFourLooks()
         {
             var all = SurfaceValues.Read(SurfaceValues.Text());
-            CollectionAssert.AreEquivalent(SurfaceRule.Tokens.Concat(LineRule.Tokens), all.Select(c => c.Token).Distinct(),
-                "precondition: valores.md names exactly the level-1 and level-2 rules' tokens");
+            CollectionAssert.AreEquivalent(SurfaceRule.Tokens.Concat(LineRule.Tokens).Concat(ButtonStateRule.Tokens), all.Select(c => c.Token).Distinct(),
+                "precondition: valores.md names exactly the level-1, level-2 and level-3 rules' tokens");
             var cells = Level(LineRule.Tokens);
             Assert.That(cells.Count, Is.GreaterThan(LineRule.Tokens.Length * 2), "precondition: the level-2 rows are read");
             foreach (string playfulOnly in new[] { LineRule.HandInk, LineRule.HandTaper })
@@ -79,7 +80,19 @@ namespace TileStories.Tests
             Assert.IsEmpty(differences, "the theme differs from valores.md (TileStories/Theme/Import the App tab's surfaces and lines):\n" + string.Join("\n", differences));
         }
 
+        [Test]
+        public void TheThemesLevel3PicksColoursAndMeasures_EqualValoresMd_InTheFourLooks()
+        {
+            var cells = Level(ButtonStateRule.Tokens);
+            Assert.AreEqual(ButtonStateRule.Tokens.Length * SurfaceValues.Looks.Length, cells.Count, "precondition: every level-3 token is read in every look");
+            foreach (var c in cells.Where(c => c.Pick)) Assert.DoesNotThrow(() => ElementPick.Parse(c.Text), c.Token + ": a pick of known words");
+            var differences = Differences(Shipped(), cells);
+            Assert.IsEmpty(differences, "the theme differs from valores.md (TileStories/Theme/Import the App tab's surfaces and lines):\n" + string.Join("\n", differences));
+        }
+
         [TestCase(SurfaceRule.N1Face, "rgba(1,2,3,.5)")]
+        [TestCase("--ts-el-disc-cta", "raised n3 +cta")]
+        [TestCase("--ts-family-media", "#010203")]
         [TestCase(LineRule.GlintWidth, "3px")]
         [TestCase(LineRule.HaloState, "#010203")]
         public void OneChangedCell_IsADifference(string token, string planted)

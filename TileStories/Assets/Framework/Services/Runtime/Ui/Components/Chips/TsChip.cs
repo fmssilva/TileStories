@@ -1,4 +1,4 @@
-// The Chip: a filter or a suggestion, with an icon, dot or value.
+// The Chip: a filter or a suggestion, with an icon, dot or value. Level 3 (KIT-U3): it wears --ts-el-chip, on --ts-el-chip-on (+ ✓).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -39,7 +39,12 @@ namespace TileStories.Services
             _hit.AddToClassList(Block + "__hit");
             hierarchy.Add(_hit);
             RegisterCallback<GeometryChangedEvent>(_ => FitHit());
+            ButtonStates.Hook(this, Wear);
         }
+
+        public const string Pick = ButtonStateRule.PickPrefix + "chip", OnPick = Pick + "-on";
+
+        private void Wear() => ButtonStates.Wear(this, this, On ? OnPick : Pick);
 
         public float Slop => _slop;
         public float SlopX => _slopX;
@@ -62,7 +67,7 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Words { get => _words.Words; set => _words.Words = value ?? ""; }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "filter"; TsParts.Modifier(this, Block, Kinds, _kind); } }
-        [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set { EnableInClassList(Block + "--on", value); _words.Weight = value ? "bold" : "role"; } }
+        [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set { EnableInClassList(Block + "--on", value); _words.Weight = value ? "bold" : "role"; Wear(); } }
 
         [UxmlAttribute] public bool IconDisc { get => ClassListContains(Block + "--icon-disc"); set => EnableInClassList(Block + "--icon-disc", value); }
 

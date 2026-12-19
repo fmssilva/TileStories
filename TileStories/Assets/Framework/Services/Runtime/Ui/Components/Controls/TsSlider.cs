@@ -1,4 +1,5 @@
-// The Slider: Unity's Slider on the theme's tokens, its words and value above, marks below.
+// The Slider: Unity's Slider on the theme's tokens, its words and value above, marks below. Level 3 (KIT-U3): the track is sunk,
+// the fill the coloured tone, the knob raised n3 (--ts-el-slider-*); no «calha» of its own.
 using System;
 using UnityEngine.UIElements;
 
@@ -44,6 +45,18 @@ namespace TileStories.Services
             _valueText = valueText;
             Words = words;
             Value = value;
+            ButtonStates.Hook(this, Wear);
+            _slider.RegisterCallback<GeometryChangedEvent>(_ => { if (_slider.Q(className: BaseSlider<float>.fillUssClassName) is { } f && !TsSurface.Worn(f)) Wear(); });
+        }
+
+        public const string TrackPick = ButtonStateRule.PickPrefix + "slider-track", FillPick = ButtonStateRule.PickPrefix + "slider-fill", KnobPick = ButtonStateRule.PickPrefix + "slider-knob";
+
+        private void Wear()
+        {
+            var tracker = _slider.Q(className: Slider.trackerUssClassName);
+            if (tracker != null && !ButtonStates.Wear(this, tracker, TrackPick)) return;
+            if (_slider.Q(className: BaseSlider<float>.fillUssClassName) is { } fill) ButtonStates.Wear(this, fill, FillPick);
+            if (_slider.Q("knob") is { } knob) ButtonStates.Wear(this, knob, KnobPick);
         }
 
         public Slider Track => _slider;

@@ -1,4 +1,5 @@
-/* Fields (the Lab's components/fields.css): TsField, the text field and the search box with its in-field tools, clear X and message. */
+/* Fields (the Lab's components/fields.css): TsField, the text field and the search box with its in-field tools, clear X and message.
+   Level 3 (KIT-U3): the box wears its pick (--ts-el-field-*: content sunk, search over the camera raised n1, button raised n2); no face here. */
 .ts-field-group { width: 100%; }
 .ts-field {
     flex-direction: row;
@@ -6,13 +7,10 @@
     width: 100%;
     min-height: var(--ts-touch-target);
     padding: 0 var(--ts-space-2) 0 var(--ts-space-4);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-control-edge);
     border-top-left-radius: var(--ts-radius-m);
     border-top-right-radius: var(--ts-radius-m);
     border-bottom-left-radius: var(--ts-radius-m);
     border-bottom-right-radius: var(--ts-radius-m);
-    background-color: var(--ts-field-raised);
     transition-property: border-color;
     transition-duration: var(--ts-duration);
 }
@@ -44,17 +42,7 @@
 .ts-field__msg { flex-direction: row; align-items: flex-start; margin-top: var(--ts-space-1); }
 .ts-field__msg > .ts-icon { width: var(--ts-space-4); height: var(--ts-space-4); margin-right: var(--ts-space-1); color: var(--ts-danger); }
 .ts-field__msg > .ts-type { color: var(--ts-ink); margin: 0; padding: 0; white-space: normal; flex-shrink: 1; }
-.ts-field--chrome { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-glass-over-edge); border-width: var(--ts-line-width); }
-.ts-field--chrome.ts-field--material-solid { background-color: var(--ts-action-button); }
-.ts-glass-vol .ts-field--chrome > .ts-volume { display: flex; --vol: "glass"; }
-.ts-glass-vol .ts-field--chrome.ts-field--material-solid > .ts-volume { display: none; }
-.ts-style-glass .ts-over-world .ts-field--chrome { border-color: var(--ts-world-edge); }
-.ts-over-world .ts-field--chrome > .ts-volume { display: flex; --vol: "control"; }
-.ts-over-world .ts-field--chrome.ts-field--material-solid > .ts-volume { display: none; }
-.ts-field--chrome > .ts-field__glass, .ts-field--chrome .ts-icon { color: var(--ts-glass-over-ink); }
-.ts-field--chrome .unity-base-text-field__input { color: var(--ts-glass-over-ink); }
 .ts-field__input > .unity-text-field__input, .ts-field__input .unity-base-text-field__input { justify-content: center; }
-.ts-field--chrome .ts-field__input .unity-text-element--placeholder, .ts-field--chrome .ts-field__input .unity-base-text-field__input--placeholder { color: var(--ts-glass-over-ink); }
 .ts-field.ts-field--tools { padding-right: 0; }
 .ts-motion-reduced .ts-field { transition-duration: 0s; }
 
@@ -62,9 +50,6 @@
 .ts-field--button {
     width: auto;
     padding: 0 var(--ts-space-4) 0 var(--ts-space-4);
-    border-width: var(--ts-line-width);
-    border-color: var(--ts-control-edge);
-    background-color: var(--ts-sheet-open);
     border-top-left-radius: var(--ts-pill-radius);
     border-top-right-radius: var(--ts-pill-radius);
     border-bottom-left-radius: var(--ts-pill-radius);
@@ -76,9 +61,8 @@
 .ts-field__words-box { flex-shrink: 1; min-width: 0; overflow: hidden; }
 .ts-field__words { margin: 0; padding: 0; white-space: nowrap; color: var(--ts-ink); -unity-text-align: middle-left; }
 .ts-field__filter { flex-shrink: 0; width: var(--ts-icon-size); height: var(--ts-icon-size); margin-left: var(--ts-space-2); color: var(--ts-ink); }
-.ts-field--button:active, .ts-field--button.ts--pressed { scale: var(--ts-press-scale-soft) var(--ts-press-scale-soft); background-color: var(--ts-surface-2); }
-.ts-field--button.ts-field--chosen { border-width: var(--ts-chosen-border); border-color: var(--ts-accent); }
-.ts-field--chosen > .ts-field__words-box > .ts-field__words, .ts-field--chosen > .ts-field__filter { color: var(--ts-accent-text); }
+.ts-field--button:active, .ts-field--button.ts--pressed { scale: var(--ts-press-scale-soft) var(--ts-press-scale-soft); }
+.ts-field--chosen > .ts-field__words-box > .ts-field__words, .ts-field--chosen > .ts-field__filter, .ts-field--open > .ts-field__words-box > .ts-field__words, .ts-field--open > .ts-field__filter { color: var(--ts-accent-text); }
 .ts-motion-reduced .ts-field--button:active, .ts-motion-reduced .ts-field--button.ts--pressed { scale: 1 1; }
 
 .ts-field--multiline { align-items: flex-end; padding-top: 0; padding-bottom: 0; }
@@ -88,38 +72,8 @@
     white-space: normal;
     padding: var(--ts-space-3) 0 var(--ts-space-3) 0;
 }
-.ts-field--lift-raised { background-color: var(--ts-field-raised); border-color: var(--ts-clear); }
-.ts-field--lift-raised > .ts-volume { display: flex; --vol: "raised"; }
 
-.ts-style-balloons .ts-field { border-color: var(--ts-clear); background-color: var(--ts-clear); }
-.ts-style-balloons .ts-field > .ts-frame {
-    display: flex;
-    --hand: "box";
-    --hand-r: "--ts-radius-l";
-    --hand-face: var(--ts-sheet-open);
-    --hand-lip: "--ts-outline-width";
-    --hand-lip-x: "--ts-outline-width";
-    --hand-lip-col: var(--ts-shadow-hard);
-    --hand-shine: "none";
-}
-.ts-style-balloons .ts-field--search > .ts-frame { --hand: "pill"; }
-.ts-style-balloons .ts-field--button > .ts-frame { --hand: "pill"; --hand-face: var(--ts-sheet-open); }
-.ts-style-balloons .ts-field--button:active > .ts-frame, .ts-style-balloons .ts-field--button.ts--pressed > .ts-frame { --hand-face: var(--ts-surface-2); --hand-lip: "0"; --hand-lip-x: "0"; }
-.ts-style-balloons .ts-field--button.ts-field--chosen { border-color: var(--ts-clear); }
-.ts-style-balloons .ts-field--button.ts-field--chosen > .ts-frame { --hand-ink: var(--ts-accent-text); }
-.ts-style-balloons .ts-field--button.ts-field--open > .ts-frame { --hand-weight: "bold"; }
-.ts-style-balloons .ts-field--lift-raised { background-color: var(--ts-field-raised); }
-.ts-style-balloons .ts-field--lift-raised > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; --hand-shine: "none"; --hand-volume: "off"; --hand-ink: var(--ts-hand-ink-fine); --hand-weight: "nested"; }
-.ts-style-balloons .ts-field--lift-raised > .ts-volume { display: flex; --vol: "raised"; }
-.ts-surface.ts-live .ts-field.ts-field--lift-raised { background-color: var(--ts-surf-raised-n2-face); }
-.ts-surface.ts-live .ts-field.ts-field--lift-raised > .ts-volume { --vol: "nested"; }
-.ts-style-balloons .ts-field--lift-raised.ts-field--focus, .ts-style-balloons .ts-field--lift-raised.ts-field--focused { border-color: var(--ts-accent-ring); }
-.ts-style-balloons .ts-field--chrome > .ts-frame { --hand-face: var(--ts-action-button); }
-.ts-style-balloons .ts-field--chrome.ts-field--material-glass > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-ink: var(--ts-glass-over-edge); }
 .ts-style-balloons .ts-field--focus > .ts-frame, .ts-style-balloons .ts-field--focused > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-field--error > .ts-frame { --hand-ink: var(--ts-danger); }
 .ts-style-balloons .ts-field--disabled > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
-.ts-style-balloons .ts-field--chrome > .ts-field__glass, .ts-style-balloons .ts-field--chrome .ts-icon { color: var(--ts-ink); }
-.ts-style-balloons .ts-field--chrome .unity-base-text-field__input { color: var(--ts-ink); }
-.ts-style-balloons .ts-field--chrome.ts-field--material-glass > .ts-field__glass, .ts-style-balloons .ts-field--chrome.ts-field--material-glass .ts-icon { color: var(--ts-glass-over-ink); }
-.ts-style-balloons .ts-field--error, .ts-style-balloons .ts-field--chrome, .ts-style-balloons .ts-field--button { border-width: 0; }
+.ts-style-balloons .ts-field--error, .ts-style-balloons .ts-field--focus, .ts-style-balloons .ts-field--focused, .ts-style-balloons .ts-field--chrome, .ts-style-balloons .ts-field--button { border-width: 0; }

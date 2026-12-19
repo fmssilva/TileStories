@@ -14,6 +14,7 @@ namespace TileStories.Services
         private readonly HashSet<string> _missing = new();
         private readonly Dictionary<string, ThemeShadow> _shadows = new();
         private readonly Dictionary<string, ThemeFadeStops> _stops = new();
+        private readonly Dictionary<string, string> _picks = new();
 
         public ThemeResolver(params ThemeTokenSet[] sets)
         {
@@ -30,6 +31,7 @@ namespace TileStories.Services
             foreach (var token in set.tints) Lay(token, _numbers, token.value);
             foreach (var token in set.durations) Lay(token, _numbers, token.value);
             foreach (var token in set.easings) LayName(token.name, token.role, token.value.ToString());
+            foreach (var token in set.picks) Lay(token, _picks, token.value ?? "");
             foreach (var token in set.lengths)
             {
                 if (string.IsNullOrEmpty(token.name)) continue;
@@ -91,6 +93,12 @@ namespace TileStories.Services
         {
             stops = default;
             return !string.IsNullOrEmpty(token) && _stops.TryGetValue(Target(token), out stops);
+        }
+
+        public bool TryPick(string token, out string pick)
+        {
+            pick = "";
+            return !string.IsNullOrEmpty(token) && _picks.TryGetValue(Target(token), out pick);
         }
 
         public bool TryColour(string token, out Color colour)

@@ -155,9 +155,11 @@ namespace TileStories.Services
         public List<ThemeToken<ThemeFadeStops>> fadeStops = new();
         [Tooltip("A gradient's colour pair as the Lab writes it: Unity draws it as a tinted sprite, never in USS")]
         public List<ThemeToken<string>> gradients = new();
+        [Tooltip("An element's pick (U-CL KIT-U3, AT-272): the level-1 surface and level-2 marks it wears, as words (\"raised n2 chosen +cta\"); never a value, never in USS")]
+        public List<ThemeToken<string>> picks = new();
 
         public int Count => colours.Count + lengths.Count + numbers.Count + durations.Count + easings.Count + fontStyles.Count + tints.Count +
-            shadows.Count + fadeStops.Count + gradients.Count;
+            shadows.Count + fadeStops.Count + gradients.Count + picks.Count;
     }
 
     [Serializable]
