@@ -1,4 +1,4 @@
-// The Lab's hand generator (components/frames.js handShape + shapes.js shapeRing) as pure geometry: a spec in, filled polygons out.
+﻿// The Lab's hand generator (components/frames.js handShape + shapes.js shapeRing) as pure geometry: a spec in, filled polygons out.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -22,7 +22,8 @@ namespace TileStories.Services
         public int Seed;
         public Color Face, Ink, LipCol, Shine, Ring, Ground;
         public Color[] InkAlt = Array.Empty<Color>();
-        public bool Volume, OpenBottom;
+        public bool Volume, OpenBottom, Radial;
+        public double RadialRim, RadialLight;
         public bool ShineCorner;
         public HandTail Tail;
         public double[] Edge;
@@ -40,7 +41,7 @@ namespace TileStories.Services
         }
 
         public string Key() =>
-            $"{Shape}|{W:0.##}|{H:0.##}|{R:0.##}|{Seed}|{Lw:0.###}|{Lo}|{Hi}|{Breaks}|{Amp:0.##}|{Lip:0.##}|{LipDx:0.##}|{RingGap}|{Band}|{Face}|{Ink}|{LipCol}|{Ground}|{Shine}|{Ring}|{string.Join(",", InkAlt)}|{Volume}|{OpenBottom}|{ShineCorner}|{(Tail == null ? "" : $"{Tail.Side}{Tail.Pos:0.#}/{Tail.Depth}/{Tail.Inside}")}|{EdgeSide}{EdgeKey}|{Pen?.Key()}";
+            $"{Shape}|{W:0.##}|{H:0.##}|{R:0.##}|{Seed}|{Lw:0.###}|{Lo}|{Hi}|{Breaks}|{Amp:0.##}|{Lip:0.##}|{LipDx:0.##}|{RingGap}|{Band}|{Face}|{Ink}|{LipCol}|{Ground}|{Shine}|{Ring}|{string.Join(",", InkAlt)}|{Volume}|{Radial}{RadialRim:0.##}{RadialLight:0.##}|{OpenBottom}|{ShineCorner}|{(Tail == null ? "" : $"{Tail.Side}{Tail.Pos:0.#}/{Tail.Depth}/{Tail.Inside}")}|{EdgeSide}{EdgeKey}|{Pen?.Key()}";
     }
 
     public struct HandPoly
@@ -228,7 +229,11 @@ namespace TileStories.Services
             return ring;
         }
 
-        public const double BalloonPear = 0.17;
+        public const double BalloonPear = 0.7;
+        public const double BalloonNeck = 0.035;
+        public const double BalloonDrop = 0.6;
+        public const double BalloonDropPow = 1.4;
+        public const double BalloonCrown = 0.14;
 
         public static double BalloonKnotH(double h) => Math.Max(6, Math.Min(16, h * 0.14));
 
@@ -241,20 +246,20 @@ namespace TileStories.Services
 
         private static List<P> Balloon(double w, double h, double step)
         {
-            double kn = BalloonKnotH(h), bh = h - kn, cx = w / 2, rx = w / 2, ry = bh / 2.1, cy = ry, kw = Math.Max(2.6, w * 0.06);
+            double kn = BalloonKnotH(h), bh = h - kn, cx = w / 2, rx = w / 2, ry = bh / (2 + BalloonDrop + BalloonCrown), cy = ry * (1 + BalloonCrown), kw = Math.Max(2.6, w * BalloonNeck);
             int n = (int)Math.Max(40, Round(Math.PI * (rx + ry) / step));
             var outp = new List<P>(n + 6);
             for (int i = 0; i < n; i++)
             {
                 double a = -Math.PI / 2 + 2 * Math.PI * i / n, sn = Math.Sin(a), dn = Math.Max(0, sn), wk = 1 - BalloonPear * dn * (0.55 + 0.45 * dn);
-                double x = cx + rx * Math.Cos(a) * wk, y = cy + ry * sn + (dn > 0 ? ry * 0.1 * Math.Pow(dn, 5) : 0);
+                double x = cx + rx * Math.Cos(a) * wk, y = cy + ry * sn * (sn < 0 ? 1 + BalloonCrown : 1) + (dn > 0 ? ry * BalloonDrop * Math.Pow(dn, BalloonDropPow) : 0);
                 if (sn > 0.9 && Math.Abs(x - cx) < kw) continue;
                 outp.Add(new P(x, y));
             }
             int k = -1;
             for (int j = 1; j < outp.Count && k < 0; j++) if (outp[j - 1].X > cx && outp[j].X < cx && outp[j].Y > cy) k = j;
             if (k < 0) k = outp.Count / 2;
-            double yb = cy + ry * 1.1;
+            double yb = cy + ry * (1 + BalloonDrop);
             outp.InsertRange(k, new[] { new P(cx + kw, yb - 0.5), new P(cx + kw * 0.6, yb + kn * 0.35), new P(cx + kw * 1.8, h - 0.6),
                 new P(cx - kw * 1.8, h - 0.6), new P(cx - kw * 0.6, yb + kn * 0.35), new P(cx - kw, yb - 0.5) });
             return outp;
@@ -352,12 +357,44 @@ namespace TileStories.Services
                     Add(geo, Raised(G.C, up), s.Face);
                 }
                 else Add(geo, fd, s.Face);
+                if (s.Radial && s.Face.a > 0.9f) RadialShade(geo, fd, s);
             }
             if (s.Pen != null && !s.Pen.Plain) HandPenRule.Ink(geo, s, G, gaps, ink);
             else Ribbon(geo, G.C, G.W, G.Open, gaps, 0, 0, ink);
             if (s.Face.a > 0.5f) Shine(s, R, geo);
             geo.Top = (float)ot; geo.Right = (float)or; geo.Bottom = (float)ob; geo.Left = (float)ol;
             return geo;
+        }
+
+        public const int RadialRings = 32;
+        public const float RadialInner = 0.18f;
+        public const float RadialHigh = 0.38f;
+        public const float RadialLeft = 0.42f;
+        public const float RadialNeck = 0.12f;
+
+        private static void RadialShade(HandGeometry geo, Vector2[] fd, HandSpec s)
+        {
+            float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
+            foreach (var p in fd) { minX = Mathf.Min(minX, p.x); maxX = Mathf.Max(maxX, p.x); minY = Mathf.Min(minY, p.y); maxY = Mathf.Max(maxY, p.y); }
+            var c = new Vector2(Mathf.Lerp(minX, maxX, RadialLeft), Mathf.Lerp(minY, maxY, RadialHigh));
+            Color face = s.Face, shine = s.Shine.a > 0 ? s.Shine : face;
+            shine.a = 1f;
+            Color rim = Color.Lerp(face, Deep(face), (float)s.RadialRim), light = Color.Lerp(face, shine, (float)s.RadialLight);
+            rim.a = light.a = 1f;
+            Add(geo, fd, rim);
+            float neck = maxY - (maxY - minY) * RadialNeck;
+            var body = System.Array.FindAll(fd, p => p.y <= neck);
+            if (body.Length < 3) return;
+            fd = body;
+            for (int k = 1; k <= RadialRings; k++)
+            {
+                float t = k / (float)RadialRings, scale = Mathf.Lerp(1f, RadialInner, t);
+                var ring = new Vector2[fd.Length];
+                for (int i = 0; i < fd.Length; i++) ring[i] = c + (fd[i] - c) * scale;
+                Color col = t < 0.5f ? Color.Lerp(rim, face, t * 2f) : Color.Lerp(face, light, (t - 0.5f) * 2f);
+                col.a = 1f;
+                Add(geo, ring, col);
+            }
         }
 
         private static Color Fade(Color c, float share)
@@ -445,10 +482,11 @@ namespace TileStories.Services
             double wm = Math.Max(1.6, Math.Min(Math.Min(w, hh) * 0.1, 7));
             if (s.Shape == HandShapeKind.Circle || s.Shape == HandShapeKind.Balloon)
             {
-                if (s.Shape == HandShapeKind.Balloon) h = (h - BalloonKnotH(h)) / 1.05;
+                if (s.Shape == HandShapeKind.Balloon) h = (h - BalloonKnotH(h)) * 2 * (1 + BalloonCrown) / (2 + BalloonDrop + BalloonCrown);
                 double k = s.ShineCorner ? 0.8 : 0.64, rx = w / 2 * k, ry = h / 2 * k, a0 = (198 + R() * 18) * Math.PI / 180, a1 = a0 + (48 + R() * 26) * Math.PI / 180;
                 for (int i = 0; i <= 12; i++) { double a = a0 + (a1 - a0) * i / 12; pts.Add(new[] { w / 2 + rx * Math.Cos(a), h / 2 + ry * Math.Sin(a) }); }
-                if (s.ShineCorner) wm = Math.Max(1.6, s.Lw * 0.6);
+                if (s.Shape == HandShapeKind.Balloon) wm = Math.Max(1.6, Math.Min(w, h) * 0.045);
+                else if (s.ShineCorner) wm = Math.Max(1.6, s.Lw * 0.6);
             }
             else
             {

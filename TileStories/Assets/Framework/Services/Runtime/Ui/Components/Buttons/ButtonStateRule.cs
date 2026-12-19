@@ -44,7 +44,7 @@ namespace TileStories.Services
 
         public static readonly string[] PickNames =
         {
-            "disc-normal", "disc-light", "disc-coloured", "disc-chosen", "disc-cta", "disc-cta-chosen", "chevron-accent", "chevron-cta",
+            "disc-normal", "disc-light", "disc-coloured", "disc-chosen", "disc-cta", "disc-cta-chosen", "disc-path", "chevron-accent", "chevron-cta",
             "button-main", "button-glass", "button-tonal", "button-positive", "chip", "chip-on", "field-button", "field-search", "field-content",
             "segmented-well", "segmented-key", "switch-track", "switch-on", "switch-knob", "slider-track", "slider-fill", "slider-knob",
             "azu", "dot", "status-disc", "period-key", "period-key-on", "badge", "progress-track", "progress-fill",

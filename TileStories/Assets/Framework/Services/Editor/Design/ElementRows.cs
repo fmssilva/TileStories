@@ -30,7 +30,7 @@ namespace TileStories.Editor
 
         public static readonly string[] PickRows =
         {
-            "disc-normal", "disc-light", "disc-coloured", "disc-chosen", "disc-cta", "disc-cta-chosen", "chevron-accent", "chevron-cta",
+            "disc-normal", "disc-light", "disc-coloured", "disc-chosen", "disc-cta", "disc-cta-chosen", "disc-path", "chevron-accent", "chevron-cta",
             "button-main", "button-glass", "button-tonal", "button-positive", "field-button", "field-search", "field-content",
             "segmented-well", "segmented-key", "switch-track", "switch-on", "switch-knob", "slider-track", "slider-fill", "slider-knob",
             "chip", "chip-on", "dot", "status-disc", "period-key", "period-key-on", "badge", "progress-track", "progress-fill",
@@ -122,6 +122,7 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "disc-chosen")]
         [EditorRow(Prefix + "disc-cta")]
         [EditorRow(Prefix + "disc-cta-chosen")]
+        [EditorRow(Prefix + "disc-path")]
         [EditorRow(Prefix + "chevron-accent")]
         [EditorRow(Prefix + "chevron-cta")]
         [EditorRow(Prefix + "button-main")]
@@ -183,7 +184,7 @@ namespace TileStories.Editor
             };
         }
 
-        private static (string Theme, string Mode, string Style) Scope(EditorPartContext ctx, EditorIndex.Row row, ThemeAsset asset)
+        internal static (string Theme, string Mode, string Style) Scope(EditorPartContext ctx, EditorIndex.Row row, ThemeAsset asset)
         {
             var table = asset.ToTable();
             string theme = ctx.Scope.Theme != "" ? ctx.Scope.Theme : table.Themes.FirstOrDefault() ?? "";

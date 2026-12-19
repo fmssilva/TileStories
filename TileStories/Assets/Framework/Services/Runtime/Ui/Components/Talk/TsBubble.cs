@@ -1,4 +1,5 @@
-// The Bubble: the guide's signed tip, a tail down, its actions.
+// The Bubble: the guide's signed tip, a tail down, its actions. Level 4 (U4B, DC-288): a flat chat message wears its pick, the visitor's
+// smooth in the accent, the Azu's a smooth tone beside it (no outline on either).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -52,6 +53,7 @@ namespace TileStories.Services
             Who = who;
             Tail = tail;
             RegisterCallback<GeometryChangedEvent>(_ => PlaceRoughTail());
+            ButtonStates.Hook(this, Face);
         }
 
         public override VisualElement contentContainer => _actions;
@@ -77,8 +79,8 @@ namespace TileStories.Services
         [UxmlAttribute] public string Tail { get => _tailSide; set { _tailSide = Array.IndexOf(Tails, value) >= 0 ? value : "none"; TsParts.Option(this, Block, "tail", Tails, _tailSide); PlaceRoughTail(); } }
 
         [UxmlAttribute] public bool Unsigned { get => ClassListContains(Block + "--unsigned"); set => EnableInClassList(Block + "--unsigned", value); }
-        [UxmlAttribute] public bool Mine { get => ClassListContains(Block + "--mine"); set => EnableInClassList(Block + "--mine", value); }
-        [UxmlAttribute] public bool Note { get => ClassListContains(Block + "--note"); set { EnableInClassList(Block + "--note", value); ShowWords(); } }
+        [UxmlAttribute] public bool Mine { get => ClassListContains(Block + "--mine"); set { EnableInClassList(Block + "--mine", value); Face(); } }
+        [UxmlAttribute] public bool Note { get => ClassListContains(Block + "--note"); set { EnableInClassList(Block + "--note", value); ShowWords(); Face(); } }
 
         public Texture2D Picture
         {
@@ -92,7 +94,13 @@ namespace TileStories.Services
         }
         private Texture2D _pictureTexture;
 
-        [UxmlAttribute] public bool Flat { get => ClassListContains(Block + "--flat"); set => EnableInClassList(Block + "--flat", value); }
+        [UxmlAttribute] public bool Flat { get => ClassListContains(Block + "--flat"); set { EnableInClassList(Block + "--flat", value); Face(); } }
+
+        private void Face()
+        {
+            if (Mine) TsSurface.Wear(this, ComponentPicks.Of(this, ComponentPicks.BubbleMine), "m");
+            else if (Flat || Note) TsSurface.Wear(this, ComponentPicks.Of(this, ComponentPicks.BubbleGuide), "m");
+        }
         private void ShowWords() => _words.Role = Note ? "caption" : "body";
 
         private void PlaceRoughTail()

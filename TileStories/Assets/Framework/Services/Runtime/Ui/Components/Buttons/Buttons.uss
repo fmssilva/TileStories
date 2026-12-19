@@ -1,4 +1,4 @@
-/* Buttons (the Lab's components/buttons.css): TsButton and TsIconButton on the theme's tokens only. */
+﻿/* Buttons (the Lab's components/buttons.css): TsButton and TsIconButton on the theme's tokens only. */
 .ts-btn {
     flex-direction: row;
     align-items: center;
@@ -36,6 +36,9 @@
 }
 
 .ts-btn--text { min-width: 0; padding: 0 var(--ts-space-2); }
+.ts-btn--tight { padding-left: var(--ts-space-2); padding-right: var(--ts-space-2); }
+.ts-btn--wrap { height: auto; min-height: var(--ts-touch-target); padding-top: var(--ts-space-1); padding-bottom: var(--ts-space-1); }
+.ts-btn--wrap > .ts-btn__words { white-space: normal; }
 
 .ts-btn--s { height: var(--ts-button-height-s); padding: 0 var(--ts-space-4); }
 .ts-btn--full { width: 100%; height: auto; min-height: var(--ts-touch-target); white-space: normal; padding-top: var(--ts-space-1); padding-bottom: var(--ts-space-1); }
@@ -196,7 +199,7 @@
     --hand-lip-x: "--ts-outline-width";
     --hand-lip-col: var(--ts-shadow-hard);
 }
-.ts-ibtn--face-balloon > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-mat-balloon); }
+.ts-ibtn--face-balloon > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-mat-balloon); --hand-weight: "bold"; --hand-shine: "corner"; --hand-volume: "radial"; }
 .ts-ibtn--face-balloon > .ts-ibtn__disc {
     width: var(--ts-fullballoon-w);
     height: var(--ts-fullballoon-h);

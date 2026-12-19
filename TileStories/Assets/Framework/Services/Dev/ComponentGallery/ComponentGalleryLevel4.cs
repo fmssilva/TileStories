@@ -8,13 +8,10 @@ namespace TileStories.DevTools
 {
     public static class ComponentGalleryLevel4
     {
-        // The bar's room above its edge (--ts-navbar-room): the chosen disc rises into it
         public const float BarRoom = 26f;
 
-        // The screen's width and the bar's inset (--ts-navbar-inset)
         private const float Width = 390f, Inset = 10f;
 
-        // The card bar's sections, the print's list (navbar §1; Architect: Guide · About · Stories · Media · Games · Visit)
         public static readonly (string words, string icon, string group)[] Sections =
             { ("About", "info", "about"), ("Stories", "book", "stories"), ("Media", "image", "media"), ("Games", "star", "play"), ("Visit", "pin", "visit") };
 
@@ -44,7 +41,6 @@ namespace TileStories.DevTools
         private static TsNavBar Bar(string name, float x, float y, float w, List<TsNavBar.ItemLook> items, int chosen, int lit)
         {
             var bar = new TsNavBar { name = name };
-            // - across the screen: the bar's own inset (--ts-navbar-inset) keeps its sides, as on a page
             bar.style.position = Position.Absolute;
             bar.style.left = x - Inset;
             bar.style.right = Width - x - w - Inset;
@@ -58,7 +54,6 @@ namespace TileStories.DevTools
             return bar;
         }
 
-        // The top bar at the print's place: close · title · map · more on level 1's top band, the search row under it (field + bare filter, gear, scan)
         public static TsTopBar TopBar(float width)
         {
             var top = new TsTopBar(() => { }, null, null) { name = "topbar" };
@@ -76,7 +71,6 @@ namespace TileStories.DevTools
             return top;
         }
 
-        // The sub-row at the print's place (sub-row-looks): its line with the close chevron, kinds, a well of three years
         public static SubRowView SubRow(float x, float y, float w)
         {
             var row = new SubRowView { Shown = true, name = "subrow" };
@@ -94,7 +88,6 @@ namespace TileStories.DevTools
 
         public const float SubRowAt = 515f;
 
-        // The command rows at the print's place (comandos-looks): back · play · forward · time · captions over film · wand · map (CTA) · expand
         public static TsCommandRows Commands(float x, float y, float w)
         {
             var commands = new TsCommandRows { name = "commands", Form = TsCommandRows.Floors };
@@ -115,8 +108,6 @@ namespace TileStories.DevTools
 
         public const float CommandsAt = 706f;
 
-        // The filters panel's body: the kit sub-row in its panel-head form (as Media's GalleryFilterBar) -- kinds, the era keys, the year
-        // points (1755 chosen, its day open under it: the second line, AT-255)
         public static SubRowView Rows(string[] icons, string[] words, string[] eras, string[] years)
         {
             var rows = new SubRowView { Shown = true, Head = true, name = "rows" };
@@ -131,10 +122,54 @@ namespace TileStories.DevTools
             return rows;
         }
 
-        // The bar's row centre meets the level-3 discs' (14 + 42 / 2) with its 48 row
         public const float TopAt = 11f;
 
-        // The parts the level-4 screen lacks, at the prints' places (D5): the main bar closed and open, the card bar with each end chosen
+        public static TsNotice Notice(float x, float y, float w, string name = "notice", string status = "warn", string icon = "offline",
+            string title = "You're offline", string sub = "The wall still works.", params string[] acts)
+        {
+            var notice = new TsNotice(title, "system", status) { name = name, Sub = sub, Icon = icon };
+            foreach (string a in acts.Length == 0 ? new[] { "OK" } : acts) if (a != "") notice.AddAction(a, () => { });
+            if (acts.Length == 1 && acts[0] == "") notice.Closed = () => { };
+            notice.Below = acts.Length > 1;
+            notice.style.position = Position.Absolute;
+            notice.style.left = x;
+            notice.style.top = y;
+            notice.style.width = w;
+            return notice;
+        }
+
+        public static VisualElement Messages(VisualElement screen)
+        {
+            screen.Add(Notice(10f, 40f, 370f, "notice-ok"));
+            screen.Add(Notice(10f, 104f, 370f, "notice-close", "ok", "check", "Back online", "And what waited was sent.", ""));
+            screen.Add(Notice(10f, 168f, 370f, "notice-two", "warn", "scan", "Lost the wall", "Step back and point at the tiles again.", "Use the wall photo", "Try again"));
+            screen.Add(Notice(10f, 284f, 370f, "notice-info", "info", "download", "Take the visit with you?", "50 MB · every picture and sound.", "Not now", "Download"));
+            var toast = new TsNotice("Saved to your visit", "toast") { name = "toast" };
+            toast.style.position = Position.Absolute;
+            toast.style.left = 60f;
+            toast.style.top = 400f;
+            screen.Add(toast);
+            var paper = new TsScreen("page") { name = "transfer-paper", pickingMode = PickingMode.Ignore };
+            paper.style.position = Position.Absolute;
+            paper.style.left = 0f;
+            paper.style.right = 0f;
+            paper.style.top = 446f;
+            paper.style.bottom = 0f;
+            screen.Add(paper);
+            for (int i = 0; i < 2; i++)
+            {
+                var transfer = new TsTransfer("Downloads") { name = "transfer-" + i, Note = "Every picture, 3D and sound, so the visit works without a network." };
+                if (i == 0) transfer.Show(TsTransfer.None, "The visit · 50 MB", "Not on your phone yet", 0f, "Download");
+                else transfer.Show(TsTransfer.Loading, "The visit · 50 MB", "Downloading… 40 %", 0.4f);
+                transfer.style.position = Position.Absolute;
+                transfer.style.left = 10f;
+                transfer.style.top = 456f + 184f * i;
+                transfer.style.width = 370f;
+                screen.Add(transfer);
+            }
+            return screen;
+        }
+
         public static VisualElement Parts(VisualElement screen)
         {
             screen.Add(MainBar(10f, 40f, 370f, false, "main-closed"));

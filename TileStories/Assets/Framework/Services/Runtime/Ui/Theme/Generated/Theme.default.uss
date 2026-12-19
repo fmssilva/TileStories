@@ -189,10 +189,26 @@
     --ts-size-stat: 34px;
     --ts-size-ornament: 64px;
     --ts-radius-card: var(--ts-radius-m);
-    --ts-fullballoon-w: 44px;
-    --ts-fullballoon-h: 54px;
+    --ts-fullballoon-w: 53px;
+    --ts-fullballoon-h: 66px;
     --ts-fullballoon-foot: 8px;
     --ts-fullballoon-icon: 24px;
+    /* U4B the On-tap's big balloon (V12 balao print) */
+    --ts-fullballoon-big-w: 236px;
+    /* U4B the On-tap's big balloon (V12 balao print) */
+    --ts-fullballoon-mid-w: 100px;
+    /* U4B the On-tap's big balloon (V12 balao print) */
+    --ts-fullballoon-mid-h: 132px;
+    /* U4B the On-tap's big balloon (V12 balao print) */
+    --ts-fullballoon-big-h: 310px;
+    /* U4B the On-tap's big balloon (V12 balao print) */
+    --ts-fullballoon-big-foot: 22px;
+    /* U4B the place's picture disc on the big balloon's shoulder (balao print) */
+    --ts-fullballoon-thumb: 64px;
+    /* U4B the place's picture disc on the big balloon's shoulder (balao print) */
+    --ts-fullballoon-thumb-in: -14px;
+    /* U4B the place's anchor disc at the string's foot (balao print) */
+    --ts-fullballoon-anchor: 52px;
     /* AT-79 (DC-94) the Sub-row close at 26 pt */
     --ts-subrow-close: 26px;
     --ts-subrow-close-icon: 16px;
@@ -1447,7 +1463,7 @@
     --ts-mat-paper-ink-2: rgb(46, 59, 120);
     --ts-mat-paper-eye: rgb(168, 67, 26);
     --ts-mat-paper-frame: rgb(255, 253, 243);
-    --ts-mat-paper-tape: rgba(246, 220, 140, 0.78);
+    --ts-mat-paper-tape: rgba(246, 220, 140, 0.94);
     --ts-mat-brass: rgb(241, 220, 156);
     --ts-mat-brass-2: rgb(138, 100, 32);
     --ts-ontap-disc-rim: var(--ts-pal-glass-stone-950);
@@ -1691,10 +1707,18 @@
     --ts-size-stat: 34px;
     --ts-size-ornament: 64px;
     --ts-radius-card: var(--ts-radius-m);
-    --ts-fullballoon-w: 44px;
-    --ts-fullballoon-h: 54px;
+    --ts-fullballoon-w: 53px;
+    --ts-fullballoon-h: 66px;
     --ts-fullballoon-foot: 8px;
     --ts-fullballoon-icon: 24px;
+    --ts-fullballoon-big-w: 236px;
+    --ts-fullballoon-mid-w: 100px;
+    --ts-fullballoon-mid-h: 132px;
+    --ts-fullballoon-big-h: 310px;
+    --ts-fullballoon-big-foot: 22px;
+    --ts-fullballoon-thumb: 64px;
+    --ts-fullballoon-thumb-in: -14px;
+    --ts-fullballoon-anchor: 52px;
     --ts-subrow-close: 26px;
     --ts-subrow-close-icon: 16px;
     --ts-subrow-kind-pad-top: 5px;
@@ -2428,7 +2452,7 @@
     --ts-mat-paper-ink-2: rgb(227, 224, 211);
     --ts-mat-paper-eye: rgb(246, 197, 82);
     --ts-mat-paper-frame: rgb(107, 74, 42);
-    --ts-mat-paper-tape: rgba(246, 220, 140, 0.7);
+    --ts-mat-paper-tape: rgba(246, 220, 140, 0.94);
     --ts-mat-brass: rgb(231, 207, 138);
     --ts-mat-brass-2: rgb(160, 122, 44);
     --ts-ontap-disc-rim: rgba(255, 255, 255, 0.3);
@@ -2643,6 +2667,7 @@
     --ts-family-media: rgb(19, 64, 128);
     --ts-family-play: rgb(126, 31, 23);
     --ts-family-visit: rgb(15, 74, 36);
+    --ts-line-dash: rgba(255, 255, 255, 0.92);
     --ts-glow-ring-w: 2px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2808,6 +2833,7 @@
     --ts-family-media: rgb(166, 198, 244);
     --ts-family-play: rgb(246, 166, 158);
     --ts-family-visit: rgb(146, 216, 162);
+    --ts-line-dash: rgba(255, 255, 255, 0.92);
     --ts-glow-ring-w: 1.5px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2982,7 +3008,7 @@
     --ts-mat-paper-ink-2: var(--ts-pal-balloons-blue-650);
     --ts-mat-paper-eye: var(--ts-pal-balloons-orange-600);
     --ts-mat-paper-frame: var(--ts-pal-balloons-stone-50-c);
-    --ts-mat-paper-tape: rgba(246, 220, 140, 0.78);
+    --ts-mat-paper-tape: rgba(246, 220, 140, 0.94);
     --ts-mat-brass: rgb(241, 220, 156);
     --ts-mat-brass-2: rgb(138, 100, 32);
     --ts-ontap-disc-rim: rgba(0, 0, 0, 0);
@@ -3061,6 +3087,7 @@
     --ts-family-media: rgb(19, 64, 128);
     --ts-family-play: rgb(126, 31, 23);
     --ts-family-visit: rgb(15, 74, 36);
+    --ts-line-dash: rgba(255, 255, 255, 0.92);
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 1.6px;
     --ts-hand-nested: 1.3px;
@@ -3125,6 +3152,8 @@
     --ts-glow-drop-2: 7;
     --ts-glow-drop-2-a: 0.42;
     --ts-hand-lo: 0.6;
+    --ts-hand-radial-rim: 0.3;
+    --ts-hand-radial-light: 0.16;
     --ts-hand-hi: 1.4;
     --ts-hand-swell: 1.4;
     --ts-hand-corner-thin: 0.55;
@@ -3212,7 +3241,7 @@
     --ts-mat-paper-ink-2: rgb(227, 224, 211);
     --ts-mat-paper-eye: var(--ts-pal-balloons-gold-350);
     --ts-mat-paper-frame: rgb(107, 74, 42);
-    --ts-mat-paper-tape: rgba(246, 220, 140, 0.7);
+    --ts-mat-paper-tape: rgba(246, 220, 140, 0.94);
     --ts-mat-brass: rgb(231, 207, 138);
     --ts-mat-brass-2: rgb(160, 122, 44);
     --ts-ontap-disc-rim: rgba(0, 0, 0, 0);
@@ -3310,6 +3339,7 @@
     --ts-family-media: rgb(169, 201, 246);
     --ts-family-play: rgb(248, 170, 159);
     --ts-family-visit: rgb(154, 221, 170);
+    --ts-line-dash: rgba(255, 255, 255, 0.92);
     --ts-glow-ring-w: 1.5px;
     --ts-hand-normal: 1.6px;
     --ts-hand-nested: 1.3px;
@@ -3375,6 +3405,8 @@
     --ts-glow-drop-2: 7;
     --ts-glow-drop-2-a: 0.32;
     --ts-hand-lo: 0.6;
+    --ts-hand-radial-rim: 0.3;
+    --ts-hand-radial-light: 0.16;
     --ts-hand-hi: 1.4;
     --ts-hand-swell: 1.4;
     --ts-hand-corner-thin: 0.55;

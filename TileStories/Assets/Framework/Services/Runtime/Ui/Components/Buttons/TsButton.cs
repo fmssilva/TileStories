@@ -1,5 +1,6 @@
-// The Button: main, tonal, glass, outline (hairline or bold), text, soft, positive or CTA. Its face wears the kind's level-3 pick (KIT-U3).
+﻿// The Button: main, tonal, glass, outline (hairline or bold), text, soft, positive or CTA. Its face wears the kind's level-3 pick (KIT-U3).
 using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -30,7 +31,28 @@ namespace TileStories.Services
             Presses(this);
             HookState();
             TsParts.Pill(this);
+            RegisterCallback<GeometryChangedEvent>(_ => Fit());
         }
+
+        public const string TightClass = Block + "--tight", WrapClass = Block + "--wrap";
+
+        private void Fit()
+        {
+            float box = layout.width;
+            if (float.IsNaN(box) || box <= 0f || _words.text.Length == 0) return;
+            float side = KitTheme.Number("--ts-button-pad"), tight = KitTheme.Number("--ts-space-2");
+            float icon = _icon != null && _icon.parent == this ? _icon.layout.width + _icon.resolvedStyle.marginRight : 0f;
+            float need = _words.MeasureTextSize(_words.text, 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x + icon;
+            bool narrow = need + 2f * side > box, wrap = need + 2f * tight > box;
+            if (narrow != ClassListContains(TightClass)) EnableInClassList(TightClass, narrow);
+            if (wrap != ClassListContains(WrapClass)) EnableInClassList(WrapClass, wrap);
+        }
+
+        private float Slop => float.IsNaN(layout.height) ? 0f : Mathf.Max(0f, (UIAccessibility.MinTapTarget - layout.height) / 2f);
+        public float TouchHeight => layout.height + 2f * Slop;
+
+        public override bool ContainsPoint(Vector2 localPoint) =>
+            localPoint.x >= 0f && localPoint.x <= layout.width && localPoint.y >= -Slop && localPoint.y <= layout.height + Slop;
 
         [UxmlAttribute] public string Words { get => _words.Words; set => _words.Words = value ?? ""; }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Pick(Kinds, value, "main"); TsParts.Modifier(this, Block, Kinds, _kind); ShowState(); } }
@@ -83,6 +105,9 @@ namespace TileStories.Services
             ShowCheck();
         }
 
+        private string _ownPick;
+        public string OwnPick { get => _ownPick; set { _ownPick = string.IsNullOrEmpty(value) ? null : value; ShowState(); } }
+
         private bool Worn(ButtonStateRule.State state, bool check)
         {
             ButtonStates.Mark(this, Block, state);
@@ -93,7 +118,7 @@ namespace TileStories.Services
                 return true;
             }
             var more = (ButtonStateRule.Lit(state) ? LineMark.Cta : LineMark.None) | (check ? LineMark.Chosen : LineMark.None);
-            return ButtonStates.Wear(this, this, ButtonStateRule.ButtonPick(_kind), _kind == "positive" ? TsSurface.OkHue : null,
+            return ButtonStates.Wear(this, this, _ownPick ?? ButtonStateRule.ButtonPick(_kind), _kind == "positive" ? TsSurface.OkHue : null,
                 _kind == "text" ? TsSurface.AccentInk : null, more, "round", ButtonStateRule.Strong(state));
         }
 

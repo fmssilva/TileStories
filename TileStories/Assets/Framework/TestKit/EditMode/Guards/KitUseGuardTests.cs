@@ -350,9 +350,11 @@ namespace TileStories.Editor.Tests
         }
 
         [TestCase("_band.style.backgroundColor = face;")]
+        [TestCase("KitPaint.Face(_band, face);")]
         [TestCase("var c = new Color(0.2f, 0.2f, 0.2f, 1f);")]
         [TestCase("p.fillColor = _fill;")]
         [TestCase("_title.style.opacity = 0.6f;")]
+        [TestCase("private static readonly CustomStyleProperty<Color> Shine = new(\"--ts-open-row-shine\");")]
         public void APlantedComponentPaint_TurnsG_E_Red(string line)
         {
             string path = KitUseGuardSpec.ComponentOwners[0];
@@ -371,6 +373,68 @@ namespace TileStories.Editor.Tests
             string path = rule.Contains("{") ? KitUseGuardSpec.ComponentOwners[7] : KitUseGuardSpec.ComponentOwners[0];
             string text = File.ReadAllText(path);
             Assert.AreEqual(KitUseGuardSpec.ComponentLooks(path, text).Count, KitUseGuardSpec.ComponentLooks(path, text + "\n" + rule + "\n").Count, rule);
+        }
+
+        private static string Owner(string tail) => KitUseGuardSpec.ComponentOwners.First(p => p.EndsWith(tail));
+
+        [TestCase(".ts-message { background-color: var(--ts-surf-raised-n1-face); }")]
+        [TestCase(".ts-bubble--mine { border-color: var(--ts-accent); }")]
+        [TestCase(".ts-choice__opt--on { border-width: var(--ts-chosen-border); }")]
+        [TestCase(".ts-full-balloon__thumb { border-width: var(--ts-notice-gap); }")]
+        [TestCase(".ts-mini { opacity: var(--ts-alpha-faint); }")]
+        [TestCase(".ts-timeline__card { opacity: 0.5; }")]
+        [TestCase(".ts-open-row__plate { -unity-background-image-tint-color: var(--ts-avatar-track-alpha); }")]
+        public void APlantedLevel4Look_TurnsG_E_Red(string rule)
+        {
+            foreach (string path in new[] { Owner("Messages.uss"), Owner("Talk.uss"), Owner("Timeline.uss") })
+            {
+                string text = File.ReadAllText(path);
+                Assert.AreEqual(KitUseGuardSpec.ComponentLooks(path, text).Count + 1, KitUseGuardSpec.ComponentLooks(path, text + "\n" + rule + "\n").Count, path + ": " + rule);
+            }
+        }
+
+        [TestCase(".ts-message__close { border-width: var(--ts-line-outline-chosen-width); }")]
+        [TestCase(".ts-message { border-left-width: var(--ts-notice-bar); }")]
+        [TestCase(".ts-full-balloon__thumb { border-width: var(--ts-fullballoon-ring); }")]
+        [TestCase(".ts-choice__opt { border-width: var(--ts-space-1); }")]
+        [TestCase(".ts-mini { opacity: var(--ts-surf-disabled-alpha); }")]
+        [TestCase(".ts-timeline__ring { opacity: 1; }")]
+        [TestCase(".ts-open-row__plate { opacity: var(--ts-avatar-ripple-near-alpha); }")]
+        [TestCase(".ts-bubble { background-color: var(--ts-clear); }")]
+        [TestCase(".ts-vrec__wave { opacity: var(--ts-alpha-faint); }")]
+        public void ALevel4MeasureOrReset_LeavesG_E_Green(string rule)
+        {
+            string path = Owner("Talk.uss");
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(KitUseGuardSpec.ComponentLooks(path, text).Count, KitUseGuardSpec.ComponentLooks(path, text + "\n" + rule + "\n").Count, rule);
+        }
+
+        [Test]
+        public void EveryKeptComponentToken_SaysWhyAndWhen()
+        {
+            var bad = KitUseGuardSpec.ComponentKeptTokens.Where(k => !k.Key.StartsWith("--ts-") || !System.Text.RegularExpressions.Regex.IsMatch(k.Value, @"\bU\d|\bKIT-U\d"))
+                .Select(k => k.Key).ToList();
+            Assert.IsEmpty(bad, "a named exception names its token family, its reason and its round:\n" + string.Join("\n", bad));
+        }
+
+        [Test, Category("Core")]
+        public void NoRuntimeFile_PaintsAFace_WithKitPaint()
+        {
+            var files = Files();
+            Assert.Greater(files.Count, 300, "precondition: the runtime's C# was read");
+            var hits = files.SelectMany(f => KitUseGuardSpec.KitPaintFaces(f.path, f.text)).ToList();
+            Assert.IsEmpty(hits, "KitPaint.Face is gone (KIT-U4B F): wear the face's pick (TsSurface.Wear with the family hue, ComponentPicks.Wear):\n" + string.Join("\n", hits));
+        }
+
+        [TestCase("Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs", "KitPaint.Face(this, face);", 1)]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "TileStories.Services.KitPaint.Face (x, c);", 1)]
+        [TestCase("Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs", "// KitPaint.Face(this, face);", 0)]
+        [TestCase("Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs", "var s = \"KitPaint.Face(\";", 0)]
+        [TestCase("Assets/Framework/Services/Runtime/Ui/Components/Messages/TsNotice.cs", "KitPaint.Ink(this, ink);", 0)]
+        public void APlantedKitPaintFace_IsCounted(string path, string line, int expected)
+        {
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(KitUseGuardSpec.KitPaintFaces(path, text).Count + expected, KitUseGuardSpec.KitPaintFaces(path, text + "\n" + line + "\n").Count, line);
         }
 
         [Test]

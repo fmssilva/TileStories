@@ -1,8 +1,4 @@
 /* The Full balloon (FullBalloonView, App tab 1.2.4, AT-23/26/33): its line in the balloon's skin (OT-19/58: the balloon's face, a fine edge in the outline ink; light a cream line edged navy, dark a blue line edged cream, as the OT5 prints), the pear on a button's disc (an icon button in the balloon: 4 */
-.ts-full-balloon {
-    --ts-full-balloon-line: var(--ts-mat-balloon);
-    --ts-full-balloon-halo: var(--ts-outline);
-}
 .ts-full-balloon, .ts-full-balloon__line { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-full-balloon__body > .ts-frame {
     display: flex;
@@ -16,11 +12,22 @@
     padding: 0;
     margin: 0;
 }
-.ts-full-balloon__words.ts-full-balloon__words--ink { color: var(--ts-ink); }
-.ts-full-balloon__words.ts-full-balloon__words--role-story { color: var(--ts-role-story-ink); }
-.ts-full-balloon__words.ts-full-balloon__words--role-guide { color: var(--ts-role-guide-ink); }
-.ts-full-balloon__words.ts-full-balloon__words--role-save { color: var(--ts-role-save-ink); }
-.ts-full-balloon__words.ts-full-balloon__words--role-media { color: var(--ts-role-media-ink); }
-.ts-full-balloon__words.ts-full-balloon__words--role-play { color: var(--ts-role-play-ink); }
-.ts-full-balloon__words.ts-full-balloon__words--role-saved { color: var(--ts-role-saved-ink); }
-.ts-full-balloon__words.ts-full-balloon__words--role-destructive { color: var(--ts-role-destructive-ink); }
+.ts-full-balloon__tape { justify-content: center; }
+.ts-full-balloon--mid .ts-ibtn--face-balloon > .ts-ibtn__disc { width: var(--ts-fullballoon-mid-w); height: var(--ts-fullballoon-mid-h); }
+.ts-full-balloon--big .ts-ibtn--face-balloon > .ts-ibtn__disc { width: var(--ts-fullballoon-big-w); height: var(--ts-fullballoon-big-h); padding-bottom: var(--ts-fullballoon-big-foot); }
+.ts-full-balloon--big .ts-ibtn--face-balloon > .ts-ibtn__disc > .ts-icon { display: none; }
+.ts-full-balloon__inside { position: absolute; left: 0; right: 0; top: 0; bottom: var(--ts-fullballoon-big-foot); align-items: center; justify-content: center; }
+.ts-full-balloon__eyebrow { padding: 0; margin: 0; -unity-text-align: middle-center; }
+.ts-full-balloon__eyebrow-row { flex-direction: row; align-items: center; justify-content: center; }
+.ts-full-balloon__eyebrow-icon { width: var(--ts-size-eyebrow); height: var(--ts-size-eyebrow); margin-right: var(--ts-space-1); }
+.ts-full-balloon__thumb { position: absolute; left: var(--ts-fullballoon-thumb-in); top: var(--ts-fullballoon-thumb-in); width: var(--ts-fullballoon-thumb); height: var(--ts-fullballoon-thumb); border-top-left-radius: var(--ts-radius-round); border-top-right-radius: var(--ts-radius-round); border-bottom-left-radius: var(--ts-radius-round); border-bottom-right-radius: var(--ts-radius-round); -unity-background-scale-mode: scale-and-crop; }
+.ts-full-balloon__thumb > .ts-frame { display: flex; --hand: "circle"; --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-weight: "bold"; }
+.ts-full-balloon__name-tape { background-color: var(--ts-mat-paper-tape); }
+.ts-full-balloon__name-tape > .ts-frame { display: flex; --hand: "box"; --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-weight: "nested"; }
+.ts-app.ts-mode-light .ts-full-balloon .ts-full-balloon__name { color: var(--ts-ink); }
+.ts-app.ts-mode-dark .ts-full-balloon .ts-full-balloon__name { color: var(--ts-bg); }
+.ts-full-balloon__name-tape { max-width: 80%; margin-top: var(--ts-space-3); padding: var(--ts-space-1) var(--ts-space-3); }
+.ts-full-balloon__name { padding: 0; margin: 0; white-space: normal; -unity-text-align: middle-left; }
+.ts-full-balloon__anchor { width: var(--ts-fullballoon-anchor); height: var(--ts-fullballoon-anchor); align-items: center; justify-content: center; }
+.ts-full-balloon__anchor > .ts-frame { display: flex; --hand: "circle"; --hand-weight: "bold"; --hand-face: var(--ts-clear); }
+.ts-full-balloon__anchor-icon { width: var(--ts-fullballoon-icon); height: var(--ts-fullballoon-icon); }

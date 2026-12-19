@@ -108,7 +108,8 @@
   "U-CL-U1",
   "U-CL-U2",
   "U-CL-U3",
-  "U-CL-U4A"
+  "U-CL-U4A",
+  "U-CL-U4B"
  ],
  "indexParts": [
   "ap:look",
@@ -116,6 +117,7 @@
   "ap:lines",
   "ap:elements",
   "ap:bars-rows",
+  "ap:messages-guide",
   "ap:motion",
   "ap:type",
   "ap:frames",
@@ -2995,6 +2997,67 @@
          ]
         },
         {
+         "id": "app.design-system.elements.disc-path",
+         "name": "Path disc",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The path's disc (the edge arrow to a place off the screen): filled in the CTA gold, its icon dark. Pick a surface per theme and mode.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
          "id": "app.design-system.elements.chevron-accent",
          "name": "Chevron, accent line",
          "kind": "row",
@@ -5576,6 +5639,1089 @@
          "block": "U-CL-U4A",
          "mark": "new (round U-CL KIT-U4A)",
          "default": "components"
+        }
+       ]
+      },
+      {
+       "id": "app.design-system.messages-guide",
+       "number": "1.2.16",
+       "name": "Messages and Guide",
+       "scope": "app",
+       "role": "[D]",
+       "owner": "services",
+       "status": "decided",
+       "sub": "level 4: the notices, the Guide panel and chat, the choice cards, the mini, the transfers, the balloon and the open row pick their surfaces",
+       "help": "A message or a Guide part only picks a surface (depth, step, tone) and its lines; the elements inside keep their own picks. Its picks live in the theme per style and mode; an edit here restyles every message at once, the messages page too. Numbered 1.2.16 until the Editor's renumbering (then 1.2.5).",
+       "block": "U-CL-U4B",
+       "shown": "built",
+       "unity": "ComponentPicks.MessageTokens (theme picks --ts-cmp-*, valores.md) worn by ComponentPicks.Wear; TsNotice, TsBubble, TsChoice, TsMini, TsProgress, FullBalloonView, TsOpenRow; the pin face derived by FullBalloonRule.PinFace",
+       "test": "ComponentsEditorNodeTests",
+       "parts": [
+        {
+         "id": "ap:messages-guide",
+         "name": "Messages and Guide",
+         "status": "decided",
+         "block": "U-CL-U4B",
+         "inline": true
+        }
+       ],
+       "rows": [
+        {
+         "id": "app.design-system.messages-guide.notice-plate",
+         "name": "Notice plate",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "The system notice's plate (an app state: offline, storage full, a download waiting); its status disc and its buttons are Elements'. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.toast-plate",
+         "name": "Toast plate",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "A short message's plate, the one that shows for a moment and goes by itself. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.guide-body",
+         "name": "Guide panel body",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "The Guide panel's body, around the guide's words, its chips and its asks. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.guide-chip",
+         "name": "Guide panel chips",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "The suggestion chips on the Guide panel (TRY ASKING). Pick a surface per theme and mode; a neutral plate keeps them apart from the lit panel.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.bubble-mine",
+         "name": "Chat: visitor bubble",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "The visitor's bubble in the guide's chat. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.bubble-guide",
+         "name": "Chat: Azu bubble",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "The guide's bubble in the chat; the phrase being read lights up inside it. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.choice",
+         "name": "Choice card",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "A choice card the visitor has not chosen. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.choice-on",
+         "name": "Choice card chosen",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "A choice card once chosen. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.mini-body",
+         "name": "Mini body",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "The guide's mini player: the small bar that stays while the visitor walks. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.transfer-plate",
+         "name": "Transfer plate",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "A transfer's plate: a download or an upload with its progress. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.transfer-action",
+         "name": "Transfer action",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "The Transfer's one action (Download, Try again, Remove). Pick a surface per theme and mode: a filled pill on the plate, its words keep the best contrast.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.balloon-body",
+         "name": "Balloon body",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "The On-tap balloon's body; its colour comes from the place's group. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.balloon-tape",
+         "name": "Balloon label tape",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "The tape the balloon's name sits on. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.pin-face",
+         "name": "Pin face",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "Derived, not a surface: a pin's face takes its group's one hue; this value (hsv S V) sets that hue's saturation and brightness per theme and mode. Shown here; it lives in the theme.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.messages-guide.openrow-plate",
+         "name": "Open row plate",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "An open row's plate: a row that opens in place to show more. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.animate-disc",
+         "name": "Animate icon disc",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "The disc under an Animate icon over the wall. Pick a surface per theme and mode; the darks want an opaque dark face.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "raised n1 cta",
+           "name": "Raised n1 call to action"
+          },
+          {
+           "key": "raised n1 inverse",
+           "name": "Raised n1 inverse"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.messages-guide.messages-page",
+         "name": "Messages page",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "Opens the App tab's page of messages and the guide (the notice, the Guide panel, the chat, the choices, the mini, the transfers, the balloon, the small parts) in the Game view, in the four looks. Every row above restyles it at once.",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-CL KIT-U4B)",
+         "default": "messages"
         }
        ]
       },

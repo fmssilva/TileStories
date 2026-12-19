@@ -690,14 +690,14 @@ MonoBehaviour:
       note: 
     - name: --ts-fullballoon-w
       value:
-        value: 44
+        value: 53
         unit: 0
       role: 
       state: 1
       note: 
     - name: --ts-fullballoon-h
       value:
-        value: 54
+        value: 66
         unit: 0
       role: 
       state: 1
@@ -716,6 +716,62 @@ MonoBehaviour:
       role: 
       state: 1
       note: 
+    - name: --ts-fullballoon-big-w
+      value:
+        value: 236
+        unit: 0
+      role: 
+      state: 1
+      note: U4B the On-tap's big balloon (V12 balao print)
+    - name: --ts-fullballoon-mid-w
+      value:
+        value: 100
+        unit: 0
+      role: 
+      state: 1
+      note: U4B the On-tap's big balloon (V12 balao print)
+    - name: --ts-fullballoon-mid-h
+      value:
+        value: 132
+        unit: 0
+      role: 
+      state: 1
+      note: U4B the On-tap's big balloon (V12 balao print)
+    - name: --ts-fullballoon-big-h
+      value:
+        value: 310
+        unit: 0
+      role: 
+      state: 1
+      note: U4B the On-tap's big balloon (V12 balao print)
+    - name: --ts-fullballoon-big-foot
+      value:
+        value: 22
+        unit: 0
+      role: 
+      state: 1
+      note: U4B the On-tap's big balloon (V12 balao print)
+    - name: --ts-fullballoon-thumb
+      value:
+        value: 64
+        unit: 0
+      role: 
+      state: 1
+      note: U4B the place's picture disc on the big balloon's shoulder (balao print)
+    - name: --ts-fullballoon-thumb-in
+      value:
+        value: -14
+        unit: 0
+      role: 
+      state: 1
+      note: U4B the place's picture disc on the big balloon's shoulder (balao print)
+    - name: --ts-fullballoon-anchor
+      value:
+        value: 52
+        unit: 0
+      role: 
+      state: 1
+      note: U4B the place's anchor disc at the string's foot (balao print)
     - name: --ts-subrow-close
       value:
         value: 26
@@ -5622,7 +5678,7 @@ MonoBehaviour:
         state: 3
         note: 
       - name: --ts-mat-paper-tape
-        value: {r: 0.9647059, g: 0.8627451, b: 0.54901963, a: 0.78}
+        value: {r: 0.9647059, g: 0.8627451, b: 0.54901963, a: 0.94}
         role: 
         state: 3
         note: 
@@ -7319,7 +7375,7 @@ MonoBehaviour:
         state: 3
         note: 
       - name: --ts-mat-paper-tape
-        value: {r: 0.9647059, g: 0.8627451, b: 0.54901963, a: 0.7}
+        value: {r: 0.9647059, g: 0.8627451, b: 0.54901963, a: 0.94}
         role: 
         state: 3
         note: 
@@ -11910,6 +11966,11 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
+        - name: --ts-line-dash
+          value: {r: 1, g: 1, b: 1, a: 0.92}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -13404,6 +13465,108 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
+        - name: --ts-cmp-notice-plate
+          value: raised n1 inverse
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-toast-plate
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-guide-body
+          value: raised n1 cta +cta
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-bubble-mine
+          value: flat chosen +bare
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-bubble-guide
+          value: raised n1 +bare
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-choice
+          value: raised n2
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-choice-on
+          value: raised n2 +chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-mini-body
+          value: raised n1 cta +cta
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-transfer-plate
+          value: raised n2
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-balloon-body
+          value: raised n2 chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-balloon-tape
+          value: raised n3
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-openrow-plate
+          value: raised n2
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-pin-face
+          value: hsv 0.26 0.97
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-guide-chip
+          value: raised n2
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-el-disc-path
+          value: raised n2 chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-transfer-action
+          value: raised n2
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-animate-disc
+          value: raised n2
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
     - key: dark
       tokens:
         colours:
@@ -13817,6 +13980,11 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
+        - name: --ts-line-dash
+          value: {r: 1, g: 1, b: 1, a: 0.92}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -15328,6 +15496,108 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
+        - name: --ts-cmp-notice-plate
+          value: raised n1 inverse
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-toast-plate
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-guide-body
+          value: raised n1 cta +cta
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-bubble-mine
+          value: flat chosen +bare
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-bubble-guide
+          value: raised n1 +bare
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-choice
+          value: sunk
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-choice-on
+          value: flat +chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-mini-body
+          value: raised n1 cta +cta
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-transfer-plate
+          value: sunk
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-balloon-body
+          value: raised n2 chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-balloon-tape
+          value: raised n3
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-openrow-plate
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-pin-face
+          value: hsv 0.62 0.78
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-guide-chip
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-el-disc-path
+          value: raised n2 chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-transfer-action
+          value: sunk
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-animate-disc
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
     effects:
     - role: enter_content
       preset: rise
@@ -16048,7 +16318,7 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-mat-paper-tape
-          value: {r: 0.9647059, g: 0.8627451, b: 0.54901963, a: 0.78}
+          value: {r: 0.9647059, g: 0.8627451, b: 0.54901963, a: 0.94}
           role: 
           state: 3
           note: 
@@ -16464,6 +16734,11 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
+        - name: --ts-line-dash
+          value: {r: 1, g: 1, b: 1, a: 0.92}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -16895,6 +17170,16 @@ MonoBehaviour:
           state: 3
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
             fine-liner with pressure (sheet at1/u_cl/c1_line_a)'
+        - name: --ts-hand-radial-rim
+          value: 0.3
+          role: 
+          state: 1
+          note: U4B a balloon's round volume, the rim's deep share (balao print)
+        - name: --ts-hand-radial-light
+          value: 0.16
+          role: 
+          state: 1
+          note: U4B a balloon's round volume, the centre's light share (balao print)
         - name: --ts-hand-hi
           value: 1.4
           role: 
@@ -17954,6 +18239,108 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
+        - name: --ts-cmp-notice-plate
+          value: raised n1 inverse
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-toast-plate
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-guide-body
+          value: raised n1 cta +cta
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-bubble-mine
+          value: flat chosen +bare
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-bubble-guide
+          value: raised n1 +bare
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-choice
+          value: raised n2
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-choice-on
+          value: raised n2 +chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-mini-body
+          value: raised n1 cta +cta
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-transfer-plate
+          value: raised n2
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-balloon-body
+          value: raised n2 chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-balloon-tape
+          value: raised n3
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-openrow-plate
+          value: raised n2
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-pin-face
+          value: hsv 0.26 0.97
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-guide-chip
+          value: raised n2
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-el-disc-path
+          value: raised n2 chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-transfer-action
+          value: raised n2
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-animate-disc
+          value: raised n2
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
     - key: dark
       tokens:
         colours:
@@ -18195,7 +18582,7 @@ MonoBehaviour:
           state: 3
           note: 
         - name: --ts-mat-paper-tape
-          value: {r: 0.9647059, g: 0.8627451, b: 0.54901963, a: 0.7}
+          value: {r: 0.9647059, g: 0.8627451, b: 0.54901963, a: 0.94}
           role: 
           state: 3
           note: 
@@ -18708,6 +19095,11 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
+        - name: --ts-line-dash
+          value: {r: 1, g: 1, b: 1, a: 0.92}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -19148,6 +19540,16 @@ MonoBehaviour:
           state: 3
           note: 'AT-210 (U-CL C1, dev 16 Dec): the Playful hand line = option a,
             fine-liner with pressure (sheet at1/u_cl/c1_line_a)'
+        - name: --ts-hand-radial-rim
+          value: 0.3
+          role: 
+          state: 1
+          note: U4B a balloon's round volume, the rim's deep share (balao print)
+        - name: --ts-hand-radial-light
+          value: 0.16
+          role: 
+          state: 1
+          note: U4B a balloon's round volume, the centre's light share (balao print)
         - name: --ts-hand-hi
           value: 1.4
           role: 
@@ -20125,6 +20527,108 @@ MonoBehaviour:
             from valores.md'
         - name: --ts-cmp-commands-item
           value: sunk
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-notice-plate
+          value: raised n1 inverse
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-toast-plate
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-guide-body
+          value: raised n1 cta +cta
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-bubble-mine
+          value: flat chosen +bare
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-bubble-guide
+          value: raised n1 +bare
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-choice
+          value: sunk
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-choice-on
+          value: flat +chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-mini-body
+          value: raised n1 cta +cta
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-transfer-plate
+          value: sunk
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-balloon-body
+          value: raised n2 chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-balloon-tape
+          value: raised n3
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-openrow-plate
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-pin-face
+          value: hsv 0.62 0.78
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-guide-chip
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-el-disc-path
+          value: raised n2 chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-transfer-action
+          value: sunk
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-animate-disc
+          value: raised n1
           role: 
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),

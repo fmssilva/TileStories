@@ -1,4 +1,4 @@
-// The Open Row: a preview's last line that opens a page.
+﻿// The Open Row: a preview's last line that opens a page.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -10,7 +10,7 @@ namespace TileStories.Services
         public const string Block = "ts-open-row";
         public const string Plain = OpenRowMotionRule.Plain, Nudge = OpenRowMotionRule.Nudge, Shine = OpenRowMotionRule.Shine;
         public static readonly string[] Emphases = OpenRowMotionRule.Emphases;
-        private static readonly CustomStyleProperty<Color> ShineProperty = new("--ts-open-row-shine");
+        private static readonly CustomStyleProperty<Color> ShineProperty = new(LineRule.GlintLine);
 
         public TsText Words { get; }
         public TsChevron Chevron { get; }
@@ -20,6 +20,43 @@ namespace TileStories.Services
 
         private readonly IVisualElementScheduledItem _tick;
         private Color _shine;
+
+        public static TsPanel OnPlate(string preview, TsOpenRow row)
+        {
+            var plate = new TsPanel("glass") { name = "ts-open-row-plate", Pick = ComponentPicks.OpenRowPlate };
+            plate.AddToClassList(Block + "-plate");
+            var first = new TsText("", "body") { name = "ts-open-row-preview", pickingMode = PickingMode.Ignore };
+            var second = new TsText("", "body") { name = "ts-open-row-preview-2", Ellipsis = true, pickingMode = PickingMode.Ignore };
+            first.AddToClassList(Block + "-plate__preview");
+            second.AddToClassList(Block + "-plate__preview");
+            second.AddToClassList(Block + "-plate__preview--fade");
+            plate.Add(first);
+            plate.Add(second);
+            first.RegisterCallback<GeometryChangedEvent>(_ => Split(preview ?? "", first, second));
+            row.Words.Weight = "bold";
+            plate.Add(row);
+            return plate;
+        }
+
+        private static void Split(string text, TsText first, TsText second)
+        {
+            float room = first.contentRect.width;
+            if (float.IsNaN(room) || room <= 0f) return;
+            string[] words = text.Split(' ');
+            int n = 0;
+            string line = "";
+            while (n < words.Length)
+            {
+                string next = line == "" ? words[n] : line + " " + words[n];
+                if (line != "" && first.MeasureTextSize(next, 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).x > room) break;
+                line = next;
+                n++;
+            }
+            string rest = string.Join(" ", words, n, words.Length - n);
+            if (first.text != line) first.Words = line;
+            if (second.text != rest) second.Words = rest;
+            second.style.display = rest == "" ? DisplayStyle.None : DisplayStyle.Flex;
+        }
 
         public TsOpenRow()
         {

@@ -62,6 +62,7 @@ As linhas de nível 2 depois de `--ts-glint-line` foram lidas (U-CL-KIT-U2) do C
 | `--ts-halo-state-pool-alpha` | 2 | halo de estado: opacidade da poça | `0.55` | `0.55` | `0.55` | `0.55` |
 | `--ts-divider` | 2 | divisória (linha do tempo, régua): cor = tinta 2 a 30 % | `rgba(61,54,45,.30)` | `rgba(217,209,195,.30)` | `rgba(61,54,45,.30)` | `rgba(220,214,245,.30)` |
 | `--ts-divider-width` | 2 | divisória: espessura | `2px` | `2px` | `2px` | `2px` |
+| `--ts-line-dash` | 2 | linha tracejada sobre uma imagem (arco da demo) | `rgba(255,255,255,.92)` | `rgba(255,255,255,.92)` | `rgba(255,255,255,.92)` | `rgba(255,255,255,.92)` |
 | `--ts-hand-ink` | 2 | pincel: tinta | — | — | `rgb(27,20,70)` | `rgb(255,248,236)` |
 | `--ts-hand-ink-fine` | 2 | pincel: tinta fina (n3, afundado, disco leve) | — | — | `rgba(27,20,70,.35)` | `rgba(214,226,255,.45)` |
 | `--ts-hand-normal` | 2 | pincel normal | — | — | `1.6px` | `1.6px` |
@@ -89,6 +90,7 @@ Cada elemento só escolhe uma superfície (profundidade · passo · tom) e marca
 | `--ts-el-disc-chosen` | 3 | disco Escolhido (acento, ou a cor do grupo) | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` |
 | `--ts-el-disc-cta` | 3 | disco CTA | `raised n2 +cta` | `raised n2 +cta` | `raised n2 +cta` | `raised n2 +cta` |
 | `--ts-el-disc-cta-chosen` | 3 | disco CTA + Escolhido (✦ do Guia aberto) | `raised n2 chosen +cta` | `raised n2 chosen +cta` | `raised n2 chosen +cta` | `raised n2 chosen +cta` |
+| `--ts-el-disc-path` | 3 | disco do caminho (seta da borda): a face escolhida no dourado da parede (matiz path), ícone escuro, sem contorno Playful | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` |
 | `--ts-el-chevron-accent` | 3 | chevron de uma linha de acento (ícone de acento) | `raised light` | `raised light` | `raised light` | `raised light` |
 | `--ts-el-chevron-cta` | 3 | chevron de uma linha dourada (disco transparente, anel e ícone dourados) | `raised light +path` | `raised light +path` | `raised light +path` | `raised light +path` |
 | `--ts-el-button-main` | 3 | botão principal | `raised auto chosen` | `raised auto chosen` | `raised auto chosen` | `raised auto chosen` |
@@ -118,7 +120,7 @@ Cada elemento só escolhe uma superfície (profundidade · passo · tom) e marca
 | `--ts-el-segmented-key` | 3 | segmentado: tecla escolhida (Premium levantada; Playful tom colorido + ✓) | `raised n3` | `raised n3` | `raised n3 chosen` | `raised n3 chosen` |
 
 ## Escolhas (nível 4)
-Cada parte de uma barra ou linha escolhe uma superfície do nível 1 (com as linhas do nível 2); os elementos dentro dela usam as escolhas do nível 3 (KIT-U4A).
+Cada parte de uma barra ou linha escolhe uma superfície do nível 1 (com as linhas do nível 2); os elementos dentro dela usam as escolhas do nível 3 (KIT-U4A; avisos, Guia e peças pequenas: KIT-U4B).
 
 | Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
 |---|---|---|---|---|---|---|
@@ -130,6 +132,22 @@ Cada parte de uma barra ou linha escolhe uma superfície do nível 1 (com as lin
 | `--ts-cmp-subrow-day` | 4 | sub-row e filtros: a segunda linha (o dia, debaixo da tecla escolhida) | `raised auto` | `raised auto` | `raised auto` | `raised auto` |
 | `--ts-cmp-commands-body` | 4 | linhas de comando: corpo | `raised auto` | `raised auto` | `raised auto` | `raised auto` |
 | `--ts-cmp-commands-item` | 4 | linhas de comando: andar de cima (os comandos do item) | `sunk` | `sunk` | `sunk` | `sunk` |
+| `--ts-cmp-notice-plate` | 4 | aviso do sistema: placa no tom contrário ao modo (a cor do estado só no disco e no halo de baixo, AT-268) | `raised n1 inverse` | `raised n1 inverse` | `raised n1 inverse` | `raised n1 inverse` |
+| `--ts-cmp-toast-plate` | 4 | aviso leve (toast): placa | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
+| `--ts-cmp-guide-body` | 4 | painel do Guia (em repouso e na conversa): vidro no tom CTA, com as luzes, a nuvem e o cometa | `raised n1 cta +cta` | `raised n1 cta +cta` | `raised n1 cta +cta` | `raised n1 cta +cta` |
+| `--ts-cmp-guide-chip` | 4 | painel do Guia: fichas de sugestão (TRY ASKING), neutras sobre o painel aceso | `raised n2` | `raised n1` | `raised n2` | `raised n1` |
+| `--ts-cmp-bubble-mine` | 4 | conversa: mensagem do visitante, lisa no acento | `flat chosen +bare` | `flat chosen +bare` | `flat chosen +bare` | `flat chosen +bare` |
+| `--ts-cmp-bubble-guide` | 4 | conversa: mensagem do Azu, lisa, um tom ao lado | `raised n1 +bare` | `raised n1 +bare` | `raised n1 +bare` | `raised n1 +bare` |
+| `--ts-cmp-choice` | 4 | cartão de escolha | `raised n2` | `sunk` | `raised n2` | `sunk` |
+| `--ts-cmp-choice-on` | 4 | cartão de escolha escolhido (contorno no acento + ✓) | `raised n2 +chosen` | `flat +chosen` | `raised n2 +chosen` | `flat +chosen` |
+| `--ts-cmp-mini-body` | 4 | Mini do Guia: vidro no tom CTA, contorno dourado | `raised n1 cta +cta` | `raised n1 cta +cta` | `raised n1 cta +cta` | `raised n1 cta +cta` |
+| `--ts-cmp-transfer-plate` | 4 | transferência: placa (a mesma das Definições: clara em n2, escura afundada) | `raised n2` | `sunk` | `raised n2` | `sunk` |
+| `--ts-cmp-transfer-action` | 4 | transferência: a ação (pílula cheia; escura nos escuros, palavras claras) | `raised n2` | `sunk` | `raised n2` | `sunk` |
+| `--ts-cmp-balloon-body` | 4 | balão do On tap e balão pequeno: corpo na cor da categoria (AT-250/269) | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` |
+| `--ts-cmp-balloon-tape` | 4 | balão: fitas dos botões (claras no claro, escuras no escuro); a fita do nome veste o material `--ts-mat-paper-tape` | `raised n3` | `raised n3` | `raised n3` | `raised n3` |
+| `--ts-cmp-pin-face` | 4 | balão: cara dos pinos, derivada da cor do grupo (a mesma matiz; saturação e valor por look: clara no claro, funda no escuro; AT-269) | `hsv 0.26 0.97` | `hsv 0.62 0.78` | `hsv 0.26 0.97` | `hsv 0.62 0.78` |
+| `--ts-cmp-openrow-plate` | 4 | texto que abre («Read the whole story»): placa | `raised n2` | `raised n1` | `raised n2` | `raised n1` |
+| `--ts-cmp-animate-disc` | 4 | ícone Animate sobre a parede: o disco (escuro opaco nos escuros) | `raised n2` | `raised n1` | `raised n2` | `raised n1` |
 
 ## Cores dos grupos
 A única casa das cores dos grupos é o tema (AT-269): a barra, o balão e os botões leem estas. Lidas de `kit_types.html` l. 385 (`ROLE`); Guias, Comunidade e Animar ficam com as cores de hoje do tema.

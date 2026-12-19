@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -13,7 +13,6 @@ namespace TileStories.Tests
     // The system notices' dock and the network's notice on the REAL LivingRoomScene (the network stand-in): offline docks the banner
     // under the search, its OK (a real tap) folds it to the mark, the mark (a real tap) opens it again; back online shows Back online in
     // the mark's place, then nothing; a card open shows the mark only; Start hides the dock; the dock passes taps outside its notices;
-    // the three looks in every style and mode: a solid inverse plate, each look's own shape. Each form is told to the slot host.
     [Category("AppShell")]
     public class SystemNoticeDockSceneTests : SearchSceneFixture
     {
@@ -64,7 +63,7 @@ namespace TileStories.Tests
             Assert.Less(banner.worldBound.yMin - search.worldBound.yMax, 24f, "docked right under it");
             Assert.AreEqual(search.worldBound.width, banner.worldBound.width, 1f, "as wide as the search");
             var ok = banner.Q<TsButton>("ok");
-            Assert.GreaterOrEqual(ok.worldBound.height, 44f, "OK is a 44 pt target");
+            Assert.GreaterOrEqual(ok.TouchHeight, 44f, "OK is a 44 pt target (36 seen, its touch area 44)");
             CollectionAssert.Contains(AppUnprompted.Host.State.Notices, NetworkNoticeView.Id, "the slot host was told");
             Assert.IsFalse(AppUnprompted.Host.May("pack.offer"), "an offer waits behind the banner");
 
@@ -152,14 +151,16 @@ namespace TileStories.Tests
                         string at = style + " " + mode + " " + look;
                         Assert.IsTrue(plate.ClassListContains("ts-message--notice-" + look), at + ": the look's class (redrawn at once)");
                         var frame = plate.Q<TsRoughFrame>(className: TsParts.FrameClass);
-                        bool hand = frame != null && frame.resolvedStyle.display == DisplayStyle.Flex && frame.Spec.Shape != null;
-                        var bg = hand ? frame.Spec.Face : plate.resolvedStyle.backgroundColor;
-                        Assert.AreEqual(1f, bg.a, 0.01f, at + (hand ? ": the hand frame's face solid, never glass" : ": solid, never glass"));
+                        bool hand = frame != null && frame.resolvedStyle.display == DisplayStyle.Flex && frame.Spec != null && frame.Spec.Shape != null;
+                        var vol = plate.Q<TsVolume>();
+                        var bg = hand && frame.Spec.Face.a > 0.05f ? frame.Spec.Face : vol != null ? vol.FaceColour : plate.resolvedStyle.backgroundColor;
+                        Assert.GreaterOrEqual(bg.a, 0.93f, at + (hand ? ": the hand frame's face solid, never glass" : ": the inverse face token, near solid (U4B M1), never glass"));
                         float lum = 0.2126f * bg.linear.r + 0.7152f * bg.linear.g + 0.0722f * bg.linear.b;
                         Assert.IsTrue(mode == "light" ? lum < 0.2f : lum > 0.5f, at + ": the inverse plate (dark in light mode, light in dark mode): " + lum);
-                        var icon = plate.Q<VisualElement>("icon");
-                        Assert.AreEqual(look == "edge", plate.resolvedStyle.borderLeftWidth > 0f, at + ": the edge strip only on Edge strip");
-                        Assert.AreEqual(look != "edge", icon.resolvedStyle.backgroundColor.a > 0.5f, at + ": the icon's disc or tile");
+                        var icon = plate.Q<TsStatusDot>() as VisualElement ?? plate.Q<VisualElement>("icon");
+                        Assert.AreEqual(look == "edge", plate.Q("strip").resolvedStyle.display == DisplayStyle.Flex && plate.Q("strip").Q<TsVolume>() != null, at + ": the edge strip (a level-1 face in the state hue, not the retired border) only on Edge strip");
+                        var iconVol = icon.Q<TsVolume>();
+                        Assert.AreEqual(look != "edge", icon.resolvedStyle.display == DisplayStyle.Flex && (iconVol != null ? iconVol.FaceColour.a : icon.resolvedStyle.backgroundColor.a) > 0.5f, at + ": the icon's disc or tile");
                         if (look == "disc") Assert.GreaterOrEqual(icon.resolvedStyle.borderTopLeftRadius * 2f, icon.resolvedStyle.width - 1f, at + ": a round disc");
                     }
                 }

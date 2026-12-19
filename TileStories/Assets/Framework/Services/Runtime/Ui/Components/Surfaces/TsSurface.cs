@@ -46,14 +46,19 @@ namespace TileStories.Services
         }
 
         public const string ElementClass = "ts-el", HuePrefix = Level + "--hue-", InkPrefix = "ts-ink--";
-        public const string AccentInk = "accent", GoldInk = "gold", OkHue = "ok", InfoHue = "info", WarnHue = "warn";
-        public static readonly string[] Hues = { "about", "stories", "media", "play", "visit", "guides", "community", "animate", OkHue, InfoHue, WarnHue };
-        public static readonly string[] Inks = { AccentInk, GoldInk, "about", "stories", "media", "play", "visit", "guides", "community", "animate" };
+        public const string AccentInk = "accent", GoldInk = "gold", OkHue = "ok", InfoHue = "info", WarnHue = "warn", PathHue = "path";
+        public static readonly string[] Hues = { "about", "stories", "media", "play", "visit", "guides", "community", "animate", OkHue, InfoHue, WarnHue, PathHue };
+        public static void RoleFace(VisualElement face, UnityEngine.Color? colour) => face.style.backgroundColor = colour.HasValue ? new StyleColor(colour.Value) : new StyleColor(StyleKeyword.Null);
+
+        public static string HueFace(string hue) => hue is OkHue or InfoHue or WarnHue ? "--ts-system-" + hue : hue == PathHue ? "--ts-wall-mark" : "--ts-family-" + hue;
+        public const string SavedInk = "saved";
+        public static readonly string[] Inks = { AccentInk, GoldInk, SavedInk, "about", "stories", "media", "play", "visit", "guides", "community", "animate" };
 
         public static void Wear(VisualElement el, ElementPick pick, string size = "round", string hue = null)
         {
             Wear(el, pick.Depth, pick.Tone, pick.Step, size, pick.Mark);
-            foreach (string h in Hues) el.EnableInClassList(HuePrefix + h, h == hue && pick.Tone == SurfaceTone.Chosen);
+            foreach (string h in Hues) el.EnableInClassList(HuePrefix + h, h == hue && pick.Tone is SurfaceTone.Chosen or SurfaceTone.Inverse);
+            foreach (var glint in el.Query<TsGlint>().ToList()) glint.Refresh();
         }
 
         public static void Ink(VisualElement root, string ink)

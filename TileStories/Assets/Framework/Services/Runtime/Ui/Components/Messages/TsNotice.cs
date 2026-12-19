@@ -1,5 +1,8 @@
-// A system notice or toast: the app speaking about itself.
+// A system notice or toast: the app speaking about itself. Level 4 (U-CL KIT-U4B, AT-268): the plate wears its pick (a system notice the
+// inverse tone, whose state halo takes the state's colour), the state disc is the level-3 status disc carrying the icon, and a plate with
+// two actions gives both the same neutral face; the colour is only in the disc and the halo.
 using System;
+using System.Linq;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -13,15 +16,15 @@ namespace TileStories.Services
         public static readonly string[] Statuses = { "info", "warn", "ok" };
         public static readonly string[] Looks = { "disc", "edge", "tile" };
 
-        private readonly TsStatusDot _disc = new("notice") { name = "status" };
-        private readonly VisualElement _iconBox = new() { name = "icon", pickingMode = PickingMode.Ignore };
-        private readonly TsIcon _icon = new() { name = "glyph" };
+        public const string NeutralAct = "glass";
+
+        private readonly TsStatusDot _disc = new("disc") { name = "status" };
+        private readonly VisualElement _strip = new() { name = "strip", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _text = new() { name = "text", pickingMode = PickingMode.Ignore };
         private readonly TsText _words = new("", "chip") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private readonly TsText _sub = new("", "small") { UnityBox = true, name = "sub", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _acts = new() { name = "actions", pickingMode = PickingMode.Ignore };
         private readonly TsIconButton _close;
-        private readonly VisualElement _light = new() { name = "light", pickingMode = PickingMode.Ignore };
         private Action _closed;
         private string _kind = "system", _status = "info", _look = "";
         private Clickable _tap;
@@ -31,13 +34,12 @@ namespace TileStories.Services
         public TsNotice(string words, string kind = "system", string status = "info")
         {
             AddToClassList(Block);
-            Add(TsParts.Frame());
-            TsParts.Volume(this);
+            ButtonStates.Hook(this, Plate);
+            _strip.AddToClassList(Block + "__strip");
+            TsParts.Volume(_strip);
+            Add(_strip);
             _disc.AddToClassList(Block + "__status");
             Add(_disc);
-            _iconBox.AddToClassList(Block + "__icon");
-            _iconBox.Add(_icon);
-            Add(_iconBox);
             _text.AddToClassList(Block + "__text");
             _words.AddToClassList(Block + "__words");
             _sub.AddToClassList(Block + "__sub");
@@ -49,9 +51,6 @@ namespace TileStories.Services
             _close = new TsIconButton("close", "plain", "s", () => _closed?.Invoke()) { name = "close" };
             _close.AddToClassList(Block + "__close");
             Add(_close);
-            _light.AddToClassList(Block + "__light");
-            _light.Add(new TsVolume { name = "volume" });
-            Add(_light);
             Closed = null;
             Words = words;
             Kind = kind;
@@ -64,8 +63,15 @@ namespace TileStories.Services
         }
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
-        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "system"; TsParts.Modifier(this, Block, Kinds, _kind); } }
-        [UxmlAttribute] public string Status { get => _status; set { _status = Array.IndexOf(Statuses, value) >= 0 ? value : "info"; TsParts.Modifier(this, Block, Statuses, _status); _disc.Tone = _status; } }
+        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "system"; TsParts.Modifier(this, Block, Kinds, _kind); Plate(); } }
+        [UxmlAttribute] public string Status { get => _status; set { _status = Array.IndexOf(Statuses, value) >= 0 ? value : "info"; TsParts.Modifier(this, Block, Statuses, _status); _disc.Tone = _status; Plate(); } }
+
+        private void Plate()
+        {
+            if (_kind == "system") TsSurface.Wear(this, ComponentPicks.Of(this, ComponentPicks.NoticePlate), "m", _status);
+            else TsSurface.Wear(this, ComponentPicks.Of(this, ComponentPicks.ToastPlate), "m");
+            TsSurface.Wear(_strip, ComponentPicks.Of(this, ComponentPicks.NoticePlate).Chosen(), "m", _status);
+        }
 
         [UxmlAttribute]
         public string Sub
@@ -81,11 +87,11 @@ namespace TileStories.Services
         [UxmlAttribute]
         public string Icon
         {
-            get => _icon.Key;
+            get => _disc.Icon;
             set
             {
-                _icon.Key = value ?? "";
-                EnableInClassList(Block + "--icon", _icon.Key != "");
+                _disc.Icon = value ?? "";
+                EnableInClassList(Block + "--icon", _disc.Icon != "");
             }
         }
 
@@ -103,7 +109,7 @@ namespace TileStories.Services
             {
                 EnableInClassList(Block + "--below", value);
                 _acts.RemoveFromHierarchy();
-                if (value) Insert(IndexOf(_light), _acts);
+                if (value) Add(_acts);
                 else Insert(IndexOf(_close), _acts);
             }
         }
@@ -148,12 +154,24 @@ namespace TileStories.Services
 
         public TsButton AddAction(string words, Action clicked, string kind = "text")
         {
-            var button = new TsButton(_kind == "system" && kind == "text" && !string.IsNullOrEmpty(words) ? "<u>" + words + "</u>" : words, kind, "s", clicked);
+            var button = new TsButton(words, kind, "s", clicked) { name = "act-" + _acts.childCount };
             button.AddToClassList(Block + "__act");
-            if (_kind == "system") button.Tone = "system";
             _acts.Add(button);
+            if (_kind == "system") SystemActs();
             ShowActions();
             return button;
+        }
+
+        private void SystemActs()
+        {
+            bool one = _acts.childCount == 1;
+            foreach (var b in _acts.Children().OfType<TsButton>())
+            {
+                string bare = b.Words.Replace("<u>", "").Replace("</u>", "");
+                b.Kind = one ? "text" : NeutralAct;
+                b.Tone = one ? "system" : "";
+                b.Words = one && bare != "" ? "<u>" + bare + "</u>" : bare;
+            }
         }
 
         public void ApplyLook() => TsParts.Option(this, Block, LookOption, Looks, ShownLook);

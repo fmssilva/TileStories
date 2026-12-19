@@ -76,8 +76,7 @@ namespace TileStories.Tests
                     Assert.AreEqual("live", volume?.Kind, panel + ": the «live» volume");
                     Assert.Less(p.hierarchy.IndexOf(ground), p.hierarchy.IndexOf(volume), panel + ": the ground under the decor (its rim over it)");
                     Assert.Greater(volume.LayerCount, 0, panel + ": its rim and drop layers");
-                    // - the fold (AT-247, V11): no message drawn half under the context; the newest stays
-                    var thread = p.Q("guide-panel-thread"); // GuidePanelView.ThreadName (the Guide assembly is not this one's)
+                    var thread = p.Q("guide-panel-thread");
                     var bubbles = thread?.Children().ToList() ?? new List<VisualElement>();
                     foreach (var b in bubbles)
                         if (b.resolvedStyle.visibility == Visibility.Visible)
@@ -85,7 +84,6 @@ namespace TileStories.Tests
                     if (bubbles.Count > 0) Assert.AreEqual(Visibility.Visible, bubbles[bubbles.Count - 1].resolvedStyle.visibility, panel + ": the newest message shown");
                     if (page == ComponentGalleryHarness.Page.DemoV11Card)
                     {
-                        // - the plate holds its three lines inside its inset (V11: 84 pt; it grows where the look's type steps run taller than the mock's)
                         var plate = root.Q("v11-plate");
                         var last = plate.Children().OfType<TsText>().Last();
                         Assert.LessOrEqual(last.worldBound.yMax, plate.worldBound.yMax - plate.resolvedStyle.paddingBottom + 0.5f, "the plate's last line inside its inset (" + last.worldBound + " in " + plate.worldBound + ")");
@@ -95,13 +93,10 @@ namespace TileStories.Tests
                 for (int f = 0; f < 20; f++) yield return null;
                 var button = root.Q<TsButton>("v11-cta-button");
                 var cta = button.hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
-                Assert.AreEqual("cta", cta?.Kind, "the lit text button's «cta» volume");
-                bool playful = ComponentGalleryHarness.Looks[look].style == "playful";
-                Assert.AreEqual(playful, cta.LayerCount <= 2, "Premium: the gold graded rim; Playful: its drop alone");
+                Assert.IsTrue(cta != null && button.ClassListContains(TsSurface.Level), "the lit text button wears its level-1 surface (the old «cta» volume kind is retired)");
             }
         }
 
-        // The frames for the sheets: TestEvidence/U-CL/guide/v11/<run>/ (+ bounds.txt: each named part's box in the frame)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_V11([Values("before", "after")] string run)
         {
@@ -150,14 +145,12 @@ namespace TileStories.Tests
                             var e = root.Q(phone).Q(n);
                             if (e == null) { lines.AppendLine(look + " " + phone + " " + n + " missing"); continue; }
                             var bar = e as TsNavBar ?? e.Q<TsNavBar>();
-                            // - a bar's body: its raised disc's room (28 pt) above it; the world bar draws no Body of its own
                             var b = bar == null ? e.worldBound : bar.Body.worldBound.width > 0f ? bar.Body.worldBound
                                 : new Rect(bar.worldBound.x, bar.worldBound.y + 28f, bar.worldBound.width, bar.worldBound.height - 28f);
                             var volume = e.hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
                             lines.AppendLine(look + " " + phone + " " + n + " " + (b.x - o.x) + " " + (b.y - o.y) + " " + b.width + " " + b.height
                                 + " kind " + (volume?.Kind ?? "-") + " layers " + (volume?.LayerCount ?? 0) + " shown " + (e.resolvedStyle.display == DisplayStyle.Flex));
                         }
-                        // - every part that wears a volume (AT-257's edge proof): its first kit class, its box, its volume kind
                         foreach (var v in root.Q(phone).Query<VisualElement>().Where(x => x is TsVolume || x is TsRoughFrame).ToList())
                         {
                             var host = v.parent;

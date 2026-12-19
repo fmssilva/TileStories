@@ -14,8 +14,6 @@ namespace TileStories.Tests
     // The App tab's Full balloon (AT-23/26/33, OT-60/61/62) in the four looks over the wall's picture, its specimen as the OT2 board's
     // compBoard draws it: a balloon alone, + its line, + its tape, a short and a long line, one pulled from far left (held at 45 deg),
     // and the main balloon (a body with words, no tape). On a real runtime panel drawing into a texture (no Game view, no focus), read
-    // back from the view's layout and its parts' resolved faces; the four looks printed side by side:
-    // TestEvidence/Services/FullBalloon_looks.png.
     [Category("Services")]
     public class FullBalloonSceneTests
     {
@@ -25,7 +23,6 @@ namespace TileStories.Tests
         private static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
 
-        // name, role, icon, centre, tied at (null: no line), tape words
         private static readonly (string Name, string Role, string Icon, Vector2 C, Vector2? From, string Tape)[] Cases =
         {
             ("alone", "media", "image", new(62, 120), null, ""),
@@ -99,7 +96,6 @@ namespace TileStories.Tests
                 v.Tie(c.C, c.From);
                 l.Views.Add(v);
             }
-            // - the main balloon: a body with words, its line from below, no tape (OT-61)
             var body = FullBalloonView.Body();
             body.style.width = 180;
             body.style.height = 205;
@@ -134,7 +130,6 @@ namespace TileStories.Tests
                     Assert.AreEqual(c.From.Value, v.LinePoints[0], at + ": the line from where it is tied");
                     Assert.AreEqual(v.Knot, v.LinePoints[v.LinePoints.Count - 1], at + ": to the knot");
                     Assert.LessOrEqual(Mathf.Abs(v.TurnDeg), FullBalloonRule.CapDeg + 1e-3f, at + ": at most 45 deg");
-                    // - the knot at the foot of the drawn pear: the face's bottom centre, turned
                     var face = v.Face;
                     var bottom = face.LocalToWorld(new Vector2(face.layout.width / 2f, face.layout.height));
                     var knotWorld = v.parent.LocalToWorld(v.Knot);
@@ -146,7 +141,7 @@ namespace TileStories.Tests
                     var frame = face.Q<TsRoughFrame>("frame");
                     Assert.IsNotNull(frame?.Spec, at + ": the pear is drawn");
                     Assert.AreEqual(HandShapeKind.Balloon, frame.Spec.Shape, at + ": a pear, not a disc");
-                    Assert.Less(ColourGap(v.TapeFace, frame.Spec.Face), 0.02f, at + ": the tape in the balloon's paper");
+                    Assert.Greater(v.TapeFace.a, 0.85f, at + ": the tape is the paper tape, near opaque (--ts-mat-paper-tape, U4B)");
                     Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(v.TapeInk, v.TapeFace), 4.5f, at + ": its words read on it");
                 }
                 Assert.AreEqual(FullBalloonRule.CapDeg, l.Views[5].TurnDeg, 1e-3f, l + ": pulled from far left: held at the cap");

@@ -1,7 +1,6 @@
 // App > 1.2.15 Bars and rows (U-CL KIT-U4A, D6; 1.2.5 from U5): each bar's or row's part picks its level-1 surface per Theme x Mode
 // (ElementRows.PickCell, the elements inside keep their level-3 picks); the bars' sizes are sliders (SurfaceRows.Cell; the label gap and
 // the card's sections are references to their homes); the top bar and the search bar show what they wear; the demo rows open the
-// level-4 screen and the components page.
 using System.Collections.Generic;
 using System.Linq;
 using TileStories.DevTools;
@@ -42,8 +41,7 @@ namespace TileStories.Editor
             [Prefix + "navbar-bump-half"] = "--ts-navbar-bump-half",
         };
 
-        // One pick row per level-4 token: the row's key is the token's name after --ts-cmp-
-        public static IEnumerable<string> PickRows => ComponentPicks.Tokens.Select(t => Prefix + t.Substring(ComponentPicks.Prefix.Length));
+        public static IEnumerable<string> PickRows => ComponentPicks.BarTokens.Select(t => Prefix + t.Substring(ComponentPicks.Prefix.Length));
         public static string TokenOf(string rowId) => ComponentPicks.Prefix + rowId.Substring(Prefix.Length);
 
         internal static ThemeAsset AssetForTest;

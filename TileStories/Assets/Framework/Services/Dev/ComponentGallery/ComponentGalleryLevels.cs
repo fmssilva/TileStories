@@ -30,6 +30,7 @@ namespace TileStories.DevTools
             [Page.DemoLevel4Sun] = new Vector4(1.22f, 0.9f, 0.92f, 0f),
             [Page.DemoLevel4Dark] = new Vector4(0.42f, 0.8f, 1f, 0f),
             [Page.DemoComponents] = new Vector4(1f, 1f, 1f, 0f),
+            [Page.DemoMessages] = new Vector4(1f, 1f, 1f, 0f),
         };
 
         private static bool _lines, _elements, _components;
@@ -38,7 +39,8 @@ namespace TileStories.DevTools
 
         public static bool Elements(Page page) => page == Page.DemoLevel3 || page == Page.DemoLevel3Sun || page == Page.DemoLevel3Dark || page == Page.DemoDiscStates || Components(page);
 
-        public static bool Components(Page page) => page == Page.DemoLevel4 || page == Page.DemoLevel4Sun || page == Page.DemoLevel4Dark || page == Page.DemoComponents;
+        public static bool Components(Page page) => page == Page.DemoLevel4 || page == Page.DemoLevel4Sun || page == Page.DemoLevel4Dark || page == Page.DemoComponents
+            || page == Page.DemoMessages;
 
         public static bool Shows(Page page) => Walls.ContainsKey(page);
 
@@ -56,6 +58,7 @@ namespace TileStories.DevTools
             if (wall != null) world.Show(wall, Placement(wall), Walls[page]);
 
             if (page == Page.DemoComponents) return ComponentGalleryLevel4.Parts(screen);
+            if (page == Page.DemoMessages) return ComponentGalleryLevel4.Messages(screen);
             if (!_components) screen.Add(Top());
             if (page == Page.DemoDiscStates) return DiscStates(screen);
             if (_elements) return Level3(screen);
@@ -154,14 +157,30 @@ namespace TileStories.DevTools
             }
             screen.Add(panel);
 
-            var notice = Tone(SurfaceTone.Inverse, 10f, 580f, 370f, 62f, "notice");
-            var state = new TsStatusDot("disc", "warn") { Icon = "offline", name = "notice-dot" };
-            notice.Add(At(state, 14f, 15f));
-            notice.Add(At(new TsText("You're offline", "label") { name = "notice-title", Weight = "bold" }, 60f, 12f));
-            notice.Add(At(new TsText("The wall still works.", "small") { name = "notice-body" }, 60f, 34f));
-            notice.Add(At(new TsButton("OK", "text", "s") { name = "notice-ok", Tone = "system" }, 312f, 14f));
-            screen.Add(notice);
+            if (_components) screen.Add(ComponentGalleryLevel4.Notice(10f, 580f, 370f));
+            else
+            {
+                var notice = Tone(SurfaceTone.Inverse, 10f, 580f, 370f, 62f, "notice");
+                var state = new TsStatusDot("disc", "warn") { Icon = "offline", name = "notice-dot" };
+                notice.Add(At(state, 14f, 15f));
+                notice.Add(At(new TsText("You're offline", "label") { name = "notice-title", Weight = "bold" }, 60f, 12f));
+                notice.Add(At(new TsText("The wall still works.", "small") { name = "notice-body" }, 60f, 34f));
+                notice.Add(At(new TsButton("OK", "text", "s") { name = "notice-ok", Tone = "system" }, 312f, 14f));
+                screen.Add(notice);
+            }
 
+            if (_components)
+            {
+                var mini = new TsMini { name = "live" };
+                mini.Guide(new TsAvatarButton(AvatarBadgeRule.M) { name = "azu", BadgeShown = false }, "Showing you", "The tall tower was its Torreão.", null);
+                mini.style.position = Position.Absolute;
+                mini.style.left = 10f;
+                mini.style.top = 654f;
+                mini.style.width = 370f;
+                screen.Add(mini);
+                screen.Add(ComponentGalleryLevel4.CardBar(10f, 782f - ComponentGalleryLevel4.BarRoom, 370f, 3));
+                return screen;
+            }
             var live = Tone(SurfaceTone.Cta, 10f, 654f, 370f, 66f, "live");
             live.Add(At(new TsAvatarButton(AvatarBadgeRule.M) { name = "azu", BadgeShown = false }, 8f, 7f));
             live.Add(At(new TsText("Showing you", "eyebrow") { name = "live-eyebrow" }, 72f, 14f));
@@ -169,11 +188,6 @@ namespace TileStories.DevTools
             live.Add(At(Element(new TsChevron(TsChevron.Up, TsChevron.Secondary), "live-chevron"), 322f, 15f));
             screen.Add(live);
 
-            if (_components)
-            {
-                screen.Add(ComponentGalleryLevel4.CardBar(10f, 782f - ComponentGalleryLevel4.BarRoom, 370f, 3));
-                return screen;
-            }
             var bar = Box(SurfaceDepth.Raised, SurfaceStep.N1, "round", 10f, 782f, 370f, 56f, "navbar");
             bar.Add(At(new TsAvatarButton(AvatarBadgeRule.S) { name = "nav-guide", BadgeShown = false }, 7f, 9f));
             string[] items = { "info", "sources", "image", "star", "pin" };

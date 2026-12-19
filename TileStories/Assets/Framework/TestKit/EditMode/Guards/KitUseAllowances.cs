@@ -64,6 +64,10 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Balloon/FullBalloonRule.cs"] = new()
             {
                 ["CapDeg"] = "shape: the balloon's cap angle",
+                ["SwaySteps"] = "shape: a string's tessellation steps (U4B)",
+                ["SwayBow"] = "shape: a string's sideways bow share (U4B)",
+                ["PlaceWaves"] = "shape: the place string's half-waves (U4B)",
+                ["PinWaves"] = "shape: a pin string's half-waves (U4B)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/AvatarBadgeRule.cs"] = new()
             {
@@ -162,6 +166,15 @@ namespace TileStories.Editor.Tests
             {
                 ["Tau"] = "shape: a turn in radians",
                 ["BalloonPear"] = "shape: the balloon outline's pear (the hand path's own geometry)",
+                ["BalloonNeck"] = "shape: the balloon's neck width share (U4B teardrop)",
+                ["BalloonDrop"] = "shape: how far the balloon's lower half drops to its point (U4B teardrop)",
+                ["BalloonDropPow"] = "shape: the drop's curve (U4B teardrop)",
+                ["BalloonCrown"] = "shape: how much taller the balloon's dome is than wide (U4B: the pear top narrower)",
+                ["RadialRings"] = "shape: the round volume's ring count (tessellation)",
+                ["RadialInner"] = "shape: the innermost ring's scale",
+                ["RadialHigh"] = "shape: the volume centre's height share",
+                ["RadialLeft"] = "shape: the volume centre's left share",
+                ["RadialNeck"] = "shape: the neck share the rings leave out",
                 ["steps"] = "shape: a curve's tessellation steps",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandPenRule.cs"] = new()
@@ -455,7 +468,8 @@ namespace TileStories.Editor.Tests
             },
             ["G-K"] = new()
             {
-                ["Assets/Framework/Services/Runtime/Ui/Components/KitPaint.cs"] = (6, "A5 design pass: the kit's one colour write (a face, an ink; U-CL C8: an edge, its four sides: the Sub-row close's ring at the row's alpha), each client named in its header"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/KitPaint.cs"] = (5, "A5 design pass: the kit's C# ink and edge writes (an ink; U-CL C8: an edge, its four sides: the Sub-row close's ring at the row's alpha), each client named in its header; the face left in U4B F"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsSurface.cs"] = (1, "A5 design pass (moved here from KitPaint in U4B F): a role button's computed face (ButtonStateRule hue x state from --ts-role-*) is painted by level 1, not by a component"),
             },
             ["G-T"] = new()
             {

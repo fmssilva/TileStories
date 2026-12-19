@@ -1,6 +1,6 @@
 // Kit-use guards (G-L raw Label/TextField, G-C look from C#, G-P painter, G-H head outside TsTopBar, G-I icon outside TsIcon, G-K kit colour,
 // G-T look number in kit C#; type lines, K3a) per runtime file, held to KitUseAllowances; level owners and the demo: no face literal and G-W
-// no line/rim/glint/halo literal (KIT-U2); element and component owners G-E no face or edge colour of their own (KIT-U3/U4A). Controls: G-B.
+// no line/rim/glint/halo literal (KIT-U2); element and component owners G-E no face or edge colour of their own (KIT-U3/U4A; U4B: a component's
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -113,12 +113,23 @@ namespace TileStories.Editor.Tests
             return hits.Select(m => (path ?? "") + ": " + m.Value.Trim()).ToList();
         }
 
-        public static readonly string[] LineOwners =
+        public static readonly Dictionary<string, string> ComponentLinePainters = new()
+        {
+            [Kit + "Balloon/FullBalloonView.cs"] = "the string in the hand ink, the anchor in the place's category colour (data)",
+            [Kit + "Talk/TsBubble.cs"] = "the tail in the bubble's own face",
+            [Kit + "Show/TsDemoArc.cs"] = "the demo arc's dash in its ink token",
+            [Kit + "Show/TsShowFrame.cs"] = "the show frame's corners in the CTA line or the point's colour (MD-667)",
+            [Kit + "Timeline/TsTimeline.cs"] = "the lanes' dash in its element's ink",
+            [Kit + "Edge/EdgeIndicatorView.cs"] = "the edge glow and chevron in the path gold (AT-217)",
+        };
+
+        public static readonly string[] LineOwners = new[]
         {
             Kit + "Surfaces/LineRule.cs", Kit + "Surfaces/TsVolume.cs", Kit + "Surfaces/TsGlint.cs", Kit + "Surfaces/GlintRule.cs",
             Kit + "Surfaces/HandPenRule.cs", Kit + "Surfaces/HandShapeRule.cs", Kit + "Surfaces/TsRoughFrame.cs", Kit + "Surfaces/TsHalo.cs",
             Kit + "Lists/TsDivider.cs", "Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryLevels.cs",
-        };
+        }.Concat(ComponentLinePainters.Keys).ToArray();
+
         private static readonly Regex LineNumber = new(
             @"\b(?:const|static\s+readonly)\s+[^;={}]*?\b(\w*(?:Width|Line|Rim|Glint|Halo|Ring|Outline|Ink|Arc|Fade|Glow|Pool|Brush|Taper|Wobble|Gap|Stroke|Tick)\w*)\s*=\s*[^;]*?(?<![\w.])(?:\d|\.\d)");
         private static readonly Regex LineStyle = new(@"\.lineWidth\s*=(?!=)\s*(?:-?\d|\.\d)|\.(?:strokeColor|fillColor)\s*=(?!=)\s*Color\.(?!clear\b|white\b|black\b)\w+");
@@ -171,8 +182,29 @@ namespace TileStories.Editor.Tests
             Kit + "Page/TsTopBar.cs", Kit + "Nav/TsFilterPanel.cs", Kit + "Nav/SubRowView.cs",
             Kit + "Page/TsCommandRows.cs", Kit + "Mini/TsTransport.cs", Kit + "Nav/TsNavBar.cs",
             Kit + "Page/Page.uss", Kit + "Nav/Nav.uss", Kit + "Mini/Mini.uss",
+            Kit + "Messages/TsNotice.cs", Kit + "Talk/TsBubble.cs", Kit + "Talk/TsChoice.cs", Kit + "Mini/TsMini.cs",
+            Kit + "Balloon/FullBalloonView.cs", Kit + "Balloon/FullBalloonRule.cs", Kit + "Edge/EdgeIndicatorView.cs", Kit + "Icons/TsAnimatedIcon.cs",
+            Kit + "Lists/TsOpenRow.cs", Kit + "Show/TsDemoArc.cs", Kit + "Show/TsShowFrame.cs", Kit + "Timeline/TsTimeline.cs",
+            Kit + "Messages/Messages.uss", Kit + "Talk/Talk.uss", Kit + "Balloon/Balloon.uss", Kit + "Show/Show.uss",
+            Kit + "Lists/Lists.uss", Kit + "Timeline/Timeline.uss", Kit + "Edge/Edge.uss",
         };
-        private static readonly Regex ComponentClass = new(@"\.ts-(?:topbar|filters|subrow|commands|transport|navbar)(?:\b|__|--)");
+        private static readonly Regex ComponentClass = new(
+            @"\.ts-(topbar|filters|subrow|commands|transport|navbar|message|transfer|bubble|choice|mini|full-balloon|edge-indicator|animated-icon|open-row|demo-arc|show-frame|timeline)(?:\b|__|--)");
+        private static readonly Dictionary<string, string[]> OwnMeasures = new()
+        {
+            ["message"] = new[] { "message", "notice" },
+            ["full-balloon"] = new[] { "full-balloon", "fullballoon", "balloon" },
+            ["edge-indicator"] = new[] { "edge-indicator", "edge" },
+            ["open-row"] = new[] { "open-row", "open" },
+        };
+        private static readonly Regex MeasureToken = new(@"^--ts-(?:space-|radius-|size-|icon|hand-|[a-z0-9-]*-(?:width|size)$)");
+        private static readonly Regex TokenRead = new(@"^var\(\s*(--[a-z0-9-]+)\s*\)$");
+        private const string DisabledAlpha = "--ts-surf-disabled-alpha";
+        private const string MaterialPrefix = "--ts-mat-";
+        public static readonly Dictionary<string, string> ComponentKeptTokens = new()
+        {
+            ["--ts-avatar-"] = "Q4 (KIT-U4B): TsAvatarButton's ripple and voice-halo alphas are motion, not a face; retire in U6 if level 2 grows a ripple",
+        };
         private static readonly Regex ComponentLookLine = new(
             @"(?:^|;|\{)\s*(background-color|border(?:-(?:top|right|bottom|left))?-color|-unity-background-image-tint-color|opacity|border(?:-(?:top|right|bottom|left))?-width)\s*:\s*([^;}]+)");
         private static readonly Regex ComponentFreeValue = new(@"^(?:var\(--ts-clear\)|0(?:px)?|1)$");
@@ -189,21 +221,42 @@ namespace TileStories.Editor.Tests
                 return Rule.Matches(sheet).Cast<Match>()
                     .Where(r => r.Groups[1].Value.Split(',').Any(s => ComponentClass.IsMatch(s)))
                     .SelectMany(r => ComponentLookLine.Matches("{" + r.Groups[2].Value).Cast<Match>()
-                        .Where(m => !IsComponentFree(m.Groups[1].Value, m.Groups[2].Value.Trim()))
+                        .Where(m => !IsComponentFree(m.Groups[1].Value, m.Groups[2].Value.Trim(), Own(r.Groups[1].Value)))
                         .Select(m => p + ": " + r.Groups[1].Value.Trim() + " { " + m.Value.Trim(' ', ';', '{', '\n', '\r', '\t') + " }"))
                     .ToList();
             }
             string code = LiteralGuardSpec.StripComments(text ?? "", true);
             string bare = StringLiteral.Replace(code, "\"\"");
-            var hits = ComponentPaint.Matches(bare).Cast<Match>().Concat(CssColour.Matches(code).Cast<Match>())
+            var paints = ComponentPaint.Matches(bare).Cast<Match>().Where(m => !(ComponentLinePainters.ContainsKey(p) && Regex.IsMatch(m.Value, @"^\.(?:fillColor|strokeColor)")));
+            var hits = paints.Concat(CssColour.Matches(code).Cast<Match>()).Concat(OwnInk.Matches(code).Cast<Match>())
                 .Concat(NumberedColour.Matches(bare).Cast<Match>()).Concat(NamedColour.Matches(bare).Cast<Match>()).Concat(FaceNumber.Matches(bare).Cast<Match>());
             return hits.Select(m => p + ": " + m.Value.Trim()).ToList();
         }
 
-        private static bool IsComponentFree(string property, string value)
+        private static readonly Regex OwnInk = new(@"CustomStyleProperty<Color>[^;]*?new\s*\(\s*""--ts-[a-z0-9-]+""");
+
+        private static List<string> Own(string selector) =>
+            ComponentClass.Matches(selector).Cast<Match>().Select(c => c.Groups[1].Value)
+                .SelectMany(b => OwnMeasures.TryGetValue(b, out var names) ? names : new[] { b }).Select(b => "--ts-" + b + "-").Distinct().ToList();
+
+        private static bool IsComponentFree(string property, string value, List<string> own)
         {
             if (ComponentFreeValue.IsMatch(value) && (value.StartsWith("var(") || !property.EndsWith("color"))) return true;
-            return !property.EndsWith("color") && value.StartsWith("var(");
+            var read = TokenRead.Match(value);
+            if (property.EndsWith("color")) return read.Success && read.Groups[1].Value.StartsWith(MaterialPrefix);
+            if (!read.Success) return false;
+            string token = read.Groups[1].Value;
+            if (ComponentKeptTokens.Keys.Any(token.StartsWith)) return true;
+            if (property == "opacity") return token == DisabledAlpha;
+            return MeasureToken.IsMatch(token) || own.Any(token.StartsWith);
+        }
+
+        private static readonly Regex FacePaint = new(@"\bKitPaint\.Face\s*\(");
+
+        public static List<string> KitPaintFaces(string path, string text)
+        {
+            string code = StringLiteral.Replace(LiteralGuardSpec.StripComments(text ?? "", true), "\"\"");
+            return FacePaint.Matches(code).Cast<Match>().Select(m => (path ?? "") + ": " + m.Value.Trim()).ToList();
         }
 
         public static int IconPictureLines(string path, string text)

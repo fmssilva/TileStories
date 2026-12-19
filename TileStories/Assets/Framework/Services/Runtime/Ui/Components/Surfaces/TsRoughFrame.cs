@@ -1,4 +1,4 @@
-// Playful's hand-drawn part: HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract), painted past its box;
+﻿// Playful's hand-drawn part: HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract), painted past its box;
 // on a level-1 surface its volume sets Brush instead (LineRule's weight), and the spec is the surface's own shape in the brush's tokens.
 using System;
 using System.Collections.Generic;
@@ -197,12 +197,14 @@ namespace TileStories.Services
                 InkAlt = Clean(_c.InkSwap) == "off" ? System.Array.Empty<Color>() : new[] { Colour(theme, LineRule.HandInk), Colour(theme, "--ts-shadow-hard"), Colour(theme, "--ts-ink"), Colour(theme, "--ts-sheet-open") },
                 Ground = Colour(theme, "--ts-bg"),
                 LipCol = _c.HasLipCol ? _c.LipCol : Colour(theme, "--ts-shadow-hard"),
-                Shine = line.volume && Clean(_c.Shine) == "corner" ? (_c.HasShineCol ? _c.ShineCol : Colour(theme, "--ts-shine")) : default,
-                Volume = line.volume && Clean(_c.Volume) == "on", Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap"),
+                Shine = (line.volume || kind == HandShapeKind.Balloon) && Clean(_c.Shine) == "corner" ? (_c.HasShineCol ? _c.ShineCol : Colour(theme, "--ts-shine")) : default,
+                Volume = line.volume && Clean(_c.Volume) == "on", Radial = Clean(_c.Volume) == "radial", Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap"),
                 OpenBottom = Clean(_c.Open) == "b", ShineCorner = Clean(_c.Shine) == "corner",
                 Edge = _edge, EdgeStep = _edgeStep, EdgeSide = _edgeSide, EdgeKey = _edgeKey,
             };
             spec.Lo = Num(theme, "--ts-hand-lo", spec.Lo);
+            spec.RadialRim = Num(theme, RadialRimToken, 0f);
+            spec.RadialLight = Num(theme, RadialLightToken, 0f);
             spec.Hi = Num(theme, "--ts-hand-hi", spec.Hi);
             spec.Pen = Pen(theme);
             if (spec.Pen != null && kind != HandShapeKind.Line) spec.Amp = amp * Mathf.Clamp(Mathf.Min(w, h) / 110f, 0.35f, 1f);
@@ -257,7 +259,10 @@ namespace TileStories.Services
 
         public const string CtaLineToken = "--ts-cta-line";
 
-        public static string WeightToken(string weight) => Clean(weight) switch { "bold" or "cta" => LineRule.HandCta, "nested" => LineRule.HandFine, _ => LineRule.HandNormal };
+        public const string HandBold = "--ts-hand-bold";
+        public const string RadialRimToken = "--ts-hand-radial-rim", RadialLightToken = "--ts-hand-radial-light";
+
+        public static string WeightToken(string weight) => Clean(weight) switch { "bold" => HandBold, "cta" => LineRule.HandCta, "nested" => LineRule.HandFine, _ => LineRule.HandNormal };
 
         private static float Px(ThemeResolver theme, string v)
         {

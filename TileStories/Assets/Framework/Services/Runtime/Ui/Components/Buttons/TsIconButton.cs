@@ -127,6 +127,8 @@ namespace TileStories.Services
         private bool OwnFace => _face == "" && !Hosted && _kind != "plain";
         private bool Bare => _face == "" && !Hosted && _kind == "plain";
         public bool Fixed { get => ClassListContains(Block + "--fixed"); set => EnableInClassList(Block + "--fixed", value); }
+        public bool FaceHeld { get => _faceHeld; set { _faceHeld = value; ShowState(); } }
+        private bool _faceHeld;
         public bool Hosted { get => ClassListContains(Block + "--hosted"); set => EnableInClassList(Block + "--hosted", value); }
         public string HaloShape { get => _haloShape; set { _haloShape = value; ShowState(); } }
         private string _haloShape = TsHalo.Disc;
@@ -134,10 +136,12 @@ namespace TileStories.Services
         {
             bool check = Checked;
             var shown = _kind == "main" ? ButtonStateRule.Of(Lit, true) : Shown;
-            if (OwnFace)
+            if (FaceHeld) ButtonStates.Mark(this, Block, shown);
+            else if (OwnFace)
             {
                 ButtonStates.Mark(this, Block, shown);
                 ButtonStates.WearDisc(this, _disc, shown, _light, GroupShown, _line, Selected || check);
+                if (Role == ButtonStateRule.Saved) TsSurface.Ink(this, TsSurface.SavedInk);
             }
             else if (Bare)
             {

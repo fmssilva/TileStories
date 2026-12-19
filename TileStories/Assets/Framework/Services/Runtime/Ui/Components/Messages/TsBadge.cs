@@ -12,8 +12,6 @@ namespace TileStories.Services
         public static readonly string[] Forms = { "tag", "soon", "caption", "wall", "strong" };
         public const string Pill = "ts-pill";
         public static readonly string[] PillShapes = { "round", "tag" };
-        private static readonly CustomStyleProperty<Color> SoonToken = new("--ts-badge-soon-face");
-        private static readonly CustomStyleProperty<float> WashToken = new("--ts-badge-soon-wash");
 
         private readonly TsText _words = new("", "small") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private readonly TsIcon _check = new("check") { name = "check" };
@@ -35,22 +33,6 @@ namespace TileStories.Services
             Words = words;
             Form = form;
             ButtonStates.Hook(this, WearStrong);
-            RegisterCallback<CustomStyleResolvedEvent>(e =>
-            {
-                _soon = e.customStyle.TryGetValue(SoonToken, out var c) ? c : default;
-                _wash = e.customStyle.TryGetValue(WashToken, out float w) ? Mathf.Clamp01(w / 100f) : 0f;
-                Wash();
-            });
-        }
-
-        private Color _soon;
-        private float _wash;
-
-        private void Wash()
-        {
-            var face = _soon;
-            face.a *= _wash;
-            KitPaint.Face(this, _form == "soon" ? face : KitPaint.Sheet);
         }
 
         [UxmlAttribute] public string Words { get => _words.text; set => _words.text = value ?? ""; }
@@ -67,16 +49,17 @@ namespace TileStories.Services
                 else Wear(this, _form == "tag" ? "tag" : "round", Tight);
                 ShowWords();
                 Glyph();
-                Wash();
                 WearStrong();
             }
         }
 
         public const string StrongPick = ButtonStateRule.PickPrefix + "badge";
+        public const string SoonPick = ButtonStateRule.PickPrefix + "chip";
 
         private void WearStrong()
         {
             if (_form == "strong") ButtonStates.Wear(this, this, StrongPick, null, null, LineMark.None, "round");
+            else if (_form == "soon") ButtonStates.Wear(this, this, SoonPick, null, null, LineMark.None, "round");
             else if (TsSurface.Worn(this)) TsSurface.Bare(this);
         }
 

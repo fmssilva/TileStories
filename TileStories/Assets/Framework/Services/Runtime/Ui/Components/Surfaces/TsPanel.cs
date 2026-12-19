@@ -27,7 +27,25 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Option(this, Block, "size", Sizes, _size); Wear(); } }
 
-        private void Wear() => TsSurface.Wear(this, _kind, _size == "m" ? "m" : "l");
+        private string _pick;
+        private bool _hooked;
+
+        public string Pick
+        {
+            get => _pick;
+            set
+            {
+                _pick = string.IsNullOrEmpty(value) ? null : value;
+                if (_pick != null && !_hooked) { _hooked = true; ButtonStates.Hook(this, Wear); }
+                Wear();
+            }
+        }
+
+        private void Wear()
+        {
+            if (_pick != null) TsSurface.Wear(this, ComponentPicks.Of(this, _pick), _size == "m" ? "m" : "l");
+            else TsSurface.Wear(this, _kind, _size == "m" ? "m" : "l");
+        }
 
         [UxmlAttribute]
         public bool Cta

@@ -1,4 +1,4 @@
-// The screen's edge a line leaves by (EdgeIndicatorView; the Wall's EdgeGuideRule)
+﻿// The screen's edge a line leaves by (EdgeIndicatorView; the Wall's EdgeGuideRule)
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -24,7 +24,9 @@ namespace TileStories.Services
         public static float PlateR => ChevronPt * KitTheme.Number("--ts-edge-plate-share");
         public static float PlateRim => KitTheme.Number("--ts-edge-plate-rim");
         public const float ContrastMin = 3f;
-        private static readonly string[] Inks = { "--ts-ink", "--ts-outline", "--ts-surface", "--ts-shine", "--ts-on-accent" };
+        public const string ArrowPick = ButtonStateRule.PickPrefix + "disc-path", PillPick = ButtonStateRule.PickPrefix + "chip";
+        private readonly VisualElement _arrow = new() { name = "edge-arrow", pickingMode = PickingMode.Ignore };
+        private readonly TsIcon _arrowIcon = new("arrow") { name = "edge-arrow-icon", pickingMode = PickingMode.Ignore };
 
         private readonly VisualElement _paint = new() { name = "edge-glow", pickingMode = PickingMode.Ignore };
         private readonly TsPanel _small = new("glass") { name = "edge-small" };
@@ -53,6 +55,7 @@ namespace TileStories.Services
             _small.style.position = Position.Absolute;
             _small.AddToClassList(Block + "__small");
             _small.style.width = SmallW;
+            _small.RegisterCallback<GeometryChangedEvent>(_ => { if (_pill) PlacePill(); });
             _small.style.minHeight = SmallH;
             _small.style.flexDirection = FlexDirection.Row;
             _small.style.alignItems = Align.Center;
@@ -72,7 +75,16 @@ namespace TileStories.Services
             _small.Add(_name);
             _small.style.display = DisplayStyle.None;
             _small.RegisterCallback<ClickEvent>(_ => TapSmall());
+            _small.Pick = PillPick;
             Add(_small);
+            _arrow.AddToClassList(Block + "__arrow");
+            _arrow.style.position = Position.Absolute;
+            _arrow.style.alignItems = Align.Center;
+            _arrow.style.justifyContent = Justify.Center;
+            _arrow.Add(_arrowIcon);
+            _arrow.style.display = DisplayStyle.None;
+            Add(_arrow);
+            ButtonStates.Hook(_arrow, () => ButtonStates.Wear(_arrow, _arrow, ArrowPick, TsSurface.PathHue, null, LineMark.None, "round"));
             RegisterCallback<CustomStyleResolvedEvent>(_ => ReadSizes());
         }
 
@@ -93,8 +105,7 @@ namespace TileStories.Services
             SmallPhotoSize = Px("--ts-edge-small-photo", SmallPhoto);
             float pad = Px("--ts-edge-small-pad", (SmallHeight - SmallPhotoSize) / 2f);
             SmallOff = ChevronInset + ChevronSize + Px("--ts-edge-small-gap", SmallGap - ChevronInset - ChevronPt);
-            _small.style.width = SmallWidth;
-            _small.style.minHeight = SmallHeight;
+            if (!_pill) { _small.style.width = SmallWidth; _small.style.minHeight = SmallHeight; }
             _small.style.paddingLeft = _small.style.paddingRight = pad;
             _small.style.borderTopLeftRadius = _small.style.borderTopRightRadius = _small.style.borderBottomLeftRadius = _small.style.borderBottomRightRadius = SmallHeight / 2;
             _photoClip.style.width = _photoClip.style.height = SmallPhotoSize;
@@ -120,7 +131,12 @@ namespace TileStories.Services
             _photo.image = photo;
             _photoClip.style.display = photo != null ? DisplayStyle.Flex : DisplayStyle.None;
             _name.Words = placeName ?? "";
+            _pill = photo == null;
+            _name.Role = _pill ? "chip" : "heading";
+            _name.Weight = _pill ? "bold" : "role";
+            if (_pill) { _small.style.width = StyleKeyword.Auto; _small.style.minHeight = StyleKeyword.Null; }
         }
+        private bool _pill;
 
         public void Show(EdgeSide side, Vector2 point, float chevronAlpha, float glowAlpha, bool small, float plateAlpha = -1f)
         {
@@ -136,13 +152,42 @@ namespace TileStories.Services
             ChevronAt = ChevronCentre(side, point, area.width, area.height, ChevronSize);
             if (showSmall)
             {
-                float sh = _small.layout.height;
+                float sh = _small.layout.height, sw = _small.layout.width;
+                if (_pill) { PlacePill(); PlaceArrow(); _paint.MarkDirtyRepaint(); return; }
                 var r = SmallRect(side, point, area.width, area.height, float.IsNaN(sh) || sh < SmallHeight ? SmallHeight : sh, SmallWidth, SmallOff);
                 _small.style.left = r.x;
                 _small.style.top = r.y;
             }
+            PlaceArrow();
             _paint.MarkDirtyRepaint();
         }
+
+        private void PlacePill()
+        {
+            var area = parent != null ? parent.layout : layout;
+            float sh = _small.layout.height, sw = _small.layout.width;
+            if (float.IsNaN(sw) || sw <= 0f || Side == EdgeSide.None) return;
+            float reach = Side switch { EdgeSide.Right => area.width - ChevronAt.x, EdgeSide.Left => ChevronAt.x, EdgeSide.Top => ChevronAt.y, _ => area.height - ChevronAt.y };
+            var r = SmallRect(Side, ChevronAt, area.width, area.height, sh, sw, reach + ChevronSize * 0.7f + KitTheme.Number("--ts-space-2"));
+            _small.style.left = r.x;
+            _small.style.top = r.y;
+        }
+
+        private void PlaceArrow()
+        {
+            bool on = Side != EdgeSide.None && ChevronAlpha > 0f;
+            _arrow.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!on) return;
+            float d = ChevronSize * 1.4f;
+            _arrow.style.width = _arrow.style.height = d;
+            _arrow.style.left = ChevronAt.x - d / 2f;
+            _arrow.style.top = ChevronAt.y - d / 2f;
+            _arrow.style.opacity = PlateAlpha;
+            _arrowIcon.style.opacity = ChevronAlpha;
+            _arrowIcon.style.rotate = new Rotate(Side switch { EdgeSide.Left => -90f, EdgeSide.Top => 0f, EdgeSide.Bottom => 180f, _ => 90f });
+        }
+
+        public VisualElement Arrow => _arrow;
 
         public static Vector2 ChevronCentre(EdgeSide side, Vector2 p, float w, float h, float? chevronSize = null)
         {
@@ -181,25 +226,8 @@ namespace TileStories.Services
             var look = _ring.Look;
             var gold = _ring.Gold;
             if (GlowAlpha > 0f) Glow(p, r, gold, look.EdgePeak * GlowAlpha, look.EdgeMid * GlowAlpha);
-            var (dark, light) = Inked();
-            (ChevronGold, Plate) = (gold, dark);
-            if (ChevronAlpha > 0f) Chevron(p, ChevronAt, gold, dark, light);
+            (ChevronGold, Plate) = (_arrow.resolvedStyle.backgroundColor.a > 0f ? _arrow.resolvedStyle.backgroundColor : gold, _arrowIcon.resolvedStyle.color);
             Paints++;
-        }
-
-        private (Color dark, Color light) Inked()
-        {
-            Color dark = default, light = default;
-            if (!ThemeController.TryResolverFor(this, out var theme)) return (dark, light);
-            float lo = float.MaxValue, hi = float.MinValue;
-            foreach (var token in Inks)
-            {
-                if (!theme.TryColour(token, out var c) || c.a < 0.99f) continue;
-                float l = ButtonStateRule.Luminance(c);
-                if (l < lo) { lo = l; dark = c; }
-                if (l > hi) { hi = l; light = c; }
-            }
-            return (dark, light);
         }
 
         private void Glow(Painter2D p, Rect r, Color gold, float peak, float mid)
@@ -237,36 +265,6 @@ namespace TileStories.Services
                 p.ClosePath();
                 p.fillColor = WithAlpha(gold, each);
                 p.Fill();
-            }
-        }
-
-        private void Chevron(Painter2D p, Vector2 c, Color gold, Color plate, Color rim)
-        {
-            p.BeginPath();
-            float plateR = ChevronSize * 0.7f;
-            p.Arc(c, plateR + PlateRim, 0f, 360f);
-            p.fillColor = WithAlpha(rim, PlateAlpha);
-            p.Fill();
-            p.BeginPath();
-            p.Arc(c, plateR, 0f, 360f);
-            p.fillColor = WithAlpha(plate, PlateAlpha);
-            p.Fill();
-            var outline = WithAlpha(plate, PlateAlpha);
-            float h = ChevronSize * 0.5f, d = ChevronSize * 0.28f;
-            Vector2 dir = Side switch { EdgeSide.Left => Vector2.left, EdgeSide.Right => Vector2.right, EdgeSide.Top => Vector2.down, _ => Vector2.up };
-            var across = new Vector2(-dir.y, dir.x);
-            Vector2 tip = c + dir * d, a = c - dir * d + across * h * 0.8f, b = c - dir * d - across * h * 0.8f;
-            foreach (var (width, colour) in new[] { (7f, outline), (3.6f, WithAlpha(gold, ChevronAlpha)) })
-            {
-                p.BeginPath();
-                p.MoveTo(a);
-                p.LineTo(tip);
-                p.LineTo(b);
-                p.lineWidth = width;
-                p.lineCap = LineCap.Round;
-                p.lineJoin = LineJoin.Round;
-                p.strokeColor = colour;
-                p.Stroke();
             }
         }
 

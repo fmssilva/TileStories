@@ -89,5 +89,34 @@ namespace TileStories.Tests
                 }
             Assert.AreEqual(16, n, "four pages in the four looks");
         }
+
+        private static readonly System.Collections.Generic.Dictionary<string, ComponentGalleryHarness.Page[]> U4BGroups = new()
+        {
+            ["notice"] = new[] { ComponentGalleryHarness.Page.DemoMessages, ComponentGalleryHarness.Page.DemoV12Alerts },
+            ["guide"] = new[] { ComponentGalleryHarness.Page.DemoV11Card, ComponentGalleryHarness.Page.DemoV11Chat, ComponentGalleryHarness.Page.DemoV11Cta },
+            ["cards"] = new[] { ComponentGalleryHarness.Page.DemoV12Cards, ComponentGalleryHarness.Page.Downloads },
+            ["balloon"] = new[] { ComponentGalleryHarness.Page.DemoV12OnTap, ComponentGalleryHarness.Page.DemoV12Parts },
+            ["timeline"] = new[] { ComponentGalleryHarness.Page.Timeline },
+            ["screen"] = new[] { ComponentGalleryHarness.Page.DemoLevel4, ComponentGalleryHarness.Page.DemoLevel4Sun, ComponentGalleryHarness.Page.DemoLevel4Dark },
+        };
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_U4B([Values("notice", "guide", "cards", "balloon", "timeline", "screen")] string group)
+        {
+            var pages = U4BGroups[group];
+            string from = Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-CL-KIT-U4B", "unity");
+            Directory.CreateDirectory(to);
+            _harness.WriteRects = true;
+            try { yield return _harness.Capture(pages, null, null, new[] { "phone" }); }
+            finally { _harness.WriteRects = false; }
+            foreach (var p in pages)
+                foreach (var (style, mode) in ComponentGalleryHarness.Looks)
+                {
+                    string stem = p.ToString().ToLowerInvariant() + "_" + style + "_" + mode + "_phone";
+                    foreach (string ext in new[] { ".png", ".json" })
+                        if (File.Exists(Path.Combine(from, stem + ext))) File.Copy(Path.Combine(from, stem + ext), Path.Combine(to, stem + ext), true);
+                }
+        }
     }
 }

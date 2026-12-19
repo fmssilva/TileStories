@@ -1,4 +1,4 @@
-// U-CL V12 (AT-255), dev only: the decided V12d frames (design_review/at1/v12/v12_mock.html?final=1, its final sheets) built from kit // parts only over the V8 mock's wall photo (the mock's .phone ground: 36 % 40 % at 1180 pt; the tall phones 30 % 22 %), each part at // the mock's place; every look va
+﻿// U-CL V12 (AT-255), dev only: the decided V12d frames (design_review/at1/v12/v12_mock.html?final=1, its final sheets) built from kit // parts only over the V8 mock's wall photo (the mock's .phone ground: 36 % 40 % at 1180 pt; the tall phones 30 % 22 %), each part at // the mock's place; every look va
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -190,23 +190,11 @@ namespace TileStories.DevTools
             phone.Add(At(new TsText("Settings › Your visit", "eyebrow"), 20f, top + 22f, float.NaN, float.NaN));
             for (int i = 0; i < 2; i++)
             {
-                var plate = new TsPanel("glass") { name = "v12-downloads-" + i };
+                var plate = new TsTransfer("Downloads") { name = "v12-downloads-" + i, Note = "Every picture, 3D and sound, so the visit works without a network." };
+                if (i == 0) plate.Show(TsTransfer.None, "The visit" + Dot + "50 MB", "Not on your phone yet", 0f, "Download");
+                else plate.Show(TsTransfer.Loading, "The visit" + Dot + "50 MB", "Downloading… 40 %", 0.4f);
+                plate.Action.name = "v12-download";
                 Place(plate, 14f, top + 48f + 172f * i, 362f, 158f);
-                var head = new VisualElement { name = "v12-downloads-head-" + i };
-                head.style.flexDirection = FlexDirection.Row;
-                head.style.alignItems = Align.Center;
-                var glyph = new TsIcon("download") { name = "v12-downloads-glyph-" + i };
-                glyph.style.marginRight = 8f;
-                head.Add(glyph);
-                var title = new TsText("Downloads", "heading") { name = "v12-downloads-title-" + i, Weight = "role" };
-                title.AddToClassList("ts-el--display");
-                head.Add(title);
-                plate.Add(head);
-                var row = new TsListRow("The visit" + Dot + "50 MB", i == 0 ? "Not on your phone yet" : "Downloading… 40 %") { name = "v12-downloads-row-" + i };
-                if (i == 0) row.Trailing = new TsButton("Download", "glass", "s") { name = "v12-download" };
-                plate.Add(row);
-                if (i == 1) plate.Add(new TsProgress("bar", 0.4f) { name = "v12-downloads-progress" });
-                plate.Add(new TsText("Every picture, 3D and sound, so the visit works without a network.", "small"));
                 phone.Add(plate);
             }
         }
@@ -291,27 +279,66 @@ namespace TileStories.DevTools
         private static VisualElement OnTap(Texture2D wall)
         {
             var phone = World("v12-ontap", 720f, wall);
-            var main = new FullBalloonView(new TsIconButton("crown", "glass", "l") { Role = "story", name = "v12-balloon" }) { Tape = "Ribeira Palace", name = "v12-balloon-view" };
+            ColorUtility.TryParseHtmlString(CategoryHex, out var category);
+            var main = new FullBalloonView(new TsIconButton("crown", "glass", "l") { Role = "story", name = "v12-balloon" })
+                { Eyebrow = "LISBON", EyebrowIcon = "crown", Date = "C. 1500 TO 1755", Title = "Ribeira Palace", Category = category, Picture = wall, Anchor = "crown", name = "v12-balloon-view" };
             phone.Add(main);
-            main.Tie(new Vector2(158f, 290f), new Vector2(158f, 545f));
-            var knot = new Vector2(160f, 435f);
-            float y = 238f;
-            foreach (var (words, icon, role) in new[] { ("Guide", "spark", "guide"), ("About", "info", "story"), ("Media", "image", "media"), ("Save", "heart", "save") })
+            main.Tie(new Vector2(150f, 235f), new Vector2(100f, 548f));
+            var knot = new Vector2(158f, 418f);
+            float y = 120f;
+            foreach (var (words, icon, role, hue) in new[] { ("Guide", "spark", "guide", FullBalloonView.CtaHue), ("About", "info", "story", "about"), ("Media", "image", "media", "media"), ("Save", "heart", "save", "visit") })
             {
-                var small = new FullBalloonView(new TsIconButton(icon, "glass", "m") { Role = role, name = "v12-kind-" + words.ToLowerInvariant() }) { Tape = words, TapeBeside = true, name = "v12-kind-view-" + words.ToLowerInvariant() };
+                var small = new FullBalloonView(new TsIconButton(icon, "glass", "m") { Role = role, name = "v12-kind-" + words.ToLowerInvariant() }) { Tape = words, TapeBeside = true, Hue = hue, name = "v12-kind-view-" + words.ToLowerInvariant() };
                 phone.Add(small);
                 small.Tie(new Vector2(292f, y), knot);
-                y += 54f;
+                y += 72f;
             }
             return phone;
         }
 
+        private const string CategoryHex = "#D9822B";
+
         private static VisualElement Parts(Texture2D wall)
         {
-            var phone = Phone("v12-parts", 620f, wall, 0.36f, 0.40f);
-            var balloon = new FullBalloonView(new TsIconButton("crown", "glass", "l") { Role = "story", name = "v12-part-balloon" }) { Tape = "About", name = "v12-part-balloon-view" };
+            var phone = Phone("v12-parts", 620f, wall, 0.36f, 0.40f, true);
+            var balloon = new FullBalloonView(new TsIconButton("crown", "glass", "l") { Role = "story", name = "v12-part-balloon" })
+                { Tape = "About", Mid = true, name = "v12-part-balloon-view", Category = ColorUtility.TryParseHtmlString(CategoryHex, out var cat) ? cat : (Color?)null };
             phone.Add(balloon);
-            balloon.Tie(new Vector2(80f, 70f), new Vector2(90f, 220f));
+            balloon.Tie(new Vector2(80f, 110f), new Vector2(112f, 274f));
+            var edge = new EdgeIndicatorView { name = "v12-part-edge" };
+            Place(edge, 0f, 0f, 390f, 620f);
+            phone.Add(edge);
+            edge.Hold(null, "The Domed church");
+            edge.RegisterCallback<GeometryChangedEvent>(_ => edge.Show(EdgeSide.Right, new Vector2(390f, 132f), 1f, 0f, true, 1f));
+            for (int i = 0; i < 3; i++)
+            {
+                var disc = new VisualElement { name = "v12-part-animate-" + i, pickingMode = PickingMode.Ignore };
+                disc.style.alignItems = Align.Center;
+                disc.style.justifyContent = Justify.Center;
+                disc.Add(new TsAnimatedIcon("animate"));
+                ComponentPicks.Wear(disc, ComponentPicks.AnimateDisc, "round");
+                phone.Add(At(disc, 196f + 66f * i, 196f, 50f, 50f));
+            }
+            var open = new TsOpenRow { name = "v12-part-open-row" };
+            open.Words.text = "Read the whole story";
+            var plate = TsOpenRow.OnPlate("The royal library held about 70,000 volumes, kept in the same building as the paintings…", open);
+            plate.name = "v12-part-open-plate";
+            phone.Add(At(plate, 14f, 280f, 362f, float.NaN));
+            var thumb = new VisualElement { name = "v12-part-demo-picture", pickingMode = PickingMode.Ignore };
+            TsMediaFrame.Thumb(thumb, "m");
+            thumb.style.backgroundImage = wall;
+            phone.Add(At(thumb, 24f, 440f, 160f, 160f));
+            var arc = new TsDemoArc { name = "v12-part-demo-arc" };
+            thumb.Add(arc);
+            arc.Show(1f);
+            var hand = new VisualElement { name = "v12-part-demo-hand", pickingMode = PickingMode.Ignore };
+            ButtonStates.Hook(hand, () => ButtonStates.Wear(hand, hand, ButtonStateRule.PickPrefix + "disc-light", size: "round"));
+            var end = TsDemoArc.EndIn(new Vector2(160f, 160f));
+            thumb.Add(At(hand, end.x - 20f, end.y - 20f, 40f, 40f));
+            var frame = new TsShowFrame { name = "v12-part-show-frame" };
+            Place(frame, 0f, 0f, 390f, 620f);
+            phone.Add(frame);
+            frame.SetRect(new Rect(224f, 440f, 150f, 160f));
             return phone;
         }
 

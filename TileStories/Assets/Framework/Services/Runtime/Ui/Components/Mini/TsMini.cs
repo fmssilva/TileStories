@@ -55,6 +55,7 @@ namespace TileStories.Services
             _caption.AddToClassList(Block + "__caption");
             Add(_caption);
             TsSurface.Wear(_pop, "card", "s");
+            Pick = ComponentPicks.MiniBody;
             _popPic.AddToClassList(Block + "__pop-pic");
             TsMediaFrame.Thumb(_popPic, "s", false);
             _pop.Add(_popPic);
@@ -82,6 +83,12 @@ namespace TileStories.Services
         public Label TitleLabel => _title;
         public Label SubLabel => _sub;
         public VisualElement Pic => _pic;
+
+        public static void DressMark(VisualElement mark)
+        {
+            mark.AddToClassList(Block + "__mark");
+            ButtonStates.Hook(mark, () => ButtonStates.Wear(mark, mark, ButtonStateRule.PickPrefix + "disc-light", size: "round"));
+        }
         public bool PopShown => _pop.style.display == DisplayStyle.Flex;
         public bool CaptionShown => _caption.style.display == DisplayStyle.Flex;
         public bool Up { get => ClassListContains(Block + "--above"); set => EnableInClassList(Block + "--above", value); }
@@ -117,6 +124,27 @@ namespace TileStories.Services
             _popEyebrow.text = eyebrow ?? "";
             _popTitle.text = title ?? "";
         }
+
+        public void Guide(TsAvatarButton azu, string eyebrow, string words, Action up)
+        {
+            _close.style.display = DisplayStyle.None;
+            Name(words, "", null);
+            if (_eyebrow == null)
+            {
+                _eyebrow = new TsText("", "eyebrow") { UnityBox = true, name = "mini-eyebrow", pickingMode = PickingMode.Ignore, Gold = true, Caps = true };
+                _eyebrow.AddToClassList(Block + "__eyebrow");
+                _title.parent.Insert(0, _eyebrow);
+            }
+            _eyebrow.text = eyebrow ?? "";
+            if (azu != null && azu.parent != _close.parent)
+            {
+                azu.AddToClassList(Block + "__azu");
+                _close.parent.Insert(0, azu);
+            }
+            _controls.Clear();
+            _controls.Add(new TsChevron(TsChevron.Up, TsChevron.Secondary, up) { name = "mini-up" });
+        }
+        private TsText _eyebrow;
 
         public void ShowFoot(bool on) => _foot.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
 

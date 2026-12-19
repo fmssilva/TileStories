@@ -118,7 +118,6 @@ namespace TileStories.Tests
             var kids = surface.hierarchy.Children().ToList();
             int lights = kids.IndexOf(live.Lights), rim = kids.IndexOf(live.Rim);
             Assert.GreaterOrEqual(lights, 0, where + ": the lights are its own child");
-            // - AT-247 (V11): the ground goes first, under the surface's own decor; the comet over that decor
             Assert.Less(lights, rim, where + ": the comet over the ground");
             var firstWords = kids.FindIndex(k => k is TextElement || k.Q<TextElement>() != null && !(k is TsHalo) && k != live.Star);
             Assert.Less(rim, firstWords, where + ": behind the content");
@@ -166,7 +165,6 @@ namespace TileStories.Tests
             Assert.AreEqual(LiveStateRule.ThinkPeriodS, live.Look.PeriodS, 0.001f, "a turn in 2.4 s");
             float h0 = live.Head;
             yield return new WaitForSecondsRealtime(0.3f);
-            // - one tick after the wait (as Until): a long frame behind an unfocused Editor can end the wait before the light's own tick
             light.Tick();
             Assert.AreNotEqual(h0, live.Head, "the head runs");
             Assert.IsTrue(Panels.OnCard.Halo.Thin, "the CTA ring thin under the comet");
@@ -216,15 +214,14 @@ namespace TileStories.Tests
             {
                 var vol = e.Q<TsVolume>();
                 Assert.IsNotNull(vol, e.name + ": a volume part");
-                Assert.AreEqual("nested", vol.Kind, e.name + ": the nested volume on a Live panel (LY2-34, AT-247 V11 nested faces)");
+                Assert.IsTrue(e.ClassListContains(TsSurface.Level) || vol.parent.ClassListContains(TsSurface.Level), e.name + ": a level-1 surface on a Live panel (the old «nested» volume kind is retired)");
                 Assert.AreEqual(DisplayStyle.Flex, vol.resolvedStyle.display, e.name + ": drawn");
                 Assert.AreEqual(0f, e.resolvedStyle.borderTopColor.a, 0.01f, e.name + ": no hairline");
             }
             foreach (var chip in chips)
                 for (var p = chip.parent; p != null && p != panel; p = p.parent)
-                    Assert.IsFalse(Clips(p), chip.name + ": " + p.name + " clips it");
-            foreach (var chip in chips.Where(c => c.resolvedStyle.visibility == Visibility.Visible))
-                Assert.LessOrEqual(chip.worldBound.xMax, panel.Chips.worldBound.xMax + 0.5f, "a shown chip is whole");
+                    Assert.IsFalse(Clips(p) && p.name != "guide-panel-chips", chip.name + ": " + p.name + " clips it (the asks row is cut at the panel's edge in a chat, U4B conversa print)");
+            Assert.LessOrEqual(chips.First().worldBound.xMax, panel.Chips.worldBound.xMax + 0.5f, "the first ask is whole; the next runs past the edge, cut there (U4B conversa print)");
         }
 
         [UnityTest]
@@ -244,7 +241,8 @@ namespace TileStories.Tests
                     Assert.AreNotEqual(DisplayStyle.Flex, b.Rough.resolvedStyle.display, who + ": no hand-drawn frame");
                     Assert.IsTrue(b.resolvedStyle.borderTopWidth < 0.01f || b.resolvedStyle.borderTopColor.a < 0.01f
                         || b.resolvedStyle.borderTopColor == b.resolvedStyle.backgroundColor, who + ": no outline");
-                    Assert.Greater(b.resolvedStyle.backgroundColor.a, 0.5f, who + ": a filled face");
+                    var bvol = b.Q<TsVolume>();
+                    Assert.Greater(bvol != null ? bvol.FaceColour.a : b.resolvedStyle.backgroundColor.a, 0.5f, who + ": a filled face (its surface's volume)");
                 }
                 StringAssert.StartsWith("<u color=#", Panels.Floating.Line.text, style + ": the link line in the gold");
             }

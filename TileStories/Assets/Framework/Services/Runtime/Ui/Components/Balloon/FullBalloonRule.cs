@@ -43,6 +43,37 @@ namespace TileStories.Services
             return pts[0];
         }
 
+        public const int SwaySteps = 24;
+        public const float SwayBow = 0.07f;
+        public const float PlaceWaves = 3f;
+        public const float PinWaves = 1f;
+
+        public static List<Vector2> Sway(Vector2 from, Vector2 to, float waves, float bow = SwayBow)
+        {
+            var pts = new List<Vector2>(SwaySteps + 1);
+            var d = to - from;
+            float len = d.magnitude;
+            if (len < 1e-3f) { pts.Add(from); pts.Add(to); return pts; }
+            var side = new Vector2(-d.y, d.x) / len;
+            for (int i = 0; i <= SwaySteps; i++)
+            {
+                float t = i / (float)SwaySteps;
+                pts.Add(from + d * t + side * (Mathf.Sin(t * waves * Mathf.PI) * bow * len));
+            }
+            pts[0] = from;
+            pts[SwaySteps] = to;
+            return pts;
+        }
+
+        public static Color PinFace(Color hue, string words)
+        {
+            var w = (words ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (w.Length != 3 || w[0] != "hsv" || !float.TryParse(w[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float sat)
+                || !float.TryParse(w[2], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float val)) return hue;
+            Color.RGBToHSV(hue, out float h, out _, out _);
+            return Color.HSVToRGB(h, Mathf.Clamp01(sat), Mathf.Clamp01(val));
+        }
+
         public static float TapeTilt(float turnDeg) => turnDeg * TapeTiltShare;
 
         public static float TapeWidth(float wordsWidth) => Mathf.Max(TapeMinW, wordsWidth + TapePad);

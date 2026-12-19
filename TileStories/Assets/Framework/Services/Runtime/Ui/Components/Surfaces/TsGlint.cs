@@ -48,7 +48,7 @@ namespace TileStories.Services
                 spec.ArcH = Number(theme, LineRule.ArcH);
                 spec.ArcTurn = Number(theme, LineRule.ArcTurn);
                 spec.ArcAlpha = Number(theme, LineRule.ArcAlpha);
-                _state = Colour(theme, LineRule.HaloState);
+                _state = StateHue(theme);
                 spec.StateLine = Pixels(theme, LineRule.StateLine);
                 spec.StateInset = Number(theme, LineRule.StateInset);
                 spec.StateGlow = Pixels(theme, LineRule.StateGlow);
@@ -68,6 +68,18 @@ namespace TileStories.Services
             }
             _spec = spec;
             MarkDirtyRepaint();
+        }
+
+        private Color StateHue(ThemeResolver theme)
+        {
+            for (var e = parent; e != null; e = e.parent)
+                if (e.ClassListContains(TsSurface.Level))
+                {
+                    foreach (string h in new[] { TsSurface.OkHue, TsSurface.InfoHue, TsSurface.WarnHue })
+                        if (e.ClassListContains(TsSurface.HuePrefix + h) && theme.TryColour("--ts-system-" + h, out var c)) return c;
+                    break;
+                }
+            return Colour(theme, LineRule.HaloState);
         }
 
         private static float Number(ThemeResolver theme, string token) => theme.TryNumber(token, out float v) ? v : 0f;

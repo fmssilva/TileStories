@@ -41,18 +41,8 @@
 .ts-timeline__ring {
     width: var(--ts-timeline-now);
     height: var(--ts-timeline-now);
-    border-top-left-radius: var(--ts-timeline-now);
-    border-top-right-radius: var(--ts-timeline-now);
-    border-bottom-left-radius: var(--ts-timeline-now);
-    border-bottom-right-radius: var(--ts-timeline-now);
-    border-width: var(--ts-timeline-rail);
-    border-color: var(--ts-line);
-    background-color: var(--ts-surface);
-}
-
-.ts-timeline__lane--now .ts-timeline__ring {
-    border-color: var(--ts-accent-ring);
-    background-color: var(--ts-accent);
+    align-items: center;
+    justify-content: center;
 }
 
 .ts-timeline__card {
@@ -61,12 +51,6 @@
     padding: var(--ts-space-2) var(--ts-space-3);
 }
 
-.ts-timeline__lane--now .ts-timeline__card {
-    border-width: var(--ts-chosen-border);
-    border-color: var(--ts-accent-ring);
-}
-.ts-style-balloons .ts-timeline__lane--now .ts-timeline__card { border-width: 0; }
-.ts-style-balloons .ts-timeline__lane--now .ts-timeline__card > .ts-frame { --hand-ink: var(--ts-accent-ring); }
 
 .ts-timeline__head {
     flex-direction: row;

@@ -31,8 +31,8 @@ namespace TileStories.Editor.Tests
             var n = new TsNotice("You're offline") { Sub = "What you send goes later.", Icon = "cloud" };
             Assert.AreEqual("What you send goes later.", n.Q<Label>("sub").text);
             Assert.IsFalse(n.Q<Label>("sub").ClassListContains("ts-message__sub--none"), "the quieter line shows");
-            Assert.IsTrue(n.ClassListContains("ts-message--icon"), "the icon replaces the status dot");
-            Assert.AreEqual("cloud", n.Q<TsIcon>("glyph").Key);
+            Assert.IsTrue(n.ClassListContains("ts-message--icon"));
+            Assert.AreEqual(("disc", "cloud"), (n.Q<TsStatusDot>("status").Kind, n.Q<TsStatusDot>("status").Icon), "the icon rides the state disc (AT-268)");
         }
 
         [Test]
@@ -48,6 +48,17 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsSubsetOf(new[] { "ts-message--stack", "ts-message--wide" }, offer.GetClasses().ToList());
             var banner = new TsNotice("You're offline", "system", "warn");
             Assert.AreEqual("<u>OK</u>", banner.AddAction("OK", null).Words, "a system plate's text action is underlined");
+        }
+
+        [Test]
+        public void TwoActions_OnASystemPlate_WearTheSameNeutralFace()
+        {
+            var lost = new TsNotice("Lost the wall", "system", "warn");
+            lost.AddAction("Use the wall photo", null, "outline");
+            lost.AddAction("Try again", null, "positive");
+            var acts = lost.Actions.Children().Cast<TsButton>().ToArray();
+            Assert.AreEqual(new[] { TsNotice.NeutralAct, TsNotice.NeutralAct }, acts.Select(b => b.Kind).ToArray());
+            Assert.AreEqual(new[] { "Use the wall photo", "Try again" }, acts.Select(b => b.Words).ToArray(), "no underline once there are two");
         }
 
         [Test]

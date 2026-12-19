@@ -159,9 +159,10 @@ namespace TileStories.Services
             var marker = new VisualElement { pickingMode = PickingMode.Ignore };
             marker.AddToClassList(Block + "__lane-marker");
             lane.Ring.AddToClassList(Block + "__ring");
+            lane.Ring.Add(new TsStatusDot("stop") { pickingMode = PickingMode.Ignore, name = "lane-point" });
             marker.Add(lane.Ring);
             lane.Card.AddToClassList(Block + "__card");
-            TsSurface.Wear(lane.Card, "card", "s");
+            ButtonStates.Hook(lane.Card, () => WearCard(lane));
             lane.Head.AddToClassList(Block + "__head");
             lane.Label.AddToClassList(Block + "__label");
             lane.Name.AddToClassList(Block + "__name");
@@ -212,6 +213,12 @@ namespace TileStories.Services
             Lead.style.height = StyleKeyword.Null;
         }
 
+        private static void WearCard(Lane lane)
+        {
+            if (lane.IsNow) TsSurface.Wear(lane.Card, ComponentPicks.Of(lane.Card, ComponentPicks.SubRowDay), "s");
+            else TsSurface.Wear(lane.Card, "card", "s");
+        }
+
         public void SetNow(int index)
         {
             Now = index >= 0 && index < _lanes.Count ? index : -1;
@@ -225,6 +232,8 @@ namespace TileStories.Services
                     continue;
                 }
                 _lanes[i].Box.EnableInClassList(Block + "__lane--now", now);
+                if (_lanes[i].Ring.Q<TsStatusDot>() is { } dot) dot.On = now;
+                WearCard(_lanes[i]);
                 _lanes[i].Content.style.display = now ? DisplayStyle.Flex : DisplayStyle.None;
             }
         }

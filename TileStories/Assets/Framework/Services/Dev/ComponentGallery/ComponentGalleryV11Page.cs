@@ -17,6 +17,10 @@ namespace TileStories.DevTools
         public static float Seconds = 3f;
         public static GuideMood CardMood = GuideMood.Rest, ChatMood = GuideMood.Speak;
 
+        public const double ReadPose = 13.5;
+
+        public const float ChatRoom = 520f;
+
         public static bool Shows(Page page) => page == Page.DemoV11Card || page == Page.DemoV11Chat || page == Page.DemoV11Cta;
 
         public static VisualElement Build(Page page, Texture2D fallback)
@@ -83,7 +87,7 @@ namespace TileStories.DevTools
             panel.style.right = 12f;
             panel.style.bottom = ChatHeight - 768f;
             panel.TopLimit = () => phone.worldBound.yMin;
-            panel.RoomCap = () => 430f;
+            panel.RoomCap = () => ChatRoom;
             phone.Add(panel);
             panel.Show(new GuidePanelState
             {
@@ -93,11 +97,17 @@ namespace TileStories.DevTools
                 Asks = new List<string> { "Show me on the wall", "What happened in 1755?" },
                 Thread = new List<GuideThread.Line>
                 {
-                    new GuideThread.Line(GuideThread.Kind.Guide, "…and the whole front was painted in blue and white tiles.", null),
                     new GuideThread.Line(GuideThread.Kind.Visitor, "Where was the palace?", null),
                     new GuideThread.Line(GuideThread.Kind.Guide, "Right on the river, where the big square opens today. The tall tower on the right was its Torreão.", null),
                 },
             });
+            panel.schedule.Execute(() =>
+            {
+                var read = TsReadAlong.On(panel.LastGuideBubble);
+                if (read == null) return;
+                read.Mode = ReadAlongBandRule.Mode.Sentence;
+                read.Pose(ReadPose);
+            }).ExecuteLater(60);
             var bar = MainBar("v11-mainbar", true, true);
             Place(bar, 24f, 774f - BarHeadroom, Width - 48f, float.NaN);
             phone.Add(bar);

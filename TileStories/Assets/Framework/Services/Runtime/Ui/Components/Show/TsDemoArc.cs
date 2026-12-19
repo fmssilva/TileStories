@@ -9,7 +9,7 @@ namespace TileStories.Services
         public const string Block = "ts-demo-arc";
         public const float CentreX = 0.5f, CentreY = 0.62f, From = 205f, To = 335f;
 
-        private static readonly CustomStyleProperty<Color> Colour = new("--ts-demo-arc-ink");
+        private static readonly CustomStyleProperty<Color> Colour = new(LineRule.Dash);
         private static readonly CustomStyleProperty<float> Line = new("--demo-arc-line");
         private static readonly CustomStyleProperty<float> Dash = new("--demo-arc-dash");
         private static readonly CustomStyleProperty<float> Gap = new("--demo-arc-gap");
@@ -36,6 +36,13 @@ namespace TileStories.Services
             Show(0f);
         }
 
+        public static Vector2 EndIn(Vector2 size)
+        {
+            var centre = new Vector2(size.x * CentreX, size.y * CentreY);
+            float radius = size.y * 0.5f, a = To * Mathf.Deg2Rad;
+            return centre + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * radius;
+        }
+
         public void Show(float opacity)
         {
             style.opacity = opacity;
@@ -47,6 +54,7 @@ namespace TileStories.Services
             var r = contentRect;
             if (r.width < 1f || r.height < 1f || LineWidth <= 0f || DashLength <= 0f) return;
             var p = mgc.painter2D;
+            if (ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(LineRule.Dash, out var dash)) Ink = dash;
             p.strokeColor = Ink;
             p.lineWidth = LineWidth;
             p.lineCap = LineCap.Round;

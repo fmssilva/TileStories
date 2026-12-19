@@ -1,7 +1,6 @@
 // U-CL KIT-U4A: App > 1.2.15 Bars and rows in the real POI Editor window: the level-4 rows (one surface pick per bar part, the bars'
 // sizes, the two notes, the two references, the two demos) are the index's; one pick per part row writes its theme cell through 1.2.14's
 // pick cell (its line marks kept); one slider per size; each reference and demo row does its one click. A pick edit or a look change
-// wears every bar again. Found by key (1.2.5 from U5).
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -32,10 +31,12 @@ namespace TileStories.Editor.Tests
         {
             _copy = Object.Instantiate(AssetDatabase.LoadAssetAtPath<ThemeAsset>(ThemeTableImport.AssetPath));
             BarRows.AssetForTest = _copy;
+            MessageRows.AssetForTest = _copy;
             _mode = ThemeController.Mode;
             _drawn.Clear();
             EditorRowDrawers.DrawnProbe = (id, family, label, help, value) => _drawn.Add((id, family, label, help, value));
             EditorPartContext.SetOpen(BarRows.Part, null, true);
+            EditorPartContext.SetOpen(MessageRows.Part, null, true);
         }
 
         [TearDown]
@@ -44,8 +45,11 @@ namespace TileStories.Editor.Tests
             EditorRowDrawers.DrawnProbe = null;
             EditorRowDrawers.PickForTest = null;
             EditorPartContext.SetOpen(BarRows.Part, null, false);
+            EditorPartContext.SetOpen(MessageRows.Part, null, false);
             BarRows.AssetForTest = null;
             BarRows.OpenForTest = null;
+            MessageRows.AssetForTest = null;
+            MessageRows.OpenForTest = null;
             if (ThemeController.Mode != _mode) ThemeController.SetMode(_mode);
             _window?.Close();
             _window = null;
@@ -65,6 +69,7 @@ namespace TileStories.Editor.Tests
 
         private static IEnumerable<string> PickRows() => BarRows.PickRows;
         private static IEnumerable<string> MeasureRows() => BarRows.MeasureOf.Keys;
+        private static IEnumerable<string> MessagePickRows() => MessageRows.PickRows;
 
         private string ThemeOf(string style)
         {
@@ -83,7 +88,6 @@ namespace TileStories.Editor.Tests
             yield return Repaint();
         }
 
-        // One pick on the row (null: its shown value, a reference's click); true when the row took it
         private bool Click(string rowId, string pick)
         {
             bool took = false;
@@ -211,8 +215,73 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { ComponentGalleryHarness.Page.DemoComponents }, opened, "one pick opens the components page");
         }
 
-        // The bars wear their level-1 look (so a 1.2.2 face edit reaches them through the one sheet) and wear it again on the Editor's
-        // restyle (every pick cell's edit) and on a look change
+        [UnityTest]
+        public IEnumerator TheMessagesNode_DrawsItsRows_FromTheIndex()
+        {
+            yield return Open("glass");
+            var node = EditorIndex.Shared.Find(MessageRows.Node).Node;
+            Assert.AreEqual("1.2.16", node.Number, "Messages and Guide is 1.2.16 until the Editor's renumbering");
+            var rows = node.RowsOf(MessageRows.Part).ToList();
+            CollectionAssert.AreEqual(ComponentPicks.MessageTokens.Select(MessageRows.RowOf).Append(MessageRows.PageRow), rows.Select(r => r.Id),
+                "one row per level-4 message token, in the picks' order, then the page");
+            foreach (var row in rows)
+            {
+                var d = _drawn.Single(x => x.Id == row.Id);
+                Assert.AreEqual((row.Name, row.Help), (d.Label, d.Help), row.Id + ": the index's name and (i)");
+            }
+            foreach (string id in MessagePickRows())
+            {
+                Assert.AreEqual("choice", _drawn.Single(x => x.Id == id).Family, id + ": a surface pick");
+                Assert.IsTrue(ComponentPicks.IsPick(MessageRows.TokenOf(id)), id + ": a level-4 pick the messages read");
+            }
+            Assert.AreEqual(ComponentPicks.PinFace, MessageRows.TokenOf(MessageRows.PinFaceRow), "the one row that is not a surface is the pin face");
+        }
+
+        [UnityTest]
+        public IEnumerator OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines([ValueSource(nameof(MessagePickRows))] string rowId)
+        {
+            yield return Open("balloons");
+            string style = "balloons", mode = _copy.DefaultMode, token = MessageRows.TokenOf(rowId);
+            string before = ElementRows.OwnPick(_copy, style, mode, token);
+            Assert.IsNotNull(before, rowId + ": the theme holds the pick");
+            string want = ElementRows.SurfaceOf(before) == "sunk" ? "raised n3" : "sunk";
+            string other = _copy.ModeKeys.First(m => m != mode);
+            string otherBefore = ElementRows.OwnPick(_copy, style, other, token);
+
+            Assert.IsTrue(Click(rowId, want), rowId + ": precondition, the row took the pick");
+
+            string now = ElementRows.OwnPick(_copy, style, mode, token);
+            Assert.AreEqual(want, ElementRows.SurfaceOf(now), rowId + ": the pick wrote the scope's surface");
+            Assert.AreEqual(ElementRows.MarksOf(before), ElementRows.MarksOf(now), rowId + ": its lines kept");
+            Assert.AreEqual(otherBefore, ElementRows.OwnPick(_copy, style, other, token), rowId + ": the other mode's cell is untouched");
+            var resolver = _copy.ResolverFor(mode, new[] { "style-" + style });
+            Assert.IsTrue(resolver.TryPick(token, out string seen), rowId + ": the messages resolve the pick");
+            Assert.AreEqual(ElementPick.Parse(now).ToString(), ElementPick.Parse(seen).ToString(), rowId + ": what every message reads is the edit");
+            Undo.PerformUndo();
+            Assert.AreEqual(before, ElementRows.OwnPick(_copy, style, mode, token), rowId + ": one Undo step restores it");
+        }
+
+        [UnityTest]
+        public IEnumerator PinFace_ShowsItsDerivedValue_PerLook([Values("glass", "balloons")] string style)
+        {
+            yield return Open(style);
+            string own = ElementRows.OwnPick(_copy, style, _copy.DefaultMode, ComponentPicks.PinFace);
+            StringAssert.StartsWith("hsv ", own, style + ": precondition, the theme holds the derived value");
+            Assert.AreEqual(("passive", own), _drawn.Where(x => x.Id == MessageRows.PinFaceRow).Select(x => (x.Family, x.Value)).Single(),
+                style + ": the pin face shows the scope's value, no surface popup");
+        }
+
+        [UnityTest]
+        public IEnumerator MessagesPage_OnePick_OpensIt()
+        {
+            var opened = new List<ComponentGalleryHarness.Page>();
+            MessageRows.OpenForTest = opened.Add;
+            yield return Open("glass");
+            Assert.IsTrue(Click(MessageRows.PageRow, null), "precondition: the row took the press");
+            yield return Repaint();
+            CollectionAssert.AreEqual(new[] { ComponentGalleryHarness.Page.DemoMessages }, opened, "one pick opens the messages page");
+        }
+
         [UnityTest]
         public IEnumerator APickEdit_OrALookChange_WearsEveryBarAgain()
         {

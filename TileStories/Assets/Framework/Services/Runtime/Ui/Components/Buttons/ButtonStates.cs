@@ -40,7 +40,7 @@ namespace TileStories.Services
             }
             var frame = face.Q<TsRoughFrame>("frame");
             if (frame != null) frame.FaceOverride = drawn ? colour : null;
-            KitPaint.Face(face, colour.HasValue && !drawn ? colour.Value : KitPaint.Sheet);
+            TsSurface.RoleFace(face, drawn ? null : colour);
             bool inked = colour.HasValue && ButtonStateRule.Strong(state);
             foreach (var e in inks)
                 if (e != null) KitPaint.Ink(e, inked ? ink : KitPaint.Sheet);

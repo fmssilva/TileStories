@@ -98,6 +98,7 @@ namespace TileStories.Services
             ["tablet"] = "<rect x=\"4.5\" y=\"2.5\" width=\"15\" height=\"19\" rx=\"2\"/><path d=\"M11 19h2\"/>",
             ["cameraOff"] = "<path d=\"M8.8 5.2h6.4l1.5 2.5h3a1.5 1.5 0 0 1 1.5 1.5v8.7a1.5 1.5 0 0 1-1.5 1.5H3.8a1.5 1.5 0 0 1-1.5-1.5V9.2a1.5 1.5 0 0 1 1.5-1.5h3z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.7\"/><path d=\"M3.5 3.5l17 17\"/>",
             ["chatOff"] = "<path d=\"M4 5h16v10H9l-5 4z\"/><path d=\"M5 3.5L19 18.5\"/>",
+            ["arrow"] = "<path d=\"M12 19V5M6 11l6-6 6 6\"/>",
             ["navArrow"] = "<path d=\"M12 3l6.5 15.5L12 15l-6.5 3.5z\"/>",
             ["trash"] = "<path d=\"M9 3h6l1 2h4v2H4V5h4z\"/><path d=\"M5.5 8.5h13l-1.1 11.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z\"/>",
             ["lock"] = "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V7.5a4 4 0 0 1 8 0v3\"/>",

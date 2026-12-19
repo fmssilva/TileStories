@@ -280,7 +280,7 @@ namespace TileStories.Services
             return end;
         }
 
-        private static readonly Color MeshBase = Color.white;
+        private static Background MeshBase => Background.FromTexture2D(Texture2D.whiteTexture);
 
         private static VisualElement LayerElement(string cls)
         {
@@ -288,7 +288,7 @@ namespace TileStories.Services
             e.AddToClassList(cls);
             e.style.position = Position.Absolute;
             e.style.left = e.style.top = e.style.right = e.style.bottom = 0f;
-            KitPaint.Face(e, MeshBase);
+            e.style.backgroundImage = new StyleBackground(MeshBase);
             return e;
         }
 

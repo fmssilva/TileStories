@@ -1,4 +1,4 @@
-/* Lists: the list row, its icon, words, trailing part and divider. */
+﻿/* Lists: the list row, its icon, words, trailing part and divider. */
 .ts-row {
     flex-direction: row;
     align-items: center;
@@ -60,7 +60,6 @@
 .ts-divider--down { width: var(--ts-divider-width); }
 
 .ts-open-row {
-    --ts-open-row-shine: var(--ts-accent-shine);
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
@@ -70,3 +69,8 @@
 }
 .ts-open-row__words { color: var(--ts-accent-text); white-space: normal; flex-shrink: 1; margin: 0; padding: 0; }
 .ts-open-row__chevron { flex-shrink: 0; margin: 0 0 0 var(--ts-space-2); }
+
+.ts-open-row-plate { padding: var(--ts-space-3) var(--ts-space-4); }
+.ts-open-row-plate__preview { color: var(--ts-ink); white-space: nowrap; margin: 0; }
+.ts-open-row-plate__preview--fade { color: var(--ts-ink-3); margin-bottom: var(--ts-space-1); }
+.ts-open-row-plate .ts-open-row__words { color: var(--ts-ink); }

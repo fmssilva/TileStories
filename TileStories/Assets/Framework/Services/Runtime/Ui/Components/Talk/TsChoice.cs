@@ -35,7 +35,7 @@ namespace TileStories.Services
             int index = _options.Count;
             var opt = new TsPressable(Block + "__opt", () => Select(index, true));
             TsParts.AddFrameAndRing(opt);
-            TsSurface.Wear(opt, "nested", "m");
+            ButtonStates.Hook(opt, () => WearOption(opt));
             if (icon != "" || guide)
             {
                 VisualElement disc;
@@ -62,11 +62,15 @@ namespace TileStories.Services
             var mark = new VisualElement { pickingMode = PickingMode.Ignore };
             mark.AddToClassList(Block + "__mark");
             mark.Add(new TsIcon("check"));
+            ButtonStates.Hook(mark, () => ButtonStates.Wear(mark, mark, ButtonStateRule.PickPrefix + "badge", size: "round"));
             opt.Add(mark);
             _options.Add(opt);
             Add(opt);
             return opt;
         }
+
+        private void WearOption(Button opt) =>
+            TsSurface.Wear(opt, ComponentPicks.Of(opt, _options.IndexOf(opt) == _selected ? ComponentPicks.ChoiceOn : ComponentPicks.Choice), "m");
 
         public int Selected => _selected;
 
@@ -74,6 +78,7 @@ namespace TileStories.Services
         {
             _selected = index;
             for (int i = 0; i < _options.Count; i++) _options[i].EnableInClassList(Block + "__opt--on", i == index);
+            foreach (var o in _options) WearOption(o);
             if (raise) Picked?.Invoke(index);
         }
     }

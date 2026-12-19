@@ -44,7 +44,9 @@ namespace TileStories.Services
 
         public const string Pick = ButtonStateRule.PickPrefix + "chip", OnPick = Pick + "-on";
 
-        private void Wear() => ButtonStates.Wear(this, this, On ? OnPick : Pick);
+        private string _rest;
+        public string RestPick { get => _rest ?? Pick; set { _rest = string.IsNullOrEmpty(value) ? null : value; Wear(); } }
+        private void Wear() => ButtonStates.Wear(this, this, On ? OnPick : RestPick);
 
         public float Slop => _slop;
         public float SlopX => _slopX;

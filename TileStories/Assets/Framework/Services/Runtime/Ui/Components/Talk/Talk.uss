@@ -27,20 +27,13 @@
     border-top-right-radius: var(--ts-radius-round);
     border-bottom-left-radius: var(--ts-radius-round);
     border-bottom-right-radius: var(--ts-radius-round);
-    background-color: var(--ts-accent);
     visibility: hidden;
 }
 .ts-choice--grid .ts-choice__mark { position: absolute; top: var(--ts-space-2); right: var(--ts-space-2); }
-.ts-choice__mark > .ts-icon { width: var(--ts-space-3); height: var(--ts-space-3); color: var(--ts-on-accent); }
-.ts-choice__opt--on { border-width: var(--ts-choice-border); border-color: var(--ts-accent); }
+.ts-choice__mark > .ts-icon { width: var(--ts-space-3); height: var(--ts-space-3); }
 .ts-choice__opt--on > .ts-choice__mark { visibility: visible; }
 
-.ts-style-balloons .ts-choice__opt { border-width: var(--ts-line-width); border-color: var(--ts-clear); }
 .ts-style-balloons .ts-choice__opt > .ts-ring { display: none; }
-.ts-style-balloons .ts-choice__opt > .ts-frame { --hand-face: var(--ts-tonal); }
-.ts-style-balloons .ts-choice__opt--on { border-width: var(--ts-choice-border); border-color: var(--ts-clear); }
-.ts-style-balloons .ts-choice__opt--on > .ts-frame { --hand-face: var(--ts-role-story); --hand-lip: "--ts-lip-s"; --hand-lip-col: var(--ts-role-story-lip); }
-.ts-style-balloons .ts-choice__opt--on .ts-choice__words, .ts-style-balloons .ts-choice__opt--on .ts-choice__sub { color: var(--ts-role-story-ink); }
 .ts-style-balloons .ts-choice__opt.ts--key-focus > .ts-frame, .ts-style-balloons .ts-choice__opt.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }
 .ts-style-balloons .ts-choice__opt:active > .ts-frame { --hand-lip: "0"; }
 .ts-style-balloons .ts-choice__opt:active { translate: 0 var(--ts-lip-m); }
@@ -140,33 +133,21 @@
 .ts-style-balloons .ts-vrec__plate > .ts-frame { --hand-r: "--ts-radius-l"; }
 .ts-style-balloons .ts-vrec__pill > .ts-frame, .ts-style-balloons .ts-vrec__lock > .ts-frame { --hand: "pill"; }
 
-.ts-bubble--mine { align-self: flex-end; background-color: var(--ts-accent); border-color: var(--ts-accent); }
+.ts-bubble--mine { align-self: flex-end; }
 .ts-bubble--mine .ts-bubble__sign { display: none; }
 .ts-bubble--mine .ts-bubble__text { color: var(--ts-on-accent); }
-.ts-style-balloons .ts-bubble--solid.ts-bubble--mine > .ts-bubble__rough { --hand-face: var(--ts-accent); }
-.ts-bubble--note { align-self: center; flex-direction: row; align-items: center; background-color: var(--ts-field-raised); border-color: var(--ts-field-raised); }
+.ts-bubble--note { align-self: center; flex-direction: row; align-items: center; }
 .ts-bubble--note > .ts-bubble__in { padding: var(--ts-space-1) var(--ts-space-3); }
-.ts-bubble--flat { background-color: var(--ts-talk-guide); border-color: var(--ts-clear); border-width: 0; }
+.ts-bubble--flat { border-width: 0; }
 .ts-bubble--flat > .ts-bubble__tail { display: none; }
-.ts-style-balloons .ts-bubble--flat.ts-bubble--solid { background-color: var(--ts-talk-guide); }
 .ts-style-balloons .ts-bubble--flat > .ts-bubble__rough { display: none; }
 .ts-style-balloons .ts-bubble--flat.ts-bubble--solid > .ts-bubble__in { padding: var(--ts-space-3) var(--ts-space-4); }
-.ts-bubble--flat.ts-bubble--mine, .ts-style-balloons .ts-bubble--flat.ts-bubble--solid.ts-bubble--mine { background-color: var(--ts-accent); }
-.ts-bubble--flat.ts-bubble--note, .ts-style-balloons .ts-bubble--flat.ts-bubble--note { background-color: var(--ts-surf-raised-n2-face); }
 .ts-bubble--flat .ts-bubble__who, .ts-bubble--flat .ts-bubble__sign > .ts-icon { color: var(--ts-gold-ink); }
 .ts-bubble--note .ts-bubble__sign { display: none; }
 .ts-bubble--note .ts-bubble__text { color: var(--ts-ink-2); }
-.ts-style-balloons .ts-bubble--solid.ts-bubble--note > .ts-bubble__rough { --hand-face: var(--ts-field-raised); --hand-lip: "0"; }
 .ts-bubble__picture { width: var(--ts-space-6); height: var(--ts-space-6); margin-left: var(--ts-space-2); }
 
-.ts-choice .ts-choice__opt.ts-choice__opt--on { border-width: var(--ts-choice-border); border-color: var(--ts-accent); }
-.ts-style-glass .ts-choice .ts-choice__opt.ts-choice__opt--on > .ts-glint, .ts-style-glass .ts-choice .ts-choice__opt.ts-choice__opt--on > .ts-volume { display: none; }
 .ts-choice__icon > .ts-ibtn__disc { width: var(--ts-choice-disc); height: var(--ts-choice-disc); }
 .ts-choice--grid .ts-choice__text { align-items: flex-start; }
 .ts-choice--grid .ts-choice__words, .ts-choice--grid .ts-choice__sub { -unity-text-align: upper-left; }
 .ts-choice--grid > .ts-choice__opt { align-items: flex-start; }
-.ts-style-balloons .ts-choice .ts-choice__opt > .ts-frame, .ts-style-balloons .ts-choice .ts-choice__opt--on > .ts-frame { --hand-face: var(--ts-surf-raised-n2-face); --hand-lip: "0"; --hand-ink: var(--ts-hand-ink-fine); --hand-weight: "nested"; --hand-ink-swap: "off"; }
-.ts-style-balloons .ts-choice .ts-choice__opt--on { border-width: 0; }
-.ts-style-balloons .ts-choice .ts-choice__opt--on > .ts-frame { --hand-ink: var(--ts-accent); --hand-weight: "normal"; }
-.ts-style-balloons .ts-choice .ts-choice__opt--on .ts-choice__words { color: var(--ts-ink); }
-.ts-style-balloons .ts-choice .ts-choice__opt--on .ts-choice__sub { color: var(--ts-ink-2); }

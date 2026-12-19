@@ -32,7 +32,6 @@ namespace TileStories.Guide
         public float Level;
         public float? ShowAt;
         public bool Paused;
-        // The chat's head tools and its foot (V11 mock, G-A): the gear disc beside Down, the grab handle at the top; an ask's icon in its disc
         public bool Gear;
         public bool Grab;
         public Dictionary<string, string> AskIcons = new Dictionary<string, string>();
@@ -126,17 +125,15 @@ namespace TileStories.Guide
 
             AskBar = new TsField("search", AppWords.Get("ask_bar_ph"))
             {
-                name = AskName, PlaceholderShort = AppWords.Get("ask_bar_ph_short"), Lines = FieldLinesRule.UpTo, Lift = "raised",
+                name = AskName, PlaceholderShort = AppWords.Get("ask_bar_ph_short"), Lines = FieldLinesRule.UpTo, Lift = "raised", Context = "chrome",
             };
             AskBar.AddToClassList(Block + "__ask");
-            // - the card's ask bar speaks the short words (V11 card «Ask me anything»); the chat's the long ones where they fit (DC-104)
             if (place == GuidePanelPlace.Card) AskBar.Placeholder = AppWords.Get("ask_bar_ph_short");
             AskBar.AddAskTools(words => { if (!string.IsNullOrWhiteSpace(words)) Asked?.Invoke(words); });
             _askRow.AddToClassList(Block + "__ask-row");
             _askRow.Add(AskBar);
             Add(_askRow);
             RegisterCallback<GeometryChangedEvent>(_ => FitLow());
-            // - the underline's ink is the theme's: a panel shown before it was attached draws it again once it is (G-A)
             RegisterCallback<AttachToPanelEvent>(_ => { if (_last != null) Show(_last); });
             Recorder = new TsVoiceRecorder { name = "guide-panel-recorder" };
             MascotProfile.Dress(Recorder.Avatar.Face);
@@ -201,6 +198,7 @@ namespace TileStories.Guide
                 s.Toured, s.ThreadVersion, s.Collapsed, s.Saying, LinkInk());
             if (sig == _drawn) return;
             _drawn = sig;
+            Pick = s.Lit ? ComponentPicks.GuideBody : null;
             Kind = s.Lit ? "solid" : "ink";
             Cta = s.Lit;
             EnableInClassList(CollapsedClass, s.Collapsed);
@@ -236,7 +234,7 @@ namespace TileStories.Guide
             foreach (string q in asks)
             {
                 string words = q;
-                var chip = new TsChip(words, "suggestion", false, () => PutInField(words));
+                var chip = new TsChip(words, "suggestion", false, () => PutInField(words)) { RestPick = ComponentPicks.GuideChip };
                 if (s.AskIcons != null && s.AskIcons.TryGetValue(q, out string icon)) { chip.Icon = icon; chip.IconDisc = true; }
                 chip.AddToClassList(Block + "__chip");
                 if (_chips.childCount == 0) chip.AddToClassList(Block + "__chip--first");
@@ -244,6 +242,7 @@ namespace TileStories.Guide
                 _chips.Add(chip);
             }
             Show(_chips, asks.Count > 0);
+            _chips.EnableInClassList(Block + "__chips--run", chat);
             _rows.Clear();
             foreach (var r in s.Rows ?? new List<(string, string, string)>())
             {
@@ -259,7 +258,6 @@ namespace TileStories.Guide
         public static bool Answering(GuidePanelState s) =>
             !s.Collapsed && s.Thread != null && s.Thread.Count > 0 && (s.Mood == GuideMood.Speak || s.Mood == GuideMood.Think);
 
-        // The Guide line's underline: the theme's thin gold line (V11 mock rgba(242,181,68,.6)); read once the panel is on a themed root
         public const string LinkToken = "--ts-link-line";
         public const float LinkShare = 1f;
         private GuidePanelState _last;
@@ -297,8 +295,6 @@ namespace TileStories.Guide
             Show(_thread, _thread.childCount > 0);
         }
 
-        // The fold (AT-247, V11): a low panel's conversation shrinks from its top (the newest lines stay); a message the fold would cut
-        // is not drawn, empty space under the context as the mockup's fade leaves it -- never half a message
         private void Fold()
         {
             bool low = ClassListContains(LowClass);
@@ -313,6 +309,7 @@ namespace TileStories.Guide
         {
             float room = _chips.contentRect.width;
             if (float.IsNaN(room) || room <= 0f || _chips.childCount == 0) return;
+            if (_chips.ClassListContains(Block + "__chips--run")) { foreach (var c in _chips.Children()) c.style.visibility = StyleKeyword.Null; _fitKey = null; return; }
             var chips = _chips.Children().ToList();
             var widths = chips.Select(c => c.layout.width).ToList();
             if (widths.Any(w => float.IsNaN(w) || w <= 0f)) return;
@@ -373,7 +370,6 @@ namespace TileStories.Guide
             if (!float.IsNaN(cap) && cap > 0f) room = Math.Min(room, cap);
             float natural = PanelNatural(tryH, contextH, headH, threadH);
             int step = Collapsed ? 0 : LowStepFor(room, natural, threadH, tryH, contextH, headH, true);
-            // - LY2-17: the conversation shrinks from its top first (down to its minimum), every row kept; then the rows go step by step
             bool tight = !Collapsed && natural > room;
             if (step == LowStep && tight == ClassListContains(LowClass)) return;
             LowStep = step;

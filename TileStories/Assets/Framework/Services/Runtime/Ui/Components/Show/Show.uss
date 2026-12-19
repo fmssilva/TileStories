@@ -45,7 +45,6 @@
 }
 
 .ts-demo-arc {
-    --ts-demo-arc-ink: var(--ts-on-scrim);
     --demo-arc-line: var(--ts-demo-arc-line);
     --demo-arc-dash: var(--ts-demo-arc-dash);
     --demo-arc-gap: var(--ts-demo-arc-gap);

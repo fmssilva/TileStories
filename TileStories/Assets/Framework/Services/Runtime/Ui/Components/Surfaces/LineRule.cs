@@ -63,6 +63,7 @@ namespace TileStories.Services
         public const string StateLine = HaloState + "-line", StateInset = HaloState + "-inset", StateGlow = HaloState + "-glow";
         public const string StatePool = HaloState + "-pool", StatePoolDrop = HaloState + "-pool-drop", StatePoolInset = HaloState + "-pool-inset", StatePoolAlpha = HaloState + "-pool-alpha";
         public const string Divider = "--ts-divider", DividerWidth = "--ts-divider-width";
+        public const string Dash = "--ts-line-dash";
         public const string HandInk = "--ts-hand-ink", HandInkFine = "--ts-hand-ink-fine";
         public const string HandNormal = "--ts-hand-normal", HandSmall = "--ts-hand-small", HandFine = "--ts-hand-fine", HandCta = "--ts-hand-cta";
         public const string HandWobble = "--ts-hand-wobble", HandWidthSlow = "--ts-hand-width-slow", HandWidthFast = "--ts-hand-width-fast";
@@ -76,7 +77,7 @@ namespace TileStories.Services
             Outline + Top, Outline + Mid, Outline + MidAt, Outline + Bottom, OutlineFine + Top, OutlineFine + Bottom,
             OutlineCta + Top, OutlineCta + Mid, OutlineCta + MidAt, OutlineCta + Bottom, OutlineWidth, OutlineFineWidth, OutlineCtaWidth, ChosenWidth, ChosenGap, PathWidth,
             GlintLine, GlintWidth, GlintY, GlintInset, GlintFade, ArcWidth, ArcX, ArcY, ArcW, ArcH, ArcTurn, ArcAlpha,
-            HaloCta, HaloPoint, HaloState, StateLine, StateInset, StateGlow, StatePool, StatePoolDrop, StatePoolInset, StatePoolAlpha, Divider, DividerWidth,
+            HaloCta, HaloPoint, HaloState, StateLine, StateInset, StateGlow, StatePool, StatePoolDrop, StatePoolInset, StatePoolAlpha, Divider, DividerWidth, Dash,
             HandInk, HandInkFine, HandNormal, HandSmall, HandFine, HandCta, HandWobble, HandWidthSlow, HandWidthFast, HandTaper, HandTaperFloor, HandStep,
             HandOvershoot, HandOvershootDrift, HandSoft,
         };

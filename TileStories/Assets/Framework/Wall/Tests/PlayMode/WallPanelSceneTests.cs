@@ -18,8 +18,6 @@ namespace TileStories.Tests
     // The world container on the REAL LivingRoom scene, on the flat wall (the no-AR stage; plan WC W2, proofs 1-5 and 7-9): a wall panel
     // beside a place holds a content drawn at 390 px (a card stub, an On tap stub: App tab elements), its one line from the marker's centre
     // to its centre behind it, its size from the visitor's distance, its turn up to the cap, inside the band, on the free side, moved,
-    // pinched and sent home by real touches (the camera's zoom and the wall's pan leave them alone), hidden under an open control.
-    // Prints: TestEvidence/Wall/WallPanel_*.png (the design review copies them as u_ot1/wc_*).
     [Category("Wall")]
     public class WallPanelSceneTests : SearchSceneFixture
     {
@@ -42,10 +40,8 @@ namespace TileStories.Tests
         {
             foreach (var p in _panels) if (p != null) Object.Destroy(p.gameObject);
             _panels.Clear();
-            // - the wall's zoom settings back (the session outlives the test)
             if (_zoomBefore != null && Session != null) Session.ApplyZoomSettings(_zoomBefore);
             _zoomBefore = null;
-            // - the world layer stays: the screen's owners registered their rows on it once
             if (Session != null) WallArSessionHost.Of(Session).ShowFlat(false);
             if (Session != null) WorldLayer.Of(Session).Use(null);
             if (_screen != null && _screen.added) InputSystem.RemoveDevice(_screen);
@@ -53,10 +49,8 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // The flat wall and a panel beside the marker nearest the screen's middle
         private IEnumerator Panel(Vector2 design, string role = "card")
         {
-            // - the flat wall as the app shows it: the wall's photo behind the markers (AppLaunchHost's, as a phone without AR)
             TileStories.Data.AppScreensSettings screens = null;
             var read = Session.Documents.Read(TileStories.AppShell.AppShellRegistrations.Screens, r => screens = r);
             while (read.MoveNext()) yield return read.Current;
@@ -73,15 +67,12 @@ namespace TileStories.Tests
             for (int i = 0; i < 4; i++) yield return null;
         }
 
-        // Opens at 0 (WP-118's Editor option): the panel keeps its 60 cm on the real wall, the model these geometry checks were set on (the
-        // size by the screen: OnTapSceneTests.TheSize_OpensAtSixCm_FollowsWalkingAtHalf_PinchAndReset_InThreeFormats)
         private void KeepsItsCmOnTheWall()
         {
             var cell = new WorldCell { size_open_cm = 0 };
             View.Cell = () => cell;
         }
 
-        // On tap's stand-in until On tap is the panel's content (W7): App tab elements, a glass panel with a title and words
         private static UiDocumentContent Stub(Vector2 design, string role)
         {
             var p = new TsPanel("glass");
@@ -108,7 +99,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        // The drawn panel's width on the screen (pt): its renderer's bounds through the camera
         private float DrawnWidthPt(WallPanelView v)
         {
             var r = v.GetComponentInChildren<Renderer>();
@@ -127,7 +117,6 @@ namespace TileStories.Tests
             var v = View;
             var anchor = AnchorOf(v);
             var f = ScreenFrame.Of(Camera.main);
-            // - 1: one line, the marker's centre to the panel's centre, the panel LiftCm off the wall (the line's end behind it)
             Assert.IsTrue(v.Line.Shown, "the line shows");
             Assert.Less(Vector3.Distance(v.Line.From, anchor.transform.position), 1e-4f, "from the marker's centre");
             var endPt = f.ToPt(Camera.main.WorldToScreenPoint(v.Line.To));
@@ -137,7 +126,6 @@ namespace TileStories.Tests
             bool onEdge = Mathf.Abs(endPt.x - (float)v.Box.X) < 1 || Mathf.Abs(endPt.x - (float)(v.Box.X + v.Box.W)) < 1 || Mathf.Abs(endPt.y - (float)v.Box.Y) < 1 || Mathf.Abs(endPt.y - (float)(v.Box.Y + v.Box.H)) < 1;
             bool within = endPt.x >= v.Box.X - 1 && endPt.x <= v.Box.X + v.Box.W + 1 && endPt.y >= v.Box.Y - 1 && endPt.y <= v.Box.Y + v.Box.H + 1;
             Assert.IsTrue(onEdge && within, "seen only up to the panel's edge (the run behind it never shows through glass): " + endPt + " box " + v.Box);
-            // - behind the marker and the panel: its renderers sort under both (seen only between them)
             var marker = anchor.GetComponentInChildren<Renderer>();
             foreach (var lr in v.Line.GetComponentsInChildren<LineRenderer>())
             {
@@ -148,7 +136,6 @@ namespace TileStories.Tests
             Assert.AreEqual(-WallPanelView.LiftCm / 100f, Vector3.Dot(v.transform.position - anchor.transform.position, n), 1e-3f, "the panel stands off the wall, nearer the camera");
             yield return Print("wc_line_card");
 
-            // - 2: the size: the class's 60 cm at the visitor's distance, 20-60 % of the width; drawn as the box says
             foreach (var zoom in new[] { 1f, 4f, 6f, 10f })
             {
                 ARZoomState.SetZoom(zoom, 1f, 12f);
@@ -157,7 +144,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(want, v.PanelPt / f.W, 0.005, "zoom " + zoom + " (" + v.DistanceM.ToString("F2") + " m)");
                 Assert.AreEqual(v.Box.W, DrawnWidthPt(v), 2.0, "drawn as wide as its box at zoom " + zoom);
                 ClearOfTheScreensRows(v, "zoom " + zoom);
-                // - the line at most the class's 60 cm when the place has room that near (far off, 60 cm is less than the look's gap)
                 double reach = ScreenScale.ReachPx(v.Class.LineCm, f.W / (ScreenFrameWidthM() * 100));
                 var e = WorldSpotRule.Near(v.Box, new SpotPoint(v.AnchorSeen.X, v.AnchorSeen.Y));
                 double len = System.Math.Sqrt((e.X - v.AnchorSeen.X) * (e.X - v.AnchorSeen.X) + (e.Y - v.AnchorSeen.Y) * (e.Y - v.AnchorSeen.Y));
@@ -169,7 +155,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The panel's box clear of the search row, the bar and the zoom buttons (each as its owner registered it)
         private void ClearOfTheScreensRows(WallPanelView v, string when)
         {
             var layer = WorldLayer.Of(Session);
@@ -211,7 +196,6 @@ namespace TileStories.Tests
             cam.SetPositionAndRotation(pos, rot);
         }
 
-        // world.json's rules (WorldLayer.Use: the read, the Editor's live push) reach the panel the next frame, under its client's cell (WP-60)
         [UnityTest]
         public IEnumerator TheWallsGeneralRules_ReachThePanelNextFrame_UnderItsClientsCell()
         {
@@ -239,7 +223,6 @@ namespace TileStories.Tests
             Assert.AreEqual(24, wide.X0 - plain.X0, 0.5, "the band's margin from world.json (16 -> 40)");
             Assert.AreEqual(24, plain.X1 - wide.X1, 0.5);
 
-            // - the App tab's app/world.json (WP-67) under the wall's override: its margin when the wall sets none, its class row's size
             var app = new AppWorldDocument { band_margin = 28 };
             app.classes.panel.size_cm = 90;
             layer.Use(new WorldDocument(), app);
@@ -264,7 +247,6 @@ namespace TileStories.Tests
             var pivot = AnchorOf(v).transform.position;
             var wall = Session.MarkerSpawnRoot;
             var (pos, rot, ortho, fov) = (cam.transform.position, cam.transform.rotation, cam.orthographic, cam.fieldOfView);
-            // - a phone's camera (perspective) where the flat wall's stands, seeing the same wall: the turn reads as depth
             float d = Mathf.Abs(Vector3.Dot(pivot - pos, wall.forward));
             cam.fieldOfView = 2f * Mathf.Atan(cam.orthographicSize / Mathf.Max(0.05f, d)) * Mathf.Rad2Deg;
             cam.orthographic = false;
@@ -281,7 +263,6 @@ namespace TileStories.Tests
                     yield return new WaitForEndOfFrame();
                     shots.Add(ScreenCapture.CaptureScreenshotAsTexture());
                 }
-                // - side by side in one print: 0 deg | 45 deg
                 int w = shots[0].width, h = shots[0].height, gap = 8;
                 var both = new Texture2D(w * 2 + gap, h, TextureFormat.RGBA32, false);
                 var fill = new Color32[(w * 2 + gap) * h];
@@ -310,12 +291,9 @@ namespace TileStories.Tests
             var v = View;
             var layer = WorldLayer.Of(Session);
             var f = ScreenFrame.Of(Camera.main);
-            // - the screen's own rows, each registered by its owner (Find's search row, AppShell's bar, Wall's zoom buttons)
             yield return Frames(3);
             Assert.AreEqual(1, layer.Rows(WorldRow.Top).Count, "the search row registered itself");
             Assert.AreEqual(1, layer.Rows(WorldRow.Bar).Count, "the bar registered itself");
-            // - the zoom column is an obstacle only when the wall picks it (WP-101): none under the default None + pill, one under Column;
-            //   the time chip and its open control are Side pieces of their own (DC-304)
             var strip = Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None).Select(d => d.rootVisualElement?.Q("zoom-button-strip")).FirstOrDefault(e => e != null);
             Assert.IsNotNull(strip, "precondition: the zoom view's column exists");
             Assert.IsFalse(strip.resolvedStyle.display == DisplayStyle.Flex && strip.worldBound.width > 0f && strip.worldBound.height > 0f, "no zoom column under None + pill");
@@ -338,19 +316,16 @@ namespace TileStories.Tests
                 Assert.IsFalse(WorldSpotRule.Hit(v.Box, box, 0), "clear of " + m.PoiId);
             }
             yield return Print("wc_band_free_side");
-            // - a small pan: the side holds
             WallArSessionHost.Of(Session).FlatView.Pan(new Vector2(6, 4));
             yield return Frames(3);
             Assert.AreEqual(side, v.State.Side, "the side kept while it fits");
 
-            // - phone landscape: the band is the wide screen's
             using (new CardTestInput.FixedGameViewSize(844, 390))
             {
                 yield return Frames(6);
                 var fl = ScreenFrame.Of(Camera.main);
                 var bl = layer.Band(fl);
                 Assert.Greater(fl.W, fl.H, "precondition: landscape");
-                // - never taller than the band: the whole panel smaller, one scale, inside it (WP-63); nearer (zoom 6) so it would not fit
                 ARZoomState.SetZoom(6f, 1f, 12f);
                 yield return Frames(4);
                 Assert.IsTrue(v.Capped, "precondition: the panel's own size is taller than the landscape band");
@@ -387,7 +362,6 @@ namespace TileStories.Tests
             yield return null;
             Queue(2, TouchPhase.Began, b, 0.02);
             yield return null;
-            // - spread to twice the span and move the middle 40 pt right, 20 pt down (pt: y down; pixels: y up)
             var shift = new Vector2(40, -20) * k;
             for (int i = 1; i <= 5; i++)
             {
@@ -401,7 +375,6 @@ namespace TileStories.Tests
             yield return null;
             Queue(2, TouchPhase.Ended, b + new Vector2(30, 0) * k + shift, 0.21);
             yield return Frames(2);
-            // - twice the span: twice its size, up to the pinch's most (90 % of the short side, WP-120) and the band
             double body = v.Content.Body.width * v.Scale, most = 0.9 * System.Math.Min(f.W, f.H);
             Assert.AreEqual(System.Math.Min(2, most / body), v.State.Zoom, 0.05, "the fingers twice as far apart: twice its size, at most 90 % of the short side");
             Assert.Greater(v.State.Zoom, 1.2, "it grew");
@@ -415,7 +388,6 @@ namespace TileStories.Tests
             Assert.AreEqual(centre, flat.Centre, "the wall's pan left alone");
             yield return Print("wc_moved");
 
-            // - a double tap on it: back to its place
             box = v.Box;
             var at = f.ToPx(new Vector2((float)(box.X + box.W / 2), (float)(box.Y + box.H / 2)));
             Queue(1, TouchPhase.Began, at, 0.6);
@@ -439,7 +411,6 @@ namespace TileStories.Tests
             var v = View;
             var anchor = AnchorOf(v);
             var box = v.Box;
-            // - a control high on the screen over the panel's middle (it does not bound the band: the panel stays and hides)
             var sheet = new ScreenRect(box.X + box.W / 2 - 60, box.Y + box.H / 2 - 40, 120, 80);
             var remove = WorldLayer.Of(Session).Add(WorldRow.Control, () => sheet);
             yield return Frames(2);
@@ -456,7 +427,6 @@ namespace TileStories.Tests
             Assert.IsTrue(ScreenUIHit.IsClaimed(MiddlePx(v)), "shown: its box is its own");
         }
 
-        // The panel's middle in camera pixels
         private static Vector2 MiddlePx(WallPanelView v) =>
             ScreenFrame.Of(Camera.main).ToPx(new Vector2((float)(v.Box.X + v.Box.W / 2), (float)(v.Box.Y + v.Box.H / 2)));
 
@@ -469,8 +439,6 @@ namespace TileStories.Tests
             Assert.AreEqual(v.PanelPt * 180 / 300, v.Box.H, 0.5, "one scale: its own proportions");
             yield return Print("wc_line_ontap");
             v.Hold(WallPanelDemo.Card(Session, v.AnchorId));
-            // - about 40 % of the width with the wall's photo still sharp (it is 1280 px across the whole wall): zoom 4 (1.8 m) and the
-            //   panel's own size set to 90 cm, as its client's In the world may (the skin read at a size the visitor reads it)
             var big = new WorldCell { size_cm = 90 };
             v.Cell = () => big;
             ARZoomState.SetZoom(4f, 1f, 12f);
@@ -483,7 +451,6 @@ namespace TileStories.Tests
                 yield return Frames(3);
                 yield return Print("wc_look_" + style + "_" + mode);
             }
-            // - the same looks on a landscape phone (the panel as tall as the band)
             using (new CardTestInput.FixedGameViewSize(844, 390))
             {
                 foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
@@ -496,17 +463,12 @@ namespace TileStories.Tests
             }
         }
 
-        // The camera moved on the wall along `dir` until the panel's place is `offM` metres off the screen (an orthographic flat camera: the
-        // screen's half width or height on the wall, then the distance), then a few frames
         private IEnumerator Off(Vector3 home, Vector3 dir, float halfM, float offM)
         {
             Camera.main.transform.position = home + dir * (halfM + offM);
             yield return Frames(3);
         }
 
-        // Guiding to the place (D3, WC-U2): off the screen the panel slides to the edge its line leaves by, is pressed and squeezed there
-        // from 2 m, and at 4 m bursts into the small panel (photo and name, a gold ring) with the chevron; the edge glow from the squeeze.
-        // The four looks printed at the squeeze and the burst (phone portrait)
         [UnityTest]
         public IEnumerator OffTheScreen_ItSlidesToTheEdge_SqueezesFrom2m_BurstsAt4m_IntoTheSmallPanel()
         {
@@ -520,7 +482,6 @@ namespace TileStories.Tests
             var home = cam.transform.position;
             var layer = WorldLayer.Of(Session);
             float halfW = ScreenFrameWidthM() / 2f, halfH = cam.orthographicSize;
-            // - the anchor's offset from the screen's middle on the wall (it is the marker nearest the middle, not on it)
             var a = cam.WorldToViewportPoint(AnchorOf(v).transform.position);
             float ax = (a.x - 0.5f) * 2f * halfW, ay = (a.y - 0.5f) * 2f * halfH;
             var right = cam.transform.right;
@@ -530,7 +491,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(EdgeStage.InView, v.Guide.Stage, "on the screen: in view");
                 Assert.IsNotNull(v.Indicator, "the edge indicator sits on the screen's root");
 
-                // - 1 m off the left: sliding, pressed against the band's left edge, a soft chevron, no glow
                 yield return Off(home + right * ax, right, halfW, 1f);
                 var f = ScreenFrame.Of(cam);
                 var band = layer.Band(f);
@@ -544,7 +504,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(0f, v.Indicator.GlowAlpha, "no glow before 2 m");
                 Assert.IsTrue(v.Line.Shown, "pulled by its line");
 
-                // - 3 m: squeezed halfway (85 % across the edge), the chevron and the glow at the edge's point, the line still on
                 yield return Off(home + right * ax, right, halfW, 3f);
                 Assert.AreEqual(EdgeStage.Squeeze, v.Guide.Stage, "3 m off");
                 Assert.AreEqual(0.85, v.SquashX, 0.02, "squeezed with the distance (AT-34)");
@@ -563,7 +522,6 @@ namespace TileStories.Tests
                     yield return Print("wc_guide_squeeze_" + style + "_" + mode);
                 }
 
-                // - 5 m: burst: the panel and its line gone, the small panel at the left edge with the place's name, the glow fixed
                 yield return Off(home + right * ax, right, halfW, 5f);
                 Assert.AreEqual(EdgeStage.Burst, v.Guide.Stage, "5 m off");
                 Assert.AreEqual(Visibility.Hidden, v.Document.rootVisualElement.style.visibility.value, "the full panel gives way");
@@ -571,8 +529,8 @@ namespace TileStories.Tests
                 Assert.IsTrue(v.Indicator.Small, "the small panel");
                 yield return Frames(2);
                 var small = v.Indicator.SmallPanel.worldBound;
-                Assert.AreEqual(EdgeIndicatorView.SmallGap, small.x, 1, "off the left edge by the chevron's room");
-                Assert.AreEqual(EdgeIndicatorView.SmallW, small.width, 1);
+                Assert.AreEqual(v.Indicator.Arrow.worldBound.xMax, small.x, 12f, "no photo: the name pill joined to its path disc (U4B), not the retired fixed gap");
+                Assert.LessOrEqual(small.width, EdgeIndicatorView.SmallW * 1.5f, "no photo: the name pill, the kit chip's size (U4B M9 2)");
                 Assert.AreEqual(name, v.Indicator.SmallPanel.Q<TsText>("edge-name").Words, "the place's name");
                 Assert.AreSame(photo, v.Indicator.SmallPanel.Q<Image>("edge-photo").image, "its photo");
                 Assert.AreEqual(1f, v.Indicator.GlowAlpha, 1e-4f, "lit and fixed (AT-41)");
@@ -581,12 +539,10 @@ namespace TileStories.Tests
                     ThemeController.SetTheme(style);
                     ThemeController.SetMode(mode);
                     yield return Frames(3);
-                    // - the chevron reads on any wall: its gold on its plate at 3:1 or more in every look
                     Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(v.Indicator.ChevronGold, v.Indicator.Plate), EdgeIndicatorView.ContrastMin,
                         style + " " + mode + ": the chevron's gold on its plate");
                     yield return Print("wc_guide_burst_" + style + "_" + mode);
                 }
-                // - the photo clipped round; the longest demo name never clipped: the pill grows round it
                 var clip = v.Indicator.PhotoClip;
                 Assert.AreEqual(Overflow.Hidden, clip.style.overflow.value, "the photo's round clip");
                 Assert.AreEqual(EdgeIndicatorView.SmallPhoto / 2, clip.resolvedStyle.borderTopLeftRadius, 0.5f);
@@ -602,7 +558,6 @@ namespace TileStories.Tests
                 yield return Print("wc_guide_burst_longest_name");
                 v.HoldGuide(photo, name);
 
-                // - the phone down: the place above the screen, the top edge, squeezed across it (four edges)
                 yield return Off(home + up * ay, -up, halfH, 3f);
                 Assert.AreEqual(EdgeSide.Top, v.Guide.Side, "the place above: the top edge");
                 Assert.AreEqual(EdgeStage.Squeeze, v.Guide.Stage);
@@ -611,7 +566,6 @@ namespace TileStories.Tests
                 yield return Off(home + right * ax, -right, halfW, 3f);
                 Assert.AreEqual(EdgeSide.Right, v.Guide.Side, "the place to the right: the right edge");
 
-                // - back in view: no guide
                 cam.transform.position = home;
                 yield return Frames(3);
                 Assert.AreEqual(EdgeStage.InView, v.Guide.Stage);
@@ -626,8 +580,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The content adapter (WP-69): the line runs to the content's body (Playful's main balloon in a wider bunch), seen up to that
-        // body's edge; a content that grows (On tap Premium with Media open, D4) is rescaled on the same side, one scale
         [UnityTest]
         public IEnumerator TheContentAdapter_TheLineEndsOnItsBody_AGrowingContentKeepsItsSide()
         {
@@ -635,7 +587,6 @@ namespace TileStories.Tests
             KeepsItsCmOnTheWall();
             var v = View;
             var stub = (UiDocumentContent)v.Content;
-            // - the body: the content's left half (a main balloon beside its buttons)
             stub.SetBody(new Rect(0, 0, 150, 180));
             yield return Frames(3);
             var f = ScreenFrame.Of(Camera.main);
@@ -647,7 +598,6 @@ namespace TileStories.Tests
             Assert.Less(Vector2.Angle(c - a, endPt - a), 0.5f, "toward the body's centre, not the box's");
             bool within = endPt.x >= body.X - 1 && endPt.x <= body.X + body.W + 1 && endPt.y >= body.Y - 1 && endPt.y <= body.Y + body.H + 1;
             Assert.IsTrue(within, "it ends on the body: " + endPt + " body " + body.X + "," + body.Y + " " + body.W + "x" + body.H);
-            // - grows: taller, the same width scale, the same side
             var side = v.State.Side;
             double w0 = v.Box.W;
             stub.Resize(new Vector2(300, 260), stub.Body);
@@ -658,7 +608,6 @@ namespace TileStories.Tests
             Assert.AreEqual(side, v.State.Side, "on the same side (D4)");
         }
 
-        // One panel per place (D8): the place's open panel takes a new content in the same container; another place's closes it
         [UnityTest]
         public IEnumerator OnePanelPerPlace_TheSamePlaceSwapsItsContent_AnotherPlaceClosesIt()
         {

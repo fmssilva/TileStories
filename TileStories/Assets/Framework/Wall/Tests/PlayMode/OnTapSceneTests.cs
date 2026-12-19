@@ -287,7 +287,8 @@ namespace TileStories.Tests
             var heart = save.Q<TsIcon>();
             Color ink = heart.resolvedStyle.color;
             Near(Tok(view, "--ts-role-saved-ink"), ink, l + "OT-131: the heart in the Saved ink");
-            Color face = style == "premium" ? Disc(save).resolvedStyle.backgroundColor : Hand(Disc(save))?.Face ?? default;
+            var vol = Disc(save).Q<TsVolume>();
+            Color face = style == "premium" ? (vol != null ? vol.FaceColour : Disc(save).resolvedStyle.backgroundColor) : Hand(Disc(save))?.Face ?? default;
             float ratio = UIAccessibility.ContrastRatio(ink, Opaque(face));
             Debug.Log("[OnTap] saved " + l + "heart " + ink + " on " + face + " = " + ratio.ToString("F2") + ":1");
             Assert.GreaterOrEqual(ratio, 4.5f, l + "OT-131: the heart 4.5:1 on its face");

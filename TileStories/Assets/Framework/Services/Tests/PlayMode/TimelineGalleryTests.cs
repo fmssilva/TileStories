@@ -70,7 +70,7 @@ namespace TileStories.Tests
             foreach (var lane in t.LaneList)
                 Assert.AreEqual(lane.Head.worldBound.center.y, lane.Ring.worldBound.center.y, 3f, lane.Label.text + ": its ring on its line");
             Assert.AreEqual(t.Rail.worldBound.center.x, closed.Ring.worldBound.center.x, 1f, "the rings sit on the rail");
-            Assert.Less(closed.Card.resolvedStyle.borderTopWidth, open.Card.resolvedStyle.borderTopWidth, "the now lane's accent ring is the chosen border");
+            Assert.IsTrue(open.Ring.Q<TsStatusDot>().On && !closed.Ring.Q<TsStatusDot>().On, "the now lane's point is the lit stop dot (U4A day card, U4B Q1)");
             yield return null;
         }
 
@@ -106,7 +106,6 @@ namespace TileStories.Tests
             yield return null;
             yield return null;
             Assert.IsTrue(t.Gliding, "a glide is under way");
-            // - the glide runs on the clock (--ts-timeline-glide-ms 360), not on frames: an unthrottled run draws a frame every ~2 ms
             var clock = System.Diagnostics.Stopwatch.StartNew();
             while (t.Gliding && clock.ElapsedMilliseconds < 2000) yield return null;
             Assert.IsFalse(t.Gliding);

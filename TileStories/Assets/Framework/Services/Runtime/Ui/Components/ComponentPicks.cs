@@ -1,4 +1,4 @@
-// Level 4 (KIT-U4A, AT-272): the bars' and rows' parts each choose a level-1 surface (with its level-2 lines) by a theme pick per look;
+// Level 4 (KIT-U4A/U4B, AT-272): the bars', rows', messages' and Guide's parts each choose a level-1 surface (with its level-2 lines) by a theme pick per look;
 // the elements inside them keep their own level-3 picks. Read through ButtonStateRule.Pick, worn through TsSurface.Wear.
 using System.Linq;
 using UnityEngine.UIElements;
@@ -12,7 +12,18 @@ namespace TileStories.Services
         public const string SubRowBody = Prefix + "subrow-body", SubRowWell = Prefix + "subrow-well", SubRowDay = Prefix + "subrow-day";
         public const string CommandsBody = Prefix + "commands-body", CommandsItem = Prefix + "commands-item";
 
-        public static readonly string[] Tokens = { NavBarBody, FiltersBody, FiltersInner, SubRowBody, SubRowWell, SubRowDay, CommandsBody, CommandsItem };
+        public const string NoticePlate = Prefix + "notice-plate", ToastPlate = Prefix + "toast-plate", GuideBody = Prefix + "guide-body", GuideChip = Prefix + "guide-chip";
+        public const string BubbleMine = Prefix + "bubble-mine", BubbleGuide = Prefix + "bubble-guide", Choice = Prefix + "choice", ChoiceOn = Prefix + "choice-on";
+        public const string MiniBody = Prefix + "mini-body", TransferPlate = Prefix + "transfer-plate", TransferAction = Prefix + "transfer-action", BalloonBody = Prefix + "balloon-body", BalloonTape = Prefix + "balloon-tape";
+        public const string OpenRowPlate = Prefix + "openrow-plate", AnimateDisc = Prefix + "animate-disc";
+        public const string PinFace = Prefix + "pin-face";
+
+        public static readonly string[] BarTokens = { NavBarBody, FiltersBody, FiltersInner, SubRowBody, SubRowWell, SubRowDay, CommandsBody, CommandsItem };
+
+        public static readonly string[] MessageTokens =
+            { NoticePlate, ToastPlate, GuideBody, GuideChip, BubbleMine, BubbleGuide, Choice, ChoiceOn, MiniBody, TransferPlate, TransferAction, BalloonBody, BalloonTape, PinFace, OpenRowPlate, AnimateDisc };
+
+        public static readonly string[] Tokens = BarTokens.Concat(MessageTokens).ToArray();
 
         public static readonly string[] Measures =
         {
@@ -23,11 +34,9 @@ namespace TileStories.Services
         public static ElementPick Of(VisualElement host, string token) =>
             ButtonStateRule.Pick(ThemeController.TryResolverFor(host, out var theme) ? theme : null, token);
 
-        // Wear a part's pick now and again whenever the look changes or the Editor restyles a pick (the pick is per look)
-        // `worn`: when it says no, the part stands bare (a sub-row held in a panel's head wears no body of its own)
-        public static void Wear(VisualElement part, string token, string size = "l", System.Func<bool> worn = null)
+        public static void Wear(VisualElement part, string token, string size = "l", System.Func<bool> worn = null, System.Func<string> hue = null)
         {
-            void Apply() { if (worn == null || worn()) TsSurface.Wear(part, Of(part, token), size); else TsSurface.Bare(part); }
+            void Apply() { if (worn == null || worn()) TsSurface.Wear(part, Of(part, token), size, hue?.Invoke()); else TsSurface.Bare(part); }
             ButtonStates.Hook(part, Apply);
             if (part.panel != null) Apply();
         }

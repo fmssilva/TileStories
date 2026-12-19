@@ -53,8 +53,10 @@
 .ts-surf.ts-surf--chosen.ts-surf--hue-ok { --surf-face: var(--ts-system-ok); }
 .ts-surf.ts-surf--chosen.ts-surf--hue-info { --surf-face: var(--ts-system-info); }
 .ts-surf.ts-surf--chosen.ts-surf--hue-warn { --surf-face: var(--ts-system-warn); }
+.ts-surf.ts-surf--chosen.ts-surf--hue-path { --surf-face: var(--ts-wall-mark); }
 .ts-app .ts-ink--accent .ts-icon, .ts-app .ts-ink--accent .ts-type { color: var(--ts-accent-text); }
 .ts-app .ts-ink--gold .ts-icon, .ts-app .ts-ink--gold .ts-type { color: var(--ts-gold-ink); }
+.ts-app .ts-ink--saved .ts-icon, .ts-app .ts-ink--saved .ts-type { color: var(--ts-role-saved-ink); }
 .ts-app .ts-ink--about .ts-icon, .ts-app .ts-ink--about .ts-type { color: var(--ts-family-about); }
 .ts-app .ts-ink--stories .ts-icon, .ts-app .ts-ink--stories .ts-type { color: var(--ts-family-stories); }
 .ts-app .ts-ink--media .ts-icon, .ts-app .ts-ink--media .ts-type { color: var(--ts-family-media); }
@@ -64,8 +66,13 @@
 .ts-app .ts-ink--community .ts-icon, .ts-app .ts-ink--community .ts-type { color: var(--ts-family-community); }
 .ts-app .ts-ink--animate .ts-icon, .ts-app .ts-ink--animate .ts-type { color: var(--ts-family-animate); }
 .ts-app .ts-surf--chosen > .ts-icon, .ts-app .ts-surf--chosen .ts-type, .ts-app .ts-el .ts-surf--chosen > .ts-icon { color: var(--ts-on-accent); }
+.ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-path > .ts-icon { color: var(--ts-on-wall-mark); }
+.ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-info > .ts-icon, .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-warn > .ts-icon, .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-ok > .ts-icon { color: var(--ts-system-bg); }
 .ts-app .ts-surf--inverse { color: var(--ts-bg); }
 .ts-app .ts-surf--inverse .ts-type { color: var(--ts-bg); }
+.ts-app .ts-surf--inverse .ts-icon { color: var(--ts-bg); }
+.ts-app .ts-surf--inverse .ts-surf .ts-type, .ts-app .ts-surf--inverse .ts-surf .ts-icon { color: var(--ts-ink); }
+.ts-app .ts-surf--inverse .ts-surf--chosen > .ts-icon, .ts-app .ts-surf--inverse .ts-surf--chosen .ts-type { color: var(--ts-on-accent); }
 .ts-app .ts-surf--light > .ts-icon { --icon-stroke: var(--ts-disc-light-icon-stroke); }
 .ts-el:disabled { opacity: var(--ts-surf-disabled-alpha); }
 .ts-app .ts-surf > .ts-volume, .ts-app .ts-surf-top > .ts-volume { display: flex; }
