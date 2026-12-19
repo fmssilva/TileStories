@@ -1,8 +1,8 @@
 # U-CL-KIT-U5 · App tab · Editor by level
 Size: M
-Stage: plan
+Stage: build
 Base: dc4ff61
-Paths: TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Runtime/Ui/Theme/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/valores.md; proj_guides/domains/app-tab/_app-tab.md; proj_guides/_5.2_Editor_Hierarchy.md; proj_guides/_6.1_Editor_Index/*
+Paths: TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Runtime/Ui/Theme/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/valores.md; proj_guides/domains/app-tab/_app-tab.md; proj_guides/_5.2_Editor_Hierarchy.md; proj_guides/_6.1_Editor_Index/*; TileStories/Assets/Framework/**/*.cs (comment-only outside the others)
 Model: opus, medium
 
 Goal: the App tab's Editor nodes are 1.2.1–1.2.10 in level order (AT-270), each opening the demo screen at its level, and every kit row edits a value that changes the app and the demo screen: 1.2.1 Base (with «Cores globais»: groups, accent, CTA gold, status — AT-269), 1.2.2 Superfícies, 1.2.3 Linhas e luz, 1.2.4 Elementos, 1.2.5 Componentes (bars and rows + messages and Guide), then the rest per `kit_types.html` §5–§6.
