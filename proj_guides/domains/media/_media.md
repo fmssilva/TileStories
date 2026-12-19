@@ -46,7 +46,7 @@ Os planos U-MD que citam «§2.3» ou «§4» falam do plano longo, em `arquivo/
 ![agora](screens/timeline.jpg)
 
 - **Fica:** a mesma grelha, agrupada por períodos; cabeçalho com o ano, o nome e uma linha até ao fim (opção B, AT-226).
-- **Comporta-se:** escolher um período desliza até ele (MD-703, AT-209). Sem datas, o item vai para o fim.
+- **Comporta-se:** é a galeria normal, com os itens por data e um separador por período. Escolher um período desliza até ele, se a opção «deslizar até ao período» estiver ligada (por omissão ligada; MD-703, AT-209). Sem datas, o item vai para o fim.
 - **Peças:** `TsPeriodHead`, `TsMediaGrid`.
 - **Código:** `Framework/Media/Runtime/Page/` (`MediaTimelineView`), `TimelineLanesRule`
 - **Editor:** 1.2.9 › Gallery
