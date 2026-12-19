@@ -39,7 +39,7 @@ As duas barras de baixo (principal e do cartão) e o caminho no topo das página
 ![looks](screens/barra-principal-looks.jpg)
 
 ### Notas
-> PERGUNTA: no Unity o ✦ sobe cerca de 29 pt acima da barra; na maqueta, cerca de 8 pt. Recomendo seguir a maqueta: 29 pt empurra o painel do Guia e o Mini para cima.
+> DECIDIDO (Arquiteto, noite 19 dez): segue a maqueta medida: disco ✦ de 48 que sobe 16 pt acima da barra de 56, com a palavra «Guide» visível por baixo. 29 pt empurrava o painel do Guia e o Mini para cima. Confirma de manhã.
 
 ## 3. Caminho na cabeça da página
 ![agora](screens/caminho.jpg)
