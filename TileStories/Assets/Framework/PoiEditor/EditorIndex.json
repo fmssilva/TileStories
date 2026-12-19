@@ -109,7 +109,8 @@
   "U-CL-U2",
   "U-CL-U3",
   "U-CL-U4A",
-  "U-CL-U4B"
+  "U-CL-U4B",
+  "U-CL-U5"
  ],
  "indexParts": [
   "ap:look",
@@ -123,7 +124,6 @@
   "ap:frames",
   "ap:fonts",
   "ap:icons",
-  "ap:comp",
   "ap:feedback",
   "set:help",
   "ap:themes",
@@ -148,7 +148,9 @@
   "gt:targets",
   "gt:oncard",
   "ap:media",
-  "wall:media"
+  "wall:media",
+  "ap:colours",
+  "ap:surf-old"
  ],
  "tabs": [
   {
@@ -1759,7 +1761,7 @@
      "sub": "Glass and Balloons, each from its tokens to its templates (light and dark), then the materials and the effects they share",
      "help": "A style is a whole look; each Theme (1.1) picks one. Its rows are design cells (Theme · Mode): an empty cell shows the style's own value; the scope bar's Theme and Mode decide the cell edited (a style's tab moves the bar to the Theme using it). A wall's own pick is 3.1.1 › Theme. The chain: tokens, elements, components, panels, page templates; materials and effects shared.",
      "block": "M2.0",
-     "shown": "built (part)",
+     "shown": "built",
      "data": [
       "D.theme",
       "D.app.theme",
@@ -1786,30 +1788,64 @@
       {
        "id": "app.design-system.looks",
        "number": "1.2.1",
-       "name": "Tokens",
+       "name": "Base",
        "scope": "app",
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "the style's values: palette, shape, space, lines, depth, type, glass and accessibility, light and dark",
+       "sub": "level 0: the style's choices (styles, roundness, density, voice, line style), its fonts, type, icons and shapes, and the global colours (groups, accent, CTA gold, status)",
        "help": "Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Theme, one cell at a time.",
        "block": "M2.0",
        "shown": "built",
        "unity": "ThemeAsset (styles, knobs, options); ThemeController sets the root classes",
-       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
+       "test": "GlobalColoursEditorNodeTests",
        "lab": {
         "node": "1.2.1"
        },
        "parts": [
         {
          "id": "ap:look",
-         "name": "Tokens",
+         "name": "Base",
+         "status": "decided",
+         "inline": true
+        },
+        {
+         "id": "ap:colours",
+         "name": "Global colours",
+         "status": "decided",
+         "block": "U-CL-U5"
+        },
+        {
+         "id": "ap:fonts",
+         "name": "Fonts",
          "status": "decided",
          "lab": [
-          "ap:look",
-          "ap:depth"
-         ],
-         "inline": true
+          "ap:fonts"
+         ]
+        },
+        {
+         "id": "ap:type",
+         "name": "Type",
+         "status": "decided",
+         "lab": [
+          "ap:type"
+         ]
+        },
+        {
+         "id": "ap:icons",
+         "name": "UI icons",
+         "status": "decided",
+         "lab": [
+          "ap:icons"
+         ]
+        },
+        {
+         "id": "ap:frames",
+         "name": "Shapes and frames",
+         "status": "decided",
+         "lab": [
+          "ap:frames"
+         ]
         },
         {
          "id": "ap:tok",
@@ -1862,172 +1898,6 @@
          "unity": "style.rotate on the loose pieces' roots, from the ThemeAsset's --ts-tilt"
         },
         {
-         "id": "app.design-system.looks.seven-roles",
-         "name": "The seven roles",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:look",
-         "block": "M2.1",
-         "mark": "new (round V7d2)",
-         "help": "Read only: Main, Story, Save, Media, Play, Guide and Destructive in the shown style and mode, each a swatch with its words' contrast (4.5:1 at least). Balloons: orange, sky, mint, pink, grape, sun, red with white ink; dark: the deep tones with cream ink.",
-         "unity": "ThemeAsset --ts-accent and --ts-role-* (ButtonView role classes)"
-        },
-        {
-         "id": "app.design-system.looks.glass-material",
-         "name": "Glass material",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.theme.styles.<style>.material",
-         "part": "ap:look",
-         "help": "The material the style's glass pieces wear over the camera (the bar, the top buttons, the labels, the chips, the Mini, the panels): Glass or a copy of it (1.2.10). Greyed for a style that draws its own ground (Balloons' sticker).",
-         "block": "M2.1",
-         "mark": "new (round V7c)",
-         "cell": "none",
-         "source": "1.2.10 Materials (the glass family)"
-        },
-        {
-         "id": "app.design-system.looks.glass-opacity",
-         "name": "Glass opacity",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.glassOpacity",
-         "part": "ap:look",
-         "help": "How much of the camera the bars' glass hides (the bars, the top buttons, the labels, the chips, the Mini), in linear light: one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every screen at once. Under the readability floor measured on the sunlit and shaded walls (each letter: 95 % of its strokes at 4.5:1, none under 3:1) the row warns; never a block.",
-         "block": "M2.1",
-         "mark": "live (round U-AT1)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0.5,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.looks.sheet-glass",
-         "name": "Sheet glass",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.glassSheet",
-         "part": "ap:look",
-         "help": "How solid the sheets over the camera are (the card at Half and Full, the search sheet): the sheet glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every sheet at once; text on it keeps 4.5:1.",
-         "block": "M2.1",
-         "mark": "new (round U-AT1)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0.5,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.looks.stacked-sheet-glass",
-         "name": "Stacked sheet glass",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.glassStack",
-         "part": "ap:look",
-         "help": "How solid a sheet or panel is when it opens over another one (options over the card, a stop sheet over the guide): the stacked glass's alpha, one design cell per Theme and Mode, the style's own value in the theme. Near solid by default, so what lies under it (a title, a picture) never ghosts through its words. A style that draws a solid ground shows it greyed.",
-         "block": "M2.1",
-         "mark": "new (round U-AT1)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0.5,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.looks.media-glass",
-         "name": "Media glass",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.glassMedia",
-         "part": "ap:look",
-         "help": "The see-through behind media on the camera (the photo, video and then-and-now viewers): the media glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (Premium light 40 %, dark 48 %; Bright light 70 %). A style that draws a solid ground shows it greyed (Playful keeps a solid frame with the camera around it).",
-         "block": "U-MD2a",
-         "mark": "new (MD-02, 252, 312, 385; U-MD2a)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0.2,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.looks.stage-glass",
-         "name": "Stage glass",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.glassStage",
-         "part": "ap:look",
-         "help": "The see-through stage behind a 3D model on a page (the camera shows through it): the stage glass's alpha, one design cell per Theme and Mode, 30 % in both styles and both modes. The plate under the controls stays the panel glass.",
-         "block": "U-MD2a",
-         "mark": "new (MD-02, 252, 312, 385; U-MD2a)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0.1,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.looks.tab-glass",
-         "name": "Tab glass",
-         "kind": "passive",
-         "status": "decided",
-         "unity": "GlassRule",
-         "part": "ap:look",
-         "help": "The glass of the button tab under a piece and of the disc on a second line: the over glass, derived beside it at the same density (read only; Glass opacity moves it). A style that draws a solid ground shows it greyed.",
-         "block": "U-MD2a",
-         "mark": "new (MD-312; U-MD2a)"
-        },
-        {
-         "id": "app.design-system.looks.bright-light",
-         "name": "Bright light",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.brightLight.mode",
-         "part": "ap:look",
-         "help": "Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' contact shadow stronger, in every look; tokens only (the sun state). Off: the look's own glass.",
-         "block": "M2.0",
-         "mark": "new (round L1c)",
-         "field": "app.design:bright_light.mode",
-         "options": [
-          {
-           "key": "auto",
-           "name": "Auto"
-          },
-          {
-           "key": "off",
-           "name": "Off"
-          }
-         ],
-         "cell": "none",
-         "default": "auto"
-        },
-        {
-         "id": "app.design-system.looks.accent",
-         "name": "Accent",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.accent",
-         "part": "ap:look",
-         "help": "Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Theme · Mode).",
-         "block": "M2.0",
-         "source": "ThemeTable.Knob",
-         "cell": "theme-mode"
-        },
-        {
-         "id": "app.design-system.looks.gold-ink",
-         "name": "Gold ink",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:look",
-         "mark": "new (round U-DC5)",
-         "help": "Read only: the gold for thin marks on a light panel (a voice wave, a recording dot's ring), mixed with ink so it reads on beige. Light looks wear it; dark looks keep the pure gold. The CTA light itself is always the pure gold.",
-         "unity": "--ts-gold-ink in the ThemeAsset's tokens (Unity ahead of the Lab)"
-        },
-        {
          "id": "app.design-system.looks.roundness",
          "name": "Roundness",
          "kind": "row",
@@ -2047,30 +1917,6 @@
          "data": "D.app.theme.density",
          "part": "ap:look",
          "help": "Comfortable · Compact: spaces one step down; the card gutter it sets, read only. A design cell (Theme · Mode).",
-         "block": "M2.0",
-         "source": "ThemeTable.Knob",
-         "cell": "theme-mode"
-        },
-        {
-         "id": "app.design-system.looks.control-edges",
-         "name": "Control edges",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.edges",
-         "part": "ap:look",
-         "help": "Clear · Quiet: the controls' outline. A design cell (Theme · Mode).",
-         "block": "M2.0",
-         "source": "ThemeTable.Knob",
-         "cell": "theme-mode"
-        },
-        {
-         "id": "app.design-system.looks.shadows",
-         "name": "Shadows",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.theme.shadows",
-         "part": "ap:look",
-         "help": "Off · Standard · Strong: the shadow recipes. A design cell (Theme · Mode).",
          "block": "M2.0",
          "source": "ThemeTable.Knob",
          "cell": "theme-mode"
@@ -2141,17 +1987,6 @@
          "cell": "theme-mode"
         },
         {
-         "id": "app.design-system.looks.formats-the-tablet-layout",
-         "name": "Formats · the tablet layout",
-         "kind": "passive",
-         "status": "decided",
-         "source": "FormatRule",
-         "part": "ap:look",
-         "block": "M2b1",
-         "help": "Read only: phone or tablet, portrait or landscape, from the screen's size (shortest side 600 or more: a tablet; wider than tall: landscape); each format's tokens (the reading column, the side sheet, the bar's width, the columns, the search's width) lay the shell out for it; the safe area through SafeAreaHelper.",
-         "note": "Lab: D.theme.formats + screen/formats.css (round L2e); the four formats printed in design_review/l2e/."
-        },
-        {
          "id": "app.design-system.tokens.tokens",
          "name": "Tokens (11 families)",
          "kind": "view",
@@ -2164,13 +1999,293 @@
          "reads": [
           "app.design-system.tokens"
          ]
+        },
+        {
+         "id": "app.design-system.fonts",
+         "name": "Fonts",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:fonts",
+         "help": "One library for the UI and the marker labels; each face row holds its pick, its words (Aa) and its Unity key (DEV)."
+        },
+        {
+         "id": "app.design-system.primitives.text-steps",
+         "name": "Text steps",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:type",
+         "help": "S 0.9 · M 1 · L 1.2 · XL 1.36; a 13 pt floor.",
+         "block": "M2.0",
+         "source": "TextStepRule"
+        },
+        {
+         "id": "app.design-system.primitives.type-roles",
+         "name": "Type roles",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:type",
+         "help": "The eleven type roles (title, eyebrow, body…): font, size step, weight.",
+         "block": "M2.0",
+         "source": "TsText.Roles"
+        },
+        {
+         "id": "app.design-system.ui-icons",
+         "name": "UI icons",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:icons",
+         "help": "The one line set."
+        },
+        {
+         "id": "app.design-system.ui-icons.animate",
+         "name": "UI icons › Animated",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:icons",
+         "mark": "new (U-MD2b)",
+         "help": "Read only: Animate (a ball bouncing in a film frame), On the wall (the arrow goes to the wall and back) and Compose (the editing stars twinkle) move twice when they show, then rest on their still drawing; under Reduce motion they stay still.",
+         "unity": "TsAnimatedIcon + AnimatedIconRule, UiIcons.Frames (Services/Ui/Components/Icons), MD-137/341/626"
+        },
+        {
+         "id": "app.design-system.ui-icons.screen-wall-pair",
+         "name": "UI icons › To the screen and On the wall",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:icons",
+         "mark": "new (U-MD2b)",
+         "help": "Read only: one pair of icons. On the wall: the arrow into the tiles. To the screen: the arrow leaving the tiles for the phone, at the same 45 degrees.",
+         "unity": "UiIcons toScreen, onWall, MD-334/625"
+        },
+        {
+         "id": "app.design-system.playful-s-doodles-in-ui-icons",
+         "name": "Playful's doodles in UI icons",
+         "kind": "row",
+         "status": "later",
+         "part": "ap:icons",
+         "help": "W's kids kit as Playful's icon set.",
+         "block": "M15",
+         "note": "Designed in L15."
+        },
+        {
+         "id": "app.design-system.primitives.shapes",
+         "name": "Shapes",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:frames",
+         "help": "The content motif (Arch · Scallop · Cartouche · Soft: TsMaskedImage) and Playful's drawn frame from three seeds with a bubble's tail in the same outline (RoughFrame), drawn as samples.",
+         "block": "M2.0",
+         "mark": "new (round L1c)",
+         "source": "ThemeTable.Options"
+        },
+        {
+         "id": "app.design-system.primitives.playful-frames",
+         "name": "Playful frames",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:frames",
+         "help": "The Balloon frames: drawn per style and mode from the tokens (Materials › Balloon › Outline: Hand-drawn, Brush, Generated; each piece a 9-slice sprite with its line, lip and shine), or W's 9 frames x flat/raised x light/dark = 34 pictures (Hand-drawn W); their 9-slice margins (DEV).",
+         "block": "M2.0",
+         "source": "FrameworkPaths.UiFrames"
+        },
+        {
+         "id": "app.design-system.ui-components.type-highlight",
+         "name": "Type roles › Highlight",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.components.type.highlight",
+         "part": "ap:type",
+         "block": "M2.1",
+         "mark": "new (round V7d2)",
+         "help": "Off · Brush: the screen's one marked line (the card's eyebrow; a tag or a quote that asks for it) on a painted brush stroke in the Guide colour, its words the Guide ink. Glass Off, Balloons Brush. Unity: a 9-slice sprite behind the label (Import).",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "off",
+           "name": "Off"
+          },
+          {
+           "key": "brush",
+           "name": "Brush"
+          }
+         ],
+         "default": "Glass: Off; Balloons: Brush"
+        },
+        {
+         "id": "app.design-system.elements.group-about",
+         "name": "Group, About",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:colours",
+         "help": "The colour of the About group, one home for every place that shows it: the navigation bar's icon and label, the coloured disc and its chosen face, the group's balloons. A design cell (Theme · Mode).",
+         "block": "U-CL-U3",
+         "mark": "editable (round U-CL KIT-U5)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.elements.group-stories",
+         "name": "Group, Stories",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:colours",
+         "help": "The colour of the Stories group, one home for every place that shows it: the navigation bar's icon and label, the coloured disc and its chosen face, the group's balloons. A design cell (Theme · Mode).",
+         "block": "U-CL-U3",
+         "mark": "editable (round U-CL KIT-U5)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.elements.group-media",
+         "name": "Group, Media",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:colours",
+         "help": "The colour of the Media group, one home for every place that shows it: the navigation bar's icon and label, the coloured disc and its chosen face, the group's balloons. A design cell (Theme · Mode).",
+         "block": "U-CL-U3",
+         "mark": "editable (round U-CL KIT-U5)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.elements.group-play",
+         "name": "Group, Games",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:colours",
+         "help": "The colour of the Games group, one home for every place that shows it: the navigation bar's icon and label, the coloured disc and its chosen face, the group's balloons. A design cell (Theme · Mode).",
+         "block": "U-CL-U3",
+         "mark": "editable (round U-CL KIT-U5)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.elements.group-visit",
+         "name": "Group, Visit",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:colours",
+         "help": "The colour of the Visit group, one home for every place that shows it: the navigation bar's icon and label, the coloured disc and its chosen face, the group's balloons. A design cell (Theme · Mode).",
+         "block": "U-CL-U3",
+         "mark": "editable (round U-CL KIT-U5)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.looks.accent",
+         "name": "Accent",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.accent",
+         "part": "ap:colours",
+         "help": "Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Theme · Mode).",
+         "block": "M2.0",
+         "source": "ThemeTable.Knob",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.looks.accent-colour",
+         "name": "Accent colour",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:colours",
+         "help": "The colour of the accent picked above in this Mode: the chosen ring, the accent line, the accent chevron. A design cell (Theme · Mode).",
+         "block": "U-CL-U5",
+         "mark": "new (round U-CL KIT-U5)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.looks.cta-gold",
+         "name": "CTA gold",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:colours",
+         "help": "The call-to-action gold: the CTA disc's ring and glow, the CTA outline and the guide's light. A design cell (Theme · Mode).",
+         "block": "U-CL-U5",
+         "mark": "new (round U-CL KIT-U5)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.looks.gold-ink",
+         "name": "Gold ink",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:colours",
+         "mark": "editable (round U-CL KIT-U5)",
+         "help": "The gold for thin marks on a light face (a voice wave, a read-along word, the CTA chevron), mixed with ink so it reads on beige. A design cell (Theme · Mode).",
+         "unity": "--ts-gold-ink in the ThemeAsset's tokens (Unity ahead of the Lab)",
+         "cell": "theme-mode",
+         "block": "U-CL-U5"
+        },
+        {
+         "id": "app.design-system.looks.status-info",
+         "name": "Status, info",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:colours",
+         "help": "The state colour of an information notice: its state disc and its state glow. A design cell (Theme · Mode).",
+         "block": "U-CL-U5",
+         "mark": "new (round U-CL KIT-U5)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.looks.status-warn",
+         "name": "Status, warning",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:colours",
+         "help": "The state colour of a warning notice: its state disc and its state glow. A design cell (Theme · Mode).",
+         "block": "U-CL-U5",
+         "mark": "new (round U-CL KIT-U5)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.looks.status-ok",
+         "name": "Status, ok",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:colours",
+         "help": "The state colour of a notice that something worked and the ok dot: its state disc and its state glow. A design cell (Theme · Mode).",
+         "block": "U-CL-U5",
+         "mark": "new (round U-CL KIT-U5)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.looks.status-error",
+         "name": "Status, error",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:colours",
+         "help": "The state colour of the error dot: its state disc and its state glow. A design cell (Theme · Mode).",
+         "block": "U-CL-U5",
+         "mark": "new (round U-CL KIT-U5)",
+         "cell": "theme-mode"
+        },
+        {
+         "id": "app.design-system.looks.demo-screen",
+         "name": "Demo screen",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:look",
+         "help": "Opens the App tab's demo screen at level 4 (the whole screen: bars, rows, messages) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. A global colour edited here shows on it at once.",
+         "block": "U-CL-U5",
+         "mark": "new (round U-CL KIT-U5)",
+         "options": [
+          {
+           "key": "normal",
+           "name": "Normal wall"
+          },
+          {
+           "key": "sun",
+           "name": "Wall in the sun"
+          },
+          {
+           "key": "interior",
+           "name": "Dark interior"
+          }
+         ],
+         "default": "normal"
         }
        ]
       },
       {
        "id": "app.design-system.surfaces",
        "number": "1.2.2",
-       "name": "Surfaces",
+       "name": "Level 1 · Surfaces",
        "scope": "app",
        "role": "[D]",
        "owner": "services",
@@ -2188,6 +2303,12 @@
          "status": "decided",
          "block": "U-CL-U1",
          "inline": true
+        },
+        {
+         "id": "ap:surf-old",
+         "name": "Old panels (until U6)",
+         "status": "decided",
+         "block": "U-CL-U5"
         }
        ],
        "rows": [
@@ -2352,21 +2473,40 @@
          }
         },
         {
-         "id": "app.design-system.looks.panel-glass",
-         "name": "Panel glass (old panels)",
+         "id": "app.design-system.looks.bright-light",
+         "name": "Bright light",
          "kind": "row",
          "status": "decided",
-         "data": "D.app.theme.glassPanel",
+         "data": "D.app.brightLight.mode",
          "part": "ap:surf",
-         "help": "How solid the panels over the camera are (the guide's panel, the AR status, dialogs, notices, the panels in the world): the panel glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every panel at once; text on it keeps 4.5:1. Moved to 1.2.2 (U-CL KIT-U1): the old panels' face until they wear the level-1 surfaces (U6); the level-1 panels use Raised, step 1.",
-         "block": "M2.1",
-         "mark": "new (round U-AT1)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0.5,
-          "max": 1,
-          "step": 0.01
-         }
+         "help": "Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' contact shadow stronger, in every look; tokens only (the sun state). Off: the look's own glass.",
+         "block": "M2.0",
+         "mark": "new (round L1c)",
+         "field": "app.design:bright_light.mode",
+         "options": [
+          {
+           "key": "auto",
+           "name": "Auto"
+          },
+          {
+           "key": "off",
+           "name": "Off"
+          }
+         ],
+         "cell": "none",
+         "default": "auto"
+        },
+        {
+         "id": "app.design-system.looks.shadows",
+         "name": "Shadows",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.shadows",
+         "part": "ap:surf",
+         "help": "Off · Standard · Strong: the shadow recipes. A design cell (Theme · Mode).",
+         "block": "M2.0",
+         "source": "ThemeTable.Knob",
+         "cell": "theme-mode"
         },
         {
          "id": "app.design-system.surfaces.demo-screen",
@@ -2392,19 +2532,121 @@
           }
          ],
          "default": "normal"
+        },
+        {
+         "id": "app.design-system.looks.glass-opacity",
+         "name": "Glass opacity",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.glassOpacity",
+         "part": "ap:surf-old",
+         "help": "How much of the camera the bars' glass hides (the bars, the top buttons, the labels, the chips, the Mini), in linear light: one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every screen at once. Under the readability floor measured on the sunlit and shaded walls (each letter: 95 % of its strokes at 4.5:1, none under 3:1) the row warns; never a block.",
+         "block": "M2.1",
+         "mark": "live (round U-AT1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.5,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.looks.sheet-glass",
+         "name": "Sheet glass",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.glassSheet",
+         "part": "ap:surf-old",
+         "help": "How solid the sheets over the camera are (the card at Half and Full, the search sheet): the sheet glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every sheet at once; text on it keeps 4.5:1.",
+         "block": "M2.1",
+         "mark": "new (round U-AT1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.5,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.looks.stacked-sheet-glass",
+         "name": "Stacked sheet glass",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.glassStack",
+         "part": "ap:surf-old",
+         "help": "How solid a sheet or panel is when it opens over another one (options over the card, a stop sheet over the guide): the stacked glass's alpha, one design cell per Theme and Mode, the style's own value in the theme. Near solid by default, so what lies under it (a title, a picture) never ghosts through its words. A style that draws a solid ground shows it greyed.",
+         "block": "M2.1",
+         "mark": "new (round U-AT1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.5,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.looks.media-glass",
+         "name": "Media glass",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.glassMedia",
+         "part": "ap:surf-old",
+         "help": "The see-through behind media on the camera (the photo, video and then-and-now viewers): the media glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (Premium light 40 %, dark 48 %; Bright light 70 %). A style that draws a solid ground shows it greyed (Playful keeps a solid frame with the camera around it).",
+         "block": "U-MD2a",
+         "mark": "new (MD-02, 252, 312, 385; U-MD2a)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.2,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.looks.stage-glass",
+         "name": "Stage glass",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.glassStage",
+         "part": "ap:surf-old",
+         "help": "The see-through stage behind a 3D model on a page (the camera shows through it): the stage glass's alpha, one design cell per Theme and Mode, 30 % in both styles and both modes. The plate under the controls stays the panel glass.",
+         "block": "U-MD2a",
+         "mark": "new (MD-02, 252, 312, 385; U-MD2a)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.1,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.looks.panel-glass",
+         "name": "Panel glass (old panels)",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.glassPanel",
+         "part": "ap:surf-old",
+         "help": "How solid the panels over the camera are (the guide's panel, the AR status, dialogs, notices, the panels in the world): the panel glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every panel at once; text on it keeps 4.5:1. Moved to 1.2.2 (U-CL KIT-U1): the old panels' face until they wear the level-1 surfaces (U6); the level-1 panels use Raised, step 1.",
+         "block": "M2.1",
+         "mark": "new (round U-AT1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.5,
+          "max": 1,
+          "step": 0.01
+         }
         }
        ]
       },
       {
        "id": "app.design-system.lines",
-       "number": "1.2.13",
-       "name": "Lines and light",
+       "number": "1.2.3",
+       "name": "Level 2 · Lines and light",
        "scope": "app",
        "role": "[D]",
        "owner": "services",
        "status": "decided",
        "sub": "level 2: the outlines (normal, fine, CTA, chosen), the light line and the disc light, the CTA and state glows, the divider and the Playful brush",
-       "help": "Each surface wears its lines by its depth, tone and step: Premium an outline from light to shadow, Playful a hand-drawn brush; the light line on top, the glows on the call to action and on a notice. Its values live in the theme per style and mode; an edit here restyles every surface at once, the demo screen too. Numbered 1.2.13 until the Editor's renumbering (then 1.2.3).",
+       "help": "Each surface wears its lines by its depth, tone and step: Premium an outline from light to shadow, Playful a hand-drawn brush; the light line on top, the glows on the call to action and on a notice. Its values live in the theme per style and mode; an edit here restyles every surface at once, the demo screen too.2.3).",
        "block": "U-CL-U2",
        "shown": "built",
        "unity": "LineRule (outline, ring, brush, light, halo) on TsSurface + TsVolume, TsGlint, TsRoughFrame; theme level-2 tokens (valores.md)",
@@ -2580,6 +2822,18 @@
          }
         },
         {
+         "id": "app.design-system.looks.control-edges",
+         "name": "Control edges",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.theme.edges",
+         "part": "ap:lines",
+         "help": "Clear · Quiet: the controls' outline. A design cell (Theme · Mode).",
+         "block": "M2.0",
+         "source": "ThemeTable.Knob",
+         "cell": "theme-mode"
+        },
+        {
          "id": "app.design-system.lines.demo-screen",
          "name": "Demo screen",
          "kind": "row",
@@ -2608,14 +2862,14 @@
       },
       {
        "id": "app.design-system.elements",
-       "number": "1.2.14",
-       "name": "Elements",
+       "number": "1.2.4",
+       "name": "Level 3 · Elements",
        "scope": "app",
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "level 3: each element (discs, chevrons, buttons, fields, segmented, switch, slider, chips, time points, period keys, badge, progress) picks its surface and lines; disc sizes; group colours",
-       "help": "An element only picks a surface (depth, step, tone) and its lines; it never paints itself. The disc has seven states (disabled, light, normal, coloured, chosen, call to action, both). Its picks live in the theme per style and mode; an edit here restyles every element at once, the demo screens too. Numbered 1.2.14 until the Editor's renumbering (then 1.2.4).",
+       "sub": "level 3: each element (discs, chevrons, buttons, fields, segmented, switch, slider, chips, time points, period keys, badge, progress) picks its surface and lines; disc sizes (the group colours are 1.2.1's)",
+       "help": "An element only picks a surface (depth, step, tone) and its lines; it never paints itself. The disc has seven states (disabled, light, normal, coloured, chosen, call to action, both). Its picks live in the theme per style and mode; an edit here restyles every element at once, the demo screens too.2.4).",
        "block": "U-CL-U3",
        "shown": "built",
        "unity": "ButtonStateRule (disc states, picks) + ButtonStates.Wear on TsSurface; TsIconButton, TsChevron, TsButton, TsField, TsSegmented, TsSwitch, TsSlider, TsChip, TsStatusDot, TsPeriodKey, TsBadge, TsProgress; theme picks --ts-el-* and --ts-family-* (valores.md)",
@@ -4740,61 +4994,6 @@
          }
         },
         {
-         "id": "app.design-system.elements.group-about",
-         "name": "Group colour, About",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:elements",
-         "help": "The colour of the About group: its discs' icons and labels, and their chosen face. One home for the bar, the balloon and the buttons; it moves to Base › Global colours at the Editor's renumbering.",
-         "block": "U-CL-U3",
-         "mark": "new (round U-CL KIT-U3)",
-         "cell": "theme-mode"
-        },
-        {
-         "id": "app.design-system.elements.group-stories",
-         "name": "Group colour, Stories",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:elements",
-         "help": "The colour of the Stories group: its discs' icons and labels, and their chosen face. One home for the bar, the balloon and the buttons; it moves to Base › Global colours at the Editor's renumbering.",
-         "block": "U-CL-U3",
-         "mark": "new (round U-CL KIT-U3)",
-         "cell": "theme-mode"
-        },
-        {
-         "id": "app.design-system.elements.group-media",
-         "name": "Group colour, Media",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:elements",
-         "help": "The colour of the Media group: its discs' icons and labels, and their chosen face. One home for the bar, the balloon and the buttons; it moves to Base › Global colours at the Editor's renumbering.",
-         "block": "U-CL-U3",
-         "mark": "new (round U-CL KIT-U3)",
-         "cell": "theme-mode"
-        },
-        {
-         "id": "app.design-system.elements.group-play",
-         "name": "Group colour, Games",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:elements",
-         "help": "The colour of the Games group: its discs' icons and labels, and their chosen face. One home for the bar, the balloon and the buttons; it moves to Base › Global colours at the Editor's renumbering.",
-         "block": "U-CL-U3",
-         "mark": "new (round U-CL KIT-U3)",
-         "cell": "theme-mode"
-        },
-        {
-         "id": "app.design-system.elements.group-visit",
-         "name": "Group colour, Visit",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:elements",
-         "help": "The colour of the Visit group: its discs' icons and labels, and their chosen face. One home for the bar, the balloon and the buttons; it moves to Base › Global colours at the Editor's renumbering.",
-         "block": "U-CL-U3",
-         "mark": "new (round U-CL KIT-U3)",
-         "cell": "theme-mode"
-        },
-        {
          "id": "app.design-system.elements.demo-screen",
          "name": "Demo screen",
          "kind": "row",
@@ -4843,48 +5042,58 @@
        ]
       },
       {
-       "id": "app.design-system.bars-rows",
-       "number": "1.2.15",
-       "name": "Bars and rows",
+       "id": "app.design-system.ui-components",
+       "number": "1.2.5",
+       "name": "Level 4 · Components",
        "scope": "app",
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "level 4: the top bar, search bar, filters panel, sub-row, command rows and navigation bars pick their surfaces; the bars' sizes",
-       "help": "A bar or a row only picks a surface (depth, step, tone) and its lines for each of its parts; the elements inside keep their own picks. Its picks and sizes live in the theme per style and mode; an edit here restyles every bar at once, the demo screens too. Numbered 1.2.15 until the Editor's renumbering (then 1.2.5).",
-       "block": "U-CL-U4A",
+       "sub": "level 4: the bars and rows (top bar, search, filters, sub-row, command rows, navigation) and the messages and Guide (notices, Guide panel, chat, choices, Mini, transfers, balloon) pick their surfaces; the bars' sizes",
+       "help": "A bar, a row or a message only picks a surface (depth, tone, step) and its lines for each of its parts; the elements inside keep their own picks. Its picks and sizes live in the theme per style and mode; an edit here restyles every component at once, the demo screens too.",
+       "block": "M2.0",
        "shown": "built",
-       "unity": "ComponentPicks (theme picks --ts-cmp-*, valores.md) worn by TsSurface.Wear; TsTopBar, TsFilterPanel, SubRowView, TsTimeline, TsCommandRows, TsTransport, TsNavBar; sizes --ts-navbar-*, --ts-commands-*",
+       "unity": "ComponentPicks (theme picks --ts-cmp-*, valores.md) worn by TsSurface.Wear; TsTopBar, TsFilterPanel, SubRowView, TsTimeline, TsCommandRows, TsTransport, TsNavBar; sizes --ts-navbar-*, --ts-commands-*; ComponentPicks.MessageTokens (theme picks --ts-cmp-*, valores.md) worn by ComponentPicks.Wear; TsNotice, TsBubble, TsChoice, TsMini, TsProgress, FullBalloonView, TsOpenRow; the pin face derived by FullBalloonRule.PinFace",
        "test": "ComponentsEditorNodeTests",
+       "lab": {
+        "node": "1.2.5"
+       },
        "parts": [
         {
          "id": "ap:bars-rows",
          "name": "Bars and rows",
          "status": "decided",
-         "block": "U-CL-U4A",
-         "inline": true
+         "block": "U-CL-U4A"
+        },
+        {
+         "id": "ap:messages-guide",
+         "name": "Messages and Guide",
+         "status": "decided",
+         "block": "U-CL-U4B"
         }
        ],
        "rows": [
         {
          "id": "app.design-system.bars-rows.top-bar",
          "name": "Top bar",
-         "kind": "passive",
+         "kind": "ref",
          "status": "decided",
          "part": "ap:bars-rows",
-         "help": "The top bar's band is the level-1 top surface (Surfaces): full width, fading down, no capsule and no foot line; its close and trail buttons are normal discs (Elements).",
+         "help": "Reference: the top bar is the flat surface with the top gradient, one home in Level 1 · Surfaces; its discs are the elements'.",
          "block": "U-CL-U4A",
-         "mark": "new (round U-CL KIT-U4A)"
+         "mark": "new (round U-CL KIT-U4A)",
+         "to": "app.design-system.surfaces"
         },
         {
          "id": "app.design-system.bars-rows.search-bar",
          "name": "Search bar",
-         "kind": "passive",
+         "kind": "ref",
          "status": "decided",
          "part": "ap:bars-rows",
-         "help": "The search field is Elements' search field; its filter is a bare icon (no disc) at its end, and up to two discs stand beside it.",
+         "help": "Reference: the search bar is the search field element (Level 3 · Elements); its filter is a bare icon, no disc.",
          "block": "U-CL-U4A",
-         "mark": "new (round U-CL KIT-U4A)"
+         "mark": "new (round U-CL KIT-U4A)",
+         "to": "app.design-system.elements"
         },
         {
          "id": "app.design-system.bars-rows.filters-body",
@@ -5605,6 +5814,132 @@
          "to": "card.sections"
         },
         {
+         "id": "app.design-system.ui-components.components-navigation-bar-deformation",
+         "name": "Navigation bar · Deformation",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "block": "M2.0",
+         "mark": "new (round NB4)",
+         "data": "D.app.components.navBar.depth",
+         "field": "app.design:components.navDepth",
+         "cell": "none",
+         "help": "How the bar's edge bends under the chosen button, from -1 to 1. -1 (the default): it sinks into a cradle round the chosen button's disc. 0: the bar stays flat. 1: it rises into a bell round the disc. Only the chosen button bends the bar; the lit button never does (it is bigger and lit instead). Both bars wear it: the action bar and the card's bar of sections.",
+         "note": "Decided NB-18..20 (one signed slider, sink by default). Unity: TsNavBar.AppDepth, read by MainScreenHost and the card's NavBarView.",
+         "range": {
+          "min": -1,
+          "max": 1,
+          "step": 0.1
+         },
+         "default": -1
+        },
+        {
+         "id": "app.design-system.ui-components.components-navigation-bar-highlight",
+         "name": "Navigation bar › Highlight",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "block": "M2.0",
+         "mark": "new (round APPU-2g)",
+         "data": "D.app.components.navBar.highlight",
+         "field": "app.design:components.navHighlight",
+         "cell": "none",
+         "help": "One button can be lit as the more important one: a disc with volume, a little higher than the row (the action bar lights the guide's star). It is a look, not a selection: no button is chosen until the visitor taps it or is on its page; a chosen button shows its ring on top of the light. None: every button is the same.",
+         "note": "Built in the Lab (V7m): components/nav.js navBar highlight. Unity: TsNavBar.Highlight.",
+         "options": [
+          {
+           "key": "one",
+           "name": "One button"
+          },
+          {
+           "key": "none",
+           "name": "None"
+          }
+         ],
+         "default": "one"
+        },
+        {
+         "id": "app.design-system.ui-components.components-navigation-bar-highlight-look",
+         "name": "Navigation bar › Highlight look",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "block": "M2.0",
+         "mark": "new (round APPU-2g)",
+         "data": "D.app.components.navBar.hiLook",
+         "field": "app.design:components.navHiLook",
+         "cell": "none",
+         "help": "Lit and raised (recommended): the lit disc stands a little higher than the row. Lit only: the same disc at the row's height. Either way the lit item wears the CTA light (the gold glow), never the Selected accent alone.",
+         "note": "Built in the Lab (V7m): components/nav.js navBar hiLook. Unity: TsNavBar.Look.HiLook.",
+         "options": [
+          {
+           "key": "raised",
+           "name": "Lit and raised"
+          },
+          {
+           "key": "lit",
+           "name": "Lit only"
+          }
+         ],
+         "default": "raised"
+        },
+        {
+         "id": "app.design-system.ui-components.sub-row-well-look",
+         "name": "Sub-row › Well",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "mark": "new (U-MD2b)",
+         "data": "D.app.components.wellLook",
+         "field": "app.design:components.wellLook",
+         "cell": "none",
+         "help": "The look of the open Sub-row's well: Raised (the default: the lightest surface on the bar's glass) · Sunk (pressed into it) · Glow (an accent rim). Every Sub-row in the app takes it unless a screen sets its own.",
+         "options": [
+          {
+           "key": "raised",
+           "name": "Raised"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "glow",
+           "name": "Glow"
+          }
+         ],
+         "default": "raised",
+         "unity": "SubRowView.WellLook / UseWellLook (Services/Ui/Components/Nav), MD-166"
+        },
+        {
+         "id": "app.design-system.ui-components.sub-row-period-keys",
+         "name": "Sub-row › Period keys",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "mark": "new (U-MD2b)",
+         "data": "D.app.components.periodLook",
+         "field": "app.design:components.periodLook",
+         "cell": "none",
+         "help": "The look of the period keys over the time dots: Raised (the default) · Glow and underline · Outline. The keys stand 2 pt apart; the dots are 22 pt, the chosen one in the accent, the moment in the wall's gold.",
+         "options": [
+          {
+           "key": "raised",
+           "name": "Raised"
+          },
+          {
+           "key": "glow_underline",
+           "name": "Glow and underline"
+          },
+          {
+           "key": "outline",
+           "name": "Outline"
+          }
+         ],
+         "default": "raised",
+         "unity": "SubRowView.PeriodLook / UsePeriodLook, AddPeriodKey, AddPeriodDot, AddInner, MD-167/185"
+        },
+        {
          "id": "app.design-system.bars-rows.demo-screen",
          "name": "Demo screen",
          "kind": "row",
@@ -5639,33 +5974,7 @@
          "block": "U-CL-U4A",
          "mark": "new (round U-CL KIT-U4A)",
          "default": "components"
-        }
-       ]
-      },
-      {
-       "id": "app.design-system.messages-guide",
-       "number": "1.2.16",
-       "name": "Messages and Guide",
-       "scope": "app",
-       "role": "[D]",
-       "owner": "services",
-       "status": "decided",
-       "sub": "level 4: the notices, the Guide panel and chat, the choice cards, the mini, the transfers, the balloon and the open row pick their surfaces",
-       "help": "A message or a Guide part only picks a surface (depth, step, tone) and its lines; the elements inside keep their own picks. Its picks live in the theme per style and mode; an edit here restyles every message at once, the messages page too. Numbered 1.2.16 until the Editor's renumbering (then 1.2.5).",
-       "block": "U-CL-U4B",
-       "shown": "built",
-       "unity": "ComponentPicks.MessageTokens (theme picks --ts-cmp-*, valores.md) worn by ComponentPicks.Wear; TsNotice, TsBubble, TsChoice, TsMini, TsProgress, FullBalloonView, TsOpenRow; the pin face derived by FullBalloonRule.PinFace",
-       "test": "ComponentsEditorNodeTests",
-       "parts": [
-        {
-         "id": "ap:messages-guide",
-         "name": "Messages and Guide",
-         "status": "decided",
-         "block": "U-CL-U4B",
-         "inline": true
-        }
-       ],
-       "rows": [
+        },
         {
          "id": "app.design-system.messages-guide.notice-plate",
          "name": "Notice plate",
@@ -6713,6 +7022,85 @@
          ]
         },
         {
+         "id": "app.design-system.components.app-state-notices",
+         "name": "Toast and banner › App-state notices",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.components.message.notice",
+         "part": "ap:messages-guide",
+         "help": "How a notice about the app itself looks (offline, a slow network, back online, the pack offer): a solid inverse plate (dark in light mode, light in dark mode), sans, straight, never glass, docked under the search, so it never reads as a place's label. Status disc (the default): the status icon in a round disc of its colour. Edge strip: its colour down the left edge and on the icon. Icon tile: the icon in a small square of its colour.",
+         "block": "M2a",
+         "field": "app.design:components.notice",
+         "options": [
+          {
+           "key": "disc",
+           "name": "Status disc"
+          },
+          {
+           "key": "edge",
+           "name": "Edge strip"
+          },
+          {
+           "key": "tile",
+           "name": "Icon tile"
+          }
+         ],
+         "default": "disc",
+         "cell": "none"
+        },
+        {
+         "id": "app.design-system.materials.glass-aurora",
+         "name": "Aurora",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.materials.glass.aurora",
+         "part": "ap:messages-guide",
+         "block": "U-CL-U4B",
+         "mark": "new (round V7d3)",
+         "help": "On (the default) · Off: the guide's Live panels carry slow lights behind the words, warm in light mode, the aurora in dark; capped so the words keep 7:1; never on another panel.",
+         "field": "app.design:components.aurora",
+         "unity": "TsLight.Aurora (the Live layer's lights, SectionGlass)",
+         "cell": "none",
+         "options": [
+          {
+           "key": "on",
+           "name": "On"
+          },
+          {
+           "key": "off",
+           "name": "Off"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.materials.live-light",
+         "name": "Live light",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "block": "U-CL-U4B",
+         "mark": "new (round U-DC13)",
+         "help": "How the guide's Live panels move: Comet (a gold light runs round the edge, faster while it thinks), Still (the lights stand, the edge stays lit) or Off (the CTA light only). Reduce Motion always stands still.",
+         "field": "app.design:components.liveLight",
+         "unity": "TsLight.LiveLight (LiveStateRule)",
+         "cell": "none",
+         "options": [
+          {
+           "key": "comet",
+           "name": "Comet"
+          },
+          {
+           "key": "still",
+           "name": "Still"
+          },
+          {
+           "key": "off",
+           "name": "Off"
+          }
+         ],
+         "default": "comet"
+        },
+        {
          "id": "app.design-system.messages-guide.messages-page",
          "name": "Messages page",
          "kind": "row",
@@ -6726,838 +7114,21 @@
        ]
       },
       {
-       "id": "app.design-system.primitives",
-       "number": "1.2.3",
-       "name": "Elements",
-       "scope": "app",
-       "role": "[D]",
-       "owner": "services",
-       "status": "decided",
-       "sub": "text, icons and shapes: the fonts, the type steps and roles, the UI icons, the content motif and the drawn frame",
-       "help": "",
-       "block": "M2.0",
-       "shown": "built",
-       "unity": "FontKeyLibrary (Fredoka + Halo), SpriteKeyLibrary (icons), Playful frames as 9-slice sprites",
-       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
-       "lab": {
-        "node": "1.2.3"
-       },
-       "parts": [
-        {
-         "id": "ap:fonts",
-         "name": "Fonts",
-         "status": "decided",
-         "lab": [
-          "ap:fonts"
-         ]
-        },
-        {
-         "id": "ap:type",
-         "name": "Type",
-         "status": "decided",
-         "lab": [
-          "ap:type"
-         ]
-        },
-        {
-         "id": "ap:icons",
-         "name": "UI icons",
-         "status": "decided",
-         "lab": [
-          "ap:icons"
-         ]
-        },
-        {
-         "id": "ap:frames",
-         "name": "Shapes and frames",
-         "status": "decided",
-         "lab": [
-          "ap:frames"
-         ]
-        }
-       ],
-       "rows": [
-        {
-         "id": "app.design-system.fonts",
-         "name": "Fonts",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:fonts",
-         "help": "One library for the UI and the marker labels; each face row holds its pick, its words (Aa) and its Unity key (DEV)."
-        },
-        {
-         "id": "app.design-system.primitives.text-steps",
-         "name": "Text steps",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:type",
-         "help": "S 0.9 · M 1 · L 1.2 · XL 1.36; a 13 pt floor.",
-         "block": "M2.0",
-         "source": "TextStepRule"
-        },
-        {
-         "id": "app.design-system.primitives.type-roles",
-         "name": "Type roles",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:type",
-         "help": "The eleven type roles (title, eyebrow, body…): font, size step, weight.",
-         "block": "M2.0",
-         "source": "TsText.Roles"
-        },
-        {
-         "id": "app.design-system.ui-icons",
-         "name": "UI icons",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:icons",
-         "help": "The one line set."
-        },
-        {
-         "id": "app.design-system.ui-icons.animate",
-         "name": "UI icons › Animated",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:icons",
-         "mark": "new (U-MD2b)",
-         "help": "Read only: Animate (a ball bouncing in a film frame), On the wall (the arrow goes to the wall and back) and Compose (the editing stars twinkle) move twice when they show, then rest on their still drawing; under Reduce motion they stay still.",
-         "unity": "TsAnimatedIcon + AnimatedIconRule, UiIcons.Frames (Services/Ui/Components/Icons), MD-137/341/626"
-        },
-        {
-         "id": "app.design-system.ui-icons.screen-wall-pair",
-         "name": "UI icons › To the screen and On the wall",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:icons",
-         "mark": "new (U-MD2b)",
-         "help": "Read only: one pair of icons. On the wall: the arrow into the tiles. To the screen: the arrow leaving the tiles for the phone, at the same 45 degrees.",
-         "unity": "UiIcons toScreen, onWall, MD-334/625"
-        },
-        {
-         "id": "app.design-system.playful-s-doodles-in-ui-icons",
-         "name": "Playful's doodles in UI icons",
-         "kind": "row",
-         "status": "later",
-         "part": "ap:icons",
-         "help": "W's kids kit as Playful's icon set.",
-         "block": "M15",
-         "note": "Designed in L15."
-        },
-        {
-         "id": "app.design-system.primitives.shapes",
-         "name": "Shapes",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:frames",
-         "help": "The content motif (Arch · Scallop · Cartouche · Soft: TsMaskedImage) and Playful's drawn frame from three seeds with a bubble's tail in the same outline (RoughFrame), drawn as samples.",
-         "block": "M2.0",
-         "mark": "new (round L1c)",
-         "source": "ThemeTable.Options"
-        },
-        {
-         "id": "app.design-system.primitives.playful-frames",
-         "name": "Playful frames",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:frames",
-         "help": "The Balloon frames: drawn per style and mode from the tokens (Materials › Balloon › Outline: Hand-drawn, Brush, Generated; each piece a 9-slice sprite with its line, lip and shine), or W's 9 frames x flat/raised x light/dark = 34 pictures (Hand-drawn W); their 9-slice margins (DEV).",
-         "block": "M2.0",
-         "source": "FrameworkPaths.UiFrames"
-        }
-       ]
-      },
-      {
-       "id": "app.design-system.ui-components",
-       "number": "1.2.4",
-       "name": "Components",
-       "scope": "app",
-       "role": "[D]",
-       "owner": "services",
-       "status": "decided",
-       "sub": "every shared component but the panels (1.2.7): its variants, parts, states, enter and exit, and the options the author picks",
-       "help": "A part one screen alone uses stays on that screen's node (1.3); the card's own parts are 4.6's.",
-       "block": "M2.0",
-       "shown": "built",
-       "unity": "Services/Runtime/Ui/Components/<Family>/XxxView ([UxmlElement]), one USS per family; AppComponents (scope cells)",
-       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
-       "lab": {
-        "node": "1.2.4"
-       },
-       "parts": [
-        {
-         "id": "ap:comp",
-         "name": "Components",
-         "status": "decided",
-         "lab": [
-          "ap:comp"
-         ],
-         "inline": true
-        }
-       ],
-       "rows": [
-        {
-         "id": "app.design-system.components",
-         "name": "Components",
-         "kind": "list",
-         "status": "decided",
-         "data": "D.theme",
-         "part": "ap:comp",
-         "help": "Each shared component with its options (design cells where it declares them), declared properties, words (Aa) and demo: button, icon button, chip (Edge fade), segmented, switch, slider, row and list, tile, panel, sheet, top bar, dialog, messages (Cue surface), badge, progress, loading (Tiles), bubble, choice, the Stamp, the type roles (Question), the Media frame, the Reconstruction label and How we know. Each component › Variants · Parts · States · Enter and exit (read only, from its declaration; the kit page draws each); a list's rows and a choice's options › Entrance (a design cell: Rise · Alternate sides · Fade · None).",
-         "rows": [
-          {
-           "id": "app.design-system.components.app-state-notices",
-           "name": "Toast and banner › App-state notices",
-           "kind": "row",
-           "status": "decided",
-           "data": "D.app.components.message.notice",
-           "part": "ap:comp",
-           "help": "How a notice about the app itself looks (offline, a slow network, back online, the pack offer): a solid inverse plate (dark in light mode, light in dark mode), sans, straight, never glass, docked under the search, so it never reads as a place's label. Status disc (the default): the status icon in a round disc of its colour. Edge strip: its colour down the left edge and on the icon. Icon tile: the icon in a small square of its colour.",
-           "block": "M2a",
-           "field": "app.design:components.notice",
-           "options": [
-            {
-             "key": "disc",
-             "name": "Status disc"
-            },
-            {
-             "key": "edge",
-             "name": "Edge strip"
-            },
-            {
-             "key": "tile",
-             "name": "Icon tile"
-            }
-           ],
-           "default": "disc",
-           "cell": "none"
-          }
-         ]
-        },
-        {
-         "id": "app.design-system.ui-components.components-navigation-bar",
-         "name": "Navigation bar",
-         "kind": "ref",
-         "status": "decided",
-         "part": "ap:comp",
-         "help": "Reference: the Navigation bar is one shared component; its two users set its look: the card's bar of sections (4.6) and the action bar (1.3.4).",
-         "note": "Built in the Lab (L2): components/nav.js, family nav. Unity: NavBarView in Services/Runtime/Ui/Components/Navigation/.",
-         "block": "M2.0",
-         "to": "card.card-controls",
-         "shows": "D.card.ctl"
-        },
-        {
-         "id": "app.design-system.ui-components.components-pointer",
-         "name": "Pointer",
-         "kind": "ref",
-         "status": "decided",
-         "part": "ap:comp",
-         "help": "Reference: the Pointer's options are the main screen's (1.3.4 › Pointing), its one user.",
-         "note": "Built in the Lab (L2): components/nav.js, world/pointing.js draws with it. Unity: PointerView.",
-         "mark": "new (round L2)",
-         "block": "M2.0",
-         "to": "app.screens.main-ar-screen",
-         "shows": "D.app.pointing"
-        },
-        {
-         "id": "app.design-system.ui-components.components-card",
-         "name": "Card",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:comp",
-         "help": "Thumb, eyebrow, title, line and its actions (an item list), built on Panel; layouts tag, summary and tile: the Tile uses it; On tap's tag and its summary card take it with the On-tap look picked for M3.",
-         "note": "Built in the Lab (L2): components/surfaces.js; the Tile on it; On tap left as is while its look is explored (_6.14 R3). Unity: CardView. Each component's options: D.app.components.<id>.<key> (components/registry.js).",
-         "mark": "new (round L2)",
-         "block": "M2a",
-         "data": "D.app.components.card"
-        },
-        {
-         "id": "app.design-system.ui-components.sub-row-well-look",
-         "name": "Sub-row › Well",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (U-MD2b)",
-         "data": "D.app.components.wellLook",
-         "field": "app.design:components.wellLook",
-         "cell": "none",
-         "help": "The look of the open Sub-row's well: Raised (the default: the lightest surface on the bar's glass) · Sunk (pressed into it) · Glow (an accent rim). Every Sub-row in the app takes it unless a screen sets its own.",
-         "options": [
-          {
-           "key": "raised",
-           "name": "Raised"
-          },
-          {
-           "key": "sunk",
-           "name": "Sunk"
-          },
-          {
-           "key": "glow",
-           "name": "Glow"
-          }
-         ],
-         "default": "raised",
-         "unity": "SubRowView.WellLook / UseWellLook (Services/Ui/Components/Nav), MD-166"
-        },
-        {
-         "id": "app.design-system.ui-components.sub-row-period-keys",
-         "name": "Sub-row › Period keys",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (U-MD2b)",
-         "data": "D.app.components.periodLook",
-         "field": "app.design:components.periodLook",
-         "cell": "none",
-         "help": "The look of the period keys over the time dots: Raised (the default) · Glow and underline · Outline. The keys stand 2 pt apart; the dots are 22 pt, the chosen one in the accent, the moment in the wall's gold.",
-         "options": [
-          {
-           "key": "raised",
-           "name": "Raised"
-          },
-          {
-           "key": "glow_underline",
-           "name": "Glow and underline"
-          },
-          {
-           "key": "outline",
-           "name": "Outline"
-          }
-         ],
-         "default": "raised",
-         "unity": "SubRowView.PeriodLook / UsePeriodLook, AddPeriodKey, AddPeriodDot, AddInner, MD-167/185"
-        },
-        {
-         "id": "app.design-system.ui-components.components-navigation-bar-deformation",
-         "name": "Navigation bar · Deformation",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:comp",
-         "block": "M2.0",
-         "mark": "new (round NB4)",
-         "data": "D.app.components.navBar.depth",
-         "field": "app.design:components.navDepth",
-         "cell": "none",
-         "help": "How the bar's edge bends under the chosen button, from -1 to 1. -1 (the default): it sinks into a cradle round the chosen button's disc. 0: the bar stays flat. 1: it rises into a bell round the disc. Only the chosen button bends the bar; the lit button never does (it is bigger and lit instead). Both bars wear it: the action bar and the card's bar of sections.",
-         "note": "Decided NB-18..20 (one signed slider, sink by default). Unity: TsNavBar.AppDepth, read by MainScreenHost and the card's NavBarView.",
-         "range": {
-          "min": -1,
-          "max": 1,
-          "step": 0.1
-         },
-         "default": -1
-        },
-        {
-         "id": "app.design-system.ui-components.components-navigation-bar-highlight",
-         "name": "Navigation bar › Highlight",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:comp",
-         "block": "M2.0",
-         "mark": "new (round APPU-2g)",
-         "data": "D.app.components.navBar.highlight",
-         "field": "app.design:components.navHighlight",
-         "cell": "none",
-         "help": "One button can be lit as the more important one: a disc with volume, a little higher than the row (the action bar lights the guide's star). It is a look, not a selection: no button is chosen until the visitor taps it or is on its page; a chosen button shows its ring on top of the light. None: every button is the same.",
-         "note": "Built in the Lab (V7m): components/nav.js navBar highlight. Unity: TsNavBar.Highlight.",
-         "options": [
-          {
-           "key": "one",
-           "name": "One button"
-          },
-          {
-           "key": "none",
-           "name": "None"
-          }
-         ],
-         "default": "one"
-        },
-        {
-         "id": "app.design-system.ui-components.components-navigation-bar-highlight-look",
-         "name": "Navigation bar › Highlight look",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:comp",
-         "block": "M2.0",
-         "mark": "new (round APPU-2g)",
-         "data": "D.app.components.navBar.hiLook",
-         "field": "app.design:components.navHiLook",
-         "cell": "none",
-         "help": "Lit and raised (recommended): the lit disc stands a little higher than the row. Lit only: the same disc at the row's height. Either way the lit item wears the CTA light (the gold glow), never the Selected accent alone.",
-         "note": "Built in the Lab (V7m): components/nav.js navBar hiLook. Unity: TsNavBar.Look.HiLook.",
-         "options": [
-          {
-           "key": "raised",
-           "name": "Lit and raised"
-          },
-          {
-           "key": "lit",
-           "name": "Lit only"
-          }
-         ],
-         "default": "raised"
-        },
-        {
-         "id": "app.design-system.ui-components.avatar-button",
-         "name": "Avatar button",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (round U-DC5)",
-         "help": "Read only: the guide's one button everywhere (the guide panel's head, the bar, floating at half screen, the Mini): the chosen mascot's face, a ring with the tour's time and a badge with what a tap does (play, pause, stop). Sizes S, M, L; states CTA, Talking, Paused, Listening, Thinking, Out (Azu is elsewhere: the app's ✦ in ink with the ring), plus Selected (the accent behind the face). The gold CTA light stays in every state; the voice moves the ring's width and the face's scale; under Reduce motion it stays still.",
-         "unity": "TsAvatarButton + AvatarBadgeRule (Services/Ui/Components/Buttons); the guide's GuideCapsule is one"
-        },
-        {
-         "id": "app.design-system.ui-components.buttons-selected-form",
-         "name": "Buttons › Selected › Form",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (U-MD9b)",
-         "help": "Read only: how a selected button shows, chosen by where it is used, never per wall. Strong (the app's default): the face painted in the accent or its role's tone (the App tab, the bars). Checked: the accent ring on a light face with a ✓ badge on the disc's corner, or a ✓ before the words (the gallery's kinds, the item page's Animate, Full, See through, Turn with the phone, Parts, Tour, CC and Words, the Mini's pause). Thumb: the Segmented's sliding thumb, no ✓. Selected stays one of the four states (Normal, CTA, Selected, CTA + Selected).",
-         "unity": "TsIconButton.Form / TsButton.Form + ButtonStateRule (Services/Ui/Components/Buttons), MD-607"
-        },
-        {
-         "id": "app.design-system.ui-components.voice-recorder",
-         "name": "Voice recorder",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (round U-DC6)",
-         "help": "Read only: the guide's recorder over its panel. Tap the mic: the panel darkens (\"Listening...\"), the plate records (dot, time, wave; delete, pause, send); paused it plays the take back (play, wave, time; delete, record more, send). Hold the mic: lifting sends, sliding left cancels, sliding up locks it on. Recording is the CTA gold (the dot and the wave in Gold ink, the time in ink); red only on delete and \"Let go to cancel\". Plates: glass with light from above (Premium), an opaque drawn plate (Playful). A sound and a vibration at start, cancel and send.",
-         "unity": "TsVoiceRecorder + VoiceRecorderRule (Services/Ui/Components/Talk); the take through IVoiceCapture (Services/Speech)"
-        },
-        {
-         "id": "app.design-system.ui-components.read-along",
-         "name": "Read-along",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (round U-DC14)",
-         "help": "Read only: the light on the words being said, wherever they show (captions, the guide's panels, a block's own text, pages). Its look is the theme's read-along tokens: the head word lit with a gold underline, a continuous band per line with a tail fading behind it; dark looks use a lighter head so the lit word keeps its contrast. Its style, trail and glide are the guide's (7.1.3 Highlight what is read).",
-         "unity": "TsReadAlong + ReadAlongBandRule (Services/Ui/Components/Type)"
-        },
-        {
-         "id": "app.design-system.ui-components.show-frame",
-         "name": "Show frame",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (round U-DC15)",
-         "help": "Read only: the camera corners that show a detail: four gold corners with a dark line, 28 % of the shorter side (12-26 pt), 44 pt on a point; a small detail zooms in by one factor (at most 4x); a soft close after 1.2 s. Used by the card, the 3D model and the wall. How the guide uses it: 7.2 Focus.",
-         "unity": "ShowFrameRule (Services/Ui/Components/Show); TsShowFrame comes with the skin"
-        },
-        {
-         "id": "app.design-system.ui-components.demo-hand",
-         "name": "Demo hand",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (round U-DC17)",
-         "help": "Read only: the see-through hand that shows the visitor's own way to something: it glides in from about 1.4 cm away from the side that covers no words being read, presses, leaves a soft grey ring and taps the real control; a scroll shows a small pill that bobs the way the page moves. Under Reduce Motion only the ring and the tap. Who uses it: tours, the live guide's shows, Show me, the Lay it on the wall game's hints. On or off: 7.2 The hand shows the way.",
-         "unity": "TsDemoHand + DemoHandRule (Services/Ui/Components/Show)"
-        },
-        {
-         "id": "app.design-system.ui-components.timeline",
-         "name": "Timeline",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (U-MD5b)",
-         "help": "Read only: one timeline for Media, the Stories block and By date; its lanes are the wall's Years stops (3.1.4). Lanes: a rail with one ring per lane; a closed lane is one row (its date, its name and how many); only the lane under the dashed now line opens, with its media, its ring filled. Scrolling the lanes moves the wall's time; moving the time scrolls them (a glide, a jump under Reduce Motion). The Stories block draws its dated events with it, down the card or side by side.",
-         "unity": "TsTimeline + TimelineNowRule (Services/Ui/Components/Timeline, Rules/Timeline); clients MediaTimelineView, TimelineBlockView"
-        },
-        {
-         "id": "app.design-system.ui-components.panel-bar",
-         "name": "Panel bar",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (U-MD6b-1)",
-         "help": "Read only: the bar at the top or the foot of a page, a panel or the dock. Top bar surfaces, chosen on their own by what is under the bar: Page (the sheet's own colour, nearly solid down to just under the buttons, then a short soft fade; no shadow under the bar) or Over a picture (no band: dark round buttons and a dark capsule for the title, with a light veil under the phone's status line). Other surfaces: Opaque (the page's own colour: the dock's head and the full pages'), Glass (the band) and Gradient (a bottom bar's fade). Forms: the Top bar (✕ or ‹ at the left, the title over the path, one or two round buttons at the right; the other place plain, lit as an option) or a row it carries (the item page's head).",
-         "unity": "TsPanelBar (Services/Ui/Components/Surfaces) + TsTopBar (Components/Page), MD-482"
-        },
-        {
-         "id": "app.design-system.ui-components.the-path",
-         "name": "The path (read only)",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "block": "M2.0",
-         "mark": "new (U-AP1b)",
-         "help": "The way back through the pages opened this visit, under every page's title off the main screens: it starts with where the visitor started (the main screen, Explore or You), then the place, «…» for the pages between, and the page before. Always shown. ‹ goes one page back (a long press opens the list), a tap on the path opens «Your path history», ✕ goes back to where it started. At most 20 pages, the start kept, the place at most 30 % of the line; this visit only.",
-         "note": "Decided NB-60..89, MD-539/540. Unity: PathLineView + PathListView in Services/Runtime/Ui/Path (the router's path, AppShell); under the Panel bar: every page's head carries it (MD-482, 553)."
-        },
-        {
-         "id": "app.design-system.ui-components.item-bar",
-         "name": "Item bar",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (U-MD6b-1)",
-         "help": "Read only: the item page's bar, in the place and at the height of the card's bar (66 pt), on the Navigation bar's frame: the Guide button first, then the list's thumbnails (the open one ringed in the accent, each with its kind's mark), then «3 of 12» (a filtered list counts only its own: «2 of 5»). A swipe goes to the next item, a tap on a thumbnail opens it; at the ends it stops (no wrap).",
-         "unity": "TsItemBar + ItemBarRule (Services/Ui/Components/Page, Nav), MD-247/272"
-        },
-        {
-         "id": "app.design-system.ui-components.chevron",
-         "name": "Chevron",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (U-MD6b-1)",
-         "help": "Read only: one family of chevrons. Primary: the glass disc with its edge, raised (open or close a panel or a page). Secondary: the disc's face at 40 %, no edge, no shadow (open a row, the filters). Alert: the gold ring and a glow that breathes every 1.6 s (the way to a container in the world); under Reduce motion it stays still. Up, down, left or right.",
-         "unity": "TsChevron (Services/Ui/Components/Page), MD-483"
-        },
-        {
-         "id": "app.design-system.ui-components.point-marker",
-         "name": "Point marker",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (U-MD6b-1)",
-         "help": "Read only: a point on a picture, a video (at its moment), a 360, a 3D model or the wall: the numbered disc in the section's colour with a white ring, in a 44 pt target; a point that opens another place wears the link badge; the chosen point an accent ring.",
-         "unity": "TsPointMarker (Services/Ui/Components/Page), MD-405; the card's hotspot pin joins it with MD-414"
-        },
-        {
-         "id": "app.design-system.ui-components.states-empty",
-         "name": "States › Empty",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (U-MD6b-1)",
-         "help": "Read only: what a page shows when its target is not there yet. Form Coming soon: the theme's illustration, the light gold pill «Coming soon», the title, one line and the ways on (a main button, Back). Serves the Media and any target not yet published.",
-         "unity": "TsEmptyState + TsBadge soon (Services/Ui/Components/Page, Messages), MD-489"
-        },
-        {
-         "id": "app.design-system.ui-components.countdown-pill",
-         "name": "Countdown pill",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (U-MD2b)",
-         "help": "Read only: a ring that empties over the seconds, \"Closes in N\" and Keep open. It goes at the end, on Keep open or on any tap in its panel. Under Reduce motion only the number shows.",
-         "unity": "TsCountdownPill (Services/Ui/Components/Messages), MD-241"
-        },
-        {
-         "id": "app.design-system.the-card-only-parts",
-         "name": "The card-only parts",
-         "kind": "ref",
-         "status": "decided",
-         "part": "ap:comp",
-         "to": "card.card-controls",
-         "help": "Navigation bar, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6."
-        },
-        {
-         "id": "app.design-system.components-map",
-         "name": "Map",
-         "kind": "row",
-         "status": "later",
-         "owner": "map",
-         "part": "ap:comp",
-         "help": "A shared map component (moved up from 4.3's element look); waits on Unity's map engine.",
-         "block": "M9"
-        },
-        {
-         "id": "app.design-system.ui-components.mini-player",
-         "name": "Mini player",
-         "kind": "group",
-         "status": "later",
-         "part": "ap:comp",
-         "block": "M5",
-         "help": "One element for the card's audio and the guide's Mini: its look, resume, keep the audio; its place on the main screen is 1.3.4's.",
-         "note": "Its rows are designed in L5 (the card's 4.1 Mini player and the guide's Mini merge here)."
-        },
-        {
-         "id": "app.design-system.ui-components.kinds",
-         "name": "Kinds",
-         "kind": "list",
-         "status": "decided",
-         "data": "D.app.components",
-         "part": "ap:comp",
-         "block": "M2.1",
-         "mark": "new (round V7b)",
-         "help": "Inside each component's foldout: one foldout per kind (Primary · Secondary · Quiet · Outline · Text · Success · Warning · Destructive, as the family has them): its roles (ground, ink, edge) in the bar's Theme and mode with their contrast, its states with their cue (never colour alone), its contexts (content, app chrome), its Unity classes. Read only: a style restyles every kind through its roles (1.2.1).",
-         "item": {
-          "title": "the kind's name",
-          "rows": "roles and contrast · states · contexts · Unity"
-         },
-         "source": "components/registry.js compVariants, COMP_ROLES, COMP_STATES; Unity: the View's ts-<cls>--<kind> / --<state> / --chrome"
-        },
-        {
-         "id": "app.design-system.ui-components.material",
-         "name": "Material",
-         "kind": "pick",
-         "status": "decided",
-         "data": "D.app.components.<component>.material",
-         "part": "ap:comp",
-         "block": "M2.1",
-         "mark": "new (round V7b)",
-         "registry": "1.2.10 Materials",
-         "addInPlace": "+ New… opens Materials (a new material from V7c)",
-         "cell": "theme-mode",
-         "default": "Glass (Balloons: Solid; Sheet, Dialog, Tile: Solid)",
-         "help": "In each component that sits over the camera (button, icon button, field, sheet, dialog, tile): the material it wears in the app chrome, a dropdown of 1.2.10's materials (Glass, Solid, Balloon: the balloon's face, the line and the hard lip, round V7d3); one it cannot wear yet greyed with the reason (V7d)."
-        },
-        {
-         "id": "app.design-system.ui-components.label-type",
-         "name": "Label type",
-         "kind": "pick",
-         "status": "decided",
-         "data": "D.app.components.button.type",
-         "part": "ap:comp",
-         "block": "M2.1",
-         "mark": "new (round V7b)",
-         "registry": "1.2.3 Type roles (label, chip, caption)",
-         "addInPlace": "+ New… opens Type",
-         "default": "label",
-         "help": "The type role of a medium button's words, from 1.2.3's type roles; small and large keep their size's."
-        },
-        {
-         "id": "app.design-system.ui-components.configured",
-         "name": "Configured",
-         "kind": "list",
-         "status": "decided",
-         "data": "D.app.components.<component>.configured",
-         "part": "ap:comp",
-         "block": "M2.1",
-         "mark": "new (round V7b)",
-         "help": "Inside each component's foldout: its kinds, then its named copies (Name, Kind, Context; red Delete, a pick of it falls back to the first kind; + New configured …): what a panel's pick (1.2.7) lists. + New… on a pick adds a copy of the one picked here and opens it.",
-         "item": {
-          "title": "its name",
-          "summary": "kind · context",
-          "rows": "Name · Kind · Context"
-         },
-         "deleteAsks": "no (Undo)"
-        },
-        {
-         "id": "app.design-system.ui-components.field",
-         "name": "Text field and search box",
-         "kind": "list",
-         "status": "decided",
-         "data": "D.app.components.field",
-         "part": "ap:comp",
-         "block": "M2.1",
-         "mark": "new (round V7b)",
-         "help": "The field family: the text field and the search box (the AR screen's top row only places it): Form (plain, outlined; a design cell), Material (app chrome); states empty, focus, filled, error (a ! and its message), disabled, loading. The guide's ask bar, Find's search, the tour end's ask and the postcard's words take its input part.",
-         "unity": "Services/Runtime/Ui/Components/Fields/FieldView (new): a TextField restyled"
-        },
-        {
-         "id": "app.design-system.ui-components.field-lines",
-         "name": "Text field and search box › Lines",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (round U-DC6)",
-         "help": "Read only: 1 · up to 3. A field of up to 3 lines (the guide's ask bar) grows with its words and scrolls inside past the third; Enter is a new line and only Send sends (Ctrl or Cmd + Enter on a physical keyboard); the phone's keyboard is multiline. Its words fall to their short form when the long ones do not fit, never cut. Its tool is the mic while empty and Send (the paper plane) once it holds words. Raised on a lit panel: near white with Premium's glass volume; Playful keeps its outlined field.",
-         "unity": "TsField.Lines, PlaceholderShort, AddAskTools, Lift + FieldLinesRule (Services/Ui/Components/Fields)"
-        },
-        {
-         "id": "app.design-system.ui-components.filter-field",
-         "name": "Text field and search box › Field button",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (U-MD2b)",
-         "help": "Read only: the field as one button (the gallery's filters): the count and what is shown, bold first, the rest fading under the filter icon when it does not fit; sized to its words, at the row's end. Pressed: a touch smaller and sunk. Chosen: the accent ring, words and icon. Open: chosen, a ring outside it and the up chevron; no notch. Regular or compact (40 pt).",
-         "unity": "TsField Kind button: Lead, Rest, Size, Chosen, Open, Clicked (Services/Ui/Components/Fields), MD-168/184/264/480"
-        },
-        {
-         "id": "app.design-system.ui-components.segmented-size",
-         "name": "Segmented › Size",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "mark": "new (U-MD2b)",
-         "help": "Read only: Regular · Compact. Compact is one 40 pt pill row, each segment as wide as its words, words in every look; it never becomes a list; the chosen segment is the look's own (a raised thumb in Premium, the accent in Playful) with no hand stroke.",
-         "unity": "TsSegmented.Size (Services/Ui/Components/Controls), MD-186/264/480"
-        },
-        {
-         "id": "app.design-system.ui-components.effects",
-         "name": "Effects",
-         "kind": "pick",
-         "status": "decided",
-         "data": "D.app.components.<component>.<effect>",
-         "part": "ap:comp",
-         "block": "M2.1",
-         "mark": "new (round V7e)",
-         "registry": "1.2.5 Effects",
-         "default": "From the style (1.2.9)",
-         "help": "In each component: Button (Press motion, Press sound, Press haptic, Entrance), Chip (Press motion), Switch (Press haptic), Panel, Sheet, Dialog, Toast and banner (Entrance), List and row, Choice (Entrance): From the style, a preset of the role, or + New… (a copy in 1.2.5); a set value shows ↺.",
-         "unity": "EffectRoleRule.Resolve(pick, style)"
-        },
-        {
-         "id": "app.design-system.ui-components.type-highlight",
-         "name": "Type roles › Highlight",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.components.type.highlight",
-         "part": "ap:comp",
-         "block": "M2.1",
-         "mark": "new (round V7d2)",
-         "help": "Off · Brush: the screen's one marked line (the card's eyebrow; a tag or a quote that asks for it) on a painted brush stroke in the Guide colour, its words the Guide ink. Glass Off, Balloons Brush. Unity: a 9-slice sprite behind the label (Import).",
-         "cell": "theme-mode",
-         "options": [
-          {
-           "key": "off",
-           "name": "Off"
-          },
-          {
-           "key": "brush",
-           "name": "Brush"
-          }
-         ],
-         "default": "Glass: Off; Balloons: Brush"
-        },
-        {
-         "id": "app.design-system.ui-components.sheet-free-height",
-         "name": "Sheet › Free height",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:comp",
-         "block": "U-MD3b",
-         "mark": "new (U-MD3b)",
-         "help": "Read only: the dock rests anywhere between Peek (3 cm) and half the screen where the finger leaves it; a flick snaps to a stop; pulled under 0.6 x 3 cm it closes. A tap on its handle toggles the block's height and half; each block's height is kept for the visit. Its thin head: a 12 pt grab zone and one 40 pt row (filters, or the page's controls with the 3 pt progress edge), the content at 60 pt.",
-         "note": "Decided MD-164, MD-191, MD-264, MD-266, MD-267, MD-309, MD-400.",
-         "unity": "TsSheet (dock) + SheetMotion, SheetDrag (Services/Ui/Components/Surfaces)"
-        }
-       ]
-      },
-      {
-       "id": "app.design-system.panels",
-       "number": "1.2.7",
-       "name": "Panels",
-       "scope": "app",
-       "role": "[D]",
-       "owner": "services",
-       "status": "decided",
-       "sub": "the generic panels: panel, card, sheet, top bar, dialog, toast and banner, the navigation bar",
-       "help": "The component registry's panel families, each configured once per style; a domain composes them (the AR panel is 1.4's, On tap's bodies 2.7's).",
-       "block": "M2.1",
-       "shown": "built",
-       "unity": "ThemeAsset.styles and ThemeAsset.surfaces (PROPOSED, V7 block 13)",
-       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
-       "lab": {
-        "node": "1.2.7"
-       },
-       "parts": [
-        {
-         "id": "ap:panels",
-         "name": "Panels",
-         "status": "decided",
-         "block": "M2.1",
-         "lab": [
-          "ap:panels"
-         ],
-         "inline": true
-        }
-       ],
-       "rows": [
-        {
-         "id": "app.design-system.panels.panels",
-         "name": "Panels",
-         "kind": "list",
-         "status": "decided",
-         "data": "D.app.components",
-         "part": "ap:panels",
-         "block": "M2.1",
-         "help": "Panel, Card, Sheet and grabber, Top bar, Dialog, Toast and banner, Navigation bar: one foldout each, its options (picked once for the app; a varying one per Theme · Mode cell), variants, parts, states and Unity home."
-        },
-        {
-         "id": "app.design-system.panels.picks",
-         "name": "Each panel's picks",
-         "kind": "pick",
-         "status": "decided",
-         "data": "D.app.components.<panel>.<pick>",
-         "part": "ap:panels",
-         "block": "M2.1",
-         "mark": "new (round V7b)",
-         "registry": "1.2.4 Configured (a button) · 1.2.10 Materials",
-         "addInPlace": "+ New… makes a named copy of the one picked and opens it in 1.2.4",
-         "cell": "theme-mode",
-         "help": "The chain: a panel picks configured components and a material. Dialog: Main button (Primary), Other button (Text), Material (Solid); a Warning or Destructive dialog draws its main button in its own kind. Toast and banner: Action button (Text). Sheet: Material (Solid). Panel: Popup material (Solid; the anchored panel, a term's definition)."
-        },
-        {
-         "id": "app.design-system.panels.cta",
-         "name": "Panel · States",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:panels",
-         "mark": "new (round U-DC5)",
-         "help": "Normal · CTA · Live: a panel that invites wears the gold CTA light; the guide's panels are Live: a gold comet round the edge, slow lights behind the words and a glow that follows the voice. Their owner declares it.",
-         "unity": "TsPanel.Cta / TsPanel.Live (TsLight, TsComet)"
-        },
-        {
-         "id": "app.design-system.panels.top-row-inset",
-         "name": "Panel · Top row inset",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:panels",
-         "mark": "new (round U-DC5)",
-         "help": "Read only: a panel's top row of buttons, the same on every panel: touch targets from the very top edge and a small step from the sides, so round buttons sit evenly in the corners; the Mini stays centred.",
-         "unity": "TsPanel.Head (TsTopBar in a panel; ts-panel__head: --ts-touch-target high, --ts-space-2 from the sides)"
-        }
-       ]
-      },
-      {
-       "id": "app.design-system.effect-defaults",
-       "number": "1.2.9",
-       "name": "Effect defaults",
-       "scope": "app",
-       "role": "[D]",
-       "owner": "services",
-       "status": "decided",
-       "sub": "the style's default per role from the library: 9 motions, 3 sounds, 2 haptics",
-       "help": "What every component, panel and template of the style plays unless it names its own effect (V7e).",
-       "block": "M2.1",
-       "shown": "built",
-       "unity": "ThemeAsset.styles[i].effects (EffectRoleRows); played by UiEffects",
-       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
-       "lab": {
-        "node": "1.2.9"
-       },
-       "parts": [
-        {
-         "id": "ap:fxdef",
-         "name": "Effect defaults",
-         "status": "decided",
-         "block": "M2.0",
-         "lab": [
-          "ap:fxdef"
-         ],
-         "inline": true
-        }
-       ],
-       "rows": [
-        {
-         "id": "app.design-system.effect-defaults.per-role",
-         "name": "Effect per role",
-         "kind": "list",
-         "status": "decided",
-         "data": "D.theme.styles[].effects",
-         "part": "ap:fxdef",
-         "block": "M2.1",
-         "mark": "live (round U-FX3)",
-         "registry": "1.2.5 Effects (the role's channel and family)",
-         "help": "One line per role (Content enters, A panel enters, A list enters, Something leaves, A press, Attention, A page opens, A carousel turns, Parallax, Tap sound, Open sound, Success sound, Press haptic, Success haptic): the style's preset from the library, one cell per style (the scope bar's Theme picks the style it wears). Each line offers only its own shelf (an entrance the entrances, a sound the sounds); a dot marks a pick of the style's own. Every button, panel, page and screen plays its role, so one pick restyles them all at once. Defaults: Glass calm (Rise, Dim and shrink, Tick), Balloons bouncy (Bounce in, Lip down, Pop).",
-         "unity": "ThemeAsset.styles[i].effects (EffectRoleRows, EffectRoleRule)"
-        }
-       ]
-      },
-      {
        "id": "app.design-system.templates",
-       "number": "1.2.8",
-       "name": "Page templates",
+       "number": "1.2.6",
+       "name": "Level 5 · Pages and templates",
        "scope": "app",
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "six generic skeletons a page picks: each its zones (a pick of 1.2.4 / 1.2.7, On or Off) and its effects by role",
+       "sub": "six generic skeletons a page picks: each its zones (a pick of 1.2.5 / 1.2.2, On or Off) and its effects by role",
        "help": "A tab shared by every style, beside Materials and Effects: the structure is the same in every style; the style dresses it and gives the effects' defaults. A page picks a template (the Detail Card Sheet page; a story, a block's page and a term Full page with hero; Explore and You List page; Settings Form page; the AR screen AR screen).",
        "block": "M2.1",
-       "shown": "planned",
+       "shown": "built",
        "unity": "TsScreen forms page/paper/sheet/over (Kit/Page/TsScreen) + PageView; gallery TplSheet/TplFull/TplList/TplForm/TplAr",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
-        "node": "1.2.8"
+        "node": "1.2.6"
        },
        "parts": [
         {
@@ -7622,399 +7193,156 @@
          "help": "Read only: the page in a sheet. Its head on the Panel bar Opaque (close, the name over the path, the Screen || Wall disc, back), one head row (the page's filters or its controls) and the content. On the screen the row sits flush under the head; in the world the head stays on top and the row and the content ride the dock at the foot. Thin head only.",
          "note": "Decided MD-226, MD-257, MD-264, MD-278, MD-337. With no world host yet (U-MD10) the disc shows the page on the wall the card's way (MD-599).",
          "unity": "PageView (sheetPage: SheetHead, HeadRow, Dock, Place, TogglePlace) + PagePlaceRule"
-        }
-       ]
-      },
-      {
-       "id": "app.design-system.materials",
-       "number": "1.2.10",
-       "name": "Materials",
-       "scope": "app",
-       "role": "[D]",
-       "owner": "services",
-       "status": "decided",
-       "sub": "the named surfaces every style and domain picks: Glass, Solid, Ink, Balloon, Paper, Wood, Brass plaque, Photo scrim",
-       "help": "Each material is defined once (its tokens per style and mode, its class); a style, a component and a domain pick it by name, never redefine it. A new look of a ground is a new material here.",
-       "block": "M2.1",
-       "shown": "built",
-       "unity": "ThemeAsset.styles and ThemeAsset.surfaces (PROPOSED, V7 block 13)",
-       "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
-       "lab": {
-        "node": "1.2.10"
-       },
-       "parts": [
-        {
-         "id": "ap:mat",
-         "name": "Materials",
-         "status": "decided",
-         "block": "M2.1",
-         "lab": [
-          "ap:mat"
-         ],
-         "inline": true
-        }
-       ],
-       "rows": [
-        {
-         "id": "app.design-system.materials.materials",
-         "name": "Materials",
-         "kind": "view",
-         "status": "decided",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "help": "Read only: each material, its tokens in the bar's Theme and mode, its class, who uses it and its Unity path (components/surfaces.js MATERIALS)."
         },
         {
-         "id": "app.design-system.primitives.surfaces",
-         "name": "Surfaces",
+         "id": "app.design-system.looks.formats-the-tablet-layout",
+         "name": "Formats · the tablet layout",
          "kind": "passive",
          "status": "decided",
-         "part": "ap:mat",
-         "help": "Glass · Solid · Ink: each material's foldout shows a panel of it in the four looks (V7b: the Grounds foldout folded in); elevation 1-3, the aurora light.",
+         "source": "FormatRule",
+         "part": "ap:tpl",
+         "block": "M2b1",
+         "help": "Read only: phone or tablet, portrait or landscape, from the screen's size (shortest side 600 or more: a tablet; wider than tall: landscape); each format's tokens (the reading column, the side sheet, the bar's width, the columns, the search's width) lay the shell out for it; the safe area through SafeAreaHelper.",
+         "note": "Lab: D.theme.formats + screen/formats.css (round L2e); the four formats printed in design_review/l2e/."
+        },
+        {
+         "id": "app.design-system.ui-components.panel-bar",
+         "name": "Panel bar",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:tpl",
+         "mark": "new (U-MD6b-1)",
+         "help": "Read only: the bar at the top or the foot of a page, a panel or the dock. Top bar surfaces, chosen on their own by what is under the bar: Page (the sheet's own colour, nearly solid down to just under the buttons, then a short soft fade; no shadow under the bar) or Over a picture (no band: dark round buttons and a dark capsule for the title, with a light veil under the phone's status line). Other surfaces: Opaque (the page's own colour: the dock's head and the full pages'), Glass (the band) and Gradient (a bottom bar's fade). Forms: the Top bar (✕ or ‹ at the left, the title over the path, one or two round buttons at the right; the other place plain, lit as an option) or a row it carries (the item page's head).",
+         "unity": "TsPanelBar (Services/Ui/Components/Surfaces) + TsTopBar (Components/Page), MD-482",
          "block": "M2.0"
         },
         {
-         "id": "app.design-system.materials.new",
-         "name": "+ New material",
-         "kind": "action",
+         "id": "app.design-system.ui-components.the-path",
+         "name": "The path (read only)",
+         "kind": "passive",
          "status": "decided",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7c)",
-         "help": "A copy of a glass material, its name yours; read only until a style wears it (1.2.1 Tokens › Glass › Glass material). Create material · Cancel."
+         "part": "ap:tpl",
+         "block": "M2.0",
+         "mark": "new (U-AP1b)",
+         "help": "The way back through the pages opened this visit, under every page's title off the main screens: it starts with where the visitor started (the main screen, Explore or You), then the place, «…» for the pages between, and the page before. Always shown. ‹ goes one page back (a long press opens the list), a tap on the path opens «Your path history», ✕ goes back to where it started. At most 20 pages, the start kept, the place at most 30 % of the line; this visit only.",
+         "note": "Decided NB-60..89, MD-539/540. Unity: PathLineView + PathListView in Services/Runtime/Ui/Path (the router's path, AppShell); under the Panel bar: every page's head carries it (MD-482, 553)."
         },
         {
-         "id": "app.design-system.materials.glass-volume",
-         "name": "Volume",
+         "id": "app.design-system.ui-components.item-bar",
+         "name": "Item bar",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:tpl",
+         "mark": "new (U-MD6b-1)",
+         "help": "Read only: the item page's bar, in the place and at the height of the card's bar (66 pt), on the Navigation bar's frame: the Guide button first, then the list's thumbnails (the open one ringed in the accent, each with its kind's mark), then «3 of 12» (a filtered list counts only its own: «2 of 5»). A swipe goes to the next item, a tap on a thumbnail opens it; at the ends it stops (no wrap).",
+         "unity": "TsItemBar + ItemBarRule (Services/Ui/Components/Page, Nav), MD-247/272",
+         "block": "M2.0"
+        },
+        {
+         "id": "app.design-system.ui-components.states-empty",
+         "name": "States › Empty",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:tpl",
+         "mark": "new (U-MD6b-1)",
+         "help": "Read only: what a page shows when its target is not there yet. Form Coming soon: the theme's illustration, the light gold pill «Coming soon», the title, one line and the ways on (a main button, Back). Serves the Media and any target not yet published.",
+         "unity": "TsEmptyState + TsBadge soon (Services/Ui/Components/Page, Messages), MD-489",
+         "block": "M2.0"
+        },
+        {
+         "id": "app.design-system.ui-components.countdown-pill",
+         "name": "Countdown pill",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:tpl",
+         "mark": "new (U-MD2b)",
+         "help": "Read only: a ring that empties over the seconds, \"Closes in N\" and Keep open. It goes at the end, on Keep open or on any tap in its panel. Under Reduce motion only the number shows.",
+         "unity": "TsCountdownPill (Services/Ui/Components/Messages), MD-241",
+         "block": "M2.0"
+        },
+        {
+         "id": "app.design-system.ui-components.sheet-free-height",
+         "name": "Sheet › Free height",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:tpl",
+         "block": "U-MD3b",
+         "mark": "new (U-MD3b)",
+         "help": "Read only: the dock rests anywhere between Peek (3 cm) and half the screen where the finger leaves it; a flick snaps to a stop; pulled under 0.6 x 3 cm it closes. A tap on its handle toggles the block's height and half; each block's height is kept for the visit. Its thin head: a 12 pt grab zone and one 40 pt row (filters, or the page's controls with the 3 pt progress edge), the content at 60 pt.",
+         "note": "Decided MD-164, MD-191, MD-264, MD-266, MD-267, MD-309, MD-400.",
+         "unity": "TsSheet (dock) + SheetMotion, SheetDrag (Services/Ui/Components/Surfaces)"
+        },
+        {
+         "id": "app.design-system.the-card-only-parts",
+         "name": "The card-only parts",
+         "kind": "ref",
+         "status": "decided",
+         "part": "ap:tpl",
+         "to": "card.card-controls",
+         "help": "Navigation bar, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6.",
+         "block": "M2.0"
+        },
+        {
+         "id": "app.design-system.components-map",
+         "name": "Map",
+         "kind": "row",
+         "status": "later",
+         "owner": "map",
+         "part": "ap:tpl",
+         "help": "A shared map component (moved up from 4.3's element look); waits on Unity's map engine.",
+         "block": "M9"
+        },
+        {
+         "id": "app.design-system.templates.demo-screen",
+         "name": "Demo screen",
          "kind": "row",
          "status": "decided",
-         "data": "D.app.materials.glass.volume",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7c)",
-         "help": "On (the default) · Off: a line with shine on top, a soft shade at the foot and an edge shadow fitted to the piece, on every glass piece and on the style's solid panels over the picture. Unity: border colours, one gradient sprite, one blurred 9-slice shadow sprite (Import).",
-         "cell": "none",
+         "part": "ap:tpl",
+         "help": "Opens a level-5 page template (sheet, full page, list, form, AR screen) of the component gallery in the Game view, in the four looks.",
+         "block": "U-CL-U5",
+         "mark": "new (round U-CL KIT-U5)",
          "options": [
           {
-           "key": "on",
-           "name": "On"
+           "key": "sheet",
+           "name": "Sheet"
           },
           {
-           "key": "off",
-           "name": "Off"
-          }
-         ]
-        },
-        {
-         "id": "app.design-system.materials.glass-cloud",
-         "name": "Cloud",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.materials.glass.cloud",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7c)",
-         "help": "Off (the default) · On: the glass's density varies in soft, still patches between Cloud from and Cloud to. Unity: a UI Shader Graph material (Build, a spike only).",
-         "cell": "none",
-         "options": [
-          {
-           "key": "off",
-           "name": "Off"
+           "key": "full",
+           "name": "Full page"
           },
           {
-           "key": "on",
-           "name": "On"
-          }
-         ]
-        },
-        {
-         "id": "app.design-system.materials.glass-cloud-from",
-         "name": "Cloud from",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.materials.glass.cloudLo",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7c)",
-         "help": "The cloud's thinnest density (linear, 88 % by default); greyed while the cloud is off; under the readability floor it warns.",
-         "cell": "none",
-         "range": {
-          "min": 0.5,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.materials.glass-cloud-to",
-         "name": "Cloud to",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.materials.glass.cloudHi",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7c)",
-         "help": "The cloud's densest patches (linear, 98 % by default); greyed while the cloud is off.",
-         "cell": "none",
-         "range": {
-          "min": 0.5,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.materials.glass-drift",
-         "name": "Cloud drift",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.materials.glass.drift",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7c)",
-         "help": "Off (the default) · On: the cloud slides slowly (about 10 px a second); still under Reduce Motion; greyed while the cloud is off.",
-         "cell": "none",
-         "options": [
-          {
-           "key": "off",
-           "name": "Off"
+           "key": "list",
+           "name": "List"
           },
           {
-           "key": "on",
-           "name": "On"
-          }
-         ]
-        },
-        {
-         "id": "app.design-system.materials.glass-aurora",
-         "name": "Aurora",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.materials.glass.aurora",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7d3)",
-         "help": "On (the default) · Off: the guide's Live panels carry slow lights behind the words, warm in light mode, the aurora in dark; capped so the words keep 7:1; never on another panel.",
-         "field": "app.design:components.aurora",
-         "unity": "TsLight.Aurora (the Live layer's lights, SectionGlass)",
-         "cell": "none",
-         "options": [
-          {
-           "key": "on",
-           "name": "On"
+           "key": "form",
+           "name": "Form"
           },
           {
-           "key": "off",
-           "name": "Off"
-          }
-         ]
-        },
-        {
-         "id": "app.design-system.materials.live-light",
-         "name": "Live light",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round U-DC13)",
-         "help": "How the guide's Live panels move: Comet (a gold light runs round the edge, faster while it thinks), Still (the lights stand, the edge stays lit) or Off (the CTA light only). Reduce Motion always stands still.",
-         "field": "app.design:components.liveLight",
-         "unity": "TsLight.LiveLight (LiveStateRule)",
-         "cell": "none",
-         "options": [
-          {
-           "key": "comet",
-           "name": "Comet"
-          },
-          {
-           "key": "still",
-           "name": "Still"
-          },
-          {
-           "key": "off",
-           "name": "Off"
+           "key": "ar",
+           "name": "AR screen"
           }
          ],
-         "default": "comet"
-        },
-        {
-         "id": "app.design-system.materials.balloon-outline",
-         "name": "Balloon › Outline",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.materials.balloon.outline",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7d, rows V7d2; one generator V7i)",
-         "help": "The Balloon pieces' drawn line, one generator for every Playful part in both modes (the face follows the line, the lip, the shine): Hand-drawn (a wavy thin-thick line with a few short breaks, the default; its thin, thick and breaks below), Brush (bigger swings, no breaks), Generated (an even line), Hand-drawn W (W's 9-slice pictures, frozen: kept only as a fallback). Unity: Painter2D in TsRoughFrame, fed the generator's spec (theme.json › hand).",
-         "cell": "none",
-         "options": [
-          {
-           "key": "hand",
-           "name": "Hand-drawn"
-          },
-          {
-           "key": "brush",
-           "name": "Brush"
-          },
-          {
-           "key": "gen",
-           "name": "Generated"
-          },
-          {
-           "key": "w",
-           "name": "Hand-drawn W"
-          }
-         ],
-         "default": "hand"
-        },
-        {
-         "id": "app.design-system.materials.balloon-line-thin",
-         "name": "Balloon › Line normal",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.materials.balloon.lineLo",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7i)",
-         "unity": "planned: AT-64 (U-AT3a) Unity reads the weight from the Unity-ahead length token --ts-hand-normal through TsRoughFrame (--hand-weight: normal); the Lab and a Materials drawer catch up later (ap:mat is not an index part).",
-         "help": "Hand-drawn: the line's normal weight -- the bar, the panel and sheet, a normal button, the Sub-row's line, the top bar's and the bar's discs (2.1 px by default); one closed line, its width ±20 % along it, no breaks, no second line (AT-64); greyed unless the outline is Hand-drawn.",
-         "cell": "none",
-         "range": {
-          "min": 1,
-          "max": 4,
-          "step": 0.1
-         },
-         "default": 2.1
-        },
-        {
-         "id": "app.design-system.materials.balloon-line-thick",
-         "name": "Balloon › Line bold",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.materials.balloon.lineHi",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7i)",
-         "unity": "planned: AT-64 (U-AT3a) Unity reads the weight from the Unity-ahead length token --ts-hand-bold through TsRoughFrame (--hand-weight: bold); the Lab and a Materials drawer catch up later (ap:mat is not an index part).",
-         "help": "Hand-drawn: the line's bold weight -- the CTA and the chosen disc (3.4 px by default); greyed unless the outline is Hand-drawn.",
-         "cell": "none",
-         "range": {
-          "min": 2,
-          "max": 5,
-          "step": 0.1
-         },
-         "default": 3.4
-        },
-        {
-         "id": "app.design-system.materials.balloon-volume",
-         "name": "Balloon › Volume",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.materials.balloon.volume",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7i)",
-         "unity": "planned: its data lives in ThemeAsset.materials (balloon options, imported from theme.json), not in AppDesignSettings; Unity has no Materials drawer yet (ap:mat is not an index part). HandLine.For reads the value at runtime.",
-         "help": "On (the default) · Off: each Balloon face carries a soft shade along its lower edge and a painted shine stroke, so the pieces read as inflated. Unity: drawn by TsRoughFrame (Painter2D).",
-         "cell": "none",
-         "options": [
-          {
-           "key": "on",
-           "name": "On"
-          },
-          {
-           "key": "off",
-           "name": "Off"
-          }
-         ],
-         "default": "on"
-        },
-        {
-         "id": "app.design-system.materials.balloon-tape",
-         "name": "Balloon › Tape on the card",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.materials.balloon.tape",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7d, rows V7d2)",
-         "help": "A strip of paper tape holds the card's top corner (Paper's tape colour). Unity: a VectorImage, rotated (Import).",
-         "cell": "none",
-         "options": [
-          {
-           "key": "on",
-           "name": "On"
-          },
-          {
-           "key": "off",
-           "name": "Off"
-          }
-         ],
-         "default": "on"
-        },
-        {
-         "id": "app.design-system.materials.balloon-catdot",
-         "name": "Balloon › Category dot on names",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.materials.balloon.catdot",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7h1)",
-         "help": "The places' names on the wall and the pointers to places off the screen carry their category's colour dot, ringed in the tag's ink (a category, never a status). Unity: WallLabelView's and PointerView's dot, a VectorImage.",
-         "cell": "none",
-         "options": [
-          {
-           "key": "on",
-           "name": "On"
-          },
-          {
-           "key": "off",
-           "name": "Off"
-          }
-         ],
-         "default": "on"
-        },
-        {
-         "id": "app.design-system.materials.balloon-post",
-         "name": "Balloon › Sign post on a place",
-         "kind": "row",
-         "status": "decided",
-         "data": "D.app.materials.balloon.post",
-         "part": "ap:mat",
-         "block": "M2.1",
-         "mark": "new (round V7d, rows V7d2)",
-         "help": "The chosen place's name hangs on a little wooden sign post (Wood's colours). Unity: a 9-slice board + a post VectorImage (Import).",
-         "cell": "none",
-         "options": [
-          {
-           "key": "selected",
-           "name": "The chosen place"
-          },
-          {
-           "key": "off",
-           "name": "Off"
-          }
-         ],
-         "default": "selected"
+         "default": "sheet"
         }
        ]
       },
       {
        "id": "app.design-system.motion",
-       "number": "1.2.5",
-       "name": "Effects",
+       "number": "1.2.7",
+       "name": "Effects and motion",
        "scope": "app",
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "the shared library: motion, sound and haptic presets, each with its Reduce Motion form; what Reduce Motion keeps",
+       "sub": "the shared library: motion, sound and haptic presets with their Reduce Motion forms, each role's default effect, and the moving kit parts (Azu, the show frame, the demo hand)",
        "help": "",
        "block": "M2.0",
        "shown": "built",
        "unity": "UiMotion.Enter/Exit(el, preset); MotionService; UiCueService + IHaptics over app/design.json cues (UiCueSettings)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
-        "node": "1.2.5"
+        "node": "1.2.7"
        },
        "parts": [
         {
@@ -8025,6 +7353,15 @@
           "ap:motion"
          ],
          "inline": true
+        },
+        {
+         "id": "ap:fxdef",
+         "name": "Effect defaults",
+         "status": "decided",
+         "block": "M2.0",
+         "lab": [
+          "ap:fxdef"
+         ]
         }
        ],
        "rows": [
@@ -8118,12 +7455,55 @@
          "part": "ap:motion",
          "block": "M2.0",
          "help": "Reference: every cue (its sound, its haptic) and their channels are 1.4 Sound and haptics'."
+        },
+        {
+         "id": "app.design-system.effect-defaults.per-role",
+         "name": "Effect per role",
+         "kind": "list",
+         "status": "decided",
+         "data": "D.theme.styles[].effects",
+         "part": "ap:fxdef",
+         "block": "M2.1",
+         "mark": "live (round U-FX3)",
+         "registry": "1.2.7 Effects and motion (the role's channel and family)",
+         "help": "One line per role (Content enters, A panel enters, A list enters, Something leaves, A press, Attention, A page opens, A carousel turns, Parallax, Tap sound, Open sound, Success sound, Press haptic, Success haptic): the style's preset from the library, one cell per style (the scope bar's Theme picks the style it wears). Each line offers only its own shelf (an entrance the entrances, a sound the sounds); a dot marks a pick of the style's own. Every button, panel, page and screen plays its role, so one pick restyles them all at once. Defaults: Glass calm (Rise, Dim and shrink, Tick), Balloons bouncy (Bounce in, Lip down, Pop).",
+         "unity": "ThemeAsset.styles[i].effects (EffectRoleRows, EffectRoleRule)"
+        },
+        {
+         "id": "app.design-system.ui-components.avatar-button",
+         "name": "Avatar button",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:motion",
+         "mark": "new (round U-DC5)",
+         "help": "Read only: the guide's one button everywhere (the guide panel's head, the bar, floating at half screen, the Mini): the chosen mascot's face, a ring with the tour's time and a badge with what a tap does (play, pause, stop). Sizes S, M, L; states CTA, Talking, Paused, Listening, Thinking, Out (Azu is elsewhere: the app's ✦ in ink with the ring), plus Selected (the accent behind the face). The gold CTA light stays in every state; the voice moves the ring's width and the face's scale; under Reduce motion it stays still.",
+         "unity": "TsAvatarButton + AvatarBadgeRule (Services/Ui/Components/Buttons); the guide's GuideCapsule is one"
+        },
+        {
+         "id": "app.design-system.ui-components.show-frame",
+         "name": "Show frame",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:motion",
+         "mark": "new (round U-DC15)",
+         "help": "Read only: the camera corners that show a detail: four gold corners with a dark line, 28 % of the shorter side (12-26 pt), 44 pt on a point; a small detail zooms in by one factor (at most 4x); a soft close after 1.2 s. Used by the card, the 3D model and the wall. How the guide uses it: 7.2 Focus.",
+         "unity": "ShowFrameRule (Services/Ui/Components/Show); TsShowFrame comes with the skin"
+        },
+        {
+         "id": "app.design-system.ui-components.demo-hand",
+         "name": "Demo hand",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:motion",
+         "mark": "new (round U-DC17)",
+         "help": "Read only: the see-through hand that shows the visitor's own way to something: it glides in from about 1.4 cm away from the side that covers no words being read, presses, leaves a soft grey ring and taps the real control; a scroll shows a small pill that bobs the way the page moves. Under Reduce Motion only the ring and the tap. Who uses it: tours, the live guide's shows, Show me, the Lay it on the wall game's hints. On or off: 7.2 The hand shows the way.",
+         "unity": "TsDemoHand + DemoHandRule (Services/Ui/Components/Show)"
         }
        ]
       },
       {
        "id": "app.design-system.in-the-world",
-       "number": "1.2.11",
+       "number": "1.2.8",
        "name": "In the world",
        "scope": "app",
        "role": "[R]",
@@ -8139,7 +7519,7 @@
        "unity": "AppWorldDocument (app/world.json, family world, App scope) + WorldClasses + WorldClassResolver (Wall/Runtime/Rules/World); EdgeGuideRule (WC-U2)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
-        "node": "1.2.11"
+        "node": "1.2.8"
        },
        "parts": [
         {
@@ -8352,7 +7732,7 @@
          "kind": "ref",
          "to": "app.design-system.looks",
          "status": "decided",
-         "help": "Reference: the glow of the edge, the small panel's rim and the burst are each style's glow tokens (--ts-glow-*, AT-43), 1.2.1 Tokens.",
+         "help": "Reference: the glow of the edge, the small panel's rim and the burst are each style's glow tokens (--ts-glow-*, AT-43), 1.2.1 Base.",
          "block": "M3",
          "mark": "new (round WC-L1)"
         },
@@ -8364,7 +7744,7 @@
          "shows": "GestureMap",
          "status": "decided",
          "part": "ap:world",
-         "help": "Reference: the gestures on a piece in the world are 1.2.12 Media kit's.",
+         "help": "Reference: the gestures on a piece in the world are 1.2.9 Media kit's.",
          "block": "U-MD2a",
          "mark": "new (MD-100, 316; U-MD2a)"
         },
@@ -8383,7 +7763,7 @@
       },
       {
        "id": "app.design-system.media-kit",
-       "number": "1.2.12",
+       "number": "1.2.9",
        "name": "Media kit",
        "scope": "app",
        "role": "[R]",
@@ -8398,7 +7778,7 @@
        ],
        "unity": "AppMediaDocument (app/media.json, family app.media), MediaKitRule (Media/Runtime/Rules), MediaKitRows (Media/Editor)",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
-       "note": "Lab: md4_media_kit/12_editor_1212 (mockup); the Gallery look rows come with U-MD4, Gestures with U-MD2; the item bar stays in 1.2.8 (MD-304).",
+       "note": "Lab: md4_media_kit/12_editor_1212 (mockup); the Gallery look rows come with U-MD4, Gestures with U-MD2; the item bar stays in 1.2.6 (MD-304).",
        "parts": [
         {
          "id": "ap:media",
@@ -8415,7 +7795,7 @@
          "status": "decided",
          "owner": "media",
          "part": "ap:media",
-         "help": "The same for every app: the pages stack at most 4 deep (Gallery, Item, On the wall, Compose; Animate never stacks); one playback at a time (what just started plays, the others pause and resume where they were); each place's suggested ranges warn and never block. Every page is on the visitor's path (1.2.4 › Panel bar › The path): ‹ goes one page back, ✕ back to where the path started; a page that comes back (‹, or from the path's list) shows as it was left, paused, nothing playing."
+         "help": "The same for every app: the pages stack at most 4 deep (Gallery, Item, On the wall, Compose; Animate never stacks); one playback at a time (what just started plays, the others pause and resume where they were); each place's suggested ranges warn and never block. Every page is on the visitor's path (1.2.6 › Panel bar › The path): ‹ goes one page back, ✕ back to where the path started; a page that comes back (‹, or from the path's list) shows as it was left, paused, nothing playing."
         },
         {
          "id": "app.design-system.media-kit.presentations",
@@ -8965,12 +8345,32 @@
          "owner": "media",
          "part": "ap:media",
          "help": "Read only: each client that hands the kit its set, a link to its node: a place (3.3.4) and its card (4.3), On tap (2.7), the guide (7.2), the whole wall (3.1.8); a zone (3.2) and a route (6.1) are planned."
+        },
+        {
+         "id": "app.design-system.ui-components.voice-recorder",
+         "name": "Voice recorder",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:media",
+         "mark": "new (round U-DC6)",
+         "help": "Read only: the guide's recorder over its panel. Tap the mic: the panel darkens (\"Listening...\"), the plate records (dot, time, wave; delete, pause, send); paused it plays the take back (play, wave, time; delete, record more, send). Hold the mic: lifting sends, sliding left cancels, sliding up locks it on. Recording is the CTA gold (the dot and the wave in Gold ink, the time in ink); red only on delete and \"Let go to cancel\". Plates: glass with light from above (Premium), an opaque drawn plate (Playful). A sound and a vibration at start, cancel and send.",
+         "unity": "TsVoiceRecorder + VoiceRecorderRule (Services/Ui/Components/Talk); the take through IVoiceCapture (Services/Speech)"
+        },
+        {
+         "id": "app.design-system.ui-components.read-along",
+         "name": "Read-along",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:media",
+         "mark": "new (round U-DC14)",
+         "help": "Read only: the light on the words being said, wherever they show (captions, the guide's panels, a block's own text, pages). Its look is the theme's read-along tokens: the head word lit with a gold underline, a continuous band per line with a tail fading behind it; dark looks use a lighter head so the lit word keeps its contrast. Its style, trail and glide are the guide's (7.1.3 Highlight what is read).",
+         "unity": "TsReadAlong + ReadAlongBandRule (Services/Ui/Components/Type)"
         }
        ]
       },
       {
        "id": "app.design-system.lab-tools",
-       "number": "1.2.6",
+       "number": "1.2.10",
        "name": "Lab tools",
        "scope": "app",
        "role": "[D]",
@@ -8984,7 +8384,7 @@
        "unity": "",
        "test": "its Test sub-foldout (DomainTest) and each row's demo hook",
        "lab": {
-        "node": "1.2.6"
+        "node": "1.2.10"
        },
        "parts": [
         {
@@ -10393,7 +9793,7 @@
          "data": "D.app.main.bar.highlight",
          "field": "app.screens:main.barLit",
          "cell": "none",
-         "help": "Which button the bar lights as the more important one: the guide's star (the default), the first or the last button. Its look is the Navigation bar's Highlight (1.2.4); it is lit, never chosen, until the visitor taps it.",
+         "help": "Which button the bar lights as the more important one: the guide's star (the default), the first or the last button. Its look is the Navigation bar's Highlight (1.2.5); it is lit, never chosen, until the visitor taps it.",
          "note": "Built in the Lab (V7m): world/guide-button.js, components/nav.js. Unity: MainScreenHost.DrawBar.",
          "options": [
           {
@@ -10442,7 +9842,7 @@
          "kind": "group",
          "status": "decided",
          "part": "ap:bar",
-         "help": "The bar's per-use props of the Navigation bar (1.2.4): fill, labels, shape.",
+         "help": "The bar's per-use props of the Navigation bar (1.2.5): fill, labels, shape.",
          "block": "M2",
          "rows": [
           {
@@ -11145,7 +10545,7 @@
      "status": "decided",
      "sub": "every cue and its channels, the UI sounds and the audio mix",
      "help": "A Cue is a named haptic plus a sound that a game, a card, a screen or an On-tap layout picks.",
-     "note": "Every cue is here (D.app.cues: app/sound.json): the design system's six and the others in one list; 1.2.5 Motion refers here.",
+     "note": "Every cue is here (D.app.cues: app/sound.json): the design system's six and the others in one list; 1.2.7 Effects and motion refers here.",
      "block": "M2",
      "shown": "built (part)",
      "data": [
@@ -11341,7 +10741,7 @@
        "shows": "D.app.effects.sound",
        "part": "s4h",
        "block": "M2",
-       "help": "Reference: the named UI sounds and their volumes are 1.2.5 Effects › Sound's (the one home)."
+       "help": "Reference: the named UI sounds and their volumes are 1.2.7 Effects and motion › Sound's (the one home)."
       },
       {
        "id": "app.sound-and-haptics.the-audio-mix",
@@ -12141,7 +11541,7 @@
          "status": "decided",
          "data": "D.app.brightLight.threshold",
          "part": "pol:perf",
-         "help": "The camera's brightness (0-1) at which Bright light turns on (0.8 by default: a sunlit wall of pale tiles); the look Bright light gives is 1.2.1's.",
+         "help": "The camera's brightness (0-1) at which Bright light turns on (0.8 by default: a sunlit wall of pale tiles); the look Bright light gives is 1.2.2's.",
          "block": "M2",
          "range": {
           "min": 0.5,
@@ -13453,8 +12853,8 @@
      "role": "[D]",
      "owner": "wall",
      "status": "decided",
-     "sub": "what this wall changes of the App tab's In the world (1.2.11): the same fields, empty = the App's; how markers face, thin out, zoom and make room",
-     "help": "Only this wall's changes to the world container (the App tab's 1.2.11 In the world: the screen band, the default turn cap, under an open control, the classes, guiding to the place), each field empty = the App's; then Unity's existing sections, kept as they are (the Lab draws them locked).",
+     "sub": "what this wall changes of the App tab's In the world (1.2.8): the same fields, empty = the App's; how markers face, thin out, zoom and make room",
+     "help": "Only this wall's changes to the world container (the App tab's 1.2.8 In the world: the screen band, the default turn cap, under an open control, the classes, guiding to the place), each field empty = the App's; then Unity's existing sections, kept as they are (the Lab draws them locked).",
      "block": "M3",
      "shown": "built",
      "data": [
@@ -13526,7 +12926,7 @@
         "step": 2,
         "unit": "px"
        },
-       "help": "The free band every piece keeps inside: the screen less this margin, the top row, the bar and every open control reaching below 60 % of the screen's height (that share a rule in code, ScreenBandRule.LowShare). Empty: the App tab's (1.2.11). A typed field with its step. Unity: ScreenBandRule.",
+       "help": "The free band every piece keeps inside: the screen less this margin, the top row, the bar and every open control reaching below 60 % of the screen's height (that share a rule in code, ScreenBandRule.LowShare). Empty: the App tab's (1.2.8). A typed field with its step. Unity: ScreenBandRule.",
        "block": "M3",
        "mark": "changed (round WC-L1: this wall's change)"
       },
@@ -13543,7 +12943,7 @@
         "step": 5,
         "unit": "deg"
        },
-       "help": "The cap every capped piece takes unless its class or its own In the world sets one. Empty: the App tab's (1.2.11).",
+       "help": "The cap every capped piece takes unless its class or its own In the world sets one. Empty: the App tab's (1.2.8).",
        "block": "M3",
        "mark": "changed (round WC-L1: this wall's change)"
       },
@@ -13579,7 +12979,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.panel",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Opens at (cm on the screen) · Follows walking (%) · Pinch, at most (% of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: On tap, the card on the wall: turns toward the camera up to 30°, opens at 6 cm on the screen, follows walking 50 %, 20-60 % of the short side, pinch up to 90 %, hides, line 60 cm.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Opens at (cm on the screen) · Follows walking (%) · Pinch, at most (% of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: On tap, the card on the wall: turns toward the camera up to 30°, opens at 6 cm on the screen, follows walking 50 %, 20-60 % of the short side, pinch up to 90 %, hides, line 60 cm.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -13590,7 +12990,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.azu",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: faces the camera, 15 cm, 64-96 px, hides.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: faces the camera, 15 cm, 64-96 px, hides.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -13601,7 +13001,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.marker",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: up = the world's, the level's cm, at least 44 px, hides.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: up = the world's, the level's cm, at least 44 px, hides.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -13612,7 +13012,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.label",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: as its marker, the marker's ratio, hides.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: as its marker, the marker's ratio, hides.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -13623,7 +13023,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.line",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: on the wall, 0.4 cm, at least 1 px, fades.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: on the wall, 0.4 cm, at least 1 px, fades.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -13634,7 +13034,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.patch",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: on the wall, exact cm on the tiles, stays.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: on the wall, exact cm on the tiles, stays.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -13645,7 +13045,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.object3d",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the short side, hides, line 60 cm.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the short side, hides, line 60 cm.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -13662,7 +13062,7 @@
         "step": 0.5,
         "unit": "m"
        },
-       "help": "Its place off the screen this far on the wall from its anchor: the panel slides to the edge the line leaves by and is squeezed against it, the chevron and the glow lit there (AT-42). Empty: the App tab's (1.2.11) (2 m). Unity: EdgeGuideRule (WC-U2).",
+       "help": "Its place off the screen this far on the wall from its anchor: the panel slides to the edge the line leaves by and is squeezed against it, the chevron and the glow lit there (AT-42). Empty: the App tab's (1.2.8) (2 m). Unity: EdgeGuideRule (WC-U2).",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -13679,7 +13079,7 @@
         "step": 0.5,
         "unit": "m"
        },
-       "help": "This far it bursts into the small panel at that edge: photo and name, a gold rim, the chevron blinking (AT-34/41). Always past Squeezed from, else a warning and the framework's pair. Empty: the App tab's (1.2.11) (4 m).",
+       "help": "This far it bursts into the small panel at that edge: photo and name, a gold rim, the chevron blinking (AT-34/41). Always past Squeezed from, else a warning and the framework's pair. Empty: the App tab's (1.2.8) (4 m).",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -15010,7 +14410,7 @@
            "data": "D.mediaKit.changes.gallery.subrow",
            "part": "wall:media",
            "cell": "none",
-           "help": "Whether the card and On tap also show a Sub-row of the media kinds. Off by default: the gallery's filter already lists them. Empty: the App tab's (1.2.12).",
+           "help": "Whether the card and On tap also show a Sub-row of the media kinds. Off by default: the gallery's filter already lists them. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-129, U-MD1b)",
            "options": [
             {
@@ -15032,7 +14432,7 @@
            "data": "D.mediaKit.changes.gallery.single_opens",
            "part": "wall:media",
            "cell": "none",
-           "help": "When the gallery opens with one item, the item opens at once. Off by default: the item stays one large tile and one tap opens it. Empty: the App tab's (1.2.12).",
+           "help": "When the gallery opens with one item, the item opens at once. Off by default: the item stays one large tile and one tap opens it. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-131, U-MD1b)",
            "options": [
             {
@@ -15054,7 +14454,7 @@
            "data": "D.mediaKit.changes.gallery.kinds_order",
            "part": "wall:media",
            "cell": "none",
-           "help": "The order of the kinds in the gallery's filter; only the kinds a place has show. Up and down move a kind. Empty: the App tab's (1.2.12).",
+           "help": "The order of the kinds in the gallery's filter; only the kinds a place has show. Up and down move a kind. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-128, U-MD1b)",
            "options": [
             {
@@ -15096,7 +14496,7 @@
            "data": "D.mediaKit.changes.gallery.columns",
            "part": "wall:media",
            "cell": "none",
-           "help": "How many columns the gallery's grid starts with, 1 to 6; the visitor's pinch changes it. Empty: the App tab's (1.2.12).",
+           "help": "How many columns the gallery's grid starts with, 1 to 6; the visitor's pinch changes it. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-338, U-MD1b)",
            "range": {
             "min": 1,
@@ -15114,7 +14514,7 @@
            "data": "D.mediaKit.changes.gallery.collapse",
            "part": "wall:media",
            "cell": "none",
-           "help": "When the visitor scrolls the grid, the filter panel folds away and only its first row stays; scrolling to the top opens it again. Empty: the App tab's (1.2.12).",
+           "help": "When the visitor scrolls the grid, the filter panel folds away and only its first row stays; scrolling to the top opens it again. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-130/248, U-MD4a)",
            "options": [
             {
@@ -15136,7 +14536,7 @@
            "data": "D.mediaKit.changes.gallery.filter_bar_look",
            "part": "wall:media",
            "cell": "none",
-           "help": "The filter panel's look. Sub-row: the kinds, the When block and the order in one panel. Titled sections: the same panel with the titles Kind, When and Order over its parts; the order stays one button in its foot. Empty: the App tab's (1.2.12).",
+           "help": "The filter panel's look. Sub-row: the kinds, the When block and the order in one panel. Titled sections: the same panel with the titles Kind, When and Order over its parts; the order stays one button in its foot. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-127/150/682, U-MD4b p1b)",
            "options": [
             {
@@ -15158,7 +14558,7 @@
            "data": "D.mediaKit.changes.gallery.periods.look",
            "part": "wall:media",
            "cell": "none",
-           "help": "How the eras stand over the points. Header row: each era a key over its own points. Tabs: the eras as plain tabs with a line between them. Empty: the App tab's (1.2.12).",
+           "help": "How the eras stand over the points. Header row: each era a key over its own points. Tabs: the eras as plain tabs with a line between them. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-120/134, U-MD4b p1b)",
            "options": [
             {
@@ -15180,7 +14580,7 @@
            "data": "D.mediaKit.changes.gallery.periods.inner_open",
            "part": "wall:media",
            "cell": "none",
-           "help": "A moment's second line (its hours or days under the point). Closed: it opens when the visitor taps the moment's point. Open: it shows at once. Empty: the App tab's (1.2.12).",
+           "help": "A moment's second line (its hours or days under the point). Closed: it opens when the visitor taps the moment's point. Open: it shows at once. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-147, U-MD4b p1b)",
            "options": [
             {
@@ -15202,7 +14602,7 @@
            "data": "D.mediaKit.changes.gallery.autoplay",
            "part": "wall:media",
            "cell": "none",
-           "help": "A video or an animation in the card's Best of plays muted in a loop in its tile (its chosen part, or the first seconds); off screen it pauses. Off, or Reduce Motion: the still cover. Empty: the App tab's (1.2.12).",
+           "help": "A video or an animation in the card's Best of plays muted in a loop in its tile (its chosen part, or the first seconds); off screen it pauses. Off, or Reduce Motion: the still cover. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-156, U-MD12c)",
            "options": [
             {
@@ -15224,7 +14624,7 @@
            "data": "D.mediaKit.changes.gallery.hand_demo",
            "part": "wall:media",
            "cell": "none",
-           "help": "Once per card opening, a ring drags across a 3D tile (it turns) and a 360 tile (it pans) for 3 s, then fades and the tile rests. Off, or Reduce Motion: no ring. Empty: the App tab's (1.2.12).",
+           "help": "Once per card opening, a ring drags across a 3D tile (it turns) and a 360 tile (it pans) for 3 s, then fades and the tile rests. Off, or Reduce Motion: no ring. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-156, U-MD12c)",
            "options": [
             {
@@ -15246,7 +14646,7 @@
            "data": "D.mediaKit.changes.gallery.world_breaks",
            "part": "wall:media",
            "cell": "none",
-           "help": "In the dock the grid scales with its height: 3 columns when tall, 4 below the first height, one sideways strip below the second (or in landscape). After the visitor pinches, only the strip break stays. Empty: the App tab's (1.2.12).",
+           "help": "In the dock the grid scales with its height: 3 columns when tall, 4 below the first height, one sideways strip below the second (or in landscape). After the visitor pinches, only the strip break stays. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-130/248, U-MD4a)",
            "range": {
             "min": 120,
@@ -15264,7 +14664,7 @@
            "data": "D.mediaKit.changes.item.leaving",
            "part": "wall:media",
            "cell": "none",
-           "help": "Closing an item page while a video or a sound plays: the Mini keeps the sound with its cover and chapter, or the video keeps playing small, floating. Empty: the App tab's (1.2.12).",
+           "help": "Closing an item page while a video or a sound plays: the Mini keeps the sound with its cover and chapter, or the video keeps playing small, floating. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-274, U-MD1b)",
            "options": [
             {
@@ -15286,7 +14686,7 @@
            "data": "D.mediaKit.changes.item.stage_3d",
            "part": "wall:media",
            "cell": "none",
-           "help": "A 3D model on the screen page stands on a see-through stage (the camera shows behind it) or on a solid one. Empty: the App tab's (1.2.12).",
+           "help": "A 3D model on the screen page stands on a see-through stage (the camera shows behind it) or on a solid one. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-252, U-MD1b)",
            "options": [
             {
@@ -15308,7 +14708,7 @@
            "data": "D.mediaKit.changes.item.point_label",
            "part": "wall:media",
            "cell": "none",
-           "help": "What a tap on a point of a picture, a 360 or a 3D shows: its entry in the panel (the panel rises to it), a label above the controls, a label at the point, or the panel alone. A second tap on the same point closes it. Empty: the App tab's (1.2.12).",
+           "help": "What a tap on a point of a picture, a 360 or a 3D shows: its entry in the panel (the panel rises to it), a label above the controls, a label at the point, or the panel alone. A second tap on the same point closes it. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-485, U-MD6a)",
            "options": [
             {
@@ -15338,7 +14738,7 @@
            "data": "D.mediaKit.changes.item.full_controls_s",
            "part": "wall:media",
            "cell": "none",
-           "help": "In full screen the commands show for this long after a tap, then only the up arrow stays. Empty: the App tab's (1.2.12).",
+           "help": "In full screen the commands show for this long after a tap, then only the up arrow stays. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-72, U-MD6a)",
            "range": {
             "min": 1,
@@ -15356,7 +14756,7 @@
            "data": "D.mediaKit.changes.animate.plays_first",
            "part": "wall:media",
            "cell": "none",
-           "help": "Animate starts the first animation at once. Empty: the App tab's (1.2.12).",
+           "help": "Animate starts the first animation at once. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-140, U-MD1b)",
            "options": [
             {
@@ -15378,7 +14778,7 @@
            "data": "D.mediaKit.changes.animate.scroll_to_list",
            "part": "wall:media",
            "cell": "none",
-           "help": "Tapping Animate scrolls the panel to the list of animations. Empty: the App tab's (1.2.12).",
+           "help": "Tapping Animate scrolls the panel to the list of animations. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-153, MD-560, U-MD7a)",
            "options": [
             {
@@ -15400,7 +14800,7 @@
            "data": "D.mediaKit.changes.animate.filter",
            "part": "wall:media",
            "cell": "none",
-           "help": "How the Animate list is grouped: by where it plays (Wall, Pictures, 3D), as one row of chips, or as a list with a map toggle. Empty: the App tab's (1.2.12).",
+           "help": "How the Animate list is grouped: by where it plays (Wall, Pictures, 3D), as one row of chips, or as a list with a map toggle. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-265, MD-255, U-MD9a)",
            "options": [
             {
@@ -15426,7 +14826,7 @@
            "data": "D.mediaKit.changes.animate.view",
            "part": "wall:media",
            "cell": "none",
-           "help": "How the Animate page lays out its animations: a list or a grid. Empty: the App tab's (1.2.12).",
+           "help": "How the Animate page lays out its animations: a list or a grid. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-265, MD-255, U-MD9a)",
            "options": [
             {
@@ -16752,7 +16152,7 @@
        "kind": "ref",
        "status": "decided",
        "part": "s1",
-       "help": "Reference: the Mini player is one shared component (1.2.4 › Mini player): its look, resume and keeping the audio; its place on the main screen is 1.3.4's.",
+       "help": "Reference: the Mini player is one shared component (1.2.5 › Mini body): its look, resume and keeping the audio; its place on the main screen is 1.3.4's.",
        "to": "app.design-system.ui-components",
        "shows": "D.card.cardCfg",
        "block": "M1"
@@ -17100,7 +16500,7 @@
         }
        ],
        "default": "",
-       "help": "Whether the caption line shows as soon as the video is shown; the visitor can still switch it. Empty: as the media kit (1.2.12 Item page > Captions at start), named in the row. Needs a Captions file.",
+       "help": "Whether the caption line shows as soon as the video is shown; the visitor can still switch it. Empty: as the media kit (1.2.9 Item page > Captions at start), named in the row. Needs a Captions file.",
        "note": "Decided MD-674 (key captions_start; the old captions_on toggle moved here, the shipped blocks written Off so no card changed). Resolver: MediaKitRule.Captions."
       },
       {
@@ -17128,7 +16528,7 @@
         }
        ],
        "default": "",
-       "help": "Whether the caption line shows as soon as the card opens; the visitor can still switch it. Empty: as the media kit (1.2.12 Item page > Captions at start), named in the row. Needs a Captions file.",
+       "help": "Whether the caption line shows as soon as the card opens; the visitor can still switch it. Empty: as the media kit (1.2.9 Item page > Captions at start), named in the row. Needs a Captions file.",
        "note": "Decided MD-674. Resolver: MediaKitRule.Captions."
       },
       {
@@ -17160,8 +16560,8 @@
         }
        ],
        "default": "",
-       "help": "How the visitor narrows the place's animations: by group, with chips, or a list beside a map. Empty: as the media kit (1.2.12 Animate > Filter), named in the row.",
-       "note": "Decided MD-575 (the card's Animate section = one block of kind animate, look List). Inherits 1.2.12 (MediaKitRule.ItemValue); the block draws nothing and no card shows it until the Animate page (part 2)."
+       "help": "How the visitor narrows the place's animations: by group, with chips, or a list beside a map. Empty: as the media kit (1.2.9 Animate > Filter), named in the row.",
+       "note": "Decided MD-575 (the card's Animate section = one block of kind animate, look List). Inherits 1.2.9 (MediaKitRule.ItemValue); the block draws nothing and no card shows it until the Animate page (part 2)."
       },
       {
        "id": "card.blocks.animate-view",
@@ -17188,8 +16588,8 @@
         }
        ],
        "default": "",
-       "help": "The place's animations as a list or a grid. Empty: as the media kit (1.2.12 Animate > View), named in the row.",
-       "note": "Decided MD-575 (the card's Animate section = one block of kind animate, look List). Inherits 1.2.12 (MediaKitRule.ItemValue); the block draws nothing and no card shows it until the Animate page (part 2)."
+       "help": "The place's animations as a list or a grid. Empty: as the media kit (1.2.9 Animate > View), named in the row.",
+       "note": "Decided MD-575 (the card's Animate section = one block of kind animate, look List). Inherits 1.2.9 (MediaKitRule.ItemValue); the block draws nothing and no card shows it until the Animate page (part 2)."
       },
       {
        "id": "card.blocks.audio-guide-speeds",
@@ -17220,7 +16620,7 @@
         }
        ],
        "default": "",
-       "help": "The speed button's steps on this player. Empty: as the media kit (1.2.12 Item page > Speeds), named in the row.",
+       "help": "The speed button's steps on this player. Empty: as the media kit (1.2.9 Item page > Speeds), named in the row.",
        "note": "Decided MD-674. Resolver: MediaKitRule.Speeds; the stored values kept as they were."
       },
       {
@@ -17624,7 +17024,7 @@
        "status": "decided",
        "data": "D.card.ctl",
        "part": "s5",
-       "help": "Expand Row shows 4.1's Open one at a time. The bar's look is the Navigation bar component's (1.2.4); the pager and the rows stay here.",
+       "help": "Expand Row shows 4.1's Open one at a time. The bar's look is the Navigation bar component's (1.2.5); the pager and the rows stay here.",
        "block": "M1"
       },
       {
@@ -17668,7 +17068,7 @@
        "kind": "ref",
        "status": "decided",
        "part": "s5",
-       "help": "Reference: the card's top bar is the App tab's one Top bar (close, the page's name over the path, the other place, one page back; its surface by what is under it, AT-65): 1.2.4 › Panel bar.",
+       "help": "Reference: the card's top bar is the App tab's one Top bar (close, the page's name over the path, the other place, one page back; its surface by what is under it, AT-65): 1.2.6 › Panel bar.",
        "block": "M1",
        "to": "app.design-system.ui-components.panel-bar",
        "shows": "D.card.ctl"
@@ -17729,7 +17129,7 @@
        "kind": "ref",
        "status": "decided",
        "part": "s5",
-       "help": "Reference: the top bar's buttons (left slot ✕ or ‹, 1-2 right buttons) are the App tab's Top bar's, AT-65: 1.2.4 › Panel bar.",
+       "help": "Reference: the top bar's buttons (left slot ✕ or ‹, 1-2 right buttons) are the App tab's Top bar's, AT-65: 1.2.6 › Panel bar.",
        "block": "M1",
        "to": "app.design-system.ui-components.panel-bar",
        "shows": "D.card.ctl"
@@ -21239,7 +20639,7 @@
          "to": "app.design-system.ui-components",
          "part": "gt:speech",
          "block": "M5",
-         "help": "Reference: the Mini is the shared Mini player (1.2.4)."
+         "help": "Reference: the Mini is the shared Mini (1.2.5 › Mini body)."
         },
         {
          "id": "guide.the-mascot.speech-on-screen-and-captions.captions",
@@ -21803,7 +21203,7 @@
        "to": "app.design-system.ui-components",
        "part": "s7dock",
        "block": "M5",
-       "help": "Reference: the guide panel's Mini is the shared Mini player (1.2.4)."
+       "help": "Reference: the guide panel's Mini is the shared Mini (1.2.5 › Mini body)."
       },
       {
        "id": "guide.the-tour.stop",
@@ -23704,6 +23104,286 @@
    "was": "4.9",
    "why": "its own In the world part on this node holds the panel's place, size and turn (the developer, 06 dec: each client in its own domain)",
    "proposal": "V9L2"
+  },
+  {
+   "id": "app.design-system.looks.tab-glass",
+   "name": "1.2.1 · Tab glass",
+   "was": "1.2.1",
+   "why": "derived from Sheet glass; the old panels' glass goes with TsPanel (U6)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.looks.glass-material",
+   "name": "1.2.1 · Glass material",
+   "was": "1.2.1",
+   "why": "the surfaces' depth and tone are the material now (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.looks.seven-roles",
+   "name": "1.2.1 · The seven roles",
+   "was": "1.2.1",
+   "why": "the role colours are the group colours (AT-269, --ts-role-* leaves in U6)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.panels.panels",
+   "name": "1.2.7 · Panels",
+   "was": "1.2.7",
+   "why": "a panel is a surface (depth, tone, step) now (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.panels.picks",
+   "name": "1.2.7 · Each panel's picks",
+   "was": "1.2.7",
+   "why": "a panel is a surface (depth, tone, step) now (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.panels.cta",
+   "name": "1.2.7 · Panel · States",
+   "was": "1.2.7",
+   "why": "a panel is a surface (depth, tone, step) now (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.panels.top-row-inset",
+   "name": "1.2.7 · Panel · Top row inset",
+   "was": "1.2.7",
+   "why": "the sheet's top row is a level-4 component's measure (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.materials",
+   "name": "1.2.10 · Materials",
+   "was": "1.2.10",
+   "why": "the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.primitives.surfaces",
+   "name": "1.2.10 · Surfaces",
+   "was": "1.2.10",
+   "why": "the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.new",
+   "name": "1.2.10 · + New material",
+   "was": "1.2.10",
+   "why": "the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.glass-volume",
+   "name": "1.2.10 · Volume",
+   "was": "1.2.10",
+   "why": "the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.glass-cloud",
+   "name": "1.2.10 · Cloud",
+   "was": "1.2.10",
+   "why": "the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.glass-cloud-from",
+   "name": "1.2.10 · Cloud from",
+   "was": "1.2.10",
+   "why": "the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.glass-cloud-to",
+   "name": "1.2.10 · Cloud to",
+   "was": "1.2.10",
+   "why": "the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.glass-drift",
+   "name": "1.2.10 · Cloud drift",
+   "was": "1.2.10",
+   "why": "the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.balloon-outline",
+   "name": "1.2.10 · Balloon › Outline",
+   "was": "1.2.10",
+   "why": "the balloon wears the base lines (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.balloon-line-thin",
+   "name": "1.2.10 · Balloon › Line normal",
+   "was": "1.2.10",
+   "why": "the balloon wears the base lines (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.balloon-line-thick",
+   "name": "1.2.10 · Balloon › Line bold",
+   "was": "1.2.10",
+   "why": "the balloon wears the base lines (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.balloon-volume",
+   "name": "1.2.10 · Balloon › Volume",
+   "was": "1.2.10",
+   "why": "the balloon body's pick holds its relief (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.balloon-catdot",
+   "name": "1.2.10 · Balloon › Category dot on names",
+   "was": "1.2.10",
+   "why": "the category colour is the balloon body's (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.balloon-tape",
+   "name": "1.2.10 · Balloon › Tape on the card",
+   "was": "1.2.10",
+   "why": "one row for the name tape: Balloon label tape (U4B)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.materials.balloon-post",
+   "name": "1.2.10 · Balloon › Sign post on a place",
+   "was": "1.2.10",
+   "why": "the sign post is the pin's face (U4B)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.components",
+   "name": "1.2.4 · Components",
+   "was": "1.2.4",
+   "why": "a read-only list of the kit's families: each family's rows are in 1.2.4 and 1.2.5 now",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.components-navigation-bar",
+   "name": "1.2.4 · Navigation bar",
+   "was": "1.2.4",
+   "why": "the navigation bar's rows live in 1.2.5 itself",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.components-pointer",
+   "name": "1.2.4 · Pointer",
+   "was": "1.2.4",
+   "why": "the pointer is the pin (U4B)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.components-card",
+   "name": "1.2.4 · Card",
+   "was": "1.2.4",
+   "why": "the card is the choice card (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.buttons-selected-form",
+   "name": "1.2.4 · Buttons › Selected › Form",
+   "was": "1.2.4",
+   "why": "the chosen form is the disc's chosen pick (U3)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.chevron",
+   "name": "1.2.4 · Chevron",
+   "was": "1.2.4",
+   "why": "the chevron rows are elements (U3)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.point-marker",
+   "name": "1.2.4 · Point marker",
+   "was": "1.2.4",
+   "why": "the point marker is the timeline point (U3)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.kinds",
+   "name": "1.2.4 · Kinds",
+   "was": "1.2.4",
+   "why": "an M2.1 plan the level picks replace (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.material",
+   "name": "1.2.4 · Material",
+   "was": "1.2.4",
+   "why": "an M2.1 plan the level picks replace (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.label-type",
+   "name": "1.2.4 · Label type",
+   "was": "1.2.4",
+   "why": "an M2.1 plan the level picks replace (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.configured",
+   "name": "1.2.4 · Configured",
+   "was": "1.2.4",
+   "why": "an M2.1 plan the level picks replace (K8)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.effects",
+   "name": "1.2.4 · Effects",
+   "was": "1.2.4",
+   "why": "an M2.1 plan; effects are 1.2.7's",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.field-lines",
+   "name": "1.2.4 · Text field and search box › Lines",
+   "was": "1.2.4",
+   "why": "the field is an element (U3)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.filter-field",
+   "name": "1.2.4 · Text field and search box › Field button",
+   "was": "1.2.4",
+   "why": "the field button is an element (U3)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.field",
+   "name": "1.2.4 · Text field and search box",
+   "was": "1.2.4",
+   "why": "the field is an element (U3)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.segmented-size",
+   "name": "1.2.4 · Segmented › Size",
+   "was": "1.2.4",
+   "why": "the segmented is an element (U3)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.timeline",
+   "name": "1.2.4 · Timeline",
+   "was": "1.2.4",
+   "why": "the timeline sits in the sub-row's day line (U4A)",
+   "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.ui-components.mini-player",
+   "name": "1.2.4 · Mini player",
+   "was": "1.2.4",
+   "why": "the Mini is a level-4 component (U4B)",
+   "proposal": "AT-270"
   }
  ],
  "renamed": [
@@ -23851,7 +23531,13 @@
   }
  ],
  "moved": [
-  {"what": "Panel glass", "from": "1.2.1", "to": "1.2.2", "id": "app.design-system.looks.panel-glass", "proposal": "U-CL KIT-U1 (D4)"},
+  {
+   "what": "Panel glass",
+   "from": "1.2.1",
+   "to": "1.2.2",
+   "id": "app.design-system.looks.panel-glass",
+   "proposal": "U-CL KIT-U1 (D4)"
+  },
   {
    "what": "The wall's parts",
    "from": "3.1",
@@ -24459,6 +24145,710 @@
    "fromId": "library.media-looks.the-video-player-s-options",
    "id": "app.design-system.media-kit",
    "proposal": "MD-31"
+  },
+  {
+   "what": "Fonts",
+   "from": "1.2.3",
+   "to": "1.2.1",
+   "id": "app.design-system.fonts",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Text steps",
+   "from": "1.2.3",
+   "to": "1.2.1",
+   "id": "app.design-system.primitives.text-steps",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Type roles",
+   "from": "1.2.3",
+   "to": "1.2.1",
+   "id": "app.design-system.primitives.type-roles",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "UI icons",
+   "from": "1.2.3",
+   "to": "1.2.1",
+   "id": "app.design-system.ui-icons",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "UI icons › Animated",
+   "from": "1.2.3",
+   "to": "1.2.1",
+   "id": "app.design-system.ui-icons.animate",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "UI icons › To the screen and On the wall",
+   "from": "1.2.3",
+   "to": "1.2.1",
+   "id": "app.design-system.ui-icons.screen-wall-pair",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Playful's doodles in UI icons",
+   "from": "1.2.3",
+   "to": "1.2.1",
+   "id": "app.design-system.playful-s-doodles-in-ui-icons",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Shapes",
+   "from": "1.2.3",
+   "to": "1.2.1",
+   "id": "app.design-system.primitives.shapes",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Playful frames",
+   "from": "1.2.3",
+   "to": "1.2.1",
+   "id": "app.design-system.primitives.playful-frames",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Type roles › Highlight",
+   "from": "1.2.4",
+   "to": "1.2.1",
+   "id": "app.design-system.ui-components.type-highlight",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Tab glass",
+   "from": "1.2.1",
+   "to": "1.2.1",
+   "fromId": "app.design-system.looks.tab-glass",
+   "id": "app.design-system.looks.sheet-glass",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Glass material",
+   "from": "1.2.1",
+   "to": "1.2.2",
+   "fromId": "app.design-system.looks.glass-material",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "The seven roles",
+   "from": "1.2.1",
+   "to": "1.2.4",
+   "fromId": "app.design-system.looks.seven-roles",
+   "id": "app.design-system.elements.group-about",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Group colour, About",
+   "from": "1.2.14",
+   "to": "1.2.1",
+   "id": "app.design-system.elements.group-about",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Group colour, Stories",
+   "from": "1.2.14",
+   "to": "1.2.1",
+   "id": "app.design-system.elements.group-stories",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Group colour, Media",
+   "from": "1.2.14",
+   "to": "1.2.1",
+   "id": "app.design-system.elements.group-media",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Group colour, Games",
+   "from": "1.2.14",
+   "to": "1.2.1",
+   "id": "app.design-system.elements.group-play",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Group colour, Visit",
+   "from": "1.2.14",
+   "to": "1.2.1",
+   "id": "app.design-system.elements.group-visit",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Bright light",
+   "from": "1.2.1",
+   "to": "1.2.2",
+   "id": "app.design-system.looks.bright-light",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Shadows",
+   "from": "1.2.1",
+   "to": "1.2.2",
+   "id": "app.design-system.looks.shadows",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Glass opacity",
+   "from": "1.2.1",
+   "to": "1.2.2",
+   "id": "app.design-system.looks.glass-opacity",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Sheet glass",
+   "from": "1.2.1",
+   "to": "1.2.2",
+   "id": "app.design-system.looks.sheet-glass",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Stacked sheet glass",
+   "from": "1.2.1",
+   "to": "1.2.2",
+   "id": "app.design-system.looks.stacked-sheet-glass",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Media glass",
+   "from": "1.2.1",
+   "to": "1.2.2",
+   "id": "app.design-system.looks.media-glass",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Stage glass",
+   "from": "1.2.1",
+   "to": "1.2.2",
+   "id": "app.design-system.looks.stage-glass",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Panels",
+   "from": "1.2.7",
+   "to": "1.2.2",
+   "fromId": "app.design-system.panels.panels",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Each panel's picks",
+   "from": "1.2.7",
+   "to": "1.2.2",
+   "fromId": "app.design-system.panels.picks",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Panel · States",
+   "from": "1.2.7",
+   "to": "1.2.2",
+   "fromId": "app.design-system.panels.cta",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Panel · Top row inset",
+   "from": "1.2.7",
+   "to": "1.2.5",
+   "fromId": "app.design-system.panels.top-row-inset",
+   "id": "app.design-system.ui-components",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Materials",
+   "from": "1.2.10",
+   "to": "1.2.2",
+   "fromId": "app.design-system.materials.materials",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Surfaces",
+   "from": "1.2.10",
+   "to": "1.2.2",
+   "fromId": "app.design-system.primitives.surfaces",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "+ New material",
+   "from": "1.2.10",
+   "to": "1.2.2",
+   "fromId": "app.design-system.materials.new",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Volume",
+   "from": "1.2.10",
+   "to": "1.2.2",
+   "fromId": "app.design-system.materials.glass-volume",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Cloud",
+   "from": "1.2.10",
+   "to": "1.2.2",
+   "fromId": "app.design-system.materials.glass-cloud",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Cloud from",
+   "from": "1.2.10",
+   "to": "1.2.2",
+   "fromId": "app.design-system.materials.glass-cloud-from",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Cloud to",
+   "from": "1.2.10",
+   "to": "1.2.2",
+   "fromId": "app.design-system.materials.glass-cloud-to",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Cloud drift",
+   "from": "1.2.10",
+   "to": "1.2.2",
+   "fromId": "app.design-system.materials.glass-drift",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Control edges",
+   "from": "1.2.1",
+   "to": "1.2.3",
+   "id": "app.design-system.looks.control-edges",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Balloon › Outline",
+   "from": "1.2.10",
+   "to": "1.2.3",
+   "fromId": "app.design-system.materials.balloon-outline",
+   "id": "app.design-system.lines",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Balloon › Line normal",
+   "from": "1.2.10",
+   "to": "1.2.3",
+   "fromId": "app.design-system.materials.balloon-line-thin",
+   "id": "app.design-system.lines",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Balloon › Line bold",
+   "from": "1.2.10",
+   "to": "1.2.3",
+   "fromId": "app.design-system.materials.balloon-line-thick",
+   "id": "app.design-system.lines",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Aurora",
+   "from": "1.2.10",
+   "to": "1.2.5",
+   "id": "app.design-system.materials.glass-aurora",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Live light",
+   "from": "1.2.10",
+   "to": "1.2.5",
+   "id": "app.design-system.materials.live-light",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Balloon › Volume",
+   "from": "1.2.10",
+   "to": "1.2.5",
+   "fromId": "app.design-system.materials.balloon-volume",
+   "id": "app.design-system.messages-guide.balloon-body",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Balloon › Category dot on names",
+   "from": "1.2.10",
+   "to": "1.2.5",
+   "fromId": "app.design-system.materials.balloon-catdot",
+   "id": "app.design-system.messages-guide.balloon-body",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Balloon › Tape on the card",
+   "from": "1.2.10",
+   "to": "1.2.5",
+   "fromId": "app.design-system.materials.balloon-tape",
+   "id": "app.design-system.messages-guide.balloon-tape",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Balloon › Sign post on a place",
+   "from": "1.2.10",
+   "to": "1.2.5",
+   "fromId": "app.design-system.materials.balloon-post",
+   "id": "app.design-system.messages-guide.pin-face",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Components",
+   "from": "1.2.4",
+   "to": "1.2.5",
+   "fromId": "app.design-system.components",
+   "id": "app.design-system.ui-components",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Navigation bar",
+   "from": "1.2.4",
+   "to": "1.2.5",
+   "fromId": "app.design-system.ui-components.components-navigation-bar",
+   "id": "app.design-system.bars-rows.navbar-body",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Pointer",
+   "from": "1.2.4",
+   "to": "1.2.5",
+   "fromId": "app.design-system.ui-components.components-pointer",
+   "id": "app.design-system.messages-guide.pin-face",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Card",
+   "from": "1.2.4",
+   "to": "1.2.5",
+   "fromId": "app.design-system.ui-components.components-card",
+   "id": "app.design-system.messages-guide.choice",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Buttons › Selected › Form",
+   "from": "1.2.4",
+   "to": "1.2.4",
+   "fromId": "app.design-system.ui-components.buttons-selected-form",
+   "id": "app.design-system.elements.disc-chosen",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Chevron",
+   "from": "1.2.4",
+   "to": "1.2.4",
+   "fromId": "app.design-system.ui-components.chevron",
+   "id": "app.design-system.elements.chevron-accent",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Point marker",
+   "from": "1.2.4",
+   "to": "1.2.4",
+   "fromId": "app.design-system.ui-components.point-marker",
+   "id": "app.design-system.elements.disc-point",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Kinds",
+   "from": "1.2.4",
+   "to": "1.2.5",
+   "fromId": "app.design-system.ui-components.kinds",
+   "id": "app.design-system.ui-components",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Material",
+   "from": "1.2.4",
+   "to": "1.2.5",
+   "fromId": "app.design-system.ui-components.material",
+   "id": "app.design-system.ui-components",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Label type",
+   "from": "1.2.4",
+   "to": "1.2.5",
+   "fromId": "app.design-system.ui-components.label-type",
+   "id": "app.design-system.ui-components",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Configured",
+   "from": "1.2.4",
+   "to": "1.2.5",
+   "fromId": "app.design-system.ui-components.configured",
+   "id": "app.design-system.ui-components",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Effects",
+   "from": "1.2.4",
+   "to": "1.2.7",
+   "fromId": "app.design-system.ui-components.effects",
+   "id": "app.design-system.motion",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Text field and search box › Lines",
+   "from": "1.2.4",
+   "to": "1.2.4",
+   "fromId": "app.design-system.ui-components.field-lines",
+   "id": "app.design-system.elements.field-content",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Text field and search box › Field button",
+   "from": "1.2.4",
+   "to": "1.2.4",
+   "fromId": "app.design-system.ui-components.filter-field",
+   "id": "app.design-system.elements.field-button",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Text field and search box",
+   "from": "1.2.4",
+   "to": "1.2.4",
+   "fromId": "app.design-system.ui-components.field",
+   "id": "app.design-system.elements.field-content",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Segmented › Size",
+   "from": "1.2.4",
+   "to": "1.2.4",
+   "fromId": "app.design-system.ui-components.segmented-size",
+   "id": "app.design-system.elements.segmented-well",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Timeline",
+   "from": "1.2.4",
+   "to": "1.2.5",
+   "fromId": "app.design-system.ui-components.timeline",
+   "id": "app.design-system.bars-rows.subrow-day",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Mini player",
+   "from": "1.2.4",
+   "to": "1.2.5",
+   "fromId": "app.design-system.ui-components.mini-player",
+   "id": "app.design-system.messages-guide.mini-body",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Bars and rows",
+   "from": "1.2.15",
+   "to": "1.2.5",
+   "fromId": "app.design-system.bars-rows",
+   "id": "app.design-system.ui-components",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Messages and Guide",
+   "from": "1.2.16",
+   "to": "1.2.5",
+   "fromId": "app.design-system.messages-guide",
+   "id": "app.design-system.ui-components",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Formats · the tablet layout",
+   "from": "1.2.1",
+   "to": "1.2.6",
+   "id": "app.design-system.looks.formats-the-tablet-layout",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Panel bar",
+   "from": "1.2.4",
+   "to": "1.2.6",
+   "id": "app.design-system.ui-components.panel-bar",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "The path (read only)",
+   "from": "1.2.4",
+   "to": "1.2.6",
+   "id": "app.design-system.ui-components.the-path",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Item bar",
+   "from": "1.2.4",
+   "to": "1.2.6",
+   "id": "app.design-system.ui-components.item-bar",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "States › Empty",
+   "from": "1.2.4",
+   "to": "1.2.6",
+   "id": "app.design-system.ui-components.states-empty",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Countdown pill",
+   "from": "1.2.4",
+   "to": "1.2.6",
+   "id": "app.design-system.ui-components.countdown-pill",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Sheet › Free height",
+   "from": "1.2.4",
+   "to": "1.2.6",
+   "id": "app.design-system.ui-components.sheet-free-height",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "The card-only parts",
+   "from": "1.2.4",
+   "to": "1.2.6",
+   "id": "app.design-system.the-card-only-parts",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Map",
+   "from": "1.2.4",
+   "to": "1.2.6",
+   "id": "app.design-system.components-map",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Effect per role",
+   "from": "1.2.9",
+   "to": "1.2.7",
+   "id": "app.design-system.effect-defaults.per-role",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Avatar button",
+   "from": "1.2.4",
+   "to": "1.2.7",
+   "id": "app.design-system.ui-components.avatar-button",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Show frame",
+   "from": "1.2.4",
+   "to": "1.2.7",
+   "id": "app.design-system.ui-components.show-frame",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Demo hand",
+   "from": "1.2.4",
+   "to": "1.2.7",
+   "id": "app.design-system.ui-components.demo-hand",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Effect defaults",
+   "from": "1.2.9",
+   "to": "1.2.7",
+   "fromId": "app.design-system.effect-defaults",
+   "id": "app.design-system.motion",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Voice recorder",
+   "from": "1.2.4",
+   "to": "1.2.9",
+   "id": "app.design-system.ui-components.voice-recorder",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Read-along",
+   "from": "1.2.4",
+   "to": "1.2.9",
+   "id": "app.design-system.ui-components.read-along",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Elements (fonts, type, icons, shapes)",
+   "from": "1.2.3",
+   "to": "1.2.1",
+   "fromId": "app.design-system.primitives",
+   "id": "app.design-system.looks",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Panels",
+   "from": "1.2.7",
+   "to": "1.2.2",
+   "fromId": "app.design-system.panels",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Materials",
+   "from": "1.2.10",
+   "to": "1.2.2",
+   "fromId": "app.design-system.materials",
+   "id": "app.design-system.surfaces",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Lines and light → Level 2 · Lines and light",
+   "from": "1.2.13",
+   "to": "1.2.3",
+   "id": "app.design-system.lines",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Elements → Level 3 · Elements",
+   "from": "1.2.14",
+   "to": "1.2.4",
+   "id": "app.design-system.elements",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Components → Level 4 · Components",
+   "from": "1.2.4",
+   "to": "1.2.5",
+   "id": "app.design-system.ui-components",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Page templates → Level 5 · Pages and templates",
+   "from": "1.2.8",
+   "to": "1.2.6",
+   "id": "app.design-system.templates",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Effects → Effects and motion",
+   "from": "1.2.5",
+   "to": "1.2.7",
+   "id": "app.design-system.motion",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "In the world → In the world",
+   "from": "1.2.11",
+   "to": "1.2.8",
+   "id": "app.design-system.in-the-world",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Media kit → Media kit",
+   "from": "1.2.12",
+   "to": "1.2.9",
+   "id": "app.design-system.media-kit",
+   "proposal": "AT-270"
+  },
+  {
+   "what": "Lab tools → Lab tools",
+   "from": "1.2.6",
+   "to": "1.2.10",
+   "id": "app.design-system.lab-tools",
+   "proposal": "AT-270"
   }
  ],
  "labTodos": [
@@ -25065,17 +25455,17 @@
  ],
  "counts": {
   "tabs": 10,
-  "nodes": 106,
-  "rows": 976,
+  "nodes": 105,
+  "rows": 1056,
   "rowsAddedFromLog": 96,
-  "decided": 873,
+  "decided": 954,
   "unityOnly": 38,
-  "later": 65,
+  "later": 64,
   "itemLists": 17,
   "shown": {
-   "built": 35,
-   "built (part)": 28,
-   "planned": 34,
+   "built": 36,
+   "built (part)": 27,
+   "planned": 33,
    "later": 6,
    "LAB": 3
   },
@@ -25086,7 +25476,13 @@
  "retiredNumbers": [
   "0.9",
   "1.3.5",
-  "2.6"
+  "2.6",
+  "1.2.11",
+  "1.2.12",
+  "1.2.13",
+  "1.2.14",
+  "1.2.15",
+  "1.2.16"
  ],
  "keysWithoutRow": [
   {

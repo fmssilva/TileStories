@@ -1403,7 +1403,9 @@
     --ts-aurora-light: rgba(0, 0, 0, 0);
     --ts-aurora-light-2: rgba(0, 0, 0, 0);
     --ts-picture-dim: rgba(0, 0, 0, 0);
-    --ts-wall-mark: var(--ts-pal-glass-orange-400);
+    /* U-CL KIT-U5 (AT-269): the CTA gold's one home (1.2.1 Base > Global colours) */
+    --ts-cta-gold: var(--ts-pal-glass-orange-400);
+    --ts-wall-mark: var(--ts-cta-gold);
     --ts-wall-string: var(--ts-on-scrim);
     --ts-wall-route: var(--ts-wall-mark);
     --ts-wall-route-ink: var(--ts-ink);
@@ -2392,7 +2394,8 @@
     --ts-aurora-light: rgba(139, 92, 246, 0.2);
     --ts-aurora-light-2: rgba(56, 189, 248, 0.09);
     --ts-picture-dim: rgba(0, 0, 0, 0.08);
-    --ts-wall-mark: var(--ts-pal-glass-orange-400);
+    --ts-cta-gold: var(--ts-pal-glass-orange-400);
+    --ts-wall-mark: var(--ts-cta-gold);
     --ts-wall-string: var(--ts-on-scrim);
     --ts-wall-route: var(--ts-wall-mark);
     --ts-wall-route-ink: var(--ts-ink);
@@ -2573,7 +2576,8 @@
     --ts-chip-disc: 28px;
     --ts-chip-disc-pad: 6px;
     --ts-chip-disc-inset: 6px;
-    --ts-navbar-height: 64;
+    /* AT-267 (U-CL KIT-U4A, fixed in KIT-U5): the bar is 56 pt in every look (valores.md); the Lab still says 64 */
+    --ts-navbar-height: 56;
     --ts-navbar-disc-raised: 48;
     /* AT-168 the Navigation bar's chosen pill, inset in its cell (TsNavBar; was NavTokens.uss' own) */
     --ts-navbar-pill-inset: 3;
@@ -2618,7 +2622,7 @@
     --ts-topbar-over-media: rgba(14, 12, 10, 0.94);
     --ts-topbar-sheen: rgba(255, 255, 255, 0.9);
     --ts-topbar-line: rgba(0, 0, 0, 0);
-    --ts-cta-halo: var(--ts-pal-glass-orange-400);
+    --ts-cta-halo: var(--ts-cta-gold);
     --ts-app-glass-edge: rgba(0, 0, 0, 0);
     --ts-button-glass: rgba(251, 250, 247, 0.92);
     --ts-glass-nested: rgba(255, 254, 251, 0.96);
@@ -2778,7 +2782,7 @@
     --ts-topbar-over-media: rgba(14, 12, 10, 0.94);
     --ts-topbar-sheen: rgba(255, 255, 255, 0.1);
     --ts-topbar-line: rgba(226, 216, 198, 0.6);
-    --ts-cta-halo: var(--ts-pal-glass-orange-400);
+    --ts-cta-halo: var(--ts-cta-gold);
     --ts-result-fill: rgba(226, 216, 198, 0.12);
     --ts-accent-shine: rgb(255, 255, 255);
     --ts-live-light-1: rgb(242, 181, 68);
@@ -3040,7 +3044,7 @@
     --ts-glass-panel: rgba(251, 250, 247, 0.895);
     --ts-top-fade: var(--ts-pal-balloons-stone-50);
     --ts-topbar-line: rgba(0, 0, 0, 0);
-    --ts-cta-halo: var(--ts-pal-glass-orange-400);
+    --ts-cta-halo: var(--ts-cta-gold);
     --ts-nested-line: rgba(27, 20, 70, 0.6);
     --ts-button-glass: rgba(251, 250, 247, 0.92);
     --ts-glass-nested: rgba(255, 254, 251, 0.96);

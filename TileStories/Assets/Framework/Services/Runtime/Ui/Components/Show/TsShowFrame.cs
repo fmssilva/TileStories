@@ -1,4 +1,4 @@
-// The App tab's «Show frame» (1.2.4; DC-173, DC-174, DC-196, DC-210): four L camera corners round what is shown, 3 pt in the CTA gold
+// The App tab's «Show frame» (1.2.7; DC-173, DC-174, DC-196, DC-210): four L camera corners round what is shown, 3 pt in the CTA gold
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;

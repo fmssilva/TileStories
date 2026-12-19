@@ -12,7 +12,7 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Filter and View rows of 1.2.12 Animate on the real window (MD-255, 265).
+    // Filter and View rows of 1.2.9 Animate on the real window (MD-255, 265).
     //   The framework's value until set, one field, one Undo step.
     //   The wall's 3.1.8 inherits the App tab's, sets its own over it, and Reset inherits again.
     [Category("Media")]

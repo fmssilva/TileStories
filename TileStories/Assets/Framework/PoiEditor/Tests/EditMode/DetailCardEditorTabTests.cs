@@ -28,8 +28,6 @@ namespace TileStories.Editor.Tests
         [TearDown]
         public void TearDown() => _window?.Close();
 
-        // - the shipped wall with the framework navigation: the Navigation rows are measured on their defaults, never on the demo
-        //   wall's own preset
         protected static WallConfigData ShippedConfig() => ShippedWall.WithFrameworkNavigation();
 
         protected static WallConfigData TwoPoiConfig()
@@ -53,9 +51,6 @@ namespace TileStories.Editor.Tests
             foldouts[poiId] = true;
         }
 
-        // ---------------- P4.4b: the two modes and the block frame's rows ----------------
-
-        // Every (i) the next repaint draws, by its title
         protected IEnumerator HelpTitlesDrawn(List<(string Title, Rect Rect)> drawn)
         {
             drawn.Clear();
@@ -69,9 +64,6 @@ namespace TileStories.Editor.Tests
 
         protected IEnumerable<string> Titles() => Sections().Select(s => POIEditorToolWindow.ItemLocalizedValue(s, "title", "en"));
 
-        // ---------------- field visibility (_3.1 step 15.1) ----------------
-
-        // Every probe this repaint drew, from scratch: a row that is no longer drawn must not be found in an older repaint's rects
         protected IEnumerator Redraw()
         {
             _window.ScreenRects.Clear();
@@ -80,18 +72,12 @@ namespace TileStories.Editor.Tests
 
         protected bool Drawn(string probeKey) => _window.ScreenRects.ContainsKey(probeKey);
 
-        // A pick in a popup, through the window's own mutation scope (the native popup menu cannot be clicked; a real pick runs the same setter)
         protected void Pick(Action edit) =>
             typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor, new object[] { edit, false });
-
-        // ---------------- collapsed-row summary (_3.1 step 15.1; its words: BlockSummaryRule, CompactRowRuleTests) ----------------
 
         protected static BlockFieldValue Text(string key, params (string lang, string value)[] texts) =>
             new() { key = key, text = texts.Select(t => new ScopeCell(t.lang, t.value)).ToList() };
 
-        // ---------------- BlockRef fields (_3.2 step 4) ----------------
-
-        // A text block of poi_1's card with `words` (its Card Content summary)
         protected static BlockInstanceData TextBlock(string key, string words)
         {
             var block = new BlockInstanceData { key = key, kind = BuiltInBlocks.RichTextKind, variant = BuiltInBlocks.RichTextPlain, display = CardOptions.DisplayInline };
@@ -99,7 +85,6 @@ namespace TileStories.Editor.Tests
             return block;
         }
 
-        // An Actions row that opens `target`
         protected static BlockItemData OpenBlockRow(string target)
         {
             var row = new BlockItemData();
@@ -113,8 +98,6 @@ namespace TileStories.Editor.Tests
 
         protected List<BlockItemData> Swatches() =>
             _window.Config.pois[0].card.blocks[0].fields.Single(f => f.key == BuiltInBlocks.SwatchesItemsField).items;
-
-        // ---------------- warnings on blocks that show ----------------
 
         protected static BlockInstanceData ActionsWithRows(string variant, int rows)
         {
@@ -130,8 +113,6 @@ namespace TileStories.Editor.Tests
             return block;
         }
 
-        // A real drag-and-drop of a project file onto a probed control: DragUpdated then DragPerform at its centre, with the
-        // file in DragAndDrop, exactly the events a person dragging from the Project window sends
         protected IEnumerator DropOnto(string probeKey, UnityEngine.Object file)
         {
             _window.BringIntoView(probeKey);
@@ -147,7 +128,6 @@ namespace TileStories.Editor.Tests
 
         protected const string MediaFolder = "LivingRoom/CardMedia";
 
-        // The (i) titles one Repaint of the Navigation section draws, top to bottom (each row draws its (i) on its own line)
         protected IEnumerator DrawnInfoTitles(List<(string Title, Rect Rect)> into)
         {
             into.Clear();
@@ -207,25 +187,16 @@ namespace TileStories.Editor.Tests
         protected static readonly string[] ForbiddenTerms =
         {
             ".md", ".cs", "_3.", "_5.1", "LivingRoom", "lamp", "Lamp", "painting", "PoiCardHost", "BlockStackBuilder",
-            // - "Open Gallery" is a real button of the tab, so the word is allowed; the scene's and the harness's own names are not
             "card_settings", "CardOptions", "Assets/", "CardGallery",
         };
-
-        // ---------------- the developer-only demo card and the gallery (_3.1 step 12) ----------------
 
         protected void InMutationScope(Action edit) =>
             typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor, new object[] { edit, false });
     }
 
-    // The POI Editor's third tab, "Detail Card", and Specific Marker > "Card Content" (_3.1 section 8), on the REAL
-    // window (PoiEditorWindowHost): real clicks, real typing, real Ctrl+Z / Ctrl+Y through the window's own config
-    // history. Every card_settings field is walked by reflection; the texts and the field drawers are guarded so a
-    // new kind or a new field cannot slip in without help or without an Editor row.
     [Category("PoiEditor")]
     public class DetailCardEditorTabTests : DetailCardEditorTabFixture
     {
-        // ---------------- the tab ----------------
-
         [UnityTest]
         public IEnumerator TheDetailCardTab_DrawsCardContainerAndBlockLibrary_OnTheShippedWall()
         {
@@ -256,7 +227,6 @@ namespace TileStories.Editor.Tests
             yield return _window.PressRedo();
             Assert.IsFalse(_window.Config.card_settings.container.dismiss_on_tap_outside, "Ctrl+Y");
 
-            // a real drag along the slider track, from near its right end far to the left
             Rect row = _window.RectOf("Half Height Max");
             float y = row.center.y, startX = row.xMax - 70f;
             int steps = _window.UndoStepsLeft;
@@ -339,7 +309,6 @@ namespace TileStories.Editor.Tests
                         else if (c.FieldType == typeof(float)) edits.Add((c.Name, s => c.SetValue(s.container, 0.3f)));
                         else if (c.FieldType == typeof(string)) edits.Add((c.Name, s => c.SetValue(s.container, c.Name switch
                         {
-                            // - another stop than the wall's own (the shipped wall may open at either)
                             "open_stop" => (string)c.GetValue(s.container) == CardOptions.StopHalf ? CardOptions.StopPeek : CardOptions.StopHalf,
                             "full_height" => CardOptions.FullHeightCameraStrip,
                             "top_band" => CardOptions.TopBandGlass,
@@ -386,9 +355,6 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // ---------------- Texts check (8.3) ----------------
-
-        // The read-only list: a line per language (words n of m), then each word with no text by its place; it writes nothing
         [UnityTest]
         public IEnumerator TextsCheck_CountsTheWordsPerLanguage_ListsEachWordWithNoTextByItsPlace_AndWritesNothing()
         {
@@ -397,7 +363,6 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
             var check = _window.Editor.TextsCheck();
             CollectionAssert.AreEqual(new[] { "EN", "PT" }, check.Counts.Select(c => c.Split(' ')[0]).ToArray(), "one line per language of the wall");
-            // - one word is empty by the Lab's own design (the show's opening line: Expert has none), in each language
             foreach (string line in check.Counts)
             {
                 var m = System.Text.RegularExpressions.Regex.Match(line, @"^[A-Z]{2} \u00B7 words (\d+) of (\d+)$");
@@ -413,7 +378,6 @@ namespace TileStories.Editor.Tests
             _window.RectOf("Texts check#0");
             Assert.IsFalse(_window.Unsaved, "drawing the list writes nothing");
 
-            // - a language nobody wrote a word in: every word is missing there, named by its place, never by a key
             _window.Config.langs = WallLanguageRule.Of("en", "pt", "es");
             yield return _window.WaitForRepaint();
             var spanish = _window.Editor.TextsCheck();
@@ -426,8 +390,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(spanish.Missing.Any(l => l.Contains(CardStrings.Keys.FunFactLabel) || l.Contains("s5top")), "a word is named by where it shows: no key, no part id");
             Assert.IsFalse(_window.Unsaved, "still nothing written by the list");
         }
-
-        // ---------------- Block Library ----------------
 
         [UnityTest]
         public IEnumerator TheBlockLibrary_NeverWritesByDrawing_TheHeaderIsLocked_AndAnEditMakesItsRow()
@@ -443,7 +405,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(_window.Config.card_settings.kinds, "the Header's Enabled is locked: a real click changes nothing");
             Assert.IsFalse(_window.Unsaved);
 
-            // the Default Variant popup's write path, inside the window's own mutation scope
             typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor, new object[]
                 { (Action)(() => _window.Editor.SetBlockLibraryVariant(BuiltInBlocks.HeaderKind, BuiltInBlocks.HeaderCompact)), false });
             Assert.AreEqual(1, _window.Config.card_settings.kinds.Count, "the first edit makes the row");
@@ -453,8 +414,6 @@ namespace TileStories.Editor.Tests
             yield return _window.PressUndo();
             CollectionAssert.IsEmpty(_window.Config.card_settings.kinds, "Ctrl+Z removes the row again");
         }
-
-        // ---------------- Card Content ----------------
 
         [UnityTest]
         public IEnumerator CardContent_RealClicksAndTyping_AddWriteReorderDelete_EachUndoable()
@@ -491,7 +450,6 @@ namespace TileStories.Editor.Tests
             yield return _window.PressRedo();
             Assert.AreEqual("Keep", POIEditorToolWindow.LocalizedValue(_window.Config.pois[0].card.blocks[0], "title", "en"), "Ctrl+Y twice");
 
-            // a second header: kept in Card Content, flagged as not shown -- first for its empty title, then as a second header
             _window.Click("Card add block#0");
             yield return _window.WaitForRepaint();
             poi = _window.Config.pois[0];
@@ -501,7 +459,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(BlockStackBuilder.SkipReason.MissingRequired, skipped.Reason, "an empty required field is reported first");
             Assert.AreEqual("Not shown: Title is empty in every language.",
                 POIEditorToolWindow.CardBlockSkipText(skipped.Reason, BuiltInBlocks.Header.Field(skipped.FieldKey)), "the row names the field by its label");
-            // - two open headers reach below the window's visible edge: scroll to the second one's title first, as a person would
             yield return _window.ScrollTo("Block field title en#1");
             yield return _window.ReplaceText("Block field title en#1", "Gate");
             yield return _window.ClickAway();
@@ -545,8 +502,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("Puerta", POIEditorToolWindow.LocalizedValue(_window.Config.pois[0].card.blocks[0], "subtitle", "es"));
         }
 
-        // _3.3 P4.4a: a header in the Image Parallax look draws its Hero Motion row with its (i) on the real window (the generic drawer, from
-        // the kind's definition), after its Picture and only for that look; drawing it writes nothing
         [UnityTest]
         public IEnumerator TheHeroMotionRow_ShowsForImageParallaxOnly_WithItsHelp()
         {
@@ -579,8 +534,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.DoesNotContain(drawn.Select(d => d.Title).ToList(), "Hero Motion", "Text Only: no picture, no Hero Motion");
         }
 
-        // DC-296: the header's Scroll Depth (Words Lift Away | Off) draws with its (i) on the real window, right after Hero Motion in
-        // the Image Parallax look and in the plain Text Only look too; drawing it writes nothing
         [UnityTest]
         public IEnumerator TheScrollDepthRow_ShowsAfterHeroMotion_WithItsHelp()
         {
@@ -609,8 +562,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.Contains(drawn.Select(d => d.Title).ToList(), "Scroll Depth", "Text Only: the words still lift");
         }
 
-        // Detail Card > Card Container on the REAL window: the mode a visitor starts on is no row of the card any more (its one row is
-        // App > 1.2.1 Looks, EditorRowDrawersTests; 4.1 holds the reference), and a new wall starts light
         [UnityTest]
         public IEnumerator CardContainer_DrawsNoDefaultModeRow_TheModeAVisitorStartsOnIsTheDesignSystems()
         {
@@ -626,8 +577,6 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(typeof(CardSettings).GetField("default_mode"), "the card's settings hold no mode");
         }
 
-        // Detail Card > Card Container on the REAL window (_3.3 S4a): the Full Height row and its (i) are drawn, drawing writes nothing, a pick of
-        // Leave A Camera Strip is an edit, Ctrl+Z gives To The Top back
         [UnityTest]
         public IEnumerator TheFullHeightRow_IsDrawnWithItsHelp_APickIsAnEdit_AndCtrlZUndoesIt()
         {
@@ -648,8 +597,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardOptions.FullHeightTop, _window.Config.card_settings.container.full_height, "Ctrl+Z: To The Top again");
         }
 
-        // Specific Marker > Card Content on the REAL window: an open block draws the Emphasis row with its (i) after its Display; a pick of
-        // Quiet is an edit the block keeps, Ctrl+Z gives Normal back
         [UnityTest]
         public IEnumerator TheEmphasisRow_IsDrawnOnAnOpenBlock_APickIsAnEdit_AndCtrlZUndoesIt()
         {
@@ -674,8 +621,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardOptions.EmphasisNormal, BlockFrame.EmphasisOf(_window.Config.pois[0].card.blocks[0].emphasis), "Ctrl+Z: normal again");
         }
 
-        // P4.4b part 2 on the REAL window: a picture header whose title needs 3+ lines on a phone draws the notice under the block; REAL typing
-        // of a shorter title clears it, and Ctrl+Z brings it back
         [UnityTest]
         public IEnumerator AHeroTitleOfThreeLines_DrawsTheNotice_RealTypingOfAShorterTitleClearsIt_AndCtrlZBringsItBack()
         {
@@ -704,14 +649,11 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(Drawn("Card block warning#0"), "Ctrl+Z: the long title and its notice are back");
         }
 
-        // ---------------- Items rows (a repeater field) ----------------
-
         [UnityTest]
         public IEnumerator ItemsRows_RealClicksAddTypeReorderDelete_EachUndoable_AndDrawingNeverWrites()
         {
             var config = TwoPoiConfig();
             config.pois[0].card.blocks.Add(new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.RichTextKind, variant = BuiltInBlocks.RichTextSections });
-            // - one language keeps every row inside the host window (rows per language: EveryLanguage_GetsItsOwnRow)
             config.langs = WallLanguageRule.Of("en");
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
             OpenPoiCardContent("poi_1");
@@ -755,8 +697,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("After 1755 it was rebuilt.", reader.ItemText(reader.Items(BuiltInBlocks.RichTextSectionsField)[0], "body"), "the card reads what was typed");
         }
 
-        // ---------------- Choice fields ----------------
-
         [UnityTest]
         public IEnumerator AChoiceField_IsAPopupOfTheOptionLabels_DrawingNeverWrites_AStaleValueIsKept_AndAPickIsUndoable()
         {
@@ -781,7 +721,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "(none)", "Verified", "Draft", "checked (missing)" }, labels, "the Editor shows labels, never the stored words");
             CollectionAssert.AreEqual(new[] { "(none)", "Verified", "Draft" }, POIEditorToolWindow.BlockChoiceOptions(field, "draft").Labels, "a valid value adds nothing");
 
-            // - the popup's write path, inside the window's own mutation scope (a real pick goes through the same setter)
             typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor, new object[]
                 { (Action)(() => POIEditorToolWindow.SetChoiceValue(_window.Config.pois[0].card.blocks[0], BuiltInBlocks.SourcesStatusField, "verified")), false });
             Assert.AreEqual("verified", new BlockFieldReader(_window.Config.pois[0].card.blocks[0], new WordAt("en", "expert")).Value(BuiltInBlocks.SourcesStatusField));
@@ -797,10 +736,8 @@ namespace TileStories.Editor.Tests
             Directory.CreateDirectory(dir);
             var config = TwoPoiConfig();
             config.langs = WallLanguageRule.Of("en");
-            // - a Place In AR block with a Height authored earlier (80 cm) and no Scale Mode: Real Size, the field's default
             var ar = new BlockInstanceData { key = "block_1", kind = BuiltInBlocks.PlaceInArKind, display = CardOptions.DisplayInline };
             ar.fields.Add(new BlockFieldValue { key = BuiltInBlocks.PlaceInArHeightField, number = 80f });
-            // - a Multiple Choice question whose first option has words and whose (unused) Statement Is True is ticked
             var question = new BlockItemData();
             question.fields.Add(new BlockItemFieldValue { key = "option_1", text = new List<ScopeCell> { new ScopeCell("en", "Stone") } });
             question.fields.Add(new BlockItemFieldValue { key = BuiltInBlocks.KnowledgeCheckIsTrueField, flag = true });
@@ -829,26 +766,22 @@ namespace TileStories.Editor.Tests
                 Assert.IsFalse(Drawn("Block item questions 0 is_true#1"), "Multiple Choice: no Statement Is True");
                 Assert.IsFalse(_window.Unsaved, "hiding rows writes nothing");
 
-                // - Scale Mode Height: its row appears with the value authored before
                 Pick(() => POIEditorToolWindow.SetChoiceValue(Ar(), BuiltInBlocks.PlaceInArScaleField, ArPlacementRule.ScaleHeightCm));
                 yield return Redraw();
                 Assert.IsTrue(Drawn("Block field height_cm#0"), "Height: the Height row appears");
                 Assert.IsFalse(Drawn("Block field marker_multiple#0"));
                 Assert.AreEqual(80f, HeightOf(Ar()), "showing 80 cm, the value it kept");
-                // - Marker Multiple: the other row instead
                 Pick(() => POIEditorToolWindow.SetChoiceValue(Ar(), BuiltInBlocks.PlaceInArScaleField, ArPlacementRule.ScaleMarkerMultiple));
                 yield return Redraw();
                 Assert.IsTrue(Drawn("Block field marker_multiple#0"));
                 Assert.IsFalse(Drawn("Block field height_cm#0"), "Marker Multiple: Height is hidden again");
                 Assert.AreEqual(80f, HeightOf(Ar()), "hidden, never cleared");
-                // - Ctrl+Z goes back to Height: the row and its value are there again
                 yield return _window.PressUndo();
                 yield return Redraw();
                 Assert.AreEqual(ArPlacementRule.ScaleHeightCm, POIEditorToolWindow.ChoiceValue(Ar(), BuiltInBlocks.PlaceInArScaleField), "Ctrl+Z");
                 Assert.IsTrue(Drawn("Block field height_cm#0"), "after Ctrl+Z the Height row is back");
                 Assert.AreEqual(80f, HeightOf(Ar()));
 
-                // - the Knowledge Check's look: Image Choice adds the pictures, True / False swaps the options for Statement Is True
                 Pick(() => Quiz().variant = BuiltInBlocks.KnowledgeCheckImageChoice);
                 yield return Redraw();
                 Assert.IsTrue(Drawn("Block item questions 0 image_1#1"), "Image Choice: Picture 1 appears");
@@ -866,7 +799,6 @@ namespace TileStories.Editor.Tests
                 Assert.IsTrue(Drawn("Block item questions 0 option_1 en#1"), "back to Multiple Choice: the option row is drawn again");
                 Assert.IsFalse(Drawn("Block item questions 0 is_true#1"));
 
-                // - Save, then load the file back through the window: every hidden value made the trip
                 typeof(POIEditorToolWindow).GetMethod("SaveAllToJson", Instance).Invoke(_window.Editor, null);
                 Assert.IsFalse(_window.Unsaved, "saved");
                 typeof(POIEditorToolWindow).GetMethod("LoadConfig", Instance).Invoke(_window.Editor, null);
@@ -882,11 +814,6 @@ namespace TileStories.Editor.Tests
             finally { Directory.Delete(dir, true); }
         }
 
-        // ---------------- the Display popup (_3.2 step 12: Expandable for every kind) ----------------
-
-        // Card Content on The Lamp in the real window: every block row but the Header's draws the Display popup (the header keeps the column's
-        // place, empty); the popup names its options; a pick of Expandable is an edit the card's builder draws as a compact row, Ctrl+Z
-        // undoes it; the (i) explains the three displays in ASCII
         [UnityTest]
         public IEnumerator TheDisplayPopup_IsOnEveryRowButTheHeaders_NamesItsOptions_AndExpandableIsUndoneByCtrlZ()
         {
@@ -938,9 +865,7 @@ namespace TileStories.Editor.Tests
                 Assert.LessOrEqual(style.CalcSize(new GUIContent(cut)).x, width, width + " pt: '" + cut + "' fits");
                 StringAssert.StartsWith(cut.Substring(0, cut.Length - 3), text, "a start of the text");
             }
-            // - the longest start that fits: one more character would not
             string best = POIEditorToolWindow.FitWithEllipsis(text, whole * 0.5f, style);
-            // - (a trailing space is trimmed before the dots, so step on until the start really grows)
             int length = best.Length - 3;
             string longer;
             do longer = text.Substring(0, ++length).TrimEnd() + "..."; while (longer == best);
@@ -967,7 +892,6 @@ namespace TileStories.Editor.Tests
             var style = EditorStyles.miniLabel;
             string first = POIEditorToolWindow.FirstLanguageOf(WallLanguageRule.Codes(config.langs));
 
-            // - the widest the screen lets the host be (the OS clamps it), then the default and the narrow window
             foreach (float width in new[] { _window.Width, 880f, 620f })
             {
                 yield return _window.Resize(width);
@@ -984,7 +908,6 @@ namespace TileStories.Editor.Tests
                 StringAssert.EndsWith("...", drawn, width + " pt: the long text is cut");
                 Assert.LessOrEqual(style.CalcSize(new GUIContent(drawn)).x, summary.width, width + " pt: and fits its column");
             }
-            // - the delete keeps its place: the summary column is reserved for an open row too
             Rect closedDelete = _window.RectOf("Card block delete#0");
             var foldouts = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_cardBlockFoldouts", Instance).GetValue(_window.Editor);
             foldouts["poi_1/block_1"] = true;
@@ -994,8 +917,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(closedDelete.xMin, _window.RectOf("Card block delete#0").xMin, 0.5f, "opening a row never moves its delete");
             Assert.IsFalse(_window.Unsaved, "a summary is drawing only");
         }
-
-        // ---------------- Default Media (_3.1 step 15.1, audit 15.D) ----------------
 
         [UnityTest]
         public IEnumerator DefaultMedia_EveryRowsInfoButton_SitsInTheSectionsInfoColumn_At880And620()
@@ -1010,14 +931,12 @@ namespace TileStories.Editor.Tests
             {
                 yield return _window.Resize(width);
                 yield return Redraw();
-                // - the section's (i) column: where the "Framework defaults" title row puts its (i) (the shared row's rule)
                 Rect column = _window.RectOf("Default media title help#0");
                 Assert.LessOrEqual(column.xMax, _window.RootScreen.x + width - rightMargin + 0.5f, width + " pt: the column is inside the window");
                 int rows = 0;
                 for (int i = 0; Drawn("Default media help#" + i); i++, rows++)
                 {
                     Rect help = _window.RectOf("Default media help#" + i);
-                    // - one physical pixel at 125 % is 0.8 pt: the (i) is the SAME column, not a nearby one
                     Assert.AreEqual(column.xMin, help.xMin, 0.5f, width + " pt: row " + (i + 1) + "'s (i) is in the section's (i) column");
                     Assert.AreEqual(column.width, help.width, 0.5f, "the same button");
                 }
@@ -1025,8 +944,6 @@ namespace TileStories.Editor.Tests
             }
             Assert.IsFalse(_window.Unsaved, "drawing the table writes nothing");
         }
-
-        // ---------------- Color fields ----------------
 
         [UnityTest]
         public IEnumerator AColourField_RealTypingOfAHexCode_TheCardShowsIt_AnInvalidOneIsKeptWithAWarning_AndCtrlZ()
@@ -1095,8 +1012,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(POIEditorToolWindow.FlagValue(_window.Config.pois[0].card.blocks[0], BuiltInBlocks.TimelineHighlightNowField), "Ctrl+Z unticks it");
         }
 
-        // ---------------- PoiRef fields ----------------
-
         [UnityTest]
         public IEnumerator APoiRefField_ListsThePointsByTheirListTitles_AStaleIdShowsAsMissing_APickIsUndoable_AndItselfWarns()
         {
@@ -1128,7 +1043,6 @@ namespace TileStories.Editor.Tests
             var skipped = BlockStackBuilder.Build(_window.Config.pois[0], _window.Config.card_settings, BlockRegistry.Shared, _window.Config.pois).Skipped.Single();
             Assert.AreEqual(BlockStackBuilder.SkipReason.NotForThisPoint, skipped.Reason, "a deleted point: not shown, with the kind's reason");
 
-            // - the popup's write path, inside the window's own mutation scope (a real pick goes through the same setter)
             typeof(POIEditorToolWindow).GetMethod("DrawConfigMutationScope", Instance).Invoke(_window.Editor, new object[]
                 { (Action)(() => POIEditorToolWindow.SetChoiceValue(_window.Config.pois[0].card.blocks[0], BuiltInBlocks.ComparePointsOtherField, blank.KeyAt(2))), false });
             var poi = _window.Config.pois[0];
@@ -1144,10 +1058,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("poi_9", POIEditorToolWindow.ChoiceValue(_window.Config.pois[0].card.blocks[0], BuiltInBlocks.ComparePointsOtherField), "Ctrl+Z");
         }
 
-        // Specific Marker > Card Content: an Open Block row's Opens Block is a popup of the OTHER blocks of the same card named the way
-        // their Card Content rows read; a key no block has any more is kept, shown as "(a deleted block)", and warned under the row by
-        // name, never by key; the popup's write path picks a block (the warning goes, the card draws the button), and Ctrl+Z brings the
-        // deleted pick and its warning back. A Show On The Wall row draws no Opens Block at all.
         [UnityTest]
         public IEnumerator ABlockRefField_ListsTheOtherBlocksByName_AStaleKeyIsKeptAndWarned_APickIsUndoable_AndCtrlZ()
         {
@@ -1181,7 +1091,6 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("(a deleted block)", warning);
             StringAssert.DoesNotContain("block_", warning);
 
-            // - the popup's write path, inside the window's own mutation scope (a native popup menu cannot be clicked; a real pick runs this setter)
             Pick(() => POIEditorToolWindow.SetItemChoiceValue(ActionsRowOfPoi1(0), BuiltInBlocks.ActionsTargetField, stale.KeyAt(2)));
             Assert.AreEqual("block_3", POIEditorToolWindow.ItemChoiceValue(ActionsRowOfPoi1(0), BuiltInBlocks.ActionsTargetField));
             Assert.IsTrue(_window.Unsaved);
@@ -1198,9 +1107,6 @@ namespace TileStories.Editor.Tests
             _window.RectOf("Block item actions 0 target warning#1");
         }
 
-        // The warning under a BlockRef names the block it points at the way Card Content does, for every reason the card leaves the jump out,
-        // on The Lamp's own blocks; The Lamp's two shipped Open Block rows lead somewhere and are not warned; and the repeated-action warning
-        // names an Open Block repeat's target
         [Test]
         public void TheBlockRefWarnings_NameTheBlockForEveryReason_TheLampsOwnRowsHaveNone_AndAnOpenBlockRepeatNamesItsTarget()
         {
@@ -1232,7 +1138,6 @@ namespace TileStories.Editor.Tests
                 EditorTextChecks.AssertAscii(text, key);
             }
 
-            // - a second button to the Listen player, in the circles block: the same shortcut twice
             var circles = lamp.card.blocks.Single(b => b.key == "block_17");
             circles.fields.Single(f => f.key == BuiltInBlocks.ActionsItemsField).items.Add(OpenBlockRow("block_55"));
             var repeats = RepeatedActionRule.Find(BlockStackBuilder.Build(lamp, config.card_settings, BlockRegistry.Shared, config.pois).Entries);
@@ -1245,8 +1150,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, POIEditorToolWindow.CardRepeatedActionWarnings(holder, repeats, lamp, languages).Count(w => w.Contains("\"Open Block\"")),
                 "the Sources button of block_18 opens another block: only the Listen shortcut repeats");
         }
-
-        // ---------------- Glossary ----------------
 
         [UnityTest]
         public IEnumerator Glossary_RealClicksAndTyping_AddATerm_TheCardLinksIt_AndCardContentWarnsAboutAMissingOne()
@@ -1330,9 +1233,6 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(POIEditorToolWindow.MediaAssetFor("ghost.png", MediaFolder), "a path with no file: the row can tell (the missing-file warning)");
         }
 
-        // _3.1 13-fix: an Asset field holding a Framework default shows "Default: <key>" with its Clear default button INSIDE the row (a
-        // capture showed it pushed to the window's far edge), a real click clears it, and the "Pick default..." button that replaces it
-        // sits inside the row as well; Ctrl+Z gives the default back
         [UnityTest]
         public IEnumerator AnAssetFieldWithADefault_ClearDefaultSitsInsideTheRow_ARealClickClearsIt_PickDefaultTakesItsPlace_AndCtrlZ()
         {
@@ -1365,8 +1265,6 @@ namespace TileStories.Editor.Tests
                 "one Ctrl+Z gives the default back");
         }
 
-        // _3.1 step 9A: the audio kind's Asset rows take a real AudioClip and a real captions file (a TextAsset made by the .vtt importer),
-        // each stored as its path inside the Media Folder; a picture (or the other kind of file) dropped on the wrong row is not taken
         [UnityTest]
         public IEnumerator TheAudioGuideRows_RealDropsOfARealClipAndItsCaptions_StoreTheirPaths_TheWrongKindIsNotTaken_AndCtrlZ()
         {
@@ -1400,7 +1298,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(_window.Unsaved);
             CollectionAssert.IsEmpty(BlockStackBuilder.Build(_window.Config.pois[0], _window.Config.card_settings, BlockRegistry.Shared).Skipped, "the card shows the block");
 
-            // - the wrong kind of file on a row: a picture on the clip row, a clip on the captions row, a captions file on the clip row
             var picture = AssetDatabase.LoadAssetAtPath<Texture2D>(audioFolder + "images/azulejo_detail.jpg");
             yield return DropOnto("Block field clip#0", picture);
             yield return DropOnto("Block field captions#0", clip);
@@ -1421,9 +1318,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("audio/lamp_tone.wav", POIEditorToolWindow.AssetValue(Audio(), BuiltInBlocks.AudioGuideClipField), "Ctrl+Y");
         }
 
-        // Per Language media (_3.3 P1b): with two wall languages a Per Language field (the audio guide's Clip and Captions) gets one more row
-        // for the second language and no other field does; a real drop on "Clip (pt)" stores that language's own file beside the shared one,
-        // the card reads each language's file, and Ctrl+Z takes the drop back
         [UnityTest]
         public IEnumerator APerLanguageMediaField_HasARowPerOtherLanguage_ARealDropStoresThatLanguagesFile_AndTheCardReadsIt()
         {
@@ -1475,14 +1369,12 @@ namespace TileStories.Editor.Tests
                 .Where(s => s.Instance.key == "block_1"), "the card shows the audio block (the empty video beside it is only there for its rows)");
 
             yield return _window.PressUndo();
-            // - an undo restores the config from before the drop, when the field itself may not have existed yet: read it null-safe
             Assert.AreEqual("", POIEditorToolWindow.LanguageEntryValue(Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideCaptionsField)?.asset_by_language, "pt"), "one Ctrl+Z takes the captions drop back");
             yield return _window.PressUndo();
             Assert.AreEqual("", POIEditorToolWindow.LanguageEntryValue(Audio().fields.Find(f => f.key == BuiltInBlocks.AudioGuideClipField)?.asset_by_language, "pt"), "the next the pt clip's");
             Assert.AreEqual("audio/guide_castle_en.mp3", POIEditorToolWindow.AssetValue(Audio(), BuiltInBlocks.AudioGuideClipField), "and the shared clip stays");
         }
 
-        // The words of a refused audio file, and the speeds list the Choice offers (with its "none" first, as every optional Choice has)
         [Test]
         public void TheAudioGuideFields_WarnInTheirOwnWords_AndTheSpeedsChoiceListsThePresets()
         {
@@ -1499,13 +1391,11 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(values.Count, labels.Count);
             StringAssert.Contains("0.75x to 1.5x", labels[1]);
             foreach (string text in labels.Concat(new[] { clip.Help, captions.Help, speeds.Help, BuiltInBlocks.AudioGuide.Help })) EditorTextChecks.AssertAscii(text, "an audio guide Editor text");
-            // - a stored preset that does not exist stays selected as "(missing)", never dropped silently
             var (withStale, staleLabels) = POIEditorToolWindow.BlockChoiceOptions(speeds, "turbo");
             Assert.AreEqual("turbo", withStale[withStale.Count - 1]);
             StringAssert.Contains("(missing)", staleLabels[staleLabels.Count - 1]);
         }
 
-        // The Card Container's Reduce Motion row (step 9B): off in the shipped wall, drawing writes nothing, a real click turns it on, Ctrl+Z
         [UnityTest]
         public IEnumerator TheReduceMotionRow_IsDrawnOff_ARealClickTurnsItOn_AndCtrlZTakesItBack()
         {
@@ -1524,9 +1414,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(_window.Config.card_settings.container.reduce_motion, "Ctrl+Z");
         }
 
-        // Detail Card > Card Components > Page Chrome (_3.3 S2c): the Previous / Next row is drawn ON in the shipped wall and drawing writes
-        // nothing; no Breadcrumb row (NB-81: the head is always whole); a real click turns it off and the rule the card reads follows; the
-        // click is one history step, Ctrl+Z / Ctrl+Y walk it
         [UnityTest]
         public IEnumerator ThePageChromeRow_IsDrawnOn_ARealClickTurnsItOff_TheCardsRuleFollows_AndCtrlZ()
         {
@@ -1552,20 +1439,12 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(_window.Config.card_settings.components.page_chrome_prev_next, "Ctrl+Y");
         }
 
-        // ---------------- Detail Card > Navigation (_3.2 step 1) ----------------
-
-        // The Navigation section's Block Order row: the shipped wall never wrote it, so it reads the default; drawing writes
-        // nothing; the popup's value goes through the window's own history (an IMGUI popup opens a native menu no test can
-        // click, so the row's VALUE is driven the way EveryCardSettingsField_... drives every other popup of this tab).
         [UnityTest]
         public IEnumerator TheBlockOrderRow_IsDrawnOnItsDefault_AndDrawingWritesNothing()
         {
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardNavigation");
             OpenTab("card");
             yield return _window.WaitForRepaint();
-            // - no RectOf here: DrawPopupField reports no rect on purpose, because an IMGUI popup opens a NATIVE menu that
-            //   no test can click. Its value is driven through the window's history by EveryCardSettingsField_..., like
-            //   Open At and Audio Overlap; what this test pins is that drawing the row changes nothing.
             Assert.IsFalse(_window.Unsaved, "drawing the row writes nothing");
             Assert.AreEqual(CardOptions.BlockOrderByFamily, _window.Config.card_settings.navigation.block_order,
                 "the shipped wall never set it, so it reads the default");
@@ -1574,10 +1453,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardOptions.BlockOrders.Length, CardOptions.BlockOrderLabels.Length, "one label per Block Order option");
         }
 
-        // Detail Card > Navigation's step 4 rows (Jump Opens Card To, Jump Motion, Back Button), on the real window: drawn on their
-        // defaults (the shipped wall never wrote them) without writing; each popup's write path picks the other option through the
-        // window's own history and a real Ctrl+Z takes exactly that pick back (an IMGUI popup opens a native menu no test can click --
-        // the Block Order row's limit, above); the option lists and their labels line up, and the help texts say what each option does
         [UnityTest]
         public IEnumerator TheJumpAndBackRows_AreDrawnOnTheirDefaults_DrawingWritesNothing_AndEachPickIsUndoneByCtrlZ()
         {
@@ -1625,10 +1500,6 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // Detail Card > Navigation's step 5b rows on the real window: Show Navigation At and Hide While Scrolling are drawn on their
-        // defaults without writing (option 0 is the card's own default, so an unknown value draws as what the card does); each pick goes
-        // through the window's history and a real Ctrl+Z takes it back; Show Navigation At's (i) tells a wall author the card may hide the
-        // bar by itself where a height has no room (so nobody files it as a bug), Hide While Scrolling's that the Top Bar stays; ASCII
         [UnityTest]
         public IEnumerator TheShowNavigationAtAndHideWhileScrollingRows_AreDrawnOnTheirDefaults_AndEachPickIsUndoneByCtrlZ()
         {
@@ -1680,9 +1551,6 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheContentsKind_HasABlockLibraryRow_AndPlusAddBlockAddsIt_WithRealClicks() =>
             NavKindHasABlockLibraryRowAndPlusAddBlock(BuiltInBlocks.NavContentsKind);
 
-        // Specific Marker > Card Content (step 10): a hotspot spot's Opens Block is the SAME popup as an Open Block action's (the BlockRef
-        // drawer, no second picker) but OPTIONAL: a spot with nothing picked draws no warning (it is the normal spot), a stale pick is
-        // kept and warned by name like the action's, a pick is undoable with Ctrl+Z and the card's rule says whether it jumps
         [UnityTest]
         public IEnumerator AHotspotSpotsOpensBlock_IsOptional_BlankIsNotWarned_AStaleKeyIs_AndAPickIsUndoneByCtrlZ()
         {
@@ -1692,7 +1560,6 @@ namespace TileStories.Editor.Tests
             var blank = new BlockItemData();
             var staleRow = new BlockItemData();
             POIEditorToolWindow.SetItemChoiceValue(staleRow, BuiltInBlocks.HotspotOpensBlockField, "block_9");
-            // - read from the window's config each time: a Ctrl+Z puts back a COPY of the config, so a row held from before is a stale object
             BlockItemData SpotRow(int row) =>
                 _window.Config.pois[0].card.blocks[1].fields.Single(f => f.key == BuiltInBlocks.HotspotItemsField).items[row];
             hotspot.fields.Add(new BlockFieldValue { key = BuiltInBlocks.HotspotItemsField, items = new List<BlockItemData> { blank, staleRow } });
@@ -1703,7 +1570,6 @@ namespace TileStories.Editor.Tests
             foldouts["poi_1/block_2"] = true;
             yield return Redraw();
 
-            // - the row is drawn for EVERY spot (blank or not), as the same popup an Open Block action uses
             _window.RectOf("Block item spots 0 opens_block#1");
             _window.RectOf("Block item spots 1 opens_block#1");
             Assert.IsFalse(Drawn("Block item spots 0 opens_block warning#1"), "nothing picked is the normal spot: no warning");
@@ -1716,11 +1582,9 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "(none)", "1. Rich Text: The story of the keep.", "3. Rich Text: Second text", "(a deleted block)" }, options.Labels,
                 "the same popup as an Open Block action's: the other blocks by row number, kind and first words");
 
-            // - a blank row still reports its problem to the RULE (nothing picked leads nowhere); only the Editor row is quiet about it
             var built = BlockStackBuilder.Build(poi, _window.Config.card_settings, BlockRegistry.Shared, _window.Config.pois);
             Assert.AreEqual(BlockRefRule.Problem.Blank, BlockRefRule.Check("", poi.card.blocks[1], poi, built, _ => false));
 
-            // - a pick through the window's mutation scope: the warning goes, the pin now jumps; Ctrl+Z brings the stale key and its warning back
             Pick(() => POIEditorToolWindow.SetItemChoiceValue(SpotRow(1), BuiltInBlocks.HotspotOpensBlockField, options.KeyAt(2)));
             Assert.IsTrue(_window.Unsaved);
             yield return Redraw();
@@ -1735,7 +1599,6 @@ namespace TileStories.Editor.Tests
             _window.RectOf("Block item spots 1 opens_block warning#1");
         }
 
-        // The Families table: one row per registered family, in the registered order, named by the visitor's own word
         [UnityTest]
         public IEnumerator TheFamiliesTable_HasARowPerRegisteredFamily_InOrder_NamedByItsVisitorLabelAndItsKey()
         {
@@ -1756,8 +1619,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(_window.Unsaved, "drawing the table writes nothing");
         }
 
-        // The Families table carries ONE (i), on its header row: the nine per-row ones all opened the same help and said nothing about
-        // their own family (_3.2 step 5 review). Counted through the (i) renderer itself, so a per-row (i) drawn any other way still counts
         [UnityTest]
         public IEnumerator TheFamiliesTable_HasOneInfoButton_OnItsHeaderRow_AndNoneOnItsRows()
         {
@@ -1778,7 +1639,6 @@ namespace TileStories.Editor.Tests
             var familyRows = _window.Editor.FamiliesInEffectiveOrder(_window.Config.card_settings.navigation)
                 .Select(f => (string)rowName.Invoke(_window.Editor, new object[] { f })).ToList();
             Assert.AreEqual(11, familyRows.Count, "precondition: the table lists the eleven registered families (MD-623: Animate)");
-            // - one Repaint pass draws each (i) once: the count is per pass
             Assert.AreEqual(1, drawn.Count(d => d.Title == "Families"), "exactly one (i) for the table");
             CollectionAssert.IsEmpty(drawn.Where(d => familyRows.Contains(d.Title)).Select(d => d.Title).ToList(), "no (i) on a family's own row");
             var header = drawn.Single(d => d.Title == "Families");
@@ -1786,8 +1646,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(blockOrder.Rect.xMin, header.Rect.xMin, 0.5f, "the table's (i) sits in the section's (i) column, under Block Order's");
         }
 
-        // A real click on a family's down arrow swaps it past its neighbour, writes a row for BOTH of them (and for
-        // nobody else), and Ctrl+Z takes it back
         [UnityTest]
         public IEnumerator AFamilysReorderArrow_IsARealClick_SwapsItWithItsNeighbour_AndCtrlZTakesItBack()
         {
@@ -1818,7 +1676,6 @@ namespace TileStories.Editor.Tests
                 _window.Editor.FamiliesInEffectiveOrder(_window.Config.card_settings.navigation).Select(f => f.Key).ToList(), "Ctrl+Z");
         }
 
-        // A real click on At The End ticks that family, and the builder really moves its blocks; Ctrl+Z takes it back
         [UnityTest]
         public IEnumerator AFamilysAtTheEndToggle_IsARealClick_ReordersTheCard_AndCtrlZTakesItBack()
         {
@@ -1839,7 +1696,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(written.at_end, "a real click ticked At The End for media");
             Assert.IsTrue(_window.Unsaved);
 
-            // - and the row really changes the card: the Lamp's media blocks move behind its other content
             var lamp = _window.Config.pois.Single(p => p.id == "lamp");
             var keys = BlockStackBuilder.Build(lamp, _window.Config.card_settings, BlockRegistry.Shared)
                 .Entries.Select(e => e.Definition.Family).ToList();
@@ -1851,8 +1707,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(_window.Config.card_settings.navigation.families, "Ctrl+Z took the whole row back");
         }
 
-        // The Card Container's Peek Next Card row (15.4.6): ON in the shipped wall (a config written before it has no field and reads the
-        // default), drawing writes nothing, a real click turns it off, Ctrl+Z puts it back
         [UnityTest]
         public IEnumerator ThePeekNextCardRow_IsDrawnOn_ARealClickTurnsItOff_AndCtrlZTakesItBack()
         {
@@ -1871,8 +1725,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(_window.Config.card_settings.container.peek_next_card, "Ctrl+Z");
         }
 
-        // The Card Container's audio rows: Keep Audio Playing and the Android earbud check are toggles a real click edits (Ctrl+Z takes it
-        // back); Audio Overlap is a popup, edited through the window's history by EveryCardSettingsField_... and read in the capture
         [UnityTest]
         public IEnumerator TheCardContainerAudioRows_AreDrawn_ARealClickTicksTheAndroidCheck_AndCtrlZ()
         {
@@ -1910,7 +1762,6 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(Slider().fields.Find(f => f.key == start.Key), "drawing writes nothing");
             Assert.AreEqual(0.5f, POIEditorToolWindow.NumberValue(Slider(), start), "the row shows the default");
 
-            // - a real click near the left of the slider's track: the value jumps there
             _window.BringIntoView("Block field start#0");
             Rect row = _window.RectOf("Block field start#0");
             _window.ClickAt(new Vector2(row.x + 6f, row.center.y));
@@ -1923,7 +1774,6 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(Slider().fields.Find(f => f.key == start.Key), "one Ctrl+Z: back to the default, nothing stored");
         }
 
-        // _3.1 step 7B: a Number INSIDE an Items row (hotspot_image's Across / Down) is the same real slider, per row
         [UnityTest]
         public IEnumerator AHotspotSpotRow_AcrossAndDownAreRealSliders_DrawingNeverWrites_AClickPlacesTheSpot_AndCtrlZ()
         {
@@ -1954,8 +1804,6 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(Spot().fields.Find(f => f.key == across.Key), "no Across stored yet");
             Assert.AreEqual(0.5f, BlockFieldReader.ItemNumber(Spot(), across), "the row shows the default: the middle");
 
-            // - a real click near the RIGHT end of the Across track (the slider's number box sits after the track, at the
-            //   row's end): the spot moves to the picture's right edge
             _window.ClickAt(new Vector2(acrossRow.xMax - EditorGUIUtility.fieldWidth - 12f, acrossRow.center.y));
             yield return _window.WaitForRepaint();
             var stored = Spot().fields.Find(f => f.key == across.Key);
@@ -1968,10 +1816,6 @@ namespace TileStories.Editor.Tests
             Assert.IsNull(Spot().fields.Find(f => f.key == across.Key), "one Ctrl+Z: back to the default, nothing stored");
         }
 
-        // Specific Marker > Card Content (_3.2 step 11b): Reading Time is drawn on a text block right under its Heading (the generic Number
-        // drawer, no new drawer), on its default 0 with nothing stored; a real click near the right end of its track writes whole minutes the
-        // contents list reads, and one Ctrl+Z takes them back. An audio and a video block draw NO Reading Time row (their clip's length is
-        // their time), and neither does the header
         [UnityTest]
         public IEnumerator TheReadingTimeRow_IsOnATextBlock_NotOnAudioVideoOrTheHeader_AndARealClickIsUndoneByCtrlZ()
         {
@@ -1997,8 +1841,6 @@ namespace TileStories.Editor.Tests
             BlockInstanceData Text() => _window.Config.pois[0].card.blocks[0];
             Assert.IsNull(Text().fields.Find(f => f.key == BlockKindDefinition.MinutesField), "no Reading Time stored yet: 0, no time shown");
 
-            // - a real click near the RIGHT end of the track (the number box sits after it): close to the 60-minute maximum; scrolled to
-            //   first, as a person would (the tab's parts above it may push it under the window's edge)
             yield return _window.ScrollTo("Block field minutes#0");
             Rect row = _window.RectOf("Block field minutes#0");
             _window.ClickAt(new Vector2(row.xMax - EditorGUIUtility.fieldWidth - 12f, row.center.y));
@@ -2026,7 +1868,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(POIEditorToolWindow.CardBlockWarnings(ActionsWithRows(BuiltInBlocks.ActionsStickyCta, 1), BuiltInBlocks.Actions, settings, null), "one button: nothing hidden");
             CollectionAssert.IsEmpty(POIEditorToolWindow.CardBlockWarnings(ActionsWithRows(BuiltInBlocks.ActionsPillRow, 3), BuiltInBlocks.Actions, settings, null), "pill row shows them all");
 
-            // - no look picked on the block: the Block Library's default decides, exactly as the card does
             var libraryBlock = ActionsWithRows("", 3);
             CollectionAssert.IsEmpty(POIEditorToolWindow.CardBlockWarnings(libraryBlock, BuiltInBlocks.Actions, settings, null), "stock default is pill_row");
             settings.kinds.Add(new BlockKindSetting { kind = BuiltInBlocks.ActionsKind, default_variant = BuiltInBlocks.ActionsStickyCta });
@@ -2037,9 +1878,6 @@ namespace TileStories.Editor.Tests
             foreach (string term in ForbiddenTerms) StringAssert.DoesNotContain(term, warning);
         }
 
-        // 15.2.2 on the real window: a point that offers one action in three places (a Show On Wall block, an Actions circles block and a sticky
-        // footer with no words of its own) shows ONE warning under each of the three and none under a block that offers nothing repeated; a real
-        // delete of one still leaves two that repeat; a second real delete clears every warning; Ctrl+Z brings the pair back
         [UnityTest]
         public IEnumerator TheRepeatedActionWarning_IsDrawnUnderEveryBlockThatOffersTheAction_RealDeletesClearIt_AndCtrlZBringsItBack()
         {
@@ -2081,9 +1919,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(Drawn("Card repeated action warning#0") && Drawn("Card repeated action warning#1"), "and the pair's warning with it");
         }
 
-        // 15.2.4 on the real window, the block's row: Keep Model On Switch is drawn off by default, drawing writes nothing, a real click ticks it
-        // (a stored value of its own), Ctrl+Z takes it back. With the wall's Block Library default ON the same untouched row shows ticked -- a
-        // real click on it unticks it, and the block then STORES false (its own value wins over the wall's default)
         [UnityTest]
         public IEnumerator KeepModelOnSwitch_TheBlockRowIsDrawnOff_ARealClickTicksIt_AndUnderALibraryDefaultOnItShowsTicked_ARealClickStoresFalse()
         {
@@ -2111,7 +1946,6 @@ namespace TileStories.Editor.Tests
             yield return _window.PressUndo();
             CollectionAssert.IsEmpty(Block().fields, "Ctrl+Z: back to nothing stored");
 
-            // - the wall's Block Library default ON: the untouched row shows what the card will read
             Pick(() => ((POIEditorToolWindow)_window.Editor).SetBlockLibraryFieldDefault(BuiltInBlocks.PlaceInArKind, field.Key, BlockLibraryRule.FlagTrue));
             yield return Redraw();
             Assert.IsTrue(BlockLibraryRule.Flag(_window.Config.card_settings, BuiltInBlocks.PlaceInAr, field, new BlockFieldReader(Block(), WordAt.Author)), "precondition: the card reads on");
@@ -2122,8 +1956,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(BlockLibraryRule.Flag(_window.Config.card_settings, BuiltInBlocks.PlaceInAr, field, new BlockFieldReader(Block(), WordAt.Author)), "and the block's own off wins over the wall's on");
         }
 
-        // 15.2.4 on the real window, the Block Library: a Default row under Place In AR with a real tick box -- off in the shipped wall, drawing writes
-        // nothing, a real click writes "true" for the kind, a second one "false", Ctrl+Z walks back to no row at all
         [UnityTest]
         public IEnumerator KeepModelOnSwitch_TheBlockLibraryHasADefaultRow_ARealClickWritesTrue_AnotherFalse_AndCtrlZ()
         {
@@ -2140,7 +1972,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(BlockLibraryRule.FlagDefault(_window.Config.card_settings, kind, field), "off in the shipped wall");
             Assert.IsNull(BlockLibraryRule.Row(_window.Config.card_settings, BuiltInBlocks.PlaceInArKind)?.field_defaults.Find(e => e.key == field.Key), "no entry yet");
 
-            // - the row sits far down the table, maybe below the host's real height: scroll it into view like a person, then click
             yield return _window.ScrollTo(probe);
             _window.Click(probe);
             yield return _window.WaitForRepaint();
@@ -2158,9 +1989,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(BlockLibraryRule.FlagDefault(_window.Config.card_settings, kind, field));
         }
 
-        // 15.2.5 on the real window: a Dialogue line holding a Reply 3 with text while Choice 3 is empty. The warning is drawn under the block and names
-        // the Reply and the Choice to write; REAL typing into that Choice (the field the warning names, drawn because Choices 1 and 2 have words)
-        // clears it, and Ctrl+Z brings it back
         [UnityTest]
         public IEnumerator TheDialogueWarning_NamesTheHiddenReplyAndTheChoiceToFill_RealTypingInThatChoiceClearsIt_AndCtrlZBringsItBack()
         {
@@ -2196,8 +2024,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(Drawn("Card block warning#0"), "Ctrl+Z: the Choice is empty again and the warning is back");
         }
 
-        // ---------------- guards ----------------
-
         [Test]
         public void EveryRegisteredKind_IsFullyEditableHere_WithHelpOnEveryRow()
         {
@@ -2209,7 +2035,6 @@ namespace TileStories.Editor.Tests
                 Assert.IsFalse(string.IsNullOrWhiteSpace(kind.Help), kind.Key + " has a (i) text");
                 foreach (var field in kind.Fields)
                 {
-                    // - a composed kind's rows (Elements: the story's Page and Preview Rows) are drawn by the element table (_3.3 S3a)
                     Assert.IsTrue(POIEditorToolWindow.HasBlockFieldDrawer(field.Type), kind.Key + "." + field.Key + ": no Editor drawer for " + field.Type);
                     Assert.IsFalse(string.IsNullOrWhiteSpace(field.Label), kind.Key + "." + field.Key + " has a label");
                     Assert.IsFalse(string.IsNullOrWhiteSpace(field.Help), kind.Key + "." + field.Key + " has a (i) text");
@@ -2254,12 +2079,10 @@ namespace TileStories.Editor.Tests
                 StringAssert.Contains(control, texts["CardPlaymodeTestGuide"], "the Playmode guide names " + control);
             StringAssert.Contains("Card edits are live", texts["CardPlaymodeTestGuide"], "the guide says edits reach the running card");
             StringAssert.DoesNotContain("not live yet", texts["CardPlaymodeTestGuide"], "the old 'save, copy and play again' line is gone");
-            // - the demo's own texts say it is developer-only, off by default, and how to turn it off (20-code-quality.md)
             StringAssert.Contains("Developer-only", texts["CardDemoShowHelp"]);
             StringAssert.Contains("Off by default", texts["CardDemoShowHelp"]);
             StringAssert.Contains("release build ignores it", texts["CardDemoShowHelp"]);
             StringAssert.Contains("Save All to JSON", texts["CardDemoShowHelp"], "it says how to turn it off");
-            // - the Scene guide says the card renders only in Play Mode / UI Builder (no Scene-view parity)
             StringAssert.Contains("Play Mode", texts["CardSceneTestGuide"]);
             StringAssert.Contains("UI Builder", texts["CardSceneTestGuide"]);
             Assert.AreEqual(CardOptions.DemoStops.Length, ((string[])typeof(POIEditorToolWindow).GetField("CardDemoStopLabels", Static).GetValue(null)).Length, "one label per Demo Stop option");
@@ -2270,7 +2093,6 @@ namespace TileStories.Editor.Tests
         [UnityTest]
         public IEnumerator ShowDemoCard_ARealClickTurnsItOn_TheChoicesAreStored_TheBuildGuardSeesIt_AndEachEditUndoes()
         {
-            // - the framework default, whatever point the shipped wall last previewed (the wall's own choice must not leak in, 40-testing)
             var config = ShippedConfig();
             config.card_settings.demo_card.poi_id = "";
             _window = new PoiEditorWindowHost(config, "_showCardContainer");
@@ -2292,7 +2114,6 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("Show demo card", guard[0]);
             Assert.IsEmpty(DevFeatureBuildGuard.ActiveMessages(_window.Config, developmentBuild: false), "a release build ignores it");
 
-            // - the two popups are native menus no test can click: their write path is the window's own edit setters, in its own edit scope
             InMutationScope(() => _window.Editor.SetCardDemoPoi("lamp"));
             InMutationScope(() => _window.Editor.SetCardDemoStop(CardOptions.StopFull));
             yield return _window.WaitForRepaint();
@@ -2309,8 +2130,6 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(DevFeatureBuildGuard.ActiveMessages(_window.Config, developmentBuild: true));
         }
 
-        // The Test foldout has no Preview Language row any more: the scope bar's Language pick previews the running app; the build guard
-        // watches no language
         [UnityTest]
         public IEnumerator TheTestFoldout_HasNoPreviewLanguageRow_AndTheBuildGuardWatchesNoLanguage()
         {
@@ -2338,9 +2157,6 @@ namespace TileStories.Editor.Tests
                 Assert.AreNotEqual(CardGalleryOpener.ScenePath, scene.path, "the gallery stays out of Build Settings (40-testing.md 4.4)");
         }
 
-        // ---------------- Tier 3 group A: Reset Saved Card State and the Knowledge Check rows (_3.1 step 8A) ----------------
-
-        // One of each slice's keys in the visitor's store: the five New visitor clears, the two it keeps
         private static void PlantAVisitor(ICardStateStore store, CardLocalState card)
         {
             card.SetAnswer("poi_1", "block_1", 0, 2);
@@ -2409,7 +2225,7 @@ namespace TileStories.Editor.Tests
                 typeof(POIEditorToolWindow).GetField("_config", Instance).SetValue(window, TwoPoiConfig());
                 PlantAVisitor(store, new CardLocalState(store, "reset_test_" + Guid.NewGuid().ToString("N")));
                 var cleared = window.ForgetVisitor();
-                CollectionAssert.AreEquivalent(new[] { "profile", "prefs", "consent", "card", "find", "guide", "guidance", "routes" }, cleared, "the slices New visitor clears");  // routes: My list (On tap Save, U-OT5) is visitor data, cleared (Lab ForgetOrder)
+                CollectionAssert.AreEquivalent(new[] { "profile", "prefs", "consent", "card", "find", "guide", "guidance", "routes" }, cleared, "the slices New visitor clears");
                 foreach (string slice in cleared) StringAssert.Contains(slice, EditorNotice.PendingMessage, "the notice names " + slice);
                 string keptPart = EditorNotice.PendingMessage.Substring(EditorNotice.PendingMessage.IndexOf("Kept:", StringComparison.Ordinal));
                 StringAssert.Contains("packs", keptPart);
@@ -2501,8 +2317,6 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
             yield return _window.ReplaceText("Block item questions 0 question en#0", "What is a keep?");
             yield return _window.ClickAway();
-            // - a question row has twelve fields: its last one (the explanation) lies below the window's first screen, as it does for a
-            //   developer, who scrolls; the same here
             _window.SetWindowField("_scrollPos", new Vector2(0f, 4000f));
             yield return _window.WaitForRepaint();
             yield return _window.ReplaceText("Block item questions 0 explanation en#0", "The strongest tower.");

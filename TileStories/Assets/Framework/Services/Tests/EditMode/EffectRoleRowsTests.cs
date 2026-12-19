@@ -6,7 +6,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // U-FX3: App > 1.2.9 Effect per role edits the style's own pick in the theme asset, one cell per style, each line offering only its
+    // U-FX3: App > 1.2.7 Effect per role edits the style's own pick in the theme asset, one cell per style, each line offering only its
     // shelf; the kit plays the pick. Run on a copy of the shipped asset (never saved).
     [Category("Services")]
     public class EffectRoleRowsTests

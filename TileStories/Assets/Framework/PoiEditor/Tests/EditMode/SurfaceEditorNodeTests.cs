@@ -1,4 +1,6 @@
-// U-CL KIT-U1: App > 1.2.2 Surfaces in the real POI Editor window: the level-1 rows (faces, tones, blur, saturation, Panel glass) are the index's, one pick writes its theme cell the screens read, and Demo screen opens the wall picked. On a copy of the theme.
+// U-CL KIT-U1: App > 1.2.2 Level 1 · Surfaces in the real POI Editor window: the level-1 rows (faces, tones, blur, saturation, Bright light,
+// Shadows; the old panels' glass apart) are the index's, one pick writes its theme cell the screens read, and Demo screen opens the wall
+// picked. On a copy of the theme.
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -59,6 +61,8 @@ namespace TileStories.Editor.Tests
             return (table.StyleOf(table.Themes.First()), _copy.DefaultMode);
         }
 
+        private const string BrightRow = "app.design-system.looks.bright-light", ShadowsRow = "app.design-system.looks.shadows";
+
         [UnityTest]
         public IEnumerator TheNode_DrawsItsRows_FromTheIndex()
         {
@@ -66,16 +70,19 @@ namespace TileStories.Editor.Tests
             _window.SetWindowField("_selectedTab", "app");
             yield return Repaint();
             var node = EditorIndex.Shared.Find(SurfaceRows.Node).Node;
-            Assert.AreEqual("1.2.2", node.Number, "Surfaces is 1.2.2, level 1 first after the tokens");
+            Assert.AreEqual(("1.2.2", "Level 1 · Surfaces"), (node.Number, node.Name), "Surfaces is 1.2.2, level 1 first after Base (AT-270)");
             var rows = node.RowsOf(SurfaceRows.Part).ToList();
-            CollectionAssert.AreEqual(Rows().Append(GlassRows.PanelRow).Append(SurfaceRows.DemoRow), rows.Select(r => r.Id),
-                "one row per face, tone and glass value, then Panel glass and Demo screen: one place edits level 1");
+            CollectionAssert.AreEqual(Rows().Append(BrightRow).Append(ShadowsRow).Append(SurfaceRows.DemoRow), rows.Select(r => r.Id),
+                "one row per face, tone and glass value, Bright light and Shadows, then Demo screen: one place edits level 1");
             foreach (var row in rows.Where(r => r.Id != SurfaceRows.DemoRow))
             {
                 var d = _drawn.Single(x => x.Id == row.Id);
-                Assert.AreEqual((row.Name, row.Help, "number"), (d.Label, d.Help, d.Family), row.Id + ": the index's name and (i), a slider");
-                Assert.AreEqual(EditorIndex.CellThemeMode, row.Cell, row.Id + ": one design cell per Theme x Mode");
+                bool slider = SurfaceRows.TokenOf.ContainsKey(row.Id);
+                Assert.AreEqual((row.Name, row.Help, slider ? "number" : "choice"), (d.Label, d.Help, d.Family), row.Id + ": the index's name and (i), a slider or a choice");
+                if (slider) Assert.AreEqual(EditorIndex.CellThemeMode, row.Cell, row.Id + ": one design cell per Theme x Mode");
             }
+            CollectionAssert.AreEqual(GlassRows.TokenOf.Keys.OrderBy(k => k), node.RowsOf(SurfaceRows.OldPart).Select(r => r.Id).OrderBy(k => k),
+                "the old panels' glass rows stand apart until U6");
             var demo = _drawn.Single(x => x.Id == SurfaceRows.DemoRow);
             Assert.AreEqual("Demo screen", demo.Label, "the demo row is drawn on 1.2.2");
         }

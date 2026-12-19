@@ -21,7 +21,7 @@ namespace TileStories.Editor.Tests
         public void DropTheCopy() => Object.DestroyImmediate(_copy);
 
         [Test]
-        public void TheMediaAndStageGlass_AreTheDecidedValues_PerStyleAndMode_AndTabIsReadOnly()
+        public void TheMediaAndStageGlass_AreTheDecidedValues_PerStyleAndMode()
         {
             Assert.AreEqual(0.40f, GlassRows.Own(_copy, "glass", "light", "--ts-glass-media").Value, 1e-4f);
             Assert.AreEqual(0.48f, GlassRows.Own(_copy, "glass", "dark", "--ts-glass-media").Value, 1e-4f);
@@ -29,7 +29,6 @@ namespace TileStories.Editor.Tests
                 foreach (string mode in new[] { "light", "dark" })
                     Assert.AreEqual(0.30f, GlassRows.Own(_copy, style, mode, "--ts-glass-stage").Value, 1e-4f, "stage " + style + " " + mode);
             Assert.IsNull(GlassRows.Own(_copy, "balloons", "light", "--ts-glass-media"), "Playful: the row reads Solid");
-            Assert.IsFalse(GlassRows.TokenOf.ContainsKey(GlassRows.TabRow), "Tab glass is derived, never edited");
             var table = _copy.ToTable();
             foreach (string mode in new[] { "light", "dark" })
                 Assert.AreEqual(0.70f, _copy.ResolverFor(mode, new[] { "style-glass", "sun-bright" }).TryColour("--ts-glass-media", out var c) ? c.a : -1f, 1e-4f, "Bright light " + mode);
@@ -39,19 +38,15 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheGlassRows_StandOnTokens_NextToGlassOpacity_EachBound()
+        public void TheGlassRows_StandOnTokens_InTheOldPanelsPart_EachBound()
         {
-            var node = EditorIndex.Shared.Find("app.design-system.looks").Node;
-            var ids = node.RowsOf("ap:look").Select(r => r.Id).ToList();
-            int at = ids.IndexOf(GlassRows.OpacityRow);
-            Assert.GreaterOrEqual(at, 0, "Glass opacity on 1.2.1");
+            var node = EditorIndex.Shared.Find(SurfaceRows.Node).Node;
+            var ids = node.RowsOf(SurfaceRows.OldPart).Select(r => r.Id).ToList();
             CollectionAssert.AreEqual(new[] { GlassRows.OpacityRow, GlassRows.SheetRow, GlassRows.StackRow, GlassRows.MediaRow,
-                    GlassRows.StageRow, GlassRows.TabRow }, ids.Skip(at).Take(6), "the glass rows side by side, in this order (Media, Stage, Tab after Stacked)");
-            var surfaces = EditorIndex.Shared.Find(SurfaceRows.Node).Node;
-            CollectionAssert.DoesNotContain(ids, GlassRows.PanelRow, "Panel glass edits a level-1 face: it moved to 1.2.2 (U-CL KIT-U1)");
+                    GlassRows.StageRow, GlassRows.PanelRow }, ids, "the old panels' glass rows side by side on 1.2.2, until U6 (U-CL KIT-U5)");
             foreach (var id in GlassRows.TokenOf.Keys)
             {
-                var row = (id == GlassRows.PanelRow ? surfaces.RowsOf(SurfaceRows.Part) : node.RowsOf("ap:look")).First(r => r.Id == id);
+                var row = node.RowsOf(SurfaceRows.OldPart).First(r => r.Id == id);
                 Assert.AreEqual(EditorIndex.CellThemeMode, row.Cell, id + ": one design cell per Theme x Mode");
                 Assert.IsNotNull(row.Range, id + ": a slider");
                 Assert.IsTrue(EditorRowDispatch.IsBound(row, r => GlassRows.TokenOf.ContainsKey(r)), id + ": drawn live");

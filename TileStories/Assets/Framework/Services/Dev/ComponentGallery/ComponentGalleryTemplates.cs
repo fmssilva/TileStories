@@ -1,4 +1,4 @@
-// U-CL K4 page templates (1.2.8, AT-13/14), kit parts on TsScreen: Sheet (PageView's sheet form), Full with hero (picture backdrop, head, // scroll, nav bar), List (a large head over a list), Form (paper form, controls, a button stack) and AR (over form, a dock).
+// U-CL K4 page templates (1.2.6, AT-13/14), kit parts on TsScreen: Sheet (PageView's sheet form), Full with hero (picture backdrop, head, // scroll, nav bar), List (a large head over a list), Form (paper form, controls, a button stack) and AR (over form, a dock).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;

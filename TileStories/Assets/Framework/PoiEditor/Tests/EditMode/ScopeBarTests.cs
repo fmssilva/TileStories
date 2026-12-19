@@ -17,12 +17,6 @@ namespace TileStories.Editor.Tests
     // The scope bar (Editor tools > 0.2) on the real POI Editor window, every control through a real click.
     //   - The five groups list their owners' options, named and helped by the index, on the visitor's defaults, each default dotted.
     //   - A click sets the window's ONE scope: every cell row then shows and edits that cell; nothing of the wall is written.
-    //   - Filling an empty field: Only this option leaves the other cells empty (the count rises); For everyone fills only empty cells.
-    //   - "(style's own)" empties one cell in one Undo step; "(varies)" shows exactly while the cells differ.
-    //   - "(!) n empty" opens the list; a line puts the bar on those options and opens the row.
-    //   - While the app runs: a bar pick previews in it; an app pick moves the bar, or (Only previews) the bar holds, with Back to the bar.
-    //   - Text size and Reduce motion only preview: no document changes.
-    //   - Groups wrap whole at 880 and 620 pt, and nothing leaves the window. Its two preferences are clicked in 0.10's fold.
     [Category("PoiEditor")]
     public class ScopeBarTests
     {
@@ -52,7 +46,7 @@ namespace TileStories.Editor.Tests
             ScopeBar.DrawnProbe = (key, name, on, isDefault, tip) => _bar[key] = (name, on, isDefault, tip);
             EditorRowDrawers.DrawnProbe = (id, family, label, help, value) => _rows.Add((id, family, label, help, value));
             EditorRowDrawers.VariesProbe = (id, tip) => _varies[id] = tip;
-            EditorPartContext.SetOpen("ap:look", null, true);
+            foreach (string part in KnobParts) EditorPartContext.SetOpen(part, null, true);
             AppProfileHost.Service.Forget();
         }
 
@@ -63,7 +57,7 @@ namespace TileStories.Editor.Tests
             EditorRowDrawers.DrawnProbe = null;
             EditorRowDrawers.VariesProbe = null;
             EditorRowDrawers.PickForTest = null;
-            EditorPartContext.SetOpen("ap:look", null, false);
+            foreach (string part in KnobParts) EditorPartContext.SetOpen(part, null, false);
             ResetTheBar();
             (ScopeBarPrefs.Fill, ScopeBarPrefs.Settings) = (_fill, _settings);
             AppProfileHost.Service.Forget();
@@ -84,7 +78,6 @@ namespace TileStories.Editor.Tests
             ScopeBar.Previews = () => Application.isPlaying;
         }
 
-        // Open the window on a wall (its design set up first, when given: app/design.json is a record of the window's documents)
         private IEnumerator Open(WallConfigData config, string tab = "app", Action<AppDesignSettings> design = null)
         {
             _window = new PoiEditorWindowHost(config, "_showGlobalMarker");
@@ -108,7 +101,6 @@ namespace TileStories.Editor.Tests
             _window.PaintNow();
         }
 
-        // A real left click on one of the bar's controls, then what the window draws next
         private IEnumerator Click(string control)
         {
             _window.Click(Key(control));
@@ -161,7 +153,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(_bar.ContainsKey("hold|back"), "no hold line");
             Assert.IsFalse(_window.Unsaved, "drawing the bar writes nothing");
 
-            // - the default follows the data: Follow the phone on a dark device, another default audience
             var device = AppProfile.Device;
             try
             {
@@ -181,7 +172,6 @@ namespace TileStories.Editor.Tests
             var config = TestWall.Load();
             var dims = new ScopeDimensions(Table.Themes, Table.ModeKeys, null, null, null);
             var knobs = ThemeCellRule.KnobsOf(Table).Where(k => k.Options.Count >= 2).ToList();
-            // - every knob's four cells differ from cell to cell where its options allow
             yield return Open(config, "app", design =>
             {
                 foreach (var knob in knobs)
@@ -191,7 +181,7 @@ namespace TileStories.Editor.Tests
                 }
             });
             string before = DocumentsText();
-            var knobRows = Node("app.design-system.looks").RowsOf("ap:look").Where(r => r.HasCell && knobs.Any(k => k.Key == DesignRows.KnobOf(r)?.Key)).ToList();
+            var knobRows = KnobHomes().Where(r => r.HasCell && knobs.Any(k => k.Key == DesignRows.KnobOf(r)?.Key)).ToList();
             Assert.GreaterOrEqual(knobRows.Count, 10, "precondition: the knob rows");
             int combos = 0;
             foreach (string style in Table.Themes)
@@ -224,7 +214,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(_window.Unsaved);
             Assert.AreEqual(0, _window.UndoStepsLeft, "and no Undo step was made");
 
-            // - an edit lands in the bar's cell and no other
             var edited = knobRows[0];
             var editedKnob = DesignRows.KnobOf(edited);
             var scope = PartHost.Scope;
@@ -241,7 +230,7 @@ namespace TileStories.Editor.Tests
         {
             yield return Open(TestWall.Load());
             yield return OpenThePreferences();
-            var rows = Node("app.design-system.looks").RowsOf("ap:look").Where(r => r.HasCell && DesignRows.KnobOf(r) != null).ToList();
+            var rows = KnobHomes().Where(r => r.HasCell && DesignRows.KnobOf(r) != null).ToList();
             var (first, second) = (rows[0], rows[1]);
             var (knobA, knobB) = (DesignRows.KnobOf(first), DesignRows.KnobOf(second));
 
@@ -261,7 +250,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(4, Cells(knobB.Key).cells.Count(c => c.value != ""), "For everyone: the pick fills the field's empty cells");
             Assert.AreEqual("(!) 3 empty", _bar["n-empty"].Name, "the count did not rise");
 
-            // - For everyone never touches a cell that holds a value
             yield return Click("style|" + Table.Themes.Last());
             string other = knobA.Options.First(o => o != pickA && o != knobA.OwnByStyle[PartHost.Scope.Theme]);
             Pick(first.Id, other);
@@ -276,7 +264,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator StylesOwn_EmptiesOneCell_InOneUndo_AndVaries_ShowsExactlyWhileTheCellsDiffer()
         {
             yield return Open(TestWall.Load());
-            var row = Node("app.design-system.looks").RowsOf("ap:look").First(r => r.HasCell && DesignRows.KnobOf(r) != null);
+            var row = KnobHomes().First(r => r.HasCell && DesignRows.KnobOf(r) != null);
             var knob = DesignRows.KnobOf(row);
             var at = PartHost.Scope;
             string own = knob.OwnByStyle[at.Theme];
@@ -315,7 +303,7 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheEmptyCount_OpensTheList_ByRowNameAndOptions_AndALine_PutsTheBarThere_AndOpensTheRow()
         {
             var config = TestWall.Load();
-            var row = Node("app.design-system.looks").RowsOf("ap:look").First(r => r.HasCell && DesignRows.KnobOf(r) != null);
+            var row = KnobHomes().First(r => r.HasCell && DesignRows.KnobOf(r) != null);
             var knob = DesignRows.KnobOf(row);
             var field = ThemeCellRule.Field(knob);
             var first = new ScopeOptions(Table.Themes[0], Table.ModeKeys[0]);
@@ -347,7 +335,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(_bar.ContainsKey("empty|0"), "and another closes it");
         }
 
-        // The shared state the bar and the app read, for a red that shows only in a full run (order dependent, not reproduced alone)
         private string SharedState(ProfileService service)
         {
             var bar = typeof(ScopeBar);
@@ -371,20 +358,17 @@ namespace TileStories.Editor.Tests
             yield return OpenThePreferences();
             var start = PartHost.Scope;
 
-            // - a bar pick previews in the app, as the bar's
             yield return Click("style|playful");
             yield return Click("audience|fun");
             Assert.AreEqual(("playful", "fun"), (service.Profile.theme, service.Profile.audience), "the app's profile took the bar's picks" + SharedState(service));
             Assert.AreEqual("playful", ThemeController.Theme, "and shows them");
 
-            // - Moves the bar (the default): a pick in the app's Settings moves the bar
             service.Set(ProfileService.Mode, "dark", ProfileService.SettingsSource);
             yield return Repaint();
             Assert.AreEqual("dark", PartHost.Scope.Mode, "the bar followed the app's pick" + SharedState(service));
             CollectionAssert.AreEqual(new[] { "dark" }, OnOf("mode"));
             Assert.IsFalse(_bar.ContainsKey("hold|back"));
 
-            // - Only previews: the bar keeps its options, a line says so
             yield return Click("settings|" + ScopeBarPrefs.SettingsPreview);
             Assert.AreEqual(ScopeBarPrefs.SettingsPreview, ScopeBarPrefs.Settings);
             service.Set(ProfileService.Mode, "light", ProfileService.SettingsSource);
@@ -397,7 +381,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("dark", service.Profile.mode, "Back to the bar: the app is on the bar's options again");
             Assert.IsFalse(_bar.ContainsKey("hold|back"));
 
-            // - a bar pick, or Moves the bar again, leaves the hold too
             service.Set(ProfileService.Mode, "light", ProfileService.SettingsSource);
             yield return Repaint();
             Assert.IsTrue(_bar.ContainsKey("hold|back"), "precondition: holding again");
@@ -436,7 +419,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(scope, PartHost.Scope.ToString(), "neither is a dimension: the scope is as it was");
             Assert.AreEqual(0, _window.UndoStepsLeft);
 
-            // - with no app running the bar keeps the pick itself
             ScopeBar.Previews = () => false;
             yield return Click("text|l");
             CollectionAssert.AreEqual(new[] { "l" }, OnOf("text"));
@@ -468,5 +450,10 @@ namespace TileStories.Editor.Tests
                 }
             }
         }
+
+        private static readonly string[] KnobParts = { "ap:look", "ap:colours", "ap:surf", "ap:lines" };
+
+        private IEnumerable<EditorIndex.Row> KnobHomes() =>
+            new[] { "app.design-system.looks", "app.design-system.surfaces", "app.design-system.lines" }.SelectMany(id => Node(id).Rows);
     }
 }

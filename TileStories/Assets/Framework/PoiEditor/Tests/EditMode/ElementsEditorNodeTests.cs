@@ -1,6 +1,6 @@
-// U-CL KIT-U3: App > 1.2.14 Elements in the real POI Editor window: the level-3 rows (one surface pick per element, disc sizes, group
-// colours, the two demos) are the index's; one pick per element row writes its theme cell (its line marks kept) and what the elements
-// read; one slider per measure; Demo screen and Disc states demo open their pages. Found by key (1.2.4 from U5).
+// U-CL KIT-U3: App > 1.2.4 Level 3 · Elements in the real POI Editor window: the level-3 rows (one surface pick per element, disc sizes,
+// the two demos) are the index's; one pick per element row writes its theme cell (its line marks kept) and what the elements
+// read; one slider per measure; Demo screen and Disc states demo open their pages. Found by key.
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -76,10 +76,10 @@ namespace TileStories.Editor.Tests
         {
             yield return Open("glass");
             var node = EditorIndex.Shared.Find(ElementRows.Node).Node;
-            Assert.AreEqual("1.2.14", node.Number, "Elements is 1.2.14 until the Editor's renumbering");
+            Assert.AreEqual(("1.2.4", "Level 3 · Elements"), (node.Number, node.Name), "Elements is 1.2.4, level 3 (AT-270)");
             var rows = node.RowsOf(ElementRows.Part).ToList();
-            var want = PickRows().Concat(MeasureRows()).Concat(ElementRows.Groups.Select(ElementRows.GroupRow)).Append(ElementRows.DemoRow).Append(ElementRows.SheetsRow);
-            CollectionAssert.AreEqual(want, rows.Select(r => r.Id), "one row per element pick, the measures, the group colours, then the two demos");
+            var want = PickRows().Concat(MeasureRows()).Append(ElementRows.DemoRow).Append(ElementRows.SheetsRow);
+            CollectionAssert.AreEqual(want, rows.Select(r => r.Id), "one row per element pick, the measures, then the two demos (the group colours are 1.2.1's)");
             foreach (var row in rows)
             {
                 var d = _drawn.Single(x => x.Id == row.Id);
@@ -87,8 +87,6 @@ namespace TileStories.Editor.Tests
             }
             foreach (string id in PickRows()) Assert.AreEqual("choice", _drawn.Single(x => x.Id == id).Family, id + ": a surface pick");
             foreach (string id in MeasureRows()) Assert.AreEqual("number", _drawn.Single(x => x.Id == id).Family, id + ": a slider");
-            foreach (string g in ElementRows.Groups)
-                StringAssert.StartsWith("#", _drawn.Single(x => x.Id == ElementRows.GroupRow(g)).Value, g + ": the group's colour shown from the theme");
         }
 
         [UnityTest]

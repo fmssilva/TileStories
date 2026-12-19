@@ -1,5 +1,5 @@
-// U-CL KIT-U4A: App > 1.2.15 Bars and rows in the real POI Editor window: the level-4 rows (one surface pick per bar part, the bars'
-// sizes, the two notes, the two references, the two demos) are the index's; one pick per part row writes its theme cell through 1.2.14's
+// U-CL KIT-U4A: App > 1.2.5 Level 4 · Components in the real POI Editor window: the level-4 rows (one surface pick per bar part, the bars'
+// sizes and options, the four references, the two demos) are the index's; one pick per part row writes its theme cell through the elements'
 // pick cell (its line marks kept); one slider per size; each reference and demo row does its one click. A pick edit or a look change
 using System.Collections;
 using System.Collections.Generic;
@@ -102,16 +102,25 @@ namespace TileStories.Editor.Tests
             return took;
         }
 
+        private static readonly string[] OptionRows =
+        {
+            "app.design-system.ui-components.components-navigation-bar-deformation", "app.design-system.ui-components.components-navigation-bar-highlight",
+            "app.design-system.ui-components.components-navigation-bar-highlight-look", "app.design-system.ui-components.sub-row-well-look",
+            "app.design-system.ui-components.sub-row-period-keys",
+        };
+        private static readonly string[] MessageOptionRows =
+            { "app.design-system.components.app-state-notices", "app.design-system.materials.glass-aurora", "app.design-system.materials.live-light" };
+
         [UnityTest]
         public IEnumerator TheNode_DrawsItsRows_FromTheIndex()
         {
             yield return Open("glass");
             var node = EditorIndex.Shared.Find(BarRows.Node).Node;
-            Assert.AreEqual("1.2.15", node.Number, "Bars and rows is 1.2.15 until the Editor's renumbering");
+            Assert.AreEqual(("1.2.5", "Level 4 · Components"), (node.Number, node.Name), "Bars and rows are 1.2.5's, level 4 (AT-270)");
             var rows = node.RowsOf(BarRows.Part).ToList();
-            var want = PickRows().Concat(MeasureRows())
+            var want = PickRows().Concat(MeasureRows()).Concat(OptionRows)
                 .Concat(new[] { BarRows.TopRow, BarRows.SearchRow, BarRows.LabelGapRow, BarRows.SectionsRow, BarRows.DemoRow, BarRows.PageRow });
-            CollectionAssert.AreEquivalent(want, rows.Select(r => r.Id), "one row per part pick, the sizes, the notes, the references and the demos");
+            CollectionAssert.AreEquivalent(want, rows.Select(r => r.Id), "one row per part pick, the sizes, the bars' options, the references and the demos");
             CollectionAssert.AreEqual(new[] { BarRows.DemoRow, BarRows.PageRow }, rows.TakeLast(2).Select(r => r.Id), "the two demos close the node");
             foreach (var row in rows)
             {
@@ -120,10 +129,11 @@ namespace TileStories.Editor.Tests
             }
             foreach (string id in PickRows()) Assert.AreEqual("choice", _drawn.Single(x => x.Id == id).Family, id + ": a surface pick");
             foreach (string id in MeasureRows()) Assert.AreEqual("number", _drawn.Single(x => x.Id == id).Family, id + ": a slider");
-            Assert.AreEqual(("passive", BarRows.TopNote), _drawn.Where(x => x.Id == BarRows.TopRow).Select(x => (x.Family, x.Value)).Single(),
-                "the top bar shows the band it wears");
-            Assert.AreEqual(("passive", BarRows.SearchNote), _drawn.Where(x => x.Id == BarRows.SearchRow).Select(x => (x.Family, x.Value)).Single(),
-                "the search bar shows its bare filter");
+            foreach (var (id, home) in new[] { (BarRows.TopRow, SurfaceRows.Node), (BarRows.SearchRow, ElementRows.Node) })
+            {
+                var to = EditorIndex.Shared.Find(home).Node;
+                Assert.AreEqual(("ref", to.Number + " " + to.Name), _drawn.Where(x => x.Id == id).Select(x => (x.Family, x.Value)).Single(), id + ": a reference to its home");
+            }
         }
 
         [UnityTest]
@@ -220,10 +230,10 @@ namespace TileStories.Editor.Tests
         {
             yield return Open("glass");
             var node = EditorIndex.Shared.Find(MessageRows.Node).Node;
-            Assert.AreEqual("1.2.16", node.Number, "Messages and Guide is 1.2.16 until the Editor's renumbering");
+            Assert.AreEqual("1.2.5", node.Number, "Messages and Guide are 1.2.5's, level 4 (AT-270)");
             var rows = node.RowsOf(MessageRows.Part).ToList();
-            CollectionAssert.AreEqual(ComponentPicks.MessageTokens.Select(MessageRows.RowOf).Append(MessageRows.PageRow), rows.Select(r => r.Id),
-                "one row per level-4 message token, in the picks' order, then the page");
+            CollectionAssert.AreEqual(ComponentPicks.MessageTokens.Select(MessageRows.RowOf).Concat(MessageOptionRows).Append(MessageRows.PageRow), rows.Select(r => r.Id),
+                "one row per level-4 message token, in the picks' order, the messages' options, then the page");
             foreach (var row in rows)
             {
                 var d = _drawn.Single(x => x.Id == row.Id);

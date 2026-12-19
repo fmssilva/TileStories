@@ -1,5 +1,5 @@
-// App > 1.2.13 Lines and light (U-CL KIT-U2, AT-274/275; 1.2.3 from U5): one slider per level-2 look (the outline's widths, the light
-// line, the disc arc, the CTA and state halos, the divider, the Playful brush), one cell per Theme x Mode like 1.2.2 Surfaces; an edit
+// App > 1.2.3 Level 2 · Lines and light (U-CL KIT-U2, AT-274/275): one slider per level-2 look (the outline's widths, the light
+// line, the disc arc, the CTA and state halos, the divider, the Playful brush), one cell per Theme x Mode like the surfaces; an edit
 // writes the theme asset and its one sheet (SurfaceRows.Cell), so the level-2 demo screen follows.
 using System.Collections.Generic;
 using TileStories.DevTools;

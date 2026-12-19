@@ -6,10 +6,9 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // App > 1.2.9 Effect defaults (U-FX3, AT-07): the style's preset per effect role, one line per role (14), one cell per style: the
+    // App > 1.2.7 Effects and motion > Effect defaults (U-FX3, AT-07): the style's preset per effect role, one line per role (14), one cell per style: the
     // scope bar's Theme picks the style it wears. Each line offers only its own shelf of the library (an enter role the Enter presets,
     // a sound role the sounds...). The cell IS the style's pick in the theme asset (ThemeStyle.effects); an edit writes the asset and
-    // drops the effects kit's library so the next play reads it (Play Mode too). A line whose pick is the Framework's default says so.
     public static class EffectRoleRows
     {
         public const string RowId = "app.design-system.effect-defaults.per-role";
@@ -17,11 +16,9 @@ namespace TileStories.Editor
 
         private static ThemeAsset Asset => ThemeController.Load(ThemeController.DefaultThemeKey);
 
-        // - an Undo or Redo of a pick: the kit reads the asset again
         [InitializeOnLoadMethod]
         private static void FollowUndo() => Undo.undoRedoPerformed += () => UiEffects.Library = null;
 
-        // The style's pick for `role` in the asset (null: none of its own, the Framework's default plays)
         public static string Own(ThemeAsset asset, string style, string role)
         {
             var st = asset?.Styles.FirstOrDefault(s => s.key == style);
@@ -29,7 +26,6 @@ namespace TileStories.Editor
             return i >= 0 && !string.IsNullOrEmpty(st.effects[i].preset) ? st.effects[i].preset : null;
         }
 
-        // Write `preset` as the style's pick for `role`; false when the style is not in the asset
         public static bool Set(ThemeAsset asset, string style, string role, string preset)
         {
             var st = asset?.Styles.FirstOrDefault(s => s.key == style);
@@ -42,7 +38,6 @@ namespace TileStories.Editor
             return true;
         }
 
-        // The presets a role may pick (its shelf), as key and name
         public static IReadOnlyList<EditorIndex.Option> ShelfOf(EffectLibrary library, string role)
         {
             switch (EffectRoles.ChannelOf(role))

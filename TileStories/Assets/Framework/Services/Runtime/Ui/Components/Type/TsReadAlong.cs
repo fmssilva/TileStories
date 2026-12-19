@@ -1,4 +1,4 @@
-// The App tab's read-along (1.2.4 Read-along; DC-175, DC-176, LY2-07): lights the words being said in any text, the one look for
+// The App tab's read-along (1.2.7 Read-along; DC-175, DC-176, LY2-07): lights the words being said in any text, the one look for
 using System;
 using System.Collections.Generic;
 using UnityEngine;

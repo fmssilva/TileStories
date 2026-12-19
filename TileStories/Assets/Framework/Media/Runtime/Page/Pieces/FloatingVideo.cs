@@ -5,9 +5,8 @@ using TileStories.Services;
 namespace TileStories.Media
 {
     // The floating video (MD-23, 274): the Editor's Off option in place of the Mini, small at the top right.
-    // With 1.2.12 > Item page > Leaving while playing = Floating video, closing a page with its video playing leaves this glass panel on the
+    // With 1.2.9 > Item page > Leaving while playing = Floating video, closing a page with its video playing leaves this glass panel on the
     // pages layer, right under the search (never over the bar): the frame, play/pause, the progress, the time, X (stops the video). A tap on
-    // the frame brings the item page back at the same point (MediaService.ReturnToHeld). One at a time; it goes when the video ends.
     public sealed class FloatingVideo
     {
         public const string Block = "md-float";
@@ -45,7 +44,6 @@ namespace TileStories.Media
             row.Add(PlayKey);
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
             words.AddToClassList(Block + "__words");
-            // - the kit's thin progress line (U-CH M6)
             Progress = new TsProgress("bar", 0f) { name = "progress", Thin = true };
             words.Add(Progress);
             Time = new Label { name = "time", pickingMode = PickingMode.Ignore };
@@ -60,7 +58,6 @@ namespace TileStories.Media
             Tick();
         }
 
-        // Leave `video` floating on `layer` (the one before it goes)
         public static FloatingVideo Show(VisualElement layer, ICardVideo video, MediaService media, Texture2D poster)
         {
             Current?.Close(false);
@@ -69,7 +66,6 @@ namespace TileStories.Media
             return Current;
         }
 
-        // It goes; `stop`: the video stops with it (X), else it plays on (its page came back)
         public void Close(bool stop)
         {
             _clock.Pause();

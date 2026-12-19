@@ -105,6 +105,19 @@ namespace TileStories.Editor
             return Math.Min(range.Max, Math.Max(range.Min, now));
         }
 
+        public static UnityEngine.Color? Colour(EditorIndex.Row row, UnityEngine.Color current)
+        {
+            string shown = "#" + UnityEngine.ColorUtility.ToHtmlStringRGB(current);
+            string hex = shown;
+            POIEditorToolWindow.DrawColorField(row.Name, ref hex, row.Help);
+            hex = TestPick(row, shown) ?? hex;
+            Drawn(row, "colour", shown);
+            if (string.Equals(hex, shown, StringComparison.OrdinalIgnoreCase)) return null;
+            if (!UnityEngine.ColorUtility.TryParseHtmlString(hex.StartsWith("#") ? hex : "#" + hex, out var picked)) return null;
+            picked.a = current.a;
+            return picked;
+        }
+
         public static void Cell(EditorPartContext ctx, EditorIndex.Row row, List<ScopeCell> cells, Action<List<ScopeCell>> write, ScopeField field,
             IReadOnlyList<EditorIndex.Option> options)
         {

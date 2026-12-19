@@ -4522,10 +4522,11 @@ MonoBehaviour:
       note: 
     numbers:
     - name: --ts-navbar-height
-      value: 64
+      value: 56
       role: 
       state: 3
-      note: 
+      note: 'AT-267 (U-CL KIT-U4A, fixed in KIT-U5): the bar is 56 pt in every look
+        (valores.md); the Lab still says 64'
     - name: --ts-navbar-disc-raised
       value: 48
       role: 
@@ -5377,9 +5378,15 @@ MonoBehaviour:
         role: 
         state: 1
         note: 
-      - name: --ts-wall-mark
+      - name: --ts-cta-gold
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-pal-glass-orange-400
+        state: 1
+        note: 'U-CL KIT-U5 (AT-269): the CTA gold''s one home (1.2.1 Base > Global
+          colours)'
+      - name: --ts-wall-mark
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-cta-gold
         state: 1
         note: 
       - name: --ts-wall-string
@@ -7074,9 +7081,15 @@ MonoBehaviour:
         role: 
         state: 1
         note: 
-      - name: --ts-wall-mark
+      - name: --ts-cta-gold
         value: {r: 0, g: 0, b: 0, a: 0}
         role: --ts-pal-glass-orange-400
+        state: 1
+        note: 'U-CL KIT-U5 (AT-269): the CTA gold''s one home (1.2.1 Base > Global
+          colours)'
+      - name: --ts-wall-mark
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-cta-gold
         state: 1
         note: 
       - name: --ts-wall-string
@@ -11717,7 +11730,7 @@ MonoBehaviour:
           note: 'U-CL C2 phase 2 (AT-214): Premium light A wears no line'
         - name: --ts-cta-halo
           value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
-          role: --ts-pal-glass-orange-400
+          role: --ts-cta-gold
           state: 0
           note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
             today; the ring stays --ts-wall-mark)'
@@ -13699,7 +13712,7 @@ MonoBehaviour:
             bar''s foot'
         - name: --ts-cta-halo
           value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
-          role: --ts-pal-glass-orange-400
+          role: --ts-cta-gold
           state: 0
           note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
             today; the ring stays --ts-wall-mark)'
@@ -16495,7 +16508,7 @@ MonoBehaviour:
           note: 'U-CL C2 phase 2 (AT-214): Playful light A wears no line'
         - name: --ts-cta-halo
           value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
-          role: --ts-pal-glass-orange-400
+          role: --ts-cta-gold
           state: 0
           note: 'U-CL C5 (AT-217): the CTA light''s halo and drops (the wall''s gold
             today; the ring stays --ts-wall-mark)'

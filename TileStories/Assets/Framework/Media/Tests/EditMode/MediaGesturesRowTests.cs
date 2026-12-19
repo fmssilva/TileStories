@@ -10,8 +10,8 @@ using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
-    // 1.2.12 > Gestures (U-MD2a): the table is drawn from the GestureMap, never typed again; one foldout per surface, names not keys;
-    // read only, so drawing it writes nothing; 1.2.11 links to it
+    // 1.2.9 > Gestures (U-MD2a): the table is drawn from the GestureMap, never typed again; one foldout per surface, names not keys;
+    // read only, so drawing it writes nothing; 1.2.8 links to it
     [Category("Media")]
     public class MediaGesturesRowTests
     {

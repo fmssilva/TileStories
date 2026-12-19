@@ -1,6 +1,6 @@
-// App > 1.2.2 Surfaces (U-CL KIT-U1, AT-263/265): one slider per level-1 face plus the n1 glass's blur and saturation, one cell per Theme x
-// Mode; Cell (shared with 1.2.13 Lines, a halo's strength = its glow layer's alpha) writes the asset in one Undo step and regenerates its
-// one sheet, so every screen and the demo follow; Demo opens a level's demo page.
+// App > 1.2.2 Level 1 · Surfaces (U-CL KIT-U1, AT-263/265): one slider per level-1 face plus the n1 glass's blur and saturation, one cell per
+// Theme x Mode; Cell (shared with the lines', elements' and bars' sliders; a halo's strength = its glow layer's alpha) writes the asset in one
+// Undo step and regenerates its one sheet, so every screen and the demo follow; Demo opens a level's demo page.
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -14,7 +14,7 @@ namespace TileStories.Editor
 {
     public static class SurfaceRows
     {
-        public const string Node = "app.design-system.surfaces", Part = "ap:surf", Prefix = Node + ".";
+        public const string Node = "app.design-system.surfaces", Part = "ap:surf", OldPart = "ap:surf-old", Prefix = Node + ".";
         public const string DemoRow = Prefix + "demo-screen", GalleryScene = "Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryScene.unity";
 
         public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> DemoOf = new Dictionary<string, ComponentGalleryHarness.Page>

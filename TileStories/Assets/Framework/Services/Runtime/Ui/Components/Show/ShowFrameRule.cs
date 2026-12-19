@@ -1,4 +1,4 @@
-// The App tab's «Show frame» (1.2.4; DC-173, DC-174, DC-196, DC-210) and the block's gold bar (DC-156, DC-221, LY2-16): pure shape,
+// The App tab's «Show frame» (1.2.7; DC-173, DC-174, DC-196, DC-210) and the block's gold bar (DC-156, DC-221, LY2-16): pure shape,
 using UnityEngine;
 
 namespace TileStories.Services

@@ -6,12 +6,6 @@ using TileStories.Data;
 
 namespace TileStories.Wall
 {
-    // A client's class as it reads now (WP-67; the Lab's world.js worldClassOf, worldRule, worldGuide). Pure. Who wins: the client's cell >
-    // the wall's override (world.json, 2.5) > the App tab (app/world.json, 1.2.11) > the code (WorldClasses). Per field:
-    //   - turn mode, size, line: the first level's class row that sets it, else the class's;
-    //   - turn cap (capped classes only) and hide: the class rows, then the levels' general rule (wall, then app), then the class's;
-    //   - the band's margin: the wall's rule, else the app's, else the code's; Guiding to the place: the client's cell first (WP-105).
-    // A null cell or document = all empty.
     public static class WorldClassResolver
     {
         public static WorldClassEntry Of(string cls, WorldCell cell = null, WorldDocument wall = null, WorldDocument app = null)
@@ -37,7 +31,6 @@ namespace TileStories.Wall
             string hk = Key(r => r.hide) ?? (WorldCell.IsSet(wall?.hide) ? wall.hide : WorldCell.IsSet(app?.hide) ? app.hide : null);
             var hide = hk != null && TryHide(hk, out var h) ? h : d.Hide;
             double? line = d.LineCm.HasValue ? (double?)Num(r => r.line_cm) ?? d.LineCm : null;
-            // - a panel's size by the screen (WP-118..120): only for a class that opens by the screen; opens at 0 = keeps its cm on the wall
             double? open = null, follow = null;
             WorldLimit? pinch = d.PinchMax;
             if (d.OpenCm.HasValue)
@@ -50,21 +43,16 @@ namespace TileStories.Wall
             return new WorldClassEntry(d.Key, d.Name, d.Who, mode, cap, cm, min, max, hide, line, open, follow ?? d.Follow, pinch);
         }
 
-        // A general rule: the wall's, else the app's (null: neither sets it)
         private static double? Rule(WorldDocument wall, WorldDocument app, Func<WorldDocument, float> f) =>
             wall != null && WorldCell.IsSet(f(wall)) ? f(wall) : app != null && WorldCell.IsSet(f(app)) ? f(app) : (double?)null;
 
         private static double? Own(float? v) => v.HasValue && WorldCell.IsSet(v.Value) ? v.Value : (double?)null;
 
-        // The cap a capped class takes when nobody sets one (V9)
         public const double DefaultCap = 30;
 
-        // The band's margin (pt): the wall's rule, else the app's, else the theme's --ts-space-4 (the Lab's worldBand)
         public const double DefaultMargin = 16;
         public static double MarginOf(WorldDocument wall, WorldDocument app = null) => Rule(wall, app, w => w.band_margin) ?? DefaultMargin;
 
-        // Guiding to the place (m on the wall from the anchor): squeezed against the edge from, bursts at; per field the client's cell (WP-105),
-        // else the wall's, else the app's, else 2 and 4; a burst not past its squeeze takes the code's pair (the Lab's worldGuide)
         public const double DefaultSqueezeM = 2;
         public const double DefaultBurstM = 4;
         public static (double SqueezeM, double BurstM) GuideOf(WorldDocument wall, WorldDocument app = null, WorldCell cell = null)
@@ -74,8 +62,6 @@ namespace TileStories.Wall
             return b > s && s > 0 ? (s, b) : (DefaultSqueezeM, DefaultBurstM);
         }
 
-        // What a client's cell changes, in words (2.5's read-only "who uses it"; the Lab's worldChanged): "turn: face", "turn up to 20°" (ASCII:
-        // "deg"), "45 cm", "at least 10 %", "at most 300 px", "stays under controls", "line 40 cm"; empty = nothing of its own
         public static List<string> Changed(string cls, WorldCell cell)
         {
             var o = new List<string>();

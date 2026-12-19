@@ -1,6 +1,6 @@
-// U-CL KIT-U2: App > 1.2.13 Lines and light in the real POI Editor window: the level-2 rows (outlines, light line, disc light, glows,
-// divider, brush) are the index's, one pick per row writes its theme cell the screens read, and Demo screen opens the level-2 wall
-// picked. Found by key (it becomes 1.2.3 at the Editor's renumbering). On a copy of the theme.
+// U-CL KIT-U2: App > 1.2.3 Level 2 · Lines and light in the real POI Editor window: the level-2 rows (outlines, light line, disc light,
+// glows, divider, brush, control edges) are the index's, one pick per row writes its theme cell the screens read, and Demo screen opens
+// the level-2 wall picked. Found by key. On a copy of the theme.
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -79,21 +79,25 @@ namespace TileStories.Editor.Tests
             return resolver.TryShadow(token, out var shadow) && shadow.layers?.Count > 0 ? shadow.layers[^1].colour.a : -1f;
         }
 
+        private const string EdgesRow = "app.design-system.looks.control-edges";
+
         [UnityTest]
         public IEnumerator TheNode_DrawsItsRows_FromTheIndex()
         {
             yield return Open("balloons");
             var node = EditorIndex.Shared.Find(LineRows.Node).Node;
-            Assert.AreEqual("1.2.13", node.Number, "Lines and light is 1.2.13 until the Editor's renumbering");
+            Assert.AreEqual(("1.2.3", "Level 2 · Lines and light"), (node.Number, node.Name), "Lines and light is 1.2.3, level 2 (AT-270)");
             var rows = node.RowsOf(LineRows.Part).ToList();
-            CollectionAssert.AreEqual(Rows().Append(LineRows.DemoRow), rows.Select(r => r.Id), "one row per level-2 look, then Demo screen: one place edits level 2");
-            foreach (var row in rows.Where(r => r.Id != LineRows.DemoRow))
+            CollectionAssert.AreEqual(Rows().Append(EdgesRow).Append(LineRows.DemoRow), rows.Select(r => r.Id),
+                "one row per level-2 look, Control edges, then Demo screen: one place edits level 2");
+            Assert.AreEqual("choice", _drawn.Single(x => x.Id == EdgesRow).Family, "Control edges is the style's knob");
+            foreach (var row in rows.Where(r => r.Id != LineRows.DemoRow && r.Id != EdgesRow))
             {
                 var d = _drawn.Single(x => x.Id == row.Id);
                 Assert.AreEqual((row.Name, row.Help, "number"), (d.Label, d.Help, d.Family), row.Id + ": the index's name and (i), a slider");
                 Assert.AreEqual(EditorIndex.CellThemeMode, row.Cell, row.Id + ": one design cell per Theme x Mode");
             }
-            Assert.AreEqual("Demo screen", _drawn.Single(x => x.Id == LineRows.DemoRow).Label, "the demo row is drawn on 1.2.13");
+            Assert.AreEqual("Demo screen", _drawn.Single(x => x.Id == LineRows.DemoRow).Label, "the demo row is drawn on 1.2.3");
         }
 
         [UnityTest]

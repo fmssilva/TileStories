@@ -12,10 +12,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The real wall scene in Play Mode, the window's own push (LivePlayModeConfigPush over the Media applier) with the wall's documents held in
-    // memory (nothing is written to the LivingRoom's Data): the App tab's column count (app/media.json, 1.2.12) reaches the session's
-    // MediaService.Settings, this wall's own (media-kit.json, 3.1.8) wins over it, and clearing the wall's gives the App tab's back
-    // (the U-MD1b carry-over: the push into Settings, proved in Play Mode)
     [Category("Card")]
     [Category("Media")]
     public class LivePlayModeMediaSettingsTests
@@ -25,7 +21,6 @@ namespace TileStories.Editor.Tests
         private IEnumerator StartTheWall()
         {
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode(TestPaths.WallScene, new LoadSceneParameters(LoadSceneMode.Single));
-            // - a scene saved while the POI Editor's rig was populated holds its stand-in markers; the visitor's app never does
             var editorRig = GameObject.Find("POIEditorRig");
             if (editorRig != null) Object.Destroy(editorRig);
             for (int i = 0; i < 900 && (_session == null || _session.Config == null); i++)
@@ -61,7 +56,6 @@ namespace TileStories.Editor.Tests
             var documents = new TileStories.Editor.WallDocumentSet { Config = config };
             documents.FillMissing(AppDocumentFamilies.Build());
 
-            // - the first push of a Play session applies every domain once: the wall as it ships, no media kit values
             LivePlayModeConfigPush.PushToRunningWall(config, null, documents);
             yield return Frames(3);
             Assert.AreEqual(TileStories.Data.MediaKitDefaults.Columns, service.Settings.gallery.columns, "the framework's columns until someone changes them");

@@ -1,4 +1,4 @@
-// The App tab's «Demo hand» (1.2.4, DC-164, DC-179, DC-218; the Lab's guide/demo-hand.js + guide/tour-scroll.js): its numbers and its
+// The App tab's «Demo hand» (1.2.7, DC-164, DC-179, DC-218; the Lab's guide/demo-hand.js + guide/tour-scroll.js): its numbers and its
 using System.Collections.Generic;
 using UnityEngine;
 

@@ -6,7 +6,7 @@ using TileStories.Services;
 namespace TileStories.Editor.Tests
 {
     // The UI cues: the rule's gates, patterns and defaults, and the service.
-    // The UI cues (App > 1.2.5; the Lab's phone/feedback.js feedback): UiCueRule's gates, patterns and the Lab's six defaults, and
+    // The UI cues (App > 1.4; the Lab's phone/feedback.js feedback): UiCueRule's gates, patterns and the Lab's six defaults, and
     // UiCueService over the null haptics port and an isolated visitor store (its two switches, one moment, the shipped clips).
     [Category("Services")]
     public class UiCueTests
@@ -65,7 +65,6 @@ namespace TileStories.Editor.Tests
                 UiCueRule.Decide(new UiCueSettings { sound = false, haptics = true }, UiCueRule.Snapped, false, true).Sound), "sound off: the haptic only");
         }
 
-        // MD-384: a design.json saved before the snap cues holds six entries; the two new ids read the framework's default, nothing is written
         [Test]
         public void ASavedListWithoutTheNewCues_StillPlaysThem_FromTheDefaults_AndStaysAsItWas()
         {

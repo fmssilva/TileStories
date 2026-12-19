@@ -1,6 +1,6 @@
-// App > 1.2.14 Elements (U-CL KIT-U3, AT-272/269; 1.2.4 from U5): each element row picks its level-1 surface (depth, step, tone) per
+// App > 1.2.4 Level 3 · Elements (U-CL KIT-U3, AT-272): each element row picks its level-1 surface (depth, step, tone) per
 // Theme x Mode; its level-2 line marks (+cta, +chosen, +bare, +path) stay as the theme has them and show beside the pick. The disc
-// sizes, label gap and light icon stroke are sliders (SurfaceRows.Cell); the group colours show their values (one home: the theme).
+// sizes, label gap and light icon stroke are sliders (SurfaceRows.Cell); the group colours are 1.2.1's (ColourRows).
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -46,10 +46,7 @@ namespace TileStories.Editor
             [Prefix + "light-icon-stroke"] = "--ts-disc-light-icon-stroke",
         };
 
-        public static readonly string[] Groups = { "about", "stories", "media", "play", "visit" };
-
         public static string TokenOf(string rowId) => ButtonStateRule.PickPrefix + rowId.Substring(Prefix.Length);
-        public static string GroupRow(string group) => Prefix + "group-" + group;
 
         internal static ThemeAsset AssetForTest;
         internal static System.Action<ComponentGalleryHarness.Page> OpenForTest;
@@ -95,26 +92,6 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "disc-point")]
         [EditorRow(Prefix + "light-icon-stroke")]
         private static void DrawMeasure(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Cell(ctx, row, Asset, MeasureOf[row.Id], "Elements");
-
-        [EditorRow(Prefix + "group-about")]
-        [EditorRow(Prefix + "group-stories")]
-        [EditorRow(Prefix + "group-media")]
-        [EditorRow(Prefix + "group-play")]
-        [EditorRow(Prefix + "group-visit")]
-        private static void DrawGroup(EditorPartContext ctx, EditorIndex.Row row)
-        {
-            var asset = Asset;
-            if (asset == null)
-            {
-                EditorRowDrawers.Passive(row, "no theme asset");
-                return;
-            }
-            var (theme, mode, style) = Scope(ctx, row, asset);
-            string token = ButtonStateRule.FamilyPrefix + row.Id.Substring((Prefix + "group-").Length);
-            var set = SurfaceTokenImport.SetOf(asset, style, mode);
-            int i = set?.colours.FindIndex(t => t.name == token) ?? -1;
-            EditorRowDrawers.Passive(row, i < 0 ? "not set in " + EditorRowDrawers.NameOf(style) : "#" + ColorUtility.ToHtmlStringRGB(set.colours[i].value));
-        }
 
         [EditorRow(Prefix + "disc-normal")]
         [EditorRow(Prefix + "disc-light")]

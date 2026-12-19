@@ -8,9 +8,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor
 {
-    // Live Play Mode for Media: the records (media/<id>.json: 5.1, a picture's details in 3.3.6), App > 1.2.12 Media kit (app/media.json)
-    // and Places > 3.1.8 The wall's media (media-kit.json) reach the running wall's MediaService (private copies): the card reads the
-    // records through it (CardHost), so the next show of a detail frames it where it now is. Runs after the card's applier (120).
     public class LivePlayModeMediaApplier : ILivePlayModeApplier
     {
         public string Name => "media records";

@@ -1,6 +1,6 @@
-// App > 1.2.15 Bars and rows (U-CL KIT-U4A, D6; 1.2.5 from U5): each bar's or row's part picks its level-1 surface per Theme x Mode
+// App > 1.2.5 Level 4 · Components > Bars and rows (U-CL KIT-U4A, D6): each bar's or row's part picks its level-1 surface per Theme x Mode
 // (ElementRows.PickCell, the elements inside keep their level-3 picks); the bars' sizes are sliders (SurfaceRows.Cell; the label gap and
-// the card's sections are references to their homes); the top bar and the search bar show what they wear; the demo rows open the
+// the card's sections, the top bar and the search bar are references to their homes); the demo rows open the
 using System.Collections.Generic;
 using System.Linq;
 using TileStories.DevTools;
@@ -15,7 +15,6 @@ namespace TileStories.Editor
         public const string TopRow = Prefix + "top-bar", SearchRow = Prefix + "search-bar", SectionsRow = Prefix + "card-bar-sections";
         public const string LabelGapRow = Prefix + "navbar-label-gap";
         public const string DemoRow = Prefix + "demo-screen", PageRow = Prefix + "components-page";
-        public const string TopNote = "the level-1 top band", SearchNote = "filter: a bare icon, no disc";
 
         public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> DemoOf = new Dictionary<string, ComponentGalleryHarness.Page>
         {
@@ -59,12 +58,6 @@ namespace TileStories.Editor
             if (OpenForTest != null) OpenForTest(ComponentGalleryHarness.Page.DemoComponents);
             else EditorApplication.delayCall += () => SurfaceRows.Open(ComponentGalleryHarness.Page.DemoComponents);
         }
-
-        [EditorRow(TopRow)]
-        private static void DrawTop(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, TopNote);
-
-        [EditorRow(SearchRow)]
-        private static void DrawSearch(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, SearchNote);
 
         [EditorRow(Prefix + "navbar-body")]
         [EditorRow(Prefix + "filters-body")]

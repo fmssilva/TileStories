@@ -4,7 +4,7 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // U-FX3 (E3): the 15 effect roles live per style in the theme (App > 1.2.9); the kit reads them over the Framework's defaults; the
+    // U-FX3 (E3): the 15 effect roles live per style in the theme (App > 1.2.7); the kit reads them over the Framework's defaults; the
     // press and the tap's sound and haptic go through the roles; AT-C1's Glass press and page open.
     [Category("Services")]
     public class EffectRoleThemeTests
@@ -23,7 +23,6 @@ namespace TileStories.Tests
                 foreach (string role in EffectRoles.All)
                     Assert.DoesNotThrow(() => EffectRoleRule.Resolve(lib, style, role), style + " " + role + ": a preset of its shelf");
             }
-            // - Glass calm, Balloons bouncy (AT-07)
             Assert.AreEqual(("rise", "dim_shrink", "tick"), (EffectRoleRule.DefaultOf(lib, "glass", EffectRoles.EnterContent),
                 EffectRoleRule.DefaultOf(lib, "glass", EffectRoles.Press), EffectRoleRule.DefaultOf(lib, "glass", EffectRoles.TapSound)));
             Assert.AreEqual(("bounce_in", "lip_down", "pop"), (EffectRoleRule.DefaultOf(lib, "balloons", EffectRoles.EnterContent),

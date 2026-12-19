@@ -5,9 +5,6 @@ using TileStories.Services;
 
 namespace TileStories.Data
 {
-    // App policy's "What plays at once" (Editor node 1.5 app.policy.what-plays-at-once; the Lab's D.app.effectPolicy): showcase moments
-    // at once, Wall Life loops in view, and the wall during a tour ("dim": the told place in the spotlight; "asis"). A wall may only
-    // be quieter (1.5's help): its own quieter overrides are 3.1.1's, later. The frame guard (1.2.5): EffectGuardRule.
     [Serializable]
     public class EffectPolicy
     {
@@ -15,10 +12,7 @@ namespace TileStories.Data
         public int loops = 3;
         public string tour = "dim";
         public EffectGuardPolicy guard = new();
-        // how effects adapt to the phone: Services' DeviceTierPolicy (the M2 Services kit, _6.8 part 5: Services owns the device tier)
         public DeviceTierPolicy tiers = new();
-        // Wall Life's seven kinds and each one's form on a Low, Mid and High phone (Library > 5.2 > Wall Life looks > The seven kinds;
-        // the Lab's D.effects.lifeKinds, round L3f; WallLifeLookRule.TierForm)
         public List<WallLifeKindRecord> life_kinds = new()
         {
             new WallLifeKindRecord("repaint", "Repaint", "region", "reveal", "still", "full", "full"),
@@ -31,9 +25,6 @@ namespace TileStories.Data
         };
     }
 
-    // One Wall Life kind (its part, the template that draws it): where it stands ("region" | "path" | "band" | "points" | "edge"),
-    // when it plays ("reveal" | "loop" | "focus" | "every" | "stand"), its form per phone tier. Its name and where / when are fixed
-    // (read only in the Editor); the tiers are edited
     [Serializable]
     public class WallLifeKindRecord
     {
@@ -55,7 +46,6 @@ namespace TileStories.Data
         }
     }
 
-    // A kind's form on each phone tier: "full" | "still" | "off"
     [Serializable]
     public class WallLifeTierForms
     {
@@ -64,8 +54,6 @@ namespace TileStories.Data
         public string high = "full";
     }
 
-    // The frame guard's numbers (App > 1.2.5 > Frame guard; the Lab's D.app.effectPolicy.guard, round L2b): over budget_ms for over_s,
-    // the loops drop one form; back_s under it, they all come back. PROPOSED until the Thursday device sessions measure them.
     [Serializable]
     public class EffectGuardPolicy
     {

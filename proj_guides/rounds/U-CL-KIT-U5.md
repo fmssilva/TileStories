@@ -2,7 +2,7 @@
 Size: M
 Stage: build
 Base: dc4ff61
-Paths: TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Runtime/Ui/Theme/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/valores.md; proj_guides/domains/app-tab/_app-tab.md; proj_guides/_5.2_Editor_Hierarchy.md; proj_guides/_6.1_Editor_Index/*; TileStories/Assets/Framework/**/*.cs (comment-only outside the others)
+Paths: TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Runtime/Ui/Theme/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/valores.md; proj_guides/domains/app-tab/_app-tab.md; proj_guides/_5.2_Editor_Hierarchy.md; proj_guides/_6.1_Editor_Index/*; TileStories/Assets/Framework/**/*.cs
 Model: opus, medium
 
 Goal: the App tab's Editor nodes are 1.2.1–1.2.10 in level order (AT-270), each opening the demo screen at its level, and every kit row edits a value that changes the app and the demo screen: 1.2.1 Base (with «Cores globais»: groups, accent, CTA gold, status — AT-269), 1.2.2 Superfícies, 1.2.3 Linhas e luz, 1.2.4 Elementos, 1.2.5 Componentes (bars and rows + messages and Guide), then the rest per `kit_types.html` §5–§6.
@@ -22,12 +22,14 @@ Look: `kit_types.html` §6 «Aba do Editor» (tree, old → new table) and `doma
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | editor | the App tab tree 1.2.1–1.2.10 in level order beside §6's tree | img: TestEvidence/rounds/U-CL-KIT-U5/tree.jpg | same order and names | open |
-| 2 | editor | each level node opens the demo screen at its level, 4 looks | img: TestEvidence/rounds/U-CL-KIT-U5/levels.jpg | one strip per node | open |
-| 3 | editor | numbers in order, old numbers in retiredNumbers, every row has an owner, 0 planned rows in 1.2.2–1.2.5 | test: EditorIndexTests | all pass | open |
-| 4 | editor | Cores globais: changing a group colour changes the nav bar and the demo | test: GlobalColoursEditorNodeTests | one real click per row | open |
-| 5 | editor | the level nodes still drive their values | test: SurfaceEditorNodeTests, LinesEditorNodeTests, ElementsEditorNodeTests, ComponentsEditorNodeTests | all pass | open |
-| 6 | data | values unchanged by the move | test: ThemeValuesMatchTests | 0 differences | open |
-| 7 | docs | `_5.2_Editor_Hierarchy.md` and code text name the new numbers | run: python proj_guides/_6.1_Editor_Index/render_index.py --check | exit 0 (it already failed on the counts block at a42e9db: fix that too) | open |
+| 1 | editor | the App tab tree 1.2.1–1.2.10 in level order beside §6's tree | img: TestEvidence/rounds/U-CL-KIT-U5/tree.jpg | same order and names | done |
+| 2 | editor | each level node opens the demo screen at its level, 4 looks | img: TestEvidence/rounds/U-CL-KIT-U5/levels.jpg | one strip per node | done |
+| 3 | editor | numbers in order, old numbers in retiredNumbers, every row has an owner, 0 planned rows in 1.2.2–1.2.5 | test: EditorIndexTests | all pass | done |
+| 4 | editor | Cores globais: changing a group colour changes the nav bar and the demo | test: GlobalColoursEditorNodeTests | one real click per row | done |
+| 5 | editor | the level nodes still drive their values | test: SurfaceEditorNodeTests, LinesEditorNodeTests, ElementsEditorNodeTests, ComponentsEditorNodeTests | all pass | done |
+| 6 | data | values unchanged by the move | test: ThemeValuesMatchTests | 0 differences | done |
+| 7 | docs | `_5.2_Editor_Hierarchy.md` and code text name the new numbers | run: python proj_guides/_6.1_Editor_Index/render_index.py --check | exit 0 (it already failed on the counts block at a42e9db: fix that too) | done |
+| 8 | design | each level node's demo strip, 4 looks | img: TestEvidence/rounds/U-CL-KIT-U5/levels.jpg | one strip per node | done |
+| 9 | code | outside the other Paths only comment lines changed | file: TestEvidence/rounds/U-CL-KIT-U5/comment_only_check.txt | code equal to dc4ff61 | done |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).

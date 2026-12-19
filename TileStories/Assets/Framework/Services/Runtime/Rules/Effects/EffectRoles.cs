@@ -3,11 +3,9 @@ using System.Collections.Generic;
 
 namespace TileStories.Services
 {
-    // The 15 effect roles each style gives a default (App > 1.2.9).
+    // The 15 effect roles each style gives a default (App > 1.2.7).
     // Ten motion roles (enter content, panel, list; exit; press; attention; page open and close; carousel turn; parallax; the
     // celebration, MD-144/624: CelebrateEffect plays it), three
-    // sounds (tap, open, success), two haptics (press, success). A part picks a preset per role or takes its style's. The domain cues
-    // (collect, wrong, page) are not roles: they stay the domain's (CueRegistry, later).
     public static class EffectRoles
     {
         public const string EnterContent = "enter_content";
@@ -26,14 +24,12 @@ namespace TileStories.Services
         public const string PressHaptic = "press_haptic";
         public const string SuccessHaptic = "success_haptic";
 
-        // Every role, in the 1.2.9 table's order
         public static readonly IReadOnlyList<string> All = new[]
         {
             EnterContent, EnterPanel, EnterList, Exit, Press, Attention, Page, CarouselTurn, Parallax, Celebrate,
             TapSound, OpenSound, SuccessSound, PressHaptic, SuccessHaptic,
         };
 
-        // Each role as people say it (App > 1.2.9's lines)
         public static string NameOf(string role)
         {
             switch (role)
@@ -57,10 +53,8 @@ namespace TileStories.Services
             }
         }
 
-        // The motion roles, in order (the gallery's rows)
         public static readonly IReadOnlyList<string> Motion = new[] { EnterContent, EnterPanel, EnterList, Exit, Press, Attention, Page, CarouselTurn, Parallax, Celebrate };
 
-        // What a role plays through
         public static EffectChannel ChannelOf(string role)
         {
             switch (role)
@@ -74,7 +68,6 @@ namespace TileStories.Services
             }
         }
 
-        // The library shelf a motion role picks from
         public static MotionFamily FamilyOf(string role)
         {
             switch (role)
@@ -93,8 +86,6 @@ namespace TileStories.Services
             }
         }
 
-        // The sound and haptic roles a UI cue plays through (null: the cue's own, App > 1.5): a tap is the press's; an open plays the
-        // open sound with the press's haptic; a find is a success
         public static (string Sound, string Haptic) CueRoles(string cue)
         {
             switch (cue)

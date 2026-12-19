@@ -278,7 +278,7 @@ namespace TileStories.Services
         public ThemeTokenSet palette = new();
         public ThemeTokenSet shared = new();
         public List<ThemeMode> modes = new();
-        [Tooltip("Its effect per role (App > 1.2.9): the library preset each of the 14 roles plays; a role missing here takes the Framework's default (EffectLibraryDefaults)")]
+        [Tooltip("Its effect per role (App > 1.2.7): the library preset each of the 14 roles plays; a role missing here takes the Framework's default (EffectLibraryDefaults)")]
         public List<ThemeEffectRole> effects = new();
     }
 

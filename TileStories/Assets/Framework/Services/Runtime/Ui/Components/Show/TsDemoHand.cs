@@ -1,4 +1,4 @@
-// The App tab's «Demo hand» (1.2.4, DC-218): one layer over the whole screen that paints the guide's hand (the guidance finger, 30 x 39,
+// The App tab's «Demo hand» (1.2.7, DC-218): one layer over the whole screen that paints the guide's hand (the guidance finger, 30 x 39,
 using UnityEngine;
 using UnityEngine.UIElements;
 

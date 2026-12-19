@@ -12,18 +12,6 @@ namespace TileStories.Media
     // The gallery's one filter panel (md-22, MD-481; U-MD4b): the body under the page's top line, the line being the panel's head (the
     // page draws the panel's glass round both while it is open). Its rows are one SubRowView in the App tab's Sub-row default (MD-145:
     // never a second bar; MD-649: its one design, DC-82, never overridden here):
-    //   - the kinds rail (GalleryFilterRule.Kinds, All first; All is the chosen one while no kind is; the place's highlight kind = CTA gold;
-    //     a kind tapped again = All; MD-128/149/155); Fit = the kinds that fit whole and the next one half under the fade (SubRowFitRule,
-    //     MD-322), measured once laid out;
-    //   - the When block (MD-147/166/185): the era keys (PeriodBarRule.Eras), the points (PeriodBarRule.Points) with their dates under
-    //     them, the chosen in accent; a point with a moment (MomentOf) wears the CTA gold and a chevron, and once chosen its second line
-    //     shows the moment's zoom stops (open at once when the kit says Open: periods.inner_open);
-    //   - Titled sections (1.2.12 Filter bar look, MD-150/682): the titles Kind / When / Order over the rail, the When block and the foot,
-    //     nothing else changes (the order stays one button in the foot, MD-639); the era keys' layout = 1.2.12 Periods look (header: each
-    //     key over its own points, md-22; tabs);
-    //   - the foot (MD-639): the order button stepping Story order -> Oldest first -> Newest first (MD-449), "N shown" and the close
-    //     chevron (the Primary chevron: it closes a panel, MD-483, MD-392); the order button the kit's outline pill (md-22, AT-105).
-    // A tap hands the next filter to Picked (the page filters and moves the wall's clock). Plain C#: the page adds Root.
     public sealed class GalleryFilterBar
     {
         public const string Block = "md-filters";
@@ -34,11 +22,9 @@ namespace TileStories.Media
         public TsButton Order { get; }
         public TsText Shown { get; }
         public TsChevron Close { get; }
-        // The rail's kinds by index ("" = All), the When block's era keys and points by index
         public IReadOnlyList<string> KindKeys => _kinds;
         public IReadOnlyList<string> EraKeys => _eras;
         public IReadOnlyList<TimeStop> Points => _points;
-        // The moment's zoom stops in the second line (empty while it is closed)
         public IReadOnlyList<Button> MomentStops => _momentStops;
         public (int Whole, bool Half) Fit { get; private set; }
 
@@ -71,9 +57,6 @@ namespace TileStories.Media
             Root.Add(Foot);
         }
 
-        // Draw the panel for `set` under `filter`: `ctaKind` the place's highlight kind, `shown` the filtered count
-        // `look`: the Filter bar look (subrow, titled: MD-682 the titles Kind / When / Order only); `periodsLook`: header (each era key
-        // over its own points, md-22) or tabs
         public void Show(MediaSet set, GalleryFilter filter, TimeRule time, IReadOnlyList<string> kindsOrder, string ctaKind, int shown, bool innerOpen,
             string look = MediaKitDefaults.FilterBarLook, string periodsLook = MediaKitDefaults.PeriodsLook)
         {
@@ -160,7 +143,6 @@ namespace TileStories.Media
 
         private bool MomentChosen(TimeHighlight moment) => _filter.Period != null && _filter.Period.zoom == moment.id;
 
-        // The moment's second line: its day and count, its zoom stops as discs on their track (the chosen in accent; SubRowView.AddInnerDot)
         private void AddMoment(MediaSet set, TimeRule time, TimeHighlight moment, TimeStop stop, string axis, string lang, string audience)
         {
             var stops = moment?.zoom?.stops;
@@ -194,7 +176,6 @@ namespace TileStories.Media
 
         private void Pick(GalleryFilter next) => Picked?.Invoke(next);
 
-        // The rail's fit from its kinds' widths (MD-322): logged once laid out
         private void MeasureFit(GeometryChangedEvent e)
         {
             var kinds = Rows?.Kinds;

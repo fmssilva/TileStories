@@ -1,4 +1,4 @@
-// App > 1.2.16 Messages and Guide (U-CL KIT-U4B, D5; 1.2.5 from U5): each message's, the Guide's and the small parts' surface picks
+// App > 1.2.5 Level 4 · Components > Messages and Guide (U-CL KIT-U4B, D5): each message's, the Guide's and the small parts' surface picks
 // its level-1 surface per Theme x Mode (ElementRows.PickCell, the elements inside keep their level-3 picks); the pin face is derived
 // ("hsv S V" on its group's hue), so its row shows the theme's value; the page row opens the level-4 messages page.
 using System.Collections.Generic;
@@ -14,7 +14,6 @@ namespace TileStories.Editor
         public const string Node = "app.design-system.messages-guide", Part = "ap:messages-guide", Prefix = Node + ".";
         public const string PinFaceRow = Prefix + "pin-face", PageRow = Prefix + "messages-page";
 
-        // One pick row per level-4 surface token (the pin face is a value, not a surface): the row's key is the token's name after --ts-cmp-
         public static IEnumerable<string> PickRows => ComponentPicks.MessageTokens.Where(t => t != ComponentPicks.PinFace).Select(RowOf);
         public static string RowOf(string token) => Prefix + token.Substring(ComponentPicks.Prefix.Length);
         public static string TokenOf(string rowId) => ComponentPicks.Prefix + rowId.Substring(Prefix.Length);

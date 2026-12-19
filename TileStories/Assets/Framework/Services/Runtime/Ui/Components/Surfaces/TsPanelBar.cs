@@ -1,4 +1,4 @@
-// The Panel bar (1.2.4, MD-482): a page's top or bottom bar surface under the row a client hands it (the Top bar, a search field, a
+// The Panel bar (1.2.6, MD-482): a page's top or bottom bar surface under the row a client hands it (the Top bar, a search field, a
 using System;
 using System.Linq;
 using UnityEngine;

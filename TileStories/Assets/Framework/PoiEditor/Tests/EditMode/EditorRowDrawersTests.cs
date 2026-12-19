@@ -16,12 +16,12 @@ using TileStories.Wall;
 namespace TileStories.Editor.Tests
 {
     // Rows drawn from the index in the real POI Editor window, and a planted index.
-    // 1.2.1 Looks, 1.2.5 Motion, 1.2.3's passives and 1.5's one row: label, (i), order and the edited cell come from the index.
+    // 1.2.1 Base, 1.2.7 Effects and motion, the type parts' passives and 1.5's one row: label, (i), order and the edited cell come from the index.
     [Category("PoiEditor")]
     public class EditorRowDrawersTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
-        private static readonly string[] OpenParts = { "ap:look", "ap:motion", "ap:type", "ap:frames", "ap:fonts", "ap:icons", "ap:comp", "ap:defaults", "ap:fxdef", "pol:perf", "p:x" };
+        private static readonly string[] OpenParts = { "ap:look", "ap:colours", "ap:surf", "ap:surf-old", "ap:lines", "ap:messages-guide", "ap:motion", "ap:type", "ap:frames", "ap:fonts", "ap:icons", "ap:tpl", "ap:defaults", "ap:fxdef", "pol:perf", "p:x" };
 
         private PoiEditorWindowHost _window;
         private readonly List<(string Id, string Family, string Label, string Help, string Value)> _drawn = new List<(string, string, string, string, string)>();
@@ -49,7 +49,6 @@ namespace TileStories.Editor.Tests
             EditorPartContext.FoldoutProbe = null;
             foreach (string part in OpenParts) EditorPartContext.SetOpen(part, null, false);
             EditorPartContext.SetOpen("p:x", "r.more", false);
-            EditorPartContext.SetOpen("ap:comp", "app.design-system.components", false);
             _window?.Close();
             _window = null;
             foreach (var left in Resources.FindObjectsOfTypeAll<PlantedWindow>()) left.Close();
@@ -93,17 +92,17 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
-        public IEnumerator Looks_DrawsTheIndexsRows_InItsOrder_WithItsNamesAndHelp_AndNoSlider()
+        public IEnumerator Base_DrawsTheIndexsRows_InItsOrder_WithItsNamesAndHelp_AndNoSlider()
         {
             yield return OpenApp(TestWall.Load());
-            Assert.AreEqual("Tokens", _foldouts["ap:look"], "the part's foldout is named by the index");
+            Assert.AreEqual("Base", _foldouts["ap:look"], "the part's foldout is named by the index");
             var node = Node("app.design-system.looks");
             var rows = node.RowsOf("ap:look").ToList();
             var live = rows.Skip(1).Where(r => EditorRowDispatch.IsLive(Index, node, r)).ToList();
-            var choices = live.Take(live.Count - 1).Where(r => !GlassRows.TokenOf.ContainsKey(r.Id) && r.Kind != EditorIndex.KindPassive).ToList();
-            Assert.AreEqual(("app.design-system.looks.styles", "app.design-system.looks.formats-the-tablet-layout"), (rows[0].Id, live.Last().Id),
-                "precondition: Styles first, Formats the last built row");
-            Assert.AreEqual(choices.Count - 1, choices.Count(r => DesignRows.KnobOf(r) != null), "precondition: the other built, bound rows are Bright light and the knobs");
+            var choices = live.Where(r => r.Id != ColourRows.DemoRow && r.Kind != EditorIndex.KindPassive).ToList();
+            Assert.AreEqual(("app.design-system.looks.styles", ColourRows.DemoRow), (rows[0].Id, live.Last().Id),
+                "precondition: Styles first, the demo screen the last built row");
+            Assert.AreEqual(choices.Count, choices.Count(r => DesignRows.KnobOf(r) != null), "precondition: the other built, bound rows are the knobs");
             Assert.AreEqual(rows[0].Name + " (" + Table.StyleDefs.Count + ")", _foldouts["ap:look/" + rows[0].Id]);
             var drawn = _drawn.Where(d => rows.Any(r => r.Id == d.Id)).ToList();
             CollectionAssert.AreEqual(rows.Skip(1).Select(r => r.Id), drawn.Select(d => d.Id), "the index's order");
@@ -115,14 +114,16 @@ namespace TileStories.Editor.Tests
             foreach (var row in rows.Skip(1).Except(live))
                 Assert.AreEqual(("planned", EditorRowDispatch.PlannedLine(node, row)), (drawn.Single(x => x.Id == row.Id).Family, drawn.Single(x => x.Id == row.Id).Label),
                     row.Id + ": a row not built or not bound is its dimmed line");
-            var formats = drawn.Single(x => x.Id == live.Last().Id);
-            Assert.AreEqual(("passive", live.Last().Name, DesignRows.FormatsLine(Table)), (formats.Family, formats.Label, formats.Value),
-                "the Formats line is read only: the theme's four formats, each with its column and type factor");
+            var formats = _drawn.Single(x => x.Id == "app.design-system.looks.formats-the-tablet-layout");
+            Assert.AreEqual(("passive", DesignRows.FormatsLine(Table)), (formats.Family, formats.Value),
+                "the Formats line (1.2.6) is read only: the theme's four formats, each with its column and type factor");
             StringAssert.Contains("Tablet, portrait (column 640px, type 1.4)", formats.Value);
-            var gold = drawn.Single(x => x.Id == "app.design-system.looks.gold-ink");
-            Assert.AreEqual(("passive", "Gold ink"), (gold.Family, gold.Label), "Gold ink is a read-only line: the theme's --ts-gold-ink per look");
-            CollectionAssert.AreEquivalent(GlassRows.TokenOf.Keys.Where(k => k != GlassRows.PanelRow), drawn.Where(d => d.Family == "number").Select(d => d.Id),
-                "1.2.1's only sliders are the glass rows");
+            var gold = _drawn.Single(x => x.Id == "app.design-system.looks.gold-ink");
+            Assert.AreEqual(("colour", "Gold ink"), (gold.Family, gold.Label), "Gold ink is one of the global colours: a colour per Theme x Mode");
+            var baseRows = EditorIndex.AllRows(node.Rows).Select(r => r.Id).ToList();
+            CollectionAssert.IsEmpty(_drawn.Where(d => d.Family == "number" && baseRows.Contains(d.Id)).Select(d => d.Id), "1.2.1 holds no slider: values are levels 1-2's");
+            CollectionAssert.AreEquivalent(GlassRows.TokenOf.Keys, _drawn.Where(d => d.Family == "number" && GlassRows.TokenOf.ContainsKey(d.Id)).Select(d => d.Id),
+                "the glass sliders stand on 1.2.2's old panels");
 
             var perf = _drawn.Where(d => Node("app.policy").RowsOf("pol:perf").SelectMany(g => g.Rows).Any(r => r.Id == d.Id)).ToList();
             CollectionAssert.AreEqual(new[] { "Frame budget (ms)", "Over the budget for (s)", "Back after (s)", "Bright light from" },
@@ -138,8 +139,9 @@ namespace TileStories.Editor.Tests
         {
             yield return OpenApp(TestWall.Load());
             var dims = FillEveryKnob();
-            var knobRows = new[] { (Node("app.design-system.looks"), "ap:look"), (Node("app.design-system.effect-defaults"), "ap:fxdef") }
-                .SelectMany(p => p.Item1.RowsOf(p.Item2).Where(r => r.HasCell && EditorRowDispatch.IsLive(Index, p.Item1, r) && !GlassRows.TokenOf.ContainsKey(r.Id))).ToList();
+            var knobRows = new[] { (Node("app.design-system.looks"), "ap:look"), (Node("app.design-system.looks"), "ap:colours"), (Node("app.design-system.surfaces"), "ap:surf"),
+                    (Node("app.design-system.lines"), "ap:lines"), (Node("app.design-system.effect-defaults"), "ap:fxdef") }
+                .SelectMany(p => p.Item1.RowsOf(p.Item2).Where(r => r.HasCell && EditorRowDispatch.IsLive(Index, p.Item1, r) && (DesignRows.KnobOf(r) != null || p.Item2 == "ap:fxdef"))).ToList();
             Assert.AreEqual(ThemeCellRule.KnobsOf(Table).Count(k => knobRows.Any(r => DesignRows.KnobOf(r)?.Key == k.Key)), knobRows.Count,
                 "precondition: the built, bound cell rows are the knob rows, one each");
             Assert.Greater(knobRows.Count, 0, "precondition: the index has knob rows");
@@ -323,16 +325,19 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
-        public IEnumerator PrimitivesAndComponents_DrawTheIndexsRows_InOrder_WithTheirOwnersValues_AndTheRefsJump()
+        public IEnumerator BasesPartsAndPages_DrawTheIndexsRows_InOrder_WithTheirOwnersValues_AndTheRefsJump()
         {
             yield return OpenApp(TestWall.Load());
-            foreach (string part in new[] { "ap:fonts", "ap:icons", "ap:comp" })
+            foreach (string part in new[] { "ap:fonts", "ap:icons", "ap:colours" })
                 Assert.IsFalse(EditorPartRegistry.Drawers.ContainsKey(part), part + ": no hand drawer, drawn from its rows");
-            var primitives = DrawnOrder(Node("app.design-system.primitives")).ToList();
-            var components = DrawnOrder(Node("app.design-system.ui-components")).ToList();
-            Assert.IsTrue(primitives.Any(r => EditorRowDispatch.IsLive(Index, Node("app.design-system.primitives"), r)) && components.Any(r => EditorRowDispatch.IsLive(Index, Node("app.design-system.ui-components"), r)),
-                "precondition: 1.2.3 and 1.2.4 each hold built, bound rows (a list stands for its nested rows, or itself with none)");
-            foreach (var (node, rows) in new[] { (Node("app.design-system.primitives"), primitives), (Node("app.design-system.ui-components"), components) })
+            var parts = new[] { "ap:fonts", "ap:type", "ap:icons", "ap:frames" };
+            var baseNode = Node("app.design-system.looks");
+            var pages = Node("app.design-system.templates");
+            var baseRows = DrawnOrder(baseNode).Where(r => parts.Contains(r.Part)).ToList();
+            var pageRows = DrawnOrder(pages).ToList();
+            Assert.IsTrue(baseRows.Any(r => EditorRowDispatch.IsLive(Index, baseNode, r)) && pageRows.Any(r => EditorRowDispatch.IsLive(Index, pages, r)),
+                "precondition: 1.2.1's type parts and 1.2.6 each hold built, bound rows");
+            foreach (var (node, rows) in new[] { (baseNode, baseRows), (pages, pageRows) })
             {
                 var drawn = _drawn.Where(d => rows.Any(r => r.Id == d.Id)).ToList();
                 CollectionAssert.AreEqual(rows.Select(r => r.Id), drawn.Select(d => d.Id), node.Number + ": every row, in the index's order");
@@ -350,7 +355,6 @@ namespace TileStories.Editor.Tests
             }
             CollectionAssert.AreEquivalent(new[] { "app.design-system.fonts", "app.design-system.ui-icons" },
                 _drawn.Where(d => d.Label == "" && d.Family == "passive").Select(d => d.Id).ToList(), "Fonts and UI icons draw no second title");
-            Assert.IsFalse(_foldouts.ContainsKey("ap:comp/app.design-system.components"), "the Components list stands under its part's title, no second foldout");
             Assert.AreEqual("Fonts", _foldouts["ap:fonts"], "the part's foldout is named by the index");
 
             string Value(string id) => _drawn.Single(d => d.Id == id).Value;
@@ -364,26 +368,10 @@ namespace TileStories.Editor.Tests
             StringAssert.StartsWith(UiIcons.All.Count + " line icons: ", Value("app.design-system.ui-icons"));
             foreach (string icon in UiIcons.All.Keys) StringAssert.Contains(icon, Value("app.design-system.ui-icons"));
             foreach (string doodles in new[] { "app.design-system.playful-s-doodles-in-ui-icons" })
-                StringAssert.EndsWith("planned, " + Node("app.design-system.primitives").BlockOf(EditorIndex.AllRows(Node("app.design-system.primitives").Rows).Single(r => r.Id == doodles)), _drawn.Single(d => d.Id == doodles).Label);
-
-            var lines = DesignRows.ComponentLines().ToDictionary(l => l.Family, l => l.Variants);
-            void Has(string family, IEnumerable<string> variants) { foreach (string v in variants) StringAssert.Contains(EditorRowDrawers.NameOf(v), lines[family], family + " lists " + v); }
-            Has("Button", TsButton.Kinds.Concat(TsButton.Roles));
-            Has("Icon button", TsIconButton.Kinds);
-            Has("Chip", TsChip.Kinds);
-            Has("Notice", TsNotice.Kinds.Concat(TsNotice.Statuses));
-            Has("Panel", TsPanel.Kinds);
-            Has("Choice", TsChoice.Layouts);
-            Has("Progress", TsProgress.Shapes);
-            Has("Dots", TsDots.Shapes);
-            Has("Status dot", TsStatusDot.Kinds.Concat(TsStatusDot.Statuses));
-            Has("Badge", TsBadge.Forms.Concat(TsBadge.PillShapes));
-            foreach (string size in TsButton.Sizes) StringAssert.Contains(size.ToUpperInvariant(), lines["Button"], "the button's sizes");
+                StringAssert.EndsWith("planned, " + baseNode.BlockOf(EditorIndex.AllRows(baseNode.Rows).Single(r => r.Id == doodles)), _drawn.Single(d => d.Id == doodles).Label);
 
             foreach (var (id, node, tab) in new[]
             {
-                ("app.design-system.ui-components.components-navigation-bar", "4.6 Card Controls", "card"),
-                ("app.design-system.ui-components.components-pointer", "1.3.4 Main AR screen", "app"),
                 ("app.design-system.the-card-only-parts", "4.6 Card Controls", "card"),
             })
             {

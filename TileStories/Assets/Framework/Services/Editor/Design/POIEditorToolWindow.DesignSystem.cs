@@ -9,7 +9,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // The design system's hand parts: 1.2.1 Tokens, 1.3.1 Actions (with the panel each opens) and 1.4 cues.
+    // The design system's hand parts: 1.2.1 Base's token table, 1.3.1 Actions (with the panel each opens) and 1.4 cues.
     public partial class POIEditorToolWindow
     {
         [SerializeField] private bool _showTokens, _showCues, _showActions;

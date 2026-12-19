@@ -1,4 +1,4 @@
-// App > 1.2.12 Media kit (app/media.json) and Places > 3.1.8 The wall's media (media-kit.json): the kit's values and the wall's set
+// App > 1.2.9 Media kit (app/media.json) and Places > 3.1.8 The wall's media (media-kit.json): the kit's values and the wall's set
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,14 +11,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor
 {
-    // The media kit's rows (MD-31, 244; the Lab mockup md4_media_kit), in two levels:
-    //   - App, 1.2.12 (AppMediaDocument): read-only General rules, Presentations and Who uses; the Gallery, Item page and Animate values.
-    //   - Wall, 3.1.8 (MediaKitDocument): the wall's set (records by name, in the author's order) and This wall changes, the same
-    //     values, empty = the App tab's.
-    // Every value goes through the ONE inherit helper (Inherit, Wall/Editor/WorldRows.cs): empty shows what it inherits, greyed, and
-    // where from (MediaKitRule.Where's layers); a set value shows "Own · Reset". The kinds order is a list by name with its own
-    // up / down (an inherited order greyed; the first move makes it this level's own). Every edit is made on the record while drawing:
-    // one Undo step each.
     public static class MediaKitRows
     {
         public const string AppPrefix = "app.design-system.media-kit.";
@@ -28,7 +20,6 @@ namespace TileStories.Editor
 
         private const string AppTab = "the App tab (1.2.12)", Framework = "the framework";
 
-        // A test's press per button label ("Move up: 3D", "Reset: Kinds order", "Add: Ribeira Palace"); asked on any event but Layout and Repaint
         internal static Func<string, bool> PressForTest;
 
         private enum Level { App, Wall }
@@ -43,7 +34,6 @@ namespace TileStories.Editor
             return Fill(kit.changes ??= new MediaKitSettings());
         }
 
-        // A file written by hand may lack a section: each is made when a row reads it (an empty section writes nothing new)
         private static MediaKitSettings Fill(MediaKitSettings s)
         {
             s.gallery ??= new MediaGallerySettings();
@@ -52,8 +42,6 @@ namespace TileStories.Editor
             s.animate ??= new MediaAnimateSettings();
             return s;
         }
-
-        // ---- the values, at both levels ----
 
         [EditorRow(AppPrefix + "gallery-subrow")] private static void AppSubrow(EditorPartContext c, EditorIndex.Row r) => Subrow(c, r, Level.App);
         [EditorRow(WallChanges + "gallery-subrow")] private static void WallSubrow(EditorPartContext c, EditorIndex.Row r) => Subrow(c, r, Level.Wall);
@@ -147,8 +135,6 @@ namespace TileStories.Editor
         private static void AnimateView(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "animate.view", s => s.animate.view, (s, v) => s.animate.view = v, r => r.animate.view);
 
-        // What a level inherits: the App tab's own for the wall when it sets the field, else the framework's (MediaKitRule.Resolve
-        // with no wall layer); and where it comes from
         private static (MediaKitSettings Value, string From) Inherited(EditorPartContext ctx, Level l, string field)
         {
             var app = App(ctx);
@@ -177,7 +163,6 @@ namespace TileStories.Editor
             doc.gallery.columns = WorldCell.IsSet(now) ? Mathf.RoundToInt(now) : -1;
         }
 
-        // Full screen: the commands' seconds (MD-72), 1-3 in half seconds; empty inherits
         private static void FullControls(EditorPartContext ctx, EditorIndex.Row row, Level l)
         {
             Heading(row, l);
@@ -188,9 +173,6 @@ namespace TileStories.Editor
             doc.item.full_controls_s = WorldCell.IsSet(now) ? now : -1f;
         }
 
-        // The dock heights (pt) where the grid goes to 4 columns and to the strip (MD-248): two cells of one value (a pair), «Own · Reset» on both.
-        // An edit writes the pair [first, second]; the second must be lower than the first, else a notice and nothing is written. One notice
-        // per level, shown until the next valid edit or Reset
         internal const string BreaksProblem = "The strip's height must be lower than the 4-column height";
         private const string FirstCell = "Grid to 4 columns below", SecondCell = "Strip below";
         private static readonly string[] BreaksNotice = new string[2];
@@ -230,7 +212,6 @@ namespace TileStories.Editor
             if (BreaksNotice[slot] != null) EditorGUILayout.HelpBox(BreaksNotice[slot], MessageType.Warning);
         }
 
-        // The kinds in the gallery's rail, by name, in order: this level's own list, else the inherited one greyed; a move makes it own
         private static void KindsOrder(EditorPartContext ctx, EditorIndex.Row row, Level l)
         {
             Heading(row, l);
@@ -278,8 +259,6 @@ namespace TileStories.Editor
 
         private static string KindName(EditorIndex.Row row, string kind) => row.Options.FirstOrDefault(o => o.Key == kind)?.Name ?? MediaEditorWords.Kind(kind);
 
-        // 3.1.8's rows are named "Gallery > Columns": the wall's group draws its sub-heading once (Gallery, Item page, Animate) and each
-        // row its own short name; 1.2.12's rows sit in their own foldouts and keep their names
         private static void Heading(EditorIndex.Row row, Level l)
         {
             if (l != Level.Wall) return;
@@ -296,9 +275,6 @@ namespace TileStories.Editor
             return sub < 0 ? row.Name : row.Name.Substring(sub + 1).Trim();
         }
 
-        // ---- 1.2.12: read only ----
-
-        // The read-only parts are foldouts collapsed to their names, like the value groups beside them
         [EditorRow(AppPrefix + "general-rules")]
         private static void DrawGeneralRules(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -326,9 +302,6 @@ namespace TileStories.Editor
             }
         }
 
-        // ---- 1.2.12 Gestures: the one table of the app, read only, generated from the GestureMap (MD-100, 316, 383) ----
-
-        // One surface's lines for the Editor: the gesture and what it does, by name; a gesture that does nothing there is left out
         public static IReadOnlyList<(string Gesture, string Action)> GestureLines(string surface) =>
             GestureMap.Rows().Where(r => r.Surface == surface && r.Action != GestureMap.None)
                 .Select(r => (GestureMap.Name(r.Gesture), GestureMap.Name(r.Action))).ToList();
@@ -347,7 +320,6 @@ namespace TileStories.Editor
                 }
         }
 
-        // Each client that hands the kit a set, a link to its node; the planned ones read only
         public static readonly (string Name, string Node, bool Planned)[] Clients =
         {
             ("A place's media", "places.a-poi.media", false),
@@ -372,15 +344,8 @@ namespace TileStories.Editor
                 }
         }
 
-        // ---- 3.1.8: the wall's set ----
-
-        // A record picked in the Add menu (its callback runs outside the window's drawing): added on the next draw, as one edit
         private static string _picked;
 
-        // The wall's set, by name: up, down and remove act on the list (the record stays in 5.1); a record not in it is added by name.
-        // The same controls in every state (one button row, never a link that turns into a popup): 3.1.8 draws above the places, and
-        // a control more or less the moment a record appears would move every later control's id, so a Details drag in progress
-        // (it makes the picture's record) would lose its gesture
         [EditorRow(SetRow)]
         private static void DrawSet(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -438,12 +403,9 @@ namespace TileStories.Editor
             else if (move.At >= 0) POIEditorToolWindow.ReorderRow(set.items, move.At, move.By);
         }
 
-        // ---- the kit's own small controls ----
-
         private static bool Button(string text, string tip, string testLabel, GUIStyle style, float width) =>
             GUILayout.Button(new GUIContent(text, tip), style, GUILayout.Width(width)) | (GUI.enabled && Pressed(testLabel));
 
-        // The value column beside the 84 pt state column and the (i): the width Inherit's rows give their control
         private static float ValueWidth(float rowWidth) => Mathf.Max(80f, rowWidth - 36f - 84f);
 
         private static void Faint(bool faint, Action draw)

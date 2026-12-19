@@ -1111,7 +1111,7 @@
    "numbers": [
     {
      "name": "--ts-navbar-height",
-     "value": "64",
+     "value": "56",
      "state": "developer"
     },
     {
@@ -9890,7 +9890,7 @@
      ],
      [
       "--ts-navbar-height",
-      "64"
+      "56"
      ],
      [
       "--ts-navbar-disc-raised",
@@ -11984,7 +11984,7 @@
      ],
      [
       "--ts-navbar-height",
-      "64"
+      "56"
      ],
      [
       "--ts-navbar-disc-raised",
@@ -14078,7 +14078,7 @@
      ],
      [
       "--ts-navbar-height",
-      "64"
+      "56"
      ],
      [
       "--ts-navbar-disc-raised",
@@ -16156,7 +16156,7 @@
      ],
      [
       "--ts-navbar-height",
-      "64"
+      "56"
      ],
      [
       "--ts-navbar-disc-raised",
@@ -18234,7 +18234,7 @@
      ],
      [
       "--ts-navbar-height",
-      "64"
+      "56"
      ],
      [
       "--ts-navbar-disc-raised",
@@ -20312,7 +20312,7 @@
      ],
      [
       "--ts-navbar-height",
-      "64"
+      "56"
      ],
      [
       "--ts-navbar-disc-raised",
@@ -22254,7 +22254,7 @@
      "--ts-navbar-gap:8px",
      "--ts-hero-eyebrow-size:13px",
      "--ts-open-eyebrow:13px",
-     "--ts-navbar-height:64",
+     "--ts-navbar-height:56",
      "--ts-navbar-disc-raised:48"
     ]
    },

@@ -12,7 +12,6 @@ namespace TileStories.Services
         High,
     }
 
-    // The phone's thermal warning (Unity Adaptive Performance's WarningLevel: NoWarning, ThrottlingImminent, Throttling)
     public enum ThermalWarning
     {
         None,
@@ -20,14 +19,11 @@ namespace TileStories.Services
         Throttling,
     }
 
-    // The thermal port: Adaptive Performance's provider where it runs (Samsung), null elsewhere (DeviceTierRule.Warning reads null as None)
     public interface IThermalState
     {
         ThermalWarning Warning { get; }
     }
 
-    // What the phone says of itself (SystemInfo.systemMemorySize; the GPU's class "low" | "mid" | "high" | "" unknown, the host's lookup):
-    // a hint until the warm-up measures it
     public readonly struct DeviceHint
     {
         public readonly int RamMb;
@@ -40,8 +36,6 @@ namespace TileStories.Services
         }
     }
 
-    // The live state: the tier, whether the warm-up measured it, High's headroom seconds and the loops it earned. The frame guard's own
-    // state stays Wall's (EffectGuardRule, M3): the director passes its step count in.
     public readonly struct DeviceTierState
     {
         public readonly DeviceTier Tier;
@@ -58,22 +52,15 @@ namespace TileStories.Services
         }
     }
 
-    // How the tier is picked and what each tier allows (App > 1.2.5 beside the frame guard; held by app/policy.json's effect policy as
-    // EffectPolicy.tiers, M3). SERVICES-OWNED like ScopeCell: the rule reads it, the Data document holds it. Defaults: the Thursday
-    // device sessions tune them.
     [Serializable]
     public class DeviceTierPolicy
     {
         public float warmup_s = 3;
-        // fewer frames than this in the warm-up: the hint decides
         public int min_samples = 30;
-        // the warm-up's median frame time (ms, the frame's work, not the vsync wait): over low_ms Low, under high_ms High, else Mid
         public float low_ms = 25;
         public float high_ms = 12;
-        // the hint: under hint_low_ram_mb or a "low" GPU class Low; from hint_high_ram_mb with a GPU class not "low" High; else Mid
         public int hint_low_ram_mb = 3072;
         public int hint_high_ram_mb = 6144;
-        // High only: frames under headroom_ms for headroom_s raise the loops in view by 1, up to the tier's loops
         public float headroom_ms = 20;
         public float headroom_s = 30;
         public List<DeviceTierDef> tiers = new()
@@ -82,8 +69,6 @@ namespace TileStories.Services
         };
     }
 
-    // One tier: its key ("low" | "mid" | "high"), its most loops in view, whether a showcase plays (else it shows still), its starting
-    // form ("full" | "calm": the floor of every loop)
     [Serializable]
     public class DeviceTierDef
     {

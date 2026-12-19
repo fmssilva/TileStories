@@ -1,4 +1,4 @@
-// 1.2.11 In the world (the container's definition), 2.5 In the world (this wall's override) and each client's In the world
+// 1.2.8 In the world (the container's definition), 2.5 In the world (this wall's override) and each client's In the world
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,18 +9,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor
 {
-    // The world container's rows (WP-35..39, WP-55, WP-65, WP-67; the Lab's editor/world-rows.js), in three parts:
-    //   - AppRules, App > 1.2.11 (app/world.json, AppWorldDocument): the general rules (the band's margin, the default turn cap, under an
-    //     open control), the classes table (a foldout per class, collapsed to its name, who declares it and what this level changes),
-    //     Guiding to the place (2 m / 4 m); read only: who gives way (the ladder), readable, who uses it (each client, what its own cell
-    //     changes, a link to its node; the unbuilt ones planned).
-    //   - WallOverride, Marker Config > 2.5 (world.json, WorldDocument): the same fields, empty = the App tab's; only what this wall changes.
-    //   - Client: each client's cell in its own node (2.7 On tap, 4.9 the card on the wall and its line; a panel's Guiding too, WP-105);
-    //     the clients not built in Unity yet (2.3 labels, 2.4 markers, 3.1.4 Time's patches, 7.1 Azu until U-DC21) show what they inherit, read only, until their block gives them a cell.
-    // Every field goes through ONE inherit helper (Inherit): an empty field shows the value it inherits, greyed, with "inherits" naming
-    // where it comes from (this wall, the App tab, the framework); a set field shows its own value with "Own · Reset". Who wins: the
-    // client > the wall > the App tab > the code, as WorldClassResolver reads it at run time. Every edit is made on the record while
-    // drawing: one Undo step each.
     public static class WorldRows
     {
         public const string AppPrefix = "app.design-system.in-the-world.";
@@ -47,7 +35,6 @@ namespace TileStories.Editor
         private static readonly string[] ModeKeys = { "cap", "face", "up", "plane" };
         private static readonly string[] ModeNames = { "Up to a cap", "Facing", "Upright", "On the wall" };
 
-        // The level a row edits: the App tab's definition, or this wall's override (each with the levels under it)
         private enum Level { App, Wall }
 
         private static AppWorldDocument App(EditorPartContext ctx) => ctx.Record(WallRegistrations.AppWorld);
@@ -60,8 +47,6 @@ namespace TileStories.Editor
             var card = ctx.Documents?.Config?.card_settings;
             return card == null ? null : card.on_the_wall ??= new CardOnTheWall();
         }
-
-        // ---- 1.2.11 and 2.5: the general rules ----
 
         [EditorRow(AppMarginRow)] private static void AppMargin(EditorPartContext ctx, EditorIndex.Row row) => Margin(ctx, row, Level.App);
         [EditorRow(WallMarginRow)] private static void WallMargin(EditorPartContext ctx, EditorIndex.Row row) => Margin(ctx, row, Level.Wall);
@@ -80,7 +65,6 @@ namespace TileStories.Editor
         private static void Cap(EditorPartContext ctx, EditorIndex.Row row, Level l) => RuleNumber(ctx, row, l, w => w.turn_cap, (w, v) => w.turn_cap = v,
             WorldClassResolver.DefaultCap, Code);
 
-        // - Guiding to the place's two rows under one heading (their names short: the heading says what they guide)
         private static void Squeeze(EditorPartContext ctx, EditorIndex.Row row, Level l)
         {
             EditorGUILayout.LabelField("Guiding to the place", EditorStyles.boldLabel);
@@ -90,7 +74,6 @@ namespace TileStories.Editor
         private static void Burst(EditorPartContext ctx, EditorIndex.Row row, Level l) => RuleNumber(ctx, row, l, w => w.guide_burst_m, (w, v) => w.guide_burst_m = v,
             WorldClassResolver.DefaultBurstM, Code);
 
-        // A general rule's number at a level: the App tab's inherits the code's, the wall's the App tab's (when set) else the code's
         private static void RuleNumber(EditorPartContext ctx, EditorIndex.Row row, Level l, Func<WorldDocument, float> get, Action<WorldDocument, float> set,
             double code, string codeFrom)
         {
@@ -123,8 +106,6 @@ namespace TileStories.Editor
             EditorRowDrawers.Passive(row, "A " + N(p.Cm ?? 0) + " cm panel, at least " + N(p.Min?.Value ?? 0) + " % of the screen");
         }
 
-        // ---- 1.2.11 and 2.5: the classes table, a foldout per class ----
-
         [EditorRow(AppPrefix + "class-panel")] private static void AppPanel(EditorPartContext c, EditorIndex.Row r) => ClassRow(c, r, Level.App, WorldClasses.Panel);
         [EditorRow(AppPrefix + "class-azu")] private static void AppAzu(EditorPartContext c, EditorIndex.Row r) => ClassRow(c, r, Level.App, WorldClasses.Azu);
         [EditorRow(AppPrefix + "class-marker")] private static void AppMarker(EditorPartContext c, EditorIndex.Row r) => ClassRow(c, r, Level.App, WorldClasses.Marker);
@@ -140,7 +121,6 @@ namespace TileStories.Editor
         [EditorRow(WallPrefix + "class-patch")] private static void WallPatch(EditorPartContext c, EditorIndex.Row r) => ClassRow(c, r, Level.Wall, WorldClasses.Patch);
         [EditorRow(WallPrefix + "class-object3d")] private static void WallObject(EditorPartContext c, EditorIndex.Row r) => ClassRow(c, r, Level.Wall, WorldClasses.Object3D);
 
-        // A class's row at a level: collapsed, its name, who declares it and what this level changes; open, its cell's fields
         private static void ClassRow(EditorPartContext ctx, EditorIndex.Row row, Level l, string cls)
         {
             var d = WorldClasses.Of(cls);
@@ -156,22 +136,17 @@ namespace TileStories.Editor
             if (!now) return;
             using (new EditorGUI.IndentLevelScope())
             {
-                // - a wall's row inherits the App tab's row, then the general rules (the wall's own too); the App tab's row the code's
                 var under = l == Level.App ? null : App(ctx);
                 var rules = l == Level.App ? null : RulesOnly(Wall(ctx));
                 Cell(cls, cell, rules, under, l == Level.App ? (Func<Func<WorldCell, bool>, string>)(_ => Code) : f => f(under.classes.Of(cls)) ? AppTab : Code, withHide: true);
             }
         }
 
-        // A level's general rules without its class rows (what its own class row inherits from it)
         private static WorldDocument RulesOnly(WorldDocument w) => new WorldDocument
         {
             band_margin = w.band_margin, turn_cap = w.turn_cap, hide = w.hide, guide_squeeze_m = w.guide_squeeze_m, guide_burst_m = w.guide_burst_m,
         };
 
-        // ---- Who uses it (1.2.11, read only) ----
-
-        // Each client: its name, class and what its own cell changes, a link to the node that edits it; the clients not built yet: planned
         [EditorRow(WhoRow)]
         private static void DrawWho(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -180,7 +155,6 @@ namespace TileStories.Editor
                 foreach (var c in Clients(ctx))
                 {
                     var cls = WorldClasses.Of(c.Class).Name;
-                    // - a built client with no cell of its own: what it does, read only
                     if (c.Node == "")
                     {
                         POIEditorToolWindow.DrawReadOnlyField(c.Name, cls + " · " + ChosenPlaceDoes);
@@ -188,12 +162,10 @@ namespace TileStories.Editor
                     }
                     if (c.Cell == null)
                     {
-                        // - a node that already holds its In the world row opens on it; the 3D object's comes with the 3D media (W10)
                         if (c.Class == WorldClasses.Object3D) POIEditorToolWindow.DrawReadOnlyField(c.Name, cls + " · planned (with the 3D media, " + EditorIndex.Shared.NumberOf(c.Node) + ")");
                         else if (POIEditorToolWindow.DrawLinkField(c.Name, cls + " · planned   Open " + EditorIndex.Shared.NumberOf(c.Node) + " >")) ctx.SelectNode(c.Node);
                         continue;
                     }
-                    // - the link short (it never wraps); what its own cell changes on a wrapped line under it
                     var own = WorldClassResolver.Changed(c.Class, c.Cell);
                     if (POIEditorToolWindow.DrawLinkField(c.Name, cls + (own.Count == 0 ? " · inherits everything" : "") + "   Edit in " + EditorIndex.Shared.NumberOf(c.Node) + " >"))
                         ctx.SelectNode(c.Node);
@@ -201,10 +173,8 @@ namespace TileStories.Editor
                 }
         }
 
-        // The chosen place's line (DC-80/87/88): no cell of its own, the App tab's Show frame and Edge indicator
         public const string ChosenPlaceDoes = "card at Half: Show frame in view, edge glow + chevron off (under the card: bottom)";
 
-        // The world container's clients in 1.2.11's order (the Lab's WORLD_CLIENTS): the built ones with their cell
         public static List<(string Name, string Class, string Node, WorldCell Cell)> Clients(EditorPartContext ctx)
         {
             var card = Card(ctx);
@@ -221,8 +191,6 @@ namespace TileStories.Editor
                 ("A 3D object", WorldClasses.Object3D, "library.media-looks", null),
             };
         }
-
-        // ---- The clients' cells ----
 
         [EditorRow(OnTapRow)]
         private static void DrawOnTap(EditorPartContext ctx, EditorIndex.Row row)
@@ -261,7 +229,6 @@ namespace TileStories.Editor
             if (card != null) ClientHide(ctx, row, WorldClasses.Line, card.line ??= new WorldCell());
         }
 
-        // 7.1 The mascot > In the world: Azu's own cell (guide.json azu.world; U-DC21, W10), over the wall's and the App tab's Azu class
         [EditorRow(AzuRow)]
         private static void DrawAzu(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -273,8 +240,6 @@ namespace TileStories.Editor
             DrawInner(ctx, row);
         }
 
-        // The clients not built in Unity yet: what they inherit now, read only (their block gives them a cell: W5 markers and labels, M4
-        // Time's patches)
         [EditorRow(LabelsRow)] private static void DrawLabels(EditorPartContext c, EditorIndex.Row r) => Planned(c, r, WorldClasses.Label, "W5");
         [EditorRow(MarkersRow)] private static void DrawMarkers(EditorPartContext c, EditorIndex.Row r) => Planned(c, r, WorldClasses.Marker, "W5");
         [EditorRow(PatchesRow)] private static void DrawPatches(EditorPartContext c, EditorIndex.Row r) => Planned(c, r, WorldClasses.Patch, "M4");
@@ -285,7 +250,6 @@ namespace TileStories.Editor
             POIEditorToolWindow.DrawReadOnlyField(row.Name, "Inherits: " + Summary(now) + " (its own cell comes with " + block + ")", row.Help);
         }
 
-        // A class read in words: "turns up to 30 deg, 60 cm, 20-60 %, hides, line 60 cm"
         public static string Summary(WorldClassEntry c)
         {
             var o = new List<string>();
@@ -300,7 +264,6 @@ namespace TileStories.Editor
             return string.Join(", ", o);
         }
 
-        // A client's cell: its fields over the wall's and the App tab's (each field says which of them it inherits from)
         private static void ClientCell(EditorPartContext ctx, string cls, WorldCell cell, bool withHide)
         {
             var wall = Wall(ctx);
@@ -309,7 +272,6 @@ namespace TileStories.Editor
             if (cls == WorldClasses.Panel) ClientGuide(cell, wall, app);
         }
 
-        // A panel client's Guiding to the place (WP-105): its own squeeze and burst over the wall's (2.5), the App tab's (1.2.11), the code's
         private static void ClientGuide(WorldCell cell, WorldDocument wall, WorldDocument app)
         {
             var (s, b) = WorldClassResolver.GuideOf(wall, app);
@@ -330,10 +292,6 @@ namespace TileStories.Editor
             cell.hide = Inherit.Choice("Under an open control", cell.hide, HideKeys[(int)at.Hide], from, HideKeys, HideNames, row.Help);
         }
 
-        // One cell's fields (a client's, or a class row on the App tab or a wall) over the levels under it: Turn (mode, cap: greyed with its
-        // reason unless it turns up to a cap), Size (cm, at least, at most in the class's units), [Under an open control], Line at most
-        // (panels and 3D objects). A class whose turn is declared (a line, a patch: on the wall; a label: as its marker) shows it read only.
-        // from(field set?): which level the field inherits from
         private static void Cell(string cls, WorldCell cell, WorldDocument wall, WorldDocument app, Func<Func<WorldCell, bool>, string> from, bool withHide)
         {
             var d = WorldClasses.Of(cls);
@@ -363,7 +321,6 @@ namespace TileStories.Editor
                     0, d.Max.Value.Unit == WorldUnit.Percent ? 100 : 400, d.Max.Value.Unit == WorldUnit.Percent ? 5 : 1, "Never bigger on the screen.");
             if (d.OpenCm.HasValue)
             {
-                // - a panel's size by the screen (WP-118..120): opens at, follows walking (stored 0-1, shown in %), pinch at most
                 cell.size_open_cm = Inherit.Number("Opens at (cm on the screen)", cell.size_open_cm, (float)(at.OpenCm ?? 0), from(c => WorldCell.IsSet(c.size_open_cm)),
                     0, 15, 0.5f, "How wide it opens on the screen, the same cm on every phone and tablet (then inside At least / At most). 0: it keeps its Size (cm) on the wall instead.");
                 float followPct = WorldCell.IsSet(cell.follow) ? cell.follow * 100 : WorldCell.Empty;
@@ -386,13 +343,11 @@ namespace TileStories.Editor
                     "How far from its place it may stand on the real wall.");
         }
 
-        // The class's cm field: its range and step
         private static (float Min, float Max, float Step) CmRange(string cls) =>
             cls == WorldClasses.Line ? (0.1f, 2f, 0.1f) : cls == WorldClasses.Azu ? (5f, 60f, 1f) : cls == WorldClasses.Object3D ? (10f, 300f, 5f) : (20f, 150f, 5f);
 
         private static string UnitName(WorldUnit u) => u == WorldUnit.Percent ? "% of the short side" : "px";
 
-        // The rows the index nests under a row (a row draws only its own field; its inner rows draw theirs)
         private static void DrawInner(EditorPartContext ctx, EditorIndex.Row row)
         {
             var node = EditorIndex.Shared.AllNodes().FirstOrDefault(n => EditorIndex.AllRows(n.Rows).Any(r => r.Id == row.Id));
@@ -401,7 +356,6 @@ namespace TileStories.Editor
                 foreach (var inner in row.Rows) EditorRowDispatch.DrawOne(ctx, EditorIndex.Shared, node, inner);
         }
 
-        // "Turn, at most (default)" + deg -> "Turn, at most (default, deg)"; a name with no brackets -> "Name (deg)"; no unit: the name
         private static string Unit(string name, string unit) => string.IsNullOrEmpty(unit) ? name
             : name.EndsWith(")") ? name.Substring(0, name.Length - 1) + ", " + unit + ")" : name + " (" + unit + ")";
 
@@ -410,23 +364,18 @@ namespace TileStories.Editor
         private static string N(double v) => v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
     }
 
-    // The one inherit field: empty (WorldCell.Empty / "") shows the inherited value greyed with "inherits" (its tooltip names the source);
-    // moving or picking a value makes it the field's own; a set field shows "Own · Reset", and Reset empties it (inherits again)
     public static class Inherit
     {
         private const float StateWidth = 84f;
 
-        // A test's pick per field label: a number's text, a choice's key, or "reset" (null: none); asked on any event but Layout and Repaint
         internal static Func<string, string> PickForTest;
 
-        // What the field shows and whether it is its own: the own value when set, else the inherited one
         public static (float Shown, bool Own) Shown(float own, double inherited) => WorldCell.IsSet(own) ? (own, true) : ((float)inherited, false);
 
         public static float Number(string label, float own, double inherited, string from, float min, float max, float step, string help, float indent = 0f)
         {
             var (shown, isOwn) = Shown(own, inherited);
             float now = shown;
-            // - a number field (the row's value column is narrow beside its state): typed, then snapped to the step and kept in the range
             bool reset = Row(label, help, isOwn, N(inherited), from, indent, w =>
                 now = EditorGUILayout.FloatField(new GUIContent(label, Tip(isOwn, N(inherited), from)), Mathf.Clamp(shown, min, max), GUILayout.Width(w)));
             string test = TestPick(label);
@@ -458,7 +407,6 @@ namespace TileStories.Editor
             return k >= 0 && k < keys.Length ? keys[k] : own;
         }
 
-        // One row: the control (greyed while inherited), then the state: "inherits" or "Own · Reset"; true when Reset was clicked
         private static bool Row(string label, string help, bool own, string inherited, string from, float indent, Action<float> control)
         {
             POIEditorToolWindow.DrawEditorRow(out float rowWidth, out _, indent);
@@ -466,7 +414,6 @@ namespace TileStories.Editor
             using (new POIEditorToolWindow.FieldLabelWidthCompensationScope(indent))
             {
                 float w = Mathf.Max(80f, (string.IsNullOrEmpty(help) ? rowWidth : rowWidth - 36f) - StateWidth);
-                // - the value keeps at least 45 % of the control (a part whose index names are long widens its label column)
                 float labelWidth = EditorGUIUtility.labelWidth;
                 EditorGUIUtility.labelWidth = Mathf.Min(labelWidth, w * 0.55f);
                 var tint = GUI.color;
@@ -491,7 +438,6 @@ namespace TileStories.Editor
 
         private static string Tip(bool own, string inherited, string from) => own ? "" : Source(inherited, from);
 
-        // "Inherits 30 from the framework"; a value that is its source: "Inherits each class's own"
         private static string Source(string inherited, string from) => inherited == from ? "Inherits " + from : "Inherits " + inherited + " from " + from;
 
         private static string TestPick(string label)

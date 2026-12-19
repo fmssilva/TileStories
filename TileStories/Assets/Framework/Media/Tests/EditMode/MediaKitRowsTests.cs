@@ -11,7 +11,7 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The media kit's rows on the real window (MediaKitRows through Inherit): a value set in 1.2.12 is the App tab's own and writes only
+    // The media kit's rows on the real window (MediaKitRows through Inherit): a value set in 1.2.9 is the App tab's own and writes only
     // that field of app/media.json, one Undo step; the wall's 3.1.8 sets its own over it and Reset inherits again; the kinds order is the
     // framework's until a move makes it own; the wall's set adds and removes records by name. One real test per button
     [Category("Media")]
@@ -115,7 +115,6 @@ namespace TileStories.Editor.Tests
         public IEnumerator TheWallsSet_AddsAndRemovesRecordsByName()
         {
             yield return Open("places", WallNode);
-            // - the wall may carry records of its own (the LivingRoom's then and now, U-MD6b-2): count from what it has
             int had = Host.Documents.Items(WallRegistrations.Media).Count;
             Host.Documents.Items(WallRegistrations.Media).Add(new MediaRecord { id = "m_wall_1", name = "Ribeira Palace", file = "images/a.jpg" });
             Host.Documents.Items(WallRegistrations.Media).Add(new MediaRecord { id = "m_wall_2", file = "images/the_square.jpg" });
@@ -130,7 +129,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(had + 2, Host.Documents.Items(WallRegistrations.Media).Count);
         }
 
-        // MD-156 (U-MD12c): the Best of's Autoplay and Hand demo, On until set; each writes only its field in one Undo; the wall's own wins
         [UnityTest]
         public IEnumerator BestOfAutoplayAndHandDemo_AreOnUntilSet_OneUndoEach_TheWallsOwnWins_ResetInherits()
         {
@@ -184,8 +182,6 @@ namespace TileStories.Editor.Tests
             Print("umd12c_318_gallery_620");
         }
 
-        // The three 1.2.12 Gallery look rows (U-MD4b p1b step 7; MD-127/150/682, MD-120/134, MD-147) and their 3.1.8 mirrors: each writes
-        // only its own field, one Undo step; the wall's own wins; Reset inherits again
         [UnityTest]
         public IEnumerator GalleryLookRows_FilterBarPeriodsSecondLine_OwnField_WallWins_ResetInherits()
         {
@@ -311,8 +307,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, "everything reset: the document is empty again");
         }
 
-        // U-MD6a (MD-485, 526, 72, 529): 1.2.12 › Item page › Point label and Full screen commands write only their field, one Undo
-        // step; 3.1.8 inherits them and sets its own; Reset inherits again
         [UnityTest]
         public IEnumerator PointLabel_AndFullScreenCommands_WriteOnlyTheirField_TheWallSetsItsOwn_ResetInherits()
         {
@@ -349,8 +343,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, "everything reset: the document is empty again");
         }
 
-        // U-MD7a (MD-153, 560): 1.2.12 › Animate › Scrolls to the list is On (the framework's) until set; Off writes only
-        // animate.scroll_to_list, one Undo step; 3.1.8 inherits the App tab's and sets its own; Reset inherits again
         [UnityTest]
         public IEnumerator ScrollsToTheList_OnUntilSet_WritesOnlyItsField_OneUndo_TheWallInherits_ResetInherits()
         {
@@ -382,11 +374,8 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, "Reset: the document is empty again");
         }
 
-        // ---- U-MD6a print walk (visual-check: dark skin, the window's own pixels; run by name only) ----
-
         private static readonly string PrintFolder = System.IO.Path.GetFullPath(Application.dataPath + "/../TestEvidence/Editor");
 
-        // The host window's own pixels (GUIView.GrabPixels), never the desktop
         private void Print(string name)
         {
             _window.PaintNow();
@@ -402,7 +391,6 @@ namespace TileStories.Editor.Tests
             var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
             tex.ReadPixels(new Rect(0f, 0f, w, h), 0, 0);
             RenderTexture.active = was;
-            // - the grab comes upside down: flip the rows
             var px = tex.GetPixels32();
             var flipped = new Color32[px.Length];
             for (int y = 0; y < h; y++) System.Array.Copy(px, y * w, flipped, (h - 1 - y) * w, w);
@@ -415,7 +403,6 @@ namespace TileStories.Editor.Tests
             Object.DestroyImmediate(rt);
         }
 
-        // Only `node` and the nodes above it open, so it is drawn at the top of its tab
         private static void FoldTo(string node)
         {
             foreach (var n in EditorIndex.Shared.AllNodes()) OutlineFolds.SetNodeOpen(n.Id, n.Id == node || node.StartsWith(n.Id + "."));
@@ -464,7 +451,6 @@ namespace TileStories.Editor.Tests
             Print("umd6a_1212_after_undo");
             Assert.IsTrue(app.IsEmpty, "one Undo removes it");
         }
-        // ---- U-MD7a print walk (MD-560; dark skin; run by name only) ----
         [UnityTest, Explicit("print walk: run by name")]
         public IEnumerator PrintWalk_AnimateRows_DarkSkin_DefaultAnd620()
         {
