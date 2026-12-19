@@ -1,0 +1,33 @@
+# U-CL-PROP-MEDIA · Media · every page on the App tab kit
+Size: L
+Stage: plan
+Base: (KIT-FIX commit)
+Paths: TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/Services/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/media/*; proj_guides/domains/app-tab/valores.md
+Model: opus, medium
+
+Goal: every Media page (doc `domains/media/_media.md` §1–§26) is built only from App tab kit components (levels 3–4) over global tokens (levels 1–2), with no local colour, alpha, blur, line or face; each page uses glass and transparency for an AR, immersive, deep look, both as a screen page and on the wall; each page has a final print beside its mockup in the 4 looks.
+Replaces: Media's local looks (GalleryFilterBar's own panel → kit `TsFilterPanel`; local USS colours/alphas/borders; page-own faces); Card-domain bar sizes 62/40 where Media hosts the card bar.
+Out: new features; other domains (World/Card/On tap, Guide, Settings, Onboarding, AR screen come after, one domain per round); deleting old kit types (U6).
+Look: `domains/media/_media.md` (each § has its print and decisions) and the App tab kit (`domains/app-tab/_app-tab.md`, `unity/u4*` prints).
+
+## Pack
+- Decisions in force: the Media doc's MD-*/AT-* lines per §; AT-261 (one piece per function), AT-264 (≥ 4.5:1 on normal and interior walls), AT-269, AT-272, AT-275; KIT-FIX (glass bars/buttons, deep black dark base, lighter light base, wobbly Playful brush, no sun wall).
+- Timeline (§3), developer 19 Dec: «a galeria normal, mas itens organizados por data e separadores de períodos, e scroll automático para o período selecionado, opcionalmente» → same grid, period separators, «scroll to period» an option, on by default.
+- Developer's words for this round: «ver as páginas do domínio e confirmar que todas usam os componentes definidos na app tab; para cada página meter a usar os tokens globais, e dar prints para confirmar bom design… bom uso de transparências e glass para dar sempre estilo AR e imersivo e profundidade, tanto na versão da página de ecrã como wall.»
+- Owners: Media pages in `Framework/Media/Runtime/`; kit in `Framework/Services/Runtime/Ui/Components/`. A look defect is fixed at the kit owner, never in the page; a missing piece is added to the kit first (CLAUDE.md 8).
+- Plan sheet must hold, per page: today's print (4 looks), the kit components it should use, every local look found (census), the call (kit as is · kit change · new kit piece), screen and wall versions.
+- Progress: one page group at a time (gallery+filters+timeline · item pages · on-wall pages · Animate · help/entries); sheet per page ≤ 30 min; first sheet = the gallery (§1) in 4 looks.
+
+## Acceptance
+| # | Dimension | Acceptance | Proof | Expected | State |
+|---|---|---|---|---|---|
+| 1 | design | one sheet per Media page, mockup above Unity, 4 looks | img: TestEvidence/rounds/U-CL-PROP-MEDIA/pages_all.jpg | contact sheet of every page sheet; each reads like its print, glass and depth | open |
+| 2 | design | wall versions (§14–§21, §26) over the normal and interior walls | img: TestEvidence/rounds/U-CL-PROP-MEDIA/wall.jpg | glass over the wall, text reads | open |
+| 3 | design | per page: kit components used, local looks removed, the call and why | file: TestEvidence/rounds/U-CL-PROP-MEDIA/pages.md | every § 1–26 has a row | open |
+| 4 | design | contrast on the Unity pixels | file: TestEvidence/rounds/U-CL-PROP-MEDIA/contrast.md | ≥ 4.5:1 on the 2 walls | open |
+| 5 | code | Media holds no local look | test: KitUseGuardTests | Media folder under G-E, red with a planted literal | open |
+| 6 | code | timeline: grid by date, period separators, optional scroll to period | test: MediaTimelineSceneTests | all pass, option on and off | open |
+| 7 | code | Media page tests | test: MediaGallerySceneTests, MediaTimelineSceneTests | all pass | open |
+| 8 | docs | final prints in the Media doc | file: proj_guides/domains/media/unity/README.md | one print per § | open |
+
+Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).
