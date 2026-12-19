@@ -1,6 +1,6 @@
 # U-CL-KIT-FIX · App tab · developer's final corrections (19 Dec)
 Size: M
-Stage: plan
+Stage: build
 Base: 6059a3e
 Paths: TileStories/Assets/Framework/Services/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/valores.md; proj_guides/domains/app-tab/_app-tab.md
 Model: opus, medium
