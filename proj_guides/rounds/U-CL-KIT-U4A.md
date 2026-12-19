@@ -1,6 +1,6 @@
 # U-CL-KIT-U4A · App tab · level 4, bars and rows
 Size: L
-Stage: plan
+Stage: build
 Base: a42e9db
 Paths: TileStories/Assets/Framework/Services/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/valores.md
 Model: opus, medium
