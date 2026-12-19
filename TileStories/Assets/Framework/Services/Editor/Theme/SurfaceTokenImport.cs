@@ -1,4 +1,5 @@
-// Lays the App tab's level-1 values (SurfaceValues, from valores.md) into each style x mode of the theme asset and regenerates its sheet.
+// Lays the App tab's level-1 and level-2 values (SurfaceValues, from valores.md) into each style x mode of the theme asset and regenerates
+// its sheet; a token whose kind changed (a share become a colour) leaves its old list.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -12,8 +13,9 @@ namespace TileStories.Editor
     public static class SurfaceTokenImport
     {
         public const string Note = "AT-263 (U-CL KIT-U1): App tab level 1, from valores.md";
+        public const string LineNote = "AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md";
 
-        [MenuItem("TileStories/Theme/Import the App tab's surfaces (valores.md)")]
+        [MenuItem("TileStories/Theme/Import the App tab's surfaces and lines (valores.md)")]
         public static void ImportShipped()
         {
             var asset = AssetDatabase.LoadAssetAtPath<ThemeAsset>(ThemeTableImport.AssetPath) ?? throw new InvalidOperationException("no theme asset");
@@ -23,7 +25,7 @@ namespace TileStories.Editor
             asset.ForgetResolvers();
             AssetDatabase.SaveAssetIfDirty(asset);
             ThemeUssGenerator.Write(asset);
-            TsLog.Info("[Theme] " + n + " surface values laid from " + SurfaceValues.ValoresPath);
+            TsLog.Info("[Theme] " + n + " surface and line values laid from " + SurfaceValues.ValoresPath);
         }
 
         public static int Apply(ThemeAsset asset, IEnumerable<SurfaceValues.Cell> cells)
@@ -43,13 +45,19 @@ namespace TileStories.Editor
 
         private static void Put(ThemeTokenSet set, SurfaceValues.Cell c)
         {
+            string note = c.Token.StartsWith(SurfaceRule.Prefix) ? Note : LineNote;
+            if (c.Kind != TokenKind.Colours) set.colours.RemoveAll(t => t.name == c.Token);
+            if (c.Kind != TokenKind.Lengths) set.lengths.RemoveAll(t => t.name == c.Token);
+            if (c.Kind != TokenKind.Numbers) set.numbers.RemoveAll(t => t.name == c.Token);
+            if (c.Kind != TokenKind.Shadows) set.shadows.RemoveAll(t => t.name == c.Token);
+            if (c.Kind != TokenKind.Gradients) set.fadeStops.RemoveAll(t => t.name == c.Token);
             switch (c.Kind)
             {
-                case TokenKind.Colours: Replace(set.colours, c.Token, Colour(c)); break;
-                case TokenKind.Lengths: Replace(set.lengths, c.Token, new ThemeLength { value = Num(c.Text.Replace("px", "")), unit = ThemeLengthUnit.Px }); break;
-                case TokenKind.Numbers: Replace(set.numbers, c.Token, Num(c.Text)); break;
-                case TokenKind.Shadows: Replace(set.shadows, c.Token, ThemeShadowText.Parse(c.Text)); break;
-                case TokenKind.Gradients: Replace(set.fadeStops, c.Token, ThemeShadowText.ParseStops(c.Text)); break;
+                case TokenKind.Colours: Replace(set.colours, c.Token, Colour(c), note); break;
+                case TokenKind.Lengths: Replace(set.lengths, c.Token, new ThemeLength { value = Num(c.Text.Replace("px", "")), unit = ThemeLengthUnit.Px }, note); break;
+                case TokenKind.Numbers: Replace(set.numbers, c.Token, Num(c.Text), note); break;
+                case TokenKind.Shadows: Replace(set.shadows, c.Token, ThemeShadowText.Parse(c.Text), note); break;
+                case TokenKind.Gradients: Replace(set.fadeStops, c.Token, ThemeShadowText.ParseStops(c.Text), note); break;
                 default: throw new ArgumentException(c.Token + ": no slot for " + c.Kind);
             }
         }
@@ -59,10 +67,10 @@ namespace TileStories.Editor
 
         private static float Num(string s) => float.Parse(s.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture);
 
-        private static void Replace<T>(List<ThemeToken<T>> list, string name, T value)
+        private static void Replace<T>(List<ThemeToken<T>> list, string name, T value, string note)
         {
             int i = list.FindIndex(t => t.name == name);
-            var token = new ThemeToken<T> { name = name, value = value, role = "", state = TokenState.Unity, note = Note };
+            var token = new ThemeToken<T> { name = name, value = value, role = "", state = TokenState.Unity, note = note };
             if (i >= 0) list[i] = token;
             else list.Add(token);
         }

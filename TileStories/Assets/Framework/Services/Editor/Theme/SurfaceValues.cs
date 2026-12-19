@@ -1,5 +1,5 @@
-// The App tab's level-1 values read from valores.md (never retyped): each --ts-surf-* token per look, as the theme stores it.
-// The geometry the table states in words (edge, ring and lip widths, the spread, the gradient's reach, the top fade) becomes its own token.
+// The App tab's level-1 and level-2 values read from valores.md (never retyped): each token per look, as the theme stores it («—» = the
+// look has none). The geometry the table states in words becomes its own token; a line's gradient becomes its stop colours and mid share.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -21,7 +21,8 @@ namespace TileStories.Editor
             public TokenKind Kind;
         }
 
-        private static readonly Regex Row = new(@"^\|\s*`(--ts-surf-[a-z0-9-]+)`\s*\|\s*1\s*\|([^|]*)\|(.*)\|\s*$");
+        private static readonly Regex Row = new(@"^\|\s*`(--ts-[a-z0-9-]+)`\s*\|\s*[12]\s*\|([^|]*)\|(.*)\|\s*$");
+        public const string None = "—";
         private static readonly Regex Px = new(@"\(?(-?[\d]+(?:,\d+)?)\s*px");
         private static readonly Regex Spread = new(@"spread\s*[\u2212-]\s*([\d,]+)\s*px");
         private static readonly Regex Reach = new(@"0\s*\u2192\s*(\d+)\s*%");
@@ -46,7 +47,12 @@ namespace TileStories.Editor
         private static void Table(List<Cell> cells, string token, string about, string[] values)
         {
             if (values.Length != Looks.Length) throw new FormatException(token + ": " + values.Length + " looks, not 4");
-            for (int i = 0; i < Looks.Length; i++) Add(cells, token, i, values[i], KindOf(values[i]));
+            for (int i = 0; i < Looks.Length; i++)
+            {
+                if (values[i] == None) continue;
+                if (values[i].StartsWith(LineRule.GradientHead)) Stops(cells, token, i, values[i]);
+                else Add(cells, token, i, values[i], KindOf(values[i]));
+            }
             if (token == SurfaceRule.SunkShadowBlur) Each(cells, SurfaceRule.SunkShadowSpread, "-" + Number(Spread, about) + "px", TokenKind.Lengths);
             if (token == SurfaceRule.Gradient) Each(cells, SurfaceRule.GradientReach, Pct(Number(Reach, about)), TokenKind.Numbers);
             var width = new Dictionary<string, string>
@@ -55,6 +61,19 @@ namespace TileStories.Editor
                 [SurfaceRule.SunkLip] = SurfaceRule.SunkLipWidth, [SurfaceRule.SunkLipOut] = SurfaceRule.SunkLipOutWidth,
             };
             if (width.TryGetValue(token, out string w)) Each(cells, w, Number(Px, about) + "px", TokenKind.Lengths);
+        }
+
+        private static void Stops(List<Cell> cells, string token, int look, string gradient)
+        {
+            var stops = LineRule.GradientStops(gradient);
+            if (stops.Count < 2 || stops.Count > 3) throw new FormatException(token + ": a line gradient has 2 or 3 stops, not " + stops.Count);
+            Add(cells, token + LineRule.Top, look, stops[0].colour, TokenKind.Colours);
+            if (stops.Count == 3)
+            {
+                Add(cells, token + LineRule.Mid, look, stops[1].colour, TokenKind.Colours);
+                Add(cells, token + LineRule.MidAt, look, (stops[1].at ?? 0.5f).ToString("0.###", CultureInfo.InvariantCulture), TokenKind.Numbers);
+            }
+            Add(cells, token + LineRule.Bottom, look, stops[stops.Count - 1].colour, TokenKind.Colours);
         }
 
         private static void Fade(List<Cell> cells, Match f)
@@ -85,6 +104,7 @@ namespace TileStories.Editor
 
         public static TokenKind KindOf(string v)
         {
+            if (ThemeShadowText.IsStops(v)) return TokenKind.Gradients;
             if (v.Contains(",") && v.Contains("px")) return TokenKind.Shadows;
             if (v.StartsWith("rgb") || v.StartsWith("#")) return TokenKind.Colours;
             if (v.EndsWith("px")) return TokenKind.Lengths;

@@ -1,5 +1,6 @@
 # App tab · valores do tema
 Só números: que aspeto têm e onde se usam está em `_app-tab.md`. Tirado por script da página que desenha os prints (`design_review/kit_types.html`, `CFG_D`), por isso o que se vê é isto. Mudou um valor → muda-se lá, e este ficheiro volta a ser tirado.
+As linhas de nível 2 depois de `--ts-glint-line` foram lidas (U-CL-KIT-U2) do CSS do ecrã de ensaio na mesma página: halo e anéis l. 30-46 e 307-311, linha de luz l. 304-306, divisória l. 311, halo de estado l. 198-199, pincel `brushPath` l. 748-756 e `handsDemo` l. 825-829; as tintas do pincel e a tinta 2 da divisória vêm de `at1/v12/v12_tokens.js` (`--ts-outline`, `--ts-nested-line`, `--ts-ink-2`). «—» = o look não usa o token.
 
 ## Superfícies (nível 1) e linhas (nível 2)
 | Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
@@ -30,6 +31,51 @@ Só números: que aspeto têm e onde se usam está em `_app-tab.md`. Tirado por 
 | `--ts-line-outline` | 2 | contorno normal (1,5 px, luz em cima → sombra em baixo) | `linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, rgba(20,17,13,.38) 100%)` | `linear-gradient(180deg, rgba(255,255,255,.60) 0%, rgba(255,255,255,.12) 40%, rgba(0,0,0,.55) 100%)` | `linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, rgba(20,17,13,.38) 100%)` | `linear-gradient(180deg, rgba(214,226,255,.70) 0%, rgba(214,226,255,.14) 40%, rgba(0,0,0,.5) 100%)` |
 | `--ts-line-outline-fine` | 2 | contorno fino (1 px; n2, n3) | `linear-gradient(180deg, rgba(255,255,255,.95), rgba(20,17,13,.26))` | `linear-gradient(180deg, rgba(255,255,255,.45), rgba(0,0,0,.4))` | `linear-gradient(180deg, rgba(255,255,255,.95), rgba(20,17,13,.26))` | `linear-gradient(180deg, rgba(214,226,255,.5), rgba(0,0,0,.4))` |
 | `--ts-glint-line` | 2 | linha de luz (esvanece nos cantos: 0 → 22 % → 78 % → 0) | `#fff` | `rgba(255,255,255,.80)` | `#fff` | `rgba(214,226,255,.85)` |
+| `--ts-line-outline-width` | 2 | largura do contorno normal (n1) | `1.5px` | `1.5px` | `1.5px` | `1.5px` |
+| `--ts-line-outline-fine-width` | 2 | largura do contorno fino (n2, n3) | `1px` | `1px` | `1px` | `1px` |
+| `--ts-line-outline-cta` | 2 | contorno CTA (dourado, 2 px; no Playful é o pincel) | `linear-gradient(180deg, #FFF1C8 0%, #F2B544 45%, #B8802C 100%)` | `linear-gradient(180deg, #FFF1C8 0%, #F2B544 45%, #B8802C 100%)` | — | — |
+| `--ts-line-outline-cta-width` | 2 | largura do contorno CTA | `2px` | `2px` | `2px` | `2px` |
+| `--ts-line-outline-chosen-width` | 2 | anel do escolhido, por fora (cor = acento) | `2.5px` | `2.5px` | `2.5px` | `2.5px` |
+| `--ts-line-outline-chosen-gap` | 2 | ponto escolhido: folga da cor da face n3 antes do anel de acento (anel até 4 px) | `2px` | `2px` | `2px` | `2px` |
+| `--ts-line-outline-path-width` | 2 | anel do caminho: disco vazio no dourado da tinta (`--ts-gold-ink`), por dentro (l. 356) | `1.25px` | `1.25px` | `1.25px` | `1.25px` |
+| `--ts-glint-line-width` | 2 | linha de luz: altura | `1.5px` | `1.5px` | `1.5px` | `1.5px` |
+| `--ts-glint-line-y` | 2 | linha de luz: distância ao topo | `2.5px` | `2.5px` | `2.5px` | `2.5px` |
+| `--ts-glint-line-inset` | 2 | linha de luz: margem de cada lado (parte da largura) | `0.09` | `0.09` | `0.09` | `0.09` |
+| `--ts-glint-fade` | 2 | linha de luz: esvanecer (posição, opacidade) | `0 0, 0.22 1, 0.78 1, 1 0` | `0 0, 0.22 1, 0.78 1, 1 0` | `0 0, 0.22 1, 0.78 1, 1 0` | `0 0, 0.22 1, 0.78 1, 1 0` |
+| `--ts-glint-arc-width` | 2 | luz do disco: arco às 10 h, espessura | `1.6px` | `1.6px` | `1.6px` | `1.6px` |
+| `--ts-glint-arc-x` | 2 | luz do disco: início do arco (parte da largura) | `0.18` | `0.18` | `0.18` | `0.18` |
+| `--ts-glint-arc-y` | 2 | luz do disco: topo do arco (parte da altura) | `0.12` | `0.12` | `0.12` | `0.12` |
+| `--ts-glint-arc-w` | 2 | luz do disco: largura do arco (parte da largura) | `0.34` | `0.34` | `0.34` | `0.34` |
+| `--ts-glint-arc-h` | 2 | luz do disco: altura do arco (parte da altura) | `0.30` | `0.30` | `0.30` | `0.30` |
+| `--ts-glint-arc-turn` | 2 | luz do disco: rotação (graus) | `-12` | `-12` | `-12` | `-12` |
+| `--ts-glint-arc-alpha` | 2 | luz do disco: opacidade | `0.9` | `0.9` | `0.9` | `0.9` |
+| `--ts-halo-cta` | 2 | halo CTA: aro escuro 0,75 px + brilho dourado (só CTA) | `0 0 0 .75px rgba(20,17,13,.18), 0 0 14px 1px rgba(242,181,68,.42)` | `0 0 0 .75px rgba(20,17,13,.18), 0 0 14px 1px rgba(242,181,68,.30)` | `0 0 0 .75px rgba(20,17,13,.18), 0 0 14px 1px rgba(242,181,68,.42)` | `0 0 0 .75px rgba(20,17,13,.18), 0 0 14px 1px rgba(240,178,72,.32)` |
+| `--ts-halo-point` | 2 | halo do ponto do caminho (anel dourado 2,5 px + brilho; o 1755 da linha do tempo) | `0 0 0 2.5px #F2B544, 0 0 10px 2px rgba(242,181,68,.55)` | `0 0 0 2.5px #F2B544, 0 0 10px 2px rgba(242,181,68,.55)` | `0 0 0 2.5px #F2B544, 0 0 10px 2px rgba(242,181,68,.55)` | `0 0 0 2.5px #F2B544, 0 0 10px 2px rgba(242,181,68,.55)` |
+| `--ts-halo-state` | 2 | halo de estado: cor (aviso; o estado do aviso dá a sua) | `#F0894A` | `#F0894A` | `#F0894A` | `#F0894A` |
+| `--ts-halo-state-line` | 2 | halo de estado: linha de luz em baixo, altura | `2px` | `2px` | `2px` | `2px` |
+| `--ts-halo-state-inset` | 2 | halo de estado: margem da linha (parte da largura; branco ao meio) | `0.14` | `0.14` | `0.14` | `0.14` |
+| `--ts-halo-state-glow` | 2 | halo de estado: brilho da linha (desfoque) | `10px` | `10px` | `10px` | `10px` |
+| `--ts-halo-state-pool` | 2 | halo de estado: poça de luz por baixo, altura | `26px` | `26px` | `26px` | `26px` |
+| `--ts-halo-state-pool-drop` | 2 | halo de estado: a poça desce além da face | `16px` | `16px` | `16px` | `16px` |
+| `--ts-halo-state-pool-inset` | 2 | halo de estado: margem da poça (parte da largura) | `0.08` | `0.08` | `0.08` | `0.08` |
+| `--ts-halo-state-pool-alpha` | 2 | halo de estado: opacidade da poça | `0.55` | `0.55` | `0.55` | `0.55` |
+| `--ts-divider` | 2 | divisória (linha do tempo, régua): cor = tinta 2 a 30 % | `rgba(61,54,45,.30)` | `rgba(217,209,195,.30)` | `rgba(61,54,45,.30)` | `rgba(220,214,245,.30)` |
+| `--ts-divider-width` | 2 | divisória: espessura | `2px` | `2px` | `2px` | `2px` |
+| `--ts-hand-ink` | 2 | pincel: tinta | — | — | `rgb(27,20,70)` | `rgb(255,248,236)` |
+| `--ts-hand-ink-fine` | 2 | pincel: tinta fina (n3, afundado, disco leve) | — | — | `rgba(27,20,70,.35)` | `rgba(214,226,255,.45)` |
+| `--ts-hand-normal` | 2 | pincel normal | — | — | `1.6px` | `1.6px` |
+| `--ts-hand-small` | 2 | pincel normal em faces com menos de 60 px | — | — | `1.4px` | `1.4px` |
+| `--ts-hand-fine` | 2 | pincel fino (n3, afundado, disco leve) | — | — | `1.1px` | `1.1px` |
+| `--ts-hand-cta` | 2 | pincel CTA | — | — | `2.2px` | `2.2px` |
+| `--ts-hand-wobble` | 2 | pincel: ondulação (3, 8, 19 por volta; menos em faces pequenas) | — | — | `1.1px` | `1.1px` |
+| `--ts-hand-width-slow` | 2 | pincel: variação lenta da largura (2 por volta) | — | — | `0.35` | `0.35` |
+| `--ts-hand-width-fast` | 2 | pincel: variação rápida da largura (11 por volta) | — | — | `0.22` | `0.22` |
+| `--ts-hand-taper` | 2 | pincel: pontas afiladas, passos | — | — | `9` | `9` |
+| `--ts-hand-taper-floor` | 2 | pincel: largura na ponta (parte da base) | — | — | `0.12` | `0.12` |
+| `--ts-hand-step` | 2 | pincel: passo ao longo da linha | — | — | `2px` | `2px` |
+| `--ts-hand-overshoot` | 2 | pincel: excesso no fecho | — | — | `10px` | `10px` |
+| `--ts-hand-overshoot-drift` | 2 | pincel: o excesso afasta-se da linha até | — | — | `2.4px` | `2.4px` |
+| `--ts-hand-soft` | 2 | pincel: bordo suave (desfoque) | — | — | `0.25px` | `0.25px` |
 
 ## Medidas
 | Medida | Valor | Onde |

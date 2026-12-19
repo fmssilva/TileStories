@@ -1,4 +1,5 @@
 // AT-236/238/239: the V8 glints sit where the decided page (v8_mock/mock.html r=3) puts them, and a look whose tokens are 0 draws none.
+// U-CL KIT-U2 (AT-274): the level-2 light line fades along its stops 0/22/78/100 %, a disc wears the 10 o'clock arc, a state its halo.
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -61,10 +62,62 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1f, GlintRule.AlphaAt(b, 0f), 1e-4f);
             Assert.AreEqual(0.75f, GlintRule.AlphaAt(b, 0.22f), 1e-4f);
             Assert.AreEqual(0f, GlintRule.AlphaAt(b, 0.7f), 1e-4f);
-            var line = new GlintLine { X0 = 0f, X1 = 100f, Alpha = 1f };
-            float[] want = { 0f, 0.5f, 1f, 1f, 0f }, at = { 0f, 15f, 30f, 50f, 100f };
-            for (int i = 0; i < at.Length; i++) Assert.AreEqual(want[i], GlintRule.LineAlphaAt(line, at[i]), 1e-3f, "the line fades in over its first 30 % and out over its last");
             Assert.IsTrue(new[] { GlintRule.StarStops, GlintRule.DiagonalStops }.All(s => s[s.Length - 1] == 0f), "every glint fades to nothing");
+        }
+
+        private static readonly Vector2[] Level2Fade = { new(0f, 0f), new(0.22f, 1f), new(0.78f, 1f), new(1f, 0f) };
+
+        private static GlintSpec Level2 => new()
+        {
+            Line = 1f, LineInset = 0.09f, LineY = 2.5f, LineWidth = 1.5f, Fade = Level2Fade, Glint = Color.white,
+            ArcWidth = 1.6f, ArcX = 0.18f, ArcY = 0.12f, ArcW = 0.34f, ArcH = 0.30f, ArcTurn = -12f, ArcAlpha = 0.9f,
+            StateLine = 2f, StateInset = 0.14f, StateGlow = 10f, StatePool = 26f, StatePoolDrop = 16f, StatePoolInset = 0.08f, StatePoolAlpha = 0.55f,
+        };
+
+        [Test]
+        public void TheLightLine_Fades_0_22_78_100()
+        {
+            var shape = GlintRule.Place(GlintForm.Panel, 300f, 120f, 22f, Level2);
+            Assert.AreEqual(1, shape.Lines.Count);
+            var line = shape.Lines[0];
+            Assert.AreEqual(300f * 0.09f, line.X0, 1e-3f, "9 % in from the left");
+            Assert.AreEqual(300f * 0.91f, line.X1, 1e-3f, "and from the right");
+            Assert.AreEqual((2.5f, 1.5f), (line.Y, line.Width), "1.5 px at 2.5 px from the top");
+            float Along(float t) => GlintRule.LineAlphaAt(line, Mathf.Lerp(line.X0, line.X1, t));
+            Assert.AreEqual(0f, Along(0f), 1e-4f, "nothing at its start");
+            Assert.AreEqual(0.5f, Along(0.11f), 1e-3f, "half way up at 11 %");
+            Assert.AreEqual(1f, Along(0.22f), 1e-4f, "full at 22 %");
+            Assert.AreEqual(1f, Along(0.5f), 1e-4f, "full across the middle");
+            Assert.AreEqual(1f, Along(0.78f), 1e-4f, "full until 78 %");
+            Assert.AreEqual(0.5f, Along(0.89f), 1e-3f, "half way down at 89 %");
+            Assert.AreEqual(0f, Along(1f), 1e-4f, "nothing at its end");
+            Assert.AreEqual(0f, GlintRule.LineAlphaAt(line, line.X1 + 1f), "and nothing past it");
+        }
+
+        [Test]
+        public void ADisc_WearsTheTenOClockArc_NotTheLine()
+        {
+            var shape = GlintRule.Place(GlintForm.Disc, 44f, 44f, 22f, Level2);
+            Assert.AreEqual(0, shape.Lines.Count, "a disc has no top line");
+            Assert.AreEqual(1, shape.Arcs.Count);
+            var arc = shape.Arcs[0];
+            Assert.AreEqual(new Rect(44f * 0.18f, 44f * 0.12f, 44f * 0.34f, 44f * 0.30f), arc.Box, "the mock's box: 18 % / 12 %, 34 x 30 %");
+            Assert.AreEqual((-12f, 0.9f, 1.6f), (arc.Turn, arc.Alpha, arc.Width));
+            Assert.AreEqual(0, GlintRule.Place(GlintForm.Panel, 200f, 44f, 22f, Level2).Arcs.Count, "a bar has no arc");
+        }
+
+        [Test]
+        public void AState_HasItsLitLine_UnderItsFace_AndAPoolBelow()
+        {
+            var state = GlintRule.State(370f, 62f, Level2);
+            Assert.IsTrue(state.HasValue);
+            var s = state.Value;
+            Assert.AreEqual(370f * 0.14f, s.Line.X0, 1e-3f);
+            Assert.AreEqual(62f - 1f, s.Line.Y, 1e-3f, "the 2 px line sits on the bottom edge");
+            Assert.AreEqual(10f, s.Glow);
+            Assert.AreEqual(62f + 16f - 13f, s.Pool.Centre.y, 1e-3f, "the 26 px pool reaches 16 px under the face");
+            Assert.AreEqual(370f * 0.84f / 2f, s.Pool.Rx, 1e-3f);
+            Assert.IsNull(GlintRule.State(370f, 62f, new GlintSpec()), "a look without the state tokens draws none");
         }
     }
 }

@@ -171,6 +171,7 @@ namespace TileStories.Tests
             "--ts-glass-panel", "--ts-navbar-glass", "--ts-glass-bar", "--ts-glass-narrow", "--ts-glass-nested", "--ts-chip-face", "--ts-button-glass",
             "--ts-period-key-face", "--ts-subrow-key-face", "--ts-well-face", "--ts-commands-item-face", "--ts-stack-well-face", "--ts-track-floor",
             "--ts-chevron-light-face", "--ts-chevron-light-alpha", "--ts-live-frost",
+            "--ts-nested-line", "--ts-cta-halo", "--ts-hand-bold", "--ts-hand-nested",
         };
 
         public static List<string> KitRetiredUses(string file, string text) =>
@@ -184,7 +185,7 @@ namespace TileStories.Tests
             Assert.Greater(files.Count, 50, "precondition: the kit is read");
             Assert.IsTrue(files.Any(f => f.EndsWith("Surfaces.uss")) && files.Any(f => f.EndsWith("TsNavBar.cs")), "precondition: its sheets and C# are read");
             var hits = files.SelectMany(f => KitRetiredUses(f, File.ReadAllText(f))).ToList();
-            Assert.IsEmpty(hits, "an old face name in the kit (valores.md: old name -> new name; use --ts-surf-*):\n" + string.Join("\n", hits));
+            Assert.IsEmpty(hits, "an old face or line name in the kit (valores.md: old name -> new name; use --ts-surf-*, --ts-hand-*, --ts-halo-*):\n" + string.Join("\n", hits));
         }
 
         [Test]

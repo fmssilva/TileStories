@@ -1,5 +1,6 @@
 // The volume child: VolumeRule's layers (an old kind's --ts-<kind>-volume/-drop, or a level-1 surface's relief, shadow, glass face,
-// gradient and sunk layers), painted past its parent's box, each alpha set for Unity's linear blend against what lies under it.
+// gradient and sunk layers, and its level-2 outline, chosen ring and halos from LineRule), painted past its parent's box, each alpha set
+// for Unity's linear blend against what lies under it. It hands the pick's brush weight to the sibling hand line and its light to the glint.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -20,6 +21,7 @@ namespace TileStories.Services
         private List<ShadowLayer> _inset = new(), _outer = new();
         private string _key;
         private SurfaceLook? _surface;
+        private LineSource? _lines;
         private TsGlassSource _source;
         private Color _face = Color.clear;
         private float _gradient, _reach;
@@ -39,6 +41,16 @@ namespace TileStories.Services
             get => _surface;
             set { _surface = value; _key = null; Refresh(); }
         }
+
+        public LineSource? Lines
+        {
+            get => _lines;
+            set { _lines = value; Refresh(); }
+        }
+
+        public LinePick? Pick { get; private set; }
+
+        public ShadowLayer? Outline { get; private set; }
 
         public Color FaceColour => _face;
 
@@ -72,7 +84,13 @@ namespace TileStories.Services
             });
         }
 
-        private void Moved(GeometryChangedEvent e) => MarkDirtyRepaint();
+        private void Moved(GeometryChangedEvent e)
+        {
+            if (_lines != null) Refresh();
+            MarkDirtyRepaint();
+        }
+
+        private bool Square() => parent != null && Mathf.Abs(parent.layout.width - parent.layout.height) < 1f;
 
         private void FaceResolved(CustomStyleResolvedEvent e)
         {
@@ -124,9 +142,17 @@ namespace TileStories.Services
                 foreach (string token in tokens)
                     foreach (var l in Layers(theme, token)) (l.Inset ? inset : outer).Add(l);
                 if (_surface is { } look) Paint(theme, look, inset, outer);
+                Pick = _lines is { } src && _surface != null ? LineRule.Of(ThemeController.IsPlayful(this), src.Depth, src.Tone, src.Step, src.Round && Square(), src.Mark) : null;
+                Outline = null;
+                if (Pick is { } pick)
+                {
+                    if (pick.Ring == LineRing.Path) { inset.Clear(); outer.Clear(); }
+                    Outline = Line(theme, pick, outer);
+                }
+                HandOn(Pick);
                 if (_top) Top(theme);
             }
-            string key = string.Join("|", inset.ConvertAll(Key)) + "#" + string.Join("|", outer.ConvertAll(Key)) + "#" + _face + _gradient + _reach + "#" + _top + _topColour + _topMask + string.Join(",", _topStops);
+            string key = Pick + "#" + (Outline is { } o ? Key(o) : "") + "#" + string.Join("|", inset.ConvertAll(Key)) + "#" + string.Join("|", outer.ConvertAll(Key)) + "#" + _face + _gradient + _reach + "#" + _top + _topColour + _topMask + string.Join(",", _topStops);
             if (key == _key) return;
             _key = key;
             _inset = inset;
@@ -150,6 +176,40 @@ namespace TileStories.Services
                 inset.Add(new ShadowLayer { Inset = true, Y = -lip, Colour = lipColour });
             if (theme.TryPixels(SurfaceRule.SunkLipOutWidth, out float lipOut) && theme.TryColour(SurfaceRule.SunkLipOut, out var lipOutColour))
                 outer.Add(new ShadowLayer { Y = lipOut, Colour = lipOutColour });
+        }
+
+        private static ShadowLayer? Line(ThemeResolver theme, LinePick pick, List<ShadowLayer> outer)
+        {
+            ShadowLayer? drawn = null;
+            string outline = LineRule.OutlineToken(pick.Outline);
+            if (outline != "" && theme.TryPixels(LineRule.WidthToken(pick.Outline), out float width) && theme.TryColour(outline + LineRule.Top, out var top)
+                && theme.TryColour(outline + LineRule.Bottom, out var bottom))
+            {
+                bool mid = theme.TryColour(outline + LineRule.Mid, out var midColour) & theme.TryNumber(outline + LineRule.MidAt, out float midAt);
+                drawn = new ShadowLayer { Inset = true, Spread = width, Graded = true, Colour = top, Mid = mid ? midColour : default, MidAt = mid ? midAt : 0f, Bottom = bottom };
+            }
+            if (pick.Ring == LineRing.Path && theme.TryPixels(LineRule.PathWidth, out float path) && theme.TryColour(LineRule.PathInk, out var ink))
+                drawn = new ShadowLayer { Inset = true, Spread = path, Colour = ink };
+            if (pick.Ring != LineRing.None && theme.TryColour(LineRule.Accent, out var accent))
+            {
+                if (pick.Ring == LineRing.Chosen && theme.TryPixels(LineRule.ChosenWidth, out float ring))
+                    outer.Insert(0, new ShadowLayer { Spread = ring, Colour = accent });
+                else if (pick.Ring == LineRing.Point && theme.TryPixels(LineRule.ChosenGap, out float gap) && theme.TryColour(SurfaceRule.N3Face, out var n3))
+                {
+                    outer.Insert(0, new ShadowLayer { Spread = gap * 2f, Colour = accent });
+                    outer.Insert(0, new ShadowLayer { Spread = gap, Colour = n3 });
+                }
+            }
+            string halo = pick.Halo switch { HaloKind.Cta => LineRule.HaloCta, HaloKind.Point => LineRule.HaloPoint, _ => "" };
+            if (halo != "") outer.InsertRange(0, Layers(theme, halo));
+            return drawn;
+        }
+
+        private void HandOn(LinePick? pick)
+        {
+            if (parent == null || _lines == null) return;
+            foreach (var child in parent.hierarchy.Children())
+                if (child is TsRoughFrame frame) frame.Brush = pick?.Hand ?? HandWeight.None;
         }
 
         private void Top(ThemeResolver theme)
@@ -233,13 +293,13 @@ namespace TileStories.Services
                 Emit(mgc, VolumeRule.Fill(face, _ => Untinted), _source.FacedFor(SurfaceRule.Blur, _surface.Value.Lit ? Color.clear : _face));
                 faceGround = Composite = Color.Lerp(new Color(under.r, under.g, under.b, 1f), new Color(_face.r, _face.g, _face.b, 1f), _face.a);
             }
-            else if (_surface != null && _face.a > 0f)
+            else if (_surface != null && _face.a > 0f && Pick is not { Ring: LineRing.Path })
             {
                 var seen = VolumeRule.Seen(_face, ground);
                 Emit(mgc, VolumeRule.Fill(face, _ => seen), null);
                 faceGround = Composite = Color.Lerp(ground, new Color(_face.r, _face.g, _face.b, 1f), _face.a);
             }
-            if (_gradient > 0f && _reach > 0f)
+            if (_gradient > 0f && _reach > 0f && Pick is not { Ring: LineRing.Path })
             {
                 var lit = new Color(faceGround.r, faceGround.g, faceGround.b, 1f);
                 Emit(mgc, VolumeRule.Fill(face, y => VolumeRule.Seen(White(_gradient * Mathf.Clamp01(1f - (y - face.Y) / (_reach * face.H))), lit)), null);

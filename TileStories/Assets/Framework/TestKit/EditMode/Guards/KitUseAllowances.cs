@@ -141,10 +141,19 @@ namespace TileStories.Editor.Tests
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/GlintRule.cs"] = new()
             {
+                ["PoolStops"] = "shape: the .sglow pool's radial fade (closest-side, colour to transparent; kit_types.html l.199; U-CL KIT-U2)",
                 ["StreakStops"] = "shape: the V8 mock's streak gradient stops (glints(), AT-236)",
                 ["StarStops"] = "shape: the V8 mock's corner-star gradient stops (glints(), AT-236)",
                 ["DiagonalStops"] = "shape: the V8 mock's diagonal streak stops (glints(), AT-236)",
                 ["Root2"] = "geometry: the square root of 2",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/LineRule.cs"] = new()
+            {
+                ["SmallFace"] = "shape: handsDemo's small face (w < 60 takes the small hand width, --ts-hand-small; kit_types.html l.825; U-CL KIT-U2)",
+            },
+            ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryLevels.cs"] = new()
+            {
+                ["Width"] = "layout: the demo phone's 390 x 844 pt (the mockup's frame, G-W; U-CL KIT-U2)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShapeRule.cs"] = new()
             {
@@ -154,6 +163,8 @@ namespace TileStories.Editor.Tests
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandPenRule.cs"] = new()
             {
+                ["Wave1"] = "shape: the Lab brushPath's own waves (wobble sin 3/8/19 at .55/.3/.15, width sin 2/11; kit_types.html l.748; the widths are --ts-hand-*; U-CL KIT-U2)",
+                ["SmallSide"] = "shape: brushPath's wobble scale (AMP = wobble x max(.35, min(1, side/110))), its turn 6.28, and the --ts-hand-soft blur drawn as one 35 % feather (the blur's mesh form; U-CL KIT-U2)",
                 ["BendFrom"] = "shape: how far the outline's own normal must turn to count as a rounded corner (the pen's own geometry)",
                 ["SeamLift"] = "shape: how far the seam's overrun lifts off the line, in line widths",
                 ["EndShare"] = "shape: how much of the open line's length its ends taper over (the pen's own geometry, AT-214)",
@@ -194,6 +205,8 @@ namespace TileStories.Editor.Tests
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsGlint.cs"] = new()
             {
+                ["StateFade"] = "shape: the .slight line's gradient stops (transparent, 25 %, 50 %, 75 %, transparent; kit_types.html l.198; its colours are --ts-halo-state and --ts-glint-line; U-CL KIT-U2)",
+                ["ArcSteps"] = "shape: the disc arc's tessellation steps (U-CL KIT-U2)",
                 ["Segments"] = "shape: the glint blob's tessellation steps",
                 ["StrokeWidth"] = "shape: the V8 mock's hands() shine stroke (3 in its 32 pt box, scaled with it)",
             },

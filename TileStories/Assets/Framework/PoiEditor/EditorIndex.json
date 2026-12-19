@@ -105,11 +105,13 @@
   "U-MD1b",
   "U-MD2a",
   "U-MD3a",
-  "U-CL-U1"
+  "U-CL-U1",
+  "U-CL-U2"
  ],
  "indexParts": [
   "ap:look",
   "ap:surf",
+  "ap:lines",
   "ap:motion",
   "ap:type",
   "ap:frames",
@@ -2369,6 +2371,217 @@
          "help": "Opens the App tab's demo screen (level 1: every depth, step and tone) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. Every row above restyles it at once.",
          "block": "U-CL-U1",
          "mark": "new (round U-CL KIT-U1)",
+         "options": [
+          {
+           "key": "normal",
+           "name": "Normal wall"
+          },
+          {
+           "key": "sun",
+           "name": "Wall in the sun"
+          },
+          {
+           "key": "interior",
+           "name": "Dark interior"
+          }
+         ],
+         "default": "normal"
+        }
+       ]
+      },
+      {
+       "id": "app.design-system.lines",
+       "number": "1.2.13",
+       "name": "Lines and light",
+       "scope": "app",
+       "role": "[D]",
+       "owner": "services",
+       "status": "decided",
+       "sub": "level 2: the outlines (normal, fine, CTA, chosen), the light line and the disc light, the CTA and state glows, the divider and the Playful brush",
+       "help": "Each surface wears its lines by its depth, tone and step: Premium an outline from light to shadow, Playful a hand-drawn brush; the light line on top, the glows on the call to action and on a notice. Its values live in the theme per style and mode; an edit here restyles every surface at once, the demo screen too. Numbered 1.2.13 until the Editor's renumbering (then 1.2.3).",
+       "block": "U-CL-U2",
+       "shown": "built",
+       "unity": "LineRule (outline, ring, brush, light, halo) on TsSurface + TsVolume, TsGlint, TsRoughFrame; theme level-2 tokens (valores.md)",
+       "test": "LinesEditorNodeTests",
+       "parts": [
+        {
+         "id": "ap:lines",
+         "name": "Lines and light",
+         "status": "decided",
+         "block": "U-CL-U2",
+         "inline": true
+        }
+       ],
+       "rows": [
+        {
+         "id": "app.design-system.lines.outline-normal",
+         "name": "Outline, normal",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:lines",
+         "help": "The width of the thin light-to-shadow outline around a raised step-1 face (panels, bars, keys on the wall), in points. Premium wears it; Playful draws the brush instead.",
+         "block": "U-CL-U2",
+         "mark": "new (round U-CL KIT-U2)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 3,
+          "step": 0.25
+         }
+        },
+        {
+         "id": "app.design-system.lines.outline-fine",
+         "name": "Outline, fine",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:lines",
+         "help": "The width of the outline around a face inside another (steps 2 and 3: keys, chips, small discs), in points.",
+         "block": "U-CL-U2",
+         "mark": "new (round U-CL KIT-U2)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 3,
+          "step": 0.25
+         }
+        },
+        {
+         "id": "app.design-system.lines.outline-cta",
+         "name": "Outline, CTA",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:lines",
+         "help": "The width of the gold outline around the one call to action (the guide's panel, its disc), in points. Premium only; Playful marks it with the brush and gold ticks.",
+         "block": "U-CL-U2",
+         "mark": "new (round U-CL KIT-U2)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 4,
+          "step": 0.25
+         }
+        },
+        {
+         "id": "app.design-system.lines.outline-chosen",
+         "name": "Chosen ring",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:lines",
+         "help": "The width of the accent ring around the chosen item (a picked period, the chosen point), in points.",
+         "block": "U-CL-U2",
+         "mark": "new (round U-CL KIT-U2)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 4,
+          "step": 0.25
+         }
+        },
+        {
+         "id": "app.design-system.lines.light-line",
+         "name": "Light line",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:lines",
+         "help": "How bright the light line along the top of a raised face is (it fades in and out at the corners): its opacity.",
+         "block": "U-CL-U2",
+         "mark": "new (round U-CL KIT-U2)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.lines.disc-arc",
+         "name": "Disc light",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:lines",
+         "help": "How bright the small arc of light at ten o'clock on a round button is: its opacity.",
+         "block": "U-CL-U2",
+         "mark": "new (round U-CL KIT-U2)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.lines.halo-cta",
+         "name": "CTA glow",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:lines",
+         "help": "How strong the gold glow around the call to action is: its opacity. Usually softer in the dark mode.",
+         "block": "U-CL-U2",
+         "mark": "new (round U-CL KIT-U2)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.lines.halo-state",
+         "name": "State glow",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:lines",
+         "help": "How strong the soft pool of the state colour under a notice is (its lit line stays): its opacity.",
+         "block": "U-CL-U2",
+         "mark": "new (round U-CL KIT-U2)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.lines.divider",
+         "name": "Divider",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:lines",
+         "help": "How visible the dividing line between rows (the time line, a ruler) is: its opacity over the page.",
+         "block": "U-CL-U2",
+         "mark": "new (round U-CL KIT-U2)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.lines.brush",
+         "name": "Brush",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:lines",
+         "help": "The width of the hand-drawn brush line around a Playful face, in points (fine and CTA lines follow it). Premium has no brush.",
+         "block": "U-CL-U2",
+         "mark": "new (round U-CL KIT-U2)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.5,
+          "max": 3,
+          "step": 0.1
+         }
+        },
+        {
+         "id": "app.design-system.lines.demo-screen",
+         "name": "Demo screen",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:lines",
+         "help": "Opens the App tab's demo screen for lines and light (every outline, the light lines, the halos, the divider and the brush) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. Every row above restyles it at once.",
+         "block": "U-CL-U2",
+         "mark": "new (round U-CL KIT-U2)",
          "options": [
           {
            "key": "normal",

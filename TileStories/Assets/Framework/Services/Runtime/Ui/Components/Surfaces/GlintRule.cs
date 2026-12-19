@@ -1,4 +1,6 @@
-// The glass glints of the decided V8 page (AT-236/238/239) as pure geometry: the lit line inside the top edge, the streak on the top edge, // the corner star, the low streak of a tall panel, a disc's star at 10 o'clock and Playful's two hand-drawn shine strokes.
+// The glass glints of the V8 page (AT-236/238/239) as pure geometry: the lit line inside the top edge, the streak, the corner star, the
+// low streak, a disc's star and Playful's shine strokes. Level 2 (AT-274): the light line fades along its stops (0/22/78/100 %), a disc
+// wears the 10 o'clock arc, a state's halo is a lit line under its face with a pool of light below.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,6 +11,9 @@ namespace TileStories.Services
     public struct GlintSpec
     {
         public float Line, LineInset, LineY, LineWidth, Points, Streak, Star, HaloSize;
+        public Vector2[] Fade;
+        public float ArcWidth, ArcX, ArcY, ArcW, ArcH, ArcTurn, ArcAlpha;
+        public float StateLine, StateInset, StateGlow, StatePool, StatePoolDrop, StatePoolInset, StatePoolAlpha;
         public bool Buttons, LowOnTop;
         public Color Glint, Halo, Stroke;
     }
@@ -23,6 +28,20 @@ namespace TileStories.Services
     public struct GlintLine
     {
         public float X0, X1, Y, Alpha, Width;
+        public Vector2[] Fade;
+    }
+
+    public struct GlintArc
+    {
+        public Rect Box;
+        public float Turn, Alpha, Width;
+    }
+
+    public struct GlintState
+    {
+        public GlintLine Line;
+        public float Glow;
+        public GlintBlob Pool;
     }
 
     public struct GlintStroke
@@ -36,6 +55,8 @@ namespace TileStories.Services
         public readonly List<GlintLine> Lines = new();
         public readonly List<GlintBlob> Blobs = new();
         public readonly List<GlintStroke> Strokes = new();
+        public readonly List<GlintArc> Arcs = new();
+        public GlintState? State;
     }
 
     public static class GlintRule
@@ -43,6 +64,7 @@ namespace TileStories.Services
         public static readonly float[] StreakStops = { 0f, 1f, 0.22f, 0.75f, 0.70f, 0f };
         public static readonly float[] StarStops = { 0f, 1f, 0.18f, 0.7f, 0.60f, 0f };
         public static readonly float[] DiagonalStops = { 0f, 0.95f, 0.70f, 0f };
+        public static readonly float[] PoolStops = { 0f, 1f, 1f, 0f };
         private const float Root2 = 1.41421356f;
 
         public static GlintShape Place(GlintForm form, float w, float h, float r, GlintSpec spec)
@@ -50,7 +72,9 @@ namespace TileStories.Services
             var shape = new GlintShape();
             if (form == GlintForm.None || w < 1f || h < 1f) return shape;
             if (form != GlintForm.Disc && spec.Line > 0f)
-                shape.Lines.Add(new GlintLine { X0 = w * spec.LineInset, X1 = w * (1f - spec.LineInset), Y = spec.LineY, Alpha = spec.Line, Width = Mathf.Max(1f, spec.LineWidth) });
+                shape.Lines.Add(new GlintLine { X0 = w * spec.LineInset, X1 = w * (1f - spec.LineInset), Y = spec.LineY, Alpha = spec.Line, Width = spec.LineWidth, Fade = spec.Fade });
+            if (form == GlintForm.Disc && spec.ArcWidth > 0f && spec.ArcAlpha > 0f)
+                shape.Arcs.Add(new GlintArc { Box = new Rect(w * spec.ArcX, h * spec.ArcY, w * spec.ArcW, h * spec.ArcH), Turn = spec.ArcTurn, Alpha = spec.ArcAlpha, Width = spec.ArcWidth });
             bool points = spec.Points > 0f && (form != GlintForm.Button || spec.Buttons);
             if (points && form == GlintForm.Disc && w >= 30f)
                 Corner(shape, new Vector2(w * 0.12f + 6f, h * 0.12f + 6f), spec, spec.Points * (w > 40f ? 1f : 0.75f), -90f);
@@ -101,8 +125,30 @@ namespace TileStories.Services
         public static float LineAlphaAt(GlintLine l, float x)
         {
             float t = (x - l.X0) / Mathf.Max(0.01f, l.X1 - l.X0);
-            if (t <= 0f || t >= 1f) return 0f;
-            return l.Alpha * (t < 0.3f ? t / 0.3f : t > 0.7f ? (1f - t) / 0.3f : 1f);
+            if (t < 0f || t > 1f) return 0f;
+            return l.Alpha * StopAt(l.Fade, t);
+        }
+
+        public static float StopAt(Vector2[] stops, float t)
+        {
+            if (stops == null || stops.Length == 0) return 1f;
+            if (t <= stops[0].x) return stops[0].y;
+            for (int i = 1; i < stops.Length; i++)
+                if (t <= stops[i].x) return Mathf.Lerp(stops[i - 1].y, stops[i].y, (t - stops[i - 1].x) / Mathf.Max(1e-4f, stops[i].x - stops[i - 1].x));
+            return stops[stops.Length - 1].y;
+        }
+
+        public static GlintState? State(float w, float h, GlintSpec spec)
+        {
+            if (spec.StateLine <= 0f || w < 1f || h < 1f) return null;
+            var line = new GlintLine { X0 = w * spec.StateInset, X1 = w * (1f - spec.StateInset), Y = h - spec.StateLine / 2f, Alpha = 1f, Width = spec.StateLine };
+            float poolH = spec.StatePool;
+            var pool = new GlintBlob
+            {
+                Centre = new Vector2(w / 2f, h + spec.StatePoolDrop - poolH / 2f),
+                Rx = w * (1f - 2f * spec.StatePoolInset) / 2f, Ry = poolH / 2f, Alpha = spec.StatePoolAlpha, Stops = PoolStops,
+            };
+            return new GlintState { Line = line, Glow = spec.StateGlow, Pool = pool };
         }
     }
 }

@@ -42,7 +42,8 @@
 .ts-surf.ts-surf--chosen { --surf-face: var(--ts-accent); }
 .ts-style-glass .ts-surf--sunk.ts-surf--size-round > .ts-surf--chosen { --surf-face: var(--ts-surf-raised-n3-face); }
 .ts-app .ts-surf > .ts-volume, .ts-app .ts-surf-top > .ts-volume { display: flex; }
-.ts-surf > .ts-glint, .ts-surf-top > .ts-glint { display: none; }
+.ts-surf-top > .ts-glint { display: none; }
+.ts-app .ts-surf > .ts-frame { display: flex; }
 .ts-surf-top { height: var(--ts-surf-top-fade-height); }
 
 .ts-surface--open-top { border-top-width: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
@@ -73,7 +74,7 @@
 .ts-style-balloons .ts-surface--bar > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "0"; --hand-volume: "off"; }
 .ts-style-balloons .ts-surface--sheet > .ts-frame { --hand-face: var(--ts-glass-sheet); --hand-lip: "0"; --hand-volume: "off"; }
 .ts-style-balloons .ts-surface--stack > .ts-frame { --hand-face: var(--ts-glass-stack); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-volume: "off"; }
-.ts-style-balloons .ts-surface--nested > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-surf-raised-n2-face); --hand-lip: "0"; --hand-volume: "off"; --hand-ink: var(--ts-nested-line); --hand-weight: "nested"; --hand-ink-swap: "off"; }
+.ts-style-balloons .ts-surface--nested > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-surf-raised-n2-face); --hand-lip: "0"; --hand-volume: "off"; --hand-ink: var(--ts-hand-ink-fine); --hand-weight: "nested"; --hand-ink-swap: "off"; }
 .ts-style-balloons .ts-surface--ink.ts-surface--hand { border-width: 0; background-color: var(--ts-chrome-glass-hero); }
 .ts-style-balloons .ts-surface--ink > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-clear); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-shine: "none"; --hand-volume: "off"; }
 

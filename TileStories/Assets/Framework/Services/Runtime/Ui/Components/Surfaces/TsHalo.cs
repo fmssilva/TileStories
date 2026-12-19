@@ -13,7 +13,7 @@ namespace TileStories.Services
         private static float RimPx => KitTheme.Number("--ts-halo-rim");
         private static float SparkEdgeAlpha => KitTheme.Number("--ts-halo-spark-edge-alpha");
 
-        public const string HaloToken = "--ts-cta-halo";
+        public const string HaloToken = LineRule.HaloCta;
 
         private string _shape = Disc;
 
@@ -60,7 +60,7 @@ namespace TileStories.Services
         {
             if (!ThemeController.TryResolverFor(this, out var theme)) return false;
             Gold = theme.TryColour("--ts-wall-mark", out var g) ? g : Gold;
-            HaloColour = theme.TryColour(HaloToken, out var h) ? h : Gold;
+            HaloColour = theme.TryShadow(HaloToken, out var h) && h.layers?.Count > 0 ? Opaque(h.layers[^1].colour) : Gold;
             Glass = theme.TryNumber(GlassRule.Opacity, out _);
             Dark = ThemeController.IsDark(this);
             Look = GlowRule.Of(theme);
@@ -118,6 +118,8 @@ namespace TileStories.Services
         }
 
         private const int LiveBands = 24;
+
+        private static Color Opaque(Color c) => new(c.r, c.g, c.b);
 
         private void Glow(Painter2D p, Rect r, float from, float blur, float alpha) => Glow(p, r, from, blur, alpha, HaloColour);
 
@@ -210,7 +212,7 @@ namespace TileStories.Services
             p.ClosePath();
         }
 
-        private static readonly Vector2[] RayFrom = { new(-6f, 4f), new(1f, 5f), new(-7f, -3f) }, RayTo = { new(-2f, -6f), new(7f, -3f), new(-6f, -11f) };
+        internal static readonly Vector2[] RayFrom = { new(-6f, 4f), new(1f, 5f), new(-7f, -3f) }, RayTo = { new(-2f, -6f), new(7f, -3f), new(-6f, -11f) };
 
         private void DrawSparks(Painter2D p, Rect r)
         {

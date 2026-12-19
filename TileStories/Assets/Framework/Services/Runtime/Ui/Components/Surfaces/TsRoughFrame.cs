@@ -1,4 +1,5 @@
-// Playful's hand-drawn part: HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract), painted past its box.
+// Playful's hand-drawn part: HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract), painted past its box;
+// on a level-1 surface its volume sets Brush instead (LineRule's weight), and the spec is the surface's own shape in the brush's tokens.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -70,6 +71,9 @@ namespace TileStories.Services
         }
 
         [UxmlAttribute] public int Seed { get => _seed; set { _seed = value; Refresh(); } }
+
+        public HandWeight? Brush { get => _brush; set { if (_brush == value) return; _brush = value; Refresh(); } }
+        private HandWeight? _brush;
         public Color? FaceOverride { get => _faceOverride; set { if (_faceOverride == value) return; _faceOverride = value; Refresh(); } }
         private Color? _faceOverride;
         [UxmlAttribute] public float TailAt { get => _tailAt; set { _tailAt = value; Refresh(); } }
@@ -165,6 +169,7 @@ namespace TileStories.Services
         private HandSpec BuildSpec(out Vector2 shift)
         {
             shift = Vector2.zero;
+            if (_brush is { } weight) return BrushSpec(weight);
             string shape = Clean(_c.Shape);
             float w = layout.width, h = layout.height;
             if (shape == "" || shape == "none" || float.IsNaN(w) || w < 1f || h < 1f) return null;
@@ -188,8 +193,8 @@ namespace TileStories.Services
                 Shape = kind, W = w, H = h, R = radius, Seed = _seed >= 0 ? _seed : AutoSeed(),
                 Lw = Px(theme, WeightToken(_c.Weight)), Breaks = _c.HasBreaks ? _c.Breaks : 0,
                 Amp = Mathf.Min(wobble, (kind == HandShapeKind.Line ? w : Mathf.Min(w, h)) * 0.06f), Lip = Px(theme, _c.Lip), LipDx = Px(theme, _c.LipX),
-                Face = _faceOverride ?? _c.Face, Ink = _c.HasInk ? _c.Ink : Colour(theme, "--ts-outline"),
-                InkAlt = Clean(_c.InkSwap) == "off" ? System.Array.Empty<Color>() : new[] { Colour(theme, "--ts-outline"), Colour(theme, "--ts-shadow-hard"), Colour(theme, "--ts-ink"), Colour(theme, "--ts-sheet-open") },
+                Face = _faceOverride ?? _c.Face, Ink = _c.HasInk ? _c.Ink : Colour(theme, LineRule.HandInk),
+                InkAlt = Clean(_c.InkSwap) == "off" ? System.Array.Empty<Color>() : new[] { Colour(theme, LineRule.HandInk), Colour(theme, "--ts-shadow-hard"), Colour(theme, "--ts-ink"), Colour(theme, "--ts-sheet-open") },
                 Ground = Colour(theme, "--ts-bg"),
                 LipCol = _c.HasLipCol ? _c.LipCol : Colour(theme, "--ts-shadow-hard"),
                 Shine = line.volume && Clean(_c.Shine) == "corner" ? (_c.HasShineCol ? _c.ShineCol : Colour(theme, "--ts-shine")) : default,
@@ -219,6 +224,20 @@ namespace TileStories.Services
             return spec;
         }
 
+        private HandSpec BrushSpec(HandWeight weight)
+        {
+            float w = layout.width, h = layout.height;
+            if (weight == HandWeight.None || float.IsNaN(w) || w < 1f || h < 1f || parent == null) return null;
+            if (!ThemeController.TryResolverFor(this, out var theme)) return null;
+            var pen = Pen(theme);
+            if (pen == null || !pen.Brush) return null;
+            return new HandSpec
+            {
+                Shape = HandShapeKind.Box, W = w, H = h, R = parent.resolvedStyle.borderTopLeftRadius, Seed = _seed >= 0 ? _seed : AutoSeed(),
+                Lw = Px(theme, LineRule.HandWidthToken(weight, w)), Ink = Colour(theme, LineRule.HandInkToken(weight)), Pen = pen,
+            };
+        }
+
         public const string SeedSkip = "ts-seed-skip";
 
         private int AutoSeed()
@@ -237,7 +256,7 @@ namespace TileStories.Services
 
         public const string CtaLineToken = "--ts-cta-line";
 
-        public static string WeightToken(string weight) => Clean(weight) switch { "bold" => "--ts-hand-bold", "cta" => "--ts-hand-cta", "nested" => "--ts-hand-nested", _ => "--ts-hand-normal" };
+        public static string WeightToken(string weight) => Clean(weight) switch { "bold" or "cta" => LineRule.HandCta, "nested" => LineRule.HandFine, _ => LineRule.HandNormal };
 
         private static float Px(ThemeResolver theme, string v)
         {
@@ -256,6 +275,19 @@ namespace TileStories.Services
             pen.Seam = Num(theme, "--ts-hand-seam", pen.Seam);
             pen.InkShare = Num(theme, "--ts-hand-ink-share", pen.InkShare);
             pen.Swell = Num(theme, "--ts-hand-swell", pen.Swell);
+            if (theme.TryNumber(LineRule.HandTaper, out float taper))
+            {
+                pen.Brush = true;
+                pen.Taper = taper;
+                pen.Wobble = Px(theme, LineRule.HandWobble);
+                pen.WidthSlow = Num(theme, LineRule.HandWidthSlow, 0);
+                pen.WidthFast = Num(theme, LineRule.HandWidthFast, 0);
+                pen.TaperFloor = Num(theme, LineRule.HandTaperFloor, 0);
+                pen.Step = Px(theme, LineRule.HandStep);
+                pen.Overshoot = Px(theme, LineRule.HandOvershoot);
+                pen.Drift = Px(theme, LineRule.HandOvershootDrift);
+                pen.Soft = Px(theme, LineRule.HandSoft);
+            }
             return pen.Plain && pen.Swell == 1 ? null : pen;
         }
 

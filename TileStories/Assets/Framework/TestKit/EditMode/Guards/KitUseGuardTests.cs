@@ -249,6 +249,42 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(KitUseGuardSpec.FaceLiterals(path, text).Count, KitUseGuardSpec.FaceLiterals(path, text + "\n" + line + "\n").Count, line);
         }
 
+        [Test, Category("Core")]
+        public void TheLevel2LinePainters_AndTheDemo_HoldNoLineLiteral()
+        {
+            Assert.IsTrue(KitUseGuardSpec.LineOwners.All(File.Exists), "precondition: every line painter is read");
+            var hits = KitUseGuardSpec.LineOwners.SelectMany(p => KitUseGuardSpec.LineLiterals(p, File.ReadAllText(p))).ToList();
+            Assert.IsEmpty(hits, "G-W: a line, rim, glint or halo look is a level-2 token (valores.md), never a literal:\n" + string.Join("\n", hits));
+        }
+
+        [TestCase("private const float OutlineWidth = 1.5f;")]
+        [TestCase("private static readonly float HaloAlpha = .42f;")]
+        [TestCase("private const float GlintInset = 0.09f;")]
+        [TestCase("var rim = new Color(1f, 0.85f, 0.4f, 0.8f);")]
+        [TestCase("p.strokeColor = Color.white;")]
+        [TestCase("p.fillColor = Color.yellow;")]
+        [TestCase("p.lineWidth = 2.5f;")]
+        [TestCase("const string Ring = \"#F2B544\";")]
+        public void APlantedLineLiteral_TurnsG_W_Red(string line)
+        {
+            foreach (string path in new[] { KitUseGuardSpec.LineOwners[2], KitUseGuardSpec.LineOwners[9] })
+            {
+                string text = File.ReadAllText(path);
+                Assert.AreEqual(KitUseGuardSpec.LineLiterals(path, text).Count + 1, KitUseGuardSpec.LineLiterals(path, text + "\n" + line + "\n").Count, path + ": " + line);
+            }
+        }
+
+        [TestCase("p.strokeColor = _line;")]
+        [TestCase("private const string Width = LineRule.OutlineWidth;")]
+        [TestCase("p.lineWidth = pick.Width;")]
+        [TestCase("var c = Color.clear;")]
+        public void ALineTokenRead_LeavesG_W_Green(string line)
+        {
+            string path = KitUseGuardSpec.LineOwners[2];
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(KitUseGuardSpec.LineLiterals(path, text).Count, KitUseGuardSpec.LineLiterals(path, text + "\n" + line + "\n").Count, line);
+        }
+
         [Test]
         public void DevToolsAndDevGalleries_AreExempt()
         {

@@ -44,14 +44,14 @@
     display: flex;
     --hand: "pill";
     --hand-face: var(--ts-surf-raised-n2-face);
-    --hand-ink: var(--ts-nested-line);
+    --hand-ink: var(--ts-hand-ink-fine);
     --hand-weight: "nested";
     --hand-lip: "--ts-lip-s";
     --hand-lip-col: var(--ts-shadow-hard);
 }
 .ts-style-balloons .ts-chip > .ts-ring { display: none; }
 .ts-style-balloons .ts-chip > .ts-volume { display: flex; --vol: "nested"; }
-.ts-style-balloons .ts-chip--on > .ts-frame { --hand-face: var(--ts-accent); --hand-ink: var(--ts-outline); --hand-weight: "normal"; --hand-ink-swap: "off"; }
+.ts-style-balloons .ts-chip--on > .ts-frame { --hand-face: var(--ts-accent); --hand-ink: var(--ts-hand-ink); --hand-weight: "normal"; --hand-ink-swap: "off"; }
 .ts-chip--on > .ts-chip__words { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-chip:disabled > .ts-frame { --hand-lip: "0"; }
 .ts-style-balloons .ts-chip.ts--key-focus > .ts-frame, .ts-style-balloons .ts-chip.ts--focus > .ts-frame { --hand-ring: var(--ts-accent-ring); }

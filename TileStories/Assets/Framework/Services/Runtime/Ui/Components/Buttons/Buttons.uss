@@ -167,7 +167,7 @@
 .ts-style-balloons .ts-ibtn--plain > .ts-ibtn__disc > .ts-frame { --hand: "none"; }
 .ts-style-balloons .ts-ibtn--over-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-ink: var(--ts-glass-over-edge); --hand-lip-col: var(--ts-glass-over-shadow); }
 .ts-style-balloons .ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-glass-over-ink); }
-.ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); --hand-ink: var(--ts-outline); }
+.ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-accent); --hand-ink: var(--ts-hand-ink); }
 .ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-ibtn:disabled > .ts-ibtn__disc > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-ibtn.ts--key-focus > .ts-ibtn__disc > .ts-frame, .ts-style-balloons .ts-ibtn.ts--focus > .ts-ibtn__disc > .ts-frame { --hand-ring: var(--ts-accent-ring); }

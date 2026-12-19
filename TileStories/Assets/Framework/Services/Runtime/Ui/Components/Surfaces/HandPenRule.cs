@@ -1,4 +1,6 @@
-// The Playful hand line's pen (AT-210, fine-liner with pressure): thinner into the corners, ink share, the end running past the start;
+// The Playful hand line's pen (AT-210, fine-liner with pressure): thinner into the corners, ink share, the end running past the start,
+// and the App tab's level-2 brush (AT-262/275, kit_types.html brushPath: wobble waves 3, 8, 19 a loop, width waves 2 and 11): fine,
+// soft, irregular, tapered at both ends, overshooting its start.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,14 +10,111 @@ namespace TileStories.Services
     public sealed class HandPen
     {
         public double CornerThin, Seam, InkShare = 1, Swell = 1;
+        public bool Brush;
+        public double Wobble, WidthSlow, WidthFast, Taper, TaperFloor, Step, Overshoot, Drift, Soft;
 
-        public bool Plain => CornerThin <= 0 && Seam <= 0 && InkShare >= 1;
+        public bool Plain => !Brush && CornerThin <= 0 && Seam <= 0 && InkShare >= 1;
 
-        public string Key() => $"{CornerThin:0.##}/{Seam:0.##}/{InkShare:0.##}/{Swell:0.##}";
+        public string Key() => $"{CornerThin:0.##}/{Seam:0.##}/{InkShare:0.##}/{Swell:0.##}" +
+            (Brush ? $"|b{Wobble:0.##}/{WidthSlow:0.##}/{WidthFast:0.##}/{Taper:0.#}/{TaperFloor:0.##}/{Step:0.#}/{Overshoot:0.#}/{Drift:0.#}/{Soft:0.##}" : "");
     }
 
     public static class HandPenRule
     {
+        private const double Wave1 = 3, Wave2 = 8, Wave3 = 19, Share1 = 0.55, Share2 = 0.3, Share3 = 0.15, SlowWaves = 2, FastWaves = 11;
+        private const double SmallSide = 110, LeastWobble = 0.35, SoftInk = 0.35, Turn = 6.28;
+
+        public static bool Brushes(HandSpec s) =>
+            s.Pen is { Brush: true } && s.Tail == null && s.Edge == null &&
+            (s.Shape == HandShapeKind.Box || s.Shape == HandShapeKind.Pill || s.Shape == HandShapeKind.Circle);
+
+        public static void Brush(HandGeometry geo, HandSpec s, Func<double> R)
+        {
+            var pen = s.Pen;
+            var (left, right) = BrushSides(s, R);
+            var ink = s.Ink;
+            if (pen.Soft > 0)
+            {
+                var (softLeft, softRight) = Widen(left, right, pen.Soft * 2);
+                var soft = ink;
+                soft.a *= (float)SoftInk;
+                geo.Polys.Add(new HandPoly { Points = Closed(softLeft, softRight), Fill = soft });
+            }
+            geo.Polys.Add(new HandPoly { Points = Closed(left, right), Fill = ink });
+            geo.Ink = ink;
+            float o = (float)Math.Ceiling(s.Lw * (1 + pen.WidthSlow + pen.WidthFast) / 2 + pen.Wobble + pen.Drift + pen.Soft * 2 + 1);
+            geo.Top = o; geo.Bottom = o; geo.Left = o; geo.Right = o;
+        }
+
+        public static (List<Vector2> left, List<Vector2> right) BrushSides(HandSpec s, Func<double> R)
+        {
+            var pen = s.Pen;
+            double w = s.W, h = s.H, st = Math.Max(0.5, pen.Step);
+            double r = Math.Min(s.Shape == HandShapeKind.Box ? s.R : Math.Min(w, h) / 2, Math.Min(w / 2, h / 2));
+            double amp = pen.Wobble * Math.Max(LeastWobble, Math.Min(1, Math.Min(w, h) / SmallSide));
+            var P = new List<double[]>();
+            void Ln(double x0, double y0, double x1, double y1, double nx, double ny)
+            {
+                double len = Math.Sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
+                int n = (int)Math.Max(0, Math.Round(len / st));
+                for (int i = 0; i < n; i++) { double t = (double)i / n; P.Add(new[] { x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, nx, ny }); }
+            }
+            void Arc(double cx, double cy, double a0)
+            {
+                int n = (int)Math.Max(3, Math.Round(Math.PI / 2 * r / st));
+                for (int i = 0; i < n; i++) { double a = a0 + Math.PI / 2 * i / n; P.Add(new[] { cx + r * Math.Cos(a), cy + r * Math.Sin(a), Math.Cos(a), Math.Sin(a) }); }
+            }
+            Ln(r, 0, w - r, 0, 0, -1); Arc(w - r, r, -Math.PI / 2);
+            Ln(w, r, w, h - r, 1, 0); Arc(w - r, h - r, 0);
+            Ln(w - r, h, r, h, 0, 1); Arc(r, h - r, Math.PI / 2);
+            Ln(0, h - r, 0, r, -1, 0); Arc(r, r, Math.PI);
+            int N = P.Count;
+            double f1 = R() * Turn, f2 = R() * Turn, f3 = R() * Turn, f4 = R() * Turn;
+            int s0 = (int)Math.Floor(R() * N), o = (int)Math.Max(1, Math.Round(pen.Overshoot / st)), T = N + o;
+            double taper = Math.Max(1, pen.Taper);
+            var left = new List<Vector2>(T + 1);
+            var right = new List<Vector2>(T + 1);
+            for (int k = 0; k <= T; k++)
+            {
+                var p = P[(s0 + k) % N];
+                double t = (double)k / N;
+                double off = amp * (Share1 * Math.Sin(Turn * t * Wave1 + f1) + Share2 * Math.Sin(Turn * t * Wave2 + f2) + Share3 * Math.Sin(Turn * t * Wave3 + f4));
+                if (k > N) off += (double)(k - N) / o * pen.Drift;
+                double wd = Width(s.Lw, pen, t, f1, f3) * Taper(pen, k, T, taper);
+                double cx = p[0] + p[2] * off, cy = p[1] + p[3] * off;
+                left.Add(V(cx + p[2] * wd / 2, cy + p[3] * wd / 2));
+                right.Add(V(cx - p[2] * wd / 2, cy - p[3] * wd / 2));
+            }
+            return (left, right);
+        }
+
+        public static double Width(double lw, HandPen pen, double t, double f1, double f3) =>
+            lw * (1 + pen.WidthSlow * Math.Sin(Turn * t * SlowWaves + f3) + pen.WidthFast * Math.Sin(Turn * t * FastWaves + f1));
+
+        public static double Taper(HandPen pen, int k, int last, double steps) =>
+            pen.TaperFloor + (1 - pen.TaperFloor) * Math.Min(1, Math.Min(k / steps, (last - k) / steps));
+
+        private static (List<Vector2>, List<Vector2>) Widen(List<Vector2> left, List<Vector2> right, double by)
+        {
+            var l = new List<Vector2>(left.Count);
+            var r = new List<Vector2>(right.Count);
+            for (int i = 0; i < left.Count; i++)
+            {
+                var d = left[i] - right[i];
+                var n = d.sqrMagnitude < 1e-8f ? Vector2.zero : d.normalized * (float)(by / 2);
+                l.Add(left[i] + n);
+                r.Add(right[i] - n);
+            }
+            return (l, r);
+        }
+
+        private static Vector2[] Closed(List<Vector2> left, List<Vector2> right)
+        {
+            var pts = new List<Vector2>(left);
+            for (int i = right.Count - 1; i >= 0; i--) pts.Add(right[i]);
+            return pts.ToArray();
+        }
+
         private const double BendFrom = 1e-6;
         private const double SeamLift = 1.3, EndTip = 0.25;
         private const double EndShare = 0.14, EndThin = 0.3;

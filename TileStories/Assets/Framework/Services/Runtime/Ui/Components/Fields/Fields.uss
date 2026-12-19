@@ -109,7 +109,7 @@
 .ts-style-balloons .ts-field--button.ts-field--chosen > .ts-frame { --hand-ink: var(--ts-accent-text); }
 .ts-style-balloons .ts-field--button.ts-field--open > .ts-frame { --hand-weight: "bold"; }
 .ts-style-balloons .ts-field--lift-raised { background-color: var(--ts-field-raised); }
-.ts-style-balloons .ts-field--lift-raised > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; --hand-shine: "none"; --hand-volume: "off"; --hand-ink: var(--ts-nested-line); --hand-weight: "nested"; }
+.ts-style-balloons .ts-field--lift-raised > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-lip-x: "0"; --hand-shine: "none"; --hand-volume: "off"; --hand-ink: var(--ts-hand-ink-fine); --hand-weight: "nested"; }
 .ts-style-balloons .ts-field--lift-raised > .ts-volume { display: flex; --vol: "raised"; }
 .ts-surface.ts-live .ts-field.ts-field--lift-raised { background-color: var(--ts-surf-raised-n2-face); }
 .ts-surface.ts-live .ts-field.ts-field--lift-raised > .ts-volume { --vol: "nested"; }

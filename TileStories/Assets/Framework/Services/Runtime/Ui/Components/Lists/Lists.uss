@@ -55,12 +55,9 @@
 
 .ts-row--chosen-plain.ts-row--chosen { background-color: var(--ts-surface); }
 
-.ts-divider--track { background-color: var(--ts-progress-track); }
-.ts-divider--rail { background-color: var(--ts-line); }
-.ts-divider--across.ts-divider--track { height: var(--ts-segment-height); }
-.ts-divider--across.ts-divider--rail { height: var(--ts-timeline-rail); }
-.ts-divider--down.ts-divider--track { width: var(--ts-segment-height); }
-.ts-divider--down.ts-divider--rail { width: var(--ts-timeline-rail); }
+.ts-divider { background-color: var(--ts-divider); border-top-left-radius: var(--ts-divider-width); border-top-right-radius: var(--ts-divider-width); border-bottom-left-radius: var(--ts-divider-width); border-bottom-right-radius: var(--ts-divider-width); }
+.ts-divider--across { height: var(--ts-divider-width); }
+.ts-divider--down { width: var(--ts-divider-width); }
 
 .ts-open-row {
     --ts-open-row-shine: var(--ts-accent-shine);

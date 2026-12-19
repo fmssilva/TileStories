@@ -1,5 +1,6 @@
-// App > 1.2.2 Surfaces (U-CL KIT-U1, AT-263/265): one slider per level-1 face (depth x step, the two tones) plus the n1 glass's blur and
-// saturation, one cell per Theme x Mode like the glass rows; an edit writes the theme asset and its one sheet, so the demo screen follows.
+// App > 1.2.2 Surfaces (U-CL KIT-U1, AT-263/265): one slider per level-1 face plus the n1 glass's blur and saturation, one cell per Theme x
+// Mode; Cell (shared with 1.2.13 Lines, a halo's strength = its glow layer's alpha) writes the asset in one Undo step and regenerates its
+// one sheet, so every screen and the demo follow; Demo opens a level's demo page.
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -53,7 +54,9 @@ namespace TileStories.Editor
             int l = set.lengths.FindIndex(t => t.name == token);
             if (l >= 0) return set.lengths[l].value.value;
             int n = set.numbers.FindIndex(t => t.name == token);
-            return n >= 0 ? set.numbers[n].value : null;
+            if (n >= 0) return set.numbers[n].value;
+            int h = set.shadows.FindIndex(t => t.name == token);
+            return h >= 0 && set.shadows[h].value.layers?.Count > 0 ? set.shadows[h].value.layers[^1].colour.a : null;
         }
 
         public static bool Set(ThemeAsset asset, string style, string mode, string token, float value)
@@ -78,23 +81,46 @@ namespace TileStories.Editor
                 return true;
             }
             int n = set.numbers.FindIndex(t => t.name == token);
-            if (n < 0) return false;
-            var num = set.numbers[n];
-            num.value = value;
-            set.numbers[n] = num;
+            if (n >= 0)
+            {
+                var num = set.numbers[n];
+                num.value = value;
+                set.numbers[n] = num;
+                return true;
+            }
+            return SetGlow(set, token, value);
+        }
+
+        private static bool SetGlow(ThemeTokenSet set, string token, float value)
+        {
+            int h = set.shadows.FindIndex(t => t.name == token);
+            if (h < 0 || !(set.shadows[h].value.layers?.Count > 0)) return false;
+            var shadow = set.shadows[h];
+            var layers = new List<ThemeShadowLayer>(shadow.value.layers);
+            var glow = layers[^1];
+            glow.colour.a = Mathf.Clamp01(value);
+            Color32 c = glow.colour;
+            glow.colourText = "rgba(" + c.r + "," + c.g + "," + c.b + "," + glow.colour.a.ToString("0.##", CultureInfo.InvariantCulture) + ")";
+            glow.colourRole = "";
+            layers[^1] = glow;
+            shadow.value = new ThemeShadow { layers = layers };
+            set.shadows[h] = shadow;
             return true;
         }
 
         [EditorRow(DemoRow)]
-        private static void DrawDemo(EditorPartContext ctx, EditorIndex.Row row)
+        private static void DrawDemo(EditorPartContext ctx, EditorIndex.Row row) => Demo(row, ref _wall, DemoOf, OpenForTest);
+
+        public static void Demo(EditorIndex.Row row, ref string wall, IReadOnlyDictionary<string, ComponentGalleryHarness.Page> demoOf,
+            System.Action<ComponentGalleryHarness.Page> openForTest)
         {
-            string picked = EditorRowDrawers.Choice(row, _wall, row.Options);
-            if (GUILayout.Button("Open the demo screen", EditorStyles.miniButton)) picked = _wall != "" ? _wall : row.Default ?? "normal";
-            if (picked == null || !DemoOf.TryGetValue(picked, out var page)) return;
-            _wall = picked;
-            if (OpenForTest != null)
+            string picked = EditorRowDrawers.Choice(row, wall, row.Options);
+            if (GUILayout.Button("Open the demo screen", EditorStyles.miniButton)) picked = wall != "" ? wall : row.Default ?? "normal";
+            if (picked == null || !demoOf.TryGetValue(picked, out var page)) return;
+            wall = picked;
+            if (openForTest != null)
             {
-                OpenForTest(page);
+                openForTest(page);
                 return;
             }
             EditorApplication.delayCall += () => Open(page);
@@ -123,9 +149,10 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "tone-inverse")]
         [EditorRow(Prefix + "blur")]
         [EditorRow(Prefix + "saturation")]
-        private static void Draw(EditorPartContext ctx, EditorIndex.Row row)
+        private static void Draw(EditorPartContext ctx, EditorIndex.Row row) => Cell(ctx, row, Asset, TokenOf[row.Id], "Surfaces");
+
+        public static void Cell(EditorPartContext ctx, EditorIndex.Row row, ThemeAsset asset, string token, string undoName)
         {
-            var asset = Asset;
             if (asset == null)
             {
                 EditorRowDrawers.Passive(row, "no theme asset");
@@ -137,7 +164,6 @@ namespace TileStories.Editor
             if (Event.current.type == EventType.Layout) LayoutCell[row.Id] = (theme, mode);
             else if (LayoutCell.TryGetValue(row.Id, out var cell)) (theme, mode) = cell;
             string style = table.StyleOf(theme);
-            string token = TokenOf[row.Id];
             var now = Own(asset, style, mode, token);
             if (now == null)
             {
@@ -151,7 +177,7 @@ namespace TileStories.Editor
             EditorGUILayout.LabelField(" ", otherValue == null ? " " : EditorRowDrawers.NameOf(theme) + " - " + EditorRowDrawers.NameOf(other) + ": "
                 + otherValue.Value.ToString("0.##", CultureInfo.InvariantCulture), EditorStyles.miniLabel);
             if (picked == null) return;
-            Undo.RecordObject(asset, "Surfaces: " + row.Name);
+            Undo.RecordObject(asset, undoName + ": " + row.Name);
             if (!Set(asset, style, mode, token, (float)picked.Value)) return;
             asset.ForgetResolvers();
             if (!AssetDatabase.Contains(asset)) return;
@@ -161,7 +187,7 @@ namespace TileStories.Editor
             EditorApplication.delayCall += () =>
             {
                 _regenerate = false;
-                var shipped = Asset;
+                var shipped = asset;
                 if (shipped == null) return;
                 AssetDatabase.SaveAssetIfDirty(shipped);
                 ThemeUssGenerator.Write(shipped);

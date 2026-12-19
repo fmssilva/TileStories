@@ -1,6 +1,6 @@
-// The kit-use guards' rules (G-L raw Label/TextField, G-C a look from C#, G-P a painter, G-H a head outside TsTopBar, G-I an icon outside
-// TsIcon, G-K a kit colour from C#, G-T a look number in kit C#; type lines: only Type.uss sets text type, K3a), counted per file, held to
-// KitUseAllowances. Reads runtime C# of the Framework and apps (LookKit for G-T only); never tests, Editor, Dev or DevTools. Controls: G-B.
+// Kit-use guards (G-L raw Label/TextField, G-C look from C#, G-P painter, G-H head outside TsTopBar, G-I icon outside TsIcon, G-K kit colour,
+// G-T look number in kit C#; type lines, K3a) per runtime file, held to KitUseAllowances; level owners and the demo: no face literal and G-W
+// no line/rim/glint/halo literal (CSS or numbered colour, width const, painter literal; a KeptNumbers name is shape; KIT-U2). Controls: G-B.
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -111,6 +111,28 @@ namespace TileStories.Editor.Tests
             var hits = CssColour.Matches(code).Cast<Match>().Concat(NumberedColour.Matches(bare).Cast<Match>()).Concat(FaceNumber.Matches(bare).Cast<Match>())
                 .Concat(StyleFace.Matches(bare).Cast<Match>());
             return hits.Select(m => (path ?? "") + ": " + m.Value.Trim()).ToList();
+        }
+
+        public static readonly string[] LineOwners =
+        {
+            Kit + "Surfaces/LineRule.cs", Kit + "Surfaces/TsVolume.cs", Kit + "Surfaces/TsGlint.cs", Kit + "Surfaces/GlintRule.cs",
+            Kit + "Surfaces/HandPenRule.cs", Kit + "Surfaces/HandShapeRule.cs", Kit + "Surfaces/TsRoughFrame.cs", Kit + "Surfaces/TsHalo.cs",
+            Kit + "Lists/TsDivider.cs", "Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryLevels.cs",
+        };
+        private static readonly Regex LineNumber = new(
+            @"\b(?:const|static\s+readonly)\s+[^;={}]*?\b(\w*(?:Width|Line|Rim|Glint|Halo|Ring|Outline|Ink|Arc|Fade|Glow|Pool|Brush|Taper|Wobble|Gap|Stroke|Tick)\w*)\s*=\s*[^;]*?(?<![\w.])(?:\d|\.\d)");
+        private static readonly Regex LineStyle = new(@"\.lineWidth\s*=(?!=)\s*(?:-?\d|\.\d)|\.(?:strokeColor|fillColor)\s*=(?!=)\s*Color\.(?!clear\b|white\b|black\b)\w+");
+
+        public static List<string> LineLiterals(string path, string text)
+        {
+            string p = (path ?? "").Replace('\\', '/');
+            var kept = KitUseAllowances.KeptNumbers.TryGetValue(p, out var names) ? names : null;
+            string code = LiteralGuardSpec.StripComments(text ?? "", true);
+            if (kept != null) code = Declaration.Replace(code, m => kept.ContainsKey(m.Groups[1].Value) ? "" : m.Value);
+            string bare = StringLiteral.Replace(code, "\"\"");
+            var hits = CssColour.Matches(code).Cast<Match>().Concat(NumberedColour.Matches(bare).Cast<Match>()).Concat(NamedColour.Matches(bare).Cast<Match>())
+                .Concat(LineStyle.Matches(bare).Cast<Match>()).Concat(LineNumber.Matches(bare).Cast<Match>());
+            return hits.Select(m => p + ": " + m.Value.Trim()).ToList();
         }
 
         public static int IconPictureLines(string path, string text)

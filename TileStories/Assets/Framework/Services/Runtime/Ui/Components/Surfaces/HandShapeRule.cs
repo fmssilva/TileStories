@@ -272,7 +272,6 @@ namespace TileStories.Services
             for (int i = 0; i < N; i++) { var a = P[i]; var b = P[(i + 1) % N]; per += Hyp(b.X - a.X, b.Y - a.Y); }
             double swell = s.Pen?.Swell ?? 1;
             bool pen = s.Pen != null;
-            // Playful's pen draws the mock's line (v12 handPath): a fixed 3 + 7 wobbles and 2 swells a loop.
             double k1 = pen ? 3 : Math.Max(2, Round(per / 170)), k2 = pen ? 7 : Math.Max(3, Round(per / 60)), k3 = pen ? 2 : Math.Max(2, Round(per * swell / 120));
             double m1 = pen ? 0.6 : 0.65, lw = pen && s.W < 60 ? s.Lw * 0.9 : s.Lw;
             var g = new HandCentreLine { C = new double[N][], W = new double[N], Open = new bool[N], Tip = new bool[N], Per = per };
@@ -320,6 +319,7 @@ namespace TileStories.Services
             var geo = new HandGeometry();
             if (s.Shape == HandShapeKind.Brush) { Brush(s, R, geo); return geo; }
             if (s.Shape == HandShapeKind.Line) { HandPenRule.Line(geo, s, R); return geo; }
+            if (HandPenRule.Brushes(s)) { HandPenRule.Brush(geo, s, R); return geo; }
             var G = Centre(s, R);
             var gaps = G.Gaps;
             var ink = Ink(s);

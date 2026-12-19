@@ -1,4 +1,4 @@
-// The Divider: the kit's one line between things, across or down.
+// The Divider: the kit's one line between things, across or down; level 2 (AT-261/272): track and rail wear one look, --ts-divider*.
 using System;
 using UnityEngine.UIElements;
 

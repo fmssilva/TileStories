@@ -375,6 +375,8 @@ namespace TileStories.Editor
             ("style:balloons/mode:light", V12, AT255), ("style:balloons/mode:dark", V12, AT255),
             ("style:glass/mode:light", SurfaceRule.Tokens, SurfaceTokenImport.Note), ("style:glass/mode:dark", SurfaceRule.Tokens, SurfaceTokenImport.Note),
             ("style:balloons/mode:light", SurfaceRule.Tokens, SurfaceTokenImport.Note), ("style:balloons/mode:dark", SurfaceRule.Tokens, SurfaceTokenImport.Note),
+            ("style:glass/mode:light", LineRule.Tokens, SurfaceTokenImport.LineNote), ("style:glass/mode:dark", LineRule.Tokens, SurfaceTokenImport.LineNote),
+            ("style:balloons/mode:light", LineRule.Tokens, SurfaceTokenImport.LineNote), ("style:balloons/mode:dark", LineRule.Tokens, SurfaceTokenImport.LineNote),
             ("knob:accent/marigold/mode:dark", new[] { "--ts-on-accent" }, "AT-253/255 (U-CL V12): Playful dark's ink on the sky accent = the V12d mock's navy"),
             ("mode:light", new[] { "--ts-chevron-light-face", "--ts-chevron-light-alpha" }, AT255), ("mode:dark", new[] { "--ts-chevron-light-face", "--ts-chevron-light-alpha" }, AT255),
             ("style:balloons/mode:dark", new[] { "--ts-accent", "--ts-on-accent" }, "AT-253/261 (U-CL KIT-AUDIT): Playful dark's Selected = the V12d sky #93B5EE, its ink the navy #10173A"),
