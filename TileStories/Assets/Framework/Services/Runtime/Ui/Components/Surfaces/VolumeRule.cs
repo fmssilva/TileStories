@@ -53,6 +53,7 @@ namespace TileStories.Services
     {
         public float X0, X1, X0b, X1b, Y0, Y1;
         public Color Top, Bottom;
+        public float D0, D1, D2, D3;
     }
 
     public static class VolumeRule
@@ -97,6 +98,47 @@ namespace TileStories.Services
             if (s.Inset) InsetBands(s, face, quads);
             else OuterBands(s, face, quads, ground);
             return quads;
+        }
+
+        public static List<VolumeQuad> Bend(List<VolumeQuad> quads, RRect face, float[] edge, float step)
+        {
+            if (edge == null || edge.Length == 0 || step <= 0f || face.H <= 0f) return quads;
+            float E(float x)
+            {
+                float i = Mathf.Clamp(x / step, 0f, edge.Length - 1);
+                int a = Mathf.FloorToInt(i), b = Mathf.Min(a + 1, edge.Length - 1);
+                return Mathf.Lerp(edge[a], edge[b], i - a);
+            }
+            float Drop(float x, float y) => E(x) * Mathf.Clamp01(1f - (y - face.Y) / face.H);
+            int first = System.Array.FindIndex(edge, e => Mathf.Abs(e) > 1e-3f), last = System.Array.FindLastIndex(edge, e => Mathf.Abs(e) > 1e-3f);
+            if (first < 0) return quads;
+            float from = Mathf.Max(0f, (first - 1) * step), to = (last + 1) * step;
+            bool Bent(float l, float r) => r > from && l < to;
+            VolumeQuad Piece(VolumeQuad q, float x0, float x1, float x0b, float x1b)
+            {
+                q.X0 = x0; q.X1 = x1; q.X0b = x0b; q.X1b = x1b;
+                q.D0 = Drop(x0, q.Y0); q.D1 = Drop(x1, q.Y0); q.D2 = Drop(x1b, q.Y1); q.D3 = Drop(x0b, q.Y1);
+                return q;
+            }
+            var bent = new List<VolumeQuad>(quads.Count);
+            foreach (var q in quads)
+            {
+                float left = Mathf.Min(q.X0, q.X0b), right = Mathf.Max(q.X1, q.X1b);
+                if (!Bent(left, right)) { bent.Add(q); continue; }
+                float lo = Mathf.Max(q.X0, q.X0b), hi = Mathf.Min(q.X1, q.X1b);
+                if (hi <= lo) { bent.Add(Piece(q, q.X0, q.X1, q.X0b, q.X1b)); continue; }
+                if (lo > left + 1e-3f) bent.Add(Piece(q, q.X0, lo, q.X0b, lo));
+                float a = Mathf.Clamp(from, lo, hi), z = Mathf.Clamp(to, lo, hi);
+                if (a > lo + 1e-3f) bent.Add(Piece(q, lo, a, lo, a));
+                for (float x = a; x < z - 1e-3f; x += step)
+                {
+                    float end = Mathf.Min(z, x + step);
+                    bent.Add(Piece(q, x, end, x, end));
+                }
+                if (hi > z + 1e-3f) bent.Add(Piece(q, z, hi, z, hi));
+                if (right > hi + 1e-3f) bent.Add(Piece(q, hi, q.X1, hi, q.X1b));
+            }
+            return bent;
         }
 
         public static List<VolumeQuad> Fill(RRect face, Func<float, Color> at)

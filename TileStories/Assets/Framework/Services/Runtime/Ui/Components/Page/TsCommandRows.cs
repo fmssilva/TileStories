@@ -1,4 +1,5 @@
-// The Command rows: an item's two floors of commands (AT-208, MD-475/476): row 1 this item's, a rule, row 2 the ones every item has.
+// The Command rows: an item's two floors of commands (AT-208, MD-475/476): row 1 this item's (a sunk tier), row 2 the ones every item has.
+// KIT-U4A (AT-276/226): no divider, 132 high from --ts-commands-* sizes; the body and the item tier wear their level-4 picks.
 using System;
 using UnityEngine.UIElements;
 
@@ -15,21 +16,33 @@ namespace TileStories.Services
         public TsCommandRows()
         {
             AddToClassList(Block);
+            ComponentPicks.Wear(this, ComponentPicks.CommandsBody);
             Item = Floor("item");
-            Rule = new VisualElement { name = "rule", pickingMode = PickingMode.Ignore };
-            Rule.AddToClassList(Block + "__rule");
-            Add(Rule);
             All = Floor("all");
             Form = Floors;
         }
 
         public VisualElement Item { get; }
-        public VisualElement Rule { get; }
         public VisualElement All { get; }
         public VisualElement ItemFloor => Item.parent;
         public VisualElement AllFloor => All.parent;
 
-        [UxmlAttribute] public string Form { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : Floors; TsParts.Modifier(this, Block, Forms, _form); } }
+        [UxmlAttribute] public string Form { get => _form; set { _form = value == One ? One : Floors;
+ TsParts.Modifier(this, Block, Forms, _form); } }
+
+        public TsProgress Progress { get; private set; }
+
+        public TsProgress ShowProgress(float value)
+        {
+            if (Progress == null)
+            {
+                Progress = new TsProgress("bar", value) { name = "progress" };
+                Progress.AddToClassList(Block + "__progress");
+                Insert(0, Progress);
+            }
+            Progress.Value = value;
+            return Progress;
+        }
 
         public T AddSlot<T>(T command) where T : VisualElement
         {
@@ -51,7 +64,7 @@ namespace TileStories.Services
             var floor = new VisualElement { name = name + "-floor" };
             floor.AddToClassList(Block + "__floor");
             floor.AddToClassList(Block + "__floor--" + name);
-            if (name == "item") TsSurface.Wear(floor, "well", "m", false); else TsParts.Volume(floor);
+            if (name == "item") ComponentPicks.Wear(floor, ComponentPicks.CommandsItem, "m");
             var row = new VisualElement { name = name };
             row.AddToClassList(Block + "__" + name);
             floor.Add(row);

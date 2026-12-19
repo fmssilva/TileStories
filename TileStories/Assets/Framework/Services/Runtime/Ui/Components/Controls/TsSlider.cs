@@ -73,6 +73,7 @@ namespace TileStories.Services
             _pin?.RemoveFromHierarchy();
             _pin = new VisualElement { name = "pin", pickingMode = PickingMode.Ignore };
             _pin.AddToClassList(Block + "__pin");
+            TsSurface.Wear(_pin, ElementPick.Parse("flat chosen"), "s", TsSurface.OkHue);
             _pin.style.left = Length.Percent(Math.Max(0f, Math.Min(1f, pin)) * 100f);
             var words = new TsText(pinWords, "small") { UnityBox = true, pickingMode = PickingMode.Ignore, Weight = "bold" };
             words.AddToClassList(Block + "__pin-words");

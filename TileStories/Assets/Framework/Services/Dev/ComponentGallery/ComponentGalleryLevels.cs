@@ -1,6 +1,6 @@
-// U-CL KIT-U1/U2/U3 (AT-263/272/274/266): the App tab's demo screen at the decided print's places, over the normal, sun or interior wall: level 1
+// U-CL KIT-U1..U4A (AT-263/272/274/266): the App tab's demo screen at the decided print's places, over the normal, sun or interior wall: level 1
 // (surfaces only, lines off), level 2 (the same surfaces with the lines and light LineRule picks, the chosen and CTA marks, the dividers) or
-// level 3 (the level-2 containers holding the kit's real elements: discs in their states, fields, segmented, keys, points, buttons, Azu).
+// level 3 (the kit's real elements: discs, fields, segmented, keys, points, buttons, Azu) or level 4 (the kit's real bars and rows: ComponentGalleryLevel4)
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -26,13 +26,19 @@ namespace TileStories.DevTools
             [Page.DemoLevel3Sun] = new Vector4(1.22f, 0.9f, 0.92f, 0f),
             [Page.DemoLevel3Dark] = new Vector4(0.42f, 0.8f, 1f, 0f),
             [Page.DemoDiscStates] = new Vector4(1f, 1f, 1f, 0f),
+            [Page.DemoLevel4] = new Vector4(1f, 1f, 1f, 0f),
+            [Page.DemoLevel4Sun] = new Vector4(1.22f, 0.9f, 0.92f, 0f),
+            [Page.DemoLevel4Dark] = new Vector4(0.42f, 0.8f, 1f, 0f),
+            [Page.DemoComponents] = new Vector4(1f, 1f, 1f, 0f),
         };
 
-        private static bool _lines, _elements;
+        private static bool _lines, _elements, _components;
 
         public static bool Lines(Page page) => page == Page.DemoLevel2 || page == Page.DemoLevel2Sun || page == Page.DemoLevel2Dark || Elements(page);
 
-        public static bool Elements(Page page) => page == Page.DemoLevel3 || page == Page.DemoLevel3Sun || page == Page.DemoLevel3Dark || page == Page.DemoDiscStates;
+        public static bool Elements(Page page) => page == Page.DemoLevel3 || page == Page.DemoLevel3Sun || page == Page.DemoLevel3Dark || page == Page.DemoDiscStates || Components(page);
+
+        public static bool Components(Page page) => page == Page.DemoLevel4 || page == Page.DemoLevel4Sun || page == Page.DemoLevel4Dark || page == Page.DemoComponents;
 
         public static bool Shows(Page page) => Walls.ContainsKey(page);
 
@@ -40,7 +46,8 @@ namespace TileStories.DevTools
         {
             _lines = Lines(page);
             _elements = Elements(page);
-            var screen = new VisualElement { name = _elements ? "level3" : _lines ? "level2" : "level1" };
+            _components = Components(page);
+            var screen = new VisualElement { name = _components ? "level4" : _elements ? "level3" : _lines ? "level2" : "level1" };
             Place(screen, 0f, 0f, Width, Height);
             screen.AddToClassList(ComponentGalleryHarness.FixedClass);
             var world = new TsGlassSource { name = "wall" };
@@ -48,7 +55,8 @@ namespace TileStories.DevTools
             screen.Add(world);
             if (wall != null) world.Show(wall, Placement(wall), Walls[page]);
 
-            screen.Add(Top());
+            if (page == Page.DemoComponents) return ComponentGalleryLevel4.Parts(screen);
+            if (!_components) screen.Add(Top());
             if (page == Page.DemoDiscStates) return DiscStates(screen);
             if (_elements) return Level3(screen);
             screen.Add(Disc(SurfaceStep.N2, 12f, 14f, 42f));
@@ -66,29 +74,45 @@ namespace TileStories.DevTools
 
         private static VisualElement Level3(VisualElement screen)
         {
-            screen.Add(At(Element(new TsIconButton("close"), "top-close"), 12f, 14f));
-            screen.Add(At(new TsText("The Ribeira Palace", "title") { name = "top-title" }, 66f, 22f));
-            screen.Add(At(Element(new TsIconButton("map"), "top-map"), 286f, 14f));
-            screen.Add(At(Element(new TsIconButton("down"), "top-more"), 336f, 14f));
-            var search = new TsField("search", "Search or ask") { name = "search", Context = "chrome" };
-            screen.Add(At(search, 10f, 72f, 268f));
-            screen.Add(At(Element(new TsIconButton("gear"), "settings"), 288f, 73f));
-            screen.Add(At(Element(new TsIconButton("scan"), "scan"), 336f, 73f));
+            if (_components) screen.Add(ComponentGalleryLevel4.TopBar(Width));
+            else
+            {
+                screen.Add(At(Element(new TsIconButton("close"), "top-close"), 12f, 14f));
+                screen.Add(At(new TsText("The Ribeira Palace", "title") { name = "top-title" }, 66f, 22f));
+                screen.Add(At(Element(new TsIconButton("map"), "top-map"), 286f, 14f));
+                screen.Add(At(Element(new TsIconButton("down"), "top-more"), 336f, 14f));
+                var search = new TsField("search", "Search or ask") { name = "search", Context = "chrome" };
+                screen.Add(At(search, 10f, 72f, 268f));
+                screen.Add(At(Element(new TsIconButton("gear"), "settings"), 288f, 73f));
+                screen.Add(At(Element(new TsIconButton("scan"), "scan"), 336f, 73f));
+            }
 
-            var panel = Box(SurfaceDepth.Raised, SurfaceStep.Auto, "l", 8f, 136f, 374f, 432f, "panel");
-            panel.Add(At(new TsText("— Media", "eyebrow") { name = "panel-title" }, 18f, 14f));
-            var filters = Box(SurfaceDepth.Raised, SurfaceStep.Auto, "l", 8f, 40f, 358f, 382f, "filters");
-            panel.Add(filters);
-            filters.Add(At(new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { name = "segmented" }, 10f, 10f, 188f));
+            var kit = _components ? new TsFilterPanel("— Media") { name = "panel" } : null;
+            var panel = kit ?? Box(SurfaceDepth.Raised, SurfaceStep.Auto, "l", 8f, 136f, 374f, 432f, "panel");
+            if (kit != null) At(kit, 8f, 136f, 374f);
+            else panel.Add(At(new TsText("— Media", "eyebrow") { name = "panel-title" }, 18f, 14f));
+            var filters = kit?.Inner ?? Box(SurfaceDepth.Raised, SurfaceStep.Auto, "l", 8f, 40f, 358f, 382f, "filters");
+            if (kit == null) panel.Add(filters);
+            var segmented = new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { name = "segmented" };
             var all = new TsField("button") { name = "field", Lead = "All", Rest = " · 12", Open = true };
-            filters.Add(At(all, 230f, 10f, 118f));
+            if (kit != null)
+            {
+                segmented.style.width = 188f;
+                all.style.width = 118f;
+                kit.SetHead(segmented, all);
+            }
+            else
+            {
+                filters.Add(At(segmented, 10f, 10f, 188f));
+                filters.Add(At(all, 230f, 10f, 118f));
+            }
             string[] kinds = { "grid", "model3d", "turn3d", "film", "compare" };
             string[] kindWords = { "All", "3D", "360°", "Animations", "Then & now" };
             float[] kindX = { 16f, 74f, 132f, 200f, 278f };
             for (int i = 0; i < kinds.Length; i++)
             {
                 var kind = Element(new TsIconButton(kinds[i], "glass", "s") { Label = kindWords[i], Light = true, Selected = i == 0 }, i == 0 ? "kind-chosen" : "kind");
-                filters.Add(At(kind, kindX[i], 66f));
+                if (kit == null) filters.Add(At(kind, kindX[i], 66f));
             }
 
             var well = Box(SurfaceDepth.Sunk, SurfaceStep.Auto, "l", 10f, 124f, 338f, 196f, "timeline");
@@ -116,10 +140,18 @@ namespace TileStories.DevTools
                 day.Add(Word(hours[i], 322f * hourAt[i] / 100f, 58f, hourAt[i] == 37f));
             }
             well.Add(day);
-            filters.Add(well);
-            filters.Add(At(new TsButton("Story order", "glass", "s") { Icon = "order", name = "order" }, 10f, 332f));
-            filters.Add(At(new TsText("12 shown", "small") { name = "count" }, 236f, 342f));
-            filters.Add(At(Element(new TsChevron(TsChevron.Up, TsChevron.Secondary), "chevron"), 312f, 332f));
+            if (kit != null)
+            {
+                kit.SetBody(ComponentGalleryLevel4.Rows(kinds, kindWords, eras, years));
+                kit.SetFoot(new TsButton("Story order", "glass", "s") { Icon = "order", name = "order" }, "12 shown");
+            }
+            else
+            {
+                filters.Add(well);
+                filters.Add(At(new TsButton("Story order", "glass", "s") { Icon = "order", name = "order" }, 10f, 332f));
+                filters.Add(At(new TsText("12 shown", "small") { name = "count" }, 236f, 342f));
+                filters.Add(At(Element(new TsChevron(TsChevron.Up, TsChevron.Secondary), "chevron"), 312f, 332f));
+            }
             screen.Add(panel);
 
             var notice = Tone(SurfaceTone.Inverse, 10f, 580f, 370f, 62f, "notice");
@@ -137,6 +169,11 @@ namespace TileStories.DevTools
             live.Add(At(Element(new TsChevron(TsChevron.Up, TsChevron.Secondary), "live-chevron"), 322f, 15f));
             screen.Add(live);
 
+            if (_components)
+            {
+                screen.Add(ComponentGalleryLevel4.CardBar(10f, 782f - ComponentGalleryLevel4.BarRoom, 370f, 3));
+                return screen;
+            }
             var bar = Box(SurfaceDepth.Raised, SurfaceStep.N1, "round", 10f, 782f, 370f, 56f, "navbar");
             bar.Add(At(new TsAvatarButton(AvatarBadgeRule.S) { name = "nav-guide", BadgeShown = false }, 7f, 9f));
             string[] items = { "info", "sources", "image", "star", "pin" };

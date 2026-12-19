@@ -115,6 +115,12 @@ namespace TileStories.Services
             return 0f;
         }
 
+        public bool Carries
+        {
+            get => ClassListContains(Block + "--carries");
+            set { EnableInClassList(Block + "--carries", value); _fade.style.display = value ? DisplayStyle.None : StyleKeyword.Null; TsSurface.Off(this, value); }
+        }
+
         [UxmlAttribute] public string Surface { get => _surface; set { _surface = Array.IndexOf(Surfaces, value) >= 0 ? value : Gradient; Show(); } }
         [UxmlAttribute] public string Side { get => _side; set { _side = Array.IndexOf(Sides, value) >= 0 ? value : Top; TsParts.Modifier(this, Block, Sides, _side); Paint(); } }
 

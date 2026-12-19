@@ -129,7 +129,7 @@ namespace TileStories.Services
             var origin = new Vector2(-b.borderLeftWidth, -b.borderTopWidth);
             if (Volume() is { Outline: { } outline } volume) Outline(mgc, volume, outline);
             if (shape.State is { } state) State(mgc, state, origin);
-            foreach (var line in shape.Lines) Line(mgc, line, origin, _line);
+            foreach (var line in shape.Lines) Line(mgc, line, origin, _line, null, Volume() is { Bent: true } bent ? bent : null);
             foreach (var arc in shape.Arcs) Arc(mgc, arc, origin);
             if (Volume()?.Pick is { Halo: HaloKind.Cta } && ThemeController.IsPlayful(this)) Ticks(mgc, origin + new Vector2(host.layout.width, 0f));
             if (_spec.Halo.a > 0f && _spec.HaloSize > 0f)
@@ -138,11 +138,17 @@ namespace TileStories.Services
             foreach (var stroke in shape.Strokes) Stroke(mgc, stroke, origin);
         }
 
-        private static void Line(MeshGenerationContext mgc, GlintLine line, Vector2 o, Color colour, Color? middle = null)
+        private static void Line(MeshGenerationContext mgc, GlintLine line, Vector2 o, Color colour, Color? middle = null, TsVolume bent = null)
         {
             var xs = new System.Collections.Generic.List<float>();
             if (line.Fade != null) foreach (var stop in line.Fade) xs.Add(Mathf.Clamp01(stop.x));
             if (xs.Count == 0) { xs.Add(0f); xs.Add(1f); }
+            float span = line.X1 - line.X0;
+            if (bent != null && span > 0f)
+            {
+                for (float x = 0f; x < 1f; x += bent.EdgeStep / span) if (!xs.Contains(x)) xs.Add(x);
+                xs.Sort();
+            }
             if (middle != null && !xs.Contains(0.5f)) { xs.Add(0.5f); xs.Sort(); }
             float y0 = o.y + Mathf.Max(0f, line.Y), y1 = y0 + Mathf.Max(0.5f, line.Width);
             var verts = new Vertex[xs.Count * 2];
@@ -152,8 +158,9 @@ namespace TileStories.Services
                 float x = o.x + Mathf.Lerp(line.X0, line.X1, xs[i]);
                 var c = middle is { } m ? Color.Lerp(colour, m, 1f - Mathf.Abs(xs[i] - 0.5f) * 4f) : colour;
                 c.a *= line.Alpha * GlintRule.StopAt(line.Fade, xs[i]);
-                verts[i * 2] = new Vertex { position = new Vector3(x, y0, Vertex.nearZ), tint = c };
-                verts[i * 2 + 1] = new Vertex { position = new Vector3(x, y1, Vertex.nearZ), tint = c };
+                float drop = bent != null ? bent.EdgeAt(x - o.x) : 0f;
+                verts[i * 2] = new Vertex { position = new Vector3(x, y0 + drop, Vertex.nearZ), tint = c };
+                verts[i * 2 + 1] = new Vertex { position = new Vector3(x, y1 + drop, Vertex.nearZ), tint = c };
             }
             for (int i = 0; i < xs.Count - 1; i++)
             {
@@ -214,7 +221,7 @@ namespace TileStories.Services
         {
             bool linear = QualitySettings.activeColorSpace == ColorSpace.Linear;
             var drawn = linear && volume.Composite.a > 0f ? VolumeRule.OverGround(outline, volume.Composite) : outline;
-            Emit(mgc, VolumeRule.Bands(drawn, volume.Face()));
+            Emit(mgc, volume.Follow(VolumeRule.Bands(drawn, volume.Face())));
         }
 
         private void Ticks(MeshGenerationContext mgc, Vector2 corner)
@@ -241,6 +248,11 @@ namespace TileStories.Services
         private static void Emit(MeshGenerationContext mgc, System.Collections.Generic.List<VolumeQuad> quads)
         {
             if (quads.Count == 0) return;
+            if (quads.Count > TsVolume.MaxQuads)
+            {
+                for (int i = 0; i < quads.Count; i += TsVolume.MaxQuads) Emit(mgc, quads.GetRange(i, Mathf.Min(TsVolume.MaxQuads, quads.Count - i)));
+                return;
+            }
             var mesh = mgc.Allocate(quads.Count * 4, quads.Count * 6);
             var verts = new Vertex[quads.Count * 4];
             var idx = new ushort[quads.Count * 6];
@@ -248,10 +260,10 @@ namespace TileStories.Services
             {
                 var q = quads[i];
                 int v = i * 4, k = i * 6;
-                verts[v] = new Vertex { position = new Vector3(q.X0, q.Y0, Vertex.nearZ), tint = q.Top };
-                verts[v + 1] = new Vertex { position = new Vector3(q.X1, q.Y0, Vertex.nearZ), tint = q.Top };
-                verts[v + 2] = new Vertex { position = new Vector3(q.X1b, q.Y1, Vertex.nearZ), tint = q.Bottom };
-                verts[v + 3] = new Vertex { position = new Vector3(q.X0b, q.Y1, Vertex.nearZ), tint = q.Bottom };
+                verts[v] = new Vertex { position = new Vector3(q.X0, q.Y0 + q.D0, Vertex.nearZ), tint = q.Top };
+                verts[v + 1] = new Vertex { position = new Vector3(q.X1, q.Y0 + q.D1, Vertex.nearZ), tint = q.Top };
+                verts[v + 2] = new Vertex { position = new Vector3(q.X1b, q.Y1 + q.D2, Vertex.nearZ), tint = q.Bottom };
+                verts[v + 3] = new Vertex { position = new Vector3(q.X0b, q.Y1 + q.D3, Vertex.nearZ), tint = q.Bottom };
                 idx[k] = (ushort)v; idx[k + 1] = (ushort)(v + 1); idx[k + 2] = (ushort)(v + 2);
                 idx[k + 3] = (ushort)v; idx[k + 4] = (ushort)(v + 2); idx[k + 5] = (ushort)(v + 3);
             }

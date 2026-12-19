@@ -23,12 +23,12 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheTopBar_CapsuleAndPinnedGround_AreSurfaceKinds_NoOwnGlow()
+        public void TheTopBar_TopBandAndPinnedGround_AreLevel1Surfaces_NoCapsule_NoOwnGlow()
         {
             var top = new TsTopBar(null, null, null);
-            Assert.IsTrue(top.ClassListContains(TsSurface.Block), "the bar wears a kit surface");
-            Assert.AreEqual("bar", TsSurface.KindOf(top), "the capsule's face = the surface's bar kind");
-            Assert.IsTrue(top.ClassListContains(TsSurface.Block + "--off"), "a plain row paints no face");
+            Assert.IsTrue(top.ClassListContains(TsSurface.Block + "--off"), "a plain row paints no face of its own");
+            Assert.IsNotNull(top.Q(className: TsTopBar.TopBandClass), "the top band is a child");
+            Assert.IsTrue(top.Q(className: TsTopBar.TopBandClass).ClassListContains(TsSurface.TopClass), "it wears level 1's top band");
             top.Form = TsTopBar.Pinned;
             Assert.AreEqual("sheet", TsSurface.KindOf(top), "the pinned ground = the surface's sheet kind");
             Assert.IsFalse(top.ClassListContains(TsSurface.Block + "--off"));
@@ -83,10 +83,10 @@ namespace TileStories.Editor.Tests
         public void TheSubRow_PlatesAreSurfaces_AndItsKeysAreThePeriodHeadsKey()
         {
             var row = new SubRowView();
-            Assert.AreEqual("bar", TsSurface.KindOf(row.Q(className: SubRowView.Block + "__row")), "the row plate");
-            Assert.AreEqual("well", TsSurface.KindOf(row.Periods), "the period well");
-            var inner = row.AddInner("1700s").parent;
-            Assert.AreEqual("nested", TsSurface.KindOf(inner), "the inner plate");
+            Assert.IsTrue(ComponentPicks.IsPick(ComponentPicks.SubRowBody) && ComponentPicks.IsPick(ComponentPicks.SubRowWell) && ComponentPicks.IsPick(ComponentPicks.SubRowDay), "the three plates are level-4 picks");
+            Assert.AreEqual("", TsSurface.KindOf(row.Q(className: SubRowView.Block + "__row")), "the row plate: no legacy kind");
+            Assert.AreEqual("", TsSurface.KindOf(row.Periods), "the period well: no legacy kind");
+            row.AddInner("1700s");
             var key = row.AddPeriodKey("1700");
             var head = new TsPeriodHead("1700", "Baroque", "3");
             Assert.IsTrue(key.ClassListContains(TsPeriodKey.Block), "the row's key is the one period key");

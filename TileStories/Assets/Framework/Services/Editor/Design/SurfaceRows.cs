@@ -126,7 +126,7 @@ namespace TileStories.Editor
             EditorApplication.delayCall += () => Open(page);
         }
 
-        private static void Open(ComponentGalleryHarness.Page page)
+        public static void Open(ComponentGalleryHarness.Page page)
         {
             var harness = Object.FindFirstObjectByType<ComponentGalleryHarness>();
             if (harness == null && !EditorApplication.isPlaying && EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())

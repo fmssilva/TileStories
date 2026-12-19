@@ -42,6 +42,7 @@ namespace TileStories.Editor
             [Prefix + "disc-m"] = "--ts-disc-m",
             [Prefix + "disc-l"] = "--ts-disc-l",
             [Prefix + "disc-label-gap"] = "--ts-disc-label-gap",
+            [Prefix + "disc-point"] = "--ts-disc-point",
             [Prefix + "light-icon-stroke"] = "--ts-disc-light-icon-stroke",
         };
 
@@ -91,6 +92,7 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "disc-m")]
         [EditorRow(Prefix + "disc-l")]
         [EditorRow(Prefix + "disc-label-gap")]
+        [EditorRow(Prefix + "disc-point")]
         [EditorRow(Prefix + "light-icon-stroke")]
         private static void DrawMeasure(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Cell(ctx, row, Asset, MeasureOf[row.Id], "Elements");
 
@@ -146,16 +148,16 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "badge")]
         [EditorRow(Prefix + "progress-track")]
         [EditorRow(Prefix + "progress-fill")]
-        private static void DrawPick(EditorPartContext ctx, EditorIndex.Row row)
+        private static void DrawPick(EditorPartContext ctx, EditorIndex.Row row) => PickCell(ctx, row, Asset, TokenOf(row.Id), "Elements");
+
+        public static void PickCell(EditorPartContext ctx, EditorIndex.Row row, ThemeAsset asset, string token, string undoName)
         {
-            var asset = Asset;
             if (asset == null)
             {
                 EditorRowDrawers.Passive(row, "no theme asset");
                 return;
             }
             var (theme, mode, style) = Scope(ctx, row, asset);
-            string token = TokenOf(row.Id);
             string now = OwnPick(asset, style, mode, token);
             if (now == null)
             {
@@ -166,7 +168,7 @@ namespace TileStories.Editor
             string marks = MarksOf(now);
             EditorGUILayout.LabelField(" ", marks == "" ? "lines: as the surface" : "lines: " + marks, EditorStyles.miniLabel);
             if (picked == null || picked == SurfaceOf(now)) return;
-            Undo.RecordObject(asset, "Elements: " + row.Name);
+            Undo.RecordObject(asset, undoName + ": " + row.Name);
             if (!SetSurface(asset, style, mode, token, picked)) return;
             asset.ForgetResolvers();
             ButtonStates.Restyle();

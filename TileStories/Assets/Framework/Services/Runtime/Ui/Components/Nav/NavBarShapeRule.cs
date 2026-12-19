@@ -35,6 +35,15 @@ namespace TileStories.Services
         public static float BumpX(float centre, float width, float discRadius) =>
             width < discRadius * 2f ? width * 0.5f : Mathf.Clamp(centre, discRadius, width - discRadius);
 
+        public static float CradleX(float centre, float width, float crest, float corner, float gap)
+        {
+            float margin = Mathf.Max(0f, crest) + Mathf.Max(0f, corner) * CornerKeep + Mathf.Max(0f, gap);
+            return width < margin * 2f ? width * 0.5f : Mathf.Clamp(centre, margin, width - margin);
+        }
+
+        public const float CornerKeep = 0.55f;
+        public const float CornerRoom = 0.8f;
+
         public static float BellHeight(float discRadius) => Mathf.Max(0f, discRadius);
 
         public static float EdgeRise(float depth, float discRadius, float gap)
@@ -201,7 +210,8 @@ namespace TileStories.Services
         private static Side Shoulder(float room, float wanted, float radius, float reach, float cos)
         {
             float least = reach * cos;
-            float corner = room - radius >= least ? radius : Mathf.Clamp(room - least, Mathf.Min(radius, room * 0.5f), radius);
+            float floor = Mathf.Min(radius * CornerKeep, room * CornerRoom);
+            float corner = room - radius >= least ? radius : Mathf.Clamp(room - least, floor, radius);
             float span = Mathf.Max(0f, Mathf.Min(wanted, room - corner));
             float reachHere = cos > 0f ? Mathf.Min(reach, 0.5f * span / cos) : reach;
             float handle = Mathf.Max(0f, span - reachHere * cos) * ShoulderEase;

@@ -86,20 +86,35 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void OverAPicture_LargeShowsNoTitle_TheRowFormFloatsAsTheCapsule()
+        public void OverAPicture_LargeShowsNoTitle_TheRowStaysOnTheTopBand_NoCapsule()
         {
             var bar = Bar();
             bar.SetTitle("The royal procession");
             bar.OverMedia = true;
-            Assert.IsTrue(bar.ClassListContains(TsTopBar.CapsuleClass), "row: the capsule (AT-111)");
+            Assert.IsFalse(bar.ClassListContains("ts-topbar--capsule"), "row: no capsule (KIT-U4A, AT-273)");
+            Assert.AreEqual(DisplayStyle.Flex, bar.TopBand.style.display.value, "row: the full-width top band");
+            Assert.IsTrue(bar.TopBand.ClassListContains(TsSurface.TopClass), "the band is level 1's top surface");
+            Assert.IsNull(bar.Q("ts-topbar-line"), "no foot line (Q1)");
             foreach (string form in new[] { TsTopBar.Large })
             {
                 bar.Form = form;
-                Assert.IsFalse(bar.ClassListContains(TsTopBar.CapsuleClass), form + ": no capsule");
                 Assert.AreEqual(DisplayStyle.None, bar.Title.style.display.value, form + ": no title in the row");
                 Assert.AreEqual(DisplayStyle.None, bar.Q("ts-topbar-large").style.display.value, form + ": no title under it");
-                Assert.IsTrue(bar.Close.OverMedia, form + ": the dark discs");
+                Assert.IsFalse(bar.Close.OverMedia, form + ": the level-3 discs on the band");
             }
+            bar.Form = TsTopBar.InPanel;
+            Assert.AreEqual(DisplayStyle.None, bar.TopBand.style.display.value, "in a panel: no band");
+        }
+
+        [Test]
+        public void Search_HoldsTheField_ABareFilter_AndAtMostTwoDiscs()
+        {
+            var bar = Bar();
+            var field = new TsField("search", "Search or ask");
+            var row = bar.Search(field, () => { }, "Filters", new VisualElement[] { TsTopBar.Slot("gear"), TsTopBar.Slot("scan"), TsTopBar.Slot("mic") });
+            Assert.AreEqual(bar.IndexOf(bar.Bar) + 1, bar.IndexOf(row), "under the bar's row");
+            Assert.AreEqual(3, row.childCount, "the field and 2 discs");
+            Assert.AreEqual("plain", bar.FilterTool.Kind, "the filter is a bare icon (no disc)");
         }
 
         [Test]

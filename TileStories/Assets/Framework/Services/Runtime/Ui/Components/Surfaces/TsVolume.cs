@@ -2,6 +2,7 @@
 // gradient and sunk layers, and its level-2 outline, chosen ring and halos from LineRule), painted past its parent's box, each alpha set
 // for Unity's linear blend against what lies under it. It hands the pick's brush weight to the sibling hand line and its light to the glint.
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -309,9 +310,47 @@ namespace TileStories.Services
             Emit(mgc, inset, null);
         }
 
+        public void Bend(float[] edge, float step)
+        {
+            _edge = edge != null && System.Array.Exists(edge, e => Mathf.Abs(e) > 1e-3f) ? edge : null;
+            _edgeStep = step;
+            if (parent != null) foreach (var g in parent.hierarchy.Children().OfType<TsGlint>()) g.MarkDirtyRepaint();
+            MarkDirtyRepaint();
+        }
+
+        public bool Bent => _edge != null;
+
+        public float EdgeStep => _edgeStep;
+
+        public float EdgeAt(float x)
+        {
+            if (_edge == null) return 0f;
+            float i = Mathf.Clamp(x / _edgeStep, 0f, _edge.Length - 1);
+            int a = Mathf.FloorToInt(i), b = Mathf.Min(a + 1, _edge.Length - 1);
+            return Mathf.Lerp(_edge[a], _edge[b], i - a);
+        }
+
+        public List<VolumeQuad> Follow(List<VolumeQuad> quads) => _edge != null ? VolumeRule.Bend(quads, Face(), _edge, _edgeStep) : quads;
+
+        private float[] _edge;
+        private float _edgeStep = 2f;
+
         private void Emit(MeshGenerationContext mgc, List<VolumeQuad> quads, Texture texture)
         {
+            quads = Follow(quads);
             if (quads.Count == 0) return;
+            if (quads.Count > MaxQuads)
+            {
+                for (int i = 0; i < quads.Count; i += MaxQuads) EmitPart(mgc, quads.GetRange(i, Mathf.Min(MaxQuads, quads.Count - i)), texture);
+                return;
+            }
+            EmitPart(mgc, quads, texture);
+        }
+
+        internal const int MaxQuads = 16000;
+
+        private void EmitPart(MeshGenerationContext mgc, List<VolumeQuad> quads, Texture texture)
+        {
             var mesh = texture != null ? mgc.Allocate(quads.Count * 4, quads.Count * 6, texture) : mgc.Allocate(quads.Count * 4, quads.Count * 6);
             var verts = new Vertex[quads.Count * 4];
             var idx = new ushort[quads.Count * 6];
@@ -321,10 +360,10 @@ namespace TileStories.Services
                 var q = quads[i];
                 Color32 t = q.Top, bt = q.Bottom;
                 int v = i * 4;
-                verts[v] = Corner(q.X0, q.Y0, t, source);
-                verts[v + 1] = Corner(q.X1, q.Y0, t, source);
-                verts[v + 2] = Corner(q.X1b, q.Y1, bt, source);
-                verts[v + 3] = Corner(q.X0b, q.Y1, bt, source);
+                verts[v] = Corner(q.X0, q.Y0 + q.D0, t, source);
+                verts[v + 1] = Corner(q.X1, q.Y0 + q.D1, t, source);
+                verts[v + 2] = Corner(q.X1b, q.Y1 + q.D2, bt, source);
+                verts[v + 3] = Corner(q.X0b, q.Y1 + q.D3, bt, source);
                 int k = i * 6;
                 idx[k] = (ushort)v; idx[k + 1] = (ushort)(v + 1); idx[k + 2] = (ushort)(v + 2);
                 idx[k + 3] = (ushort)v; idx[k + 4] = (ushort)(v + 2); idx[k + 5] = (ushort)(v + 3);

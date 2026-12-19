@@ -44,7 +44,6 @@ namespace TileStories.Tests
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
         }
 
-        // AT-261 (U-CL KIT-AUDIT): every demo page x4 with its kit elements' rects, for the ontology's Unity crops
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_KitAudit([Values("before", "after", "demo")] string run)
         {
@@ -84,18 +83,14 @@ namespace TileStories.Tests
                 Assert.IsNotNull(row, where + ": precondition: the Media kinds' Sub-row");
                 Assert.AreEqual(DisplayStyle.Flex, row.SecondRow.resolvedStyle.display, where + ": precondition: the row shows");
                 Assert.AreEqual(4, row.Kinds.Count, where + ": precondition: Gallery, Then & now, 3D, 360°");
-                Assert.IsTrue(row.Kinds.All(k => k.Face == "round"), where + ": the kinds are r11's round discs");
+                Assert.IsTrue(row.Kinds.All(k => k.Face == "" && k.Light), where + ": the kinds are level-3 light discs (KIT-U4A)");
                 if (look < 2) Assert.Greater(row.Arc.Drawn, 0f, where + ": Premium draws its top line with the one line part");
                 var close = row.Chevron;
                 Assert.AreEqual(TsChevron.Secondary, close.Form, where + ": the Secondary chevron (AT-75)");
                 var disc = close.Q(className: TsIconButton.Block + "__disc");
                 Assert.IsNotNull(disc, where + ": precondition: its disc");
                 Assert.AreEqual(1f, close.resolvedStyle.opacity, 0.01f, where + ": the ⌄ clearly there, its glyph whole (d06)");
-                Assert.Less(disc.resolvedStyle.backgroundColor.a, 1f, where + ": its disc the light glass, never opaque (DC-89)");
-                Assert.Greater(disc.resolvedStyle.borderTopWidth, 0f, where + ": the thin glass disc's hairline (d06)");
-                float alpha = 0f;
-                Assert.IsTrue(ThemeController.TryResolverFor(row, out var theme) && theme.TryNumber("--ts-subrow-close-alpha", out alpha), where + ": precondition: the ⌄'s alpha token");
-                Assert.AreEqual(alpha, disc.resolvedStyle.borderTopColor.a, 0.02f, where + ": its ring the line's ink at the row's alpha (DC-89, d06)");
+                Assert.IsTrue(disc.ClassListContains(TsSurface.Level + "--light"), where + ": its disc the level-3 light disc (KIT-U4A: the chevron sits on the line as a light disc, AT-277)");
                 var c = disc.worldBound.center;
                 float top = row.SecondRow.worldBound.yMin, half = disc.worldBound.height / 2f;
                 Assert.Greater(half, 0f, where + ": precondition: the disc laid out");

@@ -1,6 +1,6 @@
 // Kit-use guards (G-L raw Label/TextField, G-C look from C#, G-P painter, G-H head outside TsTopBar, G-I icon outside TsIcon, G-K kit colour,
 // G-T look number in kit C#; type lines, K3a) per runtime file, held to KitUseAllowances; level owners and the demo: no face literal and G-W
-// no line/rim/glint/halo literal (KIT-U2); element owners G-E no face or edge colour of their own (KIT-U3). Controls: G-B.
+// no line/rim/glint/halo literal (KIT-U2); element and component owners G-E no face or edge colour of their own (KIT-U3/U4A). Controls: G-B.
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -144,7 +144,7 @@ namespace TileStories.Editor.Tests
         };
         public static readonly string[] ElementKeptRules =
         {
-            "tone-system", "focus", "--error", "__pin", "seg--list", "face-seal", "face-round", "icon-disc",
+            "tone-system", "focus", "--error", "seg--list", "icon-disc",
         };
         private static readonly Regex ElementClass = new(@"\.ts-(?:btn|ibtn|field|seg|switch|slider|chip(?!row))(?:\b|__|--)");
         private static readonly Regex ElementColourLine = new(@"(?:^|;|\{)\s*(background-color|border(?:-(?:top|right|bottom|left))?-color):(?!\s*var\(--ts-clear\))\s*[^;}]+");
@@ -164,6 +164,46 @@ namespace TileStories.Editor.Tests
             }
             string code = StringLiteral.Replace(LiteralGuardSpec.StripComments(text ?? "", true), "\"\"");
             return ElementPaint.Matches(code).Cast<Match>().Select(m => p + ": " + m.Value.Trim()).ToList();
+        }
+
+        public static readonly string[] ComponentOwners =
+        {
+            Kit + "Page/TsTopBar.cs", Kit + "Nav/TsFilterPanel.cs", Kit + "Nav/SubRowView.cs",
+            Kit + "Page/TsCommandRows.cs", Kit + "Mini/TsTransport.cs", Kit + "Nav/TsNavBar.cs",
+            Kit + "Page/Page.uss", Kit + "Nav/Nav.uss", Kit + "Mini/Mini.uss",
+        };
+        private static readonly Regex ComponentClass = new(@"\.ts-(?:topbar|filters|subrow|commands|transport|navbar)(?:\b|__|--)");
+        private static readonly Regex ComponentLookLine = new(
+            @"(?:^|;|\{)\s*(background-color|border(?:-(?:top|right|bottom|left))?-color|-unity-background-image-tint-color|opacity|border(?:-(?:top|right|bottom|left))?-width)\s*:\s*([^;}]+)");
+        private static readonly Regex ComponentFreeValue = new(@"^(?:var\(--ts-clear\)|0(?:px)?|1)$");
+        private static readonly Regex ComponentPaint = new(
+            @"\bKitPaint\.Face\s*\(|\bstyle\.(?:backgroundColor|border(?:Top|Right|Bottom|Left)?Color|unityBackgroundImageTintColor)\s*=(?!=)"
+            + @"|\bstyle\.opacity\s*=(?!=)\s*(?!(?:0|1)[fF]?\s*;)(?:-?\d|\.\d)|\.(?:fillColor|strokeColor)\s*=(?!=)");
+
+        public static List<string> ComponentLooks(string path, string text)
+        {
+            string p = (path ?? "").Replace('\\', '/');
+            if (p.EndsWith(".uss"))
+            {
+                string sheet = Regex.Replace(text ?? "", @"/\*.*?\*/", "", RegexOptions.Singleline);
+                return Rule.Matches(sheet).Cast<Match>()
+                    .Where(r => r.Groups[1].Value.Split(',').Any(s => ComponentClass.IsMatch(s)))
+                    .SelectMany(r => ComponentLookLine.Matches("{" + r.Groups[2].Value).Cast<Match>()
+                        .Where(m => !IsComponentFree(m.Groups[1].Value, m.Groups[2].Value.Trim()))
+                        .Select(m => p + ": " + r.Groups[1].Value.Trim() + " { " + m.Value.Trim(' ', ';', '{', '\n', '\r', '\t') + " }"))
+                    .ToList();
+            }
+            string code = LiteralGuardSpec.StripComments(text ?? "", true);
+            string bare = StringLiteral.Replace(code, "\"\"");
+            var hits = ComponentPaint.Matches(bare).Cast<Match>().Concat(CssColour.Matches(code).Cast<Match>())
+                .Concat(NumberedColour.Matches(bare).Cast<Match>()).Concat(NamedColour.Matches(bare).Cast<Match>()).Concat(FaceNumber.Matches(bare).Cast<Match>());
+            return hits.Select(m => p + ": " + m.Value.Trim()).ToList();
+        }
+
+        private static bool IsComponentFree(string property, string value)
+        {
+            if (ComponentFreeValue.IsMatch(value) && (value.StartsWith("var(") || !property.EndsWith("color"))) return true;
+            return !property.EndsWith("color") && value.StartsWith("var(");
         }
 
         public static int IconPictureLines(string path, string text)

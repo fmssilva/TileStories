@@ -240,9 +240,9 @@ namespace TileStories.Services
         public TsIconButton AskTool => _ask;
         public bool SendShown => _ask != null && FieldLinesRule.SendShown(Value);
 
-        public TsIconButton AddTool(string icon, string aria, Action clicked = null)
+        public TsIconButton AddTool(string icon, string aria, Action clicked = null, bool bare = false)
         {
-            var tool = new TsIconButton(icon, "glass", "s", clicked) { tooltip = aria };
+            var tool = new TsIconButton(icon, bare ? "plain" : "glass", "s", clicked) { tooltip = aria };
             tool.Context = "field";
             tool.AddToClassList(Block + "__tool");
             _box.AddToClassList(Block + "--tools");

@@ -163,7 +163,7 @@
     border-bottom-left-radius: var(--ts-radius-round);
     border-bottom-right-radius: var(--ts-radius-round);
 }
-.ts-slider__pin { position: absolute; top: var(--ts-space-2); bottom: var(--ts-space-2); width: var(--ts-chosen-border); background-color: var(--ts-correct); }
+.ts-slider__pin { position: absolute; top: var(--ts-space-2); bottom: var(--ts-space-2); width: var(--ts-chosen-border); }
 .ts-slider__pin-words { position: absolute; bottom: 100%; left: 0; translate: -50% 0; color: var(--ts-correct); padding: 0; margin: 0; white-space: nowrap; }
 .ts-slider__ends { flex-direction: row; justify-content: space-between; }
 .ts-slider__end { color: var(--ts-ink-2); padding: 0; margin: 0; }

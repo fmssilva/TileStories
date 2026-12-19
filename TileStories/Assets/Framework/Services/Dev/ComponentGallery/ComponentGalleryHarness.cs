@@ -14,7 +14,8 @@ namespace TileStories.DevTools
     public sealed class ComponentGalleryHarness : MonoBehaviour
     {
         public enum Page { Kit, Start, Hello, Choose, Consent, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, Nav, Fields, States, Avatar, Recorder, Read, PageBars, PageMarks, MediaControls, Sheet, Timeline, Explore, TplSheet, TplFull, TplList, TplForm, TplAr, Marks, DemoV11Card, DemoV11Chat, DemoV11Cta,
-            DemoV12Item, DemoV12Alerts, DemoV12Controls, DemoV12Cards, DemoV12CardBar, DemoV12HomeBar, DemoV12SubRow, DemoV12Media1, DemoV12Media2, DemoV12OnTap, DemoV12Parts, DemoSub1, DemoSub1b, DemoLevel1, DemoLevel1Sun, DemoLevel1Dark, DemoLevel2, DemoLevel2Sun, DemoLevel2Dark, DemoLevel3, DemoLevel3Sun, DemoLevel3Dark, DemoDiscStates }
+            DemoV12Item, DemoV12Alerts, DemoV12Controls, DemoV12Cards, DemoV12CardBar, DemoV12HomeBar, DemoV12SubRow, DemoV12Media1, DemoV12Media2, DemoV12OnTap, DemoV12Parts, DemoSub1, DemoSub1b, DemoLevel1, DemoLevel1Sun, DemoLevel1Dark, DemoLevel2, DemoLevel2Sun, DemoLevel2Dark, DemoLevel3, DemoLevel3Sun, DemoLevel3Dark, DemoDiscStates,
+            DemoLevel4, DemoLevel4Sun, DemoLevel4Dark, DemoComponents }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -160,6 +161,7 @@ namespace TileStories.DevTools
             root.Query<VisualElement>().ForEach(e =>
             {
                 if (e.resolvedStyle.display == DisplayStyle.None || e.worldBound.width < 2f || e.worldBound.height < 2f) return;
+                if (!Seen(e)) return;
                 string type = e.GetType().Name;
                 string classes = string.Join(" ", e.GetClasses());
                 if (!type.StartsWith("Ts") && classes.IndexOf("ts-", StringComparison.Ordinal) < 0) return;
@@ -173,6 +175,13 @@ namespace TileStories.DevTools
                     .Append(",\"h\":").Append((r.height * scale).ToString("F0", System.Globalization.CultureInfo.InvariantCulture)).Append('}');
             });
             return sb.Append(']').ToString();
+        }
+
+        private static bool Seen(VisualElement e)
+        {
+            for (var x = e; x != null; x = x.parent)
+                if (x.resolvedStyle.opacity < 0.01f || x.resolvedStyle.visibility == Visibility.Hidden) return false;
+            return true;
         }
 
         private static float WholeHeight(VisualElement root)

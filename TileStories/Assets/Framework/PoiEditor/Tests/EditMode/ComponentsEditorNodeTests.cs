@@ -1,0 +1,250 @@
+// U-CL KIT-U4A: App > 1.2.15 Bars and rows in the real POI Editor window: the level-4 rows (one surface pick per bar part, the bars'
+// sizes, the two notes, the two references, the two demos) are the index's; one pick per part row writes its theme cell through 1.2.14's
+// pick cell (its line marks kept); one slider per size; each reference and demo row does its one click. A pick edit or a look change
+// wears every bar again. Found by key (1.2.5 from U5).
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Reflection;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+using TileStories.DevTools;
+using TileStories.Services;
+using TileStories.Tests;
+
+namespace TileStories.Editor.Tests
+{
+    [Category("PoiEditor")]
+    public class ComponentsEditorNodeTests
+    {
+        private PoiEditorWindowHost _window;
+        private EditorWindow _bars;
+        private ThemeAsset _copy;
+        private string _mode;
+        private readonly List<(string Id, string Family, string Label, string Help, string Value)> _drawn = new();
+
+        [SetUp]
+        public void SetUp()
+        {
+            _copy = Object.Instantiate(AssetDatabase.LoadAssetAtPath<ThemeAsset>(ThemeTableImport.AssetPath));
+            BarRows.AssetForTest = _copy;
+            _mode = ThemeController.Mode;
+            _drawn.Clear();
+            EditorRowDrawers.DrawnProbe = (id, family, label, help, value) => _drawn.Add((id, family, label, help, value));
+            EditorPartContext.SetOpen(BarRows.Part, null, true);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            EditorRowDrawers.DrawnProbe = null;
+            EditorRowDrawers.PickForTest = null;
+            EditorPartContext.SetOpen(BarRows.Part, null, false);
+            BarRows.AssetForTest = null;
+            BarRows.OpenForTest = null;
+            if (ThemeController.Mode != _mode) ThemeController.SetMode(_mode);
+            _window?.Close();
+            _window = null;
+            if (_bars != null) _bars.Close();
+            _bars = null;
+            Object.DestroyImmediate(_copy);
+        }
+
+        private IEnumerator Repaint()
+        {
+            yield return _window.WaitForRepaint();
+            _drawn.Clear();
+            _window.PaintNow();
+        }
+
+        private static Event InputEvent() => new() { type = EventType.ExecuteCommand, commandName = "TileStoriesTestPick" };
+
+        private static IEnumerable<string> PickRows() => BarRows.PickRows;
+        private static IEnumerable<string> MeasureRows() => BarRows.MeasureOf.Keys;
+
+        private string ThemeOf(string style)
+        {
+            var table = _copy.ToTable();
+            return table.Themes.First(t => table.StyleOf(t) == style);
+        }
+
+        private string SelectedTab() =>
+            (string)typeof(POIEditorToolWindow).GetField("_selectedTab", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(_window.Editor);
+
+        private IEnumerator Open(string style)
+        {
+            _window = new PoiEditorWindowHost(TestWall.Load(), "_showGlobalMarker");
+            _window.SetWindowField("_selectedTab", "app");
+            _window.SetWindowField("_scope", new ScopeOptions(theme: ThemeOf(style), mode: _copy.DefaultMode));
+            yield return Repaint();
+        }
+
+        // One pick on the row (null: its shown value, a reference's click); true when the row took it
+        private bool Click(string rowId, string pick)
+        {
+            bool took = false;
+            EditorRowDrawers.PickForTest = (row, shown) =>
+            {
+                if (row.Id != rowId) return null;
+                took = true;
+                return pick ?? shown;
+            };
+            _window.Send(InputEvent());
+            EditorRowDrawers.PickForTest = null;
+            return took;
+        }
+
+        [UnityTest]
+        public IEnumerator TheNode_DrawsItsRows_FromTheIndex()
+        {
+            yield return Open("glass");
+            var node = EditorIndex.Shared.Find(BarRows.Node).Node;
+            Assert.AreEqual("1.2.15", node.Number, "Bars and rows is 1.2.15 until the Editor's renumbering");
+            var rows = node.RowsOf(BarRows.Part).ToList();
+            var want = PickRows().Concat(MeasureRows())
+                .Concat(new[] { BarRows.TopRow, BarRows.SearchRow, BarRows.LabelGapRow, BarRows.SectionsRow, BarRows.DemoRow, BarRows.PageRow });
+            CollectionAssert.AreEquivalent(want, rows.Select(r => r.Id), "one row per part pick, the sizes, the notes, the references and the demos");
+            CollectionAssert.AreEqual(new[] { BarRows.DemoRow, BarRows.PageRow }, rows.TakeLast(2).Select(r => r.Id), "the two demos close the node");
+            foreach (var row in rows)
+            {
+                var d = _drawn.Single(x => x.Id == row.Id);
+                Assert.AreEqual((row.Name, row.Help), (d.Label, d.Help), row.Id + ": the index's name and (i)");
+            }
+            foreach (string id in PickRows()) Assert.AreEqual("choice", _drawn.Single(x => x.Id == id).Family, id + ": a surface pick");
+            foreach (string id in MeasureRows()) Assert.AreEqual("number", _drawn.Single(x => x.Id == id).Family, id + ": a slider");
+            Assert.AreEqual(("passive", BarRows.TopNote), _drawn.Where(x => x.Id == BarRows.TopRow).Select(x => (x.Family, x.Value)).Single(),
+                "the top bar shows the band it wears");
+            Assert.AreEqual(("passive", BarRows.SearchNote), _drawn.Where(x => x.Id == BarRows.SearchRow).Select(x => (x.Family, x.Value)).Single(),
+                "the search bar shows its bare filter");
+        }
+
+        [UnityTest]
+        public IEnumerator OnePick_PerPartRow_WritesItsSurface_KeepsItsLines([ValueSource(nameof(PickRows))] string rowId)
+        {
+            yield return Open("balloons");
+            string style = "balloons", mode = _copy.DefaultMode, token = BarRows.TokenOf(rowId);
+            string before = ElementRows.OwnPick(_copy, style, mode, token);
+            Assert.IsNotNull(before, rowId + ": the theme holds the pick");
+            string want = ElementRows.SurfaceOf(before) == "sunk" ? "raised n3" : "sunk";
+            string other = _copy.ModeKeys.First(m => m != mode);
+            string otherBefore = ElementRows.OwnPick(_copy, style, other, token);
+
+            Click(rowId, want);
+
+            string now = ElementRows.OwnPick(_copy, style, mode, token);
+            Assert.AreEqual(want, ElementRows.SurfaceOf(now), rowId + ": the pick wrote the scope's surface");
+            Assert.AreEqual(ElementRows.MarksOf(before), ElementRows.MarksOf(now), rowId + ": its lines kept");
+            Assert.AreEqual(otherBefore, ElementRows.OwnPick(_copy, style, other, token), rowId + ": the other mode's cell is untouched");
+            var resolver = _copy.ResolverFor(mode, new[] { "style-" + style });
+            Assert.IsTrue(resolver.TryPick(token, out string seen), rowId + ": the bars resolve the pick");
+            Assert.IsTrue(ComponentPicks.IsPick(token), rowId + ": a level-4 pick the bars read");
+            Assert.AreEqual(ElementPick.Parse(now).ToString(), ElementPick.Parse(seen).ToString(), rowId + ": what every bar reads is the edit");
+            Undo.PerformUndo();
+            Assert.AreEqual(before, ElementRows.OwnPick(_copy, style, mode, token), rowId + ": one Undo step restores it");
+        }
+
+        [UnityTest]
+        public IEnumerator OneSlide_PerSizeRow_WritesItsCell([ValueSource(nameof(MeasureRows))] string rowId)
+        {
+            yield return Open("glass");
+            string style = "glass", mode = _copy.DefaultMode, token = BarRows.MeasureOf[rowId];
+            float before = SurfaceRows.Own(_copy, style, mode, token).Value;
+            var range = EditorIndex.Shared.Find(BarRows.Node).Node.RowsOf(BarRows.Part).Single(r => r.Id == rowId).Range;
+            float want = (float)(before > (range.Min + range.Max) / 2 ? range.Min + (range.Max - range.Min) / 4 : range.Max - (range.Max - range.Min) / 4);
+            want = (float)(range.Min + System.Math.Round((want - range.Min) / range.Step) * range.Step);
+
+            Click(rowId, want.ToString(CultureInfo.InvariantCulture));
+
+            Assert.AreEqual(want, SurfaceRows.Own(_copy, style, mode, token).Value, 0.006f, rowId + ": the slide wrote the scope's cell");
+            Undo.PerformUndo();
+            Assert.AreEqual(before, SurfaceRows.Own(_copy, style, mode, token).Value, 0.006f, rowId + ": one Undo step restores it");
+        }
+
+        [UnityTest]
+        public IEnumerator CardBarSections_OneClick_ShowsTheCardsSections()
+        {
+            yield return Open("glass");
+            var sections = EditorIndex.Shared.Find("card.sections").Node;
+            StringAssert.Contains(sections.Number + " " + sections.Name, _drawn.Single(x => x.Id == BarRows.SectionsRow).Value, "the reference names its home");
+            Assert.IsTrue(Click(BarRows.SectionsRow, null), "precondition: the reference took the click");
+            Assert.AreEqual("card", SelectedTab(), "one click shows the card's tab, where the sections live");
+        }
+
+        [UnityTest]
+        public IEnumerator LabelGap_OneClick_StaysOnElementsTab()
+        {
+            yield return Open("glass");
+            var elements = EditorIndex.Shared.Find(ElementRows.Node).Node;
+            StringAssert.Contains(elements.Number + " " + elements.Name, _drawn.Single(x => x.Id == BarRows.LabelGapRow).Value, "the label gap's one home is Elements");
+            Assert.IsTrue(Click(BarRows.LabelGapRow, null), "the reference took the click");
+            Assert.AreEqual("app", SelectedTab(), "Elements is on this tab: the click keeps the App tab");
+        }
+
+        [UnityTest]
+        public IEnumerator DemoScreen_OnePick_OpensThatWall([Values("normal", "sun", "interior")] string wall)
+        {
+            var opened = new List<ComponentGalleryHarness.Page>();
+            BarRows.OpenForTest = opened.Add;
+            yield return Open("balloons");
+            var others = BarRows.DemoOf.Keys.Where(k => k != wall).ToList();
+            foreach (var pick in others.Append(wall))
+            {
+                Click(BarRows.DemoRow, pick);
+                yield return Repaint();
+            }
+            Assert.AreEqual(BarRows.DemoOf[others[1]], opened[opened.Count - 2], "the wall picked before opens its demo screen");
+            Assert.AreEqual(BarRows.DemoOf[wall], opened.Last(), wall + ": one pick opens that wall's level-4 demo screen");
+        }
+
+        [UnityTest]
+        public IEnumerator ComponentsPage_OnePick_OpensIt()
+        {
+            var opened = new List<ComponentGalleryHarness.Page>();
+            BarRows.OpenForTest = opened.Add;
+            yield return Open("glass");
+            Assert.IsTrue(Click(BarRows.PageRow, null), "precondition: the row took the press");
+            yield return Repaint();
+            CollectionAssert.AreEqual(new[] { ComponentGalleryHarness.Page.DemoComponents }, opened, "one pick opens the components page");
+        }
+
+        // The bars wear their level-1 look (so a 1.2.2 face edit reaches them through the one sheet) and wear it again on the Editor's
+        // restyle (every pick cell's edit) and on a look change
+        [UnityTest]
+        public IEnumerator APickEdit_OrALookChange_WearsEveryBarAgain()
+        {
+            _bars = ScriptableObject.CreateInstance<EditorWindow>();
+            _bars.titleContent = new GUIContent("ComponentsEditorNodeTests");
+            UnityBehind.ShowUtility(_bars);
+            _bars.position = new Rect(120, 120, 420, 320);
+            var root = new VisualElement();
+            ThemeController.Apply(root);
+            var bar = new TsNavBar();
+            var filters = new TsFilterPanel("Media");
+            root.Add(bar);
+            root.Add(filters);
+            _bars.rootVisualElement.Add(root);
+            yield return null;
+            var parts = new (VisualElement Part, string Token)[] { (bar.Body, ComponentPicks.NavBarBody), (filters, ComponentPicks.FiltersBody), (filters.Inner, ComponentPicks.FiltersInner) };
+            foreach (var (part, token) in parts)
+            {
+                Assert.IsNotNull(part.panel, token + ": precondition, the bar is on a panel");
+                Assert.AreEqual((SurfaceDepth?)ComponentPicks.Of(part, token).Depth, TsSurface.DepthOf(part), token + ": the part wears its theme pick");
+                Assert.IsNotNull(TsSurface.LookOf(part), token + ": settled to a level-1 look, so a face edit in Surfaces reaches it");
+            }
+
+            foreach (var (part, _) in parts) TsSurface.Bare(part);
+            ButtonStates.Restyle();
+            foreach (var (part, token) in parts) Assert.IsTrue(TsSurface.Worn(part) && part.ClassListContains(TsSurface.Level), token + ": a pick cell's edit wears it again");
+
+            foreach (var (part, _) in parts) TsSurface.Bare(part);
+            var theme = ThemeController.Load(ThemeController.DefaultThemeKey);
+            string shown = _mode.Length > 0 ? _mode : theme.DefaultMode;
+            ThemeController.SetMode(theme.ModeKeys.First(m => m != shown));
+            foreach (var (part, token) in parts) Assert.IsTrue(TsSurface.Worn(part) && part.ClassListContains(TsSurface.Level), token + ": a look change wears it again");
+        }
+    }
+}

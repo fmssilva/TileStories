@@ -327,6 +327,52 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(KitUseGuardSpec.ElementLooks(path, text).Count, KitUseGuardSpec.ElementLooks(path, text + "\n" + rule + "\n").Count, rule);
         }
 
+        [Test, Category("Core")]
+        public void TheLevel4Components_WearTheirPicks_HoldLayoutOnly()
+        {
+            Assert.IsTrue(KitUseGuardSpec.ComponentOwners.All(File.Exists), "precondition: every component owner is read");
+            var hits = KitUseGuardSpec.ComponentOwners.SelectMany(p => KitUseGuardSpec.ComponentLooks(p, File.ReadAllText(p))).ToList();
+            Assert.IsEmpty(hits, "G-E: a component wears level-3 elements and level-1/2 picks (TsSurface, --ts-cmp-*), never a colour, opacity or border of its own:\n" + string.Join("\n", hits));
+        }
+
+        [TestCase(".ts-topbar { background-color: #F2B544; }")]
+        [TestCase(".ts-commands__rule { border-bottom-color: rgba(0, 0, 0, 0.2); }")]
+        [TestCase(".ts-style-glass .ts-navbar__item { background-color: var(--ts-accent); }")]
+        [TestCase(".ts-subrow__mist { opacity: 0.6; }")]
+        [TestCase(".ts-filters__inner { border-width: 2px; }")]
+        public void APlantedComponentLook_TurnsG_E_Red(string rule)
+        {
+            foreach (string path in new[] { KitUseGuardSpec.ComponentOwners[6], KitUseGuardSpec.ComponentOwners[7], KitUseGuardSpec.ComponentOwners[8] })
+            {
+                string text = File.ReadAllText(path);
+                Assert.AreEqual(KitUseGuardSpec.ComponentLooks(path, text).Count + 1, KitUseGuardSpec.ComponentLooks(path, text + "\n" + rule + "\n").Count, path + ": " + rule);
+            }
+        }
+
+        [TestCase("_band.style.backgroundColor = face;")]
+        [TestCase("var c = new Color(0.2f, 0.2f, 0.2f, 1f);")]
+        [TestCase("p.fillColor = _fill;")]
+        [TestCase("_title.style.opacity = 0.6f;")]
+        public void APlantedComponentPaint_TurnsG_E_Red(string line)
+        {
+            string path = KitUseGuardSpec.ComponentOwners[0];
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(KitUseGuardSpec.ComponentLooks(path, text).Count + 1, KitUseGuardSpec.ComponentLooks(path, text + "\n" + line + "\n").Count, line);
+        }
+
+        [TestCase(".ts-topbar__title--out { opacity: 0; }")]
+        [TestCase(".ts-navbar__item:hover { background-color: var(--ts-clear); }")]
+        [TestCase(".ts-filters__inner { border-width: var(--ts-line-width); }")]
+        [TestCase(".ts-subrow__key-words { color: var(--ts-ink); }")]
+        [TestCase(".ts-btn--main { background-color: var(--ts-accent); }")]
+        [TestCase("_title.style.opacity = 0f;")]
+        public void ALayoutLine_OrAResetOrAnInk_LeavesG_E_Green(string rule)
+        {
+            string path = rule.Contains("{") ? KitUseGuardSpec.ComponentOwners[7] : KitUseGuardSpec.ComponentOwners[0];
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(KitUseGuardSpec.ComponentLooks(path, text).Count, KitUseGuardSpec.ComponentLooks(path, text + "\n" + rule + "\n").Count, rule);
+        }
+
         [Test]
         public void DevToolsAndDevGalleries_AreExempt()
         {

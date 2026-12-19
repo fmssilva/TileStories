@@ -54,7 +54,7 @@ namespace TileStories.Services
             Arc = new SubRowArc();
             _row.Add(Arc);
             _row.Insert(0, TsParts.Frame());
-            TsSurface.Wear(_row, "bar", "l");
+            ComponentPicks.Wear(_row, ComponentPicks.SubRowBody, "l", () => _layout == "row" && !Head);
             Slide = new ScrollView(ScrollViewMode.Horizontal) { name = "subrow-slide" };
             Slide.AddToClassList(Block + "__slide");
             Slide.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
@@ -67,7 +67,7 @@ namespace TileStories.Services
             Slide.RegisterCallback<GeometryChangedEvent>(_ => Measure());
             _subs.RegisterCallback<GeometryChangedEvent>(_ => Measure());
             Slide.horizontalScroller.valueChanged += _ => Measure();
-            TsSurface.Wear(_periods, "well", "m", false);
+            ComponentPicks.Wear(_periods, ComponentPicks.SubRowWell, "m");
             _periods.Add(_keys);
             _dots.Add(Track());
             _periods.Add(_dots);
@@ -99,8 +99,8 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string WellLook { get => _wellLook; set { _wellLook = Array.IndexOf(WellLooks, value) >= 0 ? value : ""; ShowLooks(); } }
         [UxmlAttribute] public string PeriodLook { get => _periodLook; set { _periodLook = Array.IndexOf(PeriodLooks, value) >= 0 ? value : ""; ShowLooks(); } }
-        public string ShownWellLook => _wellLook != "" ? _wellLook : KitOptions.SubRowWell.Of(this);
-        public string ShownPeriodLook => _periodLook != "" ? _periodLook : KitOptions.SubRowPeriod.Of(this);
+        public string ShownWellLook => "sunk";
+        public string ShownPeriodLook => "raised";
 
         public VisualElement Periods => _periods;
         public IReadOnlyList<Button> PeriodKeys => _periodKeys;
@@ -137,7 +137,7 @@ namespace TileStories.Services
         public VisualElement AddInner(string title, Action closed = null)
         {
             var inner = Part("inner");
-            TsSurface.Wear(inner, "nested", "m", false);
+            ComponentPicks.Wear(inner, ComponentPicks.SubRowDay, "m");
             inner.Add(Part("inner-rule"));
             var head = new TsText(title, "key") { name = "inner-title", pickingMode = PickingMode.Ignore, Caps = true, Weight = "bold" };
             head.AddToClassList(Block + "__inner-title");
@@ -262,7 +262,6 @@ namespace TileStories.Services
         {
             TsParts.Option(this, Block, WellOption, WellLooks, ShownWellLook);
             TsParts.Option(this, Block, PeriodOption, PeriodLooks, ShownPeriodLook);
-            TsSurface.Rim(_periods, ShownWellLook == "raised");
             ShowFaces();
         }
 
@@ -270,9 +269,10 @@ namespace TileStories.Services
         {
             if (Chevron == null) return;
             TsSurface.Off(_row, _layout != "row" || ClassListContains(Block + "--head"));
+            if (_row.panel != null && _layout == "row" && !Head) TsSurface.Wear(_row, ComponentPicks.Of(this, ComponentPicks.SubRowBody), "l");
+            else if (_row.panel != null) TsSurface.Bare(_row);
             bool scroll = _layout == "scroll";
-            string face = scroll ? "seal" : "round";
-            foreach (var kind in _kinds) kind.Face = face;
+            foreach (var kind in _kinds) { kind.Face = ""; kind.Light = true; }
             Chevron.Wear(TsChevron.OnPaper, scroll);
         }
 
@@ -303,9 +303,9 @@ namespace TileStories.Services
             ShowFaces();
             for (int i = 0; i < _kinds.Count; i++)
             {
-                _kinds[i].Strong = i == _chosenKind;
+                _kinds[i].Selected = i == _chosenKind;
                 _kinds[i].LabelRole = "tab";
-                _kinds[i].LabelWeight = Head ? "regular" : "bold";
+                _kinds[i].LabelWeight = "bold";
             }
         }
 

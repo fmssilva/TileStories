@@ -49,9 +49,6 @@ namespace TileStories.Tests
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
         }
 
-        // Each frame in each look: the kit's views wear the V12d volume kinds (the segmented track in the deep well, the switch in the
-        // shallow well, the slider on the track floor, the knobs and the choice discs glass controls, the item's row 1 in the well, a
-        // choice card the nested surface), and every word sits inside its phone and its own box (nothing clipped)
         [UnityTest]
         public IEnumerator EveryFrame_WearsTheV12dKinds_AndNothingIsClipped()
         {
@@ -76,7 +73,7 @@ namespace TileStories.Tests
                             foreach (var kv in kinds)
                                 if (v.ClassListContains(kv.Key) && v.resolvedStyle.display == DisplayStyle.Flex)
                                 {
-                                    Assert.AreEqual(kv.Value, v.Kind, look + " " + page + ": " + kv.Key);
+                                    Assert.IsTrue(v.Kind == kv.Value || v.Kind == "" && v.parent != null && v.parent.ClassListContains(TsSurface.Level), look + " " + page + ": " + kv.Key + " (its kind, or its level-3 pick since KIT-U3)");
                                     Assert.Greater(v.LayerCount, 0, look + " " + page + ": " + kv.Key + " draws its layers");
                                     seen.Add(kv.Key);
                                 }
@@ -84,14 +81,14 @@ namespace TileStories.Tests
                             bool choiceDisc = host != null && (host.ClassListContains("ts-choice__icon") && !(host is TsAvatarButton) || host.ClassListContains("ts-ibtn__disc") && host.parent != null && host.parent.ClassListContains("ts-choice__icon"));
                             if (host != null && (host.ClassListContains("ts-switch__knob") || host.ClassListContains("ts-slider__knob") || choiceDisc))
                             {
-                                Assert.AreEqual("control", v.Kind, look + " " + page + ": a knob or choice disc is a glass control");
+                                Assert.IsTrue(v.Kind == "control" || v.Kind == "" && host.ClassListContains(TsSurface.Level), look + " " + page + ": a knob or choice disc is a glass control, or wears its level-3 pick");
                                 seen.Add("control");
                             }
-                            if (host != null && host.ClassListContains("ts-commands__floor--item")) { Assert.AreEqual("well", v.Kind, look + " " + page + ": row 1's well"); seen.Add("well-row"); }
+                            if (host != null && host.ClassListContains("ts-commands__floor--item")) { Assert.IsTrue(host.ClassListContains(TsSurface.Level + "--sunk"), look + " " + page + ": row 1 wears its level-4 pick, sunk (KIT-U4A)"); seen.Add("well-row"); }
                         }
                         foreach (var opt in phone.Query(className: "ts-choice__opt").ToList())
                         {
-                            Assert.IsTrue(opt.ClassListContains("ts-surface--nested"), look + " " + page + ": a choice card is the nested surface");
+                            Assert.IsTrue(opt.ClassListContains("ts-surface--nested") || opt.ClassListContains(TsSurface.Level), look + " " + page + ": a choice card is the nested surface, or wears its level pick");
                             seen.Add("nested");
                         }
                         var discs = phone.Query(className: "ts-ibtn__disc").ToList().Concat(phone.Query(className: "ts-btn").ToList())
@@ -101,7 +98,6 @@ namespace TileStories.Tests
                             if (string.IsNullOrEmpty(t.text.Trim()) || !Shown(t, phone)) continue;
                             var b = t.worldBound;
                             string where = look + " " + page + " '" + t.text + "'";
-                            // - a shown word squeezed to no width is a collapsed control (its letters drawn stacked over its neighbours: D1)
                             if (b.width < 1f) { fails.Add(where + " is squeezed to no width (a collapsed control)"); continue; }
                             if (!(b.xMin >= o.xMin - 0.5f && b.xMax <= o.xMax + 0.5f && b.yMin >= o.yMin - 0.5f && b.yMax <= o.yMax + 0.5f)) fails.Add(where + " lies outside its phone");
                             if (t.resolvedStyle.whiteSpace == WhiteSpace.NoWrap && t.resolvedStyle.textOverflow != TextOverflow.Ellipsis)
@@ -109,16 +105,12 @@ namespace TileStories.Tests
                                 float need = t.MeasureTextSize(t.text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x;
                                 if (need > t.contentRect.width + 1f) fails.Add(where + " does not fit its own box on one line");
                             }
-                            // - G-A §1 (cycle 3): a control never collapses below its words -- every word fits its box on one line (a
-                            //   segmented squeezed in a row stacks its letters: D1, D2)
                             foreach (string word in t.text.Split(' ', '\n'))
                             {
                                 if (word.Length == 0 || t.resolvedStyle.textOverflow == TextOverflow.Ellipsis) continue;
                                 float w = t.MeasureTextSize(word, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x;
                                 if (w > t.contentRect.width + 1f) { fails.Add(where + ": the word '" + word + "' does not fit its box (a collapsed control)"); break; }
                             }
-                            // - G-A §1 (cycle 3): the drawn words never run under a disc or a button that is not their own (D24: the title under
-                            //   the chevron), nor past a box that clips them (a cut word)
                             var ink = Drawn(t);
                             foreach (var d in discs)
                             {
@@ -161,14 +153,12 @@ namespace TileStories.Tests
             return false;
         }
 
-        // the disc and the words of one control (an icon button's label under its disc, a button's words on its face)
         private static bool SameControl(VisualElement disc, VisualElement words)
         {
             var control = disc.ClassListContains("ts-ibtn__disc") ? disc.parent : disc;
             return control != null && Contains(control, words);
         }
 
-        // where a text element's words are drawn: its measured width (at most its content box) at its alignment, its content box's height
         private static Rect Drawn(TextElement t)
         {
             var w = t.worldBound;
@@ -181,7 +171,6 @@ namespace TileStories.Tests
             return new Rect(x, b.yMin, need, b.height);
         }
 
-        // The frames for the sheets: TestEvidence/U-CL/v12/<run>/ (+ bounds.txt: each named part's box and every volume part's kind)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_V12([Values("before", "after")] string run)
         {
@@ -221,12 +210,9 @@ namespace TileStories.Tests
                             var hb = host.worldBound;
                             lines.AppendLine(look + " " + page + " part " + cls + " " + (hb.x - o.x) + " " + (hb.y - o.y) + " " + hb.width + " " + hb.height + " kind " + (v is TsVolume tv ? tv.Kind : "hand"));
                         }
-                        // - a bar its surface paints with no body of its own (the card bar: the cradle shape on TsNavBar.Surface): that box for the
-                        //   edge sheet (G-A D70)
                         foreach (var bar in phone.Query<TsNavBar>().ToList())
                         {
                             if (bar.resolvedStyle.display == DisplayStyle.None || bar.Body.worldBound.height >= 1f || bar.PaintedPath.Count == 0) continue;
-                            // (the painted path's ends: its top the bar's top beside the cradle, which dips below it)
                             var ends = bar.PaintedPath.Where(c => c.Op != NavBarShapeRule.Op.Close)
                                 .Select(c => c.Op == NavBarShapeRule.Op.Quad ? c.P2 : c.Op == NavBarShapeRule.Op.Cubic ? c.P3 : c.P1).ToList();
                             var s0 = bar.Surface.worldBound.position;

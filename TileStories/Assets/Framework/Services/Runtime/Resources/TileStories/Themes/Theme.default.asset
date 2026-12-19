@@ -5956,7 +5956,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-guide-star
-        value: {r: 0.69803923, g: 0.4862745, b: 0.08627451, a: 1}
+        value: {r: 0.38431373, g: 0.28235295, b: 0.09411765, a: 1}
         role: 
         state: 0
         note: 
@@ -7654,7 +7654,7 @@ MonoBehaviour:
         state: 0
         note: 
       - name: --ts-guide-star
-        value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
+        value: {r: 0.9882353, g: 0.83137256, b: 0.5019608, a: 1}
         role: 
         state: 0
         note: 
@@ -11594,14 +11594,14 @@ MonoBehaviour:
             light the AT2 print''s navy (#1E3A8A, distinct from the title ink), else
             the accent''s text tone'
         - name: --ts-guide-label
-          value: {r: 0.4509804, g: 0.31764707, b: 0.0039215684, a: 1}
+          value: {r: 0.38431373, g: 0.28235295, b: 0.09411765, a: 1}
           role: 
           state: 3
           note: "AT-80 (dev 14 dez \xABo Guide em dourado escuro\xBB, NB-99 7:1):
             the lit Guide's label on the bar; light: the gold's hue at 7.2:1, dark:
             the wall's gold"
         - name: --ts-gold-ink
-          value: {r: 0.47843137, g: 0.3529412, b: 0.11764706, a: 1}
+          value: {r: 0.38431373, g: 0.28235295, b: 0.09411765, a: 1}
           role: 
           state: 3
           note: 'DC-95/101: the wall''s gold 62 % + the ink, for thin marks on a
@@ -12130,6 +12130,69 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-icon
+          value:
+            value: 20
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-guide
+          value:
+            value: 38
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-well
+          value:
+            value: 48
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-disc
+          value:
+            value: 38
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-play
+          value:
+            value: 44
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-row2
+          value:
+            value: 44
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-cta
+          value:
+            value: 42
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-gap
+          value:
+            value: 8
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-disc-point
+          value:
+            value: 16
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 0
@@ -12324,6 +12387,31 @@ MonoBehaviour:
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-disc-light-icon-stroke
           value: 2.4
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-height
+          value: 56
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-chosen
+          value: 50
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-bump-half
+          value: 60
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-hi-rise
+          value: 16
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-hi-size
+          value: 48
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
@@ -13268,6 +13356,54 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
+        - name: --ts-cmp-navbar-body
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-filters-body
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-filters-inner
+          value: raised auto
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-subrow-body
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-subrow-well
+          value: sunk
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-subrow-day
+          value: raised auto
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-commands-body
+          value: raised auto
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-commands-item
+          value: sunk
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
     - key: dark
       tokens:
         colours:
@@ -13333,8 +13469,8 @@ MonoBehaviour:
             light the AT2 print''s navy (#1E3A8A, distinct from the title ink), else
             the accent''s text tone'
         - name: --ts-guide-label
-          value: {r: 0, g: 0, b: 0, a: 0}
-          role: --ts-wall-mark
+          value: {r: 0.9882353, g: 0.83137256, b: 0.5019608, a: 1}
+          role: 
           state: 3
           note: "AT-80 (dev 14 dez \xABo Guide em dourado escuro\xBB, NB-99 7:1):
             the lit Guide's label on the bar; light: the gold's hue at 7.2:1, dark:
@@ -13592,7 +13728,7 @@ MonoBehaviour:
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-tone-cta-frost
-          value: {r: 0.047058824, g: 0.043137256, b: 0.039215688, a: 0.7}
+          value: {r: 0.047058824, g: 0.043137256, b: 0.039215688, a: 0.78}
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
@@ -13901,6 +14037,69 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-icon
+          value:
+            value: 20
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-guide
+          value:
+            value: 38
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-well
+          value:
+            value: 48
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-disc
+          value:
+            value: 38
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-play
+          value:
+            value: 44
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-row2
+          value:
+            value: 44
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-cta
+          value:
+            value: 42
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-gap
+          value:
+            value: 8
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-disc-point
+          value:
+            value: 16
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 0
@@ -14102,6 +14301,31 @@ MonoBehaviour:
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-disc-light-icon-stroke
           value: 2.4
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-height
+          value: 56
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-chosen
+          value: 50
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-bump-half
+          value: 60
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-hi-rise
+          value: 16
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-hi-size
+          value: 48
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
@@ -15056,6 +15280,54 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
+        - name: --ts-cmp-navbar-body
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-filters-body
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-filters-inner
+          value: raised auto
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-subrow-body
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-subrow-well
+          value: sunk
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-subrow-day
+          value: raised auto
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-commands-body
+          value: raised auto
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-commands-item
+          value: sunk
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
     effects:
     - role: enter_content
       preset: rise
@@ -15906,14 +16178,14 @@ MonoBehaviour:
             light the AT2 print''s navy (#1E3A8A, distinct from the title ink), else
             the accent''s text tone'
         - name: --ts-guide-label
-          value: {r: 0.44705883, g: 0.29803923, b: 0.08627451, a: 1}
+          value: {r: 0.38431373, g: 0.28235295, b: 0.09411765, a: 1}
           role: 
           state: 3
           note: "AT-80 (dev 14 dez \xABo Guide em dourado escuro\xBB, NB-99 7:1):
             the lit Guide's label on the bar; light: the gold's hue at 7.2:1, dark:
             the wall's gold"
         - name: --ts-gold-ink
-          value: {r: 0.47843137, g: 0.3529412, b: 0.11764706, a: 1}
+          value: {r: 0.38431373, g: 0.28235295, b: 0.09411765, a: 1}
           role: 
           state: 3
           note: 'DC-95/101: the wall''s gold 62 % + the ink, for thin marks on a
@@ -15988,7 +16260,7 @@ MonoBehaviour:
           state: 0
           note: 
         - name: --ts-guide-star
-          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
+          value: {r: 0.38431373, g: 0.28235295, b: 0.09411765, a: 1}
           role: 
           state: 0
           note: 
@@ -16481,6 +16753,69 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-icon
+          value:
+            value: 20
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-guide
+          value:
+            value: 38
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-well
+          value:
+            value: 48
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-disc
+          value:
+            value: 38
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-play
+          value:
+            value: 44
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-row2
+          value:
+            value: 44
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-cta
+          value:
+            value: 42
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-gap
+          value:
+            value: 8
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-disc-point
+          value:
+            value: 16
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 1
@@ -16727,6 +17062,31 @@ MonoBehaviour:
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-disc-light-icon-stroke
           value: 2.4
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-height
+          value: 56
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-chosen
+          value: 50
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-bump-half
+          value: 60
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-hi-rise
+          value: 16
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-hi-size
+          value: 48
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
@@ -17542,6 +17902,54 @@ MonoBehaviour:
             from valores.md'
         - name: --ts-el-status-disc
           value: raised n2 chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-navbar-body
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-filters-body
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-filters-inner
+          value: raised auto
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-subrow-body
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-subrow-well
+          value: sunk
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-subrow-day
+          value: raised auto
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-commands-body
+          value: raised auto
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-commands-item
+          value: sunk
           role: 
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
@@ -18589,6 +18997,69 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-icon
+          value:
+            value: 20
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-guide
+          value:
+            value: 38
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-well
+          value:
+            value: 48
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-disc
+          value:
+            value: 38
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-play
+          value:
+            value: 44
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-row2
+          value:
+            value: 44
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-cta
+          value:
+            value: 42
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-commands-gap
+          value:
+            value: 8
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-disc-point
+          value:
+            value: 16
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 0.75
@@ -18861,6 +19332,31 @@ MonoBehaviour:
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-disc-light-icon-stroke
           value: 2.4
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-height
+          value: 56
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-chosen
+          value: 50
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-bump-half
+          value: 60
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-hi-rise
+          value: 16
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-navbar-hi-size
+          value: 48
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
@@ -19581,6 +20077,54 @@ MonoBehaviour:
             from valores.md'
         - name: --ts-el-status-disc
           value: raised n2 chosen
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-navbar-body
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-filters-body
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-filters-inner
+          value: raised auto
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-subrow-body
+          value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-subrow-well
+          value: sunk
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-subrow-day
+          value: raised auto
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-commands-body
+          value: raised auto
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-commands-item
+          value: sunk
           role: 
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),

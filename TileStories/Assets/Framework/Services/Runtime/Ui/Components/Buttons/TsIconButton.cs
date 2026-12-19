@@ -15,7 +15,7 @@ namespace TileStories.Services
         public static readonly string[] Sizes = { "s", "m", "l" };
         public static readonly string[] Contexts = { "chrome", "field", "head" };
         public const string InHead = "head";
-        public static readonly string[] Faces = { "seal", "round", "balloon" };
+        public static readonly string[] Faces = { "balloon" };
 
         private readonly VisualElement _disc = new() { name = "disc", pickingMode = PickingMode.Ignore };
         private TsIcon _icon = new();

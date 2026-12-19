@@ -27,7 +27,7 @@ As linhas de nível 2 depois de `--ts-glint-line` foram lidas (U-CL-KIT-U2) do C
 | `--ts-surf-sunk-lip` | 1 | lábio de baixo (2 px, dentro) | `rgba(255,255,255,.90)` | `rgba(255,255,255,.36)` | `rgba(255,255,255,.90)` | `rgba(214,226,255,.45)` |
 | `--ts-surf-sunk-lip-out` | 1 | lábio de baixo (1,5 px, fora) | `rgba(255,255,255,.70)` | `rgba(255,255,255,.18)` | `rgba(255,255,255,.70)` | `rgba(214,226,255,.22)` |
 | `--ts-surf-tone-inverse` | 1 | tom invertido (aviso) | `rgba(31,29,26,.94)` | `rgba(244,239,230,.96)` | `rgba(26,31,77,.94)` | `rgba(255,248,236,.96)` |
-| `--ts-surf-tone-cta-frost` | 1 | tom CTA: vidro sobre as luzes do Guia | `rgba(253,250,243,.86)` | `rgba(12,11,10,.70)` | `rgba(253,250,243,.86)` | `rgba(10,20,64,.70)` |
+| `--ts-surf-tone-cta-frost` | 1 | tom CTA: vidro sobre as luzes do Guia | `rgba(253,250,243,.86)` | `rgba(12,11,10,.78)` | `rgba(253,250,243,.86)` | `rgba(10,20,64,.70)` |
 | `--ts-surf-disabled-alpha` | 1 | elemento desativado: tudo a esta opacidade (kit_types §2 «desativado») | `0.42` | `0.42` | `0.42` | `0.42` |
 | `--ts-line-outline` | 2 | contorno normal (1,5 px, luz em cima → sombra em baixo) | `linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, rgba(20,17,13,.38) 100%)` | `linear-gradient(180deg, rgba(255,255,255,.60) 0%, rgba(255,255,255,.12) 40%, rgba(0,0,0,.55) 100%)` | `linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, rgba(20,17,13,.38) 100%)` | `linear-gradient(180deg, rgba(214,226,255,.70) 0%, rgba(214,226,255,.14) 40%, rgba(0,0,0,.5) 100%)` |
 | `--ts-line-outline-fine` | 2 | contorno fino (1 px; n2, n3) | `linear-gradient(180deg, rgba(255,255,255,.95), rgba(20,17,13,.26))` | `linear-gradient(180deg, rgba(255,255,255,.45), rgba(0,0,0,.4))` | `linear-gradient(180deg, rgba(255,255,255,.95), rgba(20,17,13,.26))` | `linear-gradient(180deg, rgba(214,226,255,.5), rgba(0,0,0,.4))` |
@@ -117,6 +117,20 @@ Cada elemento só escolhe uma superfície (profundidade · passo · tom) e marca
 | `--ts-el-progress-fill` | 3 | progresso: parte cheia | `flat chosen` | `flat chosen` | `flat chosen` | `flat chosen` |
 | `--ts-el-segmented-key` | 3 | segmentado: tecla escolhida (Premium levantada; Playful tom colorido + ✓) | `raised n3` | `raised n3` | `raised n3 chosen` | `raised n3 chosen` |
 
+## Escolhas (nível 4)
+Cada parte de uma barra ou linha escolhe uma superfície do nível 1 (com as linhas do nível 2); os elementos dentro dela usam as escolhas do nível 3 (KIT-U4A).
+
+| Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
+|---|---|---|---|---|---|---|
+| `--ts-cmp-navbar-body` | 4 | corpo das barras de navegação (principal e do cartão), ao longo do berço | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
+| `--ts-cmp-filters-body` | 4 | painel de filtros: corpo («— Media») | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
+| `--ts-cmp-filters-inner` | 4 | painel de filtros: caixa de dentro (segmentado, tipos, períodos, ordem) | `raised auto` | `raised auto` | `raised auto` | `raised auto` |
+| `--ts-cmp-subrow-body` | 4 | sub-row: corpo | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
+| `--ts-cmp-subrow-well` | 4 | sub-row e filtros: poço dos períodos | `sunk` | `sunk` | `sunk` | `sunk` |
+| `--ts-cmp-subrow-day` | 4 | sub-row e filtros: a segunda linha (o dia, debaixo da tecla escolhida) | `raised auto` | `raised auto` | `raised auto` | `raised auto` |
+| `--ts-cmp-commands-body` | 4 | linhas de comando: corpo | `raised auto` | `raised auto` | `raised auto` | `raised auto` |
+| `--ts-cmp-commands-item` | 4 | linhas de comando: andar de cima (os comandos do item) | `sunk` | `sunk` | `sunk` | `sunk` |
+
 ## Cores dos grupos
 A única casa das cores dos grupos é o tema (AT-269): a barra, o balão e os botões leem estas. Lidas de `kit_types.html` l. 385 (`ROLE`); Guias, Comunidade e Animar ficam com as cores de hoje do tema.
 | Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
@@ -137,9 +151,11 @@ A única casa das cores dos grupos é o tema (AT-269): a barra, o balão e os bo
 | --ts-hand-normal · -fine · -cta | 1,6 · 1,1 · 2,2 px (Playful; = 2 × 0,8 · 2 × 0,55 · 2,6 × 0,85) | pincel |
 | --ts-hand-wobble · -taper · -overshoot · -soft | ondulação 1,1 px em 3 frequências (3, 8, 19 por volta); variação de largura ±35 % lenta + ±22 % rápida; pontas afiladas em 9 passos de 2 px até 12 %; excesso 10 px; desfoque 0,25 px | pincel (HandPenRule) |
 | --ts-navbar-height · --ts-navbar-chosen · --ts-disc-label-gap · --ts-navbar-icon · --ts-navbar-guide | 56 · 50 · 2 · 20 · 38 px | barra de navegação |
+| --ts-navbar-bump-half · --ts-navbar-hi-rise · --ts-navbar-hi-size | 60 · 16 · 48 px | barra de navegação: meia largura do berço (NB-101; o berço é mais largo do que o disco de 50) · quanto o ✦ da barra principal sobe acima da barra · o disco do ✦ (maqueta barra-principal: 0,84 e 0,29 da altura da barra; a palavra «Guide» fica à vista) |
 | --ts-commands-well · -disc · -play · -row2 · -cta · -gap | 48 · 38 · 44 · 44 · 42 · 8 px; sem divisória; altura total 132 | linhas de comando |
 | --ts-disc-light-icon-stroke | 2,4 | disco leve (ícone bold) |
 | --ts-disc-s · -m · -l | 36 · 44 · 56 | discos |
+| --ts-disc-point | 16 px | ponto da linha do tempo por escolher (E18; o escolhido é --ts-subrow-dot-chosen; maquetas sub-row e filtros: metade do escolhido) |
 
 ## Nome antigo → nome novo
 | Hoje | Novo |

@@ -1,4 +1,6 @@
-// The Sub-row's one top line (SubRowEdgeRule): straight between the corners on the rule edge, run to the tips, round the corners and // fade along the arc on an arc edge (AT-126, A16, AT-219).
+// The Sub-row's one top line (SubRowEdgeRule): straight between the corners, in the level-2 light line's fade, clear at both ends
+// (AT-126, AT-277; KIT-U4A: the arcs round the corners are gone); the close chevron sits on it.
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -37,34 +39,32 @@ namespace TileStories.Services
             if (!theme.TryNumber(SweepToken, out float sweep)) { theme.Missing(SweepToken); return; }
             if (float.IsNaN(layout.height) || layout.height < 1f) return;
             float corner = Mathf.Min(box.resolvedStyle.borderTopLeftRadius, layout.height / 2f);
-            var edge = SubRowEdgeRule.Of(layout.width, corner, line, _straight ? 0f : sweep, fade);
-            if (!edge.Drawn) return;
-            var p = mgc.painter2D;
-            p.lineWidth = line;
-            p.lineCap = LineCap.Round;
-            p.strokeColor = ink;
-            p.BeginPath();
-            p.MoveTo(new Vector2(edge.X0, edge.Y));
-            p.LineTo(new Vector2(edge.X1, edge.Y));
-            p.Stroke();
-            for (int i = 0; i < edge.Right.Count; i++)
+            var edge = SubRowEdgeRule.Of(layout.width, corner, line, 0f, fade);
+            if (!edge.Drawn || !theme.TryStops(LineRule.GlintFade, out var stops) || stops.stops == null) return;
+            var at = stops.stops.Select(v => Mathf.Clamp01(v.x)).Distinct().OrderBy(x => x).ToList();
+            if (at.Count < 2) return;
+            var verts = new Vertex[at.Count * 2];
+            var idx = new ushort[(at.Count - 1) * 6];
+            var shape = stops.stops.ToArray();
+            for (int i = 0; i < at.Count; i++)
             {
+                float x = Mathf.Lerp(edge.X0, edge.X1, at[i]);
                 var c = ink;
-                c.a *= edge.Right[i].Alpha;
-                p.strokeColor = c;
-                Corner(p, edge.RightCentre, edge.Radius, edge.Right[i].From, edge.Right[i].To);
-                Corner(p, edge.LeftCentre, edge.Radius, edge.Left[i].From, edge.Left[i].To);
+                c.a *= GlintRule.StopAt(shape, at[i]);
+                verts[i * 2] = new Vertex { position = new Vector3(x, edge.Y - line * 0.5f, Vertex.nearZ), tint = c };
+                verts[i * 2 + 1] = new Vertex { position = new Vector3(x, edge.Y + line * 0.5f, Vertex.nearZ), tint = c };
             }
+            for (int i = 0; i < at.Count - 1; i++)
+            {
+                int v = i * 2, k = i * 6;
+                idx[k] = (ushort)v; idx[k + 1] = (ushort)(v + 2); idx[k + 2] = (ushort)(v + 3);
+                idx[k + 3] = (ushort)v; idx[k + 4] = (ushort)(v + 3); idx[k + 5] = (ushort)(v + 1);
+            }
+            var mesh = mgc.Allocate(verts.Length, idx.Length);
+            mesh.SetAllVertices(verts);
+            mesh.SetAllIndices(idx);
             Shown = edge;
             Drawn = edge.X1 - edge.X0;
-            Sweep = edge.Right.Count > 0 ? edge.Right[edge.Right.Count - 1].To + 90f : 0f;
-        }
-
-        private static void Corner(Painter2D p, Vector2 centre, float r, float from, float to)
-        {
-            p.BeginPath();
-            p.Arc(centre, r, from, to);
-            p.Stroke();
         }
     }
 }

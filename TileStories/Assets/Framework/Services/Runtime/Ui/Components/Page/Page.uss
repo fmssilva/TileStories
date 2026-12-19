@@ -2,7 +2,6 @@
 .ts-topbar {
     flex-shrink: 0;
     padding: 0 var(--ts-space-2) 0 var(--ts-space-2);
-    --topbar-line: var(--ts-topbar-line);
     --topbar-title-medium: var(--ts-topbar-title-medium);
 }
 
@@ -58,22 +57,11 @@
     transition-duration: var(--ts-duration-fade);
 }
 .ts-topbar--pinned-in { translate: 0 0; }
-.ts-topbar--capsule {
-    margin: 0 var(--ts-space-2) 0 var(--ts-space-2);
-    padding: var(--ts-space-1) var(--ts-space-1) var(--ts-space-1) var(--ts-space-1);
-    border-width: var(--ts-line-width);
-    border-top-left-radius: var(--ts-radius-xl);
-    border-top-right-radius: var(--ts-radius-xl);
-    border-bottom-left-radius: var(--ts-radius-xl);
-    border-bottom-right-radius: var(--ts-radius-xl);
-}
-.ts-style-balloons .ts-topbar--capsule { border-width: 0; }
-.ts-style-balloons .ts-topbar--capsule > .ts-frame {
-    --hand: "pill";
-    --hand-lip: "--ts-outline-width";
-    --hand-lip-x: "--ts-outline-width";
-    --hand-lip-col: var(--ts-shadow-hard);
-}
+/* KIT-U4A: the bar sits on level 1's full-width top band (TsSurface.Top, AT-273); a search row may follow (D2) */
+.ts-topbar__top { position: absolute; left: 0; right: 0; top: 0; }
+.ts-topbar__search { flex-direction: row; align-items: center; margin-top: var(--ts-space-2); }
+.ts-topbar__search-field { flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.ts-topbar__search-disc { flex-shrink: 0; margin-left: var(--ts-space-2); }
 
 .ts-itembar {
     margin: 0 var(--ts-itembar-inset) var(--ts-itembar-float-gap) var(--ts-itembar-inset);
@@ -102,35 +90,21 @@
 .ts-itembar__mark { position: absolute; left: var(--ts-space-1); bottom: var(--ts-space-1); margin: 0; }
 .ts-itembar__count { flex-shrink: 0; margin: 0 0 0 var(--ts-space-2); padding: 0; color: var(--ts-ink); white-space: nowrap; }
 
-.ts-commands { flex-shrink: 0; }
-.ts-commands > .ts-commands__floor--item {
-    margin: 0 var(--ts-commands-item-inset);
-    border-radius: var(--ts-commands-item-radius);
-}
-.ts-commands__floor--all {
-    margin: 0 var(--ts-commands-all-inset) var(--ts-commands-all-inset) var(--ts-commands-all-inset);
-    border-radius: var(--ts-commands-all-radius);
-    background-color: var(--ts-clear);
-}
-.ts-commands__floor--all > .ts-volume { display: none; }
-.ts-commands__item { height: var(--ts-media-row); flex-direction: row; align-items: center; padding: 0 var(--ts-space-3); }
-.ts-commands__rule {
-    padding-top: var(--ts-line-width);
-    margin: var(--ts-commands-gap) 0;
-    border-bottom-width: var(--ts-commands-rule-lit-width);
-    border-bottom-color: var(--ts-commands-rule-lit);
-    background-color: var(--ts-commands-rule);
-}
-.ts-commands__all { height: var(--ts-media-row); flex-direction: row; align-items: center; justify-content: space-around; padding: 0 var(--ts-space-2); }
-.ts-commands__slot, .ts-commands__gap { flex-grow: 1; flex-basis: 0; align-items: center; }
-.ts-commands--banded { background-color: var(--ts-surf-raised-n1-face); }
-.ts-commands--one { flex-direction: row; border-radius: var(--ts-radius-l); background-color: var(--ts-surf-raised-n1-face); }
+/* The Command rows (KIT-U4A, AT-276/226): two tiers, no divider, 132 high (16 + 48 + 8 + 44 + 16); picks paint them */
+.ts-commands { flex-shrink: 0; padding: var(--ts-space-4) var(--ts-space-2); }
+.ts-commands__floor--item { border-radius: var(--ts-radius-xl); }
+.ts-commands__floor--all { margin-top: var(--ts-commands-gap); }
+.ts-commands__item { height: var(--ts-commands-well); flex-direction: row; align-items: center; padding: 0 var(--ts-space-1); }
+.ts-commands__all { height: var(--ts-commands-row2); flex-direction: row; align-items: center; justify-content: space-between; padding: 0 var(--ts-space-3); }
+.ts-commands__slot, .ts-commands__gap { flex-grow: 0; flex-basis: auto; align-items: center; }
+.ts-commands__gap { width: var(--ts-commands-disc); }
+.ts-commands__progress { position: absolute; top: var(--ts-space-1); left: var(--ts-space-4); right: var(--ts-space-4); }
+.ts-commands--one { flex-direction: row; padding: 0; border-radius: var(--ts-radius-l); }
 .ts-commands.ts-commands--one > .ts-commands__floor { margin: 0; border-radius: 0; background-color: var(--ts-clear); }
 .ts-commands--one > .ts-commands__floor > .ts-volume { display: none; }
 .ts-commands--one > .ts-commands__floor--item { flex-grow: 0; flex-shrink: 0; }
-.ts-commands--one > .ts-commands__floor--all { flex-grow: 1; }
+.ts-commands--one > .ts-commands__floor--all { flex-grow: 1; margin-top: 0; }
 .ts-commands--one .ts-commands__item { padding: 0 var(--ts-space-2); }
-.ts-commands--one > .ts-commands__rule { width: var(--ts-line-width); height: auto; padding-top: 0; margin: var(--ts-space-3) 0; border-bottom-width: 0; }
 .ts-commands--one .ts-commands__all { justify-content: space-between; padding: 0; }
 .ts-commands--one .ts-commands__gap { display: none; }
 .ts-commands--one .ts-commands__slot { flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
@@ -242,23 +216,11 @@
 .ts-style-balloons .ts-illustration--camera-off { border-width: var(--ts-outline-width); border-color: var(--ts-ink); }
 .ts-illustration--camera-off > .ts-icon { width: var(--ts-touch-target); height: var(--ts-touch-target); color: var(--ts-ink); }
 
-.ts-topbar__line { position: absolute; left: 0; right: 0; height: var(--ts-topbar-line-width); }
-.ts-style-balloons .ts-topbar__line { height: var(--ts-space-2); }
-.ts-topbar__line-hand { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.ts-style-balloons .ts-topbar__line-hand { --hand: "line"; --hand-ink: var(--ts-topbar-line); }
 .ts-topbar__band-in { position: absolute; left: 0; top: 0; right: 0; }
 
-.ts-commands--floors .ts-commands__item { height: var(--ts-commands-item-height); padding: 0 var(--ts-commands-item-pad); }
-.ts-commands--floors .ts-commands__item > .ts-ibtn > .ts-ibtn__disc { width: var(--ts-commands-key); height: var(--ts-commands-key); }
-.ts-commands--floors .ts-commands__item > .ts-ibtn > .ts-ibtn__disc > .ts-icon { width: var(--ts-commands-key-glyph); height: var(--ts-commands-key-glyph); }
-.ts-commands--floors .ts-commands__item > .ts-transport__key--main > .ts-ibtn__disc { width: var(--ts-commands-key-main); height: var(--ts-commands-key-main); }
-.ts-commands--floors .ts-commands__item > .ts-transport__key--main > .ts-ibtn__disc > .ts-icon { width: var(--ts-commands-key-main-glyph); height: var(--ts-commands-key-main-glyph); }
-.ts-commands--floors .ts-commands__item > .ts-transport__key--main { margin: 0 var(--ts-commands-key-gap); }
+.ts-commands--floors .ts-commands__item > .ts-ibtn > .ts-ibtn__disc { width: var(--ts-commands-disc); height: var(--ts-commands-disc); }
+.ts-commands--floors .ts-commands__item > .ts-transport__key--main > .ts-ibtn__disc { width: var(--ts-commands-play); height: var(--ts-commands-play); }
+.ts-commands--floors .ts-commands__item > .ts-transport__key--main { margin: 0 var(--ts-space-3); }
 .ts-commands--floors .ts-commands__item > .ts-type { flex-grow: 1; -unity-text-align: middle-center; }
-.ts-commands--floors > .ts-commands__rule { margin: var(--ts-commands-rule-above) var(--ts-commands-all-pad) 0 var(--ts-commands-all-pad); }
-.ts-commands--floors .ts-commands__all { height: var(--ts-commands-all-height); justify-content: space-between; padding: 0 var(--ts-commands-all-pad); }
-.ts-commands--floors .ts-commands__all > .ts-commands__slot, .ts-commands--floors .ts-commands__all > .ts-commands__gap { flex-grow: 0; flex-basis: auto; }
-.ts-commands--floors .ts-commands__all > .ts-commands__gap { width: var(--ts-commands-slot); }
-.ts-commands--floors .ts-commands__all > .ts-ibtn > .ts-ibtn__disc { width: var(--ts-commands-slot); height: var(--ts-commands-slot); }
-.ts-commands--floors .ts-commands__all > .ts-ibtn > .ts-ibtn__disc > .ts-icon { width: var(--ts-commands-slot-glyph); height: var(--ts-commands-slot-glyph); }
-.ts-commands--floors .ts-commands__all > .ts-ibtn--cta > .ts-ibtn__disc { width: var(--ts-commands-slot-cta); height: var(--ts-commands-slot-cta); }
+.ts-commands--floors .ts-commands__all > .ts-ibtn > .ts-ibtn__disc { width: var(--ts-commands-disc); height: var(--ts-commands-disc); }
+.ts-commands--floors .ts-commands__all > .ts-ibtn--cta > .ts-ibtn__disc { width: var(--ts-commands-cta); height: var(--ts-commands-cta); }

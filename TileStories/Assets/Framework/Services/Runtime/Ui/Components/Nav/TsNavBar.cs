@@ -1,6 +1,7 @@
 // The Navigation bar: one painted bar of items, neutral until one is chosen (a raised disc, a pill or an underline), with at most one item lit apart (Highlight).
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -62,6 +63,7 @@ namespace TileStories.Services
             public string ChosenWordsToken;
             public string DiscInkToken;
             public bool Guide;
+            public string Group;
         }
 
         public sealed class Item
@@ -87,12 +89,14 @@ namespace TileStories.Services
         private static readonly CustomStyleProperty<float> RoomToken = new("--ts-navbar-room");
         private static readonly CustomStyleProperty<float> BumpHalfToken = new("--ts-navbar-bump-half");
         private static readonly CustomStyleProperty<float> RaisedRadiusToken = new("--ts-navbar-raised-radius");
-        private static readonly CustomStyleProperty<float> RaisedDiscToken = new("--ts-navbar-disc-raised");
+        private static readonly CustomStyleProperty<float> RaisedDiscToken = new("--ts-navbar-chosen");
         private static readonly CustomStyleProperty<float> FilledDiscToken = new("--ts-navbar-disc-filled");
         private static readonly CustomStyleProperty<float> CradleGapToken = new("--ts-navbar-cradle-gap");
         private static readonly CustomStyleProperty<float> PillInsetToken = new("--ts-navbar-pill-inset");
-        private static readonly CustomStyleProperty<float> HiGrowToken = new("--navbar-hi-grow");
+        private static readonly CustomStyleProperty<float> HiSizeToken = new("--ts-navbar-hi-size");
+        private static readonly CustomStyleProperty<float> HiRiseToken = new("--ts-navbar-hi-rise");
 
+        public const string AzuPick = ButtonStateRule.PickPrefix + "azu";
         private static float EdgeStep => KitTheme.Number("--ts-navbar-edge-step");
         private readonly List<Item> _items = new();
         private readonly List<ItemLook> _looks = new();
@@ -106,14 +110,13 @@ namespace TileStories.Services
             pickingMode = PickingMode.Ignore;
             AddToClassList(Block);
             Surface = Part("surface", PickingMode.Ignore);
-            Surface.generateVisualContent += PaintSurface;
             Add(Surface);
             Body = Part("body", PickingMode.Ignore);
             Body.Add(new TsVolume { name = "volume" });
             Add(Body);
-            Frame = TsParts.Frame();
-            Frame.AddToClassList(Block + "__frame");
-            Add(Frame);
+            TsSurface.Wear(Body, SurfaceDepth.Raised, SurfaceTone.Normal, SurfaceStep.N1, "l");
+            ComponentPicks.Wear(Body, ComponentPicks.NavBarBody);
+            Frame = Body.hierarchy.Children().OfType<TsRoughFrame>().First();
             Row = Part("row", PickingMode.Position);
             Add(Row);
             Pill = Part("pill", PickingMode.Ignore);
@@ -124,7 +127,8 @@ namespace TileStories.Services
             Blur = new TsHalo { Soft = true, name = "chosen-blur" };
             DiscBlur.Add(Blur);
             Add(DiscBlur);
-            Disc = KitDisc("disc", "solid", () => Tapped?.Invoke(ChosenIndex));
+            Disc = KitDisc("disc", "glass", () => Tapped?.Invoke(ChosenIndex));
+            Disc.Strong = true;
             DiscFrame = Disc.DiscFace.Q<TsRoughFrame>();
             DiscIcon = Disc.Glyph;
             Add(Disc);
@@ -180,9 +184,9 @@ namespace TileStories.Services
         public bool Playful => ThemeController.IsPlayful(this);
 
         public IReadOnlyList<NavBarShapeRule.Command> PaintedPath { get; private set; } = new List<NavBarShapeRule.Command>();
-        public Color PaintedFill { get; private set; }
-        public Color PaintedLine { get; private set; }
-        public bool PaintedShadow { get; private set; }
+        public Color PaintedFill => Color.clear;
+        public Color PaintedLine => Color.clear;
+        public bool PaintedShadow => false;
         public float Centre { get; private set; } = float.NaN;
         public float CentreTarget { get; private set; } = float.NaN;
         public bool Sliding => _slide != null && _sliding;
@@ -215,7 +219,7 @@ namespace TileStories.Services
                 item.Label.text = _looks[i].Words ?? "";
                 item.Button.EnableInClassList(Block + "__item--face", _looks[i].Guide);
                 var face = item.Button.Q(className: Block + "__face");
-                if (face != null && _looks[i].Guide) TsAvatarButton.DressFace?.Invoke(face);
+                if (face != null && _looks[i].Guide) TsAvatarButton.DressFace?.Invoke(face.Q(className: Block + "__face-picture"));
                 item.Button.tooltip = item.Label.text;
                 Row.Add(item.Button);
             }
@@ -275,6 +279,10 @@ namespace TileStories.Services
             var button = new TsPressable(ItemClass, () => Tapped?.Invoke(index)) { name = "nav-bar-item-" + index };
             var face = new VisualElement { name = "face", pickingMode = PickingMode.Ignore };
             face.AddToClassList(Block + "__face");
+            var picture = new VisualElement { name = "face-picture", pickingMode = PickingMode.Ignore };
+            picture.AddToClassList(Block + "__face-picture");
+            face.Add(picture);
+            ComponentPicks.Wear(face, AzuPick, "round");
             button.Add(face);
             var icon = new TsIcon();
             icon.AddToClassList(Block + "__icon");
@@ -306,10 +314,7 @@ namespace TileStories.Services
             style.height = Room + BarHeight;
             Row.style.top = look.AtBottom ? Room : 0f;
             Row.style.height = BarHeight;
-            Frame.style.top = look.AtBottom ? Room : 0f;
-            Frame.style.height = BarHeight;
-            Frame.style.bottom = StyleKeyword.Auto;
-            HiSize = Token(RaisedDiscToken) + Token(HiGrowToken);
+            HiSize = Token(HiSizeToken);
             Hi.style.width = Hi.style.height = HiSize;
             HiFace.style.width = HiFace.style.height = HiSize;
             HiFace.style.borderTopLeftRadius = HiFace.style.borderTopRightRadius =
@@ -325,17 +330,7 @@ namespace TileStories.Services
 
         private void Paint()
         {
-            var look = Shown;
-            bool overImage = OverImage, playful = Playful;
-            string fillToken = look.Fill == FillSolid ? "--ts-bar"
-                : look.Fill == FillGlass ? (OverHero ? "--ts-chrome-glass-hero" : SurfaceRule.N1Face)
-                : !OverHero ? "--ts-bar" : look.AtBottom ? null : "--ts-scrim-hero";
-            string lineToken = look.Fill == FillGlass && OverHero ? "--ts-chrome-line-hero" : look.Fill == FillClear && OverHero ? null
-                : look.Fill == FillGlass && OverWorld ? "--ts-world-edge" : "--ts-hair";
-            PaintedFill = playful ? default : Colour(fillToken);
-            PaintedLine = playful ? default : Colour(lineToken);
-            PaintedShadow = !playful && look.IsFloating && look.Fill == FillSolid;
-
+            bool overImage = OverImage;
             Color white = Colour("--ts-on-scrim");
             string chosenToken = ChosenIndex >= 0 && ChosenIndex < _looks.Count ? _looks[ChosenIndex].ChosenToken : "--ts-accent";
             Color chosenColour = overImage ? white : Colour(chosenToken ?? "--ts-accent");
@@ -350,28 +345,25 @@ namespace TileStories.Services
                 _items[i].Label.style.unityFontStyleAndWeight = NavBarLookRule.LabelBold(chosen, hi || item.Guide || NavBarLookRule.Neutral(item.IconToken))
                     ? new StyleEnum<FontStyle>(FontStyle.Bold) : new StyleEnum<FontStyle>(StyleKeyword.Null);
             }
-            string inkToken = ChosenIndex >= 0 && ChosenIndex < _looks.Count ? _looks[ChosenIndex].DiscInkToken : "--ts-on-accent";
-            Color discInk = overImage ? Opaque(Colour("--ts-scrim-hero")) : Colour(inkToken ?? "--ts-on-accent");
-            KitPaint.Face(Disc, playful ? default : chosenColour);
-            DiscFrame.FaceOverride = playful ? chosenColour : null;
-            Blur.SoftColour = chosenColour;
-            Blur.style.display = playful || overImage ? DisplayStyle.None : DisplayStyle.Flex;
-            KitPaint.Ink(DiscIcon, discInk);
-            Hi.Cta = HighlightIndex >= 0;
+            Disc.Group = ChosenIndex >= 0 && ChosenIndex < _looks.Count ? GroupOf(_looks[ChosenIndex]) : "";
+            Blur.style.display = DisplayStyle.None;
+            bool rest = HighlightIndex >= 0 && !HighlightChosen;
+            Hi.Hosted = rest;
+            Hi.Cta = HighlightChosen;
             Hi.Strong = HighlightChosen;
-            Color gold = Colour("--ts-navbar-cta-ink");
-            if (gold.a <= 0f) gold = Colour("--ts-wall-mark");
-            var hiLook = HighlightIndex >= 0 && HighlightIndex < _looks.Count ? _looks[HighlightIndex] : default;
-            string hiFace = HighlightChosen ? hiLook.ChosenToken : null;
-            KitPaint.Face(HiFace, hiFace != null && !playful ? Colour(hiFace) : KitPaint.Sheet);
-            var hiFrame = HiFace.Q<TsRoughFrame>();
-            if (hiFrame != null) hiFrame.FaceOverride = hiFace != null && playful ? Colour(hiFace) : null;
-            KitPaint.Ink(HiIcon, HighlightChosen ? Colour(hiFace != null ? hiLook.DiscInkToken ?? NavBarLookRule.InkOn(hiFace) : "--ts-on-accent") : gold);
-            var wash = chosenColour;
-            wash.a = KitTheme.Number(overImage ? "--ts-navbar-wash-over" : "--ts-navbar-wash");
-            KitPaint.Face(Pill, wash);
-            KitPaint.Face(Underline, chosenColour);
-            Surface.MarkDirtyRepaint();
+            Hi.Group = HighlightChosen && HighlightIndex < _looks.Count ? GroupOf(_looks[HighlightIndex]) : "";
+            if (rest) TsSurface.Wear(HiFace, ComponentPicks.Of(this, ComponentPicks.NavBarBody).With(LineMark.Cta), "m");
+            if (HighlightIndex >= 0 && !HighlightChosen) KitPaint.Ink(HiIcon, Colour(GuideStar));
+            else KitPaint.Ink(HiIcon, StyleKeyword.Null);
+        }
+
+        public const string GuideStar = "--ts-guide-star";
+
+        public static string GroupOf(ItemLook item)
+        {
+            if (!string.IsNullOrEmpty(item.Group)) return item.Group;
+            string token = item.ChosenToken ?? "";
+            return token.StartsWith(ButtonStateRule.FamilyPrefix) ? token.Substring(ButtonStateRule.FamilyPrefix.Length) : "";
         }
 
         private void Place(bool slide)
@@ -428,7 +420,10 @@ namespace TileStories.Services
             bool chosen = ChosenIndex >= 0 && ChosenIndex < _looks.Count && !float.IsNaN(Centre);
             bool raised = look.IsRaised;
             float width = BarWidth;
-            float bellX = float.IsNaN(width) ? Centre : NavBarShapeRule.BumpX(chosen ? Centre : width * 0.5f, width, RaisedDiscRadius);
+            float at = chosen ? Centre : width * 0.5f;
+            float bellX = float.IsNaN(width) ? Centre : Sinks
+                ? NavBarShapeRule.CradleX(at, width, NavBarShapeRule.CrestRadius(-1f, RaisedDiscRadius, Token(CradleGapToken)), CornerRadius, Token(CradleGapToken))
+                : NavBarShapeRule.BumpX(at, width, RaisedDiscRadius);
             float hiX = HiCentre();
             if (!float.IsNaN(width) && width > 0f)
             {
@@ -439,9 +434,10 @@ namespace TileStories.Services
                     bumps.Add(new NavBarShapeRule.Bump(HighlightChosen ? hiX : bellX, rise, NavBarShapeRule.CrestRadius(rise, discRadius, gap)));
                 var path = NavBarShapeRule.Path(width, BarHeight, Room, CornerRadius, bumps, BumpHalf);
                 PaintedPath = look.AtBottom ? path : NavBarShapeRule.Mirror(path, Room + BarHeight);
-                Frame.SetEdge(NavBarShapeRule.EdgeProfile(path, Room, width, EdgeStep), EdgeStep, look.AtBottom ? 't' : 'b');
-                PlaceBody(bumps.Count == 0);
-                Surface.MarkDirtyRepaint();
+                var edge = NavBarShapeRule.EdgeProfile(path, Room, width, EdgeStep);
+                Frame.SetEdge(edge, EdgeStep, look.AtBottom ? 't' : 'b');
+                Body.Q<TsVolume>("volume")?.Bend(look.AtBottom ? edge : null, EdgeStep);
+                PlaceBody(true);
             }
 
             bool disc = chosen && look.ChosenDisc && !HighlightChosen;
@@ -453,6 +449,7 @@ namespace TileStories.Services
                 if (raised)
                 {
                     float discTop = NavBarShapeRule.DiscTop(Room, NavBarShapeRule.BellHeight(RaisedDiscRadius)) + NavBarShapeRule.Sink(look.Depth, RaisedDiscRadius);
+                    if (look.AtBottom && WordTop(ChosenIndex) is var word && !float.IsNaN(word)) discTop = Mathf.Min(discTop, word - WordGap - DiscSize);
                     Disc.style.top = look.AtBottom ? discTop : Room + BarHeight - discTop - DiscSize;
                 }
                 else
@@ -493,15 +490,26 @@ namespace TileStories.Services
             return float.IsNaN(BarWidth) ? centre : NavBarShapeRule.BumpX(centre, BarWidth, HiSize * 0.5f);
         }
 
+        private float WordGap => ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(WordGapToken, out float gap) ? gap : 0f;
+
+        public const string WordGapToken = "--ts-disc-label-gap";
+
+        private float WordTop(int index)
+        {
+            if (index < 0 || index >= _items.Count) return float.NaN;
+            var label = _items[index].Label;
+            if (label.resolvedStyle.display == DisplayStyle.None) return float.NaN;
+            return Row.layout.y + _items[index].Button.layout.y + label.layout.y;
+        }
+
         private void DrawHi(float centre)
         {
             bool shown = !float.IsNaN(centre);
             Hi.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
             if (!shown) return;
             Hi.style.left = centre - HiSize * 0.5f;
-            float over = HighlightChosen ? 0.5f : HiOver;
-            float sink = HighlightChosen ? NavBarShapeRule.Sink(Shown.Depth, HiSize * 0.5f) : 0f;
-            if (Shown.HiLook == HiRaised) Hi.style.top = Shown.AtBottom ? Room - HiSize * over + sink : BarHeight - HiSize * (1f - over) - sink;
+            float rise = HighlightChosen ? HiSize * 0.5f - NavBarShapeRule.Sink(Shown.Depth, HiSize * 0.5f) : Token(HiRiseToken);
+            if (Shown.HiLook == HiRaised) Hi.style.top = Shown.AtBottom ? Room - rise : BarHeight - HiSize + rise;
             else
             {
                 var button = _items[HighlightIndex].Button.layout;
@@ -526,56 +534,8 @@ namespace TileStories.Services
         private float Rise(float discRadius) =>
             NavBarShapeRule.EdgeRise(Shown.Depth, discRadius, Token(CradleGapToken));
 
-        private void PaintSurface(MeshGenerationContext mgc)
-        {
-            if (PaintedPath.Count == 0) return;
-            var painter = mgc.painter2D;
-            if (PaintedShadow && PaintedFill.a > 0f)
-            {
-                var shade = Colour("--ts-elevation-1");
-                shade.a *= 0.3f;
-                for (int i = 1; i <= 3; i++) Trace(painter, PaintedPath, new Vector2(0f, i * 2f), shade, null);
-            }
-            Trace(painter, PaintedPath, Vector2.zero, PaintedFill.a > 0f ? PaintedFill : (Color?)null, PaintedLine.a > 0f ? PaintedLine : (Color?)null);
-        }
-
-        private static void Trace(Painter2D painter, IReadOnlyList<NavBarShapeRule.Command> path, Vector2 offset, Color? fill, Color? line)
-        {
-            if (fill == null && line == null) return;
-            painter.BeginPath();
-            Vector2 start = default, at = default;
-            foreach (var c in path)
-            {
-                switch (c.Op)
-                {
-                    case NavBarShapeRule.Op.Move: painter.MoveTo(start = at = c.P1 + offset); break;
-                    case NavBarShapeRule.Op.Line: painter.LineTo(at = c.P1 + offset); break;
-                    case NavBarShapeRule.Op.Quad: painter.QuadraticCurveTo(c.P1 + offset, at = c.P2 + offset); break;
-                    case NavBarShapeRule.Op.Cubic: painter.BezierCurveTo(c.P1 + offset, c.P2 + offset, at = c.P3 + offset); break;
-                    case NavBarShapeRule.Op.Close: if ((at - start).sqrMagnitude > 1e-4f) painter.ClosePath(); break;
-                }
-            }
-            if (fill.HasValue)
-            {
-                painter.fillColor = fill.Value;
-                painter.Fill();
-            }
-            if (line.HasValue)
-            {
-                painter.strokeColor = line.Value;
-                painter.lineWidth = KitTheme.Number("--ts-navbar-hair-width");
-                painter.Stroke();
-            }
-        }
-
         private Color Colour(string token) =>
             token != null && ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(token, out Color colour) ? colour : default;
-
-        private static Color Opaque(Color colour)
-        {
-            colour.a = 1f;
-            return colour;
-        }
 
         private float Token(CustomStyleProperty<float> token)
         {
@@ -586,7 +546,7 @@ namespace TileStories.Services
 
         private TsIconButton KitDisc(string part, string kind, Action tapped)
         {
-            var disc = new TsIconButton("", kind, "m", tapped) { name = "nav-bar-" + part, Fixed = true, Hosted = part == "disc" };
+            var disc = new TsIconButton("", kind, "m", tapped) { name = "nav-bar-" + part, Fixed = true };
             disc.AddToClassList(Block + "__" + part);
             disc.Glyph.AddToClassList(Block + "__disc-icon");
             return disc;

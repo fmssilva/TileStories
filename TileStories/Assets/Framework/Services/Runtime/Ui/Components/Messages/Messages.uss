@@ -167,7 +167,7 @@
 .ts-status-dot--tone-info { background-color: var(--ts-system-info); }
 .ts-status-dot--tone-warn { background-color: var(--ts-system-warn); }
 .ts-status-dot--tone-ok { background-color: var(--ts-system-ok); }
-.ts-status-dot--stop { width: var(--ts-subrow-kind-disc-h); height: var(--ts-subrow-kind-disc-h); border-width: var(--ts-line-width); border-color: var(--ts-control-edge); background-color: var(--ts-surface); }
+.ts-status-dot--stop { width: var(--ts-disc-point); height: var(--ts-disc-point); border-width: var(--ts-line-width); border-color: var(--ts-control-edge); background-color: var(--ts-surface); }
 .ts-status-dot--stop.ts-status-dot--on { width: var(--ts-subrow-dot-chosen); height: var(--ts-subrow-dot-chosen); background-color: var(--ts-accent); border-width: 0; }
 .ts-status-dot--stop > .ts-halo { display: none; }
 .ts-status-dot--stop.ts-status-dot--on > .ts-halo { display: flex; }

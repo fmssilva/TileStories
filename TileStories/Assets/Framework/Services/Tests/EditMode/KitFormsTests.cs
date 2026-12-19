@@ -17,18 +17,18 @@ namespace TileStories.Editor.Tests
         {
             var row = new SubRowView();
             var kind = row.AddKind("Photos", "photo");
-            Assert.AreEqual("round", kind.Face, "row: the kinds are r11's round discs (AT-219)");
+            Assert.IsTrue(kind.Face == "" && kind.Light, "row: the kinds are level-3 light discs (KIT-U4A, E2)");
             Assert.IsTrue(row.Chevron.Wearing(TsChevron.RowClose), "its ⌄ is the row's close");
             Assert.IsFalse(row.Chevron.Wearing(TsChevron.OnPaper), "off the roller: the light disc");
             row.Layout = "scroll";
-            Assert.AreEqual("seal", kind.Face, "scroll: the kinds are seals");
+            Assert.IsTrue(kind.Face == "" && kind.Light, "scroll: the same light discs (one look, KIT-U4A)");
             Assert.IsTrue(row.Chevron.Wearing(TsChevron.OnPaper), "on the roller");
             row.Layout = "row";
             Assert.AreEqual(new[] { TsChevron.RowClose }, TsChevron.Wears.Where(row.Chevron.Wearing).ToArray(), "back on the row: only the row's close");
             Assert.AreEqual(TsChevron.Secondary, row.Chevron.Form, "the Secondary chevron (AT-75)");
             row.Head = true;
-            Assert.AreEqual("round", kind.Face, "in a panel's head: round discs");
-            Assert.AreEqual(1, kind.GetClasses().Count(c => c.StartsWith("ts-ibtn--face-")), "one face at a time");
+            Assert.IsTrue(kind.Face == "" && kind.Light, "in a panel's head: the same light discs");
+            Assert.AreEqual(0, kind.GetClasses().Count(c => c.StartsWith("ts-ibtn--face-")), "no own face");
         }
 
         [Test]
@@ -110,33 +110,32 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheCommandRows_HoldTwoFloorsAndARule_InOneFormAtATime()
+        public void TheCommandRows_HoldTwoFloors_NoDivider_InOneFormAtATime()
         {
             var rows = new TsCommandRows();
-            Assert.AreEqual(new[] { rows.ItemFloor, rows.Rule, rows.AllFloor }, rows.Children().ToArray(), "row 1's floor, the rule, row 2's floor (MD-475)");
-            Assert.IsTrue(rows.ItemFloor.Children().First().ClassListContains("ts-volume") && rows.AllFloor.Children().First().ClassListContains("ts-volume"), "each floor its own relief");
-            Assert.AreEqual(PickingMode.Ignore, rows.Rule.pickingMode, "the rule takes no tap");
+            Assert.AreEqual(new[] { rows.ItemFloor, rows.AllFloor }, rows.Children().Where(c => c is not TsVolume).ToArray(), "row 1's floor, row 2's floor, no divider (AT-276)");
             var gap = rows.AddGap();
             var slot = rows.AddSlot(new TsIconButton("full", "glass", "m"));
             Assert.AreEqual(new VisualElement[] { gap, slot }, rows.All.Children().ToArray(), "every item's commands on row 2");
             Assert.IsTrue(slot.ClassListContains("ts-commands__slot") && gap.ClassListContains("ts-commands__gap"));
             Assert.IsTrue(rows.ClassListContains("ts-commands--floors"), "under the piece by default");
-            foreach (string form in TsCommandRows.Forms)
+            foreach (string form in new[] { TsCommandRows.Floors, TsCommandRows.One })
             {
                 rows.Form = form;
                 Assert.AreEqual(new[] { "ts-commands--" + form }, rows.GetClasses().Where(c => c.StartsWith("ts-commands--")).ToArray(), form);
             }
+            rows.Form = TsCommandRows.Banded;
+            Assert.AreEqual(TsCommandRows.Floors, rows.Form, "banded reads as the floors (KIT-U4A Q2)");
             rows.Form = "nope";
             Assert.AreEqual(TsCommandRows.Floors, rows.Form, "an unknown form: the floors");
         }
 
         [Test]
-        public void TheCommandRows_Row1_IsBuiltFromTheKitsWellSurface()
+        public void TheCommandRows_WearTheirLevel4Picks()
         {
+            Assert.IsTrue(ComponentPicks.IsPick(ComponentPicks.CommandsBody) && ComponentPicks.IsPick(ComponentPicks.CommandsItem), "the body and the item tier are level-4 picks");
             var rows = new TsCommandRows();
-            Assert.AreEqual("well", TsSurface.KindOf(rows.ItemFloor), "row 1 = the kit's well surface (AT-261: a bigger part built from the base parts, mock .well.deep)");
-            Assert.AreEqual(1, rows.ItemFloor.Children().OfType<TsVolume>().Count(), "the surface's one relief");
-            Assert.AreEqual("", TsSurface.KindOf(rows.AllFloor), "row 2's discs sit on the panel's glass, no surface of their own");
+            Assert.AreEqual("", TsSurface.KindOf(rows.AllFloor), "row 2's discs sit on the body, no surface of their own");
         }
 
         [Test]

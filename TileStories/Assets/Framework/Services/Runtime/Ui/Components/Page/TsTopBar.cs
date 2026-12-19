@@ -1,4 +1,6 @@
 // The Top bar (AT-65/136/204/214): one 48 pt row -- the lead (close or a client's part), the title over the path or a subtitle, up to 3 trail
+// discs -- on level 1's full-width top band (TsSurface.Top: the fading blur, AT-273; KIT-U4A: no capsule, no foot line), with an optional
+// search row under it (Search: the search field, a bare filter icon in it, up to 2 discs beside it).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,10 +17,8 @@ namespace TileStories.Services
         public const string Row = "row", Large = "large", InPanel = "in-panel", Pinned = "pinned";
         public static readonly string[] Forms = { Row, Large, InPanel, Pinned };
         public const string PinnedInClass = RootClass + "--pinned-in";
-        public const string LineClass = RootClass + "__line", HandLineClass = RootClass + "__line-hand", BandInClass = RootClass + "__band-in";
-        private static readonly CustomStyleProperty<Color> LineInk = new("--topbar-line");
+        public const string BandInClass = RootClass + "__band-in", TopBandClass = RootClass + "__top", SearchClass = RootClass + "__search";
         private static readonly CustomStyleProperty<float> TitleMedium = new("--topbar-title-medium");
-        private static readonly string[] Lined = { TsPanelBar.Gradient, TsPanelBar.Page, TsPanelBar.Opaque };
 
         public TsIconButton Close { get; }
         public TsIconButton Where { get; }
@@ -37,9 +37,7 @@ namespace TileStories.Services
         private readonly TsText _large = new("", "display") { name = "ts-topbar-large", pickingMode = PickingMode.Ignore };
         private readonly TsText _heading = new("", "heading") { name = "ts-topbar-heading", pickingMode = PickingMode.Ignore };
         private readonly List<VisualElement> _trail = new();
-        private readonly VisualElement _line = new() { name = "ts-topbar-line", pickingMode = PickingMode.Ignore };
-        private readonly FadePainter _linePainter = new(new FadeOptions(null, true));
-        private Color _lineInk;
+        private readonly VisualElement _top = new() { name = "ts-topbar-top" };
         private bool _themeMedium;
         private string _form = Row;
         private Action _onClose;
@@ -52,7 +50,9 @@ namespace TileStories.Services
         {
             name = "ts-topbar";
             AddToClassList(RootClass);
-            Add(TsParts.Frame());
+            _top.AddToClassList(TopBandClass);
+            TsSurface.Top(_top);
+            Add(_top);
             Bar = new VisualElement { name = "ts-topbar-row" };
             Bar.AddToClassList(RootClass + "__row");
             Add(Bar);
@@ -89,15 +89,7 @@ namespace TileStories.Services
             _heading.AddToClassList(RootClass + "__heading");
             _large.AddToClassList(RootClass + "__large");
             Add(_large);
-            _line.AddToClassList(LineClass);
-            _line.AddManipulator(_linePainter);
-            var hand = new TsRoughFrame { name = "ts-topbar-line-hand" };
-            hand.AddToClassList(HandLineClass);
-            _line.Add(hand);
-            _line.style.display = DisplayStyle.None;
-            _line.RegisterCallback<GeometryChangedEvent>(_ => PaintLine());
             RegisterCallback<CustomStyleResolvedEvent>(e => ReadTheme(e.customStyle));
-            RegisterCallback<GeometryChangedEvent>(_ => PlaceFootLine());
             _hasClose = onClose != null;
             Close.style.display = _hasClose ? DisplayStyle.Flex : DisplayStyle.None;
             Where.style.display = onWhere == null ? DisplayStyle.None : DisplayStyle.Flex;
@@ -119,10 +111,9 @@ namespace TileStories.Services
                     int at = host?.IndexOf(this) ?? -1;
                     Band = new TsPanelBar(this, value, TsPanelBar.Top) { name = name + "-band" };
                     if (host != null) host.Insert(at, Band);
-                    WatchBand();
+                    Band.Carries = true;
                 }
                 else Band.Surface = value;
-                ShowLine();
             }
         }
 
@@ -131,62 +122,27 @@ namespace TileStories.Services
             Band = new TsPanelBar(null, surface, TsPanelBar.Top) { name = name + "-band", pickingMode = PickingMode.Ignore };
             Band.AddToClassList(BandInClass);
             host.Insert(0, Band);
-            WatchBand();
-            ShowLine();
+            Band.Carries = true;
             return Band;
         }
 
         public bool OverContent { get => ClassListContains(TsSurface.OverContentClass); set => EnableInClassList(TsSurface.OverContentClass, value); }
 
-        public bool LineShown => _line.resolvedStyle.display == DisplayStyle.Flex;
-
-        private void WatchBand()
-        {
-            Band.RegisterCallback<GeometryChangedEvent>(_ => ShowLine());
-            Band.Add(_line);
-        }
+        public VisualElement TopBand => _top;
 
         private void ReadTheme(ICustomStyle style)
         {
-            if (!style.TryGetValue(LineInk, out _lineInk)) _lineInk = default;
             bool medium = style.TryGetValue(TitleMedium, out float m) && m >= 0.5f;
             if (medium != _themeMedium)
             {
                 _themeMedium = medium;
                 ShowCapsule();
             }
-            ShowLine();
-        }
-
-        private void ShowLine()
-        {
-            bool on = Band != null && Array.IndexOf(Lined, Band.Shown) >= 0 && _lineInk.a > 0.01f && _form != InPanel && _form != Pinned;
-            var shown = on ? DisplayStyle.Flex : DisplayStyle.None;
-            if (_line.style.display != shown) _line.style.display = shown;
-            PlaceFootLine();
-            PaintLine();
-        }
-
-        private void PlaceFootLine()
-        {
-            if (Band == null || _line.parent != Band) return;
-            float foot = !float.IsNaN(Band.Foot) ? Band.Foot : layout.yMax;
-            float h = _line.resolvedStyle.height;
-            if (float.IsNaN(foot) || float.IsNaN(h)) return;
-            float top = foot - h * 0.5f;
-            if (Mathf.Abs(_line.resolvedStyle.top - top) > 0.01f) _line.style.top = top;
-        }
-
-        private void PaintLine()
-        {
-            float w = _line.layout.width;
-            bool straight = LineShown && !ThemeController.IsPlayful(this) && !float.IsNaN(w) && w >= 1f;
-            _linePainter.Options = new FadeOptions(straight ? TopBarRule.Line(_lineInk, w) : null, true);
         }
 
         public bool WhereLit { get => Where.Cta; set => Where.Cta = value; }
 
-        public const string OverMediaClass = RootClass + "--over-media", CapsuleClass = RootClass + "--capsule", HeadPathOnlyClass = RootClass + "__head--path-only";
+        public const string OverMediaClass = RootClass + "--over-media", HeadPathOnlyClass = RootClass + "__head--path-only";
         public const string TitleOutClass = RootClass + "__title--out";
         private bool _overMedia, _titleShown = true, _pathCapsule, _hasClose;
 
@@ -262,6 +218,31 @@ namespace TileStories.Services
             Insert(IndexOf(Bar) + 1, row);
         }
 
+        public VisualElement SearchRow { get; private set; }
+        public TsField SearchField { get; private set; }
+        public TsIconButton FilterTool { get; private set; }
+
+        public VisualElement Search(TsField field, Action filter, string filterName = "", IReadOnlyList<VisualElement> discs = null)
+        {
+            SearchRow?.RemoveFromHierarchy();
+            SearchField = field;
+            SearchRow = new VisualElement { name = "ts-topbar-search" };
+            SearchRow.AddToClassList(SearchClass);
+            field.AddToClassList(SearchClass + "-field");
+            SearchRow.Add(field);
+            FilterTool = filter != null ? field.AddTool("sliders", filterName, filter, bare: true) : null;
+            int shown = 0;
+            foreach (var disc in discs ?? Array.Empty<VisualElement>())
+            {
+                if (disc == null || shown++ >= 2) continue;
+                disc.AddToClassList(SearchClass + "-disc");
+                if (disc is TsIconButton b) b.Context = TsIconButton.InHead;
+                SearchRow.Add(disc);
+            }
+            Insert(IndexOf(Bar) + 1, SearchRow);
+            return SearchRow;
+        }
+
         public bool TitleIn { get => !Title.ClassListContains(TitleOutClass); set { Title.EnableInClassList(TitleOutClass, !value); ShowCapsule(); } }
 
         public void Lead(VisualElement part)
@@ -304,23 +285,22 @@ namespace TileStories.Services
             Close.style.display = _hasClose && (LeadPart == null || panel) ? DisplayStyle.Flex : DisplayStyle.None;
             foreach (var b in Buttons()) b.Context = panel ? "chrome" : TsIconButton.InHead;
             ShowCapsule();
-            ShowLine();
         }
 
         private void ShowCapsule()
         {
             bool form = _form == Row || _form == Pinned;
-            bool words = _titleShown && TitleIn && (form || !_overMedia), row = _overMedia && words && form;
-            EnableInClassList(CapsuleClass, row);
-            bool pinned = _form == Pinned && !row;
-            TsSurface.Wear(this, pinned ? "sheet" : "bar", "l", row);
-            TsSurface.Off(this, !row && !pinned);
-            Title.Role = row ? "open" : "heading";
+            bool words = _titleShown && TitleIn && (form || !_overMedia);
+            bool pinned = _form == Pinned;
+            _top.style.display = _form == Row || _form == Large ? DisplayStyle.Flex : DisplayStyle.None;
+            if (pinned) TsSurface.Wear(this, "sheet", "l", false);
+            TsSurface.Off(this, !pinned);
+            Title.Role = "heading";
             Title.Align = "";
-            Title.Weight = _themeMedium ? "regular" : row ? "bold" : "role";
+            Title.Weight = _themeMedium ? "regular" : "role";
             Title.style.display = _titleShown && form ? DisplayStyle.Flex : DisplayStyle.None;
             _large.style.display = _form == Large && !_overMedia ? DisplayStyle.Flex : DisplayStyle.None;
-            foreach (var b in Buttons()) b.OverMedia = _overMedia && !row;
+            foreach (var b in Buttons()) b.OverMedia = false;
             Head.EnableInClassList(HeadPathOnlyClass, _overMedia && !words && !_pathCapsule);
             bool capsule = _pathCapsule || (_overMedia && !words);
             if (Path.Capsule == capsule) return;

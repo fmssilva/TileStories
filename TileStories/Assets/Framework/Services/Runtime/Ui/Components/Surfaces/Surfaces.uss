@@ -208,6 +208,9 @@
 .ts-panelbar--floating { background-color: var(--ts-surf-raised-n1-face); border-top-left-radius: var(--ts-head-bar-radius); border-top-right-radius: var(--ts-head-bar-radius); border-bottom-left-radius: var(--ts-head-bar-radius); border-bottom-right-radius: var(--ts-head-bar-radius); }
 .ts-panelbar--floating > .ts-panelbar__fade { display: none; }
 .ts-panelbar--floating > .ts-topbar { padding-left: 0; padding-right: 0; }
+.ts-panelbar.ts-panelbar--carries { background-color: var(--ts-clear); border-width: 0; }
+.ts-panelbar--carries > .ts-volume { display: none; }
+.ts-panelbar--carries > .ts-frame { display: none; }
 .ts-panelbar--row.ts-panelbar--floating.ts-panelbar--top, .ts-panelbar--row.ts-panelbar--titled.ts-panelbar--floating { padding: var(--ts-head-bar-inset-y) var(--ts-head-bar-inset-x); }
 .ts-glass-vol .ts-panelbar--floating > .ts-volume, .ts-style-balloons .ts-panelbar--floating > .ts-volume { display: flex; --vol: "glass"; }
 .ts-style-balloons .ts-panelbar--floating { background-color: var(--ts-clear); }

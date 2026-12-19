@@ -23,7 +23,7 @@ namespace TileStories.Editor
             public bool Pick;
         }
 
-        private static readonly Regex Row = new(@"^\|\s*`(--ts-[a-z0-9-]+)`\s*\|\s*[123]\s*\|([^|]*)\|(.*)\|\s*$");
+        private static readonly Regex Row = new(@"^\|\s*`(--ts-[a-z0-9-]+)`\s*\|\s*[1-4]\s*\|([^|]*)\|(.*)\|\s*$");
         public const string None = "—";
         private static readonly Regex Px = new(@"\(?(-?[\d]+(?:,\d+)?)\s*px");
         private static readonly Regex Spread = new(@"spread\s*[\u2212-]\s*([\d,]+)\s*px");
@@ -31,7 +31,9 @@ namespace TileStories.Editor
         private static readonly Regex TopFade = new(@"^\|\s*--ts-surf-top-fade\s*\|\s*(\d+)\s*%\s*\u2192\s*(\d+)\s*%\s*a\s*(\d+)\s*%\s*\u2192\s*(\d+)\s*%\s*em\s*(\d+)\s*px;.*?m\u00e1scara\s*(\d+)\s*%");
 
         public const string DiscPrefix = "--ts-disc-";
-        private static readonly Regex DiscMeasure = new(@"^\|\s*(--ts-(?:disc|navbar)-[^|]*?)\s*\|\s*([^|;]*?)\s*(?:;[^|]*)?\|[^|]*\|\s*$");
+        public static readonly string[] BarPrefixes = { "--ts-navbar-", "--ts-commands-" };
+        public static readonly string[] BarNumbers = { "--ts-navbar-height", "--ts-navbar-chosen", "--ts-navbar-bump-half", "--ts-navbar-hi-rise", "--ts-navbar-hi-size" };
+        private static readonly Regex DiscMeasure = new(@"^\|\s*(--ts-(?:disc|navbar|commands)-[^|]*?)\s*\|\s*([^|;]*?)\s*(?:;[^|]*)?\|[^|]*\|\s*$");
 
         public static string Text() => File.ReadAllText(ValoresPath);
 
@@ -44,6 +46,12 @@ namespace TileStories.Editor
             for (int i = 0; i < n.Length; i++)
             {
                 string token = n[i].StartsWith("--") ? n[i] : stem + n[i];
+                if (Array.IndexOf(BarPrefixes, token.Substring(0, token.IndexOf('-', 5) + 1)) >= 0)
+                {
+                    bool number = Array.IndexOf(BarNumbers, token) >= 0;
+                    Each(cells, token, number ? v[i] : v[i] + "px", number ? TokenKind.Numbers : TokenKind.Lengths);
+                    continue;
+                }
                 if (!token.StartsWith(DiscPrefix)) continue;
                 bool stroke = token.EndsWith("stroke");
                 Each(cells, token, stroke ? v[i] : v[i] + "px", stroke ? TokenKind.Numbers : TokenKind.Lengths);
@@ -72,7 +80,7 @@ namespace TileStories.Editor
             for (int i = 0; i < Looks.Length; i++)
             {
                 if (values[i] == None) continue;
-                if (token.StartsWith(ButtonStateRule.PickPrefix)) { cells.Add(new Cell { Token = token, Style = Looks[i].style, Mode = Looks[i].mode, Text = values[i], Pick = true }); continue; }
+                if (token.StartsWith(ButtonStateRule.PickPrefix) || token.StartsWith(ComponentPicks.Prefix)) { cells.Add(new Cell { Token = token, Style = Looks[i].style, Mode = Looks[i].mode, Text = values[i], Pick = true }); continue; }
                 if (values[i].StartsWith(LineRule.GradientHead)) Stops(cells, token, i, values[i]);
                 else Add(cells, token, i, values[i], KindOf(values[i]));
             }

@@ -1567,7 +1567,7 @@
     --ts-talk-guide: rgba(238, 231, 218, 0.94);
     --ts-live-star: rgb(227, 161, 47);
     --ts-cta-star: rgb(158, 119, 47);
-    --ts-guide-star: rgb(178, 124, 22);
+    --ts-guide-star: rgb(98, 72, 24);
     --ts-dot-ok: rgb(46, 158, 79);
     --ts-dot-ring: rgb(255, 255, 255);
     /* AT-261 (U-CL KIT-AUDIT) */
@@ -2486,7 +2486,7 @@
     --ts-talk-guide: rgba(46, 44, 41, 0.92);
     --ts-live-star: rgb(255, 231, 174);
     --ts-cta-star: rgb(242, 181, 68);
-    --ts-guide-star: rgb(242, 181, 68);
+    --ts-guide-star: rgb(252, 212, 128);
     --ts-dot-ok: rgb(46, 158, 79);
     --ts-dot-ring: rgb(255, 255, 255);
     --ts-chevron-light-face: rgb(255, 255, 255);
@@ -2582,8 +2582,8 @@
     --ts-navbar-main-chosen-ink: var(--ts-on-accent);
     --ts-navbar-main-chosen: var(--ts-accent);
     --ts-path-ink: var(--ts-accent-text);
-    --ts-guide-label: rgb(115, 81, 1);
-    --ts-gold-ink: rgb(122, 90, 30);
+    --ts-guide-label: rgb(98, 72, 24);
+    --ts-gold-ink: rgb(98, 72, 24);
     --ts-field-raised: rgb(253, 252, 250);
     --ts-glass-panel: rgba(251, 250, 247, 0.895);
     --ts-glass-sheet: rgba(251, 250, 247, 0.84);
@@ -2674,6 +2674,15 @@
     --ts-disc-s: 36px;
     --ts-disc-m: 44px;
     --ts-disc-l: 56px;
+    --ts-navbar-icon: 20px;
+    --ts-navbar-guide: 38px;
+    --ts-commands-well: 48px;
+    --ts-commands-disc: 38px;
+    --ts-commands-play: 44px;
+    --ts-commands-row2: 44px;
+    --ts-commands-cta: 42px;
+    --ts-commands-gap: 8px;
+    --ts-disc-point: 16px;
     --ts-glow-ring-a: 0;
     --ts-glow-halo-a: 0.42;
     --ts-glow-halo-blur: 14;
@@ -2712,6 +2721,11 @@
     --ts-halo-state-pool-alpha: 0.55;
     --ts-surf-disabled-alpha: 0.42;
     --ts-disc-light-icon-stroke: 2.4;
+    --ts-navbar-height: 56;
+    --ts-navbar-chosen: 50;
+    --ts-navbar-bump-half: 60;
+    --ts-navbar-hi-rise: 16;
+    --ts-navbar-hi-size: 48;
     --ts-chosen-blur-alpha: 0.45;
 }
 
@@ -2727,7 +2741,7 @@
     --ts-navbar-main-chosen-ink: var(--ts-on-accent);
     --ts-navbar-main-chosen: var(--ts-accent);
     --ts-path-ink: var(--ts-accent-text);
-    --ts-guide-label: var(--ts-wall-mark);
+    --ts-guide-label: rgb(252, 212, 128);
     --ts-gold-ink: var(--ts-wall-mark);
     --ts-field-raised: rgb(50, 47, 42);
     --ts-navbar-cta-ink: var(--ts-wall-mark);
@@ -2777,7 +2791,7 @@
     --ts-surf-sunk-lip: rgba(255, 255, 255, 0.36);
     --ts-surf-sunk-lip-out: rgba(255, 255, 255, 0.18);
     --ts-surf-tone-inverse: rgba(244, 239, 230, 0.96);
-    --ts-surf-tone-cta-frost: rgba(12, 11, 10, 0.7);
+    --ts-surf-tone-cta-frost: rgba(12, 11, 10, 0.78);
     --ts-line-outline-top: rgba(255, 255, 255, 0.6);
     --ts-line-outline-mid: rgba(255, 255, 255, 0.12);
     --ts-line-outline-bottom: rgba(0, 0, 0, 0.55);
@@ -2825,6 +2839,15 @@
     --ts-disc-s: 36px;
     --ts-disc-m: 44px;
     --ts-disc-l: 56px;
+    --ts-navbar-icon: 20px;
+    --ts-navbar-guide: 38px;
+    --ts-commands-well: 48px;
+    --ts-commands-disc: 38px;
+    --ts-commands-play: 44px;
+    --ts-commands-row2: 44px;
+    --ts-commands-cta: 42px;
+    --ts-commands-gap: 8px;
+    --ts-disc-point: 16px;
     --ts-glow-ring-a: 0;
     --ts-glow-halo-a: 0.3;
     --ts-glow-halo-blur: 14;
@@ -2864,6 +2887,11 @@
     --ts-halo-state-pool-alpha: 0.55;
     --ts-surf-disabled-alpha: 0.42;
     --ts-disc-light-icon-stroke: 2.4;
+    --ts-navbar-height: 56;
+    --ts-navbar-chosen: 50;
+    --ts-navbar-bump-half: 60;
+    --ts-navbar-hi-rise: 16;
+    --ts-navbar-hi-size: 48;
     --ts-chosen-blur-alpha: 0.45;
 }
 
@@ -2978,8 +3006,8 @@
     --ts-navbar-main-chosen-ink: var(--ts-pal-glass-grey-50);
     --ts-navbar-main-chosen: var(--ts-pal-glass-blue-650);
     --ts-path-ink: var(--ts-pal-glass-blue-650);
-    --ts-guide-label: rgb(114, 76, 22);
-    --ts-gold-ink: rgb(122, 90, 30);
+    --ts-guide-label: rgb(98, 72, 24);
+    --ts-gold-ink: rgb(98, 72, 24);
     --ts-glass-stage: rgba(255, 248, 236, 0.3);
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
     --ts-topbar-sheen: rgba(255, 255, 255, 0);
@@ -2993,7 +3021,7 @@
     --ts-glint: rgb(255, 255, 255);
     --ts-glint-halo: rgba(27, 20, 70, 0.55);
     --ts-glint-stroke: rgba(255, 255, 255, 0.9);
-    --ts-guide-star: rgb(242, 181, 68);
+    --ts-guide-star: rgb(98, 72, 24);
     --ts-glass-bar: rgba(251, 250, 247, 0.845);
     --ts-well-face: rgba(20, 17, 13, 0.085);
     --ts-track-floor: rgba(20, 17, 13, 0.46);
@@ -3074,6 +3102,15 @@
     --ts-disc-s: 36px;
     --ts-disc-m: 44px;
     --ts-disc-l: 56px;
+    --ts-navbar-icon: 20px;
+    --ts-navbar-guide: 38px;
+    --ts-commands-well: 48px;
+    --ts-commands-disc: 38px;
+    --ts-commands-play: 44px;
+    --ts-commands-row2: 44px;
+    --ts-commands-cta: 42px;
+    --ts-commands-gap: 8px;
+    --ts-disc-point: 16px;
     --ts-glow-ring-a: 1;
     --ts-glow-halo-a: 0.4;
     --ts-glow-halo-blur: 11;
@@ -3121,6 +3158,11 @@
     --ts-hand-taper-floor: 0.12;
     --ts-surf-disabled-alpha: 0.42;
     --ts-disc-light-icon-stroke: 2.4;
+    --ts-navbar-height: 56;
+    --ts-navbar-chosen: 50;
+    --ts-navbar-bump-half: 60;
+    --ts-navbar-hi-rise: 16;
+    --ts-navbar-hi-size: 48;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
@@ -3309,6 +3351,15 @@
     --ts-disc-s: 36px;
     --ts-disc-m: 44px;
     --ts-disc-l: 56px;
+    --ts-navbar-icon: 20px;
+    --ts-navbar-guide: 38px;
+    --ts-commands-well: 48px;
+    --ts-commands-disc: 38px;
+    --ts-commands-play: 44px;
+    --ts-commands-row2: 44px;
+    --ts-commands-cta: 42px;
+    --ts-commands-gap: 8px;
+    --ts-disc-point: 16px;
     --ts-glow-ring-a: 0.75;
     --ts-glow-halo-a: 0;
     --ts-glow-halo-blur: 9;
@@ -3360,6 +3411,11 @@
     --ts-hand-taper-floor: 0.12;
     --ts-surf-disabled-alpha: 0.42;
     --ts-disc-light-icon-stroke: 2.4;
+    --ts-navbar-height: 56;
+    --ts-navbar-chosen: 50;
+    --ts-navbar-bump-half: 60;
+    --ts-navbar-hi-rise: 16;
+    --ts-navbar-hi-size: 48;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {

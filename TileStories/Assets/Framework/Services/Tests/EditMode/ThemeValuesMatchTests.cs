@@ -70,8 +70,8 @@ namespace TileStories.Tests
         public void TheThemesLevel2Values_EqualValoresMd_InTheFourLooks()
         {
             var all = SurfaceValues.Read(SurfaceValues.Text());
-            CollectionAssert.AreEquivalent(SurfaceRule.Tokens.Concat(LineRule.Tokens).Concat(ButtonStateRule.Tokens), all.Select(c => c.Token).Distinct(),
-                "precondition: valores.md names exactly the level-1, level-2 and level-3 rules' tokens");
+            CollectionAssert.AreEquivalent(SurfaceRule.Tokens.Concat(LineRule.Tokens).Concat(ButtonStateRule.Tokens).Concat(ComponentPicks.Tokens).Concat(ComponentPicks.Measures), all.Select(c => c.Token).Distinct(),
+                "precondition: valores.md names exactly the level-1, level-2, level-3 and level-4 (KIT-U4A) rules' tokens");
             var cells = Level(LineRule.Tokens);
             Assert.That(cells.Count, Is.GreaterThan(LineRule.Tokens.Length * 2), "precondition: the level-2 rows are read");
             foreach (string playfulOnly in new[] { LineRule.HandInk, LineRule.HandTaper })

@@ -107,13 +107,15 @@
   "U-MD3a",
   "U-CL-U1",
   "U-CL-U2",
-  "U-CL-U3"
+  "U-CL-U3",
+  "U-CL-U4A"
  ],
  "indexParts": [
   "ap:look",
   "ap:surf",
   "ap:lines",
   "ap:elements",
+  "ap:bars-rows",
   "ap:motion",
   "ap:type",
   "ap:frames",
@@ -4643,6 +4645,22 @@
          }
         },
         {
+         "id": "app.design-system.elements.disc-point",
+         "name": "Timeline point",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:elements",
+         "help": "The size of a timeline's unchosen point, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 8,
+          "max": 24,
+          "step": 1
+         }
+        },
+        {
          "id": "app.design-system.elements.light-icon-stroke",
          "name": "Light disc icon stroke",
          "kind": "row",
@@ -4758,6 +4776,806 @@
           }
          ],
          "default": "disc-states"
+        }
+       ]
+      },
+      {
+       "id": "app.design-system.bars-rows",
+       "number": "1.2.15",
+       "name": "Bars and rows",
+       "scope": "app",
+       "role": "[D]",
+       "owner": "services",
+       "status": "decided",
+       "sub": "level 4: the top bar, search bar, filters panel, sub-row, command rows and navigation bars pick their surfaces; the bars' sizes",
+       "help": "A bar or a row only picks a surface (depth, step, tone) and its lines for each of its parts; the elements inside keep their own picks. Its picks and sizes live in the theme per style and mode; an edit here restyles every bar at once, the demo screens too. Numbered 1.2.15 until the Editor's renumbering (then 1.2.5).",
+       "block": "U-CL-U4A",
+       "shown": "built",
+       "unity": "ComponentPicks (theme picks --ts-cmp-*, valores.md) worn by TsSurface.Wear; TsTopBar, TsFilterPanel, SubRowView, TsTimeline, TsCommandRows, TsTransport, TsNavBar; sizes --ts-navbar-*, --ts-commands-*",
+       "test": "ComponentsEditorNodeTests",
+       "parts": [
+        {
+         "id": "ap:bars-rows",
+         "name": "Bars and rows",
+         "status": "decided",
+         "block": "U-CL-U4A",
+         "inline": true
+        }
+       ],
+       "rows": [
+        {
+         "id": "app.design-system.bars-rows.top-bar",
+         "name": "Top bar",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The top bar's band is the level-1 top surface (Surfaces): full width, fading down, no capsule and no foot line; its close and trail buttons are normal discs (Elements).",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)"
+        },
+        {
+         "id": "app.design-system.bars-rows.search-bar",
+         "name": "Search bar",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The search field is Elements' search field; its filter is a bare icon (no disc) at its end, and up to two discs stand beside it.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)"
+        },
+        {
+         "id": "app.design-system.bars-rows.filters-body",
+         "name": "Filters panel, body",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The filters panel's outer body (its title above the inner box). Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.bars-rows.filters-inner",
+         "name": "Filters panel, inner box",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The filters panel's inner box: the segmented control, the kinds, the periods and the order. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.bars-rows.subrow-body",
+         "name": "Sub-row, body",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The sub-row's body under a card's bar. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.bars-rows.subrow-well",
+         "name": "Sub-row, period well",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The well that holds the period keys, in the sub-row and in the filters panel. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.bars-rows.subrow-day",
+         "name": "Sub-row, day line",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The second line under the chosen period key (its days), in the sub-row and in the filters panel. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.bars-rows.commands-body",
+         "name": "Command rows, body",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The command rows' body. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.bars-rows.commands-item",
+         "name": "Command rows, item tier",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The upper tier that holds the item's own commands (play, back, forward). Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.bars-rows.commands-well",
+         "name": "Command rows, item tier height",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The upper tier's height, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 36,
+          "max": 64,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.bars-rows.commands-disc",
+         "name": "Command rows, disc size",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The size of the command discs, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 28,
+          "max": 48,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.bars-rows.commands-play",
+         "name": "Command rows, play size",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The size of the play disc, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 36,
+          "max": 56,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.bars-rows.commands-row2",
+         "name": "Command rows, lower row height",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The lower row's height, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 36,
+          "max": 56,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.bars-rows.commands-cta",
+         "name": "Command rows, call to action size",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The size of the call-to-action disc at the lower row's end, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 32,
+          "max": 56,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.bars-rows.commands-gap",
+         "name": "Command rows, gap",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The gap between the two tiers, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 16,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.bars-rows.navbar-body",
+         "name": "Navigation, body",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The body of the navigation bars (the main bar and the card's bar), along its shape. Pick a surface per theme and mode; the elements inside keep their own picks.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.bars-rows.navbar-height",
+         "name": "Navigation, bar height",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The navigation bar's height, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 44,
+          "max": 72,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.bars-rows.navbar-chosen",
+         "name": "Navigation, chosen disc",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The chosen item's disc, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 36,
+          "max": 64,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.bars-rows.navbar-icon",
+         "name": "Navigation, icon size",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "An item's icon, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 16,
+          "max": 28,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.bars-rows.navbar-guide",
+         "name": "Navigation, guide size",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The guide's picture in the card's bar, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 28,
+          "max": 48,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.bars-rows.navbar-label-gap",
+         "name": "Navigation, label gap",
+         "kind": "ref",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "Reference: the gap between an item's icon and its word is the discs' label gap (Elements), one home for every disc.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "to": "app.design-system.elements"
+        },
+        {
+         "id": "app.design-system.bars-rows.navbar-hi-rise",
+         "name": "Navigation, highlight rise",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "How far the highlight disc rises above the bar, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 24,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.bars-rows.navbar-hi-size",
+         "name": "Navigation, highlight size",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The highlight disc's size, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 36,
+          "max": 64,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.bars-rows.navbar-bump-half",
+         "name": "Navigation, cradle half-width",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "Half the width of the cradle the bar sinks into under the chosen disc, in points.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 30,
+          "max": 90,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.bars-rows.card-bar-sections",
+         "name": "Card bar sections",
+         "kind": "ref",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "Reference: the card's bar shows one item per section; the sections, their order and their words are the card's (Sections).",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "to": "card.sections"
+        },
+        {
+         "id": "app.design-system.bars-rows.demo-screen",
+         "name": "Demo screen",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "Opens the App tab's demo screen for bars and rows (the top bar with its search, the filters panel, the card's bar) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. Every row above restyles it at once.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "options": [
+          {
+           "key": "normal",
+           "name": "Normal wall"
+          },
+          {
+           "key": "sun",
+           "name": "Wall in the sun"
+          },
+          {
+           "key": "interior",
+           "name": "Dark interior"
+          }
+         ],
+         "default": "normal"
+        },
+        {
+         "id": "app.design-system.bars-rows.components-page",
+         "name": "Components page",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "Opens the page of the bars and rows the demo screen lacks (the command rows, the sub-row's lines, the main bar) in the Game view, in the four looks.",
+         "block": "U-CL-U4A",
+         "mark": "new (round U-CL KIT-U4A)",
+         "default": "components"
         }
        ]
       },

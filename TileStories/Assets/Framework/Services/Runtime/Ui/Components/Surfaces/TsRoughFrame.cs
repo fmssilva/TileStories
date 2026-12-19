@@ -235,6 +235,7 @@ namespace TileStories.Services
             {
                 Shape = HandShapeKind.Box, W = w, H = h, R = parent.resolvedStyle.borderTopLeftRadius, Seed = _seed >= 0 ? _seed : AutoSeed(),
                 Lw = Px(theme, LineRule.HandWidthToken(weight, w)), Ink = Colour(theme, LineRule.HandInkToken(weight)), Pen = pen,
+                Edge = _edge, EdgeStep = _edgeStep, EdgeSide = _edgeSide, EdgeKey = _edgeKey,
             };
         }
 

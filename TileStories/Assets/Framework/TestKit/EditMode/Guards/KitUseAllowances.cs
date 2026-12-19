@@ -12,6 +12,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsVolume.cs"] = new()
             {
                 ["Untinted"] = "identity: the blurred wall's texture drawn untinted, and the white of the face's top gradient (valores: its alpha is --ts-surf-gradient; U-CL KIT-U1)",
+                ["MaxQuads"] = "cost: quads per mesh part, under the 65535-vertex limit of one mesh (no look value; KIT-U4A)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Glass/GlassBlurRule.cs"] = new()
             {
@@ -97,6 +98,8 @@ namespace TileStories.Editor.Tests
                 ["LeaveShare"] = "shape: the cradle curve's leave point",
                 ["ShoulderEase"] = "shape: the cradle curve's shoulder",
                 ["CradleSink"] = "shape: the cradle's sink",
+                ["CornerKeep"] = "shape: the share of the bar's corner kept beside a cradle (NB-101; KIT-U4A)",
+                ["CornerRoom"] = "shape: the share of the room a kept corner may take (NB-101; KIT-U4A)",
                 ["x1"] = "shape: the slide's Bezier ease points",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Nav/SubRowArc.cs"] = new()

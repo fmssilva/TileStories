@@ -52,7 +52,7 @@ namespace TileStories.Services
 
         public static readonly string[] Tokens = PickNames.Select(n => PickPrefix + n)
             .Concat(new[] { "about", "stories", "media", "play", "visit" }.Select(g => FamilyPrefix + g))
-            .Concat(new[] { "--ts-disc-s", "--ts-disc-m", "--ts-disc-l", "--ts-disc-label-gap", "--ts-disc-light-icon-stroke" }).ToArray();
+            .Concat(new[] { "--ts-disc-s", "--ts-disc-m", "--ts-disc-l", "--ts-disc-label-gap", "--ts-disc-point", "--ts-disc-light-icon-stroke" }).ToArray();
 
         public static string ButtonPick(string kind) =>
             kind == "text" ? null : PickPrefix + "button-" + (System.Array.IndexOf(OwnPickKinds, kind) >= 0 ? kind : "glass");
