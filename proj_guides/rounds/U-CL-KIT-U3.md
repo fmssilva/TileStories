@@ -1,6 +1,6 @@
 # U-CL-KIT-U3 · App tab · level 3, elements
 Size: L
-Stage: plan
+Stage: build
 Base: 666528c
 Paths: TileStories/Assets/Framework/Services/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/valores.md
 Model: opus, medium
