@@ -1,6 +1,6 @@
 # U-CL-KIT-U4B · App tab · level 4, messages, Guide and small parts
 Size: L
-Stage: plan
+Stage: build
 Base: dae7a49
 Paths: TileStories/Assets/Framework/Services/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/valores.md
 Model: opus, medium
