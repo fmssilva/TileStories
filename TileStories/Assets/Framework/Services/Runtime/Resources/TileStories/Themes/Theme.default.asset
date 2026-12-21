@@ -11953,6 +11953,46 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-1
+          value: {r: 0.69803923, g: 0.31764707, b: 0.2627451, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-2
+          value: {r: 0.18431373, g: 0.48235294, b: 0.3647059, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-3
+          value: {r: 0.1882353, g: 0.44313726, b: 0.70980394, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-4
+          value: {r: 0.65882355, g: 0.3137255, b: 0.5176471, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-5
+          value: {r: 0.56078434, g: 0.40392157, b: 0.18039216, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-6
+          value: {r: 0.41568628, g: 0.45490196, b: 0.1764706, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-7
+          value: {r: 0.46666667, g: 0.3764706, b: 0.7137255, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-8
+          value: {r: 0.20392157, g: 0.46666667, b: 0.5137255, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -13991,6 +14031,46 @@ MonoBehaviour:
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-photo-plate
           value: {r: 0, g: 0, b: 0, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-1
+          value: {r: 0.69803923, g: 0.31764707, b: 0.2627451, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-2
+          value: {r: 0.18431373, g: 0.48235294, b: 0.3647059, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-3
+          value: {r: 0.1882353, g: 0.44313726, b: 0.70980394, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-4
+          value: {r: 0.65882355, g: 0.3137255, b: 0.5176471, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-5
+          value: {r: 0.56078434, g: 0.40392157, b: 0.18039216, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-6
+          value: {r: 0.41568628, g: 0.45490196, b: 0.1764706, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-7
+          value: {r: 0.46666667, g: 0.3764706, b: 0.7137255, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-8
+          value: {r: 0.20392157, g: 0.46666667, b: 0.5137255, a: 1}
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
@@ -16766,6 +16846,46 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-1
+          value: {r: 0.69803923, g: 0.31764707, b: 0.2627451, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-2
+          value: {r: 0.18431373, g: 0.48235294, b: 0.3647059, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-3
+          value: {r: 0.1882353, g: 0.44313726, b: 0.70980394, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-4
+          value: {r: 0.65882355, g: 0.3137255, b: 0.5176471, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-5
+          value: {r: 0.56078434, g: 0.40392157, b: 0.18039216, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-6
+          value: {r: 0.41568628, g: 0.45490196, b: 0.1764706, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-7
+          value: {r: 0.46666667, g: 0.3764706, b: 0.7137255, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-8
+          value: {r: 0.20392157, g: 0.46666667, b: 0.5137255, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -19159,6 +19279,46 @@ MonoBehaviour:
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-photo-plate
           value: {r: 0.007843138, g: 0.015686275, b: 0.078431375, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-1
+          value: {r: 0.69803923, g: 0.31764707, b: 0.2627451, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-2
+          value: {r: 0.18431373, g: 0.48235294, b: 0.3647059, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-3
+          value: {r: 0.1882353, g: 0.44313726, b: 0.70980394, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-4
+          value: {r: 0.65882355, g: 0.3137255, b: 0.5176471, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-5
+          value: {r: 0.56078434, g: 0.40392157, b: 0.18039216, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-6
+          value: {r: 0.41568628, g: 0.45490196, b: 0.1764706, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-7
+          value: {r: 0.46666667, g: 0.3764706, b: 0.7137255, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-8
+          value: {r: 0.20392157, g: 0.46666667, b: 0.5137255, a: 1}
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'

@@ -388,6 +388,36 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_B1Palette()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        yield return Open("m_procession", false);
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
+                        yield return CardTestInput.Settle(0.4f);
+                        var page = MediaPageMount.Current.Page;
+                        yield return MediaB1Options.Block(page, "a1_proposal");
+                        MediaB1Options.Palette8(page);
+                        yield return CardTestInput.Settle(0.3f);
+                        yield return MediaB1Options.Shot("c_palette", pair);
+                        Media.Close();
+                        AppScreens.Router.ClosePath();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.Settle(0.4f);
+                    }
+                }
+                finally { MediaPagePrints.Leave(Session); }
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_PropMediaInterior([Values("final")] string run)
         {
             MediaPagePrints.Over = MediaPagePrints.Interior;

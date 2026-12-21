@@ -1,6 +1,6 @@
-// U-MD-B1 option sheets (stop 1, for the developer's pick): the live item page re-dressed per option, test-only, nothing shipped.
-// (a) the item block: one glass panel (the plate) with the stage and the commands, no face between them; (b) the points: a colour per
-// number (the theme's --ts-media-part-N) and the chosen point's effect, on the photo and on the 3D. Out: TestEvidence/U-MD-B1/options/.
+﻿// U-MD-B1 option sheets, test-only: (a) item block a1 bare commands + sunk item tier, a2 + divider, a3 both floors bare; (b) points coloured
+// per number ("family" = --ts-media-part-N, "strong" = its strong tone), chosen effect frame/outline on the photo, tint/frame on the 3D;
+// (c) stop 2: the category colours, B = the theme (SurfaceRule.Category), A softer / C more vivid (chroma .10/.16). Out: TestEvidence/U-MD-B1/options/.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -17,8 +17,6 @@ namespace TileStories.Tests
         public const string Folder = "U-MD-B1/options";
         public const string PartToken = "--ts-media-part-", FadeToken = "--ts-media-part-fade";
 
-        // (a) a1 proposal: the commands' own body bare, the item's tier sunk, the base slots straight on the plate's glass.
-        // a2: a1 + the kit's divider between the two floors (the mockup's hairline). a3: both floors bare on the plate (no sunk tier).
         public static readonly string[] Blocks = { "a1_proposal", "a2_divider", "a3_flat" };
 
         public static IEnumerator Block(MediaItemPage page, string option)
@@ -38,8 +36,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The palette: "family" = today's --ts-media-part-N (the group colours, tuned for text: near-black in the light looks, pale in the dark);
-        // "strong" = the same hue at the kit's strong tone (ButtonStateRule.StrongOf), the proposal: the numbers tell apart at a glance
         public static string Palette = "strong";
 
         public static Color PartColour(VisualElement host, int number)
@@ -52,7 +48,6 @@ namespace TileStories.Tests
         public static Color Fade(VisualElement host) =>
             ThemeController.TryResolverFor(host, out var theme) && theme.TryColour(FadeToken, out var c) ? c : Color.clear;
 
-        // Every marker's disc in its number's colour (the number ties to the colour)
         public static void Colour(IEnumerable<TsPointMarker> markers)
         {
             foreach (var m in markers)
@@ -62,7 +57,6 @@ namespace TileStories.Tests
             }
         }
 
-        // (b) photo: "frame" = the show frame's corners round the chosen box in its colour; "outline" = the box outlined in its colour with a light halo
         public static readonly string[] Effects = { "frame", "outline" };
 
         public static void PhotoEffect(PicturePiece picture, float[] box, string effect)
@@ -102,7 +96,6 @@ namespace TileStories.Tests
             e.style.borderTopLeftRadius = e.style.borderTopRightRadius = e.style.borderBottomLeftRadius = e.style.borderBottomRightRadius = radius;
         }
 
-        // (b) 3D: "tint" = the chosen point's part painted in the point's colour, the rest faded; "frame" = the show frame's corners round the part, the model as it is
         public static readonly string[] ModelEffects = { "tint", "frame" };
 
         public static void ModelEffect(ModelPiece model, int number, string part, Vector3 centre, Vector3 size, string effect)
@@ -138,6 +131,55 @@ namespace TileStories.Tests
             model.Points.Insert(0, frame);
             frame.SetRect(new Rect(minX * box.x - pad, minY * box.y - pad, (maxX - minX) * box.x + 2 * pad, (maxY - minY) * box.y + 2 * pad));
             frame.Tint = colour;
+        }
+
+        public static readonly string[] Softer = { "#A45955", "#357C51", "#3074A3", "#9A5983", "#936531", "#71722F", "#6E66A8", "#32797B" };
+        public static readonly string[] Vivid = { "#BE4827", "#307B62", "#336CCC", "#B7447F", "#90662E", "#68742F", "#8657C0", "#307788" };
+
+        public static Color Category(VisualElement host, string palette, int number)
+        {
+            int i = (number - 1) % SurfaceRule.CategoryTokens.Length;
+            if (palette == "B") return ThemeController.TryResolverFor(host, out var theme) && theme.TryColour(SurfaceRule.Category(number), out var c) ? c : Color.magenta;
+            return ColorUtility.TryParseHtmlString((palette == "A" ? Softer : Vivid)[i], out var hex) ? hex : Color.magenta;
+        }
+
+        private static TsPointMarker Disc(VisualElement host, string palette, int number, bool chosen)
+        {
+            var m = new TsPointMarker(number) { Chosen = chosen, pickingMode = PickingMode.Ignore };
+            var disc = m.Q("disc");
+            disc.style.backgroundColor = Category(host, palette, number);
+            disc.style.color = Color.white;
+            return m;
+        }
+
+        private static VisualElement Row(VisualElement host, string palette, string name)
+        {
+            var row = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
+            row.style.flexDirection = FlexDirection.Row;
+            row.style.justifyContent = Justify.SpaceAround;
+            for (int n = 1; n <= SurfaceRule.CategoryTokens.Length; n++) row.Add(Disc(host, palette, n, n == 2));
+            return row;
+        }
+
+        public static void Palette8(MediaItemPage page)
+        {
+            foreach (var m in page.Picture.Markers)
+            {
+                var disc = m.Q("disc");
+                disc.style.backgroundColor = Category(m, "B", m.Number);
+                disc.style.color = Color.white;
+            }
+            page.Picture.Points.Q("b1-photo-row")?.RemoveFromHierarchy();
+            var over = Row(page.Picture.Points, "B", "b1-photo-row");
+            over.style.position = Position.Absolute;
+            over.style.left = over.style.right = 0f;
+            over.style.bottom = Length.Percent(6f);
+            page.Picture.Points.Add(over);
+            page.Plate.Q("b1-glass-rows")?.RemoveFromHierarchy();
+            var rows = new VisualElement { name = "b1-glass-rows", pickingMode = PickingMode.Ignore };
+            foreach (string p in new[] { "A", "B", "C" }) rows.Add(Row(page.Plate, p, "b1-row-" + p));
+            var host = page.Commands.hierarchy.parent;
+            host.hierarchy.Insert(host.hierarchy.IndexOf(page.Commands), rows);
         }
 
         public static IEnumerator Shot(string name, string pair)

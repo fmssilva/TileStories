@@ -1,6 +1,8 @@
-﻿// The App tab's level 1 (AT-263/265): depth x tone x step -> the theme tokens a surface paints with, and the step a nested face takes.
+﻿// The App tab's level 1 (AT-263/265): depth x tone x step -> the theme tokens a surface paints with, and the step a nested face takes;
+// the 8 category colours (21 Dec, number -> --ts-surf-category-N, 9 wraps to 1), the same in the 4 looks, white words on each.
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace TileStories.Services
 {
@@ -41,12 +43,19 @@ namespace TileStories.Services
         public const string TopFade = Prefix + "top-fade", TopFadeHeight = Prefix + "top-fade-height", TopBlurMask = Prefix + "top-blur-mask";
         public const string DisabledAlpha = Prefix + "disabled-alpha";
 
-        public static readonly string[] Tokens =
+        public static readonly string[] CategoryTokens =
+        {
+            Prefix + "category-1", Prefix + "category-2", Prefix + "category-3", Prefix + "category-4",
+            Prefix + "category-5", Prefix + "category-6", Prefix + "category-7", Prefix + "category-8",
+        };
+        public static string Category(int number) => CategoryTokens[(Math.Max(number, 1) - 1) % CategoryTokens.Length];
+
+        public static readonly string[] Tokens = new[]
         {
             GlassTint, GlassA, GlassBlur, GlassSolid, PhotoPlate, N1Face, N2Face, N3Face, LightFace, FlatFace, Gradient, GradientReach, Saturate, Relief, N1Shadow, N2Shadow, N3Shadow,
             SunkFace, SunkShadowY, SunkShadowBlur, SunkShadowSpread, SunkShadow, SunkEdge, SunkRing, SunkLip, SunkLipOut,
             SunkEdgeWidth, SunkRingWidth, SunkLipWidth, SunkLipOutWidth, Inverse, CtaFrost, TopFade, TopFadeHeight, TopBlurMask, DisabledAlpha,
-        };
+        }.Concat(CategoryTokens).ToArray();
 
         public static readonly string[] GlassFaces = { N1Face, N2Face, N3Face, LightFace, FlatFace, SunkFace, CtaFrost };
 
