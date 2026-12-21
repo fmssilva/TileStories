@@ -1,0 +1,31 @@
+# tools/notes/Find.tsv -- Framework/Find's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
+TileStories/Assets/Framework/Find	the one finder: the search index, query state, filter, results and the minimap
+TileStories/Assets/Framework/Find/Dev	the finder's dev code (TileStories.DevTools by .asmref): the search demo (layout, spawner) and its check
+TileStories/Assets/Framework/Find/Dev/SearchDemoSpawner.cs	IsAllowed / ShouldSpawn (the LOD field and the displacement demo win) / PausesLod
+TileStories/Assets/Framework/Find/Runtime	assembly TileStories.Find (L7, namespace TileStories.Find)
+TileStories/Assets/Framework/Find/Runtime/Data	the finder's config records (TileStories.Data by .asmref): SelectFilterSearchSettings, the query options and SynonymGroup
+TileStories/Assets/Framework/Find/Runtime/Index	POISearchIndex and its tokenizer: the searchable text of every POI
+TileStories/Assets/Framework/Find/Runtime/Query	the live search state: Find's host on the wall, recent and suggested searches, and the result set coordinator
+TileStories/Assets/Framework/Find/Runtime/Query/ResultSetCoordinator.cs	pure: Compute(index, pois, query, facets, settings) -> ResultSetState (active, ranked results, ids, no-results message, relax suggestion) -- the ONE
+TileStories/Assets/Framework/Find/Runtime/Rules	pure: the tokenizer, text distance, facets, the search panels, view modes and the minimap layout
+TileStories/Assets/Framework/Find/Runtime/Rules/SearchPanelsRule.cs	SearchPanels (which search panels are on screen: Top, ViewModes, List, Minimap, MinimapButton), resolved by SearchPanelsRule.Resolve, + the ViewMode enum
+TileStories/Assets/Framework/Find/Runtime/Rules/SearchTokenizer.cs	shared tokenisation for index build and query time (accent folding, lowercase, split, dedup)
+TileStories/Assets/Framework/Find/Runtime/Screen	Find's UI Toolkit views
+TileStories/Assets/Framework/Find/Runtime/Screen/Filter	the filter view
+TileStories/Assets/Framework/Find/Runtime/Screen/Minimap	the minimap driven by the result set
+TileStories/Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs	plain C# view: one dot per running marker at its true world position (percent placement), three dot styles, result-set filtering, selection
+TileStories/Assets/Framework/Find/Runtime/Screen/Results	the results list view
+TileStories/Assets/Framework/Find/Runtime/Screen/Search	the search overlay, its host and SearchUI.uss, the view mode control, voice search and its indicator
+TileStories/Assets/Framework/Find/Runtime/Screen/Search/DebugTranscriber.cs	the Editor's voice backend (TranscriberFactory picks it in the Editor): fakes transcription without a device; hears EditorPhrase
+TileStories/Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss	replaced the six unused per-view .uxml/.uss files
+TileStories/Assets/Framework/Find/Runtime/Screen/Search/VoiceSearchController.cs	plain C#: listen once, hand the transcript to the typed-query path; IsAvailable needs a backend
+TileStories/Assets/Framework/Find/Tests	the finder's tests
+TileStories/Assets/Framework/Find/Tests/EditMode	EditMode (TileStories.Editor.Tests by .asmref): index, recent and suggested searches, the voice indicator
+TileStories/Assets/Framework/Find/Tests/EditMode/SearchEngineTests.cs	synonyms both ways and capped, filters by id, the review's regressions, the shipped wall's names
+TileStories/Assets/Framework/Find/Tests/EditMode/SearchTokenizerTests.cs	tokenisation: accent folding, splitting, dedup
+TileStories/Assets/Framework/Find/Tests/PlayMode	PlayMode (TileStories.Tests.Runtime by .asmref): the search scene on real markers
+TileStories/Assets/Framework/Find/Tests/PlayMode/SearchDemoTests.cs	on the running index and through the UI, each demo control ([CoversField] search_demo.*), filters on the demo (category chip, Material field chip)
+TileStories/Assets/Framework/Find/Tests/PlayMode/SearchSceneTests.cs	selection x filter, every setting pushed live, minimap, voice, recent -> suggestion, contrast + tap targets
+TileStories/Assets/Framework/Find/Runtime/Words	the domain's interface words, written by the words importer
+TileStories/Assets/Framework/Find/Runtime/Words/Find.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words

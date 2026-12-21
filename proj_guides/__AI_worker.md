@@ -4,14 +4,15 @@ You build one round, ordered by `proj_guides/rounds/<id>.md`. The developer neve
 ## 1. Read (nothing else, unless a step sends you there)
 1. This packet + your round file.
 2. The round's pack: decisions in force, mockup prints, existing owners (code, Editor nodes, data keys), tests.
+   - Its structure: `TestEvidence/rounds/<id>/context.md` (L0 project + L1 of your domain + an L2 card per owner the pack names; the Architect makes it with `ctx.py --round <id>`). It is the floor, not the ceiling: in the plan stage read L0, L1 of your domain and of the App tab (the kit card) in full, and descend freely (`ctx.py --level L1 <Domain>` / `--level L2 <id>`). The plan lists the nodes it read and any owner missing from the pack (= a question).
    - Your section of the domain doc (`_<d>.md`, the lines the round file gives) is your plan input: what to build, its mockup images, and for each image **«ver aqui»** = what to match in it (a structure, a component, a panel), not the whole image. Never pixel-match a mockup; a pixel compare is only for rounds that must not change the look.
    - **Open every mockup print it names** before planning. A new page or part needs its decided print per screen; missing → stop, ask the Architect. Never the Lab, never from words alone.
 3. By kind:
 
 | Round | Also read |
 |---|---|
-| any code | `python tools/ctx.py <Domain> --focus <folder>`; `.clinerules/20` + `10` |
-| visible work | `proj_guides/domains/app-tab/kit.md` (the kit parts and skeletons to use) + the kit rules in `_app-tab.md`; `.clinerules/30` §3; skill `visual-check` |
+| any code | `context.md` (above; missing or stale → ask the Architect, meanwhile `ctx.py <Domain>`); `.clinerules/20` + `10` |
+| visible work | the kit card + `_app-tab.md` «Regras de todos os ecrãs» (both in `context.md`), a part's full row: `kit.md` or `--level L2 kit:<Part>`; `.clinerules/30` §3; skill `visual-check` |
 | visitor choices | the settings registry (after U-SETTINGS) |
 | Unity run | skill `unity-test-run`; writing a PlayMode or real-click test: `unity-playmode-fixture` |
 | Editor rows | skill `editor-rows` |

@@ -1,0 +1,41 @@
+# tools/notes/AppShell.tsv -- Framework/AppShell's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
+TileStories/Assets/Framework/AppShell	the composition root: what names every owner
+TileStories/Assets/Framework/AppShell/Editor	the app's build checks (TileStories.Editor by .asmref)
+TileStories/Assets/Framework/AppShell/Editor/Build	build guards: dev features and the POI Editor rig never ship
+TileStories/Assets/Framework/AppShell/Editor/Build/DevFeatureBuildGuard.cs	pure: registry of developer-only config switches (name, how to turn off, works in release?) and which are ON and would take effect in a given kind of build (development or release), so a build never ships one by accident
+TileStories/Assets/Framework/AppShell/Runtime	assembly TileStories.AppShell (L15, namespace TileStories.AppShell): StaticState, every mutable runtime static's reset
+TileStories/Assets/Framework/AppShell/Runtime/AppDiagnosticsBoot.cs	before the first scene on a device (never the Editor): crash reports when ConsentRule allows (a development build always; the TILESTORIES_NO_CRASH_REPORTS define turns them off), Unity's capture flag and the local CrashReportRecorder
+TileStories/Assets/Framework/AppShell/Runtime/TileStories.AppShell.asmdef	the composition root's assembly: references every runtime assembly
+TileStories/Assets/Framework/AppShell/Tests	the composition root's tests
+TileStories/Assets/Framework/AppShell/Tests/EditMode	EditMode (TileStories.Editor.Tests by .asmref): StaticState's resets
+TileStories/Assets/Framework/AppShell/Tests/EditMode/DevFeatureBuildGuardTests.cs	the dev-only switch build guard: reported in development builds with the how-to text, ignored in release builds
+TileStories/Assets/Framework/AppShell/Runtime/Haptics	the device's haptics plugin behind IHaptics (Nice Vibrations)
+TileStories/Assets/Framework/AppShell/Runtime/Words	the domain's interface words, written by the words importer
+TileStories/Assets/Framework/AppShell/Runtime/Words/AppShell.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words
+TileStories/Assets/Framework/AppShell/Runtime/Data	AppShell records in TileStories.Data (by .asmref): the screens document
+TileStories/Assets/Framework/AppShell/Runtime/Data/AppShell.Runtime.Data.asmref	joins this folder to TileStories.Data (by GUID)
+TileStories/Assets/Framework/AppShell/Runtime/Format	the screen format host: size, dpi and safe area to root classes and panel scale
+TileStories/Assets/Framework/AppShell/Runtime/Rules	pure AppShell rules, one sub-folder per feature
+TileStories/Assets/Framework/AppShell/Runtime/Rules/Router	pure rules: the screen router and the action bar
+TileStories/Assets/Framework/AppShell/Runtime/Rules/Onboarding	pure rules: the launch and the first pages
+TileStories/Assets/Framework/AppShell/Runtime/Router	the app router, the screens host document and its sheet
+TileStories/Assets/Framework/AppShell/Runtime/Router/AppScreens.uss	the screens document: root, layers and the ground that covers the wall
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding	the launch: its preset and its host
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen	the entry views: Start, the backdrop, the hills, their sheet and ramp sprites
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss	the entry pages sheet: backdrop, hills and Start on the format classes
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/AppConsent.cs	the consent port: metrics on, study mode, the ages that may say yes alone (kit defaults until M2a6 feeds it)
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryPageView.cs	the first pages frame: backdrop, top strip (dots, language chip), middle, foot; staggered entrance
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/ConsentView.cs	the consent page: adult, guardian and child steps over ConsentFlowRule; Yes and No side by side
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/PrivacyView.cs	the privacy sheet: three groups at their sentences, the yes as a switch, Close
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/HelloView.cs	Hello: the guide figure, Ola, its line, Lets go, Show me how it works, Skip
+TileStories/Assets/Framework/AppShell/Tests/PlayMode	PlayMode (TileStories.Tests by .asmref): the screens host and Start on the real scene
+TileStories/Assets/Framework/AppShell/Tests/PlayMode/AppShell.Tests.PlayMode.asmref	joins this folder to TileStories.Tests (by GUID)
+TileStories/Assets/Framework/AppShell/Editor/Onboarding	Start's Editor lists: the pictures Start can stand on (App > 1.3.2)
+TileStories/Assets/Framework/AppShell/Runtime/Explore	Explore, the no-camera home: its screen view and sheet (the head and the camera row today; its list is M2b6's)
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss	Choose's sheet: the head, the questions, Playful's tilt, Who's exploring alone, on the format classes
+TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss	the camera page's sheet: the viewfinder's demo, the camera-off disc, a landscape phone's row
+TileStories/Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss	Explore's sheet: the head and the row Turn on the camera
+TileStories/Assets/Framework/AppShell/Runtime/Notices	the system notices' dock under the search on the screens' notices layer, its host, and the network's notice drawn in it (M2a6)
+TileStories/Assets/Framework/AppShell/Runtime/Notices/Notices.uss	the system notices' dock: its column, gap and items (tokens only)
+TileStories/Assets/Framework/AppShell/Runtime/Main	the main AR screen chrome: top buttons, action bar, the Mini place, the guide panel

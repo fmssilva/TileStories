@@ -11,6 +11,9 @@ fall back to `--tree`, then the archived tree, then Glob, as 10 section 0 says).
   ctx.py --check                                           missing descriptions, stale notes, missing DOMAINS.md paths
   ctx.py --budget [--rules-root <dir>]                     always-read chars per role vs the caps
   ctx.py --domains                                         the DOMAINS.md rows
+  ctx.py --level L0 | L1 <Domain> | L2 <id> | kit            one card of the project by levels (tools/ctx_levels.py)
+  ctx.py --round <id> [--verify]                           the round's context.md (L0 + L1 + its owners' L2 cards)
+  ctx.py --links [--since <commit>]                        owners named by domain docs resolve; registry rows match disk
 """
 
 import argparse
@@ -95,6 +98,7 @@ MEDIA_EXT = {".png", ".jpg", ".jpeg", ".avif", ".webp", ".gif", ".tga", ".psd", 
 CODE_EXT = {".cs", ".uss", ".uxml", ".tss", ".py", ".js", ".java"}
 DEFAULT_COLLAPSED = ["TextMesh Pro", "XR", "Settings", "Plugins", "UI Toolkit", "AddressableAssetsData"]
 DEFAULT_CAPS = {"ctx": 70000, "bigpicture": 4000, "worker": 66000, "architect": 86000, "claude": 2000}
+NOTES_DIR = "tools/notes"  # the registry: one <Domain>.tsv per Framework domain, Apps.tsv, _project.tsv
 DEFAULT_INDEX = ["TileStories/Assets/Framework/PoiEditor/EditorIndex.json",
                  "TileStories/Assets/Framework/PoiEditor/Editor/EditorIndex.json",
                  "proj_guides/_6.1_Editor_Index/EditorIndex.json"]
@@ -188,21 +192,31 @@ class Repo:
 
     def _read_notes(self):
         cands = [c.strip("` ") for c in re.split(r"[;,]", self.settings.get("notes", ""))]
-        cands += ["tools/structure/notes.tsv", "tools/notes.tsv"]
+        cands = [NOTES_DIR] + cands + ["tools/structure/notes.tsv", "tools/notes.tsv"]
         rel = self.first_existing(cands)
         notes = {}
+        self.notes_file = {}  # path -> the registry file that holds its row
         if not rel:
-            self.warnings.append("notes.tsv not found (tools/structure/notes.tsv or tools/notes.tsv): folders undescribed")
+            self.warnings.append("no registry (%s/*.tsv or tools/notes.tsv): folders undescribed" % NOTES_DIR)
             return notes, None
-        with open(self.p(rel), encoding="utf-8") as f:
-            for no, line in enumerate(f, 1):
-                line = line.rstrip("\n")
-                if not line.strip() or line.startswith("#") or "\t" not in line:
-                    continue
-                path, text = line.split("\t", 1)
-                notes[path.strip().rstrip("/")] = (text.strip(), no)
+        files = sorted(glob.glob(os.path.join(self.p(rel), "*.tsv"))) if os.path.isdir(self.p(rel)) else [self.p(rel)]
+        for fp in files:
+            frel = self.rel(fp)
+            with open(fp, encoding="utf-8") as f:
+                for no, line in enumerate(f, 1):
+                    line = line.rstrip("\n")
+                    if not line.strip() or line.startswith("#") or "\t" not in line:
+                        continue
+                    path, text = line.split("\t", 1)
+                    path = path.strip().rstrip("/")
+                    notes[path] = (text.strip(), no)
+                    self.notes_file[path] = frel
         self.note_globs = [(p, v) for p, v in notes.items() if "*" in p or "?" in p]
         return notes, rel
+
+    def note_where(self, path):
+        """`<registry file>:<line>` of a path's row."""
+        return "%s:%d" % (self.notes_file.get(path, self.notes_rel), self.notes.get(path, ("", 0))[1])
 
     def note_for(self, rel):
         """A path's notes.tsv row: its own, else the first glob row that matches it (e.g. `Data/places/*.json`)."""
@@ -1279,8 +1293,8 @@ def planned_line(repo):
         return None
     for line in _read(repo.p(rel)).split("\n"):
         st = line.strip()
-        if st.startswith("- Planned:") or "born later" in st:
-            return " ".join(st.lstrip("- ").split())
+        if "Planned:" in st or "born later" in st:
+            return " ".join(st[st.find("Planned:"):].split()) if "Planned:" in st else " ".join(st.lstrip("- ").split())
     return None
 
 
@@ -1525,7 +1539,7 @@ def tree_mode(repo, tree, path):
     return ascii_text("\n".join(lines)) + "\n"
 
 
-DESC_WORDS = 15  # a description (a header's line 1, a notes.tsv row): what it is, at most this many words
+DESC_WORDS = 15  # a file's description (a header's line 1, a registry row): what it is, at most this many words
 
 
 def check_mode(repo, tree):
@@ -1538,8 +1552,10 @@ def check_mode(repo, tree):
                 folders.append(n.rel)
         if n.desc and n.src in ("header", "notes"):
             own = n.desc.split(" [note: ")[0].rstrip(".")
+            # a folder's registry row: what it holds + what does not go there (40 words; a domain's root 80)
+            limit = (80 if n.rel.count("/") == 3 else 40) if n.is_dir else DESC_WORDS
             for d in (own, n.note) if n.src == "header" and n.note else (own,):
-                if len(d.split()) > DESC_WORDS:
+                if len(d.split()) > limit:
                     long_.append("%s (%d words)" % (n.rel, len(d.split())))
                     break
         if n.is_dir:
@@ -1550,7 +1566,7 @@ def check_mode(repo, tree):
                     files.append(n.rel + "  (media: its folder has no note either)")
             else:
                 files.append(n.rel)
-    gone = [("%s:%d" % (repo.notes_rel, no), rel) for rel, (_, no) in repo.notes.items()
+    gone = [(repo.note_where(rel), rel) for rel, (_, no) in repo.notes.items()
             if not (glob.glob(repo.p(rel)) if ("*" in rel or "?" in rel) else os.path.exists(repo.p(rel)))]
     missing = []
     eidx_rel, cands = repo.index_rel()
@@ -1674,7 +1690,13 @@ def run(argv, out=None):
     ap.add_argument("domain", nargs="?", help="the round's domain (DOMAINS.md name or folder)")
     ap.add_argument("--focus", nargs="+", action="extend", default=[], help="folders of the domain to describe in full")
     ap.add_argument("--node", nargs="+", action="extend", default=[], help="Editor node ids or numbers to add")
-    ap.add_argument("--round", help="the round section's file: domain folders it names are described in full")
+    ap.add_argument("--round", help="with a domain: the round section's file (its folders in full); alone: <id> writes "
+                                    "TestEvidence/rounds/<id>/context.md")
+    ap.add_argument("--verify", action="store_true", help="--round <id>: exit 1 if context.md is stale")
+    ap.add_argument("--out", help=argparse.SUPPRESS)
+    ap.add_argument("--level", nargs="+", help="L0 | L1 <Domain> | L2 <id> | kit: one card of the project by levels")
+    ap.add_argument("--links", action="store_true", help="owners named by domain docs, registry rows, new files' headers")
+    ap.add_argument("--since", help="--links: also check the headers of code files added since this commit")
     ap.add_argument("--find", help="words to find (all of them, any case)")
     ap.add_argument("--in", dest="sources", default="code,editor,tokens,guides", help="sources for --find")
     ap.add_argument("--limit", type=int, default=60, help="--find results shown (default 60)")
@@ -1691,7 +1713,21 @@ def run(argv, out=None):
         return budget_mode(repo, a.rules_root), 0
     if a.domains:
         return domains_mode(repo), 0
+    if a.round and not a.domain and a.verify:
+        import ctx_levels as L
+        return L.verify_round(repo, a.round)
     tree = Tree(repo)
+    if a.level or a.links or (a.round and not a.domain):
+        import ctx_levels as L
+        model = L.Model(repo, tree, EditorIndex(repo))
+        try:
+            if a.level:
+                return L.level(model, a.level)
+            if a.links:
+                return L.links(model, a.since)
+            return L.round_context(model, a.round, a.out)
+        except L.LevelError as e:
+            raise CtxError(str(e))
     if a.check:
         return check_mode(repo, tree)
     if a.tree is not None:

@@ -64,6 +64,38 @@ class RoundCheck(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("belongs to R2", out)
 
+    def test_a_missing_or_stale_context_and_a_folder_without_a_registry_row_are_open(self):
+        import shutil
+        for name in ("ctx.py", "ctx_levels.py"):
+            shutil.copy(HERE.parent.parent / name, self.root / "tools" / name)
+        self.put("tools/notes/_project.tsv", "# registry\nTileStories/Assets/F\tthe fixture's code. Nothing else\n")
+        self.put("p.jpg", "x")
+        rest = REST.replace("| 4 | data", "| 4 | data")
+        pack = "\n## Pack\n- Only this line.\n\n"
+        def run():
+            self.put("proj_guides/rounds/R1.md", f"# R1\nStage: build\nBase: {self.base}\nPaths: TileStories/Assets/F/*\n"
+                     f"{pack}## Acceptance\n{HEAD}{self.row('img: p.jpg')}\n{rest}")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = rc.main(["R1"], root=self.root)
+            return code, out.getvalue()
+        code, out = run()
+        self.assertEqual(code, 1, out)
+        self.assertIn("context red", out)
+        subprocess.run([sys.executable, str(self.root / "tools" / "ctx.py"), "--round", "R1"], cwd=self.root, check=True,
+                       capture_output=True)
+        code, out = run()
+        self.assertEqual(code, 0, out)
+        pack = "\n## Pack\n- Only this line, changed.\n\n"  # the Architect edits the pack: the context is stale
+        code, out = run()
+        self.assertEqual(code, 1)
+        self.assertIn("context.md is stale (pack changed)", out)
+        pack = "\n## Pack\n- Only this line.\n\n"
+        self.put("TileStories/Assets/F/New/B.cs", "// B: a new folder's file.\nclass B {}\n")
+        code, out = run()
+        self.assertEqual(code, 1)
+        self.assertIn("folder without a registry row: TileStories/Assets/F/New", out)
+
     def test_a_fresh_print_is_done_and_the_state_is_written(self):
         self.put("TileStories/Assets/F/A.cs", "class A { }\n", age=60)
         self.put("p.jpg", "x")

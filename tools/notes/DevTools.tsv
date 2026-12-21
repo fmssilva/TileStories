@@ -1,0 +1,10 @@
+# tools/notes/DevTools.tsv -- Framework/DevTools's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
+TileStories/Assets/Framework/DevTools	assembly TileStories.DevTools (Editor and development builds only, namespace TileStories.DevTools): the dev hooks' registration and shared dev doubles; every domain's Dev/ joins it by .asmref
+TileStories/Assets/Framework/DevTools/Device	the dev build's device tools: frame time, settings, tablet-session measures, media spike (temporary)
+TileStories/Assets/Framework/DevTools/Spikes	throw-away cost spikes (U-DC12: the living guide panel); delete the folder when done
+TileStories/Assets/Framework/DevTools/Spikes/LiveCostSpike.unity	U-DC12 spike scene: a UIDocument with LiveCostSpike; play to measure; no build list
+TileStories/Assets/Framework/DevTools/TileStories.DevTools.asmdef	the DevTools assembly: define-constrained to UNITY_EDITOR || DEVELOPMENT_BUILD, not auto-referenced; references every runtime assembly, Input System, Immersal, TextMesh Pro, Addressables
+TileStories/Assets/Framework/DevTools/Runtime/Words	the domain's interface words, written by the words importer
+TileStories/Assets/Framework/DevTools/Runtime/Words/DevTools.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words
+TileStories/Assets/Framework/DevTools/Runtime	DevTools' runtime side: today only its interface words. Dev galleries and preview tools stay in each domain's Dev/ folder; nothing here ships in a build

@@ -1,0 +1,166 @@
+# tools/notes/Services.tsv -- Framework/Services's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/PanoramaUnlit.mat	The URP Unlit material CardPreviewStage copies per panorama handle (a Resources asset, so the shader is not stripped from a build).
+TileStories/Assets/Framework/Services	the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme); names no domain above it
+TileStories/Assets/Framework/Services/Editor	Editor tools of the shared services (TileStories.Editor by .asmref): the DevLog menu, fonts, media, theme
+TileStories/Assets/Framework/Services/Editor/Fonts	the static font atlases' builder and the shipped characters it builds them from
+TileStories/Assets/Framework/Services/Editor/Media	the stock media library generator, the .vtt importer and the media spike's two Addressables groups (M2a5 part 1, temporary)
+TileStories/Assets/Framework/Services/Editor/Media/CardMediaLibraryGenerator.cs	Menu "TileStories/Dev/Regenerate Default Media Library": writes 6 pictures + a README (Texture2D.EncodeToPNG), 2 audio clips + one .vtt
+TileStories/Assets/Framework/Services/Editor/Theme	the Lab theme's importer and reader, the stylesheet's generator, the theme asset's inspector, the hero title measure
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport	Editor-only import source: the Lab's theme.json + effects.json, written by lab_src/tools/export_lab_theme.js, never by hand
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json	the Lab's theme (tokens, styles, palettes, Themes, materials) and its own resolve
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/effects.json	the Lab's Effects library: presets, the 14 roles, each style's defaults, the page templates
+TileStories/Assets/Framework/Services/Editor/Theme/ThemeAssetEditor.cs	the ThemeAsset Inspector: the values, whether the generated USS still matches them, and the Regenerate USS button (no menu item)
+TileStories/Assets/Framework/Services/Editor/Theme/ThemeUssGenerator.cs	Generate(theme, assetPath) -> the theme USS text: the colours per mode, the faces (--ts-font-body / -display) and their halo twins (--ts-font-body-halo / -display-halo)
+TileStories/Assets/Framework/Services/LookKit	assembly TileStories.LookKit: reusable UI Toolkit effects; references nothing of the project, the runtime references it
+TileStories/Assets/Framework/Services/LookKit/TileStories.LookKit.asmdef	the kit's assembly: no references (the compiler keeps it free of the card); the runtime and the test assemblies reference it
+TileStories/Assets/Framework/Services/Runtime	assembly TileStories.Services (references nothing of the project): the non-visual services and the words; Ui/ is its own assembly
+TileStories/Assets/Framework/Services/Runtime/Audio	the audio seam: the output port and its Unity output, the route watcher, and the pure audio rules (interruption, speed, time, VTT)
+TileStories/Assets/Framework/Services/Runtime/Audio/AudioInterruptionRule.cs	pure: what OnApplicationPause and a lost output route (Bluetooth disconnect) do to a playing clip -- pause on interruption, resume only on the app's return and only if it was playing, at the same position; a changed output reloads the clip and seeks back
+TileStories/Assets/Framework/Services/Runtime/Audio/AudioTimeRule.cs	pure: "m:ss / m:ss" time text, scrubber fraction <-> seconds, clamps a seek to [0, length]
+TileStories/Assets/Framework/Services/Runtime/Audio/IAudioOutput.cs	the sound-device seam: Play / Pause / Seek / Volume / Length / Position / IsPlaying, so the service never touches an AudioSource directly
+TileStories/Assets/Framework/Services/Runtime/Audio/OutputRouteWatcher.cs	pure: judges an Android output-route poll's readings (headphones / Bluetooth / speaker) for a route the app was not told about through a callback
+TileStories/Assets/Framework/Services/Runtime/Diagnostics	the device's crash reports
+TileStories/Assets/Framework/Services/Runtime/Diagnostics/CrashReportRecorder.cs	appends this session's exceptions and errors to persistentDataPath/crash_reports/crash_<utc>.log (thread-safe, capped); added by AppDiagnosticsBoot only when ConsentRule allows
+TileStories/Assets/Framework/Services/Runtime/Logging	DevLog: one-line summaries by default, per-item detail off unless switched on
+TileStories/Assets/Framework/Services/Runtime/Media	the media seam: IMediaSource, the Resources source, the stock library, scoped loads and the media path rule
+TileStories/Assets/Framework/Services/Runtime/Media/IMediaSource.cs	IMediaSource: Load<T>(path) / Release(path); null for a missing file, never an exception (the block's "media unavailable" state); a block loads lazily on bind and releases on unbind
+TileStories/Assets/Framework/Services/Runtime/Media/ResourcesMediaSource.cs	keyed by (path, Type) so an mp3 and its .vtt sharing a base name are tracked and released independently
+TileStories/Assets/Framework/Services/Runtime/Metrics	the metrics port: the card events interface and its logging implementation
+TileStories/Assets/Framework/Services/Runtime/Paths	FrameworkPaths: the one table of the Framework's asset paths
+TileStories/Assets/Framework/Services/Runtime/Records	Services records the Data documents hold
+TileStories/Assets/Framework/Services/Runtime/Resources	framework boot-time defaults loaded through Resources (inner paths kept, so no Resources.Load string changes)
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories	the Resources root the framework loads from: the stock media library, its media and the default theme
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia	the generated default media itself, all CC0 (README.txt says so)
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/audio	chime.wav (3 s, no captions), ambient.wav (10 s) + ambient.vtt
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/models	azulejo_arch.glb: the generated default 3D model (GlbWriter)
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/panoramas	tiled_room_360.jpg: the generated default 360 picture
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/pictures	azulejo_blue.png, azulejo_ochre.png, azulejo_detail.png, panel_plain.png, poster_plain.png, map_plan.png: the generated default pictures
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/README.txt	generated by CardMediaLibraryGenerator.cs, CC0
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/CardMedia/video	tile_pattern.mp4 (~4 s, MediaEncoder, sliding tile motion, low bitrate)
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/CardMediaLibrary.asset	the Framework's own default media library (CardMediaLibraryGenerator), resolved at runtime by CardMediaLibraryLookup.Framework
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes	Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes/Theme.default)
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset	The framework's default ThemeAsset (ThemeController.Load("default")): the light (default) and dark palettes, accents, type roles and scales
+TileStories/Assets/Framework/Services/Runtime/Rules	pure Services rules, one sub-folder per feature
+TileStories/Assets/Framework/Services/Runtime/Saves	the visitor's save store: the slice file store, the memory store, DeviceStateStore, New visitor
+TileStories/Assets/Framework/Services/Runtime/Study	the study's session, its file sink, the metrics port, the sampler, the version, the export port
+TileStories/Assets/Framework/Services/Runtime/Profile	The visitor's profile service, the app's one (AppProfile) and the device appearance port
+TileStories/Assets/Framework/Services/Runtime/Rules/Study	pure rules: the session id, the declared event list, the session file's line, what Export shares
+TileStories/Assets/Framework/Services/Runtime/Rules/Saves	pure rules: the save slices' registry, New visitor's plan, a slice file's version
+TileStories/Assets/Framework/Services/Runtime/Rules/Unprompted	pure rules: the one manager of everything unprompted (wired with its block)
+TileStories/Assets/Framework/Services/Editor/Study	the study's read-only Editor rows (App > 1.7, 1.3.3)
+TileStories/Assets/Framework/Services/Editor/Profile	App > 1.1 Profiles' own Editor rows: the intro, the audiences' and depths' lists, Tells
+TileStories/Assets/Framework/Services/Runtime/Secrets	the device's secret store
+TileStories/Assets/Framework/Services/Runtime/Speech	speech input seams: ITranscriber and the voice search state machine
+TileStories/Assets/Framework/Services/Runtime/Ui	assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI shared by every domain, the theme and the panel kit
+TileStories/Assets/Framework/Services/Runtime/Ui/Path	the app's path: the line under a page's title, the list Your path history, the long press, their USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Shared	the panel kit both UI systems use: PanelSettings, safe area, screen hit test, accessibility helpers, sprite and font key libraries
+TileStories/Assets/Framework/Services/Runtime/Ui/Shared/PanelSettings.asset	the one runtime panel; 390x844 reference resolution; themeUss = Theme/TileStoriesTheme.tss
+TileStories/Assets/Framework/Services/Runtime/Ui/Shared/ScreenUIHit.cs	IsOverScreenUI: an EventSystem raycast hit by a PanelRaycaster (a UI Toolkit element takes pointer input there; world-space markers do not count)
+TileStories/Assets/Framework/Services/Runtime/Libraries/SpriteKeyLibrary.cs	the sprite-key lookup contract shared by icon and shape libraries
+TileStories/Assets/Framework/Services/Runtime/Ui/Shared/UIAccessibility.cs	contrast and tap-target helpers used by the accessibility tests
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme	the theme: ThemeAsset, ThemeController, the generated USS and the .tss every panel loads
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts	the app's two faces as static TMP + UI Toolkit (+ halo) font assets; README.txt says how they are built
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/*/*.asset	a face's static font assets, built by FontAtlasBuilder: <name> TMP (TextMeshPro), <name> UITK (every UI Toolkit text) and <name> UITK Halo (the hero words' halo twin)
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/AtkinsonHyperlegibleNext	Regular / Medium / Bold .ttf (wght 400 / 500 / 700): the body face, with its TMP, UITK and UITK Halo assets and OFL.txt
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fraunces	Fraunces-SemiBold.ttf: the display face, with its TMP, UITK and UITK Halo assets and OFL.txt
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/README.txt	the two faces, their TMP / UITK / halo assets and how FontAtlasBuilder builds them (static atlases only)
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated	Theme.default.uss: GENERATED from the theme asset by ThemeUssGenerator; never edited by hand
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss	GENERATED by ThemeUssGenerator from Theme.default.asset, committed (never edited by hand; ThemeUssStaleTests): one rule per mode on
+TileStories/Assets/Framework/Services/Runtime/Ui/TileStories.Services.Ui.asmdef	the shared UI's assembly: references Services, LookKit and TextMesh Pro
+TileStories/Assets/Framework/Services/Runtime/Web	UrlOpener: the app's URL opener
+TileStories/Assets/Framework/Services/Runtime/Words	the interface's words at run time: the word table (wall over framework), the app's reader, the word files' list asset, the card's bound reader
+TileStories/Assets/Framework/Services/Tests	the shared services' tests
+TileStories/Assets/Framework/Services/Tests/EditMode	EditMode (TileStories.Editor.Tests by .asmref): words, media, audio, saves, speech, theme and fonts
+TileStories/Assets/Framework/Services/Tests/EditMode/AudioRulesTests.cs	VttRule (parse + CueAt lookup, cues with gaps), AudioSpeedRule (options + cycling), AudioTimeRule (time text, seek clamp), AudioSwitchRule
+TileStories/Assets/Framework/Services/Tests/EditMode/CardStringsTests.cs	the app layer: wall > app > framework in one language, the visitor's language at every layer before any fallback wording, an app table never hides a framework key it does not hold; the registry's order and refusals; the shipped table has every key the card reads, in English and Portuguese, with a where-note
+TileStories/Assets/Framework/Services/Tests/EditMode/DevLogTests.cs	a domain that is off writes nothing (other domains on included), a ticked one writes exactly its line with no stack trace, every domain has its own
+TileStories/Assets/Framework/Services/Tests/EditMode/PanelSettingsTests.cs	assorted contracts
+TileStories/Assets/Framework/Services/Tests/EditMode/SafeAreaHelperTests.cs	assorted contracts
+TileStories/Assets/Framework/Services/Tests/EditMode/ServicesConsentTests.cs	ConsentRule (the kit's test15f consent kernels): Due, metrics only after Yes, crash reports after Yes or on a development build, the anonymous id
+TileStories/Assets/Framework/Services/Tests/EditMode/ThemeContrastTests.cs	ThemeContrastAudit: every text >= 7:1 on every ground, marks / family fills >= 4.5:1, ink on fill >= 7:1, body APCA >= 75, per mode and per accent
+TileStories/Assets/Framework/Services/Tests/EditMode/ThemeUssStaleTests.cs	the committed Theme.default.uss equals what ThemeUssGenerator makes of the committed asset NOW (first differing line in the message); a changed asset
+TileStories/Assets/Framework/Services/Tests/EditMode/UssVariableChain	ChainTokens.uss (the chain on .chain-root) + ChainConsumers.uss (the other sheet): UssVariableChainTests' fixture sheets
+TileStories/Assets/Framework/Services/Tests/EditMode/VoiceStateMachineTests.cs	the voice search state machine's transitions and match-mode resolution
+TileStories/Assets/Framework/Services/Tests/PlayMode	PlayMode (TileStories.Tests.Runtime by .asmref): audio, media and theme on a real panel
+TileStories/Assets/Framework/Services/Tests/PlayMode/ThemePixelSetTests.cs	[Explicit] measuring instrument for a change that must move no pixel: 8 gallery renders (CardNavGalleryScene: 6 block looks, the full view, the mini-player) + The Lamp at Half / Full; ThemePixelSet also holds GrabStill, ScreenRectOf, RingContrast (ink against the ring 2-3 px round its strokes, as drawn: the hero's words, the chrome marks) and SeenOverBackdrops (RingContrast of given inks over a black and a white camera behind the card: what a background-colour walk cannot see)
+TileStories/Assets/Framework/Services/Tests/PlayMode/ThemeTypeTests.cs	The faces end to end on the REAL LivingRoomScene: every shown text of every UIDocument (card at Full, search, zoom) draws the body face, exactly the display roles the display face, and each hero word's halo copy the halo twin of its word's face (the theme's --ts-font-*-halo)
+TileStories/Assets/Framework/Services/Dev	Services' dev-only galleries (TileStories.DevTools by .asmref); never in a build
+TileStories/Assets/Framework/Services/Dev/Services.Dev.asmref	joins Services/Dev to TileStories.DevTools (by GUID)
+TileStories/Assets/Framework/Services/Dev/ComponentGallery	the kit's families and the entry screens in four looks; prints in four formats
+TileStories/Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryScene.unity	the ComponentGallery scene: one UIDocument and its harness; no camera feed, no AR
+TileStories/Assets/Framework/Services/Dev/ComponentGallery/Backdrop.jpg	the gallery's wall picture (the Lab's lisbon_1755 draft) under Start and the consent panel
+TileStories/Assets/Framework/Services/Runtime/Rules/Scope	pure rules: the scope's cells, dimensions and declared fields (M2 kit)
+TileStories/Assets/Framework/Services/Runtime/Rules/Motion	pure rules: Reduce Motion and Calm, what each motion kind does (M2 kit)
+TileStories/Assets/Framework/Services/Runtime/Rules/Profile	pure rules: the visitor's profile; the text steps (M2 kit)
+TileStories/Assets/Framework/Services/Runtime/Rules/Effects	pure rules: the effects' kinds and forms; the Effects library's roles and curves
+TileStories/Assets/Framework/Services/Runtime/Ui/Actions	the app's one action registry and the item list every host holds (design system kit)
+TileStories/Assets/Framework/Services/Runtime/Ui/Motion	the shared enter and exit presets on the motion tokens (design system kit)
+TileStories/Assets/Framework/Services/Runtime/Ui/Effects	the effects' player: UiEffectDriver, EffectHandle, the UiEffects facade
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Rules	the theme table's pure rules: resolve, design cells, the one generated sheet
+TileStories/Assets/Framework/Services/Runtime/Ui/Components	the component kit: one view per component, one USS per family, tokens only
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Buttons	Button and Icon button, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Chips	Chip and the chip row, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Fields	the Text field and search box (TsField) with in-field tools, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Controls	the Switch, the Segmented control and the Slider, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Icons	the UI line icons: their drawings, the path reader, the icon view
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Lists	the list row, the Tile and the Stamp, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Messages	notices, toasts, badges, progress (dots, bar, segments, ring), their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces	the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS; SheetStopRule (stops, snap, SnapFree), DockHeightRule, DockHeadRule
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Nav	the Sub-row and the Navigation bar (TsNavBar), its shape rules, its tokens and family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page	the page parts: head, Item bar, Chevron, Point marker, Empty, their tokens and USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Timeline	the Timeline (TsTimeline): Media's lanes and the Stories block's events, its tokens and USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Talk	the Choice and the Bubble, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Type	the type roles and the tiles loader, their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Frames	Playful's 34 hand-drawn 9-slice frames (the Lab's SVGs as PNG, 200 px per unit)
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka	Fredoka SemiBold: Playful's display face, its TMP, UITK and halo assets, OFL.txt
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Fonts/Fredoka/OFL.txt	Fredoka's licence (SIL Open Font License 1.1)
+TileStories/Assets/Framework/Services/Runtime/Data	Services' records in TileStories.Data (by .asmref): AppDesignSettings, the wall's app/design.json
+TileStories/Assets/Framework/Services/Runtime/Data/Services.Runtime.Data.asmref	joins Services/Runtime/Data to TileStories.Data (by GUID)
+TileStories/Assets/Framework/Services/Runtime/Haptics	the haptics port: IHaptics, the kinds, the null port of the Editor and tests
+TileStories/Assets/Framework/Services/Runtime/Rules/Cues	pure rules: what a UI cue plays (sound, haptic) under the switches
+TileStories/Assets/Framework/Services/Runtime/Rules/Gestures	pure rules: every gesture on every media surface and what it does, one table (GestureMap; the Editor lists it read only)
+TileStories/Assets/Framework/Services/Runtime/Ui/Cues	UiCueService: the six UI cues' sounds and haptics, the visitor's two switches
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Cues	the UI cues' draft sounds (the Lab's sfx/ui wavs), loaded by UiCueService
+TileStories/Assets/Framework/Services/Editor/Design	the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Media	the Media frame and TsMaskedImage (its UI Shader Graph), their family USS
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Media/TsMaskedImage.shadergraph	UI Shader Graph: a cover-fit picture clipped to the motif, scrim, dim, reveal
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Ui	the kit's runtime materials: TsMaskedImage.mat (TsMaskedImage loads it)
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Ui/TsMaskedImage.mat	the TsMaskedImage base material; each masked picture paints with its own copy
+TileStories/Assets/Framework/Services/Runtime/Rules/Words	pure word rules: the visitor language resolve, a word cell, packs, formats, the word CSV and its importer (M2 kit words part)
+TileStories/Assets/Framework/Services/Editor/Words	Editor words: the importer shell and its owner table, the languages an author may add by their own names
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Words	the list asset of the framework's word files, loaded by name at boot (rebuilt by the words importer)
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Words/Words.asset	WordFileSet: every <Domain>.words.json as a TextAsset, in path order; never hand-edited
+TileStories/Assets/Framework/Services/Tests/EditMode/Data	frozen test data of Services' EditMode fixtures
+TileStories/Assets/Framework/Services/Tests/EditMode/Data/card_strings_before.json	the EN and PT text every card key and LivingRoom word had in the retired string tables (frozen 2026-12-03)
+TileStories/Assets/Framework/Services/Runtime/Words/Services.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words
+TileStories/Assets/Framework/Services/Runtime/Ui/Screens	the page view and its foot-control slot (the registries, the router port and PagePlace moved to Services/Runtime/Navigation, U-CL K10)
+TileStories/Assets/Framework/Services/Runtime/Device	The phone's device ports: the camera permission (state, the phone's request, its Settings; Android and a stand-in); the phone's tier for the app (AppDevice: the hint, the warm-up's measure, the live step)
+TileStories/Assets/Framework/Services/Runtime/Network	the app's one network state and its notice (NetworkService, AppNetwork), the outbox kept on the phone (OutboxStore, IOutboxSender)
+TileStories/Assets/Framework/Services/Runtime/Visit	the visit's clock over VisitClockRule (VisitClock, AppVisit): the wall's first showing, New visitor, 30 minutes away
+TileStories/Assets/Framework/Services/Runtime/Rules/Network	the network rule (the notice's banner, mark, Back online) and the offline forms registry each domain registers into
+TileStories/Assets/Framework/Services/Runtime/Rules/Outbox	the outbox rule: live sends at once, offline waits, Back sends oldest first, only the waiting persist
+TileStories/Assets/Framework/Services/Runtime/Rules/Visit	the visit clock's rule: the welcome starts it, a route keeps it, 30 minutes away end the visit
+TileStories/Assets/Framework/Services/Editor/Network	App > 1.5 > Without a network's read-only row: one line per composed offline form
+TileStories/Assets/Framework/Services/Editor/Unprompted	App > 1.5 > What plays at once > Unprompted things: the composed unprompted records, read only (M2a6)
+TileStories/Assets/Framework/Services/Runtime/Packs	the visit pack on the phone, its sources and the phone's free space
+TileStories/Assets/Framework/Services/Runtime/Ui/Packs	Settings' Downloads area: the visit pack's size, state and one button (DownloadsView, Packs.uss)
+TileStories/Assets/Framework/Services/Runtime/Rules/Packs	the packs rule: Wi-Fi rule, pause, not enough space, offer, budgets
+TileStories/Assets/Framework/Services/Runtime/Rules/Device	the phone's tier rule: the hint, the warm-up's median, High's headroom, the thermal drop, each tier's loops, showcase and form
+TileStories/Assets/Framework/Services/Editor/Device	App > 1.5 > Performance > The phone's tier: read only, one line per tier and how it is found
+TileStories/Assets/Framework/Services/Editor/Secrets	the Editor's local keys file reader (Play Mode only, never in a build)
+TileStories/Assets/Framework/Services/Runtime/Ui/Effects/Celebrate	The Celebration's layer (CelebrateEffect): Premium's gold seal, Playful's confetti, the still form; played through UiEffects.Play's Celebrate role (U-MD2b).
+TileStories/Assets/Framework/Services/Runtime/Gestures	pure gesture rules: tap versus drag or long press, pinch and double tap. Not views or input wiring (the page or kit part that uses them)
+TileStories/Assets/Framework/Services/Runtime/Libraries	the shared key -> asset lookup assets (sprite libraries). Not a wall's own libraries (Apps/<Wall>/Content/Symbols)
+TileStories/Assets/Framework/Services/Runtime/Navigation	where a page stands and how it opens: the router port, the screen registries, page place (screen or wall). Not the router itself (AppShell) nor any page
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Ui/Glass	the glass blur shader loaded by name at run time. Its plan and source live in Ui/Components/Surfaces/Glass
+TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Ui/Light	the moving light's materials loaded by name at run time. The shader graphs and TsLight live in Ui/Components/Surfaces/Light
+TileStories/Assets/Framework/Services/Runtime/Show	the address of anything showable (ShowTarget). Not the registry (Ui/Show) nor a domain's resolver (its own Show/ folder)
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Balloon	the kit's Full balloon (L4): view, pure geometry rule, sheet. Not the place's On tap content (Wall/Runtime/OnTap)
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Edge	the kit's edge indicator (L4): the screen edge a wall line leaves by. Not the rule that picks the edge (Wall's EdgeGuideRule)
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Mini	the kit's Mini (L4): the small sheet at the screen's foot, its faces, rule, driver and transport keys. Not the audio or video owners (Media/Runtime/Playback)
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Show	the kit's show parts (L4): demo hand, demo ring and arc, show frame, with their pure rules. Not when a show plays (Guide/Runtime/Show)
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Glass	the glass surface's blur: the world behind the glass and its blur plan. Not the glass kind's tokens (Theme) nor the shader (Resources/TileStories/Ui/Glass)
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light	the moving light and the Live ground: TsLight, its shader graphs, the Live state and ground rules. Not their run-time materials (Resources/TileStories/Ui/Light)
+TileStories/Assets/Framework/Services/Runtime/Ui/Effects/Comet	the Comet effect: the guide light's sharp head and fading tail, rule and trail. Not who plays it (the Live panel, the guide)
+TileStories/Assets/Framework/Services/Runtime/Ui/Show	the app's one show-target registry and its node. Not the address type (Runtime/Show) nor a domain's resolver (its own Show/ folder)

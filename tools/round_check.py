@@ -12,7 +12,8 @@ Proof cell, one kind per row:
   run: python tools/x.py args    exit 0 (only python scripts of this repo)
   file: path                     exists
   n/a: reason
-Every run also runs the fast checks (tools/kit_lint.py, token_lint.py, theme_values.py, kit_catalog.py --check: seconds, no Unity); `--compile` adds tools/compile.py
+Every run also runs the fast checks (tools/kit_lint.py, token_lint.py, theme_values.py, kit_catalog.py --check: seconds, no Unity)
+and the structure checks (ctx.py --round <id> --verify: context.md fresh; ctx.py --links --since <Base>: registry and headers); `--compile` adds tools/compile.py
 (dotnet build of Unity's .csproj files, ~1 min). A red fast check is a problem of the round.
 State: the script writes `done` or `open: why`. The worker may only write `blocked: why`; it is reported as NOT VERIFIED.
 """
@@ -57,13 +58,18 @@ def field(text, name):
     return m.group(1).strip().strip("`") if m else ""
 
 
+def path_globs(paths):
+    """The globs of a `Paths:` line; words after a glob (`x.json (Editor rows)`) are a note, not part of it."""
+    return [g.strip().split(" ")[0] for g in paths.split(";") if g.strip()]
+
+
 def others(root, rid):
     """Paths of the other rounds being built now: glob -> round id."""
     found = {}
     for p in sorted((root / "proj_guides" / "rounds").glob("*.md")):
         text = p.read_text(encoding="utf-8")
         if p.stem not in (rid, "_TEMPLATE") and re.search(r"^Stage:\s*build\b", text, re.M):
-            found.update({g.strip(): p.stem for g in field(text, "Paths").split(";") if g.strip()})
+            found.update({g: p.stem for g in path_globs(field(text, "Paths"))})
     return found
 
 
@@ -195,6 +201,30 @@ def fast_checks(root, with_compile):
     return results
 
 
+def structure_checks(root, rid, base):
+    """The project-by-levels checks (tools/ctx.py; not run when this root has no ctx.py):
+    context = the round's context.md is fresh (its pack and the sources it names did not change since it was written);
+    links   = every folder has a registry row, no row is stale, every code file added since Base has its header line."""
+    script = root / "tools" / "ctx.py"
+    if not script.is_file():
+        return []
+    results = []
+    for name, args in (("context", ["--round", rid, "--verify"]), ("links", ["--links", "--since", base])):
+        try:
+            out = subprocess.run([sys.executable, str(script), *args], cwd=root, capture_output=True, text=True,
+                                 encoding="utf-8", errors="replace", timeout=TIMEOUT)
+        except subprocess.TimeoutExpired:
+            results.append((name, f"over {TIMEOUT} s"))
+            continue
+        lines = [x for x in (out.stdout + out.stderr).splitlines() if x.strip()]
+        if out.returncode:
+            red = [x for x in lines if x.startswith(("- ", "ctx")) and not x.startswith("- proj_guides")] or lines
+            results.append((name, f"{name} red: " + " | ".join(x.strip()[:160] for x in red[:3])))
+        else:
+            results.append((name, None))
+    return results
+
+
 def main(argv=None, root=ROOT):
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -212,7 +242,7 @@ def main(argv=None, root=ROOT):
     raw = path.read_bytes().decode("utf-8")
     eol = "\r\n" if "\r\n" in raw else "\n"
     text = raw.replace("\r\n", "\n")
-    base, globs = field(text, "Base"), [g.strip() for g in field(text, "Paths").split(";") if g.strip()]
+    base, globs = field(text, "Base"), path_globs(field(text, "Paths"))
     if not re.fullmatch(r"[0-9a-f]{7,40}", base):
         print("round_check: the round file needs `Base: <commit>`")
         return 2
@@ -235,7 +265,7 @@ def main(argv=None, root=ROOT):
         why = check_run(root, f"python tools/comments_check.py {base}")
         if why:
             problems.append("comments_check " + why)
-    for name, why in fast_checks(root, a.compile):
+    for name, why in fast_checks(root, a.compile) + structure_checks(root, a.id, base):
         print(f"{'ok' if not why else 'OPEN':12} fast check {name}" + (f"  <- {why}" if why else ""))
         if why:
             problems.append(why)

@@ -1,0 +1,11 @@
+# tools/notes/Geo.tsv -- Framework/Geo's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
+TileStories/Assets/Framework/Geo	the city and its map layers (M9); since M4 the wall's georeference record (geo.json) and its site handed to the wall's time
+TileStories/Assets/Framework/Geo/Runtime	assembly TileStories.Geo (L6, namespace TileStories.Geo): GeoRegistrations (geo.json), the site host, its words
+TileStories/Assets/Framework/Geo/Runtime/Words	the domain's interface words, written by the words importer
+TileStories/Assets/Framework/Geo/Runtime/Words/Geo.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words
+TileStories/Assets/Framework/Geo/Runtime/Data	geo.json's records (TileStories.Data by Geo.Runtime.Data.asmref): WallGeoreference and its site
+TileStories/Assets/Framework/Geo/Runtime/Site	the wall's site to its time: GeoSiteHost reads geo.json at a scene's load and calls WallTimeHost.UseSite
+TileStories/Assets/Framework/Geo/Runtime/TileStories.Geo.asmdef	assembly TileStories.Geo: references WallTime, Wall, Data, Services
+TileStories/Assets/Framework/Geo/Runtime/Data/Geo.Runtime.Data.asmref	joins this folder to TileStories.Data (by GUID)
+TileStories/Assets/Framework/Geo/Tests	Geo's tests (the test assemblies by .asmref): the site as the sun reads it. Map layers' tests come with M9

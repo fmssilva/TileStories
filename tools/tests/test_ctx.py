@@ -666,5 +666,176 @@ class MigrationCheck(FixtureCase):
         self.assertFalse(ctx_migration_check.is_cut_off("the one clock of the wall's time."))
 
 
+KIT_MD = """# kit (fixture)
+
+## L5 page skeletons (1)
+
+| part | block | file | what | options | demo pages |
+|---|---|---|---|---|---|
+| TsScreen | .ts-screen | `Ui/TsScreen.cs` | The page frame: one full screen. | Form | Pages |
+
+## L4 components (1)
+
+| part | block | file | what | options | demo pages |
+|---|---|---|---|---|---|
+| TsPanel | .ts-panel | `Ui/TsPanel.cs` | The Panel: the container that wears a surface kind. | Kind | Pages |
+"""
+
+TIME_DOC = """# Time (fixture domain doc)
+
+## 1. The clock
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| one clock | ok | `TimeState` | T-1 |
+
+- **Peças:** `TsPanel`, `TsGhost`.
+- **Código:** `Framework/WallTime/Runtime/State/` (`TimeState`), `TimeRule`.
+- **Editor:** 3.1.4 › Stops
+- **Dados:** `time.json`
+- **Settings:** `visitor.time.speed`
+
+## 2. Another section
+
+- **Código:** `TimeRule`.
+"""
+
+ROUND = """# U-T · time
+Size: S
+Stage: build
+Base: 0000000
+Paths: TileStories/Assets/Framework/WallTime/*
+Look: `proj_guides/domains/time/_time.md`
+
+## Pack
+- Sections: `_time.md` §1.
+
+## Acceptance
+| # | Dimension | Acceptance | Proof | Expected | State |
+|---|---|---|---|---|---|
+| 1 | code | x | n/a: fixture only | - | open |
+"""
+
+
+class LevelsCase(FixtureCase):
+    """--level, --links and --round (tools/ctx_levels.py) on the fixture, with a registry folder and a domain doc."""
+
+    def setUp(self):
+        super().setUp()
+        with open(os.path.join(self.root, "tools", "notes.tsv"), encoding="utf-8") as f:
+            rows = [l for l in f.read().split("\n") if "\t" in l and not l.startswith("#")]
+        os.remove(os.path.join(self.root, "tools", "notes.tsv"))
+        keep = [r for r in rows if "Framework/Gone" not in r]
+        keep += ["TileStories/Assets/Framework/WallTime/Runtime/Rules\tthe wall's time rules, pure. Not views",
+                 "TileStories/Assets/Framework/WallTime/Runtime/Rules/Axes\tthe axes' rules. Not the clock (State)",
+                 "TileStories/Assets/Framework/WallTime/Tests\tWallTime's tests. Shared fixtures go in TestKit"]
+        have = {r.split("\t")[0] for r in keep}
+        for dirpath, _, _ in os.walk(os.path.join(self.root, "TileStories", "Assets", "Framework")):
+            rel = os.path.relpath(dirpath, self.root).replace(os.sep, "/")
+            if rel not in have:
+                keep.append(rel + "\t" + "the fixture's %s folder. Nothing else goes here" % os.path.basename(rel))
+        write(self.root, "tools/notes/_project.tsv", "# registry (fixture)\n" + "\n".join(keep) + "\n")
+        write(self.root, "proj_guides/domains/app-tab/kit.md", KIT_MD)
+        write(self.root, "proj_guides/domains/time/_time.md", TIME_DOC)
+        write(self.root, "proj_guides/rounds/U-T.md", ROUND)
+        self.set_setting("Notes", "tools/notes")
+
+    def test_level_cards_carry_budgets_and_a_line_per_node(self):
+        text, code = self.run_ctx("--level", "L0")
+        self.assertEqual(code, 0, text)
+        self.assertIn("- WallTime (", text)
+        self.assertIn("- 3 Places:", text)
+        self.assertIn("bytes (budget 6000)", text)
+        text, code = self.run_ctx("--level", "L1", "WallTime")
+        self.assertEqual(code, 0, text)
+        self.assertIn("Runtime/State/ (1) the wall's one clock", text)
+        self.assertIn("3.1.4 The wall's time", text)
+        text, code = self.run_ctx("--level", "L2", "code:WallTime/Runtime/State")
+        self.assertIn("- TimeState.cs -- ", text)
+        text, code = self.run_ctx("--level", "L2", "kit:TsPanel")
+        self.assertIn("The Panel: the container", text)
+        text, code = self.run_ctx("--level", "L2", "ed:3.1.4")
+        self.assertIn("# L2 editor: 3.1.4", text)
+        with self.assertRaises(ctx.CtxError):
+            self.run_ctx("--level", "L2", "kit:TsNothing")
+
+    def test_an_l1_folder_without_a_registry_row_is_red(self):
+        write(self.root, "TileStories/Assets/Framework/WallTime/Runtime/Show/WallTimeShow.cs",
+              "namespace TileStories.WallTime\n{\n    // The wall's time shows.\n    public class WallTimeShow { }\n}\n")
+        text, code = self.run_ctx("--level", "L1", "WallTime")
+        self.assertEqual(code, 1)
+        self.assertIn("folders without a registry row: TileStories/Assets/Framework/WallTime/Runtime/Show", text)
+
+    def test_links_red_on_a_folder_without_a_row_a_gone_row_and_a_stale_editor_number(self):
+        text, code = self.run_ctx("--links")
+        self.assertEqual(code, 0, text)
+        self.assertIn("proj_guides/domains/time/_time.md:9 kit `TsGhost` names nothing on disk", text)  # a warning
+        with open(os.path.join(self.root, "tools/notes/_project.tsv"), "a", encoding="utf-8") as f:
+            f.write("TileStories/Assets/Framework/Gone\tgone\n"
+                    "TileStories/Assets/Framework/WallTime/Runtime\tassembly TileStories.WallTime; rows in 9.9.9\n")
+        write(self.root, "TileStories/Assets/Framework/WallTime/Runtime/Show/WallTimeShow.cs", "// x\nclass A {}\n")
+        text, code = self.run_ctx("--links")
+        self.assertEqual(code, 1)
+        self.assertIn("folder without a registry row: TileStories/Assets/Framework/WallTime/Runtime/Show", text)
+        self.assertIn("registry row whose path is gone: tools/notes/_project.tsv:", text)
+        self.assertIn("names Editor 9.9.9, which does not exist", text)
+
+    def test_links_strict_domain_turns_unresolved_owners_red(self):
+        self.set_setting("Notes", "tools/notes")
+        p = os.path.join(self.root, "DOMAINS.md")
+        with open(p, encoding="utf-8") as f:
+            text = f.read().replace("| _guide_time.md |", "| _guide_time.md; domains/time/_time.md |")
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        write(self.root, "proj_guides/domains/time/_time.md", TIME_DOC)
+        write(self.root, "tools/notes/WallTime.tsv", "# links: strict\n")
+        text, code = self.run_ctx("--links")
+        self.assertEqual(code, 1, text)
+        self.assertIn("## Missing (an owner or a header that is not there) (2)", text)
+        self.assertIn("_time.md:9 kit `TsGhost` names nothing on disk", text)
+
+    def test_round_writes_the_context_and_verify_catches_a_stale_one(self):
+        text, code = self.run_ctx("--round", "U-T")
+        self.assertEqual(code, 0, text)
+        path = os.path.join(self.root, "TestEvidence/rounds/U-T/context.md")
+        with open(path, encoding="ascii") as f:
+            ctx_md = f.read()
+        for card in ("# L0 project", "# L1 WallTime", "# L2 code: Framework/WallTime/Runtime/State/",
+                     "# L2 code: Framework/WallTime/Runtime/Rules/Axes/", "# L2 editor: 3.1.4", "- TsPanel: file",
+                     "visitor.time.speed", "`TsGhost`", "# Kit card", "Total "):
+            self.assertIn(card, ctx_md)
+        self.assertEqual(self.run_ctx("--round", "U-T", "--verify")[1], 0)
+        # the domain doc is inside the round's Paths? no: a change to its section 1 makes the context stale
+        write(self.root, "proj_guides/domains/time/_time.md", TIME_DOC.replace("one clock", "one clock, two hands"))
+        text, code = self.run_ctx("--round", "U-T", "--verify")
+        self.assertEqual(code, 1)
+        self.assertIn("_time.md#1", text)
+        self.run_ctx("--round", "U-T")
+        # a change to another section, or inside the round's Paths, keeps it fresh
+        write(self.root, "proj_guides/domains/time/_time.md", TIME_DOC.replace("one clock", "one clock, two hands")
+              .replace("## 2. Another section", "## 2. Another section, renamed"))
+        self.assertEqual(self.run_ctx("--round", "U-T", "--verify")[1], 0)
+        # the pack changes, or the file is planted by hand: stale
+        with open(path, "w", encoding="ascii") as f:
+            f.write(ctx_md.replace('"pack": "', '"pack": "x'))
+        self.assertEqual(self.run_ctx("--round", "U-T", "--verify")[1], 1)
+        os.remove(path)
+        text, code = self.run_ctx("--round", "U-T", "--verify")
+        self.assertEqual(code, 1)
+        self.assertIn("no TestEvidence/rounds/U-T/context.md", text)
+
+    def test_links_since_lists_new_code_files_without_their_header(self):
+        def git(*a):
+            subprocess.run(["git", *a], cwd=self.root, check=True, capture_output=True)
+        git("init", "-q")
+        git("-c", "user.email=t@t", "-c", "user.name=t", "add", "-A")
+        git("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "base")
+        write(self.root, "TileStories/Assets/Framework/WallTime/Runtime/Rules/Axes/Bare.cs",
+              "namespace TileStories.WallTime\n{\n    public static class Bare { }\n}\n")
+        text, code = self.run_ctx("--links", "--since", "HEAD")
+        self.assertEqual(code, 1, text)
+        self.assertIn("new file without its header line: TileStories/Assets/Framework/WallTime/Runtime/Rules/Axes/Bare.cs", text)
+
+
 if __name__ == "__main__":
     unittest.main()

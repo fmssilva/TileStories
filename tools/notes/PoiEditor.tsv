@@ -1,0 +1,110 @@
+# tools/notes/PoiEditor.tsv -- Framework/PoiEditor's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
+TileStories/Assets/Framework/PoiEditor	the POI Editor: the Editor assembly's home
+TileStories/Assets/Framework/PoiEditor/Editor	assembly TileStories.Editor (never ships): the POI Editor window, one partial class across many files, and EditorPaths
+TileStories/Assets/Framework/PoiEditor/Editor/AssetPaths	the window's asset path helpers
+TileStories/Assets/Framework/PoiEditor/Editor/AssetPaths/POIEditorToolWindow.AssetPaths.cs	browse rows, absolute-to-Assets path conversion, Resources path rules
+TileStories/Assets/Framework/PoiEditor/Editor/ConfigData	the window's config load, save and history
+TileStories/Assets/Framework/PoiEditor/Editor/ConfigData/POIEditorToolWindow.ConfigFileIO.cs	load and save through WallDataStore (the wall data folder, _wallDataFolder) and DevSwitchStore; LoadConfig repairs blank / repeated taxonomy keys once (TaxonomyRowKeys.RepairKeys) and fills unset level priorities
+TileStories/Assets/Framework/PoiEditor/Editor/ConfigData/POIEditorToolWindow.ConfigHistory.cs	the per-document undo/redo (DocumentHistory), separate from Unity's Undo, one step per gesture; the scope compares nothing on Layout / Repaint; a wall that cannot split is one whole-wall document
+TileStories/Assets/Framework/PoiEditor/Editor/ConfigData/POIEditorToolWindow.ConfigValidation.cs	the alert: WallConfigChecks.All on load and Save (non-blocking), and the old Validate* names as wrappers
+TileStories/Assets/Framework/PoiEditor/Editor/DetailCard	the Detail Card tab: card settings, blocks, words, glossary
+TileStories/Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.BlockFieldDrawer.cs	the ONE generic block-field drawer, from the kind's definition: one row per wall language for localized fields
+TileStories/Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.CardSectionsHelp.cs	the (i) texts, the Cards note and the three Test guides of Sections, the Section Style and Blocks help (app-agnostic)
+TileStories/Assets/Framework/PoiEditor/Editor/DetailCard/POIEditorToolWindow.DetailCard.cs	the tab: Card Container (card_settings rows, Blocks Open / Cards among them), Sections and Block Library
+TileStories/Assets/Framework/PoiEditor/Editor/Documents	the wall's data files on disk
+TileStories/Assets/Framework/PoiEditor/Editor/Documents/Bake	the build-time bake: each wall's Data/ -> StreamingAssets/<Wall>/index.json (WallDataBaker, WallDataBakeStep)
+TileStories/Assets/Framework/PoiEditor/Editor/Documents/Migrations	the Editor-only data migrations (WallDataMigrator: an older file -> the current format)
+TileStories/Assets/Framework/PoiEditor/Editor/Documents/Validation	the wall data's checks (WallDataValidator, WallConfigChecks)
+TileStories/Assets/Framework/PoiEditor/Editor/Kit	reusable pieces every section draws through: rows, tables, layout, keyword lists
+TileStories/Assets/Framework/PoiEditor/Editor/Kit/DefaultOutlineLevels.cs	seeds the 4-level destruction ramp
+TileStories/Assets/Framework/PoiEditor/Editor/Kit/Icons	details, info and select button PNGs
+TileStories/Assets/Framework/PoiEditor/Editor/Kit/LodAutoSuggest.cs	computes sensible LOD band values from the current POI set
+TileStories/Assets/Framework/PoiEditor/Editor/Kit/POIEditorToolWindow.DomainTest.cs	the ONE Test sub-foldout every Global Scene domain ends with: DrawDomainTestSubSection (an optional preview switch, then the collapsed How to Scene / Playmode / Device Test guides) and DrawTestGuideFoldout
+TileStories/Assets/Framework/PoiEditor/Editor/Kit/POIEditorToolWindow.SymbolTable.cs	the shared taxonomy table renderer and sprite preview/picker; rows in TableRowScope and a TableCellRectProbe test seam
+TileStories/Assets/Framework/PoiEditor/Editor/Kit/TaxonomyRowKeys.cs	the never-repeating generated key of every taxonomy row; TakeBlockKey / SeedBlockKeyMemory (a card's block keys: one past its high-water mark, never a deleted key again)
+TileStories/Assets/Framework/PoiEditor/Editor/LivePlayModeConfig	pushes window edits to the running Play Mode scene, one applier per domain
+TileStories/Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/ILivePlayModeApplier.cs	one domain's live re-apply contract: Name, Fingerprint(config), Apply(session, configCopy)
+TileStories/Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeConfigDispatcher.cs	plain C#: remembers each domain's last fingerprint per running wall, applies only changed domains, hands each a private config copy; a push with the edit's document keys skips every domain whose Families it did not touch (an edit on one place reaches the card, marker, poi-level, orientation and search domains only)
+TileStories/Assets/Framework/PoiEditor/Editor/LivePlayModeConfig/LivePlayModeEffectsApplier.cs	Effects domain applier: fingerprint = effect_defaults + hierarchy levels; Apply calls WallSession.ApplyEffectSettings
+TileStories/Assets/Framework/PoiEditor/Editor/MarkerConfig	the Marker Config tab: wall-wide marker, LOD, displacement, effects and search sections
+TileStories/Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.DemoGridExclusivity.cs	MakeThisTheOnlyActiveDemoView: only one of the effects/hierarchy grid, the outline grid, the LOD demo field, the displacement demo and the search
+TileStories/Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.EffectsTest.cs	the Effects part of its Test sub-foldout: _effectsTest state and the "Add effects demo grid" switch + Base marker (DrawEffectsPreviewSwitch); the guide texts live in POIEditorToolWindow.EffectsHelp.cs
+TileStories/Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.GlobalScene.cs	section dispatch plus the Hierarchy Levels table (every row a TableRowScope): Hierarchy Level Name + Priority + Details, Marker Size (cm), Marker
+TileStories/Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.HierarchyHelp.cs	Hierarchy Levels domain: the "Add Hierarchy demo grid" and Search Keywords (i) help, the three Scene/Playmode/Device Test guides
+TileStories/Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.LabelsAndFontsHelp.cs	framework font key options, (i) help texts
+TileStories/Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.LodZoom.cs	LOD section
+TileStories/Assets/Framework/PoiEditor/Editor/MarkerSymbolTexturePostprocessor.cs	forces correct import settings on marker symbol textures
+TileStories/Assets/Framework/PoiEditor/Editor/Places	the Places tab: per-POI editing
+TileStories/Assets/Framework/PoiEditor/Editor/Places/ElementEdits.cs	pure: every edit the composed block's Editor makes -- add, duplicate, move, remove (rows and media items), the preview's mode (Custom starts as Automatic showed it), use in the preview linked / copied, unlink, the overrides on (seeded from the wall) / off, minutes
+TileStories/Assets/Framework/PoiEditor/Editor/Places/Icons	add, delete, edit and focus button PNGs
+TileStories/Assets/Framework/PoiEditor/Editor/Places/MarkerEditDetector.cs	pure tracker: did the selected marker's pose change since last seen, plus the gizmo-drag gesture check (drives the auto-reveal)
+TileStories/Assets/Framework/PoiEditor/Editor/Places/POIEditorToolWindow.CardContent.cs	open rows through BlockFieldDrawer, the not-shown reason under a row, a warning for [[terms]] the Glossary lacks
+TileStories/Assets/Framework/PoiEditor/Editor/Places/POIEditorToolWindow.PositionTabs.cs	the Position foldout: three Facing X/Y/Z sliders (disabled while Verified), XYZ readout, Verified toggle
+TileStories/Assets/Framework/PoiEditor/Editor/Places/POIEditorToolWindow.SpecificMarker.cs	the POI list, header row (focus, rename, reorder, add, help, delete) and per-POI style sections; per-POI Marker Style / Badge Style / Outline rows on
+TileStories/Assets/Framework/PoiEditor/Editor/Places/PoiFocusResolver.cs	pure math for framing a marker in the Scene view
+TileStories/Assets/Framework/PoiEditor/Editor/Places/PoiRotationResolver.cs	pure Facing X/Y/Z math: angles to quaternion, angle normalisation, IsSameOrientation (compare rotations as orientations, never euler triples)
+TileStories/Assets/Framework/PoiEditor/Editor/POIEditorToolWindow.Constants.cs	option and label arrays, section colors, layout constants, help strings; DetailCardTabColor / CardContainerSectionColor / BlockLibrarySectionColor
+TileStories/Assets/Framework/PoiEditor/Editor/POIEditorToolWindow.cs	shell: fields, menu item, OnGUI orchestration, DrawFramedFoldout, action bar; the Play / Build gate PromptBeforePlayOrBuild + BuildRigSafetyQuestion
+TileStories/Assets/Framework/PoiEditor/Editor/Popups	EditorPopup and EditorDecision: the window's only popups and dialogs
+TileStories/Assets/Framework/PoiEditor/Editor/RigLifecycle	the POI Editor rig's lifecycle in the scene
+TileStories/Assets/Framework/PoiEditor/Editor/RigLifecycle/POIEditorToolWindow.RigLifecycle.cs	creates, refreshes, captures from and clears the Edit-Mode marker rig; calls the real Initialise methods; also owns the orientation preview
+TileStories/Assets/Framework/PoiEditor/Tests	the POI Editor's tests
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode	EditMode (TileStories.Editor.Tests by .asmref): the window's rows, tables, popups, undo, save and help texts
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/ConfigUndoGroupingTests.cs	the slider drag runs inside one editor tick (PaintNow between its events)
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data	the tests' frozen data: Migrations/ (the kit's v1/v2 pairs), defaults_pinned.json
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/defaults_pinned.json	every data record's initializers, pinned (DefaultsPinnedTests): changing one needs a migration or a note
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/Migrations	the data kit's frozen v1 / v2 fixture pairs per document (WallDataMigratorTests)
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/Migrations/*.json	the data kit's frozen v1 / v2 fixture pairs per document (WallDataMigratorTests: v1 -> v2 byte for byte)
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/DefaultBadgeCategoriesTests.cs	seeding defaults
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/DefaultCategoryStylesTests.cs	seeding defaults
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/DefaultOutlineLevelsTests.cs	seeding defaults
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/DemoGridExclusivityTests.cs	MakeThisTheOnlyActiveDemoView: each of the five demo views turned on leaves only itself on; an unrelated edit touches none
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/DensityThresholdValidationTests.cs	LOD logic and authoring
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/DisplacementAuthoringRoundTripTests.cs	every displacement_settings and displacement_demo field survives a JSON round trip (walked by reflection); a config without the blocks gets the defaults, demo off
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/DomainTestFoldoutTests.cs	a stale per-POI key survives the real OnGUI; a real click at the left edge of a Category/Badge label/Outline label cell starts editing
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/DrawingNeverWritesTests.cs	opened on the REAL window: the shipped wall (every block and composed row part open), a story with a Custom preview, a broken link and both overrides on, every block template open with wall templates, a deleted one and Tap / Block Entry set, and a file without the optional fields
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/EditorDecisionTests.cs	EditorDecision: the one result mapping (Esc / X / unexpected = Cancel), the responder, don't-ask-again + reset; the gate / reload question builders'
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/EditorNoticeTests.cs	notice queue timing (discrete vs drag), validation report text, hide/reset of notices, converted call sites
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/EditorPopupTests.cs	opens a floating draggable popup, a second (i) retargets it, Esc closes, no Close button on a working popup, real typing in a Details note is undoable, a real click on a picker row assigns the symbol; a notice's Ok, Enter and Don't show again (also when closed with the X), and a refusal notice without the checkbox
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/ElementEditsTests.cs	ElementEdits on The Painting's shipped story: add with defaults and ids never reused, duplicate, move / remove with the Automatic preview following, Custom seeded from Automatic, linked vs copied, Unlink (a broken link too), overrides seeded from the wall, minutes
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/HierarchyDesignAuthoringTests.cs	Hierarchy Levels: guide-contract (ASCII, app-agnostic, every column group named), a forbidden-terms scan over every hierarchy + labels help/guide
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/HierarchyLevelKeyValidationTests.cs	config validation
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/HierarchyLevelSizeRangeTests.cs	config validation
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/HierarchyPriorityAndPickerTests.cs	a new POI's default level by Priority (HighestPriorityLevelKey, keyed rows counted like the runtime), NextLowestPriority, FillUnsetLevelPriorities
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/HierarchyTableClickTests.cs	proves the IndentedRect fix (TableRowScope) and that a switched-off Pulse stays read-only; a real click on a row's trash while a POI uses the level
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/LabelsAndFontsAuthoringTests.cs	the font options offer the framework's keys plus the wall library's (no duplicates); AddFont registers a font in the wall library and the popups offer it; PrepareRigVisuals resolves the wall font library; the label slider limits are the exact limits the runtime clamps to
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/LivePlayModeConfigTests.cs	live Play Mode config: dispatcher rules (first push, unchanged, one domain, new wall, private copy); the Effects, Orientation and Marker appliers
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/LiveSyncFieldMatrixTests.cs	every Editor field pushed live to a REAL running wall (one case per field, the window's own applier list): marker, badge, outline, effects, orientation and per-POI rows; the card is live: the card rows (card_settings.* and pois[].card) read the wall's card settings and the POI's card off the running wall through CardHost and the anchor, and only the card domain re-applies; every config field is a row or a reasoned exclusion
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/LodAuthoringRoundTripTests.cs	LOD logic and authoring
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/LodAutoSuggestTests.cs	LOD logic and authoring
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/LodZoomEditorTabTests.cs	Test foldout defaults
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/MarkerDesignAuthoringTests.cs	Marker/Badge/Outline authoring: every editor-offered option (Outline Color, Background shape) parses at runtime (the free_colors bug regression)
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/MarkerLabelStyleWindowTests.cs	on a real POIEditorToolWindow: fixed title + single instance, override-off rows show/follow the wall default, a real click on the override seeds from the wall default, is undoable and marks unsaved; the window closes itself when its level is deleted
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/MarkerSymbolTexturePostprocessorTests.cs	assorted contracts
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/MarkerTaxonomyReferenceValidationTests.cs	ValidateMarkerTaxonomyReferences: stale category/badge/status-level/custom-symbol references, empty-taxonomy no-op case
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/NavigationBarEditorTabTests.cs	the real window: the Navigation Bar first, ON by default, its rows in order (the old knobs gone), off brings the Elements back (one undo step); an old bar drawn twice writes nothing; each option one undo step (Icon Colour too); Raised Depth a slider under Raised only, a real drag one undo step; the six default groups drawn without writing, the first real click writes them all; real moves, hides, typing a name, deleting a group; the warnings name families by their words; an opened group's Families dropdown lines up with its Icon and Colour dropdowns; Sticky Action after Hide While Scrolling, each pick one undo step
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/POIEditorAddButtonRowRenderTests.cs	real IMGUI geometry measurement
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/POIEditorAddPoiTests.cs	editor data flow
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/POIEditorColorGroupRenderTests.cs	real IMGUI geometry measurement
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/POIEditorCoordinateRowRenderTests.cs	real IMGUI geometry measurement
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/POIEditorPopupEditTests.cs	a stale per-POI key survives the real OnGUI; a real click at the left edge of a Category/Badge label/Outline label cell starts editing
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/POIEditorTableLayoutTests.cs	real IMGUI geometry measurement
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/POIEditorVisualHierarchyTests.cs	real IMGUI geometry measurement
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/POIEditorWindowChromeTests.cs	real IMGUI geometry measurement
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/PoiFacingLockAndSyncTests.cs	Facing X/Y/Z: orientation-based scene sync, Verified lock on facing, marker-edit detector, auto-reveal state, real IMGUI slider rows, LivingRoom
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/PoiFocusResolverTests.cs	per-POI editor math and Position foldout shape
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/PoiReferencePopupTests.cs	a stale per-POI key survives the real OnGUI; a real click at the left edge of a Category/Badge label/Outline label cell starts editing
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/PoiRotationResolverTests.cs	per-POI editor math and Position foldout shape
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/PositionTabsTests.cs	per-POI editor math and Position foldout shape
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/StoryEditorTabTests.cs	the story's Editor on the REAL window with real clicks, a real drag and real typing on The Painting's shipped story, each with Ctrl+Z: Page then Preview, P marks and Shows after reorder / delete / drag, Validated, duplicate / delete (ids never reused), the palette and a row born open, Look / Motion / Tap, the Motion table, Custom / linked / copy / broken / Unlink / Remove, both overrides, Reading Time, Card Components' Open Row, the texts' ASCII guard
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/TaxonomyRowIdentityTests.cs	NextFree never repeats a key; CountReferences per table; real "+ Add" / trash clicks give unused keys; real typing in the Category, Badge and Keyword
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/TaxonomyTableClickTests.cs	a stale per-POI key survives the real OnGUI; a real click at the left edge of a Category/Badge label/Outline label cell starts editing
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/WallDataFilesTests.cs	JsonUtility restores dropped fields in list elements and nested records (kit Q5), Split / Assemble round trip, one home per model path, loading Data/ and writing it back gives the same files, a dropped field with no initializer reads back as the whole config held it (not null)
+TileStories/Assets/Framework/PoiEditor/Editor/Scope	the scope bar (Editor tools > 0.2, Edit as): the window's one scope, its rule and its two preferences
+TileStories/Assets/Framework/PoiEditor/Editor/Top	the window's top line of folds: Phone preview (0.4), Editor preferences (0.10), DEV (0.7)
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/Migrations/words_v1.json	frozen fixture: a wall's words file at version 1 (key + text per language)
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/Migrations/words_v2.json	frozen fixture: the same file at version 2 (word entries with cells)
+TileStories/Assets/Framework/PoiEditor/Editor/Publish	Tab 9 Publish: the home rows' checks as lines, 9.2 Content and its readiness report
+TileStories/Assets/Framework/PoiEditor/Editor/Shell	the POI Editor's shell: the index model, its registries of part and row drawers, the outline renderer. Not a domain's rows (each domain's Editor/ folder)
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/Words	a frozen words file the Editor's words tests read. Not the live words (each domain's Runtime/Words)

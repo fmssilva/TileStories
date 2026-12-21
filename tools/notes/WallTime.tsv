@@ -1,0 +1,15 @@
+# tools/notes/WallTime.tsv -- Framework/WallTime's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
+TileStories/Assets/Framework/WallTime	the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState, the time control, the card's chip reads it
+TileStories/Assets/Framework/WallTime/Editor	WallTime's Editor tools (TileStories.Editor by .asmref); TimeTagPicker, the one When picker (5.1 Depicts: MediaWhenRow)
+TileStories/Assets/Framework/WallTime/Runtime	assembly TileStories.WallTime (L5, namespace TileStories.WallTime)
+TileStories/Assets/Framework/WallTime/Runtime/Control	the time control: TimeControlRule (pure) and Screen/ (TimeControlView, TimeControl.uss)
+TileStories/Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss	its look, only --ts-* tokens (the value line in the theme's display face through ts-el--display)
+TileStories/Assets/Framework/WallTime/Runtime/Control/TimeControlRule.cs	pure: the control's ticks (equal steps), share <-> axis position, a tick's and the value line's words, the idle close and the glide's length
+TileStories/Assets/Framework/WallTime/Runtime/Data	time.json's records (TileStories.Data by WallTime.Runtime.Data.asmref): WallTimeDefinition, TimeAxisDefinition, TimeStop, TimeHighlight (+ zoom), TimeTag; word fields are ScopeCell lists
+TileStories/Assets/Framework/WallTime/Runtime/Rules	the kit's 15 pure rules, ported from the Lab's time-plan.js: Axes (TimeRule), Zoom, Sweep, Dates (ParseDate), Places, When (TimeTagRule), Depicts, Proposals, Validation (TimeValidator), Eras (EraRule), Day, Solar, Offers, Loupe, WhatChanged, Gallery, DayShow, Common
+TileStories/Assets/Framework/WallTime/Runtime/State	the wall's one clock: TimeState and its host on the wall session, WallTimeHost
+TileStories/Assets/Framework/WallTime/Tests	WallTime's tests
+TileStories/Assets/Framework/WallTime/Tests/EditMode	the kit's 17 fixtures + LabWallTimeFixture (the Lab wall's time) + TimeControlRuleTests (TileStories.Editor.Tests by .asmref)
+TileStories/Assets/Framework/WallTime/Runtime/Words	the domain's interface words, written by the words importer
+TileStories/Assets/Framework/WallTime/Runtime/Words/WallTime.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words

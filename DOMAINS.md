@@ -20,7 +20,7 @@ Spec: `tools/ctx_spec.md`.
 ## Settings
 - EditorIndex: TileStories/Assets/Framework/PoiEditor/EditorIndex.json; proj_guides/_6.1_Editor_Index/EditorIndex.json
 - EditorIndexHead: TileStories/Assets/Framework/PoiEditor/EDITOR_INDEX.md; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md
-- Notes: tools/structure/notes.tsv; tools/notes.tsv
+- Notes: tools/notes/<Domain>.tsv (one registry per domain; `ctx.py --links` checks it)
 - STRICT: off
 - Caps: ctx 70k; bigpicture 4k; worker 66k; architect 86k; claude 2k
 - Big: Card, PoiEditor

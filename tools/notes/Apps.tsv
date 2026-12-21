@@ -1,0 +1,100 @@
+# tools/notes/Apps.tsv -- the walls (Apps/)'s registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
+TileStories/Assets/Apps	one self-contained folder per wall; no wall references another
+TileStories/Assets/Apps/LivingRoom	the only wall with real content; the dev + test wall
+TileStories/Assets/Apps/LivingRoom/Content/Tracking	the wall's Immersal map (the scene's XRMap holds it by GUID)
+TileStories/Assets/Apps/LivingRoom/Content/Tracking/146267-LivingRoom2.bytes	Immersal map; filename prefix IS the map id
+TileStories/Assets/Apps/LivingRoom/Data	the wall's authored data, canonical JSON, one file per document (`_6.3_M1_Data_Kit/files.md`): the source of truth the POI Editor saves, Play Mode reads and every build bakes. Never generated copies (StreamingAssets) nor code
+TileStories/Assets/Apps/LivingRoom/Data/card.json	the card's container, navigation, sections, components, locate, default mode
+TileStories/Assets/Apps/LivingRoom/Data/markers.json	every marker look and behaviour (Marker Config 2.1-2.6)
+TileStories/Assets/Apps/LivingRoom/Data/places	one file per place (id = file name): identity, position, marker picks, its card
+TileStories/Assets/Apps/LivingRoom/Data/places/*.json	one place's document (id = file name): identity, position, marker picks, its card; camera_* / lamp_* / painting_* are the three demo sets by category, dev_* the marker-design and displacement fixtures
+TileStories/Assets/Apps/LivingRoom/Data/terms.json	the glossary and the synonym groups
+TileStories/Assets/Apps/LivingRoom/Data/time.json	the wall's time (WallTimeDefinition: the Years and Day axes, stops, the 1755 highlight and its zoom), read by WallTimeHost; baked to StreamingAssets/LivingRoom/time.json at build
+TileStories/Assets/Apps/LivingRoom/Data/wall.json	the wall's identity, media folders and place_order
+TileStories/Assets/Apps/LivingRoom/LivingRoomScene.unity	the playable AR scene for this wall
+TileStories/Assets/Apps/LivingRoom/MarkerAssets	where the wall's own marker sprite PNGs are dropped (imported as sprites)
+TileStories/Assets/Apps/LivingRoom/Content/Symbols	the wall's own symbol libraries, loaded by Addressables address (WallSymbolLibraries)
+TileStories/Assets/Apps/LivingRoom/Content/Symbols/living_room_IconLibrary.asset	the wall's icon library (SpriteKeyLibrary), address living_room/symbols/icons
+TileStories/Assets/Apps/LivingRoom/Content/Symbols/living_room_FontLibrary.asset	the wall's font-key library (FontKeyLibrary); no address: the wall uses the framework fonts
+TileStories/Assets/Apps/LivingRoom/Content/Symbols/Wall_IconLibrary.asset	an icon library made for a wall with no id; read by nothing
+TileStories/Assets/Apps/LivingRoom/Resources	the wall's runtime-loadable assets (Resources.Load): its card texts and its card media
+TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom	the wall's Resources root by name: LivingRoomCardStrings.asset and CardMedia/
+TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia	the wall's POI Detail Card media, loaded through Resources (card_settings.media_resources_path = LivingRoom/CardMedia); real-shaped content
+TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/audio	the audio_guide media
+TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/audio/guide_castle_en.mp3	The Lamp's narration, 164.5 s / 129.0 s, 26 cues each (own text, local TTS); PT = the clip field's Per Language file
+TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/audio/guide_paco_en.mp3	The Painting's narration, 191.4 s / 144.0 s, 30 cues each
+TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/audio/lamp_tone.wav	generated PLACEHOLDER tone (20 s, four sections, a soft chime per section so a seek is audible) + its four-cue captions lamp_tone.vtt; CC0, made by tools/generate_card_audio.py
+TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/images	the 20 pictures: paco_hero, paco_gallery_1..4 (#3 portrait), paco_before_1755 / paco_after_today (before_after, image_choice), paco_hotspots; night_hero.png -- a dark night-blue test fixture (the hero test pushes it as The Lamp's picture: a dark picture gets no tone)
+TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/placeholder_hero.png	the media seam's fixture file (MediaSourceTests, PoiCardSceneTests)
+TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/README.txt	what each file is, which block uses it, import settings
+TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/SOURCES.md	every file's author, licence, source URL and changes
+TileStories/Assets/Apps/LivingRoom/Resources/LivingRoom/CardMedia/video	lisbon_square_castle_55s.mp4 (54.9 s, 854x480, three CC BY-SA clips joined; 3.8 MB in a build) + its EN captions .vtt and the PT file _pt.vtt
+TileStories/Assets/Apps/LivingRoom/Scripts	The LivingRoom app's own code, assembly TileStories.LivingRoom
+TileStories/Assets/Apps/LivingRoom/Scripts/LivingRoomBlocks.cs	the app's plug-in: registers size_comparison into BlockRegistry.Shared, FamiliarObjects into CardServices.Shared and the app's card texts into CardStringSources.Shared (Register: at runtime start and after every Editor script reload)
+TileStories/Assets/Apps/LivingRoom/Scripts/SizeComparison	the size_comparison block: the point's real size next to a familiar object, both to one scale
+TileStories/Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparisonBlockView.cs	the view; measures its names only on a panel (laid out on attach and on a new size)
+TileStories/Assets/Apps/LivingRoom/Scripts/TileStories.LivingRoom.asmdef	the app assembly: references Card, Data and Services (the assemblies it extends), never the reverse
+TileStories/Assets/Apps/LivingRoom/Tests	The app's own tests, in their own assemblies (referencing the app and the framework's public test utilities)
+TileStories/Assets/Apps/LivingRoom/Tests/EditMode	TileStories.LivingRoom.Editor.Tests.asmdef (Editor only)
+TileStories/Assets/Apps/LivingRoom/Tests/EditMode/LivingRoomBlocksTests.cs	the kind and the service are registered in Edit Mode; Register is idempotent; the Framework never references the app (compiled, asmdefs, source); the object choice, the fit (one scale, name slots, refusals), a JSON round trip, the builder's field checks, the shipped Lamp's block, the view's service lookup, tokens only, and the real window listing the kind
+TileStories/Assets/Apps/LivingRoom/Tests/Fixtures	the app's test fixtures, kept out of every player build
+TileStories/Assets/Apps/LivingRoom/Tests/Fixtures/Editor	an Editor folder: Unity strips its Resources/ from every player build
+TileStories/Assets/Apps/LivingRoom/Tests/Fixtures/Editor/Resources	Resources.Load finds these fixtures in the Editor and PlayMode by the same key a shipped file would have
+TileStories/Assets/Apps/LivingRoom/Tests/Fixtures/Editor/Resources/LivingRoom	the wall's key path (LivingRoom/...), mirrored for Editor-only fixtures
+TileStories/Assets/Apps/LivingRoom/Tests/Fixtures/Editor/Resources/LivingRoom/CardMedia	the card media key path (LivingRoom/CardMedia), mirrored for Editor-only fixtures
+TileStories/Assets/Apps/LivingRoom/Tests/Fixtures/Editor/Resources/LivingRoom/CardMedia/models	146267-LivingRoom2-tex.glb: the textured room scan, model_3d's turntable fixture
+TileStories/Assets/Apps/LivingRoom/Tests/Fixtures/Editor/Resources/LivingRoom/CardMedia/models/146267-LivingRoom2-tex.glb	The textured room scan: a LivingRoom-only test fixture for model_3d's turntable (The Lamp's second block, block_59), never a Framework default. An Editor folder's Resources: Resources.Load finds it in the Editor and PlayMode by the same key, and Unity strips it from every player build (it packed to 305 MB of the first .apk); a device shows the block's "media unavailable" state
+TileStories/Assets/Apps/LivingRoom/Tests/PlayMode	TileStories.LivingRoom.Tests.asmdef
+TileStories/Assets/Apps/Panorama	U-shaped indoor tile panorama
+TileStories/Assets/Apps/LivingRoom/Data/words	the wall's own wording of interface words, and its own words
+TileStories/Assets/Apps/LivingRoom/Data/words/card.json	LivingRoom's five words (the Size Comparison's object names and its kind's name), EN and PT
+TileStories/Assets/Apps/LivingRoom/Data/app/feedback.json	App > 1.7 Feedback: the exit survey and context questions, EN seeded, PT a draft
+TileStories/Assets/Apps/LivingRoom/Data/app	LivingRoom's app documents (app/*.json): only the records that differ from the framework's
+TileStories/Assets/Apps/LivingRoom/Data/app/screens.json	LivingRoom's screens settings: Start stands on the Lab's draft picture of Lisbon
+TileStories/Assets/Apps/LivingRoom/Data/geo.json	the wall's georeference (WallGeoreference): its site (the Lab's Madre de Deus, Facing not verified), read by GeoSiteHost for the sun
+TileStories/Assets/Apps/Panorama	the printed Panorama dev wall (PW1, _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md): three posters on a plane wall; Editor only
+TileStories/Assets/Apps/Panorama/Content	the dev wall's Editor-only pictures (local, not committed: ask before LFS)
+TileStories/Assets/Apps/Panorama/Content/PanoramaWall	the whole-wall tiles and the posters' face pictures, drawn by WallPrintsBackdrop (import: full size, Clamp, mips, HQ)
+TileStories/Assets/Apps/Panorama/Content/PanoramaWall/Faces	one picture per printed face (face_<face id>.png), the poster as printed
+TileStories/Assets/Apps/Panorama/Content/PanoramaWall/Tiles	the whole wall in 7 tiles; panorama_manifest.json gives each one's x range (cm)
+TileStories/Assets/Apps/Panorama/Content/PanoramaWall/panorama_overview_16384.png	the whole wall at 16384 px wide, for an overview
+TileStories/Assets/Apps/Panorama/Content/PanoramaWall/panorama_manifest.json	the tiles' files and x ranges (cm), read by WallPrintsBackdrop
+TileStories/Assets/Apps/Panorama/Content/PanoramaWall/panorama_site_hotspots_panelframe.json	the research's site hotspots in panel cm (source of the drafted places)
+TileStories/Assets/Apps/Panorama/Data	the dev wall's authored data, written by tools/import_printed_wall.py, then one WallDataStore load + Save
+TileStories/Assets/Apps/Panorama/Data/card.json	the card's container (copied from LivingRoom)
+TileStories/Assets/Apps/Panorama/Data/markers.json	LivingRoom's marker config plus the Panorama sizes 9/7/6/5/4 cm, the squares_landscape category and Portuguese labels
+TileStories/Assets/Apps/Panorama/Data/wall.json	the wall's identity, media path Panorama/CardMedia, plane (cm) with its three faces, place_order west to east
+TileStories/Assets/Apps/Panorama/Data/media	the Castelo's draft media records (one per kind)
+TileStories/Assets/Apps/Panorama/Data/media/*.json	one media record of the Castelo de Sao Jorge (draft media; files under Editor/Resources)
+TileStories/Assets/Apps/Panorama/Data/places	the 26 printed places and the kit's other 10 (36; the 10 shared ids merged)
+TileStories/Assets/Apps/Panorama/Data/places/*.json	one place (id = file name); position in metres from the left end, y up
+TileStories/Assets/Apps/Panorama/Data/words	the wall's word files (copied from LivingRoom)
+TileStories/Assets/Apps/Panorama/Data/words/*.json	a word file (copied from LivingRoom)
+TileStories/Assets/Apps/Panorama/Data/zones	the three printed sections (one per poster)
+TileStories/Assets/Apps/Panorama/Data/zones/*.json	one printed section: its band in panel cm
+TileStories/Assets/Apps/Panorama/Dev	the dev scene; never in Build Settings
+TileStories/Assets/Apps/Panorama/Dev/PanoramaDevScene.unity	LivingRoomScene's copy on the Panorama wall (no Immersal map) with WallPrintsBackdrop standing at a poster: fake AR in the Editor
+TileStories/Assets/Apps/Panorama/Editor	Editor-only assets of the dev wall
+TileStories/Assets/Apps/Panorama/Editor/Resources	Resources inside an Editor folder: loadable in the Editor, never in a build
+TileStories/Assets/Apps/Panorama/Editor/Resources/Panorama	the wall's Resources root by name
+TileStories/Assets/Apps/Panorama/Editor/Resources/Panorama/CardMedia	the Castelo's draft media (copies of LivingRoom's castle files; local, not committed)
+TileStories/Assets/Apps/Panorama/Editor/Resources/Panorama/CardMedia/audio	the castle narration EN/PT and captions
+TileStories/Assets/Apps/Panorama/Editor/Resources/Panorama/CardMedia/images	the castle pictures (hero wide, gallery_3 tall, then and now)
+TileStories/Assets/Apps/Panorama/Editor/Resources/Panorama/CardMedia/video	the 55 s castle video, its poster and captions
+TileStories/Assets/Apps/Panorama/Tests	the dev wall's tests (Panorama category)
+TileStories/Assets/Apps/Panorama/Tests/EditMode	data, face-cm mapping, markers, media records; device-build guard
+TileStories/Assets/Apps/Panorama/Tests/EditMode/TileStories.Panorama.Editor.Tests.asmdef	the dev wall's EditMode tests
+TileStories/Assets/Apps/Panorama/Tests/PlayMode	the dev scene's prints and the Castelo's media
+TileStories/Assets/Apps/Panorama/Tests/PlayMode/TileStories.Panorama.Tests.asmdef	the dev wall's PlayMode tests
+TileStories/Assets/Apps/LivingRoom/Content	the wall's own content assets loaded at run time: symbols, tracking map, voice sets, spike clips. Not its authored data (Data/), never framework code or shared assets
+TileStories/Assets/Apps/LivingRoom/Content/SpikeMedia	a test clip kept from a playback spike, read by no runtime code. Never a place's media: those are named by the wall's data and live in its media folders
+TileStories/Assets/Apps/LivingRoom/Content/Voice	the guide's recorded voice sets for this wall, one folder per voice (Addressables groups voice-<set>-<lang>). Not the scripts (places/<id>.json tour) nor the guide's settings (guide.json)
+TileStories/Assets/Apps/LivingRoom/Content/Voice/azure-ryan-duarte	one voice set (Azure voice Ryan, Duarte in PT): one folder per language, each a manifest and its clips. Never hand-edited: the voice generator writes it
+TileStories/Assets/Apps/LivingRoom/Content/Voice/azure-ryan-duarte/en	the English clips of this voice set and their manifest.json (line key -> clip). Generated; edit the script text, then regenerate
+TileStories/Assets/Apps/LivingRoom/Content/Voice/azure-ryan-duarte/pt	the Portuguese clips of this voice set and their manifest.json (line key -> clip). Generated; edit the script text, then regenerate
+TileStories/Assets/Apps/LivingRoom/Data/media	one media record per file (media/<id>.json, MediaRecord): the wall's library items. Not a place's pick of them (places/<id>.json media) nor the app's media kit (app/media.json)
+TileStories/Assets/Apps/Panorama/Content/Voice	the guide's recorded voice sets for the Panorama scaffold wall, one folder per voice. Same shape as LivingRoom's; not read by the real wall
+TileStories/Assets/Apps/Panorama/Content/Voice/azure-ryan-duarte	one voice set of the Panorama wall: one folder per language, a manifest and clips each. Generated, never hand-edited
+TileStories/Assets/Apps/Panorama/Content/Voice/azure-ryan-duarte/en	the English clips of this voice set and their manifest.json. Generated
+TileStories/Assets/Apps/Panorama/Content/Voice/azure-ryan-duarte/pt	the Portuguese clips of this voice set and their manifest.json. Generated

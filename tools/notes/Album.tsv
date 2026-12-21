@@ -1,0 +1,6 @@
+# tools/notes/Album.tsv -- Framework/Album's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
+TileStories/Assets/Framework/Album	the album, keepsakes and What next (M11): today only its interface words
+TileStories/Assets/Framework/Album/Runtime	the domain's runtime: today only its words
+TileStories/Assets/Framework/Album/Runtime/Words	the domain's interface words, written by the words importer
+TileStories/Assets/Framework/Album/Runtime/Words/Album.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words
