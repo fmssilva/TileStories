@@ -6,10 +6,11 @@ Called by ctx.py, never alone; Python 3 standard library only; every card is bui
   --level L2 <id>               one node: code:<folder|file> ed:<number>[/<row words>] kit:<Part|L1..L5> data:<family> set:<key>
   --round <id> [--verify]       writes TestEvidence/rounds/<id>/context.md (L0 + L1 + an L2 card per owner the pack names);
                                 --verify: exit 1 when the pack or a source it names changed since (round_check runs it)
-  --links [--since <commit>]    every owner a domain doc names resolves; every folder has a registry row; no row is stale;
-                                with --since, every code file added since then has its header line
+  --links [--since <c>] [--round <id>]  every owner a domain doc names resolves; every folder has a registry row, no row is stale
+                                or over its limit; with --since, every code file added or changed since then has its
+                                header line, line 1 at most LEAF_WORDS words
 Lines: a file = its header's first sentence, at most LEAF_WORDS words; a folder = its registry row (tools/notes/<Domain>.tsv):
-what it holds + what does not go there, at most FOLDER_WORDS words (a domain's root: ROOT_WORDS). Over a card's budget the
+what it holds + what does not go there, within ctx.word_limit (the table of 10-structure §0). Over a card's budget the
 tool says so and exits 1: the node is too big (split it), it is never cut silently.
 """
 
@@ -25,7 +26,7 @@ import unicodedata
 import ctx as C
 
 BUDGET = {"L0": 6000, "L1": 6000, "L2": 3000, "kit": 5000, "round": 22000, "round_section": 2500}
-LEAF_WORDS, FOLDER_WORDS, ROOT_WORDS = 12, 40, 80
+LEAF_WORDS = C.LEAF_WORDS
 FW = "TileStories/Assets/Framework"
 KIT_MD = "proj_guides/domains/app-tab/kit.md"
 APP_TAB_MD = "proj_guides/domains/app-tab/_app-tab.md"
@@ -645,7 +646,8 @@ def context_path(repo, rid):
     return repo.p("TestEvidence/rounds/%s/context.md" % stem)
 
 
-def round_context(m, rid, out=None):
+def round_parts(m, rid):
+    """(cards [(key, text)], owner ids, unresolved [(doc, section, dim, name)], sources used): what --round writes."""
     repo = m.repo
     _, pack, look, paths = round_pack(repo, rid)
     sources = round_sources(repo, pack, look)
@@ -706,7 +708,32 @@ def round_context(m, rid, out=None):
     if planned:
         parts.append(("settings planned", "# Settings named by the pack, planned (no registry yet, U-SETTINGS)\n\n- "
                       + " · ".join(planned) + "\n"))
-    fp = fingerprint(repo, rid)
+    return parts, ids, missing, used
+
+
+def card_source(m, key):
+    """The path a named owner's card is read from: a code folder, EditorIndex.json, the kit's code; None for no L2 card."""
+    dim, _, rest = key.partition(":")
+    if dim == "code":
+        return rest
+    if dim == "ed":
+        return m.repo.index_rel()[0] or "EditorIndex.json"
+    if key == "kit parts":
+        return UI_ROOT
+    if dim in ("data", "set"):
+        return "data:" + rest
+    return None
+
+
+def card_prints(m, parts):
+    """{"card:<key>": hash} of each owner card (not L0, L1, the kit card or rules): a renamed or moved node = a new hash."""
+    return {"card:" + k: sha(v) for k, v in parts if card_source(m, k)}
+
+
+def round_context(m, rid, out=None):
+    repo = m.repo
+    parts, ids, missing, used = round_parts(m, rid)
+    fp = dict(fingerprint(repo, rid), **card_prints(m, parts))
     stem = os.path.splitext(os.path.basename(rid))[0]
     head = ["# Context: %s (generated: `python tools/ctx.py --round %s`; never edit by hand)" % (stem, stem),
             "<!-- ctx-fingerprint %s -->" % json.dumps(fp, sort_keys=True),
@@ -747,7 +774,9 @@ def app_tab_rules(repo):
     return "\n".join(out).strip() + "\n" if out else ""
 
 
-def verify_round(repo, rid, paths_globs=None):
+def verify_round(repo, rid, model=None):
+    """Exit 1 when context.md is missing, stale (the pack, a source section or an owner card changed since it was written)
+    or names owners that resolve to nothing. `model()` builds the Model the owner cards are compared on."""
     dest = context_path(repo, rid)
     stem = os.path.splitext(os.path.basename(rid))[0]
     fix = "run `python tools/ctx.py --round %s`" % stem
@@ -758,16 +787,32 @@ def verify_round(repo, rid, paths_globs=None):
         return "ctx --round %s --verify: %s has no fingerprint: %s\n" % (stem, repo.rel(dest), fix), 1
     old, new = json.loads(mm.group(1)), fingerprint(repo, rid)
     _, _, _, paths = round_pack(repo, rid)
-    globs = [g.strip() for g in paths.split(";") if g.strip()]
+    globs = [g.strip().split(" ")[0] for g in paths.split(";") if g.strip()]
+    own = lambda path: any(fnmatch.fnmatch(path, g) or fnmatch.fnmatch(path + "/", g) for g in globs)
+    m, unresolved = (model() if model else None), []
+    if m is not None:
+        parts, _, unresolved, _ = round_parts(m, rid)
+        new.update(card_prints(m, parts))
     stale = []
     for key in sorted(set(old) | set(new)):
-        doc = key.split("#")[0]
-        if key != "pack" and (doc in GENERATED or any(fnmatch.fnmatch(doc, g.split(" ")[0]) for g in globs)):
-            continue  # the round's own work, or a generated file its own check guards
+        if key.startswith("card:"):
+            if m is None or not any(k.startswith("card:") for k in old):
+                continue  # a context.md written before owner cards had prints: its next rewrite adds them
+            src = card_source(m, key[5:]) or ""
+            if own(src):
+                continue  # an owner card inside the round's own Paths: its own work
+        else:
+            doc = key.split("#")[0]
+            if key != "pack" and (doc in GENERATED or own(doc)):
+                continue  # the round's own work, or a generated file its own check guards
         if old.get(key) != new.get(key):
             stale.append(key)
     if stale:
         return "ctx --round %s --verify: context.md is stale (%s changed): %s\n" % (stem, ", ".join(stale), fix), 1
+    if unresolved:
+        names = "; ".join("%s §%s %s `%s`" % x for x in unresolved[:5])
+        return ("ctx --round %s --verify: the pack names %d owner(s) that resolve to nothing (%s): fix the names in the "
+                "pack's sections, or add the owner first\n" % (stem, len(unresolved), names)), 1
     return "ctx --round %s --verify: context.md is fresh\n" % stem, 0
 
 
@@ -789,15 +834,34 @@ def strict_domains(repo):
     return out
 
 
-def added_since(repo, base):
+def changed_since(repo, base):
+    """Files under TileStories/Assets added or changed since `base` (committed, staged, in the working copy, untracked)."""
     def git(*args):
         r = subprocess.run(["git", "-c", "core.quotepath=off", *args], cwd=repo.root, capture_output=True, text=True,
                            encoding="utf-8", errors="replace")
         if r.returncode:
             raise LevelError("git %s: %s" % (" ".join(args), r.stderr.strip()[:200]))
         return [x for x in r.stdout.splitlines() if x.strip()]
-    return sorted(set(git("diff", "--name-only", "--diff-filter=A", base, "--", "TileStories/Assets")
+    return sorted(set(git("diff", "--name-only", "--diff-filter=ACMR", base, "--", "TileStories/Assets")
                       + git("ls-files", "--others", "--exclude-standard", "--", "TileStories/Assets")))
+
+
+HEADED = (".cs", ".uss", ".uxml")  # code files whose header line 1 is their line in the map
+
+
+def header_line1(repo, n):
+    """Line 1 of a code file's header comment, its comment markers stripped ("" when it has none)."""
+    if not n.header or not n.header_line:
+        return ""
+    try:
+        lines = C._read(repo.p(n.rel)).split("\n")
+    except OSError:
+        return ""
+    for raw in lines[n.header_line - 1: n.header_line + 3]:
+        st = C._strip_comment(raw.strip().replace("<!--", "").replace("-->", "")).strip(" -")
+        if st:
+            return st
+    return ""
 
 
 def registry_file(rel):
@@ -808,19 +872,19 @@ def registry_file(rel):
     return "%s/%s.tsv" % (C.NOTES_DIR, "Apps" if bits[:3] == ["TileStories", "Assets", "Apps"] else "_project")
 
 
-def links(m, since=None):
+def links(m, since=None, rid=None):
     repo, tree = m.repo, m.tree
     missing, loose, warn = [], [], []
     collapsed = [c.rel for c in tree.root.children if c.collapsed]
     for n in tree.root.walk():
         if not n.is_dir or n is tree.root or any(n.rel == c or n.rel.startswith(c + "/") for c in collapsed):
             continue
-        if not n.desc and n.nfiles > 0:
+        if n.src != "notes" and n.nfiles > 0:  # a folder described only by its shape or assembly still needs its row
             loose.append("folder without a registry row: %s (add it to %s)" % (n.rel, registry_file(n.rel)))
         if n.note and n.src == "notes":
-            limit = ROOT_WORDS if n.rel.count("/") == 3 else FOLDER_WORDS
+            limit = C.word_limit(n.rel, True)
             if len(n.note.split()) > limit:
-                warn.append("registry row over %d words (%d): %s" % (limit, len(n.note.split()), n.rel))
+                loose.append("registry row over %d words (%d): %s %s" % (limit, len(n.note.split()), repo.note_where(n.rel), n.rel))
     for rel in repo.notes:
         if not (glob.glob(repo.p(rel)) if ("*" in rel or "?" in rel) else os.path.exists(repo.p(rel))):
             loose.append("registry row whose path is gone: %s %s" % (repo.note_where(rel), rel))
@@ -839,15 +903,23 @@ def links(m, since=None):
                 if resolve(m, look, dim, dom) is None:
                     item = "%s:%d %s `%s` names nothing on disk" % (doc, no, dim, nm)
                     (missing if dom and dom.lower() in strict else warn).append(item)
+    if rid:
+        missing += ["the round's pack names an owner that resolves to nothing: %s §%s %s `%s`" % x
+                    for x in round_parts(m, rid)[2]]
     if since:
-        for rel in added_since(repo, since):
+        for rel in changed_since(repo, since):
             n = tree.find(rel)
-            if n is not None and not n.is_dir and n.ext in (".cs", ".uss", ".uxml") and not n.header:
-                missing.append("new file without its header line: " + rel)
+            if n is None or n.is_dir or n.ext not in HEADED:
+                continue
+            line1 = header_line1(repo, n)
+            if not line1:
+                missing.append("new or changed file without its header line: " + rel)
+            elif len(line1.split()) > LEAF_WORDS:
+                missing.append("header line 1 over %d words (%d): %s" % (LEAF_WORDS, len(line1.split()), rel))
     out = ["# ctx --links%s" % (" --since " + since if since else ""), ""]
     for title, items in (("Missing (an owner or a header that is not there)", missing),
                          ("Loose (a folder, row or number the registry does not match)", loose),
-                         ("Warnings (not red: docs not yet strict, long rows)", warn)):
+                         ("Warnings (not red: docs not yet strict)", warn)):
         out.append("## %s (%d)" % (title, len(items)))
         out += ["- " + x for x in items]
         out.append("")

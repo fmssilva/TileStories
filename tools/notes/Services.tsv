@@ -1,4 +1,4 @@
-# tools/notes/Services.tsv -- Framework/Services's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# tools/notes/Services.tsv -- Framework/Services's registry: path<TAB>line (folder: what it holds + what does NOT go there, within .clinerules/10-structure.md section 0;
 # file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
 TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/PanoramaUnlit.mat	The URP Unlit material CardPreviewStage copies per panorama handle (a Resources asset, so the shader is not stripped from a build).
 TileStories/Assets/Framework/Services	the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme); names no domain above it
@@ -42,6 +42,7 @@ TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/CardMediaLib
 TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes	Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes/Theme.default)
 TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset	The framework's default ThemeAsset (ThemeController.Load("default")): the light (default) and dark palettes, accents, type roles and scales
 TileStories/Assets/Framework/Services/Runtime/Rules	pure Services rules, one sub-folder per feature
+TileStories/Assets/Framework/Services/Runtime/Rules/Consent	pure rules of consent and metrics: when consent is due, the gate, the one event schema. No storage, no network
 TileStories/Assets/Framework/Services/Runtime/Saves	the visitor's save store: the slice file store, the memory store, DeviceStateStore, New visitor
 TileStories/Assets/Framework/Services/Runtime/Study	the study's session, its file sink, the metrics port, the sampler, the version, the export port
 TileStories/Assets/Framework/Services/Runtime/Profile	The visitor's profile service, the app's one (AppProfile) and the device appearance port
@@ -147,6 +148,8 @@ TileStories/Assets/Framework/Services/Runtime/Packs	the visit pack on the phone,
 TileStories/Assets/Framework/Services/Runtime/Ui/Packs	Settings' Downloads area: the visit pack's size, state and one button (DownloadsView, Packs.uss)
 TileStories/Assets/Framework/Services/Runtime/Rules/Packs	the packs rule: Wi-Fi rule, pause, not enough space, offer, budgets
 TileStories/Assets/Framework/Services/Runtime/Rules/Device	the phone's tier rule: the hint, the warm-up's median, High's headroom, the thermal drop, each tier's loops, showcase and form
+TileStories/Assets/Framework/Services/Runtime/Rules/Timeline	pure, generic rules of the Timeline's now line over lanes. Knows no wall or domain
+TileStories/Assets/Framework/Services/Runtime/Rules/Voice	pure rules of a rendered voice line: its key, its record, the reading head, the voice level. No playback
 TileStories/Assets/Framework/Services/Editor/Device	App > 1.5 > Performance > The phone's tier: read only, one line per tier and how it is found
 TileStories/Assets/Framework/Services/Editor/Secrets	the Editor's local keys file reader (Play Mode only, never in a build)
 TileStories/Assets/Framework/Services/Runtime/Ui/Effects/Celebrate	The Celebration's layer (CelebrateEffect): Premium's gold seal, Playful's confetti, the still form; played through UiEffects.Play's Celebrate role (U-MD2b).

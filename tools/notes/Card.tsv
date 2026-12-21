@@ -1,4 +1,4 @@
-# tools/notes/Card.tsv -- Framework/Card's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# tools/notes/Card.tsv -- Framework/Card's registry: path<TAB>line (folder: what it holds + what does NOT go there, within .clinerules/10-structure.md section 0;
 # file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
 TileStories/Assets/Framework/Card	the card: sheet, blocks, elements, navigation, media viewers, audio, video, preview, AR placement
 TileStories/Assets/Framework/Card/Dev	the card's dev code and galleries (TileStories.DevTools by .asmref): the card and nav harnesses, gallery definitions and media
@@ -104,6 +104,7 @@ TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs	Plain
 TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/ZoomPanSurface.cs	Plain C#: the pinch-zoom + pan surface zoom_image already drew, factored out so the gallery lightbox reuses it (ZoomPanRule underneath, unchanged)
 TileStories/Assets/Framework/Card/Runtime/State	the card's local state and the poll results seam
 TileStories/Assets/Framework/Card/Runtime/Time	the card's view of the wall's time: Screen/CardTimeChip (reads the wall's TimeState)
+TileStories/Assets/Framework/Card/Runtime/Time/Screen	the card's time views on screen: the time chip while the wall shows another year. The time itself is WallTime's
 TileStories/Assets/Framework/Card/Runtime/Video	the card video views (the video owner lives in Media/Runtime/Playback)
 TileStories/Assets/Framework/Card/Runtime/Video/Screen	the card's video views
 TileStories/Assets/Framework/Card/Tests	the card's tests

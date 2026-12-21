@@ -7,7 +7,7 @@ description: Plan a new TileStories domain or prototype - explore, prototype eac
 - **Trigger:** a new domain, a re-plan, or a needed prototype. Input: domain, `_0_work_plan.md`, `_6.0`, existing guides/studies/Labs/sheets. Missing domain or plan → ask.
 
 ## 1. Explore (discuss, don't build)
-- Ground: `.clinerules/`, `ctx.py --tree` + `--find`, the domain's and neighbours' guides. Say what's decided, built, planned. Flag visual parts (Phase A/B) and Editor-time tools (parity).
+- Ground: `.clinerules/`, `ctx.py --level L0` / `--level L1 <Domain>` + `--find`, the domain's and neighbours' guides. Say what's decided, built, planned. Flag visual parts (Phase A/B) and Editor-time tools (parity).
 - Research: other products, literature, build vs library + trade-offs, fit for any heritage wall. Real citations (thesis); research subagents give a URL per claim.
 - Propose unasked valuable ideas. Each candidate through `00` §2.1; authoring = Unity's own way.
 

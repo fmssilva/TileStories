@@ -1,4 +1,4 @@
-# tools/notes/DevTools.tsv -- Framework/DevTools's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# tools/notes/DevTools.tsv -- Framework/DevTools's registry: path<TAB>line (folder: what it holds + what does NOT go there, within .clinerules/10-structure.md section 0;
 # file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
 TileStories/Assets/Framework/DevTools	assembly TileStories.DevTools (Editor and development builds only, namespace TileStories.DevTools): the dev hooks' registration and shared dev doubles; every domain's Dev/ joins it by .asmref
 TileStories/Assets/Framework/DevTools/Device	the dev build's device tools: frame time, settings, tablet-session measures, media spike (temporary)

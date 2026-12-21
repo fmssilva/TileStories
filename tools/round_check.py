@@ -9,12 +9,16 @@ Round file lines it uses:
 Proof cell, one kind per row:
   img: a.jpg, b.png              each exists and is newer than the round's last .cs/.uss change
   test: FixtureA, FixtureB       each passed in TestEvidence/rounds/<id>/*.xml (copied TestResults.xml), newer than the code
+  test: tools/tests/test_x.py    a Python test file of this repo: run now with unittest, every test passes
   run: python tools/x.py args    exit 0 (only python scripts of this repo)
   file: path                     exists
   n/a: reason
 Every run also runs the fast checks (tools/kit_lint.py, token_lint.py, theme_values.py, kit_catalog.py --check: seconds, no Unity)
-and the structure checks (ctx.py --round <id> --verify: context.md fresh; ctx.py --links --since <Base>: registry and headers); `--compile` adds tools/compile.py
-(dotnet build of Unity's .csproj files, ~1 min). A red fast check is a problem of the round.
+and the structure checks (ctx.py --round <id> --verify: context.md fresh, its owners resolve; ctx.py --links --since <Base>
+--round <id>: registry rows, header lines and their limits); `--compile` adds tools/compile.py
+(dotnet build of Unity's .csproj files, ~1 min). A red fast check is a problem of the round, unless none of the round's
+changed files is one of its inputs and another open round's Paths own changed ones: then it is a note «other round: <id>»
+(comments_check and the links lines: per file).
 State: the script writes `done` or `open: why`. The worker may only write `blocked: why`; it is reported as NOT VERIFIED.
 """
 import argparse
@@ -87,8 +91,27 @@ def check_img(root, arg, code_time, _):
     return None if arg.strip() else "no image named"
 
 
+def check_py_tests(root, names):
+    """`test: tools/tests/test_x.py`: the repo's Python test file runs (unittest, seconds) and passes."""
+    for n in names:
+        script = (root / n).resolve()
+        if root.resolve() / "tools" / "tests" not in script.parents or not script.is_file():
+            return f"not a test file of tools/tests: {n}"
+        try:
+            out = subprocess.run([sys.executable, str(script)], cwd=root, capture_output=True, text=True, encoding="utf-8",
+                                 errors="replace", timeout=TIMEOUT)
+        except subprocess.TimeoutExpired:
+            return f"{n}: over {TIMEOUT} s"
+        if out.returncode:
+            tail = [x for x in (out.stdout + out.stderr).splitlines() if x.strip()][-1:] or [""]
+            return f"{n}: exit {out.returncode}: {tail[0][:120]}"
+    return None
+
+
 def check_test(root, arg, code_time, rid):
     names = [x.strip() for x in arg.split(",") if x.strip()]
+    if names and all(n.endswith(".py") for n in names):
+        return check_py_tests(root, names)
     files = sorted(glob.glob(str(root / "TestEvidence" / "rounds" / rid / "*.xml")))
     files += sorted(glob.glob(str(root / "TileStories" / "TestEvidence" / "rounds" / rid / "*.xml")))
     live = [f for f in files if Path(f).stat().st_mtime >= code_time]
@@ -174,6 +197,57 @@ def judge(root, rid, text, files):
     return out
 
 
+def changed_anywhere(root, base):
+    """Every file changed since `base` in the whole repo (committed, staged, working copy, untracked)."""
+    return sorted(set(git(root, "diff", "--name-only", base) + git(root, "ls-files", "--others", "--exclude-standard")))
+
+
+def split_changes(root, base, globs, owner):
+    """(this round's changed files, {file: other round} for changes another open round's Paths own)."""
+    own, foreign = [], {}
+    for f in changed_anywhere(root, base):
+        if any(fnmatch.fnmatch(f, g) for g in globs):
+            own.append(f)
+        else:
+            other = next((owner[g] for g in owner if fnmatch.fnmatch(f, g)), None)
+            if other:
+                foreign[f] = other
+    return own, foreign
+
+
+KIT_MD = "proj_guides/domains/app-tab/kit.md"
+CHECK_INPUTS = {"kit_lint": [ASSETS + "/*"], "token_lint": [ASSETS + "/*"],
+                "theme_values": [ASSETS + "/*", "proj_guides/domains/app-tab/valores.md"],
+                "kit_catalog": [ASSETS + "/*", KIT_MD], "compile": [ASSETS + "/*"]}
+
+
+def other_rounds_cause(name, own, foreign):
+    """The other open rounds whose changes alone can have turned a repo-wide check red: none of this round's changed
+    files is one of the check's inputs (its sources, its script, its baseline) and another round changed some."""
+    inputs = CHECK_INPUTS.get(name, [ASSETS + "/*"]) + [f"tools/{name}.py", f"tools/{name}.baseline"]
+    hit = lambda f: any(fnmatch.fnmatch(f, g) for g in inputs)
+    if any(hit(f) for f in own):
+        return []
+    return sorted({r for f, r in foreign.items() if hit(f)})
+
+
+def comment_findings(root, base, foreign):
+    """comments_check's stray lines, split: (this round's, {other round: count})."""
+    out = subprocess.run([sys.executable, str(root / "tools" / "comments_check.py"), base], cwd=root, capture_output=True,
+                         text=True, encoding="utf-8", errors="replace", timeout=TIMEOUT)
+    mine, theirs = [], {}
+    for line in out.stdout.splitlines():
+        m = re.match(r"(\S+\.cs):\d+:", line.strip())
+        if not m:
+            continue
+        other = foreign.get(m.group(1).replace("\\", "/"))
+        if other:
+            theirs[other] = theirs.get(other, 0) + 1
+        else:
+            mine.append(line.strip())
+    return mine, theirs
+
+
 FAST_CHECKS = ("kit_lint", "token_lint", "theme_values", "kit_catalog")
 FAST_ARGS = {"kit_catalog": ["--check"]}  # kit.md is what the code gives
 
@@ -201,28 +275,62 @@ def fast_checks(root, with_compile):
     return results
 
 
-def structure_checks(root, rid, base):
-    """The project-by-levels checks (tools/ctx.py; not run when this root has no ctx.py):
-    context = the round's context.md is fresh (its pack and the sources it names did not change since it was written);
-    links   = every folder has a registry row, no row is stale, every code file added since Base has its header line."""
+def red_lines(text):
+    """The items of ctx's red sections (`## Missing`, `## Loose`), else its one-line verdict."""
+    items, red = [], False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            red = line.startswith(("## Missing", "## Loose"))
+        elif red and line.startswith("- "):
+            items.append(line[2:].strip())
+    return items or [x.strip() for x in text.splitlines() if x.strip()][-1:]
+
+
+def structure_checks(root, rid, base, owner=None):
+    """The project-by-levels checks (tools/ctx.py; red when this repo's own ctx.py is missing, skipped in other roots):
+    context = the round's context.md is fresh and every owner it names resolves;
+    links   = every folder has its registry row within its limit, no row is stale, the round's pack names only owners
+              that exist, every code file added or changed since Base has its header line within its limit.
+    A red line about a file another round in build owns is a note, not this round's red."""
     script = root / "tools" / "ctx.py"
     if not script.is_file():
-        return []
+        return [("structure", "tools/ctx.py is missing")] if root.resolve() == ROOT.resolve() else []
+    owner = owner or {}
     results = []
-    for name, args in (("context", ["--round", rid, "--verify"]), ("links", ["--links", "--since", base])):
+    for name, args in (("context", ["--round", rid, "--verify"]), ("links", ["--links", "--since", base, "--round", rid])):
         try:
             out = subprocess.run([sys.executable, str(script), *args], cwd=root, capture_output=True, text=True,
                                  encoding="utf-8", errors="replace", timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
             results.append((name, f"over {TIMEOUT} s"))
             continue
-        lines = [x for x in (out.stdout + out.stderr).splitlines() if x.strip()]
-        if out.returncode:
-            red = [x for x in lines if x.startswith(("- ", "ctx")) and not x.startswith("- proj_guides")] or lines
-            results.append((name, f"{name} red: " + " | ".join(x.strip()[:160] for x in red[:3])))
-        else:
+        if not out.returncode:
             results.append((name, None))
+            continue
+        red = []
+        for item in red_lines(out.stdout + out.stderr):
+            path = item.rsplit(" ", 1)[-1]
+            other = next((owner[g] for g in owner if fnmatch.fnmatch(path, g)), None)
+            if other:
+                print(f"note         {path} belongs to {other}, not judged here: {item[:120]}")
+            else:
+                red.append(item)
+        results.append((name, f"{name} red ({len(red)}): " + " | ".join(x[:160] for x in red[:3]) if red else None))
     return results
+
+
+def write_states(path, rows):
+    """Writes each judged row's State into the round file as it is NOW (re-read: the file may have changed while the
+    checks ran, e.g. a row added); a row is found by its # and acceptance, rows it does not know are left as they are."""
+    raw = path.read_bytes().decode("utf-8")
+    eol = "\r\n" if "\r\n" in raw else "\n"
+    states = {(c[0], c[2]): state for _, c, state in rows}
+    lines = raw.replace("\r\n", "\n").split("\n")
+    for i, line in enumerate(lines):
+        c = cells(line) if line.lstrip().startswith("|") else []
+        if len(c) >= 6 and (c[0], c[2]) in states:
+            lines[i] = "| " + " | ".join([x.replace("|", "\\|") for x in c[:5]] + [states[(c[0], c[2])]]) + " |"
+    path.write_bytes("\n".join(lines).replace("\n", eol).encode("utf-8"))
 
 
 def main(argv=None, root=ROOT):
@@ -239,9 +347,7 @@ def main(argv=None, root=ROOT):
     if not path.is_file():
         print(f"round_check: no {path.relative_to(root).as_posix()}")
         return 2
-    raw = path.read_bytes().decode("utf-8")
-    eol = "\r\n" if "\r\n" in raw else "\n"
-    text = raw.replace("\r\n", "\n")
+    text = path.read_bytes().decode("utf-8").replace("\r\n", "\n")
     base, globs = field(text, "Base"), path_globs(field(text, "Paths"))
     if not re.fullmatch(r"[0-9a-f]{7,40}", base):
         print("round_check: the round file needs `Base: <commit>`")
@@ -261,23 +367,32 @@ def main(argv=None, root=ROOT):
         outside.remove(f)
     if outside:
         problems.append(f"{len(outside)} changed file(s) outside Paths: " + ", ".join(outside[:5]))
+    own, foreign = split_changes(root, base, globs, owner)
     if any(f.endswith(".cs") for f in files) and (root / "tools" / "comments_check.py").is_file():
-        why = check_run(root, f"python tools/comments_check.py {base}")
-        if why:
-            problems.append("comments_check " + why)
-    for name, why in fast_checks(root, a.compile) + structure_checks(root, a.id, base):
+        mine, theirs = comment_findings(root, base, foreign)
+        for other, n in sorted(theirs.items()):
+            print(f"note         comments_check: {n} stray comment line(s) in files of other round: {other}")
+        if mine:
+            problems.append(f"comments_check: {len(mine)} stray comment line(s), first: {mine[0][:140]}")
+    for name, why in fast_checks(root, a.compile):
+        ids = other_rounds_cause(name, own, foreign) if why else []
+        if ids:
+            print(f"{'note':12} fast check {name}  <- other round: {', '.join(ids)} ({why[:160]})")
+            continue
         print(f"{'ok' if not why else 'OPEN':12} fast check {name}" + (f"  <- {why}" if why else ""))
         if why:
             problems.append(why)
-    lines = text.split("\n")
+    for name, why in structure_checks(root, a.id, base, owner):
+        print(f"{'ok' if not why else 'OPEN':12} fast check {name}" + (f"  <- {why}" if why else ""))
+        if why:
+            problems.append(why)
     for i, c, state in rows:
-        lines[i] = "| " + " | ".join([x.replace("|", "\\|") for x in c[:5]] + [state]) + " |"
         tag = "NOT VERIFIED" if state.startswith("blocked") else ("ok" if state == "done" else "OPEN")
         print(f"{tag:12} {c[0]} {c[1]}: {c[2][:70]}" + ("" if state == "done" else f"  <- {state}"))
     for p in problems:
         print("OPEN         " + p)
     if not a.no_write and rows:
-        path.write_bytes("\n".join(lines).replace("\n", eol).encode("utf-8"))
+        write_states(path, rows)
     n_open = sum(s.startswith("open") for _, _, s in rows) + len(problems)
     n_blocked = sum(s.startswith("blocked") for _, _, s in rows)
     print(f"round_check {a.id}: {sum(s == 'done' for _, _, s in rows)} done, {n_open} open, {n_blocked} not verified")

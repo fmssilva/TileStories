@@ -16,7 +16,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 ## 1. Ground (each session + after compaction)
 - **Always read:** `__Architect_Refresh.md`; `BOARD.md`; this packet; `.clinerules/00`-`60`; the worker packet (short).
 - **ctx alerts** (report §8, or `> CTX ALERT` in your own run): decide that round: raise `ctx` in `DOMAINS.md`, brief `--focus`, or split the domain. Never ignore.
-- **The reviewed round:** worker report (claims, not proof); `ctx.py <Domain>`; its decisions files (`design_review/decisions/`), ID by ID against the prints.
+- **The reviewed round:** worker report (claims, not proof); its `context.md` (`ctx.py --level L1 <Domain>` / `--level L2 <id>` for more); its decisions files (`design_review/decisions/`), ID by ID against the prints.
 - No plan doc → create it (skill `domain-planning`). Plan docs stay untouched during the domain; lifecycle `00` §6.
 - **You own `EditorIndex.json`** (`render_index.py` → `EDITOR_INDEX.md` §4). Briefs name the nodes; reviews check rows sit on them; decide each proposed change (accept + edit / change / reject + why). New tab, top-level node or cross-tab move = the developer's call.
 

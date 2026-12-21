@@ -1,6 +1,7 @@
-# tools/notes/Guide.tsv -- Framework/Guide's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# tools/notes/Guide.tsv -- Framework/Guide's registry: path<TAB>line (folder: what it holds + what does NOT go there, within .clinerules/10-structure.md section 0;
 # file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
 TileStories/Assets/Framework/Guide	the guide (_6.10_Guide_Kit; born in M1 with one tour step): the tour, its voice packs; later the dock, the mascot, guidance and Ask
+TileStories/Assets/Framework/Guide/Editor	the guide's Editor rows and tools (TileStories.Editor by .asmref): voice, poses, show targets, the mascot's controller builder. Never runtime code
 TileStories/Assets/Framework/Guide/Runtime/Words	the domain's interface words, written by the words importer
 TileStories/Assets/Framework/Guide/Runtime/Words/Guide.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words
 TileStories/Assets/Framework/Guide/Runtime/Mascot	the guide mascot on screens
@@ -9,10 +10,19 @@ TileStories/Assets/Framework/Guide/Runtime/Mascot/Screen/MascotFigureView.cs	the
 TileStories/Assets/Framework/Guide/Runtime/Mascot/Screen/MascotStill.png	the guide still picture: the 3D stand-in model first frame
 TileStories/Assets/Framework/Guide/Runtime/Records	the guide's rule records (voice plan, sources, device facts)
 TileStories/Assets/Framework/Guide/Runtime/Rules	pure rules: Guide (Rules/<Feature>/, 10 S1.4)
+TileStories/Assets/Framework/Guide/Runtime/Rules/Ask	pure rules of asking the guide: context, suggested questions, which chips fit, when to offer, where the panel stands while showing. No views
+TileStories/Assets/Framework/Guide/Runtime/Rules/Show	pure rule of the way to a show target, as the visitor would go. No views, no scene types
+TileStories/Assets/Framework/Guide/Runtime/Rules/Tour	pure rules of the tour: plan per visitor, cues, intro lines, saved place, stage, the Mini's caption. No views
+TileStories/Assets/Framework/Guide/Runtime/Rules/Voice	pure rules of the guide's voice: which source and voice says a line, the live voice request, where the read-along lights. No audio playback
 TileStories/Assets/Framework/Guide/Runtime/Tour	the tour: its runner and its host on the session, the caption in Screen/
+TileStories/Assets/Framework/Guide/Runtime/Tour/Screen	the tour's screen views: the card strip, the Mini's face, the options sheet, the caption (UI Toolkit). Their decisions go in Rules/Tour
 TileStories/Assets/Framework/Guide/Runtime/Voice	the guide's one voice: the service, its player, the live voice, the packs, the spoken lines
 TileStories/Assets/Framework/Guide/Runtime	assembly TileStories.Guide (the guide, its mascot Azu, tours, asking, shows): runtime code by feature folder. Editor rows go in Guide/Editor, tests in Guide/Tests, kit parts in the App tab kit
 TileStories/Assets/Framework/Guide/Runtime/Ask	asking the guide on a place: the visit's conversation and the guide's panel. Not the suggested-question rules (Rules/Ask) nor the panel's surface (the kit's TsPanel)
+TileStories/Assets/Framework/Guide/Runtime/Ask/Screen	the guide's panel on screen: head, conversation, questions, ask bar (UI Toolkit). Its decisions go in Rules/Ask
+TileStories/Assets/Framework/Guide/Runtime/Data	the guide's records (TileStories.Data by .asmref): guide.json, a place's guide script, voice set manifests. Plain values only, no logic
 TileStories/Assets/Framework/Guide/Runtime/Mascot/Screen/Stills	the mascot's still pictures for the screen (idle, look, point). Not its animated clips or 3D model
 TileStories/Assets/Framework/Guide/Runtime/Show	plays a show the visitor's way with the App tab's demo hand. Not where a target is (each domain's Show/ resolver) nor the hand's look (the kit's TsDemoHand)
 TileStories/Assets/Framework/Guide/Tests	Guide's tests (the test assemblies by .asmref): rules and views of the guide, the mascot and tours. Shared fixtures go in TestKit
+TileStories/Assets/Framework/Guide/Tests/EditMode	the guide's EditMode tests (TileStories.Editor.Tests by .asmref): its rules and Editor rows. Scene tests go in PlayMode
+TileStories/Assets/Framework/Guide/Tests/PlayMode	the guide's PlayMode tests (TileStories.Tests.Runtime by .asmref): the tour and the voice on the real LivingRoom scene

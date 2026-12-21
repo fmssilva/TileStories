@@ -25,7 +25,7 @@ class RoundCheck(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         self.sh("init", "-q")
-        self.put("TileStories/Assets/F/A.cs", "class A {}\n")
+        self.put("TileStories/Assets/F/A.cs", "// A: the fixture's one class.\nclass A {}\n")
         self.put("tools/ok.py", "print('fine')\n")
         self.put("tools/bad.py", "print('broken'); raise SystemExit(3)\n")
         self.sh("add", "-A")
@@ -95,6 +95,117 @@ class RoundCheck(unittest.TestCase):
         code, out = run()
         self.assertEqual(code, 1)
         self.assertIn("folder without a registry row: TileStories/Assets/F/New", out)
+
+    def with_ctx(self, pack="- Only this line.", rows=""):
+        """The fixture with this repo's ctx.py, a registry and a fresh context.md; returns run() -> (code, out)."""
+        import shutil
+        for name in ("ctx.py", "ctx_levels.py"):
+            shutil.copy(HERE.parent.parent / name, self.root / "tools" / name)
+        self.put("tools/notes/_project.tsv", "# registry\nTileStories/Assets/F\tthe fixture's code. Nothing else\n" + rows)
+        self.put("p.jpg", "x")
+        text = (f"# R1\nStage: build\nBase: {self.base}\nPaths: TileStories/Assets/F/*\n\n## Pack\n{pack}\n\n"
+                f"## Acceptance\n{HEAD}{self.row('file: p.jpg')}\n{REST}")
+
+        def run(regen=True):
+            self.put("proj_guides/rounds/R1.md", text)
+            if regen:
+                subprocess.run([sys.executable, str(self.root / "tools" / "ctx.py"), "--round", "R1"], cwd=self.root,
+                               check=True, capture_output=True)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = rc.main(["R1", "--no-write"], root=self.root)
+            return code, out.getvalue()
+        return run
+
+    def test_header_lines_of_added_or_changed_files_planted_red_clean_green(self):
+        run = self.with_ctx()
+        code, out = run()
+        self.assertEqual(code, 0, out)
+        self.put("TileStories/Assets/F/A.cs", "// " + " ".join(["word"] * 13) + "\nclass A { int x; }\n")
+        code, out = run()
+        self.assertEqual(code, 1, out)
+        self.assertIn("header line 1 over 12 words (13): TileStories/Assets/F/A.cs", out)
+        self.put("TileStories/Assets/F/A.cs", "class A { int x; }\n")  # an older file whose header was emptied
+        code, out = run()
+        self.assertEqual(code, 1, out)
+        self.assertIn("new or changed file without its header line: TileStories/Assets/F/A.cs", out)
+        self.put("TileStories/Assets/F/A.cs", "// A: the fixture's one class, now with a field.\nclass A { int x; }\n")
+        self.put("TileStories/Assets/F/B.uss", ".b { }\n")  # a new file without its header
+        code, out = run()
+        self.assertEqual(code, 1, out)
+        self.assertIn("without its header line: TileStories/Assets/F/B.uss", out)
+        self.put("TileStories/Assets/F/B.uss", "/* B: the fixture's look. */\n.b { }\n")
+        code, out = run()
+        self.assertEqual(code, 0, out)
+
+    def test_a_registry_row_over_its_limit_is_red(self):
+        long_row = "TileStories/Assets/F/Sub\t" + " ".join(["word"] * 41) + "\n"
+        self.put("TileStories/Assets/F/Sub/C.cs", "// C: a sub folder's class.\nclass C {}\n")
+        code, out = self.with_ctx(rows=long_row)()
+        self.assertEqual(code, 1, out)
+        self.assertIn("registry row over 40 words (41)", out)
+        code, out = self.with_ctx(rows="TileStories/Assets/F/Sub\tthe sub folder. Nothing else\n")()
+        self.assertEqual(code, 0, out)
+
+    def test_an_owner_the_pack_names_that_resolves_to_nothing_is_red_and_shown(self):
+        self.put("proj_guides/domains/x/_x.md", "# X\n\n## 1. One\n\n- **Pe\u00e7as:** `TsGhost`.\n")
+        run = self.with_ctx(pack="- Sections: `proj_guides/domains/x/_x.md` \u00a71.")
+        code, out = run()
+        self.assertEqual(code, 1, out)
+        self.assertIn("context red", out)
+        self.assertIn("resolve to nothing", out)
+        self.assertIn("links red", out)
+        self.assertIn("proj_guides/domains/x/_x.md S1 kit `TsGhost`", out)
+
+    def test_ctx_missing_in_the_real_root_is_red_and_skipped_elsewhere(self):
+        self.assertEqual(rc.structure_checks(self.root, "R1", self.base), [])
+        real = rc.ROOT
+        try:
+            rc.ROOT = self.root
+            self.assertEqual(rc.structure_checks(self.root, "R1", self.base), [("structure", "tools/ctx.py is missing")])
+        finally:
+            rc.ROOT = real
+
+    def test_a_python_test_file_is_a_test_proof(self):
+        self.put("tools/tests/test_ok.py", "import unittest\nclass T(unittest.TestCase):\n    def test_x(self): pass\n"
+                 "unittest.main()\n")
+        self.put("tools/tests/test_bad.py", "import unittest\nclass T(unittest.TestCase):\n"
+                 "    def test_x(self): self.fail()\nunittest.main()\n")
+        self.assertEqual(self.round(self.row("test: tools/tests/test_ok.py"))[0], 0)
+        self.assertIn("test_bad.py: exit 1", self.round(self.row("test: tools/tests/test_bad.py"))[1])
+        self.assertIn("not a test file", self.round(self.row("test: tools/ok.py"))[1])
+
+    def test_a_fast_check_red_only_from_another_open_rounds_files_is_a_note_and_red_from_own_files(self):
+        import shutil
+        shutil.copy(HERE.parent.parent / "comments_check.py", self.root / "tools" / "comments_check.py")
+        self.put("tools/kit_lint.py", "import pathlib, sys\nbad = [p for p in pathlib.Path('TileStories').rglob('*.cs') "
+                 "if 'BAD' in p.read_text()]\nprint('\\n'.join(map(str, bad)))\nsys.exit(1 if bad else 0)\n")
+        self.put("proj_guides/rounds/R2.md", "# R2\nStage: build\nPaths: TileStories/Assets/G/*\n")
+        self.put("TileStories/Assets/G/B.cs", "// B: the other round's class.\nclass B { int BAD; // a stray note\n}\n")
+        self.sh("add", "TileStories/Assets/G/B.cs")  # comments_check reads git diff: a new file counts once added
+        self.put("p.jpg", "x")
+        code, out, _ = self.round(self.row("file: p.jpg"))
+        self.assertEqual(code, 0, out)
+        self.assertIn("fast check kit_lint  <- other round: R2", out)
+        self.assertIn("comments_check: 1 stray comment line(s) in files of other round: R2", out)
+        self.put("TileStories/Assets/F/A.cs", "// A: the fixture's one class.\nclass A { int BAD; // mine\n}\n")
+        code, out, _ = self.round(self.row("file: p.jpg"))
+        self.assertEqual(code, 1, out)
+        self.assertIn("OPEN         fast check kit_lint", out)
+        self.assertIn("comments_check: 1 stray comment line(s), first: TileStories/Assets/F/A.cs", out)
+
+    def test_states_are_written_into_the_file_as_it_is_now(self):
+        self.put("p.jpg", "x")
+        self.round(self.row("file: p.jpg"))
+        path = self.root / "proj_guides/rounds/R1.md"
+        text = path.read_text(encoding="utf-8")
+        rows = rc.judge(self.root, "R1", text, [])
+        path.write_text(text.replace("| 4 | data", "| 9 | code | added meanwhile | n/a: a later row | - | open |\n| 4 | data"),
+                        encoding="utf-8")
+        rc.write_states(path, rows)
+        after = path.read_text(encoding="utf-8")
+        self.assertIn("| 9 | code | added meanwhile | n/a: a later row | - | open |", after)
+        self.assertIn("| same | done |", after)
 
     def test_a_fresh_print_is_done_and_the_state_is_written(self):
         self.put("TileStories/Assets/F/A.cs", "class A { }\n", age=60)

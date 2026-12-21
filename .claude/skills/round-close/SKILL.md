@@ -4,7 +4,7 @@ description: TileStories worker's final report - 8 short fields, acceptance with
 ---
 
 # Round close (worker)
-- First `python tools/round_check.py <id>` green and `60` §1. The report is your last message: text alone ends the run, and the Architect sees nothing else.
+- First `python tools/round_check.py <id>` green and `60` §1. Every file or folder you added or moved has its line (`10` §0: header line 1, registry row); round_check is red otherwise. The report is your last message: text alone ends the run, and the Architect sees nothing else.
 - English, terse, at most 40 lines. First line exactly `Round: <id>`.
 
 1. **Result:** one line. A failure you caused comes first: visitor impact, then the fix.

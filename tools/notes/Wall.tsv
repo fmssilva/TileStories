@@ -1,4 +1,4 @@
-# tools/notes/Wall.tsv -- Framework/Wall's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# tools/notes/Wall.tsv -- Framework/Wall's registry: path<TAB>line (folder: what it holds + what does NOT go there, within .clinerules/10-structure.md section 0;
 # file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
 TileStories/Assets/Framework/Wall/Runtime/Lines	the wall's drawn lines: one line from a panel to its place (WorldLineView)
 TileStories/Assets/Framework/Wall/Runtime/Lines/World	the scene side of the lines: LineRenderer views in the markers' layer
@@ -51,16 +51,26 @@ TileStories/Assets/Framework/Wall/Runtime/Markers/World/SymbolCircle.png	the def
 TileStories/Assets/Framework/Wall/Runtime/Records	the Wall kit's plain records the rules read and answer (On tap, AR session, faces, sections, Wall Life); RulePurityTests scans them
 TileStories/Assets/Framework/Wall/Runtime/Rules	pure: positions, palettes, hierarchy, orientation, overlap and displacement, visuals, clusters, selection alpha, status ramps, taxonomy names, the wall languages record read (WallLanguageRule)
 TileStories/Assets/Framework/Wall/Runtime/Rules/ClusterGrouping.cs	deterministic grouping of dense markers into cluster aggregates; RepresentativeDistance
+TileStories/Assets/Framework/Wall/Runtime/Rules/Copy	pure rules of the tiled wall copy. No textures loaded, no scene types
 TileStories/Assets/Framework/Wall/Runtime/Rules/DisplacementTieBreakStrategy.cs	decides which marker of an overlapping pair moves
+TileStories/Assets/Framework/Wall/Runtime/Rules/Faces	pure rules of the wall's faces: the developed (unrolled) wall-space. No scene types
+TileStories/Assets/Framework/Wall/Runtime/Rules/Geometry	pure rules of the wall's geometry: a place's position and shape. No scene types
 TileStories/Assets/Framework/Wall/Runtime/Rules/LodStats.cs	Pure: counts one LOD evaluation's final units (shown, shrunk, hidden by crowding / Max markers / out of view, clusters, per band) for the POI
 TileStories/Assets/Framework/Wall/Runtime/Rules/MarkerHierarchyResolver.cs	hierarchy level key to size, label visibility, effects, reveal timing, Marker Label Style; StyleOf(entry) is the ONE row-to-HierarchyStyle
 TileStories/Assets/Framework/Wall/Runtime/Rules/MarkerVisualsParser.cs	parses config strings into the enums above with safe fallbacks, plus TryParseBadgeCorner
+TileStories/Assets/Framework/Wall/Runtime/Rules/OnTap	pure rules of On tap: the composer, arc, balloon bunch, depth, idle and exit. Views go in OnTap/World
+TileStories/Assets/Framework/Wall/Runtime/Rules/Sections	pure rules of the wall's sections and zones. No views
+TileStories/Assets/Framework/Wall/Runtime/Rules/Session	pure rules of the AR session: its state machine, the AR button's status, look-away and return. No AR calls
 TileStories/Assets/Framework/Wall/Runtime/Rules/StatusRamp.cs	status percentage to ring color and dash style; Configure(entries, mode, uniformColor) is mode-aware
 TileStories/Assets/Framework/Wall/Runtime/Rules/TaxonomyNames.cs	what a visitor reads for a taxonomy key (Category / Badge / Status / Level, NameOr: the row's name, else the key); the one lookup the card, results, filter chips, search sources, suggestions and demos use
+TileStories/Assets/Framework/Wall/Runtime/Rules/Units	the wall's units, cm and metres: the one place a length is converted. No other conversion goes elsewhere
+TileStories/Assets/Framework/Wall/Runtime/Rules/WallLife	pure rules of Wall Life: the director, looks, triggers, the flash cap and the frame guard. No views
+TileStories/Assets/Framework/Wall/Runtime/Rules/World	pure rules of pieces on the wall and screen: who gives way, scale, panel keep and turn, edge guide, the mascot's spot
 TileStories/Assets/Framework/Wall/Runtime/Selection	the tap selection: the event bus, the highlight controller, zoom on select
 TileStories/Assets/Framework/Wall/Runtime/Selection/SelectionEventBus.cs	the one selection state: Select (re-selecting clears, decided before any listener), Clear, SelectCluster, CurrentPoiId, ResetState, ResetStaticState (StaticState); events
 TileStories/Assets/Framework/Wall/Runtime/Selection/ZoomOnSelectController.cs	zoom-on-select: counts the visible markers within Crowd Radius of the tapped one at their true places (CountNeighbours, independent of LOD), a cluster or a crowded marker zooms in (ComputeZoomTarget, MaxZoomKeepingOnScreen), an isolated marker never; ARZoomController stays the only zoom writer
 TileStories/Assets/Framework/Wall/Runtime/Session	WallSession (loads, localises and spawns a wall, raises its lifecycle events), its dev hook and its config loader
+TileStories/Assets/Framework/Wall/Runtime/Session/Screen	the AR button's screen views: its notice or mark and the AR status panel (UI Toolkit). Its decisions go in Rules/Session
 TileStories/Assets/Framework/Wall/Runtime/Session/WallSession.cs	boots one wall (WallFolder: its folder name): load config, wait for tracking, spawn markers, apply live marker edits, expose settings to LOD/zoom; raises MarkersChanged / Spawned / MarkerLookChanged / EffectLookChanged; the running markers are the wall's own or a dev demo's (RebuildRunningMarkers)
 TileStories/Assets/Framework/Wall/Runtime/Tracking	localisation (IWallTracker, Immersal, the Editor's mock tracker), the AR wall surface and the AR zoom (controller, gestures, math, state)
 TileStories/Assets/Framework/Wall/Runtime/Tracking/ARZoomController.cs	applies zoom to the camera FOV; the only writer of zoom state; reads WallSession.ZoomSettings every frame
@@ -123,4 +133,5 @@ TileStories/Assets/Framework/Wall/Tests/PlayMode/OrientationWallSessionIntegrati
 TileStories/Assets/Framework/Wall/Runtime/Words	the domain's interface words, written by the words importer
 TileStories/Assets/Framework/Wall/Runtime/Words/Wall.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words
 TileStories/Assets/Framework/Wall/Runtime/OnTap	On tap: the float a tap on a place's marker opens on the wall. Not the card (Card) nor the Sub-row part (the kit's SubRowView)
+TileStories/Assets/Framework/Wall/Runtime/OnTap/World	On tap's world views on the wall: the float a tap opens, its host and look (uGUI). Its decisions go in Rules/OnTap
 TileStories/Assets/Framework/Wall/Runtime/Show	the wall's show-target resolver (w: a place's marker). Not the registry (Services/Runtime/Ui/Show) nor the player (Guide/Runtime/Show)

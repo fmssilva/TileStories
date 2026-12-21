@@ -1,15 +1,36 @@
-# tools/notes/WallTime.tsv -- Framework/WallTime's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# tools/notes/WallTime.tsv -- Framework/WallTime's registry: path<TAB>line (folder: what it holds + what does NOT go there, within .clinerules/10-structure.md section 0;
 # file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
 TileStories/Assets/Framework/WallTime	the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState, the time control, the card's chip reads it
 TileStories/Assets/Framework/WallTime/Editor	WallTime's Editor tools (TileStories.Editor by .asmref); TimeTagPicker, the one When picker (5.1 Depicts: MediaWhenRow)
 TileStories/Assets/Framework/WallTime/Runtime	assembly TileStories.WallTime (L5, namespace TileStories.WallTime)
 TileStories/Assets/Framework/WallTime/Runtime/Control	the time control: TimeControlRule (pure) and Screen/ (TimeControlView, TimeControl.uss)
+TileStories/Assets/Framework/WallTime/Runtime/Control/Screen	the time control's screen view and look (UI Toolkit). Its decisions go in Control's TimeControlRule
 TileStories/Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss	its look, only --ts-* tokens (the value line in the theme's display face through ts-el--display)
 TileStories/Assets/Framework/WallTime/Runtime/Control/TimeControlRule.cs	pure: the control's ticks (equal steps), share <-> axis position, a tick's and the value line's words, the idle close and the glide's length
 TileStories/Assets/Framework/WallTime/Runtime/Data	time.json's records (TileStories.Data by WallTime.Runtime.Data.asmref): WallTimeDefinition, TimeAxisDefinition, TimeStop, TimeHighlight (+ zoom), TimeTag; word fields are ScopeCell lists
 TileStories/Assets/Framework/WallTime/Runtime/Rules	the kit's 15 pure rules, ported from the Lab's time-plan.js: Axes (TimeRule), Zoom, Sweep, Dates (ParseDate), Places, When (TimeTagRule), Depicts, Proposals, Validation (TimeValidator), Eras (EraRule), Day, Solar, Offers, Loupe, WhatChanged, Gallery, DayShow, Common
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Axes	pure rules every surface reads about the wall's axes. Not the clock (State)
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Common	the time rules' shared ground: fixed rules, the Lab's number habits, the time's words. No feature rule
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Crossing	pure rule of which stops a move of the clock reaches, in order
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Dates	the one date parser every reader of a date calls. No second parser anywhere
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Day	pure rules of the day: the dial's position and the time-of-day looks. No views
+TileStories/Assets/Framework/WallTime/Runtime/Rules/DayShow	pure rule of a day played along a show's clock
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Depicts	pure rule of the year a picture shows: its own, else proposed from its words
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Eras	pure rules of the wall's eras: the era of a year, eras over years, spans
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Gallery	pure rule of the Gallery's order by date
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Loupe	pure rules of the time loupe: its stops, where it opens, the next one
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Offers	pure rules of the time's offers: the real hour, the marked date, the offer due now
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Places	pure rules of a place through time: its presence at a year and across dates
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Proposals	pure rules of automatic time proposals: stops the content implies, and their acceptance
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Solar	pure rule of the sun at a site and moment. No lights or scene types
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Sweep	pure rule of a sweep between two positions of an axis
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Validation	the build's check of the wall's time: axes, stops, home. No authoring
+TileStories/Assets/Framework/WallTime/Runtime/Rules/WhatChanged	pure rule of what changed between two stops of the Years axis
+TileStories/Assets/Framework/WallTime/Runtime/Rules/When	pure rule of TimeTags on content read against the wall's time
+TileStories/Assets/Framework/WallTime/Runtime/Rules/Zoom	pure rules of an axis's highlights, their places and zoom rulers
 TileStories/Assets/Framework/WallTime/Runtime/State	the wall's one clock: TimeState and its host on the wall session, WallTimeHost
 TileStories/Assets/Framework/WallTime/Tests	WallTime's tests
 TileStories/Assets/Framework/WallTime/Tests/EditMode	the kit's 17 fixtures + LabWallTimeFixture (the Lab wall's time) + TimeControlRuleTests (TileStories.Editor.Tests by .asmref)
+TileStories/Assets/Framework/WallTime/Tests/PlayMode	WallTime's PlayMode tests (TileStories.Tests.Runtime by .asmref): the time on the real LivingRoom scene. Rule tests go in EditMode
 TileStories/Assets/Framework/WallTime/Runtime/Words	the domain's interface words, written by the words importer
 TileStories/Assets/Framework/WallTime/Runtime/Words/WallTime.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words

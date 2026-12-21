@@ -1,4 +1,4 @@
-# tools/notes/AppShell.tsv -- Framework/AppShell's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# tools/notes/AppShell.tsv -- Framework/AppShell's registry: path<TAB>line (folder: what it holds + what does NOT go there, within .clinerules/10-structure.md section 0;
 # file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
 TileStories/Assets/Framework/AppShell	the composition root: what names every owner
 TileStories/Assets/Framework/AppShell/Editor	the app's build checks (TileStories.Editor by .asmref)
@@ -33,6 +33,7 @@ TileStories/Assets/Framework/AppShell/Tests/PlayMode	PlayMode (TileStories.Tests
 TileStories/Assets/Framework/AppShell/Tests/PlayMode/AppShell.Tests.PlayMode.asmref	joins this folder to TileStories.Tests (by GUID)
 TileStories/Assets/Framework/AppShell/Editor/Onboarding	Start's Editor lists: the pictures Start can stand on (App > 1.3.2)
 TileStories/Assets/Framework/AppShell/Runtime/Explore	Explore, the no-camera home: its screen view and sheet (the head and the camera row today; its list is M2b6's)
+TileStories/Assets/Framework/AppShell/Runtime/Explore/Screen	Explore's screen views: the no-camera home's view and its look (UI Toolkit). Its rules stay in Explore; kit parts stay in Services/Runtime/Ui
 TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss	Choose's sheet: the head, the questions, Playful's tilt, Who's exploring alone, on the format classes
 TileStories/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss	the camera page's sheet: the viewfinder's demo, the camera-off disc, a landscape phone's row
 TileStories/Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss	Explore's sheet: the head and the row Turn on the camera

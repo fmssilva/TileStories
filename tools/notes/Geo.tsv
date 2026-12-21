@@ -1,4 +1,4 @@
-# tools/notes/Geo.tsv -- Framework/Geo's registry: path<TAB>line (folder: what it holds + what does NOT go there, <= 40 words;
+# tools/notes/Geo.tsv -- Framework/Geo's registry: path<TAB>line (folder: what it holds + what does NOT go there, within .clinerules/10-structure.md section 0;
 # file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
 TileStories/Assets/Framework/Geo	the city and its map layers (M9); since M4 the wall's georeference record (geo.json) and its site handed to the wall's time
 TileStories/Assets/Framework/Geo/Runtime	assembly TileStories.Geo (L6, namespace TileStories.Geo): GeoRegistrations (geo.json), the site host, its words
@@ -9,3 +9,4 @@ TileStories/Assets/Framework/Geo/Runtime/Site	the wall's site to its time: GeoSi
 TileStories/Assets/Framework/Geo/Runtime/TileStories.Geo.asmdef	assembly TileStories.Geo: references WallTime, Wall, Data, Services
 TileStories/Assets/Framework/Geo/Runtime/Data/Geo.Runtime.Data.asmref	joins this folder to TileStories.Data (by GUID)
 TileStories/Assets/Framework/Geo/Tests	Geo's tests (the test assemblies by .asmref): the site as the sun reads it. Map layers' tests come with M9
+TileStories/Assets/Framework/Geo/Tests/EditMode	Geo's EditMode tests (TileStories.Editor.Tests by .asmref): the site record and its reads. Shared fixtures go in TestKit

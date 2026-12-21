@@ -372,10 +372,10 @@ class DomainMode(FixtureCase):
         self.assertIn("### TileStories.Wall", text)
         self.assertIn("WallSession.cs (WallZoom)", text)
         self.assertIn("### TileStories.Data", text)
-        # 5: levels from the asmdefs + the level table + the planned line
+        # 5: levels from the asmdefs + the level table (planned domains included; no hand line in the rules)
         self.assertIn("- L5 WallTime (`Framework/WallTime/Runtime`) -> Wall, Data, Services, Services.Ui", text)
         self.assertIn("Planned (in the level table, no asmdef yet): LookKit 0, Geo 6", text)
-        self.assertIn("10-structure: Planned: Geo 6, Guide 9.", text)
+        self.assertNotIn("10-structure: Planned", text)
         # 6: the head verbatim (ASCII), then the nodes and every row
         self.assertIn("1. **Lowest owner, one home.** A thing lives at the lowest common owner -> a reference row.", text)
         self.assertIn("#### 1.4 . The cell model", text)
@@ -570,9 +570,9 @@ class CheckAndTreeModes(FixtureCase):
 
     def test_check_lists_descriptions_over_the_word_limit(self):
         write(self.root, "TileStories/Assets/Framework/WallTime/Runtime/Wordy.cs",
-              "// " + " ".join(["word"] * (ctx.DESC_WORDS + 1)) + ".\nnamespace TileStories.WallTime { }\n")
+              "// " + " ".join(["word"] * (ctx.LEAF_WORDS + 1)) + ".\nnamespace TileStories.WallTime { }\n")
         text, _ = self.run_ctx("--check")
-        self.assertIn("- TileStories/Assets/Framework/WallTime/Runtime/Wordy.cs (%d words)" % (ctx.DESC_WORDS + 1), text)
+        self.assertIn("- TileStories/Assets/Framework/WallTime/Runtime/Wordy.cs (%d words)" % (ctx.LEAF_WORDS + 1), text)
         self.assertNotIn("TimeState.cs (", text)
 
     def test_check_reports_missing_domains_paths(self):
@@ -700,6 +700,8 @@ TIME_DOC = """# Time (fixture domain doc)
 - **Código:** `TimeRule`.
 """
 
+CLEAN_DOC = TIME_DOC.replace("`TsPanel`, `TsGhost`", "`TsPanel`").replace("- **Dados:** `time.json`\n", "")
+
 ROUND = """# U-T · time
 Size: S
 Stage: build
@@ -804,15 +806,20 @@ class LevelsCase(FixtureCase):
                      "# L2 code: Framework/WallTime/Runtime/Rules/Axes/", "# L2 editor: 3.1.4", "- TsPanel: file",
                      "visitor.time.speed", "`TsGhost`", "# Kit card", "Total "):
             self.assertIn(card, ctx_md)
+        text, code = self.run_ctx("--round", "U-T", "--verify")  # the pack names TsGhost and time.json: nothing on disk
+        self.assertEqual(code, 1, text)
+        self.assertIn("2 owner(s) that resolve to nothing", text)
+        write(self.root, "proj_guides/domains/time/_time.md", CLEAN_DOC)
+        self.run_ctx("--round", "U-T")
         self.assertEqual(self.run_ctx("--round", "U-T", "--verify")[1], 0)
         # the domain doc is inside the round's Paths? no: a change to its section 1 makes the context stale
-        write(self.root, "proj_guides/domains/time/_time.md", TIME_DOC.replace("one clock", "one clock, two hands"))
+        write(self.root, "proj_guides/domains/time/_time.md", CLEAN_DOC.replace("one clock", "one clock, two hands"))
         text, code = self.run_ctx("--round", "U-T", "--verify")
         self.assertEqual(code, 1)
         self.assertIn("_time.md#1", text)
         self.run_ctx("--round", "U-T")
         # a change to another section, or inside the round's Paths, keeps it fresh
-        write(self.root, "proj_guides/domains/time/_time.md", TIME_DOC.replace("one clock", "one clock, two hands")
+        write(self.root, "proj_guides/domains/time/_time.md", CLEAN_DOC.replace("one clock", "one clock, two hands")
               .replace("## 2. Another section", "## 2. Another section, renamed"))
         self.assertEqual(self.run_ctx("--round", "U-T", "--verify")[1], 0)
         # the pack changes, or the file is planted by hand: stale
@@ -834,8 +841,74 @@ class LevelsCase(FixtureCase):
               "namespace TileStories.WallTime\n{\n    public static class Bare { }\n}\n")
         text, code = self.run_ctx("--links", "--since", "HEAD")
         self.assertEqual(code, 1, text)
-        self.assertIn("new file without its header line: TileStories/Assets/Framework/WallTime/Runtime/Rules/Axes/Bare.cs", text)
+        self.assertIn("new or changed file without its header line: TileStories/Assets/Framework/WallTime/Runtime/Rules/Axes/Bare.cs", text)
 
+    def test_verify_goes_stale_when_an_owner_card_changes_outside_the_round(self):
+        write(self.root, "proj_guides/domains/time/_time.md", CLEAN_DOC)
+        write(self.root, "proj_guides/rounds/U-T2.md", ROUND.replace("# U-T ", "# U-T2 ").replace(
+            "Paths: TileStories/Assets/Framework/WallTime/*", "Paths: tools/*"))
+        fresh = lambda: self.run_ctx("--round", "U-T2")
+        verify = lambda: self.run_ctx("--round", "U-T2", "--verify")
+        fresh()
+        self.assertEqual(verify()[1], 0, verify()[0])
+        state = "TileStories/Assets/Framework/WallTime/Runtime/State/"
+        os.rename(os.path.join(self.root, state + "TimeState.cs"), os.path.join(self.root, state + "TimeClock.cs"))
+        text, code = verify()
+        self.assertEqual(code, 1, text)
+        self.assertIn("card:code:TileStories/Assets/Framework/WallTime/Runtime/State", text)
+        fresh()
+        idx = os.path.join(self.root, "proj_guides/_6.1_Editor_Index/EditorIndex.json")
+        with open(idx, encoding="utf-8") as f:
+            data = f.read()
+        write(self.root, "proj_guides/_6.1_Editor_Index/EditorIndex.json", data.replace("The wall's time", "The wall's clock"))
+        text, code = verify()
+        self.assertEqual(code, 1, text)
+        self.assertIn("card:ed:3.1.4", text)
+        fresh()
+        write(self.root, "proj_guides/domains/app-tab/kit.md", KIT_MD.replace("The Panel: the container", "The Panel: a box"))
+        text, code = verify()
+        self.assertEqual(code, 1, text)
+        self.assertIn("card:kit parts", text)
+        fresh()
+        notes = os.path.join(self.root, "tools/notes/_project.tsv")
+        with open(notes, encoding="utf-8") as f:
+            rows = f.read()
+        write(self.root, "tools/notes/_project.tsv", rows.replace("the wall's one clock", "the wall's one clock, renamed"))
+        self.assertIn("card:code:", verify()[0])
+
+    def test_links_red_on_an_auto_described_folder_a_long_row_and_the_round_pack_owners(self):
+        write(self.root, "TileStories/Assets/Framework/WallTime/Runtime/Rules/Fresh/FreshRule.cs",
+              "namespace TileStories.WallTime\n{\n    // A fresh rule.\n    public static class FreshRule { }\n}\n")
+        text, code = self.run_ctx("--links")
+        self.assertEqual(code, 1, text)
+        self.assertIn("folder without a registry row: TileStories/Assets/Framework/WallTime/Runtime/Rules/Fresh", text)
+        with open(os.path.join(self.root, "tools/notes/_project.tsv"), "a", encoding="utf-8") as f:
+            f.write("TileStories/Assets/Framework/WallTime/Runtime/Rules/Fresh\t" + " ".join(["word"] * 41) + "\n")
+        text, code = self.run_ctx("--links")
+        self.assertIn("registry row over 40 words (41)", text)
+        self.assertEqual(code, 1, text)
+        self.assertEqual(ctx.word_limit("TileStories/Assets/Framework/WallTime", True), ctx.ROOT_WORDS)
+        self.assertEqual(ctx.word_limit("TileStories/Assets/Apps/LivingRoom", True), ctx.ROOT_WORDS)
+        self.assertEqual(ctx.word_limit("TileStories/Assets/Apps/LivingRoom/Data", True), ctx.FOLDER_WORDS)
+        text, code = self.run_ctx("--links", "--round", "U-T")
+        self.assertIn("the round's pack names an owner that resolves to nothing: proj_guides/domains/time/_time.md S1 kit `TsGhost`", text)
+
+
+class LimitsTable(unittest.TestCase):
+    """The limits are written once, in .clinerules/10-structure.md section 0; ctx.py's numbers are the same."""
+
+    def test_the_rules_table_and_the_tool_agree(self):
+        rules = os.path.join(TOOLS, "..", ".clinerules", "10-structure.md")
+        with open(rules, encoding="utf-8") as f:
+            text = f.read()
+        sec = text.split("## 0.", 1)[1].split("\n## ", 1)[0]
+        found = {}
+        for line in sec.split("\n"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 3 and cells[-1].isdigit():
+                found[cells[0].strip("* ").lower()] = int(cells[-1])
+        self.assertEqual(sorted(found.values()), sorted([ctx.LEAF_WORDS, ctx.FOLDER_WORDS, ctx.ROOT_WORDS]), found)
+        self.assertEqual(text.count("words |"), 1, "one limits table")
 
 if __name__ == "__main__":
     unittest.main()

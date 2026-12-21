@@ -1287,17 +1287,6 @@ def read_levels(repo):
     return levels, (repo.rel(hits[0]) if hits else None)
 
 
-def planned_line(repo):
-    rel = repo.first_existing([".clinerules/10-structure.md"])
-    if not rel:
-        return None
-    for line in _read(repo.p(rel)).split("\n"):
-        st = line.strip()
-        if "Planned:" in st or "born later" in st:
-            return " ".join(st[st.find("Planned:"):].split()) if "Planned:" in st else " ".join(st.lstrip("- ").split())
-    return None
-
-
 def assembly_levels(repo, tree):
     levels, src = read_levels(repo)
     lines = ["## 5 Assembly levels", ""]
@@ -1328,9 +1317,6 @@ def assembly_levels(repo, tree):
     planned = ["%s %d" % (short_asm(k), v) for k, v in sorted(levels.items(), key=lambda kv: kv[1]) if k not in born]
     if planned:
         lines.append("- Planned (in the level table, no asmdef yet): " + ", ".join(planned))
-    pl = planned_line(repo)
-    if pl:
-        lines.append("- 10-structure: " + clip(ascii_text(pl), 300))
     return "\n".join(lines)
 
 
@@ -1539,7 +1525,16 @@ def tree_mode(repo, tree, path):
     return ascii_text("\n".join(lines)) + "\n"
 
 
-DESC_WORDS = 15  # a file's description (a header's line 1, a registry row): what it is, at most this many words
+# The limits table of .clinerules/10-structure.md section 0, the one place they are written (a test keeps both equal):
+# a file's header line 1, a folder's registry row, a domain root's row; at most this many words each.
+LEAF_WORDS, FOLDER_WORDS, ROOT_WORDS = 12, 40, 80
+
+
+def word_limit(rel, is_dir):
+    """A line's limit: a domain's or a wall's root folder ROOT_WORDS, any other folder FOLDER_WORDS, a file LEAF_WORDS."""
+    if not is_dir:
+        return LEAF_WORDS
+    return ROOT_WORDS if rel.rsplit("/", 1)[0] in ("TileStories/Assets/Framework", "TileStories/Assets/Apps") else FOLDER_WORDS
 
 
 def check_mode(repo, tree):
@@ -1552,8 +1547,7 @@ def check_mode(repo, tree):
                 folders.append(n.rel)
         if n.desc and n.src in ("header", "notes"):
             own = n.desc.split(" [note: ")[0].rstrip(".")
-            # a folder's registry row: what it holds + what does not go there (40 words; a domain's root 80)
-            limit = (80 if n.rel.count("/") == 3 else 40) if n.is_dir else DESC_WORDS
+            limit = word_limit(n.rel, n.is_dir)
             for d in (own, n.note) if n.src == "header" and n.note else (own,):
                 if len(d.split()) > limit:
                     long_.append("%s (%d words)" % (n.rel, len(d.split())))
@@ -1596,7 +1590,7 @@ def check_mode(repo, tree):
     out += ["", "## Folders without a description (%d)" % len(folders)]
     out += ["- " + f for f in folders]
     out += ["", "## Descriptions over %d words (%d): line 1 says what it is; detail goes on the header's next lines"
-            % (DESC_WORDS, len(long_))]
+            % (LEAF_WORDS, len(long_))]
     out += ["- " + f for f in long_]
     out += ["", "## notes.tsv rows whose path is gone (%d)" % len(gone)]
     out += ["- %s %s" % g for g in gone]
@@ -1715,7 +1709,7 @@ def run(argv, out=None):
         return domains_mode(repo), 0
     if a.round and not a.domain and a.verify:
         import ctx_levels as L
-        return L.verify_round(repo, a.round)
+        return L.verify_round(repo, a.round, lambda: L.Model(repo, Tree(repo), EditorIndex(repo)))
     tree = Tree(repo)
     if a.level or a.links or (a.round and not a.domain):
         import ctx_levels as L
@@ -1724,7 +1718,7 @@ def run(argv, out=None):
             if a.level:
                 return L.level(model, a.level)
             if a.links:
-                return L.links(model, a.since)
+                return L.links(model, a.since, a.round)
             return L.round_context(model, a.round, a.out)
         except L.LevelError as e:
             raise CtxError(str(e))

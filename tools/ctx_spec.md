@@ -12,13 +12,13 @@ Replaces `10-structure.md` §5 (the hand-written tree) and "read `EDITOR_INDEX.m
 | `ctx.py --domains` | `DOMAINS.md` rows |
 | `ctx.py --level L0 \| L1 <Domain> \| L2 <id> \| kit` | one card of the project by levels (below) |
 | `ctx.py --round <id> [--verify]` | writes `TestEvidence/rounds/<id>/context.md`; `--verify`: exit 1 when stale |
-| `ctx.py --links [--since <commit>]` | owners named by domain docs resolve; registry rows match disk; new files have headers |
+| `ctx.py --links [--since <commit>] [--round <id>]` | owners named by domain docs and the round's pack resolve; registry rows match disk and their limits; new or changed files have their header line within its limit |
 
 ## The project by levels (`tools/ctx_levels.py`, U-CTX-LEVELS)
-- **Levels, 5 dimensions:** L0 project (each domain, Editor tab, kit level, data family, settings group: one line) · L1 a domain (its folders to depth 2 with their registry rows, Editor nodes it owns, families it owns and reads, settings groups, kit parts its code uses) · L2 one node: `code:<folder|file>` (children: folder rows, file header lines ≤ 12 words), `ed:<number>[/<row words>]` (rows: kind, status, data key, help), `kit:<Part>` (its kit.md row) or `kit:L<n>`, `data:<family>[><key>]` (record type, fields, Editor rows on it), `set:<key>` (planned until U-SETTINGS: the ontology group). `--level kit` = the kit card (L5 + L4 name -- what, L3 names).
+- **Levels, 5 dimensions:** L0 project (each domain, Editor tab, kit level, data family, settings group: one line) · L1 a domain (its folders to depth 2 with their registry rows, Editor nodes it owns, families it owns and reads, settings groups, kit parts its code uses) · L2 one node: `code:<folder|file>` (children: folder rows, file header lines within the limits), `ed:<number>[/<row words>]` (rows: kind, status, data key, help), `kit:<Part>` (its kit.md row) or `kit:L<n>`, `data:<family>[><key>]` (record type, fields, Editor rows on it), `set:<key>` (planned until U-SETTINGS: the ontology group). `--level kit` = the kit card (L5 + L4 name -- what, L3 names).
 - **Budgets (bytes):** L0 6,000 · L1 6,000 · L2 3,000 · kit 5,000 · a round 22,000 for one section + 2,500 per more section. Over → the card says OVER and `--level` exits 1: split the node, never a silent cut.
-- **Round context:** the round file's `## Pack` + `Look:` + `Paths:` → the docs and sections it names (`§6`, `§6, 7`, `§1–5`, `lines a–b`) → each section's owner lines (`- **Peças/Código/Editor/Dados/Settings:**`, backticked names, Editor numbers, or prefixed ids `kit:X`) → L2 cards; + L0, L1 of the round's domain (doc → `DOMAINS.md` guide, else `Paths`), the kit card and `_app-tab.md` «Regras de todos os ecrãs» when `Look:` is not n/a, an L2 card per `Paths` folder below a domain's Runtime. A fingerprint (pack, each named section) goes in the file; `--verify` compares it, skipping sources inside the round's `Paths` (its own work) and generated files (kit.md). `round_check` runs `--verify` and `--links --since <Base>` every round.
-- **Links:** red = a folder without a registry row, a row whose path is gone, a folder row naming an Editor number that does not exist, a code file added since `--since` without its header line, and (only for domains whose registry head says `# links: strict`) an owner name in their doc that resolves to nothing; other unresolved names are warnings.
+- **Round context:** the round file's `## Pack` + `Look:` + `Paths:` → the docs and sections it names (`§6`, `§6, 7`, `§1–5`, `lines a–b`) → each section's owner lines (`- **Peças/Código/Editor/Dados/Settings:**`, backticked names, Editor numbers, or prefixed ids `kit:X`) → L2 cards; + L0, L1 of the round's domain (doc → `DOMAINS.md` guide, else `Paths`), the kit card and `_app-tab.md` «Regras de todos os ecrãs» when `Look:` is not n/a, an L2 card per `Paths` folder below a domain's Runtime. A fingerprint (pack, each named section, each owner's L2 card: headers of named files, Editor nodes, registry rows, kit.md rows) goes in the file; `--verify` compares it, skipping sources inside the round's `Paths` (its own work) and generated files as sections (kit.md), and is red when an owner the pack names resolves to nothing. `round_check` runs `--verify` and `--links --since <Base>` every round.
+- **Links:** red = a folder without a registry row (also one the domain shape describes), a row over its limit, a row whose path is gone, a folder row naming an Editor number that does not exist, a code file added or changed since `--since` without its header line or with line 1 over the limit, with `--round <id>` an owner the round's pack names that resolves to nothing, and (only for domains whose registry head says `# links: strict`) an owner name in their doc that resolves to nothing; other unresolved names are warnings.
 
 ## Round context (`<Domain>`), in order
 1. **Big picture (always, ≤ 4 k):**
@@ -49,7 +49,7 @@ Replaces `10-structure.md` §5 (the hand-written tree) and "read `EDITOR_INDEX.m
 ## Description sources (lowest owner, no copy)
 - `.cs`: first line of the comment block before the first type (970 of 999 files have one).
 - `.uss`/`.uxml`/`.py`/`.js`: first comment / docstring line.
-- Folders, scenes, assets, JSON, media folders, `.asmdef`: the registry, one file per domain `tools/notes/<Domain>.tsv` (+ `Apps.tsv`, `_project.tsv`; `path<TAB>line`). A folder row = what it holds + what does not go there, ≤ 40 words (a domain's root ≤ 80); never a child file or an Editor number.
+- Folders, scenes, assets, JSON, media folders, `.asmdef`: the registry, one file per domain `tools/notes/<Domain>.tsv` (+ `Apps.tsv`, `_project.tsv`; `path<TAB>line`). A folder row = what it holds + what does not go there; never a child file or an Editor number. Word limits: the one table in `.clinerules/10-structure.md` §0 (`ctx.LEAF_WORDS`, `FOLDER_WORDS`, `ROOT_WORDS`, `word_limit`; `test_ctx.LimitsTable` keeps both equal).
 - Third-party/Unity-generated (TextMesh Pro, XR, Settings, Plugins, UI Toolkit): folder level only, never expanded.
 - `.meta`, `Library/`, `Temp/`, `TestEvidence/` contents: ignored.
 
@@ -80,5 +80,5 @@ Replaces `10-structure.md` §5 (the hand-written tree) and "read `EDITOR_INDEX.m
 
 ## Robustness
 - `tools/tests/test_ctx.py` (unittest, small fixture tree): each mode, header parsing, token parsing, owner mapping.
-- Any exception → message + exit 2; the worker treats it as a GATE item and falls back (`10` §0).
+- Any exception → message + exit 2; the worker treats it as a GATE item: stops and reports (`10` §0).
 - Lab rounds out of scope (Lab README + `PROTOTYPE_STRUCTURE.md`).
