@@ -2,7 +2,7 @@
 Size: M
 Stage: build
 Base: a11bdb4
-Paths: TileStories/Assets/Framework/Services/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/*/Runtime/**/*.uss (renames only); tools/*; proj_guides/domains/app-tab/*; proj_guides/__AI_worker.md; .claude/agents/builder.md
+Paths: TileStories/Assets/Framework/Services/*; TileStories/Assets/Framework/Media/* (row 10 fixes only); TileStories/Assets/Framework/AppShell/*  (row 10 fixes only); TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/*/Runtime/**/*.uss (renames only); tools/*; proj_guides/domains/app-tab/*; proj_guides/__AI_worker.md; .claude/agents/builder.md
 Model: Opus, medium
 
 Goal: the App tab has only level-named tokens and no hard-coded colour; an agent building a page finds every kit part and page skeleton in one generated catalogue and uses the largest ones with almost no code.
@@ -31,6 +31,7 @@ Look: n/a (no change)
 | 7 | code | a new UI class (VisualElement subclass, USS block or UXML) in a domain fails unless kit.md has no part for it and the round file allows it by name; today's domain UI classes are the baseline (ratchet: may only shrink) | run: python tools/kit_lint.py | red on a planted domain copy of a kit part | open |
 | 8 | design | the real reading lows of U-CL-PROP-MEDIA contrast.md fixed at their kit owners: s13 link words (PL/PD 3.6–4.5), s12 text (PD 2.6), s20 points title, s16 wall-frame words (PlD 1.9) | file: TestEvidence/rounds/U-KIT-CLEAN/contrast_lows.md | per-word ≥ floor | open |
 | 9 | design | buttons have NO label by default everywhere (developer 21 Dec, asked twice): one kit default (TsIconButton / command discs show the label only when the page opts in by name for an essential case; the opt-ins listed in kit.md); today labels show in every item page (§6–13 «On the wall», «Step in», «Compose») | img: TestEvidence/rounds/U-KIT-CLEAN/labels_sheet.jpg | item pages and App-tab demo pages without labels, 4 looks | open |
+| 10 | code | EditMode reds that appeared since c5b36c3 (from U-CL-PROP-MEDIA: TsMiniPlan purity, AppGlassHost static state, scroll_to_period pin, PlayfulOutline allowance, SubRowLooks, …) fixed; reds already at c5b36c3 listed with owner | file: TestEvidence/rounds/U-KIT-CLEAN/reds.md | 0 new reds | open |
 | 6 | code | theme = valores.md; ThemeTokenGuard + EditMode guards green | test: ThemeTokenGuardTests | green | open |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).
