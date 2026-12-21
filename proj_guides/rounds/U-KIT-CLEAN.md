@@ -1,13 +1,13 @@
 # U-KIT-CLEAN · app-tab · old names out, kit catalogue, page skeleton rule
 Size: M
 Stage: build
-Base: the U-CL-PROP-MEDIA close commit (start only after it; the Architect sends it)
+Base: a11bdb4
 Paths: TileStories/Assets/Framework/Services/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/*/Runtime/**/*.uss (renames only); tools/*; proj_guides/domains/app-tab/*; proj_guides/__AI_worker.md; .claude/agents/builder.md
 Model: Opus, medium
 
 Goal: the App tab has only level-named tokens and no hard-coded colour; an agent building a page finds every kit part and page skeleton in one generated catalogue and uses the largest ones with almost no code.
 Replaces: the 25 old (pre-level) token names: deleted (uses renamed to their level name, cells removed from the theme and valores.md); the 7 colour literals in the kit: moved to tokens.
-Out: no visible change. Every App-tab demo page and Media print looks the same before and after (pixel compare). No new look values.
+Out: no visible change except row 8. Every App-tab demo page and Media print looks the same before and after (pixel compare). No new look values.
 Look: n/a (no change)
 
 ## Pack
@@ -29,6 +29,7 @@ Look: n/a (no change)
 | 4 | code | kit.md generated, complete (every Ts* part and L5 skeleton), checked by round_check | run: python tools/kit_catalog.py --check | up to date | open |
 | 5 | code | rule written in __AI_worker.md + builder.md, pointing to kit.md | file: proj_guides/__AI_worker.md | present, ≤ 6 lines | open |
 | 7 | code | a new UI class (VisualElement subclass, USS block or UXML) in a domain fails unless kit.md has no part for it and the round file allows it by name; today's domain UI classes are the baseline (ratchet: may only shrink) | run: python tools/kit_lint.py | red on a planted domain copy of a kit part | open |
+| 8 | design | the real reading lows of U-CL-PROP-MEDIA contrast.md fixed at their kit owners: s13 link words (PL/PD 3.6–4.5), s12 text (PD 2.6), s20 points title, s16 wall-frame words (PlD 1.9) | file: TestEvidence/rounds/U-KIT-CLEAN/contrast_lows.md | per-word ≥ floor | open |
 | 6 | code | theme = valores.md; ThemeTokenGuard + EditMode guards green | test: ThemeTokenGuardTests | green | open |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).
