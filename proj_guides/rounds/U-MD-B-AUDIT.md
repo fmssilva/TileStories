@@ -5,7 +5,7 @@ Base: b71a8db
 Paths: TestEvidence/rounds/U-MD-B-AUDIT/*
 Model: Sonnet, medium
 
-Goal: one table per section §6–§13 of `_media.md` listing every feature, rule, Editor row and data key decided for the gallery, and whether Unity has it (with the file/test/print that proves it), so the developer reviews only the gaps.
+Goal: one table per section §6–§13 of `_media.md` listing every feature, rule, Editor row and data key decided for the item pages, and whether Unity has it (with the file/test/print that proves it), so the developer reviews only the gaps.
 Replaces: nothing (read only)
 Out: READ ONLY. No edit anywhere except the evidence folder; Unity is not used (another round owns it). Do not edit `_media.md` or the archive yet.
 Look: `domains/media/_media.md` §6–§13; state: maqueta
@@ -22,5 +22,8 @@ Look: `domains/media/_media.md` §6–§13; state: maqueta
 | 1 | data | audit table per §6–13: feature · decided where (id) · in Unity? (✓/✗/partly) · proof (file:line, test, print) · gap note | file: TestEvidence/rounds/U-MD-B-AUDIT/audit.md | every decided feature listed once | done |
 | 2 | data | list of contradictions / superseded decisions (old id → newer id) and of lines in the sources that are now obsolete (to delete at the block close) | file: TestEvidence/rounds/U-MD-B-AUDIT/merge_list.md | each with source file:line | done |
 | 3 | data | gaps ranked: must (decided, missing) · check with developer (unclear) · drop (superseded), each with a recommendation and size | file: TestEvidence/rounds/U-MD-B-AUDIT/gaps.md | ≤ 1 page | done |
+| 4 | design | n/a | n/a: read-only audit, no look change | — | open |
+| 5 | code | n/a | n/a: read-only audit, no code change | — | open |
+| 6 | editor | n/a | n/a: read-only audit, no Editor change | — | open |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).
