@@ -66,6 +66,14 @@ namespace TileStories.DevTools
 
         private static VisualElement Row(params VisualElement[] kids) => El("cg-line", kids);
 
+        private static TsCommandRows LoneWell(bool fill)
+        {
+            var rows = new TsCommandRows { name = fill ? "cg-commands-fill" : "cg-commands-fit", Form = TsCommandRows.Floors, Fill = fill };
+            rows.Item.Add(new TsIconButton("eye", "glass", "m") { name = "cg-commands-eye" });
+            rows.AddSlot(new TsIconButton("expand", "glass", "m") { name = "cg-commands-expand" });
+            return rows;
+        }
+
         private static VisualElement Labeled(string under, VisualElement part) => El("cg-cell", part, new TsText(under, "caption"));
 
         private static VisualElement Downloads(Texture2D backdrop)
@@ -146,6 +154,9 @@ namespace TileStories.DevTools
                 new TsListRow("Reduce motion", "Calm fades instead of moves", "sliders") { Trailing = new TsSwitch(false) },
                 new TsListRow("Sound", "", "sound") { Trailing = on },
                 new TsListRow("Language", "English", "chat") { Trailing = new TsIcon("chev") }));
+
+            scroll.Add(Section("Command rows: width (fit the content, or Fill the parent)",
+                Labeled("Fit (default)", LoneWell(false)), Labeled("Fill", LoneWell(true))));
 
             scroll.Add(Section("List states",
                 new TsList { name = "cg-list" }));

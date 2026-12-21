@@ -101,7 +101,7 @@ namespace TileStories.Media
             Column.Add(Plate);
             Stage = Part(Plate, "stage");
             Stage.RegisterCallback<PointerDownEvent>(_ => Touched(), TrickleDown.TrickleDown);
-            Commands = new TsCommandRows { name = "commands" };
+            Commands = new TsCommandRows { name = "commands", Fill = true };
             Commands.AddToClassList(Block + "__commands");
             Commands.Item.AddToClassList(Block + "__kinds");
             Commands.All.AddToClassList(Block + "__base");
@@ -148,6 +148,7 @@ namespace TileStories.Media
             DrawKinds();
             DrawSlots();
             Panel.UseStop(State.PanelStop ?? Stop.Half);
+            Panel.Headline = Panorama == null;
             Panel.ShowWords(Record, "");
             Panel.ShowPoints(Record, State.Point, PointsPicture, Link, PointsListed);
             if (Panorama != null) { Panel.ShowGroup(GroupLine()); Panel.ShowHeading(Name(Record)); }
@@ -346,7 +347,8 @@ namespace TileStories.Media
             {
                 _chapterShown = at;
                 string name = at >= 0 ? chapters[at].Label : "";
-                Panel.ShowChapter(at >= 0 && !transcript ? string.Format(AppWords.Get("md_chapter_of"), at + 1, chapters.Count, name) : "");
+                bool head = at >= 0 && !transcript;
+                Panel.ShowChapter(head ? string.Format(AppWords.Get("md_chapter_of"), at + 1, chapters.Count) : "", head ? name : "");
                 string title = at >= 0 ? string.Format(AppWords.Get("md_transcript_chapter"), at + 1) : AppWords.Get("md_transcript");
                 Panel.ShowTranscript(transcript, title, name, _cues.Where(c => c.Start >= start - 0.01f && c.Start < end).ToList());
             }
@@ -443,6 +445,8 @@ namespace TileStories.Media
             Stage.Add(ThenNow.Root);
         }
 
+        private MediaRecord _soonFrom;
+
         private void DrawSoon()
         {
             Plate.Kind = "stage";
@@ -452,6 +456,7 @@ namespace TileStories.Media
             Stage.Add(Soon);
             var missing = _media?.State.Missing;
             var from = Find(LeafOf(missing?.From ?? ""));
+            _soonFrom = from;
             string name = SoonName(from, missing?.From);
             int count = _media?.Set?.Items.Count ?? 0;
             View.Bar.SetTitle(name);
@@ -566,7 +571,8 @@ namespace TileStories.Media
 
         private void DrawItemBar()
         {
-            int current = Record == null ? -1 : List.ToList().FindIndex(r => r.id == Record.id);
+            var shown = Record ?? _soonFrom;
+            int current = shown == null ? -1 : List.ToList().FindIndex(r => r.id == shown.id);
             ItemBar.Show(List.Select(r => new TsItemBar.Thumb(Load(PictureOf(r)), MarkOf(r), IconOf(r))).ToList(),
                 current);
             ItemBar.Stepped += i => Open(i);

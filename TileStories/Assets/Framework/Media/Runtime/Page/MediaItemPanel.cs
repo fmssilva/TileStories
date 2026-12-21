@@ -90,6 +90,7 @@ namespace TileStories.Media
             Feature.style.display = DisplayStyle.None;
             Scroll.Add(Feature);
             Chapter = Text("chapter", "eyebrow");
+            Scroll.Insert(Scroll.IndexOf(Heading), Chapter);
             Caption = Text("caption", "body");
             var captionRow = new VisualElement { name = "caption-row", pickingMode = PickingMode.Ignore };
             captionRow.AddToClassList(Block + "__caption-row");
@@ -149,6 +150,11 @@ namespace TileStories.Media
             FirstLine.text = firstLine ?? "";
             FirstLine.style.display = string.IsNullOrEmpty(firstLine) ? DisplayStyle.None : DisplayStyle.Flex;
             _caption = PlaceText.Visitor.Of(record?.caption);
+            if (Headline)
+            {
+                (_title, _caption) = HeadlineRule.Split(_caption, record?.name);
+                Words(Heading, _chapterTitle != "" ? _chapterTitle : _title);
+            }
             Words(Caption, _caption);
             IndentCaption();
             Words(Credit, PlaceText.Visitor.Of(record?.credit));
@@ -294,7 +300,15 @@ namespace TileStories.Media
             if (index >= 0 && index < Entries.Count) Scroll.scrollOffset = new Vector2(0f, Points.layout.y);
         }
 
-        public void ShowChapter(string words) => Words(Chapter, words);
+        public bool Headline { get; set; }
+        private string _title = "", _chapterTitle = "";
+
+        public void ShowChapter(string eyebrow, string title = "")
+        {
+            Words(Chapter, eyebrow);
+            _chapterTitle = title ?? "";
+            if (Headline) Words(Heading, _chapterTitle != "" ? _chapterTitle : _title);
+        }
 
         public void ShowTranscript(bool on, string title, string heading, IReadOnlyList<VttRule.Cue> cues)
         {

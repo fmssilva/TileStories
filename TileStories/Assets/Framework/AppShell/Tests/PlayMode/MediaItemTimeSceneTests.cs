@@ -371,6 +371,17 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_PropMediaInterior([Values("final")] string run)
+        {
+            MediaPagePrints.Over = MediaPagePrints.Interior;
+            try
+            {
+                yield return Prints_PropMedia(run);
+            }
+            finally { MediaPagePrints.Over = ""; }
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_PropMedia([Values("final")] string run)
         {
             var found = new System.Collections.Generic.List<string>();

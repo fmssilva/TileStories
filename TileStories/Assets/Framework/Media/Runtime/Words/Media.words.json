@@ -293,8 +293,8 @@
     {
       "key": "md_chapter_of",
       "owner": "md:time",
-      "where": "The panel's chapter line of a video or audio ({0} the chapter, {1} how many, {2} its name).",
-      "cells": [{"key": "en", "value": "Chapter {0} of {1} · {2}"}, {"key": "pt", "value": "Capítulo {0} de {1} · {2}"}],
+      "where": "The panel's eyebrow of a video or audio, over the chapter's name as its heading ({0} the chapter, {1} how many).",
+      "cells": [{"key": "en", "value": "Chapter {0} of {1}"}, {"key": "pt", "value": "Capítulo {0} de {1}"}],
       "lab": []
     },
     {

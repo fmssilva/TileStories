@@ -181,9 +181,7 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(GalleryFilterRule.IsAll(s.State.Filter), "closed: the filter is forgotten");
         }
 
-        // ---- U-MD6a: links, the path, single_opens, «not there yet», the page's own state, the Guide's voice ----
 
-        // The place's set is the card's three files (the implicit set), so a link reads it as the app does
         private MediaService LinkedService()
         {
             var s = Service();
@@ -262,7 +260,7 @@ namespace TileStories.Editor.Tests
             Assert.IsNotNull(missing, "not there yet");
             Assert.AreEqual(("poi:p/m:m_gone", "poi:p", "poi:p/m:m_1/d:torreao"), (missing.Target, missing.Nearest.Deepest?.Path, missing.From));
             CollectionAssert.AreEqual(new[] { MediaDepthRule.Gallery, MediaDepthRule.Item }, s.Levels, "the item level, in place of the top");
-            Assert.AreEqual(("", 0), (s.State.Item, s.State.List.Count));
+            Assert.AreEqual(("", CarouselRule.ListFor(set, "", false).Count), (s.State.Item, s.State.List.Count), "the set's list stays: the item bar shows under Coming soon (§23)");
             s.Follow("poi:p/m:m_2/d:nowhere", "poi:p/m:m_gone");
             Assert.AreEqual(("m_2", "", (MediaMissing)null), (s.State.Item, s.State.Page.Point, s.State.Missing), "a point not there: the item without it");
         }
@@ -292,7 +290,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { MediaDepthRule.Gallery }, s.Levels, "a filter narrowing to one never jumps away from the grid");
         }
 
-        // The app's path (U-AP1a, NB-63, MD-549): each level's address and line; Return shows a level again as it was, never Followed, nothing plays
         [Test]
         public void Address_TheGalleryFromItsBlock_TheItemUnderThePlace()
         {

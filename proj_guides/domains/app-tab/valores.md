@@ -22,7 +22,7 @@ KIT-FIX (19 Dec): os valores das palavras do developer nesse dia (forma do pince
 | `--ts-surf-raised-n1-shadow` | 1 | sombra n1 | `0 0 0 .75px rgba(20,17,13,.14), 0 14px 26px -12px rgba(20,17,13,.42)` | `0 0 0 1px rgba(0,0,0,.45), 0 14px 26px -10px rgba(0,0,0,.65)` | `0 0 0 .75px rgba(20,17,13,.14), 0 14px 26px -12px rgba(20,17,13,.42)` | `0 6px 14px -4px rgba(0,0,0,.55)` |
 | `--ts-surf-raised-n2-shadow` | 1 | sombra n2 | `0 0 0 .75px rgba(20,17,13,.12), 0 10px 18px -8px rgba(20,17,13,.36)` | `0 0 0 1px rgba(0,0,0,.5), 0 12px 22px -8px rgba(0,0,0,.7)` | `0 0 0 .75px rgba(20,17,13,.12), 0 10px 18px -8px rgba(20,17,13,.36)` | `0 12px 22px -8px rgba(0,0,0,.7)` |
 | `--ts-surf-raised-n3-shadow` | 1 | sombra n3 e discos | `0 0 0 .75px rgba(20,17,13,.12), 0 3px 6px -1px rgba(20,17,13,.30)` | `0 4px 8px -2px rgba(0,0,0,.75)` | `0 0 0 .75px rgba(20,17,13,.12), 0 3px 6px -1px rgba(20,17,13,.30)` | `0 4px 8px -2px rgba(0,0,0,.75)` |
-| `--ts-surf-sunk-face` | 1 | fundo do afundado: o vidro único (a sombra interior, a aresta e o lábio dão o fundo) | `glass` | `glass` | `glass` | `glass` |
+| `--ts-surf-sunk-face` | 1 | fundo do afundado: o vidro único sobre a parede; dentro de outra superfície nenhum (o vidro de baixo, escurecido pela sombra interior, a aresta e o lábio: nunca dois vidros) | `glass` | `glass` | `glass` | `glass` |
 | `--ts-surf-sunk-shadow-y` | 1 | sombra interior: deslocamento | `9px` | `9px` | `9px` | `9px` |
 | `--ts-surf-sunk-shadow-blur` | 1 | sombra interior: desfoque (spread −3 px) | `12px` | `12px` | `12px` | `12px` |
 | `--ts-surf-sunk-shadow` | 1 | sombra interior: cor | `rgba(20,17,13,.40)` | `rgba(0,0,0,.95)` | `rgba(20,17,13,.40)` | `rgba(0,0,0,.85)` |
@@ -123,7 +123,7 @@ Cada elemento só escolhe uma superfície (profundidade · passo · tom) e marca
 | `--ts-el-badge` | 3 | selo | `raised n3 chosen` | `raised n3 chosen` | `raised n3 chosen` | `raised n3 chosen` |
 | `--ts-el-progress-track` | 3 | progresso: poço | `sunk` | `sunk` | `sunk` | `sunk` |
 | `--ts-el-progress-fill` | 3 | progresso: parte cheia | `flat chosen` | `flat chosen` | `flat chosen` | `flat chosen` |
-| `--ts-el-segmented-key` | 3 | segmentado: tecla escolhida (Premium levantada; Playful tom colorido + ✓) | `raised n3` | `raised n3` | `raised n3 chosen` | `raised n3 chosen` |
+| `--ts-el-segmented-key` | 3 | segmentado: tecla escolhida (Premium levantada n2 com relevo, face no vidro opaco: o escolhido é cor cheia; Playful tom colorido + ✓) | `raised n2` | `raised n2` | `raised n3 chosen` | `raised n3 chosen` |
 
 ## Escolhas (nível 4)
 Cada parte de uma barra ou linha escolhe uma superfície do nível 1 (com as linhas do nível 2); os elementos dentro dela usam as escolhas do nível 3 (KIT-U4A; avisos, Guia e peças pequenas: KIT-U4B).

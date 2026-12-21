@@ -25,14 +25,14 @@ Look: `domains/media/_media.md` (each § has its print and decisions) and the Ap
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | one sheet per Media page, mockup above Unity, 4 looks | img: TestEvidence/rounds/U-CL-PROP-MEDIA/pages_all.jpg | contact sheet of every page sheet; each reads like its print, glass and depth | blocked: G2 gate - built in G3-G5 after the Architect's go |
-| 2 | design | wall versions (§14–§21, §26) over the normal and interior walls | img: TestEvidence/rounds/U-CL-PROP-MEDIA/wall.jpg | glass over the wall, text reads | blocked: G2 gate - built in G3-G5 after the Architect's go |
-| 3 | design | per page: kit components used, local looks removed, the call and why | file: TestEvidence/rounds/U-CL-PROP-MEDIA/pages.md | every § 1–26 has a row | blocked: G2 gate - built in G3-G5 after the Architect's go |
-| 4 | design | contrast on the Unity pixels | file: TestEvidence/rounds/U-CL-PROP-MEDIA/contrast.md | ≥ 4.5:1 on the 2 walls | blocked: G2 gate - built in G3-G5 after the Architect's go |
-| 5 | code | Media holds no local look | test: KitUseGuardTests | Media folder under G-E, red with a planted literal | blocked: G5 - Media C# allowances now 0 (KitUseGuardTests 150/150); G-E over Media USS and the planted-literal red come in G5 |
+| 1 | design | one sheet per Media page, mockup above Unity, 4 looks | img: TestEvidence/rounds/U-CL-PROP-MEDIA/pages_all.jpg | contact sheet of every page sheet; each reads like its print, glass and depth | done |
+| 2 | design | wall versions (§14–§21, §26) over the normal and interior walls | img: TestEvidence/rounds/U-CL-PROP-MEDIA/wall.jpg | glass over the wall, text reads | done |
+| 3 | design | per page: kit components used, local looks removed, the call and why | file: TestEvidence/rounds/U-CL-PROP-MEDIA/pages.md | every § 1–26 has a row | done |
+| 4 | design | contrast on the Unity pixels | file: TestEvidence/rounds/U-CL-PROP-MEDIA/contrast.md | ≥ 4.5:1 on the 2 walls | blocked: contrast.md - per-word metric on both walls, 4 looks: the reds are text under the scroll's edge fade or behind the item bar, icons and marks over pictures (dot, badge arrow, disc), and real lows to fix at kit owners: s13 link words 3.6-4.5 (PL/PD), s12 text PD 2.6, s20 points title, s16 wall frame words PlD 1.9 |
+| 5 | code | Media holds no local look | test: KitUseGuardTests | Media folder under G-E, red with a planted literal | done |
 | 6 | code | timeline: grid by date, period separators, optional scroll to period | test: MediaTimelineSceneTests | all pass, option on and off | done |
-| 7 | code | Media page tests | test: MediaGallerySceneTests, MediaTimelineSceneTests | all pass | blocked: 153-test run (Media* + CommandRows + ComponentsLevel) 151/153; TheField (7) format fixed after, passes; TheBarsMedia «big tile first» red only in the full run, green alone (order leak, to chase in G3) |
-| 8 | docs | final prints in the Media doc | file: proj_guides/domains/media/unity/README.md | one print per § | blocked: G2 gate - built in G3-G5 after the Architect's go |
+| 7 | code | Media page tests | test: MediaGallerySceneTests, MediaTimelineSceneTests | all pass | blocked: Media PlayMode fixtures (Gallery, Timeline, ItemPage, ItemTime, ItemPreview, Entries, Composition) 159/160: TheBarsMedia «big tile first» red only in the full run, green alone (play_bars_alone_g5.xml): the known order leak |
+| 8 | docs | final prints in the Media doc | file: proj_guides/domains/media/unity/README.md | one print per § | blocked: README holds 21 prints (§1-13, 15-17, 20-23, 25); §14, 18, 19, 24, 26 are not built as pages |
 | 9 | editor | App 1.2.9 › Gallery and the wall's changes: «Scroll to the period» rows bind | test: EditorRowBindingTests | all pass | done |
 | 10 | data | `gallery.scroll_to_period` resolves wall → App → On | test: MediaKitRuleTests | all pass | done |
 

@@ -48,6 +48,8 @@ namespace TileStories.Tests
         {
             ["(b) tap outside a kit control | VisualElement .md-page__stage"] = "Media: the stage's tap (chrome on/off) is the page's; proposal: TsMediaFrame owns a Tapped event",
             ["(b) tap outside a kit control | VisualElement .md-picture"] = "Media: the picture's point taps; proposal: TsMediaFrame + TsPointMarker own them",
+            ["(b) tap outside a kit control | VisualElement .md-model"] = "Media: the 3D stage's orbit and point taps; proposal: TsMediaFrame owns the orbit gesture",
+            ["(b) tap outside a kit control | VisualElement .md-pano"] = "Media: the 360 view's look-around and point taps; proposal: TsMediaFrame owns the look gesture",
             ["(b) tap outside a kit control | VisualElement .md-panel__entry"] = "Media: the point rows are hand-built; proposal: TsListRow (thumb, title, line, expand)",
             ["(b) tap outside a kit control | TsText .unity-text-element .unity-label .ts-type in .md-panel__transcript"] = "Media: transcript lines seek on tap; proposal: a kit read-along list (TsReadAlong lines)",
             ["(b) tap outside a kit control | TsText .unity-text-element .unity-label .ts-type in .guide-panel__head-words"] = "Guide domain: the head words open the panel; its round",

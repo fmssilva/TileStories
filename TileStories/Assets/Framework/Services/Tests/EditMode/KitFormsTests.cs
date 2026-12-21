@@ -128,6 +128,9 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(TsCommandRows.Floors, rows.Form, "banded reads as the floors (KIT-U4A Q2)");
             rows.Form = "nope";
             Assert.AreEqual(TsCommandRows.Floors, rows.Form, "an unknown form: the floors");
+            Assert.IsFalse(rows.Fill, "row 1 fits its content by default");
+            rows.Fill = true;
+            Assert.IsTrue(rows.ClassListContains(TsCommandRows.FillClass) && rows.Form == TsCommandRows.Floors, "Fill: row 1 spans the parent's width, the form kept");
         }
 
         [Test]

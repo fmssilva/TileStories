@@ -34,7 +34,7 @@ namespace TileStories.Tests
             {
                 id = id, kind = kind, file = file, name = name,
                 when = year == "" ? new List<TimeTag>() : new List<TimeTag> { new TimeTag { from = year, to = year } },
-                caption = new List<ScopeCell> { new ScopeCell("en", "The painter stood where the square opens today: the procession crosses it on its way to the chapel.") },
+                caption = new List<ScopeCell> { new ScopeCell("en", "The royal procession crosses the square. The painter stood where the square opens today: the procession crosses it on its way to the chapel.") },
                 credit = new List<ScopeCell> { new ScopeCell("en", "Dirk Stoop, about 1662") },
             };
 
@@ -339,6 +339,18 @@ namespace TileStories.Tests
             yield return Open("m_tower", false);
             yield return Print("md-12-tall");
             Media.Close();
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_PropMediaInterior([Values("final")] string run)
+        {
+            MediaPagePrints.Over = MediaPagePrints.Interior;
+            try
+            {
+                yield return Prints_PropMedia(run);
+                yield return Prints_PropMediaWall(run);
+            }
+            finally { MediaPagePrints.Over = ""; }
         }
 
         [UnityTest, Explicit("prints")]

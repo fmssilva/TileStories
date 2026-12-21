@@ -22,7 +22,7 @@
 .ts-surface--bar { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-app-glass-edge); }
 .ts-surface.ts-surface--sheet { background-color: var(--ts-surf-raised-n1-face); border-width: 0; }
 .ts-surface--stack { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-glass-over-edge); }
-/* Level 1 (AT-263/265, TsSurface.Wear(depth, tone, step)): the face token by depth, step and tone (--surf-face), painted by the volume as a browser blends it. */
+/* Level 1 (AT-263/265, TsSurface.Wear(depth, tone, step)): the face token by depth, step and tone (--surf-face), painted by the volume as a browser blends it; a sunk inside a surface has no face: the glass under it, darkened by its inner shade. */
 .ts-surf { border-width: 0; background-color: var(--ts-clear); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); color: var(--ts-ink); }
 .ts-surf > .ts-live-ground { background-color: var(--ts-clear); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
 .ts-surf--size-s, .ts-surf--size-s > .ts-live-ground { border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
@@ -34,12 +34,14 @@
 .ts-surf--raised.ts-surf--light { --surf-face: var(--ts-surf-raised-light-face); }
 .ts-surf.ts-surf--flat { --surf-face: var(--ts-surf-flat-face); }
 .ts-surf.ts-surf--sunk { --surf-face: var(--ts-surf-sunk-face); }
+.ts-surf .ts-surf.ts-surf--sunk, .ts-surface .ts-surf.ts-surf--sunk { --surf-face: var(--ts-clear); }
 .ts-surf.ts-surf--cta { --surf-face: var(--ts-surf-tone-cta-frost); }
 .ts-surf.ts-surf--inverse { --surf-face: var(--ts-surf-tone-inverse); }
 .ts-surf--cta > .ts-live-ground > .ts-live-ground__frost { background-color: var(--ts-surf-tone-cta-frost); }
 .ts-surf.ts-surf--chosen { --surf-face: var(--ts-accent); }
 /* Premium: a raised chosen key inside a round well is the n3 key (level 1); a flat fill (slider, progress) keeps the coloured tone. */
 .ts-style-glass .ts-surf--sunk.ts-surf--size-round > .ts-surf--chosen.ts-surf--raised { --surf-face: var(--ts-surf-raised-n3-face); }
+.ts-style-glass .ts-segmented__item--on.ts-surf--raised { --surf-face: var(--ts-surf-glass-solid); }
 .ts-surf.ts-surf--chosen.ts-surf--hue-about { --surf-face: var(--ts-family-about); }
 .ts-surf.ts-surf--chosen.ts-surf--hue-stories { --surf-face: var(--ts-family-stories); }
 .ts-surf.ts-surf--chosen.ts-surf--hue-media { --surf-face: var(--ts-family-media); }

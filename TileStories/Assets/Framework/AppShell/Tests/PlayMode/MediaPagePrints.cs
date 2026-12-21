@@ -1,5 +1,5 @@
 // U-CL-PROP-MEDIA: one way to print a Media page -- the look set as the visitor sets it (profile + theme, as the V8 sweep), the flat
-// wall at its farthest fit (normal, or interior: the kit demo's darker wall, ComponentGalleryLevels), one PNG per page, look and wall.
+// wall at its farthest fit (normal, or interior: the kit demo's darker wall, ComponentGalleryLevels), one PNG per page, look and wall (Over: every print of a run on one wall).
 // Out: TestEvidence/U-CL-PROP-MEDIA/<run>/<page>_<style>_<mode>_<wall>.png; the sheets come from the round's sheet script. Each print also feeds the client surface census and the composition proof (surf_census_clients.md, composition.md).
 using System.Collections;
 using System.IO;
@@ -33,8 +33,11 @@ namespace TileStories.Tests
             return pair;
         }
 
+        public static string Over = "";
+
         public static IEnumerator Wall(WallSession session, string wall)
         {
+            if (Over != "") wall = Over;
             Hush();
             var host = WallArSessionHost.Of(session);
             host.ShowFlat(true, ComponentGalleryV12Page.Wall());
@@ -70,6 +73,7 @@ namespace TileStories.Tests
 
         public static IEnumerator Shot(string run, string page, string pair, string wall)
         {
+            if (Over != "") wall = Over;
             yield return new WaitForSecondsRealtime(0.4f);
             Debug.Log("[GLASS] " + page + " " + pair + " " + wall + ": world " + (AppGlassHost.Source != null && AppGlassHost.Source.HasWorld) + ", last render " + AppGlassHost.LastRenderMs.ToString("0.00") + " ms CPU, renders " + AppGlassHost.Renders);
             yield return new WaitForEndOfFrame();
@@ -80,6 +84,7 @@ namespace TileStories.Tests
             if (tree != null && tree.worldBound.width > 0f)
             {
                 File.WriteAllText(TestEvidence.PathFor(Round + "/" + run, page + "_" + pair + "_" + wall + ".json"), ComponentGalleryHarness.Rects(tree, Screen.width / tree.worldBound.width));
+                if (Over != "") yield break;
                 OneGlassCensusTests.Client(tree, page, pair);
                 CompositionTests.Client(tree, page, pair);
             }

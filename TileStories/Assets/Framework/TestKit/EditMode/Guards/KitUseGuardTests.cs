@@ -327,6 +327,29 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(KitUseGuardSpec.ElementLooks(path, text).Count, KitUseGuardSpec.ElementLooks(path, text + "\n" + rule + "\n").Count, rule);
         }
 
+        private static List<string> MediaFiles() => Directory.GetFiles(KitUseGuardSpec.ClientRoot, "*.*", SearchOption.AllDirectories)
+            .Where(f => f.EndsWith(".uss") || f.EndsWith(".cs")).Select(f => f.Replace('\\', '/')).ToList();
+
+        [Test, Category("Core")]
+        public void TheMediaPages_HoldNoColourAlphaOrEdgeOfTheirOwn()
+        {
+            var files = MediaFiles();
+            Assert.Greater(files.Count(f => f.EndsWith(".uss")), 1, "precondition: the Media sheets are read");
+            var hits = files.SelectMany(p => KitUseGuardSpec.ClientLooks(p, File.ReadAllText(p))).ToList();
+            Assert.IsEmpty(hits, "G-E (Media): a client page wears kit parts and their picks, never a colour, alpha, ink or edge of its own:\n" + string.Join("\n", hits));
+        }
+
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x { background-color: rgba(0, 0, 0, 0.2); }")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x { color: var(--ts-ink-2); }")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x { opacity: 0.6; }")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x { border-color: var(--ts-line); }")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.style.backgroundColor = c;")]
+        public void APlantedLookInMedia_TurnsG_E_Red(string path, string line)
+        {
+            string text = File.ReadAllText(path);
+            Assert.AreEqual(KitUseGuardSpec.ClientLooks(path, text).Count + 1, KitUseGuardSpec.ClientLooks(path, text + "\n" + line + "\n").Count, line);
+        }
+
         [Test, Category("Core")]
         public void TheLevel4Components_WearTheirPicks_HoldLayoutOnly()
         {

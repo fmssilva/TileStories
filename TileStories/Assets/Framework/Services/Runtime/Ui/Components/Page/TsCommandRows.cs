@@ -1,4 +1,4 @@
-// The Command rows: an item's two floors of commands (AT-208, MD-475/476): row 1 this item's (a sunk tier, also for one control: then sized to it), row 2 the ones every item has.
+// The Command rows: an item's two floors of commands (AT-208, MD-475/476): row 1 this item's (a sunk tier, also for one control: sized to it, or the full width with Fill), row 2 the ones every item has.
 // KIT-U4A (AT-276/226): no divider, 132 high from --ts-commands-* sizes; the body and the item tier wear their level-4 picks.
 using System;
 using UnityEngine.UIElements;
@@ -29,6 +29,9 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Form { get => _form; set { _form = value == One ? One : Floors;
  TsParts.Modifier(this, Block, Forms, _form); } }
+
+        public const string FillClass = Block + "--fill";
+        [UxmlAttribute] public bool Fill { get => ClassListContains(FillClass); set => EnableInClassList(FillClass, value); }
 
         public TsProgress Progress { get; private set; }
 

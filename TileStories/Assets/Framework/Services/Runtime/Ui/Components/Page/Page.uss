@@ -96,6 +96,7 @@
 .ts-commands { flex-shrink: 0; padding: var(--ts-space-4) var(--ts-space-2); }
 .ts-commands__floor--item { border-radius: var(--ts-radius-xl); }
 .ts-commands__floor--item.ts-commands__floor--lone { align-self: flex-start; }
+.ts-commands--fill > .ts-commands__floor--item.ts-commands__floor--lone { align-self: stretch; }
 .ts-commands__floor--all { margin-top: var(--ts-commands-gap); }
 .ts-commands__item { min-height: var(--ts-commands-well); flex-direction: row; align-items: center; padding: 0 var(--ts-space-1); }
 .ts-commands__all { height: var(--ts-commands-row2); flex-direction: row; align-items: center; justify-content: space-between; padding: 0 var(--ts-space-3); }

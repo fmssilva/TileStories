@@ -233,6 +233,24 @@ namespace TileStories.Editor.Tests
             return hits.Select(m => p + ": " + m.Value.Trim()).ToList();
         }
 
+        public const string ClientRoot = "Assets/Framework/Media/Runtime";
+        private static readonly Regex ClientInk = new(@"(?:^|;|\{)\s*(color)\s*:\s*([^;}]+)");
+        private static readonly Regex ClientFreeInk = new(@"^(?:var\(--ts-clear\)|transparent|initial)$");
+
+        public static List<string> ClientLooks(string path, string text)
+        {
+            string p = (path ?? "").Replace('\\', '/');
+            if (!p.EndsWith(".uss")) return ComponentLooks(p, text);
+            string sheet = Regex.Replace(text ?? "", @"/\*.*?\*/", "", RegexOptions.Singleline);
+            var none = new List<string>();
+            return Rule.Matches(sheet).Cast<Match>()
+                .SelectMany(r => ComponentLookLine.Matches("{" + r.Groups[2].Value).Cast<Match>()
+                    .Where(m => !IsComponentFree(m.Groups[1].Value, m.Groups[2].Value.Trim(), none))
+                    .Concat(ClientInk.Matches("{" + r.Groups[2].Value).Cast<Match>().Where(m => !ClientFreeInk.IsMatch(m.Groups[2].Value.Trim())))
+                    .Select(m => p + ": " + r.Groups[1].Value.Trim() + " { " + m.Value.Trim(' ', ';', '{', '\n', '\r', '\t') + " }"))
+                .ToList();
+        }
+
         private static readonly Regex OwnInk = new(@"CustomStyleProperty<Color>[^;]*?new\s*\(\s*""--ts-[a-z0-9-]+""");
 
         private static List<string> Own(string selector) =>
