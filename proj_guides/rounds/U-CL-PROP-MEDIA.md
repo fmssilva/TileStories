@@ -11,6 +11,7 @@ Out: new features; other domains (World/Card/On tap, Guide, Settings, Onboarding
 Look: `domains/media/_media.md` (each § has its print and decisions) and the App tab kit (`domains/app-tab/_app-tab.md`, `unity/u4*` prints).
 
 ## Pack
+- Developer (21 Dec, 13:30): glass D, blur 0; solid exceptions only: chosen/CTA state colours, Playful paper tape + Guide highlighter; full pages (gallery, Downloads) are glass too. Each look has its own glass alpha (dark too transparent): tuned per look with worst-case contrast, sheet per look. Client pages import kit elements/composites; never name a surface/colour themselves.
 - Developer (21 Dec, G2 comments): ONE glass for everything (bars, panels, control bars, buttons): `--ts-glass-a`/`-blur`/`-tint` per look; depth steps change light only; exception only a global `--ts-glass-solid`; mockups no longer decide transparency; max transparency that keeps text ≥5:1, tuned on 4 client pages; kit_lint red on any other alpha. Buttons default without labels.
 - Developer (21 Dec): sheets = mockup | final 4 looks, normal wall only (interior only for contrast in G5). Global tokens always; a context difference becomes a global level-4 pick in the App tab, never a Media value; domain composites only compose kit parts. Kit controls size from content (no fixed width, no clip, no overlap), proved by a generic NoClipNoOverlap check.
 - Decisions in force: the Media doc's MD-*/AT-* lines per §; AT-261 (one piece per function), AT-264 (≥ 4.5:1 on normal and interior walls), AT-269, AT-272, AT-275; KIT-FIX (glass bars/buttons, deep black dark base, lighter light base, wobbly Playful brush, no sun wall).
@@ -28,10 +29,10 @@ Look: `domains/media/_media.md` (each § has its print and decisions) and the Ap
 | 3 | design | per page: kit components used, local looks removed, the call and why | file: TestEvidence/rounds/U-CL-PROP-MEDIA/pages.md | every § 1–26 has a row | blocked: G2 gate - built in G3-G5 after the Architect's go |
 | 4 | design | contrast on the Unity pixels | file: TestEvidence/rounds/U-CL-PROP-MEDIA/contrast.md | ≥ 4.5:1 on the 2 walls | blocked: G2 gate - built in G3-G5 after the Architect's go |
 | 5 | code | Media holds no local look | test: KitUseGuardTests | Media folder under G-E, red with a planted literal | blocked: G5 - Media C# allowances now 0 (KitUseGuardTests 150/150); G-E over Media USS and the planted-literal red come in G5 |
-| 6 | code | timeline: grid by date, period separators, optional scroll to period | test: MediaTimelineSceneTests | all pass, option on and off | open: no results newer than the code in TestEvidence/rounds/U-CL-PROP-MEDIA |
+| 6 | code | timeline: grid by date, period separators, optional scroll to period | test: MediaTimelineSceneTests | all pass, option on and off | open: MediaTimelineSceneTests did not run |
 | 7 | code | Media page tests | test: MediaGallerySceneTests, MediaTimelineSceneTests | all pass | blocked: 153-test run (Media* + CommandRows + ComponentsLevel) 151/153; TheField (7) format fixed after, passes; TheBarsMedia «big tile first» red only in the full run, green alone (order leak, to chase in G3) |
 | 8 | docs | final prints in the Media doc | file: proj_guides/domains/media/unity/README.md | one print per § | blocked: G2 gate - built in G3-G5 after the Architect's go |
-| 9 | editor | App 1.2.9 › Gallery and the wall's changes: «Scroll to the period» rows bind | test: EditorRowBindingTests | all pass | open: no results newer than the code in TestEvidence/rounds/U-CL-PROP-MEDIA |
-| 10 | data | `gallery.scroll_to_period` resolves wall → App → On | test: MediaKitRuleTests | all pass | open: no results newer than the code in TestEvidence/rounds/U-CL-PROP-MEDIA |
+| 9 | editor | App 1.2.9 › Gallery and the wall's changes: «Scroll to the period» rows bind | test: EditorRowBindingTests | all pass | open: EditorRowBindingTests did not run |
+| 10 | data | `gallery.scroll_to_period` resolves wall → App → On | test: MediaKitRuleTests | all pass | open: MediaKitRuleTests did not run |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).
