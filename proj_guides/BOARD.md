@@ -3,8 +3,8 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 
 ## 10. Quadro
 ### 10.0 Agora (ler primeiro depois de compactar)
-- **Ronda:** U-CL KIT-U1 (`rounds/U-CL-KIT-U1.md`), à espera do OK dele ao plano do kit. Depois, uma ronda por nível: U2 linhas e luz · U3 elementos · U4 componentes · U5 Editor. Fonte dos passos: `design_review/kit_types.html` §9.4.
-- **A seguir ao U4:** U-CL PROPAGATE por grupos, o 1.º como ronda piloto M. **U6 (apagar os tipos e nomes antigos) só depois do último grupo:** os clientes ainda os usam. U-FULL N no fim.
+- **Ronda (21 Dez):** KIT-FIX fechado (c5b36c3). Agora: U-CL-PROP-MEDIA (plano), um grupo de páginas de cada vez, com paragem após cada grupo para eu ver a folha. Em paralelo, sem Unity: U-TOOLS-FASTCHECK. Fim do dia: nomes antigos proibidos por proteção; U6 (apagar) quando Guia IA, cartões e parede passarem para o kit.
+- **Regra dele (21 Dez):** em cada ronda o Arquiteto vê os prints, e só depois os põe na página comentável «Rondas · prints para validar» (`domains/rondas/index.html`, artifact `Smaju7vfCh1ED5zKf8Py9f`) e partilha o link. Sub-agentes param por grupo; nunca horas sem folha.
 - **Por fechar:** 2 vermelhos do `NavBarShapeRule` (canto da cápsula contra o berço), do fecho da AT-262 → entram no U4.
 - **À espera dele:** as perguntas no topo de `domains/{app-tab,navbar,media}/_*.md`.
 - **Aspeto:** fecha-se por domínio (PR-38). Abertos: App tab, Nav bar, Média.
