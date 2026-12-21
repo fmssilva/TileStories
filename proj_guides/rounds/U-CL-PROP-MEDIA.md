@@ -1,6 +1,6 @@
 # U-CL-PROP-MEDIA · Media · every page on the App tab kit
 Size: L
-Stage: plan
+Stage: build
 Base: c5b36c3
 Paths: TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/Services/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/media/*; proj_guides/domains/app-tab/valores.md
 Model: opus, medium
