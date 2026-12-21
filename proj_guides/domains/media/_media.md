@@ -1,197 +1,514 @@
 # Média · v1
-Estado: maqueta
+Estado: maqueta, blocos A e B auditados contra o Unity (21 Dez)
 A galeria de um lugar, a página de cada item e as suas versões na parede.
 
-**Dois tipos de print.** O §2 tem o aspeto final. Os outros são de peles anteriores: valem pela estrutura, pelo conteúdo e pela ordem; o aspeto é o da tab App, e os comandos são os do §5 de lá.
+**Este é o único doc da Média.** O que as secções 1 a 13 dizem, o que o Unity já tem (✓ feito e provado · ~ parcial · ✗ falta · ? por conferir · n/a), o que está decidido e o que ainda é pergunta, está aqui. Os docs velhos (`arquivo/`) já não guardam nada dos §1–13. Os outros blocos entram aqui um a um.
+
+## Estado por bloco
+| Bloco | Secções | Unity (linhas) | Próxima ronda |
+|---|---|---|---|
+| A · Galeria | §1–5 | 54 ✓ · 5 ~ · 3 ✗ · 1 ? · 1 n/a | U-MD-A-BUILD (M1 e M2 da Linha do tempo, M3 prints, o fio, o «● N», a pega) |
+| B · Item | §6–13 | 77 ✓ · 16 ~ · 17 ✗ · 1 n/a | planear a seguir ao A: escolhas do visitante (Settings), continuar/capa, planta do 360, cor por ponto |
+| C · Parede | §14–17 | por auditar | auditoria C |
+| D · Animate | §18–19 | por auditar | auditoria D (leva as luzes e a cor da família Animate do §12) |
+| E · Entradas e Guia | §20–25 | por auditar | auditoria E |
+| Parede inteira | §26 | por auditar | no fim do domínio |
+
+Cada secção tem: maqueta e print Unity, **Fica / Comporta-se**, a tabela **Funcionalidades**, **Peças / Código / Editor / Dados / Settings**, **Decidido 21 Dez**, **Por decidir** e `### Notas`. Os prints Unity `unity/md-NN.jpg` mostram os 4 looks (Premium claro e escuro, Playful claro e escuro). Correspondência maqueta ↔ Unity: ver `unity/README.md`.
 
 **Como corrigir:** escreve em `### Notas`, com `> GUARDAR:`, `> MUDAR:` ou `> TIRAR:`, e cola o print por baixo. Sem nota = fica como está.
 
-**Perguntas tuas:** §3, §6 (duas), §16, §18. **Prints em falta:** §10, §26.
+**Perguntas tuas:** §6 (Q1, Q2, Q5, Q7), §9 (Q4), §11 (Q3), §16, §18. **Prints em falta:** §1 (vídeo alto e áudio), §2 (2.ª linha aberta), §10 (planta), §26.
 
 Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
-Os planos U-MD que citam «§2.3» ou «§4» falam do plano longo, em `arquivo/media_plano_longo.md`.
-
-**Escolhas do Arquiteto que ainda não confirmaste** (sem nota tua, ficam): bloco da Média a seguir aos Quick Facts, com 3 mosaicos, e o toque que abre a galeria (§25) · vídeo alto em duas filas (§1) · painel baixo numa só linha (§5) · barra do filtro sem placa quando está fechada (§2) · contador que segue o filtro (§4) · linha do tempo como grelha por períodos (§3).
+**Escolhas do Arquiteto que ainda não confirmaste** (sem nota tua, ficam): bloco da Média a seguir aos Quick Facts, com 3 mosaicos, e o toque que abre a galeria (§25).
 
 ## 1. Galeria no cartão
-![agora](screens/md-01-gallery-s.jpg)
+![maqueta](screens/md-01-gallery-s.jpg)
 
-- **Fica:** Grid ‖ Timeline e um só botão de filtro; mosaico com a primeira peça grande; vídeo alto ocupa duas filas; 3D e 360 em fundo bege; áudio em linha larga (MD-678/679).
-- **Comporta-se:** vive dentro do cartão, com ⌄ e não ‹ (MD-638). Pinça de 1 a 6 colunas. Ao descer, a linha do filtro fica presa no topo.
-- **Peças:** `TsMediaGrid`, `TsMediaTile`, `TsSegmented`, `TsField`.
-- **Código:** `Framework/Media/Runtime/Page/` (`MediaGalleryPage`, `GalleryFilterBar`)
+![Unity](unity/md-01.jpg)
+
+- **Fica:** Grid ‖ Timeline em palavras e um só botão de filtro; mosaico com a primeira peça grande (o primeiro destaque com estrela, senão o primeiro); vídeo alto ocupa duas filas; 3D e 360 em fundo bege; áudio em linha larga.
+- **Comporta-se:** vive dentro do cartão, com ⌄ e não ‹; a faixa de azulejos e a barra ficam. Pinça de 1 a 6 colunas. Ao descer, a linha do filtro fica presa no topo. Os vídeos e animações à vista (até 3) tocam em ciclo sem som. Tocar num mosaico abre o item com a lista filtrada; ‹ volta com o filtro.
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| Grid ‖ Timeline em palavras + um só botão-filtro (`TsField`) | ✓ | `MediaGalleryPage`; print; o Segmented só aparece com 3 ou mais datados | MD-168, 184, 480 |
+| Sobrelinha «MEDIA», sem caminho | ✓ | GS `TheGallery_IsTheCardsOwnPage_NoPathLine`; print | MD-567, 638 |
+| Vive dentro do cartão com ⌄; faixa e barra ficam | ✓ | GS `TheGalleryPage_PutsTheCardsHead`, `TheBarsMedia_OpensTheGallery`; print | MD-638, 677 |
+| 1.ª peça grande (1.º destaque com estrela, senão o 1.º) | ✓ | `GalleryTileRule` Big, `MediaHighlightsRule.Lead`; `TheFirstTile_IsBigAtTwoColumns`; print | MD-131, 681 |
+| Vídeo alto = 2 filas com 2 quadrados ao lado (a 2 colunas, 1 vez) | ~ | `Shapes_TheFirstVideoStartingARow…StandsTall_Once`; falta print com vídeo alto | MD-678 |
+| 3D e 360 em fundo bege nos 4 looks (o 3D mostra o glifo «spark»: o `UiIcons` não tem cubo) | ✓ | print | MD-679 |
+| Áudio em linha larga (miniatura · «AUDIO · 3:11 · 3 CHAPTERS» · título · ▶) | ~ | GS `TheAudioRow_ShowsItsKindLine`; `GalleryTileRule` Wide; sem print (o ▶ por confirmar) | MD-678 |
+| Print final do vídeo alto e do áudio nos 4 looks (dados de demonstração com 1 vídeo no início e 1 áudio) | ✗ | nenhuma; é o gap M3 do bloco A | MD-678 |
+| Chips de tipo («Video · 0:55», «3D model», «360° view», «Animation · 0:20», «Then & now») | ✓ | `ChipOf()`; print (o chip de vídeo só na maqueta) | MD-131 |
+| ↗ (Full) no mosaico grande | ✓ | `tile.FullTapped`; print; fica o Full do item | md-01 |
+| Pinça 1–6 colunas, pontos de densidade 1 s, a partir de 4 só a marca | ✓ | `GridDensityRule` + testes; GS `Pinch_TogetherGivesMoreColumns`; `TsDots` Density | MD-133, 323, 338, 451 |
+| Linha do filtro presa no topo ao descer | ✓ | `GalleryCollapseRule` + testes; GS `Collapse_ScrollPinsTheLine` | MD-130, 323, 450 |
+| Pré-visualização de vídeo/animação em ciclo sem som (≤ 3 à vista; 3D/360 volta lenta) | ✓ | `VideoPreviewPool`; GS `Previews_EveryVideoInViewLoops` | MD-698, 660 |
+| Tocar no mosaico abre o item com a lista filtrada; ‹ volta com o filtro | ✓ | GS `ATile_OpensItsItem` | MD-247 |
+| Item único = mosaico grande (`single_opens` desligado por omissão) | ✓ | `MediaKitRows` gallery-single-opens | MD-131, 525 |
+| Peças `TsMediaGrid`, `MediaTileView` (de Media, não do kit), `TsSegmented`, `TsField` | ✓ | `MediaGalleryPage.cs` | MD-131 |
+| Editor 1.2.9 › Gallery (subrow, single, kinds order, columns, collapse, scroll-to-period, filter-bar-look, periods-look, second-line, autoplay, hand-demo, world-breaks) | ✓ | `MediaKitRows.cs` 12 linhas × App + Wall; `EditorIndex.json` (3.1.8 / 3.3.4 = as linhas «changes-*» da parede; numeração impressa não conferida) | MD-129, 131, 133, 134, 147, 464, 641 |
+| Dados `places/<id>.json › media` | ✓ | `PlaceMediaSetDataTests` | MD-109 |
+| Pontos dourados «wall dot» só no mundo (não no ecrã) | ✓ | `tile.Shape(…, InDock && HasWallPlace)`; md-01 sem pontos, md-04 com | MD-640 |
+
+- **Peças:** `TsMediaGrid`, `MediaTileView`, `TsSegmented`, `TsField`, `TsDots`.
+- **Código:** `Framework/Media/Runtime/Page/` (`MediaGalleryPage`, `GalleryFilterBar`), `GalleryTileRule`, `GridDensityRule`, `GalleryCollapseRule`, `VideoPreviewPool`.
 - **Editor:** 1.2.9 › Gallery · 3.1.8 · 3.3.4
 - **Dados:** `places/<id>.json › media`
-- **Prova:** print ao lado deste; `MediaGallerySceneTests`
+- **Settings:** colunas escolhidas com a pinça (`MediaState.ColumnsPinned`, a passar para a fatia `prefs`, MD-654); o filtro nunca se guarda.
+
+**Decidido 21 Dez:** vídeo alto e áudio têm de aparecer no print final dos 4 looks (M3).
+
+**Por decidir:** nada.
 
 ### Notas
 
 ## 2. Painel de filtros
-![agora](screens/filtros.jpg)
+![maqueta](screens/filtros.jpg)
 
-- **Fica:** um só painel com a linha de cima, com o botão «All · 12»; tipos em fila; períodos em poço afundado com a segunda linha por baixo da tecla escolhida; ordem em baixo (AT-255).
-- **Comporta-se:** ordem dos tipos: All · 3D · 360° · Animations · Then & Now · Photos · Videos · Audio (MD-683). ⇅ roda entre Story order, Oldest first e Newest first (MD-639). O painel só é sólido enquanto está aberto (MD-701).
-- **Peças:** Sub-row, `TsSegmented`, `TsChip` da tab App.
-- **Código:** `Framework/Media/Runtime/Page/` (`GalleryFilterBar`), `GalleryFilterRule`, `GalleryOrderRule`
-- **Editor:** 1.2.9 › Gallery › Kinds order · Periods look
+![Unity](unity/md-02.jpg)
+
+- **Fica:** um só painel, o vidro único do look, com a linha de cima como cabeça («All · 12»); tipos em fila; períodos como teclas elevadas com pontos e a segunda linha por baixo da tecla escolhida; ordem em baixo (AT-255). Fechado, a barra fica nua, sem placa.
+- **Comporta-se:** ordem dos tipos: All · 3D · 360° · Animations · Then & Now · Photos · Videos · Audio (MD-683). ⇅ roda entre Story order, Oldest first e Newest first (MD-639). Tocar num período filtra e move o relógio da parede; tocar outra vez volta a All.
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| UM painel que inclui a linha de cima como cabeça; fechado a barra fica nua | ✓ | `TsFilterPanel` (head = Line); GS `TheOpenFilters_AreOneKitPanel_RoundTheLine`; TS `TheTimeline_KeepsTheGridsOneBar_BareUntilTheFiltersOpen`; passa a ser o vidro único, nunca sólido | MD-481, 686; vence MD-688/701 |
+| Botão «All · 12» (Field, texto + ícone), «All items (N)» / «<tipo> (N)» + período | ✓ | `GalleryFilterRule.Summary`, `Field.Lead/Rest`; print (palavras de `md_gal_lead`) | MD-168, 184, 480, 699 |
+| 2.ª linha do período com uma linha de acento no topo (MD-483) | ~ | o print não a mostra; recomendação: seguir o print; a linha fica até o developer decidir | MD-483 |
+| Estados do Field: premido afunda, escolhido = aro + acento, aberto = ⌃ + halo | ✓ | `Field.Chosen/Open`; prints Playful | MD-184, 627 |
+| Tipos em fila com ícone (Selected/CTA no tipo em destaque), ordem acima | ✓ | `MediaKitDefaults.KindsOrder`; GS `TheRail_FollowsTheKitsKindsOrder`; `Rows.Kinds[cta].Cta` | MD-128, 155, 683 |
+| Ajuste da fila (6 inteiros + meio com desvanecer; rola em L/XL) | ✓ | `SubRowFitRule`, `MeasureFit`; sem print próprio | MD-128 |
+| Períodos: eras como teclas elevadas + pontos (1 linha); escolhido = acento | ✓ | `AddPeriodKey/AddPeriodDot`, `UseKeyLayout(look)`; print | MD-185, 120, 134 |
+| 2.ª linha por baixo da tecla escolhida (1755 ⌃), fechada por omissão | ~ | `AddMoment`, `Rows.MomentDot`, inner_open = closed; falta print com a linha aberta | MD-147, 148, 166, 167, 649 |
+| Pé: «⇅ Story order» roda Story → Oldest → Newest; «N shown»; ⌃ fechar | ✓ | `StepOrder`, `Panel.SetFoot`; print | MD-639, 449, 483 |
+| Painel Over (aberto a partir do colapso, com véu) | ✓ | `TsVeil`; GS `Collapse_…VeilCloses` | MD-130, 450 |
+| Tocar num período filtra e move o relógio da parede | ✓ | `MoveClock`; GS `TheField_OpensThePanel…APeriodFiltersAndMovesTheClock` | MD-51, 168 |
+| «All» limpa; tocar de novo no tipo/período volta a All | ✓ | `AddKind` toggle, `PeriodBarRule.Tap` | MD-149, 75 |
+| Look da barra: Default (subrow) · Titled sections; períodos Header · Tabs | ✓ | `FilterBarLooks`, `PeriodsLooks`; GS `Looks_HeaderSpansTheEraKeys_TabsAndTitledSections` | MD-134, 150, 641 |
+| Sub-row com UM desenho (o do DC-82) | ✓ | comentário de `GalleryFilterBar` | MD-649 |
+| Dados: só na sessão do visitante (nunca guardado; vive com a pilha) | ✓ | `MediaState.Filter`; `MediaServiceTests` | MD-447, 465 |
+| Editor 1.2.9 › Gallery › Kinds order · Periods look | ✓ | rows gallery-kinds-order / periods-look | MD-128, 134 |
+
+- **Peças:** `SubRowView`, `TsFilterPanel`, `TsField`, `TsSegmented` (não há `TsChip`).
+- **Código:** `Framework/Media/Runtime/Page/` (`GalleryFilterBar`), `GalleryFilterRule`; `GalleryOrderRule` em `Framework/WallTime/Runtime/Rules/Gallery/` (MD-327).
+- **Editor:** 1.2.9 › Gallery › Kinds order · Periods look · Filter bar look
 - **Dados:** só na sessão do visitante
-- **Prova:** print ao lado deste; `MediaGallerySceneTests`
+- **Settings:** —
 
 ![looks](screens/filtros-looks.jpg)
+
+**Decidido 21 Dez:** o trilho dos pontos dos períodos: cinzento pálido do acento (print) ou bege `--ts-progress-track`, decidido no mesmo print final (Q5); o painel aberto é o vidro único do look, sem segunda superfície (Q1); a segunda linha do período fica fechada por omissão e junta-se um print com ela aberta (Q7); o ponto do período escolhido: um só token, decidido no print final (Q5); o Segmented compacto do Playful fica sem traço à mão (Q4).
+
+**Por decidir:** nada.
 
 ### Notas
 
 ## 3. Linha do tempo
-![agora](screens/timeline.jpg)
+![maqueta](screens/timeline.jpg)
 
-- **Fica:** a mesma grelha, agrupada por períodos; cabeçalho com o ano, o nome e uma linha até ao fim (opção B, AT-226).
-- **Comporta-se:** é a galeria normal, com os itens por data e um separador por período. Escolher um período desliza até ele, se a opção «deslizar até ao período» estiver ligada (por omissão ligada; MD-703, AT-209). Sem datas, o item vai para o fim.
+![Unity](unity/md-03.jpg)
+
+- **Fica:** a mesma grelha, agrupada por períodos; cada período tem um cabeçalho com o ano, o nome e a contagem, e uma linha até ao fim (opção B, AT-226). O período em que a parede está fica aberto no topo e aceso com a face do acento, como as outras escolhas.
+- **Comporta-se:** é a galeria normal com os itens por data e um separador por período. Escolher um período desliza até ele, se a opção «deslizar até ao período» estiver ligada (por omissão ligada; MD-703, AT-209); desligada, filtra. Sem datas, o item vai para o fim, numa faixa final «Undated». Sem 3 itens datados, a vista mostra «Coming soon».
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| Mesma grelha agrupada por períodos (paragens do eixo Years), um cabeçalho por período | ✓ | `MediaTimelineView`, `TimelineLanesRule`; TS `ThePeriods_AreTheSetsYearsStops_OneGrid`; print (3 colunas quadradas; a maqueta tem 4) | MD-703, 327, 600 |
+| Cabeçalho = ano + nome + contagem + linha até ao fim | ✗ | `TsPeriodHead`: pílula com moldura própria, sem a linha; falta o fio no kit (gap M2) | AT-226, MD-692 |
+| Período da parede aberto no topo e aceso (face do acento) | ✓ | `ScrollToLane(now)`, `ts-period--cta`; TS `…ClocksPeriodLitAtTheTop` | MD-703, 693 |
+| Escolher período desliza até ele (opção ligada); desligada = filtra | ✓ | `ScrollToPeriodOn`; TS `ARealTap_OnAPeriodInTheFilters…`, `ScrollToPeriodOff_…` | MD-703, AT-209 |
+| Rolar escreve o relógio da parede; o relógio move a vista; o sweep pára | ✓ | `TimelineClockRule`; TS `ARealDrag_…`, `TheTimeControlMovingTheClock…`, `ARunningSweep_…` | MD-07, 600 |
+| Sem datas, o item vai para o fim | ✗ | `TimelineLanesRuleTests.AnUndatedRecord_IsInNoLane` afirma o contrário: o registo desaparece (gap M1) | MD-449 |
+| Sem 3 datados → «Coming soon» e separador escondido | ✓ | `ShowView`, `Soon`; `HasTimeline` | MD-19 |
+| Editor 1.2.9 › Gallery (scroll-to-period) | ✓ | row gallery-scroll-to-period | MD-703 |
+| Dados `when` (TimeTag) | ✓ | `MediaWhenRule`; os 6 registos de teste da LivingRoom não têm `when`: dar datas a alguns rascunhos (Castelo ou LivingRoom) antes dos prints, como as faixas do md-11 | MD-348 |
+| Cabeçalho do cartão aberto de uma faixa (About) | n/a | é do tipo «lanes», não da vista por períodos | MD-635 |
+
 - **Peças:** `TsPeriodHead`, `TsMediaGrid`.
-- **Código:** `Framework/Media/Runtime/Page/` (`MediaTimelineView`), `TimelineLanesRule`
+- **Código:** `Framework/Media/Runtime/Page/` (`MediaTimelineView`), `TimelineLanesRule`, `TimelineClockRule`.
 - **Editor:** 1.2.9 › Gallery
 - **Dados:** `when` do registo
-- **Prova:** print ao lado deste; `MediaTimelineSceneTests`
+- **Settings:** —
+
+**Decidido 21 Dez:** o ano da parede usa a face do acento, não o halo dourado (Q3). M1 e M2 ficam por fazer (✗ acima): fim da lista para os sem data, e o fio no `TsPeriodHead` do kit, nunca na página.
+
+**Por decidir:** nada.
 
 ### Notas
-> PERGUNTA: o ano em que a parede está tem halo dourado, mas o dourado é só para CTA, Guia e caminho. Recomendo a face do acento, como nas outras escolhas.
 
 ## 4. Galeria com a parede à vista
-![agora](screens/md-02-gallery-wall.jpg)
+![maqueta](screens/md-02-gallery-wall.jpg)
 
-- **Fica:** a mesma galeria num painel por cima da parede, com os pontos dos itens nos azulejos.
-- **Comporta-se:** o contador «● N» conta só o que o filtro deixa ver (MD-702). Puxar a pega mostra mais. 6 pt entre a pega e a linha (MD-650).
+![Unity](unity/md-04.jpg)
+
+- **Fica:** a mesma galeria num painel por cima da parede, com os pontos dourados dos itens nos azulejos e nos mosaicos.
+- **Comporta-se:** puxar a pega mostra mais; a doca não tem altura fixa e assenta num ímã. O contador «● N on the wall» só existe na fita (§5), não na doca alta. 6 pt entre a pega e a linha de botões.
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| Mesma galeria num painel (doca) por cima da parede | ✓ | `MediaGalleryPage.PlaceIn(TsSheet)`; GS `TheCardsDisc_PutsTheSamePage_InTheDock` | MD-107, 226 |
+| Pontos dourados dos itens nos azulejos e no mosaico | ✓ | print | MD-640 |
+| «● N» conta só o que o filtro deixa ver, mostrado só na fita | ~ | `OnWall(records)` sobre a lista filtrada; a doca alta mostra «All · 13» sem «● N»; a maqueta md-02 ainda o tem (a refazer) | MD-702, 699 |
+| Puxar a pega mostra mais; doca sem altura fixa, com ímã | ✓ | `TsSheet`; DS `ASlowDrag_RestsWhereTheFingerLeftIt`, `TheHandleTap_TogglesTheBlocksHeightAndHalf` | MD-248, 400, 450 |
+| 6 pt entre a pega e a linha de botões | ? | `.ts-sheet__gap` (`--ts-dock-head-gap`); DS `TheThinHead_Measures`, `ADrag_2PtAboveTheRow_MovesTheDock_NotAButton`; valor do token não conferido | MD-650, 264 |
+| Pega visível (traço no topo do painel) | ~ | `TsGrabber` existe; no print pequeno md-04 não se vê | md-02 |
+| Mosaicos na doca: só a marca do tipo; mosaico grande 2×2 a 3 colunas | ✓ | `GalleryTileRule.MarkOnly(inDock)`; `InTheDock_AtThreeColumns_TheBigTileIsTwoByTwo` | MD-451, 678 |
+| Linha de filtros dentro da doca (Field em `Dock.FilterRow`) | ✓ | `Seat()` | MD-264, 401 |
+| Desvanecer da fila cortada na doca | ✓ | `FadeGrid` Mask.Cut | MD-700 |
+| Editor 1.2.9 › Breakpoints · 4.3 | ✓ | row gallery-world-breaks; `CardDockRows` | MD-464 |
+| Dados `card.json › dock.height_cm` | ✓ | `CardConfigData`, `CardDockDataTests` | MD-418 |
+
 - **Peças:** `TsSheet`, `TsMediaGrid`, `TsGrabber`.
 - **Código:** `Framework/Media/Runtime/Page/`, `GridScaleRule`
 - **Editor:** 1.2.9 › Breakpoints · 4.3
 - **Dados:** `card.json › dock.height_cm`
-- **Prova:** print ao lado deste; `MediaGallerySceneTests`, `DockSheetSceneTests`
+- **Settings:** —
+
+**Decidido 21 Dez:** o «● N» fica só na fita; sai do §4 e da maqueta (Q2). A pega vê-se no print grande; se faltar, o kit `TsSheet` ganha-a (Q8). Sem «Roomy» na cabeça da doca (Q6).
+
+**Por decidir:** nada.
 
 ### Notas
 
 ## 5. Galeria com o painel baixo
-![agora](screens/md-28-dock-shrink.jpg)
+![maqueta](screens/md-28-dock-shrink.jpg)
 
-- **Fica:** quando há pouca altura, a grelha vira uma fita que cabe numa linha.
-- **Comporta-se:** 440 pt: 3 colunas · 280 a 400 pt: 4 colunas · menos de 280 pt: fita (MD-248/280/700). A pinça do visitante ganha sempre.
+![Unity](unity/md-05.jpg)
+
+- **Fica:** quando há pouca altura, a grelha vira uma fita que cabe numa linha, com «N media · ● N on the wall» e o botão de filtros.
+- **Comporta-se:** 400 pt ou mais: 3 colunas · 280 a 400 pt: 4 colunas · menos de 280 pt, ou deitado: fita (MD-248/280/700). A pinça do visitante ganha sempre. Tocar no botão da fita sobe a doca com o painel de filtros aberto.
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| 400 pt ou mais: 3 colunas; 280–400: 4 colunas; menos de 280 ou deitado: fita numa linha | ✓ | `GridScaleRule` + testes; GS `TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways` | MD-248, 268, 280, 463 |
+| Fita: «N media · ● N on the wall» + botão de filtros (sliders) | ✓ | `StripHead`, `StripFilter`; print | MD-388, 637, 702 |
+| Tocar no botão da fita sobe a doca com o painel aberto | ✓ | `OpenFromStrip`; GS `TheStripsButton_RaisesTheDock_WithThePanelOpen` | MD-248 |
+| A pinça do visitante ganha sempre (só fica o ponto fita) | ✓ | `GridScaleRule`; GS `APinch_InTheDock_KeepsItsColumns_LowIsStillTheStrip` | MD-280 |
+| A doca pousa onde a fita cabe (ímã), sem vidro por baixo | ✓ | `StripMagnet`, `Dock.Motion.Magnet` | MD-700 |
+| Fita: a pré-visualização de vídeo mexe como a grelha | ✓ | `StartMotions` na fita | MD-698 |
+| Mosaico da fita (`--ts-media-strip-tile`), pontos dourados | ✓ | `StripTileToken`; print | md-28 |
+| Editor 1.2.9 › Breakpoints | ✓ | como o §4 | MD-464 |
+| Dados | ✓ | nada novo | — |
+
 - **Peças:** `TsMediaGrid`.
 - **Código:** `GridScaleRule`, `GridDensityRule`
 - **Editor:** 1.2.9 › Breakpoints
 - **Dados:** nada novo
-- **Prova:** print ao lado deste; `MediaGallerySceneTests`
+- **Settings:** —
+
+**Decidido 21 Dez:** nada novo.
+
+**Por decidir:** nada.
 
 ### Notas
 
 ## 6. Página do item: base e aspeto
-![agora](screens/item-aspeto.jpg)
+![maqueta](screens/item-aspeto.jpg)
 
-- **Fica:** **esta é a forma de todas as páginas de item** (§7 a §14). Print da V12: barra de topo, vidro e comandos são os da tab App §1, §4 e §5. Cabeça · peça na moldura · comandos em dois andares · painel de texto · barra de itens.
-- **Comporta-se:** a mesma página para os 7 tipos (MD-247). Passar de item não sai da página; cada um guarda o ponto, o scroll e o tempo. O visitante volta a encontrar velocidade, legendas e ecrã ou parede como deixou (MD-651 a 654, 670).
-- **Peças:** `TsTopBar`, `TsMediaFrame`, `TsCommandRows`, `TsPanel`, `TsItemBar` da tab App.
-- **Código:** `Framework/Media/Runtime/Page/` (`MediaItemPage`, `MediaItemPanel`)
+![Unity](unity/md-06.jpg)
+
+- **Fica:** **esta é a forma de todas as páginas de item** (§7 a §14). Barra de topo, vidro e comandos são os da tab App §1, §4 e §5. Cabeça · peça na moldura · comandos em dois andares (a barra de comandos ocupa a largura toda do painel) · painel de texto · barra de itens.
+- **Comporta-se:** a mesma página para os 6 tipos de registo (foto, vídeo, áudio, 3D, 360, animação); «Então e agora» é uma foto com a segunda imagem (MD-247, 475). Passar de item não sai da página; cada um guarda o ponto, o scroll e o tempo, só na sessão. Os tempos só se mostram ao arrastar (MD-586). Ao sair com som a tocar, o Mini guarda o som e volta ao mesmo ponto.
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| Uma só página para os 6 tipos (picture · video · audio · model · panorama · animation; then&now é picture com `now`) | ✓ | `MediaItemPage` + `KindCommandsRule`; prints md-06..12; `MediaKindsRule.ThenNow` | MD-247, 475 |
+| Cabeça: ✕ · nome · ⊞ (on the wall) · ‹; discos M (44 pt) | ✓ | `view.Bar.SetDiscs("m")`; print | MD-577, 569 |
+| Sob o título: caminho «Home › lugar › Media» a partir do 3.º nível; tipo · data só na 1.ª linha do painel | ~ | `MediaItemPage.LineOf()` põe tipo · data como subtítulo da barra; md-06 e md-13 mostram «Photo · 1662», os outros o caminho; o painel repete tipo · data | MD-567, 554, 572 |
+| Peça na moldura `TsMediaFrame`, nunca mais achatada que 2:1, altura máxima `--ts-media-stage-tallest` | ✓ | `ItemFrameRule`, `ItemFrameRuleTests`; print (foto larga enche, alta usa a altura) | MD-614, 616 |
+| Comandos em dois andares (andar do tipo + barra base de «slots») | ✓ | `TsCommandRows`, `KindCommandsRule`, `KindCommandsRuleTests` | MD-475, 230, 524 |
+| Barra de comandos à largura toda do painel (`TsCommandRows.Fill`) | ✓ | `MediaItemPage.cs:104`; print: pílula larga; a foto tem 1 só botão (◉) e fica quase vazia | dev 21 Dez |
+| Slots base: Animate · Compose · On the wall (CTA dourado) · Full / Step in (360), com ícones animados | ✓ | `CommonSlotsRule`, `button.Animate(…)`; GS IP `Full_ShowsItsCommands…`; só prova estática | MD-341, 475, 626 |
+| Painel de texto: cabeça fina com pega e ⌄; título, texto, crédito, About, «On its tiles», «In this picture · N» | ✓ | `MediaItemPanel`; IP `AnItemsAboutBlocks_ShowInItsPanel`; prints | MD-478..489, 579, 631 |
+| «How we know ›» escondido até haver sobreposição | ✓ | `MediaItemPanel` | MD-690 |
+| Barra de itens `TsItemBar` (miniaturas, «n of N»); deslizar abre o seguinte | ✓ | IP `ASwipeOnTheItemBar_OpensTheNextItem_AndBackGoesOnePageBack` | MD-475, 520 |
+| Passar de item não sai da página; cada item guarda ponto, scroll e tempo (só sessão) | ✓ | `MediaItemState`, `MediaItemState.Copy`; IP acima | MD-528, 516, 111 |
+| O visitante volta a encontrar velocidade, legendas e ecrã ou parede como deixou, entre visitas | ✗ | não existe registo de escolhas: `AppMediaHost` só guarda `place.last` na sessão (`AppMediaHost.cs:307-333`); é o gap M1, dono = Settings | MD-651..654, 670 |
+| Mini-reprodutor ao sair com som; sobe e volta ao mesmo ponto | ✓ | IT `LeavingWhilePlaying_TheMiniHoldsTheSound_AndUpBringsThePageBackAtTheSamePoint` | MD-590, 569 |
+| Ecrã inteiro: comandos escondem-se e um toque traz de volta; ⌃ | ✓ | `FullViewRule`; IP `Full_ShowsItsCommands_HidesThem_AndATouchBringsThemBack` | MD-595, 523 |
+| Palavras do item num ficheiro próprio | ✓ | `Media/Runtime/Words/Media.words.json` (90 chaves `md_*`) | MD-584 |
+| Editor 1.2.9 › Item page: Leaving · 3D stage · Point label · Full controls · Captions · Speeds | ~ | `MediaKitRows.cs:70-79`; Captions e Speeds só ao nível App (falta também a linha 1.2 Buttons › Labels, «When they fit», MD-585); `item.invitations` existe nos dados e na `MediaKitRule` mas sem linha (gap M7); 1.2.6 › Item page não conferida | MD-591, 614 |
+| Dados `places/<id>.json › media` (`MediaRecord`) | ~ | `PlaceMediaSetDataTests`, `MediaRecordDataTests`; não existe `media/<id>.json` | MD-109 |
+| Peças `TsPanelBar` (via `PageView.Bar`), `TsMediaFrame`, `TsCommandRows`, `TsPanel("glass")`, `TsItemBar` | ~ | `MediaItemPage`; o nome antigo era `TsTopBar` | MD-570 |
+| Código `Framework/Media/Runtime/Page/` (`MediaItemPage` 798 linhas, `MediaItemPanel` 541) | ✓ | ficheiros existem; `MediaItemPage.cs` é grande: a ver na revisão de saúde do código; juntar `ElementMediaRule.FrameAspect` do Cartão com `ItemFrameRule` (mesma regra) | — |
+| Look: vidro único, sem cor nem alfa próprios na Média | ✓ | prints nos 4 looks; `KitUseGuardTests` (Media) | dev 21 Dez |
+| Tempos só ao arrastar (sem «0:12 / 0:55» sempre à vista) | ✓ | print md-07 sem tempo; `TimeBar` mostra ao tocar | MD-586 |
+
+- **Peças:** `TsPanelBar`, `TsMediaFrame`, `TsCommandRows`, `TsPanel`, `TsItemBar`, `TsMini`.
+- **Código:** `Framework/Media/Runtime/Page/` (`MediaItemPage`, `MediaItemPanel`), `ItemFrameRule`, `KindCommandsRule`, `CommonSlotsRule`, `FullViewRule`.
 - **Editor:** 1.2.9 › Item page · 1.2.6 › Item page
-- **Dados:** `media/<id>.json`
-- **Prova:** print ao lado deste; `MediaItemPageSceneTests`
+- **Dados:** `places/<id>.json › media`
+- **Settings:** velocidade, legendas, ecrã ou parede e rodar com o telemóvel: chaves `visitor.view.*` do registo único de escolhas (Settings), a página lê «valor do visitante ?? omissão da app»; por registar (M1).
 
-![looks](screens/item-aspeto-looks.jpg)
+**Decidido 21 Dez:** a barra de comandos ocupa a largura toda. As escolhas do visitante pertencem ao dono global das definições, a Média só lê e escreve chaves (M1). Tempos só ao arrastar (MD-586).
+
+**Por decidir:**
+- Q1 · Sob o título: tipo · data (md-06, md-13) ou caminho (md-07 a 12)? Recomendo o caminho só a partir do 3.º nível e tipo · data só no painel: tirar o subtítulo tipo · data da barra.
+- Q2 · A barra a toda a largura deixa uma pílula quase vazia no andar da foto (1 só botão) e no 360. Recomendo aceitar: é o desenho; ou juntar o ◉ à barra base.
+- Q5 · Altura do painel em repouso, e «In this picture» com Parts desligado (MD-618 diz que só com Parts ligado; o md-09 mostra a lista). Recomendo seguir o print atual e corrigir a MD-618.
+- Q7 · Corrigir o nome «7 tipos» para «6 tipos + Então e agora». Recomendo corrigir (já escrito acima).
 
 ### Notas
-> PERGUNTA: por baixo do título o print diz «Video · 0:55»; as decisões põem aí o caminho, e o tipo e a data na 1.ª linha do painel (MD-554/567). Recomendo o caminho: é o que diz ao visitante onde está.
-
-> PERGUNTA: o print mostra «0:12 / 0:55» sempre; a MD-586 diz que os tempos só aparecem ao arrastar. Recomendo só ao arrastar, e o espaço fica para a velocidade e as legendas.
 
 ## 7. Vídeo
-![agora](screens/md-03-item-video.jpg)
+![maqueta](screens/md-03-item-video.jpg)
 
-- **Fica:** linha de capítulos por baixo da imagem; comandos: velocidade, recuar, tocar, avançar, CC.
-- **Comporta-se:** o nome do capítulo aparece 1 s. Ao voltar, pergunta «Continue / From the start» se passaram mais de 5 s e faltar mais de 5 % (MD-662). Capa no segundo 0:05 por omissão (MD-659).
-- **Peças:** `TsTransport`, `TsCommandRows`.
-- **Código:** `Framework/Media/Runtime/Page/``Pieces/`, `SegmentBarRule`, `ChapterRule`
-- **Editor:** 5.1 › Chapters · Transcript · Preview
+![Unity](unity/md-07.jpg)
+
+- **Fica:** linha de capítulos por baixo da imagem; comandos: velocidade, recuar 10, tocar, avançar 10, CC.
+- **Comporta-se:** o nome do capítulo aparece 1 s. As legendas começam ligadas. Ao voltar a um vídeo deixado a meio, pergunta «Continue / From the start» se passaram mais de 5 s e falta mais de 5 % (MD-662); capa no segundo 0:05 por omissão (MD-659); «Começa em» por item (MD-661).
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| Linha de capítulos (segmentos) por baixo da imagem, nomes numerados «1 The river» | ✓ | `SegmentBarRule` + `SegmentBarRuleTests`; IT `ATapOnASegment_SeeksToItsChapter`; print | MD-557, 561 |
+| Comandos: velocidade «1x», ↺10, ▶/❚❚, ↻10, CC (+ ✓ quando ligado) | ✓ | `KindCommandsRule`; IT `Video_PlusAndMinusTenMoveTheTime_OneXStepsTheSpeed_AndCCTogglesTheCaption`; forma Checked em `ButtonStateRule.FormChecked` | MD-587, 594, 607, 475 |
+| Legenda sobre a imagem com CC; ligadas por omissão | ✓ | `item.captions`; IT acima | MD-591 |
+| O nome do capítulo aparece 1 s | ~ | `ShowChapter(…)`; sem teste nomeado nem print; duração não lida | §7 |
+| Painel: «Video · today · 0:55», «CHAPTER 2 OF 4», título, texto | ✓ | print; «today» vem de `MediaWhenRule.HeadDate`, a confirmar | MD-554, 561 |
+| Ao voltar a um vídeo, áudio, animação ou visita 3D/360 deixados a meio: cartão de vidro sobre a média, nada toca até escolher «Continue» (principal) / «From the start» (tonal); só se parou depois de 5 s (ou 5 %) e antes de 95 %; acima de 95 % começa do início; posição por item na fatia `media` (`ts.media.resume.<id>`), limpa por «New visitor»; omissão da app em 1.2.12 › Item page › Ask to continue (Ask · Always go on · Always from the start) | ✗ | sem palavras em `Media.words.json`; só `MediaItemState.At` na sessão (M2) | MD-662, 646, 670 |
+| Capa por tipo: vídeo/animação = um momento (omissão 0:05) ou uma imagem; 3D/360 = a vista de entrada ou uma imagem; `preview` ganha `cover_at` (s); Editor 5.1 › Cover | ✗ | `MediaPreview` só tem `image, from, to` (M2) | MD-659, 670 |
+| «Começa em»: vídeo/animação/áudio = início · a capa · um momento (`start_at`); 3D/360 = a vista de entrada | ✗ | sem campo; Editor 5.1 › Starts at não existe (M2) | MD-661 |
+| Pré-visualização na galeria: vídeo/animação de–até 3–6 s sem som; 3D/360 volta lenta por omissão, ou um caminho de vistas (`preview.path[]`, «+ Add this view») ou uma imagem | ~ | `MediaPreview.from/to`, `VideoPreviewPool`; Editor «Preview» ✓; o caminho de vistas (`preview.path[]`) não existe | MD-660, 698 |
+| Vídeo flutuante ao sair (opção, desligada por omissão) | ✓ | `FloatingVideo`, `item.leaving` | MD-593 |
+| Editor 5.1 › Chapters · Transcript · Preview | ~ | `MediaRecordRows`; faltam Cover e Starts at; o caminho de pré-visualização (MD-660) não existe | MD-659..661 |
+| Dados `chapters`, `preview` | ✓ | `MediaChapter {at, name, part}`, `MediaPreview` | — |
+| Peças `TsTransport`, `TsCommandRows` | ✓ | `VideoPiece`, `ItemPlayback` | — |
+| Código `SegmentBarRule`, `ChapterRule` | ✓ | ficheiros + testes | — |
+
+- **Peças:** `TsTransport`, `TsCommandRows`, `TsSegmentBar`.
+- **Código:** `Framework/Media/Runtime/Page/Pieces/` (`VideoPiece`), `SegmentBarRule`, `ChapterRule`
+- **Editor:** 5.1 › Chapters · Transcript · Preview · (a fazer) Cover · Starts at
 - **Dados:** `chapters`, `preview`
-- **Prova:** print ao lado deste; `MediaItemPageSceneTests`, `MediaItemTimeSceneTests`
+- **Settings:** velocidade e legendas do visitante (`visitor.view.*`); posição por item para «Continue?» na fatia `media` (`ts.media.resume.<id>`), limpa por «New visitor» (MD-662).
+
+**Decidido 21 Dez:** nada novo; M2 (continuar, capa, começa em) fica por fazer.
+
+**Por decidir:** nada.
 
 ### Notas
 
 ## 8. Áudio
-![agora](screens/md-04-item-audio.jpg)
+![maqueta](screens/md-04-item-audio.jpg)
 
-- **Fica:** a mesma página do vídeo; a imagem é o efeito de ondas, uma foto ou um carrossel.
-- **Comporta-se:** chama-se «Words», não «CC». A frase lida fica acesa no painel.
-- **Peças:** `TsTransport`, `TsReadAlong`, `TsVoiceWave`.
-- **Código:** `Framework/Media/Runtime/Page/``Pieces/`, `AudioPictureRule`
+![Unity](unity/md-08.jpg)
+
+- **Fica:** a mesma página do vídeo; a imagem é o efeito de ondas, uma foto, um carrossel ou um vídeo.
+- **Comporta-se:** o botão chama-se «Words», não «CC». A frase lida fica acesa no painel, que a segue quando passa a dobra. Tocar numa linha da transcrição salta lá. Reduzir movimento deixa o efeito parado.
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| Mesma página do vídeo; imagem = efeito de ondas · foto · carrossel · vídeo | ✓ | `AudioPictureRule` + testes; `AudioPiece` (`TsIllustration` anéis + `TsVoiceWave`); print | MD-558, 562, 593 |
+| Botão «Words» (não «CC»); a frase lida fica acesa no painel | ✓ | `KindCommandsRule.Words`; IT `Audio_ATapOnATranscriptLine_SeeksThere_AndThatLineLights`; `TsReadAlong` | MD-591, 596 |
+| Toque numa linha da transcrição salta lá | ✓ | IT acima | MD-596 |
+| O painel segue a linha acesa quando passa a dobra; a transcrição mostra até à acesa | ✓ | `MediaItemPanel` (`LitLine`); `TimeRowsTests` | MD-596 |
+| Em repouso a 1.ª linha do painel mostra o texto inteiro | ✓ | IT `Audio_AtRest_ThePanelsFirstLineShowsWhole` | — |
+| Carrossel muda com o capítulo; sem capítulos divide por igual | ✓ | `AudioPictureRuleTests` | MD-562 |
+| Velocidades «Narration · Wide · Off» (`item.speeds`) | ✓ | `AudioSpeedRule` (via `CardAudio`), linha `item-speeds` | MD-587, 591 |
+| Reduzir movimento = efeito parado | ✓ | `AudioPictureRule` | MD-558 |
+| Editor 5.1 › Image of the audio · Transcript | ✓ | `MediaRecordRows` image-of-the-audio, transcript | MD-558 |
+| Dados: registo do áudio | ✓ | `MediaRecord.audio_picture`, `transcript`, `transcript_by_language` | — |
+| Peças `TsTransport`, `TsReadAlong`, `TsVoiceWave` | ✓ | idem | — |
+| Retomar / «Continue?» | ✗ | como o §7 (M2) | MD-646, 662 |
+
+- **Peças:** `TsTransport`, `TsReadAlong`, `TsVoiceWave`, `TsIllustration`.
+- **Código:** `Framework/Media/Runtime/Page/Pieces/` (`AudioPiece`), `AudioPictureRule`, `AudioSpeedRule`
 - **Editor:** 5.1 › Image of the audio · Transcript
-- **Dados:** registo do áudio
-- **Prova:** print ao lado deste; `MediaItemPageSceneTests`
+- **Dados:** registo do áudio (`audio_picture`, `transcript`)
+- **Settings:** velocidade e «Words» do visitante (`visitor.view.*`).
+
+**Decidido 21 Dez:** nada novo.
+
+**Por decidir:** nada.
 
 ### Notas
 
 ## 9. 3D
-![agora](screens/md-05-item-3d.jpg)
+![maqueta](screens/md-05-item-3d.jpg)
 
-- **Fica:** modelo num palco; «Parts» e «Tour» na linha de cima.
-- **Comporta-se:** um dedo roda, dois aproximam. Cada parte tem um disco com número e cor; a lista no painel usa os mesmos (MD-663).
-- **Peças:** `TsPointMarker`, `TsDemoHand`.
-- **Código:** `Framework/Media/Runtime/Page/``Pieces/ModelPiece`, `PartsOverlayRule`, `ModelTourRule`
+![Unity](unity/md-09.jpg)
+
+- **Fica:** modelo num palco 4:3 com vidro ver-através ou sólido; «Parts · 4» e «Tour · 4» na linha de cima; «Drag to turn» como botão de vidro.
+- **Comporta-se:** um dedo roda, dois aproximam, a roda do rato faz zoom, toque duplo = vista de entrada. Cada parte tem um disco com número e cor; a lista no painel usa os mesmos (MD-663). A visita guiada percorre os passos com as palavras do painel e acaba.
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| Modelo num palco 4:3 (`--md-model-aspect`), vidro ver-através ou sólido (`item.stage_3d`) | ✓ | `ModelPiece`; IV `ADragTurnsTheModel…`; print | MD-614 |
+| «Drag to turn» = botão de vidro com glifo `turn3d` (só glifo em Full) | ✓ | `ModelPiece.Hint` (`md_drag_to_turn`); print (`TsDemoHand` não é usado na página do item) | MD-614 |
+| Linha de cima «Parts · 4» «Tour · 4» (botões com forma ligada) | ✓ | `KindCommandsRule.Parts/Tour`; `PartsKey/TourKey` `FormChecked`; print | MD-614, 607 |
+| Um dedo roda, dois aproximam, roda do rato faz zoom, toque duplo = vista de entrada | ✓ | IV `ADragTurnsTheModel_NeverTheItem_TheWheelZooms_ADoubleTapIsTheEntryView`; `TurntableRule` | MD-14, 611 |
+| Cada parte = disco com número e cor; a lista no painel usa os mesmos | ✓ | `PartsOverlayRule` + testes; IV `Parts_PaintsAndNamesEveryPart_ATapOnOneChoosesIt_ThePanelSaysIt`; print | MD-612, 647, 663 |
+| Cor do ponto automática pela ordem, com escolha no Editor (`MediaPoint.color`) | ✗ | `MediaPoint` não tem `color`, só `MediaPart.color` (M4) | MD-663 |
+| Lista «In this picture» / partes só com Parts ligado | ~ | o md-09 mostra a lista com Parts desligado; a MD-618 diz o contrário (ver Q5, §6) | MD-618 |
+| Visita (Tour): passos com as palavras do painel, acaba | ✓ | IV `Tour_StepsThroughItsStops_WithThePanelsWords_AndEnds`; `ModelTourRule` | MD-14, 495 |
+| Retomar a visita guiada deixada a meio | ✗ | sem estado de visita guardado (M2) | MD-646, 662, 670 |
+| Pontos do modelo (`at`/`part`) = `TsPointMarker` no palco, escondidos atrás do modelo; toque = `PointTapRule` | ✓ | IV `ThreeD_ItsPoints_AreMarkersOnTheModel_ATapRaisesItsEntry` | MD-619 |
+| A luz do palco roda com quem olha | ✓ | `IPreviewParts.ViewerLight`; print | MD-615 |
+| Linha base: Animate · Compose · On the wall · Full | ✓ | print | MD-341 |
+| Convites no painel («On its tiles», «Make it yours») e `item.invitations` | ~ | `InviteBlocksRule` + testes; «Make it yours» da maqueta sem print | MD-L2 |
+| Editor 5.1 › 3D model (Entry view · Parts · Tour) · 1.2.9 › 3D stage | ✓ | `MediaModelPanoramaRows`; `item-3d-stage` | — |
+| Dados `model` | ✓ | `MediaModel {entry_view, size_m, stands, parts, points, tour}` | — |
+| Realce de partes com a moldura de câmara na cor da parte | ~ | `TsShowFrame` existe (`PicturePiece`); no 3D só discos, tinta e fantasma (`PartsOverlayRule`) | MD-667, 671 |
+| Modo de realce por item (`points_look`): Automático (3D tinta + fantasma; nos outros contorno de 3,5 pt na cor com halo branco, ≥ 3:1) · Contorno · Sombra fora · Holofote · Tinta · Brilho (pulsa 2 vezes e pára; Reduzir movimento = parado) · Levantar (só fotos); omissão em 1.2.12 › Item page › Points look; os cantos dourados ficam só para o «mostrar» do Guia | ✗ | sem campo nem linha de Editor (M5) | MD-647, 665 |
+
+- **Peças:** `TsPointMarker`, `TsShowFrame`, `TsCommandRows`.
+- **Código:** `Framework/Media/Runtime/Page/Pieces/` (`ModelPiece`), `PartsOverlayRule`, `ModelTourRule`, `TurntableRule` (uma só sensibilidade do arrasto: `ModelTurntableBlockView.DegreesPerPixel` e `ModelPiece.DegreesPerUnit` apontam para `TurntableRule.DegreesPerPoint` = 0,3)
 - **Editor:** 5.1 › 3D model (Entry view · Parts · Tour) · 1.2.9 › 3D stage
 - **Dados:** `model`
-- **Prova:** print ao lado deste; `MediaItemPageSceneTests`
+- **Settings:** posição da visita guiada (`ts.media.resume.<id>`).
+
+**Decidido 21 Dez:** nada novo. `points_look` e cor por ponto (M4, M5) por fazer.
+
+**Por decidir:**
+- Q4 · Quais modos de `points_look`? Realce dos pontos **na imagem ou no modelo 3D da página do item, não na parede**. Recomendo só Automático + Contorno + Brilho.
 
 ### Notas
 
 ## 10. 360°
-![agora](screens/md-06-item-360.jpg)
+![maqueta](screens/md-06-item-360.jpg)
 
-- **Fica:** janela com a sala; «Turn with the phone»; etiquetas para as salas ao lado.
-- **Comporta-se:** o botão Plan abre a planta pequena, com a sala e a direção do olhar (MD-655 a 658). «Step in» passa a ecrã inteiro. O tour também se retoma onde ficou.
-- **Peças:** `TsPointMarker`, `TsIconButton`.
-- **Código:** `Framework/Media/Runtime/Page/``Pieces/`, `PanoramaGroupRule`, `PanoramaPlanRule`
-- **Editor:** 5.1 › 360 view (Name · Group · Order · North)
-- **Dados:** `panorama`
-- **Prova:** print ao lado deste; `MediaItemPageSceneTests`
+![Unity](unity/md-10.jpg)
+
+- **Fica:** janela com a sala, nunca preta; «Turn with the phone»; etiquetas para as salas ao lado; mini-planta em baixo à esquerda com a bússola e o cone do olhar.
+- **Comporta-se:** arrastar olha, pinça é o campo de visão, toque duplo volta à vista de entrada. «Step in» passa a ecrã inteiro. Decidido e por fazer: o botão «Plan» é o primeiro da linha, começa ligado, fica lembrado, e abre a planta pequena com a sala e a direção do olhar (MD-642, 655 a 657); sem planta o botão não aparece. O tour também se retoma onde ficou.
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| Janela sobre o vidro do palco (`--md-pano-aspect`), nunca preta | ✓ | `PanoramaPiece`; print | MD-616 |
+| Arrastar olha, pinça = campo de visão, toque duplo = vista de entrada | ✓ | IV `ThreeSixty_InAWindow_ADragLooksAround…` | MD-616 |
+| «Turn with the phone» (botão com rótulo; ligado ✓) + giroscópio | ✓ | `TurnKey` `FormChecked`; IV `TurnWithThePhone_ASimulatedSensorTurnsTheView_StepInIsFull`; `PanoramaGyroRule`; print: pílula larga com o botão à esquerda | MD-616, 607 |
+| Etiquetas para as salas ao lado («Chapel ›») | ✓ | `MediaLink`; IV `ThreeSixty_APointRaisesItsText_ThePathPointGoesToItsView`; print | MD-14, 619 |
+| Pontos do 360 com número (miniaturas recortadas na direção) | ✓ | `MediaPointRule`; print | MD-619 |
+| «Step in» passa a ecrã inteiro | ✓ | `CommonSlotsRule.StepIn`; IV acima | §10 |
+| Botão «Plan» (1.º da linha, Selecionado por omissão, lembrado); sem planta o botão não aparece | ✗ | não há `md_plan`; o canto mostra `TsMiniPlan` sempre (M3a, depende de M1) | MD-642, 655 |
+| Mini-planta em baixo à esquerda: bússola + cone | ✓ | `TsMiniPlan`, `PanoramaPlanRule.Cone`; `MiniPlanViewTests`; print | MD-617 |
+| Planta do autor (`media.plans[] {id, name, image, order}` no lugar, `panorama.on_plan {plan, x, y}`): o vidro em baixo à esquerda mostra a planta com os pontos das vistas e o cone; chips de piso só com 2 ou mais plantas; uma divisão, ala ou praça (4 esquinas) são plantas; uma só vista = bússola; tocar abre a planta grande com nomes; tocar num ponto vai para a vista; escondida no Full | ✗ | nenhum `plans`/`on_plan` nos dados (M3b) | MD-656, 657, 644 |
+| Grupos e ordem de vistas («UPPER FLOOR · 1 OF 5»), norte | ✓ | `PanoramaGroupRule` + testes; `MediaModelPanoramaRows` (name, group, order, north); print | MD-14, 495 |
+| O tour também se retoma onde ficou | ✗ | M2 | MD-646, 670 |
+| `start_heading` sai do bloco e vai para o registo | ✓ | `MediaRecordsMove`; `MediaRecordsMovePanoramaTests` | MD-620 |
+| Print com a planta aberta | ✗ | só depois da planta (M3) | §10 |
+| Editor 5.1 › 360 view (Name · Group · Order · North) | ✓ | linhas ViewName/Group/Order/North/PanoEntry | — |
+| Dados `panorama` | ✓ | `MediaPanorama`; falta `on_plan` | — |
+
+- **Peças:** `TsPointMarker`, `TsMiniPlan`, `TsIconButton`, `TsCommandRows`.
+- **Código:** `Framework/Media/Runtime/Page/Pieces/` (`PanoramaPiece`), `PanoramaGroupRule`, `PanoramaPlanRule`, `PanoramaGyroRule`
+- **Editor:** 5.1 › 360 view (Name · Group · Order · North) · (a fazer) On plan
+- **Dados:** `panorama`; (a fazer) `media.plans[]` e `panorama.on_plan`
+- **Settings:** «Plan» ligado e «rodar com o telemóvel» (`visitor.view.*`); posição do tour (`ts.media.resume.<id>`).
+
+**Decidido 21 Dez:** nada novo; a planta fica em duas fatias: botão + estado lembrado (depende de M1), depois dados + planta.
+
+**Por decidir:** nada.
 
 ### Notas
-> FALTA: um print com a planta aberta.
 
 ## 11. Então e agora
-![agora](screens/md-07-item-then-now.jpg)
+![maqueta](screens/md-07-item-then-now.jpg)
+
+![Unity](unity/md-11.jpg)
 
 - **Fica:** duas imagens com o ano de cada lado; Slide ‖ Fade.
-- **Comporta-se:** arrastar a pega compara. Na parede, deita-se por cima dos azulejos.
+- **Comporta-se:** arrastar a pega compara. Na parede, deita-se por cima dos azulejos (§14). Um só deslizador serve a página do item e o cartão.
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| Duas imagens com o ano de cada lado («1750» · «Today») | ✓ | `ThenNowPiece` (`TsCompare`); print | MD-110 |
+| Slide ‖ Fade (`TsSegmented`) | ✓ | `SlideFade`; `ThenNowRule` | MD-110, 581 |
+| Arrastar a pega compara | ✓ | `TsCompare`; sem teste nomeado nas três suites do item | MD-110 |
+| Botão «ver através» na linha do antes e agora | ~ | `KindCommandsRule` põe `[slide_fade, see_through]`; a maqueta não o mostra (Q3) | MD-230 |
+| Na parede, deita-se por cima dos azulejos | n/a | é do §14 (bloco C) | MD-15, 575 |
+| Um só deslizador entre a página do item e o cartão | ✓ | `ThenNowRule` | MD-581 |
+| Editor 5.1 › Now (then & now) | ✓ | `MediaRecordRows` P + «now» | MD-110 |
+| Dados: registo com as duas imagens (`then_now.now`) | ✓ | `MediaThenNow {now, …}` | — |
+| Ícone «antes e agora» na barra de itens sai minúsculo (glifo de dados) | ~ | por corrigir no kit (U-MD6b parte 2) | MD-577 |
+| Prova própria do then&now em teste | ~ | só prints (`Prints_*`) e `MediaItemPageSceneTests` genérico; sem teste «Compare» nomeado | M6 |
+
 - **Peças:** `TsCompare`, `TsSegmented`.
-- **Código:** `Framework/Media/Runtime/Page/``Pieces/`
+- **Código:** `Framework/Media/Runtime/Page/Pieces/` (`ThenNowPiece`), `ThenNowRule`
 - **Editor:** 5.1 › Now (then & now)
-- **Dados:** registo com as duas imagens
-- **Prova:** print ao lado deste; `MediaItemPageSceneTests`
+- **Dados:** `then_now.now` no registo
+- **Settings:** —
+
+**Decidido 21 Dez:** nada novo.
+
+**Por decidir:**
+- Q3 · «Ver através» no então-e-agora (e na foto): a maqueta não o mostra. Recomendo seguir a maqueta: tirar do então-e-agora, manter na foto.
 
 ### Notas
 
 ## 12. Animação
-![agora](screens/md-08-item-animation.jpg)
+![maqueta](screens/md-08-item-animation.jpg)
 
-- **Fica:** a animação toca por cima da mesma imagem; só muda a linha de cima dos comandos.
-- **Comporta-se:** tocar em Animate arranca a primeira e desliza o painel até «Watch it come alive · N» (MD-139/153).
-- **Peças:** `TsAnimatedIcon`, `TsListRow`.
-- **Código:** `Framework/Media/Runtime/Page/`, `AnimationViewRule`
+![Unity](unity/md-12.jpg)
+
+- **Fica:** a animação toca por cima da mesma imagem; só muda a linha de cima dos comandos (barra de tempo + «Style»).
+- **Comporta-se:** tocar em Animate arranca a primeira e desliza o painel até «Watch it come alive · N» (MD-139/153). As luzes e a cor da família Animate ficam para o bloco D (Animate): hoje a imagem fica parada.
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| A animação toca por cima da mesma imagem; só muda a linha de cima: barra de tempo + «Style» | ✓ | `AnimationOverlay`, `AnimationViewRule`; print (▶ + «0:09 / 0:20» + Style); sem pintor o quadro fica parado | MD-116, 139, 588 |
+| Tocar em Animate arranca a 1.ª e desliza o painel até «Watch it come alive · N» | ✓ | IT `Animate_PlaysTheFirstOverThePicture_SwapsTheKindRow_AndScrollsThePanelToTheList`; `animate.scrolls_to_list` | MD-139, 153, 560 |
+| Lista de animações com ▶/❚❚, «Again», loops / «plays once · 1755» | ✓ | `TsListRow` Expanded/Progress; `AnimationViewRule` | MD-559, 589 |
+| Luzes da animação (md-08) | ✗ | adiado: `Painter` sem pintor; bloco D | MD-588, 632 |
+| Ícone Animate animado (6 imagens, 0,9 s) | ✓ | `button.Animate(IconOf(…))` | MD-626 |
+| Selecionado ✓ no Animate | ✓ | `slot.Strong = AnimateSelected`, `FormChecked` | MD-607 |
+| Cor da família `animate` (`--ts-family-animate`) e barra | ✗ | adiada ao bloco D: uma família nova precisa do token e das 6 variantes por modo (tema, contraste 3:1); amostrar do md-14 | MD-623, 632 |
+| Editor 1.2.9 › Animate · 5.1 › Animation | ✓ | `animate-plays-first`, `animate-scrolls-to-list`, `animate-filter`, `animate-view`; `AnimateEditorRowsTests` | MD-560 |
+| Dados `animation` | ✓ | `MediaAnimation {base, owner, preset, styles, loops}` | — |
+| Peças `TsListRow`; ícone animado via `TsIconButton.Animate` (`TsAnimatedIcon` não é usado na Média) | ~ | `TsListRow` ✓ | MD-626 |
+
+- **Peças:** `TsListRow`, `TsIconButton.Animate`, `TsTransport`.
+- **Código:** `Framework/Media/Runtime/Page/` (`AnimationOverlay`), `AnimationViewRule`
 - **Editor:** 1.2.9 › Animate · 5.1 › Animation
 - **Dados:** `animation`
-- **Prova:** print ao lado deste; `MediaItemPageSceneTests`
+- **Settings:** —
+
+**Decidido 21 Dez:** nada novo.
+
+**Por decidir:**
+- Q6 · Luzes da animação: bloco D (Animate). Recomendo manter lá.
+- Q8 · Cor da família Animate e pontos no tempo do vídeo/animação (MD-415/437): bloco D. Recomendo manter lá.
 
 ### Notas
 
 ## 13. Foto, pontos e ligações
-![agora](screens/md-16-points-links.jpg)
+![maqueta](screens/md-16-points-links.jpg)
 
-- **Fica:** números na imagem iguais aos do texto; o ponto escolhido enche-se e abre a sua entrada no painel.
-- **Comporta-se:** foto larga enche a moldura; foto alta usa a altura toda. A moldura do ponto tem a cor do ponto quando é o visitante que toca (MD-667). Um ponto pode levar a outro item.
-- **Peças:** `TsPointMarker`, `TsShowFrame`, `TsOpenRow`.
-- **Código:** `PointTapRule`, `MediaPointRule`, `BacklinkRule`
-- **Editor:** 5.1 › Points & links · 1.2.9 › Point label
-- **Dados:** `points`
-- **Prova:** print ao lado deste; `MediaItemPageSceneTests`
+![Unity](unity/md-13.jpg)
+
+- **Fica:** números na imagem iguais aos do texto; o ponto escolhido enche-se e abre a sua entrada no painel; o painel nomeia a ligação pelo nome do ponto, nunca por um id.
+- **Comporta-se:** foto larga enche a moldura; foto alta usa a altura toda. A moldura do ponto tem a cor do ponto quando é o visitante que toca; dourada só quando o Guia mostra (MD-667, 671). Um ponto pode levar a outro item e voltar.
+
+| Funcionalidade | Unity | Prova | Id |
+|---|---|---|---|
+| Números na imagem iguais aos do texto; o escolhido enche-se e abre a sua entrada no painel | ✓ | `TsPointMarker`; IP `APoint_ChoosesIt_AndTheSamePointAgainLetsItGo`; print (② enchido + «2 OF 2 The Torreão») | MD-467, 664 |
+| Foto larga enche a moldura; foto alta usa a altura toda | ✓ | `ItemFrameRule` | MD-614 |
+| Moldura do ponto escolhido na cor do ponto quando toca o visitante; dourada só quando o Guia mostra | ~ | `PicturePiece.Chosen` = `TsShowFrame`; o print mostra a cor de acento do look (sem `MediaPoint.color`, M4) | MD-667, 671 |
+| Um ponto pode levar a outro item (`opens`) e voltar (backlink) | ✓ | `BacklinkRule`, `PointTapRule`; `MediaPointRuleTests` | MD-336, 489 |
+| Ligação cujo destino não existe: nomeia pelo nome do ponto, nunca um id; CTA «See the palace's 11» | ✓ | IP `ComingSoon_NamesTheLinksPoint_NeverAnId_AndItsCtaLandsOnTheGalleryInTheCard`; `short_name` em `PlaceData` (também §23) | MD-523, 689, 605 |
+| Regiões em todos os tipos: caixa na foto; caixa + `time` no vídeo e animação; sítio no 360; nós no 3D | ~ | `MediaPoint.rect/time/at/yaw/pitch`; `RegionRectRule`; caixa na foto ✓; sem prova da marca na barra nem do realce no vídeo | MD-664 |
+| Regiões e cor do ponto: automática pela ordem (paleta MD-612), escolhida no Editor (5.1 › Points & links › Colour · Shown) | ✗ | `MediaPointRows` sem Colour/Shown (M4) | MD-663, 664 |
+| `points_look` por item | ✗ | como no §9 (M5) | MD-665 |
+| Etiqueta do ponto (1.2.9 › Point label) | ✓ | `item-point-label` | — |
+| Editor 5.1 › Points & links (linhas empilhadas) | ~ | `MediaPointRows` (PointsRow, LinkedFromRow); `MediaPointsRowTests`, `MediaPointChecksTests`; por mostrar ao developer | MD-459 |
+| Dados `points` | ✓ | `MediaPoint` | — |
+| Peças `TsPointMarker`, `TsShowFrame`, `TsPictureLink` (a entrada usa-o; `TsOpenRow` não é usado) | ~ | `MediaItemPanel.cs:500` | MD-582 |
+| Pontos no tempo (vídeo/animação) e evento de parte («parte 2» no Mini ou na página) | ✗ | ronda própria (U-MD7b) | MD-415, 437, 11 |
+
+- **Peças:** `TsPointMarker`, `TsShowFrame`, `TsPictureLink`.
+- **Código:** `Framework/Media/Runtime/Rules/` (`PointTapRule`, `MediaPointRule`, `BacklinkRule`, `RegionRectRule`), `Page/Pieces/PicturePiece`
+- **Editor:** 5.1 › Points & links · 1.2.9 › Point label · (a fazer) Colour · Shown · Points look
+- **Dados:** `points` (`MediaPoint`); (a fazer) `color`, `points_look`
+- **Settings:** —
+
+**Decidido 21 Dez:** cor por ponto e `points_look` por fazer (M4, M5); a moldura vale a cor do ponto, não o dourado.
+
+**Por decidir:** nada (ver Q4 no §9).
 
 ### Notas
-> Nota: no print a moldura ainda é dourada. O que vale é a cor do ponto.
 
 ## 14. Item na parede
 ![agora](screens/md-13-item-wall-video.jpg)

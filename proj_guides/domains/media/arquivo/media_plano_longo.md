@@ -14,123 +14,6 @@ Onze prints são novos e integrados (MD-F): md-01, 03..09, 13, 19, 27 (o md-12 f
 
 Os outros ecrãs ficam com o print decidido.
 
-### Página do item (todos os tipos)
-O que vale para md-03..09, 12, 13 e 27:
-- **Uma página para os 7 tipos (MD-247):**
-  - em cima, a cabeça (Panel bar: ✕ · título · caminho · Ecrã ‖ Parede · ⌄/‹);
-  - depois a peça na moldura (`TsMediaFrame`);
-  - depois as duas filas: a linha do tipo, e a barra base de 4 lugares fixos encostados à direita (Animate · Compose · On the wall · Full) (MD-475/476);
-  - por fim o painel (tipo · data, título, crédito curto, texto, pontos, convites).
-- **Carrossel e estado:**
-  - o carrossel muda de item sem sair;
-  - cada nível guarda o estado (ponto, scroll, tempo) e volta como estava (MD-516/545);
-  - o ‹ volta uma página (router, NB-69/85).
-- **IDs comuns:** MD-3, 22, 41, 44, 52, 53, 58, 59, 61, 62, 63, 65, 66, 71, 72, 81, 82, 84, 88, 89, 91, 95, 96, 98, 105, 111, 114, 118, 135, 136, 151, 230, 247, 272, 278, 281, 284, 304, 310, 320, 344, 346, 387, 475, 476, 477, 478, 554
-
-### md-01 · Gallery · screen (Grid)
-![md-01](../screens/md-01-gallery-s.jpg)
-*The place's media in the card: Grid ‖ Timeline + the one filter Field-button, the kinds rail, the grid; no path (level 2).* **(new integrated print, MD-F)**
-- **IDs:** MD-5, 16, 19, 34, 40, 51, 75, 99, 107, 108, 109, 115, 120, 127, 129, 130, 131, 133, 148, 168, 184, 186, 282, 283, 322, 323, 337, 338, 340, 388; other domains NB-95
-- **Parts from other rounds:** filter bar, one line in every format/look (MD18 §3 md18_g_rec); grid, pinch 1-6, audio wide tile (LY-MD ly_gal_s_pl, ly_gal_pinch_s); kinds rail fade (R13 m16_head, MD-322); scroll: line 1 pinned under the compact strip (ly_gal_scroll_s)
-- **Looks + formats:** [ly_gal_s_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_gal_s_pd.jpg) · [ly_gal_s_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_gal_s_yl.jpg) · [ly_gal_s_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_gal_s_yd.jpg) · [ly_gal_s_tp_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_gal_s_tp_pl.jpg) · [ly_gal_s_tl_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_gal_s_tl_pl.jpg) · [ly_gal_s_pl_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_gal_s_pl_pl.jpg)
-- **Editor:** 1.2.12 Media kit › Gallery; 3.1.8 The wall's media; 3.3.4 Media of the place
-
-### md-02 · Gallery · on the wall (dock)
-![md-02](../screens/md-02-gallery-wall.jpg)
-*The same gallery as a dock over the wall: filter + strip at rest, grid when pulled.*
-- **IDs:** MD-214, 215, 235
-- **Parts from other rounds:** dock strip 74 pt + filter (R10 m13_m_*, MD-214); opens taller (440 pt) with the same filter line (R11 MD-235)
-- **Looks + formats:** [ly_gal_w_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_gal_w_pd.jpg) · [ly_gal_w_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_gal_w_yl.jpg) · [ly_gal_w_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_gal_w_yd.jpg) · [ly_gal_w_tp_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_gal_w_tp_pl.jpg) · [ly_gal_w_tl_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_gal_w_tl_pl.jpg) · [ly_gal_w_pl_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_gal_w_pl_pl.jpg)
-- **Editor:** 1.2.12 › Gallery; 4.3 Dock height by family
-
-### md-03 · Item · video
-![md-03](../screens/md-03-item-video.jpg)
-*One item page: Panel bar head with the path, the video, the segment bar, two rows (video row | common base bar), the panel with type · date first.* **(new integrated print, MD-F)**
-- **IDs:** MD-10, 73, 83, 97, 231, 343; other domains NB-79, NB-81, NB-95
-- **+ every item page:** see «Item page (all kinds)» below.
-- **Parts from other rounds:** two rows + Panel bar (MD18 md18_rec_video); path R in the head (AP1b ap1b_head_R_child); type · date → panel 1st line (NB-81, MD-554); segment bar, label 1 s (R11 MD-231); carousel above (R6 MD-135)
-- **Looks + formats:** [ly_is_video_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_video_pd.jpg) · [ly_is_video_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_video_yl.jpg) · [ly_is_video_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_video_yd.jpg) · [ly_is_video_tp_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_video_tp_pl.jpg) · [ly_is_video_tl_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_video_tl_pl.jpg) · [ly_is_video_pl_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_video_pl_pl.jpg)
-- **Editor:** 1.2.12 › Item page; 5.1 a record › Chapters · Transcript
-
-### md-04 · Item · audio
-![md-04](../screens/md-04-item-audio.jpg)
-*Audio = the video page; the picture is the Effect (rings + bars), an image or a carousel; «Words», never «CC».* **(new integrated print, MD-F)**
-- **IDs:** MD-11, 64, 74, 92, 102, 288, 324; other domains NB-81
-- **+ every item page:** see «Item page (all kinds)» below.
-- **Parts from other rounds:** Effect rings + bars (R3 m6_au_playing, MD-324); rows + head (MD18 + AP1b); transcript lit line (MD-11)
-- **Looks + formats:** [ly_is_audio_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_audio_pd.jpg) · [ly_is_audio_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_audio_yl.jpg) · [ly_is_audio_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_audio_yd.jpg)
-- **Editor:** 5.1 › Image of the audio; 1.2.12 › Item page
-
-### md-05 · Item · 3D
-![md-05](../screens/md-05-item-3d.jpg)
-*The model on the stage; the turn glyph (cube in two arrows); Parts · Tour in the kind row.* **(new integrated print, MD-F)**
-- **IDs:** MD-12, 48, 56, 132, 252, 479
-- **+ every item page:** see «Item page (all kinds)» below.
-- **Parts from other rounds:** glyph B, rows (MD18 md18_rec_m3d, MD-479); stage options A-D: A recommended (LY-MD ly_st_*); parts list «On the model» (MD-485)
-- **Looks + formats:** [ly_is_m3d_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_m3d_pd.jpg) · [ly_is_m3d_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_m3d_yl.jpg) · [ly_is_m3d_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_m3d_yd.jpg)
-- **Editor:** 5.1 › 3D (entry view, size, parts, tour); 1.2.12 › Item page › Stage 3D
-
-### md-06 · Item · 360°
-![md-06](../screens/md-06-item-360.jpg)
-*The 360 in a window, «Turn with the phone», views of the same group, the mini-plan cone.* **(new integrated print, MD-F)**
-- **IDs:** MD-14, 254, 345
-- **+ every item page:** see «Item page (all kinds)» below.
-- **Parts from other rounds:** turn with the phone icon (MD-345); rows + head (MD18 + AP1b); screen print (doc final mf_it_pano_s)
-- **Looks + formats:** [ly_is_pano_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_pano_pd.jpg) · [ly_is_pano_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_pano_yl.jpg) · [ly_is_pano_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_pano_yd.jpg)
-- **Editor:** 5.1 › 360 (name, group, order, north, entry view)
-
-### md-07 · Item · then and now
-![md-07](../screens/md-07-item-then-now.jpg)
-*Slide ‖ Fade with the years on both sides; on the wall it lays over the tiles.* **(new integrated print, MD-F)**
-- **IDs:** MD-110, 216
-- **+ every item page:** see «Item page (all kinds)» below.
-- **Parts from other rounds:** divider with years (R1 09_then_now); screen print (doc final mf_it_then_s)
-- **Looks + formats:** [ly_is_then_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_then_pd.jpg) · [ly_is_then_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_then_yl.jpg) · [ly_is_then_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_then_yd.jpg)
-- **Editor:** 5.1 › Then and now
-
-### md-08 · Item · animation
-![md-08](../screens/md-08-item-animation.jpg)
-*Animate in place: the first plays over the same picture, only the kind row swaps, the panel scrolls to «Watch it come alive · N».* **(new integrated print, MD-F)**
-- **IDs:** MD-79, 116, 119, 138, 139, 140, 153, 154
-- **+ every item page:** see «Item page (all kinds)» below.
-- **Parts from other rounds:** Animate in place, list in the panel (R7 m10_a_play, MD-139/153); rows + head (MD18 + AP1b)
-- **Looks + formats:** [ly_is_anim_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_anim_pd.jpg) · [ly_is_anim_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_anim_yl.jpg) · [ly_is_anim_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_anim_yd.jpg)
-- **Editor:** 1.2.12 › Animation view; 5.1 an animation › Effect preset · Loops
-
-### md-09 · Item · wide picture
-![md-09](screens/md-09-item-wide.jpg)
-*A wide picture fills the stage edge to edge; zoom/pan; the same rows.* **(new integrated print, MD-F)**
-- **IDs:** MD-321
-- **+ every item page:** see «Item page (all kinds)» below.
-- **Parts from other rounds:** rows + head (MD18 md18_rec_photo); points on the picture (MD18 §5)
-- **Looks + formats:** [ly_is_wide_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_pd.jpg) · [ly_is_wide_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_yl.jpg) · [ly_is_wide_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_yd.jpg) · [ly_is_wide_tp_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_tp_pl.jpg) · [ly_is_wide_tl_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_tl_pl.jpg) · [ly_is_wide_pl_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_pl_pl.jpg)
-- **Editor:** 5.1 › Points & links
-
-### md-10 · Dock head (every tab)
-![md-10](screens/md-10-dock-head.jpg)
-*The thin dock head: grip zone 12 pt, one 40 pt line; it swaps filters ↔ page commands with a 200 ms cross-fade.*
-- **IDs:** MD-190, 192, 257, 264, 266, 267, 309
-- **Parts from other rounds:** one line in every tab (R13 m16_head); swap 200 ms (MD-309)
-- **Looks + formats:** [ly_dock_300_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_dock_300_pd.jpg) · [ly_dock_300_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_dock_300_yl.jpg) · [ly_dock_300_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_dock_300_yd.jpg)
-- **Editor:** 1.2.8 Page templates › Page in a dock; 4.3 Dock height
-
-### md-11 · Gallery · Timeline
-![md-11](screens/md-11-timeline.jpg)
-*The periods bar (Time domain stops and eras) with the media by date; a period's panel is the About block.*
-- **IDs:** MD-6, 7, 21, 57, 93, 300, 318, 327, 349; other domains TI-06
-- **Parts from other rounds:** periods = Time stops + eras (MD-327/349); period panel = About (MD-339)
-- **Looks + formats:** [ly_tl_s_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_tl_s_pd.jpg) · [ly_tl_s_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_tl_s_yl.jpg) · [ly_tl_s_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_tl_s_yd.jpg)
-- **Editor:** 1.2.12 › Gallery › Timeline; 8.2 Terms (eras)
-
-### md-12 · Item · photo (tall)
-![md-12](screens/md-12-item-photo.jpg)
-*The base item page: a tall photo grows to the stage height, the rest filled by itself; See through, Animate, Compose, On the wall, Full. (MD18 print; head path + type · date in the panel as on md-03..09; the Lab copy has no tall-photo item, so no MD-F print.)*
-- **IDs:** MD-42, 43, 60, 100, 101, 233, 253
-- **+ every item page:** see «Item page (all kinds)» below.
-- **Parts from other rounds:** tall frame (MD-321, R6 m9_k_tall); rows + Panel bar (MD18 md18_rec_photo); path + panel 1st line (AP1b, MD-554); credit line under the title (MD-320)
-- **Looks + formats:** [ly_is_wide_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_pd.jpg) · [ly_is_wide_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_yl.jpg) · [ly_is_wide_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_yd.jpg) · [ly_is_wide_tp_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_tp_pl.jpg) · [ly_is_wide_tl_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_tl_pl.jpg) · [ly_is_wide_pl_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_is_wide_pl_pl.jpg)
-- **Editor:** 1.2.12 › Item page; 5.1 a record
-
 ### md-13 · Item on the wall · video
 ![md-13](../screens/md-13-item-wall-video.jpg)
 *The video laid on the tiles; time line on the piece's edge; the capsule of commands under the piece; the dock below.* **(new integrated print, MD-F)**
@@ -155,13 +38,6 @@ O que vale para md-03..09, 12, 13 e 27:
 - **Parts from other rounds:** About · Stories · Games on one skeleton (R13 m16_abt_w, m16_sto_w, m16_gam_w); guide in About (MD19 md19_about)
 - **Looks + formats:** [ly_abt_w_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_abt_w_pd.jpg) · [ly_abt_w_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_abt_w_yl.jpg) · [ly_abt_w_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_abt_w_yd.jpg)
 - **Editor:** 4.x card blocks (DC); 1.2.8 › Page in a dock
-
-### md-16 · Points and links
-![md-16](../screens/md-16-points-links.jpg)
-*A point's number goes Selected and the panel goes to its entry; a point can open any show address.*
-- **IDs:** MD-403, 404, 405, 406, 407, 412, 414, 415, 484, 485
-- **Parts from other rounds:** one «point with link» type (MD17 md17_A, MD-403); tap → panel to the entry (MD18 §5 md18_p_rec, MD-484/485); in the world (md18_p_world)
-- **Editor:** 5.1 › Points & links (N); 9.6 Broken links; 1.2.4 › Point marker
 
 ### md-17 · Not found («not there yet»)
 ![md-17](../screens/md-17-not-found.jpg)
@@ -199,13 +75,6 @@ O que vale para md-03..09, 12, 13 e 27:
 - **Parts from other rounds:** help + count pill (R11 m14_help_2, MD-240..242); steps 1-4 (ly_help1..4)
 - **Looks + formats:** [ly_help3_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_help3_pd.jpg) · [ly_help3_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_help3_yl.jpg) · [ly_help3_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_help3_yd.jpg) · [ly_help3_tp_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_help3_tp_pl.jpg) · [ly_help3_tl_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_help3_tl_pl.jpg) · [ly_help3_pl_pl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_help3_pl_pl.jpg)
 - **Editor:** GuidanceCatalog (M5)
-
-### md-22 · Filters open
-![md-22](screens/md-22-filters-open.jpg)
-*One panel that includes the top line: kinds, periods, order.*
-- **IDs:** MD-103, 128, 134, 147, 149, 150, 166, 167, 185, 480, 481
-- **Parts from other rounds:** one panel with the top line (MD18 §3, MD-481); earlier panel (R9 m12_f_open)
-- **Editor:** 1.2.12 › Gallery › Filters
 
 ### md-23 · Full view and See through
 ![md-23](../screens/md-23-full-see-through.jpg)
@@ -247,14 +116,6 @@ O que vale para md-03..09, 12, 13 e 27:
 - **Parts from other rounds:** floats over the ring (R11 m14_it_m3d_w); world print (doc final mf_it_m3d_w); glyph (MD-479)
 - **Looks + formats:** [ly_iw_m3d_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_iw_m3d_pd.jpg) · [ly_iw_m3d_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_iw_m3d_yl.jpg) · [ly_iw_m3d_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_iw_m3d_yd.jpg)
 - **Editor:** 5.1 › 3D › stands, size
-
-### md-28 · The dock that shrinks
-![md-28](../screens/md-28-dock-shrink.jpg)
-*The dock gallery goes 4 columns → 3 → a strip as the dock gets lower; the visitor's pinch wins.*
-- **IDs:** MD-248, 268, 271, 280
-- **Parts from other rounds:** 440 / 300 / strip (R12 m15_low_*); pinch in both places (MD-280)
-- **Looks + formats:** [ly_dock_strip_pd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_dock_strip_pd.jpg) · [ly_dock_strip_yl](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_dock_strip_yl.jpg) · [ly_dock_strip_yd](../../../_4.2_TileStories_Lab/design_review/md2_media/ly_dock_strip_yd.jpg)
-- **Editor:** 1.2.12 › Breakpoints
 
 ### md-29 · The wall playing (head line)
 ![md-29](../screens/md-29-wall-playing.jpg)

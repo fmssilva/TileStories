@@ -124,43 +124,6 @@ flowchart LR
 ## 5. Recomendado integrado + variações
 Cada peça: **Design · Editor · Código · Dados**. Camadas de dados: framework → app (`Apps/<App>/Data/app/…`) → parede/lugar (`Data/…`, `places/<id>.json`) → visitante.
 
-### 5.1 A secção Média (mosaico + Timeline + filtros)
-- **Design:** DC-24 mantém-se (mosaico, Then & now, 3D, 360) + interruptor na cabeça da Galeria **Mosaic ‖ Timeline** (Segmented da tab App); filtros chips: tipo (só ≥ 2 tipos, DC-24) + **When** (as paragens do eixo Years presentes na média); a Timeline só com ≥ 3 registos com data.
-- **Editor:** 5.2 › Media elements › Presentation: «Views» (Mosaic + Timeline · Mosaic only), «Filters» (Kind · When · Off); a ordem do mosaico continua 3.3.4/3.3.6.
-- **Código:** Lab `media/gallery.js` (mosaico) + novo `media/timeline.js`; Unity GalleryBlockView + `GalleryOrderRule` (já ordena por Depicts).
-- **Dados:** framework defaults das opções; app `media_looks` (views, filters); lugar `places/<id>.json › media[]` (DC-34); visitante: a última vista escolhida.
-
-### 5.2 A Timeline (elemento único da tab App)
-- **Design:** vertical (telemóvel ao alto): faixas de época = paragens do eixo Years da parede (ex. c. 1500 · 1580s · 1755 · today), cada média uma miniatura no seu ano (fotos, vídeos, áudios, 3D com «3 lives»); **rolar a Timeline move o relógio da parede** e a parede muda por trás do Media glass (o wow RA); chip «In 1755 ×» (time-card) volta a casa; tocar miniatura → visualizador; Depicts incerto («c. 1700») = traço em vez de ponto.
-- **Editor:** 1.2.3 Elements › **Timeline** (o elemento: Rail · Cards · Vertical, já do bloco Stories); 3.1.4 The wall's time (os eixos, já); 5.1 › registo › Depicts (já).
-- **Código:** Lab um só componente `card/blocks.js` timeline rail → extraído para elemento lido também por `media/timeline.js`; fonte `galleryByDate` (`time-play-plan.js`); relógio `time-control.js` setTime. Unity: elemento Timeline em `Card/Runtime/Elements/` + `GalleryOrderRule`, `DepictsRule`, `TimeState`.
-- **Dados:** registo `depicts` (já); eixos `D.wall.time` (já); nada novo no lugar; visitante: nada (o relógio é da visita).
-- **Variação B:** faixa horizontal por baixo do mosaico (TimelineJS) — porquê não: em retrato cabe ~4 anos; não move a parede com o polegar.
-
-### 5.3 O visualizador (foto · vídeo · áudio · antes/depois)
-- **Design comum:** fundo Media glass; barra de cima em placa (✕, nome do lugar, «3 of 9»); média na moldura; placa de baixo: legenda + crédito + ano (chip → Timeline) + ações **Find it on the wall · Ask Azu · Where it was taken**; faixa de miniaturas (DC-28); deslizar = seguinte.
-- **Foto:** pinça/zoom (ZoomPanSurface), etiqueta de reconstituição → «How we know» (já); **Lay it on the wall**: a foto pousa sobre a câmara no sítio da parede, slider de fade (refotografia).
-- **Vídeo:** barra com **capítulos em segmentos** + título ao arrastar; legendas ligadas; ±10 s; lista de capítulos numa folha; **PiP → Mini** ao fechar (o Mini segura, DC-29).
-- **Áudio:** capa + capítulos em lista (DC-15/29) + **transcrição sincronizada** (toca numa linha → salta); cada capítulo com `part` acende essa parte da parede enquanto fala; Mini segura ao sair.
-- **Antes e agora:** divisor (compare.js) + modo fade; anos dos dois lados (Depicts); «On the wall» (já, Then & now na parede).
-- **Editor:** 4.6 «Media viewer» (DC-28: Shown, palavras); 5.2 Presentation: Captions (já), Video tap (já), Speed (já), novo «Transcript» (On · Off), «Lay it on the wall» (On · Off); 5.1 registo › Chapters, Transcript, Spot taken.
-- **Código:** Lab novo `media/viewer.js` (sai `viewerScreen` de gallery.js; vídeo e áudio entram) + `media.css` sem «always dark»; Unity `PictureViewer` → `MediaViewer` (lê CardVideoService, CardAudioService, AudioScrubber).
-- **Dados:** registo + `chapters[] {t, title, part?}` (DC-34) + `transcript` (ficheiro .vtt, novo) + `spot {lat, lon, heading}` (novo); visitante: capítulos ouvidos, legendas on/off, posição de reprodução.
-
-### 5.4 3D sobre a câmara, pontos, divisões, tempo
-- **Design:** o modelo desenha-se **sobre a câmara** (sem palco escuro), sombra de contacto; pontos numerados com média + «Tour the model · N stops» (DC-30); botão **Rooms** → corte dollhouse com nomes das divisões e seletor de piso; tocar divisão → voo + fade para o 360 dela; **3 lives**: o modelo no relógio da parede (`time-journey.js`) com o mesmo controlo do tempo; «Stand it on the wall» (já, model on wall via world container).
-- **Editor:** 3.3.6 › 3D Model: Media inside (DC-30), Tour, **Rooms** (lista: nome, nó do modelo, piso, 360), **Through time** (fases: paragem do eixo → variante/nó); 5.2 Visitor may turn/zoom (já).
-- **Código:** Lab `media/model.js` + novo `media/rooms.js`; Unity ModelTurntableBlockView + CardPreviewStage (limpeza transparente) + novas regras puras `RoomsRule` (divisão ↔ nó ↔ 360), fases lidas de `TimeState`.
-- **Dados:** registo do modelo; bloco `model_3d`: `points[]` (DC-34), `rooms[] {id, name, node, floor, pano}`, `phases[] {stop, node}`.
-- **Variação B:** 3D só de pé na parede (world container) — porquê não por omissão: obriga a parede à vista e ancoragem; fica como ação.
-
-### 5.5 360 por divisão
-- **Design:** **janela** com câmara à volta; giroscópio «magic window» (DeviceAttitude) + arrastar; mini-planta no canto com **cone de vista**; hotspots para divisões vizinhas e média; «Step in» = janela cresce a ecrã inteiro com rebordo fino de câmara; entrada com planeta pequeno (opção, Reduzir movimento: sem); chip de data quando há 360 antigo e novo da mesma divisão.
-- **Editor:** 3.3.6 › 360 Panorama: Links (para divisão | média, yaw/pitch), North, Room; 5.2: «Turn with the phone» (On · Off), «Little planet intro» (Off por omissão).
-- **Código:** Lab `media/panorama.js`; Unity PanoramaBlockView + DeviceAttitude; regra `PanoLinkRule`.
-- **Dados:** bloco `panorama_360`: `room`, `north`, `links[] {to, yaw, pitch}`; visitante: divisões visitadas.
-- **Variação B:** ecrã inteiro logo à entrada — porquê não: perde-se a sensação RA; fica «Step in».
-
 ### 5.6 A zona no mapa da parede
 - **Design:** no 3D, afastar (pinça) ou **See the area**: o edifício encolhe e a zona (prédios OSM extrudidos, `geo-rise`) sobe dos azulejos/da mesa; «You are here» (geo-way); **pinos de média onde foi tirada** com cone de direção; tocar pino → a foto voa para o visualizador; planta de 1650 por cima (geo-oldmap) e o relógio da parede (cidade cresce, `time-wall.js`); tocar o edifício volta ao 3D.
 - **Editor:** 1.3.6 Today's city (já) · 3.1.7 Georeference (já) · 5.2 Map layer looks (já) · 3.3.6 › 3D Model › «Show the area» (On · Off) · 5.1 › Spot taken.
