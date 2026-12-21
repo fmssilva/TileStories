@@ -16,6 +16,13 @@ Look: n/a
 - Read: tools/ctx.py + tools/ctx_spec.md, .clinerules/10-structure.md, proj_guides/__AI_worker.md §1, proj_guides/domains/app-tab/kit.md, skill editor-rows, DOMAINS.md, one domain doc section (`_media.md` §6) as the example consumer.
 - Restrictions: Python stdlib only for any proposed tool; every level has a byte budget; generated from disk or checked against it (never a hand list that goes stale).
 
+## Developer on the proposal (21 Dec, evening) → input of the build round
+- Go for B on top of A (pending his final yes in chat).
+- Folder and node lines (non-leaf): they have no header to read from. Recommendation to build: one registry per domain (today's `notes.tsv`, made correct), checked by the tool (a folder with no line or a line for a gone folder = red); no README per folder (42 more files and .meta noise in Assets).
+- Length: understanding beats saving tokens. Leaf (file) = 1 line ≤ 12 words; folder / Editor node / kit level = what it holds + what does NOT go there (≤ 40 words); domain L1 = a short paragraph.
+- Round context file: made automatically, never by hand: `ctx.py --round <id>` reads the round file's Pack lines (doc section → feature rows → owner ids) and writes `TestEvidence/rounds/<id>/context.md`; the Architect runs it when writing the round file; round_check fails if the round file is newer than it.
+- Planning is not limited by the pack: in the plan stage the agent reads L0, L1 of its domain and of the App tab in full, and may descend freely (A); the pack is the floor, not the ceiling. The plan lists the nodes it read and any owner it found missing from the pack (= a question).
+
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|

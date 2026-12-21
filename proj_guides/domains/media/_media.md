@@ -31,13 +31,15 @@ Cada ronda: o que faz, as secções e as imagens a abrir (com **ver aqui**), e o
 
 **Decisões tuas:**
 - Já tomadas: Q1 caminho desde o 3.º nível (Home = 1) · Q2 barra a toda a largura mesmo com 1 botão · Q3 então e agora sem olho · lista de pontos fechada, tocar abre a secção e seleciona o ponto · «Make it yours» no fim do painel · botões sem etiqueta.
-- Por tomar (na paragem): (a) qual bloco do item; (b) que pontos (cor e selecionado).
+- Tomadas na paragem (folhas `b1_options_a/b`, 21 Dez): (a) bloco **a1** (§6, §7); (b) pontos com cor por número, anel de escolhido, moldura dourada, 3D pintado suave (§13, §9). Detalhe em cada secção.
+- Por tomar: o brilho atrás do anel do escolhido, branco ou azul → o agente mostra os dois no print de fecho, recomenda um.
 
 **Passos do agente:**
 1. Folhas de opções (a) e (b), maqueta | 4 looks → **paragem**; o Arquiteto põe-nas na página de revisão; a escolha entra aqui em «Decisões tuas».
-2. Construir o escolhido no esqueleto do item (§6) e aplicar a §7, 9, 11, 13: §11 texto certo e sem olho; §9 e §7 título + «Make it yours» no fim; lista de pontos fechada + toque abre e seleciona; §13 ligação «3D · The palace in 3D»; caminho na barra de topo; cor por ponto + linha do Editor.
-3. Testes em falta (§11 arrastar, §7 nome do capítulo, regiões no tempo, toque no ponto) e linhas de Editor em falta (§6).
-4. Prints md-06, 07, 09, 11, 13 nos 4 looks substituem os de `unity/`; linhas ✗ → ✓ nas tabelas das secções.
+2. Kit primeiro: paleta de 8 cores de categoria no tema (`_app-tab.md`, regras de todos os ecrãs) + moldura dourada universal; folha das 8 cores nos 4 looks com o contraste de cada uma → **paragem curta** (ele escolhe a ver).
+3. Construir o escolhido no esqueleto do item (§6) e aplicar a §7, 9, 11, 13: §11 texto certo e sem olho; §9 e §7 título + «Make it yours» no fim; lista de pontos fechada + toque abre e seleciona; §13 ligação «3D · The palace in 3D»; caminho na barra de topo; cor por ponto + linha do Editor.
+4. Testes em falta (§11 arrastar, §7 nome do capítulo, regiões no tempo, toque no ponto) e linhas de Editor em falta (§6).
+5. Prints md-06, 07, 09, 11, 13 nos 4 looks substituem os de `unity/`; linhas ✗ → ✓ nas tabelas das secções.
 
 | Imagem | Ver aqui |
 |---|---|
@@ -278,7 +280,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Dados:** `places/<id>.json › media`
 - **Settings:** velocidade, legendas, ecrã ou parede e rodar com o telemóvel: chaves `visitor.view.*` do registo único de escolhas (Settings), a página lê «valor do visitante ?? omissão da app»; por registar (M1).
 
-**Decidido 21 Dez:** a barra de comandos ocupa a largura toda, mesmo só com 1 botão (Q2). Barra de topo: o caminho aparece a partir do 3.º nível, contando desde «Home» (Q1); tipo · data só no painel. **Bloco do item** (esqueleto de todas as páginas de item): um só painel de vidro com o palco e os comandos, sem painel intermédio (um contentor que só arruma não pinta nada); a barra dos comandos do item afundada; os botões com o vidro normal; folha com esta proposta e alternativas antes de construir (B1). Botões sem etiqueta (regra do kit, `_app-tab.md`). As escolhas do visitante pertencem ao dono global das definições, a Média só lê e escreve chaves (M1). Tempos só ao arrastar (MD-586).
+**Decidido 21 Dez:** a barra de comandos ocupa a largura toda, mesmo só com 1 botão (Q2). Barra de topo: o caminho aparece a partir do 3.º nível, contando desde «Home» (Q1); tipo · data só no painel. **Bloco do item** (esqueleto de todas as páginas de item): um só painel de vidro com o palco e os comandos, sem painel intermédio (um contentor que só arruma não pinta nada); a barra dos comandos do item afundada; os botões com o vidro normal; escolhida a **a1** (folha `b1_options_a`, 21 Dez): sem painel à volta dos comandos, o andar do item afundado, os botões base no vidro. Botões sem etiqueta (regra do kit, `_app-tab.md`). As escolhas do visitante pertencem ao dono global das definições, a Média só lê e escreve chaves (M1). Tempos só ao arrastar (MD-586).
 
 **Por decidir:** nada.
 
@@ -316,6 +318,8 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Settings:** velocidade e legendas do visitante (`visitor.view.*`); posição por item para «Continue?» na fatia `media` (`ts.media.resume.<id>`), limpa por «New visitor» (MD-662).
 
 **Decidido 21 Dez:** nada novo; M2 (continuar, capa, começa em) fica por fazer.
+
+**Decidido 21 Dez:** entre o vídeo e a barra de comandos não há espaço por omissão; o espaço só aparece quando o autor ou o visitante liga as etiquetas dos capítulos (folha `b1_options_a`, a1).
 
 **Visto no print 21 Dez (a corrigir):** Falta o cartão «Make it yours» da maqueta (visto no print 21 Dez) → B1.
 
@@ -538,11 +542,16 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Dados:** `points` (`MediaPoint`); (a fazer) `color`, `points_look`
 - **Settings:** —
 
-**Decidido 21 Dez:** a lista dos pontos fica fechada; tocar num ponto (na imagem ou na lista) abre a secção desse ponto e seleciona-o na imagem. No fim do painel, o cartão «Make it yours». Realce (substitui `points_look`, Q4): folha de opções com pontos de cores diferentes (o número liga à cor) e o efeito de selecionado (moldura, ou a parte do modelo 3D realçada); ele escolhe a ver (B1).
+**Decidido 21 Dez:** a lista dos pontos fica fechada; tocar num ponto (na imagem ou na lista) abre a secção desse ponto e seleciona-o na imagem. No fim do painel, o cartão «Make it yours». Realce (substitui `points_look`, Q4; escolhido na folha `b1_options_b`, 21 Dez):
+- **Cor por número:** cada ponto tem a cor de categoria do seu número (paleta global, `_app-tab.md` §3); o mesmo número tem a mesma cor no ponto da imagem e na lista. Texto do número sempre branco.
+- **Escolhido:** só o anel azul de escolhido à volta do número, com um brilho por trás um pouco mais forte; sem a placa do chevron.
+- **Moldura:** a moldura do ponto escolhido é sempre a moldura dourada suave da maqueta (cantos), a mesma peça do kit em todo o lado; nunca na cor do ponto.
+- **3D (§9):** a parte escolhida pinta-se com a cor do ponto, transparente e suave, para se verem a textura e as peças por baixo; nunca cor cheia.
+- **Lista:** abrir um número não muda margens nem espaços do texto, do título e do chevron; só se junta o realce à volta da linha escolhida. Podem estar vários abertos; o realce fica só no último tocado.
 
 **Visto no print 21 Dez (a corrigir):** No cartão do ponto 2 falta a ligação «3D · The palace in 3D» → B1.
 
-**Por decidir:** a folha do realce dos pontos (B1).
+**Por decidir:** brilho atrás do anel, branco ou azul (print de fecho da B1).
 
 ### Notas
 

@@ -13,10 +13,13 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 - **Dourado** só em três sítios: CTA, Guia e a indicação do caminho para um lugar (AT-217).
 - **Acento** (o que está escolhido): azul nos dois claros; marfim `#E2D8C6` no Premium escuro; azul-céu `#93B5EE` no Playful escuro (AT-253).
 - **Cores dos grupos** (About, Media, Stories…) têm uma só casa, no tema; iguais na barra, no balão e nos botões (AT-269).
+- **Cores de categoria** (21 Dez): uma paleta global de 8 cores com a maior distância de cor entre elas, para numerar e distinguir coisas (primeiro uso: os pontos da Média); os valores do modo claro valem nos 4 looks; texto sempre branco; cada cor o mais clara e suave que o contraste do texto deixa. Casa: nível 1 do tema (`--ts-surf-category-1..8`), escolhida numa folha de opções.
+- **Moldura do escolhido** (21 Dez): os cantos dourados suaves da maqueta são a moldura universal do que está escolhido numa imagem, foto ou 3D (4.º uso do dourado).
 - **Playful** tem o mesmo vidro e relevo do Premium, com linha à mão a pincel fino em todos os elementos (AT-275). Playful escuro é azul-marinho, nunca roxo.
 - **Azu** é sempre o explorador 3D, também onde um print mostra o azulejo antigo (AT-262).
 - **Texto** a 5:1 ou mais contra o seu próprio fundo, botões, ícones e formas a 3:1, nos 4 looks e nas duas paredes de teste: normal e interior escuro (AT-264, KIT-FIX).
 - **Uma peça por função.** Variante sem uso sai (AT-261).
+- **Desfazer / refazer** (21 Dez): só onde se edita: no runtime, as páginas que criam (Compose e afins), com um padrão partilhado do kit; no Editor offline, o do Editor (`DocumentHistory`). Nunca nas páginas de ver.
 - Código das peças: `Framework/Services/Runtime/Ui/Components/`. Valores: `Theme.default.asset`. O Editor passa a 1.2.1 a 1.2.10 pela ordem dos níveis (AT-270); os números aqui já são os novos.
 
 ## 1. Superfícies
@@ -24,7 +27,7 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 
 - **Fica:** três profundidades: elevado, plano, afundado. Um só vidro (ONE GLASS, 21 Dec): todas as faces (barras, pesquisa, painéis, placas, poços, discos, fichas) são `--ts-surf-glass-tint` a `--ts-surf-glass-a`, sobre uma só cópia desfocada da parede (`--ts-surf-glass-blur`). O passo e a profundidade mudam só a luz, o aro e a sombra, nunca a opacidade (AT-265). As maquetas não decidem a transparência.
 - **Botões sem etiqueta** (21 Dez): por omissão nenhum botão mostra etiqueta, em todo o lado; uma página só a mostra pedindo-a pelo nome, para um caso essencial, e essas exceções ficam no catálogo do kit (U-KIT-CLEAN linha 9).
-- **Cor por papel no Playful** (21 Dez): os balões do On Tap voltam a ter a cor do seu papel (Guia, About, Media, Save), como os botões da barra dentro do cartão; exceção aprovada ao vidro único. Perdeu-se em KIT-U3 (19 Dez); corrige-se no kit (`ButtonStates.Paint`), com folha.
+- **Cor por papel no Playful** (21 Dez): os balões do On Tap e os botões da barra do cartão voltam a ter a cor do seu papel (Guia, About, Media, Save) (confirmado na página, 21 Dez); exceção aprovada ao vidro único. Perdeu-se em KIT-U3 (19 Dez); corrige-se no kit (`ButtonStates.Paint`), com folha.
 - **Contentor que só arruma** (21 Dez): não pinta face nenhuma (transparência total); só as superfícies pintam o vidro, para não somar opacidade.
 - **Vidro opaco:** `--ts-surf-glass-solid` só nos usos listados aqui: o fundo «sólido» do palco de média (`.ts-media-stage--solid`, kit, MD-252) e a tecla escolhida do seletor no Premium (`.ts-segmented__item--on` elevada, 21 Dez: escolhido = cor cheia).
 - **Comporta-se:** uma face dentro de outra sobe um passo: n1 sobre a parede, n2 sobre n1, n3 dentro de um afundado. Há mais dois tons: CTA (Guia) e invertido (aviso).

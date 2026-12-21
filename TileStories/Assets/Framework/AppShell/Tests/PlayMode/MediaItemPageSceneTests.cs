@@ -342,6 +342,52 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_B1Options()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        foreach (string item in new[] { "m_procession", "m_square" })
+                            foreach (string option in MediaB1Options.Blocks)
+                            {
+                                yield return Open(item, false);
+                                yield return CardTestInput.Settle(0.6f);
+                                yield return MediaB1Options.Block(MediaPageMount.Current.Page, option);
+                                yield return MediaB1Options.Shot("a_" + (item == "m_square" ? "video" : "photo") + "_" + option, pair);
+                                Media.Close();
+                                AppScreens.Router.ClosePath();
+                            }
+                        yield return Open("m_procession", false);
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
+                        yield return CardTestInput.Settle(0.4f);
+                        var page = MediaPageMount.Current.Page;
+                        yield return MediaB1Options.Block(page, "a1_proposal");
+                        foreach (string effect in MediaB1Options.Effects)
+                        {
+                            MediaB1Options.PhotoEffect(page.Picture, page.Record.regions[1].rect, effect);
+                            yield return MediaB1Options.Shot("b_photo_" + effect, pair);
+                        }
+                        MediaB1Options.Palette = "family";
+                        MediaB1Options.PhotoEffect(page.Picture, page.Record.regions[1].rect, "frame");
+                        yield return MediaB1Options.Shot("b_photo_frame_family", pair);
+                        MediaB1Options.Palette = "strong";
+                        Media.Close();
+                        AppScreens.Router.ClosePath();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.Settle(0.4f);
+                    }
+                }
+                finally { MediaPagePrints.Leave(Session); }
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_PropMediaInterior([Values("final")] string run)
         {
             MediaPagePrints.Over = MediaPagePrints.Interior;

@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -104,6 +104,7 @@ namespace TileStories.Tests
                 new MediaPoint { id = "p3d001", name = En("The gate's tiles"), text = En("Painted in Lisbon around 1700."), at = new[] { 0.525f, 0.85f, 0.16f } },
                 new MediaPoint { id = "p3d002", name = En("The keystone"), text = En("It holds the whole arch."), part = "p_key", opens = "m:m_procession" },
             };
+            if (_pointOnTheArch) r.model.points[1] = new MediaPoint { id = "p3d002", name = En("The arch"), text = En("The gate the king rode through to the river."), part = "p_lintel" };
             r.model.tour.stops = new List<MediaTourStop>
             {
                 new MediaTourStop { part = "p_step", view = new MediaView { has_view = true, yaw = 0f, pitch = 10f, zoom = 1f } },
@@ -113,6 +114,8 @@ namespace TileStories.Tests
             };
             return r;
         }
+
+        private static bool _pointOnTheArch;
 
         private static readonly string[] Rooms = { "m_room", "m_chapel", "m_hall", "m_stair", "m_gallery" };
 
@@ -403,6 +406,41 @@ namespace TileStories.Tests
             var tex = ScreenCapture.CaptureScreenshotAsTexture();
             try { File.WriteAllBytes(TestEvidence.PathFor(Folder, id + _suffix + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_B1Options()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    _pointOnTheArch = true;
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        yield return Open("m_arch_parts", true);
+                        yield return CardTestInput.Settle(0.6f);
+                        if (Model.Markers[1].resolvedStyle.display == DisplayStyle.Flex)
+                        {
+                            yield return CardTestInput.Tap(Page.panel, Middle(Model.Markers[1]));
+                            yield return CardTestInput.Settle(0.4f);
+                        }
+                        yield return MediaB1Options.Block(ItemPage, "a1_proposal");
+                        foreach (string effect in MediaB1Options.ModelEffects)
+                        {
+                            MediaB1Options.ModelEffect(Model, 2, "p_lintel", new Vector3(0f, 1.25f, 0f), new Vector3(1.3f, 0.3f, 0.3f), effect);
+                            yield return MediaB1Options.Shot("b_3d_" + effect, pair);
+                        }
+                        Media.Close();
+                        AppScreens.Router.ClosePath();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.Settle(0.4f);
+                    }
+                }
+                finally { _pointOnTheArch = false; MediaPagePrints.Leave(Session); }
+            }
         }
 
         [UnityTest, Explicit("prints")]
