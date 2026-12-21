@@ -23,10 +23,11 @@ Cada ronda: o que faz, as secções e as imagens a abrir (com **ver aqui**), e o
 | 1 | U-MD-B1 | §6, 7, 9, 11, 13 | ver abaixo | folhas (a) (b); md-06, 07, 09, 11, 13 | a seguir |
 | 2 | U-MD-A-BUILD | §1–5 | sem data no fim, fio do período, vídeo alto + áudio, decisões do §1–5, `feature_check.py` | md-01, 02, 03 | na fila |
 | 3 | (U-SETTINGS · global) | — | um dono das escolhas do visitante | testes + Editor | por planear |
-| 4 | U-MD-B2 | §7, 8, 9, 10, 12 | lembrar escolhas, «Continuar / Do início», capa e início, planta do 360 | md-07 a md-10 | depois do 3 |
+| 4 | U-MD-B2 (antes: maqueta da planta do 360, skill `design-study`, que é o único ecrã sem imagem) | §7, 8, 9, 10, 12 | lembrar escolhas, «Continuar / Do início», capa e início, planta do 360 | md-07 a md-10 | depois do 3 |
 | 5 | auditorias C → D → E | §14–17 · §18–19 · §20–25 | só leitura, como A e B | — | uma de cada vez |
 
 ### Ronda 1 · U-MD-B1 · bloco do item e pontos
+**Tipo:** opções + implementar. As maquetas das secções já estão decididas; só o bloco do item (um painel) e os pontos não têm imagem → folhas de opções no Unity, ele escolhe, a escolha entra aqui, depois implementa. **Ver aqui** diz o que copiar de cada imagem (estrutura ou peça), nunca a imagem inteira.
 **Primeiro duas folhas para ele escolher (paragem):**
 - (a) **Bloco do item**: um só painel de vidro com o palco e os comandos, sem o painel intermédio; barra do item afundada; botões com o vidro normal. A proposta + 2 alternativas, 4 looks, sobre a foto e o vídeo.
 - (b) **Pontos**: cores diferentes por número (o número liga à cor); efeito de selecionado (moldura, ou a parte do modelo 3D realçada). Sobre a foto (§13) e o 3D (§9), 4 looks.
