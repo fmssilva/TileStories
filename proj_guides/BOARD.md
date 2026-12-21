@@ -15,7 +15,8 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 - **Aspeto:** fecha-se por domínio (PR-38). Abertos: App tab, Nav bar, Média.
 - **Fila Unity depois disso:** por reconfirmar pelo Arquiteto a partir do registo antigo, `_archive/board_ate_18dez.md`, entradas 31-34 e «17 dez».
 - **Pilotos, medir:** tokens, rondas só de reparação, decisões esquecidas, duplicados, contra uma ronda parecida.
-- **A correr (21 Dez, noite):** U-MD-B1 builder `a07466c661a0f5f17` nos passos 3-5 (paleta B escolhida, aro branco, brilho branco e azul no fecho) · U-CTX-LEVELS builder `acae907260db05681` (construção, sem Unity).
+- **A correr (21 Dez, noite):** U-MD-B1 builder `a07466c661a0f5f17` nos passos 3-5 (paleta B escolhida, aro branco, brilho branco e azul no fecho).
+- **U-CTX-LEVELS fechada (0142f3b):** contexto por níveis; contexto da ronda ~1/4 do mapa antigo (Média §6: 69,6 KB → 21,5 KB). Falta: 7 nomes no doc sem dono (`TsPointer`, `TsSegmentBar`, `media.plans[]`/`panorama.on_plan`, `points_look`, `TsDialog`, `TsCountdownPill`) → líder da Média, depois `# links: strict` na Média; U-MD-A-BUILD acima do orçamento (35 KB) → estreitar as linhas de dono para «3.1.8 › <grupo>»; frases «o que não vai aqui» só na Média e nas 42 pastas novas; ensaio A/B na U-MD-A-BUILD.
 - **Líderes de domínio** (SendMessage): Média a46f86241507b6613 · Guia a2b37a9a9827e99cc · Settings & You a21a18caea4dc89bb · tab App adc1f8d495fa48bf7.
 ### 10.1 Big picture até à entrega da tese (março 2027)
 - **Calendário** (`_6.0` §4.3; reler de 2 em 2 semanas): lista de conteúdo congelada 18 dez · guião do tour 5 jan · mascote 6 jan · conteúdo pronto 8 jan · vozes 8-10 jan · instrumentos provados até 15 jan · ética aprovada antes de 25 jan · semana de prontidão 18-22 jan · **testes 25-31 jan** (tablet dele, parede impressa) · fevereiro: M2c, Chafariz, PUB · **março 2027: entrega da tese**.
