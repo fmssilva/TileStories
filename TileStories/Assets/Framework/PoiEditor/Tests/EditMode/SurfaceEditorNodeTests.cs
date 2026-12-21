@@ -88,7 +88,7 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
-        public IEnumerator DemoScreen_OnePick_OpensThatWall([Values("normal", "sun", "interior")] string wall)
+        public IEnumerator DemoScreen_OnePick_OpensThatWall([Values("normal", "interior")] string wall)
         {
             var opened = new List<ComponentGalleryHarness.Page>();
             SurfaceRows.OpenForTest = opened.Add;
@@ -98,14 +98,14 @@ namespace TileStories.Editor.Tests
                 _window.SetWindowField("_selectedTab", "app");
                 yield return Repaint();
                 var others = SurfaceRows.DemoOf.Keys.Where(k => k != wall).ToList();
-                foreach (var pick in others.Append(wall))
+                foreach (var pick in new[] { wall }.Concat(others).Append(wall))
                 {
                     EditorRowDrawers.PickForTest = (row, shown) => row.Id == SurfaceRows.DemoRow ? pick : null;
                     _window.Send(InputEvent());
                     EditorRowDrawers.PickForTest = null;
                     yield return Repaint();
                 }
-                Assert.AreEqual(SurfaceRows.DemoOf[others[1]], opened[opened.Count - 2], "the wall picked before opens its demo screen");
+                Assert.AreEqual(SurfaceRows.DemoOf[others.Last()], opened[opened.Count - 2], "the wall picked before opens its demo screen");
                 Assert.AreEqual(SurfaceRows.DemoOf[wall], opened.Last(), wall + ": one pick opens that wall's demo screen");
             }
             finally

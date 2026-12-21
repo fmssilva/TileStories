@@ -1,7 +1,8 @@
-// The Top bar (AT-65/136/204/214): one 48 pt row -- the lead (close or a client's part), the title over the path or a subtitle, up to 3 trail
-// discs -- on level 1's full-width top band (TsSurface.Top: the fading blur, AT-273; KIT-U4A: no capsule, no foot line), with an optional
-// search row under it (Search: the search field, a bare filter icon in it, up to 2 discs beside it).
+// The Top bar (AT-65/136/204/214): one 48 pt row (the lead, the title over the path or a subtitle, up to 3 trail discs: TopBarDisc glass) on
+// level 1's top band (TsSurface.Top, AT-273), as tall as the row or the large title plus --ts-topbar-fade-tail (KIT-FIX), and an optional
+// search row under it (Search: the field wears ComponentPicks.Search, a bare filter icon in it, up to 2 SearchDisc discs beside it).
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -38,6 +39,8 @@ namespace TileStories.Services
         private readonly TsText _heading = new("", "heading") { name = "ts-topbar-heading", pickingMode = PickingMode.Ignore };
         private readonly List<VisualElement> _trail = new();
         private readonly VisualElement _top = new() { name = "ts-topbar-top" };
+        public const string FadeTail = "--ts-topbar-fade-tail";
+        private float _tail;
         private bool _themeMedium;
         private string _form = Row;
         private Action _onClose;
@@ -66,6 +69,7 @@ namespace TileStories.Services
             Where = new TsIconButton("map", "glass", "s", () => onWhere?.Invoke()) { name = "ts-topbar-where" };
             Where.AddToClassList(RootClass + "__where");
             Where.Context = TsIconButton.InHead;
+            Where.HeadPick = ComponentPicks.TopBarDisc;
             DownChevron = Chevron("ts-topbar-down", TsChevron.Down, onDown);
             Down = DownChevron.Button;
 
@@ -90,6 +94,8 @@ namespace TileStories.Services
             _large.AddToClassList(RootClass + "__large");
             Add(_large);
             RegisterCallback<CustomStyleResolvedEvent>(e => ReadTheme(e.customStyle));
+            Bar.RegisterCallback<GeometryChangedEvent>(_ => FitBand());
+            _large.RegisterCallback<GeometryChangedEvent>(_ => FitBand());
             _hasClose = onClose != null;
             Close.style.display = _hasClose ? DisplayStyle.Flex : DisplayStyle.None;
             Where.style.display = onWhere == null ? DisplayStyle.None : DisplayStyle.Flex;
@@ -138,6 +144,18 @@ namespace TileStories.Services
                 _themeMedium = medium;
                 ShowCapsule();
             }
+            _tail = ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(FadeTail, out float t) ? t : 0f;
+            FitBand();
+        }
+
+        private void FitBand()
+        {
+            float foot = Bar.layout.yMax;
+            if (_large.resolvedStyle.display != DisplayStyle.None && !float.IsNaN(_large.layout.yMax)) foot = Mathf.Max(foot, _large.layout.yMax);
+            if (float.IsNaN(foot) || foot <= 0f) return;
+            float h = foot + _tail;
+            if (Mathf.Abs(_top.resolvedStyle.height - h) > 0.5f) _top.style.height = h;
+            foreach (var v in _top.hierarchy.Children().OfType<TsVolume>()) v.TopFoot = foot;
         }
 
         public bool WhereLit { get => Where.Cta; set => Where.Cta = value; }
@@ -236,7 +254,7 @@ namespace TileStories.Services
             {
                 if (disc == null || shown++ >= 2) continue;
                 disc.AddToClassList(SearchClass + "-disc");
-                if (disc is TsIconButton b) b.Context = TsIconButton.InHead;
+                if (disc is TsIconButton b) { b.Context = TsIconButton.InHead; b.HeadPick = ComponentPicks.SearchDisc; }
                 SearchRow.Add(disc);
             }
             Insert(IndexOf(Bar) + 1, SearchRow);
@@ -252,6 +270,7 @@ namespace TileStories.Services
             Close.style.display = _hasClose && (part == null || _form == InPanel) ? DisplayStyle.Flex : DisplayStyle.None;
             if (part == null) return;
             part.AddToClassList(RootClass + "__lead");
+            if (part is TsIconButton b) b.HeadPick ??= ComponentPicks.TopBarDisc;
             Bar.Insert(Bar.IndexOf(Head), part);
             ShowForm();
         }
@@ -260,6 +279,7 @@ namespace TileStories.Services
         {
             if (part == null || _trail.Count >= 3) return false;
             part.AddToClassList(RootClass + "__trail");
+            if (part is TsIconButton b) b.HeadPick ??= ComponentPicks.TopBarDisc;
             Bar.Insert(Bar.IndexOf(Where), part);
             _trail.Add(part);
             ShowForm();
@@ -271,6 +291,7 @@ namespace TileStories.Services
             var button = new TsIconButton(icon, "glass", size, () => clicked?.Invoke());
             button.AddToClassList(RootClass + "__button");
             button.Context = TsIconButton.InHead;
+            button.HeadPick = ComponentPicks.TopBarDisc;
             return button;
         }
 
@@ -348,6 +369,7 @@ namespace TileStories.Services
             chevron.AddToClassList(RootClass + "__button");
             chevron.Button.name = id;
             chevron.Button.Context = TsIconButton.InHead;
+            chevron.Button.HeadPick = ComponentPicks.TopBarDisc;
             return chevron;
         }
     }

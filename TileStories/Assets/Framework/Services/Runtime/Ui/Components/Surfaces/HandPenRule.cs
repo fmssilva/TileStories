@@ -1,6 +1,6 @@
-// The Playful hand line's pen (AT-210, fine-liner with pressure): thinner into the corners, ink share, the end running past the start,
-// and the App tab's level-2 brush (AT-262/275, kit_types.html brushPath: wobble waves 3, 8, 19 a loop, width waves 2 and 11): fine,
-// soft, irregular, tapered at both ends, overshooting its start.
+// The Playful hand line's pen (AT-210, fine-liner with pressure; AT-262/275 brush, kit_types.html brushPath: wobble waves 3, 8, 19 a loop,
+// width waves 2 and 11): fine, soft, irregular, tapered, overshooting its start, thinner into the corners; KIT-FIX: the outline itself
+// bends (HandShape: slow waves, uneven corners) and the face, glass, light and ink all follow that one shape.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,11 +12,12 @@ namespace TileStories.Services
         public double CornerThin, Seam, InkShare = 1, Swell = 1;
         public bool Brush;
         public double Wobble, WidthSlow, WidthFast, Taper, TaperFloor, Step, Overshoot, Drift, Soft;
+        public double ShapeWobble, ShapeWaves, CornerJitter;
 
         public bool Plain => !Brush && CornerThin <= 0 && Seam <= 0 && InkShare >= 1;
 
         public string Key() => $"{CornerThin:0.##}/{Seam:0.##}/{InkShare:0.##}/{Swell:0.##}" +
-            (Brush ? $"|b{Wobble:0.##}/{WidthSlow:0.##}/{WidthFast:0.##}/{Taper:0.#}/{TaperFloor:0.##}/{Step:0.#}/{Overshoot:0.#}/{Drift:0.#}/{Soft:0.##}" : "");
+            (Brush ? $"|b{Wobble:0.##}/{WidthSlow:0.##}/{WidthFast:0.##}/{Taper:0.#}/{TaperFloor:0.##}/{Step:0.#}/{Overshoot:0.#}/{Drift:0.#}/{Soft:0.##}|s{ShapeWobble:0.##}/{ShapeWaves:0.#}/{CornerJitter:0.##}" : "");
     }
 
     public static class HandPenRule
@@ -42,7 +43,7 @@ namespace TileStories.Services
             }
             geo.Polys.Add(new HandPoly { Points = Closed(left, right), Fill = ink });
             geo.Ink = ink;
-            float o = (float)Math.Ceiling(s.Lw * (1 + pen.WidthSlow + pen.WidthFast) / 2 + pen.Wobble + pen.Drift + pen.Soft * 2 + 1);
+            float o = (float)Math.Ceiling(s.Lw * (1 + pen.WidthSlow + pen.WidthFast) / 2 + pen.Wobble + pen.Drift + pen.Soft * 2 + (HandShape.Of(s)?.Reach ?? 0) + 1);
             geo.Top = o; geo.Bottom = o; geo.Left = o; geo.Right = o;
         }
 
@@ -53,16 +54,20 @@ namespace TileStories.Services
             double r = Math.Min(s.Shape == HandShapeKind.Box ? s.R : Math.Min(w, h) / 2, Math.Min(w / 2, h / 2));
             double amp = pen.Wobble * Math.Max(LeastWobble, Math.Min(1, Math.Min(w, h) / SmallSide));
             var P = new List<double[]>();
+            double walked = 0;
+            var shape = HandShape.Of(s);
             void Ln(double x0, double y0, double x1, double y1, double nx, double ny)
             {
                 double len = Math.Sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
                 int n = (int)Math.Max(0, Math.Round(len / st));
-                for (int i = 0; i < n; i++) { double t = (double)i / n; P.Add(new[] { x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, nx, ny }); }
+                for (int i = 0; i < n; i++) { double t = (double)i / n; P.Add(new[] { x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, nx, ny, walked + len * t }); }
+                walked += len;
             }
             void Arc(double cx, double cy, double a0)
             {
                 int n = (int)Math.Max(3, Math.Round(Math.PI / 2 * r / st));
-                for (int i = 0; i < n; i++) { double a = a0 + Math.PI / 2 * i / n; P.Add(new[] { cx + r * Math.Cos(a), cy + r * Math.Sin(a), Math.Cos(a), Math.Sin(a) }); }
+                for (int i = 0; i < n; i++) { double a = a0 + Math.PI / 2 * i / n; P.Add(new[] { cx + r * Math.Cos(a), cy + r * Math.Sin(a), Math.Cos(a), Math.Sin(a), walked + Math.PI / 2 * r * i / n }); }
+                walked += Math.PI / 2 * r;
             }
             Ln(r, 0, w - r, 0, 0, -1); Arc(w - r, r, -Math.PI / 2);
             Ln(w, r, w, h - r, 1, 0); Arc(w - r, h - r, 0);
@@ -80,6 +85,7 @@ namespace TileStories.Services
                 double t = (double)k / N;
                 double off = amp * (Share1 * Math.Sin(Turn * t * Wave1 + f1) + Share2 * Math.Sin(Turn * t * Wave2 + f2) + Share3 * Math.Sin(Turn * t * Wave3 + f4));
                 if (k > N) off += (double)(k - N) / o * pen.Drift;
+                if (shape != null) off += shape.Offset(p[4] / shape.Perimeter);
                 double wd = Width(s.Lw, pen, t, f1, f3) * Taper(pen, k, T, taper);
                 double cx = p[0] + p[2] * off, cy = p[1] + p[3] * off;
                 left.Add(V(cx + p[2] * wd / 2, cy + p[3] * wd / 2));

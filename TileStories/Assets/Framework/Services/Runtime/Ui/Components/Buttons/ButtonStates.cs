@@ -62,7 +62,7 @@ namespace TileStories.Services
             return true;
         }
 
-        public static void WearDisc(VisualElement root, VisualElement face, ButtonStateRule.State state, bool light, string group, ButtonStateRule.ChevronLine? line, bool ring)
+        public static void WearDisc(VisualElement root, VisualElement face, ButtonStateRule.State state, bool light, string group, ButtonStateRule.ChevronLine? line, bool ring, string plain = null)
         {
             if (line is { } l)
             {
@@ -72,7 +72,8 @@ namespace TileStories.Services
             var disc = ButtonStateRule.DiscOf(root.enabledSelf, light, group, state);
             bool filled = disc == ButtonStateRule.DiscState.Chosen || disc == ButtonStateRule.DiscState.CtaChosen;
             string ink = disc == ButtonStateRule.DiscState.Coloured ? group : filled ? (string.IsNullOrEmpty(group) ? TsSurface.AccentInk : group) : ring ? TsSurface.AccentInk : null;
-            Wear(root, face, ButtonStateRule.DiscPick[disc], group, ink, ring && !filled ? LineMark.Chosen : LineMark.None);
+            bool bare = disc == ButtonStateRule.DiscState.Normal || disc == ButtonStateRule.DiscState.Disabled || disc == ButtonStateRule.DiscState.Light;
+            Wear(root, face, plain != null && bare ? plain : ButtonStateRule.DiscPick[disc], group, ink, ring && !filled ? LineMark.Chosen : LineMark.None);
         }
 
         public static void Hook(VisualElement root, System.Action show)

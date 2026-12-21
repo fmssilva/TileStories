@@ -14,8 +14,8 @@ namespace TileStories.DevTools
     public sealed class ComponentGalleryHarness : MonoBehaviour
     {
         public enum Page { Kit, Start, Hello, Choose, Consent, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, Nav, Fields, States, Avatar, Recorder, Read, PageBars, PageMarks, MediaControls, Sheet, Timeline, Explore, TplSheet, TplFull, TplList, TplForm, TplAr, Marks, DemoV11Card, DemoV11Chat, DemoV11Cta,
-            DemoV12Item, DemoV12Alerts, DemoV12Controls, DemoV12Cards, DemoV12CardBar, DemoV12HomeBar, DemoV12SubRow, DemoV12Media1, DemoV12Media2, DemoV12OnTap, DemoV12Parts, DemoSub1, DemoSub1b, DemoLevel1, DemoLevel1Sun, DemoLevel1Dark, DemoLevel2, DemoLevel2Sun, DemoLevel2Dark, DemoLevel3, DemoLevel3Sun, DemoLevel3Dark, DemoDiscStates,
-            DemoLevel4, DemoLevel4Sun, DemoLevel4Dark, DemoComponents, DemoMessages }
+            DemoV12Item, DemoV12Alerts, DemoV12Controls, DemoV12Cards, DemoV12CardBar, DemoV12HomeBar, DemoV12SubRow, DemoV12Media1, DemoV12Media2, DemoV12OnTap, DemoV12Parts, DemoSub1, DemoSub1b, DemoLevel1, DemoLevel1Dark, DemoLevel2, DemoLevel2Dark, DemoLevel3, DemoLevel3Dark, DemoDiscStates,
+            DemoLevel4, DemoLevel4Dark, DemoComponents, DemoMessages, DemoTopBars }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };

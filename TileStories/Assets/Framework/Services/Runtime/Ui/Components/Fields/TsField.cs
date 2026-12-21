@@ -171,7 +171,7 @@ namespace TileStories.Services
             Wear();
         }
 
-        public string PickToken => ButtonStateRule.PickPrefix + (_kind == "button" ? "field-button" : _context == "chrome" ? "field-search" : "field-content");
+        public string PickToken => _kind != "button" && _context == "chrome" ? ComponentPicks.Search : ButtonStateRule.PickPrefix + (_kind == "button" ? "field-button" : "field-content");
 
         private void Wear() => ButtonStates.Wear(_box, _box, PickToken, null, null,
             _kind == "button" && (_open || _chosen) ? LineMark.Chosen : LineMark.None, _kind == "text" ? "s" : "round");

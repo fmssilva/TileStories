@@ -1,4 +1,4 @@
-// U-CL KIT-U2: the App tab's demo screen at level 2 over the three walls -- its prints with rects, and each part wearing the lines LineRule
+// U-CL KIT-U2: the App tab's demo screen at level 2 over the two walls (normal, interior) -- its prints with rects, and each part wearing the lines LineRule
 // picks for its look (outline in Premium, the brush in Playful, the light line, the disc arc, the chosen ring, the CTA and state halos).
 using System.Collections;
 using System.IO;
@@ -20,7 +20,7 @@ namespace TileStories.Tests
     {
         private const string ScenePath = FrameworkPaths.ComponentGalleryScene;
         private static readonly ComponentGalleryHarness.Page[] Walls =
-            { ComponentGalleryHarness.Page.DemoLevel2, ComponentGalleryHarness.Page.DemoLevel2Sun, ComponentGalleryHarness.Page.DemoLevel2Dark };
+            { ComponentGalleryHarness.Page.DemoLevel2, ComponentGalleryHarness.Page.DemoLevel2Dark };
         private ComponentGalleryHarness _harness;
 
         [UnitySetUp]
@@ -48,7 +48,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_Level2_FourLooks_ThreeWalls()
+        public IEnumerator Prints_Level2_FourLooks_TwoWalls()
         {
             string from = Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
             string to = Path.Combine(Application.dataPath, "..", "TestEvidence", "rounds", "U-CL-KIT-U2", "unity");
@@ -64,7 +64,7 @@ namespace TileStories.Tests
                     foreach (string ext in new[] { ".png", ".json" }) File.Copy(Path.Combine(from, stem + ext), Path.Combine(to, stem + ext), true);
                     n++;
                 }
-            Assert.AreEqual(12, n, "three walls in the four looks");
+            Assert.AreEqual(8, n, "two walls in the four looks");
         }
 
         [UnityTest]

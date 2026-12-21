@@ -1,7 +1,6 @@
-// U-CL KIT-U5 (AT-269): App > 1.2.1 Base > Global colours in the real POI Editor window: one colour row per group, the accent picked,
-// the CTA gold, the gold ink and the four states, each the index's; one real edit per row writes its theme cell (the other mode untouched),
-// what the navigation bar and every element read is the edit, and one Undo restores it. Base's and 1.2.6's Demo screen rows open their
-// pages. On a copy of the theme.
+// U-CL KIT-U5 (AT-269): App > 1.2.1 Base > Global colours in the real POI Editor window, on a copy of the theme: one row per group, the accent,
+// the CTA gold, the gold ink and the four states, each the index's; one real edit per row writes its cell (the other mode untouched), what the bar
+// and every element read is the edit, one Undo restores it; Base's and 1.2.6's Demo screen rows open their pages (a far colour, a change each pick).
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -83,7 +82,6 @@ namespace TileStories.Editor.Tests
             EditorRowDrawers.PickForTest = null;
         }
 
-        // A colour far from the one shown, so the edit is never a no-op
         private static string Other(Color c) => c.r > 0.5f ? "#102030" : "#E0D0C0";
 
         [UnityTest]
@@ -165,13 +163,12 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
-        public IEnumerator BaseDemoScreen_OnePick_OpensThatWallsLevel4([Values("normal", "sun", "interior")] string wall)
+        public IEnumerator BaseDemoScreen_OnePick_OpensThatWallsLevel4([Values("normal", "interior")] string wall)
         {
             var opened = new List<ComponentGalleryHarness.Page>();
             ColourRows.OpenForTest = opened.Add;
             yield return Open("glass");
-            // the row shows the last pick (normal at first): pick another one first, so each pick is a change
-            string before = wall == "interior" ? "sun" : "interior";
+            string before = wall == "interior" ? "normal" : "interior";
             foreach (string pick in new[] { before, wall })
             {
                 EditorRowDrawers.PickForTest = (row, shown) => row.Id == ColourRows.DemoRow ? pick : null;

@@ -141,7 +141,7 @@ namespace TileStories.Services
             var origin = new Vector2(-b.borderLeftWidth, -b.borderTopWidth);
             if (Volume() is { Outline: { } outline } volume) Outline(mgc, volume, outline);
             if (shape.State is { } state) State(mgc, state, origin);
-            foreach (var line in shape.Lines) Line(mgc, line, origin, _line, null, Volume() is { Bent: true } bent ? bent : null);
+            foreach (var line in shape.Lines) Line(mgc, line, origin, _line, null, Volume());
             foreach (var arc in shape.Arcs) Arc(mgc, arc, origin);
             if (Volume()?.Pick is { Halo: HaloKind.Cta } && ThemeController.IsPlayful(this)) Ticks(mgc, origin + new Vector2(host.layout.width, 0f));
             if (_spec.Halo.a > 0f && _spec.HaloSize > 0f)
@@ -156,7 +156,8 @@ namespace TileStories.Services
             if (line.Fade != null) foreach (var stop in line.Fade) xs.Add(Mathf.Clamp01(stop.x));
             if (xs.Count == 0) { xs.Add(0f); xs.Add(1f); }
             float span = line.X1 - line.X0;
-            if (bent != null && span > 0f)
+            bool hand = bent?.HandShape() != null;
+            if ((bent is { Bent: true } || hand) && span > 0f)
             {
                 for (float x = 0f; x < 1f; x += bent.EdgeStep / span) if (!xs.Contains(x)) xs.Add(x);
                 xs.Sort();
@@ -171,8 +172,9 @@ namespace TileStories.Services
                 var c = middle is { } m ? Color.Lerp(colour, m, 1f - Mathf.Abs(xs[i] - 0.5f) * 4f) : colour;
                 c.a *= line.Alpha * GlintRule.StopAt(line.Fade, xs[i]);
                 float drop = bent != null ? bent.EdgeAt(x - o.x) : 0f;
-                verts[i * 2] = new Vertex { position = new Vector3(x, y0 + drop, Vertex.nearZ), tint = c };
-                verts[i * 2 + 1] = new Vertex { position = new Vector3(x, y1 + drop, Vertex.nearZ), tint = c };
+                var moved = hand ? bent.ShiftAt(x, y0) : Vector2.zero;
+                verts[i * 2] = new Vertex { position = new Vector3(x + moved.x, y0 + drop + moved.y, Vertex.nearZ), tint = c };
+                verts[i * 2 + 1] = new Vertex { position = new Vector3(x + moved.x, y1 + drop + moved.y, Vertex.nearZ), tint = c };
             }
             for (int i = 0; i < xs.Count - 1; i++)
             {

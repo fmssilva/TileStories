@@ -15,7 +15,7 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 - **Cores dos grupos** (About, Media, Stories…) têm uma só casa, no tema; iguais na barra, no balão e nos botões (AT-269).
 - **Playful** tem o mesmo vidro e relevo do Premium, com linha à mão a pincel fino em todos os elementos (AT-275). Playful escuro é azul-marinho, nunca roxo.
 - **Azu** é sempre o explorador 3D, também onde um print mostra o azulejo antigo (AT-262).
-- **Texto** a 4,5:1 ou mais nas três paredes: normal, sol e interior escuro (AT-264).
+- **Texto** a 5:1 ou mais contra o seu próprio fundo, botões, ícones e formas a 3:1, nos 4 looks e nas duas paredes de teste: normal e interior escuro (AT-264, KIT-FIX).
 - **Uma peça por função.** Variante sem uso sai (AT-261).
 - Código das peças: `Framework/Services/Runtime/Ui/Components/`. Valores: `Theme.default.asset`. O Editor passa a 1.2.1 a 1.2.10 pela ordem dos níveis (AT-270); os números aqui já são os novos.
 
@@ -28,7 +28,7 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 - **Código:** `1_Surfaces/`
 - **Editor:** 1.2.2 Superfícies
 - **Dados:** tema, nomes `--ts-surf-*`
-- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `SurfaceRuleTests` (a criar), `ThemeTokenGuard`
+- **Prova:** print ao lado deste nos 4 looks e nas 2 paredes; `SurfaceRuleTests` (a criar), `ThemeTokenGuard`
 
 ![looks](screens/superficies-looks.jpg)
 
@@ -43,7 +43,7 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 - **Código:** `2_Lines/`
 - **Editor:** 1.2.3 Linhas e luz
 - **Dados:** tema, nomes `--ts-line-*`, `--ts-hand-*`, `--ts-glint-*`, `--ts-halo-*`
-- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `HandPenRuleTests`, `GlintRuleTests`
+- **Prova:** print ao lado deste nos 4 looks e nas 2 paredes; `HandPenRuleTests`, `GlintRuleTests`
 
 ![looks](screens/linhas-looks.jpg)
 
@@ -60,7 +60,7 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 - **Código:** `3_Elements/`
 - **Editor:** 1.2.4 Elementos
 - **Dados:** escolhas, nunca valores
-- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `ButtonStateRuleTests` (a criar)
+- **Prova:** print ao lado deste nos 4 looks e nas 2 paredes; `ButtonStateRuleTests` (a criar)
 
 ![looks](screens/elementos-looks.jpg)
 
@@ -75,7 +75,7 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 - **Código:** `4_Components/Page/`
 - **Editor:** 1.2.5 Componentes · 1.2.2 › Barra de topo
 - **Dados:** nada novo
-- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `TopBarPrintsTests`
+- **Prova:** print ao lado deste nos 4 looks e nas 2 paredes; `TopBarPrintsTests`
 
 ![looks](screens/barra-topo-looks.jpg)
 
@@ -90,7 +90,7 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 - **Código:** `4_Components/Page/`
 - **Editor:** 1.2.5 Componentes
 - **Dados:** nada novo
-- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `CommandRowsLayoutTests` (a criar)
+- **Prova:** print ao lado deste nos 4 looks e nas 2 paredes; `CommandRowsLayoutTests` (a criar)
 
 ![looks](screens/comandos-looks.jpg)
 
@@ -105,7 +105,7 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 - **Código:** `4_Components/Nav/`, `4_Components/Timeline/`
 - **Editor:** 1.2.5 Componentes
 - **Dados:** períodos do domínio Tempo
-- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `TimelineGalleryTests`
+- **Prova:** print ao lado deste nos 4 looks e nas 2 paredes; `TimelineGalleryTests`
 
 ![looks](screens/sub-row-looks.jpg)
 
@@ -120,7 +120,7 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 - **Código:** `4_Components/`
 - **Editor:** 1.2.5 Componentes
 - **Dados:** textos dos avisos da app
-- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `SystemNoticeDockSceneTests`
+- **Prova:** print ao lado deste nos 4 looks e nas 2 paredes; `SystemNoticeDockSceneTests`
 
 ![looks](screens/alertas-looks.jpg)
 
@@ -211,7 +211,7 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 - **Código:** `4_Components/Mini/`
 - **Editor:** 1.2.5 Componentes
 - **Dados:** nada novo
-- **Prova:** print ao lado deste nos 4 looks e nas 3 paredes; `MiniSceneTests`
+- **Prova:** print ao lado deste nos 4 looks e nas 2 paredes; `MiniSceneTests`
 
 ![looks](screens/mini-looks.jpg)
 

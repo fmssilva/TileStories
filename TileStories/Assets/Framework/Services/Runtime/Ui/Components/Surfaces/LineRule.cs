@@ -69,6 +69,7 @@ namespace TileStories.Services
         public const string HandWobble = "--ts-hand-wobble", HandWidthSlow = "--ts-hand-width-slow", HandWidthFast = "--ts-hand-width-fast";
         public const string HandTaper = "--ts-hand-taper", HandTaperFloor = "--ts-hand-taper-floor", HandStep = "--ts-hand-step";
         public const string HandOvershoot = "--ts-hand-overshoot", HandOvershootDrift = "--ts-hand-overshoot-drift", HandSoft = "--ts-hand-soft";
+        public const string HandShapeWobble = "--ts-hand-shape-wobble", HandShapeWaves = "--ts-hand-shape-waves", HandCornerJitter = "--ts-hand-corner-jitter";
         public const string Accent = "--ts-accent";
         public const string GradientHead = "linear-gradient(";
 
@@ -79,7 +80,7 @@ namespace TileStories.Services
             GlintLine, GlintWidth, GlintY, GlintInset, GlintFade, ArcWidth, ArcX, ArcY, ArcW, ArcH, ArcTurn, ArcAlpha,
             HaloCta, HaloPoint, HaloState, StateLine, StateInset, StateGlow, StatePool, StatePoolDrop, StatePoolInset, StatePoolAlpha, Divider, DividerWidth, Dash,
             HandInk, HandInkFine, HandNormal, HandSmall, HandFine, HandCta, HandWobble, HandWidthSlow, HandWidthFast, HandTaper, HandTaperFloor, HandStep,
-            HandOvershoot, HandOvershootDrift, HandSoft,
+            HandOvershoot, HandOvershootDrift, HandSoft, HandShapeWobble, HandShapeWaves, HandCornerJitter,
         };
 
         public static LinePick Of(bool brush, SurfaceDepth depth, SurfaceTone tone, SurfaceStep step, bool disc, LineMark mark = LineMark.None)

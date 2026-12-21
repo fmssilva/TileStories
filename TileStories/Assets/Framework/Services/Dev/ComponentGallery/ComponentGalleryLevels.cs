@@ -1,4 +1,4 @@
-// U-CL KIT-U1..U4A (AT-263/272/274/266): the App tab's demo screen at the decided print's places, over the normal, sun or interior wall: level 1
+// U-CL KIT-U1..U4A (AT-263/272/274/266): the App tab's demo screen at the decided print's places, over the normal or interior wall: level 1
 // (surfaces only, lines off), level 2 (the same surfaces with the lines and light LineRule picks, the chosen and CTA marks, the dividers) or
 // level 3 (the kit's real elements: discs, fields, segmented, keys, points, buttons, Azu) or level 4 (the kit's real bars and rows: ComponentGalleryLevel4)
 using System.Collections.Generic;
@@ -17,30 +17,27 @@ namespace TileStories.DevTools
         private static readonly Dictionary<Page, Vector4> Walls = new()
         {
             [Page.DemoLevel1] = new Vector4(1f, 1f, 1f, 0f),
-            [Page.DemoLevel1Sun] = new Vector4(1.22f, 0.9f, 0.92f, 0f),
             [Page.DemoLevel1Dark] = new Vector4(0.42f, 0.8f, 1f, 0f),
             [Page.DemoLevel2] = new Vector4(1f, 1f, 1f, 0f),
-            [Page.DemoLevel2Sun] = new Vector4(1.22f, 0.9f, 0.92f, 0f),
             [Page.DemoLevel2Dark] = new Vector4(0.42f, 0.8f, 1f, 0f),
             [Page.DemoLevel3] = new Vector4(1f, 1f, 1f, 0f),
-            [Page.DemoLevel3Sun] = new Vector4(1.22f, 0.9f, 0.92f, 0f),
             [Page.DemoLevel3Dark] = new Vector4(0.42f, 0.8f, 1f, 0f),
             [Page.DemoDiscStates] = new Vector4(1f, 1f, 1f, 0f),
             [Page.DemoLevel4] = new Vector4(1f, 1f, 1f, 0f),
-            [Page.DemoLevel4Sun] = new Vector4(1.22f, 0.9f, 0.92f, 0f),
             [Page.DemoLevel4Dark] = new Vector4(0.42f, 0.8f, 1f, 0f),
             [Page.DemoComponents] = new Vector4(1f, 1f, 1f, 0f),
             [Page.DemoMessages] = new Vector4(1f, 1f, 1f, 0f),
+            [Page.DemoTopBars] = new Vector4(1f, 1f, 1f, 0f),
         };
 
         private static bool _lines, _elements, _components;
 
-        public static bool Lines(Page page) => page == Page.DemoLevel2 || page == Page.DemoLevel2Sun || page == Page.DemoLevel2Dark || Elements(page);
+        public static bool Lines(Page page) => page == Page.DemoLevel2 || page == Page.DemoLevel2Dark || Elements(page);
 
-        public static bool Elements(Page page) => page == Page.DemoLevel3 || page == Page.DemoLevel3Sun || page == Page.DemoLevel3Dark || page == Page.DemoDiscStates || Components(page);
+        public static bool Elements(Page page) => page == Page.DemoLevel3 || page == Page.DemoLevel3Dark || page == Page.DemoDiscStates || Components(page);
 
-        public static bool Components(Page page) => page == Page.DemoLevel4 || page == Page.DemoLevel4Sun || page == Page.DemoLevel4Dark || page == Page.DemoComponents
-            || page == Page.DemoMessages;
+        public static bool Components(Page page) => page == Page.DemoLevel4 || page == Page.DemoLevel4Dark || page == Page.DemoComponents
+            || page == Page.DemoMessages || page == Page.DemoTopBars;
 
         public static bool Shows(Page page) => Walls.ContainsKey(page);
 
@@ -59,6 +56,7 @@ namespace TileStories.DevTools
 
             if (page == Page.DemoComponents) return ComponentGalleryLevel4.Parts(screen);
             if (page == Page.DemoMessages) return ComponentGalleryLevel4.Messages(screen);
+            if (page == Page.DemoTopBars) return ComponentGalleryLevel4.TopBars(screen);
             if (!_components) screen.Add(Top());
             if (page == Page.DemoDiscStates) return DiscStates(screen);
             if (_elements) return Level3(screen);

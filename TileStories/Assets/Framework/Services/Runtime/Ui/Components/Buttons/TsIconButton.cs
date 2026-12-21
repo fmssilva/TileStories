@@ -70,8 +70,10 @@ namespace TileStories.Services
         [UxmlAttribute] public string Context
         {
             get => ClassListContains(Block + "--in-field") ? "field" : ClassListContains(Block + "--in-" + InHead) ? InHead : "chrome";
-            set { EnableInClassList(Block + "--in-field", value == "field"); EnableInClassList(Block + "--in-" + InHead, value == InHead); }
+            set { EnableInClassList(Block + "--in-field", value == "field"); EnableInClassList(Block + "--in-" + InHead, value == InHead); if (_headPick != null) ShowState(); }
         }
+        public string HeadPick { get => _headPick; set { _headPick = value; ShowState(); } }
+        private string _headPick;
         public string Face { get => _face; set { _face = Array.IndexOf(Faces, value) >= 0 ? value : ""; TsParts.Option(this, Block, "face", Faces, _face); ShowState(); } }
         private string _face = "";
         [UxmlAttribute] public bool OverMedia { get => ClassListContains(Block + "--over-media"); set => EnableInClassList(Block + "--over-media", value); }
@@ -140,7 +142,7 @@ namespace TileStories.Services
             else if (OwnFace)
             {
                 ButtonStates.Mark(this, Block, shown);
-                ButtonStates.WearDisc(this, _disc, shown, _light, GroupShown, _line, Selected || check);
+                ButtonStates.WearDisc(this, _disc, shown, _light, GroupShown, _line, Selected || check, Context == InHead ? _headPick : null);
                 if (Role == ButtonStateRule.Saved) TsSurface.Ink(this, TsSurface.SavedInk);
             }
             else if (Bare)

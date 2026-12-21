@@ -2261,17 +2261,13 @@
          "kind": "row",
          "status": "decided",
          "part": "ap:look",
-         "help": "Opens the App tab's demo screen at level 4 (the whole screen: bars, rows, messages) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. A global colour edited here shows on it at once.",
+         "help": "Opens the App tab's demo screen at level 4 (the whole screen: bars, rows, messages) in the Game view, in the four looks, over the wall picked: normal or a dark interior. A global colour edited here shows on it at once.",
          "block": "U-CL-U5",
          "mark": "new (round U-CL KIT-U5)",
          "options": [
           {
            "key": "normal",
            "name": "Normal wall"
-          },
-          {
-           "key": "sun",
-           "name": "Wall in the sun"
           },
           {
            "key": "interior",
@@ -2514,17 +2510,13 @@
          "kind": "row",
          "status": "decided",
          "part": "ap:surf",
-         "help": "Opens the App tab's demo screen (level 1: every depth, step and tone) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. Every row above restyles it at once.",
+         "help": "Opens the App tab's demo screen (level 1: every depth, step and tone) in the Game view, in the four looks, over the wall picked: normal or a dark interior. Every row above restyles it at once.",
          "block": "U-CL-U1",
          "mark": "new (round U-CL KIT-U1)",
          "options": [
           {
            "key": "normal",
            "name": "Normal wall"
-          },
-          {
-           "key": "sun",
-           "name": "Wall in the sun"
           },
           {
            "key": "interior",
@@ -2839,17 +2831,13 @@
          "kind": "row",
          "status": "decided",
          "part": "ap:lines",
-         "help": "Opens the App tab's demo screen for lines and light (every outline, the light lines, the halos, the divider and the brush) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. Every row above restyles it at once.",
+         "help": "Opens the App tab's demo screen for lines and light (every outline, the light lines, the halos, the divider and the brush) in the Game view, in the four looks, over the wall picked: normal or a dark interior. Every row above restyles it at once.",
          "block": "U-CL-U2",
          "mark": "new (round U-CL KIT-U2)",
          "options": [
           {
            "key": "normal",
            "name": "Normal wall"
-          },
-          {
-           "key": "sun",
-           "name": "Wall in the sun"
           },
           {
            "key": "interior",
@@ -3684,67 +3672,6 @@
          "status": "decided",
          "part": "ap:elements",
          "help": "The field that opens a list («All · 12»): its surface; open or chosen adds the chosen ring. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
-         "block": "U-CL-U3",
-         "mark": "new (round U-CL KIT-U3)",
-         "cell": "theme-mode",
-         "options": [
-          {
-           "key": "raised n1",
-           "name": "Raised n1"
-          },
-          {
-           "key": "raised n2",
-           "name": "Raised n2"
-          },
-          {
-           "key": "raised n3",
-           "name": "Raised n3"
-          },
-          {
-           "key": "raised light",
-           "name": "Raised light"
-          },
-          {
-           "key": "raised auto",
-           "name": "Raised auto"
-          },
-          {
-           "key": "raised n2 chosen",
-           "name": "Raised n2 chosen"
-          },
-          {
-           "key": "raised n3 chosen",
-           "name": "Raised n3 chosen"
-          },
-          {
-           "key": "raised auto chosen",
-           "name": "Raised auto chosen"
-          },
-          {
-           "key": "flat",
-           "name": "Flat"
-          },
-          {
-           "key": "flat chosen",
-           "name": "Flat chosen"
-          },
-          {
-           "key": "sunk",
-           "name": "Sunk"
-          },
-          {
-           "key": "sunk chosen",
-           "name": "Sunk chosen"
-          }
-         ]
-        },
-        {
-         "id": "app.design-system.elements.field-search",
-         "name": "Search bar",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:elements",
-         "help": "The search bar over the camera: its surface. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided.",
          "block": "U-CL-U3",
          "mark": "new (round U-CL KIT-U3)",
          "cell": "theme-mode",
@@ -4999,17 +4926,13 @@
          "kind": "row",
          "status": "decided",
          "part": "ap:elements",
-         "help": "Opens the App tab's demo screen for elements (discs, chevrons, buttons, fields, segmented, time points, period keys, the bar) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. Every row above restyles it at once.",
+         "help": "Opens the App tab's demo screen for elements (discs, chevrons, buttons, fields, segmented, time points, period keys, the bar) in the Game view, in the four looks, over the wall picked: normal or a dark interior. Every row above restyles it at once.",
          "block": "U-CL-U3",
          "mark": "new (round U-CL KIT-U3)",
          "options": [
           {
            "key": "normal",
            "name": "Normal wall"
-          },
-          {
-           "key": "sun",
-           "name": "Wall in the sun"
           },
           {
            "key": "interior",
@@ -5074,26 +4997,203 @@
        ],
        "rows": [
         {
-         "id": "app.design-system.bars-rows.top-bar",
-         "name": "Top bar",
-         "kind": "ref",
+         "id": "app.design-system.bars-rows.topbar-fade-tail",
+         "name": "Top bar, fade below the row",
+         "kind": "row",
          "status": "decided",
          "part": "ap:bars-rows",
-         "help": "Reference: the top bar is the flat surface with the top gradient, one home in Level 1 · Surfaces; its discs are the elements'.",
-         "block": "U-CL-U4A",
-         "mark": "new (round U-CL KIT-U4A)",
-         "to": "app.design-system.surfaces"
+         "help": "How far the top bar's fading band reaches below its row (or the large title), in points; the band is as tall as its content plus this.",
+         "block": "U-CL-KIT-FIX",
+         "mark": "new (round U-CL KIT-FIX)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 48,
+          "step": 1
+         }
         },
         {
-         "id": "app.design-system.bars-rows.search-bar",
-         "name": "Search bar",
-         "kind": "ref",
+         "id": "app.design-system.bars-rows.topbar-disc",
+         "name": "Top bar discs",
+         "kind": "row",
          "status": "decided",
          "part": "ap:bars-rows",
-         "help": "Reference: the search bar is the search field element (Level 3 · Elements); its filter is a bare icon, no disc.",
-         "block": "U-CL-U4A",
-         "mark": "new (round U-CL KIT-U4A)",
-         "to": "app.design-system.elements"
+         "help": "The top bar's discs (close, back, map, the right-hand buttons) at rest: their surface. Pick a surface per theme and mode; chosen, call-to-action and coloured discs keep the elements' picks.",
+         "block": "U-CL-KIT-FIX",
+         "mark": "new (round U-CL KIT-FIX)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.bars-rows.search",
+         "name": "Search bar",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The search bar over the camera: its surface. Pick a surface per theme and mode; its filter is a bare icon, no disc.",
+         "block": "U-CL-KIT-FIX",
+         "mark": "new (round U-CL KIT-FIX)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
+         "id": "app.design-system.bars-rows.search-disc",
+         "name": "Search discs",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "The discs beside the search bar at rest: their surface. Pick a surface per theme and mode; chosen, call-to-action and coloured discs keep the elements' picks.",
+         "block": "U-CL-KIT-FIX",
+         "mark": "new (round U-CL KIT-FIX)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
         },
         {
          "id": "app.design-system.bars-rows.filters-body",
@@ -5945,17 +6045,13 @@
          "kind": "row",
          "status": "decided",
          "part": "ap:bars-rows",
-         "help": "Opens the App tab's demo screen for bars and rows (the top bar with its search, the filters panel, the card's bar) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. Every row above restyles it at once.",
+         "help": "Opens the App tab's demo screen for bars and rows (the top bar with its search, the filters panel, the card's bar) in the Game view, in the four looks, over the wall picked: normal or a dark interior. Every row above restyles it at once.",
          "block": "U-CL-U4A",
          "mark": "new (round U-CL KIT-U4A)",
          "options": [
           {
            "key": "normal",
            "name": "Normal wall"
-          },
-          {
-           "key": "sun",
-           "name": "Wall in the sun"
           },
           {
            "key": "interior",
@@ -23384,6 +23480,20 @@
    "was": "1.2.4",
    "why": "the Mini is a level-4 component (U4B)",
    "proposal": "AT-270"
+  },
+  {
+   "id": "app.design-system.bars-rows.top-bar",
+   "name": "1.2.5 · Top bar",
+   "was": "1.2.5",
+   "why": "a reference row became the top bar's and the search's own level-4 picks (KIT-FIX)",
+   "proposal": "KIT-FIX"
+  },
+  {
+   "id": "app.design-system.bars-rows.search-bar",
+   "name": "1.2.5 · Search bar",
+   "was": "1.2.5",
+   "why": "a reference row became the top bar's and the search's own level-4 picks (KIT-FIX)",
+   "proposal": "KIT-FIX"
   }
  ],
  "renamed": [
@@ -24849,6 +24959,14 @@
    "to": "1.2.10",
    "id": "app.design-system.lab-tools",
    "proposal": "AT-270"
+  },
+  {
+   "what": "Search bar",
+   "from": "1.2.4",
+   "to": "1.2.5",
+   "fromId": "app.design-system.elements.field-search",
+   "id": "app.design-system.bars-rows.search",
+   "proposal": "KIT-FIX"
   }
  ],
  "labTodos": [

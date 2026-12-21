@@ -18,7 +18,6 @@ namespace TileStories.Editor
         public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> DemoOf = new Dictionary<string, ComponentGalleryHarness.Page>
         {
             ["normal"] = ComponentGalleryHarness.Page.DemoLevel3,
-            ["sun"] = ComponentGalleryHarness.Page.DemoLevel3Sun,
             ["interior"] = ComponentGalleryHarness.Page.DemoLevel3Dark,
         };
 
@@ -31,7 +30,7 @@ namespace TileStories.Editor
         public static readonly string[] PickRows =
         {
             "disc-normal", "disc-light", "disc-coloured", "disc-chosen", "disc-cta", "disc-cta-chosen", "disc-path", "chevron-accent", "chevron-cta",
-            "button-main", "button-glass", "button-tonal", "button-positive", "field-button", "field-search", "field-content",
+            "button-main", "button-glass", "button-tonal", "button-positive", "field-button", "field-content",
             "segmented-well", "segmented-key", "switch-track", "switch-on", "switch-knob", "slider-track", "slider-fill", "slider-knob",
             "chip", "chip-on", "dot", "status-disc", "period-key", "period-key-on", "badge", "progress-track", "progress-fill",
         };
@@ -107,7 +106,6 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "button-tonal")]
         [EditorRow(Prefix + "button-positive")]
         [EditorRow(Prefix + "field-button")]
-        [EditorRow(Prefix + "field-search")]
         [EditorRow(Prefix + "field-content")]
         [EditorRow(Prefix + "segmented-well")]
         [EditorRow(Prefix + "segmented-key")]

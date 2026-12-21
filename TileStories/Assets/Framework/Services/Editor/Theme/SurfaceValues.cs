@@ -31,9 +31,9 @@ namespace TileStories.Editor
         private static readonly Regex TopFade = new(@"^\|\s*--ts-surf-top-fade\s*\|\s*(\d+)\s*%\s*\u2192\s*(\d+)\s*%\s*a\s*(\d+)\s*%\s*\u2192\s*(\d+)\s*%\s*em\s*(\d+)\s*px;.*?m\u00e1scara\s*(\d+)\s*%");
 
         public const string DiscPrefix = "--ts-disc-";
-        public static readonly string[] BarPrefixes = { "--ts-navbar-", "--ts-commands-" };
+        public static readonly string[] BarPrefixes = { "--ts-navbar-", "--ts-commands-", "--ts-topbar-" };
         public static readonly string[] BarNumbers = { "--ts-navbar-height", "--ts-navbar-chosen", "--ts-navbar-bump-half", "--ts-navbar-hi-rise", "--ts-navbar-hi-size" };
-        private static readonly Regex DiscMeasure = new(@"^\|\s*(--ts-(?:disc|navbar|commands)-[^|]*?)\s*\|\s*([^|;]*?)\s*(?:;[^|]*)?\|[^|]*\|\s*$");
+        private static readonly Regex DiscMeasure = new(@"^\|\s*(--ts-(?:disc|navbar|commands|topbar)-[^|]*?)\s*\|\s*([^|;]*?)\s*(?:;[^|]*)?\|[^|]*\|\s*$");
 
         public static string Text() => File.ReadAllText(ValoresPath);
 

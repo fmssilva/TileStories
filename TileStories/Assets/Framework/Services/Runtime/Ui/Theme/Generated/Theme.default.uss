@@ -2610,7 +2610,7 @@
     --ts-navbar-main-chosen-ink: var(--ts-on-accent);
     --ts-navbar-main-chosen: var(--ts-accent);
     --ts-path-ink: var(--ts-accent-text);
-    --ts-guide-label: rgb(98, 72, 24);
+    --ts-guide-label: rgb(87, 64, 18);
     --ts-gold-ink: rgb(98, 72, 24);
     --ts-field-raised: rgb(253, 252, 250);
     --ts-glass-panel: rgba(251, 250, 247, 0.895);
@@ -2642,7 +2642,7 @@
     --ts-glass-bar: rgba(251, 250, 247, 0.845);
     --ts-period-key-edge: rgba(20, 17, 13, 0.4);
     --ts-world-edge: rgba(255, 255, 255, 0.95);
-    --ts-surf-raised-n1-face: rgba(244, 240, 232, 0.66);
+    --ts-surf-raised-n1-face: rgba(244, 240, 232, 0.62);
     --ts-surf-raised-n2-face: rgba(255, 255, 255, 0.88);
     --ts-surf-raised-n3-face: rgba(255, 255, 255, 0.92);
     --ts-surf-raised-light-face: rgba(255, 255, 255, 0.42);
@@ -2712,6 +2712,7 @@
     --ts-commands-cta: 42px;
     --ts-commands-gap: 8px;
     --ts-disc-point: 16px;
+    --ts-topbar-fade-tail: 20px;
     --ts-glow-ring-a: 0;
     --ts-glow-halo-a: 0.42;
     --ts-glow-halo-blur: 14;
@@ -2808,7 +2809,7 @@
     --ts-glass-bar: rgba(26, 27, 30, 0.975);
     --ts-period-key-edge: rgba(255, 255, 255, 0.24);
     --ts-world-edge: rgba(255, 248, 236, 0.5);
-    --ts-surf-raised-n1-face: rgba(18, 19, 22, 0.72);
+    --ts-surf-raised-n1-face: rgba(0, 0, 0, 0.76);
     --ts-surf-raised-n2-face: rgba(84, 85, 93, 0.86);
     --ts-surf-raised-n3-face: rgba(84, 85, 92, 0.86);
     --ts-surf-raised-light-face: rgba(255, 255, 255, 0.12);
@@ -2820,7 +2821,7 @@
     --ts-surf-sunk-lip: rgba(255, 255, 255, 0.36);
     --ts-surf-sunk-lip-out: rgba(255, 255, 255, 0.18);
     --ts-surf-tone-inverse: rgba(244, 239, 230, 0.96);
-    --ts-surf-tone-cta-frost: rgba(12, 11, 10, 0.78);
+    --ts-surf-tone-cta-frost: rgba(12, 11, 10, 0.84);
     --ts-line-outline-top: rgba(255, 255, 255, 0.6);
     --ts-line-outline-mid: rgba(255, 255, 255, 0.12);
     --ts-line-outline-bottom: rgba(0, 0, 0, 0.55);
@@ -2838,6 +2839,7 @@
     --ts-family-play: rgb(246, 166, 158);
     --ts-family-visit: rgb(146, 216, 162);
     --ts-line-dash: rgba(255, 255, 255, 0.92);
+    --ts-ink-2: rgb(230, 223, 211);
     --ts-glow-ring-w: 1.5px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2878,6 +2880,7 @@
     --ts-commands-cta: 42px;
     --ts-commands-gap: 8px;
     --ts-disc-point: 16px;
+    --ts-topbar-fade-tail: 20px;
     --ts-glow-ring-a: 0;
     --ts-glow-halo-a: 0.3;
     --ts-glow-halo-blur: 14;
@@ -2900,7 +2903,7 @@
     --ts-glint-buttons: 0;
     --ts-glint-low-top: 0;
     --ts-live-seen: 1.86;
-    --ts-surf-gradient: 0.06;
+    --ts-surf-gradient: 0.04;
     --ts-surf-gradient-reach: 0.7;
     --ts-surf-saturate: 1.3;
     --ts-surf-top-blur-mask: 0.45;
@@ -3036,7 +3039,7 @@
     --ts-navbar-main-chosen-ink: var(--ts-pal-glass-grey-50);
     --ts-navbar-main-chosen: var(--ts-pal-glass-blue-650);
     --ts-path-ink: var(--ts-pal-glass-blue-650);
-    --ts-guide-label: rgb(98, 72, 24);
+    --ts-guide-label: rgb(87, 64, 18);
     --ts-gold-ink: rgb(98, 72, 24);
     --ts-glass-stage: rgba(255, 248, 236, 0.3);
     --ts-topbar-over-media: rgba(27, 20, 70, 0.93);
@@ -3063,7 +3066,7 @@
     --ts-notice-main-ink: var(--ts-system-bg);
     --ts-period-key-edge: rgba(20, 17, 13, 0.4);
     --ts-world-edge: rgb(27, 20, 70);
-    --ts-surf-raised-n1-face: rgba(244, 240, 232, 0.66);
+    --ts-surf-raised-n1-face: rgba(244, 240, 232, 0.62);
     --ts-surf-raised-n2-face: rgba(255, 255, 255, 0.88);
     --ts-surf-raised-n3-face: rgba(255, 255, 255, 0.92);
     --ts-surf-raised-light-face: rgba(255, 255, 255, 0.42);
@@ -3142,6 +3145,8 @@
     --ts-commands-cta: 42px;
     --ts-commands-gap: 8px;
     --ts-disc-point: 16px;
+    --ts-hand-shape-wobble: 2.5px;
+    --ts-topbar-fade-tail: 20px;
     --ts-glow-ring-a: 1;
     --ts-glow-halo-a: 0.4;
     --ts-glow-halo-blur: 11;
@@ -3185,7 +3190,7 @@
     --ts-halo-state-inset: 0.14;
     --ts-halo-state-pool-inset: 0.08;
     --ts-halo-state-pool-alpha: 0.55;
-    --ts-hand-width-slow: 0.35;
+    --ts-hand-width-slow: 0.42;
     --ts-hand-width-fast: 0.22;
     --ts-hand-taper: 9;
     --ts-hand-taper-floor: 0.12;
@@ -3196,6 +3201,8 @@
     --ts-navbar-bump-half: 60;
     --ts-navbar-hi-rise: 16;
     --ts-navbar-hi-size: 48;
+    --ts-hand-shape-waves: 2;
+    --ts-hand-corner-jitter: 0.25;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
@@ -3315,7 +3322,7 @@
     --ts-on-accent: rgb(16, 23, 58);
     --ts-period-key-edge: rgba(214, 226, 255, 0.85);
     --ts-world-edge: rgb(6, 10, 34);
-    --ts-surf-raised-n1-face: rgba(6, 10, 36, 0.84);
+    --ts-surf-raised-n1-face: rgba(2, 4, 20, 0.66);
     --ts-surf-raised-n2-face: rgba(44, 56, 134, 0.88);
     --ts-surf-raised-n3-face: rgba(40, 52, 128, 0.88);
     --ts-surf-raised-light-face: rgba(214, 226, 255, 0.14);
@@ -3394,6 +3401,8 @@
     --ts-commands-cta: 42px;
     --ts-commands-gap: 8px;
     --ts-disc-point: 16px;
+    --ts-hand-shape-wobble: 2.5px;
+    --ts-topbar-fade-tail: 20px;
     --ts-glow-ring-a: 0.75;
     --ts-glow-halo-a: 0;
     --ts-glow-halo-blur: 9;
@@ -3427,7 +3436,7 @@
     --ts-glint-low-top: 0;
     --ts-live-ground: 1;
     --ts-live-seen: 1.2;
-    --ts-surf-gradient: 0.07;
+    --ts-surf-gradient: 0.04;
     --ts-surf-gradient-reach: 0.7;
     --ts-surf-saturate: 1.3;
     --ts-surf-top-blur-mask: 0.45;
@@ -3441,7 +3450,7 @@
     --ts-halo-state-inset: 0.14;
     --ts-halo-state-pool-inset: 0.08;
     --ts-halo-state-pool-alpha: 0.55;
-    --ts-hand-width-slow: 0.35;
+    --ts-hand-width-slow: 0.42;
     --ts-hand-width-fast: 0.22;
     --ts-hand-taper: 9;
     --ts-hand-taper-floor: 0.12;
@@ -3452,6 +3461,8 @@
     --ts-navbar-bump-half: 60;
     --ts-navbar-hi-rise: 16;
     --ts-navbar-hi-size: 48;
+    --ts-hand-shape-waves: 2;
+    --ts-hand-corner-jitter: 0.25;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {

@@ -119,7 +119,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(("1.2.5", "Level 4 · Components"), (node.Number, node.Name), "Bars and rows are 1.2.5's, level 4 (AT-270)");
             var rows = node.RowsOf(BarRows.Part).ToList();
             var want = PickRows().Concat(MeasureRows()).Concat(OptionRows)
-                .Concat(new[] { BarRows.TopRow, BarRows.SearchRow, BarRows.LabelGapRow, BarRows.SectionsRow, BarRows.DemoRow, BarRows.PageRow });
+                .Concat(new[] { BarRows.LabelGapRow, BarRows.SectionsRow, BarRows.DemoRow, BarRows.PageRow });
             CollectionAssert.AreEquivalent(want, rows.Select(r => r.Id), "one row per part pick, the sizes, the bars' options, the references and the demos");
             CollectionAssert.AreEqual(new[] { BarRows.DemoRow, BarRows.PageRow }, rows.TakeLast(2).Select(r => r.Id), "the two demos close the node");
             foreach (var row in rows)
@@ -129,11 +129,6 @@ namespace TileStories.Editor.Tests
             }
             foreach (string id in PickRows()) Assert.AreEqual("choice", _drawn.Single(x => x.Id == id).Family, id + ": a surface pick");
             foreach (string id in MeasureRows()) Assert.AreEqual("number", _drawn.Single(x => x.Id == id).Family, id + ": a slider");
-            foreach (var (id, home) in new[] { (BarRows.TopRow, SurfaceRows.Node), (BarRows.SearchRow, ElementRows.Node) })
-            {
-                var to = EditorIndex.Shared.Find(home).Node;
-                Assert.AreEqual(("ref", to.Number + " " + to.Name), _drawn.Where(x => x.Id == id).Select(x => (x.Family, x.Value)).Single(), id + ": a reference to its home");
-            }
         }
 
         [UnityTest]
@@ -199,18 +194,18 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
-        public IEnumerator DemoScreen_OnePick_OpensThatWall([Values("normal", "sun", "interior")] string wall)
+        public IEnumerator DemoScreen_OnePick_OpensThatWall([Values("normal", "interior")] string wall)
         {
             var opened = new List<ComponentGalleryHarness.Page>();
             BarRows.OpenForTest = opened.Add;
             yield return Open("balloons");
             var others = BarRows.DemoOf.Keys.Where(k => k != wall).ToList();
-            foreach (var pick in others.Append(wall))
+            foreach (var pick in new[] { wall }.Concat(others).Append(wall))
             {
                 Click(BarRows.DemoRow, pick);
                 yield return Repaint();
             }
-            Assert.AreEqual(BarRows.DemoOf[others[1]], opened[opened.Count - 2], "the wall picked before opens its demo screen");
+            Assert.AreEqual(BarRows.DemoOf[others.Last()], opened[opened.Count - 2], "the wall picked before opens its demo screen");
             Assert.AreEqual(BarRows.DemoOf[wall], opened.Last(), wall + ": one pick opens that wall's level-4 demo screen");
         }
 

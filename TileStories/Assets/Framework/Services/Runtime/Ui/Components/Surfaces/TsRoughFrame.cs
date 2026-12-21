@@ -56,6 +56,7 @@ namespace TileStories.Services
 
         public int BuildCount { get; private set; }
         public HandSpec Spec { get; private set; }
+        public HandShape Shape { get; private set; }
         private float _cometAt = -1f;
         private Vector2 _shift;
         public TsComet Comet { get; private set; }
@@ -139,6 +140,8 @@ namespace TileStories.Services
                 BuildCount++;
                 foreach (var poly in _geo.Polys) for (int i = 0; i < poly.Points.Length; i++) poly.Points[i] += shift;
             }
+            Shape = _brush != null ? HandShape.Of(spec) : null;
+            if (parent != null) foreach (var part in parent.hierarchy.Children()) if (part is TsVolume or TsGlint) part.MarkDirtyRepaint();
             MarkDirtyRepaint();
         }
 
@@ -293,6 +296,9 @@ namespace TileStories.Services
                 pen.Overshoot = Px(theme, LineRule.HandOvershoot);
                 pen.Drift = Px(theme, LineRule.HandOvershootDrift);
                 pen.Soft = Px(theme, LineRule.HandSoft);
+                pen.ShapeWobble = Px(theme, LineRule.HandShapeWobble);
+                pen.ShapeWaves = Num(theme, LineRule.HandShapeWaves, 0);
+                pen.CornerJitter = Num(theme, LineRule.HandCornerJitter, 0);
             }
             return pen.Plain && pen.Swell == 1 ? null : pen;
         }

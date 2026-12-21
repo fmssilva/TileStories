@@ -1,6 +1,6 @@
 // App > 1.2.5 Level 4 · Components > Bars and rows (U-CL KIT-U4A, D6): each bar's or row's part picks its level-1 surface per Theme x Mode
 // (ElementRows.PickCell, the elements inside keep their level-3 picks); the bars' sizes are sliders (SurfaceRows.Cell; the label gap and
-// the card's sections, the top bar and the search bar are references to their homes); the demo rows open the
+// the card's sections are a reference to its home; KIT-FIX: the top bar's discs, the search bar and its discs are picks); the demo rows open the
 using System.Collections.Generic;
 using System.Linq;
 using TileStories.DevTools;
@@ -12,14 +12,13 @@ namespace TileStories.Editor
     public static class BarRows
     {
         public const string Node = "app.design-system.bars-rows", Part = "ap:bars-rows", Prefix = Node + ".";
-        public const string TopRow = Prefix + "top-bar", SearchRow = Prefix + "search-bar", SectionsRow = Prefix + "card-bar-sections";
+        public const string SectionsRow = Prefix + "card-bar-sections";
         public const string LabelGapRow = Prefix + "navbar-label-gap";
         public const string DemoRow = Prefix + "demo-screen", PageRow = Prefix + "components-page";
 
         public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> DemoOf = new Dictionary<string, ComponentGalleryHarness.Page>
         {
             ["normal"] = ComponentGalleryHarness.Page.DemoLevel4,
-            ["sun"] = ComponentGalleryHarness.Page.DemoLevel4Sun,
             ["interior"] = ComponentGalleryHarness.Page.DemoLevel4Dark,
         };
 
@@ -38,6 +37,7 @@ namespace TileStories.Editor
             [Prefix + "navbar-hi-rise"] = "--ts-navbar-hi-rise",
             [Prefix + "navbar-hi-size"] = "--ts-navbar-hi-size",
             [Prefix + "navbar-bump-half"] = "--ts-navbar-bump-half",
+            [Prefix + "topbar-fade-tail"] = "--ts-topbar-fade-tail",
         };
 
         public static IEnumerable<string> PickRows => ComponentPicks.BarTokens.Select(t => Prefix + t.Substring(ComponentPicks.Prefix.Length));
@@ -67,6 +67,9 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "subrow-day")]
         [EditorRow(Prefix + "commands-body")]
         [EditorRow(Prefix + "commands-item")]
+        [EditorRow(Prefix + "topbar-disc")]
+        [EditorRow(Prefix + "search")]
+        [EditorRow(Prefix + "search-disc")]
         private static void DrawPick(EditorPartContext ctx, EditorIndex.Row row) => ElementRows.PickCell(ctx, row, Asset, TokenOf(row.Id), "Bars and rows");
 
         [EditorRow(Prefix + "commands-well")]
@@ -82,6 +85,7 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "navbar-hi-rise")]
         [EditorRow(Prefix + "navbar-hi-size")]
         [EditorRow(Prefix + "navbar-bump-half")]
+        [EditorRow(Prefix + "topbar-fade-tail")]
         private static void DrawMeasure(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Cell(ctx, row, Asset, MeasureOf[row.Id], "Bars and rows");
     }
 }

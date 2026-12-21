@@ -1,6 +1,7 @@
 // U-CL KIT-U4A: level 4 of the App tab's demo -- the kit's real bars and rows at the decided prints' places (r3_d4_componentes): the card
 // bar over the level-3 screen, and the parts page (main bar, card bars with an end section chosen, command rows, sub-row lines).
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine.UIElements;
 using TileStories.Services;
 
@@ -167,6 +168,36 @@ namespace TileStories.DevTools
                 transfer.style.width = 370f;
                 screen.Add(transfer);
             }
+            return screen;
+        }
+
+        public static readonly float[] TopBarsAt = { 11f, 211f, 411f, 611f };
+
+        public static VisualElement TopBars(VisualElement screen)
+        {
+            TsTopBar Bar(string name, string sub, int trail, bool search, float y)
+            {
+                var top = new TsTopBar(() => { }, null, null) { name = name };
+                top.SetTitle("The Ribeira Palace");
+                if (sub != "") top.Subtitle = sub;
+                top.SetEnd(false, false);
+                foreach (string icon in new[] { "map", "down", "info" }.Take(trail)) top.AddTrail(TsTopBar.Slot(icon, "m"));
+                top.SetDiscs("m");
+                if (search)
+                {
+                    var field = new TsField("search", "Search or ask") { name = name + "-search", Context = "chrome" };
+                    top.Search(field, () => { }, "Filters", new VisualElement[] { TsTopBar.Slot("gear", "m"), TsTopBar.Slot("scan", "m") });
+                }
+                top.style.position = Position.Absolute;
+                top.style.left = 0f;
+                top.style.top = y;
+                top.style.width = Width;
+                return top;
+            }
+            screen.Add(Bar("top-lead", "", 0, false, TopBarsAt[0]));
+            screen.Add(Bar("top-line", "Belém · 1755", 1, false, TopBarsAt[1]));
+            screen.Add(Bar("top-three", "", 3, false, TopBarsAt[2]));
+            screen.Add(Bar("top-search", "", 2, true, TopBarsAt[3]));
             return screen;
         }
 

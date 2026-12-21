@@ -1,4 +1,4 @@
-// U-CL KIT-U3: the App tab's demo screen at level 3 over the three walls, the disc states page and the controls page -- their prints.
+// U-CL KIT-U3: the App tab's demo screen at level 3 over the two walls (normal, interior), the disc states page and the controls page -- their prints.
 using System.Collections;
 using System.IO;
 using NUnit.Framework;
@@ -19,7 +19,7 @@ namespace TileStories.Tests
         private const string ScenePath = FrameworkPaths.ComponentGalleryScene;
         private static readonly ComponentGalleryHarness.Page[] Pages =
         {
-            ComponentGalleryHarness.Page.DemoLevel3, ComponentGalleryHarness.Page.DemoLevel3Sun, ComponentGalleryHarness.Page.DemoLevel3Dark,
+            ComponentGalleryHarness.Page.DemoLevel3, ComponentGalleryHarness.Page.DemoLevel3Dark,
             ComponentGalleryHarness.Page.DemoDiscStates, ComponentGalleryHarness.Page.DemoV12Controls,
         };
         private ComponentGalleryHarness _harness;
@@ -49,7 +49,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_Level3_FourLooks_ThreeWalls()
+        public IEnumerator Prints_Level3_FourLooks_TwoWalls()
         {
             string from = Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
             string to = Path.Combine(Application.dataPath, "..", "TestEvidence", "rounds", "U-CL-KIT-U3", "unity");

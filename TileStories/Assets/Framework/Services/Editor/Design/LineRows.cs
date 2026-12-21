@@ -15,7 +15,6 @@ namespace TileStories.Editor
         public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> DemoOf = new Dictionary<string, ComponentGalleryHarness.Page>
         {
             ["normal"] = ComponentGalleryHarness.Page.DemoLevel2,
-            ["sun"] = ComponentGalleryHarness.Page.DemoLevel2Sun,
             ["interior"] = ComponentGalleryHarness.Page.DemoLevel2Dark,
         };
 

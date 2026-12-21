@@ -1,4 +1,4 @@
-// U-CL KIT-U1: the App tab's demo screen at level 1 over the three walls -- its prints with rects, the glass blurred, the steps settled.
+// U-CL KIT-U1: the App tab's demo screen at level 1 over the two walls (normal, interior) -- its prints with rects, the glass blurred, the steps settled.
 using System.Collections;
 using System.IO;
 using NUnit.Framework;
@@ -19,7 +19,7 @@ namespace TileStories.Tests
     {
         private const string ScenePath = FrameworkPaths.ComponentGalleryScene;
         private static readonly ComponentGalleryHarness.Page[] Walls =
-            { ComponentGalleryHarness.Page.DemoLevel1, ComponentGalleryHarness.Page.DemoLevel1Sun, ComponentGalleryHarness.Page.DemoLevel1Dark };
+            { ComponentGalleryHarness.Page.DemoLevel1, ComponentGalleryHarness.Page.DemoLevel1Dark };
         private ComponentGalleryHarness _harness;
 
         [UnitySetUp]
@@ -47,7 +47,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
-        public IEnumerator Prints_Level1_FourLooks_ThreeWalls()
+        public IEnumerator Prints_Level1_FourLooks_TwoWalls()
         {
             string from = Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
             string to = Path.Combine(Application.dataPath, "..", "TestEvidence", "rounds", "U-CL-KIT-U1", "unity");
@@ -63,7 +63,7 @@ namespace TileStories.Tests
                     foreach (string ext in new[] { ".png", ".json" }) File.Copy(Path.Combine(from, stem + ext), Path.Combine(to, stem + ext), true);
                     n++;
                 }
-            Assert.AreEqual(12, n, "three walls in the four looks");
+            Assert.AreEqual(8, n, "two walls in the four looks");
         }
 
         [UnityTest]

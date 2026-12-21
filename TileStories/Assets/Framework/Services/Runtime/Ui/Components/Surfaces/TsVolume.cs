@@ -1,6 +1,6 @@
-// The volume child: VolumeRule's layers (an old kind's --ts-<kind>-volume/-drop, or a level-1 surface's relief, shadow, glass face,
-// gradient and sunk layers, and its level-2 outline, chosen ring and halos from LineRule), painted past its parent's box, each alpha set
-// for Unity's linear blend against what lies under it. It hands the pick's brush weight to the sibling hand line and its light to the glint.
+// The volume child: VolumeRule's layers (an old kind's --ts-<kind>-volume/-drop, or a level-1 surface's relief, shadow, glass face, gradient
+// and sunk layers, its level-2 outline, ring and halos), each alpha set for Unity's linear blend; it follows the sibling brush's HandShape
+// (KIT-FIX; blurred shadows keep the box), hands the brush weight to the hand line and its light to the glint; TopFoot: the band's content.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -36,6 +36,13 @@ namespace TileStories.Services
             get => _top;
             set { _top = value; _key = null; Refresh(); }
         }
+
+        public float TopFoot
+        {
+            get => _topFoot;
+            set { if (_topFoot.Equals(value)) return; _topFoot = value; MarkDirtyRepaint(); }
+        }
+        private float _topFoot = float.NaN;
 
         public SurfaceLook? Surface
         {
@@ -234,7 +241,7 @@ namespace TileStories.Services
 
         private void DrawTop(MeshGenerationContext mgc, RRect face)
         {
-            float Share(float y) => Mathf.Clamp01((y - face.Y) / face.H);
+            float Share(float y) => VolumeRule.TopShare(y - face.Y, face.H, _topFoot, _topStops.Count > 1 ? _topStops[1].x : 0f);
             var blurred = _source?.BlurredFor(SurfaceRule.TopBlur);
             if (blurred != null) Emit(mgc, VolumeRule.Fill(face, y => White(Mask(Share(y)))), blurred);
             Emit(mgc, VolumeRule.Fill(face, y => new Color(_topColour.r, _topColour.g, _topColour.b, _topColour.a * Stop(Share(y)) * Mask(Share(y)))), null);
@@ -286,8 +293,11 @@ namespace TileStories.Services
             var ground = Ground() ?? new Color(faceGround.r, faceGround.g, faceGround.b, 1f);
             var outer = new List<VolumeQuad>();
             for (int i = _outer.Count - 1; i >= 0; i--)
-                outer.AddRange(_surface != null && linear ? VolumeRule.Bands(_outer[i], face, ground) : VolumeRule.Bands(linear ? VolumeRule.OverGround(_outer[i], under) : _outer[i], face));
-            Emit(mgc, outer, null);
+            {
+                var bands = _surface != null && linear ? VolumeRule.Bands(_outer[i], face, ground) : VolumeRule.Bands(linear ? VolumeRule.OverGround(_outer[i], under) : _outer[i], face);
+                outer.AddRange(Follow(bands, _outer[i].Blur <= 0f));
+            }
+            Emit(mgc, outer, null, false);
             if (_top) DrawTop(mgc, face);
             if (PaintsGlass)
             {
@@ -330,14 +340,35 @@ namespace TileStories.Services
             return Mathf.Lerp(_edge[a], _edge[b], i - a);
         }
 
-        public List<VolumeQuad> Follow(List<VolumeQuad> quads) => _edge != null ? VolumeRule.Bend(quads, Face(), _edge, _edgeStep) : quads;
+        public List<VolumeQuad> Follow(List<VolumeQuad> quads) => Follow(quads, true);
+
+        private List<VolumeQuad> Follow(List<VolumeQuad> quads, bool drawn)
+        {
+            var face = Face();
+            if (_edge != null) quads = VolumeRule.Bend(quads, face, _edge, _edgeStep);
+            return drawn && HandShape() is { } hand ? VolumeRule.Warp(quads, face, (x, y) => hand.Shift(x - face.X, y - face.Y), (float)hand.Depth, (float)hand.Inside + VolumeRule.WarpPiece) : quads;
+        }
+
+        public HandShape HandShape()
+        {
+            if (parent == null) return null;
+            foreach (var child in parent.hierarchy.Children())
+                if (child is TsRoughFrame { Shape: { } shape }) return shape;
+            return null;
+        }
+
+        public Vector2 ShiftAt(float x, float y)
+        {
+            var face = Face();
+            return HandShape() is { } hand ? hand.Shift(x - face.X, y - face.Y) : Vector2.zero;
+        }
 
         private float[] _edge;
         private float _edgeStep = 2f;
 
-        private void Emit(MeshGenerationContext mgc, List<VolumeQuad> quads, Texture texture)
+        private void Emit(MeshGenerationContext mgc, List<VolumeQuad> quads, Texture texture, bool follow = true)
         {
-            quads = Follow(quads);
+            if (follow) quads = Follow(quads);
             if (quads.Count == 0) return;
             if (quads.Count > MaxQuads)
             {

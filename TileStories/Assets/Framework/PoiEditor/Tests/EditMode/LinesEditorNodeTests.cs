@@ -110,20 +110,20 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
-        public IEnumerator DemoScreen_OnePick_OpensThatWall([Values("normal", "sun", "interior")] string wall)
+        public IEnumerator DemoScreen_OnePick_OpensThatWall([Values("normal", "interior")] string wall)
         {
             var opened = new List<ComponentGalleryHarness.Page>();
             LineRows.OpenForTest = opened.Add;
             yield return Open("balloons");
             var others = LineRows.DemoOf.Keys.Where(k => k != wall).ToList();
-            foreach (var pick in others.Append(wall))
+            foreach (var pick in new[] { wall }.Concat(others).Append(wall))
             {
                 EditorRowDrawers.PickForTest = (row, shown) => row.Id == LineRows.DemoRow ? pick : null;
                 _window.Send(InputEvent());
                 EditorRowDrawers.PickForTest = null;
                 yield return Repaint();
             }
-            Assert.AreEqual(LineRows.DemoOf[others[1]], opened[opened.Count - 2], "the wall picked before opens its demo screen");
+            Assert.AreEqual(LineRows.DemoOf[others.Last()], opened[opened.Count - 2], "the wall picked before opens its demo screen");
             Assert.AreEqual(LineRows.DemoOf[wall], opened.Last(), wall + ": one pick opens that wall's level-2 demo screen");
         }
 

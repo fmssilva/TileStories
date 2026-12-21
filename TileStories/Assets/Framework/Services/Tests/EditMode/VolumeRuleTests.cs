@@ -34,7 +34,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ACurvedEdge_RunsStraightFromRowToRow_NoSteps()
         {
-            // morning list 10: a disc's ring is rows of trapezoids, each row's foot where the next row's top starts
             var disc = new RRect(0, 0, 40, 40, 20, 20, 20, 20);
             var ring = VolumeRule.Bands(VolumeRule.Parse("0 0 0 1.5px #000000")[0], disc).Where(q => q.X0 < 20f).OrderBy(q => q.Y0).ToList();
             Assert.Greater(ring.Count(q => Mathf.Abs(q.X0 - q.X0b) > 0.2f), 4, "the rows slant along the curve");
@@ -134,6 +133,17 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0f, a0, 0.01f);
             Assert.AreEqual(200f, a1, 0.01f);
             Assert.IsFalse(Face.Span(-1f, out _, out _));
+        }
+
+        [Test]
+        public void TopShare_TheContentHoldsHalfTheKnee_TheTailFadesOut_NoFootIsTheWholeBand()
+        {
+            Assert.AreEqual(0.105f, VolumeRule.TopShare(30f, 80f, 60f, 0.42f), 0.001f, "half the content: a quarter of the way to the knee");
+            Assert.AreEqual(0.21f, VolumeRule.TopShare(60f, 80f, 60f, 0.42f), 0.001f, "the content's foot: half the knee");
+            Assert.AreEqual(0.605f, VolumeRule.TopShare(70f, 80f, 60f, 0.42f), 0.001f, "half the tail: half way from there to clear");
+            Assert.AreEqual(1f, VolumeRule.TopShare(80f, 80f, 60f, 0.42f), 0.001f, "the band's foot: clear");
+            Assert.AreEqual(0.5f, VolumeRule.TopShare(40f, 80f, float.NaN, 0.42f), 0.001f, "no foot: y over the height");
+            Assert.AreEqual(0.5f, VolumeRule.TopShare(40f, 80f, 90f, 0.42f), 0.001f, "a foot past the band: y over the height");
         }
     }
 }

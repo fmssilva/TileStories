@@ -27,13 +27,16 @@ Look: `domains/app-tab/_app-tab.md` «Regras de todos os ecrãs», §1, §2, §4
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | Playful brush: wobbly, smooth, thin-thick shapes on panels, buttons, bars; 2× crop, both Playful looks | img: TestEvidence/rounds/U-CL-KIT-FIX/brush_2x.jpg | reads hand-drawn by shape, not only width | open |
-| 2 | design | demo screen level 4, 4 looks, normal and interior walls | img: TestEvidence/rounds/U-CL-KIT-FIX/normal.jpg, TestEvidence/rounds/U-CL-KIT-FIX/interior.jpg | glass bars and buttons; deep black dark base; lighter light base | open |
-| 3 | design | top bar compact: left button, title, optional breadcrumb line, 0–3 right buttons, 4 looks | img: TestEvidence/rounds/U-CL-KIT-FIX/top_bar.jpg | no extra margin under the buttons | open |
-| 4 | design | contrast on the Unity pixels, 2 walls | file: TestEvidence/rounds/U-CL-KIT-FIX/contrast.md | text ≥ 5:1, buttons ≥ 3:1, 4 looks | open |
-| 5 | code | no «sun» wall nor Bright light/sun state left in code, tests or docs of the kit | file: TestEvidence/rounds/U-CL-KIT-FIX/no_sun.txt | git grep for sun / SunWall over the kit paths and app-tab docs is empty | open |
-| 6 | code | components only compose picks | test: KitUseGuardTests | green, red with a planted literal | open |
-| 7 | data | values equal valores.md | test: ThemeValuesMatchTests | 0 differences | open |
-| 8 | code | demo opens over the 2 walls | test: ComponentsLevelSceneTests | all pass | open |
+| 1 | design | Playful brush: wobbly, smooth, thin-thick shapes on panels, buttons, bars; 2× crop, both Playful looks | img: TestEvidence/rounds/U-CL-KIT-FIX/brush_2x.jpg | reads hand-drawn by shape, not only width | done |
+| 2 | design | demo screen level 4, 4 looks, normal and interior walls | img: TestEvidence/rounds/U-CL-KIT-FIX/normal.jpg, TestEvidence/rounds/U-CL-KIT-FIX/interior.jpg | glass bars and buttons; deep black dark base; lighter light base | done |
+| 3 | design | top bar compact: left button, title, optional breadcrumb line, 0–3 right buttons, 4 looks | img: TestEvidence/rounds/U-CL-KIT-FIX/top_bar.jpg | no extra margin under the buttons | done |
+| 4 | design | contrast on the Unity pixels, 2 walls | file: TestEvidence/rounds/U-CL-KIT-FIX/contrast.md | text ≥ 5:1, buttons ≥ 3:1, 4 looks | done |
+| 5 | code | no «sun» wall nor Bright light/sun state left in code, tests or docs of the kit | file: TestEvidence/rounds/U-CL-KIT-FIX/no_sun.txt | git grep for sun / SunWall over the kit paths and app-tab docs is empty | done |
+| 6 | code | components only compose picks | test: KitUseGuardTests | green, red with a planted literal | done |
+| 7 | data | values equal valores.md | test: ThemeValuesMatchTests | 0 differences | done |
+| 8 | code | demo opens over the 2 walls | test: ComponentsLevelSceneTests | all pass | done |
+| 9 | code | the hand shape bends the outline, face, glass and light together; the top band holds its content | test: HandShapeTests, VolumeRuleTests | green | done |
+| 10 | code | the other levels over the 2 walls, their Editor rows (no sun option) | test: SurfaceLevelSceneTests, LinesLevelSceneTests, SurfaceEditorNodeTests, ElementsEditorNodeTests, GlobalColoursEditorNodeTests | all pass | done |
+| 11 | Editor | 1.2.5 rows: top bar discs, search bar, search discs, top bar fade tail (field-search moved); the brush shape rows | test: ComponentsEditorNodeTests, LinesEditorNodeTests, EditorIndexTests | all pass | done |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).

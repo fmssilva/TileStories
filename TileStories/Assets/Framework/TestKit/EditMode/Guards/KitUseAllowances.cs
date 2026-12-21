@@ -177,6 +177,10 @@ namespace TileStories.Editor.Tests
                 ["RadialNeck"] = "shape: the neck share the rings leave out",
                 ["steps"] = "shape: a curve's tessellation steps",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShape.cs"] = new()
+            {
+                ["Turn"] = "shape: the hand shape's own geometry (the turn, the main wave's share, the small-side scale 110 like brushPath, its floor, the corner share and cap, the warp band and its share of the side); the amounts are --ts-hand-shape-* (U-CL KIT-FIX)",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandPenRule.cs"] = new()
             {
                 ["Wave1"] = "shape: the Lab brushPath's own waves (wobble sin 3/8/19 at .55/.3/.15, width sin 2/11; kit_types.html l.748; the widths are --ts-hand-*; U-CL KIT-U2)",
@@ -236,6 +240,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = new()
             {
                 ["Step"] = "shape: the volume's raster step",
+                ["WarpPiece"] = "shape: the hand-shape warp's grid step (px) and the share of the top band's fade knee its content holds (U-CL KIT-FIX)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Talk/TsVoiceRecorder.cs"] = new()
             {

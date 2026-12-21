@@ -1,0 +1,114 @@
+# U-CL-KIT-FIX · no sun wall left (git grep over the working tree, 2026-12-19 10:50)
+# Scope: TileStories/Assets/Framework/{Services,PoiEditor,TestKit,AppShell,Wall,Media}, proj_guides/domains/app-tab/{valores.md,_app-tab.md}, tools/surface_contrast.py (assets excluded)
+# Wall terms: DemoLevel*Sun pages, demolevel*sun prints, a "sun" wall key, 'Wall in the sun', 'in the sun' / 'ao sol' walls, '3 paredes' / 'three walls'.
+
+## 1. Sun wall (must be empty)
+(none)
+
+## 2. Other 'sun' lines in scope, kept (not a wall)
+# Bright light (the automatic device state, kept by the developer's correction aab0947): ThemeTable.StateOrder, ts-sun-bright, BrightLightReader/Rule, SetSun, the Lab theme export, the glass floor, the Editor row and its help.
+# The day's sun phase (Wall time data, migrator), the 'sun' icon (light/dark action), the device contrast capture's light condition (sun/shade/room).
+TileStories/Assets/Framework/AppShell/Runtime/AppDesignHost.cs:87:    // Bright light on the device: the AR camera's light estimate each frame -> BrightLightRule -> ThemeController.SetSun.
+TileStories/Assets/Framework/AppShell/Runtime/AppDesignHost.cs:88:    // Under Auto it asks the camera for its ambient intensity (ARCore gives a brightness, ARKit lumens) and sets the sun state as the
+TileStories/Assets/Framework/AppShell/Runtime/AppDesignHost.cs:108:                ThemeController.SetSun(false);
+TileStories/Assets/Framework/AppShell/Runtime/AppDesignHost.cs:126:            else ThemeController.SetSun(false);
+TileStories/Assets/Framework/AppShell/Runtime/AppDesignHost.cs:140:            if (bright != ThemeController.SunBright) ThemeController.SetSun(bright);
+TileStories/Assets/Framework/AppShell/Runtime/AppShellActions.cs:23:            registry.Register(new ActionDef(Mode, "Light or dark (one tap: the other)", "sun", "settings_mode", _ => Run(ProfileServ
+TileStories/Assets/Framework/AppShell/Runtime/Data/AppShellSettings.cs:62:            new ItemRef("mode", "sun", "settings_mode"), new ItemRef("text_size", "lines", "settings_text"),
+TileStories/Assets/Framework/AppShell/Runtime/StaticState.cs:36:            new Entry(typeof(ThemeController), ThemeController.ResetStaticState, "Mode", "Theme", "Picks", "AppCells", "ThemeStyles", "T
+TileStories/Assets/Framework/AppShell/Tests/EditMode/LabAppShellFixture.cs:122:            ("mode", "Light or dark (one tap: the other)", "sun", "settings_mode", "app", "screen/choose.js"),
+TileStories/Assets/Framework/AppShell/Tests/EditMode/LabAppShellFixture.cs:140:        public static readonly (string Action, string Icon, string Word)[] QuickIcons = { ("mode", "sun", "settings_mode"
+TileStories/Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs:138:            // - URP lights the subject with its one main light (the scene's sun), never this rig's own
+TileStories/Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs:139:            //   directionals; the viewer light is the key standing in as that sun for this one render
+TileStories/Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs:140:            var sun = RenderSettings.sun;
+TileStories/Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs:141:            RenderSettings.sun = _key;
+TileStories/Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs:143:            finally { RenderSettings.sun = sun; }
+TileStories/Assets/Framework/PoiEditor/Editor/Documents/Migrations/WallDataMigrator.cs:411:    // Fun's own words where they were written (an empty value writes no cell); `fun` goes. The Day axis's st
+TileStories/Assets/Framework/PoiEditor/Editor/Documents/Migrations/WallDataMigrator.cs:412:    // phase (`sun`) from the Lab's stop ids (dawn, morning = day, dusk, night); a stop with another id gets 
+TileStories/Assets/Framework/PoiEditor/Editor/Documents/Migrations/WallDataMigrator.cs:416:        // The Lab day's stop ids and the sun's phase each is
+TileStories/Assets/Framework/PoiEditor/Editor/Documents/Migrations/WallDataMigrator.cs:438:                    output.Set(member.Key, Each(stops, st => Sun(Named(st, context), day)));
+TileStories/Assets/Framework/PoiEditor/Editor/Documents/Migrations/WallDataMigrator.cs:491:        // A Day stop's sun from its Lab id (a sun it has already is kept)
+TileStories/Assets/Framework/PoiEditor/Editor/Documents/Migrations/WallDataMigrator.cs:492:        private static JsonObject Sun(JsonObject stop, bool day)
+TileStories/Assets/Framework/PoiEditor/Editor/Documents/Migrations/WallDataMigrator.cs:494:            if (!day || stop.Has("sun")) return stop;
+TileStories/Assets/Framework/PoiEditor/Editor/Documents/Migrations/WallDataMigrator.cs:496:            if (SunOfLabStop.TryGetValue(id, out var phase)) stop.Set("sun", new JsonString(phase));
+TileStories/Assets/Framework/PoiEditor/Editor/MarkerConfig/POIEditorToolWindow.SearchFilterHelp.cs:355:            "- Every button, chip, row and map dot is comfortable to tap one-handed, and text sta
+TileStories/Assets/Framework/PoiEditor/EditorIndex.json:1970:         "help": "Accent · Soft by role · Bold by role: each action its role's face, lip and ink (Story sky, Guide sun, Save coral, Media
+TileStories/Assets/Framework/PoiEditor/EditorIndex.json:2478:         "help": "Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the
+TileStories/Assets/Framework/PoiEditor/EditorIndex.json:13329:       "help": "The look's · Story (sky) · Guide (sun) · Save (coral) · Media (mint) · Play (grape): the body's ground a role token, 
+TileStories/Assets/Framework/PoiEditor/EditorIndex.json:14066:         "id": "places.the-wall.the-wall-s-time.sun",
+TileStories/Assets/Framework/PoiEditor/EditorIndex.json:14067:         "name": "Sun",
+TileStories/Assets/Framework/PoiEditor/EditorIndex.json:14072:         "help": "The sun reads the site (3.1.7 › The site).",
+TileStories/Assets/Framework/PoiEditor/EditorIndex.json:14379:         "note": "Data in Unity since M4e1: geo.json's site (WallGeoreference, TileStories.Geo), handed to the wall's time for the sun; th
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/Migrations/time_v2.json:506:          "sun": "dawn"
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/Migrations/time_v2.json:539:          "sun": "day"
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/Migrations/time_v2.json:574:          "sun": "dusk"
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/Migrations/time_v2.json:608:          "sun": "night"
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/defaults_pinned.json:4:  "TileStories.Data.AppScreensSettings": "{\"start\":{\"on\":true,\"lines\":true,\"hold\":1.2000000476837159,\"picture
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/defaults_pinned.json:100:  "TileStories.Data.OnboardingSettings": "{\"askAudience\":\"start\",\"askStyle\":true,\"askMode\":true,\"askText\":
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/defaults_pinned.json:134:  "TileStories.Data.TimeStop": "{\"id\":\"\",\"date\":\"\",\"name\":[],\"imp\":0,\"scene\":\"\",\"pic\":\"\",\"look\
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/WallDataMigratorTests.cs:161:        // name with a cell per language and audience, `fun` gone, the day's stops their sun's phase, every other mem
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/WallDataMigratorTests.cs:175:            CollectionAssert.AreEqual(new[] { "dawn", "day", "dusk", "night" }, record.axes[1].stops.Select(st => st.
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/WallDataMigratorTests.cs:179:        // with only Fun's words keeps them in its Fun cell; the cells follow the wall's languages, then the others; 
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/WallDataMigratorTests.cs:180:        // day stop the Lab never named gets none, a sun already there is kept; a highlight's and a zoom stop's names
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/WallDataMigratorTests.cs:190:                + "{\"id\":\"d\",\"kind\":\"day\",\"stops\":[{\"id\":\"morning\"},{\"id\":\"siesta\"},{\"id\":\"night
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/WallDataMigratorTests.cs:198:            Assert.AreEqual("", a.sun, "a Years stop has no sun");
+TileStories/Assets/Framework/PoiEditor/Tests/EditMode/WallDataMigratorTests.cs:201:            CollectionAssert.AreEqual(new[] { "day", "", "dusk" }, time.axes[1].stops.Select(st => st.sun).ToArray())
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json:5135:    "knob": "sun",
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json:5152:    "knob": "sun",
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json:5233:    "knob": "sun",
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json:22936:    "selector": ".ts-app.ts-theme-default.ts-sun-bright",
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json:22942:    "selector": ".ts-app.ts-theme-default.ts-sun-bright.ts-mode-light",
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json:22952:    "selector": ".ts-app.ts-theme-default.ts-sun-bright.ts-mode-dark",
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json:22962:    "selector": ".ts-app.ts-theme-default.ts-sun-bright.ts-style-balloons",
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json:22968:    "selector": ".ts-app.ts-theme-default.ts-sun-bright.ts-style-balloons.ts-mode-light",
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json:22976:    "selector": ".ts-app.ts-theme-default.ts-sun-bright.ts-style-balloons.ts-mode-dark",
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json:22991:    "selector": ".ts-app.ts-theme-default.ts-style-glass.ts-mode-light.ts-sun-bright",
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json:23005:    "selector": ".ts-app.ts-theme-default.ts-style-glass.ts-mode-dark.ts-sun-bright",
+TileStories/Assets/Framework/Services/Editor/Theme/LabExport/theme.json:23565:   "sun"
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Icons/UiIcons.cs:83:            ["sun"] = "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Rules/BrightLightRule.cs:1:// Whether the screen shows its bright-light state (ts-sun-bright), pure.
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Rules/GeneratedSheetSpec.cs:180:            string text, bool reduceCut, string sun = "normal", IReadOnlyList<string> format = null)
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Rules/GeneratedSheetSpec.cs:188:            foreach (var s in ThemeTable.StateOrder) c.Add("ts-" + s + "-" + (sun == "bright" ? "bright" : "norma
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/ThemeAsset.cs:28:        [Tooltip("Every knob's options (accent, roundness, ... wobble) and the light states (sun): each a set of values laid ove
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/ThemeController.cs:21:        public static bool SunBright { get; private set; }
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/ThemeController.cs:72:        public static void ApplyLook(VisualElement root, string themeKey, string mode, string text = TextStepRule.Medium, b
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/ThemeController.cs:78:            var classes = Classes(theme, themeKey, mode, OwnPicks(theme, themeKey), MotionLevel.Follow, text, false, sunBri
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/ThemeController.cs:210:        public static void SetSun(bool bright)
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/ThemeController.cs:212:            bool moved = SunBright != bright;
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/ThemeController.cs:213:            SunBright = bright;
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/ThemeController.cs:246:            SunBright = false;
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/ThemeController.cs:257:            MotionLevel motion, string text, bool reduceCut, bool sunBright)
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/ThemeController.cs:260:            return GeneratedSheetSpec.RootClasses(TableOf(theme), mode, all, motion, text, reduceCut, sunBright ? "bright"
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/ThemeController.cs:277:            var classes = Classes(theme, ShownTheme(theme), ShownMode(theme), PicksNow(theme), Motion, Text, ReduceCut, Su
+TileStories/Assets/Framework/Services/Runtime/Ui/Theme/ThemeTable.cs:176:        public static readonly string[] StateOrder = { "sun" };
+TileStories/Assets/Framework/Services/Tests/EditMode/BrightLightRuleTests.cs:6:    // BrightLightRule: Auto sets the sun state at the threshold, Off never; the estimate's brightness, else its lumens, 
+TileStories/Assets/Framework/Services/Tests/EditMode/ContrastCaptureRuleTests.cs:51:            Assert.AreEqual("Contrast: light=sun kind=label name=lamp at=0,0 px=16x24 worst=21.00 p5=21.00 letters=2
+TileStories/Assets/Framework/Services/Tests/EditMode/ContrastCaptureRuleTests.cs:52:                ContrastCaptureRule.LogLine(r, "sun"));
+TileStories/Assets/Framework/Services/Tests/EditMode/GeneratedSheetSpecTests.cs:101:            foreach (var s in new[] { ".ts-sun-bright.ts-style-balloons" })
+TileStories/Assets/Framework/Services/Tests/EditMode/GeneratedSheetSpecTests.cs:103:            Assert.IsFalse(sel.Contains(root + ".ts-sun-normal"), "Normal lays nothing: an empty rule is not written
+TileStories/Assets/Framework/Services/Tests/EditMode/GeneratedSheetSpecTests.cs:104:            Assert.Greater(sel.IndexOf(root + ".ts-sun-bright"), sel.IndexOf(root + ".ts-wobble-doodle"), "after the
+TileStories/Assets/Framework/Services/Tests/EditMode/GeneratedSheetSpecTests.cs:105:            Assert.Greater(sel.IndexOf(root + ".ts-sun-bright.ts-style-balloons"), sel.IndexOf(root + ".ts-sun-brigh
+TileStories/Assets/Framework/Services/Tests/EditMode/GeneratedSheetSpecTests.cs:106:            Assert.Less(sel.IndexOf(root + ".ts-sun-bright.ts-style-balloons"), sel.IndexOf(root + ".ts-text-s"), "b
+TileStories/Assets/Framework/Services/Tests/EditMode/GeneratedSheetSpecTests.cs:107:            Assert.IsTrue(sel.Contains(root + ".ts-sun-bright.ts-style-balloons.ts-mode-light"), "Balloons' own brig
+TileStories/Assets/Framework/Services/Tests/EditMode/GeneratedSheetSpecTests.cs:116:            Assert.IsFalse(rules.Any(r => r.Selector.StartsWith(root + ".ts-style-") && r.Selector.EndsWith(".ts-sun
+TileStories/Assets/Framework/Services/Tests/EditMode/GeneratedSheetSpecTests.cs:130:                "ts-depth-flat ts-voice-quiet ts-motif-soft ts-buttons-soft ts-wobble-sketchy ts-sun-normal ts-text-
+TileStories/Assets/Framework/Services/Tests/EditMode/GeneratedSheetSpecTests.cs:136:            StringAssert.Contains(" ts-sun-bright ts-text-l", " " + string.Join(" ", GeneratedSheetSpec.RootClasses(
+TileStories/Assets/Framework/Services/Tests/EditMode/GlassRowsTests.cs:34:                Assert.AreEqual(0.70f, _copy.ResolverFor(mode, new[] { "style-glass", "sun-bright" }).TryColour("--ts-glass-me
+TileStories/Assets/Framework/Services/Tests/EditMode/GlassRowsTests.cs:35:            Assert.IsTrue(_copy.ResolverFor("light", new[] { "style-balloons", "sun-bright" }).TryColour("--ts-glass-media", o
+TileStories/Assets/Framework/Services/Tests/EditMode/GlassRuleTests.cs:39:                foreach (var picks in new[] { new[] { "style-glass" }, new[] { "style-glass", "sun-bright" }, new[] { "style-b
+TileStories/Assets/Framework/Services/Tests/EditMode/ThemeReadTests.cs:60:                    var picks = new List<string[]> { new[] { "style-" + style.key }, new[] { "style-" + style.key, "sun-bright
+TileStories/Assets/Framework/Services/Tests/EditMode/ThemeTableRuleTests.cs:38:                "every knob but the style (the catalogue) and the sun state; no Glass, no Block cards (V7a)");
+TileStories/Assets/Framework/Services/Tests/PlayMode/ThemeFrameSceneTests.cs:212:        // The P0 glare layer (35 % white over the whole screen: sun on the glass) over the real card in both modes: a 
+TileStories/Assets/Framework/Services/Tests/PlayMode/TypefaceMeasureTests.cs:173:        // The rich text block under the P0 glare layer: a white sheet at 35 % over the whole screen (sun on the glass,
+TileStories/Assets/Framework/TestKit/EditMode/Guards/KitUseAllowances.cs:329:                ["BrightFloor"] = "a11y: the glass's floor under bright light (legibility in the sun)",
+TileStories/Assets/Framework/TestKit/PlayMode/SceneLeakGuard.cs:37:                + (ThemeController.SunBright ? " / bright" : "");
+TileStories/Assets/Framework/TestKit/PlayMode/SearchSceneFixture.cs:86:            public bool ThemeReduceCut, ThemeSunBright;
+TileStories/Assets/Framework/TestKit/PlayMode/SearchSceneFixture.cs:292:                ThemeMotion = ThemeController.Motion, ThemeReduceCut = ThemeController.ReduceCut, ThemeSunBright = ThemeControll
+TileStories/Assets/Framework/TestKit/PlayMode/SearchSceneFixture.cs:364:            if (ThemeController.SunBright != at.ThemeSunBright) ThemeController.SetSun(at.ThemeSunBright);
+Binary file TileStories/Assets/Framework/Wall/Dev/MarkerGallery/Backdrops/backdrop.png matches
+Binary file TileStories/Assets/Framework/Wall/Runtime/Markers/World/Icons/IconInfrastructures.png matches
+Binary file TileStories/Assets/Framework/Wall/Runtime/Markers/World/Icons/IconMilitary.png matches
+TileStories/Assets/Framework/Wall/Runtime/Rules/OnTap/OnTapComposeRule.cs:46:            { ("story", "Story (sky)"), ("guide", "Guide (sun)"), ("save", "Save (coral)"), ("media", "Media (mint)"), ("pl
+TileStories/Assets/Framework/Wall/Runtime/Rules/OnTap/OnTapComposeRule.cs:75:            new TapPart(Tint, "Body colour", "The body's ground: the look's own, or a role's colour (the kit's role tokens:
+TileStories/Assets/Framework/Wall/Tests/EditMode/LabComposeExpected.cs:36:            new Part { Key = "tint", Name = "Body colour", Help = "The body's ground: the look's own, or a role's colour (the 
+TileStories/Assets/Framework/Wall/Tests/EditMode/LabComposeExpected.cs:40:                new Def { Key = "guide", Name = "Guide (sun)", Unity = "the body's tint the role's token --ts-role-guide (its 

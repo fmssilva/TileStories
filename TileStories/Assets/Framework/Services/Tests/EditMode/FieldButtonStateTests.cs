@@ -92,7 +92,7 @@ namespace TileStories.Editor.Tests
                 content.Kind = "text";
                 Assert.IsTrue(ThemeController.TryResolverFor(button.Box, out var theme), "precondition: the look resolves");
                 Assert.AreEqual("--ts-el-field-button", button.PickToken);
-                Assert.AreEqual("--ts-el-field-search", search.PickToken);
+                Assert.AreEqual(ComponentPicks.Search, search.PickToken);
                 Assert.AreEqual("--ts-el-field-content", content.PickToken);
                 Assert.AreEqual(SurfaceDepth.Raised, TsSurface.DepthOf(button.Box), $"{style} {mode}: the field button raised");
                 Assert.AreEqual(SurfaceDepth.Raised, TsSurface.DepthOf(search.Box), $"{style} {mode}: the search over the camera raised");

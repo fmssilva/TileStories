@@ -1,4 +1,6 @@
 // Premium's volume as pure geometry: the Lab's shadow lists (--ts-glass-volume, --ts-solid-drop) in, bands of rows out (V7l layer table), each layer's alpha set for Unity's linear blend so its pixel is the Lab's (U-AT5 study).
+// KIT-FIX: Warp bends a face's rows to the hand shape on a shared WarpPiece grid (rows share edge vertices, no seams); TopShare maps the top band:
+// its content holds the fade to half the knee (TopHold), the tail fades the rest.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -139,6 +141,65 @@ namespace TileStories.Services
                 if (right > hi + 1e-3f) bent.Add(Piece(q, hi, q.X1, hi, q.X1b));
             }
             return bent;
+        }
+
+        public const float WarpPiece = 4f, TopHold = 0.5f;
+
+        public static float TopShare(float y, float height, float foot, float knee)
+        {
+            if (height <= 0f) return 0f;
+            if (float.IsNaN(foot) || foot <= 0f || foot >= height || knee <= 0f || knee >= 1f) return Mathf.Clamp01(y / height);
+            float held = knee * TopHold;
+            return y <= foot ? Mathf.Clamp01(y / foot) * held : held + (1f - held) * Mathf.Clamp01((y - foot) / (height - foot));
+        }
+
+        public static List<VolumeQuad> Warp(List<VolumeQuad> quads, RRect face, Func<float, float, Vector2> shift, float band, float reach)
+        {
+            if (shift == null) return quads;
+            var warped = new List<VolumeQuad>(quads.Count * 2);
+            float left = face.X, right = face.X + face.W;
+            bool Banded(float y) => y < face.Y + band || y > face.Y + face.H - band;
+            List<float> Edge(float x0, float x1, float y)
+            {
+                var xs = new List<float> { x0 };
+                bool all = Banded(y);
+                for (float c = Mathf.Floor(x0 / WarpPiece + 1f) * WarpPiece; c < x1 - 1e-3f; c += WarpPiece)
+                    if (all || c <= left + reach || c >= right - reach) xs.Add(c);
+                if (x1 > x0 + 1e-3f) xs.Add(x1);
+                return xs;
+            }
+            foreach (var q in quads)
+            {
+                var top = Edge(q.X0, q.X1, q.Y0);
+                var bottom = Edge(q.X0b, q.X1b, q.Y1);
+                float DTop(float x) => q.X1 - q.X0 > 1e-4f ? Mathf.Lerp(q.D0, q.D1, (x - q.X0) / (q.X1 - q.X0)) : q.D0;
+                float DBottom(float x) => q.X1b - q.X0b > 1e-4f ? Mathf.Lerp(q.D3, q.D2, (x - q.X0b) / (q.X1b - q.X0b)) : q.D3;
+                if (top.Count == 2 && bottom.Count == 2) { warped.Add(Moved(q, q.X0, q.X1, q.X0b, q.X1b, DTop(q.X0), DTop(q.X1), DBottom(q.X1b), DBottom(q.X0b), shift)); continue; }
+                int i = 0, j = 0;
+                while (i < top.Count - 1 || j < bottom.Count - 1)
+                {
+                    bool alongTop = j >= bottom.Count - 1 || (i < top.Count - 1 && top[i + 1] <= bottom[j + 1]);
+                    if (alongTop)
+                    {
+                        warped.Add(Moved(q, top[i], top[i + 1], bottom[j], bottom[j], DTop(top[i]), DTop(top[i + 1]), DBottom(bottom[j]), DBottom(bottom[j]), shift));
+                        i++;
+                    }
+                    else
+                    {
+                        warped.Add(Moved(q, top[i], top[i], bottom[j], bottom[j + 1], DTop(top[i]), DTop(top[i]), DBottom(bottom[j + 1]), DBottom(bottom[j]), shift));
+                        j++;
+                    }
+                }
+            }
+            return warped;
+        }
+
+        private static VolumeQuad Moved(VolumeQuad q, float x0, float x1, float x0b, float x1b, float d0, float d1, float d2, float d3, Func<float, float, Vector2> shift)
+        {
+            var a = shift(x0, q.Y0 + d0); var b = shift(x1, q.Y0 + d1); var c = shift(x1b, q.Y1 + d2); var d = shift(x0b, q.Y1 + d3);
+            q.X0 = x0 + a.x; q.D0 = d0 + a.y; q.X1 = x1 + b.x; q.D1 = d1 + b.y;
+            q.X1b = x1b + c.x; q.D2 = d2 + c.y; q.X0b = x0b + d.x; q.D3 = d3 + d.y;
+            return q;
         }
 
         public static List<VolumeQuad> Fill(RRect face, Func<float, Color> at)

@@ -1,16 +1,17 @@
 # App tab · valores do tema
 Só números: que aspeto têm e onde se usam está em `_app-tab.md`. Tirado por script da página que desenha os prints (`design_review/kit_types.html`, `CFG_D`), por isso o que se vê é isto. Mudou um valor → muda-se lá, e este ficheiro volta a ser tirado.
 As linhas de nível 2 depois de `--ts-glint-line` foram lidas (U-CL-KIT-U2) do CSS do ecrã de ensaio na mesma página: halo e anéis l. 30-46 e 307-311, linha de luz l. 304-306, divisória l. 311, halo de estado l. 198-199, pincel `brushPath` l. 748-756 e `handsDemo` l. 825-829; as tintas do pincel e a tinta 2 da divisória vêm de `at1/v12/v12_tokens.js` (`--ts-outline`, `--ts-nested-line`, `--ts-ink-2`). «—» = o look não usa o token.
+KIT-FIX (19 Dec): os valores das palavras do developer nesse dia (forma do pincel, base n1, vidro das barras, barra de topo) foram escolhidos nas folhas de opções do Unity; `kit_types.html` não foi atualizado.
 
 ## Superfícies (nível 1) e linhas (nível 2)
 | Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
 |---|---|---|---|---|---|---|
-| `--ts-surf-raised-n1-face` | 1 | face elevada, nível 1 (sobre a parede) | `rgba(244,240,232,.66)` | `rgba(18,19,22,.72)` | `rgba(244,240,232,.66)` | `rgba(6,10,36,.84)` |
+| `--ts-surf-raised-n1-face` | 1 | face elevada, nível 1 (sobre a parede): vidro; no escuro preto fundo, não cinzento (KIT-FIX) | `rgba(244,240,232,.62)` | `rgba(0,0,0,.76)` | `rgba(244,240,232,.62)` | `rgba(2,4,20,.66)` |
 | `--ts-surf-raised-n2-face` | 1 | face elevada, nível 2 | `rgba(255,255,255,.88)` | `rgba(84,85,93,.86)` | `rgba(255,255,255,.88)` | `rgba(44,56,134,.88)` |
 | `--ts-surf-raised-n3-face` | 1 | face elevada, nível 3 (dentro do afundado) | `rgba(255,255,255,.92)` | `rgba(84,85,92,.86)` | `rgba(255,255,255,.92)` | `rgba(40,52,128,.88)` |
 | `--ts-surf-raised-light-face` | 1 | disco leve | `rgba(255,255,255,.42)` | `rgba(255,255,255,.12)` | `rgba(255,255,255,.42)` | `rgba(214,226,255,.14)` |
 | `--ts-surf-flat-face` | 1 | plano | `rgba(251,250,247,.35)` | `rgba(26,27,30,.40)` | `rgba(251,250,247,.35)` | `rgba(17,26,72,.40)` |
-| `--ts-surf-gradient` | 1 | branco no topo da face (0 → 70 %) | `.30` | `.06` | `.30` | `.07` |
+| `--ts-surf-gradient` | 1 | branco no topo da face (0 → 70 %) | `.30` | `.04` | `.30` | `.04` |
 | `--ts-surf-blur` | 1 | desfoque das faces n1 e da barra de navegação | `22px` | `22px` | `22px` | `22px` |
 | `--ts-surf-top-blur` | 1 | desfoque da barra de topo | `14px` | `14px` | `14px` | `14px` |
 | `--ts-surf-saturate` | 1 | saturação do desfoque | `1.5` | `1.3` | `1.5` | `1.3` |
@@ -27,7 +28,7 @@ As linhas de nível 2 depois de `--ts-glint-line` foram lidas (U-CL-KIT-U2) do C
 | `--ts-surf-sunk-lip` | 1 | lábio de baixo (2 px, dentro) | `rgba(255,255,255,.90)` | `rgba(255,255,255,.36)` | `rgba(255,255,255,.90)` | `rgba(214,226,255,.45)` |
 | `--ts-surf-sunk-lip-out` | 1 | lábio de baixo (1,5 px, fora) | `rgba(255,255,255,.70)` | `rgba(255,255,255,.18)` | `rgba(255,255,255,.70)` | `rgba(214,226,255,.22)` |
 | `--ts-surf-tone-inverse` | 1 | tom invertido (aviso) | `rgba(31,29,26,.94)` | `rgba(244,239,230,.96)` | `rgba(26,31,77,.94)` | `rgba(255,248,236,.96)` |
-| `--ts-surf-tone-cta-frost` | 1 | tom CTA: vidro sobre as luzes do Guia | `rgba(253,250,243,.86)` | `rgba(12,11,10,.78)` | `rgba(253,250,243,.86)` | `rgba(10,20,64,.70)` |
+| `--ts-surf-tone-cta-frost` | 1 | tom CTA: vidro sobre as luzes do Guia | `rgba(253,250,243,.86)` | `rgba(12,11,10,.84)` | `rgba(253,250,243,.86)` | `rgba(10,20,64,.70)` |
 | `--ts-surf-disabled-alpha` | 1 | elemento desativado: tudo a esta opacidade (kit_types §2 «desativado») | `0.42` | `0.42` | `0.42` | `0.42` |
 | `--ts-line-outline` | 2 | contorno normal (1,5 px, luz em cima → sombra em baixo) | `linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, rgba(20,17,13,.38) 100%)` | `linear-gradient(180deg, rgba(255,255,255,.60) 0%, rgba(255,255,255,.12) 40%, rgba(0,0,0,.55) 100%)` | `linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, rgba(20,17,13,.38) 100%)` | `linear-gradient(180deg, rgba(214,226,255,.70) 0%, rgba(214,226,255,.14) 40%, rgba(0,0,0,.5) 100%)` |
 | `--ts-line-outline-fine` | 2 | contorno fino (1 px; n2, n3) | `linear-gradient(180deg, rgba(255,255,255,.95), rgba(20,17,13,.26))` | `linear-gradient(180deg, rgba(255,255,255,.45), rgba(0,0,0,.4))` | `linear-gradient(180deg, rgba(255,255,255,.95), rgba(20,17,13,.26))` | `linear-gradient(180deg, rgba(214,226,255,.5), rgba(0,0,0,.4))` |
@@ -70,7 +71,7 @@ As linhas de nível 2 depois de `--ts-glint-line` foram lidas (U-CL-KIT-U2) do C
 | `--ts-hand-fine` | 2 | pincel fino (n3, afundado, disco leve) | — | — | `1.1px` | `1.1px` |
 | `--ts-hand-cta` | 2 | pincel CTA | — | — | `2.2px` | `2.2px` |
 | `--ts-hand-wobble` | 2 | pincel: ondulação (3, 8, 19 por volta; menos em faces pequenas) | — | — | `1.1px` | `1.1px` |
-| `--ts-hand-width-slow` | 2 | pincel: variação lenta da largura (2 por volta) | — | — | `0.35` | `0.35` |
+| `--ts-hand-width-slow` | 2 | pincel: variação lenta da largura (2 por volta) | — | — | `0.42` | `0.42` |
 | `--ts-hand-width-fast` | 2 | pincel: variação rápida da largura (11 por volta) | — | — | `0.22` | `0.22` |
 | `--ts-hand-taper` | 2 | pincel: pontas afiladas, passos | — | — | `9` | `9` |
 | `--ts-hand-taper-floor` | 2 | pincel: largura na ponta (parte da base) | — | — | `0.12` | `0.12` |
@@ -78,6 +79,9 @@ As linhas de nível 2 depois de `--ts-glint-line` foram lidas (U-CL-KIT-U2) do C
 | `--ts-hand-overshoot` | 2 | pincel: excesso no fecho | — | — | `10px` | `10px` |
 | `--ts-hand-overshoot-drift` | 2 | pincel: o excesso afasta-se da linha até | — | — | `2.4px` | `2.4px` |
 | `--ts-hand-soft` | 2 | pincel: bordo suave (desfoque) | — | — | `0.25px` | `0.25px` |
+| `--ts-hand-shape-wobble` | 2 | pincel: a forma ondula (contorno, face, vidro e luz juntos; ondas lentas; metade em faces pequenas) | — | — | `2.5px` | `2.5px` |
+| `--ts-hand-shape-waves` | 2 | pincel: ondas da forma por volta (mais uma fraca de 2 × + 1) | — | — | `2` | `2` |
+| `--ts-hand-corner-jitter` | 2 | pincel: cantos desiguais (parte do raio) | — | — | `0.25` | `0.25` |
 
 
 ## Escolhas (nível 3)
@@ -100,7 +104,6 @@ Cada elemento só escolhe uma superfície (profundidade · passo · tom) e marca
 | `--ts-el-chip` | 3 | ficha | `raised n2` | `raised n2` | `raised n2` | `raised n2` |
 | `--ts-el-chip-on` | 3 | ficha ligada (+ ✓) | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` | `raised n2 chosen` |
 | `--ts-el-field-button` | 3 | campo-botão («All · 12»; aberto = anel escolhido) | `raised n2` | `raised n2` | `raised n2` | `raised n2` |
-| `--ts-el-field-search` | 3 | barra de pesquisa sobre a câmara | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-el-field-content` | 3 | campo dentro de um painel | `sunk` | `sunk` | `sunk` | `sunk` |
 | `--ts-el-segmented-well` | 3 | segmentado: poço | `sunk` | `sunk` | `sunk` | `sunk` |
 | `--ts-el-switch-track` | 3 | interruptor: trilho desligado | `sunk` | `sunk` | `sunk` | `sunk` |
@@ -126,12 +129,15 @@ Cada parte de uma barra ou linha escolhe uma superfície do nível 1 (com as lin
 |---|---|---|---|---|---|---|
 | `--ts-cmp-navbar-body` | 4 | corpo das barras de navegação (principal e do cartão), ao longo do berço | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-filters-body` | 4 | painel de filtros: corpo («— Media») | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
-| `--ts-cmp-filters-inner` | 4 | painel de filtros: caixa de dentro (segmentado, tipos, períodos, ordem) | `raised auto` | `raised auto` | `raised auto` | `raised auto` |
+| `--ts-cmp-filters-inner` | 4 | painel de filtros: caixa de dentro (segmentado, tipos, períodos, ordem); no escuro um plano sobre o vidro preto da base, que fica à vista (KIT-FIX) | `raised auto` | `flat` | `raised auto` | `flat` |
 | `--ts-cmp-subrow-body` | 4 | sub-row: corpo | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-subrow-well` | 4 | sub-row e filtros: poço dos períodos | `sunk` | `sunk` | `sunk` | `sunk` |
 | `--ts-cmp-subrow-day` | 4 | sub-row e filtros: a segunda linha (o dia, debaixo da tecla escolhida) | `raised auto` | `raised auto` | `raised auto` | `raised auto` |
 | `--ts-cmp-commands-body` | 4 | linhas de comando: corpo | `raised auto` | `raised auto` | `raised auto` | `raised auto` |
 | `--ts-cmp-commands-item` | 4 | linhas de comando: andar de cima (os comandos do item) | `sunk` | `sunk` | `sunk` | `sunk` |
+| `--ts-cmp-topbar-disc` | 4 | barra de topo: os discos em repouso (fechar, voltar, mapa, os da direita), glass (KIT-FIX); escolhido, CTA e com cor ficam nos do nível 3 | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
+| `--ts-cmp-search` | 4 | barra de pesquisa sobre a câmara, glass (KIT-FIX; era `--ts-el-field-search`) | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
+| `--ts-cmp-search-disc` | 4 | discos ao lado da pesquisa em repouso, glass (KIT-FIX) | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-notice-plate` | 4 | aviso do sistema: placa no tom contrário ao modo (a cor do estado só no disco e no halo de baixo, AT-268) | `raised n1 inverse` | `raised n1 inverse` | `raised n1 inverse` | `raised n1 inverse` |
 | `--ts-cmp-toast-plate` | 4 | aviso leve (toast): placa | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-guide-body` | 4 | painel do Guia (em repouso e na conversa): vidro no tom CTA, com as luzes, a nuvem e o cometa | `raised n1 cta +cta` | `raised n1 cta +cta` | `raised n1 cta +cta` | `raised n1 cta +cta` |
@@ -162,15 +168,16 @@ A única casa das cores dos grupos é o tema (AT-269): a barra, o balão e os bo
 ## Medidas
 | Medida | Valor | Onde |
 |---|---|---|
-| --ts-surf-top-fade | 90 % → 70 % a 42 % → 0 % em 132 px; desfoque esvanece com máscara 45 % → 0 | barra de topo (a toda a largura) |
+| --ts-surf-top-fade | 90 % → 70 % a 42 % → 0 % em 132 px; na barra de topo a altura é a do conteúdo + `--ts-topbar-fade-tail` (KIT-FIX); desfoque esvanece com máscara 45 % → 0 | barra de topo (a toda a largura) |
 | --ts-surf-tone-cta-lights | as 3 luzes do Live (V11) por baixo do vidro CTA | painel do Guia |
 | --ts-line-outline-width · -fine · -chosen · -cta | 1,5 · 1 · 2,5 · 2 px | contorno |
 | --ts-glint-fade | 0 → 22 % → 78 % → 0 (horizontal), 1,5 px, a 2,5 px do topo | linha de luz |
 | --ts-hand-normal · -fine · -cta | 1,6 · 1,1 · 2,2 px (Playful; = 2 × 0,8 · 2 × 0,55 · 2,6 × 0,85) | pincel |
-| --ts-hand-wobble · -taper · -overshoot · -soft | ondulação 1,1 px em 3 frequências (3, 8, 19 por volta); variação de largura ±35 % lenta + ±22 % rápida; pontas afiladas em 9 passos de 2 px até 12 %; excesso 10 px; desfoque 0,25 px | pincel (HandPenRule) |
+| --ts-hand-wobble · -taper · -overshoot · -soft | ondulação 1,1 px em 3 frequências (3, 8, 19 por volta); variação de largura ±42 % lenta + ±22 % rápida; pontas afiladas em 9 passos de 2 px até 12 %; excesso 10 px; desfoque 0,25 px; a forma ondula 2,5 px em 2 ondas (+ 5 fracas), cantos ±25 % do raio (KIT-FIX) | pincel (HandPenRule) |
 | --ts-navbar-height · --ts-navbar-chosen · --ts-disc-label-gap · --ts-navbar-icon · --ts-navbar-guide | 56 · 50 · 2 · 20 · 38 px | barra de navegação |
 | --ts-navbar-bump-half · --ts-navbar-hi-rise · --ts-navbar-hi-size | 60 · 16 · 48 px | barra de navegação: meia largura do berço (NB-101; o berço é mais largo do que o disco de 50) · quanto o ✦ da barra principal sobe acima da barra · o disco do ✦ (maqueta barra-principal: 0,84 e 0,29 da altura da barra; a palavra «Guide» fica à vista) |
 | --ts-commands-well · -disc · -play · -row2 · -cta · -gap | 48 · 38 · 44 · 44 · 42 · 8 px; sem divisória; altura total 132 | linhas de comando |
+| --ts-topbar-fade-tail | 20 px | barra de topo: a faixa tem a altura do conteúdo (linha ou título grande) mais esta cauda do esvanecer (KIT-FIX) |
 | --ts-disc-light-icon-stroke | 2,4 | disco leve (ícone bold) |
 | --ts-disc-s · -m · -l | 36 · 44 · 56 | discos |
 | --ts-disc-point | 16 px | ponto da linha do tempo por escolher (E18; o escolhido é --ts-subrow-dot-chosen; maquetas sub-row e filtros: metade do escolhido) |

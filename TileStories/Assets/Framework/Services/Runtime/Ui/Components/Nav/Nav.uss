@@ -156,8 +156,9 @@
 .ts-subrow--head .ts-subrow__kind .ts-status-dot--chosen { display: flex; }
 .ts-subrow--head.ts-subrow--layout-row > .ts-subrow__row { padding: 0; background-color: var(--ts-clear); }
 .ts-subrow--head.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__rule, .ts-subrow--head.ts-subrow--layout-row > .ts-subrow__row > .ts-subrow__close { display: none; }
-.ts-subrow--head.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-subrow-head-halo-room); }
-.ts-subrow--head.ts-subrow--layout-row .ts-subrow__slide { margin-top: var(--ts-subrow-head-halo-pull); }
+.ts-subrow--head.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-subrow-head-halo-room); padding-left: var(--ts-subrow-head-halo-room); padding-right: var(--ts-subrow-head-halo-room); }
+/* KIT-FIX: the chosen kind's ring and the hand shape need room on every side, or the slide's edge clips them */
+.ts-subrow--head.ts-subrow--layout-row .ts-subrow__slide { margin-top: var(--ts-subrow-head-halo-pull); margin-left: var(--ts-subrow-head-halo-pull); margin-right: var(--ts-subrow-head-halo-pull); }
 .ts-subrow--head .ts-subrow__periods { margin: var(--ts-space-2) 0 0 0; }
 .ts-subrow--head .ts-subrow__kind { margin: 0 var(--ts-space-2) 0 0; padding: 0; }
 
