@@ -8,6 +8,16 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 
 **Pergunta tua:** §7 (botões dos avisos com duas ações).
 
+## Plano por rondas (por esta ordem)
+Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` F1–F20 (motion.md, state.md, domains.md).
+| Ronda | O quê | Estado |
+|---|---|---|
+| U-KIT-MOTION-1 | F3 uma só porta de movimento em todas as peças (Reduce Motion/Calm de `MotionRule`), F4 Calm mantém as transições, F5 `TsScroll.ScrollTo`, F7 toques sem som/pressão ganham a base do toque, F11 toque de seleção | depois da B1; folha só para F7/F11 |
+| U-KIT-PAGE | F1 página abre a partir do botão e volta a ele (já existe `OpenFromOrigin`/`CloseToOrigin`), F2 `PathPage`: o esqueleto dá o estado ao router (rec. opção B de state.md) | precisa do teu sim (L) |
+| U-KIT-ENTER | F6 grelha/lista a entrar, F8 painéis com entrada/saída, F9 carrossel, F10 sons sem quem os chame | folhas F6, F9 |
+| U-KIT-GUARD | F13 kit.md diz o que cada peça traz, F14 kit_lint vê `ts-*` disfarçados, F20 conjuntos montados à mão → peça (C1–C6) + teste de composição repetida | depois das anteriores |
+| Por domínio | F15 world-container no kit, F16 → U-SETTINGS, F17 WallTime, F18 Find, F19 Cartão (rondas de área) | nas rondas de cada domínio |
+
 ## Regras de todos os ecrãs
 - **Cinco níveis:** 1 superfícies · 2 linhas e luz · 3 elementos · 4 componentes · 5 páginas. Só os níveis 1 e 2 têm valores de aspeto; os outros escolhem (AT-272).
 - **Dourado** só em três sítios: CTA, Guia e a indicação do caminho para um lugar (AT-217).

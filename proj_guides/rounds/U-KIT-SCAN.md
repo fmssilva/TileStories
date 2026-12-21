@@ -20,11 +20,12 @@ Look: n/a
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | per kit part: motion kind, sound, haptic it brings; how a page configures it; gaps (open-from-button and back, grid/carousel enter, scroll-to) | file: TestEvidence/rounds/U-KIT-SCAN/motion.md | table, every part of kit.md | open |
-| 2 | code | page state: what a page skeleton must give the router, a proposal for `PageView` to own it (2-3 options + rec.) | file: TestEvidence/rounds/U-KIT-SCAN/state.md | 1 section | open |
-| 3 | code | every domain/screen: kit use vs own UI parts/motion (counts + files), sub-domains not yet reviewed (world-container…) | file: TestEvidence/rounds/U-KIT-SCAN/domains.md | table, all domains | open |
-| 4 | design | ordered fix list: each = owner (kit part / skeleton / domain), size, needs an option sheet or not | file: TestEvidence/rounds/U-KIT-SCAN/fixes.md | ≤ 20 items | open |
-| 5 | editor | n/a | n/a: audit | — | open |
-| 6 | settings | which visitor choices touch motion/sound/haptic (Reduce Motion, Calm, sounds, vibration) and who owns their keys today | file: TestEvidence/rounds/U-KIT-SCAN/motion.md | 1 section | open |
+| 1 | design | per kit part: motion kind, sound, haptic it brings; how a page configures it; gaps (open-from-button and back, grid/carousel enter, scroll-to) | file: TestEvidence/rounds/U-KIT-SCAN/motion.md | table, every part of kit.md | done |
+| 2 | code | page state: what a page skeleton must give the router, a proposal for `PageView` to own it (2-3 options + rec.) | file: TestEvidence/rounds/U-KIT-SCAN/state.md | 1 section | done |
+| 3 | code | every domain/screen: kit use vs own UI parts/motion (counts + files), sub-domains not yet reviewed (world-container…) | file: TestEvidence/rounds/U-KIT-SCAN/domains.md | table, all domains | done |
+| 4 | design | ordered fix list: each = owner (kit part / skeleton / domain), size, needs an option sheet or not | file: TestEvidence/rounds/U-KIT-SCAN/fixes.md | ≤ 20 items | done |
+| 5 | editor | n/a | n/a: read-only audit, no Editor rows | — | open: n/a needs a reason |
+| 7 | data | n/a | n/a: read-only audit, no data change | — | open |
+| 6 | settings | which visitor choices touch motion/sound/haptic (Reduce Motion, Calm, sounds, vibration) and who owns their keys today | file: TestEvidence/rounds/U-KIT-SCAN/motion.md | 1 section | done |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. Closed round → the file is deleted (git keeps it).
