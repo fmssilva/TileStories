@@ -24,6 +24,7 @@ Look: `domains/media/_media.md` §1–5; state: maqueta → pronto
 | 2 | design | M2 rule line + M3 tall video / wide audio + Q5/Q7/Q8 | img: TestEvidence/rounds/U-MD-A-BUILD/blockA_sheet.jpg | mockup | 4 looks, §1–5 | open |
 | 3 | code | gallery tests + guards green | test: MediaGallerySceneTests | green | open |
 | 4 | data | `_media.md` §1–5 rewritten in the section format | file: proj_guides/domains/media/_media.md | every ✓ has a proof | open |
+| 6 | code | `tools/feature_check.py <domain> [§]`: every ✓ row of a section's features table names a test that exists and passed in the last results XML, or a print that exists; round_check runs it for the round's sections | run: python tools/feature_check.py media 1-5 | green; red on a planted ✓ with a missing test | open |
 | 5 | data | merged lines deleted from the old docs (merge_list) | file: TestEvidence/rounds/U-MD-A-BUILD/merged.md | each deletion listed | open |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).

@@ -23,5 +23,6 @@ Look: `domains/<d>/_<d>.md` §<n>, §<n>; state of that doc: <maqueta | pronto>
 | 2 | code | | test: <Fixture> | | open |
 | 3 | editor | | run: python tools/<x>.py | | open |
 | 4 | data | | n/a: <reason> | | open |
+| 5 | settings | | n/a: <reason> | | open |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).

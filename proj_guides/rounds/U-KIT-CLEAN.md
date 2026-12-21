@@ -17,6 +17,7 @@ Look: n/a (no change)
 - Domain USS that use an old name: rename only (no other edit in domain files).
 - Catalogue: `tools/kit_catalog.py` writes `proj_guides/domains/app-tab/kit.md` from the code: per part its level (L1–L5), class, one-line purpose (its header line), options (UXML attributes / public flags such as Fill), the demo page that shows it; skeletons (L5) on top. round_check fails if kit.md is out of date.
 - Rule (≤ 6 lines, `__AI_worker.md` + builder.md): a page = a skeleton from kit.md + data; take the largest kit part that fits, never rebuild its insides; no skeleton fits → compose one from the largest kit parts, put it in the kit as L5, regenerate kit.md, then use it; zero look lines in the page (kit_lint §8).
+- Developer (21 Dec): an agent that rebuilds in a page a part, component or skeleton that the App tab already has must fail like a colour literal does → row 7 (new domain UI classes ratchet; the catalogue is where the agent looks first).
 - Restrictions: compile + the 3 fast checks before Unity; Unity only for the before/after prints and the guard tests; status line every 30 min.
 
 ## Acceptance
@@ -27,6 +28,7 @@ Look: n/a (no change)
 | 3 | design | App-tab demo pages + Media prints identical before/after in 4 looks | file: TestEvidence/rounds/U-KIT-CLEAN/pixel_compare.md | 0 changed pixels beyond run noise | open |
 | 4 | code | kit.md generated, complete (every Ts* part and L5 skeleton), checked by round_check | run: python tools/kit_catalog.py --check | up to date | open |
 | 5 | code | rule written in __AI_worker.md + builder.md, pointing to kit.md | file: proj_guides/__AI_worker.md | present, ≤ 6 lines | open |
+| 7 | code | a new UI class (VisualElement subclass, USS block or UXML) in a domain fails unless kit.md has no part for it and the round file allows it by name; today's domain UI classes are the baseline (ratchet: may only shrink) | run: python tools/kit_lint.py | red on a planted domain copy of a kit part | open |
 | 6 | code | theme = valores.md; ThemeTokenGuard + EditMode guards green | test: ThemeTokenGuardTests | green | open |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).

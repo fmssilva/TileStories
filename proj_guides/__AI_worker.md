@@ -29,7 +29,7 @@ You build one round, ordered by `proj_guides/rounds/<id>.md`. The developer neve
 ## 3. Plan
 - Unity: the MCP answers, the tree compiles; else stop, report.
 - Search by what the feature does: `ctx.py --find` in 2 wordings + grep. Each step says `exists: <path>` (extend it) or `none found: <queries>`.
-- Per part: its mockup print + one line per dimension with the owner: design (kit part, token) · code (folder) · Editor (node) · data (file, key).
+- Per part: its mockup print + one line per dimension with the owner: design (kit part, token) · code (folder) · Editor (node) · data (file, key) · settings (visitor choice: its key in the one settings registry, never a domain's own store).
 - Fill the round's acceptance table: one claim a row, each with a proof a script can open or run. It is your checklist.
 - A repeated or error-prone step: use a script of `tools/`. None → write one only if this round uses it 3+ times; else propose it in the report.
 
