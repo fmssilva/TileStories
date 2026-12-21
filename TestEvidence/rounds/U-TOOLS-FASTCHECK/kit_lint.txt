@@ -1,0 +1,14 @@
+kit_lint:
+  1 literal ratchet: 7 problems (423 files)
+  2 kit-use ratchets: 0 problems (996 files)
+  3-4 face, line, element, component owners: 0 problems (65 files)
+  5 KitPaint.Face: 0 problems (996 files)
+  6 demo pages: 0 problems (15 files)
+  known (baseline): Assets/Framework/Services/Runtime/Ui/Components/Balloon/FullBalloonView.cs: 2 literals, allowed 0 (literal ratchet)
+  known (baseline): Assets/Framework/Services/Runtime/Ui/Components/Edge/EdgeIndicatorView.cs: 1 literals, allowed 0 (literal ratchet)
+  known (baseline): Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs: 2 literals, allowed 0 (literal ratchet)
+  known (baseline): Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Glass/TsGlassSource.cs: 1 literals, allowed 0 (literal ratchet)
+  known (baseline): Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLight.cs: 1 literals, allowed 2: lower the allowance in UiKitGuardTests.cs
+  known (baseline): Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsVolume.cs: 12 literals, allowed 0 (literal ratchet)
+  known (baseline): Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs: 10 literals, allowed 6 (literal ratchet)
+kit_lint: 0 problems, 7 known

@@ -165,6 +165,13 @@ A única casa das cores dos grupos é o tema (AT-269): a barra, o balão e os bo
 | `--ts-family-play` | 3 | cor do grupo Games (ícone, rótulo, face escolhida) | `#7E1F17` | `#F6A69E` | `#7E1F17` | `#F8AA9F` |
 | `--ts-family-visit` | 3 | cor do grupo Visit (ícone, rótulo, face escolhida) | `#0F4A24` | `#92D8A2` | `#0F4A24` | `#9ADDAA` |
 
+## Células só do tema (KIT-FIX)
+Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (19 Dec) e escritas aqui para `tools/theme_values.py` as guardar. O Unity não as lê (nível `asset`). «—» = não guardada aqui.
+| Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
+|---|---|---|---|---|---|---|
+| `--ts-ink-2` | asset | tinta 2 (texto secundário) no Premium escuro | — | `#e6dfd3` | — | — |
+| `--ts-guide-label` | asset | rótulo do Guia (texto sobre o painel aceso) no Premium claro | `#574012` | — | — | — |
+
 ## Medidas
 | Medida | Valor | Onde |
 |---|---|---|

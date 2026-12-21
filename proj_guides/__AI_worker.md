@@ -35,7 +35,7 @@ You build one round, ordered by `proj_guides/rounds/<id>.md`. The developer neve
 
 ## 4. Build, per step
 1. Implement at the lowest owner. Look = kit parts + global tokens. Missing role → the kit gets it first; a page never carries a look value.
-2. Compile clean.
+2. Compile clean, without Unity first: `python tools/compile.py [asm]` (dotnet build of Unity's .csproj, errors only; a few seconds per assembly) and the seconds-long checks `python tools/kit_lint.py` (no look literal in kit, demo or domain pages), `token_lint.py` (token names, prefixes, old names), `theme_values.py` (theme = valores.md). Unity only for prints and play tests.
 3. Look: print what changed, open it beside its mockup, fix until good. The first sheet (mockup | Unity, 4 looks) comes within 45 min of the first build step, before the fix spreads to other screens.
    - At every screen or part done, and at least every 30 min: one line in `proj_guides/rounds/<id>.progress.md`, newest on top (`HH:MM · done · next · sheet path`), and its path to the Architect by SendMessage. Keep going, don't wait.
 4. Run the tests the round names, nothing wider (CORE and FULL: only when named).
@@ -43,7 +43,7 @@ You build one round, ordered by `proj_guides/rounds/<id>.md`. The developer neve
 - A shortcut, smell or duplicate in a file you touch: fix it, or one report line if out of scope. Never a comment that explains it.
 
 ## 5. Prove
-- `python tools/round_check.py <id>`: it writes each row's State, you don't. Red → fix.
+- `python tools/round_check.py <id> [--compile]`: it writes each row's State, you don't; it also runs kit_lint, token_lint and theme_values (and compile.py with `--compile`). Red → fix.
 - "Compiled", "no errors", a test count, another agent's summary: not proof.
 - Can't prove a row → State `blocked: <why>`. An honest gap is a good report; a hidden one fails the round.
 - The same item fails twice → stop it, report it, go on with the rest.

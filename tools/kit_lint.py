@@ -1,0 +1,448 @@
+#!/usr/bin/env python3
+"""Kit-use lint without Unity: no colour/alpha/look literal in the kit's components, the demo pages and the domain pages.
+
+python tools/kit_lint.py        exit 0 green, 1 red (file:line or file = count); about 2 s
+
+One owner: the Unity guards (KitUseGuardTests, UiKitGuardTests, DemoPageStyleGuardTests). This script reads THEIR rules, owner lists and
+allowances from the C# source (regexes from KitUseGuardSpec.cs, the allowance tables from KitUseAllowances.cs and UiKitGuardTests.cs,
+the demo allow-list from DemoPageStyleGuardTests.cs), so a rule changed there is changed here. The Unity tests stay the final word.
+Checks (each a section in the output):
+  1 literal ratchet     UiKitGuardTests: a literal colour/px in any runtime sheet, a literal colour/style value in any UI view; per file <= its allowance
+  2 kit-use ratchets    KitUseGuardTests G-L G-C G-P G-K G-T per runtime file <= its allowance (G-T = look numbers and colour literals in kit C#)
+  3 face / line         TheLevel1FacePainters..., TheLevel2LinePainters...: the painters hold no face or line literal
+  4 elements / parts    TheLevel3Elements..., TheLevel4Components...: no colour, opacity or border of their own
+  5 KitPaint.Face       gone from every runtime file
+  6 demo pages          DemoPageStyleGuardTests: no inline look in the gallery's C#, no new look property in its sheet
+Not mirrored (the Unity guards keep them): G-H head, G-I icon, type lines in sheets, icon pictures, mark tokens.
+"""
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PROJECT = ROOT / "TileStories"
+GUARDS = PROJECT / "Assets/Framework/TestKit/EditMode/Guards"
+SPEC = GUARDS / "KitUseGuardSpec.cs"
+ALLOW = GUARDS / "KitUseAllowances.cs"
+UIKIT = GUARDS / "UiKitGuardTests.cs"
+DEMO_TEST = GUARDS / "DemoPageStyleGuardTests.cs"
+UI = "Assets/Framework/Services/Runtime/Ui/"
+KIT = UI + "Components/"
+LOOKKIT = "Assets/Framework/Services/LookKit/"
+FIELD_OWNER = KIT + "Fields/TsField.cs"
+DEMO_DIR = "Assets/Framework/Services/Dev/ComponentGallery"
+TEXT_ROOTS = ("Assets/Framework", "Assets/Apps")
+
+
+# ---------- reading the C# owners ----------
+def verbatim(src):
+    """The C# verbatim strings of a concatenation `@"a" + @"b"` joined."""
+    return "".join(m.replace('""', '"') for m in re.findall(r'@"((?:[^"]|"")*)"', src))
+
+
+def regexes(text):
+    out = {}
+    for m in re.finditer(r"Regex (\w+) = new\(\s*((?:@\"(?:[^\"]|\"\")*\"\s*\+?\s*)+)(?:,\s*RegexOptions\.(\w+))?\s*\)", text):
+        out[m.group(1)] = re.compile(verbatim(m.group(2)), re.I if m.group(3) == "IgnoreCase" else 0)
+    return out
+
+
+def prefixed(expr):
+    """`Kit + "x"` / `Ui + "x"` / "Assets/x" -> the path."""
+    m = re.match(r'\s*(?:(Kit|Ui|LookKit)\s*\+\s*)?"([^"]+)"', expr)
+    if not m:
+        return None
+    return {"Kit": KIT, "Ui": UI, "LookKit": LOOKKIT, None: ""}[m.group(1)] + m.group(2)
+
+
+def array_paths(spec_text, name):
+    m = re.search(r"\b" + name + r"\s*=\s*(?:new\[\]\s*)?\{(.*?)\}(?:\s*\.Concat\([^;]*\))?\s*;", spec_text, re.S)
+    if not m:
+        raise SystemExit(f"kit_lint: {name} not found in KitUseGuardSpec.cs")
+    items = [prefixed(x) for x in re.findall(r'(?:Kit|Ui|LookKit)?\s*\+?\s*"[^"]+"', m.group(1).replace("\n", " "))]
+    return [i for i in items if i]
+
+
+def kept_numbers(allow_text):
+    head = allow_text.split("ByGuard", 1)[0]
+    out, cur = {}, None
+    for line in head.split("\n"):
+        m = re.match(r'\s*\["([^"]+\.cs)"\]\s*=\s*new\(\)', line)
+        if m:
+            cur = out.setdefault(m.group(1), {})
+            continue
+        m = re.match(r'\s*\["(\w+)"\]\s*=\s*"', line)
+        if m and cur is not None:
+            cur[m.group(1)] = True
+    return out
+
+
+def by_guard(allow_text):
+    tail = allow_text.split("ByGuard", 1)[1]
+    out, cur = {}, None
+    for line in tail.split("\n"):
+        m = re.match(r'\s*\["(G-\w)"\]\s*=\s*new\(\)', line)
+        if m:
+            cur = out.setdefault(m.group(1), {})
+            continue
+        m = re.match(r'\s*\["([^"]+)"\]\s*=\s*\((\d+),', line)
+        if m and cur is not None:
+            cur[m.group(1)] = int(m.group(2))
+    return out
+
+
+def ui_allowance(text):
+    body = text.split("Allowance = new()", 1)[1].split("};", 1)[0]
+    return {m.group(1): int(m.group(2)) for m in re.finditer(r'\["([^"]+)"\]\s*=\s*(\d+)', body)}
+
+
+def demo_uss_today(text):
+    body = text.split("UssToday = new()", 1)[1].split("};", 1)[0]
+    return set(re.findall(r'"((?:[^"\\]|\\.)*)"', body))
+
+
+# ---------- the guards' tools ----------
+_CS_TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|(?P<c>//[^\n]*|/\*.*?\*/)', re.S)
+_CSS_TOKEN = re.compile(r"(?P<c>/\*.*?\*/)", re.S)
+_BLANK = re.compile(r"[^\n]")
+_stripped = {}
+
+
+def strip_comments(text, csharp):
+    """LiteralGuardSpec.StripComments: comments blanked, their newlines kept (// only in C#; a "//" inside a C# string stays)."""
+    key = (text, csharp)
+    if key not in _stripped:
+        rx = _CS_TOKEN if csharp else _CSS_TOKEN
+        _stripped[key] = rx.sub(lambda m: _BLANK.sub(" ", m.group(0)) if m.group("c") else m.group(0), text)
+    return _stripped[key]
+
+
+NAMED = "white|black|red|green|blue|yellow|cyan|magenta|gray|grey|orange|purple|pink|brown|navy|teal|gold|silver|transparent"
+USS_RULES = [
+    ("a literal colour", re.compile(r"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b"), True),
+    ("a literal colour", re.compile(r"\b(?:rgba?|hsla?)\s*\("), False),
+    ("a named colour", re.compile(r"(?<![-\w])(?:color|background-color|border(?:-(?:top|right|bottom|left))?-color|-unity-background-image-tint-color|-unity-text-outline-color)\s*:\s*(?:" + NAMED + r")\b"), False),
+    ("a literal px", re.compile(r"(?<![\w.])(?!(?:0|1)px\b)-?(?:\d+\.?\d*|\.\d+)px\b"), False),
+]
+CS_RULES = [
+    ("a literal colour", re.compile(r"\bnew\s+Color(?:32)?\s*\(")),
+    ("a literal colour", re.compile(r"\bColor\.(?:" + NAMED + r"|clear)\b(?!\s*\()")),
+    ("a literal colour", re.compile(r"\bColorUtility\.TryParseHtmlString\b")),
+    ("a literal style value", re.compile(r"\.style\.\w+\s*=(?!=)\s*(?:-?\d|\"|new\s+(?:StyleColor|StyleLength|StyleFloat|Length|Color|Color32|StyleTranslate|StyleScale|Translate|Scale|Rotate)\b)")),
+]
+
+
+def literal_hits(text, csharp):
+    """LiteralGuardSpec.Check: (line, rule, text) of every literal, comments stripped."""
+    hits = []
+    for i, ln in enumerate(strip_comments(text, csharp).split("\n"), 1):
+        if csharp:
+            for rule, rx in CS_RULES:
+                hits += [(i, rule, m.group(0).strip()) for m in rx.finditer(ln)]
+        else:
+            for rule, rx, value_only in USS_RULES:
+                for m in rx.finditer(ln):
+                    if value_only and ":" not in re.search(r"[^;{}]*$", ln[:m.start()]).group(0):
+                        continue
+                    hits.append((i, rule, m.group(0).strip()))
+    return hits
+
+
+class Problems(list):
+    """(key, message); the key has no line numbers, so a known problem keeps its key while the file moves under it."""
+
+    def append(self, message, key=None):
+        super().append((key or message, message))
+
+
+class Lint:
+    def __init__(self):
+        spec = SPEC.read_text(encoding="utf-8")
+        allow = ALLOW.read_text(encoding="utf-8")
+        self.rx = regexes(spec)
+        for need in ("LookStyle", "RawControl", "KitColour", "RichText", "Painter", "Declaration", "Number", "StringLiteral", "LineWidth", "ColourLiteral",
+                     "NamedColour", "ReadFallback", "CssColour", "NumberedColour", "FaceNumber", "StyleFace", "LineNumber", "LineStyle", "ElementClass",
+                     "ElementColourLine", "ElementPaint", "ComponentClass", "MeasureToken", "TokenRead", "ComponentLookLine", "ComponentFreeValue",
+                     "ComponentPaint", "OwnInk", "FacePaint", "Rule"):
+            if need not in self.rx:
+                raise SystemExit(f"kit_lint: cannot read regex {need} from KitUseGuardSpec.cs")
+        self.kept = kept_numbers(allow)
+        self.guard_allow = by_guard(allow)
+        self.ui_allow = ui_allowance(UIKIT.read_text(encoding="utf-8"))
+        self.face_owners = array_paths(spec, "FaceOwners")
+        self.element_owners = array_paths(spec, "ElementOwners")
+        self.component_owners = array_paths(spec, "ComponentOwners")
+        self.line_painters = re.findall(r'\[Kit \+ "([^"]+)"\]\s*=', spec.split("ComponentLinePainters", 1)[1].split("};", 1)[0])
+        self.line_owners = array_paths(spec, "LineOwners") + [KIT + p for p in self.line_painters]
+        self.element_kept = re.findall(r'"([^"]+)"', re.search(r"ElementKeptRules =\s*\{(.*?)\}", spec, re.S).group(1))
+        self.component_kept = re.findall(r'\["(--ts-[a-z0-9-]+)"\]\s*=', spec.split("ComponentKeptTokens", 1)[1].split("};", 1)[0])
+        self.own_measures = {k: re.findall(r'"([^"]+)"', v) for k, v in re.findall(r'\["([\w-]+)"\]\s*=\s*new\[\]\s*\{([^}]*)\}', spec.split("OwnMeasures", 1)[1].split("};", 1)[0])}
+        self.disabled_alpha = "--ts-surf-disabled-alpha"
+        self.material = "--ts-mat-"
+        self.cache = {}
+
+    def read(self, path):
+        if path not in self.cache:
+            f = PROJECT / path
+            self.cache[path] = f.read_text(encoding="utf-8", errors="replace") if f.is_file() else None
+        return self.cache[path]
+
+    def project_files(self, suffixes):
+        for root in TEXT_ROOTS:
+            for f in sorted((PROJECT / root).rglob("*")):
+                if f.suffix in suffixes:
+                    yield f.relative_to(PROJECT).as_posix()
+
+    # --- 1 literal ratchet (UiKitGuardTests / LiteralGuardSpec.Scanned)
+    @staticmethod
+    def literal_scanned(p, text):
+        if any(x in p for x in ("/Generated/", "/Tests/", "/Editor/", "/TestKit/", "/DevTools/", "/Dev/")):
+            return None
+        if not (("/Runtime/" in p) or p.startswith("Apps/") or "/Apps/" in p):
+            return None
+        if p.endswith(".uss"):
+            return False
+        if not p.endswith(".cs"):
+            return None
+        return True if ("/Runtime/Ui/" in p or "/Screen/" in p or "UnityEngine.UIElements" in text) else None
+
+    def check_literals(self, out):
+        n = 0
+        for p in self.project_files((".uss", ".cs")):
+            text = self.read(p)
+            kind = self.literal_scanned(p, text)
+            if kind is None:
+                continue
+            n += 1
+            hits = literal_hits(text, kind)
+            allowed = self.ui_allow.get(p, 0)
+            if len(hits) > allowed:
+                first = hits[0]
+                out.append(f"{p}:{first[0]}: {len(hits)} literals, allowed {allowed}: " + "; ".join(f"line {h[0]} {h[1]} ({h[2]})" for h in hits[:6]),
+                           key=f"{p}: {len(hits)} literals, allowed {allowed} (literal ratchet)")
+            elif len(hits) < allowed:
+                out.append(f"{p}: {len(hits)} literals, allowed {allowed}: lower the allowance in UiKitGuardTests.cs")
+        for p, a in self.ui_allow.items():
+            if self.read(p) is None:
+                out.append(f"{p}: in the UiKitGuardTests allowance but the file is gone")
+        return n
+
+    # --- 2 kit-use ratchets
+    def look_numbers(self, path, code):
+        code = self.rx["StringLiteral"].sub('""', code)
+        kept = self.kept.get(path)
+        n = [0]
+
+        def decl(m):
+            if not kept or m.group(1) not in kept:
+                value = m.group(0)[m.group(0).index("=") + 1:]
+                n[0] += len(self.rx["Number"].findall(value)) + len(self.rx["NamedColour"].findall(value))
+            return ""
+        code = self.rx["Declaration"].sub(decl, code)
+        return n[0] + len(self.rx["LineWidth"].findall(code)) + len(self.rx["ColourLiteral"].findall(code)) + len(self.rx["ReadFallback"].findall(code))
+
+    def count(self, guard, p, text):
+        code = strip_comments(text, True)
+        ui = p.startswith(UI)
+        if p.startswith(LOOKKIT) and guard != "G-T":
+            return 0
+        if guard == "G-L":
+            if "UnityEngine.UIElements" not in code:
+                return 0
+            return sum(1 for m in self.rx["RawControl"].finditer(code) if p != FIELD_OWNER or "TextField" not in m.group(0))
+        if guard == "G-C":
+            return 0 if ui else len(self.rx["LookStyle"].findall(code)) + len(self.rx["RichText"].findall(code))
+        if guard == "G-P":
+            return 0 if ui or p.startswith(LOOKKIT) else len(self.rx["Painter"].findall(code))
+        if guard == "G-K":
+            return len(self.rx["KitColour"].findall(code)) if ui else 0
+        if guard == "G-T":
+            return self.look_numbers(p, code) if ui or p.startswith(LOOKKIT) else 0
+        raise KeyError(guard)
+
+    @staticmethod
+    def runtime_scanned(p):
+        if not p.endswith(".cs") or any(x in p for x in ("/Generated/", "/Tests/", "/Editor/", "/TestKit/", "/DevTools/", "/Dev/")):
+            return False
+        return "/Runtime/" in p or p.startswith("Assets/Apps/") or p.startswith(LOOKKIT)
+
+    def runtime_files(self):
+        return [(p, self.read(p)) for p in self.project_files((".cs",)) if self.runtime_scanned(p)]
+
+    def check_kit_use(self, out, files):
+        for guard in ("G-L", "G-C", "G-P", "G-K", "G-T"):
+            allowed = self.guard_allow.get(guard, {})
+            seen = set()
+            for p, text in files:
+                c = self.count(guard, p, text)
+                a = allowed.get(p, 0)
+                if c:
+                    seen.add(p)
+                if c > a:
+                    out.append(f"{p}: {guard} = {c}, allowed {a} (use the kit part; KitUseGuardSpec says what each guard means)")
+                elif c < a:
+                    out.append(f"{p}: {guard} = {c}, allowed {a}: lower the allowance in KitUseAllowances.cs")
+            for p, a in allowed.items():
+                if p not in seen and self.read(p) is None:
+                    out.append(f"{p}: {guard} allowance {a} but the file is gone")
+
+    # --- 3, 4: owners
+    def face_literals(self, p, text):
+        code = strip_comments(text, True)
+        bare = self.rx["StringLiteral"].sub('""', code)
+        return [m.group(0).strip() for rx, src in ((self.rx["CssColour"], code), (self.rx["NumberedColour"], bare), (self.rx["FaceNumber"], bare), (self.rx["StyleFace"], bare)) for m in rx.finditer(src)]
+
+    def line_literals(self, p, text):
+        kept = self.kept.get(p)
+        code = strip_comments(text, True)
+        if kept:
+            code = self.rx["Declaration"].sub(lambda m: "" if m.group(1) in kept else m.group(0), code)
+        bare = self.rx["StringLiteral"].sub('""', code)
+        return [m.group(0).strip() for rx, src in ((self.rx["CssColour"], code), (self.rx["NumberedColour"], bare), (self.rx["NamedColour"], bare), (self.rx["LineStyle"], bare), (self.rx["LineNumber"], bare)) for m in rx.finditer(src)]
+
+    def rules(self, text):
+        sheet = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+        return [(m.group(1), m.group(2)) for m in self.rx["Rule"].finditer(sheet)]
+
+    def element_looks(self, p, text):
+        if p.endswith(".uss"):
+            hits = []
+            for sel, body in self.rules(text):
+                if any(self.rx["ElementClass"].search(s) and not any(k in s for k in self.element_kept) for s in sel.split(",")):
+                    hits += [f"{sel.strip()} {{ {m.group(0).strip(' ;{' + chr(10) + chr(13) + chr(9))} }}" for m in self.rx["ElementColourLine"].finditer("{" + body)]
+            return hits
+        bare = self.rx["StringLiteral"].sub('""', strip_comments(text, True))
+        return [m.group(0).strip() for m in self.rx["ElementPaint"].finditer(bare)]
+
+    def own_prefixes(self, selector):
+        bases = [m.group(1) for m in self.rx["ComponentClass"].finditer(selector)]
+        names = [n for b in bases for n in self.own_measures.get(b, [b])]
+        return sorted({"--ts-" + n + "-" for n in names})
+
+    def component_free(self, prop, value, own):
+        if self.rx["ComponentFreeValue"].match(value) and (value.startswith("var(") or not prop.endswith("color")):
+            return True
+        read = self.rx["TokenRead"].match(value)
+        if prop.endswith("color"):
+            return bool(read) and read.group(1).startswith(self.material)
+        if not read:
+            return False
+        token = read.group(1)
+        if any(token.startswith(k) for k in self.component_kept):
+            return True
+        if prop == "opacity":
+            return token == self.disabled_alpha
+        return bool(self.rx["MeasureToken"].match(token)) or any(token.startswith(o) for o in own)
+
+    def component_looks(self, p, text):
+        if p.endswith(".uss"):
+            hits = []
+            for sel, body in self.rules(text):
+                if not any(self.rx["ComponentClass"].search(s) for s in sel.split(",")):
+                    continue
+                own = self.own_prefixes(sel)
+                for m in self.rx["ComponentLookLine"].finditer("{" + body):
+                    if not self.component_free(m.group(1), m.group(2).strip(), own):
+                        hits.append(f"{sel.strip()} {{ {m.group(0).strip(' ;{' + chr(10) + chr(13) + chr(9))} }}")
+            return hits
+        code = strip_comments(text, True)
+        bare = self.rx["StringLiteral"].sub('""', code)
+        painters = p in [KIT + x for x in self.line_painters]
+        paints = [m for m in self.rx["ComponentPaint"].finditer(bare) if not (painters and re.match(r"^\.(?:fillColor|strokeColor)", m.group(0)))]
+        hits = paints + list(self.rx["CssColour"].finditer(code)) + list(self.rx["OwnInk"].finditer(code)) + list(self.rx["NumberedColour"].finditer(bare)) \
+            + list(self.rx["NamedColour"].finditer(bare)) + list(self.rx["FaceNumber"].finditer(bare))
+        return [m.group(0).strip() for m in hits]
+
+    def check_owners(self, out):
+        n = 0
+        for label, owners, fn in (("level 1 face painter and the demo", self.face_owners, self.face_literals),
+                                  ("level 2 line painter", self.line_owners, self.line_literals),
+                                  ("level 3 element", self.element_owners, self.element_looks),
+                                  ("level 4 component", self.component_owners, self.component_looks)):
+            for p in owners:
+                text = self.read(p)
+                if text is None:
+                    out.append(f"{p}: a {label} named by KitUseGuardSpec is not on disk")
+                    continue
+                n += 1
+                for h in fn(p, text):
+                    out.append(f"{p}: {label} holds its own look: {h}")
+        return n
+
+    def check_kitpaint(self, out, files):
+        for p, text in files:
+            code = self.rx["StringLiteral"].sub('""', strip_comments(text, True))
+            for m in self.rx["FacePaint"].finditer(code):
+                out.append(f"{p}:{code.count(chr(10), 0, m.start()) + 1}: KitPaint.Face is gone: wear the face's pick (TsSurface.Wear / ComponentPicks.Wear)")
+
+    # --- 6 demo pages
+    def check_demo(self, out):
+        test = DEMO_TEST.read_text(encoding="utf-8")
+        rx = regexes(test)
+        inline, uss_look = rx["InlineLook"], rx["UssLook"]
+        today = demo_uss_today(test)
+        n = 0
+        for f in sorted((PROJECT / DEMO_DIR).rglob("*")):
+            if f.suffix not in (".cs", ".uss"):
+                continue
+            p, text = f.relative_to(PROJECT).as_posix(), f.read_text(encoding="utf-8", errors="replace")
+            n += 1
+            if f.suffix == ".cs":
+                for i, ln in enumerate(text.split("\n"), 1):
+                    if inline.search(ln):
+                        out.append(f"{p}:{i}: a demo page sets a look inline; fix the kit part it shows (AT-262): {ln.strip()}")
+            else:
+                for sel, body in self.rules(text):
+                    if uss_look.search(body) and sel.strip() not in today:
+                        out.append(f"{p}: {sel.strip()} grows a look property (the demo sheet may only shrink; AT-262)")
+        return n
+
+
+BASELINE = ROOT / "tools" / "kit_lint.baseline"
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    lint = Lint()
+    out = Problems()
+    sections = []
+
+    def run(name, fn):
+        before = len(out)
+        scanned = fn()
+        sections.append(f"  {name}: {len(out) - before} problems" + (f" ({scanned} files)" if isinstance(scanned, int) else ""))
+
+    files = lint.runtime_files()
+    if len(files) < 300:
+        print(f"kit_lint: only {len(files)} runtime C# files read (precondition)")
+        return 1
+    run("1 literal ratchet", lambda: lint.check_literals(out))
+    run("2 kit-use ratchets", lambda: lint.check_kit_use(out, files) or len(files))
+    run("3-4 face, line, element, component owners", lambda: lint.check_owners(out))
+    run("5 KitPaint.Face", lambda: lint.check_kitpaint(out, files) or len(files))
+    run("6 demo pages", lambda: lint.check_demo(out))
+    found = {}
+    for key, msg in out:
+        found.setdefault(key, msg)
+    if "--baseline" in sys.argv:
+        BASELINE.write_text("# problems the Unity guards report at the base commit; shrink only (python tools/kit_lint.py --baseline)\n" + "\n".join(sorted(found)) + "\n", encoding="utf-8")
+        print(f"kit_lint: baseline written, {len(found)} known problems")
+        return 0
+    known = {x for x in BASELINE.read_text(encoding="utf-8").split("\n") if x and not x.startswith("#")} if BASELINE.is_file() else set()
+    fresh = {k: m for k, m in found.items() if k not in known}
+    fixed = sorted(known - set(found))
+    for msg in sorted(fresh.values()):
+        print(msg)
+    for k in fixed:
+        print(f"tools/kit_lint.baseline: fixed, take it off the baseline (python tools/kit_lint.py --baseline): {k}")
+    print("kit_lint:")
+    print("\n".join(sections))
+    for k in sorted(known & set(found)):
+        print(f"  known (baseline): {k}")
+    print(f"kit_lint: {len(fresh) + len(fixed)} problems, {len(known & set(found))} known")
+    return 1 if fresh or fixed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Round check: proves each acceptance row of a round file and writes its State; exit 0 only when nothing is open.
 
-python tools/round_check.py <id> [--no-write]        reads proj_guides/rounds/<id>.md
+python tools/round_check.py <id> [--no-write] [--compile]   reads proj_guides/rounds/<id>.md
 Round file lines it uses:
   Base: <commit>                 the code the round started from
   Paths: <glob>; <glob>          what the round may change under TileStories/Assets
@@ -12,6 +12,8 @@ Proof cell, one kind per row:
   run: python tools/x.py args    exit 0 (only python scripts of this repo)
   file: path                     exists
   n/a: reason
+Every run also runs the fast checks (tools/kit_lint.py, token_lint.py, theme_values.py: seconds, no Unity); `--compile` adds tools/compile.py
+(dotnet build of Unity's .csproj files, ~1 min). A red fast check is a problem of the round.
 State: the script writes `done` or `open: why`. The worker may only write `blocked: why`; it is reported as NOT VERIFIED.
 """
 import argparse
@@ -166,6 +168,32 @@ def judge(root, rid, text, files):
     return out
 
 
+FAST_CHECKS = ("kit_lint", "token_lint", "theme_values")
+
+
+def fast_checks(root, with_compile):
+    """The Unity-free checks of tools/: [(name, problem or None)]; a check whose script is not in this root is not run."""
+    names = list(FAST_CHECKS) + (["compile"] if with_compile else [])
+    results = []
+    for name in names:
+        script = root / "tools" / f"{name}.py"
+        if not script.is_file():
+            continue
+        try:
+            out = subprocess.run([sys.executable, str(script)], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                                 timeout=TIMEOUT)
+        except subprocess.TimeoutExpired:
+            results.append((name, f"over {TIMEOUT} s"))
+            continue
+        lines = [x for x in (out.stdout + out.stderr).splitlines() if x.strip()]
+        if out.returncode:
+            red = [x for x in lines if not x.startswith(("  known", "  ", "kit_lint:", "token_lint:", "theme_values:", "compile:"))] or lines
+            results.append((name, f"{name} red ({len(red)} lines), first: " + " | ".join(x.strip()[:140] for x in red[:3])))
+        else:
+            results.append((name, None))
+    return results
+
+
 def main(argv=None, root=ROOT):
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -174,6 +202,7 @@ def main(argv=None, root=ROOT):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("id")
     ap.add_argument("--no-write", action="store_true")
+    ap.add_argument("--compile", action="store_true", help="also dotnet-build Unity's .csproj files (tools/compile.py)")
     a = ap.parse_args(argv)
     path = root / "proj_guides" / "rounds" / f"{a.id}.md"
     if not path.is_file():
@@ -205,6 +234,10 @@ def main(argv=None, root=ROOT):
         why = check_run(root, f"python tools/comments_check.py {base}")
         if why:
             problems.append("comments_check " + why)
+    for name, why in fast_checks(root, a.compile):
+        print(f"{'ok' if not why else 'OPEN':12} fast check {name}" + (f"  <- {why}" if why else ""))
+        if why:
+            problems.append(why)
     lines = text.split("\n")
     for i, c, state in rows:
         lines[i] = "| " + " | ".join([x.replace("|", "\\|") for x in c[:5]] + [state]) + " |"

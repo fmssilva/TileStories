@@ -1,0 +1,25 @@
+test_a_stale_csproj_is_named_and_red_only_when_strict (tools.tests.test_fastcheck.CompileTests.test_a_stale_csproj_is_named_and_red_only_when_strict) ... ok
+test_clean_source_is_green_and_a_planted_error_is_red (tools.tests.test_fastcheck.CompileTests.test_clean_source_is_green_and_a_planted_error_is_red) ... ok
+test_a_planted_element_or_component_look_turns_its_owner_red (tools.tests.test_fastcheck.KitLintTests.test_a_planted_element_or_component_look_turns_its_owner_red) ... ok
+test_a_planted_face_or_line_literal_turns_the_painters_red (tools.tests.test_fastcheck.KitLintTests.test_a_planted_face_or_line_literal_turns_the_painters_red) ... ok
+test_a_planted_kitpaint_face_or_demo_look_turns_red (tools.tests.test_fastcheck.KitLintTests.test_a_planted_kitpaint_face_or_demo_look_turns_red) ... ok
+test_a_planted_line_turns_each_guard_red (tools.tests.test_fastcheck.KitLintTests.test_a_planted_line_turns_each_guard_red) ... ok
+test_a_planted_literal_turns_the_literal_ratchet_red (tools.tests.test_fastcheck.KitLintTests.test_a_planted_literal_turns_the_literal_ratchet_red) ... ok
+test_an_allowed_line_leaves_a_guard_green (tools.tests.test_fastcheck.KitLintTests.test_an_allowed_line_leaves_a_guard_green) ... ok
+test_main_is_green_at_the_base_and_red_on_a_plant (tools.tests.test_fastcheck.KitLintTests.test_main_is_green_at_the_base_and_red_on_a_plant) ... ok
+test_the_guards_regexes_are_read_from_the_csharp_owner (tools.tests.test_fastcheck.KitLintTests.test_the_guards_regexes_are_read_from_the_csharp_owner) ... ok
+test_a_red_fast_check_is_a_problem_and_a_missing_script_is_skipped (tools.tests.test_fastcheck.RoundCheckRunsTheFastChecks.test_a_red_fast_check_is_a_problem_and_a_missing_script_is_skipped) ... ok
+test_the_real_checks_are_green_at_the_base (tools.tests.test_fastcheck.RoundCheckRunsTheFastChecks.test_the_real_checks_are_green_at_the_base) ... ok
+test_green_at_the_base (tools.tests.test_fastcheck.ThemeValuesTests.test_green_at_the_base) ... ok
+test_one_changed_asset_value_is_a_difference (tools.tests.test_fastcheck.ThemeValuesTests.test_one_changed_asset_value_is_a_difference) ... ok
+test_one_changed_cell_in_valores_is_a_difference (tools.tests.test_fastcheck.ThemeValuesTests.test_one_changed_cell_in_valores_is_a_difference) ... ok
+test_a_token_declared_twice_in_one_rule_or_in_two_sheets_is_red (tools.tests.test_fastcheck.TokenLintTests.test_a_token_declared_twice_in_one_rule_or_in_two_sheets_is_red) ... ok
+test_a_token_defined_twice_in_one_asset_set_is_red (tools.tests.test_fastcheck.TokenLintTests.test_a_token_defined_twice_in_one_asset_set_is_red) ... ok
+test_green_at_the_base (tools.tests.test_fastcheck.TokenLintTests.test_green_at_the_base) ... ok
+test_the_old_names_are_read_from_valores (tools.tests.test_fastcheck.TokenLintTests.test_the_old_names_are_read_from_valores) ... ok
+test_the_prefixes (tools.tests.test_fastcheck.TokenLintTests.test_the_prefixes) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 32.348s
+
+OK

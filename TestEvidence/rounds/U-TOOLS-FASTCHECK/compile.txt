@@ -1,0 +1,80 @@
+TileStories.AppShell: 0 errors, 3.5 s
+TileStories.Card: 0 errors, 3.0 s
+TileStories.Data: 0 errors, 2.1 s
+TileStories.Dev.StyleSpike: 0 errors, 1.7 s, 6 source files missing (stale csproj)
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Dev/StyleSpike/SpikeCost.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Dev/StyleSpike/SpikeCubicBezier.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Dev/StyleSpike/SpikeGlassRig.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Dev/StyleSpike/SpikeReduceMotion.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Dev/StyleSpike/SpikeShadowSprite.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Dev/StyleSpike/SpikeStage.cs
+TileStories.Dev.StyleSpike.Tests: 0 errors, 4.5 s, 53 source files missing (stale csproj)
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Audio/CardAudioService.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Audio/ICardAudio.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Audio/Screen/CardAudioPlayer.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Audio/Screen/MiniPlayerView.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Elements/OpenRowView.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Elements/PageTopBar.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Navigation/Screen/LocateFabView.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Navigation/Screen/LocatePin.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Preview/CardPreviewService.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Preview/CardPreviewStage.Handles.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Preview/CardPreviewStage.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Preview/DeviceAttitude.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Preview/ICardPreview.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Preview/IPreviewStage.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Audio/AudioSwitchRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Audio/MiniPlayerRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Blocks/TimeCodeRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Blocks/ZoomPanRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Elements/OpenRowMotionRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Navigation/LocateFabRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Navigation/NavBarShapeRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Navigation/PageCrumbFitRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Preview/EquirectRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Preview/ModelFitRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Preview/PanoramaGyroRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Preview/PanoramaSphereRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Preview/PanoramaViewRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Preview/TurntableRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Sheet/SheetStopRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Video/CardSoundRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Rules/Video/ChapterRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/CardIcons.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/CardVisitorSettingsView.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/Light/CardLight.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/SheetDrag.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Video/CardSoundCoordinator.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Video/CardVideoService.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Video/ICardVideo.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Video/IVideoOutput.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Card/Runtime/Video/UnityVideoOutput.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Services/Runtime/Ui/Shared/SpriteKeyLibrary.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Services/Runtime/Ui/Theme/ThemeModeRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Services/Runtime/Words/CardLanguageRule.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Services/Runtime/Words/CardStringEntry.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Services/Runtime/Words/CardStringSources.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Services/Runtime/Words/CardStringTable.cs
+  stale csproj, file not on disk: C:/Users/franc/Desktop/TileStories/TileStories/Assets/Framework/Services/Runtime/Words/LocalizedEntry.cs
+TileStories.DevTools: 0 errors, 3.6 s
+TileStories.Editor: 0 errors, 3.6 s
+TileStories.Editor.Tests: 0 errors, 6.9 s
+TileStories.Editor.Tests.Live: 0 errors, 4.7 s
+TileStories.Feedback: 0 errors, 2.5 s
+TileStories.Find: 0 errors, 2.4 s
+TileStories.Geo: 0 errors, 2.4 s
+TileStories.Guide: 0 errors, 1.9 s
+TileStories.LivingRoom: 0 errors, 1.9 s
+TileStories.LivingRoom.Editor.Tests: 0 errors, 3.0 s
+TileStories.LivingRoom.Tests.Runtime: 0 errors, 2.7 s
+TileStories.LookKit: 0 errors, 1.0 s
+TileStories.Media: 0 errors, 1.5 s
+TileStories.Panorama.Editor.Tests: 0 errors, 2.6 s
+TileStories.Panorama.Tests.Runtime: 0 errors, 2.7 s
+TileStories.Services: 0 errors, 1.0 s
+TileStories.Services.Ui: 0 errors, 1.2 s
+TileStories.Tests.Runtime: 0 errors, 2.3 s
+TileStories.Wall: 0 errors, 1.5 s
+TileStories.WallTime: 0 errors, 1.6 s
+compile: 0 errors in 25 projects, 66.1 s
+compile: STALE csproj: 53 source files named by Unity's .csproj are gone from disk (deleted or moved since Unity last wrote them); those projects were built without them. A Unity refresh rewrites the files; --strict makes this red.
