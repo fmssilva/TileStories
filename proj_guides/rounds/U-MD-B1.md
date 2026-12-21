@@ -2,7 +2,7 @@
 Size: M
 Stage: build (stop 1 done; stop 2 = category colours sheet; then build)
 Base: 7c65b96
-Paths: TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/Services/Runtime/Ui/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/AppShell/Tests/PlayMode/Media*; proj_guides/domains/media/_media.md; proj_guides/domains/media/unity/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset; proj_guides/domains/app-tab/valores.md (step 2: the category palette in the theme)
+Paths: TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/Services/Runtime/Ui/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/AppShell/Tests/PlayMode/Media*; proj_guides/domains/media/_media.md; proj_guides/domains/media/unity/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset; proj_guides/domains/app-tab/valores.md (step 2: the category palette in the theme); TileStories/Assets/Framework/PoiEditor/EditorIndex.json (Editor rows); TileStories/Assets/Framework/TestKit/EditMode/Guards/KitUseAllowances.cs (ratchet down only)
 Model: Opus, medium
 
 Goal: the item page (skeleton of every item kind) is one glass panel with the stage and the commands, and the points work as decided; §6, 7, 9, 11, 13 match their mockups where «ver aqui» says.
