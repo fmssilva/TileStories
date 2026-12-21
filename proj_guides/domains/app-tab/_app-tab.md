@@ -19,6 +19,7 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 - **Azu** é sempre o explorador 3D, também onde um print mostra o azulejo antigo (AT-262).
 - **Texto** a 5:1 ou mais contra o seu próprio fundo, botões, ícones e formas a 3:1, nos 4 looks e nas duas paredes de teste: normal e interior escuro (AT-264, KIT-FIX).
 - **Uma peça por função.** Variante sem uso sai (AT-261).
+- **Combinação repetida = peça do kit** (21 Dez): peças do kit combinadas da mesma maneira em 2 sítios ou mais (ex.: o ponto escolhido = número + moldura + número ao lado, na foto, 3D e 360) passam a ser uma peça do nível 4, com a regra de posição no kit; o domínio só a chama.
 - **Página nova ou esqueleto novo:** segue a skill `page-build` (esqueleto do kit primeiro, maiores peças, movimento/som/vibração do kit, caminho e estado pelo router, settings, Editor, dados, prints).
 - **Desfazer / refazer** (21 Dez): só onde se edita: no runtime, as páginas que criam (Compose e afins), com um padrão partilhado do kit; no Editor offline, o do Editor (`DocumentHistory`). Nunca nas páginas de ver.
 - Código das peças: `Framework/Services/Runtime/Ui/Components/`. Valores: `Theme.default.asset`. O Editor passa a 1.2.1 a 1.2.10 pela ordem dos níveis (AT-270); os números aqui já são os novos.

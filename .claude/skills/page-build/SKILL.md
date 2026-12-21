@@ -9,6 +9,7 @@ description: TileStories new page, new page skeleton or new mockup - the checkli
 1. Read `proj_guides/domains/app-tab/kit.md` (L5 skeletons, L4 parts) and `_app-tab.md` «Regras de todos os ecrãs».
 2. A kit skeleton fits → use it. None fits → compose a new one from the LARGEST kit parts, add it to the kit (L5) first, then use it. Never a page-local copy of a kit part (kit_lint §9 fails it).
 3. A missing part → added to the kit first (CLAUDE.md rule 8), with its option sheet.
+4. Kit parts combined the same way in 2+ places (pages, pieces, item kinds) → that combination is a kit part (L4) with its placement rule in the kit; the domain only calls it.
 
 ## 2. Checklist (the plan lists each line: done by the skeleton / done here / n/a + why)
 | # | Dimension | Check |
