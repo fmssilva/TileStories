@@ -2,7 +2,7 @@
 Size: L
 Stage: build
 Base: c5b36c3
-Paths: TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/Services/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/media/*; proj_guides/domains/app-tab/valores.md
+Paths: TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/AppShell/Tests/PlayMode/Media*; TileStories/Assets/Framework/Services/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/media/*; proj_guides/domains/app-tab/valores.md; TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/*
 Model: opus, medium
 
 Goal: every Media page (doc `domains/media/_media.md` §1–§26) is built only from App tab kit components (levels 3–4) over global tokens (levels 1–2), with no local colour, alpha, blur, line or face; each page uses glass and transparency for an AR, immersive, deep look, both as a screen page and on the wall; each page has a final print beside its mockup in the 4 looks.
@@ -21,13 +21,15 @@ Look: `domains/media/_media.md` (each § has its print and decisions) and the Ap
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | one sheet per Media page, mockup above Unity, 4 looks | img: TestEvidence/rounds/U-CL-PROP-MEDIA/pages_all.jpg | contact sheet of every page sheet; each reads like its print, glass and depth | open |
-| 2 | design | wall versions (§14–§21, §26) over the normal and interior walls | img: TestEvidence/rounds/U-CL-PROP-MEDIA/wall.jpg | glass over the wall, text reads | open |
-| 3 | design | per page: kit components used, local looks removed, the call and why | file: TestEvidence/rounds/U-CL-PROP-MEDIA/pages.md | every § 1–26 has a row | open |
-| 4 | design | contrast on the Unity pixels | file: TestEvidence/rounds/U-CL-PROP-MEDIA/contrast.md | ≥ 4.5:1 on the 2 walls | open |
-| 5 | code | Media holds no local look | test: KitUseGuardTests | Media folder under G-E, red with a planted literal | open |
-| 6 | code | timeline: grid by date, period separators, optional scroll to period | test: MediaTimelineSceneTests | all pass, option on and off | open |
-| 7 | code | Media page tests | test: MediaGallerySceneTests, MediaTimelineSceneTests | all pass | open |
-| 8 | docs | final prints in the Media doc | file: proj_guides/domains/media/unity/README.md | one print per § | open |
+| 1 | design | one sheet per Media page, mockup above Unity, 4 looks | img: TestEvidence/rounds/U-CL-PROP-MEDIA/pages_all.jpg | contact sheet of every page sheet; each reads like its print, glass and depth | blocked: G1 gate - built in G2-G5 after the Architect's go |
+| 2 | design | wall versions (§14–§21, §26) over the normal and interior walls | img: TestEvidence/rounds/U-CL-PROP-MEDIA/wall.jpg | glass over the wall, text reads | blocked: G1 gate - built in G2-G5 after the Architect's go |
+| 3 | design | per page: kit components used, local looks removed, the call and why | file: TestEvidence/rounds/U-CL-PROP-MEDIA/pages.md | every § 1–26 has a row | blocked: G1 gate - built in G2-G5 after the Architect's go |
+| 4 | design | contrast on the Unity pixels | file: TestEvidence/rounds/U-CL-PROP-MEDIA/contrast.md | ≥ 4.5:1 on the 2 walls | blocked: G1 gate - built in G2-G5 after the Architect's go |
+| 5 | code | Media holds no local look | test: KitUseGuardTests | Media folder under G-E, red with a planted literal | done |
+| 6 | code | timeline: grid by date, period separators, optional scroll to period | test: MediaTimelineSceneTests | all pass, option on and off | done |
+| 7 | code | Media page tests | test: MediaGallerySceneTests, MediaTimelineSceneTests | all pass | blocked: TheDock_ScalesWithItsHeight red at base too (base_reds.txt); the other 66 pass |
+| 8 | docs | final prints in the Media doc | file: proj_guides/domains/media/unity/README.md | one print per § | blocked: G1 gate - built in G2-G5 after the Architect's go |
+| 9 | editor | App 1.2.9 › Gallery and the wall's changes: «Scroll to the period» rows bind | test: EditorRowBindingTests | all pass | done |
+| 10 | data | `gallery.scroll_to_period` resolves wall → App → On | test: MediaKitRuleTests | all pass | done |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).
