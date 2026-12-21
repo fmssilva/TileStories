@@ -543,15 +543,15 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Settings:** —
 
 **Decidido 21 Dez:** a lista dos pontos fica fechada; tocar num ponto (na imagem ou na lista) abre a secção desse ponto e seleciona-o na imagem. No fim do painel, o cartão «Make it yours». Realce (substitui `points_look`, Q4; escolhido na folha `b1_options_b`, 21 Dez):
-- **Cor por número:** cada ponto tem a cor de categoria do seu número (paleta global, `_app-tab.md` §3); o mesmo número tem a mesma cor no ponto da imagem e na lista. Texto do número sempre branco.
-- **Escolhido:** só o anel azul de escolhido à volta do número, com um brilho por trás um pouco mais forte; sem a placa do chevron.
+- **Cor por número:** cada ponto tem a cor de categoria do seu número (paleta global B, escolhida 21 Dez na folha `b1_palette`; `valores.md`); o mesmo número tem a mesma cor no ponto da imagem e na lista. Texto do número sempre branco.
+- **Escolhido:** só o anel azul de escolhido à volta do número, com um brilho por trás um pouco mais forte; sem a placa do chevron. O disco tem sempre aro branco, também nos looks escuros, para o anel azul se ver.
 - **Moldura:** a moldura do ponto escolhido é sempre a moldura dourada suave da maqueta (cantos), a mesma peça do kit em todo o lado; nunca na cor do ponto.
 - **3D (§9):** a parte escolhida pinta-se com a cor do ponto, transparente e suave, para se verem a textura e as peças por baixo; nunca cor cheia.
 - **Lista:** abrir um número não muda margens nem espaços do texto, do título e do chevron; só se junta o realce à volta da linha escolhida. Podem estar vários abertos; o realce fica só no último tocado.
 
 **Visto no print 21 Dez (a corrigir):** No cartão do ponto 2 falta a ligação «3D · The palace in 3D» → B1.
 
-**Por decidir:** brilho atrás do anel, branco ou azul (print de fecho da B1).
+**Por decidir:** brilho atrás do anel, branco ou azul: os dois lado a lado no print de fecho da B1.
 
 ### Notas
 
