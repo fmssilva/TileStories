@@ -6,7 +6,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 ## 0. Ciclo de um domínio (casa: `.clinerules/00` §6)
 **REGRA DURA (21 Dez): o plano converge num só doc, `domains/<d>/_<d>.md`.**
 - **O doc é o plano.** Ordem: tarefas grandes (blocos) → rondas → secções. Topo: «Estado por bloco» + «Plano por rondas», na ordem em que se fazem. Não há outros ficheiros de plano; `rounds/<id>.md` é só a ordem de trabalho, aponta para as linhas do doc e apaga-se no fecho.
-- **Cada ronda tem a sua secção no doc**, com: o que faz; as funcionalidades (✓ ~ ✗ com prova); as imagens da maqueta, cada uma com **«ver aqui:»** (o que olhar nela, ex.: «os botões da barra», «o painel de baixo»); o print Unity que a prova no fim.
+- **Cada ronda tem a sua secção no doc**, sempre em 3 partes com estes títulos: **Objetivo (estado final)** · **Decisões tuas** (já tomadas / por tomar, com a paragem) · **Passos do agente**; e ainda: o que faz; as funcionalidades (✓ ~ ✗ com prova); as imagens da maqueta, cada uma com **«ver aqui:»** (o que olhar nela, ex.: «os botões da barra», «o painel de baixo»); o print Unity que a prova no fim.
 - **Decisões:** pergunta → página HTML comentável, ao lado do print da página de que fala, com etiqueta MAQUETE (alvo) / UNITY feito / UNITY diferente / não existe → ele comenta → **eu ponho cada decisão na secção certa do doc**, com o print que a mostra se for preciso (regra do kit → `_app-tab.md`). Nunca um bloco datado à parte.
 - **Brief ao agente:** as linhas exatas da sua secção e as imagens a abrir; nunca «lê o doc».
 - **Entre domínios:** a ordem das rondas de vários domínios vive no BOARD §10.0, uma linha por ronda que aponta para o doc do domínio.

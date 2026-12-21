@@ -23,16 +23,21 @@ Cada ronda: o que faz, as secções e as imagens a abrir (com **ver aqui**), e o
 | 1 | U-MD-B1 | §6, 7, 9, 11, 13 | ver abaixo | folhas (a) (b); md-06, 07, 09, 11, 13 | a seguir |
 | 2 | U-MD-A-BUILD | §1–5 | sem data no fim, fio do período, vídeo alto + áudio, decisões do §1–5, `feature_check.py` | md-01, 02, 03 | na fila |
 | 3 | (U-SETTINGS · global) | — | um dono das escolhas do visitante | testes + Editor | por planear |
-| 4 | U-MD-B2 (antes: maqueta da planta do 360, skill `design-study`, que é o único ecrã sem imagem) | §7, 8, 9, 10, 12 | lembrar escolhas, «Continuar / Do início», capa e início, planta do 360 | md-07 a md-10 | depois do 3 |
+| 4 | U-MD-B2 (mais tarde; antes precisa da maqueta da planta do 360, skill `design-study`) | §7, 8, 9, 10, 12 | lembrar escolhas, «Continuar / Do início», capa e início, planta do 360 | md-07 a md-10 | depois do 3 |
 | 5 | auditorias C → D → E | §14–17 · §18–19 · §20–25 | só leitura, como A e B | — | uma de cada vez |
 
 ### Ronda 1 · U-MD-B1 · bloco do item e pontos
-**Tipo:** opções + implementar. As maquetas das secções já estão decididas; só o bloco do item (um painel) e os pontos não têm imagem → folhas de opções no Unity, ele escolhe, a escolha entra aqui, depois implementa. **Ver aqui** diz o que copiar de cada imagem (estrutura ou peça), nunca a imagem inteira.
-**Primeiro duas folhas para ele escolher (paragem):**
-- (a) **Bloco do item**: um só painel de vidro com o palco e os comandos, sem o painel intermédio; barra do item afundada; botões com o vidro normal. A proposta + 2 alternativas, 4 looks, sobre a foto e o vídeo.
-- (b) **Pontos**: cores diferentes por número (o número liga à cor); efeito de selecionado (moldura, ou a parte do modelo 3D realçada). Sobre a foto (§13) e o 3D (§9), 4 looks.
+**Objetivo (estado final):** todas as páginas de item usam um bloco de item com **um só painel de vidro** (palco + comandos, sem painel intermédio, barra do item afundada, botões no vidro normal); os pontos têm cor por número e um efeito de selecionado; §6, 7, 9, 11, 13 ficam como as maquetas naquilo que «ver aqui» indica.
 
-**Depois, com o escolhido:** o esqueleto do item (§6); §11 texto certo e sem olho; §9 e §7 título + «Make it yours» no fim do painel; §9/§13 lista de pontos fechada, tocar num ponto abre a sua secção e seleciona-o; §13 ligação «3D · The palace in 3D» no cartão do ponto; barra de topo com o caminho desde o 3.º nível (Home = 1); cor por ponto + linha do Editor; testes em falta (§11 arrastar, §7 nome do capítulo, regiões no tempo); linhas de Editor em falta (§6).
+**Decisões tuas:**
+- Já tomadas: Q1 caminho desde o 3.º nível (Home = 1) · Q2 barra a toda a largura mesmo com 1 botão · Q3 então e agora sem olho · lista de pontos fechada, tocar abre a secção e seleciona o ponto · «Make it yours» no fim do painel · botões sem etiqueta.
+- Por tomar (na paragem): (a) qual bloco do item; (b) que pontos (cor e selecionado).
+
+**Passos do agente:**
+1. Folhas de opções (a) e (b), maqueta | 4 looks → **paragem**; o Arquiteto põe-nas na página de revisão; a escolha entra aqui em «Decisões tuas».
+2. Construir o escolhido no esqueleto do item (§6) e aplicar a §7, 9, 11, 13: §11 texto certo e sem olho; §9 e §7 título + «Make it yours» no fim; lista de pontos fechada + toque abre e seleciona; §13 ligação «3D · The palace in 3D»; caminho na barra de topo; cor por ponto + linha do Editor.
+3. Testes em falta (§11 arrastar, §7 nome do capítulo, regiões no tempo, toque no ponto) e linhas de Editor em falta (§6).
+4. Prints md-06, 07, 09, 11, 13 nos 4 looks substituem os de `unity/`; linhas ✗ → ✓ nas tabelas das secções.
 
 | Imagem | Ver aqui |
 |---|---|
