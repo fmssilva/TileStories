@@ -23,6 +23,8 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 ![agora](screens/superficies.jpg)
 
 - **Fica:** três profundidades: elevado, plano, afundado. Um só vidro (ONE GLASS, 21 Dec): todas as faces (barras, pesquisa, painéis, placas, poços, discos, fichas) são `--ts-surf-glass-tint` a `--ts-surf-glass-a`, sobre uma só cópia desfocada da parede (`--ts-surf-glass-blur`). O passo e a profundidade mudam só a luz, o aro e a sombra, nunca a opacidade (AT-265). As maquetas não decidem a transparência.
+- **Botões sem etiqueta** (21 Dez): por omissão nenhum botão mostra etiqueta, em todo o lado; uma página só a mostra pedindo-a pelo nome, para um caso essencial, e essas exceções ficam no catálogo do kit (U-KIT-CLEAN linha 9).
+- **Contentor que só arruma** (21 Dez): não pinta face nenhuma (transparência total); só as superfícies pintam o vidro, para não somar opacidade.
 - **Vidro opaco:** `--ts-surf-glass-solid` só nos usos listados aqui: o fundo «sólido» do palco de média (`.ts-media-stage--solid`, kit, MD-252) e a tecla escolhida do seletor no Premium (`.ts-segmented__item--on` elevada, 21 Dez: escolhido = cor cheia).
 - **Comporta-se:** uma face dentro de outra sobe um passo: n1 sobre a parede, n2 sobre n1, n3 dentro de um afundado. Há mais dois tons: CTA (Guia) e invertido (aviso).
 - **Peças:** `TsSurface` (profundidade · tom · passo), `TsVolume`.

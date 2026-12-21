@@ -113,3 +113,4 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 ## 9. Closing a domain
 - Only on the developer's order ("vamos ao próximo"): close-out per `00` §6, recipe skill `domain-review`. Next domain: new chat from the Refresh.
 - **Brief de ronda (21 Dez):** nunca «lê o doc do domínio». Diz as secções e as linhas exatas (`_media.md` §N, linhas a–b) e as imagens a abrir (maqueta + `unity/md-NN.jpg`). A página de revisão mostra cada pergunta ao lado da página de que fala, com etiqueta MAQUETE (alvo) / UNITY feito / UNITY diferente / não existe.
+- **Decisões do programador (21 Dez):** cada decisão vai logo para a secção do doc do domínio a que pertence (ou para `_app-tab.md` se é do kit), nunca para um bloco datado à parte; a tabela «Plano por rondas» do doc diz que ronda a faz.

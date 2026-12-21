@@ -14,15 +14,6 @@ A galeria de um lugar, a página de cada item e as suas versões na parede.
 | E · Entradas e Guia | §20–25 | por auditar | auditoria E |
 | Parede inteira | §26 | por auditar | no fim do domínio |
 
-## Decidido 21 Dez à tarde (comentários na página de revisão)
-- **Q1 · barra de topo:** o caminho aparece a partir do 3.º nível, **contando a partir de «Home»** (Home = 1). Tipo · data só no painel.
-- **Q2 · barra de controlos a toda a largura:** fica, mesmo só com 1 botão.
-- **Q3 · então e agora:** tirar o olho («ver através»).
-- **Botões sem etiqueta por omissão em todo o lado** (pedido 2 vezes): é o kit que decide, ronda U-KIT-CLEAN linha 9.
-- **§9 3D e §13 foto · pontos:** a lista dos pontos fica fechada como nas imagens; tocar num ponto (na imagem ou na lista) abre a secção desse ponto **e** seleciona o ponto na imagem. No fim do painel, o cartão «Make it yours» a convidar a experimentar (só no fim de tudo).
-- **Pontos (substitui Q4):** folha de opções: pontos com cores diferentes para ligar o número à cor; efeito de selecionado (moldura, ou realçar a parte do modelo 3D). Ele escolhe a ver.
-- **Bloco do item (§6–13, esqueleto de todas as páginas de item):** hoje há um painel intermédio que embrulha os comandos do item + os comandos comuns → mais opacidade sem razão. Regra: um grupo que só arruma não pinta nada (token global «transparência total» / contentor sem face); o bloco do item fica **um só painel de vidro** com o palco + os comandos; a barra dos comandos do item afundada; os botões com o vidro normal. Folha de proposta com alternativas antes de construir.
-
 ## Plano por rondas (o que cada ronda faz e o print que o prova)
 Cada ronda tem: as secções (com as linhas deste doc), o alvo = a maqueta da secção, e a prova = o print Unity nos 4 looks a substituir `unity/md-NN.jpg`. Estado das páginas lado a lado: página «Rondas · prints para validar».
 
@@ -39,7 +30,7 @@ Cada secção tem: maqueta e print Unity, **Fica / Comporta-se**, a tabela **Fun
 
 **Como corrigir:** escreve em `### Notas`, com `> GUARDAR:`, `> MUDAR:` ou `> TIRAR:`, e cola o print por baixo. Sem nota = fica como está.
 
-**Perguntas tuas:** §6 (Q1, Q2, Q5, Q7), §9 (Q4), §11 (Q3), §16, §18. **Prints em falta:** §1 (vídeo alto e áudio), §2 (2.ª linha aberta), §10 (planta), §26.
+**Perguntas tuas:** §16, §18. **Prints em falta:** §1 (vídeo alto e áudio), §2 (2.ª linha aberta), §10 (planta), §26.
 
 Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
@@ -265,12 +256,9 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Dados:** `places/<id>.json › media`
 - **Settings:** velocidade, legendas, ecrã ou parede e rodar com o telemóvel: chaves `visitor.view.*` do registo único de escolhas (Settings), a página lê «valor do visitante ?? omissão da app»; por registar (M1).
 
-**Decidido 21 Dez:** a barra de comandos ocupa a largura toda. As escolhas do visitante pertencem ao dono global das definições, a Média só lê e escreve chaves (M1). Tempos só ao arrastar (MD-586).
+**Decidido 21 Dez:** a barra de comandos ocupa a largura toda, mesmo só com 1 botão (Q2). Barra de topo: o caminho aparece a partir do 3.º nível, contando desde «Home» (Q1); tipo · data só no painel. **Bloco do item** (esqueleto de todas as páginas de item): um só painel de vidro com o palco e os comandos, sem painel intermédio (um contentor que só arruma não pinta nada); a barra dos comandos do item afundada; os botões com o vidro normal; folha com esta proposta e alternativas antes de construir (B1). Botões sem etiqueta (regra do kit, `_app-tab.md`). As escolhas do visitante pertencem ao dono global das definições, a Média só lê e escreve chaves (M1). Tempos só ao arrastar (MD-586).
 
-**Por decidir:**
-- Q1 · Sob o título: tipo · data (md-06, md-13) ou caminho (md-07 a 12)? Recomendo o caminho só a partir do 3.º nível e tipo · data só no painel: tirar o subtítulo tipo · data da barra.
-- Q2 · A barra a toda a largura deixa uma pílula quase vazia no andar da foto (1 só botão) e no 360. Recomendo aceitar: é o desenho; ou juntar o ◉ à barra base.
-- Q5 (ver §9) · 3D: a maqueta md-05 tem título «The Ribeira Palace» + «Make it yours» e **não** tem a lista; o Unity tem a lista e não tem título nem «Make it yours». Recomendo seguir a maqueta (lista só com Parts ligado, MD-618).
+**Por decidir:** nada.
 
 ### Notas
 
@@ -382,12 +370,11 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Dados:** `model`
 - **Settings:** posição da visita guiada (`ts.media.resume.<id>`).
 
-**Decidido 21 Dez:** nada novo. `points_look` e cor por ponto (M4, M5) por fazer.
+**Decidido 21 Dez:** a lista dos pontos fica fechada; tocar num ponto (no modelo ou na lista) abre a secção desse ponto e seleciona-o no modelo (Q5). No fim do painel, o cartão «Make it yours» (só no fim). Realce dos pontos: ver §13 (folha de opções).
 
 **Visto no print 21 Dez (a corrigir):** Faltam o título «The Ribeira Palace» e o cartão «Make it yours»; a lista aparece sem Parts (Q5) → B1.
 
-**Por decidir:**
-- Q4 · Quais modos de `points_look`? Realce dos pontos **na imagem ou no modelo 3D da página do item, não na parede**. Não há prints dos modos: primeiro uma folha de opções no Unity (7 modos × foto e 3D × 4 looks), na ronda B1; ele decide a ver.
+**Por decidir:** nada.
 
 ### Notas
 
@@ -456,12 +443,11 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Dados:** `then_now.now` no registo
 - **Settings:** —
 
-**Decidido 21 Dez:** nada novo.
+**Decidido 21 Dez:** sem o olho («ver através») (Q3).
 
 **Visto no print 21 Dez (a corrigir):** Erro: o painel mostra o texto da foto («The royal procession crosses the square») em vez do seu («The palace stood where the square opens today») → B1.
 
-**Por decidir:**
-- Q3 · «Ver através» no então-e-agora (e na foto): a maqueta não o mostra. Recomendo seguir a maqueta: tirar do então-e-agora, manter na foto.
+**Por decidir:** nada.
 
 ### Notas
 
@@ -530,11 +516,11 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Dados:** `points` (`MediaPoint`); (a fazer) `color`, `points_look`
 - **Settings:** —
 
-**Decidido 21 Dez:** cor por ponto e `points_look` por fazer (M4, M5); a moldura vale a cor do ponto, não o dourado.
+**Decidido 21 Dez:** a lista dos pontos fica fechada; tocar num ponto (na imagem ou na lista) abre a secção desse ponto e seleciona-o na imagem. No fim do painel, o cartão «Make it yours». Realce (substitui `points_look`, Q4): folha de opções com pontos de cores diferentes (o número liga à cor) e o efeito de selecionado (moldura, ou a parte do modelo 3D realçada); ele escolhe a ver (B1).
 
 **Visto no print 21 Dez (a corrigir):** No cartão do ponto 2 falta a ligação «3D · The palace in 3D» → B1.
 
-**Por decidir:** nada (ver Q4 no §9).
+**Por decidir:** a folha do realce dos pontos (B1).
 
 ### Notas
 
