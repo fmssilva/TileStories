@@ -14,6 +14,18 @@ A galeria de um lugar, a página de cada item e as suas versões na parede.
 | E · Entradas e Guia | §20–25 | por auditar | auditoria E |
 | Parede inteira | §26 | por auditar | no fim do domínio |
 
+## Plano por rondas (o que cada ronda faz e o print que o prova)
+Cada ronda tem: as secções (com as linhas deste doc), o alvo = a maqueta da secção, e a prova = o print Unity nos 4 looks a substituir `unity/md-NN.jpg`. Estado das páginas lado a lado: página «Rondas · prints para validar».
+
+| Ronda | Secções | Faz | Prova (print) | Estado |
+|---|---|---|---|---|
+| U-KIT-CLEAN | (aba App) | nomes antigos fora, 7 cores, catálogo do kit, regra sem cópias, 4 contrastes fracos (§12, §13, §16, §20) | antes/depois iguais + folha dos 4 contrastes | a correr |
+| U-MD-A-BUILD | §1–5 | M1 sem data no fim, M2 fio do período, M3 vídeo alto + áudio, Q1–Q8 do bloco A, `feature_check.py` | md-01, md-02 (2.ª linha aberta), md-03 | na fila |
+| U-MD-B1 | §6–13 | erros vistos no print 21 Dez (§11 texto errado, §9 título + Make it yours, §7 Make it yours, §13 ligação do ponto), Q1–Q5, cor por ponto, testes em falta, linhas de Editor; folha de opções do realce (Q4) | md-06 a md-13 | por planear |
+| U-SETTINGS | (global) | um dono das escolhas do visitante, um registo de chaves | testes + linha no Editor | por planear |
+| U-MD-B2 | §7, 8, 9, 10, 12 | lembrar escolhas, «Continuar / Do início», capa e início, planta do 360 | md-07 a md-10 | depois do U-SETTINGS |
+| auditorias C, D, E | §14–17 · §18–19 · §20–25 | só leitura, como A e B | — | uma de cada vez |
+
 Cada secção tem: maqueta e print Unity, **Fica / Comporta-se**, a tabela **Funcionalidades**, **Peças / Código / Editor / Dados / Settings**, **Decidido 21 Dez**, **Por decidir** e `### Notas`. Os prints Unity `unity/md-NN.jpg` mostram os 4 looks (Premium claro e escuro, Playful claro e escuro). Correspondência maqueta ↔ Unity: ver `unity/README.md`.
 
 **Como corrigir:** escreve em `### Notas`, com `> GUARDAR:`, `> MUDAR:` ou `> TIRAR:`, e cola o print por baixo. Sem nota = fica como está.
@@ -249,8 +261,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 **Por decidir:**
 - Q1 · Sob o título: tipo · data (md-06, md-13) ou caminho (md-07 a 12)? Recomendo o caminho só a partir do 3.º nível e tipo · data só no painel: tirar o subtítulo tipo · data da barra.
 - Q2 · A barra a toda a largura deixa uma pílula quase vazia no andar da foto (1 só botão) e no 360. Recomendo aceitar: é o desenho; ou juntar o ◉ à barra base.
-- Q5 · Altura do painel em repouso, e «In this picture» com Parts desligado (MD-618 diz que só com Parts ligado; o md-09 mostra a lista). Recomendo seguir o print atual e corrigir a MD-618.
-- Q7 · Corrigir o nome «7 tipos» para «6 tipos + Então e agora». Recomendo corrigir (já escrito acima).
+- Q5 (ver §9) · 3D: a maqueta md-05 tem título «The Ribeira Palace» + «Make it yours» e **não** tem a lista; o Unity tem a lista e não tem título nem «Make it yours». Recomendo seguir a maqueta (lista só com Parts ligado, MD-618).
 
 ### Notas
 
@@ -286,6 +297,8 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Settings:** velocidade e legendas do visitante (`visitor.view.*`); posição por item para «Continue?» na fatia `media` (`ts.media.resume.<id>`), limpa por «New visitor» (MD-662).
 
 **Decidido 21 Dez:** nada novo; M2 (continuar, capa, começa em) fica por fazer.
+
+**Visto no print 21 Dez (a corrigir):** Falta o cartão «Make it yours» da maqueta (visto no print 21 Dez) → B1.
 
 **Por decidir:** nada.
 
@@ -362,8 +375,10 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 **Decidido 21 Dez:** nada novo. `points_look` e cor por ponto (M4, M5) por fazer.
 
+**Visto no print 21 Dez (a corrigir):** Faltam o título «The Ribeira Palace» e o cartão «Make it yours»; a lista aparece sem Parts (Q5) → B1.
+
 **Por decidir:**
-- Q4 · Quais modos de `points_look`? Realce dos pontos **na imagem ou no modelo 3D da página do item, não na parede**. Recomendo só Automático + Contorno + Brilho.
+- Q4 · Quais modos de `points_look`? Realce dos pontos **na imagem ou no modelo 3D da página do item, não na parede**. Não há prints dos modos: primeiro uma folha de opções no Unity (7 modos × foto e 3D × 4 looks), na ronda B1; ele decide a ver.
 
 ### Notas
 
@@ -433,6 +448,8 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Settings:** —
 
 **Decidido 21 Dez:** nada novo.
+
+**Visto no print 21 Dez (a corrigir):** Erro: o painel mostra o texto da foto («The royal procession crosses the square») em vez do seu («The palace stood where the square opens today») → B1.
 
 **Por decidir:**
 - Q3 · «Ver através» no então-e-agora (e na foto): a maqueta não o mostra. Recomendo seguir a maqueta: tirar do então-e-agora, manter na foto.
@@ -505,6 +522,8 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Settings:** —
 
 **Decidido 21 Dez:** cor por ponto e `points_look` por fazer (M4, M5); a moldura vale a cor do ponto, não o dourado.
+
+**Visto no print 21 Dez (a corrigir):** No cartão do ponto 2 falta a ligação «3D · The palace in 3D» → B1.
 
 **Por decidir:** nada (ver Q4 no §9).
 
