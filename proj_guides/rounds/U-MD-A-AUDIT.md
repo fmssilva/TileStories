@@ -19,8 +19,11 @@ Look: `domains/media/_media.md` §1–§5; state: maqueta
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | data | audit table per §1–5: feature · decided where (id) · in Unity? (✓/✗/partly) · proof (file:line, test, print) · gap note | file: TestEvidence/rounds/U-MD-A-AUDIT/audit.md | every decided feature listed once | open |
-| 2 | data | list of contradictions / superseded decisions (old id → newer id) and of lines in the sources that are now obsolete (to delete at the block close) | file: TestEvidence/rounds/U-MD-A-AUDIT/merge_list.md | each with source file:line | open |
-| 3 | data | gaps ranked: must (decided, missing) · check with developer (unclear) · drop (superseded), each with a recommendation and size | file: TestEvidence/rounds/U-MD-A-AUDIT/gaps.md | ≤ 1 page | open |
+| 1 | data | audit table per §1–5: feature · decided where (id) · in Unity? (✓/✗/partly) · proof (file:line, test, print) · gap note | file: TestEvidence/rounds/U-MD-A-AUDIT/audit.md | every decided feature listed once | done |
+| 2 | data | list of contradictions / superseded decisions (old id → newer id) and of lines in the sources that are now obsolete (to delete at the block close) | file: TestEvidence/rounds/U-MD-A-AUDIT/merge_list.md | each with source file:line | done |
+| 3 | data | gaps ranked: must (decided, missing) · check with developer (unclear) · drop (superseded), each with a recommendation and size | file: TestEvidence/rounds/U-MD-A-AUDIT/gaps.md | ≤ 1 page | done |
+| 4 | design | n/a | n/a: read-only audit, no look change | — | open |
+| 5 | code | n/a | n/a: read-only audit, no code change | — | open |
+| 6 | editor | n/a | n/a: read-only audit, no Editor change | — | open |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).
