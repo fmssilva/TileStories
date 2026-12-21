@@ -32,7 +32,7 @@ Cada ronda: o que faz, as secções e as imagens a abrir (com **ver aqui**), e o
 **Decisões tuas:**
 - Já tomadas: Q1 caminho desde o 3.º nível (Home = 1) · Q2 barra a toda a largura mesmo com 1 botão · Q3 então e agora sem olho · lista de pontos fechada, tocar abre a secção e seleciona o ponto · «Make it yours» no fim do painel · botões sem etiqueta.
 - Tomadas na paragem (folhas `b1_options_a/b`, 21 Dez): (a) bloco **a1** (§6, §7); (b) pontos com cor por número, anel de escolhido, moldura dourada, 3D pintado suave (§13, §9). Detalhe em cada secção.
-- Por tomar: o brilho atrás do anel do escolhido, branco ou azul → os dois no fim de `TestEvidence/rounds/U-MD-B1/b1_sheet.jpg`; o agente recomenda branco (§13 «Por decidir»).
+- Tomada (comentário no print de fecho, 21 Dez noite): aro branco sempre; escolhido = linha azul por fora + brilho branco, igual nos 4 looks; ao escolher, moldura dourada + número ao lado da moldura (§13) → U-MD-B1-FIX.
 
 **Passos do agente:**
 1. Folhas de opções (a) e (b), maqueta | 4 looks → **paragem**; o Arquiteto põe-nas na página de revisão; a escolha entra aqui em «Decisões tuas».
@@ -544,14 +544,15 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 **Decidido 21 Dez:** a lista dos pontos fica fechada; tocar num ponto (na imagem ou na lista) abre a secção desse ponto e seleciona-o na imagem. No fim do painel, o cartão «Make it yours». Realce (substitui `points_look`, Q4; escolhido na folha `b1_options_b`, 21 Dez):
 - **Cor por número:** cada ponto tem a cor de categoria do seu número (paleta global B, escolhida 21 Dez na folha `b1_palette`; `valores.md`); o mesmo número tem a mesma cor no ponto da imagem e na lista. Texto do número sempre branco.
-- **Escolhido:** só o anel azul de escolhido à volta do número, com um brilho por trás um pouco mais forte; sem a placa do chevron. O disco tem sempre aro branco, também nos looks escuros, para o anel azul se ver.
+- **Escolhido** (comentário no print de fecho da B1, 21 Dez, noite): o disco do número tem sempre aro branco, claro e escuro. Escolhido = uma 2.ª linha azul por fora do aro branco + brilho branco por trás da linha azul; igual nos 4 looks (azul também no Premium escuro, não o marfim do acento). Sem a placa do chevron.
+- **Ao escolher um número:** a) aparece a moldura dourada; b) o número passa para o lado da moldura, para não tapar essa parte da imagem.
 - **Moldura:** a moldura do ponto escolhido é sempre a moldura dourada suave da maqueta (cantos), a mesma peça do kit em todo o lado; nunca na cor do ponto.
 - **3D (§9):** a parte escolhida pinta-se com a cor do ponto, transparente e suave, para se verem a textura e as peças por baixo; nunca cor cheia.
 - **Lista:** abrir um número não muda margens nem espaços do texto, do título e do chevron; só se junta o realce à volta da linha escolhida. Podem estar vários abertos; o realce fica só no último tocado.
 
 **Visto no print 21 Dez:** a ligação «3D · The palace in 3D» no cartão do ponto 2 está feita (B1; abaixo da meia altura do painel, aparece ao deslizar: `b1_sheet.jpg`, linha «o painel desliza»).
 
-**Por decidir:** brilho atrás do anel, branco ou azul. Os dois lado a lado (zoom) no fim de `TestEvidence/rounds/U-MD-B1/b1_sheet.jpg`; recomendado **branco**: o azul junta-se ao anel azul e não se vê nos looks claros, o branco separa o anel da pintura. Nota: no Premium escuro o acento do look é creme, por isso ali o anel não é azul (`TsPointMarker.Glow`, omissão hoje = acento).
+**Por decidir:** nada.
 
 ### Notas
 
