@@ -2,7 +2,7 @@
 Size: S
 Stage: build
 Base: c01026e
-Paths: TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Controls/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/AppShell/Tests/PlayMode/Media*; TileStories/Assets/Framework/Services/Tests/*; proj_guides/domains/media/_media.md; proj_guides/domains/media/unity/*; proj_guides/rounds/U-MD-B1.md
+Paths: TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Controls/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/AppShell/Tests/PlayMode/Media*; TileStories/Assets/Framework/Services/Tests/*; proj_guides/domains/media/_media.md; proj_guides/domains/media/unity/*; proj_guides/rounds/U-MD-B1.md; TileStories/Assets/Framework/Services/Editor/Theme/ThemeUssGenerator.cs (generated USS header)
 Model: Opus, medium
 
 Goal: the chosen point looks as decided and the B1 round closes green.
@@ -23,7 +23,7 @@ Look: `domains/media/_media.md` §13 «Decidido» (the «Escolhido» and «Ao es
 | 1 | design | chosen point: white rim, blue outer line, white glow, 4 looks identical; number beside the gold frame | img: TestEvidence/rounds/U-MD-B1-FIX/chosen.jpg | mockup-language, 4 looks + 5x zoom | open |
 | 2 | code | the slider track paints no second glass | test: OneGlassCensusTests | green | open |
 | 3 | code | the chosen point is ONE kit part (L4, `Services/Runtime/Ui/Components/Page/`): marker + gold frame + number beside the frame, its placement a pure kit rule; Picture/Model/Panorama pieces only call it (no Media copy of the composition) | test: PointMarkerPlaceRuleTests | green; kit.md lists the part; the 3 pieces hold no frame/marker layout of their own | open |
-| 4 | data | unused badge tokens + md_point_of removed; md-13 print replaced | run: python tools/round_check.py U-MD-B1 | green (4b moved) | open |
+| 4 | data | unused badge tokens + md_point_of removed; md-13 print replaced | file: proj_guides/rounds/U-MD-B1.md | state column all done/moved; U-MD-B1 round_check output in the report | open |
 | 5 | editor | n/a | n/a: no author choice (fixed by the decision) | — | open |
 | 6 | settings | n/a | n/a: no visitor choice | — | open |
 
