@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
 using TileStories.Media;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
@@ -16,7 +17,7 @@ namespace TileStories.Editor.Tests
         public void TheCone_StartsAtTheViewer_ItsArcRunsClockwiseFromFromToTo_AtTheRadius()
         {
             var (from, to) = PanoramaPlanRule.Cone(0f, 0f, 90f);
-            var cone = MiniPlanView.ConePolygon(from, to, Centre, Radius);
+            var cone = TsMiniPlan.ConePolygon(from, to, Centre, Radius);
             Assert.AreEqual(Centre, cone[0], "the cone's tip is the viewer");
             for (int i = 1; i < cone.Count; i++) Assert.AreEqual(Radius, Vector2.Distance(cone[i], Centre), 1e-3f, "every arc point on the ring");
             Assert.Less(cone[1].x, Centre.x, "it starts left of north (315)");
@@ -30,11 +31,11 @@ namespace TileStories.Editor.Tests
         public void TheCone_FollowsTheYaw_AndAcrossNorthStaysItsOwnWidth()
         {
             var (from, to) = PanoramaPlanRule.Cone(30f, 60f, 40f);
-            var cone = MiniPlanView.ConePolygon(from, to, Centre, Radius);
+            var cone = TsMiniPlan.ConePolygon(from, to, Centre, Radius);
             var middle = cone[1 + (cone.Count - 2) / 2];
-            Assert.AreEqual(MiniPlanView.At(Centre, Radius, 90f).x, middle.x, 0.5f, "north 30 + yaw 60 = due east on the plan");
+            Assert.AreEqual(TsMiniPlan.At(Centre, Radius, 90f).x, middle.x, 0.5f, "north 30 + yaw 60 = due east on the plan");
             var wrap = PanoramaPlanRule.Cone(350f, 0f, 40f);
-            var across = MiniPlanView.ConePolygon(wrap.From, wrap.To, Centre, Radius);
+            var across = TsMiniPlan.ConePolygon(wrap.From, wrap.To, Centre, Radius);
             float span = Vector2.SignedAngle(across[1] - Centre, across[across.Count - 1] - Centre);
             Assert.AreEqual(40f, Mathf.Abs(span), 0.5f, "across north the cone keeps its 40 degrees, never the long way round");
         }

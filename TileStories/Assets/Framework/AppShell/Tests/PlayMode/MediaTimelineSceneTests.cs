@@ -36,8 +36,7 @@ namespace TileStories.Tests
             if (Media.IsOpen) Media.Close();
             AppScreens.Router?.ClosePath();
             Clock?.Home();
-            ThemeController.SetTheme("premium");
-            ThemeController.SetMode("light");
+            MediaPagePrints.Leave(Session);
             yield return null;
         }
 
@@ -70,6 +69,7 @@ namespace TileStories.Tests
             var bar = Card.Sheet.Slots.Bar;
             int index = bar.Entries.ToList().FindIndex(e => e.Item.Families != null && e.Item.Families.Count > 0 && e.Item.Families[0] == BuiltInFamilies.Media);
             Assert.GreaterOrEqual(index, 0, "the painting's bar has Media");
+            for (int i = 0; i < 120 && bar.Drawing.Items[index + bar.Actions.Count].Button.worldBound.height <= 0f; i++) yield return null;
             yield return Tap(bar.Drawing.Items[index + bar.Actions.Count].Button);
             yield return CardTestInput.Settle(0.5f);
             Assert.IsNotNull(Page, "the gallery page is mounted");
@@ -144,6 +144,32 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator ScrollToPeriodOff_APeriodInTheFilters_FiltersTheList_NoGlide()
+        {
+            var (app, wall) = (Media.App, Media.Kit);
+            try
+            {
+                Media.UseKit(app, new MediaKitDocument { changes = new MediaKitSettings { gallery = new MediaGallerySettings { scroll_to_period = MediaKitDefaults.Off } } });
+                yield return OpenTimeline("c1700");
+                int lanes = View.Lanes.Count;
+                yield return Tap(Page.Field);
+                int dot = Page.Filters.Points.ToList().FindIndex(s => s.id == "today");
+                Assume.That(dot, Is.GreaterThanOrEqualTo(0), "precondition: the panel's period row has today");
+                yield return Tap(Page.Filters.Rows.PeriodDots[dot]);
+                yield return CardTestInput.Settle(1f);
+                Assert.IsNotNull(Media.State.Filter?.Period, "off: the period filters, as in the grid");
+                Assert.AreEqual("today", Media.State.Filter.Period.stops?.FirstOrDefault(), "...by the chosen period");
+                Assert.Less(View.Lanes.Count, lanes, "the Timeline shows fewer periods");
+                Assert.IsTrue(Page.TimelineShown, "still the Timeline view");
+            }
+            finally
+            {
+                if (Media.IsOpen) Media.Filter(new GalleryFilter(), Clock.Rule, System.DateTime.Now.Year);
+                Media.UseKit(app, wall);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator ARealTap_OnAPeriodsHeader_ScrollsItToTheTop_AndWritesTheClock()
         {
             yield return OpenTimeline("c1700");
@@ -175,7 +201,7 @@ namespace TileStories.Tests
             Assert.IsNull(Page.Panel.parent, "no plate round it");
             Assert.AreEqual(1, Page.Root.Query<VisualElement>(className: MediaGalleryPage.Block + "__line").ToList().Count, "one bar in the page");
             yield return Tap(Page.Field);
-            Assert.AreSame(Page.Panel, Page.Line.parent, "the filters open: the panel's head (MD-481)");
+            Assert.AreSame(Page.Panel.Head, Page.Line.parent, "the filters open: the panel's head (MD-481)");
             yield return Tap(Page.Field);
             Assert.IsTrue(Page.Line.parent == Page.Top || Page.Line.parent == Page.Pinned, "closed again: bare");
         }
@@ -230,6 +256,66 @@ namespace TileStories.Tests
             var tex = ScreenCapture.CaptureScreenshotAsTexture(2);
             try { string png = TestEvidence.PathFor(Folder, id + ".png"); File.WriteAllBytes(png, tex.EncodeToPNG()); SurfaceCensus.Evidence(png); }
             finally { Object.Destroy(tex); }
+        }
+
+        [UnityTest]
+        public IEnumerator TheTimeline_NoClipNoOverlap()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                var found = new System.Collections.Generic.List<string>();
+                try
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return OpenTimeline("c1700");
+                        yield return CardTestInput.Settle(0.6f);
+                        found.AddRange(LayoutFit.NoClipNoOverlap(Page.Root).Select(f => pair + ": " + f));
+                        foreach (var lane in View.Timeline.LaneList.Where(l => l.Period.worldBound.height > 0f).Take(2))
+                        {
+                            var head = lane.Period;
+                            Assert.GreaterOrEqual(head.Name.worldBound.xMin - head.Key.worldBound.xMax, CardTestInput.TokenPx("--ts-space-2") - 0.5f, pair + ": the kit gap between the year chip and the title");
+                        }
+                        Page.Scroll.scrollOffset = new Vector2(0f, float.MaxValue);
+                        yield return CardTestInput.Settle(0.4f);
+                        var last = View.Timeline.LaneList.Last().Box.worldBound;
+                        float barTop = Card.Sheet.Slots.Bar.Drawing.Row.worldBound.yMin;
+                        Assert.LessOrEqual(last.yMax, barTop + 0.5f, pair + ": scrolled to its end, the last period ends above the card's bar (--ts-navbar-clearance)");
+                        Media.Close();
+                        AppScreens.Router?.ClosePath();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.Settle(0.4f);
+                    }
+                }
+                finally { MediaPagePrints.Look("premium_light"); }
+                Assert.IsEmpty(found, string.Join("\n", found));
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_PropMedia([Values("final")] string run)
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    foreach (string wall in MediaPagePrints.Walls)
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, wall);
+                        yield return OpenTimeline("c1700");
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return MediaPagePrints.Shot(run, "s03_timeline", pair, wall);
+                        Media.Close();
+                        AppScreens.Router?.ClosePath();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.Settle(0.4f);
+                    }
+                }
+                finally { MediaPagePrints.Leave(Session); }
+            }
         }
 
         [UnityTest, Explicit("prints")]

@@ -24,13 +24,13 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.uss"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Shared/SafeAreaHelper.cs"] = 4,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/HandShapeRule.cs"] = 1,
-            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = 6, // + the graded rim's per-row tint (U-CL VOL, AT-238)
-            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsGlint.cs"] = 1, // a missing glint token draws no glint (Color.clear), AT-236
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/VolumeRule.cs"] = 6,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsGlint.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffectDriver.cs"] = 3,
             ["Assets/Framework/Services/Runtime/Ui/Effects/UiEffects.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsAvatarButton.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLight.cs"] = 2,
-            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLiveGround.cs"] = 1, // the baked blob texel (its tokens' colour at the seen alpha), AT-247
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/TsLiveGround.cs"] = 1,
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs"] = 2,
             ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = 2,
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeAsset.cs"] = 1,
@@ -49,8 +49,8 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = 21,
             ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = 3,
             ["Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs"] = 2,
-            ["Assets/Framework/Media/Runtime/Page/Pieces/AudioPiece.cs"] = 1,
-            ["Assets/Framework/Media/Runtime/Page/Pieces/MiniPlanView.cs"] = 4,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Talk/TsVoiceWave.cs"] = 1,
+            ["Assets/Framework/Services/Runtime/Ui/Components/Media/TsMiniPlan.cs"] = 4,
             ["Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs"] = 1,
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = 36,
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs"] = 1,

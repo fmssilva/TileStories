@@ -132,8 +132,10 @@ namespace TileStories.Services
             _photoClip.style.display = photo != null ? DisplayStyle.Flex : DisplayStyle.None;
             _name.Words = placeName ?? "";
             _pill = photo == null;
-            _name.Role = _pill ? "chip" : "heading";
-            _name.Weight = _pill ? "bold" : "role";
+            _name.Role = _pill ? "chip" : "caption";
+            _name.Weight = "bold";
+            _name.Ellipsis = !_pill;
+            _name.style.whiteSpace = _pill ? WhiteSpace.Normal : StyleKeyword.Null;
             if (_pill) { _small.style.width = StyleKeyword.Auto; _small.style.minHeight = StyleKeyword.Null; }
         }
         private bool _pill;

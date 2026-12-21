@@ -81,14 +81,21 @@ namespace TileStories.Services
         [UxmlAttribute]
         public string Label
         {
-            get => _label?.Words ?? "";
+            get => _words;
             set
             {
-                if (string.IsNullOrEmpty(value)) { _label?.RemoveFromHierarchy(); _label = null; return; }
+                _words = value ?? "";
+                tooltip = _words;
+                if (!_named || _words.Length == 0) { _label?.RemoveFromHierarchy(); _label = null; return; }
                 if (_label == null) { _label = new TsText("", _labelRole) { UnityBox = true, pickingMode = PickingMode.Ignore }; _label.AddToClassList(Block + "__label"); Add(_label); ShowLabel(); }
-                _label.Words = value;
+                _label.Words = _words;
             }
         }
+        private string _words = "";
+
+        [UxmlAttribute]
+        public bool Named { get => _named; set { _named = value; Label = _words; } }
+        private bool _named;
 
         public string LabelRole { get => _labelRole; set { _labelRole = value; ShowLabel(); } }
         public string LabelWeight { get => _labelWeight; set { _labelWeight = value; ShowLabel(); } }

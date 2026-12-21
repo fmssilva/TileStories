@@ -195,6 +195,7 @@
 /* The Filters panel (KIT-U4A, TsFilterPanel): picks paint it; these rules only lay it out */
 .ts-filters { padding: var(--ts-space-2); }
 .ts-filters__title { margin: 0 0 var(--ts-space-2) var(--ts-space-2); }
+.ts-filters--untitled > .ts-filters__title { display: none; }
 .ts-filters__inner { padding: var(--ts-space-2); }
 .ts-filters__head { flex-direction: row; justify-content: space-between; align-items: center; }
 .ts-filters__kinds { flex-direction: row; justify-content: space-around; align-items: flex-start; margin-top: var(--ts-space-2); }

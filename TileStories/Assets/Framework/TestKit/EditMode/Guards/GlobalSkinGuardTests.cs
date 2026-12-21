@@ -49,8 +49,6 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/Card/Runtime/Blocks/About/About.uss :: .card-fun__hint > .ts-icon"] = "A9: the fun box's hint icon takes a kit icon size",
             ["paint Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-media-look__explore .ts-icon"] = "A10: Explore all = TsOpenRow (AT-48)",
             ["paint Assets/Framework/Card/Runtime/Blocks/Media/Media.uss :: .card-media-look__wow-disc > .ts-icon"] = "A10: the wow disc's icon takes a kit disc",
-            ["paint Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__info > .ts-icon"] = "A4 (M12): the item panel's info rows become kit rows",
-            ["state Assets/Framework/Media/Runtime/Page/MediaPage.uss :: .md-panel__line--lit"] = "A4 (M12): the item panel's info rows become kit rows",
             ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
             ["paint Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss :: .ts-mode-dark .ar-panel__head-badge > .ts-icon"] = "A2: the AR panel's head badge becomes a kit badge",
         };
@@ -165,9 +163,6 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(stale, "fixed: take these lines off the allow-list:\n" + string.Join("\n", stale));
         }
 
-        // U-CL PROPAGATE (AT-260, Q2): a domain sheet holds layout only; every look property (colour, face, edge, radius, opacity, type,
-        // volume, hand line, a colour-valued custom property) is a kit part's or a global token's, even when its value is a var(--ts-*).
-        // Per-file ratchet: it only goes down; what stays is named by design (DomainLookLines).
         private static readonly Regex LookProp = new(@"^(color|background-color|background-image|-unity-background-image-tint-color|border(-(top|right|bottom|left))?(-(left|right))?-(color|width|radius)|opacity|font-size|-unity-font|-unity-font-definition|-unity-font-style|letter-spacing|-unity-text-outline(-color|-width)?|text-shadow|--vol|--hand-[a-z0-9-]+)$");
         private static readonly Regex ColourValue = new(@"#[0-9a-fA-F]{3,8}\b|rgba?\(");
 
@@ -189,7 +184,6 @@ namespace TileStories.Editor.Tests
             return n;
         }
 
-        // A client page's sheet: a domain sheet, or a page of the Services UI outside the kit (Path, Packs); never the Editor or dev tools.
         public static bool ClientSheet(string p) =>
             (DomainSheet(p) || (p.Contains("/Services/Runtime/Ui/") && !p.Contains("/Components/") && !p.Contains("/Theme/")))
             && !p.Contains("/Editor/") && !p.Contains("/DevTools/") && !p.Contains("/Dev/");
@@ -220,7 +214,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Guide/Runtime/Mascot/Screen/Mascots.uss"] = (4, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss"] = (3, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Media/Runtime/Page/MediaGallery.uss"] = (1, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Media/Runtime/Page/MediaPage.uss"] = (23, "U-CL PROPAGATE: swapped for kit parts"),
+            ["Assets/Framework/Media/Runtime/Page/MediaPage.uss"] = (7, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Services/Runtime/Ui/Packs/Packs.uss"] = (5, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Services/Runtime/Ui/Path/Path.uss"] = (24, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = (19, "U-CL PROPAGATE: swapped for kit parts"),

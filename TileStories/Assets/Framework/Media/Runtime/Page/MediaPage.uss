@@ -25,7 +25,6 @@
    the glass panel's face), the commands the kit's banded Command rows; «Drag to turn» at the stage's foot; the parts' name chips at their parts */
 .md-page__plate--model > .md-page__stage { align-items: stretch; }
 .md-model { overflow: hidden; }
-.md-model--solid { background-color: var(--ts-glass-panel); }
 .md-model__surface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .md-model__chips { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .md-model__chip { position: absolute; translate: -50% -50%; }
@@ -51,8 +50,6 @@
 
 /* See through: its button and its ruler (the Slider and its check) */
 .md-page__kinds > .ts-seg { flex-shrink: 0; margin-right: var(--ts-space-3); }
-/* in the kind row the segments size to their words (the kit's equal shares need a width the row does not give) */
-.md-page__kinds .ts-seg__item { flex-basis: auto; padding: var(--ts-space-1) var(--ts-space-3); }
 .md-seethrough { flex-grow: 1; flex-direction: row; align-items: center; }
 .md-seethrough__ruler { flex-grow: 1; flex-direction: row; align-items: center; }
 .md-seethrough__slider { flex-grow: 1; margin-right: var(--ts-space-2); }
@@ -66,7 +63,7 @@
 .md-panel--peek { flex-grow: 0; height: var(--ts-media-row); }
 .md-panel__chevron { position: absolute; top: var(--ts-space-2); right: var(--ts-space-3); }
 .md-panel__scroll { flex-grow: 1; flex-shrink: 1; padding: 0 var(--ts-space-4) var(--ts-space-4) var(--ts-space-4); }
-.md-panel__first { margin: 0 0 var(--ts-space-1) 0; padding: 0; font-size: var(--ts-size-caption); color: var(--ts-ink-2); }
+.md-panel__first { margin: 0 0 var(--ts-space-1) 0; padding: 0; }
 .md-panel__points { margin-top: var(--ts-space-3); }
 .md-panel__entry { flex-direction: row; align-items: center; margin-top: var(--ts-space-2); }
 .md-panel__entry-words { flex-grow: 1; flex-shrink: 1; margin: 0 var(--ts-space-2); }
@@ -104,40 +101,37 @@
 .md-page__kinds--time { justify-content: space-between; }
 .md-page__key { flex-shrink: 0; }
 .md-page__kinds > .md-page__key { margin-right: var(--ts-space-2); }
-.md-video, .md-audio { overflow: hidden; background-color: var(--ts-video-letterbox); }
+.md-video, .md-audio { overflow: hidden; }
 .md-video__poster, .md-video__frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; }
 .md-video__caption { position: absolute; left: var(--ts-space-5); right: var(--ts-space-5); bottom: var(--ts-space-5); margin: 0; }
 .md-audio { align-items: center; justify-content: center; }
-.md-audio--effect { background-color: var(--ts-surface-2); }
-.md-audio__wave { position: absolute; bottom: var(--ts-space-2); width: var(--ts-media-wave-w); height: var(--ts-media-wave-h); align-self: center; color: var(--ts-accent-text); }
+.md-audio__wave { position: absolute; bottom: var(--ts-space-2); width: var(--ts-media-wave-w); height: var(--ts-media-wave-h); align-self: center; }
 .md-audio__picture { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; }
 .md-audio__dots { position: absolute; bottom: var(--ts-space-3); align-self: center; }
 .md-page__overlay { position: absolute; left: 0; top: 0; right: 0; bottom: 0; align-items: center; justify-content: center; }
 .md-anim__again { align-self: center; }
 .md-anim__progress { flex-grow: 1; margin: 0 var(--ts-space-3); }
-.md-anim__time { margin: 0 var(--ts-space-3) 0 0; padding: 0; font-size: var(--ts-size-caption); color: var(--ts-ink-2); }
+.md-anim__time { margin: 0 var(--ts-space-3) 0 0; padding: 0; }
 .md-panel__caption-row { flex-direction: row; align-items: flex-start; }
 .md-panel__caption-point { position: absolute; left: 0; top: 0; margin-right: var(--ts-space-1); }
 .md-panel__caption-row > .md-panel__caption { flex-shrink: 1; flex-grow: 1; }
 .md-panel__info { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: var(--ts-space-3); }
-.md-panel__info > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-2); color: var(--ts-ink-2); }
+.md-panel__info > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-2); }
 .md-panel__info-words { margin: 0; padding: 0; white-space: normal; flex-shrink: 1; }
 .md-panel__info-words--next { margin-left: var(--ts-space-2); }
-.md-panel__info-words--strong { color: var(--ts-ink); -unity-font-style: bold; }
 .md-panel__chapter { margin: 0 0 var(--ts-space-2) 0; }
 .md-panel__transcript { margin-top: var(--ts-space-3); }
 .md-panel__transcript-heading { margin: var(--ts-space-1) 0 var(--ts-space-2) 0; }
 .md-panel .md-panel__transcript-heading { font-size: var(--ts-size-heading); }
-.md-panel__line { margin: 0; padding: var(--ts-space-1) 0; color: var(--ts-ink-2); }
-.md-panel__line--lit { color: var(--ts-ink); }
+.md-panel__line { margin: 0; padding: var(--ts-space-1) 0; }
 .md-panel__animations { margin-top: var(--ts-space-3); }
 .md-panel__anim-end { flex-direction: row; align-items: center; }
 .md-page--full .md-page__timebar { position: absolute; left: var(--ts-media-side); right: var(--ts-media-side); bottom: var(--ts-media-full-bar-at); margin-top: 0; }
 .md-float { position: absolute; right: var(--ts-media-side); top: var(--ts-media-float-top); width: var(--ts-media-float-w); padding: var(--ts-space-1); }
-.md-float__frame { height: var(--ts-media-float-h); border-radius: var(--ts-radius-s); background-size: cover; background-color: var(--ts-video-letterbox); }
+.md-float__frame { height: var(--ts-media-float-h); border-radius: var(--ts-radius-s); background-size: cover; }
 .md-float__row { flex-direction: row; align-items: center; margin-top: var(--ts-space-1); }
 .md-float__words { flex-grow: 1; flex-shrink: 1; margin: 0 var(--ts-space-1); }
-.md-float__time { margin: var(--ts-space-1) 0 0 0; padding: 0; font-size: var(--ts-size-eyebrow); color: var(--ts-ink-2); }
+.md-float__time { margin: var(--ts-space-1) 0 0 0; padding: 0; }
 .md-page--full .md-video__caption { bottom: var(--ts-media-full-caption-at); }
 .md-page--full.md-page--no-labels .md-page__commands .ts-ibtn__label { display: none; }
 .md-page--full .md-page__kinds--time { flex-shrink: 1; }

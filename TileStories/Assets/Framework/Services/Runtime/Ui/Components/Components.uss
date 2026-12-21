@@ -29,5 +29,5 @@
 .ts--key-focus > .ts-ring, .ts--focus > .ts-ring, .ts--key-focus > .ts-ibtn__disc > .ts-ring, .ts--focus > .ts-ibtn__disc > .ts-ring { display: flex; }
 
 .ts-celebrate { align-items: center; justify-content: flex-end; border-top-width: var(--ts-chosen-border); border-color: var(--ts-clear); }
-.ts-celebrate__chip { align-self: center; margin: 0 0 var(--ts-space-2) 0; }
+.ts-celebrate > .ts-celebrate__chip { align-self: center; margin: 0 0 var(--ts-space-2) 0; }
 .ts-celebrate__stamp { position: absolute; top: var(--ts-space-3); align-self: center; rotate: var(--ts-tilt-celebrate); padding: var(--ts-space-1) var(--ts-space-3); border-width: var(--ts-outline-width); border-color: var(--ts-outline); background-color: var(--ts-accent); color: var(--ts-on-accent); }

@@ -1,4 +1,4 @@
-/* Surfaces (the Lab's components/surfaces.css): the App tab's one surface kind set (TsSurface: glass, solid, ink, well, stage, card, nested, bar, sheet, stack) and TsPanel, the container that wears it. */
+﻿/* Surfaces (the Lab's components/surfaces.css): the App tab's one surface kind set (TsSurface: glass, solid, ink, well, stage, card, nested, bar, sheet, stack) and TsPanel, the container that wears it. */
 .ts-surface {
     border-width: var(--ts-line-width);
     border-color: var(--ts-hair);
@@ -6,24 +6,22 @@
     border-top-right-radius: var(--ts-radius-l);
     border-bottom-left-radius: var(--ts-radius-l);
     border-bottom-right-radius: var(--ts-radius-l);
-    background-color: var(--ts-panel);
+    background-color: var(--ts-surf-raised-n1-face);
     color: var(--ts-ink);
 }
 .ts-surface--size-s { border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
 .ts-surface--size-l { border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl); border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
 .ts-surface--glass { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-app-glass-edge); }
-.ts-surface--stage { background-color: var(--ts-glass-stage); border-color: var(--ts-app-glass-edge); }
-.ts-surface--ink { background-color: var(--ts-chrome-glass-hero); border-color: var(--ts-chrome-line-hero); color: var(--ts-on-scrim); }
-.ts-surface--ink .ts-type { color: var(--ts-on-scrim); }
-.ts-surface--ink .ts-type--caption, .ts-surface--ink .ts-type--eyebrow { color: var(--ts-on-scrim-2); }
+.ts-surface--stage { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-app-glass-edge); }
+.ts-surface--ink { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-app-glass-edge); }
 .ts-surface.ts-surface--well { background-color: var(--ts-surf-sunk-face); border-width: 0; }
 .ts-surface.ts-surface--rim { border-width: var(--ts-line-width); border-color: var(--ts-glass-over-edge); }
 .ts-style-balloons .ts-surface.ts-surface--rim { border-width: 0; }
-.ts-surface--card { background-color: var(--ts-surface); }
+.ts-surface--card { background-color: var(--ts-surf-raised-n1-face); }
 .ts-surface.ts-surface--nested { background-color: var(--ts-surf-raised-n2-face); border-width: 0; }
 .ts-surface--bar { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-app-glass-edge); }
-.ts-surface.ts-surface--sheet { background-color: var(--ts-glass-sheet); border-width: 0; }
-.ts-surface--stack { background-color: var(--ts-glass-stack); border-color: var(--ts-glass-over-edge); }
+.ts-surface.ts-surface--sheet { background-color: var(--ts-surf-raised-n1-face); border-width: 0; }
+.ts-surface--stack { background-color: var(--ts-surf-raised-n1-face); border-color: var(--ts-glass-over-edge); }
 /* Level 1 (AT-263/265, TsSurface.Wear(depth, tone, step)): the face token by depth, step and tone (--surf-face), painted by the volume as a browser blends it. */
 .ts-surf { border-width: 0; background-color: var(--ts-clear); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); color: var(--ts-ink); }
 .ts-surf > .ts-live-ground { background-color: var(--ts-clear); border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
@@ -65,16 +63,11 @@
 .ts-app .ts-ink--guides .ts-icon, .ts-app .ts-ink--guides .ts-type { color: var(--ts-family-guides); }
 .ts-app .ts-ink--community .ts-icon, .ts-app .ts-ink--community .ts-type { color: var(--ts-family-community); }
 .ts-app .ts-ink--animate .ts-icon, .ts-app .ts-ink--animate .ts-type { color: var(--ts-family-animate); }
-.ts-app .ts-surf--chosen > .ts-icon, .ts-app .ts-surf--chosen .ts-type, .ts-app .ts-el .ts-surf--chosen > .ts-icon { color: var(--ts-on-accent); }
+.ts-app .ts-surf--chosen > .ts-icon, .ts-app .ts-surf--chosen .ts-type, .ts-app .ts-inked .ts-surf--chosen > .ts-icon { color: var(--ts-on-accent); }
 .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-path > .ts-icon { color: var(--ts-on-wall-mark); }
 .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-info > .ts-icon, .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-warn > .ts-icon, .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-ok > .ts-icon { color: var(--ts-system-bg); }
-.ts-app .ts-surf--inverse { color: var(--ts-bg); }
-.ts-app .ts-surf--inverse .ts-type { color: var(--ts-bg); }
-.ts-app .ts-surf--inverse .ts-icon { color: var(--ts-bg); }
-.ts-app .ts-surf--inverse .ts-surf .ts-type, .ts-app .ts-surf--inverse .ts-surf .ts-icon { color: var(--ts-ink); }
-.ts-app .ts-surf--inverse .ts-surf--chosen > .ts-icon, .ts-app .ts-surf--inverse .ts-surf--chosen .ts-type { color: var(--ts-on-accent); }
 .ts-app .ts-surf--light > .ts-icon { --icon-stroke: var(--ts-disc-light-icon-stroke); }
-.ts-el:disabled { opacity: var(--ts-surf-disabled-alpha); }
+.ts-inked:disabled { opacity: var(--ts-surf-disabled-alpha); }
 .ts-app .ts-surf > .ts-volume, .ts-app .ts-surf-top > .ts-volume { display: flex; }
 .ts-surf-top > .ts-glint { display: none; }
 .ts-app .ts-surf > .ts-frame { display: flex; }
@@ -95,21 +88,22 @@
     display: flex;
     --hand: "box";
     --hand-r: "--ts-radius-xl";
-    --hand-face: var(--ts-panel);
+    --hand-face: var(--ts-surf-raised-n1-face);
     --hand-lip: "--ts-lip-l";
     --hand-lip-col: var(--ts-shadow-hard);
     --hand-volume: "on";
 }
 .ts-style-balloons .ts-surface--size-s > .ts-frame { --hand-r: "--ts-radius-l"; }
 .ts-style-balloons .ts-surface--glass > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "0"; --hand-volume: "off"; }
-.ts-style-balloons .ts-surface--stage > .ts-frame { --hand-face: var(--ts-glass-stage); --hand-lip: "0"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--stage > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "0"; --hand-volume: "off"; }
 .ts-style-balloons .ts-surface--well > .ts-frame { --hand-face: var(--ts-surf-sunk-face); }
-.ts-style-balloons .ts-surface--card > .ts-frame { --hand-face: var(--ts-surface); --hand-lip: "--ts-lip-m"; --hand-volume: "off"; }
-.ts-style-balloons .ts-surface--bar > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "0"; --hand-volume: "off"; }
-.ts-style-balloons .ts-surface--sheet > .ts-frame { --hand-face: var(--ts-glass-sheet); --hand-lip: "0"; --hand-volume: "off"; }
-.ts-style-balloons .ts-surface--stack > .ts-frame { --hand-face: var(--ts-glass-stack); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--card > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "--ts-lip-m"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--bar.ts-surface--hand { background-color: var(--ts-surf-raised-n1-face); border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl); border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
+.ts-style-balloons .ts-surface--bar > .ts-frame { --hand-face: var(--ts-clear); --hand-lip: "0"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--sheet > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "0"; --hand-volume: "off"; }
+.ts-style-balloons .ts-surface--stack > .ts-frame { --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-volume: "off"; }
 .ts-style-balloons .ts-surface--nested > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-surf-raised-n2-face); --hand-lip: "0"; --hand-volume: "off"; --hand-ink: var(--ts-hand-ink-fine); --hand-weight: "nested"; --hand-ink-swap: "off"; }
-.ts-style-balloons .ts-surface--ink.ts-surface--hand { border-width: 0; background-color: var(--ts-chrome-glass-hero); }
+.ts-style-balloons .ts-surface--ink.ts-surface--hand { border-width: 0; background-color: var(--ts-surf-raised-n1-face); }
 .ts-style-balloons .ts-surface--ink > .ts-frame { --hand-r: "--ts-radius-l"; --hand-face: var(--ts-clear); --hand-lip: "--ts-outline-width"; --hand-lip-x: "--ts-outline-width"; --hand-shine: "none"; --hand-volume: "off"; }
 
 .ts-panel { padding: var(--ts-space-4); }
@@ -154,13 +148,13 @@
     border-color: var(--ts-hair);
     border-top-left-radius: var(--ts-radius-xl);
     border-top-right-radius: var(--ts-radius-xl);
-    background-color: var(--ts-glass-sheet);
+    background-color: var(--ts-surf-raised-n1-face);
     overflow: hidden;
     transition-property: height, top;
     transition-duration: var(--ts-duration-slow);
     transition-timing-function: var(--ts-ease);
 }
-.ts-sheet--stacked { background-color: var(--ts-glass-stack); }
+.ts-sheet--stacked { background-color: var(--ts-surf-raised-n1-face); }
 .ts-sheet--half { height: 50%; }
 .ts-sheet--full { top: var(--ts-touch-target); }
 .ts-sheet--peek > .ts-sheet__body { display: none; }
@@ -192,7 +186,7 @@
 .ts-panelbar--glass > .ts-panelbar__fade { display: none; }
 .ts-panelbar--page, .ts-panelbar--over-media { padding: 0; overflow: visible; }
 .ts-panelbar--page > .ts-panelbar__fade, .ts-panelbar--over-media > .ts-panelbar__fade { bottom: auto; }
-.ts-panelbar--opaque { background-color: var(--ts-panel); }
+.ts-panelbar--opaque { background-color: var(--ts-surf-raised-n1-face); }
 .ts-panelbar--opaque > .ts-panelbar__fade { display: none; }
 .ts-panelbar--row { padding: 0; }
 .ts-panelbar--row.ts-panelbar--gradient.ts-panelbar--top { padding-bottom: var(--ts-topbar-gradient-ramp); }
@@ -291,3 +285,4 @@
 .ts-textpanel > .ts-textpanel__eyebrow, .ts-textpanel > .ts-textpanel__title { padding-right: var(--ts-textpanel-clear); }
 .ts-textpanel > .ts-textpanel__title { margin-top: var(--ts-textpanel-title-gap); }
 .ts-textpanel > .ts-textpanel__body { margin-top: var(--ts-textpanel-body-gap); }
+.ts-glass-source--hidden { opacity: 0; }

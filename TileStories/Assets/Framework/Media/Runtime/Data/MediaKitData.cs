@@ -26,12 +26,13 @@ namespace TileStories.Data
         public MediaPeriodsSettings periods = new MediaPeriodsSettings();
         public float[] world_breaks = new float[0];
         public string collapse = "";
+        public string scroll_to_period = "";
         public int columns = -1;
         public string autoplay = "";
         public string hand_demo = "";
 
         public bool IsEmpty => subrow == "" && single_opens == "" && (kinds_order?.Count ?? 0) == 0 && filter_bar_look == "" && (periods?.IsEmpty ?? true)
-            && (world_breaks?.Length ?? 0) == 0 && collapse == "" && columns < 0 && autoplay == "" && hand_demo == "";
+            && (world_breaks?.Length ?? 0) == 0 && collapse == "" && scroll_to_period == "" && columns < 0 && autoplay == "" && hand_demo == "";
     }
 
     [Serializable]
@@ -99,6 +100,7 @@ namespace TileStories.Data
         public static readonly string[] PeriodsInnerOpens = { "closed", "open" };
         public static readonly float[] WorldBreaks = { 400f, 280f };
         public const string Collapse = On;
+        public const string ScrollToPeriod = On;
         public const int Columns = 2, ColumnsMin = 1, ColumnsMax = 6;
         public const string Autoplay = On;
         public const string HandDemo = On;

@@ -73,7 +73,8 @@ namespace TileStories.Services
                 var at = kid.worldBound;
                 float start = across ? at.xMin - view.xMin : at.yMin - view.yMin, own = across ? at.width : at.height;
                 if (float.IsNaN(own) || own <= 0f) continue;
-                kid.style.opacity = FadeEdgeRule.AlphaAt(start, length, edges, _mask == Mask.Cut ? own : strip);
+                float x = _mask == Mask.Cut ? start : Mathf.Clamp(length * 0.5f, start, start + own);
+                kid.style.opacity = FadeEdgeRule.AlphaAt(x, length, edges, _mask == Mask.Cut ? own : strip);
                 if (_faded.Add(kid)) kid.RegisterCallback<DetachFromPanelEvent>(Left);
             }
         }

@@ -15,9 +15,7 @@ namespace TileStories.Media
     {
         public const string Block = "md-model";
         public const string SeeThrough = "see_through", Solid = "solid";
-        // The family dots the automatic part slots take, in order (MD-469: the section colours)
         public static readonly string[] Families = { "stories", "media", "play", "guides", "visit", "community" };
-        // the stage's aspect and the parts' colours: theme rows (U-CL A5; the colours per look, read on the element)
         public const string AspectToken = "--ts-media-model-aspect", FadeToken = "--ts-media-part-fade";
         private static readonly string[] PartTokens = Families.Select((_, i) => "--ts-media-part-" + (i + 1)).ToArray();
         private const float DegreesPerUnit = 0.3f;
@@ -42,10 +40,8 @@ namespace TileStories.Media
         public bool ShowsModel { get; private set; }
         public IReadOnlyList<MediaPart> Parts => Record?.model?.parts ?? new List<MediaPart>();
 
-        // A part chosen (null: none), a tour stop shown (-1: the tour ended)
         public event Action<MediaPart> PartChosen;
         public event Action<int> StopShown;
-        // A point tapped (its address, p:<id>)
         public event Action<string> PointTapped;
 
         private readonly ICardPreview _preview;
@@ -70,6 +66,7 @@ namespace TileStories.Media
             Root = new VisualElement { name = "model" };
             Root.AddToClassList(Block);
             Root.AddToClassList(Block + "--" + (stage == Solid ? Solid : SeeThrough).Replace('_', '-'));
+            Root.EnableInClassList(TsMediaFrame.StageSolid, stage == Solid);
             Surface = new VisualElement { name = "model-surface", pickingMode = PickingMode.Ignore };
             Surface.AddToClassList(Block + "__surface");
             Root.Add(Surface);
@@ -95,7 +92,6 @@ namespace TileStories.Media
             }
             Hint = new TsButton(AppWords.Get("md_drag_to_turn"), "glass", "s") { name = "drag-to-turn", Icon = "turn3d", pickingMode = PickingMode.Ignore };
             Hint.AddToClassList(Block + "__hint");
-            // - a hint, not a key: the drag starts on it too
             Hint.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
             Root.Add(Hint);
 
@@ -117,12 +113,10 @@ namespace TileStories.Media
 
         public bool IsReady => Slot != null && !Slot.IsLoading && !Slot.Failed;
 
-        // The stage's width, never taller than `tallest` (its aspect is the token's); Full: the whole page
         public void Fit(float width, float tallest) { _cover = false; _width = width; _tallest = tallest; Size(); }
 
         public void Cover(float width, float height) { _cover = true; _width = width; _tallest = height; Size(); }
 
-        // Parts on: every part painted and named; off: the model's own colours
         public void UseParts(bool on)
         {
             PartsOn = on;
@@ -131,7 +125,6 @@ namespace TileStories.Media
             Render();
         }
 
-        // Choose a part (its id; "" lets it go): the others fade
         public void Choose(string id)
         {
             ChosenPart = id ?? "";
@@ -140,13 +133,11 @@ namespace TileStories.Media
             PartChosen?.Invoke(Parts.FirstOrDefault(p => p != null && p.id == ChosenPart));
         }
 
-        // The chosen point ("" none): its marker ringed
         public void ChoosePoint(string address)
         {
             for (int i = 0; i < _points.Count; i++) Markers[i].Chosen = _points[i].Address == address;
         }
 
-        // Show tour stop `index` (-1 ends the tour): its view eased in, its part lit
         public void Tour(int index)
         {
             Stop = Stops.Count == 0 || index < 0 ? -1 : Math.Min(index, Stops.Count - 1);
@@ -158,7 +149,6 @@ namespace TileStories.Media
             StopShown?.Invoke(Stop);
         }
 
-        // The page leaves: the slot goes back
         public void Leave()
         {
             _ease?.Pause();
@@ -167,7 +157,6 @@ namespace TileStories.Media
             _preview.Release(Key);
         }
 
-        // The colour a part shows with Parts on (its own key, else its slot's family); the fade for the rest
         public Color ColourOf(MediaPart part)
         {
             int slot = Math.Max(0, Parts.ToList().IndexOf(part));
@@ -229,7 +218,6 @@ namespace TileStories.Media
             PlaceChips();
         }
 
-        // The points' markers where their place or part sits now (hidden behind the model's back or off the stage)
         private void PlacePoints()
         {
             var parts = Slot?.Parts;
@@ -287,9 +275,8 @@ namespace TileStories.Media
         private void Refresh()
         {
             ShowsModel = IsReady && Slot.Texture != null;
-            Surface.style.backgroundImage = ShowsModel ? new StyleBackground(Background.FromRenderTexture(Slot.Texture)) : StyleKeyword.Null;
+            TsMediaFrame.Show(Surface, ShowsModel ? new StyleBackground(Background.FromRenderTexture(Slot.Texture)) : StyleKeyword.Null);
             if (!ShowsModel) return;
-            // - the item page's own light: the side the visitor looks at is lit (Q-A; the card keeps its fixed rig)
             if (Slot.Parts != null) Slot.Parts.ViewerLight = true;
             Paint();
             Render();

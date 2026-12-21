@@ -127,7 +127,7 @@ namespace TileStories.DevTools
                 Row(Labeled("Text", new TsButton("See all", "text"))),
                 Row(Labeled("S 40", new TsButton("Small", "main", "s")), Labeled("M 48", new TsButton("Regular"))),
                 new TsButton("Put it on the wall") { Full = true },
-                Row(Labeled("Icon buttons", new TsIconButton("search")), Labeled("Solid", new TsIconButton("gear", "solid")), Labeled("Main", new TsIconButton("play", "main")), new TsIconButton("tour") { Label = "Tour" })));
+                Row(Labeled("Icon buttons", new TsIconButton("search")), Labeled("Solid", new TsIconButton("gear", "solid")), Labeled("Main", new TsIconButton("play", "main")), new TsIconButton("tour") { Named = true, Label = "Tour" })));
 
             var family = new TsChip("Family", "filter", true);
             family.Dot(true, "ts-dot--stories");
@@ -584,7 +584,7 @@ namespace TileStories.DevTools
             {
                 var row = Row();
                 for (int k = 0; k < 4; k++)
-                    row.Add(Labeled(StateNames[k], new TsIconButton(icon, "glass") { Role = role, Label = words, Cta = k % 2 == 1, Strong = k >= 2 }));
+                    row.Add(Labeled(StateNames[k], new TsIconButton(icon, "glass") { Named = true, Role = role, Label = words, Cta = k % 2 == 1, Strong = k >= 2 }));
                 return row;
             }
             var buttons = Row();
@@ -593,10 +593,10 @@ namespace TileStories.DevTools
             var onTap = Picture(backdrop);
             onTap.style.height = StyleKeyword.Auto;
             var panel = new TsPanel("glass");
-            panel.Add(Row(new TsIconButton("sparkles", "glass") { Role = "guide", Label = "Guide", Cta = true },
-                new TsIconButton("info", "glass") { Role = "story", Label = "About" },
-                new TsIconButton("image", "glass") { Role = "media", Label = "Media", Strong = true },
-                new TsIconButton("heart", "glass") { Role = "save", Label = "Save" }));
+            panel.Add(Row(new TsIconButton("sparkles", "glass") { Named = true, Role = "guide", Label = "Guide", Cta = true },
+                new TsIconButton("info", "glass") { Named = true, Role = "story", Label = "About" },
+                new TsIconButton("image", "glass") { Named = true, Role = "media", Label = "Media", Strong = true },
+                new TsIconButton("heart", "glass") { Named = true, Role = "save", Label = "Save" }));
             onTap.Add(panel);
             page.Add(Section("The board (r13): Normal, CTA, Selected, CTA + Selected", Board()));
             page.Add(Section("States",

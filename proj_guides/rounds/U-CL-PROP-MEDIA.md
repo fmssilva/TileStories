@@ -30,10 +30,10 @@ Look: `domains/media/_media.md` (each § has its print and decisions) and the Ap
 | 3 | design | per page: kit components used, local looks removed, the call and why | file: TestEvidence/rounds/U-CL-PROP-MEDIA/pages.md | every § 1–26 has a row | blocked: G2 gate - built in G3-G5 after the Architect's go |
 | 4 | design | contrast on the Unity pixels | file: TestEvidence/rounds/U-CL-PROP-MEDIA/contrast.md | ≥ 4.5:1 on the 2 walls | blocked: G2 gate - built in G3-G5 after the Architect's go |
 | 5 | code | Media holds no local look | test: KitUseGuardTests | Media folder under G-E, red with a planted literal | blocked: G5 - Media C# allowances now 0 (KitUseGuardTests 150/150); G-E over Media USS and the planted-literal red come in G5 |
-| 6 | code | timeline: grid by date, period separators, optional scroll to period | test: MediaTimelineSceneTests | all pass, option on and off | open: no results newer than the code in TestEvidence/rounds/U-CL-PROP-MEDIA |
+| 6 | code | timeline: grid by date, period separators, optional scroll to period | test: MediaTimelineSceneTests | all pass, option on and off | done |
 | 7 | code | Media page tests | test: MediaGallerySceneTests, MediaTimelineSceneTests | all pass | blocked: 153-test run (Media* + CommandRows + ComponentsLevel) 151/153; TheField (7) format fixed after, passes; TheBarsMedia «big tile first» red only in the full run, green alone (order leak, to chase in G3) |
 | 8 | docs | final prints in the Media doc | file: proj_guides/domains/media/unity/README.md | one print per § | blocked: G2 gate - built in G3-G5 after the Architect's go |
-| 9 | editor | App 1.2.9 › Gallery and the wall's changes: «Scroll to the period» rows bind | test: EditorRowBindingTests | all pass | open: no results newer than the code in TestEvidence/rounds/U-CL-PROP-MEDIA |
-| 10 | data | `gallery.scroll_to_period` resolves wall → App → On | test: MediaKitRuleTests | all pass | open: no results newer than the code in TestEvidence/rounds/U-CL-PROP-MEDIA |
+| 9 | editor | App 1.2.9 › Gallery and the wall's changes: «Scroll to the period» rows bind | test: EditorRowBindingTests | all pass | done |
+| 10 | data | `gallery.scroll_to_period` resolves wall → App → On | test: MediaKitRuleTests | all pass | done |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).

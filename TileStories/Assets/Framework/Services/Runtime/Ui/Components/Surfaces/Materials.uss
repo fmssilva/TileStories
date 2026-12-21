@@ -1,4 +1,4 @@
-/* Materials: the theme's wear materials on non-panel elements (TsMaterial.Wear: balloon, frame). */
+﻿/* Materials: the theme's wear materials on non-panel elements (TsMaterial.Wear: balloon, frame). */
 .ts-mat-balloon {
     background-color: var(--ts-mat-balloon);
     border-width: var(--ts-outline-width);
@@ -33,7 +33,7 @@
     --hand-lip-col: var(--ts-shadow-hard);
 }
 .ts-style-balloons .ts-mat-balloon > .ts-frame { --hand-face: var(--ts-mat-balloon); --hand-volume: "on"; }
-.ts-style-balloons .ts-mat-frame > .ts-frame { --hand-lip: "--ts-lip-l"; --hand-face: var(--ts-panel); --hand-volume: "on"; }
+.ts-style-balloons .ts-mat-frame > .ts-frame { --hand-lip: "--ts-lip-l"; --hand-face: var(--ts-surf-raised-n1-face); --hand-volume: "on"; }
 .ts-mat-tape {
     display: none;
     position: absolute;

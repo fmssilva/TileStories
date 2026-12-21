@@ -29,8 +29,10 @@ namespace TileStories.Services
         public TsText() : this("", "body") { }
 
         [UxmlAttribute] public bool Caps { get => ClassListContains(CapsClass); set => EnableInClassList(CapsClass, value); }
-        public const string GoldClass = Block + "--gold";
+        public const string GoldClass = Block + "--gold", QuietClass = Block + "--quiet", LeadClass = Block + "--lead";
         [UxmlAttribute] public bool Gold { get => ClassListContains(GoldClass); set => EnableInClassList(GoldClass, value); }
+        [UxmlAttribute] public bool Quiet { get => ClassListContains(QuietClass); set => EnableInClassList(QuietClass, value); }
+        [UxmlAttribute] public bool Lead { get => ClassListContains(LeadClass); set => EnableInClassList(LeadClass, value); }
 
         public TsText(string words, string role = "body")
         {

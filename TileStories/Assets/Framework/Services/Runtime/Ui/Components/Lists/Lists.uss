@@ -35,7 +35,7 @@
     display: flex;
     --hand: "box";
     --hand-r: "--ts-radius-xl";
-    --hand-face: var(--ts-panel);
+    --hand-face: var(--ts-surf-raised-n1-face);
     --hand-lip: "--ts-lip-m";
     --hand-lip-col: var(--ts-shadow-hard);
 }

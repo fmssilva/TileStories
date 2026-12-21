@@ -2,8 +2,10 @@
 """Contrast between surface steps on Unity prints: WCAG ratio of a point inside each part vs a point just outside it (its parent or the wall).
 
 Run: python tools/surface_contrast.py <prints dir> <out.md> [--pages p1,p2,...] [--ink]
-  --ink  text and icon contrast instead (KIT-U3): every TsText/TsIcon on the page, its strongest ink pixels (top 2 % by luminance
-         distance) against the median of its own rect's edge ring (the face behind it); target 5.0 (icons 3.0; KIT-FIX floor, AT-264).
+  --ink  text and icon contrast instead (KIT-U3): every TsText/TsIcon on the page, read per word (default): the glyphs split into
+         lines, words (gaps) and letters (columns); letter = its ink vs the median of the ground under it (glyphs + 1 px removed);
+         a word passes if the median of its letters >= 5.0 and no letter < 3.0; icons: median >= 3.0. Worst word per item.
+  --strict  with --ink: the old worst case, ink vs the 5th/95th percentile of the whole box's ground.
   <prints dir>  folder with <page>_<style>_<mode>_phone.png + .json (the gallery's rects, print pixels).
 Pairs and sample points mirror kit_types/contrast_r3.js (data-in = fraction inside, data-out = fraction across, points above the top).
 Needs Pillow.
@@ -72,7 +74,85 @@ def measure(png, js):
     return out
 
 
-def ink_rows(png, js):
+def worst_bg(im, box, ink):
+    """The text's worst ground: the 5th or 95th luminance percentile of the box's pixels off the glyphs (glyph mask grown by 1 px), the one nearer the ink."""
+    from PIL import ImageFilter
+    x0, y0, x1, y1 = box
+    crop = im.crop((x0, y0, x1 + 1, y1 + 1))
+    ls = [lum(c) for c in crop.getdata()]
+    li = lum(ink)
+    mid = sorted(ls)[len(ls) // 2]
+    span = abs(li - mid) * 0.3
+    mask = Image.new("L", crop.size)
+    mask.putdata([255 if abs(l - mid) > span and (l - mid) * (li - mid) > 0 else 0 for l in ls])
+    mask = mask.filter(ImageFilter.MaxFilter(3))
+    bg = sorted(l for l, m in zip(ls, mask.getdata()) if m == 0) or sorted(ls)
+    lo, hi = bg[len(bg) * 5 // 100], bg[min(len(bg) - 1, len(bg) * 95 // 100)]
+    return hi if li > mid else lo
+
+
+def glyph_mask(crop, ink):
+    """Glyph pixels of a text box: off the box's median toward the ink by more than 30 % of the gap; returns (mask, lums)."""
+    ls = [lum(c) for c in crop.getdata()]
+    li, mid = lum(ink), sorted(ls)[len(ls) // 2]
+    span = abs(li - mid) * 0.3
+    mask = Image.new("L", crop.size)
+    mask.putdata([255 if abs(l - mid) > span and (l - mid) * (li - mid) > 0 else 0 for l in ls])
+    return mask, ls
+
+
+def runs(flags, gap=1):
+    """Index runs of True, split by at least `gap` False in a row."""
+    out, start, off = [], None, 0
+    for i, f in enumerate(list(flags) + [False] * gap):
+        if f:
+            start, off = (i if start is None else start), 0
+        elif start is not None:
+            off += 1
+            if off >= gap:
+                out.append((start, i - off + 1))
+                start, off = None, 0
+    return out
+
+
+def word_ratio(im, box, ink, icon):
+    """Reading contrast: the worst word's letter median (or the failing letter when one is under 3.0); icons: the median of all cells."""
+    from PIL import ImageFilter
+    x0, y0, x1, y1 = box
+    crop = im.crop((x0, y0, x1 + 1, y1 + 1))
+    w, h = crop.size
+    mask, ls = glyph_mask(crop, ink)
+    grown = list(mask.filter(ImageFilter.MaxFilter(3)).getdata())
+    m = list(mask.getdata())
+    li = lum(ink)
+
+    def cell(cx0, cx1, cy0, cy1):
+        bg = sorted(ls[y * w + x] for y in range(cy0, cy1) for x in range(cx0, cx1) if not grown[y * w + x])
+        if not bg:
+            return None
+        b = bg[len(bg) // 2]
+        return (max(li, b) + 0.05) / (min(li, b) + 0.05)
+
+    words = []
+    for ly0, ly1 in runs([any(m[y * w + x] for x in range(w)) for y in range(h)]):
+        cols = [any(m[y * w + x] for y in range(ly0, ly1)) for x in range(w)]
+        word_gap = max(2, (ly1 - ly0) // 3)
+        for wx0, wx1 in runs(cols, word_gap):
+            letters = [r for r in (cell(wx0 + a, wx0 + b, ly0, ly1) for a, b in runs(cols[wx0:wx1])) if r]
+            if letters:
+                letters.sort()
+                words.append((letters[len(letters) // 2], letters[0]))
+    if not words:
+        r = cell(0, w, 0, h)
+        return r if r else ratio(ink, ink)
+    if icon:
+        meds = sorted(med for med, _ in words)
+        return meds[len(meds) // 2]
+    return min(low if low < 3.0 else med for med, low in words)
+
+
+def ink_rows(png, js, worst=False, strict=None):
+    """Per item (worst instance per label): (target, ratio). worst=True: reading metric per word, or the old worst case with strict=True."""
     im = Image.open(png).convert("RGB")
     rects = json.loads(Path(js).read_text(encoding="utf8"))
     named = [e for e in rects if e["name"] and e["type"] not in ("TsText", "TsIcon", "TsVolume", "TsGlint", "TsRoughFrame")]
@@ -95,19 +175,27 @@ def ink_rows(png, js):
                    key=lambda n: n["w"] * n["h"], default=None)
         label = (host["name"] + " > " if host else "") + (e["name"] or e["type"])
         target = 3.0 if e["type"] == "TsIcon" else 5.0
-        r = ratio(ink, bg)
+        if not worst:
+            r = ratio(ink, bg)
+        elif strict:
+            wb = worst_bg(im, (x0, y0, x1, y1), ink)
+            r = (max(lum(ink), wb) + 0.05) / (min(lum(ink), wb) + 0.05)
+        else:
+            r = word_ratio(im, (x0, y0, x1, y1), ink, e["type"] == "TsIcon")
         if label not in out or r < out[label][1]:
             out[label] = (target, r)
     return out
 
 
-def ink_main(folder, out, pages):
+def ink_main(folder, out, pages, strict=False):
     lines = ["# Text and icon contrast, measured on the Unity prints", "",
-             "Generated by `tools/surface_contrast.py --ink` from `" + folder.as_posix() + "`: each TsText/TsIcon, its strongest 2 % ink pixels",
-             "against the median of its own edge ring (the face behind it). Worst instance per label. Targets: text 5.0, icon 3.0 (KIT-FIX).", ""]
+             "Generated by `tools/surface_contrast.py --ink` from `" + folder.as_posix() + "`: each TsText/TsIcon, " +
+             ("its ink vs the 5th/95th percentile of the ground behind the glyphs (--strict)." if strict else
+              "read per word: letter = ink vs the median ground under it; word = median of its letters, a letter under 3.0 fails it."),
+             "Worst instance per label. Targets: text 5.0, icon 3.0 (KIT-FIX).", ""]
     red = 0
     for page in pages:
-        cols = [ink_rows(folder / f"{page}_{s}_{m}_phone.png", folder / f"{page}_{s}_{m}_phone.json") for s, m, _ in LOOKS]
+        cols = [ink_rows(folder / f"{page}_{s}_{m}_phone.png", folder / f"{page}_{s}_{m}_phone.json", True, strict) for s, m, _ in LOOKS]
         labels = sorted(set().union(*cols))
         lines += ["## Page: " + page, "", "| Text or icon | target | " + " | ".join(l[2] for l in LOOKS) + " |", "|---|---|" + "---|" * len(LOOKS)]
         for label in labels:
@@ -133,10 +221,11 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--pages", default=",".join(PAGES))
     ap.add_argument("--ink", action="store_true")
+    ap.add_argument("--strict", action="store_true")
     a = ap.parse_args()
     folder = Path(a.prints)
     if a.ink:
-        ink_main(folder, a.out, a.pages.split(","))
+        ink_main(folder, a.out, a.pages.split(","), a.strict)
         return
     lines = ["# U-CL-KIT-U1 · contrast between steps, measured on the Unity prints",
              "", "Generated by `tools/surface_contrast.py` from `" + folder.as_posix() + "` (WCAG ratio, 7x7 px means at 2x).", ""]

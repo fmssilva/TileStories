@@ -1,4 +1,4 @@
-// The world behind the glass (AT-263): shows a picture in place and keeps one blurred copy per blur token for the level-1 faces over it.
+﻿// The world behind the glass (AT-263): shows a picture in place and keeps one blurred copy per blur token for the level-1 faces over it.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -44,7 +44,29 @@ namespace TileStories.Services
             for (var e = from?.parent; e != null; e = e.parent)
                 foreach (var child in e.hierarchy.Children())
                     if (child is TsGlassSource source) return source;
-            return null;
+            return App != null && App.panel != null ? App : null;
+        }
+
+        public static TsGlassSource App
+        {
+            get => _app;
+            set { _app = value; AppChanged?.Invoke(); }
+        }
+
+        public static event Action AppChanged;
+        private static TsGlassSource _app;
+
+        public bool Hidden { get => ClassListContains(Block + "--hidden"); set => EnableInClassList(Block + "--hidden", value); }
+
+        public bool HasWorld => _world != null;
+
+        public void Clear()
+        {
+            if (_world == null) return;
+            _world = null;
+            style.backgroundImage = StyleKeyword.Null;
+            Release();
+            Blurred?.Invoke();
         }
 
         public void Show(Texture world, Vector4 place, Vector4 grade)
@@ -74,6 +96,7 @@ namespace TileStories.Services
         private static int Cell(float at, float across, int cells) => Mathf.Clamp(Mathf.FloorToInt(at / across * cells), 0, cells - 1);
 
         public Texture BlurredFor(string token) => _blurred.TryGetValue(token, out var rt) ? rt : null;
+        public int BlurredCount => _blurred.Count;
 
         public Texture FacedFor(string token, Color face)
         {
@@ -102,8 +125,8 @@ namespace TileStories.Services
             style.backgroundImage = Background.FromRenderTexture(_sharp);
             theme.TryNumber(SurfaceRule.Saturate, out float saturate);
             int passes = 1;
-            foreach (string token in new[] { SurfaceRule.Blur, SurfaceRule.TopBlur })
-                if (theme.TryPixels(token, out float sigma)) passes += Blur(token, GlassBlurRule.Plan(sigma, ppp), saturate <= 0f ? 1f : saturate);
+            if (theme.TryPixels(SurfaceRule.GlassBlur, out float sigma) && sigma > 0f) passes += Blur(SurfaceRule.GlassBlur, GlassBlurRule.Plan(sigma, ppp), saturate <= 0f ? 1f : saturate);
+            else if (_blurred.Remove(SurfaceRule.GlassBlur, out var none)) Free(none);
             Retire();
             ReadGround();
             PassesLastBlur = passes;
@@ -152,7 +175,8 @@ namespace TileStories.Services
 
         private void ReadGround()
         {
-            if (!_blurred.TryGetValue(SurfaceRule.Blur, out var rt)) { _ground = null; return; }
+            if (!_blurred.TryGetValue(SurfaceRule.GlassBlur, out var rt)) rt = _sharp;
+            if (rt == null) { _ground = null; return; }
             var was = RenderTexture.active;
             RenderTexture.active = rt;
             var read = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false);

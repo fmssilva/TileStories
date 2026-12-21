@@ -13,6 +13,14 @@ Checks (each a section in the output):
   4 elements / parts    TheLevel3Elements..., TheLevel4Components...: no colour, opacity or border of their own
   5 KitPaint.Face       gone from every runtime file
   6 demo pages          DemoPageStyleGuardTests: no inline look in the gallery's C#, no new look property in its sheet
+  7 one glass           ONE GLASS (21 Dec): a see-through face in any runtime sheet (background-color, a --*face, --ts-panel, --surface)
+                        reads a level-1 face whose valores cell is `glass` (--ts-surf-glass-tint at --ts-surf-glass-a) or `solid`, and its alpha
+                        in the generated sheet is that look's --ts-surf-glass-a; no own alpha.
+                        Resolved per look from the generated theme sheet; NOT_FACES are shades, lines and veils, not faces
+  8 client pages        CLIENT AUDIT (21 Dec): a domain page (Assets/Framework/<domain> past Services, TestKit, DevTools; Assets/Apps) names no
+                        look: in its sheets no colour declaration (only --ts-clear), no --ts-surf-* token, no .ts-surf/.ts-surface-- selector;
+                        in its C# no --ts-surf-* or colour-token string, no surface class string, no TsSurface.Wear, no Color literal.
+                        It imports kit elements; a look it misses is added to the kit first
 Not mirrored (the Unity guards keep them): G-H head, G-I icon, type lines in sheets, icon pictures, mark tokens.
 """
 import re
@@ -398,6 +406,127 @@ class Lint:
         return n
 
 
+# ---------- 7 one glass ----------
+GEN_USS = PROJECT / "Assets/Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss"
+VALORES = ROOT / "proj_guides/domains/app-tab/valores.md"
+GLASS_LOOKS = {"premium_light": (".ts-style-glass", "light"), "premium_dark": (".ts-style-glass", "dark"),
+               "playful_light": (".ts-style-balloons", "light"), "playful_dark": (".ts-style-balloons", "dark")}
+# shades, lines, veils and glows: drawn over or between faces, never a face
+NOT_FACES = {"--ts-divider", "--ts-press-shade", "--ts-result-fill", "--ts-scrim", "--ts-veil-glass", "--ts-media-progress-track", "--ts-hero-glow"}
+FACE_DECL = re.compile(r"(?:^|[{;])\s*(background-color|--[\w-]*face|--ts-panel|--surface)\s*:\s*([^;}\n]+)", re.M)
+
+
+def glass_faces():
+    """The level-1 tokens whose every valores cell is `glass` or `solid`."""
+    faces = set()
+    for line in VALORES.read_text(encoding="utf-8").split("\n"):
+        m = re.match(r"^\|\s*`(--ts-[a-z0-9-]+)`\s*\|\s*1\s*\|[^|]*\|(.*)\|\s*$", line.rstrip("\r"))
+        if m and all(v.strip().strip("`") in ("glass", "solid") for v in m.group(2).split("|")):
+            faces.add(m.group(1))
+    return faces
+
+
+def look_vars():
+    gen = GEN_USS.read_text(encoding="utf-8")
+    blocks = {}
+    for m in re.finditer(r"^(\.[^{\n]+)\{(.*?)^\}", gen, re.S | re.M):
+        blocks.setdefault(m.group(1).strip(), []).append(m.group(2))
+    base = ".ts-app.ts-theme-default"
+    looks = {}
+    for look, (style, mode) in GLASS_LOOKS.items():
+        d = {}
+        for sel in (base, base + ".ts-mode-" + mode, base + style, base + style + ".ts-mode-" + mode):
+            for b in blocks.get(sel, []):
+                d.update((k, v.strip()) for k, v in re.findall(r"(--[\w-]+)\s*:\s*([^;]+);", b))
+        looks[look] = d
+    return looks
+
+
+def glass_alpha(v):
+    v = v.strip()
+    m = re.fullmatch(r"rgba\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*([\d.]+)\s*\)", v)
+    if m:
+        return float(m.group(1))
+    m = re.fullmatch(r"#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?", v)
+    if m:
+        return int(m.group(1), 16) / 255 if m.group(1) else 1.0
+    return None
+
+
+def check_glass(lint, out):
+    faces, looks, n = glass_faces(), look_vars(), 0
+    for root in TEXT_ROOTS:
+        for f in sorted((PROJECT / root).rglob("*.uss")):
+            p = f.relative_to(PROJECT).as_posix()
+            if any(x in p for x in ("/Generated/", "/Tests/", "/Editor/", "/Dev/")):
+                continue
+            n += 1
+            text = strip_comments(f.read_text(encoding="utf-8", errors="replace"), False)
+            for m in FACE_DECL.finditer(text):
+                prop, value = m.group(1), m.group(2).strip()
+                bad = []
+                for look, d in looks.items():
+                    v, chain = value, []
+                    for _ in range(8):
+                        r = re.fullmatch(r"var\((--[\w-]+)\)", v.strip())
+                        if not r:
+                            break
+                        chain.append(r.group(1))
+                        v = d.get(r.group(1), "")
+                    a = glass_alpha(v)
+                    if a is None or not 0 < a < 1 or set(chain) & NOT_FACES:
+                        continue
+                    glass = d.get("--ts-surf-glass-a")
+                    if not (set(chain) & faces) or glass is None or abs(float(glass) - a) > 0.006:
+                        bad.append(f"{look} {a:g}")
+                if bad:
+                    line = text.count("\n", 0, m.start()) + 1
+                    out.append(f"{p}:{line}: {prop}: {value} is see-through ({', '.join(bad)}) but not the one glass: read a face whose valores cell is `glass` or `solid`",
+                               key=f"{p}: {prop}: {value} (one glass)")
+    return n
+
+
+CLIENT_SKIP = ("Assets/Framework/Services/", "Assets/Framework/TestKit/", "Assets/Framework/DevTools/")
+CLIENT_COLOUR = re.compile(r"(?:^|[{;])\s*(background-color|border(?:-(?:top|right|bottom|left))?-color|color|-unity-background-image-tint-color|-unity-text-outline-color)\s*:\s*([^;}\n]+)", re.M)
+CLIENT_SURF = re.compile(r"--ts-surf-[\w-]+|\.ts-surf(?:ace)?(?:--[\w-]+)?\b")
+CLIENT_CS = re.compile(r"\"(--ts-surf-[\w-]*|ts-surf(?:ace)?--[\w-]*)\"|TsSurface\.Wear\(|new\s+Color(?:32)?\(|\"(--ts-[\w-]+)\"")
+
+
+def check_clients(out):
+    colours = set()
+    for d in look_vars().values():
+        colours |= {k for k, v in d.items() if re.match(r"\s*(#|rgb)", v or "")}
+    n = 0
+    for root in TEXT_ROOTS:
+        for f in sorted((PROJECT / root).rglob("*")):
+            if f.suffix not in (".uss", ".cs"):
+                continue
+            p = f.relative_to(PROJECT).as_posix()
+            if p.startswith(CLIENT_SKIP) or any(x in p for x in ("/Generated/", "/Tests/", "/Editor/", "/Dev/")):
+                continue
+            n += 1
+            text = strip_comments(f.read_text(encoding="utf-8", errors="replace"), f.suffix == ".cs")
+            hits = []
+            if f.suffix == ".uss":
+                for m in CLIENT_COLOUR.finditer(text):
+                    v = m.group(2).strip()
+                    if v not in ("var(--ts-clear)", "transparent", "initial"):
+                        hits.append((m.start(), f"{m.group(1)}: {v}"))
+                for m in CLIENT_SURF.finditer(text):
+                    hits.append((m.start(), m.group(0)))
+            else:
+                for m in CLIENT_CS.finditer(text):
+                    tok = m.group(2)
+                    if tok and tok not in colours:
+                        continue
+                    hits.append((m.start(), m.group(0)))
+            for at, what in hits:
+                line = text.count("\n", 0, at) + 1
+                out.append(f"{p}:{line}: a client names a look ({what}): import the kit element that owns it",
+                           key=f"{p}: {what} (client look)")
+    return n
+
+
 BASELINE = ROOT / "tools" / "kit_lint.baseline"
 
 
@@ -422,6 +551,8 @@ def main():
     run("3-4 face, line, element, component owners", lambda: lint.check_owners(out))
     run("5 KitPaint.Face", lambda: lint.check_kitpaint(out, files) or len(files))
     run("6 demo pages", lambda: lint.check_demo(out))
+    run("7 one glass", lambda: check_glass(lint, out))
+    run("8 client pages", lambda: check_clients(out))
     found = {}
     for key, msg in out:
         found.setdefault(key, msg)

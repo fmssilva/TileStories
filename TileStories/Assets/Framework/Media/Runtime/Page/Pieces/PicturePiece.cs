@@ -10,7 +10,6 @@ namespace TileStories.Media
     // The item page's picture (md-09, md-12; MD-42, 321, 529): the Media frame (TsMediaFrame) sized by ItemFrameRule inside the stage, the
     // picture contained, never black: a picture flatter than 2:1 or taller than the stage gets its own picture blurred behind it (Fill).
     // Its points (MD-405, 484) are Point markers at their boxes' middles; the chosen one wears the show frame's corners round its box in its own colour (MD-671: the gold is the Guide's)
-    // (TsShowFrame). See through (MD-233) lowers the picture's opacity so the camera shows through. Plain C#: the page adds Root.
     public sealed class PicturePiece
     {
         public const string Block = "md-picture";
@@ -61,7 +60,6 @@ namespace TileStories.Media
 
         public float Aspect => Picture != null && Picture.height > 0 ? (float)Picture.width / Picture.height : 0f;
 
-        // Size the piece for a stage `width` x `tallest` (points); its height follows ItemFrameRule
         public void Fit(float width, float tallest)
         {
             Shape = ItemFrameRule.Of(Aspect, width, tallest);
@@ -75,7 +73,6 @@ namespace TileStories.Media
             Place();
         }
 
-        // Full (md-23): the picture covers a `width` x `height` page, centred, cut at its sides or top and bottom (no fill)
         public void Cover(float width, float height)
         {
             float aspect = Aspect;
@@ -92,19 +89,17 @@ namespace TileStories.Media
             Place();
         }
 
-        // The chosen point ("" none): its marker ringed, its box in the show frame's corners, in the point's colour
         public void Choose(string address)
         {
             for (int i = 0; i < _boxes.Count; i++) Markers[i].Chosen = _boxes[i].Address == address;
             Place();
         }
 
-        // See through: how much of the camera shows through the picture (0-1)
         public void SeeThrough(float amount)
         {
             float shown = 1f - Mathf.Clamp01(amount);
-            Frame.style.opacity = shown;
-            Fill.style.opacity = shown;
+            TsMediaFrame.Through(Frame, shown);
+            TsMediaFrame.Through(Fill, shown);
         }
 
         private void Place()

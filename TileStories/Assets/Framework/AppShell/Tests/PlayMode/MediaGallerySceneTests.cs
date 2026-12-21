@@ -45,8 +45,7 @@ namespace TileStories.Tests
             }
             AppScreens.Router?.ClosePath();
             Clock?.Home();
-            ThemeController.SetTheme("premium");
-            ThemeController.SetMode("light");
+            MediaPagePrints.Leave(Session);
             yield return null;
         }
 
@@ -66,6 +65,7 @@ namespace TileStories.Tests
             var bar = Card.Sheet.Slots.Bar;
             int index = bar.Entries.ToList().FindIndex(e => e.Item.Families != null && e.Item.Families.Count > 0 && e.Item.Families[0] == BuiltInFamilies.Media);
             Assert.GreaterOrEqual(index, 0, "the painting's bar has Media");
+            for (int i = 0; i < 120 && bar.Drawing.Items[index + bar.Actions.Count].Button.worldBound.height <= 0f; i++) yield return null;
             yield return Tap(bar.Drawing.Items[index + bar.Actions.Count].Button);
             yield return CardTestInput.Settle(0.5f);
         }
@@ -155,7 +155,7 @@ namespace TileStories.Tests
             Assert.Greater(Page.Root.worldBound.height, 0f, "the page shows");
             Assert.AreEqual(Visibility.Hidden, Card.Sheet.Stack.Scroll.resolvedStyle.visibility, "the blocks under it out of sight");
             Assert.Greater(Card.Sheet.Slots.Bar.Drawing.worldBound.height, 0f, "the card's bar stays");
-            Assert.AreEqual(string.Format(AppWords.Get("md_gal_lead"), AppWords.Get("md_gal_all_items"), Media.Set.Items.Count), Page.Field.Lead, "the Field: All items (N) (MD-699)");
+            Assert.AreEqual(string.Format(AppWords.Get("md_gal_lead"), AppWords.Get("md_gal_all_items"), Media.Set.Items.Count), Page.Field.Lead, "the Field: All · N (MD-699, md-01)");
 
             var bar = Card.Sheet.Slots.Bar;
             int other = bar.Entries.ToList().FindIndex(e => e.Item.Families == null || e.Item.Families.Count == 0 || e.Item.Families[0] != BuiltInFamilies.Media);
@@ -222,7 +222,11 @@ namespace TileStories.Tests
             Assert.AreEqual(GalleryBar.Over, Page.Bar, "the Field opens the panel over the page");
             Assert.IsTrue(Page.FiltersOpen);
             Assert.AreEqual(DisplayStyle.Flex, Page.Veil.resolvedStyle.display, "with the veil");
-            yield return Tap(Page.Veil);
+            var veil = Page.Veil.worldBound;
+            float below = Mathf.Max(veil.yMin, Page.Pinned.worldBound.yMax);
+            Assume.That(veil.yMax - below, Is.GreaterThan(20f), "precondition: the veil shows below the panel");
+            yield return CardTestInput.Tap(Page.Veil.panel, new Vector2(veil.center.x, (below + veil.yMax) * 0.5f));
+            yield return CardTestInput.Settle(0.3f);
             Assert.AreEqual(GalleryBar.Collapsed, Page.Bar, "the veil closes it");
             Assert.IsFalse(Page.FiltersOpen);
             Page.Scroll.scrollOffset = Vector2.zero;
@@ -321,7 +325,7 @@ namespace TileStories.Tests
                 Assert.IsTrue(rows.ClassListContains(SubRowView.Block + "--keys-tabs"), "Tabs");
                 Assert.That(Page.Filters.Titles.OrderBy(t => t.worldBound.y).Select(t => t.text).ToArray(), Is.EqualTo(new[] { AppWords.Get("md_gal_title_kind"),
                     AppWords.Get("md_gal_title_when"), AppWords.Get("md_gal_title_order") }).IgnoreCase, "Kind / When / Order, top to bottom (MD-682)");
-                Assert.AreEqual(1, Page.Filters.Root.Query<TsButton>(className: GalleryFilterBar.Block + "__order").ToList().Count, "the order stays one button");
+                Assert.AreEqual(1, Page.Panel.Query<TsButton>(className: TsFilterPanel.Block + "__order").ToList().Count, "the order stays one button, in the panel's foot");
             }
             finally
             {
@@ -345,7 +349,7 @@ namespace TileStories.Tests
             Assert.Less(Page.Tiles.Count, all, "the grid filters");
             Assert.IsTrue(Page.Tiles.All(t => t.Kind == MediaRecordKinds.Picture), "only pictures");
             Assert.IsTrue(Page.Field.Chosen, "the Field is chosen");
-            Assert.That(Page.Field.Lead, Does.EndWith("(" + Page.Tiles.Count + ")"));
+            Assert.That(Page.Field.Lead, Does.EndWith(string.Format(AppWords.Get("md_gal_lead"), "", Page.Tiles.Count)));
             yield return Tap(Page.Filters.Rows.Kinds[picture]);
             Assert.AreEqual("", Media.State.Filter.Kind, "the kind again = All");
 
@@ -400,22 +404,18 @@ namespace TileStories.Tests
             Assert.AreSame(Page.Top, Page.Line.parent, "closed: the line bare in the page");
             yield return Tap(Page.Field);
             Assert.AreSame(Page.Top, Page.Panel.parent, "open: the panel in the line's place");
-            Assert.AreEqual("solid", Page.Panel.Kind, "the App tab's solid panel (MD-686, MD-688)");
-            Assert.AreSame(Page.Panel, Page.Line.parent, "the line is the panel's head (MD-481)");
-            Assert.AreSame(Page.Panel, Page.Filters.Root.parent, "the filters on the same panel");
-            Assert.IsTrue(Page.Filters.Rows.ClassListContains(SubRowView.Block + "--well-raised"), "the When block raised (MD-166: the Sub-row's well)");
-            var well = Page.Filters.Rows.Periods;
-            Assert.Greater(well.resolvedStyle.borderTopWidth, 0f, "the raised well wears the raised panel's edge (md-22)");
-            Color edge = default;
-            Assert.IsTrue(ThemeController.TryResolverFor(well, out var theme) && theme.TryColour("--ts-glass-over-edge", out edge), "precondition: the edge token resolves");
-            Assert.AreEqual((Color32)edge, (Color32)well.resolvedStyle.borderTopColor, "...in --ts-glass-over-edge");
-            Assert.AreEqual("well", well.Children().OfType<TsVolume>().First().Kind, "the When well wears the raised well's shadow (AT-108, md-22)");
-            Assert.AreEqual(1, Page.Root.Query<TsPanel>().ToList().Count, "one panel, no second plate");
+            Assert.IsInstanceOf<TsFilterPanel>(Page.Panel, "the App tab's Filters panel (MD-686, KIT-U4A)");
+            Assert.AreSame(Page.Panel.Head, Page.Line.parent, "the line is the panel's head (MD-481)");
+            Assert.AreSame(Page.Panel.Body, Page.Filters.Root.parent, "the filters its body");
+            Assert.AreEqual(DisplayStyle.None, Page.Panel.Title.resolvedStyle.display, "untitled: the page's overline names it");
+            var rows = Page.Filters.Rows;
+            Assert.IsTrue(rows.ClassListContains(SubRowView.Block + "--well-" + rows.ShownWellLook), "the When block in the kit's own well (KIT-U4A; SubRowLooksTests owns its look)");
+            Assert.AreEqual(0, Page.Root.Query<TsPanel>().ToList().Count, "no second plate round the kit's panel");
             Assert.LessOrEqual(Page.Panel.worldBound.yMin, Page.Line.worldBound.yMin, "the panel round the line...");
             Assert.GreaterOrEqual(Page.Panel.worldBound.yMax, Page.Filters.Root.worldBound.yMax, "...and the filters");
-            Assert.AreEqual(TsChevron.Primary, Page.Filters.Close.Form, "the foot's close is the Primary chevron: it closes a panel (MD-483, MD-392)");
+            Assert.AreSame(Page.Panel.Foot, Page.Filters.Order.parent, "the order in the panel's foot");
             Assert.AreEqual("outline", Page.Filters.Order.Kind, "the order button: the kit's hairline outline pill (md-22, AT-105)");
-            yield return Tap(Page.Filters.Close);
+            yield return Tap(Page.Panel.Close);
             Assert.IsFalse(Page.FiltersOpen);
             Assert.IsNull(Page.Panel.parent, "closed again: no panel");
             Assert.AreSame(Page.Top, Page.Line.parent);
@@ -427,7 +427,7 @@ namespace TileStories.Tests
             yield return Tap(Page.Field);
             Assert.AreEqual(GalleryBar.Over, Page.Bar);
             Assert.AreSame(Page.Pinned, Page.Panel.parent, "Over: the same panel, pinned");
-            Assert.AreSame(Page.Panel, Page.Line.parent);
+            Assert.AreSame(Page.Panel.Head, Page.Line.parent);
         }
 
         [UnityTest]
@@ -481,7 +481,6 @@ namespace TileStories.Tests
             Assert.IsTrue(GalleryFilterRule.IsAll(Media.State.Filter), "the gallery went to All first (MD-326)");
             Assert.AreEqual(Media.Set.Items.Count, Page.Tiles.Count);
         }
-
 
         private MediaGalleryMount Mount => MediaGalleryMount.Current;
 
@@ -550,7 +549,7 @@ namespace TileStories.Tests
             if (Page.Layout == GridLayout.Grid) Assert.AreSame(Mount.Dock.FilterRow, Page.Line.parent, "the line on the dock's head row");
             else Assert.AreSame(Mount.Dock.FilterRow, Page.StripHead.parent, "layout C's head on the dock's head row");
             Assert.AreEqual(DockHead.FilterRow, Mount.Dock.Head, "DockHeadRule: 2+ kinds = the filter row");
-            Assert.AreEqual(string.Format(AppWords.Get("md_gal_lead"), AppWords.Get("md_gal_all_items"), Media.State.List.Count), Page.Field.Lead, "the Field: All items (N), as on the screen (MD-699)");
+            Assert.AreEqual(string.Format(AppWords.Get("md_gal_lead"), AppWords.Get("md_gal_all_items"), Media.State.List.Count), Page.Field.Lead, "the Field: All · N, as on the screen (MD-699, md-01)");
             Assert.AreEqual("", Page.Field.Rest, "...and nothing after it: no all time, no wall count (MD-699)");
             Assert.AreEqual(onWall, Page.Tiles.Count(t => t.WallDot.resolvedStyle.display == DisplayStyle.Flex), "a gold dot on each tile with a place on the wall");
             Assert.IsTrue(Page.Tiles.Where(t => t.WallDot.resolvedStyle.display == DisplayStyle.Flex).All(t => CommonSlotsRule.HasWallPlace(t.Record)), "...and only those");
@@ -645,7 +644,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.6f);
             Assert.AreEqual(Mount.Dock.Motion.Stops.Half, Mount.Dock.Motion.TargetHeight, 1f, "the dock rose to its half");
             Assert.IsTrue(Page.FiltersOpen, "with the panel open");
-            Assert.AreSame(Page.Panel, Page.Filters.Root.parent);
+            Assert.AreSame(Page.Panel.Body, Page.Filters.Root.parent);
             double before = Clock.ValueOf(Clock.Rule.YearsId);
             var points = Page.Filters.Points.ToList();
             int at = points.FindIndex(st => TimeRule.StopIndex(Clock.Rule.YearsAxis, st.id) != (int)before);
@@ -961,6 +960,70 @@ namespace TileStories.Tests
                 yield return Print("filters_md22_moment_" + look);
                 Debug.Log("[U-MD4c] md-22 " + look + ": panel " + Page.Panel.worldBound + " line " + Page.Line.worldBound + " field " + Page.Field.worldBound
                     + " kinds " + string.Join(",", Page.Filters.KindKeys));
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator TheGallery_NoClipNoOverlap()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                var found = new System.Collections.Generic.List<string>();
+                try
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return OpenGallery();
+                        yield return CardTestInput.Settle(0.6f);
+                        found.AddRange(LayoutFit.NoClipNoOverlap(Page.Root).Select(f => pair + " page: " + f));
+                        yield return Tap(Page.Field);
+                        yield return CardTestInput.Settle(0.6f);
+                        found.AddRange(LayoutFit.NoClipNoOverlap(Page.Root).Select(f => pair + " filters: " + f));
+                        Page.ShowFilters(false);
+                        yield return CardTestInput.Settle(0.3f);
+                    }
+                }
+                finally { MediaPagePrints.Look("premium_light"); }
+                Assert.IsEmpty(found, string.Join("\n", found));
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_PropMedia([Values("final")] string run)
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    yield return WithTheMockupKinds(6);
+                    foreach (string wall in MediaPagePrints.Walls)
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, wall);
+                        yield return OpenGallery();
+                        yield return CardTestInput.Settle(0.8f);
+                        yield return MediaPagePrints.Shot(run, "s01_gallery", pair, wall);
+                        yield return Tap(Page.Field);
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return MediaPagePrints.Shot(run, "s02_filters", pair, wall);
+                        Page.ShowFilters(false);
+                        yield return CardTestInput.Settle(0.4f);
+                        yield return OpenInDock(false);
+                        yield return HoldAt(440f);
+                        yield return MediaPagePrints.Shot(run, "s04_dock", pair, wall);
+                        yield return HoldAt(260f);
+                        yield return MediaPagePrints.Shot(run, "s05_dock_low", pair, wall);
+                        Media.Close();
+                        MediaGalleryMount.Current?.ForgetLast();
+                        AppScreens.Router?.ClosePath();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.UntilSettled(Card.Sheet);
+                        yield return CardTestInput.Settle(1f);
+                    }
+                }
+                finally { MediaPagePrints.Leave(Session); }
             }
         }
 

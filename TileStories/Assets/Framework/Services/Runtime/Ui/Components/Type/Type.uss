@@ -1,4 +1,4 @@
-/* Type and states: the type roles' sizes and inks, the loaders (tiles, spinner). */
+﻿/* Type and states: the type roles' sizes and inks, the loaders (tiles, spinner). */
 .ts-type--flush { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
 .ts-type--display-xl { font-size: var(--ts-display-size); }
 .ts-type--display { font-size: var(--ts-size-display); }
@@ -30,12 +30,14 @@
 .ts-type.ts-type--align-end { -unity-text-align: middle-right; }
 .ts-type.ts-type--on-scrim { color: var(--ts-on-scrim); }
 .ts-type.ts-type--on-picture { color: var(--ts-on-scrim); text-shadow: 0 var(--ts-text-halo-drop) var(--ts-text-halo-blur) var(--ts-text-halo); -unity-text-outline-width: var(--ts-text-halo-close-width); -unity-text-outline-color: var(--ts-text-halo); }
-.ts-type.ts-type--eyebrow.ts-type--on-picture { align-self: flex-start; padding: var(--ts-space-1) var(--ts-space-2); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); background-color: var(--ts-chrome-glass-hero); text-shadow: none; -unity-text-outline-width: 0; }
+.ts-type.ts-type--eyebrow.ts-type--on-picture { align-self: flex-start; padding: var(--ts-space-1) var(--ts-space-2); border-top-left-radius: var(--ts-radius-s); border-top-right-radius: var(--ts-radius-s); border-bottom-left-radius: var(--ts-radius-s); border-bottom-right-radius: var(--ts-radius-s); background-color: var(--ts-surf-raised-n1-face); color: var(--ts-ink); text-shadow: none; -unity-text-outline-width: 0; }
 
 .ts-type--eyebrow { --type-caps: var(--ts-eyebrow-caps); }
 .ts-style-glass .ts-type--eyebrow { letter-spacing: var(--ts-open-eyebrow-tracking); }
 .ts-style-balloons .ts-type--eyebrow { letter-spacing: 0; }
 .ts-type.ts-type--gold { color: var(--ts-gold-ink); }
+.ts-type.ts-type--quiet, .ts-icon.ts-type--quiet { color: var(--ts-ink-2); }
+.ts-type.ts-type--lead { color: var(--ts-ink); -unity-font-style: bold; }
 .ts-type.ts-type--caps { --type-caps: 1; letter-spacing: var(--ts-open-eyebrow-tracking); }
 
 .ts-tiles { flex-direction: row; --loader-beat: var(--ts-duration-slower); }

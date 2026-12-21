@@ -2309,110 +2309,14 @@
        ],
        "rows": [
         {
-         "id": "app.design-system.surfaces.raised-n1",
-         "name": "Raised, step 1",
+         "id": "app.design-system.surfaces.glass",
+         "name": "Glass: how see-through every face is",
          "kind": "row",
          "status": "decided",
          "part": "ap:surf",
-         "help": "The face of a raised surface on the wall (panels, bars, the navigation bar): its alpha over the blurred wall, one cell per Theme and Mode.",
-         "block": "U-CL-U1",
-         "mark": "new (round U-CL KIT-U1)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.surfaces.raised-n2",
-         "name": "Raised, step 2",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:surf",
-         "help": "A raised face on a step-1 face (a group inside a panel): its alpha. No blur of its own; it sits on the glass.",
-         "block": "U-CL-U1",
-         "mark": "new (round U-CL KIT-U1)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.surfaces.raised-n3",
-         "name": "Raised, step 3",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:surf",
-         "help": "A raised face inside a sunk well or on a step-2 face (period keys, the day panel, points): its alpha.",
-         "block": "U-CL-U1",
-         "mark": "new (round U-CL KIT-U1)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.surfaces.raised-light",
-         "name": "Light disc",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:surf",
-         "help": "The light disc (round buttons inside a panel): its alpha.",
-         "block": "U-CL-U1",
-         "mark": "new (round U-CL KIT-U1)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.surfaces.flat",
-         "name": "Flat",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:surf",
-         "help": "A flat face (no relief, no shadow): its alpha.",
-         "block": "U-CL-U1",
-         "mark": "new (round U-CL KIT-U1)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.surfaces.sunk",
-         "name": "Sunk",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:surf",
-         "help": "The floor of a sunk well (segmented control, timeline): its alpha; its inner shadow, edge, ring and lips come with it.",
-         "block": "U-CL-U1",
-         "mark": "new (round U-CL KIT-U1)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.surfaces.tone-cta",
-         "name": "CTA tone",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:surf",
-         "help": "The frost over the Guide's lights on a CTA surface: its alpha. The lights stay under it.",
-         "block": "U-CL-U1",
-         "mark": "new (round U-CL KIT-U1)",
+         "help": "One glass for every face (bars, search, panels, plates, wells, discs, chips): its opacity over the blurred wall, one cell per Theme and Mode. Steps and depths change only light, rim and shade.",
+         "block": "U-CL-PROP-MEDIA",
+         "mark": "new (round U-CL-PROP-MEDIA: one glass)",
          "cell": "theme-mode",
          "range": {
           "min": 0,
@@ -2442,7 +2346,7 @@
          "kind": "row",
          "status": "decided",
          "part": "ap:surf",
-         "help": "How far the wall behind a step-1 face is blurred, in points. Every step-1 face and the navigation bar use it.",
+         "help": "How far the wall behind the glass is blurred, in points: one blurred copy shared by every glass face (step 1, the bars, the top band).",
          "block": "U-CL-U1",
          "mark": "new (round U-CL KIT-U1)",
          "cell": "theme-mode",
@@ -5318,6 +5222,67 @@
          ]
         },
         {
+         "id": "app.design-system.bars-rows.page-panel",
+         "name": "Page panel over the wall",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "A page's panel over the wall (a Media item's plate and panel): pick a surface per theme and mode so its words read at 5:1 or more; the elements inside keep their own picks.",
+         "block": "U-CL-PROP-MEDIA",
+         "mark": "new (U-CL-PROP-MEDIA)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "raised n1",
+           "name": "Raised n1"
+          },
+          {
+           "key": "raised n2",
+           "name": "Raised n2"
+          },
+          {
+           "key": "raised n3",
+           "name": "Raised n3"
+          },
+          {
+           "key": "raised light",
+           "name": "Raised light"
+          },
+          {
+           "key": "raised auto",
+           "name": "Raised auto"
+          },
+          {
+           "key": "raised n2 chosen",
+           "name": "Raised n2 chosen"
+          },
+          {
+           "key": "raised n3 chosen",
+           "name": "Raised n3 chosen"
+          },
+          {
+           "key": "raised auto chosen",
+           "name": "Raised auto chosen"
+          },
+          {
+           "key": "flat",
+           "name": "Flat"
+          },
+          {
+           "key": "flat chosen",
+           "name": "Flat chosen"
+          },
+          {
+           "key": "sunk",
+           "name": "Sunk"
+          },
+          {
+           "key": "sunk chosen",
+           "name": "Sunk chosen"
+          }
+         ]
+        },
+        {
          "id": "app.design-system.bars-rows.subrow-body",
          "name": "Sub-row, body",
          "kind": "row",
@@ -8026,6 +7991,28 @@
            "cell": "none",
            "help": "When the visitor scrolls the grid, the filter panel folds away and only its first row stays; scrolling to the top opens it again. Empty: On.",
            "mark": "new (MD-130/248, U-MD4a)",
+           "options": [
+            {
+             "key": "on",
+             "name": "On"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
+          },
+          {
+           "id": "app.design-system.media-kit.gallery-scroll-to-period",
+           "name": "Scroll to the period",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.app.media.gallery.scroll_to_period",
+           "part": "ap:media",
+           "cell": "none",
+           "help": "In the Timeline, choosing a period in the filters glides the list to its header; Off: the period filters the list, as in the grid. Empty: On.",
+           "mark": "new (MD-703, U-CL-PROP-MEDIA)",
            "options": [
             {
              "key": "on",
@@ -14612,6 +14599,28 @@
            "cell": "none",
            "help": "When the visitor scrolls the grid, the filter panel folds away and only its first row stays; scrolling to the top opens it again. Empty: the App tab's (1.2.9).",
            "mark": "new (MD-130/248, U-MD4a)",
+           "options": [
+            {
+             "key": "on",
+             "name": "On"
+            },
+            {
+             "key": "off",
+             "name": "Off"
+            }
+           ]
+          },
+          {
+           "id": "places.the-wall.the-wall-s-media.changes-gallery-scroll-to-period",
+           "name": "Gallery > Scroll to the period",
+           "kind": "row",
+           "status": "decided",
+           "owner": "media",
+           "data": "D.mediaKit.changes.gallery.scroll_to_period",
+           "part": "wall:media",
+           "cell": "none",
+           "help": "In the Timeline, choosing a period in the filters glides the list to its header; Off: the period filters the list, as in the grid. Empty: the App tab's (1.2.9).",
+           "mark": "new (MD-703, U-CL-PROP-MEDIA)",
            "options": [
             {
              "key": "on",

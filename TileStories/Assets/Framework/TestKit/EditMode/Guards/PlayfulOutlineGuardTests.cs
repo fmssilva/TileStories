@@ -77,7 +77,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs"] = (1, C3),
             ["Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs"] = (1, Rule),
             ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsText.cs"] = (1, Rule),
-            ["Assets/Framework/Media/Runtime/Page/Pieces/MiniPlanView.cs"] = (1, A4),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Media/TsMiniPlan.cs"] = (1, A4),
             ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (1, A3),
         };
 

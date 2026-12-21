@@ -496,15 +496,15 @@
     {
       "key": "md_gal_lead",
       "owner": "md:gallery",
-      "where": "The Field-button's lead: All items (12) ({0} the kind, {1} how many).",
-      "cells": [{"key": "en", "value": "{0} ({1})"}, {"key": "pt", "value": "{0} ({1})"}],
+      "where": "The Field-button's lead: All · 12 ({0} the kind, {1} how many; md-01).",
+      "cells": [{"key": "en", "value": "{0} · {1}"}, {"key": "pt", "value": "{0} · {1}"}],
       "lab": []
     },
     {
       "key": "md_gal_all_items",
       "owner": "md:gallery",
-      "where": "The Field-button's lead with no kind chosen: All items (13) (MD-699).",
-      "cells": [{"key": "en", "value": "All items"}, {"key": "pt", "value": "Todos os itens"}],
+      "where": "The Field-button's lead with no kind chosen: All · 12 (MD-699, md-01).",
+      "cells": [{"key": "en", "value": "All"}, {"key": "pt", "value": "Tudo"}],
       "lab": []
     },
     {

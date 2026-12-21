@@ -9,6 +9,10 @@ namespace TileStories.Editor.Tests
     {
         public static readonly Dictionary<string, Dictionary<string, string>> KeptNumbers = new()
         {
+            ["Assets/Framework/Services/Runtime/Ui/Components/Media/TsMiniPlan.cs"] = new()
+            {
+                ["StepsPerQuarter"] = "geometry: the cone arc's points per 90 degrees (smoothness of a drawn arc, no look value; U-CL-PROP-MEDIA)",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsVolume.cs"] = new()
             {
                 ["Untinted"] = "identity: the blurred wall's texture drawn untinted, and the white of the face's top gradient (valores: its alpha is --ts-surf-gradient; U-CL KIT-U1)",
@@ -394,9 +398,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs"] = (1, "A14"),
                 ["Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs"] = (1, "A14"),
                 ["Assets/Framework/Guide/Runtime/Tour/Screen/GuideCardStrip.cs"] = (1, "A3"),
-                ["Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs"] = (1, "A4"),
-                ["Assets/Framework/Media/Runtime/Page/Pieces/AnimationOverlay.cs"] = (1, "A4"),
-                ["Assets/Framework/Media/Runtime/Page/Pieces/FloatingVideo.cs"] = (1, "A4"),
                 ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs"] = (2, "A13"),
             },
             ["G-C"] = new()
@@ -429,14 +430,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = (7, "A14"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (3, "A3"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs"] = (2, "A3"),
-                ["Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs"] = (2, "A4"),
-                ["Assets/Framework/Media/Runtime/Page/Pieces/AnimationOverlay.cs"] = (1, "A4"),
-                ["Assets/Framework/Media/Runtime/Page/Pieces/AudioPiece.cs"] = (3, "A4"),
-                ["Assets/Framework/Media/Runtime/Page/Pieces/FloatingVideo.cs"] = (1, "A4"),
-                ["Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs"] = (1, "A4"),
-                ["Assets/Framework/Media/Runtime/Page/Pieces/PanoramaPiece.cs"] = (1, "A4"),
-                ["Assets/Framework/Media/Runtime/Page/Pieces/PicturePiece.cs"] = (2, "A4"),
-                ["Assets/Framework/Media/Runtime/Page/Pieces/VideoPiece.cs"] = (1, "A4"),
                 ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs"] = (2, "A12"),
                 ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = (2, "A12"),
                 ["Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs"] = (1, "A12"),
@@ -445,7 +438,6 @@ namespace TileStories.Editor.Tests
             {
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (2, "A3"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs"] = (2, "A3"),
-                ["Assets/Framework/Media/Runtime/Page/Pieces/MiniPlanView.cs"] = (1, "A4"),
                 ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = (1, "A12"),
             },
             ["G-H"] = new()

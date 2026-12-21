@@ -1,4 +1,4 @@
-// The Filters panel (KIT-U4A, D2; Media mockup panel): an eyebrow, then one inner box -- a head row (the client's segmented control and field
+// The Filters panel (KIT-U4A, D2; Media mockup panel): an eyebrow (caps, its lead rule; Titled off: none, as in the dock), then one inner box -- a head row (the client's segmented control and field
 // button), a row of kinds, the body (the client's sub-row or time well), a foot (an order button, the count, the close chevron). The panel
 // and its inner box wear their level-4 picks (--ts-cmp-filters-body, -inner); every part inside keeps its own level-3 pick. No domain rule.
 using System;
@@ -24,7 +24,7 @@ namespace TileStories.Services
             name = "ts-filters";
             AddToClassList(Block);
             ComponentPicks.Wear(this, ComponentPicks.FiltersBody);
-            Title = new TsText(title ?? "", "eyebrow") { name = "ts-filters-title", pickingMode = PickingMode.Ignore };
+            Title = new TsText(title ?? "", "eyebrow") { name = "ts-filters-title", pickingMode = PickingMode.Ignore, Caps = true, LeadRule = true };
             Title.AddToClassList(Block + "__title");
             Add(Title);
             Inner = Part("inner");
@@ -47,6 +47,8 @@ namespace TileStories.Services
             Kinds.style.display = Head.style.display = DisplayStyle.None;
         }
 
+        public bool Titled { get => !ClassListContains(Block + "--untitled"); set => EnableInClassList(Block + "--untitled", !value); }
+
         public void SetHead(params VisualElement[] parts)
         {
             Head.Clear();
@@ -66,7 +68,6 @@ namespace TileStories.Services
             if (body != null) Body.Add(body);
         }
 
-        // The foot: the order button first, the count before the close chevron
         public void SetFoot(VisualElement order, string count)
         {
             foreach (var child in Foot.Query(className: Block + "__order").ToList()) child.RemoveFromHierarchy();

@@ -245,6 +245,23 @@ def read_valores(text):
                     continue
                 for lk in LOOKS:
                     cells.append(Cell(token, lk, v if number else v + "px", "number" if number else "length", where))
+    return glassed(cells)
+
+
+GLASS_WORDS = ("glass", "solid")
+
+
+def glassed(cells):
+    """ONE GLASS: a face cell «glass» is --ts-surf-glass-tint at --ts-surf-glass-a in its look, «solid» the tint opaque."""
+    tint = {c.look: colour_of(c.text) for c in cells if c.token == "--ts-surf-glass-tint"}
+    alpha = {c.look: float(c.text) for c in cells if c.token == "--ts-surf-glass-a"}
+    for c in cells:
+        if c.text in GLASS_WORDS:
+            if c.look not in tint or c.look not in alpha:
+                raise SystemExit(f"{c.where}: {c.token}: «{c.text}» needs --ts-surf-glass-tint and --ts-surf-glass-a in that look")
+            r, g, b, _ = tint[c.look]
+            a = alpha[c.look] if c.text == "glass" else 1.0
+            c.text, c.kind = f"rgba({r:g},{g:g},{b:g},{a:g})", "colour"
     return cells
 
 

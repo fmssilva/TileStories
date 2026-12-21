@@ -1,4 +1,4 @@
-// The App tab's level 1 (AT-263/265): depth x tone x step -> the theme tokens a surface paints with, and the step a nested face takes.
+﻿// The App tab's level 1 (AT-263/265): depth x tone x step -> the theme tokens a surface paints with, and the step a nested face takes.
 using System;
 using System.Collections.Generic;
 
@@ -27,7 +27,8 @@ namespace TileStories.Services
         public const string N1Face = Prefix + "raised-n1-face", N2Face = Prefix + "raised-n2-face", N3Face = Prefix + "raised-n3-face";
         public const string LightFace = Prefix + "raised-light-face", FlatFace = Prefix + "flat-face", SunkFace = Prefix + "sunk-face";
         public const string Gradient = Prefix + "gradient", GradientReach = Prefix + "gradient-reach";
-        public const string Blur = Prefix + "blur", TopBlur = Prefix + "top-blur", Saturate = Prefix + "saturate";
+        public const string Saturate = Prefix + "saturate";
+        public const string GlassTint = "--ts-surf-glass-tint", GlassA = "--ts-surf-glass-a", GlassBlur = "--ts-surf-glass-blur", GlassSolid = "--ts-surf-glass-solid", PhotoPlate = "--ts-surf-photo-plate";
         public const string Relief = Prefix + "raised-relief";
         public const string N1Shadow = Prefix + "raised-n1-shadow", N2Shadow = Prefix + "raised-n2-shadow", N3Shadow = Prefix + "raised-n3-shadow";
         public const string SunkShadowY = Prefix + "sunk-shadow-y", SunkShadowBlur = Prefix + "sunk-shadow-blur", SunkShadowSpread = Prefix + "sunk-shadow-spread";
@@ -42,10 +43,12 @@ namespace TileStories.Services
 
         public static readonly string[] Tokens =
         {
-            N1Face, N2Face, N3Face, LightFace, FlatFace, Gradient, GradientReach, Blur, TopBlur, Saturate, Relief, N1Shadow, N2Shadow, N3Shadow,
+            GlassTint, GlassA, GlassBlur, GlassSolid, PhotoPlate, N1Face, N2Face, N3Face, LightFace, FlatFace, Gradient, GradientReach, Saturate, Relief, N1Shadow, N2Shadow, N3Shadow,
             SunkFace, SunkShadowY, SunkShadowBlur, SunkShadowSpread, SunkShadow, SunkEdge, SunkRing, SunkLip, SunkLipOut,
             SunkEdgeWidth, SunkRingWidth, SunkLipWidth, SunkLipOutWidth, Inverse, CtaFrost, TopFade, TopFadeHeight, TopBlurMask, DisabledAlpha,
         };
+
+        public static readonly string[] GlassFaces = { N1Face, N2Face, N3Face, LightFace, FlatFace, SunkFace, CtaFrost };
 
         public static readonly IReadOnlyList<SurfaceDepth> Depths = (SurfaceDepth[])Enum.GetValues(typeof(SurfaceDepth));
         public static readonly IReadOnlyList<SurfaceTone> Tones = (SurfaceTone[])Enum.GetValues(typeof(SurfaceTone));

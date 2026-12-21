@@ -8,8 +8,6 @@ namespace TileStories.Media
     // A video item's picture on the page (md-03): the poster, then the owner's frames, the caption over it.
     // The frame is the poster (preview.image, else the first picture) until the card's video owner has a frame of this item, then its
     // texture; the caption of the moment (VttRule over the record's transcript) on the kit's caption badge over the frame's foot while CC
-    // is on (MD-10, 97; AT-147). It owns no player: the page hands it ItemPlayback's frame each tick. Fit sizes it 16:9 to the stage's width, never taller than
-    // the stage's tallest.
     public sealed class VideoPiece
     {
         public const string Block = "md-video";
@@ -28,9 +26,10 @@ namespace TileStories.Media
             _cues = cues ?? new List<VttRule.Cue>();
             Root = new VisualElement { name = "video" };
             Root.AddToClassList(Block);
+            Root.AddToClassList(TsMediaFrame.Letterbox);
             Poster = new VisualElement { name = "poster", pickingMode = PickingMode.Ignore };
             Poster.AddToClassList(Block + "__poster");
-            if (poster != null) Poster.style.backgroundImage = poster;
+            if (poster != null) TsMediaFrame.Show(Poster, poster);
             Root.Add(Poster);
             Frame = new Image { name = "frame", scaleMode = ScaleMode.ScaleAndCrop, pickingMode = PickingMode.Ignore };
             Frame.AddToClassList(Block + "__frame");
@@ -48,7 +47,6 @@ namespace TileStories.Media
 
         public void UseCaptions(bool on) => CaptionsOn = on;
 
-        // The frame now (null: the poster) and the caption at `time`
         public void Show(Texture frame, float time)
         {
             Frame.image = frame;
@@ -58,7 +56,6 @@ namespace TileStories.Media
             Caption.style.display = string.IsNullOrEmpty(words) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
-        // Full (md-23): over the whole page, cropped to fill it
         public void Cover(float width, float height)
         {
             if (!(width > 0f) || !(height > 0f)) return;

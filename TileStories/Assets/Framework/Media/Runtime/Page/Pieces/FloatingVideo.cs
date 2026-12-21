@@ -20,7 +20,7 @@ namespace TileStories.Media
         public Image Frame { get; }
         public TsIconButton PlayKey { get; }
         public TsProgress Progress { get; }
-        public Label Time { get; }
+        public TsText Time { get; }
         public TsIconButton CloseKey { get; }
 
         private readonly ICardVideo _video;
@@ -35,7 +35,8 @@ namespace TileStories.Media
             Root.AddToClassList(Block);
             Frame = new Image { name = "frame", scaleMode = ScaleMode.ScaleAndCrop };
             Frame.AddToClassList(Block + "__frame");
-            if (poster != null) Frame.style.backgroundImage = poster;
+            Frame.AddToClassList(TsMediaFrame.Letterbox);
+            if (poster != null) TsMediaFrame.Show(Frame, poster);
             Frame.RegisterCallback<ClickEvent>(_ => Reopen());
             Root.Add(Frame);
             var row = new VisualElement { name = "row" };
@@ -46,7 +47,7 @@ namespace TileStories.Media
             words.AddToClassList(Block + "__words");
             Progress = new TsProgress("bar", 0f) { name = "progress", Thin = true };
             words.Add(Progress);
-            Time = new Label { name = "time", pickingMode = PickingMode.Ignore };
+            Time = new TsText("", "small") { name = "time", pickingMode = PickingMode.Ignore };
             Time.AddToClassList(Block + "__time");
             words.Add(Time);
             row.Add(words);

@@ -6,20 +6,23 @@ KIT-FIX (19 Dec): os valores das palavras do developer nesse dia (forma do pince
 ## Superfícies (nível 1) e linhas (nível 2)
 | Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
 |---|---|---|---|---|---|---|
-| `--ts-surf-raised-n1-face` | 1 | face elevada, nível 1 (sobre a parede): vidro; no escuro preto fundo, não cinzento (KIT-FIX) | `rgba(244,240,232,.62)` | `rgba(0,0,0,.76)` | `rgba(244,240,232,.62)` | `rgba(2,4,20,.66)` |
-| `--ts-surf-raised-n2-face` | 1 | face elevada, nível 2 | `rgba(255,255,255,.88)` | `rgba(84,85,93,.86)` | `rgba(255,255,255,.88)` | `rgba(44,56,134,.88)` |
-| `--ts-surf-raised-n3-face` | 1 | face elevada, nível 3 (dentro do afundado) | `rgba(255,255,255,.92)` | `rgba(84,85,92,.86)` | `rgba(255,255,255,.92)` | `rgba(40,52,128,.88)` |
-| `--ts-surf-raised-light-face` | 1 | disco leve | `rgba(255,255,255,.42)` | `rgba(255,255,255,.12)` | `rgba(255,255,255,.42)` | `rgba(214,226,255,.14)` |
-| `--ts-surf-flat-face` | 1 | plano | `rgba(251,250,247,.35)` | `rgba(26,27,30,.40)` | `rgba(251,250,247,.35)` | `rgba(17,26,72,.40)` |
+| `--ts-surf-glass-tint` | 1 | o vidro único (ONE GLASS, 21 Dec): a cor de todas as faces (barras, pesquisa, painéis, placas, poços, discos, fichas); célula `glass` = esta cor a `--ts-surf-glass-a` | `rgb(244,240,232)` | `rgb(0,0,0)` | `rgb(244,240,232)` | `rgb(2,4,20)` |
+| `--ts-surf-glass-a` | 1 | o vidro único: a opacidade de todas as faces, uma por look; nenhum passo nem componente tem a sua (21 Dec, por look: o mais transparente em que todo o texto lê, contraste de leitura por palavra: PL .70, PD .88, PlL .60, PlD .88; proposta à espera do developer) | `0.7` | `0.88` | `0.6` | `0.88` |
+| `--ts-surf-glass-blur` | 1 | o vidro único: o desfoque; 0 = a parede nítida por trás (D, 21 Dec: o desfoque quebra o «câmara por trás») | `0px` | `0px` | `0px` | `0px` |
+| `--ts-surf-glass-solid` | 1 | vidro opaco (célula `solid` = a cor do vidro sem transparência): só nos usos listados em `_app-tab.md` | `solid` | `solid` | `solid` | `solid` |
+| `--ts-surf-photo-plate` | 1 | a placa sobre fotografia (etiquetas dos mosaicos e miniaturas, legenda sobre a imagem): a cor do vidro, opaca, para o texto ler sobre qualquer foto | `solid` | `solid` | `solid` | `solid` |
+| `--ts-surf-raised-n1-face` | 1 | face elevada, nível 1 (sobre a parede): o vidro único (ONE GLASS, 21 Dec); o passo muda só luz, aro e sombra | `glass` | `glass` | `glass` | `glass` |
+| `--ts-surf-raised-n2-face` | 1 | face elevada, nível 2: o vidro único | `glass` | `glass` | `glass` | `glass` |
+| `--ts-surf-raised-n3-face` | 1 | face elevada, nível 3 (dentro do afundado): o vidro único | `glass` | `glass` | `glass` | `glass` |
+| `--ts-surf-raised-light-face` | 1 | disco leve: o vidro único | `glass` | `glass` | `glass` | `glass` |
+| `--ts-surf-flat-face` | 1 | plano: o vidro único | `glass` | `glass` | `glass` | `glass` |
 | `--ts-surf-gradient` | 1 | branco no topo da face (0 → 70 %) | `.30` | `.04` | `.30` | `.04` |
-| `--ts-surf-blur` | 1 | desfoque das faces n1 e da barra de navegação | `22px` | `22px` | `22px` | `22px` |
-| `--ts-surf-top-blur` | 1 | desfoque da barra de topo | `14px` | `14px` | `14px` | `14px` |
 | `--ts-surf-saturate` | 1 | saturação do desfoque | `1.5` | `1.3` | `1.5` | `1.3` |
 | `--ts-surf-raised-relief` | 1 | relevo: luz em cima, sombra em baixo (dentro) | `inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 -1.5px 0 rgba(20,17,13,.10)` | `inset 0 1.5px 0 rgba(255,255,255,.26), inset 0 -1.5px 0 rgba(0,0,0,.35)` | `inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 -1.5px 0 rgba(20,17,13,.10)` | `inset 0 1.5px 0 rgba(214,226,255,.40), inset 0 -1.5px 0 rgba(0,0,0,.35)` |
 | `--ts-surf-raised-n1-shadow` | 1 | sombra n1 | `0 0 0 .75px rgba(20,17,13,.14), 0 14px 26px -12px rgba(20,17,13,.42)` | `0 0 0 1px rgba(0,0,0,.45), 0 14px 26px -10px rgba(0,0,0,.65)` | `0 0 0 .75px rgba(20,17,13,.14), 0 14px 26px -12px rgba(20,17,13,.42)` | `0 6px 14px -4px rgba(0,0,0,.55)` |
 | `--ts-surf-raised-n2-shadow` | 1 | sombra n2 | `0 0 0 .75px rgba(20,17,13,.12), 0 10px 18px -8px rgba(20,17,13,.36)` | `0 0 0 1px rgba(0,0,0,.5), 0 12px 22px -8px rgba(0,0,0,.7)` | `0 0 0 .75px rgba(20,17,13,.12), 0 10px 18px -8px rgba(20,17,13,.36)` | `0 12px 22px -8px rgba(0,0,0,.7)` |
 | `--ts-surf-raised-n3-shadow` | 1 | sombra n3 e discos | `0 0 0 .75px rgba(20,17,13,.12), 0 3px 6px -1px rgba(20,17,13,.30)` | `0 4px 8px -2px rgba(0,0,0,.75)` | `0 0 0 .75px rgba(20,17,13,.12), 0 3px 6px -1px rgba(20,17,13,.30)` | `0 4px 8px -2px rgba(0,0,0,.75)` |
-| `--ts-surf-sunk-face` | 1 | fundo do afundado | `rgba(20,17,13,.15)` | `rgba(0,0,0,.52)` | `rgba(20,17,13,.15)` | `rgba(2,5,26,.60)` |
+| `--ts-surf-sunk-face` | 1 | fundo do afundado: o vidro único (a sombra interior, a aresta e o lábio dão o fundo) | `glass` | `glass` | `glass` | `glass` |
 | `--ts-surf-sunk-shadow-y` | 1 | sombra interior: deslocamento | `9px` | `9px` | `9px` | `9px` |
 | `--ts-surf-sunk-shadow-blur` | 1 | sombra interior: desfoque (spread −3 px) | `12px` | `12px` | `12px` | `12px` |
 | `--ts-surf-sunk-shadow` | 1 | sombra interior: cor | `rgba(20,17,13,.40)` | `rgba(0,0,0,.95)` | `rgba(20,17,13,.40)` | `rgba(0,0,0,.85)` |
@@ -27,8 +30,8 @@ KIT-FIX (19 Dec): os valores das palavras do developer nesse dia (forma do pince
 | `--ts-surf-sunk-ring` | 1 | anel interior 0,75 px | `rgba(20,17,13,.16)` | `rgba(0,0,0,.5)` | `rgba(20,17,13,.16)` | `rgba(0,0,0,.4)` |
 | `--ts-surf-sunk-lip` | 1 | lábio de baixo (2 px, dentro) | `rgba(255,255,255,.90)` | `rgba(255,255,255,.36)` | `rgba(255,255,255,.90)` | `rgba(214,226,255,.45)` |
 | `--ts-surf-sunk-lip-out` | 1 | lábio de baixo (1,5 px, fora) | `rgba(255,255,255,.70)` | `rgba(255,255,255,.18)` | `rgba(255,255,255,.70)` | `rgba(214,226,255,.22)` |
-| `--ts-surf-tone-inverse` | 1 | tom invertido (aviso) | `rgba(31,29,26,.94)` | `rgba(244,239,230,.96)` | `rgba(26,31,77,.94)` | `rgba(255,248,236,.96)` |
-| `--ts-surf-tone-cta-frost` | 1 | tom CTA: vidro sobre as luzes do Guia | `rgba(253,250,243,.86)` | `rgba(12,11,10,.84)` | `rgba(253,250,243,.86)` | `rgba(10,20,64,.70)` |
+| `--ts-surf-tone-inverse` | 1 | tom invertido (aviso): o vidro único (21 Dec, developer: nenhum painel opaco) | `glass` | `glass` | `glass` | `glass` |
+| `--ts-surf-tone-cta-frost` | 1 | tom CTA: o vidro único sobre as luzes do Guia | `glass` | `glass` | `glass` | `glass` |
 | `--ts-surf-disabled-alpha` | 1 | elemento desativado: tudo a esta opacidade (kit_types §2 «desativado») | `0.42` | `0.42` | `0.42` | `0.42` |
 | `--ts-line-outline` | 2 | contorno normal (1,5 px, luz em cima → sombra em baixo) | `linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, rgba(20,17,13,.38) 100%)` | `linear-gradient(180deg, rgba(255,255,255,.60) 0%, rgba(255,255,255,.12) 40%, rgba(0,0,0,.55) 100%)` | `linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 35%, rgba(20,17,13,.38) 100%)` | `linear-gradient(180deg, rgba(214,226,255,.70) 0%, rgba(214,226,255,.14) 40%, rgba(0,0,0,.5) 100%)` |
 | `--ts-line-outline-fine` | 2 | contorno fino (1 px; n2, n3) | `linear-gradient(180deg, rgba(255,255,255,.95), rgba(20,17,13,.26))` | `linear-gradient(180deg, rgba(255,255,255,.45), rgba(0,0,0,.4))` | `linear-gradient(180deg, rgba(255,255,255,.95), rgba(20,17,13,.26))` | `linear-gradient(180deg, rgba(214,226,255,.5), rgba(0,0,0,.4))` |
@@ -130,6 +133,7 @@ Cada parte de uma barra ou linha escolhe uma superfície do nível 1 (com as lin
 | `--ts-cmp-navbar-body` | 4 | corpo das barras de navegação (principal e do cartão), ao longo do berço | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-filters-body` | 4 | painel de filtros: corpo («— Media») | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-filters-inner` | 4 | painel de filtros: caixa de dentro (segmentado, tipos, períodos, ordem); no escuro um plano sobre o vidro preto da base, que fica à vista (KIT-FIX) | `raised auto` | `flat` | `raised auto` | `flat` |
+| `--ts-cmp-page-panel` | 4 | painel de página sobre a parede (item da Media: placa e painel; U-CL-PROP-MEDIA): vidro n1 com desfoque, a parede vê-se; texto ≥ 5:1 pelo desfoque e tinta, não pela opacidade | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-subrow-body` | 4 | sub-row: corpo | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-subrow-well` | 4 | sub-row e filtros: poço dos períodos | `sunk` | `sunk` | `sunk` | `sunk` |
 | `--ts-cmp-subrow-day` | 4 | sub-row e filtros: a segunda linha (o dia, debaixo da tecla escolhida) | `raised auto` | `raised auto` | `raised auto` | `raised auto` |
@@ -159,23 +163,23 @@ Cada parte de uma barra ou linha escolhe uma superfície do nível 1 (com as lin
 A única casa das cores dos grupos é o tema (AT-269): a barra, o balão e os botões leem estas. Lidas de `kit_types.html` l. 385 (`ROLE`); Guias, Comunidade e Animar ficam com as cores de hoje do tema.
 | Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
 |---|---|---|---|---|---|---|
-| `--ts-family-about` | 3 | cor do grupo About (ícone, rótulo, face escolhida) | `#084A47` | `#7FDCD4` | `#084A47` | `#7FDCD4` |
-| `--ts-family-stories` | 3 | cor do grupo Stories (ícone, rótulo, face escolhida) | `#5A3A18` | `#E6C9A3` | `#5A3A18` | `#ECD0A8` |
-| `--ts-family-media` | 3 | cor do grupo Media (ícone, rótulo, face escolhida) | `#134080` | `#A6C6F4` | `#134080` | `#A9C9F6` |
-| `--ts-family-play` | 3 | cor do grupo Games (ícone, rótulo, face escolhida) | `#7E1F17` | `#F6A69E` | `#7E1F17` | `#F8AA9F` |
-| `--ts-family-visit` | 3 | cor do grupo Visit (ícone, rótulo, face escolhida) | `#0F4A24` | `#92D8A2` | `#0F4A24` | `#9ADDAA` |
+| `--ts-family-about` | 3 | cor do grupo About (ícone, rótulo, face escolhida) (D, 21 Dec: nos escuros mais claros, ≥ 5:1 sobre a parede clara a .70) | `#063533` | `#B9ECE7` | `#063533` | `#CCF1EE` |
+| `--ts-family-stories` | 3 | cor do grupo Stories (ícone, rótulo, face escolhida) (D, 21 Dec: nos escuros mais claros, ≥ 5:1 sobre a parede clara a .70) | `#412A11` | `#F1E1CC` | `#412A11` | `#F7ECDC` |
+| `--ts-family-media` | 3 | cor do grupo Media (ícone, rótulo, face escolhida) (D, 21 Dec: nos escuros mais claros, ≥ 5:1 sobre a parede clara a .70) | `#0E2E5C` | `#CEE0F9` | `#0E2E5C` | `#DDE9FB` |
+| `--ts-family-play` | 3 | cor do grupo Games (ícone, rótulo, face escolhida) (D, 21 Dec: nos escuros mais claros, ≥ 5:1 sobre a parede clara a .70) | `#5B1611` | `#FACECA` | `#5B1611` | `#FCDDD9` |
+| `--ts-family-visit` | 3 | cor do grupo Visit (ícone, rótulo, face escolhida) (D, 21 Dec: nos escuros mais claros, ≥ 5:1 sobre a parede clara a .70) | `#0B351A` | `#C3EACC` | `#0B351A` | `#D7F1DD` |
 
 ## Células só do tema (KIT-FIX)
 Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (19 Dec) e escritas aqui para `tools/theme_values.py` as guardar. O Unity não as lê (nível `asset`). «—» = não guardada aqui.
 | Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
 |---|---|---|---|---|---|---|
-| `--ts-ink-2` | asset | tinta 2 (texto secundário) no Premium escuro | — | `#e6dfd3` | — | — |
-| `--ts-guide-label` | asset | rótulo do Guia (texto sobre o painel aceso) no Premium claro | `#574012` | — | — | — |
+| `--ts-ink-2` | asset | tinta 2 (texto secundário) no Premium escuro e no Playful escuro (B+: mais clara no Playful escuro para 5:1 sobre o vidro) | — | `#e6dfd3` | — | `#eeebfb` |
+| `--ts-guide-label` | asset | rótulo do Guia (texto sobre o painel aceso) nos claros (B+: mais escuro para 5:1 sobre o vidro); nos escuros claro (D) | `#3F2E0D` | `#FFE3A8` | `#3F2E0D` | `#FFE3A8` |
 
 ## Medidas
 | Medida | Valor | Onde |
 |---|---|---|
-| --ts-surf-top-fade | 90 % → 70 % a 42 % → 0 % em 132 px; na barra de topo a altura é a do conteúdo + `--ts-topbar-fade-tail` (KIT-FIX); desfoque esvanece com máscara 45 % → 0 | barra de topo (a toda a largura) |
+| --ts-surf-top-fade | 95 % → 85 % a 42 % → 0 % em 132 px; (D, 21 Dec: sem desfoque o caminho escuro caía para 3.3:1 sobre a parede nítida) na barra de topo a altura é a do conteúdo + `--ts-topbar-fade-tail` (KIT-FIX); desfoque esvanece com máscara 45 % → 0 | barra de topo (a toda a largura) |
 | --ts-surf-tone-cta-lights | as 3 luzes do Live (V11) por baixo do vidro CTA | painel do Guia |
 | --ts-line-outline-width · -fine · -chosen · -cta | 1,5 · 1 · 2,5 · 2 px | contorno |
 | --ts-glint-fade | 0 → 22 % → 78 % → 0 (horizontal), 1,5 px, a 2,5 px do topo | linha de luz |

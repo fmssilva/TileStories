@@ -96,7 +96,7 @@ namespace TileStories.Media
             view.Bar.Subtitle = _line;
 
             Column = Part(view.Page, "column");
-            Plate = new TsPanel("glass") { name = "plate" };
+            Plate = new TsPanel("glass") { name = "plate", Pick = ComponentPicks.PagePanel };
             Plate.AddToClassList(Block + "__plate");
             Column.Add(Plate);
             Stage = Part(Plate, "stage");
@@ -467,8 +467,7 @@ namespace TileStories.Media
             empty.Actions.Add(new TsButton(seeAll, "main", "m", SeeAll) { name = "see-all", Icon = "grid" });
             empty.Actions.Add(new TsButton(AppWords.Get("md_soon_back"), "glass", "m", View.GoBack) { name = "soon-back", Icon = "back" });
             if (from == null) return;
-            var source = new TsText(Name(from) + PointOf(from, missing.From), "caption") { name = "soon-from-name", pickingMode = PickingMode.Ignore };
-            source.AddToClassList(MediaItemPanel.Block + "__info-words--strong");
+            var source = new TsText(Name(from) + PointOf(from, missing.From), "caption") { name = "soon-from-name", pickingMode = PickingMode.Ignore, Lead = true };
             var row = MediaItemPanel.InfoRow(new TsText(AppWords.Get("md_soon_from"), "caption") { pickingMode = PickingMode.Ignore }, source);
             row.name = "soon-from";
             empty.Add(row);

@@ -9,19 +9,17 @@ using TileStories.WallTime;
 
 namespace TileStories.Media
 {
-    // The gallery's one filter panel (md-22, MD-481; U-MD4b): the body under the page's top line, the line being the panel's head (the
-    // page draws the panel's glass round both while it is open). Its rows are one SubRowView in the App tab's Sub-row default (MD-145:
-    // never a second bar; MD-649: its one design, DC-82, never overridden here):
+    // The gallery's one filter panel's body (md-22, MD-481; U-MD4b): the rows the page puts in the kit's Filters panel (TsFilterPanel: the
+    // page's top line its head, this its body, Order and ShownWords its foot). Its rows are one SubRowView in the App tab's Sub-row default
+    // (MD-145: never a second bar; MD-649: its one design, DC-82, never overridden here):
     public sealed class GalleryFilterBar
     {
         public const string Block = "md-filters";
 
         public VisualElement Root { get; }
         public SubRowView Rows { get; private set; }
-        public VisualElement Foot { get; }
         public TsButton Order { get; }
-        public TsText Shown { get; }
-        public TsChevron Close { get; }
+        public string ShownWords { get; private set; } = "";
         public IReadOnlyList<string> KindKeys => _kinds;
         public IReadOnlyList<string> EraKeys => _eras;
         public IReadOnlyList<TimeStop> Points => _points;
@@ -29,7 +27,6 @@ namespace TileStories.Media
         public (int Whole, bool Half) Fit { get; private set; }
 
         public event Action<GalleryFilter> Picked;
-        public event Action Closed;
 
         private readonly List<string> _kinds = new();
         private readonly List<string> _eras = new();
@@ -43,18 +40,7 @@ namespace TileStories.Media
         {
             Root = new VisualElement { name = Block };
             Root.AddToClassList(Block);
-            Foot = new VisualElement { name = "foot" };
-            Foot.AddToClassList(Block + "__foot");
             Order = new TsButton("", "outline", "s", StepOrder) { name = "order", Icon = "order" };
-            Order.AddToClassList(Block + "__order");
-            Shown = new TsText("", "caption") { name = "shown", pickingMode = PickingMode.Ignore };
-            Shown.AddToClassList(Block + "__shown");
-            Close = new TsChevron(TsChevron.Up, TsChevron.Primary, () => Closed?.Invoke()) { name = "close" };
-            Close.AddToClassList(Block + "__close");
-            Foot.Add(Order);
-            Foot.Add(Shown);
-            Foot.Add(Close);
-            Root.Add(Foot);
         }
 
         public void Show(MediaSet set, GalleryFilter filter, TimeRule time, IReadOnlyList<string> kindsOrder, string ctaKind, int shown, bool innerOpen,
@@ -126,10 +112,10 @@ namespace TileStories.Media
             {
                 Title(Rows.SecondRow, 0, "md_gal_title_kind");
                 Title(Rows.SecondRow, Rows.SecondRow.IndexOf(Rows.Periods), "md_gal_title_when");
-                Title(Root, Root.IndexOf(Foot), "md_gal_title_order");
+                Title(Root, Root.childCount, "md_gal_title_order");
             }
             Order.Words = AppWords.Get("md_order_" + _filter.Order);
-            Shown.text = string.Format(AppWords.Get("md_gal_shown"), shown);
+            ShownWords = string.Format(AppWords.Get("md_gal_shown"), shown);
             Rows.RegisterCallback<GeometryChangedEvent>(MeasureFit);
         }
 

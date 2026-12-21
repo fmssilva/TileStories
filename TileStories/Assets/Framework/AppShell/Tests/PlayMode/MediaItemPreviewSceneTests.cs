@@ -24,9 +24,7 @@ namespace TileStories.Tests
     public class MediaItemPreviewSceneTests : SearchSceneFixture
     {
         private const string Folder = "U-MD8b/prints", Place = "painting", PartsFile = "test:arch_parts", ArchFile = "test:arch", RoomFile = "test:room";
-        // The stock arch (one mesh, CardMediaLibraryGenerator) by its Resources path
         private const string StockArch = "TileStories/CardMedia/models/azulejo_arch";
-        // The stock 360 (a tiled room), the five views of the test's «Upper floor» group
         private const string StockRoom = "TileStories/CardMedia/panoramas/tiled_room_360";
         private static AppScreensHost Screens => Object.FindFirstObjectByType<AppScreensHost>();
         private MediaService Media => MediaService.Of(Session);
@@ -38,7 +36,6 @@ namespace TileStories.Tests
         private GameObject _template;
         private CardPreviewService _realPreview;
 
-        // The B model (Q1): the arch as five named nodes, built here (the stock arch is one mesh, its fit and card prints stay)
         private sealed class PartsSource : IMediaSource
         {
             private readonly IMediaSource _real;
@@ -68,7 +65,6 @@ namespace TileStories.Tests
             Box("pillar_right", new Vector3(0.525f, 0.6f, 0f), new Vector3(0.25f, 1.0f, 0.3f));
             Box("lintel", new Vector3(0f, 1.25f, 0f), new Vector3(1.3f, 0.3f, 0.3f));
             Box("keystone", new Vector3(0f, 1.47f, 0f), new Vector3(0.14f, 0.14f, 0.34f));
-            // - the stock arch's own glTF material, no shadows: the parts look like the models the app loads
             var material = Resources.Load<GameObject>(StockArch)?.GetComponentInChildren<Renderer>()?.sharedMaterial;
             foreach (var r in root.GetComponentsInChildren<MeshRenderer>())
             {
@@ -95,7 +91,6 @@ namespace TileStories.Tests
                 credit = En("Reconstruction \u00b7 TileStories, 2026"),
                 world = new MediaWorld { verb = MediaWorldVerbs.Fit },
             };
-            // - the stock arch's tiled face is glTF's front (+Z): the default camera (yaw 0) sees its back, so the entry view turns round
             r.model.entry_view = new MediaView { has_view = true, yaw = 158f, pitch = 14f, zoom = 1f };
             r.model.parts = new List<MediaPart>
             {
@@ -104,10 +99,9 @@ namespace TileStories.Tests
                 Part("p_lintel", "The arch", "The gate the king rode through to the river.", "lintel", "", "m:m_procession"),
                 Part("p_key", "The keystone", "The blue stone that holds the arch.", "keystone"),
             };
-            // - md-16 on a 3D: a place on the model and a part, as points
             r.model.points = new List<MediaPoint>
             {
-                new MediaPoint { id = "p3d001", name = En("The gate's tiles"), text = En("Painted in Lisbon around 1700."), at = new[] { 0.525f, 0.85f, 0.16f } }, // - the right pillar's face: clear of the lintel the Parts test taps
+                new MediaPoint { id = "p3d001", name = En("The gate's tiles"), text = En("Painted in Lisbon around 1700."), at = new[] { 0.525f, 0.85f, 0.16f } },
                 new MediaPoint { id = "p3d002", name = En("The keystone"), text = En("It holds the whole arch."), part = "p_key", opens = "m:m_procession" },
             };
             r.model.tour.stops = new List<MediaTourStop>
@@ -122,7 +116,6 @@ namespace TileStories.Tests
 
         private static readonly string[] Rooms = { "m_room", "m_chapel", "m_hall", "m_stair", "m_gallery" };
 
-        // A view of the «Upper floor» group (the stock room for all five); the first has a point and a path point to the chapel
         private static MediaRecord Room(string id, int order)
         {
             string name = id == "m_room" ? "The tiled room" : id == "m_chapel" ? "Chapel" : "Room " + order;
@@ -132,7 +125,7 @@ namespace TileStories.Tests
                 when = new List<TimeTag> { new TimeTag { from = "c. 1700", to = "c. 1700" } },
                 caption = En("Where the king received ambassadors. Turn the phone to look around."),
                 credit = En("Reconstruction \u00b7 TileStories, 2026"),
-                world = new MediaWorld { verb = MediaWorldVerbs.Fit }, // - a 360 fits as a window on the wall (MD-216): md-06 has «On the wall»
+                world = new MediaWorld { verb = MediaWorldVerbs.Fit },
                 panorama = new MediaPanorama { name = En(name), group = En("Upper floor"), order = order, north = 30f,
                     entry_view = new MediaView { has_view = true, yaw = 0f, pitch = 0f, zoom = 1f } },
             };
@@ -197,7 +190,6 @@ namespace TileStories.Tests
             yield return Drawn();
         }
 
-        // The page's 3D or 360 drawn by the one preview owner
         private IEnumerator Drawn()
         {
             for (int i = 0; i < 60 && !(Model != null && Model.ShowsModel) && !(Pano != null && Pano.ShowsPanorama); i++) yield return null;
@@ -213,8 +205,6 @@ namespace TileStories.Tests
 
         private static Vector2 Middle(VisualElement e) => e.worldBound.center;
 
-        // The panel point of a part's middle on the stage (its nodes' box projected at the model's view)
-        // A spot on the model (its own coordinates) on the page, where a finger taps it
         private Vector2 SpotAt(Vector3 at)
         {
             var spot = Model.Slot.Parts.PlaceAt(Model.State, at);
@@ -274,7 +264,7 @@ namespace TileStories.Tests
             Assert.AreEqual("Part \u00b7 1580s", ItemPage.Panel.Feature.Q<TsText>("part-eyebrow").Words);
             Assert.AreEqual("The tiled pillars", ItemPage.Panel.Feature.Q<TsText>("part-name").Words);
             Assert.IsTrue(ItemPage.Panel.PartRows[1].Chosen, "\u00abOn the model\u00bb marks it");
-            var lintel = SpotAt(new Vector3(0.45f, 1.25f, 0.15f)); // - the lintel's right end: its middle wears the keystone's point
+            var lintel = SpotAt(new Vector3(0.45f, 1.25f, 0.15f));
             yield return CardTestInput.Tap(Page.panel, lintel);
             yield return Frames(4);
             Assert.AreEqual("p_lintel", Model.ChosenPart, "a real tap on the lintel chose it, never a point over it");
@@ -300,8 +290,6 @@ namespace TileStories.Tests
             Assert.AreEqual(-1, Model.Stop, "the Tour key again ends it");
         }
 
-        // ---- the 3D's points (md-16 on a 3D) ----
-
         [UnityTest]
         public IEnumerator ThreeD_ItsPoints_AreMarkersOnTheModel_ATapRaisesItsEntry()
         {
@@ -317,8 +305,6 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, ItemPage.Panel.PartsList.resolvedStyle.display, "\u00abOn the model\u00bb waits for Parts (Q-D)");
         }
 
-        // ---- the 360 (md-06) ----
-
         [UnityTest]
         public IEnumerator ThreeSixty_InAWindow_ADragLooksAround_NeverTheItem_ADoubleTapIsTheEntryView_TheConeFollows()
         {
@@ -327,7 +313,6 @@ namespace TileStories.Tests
             Assert.Less(Pano.Root.worldBound.height, Page.worldBound.height * 0.5f, "a window, not the whole page");
             Assert.AreEqual("Upper floor \u00b7 1 of 5", ItemPage.Panel.Group.Words, "the group line (PanoramaGroupRule)");
             float yaw = Pano.State.Yaw;
-            // - above the points (a point or a path marker is its own button, never the surface)
             yield return CardTestInput.DragFrom(Page.panel, Middle(Pano.Root) + new Vector2(0f, -70f), new Vector2(-120f, 0f));
             yield return Frames(4);
             Assert.AreEqual("m_room", ItemPage.Record.id, "the drag never moved to the next item (MD-132)");
@@ -345,10 +330,8 @@ namespace TileStories.Tests
         public IEnumerator ThreeSixty_APointRaisesItsText_ThePathPointGoesToItsView()
         {
             yield return Open("m_room");
-            // - md-06 at rest (MD-631): the caption opens on the first point's chip, no list; a chosen point brings the list
             Assert.AreEqual(DisplayStyle.Flex, ItemPage.Panel.CaptionPoint.resolvedStyle.display, "the caption's (1) chip at rest");
             Assert.AreEqual(DisplayStyle.None, ItemPage.Panel.Points.resolvedStyle.display, "no \u00abIn this picture\u00bb list at rest");
-            // - md-06 (MD-676): the panel's title line is the view's name; (1) sits inline on the caption's first line, the words wrap under it
             Assert.AreEqual(DisplayStyle.Flex, ItemPage.Panel.Heading.resolvedStyle.display, "the panel's heading shows");
             Assert.AreEqual("The tiled room", ItemPage.Panel.Heading.Words, "the heading = the view's name");
             var caption = ItemPage.Panel.Caption.worldBound;
@@ -372,7 +355,6 @@ namespace TileStories.Tests
             Assert.AreEqual("Upper floor \u00b7 2 of 5", ItemPage.Panel.Group.Words);
         }
 
-        // A phone held upright, turned `degrees` to the right (the card's gallery's own reading)
         private static Quaternion TurnedRight(float degrees) => Quaternion.AngleAxis(-degrees, Vector3.forward) * Quaternion.AngleAxis(90f, Vector3.right);
 
         [UnityTest]
@@ -414,8 +396,6 @@ namespace TileStories.Tests
             }
         }
 
-        // ---- prints (run by name): TestEvidence/U-MD8b/prints/<screen>[_<style>_<mode>].png ----
-
         private IEnumerator Print(string id)
         {
             yield return Frames(6);
@@ -423,6 +403,41 @@ namespace TileStories.Tests
             var tex = ScreenCapture.CaptureScreenshotAsTexture();
             try { File.WriteAllBytes(TestEvidence.PathFor(Folder, id + _suffix + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_PropMedia([Values("final")] string run)
+        {
+            var found = new System.Collections.Generic.List<string>();
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        yield return Open("m_arch", true);
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return MediaPagePrints.Shot(run, "s09_3d", pair, "normal");
+                        MediaPagePrints.Fit(Page, "s09_3d", pair, found);
+                        Media.Close();
+                        AppScreens.Router.ClosePath();
+                        yield return Open("m_room", true);
+                        yield return CardTestInput.Tap(Page.panel, Middle(ItemPage.TurnKey));
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return MediaPagePrints.Shot(run, "s10_360", pair, "normal");
+                        MediaPagePrints.Fit(Page, "s10_360", pair, found);
+                        yield return CardTestInput.Tap(Page.panel, Middle(ItemPage.TurnKey));
+                        Media.Close();
+                        AppScreens.Router.ClosePath();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.Settle(0.4f);
+                    }
+                }
+                finally { MediaPagePrints.Leave(Session); }
+            }
+            Assert.IsEmpty(found, string.Join("\n", found));
         }
 
         [UnityTest, Explicit("prints")]
@@ -470,7 +485,6 @@ namespace TileStories.Tests
                 yield return null;
                 yield return Open("m_room", true);
                 yield return Print("360-turn-off");
-                // - md-06 prints «Turn with the phone» on
                 yield return CardTestInput.Tap(Page.panel, Middle(ItemPage.TurnKey));
                 yield return Print("md-06");
                 yield return CardTestInput.Tap(Page.panel, Middle(ItemPage.TurnKey));

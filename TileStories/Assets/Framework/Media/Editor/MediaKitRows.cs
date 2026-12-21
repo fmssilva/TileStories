@@ -53,6 +53,8 @@ namespace TileStories.Editor
         [EditorRow(WallChanges + "gallery-columns")] private static void WallColumns(EditorPartContext c, EditorIndex.Row r) => Columns(c, r, Level.Wall);
         [EditorRow(AppPrefix + "gallery-collapse")] private static void AppCollapse(EditorPartContext c, EditorIndex.Row r) => Collapse(c, r, Level.App);
         [EditorRow(WallChanges + "gallery-collapse")] private static void WallCollapse(EditorPartContext c, EditorIndex.Row r) => Collapse(c, r, Level.Wall);
+        [EditorRow(AppPrefix + "gallery-scroll-to-period")] private static void AppScrollToPeriod(EditorPartContext c, EditorIndex.Row r) => ScrollToPeriod(c, r, Level.App);
+        [EditorRow(WallChanges + "gallery-scroll-to-period")] private static void WallScrollToPeriod(EditorPartContext c, EditorIndex.Row r) => ScrollToPeriod(c, r, Level.Wall);
         [EditorRow(AppPrefix + "gallery-filter-bar-look")] private static void AppBarLook(EditorPartContext c, EditorIndex.Row r) => BarLook(c, r, Level.App);
         [EditorRow(WallChanges + "gallery-filter-bar-look")] private static void WallBarLook(EditorPartContext c, EditorIndex.Row r) => BarLook(c, r, Level.Wall);
         [EditorRow(AppPrefix + "gallery-periods-look")] private static void AppPeriodsLook(EditorPartContext c, EditorIndex.Row r) => PeriodsLook(c, r, Level.App);
@@ -92,6 +94,9 @@ namespace TileStories.Editor
 
         private static void Collapse(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "gallery.collapse", s => s.gallery.collapse, (s, v) => s.gallery.collapse = v, r => r.gallery.collapse);
+
+        private static void ScrollToPeriod(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            Choice(ctx, row, l, "gallery.scroll_to_period", s => s.gallery.scroll_to_period, (s, v) => s.gallery.scroll_to_period = v, r => r.gallery.scroll_to_period);
 
         private static void BarLook(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "gallery.filter_bar_look", s => s.gallery.filter_bar_look, (s, v) => s.gallery.filter_bar_look = v, r => r.gallery.filter_bar_look);

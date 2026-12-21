@@ -1,4 +1,4 @@
-// The Command rows: an item's two floors of commands (AT-208, MD-475/476): row 1 this item's (a sunk tier), row 2 the ones every item has.
+// The Command rows: an item's two floors of commands (AT-208, MD-475/476): row 1 this item's (a sunk tier, also for one control: then sized to it), row 2 the ones every item has.
 // KIT-U4A (AT-276/226): no divider, 132 high from --ts-commands-* sizes; the body and the item tier wear their level-4 picks.
 using System;
 using UnityEngine.UIElements;
@@ -59,15 +59,33 @@ namespace TileStories.Services
             return gap;
         }
 
+        private static int Shown(VisualElement row)
+        {
+            int shown = 0;
+            foreach (var child in row.Children())
+                if (child.resolvedStyle.display == DisplayStyle.Flex) shown++;
+            return shown;
+        }
+
         private VisualElement Floor(string name)
         {
             var floor = new VisualElement { name = name + "-floor" };
             floor.AddToClassList(Block + "__floor");
             floor.AddToClassList(Block + "__floor--" + name);
-            if (name == "item") ComponentPicks.Wear(floor, ComponentPicks.CommandsItem, "m");
             var row = new VisualElement { name = name };
             row.AddToClassList(Block + "__" + name);
             floor.Add(row);
+            if (name == "item")
+            {
+                void Well()
+                {
+                    int shown = Shown(row);
+                    floor.EnableInClassList(Block + "__floor--lone", shown == 1);
+                    if (shown > 0) TsSurface.Wear(floor, ComponentPicks.Of(floor, ComponentPicks.CommandsItem), "m"); else TsSurface.Bare(floor);
+                }
+                ButtonStates.Hook(floor, Well);
+                row.RegisterCallback<GeometryChangedEvent>(_ => Well());
+            }
             Add(floor);
             return row;
         }

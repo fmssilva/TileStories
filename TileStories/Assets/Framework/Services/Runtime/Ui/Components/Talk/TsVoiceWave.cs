@@ -7,7 +7,7 @@ namespace TileStories.Services
 {
     public sealed class TsVoiceWave : VisualElement
     {
-        public const string Block = "ts-wave";
+        public const string Block = "ts-wave", AccentClass = Block + "--accent";
         public const int Bars = 9;
         private static readonly string[] Rest = { "--ts-wave-rest-1", "--ts-wave-rest-2", "--ts-wave-rest-3", "--ts-wave-rest-4", "--ts-wave-rest-5", "--ts-wave-rest-6", "--ts-wave-rest-7", "--ts-wave-rest-8", "--ts-wave-rest-9" };
         private static readonly string[] Pace = { "--ts-wave-pace-1", "--ts-wave-pace-2", "--ts-wave-pace-3", "--ts-wave-pace-4", "--ts-wave-pace-5", "--ts-wave-pace-6", "--ts-wave-pace-7", "--ts-wave-pace-8", "--ts-wave-pace-9" };
@@ -78,6 +78,12 @@ namespace TileStories.Services
             float sum = 0f;
             for (int i = 0; i < Bars; i++) sum += Share(i, true, false, time);
             return Mathf.Clamp01((sum / Bars - StillShare) / (1f - StillShare) * 2f);
+        }
+
+        public static void Pulse(VisualElement ring, float level, float grow)
+        {
+            float scale = 1f + grow * Mathf.Clamp01(level);
+            ring.style.scale = new Scale(new Vector3(scale, scale, 1f));
         }
 
         public static float LevelShare(float level) => Mathf.Lerp(StillShare, 1f, Mathf.Clamp01(level));

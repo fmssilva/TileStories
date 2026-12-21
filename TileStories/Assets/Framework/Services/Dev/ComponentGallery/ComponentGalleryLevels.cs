@@ -88,7 +88,7 @@ namespace TileStories.DevTools
                 screen.Add(At(Element(new TsIconButton("scan"), "scan"), 336f, 73f));
             }
 
-            var kit = _components ? new TsFilterPanel("— Media") { name = "panel" } : null;
+            var kit = _components ? new TsFilterPanel("Media") { name = "panel" } : null;
             var panel = kit ?? Box(SurfaceDepth.Raised, SurfaceStep.Auto, "l", 8f, 136f, 374f, 432f, "panel");
             if (kit != null) At(kit, 8f, 136f, 374f);
             else panel.Add(At(new TsText("— Media", "eyebrow") { name = "panel-title" }, 18f, 14f));
@@ -112,7 +112,7 @@ namespace TileStories.DevTools
             float[] kindX = { 16f, 74f, 132f, 200f, 278f };
             for (int i = 0; i < kinds.Length; i++)
             {
-                var kind = Element(new TsIconButton(kinds[i], "glass", "s") { Label = kindWords[i], Light = true, Selected = i == 0 }, i == 0 ? "kind-chosen" : "kind");
+                var kind = Element(new TsIconButton(kinds[i], "glass", "s") { Named = true, Label = kindWords[i], Light = true, Selected = i == 0 }, i == 0 ? "kind-chosen" : "kind");
                 if (kit == null) filters.Add(At(kind, kindX[i], 66f));
             }
 
@@ -195,7 +195,7 @@ namespace TileStories.DevTools
             for (int i = 0; i < items.Length; i++)
             {
                 bool chosen = i == 2;
-                var item = Element(new TsIconButton(items[i], chosen ? "glass" : "plain", chosen ? "l" : "s") { Label = words[i], Group = groups[i], Strong = chosen }, chosen ? "nav-chosen" : "nav-item");
+                var item = Element(new TsIconButton(items[i], chosen ? "glass" : "plain", chosen ? "l" : "s") { Named = true, Label = words[i], Group = groups[i], Strong = chosen }, chosen ? "nav-chosen" : "nav-item");
                 bar.Add(At(item, itemX[i], chosen ? -25f : -3f));
             }
             screen.Add(bar);
@@ -213,7 +213,7 @@ namespace TileStories.DevTools
             string[] glyphs = { "film", "sources", "play", "map", "film", "spark" };
             for (int i = 0; i < names.Length; i++)
             {
-                var disc = new TsIconButton(glyphs[i], "glass", "m") { Label = names[i] };
+                var disc = new TsIconButton(glyphs[i], "glass", "m") { Named = true, Label = names[i] };
                 if (names[i] == "disabled") disc.SetEnabled(false);
                 if (names[i] == "coloured") disc.Group = "stories";
                 if (names[i] == "chosen" || names[i] == "cta-chosen") disc.Strong = true;
@@ -222,7 +222,7 @@ namespace TileStories.DevTools
             }
             string[] sizes = { "s", "m", "l" };
             for (int i = 0; i < sizes.Length; i++)
-                sheet.Add(At(Element(new TsIconButton("image", "glass", sizes[i]) { Label = sizes[i].ToUpperInvariant() }, "size-" + sizes[i]), 10f + i * 90f, 300f));
+                sheet.Add(At(Element(new TsIconButton("image", "glass", sizes[i]) { Named = true, Label = sizes[i].ToUpperInvariant() }, "size-" + sizes[i]), 10f + i * 90f, 300f));
             sheet.Add(At(Element(new TsChip("Tiles"), "chip"), 16f, 430f));
             sheet.Add(At(Element(new TsChip("Azulejo", "filter", true), "chip-on"), 96f, 430f));
             sheet.Add(At(Element(new TsBadge("NEW", "strong"), "badge"), 206f, 436f));

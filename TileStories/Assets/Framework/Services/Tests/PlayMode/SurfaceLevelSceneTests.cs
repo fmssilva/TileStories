@@ -1,4 +1,4 @@
-// U-CL KIT-U1: the App tab's demo screen at level 1 over the two walls (normal, interior) -- its prints with rects, the glass blurred, the steps settled.
+﻿// U-CL KIT-U1: the App tab's demo screen at level 1 over the two walls (normal, interior) -- its prints with rects, the glass blurred, the steps settled.
 using System.Collections;
 using System.IO;
 using NUnit.Framework;
@@ -67,7 +67,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator Level1_StepsSettle_AndTheN1FacesPaintTheBlurredWall()
+        public IEnumerator Level1_StepsSettle_AndTheN1FacesPaintTheWall_BlurredOnlyWhenTheGlassBlurs()
         {
             var root = _harness.GetComponent<UIDocument>().rootVisualElement;
             for (int look = 0; look < ComponentGalleryHarness.Looks.Length; look++)
@@ -77,14 +77,18 @@ namespace TileStories.Tests
                 string where = ComponentGalleryHarness.Looks[look].style + " " + ComponentGalleryHarness.Looks[look].mode;
                 var wall = root.Q<TsGlassSource>("wall");
                 Assert.IsNotNull(wall, where + ": precondition: the wall is the glass source");
-                Assert.IsNotNull(wall.BlurredFor(SurfaceRule.Blur), where + ": the wall blurred at the n1 blur");
-                Assert.IsNotNull(wall.BlurredFor(SurfaceRule.TopBlur), where + ": and at the top band's blur");
+                Assert.IsTrue(ThemeController.TryResolverFor(wall, out var glass), where + ": precondition: the theme");
+                bool blurs = glass.TryPixels(SurfaceRule.GlassBlur, out float sigma) && sigma > 0f;
+                Assert.AreEqual(blurs ? 1 : 0, wall.BlurredCount, where + (blurs ? ": one blurred copy, shared by every glass face" : ": blur 0, no copy at all"));
+                Assert.AreEqual(blurs, wall.BlurredFor(SurfaceRule.GlassBlur) != null, where + ": the copy only when the glass blurs");
                 Assert.AreEqual(SurfaceStep.N1, TsSurface.StepOf(root.Q("panel")), where + ": the panel on the wall is n1");
                 Assert.AreEqual(SurfaceStep.N2, TsSurface.StepOf(root.Q("filters")), where + ": the filters on n1 are n2");
                 Assert.AreEqual(SurfaceStep.N3, TsSurface.StepOf(root.Q("day")), where + ": the day inside the sunk well is n3");
                 Assert.AreEqual(SurfaceStep.N3, TsSurface.StepOf(root.Q("chosen")), where + ": the chosen segment inside the sunk segmented is n3");
                 var panelVolume = root.Q("panel").Q<TsVolume>();
-                Assert.IsTrue(panelVolume.PaintsGlass, where + ": the n1 panel paints the blurred wall");
+                Assert.AreEqual(blurs, panelVolume.PaintsGlass, where + ": the n1 panel paints the blurred wall only when the glass blurs");
+                if (!blurs && glass.TryColour(SurfaceRule.N1Face, out var n1))
+                    Assert.Less(Mathf.Abs(panelVolume.FaceColour.a - n1.a) + Mathf.Abs(panelVolume.FaceColour.r - n1.r), 0.02f, where + ": at blur 0 the n1 face is its plain rgba over the wall");
                 Assert.IsFalse(root.Q("filters").Q<TsVolume>().PaintsGlass, where + ": n2 is a face, no blur of its own");
                 Assert.AreEqual(0f, root.Q("filters").resolvedStyle.backgroundColor.a, 0.001f, where + ": a level-1 face is its volume's, not the box's");
                 var n2 = Color.clear;

@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -339,6 +339,162 @@ namespace TileStories.Tests
             yield return Open("m_tower", false);
             yield return Print("md-12-tall");
             Media.Close();
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_PropMedia([Values("final")] string run)
+        {
+            var found = new System.Collections.Generic.List<string>();
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        yield return Open("m_procession", false);
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return MediaPagePrints.Shot(run, "s06_item", pair, "normal");
+                        MediaPagePrints.Fit(Page, "s06_item", pair, found);
+                        yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
+                        yield return CardTestInput.Settle(0.4f);
+                        yield return MediaPagePrints.Shot(run, "s13_points", pair, "normal");
+                        MediaPagePrints.Fit(Page, "s13_points", pair, found);
+                        Media.Close();
+                        AppScreens.Router.ClosePath();
+                        yield return Open("m_procession", false);
+                        yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("slot-full")));
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return MediaPagePrints.Shot(run, "s15_full", pair, "normal");
+                        MediaPagePrints.Fit(Page, "s15_full", pair, found);
+                        Media.Close();
+                        yield return Open("m_palace_then", true);
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return MediaPagePrints.Shot(run, "s11_then_now", pair, "normal");
+                        MediaPagePrints.Fit(Page, "s11_then_now", pair, found);
+                        Media.Close();
+                        AppScreens.Router.ClosePath();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.Settle(0.4f);
+                    }
+                }
+                finally { MediaPagePrints.Leave(Session); }
+            }
+            Assert.IsEmpty(found, string.Join("\n", found));
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_PropMediaWall([Values("final")] string run)
+        {
+            var found = new System.Collections.Generic.List<string>();
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        yield return Open("m_procession", false);
+                        yield return CardTestInput.Settle(0.6f);
+                        var item = MediaPageMount.Current.Page;
+                        var picture = item.Plate.Query<VisualElement>().Where(e => e.resolvedStyle.backgroundImage.texture != null).First()?.resolvedStyle.backgroundImage.texture;
+
+                        UiEffects.Play(item.Plate.Q(className: "md-page__stage") ?? item.Plate, EffectRoles.Celebrate);
+                        yield return new WaitForSecondsRealtime(0.45f);
+                        yield return MediaPagePrints.Shot(run, "s16_lay", pair, "normal");
+                        yield return new WaitForSecondsRealtime(1.2f);
+
+                        var edge = new EdgeIndicatorView { name = "g3-edge", pickingMode = PickingMode.Ignore };
+                        edge.style.position = Position.Absolute;
+                        edge.style.left = edge.style.top = edge.style.right = edge.style.bottom = 0f;
+                        Page.Add(edge);
+                        edge.Hold(picture, item.Record.name + " \u00b7 1662");
+                        var notice = new TsNotice(AppWords.Get("main_hint"), "toast") { name = "g3-notice" };
+                        notice.style.position = Position.Absolute;
+                        notice.style.left = notice.style.right = 16f;
+                        notice.style.top = item.Plate.worldBound.yMin + 12f;
+                        Page.Add(notice);
+                        yield return null;
+                        var spot = new Vector2(Page.layout.width, Page.layout.height * 0.3f);
+                        edge.Show(EdgeSide.Right, spot, 1f, 0f, true, 1f);
+                        yield return null;
+                        edge.Show(EdgeSide.Right, spot, 1f, 0f, true, 1f);
+                        yield return CardTestInput.Settle(0.4f);
+                        yield return MediaPagePrints.Shot(run, "s17_lost", pair, "normal");
+                        MediaPagePrints.Fit(Page, "s17_lost", pair, found);
+                        edge.RemoveFromHierarchy();
+                        notice.RemoveFromHierarchy();
+
+                        var link = new TsPictureLink(picture as Texture2D, "", AppWords.Get("md_slot_on_the_wall")) { name = "g3-link" };
+                        link.style.alignSelf = Align.FlexStart;
+                        item.Panel.Scroll.Insert(1, link);
+                        var read = TsReadAlong.On(item.Panel.FirstLine);
+                        yield return CardTestInput.Settle(0.3f);
+                        read?.Pose(3);
+                        yield return CardTestInput.Settle(0.3f);
+                        yield return MediaPagePrints.Shot(run, "s20_link", pair, "normal");
+                        MediaPagePrints.Fit(Page, "s20_link", pair, found);
+                        link.RemoveFromHierarchy();
+
+                        var frame = new TsShowFrame { name = "g3-frame", pickingMode = PickingMode.Ignore };
+                        frame.style.position = Position.Absolute;
+                        frame.style.left = frame.style.top = frame.style.right = frame.style.bottom = 0f;
+                        Page.Add(frame);
+                        var mini = new TileStories.Guide.GuidePanelView(TileStories.Guide.GuidePanelPlace.Floating) { name = "g3-guide-mini" };
+                        mini.Show(new TileStories.Guide.GuidePanelState { Collapsed = true, Field = false, Saying = "Here: the procession crosses the square." });
+                        item.ItemBar.Bar.style.display = DisplayStyle.None;
+                        Page.Add(mini);
+                        mini.style.position = Position.Absolute;
+                        mini.style.left = mini.style.right = mini.style.bottom = 8f;
+                        yield return null;
+                        var plate = item.Plate.worldBound;
+                        frame.SetRect(new Rect(plate.x - Page.worldBound.x, plate.y - Page.worldBound.y, plate.width, plate.height * 0.55f));
+                        yield return CardTestInput.Settle(0.4f);
+                        yield return MediaPagePrints.Shot(run, "s21_guide", pair, "normal");
+                        MediaPagePrints.Fit(Page, "s21_guide", pair, found);
+                        frame.RemoveFromHierarchy();
+                        mini.RemoveFromHierarchy();
+
+                        Media.Close();
+                        AppScreens.Router.ClosePath();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.Settle(0.4f);
+                    }
+                }
+                finally { MediaPagePrints.Leave(Session); }
+            }
+            Assert.IsEmpty(found, string.Join("\n", found));
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_PropMediaG4([Values("final")] string run)
+        {
+            var found = new System.Collections.Generic.List<string>();
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        yield return Open("m_procession", true, inCard: true);
+                        yield return FollowTheMissingLink();
+                        yield return CardTestInput.Settle(0.6f);
+                        Assert.IsNotNull(MediaPageMount.Current.Page.Panel.Soon, pair + ": the missing target opens Coming soon");
+                        yield return MediaPagePrints.Shot(run, "s23_soon", pair, "normal");
+                        MediaPagePrints.Fit(Page, "s23_soon", pair, found);
+                        Media.Close();
+                        AppScreens.Router.ClosePath();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.Settle(0.4f);
+                    }
+                }
+                finally { MediaPagePrints.Leave(Session); }
+            }
+            Assert.IsEmpty(found, string.Join("\n", found));
         }
 
         [UnityTest, Explicit("prints")]

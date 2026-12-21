@@ -1,4 +1,4 @@
-// The Badge: a picture's tag, or a caption on its ink plate. Level 3 (KIT-U3): the strong badge (selo) wears --ts-el-badge.
+// The Badge: a picture's tag, or a caption on the photo plate, in the page ink. Level 3 (KIT-U3): the strong badge (selo) wears --ts-el-badge.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -81,7 +81,7 @@ namespace TileStories.Services
             bool caption = _form == "caption";
             _words.Role = caption ? "caption" : "small";
             _words.Weight = caption ? "role" : "bold";
-            _words.On = caption ? "scrim" : "";
+            _words.On = "";
             _words.UnityBox = !caption;
         }
 

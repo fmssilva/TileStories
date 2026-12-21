@@ -1,4 +1,4 @@
-// The volume child: VolumeRule's layers (an old kind's --ts-<kind>-volume/-drop, or a level-1 surface's relief, shadow, glass face, gradient
+﻿// The volume child: VolumeRule's layers (an old kind's --ts-<kind>-volume/-drop, or a level-1 surface's relief, shadow, glass face, gradient
 // and sunk layers, its level-2 outline, ring and halos), each alpha set for Unity's linear blend; it follows the sibling brush's HandShape
 // (KIT-FIX; blurred shadows keep the box), hands the brush weight to the hand line and its light to the glint; TopFoot: the band's content.
 using System.Collections.Generic;
@@ -64,7 +64,7 @@ namespace TileStories.Services
 
         public Color Composite { get; private set; }
 
-        public bool PaintsGlass => _surface is { Glass: true } && _source != null && _source.BlurredFor(SurfaceRule.Blur) != null;
+        public bool PaintsGlass => _surface is { Glass: true } && _source != null && _source.BlurredFor(SurfaceRule.GlassBlur) != null;
 
         public int BuildCount { get; private set; }
         public int LayerCount => _inset.Count + _outer.Count;
@@ -82,6 +82,10 @@ namespace TileStories.Services
                 parent?.RegisterCallback<CustomStyleResolvedEvent>(FaceResolved);
                 GiveGlint();
                 Watch(TsGlassSource.Under(this));
+                ThemeController.ModeChanged -= Recolour;
+                ThemeController.ModeChanged += Recolour;
+                TsGlassSource.AppChanged -= Rewatch;
+                TsGlassSource.AppChanged += Rewatch;
                 Refresh();
             });
             RegisterCallback<DetachFromPanelEvent>(_ =>
@@ -89,7 +93,20 @@ namespace TileStories.Services
                 parent?.UnregisterCallback<GeometryChangedEvent>(Moved);
                 parent?.UnregisterCallback<CustomStyleResolvedEvent>(FaceResolved);
                 Watch(null);
+                ThemeController.ModeChanged -= Recolour;
+                TsGlassSource.AppChanged -= Rewatch;
             });
+        }
+
+        private void Rewatch()
+        {
+            Watch(TsGlassSource.Under(this));
+            MarkDirtyRepaint();
+        }
+
+        private void Recolour()
+        {
+            if (_top) schedule.Execute(() => { _key = null; Refresh(); });
         }
 
         private void Moved(GeometryChangedEvent e)
@@ -242,7 +259,7 @@ namespace TileStories.Services
         private void DrawTop(MeshGenerationContext mgc, RRect face)
         {
             float Share(float y) => VolumeRule.TopShare(y - face.Y, face.H, _topFoot, _topStops.Count > 1 ? _topStops[1].x : 0f);
-            var blurred = _source?.BlurredFor(SurfaceRule.TopBlur);
+            var blurred = _source?.BlurredFor(SurfaceRule.GlassBlur);
             if (blurred != null) Emit(mgc, VolumeRule.Fill(face, y => White(Mask(Share(y)))), blurred);
             Emit(mgc, VolumeRule.Fill(face, y => new Color(_topColour.r, _topColour.g, _topColour.b, _topColour.a * Stop(Share(y)) * Mask(Share(y)))), null);
         }
@@ -299,9 +316,10 @@ namespace TileStories.Services
             }
             Emit(mgc, outer, null, false);
             if (_top) DrawTop(mgc, face);
-            if (PaintsGlass)
+            if (_surface is { Glass: true } && _source != null)
             {
-                Emit(mgc, VolumeRule.Fill(face, _ => Untinted), _source.FacedFor(SurfaceRule.Blur, _surface.Value.Lit ? Color.clear : _face));
+                if (PaintsGlass) Emit(mgc, VolumeRule.Fill(face, _ => Untinted), _source.FacedFor(SurfaceRule.GlassBlur, _surface.Value.Lit ? Color.clear : _face));
+                else if (!_surface.Value.Lit && _face.a > 0f) Emit(mgc, VolumeRule.Fill(face, _ => _face), null);
                 faceGround = Composite = Color.Lerp(new Color(under.r, under.g, under.b, 1f), new Color(_face.r, _face.g, _face.b, 1f), _face.a);
             }
             else if (_surface != null && _face.a > 0f && Pick is not { Ring: LineRing.Path })

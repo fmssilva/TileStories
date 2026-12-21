@@ -9,7 +9,7 @@ namespace TileStories.Services
     [UxmlElement]
     public partial class TsSegmented : VisualElement
     {
-        public const string Block = "ts-seg";
+        public const string Block = "ts-seg", ButtonPad = "--ts-button-pad";
         public static readonly string[] Selections = { "thumb", "fill", "auto" };
         public static readonly string[] Sizes = { "regular", "compact" };
 
@@ -150,22 +150,33 @@ namespace TileStories.Services
 
         private void KeepWords()
         {
-            foreach (var item in _items)
+            float pad = ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(ButtonPad, out float px) ? px : 0f;
+            float widest = 0f, tightest = 0f;
+            var extras = new float[_items.Count];
+            for (int i = 0; i < _items.Count; i++)
             {
+                var item = _items[i];
                 var label = item.Q<Label>("words");
                 if (label == null) continue;
                 float need = 0f;
                 foreach (string word in label.text.Split(' '))
                     need = Mathf.Max(need, label.MeasureTextSize(word, 0, MeasureMode.Undefined, 0, MeasureMode.Undefined).x);
-                need += item.resolvedStyle.paddingLeft + item.resolvedStyle.paddingRight;
+                float own = item.resolvedStyle.paddingLeft + item.resolvedStyle.paddingRight;
+                widest = Mathf.Max(widest, need + Mathf.Max(2f * pad, own));
+                tightest = Mathf.Max(tightest, need + own);
                 var check = item.Q("check");
                 if (check != null && check.resolvedStyle.display == DisplayStyle.Flex)
-                    need += check.resolvedStyle.width + check.resolvedStyle.marginLeft + check.resolvedStyle.marginRight;
+                    extras[i] += check.resolvedStyle.width + check.resolvedStyle.marginLeft + check.resolvedStyle.marginRight;
                 var count = item.Q<Label>("count");
                 if (count != null && count.text != "" && count.resolvedStyle.display == DisplayStyle.Flex)
-                    need += count.MeasureTextSize(count.text, 0, MeasureMode.Undefined, 0, MeasureMode.Undefined).x + count.resolvedStyle.marginLeft;
-                need = Mathf.Ceil(need);
-                if (item.style.minWidth.keyword != StyleKeyword.Undefined || Mathf.Abs(item.style.minWidth.value.value - need) > 0.5f) item.style.minWidth = need;
+                    extras[i] += count.MeasureTextSize(count.text, 0, MeasureMode.Undefined, 0, MeasureMode.Undefined).x + count.resolvedStyle.marginLeft;
+            }
+            for (int i = 0; i < _items.Count; i++)
+            {
+                var item = _items[i];
+                float basis = Mathf.Ceil(widest + extras[i]), least = Mathf.Ceil(tightest + extras[i]);
+                if (Mathf.Abs(item.style.flexBasis.value.value - basis) > 0.5f) item.style.flexBasis = basis;
+                if (item.style.minWidth.keyword != StyleKeyword.Undefined || Mathf.Abs(item.style.minWidth.value.value - least) > 0.5f) item.style.minWidth = least;
             }
         }
     }

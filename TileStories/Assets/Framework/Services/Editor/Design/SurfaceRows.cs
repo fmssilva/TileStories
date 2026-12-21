@@ -1,4 +1,4 @@
-// App > 1.2.2 Level 1 · Surfaces (U-CL KIT-U1, AT-263/265): one slider per level-1 face plus the n1 glass's blur and saturation, one cell per
+// App > 1.2.2 Level 1 · Surfaces (U-CL KIT-U1, AT-263/265; one glass U-CL-PROP-MEDIA): the one glass's opacity (every face), the inverse tone, blur and saturation, one cell per
 // Theme x Mode; Cell (shared with the lines', elements' and bars' sliders; a halo's strength = its glow layer's alpha) writes the asset in one
 // Undo step and regenerates its one sheet, so every screen and the demo follow; Demo opens a level's demo page.
 using System.Collections.Generic;
@@ -25,15 +25,9 @@ namespace TileStories.Editor
 
         public static readonly IReadOnlyDictionary<string, string> TokenOf = new Dictionary<string, string>
         {
-            [Prefix + "raised-n1"] = SurfaceRule.N1Face,
-            [Prefix + "raised-n2"] = SurfaceRule.N2Face,
-            [Prefix + "raised-n3"] = SurfaceRule.N3Face,
-            [Prefix + "raised-light"] = SurfaceRule.LightFace,
-            [Prefix + "flat"] = SurfaceRule.FlatFace,
-            [Prefix + "sunk"] = SurfaceRule.SunkFace,
-            [Prefix + "tone-cta"] = SurfaceRule.CtaFrost,
+            [Prefix + "glass"] = SurfaceRule.GlassA,
             [Prefix + "tone-inverse"] = SurfaceRule.Inverse,
-            [Prefix + "blur"] = SurfaceRule.Blur,
+            [Prefix + "blur"] = SurfaceRule.GlassBlur,
             [Prefix + "saturation"] = SurfaceRule.Saturate,
         };
 
@@ -85,6 +79,15 @@ namespace TileStories.Editor
                 var num = set.numbers[n];
                 num.value = value;
                 set.numbers[n] = num;
+                if (token == SurfaceRule.GlassA)
+                    foreach (string face in SurfaceRule.GlassFaces)
+                    {
+                        int f = set.colours.FindIndex(x => x.name == face);
+                        if (f < 0) continue;
+                        var glass = set.colours[f];
+                        glass.value.a = Mathf.Clamp01(value);
+                        set.colours[f] = glass;
+                    }
                 return true;
             }
             return SetGlow(set, token, value);
@@ -138,13 +141,7 @@ namespace TileStories.Editor
             EditorApplication.ExecuteMenuItem("Window/General/Game");
         }
 
-        [EditorRow(Prefix + "raised-n1")]
-        [EditorRow(Prefix + "raised-n2")]
-        [EditorRow(Prefix + "raised-n3")]
-        [EditorRow(Prefix + "raised-light")]
-        [EditorRow(Prefix + "flat")]
-        [EditorRow(Prefix + "sunk")]
-        [EditorRow(Prefix + "tone-cta")]
+        [EditorRow(Prefix + "glass")]
         [EditorRow(Prefix + "tone-inverse")]
         [EditorRow(Prefix + "blur")]
         [EditorRow(Prefix + "saturation")]

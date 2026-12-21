@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -18,8 +18,6 @@ namespace TileStories.Tests
     // The item page's time kinds on the REAL LivingRoom (U-MD7b): a video, an audio and a picture with animations, in-memory records over
     // the wall's own clips, played through the card's real owners. Real taps: +10 / -10 move the time, a segment of the time bar seeks to
     // its chapter, a transcript line seeks to its start and lights, Animate plays the first over the picture, swaps the kind row and
-    // scrolls the panel to the list, leaving with the sound on hands it to the Mini and Up brings the page back at the same point. The
-    // prints (Explicit) are the Unity side of md-03, 04, 08, 24, 23 for tools/sheet.py: TestEvidence/U-MD7b/<screen>[_<style>_<mode>].png.
     [Category("AppShell")]
     [Category("Media")]
     public class MediaItemTimeSceneTests : SearchSceneFixture
@@ -139,7 +137,6 @@ namespace TileStories.Tests
             yield return Frames(3);
         }
 
-        // Play from the page's own main key and wait for the owner to run
         private IEnumerator Play()
         {
             yield return Tap(Page.Q("key-play"));
@@ -181,11 +178,8 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(ItemPage.Playback.Position, 27f, "the seek made before the first play waits for it");
         }
 
-        // md-04's moment: chapter 2, its second line being said (0:29.5)
         private const float MockupAt = 29.5f;
 
-        // md-04 (MD-631): playing at the mockup's moment with the path, the panel rests unscrolled and its first line «Audio · 1580s · 3:11»
-        // shows whole under the panel's top
         [UnityTest]
         public IEnumerator Audio_AtRest_ThePanelsFirstLineShowsWhole()
         {
@@ -218,7 +212,6 @@ namespace TileStories.Tests
             Assert.AreEqual(heading.resolvedStyle.fontSize, ItemPage.Panel.TranscriptHeading.resolvedStyle.fontSize, 0.5f, "md-04: the chapter's title at the heading size");
             heading.RemoveFromHierarchy();
             yield return Play();
-            // - md-04: the lines said so far show (the later ones wait): chapter 2 past its fourth line, then back to its third
             ItemPage.Playback.Seek(40f);
             yield return Frames(4);
             var third = ItemPage.Panel.Lines[2];
@@ -283,8 +276,6 @@ namespace TileStories.Tests
             Assert.IsFalse(mini.Shown, "and the Mini gives way to the page");
         }
 
-        // ---- prints ----
-
         private static string Look(string style, string mode)
         {
             ThemeController.SetTheme(style);
@@ -317,7 +308,6 @@ namespace TileStories.Tests
             ItemPage.Playback.Seek(21f);
             yield return Seconds(1.2f);
             yield return Print("md-03");
-            // - a time kind's Full has no print of its own (md-23 is a picture's): printed beside it, to be asked
             yield return Tap(Page.Q("slot-full"));
             yield return Print("walk_full_video");
             yield return Close();
@@ -349,6 +339,80 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_PropMediaG4([Values("final")] string run)
+        {
+            var found = new System.Collections.Generic.List<string>();
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        yield return Open("m_audio", null, true);
+                        yield return Play();
+                        ItemPage.Playback.Seek(MockupAt);
+                        yield return Seconds(0.6f);
+                        Media.Close();
+                        AppScreens.Router?.ClosePath();
+                        SelectionEventBus.Clear();
+                        yield return Frames(10);
+                        Assert.IsTrue(Card.Mini.Shown, pair + ": the Mini holds the sound");
+                        yield return MediaPagePrints.Shot(run, "s22_mini", pair, "normal");
+                        MediaPagePrints.Fit(Card.Mini.Mini, "s22_mini", pair, found);
+                        Card.Audio?.Stop();
+                        yield return CardTestInput.Settle(0.4f);
+                    }
+                }
+                finally { MediaPagePrints.Leave(Session); }
+            }
+            Assert.IsEmpty(found, string.Join("\n", found));
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_PropMedia([Values("final")] string run)
+        {
+            var found = new System.Collections.Generic.List<string>();
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        yield return Open("m_video", null, true);
+                        yield return Play();
+                        ItemPage.Playback.Seek(21f);
+                        yield return Seconds(1.2f);
+                        yield return MediaPagePrints.Shot(run, "s07_video", pair, "normal");
+                        MediaPagePrints.Fit(Page, "s07_video", pair, found);
+                        yield return Close();
+                        yield return Open("m_audio", null, true);
+                        yield return Play();
+                        ItemPage.Playback.Seek(MockupAt);
+                        yield return Seconds(1.2f);
+                        yield return MediaPagePrints.Shot(run, "s08_audio", pair, "normal");
+                        MediaPagePrints.Fit(Page, "s08_audio", pair, found);
+                        yield return Close();
+                        yield return Open("m_procession", null, true);
+                        yield return Tap(Page.Q("slot-animate"));
+                        ItemPage.Animation.Seek(8f);
+                        yield return Seconds(0.5f);
+                        yield return MediaPagePrints.Shot(run, "s12_animation", pair, "normal");
+                        MediaPagePrints.Fit(Page, "s12_animation", pair, found);
+                        yield return Close();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.Settle(0.4f);
+                    }
+                }
+                finally { MediaPagePrints.Leave(Session); }
+            }
+            Assert.IsEmpty(found, string.Join("\n", found));
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Screens_Phone([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
         {
             var parts = pair.Split('_');
@@ -362,7 +426,6 @@ namespace TileStories.Tests
             _suffix = "";
         }
 
-        // The screens with no print to match: the audio's Image, Carousel and Silent video, the reduced Effect, the floating video
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_NoMockup()
         {
@@ -402,7 +465,6 @@ namespace TileStories.Tests
             }
         }
 
-        // U-CL K5: the audio carousel's dots and the floating video's progress line, 4 looks (before / after sheets)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_K5([Values("before", "after")] string run, [Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
         {

@@ -1,4 +1,4 @@
-/* Chips (the Lab's components/chips.css): TsChip and its row. Level 3 (KIT-U3): the chip wears --ts-el-chip / -chip-on; no face here. */
+﻿/* Chips (the Lab's components/chips.css): TsChip and its row. Level 3 (KIT-U3): the chip wears --ts-el-chip / -chip-on; no face here. */
 .ts-chip {
     flex-direction: row;
     align-items: center;
@@ -22,7 +22,7 @@
 .ts-chip.ts-chip--icon-disc > .ts-icon {
     width: var(--ts-chip-disc); height: var(--ts-chip-disc); padding: var(--ts-chip-disc-pad);
     border-top-left-radius: var(--ts-chip-disc); border-top-right-radius: var(--ts-chip-disc); border-bottom-left-radius: var(--ts-chip-disc); border-bottom-right-radius: var(--ts-chip-disc);
-    background-color: var(--ts-chip-disc-face);
+    background-color: var(--ts-surf-raised-light-face);
 }
 .ts-chip__dot { margin-right: var(--ts-space-2); }
 .ts-chip__value { color: var(--ts-accent-text); margin-left: var(--ts-space-2); padding: 0; }

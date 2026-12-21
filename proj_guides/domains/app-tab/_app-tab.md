@@ -22,7 +22,8 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 ## 1. Superfícies
 ![agora](screens/superficies.jpg)
 
-- **Fica:** três profundidades: elevado, plano, afundado. Vidro a sério: desfoque de 22 px e face a 66 % nos claros (AT-263). O relevo e a sombra são da profundidade (AT-265).
+- **Fica:** três profundidades: elevado, plano, afundado. Um só vidro (ONE GLASS, 21 Dec): todas as faces (barras, pesquisa, painéis, placas, poços, discos, fichas) são `--ts-surf-glass-tint` a `--ts-surf-glass-a`, sobre uma só cópia desfocada da parede (`--ts-surf-glass-blur`). O passo e a profundidade mudam só a luz, o aro e a sombra, nunca a opacidade (AT-265). As maquetas não decidem a transparência.
+- **Vidro opaco:** `--ts-surf-glass-solid` só nos usos listados aqui: o fundo «sólido» do palco 3D da Media (`.md-model--solid`, MD-252).
 - **Comporta-se:** uma face dentro de outra sobe um passo: n1 sobre a parede, n2 sobre n1, n3 dentro de um afundado. Há mais dois tons: CTA (Guia) e invertido (aviso).
 - **Peças:** `TsSurface` (profundidade · tom · passo), `TsVolume`.
 - **Código:** `1_Surfaces/`

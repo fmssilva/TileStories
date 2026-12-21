@@ -26,7 +26,6 @@ namespace TileStories.Tests
         private PlaceMediaSet _before;
         private string _suffix = "";
 
-        // The card blocks whose captions migrate (MD-674): place, block
         private static readonly (string Place, string Block)[] CaptionBlocks =
         {
             ("lamp", "block_56"), ("lamp", "block_57"), ("lamp", "block_55"), ("lamp_military", "block_5"),
@@ -118,7 +117,6 @@ namespace TileStories.Tests
         private GalleryMediaLook LookOf(string variant) => Card.Sheet.Stack.BoundViews.OfType<GalleryBlockView>().Select(v => v.MediaLook)
             .FirstOrDefault(l => l != null && l.Root.ClassListContains(GalleryMediaLook.Block + "--" + variant));
 
-        // The ring tiles held at `seconds` (the print's clock), once their subjects are in
         private IEnumerator HoldAt(float seconds)
         {
             var look = LookOf(BuiltInBlocks.GalleryBestOf);
@@ -139,7 +137,31 @@ namespace TileStories.Tests
             Debug.Log("[U-MD12c] " + what + " rect " + r.x.ToString("0") + "," + r.y.ToString("0") + "," + r.width.ToString("0") + "," + r.height.ToString("0"));
         }
 
-        // md-25 / ly_best_* (the 3D at 1.5 s, as ly_best_c2) and the wow block under it (ly_best_c2_*), in the four looks
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_PropMediaG4([Values("final")] string run)
+        {
+            var found = new List<string>();
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        yield return OpenCardAtTheBestOf(Records());
+                        yield return HoldAt(1.5f);
+                        yield return MediaPagePrints.Shot(run, "s25_entries", pair, "normal");
+                        MediaPagePrints.Fit(LookOf(BuiltInBlocks.GalleryBestOf).Root, "s25_entries", pair, found);
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.UntilSettled(Card.Sheet);
+                    }
+                }
+                finally { MediaPagePrints.Leave(Session); }
+            }
+            Assert.IsEmpty(found, string.Join("\n", found));
+        }
+
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_BestOf_AndWow([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
         {
@@ -150,8 +172,6 @@ namespace TileStories.Tests
                 yield return OpenCardAtTheBestOf(Records());
                 yield return HoldAt(1.5f);
                 yield return Print("best_" + pair);
-                // - a wow block needs a card of 6 blocks or fewer (MediaHighlightsRule.CardBlocksForExtra): the painting has more, so its
-                //   print is taken on the card cut to its first 5 blocks (in memory, put back after)
                 var place = Session.Config.pois.First(p => p != null && p.id == Place);
                 var blocks = place.card.blocks.ToList();
                 try
@@ -164,7 +184,6 @@ namespace TileStories.Tests
                     Card.ShowAt(Place, BlockStackBuilder.MediaWowKey + "_animation");
                     yield return CardTestInput.Settle(0.8f);
                     yield return HoldAt(1.5f);
-                    // - ly_best_c2: the mosaic above, then «Explore all», then the wow block
                     var scroll = Card.Sheet.Stack.Scroll;
                     scroll.scrollOffset -= new Vector2(0f, LookOf(BuiltInBlocks.GalleryWow).Root.worldBound.y - LookOf(BuiltInBlocks.GalleryBestOf).Mosaic.worldBound.y);
                     yield return Frames(4);
@@ -185,7 +204,6 @@ namespace TileStories.Tests
             }
         }
 
-        // MD-676: four starred highlights still give 3 tiles (1 big + 2)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_FourHighlights()
         {
@@ -201,7 +219,6 @@ namespace TileStories.Tests
             }
         }
 
-        // m10_b_motion: the ring at 0.0 / 1.5 / 3.0 s, and at 4 s gone with the tiles at rest
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Motion()
         {
@@ -225,7 +242,6 @@ namespace TileStories.Tests
             }
         }
 
-        // Reduce Motion: still covers, no ring, no tag (no print of its own: the still Best of)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_ReduceMotion()
         {

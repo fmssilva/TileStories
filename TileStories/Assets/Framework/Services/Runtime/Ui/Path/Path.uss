@@ -1,4 +1,4 @@
-/* The app's path (NB-79..81, MD-539/540): the path line under a page's title (PathLineView) and the list «Your path history» that grows
+﻿/* The app's path (NB-79..81, MD-539/540): the path line under a page's title (PathLineView) and the list «Your path history» that grows
    down from the head that opened it (PathListView). App tab tokens only. */
 
 /* ---- the path line: one line in the path's ink (a link), the parts' widths set by PathCrumbFitRule ---- */
@@ -40,13 +40,13 @@
     border-top-right-radius: var(--ts-pill-radius);
     border-bottom-left-radius: var(--ts-pill-radius);
     border-bottom-right-radius: var(--ts-pill-radius);
-    background-color: var(--ts-topbar-over-media);
+    background-color: var(--ts-surf-raised-n1-face);
 }
 
 .ts-path--capsule .ts-path__part,
 .ts-path--capsule .ts-path__pill,
 .ts-path--capsule .ts-path__step {
-    color: var(--ts-on-scrim);
+    color: var(--ts-path-ink);
 }
 
 /* ---- the list: the veil under the head, the panel growing from the head's foot (the solid surface, open at its top: one Opaque
@@ -112,5 +112,5 @@
 
 /* the head that opened the list turns Opaque: the panel's own colour, one surface with it (MD-540) */
 .ts-path-open {
-    background-color: var(--ts-panel);
+    background-color: var(--ts-surf-raised-n1-face);
 }

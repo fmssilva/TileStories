@@ -45,7 +45,7 @@ namespace TileStories.Services
             if (el.panel != null) Settle(el);
         }
 
-        public const string ElementClass = "ts-el", HuePrefix = Level + "--hue-", InkPrefix = "ts-ink--";
+        public const string ElementClass = "ts-inked", HuePrefix = Level + "--hue-", InkPrefix = "ts-ink--";
         public const string AccentInk = "accent", GoldInk = "gold", OkHue = "ok", InfoHue = "info", WarnHue = "warn", PathHue = "path";
         public static readonly string[] Hues = { "about", "stories", "media", "play", "visit", "guides", "community", "animate", OkHue, InfoHue, WarnHue, PathHue };
         public static void RoleFace(VisualElement face, UnityEngine.Color? colour) => face.style.backgroundColor = colour.HasValue ? new StyleColor(colour.Value) : new StyleColor(StyleKeyword.Null);

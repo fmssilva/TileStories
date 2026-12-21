@@ -4,19 +4,17 @@ using TileStories.Data;
 
 namespace TileStories.Media
 {
-    // The media kit's values a wall runs with (MD-361, MD-313), pure: each field is this wall's change (media-kit.json > changes) if
-    // set, else the App tab's (app/media.json), else the framework's (MediaKitDefaults). Inherit = "" (a choice), -1 (a number), an empty
-    // list. Columns are clamped 1-6, the full screen commands' seconds 1-3; world_breaks keeps its two values. Where names the layer a
-    // field comes from, for the Editor's greyed «inherits · …» text, so runtime and Editor read one rule.
+    // The media kit's values a wall runs with (MD-361, MD-313), pure: this wall's change (media-kit.json > changes), else the App tab's
+    // (app/media.json), else the framework's (MediaKitDefaults). Inherit = "" (a choice), -1 (a number), an empty list. Columns 1-6,
+    // full screen seconds 1-3; world_breaks keeps two values. Where names a field's layer, for the Editor's greyed «inherits · …» text.
     public static class MediaKitRule
     {
         public const string ThisWall = "this wall", AppTab = "the App tab", Framework = "the framework";
 
-        // Every field, by its path (the Editor rows bind these)
         public static readonly string[] Fields =
         {
             "gallery.subrow", "gallery.single_opens", "gallery.kinds_order", "gallery.filter_bar_look", "gallery.periods.look",
-            "gallery.periods.inner_open", "gallery.world_breaks", "gallery.collapse", "gallery.columns",
+            "gallery.periods.inner_open", "gallery.world_breaks", "gallery.collapse", "gallery.scroll_to_period", "gallery.columns",
             "gallery.autoplay", "gallery.hand_demo",
             "item.leaving", "item.stage_3d", "item.invitations", "item.point_label", "item.full_controls_s", "item.captions", "item.speeds",
             "animate.filter", "animate.view", "animate.plays_first", "animate.scroll_to_list",
@@ -35,6 +33,7 @@ namespace TileStories.Media
             g.periods.inner_open = Pick(wall?.gallery?.periods?.inner_open, app?.gallery?.periods?.inner_open, MediaKitDefaults.PeriodsInnerOpen);
             g.world_breaks = PickBreaks(wall?.gallery?.world_breaks, app?.gallery?.world_breaks);
             g.collapse = Pick(wall?.gallery?.collapse, app?.gallery?.collapse, MediaKitDefaults.Collapse);
+            g.scroll_to_period = Pick(wall?.gallery?.scroll_to_period, app?.gallery?.scroll_to_period, MediaKitDefaults.ScrollToPeriod);
             g.columns = Clamp(PickNumber(wall?.gallery?.columns, app?.gallery?.columns, MediaKitDefaults.Columns));
             g.autoplay = Pick(wall?.gallery?.autoplay, app?.gallery?.autoplay, MediaKitDefaults.Autoplay);
             g.hand_demo = Pick(wall?.gallery?.hand_demo, app?.gallery?.hand_demo, MediaKitDefaults.HandDemo);
@@ -52,15 +51,12 @@ namespace TileStories.Media
             return r;
         }
 
-        // A card block's «Captions on at start» (MD-674): its own "on" · "off", else ("" = As the media kit) the kit's item.captions
         public static bool Captions(string blockValue, MediaKitSettings kit) =>
             (Has(blockValue) ? blockValue : Pick(kit?.item?.captions, null, MediaKitDefaults.Captions)) == MediaKitDefaults.On;
 
-        // A card block's «Speeds» (MD-674): its own preset (narration · wide · off), else ("" = As the media kit) the kit's item.speeds
         public static string Speeds(string blockValue, MediaKitSettings kit) =>
             Has(blockValue) ? blockValue : Pick(kit?.item?.speeds, null, MediaKitDefaults.Speeds);
 
-        // An item field's resolved value by its path ("item.captions", "item.speeds"; any other: "")
         public static string ItemValue(MediaKitSettings s, string field) => field switch
         {
             "item.captions" => s?.item?.captions ?? "",
@@ -70,11 +66,9 @@ namespace TileStories.Media
             _ => "",
         };
 
-        // The layer a field's value comes from: «this wall» · «the App tab» · «the framework»
         public static string Where(AppMediaDocument app, MediaKitDocument kit, string field) =>
             IsSet(kit?.changes, field) ? ThisWall : IsSet(app, field) ? AppTab : Framework;
 
-        // Is the field set in this layer (not inheriting)? An unknown field is never set
         public static bool IsSet(MediaKitSettings s, string field)
         {
             if (s == null) return false;
@@ -89,6 +83,7 @@ namespace TileStories.Media
                 "gallery.periods.inner_open" => Has(g?.periods?.inner_open),
                 "gallery.world_breaks" => (g?.world_breaks?.Length ?? 0) == 2,
                 "gallery.collapse" => Has(g?.collapse),
+                "gallery.scroll_to_period" => Has(g?.scroll_to_period),
                 "gallery.columns" => (g?.columns ?? -1) >= 0,
                 "gallery.autoplay" => Has(g?.autoplay),
                 "gallery.hand_demo" => Has(g?.hand_demo),
@@ -123,7 +118,6 @@ namespace TileStories.Media
         private static List<string> PickList(List<string> wall, List<string> app, IReadOnlyList<string> framework) =>
             ((wall?.Count ?? 0) > 0 ? wall : (app?.Count ?? 0) > 0 ? app : framework).ToList();
 
-        // Two values or inherit (a list of any other length inherits)
         private static float[] PickBreaks(float[] wall, float[] app) =>
             ((wall?.Length ?? 0) == 2 ? wall : (app?.Length ?? 0) == 2 ? app : MediaKitDefaults.WorldBreaks).ToArray();
 

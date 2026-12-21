@@ -12,6 +12,10 @@
 .ts-motif-cartouche .ts-masked { --masked-motif: 3; }
 .ts-masked--scrim { --ts-masked-scrim: var(--ts-scrim-hero); }
 
+.ts-media-letterbox { background-color: var(--ts-video-letterbox); }
+.ts-media-letterbox--soft { background-color: var(--ts-surface-2); }
+.ts-media-stage--solid { background-color: var(--ts-surf-glass-solid); }
+
 .ts-media { width: 100%; }
 .ts-media__frame {
     height: var(--ts-media-height);

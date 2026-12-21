@@ -151,3 +151,4 @@
 .ts-choice--grid .ts-choice__text { align-items: flex-start; }
 .ts-choice--grid .ts-choice__words, .ts-choice--grid .ts-choice__sub { -unity-text-align: upper-left; }
 .ts-choice--grid > .ts-choice__opt { align-items: flex-start; }
+.ts-wave--accent { color: var(--ts-accent-text); }

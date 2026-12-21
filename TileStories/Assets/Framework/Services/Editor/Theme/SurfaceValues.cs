@@ -7,6 +7,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using UnityEngine;
 using TileStories.Services;
 
 namespace TileStories.Editor
@@ -24,7 +25,7 @@ namespace TileStories.Editor
         }
 
         private static readonly Regex Row = new(@"^\|\s*`(--ts-[a-z0-9-]+)`\s*\|\s*[1-4]\s*\|([^|]*)\|(.*)\|\s*$");
-        public const string None = "—";
+        public const string None = "—", Glass = "glass", Solid = "solid";
         private static readonly Regex Px = new(@"\(?(-?[\d]+(?:,\d+)?)\s*px");
         private static readonly Regex Spread = new(@"spread\s*[\u2212-]\s*([\d,]+)\s*px");
         private static readonly Regex Reach = new(@"0\s*\u2192\s*(\d+)\s*%");
@@ -71,6 +72,20 @@ namespace TileStories.Editor
                 var d = DiscMeasure.Match(line);
                 if (d.Success) Measures(cells, d.Groups[1].Value, d.Groups[2].Value);
             }
+            return Glassed(cells);
+        }
+
+        private static List<Cell> Glassed(List<Cell> cells)
+        {
+            foreach (var c in cells.Where(c => c.Text == Glass || c.Text == Solid).ToList())
+            {
+                var tint = cells.FirstOrDefault(x => x.Token == SurfaceRule.GlassTint && x.Style == c.Style && x.Mode == c.Mode);
+                var alpha = cells.FirstOrDefault(x => x.Token == SurfaceRule.GlassA && x.Style == c.Style && x.Mode == c.Mode);
+                if (tint == null || alpha == null || !VolumeRule.TryColour(tint.Text, out var colour))
+                    throw new FormatException(c.Token + ": «" + c.Text + "» needs " + SurfaceRule.GlassTint + " and " + SurfaceRule.GlassA + " in " + c.Style + "/" + c.Mode);
+                float a = c.Text == Glass ? float.Parse(alpha.Text, NumberStyles.Float, CultureInfo.InvariantCulture) : 1f;
+                c.Text = string.Format(CultureInfo.InvariantCulture, "rgba({0},{1},{2},{3})", Mathf.RoundToInt(colour.r * 255f), Mathf.RoundToInt(colour.g * 255f), Mathf.RoundToInt(colour.b * 255f), a);
+            }
             return cells;
         }
 
@@ -80,6 +95,7 @@ namespace TileStories.Editor
             for (int i = 0; i < Looks.Length; i++)
             {
                 if (values[i] == None) continue;
+                if (values[i] == Glass || values[i] == Solid) { cells.Add(new Cell { Token = token, Style = Looks[i].style, Mode = Looks[i].mode, Text = values[i], Kind = TokenKind.Colours }); continue; }
                 if (token.StartsWith(ButtonStateRule.PickPrefix) || token.StartsWith(ComponentPicks.Prefix)) { cells.Add(new Cell { Token = token, Style = Looks[i].style, Mode = Looks[i].mode, Text = values[i], Pick = true }); continue; }
                 if (values[i].StartsWith(LineRule.GradientHead)) Stops(cells, token, i, values[i]);
                 else Add(cells, token, i, values[i], KindOf(values[i]));

@@ -8,23 +8,12 @@ namespace TileStories.Media
     // The gallery's ONE filter (MD-05, 111, 128, 131, 149, 327, 348, 368, 447-449), pure: a set, a kind, a period and an order in; the
     // records out. The item page's list reads it too (CarouselRule.ListFor).
     //   - Kinds: the kinds the set has, in the kit's order (MediaKindsRule.Counts: the one source).
-    //   - Kind: "" = All. Animations is only a kind like the others; a single item stays a tile (single_opens is the page's, U-MD4b).
-    //   - Period: a record fits when its `when` (axis "" = Years, TimeTagRule) fits the period's reading (PeriodBarRule.Reading);
-    //     an era period holds the records whose date (MediaWhenRule.Depicts) lies in that era; a record with no `when` shows only
-    //     under all time.
-    //   - Order: Story = the set's own; Oldest = WallTime's GalleryOrderRule.ByDate; Newest = the dated ones of that, reversed, then the
-    //     undated in the author's order.
-    //   - Summary: the Field-button's words (MD-637, MD-699): Lead = the kind's word (or "All items") and the filtered count; After = the
-    //     period's words, else nothing, on the screen and in the dock alike. The order never enters the words. The formats are words.
-    //   - OnWall: the set's records with a place on the wall (CommonSlotsRule.HasWallPlace, the one reader).
     public static class GalleryFilterRule
     {
         public const string Story = "story", Oldest = "oldest", Newest = "newest";
 
-        // A Timeline needs this many dated records (MD-05)
         public const int TimelineMin = 3;
 
-        // A kind filter needs this many kinds (MD-05)
         public const int KindsMin = 2;
 
         public static List<(string Kind, int Count)> Kinds(MediaSet set, IReadOnlyList<string> kindsOrder) => MediaKindsRule.Counts(set, kindsOrder);
@@ -34,7 +23,6 @@ namespace TileStories.Media
         public static bool HasTimeline(MediaSet set, TimeRule time) =>
             (set?.Items ?? new List<MediaRecord>()).Count(r => r != null && MediaWhenRule.Date(r, time) != "") >= TimelineMin;
 
-        // The set's records the filter lets through, in the filter's order
         public static List<MediaRecord> Apply(MediaSet set, GalleryFilter filter, TimeRule time, int nowYear)
         {
             filter ??= new GalleryFilter();
@@ -48,7 +36,6 @@ namespace TileStories.Media
             return dated.Concat(oldest.Where(r => !Dated(r, time, nowYear))).ToList();
         }
 
-        // Does the record fit the period (null = all time: every record, dated or not)
         public static bool Fits(MediaRecord record, TimeTag period, TimeRule time)
         {
             if (period == null) return true;
@@ -60,7 +47,6 @@ namespace TileStories.Media
             return TimeTagRule.Fits(time, tags, reading);
         }
 
-        // The record is tagged with the era, or its own date (its `when`) lies in it
         private static bool InEra(MediaRecord record, string eraKey, TimeRule time)
         {
             var era = EraRule.Find(time.Eras, eraKey);
@@ -69,14 +55,11 @@ namespace TileStories.Media
             return era != null && date != null && EraRule.SpanOf(era, time.NowYear).Holds(date.Value.Y);
         }
 
-        // The Field-button's words. leadFormat {0} = the kind's word, {1} = the count
         public static (string Lead, string After) Summary(string leadFormat, string kindWord, int count, string periodWords) =>
             (string.Format(leadFormat ?? "{0} {1}", kindWord ?? "", count), periodWords ?? "");
 
-        // The records shown with a place on the wall (MD-702: the low dock counts the items the filter shows, not the whole set)
         public static int OnWall(IEnumerable<MediaRecord> records) => (records ?? new List<MediaRecord>()).Count(CommonSlotsRule.HasWallPlace);
 
-        // No kind and no period: the Field-button's «chosen» ring is off (U-MD4b)
         public static bool IsAll(GalleryFilter filter) => filter == null || (string.IsNullOrEmpty(filter.Kind) && filter.Period == null);
 
         private static bool Dated(MediaRecord r, TimeRule time, int nowYear) => DepictsRule.Of(MediaWhenRule.Source(r, time), nowYear)?.Span != null;

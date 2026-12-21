@@ -218,7 +218,7 @@ namespace TileStories.Services
 
         public TsIconButton AddKind(string words, string icon, Action clicked = null)
         {
-            var kind = new TsIconButton(icon, "glass", "s", clicked) { Label = words, Form = ButtonStateRule.FormChecked };
+            var kind = new TsIconButton(icon, "glass", "s", clicked) { Named = true, Label = words, Form = ButtonStateRule.FormChecked };
             kind.AddToClassList(Block + "__kind");
             _subs.Add(kind);
             _kinds.Add(kind);

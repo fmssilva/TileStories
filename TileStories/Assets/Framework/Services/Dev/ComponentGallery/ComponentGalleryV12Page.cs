@@ -453,7 +453,7 @@ namespace TileStories.DevTools
                 ("focus", () => new TsIconButton("film") { ShowFocus = true }), ("disabled", () => Off(new TsIconButton("film"))),
                 ("role-story", () => new TsIconButton("film") { Role = "story" }), ("tone-danger", () => new TsIconButton("film") { Tone = "danger" }),
                 ("size-s", () => new TsIconButton("film", "glass", "s")), ("size-l", () => new TsIconButton("film", "glass", "l")),
-                ("label", () => new TsIconButton("tour") { Label = "Tour" }), ("status", () => new TsIconButton("ar") { Status = "ok" }),
+                ("label", () => new TsIconButton("tour") { Named = true, Label = "Tour" }), ("status", () => new TsIconButton("ar") { Status = "ok" }),
             };
             for (int i = 0; i < discs.Length; i++)
             {

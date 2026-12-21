@@ -13,10 +13,8 @@ namespace TileStories.Media
     public sealed class PanoramaPiece
     {
         public const string Block = "md-pano";
-        // the stage's aspect: a theme row (U-CL A5)
         public const string AspectToken = "--ts-media-pano-aspect";
         private const float EaseShare = 0.25f;
-        // A sensor reading that moved the view by less than this is noise: no new frame (PanoramaBlockView's own)
         private const float SensorNoiseDegrees = 0.05f;
         private const long SensorMs = 33;
 
@@ -25,7 +23,7 @@ namespace TileStories.Media
         public VisualElement Surface { get; }
         public VisualElement Points { get; }
         public TsPanel PlanTile { get; }
-        public MiniPlanView Plan { get; }
+        public TsMiniPlan Plan { get; }
         public PreviewSurface Gestures { get; }
         public List<TsPointMarker> Markers { get; } = new();
         public PanoramaViewState State { get; private set; }
@@ -36,7 +34,6 @@ namespace TileStories.Media
         public bool IsFollowingSensor { get; private set; }
         public bool ShowsPanorama { get; private set; }
 
-        // A point tapped (its address, p:<id>); a path point tapped (the view it goes to, its record id)
         public event Action<string> PointTapped;
         public event Action<string> PathTapped;
 
@@ -49,7 +46,6 @@ namespace TileStories.Media
         private float _width, _tallest;
         private bool _cover, _attitudeBegun;
 
-        // `set`: the open set (a point to another view of the record's group takes the path form); `find`: a record by id
         public PanoramaPiece(ICardPreview preview, MediaRecord record, MediaSet set, Func<string, MediaRecord> find, WordAt at)
         {
             _preview = preview;
@@ -69,9 +65,9 @@ namespace TileStories.Media
             Root.Add(Points);
             PlanTile = new TsPanel("glass") { name = "plan-tile", pickingMode = PickingMode.Ignore };
             PlanTile.AddToClassList(Block + "__plan");
-            Plan = new MiniPlanView();
+            Plan = new TsMiniPlan();
+            Plan.AddToClassList("md-plan");
             PlanTile.Add(Plan);
-            // - a picture, not a key: a drag starts on it too
             PlanTile.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
             Root.Add(PlanTile);
 
@@ -123,13 +119,11 @@ namespace TileStories.Media
 
         public void Cover(float width, float height) { _cover = true; _width = width; _tallest = height; Size(); }
 
-        // The chosen point ("" none): its marker ringed
         public void Choose(string address)
         {
             for (int i = 0; i < _points.Count; i++) Markers[i].Chosen = _points[i].Address == address;
         }
 
-        // Turn with the phone (MD-345): the phone's turning moves the view, anchored where the view is now; off: the drag again
         public void UseGyro(bool on)
         {
             if (on == GyroOn) return;
@@ -147,7 +141,6 @@ namespace TileStories.Media
             EndAttitude();
         }
 
-        // Read the phone's attitude and turn the view to it; true when the view moved (the timer calls it; a test may too)
         public bool PollAttitude()
         {
             var attitude = Quaternion.identity;
@@ -167,7 +160,6 @@ namespace TileStories.Media
             return true;
         }
 
-        // The page leaves: the sensor off, the slot goes back
         public void Leave()
         {
             _ease?.Pause();
@@ -208,7 +200,7 @@ namespace TileStories.Media
         private void Refresh()
         {
             ShowsPanorama = IsReady && Slot.Texture != null;
-            Surface.style.backgroundImage = ShowsPanorama ? new StyleBackground(Background.FromRenderTexture(Slot.Texture)) : StyleKeyword.Null;
+            TsMediaFrame.Show(Surface, ShowsPanorama ? new StyleBackground(Background.FromRenderTexture(Slot.Texture)) : StyleKeyword.Null);
             if (ShowsPanorama) Render();
             else PlaceAll();
         }
@@ -223,10 +215,9 @@ namespace TileStories.Media
             PlaceAll();
         }
 
-        // The points on the window and the cone on the plan, for the view now
         private void PlaceAll()
         {
-            Plan.Show(Record?.panorama?.north ?? 0f, State.Yaw, State.Fov);
+            Plan.Show(PanoramaPlanRule.Cone(Record?.panorama?.north ?? 0f, State.Yaw, State.Fov));
             var size = Root.contentRect.size;
             if (!(size.x > 0f) || !(size.y > 0f)) return;
             for (int i = 0; i < _points.Count; i++)

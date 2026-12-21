@@ -153,7 +153,7 @@ namespace TileStories.DevTools
 
         public bool WriteRects;
 
-        private static string Rects(VisualElement root, float scale)
+        public static string Rects(VisualElement root, float scale)
         {
             var sb = new System.Text.StringBuilder("[");
             bool first = true;

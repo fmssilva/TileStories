@@ -62,6 +62,7 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "navbar-body")]
         [EditorRow(Prefix + "filters-body")]
         [EditorRow(Prefix + "filters-inner")]
+        [EditorRow(Prefix + "page-panel")]
         [EditorRow(Prefix + "subrow-body")]
         [EditorRow(Prefix + "subrow-well")]
         [EditorRow(Prefix + "subrow-day")]

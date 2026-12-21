@@ -1,18 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
-using TileStories.Services;
-
-namespace TileStories.Media
+namespace TileStories.Services
 {
-    // A 360's mini-plan (MD-14, 472): a compass tile, north up.
-    // The view cone from PanoramaPlanRule.Cone, the viewer's dot in the middle; no plan picture yet (MD-472).
-    public sealed class MiniPlanView : VisualElement
+    // A 360's mini-plan (MD-14, 472; kit since U-CL-PROP-MEDIA, G-P): a compass tile, north up, its ring, view cone and viewer's dot
+    // painted from the theme's --ts-media-plan-* rows; the cone is given (a domain rule computes it); no plan picture yet (MD-472).
+    public sealed class TsMiniPlan : VisualElement
     {
-        public const string Block = "md-plan";
-        // The arc's points per 90 degrees of cone
+        public const string Block = "ts-mini-plan";
         private const int StepsPerQuarter = 8;
-        // the drawing's theme rows (U-CL A5: the shared set; the colours per look, read on the element)
         public const string LineToken = "--ts-media-plan-line", ConeToken = "--ts-media-plan-cone", DotToken = "--ts-media-plan-dot";
         public const string RingToken = "--ts-media-plan-ring", DotSizeToken = "--ts-media-plan-dot-size", ConeAlphaToken = "--ts-media-plan-cone-alpha";
 
@@ -21,7 +17,7 @@ namespace TileStories.Media
         private Color _line = Color.clear, _cone = Color.clear, _dot = Color.clear;
         private float _ring = 1f, _dotSize = 4f, _coneAlpha = 1f;
 
-        public MiniPlanView()
+        public TsMiniPlan()
         {
             name = "mini-plan";
             AddToClassList(Block);
@@ -30,14 +26,12 @@ namespace TileStories.Media
             RegisterCallback<CustomStyleResolvedEvent>(_ => Restyled());
         }
 
-        // The cone for the picture's north, the view's yaw and field of view
-        public void Show(float northDeg, float yawDeg, float fovDeg)
+        public void Show((float From, float To) cone)
         {
-            Cone = PanoramaPlanRule.Cone(northDeg, yawDeg, fovDeg);
+            Cone = cone;
             MarkDirtyRepaint();
         }
 
-        // The cone as a polygon on a tile: the centre, then its arc from `from` to `to` clockwise (bearings from north, up), at `radius`
         public static List<Vector2> ConePolygon(float fromDeg, float toDeg, Vector2 centre, float radius)
         {
             float span = Mathf.Repeat(toDeg - fromDeg, 360f);
@@ -47,7 +41,6 @@ namespace TileStories.Media
             return points;
         }
 
-        // A bearing (degrees from north, clockwise) at `radius` from `centre`, y down
         public static Vector2 At(Vector2 centre, float radius, float bearingDeg)
         {
             float b = bearingDeg * Mathf.Deg2Rad;
@@ -60,7 +53,6 @@ namespace TileStories.Media
             MarkDirtyRepaint();
         }
 
-        // The look's colours (the accent, per look) and the shared sizes, read again at each drawing
         private void ReadTheme()
         {
             if (ThemeController.TryResolverFor(this, out var theme))
@@ -82,7 +74,6 @@ namespace TileStories.Media
             var centre = rect.center;
             float radius = Mathf.Min(rect.width, rect.height) * 0.5f - _ring;
             var paint = context.painter2D;
-            // - the cone, under the ring
             var polygon = ConePolygon(Cone.From, Cone.To, centre, radius);
             paint.fillColor = new Color(_cone.r, _cone.g, _cone.b, _cone.a * _coneAlpha);
             paint.BeginPath();
@@ -90,7 +81,6 @@ namespace TileStories.Media
             for (int i = 1; i < polygon.Count; i++) paint.LineTo(polygon[i]);
             paint.ClosePath();
             paint.Fill();
-            // - the ring and north's tick
             paint.strokeColor = _line;
             paint.lineWidth = _ring;
             paint.BeginPath();
@@ -100,7 +90,6 @@ namespace TileStories.Media
             paint.MoveTo(At(centre, radius, 0f));
             paint.LineTo(At(centre, radius - _dotSize, 0f));
             paint.Stroke();
-            // - the viewer
             paint.fillColor = _dot;
             paint.BeginPath();
             paint.Arc(centre, _dotSize * 0.5f, 0f, 360f);

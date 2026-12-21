@@ -10,15 +10,12 @@ namespace TileStories.Media
     // An audio item's picture on the page (md-04): the Effect's disc, rings and bars, or the author's picture.
     // AudioPictureRule picks it (MD-102, 324, 558, 562): Effect = a disc (preview.image, else the theme's material) in three rings, the
     // voice's bars (TsVoiceWave) under it, rings and bars moving with the voice while it plays (Reduce Motion: still); Image = picture[0];
-    // Carousel = the chapter's picture and its dots; Video = a silent loop of picture[0] (the card's video owner's muted loop, PlayLoop).
-    // It owns no player: the page hands it the time and whether the voice plays each tick.
     public sealed class AudioPiece
     {
         public const string Block = "md-audio";
 
         public VisualElement Root { get; }
         public AudioPictureRule.Picture Kind { get; }
-        // Effect: the kit's picture (TsIllustration effect, AT-184), its disc and rings (the innermost first)
         public TsIllustration Effect { get; private set; }
         public VisualElement Disc => Effect?.Disc;
         public List<VisualElement> RingList => Effect?.Rings ?? new List<VisualElement>();
@@ -40,14 +37,13 @@ namespace TileStories.Media
             Root = new VisualElement { name = "audio" };
             Root.AddToClassList(Block);
             Root.AddToClassList(Block + "--" + Kind.ToString().ToLowerInvariant());
+            Root.AddToClassList(Kind == AudioPictureRule.Picture.Effect ? TsMediaFrame.LetterboxSoft : TsMediaFrame.Letterbox);
             if (Kind == AudioPictureRule.Picture.Effect) DrawEffect();
             else DrawPicture();
         }
 
-        // The silent video's clip (Video only, else "")
         public string LoopClip => Kind == AudioPictureRule.Picture.Video ? AudioPictureRule.PictureAt(_record, 0f) : "";
 
-        // One tick: `time` into the audio, whether its voice plays, the silent loop's frame (null: none yet), Reduce Motion
         public void Show(float time, bool playing, Texture loop, bool reduced, float dt)
         {
             if (Kind == AudioPictureRule.Picture.Effect)
@@ -59,8 +55,7 @@ namespace TileStories.Media
                 for (int i = 0; i < RingList.Count; i++)
                 {
                     float level = moves ? TsVoiceWave.Level(_clock + i * 0.21f) : 0f;
-                    float scale = 1f + 0.06f * (i + 1) * level;
-                    RingList[i].style.scale = new Scale(new Vector3(scale, scale, 1f));
+                    TsVoiceWave.Pulse(RingList[i], level, 0.06f * (i + 1));
                 }
                 return;
             }
@@ -70,7 +65,7 @@ namespace TileStories.Media
                 if (index != Shown)
                 {
                     Shown = index;
-                    Picture.style.backgroundImage = _load(AudioPictureRule.PictureAt(_record, time));
+                    TsMediaFrame.Show(Picture, _load(AudioPictureRule.PictureAt(_record, time)));
                     Dots.At = index;
                 }
             }
@@ -81,7 +76,6 @@ namespace TileStories.Media
             }
         }
 
-        // Full (md-23): over the whole page, cropped to fill it
         public void Cover(float width, float height)
         {
             if (!(width > 0f) || !(height > 0f)) return;
@@ -105,6 +99,7 @@ namespace TileStories.Media
             Root.Add(Effect);
             Wave = new TsVoiceWave { name = "wave", pickingMode = PickingMode.Ignore };
             Wave.AddToClassList(Block + "__wave");
+            Wave.AddToClassList(TsVoiceWave.AccentClass);
             Root.Add(Wave);
         }
 
@@ -112,7 +107,7 @@ namespace TileStories.Media
         {
             Picture = new VisualElement { name = "picture", pickingMode = PickingMode.Ignore };
             Picture.AddToClassList(Block + "__picture");
-            if (Kind != AudioPictureRule.Picture.Video) Picture.style.backgroundImage = _load(AudioPictureRule.PictureAt(_record, 0f));
+            if (Kind != AudioPictureRule.Picture.Video) TsMediaFrame.Show(Picture, _load(AudioPictureRule.PictureAt(_record, 0f)));
             Root.Add(Picture);
             if (Kind == AudioPictureRule.Picture.Video)
             {

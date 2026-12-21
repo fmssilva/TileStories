@@ -21,7 +21,7 @@ namespace TileStories.Media
         public TsScroll Scroll { get; }
         public TsText Overline { get; }
         public VisualElement Top { get; }
-        public TsPanel Panel { get; }
+        public TsFilterPanel Panel { get; }
         public GalleryBar Bar { get; private set; } = GalleryBar.Open;
         public TsTopBar Pinned { get; }
         public TsVeil Veil { get; }
@@ -84,10 +84,10 @@ namespace TileStories.Media
             Top = new VisualElement { name = "top" };
             Line = new VisualElement { name = "line" };
             Line.AddToClassList(Block + "__line");
-            Views = new TsSegmented(new[] { AppWords.Get("md_gal_grid"), AppWords.Get("md_gal_timeline") }, 0, "auto") { Size = "compact", name = "views" };
+            Views = new TsSegmented(new[] { AppWords.Get("md_gal_grid"), AppWords.Get("md_gal_timeline") }, 0, "auto") { name = "views" };
             Views.AddToClassList(Block + "__views");
             Views.Picked += _ => Refresh();
-            Field = new TsField("button") { Size = "compact", name = "field" };
+            Field = new TsField("button") { name = "field" };
             Field.AddToClassList(Block + "__field");
             Field.Clicked += () =>
             {
@@ -100,11 +100,9 @@ namespace TileStories.Media
             Filters = new GalleryFilterBar();
             Filters.Root.style.display = DisplayStyle.None;
             Filters.Picked += Pick;
-            Filters.Closed += CloseFilters;
             Top.Add(Filters.Root);
             Scroll.Add(Top);
-            Panel = new TsPanel("solid") { name = "panel" };
-            Panel.AddToClassList(Block + "__panel");
+            Panel = new TsFilterPanel("", CloseFilters) { name = "panel", Titled = false };
 
             Grid = new TsMediaGrid { name = "grid" };
             Grid.AddToClassList(Block + "__grid");
@@ -336,6 +334,15 @@ namespace TileStories.Media
             Grid.schedule.Execute(() => Grid.RemoveFromClassList(Block + "__grid--swap"));
         }
 
+        private bool ScrollToPeriodOn
+        {
+            get
+            {
+                string on = _media?.Settings?.gallery?.scroll_to_period ?? "";
+                return (on == "" ? MediaKitDefaults.ScrollToPeriod : on) == MediaKitDefaults.On;
+            }
+        }
+
         private bool CollapseOn
         {
             get
@@ -409,7 +416,8 @@ namespace TileStories.Media
                 if (head.parent != Dock.FilterRow) Dock.FilterRow.Add(head);
                 if (FiltersOpen)
                 {
-                    Panel.Add(Filters.Root);
+                    Panel.SetHead();
+                    Panel.SetBody(Filters.Root);
                     Top.Insert(0, Panel);
                     return;
                 }
@@ -420,8 +428,8 @@ namespace TileStories.Media
             StripHead.RemoveFromHierarchy();
             if (FiltersOpen)
             {
-                Panel.Add(Line);
-                Panel.Add(Filters.Root);
+                Panel.SetHead(Line);
+                Panel.SetBody(Filters.Root);
             }
             else
             {
@@ -445,13 +453,14 @@ namespace TileStories.Media
             Filters.Show(set, filter, time, kit.kinds_order, cta, shown, (string.IsNullOrEmpty(kit.periods?.inner_open) ? MediaKitDefaults.PeriodsInnerOpen : kit.periods.inner_open) == "open",
                 string.IsNullOrEmpty(kit.filter_bar_look) ? MediaKitDefaults.FilterBarLook : kit.filter_bar_look,
                 string.IsNullOrEmpty(kit.periods?.look) ? MediaKitDefaults.PeriodsLook : kit.periods.look);
+            Panel.SetFoot(Filters.Order, Filters.ShownWords);
         }
 
         private void Pick(GalleryFilter next)
         {
             var was = _media.State.Filter;
             var time = _time?.Invoke();
-            if (TimelineShown && !InStrip && next?.Period != null && !SamePeriod(was?.Period, next.Period))
+            if (TimelineShown && !InStrip && ScrollToPeriodOn && next?.Period != null && !SamePeriod(was?.Period, next.Period))
             {
                 CloseFilters();
                 Timeline.Choose(next.Period);

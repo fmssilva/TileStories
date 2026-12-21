@@ -8,6 +8,7 @@ namespace TileStories.Services
     public partial class TsMediaFrame : VisualElement
     {
         public const string Block = "ts-media";
+        public const string Letterbox = Block + "-letterbox", LetterboxSoft = Letterbox + "--soft", StageSolid = Block + "-stage--solid";
 
         private readonly VisualElement _frame = new() { name = "frame" };
         private readonly TsMaskedImage _picture = new() { name = "picture" };
@@ -74,6 +75,10 @@ namespace TileStories.Services
                 return _fill;
             }
         }
+
+        public static void Show(VisualElement part, StyleBackground picture) => part.style.backgroundImage = picture;
+
+        public static void Through(VisualElement part, float shown) => part.style.opacity = Mathf.Clamp01(shown);
 
         public static readonly string[] ThumbRadii = { "m", "s", "round" };
 

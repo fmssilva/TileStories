@@ -12,10 +12,6 @@ namespace TileStories.Media
     // The item page's panel (md-09, md-16, md-07, md-17; MD-475, 484, 554, 569): a glass panel under the plate with its grabber and the
     // Chevron ⌄ (Primary) that lowers it to its head (Peek) and raises it back (Half), then in one scroll: the first line («Photo · 1662»,
     // only while the head shows the path: else the head says it, NB-95), the record's caption and credit, «In this picture · N» with one
-    // row per point (the chosen one raised as a card: «2 of 2», its name, its words, its link as a Picture link), and the invitations
-    // (InviteBlocksRule: the animations' eyebrow, On its tiles, Make it yours). Coming soon puts the Empty state there instead. One inset
-    // at its foot (MD-569). The record's About blocks show under its credit, drawn by the card's views (MD-579, AppMediaHost). Plain C#:
-    // the page adds Root.
     public sealed class MediaItemPanel
     {
         public const string Block = "md-panel";
@@ -24,7 +20,7 @@ namespace TileStories.Media
         public VisualElement Grabber { get; }
         public TsChevron Chevron { get; }
         public ScrollView Scroll { get; }
-        public Label FirstLine { get; }
+        public TsText FirstLine { get; }
         public TsText Group { get; }
         public TsText Heading { get; }
         public TsText Caption { get; }
@@ -32,7 +28,6 @@ namespace TileStories.Media
         public VisualElement CreditRow { get; }
         public TsText Credit { get; }
         private string _caption = "";
-        // The record's About blocks (MD-579): drawn into it by the card's views (AppMediaHost); empty = caption and credit alone
         public VisualElement About { get; }
         public VisualElement Points { get; }
         public TsText PointsTitle { get; }
@@ -50,7 +45,6 @@ namespace TileStories.Media
         public TsText AnimationsTitle { get; }
         public List<TsListRow> AnimationRows { get; } = new();
         public Stop Stop { get; private set; } = Stop.Half;
-        // A 3D's chosen part or tour stop (md-05 parts and tour): its card under the first line; the model's parts listed
         public VisualElement Feature { get; }
         public VisualElement PartsList { get; }
         public List<TsListRow> PartRows { get; } = new();
@@ -58,20 +52,16 @@ namespace TileStories.Media
         public event Action<string> EntryTapped;
         public event Action<Stop> StopChosen;
         public event Action<string> Invited;
-        // A point's picture link was tapped: its opens (the page follows it through MediaService, MD-523)
         public event Action<string> LinkTapped;
-        // A transcript line was tapped: its start in seconds (the page seeks there, MD-11)
         public event Action<float> LineTapped;
-        // A row of Watch it come alive was tapped (its index in the list)
         public event Action<int> AnimationTapped;
-        // A part's own model opened (its show path), a part row tapped (its id), the tour stepped (-1, +1)
         public event Action<string> PartOpened;
         public event Action<string> PartTapped;
         public event Action<int> StopStepped;
 
         public MediaItemPanel()
         {
-            Root = new TsPanel("glass") { name = "md-panel" };
+            Root = new TsPanel("glass") { name = "md-panel", Pick = ComponentPicks.PagePanel };
             Root.AddToClassList(Block);
             Grabber = new TsGrabber(Toggle);
             Grabber.AddToClassList(Block + "__grabber");
@@ -79,13 +69,12 @@ namespace TileStories.Media
             Chevron = new TsChevron(TsChevron.Down, TsChevron.Primary, Toggle) { name = "chevron" };
             Chevron.AddToClassList(Block + "__chevron");
             Root.Add(Chevron);
-            Scroll = new ScrollView(ScrollViewMode.Vertical)
-            {
-                name = "scroll", verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden,
-            };
+            var scroll = new TsScroll(ScrollViewMode.Vertical) { name = "scroll" };
+            scroll.MaskFade(scroll.contentContainer, TsScroll.Mask.Edges);
+            Scroll = scroll;
             Scroll.AddToClassList(Block + "__scroll");
             Root.Add(Scroll);
-            FirstLine = new Label { name = "first-line", pickingMode = PickingMode.Ignore };
+            FirstLine = new TsText("", "caption") { name = "first-line", pickingMode = PickingMode.Ignore };
             FirstLine.AddToClassList(Block + "__first");
             Scroll.Add(FirstLine);
             Group = new TsText("", "eyebrow") { name = "group", pickingMode = PickingMode.Ignore };
@@ -111,8 +100,7 @@ namespace TileStories.Media
             CaptionPoint.RegisterCallback<GeometryChangedEvent>(_ => IndentCaption());
             captionRow.Add(Caption);
             captionRow.Add(CaptionPoint);
-            Credit = new TsText("", "caption") { name = "credit", pickingMode = PickingMode.Ignore };
-            Credit.AddToClassList(Block + "__info-words--strong");
+            Credit = new TsText("", "caption") { name = "credit", pickingMode = PickingMode.Ignore, Lead = true };
             CreditRow = InfoRow(Credit);
             CreditRow.name = "credit-row";
             Scroll.Add(CreditRow);
@@ -149,7 +137,6 @@ namespace TileStories.Media
             Scroll.Add(Invites);
         }
 
-        // The panel at `stop` (Peek: its head only; anything else: open)
         public void UseStop(Stop stop)
         {
             Stop = stop == Stop.Peek || stop == Stop.Dismissed ? Stop.Peek : Stop.Half;
@@ -157,7 +144,6 @@ namespace TileStories.Media
             Chevron.Direction = Stop == Stop.Peek ? TsChevron.Up : TsChevron.Down;
         }
 
-        // The record's words: its first line ("" hides it), caption and credit in the visitor's language
         public void ShowWords(MediaRecord record, string firstLine)
         {
             FirstLine.text = firstLine ?? "";
@@ -169,33 +155,29 @@ namespace TileStories.Media
             CreditRow.style.display = Credit.style.display;
         }
 
-        // A 360's «{group} · n of N» ("" hides it)
         public void ShowGroup(string words) => Words(Group, words);
 
-        // The panel's title line under the group (md-06: the view's name; "" hides it)
         public void ShowHeading(string words) => Words(Heading, words);
 
-        // An ⓘ line of the panel (md-04, md-06 credit; md-17 «The link came from»): the info glyph, then its words in order
         public static VisualElement InfoRow(params TsText[] words)
         {
             var row = new VisualElement { pickingMode = PickingMode.Ignore };
             row.AddToClassList(Block + "__info");
-            row.Add(new TsIcon("info") { pickingMode = PickingMode.Ignore });
+            var icon = new TsIcon("info") { pickingMode = PickingMode.Ignore };
+            icon.AddToClassList(TsText.QuietClass);
+            row.Add(icon);
             foreach (var w in words)
             {
                 w.AddToClassList(Block + "__info-words");
-                // - the words after the first keep a word's gap from it (md-17: «The link came from  The royal procession · 2»)
                 if (row.childCount > 1) w.AddToClassList(Block + "__info-words--next");
                 row.Add(w);
             }
             return row;
         }
 
-        // md-06: ① sits at the start of the caption's first line and the words wrap under it (TextCore's space tag holds its place)
         private void IndentCaption()
         {
             bool point = CaptionPoint.style.display != DisplayStyle.None && _caption != "";
-            // - the disc, not its touch target, opens the line (a chip here, no tap): the target's spare room steps out to the left
             var disc = CaptionPoint.Q(className: TsPointMarker.Block + "__disc");
             float width = CaptionPoint.resolvedStyle.width, face = disc != null ? disc.resolvedStyle.width : width, gap = CaptionPoint.resolvedStyle.marginRight;
             bool sized = face > 0f && !float.IsNaN(face) && width > 0f && !float.IsNaN(width);
@@ -206,8 +188,6 @@ namespace TileStories.Media
             if (line > 0f) CaptionPoint.style.top = Mathf.Round((line - CaptionPoint.resolvedStyle.height) / 2f);
         }
 
-        // «In this picture · N»: one row per point, the chosen one raised. `picture` crops each row's thumb; `link` names a point's target.
-        // `listed` false (md-06 at rest, MD-631): no list, the caption opens on the first point's (1) chip instead
         public void ShowPoints(MediaRecord record, string chosen, Texture2D picture, Func<string, (string Tag, string Words, Texture2D Thumb)> link,
             bool listed = true)
         {
@@ -231,7 +211,6 @@ namespace TileStories.Media
             }
         }
 
-        // A chosen part (null: none): "PART - 1580S", its name, its text, "Open as its own model" when it opens one
         public void ShowPart(MediaPart part, string when, string opens)
         {
             Feature.Clear();
@@ -245,7 +224,6 @@ namespace TileStories.Media
                 Feature.Add(new TsButton(AppWords.Get("md_part_opens"), "outline", "m", () => PartOpened?.Invoke(opens)) { name = "part-opens", Icon = "turn3d" });
         }
 
-        // A tour stop (index -1: none): "Stop n of N" between its chevrons, its words
         public void ShowStop(int index, int count, string text)
         {
             Feature.Clear();
@@ -262,7 +240,6 @@ namespace TileStories.Media
             if (!string.IsNullOrEmpty(text)) Feature.Add(new TsText(text, "body") { name = "stop-text", pickingMode = PickingMode.Ignore });
         }
 
-        // "On the model - N" (MD-485): a List row per part, its number and the lupe; the chosen one marked
         public void ShowParts(IReadOnlyList<MediaPart> parts, string chosen)
         {
             foreach (var r in PartRows) r.RemoveFromHierarchy();
@@ -285,7 +262,6 @@ namespace TileStories.Media
             }
         }
 
-        // The invitations under the words (InviteBlocksRule ids, in order)
         public void ShowInvites(IReadOnlyList<InviteBlocksRule.Invite> invites, Texture2D picture)
         {
             Invites.Clear();
@@ -303,7 +279,6 @@ namespace TileStories.Media
             }
         }
 
-        // Coming soon (md-17): the Empty state in place of the words; its buttons are the page's
         public TsEmptyState ShowSoon(string title, string line)
         {
             FirstLine.style.display = DisplayStyle.None;
@@ -314,19 +289,13 @@ namespace TileStories.Media
             return Soon;
         }
 
-        // Bring the chosen point's list into view: from the list's head
         public void Reveal(int index)
         {
-            // - md-16: the list reads from its head («In this picture · n»), the rows before the raised one above it
             if (index >= 0 && index < Entries.Count) Scroll.scrollOffset = new Vector2(0f, Points.layout.y);
         }
 
-        // The time kinds' chapter line (CHAPTER 2 OF 4 \u00b7 THE SQUARE; "" hides it)
         public void ShowChapter(string words) => Words(Chapter, words);
 
-        // The transcript (md-04, MD-11): its title, the chapter's name, the chapter's lines; the lit line follows the time (TsReadAlong
-        // on it, its words lit as said); a tap on a line seeks there. `on` false hides it (Words off). While it shows, the credit ("Read
-        // by...") closes the panel, after the invitations, as md-04 prints it (MD-631): never above the lines, where following them cuts it
         public void ShowTranscript(bool on, string title, string heading, IReadOnlyList<VttRule.Cue> cues)
         {
             bool shown = on && cues != null && cues.Count > 0;
@@ -342,7 +311,7 @@ namespace TileStories.Media
             foreach (var cue in cues)
             {
                 float start = cue.Start;
-                var line = new TsText(cue.Text, "body") { name = "line-" + (Lines.Count + 1) };
+                var line = new TsText(cue.Text, "body") { name = "line-" + (Lines.Count + 1), Quiet = true };
                 line.AddToClassList(Block + "__line");
                 line.RegisterCallback<ClickEvent>(_ => LineTapped?.Invoke(start));
                 Transcript.Add(line);
@@ -350,13 +319,11 @@ namespace TileStories.Media
             }
         }
 
-        // The lines said so far (md-04): the chapter's lines up to `last` show, the later ones wait (-1: none yet)
         public void ShowLinesTo(int last)
         {
             for (int i = 0; i < Lines.Count; i++) Lines[i].style.display = i <= last ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        // Light line `index` (-1: none): the read-along lights it whole on its band (md-04)
         public void LightLine(int index)
         {
             if (index != LitLine)
@@ -364,17 +331,18 @@ namespace TileStories.Media
                 if (LitLine >= 0 && LitLine < Lines.Count)
                 {
                     Lines[LitLine].RemoveFromClassList(Block + "__line--lit");
+                    Lines[LitLine].Quiet = true;
                     TsReadAlong.Of(Lines[LitLine])?.Clear();
                 }
                 LitLine = index;
                 if (index >= 0 && index < Lines.Count)
                 {
                     Lines[index].AddToClassList(Block + "__line--lit");
+                    Lines[index].Quiet = false;
                     _follow = true;
                 }
             }
             if (index < 0 || index >= Lines.Count) return;
-            // - the lit line in sight (md-04): once per new line, when laid out, the panel follows it down if it falls under the fold
             var lit = Lines[index];
             float bottom = lit.worldBound.yMax, fold = Scroll.contentViewport.worldBound.yMax;
             if (_follow && lit.panel != null && !float.IsNaN(bottom) && lit.layout.height > 0f)
@@ -386,12 +354,9 @@ namespace TileStories.Media
             if (along == null) return;
             along.Mode = ReadAlongBandRule.Mode.Sentence;
             int count = Mathf.Max(1, (Lines[index].Words ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Length);
-            // - md-04: the line being said lit whole, on its band (the head at its end)
             along.Pose(count);
         }
 
-        // Watch it come alive \u00b7 N (md-08; MD-138, 154): one row per animation over the item -- its thumb, its name, its line
-        // (0:20 \u00b7 loops), its words when expanded; the playing row marked (Chosen), its progress under it, pause in the accent
         public void ShowAnimations(IReadOnlyList<(string Name, string Line, string About, Texture2D Thumb)> rows)
         {
             foreach (var r in AnimationRows) r.RemoveFromHierarchy();
@@ -411,7 +376,6 @@ namespace TileStories.Media
             }
         }
 
-        // The playing row (-1 none) and how far it played; `play` = its key's tap, `expand` = its chevron's
         public void MarkAnimation(int playing, float progress, bool paused, Action<int> play, Action<int> expand)
         {
             for (int i = 0; i < AnimationRows.Count; i++)
@@ -437,7 +401,6 @@ namespace TileStories.Media
             }
         }
 
-        // Scroll to Watch it come alive over `ms` (MD-153: a 300 ms ease; 0 = at once)
         public void RevealAnimations(long ms)
         {
             if (Animations.style.display == DisplayStyle.None) return;
@@ -476,7 +439,6 @@ namespace TileStories.Media
             t.style.display = string.IsNullOrEmpty(words) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
-        // A 360's point crops its thumb round its direction on the picture (MediaPointRule.UvOf); the rest their box
         private static Rect BoxOf(MediaPoint point, MediaPointRule.Home home)
         {
             if (MediaPointRule.Where(point, home) != MediaPointRule.Place.Direction) return MediaPointRule.RectOf(point);
@@ -485,7 +447,6 @@ namespace TileStories.Media
             return new Rect(Mathf.Clamp(uv.x - w / 2f, 0f, 1f - w), Mathf.Clamp(uv.y - h / 2f, 0f, 1f - h), w, h);
         }
 
-        // A 360 point's thumb: this share of the picture's height round its direction, square on the 2:1 picture
         private const float ThumbShare = 0.25f, EquirectAspect = 2f;
 
         private VisualElement Row(MediaPoint point, int index, Texture2D picture, Rect box)
@@ -533,13 +494,12 @@ namespace TileStories.Media
 
         private VisualElement Card(string id, Texture2D picture, string eyebrow, string line, string icon, bool cta)
         {
-            // - md-04: the kit's glass panel (the wall shows through, its edge drawn); the record's picture as its thumb, none without one
             var card = new TsPanel("glass") { name = "invite-" + id };
             card.AddToClassList(Block + "__invite");
             var thumb = new VisualElement { name = "thumb", pickingMode = PickingMode.Ignore };
             thumb.AddToClassList(Block + "__invite-thumb");
             TsMediaFrame.Thumb(thumb, "m", false);
-            if (picture != null) thumb.style.backgroundImage = picture;
+            if (picture != null) TsMediaFrame.Show(thumb, picture);
             else thumb.style.display = DisplayStyle.None;
             card.Add(thumb);
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -551,14 +511,13 @@ namespace TileStories.Media
             return card;
         }
 
-        // A round crop of the picture round a point's box
         private static VisualElement Thumb(Texture2D picture, Rect box)
         {
             var thumb = new VisualElement { pickingMode = PickingMode.Ignore };
             thumb.AddToClassList(Block + "__thumb");
             TsMediaFrame.Thumb(thumb, "round");
             if (picture == null || box.width <= 0f || box.height <= 0f) return thumb;
-            thumb.style.backgroundImage = picture;
+            TsMediaFrame.Show(thumb, picture);
             thumb.style.backgroundSize = new BackgroundSize(Length.Percent(100f / box.width), Length.Percent(100f / box.height));
             thumb.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Left, Length.Percent(box.width >= 1f ? 0f : box.x / (1f - box.width) * 100f));
             thumb.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Top, Length.Percent(box.height >= 1f ? 0f : box.y / (1f - box.height) * 100f));

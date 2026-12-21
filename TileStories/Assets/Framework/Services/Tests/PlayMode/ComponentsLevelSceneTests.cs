@@ -73,6 +73,20 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheDemoPages_NoClipNoOverlap()
+        {
+            var root = _harness.GetComponent<UIDocument>().rootVisualElement;
+            var found = new System.Collections.Generic.List<string>();
+            foreach (var page in Pages.Append(ComponentGalleryHarness.Page.DemoTopBars))
+            {
+                _harness.Show(page, 0);
+                for (int f = 0; f < 6; f++) yield return null;
+                found.AddRange(LayoutFit.NoClipNoOverlap(root).Select(f => page + ": " + f));
+            }
+            Assert.IsEmpty(found, string.Join("\n", found));
+        }
+
+        [UnityTest]
         public IEnumerator TheTopBar_IsAsTallAsItsContent_ItsDiscsAndSearch_WearTheirLevel4Picks()
         {
             var root = _harness.GetComponent<UIDocument>().rootVisualElement;

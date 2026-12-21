@@ -8,7 +8,7 @@ namespace TileStories.Services
     public static class ComponentPicks
     {
         public const string Prefix = "--ts-cmp-";
-        public const string NavBarBody = Prefix + "navbar-body", FiltersBody = Prefix + "filters-body", FiltersInner = Prefix + "filters-inner";
+        public const string NavBarBody = Prefix + "navbar-body", FiltersBody = Prefix + "filters-body", FiltersInner = Prefix + "filters-inner", PagePanel = Prefix + "page-panel";
         public const string SubRowBody = Prefix + "subrow-body", SubRowWell = Prefix + "subrow-well", SubRowDay = Prefix + "subrow-day";
         public const string CommandsBody = Prefix + "commands-body", CommandsItem = Prefix + "commands-item";
         public const string TopBarDisc = Prefix + "topbar-disc", Search = Prefix + "search", SearchDisc = Prefix + "search-disc";
@@ -19,7 +19,7 @@ namespace TileStories.Services
         public const string OpenRowPlate = Prefix + "openrow-plate", AnimateDisc = Prefix + "animate-disc";
         public const string PinFace = Prefix + "pin-face";
 
-        public static readonly string[] BarTokens = { NavBarBody, FiltersBody, FiltersInner, SubRowBody, SubRowWell, SubRowDay, CommandsBody, CommandsItem, TopBarDisc, Search, SearchDisc };
+        public static readonly string[] BarTokens = { NavBarBody, FiltersBody, FiltersInner, PagePanel, SubRowBody, SubRowWell, SubRowDay, CommandsBody, CommandsItem, TopBarDisc, Search, SearchDisc };
 
         public static readonly string[] MessageTokens =
             { NoticePlate, ToastPlate, GuideBody, GuideChip, BubbleMine, BubbleGuide, Choice, ChoiceOn, MiniBody, TransferPlate, TransferAction, BalloonBody, BalloonTape, PinFace, OpenRowPlate, AnimateDisc };
