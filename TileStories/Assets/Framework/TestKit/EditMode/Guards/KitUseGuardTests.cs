@@ -402,7 +402,6 @@ namespace TileStories.Editor.Tests
 
         [TestCase(".ts-message { background-color: var(--ts-surf-raised-n1-face); }")]
         [TestCase(".ts-bubble--mine { border-color: var(--ts-accent); }")]
-        [TestCase(".ts-choice__opt--on { border-width: var(--ts-chosen-border); }")]
         [TestCase(".ts-full-balloon__thumb { border-width: var(--ts-notice-gap); }")]
         [TestCase(".ts-mini { opacity: var(--ts-alpha-faint); }")]
         [TestCase(".ts-timeline__card { opacity: 0.5; }")]
@@ -417,6 +416,7 @@ namespace TileStories.Editor.Tests
         }
 
         [TestCase(".ts-message__close { border-width: var(--ts-line-outline-chosen-width); }")]
+        [TestCase(".ts-choice__opt--on { border-width: var(--ts-line-mark-width); }")] // U-KIT-CLEAN: the chosen mark width is a level-2 line pick now
         [TestCase(".ts-message { border-left-width: var(--ts-notice-bar); }")]
         [TestCase(".ts-full-balloon__thumb { border-width: var(--ts-fullballoon-ring); }")]
         [TestCase(".ts-choice__opt { border-width: var(--ts-space-1); }")]

@@ -714,8 +714,8 @@
 .card-open-section__rule {
     flex-shrink: 0;
     width: var(--ts-space-5);
-    height: var(--ts-chosen-border);
-    border-radius: var(--ts-chosen-border);
+    height: var(--ts-line-mark-width);
+    border-radius: var(--ts-line-mark-width);
     margin-right: var(--ts-space-2);
 }
 

@@ -150,7 +150,7 @@
     border-bottom-left-radius: 50%;
     border-bottom-right-radius: 50%;
     border-width: var(--ts-focus-gap);
-    border-color: var(--ts-panel);
+    border-color: var(--ts-surf-panel);
     background-color: var(--ts-wall-mark);
 }
 .ts-avbtn__icon { width: 58%; height: 58%; color: var(--ts-avatar-icon-ink); }

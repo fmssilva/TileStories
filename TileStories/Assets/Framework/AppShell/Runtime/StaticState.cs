@@ -77,6 +77,8 @@ namespace TileStories.AppShell
             new Entry(typeof(TileStories.Media.FloatingVideo), TileStories.Media.FloatingVideo.ResetStaticState, "Current"),
             new Entry(typeof(DebugTranscriber), DebugTranscriber.ResetStaticState, "EditorPhrase"),
             new Entry(typeof(VoiceActivityIndicatorView), VoiceActivityIndicatorView.ResetStaticState, "s_unknownStyleLogged"),
+            new Entry(typeof(AppGlassHost), AppGlassHost.ResetStaticState, "Source", "LastRenderMs", "Renders", "_flat", "_frames", "_grade", "_world"),
+            new Entry(typeof(TsGlassSource), TsGlassSource.ResetStaticState, "_app", "AppChanged"),
         };
 
         public static void ResetAll()

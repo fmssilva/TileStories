@@ -183,7 +183,7 @@
 }
 
 .card-facts__rail-line {
-    height: var(--ts-chosen-border);
+    height: var(--ts-line-mark-width);
     background-color: var(--ts-line);
 }
 
@@ -206,7 +206,7 @@
     width: var(--ts-space-3);
     height: var(--ts-space-3);
     border-radius: var(--ts-radius-round);
-    border-width: var(--ts-chosen-border);
+    border-width: var(--ts-line-mark-width);
     border-color: var(--ts-surface);
     background-color: var(--ts-ink-2);
 }

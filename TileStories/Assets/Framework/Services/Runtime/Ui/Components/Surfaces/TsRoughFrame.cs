@@ -260,9 +260,9 @@ namespace TileStories.Services
 
         private static string Clean(string v) => (v ?? "").Trim().Trim('"');
 
-        public const string CtaLineToken = "--ts-cta-line";
+        public const string CtaLineToken = "--ts-line-cta-ink";
 
-        public const string HandBold = "--ts-hand-bold";
+        public const string HandBold = "--ts-line-hand-bold";
         public const string RadialRimToken = "--ts-hand-radial-rim", RadialLightToken = "--ts-hand-radial-light";
 
         public static string WeightToken(string weight) => Clean(weight) switch { "bold" => HandBold, "cta" => LineRule.HandCta, "nested" => LineRule.HandFine, _ => LineRule.HandNormal };

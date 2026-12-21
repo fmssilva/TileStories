@@ -4,7 +4,7 @@
 .ts-subrow__cell { flex-direction: column; align-items: stretch; margin: var(--ts-space-1) var(--ts-space-2) var(--ts-space-2) 0; }
 .ts-subrow__cell--open { margin-top: 0; padding-bottom: var(--ts-space-1); }
 .ts-subrow__tab {
-    height: var(--ts-chosen-border);
+    height: var(--ts-line-mark-width);
     margin: var(--ts-space-1) var(--ts-space-2) 0 var(--ts-space-2);
     border-top-left-radius: var(--ts-radius-s);
     border-top-right-radius: var(--ts-radius-s);
@@ -15,7 +15,7 @@
 .ts-subrow__row { display: none; flex-direction: column; }
 .ts-subrow--open > .ts-subrow__row { display: flex; }
 .ts-subrow__rule {
-    height: var(--ts-chosen-border);
+    height: var(--ts-line-mark-width);
     margin-bottom: var(--ts-space-2);
     border-top-left-radius: var(--ts-radius-s);
     border-top-right-radius: var(--ts-radius-s);

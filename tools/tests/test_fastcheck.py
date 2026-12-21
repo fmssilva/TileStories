@@ -20,6 +20,7 @@ import round_check  # noqa: E402
 import kit_lint  # noqa: E402
 import theme_values  # noqa: E402
 import token_lint  # noqa: E402
+import kit_catalog  # noqa: E402
 
 KIT = kit_lint.KIT
 MEDIA_PAGE = "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs"
@@ -236,10 +237,29 @@ class TokenLintTests(unittest.TestCase):
             self.assertFalse(token_lint.allowed(name), name)
 
     def test_the_old_names_are_read_from_valores(self):
-        old = token_lint.old_names()
+        old, families = token_lint.old_names()
         self.assertIn("--ts-glass-panel", old)
         self.assertIn("--ts-hand-bold", old)
         self.assertNotIn("--ts-surf-raised-n1-face", old)
+        self.assertIn("--ts-role-", families, "a family row bans its prefix")
+        self.assertNotIn("--ts-glint-", families, "...unless valores rows still hold names of it (--ts-glint-line)")
+
+    def test_a_planted_old_name_is_red_and_the_list_files_are_not(self):
+        saved = token_lint.ASSETS, token_lint.ROOT
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "Plant.uss").write_text(".x { background-color: var(--ts-glass-panel); }", encoding="utf-8")
+            (Path(d) / "Role.cs").write_text('string t = "--ts-role-" + role;', encoding="utf-8")
+            (Path(d) / "Glint.cs").write_text("// a --ts-glint-* token; var(--ts-glint-line)", encoding="utf-8")
+            (Path(d) / "ThemeTableImport.cs").write_text('"--ts-glass-panel", "--ts-outline"', encoding="utf-8")
+            token_lint.ASSETS, token_lint.ROOT = Path(d), Path(d)
+            try:
+                hits = dict(token_lint.old_uses(token_lint.read_everywhere()))
+            finally:
+                token_lint.ASSETS, token_lint.ROOT = saved
+        self.assertEqual({"Plant.uss": 1}, hits.get("--ts-glass-panel"), hits)
+        self.assertEqual({"Role.cs": 1}, hits.get("--ts-role-*"), hits)
+        self.assertNotIn("--ts-outline", hits, "the importer's lists name the old names on purpose")
+        self.assertNotIn("--ts-glint", hits, "a family mention is not the old token")
 
 
 class CompileTests(unittest.TestCase):
@@ -272,6 +292,105 @@ class CompileTests(unittest.TestCase):
             self.assertEqual(1, code, text)
 
 
+class KitCatalogTests(unittest.TestCase):
+    def with_kit_md(self, text):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        path = Path(d.name) / "kit.md"
+        if text is not None:
+            path.write_bytes(text.encode("utf-8"))
+        old = kit_catalog.KIT_MD
+        kit_catalog.KIT_MD = path
+        self.addCleanup(setattr, kit_catalog, "KIT_MD", old)
+        self.opt_ins(set())
+        return path
+
+    def opt_ins(self, names):
+        old = kit_catalog.label_opt_ins
+        kit_catalog.label_opt_ins = lambda: set(names)
+        self.addCleanup(setattr, kit_catalog, "label_opt_ins", old)
+
+    def test_a_button_label_not_listed_in_kit_md_is_red(self):
+        path = self.with_kit_md(None)
+        quiet(kit_catalog.main, [])
+        self.opt_ins({"MediaPlanted"})
+        self.assertEqual(1, quiet(kit_catalog.main, ["--check"])[0], "a planted Named = true not in the labels table")
+        row = "| «Planted» | `MediaPlanted` | a test row |"
+        text = path.read_text(encoding="utf-8").replace("|---|---|---|\n" + kit_catalog.HAND_END, "|---|---|---|\n" + row + "\n" + kit_catalog.HAND_END)
+        path.write_text(text, encoding="utf-8")
+        self.assertEqual(0, quiet(kit_catalog.main, ["--check"])[0], "listed: green")
+
+    def test_a_stale_or_missing_kit_md_is_red_and_a_written_one_green(self):
+        path = self.with_kit_md(None)
+        self.assertEqual(1, quiet(kit_catalog.main, ["--check"])[0], "missing")
+        self.assertEqual(0, quiet(kit_catalog.main, [])[0])
+        self.assertEqual(0, quiet(kit_catalog.main, ["--check"])[0], "just written")
+        text = path.read_text(encoding="utf-8")
+        self.assertNotIn("\r", text)
+        path.write_text(text.replace("| TsButton |", "| TsButtonOld |"), encoding="utf-8")
+        self.assertEqual(1, quiet(kit_catalog.main, ["--check"])[0], "a hand edit outside the kept section")
+
+    def test_the_labels_section_is_kept_by_hand(self):
+        path = self.with_kit_md(None)
+        quiet(kit_catalog.main, [])
+        row = "| On the wall | Media item | the visitor's way back to the wall |"
+        text = path.read_text(encoding="utf-8").replace("|---|---|---|\n" + kit_catalog.HAND_END, "|---|---|---|\n" + row + "\n" + kit_catalog.HAND_END)
+        self.assertIn(row, text)
+        path.write_text(text, encoding="utf-8")
+        self.assertEqual(0, quiet(kit_catalog.main, ["--check"])[0], "a hand row in the kept section is not staleness")
+        quiet(kit_catalog.main, [])
+        self.assertIn(row, path.read_text(encoding="utf-8"), "the rewrite keeps it")
+
+    def test_every_ts_part_and_the_skeletons_are_catalogued(self):
+        text, n = kit_catalog.render()
+        self.assertGreater(n, 60)
+        for part in ("| TsScreen |", "| PageView |", "| TsTopBar |", "| TsIconButton |", "| TsCommandRows |"):
+            self.assertIn(part, text)
+        self.assertLess(text.index("L5 page skeletons"), text.index("L4 components"), "skeletons on top")
+
+
+class DomainUiRatchetTests(unittest.TestCase):
+    """U-KIT-CLEAN row 7: a new domain UI class is red when kit.md has a part like it, else unless a round file allows it."""
+
+    @classmethod
+    def setUpClass(cls):
+        kit_lint.domain_ui.kit = set(kit_catalog.kit_parts())
+        cls.stems = kit_lint.kit_stems()
+
+    def found(self, path, text):
+        return kit_lint.domain_ui(path, text)
+
+    def test_a_planted_domain_copy_of_a_kit_part_is_red_even_when_allowed(self):
+        for path, text, part in [
+            ("Assets/Framework/Media/Runtime/Page/MediaTopBar.cs", "public sealed class MediaTopBar : VisualElement { }", "TsTopBar"),
+            ("Assets/Framework/Media/Runtime/Page/MediaChip.cs", "class MediaChip : TsPressable { }", "TsChip"),
+            ("Assets/Framework/Media/Runtime/Page/X.uss", ".md-command-rows__row { flex-direction: row; }", "TsCommandRows"),
+        ]:
+            hits = self.found(path, text)
+            self.assertEqual(1, len(hits), text)
+            name, key = hits[0]
+            why = kit_lint.new_ui_problem(name, key, self.stems, {name})
+            self.assertIsNotNone(why, text)
+            self.assertIn(part, why)
+
+    def test_a_new_domain_class_is_red_unless_a_round_file_names_it(self):
+        name, key = self.found("Assets/Framework/Media/Runtime/Page/Orrery.cs", "public class MediaOrrery : VisualElement { }")[0]
+        self.assertIn("New UI class allowed: MediaOrrery", kit_lint.new_ui_problem(name, key, self.stems, set()))
+        self.assertIsNone(kit_lint.new_ui_problem(name, key, self.stems, {"MediaOrrery"}))
+
+    def test_a_plain_class_and_a_kit_class_in_a_sheet_are_not_domain_ui(self):
+        self.assertEqual([], self.found("Assets/Framework/Media/Runtime/Page/A.cs", "public sealed class MediaItemPlan { }\nclass B : IDisposable { }"))
+        self.assertEqual([], self.found("Assets/Framework/Media/Runtime/Page/A.uss", ".ts-panel .ts-icon { width: 4px; }"))
+
+    def test_todays_domain_ui_is_the_baseline_and_green(self):
+        out = kit_lint.Problems()
+        known = {x for x in kit_lint.BASELINE.read_text(encoding="utf-8").split("\n") if x and not x.startswith("#")}
+        self.assertGreater(kit_lint.check_domain_ui(out, known), 300, "precondition: the domains are read")
+        keys = {k for k, _ in out}
+        self.assertTrue(keys, "precondition: today's domain UI is found")
+        self.assertEqual(set(), keys - known, "every domain UI class of today is in the baseline")
+
+
 class RoundCheckRunsTheFastChecks(unittest.TestCase):
     def test_a_red_fast_check_is_a_problem_and_a_missing_script_is_skipped(self):
         with tempfile.TemporaryDirectory() as d:
@@ -279,8 +398,10 @@ class RoundCheckRunsTheFastChecks(unittest.TestCase):
             tools.mkdir()
             (tools / "kit_lint.py").write_text("import sys\nprint('a.cs:3: a literal')\nprint('kit_lint: 1 problems')\nsys.exit(1)\n", encoding="utf-8")
             (tools / "token_lint.py").write_text("print('token_lint: 0 problems')\n", encoding="utf-8")
+            (tools / "kit_catalog.py").write_text("import sys\nsys.exit(0 if sys.argv[1:] == ['--check'] else 1)\n", encoding="utf-8")
             results = dict(round_check.fast_checks(Path(d), False))
-            self.assertEqual({"kit_lint", "token_lint"}, set(results))
+            self.assertEqual({"kit_lint", "token_lint", "kit_catalog"}, set(results))
+            self.assertIsNone(results["kit_catalog"], "kit_catalog runs with --check")
             self.assertIn("a.cs:3: a literal", results["kit_lint"])
             self.assertIsNone(results["token_lint"])
 
@@ -291,3 +412,34 @@ class RoundCheckRunsTheFastChecks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SurfaceContrastCutTests(unittest.TestCase):
+    """U-KIT-CLEAN row 8: text a scroll cuts is not measured; a real low word stays red."""
+
+    def measure(self, rects):
+        import json
+        from PIL import Image, ImageDraw
+        import surface_contrast as sc
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        im = Image.new("RGB", (200, 300), (240, 240, 240))
+        draw = ImageDraw.Draw(im)
+        for e in rects:
+            if e["type"] == "TsText":  # a pale word on the pale ground: a real low
+                draw.rectangle((e["x"] + 4, e["y"] + 4, e["x"] + e["w"] - 5, e["y"] + e["h"] - 5), fill=(205, 205, 205))
+        png, js = Path(d.name) / "p.png", Path(d.name) / "p.json"
+        im.save(png)
+        js.write_text(json.dumps(rects), encoding="utf-8")
+        return sc.ink_rows(png, js, True, False)
+
+    def test_a_low_word_in_view_is_red_and_a_word_the_scroll_cuts_is_not_measured(self):
+        scroll = {"type": "TsScroll", "classes": "", "name": "scroll", "x": 0, "y": 0, "w": 200, "h": 200}
+        seen = {"type": "TsText", "classes": "", "name": "seen", "x": 20, "y": 40, "w": 80, "h": 20}
+        cut = {"type": "TsText", "classes": "", "name": "cut", "x": 20, "y": 185, "w": 80, "h": 20}
+        bar = {"type": "VisualElement", "classes": "", "name": "bar", "x": 0, "y": 240, "w": 200, "h": 40}
+        outside = {"type": "TsText", "classes": "", "name": "outside", "x": 20, "y": 250, "w": 80, "h": 20}
+        rows = self.measure([scroll, seen, cut, bar, outside])
+        self.assertLess(rows["scroll > seen"][1], rows["scroll > seen"][0], "a planted low word in view stays red")
+        self.assertLess(rows["bar > outside"][1], rows["bar > outside"][0], "a low word in a bar under the scroll stays red")
+        self.assertNotIn("scroll > cut", rows, "a word in the scroll's fade strip or below its foot is not read until scrolled")

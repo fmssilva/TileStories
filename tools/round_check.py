@@ -12,7 +12,7 @@ Proof cell, one kind per row:
   run: python tools/x.py args    exit 0 (only python scripts of this repo)
   file: path                     exists
   n/a: reason
-Every run also runs the fast checks (tools/kit_lint.py, token_lint.py, theme_values.py: seconds, no Unity); `--compile` adds tools/compile.py
+Every run also runs the fast checks (tools/kit_lint.py, token_lint.py, theme_values.py, kit_catalog.py --check: seconds, no Unity); `--compile` adds tools/compile.py
 (dotnet build of Unity's .csproj files, ~1 min). A red fast check is a problem of the round.
 State: the script writes `done` or `open: why`. The worker may only write `blocked: why`; it is reported as NOT VERIFIED.
 """
@@ -168,7 +168,8 @@ def judge(root, rid, text, files):
     return out
 
 
-FAST_CHECKS = ("kit_lint", "token_lint", "theme_values")
+FAST_CHECKS = ("kit_lint", "token_lint", "theme_values", "kit_catalog")
+FAST_ARGS = {"kit_catalog": ["--check"]}  # kit.md is what the code gives
 
 
 def fast_checks(root, with_compile):
@@ -180,7 +181,7 @@ def fast_checks(root, with_compile):
         if not script.is_file():
             continue
         try:
-            out = subprocess.run([sys.executable, str(script)], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace",
+            out = subprocess.run([sys.executable, str(script), *FAST_ARGS.get(name, [])], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace",
                                  timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
             results.append((name, f"over {TIMEOUT} s"))

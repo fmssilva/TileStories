@@ -39,7 +39,7 @@
 
 .ts-demo-ring {
     border-radius: 50%;
-    border-width: var(--ts-chosen-border);
+    border-width: var(--ts-line-mark-width);
     border-color: var(--ts-chrome-glass-hero);
     background-color: var(--ts-on-scrim);
 }

@@ -8,7 +8,7 @@
 /* the baked face (picture, ramp, round corners) and its edge */
 .ts-ontap--panel > .ts-ontap__picture { border-width: 1px; border-color: var(--ts-glass-edge); border-top-left-radius: 16px; border-top-right-radius: 16px; border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
 .ts-ontap__picture { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-/* NB-57: Premium's line with shine and rim on the picture (--ts-picture-volume, inset only) */
+/* NB-57: Premium's line with shine and rim on the picture (--ts-surf-picture-volume, inset only) */
 .ts-glass-vol .ts-ontap--panel > .ts-ontap__picture > .ts-volume { display: flex; --vol: "picture"; }
 .ts-ontap__stack { position: absolute; left: 0; top: 0; right: 0; }
 .ts-ontap--panel .ts-ontap__words { padding: 0 15px 2px 15px; }
@@ -22,7 +22,7 @@
 
 .ts-ontap--bunch {
     --ts-wall-panel-line: var(--ts-mat-balloon);
-    --ts-wall-panel-halo: var(--ts-outline);
+    --ts-wall-panel-halo: var(--ts-line-ink);
 }
 .ts-ontap__body { width: 224px; height: 212px; justify-content: center; align-items: center; }
 .ts-ontap--bunch .ts-ontap__words { padding: 8px 30px 34px 30px; align-items: center; }
@@ -36,7 +36,7 @@
 .ts-ontap__portrait { width: 82px; height: 82px; }
 .ts-ontap__portrait > Image { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 /* its ring: drawn over the round picture */
-.ts-ontap__portrait > .ts-ontap__ring { position: absolute; left: -1px; top: -1px; right: -1px; bottom: -1px; border-width: 2.5px; border-color: var(--ts-outline); border-top-left-radius: 42px; border-top-right-radius: 42px; border-bottom-left-radius: 42px; border-bottom-right-radius: 42px; }
+.ts-ontap__portrait > .ts-ontap__ring { position: absolute; left: -1px; top: -1px; right: -1px; bottom: -1px; border-width: 2.5px; border-color: var(--ts-line-ink); border-top-left-radius: 42px; border-top-right-radius: 42px; border-bottom-left-radius: 42px; border-bottom-right-radius: 42px; }
 /* a button balloon's touch target stays 44 pt when the fit ladder shrinks the bunch (WP-68): room round its pear */
 .ts-ontap--bunch .ts-full-balloon__balloon.ts-ibtn { padding: 4px 6px; }
 #ontap-split { position: absolute; width: 8px; height: 8px; }

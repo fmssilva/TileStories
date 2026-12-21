@@ -27,7 +27,7 @@ namespace TileStories.Services
             ThemeController.TryResolverFor(root, out var theme);
             if (!string.IsNullOrEmpty(role) && theme != null)
             {
-                Color? lip = theme.TryColour("--ts-role-" + role + "-lip", out var l) ? l : (Color?)null;
+                Color? lip = theme.TryColour("--ts-el-role-" + role + "-lip", out var l) ? l : (Color?)null;
                 Vector2? tone = theme.TryNumber("--ts-state-strong-saturation", out float sat) && theme.TryNumber("--ts-state-strong-lightness", out float lig) ? new Vector2(sat, lig) : (Vector2?)null;
                 colour = ButtonStateRule.Face(state, ButtonStateRule.HueOf(role, lip), HuesOn(root), ButtonStateRule.Carries(lip), tone);
                 if (colour.HasValue && ButtonStateRule.Strong(state))

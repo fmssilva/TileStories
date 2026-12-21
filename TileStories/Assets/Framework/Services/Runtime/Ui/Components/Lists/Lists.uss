@@ -27,7 +27,7 @@
 
 .ts-row:active, .ts-row.ts--pressed { background-color: var(--ts-press-shade); }
 .ts-row--bare:active, .ts-row--bare.ts--pressed { background-color: var(--ts-clear); }
-.ts-row--chosen { background-color: var(--ts-surface-2); border-left-width: var(--ts-chosen-border); border-left-color: var(--ts-accent); }
+.ts-row--chosen { background-color: var(--ts-surface-2); border-left-width: var(--ts-line-mark-width); border-left-color: var(--ts-accent); }
 .ts-list { flex-direction: column; }
 .ts-list > .ts-row--last { border-bottom-width: 0; }
 .ts-style-balloons .ts-list { border-width: var(--ts-outline-width); border-color: var(--ts-clear); padding: 0 var(--ts-space-3); }

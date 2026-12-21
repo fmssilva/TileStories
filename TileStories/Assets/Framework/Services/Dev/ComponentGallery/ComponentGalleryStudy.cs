@@ -68,45 +68,45 @@ namespace TileStories.DevTools
             V("f1", "a", "Today", "item", PremiumLooks, "camera", None),
             V("f1", "b", "Denser + glow", "item", PremiumLooks, "camera", new[]
             {
-                C(Glass, Light, "--ts-glass-panel", "#FBFAF7@0.90"), C(Glass, Light, "--ts-glass-bar", "#FBFAF7@0.80"),
-                C(Glass, Dark, "--ts-glass-panel", "#1A1B1E@0.94"), C(Glass, Dark, "--ts-glass-bar", "#1A1B1E@0.90"),
-                C(Glass, Light, "--ts-glass-volume", "inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,.6), inset 0 18px 20px -14px rgba(255,255,255,.45), inset 0 -16px 20px -10px rgba(20,17,13,.16)"),
-                C(Glass, Dark, "--ts-glass-volume", "inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.18), inset 0 18px 20px -14px rgba(255,255,255,.14), inset 0 -16px 20px -10px rgba(0,0,0,.5)"),
+                C(Glass, Light, "--ts-surf-glass-panel", "#FBFAF7@0.90"), C(Glass, Light, "--ts-surf-glass-bar", "#FBFAF7@0.80"),
+                C(Glass, Dark, "--ts-surf-glass-panel", "#1A1B1E@0.94"), C(Glass, Dark, "--ts-surf-glass-bar", "#1A1B1E@0.90"),
+                C(Glass, Light, "--ts-surf-glass-volume", "inset 0 1px 0 rgba(255,255,255,1), inset 0 0 0 1px rgba(255,255,255,.6), inset 0 18px 20px -14px rgba(255,255,255,.45), inset 0 -16px 20px -10px rgba(20,17,13,.16)"),
+                C(Glass, Dark, "--ts-surf-glass-volume", "inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.18), inset 0 18px 20px -14px rgba(255,255,255,.14), inset 0 -16px 20px -10px rgba(0,0,0,.5)"),
             }),
             V("f1", "c", "Airy + bright rim", "item", PremiumLooks, "camera", new[]
             {
-                C(Glass, Light, "--ts-glass-panel", "#FBFAF7@0.55"), C(Glass, Light, "--ts-glass-bar", "#FBFAF7@0.50"),
-                C(Glass, Dark, "--ts-glass-panel", "#1A1B1E@0.66"), C(Glass, Dark, "--ts-glass-bar", "#1A1B1E@0.60"),
-                C(Glass, Light, "--ts-glass-volume", "inset 0 2px 0 rgba(255,255,255,1), inset 0 0 0 1.5px rgba(255,255,255,.8), inset 0 24px 24px -16px rgba(255,255,255,.6), inset 0 -16px 20px -10px rgba(20,17,13,.12)"),
-                C(Glass, Dark, "--ts-glass-volume", "inset 0 1.5px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.3), inset 0 22px 22px -14px rgba(255,255,255,.18), inset 0 -16px 20px -10px rgba(0,0,0,.45)"),
+                C(Glass, Light, "--ts-surf-glass-panel", "#FBFAF7@0.55"), C(Glass, Light, "--ts-surf-glass-bar", "#FBFAF7@0.50"),
+                C(Glass, Dark, "--ts-surf-glass-panel", "#1A1B1E@0.66"), C(Glass, Dark, "--ts-surf-glass-bar", "#1A1B1E@0.60"),
+                C(Glass, Light, "--ts-surf-glass-volume", "inset 0 2px 0 rgba(255,255,255,1), inset 0 0 0 1.5px rgba(255,255,255,.8), inset 0 24px 24px -16px rgba(255,255,255,.6), inset 0 -16px 20px -10px rgba(20,17,13,.12)"),
+                C(Glass, Dark, "--ts-surf-glass-volume", "inset 0 1.5px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.3), inset 0 22px 22px -14px rgba(255,255,255,.18), inset 0 -16px 20px -10px rgba(0,0,0,.45)"),
             }),
 
             V("f2", "a", "Today", "settings", PremiumLooks, "plain", None),
             V("f2", "b", "Soft, hugging", "settings", PremiumLooks, "plain", new[]
             {
-                C(Glass, Light, "--ts-glass-drop", "0 0 0 1px rgba(20,17,13,.12), 0 2px 6px rgba(20,17,13,.12), 0 16px 32px -12px rgba(20,17,13,.30)"),
-                C(Glass, Light, "--ts-well-drop", "0 2px 8px rgba(20,17,13,.18)"),
-                C(Glass, Dark, "--ts-glass-drop", "0 0 0 1px rgba(255,255,255,.08), 0 2px 6px rgba(0,0,0,.45), 0 18px 36px -10px rgba(0,0,0,.65)"),
-                C(Glass, Dark, "--ts-well-drop", "0 4px 14px rgba(0,0,0,.5)"),
+                C(Glass, Light, "--ts-surf-glass-drop", "0 0 0 1px rgba(20,17,13,.12), 0 2px 6px rgba(20,17,13,.12), 0 16px 32px -12px rgba(20,17,13,.30)"),
+                C(Glass, Light, "--ts-surf-well-drop", "0 2px 8px rgba(20,17,13,.18)"),
+                C(Glass, Dark, "--ts-surf-glass-drop", "0 0 0 1px rgba(255,255,255,.08), 0 2px 6px rgba(0,0,0,.45), 0 18px 36px -10px rgba(0,0,0,.65)"),
+                C(Glass, Dark, "--ts-surf-well-drop", "0 4px 14px rgba(0,0,0,.5)"),
             }),
             V("f2", "c", "Deep, layered", "settings", PremiumLooks, "plain", new[]
             {
-                C(Glass, Light, "--ts-glass-drop", "0 0 0 1px rgba(20,17,13,.20), 0 4px 10px rgba(20,17,13,.22), 0 30px 60px -16px rgba(20,17,13,.55)"),
-                C(Glass, Light, "--ts-well-drop", "0 6px 20px rgba(20,17,13,.38)"),
-                C(Glass, Dark, "--ts-glass-drop", "0 0 0 1px rgba(0,0,0,.6), 0 4px 10px rgba(0,0,0,.55), 0 30px 60px -14px rgba(0,0,0,.8)"),
-                C(Glass, Dark, "--ts-well-drop", "0 8px 28px rgba(0,0,0,.65)"),
+                C(Glass, Light, "--ts-surf-glass-drop", "0 0 0 1px rgba(20,17,13,.20), 0 4px 10px rgba(20,17,13,.22), 0 30px 60px -16px rgba(20,17,13,.55)"),
+                C(Glass, Light, "--ts-surf-well-drop", "0 6px 20px rgba(20,17,13,.38)"),
+                C(Glass, Dark, "--ts-surf-glass-drop", "0 0 0 1px rgba(0,0,0,.6), 0 4px 10px rgba(0,0,0,.55), 0 30px 60px -14px rgba(0,0,0,.8)"),
+                C(Glass, Dark, "--ts-surf-well-drop", "0 8px 28px rgba(0,0,0,.65)"),
             }),
 
             V("f3", "a", "Opaque (today)", "item", PlayfulLooks, "camera", None),
             V("f3", "b", "A touch of glass", "item", PlayfulLooks, "camera", new[]
             {
-                C(Balloons, Light, "--ts-glass-panel", "#FFF8EC@0.88"), C(Balloons, Light, "--ts-glass-bar", "#FFF8EC@0.80"),
-                C(Balloons, Dark, "--ts-glass-panel", "#262E6B@0.86"), C(Balloons, Dark, "--ts-glass-bar", "#262E6B@0.84"),
+                C(Balloons, Light, "--ts-surf-glass-panel", "#FFF8EC@0.88"), C(Balloons, Light, "--ts-surf-glass-bar", "#FFF8EC@0.80"),
+                C(Balloons, Dark, "--ts-surf-glass-panel", "#262E6B@0.86"), C(Balloons, Dark, "--ts-surf-glass-bar", "#262E6B@0.84"),
             }),
             V("f3", "c", "Clear glass", "item", PlayfulLooks, "camera", new[]
             {
-                C(Balloons, Light, "--ts-glass-panel", "#FFF8EC@0.74"), C(Balloons, Light, "--ts-glass-bar", "#FFF8EC@0.66"),
-                C(Balloons, Dark, "--ts-glass-panel", "#262E6B@0.74"), C(Balloons, Dark, "--ts-glass-bar", "#262E6B@0.66"),
+                C(Balloons, Light, "--ts-surf-glass-panel", "#FFF8EC@0.74"), C(Balloons, Light, "--ts-surf-glass-bar", "#FFF8EC@0.66"),
+                C(Balloons, Dark, "--ts-surf-glass-panel", "#262E6B@0.74"), C(Balloons, Dark, "--ts-surf-glass-bar", "#262E6B@0.66"),
             }),
 
             V("f4", "a", "Today", "gallery", AllLooks, "camera", None),
@@ -124,161 +124,161 @@ namespace TileStories.DevTools
             V("f5", "a", "Today", "item", AllLooks, "camera", None),
             V("f5", "b", "Clear glass", "item", AllLooks, "camera", new[]
             {
-                C(Glass, Light, "--ts-button-glass", "#FFFFFF@0.30"), C(Glass, Light, "--ts-button-glass-edge", "#FFFFFF@0.80"),
-                C(Glass, Dark, "--ts-button-glass", "#FFFFFF@0.12"), C(Glass, Dark, "--ts-button-glass-edge", "#FFFFFF@0.26"),
-                C(Balloons, Light, "--ts-button-glass", "#FFF8EC@0.62"), C(Balloons, Dark, "--ts-button-glass", "#3B4279@0.62"),
+                C(Glass, Light, "--ts-surf-raised-n2-face", "#FFFFFF@0.30"), C(Glass, Light, "--ts-button-glass-edge", "#FFFFFF@0.80"),
+                C(Glass, Dark, "--ts-surf-raised-n2-face", "#FFFFFF@0.12"), C(Glass, Dark, "--ts-button-glass-edge", "#FFFFFF@0.26"),
+                C(Balloons, Light, "--ts-surf-raised-n2-face", "#FFF8EC@0.62"), C(Balloons, Dark, "--ts-surf-raised-n2-face", "#3B4279@0.62"),
             }),
             V("f5", "c", "Frosted", "item", AllLooks, "camera", new[]
             {
-                C(Glass, Light, "--ts-button-glass", "#FBFAF7@0.90"), C(Glass, Light, "--ts-button-glass-edge", "#14110D@0.18"),
-                C(Glass, Dark, "--ts-button-glass", "#2A2B30@0.90"), C(Glass, Dark, "--ts-button-glass-edge", "#FFFFFF@0.18"),
-                C(Balloons, Light, "--ts-button-glass", "#F2E9E1@0.92"), C(Balloons, Dark, "--ts-button-glass", "#3B4279@0.88"),
+                C(Glass, Light, "--ts-surf-raised-n2-face", "#FBFAF7@0.90"), C(Glass, Light, "--ts-button-glass-edge", "#14110D@0.18"),
+                C(Glass, Dark, "--ts-surf-raised-n2-face", "#2A2B30@0.90"), C(Glass, Dark, "--ts-button-glass-edge", "#FFFFFF@0.18"),
+                C(Balloons, Light, "--ts-surf-raised-n2-face", "#F2E9E1@0.92"), C(Balloons, Dark, "--ts-surf-raised-n2-face", "#3B4279@0.88"),
             }),
 
             V("f6", "a", "Today", "guide", new[] { 3 }, "camera", None),
             V("f6", "b", "Softer line", "guide", new[] { 3 }, "camera", new[]
             {
-                C(Balloons, Dark, "--ts-outline", "#FFF8EC@0.70"), C(Balloons, Dark, "--ts-button-glass", "#3B4279@0.80"),
+                C(Balloons, Dark, "--ts-line-ink", "#FFF8EC@0.70"), C(Balloons, Dark, "--ts-surf-raised-n2-face", "#3B4279@0.80"),
             }),
             V("f6", "c", "Lavender line", "guide", new[] { 3 }, "camera", new[]
             {
-                C(Balloons, Dark, "--ts-outline", "#C9C5E6"), C(Balloons, Dark, "--ts-button-glass", "#262E6B@0.75"),
+                C(Balloons, Dark, "--ts-line-ink", "#C9C5E6"), C(Balloons, Dark, "--ts-surf-raised-n2-face", "#262E6B@0.75"),
             }),
 
             V("f7", "a", "Today", "settings", AllLooks, "plain", None),
             V("f7", "b", "Raised thumb", "settings", AllLooks, "plain", new[]
             {
-                C(Glass, Light, "--ts-chosen-volume", "inset 0 1px 0 rgba(255,255,255,1)"), C(Glass, Light, "--ts-chosen-drop", "0 1px 2px rgba(20,17,13,.18), 0 4px 10px rgba(20,17,13,.16)"),
-                C(Glass, Dark, "--ts-chosen-volume", "inset 0 1px 0 rgba(255,255,255,.35)"), C(Glass, Dark, "--ts-chosen-drop", "0 1px 2px rgba(0,0,0,.5), 0 4px 12px rgba(0,0,0,.45)"),
+                C(Glass, Light, "--ts-surf-chosen-volume", "inset 0 1px 0 rgba(255,255,255,1)"), C(Glass, Light, "--ts-surf-chosen-drop", "0 1px 2px rgba(20,17,13,.18), 0 4px 10px rgba(20,17,13,.16)"),
+                C(Glass, Dark, "--ts-surf-chosen-volume", "inset 0 1px 0 rgba(255,255,255,.35)"), C(Glass, Dark, "--ts-surf-chosen-drop", "0 1px 2px rgba(0,0,0,.5), 0 4px 12px rgba(0,0,0,.45)"),
                 C(Glass, Light, "--ts-control-edge", "#14110D@0.10"), C(Glass, Dark, "--ts-control-edge", "#FFFFFF@0.10"),
             }),
             V("f7", "c", "Glow thumb", "settings", AllLooks, "plain", new[]
             {
-                C(Glass, Light, "--ts-chosen-volume", "inset 0 1px 0 rgba(255,255,255,1)"), C(Glass, Light, "--ts-chosen-drop", "0 0 0 1px rgba(30,58,138,.25), 0 4px 14px rgba(30,58,138,.28)"),
-                C(Glass, Dark, "--ts-chosen-volume", "inset 0 1px 0 rgba(255,255,255,.35)"), C(Glass, Dark, "--ts-chosen-drop", "0 0 0 1px rgba(242,181,68,.35), 0 4px 16px rgba(242,181,68,.30)"),
+                C(Glass, Light, "--ts-surf-chosen-volume", "inset 0 1px 0 rgba(255,255,255,1)"), C(Glass, Light, "--ts-surf-chosen-drop", "0 0 0 1px rgba(30,58,138,.25), 0 4px 14px rgba(30,58,138,.28)"),
+                C(Glass, Dark, "--ts-surf-chosen-volume", "inset 0 1px 0 rgba(255,255,255,.35)"), C(Glass, Dark, "--ts-surf-chosen-drop", "0 0 0 1px rgba(242,181,68,.35), 0 4px 16px rgba(242,181,68,.30)"),
                 C(Glass, Light, "--ts-control-edge", "#14110D@0.06"), C(Glass, Dark, "--ts-control-edge", "#FFFFFF@0.06"),
             }),
 
             V("f8", "a", "Today", "settings", DarkLooks, "plain", None),
             V("f8", "b", "Three steps", "settings", DarkLooks, "plain", new[]
             {
-                C(Glass, Dark, "--ts-bg", "#0E0D0B"), C(Glass, Dark, "--ts-glass-panel", "#23211E@0.92"), C(Glass, Dark, "--ts-sheet-open", "#2E2B27"), C(Glass, Dark, "--ts-glass-over-edge", "#FFFFFF@0.14"),
-                C(Balloons, Dark, "--ts-bg", "#0C1233"), C(Balloons, Dark, "--ts-glass-panel", "#1F2860@0.94"), C(Balloons, Dark, "--ts-sheet-open", "#2B3578"),
+                C(Glass, Dark, "--ts-bg", "#0E0D0B"), C(Glass, Dark, "--ts-surf-glass-panel", "#23211E@0.92"), C(Glass, Dark, "--ts-sheet-open", "#2E2B27"), C(Glass, Dark, "--ts-glass-over-edge", "#FFFFFF@0.14"),
+                C(Balloons, Dark, "--ts-bg", "#0C1233"), C(Balloons, Dark, "--ts-surf-glass-panel", "#1F2860@0.94"), C(Balloons, Dark, "--ts-sheet-open", "#2B3578"),
             }),
             V("f8", "c", "Bold steps + rim", "settings", DarkLooks, "plain", new[]
             {
-                C(Glass, Dark, "--ts-bg", "#0A0908"), C(Glass, Dark, "--ts-glass-panel", "#2A2723@0.94"), C(Glass, Dark, "--ts-sheet-open", "#3A3631"), C(Glass, Dark, "--ts-glass-over-edge", "#FFFFFF@0.22"),
-                C(Balloons, Dark, "--ts-bg", "#090E2A"), C(Balloons, Dark, "--ts-glass-panel", "#252F70@0.96"), C(Balloons, Dark, "--ts-sheet-open", "#33408C"),
+                C(Glass, Dark, "--ts-bg", "#0A0908"), C(Glass, Dark, "--ts-surf-glass-panel", "#2A2723@0.94"), C(Glass, Dark, "--ts-sheet-open", "#3A3631"), C(Glass, Dark, "--ts-glass-over-edge", "#FFFFFF@0.22"),
+                C(Balloons, Dark, "--ts-bg", "#090E2A"), C(Balloons, Dark, "--ts-surf-glass-panel", "#252F70@0.96"), C(Balloons, Dark, "--ts-sheet-open", "#33408C"),
             }),
 
             V("f9", "a", "Today", "guide", AllLooks, "camera", None),
             V("f9", "b", "Soft edges, lifted", "guide", AllLooks, "camera", new[]
             {
                 C(Glass, Light, "--ts-control-edge", "#14110D@0.08"), C(Glass, Dark, "--ts-control-edge", "#FFFFFF@0.08"),
-                C(Glass, Light, "--ts-raised-drop", "0 1px 2px rgba(20,17,13,.18), 0 6px 14px rgba(20,17,13,.18)"),
-                C(Glass, Dark, "--ts-raised-drop", "0 1px 2px rgba(0,0,0,.5), 0 6px 16px rgba(0,0,0,.45)"),
+                C(Glass, Light, "--ts-surf-raised-drop", "0 1px 2px rgba(20,17,13,.18), 0 6px 14px rgba(20,17,13,.18)"),
+                C(Glass, Dark, "--ts-surf-raised-drop", "0 1px 2px rgba(0,0,0,.5), 0 6px 16px rgba(0,0,0,.45)"),
             }),
             V("f9", "c", "No edges, deep lift", "guide", AllLooks, "camera", new[]
             {
                 C(Glass, Light, "--ts-control-edge", "#14110D@0.0"), C(Glass, Dark, "--ts-control-edge", "#FFFFFF@0.0"),
-                C(Glass, Light, "--ts-raised-drop", "0 2px 4px rgba(20,17,13,.20), 0 10px 22px rgba(20,17,13,.24)"),
-                C(Glass, Dark, "--ts-raised-drop", "0 2px 4px rgba(0,0,0,.55), 0 10px 24px rgba(0,0,0,.55)"),
+                C(Glass, Light, "--ts-surf-raised-drop", "0 2px 4px rgba(20,17,13,.20), 0 10px 22px rgba(20,17,13,.24)"),
+                C(Glass, Dark, "--ts-surf-raised-drop", "0 2px 4px rgba(0,0,0,.55), 0 10px 24px rgba(0,0,0,.55)"),
             }),
 
             V("f2", "d", "Floating", "settings", AllLooks, "plain", new[]
             {
-                C(Glass, Light, "--ts-glass-drop", "0 0 0 1px rgba(20,17,13,.30), 0 6px 12px rgba(20,17,13,.28), 0 36px 64px -8px rgba(20,17,13,.70)"),
-                C(Glass, Light, "--ts-well-drop", "0 2px 4px rgba(20,17,13,.30), 0 10px 28px rgba(20,17,13,.50)"),
-                C(Glass, Dark, "--ts-glass-drop", "0 0 0 1px rgba(255,255,255,.16), 0 8px 16px rgba(0,0,0,.8), 0 40px 72px -8px rgba(0,0,0,.95)"),
-                C(Glass, Dark, "--ts-well-drop", "0 0 0 1px rgba(255,255,255,.12), 0 12px 32px rgba(0,0,0,.85)"),
-                C(Balloons, Light, "--ts-glass-drop", "0 6px 0 rgba(14,36,102,.22), 0 18px 32px -6px rgba(14,36,102,.35)"),
-                C(Balloons, Dark, "--ts-glass-drop", "0 6px 0 rgba(4,6,26,.9), 0 20px 36px -6px rgba(0,0,0,.7)"),
+                C(Glass, Light, "--ts-surf-glass-drop", "0 0 0 1px rgba(20,17,13,.30), 0 6px 12px rgba(20,17,13,.28), 0 36px 64px -8px rgba(20,17,13,.70)"),
+                C(Glass, Light, "--ts-surf-well-drop", "0 2px 4px rgba(20,17,13,.30), 0 10px 28px rgba(20,17,13,.50)"),
+                C(Glass, Dark, "--ts-surf-glass-drop", "0 0 0 1px rgba(255,255,255,.16), 0 8px 16px rgba(0,0,0,.8), 0 40px 72px -8px rgba(0,0,0,.95)"),
+                C(Glass, Dark, "--ts-surf-well-drop", "0 0 0 1px rgba(255,255,255,.12), 0 12px 32px rgba(0,0,0,.85)"),
+                C(Balloons, Light, "--ts-surf-glass-drop", "0 6px 0 rgba(14,36,102,.22), 0 18px 32px -6px rgba(14,36,102,.35)"),
+                C(Balloons, Dark, "--ts-surf-glass-drop", "0 6px 0 rgba(4,6,26,.9), 0 20px 36px -6px rgba(0,0,0,.7)"),
             }),
             V("f2", "e", "Stacked plates", "settings", AllLooks, "plain", new[]
             {
-                C(Glass, Light, "--ts-glass-drop", "0 0 0 1.5px rgba(20,17,13,.45), 0 2px 0 rgba(20,17,13,.30), 0 14px 24px -6px rgba(20,17,13,.55), 0 48px 80px -16px rgba(20,17,13,.45)"),
-                C(Glass, Light, "--ts-well-drop", "0 0 0 1px rgba(20,17,13,.20), 0 4px 0 rgba(20,17,13,.18), 0 12px 24px rgba(20,17,13,.40)"),
-                C(Glass, Dark, "--ts-glass-drop", "0 0 0 1.5px rgba(255,255,255,.22), 0 0 32px 2px rgba(255,236,200,.10), 0 24px 48px rgba(0,0,0,.95)"),
-                C(Glass, Dark, "--ts-well-drop", "0 0 0 1px rgba(255,255,255,.18), 0 0 20px rgba(255,236,200,.08)"),
-                C(Balloons, Light, "--ts-glass-drop", "0 10px 0 rgba(14,36,102,.32), 0 28px 44px -8px rgba(14,36,102,.45)"),
-                C(Balloons, Dark, "--ts-glass-drop", "0 10px 0 rgba(4,6,26,1), 0 28px 48px -8px rgba(0,0,0,.85)"),
+                C(Glass, Light, "--ts-surf-glass-drop", "0 0 0 1.5px rgba(20,17,13,.45), 0 2px 0 rgba(20,17,13,.30), 0 14px 24px -6px rgba(20,17,13,.55), 0 48px 80px -16px rgba(20,17,13,.45)"),
+                C(Glass, Light, "--ts-surf-well-drop", "0 0 0 1px rgba(20,17,13,.20), 0 4px 0 rgba(20,17,13,.18), 0 12px 24px rgba(20,17,13,.40)"),
+                C(Glass, Dark, "--ts-surf-glass-drop", "0 0 0 1.5px rgba(255,255,255,.22), 0 0 32px 2px rgba(255,236,200,.10), 0 24px 48px rgba(0,0,0,.95)"),
+                C(Glass, Dark, "--ts-surf-well-drop", "0 0 0 1px rgba(255,255,255,.18), 0 0 20px rgba(255,236,200,.08)"),
+                C(Balloons, Light, "--ts-surf-glass-drop", "0 10px 0 rgba(14,36,102,.32), 0 28px 44px -8px rgba(14,36,102,.45)"),
+                C(Balloons, Dark, "--ts-surf-glass-drop", "0 10px 0 rgba(4,6,26,1), 0 28px 48px -8px rgba(0,0,0,.85)"),
             }),
 
             V("f6", "d", "Soft cream, see-through face", "guide", new[] { 3 }, "camera", new[]
             {
-                C(Balloons, Dark, "--ts-outline", "#FFF8EC@0.55"), C(Balloons, Dark, "--ts-button-glass", "#262E6B@0.66"),
+                C(Balloons, Dark, "--ts-line-ink", "#FFF8EC@0.55"), C(Balloons, Dark, "--ts-surf-raised-n2-face", "#262E6B@0.66"),
             }),
 
             V("f7", "d", "Raised thumbs, sunk tracks", "settings", AllLooks, "plain", new[]
             {
-                C(Glass, Light, "--ts-chosen-volume", "inset 0 1px 0 rgba(255,255,255,1), inset 0 -2px 3px rgba(20,17,13,.10)"),
-                C(Glass, Light, "--ts-chosen-drop", "0 1px 2px rgba(20,17,13,.30), 0 6px 14px rgba(20,17,13,.28)"),
+                C(Glass, Light, "--ts-surf-chosen-volume", "inset 0 1px 0 rgba(255,255,255,1), inset 0 -2px 3px rgba(20,17,13,.10)"),
+                C(Glass, Light, "--ts-surf-chosen-drop", "0 1px 2px rgba(20,17,13,.30), 0 6px 14px rgba(20,17,13,.28)"),
                 C(Glass, Light, "--ts-knob-volume", "inset 0 1px 0 rgba(255,255,255,1)"),
-                C(Glass, Light, "--ts-track-volume", "inset 0 2px 4px rgba(20,17,13,.22), inset 0 -1px 0 rgba(255,255,255,.8)"),
+                C(Glass, Light, "--ts-surf-track-volume", "inset 0 2px 4px rgba(20,17,13,.22), inset 0 -1px 0 rgba(255,255,255,.8)"),
                 C(Glass, Light, "--ts-control-edge", "#14110D@0.06"),
-                C(Glass, Dark, "--ts-chosen-volume", "inset 0 1px 0 rgba(255,255,255,.45)"),
-                C(Glass, Dark, "--ts-chosen-drop", "0 2px 4px rgba(0,0,0,.7), 0 8px 18px rgba(0,0,0,.6)"),
+                C(Glass, Dark, "--ts-surf-chosen-volume", "inset 0 1px 0 rgba(255,255,255,.45)"),
+                C(Glass, Dark, "--ts-surf-chosen-drop", "0 2px 4px rgba(0,0,0,.7), 0 8px 18px rgba(0,0,0,.6)"),
                 C(Glass, Dark, "--ts-knob-volume", "inset 0 1px 0 rgba(255,255,255,.45)"),
-                C(Glass, Dark, "--ts-track-volume", "inset 0 2px 5px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,255,255,.10)"),
-                C(Balloons, Light, "--ts-track-volume", "inset 0 3px 0 rgba(14,36,102,.16), inset 0 3px 6px rgba(14,36,102,.28)"),
-                C(Balloons, Light, "--ts-chosen-drop", "0 3px 0 rgba(14,36,102,.9), 0 6px 10px rgba(14,36,102,.25)"),
-                C(Balloons, Dark, "--ts-track-volume", "inset 0 3px 0 rgba(0,0,0,.35), inset 0 3px 7px rgba(0,0,0,.6)"),
-                C(Balloons, Dark, "--ts-chosen-drop", "0 3px 0 rgba(6,10,34,1), 0 6px 12px rgba(0,0,0,.5)"),
+                C(Glass, Dark, "--ts-surf-track-volume", "inset 0 2px 5px rgba(0,0,0,.7), inset 0 -1px 0 rgba(255,255,255,.10)"),
+                C(Balloons, Light, "--ts-surf-track-volume", "inset 0 3px 0 rgba(14,36,102,.16), inset 0 3px 6px rgba(14,36,102,.28)"),
+                C(Balloons, Light, "--ts-surf-chosen-drop", "0 3px 0 rgba(14,36,102,.9), 0 6px 10px rgba(14,36,102,.25)"),
+                C(Balloons, Dark, "--ts-surf-track-volume", "inset 0 3px 0 rgba(0,0,0,.35), inset 0 3px 7px rgba(0,0,0,.6)"),
+                C(Balloons, Dark, "--ts-surf-chosen-drop", "0 3px 0 rgba(6,10,34,1), 0 6px 12px rgba(0,0,0,.5)"),
             }),
             V("f7", "e", "Deep wells, no lines", "settings", AllLooks, "plain", new[]
             {
-                C(Glass, Light, "--ts-chosen-volume", "inset 0 2px 0 rgba(255,255,255,1), inset 0 -3px 6px rgba(20,17,13,.12)"),
-                C(Glass, Light, "--ts-chosen-drop", "0 0 0 1px rgba(20,17,13,.08), 0 2px 3px rgba(20,17,13,.35), 0 10px 22px rgba(20,17,13,.35)"),
+                C(Glass, Light, "--ts-surf-chosen-volume", "inset 0 2px 0 rgba(255,255,255,1), inset 0 -3px 6px rgba(20,17,13,.12)"),
+                C(Glass, Light, "--ts-surf-chosen-drop", "0 0 0 1px rgba(20,17,13,.08), 0 2px 3px rgba(20,17,13,.35), 0 10px 22px rgba(20,17,13,.35)"),
                 C(Glass, Light, "--ts-knob-volume", "inset 0 2px 0 rgba(255,255,255,1)"),
-                C(Glass, Light, "--ts-track-volume", "inset 0 3px 6px rgba(20,17,13,.32), inset 0 -1px 0 rgba(255,255,255,1)"),
+                C(Glass, Light, "--ts-surf-track-volume", "inset 0 3px 6px rgba(20,17,13,.32), inset 0 -1px 0 rgba(255,255,255,1)"),
                 C(Glass, Light, "--ts-control-edge", "#14110D@0.0"),
-                C(Glass, Dark, "--ts-chosen-volume", "inset 0 1px 0 rgba(255,255,255,.5)"),
-                C(Glass, Dark, "--ts-chosen-drop", "0 0 0 1px rgba(242,181,68,.45), 0 0 18px rgba(242,181,68,.35), 0 6px 14px rgba(0,0,0,.7)"),
+                C(Glass, Dark, "--ts-surf-chosen-volume", "inset 0 1px 0 rgba(255,255,255,.5)"),
+                C(Glass, Dark, "--ts-surf-chosen-drop", "0 0 0 1px rgba(242,181,68,.45), 0 0 18px rgba(242,181,68,.35), 0 6px 14px rgba(0,0,0,.7)"),
                 C(Glass, Dark, "--ts-knob-volume", "inset 0 1px 0 rgba(255,255,255,.5)"),
-                C(Glass, Dark, "--ts-track-volume", "inset 0 3px 7px rgba(0,0,0,.85), inset 0 -1px 0 rgba(255,255,255,.14)"),
+                C(Glass, Dark, "--ts-surf-track-volume", "inset 0 3px 7px rgba(0,0,0,.85), inset 0 -1px 0 rgba(255,255,255,.14)"),
                 C(Glass, Dark, "--ts-control-edge", "#FFFFFF@0.0"),
-                C(Balloons, Light, "--ts-track-volume", "inset 0 4px 0 rgba(14,36,102,.22), inset 0 4px 8px rgba(14,36,102,.38)"),
-                C(Balloons, Light, "--ts-chosen-drop", "0 4px 0 rgba(14,36,102,1), 0 9px 14px rgba(14,36,102,.32)"),
-                C(Balloons, Dark, "--ts-track-volume", "inset 0 4px 0 rgba(0,0,0,.45), inset 0 4px 9px rgba(0,0,0,.75)"),
-                C(Balloons, Dark, "--ts-chosen-drop", "0 4px 0 rgba(4,6,26,1), 0 9px 16px rgba(0,0,0,.6)"),
+                C(Balloons, Light, "--ts-surf-track-volume", "inset 0 4px 0 rgba(14,36,102,.22), inset 0 4px 8px rgba(14,36,102,.38)"),
+                C(Balloons, Light, "--ts-surf-chosen-drop", "0 4px 0 rgba(14,36,102,1), 0 9px 14px rgba(14,36,102,.32)"),
+                C(Balloons, Dark, "--ts-surf-track-volume", "inset 0 4px 0 rgba(0,0,0,.45), inset 0 4px 9px rgba(0,0,0,.75)"),
+                C(Balloons, Dark, "--ts-surf-chosen-drop", "0 4px 0 rgba(4,6,26,1), 0 9px 16px rgba(0,0,0,.6)"),
             }),
 
             V("f8", "d", "Clear steps", "settings", DarkLooks, "plain", new[]
             {
-                C(Glass, Dark, "--ts-bg", "#0B0A09"), C(Glass, Dark, "--ts-glass-panel", "#24221F@0.96"), C(Glass, Dark, "--ts-sheet-open", "#34312C"),
+                C(Glass, Dark, "--ts-bg", "#0B0A09"), C(Glass, Dark, "--ts-surf-glass-panel", "#24221F@0.96"), C(Glass, Dark, "--ts-sheet-open", "#34312C"),
                 C(Glass, Dark, "--ts-surface-2", "#3E3A34"), C(Glass, Dark, "--ts-app-glass-edge", "#FFFFFF@0.20"), C(Glass, Dark, "--ts-glass-over-edge", "#FFFFFF@0.22"),
-                C(Glass, Dark, "--ts-glass-volume", "inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.12), inset 0 18px 20px -14px rgba(255,255,255,.10), inset 0 -16px 20px -10px rgba(0,0,0,.5)"),
-                C(Balloons, Dark, "--ts-bg", "#080C26"), C(Balloons, Dark, "--ts-glass-panel", "#1E2766@0.97"), C(Balloons, Dark, "--ts-sheet-open", "#2C3889"),
+                C(Glass, Dark, "--ts-surf-glass-volume", "inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.12), inset 0 18px 20px -14px rgba(255,255,255,.10), inset 0 -16px 20px -10px rgba(0,0,0,.5)"),
+                C(Balloons, Dark, "--ts-bg", "#080C26"), C(Balloons, Dark, "--ts-surf-glass-panel", "#1E2766@0.97"), C(Balloons, Dark, "--ts-sheet-open", "#2C3889"),
                 C(Balloons, Dark, "--ts-surface-2", "#36439A"),
             }),
             V("f8", "e", "Lit layers", "settings", DarkLooks, "plain", new[]
             {
-                C(Glass, Dark, "--ts-bg", "#070605"), C(Glass, Dark, "--ts-glass-panel", "#2B2824@0.97"), C(Glass, Dark, "--ts-sheet-open", "#3D3933"),
+                C(Glass, Dark, "--ts-bg", "#070605"), C(Glass, Dark, "--ts-surf-glass-panel", "#2B2824@0.97"), C(Glass, Dark, "--ts-sheet-open", "#3D3933"),
                 C(Glass, Dark, "--ts-surface-2", "#48433C"), C(Glass, Dark, "--ts-app-glass-edge", "#FFFFFF@0.28"), C(Glass, Dark, "--ts-glass-over-edge", "#FFFFFF@0.30"),
-                C(Glass, Dark, "--ts-glass-volume", "inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.16), inset 0 28px 28px -18px rgba(255,236,200,.10), inset 0 -16px 20px -10px rgba(0,0,0,.5)"),
-                C(Glass, Dark, "--ts-well-volume", "inset 0 1px 0 rgba(255,255,255,.40)"),
-                C(Balloons, Dark, "--ts-bg", "#050820"), C(Balloons, Dark, "--ts-glass-panel", "#232D78@0.98"), C(Balloons, Dark, "--ts-sheet-open", "#3442A0"),
+                C(Glass, Dark, "--ts-surf-glass-volume", "inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.16), inset 0 28px 28px -18px rgba(255,236,200,.10), inset 0 -16px 20px -10px rgba(0,0,0,.5)"),
+                C(Glass, Dark, "--ts-surf-well-volume", "inset 0 1px 0 rgba(255,255,255,.40)"),
+                C(Balloons, Dark, "--ts-bg", "#050820"), C(Balloons, Dark, "--ts-surf-glass-panel", "#232D78@0.98"), C(Balloons, Dark, "--ts-sheet-open", "#3442A0"),
                 C(Balloons, Dark, "--ts-surface-2", "#3F4EB0"),
             }),
 
             V("f9", "d", "Lifted, hairline", "guide", AllLooks, "camera", new[]
             {
                 C(Glass, Light, "--ts-control-edge", "#14110D@0.10"), C(Glass, Dark, "--ts-control-edge", "#FFFFFF@0.12"),
-                C(Glass, Light, "--ts-raised-drop", "0 1px 2px rgba(20,17,13,.30), 0 8px 18px -2px rgba(20,17,13,.40)"),
-                C(Glass, Dark, "--ts-raised-drop", "0 0 0 1px rgba(255,255,255,.10), 0 3px 6px rgba(0,0,0,.7), 0 12px 24px -2px rgba(0,0,0,.7)"),
-                C(Glass, Light, "--ts-raised-volume", "inset 0 1.5px 0 rgba(255,255,255,1), inset 0 -2px 4px rgba(20,17,13,.08)"),
-                C(Glass, Dark, "--ts-raised-volume", "inset 0 1px 0 rgba(255,255,255,.45)"),
-                C(Balloons, Light, "--ts-raised-drop", "0 3px 0 rgba(14,36,102,.85)"), C(Balloons, Dark, "--ts-raised-drop", "0 3px 0 rgba(6,10,34,1)"),
+                C(Glass, Light, "--ts-surf-raised-drop", "0 1px 2px rgba(20,17,13,.30), 0 8px 18px -2px rgba(20,17,13,.40)"),
+                C(Glass, Dark, "--ts-surf-raised-drop", "0 0 0 1px rgba(255,255,255,.10), 0 3px 6px rgba(0,0,0,.7), 0 12px 24px -2px rgba(0,0,0,.7)"),
+                C(Glass, Light, "--ts-surf-raised-volume", "inset 0 1.5px 0 rgba(255,255,255,1), inset 0 -2px 4px rgba(20,17,13,.08)"),
+                C(Glass, Dark, "--ts-surf-raised-volume", "inset 0 1px 0 rgba(255,255,255,.45)"),
+                C(Balloons, Light, "--ts-surf-raised-drop", "0 3px 0 rgba(14,36,102,.85)"), C(Balloons, Dark, "--ts-surf-raised-drop", "0 3px 0 rgba(6,10,34,1)"),
             }),
             V("f9", "e", "Floating, no edge", "guide", AllLooks, "camera", new[]
             {
                 C(Glass, Light, "--ts-control-edge", "#14110D@0.0"), C(Glass, Dark, "--ts-control-edge", "#FFFFFF@0.0"),
-                C(Glass, Light, "--ts-raised-drop", "0 3px 6px rgba(20,17,13,.45), 0 18px 32px -4px rgba(20,17,13,.60)"),
-                C(Glass, Dark, "--ts-raised-drop", "0 0 0 1px rgba(255,255,255,.16), 0 0 16px rgba(255,236,200,.10), 0 14px 28px rgba(0,0,0,.9)"),
-                C(Glass, Light, "--ts-raised-volume", "inset 0 2px 0 rgba(255,255,255,1), inset 0 -4px 8px rgba(20,17,13,.10)"),
-                C(Glass, Dark, "--ts-raised-volume", "inset 0 1.5px 0 rgba(255,255,255,.6), inset 0 14px 14px -10px rgba(255,255,255,.12)"),
-                C(Balloons, Light, "--ts-raised-drop", "0 5px 0 rgba(14,36,102,.9), 0 10px 18px rgba(14,36,102,.25)"),
-                C(Balloons, Dark, "--ts-raised-drop", "0 5px 0 rgba(4,6,26,1), 0 10px 20px rgba(0,0,0,.5)"),
+                C(Glass, Light, "--ts-surf-raised-drop", "0 3px 6px rgba(20,17,13,.45), 0 18px 32px -4px rgba(20,17,13,.60)"),
+                C(Glass, Dark, "--ts-surf-raised-drop", "0 0 0 1px rgba(255,255,255,.16), 0 0 16px rgba(255,236,200,.10), 0 14px 28px rgba(0,0,0,.9)"),
+                C(Glass, Light, "--ts-surf-raised-volume", "inset 0 2px 0 rgba(255,255,255,1), inset 0 -4px 8px rgba(20,17,13,.10)"),
+                C(Glass, Dark, "--ts-surf-raised-volume", "inset 0 1.5px 0 rgba(255,255,255,.6), inset 0 14px 14px -10px rgba(255,255,255,.12)"),
+                C(Balloons, Light, "--ts-surf-raised-drop", "0 5px 0 rgba(14,36,102,.9), 0 10px 18px rgba(14,36,102,.25)"),
+                C(Balloons, Dark, "--ts-surf-raised-drop", "0 5px 0 rgba(4,6,26,1), 0 10px 20px rgba(0,0,0,.5)"),
             }),
 
             V("f10", "a", "Today .55", "gallery", AllLooks, "camera", None),
@@ -303,8 +303,8 @@ namespace TileStories.DevTools
             V("f19", "a", "Today: light 0.72, dark 0.82", "gallery", AllLooks, "plain", None, ("veil", "on")),
             V("f19", "b", "Dark 0.92, light 0.72", "gallery", AllLooks, "plain", new[] { C("", Dark, "--ts-veil-glass", "#1C1A17@0.92") }, ("veil", "on")),
             V("f19", "c", "Dark 0.92, light 0.6", "gallery", AllLooks, "plain", new[] { C("", Light, "--ts-veil-glass", "#FBF8F2@0.6"), C("", Dark, "--ts-veil-glass", "#1C1A17@0.92") }, ("veil", "on")),
-            V("f20", "a", "Panel glass 0.88", "item", new[] { 1 }, "camera", new[] { C(Glass, Dark, "--ts-glass-panel", "#1A1B1E@0.88") }),
-            V("f20", "b", "Panel glass 0.94", "item", new[] { 1 }, "camera", new[] { C(Glass, Dark, "--ts-glass-panel", "#1A1B1E@0.94") }),
+            V("f20", "a", "Panel glass 0.88", "item", new[] { 1 }, "camera", new[] { C(Glass, Dark, "--ts-surf-glass-panel", "#1A1B1E@0.88") }),
+            V("f20", "b", "Panel glass 0.94", "item", new[] { 1 }, "camera", new[] { C(Glass, Dark, "--ts-surf-glass-panel", "#1A1B1E@0.94") }),
             V("f20", "c", "Today 0.78", "item", new[] { 1 }, "camera", None),
             V("f22", "a", "Chosen face opaque tint", "guide", PremiumLooks, "camera", new[] { C(Glass, Light, "--ts-result-fill", "#DCDFE8@1"), C(Glass, Dark, "--ts-result-fill", "#302A22@1") }),
             V("f22", "b", "Chosen face tint 0.3", "guide", PremiumLooks, "camera", new[] { C(Glass, Light, "--ts-result-fill", "#1E3A8A@0.3"), C(Glass, Dark, "--ts-result-fill", "#F2B544@0.24") }),

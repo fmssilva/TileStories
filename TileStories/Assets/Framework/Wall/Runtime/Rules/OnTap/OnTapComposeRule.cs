@@ -6,36 +6,16 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // On tap's composer (the Lab's src/world/on-tap-compose.js, rounds L2b, L3b-L3e; R3 On tap §0, §6; the developer, 2026-12-01: "the R3
-    // defaults, every good option composable", 2026-12-02: "the body never yields"; Editor node 2.7 global.on-tap, its Recipe row and
-    // Compose foldout; Places › a place › its marker look). The float a tap opens is built from 12 independent parts, each picked from its
-    // own registry; a Recipe sets every part in one pick; each part may be overridden as a design cell of its own ("recipe" = the recipe's).
-    //   - Resolve(recipe, over, env): the parts in Order, Body first, each the override, else the recipe's (an unknown key: named, the
-    //     recipe's taken). A part the body does not draw keeps the recipe's and is unused; a part none of whose options works is unused. A
-    //     value whose needs fail (data from outside a pick: the phone's width, a place's or a level's marker) yields to the recipe's when it
-    //     works, else the part's first that works, named "<option> (<why>): using <got>". No fallback chain. Never a throw, never silent.
-    //   - OptionWhy(part, key, plan, env): why the Editor greys an option ("" = it can be picked; the width ignored: it yields on its own).
-    //   - Cascade(recipe, over, env): only a Body or Recipe pick moves other cells; each override that no longer works goes back to the
-    //     recipe's (or the first that works), every move named.
-    //   - PlanFor(settings, styleRecipe, style, mode, placeTapMarker, env, placeTap, levelTap): the cells read through ThemeCellRule; a place's recipe
-    //     over its level's over the app's; a place's marker pick wins.
-    // The drawing is OnTapView's and OnTapLine's; the line's path is WorldLineRule's, the arc OnTapArcRule's, the turn WallPanelTurnRule's,
-    // the idle OnTapIdleRule's, the bunch OnTapBunchRule's, the ramp OnTapScrimRule's, the depth OnTapDepthRule's.
     public static class OnTapComposeRule
     {
-        // The part keys, in the order they resolve (TAP_PART_ORDER)
         public const string Body = "body", Layers = "layers", Tint = "tint", Picture = "picture", Place = "place", Look = "look", Line = "line",
             Marker = "marker", Sub = "sub", Lift = "lift", Entrance = "entrance", Idle = "idle";
-        // The plan's facing (no part, round V7f2): the Wall panel class's turn decides (Resolve): "phone" when it always faces the phone
-        // (Face, or a cap of 90 deg or more), else "wall" (it lies on the wall and turns up to its cap: WallPanelTurnRule)
         public const string Facing = "facing";
 
-        // A compose cell's value for "the recipe's" (an empty or unknown cell shows it too)
         public const string FromRecipe = "recipe";
 
         public static readonly IReadOnlyList<string> Order = new[] { Body, Layers, Tint, Picture, Place, Look, Line, Marker, Sub, Lift, Entrance, Idle };
 
-        // What a panel body draws: every part but itself (TAP_ALL_USES)
         public static readonly IReadOnlyList<string> AllUses = Order.Where(k => k != Body).ToArray();
 
         private static readonly TapNeed Plates = TapNeed.PartIn(Body, "needs a Plaque, Bubble or Card body (flat plates)", "plaque", "bubble", "card");
@@ -48,11 +28,10 @@ namespace TileStories.Wall
         private static TapPartDef[] TintOptions() =>
             new[] { new TapPartDef("look", "The look's", "the body's own face token (--ts-ontap-face, the balloon's)", "none") }
                 .Concat(Roles.Select(r => new TapPartDef(r.key, r.name,
-                    "the body's tint the role's token --ts-role-" + r.key + " (its ink --ts-role-" + r.key + "-ink): a USS class on OnTapView / the balloon sprite's tint", "none",
+                    "the body's tint the role's token --ts-el-role-" + r.key + " (its ink --ts-el-role-" + r.key + "-ink): a USS class on OnTapView / the balloon sprite's tint", "none",
                     TapNeed.PartIn(Body, "only a Balloon, Bubble or Card takes a colour", "balloon", "bubble", "card"),
                     TapNeed.EnvEq("roles", true, "the look draws every role alike (Button colours: Accent)")))).ToArray();
 
-        // The 12 registries (TAP_PARTS)
         public static readonly IReadOnlyList<TapPart> Parts = new[]
         {
             new TapPart(Body, "Body", "What holds the words and the buttons. The first row: every other part follows it, never the other way round.",
@@ -138,7 +117,6 @@ namespace TileStories.Wall
                 [Marker] = marker, [Sub] = sub, [Lift] = lift, [Entrance] = entrance, [Idle] = idle,
             }, focus);
 
-        // The 12 recipes (TAP_RECIPES), each a full set of parts and its focus; the first is the recipe an unknown key takes
         public static readonly IReadOnlyList<TapRecipe> Recipes = new[]
         {
             R("plaque", "Plaque", "spotlight", "single", "plaque", "arch", "inbody", "pill", "straight", "look", "show", "subrow", "flat", "grow", "none"),
@@ -155,23 +133,17 @@ namespace TileStories.Wall
             R("cardonly", "Card only", "ring", "single", "cardonly", "none", "inbody", "pill", "none", "look", "show", "subrow", "flat", "pop", "none"),
         };
 
-        // The app's registries
         public static readonly TapComposeRegistry Registry = new TapComposeRegistry(Parts, Recipes);
 
-        // Each Style's default recipe is data: the theme's style option declares it as its own pick under this key (TAP_STYLE_RECIPE,
-        // R3 §0; round L3b: Premium opens Fan-out, Plaque stays a recipe), read like a theme knob's own (ThemeCellRule.KnobsOf)
         public const string StyleRecipeKey = "onTapRecipe";
 
-        // Each Theme's own recipe, read from the style it wears (a style that declares none: "")
         public static IReadOnlyDictionary<string, string> StyleRecipeOf(ThemeTable table) =>
             table == null ? new Dictionary<string, string>()
             : table.Themes.ToDictionary(t => t, t => table.StyleOfTheme(t)?.Own.TryGetValue(StyleRecipeKey, out var v) == true ? v : "");
 
-        // The Recipe row: a design cell per Style x Mode, each style's own recipe (D.app.onTap.recipe)
         public static KnobDef RecipeDef(IReadOnlyDictionary<string, string> styleRecipe) =>
             new KnobDef("recipe", "app.onTap.recipe", "Recipe", Recipes.Select(r => r.Key), styleRecipe);
 
-        // A part's Compose row: a design cell per Style x Mode, "recipe" or one of its options (D.app.onTap.compose.<part>)
         public static KnobDef ComposeDef(string part, IReadOnlyDictionary<string, string> styleRecipe)
         {
             var p = Registry.Part(part);
@@ -183,7 +155,6 @@ namespace TileStories.Wall
         public static TapRecipe Recipe(string key) => Registry.Recipe(key);
         public static TapPartDef Def(string part, string key) => Registry.Part(part)?.Def(key);
 
-        // One need met on the plan so far and the phone (tapNeedOk)
         public static bool NeedOk(TapNeed n, IReadOnlyDictionary<string, string> plan, TapEnv env)
         {
             if (n.Any != null)
@@ -205,8 +176,6 @@ namespace TileStories.Wall
             return !(n.Not != null && n.Not.Contains(v) || n.In != null && !n.In.Contains(v));
         }
 
-        // The first need of an option that fails (null: every need met) (tapNeedFail); noEnv: the needs that yield on their own (the width)
-        // are ignored, as when the Editor greys a pick
         public static TapNeed NeedFail(TapPartDef def, IReadOnlyDictionary<string, string> plan, TapEnv env, bool noEnv = false)
         {
             if (def == null) return null;
@@ -218,7 +187,6 @@ namespace TileStories.Wall
             return null;
         }
 
-        // Does the plan's body draw this part (tapUses): Body always; an unknown body or one with no list draws every part
         public static bool Uses(IReadOnlyDictionary<string, string> plan, string part, TapComposeRegistry registry = null)
         {
             if (part == Body) return true;
@@ -234,8 +202,6 @@ namespace TileStories.Wall
             return null;
         }
 
-        // The plan (tapComposeResolve): recipe a key (unknown: the registry's first, as the Lab; the Editor names an unknown cell through
-        // ThemeCellRule.Problems), over {part: key} (absent or "recipe" = the recipe's), env the phone now
         public static TapPlan Resolve(string recipe, IReadOnlyDictionary<string, string> over, TapEnv env, TapComposeRegistry registry = null,
             WorldClassEntry turnClass = null)
         {
@@ -281,18 +247,12 @@ namespace TileStories.Wall
             return new TapPlan(r.Key, plan, warns, unused);
         }
 
-        // The panel's facing from its class's turn (the Lab's tapComposeResolve, round V7f2): it faces the phone when it always does
-        // (Face) or its cap is 90 deg or more; else it lies on the wall and turns up to its cap
         public static string FacingOf(WorldClassEntry cls) =>
             cls != null && (cls.TurnMode == WorldTurnMode.Face || (cls.TurnCap ?? 0) >= 90) ? "phone" : "wall";
 
-        // Why an option cannot be picked on a plan (tapOptionWhy): its first failed need's words, the needs that yield ignored; "" when it can
         public static string OptionWhy(string part, string key, IReadOnlyDictionary<string, string> plan, TapEnv env, TapComposeRegistry registry = null) =>
             NeedFail((registry ?? Registry).Part(part)?.Def(key), plan, env, true)?.Why ?? "";
 
-        // A Body or Recipe pick (tapCascade; the only picks that may move other cells): each override that no longer works goes back to the
-        // recipe's (or to the part's first option that works when the recipe's does not); an unknown override is dropped. The needs that
-        // yield are ignored (they yield at run time)
         public static TapCascade Cascade(string recipe, IReadOnlyDictionary<string, string> over, TapEnv env, TapComposeRegistry registry = null)
         {
             registry = registry ?? Registry;
@@ -328,16 +288,12 @@ namespace TileStories.Wall
             return new TapCascade(kept, changes);
         }
 
-        // The recipe for a place on the phone's style and mode (tapRecipeOf): the place's own pick, else its level's, else the app's design
-        // cell (the cell, else the style's own: styleRecipe, StyleRecipeOf); an unknown place or level pick is passed over
         public static string RecipeOf(OnTapSettings settings, IReadOnlyDictionary<string, string> styleRecipe, string style, string mode,
             string placeTap = "", string levelTap = "") =>
             Recipe(placeTap) != null ? placeTap
             : Recipe(levelTap) != null ? levelTap
             : ThemeCellRule.Resolve(RecipeDef(styleRecipe), settings?.recipe, null, style, mode).Value;
 
-        // The overrides now (tapOver): each part's cell other than "recipe" (an unknown option is passed on, so the resolver names it);
-        // a place's own marker pick ("" = the wall's) wins over the cell
         public static Dictionary<string, string> OverridesOf(OnTapSettings settings, IReadOnlyDictionary<string, string> styleRecipe, string style,
             string mode, string placeTapMarker = "")
         {
@@ -354,33 +310,24 @@ namespace TileStories.Wall
             return over;
         }
 
-        // The plan for a place on this phone now (tapPlanFor)
         public static TapPlan PlanFor(OnTapSettings settings, IReadOnlyDictionary<string, string> styleRecipe, string style, string mode,
             string placeTapMarker, TapEnv env, string placeTap = "", string levelTap = "") =>
             Resolve(RecipeOf(settings, styleRecipe, style, mode, placeTap, levelTap), OverridesOf(settings, styleRecipe, style, mode, placeTapMarker), env);
 
-        // The place's marker while On tap is open (the Lab's world.placeMarker): the plan's Marker part applies only to a place with a model
-        // or a region, while its float is open and not docked; else the marker shows as it is
         public static string MarkerOf(TapPlan plan, bool open, bool docked, bool hasModelOrRegion) =>
             open && !docked && hasModelOrRegion && plan != null ? plan[Marker] : "show";
 
-        // How the float arrives for the look's form (on-tap-compose.css): Full and Calm its Entrance, Reduced a fade, Still at once ("")
         public static string EntranceOf(string entrance, EffectForm form) =>
             form == EffectForm.Reduced ? "fade" : form == EffectForm.Still ? "" : entrance ?? "";
 
-        // The entrance waits for the line to draw (--ts-duration-draw), but Fly, which leaves from the marker itself
         public static bool EntranceAfterLine(string entrance) => entrance != "fly";
 
-        // A button's look on the arc: Mini balloons stay, Chips become role discs, the rest their own (tcpArc)
         public static string ArcLook(string look) => look == "chips" ? "roles" : look ?? "";
     }
 
-    // The code declarations the Editor shows as passive rows on 2.7 (TAP_DECL, R3 §2-§3, rounds L3b-L3e): pt on the phone at the default zoom
     public static class OnTapDecl
     {
         public const double HaloPt = 2;
-        // The world line's soft S (WorldLineRule, String and Pencil): each handle pushed this far across, at most this share of its length
-        // (OT-115: wavier than the Lab's 18 pt / 8 %; OT-120: a soft S that reads on a straight run too, the main lines of both styles)
         public const double WavePt = 36;
         public const double WaveShare = 0.15;
         public const double RingPt = 24;
@@ -388,17 +335,13 @@ namespace TileStories.Wall
         public const double IdleMaxDeg = 3;
         public const double IdleHoldS = 1;
 
-        // A balloon's words end above this share of its height (its foot narrows), round V2
         public const double BalloonBand = 0.79;
 
-        // The Lift part: lifted this far (cm on the real wall), capped
         public const double LiftCm = 10;
         public const double LiftMaxCm = 12;
 
-        // A band shorter than this (pt) is a landscape band: Fan-out lays its picture left of its words, the bunch stands beside its marker
         public const double LandPt = 330;
 
-        // Each line's core width (a line not listed: 3)
         public static readonly IReadOnlyDictionary<string, double> LinePt = new Dictionary<string, double>
         {
             ["straight"] = 3, ["string"] = 3, ["spring"] = 2.5, ["rod"] = 4, ["post"] = 11, ["pencil"] = 3,
@@ -410,7 +353,6 @@ namespace TileStories.Wall
         public static readonly TapBunchDecl Bunch = new TapBunchDecl();
         public static readonly TapRowDecl Row = new TapRowDecl();
 
-        // A band of this height (pt) is landscape (ui.tap.land)
         public static bool Landscape(double bandHeightPt) => bandHeightPt < LandPt;
     }
 }

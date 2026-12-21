@@ -81,7 +81,7 @@
     border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl);
     border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl);
 }
-.ts-style-balloons .entry-page--panel .entry-page__body { border-width: var(--ts-outline-width); border-color: var(--ts-outline); border-bottom-width: var(--ts-lip-m); }
+.ts-style-balloons .entry-page--panel .entry-page__body { border-width: var(--ts-outline-width); border-color: var(--ts-line-ink); border-bottom-width: var(--ts-lip-m); }
 .entry-page--panel .entry-page__mid { flex-grow: 0; }
 .entry-page--panel .entry-page__fig { padding-bottom: var(--ts-space-4); }
 .cam.entry-page--panel.cam--off .entry-page__fig { padding-top: 0; }

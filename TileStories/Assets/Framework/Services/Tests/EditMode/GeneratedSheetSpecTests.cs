@@ -17,17 +17,15 @@ namespace TileStories.Editor.Tests
 
         private static readonly string[] UnityAhead = { "--ts-glass-media", "--ts-glass-stage", "--ts-subrow-line",
             "--ts-commands-rule", "--ts-commands-rule-lit",
-            "--ts-period-face", "--ts-period-edge", "--ts-period-rule", "--ts-period-key-face", "--ts-period-key-edge", "--ts-period-lit-face" };
+            "--ts-period-face", "--ts-period-edge", "--ts-period-rule", "--ts-period-key-edge", "--ts-period-lit-face" };
 
         [Test]
         public void TheSheet_TheLabsRules_InItsOrder_WithItsDeclarations()
         {
             var mine = Rules().Where(r => !r.Selector.Contains(GeneratedSheetSpec.ReduceCutClass)).ToList();
-            // - AT-261: the Lab's derived glass rules (only retired names) Unity no longer writes
             var lab = LabThemeJson.Load().Sheet.Where(r => !r.Key.Contains(GeneratedSheetSpec.FormatClassPrefix)
                 && !(r.Value.Count > 0 && r.Value.All(d => ThemeTableImport.Retired.Contains(d.Substring(0, d.IndexOf(':')))))).ToList();
             Assert.Greater(lab.Count, 60, "precondition: the Lab's sheet");
-            // - AT-261: ...and the rule written for those retired names alone (with Unity's ahead values)
             var labKeys = new HashSet<string>(lab.Select(r => r.Key));
             mine = mine.Where(r => labKeys.Contains(r.Selector) || !r.Declarations.Where(d => d.InUss).All(d => ThemeTableImport.Retired.Contains(d.Name)
                 || UnityAhead.Contains(d.Name) || ThemeTableImport.UnityAhead.Contains(d.Name) || GeneratedSheetSpec.UnityOnlyDeclarations.Contains(d.Name))).ToList();
@@ -110,7 +108,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheGlass_NoDerivedGlassRule_TheFacesAreTheStylesOwnTokens()
         {
-            // AT-261 (U-CL KIT-AUDIT): the derived over/read/tab glass is retired; every face is a token of the style's own mode set
             const string root = ".ts-app.ts-theme-default";
             var rules = Rules();
             Assert.IsFalse(rules.Any(r => r.Selector.StartsWith(root + ".ts-style-") && r.Selector.EndsWith(".ts-sun-bright")

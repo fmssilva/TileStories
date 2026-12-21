@@ -8,12 +8,6 @@ namespace TileStories.Services
     // The celebration over an element: Premium's gold seal or Playful's confetti (MD-144, 305, 315, 624).
     // UiEffects.Play(el, EffectRoles.Celebrate) lands here with the style's pick. A layer over the element, removed at the end:
     //   - gold_seal: the seal's gold stroke drawn round the element (ConfettiRule.SealStroke), the gold glow (TsHalo, box), a sheen
-    //     crossing it in the look's shine (its own Painter2D band, not TsLight's moving light), 10 slow gold sparks, the "In place" chip;
-    //   - confetti_pop: 34 confetti in the role colours (the theme's role lips; a look whose lips carry no hue: ButtonStateRule's
-    //     strong role tones) and the "Yes!" stamp;
-    //   - Off: nothing seen; Reduce Motion: a still sheen and "In place".
-    // Every look plays the Snapped cue (the success haptic and sound). Its seconds are ConfettiRule's (MD-144: the seal 1.0 s, the
-    // confetti 1.2 s), on the driver's Attention slot.
     public static class CelebrateEffect
     {
         public const string Block = "ts-celebrate";
@@ -82,7 +76,6 @@ namespace TileStories.Services
                 }
                 else
                 {
-                    // «In place» on the wall's gold: the kit's badge (TsBadge wall, U-CL K5)
                     var chip = new TsBadge(AppWords.Get("celebrate_in_place"), "wall") { name = "chip" };
                     chip.AddToClassList(Block + "__chip");
                     Add(chip);
@@ -110,7 +103,7 @@ namespace TileStories.Services
                 for (int i = 0; i < _colours.Length; i++)
                 {
                     string role = Roles[i % Roles.Length];
-                    theme.TryColour("--ts-role-" + role + "-lip", out var lip);
+                    theme.TryColour("--ts-el-role-" + role + "-lip", out var lip);
                     _colours[i] = ButtonStateRule.Carries(lip) ? lip : ButtonStateRule.StrongOf(ButtonStateRule.RoleHue(role).Value);
                 }
                 MarkDirtyRepaint();

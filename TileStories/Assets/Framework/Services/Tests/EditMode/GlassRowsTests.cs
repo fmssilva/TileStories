@@ -53,7 +53,7 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        [TestCase("app.design-system.looks.panel-glass", "--ts-glass-panel", "rgba(251, 250, 247, 0.6)")]
+        [TestCase("app.design-system.looks.panel-glass", "--ts-surf-glass-panel", "rgba(251, 250, 247, 0.6)")]
         [TestCase("app.design-system.looks.sheet-glass", "--ts-glass-sheet", "rgba(251, 250, 247, 0.6)")]
         [TestCase("app.design-system.looks.stacked-sheet-glass", "--ts-glass-stack", "rgba(251, 250, 247, 0.6)")]
         [TestCase("app.design-system.looks.media-glass", "--ts-glass-media", "rgba(251, 250, 247, 0.6)")]
@@ -80,11 +80,11 @@ namespace TileStories.Editor.Tests
             foreach (string mode in new[] { "light", "dark" })
             {
                 Assert.AreEqual(0.3f, GlassRows.Own(_copy, "balloons", mode, "--ts-glass-stage").Value, 0.001f, "MD-252 stage " + mode);
-                Assert.AreEqual(mode == "light" ? 0.895f : 0.985f, GlassRows.Own(_copy, "balloons", mode, "--ts-glass-panel").Value, 0.001f, "AT-247 (V11) panel " + mode);
+                Assert.AreEqual(mode == "light" ? 0.895f : 0.985f, GlassRows.Own(_copy, "balloons", mode, "--ts-surf-glass-panel").Value, 0.001f, "AT-247 (V11) panel " + mode);
             }
-            Assert.IsTrue(GlassRows.Set(_copy, "balloons", "light", "--ts-glass-panel", 0.66f), "Playful's own panel glass takes an edit");
-            Assert.AreEqual(0.66f, GlassRows.Own(_copy, "balloons", "light", "--ts-glass-panel").Value, 1e-4f);
-            foreach (var token in GlassRows.TokenOf.Values.Where(t => t != "--ts-glass-stage" && t != "--ts-glass-panel"))
+            Assert.IsTrue(GlassRows.Set(_copy, "balloons", "light", "--ts-surf-glass-panel", 0.66f), "Playful's own panel glass takes an edit");
+            Assert.AreEqual(0.66f, GlassRows.Own(_copy, "balloons", "light", "--ts-surf-glass-panel").Value, 1e-4f);
+            foreach (var token in GlassRows.TokenOf.Values.Where(t => t != "--ts-glass-stage" && t != "--ts-surf-glass-panel"))
             {
                 Assert.IsNull(GlassRows.Own(_copy, "balloons", "light", token), token + ": Playful draws its own ground");
                 Assert.IsFalse(GlassRows.Set(_copy, "balloons", "light", token, 0.7f), token);

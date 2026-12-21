@@ -303,7 +303,7 @@
   "type": "TileStories.Services.TsHalo",
   "member": "RimPx",
   "value": "1.5",
-  "token": "--ts-halo-rim"
+  "token": "--ts-line-halo-rim"
  },
  {
   "type": "TileStories.Services.TsHalo",

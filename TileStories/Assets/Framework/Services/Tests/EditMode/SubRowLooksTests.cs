@@ -17,7 +17,7 @@ namespace TileStories.Editor.Tests
         public void TheWellAndPeriodLooks_TheAppsPickUnderTheRowsOwn()
         {
             var row = new SubRowView();
-            Assert.AreEqual(("raised", "raised"), (row.ShownWellLook, row.ShownPeriodLook), "the defaults: raised (today's look)");
+            Assert.AreEqual(("sunk", "raised"), (row.ShownWellLook, row.ShownPeriodLook), "the defaults: the row's well sunk (U-CL KIT-U4A: the well is the kit's sunk surface), its periods raised");
             Assert.IsTrue(row.ClassListContains("ts-subrow--well-raised"));
             ThemeController.SetPartOptions(KitOptions.Valid(new Dictionary<string, string> { [KitOptions.SubRowWell.Name] = "glow", [KitOptions.SubRowPeriod.Name] = "outline" }));
             var picked = new SubRowView();
@@ -81,11 +81,11 @@ namespace TileStories.Editor.Tests
             var all = row.AddKind("All", "grid");
             var cube = row.AddKind("3D", "sparkles");
             row.ChosenKind = 0;
-            Assert.IsTrue(all.Checked, "MD-607: the kit's Checked form, the accent ring");
+            Assert.IsTrue(all.Selected, "MD-607 as U-CL KIT-U4A builds it: the chosen kind is the kit's Selected disc (its accent ring is the disc's LineMark.Chosen)");
             Assert.AreEqual(("chosen", "check"), (all.Status, all.Dot.Q<TsIcon>("mark").Key), "the chosen's badge: the disc's dot with its check");
             Assert.AreEqual("", cube.Status, "the others: no badge");
             row.ChosenKind = 1;
-            Assert.IsFalse(all.Checked, "one chosen at a time");
+            Assert.IsFalse(all.Selected, "one chosen at a time");
             Assert.AreEqual(("", "chosen"), (all.Status, cube.Status));
             Assert.IsNotNull(row.Periods.Q<TsVolume>(), "the When block wears the raised volume");
         }

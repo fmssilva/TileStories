@@ -97,10 +97,7 @@ namespace TileStories.Tests
             var media = Find<TsSegmented>("md10-media-seg");
             var animate = Find<TsSegmented>("md10-wall-seg");
             Debug.Log("[U-FX5] compact widths: Grid|Timeline " + media.layout.width + " pt, Wall 3|Pictures 4|3D 1 " + animate.layout.width + " pt");
-            // - md-10 R13 (2 px per pt): the chosen thumb flush with the track, 12 pt each side of a segment's words; the widths are judged on
-            //   the x2 print beside the mockup (text measured at x1 runs ~1 % wider than at the print's x2)
             Assert.AreEqual(0f, animate.resolvedStyle.paddingLeft + animate.resolvedStyle.paddingTop, 0.01f, "no track padding: the thumb flush");
-            // - V12d (AT-255, G-A D1): a key keeps its words and check at the mock's 4 pt sides (the md-10 12 pt superseded)
             Assert.AreEqual(CardTestInput.TokenPx("--ts-seg-pad-x"), animate.Items[1].resolvedStyle.paddingLeft, 0.01f, "the V12d sides of the words");
             Assert.AreEqual(CardTestInput.TokenPx("--ts-size-chip"), animate.Items[1].Q<Label>("words").resolvedStyle.fontSize, 0.01f, "the words at the chip size");
             var chosen = animate.Items[0];
@@ -135,15 +132,14 @@ namespace TileStories.Tests
         public IEnumerator SubRowKeysAndDots_4PtGaps_22PtDots()
         {
             var row = Find<SubRowView>("period-raised");
-            // - V12d (AT-252(2), AT-255, G-A D15): the era keys raised in the well, 4 pt apart (the md 2 pt superseded)
             float gap = CardTestInput.TokenPx("--ts-era-key-gap");
-            float dot = CardTestInput.TokenPx("--ts-subrow-kind-disc-h");
+            float dot = CardTestInput.TokenPx("--ts-disc-point");
             Assert.AreEqual(4f, gap, 0.01f, "precondition: the gap token");
             var a = row.PeriodKeys[0].worldBound;
             var b = row.PeriodKeys[1].worldBound;
             Assert.AreEqual(gap, b.xMin - a.xMax, 0.6f, "4 pt between keys");
             var d = row.PeriodDots[0].Q<TsStatusDot>().layout;
-            Assert.AreEqual((dot, dot), (d.width, d.height), "22 pt dots");
+            Assert.AreEqual((dot, dot), (d.width, d.height), "the dots not chosen: --ts-disc-point");
             yield return null;
         }
 
@@ -153,22 +149,20 @@ namespace TileStories.Tests
             var row = Find<SubRowView>("md22-subrow");
             Assert.AreEqual(DisplayStyle.None, row.Arc.resolvedStyle.display, "MD-481: no long line");
             Assert.AreEqual(DisplayStyle.None, row.Chevron.resolvedStyle.display, "no close chevron: the field closes it");
-            // - V12d (AT-255, G-A D14): the head's kinds are the mock's 40 pt discs over tab-size words, no check badge; the era keys' words
-            //   the key role (10.5, D15): the md-22 36 pt discs, 14/13 words and badge superseded
             float disc = CardTestInput.TokenPx("--ts-subrow-head-disc");
             var all = row.Kinds[0].Q(className: "ts-ibtn__disc");
             Assert.AreEqual((disc, disc), (all.layout.width, all.layout.height), "round discs, the chrome size");
-            Assert.AreEqual(CardTestInput.TokenPx("--ts-chosen-border"), all.resolvedStyle.borderTopWidth, 0.01f, "the chosen's accent ring");
+            Assert.AreEqual(LineMark.Chosen, TsSurface.MarkOf(all) & LineMark.Chosen, "the chosen's accent ring (U-CL KIT-U4A: the Selected disc's line mark, no border)");
             Assert.AreEqual(DisplayStyle.None, row.Kinds[0].Dot.resolvedStyle.display, "no check badge (V12d)");
             Assert.IsTrue(row.Kinds[0].Q(className: "ts-ibtn__label").worldBound.yMin >= all.worldBound.yMax, "the word under its disc");
-            Assert.IsNotNull(row.Kinds[3].Q<TsHalo>(), "the CTA kind lit gold");
+            Assert.AreNotEqual(LineMark.None, TsSurface.MarkOf(row.Kinds[3].Q(className: "ts-ibtn__disc")) & LineMark.Cta, "the CTA kind lit gold (U-CL KIT-U4A: the disc-cta pick 'raised n2 +cta', the CTA mark on its disc, no halo)");
             float words = CardTestInput.TokenPx("--ts-size-caption"), caps = CardTestInput.TokenPx("--ts-size-key"), kinds = CardTestInput.TokenPx("--ts-navbar-label");
             Assert.AreEqual((14f, 10.5f, 11.5f), (words, caps, kinds), "precondition: the V12d sizes, pt for pt");
             Assert.AreEqual(caps, row.PeriodKeys[0].Q<Label>().resolvedStyle.fontSize, 0.01f, "key words (capitals)");
             Assert.AreEqual(words, row.PeriodDots[0].Q<Label>().resolvedStyle.fontSize, 0.01f, "dot words");
             Assert.AreEqual(kinds, row.Kinds[0].Q<Label>().resolvedStyle.fontSize, 0.01f, "kind words (the tab size)");
             var volume = row.Periods.Q<TsVolume>();
-            Assert.AreEqual(("well", DisplayStyle.Flex), (volume.Kind, volume.resolvedStyle.display), "the When block: the raised well's own shadow (AT-108)");
+            Assert.AreEqual(((SurfaceDepth?)SurfaceDepth.Sunk, DisplayStyle.Flex), (TsSurface.DepthOf(row.Periods), volume.resolvedStyle.display), "the When block: the kit's sub-row well (U-CL KIT-U4A: --ts-cmp-subrow-well 'sunk', supersedes AT-108's raised well)");
             Assert.Greater(volume.LayerCount, 0, "its raised shadow drawn");
             yield return null;
         }

@@ -35,7 +35,7 @@ namespace TileStories.Editor.Tests
             ["DeviceStateStore._root"] = "the device folder seam: a test run points it at a temp folder (IsolatedVisitorState); null is persistentDataPath",
             ["TsAvatarButton.DressFace"] = "the kit avatar's composition hook: the Guide's MascotProfile.Dress, set once at load (the kit never names the Guide), as PoiCardHost.DressGuideFace",
             ["TsLiveGround.Baked"] = "a cache of the Live ground's baked light pictures by look and size: the same for every wall, no visit state",
-            ["ComponentGalleryLevels._elements"] = "the level demo page being built (set at the start of Build, read while it builds): the dev gallery only, not visit state",
+            ["ComponentGalleryLevels._components"] = "the level demo page being built (set at the start of Build, read while it builds): the dev gallery only, not visit state",
             ["ComponentGalleryV12Page._wall"] = "the V8 mock's cached wall picture (loaded once, read-only after): the dev gallery only, not visit state",
             ["ComponentGalleryV12Page.Pictures"] = "the V12 demo pages' cached pictures (each loaded once, read-only after): the dev gallery only, not visit state",
             ["ComponentGalleryV11Page.Seconds"] = "the V11 demo page's print knob (the light's pinned time, U-CL GUIDE): GuideV11GalleryTests sets it per print and its TearDown puts it back; the dev gallery only, not visit state",

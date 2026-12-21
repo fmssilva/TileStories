@@ -30,7 +30,7 @@ namespace TileStories.Tests
             ["Card --ts-navbar-height"] = "the card's Navigation bar's height (v5's) over the theme's",
             ["Card --ts-navbar-disc-raised"] = "the card's raised disc (v5's) over the theme's",
             ["kit --ts-navbar-inset"] = "the Item bar's frame (md-09): no floating inset, a var() of the theme's --ts-itembar-inset (U-CL K9a)",
-            ["kit --ts-panel"] = "AT-213/261: Playful's solid panel over page content wears the panel glass (.ts-over-content: a var() of --ts-glass-panel)",
+            ["kit --ts-surf-panel"] = "AT-213/261: Playful's solid panel over page content wears the panel glass (.ts-over-content: a var() of --ts-surf-raised-n1-face)",
             ["kit --ts-navbar-float-gap"] = "the Item bar's frame (md-09): no floating gap, a var() of the theme's --ts-itembar-float-gap (U-CL K9a)",
         };
 

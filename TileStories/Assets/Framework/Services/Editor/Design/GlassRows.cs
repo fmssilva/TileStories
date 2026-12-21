@@ -9,7 +9,7 @@ using TileStories.Services;
 namespace TileStories.Editor
 {
     // The old panels' glass rows of App > 1.2.2 Level 1 · Surfaces (U-AT1; ST-84/85; until U6): Glass opacity (the bars' density,
-    // --ts-glass-opacity), Panel glass (--ts-glass-panel's alpha), Sheet glass (--ts-glass-sheet's alpha) and Stacked sheet glass (--ts-glass-stack's
+    // --ts-glass-opacity), Panel glass (--ts-surf-glass-panel's alpha), Sheet glass (--ts-glass-sheet's alpha) and Stacked sheet glass (--ts-glass-stack's
     // alpha, ST-88: a sheet over another). One design cell per Theme x Mode: the scope bar's Theme
     public static class GlassRows
     {
@@ -23,7 +23,7 @@ namespace TileStories.Editor
         public static readonly IReadOnlyDictionary<string, string> TokenOf = new Dictionary<string, string>
         {
             [OpacityRow] = GlassRule.Opacity,
-            [PanelRow] = "--ts-glass-panel",
+            [PanelRow] = "--ts-surf-glass-panel",
             [SheetRow] = "--ts-glass-sheet",
             [StackRow] = "--ts-glass-stack",
             [MediaRow] = "--ts-glass-media",

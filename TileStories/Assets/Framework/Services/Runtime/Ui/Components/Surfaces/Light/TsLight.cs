@@ -286,8 +286,7 @@ namespace TileStories.Services
         {
             var e = new VisualElement { pickingMode = PickingMode.Ignore };
             e.AddToClassList(cls);
-            e.style.position = Position.Absolute;
-            e.style.left = e.style.top = e.style.right = e.style.bottom = 0f;
+            e.StretchToParentSize();
             e.style.backgroundImage = new StyleBackground(MeshBase);
             return e;
         }

@@ -62,7 +62,7 @@ namespace TileStories.Services
                 spec.HaloSize = Number(theme, "--ts-glint-halo-size");
                 spec.Buttons = Number(theme, "--ts-glint-buttons") > 0f;
                 spec.LowOnTop = Number(theme, "--ts-glint-low-top") > 0f;
-                spec.Glint = Colour(theme, "--ts-glint");
+                spec.Glint = Colour(theme, "--ts-line-glint");
                 spec.Halo = Colour(theme, "--ts-glint-halo");
                 spec.Stroke = Colour(theme, "--ts-glint-stroke");
             }

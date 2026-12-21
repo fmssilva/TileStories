@@ -36,7 +36,7 @@ namespace TileStories.Editor
         public static LabThemeJson Load()
         {
             var at = File.GetLastWriteTimeUtc(ThemePath);
-            if (_cached == null || at != _cachedAt) { _cached = Parse(File.ReadAllText(ThemePath)); _cachedAt = at; }
+            if (_cached == null || at != _cachedAt) { _cached = Parse(ThemeTableImport.ToAssetNames(File.ReadAllText(ThemePath))); _cachedAt = at; }
             return _cached;
         }
 

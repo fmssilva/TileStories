@@ -13,9 +13,12 @@ namespace TileStories.Editor.Tests
             {
                 ["StepsPerQuarter"] = "geometry: the cone arc's points per 90 degrees (smoothness of a drawn arc, no look value; U-CL-PROP-MEDIA)",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeColour.cs"] = new()
+            {
+                ["Untinted"] = "identity: the blurred wall's texture drawn untinted, and the white of the face's top gradient (valores: its alpha is --ts-surf-gradient; U-CL KIT-U1, U-KIT-CLEAN)",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsVolume.cs"] = new()
             {
-                ["Untinted"] = "identity: the blurred wall's texture drawn untinted, and the white of the face's top gradient (valores: its alpha is --ts-surf-gradient; U-CL KIT-U1)",
                 ["MaxQuads"] = "cost: quads per mesh part, under the 65535-vertex limit of one mesh (no look value; KIT-U4A)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Glass/GlassBlurRule.cs"] = new()
@@ -466,7 +469,7 @@ namespace TileStories.Editor.Tests
             ["G-K"] = new()
             {
                 ["Assets/Framework/Services/Runtime/Ui/Components/KitPaint.cs"] = (5, "A5 design pass: the kit's C# ink and edge writes (an ink; U-CL C8: an edge, its four sides: the Sub-row close's ring at the row's alpha), each client named in its header; the face left in U4B F"),
-                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsSurface.cs"] = (1, "A5 design pass (moved here from KitPaint in U4B F): a role button's computed face (ButtonStateRule hue x state from --ts-role-*) is painted by level 1, not by a component"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsSurface.cs"] = (1, "A5 design pass (moved here from KitPaint in U4B F): a role button's computed face (ButtonStateRule hue x state from --ts-el-role-*) is painted by level 1, not by a component"),
             },
             ["G-T"] = new()
             {

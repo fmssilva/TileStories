@@ -15,7 +15,6 @@ namespace TileStories.Tests
     [Category("Wall")]
     public class OnTapCloseCheckTests
     {
-        // OT-10: the picture always covers its frame, centred, never stretched (Premium's face, Playful's round portrait)
         [Test]
         public void ThePicture_CoversItsFrame_Centred_NeverStretched()
         {
@@ -30,7 +29,6 @@ namespace TileStories.Tests
                 }
         }
 
-        // OT-109: a small balloon's tie is the Lab's natural S: from the knot, rising, swinging into its balloon from below, cut at its foot
         [Test]
         public void ATie_LeavesTheKnotRising_ReachesItsBalloonFromBelow_CutAtItsFoot()
         {
@@ -45,7 +43,6 @@ namespace TileStories.Tests
                 Assert.Less(pts[1].y, k.y, at + ": rising from the knot");
                 Assert.AreEqual(foot, Vector2.Distance(pts[pts.Count - 1], c), 0.5f, at + ": cut where it reaches the balloon's foot");
                 Assert.Greater(pts[pts.Count - 1].y, c.y, at + ": it comes in from below");
-                // - an S: it bends one way, then the other (the turn's sign changes along it)
                 var turns = new List<float>();
                 for (int i = 1; i < pts.Count - 1; i++)
                 {
@@ -57,8 +54,6 @@ namespace TileStories.Tests
             }
         }
 
-        // OT-126: the pilot's Editor offers neither the Arc round the marker nor its Ring turn, nor the Panel + ring recipe; every other
-        // option stays, and the rule keeps them for later (the Lab's parity)
         [Test]
         public void ThePilotsEditor_OffersNoArcNoRingTurn_TheRuleKeepsThem()
         {
@@ -74,8 +69,6 @@ namespace TileStories.Tests
             Assert.IsNotNull(OnTapComposeRule.Def(OnTapComposeRule.Sub, "ringturn"), "the rule keeps Ring turn (for later)");
         }
 
-        // OT-128 / OT-C2: Selected fills the shape in the category's own colour (never the status shade), its icon whole; the ring and the
-        // badge are the marker's own (no On tap ring); a wall with no shape takes a circle; no category: nothing to show
         [Test]
         public void TheSelectedMarker_ItsCategorysColour_ItsOwnRingAndBadge()
         {
@@ -98,8 +91,6 @@ namespace TileStories.Tests
             Assert.AreEqual(own.Background, MarkerVisualResolver.Selected(own, category).Background, "no category: unchanged");
         }
 
-        // OT-22/23/131: each role's ink reads 4.5:1 on its own face in every look the theme draws (the base glass, the Soft and Bold
-        // papers, light and dark), the Saved role too; Saved is red: the heart on the glass, the paper itself where the hues are on
         [Test]
         public void EveryRolesInk_ReadsOnItsFace_SavedRedInEveryLook()
         {
@@ -112,14 +103,13 @@ namespace TileStories.Tests
                     string at = mode + "/" + (buttons ?? "glass") + ": ";
                     foreach (string role in TsButton.Roles)
                     {
-                        Assert.IsTrue(look.TryColour("--ts-role-" + role, out var face), at + role + " resolves");
-                        Assert.IsTrue(look.TryColour("--ts-role-" + role + "-ink", out var ink), at + role + "'s ink resolves");
-                        // - a glass face (alpha < 1) reads over its own mode's ground at worst: drawn opaque here, the scene test measures as drawn
+                        Assert.IsTrue(look.TryColour("--ts-el-role-" + role, out var face), at + role + " resolves");
+                        Assert.IsTrue(look.TryColour("--ts-el-role-" + role + "-ink", out var ink), at + role + "'s ink resolves");
                         face.a = 1f;
                         Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(ink, face), 4.5f, at + role + "'s ink on its face");
                     }
-                    look.TryColour("--ts-role-saved", out var saved);
-                    look.TryColour("--ts-role-saved-ink", out var savedInk);
+                    look.TryColour("--ts-el-role-saved", out var saved);
+                    look.TryColour("--ts-el-role-saved-ink", out var savedInk);
                     Assert.IsTrue(IsRed(buttons == null ? savedInk : saved), at + "Saved is red (" + (buttons == null ? "the heart" : "the paper") + ")");
                 }
         }

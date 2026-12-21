@@ -10,7 +10,7 @@ namespace TileStories.Services
         public const string Block = "ts-halo";
         public const string Disc = "disc", Pill = "pill", Box = "box", Balloon = "balloon";
         private const int Bands = 7;
-        private static float RimPx => KitTheme.Number("--ts-halo-rim");
+        private static float RimPx => KitTheme.Number("--ts-line-halo-rim");
         private static float SparkEdgeAlpha => KitTheme.Number("--ts-halo-spark-edge-alpha");
 
         public const string HaloToken = LineRule.HaloCta;
@@ -65,7 +65,7 @@ namespace TileStories.Services
             Dark = ThemeController.IsDark(this);
             Look = GlowRule.Of(theme);
             _rim = Dark ? (theme.TryColour("--ts-ink", out var cream) ? cream : Gold) : (theme.TryColour("--ts-shine", out var shine) ? shine : Gold);
-            _edge = theme.TryColour("--ts-outline", out var outline) ? outline : Gold;
+            _edge = theme.TryColour("--ts-line-ink", out var outline) ? outline : Gold;
             return true;
         }
 

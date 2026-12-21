@@ -208,7 +208,7 @@ namespace TileStories.Tests
             {
                 new(tag + "In place: --ts-on-wall-mark on --ts-wall-mark", UIAccessibility.ContrastRatio(C("--ts-on-wall-mark"), C("--ts-wall-mark")), UIAccessibility.MinRatioEnhancedText),
             };
-            string ring = style == "glass" ? "--ts-line" : "--ts-outline";
+            string ring = style == "glass" ? "--ts-line" : "--ts-line-ink";
             foreach (string ground in new[] { "--ts-bg", "--ts-surface-2" })
                 pairs.Add(new(tag + "slider knob: " + ring + " on " + ground, UIAccessibility.ContrastRatio(C(ring), C(ground)), 3f));
             foreach (string ground in new[] { "--ts-surface", "--ts-bg" })

@@ -37,7 +37,7 @@ namespace TileStories.Editor.Tests
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .guide-panel .ts-field__input .unity-base-text-field__input"] = "A3: the ask field's size comes from TsField's own size",
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__sign > .ts-icon"] = "A3: the offer bubble's signature ink becomes a TsBubble kind",
             ["paint Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss :: .ts-bubble.ask-offer .ts-bubble__who"] = "A3: the offer bubble's signature ink becomes a TsBubble kind",
-            ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-glass-vol .ts-ontap--panel > .ts-ontap__picture > .ts-volume"] = "A12: the picture's volume kind (--ts-picture-volume, NB-59) moves into TsVolume",
+            ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-glass-vol .ts-ontap--panel > .ts-ontap__picture > .ts-volume"] = "A12: the picture's volume kind (--ts-surf-picture-volume, NB-59) moves into TsVolume",
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-ontap__eyebrow > .ts-type"] = "A12: the eyebrow's type role moves into the kit (TsType eyebrow)",
             ["paint Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss :: .ts-ontap--bunch .ts-ontap__eyebrow > .ts-type"] = "A12: the eyebrow's type role moves into the kit (TsType eyebrow)",
             ["paint Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss :: .xp__cam-ic > .ts-icon"] = "A2 (H1): the camera row becomes TsOpenRow (AT-48)",

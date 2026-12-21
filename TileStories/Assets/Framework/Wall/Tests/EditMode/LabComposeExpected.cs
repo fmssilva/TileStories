@@ -36,11 +36,11 @@ namespace TileStories.Editor.Tests
             new Part { Key = "tint", Name = "Body colour", Help = "The body's ground: the look's own, or a role's colour (the kit's role tokens: Story sky, Guide sun, Save coral, Media mint, Play grape), its words in the role's ink (4.5:1). Only where the look tells the roles apart (Button colours: Soft by role).", Options = new[]
             {
                 new Def { Key = "look", Name = "The look's", Unity = "the body's own face token (--ts-ontap-face, the balloon's)", Cost = "none", Unused = "", Uses = null, Needs = new string[] {  } },
-                new Def { Key = "story", Name = "Story (sky)", Unity = "the body's tint the role's token --ts-role-story (its ink --ts-role-story-ink): a USS class on OnTapView / the balloon sprite's tint", Cost = "none", Unused = "", Uses = null, Needs = new string[] { "body=balloon,bubble,card|only a Balloon, Bubble or Card takes a colour", "roles=true|the look draws every role alike (Button colours: Accent)" } },
-                new Def { Key = "guide", Name = "Guide (sun)", Unity = "the body's tint the role's token --ts-role-guide (its ink --ts-role-guide-ink): a USS class on OnTapView / the balloon sprite's tint", Cost = "none", Unused = "", Uses = null, Needs = new string[] { "body=balloon,bubble,card|only a Balloon, Bubble or Card takes a colour", "roles=true|the look draws every role alike (Button colours: Accent)" } },
-                new Def { Key = "save", Name = "Save (coral)", Unity = "the body's tint the role's token --ts-role-save (its ink --ts-role-save-ink): a USS class on OnTapView / the balloon sprite's tint", Cost = "none", Unused = "", Uses = null, Needs = new string[] { "body=balloon,bubble,card|only a Balloon, Bubble or Card takes a colour", "roles=true|the look draws every role alike (Button colours: Accent)" } },
-                new Def { Key = "media", Name = "Media (mint)", Unity = "the body's tint the role's token --ts-role-media (its ink --ts-role-media-ink): a USS class on OnTapView / the balloon sprite's tint", Cost = "none", Unused = "", Uses = null, Needs = new string[] { "body=balloon,bubble,card|only a Balloon, Bubble or Card takes a colour", "roles=true|the look draws every role alike (Button colours: Accent)" } },
-                new Def { Key = "play", Name = "Play (grape)", Unity = "the body's tint the role's token --ts-role-play (its ink --ts-role-play-ink): a USS class on OnTapView / the balloon sprite's tint", Cost = "none", Unused = "", Uses = null, Needs = new string[] { "body=balloon,bubble,card|only a Balloon, Bubble or Card takes a colour", "roles=true|the look draws every role alike (Button colours: Accent)" } },
+                new Def { Key = "story", Name = "Story (sky)", Unity = "the body's tint the role's token --ts-el-role-story (its ink --ts-el-role-story-ink): a USS class on OnTapView / the balloon sprite's tint", Cost = "none", Unused = "", Uses = null, Needs = new string[] { "body=balloon,bubble,card|only a Balloon, Bubble or Card takes a colour", "roles=true|the look draws every role alike (Button colours: Accent)" } },
+                new Def { Key = "guide", Name = "Guide (sun)", Unity = "the body's tint the role's token --ts-el-role-guide (its ink --ts-el-role-guide-ink): a USS class on OnTapView / the balloon sprite's tint", Cost = "none", Unused = "", Uses = null, Needs = new string[] { "body=balloon,bubble,card|only a Balloon, Bubble or Card takes a colour", "roles=true|the look draws every role alike (Button colours: Accent)" } },
+                new Def { Key = "save", Name = "Save (coral)", Unity = "the body's tint the role's token --ts-el-role-save (its ink --ts-el-role-save-ink): a USS class on OnTapView / the balloon sprite's tint", Cost = "none", Unused = "", Uses = null, Needs = new string[] { "body=balloon,bubble,card|only a Balloon, Bubble or Card takes a colour", "roles=true|the look draws every role alike (Button colours: Accent)" } },
+                new Def { Key = "media", Name = "Media (mint)", Unity = "the body's tint the role's token --ts-el-role-media (its ink --ts-el-role-media-ink): a USS class on OnTapView / the balloon sprite's tint", Cost = "none", Unused = "", Uses = null, Needs = new string[] { "body=balloon,bubble,card|only a Balloon, Bubble or Card takes a colour", "roles=true|the look draws every role alike (Button colours: Accent)" } },
+                new Def { Key = "play", Name = "Play (grape)", Unity = "the body's tint the role's token --ts-el-role-play (its ink --ts-el-role-play-ink): a USS class on OnTapView / the balloon sprite's tint", Cost = "none", Unused = "", Uses = null, Needs = new string[] { "body=balloon,bubble,card|only a Balloon, Bubble or Card takes a colour", "roles=true|the look draws every role alike (Button colours: Accent)" } },
             } },
             new Part { Key = "picture", Name = "Picture", Help = "The place's picture: on the body, or as a piece of its own beside it. It always covers its frame (cover, centred on the place).", Options = new[]
             {
@@ -110,7 +110,6 @@ namespace TileStories.Editor.Tests
             } },
         };
 
-        // key, name, focus, the parts in Order
         public static readonly string[][] Recipes =
         {
             new[] { "plaque", "Plaque", "spotlight", "plaque,single,look,arch,inbody,pill,straight,show,subrow,flat,grow,none" },
@@ -128,7 +127,6 @@ namespace TileStories.Editor.Tests
         };
 
         public static readonly Dictionary<string, string> StyleRecipe = new Dictionary<string, string> { ["premium"] = "fan", ["playful"] = "balloon" };
-        // TAP_DECL flattened ("bunch.kinds.r_pt", "bunch.sizes[0]")
         public static readonly Dictionary<string, double> DeclNum = new Dictionary<string, double>
         {
             ["line_pt.straight"] = 3,
@@ -205,8 +203,6 @@ namespace TileStories.Editor.Tests
         };
         public static readonly Dictionary<string, string> DeclStr = new Dictionary<string, string> { ["ramp.light"] = "paper", ["ramp.dark"] = "deep" };
 
-        // every Body x Layers x Picture x Buttons place x Line x Sub-buttons x Lift on every recipe at 390 and 844 pt, the roles told apart and
-        // not: FNV-1a 32 of "recipe|width|roles|the plan in Order|the warnings;|the unused,\n" per resolution, in that loop order
         public const int ComboCount = 2177280;
         public const uint ComboDigest = 3223993399u;
         public static readonly Dictionary<string, int> ComboUnused = new Dictionary<string, int> { ["entrance"] = 653184, ["idle"] = 653184, ["layers"] = 653184, ["lift"] = 653184, ["line"] = 653184, ["look"] = 435456, ["marker"] = 435456, ["picture"] = 653184, ["place"] = 435456, ["sub"] = 435456, ["tint"] = 653184 };
@@ -243,7 +239,6 @@ namespace TileStories.Editor.Tests
             ["Top strip (a balloon holds only its words): using Picture piece"] = 21168,
         };
 
-        // recipe, overrides "part=key,...", width, roles -> the recipe taken, the plan in Order, the warnings, the unused
         public static readonly string[][] Named =
         {
             new[] { "balloon", "line=none", "390", "true", "balloon", "balloon,single,look,piece,strings,minis,string,show,subrow,flat,inflate,bob", "None (the buttons on strings tie onto the line): using String", "" },
@@ -272,7 +267,6 @@ namespace TileStories.Editor.Tests
             new[] { "constellation", "body=balloon", "390", "true", "constellation", "balloon,single,look,piece,inbody,chips,straight,show,subrow,flat,fly,none", "Constellation (needs a Plaque, Bubble or Card body (flat plates)): using Single;Top strip (a balloon holds only its words): using Picture piece", "" },
         };
 
-        // recipe, overrides, width, roles -> every option "part.key=why" on the resolved plan ("" = it can be picked)
         public static readonly string[][] OptionWhy =
         {
             new[] { "plaque", "", "390", "true", "body.plaque=;body.bubble=;body.card=;body.lectern=;body.balloon=;body.signpost=;body.note=;body.none=;body.sheet=;body.cardonly=;layers.single=;layers.fan=;layers.constellation=;tint.look=;tint.story=only a Balloon, Bubble or Card takes a colour;tint.guide=only a Balloon, Bubble or Card takes a colour;tint.save=only a Balloon, Bubble or Card takes a colour;tint.media=only a Balloon, Bubble or Card takes a colour;tint.play=only a Balloon, Bubble or Card takes a colour;picture.arch=;picture.bleed=;picture.round=;picture.strip=;picture.piece=;picture.none=;place.inbody=;place.arc=;place.beside=;place.strings=;look.pill=;look.roles=;look.minis=mini balloons need room to float (not in the body);look.chips=;line.straight=;line.string=;line.spring=;line.rod=;line.post=;line.pencil=;line.none=;marker.show=;marker.dot=;marker.hide=;sub.radial=;sub.subrow=;sub.ringturn=needs the buttons round the marker (Arc);lift.flat=;lift.lifted=;lift.layered=needs pieces apart: Fan-out or Constellation, buttons beside or on strings, or a picture piece;entrance.grow=;entrance.inflate=;entrance.pop=;entrance.swing=;entrance.slap=;entrance.fly=;idle.none=;idle.bob=;idle.sway=" },
@@ -284,7 +278,6 @@ namespace TileStories.Editor.Tests
             new[] { "signpost", "line=none", "390", "true", "body.plaque=;body.bubble=;body.card=;body.lectern=;body.balloon=;body.signpost=;body.note=;body.none=;body.sheet=;body.cardonly=;layers.single=;layers.fan=needs a Plaque, Bubble or Card body (flat plates);layers.constellation=needs a Plaque, Bubble or Card body (flat plates);tint.look=;tint.story=only a Balloon, Bubble or Card takes a colour;tint.guide=only a Balloon, Bubble or Card takes a colour;tint.save=only a Balloon, Bubble or Card takes a colour;tint.media=only a Balloon, Bubble or Card takes a colour;tint.play=only a Balloon, Bubble or Card takes a colour;picture.arch=;picture.bleed=the picture bleeds only under a panel (Plaque, Bubble, Card, Lectern);picture.round=;picture.strip=;picture.piece=;picture.none=;place.inbody=;place.arc=;place.beside=;place.strings=;look.pill=;look.roles=;look.minis=mini balloons need room to float (not in the body);look.chips=;line.straight=;line.string=;line.spring=;line.rod=;line.post=;line.pencil=;line.none=;marker.show=;marker.dot=;marker.hide=;sub.radial=;sub.subrow=;sub.ringturn=needs the buttons round the marker (Arc);lift.flat=;lift.lifted=;lift.layered=needs pieces apart: Fan-out or Constellation, buttons beside or on strings, or a picture piece;entrance.grow=;entrance.inflate=;entrance.pop=;entrance.swing=;entrance.slap=;entrance.fly=;idle.none=;idle.bob=;idle.sway=" },
         };
 
-        // recipe, overrides, width, roles -> the overrides kept, the changes "part:from>to"
         public static readonly string[][] Cascades =
         {
             new[] { "plaque", "body=plaque", "390", "true", "body=plaque", "" },
@@ -542,7 +535,6 @@ namespace TileStories.Editor.Tests
             new[] { "fan", "body=bubble,tint=media,lift=layered", "844", "true", "body=bubble,tint=media,lift=layered", "" },
         };
 
-        // an item: kind ("" a button, "pic", "kind"), its box, its ball inside it, Media; then where tcpBunchFit put it, and hub / gone
         public sealed class BunchItem { public string Kind; public double W, H, BallX, BallY, BallW, BallH, X, Y; public bool Media, Hub, Gone; }
         public sealed class BunchScene { public string Name; public bool Balloon, Land, Big; public double CoreW, CoreH, CoreX, CoreY, W, H; public BunchItem[] Items; }
 
@@ -754,7 +746,6 @@ namespace TileStories.Editor.Tests
             } },
         };
 
-        // tcpTieAt on the main string 100,400 120,330 150,260 160,200 (marker to body): d -> x, y
         public static readonly double[] TieString = { 100, 400, 120, 330, 150, 260, 160, 200 };
         public static readonly double[][] Ties =
         {
@@ -768,7 +759,6 @@ namespace TileStories.Editor.Tests
             new double[] { 400, 100, 400 },
         };
 
-        // planted pixels under the words (the Lab's 20 x 10 samples), the inks; tcpRampTone's tone, the alpha and the worst ground, the ramp's stops (px; -1 the foot at 100 %, alpha %)
         public sealed class ScrimScene { public string Name, Mode, Kind; public bool Land; public double Y0, Extent, Alpha; public int[] Samples, Tint, Ground; public double[][] Inks, Stops; }
 
         public static List<ScrimScene> Scrims() => new List<ScrimScene>
@@ -803,7 +793,6 @@ namespace TileStories.Editor.Tests
                 Samples = new[] { 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 230, 220, 200, 50, 60, 80, 50, 60, 80, 50, 60, 80, 50, 60, 80 } },
         };
 
-        // lift, g (the seen box grows g px a px of z), yaw, facing -> the joint's z, the z after the refits, the z wanted, the lean, the hinge, the pieces' z (layered: picture, words, buttons)
         public sealed class DepthScene { public string Lift, Facing; public double G, Yaw, Joint, Z, Want, Lean, Hinge; public double[] Pieces; }
 
         public static List<DepthScene> Depths() => new List<DepthScene>
@@ -824,7 +813,6 @@ namespace TileStories.Editor.Tests
             new DepthScene { Lift = "flat", Facing = "phone", G = 0.5, Yaw = 45, Joint = 0, Z = 0, Want = 0, Lean = 0, Hinge = 0, Pieces = new double[] {  } },
         };
 
-        // place box x0 y0 x1 y1, frame w h, plane w h -> crop x0 y0 cw ch sc
         public static readonly double[][] Crops =
         {
             new double[] { 400, 200, 460, 280, 300, 380, 1000, 600, 348.4, 136.64, 163.2, 206.72, 1.838235 },
@@ -838,7 +826,6 @@ namespace TileStories.Editor.Tests
             new double[] { 480, 280, 520, 320, 600, 400, 1000, 600, 336.8, 191.2, 326.4, 217.6, 1.838235 },
         };
 
-        // row width, tight row width, the body's width, the float's height, the words' margin, bleed, landscape -> fit, the words' bottom pad, the clear picture (band 720 pt, the row plate 64)
         public static readonly string[][] Rows =
         {
             new[] { "300", "260", "320", "500", "120", "true", "false", "normal", "64", "120" },
@@ -851,7 +838,6 @@ namespace TileStories.Editor.Tests
             new[] { "300", "260", "320", "760", "90", "true", "false", "normal", "64", "90" },
         };
 
-        // the exit: on-tap-compose.css tcpOut's share of the way back and its scale; tapExit: now, reduce, a float -> gone at once
         public const double ExitShare = 0.3, ExitScale = 0.7;
         public static readonly bool[][] Exits =
         {
@@ -863,7 +849,6 @@ namespace TileStories.Editor.Tests
 
         public sealed class ArcScene { public string Name; public double X, Y, BoxX, BoxY, BoxW, BoxH; public int N; public bool Down; public double[] Centres; }
 
-        // band foot 764, s 1; the centres as the Lab writes them (0.1 px)
         public static List<ArcScene> Arcs() => new List<ArcScene>
         {
             new ArcScene { Name = "five_under", X = 195, Y = 400, N = 5, Down = true, BoxX = 55.888332, BoxY = 385.564066, BoxW = 278.223336, BoxH = 170.435934, Centres = new double[] { 91.9, 413.6, 126.4, 478.2, 195, 504, 263.6, 478.2, 298.1, 413.6 } },
@@ -875,7 +860,6 @@ namespace TileStories.Editor.Tests
             new ArcScene { Name = "six_ring_turn", X = 195, Y = 400, N = 6, Down = true, BoxX = 55.320597, BoxY = 380.159746, BoxW = 279.358805, BoxH = 171.242728, Centres = new double[] { 91.3, 408.2, 113.8, 465, 164.4, 499.4, 225.6, 499.4, 276.2, 465, 298.7, 408.2 } },
         };
 
-        // frame ms, ticks at 0.05 s, then steps, over s, under s (budget 33 ms, over 2 s, back 10 s)
         public static readonly double[][] Guard =
         {
             new double[] { 50, 41, 1, 0.05, 0 },
@@ -889,7 +873,6 @@ namespace TileStories.Editor.Tests
             new double[] { 16, 100, 6, 0, 6.5 },
         };
 
-        // each kind (lowest priority first) and its floor at 0..7 steps ("" none)
         public static readonly string[][] Floors =
         {
             new[] { "wall life", "", "calm", "calm", "calm", "still", "still", "still", "still" },

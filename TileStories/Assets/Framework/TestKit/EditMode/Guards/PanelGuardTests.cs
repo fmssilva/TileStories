@@ -20,8 +20,8 @@ namespace TileStories.Editor.Tests
         private static readonly Regex Space = new(@"\s+");
         private static readonly Regex Class = new(@"\.([a-z0-9_-]+)");
         private static readonly Regex PanelLike = new(@"^(ts-(panel|surface|sheet|panelbar)(__[a-z-]+)?|[a-z0-9-]+(__|-)(panel|sheet|drawer|plate|box|card|strip|footer|stack|callout|well|more-list|next-up|page-slot|definition|result|stage|page))(--[a-z0-9_-]+)?$");
-        private static readonly Regex Ground = new(@"--ts-(panel|glass-[a-z-]+|surface(-2)?|sheet-open|chrome-glass-hero|app-glass|bar)\b");
-        private static readonly Regex GlassRead = new("\"--ts-(glass-panel|glass-sheet|glass-stack|glass-stage|glass-plate|glass-firm|panel|sheet-open)\"");
+        private static readonly Regex Ground = new(@"--ts-(panel|glass-[a-z-]+|surf-(panel|glass-[a-z-]+)|surface(-2)?|sheet-open|chrome-glass-hero|app-glass|bar)\b");
+        private static readonly Regex GlassRead = new("\"--ts-(surf-glass-panel|glass-sheet|glass-stack|glass-stage|glass-plate|glass-firm|surf-panel|sheet-open)\"");
         private static readonly Regex KitStyleWrite = new(@"\b(Panel|Plate|Root|Dock|Sheet)\.style\.(backgroundColor|borderTopLeftRadius|borderTopWidth|borderBottomWidth|borderLeftWidth|borderRightWidth|opacity|backgroundImage)\s*=");
         private static readonly Regex Zero = new(@"^0(px)?$");
         private static readonly Regex Width = new(@"^border(-(top|bottom|left|right))?-width$");
@@ -118,10 +118,10 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(lower, "fewer own panels than allowed: lower the allowance:\n" + string.Join("\n", lower));
         }
 
-        [TestCase(".md-x__panel { background-color: var(--ts-glass-panel); }")]
+        [TestCase(".md-x__panel { background-color: var(--ts-surf-glass-panel); }")]
         [TestCase(".md-gallery__panel.ts-panel { border-top-left-radius: var(--ts-radius-l); }")]
         [TestCase(".md-x__drawer { border-right-width: var(--ts-line-width); }")]
-        [TestCase(".ts-style-balloons .md-x__plate > .ts-frame { --hand-face: var(--ts-panel); }")]
+        [TestCase(".ts-style-balloons .md-x__plate > .ts-frame { --hand-face: var(--ts-surf-panel); }")]
         public void APlantedPanelInASheet_TurnsTheGuardRed(string line)
         {
             const string path = "Assets/Framework/Media/Runtime/Page/MediaGallery.uss";
@@ -129,7 +129,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(SheetFindings(path, text).Count + 1, SheetFindings(path, text + "\n" + line + "\n").Count, line);
         }
 
-        [TestCase("theme.TryColour(\"--ts-glass-panel\", out var face);")]
+        [TestCase("theme.TryColour(\"--ts-surf-glass-panel\", out var face);")]
         [TestCase("Panel.style.backgroundColor = face;")]
         public void APlantedPanelInCode_TurnsTheGuardRed(string line)
         {
@@ -143,10 +143,10 @@ namespace TileStories.Editor.Tests
         {
             Assert.IsEmpty(SheetFindings("Assets/Framework/Media/Runtime/Page/MediaGallery.uss",
                 ".md-gallery__panel.ts-panel { padding: var(--ts-space-2); }\n.md-x__panel { position: absolute; left: 0; }\n" +
-                ".md-x__panel--hidden { opacity: 0; }\n.md-x__sheet { background-color: var(--ts-clear); border-width: 0; }\n/* .md-x__panel { background-color: var(--ts-panel); } */"),
+                ".md-x__panel--hidden { opacity: 0; }\n.md-x__sheet { background-color: var(--ts-clear); border-width: 0; }\n/* .md-x__panel { background-color: var(--ts-surf-panel); } */"),
                 "placement, a hidden or clear host, a comment");
             Assert.IsEmpty(CodeFindings("Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsPanelBar.cs", "theme.TryColour(\"--ts-glass-sheet\", out _sheet);"), "the kit owns its faces");
-            Assert.IsEmpty(CodeFindings("Assets/Framework/Wall/Runtime/Session/Screen/ArStatusPanelView.cs", "// theme.TryColour(\"--ts-glass-panel\", out var f);\nPanel = new TsPanel(\"glass\");"), "a comment and the kit kind");
+            Assert.IsEmpty(CodeFindings("Assets/Framework/Wall/Runtime/Session/Screen/ArStatusPanelView.cs", "// theme.TryColour(\"--ts-surf-glass-panel\", out var f);\nPanel = new TsPanel(\"glass\");"), "a comment and the kit kind");
         }
     }
 }

@@ -7,14 +7,13 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // U-GL1: one glass per role. A surface's see-through lives only in the App tab's glass roles (--ts-glass-bar, -panel, -nested, -sheet),
+    // U-GL1: one glass per role. A surface's see-through lives only in the App tab's glass roles (--ts-surf-glass-bar, -panel, -nested, -sheet),
     // set per style x mode in Theme.default.asset; no component picks a retired face (ThemeTableImport.Retired) or its own alpha, so
     // one App tab change reaches every bar, panel and sheet.
     [Category("Services")]
     public class GlassRoleGuardTests
     {
-        // AT-261 (U-CL KIT-AUDIT): one face per role -- bar, panel, nested, disc (--ts-button-glass), sheet/stack, media, stage
-        public static readonly string[] Roles = { "--ts-glass-bar", "--ts-glass-panel", "--ts-glass-nested", "--ts-button-glass", "--ts-glass-sheet",
+        public static readonly string[] Roles = { "--ts-surf-glass-bar", "--ts-surf-glass-panel", "--ts-surf-raised-n2-face", "--ts-glass-sheet",
             "--ts-glass-stack", "--ts-glass-media", "--ts-glass-stage" };
         private static IEnumerable<string> RawGlass => TileStories.Editor.ThemeTableImport.Retired;
 
@@ -53,7 +52,7 @@ namespace TileStories.Tests
             {
                 var rule = Regex.Match(css, @"\.ts-style-glass\.ts-mode-" + mode + @" \{([^}]*)\}");
                 Assert.IsTrue(rule.Success, "Premium " + mode);
-                StringAssert.Contains("--ts-glass-panel: rgba(", rule.Groups[1].Value, "Premium " + mode + ": the panel's own glass");
+                StringAssert.Contains("--ts-surf-glass-panel: rgba(", rule.Groups[1].Value, "Premium " + mode + ": the panel's own glass");
                 StringAssert.Contains("--ts-glass-sheet: rgba(", rule.Groups[1].Value, "Premium " + mode + ": the sheet's own glass");
                 StringAssert.Contains("--ts-glass-media: rgba(", rule.Groups[1].Value, "Premium " + mode + ": the media glass (MD-02)");
                 StringAssert.Contains("--ts-glass-stage: rgba(", rule.Groups[1].Value, "Premium " + mode + ": the stage glass (MD-252)");
@@ -61,7 +60,7 @@ namespace TileStories.Tests
                 Assert.IsTrue(playful.Success, "Playful " + mode);
                 StringAssert.Contains("--ts-glass-stage: rgba(", playful.Groups[1].Value, "Playful " + mode + ": the stage glass too (30 % in both styles)");
                 StringAssert.DoesNotContain("--ts-glass-media:", playful.Groups[1].Value, "Playful: media is its solid face, no own glass");
-                StringAssert.Contains("--ts-glass-bar: rgba(", playful.Groups[1].Value, "Playful " + mode + ": its own bar face (AT-261)");
+                StringAssert.Contains("--ts-surf-glass-bar: rgba(", playful.Groups[1].Value, "Playful " + mode + ": its own bar face (AT-261)");
             }
         }
     }

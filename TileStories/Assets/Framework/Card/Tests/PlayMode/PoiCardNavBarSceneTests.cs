@@ -155,8 +155,8 @@ namespace TileStories.Tests
             Assert.AreEqual(sheet.xMax - Band.xMax, Band.xMin - sheet.xMin, OnePixel, "...the same on both sides");
             Assert.Less(Band.yMax, sheet.yMax - 4f, "...a gap above the screen's foot");
             Assert.Greater(Scroll.worldBound.yMax, Band.yMin, "the stack runs under the bar (it floats, out of the flow)");
-            Assert.IsTrue(Bar.Drawing.PaintedShadow, "Solid + Floating: the shadow");
-            AreSame(Theme(Bar.Root, "--ts-bar"), Bar.Drawing.PaintedFill, "the fill");
+            Assert.AreEqual(SurfaceStep.N1, TsSurface.StepOf(Bar.Drawing.Body), "Solid + Floating: the bar is the raised n1 surface");
+            Assert.Greater(Bar.Drawing.Body.Q<TsVolume>("volume").LayerCount, 0, "...with its shadow");
             Assert.AreEqual(-1, Bar.Drawing.ChosenIndex, "NB-02: at the hero's top no group is chosen");
             Assert.LessOrEqual(Stack.HeaderView.Foot.worldBound.yMax, Band.yMin + OnePixel, "the hero's words rise clear of the bar (v5)");
             yield return Save("default_bottom_light_AtRest_Top");
@@ -170,8 +170,9 @@ namespace TileStories.Tests
             Assert.Greater(trough, Bar.Drawing.Room + 1f, "...the painted edge dips into the bar");
             Assert.AreEqual(DisplayStyle.Flex, Bar.Drawing.Disc.resolvedStyle.display, "the disc");
             Assert.Less(Bar.Drawing.Disc.worldBound.yMin, Band.yMin - 4f, "...rides up past the bar's edge");
-            Assert.AreEqual(Bar.Drawing.Items[Bar.Drawing.ChosenIndex].Button.worldBound.center.x, Bar.Drawing.Disc.worldBound.center.x, 1f, "...over the chosen group");
-            AreSame(Theme(Bar.Root, Bar.Entries[Bar.Drawing.ChosenIndex].Item.ColorToken), Bar.Drawing.Disc.resolvedStyle.backgroundColor, "the disc in its group's colour");
+            var chosenButton = Bar.Drawing.Items[Bar.Drawing.ChosenIndex].Button.worldBound;
+            Assert.AreEqual(chosenButton.center.x, Bar.Drawing.Disc.worldBound.center.x, chosenButton.width * 0.5f, "...over the chosen group");
+            AreSame(Theme(Bar.Root, Bar.Entries[Bar.Drawing.ChosenIndex].Item.ColorToken), Bar.Drawing.Disc.DiscFace.hierarchy.Children().OfType<TsVolume>().First().FaceColour, "the disc in its group's colour");
             Assert.AreEqual(0f, Bar.Drawing.Items[Bar.Drawing.ChosenIndex].Icon.resolvedStyle.opacity, 0.01f, "the chosen icon rides in the disc, not twice");
             yield return Save("default_bottom_light_AtRest");
         }
@@ -482,7 +483,7 @@ namespace TileStories.Tests
                     Assert.IsTrue(Bar.Drawing.OverImage, "over the hero: white on dark glass");
                     AreSame(Theme(Bar.Root, "--ts-chrome-glass-hero"), Bar.Drawing.PaintedFill, "the dark glass over the hero");
                     yield return PastTheHero();
-                    AreSame(Theme(Bar.Root, "--ts-glass-panel"), Bar.Drawing.PaintedFill, "the bar's glass after it");
+                    AreSame(Theme(Bar.Root, "--ts-surf-glass-panel"), Bar.Drawing.PaintedFill, "the bar's glass after it");
                     break;
                 case "fill=clear":
                     Assert.IsFalse(Bar.Drawing.PaintedShadow);

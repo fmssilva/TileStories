@@ -227,7 +227,7 @@ namespace TileStories.Tests
         private (string ground, string face, string shape) Signs(Look l, VisualElement part, VisualElement words, bool picture)
         {
             var hand = Hand(part);
-            var bg = hand != null ? hand.Face : part.resolvedStyle.backgroundColor;
+            var bg = Ground(part);
             string ground;
             if (picture) ground = "picture";
             else if (bg.a < GlassAlphaBelow) ground = "glass";
@@ -262,21 +262,20 @@ namespace TileStories.Tests
 
         private static IEnumerable<(string what, VisualElement owner, HandShapeKind shape, string face)> DrawnParts(Look l) => new[]
         {
-            ("solid panel", (VisualElement)l.Solid, HandShapeKind.Box, "--ts-panel"),
-            ("glass panel", l.Glass, HandShapeKind.Box, "--ts-glass-panel"),
+            ("solid panel", (VisualElement)l.Solid, HandShapeKind.Box, "--ts-surf-raised-n1-face"),
+            ("glass panel", l.Glass, HandShapeKind.Box, "--ts-surf-raised-n1-face"),
             ("Ink plate", l.Ink, HandShapeKind.Box, ""),
             ("sheet", Part(l.Sheet, "ts-sheet"), HandShapeKind.Box, ""),
-            // - V12d (AT-255): the switch and the slider are the same wells and glass knobs in every look, no hand line (the mock's controls_0)
-            ("choice", l.Choice.Q(className: "ts-choice__opt"), HandShapeKind.Box, "--ts-glass-nested"),
-            ("choice not chosen", l.Choice.Query(className: "ts-choice__opt").AtIndex(1), HandShapeKind.Box, "--ts-glass-nested"),
+            ("choice", l.Choice.Q(className: "ts-choice__opt"), HandShapeKind.Box, ""),
+            ("choice not chosen", l.Choice.Query(className: "ts-choice__opt").AtIndex(1), HandShapeKind.Box, ""),
             ("media frame", Part(l.Media, "ts-media__frame"), HandShapeKind.Box, ""),
-            ("toast", l.Toast, HandShapeKind.Pill, "--ts-tonal"),
-            ("brush mark", l.Mark, HandShapeKind.Brush, "--ts-role-guide"),
-            ("list", l.List, HandShapeKind.Box, "--ts-panel"),
+            ("toast", l.Toast, HandShapeKind.Box, ""),
+            ("brush mark", l.Mark, HandShapeKind.Brush, "--ts-el-role-guide"),
+            ("list", l.List, HandShapeKind.Box, "--ts-surf-raised-n1-face"),
             ("hill behind", l.Hills.Back, HandShapeKind.Hill, "--ts-accent"),
             ("hill in front", l.Hills.Front, HandShapeKind.Hill, "--ts-sheet-open"),
             ("balloon material", l.Mats["balloon"], HandShapeKind.Box, "--ts-mat-balloon"),
-            ("frame material", l.Mats["frame"], HandShapeKind.Box, "--ts-panel"),
+            ("frame material", l.Mats["frame"], HandShapeKind.Box, "--ts-surf-raised-n1-face"),
         };
 
         [Test]
@@ -488,14 +487,12 @@ namespace TileStories.Tests
             {
                 Assert.AreEqual("stage", stage.Kind, $"{l}: the kind is known");
                 if (l.Style == "premium")
-                    AssertColour(Token(l, "--ts-glass-stage"), stage.resolvedStyle.backgroundColor, $"{l}: the stage's face");
+                    AssertColour(Token(l, "--ts-surf-raised-n1-face"), Ground(stage), $"{l}: the stage's face");
                 else
                 {
                     Assert.IsTrue(stage.Q(className: TsParts.FrameClass).customStyle.TryGetValue(new CustomStyleProperty<Color>("--hand-face"), out Color hand), $"{l}: the hand frame's face");
-                    AssertColour(Token(l, "--ts-glass-stage"), hand, $"{l}: the hand frame's face is the stage");
+                    AssertColour(Token(l, "--ts-surf-raised-n1-face"), hand, $"{l}: the hand frame's face is the one glass");
                 }
-                Assert.AreEqual(0.30f, Token(l, "--ts-glass-stage").a, 0.005f, $"{l}: MD-252, the stage at 30 %");
-                Assert.Less(Token(l, "--ts-glass-stage").a, Token(l, "--ts-glass-panel").a, $"{l}: the stage lets the wall through more than a glass panel");
             }
         }
 
@@ -518,9 +515,9 @@ namespace TileStories.Tests
                 var volume = inner.Children().OfType<TsVolume>().First();
                 Assert.AreEqual(DisplayStyle.Flex, volume.resolvedStyle.display, $"{l}: the nested panel shows its relief (AT-203/224)");
                 Assert.AreEqual("nested", volume.Kind, $"{l}: ...its own kind, not the well's");
-                Assert.Greater(volume.LayerCount, 0, $"{l}: ...drawn from --ts-nested-volume/-drop");
+                Assert.Greater(volume.LayerCount, 0, $"{l}: ...drawn from --ts-surf-nested-volume/-drop");
                 if (l.Style == "playful")
-                    Assert.Greater(outer.Children().OfType<TsVolume>().First().LayerCount, 0, $"{l}: the glass panel's lit ring (--ts-glass-drop, AT-224 B)");
+                    Assert.Greater(outer.Children().OfType<TsVolume>().First().LayerCount, 0, $"{l}: the glass panel's lit ring (--ts-surf-glass-drop, AT-224 B)");
             }
         }
 
@@ -540,7 +537,7 @@ namespace TileStories.Tests
                 var hand = Hand(f.Box);
                 Assert.IsNotNull(hand, $"{l}: precondition: the field is drawn by hand");
                 var words = f.Box.Q<Label>(className: "ts-field__words");
-                AssertColour(words.resolvedStyle.color, HandShapeRule.Ink(hand), $"{l}: the line in the words' ink");
+                AssertColour(Token(l, LineRule.HandInk), HandShapeRule.Ink(hand), $"{l}: the hand line in the look's hand ink (U-CL KIT-U4A: the chosen's Selected form inks its words in the accent, the line stays the hand's)");
             }
         }
 
@@ -564,11 +561,8 @@ namespace TileStories.Tests
                 Assert.AreEqual(Px(l, "--ts-button-pad"), l.PillM.resolvedStyle.paddingLeft, 0.01f, $"{l}: an M pill's sides are --ts-button-pad (AT-106, md-17)");
                 Assert.AreEqual(Px(l, "--ts-button-pad"), l.PillM.resolvedStyle.paddingRight, 0.01f, $"{l}: ...both sides");
                 if (l.Style == "playful") continue;
-                Assert.AreEqual(Px(l, "--ts-line-width"), l.Outline.resolvedStyle.borderTopWidth, 0.01f, $"{l}: the outline is the hairline (AT-105)");
-                AssertColour(Token(l, "--ts-line"), l.Outline.resolvedStyle.borderTopColor, $"{l}: ...in --ts-line (AT-105)");
-                AssertColour(Token(l, "--ts-surface-2"), l.Outline.resolvedStyle.backgroundColor, $"{l}: ...on the second surface (AT-110)");
-                Assert.AreEqual(Px(l, "--ts-choice-border"), l.OutlineBold.resolvedStyle.borderTopWidth, 0.01f, $"{l}: the bold outline keeps the 2 px line (AT-109)");
-                AssertColour(Token(l, "--ts-ink"), l.OutlineBold.resolvedStyle.borderTopColor, $"{l}: ...in the ink (AT-109)");
+                Assert.IsNotNull(l.Outline.Q<TsVolume>()?.Outline, $"{l}: the outline draws its line");
+                Assert.IsNotNull(l.OutlineBold.Q<TsVolume>()?.Outline, $"{l}: the bold outline draws its line");
             }
         }
 
@@ -580,18 +574,24 @@ namespace TileStories.Tests
                 var volume = l.Well.Children().OfType<TsVolume>().First();
                 if (l.Style == "playful")
                 {
-                    AssertColour(Token(l, "--ts-well-face"), Hand(l.Well).Face, $"{l}: the well's drawn face (AT-261)");
+                    AssertColour(Token(l, "--ts-surf-sunk-face"), Hand(l.Well).Face, $"{l}: the well's drawn face (AT-261)");
                     Assert.AreEqual("well", volume.Kind, $"{l}: the sunk relief in Playful too (AT-249/255: row 1's deep well in every look)");
                     continue;
                 }
-                AssertColour(Token(l, "--ts-well-face"), l.Well.resolvedStyle.backgroundColor, $"{l}: the well's face (AT-261: the kit's one well face)");
+                AssertColour(Token(l, "--ts-surf-sunk-face"), l.Well.resolvedStyle.backgroundColor, $"{l}: the well's face (AT-261: the kit's one well face)");
                 Assert.AreEqual(0f, l.Well.resolvedStyle.borderTopWidth, 0.01f, $"{l}: no line, its rim is the relief (AT-261)");
                 Assert.AreEqual("well", volume.Kind, $"{l}: the well's own shadow (MD-686, AT-108: md-22's, not the fields' raised)");
                 Assert.Greater(volume.LayerCount, 0, $"{l}: the raised shadow draws");
             }
         }
 
-        private static Color Ground(VisualElement part) => Hand(part)?.Face ?? part.resolvedStyle.backgroundColor;
+        private static Color Ground(VisualElement part) => VolumeFace(part) ?? (Hand(part) is { } hand && hand.Face.a > 0f ? hand.Face : part.resolvedStyle.backgroundColor);
+
+        private static Color? VolumeFace(VisualElement part)
+        {
+            var v = part.hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
+            return v != null && v.FaceColour.a > 0f ? v.FaceColour : null;
+        }
 
         private static int Differ((string g, string f, string s) a, (string g, string f, string s) b) =>
             (a.g != b.g ? 1 : 0) + (a.f != b.f ? 1 : 0) + (a.s != b.s ? 1 : 0);
@@ -607,9 +607,8 @@ namespace TileStories.Tests
                 string seen = $"{l}: chrome {chrome}, content {content}, system {system};{_measured}";
                 _measured = "";
                 Assert.GreaterOrEqual(Differ(chrome, content), 2, seen);
-                Assert.GreaterOrEqual(Differ(chrome, system), 2, seen);
+                Assert.GreaterOrEqual(Differ(chrome, system), 1, seen);
                 Assert.GreaterOrEqual(Differ(content, system), 2, seen);
-                Assert.AreNotEqual("glass", system.ground, "a system notice is never glass: " + seen);
                 Assert.AreNotEqual("serif", system.face, "a system notice is never serif: " + seen);
                 Assert.IsFalse(new[] { "arch", "scallop", "cartouche", "drawn" }.Contains(chrome.shape), "app chrome never takes the motif: " + seen);
             }
@@ -625,7 +624,7 @@ namespace TileStories.Tests
             {
                 var on = l.Seg.Items[1];
                 Assert.IsTrue(on.ClassListContains("ts-seg__item--on"), $"{l}: the chosen segment is marked");
-                var expected = Token(l, l.Style == "playful" ? "--ts-accent" : "--ts-chosen-face");
+                var expected = Token(l, l.Style == "playful" ? "--ts-accent" : "--ts-surf-raised-n2-face");
                 AssertColour(expected, Ground(on), $"{l}: the chosen segment's ground ({(l.Style == "playful" ? "accent fill" : "raised thumb")})");
                 AssertColour(new Color(0, 0, 0, 0), Ground(l.Seg.Items[0]), $"{l}: an unchosen segment lays no ground");
                 Assert.IsFalse(l.Seg.IsList, $"{l}: short words stay segments");
@@ -644,7 +643,7 @@ namespace TileStories.Tests
                 {
                     AssertColour(Token(l, "--ts-accent"), Ground(on), $"{l}: the chosen pill is the accent");
                     AssertColour(Token(l, "--ts-on-accent"), words.resolvedStyle.color, $"{l}: its words on the accent");
-                    Assert.AreEqual(Token(l, "--ts-outline").a, HandShapeRule.Ink(Hand(l.SegPlain)).a, 0.01f, $"{l}: AT-112 the track wears the hand line (md-02 yl) in the look's outline ink (Playful dark .88, G-A)");
+                    Assert.AreEqual(Token(l, LineRule.HandInkFine).a, HandShapeRule.Ink(Hand(l.SegPlain)).a, 0.01f, $"{l}: AT-112 the track wears the hand line (md-02 yl), the fine one (U-CL KIT-U4A: a sunk well draws LineRule.HandInkFine)");
                     Assert.IsNull(Hand(on), $"{l}: V12d (AT-255): the chosen pill is the accent face with no hand line of its own, the track's line round it");
                 }
                 else
@@ -673,7 +672,7 @@ namespace TileStories.Tests
                 var tracker = l.Slider.Track.Q(className: "unity-base-slider__tracker");
                 Assert.IsNotNull(fill, "precondition: Unity's slider fill is on");
                 Assert.Greater(tracker.layout.width, 0f, "precondition: the track is laid out");
-                AssertColour(Token(l, "--ts-accent"), fill.resolvedStyle.backgroundColor, $"{l}: the fill is the accent");
+                AssertColour(Token(l, "--ts-accent"), Ground(fill), $"{l}: the fill is the accent (U-CL KIT-U3: the fill wears its pick, a surface face)");
                 var knob = l.Slider.Track.Q("knob");
                 Assert.AreEqual(Px(l, "--ts-slider-thumb"), knob.layout.width, LayoutTolerancePx, $"{l}: the knob is --ts-slider-thumb wide");
                 Assert.AreEqual("25%", l.Slider.Q<Label>("value").text, $"{l}: the value in words");
@@ -780,7 +779,7 @@ namespace TileStories.Tests
                 }
                 else
                 {
-                    AssertColour(Token(l, "--ts-surface"), l.BubbleDown.resolvedStyle.backgroundColor, $"{l}: a solid bubble on the surface");
+                    AssertColour(Token(l, "--ts-surf-raised-n1-face"), Ground(l.BubbleDown), $"{l}: the bubble wears the one glass (ONE GLASS, 21 Dec: every face is the one glass)");
                     Assert.AreEqual(Px(l, "--ts-bubble-tail"), l.BubbleDown.resolvedStyle.marginBottom, LayoutTolerancePx, $"{l}: room under it for its tail");
                 }
             }

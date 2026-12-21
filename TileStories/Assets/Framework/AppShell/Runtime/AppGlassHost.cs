@@ -19,6 +19,13 @@ namespace TileStories.AppShell
         public static double LastRenderMs { get; private set; }
         public static int Renders { get; private set; }
 
+        public static void ResetStaticState()
+        {
+            Source = null; _flat = null; _world = null;
+            _frames = 0; _place = default; _grade = default;
+            LastRenderMs = 0; Renders = 0;
+        }
+
         public static void Attach(VisualElement root, string layerClass)
         {
             Source = new TsGlassSource { name = "app-glass", pickingMode = PickingMode.Ignore, Hidden = true };

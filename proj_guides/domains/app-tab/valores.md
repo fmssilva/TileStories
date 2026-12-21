@@ -194,21 +194,22 @@ Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (1
 | --ts-disc-point | 16 px | ponto da linha do tempo por escolher (E18; o escolhido é --ts-subrow-dot-chosen; maquetas sub-row e filtros: metade do escolhido) |
 
 ## Nome antigo → nome novo
+Os nomes de «Hoje» já não existem (U-KIT-CLEAN): `tools/token_lint.py` fica vermelho se um voltar. Entre parênteses, o nome de nível que guardou o valor de hoje até o desenho passar para o «Novo».
 | Hoje | Novo |
 |---|---|
-| --ts-glass-panel · --ts-navbar-glass · --ts-glass-bar · --ts-glass-narrow · glass-plate · app-glass | --ts-surf-raised-n1-face |
-| --ts-glass-nested · --ts-chip-face · stack-1/2-face · --ts-button-glass · --ts-glass-over · chrome-glass · glass-read · glass-firm | --ts-surf-raised-n2-face |
-| lvS (sub-painel) · --ts-period-key-face · subrow-key-face | --ts-surf-raised-n3-face |
-| --ts-chevron-light-face/-alpha · TsChevron face | --ts-surf-raised-light-face |
-| --ts-well-face · commands-item-face · stack-well-face · track-floor | --ts-surf-sunk-face (+ -shadow*, -edge, -ring, -lip*) |
-| --ts-glass-volume · --ts-nested-volume · --ts-control-drop · --ts-glass-drop · --vol raised/stack-*/control/chosen | --ts-surf-raised-relief + --ts-surf-raised-n1/n2/n3-shadow |
-| --ts-panel · --ts-solid-* · notice plate · chrome-band | --ts-surf-tone-inverse |
+| --ts-glass-panel · --ts-navbar-glass · --ts-glass-bar · --ts-glass-narrow · glass-plate · app-glass | --ts-surf-raised-n1-face (U-KIT-CLEAN, value kept: --ts-surf-glass-panel, --ts-surf-glass-bar) |
+| --ts-glass-nested · --ts-chip-face · stack-1/2-face · --ts-button-glass · --ts-glass-over · chrome-glass · glass-read · glass-firm | --ts-surf-raised-n2-face (U-KIT-CLEAN: the old ones deleted) |
+| lvS (sub-painel) · --ts-period-key-face · subrow-key-face | --ts-surf-raised-n3-face (U-KIT-CLEAN: --ts-period-key-face deleted) |
+| --ts-chevron-light-face/-alpha · TsChevron face | --ts-surf-raised-light-face (U-KIT-CLEAN: -face deleted) |
+| --ts-well-face · commands-item-face · stack-well-face · track-floor | --ts-surf-sunk-face (+ -shadow*, -edge, -ring, -lip*) (U-KIT-CLEAN: --ts-well-face deleted) |
+| --ts-glass-volume · --ts-nested-volume · --ts-control-drop · --ts-glass-drop · --vol raised/stack-*/control/chosen | --ts-surf-raised-relief + --ts-surf-raised-n1/n2/n3-shadow (U-KIT-CLEAN, value kept: every `--vol` kind's shadows are --ts-surf-<kind>-volume / -drop) |
+| --ts-panel · --ts-solid-* · notice plate · chrome-band | --ts-surf-tone-inverse (U-KIT-CLEAN, value kept: --ts-surf-panel) |
 | Live frost (V11 --fLive) | --ts-surf-tone-cta-frost |
-| --ts-outline (Premium rim) · --ts-nested-line · --ts-cta-line · --ts-chosen-border | --ts-line-outline · -fine · (cor CTA / escolhido nas larguras de 9.2) |
-| --ts-glint-* (AT-258 banda) | --ts-glint-line + --ts-glint-fade |
-| --ts-cta-halo · --ts-halo-rim · topbar-glow · notice-light-* | --ts-halo-cta · --ts-halo-state |
-| --ts-hand-bold | --ts-hand-cta |
-| --ts-role-* | --ts-family-* (colorido = cor do grupo) |
+| --ts-outline (Premium rim) · --ts-nested-line · --ts-cta-line · --ts-chosen-border | --ts-line-outline · -fine · (cor CTA / escolhido nas larguras de 9.2) (U-KIT-CLEAN, value kept: --ts-line-ink, --ts-line-cta-ink, --ts-line-mark-width; --ts-nested-line deleted) |
+| --ts-glint-* (AT-258 banda) | --ts-glint-line + --ts-glint-fade (U-KIT-CLEAN, value kept: --ts-glint → --ts-line-glint) |
+| --ts-cta-halo · --ts-halo-rim · topbar-glow · notice-light-* | --ts-halo-cta · --ts-halo-state (U-KIT-CLEAN, value kept: --ts-line-cta-halo, --ts-line-halo-rim) |
+| --ts-hand-bold | --ts-hand-cta (U-KIT-CLEAN, value kept: --ts-line-hand-bold) |
+| --ts-role-* | --ts-family-* (colorido = cor do grupo) (U-KIT-CLEAN, value kept: --ts-el-role-*; role ≠ family in value, merge open) |
 | TsPanel · TsPanelBar · TsMaterial · TsTextPanel | TsSurface (apagar os 4) |
 | nós 1.2.1/.3/.4/.7/.9/.8/.10/.5/.11/.12/.6 | 1.2.1 … 1.2.10 (tabela §5) |
 

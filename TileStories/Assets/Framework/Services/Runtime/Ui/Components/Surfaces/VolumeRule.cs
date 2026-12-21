@@ -1,4 +1,4 @@
-// Premium's volume as pure geometry: the Lab's shadow lists (--ts-glass-volume, --ts-solid-drop) in, bands of rows out (V7l layer table), each layer's alpha set for Unity's linear blend so its pixel is the Lab's (U-AT5 study).
+// Premium's volume as pure geometry: the Lab's shadow lists (--ts-surf-glass-volume, --ts-surf-solid-drop) in, bands of rows out (V7l layer table), each layer's alpha set for Unity's linear blend so its pixel is the Lab's (U-AT5 study).
 // KIT-FIX: Warp bends a face's rows to the hand shape on a shared WarpPiece grid (rows share edge vertices, no seams); TopShare maps the top band:
 // its content holds the fade to half the knee (TopHold), the tail fades the rest.
 using System;
@@ -205,7 +205,7 @@ namespace TileStories.Services
         public static List<VolumeQuad> Fill(RRect face, Func<float, Color> at)
         {
             var quads = new List<VolumeQuad>();
-            Rows(face, default, face.Y, face.Y + face.H, Color.clear, Color.clear, quads, Step, at);
+            Rows(face, default, face.Y, face.Y + face.H, ThemeColour.None, ThemeColour.None, quads, Step, at);
             return quads;
         }
 
@@ -233,7 +233,7 @@ namespace TileStories.Services
                 float d = top ? y - face.Y : face.Y + face.H - y;
                 float k = Mathf.Clamp01((to - d) / Mathf.Max(0.01f, to - from));
                 var c = At(s, face, y);
-                return new Color(c.r, c.g, c.b, c.a * k);
+                return ThemeColour.WithAlpha(c, c.a * k);
             });
         }
 
@@ -255,7 +255,7 @@ namespace TileStories.Services
             {
                 float e = s.Spread + s.Blur / 2f - (i + 0.5f) * s.Blur / rings;
                 var shape = face.Grow(e, s.X, s.Y);
-                var c = new Color(s.Colour.r, s.Colour.g, s.Colour.b, s.Colour.a / rings);
+                var c = ThemeColour.WithAlpha(s.Colour, s.Colour.a / rings);
                 Rows(shape, face, shape.Y, shape.Y + shape.H, c, c, quads, Step, s.Graded ? y => Ring(At(s, face, y), rings) : null);
             }
         }
@@ -268,11 +268,11 @@ namespace TileStories.Services
             {
                 float e = s.Spread + s.Blur - (i + 0.5f) * 2f * s.Blur / rings;
                 float share = 1f - Cdf((e - s.Spread - s.Blur / rings) / sigma);
-                float seen = Seen(new Color(s.Colour.r, s.Colour.g, s.Colour.b, s.Colour.a * share), under).a;
+                float seen = Seen(ThemeColour.WithAlpha(s.Colour, s.Colour.a * share), under).a;
                 float alpha = below >= 1f ? 0f : 1f - (1f - seen) / (1f - below);
                 below = Mathf.Max(below, seen);
                 var shape = face.Grow(e, s.X, s.Y);
-                var c = new Color(s.Colour.r, s.Colour.g, s.Colour.b, Mathf.Clamp01(alpha));
+                var c = ThemeColour.WithAlpha(s.Colour, Mathf.Clamp01(alpha));
                 Rows(shape, face, shape.Y, shape.Y + shape.H, c, c, quads, Step);
             }
         }
@@ -325,7 +325,7 @@ namespace TileStories.Services
 
         public static bool TryGradient(string text, out Color top, out Color mid, out float midAt, out Color bottom)
         {
-            top = mid = bottom = Color.clear;
+            top = mid = bottom = ThemeColour.None;
             midAt = 0f;
             const string Head = "linear-gradient(";
             if (text == null || !text.StartsWith(Head) || !text.EndsWith(")")) return false;
@@ -349,20 +349,6 @@ namespace TileStories.Services
             return midAt > 0f && midAt < 1f && TryColour(parts[1].Substring(0, at).Trim(), out mid);
         }
 
-        public static bool TryColour(string text, out Color c)
-        {
-            c = Color.clear;
-            if (text == "transparent") return true;
-            if (text.StartsWith("#")) return ColorUtility.TryParseHtmlString(text, out c);
-            int open = text.IndexOf('('), close = text.LastIndexOf(')');
-            if (open < 0 || close < open) return false;
-            var p = text.Substring(open + 1, close - open - 1).Split(',');
-            if (p.Length < 3) return false;
-            var n = new float[4] { 0, 0, 0, 1 };
-            for (int i = 0; i < p.Length && i < 4; i++)
-                if (!float.TryParse(p[i].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out n[i])) return false;
-            c = new Color(n[0] / 255f, n[1] / 255f, n[2] / 255f, n[3]);
-            return true;
-        }
+        public static bool TryColour(string text, out Color c) => ThemeColour.TryParse(text, out c);
     }
 }

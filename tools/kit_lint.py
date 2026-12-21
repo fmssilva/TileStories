@@ -13,7 +13,7 @@ Checks (each a section in the output):
   4 elements / parts    TheLevel3Elements..., TheLevel4Components...: no colour, opacity or border of their own
   5 KitPaint.Face       gone from every runtime file
   6 demo pages          DemoPageStyleGuardTests: no inline look in the gallery's C#, no new look property in its sheet
-  7 one glass           ONE GLASS (21 Dec): a see-through face in any runtime sheet (background-color, a --*face, --ts-panel, --surface)
+  7 one glass           ONE GLASS (21 Dec): a see-through face in any runtime sheet (background-color, a --*face, --ts-surf-panel, --surface)
                         reads a level-1 face whose valores cell is `glass` (--ts-surf-glass-tint at --ts-surf-glass-a) or `solid`, and its alpha
                         in the generated sheet is that look's --ts-surf-glass-a; no own alpha.
                         Resolved per look from the generated theme sheet; NOT_FACES are shades, lines and veils, not faces
@@ -21,6 +21,9 @@ Checks (each a section in the output):
                         look: in its sheets no colour declaration (only --ts-clear), no --ts-surf-* token, no .ts-surf/.ts-surface-- selector;
                         in its C# no --ts-surf-* or colour-token string, no surface class string, no TsSurface.Wear, no Color literal.
                         It imports kit elements; a look it misses is added to the kit first
+  9 domain UI classes  U-KIT-CLEAN (21 Dec): a domain's own UI class (C# on a UI or kit base, a USS block, a UXML file) outside the baseline is
+                        red when kit.md has a part like it (its name holds a kit part's stem), else unless a round file says
+                        «New UI class allowed: <Name>». The baseline is today's domain UI (shrink only)
 Not mirrored (the Unity guards keep them): G-H head, G-I icon, type lines in sheets, icon pictures, mark tokens.
 """
 import re
@@ -413,7 +416,7 @@ GLASS_LOOKS = {"premium_light": (".ts-style-glass", "light"), "premium_dark": ("
                "playful_light": (".ts-style-balloons", "light"), "playful_dark": (".ts-style-balloons", "dark")}
 # shades, lines, veils and glows: drawn over or between faces, never a face
 NOT_FACES = {"--ts-divider", "--ts-press-shade", "--ts-result-fill", "--ts-scrim", "--ts-veil-glass", "--ts-media-progress-track", "--ts-hero-glow"}
-FACE_DECL = re.compile(r"(?:^|[{;])\s*(background-color|--[\w-]*face|--ts-panel|--surface)\s*:\s*([^;}\n]+)", re.M)
+FACE_DECL = re.compile(r"(?:^|[{;])\s*(background-color|--[\w-]*face|--ts-surf-panel|--surface)\s*:\s*([^;}\n]+)", re.M)
 
 
 def glass_faces():
@@ -527,6 +530,106 @@ def check_clients(out):
     return n
 
 
+# ---------- 9 domain UI classes ----------
+DOMAIN_CLASS = re.compile(r"\bclass (\w+)\s*:\s*([\w.]+)")
+DOMAIN_UI_BASES = {"VisualElement", "Button", "Label", "Toggle", "ScrollView", "TextField", "Image", "BindableElement"}
+USS_BLOCK = re.compile(r"\.([a-zA-Z][\w-]*)")
+ROUNDS = ROOT / "proj_guides" / "rounds"
+ALLOWED_LINE = re.compile(r"New UI class allowed:\s*([^\n]+)")
+
+
+def domain_words():
+    """The domains' own names (Assets/Framework folders, md, app): never a kit stem, taken off a domain name before matching."""
+    words = {f.name.lower() for f in (PROJECT / "Assets/Framework").iterdir() if f.is_dir()} | {"md", "app", "apps"}
+    return sorted(words, key=len, reverse=True)
+
+
+def kit_stems():
+    """{stem: kit part}: a kit part's name without Ts/View and its block without ts- and dashes, lower case, 4+ letters."""
+    import kit_catalog
+    stems = {}
+    for name, block in kit_catalog.kit_parts().items():
+        for s in (re.sub(r"^Ts|View$", "", name).lower(), block.replace("ts-", "", 1).replace("-", "") if block else ""):
+            if len(s) >= 4 and s not in domain_words():
+                stems.setdefault(s, name)
+    return stems
+
+
+def allowed_new_ui():
+    """Names a round file allows: a line «New UI class allowed: A, B»."""
+    names = set()
+    for f in sorted(ROUNDS.glob("*.md")) if ROUNDS.is_dir() else []:
+        for m in ALLOWED_LINE.finditer(f.read_text(encoding="utf-8", errors="replace")):
+            names |= {x.strip(" `.") for x in m.group(1).split(",") if x.strip(" `.")}
+    return names
+
+
+def domain_ui(p, text):
+    """[(name, key)] of the UI a domain file defines: C# classes on a UI or kit base, USS blocks (a class's name before __ or --), the UXML file."""
+    out = []
+    if p.endswith(".cs"):
+        code = strip_comments(text, True)
+        kit = domain_ui.kit
+        for m in DOMAIN_CLASS.finditer(code):
+            base = m.group(2).split(".")[-1]
+            if base in DOMAIN_UI_BASES or base in kit:
+                out.append((m.group(1), f"{p}: class {m.group(1)} (domain UI class)"))
+    elif p.endswith(".uss"):
+        sheet = strip_comments(text, False)
+        blocks = set()
+        for sel in re.findall(r"([^{}]+)\{", sheet):
+            blocks |= {re.split(r"__|--", b)[0] for b in USS_BLOCK.findall(sel) if not b.startswith(("ts-", "unity-"))}
+        out += [(b, f"{p}: .{b} (domain USS block)") for b in sorted(blocks)]
+    elif p.endswith(".uxml"):
+        out.append((Path(p).stem, f"{p} (domain UXML)"))
+    return out
+
+
+domain_ui.kit = set()
+
+
+def copies(name, stems):
+    flat = name.lower().replace("-", "").replace("_", "")
+    for w in domain_words():
+        if flat.startswith(w) and len(flat) > len(w):
+            flat = flat[len(w):]
+            break
+    return next((part for stem, part in sorted(stems.items(), key=lambda x: -len(x[0])) if stem in flat), None)
+
+
+def check_domain_ui(out, known):
+    """U-KIT-CLEAN row 7: a domain UI class not in the baseline is red when kit.md has a part like it, else unless a round file allows it by name."""
+    import kit_catalog
+    domain_ui.kit = set(kit_catalog.kit_parts())
+    stems, allowed, n = kit_stems(), allowed_new_ui(), 0
+    for root in TEXT_ROOTS:
+        for f in sorted((PROJECT / root).rglob("*")):
+            if f.suffix not in (".cs", ".uss", ".uxml"):
+                continue
+            p = f.relative_to(PROJECT).as_posix()
+            if p.startswith(CLIENT_SKIP) or any(x in p for x in ("/Generated/", "/Tests/", "/Editor/", "/Dev/")):
+                continue
+            n += 1
+            for name, key in domain_ui(p, f.read_text(encoding="utf-8", errors="replace")):
+                if key in known:
+                    out.append(key, key=key)
+                    continue
+                why = new_ui_problem(name, key, stems, allowed)
+                if why:
+                    out.append(why, key=key)
+    return n
+
+
+def new_ui_problem(name, key, stems, allowed):
+    """A domain UI class not in the baseline: a copy of a kit part is always red; another is red unless a round file allows it by name."""
+    part = copies(name, stems)
+    if part:
+        return f"{key}: a copy of the kit's {part}: use it (proj_guides/domains/app-tab/kit.md)"
+    if name not in allowed:
+        return f"{key}: a new domain UI class: use a kit part (kit.md), or the round file allows it «New UI class allowed: {name}»"
+    return None
+
+
 BASELINE = ROOT / "tools" / "kit_lint.baseline"
 
 
@@ -553,6 +656,8 @@ def main():
     run("6 demo pages", lambda: lint.check_demo(out))
     run("7 one glass", lambda: check_glass(lint, out))
     run("8 client pages", lambda: check_clients(out))
+    known = {x for x in BASELINE.read_text(encoding="utf-8").split("\n") if x and not x.startswith("#")} if BASELINE.is_file() else set()
+    run("9 domain UI classes", lambda: check_domain_ui(out, known))
     found = {}
     for key, msg in out:
         found.setdefault(key, msg)
@@ -560,7 +665,6 @@ def main():
         BASELINE.write_text("# problems the Unity guards report at the base commit; shrink only (python tools/kit_lint.py --baseline)\n" + "\n".join(sorted(found)) + "\n", encoding="utf-8")
         print(f"kit_lint: baseline written, {len(found)} known problems")
         return 0
-    known = {x for x in BASELINE.read_text(encoding="utf-8").split("\n") if x and not x.startswith("#")} if BASELINE.is_file() else set()
     fresh = {k: m for k, m in found.items() if k not in known}
     fixed = sorted(known - set(found))
     for msg in sorted(fresh.values()):

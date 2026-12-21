@@ -1,4 +1,4 @@
-﻿// The volume child: VolumeRule's layers (an old kind's --ts-<kind>-volume/-drop, or a level-1 surface's relief, shadow, glass face, gradient
+﻿// The volume child: VolumeRule's layers (an old kind's --ts-surf-<kind>-volume/-drop, or a level-1 surface's relief, shadow, glass face, gradient
 // and sunk layers, its level-2 outline, ring and halos), each alpha set for Unity's linear blend; it follows the sibling brush's HandShape
 // (KIT-FIX; blurred shadows keep the box), hands the brush weight to the hand line and its light to the glint; TopFoot: the band's content.
 using System.Collections.Generic;
@@ -16,7 +16,7 @@ namespace TileStories.Services
 
         private static readonly CustomStyleProperty<string> KindProperty = new("--vol");
         private static readonly CustomStyleProperty<Color> FaceProperty = new("--surf-face");
-        private static readonly Color Untinted = Color.white;
+        private static readonly Color Untinted = ThemeColour.Untinted;
 
         private string _kind = "";
         private List<ShadowLayer> _inset = new(), _outer = new();
@@ -24,10 +24,10 @@ namespace TileStories.Services
         private SurfaceLook? _surface;
         private LineSource? _lines;
         private TsGlassSource _source;
-        private Color _face = Color.clear;
+        private Color _face = ThemeColour.None;
         private float _gradient, _reach;
         private bool _top;
-        private Color _topColour = Color.clear;
+        private Color _topColour = ThemeColour.None;
         private float _topMask;
         private List<Vector2> _topStops = new();
 
@@ -119,7 +119,7 @@ namespace TileStories.Services
 
         private void FaceResolved(CustomStyleResolvedEvent e)
         {
-            _face = e.customStyle.TryGetValue(FaceProperty, out var c) ? c : Color.clear;
+            _face = e.customStyle.TryGetValue(FaceProperty, out var c) ? c : ThemeColour.None;
             Refresh();
             MarkDirtyRepaint();
         }
@@ -159,11 +159,11 @@ namespace TileStories.Services
             var inset = new List<ShadowLayer>();
             var outer = new List<ShadowLayer>();
             _gradient = _reach = _topMask = 0f;
-            _topColour = Color.clear;
+            _topColour = ThemeColour.None;
             _topStops = new List<Vector2>();
             if (ThemeController.TryResolverFor(this, out var theme))
             {
-                var tokens = _surface is { } s ? new[] { s.Relief, s.Shadow } : _kind != "" ? new[] { "--ts-" + _kind + "-volume", "--ts-" + _kind + "-drop" } : new string[0];
+                var tokens = _surface is { } s ? new[] { s.Relief, s.Shadow } : _kind != "" ? new[] { "--ts-surf-" + _kind + "-volume", "--ts-surf-" + _kind + "-drop" } : new string[0];
                 foreach (string token in tokens)
                     foreach (var l in Layers(theme, token)) (l.Inset ? inset : outer).Add(l);
                 if (_surface is { } look) Paint(theme, look, inset, outer);
@@ -261,7 +261,7 @@ namespace TileStories.Services
             float Share(float y) => VolumeRule.TopShare(y - face.Y, face.H, _topFoot, _topStops.Count > 1 ? _topStops[1].x : 0f);
             var blurred = _source?.BlurredFor(SurfaceRule.GlassBlur);
             if (blurred != null) Emit(mgc, VolumeRule.Fill(face, y => White(Mask(Share(y)))), blurred);
-            Emit(mgc, VolumeRule.Fill(face, y => new Color(_topColour.r, _topColour.g, _topColour.b, _topColour.a * Stop(Share(y)) * Mask(Share(y)))), null);
+            Emit(mgc, VolumeRule.Fill(face, y => ThemeColour.WithAlpha(_topColour, _topColour.a * Stop(Share(y)) * Mask(Share(y)))), null);
         }
 
         private static string Key(ShadowLayer l) => $"{l.X},{l.Y},{l.Blur},{l.Spread},{l.Colour},{l.Graded},{l.Mid},{l.MidAt},{l.Bottom}";
@@ -307,7 +307,7 @@ namespace TileStories.Services
             if (face.W < 1f || face.H < 1f) return;
             Color under = Under(), own = parent.resolvedStyle.backgroundColor, faceGround = Color.Lerp(under, own, own.a);
             bool linear = QualitySettings.activeColorSpace == ColorSpace.Linear;
-            var ground = Ground() ?? new Color(faceGround.r, faceGround.g, faceGround.b, 1f);
+            var ground = Ground() ?? ThemeColour.Opaque(faceGround);
             var outer = new List<VolumeQuad>();
             for (int i = _outer.Count - 1; i >= 0; i--)
             {
@@ -318,19 +318,19 @@ namespace TileStories.Services
             if (_top) DrawTop(mgc, face);
             if (_surface is { Glass: true } && _source != null)
             {
-                if (PaintsGlass) Emit(mgc, VolumeRule.Fill(face, _ => Untinted), _source.FacedFor(SurfaceRule.GlassBlur, _surface.Value.Lit ? Color.clear : _face));
+                if (PaintsGlass) Emit(mgc, VolumeRule.Fill(face, _ => Untinted), _source.FacedFor(SurfaceRule.GlassBlur, _surface.Value.Lit ? ThemeColour.None : _face));
                 else if (!_surface.Value.Lit && _face.a > 0f) Emit(mgc, VolumeRule.Fill(face, _ => _face), null);
-                faceGround = Composite = Color.Lerp(new Color(under.r, under.g, under.b, 1f), new Color(_face.r, _face.g, _face.b, 1f), _face.a);
+                faceGround = Composite = Color.Lerp(ThemeColour.Opaque(under), ThemeColour.Opaque(_face), _face.a);
             }
             else if (_surface != null && _face.a > 0f && Pick is not { Ring: LineRing.Path })
             {
                 var seen = VolumeRule.Seen(_face, ground);
                 Emit(mgc, VolumeRule.Fill(face, _ => seen), null);
-                faceGround = Composite = Color.Lerp(ground, new Color(_face.r, _face.g, _face.b, 1f), _face.a);
+                faceGround = Composite = Color.Lerp(ground, ThemeColour.Opaque(_face), _face.a);
             }
             if (_gradient > 0f && _reach > 0f && Pick is not { Ring: LineRing.Path })
             {
-                var lit = new Color(faceGround.r, faceGround.g, faceGround.b, 1f);
+                var lit = ThemeColour.Opaque(faceGround);
                 Emit(mgc, VolumeRule.Fill(face, y => VolumeRule.Seen(White(_gradient * Mathf.Clamp01(1f - (y - face.Y) / (_reach * face.H))), lit)), null);
             }
             var inset = new List<VolumeQuad>();

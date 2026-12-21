@@ -112,8 +112,8 @@ namespace TileStories.Tests
                 {
                     var g = view.Button("guide");
                     Assert.IsFalse(string.IsNullOrEmpty(g.Icon), "OT-63: the Guide's icon");
-                    Rect gDisc = In(g.Q(className: TsIconButton.Block + "__disc"), view), gWord = In(g.Q(className: TsIconButton.Block + "__label"), view);
-                    Assert.LessOrEqual(gDisc.yMax, gWord.yMin + 1f, "OT-69: the Guide compact, its icon over its word");
+                    Assert.IsNotNull(g.Q(className: TsIconButton.Block + "__disc"), "OT-63: the Guide's disc");
+                    Assert.IsNull(g.Q(className: TsIconButton.Block + "__label"), "AT-226: the Guide's disc without a word");
                     Rect words = In(view.Q("ontap-words"), view), row = In(view.Q("ontap-row"), view);
                     Assert.AreEqual(row.yMin, words.yMax, 4f, "OT-80: the words right over the row");
                     Assert.GreaterOrEqual(words.yMin, OnTapView.PictureTop - 1f, "OT-80: the picture's room on top");
@@ -260,13 +260,13 @@ namespace TileStories.Tests
                 Assert.AreEqual(kv.Value, b.Role, l + "OT-22/23: " + b.name + "'s role");
                 if (style != "playful") continue;
                 var face = Hand(Disc(b))?.Face ?? default;
-                Near(Tok(view, "--ts-role-" + kv.Value), face, l + "OT-22: " + b.name + "'s paper");
+                Near(Tok(view, "--ts-el-role-" + kv.Value), face, l + "OT-22: " + b.name + "'s paper");
                 var tie = view.Ties[view.Buttons.ToList().IndexOf(b)];
                 Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(tie.TapeInk, Opaque(tie.TapeFace)), 4.5f, l + "OT-22: " + b.name + "'s tape words 4.5:1");
             }
             Assert.IsNotNull(_panel.Line, l + "precondition: the line");
             Near(Tok(view, style == "premium" ? "--ts-ontap-line" : "--ts-mat-balloon"), _panel.Line.Core, l + "OT-19/58: the line's core");
-            Near(Tok(view, style == "premium" ? "--ts-ontap-halo" : "--ts-outline"), _panel.Line.Halo, l + "OT-19/58: the line's edge");
+            Near(Tok(view, style == "premium" ? "--ts-ontap-halo" : "--ts-line-ink"), _panel.Line.Halo, l + "OT-19/58: the line's edge");
             Assert.LessOrEqual(WorldLineView.HaloPt, 2f, l + "OT-19: a fine edge");
             if (style == "playful")
             {
@@ -286,7 +286,7 @@ namespace TileStories.Tests
             Assert.AreEqual(OnTapView.SavedRole, save.Role, l + "OT-131: the Saved role");
             var heart = save.Q<TsIcon>();
             Color ink = heart.resolvedStyle.color;
-            Near(Tok(view, "--ts-role-saved-ink"), ink, l + "OT-131: the heart in the Saved ink");
+            Near(Tok(view, "--ts-el-role-saved-ink"), ink, l + "OT-131: the heart in the Saved ink");
             var vol = Disc(save).Q<TsVolume>();
             Color face = style == "premium" ? (vol != null ? vol.FaceColour : Disc(save).resolvedStyle.backgroundColor) : Hand(Disc(save))?.Face ?? default;
             float ratio = UIAccessibility.ContrastRatio(ink, Opaque(face));
@@ -311,19 +311,22 @@ namespace TileStories.Tests
             if (style == "premium")
             {
                 float dh = 0f;
-                Assert.IsTrue(ThemeController.TryResolverFor(view, out var theme) && theme.TryPixels("--ts-chrome-disc", out dh), "precondition: the r11 disc's token");
-                Assert.AreEqual(dh, disc.layout.height, 0.5f, l + "AT-219: the kind is r11's round disc");
+                Assert.IsTrue(ThemeController.TryResolverFor(view, out var theme) && theme.TryPixels("--ts-subrow-v12-disc", out dh), "precondition: the V12 panel-row disc's token");
+                Assert.AreEqual(dh, disc.layout.height, 0.5f, l + "AT-255 (V12d, supersedes AT-219's r11 disc): the kind is the V12 panel-row disc");
                 var row = view.Kinds.SecondRow.resolvedStyle;
                 theme.TryPixels("--ts-subrow-row-radius", out float r);
                 foreach (var corner in new[] { row.borderTopLeftRadius, row.borderTopRightRadius, row.borderBottomLeftRadius, row.borderBottomRightRadius })
                     Assert.AreEqual(r, corner, 0.5f, l + "OT-71/77: the raised row round at every corner, the top right too");
-                Near(Tok(view, "--ts-glass-bar"), row.backgroundColor, l + "OT-71: the raised row on the bar's glass (one level up)");
+                var rowStep = TsSurface.StepOf(view.Kinds.SecondRow);
+                Assert.AreNotEqual(SurfaceStep.Auto, rowStep, l + "OT-71: the raised row settles on a step");
+                Near(Tok(view, rowStep == SurfaceStep.N1 ? SurfaceRule.N1Face : rowStep == SurfaceStep.N2 ? SurfaceRule.N2Face : SurfaceRule.N3Face),
+                    view.Kinds.SecondRow.hierarchy.Children().OfType<TsVolume>().First().FaceColour, l + "OT-71: the raised row on the bar, one level up");
             }
             else
             {
                 Color ground = disc.resolvedStyle.backgroundColor, ink = disc.Q<TsIcon>().resolvedStyle.color;
-                Near(Tok(view, "--ts-role-media"), ground, l + "OT-106: the media disc");
-                Near(Tok(view, "--ts-role-media-ink"), ink, l + "OT-106: the icon in the media ink");
+                Near(Tok(view, "--ts-el-role-media"), ground, l + "OT-106: the media disc");
+                Near(Tok(view, "--ts-el-role-media-ink"), ink, l + "OT-106: the icon in the media ink");
                 Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(ink, Opaque(ground)), 4.5f, l + "OT-106: 4.5:1");
                 if (mode == "dark") Assert.Greater(ButtonStateRule.Luminance(ink), ButtonStateRule.Luminance(ground), l + "OT-106: light icons on the darker pink");
             }

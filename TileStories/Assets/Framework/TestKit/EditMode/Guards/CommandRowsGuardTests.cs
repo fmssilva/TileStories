@@ -60,7 +60,7 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(found, "a command row painted outside the kit (wear TsCommandRows and its --ts-commands-* tokens, AT-208/207):\n" + string.Join("\n", found));
         }
 
-        [TestCase(".md-page__plate--model > .md-page__commands { background-color: var(--ts-glass-panel); }")]
+        [TestCase(".md-page__plate--model > .md-page__commands { background-color: var(--ts-surf-glass-panel); }")]
         [TestCase(".md-page--full .md-page__commands { border-radius: var(--ts-radius-l); }")]
         [TestCase(".md-page__rule { height: 1px; background-color: var(--ts-hair); }")]
         [TestCase(".md-page__base > .ts-commands__floor--all { --vol: \"well\"; }")]
@@ -84,9 +84,9 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(SheetFindings(Media,
                 ".md-page--full .md-page__commands { position: absolute; left: var(--ts-media-side); }\n.md-page--bare .md-page__commands { opacity: 0; }\n" +
                 ".md-page__kinds > .ts-seg { margin-right: var(--ts-space-3); }\n.md-page__kinds--time { justify-content: space-between; }\n" +
-                ".md-page__base { border-width: 0; background-color: var(--ts-clear); }\n/* .md-page__commands { background-color: var(--ts-glass-panel); } */"),
+                ".md-page__base { border-width: 0; background-color: var(--ts-clear); }\n/* .md-page__commands { background-color: var(--ts-surf-glass-panel); } */"),
                 "placement, hiding, a row's own layout, a clear host, a comment");
-            Assert.IsEmpty(SheetFindings(Owner, ".ts-commands--banded { background-color: var(--ts-glass-panel); }"), "the kit owns the rows' paint");
+            Assert.IsEmpty(SheetFindings(Owner, ".ts-commands--banded { background-color: var(--ts-surf-glass-panel); }"), "the kit owns the rows' paint");
         }
     }
 }

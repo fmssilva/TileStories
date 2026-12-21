@@ -328,7 +328,7 @@ namespace TileStories.Tests
     {
         public static readonly string[] Names =
         {
-            "--ts-chevron-light-alpha", "--ts-chevron-light-face", "--ts-chevron-secondary-alpha", "--ts-chevron-stroke-bold",
+            "--ts-chevron-light-alpha", "--ts-chevron-secondary-alpha", "--ts-chevron-stroke-bold",
             "--ts-compare-line", "--ts-demo-arc-dash", "--ts-demo-arc-gap", "--ts-demo-arc-line", "--ts-dock-grab-zone", "--ts-dock-grabber-height",
             "--ts-dock-head-gap", "--ts-dock-progress", "--ts-illustration-disc", "--ts-illustration-gap", "--ts-illustration-grid", "--ts-illustration-hole-at",
             "--ts-illustration-ring-1", "--ts-illustration-ring-1-line", "--ts-illustration-ring-2", "--ts-illustration-ring-3", "--ts-illustration-ring-line", "--ts-illustration-tile",

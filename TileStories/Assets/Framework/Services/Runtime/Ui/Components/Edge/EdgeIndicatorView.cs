@@ -186,7 +186,8 @@ namespace TileStories.Services
             _arrow.style.top = ChevronAt.y - d / 2f;
             _arrow.style.opacity = PlateAlpha;
             _arrowIcon.style.opacity = ChevronAlpha;
-            _arrowIcon.style.rotate = new Rotate(Side switch { EdgeSide.Left => -90f, EdgeSide.Top => 0f, EdgeSide.Bottom => 180f, _ => 90f });
+            Rotate toSide = new(Side switch { EdgeSide.Left => -90f, EdgeSide.Top => 0f, EdgeSide.Bottom => 180f, _ => 90f });
+            _arrowIcon.style.rotate = toSide;
         }
 
         public VisualElement Arrow => _arrow;

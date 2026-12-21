@@ -149,7 +149,7 @@ namespace TileStories.Tests
                 AreSame(Theme(o.Edge, sections[i].Group.ColorToken), o.Rule.resolvedStyle.backgroundColor, what + ": the 24 x 2 rule in it");
                 Assert.AreEqual(24f, o.Rule.layout.width, 0.5f, "the rule: --ts-space-5 (LY2 s02, U-DC24)");
                 Assert.AreEqual(o.Rule.worldBound.center.y, o.Name.worldBound.center.y, 1f, what + ": rule and name on one row (DC3 b01)");
-                Assert.AreEqual(2f, o.Rule.layout.height, 0.5f, "--ts-chosen-border");
+                Assert.AreEqual(2f, o.Rule.layout.height, 0.5f, "--ts-line-mark-width");
                 AreSame(Theme(o.Edge, SectionStyleRule.TextOf(sections[i].Group.ColorToken)), o.Name.resolvedStyle.color, what + ": the name in the colour's words");
                 int barIndex = bar.Entries.ToList().FindIndex(e => e.Item.Key == sections[i].Group.Key);
                 Assert.AreEqual(bar.Drawing.Items[bar.Actions.Count + barIndex].Label.text.ToUpperInvariant(), o.Name.text, what + ": the group's name, the bar's own words in capitals");

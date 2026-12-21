@@ -10,42 +10,19 @@ namespace TileStories.Wall
     // On tap's view: the float a tap on a place opens, as a wall panel's content (Premium's small panel, Playful's balloon bunch).
     // On tap as the world container's client (OT-31, WP-69, plan WC clients 1-2): a UI document the wall panel sizes, places, turns and
     // ties to its marker; this view only fills it, from App tab pieces (OT-24): TsIconButton (ButtonStates: Guide the CTA, OT-12/C3; the
-    // open one Selected, OT-26), the Sub-row (Alone, OT-49) and the Full balloon (AT-23/33).
-    //   - Premium (Fan-out, OT-01/35/75/80): one glass piece, the picture to its edge, the words on a ramp in the picture's own tone
-    //     (OnTapScrimRule: the least alpha for 4.8:1 on the real pixels), sitting at the foot just above the row; the picture fills the
-    //     top. Guide · About · Media · Save, compact (icon over word, OT-69). Media raises the Sub-row under the row (OT-71/77) and the
-    //     panel grows on the same side (OT-75, D4).
-    //   - Playful (Balloon bunch): the main balloon holds the words (OT-61, no tape); the button balloons stand right of it at the OT-79
-    //     slots, the picture balloon left of it; every small line leaves the split knot TieGap down the main line from the knot (OT-74),
-    //     curving up to its balloon, behind the main balloon; each wears its tape (OT-62). Media unrolls the parchment Sub-row beside
-    //     the bunch, Save stepping aside (OT-76).
-    //   - Its line's tones are its look's (Playful: the balloon skin, OT-58); its touch floor MinScale (WP-42); its width shrinks so the
-    //     class's most (60 % of the screen) keeps that floor (WP-C6).
-    // A press is told (Pressed: the button's action); Media opens and closes in place, Save toggles Saved here. The flows are the host's.
     public sealed class OnTapView : VisualElement
     {
         public const string Block = "ts-ontap";
-        // The card's action: About (OT-14: the panel's own tap)
         public const string AboutKey = "card";
-        // OT-131: a saved place's Save button wears the App tab's Saved role
         public const string SavedRole = "saved";
-        // WP-42: On tap is never drawn under 0.92 of its design size (its buttons stay 44 pt)
         public const float MinScale = 0.92f;
-        // OT-118: the bunch's floor is the Lab's body scale (~0.78), so Media's scroll fits beside it and the bunch only slides, never shrinks
         public const float BunchMinScale = 0.78f;
-        // OT-111: every line of the bunch one core width (design px): the strings and the main line (the panel's, ContentLineWidth)
         public const float LinePx = 2.9f;
-        // Premium: the natural width, the picture strip over the words (OT-75), the gap the words keep over the row
         public const float PanelW = 280f, PictureTop = 118f;
-        // Premium: the face's round corners (baked into its texture)
         public const float FaceRadius = 16f;
-        // Playful: the main balloon's centre in the bunch, its body; the split knot down the line (OT-74), the slots (OT-79, from the main
-        // balloon's centre), the picture balloon's spot and a balloon's most turn are TAP_DECL.bunch's (OnTapDecl.Bunch); the picture
-        // balloon's size; Media's scroll beside the button column (OT-103): its left from the centre, its top roller by Media's top (OT-114)
         public const float BodyW = 224f, BodyH = 212f;
         public static readonly Vector2 Centre = new(145f, 168f);
         public const float PictureD = 82f, BodyCapDeg = 8f, ScrollLeft = 190f, ScrollOverMedia = 36f, ScrollW = 120f;
-        // OT-114: the scroll unrolls down from Media (its height from a sliver to whole, about its top), on the theme's pop duration
         public const string UnrollDuration = "--ts-duration-pop";
         private static TapBunchDecl B => OnTapDecl.Bunch;
         private static float TieGap => (float)B.KnotPt;
@@ -89,7 +66,6 @@ namespace TileStories.Wall
             }
             else
             {
-                // - the face takes a finger (OT-14: the panel's tap is About); the words and the ramp lie over it
                 _face = new Image { name = "ontap-face", scaleMode = ScaleMode.StretchToFill, pickingMode = PickingMode.Position };
                 _stack = new VisualElement { name = "ontap-stack", pickingMode = PickingMode.Ignore };
                 BuildPanel(row);
@@ -98,8 +74,6 @@ namespace TileStories.Wall
             RegisterCallback<ClickEvent>(OnBodyClick);
         }
 
-        // OT-14: a tap on the picture or the panel (Premium: anywhere on it; Playful: the main balloon or the picture balloon), never on a
-        // button or Media's kinds, is About (the card opens)
         private void OnBodyClick(ClickEvent e)
         {
             if (!_actions.Contains(AboutKey)) return;
@@ -119,21 +93,16 @@ namespace TileStories.Wall
         public bool MediaOpen => Kinds.Shown;
         public bool Saved => _saved;
         public float Width => _width;
-        // Playful: the main balloon and the button balloons; the split knot (bunch px)
         public FullBalloonView Main => _main;
         public IReadOnlyList<FullBalloonView> Ties => _ties;
         public Vector2 Split => _split;
-        // Premium: the scrim's alpha met for 4.8:1 (the last ramp baked)
         public double RampAlpha { get; private set; }
         public bool RampMet { get; private set; }
 
-        // A button pressed: its action (the host runs it; Media and Save are also shown here)
         public event Action<string> Pressed;
 
         public TsIconButton Button(string action) { int i = _actions.IndexOf(action); return i >= 0 ? _buttons[i] : null; }
 
-        // Layered (OT-36): the picture behind and the buttons in front of the words' plane part by the camera's parallax (design px across;
-        // OnTapHost from OnTapDepthRule); 0 = together
         public void Part(float pictureDx, float buttonsDx)
         {
             var pic = Balloon ? (VisualElement)_picBalloon : _face;
@@ -142,14 +111,12 @@ namespace TileStories.Wall
             else if (this.Q("ontap-row") is { } row) row.style.translate = new Translate(buttonsDx, 0);
         }
 
-        // Put into `panel` (made with Content): its width from the class's most (WP-C6) and its split knot on the panel's line each frame
         public void Attach(WallPanelView panel)
         {
             if (_panel != null) { _panel.Laid -= OnLaid; _panel.HeldChanged -= LightHeld; }
             _panel = panel;
             if (panel == null) return;
             panel.Laid += OnLaid;
-            // - the held glow and the reset follow the body: each balloon's own pear (OT-112), else the panel's rounded box (the face's corners)
             panel.HeldShape = Balloon ? TsHalo.Balloon : TsHalo.Box;
             panel.HeldRadius = FaceRadius;
             panel.ContentLineWidth = Balloon ? LinePx : null;
@@ -160,7 +127,6 @@ namespace TileStories.Wall
             Lay();
         }
 
-        // Held (OT-112): the gold glow behind each balloon's real shape (the pears; the picture balloon's disc), none on the panel itself
         private void LightHeld(bool held)
         {
             if (!Balloon) return;
@@ -182,7 +148,6 @@ namespace TileStories.Wall
         {
             bool was = Kinds.Shown;
             Kinds.Shown = open;
-            // - OT-114: Playful's scroll unrolls down from Media (Reduce Motion: shown whole at once)
             if (Balloon && open && !was && !MotionReduced())
             {
                 Kinds.style.transitionDuration = new List<TimeValue> { new(0f) };
@@ -200,8 +165,6 @@ namespace TileStories.Wall
             {
                 Kinds.Tab.RemoveFromHierarchy();
                 if (open && m != null) m.Add(Kinds.Tab);
-                // - OT-51: Premium's raised row enters by the style's panel entrance from its top, under Media (the role's duration;
-                //   Reduce: the role's fade)
                 if (open && !was) UiEffects.Enter(Kinds, EffectRoles.EnterPanel, pivot: new Vector2(0.5f, 0f));
             }
             Lay();
@@ -214,7 +177,6 @@ namespace TileStories.Wall
             if (b == null) return;
             var icon = b.Q<TsIcon>();
             if (icon != null) icon.Filled = saved;
-            // - OT-131: the App tab's Saved role, red in both styles (Premium the heart on the glass; Playful the paper and its tape)
             b.Role = saved ? SavedRole : RoleOf("save");
             string word = AppWords.Get(saved ? "tap_saved" : "tap_save");
             int i = _buttons.IndexOf(b);
@@ -248,7 +210,6 @@ namespace TileStories.Wall
             return btn;
         }
 
-        // ----- Premium: the small panel -----
         private void BuildPanel(IReadOnlyList<TapButton> row)
         {
             _face.AddToClassList(Block + "__picture");
@@ -284,7 +245,6 @@ namespace TileStories.Wall
             {
                 var eb = new VisualElement { pickingMode = PickingMode.Ignore };
                 eb.AddToClassList(Block + "__eyebrow");
-                // - its category's icon, the marker's own (the Lab's tcpWords: the category's symbol)
                 if (_words.EyebrowIcon != null)
                 {
                     var icon = new TsIcon { name = "ontap-category", Sprite = _words.EyebrowIcon };
@@ -294,7 +254,6 @@ namespace TileStories.Wall
                 eb.Add(new TsText(_words.Eyebrow.ToUpperInvariant(), "eyebrow"));
                 into.Add(eb);
             }
-            // - OT-130: the name over the App tab's Highlight (TsMark: Playful's brush stroke; a style whose Highlight is off draws none)
             var mark = new TsMark(_words.Title ?? "", "display") { name = "ontap-mark", pickingMode = PickingMode.Ignore };
             mark.AddToClassList(Block + "__mark");
             mark.Text.name = "ontap-title";
@@ -308,14 +267,12 @@ namespace TileStories.Wall
             }
         }
 
-        // ----- Playful: the balloon bunch -----
         private void BuildBunch(IReadOnlyList<TapButton> row)
         {
             int n = 0;
             foreach (var b in row ?? new TapButton[0])
             {
                 var btn = MakeButton(b, "m");
-                // - OT-116: a plain balloon (its pear and lip); lit, the CTA gold follows the pear, never a disc under it
                 btn.HaloShape = TsHalo.Balloon;
                 var fb = new FullBalloonView(btn) { Tape = AppWords.Get(b.Word), CapDeg = TieCapDeg, LineWidth = LinePx, name = "ontap-tie-" + b.Action };
                 fb.Path = (from, knot) => TieS(from, fb.Centre, Foot(fb));
@@ -346,7 +303,6 @@ namespace TileStories.Wall
             _main = new FullBalloonView(body) { CapDeg = BodyCapDeg, LineWidth = LinePx, name = "ontap-main" };
             Add(_main);
             Add(_knot);
-            // - the ties' tapes over every balloon, the main one too (their lines stay behind it; the Lab's ribbons layer)
             var tapes = new VisualElement { name = "ontap-tapes", pickingMode = PickingMode.Ignore };
             tapes.AddToClassList(FullBalloonView.Block);
             foreach (var t in _ties) tapes.Add(t.TapePart);
@@ -358,9 +314,6 @@ namespace TileStories.Wall
             Lay();
         }
 
-        // OT-109, the Lab's tie (on-tap-compose.js tcpTieS, the developer's «fazer assim no Unity»): a small balloon's line from the split
-        // knot k toward its centre c, a natural S: it leaves the knot rising, a little toward the balloon, and swings into it from below;
-        // its end passes behind the balloon, so it is cut where it reaches the balloon's foot (`foot` px from the centre)
         internal static List<Vector2> TieS(Vector2 k, Vector2 c, float foot)
         {
             float up = k.y - c.y;
@@ -373,7 +326,6 @@ namespace TileStories.Wall
                 var q = v * v * v * k + 3 * v * v * u * p1 + 3 * v * u * u * p2 + u * u * u * c;
                 if (i > 0 && Vector2.Distance(q, c) <= foot)
                 {
-                    // - the crossing of the foot's circle, between the last point outside and this one
                     float a = Vector2.Distance(prev, c) - foot, b = foot - Vector2.Distance(q, c);
                     pts.Add(Vector2.Lerp(prev, q, a / Mathf.Max(1e-4f, a + b)));
                     return pts;
@@ -384,17 +336,14 @@ namespace TileStories.Wall
             return pts;
         }
 
-        // A balloon's foot: half its pear's height (the icon button's balloon, 54 pt, until laid out)
         private static float Foot(FullBalloonView fb)
         {
             float h = fb.Face.layout.height;
             return float.IsNaN(h) || h < 1f ? 27f : h / 2f;
         }
 
-        // The panel placed this frame: the split knot on its line, TieGap down from the main balloon's knot (the line in bunch px)
         private void OnLaid(WallPanelView p)
         {
-            // - every button keeps a 44 pt finger target however small the float is drawn (WP-42/68, OT-07): its hit strip, the drawing unchanged
             if (p.DesignSize.x > 0 && p.Box.W > 0)
             {
                 float floor = (float)(TsChip.TouchFloor * p.DesignSize.x / p.Box.W);
@@ -431,17 +380,13 @@ namespace TileStories.Wall
             if (Math.Abs(y0 - _rampAt) > 0.5f || Math.Abs(h - _rampH) > 0.5f) BakeRamp(y0, h);
         }
 
-        // The face: the picture cover-fitted to the panel, the ramp under the words in the picture's own tone (light: paper under dark
-        // words; dark: deep under light words) at the least alpha keeping every ink at 4.8:1 over the pixels under the words
-        // (OnTapScrimRule, the Lab's 20 x 10 samples; OT-35), eased in from above them, and the panel's round corners: baked into one
-        // texture per size (a world-space document clips no rounded corners)
         private void BakeRamp(float y0, float h)
         {
             if (!ThemeController.TryResolverFor(this, out var theme)) return;
             (_rampAt, _rampH) = (y0, h);
             theme.TryColour("--ts-ink", out var ink);
             theme.TryColour("--ts-ink-2", out var ink2);
-            theme.TryColour("--ts-glass-panel", out var ground);
+            theme.TryColour("--ts-surf-glass-panel", out var ground);
             bool dark = ThemeController.IsDark(this);
             const float K = 2.5f, R = FaceRadius;
             int W = Mathf.Max(8, Mathf.RoundToInt(_width * K)), H = Mathf.Max(8, Mathf.RoundToInt(h * K));
@@ -468,7 +413,6 @@ namespace TileStories.Wall
                 var g = (Color32)new Color(ground.r, ground.g, ground.b, 1f);
                 for (int i = 0; i < px.Length; i++) px[i] = g;
             }
-            // - the pixels under the words (rows run bottom up)
             var samples = new List<int[]>();
             for (int j = 0; j < 10; j++)
                 for (int i = 0; i < 20; i++)
@@ -481,7 +425,6 @@ namespace TileStories.Wall
             var scrim = OnTapScrimRule.Alpha(samples, tone, new[] { Rgba(ink), Rgba(ink2) });
             (RampAlpha, RampMet) = (scrim.Alpha, scrim.Met);
             var ramp = OnTapScrimRule.Texture(OnTapScrimRule.Stops(y0, h, RampAlpha), h, 128);
-            // - blended in linear light, as the rule measured it (OnTapScrimRule.Over)
             var lin = new float[256];
             for (int i = 0; i < 256; i++) lin[i] = Mathf.GammaToLinearSpace(i / 255f);
             float tr = lin[tone[0]], tg = lin[tone[1]], tb = lin[tone[2]];
@@ -496,7 +439,6 @@ namespace TileStories.Wall
                     var q = px[i];
                     var c = new Color(Mathf.LinearToGammaSpace(lin[q.r] + (tr - lin[q.r]) * al), Mathf.LinearToGammaSpace(lin[q.g] + (tg - lin[q.g]) * al),
                         Mathf.LinearToGammaSpace(lin[q.b] + (tb - lin[q.b]) * al));
-                    // - the round corners
                     float cx = Mathf.Clamp(x + 0.5f, r, W - r), cy = Mathf.Clamp(y + 0.5f, r, H - r);
                     float d = Mathf.Sqrt((x + 0.5f - cx) * (x + 0.5f - cx) + (y + 0.5f - cy) * (y + 0.5f - cy));
                     c.a = Mathf.Clamp01(r - d + 0.5f);
@@ -514,14 +456,11 @@ namespace TileStories.Wall
             _face.MarkDirtyRepaint();
         }
 
-        // OT-10: the share of a picture (aspect `picAspect`) a frame (aspect `frameAspect`) shows so the picture covers it, centred, never
-        // stretched: one side whole, the other cut evenly (the blit's scale; its offset is (1 - scale) / 2)
         internal static Vector2 CoverScale(float picAspect, float frameAspect) =>
             picAspect > frameAspect ? new Vector2(frameAspect / picAspect, 1f) : new Vector2(1f, picAspect / frameAspect);
 
         private static double[] Rgba(Color c) => new double[] { Mathf.RoundToInt(c.r * 255), Mathf.RoundToInt(c.g * 255), Mathf.RoundToInt(c.b * 255), c.a };
 
-        // The picture's middle square cut round (a world-space document clips no rounded corners): a small copy, clear outside the circle
         private static Texture2D Round(Texture2D pic)
         {
             const int S = 160;
@@ -558,7 +497,6 @@ namespace TileStories.Wall
             {
                 var at = C + Slot(i);
                 var fb = _ties[i];
-                // - its foot turns toward where its line arrives (the S's end at the foot, as the Lab)
                 fb.TurnToward = TieS(_split, at, Foot(fb)).Last();
                 fb.Tie(at, _split);
             }
@@ -568,8 +506,6 @@ namespace TileStories.Wall
                 _picBalloon.TurnToward = TieS(_split, at, Foot(_picBalloon)).Last();
                 _picBalloon.Tie(at, _split);
             }
-            // - the main balloon: only the main line (marker -> its centre, the panel's, behind it) reaches it; no line of its own (OT-107).
-            //   With Media open its foot turns onto that line, the split knot under it (OT-121, as the small ones: OT-60)
             _main.CapDeg = open ? TieCapDeg : BodyCapDeg;
             _main.TurnToward = open ? _split : (Vector2?)null;
             _main.LineOn = false;
@@ -577,12 +513,9 @@ namespace TileStories.Wall
             _knot.style.left = _split.x - 4;
             _knot.style.top = _split.y - 4;
             _knot.MarkDirtyRepaint();
-            // - the scroll beside the button column, its top roller by Media's top, down from there (OT-103: nothing moves aside, the words
-            //   keep 13 pt; OT-114)
             int media = Math.Max(0, _actions.IndexOf(OnTapRule.MediaSlotKey));
             float my = C.y + Slot(media).y - ScrollOverMedia;
             Kinds.style.transformOrigin = new TransformOrigin(Length.Percent(50), 0);
-            // - shown only while open: a world-space document is centred on everything it draws, an idle scroll beside it would shift it
             Kinds.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
             Kinds.style.left = C.x + ScrollLeft;
             Kinds.style.top = my;
@@ -594,14 +527,13 @@ namespace TileStories.Wall
             Content.Resize(new Vector2(w, hh), body);
         }
 
-        // The split knot: a small bead on the line in its skin
         private void PaintKnot(MeshGenerationContext mgc)
         {
             var p = mgc.painter2D;
             var face = _main != null ? _main.resolvedStyle.color : Color.white;
             ThemeController.TryResolverFor(this, out var theme);
             if (theme == null || !theme.TryColour("--ts-mat-balloon", out face)) face = Color.white;
-            Color edge = theme != null && theme.TryColour("--ts-outline", out var e) ? e : Color.black;
+            Color edge = theme != null && theme.TryColour("--ts-line-ink", out var e) ? e : Color.black;
             p.BeginPath();
             p.Arc(new Vector2(4, 4), 2.6f, 0, 360);
             p.fillColor = face;
@@ -612,8 +544,6 @@ namespace TileStories.Wall
         }
     }
 
-    // A place's words and picture as On tap shows them (its card's header: eyebrow, title, subtitle, picture; the eyebrow's icon: its
-    // category's, as its marker shows it)
     public sealed class OnTapPlaceWords
     {
         public string Eyebrow = "";
@@ -622,7 +552,6 @@ namespace TileStories.Wall
         public string Subtitle = "";
         public Texture2D Picture;
 
-        // The place `poiId`'s header in language `lang` (its expert words first), its picture through the wall's media source
         public static OnTapPlaceWords Of(WallSession session, string poiId, string lang = "en")
         {
             var config = session != null ? session.Config : null;

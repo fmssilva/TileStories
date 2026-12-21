@@ -30,7 +30,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(2, compared, "precondition: Glass light and dark were compared");
         }
 
-        // AT-261 (U-CL KIT-AUDIT): no derived glass -- the tab and the over glass are the disc face (--ts-button-glass), in every look
         [Test]
         public void NoDerivedGlass_TheDiscFaceIsTheStylesOwn_InEveryMode_AndInBrightLight()
         {
@@ -41,7 +40,7 @@ namespace TileStories.Editor.Tests
                     var r = asset.ResolverFor(mode, picks);
                     foreach (var name in ThemeTableImport.Retired)
                         Assert.IsFalse(r.TryColour(name, out _), mode + " " + string.Join("+", picks) + ": the retired " + name);
-                    Assert.IsTrue(r.TryColour("--ts-button-glass", out _), mode + " " + string.Join("+", picks) + ": the disc face");
+                    Assert.IsTrue(r.TryColour("--ts-surf-raised-n2-face", out _), mode + " " + string.Join("+", picks) + ": the disc face");
                 }
         }
 

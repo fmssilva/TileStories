@@ -56,7 +56,7 @@
 .ts-surf.ts-surf--chosen.ts-surf--hue-path { --surf-face: var(--ts-wall-mark); }
 .ts-app .ts-ink--accent .ts-icon, .ts-app .ts-ink--accent .ts-type { color: var(--ts-accent-text); }
 .ts-app .ts-ink--gold .ts-icon, .ts-app .ts-ink--gold .ts-type { color: var(--ts-gold-ink); }
-.ts-app .ts-ink--saved .ts-icon, .ts-app .ts-ink--saved .ts-type { color: var(--ts-role-saved-ink); }
+.ts-app .ts-ink--saved .ts-icon, .ts-app .ts-ink--saved .ts-type { color: var(--ts-el-role-saved-ink); }
 .ts-app .ts-ink--about .ts-icon, .ts-app .ts-ink--about .ts-type { color: var(--ts-family-about); }
 .ts-app .ts-ink--stories .ts-icon, .ts-app .ts-ink--stories .ts-type { color: var(--ts-family-stories); }
 .ts-app .ts-ink--media .ts-icon, .ts-app .ts-ink--media .ts-type { color: var(--ts-family-media); }
@@ -279,7 +279,7 @@
 .ts-style-balloons.ts-fmt-tablet-l .ts-backdrop--figure > .ts-hills > .ts-hill { top: 27%; left: -8%; right: -8%; }
 .ts-style-balloons.ts-fmt-tablet-l .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 24%; }
 .ts-style-balloons.ts-fmt-phone-l .ts-backdrop--figure > .ts-hills > .ts-hill--back { top: 14%; }
-.ts-style-balloons .ts-over-content { --ts-panel: var(--ts-surf-raised-n1-face); }
+.ts-style-balloons .ts-over-content { --ts-surf-panel: var(--ts-surf-raised-n1-face); }
 
 .ts-textpanel { padding: var(--ts-textpanel-pad-top) var(--ts-textpanel-pad-x) var(--ts-textpanel-pad-x) var(--ts-textpanel-pad-x); }
 .ts-textpanel > .ts-textpanel__grabber { position: absolute; top: 0; left: 50%; translate: -50% 0; }

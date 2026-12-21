@@ -56,6 +56,12 @@ namespace TileStories.Services
         public static event Action AppChanged;
         private static TsGlassSource _app;
 
+        public static void ResetStaticState()
+        {
+            _app = null;
+            AppChanged = null;
+        }
+
         public bool Hidden { get => ClassListContains(Block + "--hidden"); set => EnableInClassList(Block + "--hidden", value); }
 
         public bool HasWorld => _world != null;
@@ -90,7 +96,7 @@ namespace TileStories.Services
                     var c = _ground[y * _groundW + x];
                     r += c.r; g += c.g; b += c.b;
                 }
-            return new Color(r / n / 255f, g / n / 255f, b / n / 255f, 1f);
+            return ThemeColour.Rgb(r / n / 255f, g / n / 255f, b / n / 255f);
         }
 
         private static int Cell(float at, float across, int cells) => Mathf.Clamp(Mathf.FloorToInt(at / across * cells), 0, cells - 1);

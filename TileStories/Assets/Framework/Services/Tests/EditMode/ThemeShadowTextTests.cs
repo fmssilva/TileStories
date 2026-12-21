@@ -74,12 +74,12 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ALayer_IsTyped_AndOnlyLiteralSeenLayersAreDrawn()
         {
-            var s = ThemeShadowText.Parse("inset 0 -16px 20px -10px rgba(20,17,13,.16), 0 0 0 var(--ts-chosen-border) var(--ts-on-scrim), 0 0 0 0 transparent");
+            var s = ThemeShadowText.Parse("inset 0 -16px 20px -10px rgba(20,17,13,.16), 0 0 0 var(--ts-line-mark-width) var(--ts-on-scrim), 0 0 0 0 transparent");
             Assert.AreEqual(3, s.layers.Count);
             var a = s.layers[0];
             Assert.AreEqual((true, 0f, -16f, 20f, -10f, 4), (a.inset, a.x, a.y, a.blur, a.spread, a.lengths));
             Assert.AreEqual(0.16f, a.colour.a, 1e-4f);
-            Assert.AreEqual(("--ts-chosen-border", "--ts-on-scrim"), (s.layers[1].spreadRole, s.layers[1].colourRole));
+            Assert.AreEqual(("--ts-line-mark-width", "--ts-on-scrim"), (s.layers[1].spreadRole, s.layers[1].colourRole));
             Assert.AreEqual(1, ThemeShadowText.Layers(s).Count, "a role colour and a clear one are not drawn (as VolumeRule.Parse)");
             Assert.AreEqual(0, ThemeShadowText.Parse("none").layers.Count);
             Assert.AreEqual("none", ThemeShadowText.Write(ThemeShadowText.Parse("none")));

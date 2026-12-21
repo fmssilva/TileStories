@@ -184,8 +184,8 @@ namespace TileStories.Services
         public bool Playful => ThemeController.IsPlayful(this);
 
         public IReadOnlyList<NavBarShapeRule.Command> PaintedPath { get; private set; } = new List<NavBarShapeRule.Command>();
-        public Color PaintedFill => Color.clear;
-        public Color PaintedLine => Color.clear;
+        public Color PaintedFill => ThemeColour.None;
+        public Color PaintedLine => ThemeColour.None;
         public bool PaintedShadow => false;
         public float Centre { get; private set; } = float.NaN;
         public float CentreTarget { get; private set; } = float.NaN;

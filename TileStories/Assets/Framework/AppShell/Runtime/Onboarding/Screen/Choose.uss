@@ -77,8 +77,8 @@
 .chs-pv__card--none { display: none; }
 .chs .chs-pv__t { color: var(--ts-ink); -unity-font-style: bold; white-space: normal; }
 .chs .chs-pv__l { color: var(--ts-ink-2); white-space: normal; margin-top: var(--ts-space-1); }
-.ts-style-balloons .chs-pv { border-width: var(--ts-outline-width); border-color: var(--ts-outline); border-bottom-width: var(--ts-lip-m); }
-.ts-style-balloons .chs-pv__card { border-width: var(--ts-outline-width); border-color: var(--ts-outline); rotate: -1deg; }
+.ts-style-balloons .chs-pv { border-width: var(--ts-outline-width); border-color: var(--ts-line-ink); border-bottom-width: var(--ts-lip-m); }
+.ts-style-balloons .chs-pv__card { border-width: var(--ts-outline-width); border-color: var(--ts-line-ink); rotate: -1deg; }
 /* a landscape screen's band is short for its card: the place's name alone (on a tablet two lines and its line crowded the band and
    clipped Playful's tilted name) */
 .ts-fmt-land .chs .chs-pv__l { display: none; }

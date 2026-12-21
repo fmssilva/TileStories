@@ -88,10 +88,10 @@ namespace TileStories.Services
             Balloon.RegisterCallback<GeometryChangedEvent>(_ => Lay());
             _words.RegisterCallback<GeometryChangedEvent>(_ => Lay());
             RegisterCallback<CustomStyleResolvedEvent>(_ => Tones());
-            ButtonStates.Hook(this, () => { Tones(); PaintFace(); _nameTape.style.rotate = new Rotate(TagTilt); schedule.Execute(Lay); });
+            ButtonStates.Hook(this, () => { Tones(); PaintFace(); Rotate tagTilt = new(TagTilt); _nameTape.style.rotate = tagTilt; schedule.Execute(Lay); });
         }
 
-        public const string CtaHue = "cta", CtaFace = "--ts-cta-halo";
+        public const string CtaHue = "cta", CtaFace = "--ts-line-cta-halo";
         public string Hue { get => _hue; set { _hue = value; PaintFace(); } }
 
         private string PickFace()
@@ -204,7 +204,7 @@ namespace TileStories.Services
 
         private void Tones()
         {
-            _core = ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(LineRule.HandInk, out var c) ? c : Color.clear;
+            _core = ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(LineRule.HandInk, out var c) ? c : ThemeColour.None;
             if (theme != null && theme.TryPixels(LineRule.OutlineWidth, out float width)) _lineWidth = width;
             _line.MarkDirtyRepaint();
         }

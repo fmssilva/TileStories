@@ -23,8 +23,8 @@ namespace TileStories.Services
 
         public static readonly IReadOnlyDictionary<string, string> RoleHueToken = new Dictionary<string, string>
         {
-            { Guide, "--ts-role-hue-guide" }, { Story, "--ts-role-hue-story" }, { Media, "--ts-role-hue-media" }, { Save, "--ts-role-hue-save" },
-            { Play, "--ts-role-hue-play" }, { Saved, "--ts-role-hue-saved" },
+            { Guide, "--ts-el-role-hue-guide" }, { Story, "--ts-el-role-hue-story" }, { Media, "--ts-el-role-hue-media" }, { Save, "--ts-el-role-hue-save" },
+            { Play, "--ts-el-role-hue-play" }, { Saved, "--ts-el-role-hue-saved" },
         };
 
         public static float? RoleHue(string role) => role != null && RoleHueToken.TryGetValue(role, out string token) ? KitTheme.Number(token) : (float?)null;

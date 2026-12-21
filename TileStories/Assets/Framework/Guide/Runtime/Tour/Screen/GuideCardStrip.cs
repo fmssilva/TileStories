@@ -7,7 +7,7 @@ using TileStories.Services;
 namespace TileStories.Guide
 {
     // The guide's strip at the card's foot while the guide speaks and the card is on the screen (Half, Full).
-    // WP-123 (WP6 option A): a soft glass panel (TsPanel glass: the App tab's --ts-glass-panel) with one caption line -- the sentence being
+    // WP-123 (WP6 option A): a soft glass panel (TsPanel glass: the App tab's --ts-surf-glass-panel) with one caption line -- the sentence being
     // said, the word being said lit by the App tab's read-along (the host's reading target) -- over the Mini's controls in the Mini's order: -10 s · the capsule (ring = the visit's
     public sealed class GuideCardStrip : TsPanel
     {

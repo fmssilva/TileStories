@@ -138,7 +138,7 @@ namespace TileStories.Services
             set { _on = Array.IndexOf(Ons, value) >= 0 ? value : ""; TsParts.Option(this, Block, "on", Ons, _on); }
         }
 
-        public const string RuleLengthToken = "--ts-space-5", RuleWidthToken = "--ts-chosen-border", RuleInkToken = "--ts-accent";
+        public const string RuleLengthToken = "--ts-space-5", RuleWidthToken = "--ts-line-mark-width", RuleInkToken = "--ts-accent";
 
         [UxmlAttribute]
         public bool LeadRule

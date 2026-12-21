@@ -78,7 +78,7 @@ namespace TileStories.Editor.Tests
                 string text = look.Picks.TryGetValue("text", out var t) ? t : TextStepRule.Medium;
                 var mine = ThemeTableRule.Resolve(table, look.Mode, look.Picks, text);
                 var held = ThemeTableRule.Resolve(lab, look.Mode, look.Picks, text);
-                var ahead = new HashSet<string>(look.Values.Select(kv => kv.Key).Where(n => UnityAhead.Contains(n) || AheadHere(look, n) || ThemeTableImport.Retired.Contains(n))); // AT-261: retired names are not Unity's
+                var ahead = new HashSet<string>(look.Values.Select(kv => kv.Key).Where(n => UnityAhead.Contains(n) || AheadHere(look, n) || ThemeTableImport.Retired.Contains(n)));
                 foreach (var kv in look.Values)
                 {
                     string name = kv.Key, want = kv.Value;
@@ -89,13 +89,12 @@ namespace TileStories.Editor.Tests
                     else differ.Add(look.Name + " " + name + ": Lab " + want + ", Unity " + (got ?? "(missing)"));
                 }
             }
-            Assert.Greater(matched, 6 * 380, "precondition: six looks of 380+ tokens each were compared (AT-261: the retired names gone)");
+            Assert.Greater(matched, 6 * 370, "precondition: six looks of 370+ tokens each were compared (AT-261, U-KIT-CLEAN: the retired and dead names gone)");
             Assert.Less(labOnly, 6 * 15, "precondition: only the Lab-only values are left out");
             TestContext.WriteLine("[Parity] " + matched + " values match, " + differ.Count + " differ, " + kept + " Unity keeps, " + labOnly + " Lab-only (6 looks)");
             Assert.IsEmpty(differ, differ.Count + " differ (" + matched + " match):\n" + string.Join("\n", differ.Take(40)));
         }
 
-        // Unity-ahead at the look's places: its style's mode and each knob option it picks (knob:accent/marigold/mode:light)
         private static bool AheadHere(LabThemeJson.Look look, string name) =>
             ThemeTableImport.AheadAt("style:" + look.Picks.GetValueOrDefault("style", "") + "/mode:" + look.Mode, name)
             || look.Picks.Any(p => p.Key != "style" && ThemeTableImport.AheadAt("knob:" + p.Key + "/" + p.Value + "/mode:" + look.Mode, name));

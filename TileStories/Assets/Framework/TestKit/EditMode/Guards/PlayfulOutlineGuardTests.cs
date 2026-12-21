@@ -65,16 +65,14 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (6, A6),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (1, A14),
             ["Assets/Framework/Services/Runtime/Ui/Components/Media/Media.uss"] = (1, Rule),
-            ["Assets/Framework/Services/Runtime/Ui/Components/Messages/Messages.uss"] = (2, C4),
-            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss"] = (6, C3),
-            ["Assets/Framework/Services/Runtime/Ui/Components/Page/Page.uss"] = (3, C6),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Messages/Messages.uss"] = (1, C4),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss"] = (1, C3),
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/Page.uss"] = (1, C6),
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Surfaces.uss"] = (2, C4),
             ["Assets/Framework/Services/Runtime/Ui/Components/Type/Type.uss"] = (1, Rule),
             ["Assets/Framework/Services/Runtime/Ui/Packs/Packs.uss"] = (1, Rule),
             ["Assets/Framework/Services/Runtime/Ui/Path/Path.uss"] = (2, Rule),
             ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = (3, A13),
-            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/SubRowArc.cs"] = (1, C3),
-            ["Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs"] = (1, C3),
             ["Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs"] = (1, Rule),
             ["Assets/Framework/Services/Runtime/Ui/Components/Type/TsText.cs"] = (1, Rule),
             ["Assets/Framework/Services/Runtime/Ui/Components/Media/TsMiniPlan.cs"] = (1, A4),
@@ -170,7 +168,7 @@ namespace TileStories.Editor.Tests
 
         [TestCase(".md-x__card { border-width: var(--ts-line-width); border-color: var(--ts-hair); }", 1)]
         [TestCase(".md-x__rule { height: var(--ts-line-width); background-color: var(--ts-hair); }", 1)]
-        [TestCase(".ts-style-balloons .md-x__card { border-width: var(--ts-outline-width); border-color: var(--ts-outline); }", 1)]
+        [TestCase(".ts-style-balloons .md-x__card { border-width: var(--ts-outline-width); border-color: var(--ts-line-ink); }", 1)]
         [TestCase(".md-x__status-dot { border-width: var(--ts-line-width); }", 0)]
         [TestCase(".ts-style-glass .md-x__card { border-width: var(--ts-line-width); }", 0)]
         [TestCase(".md-x__card { border-width: 0; }", 0)]

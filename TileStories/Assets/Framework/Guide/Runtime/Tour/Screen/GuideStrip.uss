@@ -1,5 +1,5 @@
 /* The card's guide strip (GuideCardStrip, WP-123) and the guide's options (GuideOptionsSheet, WP-125). App tab tokens only: the strip is
-   a TsPanel glass (--ts-glass-panel), the options a TsSheet (--ts-glass-sheet); the controls are TsIconButton, TsChip, TsProgress, TsField. */
+   a TsPanel glass (--ts-surf-glass-panel), the options a TsSheet (--ts-glass-sheet); the controls are TsIconButton, TsChip, TsProgress, TsField. */
 .guide-strip__caption {
     font-size: var(--ts-size-caption);
     color: var(--ts-ink);

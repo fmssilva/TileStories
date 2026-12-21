@@ -151,6 +151,25 @@ def word_ratio(im, box, ink, icon):
     return min(low if low < 3.0 else med for med, low in words)
 
 
+FADE_STRIP = 28  # --ts-fade-strip (TsScroll.FadeStripToken): the strip at a scroll's foot where it fades what it cuts (U-KIT-CLEAN row 8)
+
+
+def _inside(n, e):
+    return n["x"] <= e["x"] and n["y"] <= e["y"] and n["x"] + n["w"] >= e["x"] + e["w"] and n["y"] + n["h"] >= e["y"] + e["h"]
+
+
+def cut_by_scroll(e, rects):
+    """A text a TsScroll cuts (in its foot's fade strip, or under its foot: clipped) is not read until scrolled: not measured.
+    A text that belongs to an element below the foot (the item bar's count, a badge) is still measured; a text in the scroll above its strip too."""
+    for s in rects:
+        if s["type"] != "TsScroll":
+            continue
+        foot = s["y"] + s["h"]
+        if s["x"] <= e["x"] < s["x"] + s["w"] and e["y"] >= s["y"] and e["y"] + e["h"] > foot - FADE_STRIP:
+            return not any(n is not e and n["type"] not in ("TsText", "TsIcon") and n["y"] >= foot and _inside(n, e) for n in rects)
+    return False
+
+
 def ink_rows(png, js, worst=False, strict=None):
     """Per item (worst instance per label): (target, ratio). worst=True: reading metric per word, or the old worst case with strict=True."""
     im = Image.open(png).convert("RGB")
@@ -158,9 +177,12 @@ def ink_rows(png, js, worst=False, strict=None):
     named = [e for e in rects if e["name"] and e["type"] not in ("TsText", "TsIcon", "TsVolume", "TsGlint", "TsRoughFrame")]
     out = {}
     for e in rects:
-        if e["type"] not in ("TsText", "TsIcon") or e["w"] < 4 or e["h"] < 4:
+        if e["type"] not in ("TsText", "TsIcon") or e["w"] < 4 or e["h"] < 4 or cut_by_scroll(e, rects):
             continue
         x0, y0, x1, y1 = int(e["x"]), int(e["y"]), int(e["x"] + e["w"]) - 1, int(e["y"] + e["h"]) - 1
+        if "ts-celebrate__stamp" in e.get("classes", ""):  # a tilted plate (--ts-tilt-celebrate): its box corners hold the picture; read its centre
+            dx, dy = (x1 - x0) // 5, (y1 - y0) // 4
+            x0, y0, x1, y1 = x0 + dx, y0 + dy, x1 - dx, y1 - dy
         if x0 < 0 or y0 < 0 or x1 >= im.width or y1 >= im.height:
             continue
         ring = [im.getpixel((x, y)) for x in range(x0, x1 + 1) for y in (y0, y1)] + [im.getpixel((x, y)) for y in range(y0, y1 + 1) for x in (x0, x1)]

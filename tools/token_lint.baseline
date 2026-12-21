@@ -66,7 +66,6 @@
 --ts-block-gap
 --ts-bubble-max-width
 --ts-bubble-tail
---ts-button-glass
 --ts-button-glass-edge
 --ts-button-height-l
 --ts-button-height-s
@@ -76,7 +75,6 @@
 --ts-chevron
 --ts-chevron-light-alpha
 --ts-chevron-light-edge
---ts-chevron-light-face
 --ts-chevron-secondary-alpha
 --ts-chevron-stroke-bold
 --ts-chevron-tab-alpha
@@ -95,9 +93,7 @@
 --ts-chosen-blur-alpha
 --ts-chosen-blur-down
 --ts-chosen-blur-size
---ts-chosen-border
 --ts-chosen-face
---ts-chosen-volume
 --ts-chrome-disc
 --ts-chrome-disc-radius
 --ts-chrome-glass-hero
@@ -137,10 +133,8 @@
 --ts-commands-well
 --ts-compare-line
 --ts-contact-shadow
---ts-control-drop
 --ts-control-edge
 --ts-control-inset
---ts-control-volume
 --ts-correct
 --ts-correct-fill
 --ts-danger
@@ -250,28 +244,22 @@
 --ts-fullballoon-thumb
 --ts-fullballoon-thumb-in
 --ts-fullballoon-w
---ts-glass-bar
 --ts-glass-cloud-size
 --ts-glass-drift-k
---ts-glass-drop
 --ts-glass-edge
 --ts-glass-ground
 --ts-glass-hi
 --ts-glass-media
---ts-glass-nested
 --ts-glass-opacity
 --ts-glass-over-edge
 --ts-glass-over-ink
 --ts-glass-over-on
 --ts-glass-over-shadow
---ts-glass-panel
 --ts-glass-shadow
 --ts-glass-sheet
 --ts-glass-stack
 --ts-glass-stage
 --ts-glass-tint
---ts-glass-volume
---ts-glint
 --ts-glint-arc-alpha
 --ts-glint-arc-h
 --ts-glint-arc-turn
@@ -314,7 +302,6 @@
 --ts-guide-star
 --ts-halo-cta
 --ts-halo-point
---ts-halo-rim
 --ts-halo-spark-edge-alpha
 --ts-halo-spark-edge-width
 --ts-halo-spark-width
@@ -328,7 +315,6 @@
 --ts-halo-state-pool-inset
 --ts-halo-thin-share
 --ts-hand-amp
---ts-hand-bold
 --ts-hand-corner-jitter
 --ts-hand-corner-thin
 --ts-hand-cta
@@ -433,7 +419,6 @@
 --ts-live-cloud-5
 --ts-live-comet-reach
 --ts-live-comet-width
---ts-live-drop
 --ts-live-frost
 --ts-live-glow
 --ts-live-glow-blur
@@ -446,7 +431,6 @@
 --ts-live-speak-glow-min
 --ts-live-speak-width-max
 --ts-live-star
---ts-live-volume
 --ts-locate-chip
 --ts-locate-chip-ink
 --ts-locate-cyan-hi
@@ -566,9 +550,6 @@
 --ts-navbar-stroke-bold
 --ts-navbar-wash
 --ts-navbar-wash-over
---ts-nested-drop
---ts-nested-line
---ts-nested-volume
 --ts-notice-acts-between
 --ts-notice-acts-gap
 --ts-notice-acts-inset
@@ -579,7 +560,6 @@
 --ts-notice-close
 --ts-notice-close-glyph
 --ts-notice-disc
---ts-notice-drop
 --ts-notice-gap
 --ts-notice-light-glow
 --ts-notice-light-info
@@ -599,7 +579,6 @@
 --ts-notice-pad-x
 --ts-notice-pad-y
 --ts-notice-radius
---ts-notice-volume
 --ts-notify
 --ts-ontap-arc
 --ts-ontap-balloon-w
@@ -628,7 +607,6 @@
 --ts-open-tile
 --ts-open-tile-radius
 --ts-open-wave
---ts-outline
 --ts-outline-on-media
 --ts-outline-width
 --ts-page-bleed
@@ -636,7 +614,6 @@
 --ts-page-card-min
 --ts-page-ground
 --ts-page-peek
---ts-panel
 --ts-panelbar-fade
 --ts-panelbar-fade-from
 --ts-path-bottom-room
@@ -645,7 +622,6 @@
 --ts-period-edge
 --ts-period-face
 --ts-period-key-edge
---ts-period-key-face
 --ts-period-key-height
 --ts-period-key-pad
 --ts-period-key-shift
@@ -656,7 +632,6 @@
 --ts-period-rule
 --ts-period-rule-width
 --ts-picture-dim
---ts-picture-volume
 --ts-pill-min-width
 --ts-pill-radius
 --ts-point-marker
@@ -683,8 +658,6 @@
 --ts-progress-time-names
 --ts-progress-track
 --ts-rail-width
---ts-raised-drop
---ts-raised-volume
 --ts-read-head
 --ts-read-tail
 --ts-readalong-fade-ms
@@ -781,8 +754,6 @@
 --ts-show-frame-under
 --ts-slider-line
 --ts-slider-thumb
---ts-solid-drop
---ts-solid-volume
 --ts-spotlight-ring
 --ts-spotlight-ring-radius
 --ts-spotlight-ring-width
@@ -907,14 +878,10 @@
 --ts-topbar-under
 --ts-topbar-veil
 --ts-touch-target
---ts-track-drop
 --ts-track-face
 --ts-track-floor
---ts-track-floor-drop
 --ts-track-floor-height
---ts-track-floor-volume
 --ts-track-peek
---ts-track-volume
 --ts-veil
 --ts-veil-glass
 --ts-video-chapter-max
@@ -954,9 +921,6 @@
 --ts-wave-rest-8
 --ts-wave-rest-9
 --ts-wave-still-share
---ts-well-drop
---ts-well-face
---ts-well-volume
 --ts-wobble
 --ts-wobble-round
 --ts-world-edge
