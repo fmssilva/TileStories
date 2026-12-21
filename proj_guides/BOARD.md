@@ -15,6 +15,7 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 - **Aspeto:** fecha-se por domínio (PR-38). Abertos: App tab, Nav bar, Média.
 - **Fila Unity depois disso:** por reconfirmar pelo Arquiteto a partir do registo antigo, `_archive/board_ate_18dez.md`, entradas 31-34 e «17 dez».
 - **Pilotos, medir:** tokens, rondas só de reparação, decisões esquecidas, duplicados, contra uma ronda parecida.
+- **A correr (21 Dez, noite):** U-MD-B1 builder `a07466c661a0f5f17`, a fazer a paragem 2 (folha das 8 cores de categoria); depois retomar com SendMessage para os passos 3-5.
 - **Líderes de domínio** (SendMessage): Média a46f86241507b6613 · Guia a2b37a9a9827e99cc · Settings & You a21a18caea4dc89bb · tab App adc1f8d495fa48bf7.
 ### 10.1 Big picture até à entrega da tese (março 2027)
 - **Calendário** (`_6.0` §4.3; reler de 2 em 2 semanas): lista de conteúdo congelada 18 dez · guião do tour 5 jan · mascote 6 jan · conteúdo pronto 8 jan · vozes 8-10 jan · instrumentos provados até 15 jan · ética aprovada antes de 25 jan · semana de prontidão 18-22 jan · **testes 25-31 jan** (tablet dele, parede impressa) · fevereiro: M2c, Chafariz, PUB · **março 2027: entrega da tese**.
