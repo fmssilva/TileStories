@@ -87,7 +87,7 @@ namespace TileStories.Tests
             {
                 id = id, kind = MediaRecordKinds.Model, file = file, name = name,
                 when = new List<TimeTag> { new TimeTag { from = "c. 1700", to = "c. 1700" } },
-                caption = En("Turn it with one finger; pinch to see it closer. Four points tell what each part was."),
+                caption = En("The Ribeira Palace. Turn it with one finger; pinch to see it closer. Four points tell what each part was."),
                 credit = En("Reconstruction \u00b7 TileStories, 2026"),
                 world = new MediaWorld { verb = MediaWorldVerbs.Fit },
             };
@@ -304,7 +304,7 @@ namespace TileStories.Tests
             Assert.AreEqual("m_arch_parts", ItemPage.Record.id, "a tap on a point never moves the item");
             StringAssert.StartsWith("p:p3d00", ItemPage.State.Point, "a real tap chose the point");
             Assert.IsTrue(marker.Chosen, "its marker wears the chosen ring");
-            Assert.IsNotNull(ItemPage.Panel.Points.Q<TsPanel>(className: "md-panel__raised"), "its entry raised in \u00abIn this picture\u00bb");
+            Assert.IsNotNull(ItemPage.Panel.Points.Q<TsPanel>("entry-highlight"), "its row opened and highlighted in \u00abIn this picture\u00bb");
             Assert.AreEqual(DisplayStyle.None, ItemPage.Panel.PartsList.resolvedStyle.display, "\u00abOn the model\u00bb waits for Parts (Q-D)");
         }
 

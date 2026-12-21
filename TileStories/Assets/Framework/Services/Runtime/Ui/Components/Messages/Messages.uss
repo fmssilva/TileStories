@@ -227,7 +227,8 @@
     transition-duration: 0s;
 }
 
-.ts-progress--time { flex-direction: column; align-items: stretch; width: auto; flex-shrink: 0; margin-bottom: var(--ts-scrub-clear); }
+.ts-progress--time { flex-direction: column; align-items: stretch; width: auto; flex-shrink: 0; margin-bottom: 0; }
+.ts-progress--time.ts-progress--named { margin-bottom: var(--ts-scrub-clear); }
 .ts-progress__band { height: var(--ts-scrub-band); justify-content: center; }
 .ts-progress__time-track { height: var(--ts-progress-height); }
 .ts-progress__span { position: absolute; top: 0; bottom: 0; margin: auto 0; height: var(--ts-segment-height); overflow: hidden; border-radius: var(--ts-radius-s); background-color: var(--ts-progress-track); }

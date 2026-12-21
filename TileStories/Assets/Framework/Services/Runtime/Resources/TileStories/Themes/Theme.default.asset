@@ -11993,6 +11993,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-ink
+          value: {r: 1, g: 1, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -12500,6 +12505,11 @@ MonoBehaviour:
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-surf-glass-a
           value: 0.7
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-tint
+          value: 0.45
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
@@ -13480,12 +13490,6 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
-        - name: --ts-cmp-commands-body
-          value: raised auto
-          role: 
-          state: 0
-          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
-            from valores.md'
         - name: --ts-cmp-commands-item
           value: sunk
           role: 
@@ -14074,6 +14078,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-ink
+          value: {r: 1, g: 1, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -14588,6 +14597,11 @@ MonoBehaviour:
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-surf-glass-a
           value: 0.88
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-tint
+          value: 0.45
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
@@ -15573,12 +15587,6 @@ MonoBehaviour:
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
         - name: --ts-cmp-subrow-day
-          value: raised auto
-          role: 
-          state: 0
-          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
-            from valores.md'
-        - name: --ts-cmp-commands-body
           value: raised auto
           role: 
           state: 0
@@ -16886,6 +16894,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-ink
+          value: {r: 1, g: 1, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -17541,6 +17554,11 @@ MonoBehaviour:
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-surf-glass-a
           value: 0.6
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-tint
+          value: 0.45
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
@@ -18391,12 +18409,6 @@ MonoBehaviour:
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
         - name: --ts-cmp-subrow-day
-          value: raised auto
-          role: 
-          state: 0
-          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
-            from valores.md'
-        - name: --ts-cmp-commands-body
           value: raised auto
           role: 
           state: 0
@@ -19322,6 +19334,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-ink
+          value: {r: 1, g: 1, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         lengths:
         - name: --ts-glow-ring-w
           value:
@@ -20003,6 +20020,11 @@ MonoBehaviour:
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-surf-glass-a
           value: 0.88
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-tint
+          value: 0.45
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
@@ -20758,12 +20780,6 @@ MonoBehaviour:
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
         - name: --ts-cmp-subrow-day
-          value: raised auto
-          role: 
-          state: 0
-          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
-            from valores.md'
-        - name: --ts-cmp-commands-body
           value: raised auto
           role: 
           state: 0

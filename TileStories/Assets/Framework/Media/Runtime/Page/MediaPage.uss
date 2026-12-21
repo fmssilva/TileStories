@@ -1,4 +1,4 @@
-/* The Media item page (MediaItemPage on PageView, md-09/12/07/16/17/23): the head on its Panel bar, the plate (glass: the piece, the
+﻿/* The Media item page (MediaItemPage on PageView, md-09/12/07/16/17/23): the head on its Panel bar, the plate (glass: the piece, the
    kind row, the base bar), the panel (MediaItemPanel), the Item bar; Full: the picture over the page, its commands in one glass row. */
 
 #md-item { position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: column; }
@@ -65,16 +65,17 @@
 .md-panel__scroll { flex-grow: 1; flex-shrink: 1; padding: 0 var(--ts-space-4) var(--ts-space-4) var(--ts-space-4); }
 .md-panel__first { margin: 0 0 var(--ts-space-1) 0; padding: 0; }
 .md-panel__points { margin-top: var(--ts-space-3); }
-.md-panel__entry { flex-direction: row; align-items: center; margin-top: var(--ts-space-2); }
+.md-panel__entry { flex-direction: column; margin-top: var(--ts-space-1); padding: var(--ts-space-2); border-radius: var(--ts-radius-l); }
+.md-panel__entry-row { flex-direction: row; align-items: center; }
+.md-panel__entry-highlight { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.md-panel__entry > .ts-text { margin-top: var(--ts-space-2); }
 .md-panel__entry-words { flex-grow: 1; flex-shrink: 1; margin: 0 var(--ts-space-2); }
 .md-panel__thumb { width: var(--ts-media-thumb); height: var(--ts-media-thumb); }
-.md-panel__raised { margin-top: var(--ts-space-2); }
 /* a 3D's chosen part or tour stop: its card under the first line; the stop's eyebrow between its chevrons */
 .md-panel__feature { margin-top: var(--ts-space-2); }
 .md-panel__feature > .ts-btn { align-self: flex-start; margin-top: var(--ts-space-2); }
 .md-panel__stop-head { flex-direction: row; align-items: center; }
 .md-panel__stop-eyebrow { flex-grow: 1; -unity-text-align: middle-center; }
-.md-panel__raised-head { flex-direction: row; align-items: center; }
 .md-panel__link { margin-top: var(--ts-space-3); align-self: flex-start; }
 .md-panel__invites { margin-top: var(--ts-space-3); }
 .md-panel__invite { flex-direction: row; align-items: center; margin-top: var(--ts-space-2); padding: var(--ts-space-2); }
@@ -97,7 +98,8 @@
 /* The time kinds (md-03 video, md-04 audio, md-08 animation; U-MD7b): the time bar on the frame's foot, the kind row 1x -10 play +10 CC
    (the main key the accent disc), the caption over the frame, the Effect (disc, rings, bars), the carousel's dots, the animation over the
    picture, the panel's transcript and its lit line, Watch it come alive's rows, the floating video. */
-.md-page__timebar { margin-top: var(--ts-media-bar-lift); padding: 0 var(--ts-space-3); }
+.md-page__timebar { margin-top: var(--ts-media-bar-lift); margin-bottom: var(--ts-media-bar-lift); padding: 0 var(--ts-space-3); }
+.md-page__timebar.ts-progress--named { margin-bottom: 0; }
 .md-page__kinds--time { justify-content: space-between; }
 .md-page__key { flex-shrink: 0; }
 .md-page__kinds > .md-page__key { margin-right: var(--ts-space-2); }
@@ -126,7 +128,7 @@
 .md-panel__line { margin: 0; padding: var(--ts-space-1) 0; }
 .md-panel__animations { margin-top: var(--ts-space-3); }
 .md-panel__anim-end { flex-direction: row; align-items: center; }
-.md-page--full .md-page__timebar { position: absolute; left: var(--ts-media-side); right: var(--ts-media-side); bottom: var(--ts-media-full-bar-at); margin-top: 0; }
+.md-page--full .md-page__timebar { position: absolute; left: var(--ts-media-side); right: var(--ts-media-side); bottom: var(--ts-media-full-bar-at); margin-top: 0; margin-bottom: 0; }
 .md-float { position: absolute; right: var(--ts-media-side); top: var(--ts-media-float-top); width: var(--ts-media-float-w); padding: var(--ts-space-1); }
 .md-float__frame { height: var(--ts-media-float-h); border-radius: var(--ts-radius-s); background-size: cover; }
 .md-float__row { flex-direction: row; align-items: center; margin-top: var(--ts-space-1); }

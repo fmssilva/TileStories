@@ -1,4 +1,4 @@
-// The ComponentGallery's pages: the kit's families and the entry screens, kit views only.
+﻿// The ComponentGallery's pages: the kit's families and the entry screens, kit views only.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -445,9 +445,9 @@ namespace TileStories.DevTools
                     Labeled("Secondary", new TsChevron(TsChevron.Down, TsChevron.Secondary)))));
             var shot = Picture(backdrop, "cg-shot");
             shot.Add(Marker(new TsPointMarker(1), "cg-marker cg-marker--a"));
-            shot.Add(Marker(new TsPointMarker(2, true), "cg-marker cg-marker--b"));
-            shot.Add(Marker(new TsPointMarker(3, true) { Chosen = true }, "cg-marker cg-marker--c"));
-            page.Add(Section("Point marker: plain, with a link, chosen", shot));
+            shot.Add(Marker(new TsPointMarker(2), "cg-marker cg-marker--b"));
+            shot.Add(Marker(new TsPointMarker(3) { Chosen = true }, "cg-marker cg-marker--c"));
+            page.Add(Section("Point marker: category colours 1 and 2, chosen 3", shot));
             var empty = new TsEmptyState("The palace in 3D is still on its way", "This model isn't on this wall yet. Meanwhile, the Ribeira Palace has 11 more things to see.");
             empty.Actions.Add(new TsButton("See the palace's 11") { Icon = "grid" });
             empty.Actions.Add(new TsButton("Back", "glass") { Icon = "back" });

@@ -460,7 +460,7 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Find/Runtime/Screen/Search/SearchUIHost.cs"] = (2, "A14"),
                 ["Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanelView.cs"] = (2, "A3"),
                 ["Assets/Framework/Media/Runtime/Page/MediaItemPage.cs"] = (1, "A4"),
-                ["Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs"] = (3, "A4"),
+                ["Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs"] = (2, "A4"),
                 ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatusPanelView.cs"] = (2, "A2"),
             },
             ["G-I"] = new()

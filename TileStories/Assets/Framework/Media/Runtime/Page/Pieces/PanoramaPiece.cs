@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -79,7 +79,7 @@ namespace TileStories.Media
                 string address = MediaPointRule.PrefixOf(home) + ":" + point.id;
                 bool path = PanoramaGroupRule.IsPath(point, set, record);
                 string to = path ? ShowTarget.Parse(point.opens.Trim())[0].Id : "";
-                var marker = new TsPointMarker(i + 1, !path && !string.IsNullOrEmpty(point.opens),
+                var marker = new TsPointMarker(i + 1,
                     () => { if (to != "") PathTapped?.Invoke(to); else PointTapped?.Invoke(address); }) { name = "point-" + (i + 1) };
                 string view = path ? at.Of(find?.Invoke(to)?.panorama?.name) : "";
                 if (path) marker.Path = string.IsNullOrEmpty(view) ? to : view;

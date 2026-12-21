@@ -138,27 +138,21 @@
     height: var(--ts-point-marker);
     border-radius: var(--ts-point-marker-radius);
     border-width: var(--ts-point-marker-ring);
-    border-color: var(--ts-on-accent);
-    background-color: var(--ts-accent);
-    color: var(--ts-on-accent);
+    border-color: var(--ts-surf-category-ink);
+    background-color: var(--ts-surf-category-1);
+    color: var(--ts-surf-category-ink);
     margin: 0;
     padding: 0;
     overflow: visible;
 }
-.ts-pointmarker__badge {
-    display: none;
-    position: absolute;
-    top: var(--ts-point-marker-badge-shift);
-    right: var(--ts-point-marker-badge-shift);
-    width: var(--ts-point-marker-badge);
-    height: var(--ts-point-marker-badge);
-    border-radius: var(--ts-point-marker-badge-radius);
-    background-color: var(--ts-on-accent);
-    align-items: center;
-    justify-content: center;
-}
-.ts-pointmarker__arrow { width: var(--ts-point-marker-badge-icon); height: var(--ts-point-marker-badge-icon); color: var(--ts-accent-text); }
-.ts-pointmarker--link .ts-pointmarker__badge { display: flex; }
+.ts-pointmarker--category-1 > .ts-pointmarker__disc { background-color: var(--ts-surf-category-1); }
+.ts-pointmarker--category-2 > .ts-pointmarker__disc { background-color: var(--ts-surf-category-2); }
+.ts-pointmarker--category-3 > .ts-pointmarker__disc { background-color: var(--ts-surf-category-3); }
+.ts-pointmarker--category-4 > .ts-pointmarker__disc { background-color: var(--ts-surf-category-4); }
+.ts-pointmarker--category-5 > .ts-pointmarker__disc { background-color: var(--ts-surf-category-5); }
+.ts-pointmarker--category-6 > .ts-pointmarker__disc { background-color: var(--ts-surf-category-6); }
+.ts-pointmarker--category-7 > .ts-pointmarker__disc { background-color: var(--ts-surf-category-7); }
+.ts-pointmarker--category-8 > .ts-pointmarker__disc { background-color: var(--ts-surf-category-8); }
 .ts-pointmarker__chosen {
     display: none;
     position: absolute;

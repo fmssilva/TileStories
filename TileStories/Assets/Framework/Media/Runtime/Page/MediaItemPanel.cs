@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -194,8 +194,8 @@ namespace TileStories.Media
             if (line > 0f) CaptionPoint.style.top = Mathf.Round((line - CaptionPoint.resolvedStyle.height) / 2f);
         }
 
-        public void ShowPoints(MediaRecord record, string chosen, Texture2D picture, Func<string, (string Tag, string Words, Texture2D Thumb)> link,
-            bool listed = true)
+        public void ShowPoints(MediaRecord record, string chosen, IReadOnlyList<string> open, Texture2D picture,
+            Func<string, (string Tag, string Words, Texture2D Thumb)> link, bool listed = true)
         {
             foreach (var e in Entries) e.RemoveFromHierarchy();
             Entries.Clear();
@@ -209,7 +209,8 @@ namespace TileStories.Media
                 var (point, home) = all[i];
                 string address = MediaPointRule.PrefixOf(home) + ":" + point.id;
                 var box = BoxOf(point, home);
-                var entry = address == chosen ? Raised(point, i, all.Count, picture, link, box) : Row(point, i, picture, box);
+                bool opened = address == chosen || (open != null && System.Linq.Enumerable.Contains(open, address));
+                var entry = Entry(point, i, picture, box, opened, address == chosen, opened ? link : null);
                 entry.name = "entry-" + (i + 1);
                 entry.RegisterCallback<ClickEvent>(_ => EntryTapped?.Invoke(address));
                 Entries.Add(entry);
@@ -463,47 +464,39 @@ namespace TileStories.Media
 
         private const float ThumbShare = 0.25f, EquirectAspect = 2f;
 
-        private VisualElement Row(MediaPoint point, int index, Texture2D picture, Rect box)
+        private VisualElement Entry(MediaPoint point, int index, Texture2D picture, Rect box, bool open, bool chosen,
+            Func<string, (string Tag, string Words, Texture2D Thumb)> link)
         {
-            var row = new VisualElement();
-            row.AddToClassList(Block + "__entry");
-            row.Add(new TsPointMarker(index + 1) { pickingMode = PickingMode.Ignore });
-            row.Add(Thumb(picture, box));
-            var words = new VisualElement { pickingMode = PickingMode.Ignore };
-            words.AddToClassList(Block + "__entry-words");
-            words.Add(new TsText(PlaceText.Visitor.Of(point.name), "heading") { pickingMode = PickingMode.Ignore });
-            words.Add(new TsText(PlaceText.Visitor.Of(point.text), "caption") { pickingMode = PickingMode.Ignore });
-            row.Add(words);
-            row.Add(new TsChevron(TsChevron.Down, TsChevron.Secondary) { pickingMode = PickingMode.Ignore });
-            return row;
-        }
-
-        private VisualElement Raised(MediaPoint point, int index, int count, Texture2D picture, Func<string, (string Tag, string Words, Texture2D Thumb)> link, Rect box)
-        {
-            var card = new TsPanel("solid");
-            card.AddToClassList(Block + "__raised");
-            var head = new VisualElement { pickingMode = PickingMode.Ignore };
-            head.AddToClassList(Block + "__raised-head");
-            head.Add(new TsPointMarker(index + 1) { Chosen = true, pickingMode = PickingMode.Ignore });
+            var entry = new VisualElement();
+            entry.AddToClassList(Block + "__entry");
+            entry.EnableInClassList(Block + "__entry--open", open);
+            if (chosen)
+            {
+                var highlight = new TsPanel("nested") { name = "entry-highlight", pickingMode = PickingMode.Ignore };
+                highlight.AddToClassList(Block + "__entry-highlight");
+                entry.Add(highlight);
+            }
+            var head = new VisualElement { name = "entry-row", pickingMode = PickingMode.Ignore };
+            head.AddToClassList(Block + "__entry-row");
+            head.Add(new TsPointMarker(index + 1) { Chosen = chosen, pickingMode = PickingMode.Ignore });
             head.Add(Thumb(picture, box));
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
             words.AddToClassList(Block + "__entry-words");
-            words.Add(new TsText(string.Format(AppWords.Get("md_point_of"), index + 1, count), "eyebrow") { pickingMode = PickingMode.Ignore });
-            words.Add(new TsText(PlaceText.Visitor.Of(point.name), "title") { pickingMode = PickingMode.Ignore });
+            words.Add(new TsText(PlaceText.Visitor.Of(point.name), "heading") { name = "entry-name", pickingMode = PickingMode.Ignore });
+            if (!open) words.Add(new TsText(PlaceText.Visitor.Of(point.text), "caption") { name = "entry-line", pickingMode = PickingMode.Ignore });
             head.Add(words);
-            head.Add(new TsChevron(TsChevron.Up, TsChevron.Primary) { pickingMode = PickingMode.Ignore });
-            card.Add(head);
-            card.Add(new TsText(PlaceText.Visitor.Of(point.text), "body") { pickingMode = PickingMode.Ignore });
-            if (!string.IsNullOrEmpty(point.opens) && link != null)
-            {
-                var (tag, title, thumb) = link(point.opens);
-                var pill = new TsPictureLink(thumb, tag, title) { name = "link" };
-                pill.AddToClassList(Block + "__link");
-                string opens = point.opens;
-                pill.clicked += () => LinkTapped?.Invoke(opens);
-                card.Add(pill);
-            }
-            return card;
+            head.Add(new TsChevron(open ? TsChevron.Up : TsChevron.Down, TsChevron.Secondary) { name = "entry-chevron", pickingMode = PickingMode.Ignore });
+            entry.Add(head);
+            if (!open) return entry;
+            entry.Add(new TsText(PlaceText.Visitor.Of(point.text), "body") { name = "entry-text", pickingMode = PickingMode.Ignore });
+            if (string.IsNullOrEmpty(point.opens) || link == null) return entry;
+            var (tag, title, thumb) = link(point.opens);
+            var pill = new TsPictureLink(thumb, tag, title) { name = "link" };
+            pill.AddToClassList(Block + "__link");
+            string opens = point.opens;
+            pill.clicked += () => LinkTapped?.Invoke(opens);
+            entry.Add(pill);
+            return entry;
         }
 
         private VisualElement Card(string id, Texture2D picture, string eyebrow, string line, string icon, bool cta)

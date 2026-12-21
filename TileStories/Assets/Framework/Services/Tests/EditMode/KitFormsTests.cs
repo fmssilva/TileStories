@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using NUnit.Framework;
 using TileStories.Services;
 using UnityEngine;
@@ -136,9 +136,10 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheCommandRows_WearTheirLevel4Picks()
         {
-            Assert.IsTrue(ComponentPicks.IsPick(ComponentPicks.CommandsBody) && ComponentPicks.IsPick(ComponentPicks.CommandsItem), "the body and the item tier are level-4 picks");
+            Assert.IsTrue(ComponentPicks.IsPick(ComponentPicks.CommandsItem) && !ComponentPicks.IsPick("--ts-cmp-commands-body"), "the item tier is a level-4 pick; the body paints nothing (U-MD-B1 a1)");
             var rows = new TsCommandRows();
             Assert.AreEqual("", TsSurface.KindOf(rows.AllFloor), "row 2's discs sit on the body, no surface of their own");
+            Assert.AreEqual("", TsSurface.KindOf(rows), "the body paints nothing: the commands sit on their panel.s glass (U-MD-B1 a1)");
         }
 
         [Test]

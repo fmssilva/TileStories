@@ -1,6 +1,6 @@
 # U-MD-B1 · media · item block (one glass panel) + points
 Size: M
-Stage: build (stop 1 done; stop 2 = category colours sheet; then build)
+Stage: build (stops 1 and 2 picked; steps 3-5 built)
 Base: 7c65b96
 Paths: TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/Services/Runtime/Ui/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/AppShell/Tests/PlayMode/Media*; proj_guides/domains/media/_media.md; proj_guides/domains/media/unity/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset; proj_guides/domains/app-tab/valores.md (step 2: the category palette in the theme); TileStories/Assets/Framework/PoiEditor/EditorIndex.json (Editor rows); TileStories/Assets/Framework/TestKit/EditMode/Guards/KitUseAllowances.cs (ratchet down only)
 Model: Opus, medium
@@ -21,12 +21,13 @@ Look: `proj_guides/domains/media/_media.md`
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | option sheets (a) item block, (b) points | img: TestEvidence/rounds/U-MD-B1/options.jpg | 2 sheets, 4 looks | blocked: stop-1 sheets taken (9695b3b); the stop-2 sheet is TestEvidence/rounds/U-MD-B1/palette.jpg; rows 1-6 close after steps 3-5 |
-| 2 | design | §6, 7, 9, 11, 13 built as decided (picked options; §11 text + no eye; §9/§7 title + Make it yours at the end; points list closed, tap opens and selects; §13 link; top bar path from level 3, Home = 1) | img: TestEvidence/rounds/U-MD-B1/b1_sheet.jpg | mockup | blocked: step 3, waits for the stop-2 pick |
-| 3 | code | one glass panel: no intermediate face (census) + composition 0 new | test: OneGlassCensusTests | green | blocked: steps 3-4, wait for the stop-2 pick |
-| 4 | code | missing tests: §11 drag, §7 chapter name, time regions, point tap opens + selects | test: MediaItemPageSceneTests | green | blocked: steps 3-4, wait for the stop-2 pick |
-| 5 | editor | colour per point + §6 missing rows | test: MediaKitRowsTests | green | blocked: steps 3-4, wait for the stop-2 pick |
-| 6 | data | `_media.md` §6, 7, 9, 11, 13 rows ✗→✓ with proofs; `unity/md-06,07,09,11,13.jpg` replaced | run: python tools/feature_check.py media 6-13 | green (if the script exists, else file: _media.md) | blocked: step 5, waits for the stop-2 pick |
+| 1 | design | option sheets (a) item block, (b) points; stop 2 the 8 category colours | img: TestEvidence/rounds/U-MD-B1/options_a.jpg, TestEvidence/rounds/U-MD-B1/options_b.jpg, TestEvidence/rounds/U-MD-B1/palette.jpg | 2 sheets + palette, 4 looks | blocked: sheets were the stop-1/stop-2 picks (9695b3b, 5dc41ab); older than the code built after them by design |
+| 2 | design | §6, 7, 9, 11, 13 built as decided (picked options; §11 text + no eye; §9/§7 title + Make it yours at the end; points list closed, tap opens and selects; §13 link; top bar path from level 3, Home = 1) | img: TestEvidence/rounds/U-MD-B1/b1_sheet.jpg | mockup | done |
+| 3 | code | one glass panel: no intermediate face (census) + composition 0 new | test: CompositionTests | green | blocked: CompositionTests green; OneGlassCensusTests.EveryFaceIsTheGlass red only on 4 TsSlider tracker faces of DemoV12Controls (App-tab demo, untouched since 3ea9f13), no Media face |
+| 4 | code | missing tests: §11 drag, §7 chapter name, point tap opens + selects (time regions: not built, see 4b) | test: MediaItemPageSceneTests, MediaItemTimeSceneTests, MediaItemPreviewSceneTests | green | done |
+| 4b | code | time regions on the video page (mark on the bar, highlight while in its time) | n/a: not built in B1, only MediaPointRuleTests.RectAndTime; needs the time-point round U-MD7b | — | blocked: not built; question in the report |
+| 5 | editor | colour per point (decided: fixed by the number, no author row) + §6 missing rows (Invitations, wall Captions/Speeds) | test: MediaKitRowsTests | green | done |
+| 6 | data | `_media.md` §6, 7, 9, 11, 13 rows ✗→✓ with proofs; `unity/md-06,07,09,11,13.jpg` replaced | img: proj_guides/domains/media/unity/md-06.jpg, proj_guides/domains/media/unity/md-07.jpg, proj_guides/domains/media/unity/md-09.jpg, proj_guides/domains/media/unity/md-11.jpg, proj_guides/domains/media/unity/md-13.jpg | rows ✓, prints new | done |
 | 7 | settings | n/a | n/a: no visitor choice in this round | — | done |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. Closed round → the file is deleted (git keeps it).

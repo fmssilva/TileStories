@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -49,9 +49,8 @@ namespace TileStories.Media
                 var (point, home) = all[i];
                 if (MediaPointRule.Where(point, home) != MediaPointRule.Place.Rect) continue;
                 string address = MediaPointRule.PrefixOf(home) + ":" + point.id;
-                var marker = new TsPointMarker(i + 1, !string.IsNullOrEmpty(point.opens), () => PointTapped?.Invoke(address)) { name = "point-" + (i + 1) };
+                var marker = new TsPointMarker(i + 1, () => PointTapped?.Invoke(address)) { name = "point-" + (i + 1) };
                 marker.AddToClassList(Block + "__marker");
-                marker.RegisterCallback<GeometryChangedEvent>(_ => { if (marker.Chosen) Tint(marker); });
                 Markers.Add(marker);
                 _boxes.Add((address, MediaPointRule.RectOf(point)));
                 Points.Add(marker);
@@ -114,10 +113,8 @@ namespace TileStories.Media
                 Markers[i].style.top = middle.y;
                 if (!Markers[i].Chosen) continue;
                 Chosen.SetRect(new Rect(origin.x + box.x * Shape.Picture.x, origin.y + box.y * Shape.Picture.y, box.width * Shape.Picture.x, box.height * Shape.Picture.y));
-                Tint(Markers[i]);
             }
         }
 
-        private void Tint(TsPointMarker marker) => Chosen.Tint = marker.Colour.a > 0f ? marker.Colour : (Color?)null;
     }
 }

@@ -137,7 +137,6 @@ Cada parte de uma barra ou linha escolhe uma superfície do nível 1 (com as lin
 | `--ts-cmp-subrow-body` | 4 | sub-row: corpo | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-subrow-well` | 4 | sub-row e filtros: poço dos períodos | `sunk` | `sunk` | `sunk` | `sunk` |
 | `--ts-cmp-subrow-day` | 4 | sub-row e filtros: a segunda linha (o dia, debaixo da tecla escolhida) | `raised auto` | `raised auto` | `raised auto` | `raised auto` |
-| `--ts-cmp-commands-body` | 4 | linhas de comando: corpo | `raised auto` | `raised auto` | `raised auto` | `raised auto` |
 | `--ts-cmp-commands-item` | 4 | linhas de comando: andar de cima (os comandos do item) | `sunk` | `sunk` | `sunk` | `sunk` |
 | `--ts-cmp-topbar-disc` | 4 | barra de topo: os discos em repouso (fechar, voltar, mapa, os da direita), glass (KIT-FIX); escolhido, CTA e com cor ficam nos do nível 3 | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-search` | 4 | barra de pesquisa sobre a câmara, glass (KIT-FIX; era `--ts-el-field-search`) | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
@@ -170,7 +169,7 @@ A única casa das cores dos grupos é o tema (AT-269): a barra, o balão e os bo
 | `--ts-family-visit` | 3 | cor do grupo Visit (ícone, rótulo, face escolhida) (D, 21 Dec: nos escuros mais claros, ≥ 5:1 sobre a parede clara a .70) | `#0B351A` | `#C3EACC` | `#0B351A` | `#D7F1DD` |
 
 ## Cores de categoria (nível 1)
-Uma paleta global de 8 cores para numerar e distinguir coisas (`_app-tab.md`, regras de todos os ecrãs; 1.º uso: os pontos da Média). Os valores do modo claro valem nos 4 looks; texto sempre branco. Cada cor é a mais clara em que o branco lê a 5:1 (5,05–5,11:1), croma OKLCH 0,13; as 8 matizes têm a maior distância mínima entre si (CIEDE2000 17,5) e vêm por ordem: cada número o mais longe dos anteriores (1, 2, 3 distinguem-se primeiro). U-MD-B1 paragem 2: proposta, à espera do developer.
+Uma paleta global de 8 cores para numerar e distinguir coisas (`_app-tab.md`, regras de todos os ecrãs; 1.º uso: os pontos da Média). Os valores do modo claro valem nos 4 looks; texto sempre branco. Cada cor é a mais clara em que o branco lê a 5:1 (5,05–5,11:1), croma OKLCH 0,13; as 8 matizes têm a maior distância mínima entre si (CIEDE2000 17,5) e vêm por ordem: cada número o mais longe dos anteriores (1, 2, 3 distinguem-se primeiro). Escolhida a paleta B (21 Dez, U-MD-B1 paragem 2); aro branco nos 4 looks.
 | Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
 |---|---|---|---|---|---|---|
 | `--ts-surf-category-1` | 1 | cor de categoria 1: vermelho tijolo (branco 5,06:1) | `#B25143` | `#B25143` | `#B25143` | `#B25143` |
@@ -181,6 +180,8 @@ Uma paleta global de 8 cores para numerar e distinguir coisas (`_app-tab.md`, re
 | `--ts-surf-category-6` | 1 | cor de categoria 6: oliva (branco 5,06:1) | `#6A742D` | `#6A742D` | `#6A742D` | `#6A742D` |
 | `--ts-surf-category-7` | 1 | cor de categoria 7: violeta (branco 5,08:1) | `#7760B6` | `#7760B6` | `#7760B6` | `#7760B6` |
 | `--ts-surf-category-8` | 1 | cor de categoria 8: azul-petróleo (branco 5,11:1) | `#347783` | `#347783` | `#347783` | `#347783` |
+| `--ts-surf-category-ink` | 1 | o número e o aro sobre uma cor de categoria: branco nos 4 looks (o anel azul do escolhido lê-se contra ele) | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` |
+| `--ts-surf-category-tint` | 1 | parte 3D do ponto escolhido: a cor do ponto misturada com branco nesta parte (suave, a textura vê-se; nunca cor cheia) | `0.45` | `0.45` | `0.45` | `0.45` |
 
 ## Células só do tema (KIT-FIX)
 Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (19 Dec) e escritas aqui para `tools/theme_values.py` as guardar. O Unity não as lê (nível `asset`). «—» = não guardada aqui.

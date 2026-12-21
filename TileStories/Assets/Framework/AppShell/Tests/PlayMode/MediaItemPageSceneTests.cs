@@ -51,16 +51,21 @@ namespace TileStories.Tests
             video.length = 55;
             var then = Picture("m_palace_then", "images/paco_before_1755.jpg", "The palace and the square", "1750");
             then.then_now = new MediaThenNow { now = "m_palace_now" };
+            then.caption = new List<ScopeCell> { new ScopeCell("en", "The palace stood where the square opens today. Slide to see the river front before the earthquake and the square that replaced it.") };
             then.world = new MediaWorld { verb = MediaWorldVerbs.Fit };
             var now = Picture("m_palace_now", "images/paco_after_today.jpg", "The square today", "");
             var tall = Picture("m_tower", "images/castle_photo_1.jpg", "The castle's tower", "1900");
             var list = new List<MediaRecord> { procession, video, then, tall, now };
+            if (_with3D) list.Add(new MediaRecord { id = "m_palace_3d", kind = MediaRecordKinds.Model, name = "The palace in 3D" });
             for (int i = 1; i <= 3; i++)
                 list.Add(new MediaRecord { id = "m_anim_" + i, kind = MediaRecordKinds.Animation, animation = new MediaAnimation { @base = new MediaAnimationBase { m = "m:m_procession" } } });
             return list;
         }
 
-        private MediaSet Set(List<MediaRecord> records) => new MediaSet(MediaSet.PlacePrefix + Place, records.Where(r => r.kind != MediaRecordKinds.Animation && r.id != "m_palace_now").ToList());
+        private static bool _with3D;
+
+        private MediaSet Set(List<MediaRecord> records) => new MediaSet(MediaSet.PlacePrefix + Place,
+            records.Where(r => r.kind != MediaRecordKinds.Animation && r.id != "m_palace_now" && r.id != "m_palace_3d").ToList());
 
         [UnityTearDown]
         public IEnumerator Restore()
@@ -132,24 +137,39 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator APoint_ChoosesIt_AndTheSamePointAgainLetsItGo()
+        public IEnumerator APoint_OpensItsRowAndSelectsIt_SeveralStayOpen_TheHighlightOnTheLast_TheSameAgainCloses()
         {
             using (new CardTestInput.FixedGameViewSize(390, 844))
             {
                 yield return Open("m_procession", false);
-                var marker = Page.Q<TsPointMarker>("point-2");
-                yield return CardTestInput.Tap(Page.panel, Middle(marker));
+                Assert.IsFalse(Page.Q("entry-1").ClassListContains(MediaItemPanel.Block + "__entry--open") || Page.Q("entry-2").ClassListContains(MediaItemPanel.Block + "__entry--open"),
+                    "the points list starts closed");
+                var two = Page.Q<TsPointMarker>("point-2");
+                Assert.IsTrue(two.ClassListContains(TsPointMarker.CategoryClass + "2"), "point 2 wears category colour 2");
+                float headTop = Page.Q("entry-2").Q("entry-row").worldBound.yMin - Page.Q("entry-2").worldBound.yMin;
+                yield return CardTestInput.Tap(Page.panel, Middle(two));
                 yield return Frames(3);
                 Assert.AreEqual("d:d2", Media.State.Page.Point);
-                Assert.IsTrue(marker.Chosen, "its marker ringed");
+                Assert.IsTrue(Page.Q<TsPointMarker>("point-2").Chosen, "its marker ringed");
                 var frame = Page.Q<TsShowFrame>("chosen");
                 Assert.IsNotNull(frame.Target, "its box in the show frame's corners");
-                Assert.Greater(marker.Colour.a, 0f, "precondition: the point's disc is styled");
-                Assert.AreEqual((Color32)marker.Colour, (Color32)frame.Ink, "MD-671: a point the visitor tapped wears its own colour, not the Guide's gold");
-                Assert.IsTrue(Page.Q("entry-2").ClassListContains(MediaItemPanel.Block + "__raised"), "the panel's raised entry");
-                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
+                var gold = Color.clear;
+                Assert.IsTrue(ThemeController.TryResolverFor(frame, out var theme) && theme.TryColour(TsShowFrame.GoldToken, out gold), "precondition: the gold");
+                Assert.AreEqual((Color32)gold, (Color32)frame.Ink, "the chosen frame is the kit's soft gold, never the point's colour");
+                var entry2 = Page.Q("entry-2");
+                Assert.IsTrue(entry2.ClassListContains(MediaItemPanel.Block + "__entry--open"), "its row opened");
+                Assert.IsNotNull(entry2.Q<TsPanel>("entry-highlight"), "the highlight round the last tapped row");
+                Assert.AreEqual(headTop, entry2.Q("entry-row").worldBound.yMin - entry2.worldBound.yMin, 0.5f, "opening keeps the row's margins");
+                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-1")));
                 yield return Frames(3);
-                Assert.AreEqual("", Media.State.Page.Point, "the same point again: none");
+                Assert.AreEqual("d:d1", Media.State.Page.Point);
+                CollectionAssert.AreEquivalent(new[] { "d:d2", "d:d1" }, Media.State.Page.Open, "both rows open");
+                Assert.IsNull(Page.Q("entry-2").Q("entry-highlight"), "the highlight left row 2");
+                Assert.IsNotNull(Page.Q("entry-1").Q("entry-highlight"), "and is on row 1, the last tapped");
+                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q("entry-1").Q("entry-row")));
+                yield return Frames(3);
+                Assert.AreEqual("", Media.State.Page.Point, "its row tapped again: none selected");
+                CollectionAssert.AreEqual(new[] { "d:d2" }, Media.State.Page.Open, "row 1 closed, row 2 still open");
                 Assert.IsNull(Page.Q<TsShowFrame>("chosen").Target);
             }
         }
@@ -177,6 +197,22 @@ namespace TileStories.Tests
                 foreach (var e in others) Assert.AreEqual(Visibility.Visible, e.resolvedStyle.visibility, "back: " + e.name);
                 Assert.IsTrue(under.All(d => d.rootVisualElement.resolvedStyle.visibility == Visibility.Visible), "every document back");
                 Assert.IsTrue(markers.All(c => c == null || c.enabled), "the markers back");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ThenAndNow_HasNoEye_AndADragMovesTheLine()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return Open("m_palace_then", false);
+                var page = MediaPageMount.Current.Page;
+                Assert.IsNull(page.SeeThrough, "then & now has no See through (Q3)");
+                float before = page.ThenNow.Position;
+                var compare = page.ThenNow.Root;
+                yield return CardTestInput.DragFrom(Page.panel, compare.worldBound.center, new Vector2(-compare.worldBound.width * 0.25f, 0f));
+                yield return Frames(3);
+                Assert.Less(page.ThenNow.Position, before - 0.1f, "a drag to the left moves the line left");
             }
         }
 
@@ -435,13 +471,14 @@ namespace TileStories.Tests
             var found = new System.Collections.Generic.List<string>();
             using (new CardTestInput.FixedGameViewSize(390, 844))
             {
+                _with3D = true;
                 try
                 {
                     foreach (string pair in MediaPagePrints.Pairs)
                     {
                         MediaPagePrints.Look(pair);
                         yield return MediaPagePrints.Wall(Session, "normal");
-                        yield return Open("m_procession", false);
+                        yield return Open("m_procession", true);
                         yield return CardTestInput.Settle(0.6f);
                         yield return MediaPagePrints.Shot(run, "s06_item", pair, "normal");
                         MediaPagePrints.Fit(Page, "s06_item", pair, found);
@@ -449,7 +486,15 @@ namespace TileStories.Tests
                         yield return CardTestInput.Settle(0.4f);
                         yield return MediaPagePrints.Shot(run, "s13_points", pair, "normal");
                         MediaPagePrints.Fit(Page, "s13_points", pair, found);
+                        foreach (var marker in Page.Query<TsPointMarker>().ToList()) marker.Glow = TsPointMarker.GlowWhite;
+                        yield return CardTestInput.Settle(0.2f);
+                        yield return MediaPagePrints.Shot(run, "b1_glow_white", pair, "normal");
+                        var link = Page.Q<TsPictureLink>("link");
+                        link.GetFirstAncestorOfType<ScrollView>().ScrollTo(link);
+                        yield return CardTestInput.Settle(0.2f);
+                        yield return MediaPagePrints.Shot(run, "s13_link", pair, "normal");
                         Media.Close();
+                        SelectionEventBus.Clear();
                         AppScreens.Router.ClosePath();
                         yield return Open("m_procession", false);
                         yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("slot-full")));
@@ -467,7 +512,7 @@ namespace TileStories.Tests
                         yield return CardTestInput.Settle(0.4f);
                     }
                 }
-                finally { MediaPagePrints.Leave(Session); }
+                finally { _with3D = false; MediaPagePrints.Leave(Session); }
             }
             Assert.IsEmpty(found, string.Join("\n", found));
         }

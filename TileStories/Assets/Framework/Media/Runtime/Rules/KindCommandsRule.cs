@@ -1,16 +1,12 @@
+﻿// The item page's kind commands (top floor, MD-475, 230, 524; pure, ids only): picture [see_through] · then & now [slide_fade] (no eye, Q3, U-MD-B1)
+// · video/audio [speed, back_10, play, forward_10, captions/words] · 3D [parts, tour] · 360 [turn_with_phone] · animation [play, style]. Count = the number a
+// command carries («Parts · 4»). «Drag to turn» is a hint on the media, never a command; the 1× speed is the screen's (MD-230).
 using System.Collections.Generic;
 using System.Linq;
 using TileStories.Data;
 
 namespace TileStories.Media
 {
-    // The item page's kind commands (the top floor, MD-475, 230, 524), pure: which commands a record's kind has, in order, as ids only
-    // (words, icons, sizes and rows are the skin's, U-MD6b). Count = the number a command carries («Parts · 4», «Tour · 4»; 0 none).
-    //   - picture [see_through] · then & now [slide_fade, see_through]
-    //   - video [speed, back_10, play, forward_10, captions with a transcript] · audio [speed, back_10, play, forward_10, words with one]
-    //   - 3D [parts with parts, tour with a tour (ModelTourRule.HasTour)] · 360 [turn_with_phone] · animation [play, style with styles]
-    // «Drag to turn» on a 3D is a hint on the media, never a command; the 1× speed is the screen's (md-03, U-MD7b Q1): the world's rows
-    // leave it out (MD-230).
     public static class KindCommandsRule
     {
         public const string SeeThrough = "see_through", SlideFade = "slide_fade", Back10 = "back_10", Play = "play", Forward10 = "forward_10",
@@ -30,7 +26,6 @@ namespace TileStories.Media
             public override string ToString() => Count > 0 ? Id + "·" + Count : Id;
         }
 
-        // The record's kind commands in order (none for an unknown kind or no record)
         public static List<Command> Of(MediaRecord record)
         {
             var list = new List<Command>();
@@ -43,7 +38,6 @@ namespace TileStories.Media
                     break;
                 case MediaKindsRule.ThenNow:
                     list.Add(new Command(SlideFade));
-                    list.Add(new Command(SeeThrough));
                     break;
                 case MediaRecordKinds.Video:
                 case MediaRecordKinds.Audio:

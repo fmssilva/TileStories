@@ -1,5 +1,6 @@
-// The Command rows: an item's two floors of commands (AT-208, MD-475/476): row 1 this item's (a sunk tier, also for one control: sized to it, or the full width with Fill), row 2 the ones every item has.
-// KIT-U4A (AT-276/226): no divider, 132 high from --ts-commands-* sizes; the body and the item tier wear their level-4 picks.
+﻿// The Command rows: an item's two floors of commands (AT-208, MD-475/476): row 1 this item's (a sunk tier, also for one control: sized to it, or the full width with Fill), row 2 the ones every item has.
+// KIT-U4A (AT-276/226): no divider, 132 high from --ts-commands-* sizes; U-MD-B1 a1: the body paints nothing (it sits on its panel's glass),
+// the item tier wears its level-4 pick (sunk), the base slots stand on the glass.
 using System;
 using UnityEngine.UIElements;
 
@@ -16,7 +17,6 @@ namespace TileStories.Services
         public TsCommandRows()
         {
             AddToClassList(Block);
-            ComponentPicks.Wear(this, ComponentPicks.CommandsBody);
             Item = Floor("item");
             All = Floor("all");
             Form = Floors;

@@ -32,7 +32,7 @@ Cada ronda: o que faz, as secções e as imagens a abrir (com **ver aqui**), e o
 **Decisões tuas:**
 - Já tomadas: Q1 caminho desde o 3.º nível (Home = 1) · Q2 barra a toda a largura mesmo com 1 botão · Q3 então e agora sem olho · lista de pontos fechada, tocar abre a secção e seleciona o ponto · «Make it yours» no fim do painel · botões sem etiqueta.
 - Tomadas na paragem (folhas `b1_options_a/b`, 21 Dez): (a) bloco **a1** (§6, §7); (b) pontos com cor por número, anel de escolhido, moldura dourada, 3D pintado suave (§13, §9). Detalhe em cada secção.
-- Por tomar: o brilho atrás do anel do escolhido, branco ou azul → o agente mostra os dois no print de fecho, recomenda um.
+- Por tomar: o brilho atrás do anel do escolhido, branco ou azul → os dois no fim de `TestEvidence/rounds/U-MD-B1/b1_sheet.jpg`; o agente recomenda branco (§13 «Por decidir»).
 
 **Passos do agente:**
 1. Folhas de opções (a) e (b), maqueta | 4 looks → **paragem**; o Arquiteto põe-nas na página de revisão; a escolha entra aqui em «Decisões tuas».
@@ -254,7 +254,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 |---|---|---|---|
 | Uma só página para os 6 tipos (picture · video · audio · model · panorama · animation; then&now é picture com `now`) | ✓ | `MediaItemPage` + `KindCommandsRule`; prints md-06..12; `MediaKindsRule.ThenNow` | MD-247, 475 |
 | Cabeça: ✕ · nome · ⊞ (on the wall) · ‹; discos M (44 pt) | ✓ | `view.Bar.SetDiscs("m")`; print | MD-577, 569 |
-| Sob o título: caminho «Home › lugar › Media» a partir do 3.º nível; tipo · data só na 1.ª linha do painel | ~ | `MediaItemPage.LineOf()` põe tipo · data como subtítulo da barra; md-06 e md-13 mostram «Photo · 1662», os outros o caminho; o painel repete tipo · data | MD-567, 554, 572 |
+| Sob o título: caminho «Home › lugar › Media» a partir do 3.º nível; tipo · data só na 1.ª linha do painel | ✓ | `MediaItemPage.ShowLines()` deixa o subtítulo da barra vazio e põe tipo · data só no painel; o caminho vem do router (`PathCrumbFitRule.ShownFrom = 3`); md-06 e md-13 mostram «Home › Ribeira Palace › Media» (B1) | MD-567, 554, 572 |
 | Peça na moldura `TsMediaFrame`, nunca mais achatada que 2:1, altura máxima `--ts-media-stage-tallest` | ✓ | `ItemFrameRule`, `ItemFrameRuleTests`; print (foto larga enche, alta usa a altura) | MD-614, 616 |
 | Comandos em dois andares (andar do tipo + barra base de «slots») | ✓ | `TsCommandRows`, `KindCommandsRule`, `KindCommandsRuleTests` | MD-475, 230, 524 |
 | Barra de comandos à largura toda do painel (`TsCommandRows.Fill`) | ✓ | `MediaItemPage.cs:104`; print: pílula larga; a foto tem 1 só botão (◉) e fica quase vazia | dev 21 Dez |
@@ -267,7 +267,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 | Mini-reprodutor ao sair com som; sobe e volta ao mesmo ponto | ✓ | IT `LeavingWhilePlaying_TheMiniHoldsTheSound_AndUpBringsThePageBackAtTheSamePoint` | MD-590, 569 |
 | Ecrã inteiro: comandos escondem-se e um toque traz de volta; ⌃ | ✓ | `FullViewRule`; IP `Full_ShowsItsCommands_HidesThem_AndATouchBringsThemBack` | MD-595, 523 |
 | Palavras do item num ficheiro próprio | ✓ | `Media/Runtime/Words/Media.words.json` (90 chaves `md_*`) | MD-584 |
-| Editor 1.2.9 › Item page: Leaving · 3D stage · Point label · Full controls · Captions · Speeds | ~ | `MediaKitRows.cs:70-79`; Captions e Speeds só ao nível App (falta também a linha 1.2 Buttons › Labels, «When they fit», MD-585); `item.invitations` existe nos dados e na `MediaKitRule` mas sem linha (gap M7); 1.2.6 › Item page não conferida | MD-591, 614 |
+| Editor 1.2.9 › Item page: Leaving · 3D stage · Point label · Full controls · Captions · Speeds · Invitations | ✓ | `MediaKitRows` + `EditorIndex.json`: Invitations (App e parede), Captions at start e Speeds também na parede; ET `MediaKitRowsTests.Invitations_AndTheWallsCaptionsAndSpeeds_WriteOnlyTheirField_ResetInherits` (B1). Fica de fora: 1.2 Buttons › Labels «When they fit» (MD-585, kit) e 1.2.6 › Item page por conferir | MD-591, 614 |
 | Dados `places/<id>.json › media` (`MediaRecord`) | ~ | `PlaceMediaSetDataTests`, `MediaRecordDataTests`; não existe `media/<id>.json` | MD-109 |
 | Peças `TsPanelBar` (via `PageView.Bar`), `TsMediaFrame`, `TsCommandRows`, `TsPanel("glass")`, `TsItemBar` | ~ | `MediaItemPage`; o nome antigo era `TsTopBar` | MD-570 |
 | Código `Framework/Media/Runtime/Page/` (`MediaItemPage` 798 linhas, `MediaItemPanel` 541) | ✓ | ficheiros existem; `MediaItemPage.cs` é grande: a ver na revisão de saúde do código; juntar `ElementMediaRule.FrameAspect` do Cartão com `ItemFrameRule` (mesma regra) | — |
@@ -299,7 +299,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 | Linha de capítulos (segmentos) por baixo da imagem, nomes numerados «1 The river» | ✓ | `SegmentBarRule` + `SegmentBarRuleTests`; IT `ATapOnASegment_SeeksToItsChapter`; print | MD-557, 561 |
 | Comandos: velocidade «1x», ↺10, ▶/❚❚, ↻10, CC (+ ✓ quando ligado) | ✓ | `KindCommandsRule`; IT `Video_PlusAndMinusTenMoveTheTime_OneXStepsTheSpeed_AndCCTogglesTheCaption`; forma Checked em `ButtonStateRule.FormChecked` | MD-587, 594, 607, 475 |
 | Legenda sobre a imagem com CC; ligadas por omissão | ✓ | `item.captions`; IT acima | MD-591 |
-| O nome do capítulo aparece 1 s | ~ | `ShowChapter(…)`; sem teste nomeado nem print; duração não lida | §7 |
+| O nome do capítulo aparece como título do painel, com o número, enquanto toca | ✓ | IT `AChaptersName_ShowsAsThePanelsTitle_WithItsNumber_WhileItPlays` (B1); a duração de 1 s não é medida | §7 |
 | Painel: «Video · today · 0:55», «CHAPTER 2 OF 4», título, texto | ✓ | print; «today» vem de `MediaWhenRule.HeadDate`, a confirmar | MD-554, 561 |
 | Ao voltar a um vídeo, áudio, animação ou visita 3D/360 deixados a meio: cartão de vidro sobre a média, nada toca até escolher «Continue» (principal) / «From the start» (tonal); só se parou depois de 5 s (ou 5 %) e antes de 95 %; acima de 95 % começa do início; posição por item na fatia `media` (`ts.media.resume.<id>`), limpa por «New visitor»; omissão da app em 1.2.12 › Item page › Ask to continue (Ask · Always go on · Always from the start) | ✗ | sem palavras em `Media.words.json`; só `MediaItemState.At` na sessão (M2) | MD-662, 646, 670 |
 | Capa por tipo: vídeo/animação = um momento (omissão 0:05) ou uma imagem; 3D/360 = a vista de entrada ou uma imagem; `preview` ganha `cover_at` (s); Editor 5.1 › Cover | ✗ | `MediaPreview` só tem `image, from, to` (M2) | MD-659, 670 |
@@ -377,14 +377,14 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 | Linha de cima «Parts · 4» «Tour · 4» (botões com forma ligada) | ✓ | `KindCommandsRule.Parts/Tour`; `PartsKey/TourKey` `FormChecked`; print | MD-614, 607 |
 | Um dedo roda, dois aproximam, roda do rato faz zoom, toque duplo = vista de entrada | ✓ | IV `ADragTurnsTheModel_NeverTheItem_TheWheelZooms_ADoubleTapIsTheEntryView`; `TurntableRule` | MD-14, 611 |
 | Cada parte = disco com número e cor; a lista no painel usa os mesmos | ✓ | `PartsOverlayRule` + testes; IV `Parts_PaintsAndNamesEveryPart_ATapOnOneChoosesIt_ThePanelSaysIt`; print | MD-612, 647, 663 |
-| Cor do ponto automática pela ordem, com escolha no Editor (`MediaPoint.color`) | ✗ | `MediaPoint` não tem `color`, só `MediaPart.color` (M4) | MD-663 |
-| Lista «In this picture» / partes só com Parts ligado | ~ | o md-09 mostra a lista com Parts desligado; a MD-618 diz o contrário (ver Q5, §6) | MD-618 |
+| Cor do ponto: a cor de categoria do seu número (paleta global B, sem escolha por ponto, decidido 21 Dez) | ✓ | `SurfaceRule.Category(n)` + `TsPointMarker` (`--category-N`); a parte escolhida do 3D pinta-se suave (`ModelPiece.PointTint`, `--ts-surf-category-tint`); IP `APoint_OpensItsRowAndSelectsIt…`; md-09, md-13 (B1) | MD-663 |
+| Lista dos pontos fechada; tocar abre a secção e seleciona o ponto | ✓ | `PointOpenRule` + `PointOpenRuleTests`; IV `ThreeD_ItsPoints_AreMarkersOnTheModel_ATapRaisesItsEntry`; md-09 lista fechada (B1) | MD-618 |
 | Visita (Tour): passos com as palavras do painel, acaba | ✓ | IV `Tour_StepsThroughItsStops_WithThePanelsWords_AndEnds`; `ModelTourRule` | MD-14, 495 |
 | Retomar a visita guiada deixada a meio | ✗ | sem estado de visita guardado (M2) | MD-646, 662, 670 |
 | Pontos do modelo (`at`/`part`) = `TsPointMarker` no palco, escondidos atrás do modelo; toque = `PointTapRule` | ✓ | IV `ThreeD_ItsPoints_AreMarkersOnTheModel_ATapRaisesItsEntry` | MD-619 |
 | A luz do palco roda com quem olha | ✓ | `IPreviewParts.ViewerLight`; print | MD-615 |
 | Linha base: Animate · Compose · On the wall · Full | ✓ | print | MD-341 |
-| Convites no painel («On its tiles», «Make it yours») e `item.invitations` | ~ | `InviteBlocksRule` + testes; «Make it yours» da maqueta sem print | MD-L2 |
+| Convites no painel («On its tiles», «Make it yours» no fim) e `item.invitations` | ✓ | `InviteBlocksRule` + testes; linha Invitations no Editor; md-07 e md-09 mostram «Make it yours» no fim (B1) | MD-L2 |
 | Editor 5.1 › 3D model (Entry view · Parts · Tour) · 1.2.9 › 3D stage | ✓ | `MediaModelPanoramaRows`; `item-3d-stage` | — |
 | Dados `model` | ✓ | `MediaModel {entry_view, size_m, stands, parts, points, tour}` | — |
 | Realce de partes com a moldura de câmara na cor da parte | ~ | `TsShowFrame` existe (`PicturePiece`); no 3D só discos, tinta e fantasma (`PartsOverlayRule`) | MD-667, 671 |
@@ -454,14 +454,14 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 |---|---|---|---|
 | Duas imagens com o ano de cada lado («1750» · «Today») | ✓ | `ThenNowPiece` (`TsCompare`); print | MD-110 |
 | Slide ‖ Fade (`TsSegmented`) | ✓ | `SlideFade`; `ThenNowRule` | MD-110, 581 |
-| Arrastar a pega compara | ✓ | `TsCompare`; sem teste nomeado nas três suites do item | MD-110 |
-| Botão «ver através» na linha do antes e agora | ~ | `KindCommandsRule` põe `[slide_fade, see_through]`; a maqueta não o mostra (Q3) | MD-230 |
+| Arrastar a pega compara | ✓ | IP `ThenAndNow_HasNoEye_AndADragMovesTheLine` (B1) | MD-110 |
+| Sem olho «ver através» na linha do antes e agora (Q3) | ✓ | `KindCommandsRule` = `[slide_fade]`; `KindCommandsRuleTests`; IP `ThenAndNow_HasNoEye…`; md-11 (B1) | MD-230 |
 | Na parede, deita-se por cima dos azulejos | n/a | é do §14 (bloco C) | MD-15, 575 |
 | Um só deslizador entre a página do item e o cartão | ✓ | `ThenNowRule` | MD-581 |
 | Editor 5.1 › Now (then & now) | ✓ | `MediaRecordRows` P + «now» | MD-110 |
 | Dados: registo com as duas imagens (`then_now.now`) | ✓ | `MediaThenNow {now, …}` | — |
 | Ícone «antes e agora» na barra de itens sai minúsculo (glifo de dados) | ~ | por corrigir no kit (U-MD6b parte 2) | MD-577 |
-| Prova própria do then&now em teste | ~ | só prints (`Prints_*`) e `MediaItemPageSceneTests` genérico; sem teste «Compare» nomeado | M6 |
+| Prova própria do then&now em teste | ✓ | IP `ThenAndNow_HasNoEye_AndADragMovesTheLine` (B1) | M6 |
 
 - **Peças:** `TsCompare`, `TsSegmented`.
 - **Código:** `Framework/Media/Runtime/Page/Pieces/` (`ThenNowPiece`), `ThenNowRule`
@@ -522,13 +522,13 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 | Funcionalidade | Unity | Prova | Id |
 |---|---|---|---|
-| Números na imagem iguais aos do texto; o escolhido enche-se e abre a sua entrada no painel | ✓ | `TsPointMarker`; IP `APoint_ChoosesIt_AndTheSamePointAgainLetsItGo`; print (② enchido + «2 OF 2 The Torreão») | MD-467, 664 |
+| Números na imagem iguais aos do texto, na cor do número; lista fechada; tocar abre a linha e seleciona (vários abertos, realce no último) | ✓ | `TsPointMarker`, `PointOpenRule`; IP `APoint_OpensItsRowAndSelectsIt_SeveralStayOpen_TheHighlightOnTheLast_TheSameAgainCloses`; md-13 (B1) | MD-467, 664 |
 | Foto larga enche a moldura; foto alta usa a altura toda | ✓ | `ItemFrameRule` | MD-614 |
-| Moldura do ponto escolhido na cor do ponto quando toca o visitante; dourada só quando o Guia mostra | ~ | `PicturePiece.Chosen` = `TsShowFrame`; o print mostra a cor de acento do look (sem `MediaPoint.color`, M4) | MD-667, 671 |
+| Moldura do ponto escolhido: sempre a moldura dourada do kit (decidido 21 Dez) | ✓ | `PicturePiece` sem tinta própria; IP `APoint_OpensItsRow…` confere `--ts-wall-mark`; md-13 (B1) | MD-667, 671 |
 | Um ponto pode levar a outro item (`opens`) e voltar (backlink) | ✓ | `BacklinkRule`, `PointTapRule`; `MediaPointRuleTests` | MD-336, 489 |
 | Ligação cujo destino não existe: nomeia pelo nome do ponto, nunca um id; CTA «See the palace's 11» | ✓ | IP `ComingSoon_NamesTheLinksPoint_NeverAnId_AndItsCtaLandsOnTheGalleryInTheCard`; `short_name` em `PlaceData` (também §23) | MD-523, 689, 605 |
 | Regiões em todos os tipos: caixa na foto; caixa + `time` no vídeo e animação; sítio no 360; nós no 3D | ~ | `MediaPoint.rect/time/at/yaw/pitch`; `RegionRectRule`; caixa na foto ✓; sem prova da marca na barra nem do realce no vídeo | MD-664 |
-| Regiões e cor do ponto: automática pela ordem (paleta MD-612), escolhida no Editor (5.1 › Points & links › Colour · Shown) | ✗ | `MediaPointRows` sem Colour/Shown (M4) | MD-663, 664 |
+| Cor do ponto pelo número (paleta global B); sem linha Colour no Editor (decidido 21 Dez); «Shown» por fazer | ~ | `SurfaceRule.Category`; a linha Shown não existe (M4) | MD-663, 664 |
 | `points_look` por item | ✗ | como no §9 (M5) | MD-665 |
 | Etiqueta do ponto (1.2.9 › Point label) | ✓ | `item-point-label` | — |
 | Editor 5.1 › Points & links (linhas empilhadas) | ~ | `MediaPointRows` (PointsRow, LinkedFromRow); `MediaPointsRowTests`, `MediaPointChecksTests`; por mostrar ao developer | MD-459 |
@@ -549,9 +549,9 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **3D (§9):** a parte escolhida pinta-se com a cor do ponto, transparente e suave, para se verem a textura e as peças por baixo; nunca cor cheia.
 - **Lista:** abrir um número não muda margens nem espaços do texto, do título e do chevron; só se junta o realce à volta da linha escolhida. Podem estar vários abertos; o realce fica só no último tocado.
 
-**Visto no print 21 Dez (a corrigir):** No cartão do ponto 2 falta a ligação «3D · The palace in 3D» → B1.
+**Visto no print 21 Dez:** a ligação «3D · The palace in 3D» no cartão do ponto 2 está feita (B1; abaixo da meia altura do painel, aparece ao deslizar: `b1_sheet.jpg`, linha «o painel desliza»).
 
-**Por decidir:** brilho atrás do anel, branco ou azul: os dois lado a lado no print de fecho da B1.
+**Por decidir:** brilho atrás do anel, branco ou azul. Os dois lado a lado (zoom) no fim de `TestEvidence/rounds/U-MD-B1/b1_sheet.jpg`; recomendado **branco**: o azul junta-se ao anel azul e não se vê nos looks claros, o branco separa o anel da pintura. Nota: no Premium escuro o acento do look é creme, por isso ali o anel não é azul (`TsPointMarker.Glow`, omissão hoje = acento).
 
 ### Notas
 

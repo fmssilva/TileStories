@@ -64,7 +64,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsOpenRow | .ts-open-row | `Ui/Components/Lists/TsOpenRow.cs` | The Open Row: a preview's last line that opens a page. | - | V12Page |
 | TsPeriodHead* | .ts-period | `Ui/Components/Timeline/TsPeriodHead.cs` | The period section header (AT-209, M19, U-CL C7): a period's date key, its name and count over its tiles, a tap picks it. | Words | - |
 | TsPictureLink* | .ts-plink | `Ui/Components/Media/TsPictureLink.cs` | The Picture link: a link to a media item inside words, its picture in front. | Picture; Tag; Words | Pages |
-| TsPointMarker* | .ts-pointmarker | `Ui/Components/Page/TsPointMarker.cs` | The Point marker: a numbered disc, a link badge, a ring when chosen. | Number; Link; Chosen; Path | Pages |
+| TsPointMarker* | .ts-pointmarker | `Ui/Components/Page/TsPointMarker.cs` | The Point marker: a numbered disc in its number's category colour (SurfaceRule.Category, white number and rim in every look); chosen = the accent ring round the rim ... | Number; Chosen; Glow; Path | Pages |
 | TsScroll* | .ts-scroll | `Ui/Components/Page/TsScroll.cs` | The page scroller: vertical (or a sideways strip), no bars, its content at least the page's height; it fades what it cuts. | FillPage; Centre | - |
 | TsShowFrame | .ts-show-frame | `Ui/Components/Show/TsShowFrame.cs` | The App tab's «Show frame» (1.2.7; DC-173, DC-174, DC-196, DC-210): four L camera corners round what is shown, 3 pt in the CTA gold | Look | V12Page |
 | TsStatusRow* | .ts-statusrow | `Ui/Components/Messages/TsStatusRow.cs` | The status row (V12d settings, AT-255, G-A D42): a state told on its own glass row -- the state's disc with its status badge, the | - | V12Page |

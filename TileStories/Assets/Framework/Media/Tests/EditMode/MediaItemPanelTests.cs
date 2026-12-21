@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -69,11 +69,13 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(DisplayStyle.None, panel.FirstLine.style.display.value, "the head says it");
             panel.ShowWords(record, "Photo \u00b7 1662");
             Assert.AreEqual(DisplayStyle.Flex, panel.FirstLine.style.display.value);
-            panel.ShowPoints(record, "d:d2", null, null);
+            panel.ShowPoints(record, "d:d2", new List<string> { "d:d1", "d:d2" }, null, null);
             Assert.AreEqual(string.Format(AppWords.Get("md_in_this_picture"), 2), panel.PointsTitle.Words);
             Assert.AreEqual(2, panel.Entries.Count);
-            Assert.IsTrue(panel.Entries[1].ClassListContains(MediaItemPanel.Block + "__raised"), "the chosen point raised");
-            Assert.IsTrue(panel.Entries[0].ClassListContains(MediaItemPanel.Block + "__entry"));
+            Assert.IsTrue(panel.Entries[0].ClassListContains(MediaItemPanel.Block + "__entry--open") && panel.Entries[1].ClassListContains(MediaItemPanel.Block + "__entry--open"), "both rows open");
+            Assert.AreEqual((false, true), (panel.Entries[0].Q("entry-highlight") != null, panel.Entries[1].Q("entry-highlight") != null), "the highlight only on the chosen (last tapped)");
+            panel.ShowPoints(record, "", new List<string>(), null, null);
+            Assert.IsFalse(panel.Entries[1].ClassListContains(MediaItemPanel.Block + "__entry--open"), "none open: the list closed");
         }
     }
 }

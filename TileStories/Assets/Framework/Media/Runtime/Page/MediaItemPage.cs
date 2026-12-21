@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -92,8 +92,7 @@ namespace TileStories.Media
             view.Bar.Where.style.display = DisplayStyle.Flex;
             view.Bar.Where.tooltip = AppWords.Get("md_slot_on_the_wall");
             view.Bar.SetTitle(Name(record));
-            _line = LineOf();
-            view.Bar.Subtitle = _line;
+            view.Bar.Subtitle = "";
 
             Column = Part(view.Page, "column");
             Plate = new TsPanel("glass") { name = "plate", Pick = ComponentPicks.PagePanel };
@@ -150,11 +149,11 @@ namespace TileStories.Media
             Panel.UseStop(State.PanelStop ?? Stop.Half);
             Panel.Headline = Panorama == null;
             Panel.ShowWords(Record, "");
-            Panel.ShowPoints(Record, State.Point, PointsPicture, Link, PointsListed);
+            Panel.ShowPoints(Record, State.Point, State.Open, PointsPicture, Link, PointsListed);
             if (Panorama != null) { Panel.ShowGroup(GroupLine()); Panel.ShowHeading(Name(Record)); }
             Panel.ShowInvites(InviteBlocksRule.Of(Record, CommonSlotsRule.AnimationsOver(_media?.Records ?? new List<MediaRecord>(), Record), true,
                 _media?.Settings.item.invitations ?? ""), Picture?.Picture ?? ThenNow?.ThenPicture ?? Load(PosterOf(Record)));
-            Panel.EntryTapped += address => Apply(PointTapRule.EntryTap(Record, address, State.PanelStop, State.StopBeforePoint));
+            Panel.EntryTapped += address => Apply(PointOpenRule.EntryTap(Record, State.Point, address, State.PanelStop, State.StopBeforePoint), address);
             if (Model != null) ShowPartsList();
             Panel.StopChosen += stop => State.PanelStop = stop;
             DrawAnimations();
@@ -166,8 +165,7 @@ namespace TileStories.Media
         private void DrawPicture()
         {
             Picture = new PicturePiece(Load(Record.file), Record);
-            Picture.PointTapped += address => Apply(PointTapRule.Tap(Record, State.Point, address, State.PanelStop, State.StopBeforePoint,
-                _media?.Settings.item.point_label ?? ""));
+            Picture.PointTapped += TapPoint;
             Picture.Root.RegisterCallback<ClickEvent>(_ => SeeThrough?.PieceTapped());
             Picture.Choose(State.Point);
             Stage.Add(Picture.Root);
@@ -204,7 +202,7 @@ namespace TileStories.Media
         }
 
         private void TapPoint(string address) =>
-            Apply(PointTapRule.Tap(Record, State.Point, address, State.PanelStop, State.StopBeforePoint, _media?.Settings.item.point_label ?? ""));
+            Apply(PointTapRule.Tap(Record, State.Point, address, State.PanelStop, State.StopBeforePoint, _media?.Settings.item.point_label ?? ""), address);
 
         private string GroupLine()
         {
@@ -460,7 +458,6 @@ namespace TileStories.Media
             string name = SoonName(from, missing?.From);
             int count = _media?.Set?.Items.Count ?? 0;
             View.Bar.SetTitle(name);
-            _line = "";
             View.Bar.Subtitle = "";
             var found = missing?.Nearest?.Found;
             string subject = _media?.Set?.Subject ?? "";
@@ -585,15 +582,16 @@ namespace TileStories.Media
             if (index >= 0 && index < List.Count && List[index].id != Record?.id) _media?.Go(List[index].id);
         }
 
-        private void Apply(PointTapRule.Result result)
+        private void Apply(PointTapRule.Result result, string tapped)
         {
+            State.Open = PointOpenRule.After(State.Open, tapped, result.Selected);
             State.Point = result.Selected;
             State.PanelStop = result.PanelStop;
             State.StopBeforePoint = result.StopBefore;
             Picture?.Choose(State.Point);
             Panorama?.Choose(State.Point);
             Model?.ChoosePoint(State.Point);
-            Panel.ShowPoints(Record, State.Point, PointsPicture, Link, PointsListed);
+            Panel.ShowPoints(Record, State.Point, State.Open, PointsPicture, Link, PointsListed);
             Panel.UseStop(State.PanelStop ?? Stop.Half);
             int entry = result.Entry;
             if (entry >= 0) Panel.Scroll.schedule.Execute(() => Panel.Reveal(entry));
@@ -630,7 +628,6 @@ namespace TileStories.Media
         }
 
         private bool _labelsDecided;
-        private string _line = "";
 
         private void ToggleFull()
         {
@@ -644,7 +641,7 @@ namespace TileStories.Media
         {
             View.Root.EnableInClassList(Block + "--full", IsFull);
             Commands.Form = IsFull ? TsCommandRows.One : Plate.Kind == "stage" ? TsCommandRows.Banded : TsCommandRows.Floors;
-            if (Panorama != null && Record != null) Panel.ShowPoints(Record, State.Point, PointsPicture, Link, PointsListed);
+            if (Panorama != null && Record != null) Panel.ShowPoints(Record, State.Point, State.Open, PointsPicture, Link, PointsListed);
             Head.Surface = TsPanelBar.Auto;
             Head.PictureReach = IsFull ? float.PositiveInfinity : float.NaN;
             if (IsFull) Head.BringToFront(); else Head.SendToBack();
@@ -701,9 +698,8 @@ namespace TileStories.Media
 
         private void ShowLines()
         {
-            bool path = View.Bar.PathText != "";
-            View.Bar.Subtitle = path ? "" : _line;
-            Panel.ShowWords(Record, path ? LineOf() : "");
+            View.Bar.Subtitle = "";
+            Panel.ShowWords(Record, LineOf());
         }
 
         private int _fitTries;

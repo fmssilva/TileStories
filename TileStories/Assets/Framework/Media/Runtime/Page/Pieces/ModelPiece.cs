@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -83,7 +83,7 @@ namespace TileStories.Media
                 var where = MediaPointRule.Where(point, home);
                 if (home != MediaPointRule.Home.Model || (where != MediaPointRule.Place.At && where != MediaPointRule.Place.Part)) continue;
                 string address = MediaPointRule.PrefixOf(home) + ":" + point.id;
-                var marker = new TsPointMarker(i + 1, !string.IsNullOrEmpty(point.opens), () => PointTapped?.Invoke(address)) { name = "point-" + (i + 1) };
+                var marker = new TsPointMarker(i + 1, () => PointTapped?.Invoke(address)) { name = "point-" + (i + 1) };
                 marker.AddToClassList(Block + "__marker");
                 marker.RegisterCallback<PointerDownEvent>(e => e.StopPropagation());
                 Markers.Add(marker);
@@ -133,9 +133,28 @@ namespace TileStories.Media
             PartChosen?.Invoke(Parts.FirstOrDefault(p => p != null && p.id == ChosenPart));
         }
 
+        public string PointPart { get; private set; } = "";
+        private int _pointNumber;
+
         public void ChoosePoint(string address)
         {
-            for (int i = 0; i < _points.Count; i++) Markers[i].Chosen = _points[i].Address == address;
+            PointPart = "";
+            for (int i = 0; i < _points.Count; i++)
+            {
+                Markers[i].Chosen = _points[i].Address == address;
+                if (!Markers[i].Chosen || string.IsNullOrEmpty(_points[i].Point.part)) continue;
+                PointPart = _points[i].Point.part;
+                _pointNumber = Markers[i].Number;
+            }
+            Paint();
+            Render();
+        }
+
+        public Color? PointTint()
+        {
+            if (!ThemeController.TryResolverFor(Root, out var theme) || !theme.TryColour(SurfaceRule.Category(_pointNumber), out var c)
+                || !theme.TryColour(SurfaceRule.CategoryInk, out var ink) || !theme.TryNumber(SurfaceRule.CategoryTint, out float soft)) return null;
+            return Color.Lerp(ink, c, soft);
         }
 
         public void Tour(int index)
@@ -185,6 +204,13 @@ namespace TileStories.Media
             var parts = Slot?.Parts;
             if (parts == null) return;
             bool lit = PartsOn || ChosenPart != "";
+            if (!lit && PointPart != "")
+            {
+                var tint = PointTint();
+                parts.Paint(path => PartsOverlayRule.PartOf(Parts, path)?.id == PointPart ? tint : null);
+                ShowChips();
+                return;
+            }
             var fade = ThemeController.TryResolverFor(Root, out var theme) && theme.TryColour(FadeToken, out var f) ? f : default;
             parts.Paint(path =>
             {

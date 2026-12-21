@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
@@ -340,6 +340,36 @@ namespace TileStories.Editor.Tests
             yield return Open("app", AppNode);
             Pick(Label, "reset");
             Pick(Full, "reset");
+            Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, "everything reset: the document is empty again");
+        }
+
+        [UnityTest]
+        public IEnumerator Invitations_AndTheWallsCaptionsAndSpeeds_WriteOnlyTheirField_ResetInherits()
+        {
+            const string Invitations = "Invitations";
+            EditorPartContext.SetOpen("ap:media", MediaKitRows.AppPrefix + "item", true);
+            yield return Open("app", AppNode);
+            Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, "precondition: inherited (on)");
+            int undo = _window.UndoStepsLeft;
+            Pick(Invitations, MediaKitDefaults.Off);
+            var app = Host.Record(MediaRegistrations.AppMedia);
+            CollectionAssert.AreEqual(new[] { "item.invitations" }, MediaKitRule.Fields.Where(f => MediaKitRule.IsSet(app, f)).ToArray(), "only that field");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+
+            yield return Open("places", WallNode);
+            Pick(Invitations, MediaKitDefaults.On);
+            Pick("Captions at start", MediaKitDefaults.Off);
+            Pick("Speeds", "wide");
+            var wall = Host.Record(MediaRegistrations.Kit).changes.item;
+            Assert.AreEqual((MediaKitDefaults.On, MediaKitDefaults.Off, "wide"), (wall.invitations, wall.captions, wall.speeds), "the wall's own three");
+            Assert.AreEqual(MediaKitDefaults.On, MediaKitRule.Resolve(Host.Record(MediaRegistrations.AppMedia), Host.Record(MediaRegistrations.Kit)).item.invitations, "the wall's over the App tab's");
+            Pick(Invitations, "reset");
+            Pick("Captions at start", "reset");
+            Pick("Speeds", "reset");
+            Assert.AreEqual(MediaKitDefaults.Off, MediaKitRule.Resolve(Host.Record(MediaRegistrations.AppMedia), Host.Record(MediaRegistrations.Kit)).item.invitations, "Reset: the App tab's again");
+
+            yield return Open("app", AppNode);
+            Pick(Invitations, "reset");
             Assert.IsTrue(Host.Record(MediaRegistrations.AppMedia).IsEmpty, "everything reset: the document is empty again");
         }
 

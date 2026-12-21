@@ -1,4 +1,4 @@
-// App > 1.2.9 Media kit (app/media.json) and Places > 3.1.8 The wall's media (media-kit.json): the kit's values and the wall's set
+﻿// App > 1.2.9 Media kit (app/media.json) and Places > 3.1.8 The wall's media (media-kit.json): the kit's values and the wall's set
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -76,7 +76,11 @@ namespace TileStories.Editor
         [EditorRow(AppPrefix + "item-full-controls")] private static void AppFullControls(EditorPartContext c, EditorIndex.Row r) => FullControls(c, r, Level.App);
         [EditorRow(WallChanges + "item-full-controls")] private static void WallFullControls(EditorPartContext c, EditorIndex.Row r) => FullControls(c, r, Level.Wall);
         [EditorRow(AppPrefix + "item-captions")] private static void AppCaptions(EditorPartContext c, EditorIndex.Row r) => Captions(c, r, Level.App);
+        [EditorRow(WallChanges + "item-captions")] private static void WallCaptions(EditorPartContext c, EditorIndex.Row r) => Captions(c, r, Level.Wall);
         [EditorRow(AppPrefix + "item-speeds")] private static void AppSpeeds(EditorPartContext c, EditorIndex.Row r) => Speeds(c, r, Level.App);
+        [EditorRow(WallChanges + "item-speeds")] private static void WallSpeeds(EditorPartContext c, EditorIndex.Row r) => Speeds(c, r, Level.Wall);
+        [EditorRow(AppPrefix + "item-invitations")] private static void AppInvitations(EditorPartContext c, EditorIndex.Row r) => Invitations(c, r, Level.App);
+        [EditorRow(WallChanges + "item-invitations")] private static void WallInvitations(EditorPartContext c, EditorIndex.Row r) => Invitations(c, r, Level.Wall);
         [EditorRow(AppPrefix + "animate-plays-first")] private static void AppPlays(EditorPartContext c, EditorIndex.Row r) => PlaysFirst(c, r, Level.App);
         [EditorRow(WallChanges + "animate-plays-first")] private static void WallPlays(EditorPartContext c, EditorIndex.Row r) => PlaysFirst(c, r, Level.Wall);
         [EditorRow(AppPrefix + "animate-scrolls-to-list")] private static void AppScrolls(EditorPartContext c, EditorIndex.Row r) => ScrollsToList(c, r, Level.App);
@@ -128,6 +132,9 @@ namespace TileStories.Editor
 
         private static void Speeds(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "item.speeds", s => s.item.speeds, (s, v) => s.item.speeds = v, r => r.item.speeds);
+
+        private static void Invitations(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            Choice(ctx, row, l, "item.invitations", s => s.item.invitations, (s, v) => s.item.invitations = v, r => r.item.invitations);
 
         private static void PlaysFirst(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
             Choice(ctx, row, l, "animate.plays_first", s => s.animate.plays_first, (s, v) => s.animate.plays_first = v, r => r.animate.plays_first);

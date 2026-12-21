@@ -178,6 +178,21 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(ItemPage.Playback.Position, 27f, "the seek made before the first play waits for it");
         }
 
+        [UnityTest]
+        public IEnumerator AChaptersName_ShowsAsThePanelsTitle_WithItsNumber_WhileItPlays()
+        {
+            yield return Open("m_video");
+            yield return Frames(4);
+            var third = ItemPage.TimeBar.Segments[2];
+            yield return CardTestInput.Tap(Page.panel, new Vector2(third.worldBound.xMin + 2f, ItemPage.TimeBar.Band.worldBound.center.y));
+            yield return Frames(4);
+            Assert.AreEqual("The palace", Page.Q<TsText>("heading").Words, "the chapter's name is the panel's title");
+            Assert.AreEqual(string.Format(AppWords.Get("md_chapter_of"), 3, 4), Page.Q<TsText>("chapter").Words, "its eyebrow: 3 of 4");
+            ItemPage.Playback.Seek(1f);
+            yield return Frames(4);
+            Assert.AreEqual("The river", Page.Q<TsText>("heading").Words, "back in chapter 1: its name");
+        }
+
         private const float MockupAt = 29.5f;
 
         [UnityTest]

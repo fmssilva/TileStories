@@ -1,4 +1,4 @@
-// Progress as a bar, segments or a media time bar, with its two clocks.
+﻿// Progress as a bar, segments or a media time bar, with its two clocks.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -35,6 +35,7 @@ namespace TileStories.Services
         private string _shape = "bar";
         private float _value;
         private int _n, _m;
+        public const string NamedClass = Block + "--named";
         private VisualElement _band, _timeTrack, _names, _knob;
         private TsBadge _touched;
         private readonly List<VisualElement> _spans = new();
@@ -144,6 +145,7 @@ namespace TileStories.Services
                 ((TsText)caption).Weight = s.Current ? "bold" : "role";
             }
             _names.style.display = names && !Marks ? DisplayStyle.Flex : DisplayStyle.None;
+            EnableInClassList(NamedClass, names && !Marks);
         }
 
         public void ShowTouched(string name, float x)

@@ -2671,6 +2671,7 @@
     --ts-surf-category-6: rgb(106, 116, 45);
     --ts-surf-category-7: rgb(119, 96, 182);
     --ts-surf-category-8: rgb(52, 119, 131);
+    --ts-surf-category-ink: rgb(255, 255, 255);
     --ts-glow-ring-w: 2px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2755,6 +2756,7 @@
     --ts-navbar-hi-rise: 16;
     --ts-navbar-hi-size: 48;
     --ts-surf-glass-a: 0.7;
+    --ts-surf-category-tint: 0.45;
     --ts-chosen-blur-alpha: 0.45;
 }
 
@@ -2847,6 +2849,7 @@
     --ts-surf-category-6: rgb(106, 116, 45);
     --ts-surf-category-7: rgb(119, 96, 182);
     --ts-surf-category-8: rgb(52, 119, 131);
+    --ts-surf-category-ink: rgb(255, 255, 255);
     --ts-glow-ring-w: 1.5px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2932,6 +2935,7 @@
     --ts-navbar-hi-rise: 16;
     --ts-navbar-hi-size: 48;
     --ts-surf-glass-a: 0.88;
+    --ts-surf-category-tint: 0.45;
     --ts-chosen-blur-alpha: 0.45;
 }
 
@@ -3109,6 +3113,7 @@
     --ts-surf-category-6: rgb(106, 116, 45);
     --ts-surf-category-7: rgb(119, 96, 182);
     --ts-surf-category-8: rgb(52, 119, 131);
+    --ts-surf-category-ink: rgb(255, 255, 255);
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 1.6px;
     --ts-hand-nested: 1.3px;
@@ -3217,6 +3222,7 @@
     --ts-hand-shape-waves: 2;
     --ts-hand-corner-jitter: 0.25;
     --ts-surf-glass-a: 0.6;
+    --ts-surf-category-tint: 0.45;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
@@ -3372,6 +3378,7 @@
     --ts-surf-category-6: rgb(106, 116, 45);
     --ts-surf-category-7: rgb(119, 96, 182);
     --ts-surf-category-8: rgb(52, 119, 131);
+    --ts-surf-category-ink: rgb(255, 255, 255);
     --ts-glow-ring-w: 1.5px;
     --ts-hand-normal: 1.6px;
     --ts-hand-nested: 1.3px;
@@ -3484,6 +3491,7 @@
     --ts-hand-shape-waves: 2;
     --ts-hand-corner-jitter: 0.25;
     --ts-surf-glass-a: 0.88;
+    --ts-surf-category-tint: 0.45;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {
