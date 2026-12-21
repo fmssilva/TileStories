@@ -14,17 +14,33 @@ A galeria de um lugar, a página de cada item e as suas versões na parede.
 | E · Entradas e Guia | §20–25 | por auditar | auditoria E |
 | Parede inteira | §26 | por auditar | no fim do domínio |
 
-## Plano por rondas (o que cada ronda faz e o print que o prova)
-Cada ronda tem: as secções (com as linhas deste doc), o alvo = a maqueta da secção, e a prova = o print Unity nos 4 looks a substituir `unity/md-NN.jpg`. Estado das páginas lado a lado: página «Rondas · prints para validar».
+## Plano por rondas (por esta ordem)
+Cada ronda: o que faz, as secções e as imagens a abrir (com **ver aqui**), e o print que a prova no fim. Dependências de outros domínios entre parênteses (vivem no doc deles).
 
-| Ronda | Secções | Faz | Prova (print) | Estado |
-|---|---|---|---|---|
-| U-KIT-CLEAN | (aba App) | nomes antigos fora, 7 cores, catálogo do kit, regra sem cópias, 4 contrastes fracos (§12, §13, §16, §20) | antes/depois iguais + folha dos 4 contrastes | a correr |
-| U-MD-A-BUILD | §1–5 | M1 sem data no fim, M2 fio do período, M3 vídeo alto + áudio, Q1–Q8 do bloco A, `feature_check.py` | md-01, md-02 (2.ª linha aberta), md-03 | na fila |
-| U-MD-B1 | §6–13 | 1.º duas folhas para ele escolher: (a) bloco do item (um só painel, sem painel intermédio) com alternativas, (b) pontos (cores por número, selecionado + moldura / parte 3D). Depois: o escolhido no esqueleto do item, erros vistos (§11 texto, §9/§7 título + Make it yours no fim, §13 ligação), Q1 caminho desde Home, Q3 sem olho, lista de pontos fechada + toque abre e seleciona, cor por ponto, testes e linhas de Editor em falta | folhas (a) e (b); depois md-06 a md-13 | por planear |
-| U-SETTINGS | (global) | um dono das escolhas do visitante, um registo de chaves | testes + linha no Editor | por planear |
-| U-MD-B2 | §7, 8, 9, 10, 12 | lembrar escolhas, «Continuar / Do início», capa e início, planta do 360 | md-07 a md-10 | depois do U-SETTINGS |
-| auditorias C, D, E | §14–17 · §18–19 · §20–25 | só leitura, como A e B | — | uma de cada vez |
+| # | Ronda | Secções | Faz | Prova no fim | Estado |
+|---|---|---|---|---|---|
+| 0 | (U-KIT-CLEAN · aba App) | — | nomes antigos fora, cores no kit, catálogo, botões sem etiqueta, contraste | folhas na página de revisão | a correr |
+| 1 | U-MD-B1 | §6, 7, 9, 11, 13 | ver abaixo | folhas (a) (b); md-06, 07, 09, 11, 13 | a seguir |
+| 2 | U-MD-A-BUILD | §1–5 | sem data no fim, fio do período, vídeo alto + áudio, decisões do §1–5, `feature_check.py` | md-01, 02, 03 | na fila |
+| 3 | (U-SETTINGS · global) | — | um dono das escolhas do visitante | testes + Editor | por planear |
+| 4 | U-MD-B2 | §7, 8, 9, 10, 12 | lembrar escolhas, «Continuar / Do início», capa e início, planta do 360 | md-07 a md-10 | depois do 3 |
+| 5 | auditorias C → D → E | §14–17 · §18–19 · §20–25 | só leitura, como A e B | — | uma de cada vez |
+
+### Ronda 1 · U-MD-B1 · bloco do item e pontos
+**Primeiro duas folhas para ele escolher (paragem):**
+- (a) **Bloco do item**: um só painel de vidro com o palco e os comandos, sem o painel intermédio; barra do item afundada; botões com o vidro normal. A proposta + 2 alternativas, 4 looks, sobre a foto e o vídeo.
+- (b) **Pontos**: cores diferentes por número (o número liga à cor); efeito de selecionado (moldura, ou a parte do modelo 3D realçada). Sobre a foto (§13) e o 3D (§9), 4 looks.
+
+**Depois, com o escolhido:** o esqueleto do item (§6); §11 texto certo e sem olho; §9 e §7 título + «Make it yours» no fim do painel; §9/§13 lista de pontos fechada, tocar num ponto abre a sua secção e seleciona-o; §13 ligação «3D · The palace in 3D» no cartão do ponto; barra de topo com o caminho desde o 3.º nível (Home = 1); cor por ponto + linha do Editor; testes em falta (§11 arrastar, §7 nome do capítulo, regiões no tempo); linhas de Editor em falta (§6).
+
+| Imagem | Ver aqui |
+|---|---|
+| `screens/item-aspeto.jpg` (§6) | o bloco do item: palco + uma barra de comandos, sem painel à volta das duas barras; o título grande no painel |
+| `unity/md-06.jpg` (§6) | hoje: o painel intermédio à volta das duas barras (o que sai) |
+| `screens/md-05-item-3d.jpg` (§9) | título «The Ribeira Palace» e o «Make it yours» no fim; sem lista aberta |
+| `screens/md-07-item-then-now.jpg` (§11) | Slide/Fade sem olho; o texto do painel do então e agora |
+| `screens/md-16-points-links.jpg` (§13) | lista fechada, o ponto 2 aberto, a ligação «3D · The palace in 3D»; a moldura no ponto escolhido |
+| `screens/md-03-item-video.jpg` (§7) | «Make it yours» no fim do painel do vídeo |
 
 Cada secção tem: maqueta e print Unity, **Fica / Comporta-se**, a tabela **Funcionalidades**, **Peças / Código / Editor / Dados / Settings**, **Decidido 21 Dez**, **Por decidir** e `### Notas`. Os prints Unity `unity/md-NN.jpg` mostram os 4 looks (Premium claro e escuro, Playful claro e escuro). Correspondência maqueta ↔ Unity: ver `unity/README.md`.
 

@@ -3,7 +3,7 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 
 ## 10. Quadro
 ### 10.0 Agora (ler primeiro depois de compactar)
-- **Ronda (21 Dez):** KIT-FIX fechado (c5b36c3). Agora: U-CL-PROP-MEDIA (plano), um grupo de páginas de cada vez, com paragem após cada grupo para eu ver a folha. Em paralelo, sem Unity: U-TOOLS-FASTCHECK. Fim do dia: nomes antigos proibidos por proteção; U6 (apagar) quando Guia IA, cartões e parede passarem para o kit.
+- **Ordem das rondas entre domínios (21 Dez):** 1. U-KIT-CLEAN (`domains/app-tab/_app-tab.md`) → 2. U-MD-B1 → 3. U-MD-A-BUILD (`domains/media/_media.md` «Plano por rondas») → 4. U-SETTINGS (global) → 5. U-MD-B2 → auditorias Media C, D, E. O plano de cada domínio vive só no seu doc (Refresh §0, REGRA DURA).
 - **Ordem dele (21 Dez):** acabar as páginas atuais e o sistema de tokens globais antes de páginas novas (ex.: §14 «item na parede»). Páginas novas só quando o sistema praticamente impedir maus designs.
 - **Regra dele (21 Dez):** em cada ronda o Arquiteto vê os prints, e só depois os põe na página comentável «Rondas · prints para validar» (`domains/rondas/index.html`, artifact `Smaju7vfCh1ED5zKf8Py9f`) e partilha o link. Sub-agentes param por grupo; nunca horas sem folha.
 - **Regra dele (21 Dez):** Média = um só doc `_media.md`, bloco a bloco (A galeria §1–5 · B item §6–13 · C parede §14–17 · D Animate §18–19 · E ligações §20–25): auditoria só leitura → lacunas → construir → prints → secção limpa → apagar o fundido das fontes. No máximo 1 bloco em planeamento enquanto o anterior é construído. Esqueletos de página só quando precisos: cada página nova usa um esqueleto do kit; se nenhum serve, compõe um novo com os maiores componentes globais, mete-o no kit e usa-o.
