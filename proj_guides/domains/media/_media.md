@@ -14,6 +14,15 @@ A galeria de um lugar, a página de cada item e as suas versões na parede.
 | E · Entradas e Guia | §20–25 | por auditar | auditoria E |
 | Parede inteira | §26 | por auditar | no fim do domínio |
 
+## Decidido 21 Dez à tarde (comentários na página de revisão)
+- **Q1 · barra de topo:** o caminho aparece a partir do 3.º nível, **contando a partir de «Home»** (Home = 1). Tipo · data só no painel.
+- **Q2 · barra de controlos a toda a largura:** fica, mesmo só com 1 botão.
+- **Q3 · então e agora:** tirar o olho («ver através»).
+- **Botões sem etiqueta por omissão em todo o lado** (pedido 2 vezes): é o kit que decide, ronda U-KIT-CLEAN linha 9.
+- **§9 3D e §13 foto · pontos:** a lista dos pontos fica fechada como nas imagens; tocar num ponto (na imagem ou na lista) abre a secção desse ponto **e** seleciona o ponto na imagem. No fim do painel, o cartão «Make it yours» a convidar a experimentar (só no fim de tudo).
+- **Pontos (substitui Q4):** folha de opções: pontos com cores diferentes para ligar o número à cor; efeito de selecionado (moldura, ou realçar a parte do modelo 3D). Ele escolhe a ver.
+- **Bloco do item (§6–13, esqueleto de todas as páginas de item):** hoje há um painel intermédio que embrulha os comandos do item + os comandos comuns → mais opacidade sem razão. Regra: um grupo que só arruma não pinta nada (token global «transparência total» / contentor sem face); o bloco do item fica **um só painel de vidro** com o palco + os comandos; a barra dos comandos do item afundada; os botões com o vidro normal. Folha de proposta com alternativas antes de construir.
+
 ## Plano por rondas (o que cada ronda faz e o print que o prova)
 Cada ronda tem: as secções (com as linhas deste doc), o alvo = a maqueta da secção, e a prova = o print Unity nos 4 looks a substituir `unity/md-NN.jpg`. Estado das páginas lado a lado: página «Rondas · prints para validar».
 
@@ -21,7 +30,7 @@ Cada ronda tem: as secções (com as linhas deste doc), o alvo = a maqueta da se
 |---|---|---|---|---|
 | U-KIT-CLEAN | (aba App) | nomes antigos fora, 7 cores, catálogo do kit, regra sem cópias, 4 contrastes fracos (§12, §13, §16, §20) | antes/depois iguais + folha dos 4 contrastes | a correr |
 | U-MD-A-BUILD | §1–5 | M1 sem data no fim, M2 fio do período, M3 vídeo alto + áudio, Q1–Q8 do bloco A, `feature_check.py` | md-01, md-02 (2.ª linha aberta), md-03 | na fila |
-| U-MD-B1 | §6–13 | erros vistos no print 21 Dez (§11 texto errado, §9 título + Make it yours, §7 Make it yours, §13 ligação do ponto), Q1–Q5, cor por ponto, testes em falta, linhas de Editor; folha de opções do realce (Q4) | md-06 a md-13 | por planear |
+| U-MD-B1 | §6–13 | 1.º duas folhas para ele escolher: (a) bloco do item (um só painel, sem painel intermédio) com alternativas, (b) pontos (cores por número, selecionado + moldura / parte 3D). Depois: o escolhido no esqueleto do item, erros vistos (§11 texto, §9/§7 título + Make it yours no fim, §13 ligação), Q1 caminho desde Home, Q3 sem olho, lista de pontos fechada + toque abre e seleciona, cor por ponto, testes e linhas de Editor em falta | folhas (a) e (b); depois md-06 a md-13 | por planear |
 | U-SETTINGS | (global) | um dono das escolhas do visitante, um registo de chaves | testes + linha no Editor | por planear |
 | U-MD-B2 | §7, 8, 9, 10, 12 | lembrar escolhas, «Continuar / Do início», capa e início, planta do 360 | md-07 a md-10 | depois do U-SETTINGS |
 | auditorias C, D, E | §14–17 · §18–19 · §20–25 | só leitura, como A e B | — | uma de cada vez |
