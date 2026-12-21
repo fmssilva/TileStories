@@ -11,6 +11,7 @@ Out: new features; other domains (World/Card/On tap, Guide, Settings, Onboarding
 Look: `domains/media/_media.md` (each § has its print and decisions) and the App tab kit (`domains/app-tab/_app-tab.md`, `unity/u4*` prints).
 
 ## Pack
+- Developer (21 Dec, G2 comments): ONE glass for everything (bars, panels, control bars, buttons): `--ts-glass-a`/`-blur`/`-tint` per look; depth steps change light only; exception only a global `--ts-glass-solid`; mockups no longer decide transparency; max transparency that keeps text ≥5:1, tuned on 4 client pages; kit_lint red on any other alpha. Buttons default without labels.
 - Developer (21 Dec): sheets = mockup | final 4 looks, normal wall only (interior only for contrast in G5). Global tokens always; a context difference becomes a global level-4 pick in the App tab, never a Media value; domain composites only compose kit parts. Kit controls size from content (no fixed width, no clip, no overlap), proved by a generic NoClipNoOverlap check.
 - Decisions in force: the Media doc's MD-*/AT-* lines per §; AT-261 (one piece per function), AT-264 (≥ 4.5:1 on normal and interior walls), AT-269, AT-272, AT-275; KIT-FIX (glass bars/buttons, deep black dark base, lighter light base, wobbly Playful brush, no sun wall).
 - Timeline (§3), developer 19 Dec: «a galeria normal, mas itens organizados por data e separadores de períodos, e scroll automático para o período selecionado, opcionalmente» → same grid, period separators, «scroll to period» an option, on by default.
