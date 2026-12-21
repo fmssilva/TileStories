@@ -1,4 +1,5 @@
-/* Controls: the Switch over Unity's Toggle, on the theme's tokens. Level 3 (KIT-U3): switch, slider and segmented wear their picks
+/* Controls: the Switch, Slider and Segmented over Unity's own, on theme tokens.
+   Level 3 (KIT-U3): switch, slider and segmented wear their picks
    (--ts-el-switch-*, -slider-*, -segmented-*); no faces, borders or «calha» here; Unity's own parts are cleared. */
 .ts-switch { margin: 0; flex-direction: row; align-items: center; }
 .ts-switch > .unity-toggle__input {
@@ -169,6 +170,8 @@
 .ts-slider__end { color: var(--ts-ink-2); padding: 0; margin: 0; }
 /* Unity's own slider and toggle parts carry no face: the picks paint them. */
 .ts-switch > .unity-toggle__input, .ts-slider__track .unity-base-slider__tracker, .ts-slider__track .unity-base-slider__dragger, .ts-slider__track .unity-base-slider__fill, .ts-slider__knob { background-color: var(--ts-clear); border-width: 0; }
+/* The track is a well line, never a second glass: Unity's theme paints its tracker grey on hover, focus and disabled (Default.tss). */
+.ts-slider .ts-slider__track .unity-base-slider__tracker:hover:enabled, .ts-slider .ts-slider__track .unity-base-slider__tracker:focus:enabled, .ts-slider .ts-slider__track .unity-base-slider__tracker:disabled { background-color: var(--ts-clear); border-width: 0; }
 /* The list mode is rows, not a well: its lines stay (KIT-U3 wears no pick on a list). */
 .ts-seg.ts-seg--list .ts-seg__item--on { background-color: var(--ts-clear); border-width: 0; border-bottom-width: var(--ts-line-width); }
 .ts-style-glass .ts-seg.ts-seg--list > .ts-seg__item--on, .ts-style-balloons .ts-seg.ts-seg--list > .ts-seg__item--on { background-color: var(--ts-clear); }

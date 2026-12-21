@@ -1,4 +1,4 @@
-﻿// The ComponentGallery's pages: the kit's families and the entry screens, kit views only.
+﻿// The ComponentGallery's pages: kit families and entry screens, kit views only.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -448,6 +448,17 @@ namespace TileStories.DevTools
             shot.Add(Marker(new TsPointMarker(2), "cg-marker cg-marker--b"));
             shot.Add(Marker(new TsPointMarker(3) { Chosen = true }, "cg-marker cg-marker--c"));
             page.Add(Section("Point marker: category colours 1 and 2, chosen 3", shot));
+            var framed = Picture(backdrop, "cg-shot");
+            var layer = new TsPointLayer { name = "cg-pointlayer" };
+            var boxes = new[] { new Rect(0.08f, 0.15f, 0.2f, 0.3f), new Rect(0.45f, 0.3f, 0.25f, 0.4f), new Rect(0.75f, 0.55f, 0.2f, 0.35f) };
+            for (int i = 0; i < boxes.Length; i++)
+            {
+                layer.Point(i + 1, null);
+                layer.Box(i, boxes[i]);
+            }
+            layer.Choose(1);
+            framed.Add(layer);
+            page.Add(Section("Point layer: 2 chosen, its gold frame, its number beside the frame", framed));
             var empty = new TsEmptyState("The palace in 3D is still on its way", "This model isn't on this wall yet. Meanwhile, the Ribeira Palace has 11 more things to see.");
             empty.Actions.Add(new TsButton("See the palace's 11") { Icon = "grid" });
             empty.Actions.Add(new TsButton("Back", "glass") { Icon = "back" });

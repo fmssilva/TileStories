@@ -164,6 +164,9 @@
 .ts-pointmarker--path > .ts-pointmarker__disc, .ts-pointmarker--path > .ts-pointmarker__chosen { display: none; }
 .ts-pointmarker__path { flex-direction: row-reverse; margin: 0; }
 .ts-pointmarker__path > .ts-icon { margin-right: 0; margin-left: var(--ts-space-2); }
+.ts-pointlayer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ts-pointlayer__marker { position: absolute; translate: -50% -50%; }
+.ts-pointlayer__frame { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 
 .ts-empty { align-self: stretch; align-items: stretch; }
 .ts-empty__illustration { align-self: center; }

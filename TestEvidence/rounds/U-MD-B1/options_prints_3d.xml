@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-21 19:08:55Z" end-time="2026-12-21 19:09:15Z" duration="20.0982564">
+  <test-suite type="TestSuite" id="3164" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1829" result="Passed" start-time="2026-12-21 19:08:55Z" end-time="2026-12-21 19:09:15Z" duration="20.098256" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1795" result="Passed" start-time="2026-12-21 19:08:55Z" end-time="2026-12-21 19:09:15Z" duration="20.063031" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3159" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1795" result="Passed" start-time="2026-12-21 19:08:55Z" end-time="2026-12-21 19:09:15Z" duration="20.037302" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3160" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1795" result="Passed" start-time="2026-12-21 19:08:55Z" end-time="2026-12-21 19:09:15Z" duration="20.025018" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1375" name="MediaItemPreviewSceneTests" fullname="TileStories.Tests.MediaItemPreviewSceneTests" classname="TileStories.Tests.MediaItemPreviewSceneTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-21 19:08:55Z" end-time="2026-12-21 19:09:15Z" duration="20.022058" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 323ms.
+]]></output>
+            <test-case id="1383" name="Prints_B1Options" fullname="TileStories.Tests.MediaItemPreviewSceneTests.Prints_B1Options" methodname="Prints_B1Options" classname="TileStories.Tests.MediaItemPreviewSceneTests" runstate="Explicit" seed="1518763011" result="Passed" start-time="2026-12-21 19:08:59Z" end-time="2026-12-21 19:09:15Z" duration="16.133921" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[Card] media not found: Resources/LivingRoom/CardMedia/test:arch
+[Card] media not found: Resources/LivingRoom/CardMedia/test:arch_parts
+[Card] media not found: Resources/LivingRoom/CardMedia/test:room
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 3 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.MediaItemPreviewSceneTests.Prints_B1Options (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,4107.0,1.00;0.0,5765.0,390.0,2060.0,1.00;0.0,7825.0,390.0,3165.0,1.00;0.0,10990.0,390.0,1627.0,1.00;0.0,12617.0,390.0,1259.0,1.00;0.0,13876.0,390.0,708.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaItemPreviewSceneTests.Prints_B1Options (cap 0.45 s): 0.0,798.0,390.0,46.0,1.00;0.0|0.0,799.0,390.0,844.0,1.00;0.0,799.0,0.0,0.0,1.00;0.0,1659.0,390.0,4107.0,1.00;0.0,5766.0,390.0,2060.0,1.00;0.0,7826.0,390.0,3165.0,1.00;0.0,10991.0,390.0,1627.0,1.00;0.0,12618.0,390.0,1259.0,1.00;0.0,13877.0,390.0,708.0,1.00;0.0,798.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00|
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1307,35 +1307,6 @@ MonoBehaviour:
       state: 0
       note: 'U-CL K9a (AT-186): the Point marker''s white ring; was PageTokens.uss''
         own'
-    - name: --ts-point-marker-badge
-      value:
-        value: 14
-        unit: 0
-      role: 
-      state: 0
-      note: 'U-CL K9a (AT-186): the Point marker''s link badge; was PageTokens.uss''
-        own'
-    - name: --ts-point-marker-badge-radius
-      value:
-        value: 7
-        unit: 0
-      role: 
-      state: 0
-      note: 'U-CL K9a (AT-186): the link badge''s corner; was PageTokens.uss'' own'
-    - name: --ts-point-marker-badge-icon
-      value:
-        value: 10
-        unit: 0
-      role: 
-      state: 0
-      note: 'U-CL K9a (AT-186): the link badge''s icon; was PageTokens.uss'' own'
-    - name: --ts-point-marker-badge-shift
-      value:
-        value: -5
-        unit: 0
-      role: 
-      state: 0
-      note: 'U-CL K9a (AT-186): the link badge''s shift; was PageTokens.uss'' own'
     - name: --ts-dock-grab-zone
       value:
         value: 12
@@ -11998,7 +11969,26 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-chosen
+          value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white rim, the same in the 4 looks; from valores.md'
         lengths:
+        - name: --ts-surf-category-glow-size
+          value:
+            value: 3
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur; from valores.md'
+        - name: --ts-surf-category-glow-down
+          value:
+            value: 2
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop; from valores.md'
         - name: --ts-glow-ring-w
           value:
             value: 2
@@ -12513,6 +12503,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-glow-alpha
+          value: 0.45
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha; from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -14083,7 +14078,26 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-chosen
+          value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white rim, the same in the 4 looks; from valores.md'
         lengths:
+        - name: --ts-surf-category-glow-size
+          value:
+            value: 3
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur; from valores.md'
+        - name: --ts-surf-category-glow-down
+          value:
+            value: 2
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop; from valores.md'
         - name: --ts-glow-ring-w
           value:
             value: 1.5
@@ -14605,6 +14619,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-glow-alpha
+          value: 0.45
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha; from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -16899,7 +16918,26 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-chosen
+          value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white rim, the same in the 4 looks; from valores.md'
         lengths:
+        - name: --ts-surf-category-glow-size
+          value:
+            value: 3
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur; from valores.md'
+        - name: --ts-surf-category-glow-down
+          value:
+            value: 2
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop; from valores.md'
         - name: --ts-glow-ring-w
           value:
             value: 2
@@ -17562,6 +17600,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-glow-alpha
+          value: 0.45
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha; from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -19339,7 +19382,26 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-chosen
+          value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white rim, the same in the 4 looks; from valores.md'
         lengths:
+        - name: --ts-surf-category-glow-size
+          value:
+            value: 3
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur; from valores.md'
+        - name: --ts-surf-category-glow-down
+          value:
+            value: 2
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop; from valores.md'
         - name: --ts-glow-ring-w
           value:
             value: 1.5
@@ -20028,6 +20090,11 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-category-glow-alpha
+          value: 0.45
+          role: 
+          state: 0
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha; from valores.md'
         durations: []
         easings: []
         fontStyles: []

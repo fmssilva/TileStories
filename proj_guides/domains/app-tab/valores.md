@@ -181,6 +181,10 @@ Uma paleta global de 8 cores para numerar e distinguir coisas (`_app-tab.md`, re
 | `--ts-surf-category-7` | 1 | cor de categoria 7: violeta (branco 5,08:1) | `#7760B6` | `#7760B6` | `#7760B6` | `#7760B6` |
 | `--ts-surf-category-8` | 1 | cor de categoria 8: azul-petróleo (branco 5,11:1) | `#347783` | `#347783` | `#347783` | `#347783` |
 | `--ts-surf-category-ink` | 1 | o número e o aro sobre uma cor de categoria: branco nos 4 looks (o anel azul do escolhido lê-se contra ele) | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` |
+| `--ts-surf-category-chosen` | 1 | a linha do ponto escolhido, por fora do aro branco: azul nos 4 looks (também no Premium escuro, não o marfim do acento), com brilho branco por trás (U-MD-B1-FIX, 21 Dez) | `#1E3A8A` | `#1E3A8A` | `#1E3A8A` | `#1E3A8A` |
+| `--ts-surf-category-glow-alpha` | 1 | o brilho branco por trás da linha azul do ponto escolhido: opacidade, igual nos 4 looks (U-MD-B1-FIX) | `0.45` | `0.45` | `0.45` | `0.45` |
+| `--ts-surf-category-glow-size` | 1 | o brilho branco do ponto escolhido: desfoque | `3px` | `3px` | `3px` | `3px` |
+| `--ts-surf-category-glow-down` | 1 | o brilho branco do ponto escolhido: descida | `2px` | `2px` | `2px` | `2px` |
 | `--ts-surf-category-tint` | 1 | parte 3D do ponto escolhido: a cor do ponto misturada com branco nesta parte (suave, a textura vê-se; nunca cor cheia) | `0.45` | `0.45` | `0.45` | `0.45` |
 
 ## Células só do tema (KIT-FIX)

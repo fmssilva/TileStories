@@ -1,5 +1,5 @@
-﻿/* The Media item page (MediaItemPage on PageView, md-09/12/07/16/17/23): the head on its Panel bar, the plate (glass: the piece, the
-   kind row, the base bar), the panel (MediaItemPanel), the Item bar; Full: the picture over the page, its commands in one glass row. */
+﻿/* The Media item page (MediaItemPage on PageView, md-09/12/07/16/17/23).
+   The head on its Panel bar, the plate (glass: the piece, the kind row, the base bar), the panel (MediaItemPanel), the Item bar; Full: the picture over the page, its commands in one glass row. */
 
 #md-item { position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: column; }
 #md-item-page { flex-grow: 1; flex-shrink: 1; }
@@ -17,9 +17,6 @@
 /* the picture: its frame by ItemFrameRule, its own blur filling round it, the points over it (markers centred on their boxes) */
 .md-picture { overflow: hidden; }
 .md-picture__frame { position: absolute; }
-.md-picture__points { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.md-picture__marker { position: absolute; translate: -50% -50%; }
-.md-picture__chosen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 
 /* the 3D (md-05, ModelPiece, MD-252): the model on the kit's stage plate (TsPanel stage, AT-123: see-through, the camera behind; solid:
    the glass panel's face), the commands the kit's banded Command rows; «Drag to turn» at the stage's foot; the parts' name chips at their parts */
@@ -31,15 +28,11 @@
 .md-model__hint { position: absolute; left: var(--ts-space-3); bottom: var(--ts-space-3); }
 .md-page--full .md-model--see-through, .md-page--full .md-model--solid { background-color: var(--ts-clear); }
 .md-page--full .md-model__hint > .ts-btn__words { display: none; }
-.md-model__points { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.md-model__marker { position: absolute; translate: -50% -50%; }
 
 /* a 360 (md-06, MD-14): the view in its window, the kit's stage plate behind it until it draws (never black); its points; the mini-plan tile */
 .md-page__plate--pano > .md-page__stage { align-items: stretch; }
 .md-pano { overflow: hidden; }
 .md-pano__surface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.md-pano__points { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.md-pano__marker { position: absolute; translate: -50% -50%; }
 .md-pano__plan { position: absolute; left: var(--ts-space-3); bottom: var(--ts-space-3); padding: var(--ts-space-2); }
 .md-plan { width: var(--ts-media-plan-size); height: var(--ts-media-plan-size); }
 /* the mini-plan stays in the window (md-06); Full has none (md-23), where the dock would cover it */

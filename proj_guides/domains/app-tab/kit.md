@@ -25,7 +25,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | PageView | - | `Ui/Screens/PageView.cs` | A page over its host (the card's TakeoverView, the Media item page): the kit Top bar on its own surface (Page; the Sheet page form Opaque with the Screen \|\| Wall ... | - | Sheet, Templates |
 | TsScreen | .ts-screen | `Ui/Components/Page/TsScreen.cs` | The page frame: one full screen of one form, its ground, backdrop and safe area. | ScreenForm; DockAboveFoot | Level4, Templates, V12Page |
 
-## L4 components (45)
+## L4 components (46)
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
@@ -64,7 +64,8 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsOpenRow | .ts-open-row | `Ui/Components/Lists/TsOpenRow.cs` | The Open Row: a preview's last line that opens a page. | - | V12Page |
 | TsPeriodHead* | .ts-period | `Ui/Components/Timeline/TsPeriodHead.cs` | The period section header (AT-209, M19, U-CL C7): a period's date key, its name and count over its tiles, a tap picks it. | Words | - |
 | TsPictureLink* | .ts-plink | `Ui/Components/Media/TsPictureLink.cs` | The Picture link: a link to a media item inside words, its picture in front. | Picture; Tag; Words | Pages |
-| TsPointMarker* | .ts-pointmarker | `Ui/Components/Page/TsPointMarker.cs` | The Point marker: a numbered disc in its number's category colour (SurfaceRule.Category, white number and rim in every look); chosen = the accent ring round the rim ... | Number; Chosen; Glow; Path | Pages |
+| TsPointLayer* | .ts-pointlayer | `Ui/Components/Page/TsPointLayer.cs` | The Point layer: numbered points over a picture, model or 360. | - | Pages |
+| TsPointMarker* | .ts-pointmarker | `Ui/Components/Page/TsPointMarker.cs` | The Point marker: a numbered disc in its number's category colour. | Number; Chosen; Path | Pages |
 | TsScroll* | .ts-scroll | `Ui/Components/Page/TsScroll.cs` | The page scroller: vertical (or a sideways strip), no bars, its content at least the page's height; it fades what it cuts. | FillPage; Centre | - |
 | TsShowFrame | .ts-show-frame | `Ui/Components/Show/TsShowFrame.cs` | The App tab's «Show frame» (1.2.7; DC-173, DC-174, DC-196, DC-210): four L camera corners round what is shown, 3 pt in the CTA gold | Look | V12Page |
 | TsStatusRow* | .ts-statusrow | `Ui/Components/Messages/TsStatusRow.cs` | The status row (V12d settings, AT-255, G-A D42): a state told on its own glass row -- the state's disc with its status badge, the | - | V12Page |
@@ -103,7 +104,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 |---|---|---|---|---|---|
 | TsDivider | .ts-divider | `Ui/Components/Lists/TsDivider.cs` | The Divider: the kit's one line between things, across or down; level 2 (AT-261/272): track and rail wear one look, --ts-divider*. | Form; Down | Levels, V12Page |
 | TsGlint | .ts-glint | `Ui/Components/Surfaces/TsGlint.cs` | The glass glints child (AT-236/238): GlintRule's lights for its host's volume kind, in front of the hand line, behind the content; every value a --ts-glint-* token (0 ... | - | - |
-| TsHalo | .ts-halo | `Ui/Components/Surfaces/TsHalo.cs` | The CTA light round a lit part's shape, painted only outside it (even-odd bands): Premium ring + halo, Playful rim + two glows + | Shape; Radius; Sparks | V12Page |
+| TsHalo | .ts-halo | `Ui/Components/Surfaces/TsHalo.cs` | The CTA light round a lit part's shape, painted only outside it. | Shape; Radius; Sparks | V12Page |
 | TsLoader* | - | `Ui/Components/Type/TsLoader.cs` | A loader's beat (U-CL K10, C2-7: the one copy of what the spinner and the tiles shared): one beat | - | - |
 | TsMark* | .ts-mark | `Ui/Components/Type/TsMark.cs` | The screen's one marked line over its style's Highlight (Playful: a brush stroke). | - | Pages |
 | TsReadAlong* | - | `Ui/Components/Type/TsReadAlong.cs` | The App tab's read-along (1.2.7 Read-along; DC-175, DC-176, LY2-07): lights the words being said in any text, the one look for | - | Pages, V11Page |

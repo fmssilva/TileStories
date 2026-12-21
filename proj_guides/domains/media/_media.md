@@ -23,7 +23,7 @@ Cada ronda: o que faz, as secções e as imagens a abrir (com **ver aqui**), e o
 | 1 | U-MD-B1 | §6, 7, 9, 11, 13 | ver abaixo | folhas (a) (b); md-06, 07, 09, 11, 13 | a seguir |
 | 2 | U-MD-A-BUILD | §1–5 | sem data no fim, fio do período, vídeo alto + áudio, decisões do §1–5, `feature_check.py` | md-01, 02, 03 | na fila |
 | 3 | (U-SETTINGS · global) | — | um dono das escolhas do visitante | testes + Editor | por planear |
-| 4 | U-MD-B2 (mais tarde; antes precisa da maqueta da planta do 360, skill `design-study`) | §7, 8, 9, 10, 12 | lembrar escolhas, «Continuar / Do início», capa e início, planta do 360 | md-07 a md-10 | depois do 3 |
+| 4 | U-MD-B2 (mais tarde; antes precisa da maqueta da planta do 360, skill `design-study`) | §7, 8, 9, 10, 12, 13 | lembrar escolhas, «Continuar / Do início», capa e início, planta do 360; regiões no tempo no vídeo e na animação (marca na barra, realce enquanto dura: vinda da B1, linha 4b) | md-07 a md-10, md-13 | depois do 3 |
 | 5 | auditorias C → D → E | §14–17 · §18–19 · §20–25 | só leitura, como A e B | — | uma de cada vez |
 
 ### Ronda 1 · U-MD-B1 · bloco do item e pontos
@@ -32,7 +32,7 @@ Cada ronda: o que faz, as secções e as imagens a abrir (com **ver aqui**), e o
 **Decisões tuas:**
 - Já tomadas: Q1 caminho desde o 3.º nível (Home = 1) · Q2 barra a toda a largura mesmo com 1 botão · Q3 então e agora sem olho · lista de pontos fechada, tocar abre a secção e seleciona o ponto · «Make it yours» no fim do painel · botões sem etiqueta.
 - Tomadas na paragem (folhas `b1_options_a/b`, 21 Dez): (a) bloco **a1** (§6, §7); (b) pontos com cor por número, anel de escolhido, moldura dourada, 3D pintado suave (§13, §9). Detalhe em cada secção.
-- Tomada (comentário no print de fecho, 21 Dez noite): aro branco sempre; escolhido = linha azul por fora + brilho branco, igual nos 4 looks; ao escolher, moldura dourada + número ao lado da moldura (§13) → U-MD-B1-FIX.
+- Tomada (comentário no print de fecho, 21 Dez noite): aro branco sempre; escolhido = linha azul por fora + brilho branco, igual nos 4 looks; ao escolher, moldura dourada + número ao lado da moldura (§13) → U-MD-B1-FIX: feito numa só peça do kit, `TsPointLayer` (foto, 3D e 360 só a chamam). As regiões no tempo (vídeo) passam para a U-MD-B2.
 
 **Passos do agente:**
 1. Folhas de opções (a) e (b), maqueta | 4 looks → **paragem**; o Arquiteto põe-nas na página de revisão; a escolha entra aqui em «Decisões tuas».
@@ -311,7 +311,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 | Peças `TsTransport`, `TsCommandRows` | ✓ | `VideoPiece`, `ItemPlayback` | — |
 | Código `SegmentBarRule`, `ChapterRule` | ✓ | ficheiros + testes | — |
 
-- **Peças:** `TsTransport`, `TsCommandRows`, `TsSegmentBar`.
+- **Peças:** `TsTransport`, `TsCommandRows`, `TsProgress` (forma do tempo, com os capítulos).
 - **Código:** `Framework/Media/Runtime/Page/Pieces/` (`VideoPiece`), `SegmentBarRule`, `ChapterRule`
 - **Editor:** 5.1 › Chapters · Transcript · Preview · (a fazer) Cover · Starts at
 - **Dados:** `chapters`, `preview`
@@ -388,9 +388,9 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 | Editor 5.1 › 3D model (Entry view · Parts · Tour) · 1.2.9 › 3D stage | ✓ | `MediaModelPanoramaRows`; `item-3d-stage` | — |
 | Dados `model` | ✓ | `MediaModel {entry_view, size_m, stands, parts, points, tour}` | — |
 | Realce de partes com a moldura de câmara na cor da parte | ~ | `TsShowFrame` existe (`PicturePiece`); no 3D só discos, tinta e fantasma (`PartsOverlayRule`) | MD-667, 671 |
-| Modo de realce por item (`points_look`): Automático (3D tinta + fantasma; nos outros contorno de 3,5 pt na cor com halo branco, ≥ 3:1) · Contorno · Sombra fora · Holofote · Tinta · Brilho (pulsa 2 vezes e pára; Reduzir movimento = parado) · Levantar (só fotos); omissão em 1.2.12 › Item page › Points look; os cantos dourados ficam só para o «mostrar» do Guia | ✗ | sem campo nem linha de Editor (M5) | MD-647, 665 |
+| Modo de realce por item (points_look): substituído pelo realce único decidido (21 Dez, §13): cor por número, linha azul + brilho branco, moldura dourada, parte 3D pintada suave; sem modo por item | ✓ | `TsPointLayer` (kit) + `TsPointMarker`; `PartsOverlayRule` (tinta); U-MD-B1-FIX | MD-647, 665 |
 
-- **Peças:** `TsPointMarker`, `TsShowFrame`, `TsCommandRows`.
+- **Peças:** `TsPointLayer` (os pontos com o escolhido), `TsCommandRows`.
 - **Código:** `Framework/Media/Runtime/Page/Pieces/` (`ModelPiece`), `PartsOverlayRule`, `ModelTourRule`, `TurntableRule` (uma só sensibilidade do arrasto: `ModelTurntableBlockView.DegreesPerPixel` e `ModelPiece.DegreesPerUnit` apontam para `TurntableRule.DegreesPerPoint` = 0,3)
 - **Editor:** 5.1 › 3D model (Entry view · Parts · Tour) · 1.2.9 › 3D stage
 - **Dados:** `model`
@@ -529,20 +529,20 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 | Ligação cujo destino não existe: nomeia pelo nome do ponto, nunca um id; CTA «See the palace's 11» | ✓ | IP `ComingSoon_NamesTheLinksPoint_NeverAnId_AndItsCtaLandsOnTheGalleryInTheCard`; `short_name` em `PlaceData` (também §23) | MD-523, 689, 605 |
 | Regiões em todos os tipos: caixa na foto; caixa + `time` no vídeo e animação; sítio no 360; nós no 3D | ~ | `MediaPoint.rect/time/at/yaw/pitch`; `RegionRectRule`; caixa na foto ✓; sem prova da marca na barra nem do realce no vídeo | MD-664 |
 | Cor do ponto pelo número (paleta global B); sem linha Colour no Editor (decidido 21 Dez); «Shown» por fazer | ~ | `SurfaceRule.Category`; a linha Shown não existe (M4) | MD-663, 664 |
-| `points_look` por item | ✗ | como no §9 (M5) | MD-665 |
+| Realce por item (points_look) | ✓ | substituído pelo realce único (decidido 21 Dez): `TsPointLayer` | MD-665 |
 | Etiqueta do ponto (1.2.9 › Point label) | ✓ | `item-point-label` | — |
 | Editor 5.1 › Points & links (linhas empilhadas) | ~ | `MediaPointRows` (PointsRow, LinkedFromRow); `MediaPointsRowTests`, `MediaPointChecksTests`; por mostrar ao developer | MD-459 |
 | Dados `points` | ✓ | `MediaPoint` | — |
-| Peças `TsPointMarker`, `TsShowFrame`, `TsPictureLink` (a entrada usa-o; `TsOpenRow` não é usado) | ~ | `MediaItemPanel.cs:500` | MD-582 |
+| Peças `TsPointLayer` (números + moldura dourada + número ao lado da moldura, uma peça do kit para foto, 3D e 360), `TsPictureLink` (a entrada usa-o; `TsOpenRow` não é usado) | ✓ | `PicturePiece`, `ModelPiece`, `PanoramaPiece` só chamam a peça; `PointMarkerPlaceRuleTests`; U-MD-B1-FIX | MD-582 |
 | Pontos no tempo (vídeo/animação) e evento de parte («parte 2» no Mini ou na página) | ✗ | ronda própria (U-MD7b) | MD-415, 437, 11 |
 
-- **Peças:** `TsPointMarker`, `TsShowFrame`, `TsPictureLink`.
+- **Peças:** `TsPointLayer` (com `TsPointMarker` e `TsShowFrame` por dentro), `TsPictureLink`.
 - **Código:** `Framework/Media/Runtime/Rules/` (`PointTapRule`, `MediaPointRule`, `BacklinkRule`, `RegionRectRule`), `Page/Pieces/PicturePiece`
-- **Editor:** 5.1 › Points & links · 1.2.9 › Point label · (a fazer) Colour · Shown · Points look
-- **Dados:** `points` (`MediaPoint`); (a fazer) `color`, `points_look`
+- **Editor:** 5.1 › Points & links · 1.2.9 › Point label · (a fazer) Shown (cor fixa pelo número e realce único: sem Colour nem Points look, decidido 21 Dez)
+- **Dados:** `points` (`MediaPoint`); a cor vem do número (sem `color`); sem modo de realce por item (decidido 21 Dez)
 - **Settings:** —
 
-**Decidido 21 Dez:** a lista dos pontos fica fechada; tocar num ponto (na imagem ou na lista) abre a secção desse ponto e seleciona-o na imagem. No fim do painel, o cartão «Make it yours». Realce (substitui `points_look`, Q4; escolhido na folha `b1_options_b`, 21 Dez):
+**Decidido 21 Dez:** a lista dos pontos fica fechada; tocar num ponto (na imagem ou na lista) abre a secção desse ponto e seleciona-o na imagem. No fim do painel, o cartão «Make it yours». Realce (substitui o modo por item, Q4; escolhido na folha `b1_options_b`, 21 Dez):
 - **Cor por número:** cada ponto tem a cor de categoria do seu número (paleta global B, escolhida 21 Dez na folha `b1_palette`; `valores.md`); o mesmo número tem a mesma cor no ponto da imagem e na lista. Texto do número sempre branco.
 - **Escolhido** (comentário no print de fecho da B1, 21 Dez, noite): o disco do número tem sempre aro branco, claro e escuro. Escolhido = uma 2.ª linha azul por fora do aro branco + brilho branco por trás da linha azul; igual nos 4 looks (azul também no Premium escuro, não o marfim do acento). Sem a placa do chevron.
 - **Ao escolher um número:** a) aparece a moldura dourada; b) o número passa para o lado da moldura, para não tapar essa parte da imagem.

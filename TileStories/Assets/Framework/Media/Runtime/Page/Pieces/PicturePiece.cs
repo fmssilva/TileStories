@@ -7,9 +7,9 @@ using TileStories.Services;
 
 namespace TileStories.Media
 {
-    // The item page's picture (md-09, md-12; MD-42, 321, 529): the Media frame (TsMediaFrame) sized by ItemFrameRule inside the stage, the
-    // picture contained, never black: a picture flatter than 2:1 or taller than the stage gets its own picture blurred behind it (Fill).
-    // Its points (MD-405, 484) are Point markers at their boxes' middles; the chosen one wears the show frame's corners round its box in its own colour (MD-671: the gold is the Guide's)
+    // The item page's picture (md-09, md-12; MD-42, 321, 529).
+    // The Media frame (TsMediaFrame) sized by ItemFrameRule inside the stage, the picture contained, never black: flatter than 2:1 or taller than the stage, its own picture blurred behind it (Fill).
+    // Its points (MD-405, 484) are the kit's Point layer over the picture (TsPointLayer: numbers, the chosen one's gold frame, its number beside it).
     public sealed class PicturePiece
     {
         public const string Block = "md-picture";
@@ -17,15 +17,15 @@ namespace TileStories.Media
         public VisualElement Root { get; }
         public VisualElement Fill => Frame.Fill;
         public TsMediaFrame Frame { get; }
-        public VisualElement Points { get; }
-        public TsShowFrame Chosen { get; }
-        public List<TsPointMarker> Markers { get; } = new();
+        public TsPointLayer Points { get; }
+        public TsShowFrame Chosen => Points.Frame;
+        public IReadOnlyList<TsPointMarker> Markers => Points.Markers;
         public Texture2D Picture { get; }
         public ItemFrameRule.Frame Shape { get; private set; }
 
         public event Action<string> PointTapped;
 
-        private readonly List<(string Address, Rect Box)> _boxes = new();
+        private readonly List<string> _addresses = new();
 
         public PicturePiece(Texture2D picture, MediaRecord record)
         {
@@ -37,23 +37,17 @@ namespace TileStories.Media
             Frame.pickingMode = PickingMode.Ignore;
             Root.Add(Frame.Fill);
             Root.Add(Frame);
-            Points = new VisualElement { name = "points", pickingMode = PickingMode.Ignore };
-            Points.AddToClassList(Block + "__points");
+            Points = new TsPointLayer { name = "points" };
             Root.Add(Points);
-            Chosen = new TsShowFrame { name = "chosen", pickingMode = PickingMode.Ignore };
-            Chosen.AddToClassList(Block + "__chosen");
-            Points.Add(Chosen);
             var all = MediaPointRule.All(record);
             for (int i = 0; i < all.Count; i++)
             {
                 var (point, home) = all[i];
                 if (MediaPointRule.Where(point, home) != MediaPointRule.Place.Rect) continue;
                 string address = MediaPointRule.PrefixOf(home) + ":" + point.id;
-                var marker = new TsPointMarker(i + 1, () => PointTapped?.Invoke(address)) { name = "point-" + (i + 1) };
-                marker.AddToClassList(Block + "__marker");
-                Markers.Add(marker);
-                _boxes.Add((address, MediaPointRule.RectOf(point)));
-                Points.Add(marker);
+                Points.Point(i + 1, () => PointTapped?.Invoke(address));
+                Points.Box(_addresses.Count, MediaPointRule.RectOf(point));
+                _addresses.Add(address);
             }
         }
 
@@ -90,8 +84,7 @@ namespace TileStories.Media
 
         public void Choose(string address)
         {
-            for (int i = 0; i < _boxes.Count; i++) Markers[i].Chosen = _boxes[i].Address == address;
-            Place();
+            Points.Choose(_addresses.IndexOf(address));
         }
 
         public void SeeThrough(float amount)
@@ -101,20 +94,6 @@ namespace TileStories.Media
             TsMediaFrame.Through(Fill, shown);
         }
 
-        private void Place()
-        {
-            var origin = new Vector2((Shape.Size.x - Shape.Picture.x) / 2f, (Shape.Size.y - Shape.Picture.y) / 2f);
-            Chosen.Clear();
-            for (int i = 0; i < _boxes.Count; i++)
-            {
-                var box = _boxes[i].Box;
-                var middle = origin + new Vector2(box.center.x * Shape.Picture.x, box.center.y * Shape.Picture.y);
-                Markers[i].style.left = middle.x;
-                Markers[i].style.top = middle.y;
-                if (!Markers[i].Chosen) continue;
-                Chosen.SetRect(new Rect(origin.x + box.x * Shape.Picture.x, origin.y + box.y * Shape.Picture.y, box.width * Shape.Picture.x, box.height * Shape.Picture.y));
-            }
-        }
-
+        private void Place() => Points.OnPicture(new Rect((Shape.Size.x - Shape.Picture.x) / 2f, (Shape.Size.y - Shape.Picture.y) / 2f, Shape.Picture.x, Shape.Picture.y));
     }
 }

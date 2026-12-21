@@ -1,4 +1,5 @@
-// Writes a ThemeAsset as the ONE theme stylesheet every UI Toolkit panel reads (M2.0, decision 1): GeneratedSheetSpec.Rules in order
+// Writes a ThemeAsset as the ONE theme stylesheet all panels read.
+// M2.0, decision 1: GeneratedSheetSpec.Rules in order.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -32,7 +33,7 @@ namespace TileStories.Editor
             var notes = NotesOf(theme);
             string root = GeneratedSheetSpec.Root(theme.ToTable());
             var text = new StringBuilder();
-            text.Append("/* GENERATED from ").Append(assetPath).Append(" by ThemeUssGenerator -- do not edit by hand: change the asset and\n");
+            text.Append("/* GENERATED from ").Append(assetPath).Append(" by ThemeUssGenerator.\n   Never edit by hand: change the asset and\n");
             text.Append("   press Regenerate USS in its Inspector (ThemeUssStaleTests fails while this file is stale).\n");
             text.Append("   The theme's tokens on the app root ThemeController marks: one sheet, every look a root class; every screen inherits them. */\n");
             for (int i = 0; i < rules.Count; i++)

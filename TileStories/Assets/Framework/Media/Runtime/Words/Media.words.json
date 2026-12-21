@@ -144,13 +144,6 @@
       "lab": []
     },
     {
-      "key": "md_point_of",
-      "owner": "md:points",
-      "where": "The raised point's place in the list ({0} this one, {1} how many).",
-      "cells": [{"key": "en", "value": "{0} of {1}"}, {"key": "pt", "value": "{0} de {1}"}],
-      "lab": []
-    },
-    {
       "key": "md_invite_comes_alive",
       "owner": "md:invites",
       "where": "The invitation row: the picture's animations ({0} how many).",

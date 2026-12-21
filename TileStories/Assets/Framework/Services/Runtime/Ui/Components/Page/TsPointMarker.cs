@@ -1,5 +1,6 @@
-﻿// The Point marker: a numbered disc in its number's category colour (SurfaceRule.Category, white number and rim in every look); chosen = the
-// accent ring round the rim and a soft glow behind (U-MD-B1, 21 Dec: no link badge). A path marker shows its words instead of the disc.
+// The Point marker: a numbered disc in its number's category colour.
+// SurfaceRule.Category, white number and rim in every look; chosen = a blue line round the rim (--ts-surf-category-chosen, the same in the 4 looks) over a white glow (U-MD-B1-FIX, 21 Dec).
+// A path marker shows its words instead of the disc.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -10,15 +11,13 @@ namespace TileStories.Services
     public partial class TsPointMarker : Button
     {
         public const string Block = "ts-pointmarker", CategoryClass = Block + "--category-";
-        public const string GlowAccent = "accent", GlowWhite = "white";
 
         private readonly VisualElement _chosen = new() { name = "chosen", pickingMode = PickingMode.Ignore };
         private readonly TsText _disc = new("", "caption") { UnityBox = true, name = "disc", pickingMode = PickingMode.Ignore, Weight = "bold", Align = "center" };
-        private readonly TsHalo _blur = new() { Soft = true, name = "chosen-blur" };
+        private readonly TsHalo _blur = new() { Soft = true, name = "chosen-blur", SoftBlurFamily = SurfaceRule.CategoryGlow };
         private readonly TsHalo _ring = new() { Soft = true, name = "chosen-ring" };
         private TsButton _path;
         private int _number;
-        private string _glow = GlowAccent;
 
         public TsPointMarker() : this(1) { }
 
@@ -53,19 +52,20 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool Chosen { get => ClassListContains(Block + "--chosen"); set => EnableInClassList(Block + "--chosen", value); }
 
-        [UxmlAttribute] public string Glow { get => _glow; set { _glow = value == GlowWhite ? GlowWhite : GlowAccent; Light(); } }
-
         public Color Colour => _disc.resolvedStyle.backgroundColor;
+        public float Line => Finite(_disc.resolvedStyle.borderTopWidth);
+        public float Half => Finite(_disc.resolvedStyle.width) / 2f + Line;
         public TsHalo Ring => _ring;
         public TsHalo GlowHalo => _blur;
+
+        private static float Finite(float v) => float.IsNaN(v) ? 0f : v;
 
         private void Light()
         {
             var rim = _disc.resolvedStyle.borderTopColor;
-            var accent = ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(SurfaceRule.Accent, out var a) ? a : rim;
             _ring.BandWidth = _disc.resolvedStyle.borderTopWidth;
-            _ring.SoftColour = accent;
-            _blur.SoftColour = _glow == GlowWhite ? rim : accent;
+            _ring.SoftColour = ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(SurfaceRule.CategoryChosen, out var line) ? line : rim;
+            _blur.SoftColour = rim;
         }
 
         [UxmlAttribute]

@@ -1,4 +1,5 @@
-// The CTA light round a lit part's shape, painted only outside it (even-odd bands): Premium ring + halo, Playful rim + two glows +
+// The CTA light round a lit part's shape, painted only outside it.
+// Even-odd bands: Premium ring + halo, Playful rim + two glows; Soft: a chosen disc's band or blur (ChosenBlurRule family).
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -43,6 +44,8 @@ namespace TileStories.Services
         public bool Soft { get => _soft; set { if (_soft == value) return; _soft = value; MarkDirtyRepaint(); } }
         private bool _soft;
         public ChosenBlurRule.Blur SoftBlur { get; private set; }
+        public string SoftBlurFamily { get => _softBlurFamily; set { _softBlurFamily = value ?? ChosenBlurRule.Family; MarkDirtyRepaint(); } }
+        private string _softBlurFamily = ChosenBlurRule.Family;
         public Color? SoftColour { get => _softColour; set { if (_softColour == value) return; _softColour = value; MarkDirtyRepaint(); } }
         public float BandWidth { get => _bandWidth; set { value = Mathf.Max(0f, value); if (Mathf.Approximately(_bandWidth, value)) return; _bandWidth = value; MarkDirtyRepaint(); } }
         private float _bandWidth;
@@ -135,7 +138,7 @@ namespace TileStories.Services
 
         private void PaintSoft(Painter2D p, Rect r)
         {
-            SoftBlur = ThemeController.TryResolverFor(this, out var theme) ? ChosenBlurRule.Of(theme) : default;
+            SoftBlur = ThemeController.TryResolverFor(this, out var theme) ? ChosenBlurRule.Of(theme, _softBlurFamily) : default;
             var host = parent;
             if (host == null) return;
             if (BandWidth > 0f)

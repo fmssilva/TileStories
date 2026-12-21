@@ -26,8 +26,8 @@ namespace TileStories.Media
         public VisualElement Surface { get; }
         public TsButton Hint { get; }
         public VisualElement Chips { get; }
-        public VisualElement Points { get; }
-        public List<TsPointMarker> Markers { get; } = new();
+        public TsPointLayer Points { get; }
+        public IReadOnlyList<TsPointMarker> Markers => Points.Markers;
         public PreviewSurface Gestures { get; }
         public TurntableState State { get; private set; }
         public TurntableState Entry { get; }
@@ -73,8 +73,7 @@ namespace TileStories.Media
             Chips = new VisualElement { name = "part-chips", pickingMode = PickingMode.Ignore };
             Chips.AddToClassList(Block + "__chips");
             Root.Add(Chips);
-            Points = new VisualElement { name = "model-points", pickingMode = PickingMode.Ignore };
-            Points.AddToClassList(Block + "__points");
+            Points = new TsPointLayer { name = "model-points" };
             Root.Add(Points);
             var all = MediaPointRule.All(record);
             for (int i = 0; i < all.Count; i++)
@@ -83,12 +82,8 @@ namespace TileStories.Media
                 var where = MediaPointRule.Where(point, home);
                 if (home != MediaPointRule.Home.Model || (where != MediaPointRule.Place.At && where != MediaPointRule.Place.Part)) continue;
                 string address = MediaPointRule.PrefixOf(home) + ":" + point.id;
-                var marker = new TsPointMarker(i + 1, () => PointTapped?.Invoke(address)) { name = "point-" + (i + 1) };
-                marker.AddToClassList(Block + "__marker");
-                marker.RegisterCallback<PointerDownEvent>(e => e.StopPropagation());
-                Markers.Add(marker);
+                Points.Point(i + 1, () => PointTapped?.Invoke(address));
                 _points.Add((address, point));
-                Points.Add(marker);
             }
             Hint = new TsButton(AppWords.Get("md_drag_to_turn"), "glass", "s") { name = "drag-to-turn", Icon = "turn3d", pickingMode = PickingMode.Ignore };
             Hint.AddToClassList(Block + "__hint");
@@ -139,12 +134,12 @@ namespace TileStories.Media
         public void ChoosePoint(string address)
         {
             PointPart = "";
-            for (int i = 0; i < _points.Count; i++)
+            int chosen = _points.FindIndex(p => p.Address == address);
+            Points.Choose(chosen);
+            if (chosen >= 0 && !string.IsNullOrEmpty(_points[chosen].Point.part))
             {
-                Markers[i].Chosen = _points[i].Address == address;
-                if (!Markers[i].Chosen || string.IsNullOrEmpty(_points[i].Point.part)) continue;
-                PointPart = _points[i].Point.part;
-                _pointNumber = Markers[i].Number;
+                PointPart = _points[chosen].Point.part;
+                _pointNumber = Markers[chosen].Number;
             }
             Paint();
             Render();
@@ -255,10 +250,7 @@ namespace TileStories.Media
                     : p.at != null && p.at.Length >= 3 && string.IsNullOrEmpty(p.part) ? parts.PlaceAt(State, new Vector3(p.at[0], p.at[1], p.at[2]))
                     : parts.Place(State, path => PartsOverlayRule.PartOf(Parts, path)?.id == p.part);
                 bool shown = at != null && at.Value.x >= 0f && at.Value.x <= 1f && at.Value.y >= 0f && at.Value.y <= 1f;
-                Markers[i].style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
-                if (!shown) continue;
-                Markers[i].style.left = at.Value.x * size.x;
-                Markers[i].style.top = at.Value.y * size.y;
+                Points.At(i, shown ? Vector2.Scale(at.Value, size) : null);
             }
         }
 

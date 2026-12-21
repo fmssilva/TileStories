@@ -8,8 +8,8 @@ using TileStories.Services;
 
 namespace TileStories.Media
 {
-    // A 360 item on the page (md-06): the view in a window, never black.
-    // Drag, pinch, double tap = the entry view; Turn with the phone; its points, path points and the mini-plan cone.
+    // A 360 item on the page (md-06).
+    // The view in a window, never black. Drag, pinch, double tap = the entry view; Turn with the phone; its points, path points and the mini-plan cone.
     public sealed class PanoramaPiece
     {
         public const string Block = "md-pano";
@@ -21,11 +21,11 @@ namespace TileStories.Media
         public MediaRecord Record { get; }
         public VisualElement Root { get; }
         public VisualElement Surface { get; }
-        public VisualElement Points { get; }
+        public TsPointLayer Points { get; }
         public TsPanel PlanTile { get; }
         public TsMiniPlan Plan { get; }
         public PreviewSurface Gestures { get; }
-        public List<TsPointMarker> Markers { get; } = new();
+        public IReadOnlyList<TsPointMarker> Markers => Points.Markers;
         public PanoramaViewState State { get; private set; }
         public PanoramaViewState Entry { get; }
         public ICardPreviewSlot Slot { get; }
@@ -60,8 +60,7 @@ namespace TileStories.Media
             Surface = new VisualElement { name = "pano-surface", pickingMode = PickingMode.Ignore };
             Surface.AddToClassList(Block + "__surface");
             Root.Add(Surface);
-            Points = new VisualElement { name = "pano-points", pickingMode = PickingMode.Ignore };
-            Points.AddToClassList(Block + "__points");
+            Points = new TsPointLayer { name = "pano-points" };
             Root.Add(Points);
             PlanTile = new TsPanel("glass") { name = "plan-tile", pickingMode = PickingMode.Ignore };
             PlanTile.AddToClassList(Block + "__plan");
@@ -79,15 +78,10 @@ namespace TileStories.Media
                 string address = MediaPointRule.PrefixOf(home) + ":" + point.id;
                 bool path = PanoramaGroupRule.IsPath(point, set, record);
                 string to = path ? ShowTarget.Parse(point.opens.Trim())[0].Id : "";
-                var marker = new TsPointMarker(i + 1,
-                    () => { if (to != "") PathTapped?.Invoke(to); else PointTapped?.Invoke(address); }) { name = "point-" + (i + 1) };
+                var marker = Points.Point(i + 1, () => { if (to != "") PathTapped?.Invoke(to); else PointTapped?.Invoke(address); });
                 string view = path ? at.Of(find?.Invoke(to)?.panorama?.name) : "";
                 if (path) marker.Path = string.IsNullOrEmpty(view) ? to : view;
-                marker.AddToClassList(Block + "__marker");
-                marker.RegisterCallback<PointerDownEvent>(e => e.StopPropagation());
-                Markers.Add(marker);
                 _points.Add((address, point));
-                Points.Add(marker);
             }
 
             Gestures = new PreviewSurface(Root) { Ready = () => IsReady };
@@ -121,7 +115,7 @@ namespace TileStories.Media
 
         public void Choose(string address)
         {
-            for (int i = 0; i < _points.Count; i++) Markers[i].Chosen = _points[i].Address == address;
+            Points.Choose(_points.FindIndex(p => p.Address == address));
         }
 
         public void UseGyro(bool on)
@@ -224,10 +218,7 @@ namespace TileStories.Media
             {
                 var at = PanoramaViewRule.ScreenOf(State, size.x / size.y, _points[i].Point.yaw, _points[i].Point.pitch);
                 bool shown = at != null && at.Value.x >= 0f && at.Value.x <= 1f && at.Value.y >= 0f && at.Value.y <= 1f;
-                Markers[i].style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
-                if (!shown) continue;
-                Markers[i].style.left = at.Value.x * size.x;
-                Markers[i].style.top = at.Value.y * size.y;
+                Points.At(i, shown ? Vector2.Scale(at.Value, size) : null);
             }
         }
 

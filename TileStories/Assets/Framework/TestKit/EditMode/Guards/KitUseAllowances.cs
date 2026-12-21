@@ -1,5 +1,5 @@
-// The kit-use guards' allowances: each file's hits today and the U-CL round that brings them to zero.
-// Shrink only (D-2): a file over its count fails, a file under it asks for the count to come down, a file at 0 leaves the list.
+// The kit-use guards' allowances: each file's hits and its zeroing round.
+// Each file's hits today and the U-CL round that brings them to zero; shrink only (D-2): a file over its count fails, under it asks for the count to come down, at 0 leaves the list.
 // Rounds: U-CL master plan section 5 (K = kit rounds, A = area rounds).
 using System.Collections.Generic;
 

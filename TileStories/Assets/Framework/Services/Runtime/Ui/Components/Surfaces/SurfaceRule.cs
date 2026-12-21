@@ -1,5 +1,5 @@
-﻿// The App tab's level 1 (AT-263/265): depth x tone x step -> the theme tokens a surface paints with, and the step a nested face takes;
-// the 8 category colours (21 Dec, number -> --ts-surf-category-N, 9 wraps to 1), the same in the 4 looks, white words and rim on each;
+﻿// The App tab's level 1 (AT-263/265): a surface's theme tokens and nesting step.
+// Depth x tone x step -> the tokens a surface paints with, and the step a nested face takes; the 8 category colours (21 Dec, number -> --ts-surf-category-N, 9 wraps to 1), the same in the 4 looks, white words and rim on each, a chosen one's blue line;
 // a 3D part takes its point's colour softened toward white by --ts-surf-category-tint (the texture shows through).
 using System;
 using System.Collections.Generic;
@@ -49,7 +49,8 @@ namespace TileStories.Services
             Prefix + "category-1", Prefix + "category-2", Prefix + "category-3", Prefix + "category-4",
             Prefix + "category-5", Prefix + "category-6", Prefix + "category-7", Prefix + "category-8",
         };
-        public const string CategoryInk = Prefix + "category-ink", CategoryTint = Prefix + "category-tint";
+        public const string CategoryInk = Prefix + "category-ink", CategoryTint = Prefix + "category-tint", CategoryChosen = Prefix + "category-chosen";
+        public const string CategoryGlow = Prefix + "category-glow", CategoryGlowAlpha = CategoryGlow + "-alpha", CategoryGlowSize = CategoryGlow + "-size", CategoryGlowDown = CategoryGlow + "-down";
         public static string Category(int number) => CategoryTokens[(Math.Max(number, 1) - 1) % CategoryTokens.Length];
 
         public static readonly string[] Tokens = new[]
@@ -57,7 +58,7 @@ namespace TileStories.Services
             GlassTint, GlassA, GlassBlur, GlassSolid, PhotoPlate, N1Face, N2Face, N3Face, LightFace, FlatFace, Gradient, GradientReach, Saturate, Relief, N1Shadow, N2Shadow, N3Shadow,
             SunkFace, SunkShadowY, SunkShadowBlur, SunkShadowSpread, SunkShadow, SunkEdge, SunkRing, SunkLip, SunkLipOut,
             SunkEdgeWidth, SunkRingWidth, SunkLipWidth, SunkLipOutWidth, Inverse, CtaFrost, TopFade, TopFadeHeight, TopBlurMask, DisabledAlpha,
-        }.Concat(CategoryTokens).Append(CategoryInk).Append(CategoryTint).ToArray();
+        }.Concat(CategoryTokens).Append(CategoryInk).Append(CategoryChosen).Append(CategoryGlowAlpha).Append(CategoryGlowSize).Append(CategoryGlowDown).Append(CategoryTint).ToArray();
 
         public static readonly string[] GlassFaces = { N1Face, N2Face, N3Face, LightFace, FlatFace, SunkFace, CtaFrost };
 

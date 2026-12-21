@@ -15,9 +15,9 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The Media item page on the REAL LivingRoom (U-MD6b-2), opened through MediaService on the pages layer. Real taps: a point chosen and let go,
-    // See through's ruler, Full's commands hiding and back, a swipe on the Item bar, ‹ one page back. Prints (Explicit): the seven screens
-    // (TestEvidence/U-MD6b/part2), the A5 gate, K8 audio, C4's stage and C6's command rows before and after.
+    // The Media item page on the REAL LivingRoom (U-MD6b-2), through MediaService.
+    // On the pages layer. Real taps: a point chosen and let go, See through's ruler, Full's commands hiding and back, a swipe on the Item bar, ‹ one page back.
+    // Prints (Explicit): the seven screens (TestEvidence/U-MD6b/part2), the A5 gate, K8 audio, C4's stage and C6's command rows before and after.
     [Category("AppShell")]
     [Category("Media")]
     public class MediaItemPageSceneTests : SearchSceneFixture
@@ -486,9 +486,6 @@ namespace TileStories.Tests
                         yield return CardTestInput.Settle(0.4f);
                         yield return MediaPagePrints.Shot(run, "s13_points", pair, "normal");
                         MediaPagePrints.Fit(Page, "s13_points", pair, found);
-                        foreach (var marker in Page.Query<TsPointMarker>().ToList()) marker.Glow = TsPointMarker.GlowWhite;
-                        yield return CardTestInput.Settle(0.2f);
-                        yield return MediaPagePrints.Shot(run, "b1_glow_white", pair, "normal");
                         var link = Page.Q<TsPictureLink>("link");
                         link.GetFirstAncestorOfType<ScrollView>().ScrollTo(link);
                         yield return CardTestInput.Settle(0.2f);

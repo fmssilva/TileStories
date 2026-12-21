@@ -1,4 +1,5 @@
-/* GENERATED from Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset by ThemeUssGenerator -- do not edit by hand: change the asset and
+/* GENERATED from Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset by ThemeUssGenerator.
+   Never edit by hand: change the asset and
    press Regenerate USS in its Inspector (ThemeUssStaleTests fails while this file is stale).
    The theme's tokens on the app root ThemeController marks: one sheet, every look a root class; every screen inherits them. */
 
@@ -327,14 +328,6 @@
     --ts-point-marker-radius: 14px;
     /* U-CL K9a (AT-186): the Point marker's white ring; was PageTokens.uss' own */
     --ts-point-marker-ring: 2px;
-    /* U-CL K9a (AT-186): the Point marker's link badge; was PageTokens.uss' own */
-    --ts-point-marker-badge: 14px;
-    /* U-CL K9a (AT-186): the link badge's corner; was PageTokens.uss' own */
-    --ts-point-marker-badge-radius: 7px;
-    /* U-CL K9a (AT-186): the link badge's icon; was PageTokens.uss' own */
-    --ts-point-marker-badge-icon: 10px;
-    /* U-CL K9a (AT-186): the link badge's shift; was PageTokens.uss' own */
-    --ts-point-marker-badge-shift: -5px;
     /* U-CL K9a (AT-186): the dock's grab zone (TsSheet, MD-264); was SheetTokens.uss' own */
     --ts-dock-grab-zone: 12px;
     /* U-CL K9a (AT-186): the dock's room under the grab zone (MD-650); was SheetTokens.uss' own */
@@ -1788,10 +1781,6 @@
     --ts-point-marker: 28px;
     --ts-point-marker-radius: 14px;
     --ts-point-marker-ring: 2px;
-    --ts-point-marker-badge: 14px;
-    --ts-point-marker-badge-radius: 7px;
-    --ts-point-marker-badge-icon: 10px;
-    --ts-point-marker-badge-shift: -5px;
     --ts-dock-grab-zone: 12px;
     --ts-dock-head-gap: 6px;
     --ts-dock-grabber-height: 4px;
@@ -2672,6 +2661,9 @@
     --ts-surf-category-7: rgb(119, 96, 182);
     --ts-surf-category-8: rgb(52, 119, 131);
     --ts-surf-category-ink: rgb(255, 255, 255);
+    --ts-surf-category-chosen: rgb(30, 58, 138);
+    --ts-surf-category-glow-size: 3px;
+    --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 2px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2757,6 +2749,7 @@
     --ts-navbar-hi-size: 48;
     --ts-surf-glass-a: 0.7;
     --ts-surf-category-tint: 0.45;
+    --ts-surf-category-glow-alpha: 0.45;
     --ts-chosen-blur-alpha: 0.45;
 }
 
@@ -2850,6 +2843,9 @@
     --ts-surf-category-7: rgb(119, 96, 182);
     --ts-surf-category-8: rgb(52, 119, 131);
     --ts-surf-category-ink: rgb(255, 255, 255);
+    --ts-surf-category-chosen: rgb(30, 58, 138);
+    --ts-surf-category-glow-size: 3px;
+    --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 1.5px;
     --ts-chosen-blur-size: 3px;
     --ts-chosen-blur-down: 2px;
@@ -2936,6 +2932,7 @@
     --ts-navbar-hi-size: 48;
     --ts-surf-glass-a: 0.88;
     --ts-surf-category-tint: 0.45;
+    --ts-surf-category-glow-alpha: 0.45;
     --ts-chosen-blur-alpha: 0.45;
 }
 
@@ -3114,6 +3111,9 @@
     --ts-surf-category-7: rgb(119, 96, 182);
     --ts-surf-category-8: rgb(52, 119, 131);
     --ts-surf-category-ink: rgb(255, 255, 255);
+    --ts-surf-category-chosen: rgb(30, 58, 138);
+    --ts-surf-category-glow-size: 3px;
+    --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 2px;
     --ts-hand-normal: 1.6px;
     --ts-hand-nested: 1.3px;
@@ -3223,6 +3223,7 @@
     --ts-hand-corner-jitter: 0.25;
     --ts-surf-glass-a: 0.6;
     --ts-surf-category-tint: 0.45;
+    --ts-surf-category-glow-alpha: 0.45;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
@@ -3379,6 +3380,9 @@
     --ts-surf-category-7: rgb(119, 96, 182);
     --ts-surf-category-8: rgb(52, 119, 131);
     --ts-surf-category-ink: rgb(255, 255, 255);
+    --ts-surf-category-chosen: rgb(30, 58, 138);
+    --ts-surf-category-glow-size: 3px;
+    --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 1.5px;
     --ts-hand-normal: 1.6px;
     --ts-hand-nested: 1.3px;
@@ -3492,6 +3496,7 @@
     --ts-hand-corner-jitter: 0.25;
     --ts-surf-glass-a: 0.88;
     --ts-surf-category-tint: 0.45;
+    --ts-surf-category-glow-alpha: 0.45;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {
