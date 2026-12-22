@@ -51,6 +51,9 @@ As duas barras de baixo (principal e do cartão) e o caminho no topo das página
 - **Editor:** 1.2.6 › The path (só leitura)
 - **Dados:** só em memória, nunca gravado
 - **Prova:** print ao lado deste; `AppPathSceneTests`
+- **Feito (22 Dez, confirmado):** `PathCrumbFitRule.ShownFrom = 3`; na página de item o tipo · data vai na 1.ª linha do painel (MD-572) e, só no ecrã inteiro, na linha de baixo da barra (`TsTopBar.Spare`).
+
+**Decidido 22 Dez:** os resultados do Find entram no caminho como um tipo novo de página, «results» (U-KIT-SCAN F18). Constrói-se com o domínio da Pesquisa, mais tarde.
 
 ### Notas
 

@@ -1,4 +1,5 @@
 # Contentor no mundo · plano completo (v1)
+Estado: v1 feito (U-WC4); **v2 em planeamento (§11, 22 Dez)**
 Ler com `_estudos.md` (estudos e racional). Decisões: `design_review/decisions/wall-panel.md` (WP), `ontap.md` (OT), `app-tab.md` (AT). Plano Unity antigo: `_6.15/plans/WC_world_container_plano.md` (W0-W10; este doc substitui a sua secção «Editor e dados» e a ordem W4-W10). Confirmado 07 dez: construir por esta ordem; On tap a seguir (Lab ~50 %, testes mínimos; Unity 100 %, telemóvel vertical primeiro).
 
 ## 1. Big picture
@@ -232,3 +233,29 @@ _6.9_M3_Wall_Kit/_compile_check/export_lab_world.js ~ regex para D.app.world
 - **D7 · Onde fica a definição:** nó novo 1.2.11 «In the world» (WP-67) vs proposta WCL de pôr na 1.2.4 Components. **Recomendado: 1.2.11** (é regra + classes + guiar, não um componente visual; a entrada no índice custa pouco).
 - **D8 · Um painel por lugar:** com o On tap aberto, «Parede» no cartão (WP-62) ou o Sobre a ir para a parede troca o conteúdo **no mesmo contentor** (mesma âncora, mesmo lado, mesma linha; o On tap sai, o cartão entra), nunca dois contentores no mesmo lugar; lugares diferentes: abrir um fecha o outro (a escada tem um só «painel aberto», WP-48). **Recomendado: assim.**
 - Decidido, não se pergunta: definido na tab App, parede só alteração, cliente › parede › App › código (WP-67) · encolher até ao piso (WP-68) · 390 px, escala única, teto 30° (WP-40..44) · linha centro → centro por trás (WP-59, OT-59) · escada e faixa (WP-48/49) · gestos (WP-06/28) · esconder (WP-54) · peças laterais como obstáculo (WP-64) · teto pela faixa (WP-63) · edge chevron, brilhos, 2→4 m (AT-34..43) · células por cliente com «Own · Reset» (WP-38/65).
+
+## 11. v2 · o mundo inteiro (22 Dez): um esqueleto para tudo o que vai à parede
+**Ordem dele (22 Dez):** não se constroem páginas soltas no mundo (World page da Média, pousar, parede perdida, jogo de encaixe). Primeiro o contentor no mundo completo, com páginas de demo simples mas realistas na tab App; depois os clientes só o chamam. A Média bloco C (§14–17) e a pílula «na parede» esperam por isto.
+
+### Plano por rondas (por esta ordem)
+| # | Ronda | Faz | Prova no fim | Estado |
+|---|---|---|---|---|
+| 1 | U-WC2-PLAN (L, só plano; líder Opus) | junta este §11 + MD-188/189/195/226/227/233/234/250/270/276/321/325/332 + `_estudos.md` + Lab «Safe standing spots» num plano das 5 dimensões (design · código · Editor · dados · settings), com a hierarquia, os clientes e as demos | este doc, secções novas por peça | por lançar |
+| 2 | U-WC2-STUDY (skill `design-study`) | maquetas: página no mundo (igual para todos os tipos), ajudas de encaixe, «chega-te para trás / para o lado», parede perdida, fundo do ecrã inteiro, «impressora» | folha na página de revisão | depois da 1 |
+| 3+ | rondas de build | por fatias (motor primeiro: hierarquia + encaixe + parede perdida; depois a pele; depois os clientes) | prints 4 looks + testes | depois do teu OK à 2 |
+
+### Decisões em vigor (as de antes, confirmadas, e as de 22 Dez)
+- **Hierarquia** (MD-188/189, rec. de 12 Dez, falta o teu OK na U-WC2-PLAN): parede no mundo › zonas › lugares (POIs) › peças (On tap, blocos, média pousada, Azu); cada pai decide que filhos se veem em cada estado (repouso, On tap, dentro, a pousar, parede a animar, perdida). O contentor de hoje (§1–10) passa a ser o nível «peça».
+- **Página no mundo = a mesma para todos os tipos** (MD-226/229/249): mesma cabeça, barra de itens e painel; muda só o verbo de cada tipo (MD-216/230: foto/vídeo/áudio/então-e-agora = encaixar; 3D = flutuar sobre um anel; 360 = janela; animação = por cima/passar). O cliente só entrega dados.
+- **Ajudas de encaixe completas, já no contentor** (22 Dez): contorno dourado, seta para o sítio, guia de borda quando o sítio sai do ecrã, encaixe sozinho a ~10 % à vista, flash + cantos + vibração leve (MD-121/124/250). Os jogos («Put it in place») **não fazem ajudas próprias**: só desligam algumas, conforme a dificuldade (opção do contentor).
+- **Ajudas de posição do visitante** (22 Dez, novo): além de apontar o telemóvel, o contentor diz ao visitante onde se pôr: «chega-te para trás», «um passo para a direita»… Cada peça pode ter uma distância ideal (ex.: uma foto grande de Lisboa a ~6 m, a Praça do Comércio a ~2 m). Base: os «Safe standing spots» do Lab (`D.wall.spots`, `tooCloseM`).
+- **Editor do developer** (22 Dez, novo): definir com facilidade os cantos da imagem na parede, pontos de ancoragem de um modelo 3D e a posição/distância ideal do visitante. Desenho do editor na U-WC2-PLAN (hoje só existem `w:` + `WorldShowFrameRule`, MD-180, MD-332).
+- **See through** (22 Dez): ao vivo usa a câmara, com a imagem a encaixar sozinha no seu sítio da parede; offline usa a foto da parede. Só os itens que encaixam na parede o têm (foto, então e agora, animação; MD-230); vídeo, áudio, 3D e 360 não.
+- **Parede perdida** (MD-234, o mais novo, ganha ao texto velho do `_media.md` §17): fora da parede ≥ 1 s as peças esvaem-se em 300 ms e ficam ancoradas; ≥ 4 s uma pergunta: «You're not pointing at the wall.» / «Turn back to the wall and don't miss a thing. Or do you want to see it all on screen?» [See it on screen] [Continue on the wall]. Nunca salta sozinho.
+- **Festa do encaixe dourada no Premium** (selo + faíscas): exceção escrita à regra do dourado (22 Dez; `_app-tab.md`).
+- **Peças da parede inertes** (22 Dez, novo): enquanto o visitante mexe numa peça sobre a parede, os marcadores e pontos de toque da parede ficam inertes. Estado gerido pelo contentor (pai), não por cada página.
+- **Fundo quando a imagem encolhe no ecrã inteiro** (22 Dez, por estudar na U-WC2-STUDY): opções (a) a própria imagem desfocada a encher (MD-321, já usada no palco) ou (b) transparente, a câmara atrás com os marcadores da parede inertes («sensação RA»). Rec.: (b) ao vivo, (a) offline.
+- **«Impressora»** (MD-195/325): ao rolar o painel, a imagem sai inclinada do bordo de cima da doca, voa e pousa no seu sítio (ou flutua); no máximo 3; rolar para trás devolve-a. Precisa de `WorldFlyRule`.
+- **Pontos dentro de um item** (22 Dez): ficam na peça do kit `TsPointLayer` (o ponto fora do recorte espera na borda e toca-se). Tratar o item como um mundo próprio com ajudas para o mover: **não** (complexidade sem ganho). Se for preciso, mais tarde: tocar num ponto na borda leva a imagem até ele (uma opção do `TsPointLayer`).
+- **Anel dourado do tipo «na parede» no Playful** (pergunta da FIX-C): decide-se aqui, com as peças da parede todas juntas.
+- **Mais tarde, por esta ordem** (22 Dez): Compose (é do Álbum, MD-78) e o jogo de encaixe (Jogos) só depois do contentor v2 estar feito.

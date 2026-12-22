@@ -12,15 +12,17 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` F1–F20 (motion.md, state.md, domains.md).
 | Ronda | O quê | Estado |
 |---|---|---|
-| U-KIT-MOTION-1 | F3 uma só porta de movimento em todas as peças (Reduce Motion/Calm de `MotionRule`), F4 Calm mantém as transições, F5 `TsScroll.ScrollTo`, F7 toques sem som/pressão ganham a base do toque, F11 toque de seleção | plano feito (`TestEvidence/rounds/U-KIT-MOTION-1/plan.md`), espera o teu sim; folha só para F7/F11 |
-| U-KIT-PAGE | F1 página abre a partir do botão e volta a ele (já existe `OpenFromOrigin`/`CloseToOrigin`), F2 `PathPage`: o esqueleto dá o estado ao router (rec. opção B de state.md) | precisa do teu sim (L) |
+| U-KIT-MOTION-1 | F3 uma só porta de movimento em todas as peças (Reduce Motion/Calm de `MotionRule`), F4 Calm mantém as transições, F5 `TsScroll.ScrollTo`, F7 toques sem som/pressão ganham a base do toque, F11 toque de seleção | **a construir** (o teu sim 22 Dez; Q1–Q3 pelas recomendações; o volume dos efeitos fica num só sítio, `UiCueService.Play`, para a U-SET1 lhe juntar o volume do visitante) |
+| U-KIT-PAGE | F1 página abre a partir do botão e volta a ele (já existe `OpenFromOrigin`/`CloseToOrigin`), F2 `PathPage`: ao voltar a uma página ela aparece como a deixaste (scroll, secção aberta, ponto escolhido…); hoje cada página guarda isso à mão, passa a ser o esqueleto a fazê-lo por omissão (rec. opção B de state.md) | explicada 22 Dez; espera o teu sim (L) |
+| U-KIT-ITEM | esqueleto do item no kit (22 Dez): ecrã inteiro (comandos somem ao fim de 2 s, fica o ⌃), painel de descrição com 3 paragens e a subir por cima do item, listas que tocam dentro da página (Animate), pontos; sai de `MediaItemPage`/`MediaItemPanel`/`FullViewRule` (`_media.md` §6, §12, §15) | plano primeiro (L), depois da U-KIT-PAGE |
+| U-KIT-MAP (só docs) | uma secção por subdomínio do kit que hoje não tem (22 Dez): movimento e efeitos (1.2.7), som e vibração (1.4), esqueletos de página (1.2.6), caminho e router, kit da média (1.2.9), com as 5 dimensões cada (design · código · Editor · dados · settings) e ligações para `world-container/_world-container.md` e `settings/_settings.md` | eu (Arquiteto), a seguir |
 | U-KIT-ENTER | F6 grelha/lista a entrar, F8 painéis com entrada/saída, F9 carrossel, F10 sons sem quem os chame | folhas F6, F9 |
 | U-KIT-GUARD | F13 kit.md diz o que cada peça traz, F14 kit_lint vê `ts-*` disfarçados, F20 conjuntos montados à mão → peça (C1–C6) + teste de composição repetida | depois das anteriores |
-| Por domínio | F15 world-container no kit, F16 → U-SETTINGS, F17 WallTime, F18 Find, F19 Cartão (rondas de área) | nas rondas de cada domínio |
+| Por domínio | F15 world-container → v2 (`world-container/_world-container.md` §11), F16 → U-SETTINGS (`settings/_settings.md`), F17 WallTime, F18 Find, F19 Cartão (rondas de área) | nas rondas de cada domínio |
 
 ## Regras de todos os ecrãs
 - **Cinco níveis:** 1 superfícies · 2 linhas e luz · 3 elementos · 4 componentes · 5 páginas. Só os níveis 1 e 2 têm valores de aspeto; os outros escolhem (AT-272).
-- **Dourado** só em três sítios: CTA, Guia e a indicação do caminho para um lugar (AT-217).
+- **Dourado** só em três sítios: CTA, Guia e a indicação do caminho para um lugar (AT-217). Exceções escritas: a moldura do escolhido (abaixo) e a festa do encaixe no Premium, selo + faíscas, 1 s (22 Dez).
 - **Acento** (o que está escolhido): azul nos dois claros; marfim `#E2D8C6` no Premium escuro; azul-céu `#93B5EE` no Playful escuro (AT-253).
 - **Cores dos grupos** (About, Media, Stories…) têm uma só casa, no tema; iguais na barra, no balão e nos botões (AT-269).
 - **Cores de categoria** (21 Dez): uma paleta global de 8 cores com a maior distância de cor entre elas, para numerar e distinguir coisas (primeiro uso: os pontos da Média); os valores do modo claro valem nos 4 looks; texto sempre branco; cada cor o mais clara e suave que o contraste do texto deixa. Casa: nível 1 do tema (`--ts-surf-category-1..8`, valores em `valores.md`); escolhida a paleta B (21 Dez). O número é a identidade (para daltónicos a cor só ajuda). Disco com aro branco nos 4 looks.
@@ -30,6 +32,7 @@ Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` 
 - **Texto** a 5:1 ou mais contra o seu próprio fundo, botões, ícones e formas a 3:1, nos 4 looks e nas duas paredes de teste: normal e interior escuro (AT-264, KIT-FIX).
 - **Uma peça por função.** Variante sem uso sai (AT-261).
 - **Combinação repetida = peça do kit** (21 Dez): peças do kit combinadas da mesma maneira em 2 sítios ou mais (ex.: o ponto escolhido = número + moldura + número ao lado, na foto, 3D e 360) passam a ser uma peça do nível 4, com a regra de posição no kit; o domínio só a chama.
+- **Ponto escolhido: moldura por omissão, o cliente pode pedir a sua** (22 Dez): `TsPointLayer` mostra a moldura dourada por omissão; o cliente passa uma opção (sem moldura) e recebe o ponto escolhido para o realçar ele mesmo. No 3D o realce é pintar a sub-parte do modelo com uma cor suave e transparente, que vem de um token do kit (nunca um valor do domínio). Uma só opção na peça e um só token; a peça nunca sabe o que é um modelo 3D.
 - **Página nova ou esqueleto novo:** segue a skill `page-build` (esqueleto do kit primeiro, maiores peças, movimento/som/vibração do kit, caminho e estado pelo router, settings, Editor, dados, prints).
 - **Desfazer / refazer** (21 Dez): só onde se edita: no runtime, as páginas que criam (Compose e afins), com um padrão partilhado do kit; no Editor offline, o do Editor (`DocumentHistory`). Nunca nas páginas de ver.
 - Código das peças: `Framework/Services/Runtime/Ui/Components/`. Valores: `Theme.default.asset`. O Editor passa a 1.2.1 a 1.2.10 pela ordem dos níveis (AT-270); os números aqui já são os novos.

@@ -9,8 +9,8 @@ A galeria de um lugar, a página de cada item e as suas versões na parede.
 |---|---|---|---|
 | A · Galeria | §1–5 | 63 ✓ · 2 n/a (`feature_check.py media 1-5`) | ✓ fechado (9d91bff) |
 | B · Item | §6–13 | 77 ✓ · 16 ~ · 17 ✗ · 1 n/a | planear a seguir ao A: escolhas do visitante (Settings), continuar/capa, planta do 360, cor por ponto |
-| C · Parede | §14–17 | §15 ✓; §14, 16, 17 ✗ (World page da média não existe; `U-MD-C-AUDIT/gaps.md` M1–M8) | planear World page (L, 3 fatias) depois das tuas respostas Q1–Q7 |
-| D · Animate | §18–19 | regras + Editor ✓; página, parede a tocar, dados ✗ (`U-MD-D-AUDIT/gaps.md` G-D1–D7) | dados de rascunho (S) → `AnimatePage` (M); cor por decidir (Q1) (leva as luzes e a cor da família Animate do §12) |
+| C · Parede | §14–17 | §15 ✓; §14, 16, 17 ✗ (World page da média não existe; `U-MD-C-AUDIT/gaps.md` M1–M8) | **espera o contentor no mundo v2** (22 Dez: sem páginas soltas no mundo; `world-container/_world-container.md` §11); Q1 selo sim, Q2 = MD-234, Q5/Q6 resolvidas lá |
+| D · Animate | §18–19 | regras + Editor ✓; página, parede a tocar, dados ✗ (`U-MD-D-AUDIT/gaps.md` G-D1–D7) | **mais tarde** (22 Dez: depois dos blocos A–C); o botão Animate dentro da página já existe (§12); a página Animate (§18) usa o esqueleto da galeria |
 | E · Entradas e Guia | §20–25 | §22, 23, 25 ✓ (prints 4 looks); §20, 21, 24 ✗/~ (`U-MD-E-AUDIT/gaps.md` G-E1–E6) | pílula «na parede» no About (S), leitura sozinha (M); §21 é do Guia, §24 da Guidance |
 | Parede inteira | §26 | por auditar | no fim do domínio |
 
@@ -100,6 +100,8 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 **Decidido 21 Dez:** vídeo alto e áudio no print final dos 4 looks (M3, feito).
 
+**Decidido 22 Dez (confirma MD-681/141/244):** quem escolhe o que vai para os retângulos grandes é o developer: o mosaico grande é o primeiro item com estrela (Editor 5.1 › Highlight ☆), de qualquer tipo; sem estrela, o primeiro da lista. A pré-visualização «Best of» do cartão não é outra lista: é o bloco Media do cartão (`GalleryBlockView`) e lê **a mesma regra** (`MediaHighlightsRule`), 1 grande + 2. Uma regra, duas vistas; as 5 dimensões: design = §1 e §25, código = `MediaHighlightsRule`, Editor = 5.1 › Highlight, dados = `highlight` no registo do item, settings = nenhuma.
+
 **Por decidir:** nada.
 
 ### Notas
@@ -139,9 +141,11 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Settings:** — (o filtro nunca se guarda)
 - **Prints:** maqueta `screens/filtros.jpg`, `screens/filtros-looks.jpg` | Unity PL PD PlL PlD `unity/md-02.jpg`, `unity/md-02b.jpg`.
 
+**Decidido 22 Dez:** a 320 no Playful as datas dos períodos ficam a 4 pt umas das outras: aceite como está.
+
 **Decidido 21 Dez:** o painel aberto é o vidro único do look, sem segunda superfície (Q1); a segunda linha fica fechada por omissão, com um print dela aberta (Q7); o ponto do período escolhido: um só token, decidido no print final (Q5); o Segmented compacto do Playful fica sem traço à mão (Q4). A linha de acento no topo da 2.ª linha (MD-483) sai: segue o print.
 
-**Por decidir:** Q5 (o tamanho do ponto escolhido) — ver no print `unity/md-02b.jpg`.
+**Por decidir:** Q5 (o tamanho do ponto escolhido) — print e explicação na página de revisão (secção «Para decidir com print»).
 
 ### Notas
 
@@ -177,7 +181,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 **Decidido 21 Dez:** o ano da parede usa a face do acento, como está (Q3). M1 (faixa «Undated» no fim) e M2 (o fio no `TsPeriodHead` do kit) feitos.
 
-**Por decidir:** a maqueta mostra as teclas dos períodos não acesos sem moldura (só o ano a negro); o Unity põe moldura em todas. Recomendação: ficar como está até decidires.
+**Por decidir:** a maqueta mostra as teclas dos períodos não acesos sem moldura (só o ano a negro); o Unity põe moldura em todas. Rec.: seguir a maqueta. Prints lado a lado na página de revisão (secção «Para decidir com print»).
 
 ### Notas
 
@@ -288,6 +292,8 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Settings:** velocidade, legendas, ecrã ou parede e rodar com o telemóvel: chaves `visitor.view.*` do registo único de escolhas (Settings), a página lê «valor do visitante ?? omissão da app»; por registar (M1).
 
 **Decidido 21 Dez:** a barra de comandos ocupa a largura toda, mesmo só com 1 botão (Q2). Barra de topo: o caminho aparece a partir do 3.º nível, contando desde «Home» (Q1); tipo · data só no painel. **Bloco do item** (esqueleto de todas as páginas de item): um só painel de vidro com o palco e os comandos, sem painel intermédio (um contentor que só arruma não pinta nada); a barra dos comandos do item afundada; os botões com o vidro normal; escolhida a **a1** (folha `b1_options_a`, 21 Dez): sem painel à volta dos comandos, o andar do item afundado, os botões base no vidro. Botões sem etiqueta (regra do kit, `_app-tab.md`). As escolhas do visitante pertencem ao dono global das definições, a Média só lê e escreve chaves (M1). Tempos só ao arrastar (MD-586).
+
+**Decidido 22 Dez (esqueleto do item):** o comportamento da página de item é do **esqueleto do kit**, nunca de cada página: ecrã inteiro (o item expande-se na mesma página; os comandos ficam 2 s e somem, fica só o ⌃; MD-72/286), as paragens do painel de descrição (pega em cima, 3 paragens repartido · em cima · em baixo, deslizar para cima abre, o painel pode subir por cima do item e dos comandos; MD-43/71/96 — hoje só 2 paragens, na página da Média) e as listas que tocam dentro da página (Animate, §12). Hoje vivem em `MediaItemPage`/`MediaItemPanel` + `FullViewRule`: passam para o kit na ronda **U-KIT-ITEM** (`_app-tab.md`, plano por rondas); a Média só entrega dados.
 
 **Por decidir:** nada.
 
@@ -511,7 +517,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Dados:** `animation`
 - **Settings:** —
 
-**Decidido 21 Dez:** nada novo.
+**Decidido 22 Dez (confirma MD-139/153/154):** o botão Animate **não abre página**: a página fica como está, rola sozinha até «Watch it come alive», toca a primeira e abre a sua linha (⌄) com a descrição; o visitante toca na seguinte. É uma funcionalidade dentro da página, como os pontos numerados; passa para o esqueleto do item no kit (U-KIT-ITEM, §6).
 
 **Por decidir:**
 - Q6 · Luzes da animação: bloco D (Animate). Recomendo manter lá.
@@ -592,6 +598,8 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 ### Notas
 
 ## 16. Pousar na parede
+**22 Dez:** §14–17 fazem-se pelo contentor no mundo v2 (`world-container/_world-container.md` §11); aqui só fica o que a Média entrega.
+
 ![agora](screens/md-26-lay-on-wall.jpg)
 
 - **Fica:** encaixa sozinho quando cerca de 10 % da zona está à vista (MD-121). Premium: selo dourado que se desenha. Playful: confetes e «Yes!».
@@ -603,13 +611,13 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Prova:** print ao lado deste; `CelebrateEffectTests`
 
 ### Notas
-> PERGUNTA: o selo e as faíscas do Premium são dourados, e a regra só deixa o dourado para CTA, Guia e caminho. Recomendo aceitar como exceção escrita: é uma recompensa rara e dura 1 s.
+**Decidido 22 Dez:** o selo e as faíscas dourados do Premium são exceção escrita à regra do dourado (`_app-tab.md`).
 
 ## 17. Peça ao lado ou parede perdida
 ![agora](screens/md-31-wall-lost.jpg)
 
 - **Fica:** a peça fora da vista tem uma seta no bordo com o nome e o ano.
-- **Comporta-se:** parede perdida: as peças esvaem-se ao fim de 1 s e o texto continua a ler-se; aviso «Point at the wall to see it there». Ao reencontrar, voltam. Nunca salta sozinho para o ecrã.
+- **Comporta-se:** parede perdida (MD-234, 22 Dez: ganha ao texto velho): ≥ 1 s as peças esvaem-se em 300 ms e ficam ancoradas; ≥ 4 s uma pergunta «You're not pointing at the wall.» / «Turn back to the wall and don't miss a thing. Or do you want to see it all on screen?» [See it on screen] [Continue on the wall]. Ao reencontrar, voltam em 300 ms. Nunca salta sozinho para o ecrã.
 - **Peças:** `EdgeIndicatorView`, `TsNotice`.
 - **Código:** `Wall/Runtime/Rules/World/`
 - **Editor:** 1.2.8 › Guiding to the place
@@ -629,8 +637,9 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Dados:** `animation`
 - **Prova:** print ao lado deste; `MediaItemPageSceneTests`
 
+**Decidido 22 Dez:** a página Animate é a única página própria das animações: a galeria com o conjunto Animate (MD-255), no **mesmo esqueleto da galeria** (`MediaGalleryPage`), com os seus filtros (grupo «Wall · Pictures · 3D», «Any time» só com mais de 6; MD-265). Faz-se **mais tarde**, depois dos blocos A–C. As perguntas da auditoria D (cor tijolo/magenta, entrada só com animações, pílula da hora…) ficam para essa altura.
+
 ### Notas
-> PERGUNTA: só existe como página própria se o Animate estiver na barra do cartão (Nav bar §1).
 
 ## 19. Animação a tocar na parede
 ![agora](screens/md-29-wall-playing.jpg)
