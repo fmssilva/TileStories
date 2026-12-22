@@ -11,7 +11,7 @@ Called by ctx.py, never alone; Python 3 standard library only; every card is bui
                                 header line, line 1 at most LEAF_WORDS words
 Lines: a file = its header's first sentence, at most LEAF_WORDS words; a folder = its registry row (tools/notes/<Domain>.tsv):
 what it holds + what does not go there, within ctx.word_limit (the table of 10-structure §0). Over a card's budget the
-tool says so and exits 1: the node is too big (split it), it is never cut silently.
+tool warns (exit 0) with the biggest cards: the content is never cut.
 """
 
 import fnmatch
@@ -828,80 +828,17 @@ def card_prints(m, parts):
     return {"card:" + k: sha(v) for k, v in parts if card_source(m, k)}
 
 
-FIXED = ("L0", "rules", "kit", "app-tab rules")  # cards never cut: the project, the rules, the kit card and its rules
-CUT_FLOOR = 600  # a cut card keeps at least this many bytes: its head and first lines
-
-
 def nbytes(text):
     return len(C.ascii_text(text).encode("ascii", "replace"))
 
 
-def card_limit(key):
-    return BUDGET["kit"] if key.startswith("kit parts") else BUDGET["L2"]
-
-
-def cut_card(m, key, text, limit, filt=None):
-    """A card cut to `limit` bytes, never silently: an Editor node to its groups first, then whole lines off its end
-    with a line saying how many and where the full card is."""
-    if nbytes(text) <= limit:
-        return text
-    if key.startswith("ed:") and not filt:
-        text = card_editor(m, key[3:], None, top_only=True)
-        if nbytes(text) <= limit:
-            return text
-    if key.startswith("kit parts"):  # a part keeps its file and what it is; its options and demo pages go first
-        text = "\n".join(x for x in text.split("\n") if not x.startswith(("- options:", "- demo pages:"))) + "\n"
-        if nbytes(text) <= limit:
-            return text
-    full = "`ctx.py --level L2 %s`" % key if ":" in key else "`ctx.py --level L2 kit:<Part>`" if "kit" in key else \
-        "`ctx.py --level L2 code:<file>`"
-    lines, keep = text.rstrip("\n").split("\n"), []
-    for i, line in enumerate(lines):
-        foot = "- (cut: %d more lines over this card's %d bytes; in full: %s)" % (len(lines) - i, limit, full)
-        if nbytes("\n".join(keep + [line, foot])) > limit and i >= 3:  # a card keeps its head and first line
-            return "\n".join(keep + [foot]) + "\n"
-        keep.append(line)
-    return text
-
-
-CUT_ORDER = ("ed:", "data:", "set:", "code:", "test fixtures", "planned", "kit parts in Paths", "kit parts")
-
-
-def cut_rank(key):
-    """Which cards a pack over budget cuts first: the Editor nodes (they fold to their groups), the pack's own kit
-    parts last."""
-    return next((i for i, k in enumerate(CUT_ORDER) if key == k or (k.endswith(":") and key.startswith(k))), 0)
-
-
-def fit_parts(m, parts, ids, budget, fixed_bytes):
-    """Cuts each card over its own limit, then the biggest cut-able cards until the whole file fits `budget`
-    (`fixed_bytes`: the head and the foot); returns the parts and {key: bytes before the cut}."""
-    filt = lambda k: ids.get(k)
-    cut, out = {}, []
-    for k, v in parts:
-        if k in FIXED or k.startswith("L1 "):
-            out.append([k, v])
-            continue
-        w = cut_card(m, k, v, card_limit(k), filt(k))
-        if w != v:
-            cut[k] = nbytes(v)
-        out.append([k, w])
-    stuck = set()
-    total = lambda: fixed_bytes + sum(nbytes(v) + 1 for _, v in out)
-    while total() > budget:
-        movable = [p for p in out if p[0] not in FIXED and not p[0].startswith("L1 ") and p[0] not in stuck
-                   and nbytes(p[1]) > CUT_FLOOR]
-        if not movable:
-            break
-        p = min(movable, key=lambda p: (cut_rank(p[0]), -nbytes(p[1])))
-        before = nbytes(p[1])
-        w = cut_card(m, p[0], p[1], max(CUT_FLOOR, before - (total() - budget)), filt(p[0]))  # only what is over
-        if nbytes(w) >= before:
-            stuck.add(p[0])
-            continue
-        cut.setdefault(p[0], nbytes(dict(parts)[p[0]]))
-        p[1] = w
-    return [tuple(p) for p in out], cut
+def size_warning(parts, total, budget):
+    """A warning line, never a cut: the round file against its budget and the 3 biggest cards."""
+    if total <= budget:
+        return ""
+    top = sorted(((nbytes(v), k) for k, v in parts), reverse=True)[:3]
+    return ": WARNING over budget by %d, nothing cut; biggest cards: %s" % (
+        total - budget, ", ".join("%s %d" % (k.replace("TileStories/Assets/", ""), n) for n, k in top))
 
 
 def round_context(m, rid, out=None):
@@ -919,26 +856,20 @@ def round_context(m, rid, out=None):
                 len(ids), len(missing), "".join("\n  - %s §%s %s `%s`" % x for x in missing))]
     budget = BUDGET["round"] + BUDGET["round_section"] * max(0, len([u for u in used if " S" in C.ascii_text(u)]) - 1)
     budget += nbytes(dict(parts).get("rules", ""))  # the rules block is always there: on top of the pack's budget
-    head_bytes = nbytes("\n".join(head)) + sum(len(k) + 20 for k, _ in parts) + 160  # the head, the sizes line, the foot
-    parts, cut = fit_parts(m, parts, ids, budget, head_bytes)
-    sizes = ", ".join("%s %d%s" % (k.replace("TileStories/Assets/", ""), nbytes(v),
-                                   " CUT from %d" % cut[k] if k in cut else "") for k, v in parts)
+    sizes = ", ".join("%s %d" % (k.replace("TileStories/Assets/", ""), nbytes(v)) for k, v in parts)
     body = "\n".join(head) + "\n- Bytes per card: " + sizes + "\n\n" + "\n".join(v for _, v in parts)
     body = C.ascii_text(body)
     total = len(body.encode("ascii", "replace"))
-    over = total > budget
+    warn = size_warning(parts, total, budget)
     body += "\n- Total %d bytes (budget %d: one section %d, each more %d, + the rules block)%s\n" % (
-        total, budget, BUDGET["round"], BUDGET["round_section"],
-        ": OVER even with every card cut, the pack names too much" if over else
-        (": %d card(s) cut to fit, each says where its full card is" % len(cut) if cut else ""))
+        total, budget, BUDGET["round"], BUDGET["round_section"], warn)
     dest = out or context_path(repo, rid)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="ascii", errors="replace", newline="\n") as f:
         f.write(body)
-    report = "ctx --round %s: wrote %s (%d bytes of %d; %d owners; %d unresolved; %d card(s) cut)%s\n" % (
-        stem, repo.rel(dest), total, budget, len(ids), len(missing), len(cut),
-        ": OVER, the pack names too much: name fewer owners or narrow them (`ed:<n>/<group>`)" if over else "")
-    return report, 1 if over else 0
+    report = "ctx --round %s: wrote %s (%d bytes of %d; %d owners; %d unresolved)%s\n" % (
+        stem, repo.rel(dest), total, budget, len(ids), len(missing), warn)
+    return report, 0
 
 
 def app_tab_rules(repo):
@@ -1141,6 +1072,6 @@ def level(m, args):
         raise LevelError("--level: L0, L1, L2 or kit")
     size = len(text.encode("utf-8"))
     over = size > budget
-    foot = "- %d bytes (budget %d)%s%s\n" % (size, budget, ": OVER, split the node" if over else "",
+    foot = "- %d bytes (budget %d)%s%s\n" % (size, budget, ": WARNING over budget, printed whole; consider splitting the node" if over else "",
                                              "; folders without a registry row: " + ", ".join(missing) if missing else "")
-    return text + "\n" + foot, 1 if over or missing else 0
+    return text + "\n" + foot, 1 if missing else 0

@@ -961,8 +961,8 @@ class RoundContextTune(LevelsCase):
             write(self.root, "Planted.cs", "".join("// header %d\n" % i for i in range(lines)) + "public class A { }\n")
             self.assertEqual(len(comments_check.stray_comments(path)), stray, lines)
 
-    def test_an_over_budget_card_is_cut_and_says_so_and_a_pack_still_over_exits_1(self):
-        write(self.root, "proj_guides/domains/time/_time.md", CLEAN_DOC.replace("3.1.4 › Stops", "3.1.4"))
+    def test_an_over_budget_context_keeps_every_card_whole_and_only_warns(self):
+        write(self.root, "proj_guides/domains/time/_time.md", CLEAN_DOC.replace("3.1.4 \u203a Stops", "3.1.4"))
         import ctx_levels
         old = dict(ctx_levels.BUDGET)
         try:
@@ -970,31 +970,20 @@ class RoundContextTune(LevelsCase):
             full = self.read_context()
             self.assertIn("- The time loupe [group, later] -- Another age", full)
             ctx_levels.BUDGET["L2"] = 150
+            ctx_levels.BUDGET["round"] = 3000
             text, code = self.run_ctx("--round", "U-T")
             self.assertEqual(code, 0, text)
+            self.assertIn("WARNING over budget", text)
             got = self.read_context()
-            self.assertRegex(got, r"ed:3\.1\.4 \d+ CUT from \d+")
-            self.assertIn("more lines over this card's 150 bytes; in full: `ctx.py --level L2 ed:3.1.4`)", got)
-            self.assertIn("card(s) cut to fit", got)
-            # the cut card's print is the full card's: the cut alone never makes the context stale
+            self.assertEqual(got.count("CUT"), 0)
+            self.assertNotIn("more lines over this card", got)
+            self.assertIn("- The time loupe [group, later] -- Another age", got)
+            self.assertRegex(got, r"WARNING over budget by \d+, nothing cut; biggest cards: .+ \d+, .+ \d+")
             self.assertEqual(self.run_ctx("--round", "U-T", "--verify")[1], 0)
-            # an Editor node folds to its groups first, each with the id that shows it in full
-            index = json.loads(json.dumps(INDEX))
-            loupe = index["tabs"][2]["nodes"][0]["nodes"][0]["rows"][1]
-            loupe["rows"] += [{"id": "l%d" % i, "name": "Row %d" % i, "kind": "row", "status": "later",
-                               "help": "A long help line that the fold hides from the card."} for i in range(6)]
-            write(self.root, "proj_guides/_6.1_Editor_Index/EditorIndex.json", json.dumps(index))
-            m = ctx_levels.Model(ctx.Repo(self.root), ctx.Tree(ctx.Repo(self.root)), ctx.EditorIndex(ctx.Repo(self.root)))
-            folded = ctx_levels.card_editor(m, "3.1.4", None, top_only=True)
-            self.assertEqual(ctx_levels.cut_card(m, "ed:3.1.4", ctx_levels.card_editor(m, "3.1.4"),
-                                                 ctx_levels.nbytes(folded)), folded)
-            self.assertIn("- The time loupe [group, later] -- 7 rows (`ctx.py --level L2 ed:3.1.4/The time loupe`)", folded)
-            self.assertIn("cut to its groups: 7 rows not shown", folded)
-            ctx_levels.BUDGET["L2"], ctx_levels.BUDGET["round"] = old["L2"], 3000
-            text, code = self.run_ctx("--round", "U-T")
-            self.assertEqual(code, 1, text)
-            self.assertIn("OVER, the pack names too much", text)
-            self.assertIn("OVER even with every card cut", self.read_context())
+            ctx_levels.BUDGET["L0"] = 100
+            text, code = self.run_ctx("--level", "L0")
+            self.assertEqual(code, 0, text)
+            self.assertIn("WARNING over budget, printed whole", text)
         finally:
             ctx_levels.BUDGET.clear()
             ctx_levels.BUDGET.update(old)

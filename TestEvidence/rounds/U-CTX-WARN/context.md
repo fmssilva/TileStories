@@ -1,5 +1,5 @@
 # Context: U-CTX-WARN (generated: `python tools/ctx.py --round U-CTX-WARN`; never edit by hand)
-<!-- ctx-fingerprint {"pack": "806da2986ab5", "tools/ctx_spec.md#all": "0d993d92137c"} -->
+<!-- ctx-fingerprint {"pack": "806da2986ab5", "tools/ctx_spec.md#all": "89d303d767a7"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: none named with a section.
