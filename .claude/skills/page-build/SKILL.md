@@ -20,7 +20,8 @@ description: TileStories new page, new page skeleton or new mockup - the checkli
 | 4 | code | rules in pure classes (`*Rule`), the view only draws |
 | 5 | editor | every author choice has a row (skill `editor-rows`); nothing new to edit = written n/a |
 | 6 | data | author data in `places/<id>.json` schema; visitor memory only through the settings owner (one key registry) |
-| 7 | settings | visitor choices = keys of the global settings owner; the page only reads/writes keys |
+| 7 | settings | visitor choices = keys declared in the domain's `<D>Registrations` (U-SET1 registry, `settings/keys.md`), read/written only through `AppSettings`; no `DeviceStateStore` or prefs literal in the page (`settings_lint` is red otherwise) |
+| 7b | world | anything on the wall or in the world goes through the world container: `PlaceWorldGroup.Open`, `group.Lay(item, PlacingAids)` or the item skeleton in `PagePlace.World`; never a world-space panel of the page's own (`_world-container.md` §19; guard from U-WC2-1) |
 | 8 | proof | prints in the 4 looks + the 2 test walls (skill `visual-check`); `OneGlassCensusTests`, `CompositionTests`, `LayoutFit` green |
 
 ## 3. Mockup or design study
