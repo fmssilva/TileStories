@@ -308,7 +308,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 | Legenda sobre a imagem com CC; ligadas por omissão | ✓ | `item.captions`; IT acima | MD-591 |
 | O nome do capítulo aparece como título do painel, com o número, enquanto toca | ✓ | IT `AChaptersName_ShowsAsThePanelsTitle_WithItsNumber_WhileItPlays` (B1); a duração de 1 s não é medida | §7 |
 | Painel: «Video · today · 0:55», «CHAPTER 2 OF 4», título, texto | ✓ | print; «today» vem de `MediaWhenRule.HeadDate`, a confirmar | MD-554, 561 |
-| Ao voltar a um vídeo, áudio, animação ou visita 3D/360 deixados a meio: cartão de vidro sobre a média, nada toca até escolher «Continue» (principal) / «From the start» (tonal); só se parou depois de 5 s (ou 5 %) e antes de 95 %; acima de 95 % começa do início; posição por item na fatia `media` (`ts.media.resume.<id>`), limpa por «New visitor»; omissão da app em 1.2.12 › Item page › Ask to continue (Ask · Always go on · Always from the start) | ✗ | sem palavras em `Media.words.json`; só `MediaItemState.At` na sessão (M2) | MD-662, 646, 670 |
+| Ao voltar a um vídeo, áudio, animação ou visita 3D/360 deixados a meio: cartão de vidro sobre a média, nada toca até escolher «Continue» (principal) / «From the start» (tonal); só se parou depois de 5 s (ou 5 %) e antes de 95 %; acima de 95 % começa do início; posição por item na fatia `media` (`ts.media.resume.<id>`), limpa por «New visitor»; omissão da app em 1.2.9 › Item page › Ask to continue (Ask · Always go on · Always from the start) | ✗ | sem palavras em `Media.words.json`; só `MediaItemState.At` na sessão (M2) | MD-662, 646, 670 |
 | Capa por tipo: vídeo/animação = um momento (omissão 0:05) ou uma imagem; 3D/360 = a vista de entrada ou uma imagem; `preview` ganha `cover_at` (s); Editor 5.1 › Cover | ✗ | `MediaPreview` só tem `image, from, to` (M2) | MD-659, 670 |
 | «Começa em»: vídeo/animação/áudio = início · a capa · um momento (`start_at`); 3D/360 = a vista de entrada | ✗ | sem campo; Editor 5.1 › Starts at não existe (M2) | MD-661 |
 | Pré-visualização na galeria: vídeo/animação de–até 3–6 s sem som; 3D/360 volta lenta por omissão, ou um caminho de vistas (`preview.path[]`, «+ Add this view») ou uma imagem | ~ | `MediaPreview.from/to`, `VideoPreviewPool`; Editor «Preview» ✓; o caminho de vistas (`preview.path[]`) não existe | MD-660, 698 |
@@ -440,7 +440,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Peças:** `TsPointMarker`, `TsMiniPlan`, `TsIconButton`, `TsCommandRows`.
 - **Código:** `Framework/Media/Runtime/Page/Pieces/` (`PanoramaPiece`), `PanoramaGroupRule`, `PanoramaPlanRule`, `PanoramaGyroRule`
 - **Editor:** 5.1 › 360 view (Name · Group · Order · North) · (a fazer) On plan
-- **Dados:** `panorama`; (a fazer) `media.plans[]` e `panorama.on_plan`
+- **Dados:** `panorama`; `novo:media.plans[]` e `novo:panorama.on_plan`
 - **Settings:** «Plan» ligado e «rodar com o telemóvel» (`visitor.view.*`); posição do tour (`ts.media.resume.<id>`).
 
 **Decidido 21 Dez:** nada novo; a planta fica em duas fatias: botão + estado lembrado (depende de M1), depois dados + planta.
@@ -596,7 +596,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 - **Fica:** encaixa sozinho quando cerca de 10 % da zona está à vista (MD-121). Premium: selo dourado que se desenha. Playful: confetes e «Yes!».
 - **Comporta-se:** com Reduzir movimento, um brilho parado e «In place». Fora da parede, uma só pergunta: ver no ecrã ou continuar.
-- **Peças:** `CelebrateEffect`, `TsDialog`.
+- **Peças:** `CelebrateEffect`, `novo:TsDialog`.
 - **Código:** `Services/Runtime/Ui/Effects/Celebrate/`, `Wall`
 - **Editor:** 1.2.7 › Celebration · 1.2.8
 - **Dados:** `app/world.json › snap.visit.area`
@@ -702,7 +702,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 - **Fica:** uma mão mostra o gesto no próprio sítio; uma pílula conta e fecha sozinha.
 - **Comporta-se:** uma vez por visita e duas no total; nunca por cima de uma frase do Guia (MD-240).
-- **Peças:** `TsDemoHand`, `TsCountdownPill`.
+- **Peças:** `TsDemoHand`, `novo:TsCountdownPill`.
 - **Código:** ainda não existe; é do domínio Guidance
 - **Editor:** 7.4 Guidance
 - **Dados:** nada novo

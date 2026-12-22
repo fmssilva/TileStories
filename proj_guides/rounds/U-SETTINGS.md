@@ -20,10 +20,10 @@ Look: n/a (Settings page look comes later, with its mockup)
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | data | inventory: every visitor choice today, its store, key, reader, writer | file: TestEvidence/rounds/U-SETTINGS/inventory.md | table, all domains | open |
-| 2 | code | plan: owner, registry shape, save slices, guard, migration, build rounds (2-3 options where open + rec.) | file: TestEvidence/rounds/U-SETTINGS/plan.md | ≤ 3 pages | open |
-| 3 | editor | where the app's defaults are edited (Editor node), one row per key kind | file: TestEvidence/rounds/U-SETTINGS/plan.md | 1 section | open |
-| 4 | design | n/a | n/a: plan only, no look | — | open |
-| 5 | settings | the key list v1 with defaults and scopes | file: TestEvidence/rounds/U-SETTINGS/keys.md | table | open |
+| 1 | data | inventory: every visitor choice today, its store, key, reader, writer | file: TestEvidence/rounds/U-SETTINGS/inventory.md | table, all domains | done |
+| 2 | code | plan: owner, registry shape, save slices, guard, migration, build rounds (2-3 options where open + rec.) | file: TestEvidence/rounds/U-SETTINGS/plan.md | ≤ 3 pages | done |
+| 3 | editor | where the app's defaults are edited (Editor node), one row per key kind | file: TestEvidence/rounds/U-SETTINGS/plan.md | 1 section | done |
+| 4 | design | n/a | n/a: plan only, no look | — | done |
+| 5 | settings | the key list v1 with defaults and scopes | file: TestEvidence/rounds/U-SETTINGS/keys.md | table | done |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. Closed round → the file is deleted (git keeps it).
