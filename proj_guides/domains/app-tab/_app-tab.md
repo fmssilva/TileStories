@@ -24,7 +24,7 @@ Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` 
 | U-GLOBALS-S | achados S fora do Cartão: movimento pela porta (12, 19, 23, 28, 29), toques pelo `TsTap` (13, 17, 20), rolar (14, 30), `ZoomControlView` (26); cada ficheiro sai da baseline | M, Unity |
 | U-CL-CARD-1..3 | o Cartão (antiga U-CL-PROPAGATE, maior dívida): 1 movimento pela porta (3, deixa de vir dos dados da parede) + Back/scroll (4, 5, 11); 2 botões e toques do kit (6, 7, 10); 3 elementos → peças do kit + linhas de aspeto (8, 9, .uss) | L, Unity, depois da U-KIT-ITEM |
 | U-CL-FIND · U-CL-GUIDE · U-CL-WALL · U-CL-SHELL | resto da antiga U-CL-PROPAGATE por domínio: Find 16 (F18), Guia 22, Parede/On tap 24, 27, Tempo 28 (F17), entrada/Explore 29 + .uss | nas rondas de cada domínio, cada uma baixa a sua baseline |
-| U-HEALTH (substitui U-FULL-N) | `test-suite-review` + `code-health-review` com corrida FULL | depois da fila do Unity |
+| U-HEALTH (substitui U-FULL-N) | `test-suite-review` + `code-health-review` com corrida FULL; vigiar `MediaGallerySceneTests.Collapse_…VeilCloses…` (falhou 1 vez, U-MD-REDS); testes de contraste sobre vidro passam a ler os renders (`ThemePixelSet.SeenOverBackdrops`), não o `backgroundColor` | depois da fila do Unity |
 | Por domínio | F15 world-container → v2 (`world-container/_world-container.md` §11), F16 → U-SETTINGS (`settings/_settings.md`), F17 WallTime, F18 Find, F19 Cartão (rondas de área) | nas rondas de cada domínio |
 
 ## Regras de todos os ecrãs
