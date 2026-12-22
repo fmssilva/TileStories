@@ -81,10 +81,10 @@ namespace TileStories.Media
             Top = new VisualElement { name = "top" };
             Line = new VisualElement { name = "line" };
             Line.AddToClassList(Block + "__line");
-            Views = new TsSegmented(new[] { AppWords.Get("md_gal_grid"), AppWords.Get("md_gal_timeline") }, 0, "auto") { name = "views" };
+            Views = new TsSegmented(new[] { AppWords.Get("md_gal_grid"), AppWords.Get("md_gal_timeline") }, 0, "auto") { name = "views", Size = "compact" };
             Views.AddToClassList(Block + "__views");
             Views.Picked += _ => Refresh();
-            Field = new TsField("button") { name = "field" };
+            Field = new TsField("button") { name = "field", Size = "compact" };
             Field.AddToClassList(Block + "__field");
             Field.Clicked += () =>
             {

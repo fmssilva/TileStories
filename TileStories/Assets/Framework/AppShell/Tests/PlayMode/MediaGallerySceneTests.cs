@@ -947,13 +947,22 @@ namespace TileStories.Tests
                 MediaPagePrints.Look((look[0] == 'p' ? "premium_" : "playful_") + (look[1] == 'l' ? "light" : "dark"));
                 yield return WithTheMockupKinds();
                 yield return OpenGallery();
-                yield return Print("closed_" + width + "_" + look, "rounds/U-KIT-FIX-B/raw");
-                Debug.Log("[U-KIT-FIX-B] closed " + width + " " + look + ": line " + Page.Line.worldBound + " views " + Page.Views.worldBound + " field " + Page.Field.worldBound);
+                yield return Print("closed_" + width + "_" + look, "rounds/U-KIT-FIX-C/raw");
+                Debug.Log("[U-KIT-FIX-C] closed " + width + " " + look + ": line " + Page.Line.worldBound + " views " + Page.Views.worldBound + " field " + Page.Field.worldBound);
+                Page.Pinch.Begin();
+                Page.Pinch.Spread(0.5f);
+                yield return CardTestInput.Settle(0.2f);
+                yield return Print("dots_" + width + "_" + look, "rounds/U-KIT-FIX-C/raw");
+                Page.Pinch.Spread(1f);
+                Page.Pinch.End();
+                Media.State.Columns = 0;
+                Media.State.ColumnsPinned = false;
+                yield return CardTestInput.Settle(0.4f);
                 yield return Tap(Page.Field);
                 yield return CardTestInput.Settle(0.6f);
                 yield return TapAPeriod();
-                yield return Print("filters_" + width + "_" + look, "rounds/U-KIT-FIX-B/raw");
-                Debug.Log("[U-KIT-FIX-B] " + width + " " + look + ": inner " + Page.Panel.Inner.worldBound + " line " + Page.Line.worldBound + " field " + Page.Field.worldBound);
+                yield return Print("filters_" + width + "_" + look, "rounds/U-KIT-FIX-C/raw");
+                Debug.Log("[U-KIT-FIX-C] " + width + " " + look + ": inner " + Page.Panel.Inner.worldBound + " line " + Page.Line.worldBound + " field " + Page.Field.worldBound);
                 MediaPagePrints.Look("premium_light");
             }
         }
@@ -1003,6 +1012,8 @@ namespace TileStories.Tests
                         found.AddRange(LayoutFit.NoClipNoOverlap(Page.Root).Select(f => pair + " period: " + f));
                         found.AddRange(LayoutFit.OutOf(Page.Line, Page.Panel.Inner).Select(f => pair + " period head: " + f));
                         found.AddRange(LayoutFit.OutOf(Page.Field, Page.Panel.Inner).Select(f => pair + " period field: " + f));
+                        found.AddRange(WordsApart(Page.Filters.Rows.PeriodDots).Select(f => pair + " period words: " + f));
+                        found.AddRange(NextKindHalf().Select(f => pair + " kinds: " + f));
                         var alphas = TsField.AlphasOf(Page.Field.Words.text);
                         if (alphas.Take(Page.Field.Lead.Length).Any(a => a < 0.99f)) found.Add(pair + " period field: the lead «" + Page.Field.Lead + "» fades");
                         Media.Filter(new GalleryFilter(), Clock.Rule, System.DateTime.Now.Year);
@@ -1013,6 +1024,26 @@ namespace TileStories.Tests
                 finally { MediaPagePrints.Look("premium_light"); }
                 Assert.IsEmpty(found, width + " pt:\n" + string.Join("\n", found));
             }
+        }
+
+        private static System.Collections.Generic.IEnumerable<string> WordsApart(System.Collections.Generic.IReadOnlyList<Button> stops)
+        {
+            float gap = ThemeController.TryResolverFor(stops[0], out var theme) && theme.TryPixels(SubRowView.WordsLeastToken, out float px) ? px : 0f;
+            var lines = stops.Select(s => s.Q(className: SubRowView.Block + "__stop-line").worldBound).ToList();
+            for (int i = 0; i + 1 < lines.Count; i++)
+                if (lines[i + 1].xMin - lines[i].xMax < gap - 0.5f)
+                    yield return "stop " + i + " " + lines[i] + " and " + (i + 1) + " " + lines[i + 1] + " closer than " + gap.ToString("0") + " pt";
+        }
+
+        private System.Collections.Generic.IEnumerable<string> NextKindHalf()
+        {
+            var rows = Page.Filters.Rows;
+            if (!rows.Over) yield break;
+            var view = rows.Slide.contentViewport.worldBound;
+            var cut = rows.Kinds.FirstOrDefault(k => k.worldBound.xMax > view.xMax + 0.5f);
+            if (cut == null) { yield return "over, yet every kind is whole: view " + view + ", last " + rows.Kinds[rows.Kinds.Count - 1].worldBound; yield break; }
+            float seen = (view.xMax - cut.worldBound.xMin) / cut.worldBound.width;
+            if (seen < 0.3f || seen > 0.7f) yield return "the next kind shows " + seen.ToString("0.00") + " of itself, not about half";
         }
 
         private IEnumerator TapAPeriod()

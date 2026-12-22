@@ -1,10 +1,10 @@
 # Context: U-KIT-FIX-C (generated: `python tools/ctx.py --round U-KIT-FIX-C`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Media/Runtime/Page": "e06360f460d0", "card:code:TileStories/Assets/Framework/Media/Runtime/Rules": "b9f5ef1df2ad", "card:code:TileStories/Assets/Framework/Media/Runtime/Service": "d7f69991b2b4", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components": "2c3ffce75b90", "card:code:TileStories/Assets/Framework/WallTime/Runtime/Rules/Gallery": "86f22fc371d2", "card:ed:1.2.9": "acfec072eba7", "card:kit parts": "976b7ee5b021", "pack": "a070b9915964", "proj_guides/domains/media/_media.md#2": "6eac64c33c91"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Media/Runtime/Page": "e06360f460d0", "card:code:TileStories/Assets/Framework/Media/Runtime/Rules": "b9f5ef1df2ad", "card:code:TileStories/Assets/Framework/Media/Runtime/Service": "d7f69991b2b4", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components": "2c3ffce75b90", "card:code:TileStories/Assets/Framework/WallTime/Runtime/Rules/Gallery": "86f22fc371d2", "card:ed:1.2.9": "acfec072eba7", "card:kit parts": "1686ffbb765b", "pack": "a070b9915964", "proj_guides/domains/media/_media.md#2": "6eac64c33c91"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/media/_media.md S2.
 - Owners named: 15; names that resolve to nothing: 0.
-- Bytes per card: L0 4937, rules 1456, L1 Media 4501, kit 3957, app-tab rules 2585, code:Framework/Media/Runtime/Page 433, code:Framework/WallTime/Runtime/Rules/Gallery 213, code:Framework/Services/Runtime/Ui/Components 548 CUT from 2495, code:Framework/Media/Runtime/Rules 485, code:Framework/Media/Runtime/Service 392, kit parts 737 CUT from 2265, ed:1.2.9 505 CUT from 2004, kit parts in Paths 534 CUT from 2946, test fixtures 290 CUT from 1110
+- Bytes per card: L0 4937, rules 1456, L1 Media 4501, kit 3957, app-tab rules 2585, code:Framework/Media/Runtime/Page 433, code:Framework/WallTime/Runtime/Rules/Gallery 213, code:Framework/Services/Runtime/Ui/Components 548 CUT from 2495, code:Framework/Media/Runtime/Rules 485, code:Framework/Media/Runtime/Service 392, kit parts 732 CUT from 2202, ed:1.2.9 505 CUT from 2004, kit parts in Paths 534 CUT from 2946, test fixtures 290 CUT from 1110
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -219,13 +219,14 @@ the media session: MediaService (records, kit, sets, the page stack, playback), 
 # L2 design: the pack's kit parts (kit.md rows)
 
 - SubRowView: file ``Ui/Components/Nav/SubRowView.cs`` . block .ts-subrow
-- The Sub-row: the second row a client's open button shows (OT-44/49), its kinds (AddKind) at the compact size (OT-57/64).
+- The Sub-row: the second row a client's open button shows.
 - TsChip: file ``Ui/Components/Chips/TsChip.cs`` . block .ts-chip
 - The Chip: a filter or a suggestion, with an icon, dot or value.
 - TsDots: file ``Ui/Components/Messages/TsDots.cs`` . block .ts-dots
 - Progress as dots (the Lab's components/messages.js "progress", form dots), the kit's one dots part (U-CL K5): Steps = one short
 - TsField: file ``Ui/Components/Fields/TsField.cs`` . block .ts-field
-- (cut: 7 more lines over this card's 786 bytes; in full: `ctx.py --level L2 kit:<Part>`)
+- The Text field, search box and Field button of the kit.
+- (cut: 6 more lines over this card's 786 bytes; in full: `ctx.py --level L2 kit:<Part>`)
 
 # L2 editor: 1.2.9 Media kit [decided] -- how media open, show and play in every place: the gallery, the item page, Animate; who...
 unity: AppMediaDocument (app/media.json, family app.media), MediaKitRule (Media/Runtime/Rules), MediaKitRows (Media/Editor)
@@ -244,4 +245,4 @@ unity: AppMediaDocument (app/media.json, family app.media), MediaKitRule (Media/
 - MediaBestOfPrintsTests (AppShell), MediaPagePrints (AppShell), GalleryFixtures (Media), MediaB1Options (AppShell)
 - (cut: 4 more lines over this card's 600 bytes; in full: `ctx.py --level L2 code:<file>`)
 
-- Total 23049 bytes (budget 23456: one section 22000, each more 2500, + the rules block): 5 card(s) cut to fit, each says where its full card is
+- Total 23044 bytes (budget 23456: one section 22000, each more 2500, + the rules block): 5 card(s) cut to fit, each says where its full card is

@@ -1,6 +1,6 @@
-// The glass glints child (AT-236/238): GlintRule's lights for its host's volume kind, in front of the hand line, behind the content; every
-// value a --ts-glint-* token (0 or clear = off). On a level surface the volume's LinePick says which light it wears (light line, disc arc,
-// state halo --ts-halo-state-*, Playful's CTA ticks), and it draws the volume's outline on top, above the CTA's lights.
+// The glass glints child (AT-236/238): GlintRule's lights, before the hand line.
+// Every value a --ts-glint-* token (0 or clear = off); on a level surface the volume's LinePick says which light it wears (light line, disc arc,
+// state halo, Playful's CTA ticks at a corner, never on a disc: U-KIT-FIX-C); it draws the volume's outline on top, above the CTA's lights.
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -143,7 +143,7 @@ namespace TileStories.Services
             if (shape.State is { } state) State(mgc, state, origin);
             foreach (var line in shape.Lines) Line(mgc, line, origin, _line, null, Volume());
             foreach (var arc in shape.Arcs) Arc(mgc, arc, origin);
-            if (Volume()?.Pick is { Halo: HaloKind.Cta } && ThemeController.IsPlayful(this)) Ticks(mgc, origin + new Vector2(host.layout.width, 0f));
+            if (Volume()?.Pick is { Halo: HaloKind.Cta } && ThemeController.IsPlayful(this) && !Round(host)) Ticks(mgc, origin + new Vector2(host.layout.width, 0f));
             if (_spec.Halo.a > 0f && _spec.HaloSize > 0f)
                 foreach (var blob in shape.Blobs) Blob(mgc, blob, origin, _spec.Halo, _spec.HaloSize);
             foreach (var blob in shape.Blobs) Blob(mgc, blob, origin, _spec.Glint, 0f);
@@ -237,6 +237,8 @@ namespace TileStories.Services
             var drawn = linear && volume.Composite.a > 0f ? VolumeRule.OverGround(outline, volume.Composite) : outline;
             Emit(mgc, volume.Follow(VolumeRule.Bands(drawn, volume.Face())));
         }
+
+        private static bool Round(VisualElement host) => Mathf.Abs(host.layout.width - host.layout.height) < 1f;
 
         private void Ticks(MeshGenerationContext mgc, Vector2 corner)
         {

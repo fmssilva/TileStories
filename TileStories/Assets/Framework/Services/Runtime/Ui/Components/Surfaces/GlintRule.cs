@@ -1,6 +1,6 @@
-// The glass glints of the V8 page (AT-236/238/239) as pure geometry: the lit line inside the top edge, the streak, the corner star, the
-// low streak, a disc's star and Playful's shine strokes. Level 2 (AT-274): the light line fades along its stops (0/22/78/100 %), a disc
-// wears the 10 o'clock arc, a state's halo is a lit line under its face with a pool of light below.
+// The glass glints of the V8 page (AT-236/238/239) as pure geometry.
+// The lit line inside the top edge, the streak, the corner star, the low streak, a disc's star, Playful's shine strokes (never on a pill under
+// 44 pt: U-KIT-FIX-C). Level 2 (AT-274): the light line fades along its stops, a disc wears the 10 o'clock arc, a state's halo a lit line.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -85,7 +85,7 @@ namespace TileStories.Services
                 Corner(shape, new Vector2(w - (r * 0.29f - 4f) - 6f, r * 0.29f - 6f + 6f), spec, spec.Points, 0f);
                 if (h > 200f) Streak(shape, new Vector2(w - (r + 30f) - 20f, spec.LowOnTop ? 0f : h), 40f, spec, 0.55f);
             }
-            if (spec.Stroke.a > 0f && (form != GlintForm.Button || spec.Buttons) && w >= 44f)
+            if (spec.Stroke.a > 0f && (form != GlintForm.Button || spec.Buttons) && w >= 44f && (form == GlintForm.Disc || r < h / 2f - 1f || h >= 44f))
             {
                 bool disc = form == GlintForm.Disc;
                 shape.Strokes.Add(new GlintStroke

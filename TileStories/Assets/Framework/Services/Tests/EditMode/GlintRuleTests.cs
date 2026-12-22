@@ -1,4 +1,5 @@
-// AT-236/238/239: the V8 glints sit where the decided page (v8_mock/mock.html r=3) puts them, and a look whose tokens are 0 draws none.
+// The V8 glints sit where the decided page puts them (AT-236/238/239).
+// v8_mock/mock.html r=3; a look whose tokens are 0 draws none.
 // U-CL KIT-U2 (AT-274): the level-2 light line fades along its stops 0/22/78/100 %, a disc wears the 10 o'clock arc, a state its halo.
 using System.Linq;
 using NUnit.Framework;
@@ -53,6 +54,8 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, GlintRule.Place(GlintForm.Button, 140f, 48f, 24f, PlayfulDark).Strokes.Count, "AT-261 (v12 mock): a Playful text button wears the arc too");
             Assert.AreEqual(0, GlintRule.Place(GlintForm.Button, 140f, 48f, 24f, new GlintSpec { Stroke = Color.white }).Strokes.Count, "never on a text button of a look without button glints");
             Assert.AreEqual(4, GlintRule.Place(GlintForm.Button, 140f, 48f, 24f, PlayfulDark).Blobs.Count, "but its glints, on buttons too");
+            Assert.AreEqual(0, GlintRule.Place(GlintForm.Panel, 120f, 28f, 14f, PlayfulDark).Strokes.Count, "U-KIT-FIX-C: no stroke on a pill under 44 pt (the dots pill)");
+            Assert.AreEqual(1, GlintRule.Place(GlintForm.Panel, 120f, 28f, 8f, PlayfulDark).Strokes.Count, "a low panel with corners keeps it");
         }
 
         [Test]

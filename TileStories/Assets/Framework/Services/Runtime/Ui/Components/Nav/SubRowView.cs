@@ -1,6 +1,8 @@
-// The Sub-row: the second row a client's open button shows (OT-44/49), its kinds (AddKind) at the compact size (OT-57/64).
+// The Sub-row: the second row a client's open button shows.
+// OT-44/49; its kinds (AddKind) at the compact size (OT-57/64). Over its width the kinds space so the next shows half (MD-128), the fade wears the panel's face; dot labels never touch (U-KIT-FIX-C).
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.LookKit;
@@ -33,6 +35,7 @@ namespace TileStories.Services
         private string _layout = "row";
         private bool _shown;
         private readonly FadePainter _mistFade = new(new FadeOptions(new List<FadeStop>(), true));
+        private float _kindGap = float.NaN;
         public static float MistW => KitTheme.Number("--ts-subrow-mist");
         public static float MistPeak => KitTheme.Number("--ts-subrow-mist-peak");
         public static float CutFloor => KitTheme.Number("--ts-subrow-cut-floor");
@@ -70,6 +73,7 @@ namespace TileStories.Services
             ComponentPicks.Wear(_periods, ComponentPicks.SubRowWell, "m");
             _periods.Add(_keys);
             _dots.Add(Track());
+            _dots.RegisterCallback<GeometryChangedEvent>(_ => SpreadWords(_dots));
             _periods.Add(_dots);
             _row.Add(_periods);
             Chevron = new TsChevron(TsChevron.Down, TsChevron.Secondary, Close) { name = "subrow-close" };
@@ -78,6 +82,7 @@ namespace TileStories.Services
             _row.Add(Chevron);
             Add(_row);
             RegisterCallback<AttachToPanelEvent>(_ => ShowLooks());
+            RegisterCallback<CustomStyleResolvedEvent>(_ => { _kindGap = float.NaN; foreach (var k in _kinds) k.style.marginRight = StyleKeyword.Null; });
             ShowLooks();
             Layout = "row";
             Show();
@@ -143,6 +148,7 @@ namespace TileStories.Services
             head.AddToClassList(Block + "__inner-title");
             inner.Add(head);
             var body = Part("inner-body");
+            body.RegisterCallback<GeometryChangedEvent>(_ => SpreadWords(body));
             inner.Add(body);
             var up = new TsChevron(TsChevron.Up, TsChevron.Secondary, () => { inner.style.display = DisplayStyle.None; EnableInClassList(Block + "--inner", false); closed?.Invoke(); }) { name = "inner-close" };
             up.AddToClassList(Block + "__inner-close");
@@ -195,6 +201,26 @@ namespace TileStories.Services
             stop.Add(line);
         }
 
+        private void SpreadWords(VisualElement row)
+        {
+            var stops = row.Children().Where(c => c.ClassListContains(Block + "__stop") && c.resolvedStyle.display == DisplayStyle.Flex).ToList();
+            var lines = stops.Select(s => s.Q(className: Block + "__stop-line")).ToList();
+            if (stops.Count < 2 || lines.Any(l => l == null || float.IsNaN(l.layout.width)) || float.IsNaN(row.contentRect.width)) return;
+            ThemeController.TryResolverFor(this, out var theme);
+            float Px(string token) => theme != null && theme.TryPixels(token, out float px) ? px : KitTheme.Number(token);
+            var widths = lines.Select(l => l.layout.width).ToList();
+            var room = row.parent != null ? new Vector2(Px(WordsLeastToken) - row.layout.x, row.parent.layout.width - Px(WordsLeastToken) - row.layout.x) : new Vector2(row.contentRect.xMin, row.contentRect.xMax);
+            float gap = widths.Sum() + (widths.Count - 1) * Px(WordsGapToken) <= room.y - room.x ? Px(WordsGapToken) : Px(WordsLeastToken);
+            var centres = stops.Select(s => s.layout.center.x).ToList();
+            var shift = SubRowFitRule.Spread(centres, widths, gap, room.x, room.y);
+            for (int i = 0; i < lines.Count; i++)
+                if (Mathf.Abs(lines[i].resolvedStyle.translate.x - shift[i]) > 0.5f) lines[i].style.translate = Across(shift[i]);
+        }
+
+        public const string WordsGapToken = "--ts-space-2", WordsLeastToken = "--ts-space-1";
+
+        private static Translate Across(float x) => new(x, 0f);
+
         private static VisualElement Track()
         {
             var track = Part("track");
@@ -234,9 +260,10 @@ namespace TileStories.Services
 
         private void Measure()
         {
-            float view = Slide.contentViewport.layout.width, all = _subs.layout.width;
+            float view = Slide.contentViewport.layout.width, all = _kinds.Count > 0 ? _kinds[_kinds.Count - 1].layout.xMax : _subs.layout.width;
             if (float.IsNaN(view) || float.IsNaN(all)) return;
             bool over = _layout == "row" && all > view + 0.5f;
+            SpaceKinds(over, view);
             bool end = over && Slide.scrollOffset.x + view >= all - 1f;
             EnableInClassList(Block + "--over", over);
             EnableInClassList(Block + "--end", end);
@@ -248,14 +275,33 @@ namespace TileStories.Services
                 k.style.opacity = seen >= 1f ? 1f : Mathf.Lerp(CutFloor, 1f, seen * seen);
             }
             if (!over) return;
-            Color ground = default;
-            for (var e = (VisualElement)_row; e != null && ground.a < 0.5f; e = e.parent) ground = e.resolvedStyle.backgroundColor;
-            if (ground.a < 0.5f && ThemeController.TryResolverFor(this, out var theme)) theme.TryColour("--ts-surface", out ground);
+            var ground = Ground();
             var clear = ground;
             clear.a = 0f;
             var soft = ground;
             soft.a = Mathf.Min(ground.a, MistPeak);
             _mistFade.Options = new FadeOptions(new List<FadeStop> { new(0f, clear), new(MistW, soft) }, true);
+        }
+
+        private void SpaceKinds(bool over, float view)
+        {
+            if (_kinds.Count < 2) return;
+            if (float.IsNaN(_kindGap) && _kinds[0].style.marginRight.keyword == StyleKeyword.Null) _kindGap = _kinds[0].resolvedStyle.marginRight;
+            if (float.IsNaN(_kindGap)) return;
+            float gap = over ? SubRowFitRule.Gap(_kinds.Select(k => k.layout.width).ToList(), view - _kinds[0].layout.x, _kindGap, _kindGap / 2f) : _kindGap;
+            foreach (var k in _kinds)
+                if (Mathf.Abs(k.resolvedStyle.marginRight - gap) > 0.5f) k.style.marginRight = gap;
+        }
+
+        private Color Ground()
+        {
+            ThemeController.TryResolverFor(this, out var theme);
+            for (var e = (VisualElement)_row; e != null; e = e.parent)
+            {
+                if (e.resolvedStyle.backgroundColor.a >= 0.5f) return e.resolvedStyle.backgroundColor;
+                if (TsSurface.LookOf(e) is { } look && theme != null && theme.TryColour(look.Glass ? SurfaceRule.GlassSolid : look.Face, out var face)) return face;
+            }
+            return theme != null && theme.TryColour("--ts-surface", out var surface) ? surface : default;
         }
 
         private void ShowLooks()
