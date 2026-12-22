@@ -53,6 +53,8 @@ As duas barras de baixo (principal e do cartão) e o caminho no topo das página
 - **Prova:** print ao lado deste; `AppPathSceneTests`
 - **Feito (22 Dez, confirmado):** `PathCrumbFitRule.ShownFrom = 3`; na página de item o tipo · data vai na 1.ª linha do painel (MD-572) e, só no ecrã inteiro, na linha de baixo da barra (`TsTopBar.Spare`).
 
+- **Quem escreve no caminho (U-KIT-PAGE, 22 Dez):** só a peça do kit `PathPage` (Services/Runtime/Ui/Screens). Cada esqueleto de página compõe uma; a página faz uma chamada `Open(endereço, tipo, origem)` e a peça visita, guarda o estado ao sair (scroll e peças; a página junta o que é só dela) e repõe-no ao voltar (‹, premir longo, nome no caminho). Este domínio é dono do caminho e do seu aspeto (router, cabeça, lista); o kit é dono da ponte página ↔ caminho. Ninguém chama `Visit`/`Keep`/`PageReturned` à mão (guarda `kit_lint` §10).
+
 **Decidido 22 Dez:** os resultados do Find entram no caminho como um tipo novo de página, «results» (U-KIT-SCAN F18). Constrói-se com o domínio da Pesquisa, mais tarde.
 
 ### Notas
