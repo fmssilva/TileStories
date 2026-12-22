@@ -257,8 +257,8 @@ namespace TileStories.Tests
             foreach (var part in new[] { line.BaseLabel, line.PreviousLabel })
                 Assert.GreaterOrEqual(CardTestInput.Contrast(part.resolvedStyle.color, CardTestInput.EffectiveBackground(part)), UIAccessibility.MinRatioNormalText,
                     part.text + ": the path's link colour >= 4.5:1 on the head");
-            if (!line.PreviousCut) Assert.IsTrue(line.PreviousLabel.text.IndexOf("<alpha", System.StringComparison.Ordinal) < 0, "a whole previous: no fade");
-            else StringAssert.Contains("<alpha=#00>", line.PreviousLabel.text.Substring(line.PreviousLabel.text.Length - 40), "a cut previous fades to nothing at its end");
+            Assert.AreEqual(line.PreviousCut, line.PreviousLabel.text.EndsWith("…", System.StringComparison.Ordinal), "a previous ends in «…» only when it alone does not fit");
+            Assert.IsTrue(line.PreviousLabel.text.IndexOf("<alpha", System.StringComparison.Ordinal) < 0, "never a mid-word fade");
             yield return PixelContrast("page at depth 4", line.BaseLabel, line.PreviousLabel);
             yield return Print("07_page_depth4");
 
@@ -662,6 +662,33 @@ namespace TileStories.Tests
             var shot = ScreenCapture.CaptureScreenshotAsTexture();
             try { File.WriteAllBytes(TestEvidence.PathFor(folder, name + ".png"), shot.EncodeToPNG()); }
             finally { Object.Destroy(shot); }
+        }
+
+        [UnityTest, Explicit("prints: U-NAV-CRUMB sheet")]
+        public IEnumerator Prints_LongPathLine_WholeNames_FourLooks()
+        {
+            foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+            {
+                ThemeController.SetTheme(style);
+                ThemeController.SetMode(mode);
+                string look = style + "_" + mode;
+                yield return LongPath();
+                yield return OpenPage(BuiltInBlocks.GalleryKind);
+                var line = Takeover.Bar.Path;
+                Assert.AreEqual(4, Router.Crumb().Pages, "precondition: a 4-page path");
+                foreach (float width in new[] { 0f, 190f, 120f })
+                {
+                    if (width > 0f) { line.style.width = width; line.style.flexGrow = 0f; }
+                    yield return CardTestInput.Settle(0.3f);
+                    Debug.Log("[U-NAV-CRUMB] " + look + " " + width + " pt: " + line.Text + (line.PreviousCut ? "  (previous cut)" : ""));
+                    yield return Shot("path_" + look + "_" + (int)width, "U-NAV-CRUMB");
+                }
+                line.style.width = StyleKeyword.Null;
+                line.style.flexGrow = StyleKeyword.Null;
+                Takeover.Close();
+                Router.ClosePath();
+                yield return Frames(4);
+            }
         }
 
         [UnityTest]

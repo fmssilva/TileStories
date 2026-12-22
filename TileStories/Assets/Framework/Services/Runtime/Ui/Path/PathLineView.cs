@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using TileStories.LookKit;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -12,7 +11,6 @@ namespace TileStories.Services
     {
         public const string Block = "ts-path";
         public const string TargetClass = Block + "--target";
-        public static float FadeWidth => KitTheme.Number("--ts-path-fade-width");
 
         private readonly Label _base, _place, _ellipsis, _previous;
         private readonly VisualElement _toPlace, _toEllipsis, _toPrevious;
@@ -136,24 +134,8 @@ namespace TileStories.Services
             part.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
             stepBefore.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
             if (!shown || words == null) return;
-            StyleLength fitted = cut ? new StyleLength(Mathf.Floor(width)) : new StyleLength(StyleKeyword.Auto);
-            part.style.width = fitted;
-            part.text = cut ? Faded(part, words, width) : Escape(words);
-        }
-
-        private static string Faded(Label part, string words, float width)
-        {
-            var sb = new StringBuilder();
-            float x = 0f;
-            for (int i = 0; i < words.Length; i++)
-            {
-                float next = Width(part, words.Substring(0, i + 1));
-                if (next > width) break;
-                float a = FadeEdgeRule.AlphaAt((x + next) * 0.5f, width, FadeEdges.End, FadeWidth);
-                sb.Append("<alpha=#").Append(Mathf.RoundToInt(a * 255f).ToString("X2")).Append('>').Append(Escape(words[i].ToString()));
-                x = next;
-            }
-            return sb.ToString();
+            part.style.width = cut ? new StyleLength(Mathf.Floor(width)) : new StyleLength(StyleKeyword.Auto);
+            part.text = Escape(cut ? PathCrumbFitRule.EndsInEllipsis(words, w => Width(part, w), width) : words);
         }
 
         private static string Escape(string words) => words.Replace("<", "<noparse><</noparse>");

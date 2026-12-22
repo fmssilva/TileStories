@@ -1,10 +1,10 @@
 # Context: U-NAV-CRUMB (generated: `python tools/ctx.py --round U-NAV-CRUMB`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/AppShell": "5b5ec019db87", "card:code:TileStories/Assets/Framework/AppShell/Runtime/Router": "d2394be881e9", "card:code:TileStories/Assets/Framework/AppShell/Runtime/Rules/Router": "b8fbc2783974", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Path": "f55f0c2b5cdb", "card:ed:1.2.6": "9798d1a51b3a", "card:kit parts": "53e417dfcd41", "pack": "44001bd3a4d5", "proj_guides/domains/app-tab/_app-tab.md#all": "d07571a8d3e7", "proj_guides/domains/navbar/_navbar.md#21": "da39a3ee5e6b", "proj_guides/domains/navbar/_navbar.md#3": "97794e94a594"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/AppShell": "5b5ec019db87", "card:code:TileStories/Assets/Framework/AppShell/Runtime/Router": "d2394be881e9", "card:code:TileStories/Assets/Framework/AppShell/Runtime/Rules/Router": "b8fbc2783974", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Path": "f55f0c2b5cdb", "card:ed:1.2.6": "9798d1a51b3a", "card:kit parts": "53e417dfcd41", "pack": "9b5f1dec79ff", "proj_guides/domains/app-tab/_app-tab.md#all": "38d16e4e5167", "proj_guides/domains/navbar/_navbar.md#21": "da39a3ee5e6b", "proj_guides/domains/navbar/_navbar.md#3": "97794e94a594"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/navbar/_navbar.md S3; proj_guides/domains/navbar/_navbar.md S21.
 - Owners named: 7; names that resolve to nothing: 0.
-- Bytes per card: L0 4529, rules 1771, kit 3974, app-tab rules 5947, code:Framework/AppShell 348, code:Framework/Services/Runtime/Ui/Path 538, code:Framework/AppShell/Runtime/Router 297, code:Framework/AppShell/Runtime/Rules/Router 224, kit parts 413, ed:1.2.6 810, kit parts in Paths 2965
+- Bytes per card: L0 4529, rules 1771, kit 3974, app-tab rules 5947, code:Framework/AppShell 348, code:Framework/Services/Runtime/Ui/Path 538, code:Framework/AppShell/Runtime/Router 297, code:Framework/AppShell/Runtime/Rules/Router 224, kit parts 413, ed:1.2.6 810, kit parts in Paths 2966
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -203,9 +203,9 @@ unity: TsScreen forms page/paper/sheet/over (Kit/Page/TsScreen) + PageView; gall
 - Map [row, later] -- A shared map component (moved up from 4.3's element look); waits on...
 - Demo screen [row, decided] -- Opens a level-5 page template (sheet, full page, list, form, AR screen)...
 
-# L2 design: kit parts the Paths files use (79, most used first; reuse them, never copy)
+# L2 design: kit parts the Paths files use (83, most used first; reuse them, never copy)
 
-- TsSurface, TsIconButton, TsNavBar, TsSheet, TsField, TsTimeline, TsVolume, TsButton, TsIcon, TsText, TsChevron, TsPanel, TsProgress, TsRoughFrame, SubRowView, TsNotice, TsReadAlong, TsScroll, TsListRow, TsStatusDot, TsMediaGrid, TsPanelBar, PathPage, TsCommandRows (+55 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsSurface, TsIconButton, TsNavBar, TsSheet, TsField, TsTimeline, TsVolume, TsButton, TsText, TsIcon, TsChevron, TsPanel, TsProgress, TsRoughFrame, SubRowView, TsReadAlong, TsNotice, TsScroll, TsListRow, TsStatusDot, TsMediaGrid, TsPanelBar, PathPage, TsAvatarButton (+59 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsSurface: file ``Ui/Components/Surfaces/TsSurface.cs`` . block .ts-surface
 - TsSurface: the App tab's surfaces.
 - options: Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ...
@@ -239,4 +239,4 @@ unity: TsScreen forms page/paper/sheet/over (Kit/Page/TsScreen) + PageView; gall
 - options: Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m
 - demo pages: Levels, Pages, Templates, V11Page, V12Page
 
-- Total 23207 bytes (budget 26271: one section 22000, each more 2500, + the rules block)
+- Total 23208 bytes (budget 26271: one section 22000, each more 2500, + the rules block)

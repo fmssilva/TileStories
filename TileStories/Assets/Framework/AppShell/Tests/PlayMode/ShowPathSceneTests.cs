@@ -1,7 +1,4 @@
-// The hand shows the way (U-DC17; DC-164, DC-179, DC-199, DC-216) on the real LivingRoom scene: the guide's show reaches its target the
-// visitor's way -- the bar item tapped, the stack scrolled, a picture's page opened -- then lights it; a visitor's real tap jumps to the
-// end; the hand Off and Reduce Motion keep the steps. Outcomes, never pixels. The prints test is the round's visual walk
-// (TestEvidence/Guide/udc17_<what>.png).
+// The hand shows the way on the real scene: the guide taps, scrolls, opens, lights.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -15,6 +12,7 @@ using TileStories.Card;
 using TileStories.Data;
 using TileStories.DevTools;
 using TileStories.Guide;
+using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
 
@@ -55,7 +53,6 @@ namespace TileStories.Tests
             for (int i = 0; i < n; i++) yield return null;
         }
 
-        // The painting's card at Full (its bar shown, as LY2 screen 10), read from its top (About in view)
         private IEnumerator OpenAtTheTop()
         {
             for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
@@ -73,7 +70,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.IsOpen && Card.ShownPoiId == Painting, "precondition: the painting's card");
         }
 
-        // A named detail on the gallery's 2nd picture (the guide's tower; U-DC16's regions)
         private string TowerPath()
         {
             var block = Session.Config.pois.Single(p => p.id == Painting).card.blocks.Single(b => b.key == Gallery);
@@ -144,9 +140,12 @@ namespace TileStories.Tests
             yield return Until(() => Sheet.Nav.CurrentSection?.Key == SectionOf(Gallery), "the bar's tap changed the section");
             yield return UntilEnded();
             CollectionAssert.AreEqual(new[] { "tap BarItem " + SectionOf(Gallery), "Scroll " + Gallery, "tap Link 1", "show" }, Director.Log);
-            Assert.IsTrue(Sheet.Takeover.IsOpen, "the picture's page opened from its preview");
-            Assert.IsNotNull(Card.ShowMark.Frame, "the detail's camera corners (U-DC15)");
-            Assert.IsTrue(Sheet.Takeover.Page.Contains(Card.ShowMark.Frame), "on the page, where the visitor looks");
+            var media = MediaService.Of(Session);
+            Assert.IsTrue(media.IsOpen && media.Levels.Last() == MediaDepthRule.Item, "Media's item page opened from the picture's preview");
+            Assert.IsTrue(media.Set.Items.Any(r => r.id == media.State.Item || r.file == media.State.Item), "the item is a record of the painting's media set: " + media.State.Item);
+            Assert.IsTrue(MediaPageMount.Current.View.IsOpen, "the item page is up");
+            Assert.AreEqual(PagePlace.Screen, MediaPageMount.Current.View.Place, "in the visitor's chosen place: Screen");
+            Assert.IsFalse(Sheet.Takeover.IsOpen, "not the Card's own page");
             Assert.IsFalse(Director.Hand.HandShown || Director.Hand.PillShown, "the hand and the pill are gone");
         }
 
@@ -155,7 +154,6 @@ namespace TileStories.Tests
         {
             yield return OpenAtTheTop();
             string section = SectionOf(Text);
-            // - from the section's first block to Text: one scroll in the same section
             Sheet.Nav.JumpToBlock(Sheet.Nav.Model.Sections.First(s => s.Key == section).Targets[0], "");
             yield return CardTestInput.UntilStill(Sheet);
             yield return Frames(4);
@@ -239,7 +237,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.Takeover.IsOpen && Card.ShowMark.Frame != null, "the page open, the detail's corners");
         }
 
-        // ---- the visual walk (prints only) ----
 
         private static string Look(string style, string mode)
         {
@@ -262,8 +259,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        // Frames: 1 the hand pressing the bar item · 2 the stack scrolling (pill) · 3 the hand pressing the picture · 4 the page, lit;
-        // the 4 looks for frame 1; the fade of a long way; phone and tablet
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_TheWay_FourFrames_FourLooks_TheFade(
             [Values("premium", "playful")] string style, [Values("light", "dark")] string mode)

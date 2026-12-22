@@ -36,7 +36,6 @@ namespace TileStories.Editor.Tests
             },
             ["Assets/Framework/Services/LookKit/PathCrumbFitRule.cs"] = new()
             {
-                ["RootShare"] = "behaviour: the crumbs' fit (the root's share, when crumbs fold)",
                 ["ShownFrom"] = "behaviour: the crumbs' fit (the root's share, when crumbs fold)",
             },
             ["Assets/Framework/Services/LookKit/Strip.cs"] = new()
