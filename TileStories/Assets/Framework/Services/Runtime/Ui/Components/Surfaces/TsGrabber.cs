@@ -1,4 +1,4 @@
-// The Grabber: the short bar a sheet or a panel is pulled and tapped by.
+// The Grabber: the short bar a sheet is pulled and tapped by.
 using System;
 using UnityEngine.UIElements;
 
@@ -9,7 +9,6 @@ namespace TileStories.Services
     {
         public const string Block = "ts-grabber";
 
-        private Clickable _clickable;
         private Action _tap;
 
         public TsGrabber() : this(null) { }
@@ -24,6 +23,7 @@ namespace TileStories.Services
             Tap = tap;
         }
 
+        public TsTap Answer { get; private set; }
         public VisualElement Bar { get; } = new() { name = "bar", pickingMode = PickingMode.Ignore };
 
         public Action Tap
@@ -31,11 +31,9 @@ namespace TileStories.Services
             get => _tap;
             set
             {
-                if (_clickable != null) this.RemoveManipulator(_clickable);
                 _tap = value;
-                _clickable = value != null ? new Clickable(value) : null;
-                if (_clickable != null) this.AddManipulator(_clickable);
                 focusable = value != null;
+                if (value != null && Answer == null) Answer = TsTap.Hook(this, () => _tap?.Invoke(), look: TsTap.Looks.None);
             }
         }
     }

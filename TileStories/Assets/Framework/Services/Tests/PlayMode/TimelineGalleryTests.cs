@@ -12,9 +12,7 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // TsTimeline on the Component Gallery's Timeline page, laid out on the real panel (Premium light).
-    // md-11's lanes: a closed lane is one line, the now lane's card holds its tiles under the same line, each ring sits on its lane's line;
-    // ScrollToLane brings a lane under the now line without NowPicked; a visitor's scroll that crosses a lane raises it once.
+    // TsTimeline on the gallery's Timeline page, on the real panel.
     [Category("Services")]
     public class TimelineGalleryTests
     {
@@ -80,7 +78,7 @@ namespace TileStories.Tests
             var t = Find("tl-lanes");
             int picked = 0, last = -1;
             t.NowPicked += lane => { picked++; last = lane; };
-            t.ReduceMotion = true;
+            t.EnableInClassList(UiMotion.ReducedClass, true);
             t.ScrollToLane(4, true);
             for (int i = 0; i < 4; i++) yield return null;
             Assert.AreEqual(4, t.Now);
@@ -101,7 +99,7 @@ namespace TileStories.Tests
         public IEnumerator AGlide_ArrivesOverItsDuration_ReduceMotionJumps()
         {
             var t = Find("tl-lanes");
-            t.ReduceMotion = false;
+            t.EnableInClassList(UiMotion.ReducedClass, false);
             t.ScrollToLane(5, true);
             yield return null;
             yield return null;
@@ -110,7 +108,7 @@ namespace TileStories.Tests
             while (t.Gliding && clock.ElapsedMilliseconds < 2000) yield return null;
             Assert.IsFalse(t.Gliding);
             Assert.AreEqual(5, t.LaneUnderLine());
-            t.ReduceMotion = true;
+            t.EnableInClassList(UiMotion.ReducedClass, true);
             t.ScrollToLane(1, true);
             yield return null;
             yield return null;

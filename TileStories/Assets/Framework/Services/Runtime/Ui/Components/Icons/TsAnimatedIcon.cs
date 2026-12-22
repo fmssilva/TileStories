@@ -1,4 +1,4 @@
-// An animated UI icon: its frames played once on show, resting on the still glyph.
+// An animated UI icon: frames played once, resting on the glyph.
 using TileStories.LookKit;
 using UnityEngine.UIElements;
 
@@ -54,7 +54,7 @@ namespace TileStories.Services
         public void Play()
         {
             _ticker.Stop();
-            if (_glyph.Length == 0 || TsParts.LoopsStill(this))
+            if (_glyph.Length == 0 || !UiMotion.Plays(this, MotionRule.AmbientLoop))
             {
                 Show(_timing.Rest);
                 return;
@@ -64,7 +64,7 @@ namespace TileStories.Services
 
         private void Tick(float t)
         {
-            Show(AnimatedIconRule.FrameAt(t, _timing, TsParts.LoopsStill(this)));
+            Show(AnimatedIconRule.FrameAt(t, _timing, !UiMotion.Plays(this, MotionRule.AmbientLoop)));
             if (t >= AnimatedIconRule.Ends(_timing)) _ticker.Stop();
         }
 

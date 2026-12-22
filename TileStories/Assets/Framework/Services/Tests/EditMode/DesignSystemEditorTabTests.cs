@@ -20,12 +20,10 @@ namespace TileStories.Editor.Tests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
         private static readonly string[] Parts = { "ap:tok", "ap:uicues", "ap:acts" };
-        // Drawn from their rows in the index (EditorRowDrawersTests owns their rows)
         private static readonly string[] IndexParts = { "ap:look", "ap:type", "ap:frames", "ap:motion", "ap:fonts", "ap:icons", "ap:comp", "ap:fxdef" };
         private static readonly string[] Shows = { "_showTokens", "_showCues", "_showActions" };
 
         private PoiEditorWindowHost _window;
-        // the config as loaded, before the first paint
         private string _jsonAtOpen;
 
         [TearDown]
@@ -42,11 +40,47 @@ namespace TileStories.Editor.Tests
             _window.SetWindowField("_selectedTab", "app");
             foreach (string show in Shows) _window.SetWindowField(show, true);
             foreach (string part in IndexParts) EditorPartContext.SetOpen(part, null, true);
-            // - every cue's inner foldout open too
             var inner = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_designFoldouts", Instance).GetValue(_window.Editor);
             foreach (string id in UiCueRule.Ids.Select(i => "cue." + i)) inner[id] = true;
             yield return _window.WaitForRepaint();
             _window.PaintNow();
+        }
+
+        [UnityTest, Explicit("print walk: run by name")]
+        public IEnumerator PrintWalk_Cues_ShowTheSelectionTickRow()
+        {
+            _window = new PoiEditorWindowHost(new WallConfigData { wall_id = "t" }, "_showCues");
+            _window.SetWindowField("_selectedTab", "app");
+            _window.SetWindowField("_showCues", true);
+            var inner = (Dictionary<string, bool>)typeof(POIEditorToolWindow).GetField("_designFoldouts", Instance).GetValue(_window.Editor);
+            inner["cue." + UiCueRule.Tap] = true;
+            inner["cue." + UiCueRule.Select] = true;
+            yield return _window.WaitForRepaint();
+            yield return _window.ScrollTo("Haptic");
+            _window.PaintNow();
+            var host = (UnityEditor.EditorWindow)typeof(PoiEditorWindowHost).GetField("_host", Instance).GetValue(_window);
+            var parent = typeof(UnityEditor.EditorWindow).GetField("m_Parent", Instance).GetValue(host);
+            var grab = parent.GetType().GetMethod("GrabPixels", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance);
+            float ppp = UnityEditor.EditorGUIUtility.pixelsPerPoint;
+            int w = Mathf.RoundToInt(host.position.width * ppp), h = Mathf.RoundToInt(host.position.height * ppp);
+            var rt = new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            grab.Invoke(parent, new object[] { rt, new Rect(0f, 0f, w, h) });
+            var was = RenderTexture.active;
+            RenderTexture.active = rt;
+            var tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0f, 0f, w, h), 0, 0);
+            RenderTexture.active = was;
+            var px = tex.GetPixels32();
+            var flipped = new Color32[px.Length];
+            for (int y = 0; y < h; y++) Array.Copy(px, y * w, flipped, (h - 1 - y) * w, w);
+            tex.SetPixels32(flipped);
+            tex.Apply();
+            string folder = System.IO.Path.GetFullPath(Application.dataPath + "/../../TestEvidence/rounds/U-KIT-MOTION-1");
+            System.IO.Directory.CreateDirectory(folder);
+            System.IO.File.WriteAllBytes(folder + "/editor-1-4.png", tex.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(tex);
+            rt.Release();
+            UnityEngine.Object.DestroyImmediate(rt);
         }
 
         [Test]
@@ -71,7 +105,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0, _window.UndoStepsLeft, "...and leaves no Undo step");
         }
 
-        // MD-384: a design.json saved before the snap cues has 6 entries; opening the Cues part reads the other two as defaults and writes nothing
         [UnityTest]
         public IEnumerator ADesignJsonSavedBefore_ShowsTheNewCuesAsDefaults_AndDrawingWritesNothing()
         {

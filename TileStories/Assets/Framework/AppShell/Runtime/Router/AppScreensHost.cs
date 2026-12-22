@@ -10,7 +10,7 @@ using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
-    // A screen's view whose words leave before the view itself does (Start: the words leave, the picture clears, the wall is there)
+    // A screen whose words leave before the view itself.
     public interface IScreenLeave
     {
         void Leave(System.Action then);
@@ -245,7 +245,6 @@ namespace TileStories.AppShell
 
         private void Leave(VisualElement old, bool clearing)
         {
-            EffectForm? floor = ThemeController.Motion == MotionLevel.Follow ? (EffectForm?)null : EffectForm.Still;
             VisualElement ground = null;
             if (clearing)
             {
@@ -257,10 +256,10 @@ namespace TileStories.AppShell
             }
             System.Action clear = () =>
             {
-                UiMotion.Exit(old, ExitPreset, floor: floor);
-                if (ground != null) UiMotion.Exit(ground, ExitPreset, floor: floor);
+                UiMotion.Exit(old, ExitPreset);
+                if (ground != null) UiMotion.Exit(ground, ExitPreset);
             };
-            if (floor == null && old is IScreenLeave staged) staged.Leave(clear);
+            if (UiMotion.Plays(old, MotionRule.Transition) && old is IScreenLeave staged) staged.Leave(clear);
             else clear();
         }
 
@@ -285,8 +284,7 @@ namespace TileStories.AppShell
         public static void LeaveEntry(VisualElement old)
         {
             old.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
-            EffectForm? floor = ThemeController.Motion == MotionLevel.Follow ? (EffectForm?)null : EffectForm.Still;
-            UiMotion.Exit(old, ExitPreset, floor: floor);
+            UiMotion.Exit(old, ExitPreset);
         }
 
         private static void ToBackground()

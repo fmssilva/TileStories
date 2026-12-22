@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-22 12:08:21Z" end-time="2026-12-22 12:08:24Z" duration="2.8536173">
+  <test-suite type="TestSuite" id="3201" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4921" result="Passed" start-time="2026-12-22 12:08:21Z" end-time="2026-12-22 12:08:24Z" duration="2.853617" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="3203" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="4875" result="Passed" start-time="2026-12-22 12:08:21Z" end-time="2026-12-22 12:08:24Z" duration="2.776126" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="8820" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4875" result="Passed" start-time="2026-12-22 12:08:21Z" end-time="2026-12-22 12:08:24Z" duration="2.657052" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="8822" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="4036" result="Passed" start-time="2026-12-22 12:08:21Z" end-time="2026-12-22 12:08:24Z" duration="2.567872" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="8823" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="4036" result="Passed" start-time="2026-12-22 12:08:21Z" end-time="2026-12-22 12:08:24Z" duration="2.467766" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="7031" name="DesignSystemEditorTabTests" fullname="TileStories.Editor.Tests.DesignSystemEditorTabTests" classname="TileStories.Editor.Tests.DesignSystemEditorTabTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-22 12:08:21Z" end-time="2026-12-22 12:08:24Z" duration="2.376475" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Services" />
+              </properties>
+              <test-case id="7032" name="PrintWalk_Cues_ShowTheSelectionTickRow" fullname="TileStories.Editor.Tests.DesignSystemEditorTabTests.PrintWalk_Cues_ShowTheSelectionTickRow" methodname="PrintWalk_Cues_ShowTheSelectionTickRow" classname="TileStories.Editor.Tests.DesignSystemEditorTabTests" runstate="Explicit" seed="196882991" result="Passed" start-time="2026-12-22 12:08:21Z" end-time="2026-12-22 12:08:24Z" duration="2.273725" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="_SKIPREASON" value="print walk: run by name" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

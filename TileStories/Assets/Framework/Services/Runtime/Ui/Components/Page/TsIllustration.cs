@@ -1,4 +1,4 @@
-// The kit's pictures: the empty state's azulejo grid, an audio's effect disc and rings, the camera-off disc.
+// The kit's pictures: empty-state grid, audio disc, camera-off disc.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -83,7 +83,7 @@ namespace TileStories.Services
         public void Tick(float seconds)
         {
             if (Flying == null) return;
-            if (ThemeController.Motion == MotionLevel.Reduced) { Land(false); return; }
+            if (!UiMotion.Plays(this, MotionRule.Entrance)) { Land(false); return; }
             _t = (_t + seconds) % LoopS;
             Land(_t >= LoopS - FlySeconds());
         }

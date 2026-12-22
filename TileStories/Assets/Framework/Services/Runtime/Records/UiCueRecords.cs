@@ -3,9 +3,7 @@ using System.Collections.Generic;
 
 namespace TileStories.Services
 {
-    // The UI cues' settings as the author writes them (App > 1.4 Cues).
-    // The Lab's D.card.fb: the haptics and sound masters, the haptics' strength, the sound volume, and one entry per cue. SERVICES-OWNED like ItemRef: the
-    // cue rule reads it, Data's app/design.json holds it (AppDesignSettings.cues).
+    // The UI cues' settings as the author writes them.
     [Serializable]
     public class UiCueSettings
     {
@@ -38,6 +36,7 @@ namespace TileStories.Services
         public static List<UiCue> Defaults() => new List<UiCue>
         {
             new UiCue("tap", "selection", "tick", 0.6f),
+            new UiCue("select", "selection", "tick", 0.3f),
             new UiCue("open", "light", "open", 1f),
             new UiCue("found", "success", "found", 1f),
             new UiCue("collect", "reward", "reward", 1f),

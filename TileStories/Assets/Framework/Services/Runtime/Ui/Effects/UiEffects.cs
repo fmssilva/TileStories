@@ -188,7 +188,7 @@ namespace TileStories.Services
         }
 
         public static MotionForm FormOf(VisualElement el, MotionPreset preset) =>
-            EffectRoleRule.FormOf(preset, UiMotion.MotionNow(), ThemeController.ReduceCut ? ReducedTransition.Cut : ReducedTransition.Fade);
+            EffectRoleRule.FormOf(preset, UiMotion.LevelAt(el), UiMotion.UnderReduce);
 
         public static MotionForm Floor(MotionForm form, EffectForm? floor)
         {

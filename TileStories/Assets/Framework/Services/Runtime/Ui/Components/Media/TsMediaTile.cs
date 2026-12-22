@@ -1,4 +1,4 @@
-// The media tile: one picture tile for every media grid, card and strip.
+// The media tile: one picture tile for every grid and strip.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -25,6 +25,7 @@ namespace TileStories.Services
 
         public event Action Tapped;
         public event Action FullTapped;
+        public TsTap Answer { get; }
 
         private string _shape = "square", _size = "m";
 
@@ -32,7 +33,7 @@ namespace TileStories.Services
         {
             name = Block;
             AddToClassList(Block);
-            this.AddManipulator(new Clickable(() => Tapped?.Invoke()));
+            Answer = TsTap.Hook(this, () => Tapped?.Invoke());
             Picture = new VisualElement { name = "picture", pickingMode = PickingMode.Ignore };
             Picture.AddToClassList(Block + "__picture");
             Add(Picture);

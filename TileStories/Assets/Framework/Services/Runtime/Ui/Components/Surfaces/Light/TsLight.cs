@@ -1,4 +1,4 @@
-// The App tab's moving light (DC-160; born as the card's light, _3.3 P4.4c2, R11, R8 S4): the ONE owner of the UI Shader Graph
+// The App tab's moving light: the one owner of the light shader.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -80,14 +80,6 @@ namespace TileStories.Services
 
         public Func<float> Clock { get; set; } = () => Time.unscaledTime;
 
-        public bool ReduceMotion { get; private set; }
-
-        public void SetReduceMotion(bool on)
-        {
-            ReduceMotion = on;
-            foreach (var layer in _layers) layer.Material.SetFloat(AnimateId, on ? 0f : 1f);
-        }
-
         public Material Glass(VisualElement element, string lightToken, string light2Token, float seed)
         {
             var layer = LayerOf(element, sweep: false);
@@ -110,16 +102,22 @@ namespace TileStories.Services
         public void Tick()
         {
             float now = Clock();
-            foreach (var layer in _layers) layer.Material.SetFloat(ClockId, now);
+            foreach (var layer in _layers)
+            {
+                layer.Material.SetFloat(ClockId, now);
+                layer.Material.SetFloat(AnimateId, Animates(layer.Element) ? 1f : 0f);
+            }
             foreach (var live in _live) Step(live);
         }
+
+        public static bool Animates(VisualElement element) => UiMotion.Plays(element, MotionRule.AmbientLoop);
 
         private Layer LayerOf(VisualElement element, bool sweep)
         {
             foreach (var existing in _layers)
                 if (existing.Element == element) return existing;
             var layer = new Layer { Element = element, Sweep = sweep, Material = new Material(sweep ? _sweepBase : _glassBase) };
-            layer.Material.SetFloat(AnimateId, ReduceMotion ? 0f : 1f);
+            layer.Material.SetFloat(AnimateId, Animates(element) ? 1f : 0f);
             layer.Material.SetFloat(ClockId, Clock());
             if (sweep) layer.Material.SetFloat(PeriodId, SweepPeriod);
             element.style.unityMaterial = new StyleMaterialDefinition(layer.Material);

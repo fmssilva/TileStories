@@ -9,9 +9,7 @@ using TileStories.Wall;
 
 namespace TileStories.Card
 {
-    // The card's bottom sheet (_3.1 section 4): a clear grab strip at its top (no grabber bar, WP-112), the close X, the pinned header and
-    // the scrolling block stack. It rests at a stop (peek / half / full, SheetStopRule), follows a vertical drag on the
-    // grab strip or the header, and on release snaps -- or asks to close (CloseRequested) when pulled away. The X
+    // The card's bottom sheet: grab strip, close, pinned header, block stack.
     public sealed class PoiCardSheetView : IBlockHost
     {
         public VisualElement Layer { get; }
@@ -312,7 +310,9 @@ namespace TileStories.Card
                 ? Layout.ParkedAtBind(CardNavModel.Build(entries, _registry, context.Settings, key => state?.Seen(poiId, key) ?? false), context)
                 : null;
             Stack.Bind(entries, context, parked);
-            Guide.Bind(context.Poi?.id, context.ReduceMotion);
+            Root.EnableInClassList(UiMotion.ReducedClass, context.ReduceMotion);
+            Layer.EnableInClassList(UiMotion.ReducedClass, context.ReduceMotion);
+            Guide.Bind(context.Poi?.id);
             BindNav();
             Root.style.display = DisplayStyle.Flex;
             SetStop(IsOpen ? Stop : openStop);

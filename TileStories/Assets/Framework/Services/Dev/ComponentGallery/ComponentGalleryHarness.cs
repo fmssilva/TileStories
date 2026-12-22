@@ -1,4 +1,4 @@
-// The ComponentGallery's harness: a kit page or entry screen in four looks, printed.
+// The ComponentGallery harness: a kit page in four looks, printed.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ namespace TileStories.DevTools
     {
         public enum Page { Kit, Start, Hello, Choose, Consent, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, Nav, Fields, States, Avatar, Recorder, Read, PageBars, PageMarks, MediaControls, Sheet, Timeline, Explore, TplSheet, TplFull, TplList, TplForm, TplAr, Marks, DemoV11Card, DemoV11Chat, DemoV11Cta,
             DemoV12Item, DemoV12Alerts, DemoV12Controls, DemoV12Cards, DemoV12CardBar, DemoV12HomeBar, DemoV12SubRow, DemoV12Media1, DemoV12Media2, DemoV12OnTap, DemoV12Parts, DemoSub1, DemoSub1b, DemoLevel1, DemoLevel1Dark, DemoLevel2, DemoLevel2Dark, DemoLevel3, DemoLevel3Dark, DemoDiscStates,
-            DemoLevel4, DemoLevel4Dark, DemoComponents, DemoMessages, DemoTopBars }
+            DemoLevel4, DemoLevel4Dark, DemoComponents, DemoMessages, DemoTopBars, TapLooks }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };

@@ -1,4 +1,4 @@
-// The kit's shared parts: modifier classes, Playful's frame child, the focus ring (shown for keyboard focus only, AT-117).
+// The kit's shared parts: modifier classes, frame child, focus ring.
 using System.Runtime.CompilerServices;
 using UnityEngine.UIElements;
 
@@ -76,23 +76,6 @@ namespace TileStories.Services
         public static void Option(VisualElement root, string block, string option, string[] values, string value)
         {
             foreach (string v in values) root.EnableInClassList(block + "--" + option + "-" + v, v == value);
-        }
-
-        public static MotionResolved MotionOf(VisualElement el)
-        {
-            for (var e = el; e != null; e = e.parent)
-            {
-                if (e.ClassListContains("ts-motion-reduced")) return new MotionResolved(true, false, MotionReason.Wall);
-                if (e.ClassListContains("ts-motion-calm")) return new MotionResolved(false, true, MotionReason.Wall);
-                if (e.ClassListContains(ThemeController.AppClass)) return new MotionResolved(false, false, MotionReason.None);
-            }
-            return UiMotion.MotionNow();
-        }
-
-        public static bool LoopsStill(VisualElement el)
-        {
-            var m = MotionOf(el);
-            return m.Reduce || m.Calm;
         }
 
         public static TsRoughFrame Frame()

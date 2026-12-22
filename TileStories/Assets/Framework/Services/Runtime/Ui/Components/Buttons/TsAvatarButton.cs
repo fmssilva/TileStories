@@ -1,4 +1,4 @@
-// The Avatar button: the guide's face in a disc, its ring, its badge and the CTA gold light, in three sizes.
+// The Avatar button: the guide's face, ring, badge and gold light.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -30,10 +30,12 @@ namespace TileStories.Services
         private readonly IVisualElementScheduledItem _spin;
         private string _size = AvatarBadgeRule.M;
         private AvatarState _state = AvatarState.Cta;
-        private bool _selected, _reduceMotion, _out, _mirror;
+        private bool _selected, _out, _mirror;
         private float _progress, _level, _turn;
 
         public TsAvatarButton() : this(AvatarBadgeRule.M) { }
+
+        public TsTap Answer { get; }
 
         public TsAvatarButton(string size, Action clicked = null) : base(clicked)
         {
@@ -59,8 +61,7 @@ namespace TileStories.Services
             Add(_badge);
             _spin = schedule.Execute(() => { _turn = (_turn + FrameMs / 1000f / ThinkTurnS) % 1f; _ring.MarkDirtyRepaint(); }).Every(FrameMs);
             _spin.Pause();
-            RegisterCallback<PointerDownEvent>(_ => { if (enabledInHierarchy) UiEffects.Play(_disc, EffectRoles.Press); }, TrickleDown.TrickleDown);
-            clicked += () => UiEffects.Feedback(this, UiCueRule.Tap);
+            Answer = TsTap.Hook(this, null, _disc);
             RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= Repaint; ThemeController.ModeChanged += Repaint; Show(); Repaint(); });
             RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= Repaint);
             Size = size;
@@ -70,7 +71,6 @@ namespace TileStories.Services
 
         public VisualElement Face { get; }
 
-        // Every avatar's face: the Guide's mascot (AT-262), put on by the Guide (MascotProfile); a face set inline wins
         public static Action<VisualElement> DressFace;
         public VisualElement Disc => _disc;
         public VisualElement Badge => _badge;
@@ -96,11 +96,10 @@ namespace TileStories.Services
         public bool Out { get => _out; set { if (_out == value) return; _out = value; Show(); } }
         public float Progress { get => _progress; set { _progress = Mathf.Clamp01(value); _ring.MarkDirtyRepaint(); } }
         public float Level { get => _level; set { _level = Mathf.Clamp01(value); Voice(); } }
-        public bool ReduceMotion { get => _reduceMotion; set { _reduceMotion = value; Show(); } }
         public bool Mirror { get => _mirror; set { if (_mirror == value) return; _mirror = value; Voice(); } }
-        public bool Still => _reduceMotion || TsParts.LoopsStill(this);
+        public bool Still => !UiMotion.Plays(this, MotionRule.AmbientLoop);
 
-        public float VoiceNow => AvatarBadgeRule.Voice(_state, _level, Still);
+        public float VoiceNow => AvatarBadgeRule.Voice(_state, _level, !UiMotion.Plays(this, MotionRule.Mascot));
         public float RingWidthNow => AvatarBadgeRule.RingWidth(VoiceNow);
         public float FaceScaleNow => AvatarBadgeRule.FaceScale(VoiceNow);
         public float Turn => _turn;

@@ -1,5 +1,4 @@
-// The kit's one round mark: a status on a disc's corner, the wall's gold dot, a family's dot, a notice's dot. Level 3 (KIT-U3): a time
-// point (kind event) wears --ts-el-dot (raised n3, bare); chosen fills with the coloured tone and its ring, CTA adds the CTA line.
+// The kit's one round mark: a status dot on a corner.
 using System;
 using UnityEngine.UIElements;
 
@@ -134,7 +133,7 @@ namespace TileStories.Services
         private void Retime()
         {
             float beat = 0f;
-            if (panel == null || !Moves || TsParts.LoopsStill(this) || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryNumber(BeatToken, out beat) || beat <= 0f)
+            if (panel == null || !Moves || !UiMotion.Plays(this, MotionRule.AmbientLoop) || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryNumber(BeatToken, out beat) || beat <= 0f)
             {
                 Stop();
                 return;

@@ -6,9 +6,7 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The card's Navigation Bar: its action items (the Guide, DC-43) and its groups bound onto the kit's TsNavBar as it is (DC-97). The
-    // first action is the bar's lit item, its face the App tab's Avatar button (S) dressed with the guide's mascot; a tap on it runs its
-    // action, a tap on a group jumps to the group's first block, unless GroupIntercept takes it (a page over the blocks: Media's gallery
+    // The card's Navigation Bar bound onto the kit's TsNavBar.
     public sealed class NavBarView : INavElementView
     {
         public const string ElementKey = "nav_bar";
@@ -40,7 +38,6 @@ namespace TileStories.Card
         {
             Unbind();
             _nav = nav;
-            Drawing.ReduceMotion = context?.ReduceMotion ?? false;
             var navSettings = context?.Settings?.navigation;
             Settings = navSettings?.bar ?? new CardNavBarSettings();
             var items = NavBarRule.Items(navSettings, BlockRegistry.Shared);

@@ -19,6 +19,8 @@ namespace TileStories.Services
         private TsButton _path;
         private int _number;
 
+        public TsTap Answer { get; }
+
         public TsPointMarker() : this(1) { }
 
         public TsPointMarker(int number, Action clicked = null) : base(clicked)
@@ -35,6 +37,7 @@ namespace TileStories.Services
             _disc.RegisterCallback<GeometryChangedEvent>(_ => Light());
             RegisterCallback<CustomStyleResolvedEvent>(_ => Light());
             Number = number;
+            Answer = TsTap.Hook(this, null, _disc);
         }
 
         [UxmlAttribute] public int Number

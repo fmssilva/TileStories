@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -407,7 +407,7 @@ namespace TileStories.Media
                 (settings?.scroll_to_list ?? MediaKitDefaults.On) != MediaKitDefaults.Off);
             if (opened.Playing != "") PlayAnimation(_animations.FindIndex(a => a.id == opened.Playing));
             foreach (var slot in Slots) if (slot.name == "slot-" + CommonSlotsRule.Animate) slot.Strong = opened.AnimateSelected;
-            if (opened.ScrollToList) Panel.Scroll.schedule.Execute(() => Panel.RevealAnimations(300));
+            if (opened.ScrollToList) Panel.Scroll.schedule.Execute(() => Panel.RevealAnimations());
         }
 
         public void PlayAnimation(int index)

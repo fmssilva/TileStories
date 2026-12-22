@@ -13,20 +13,11 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of the card's moving light (_3.3 P4.4c2, R11) on the REAL LivingRoomScene, The Lamp at Full, an in-memory CardLocalState, a
-    // still backdrop behind the glass and the card's light clock set by the test (TsLight.Clock -- time is the test's):
-    //   - every section sheet carries its family's living glass as a SIBLING layer under its edge, opener and blocks; its colours are the
-    //     theme's, repainted (same material) after a real tap on Dark; a bare run carries none;
-    //   - the glass lights drift with the clock and stand still under Reduce Motion (pushed live), the still frame still lit;
-    //   - ONE rim light in the card, in the block LitBlockRule names, following real drags block by block with a fade, never two lit;
-    //     it turns with the clock, full white on light metal, the family's hue at about half strength and narrower on dark.
-    // Frame sequences (every 0.5 s of clock over 6 s) and the move on scroll are saved under TestEvidence/Light/ for the visual check.
+    // The card's moving light on the real scene: drift, sweep, Reduce Motion.
     [Category("Card")]
     [Ignore("redesign: the Cards look's living glass and rim light on the render; the Cards container look, superseded by Open, M2b")]
     public class CardLightSceneTests : SearchSceneFixture
     {
-        // This fixture's subject is the CARDS look (the family glass sheets, the block frame, the moving light): the framework's default is
-        // Open since _3.3 P3, so the look measured here is pinned to Cards after SearchSceneFixture's own pins
         [UnitySetUp]
         public IEnumerator PinTheCardsLook()
         {
@@ -75,7 +66,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
         }
 
-        // The mode switched as the visitor's Settings page does (WP-113: the card has no settings of its own)
         private IEnumerator TapMode(string mode)
         {
             AppProfile.Service?.Set(ProfileService.Mode, mode, ProfileService.SettingsSource);
@@ -96,7 +86,6 @@ namespace TileStories.Tests
         private List<SectionSheets.Sheet> ShownSheets() =>
             Stack.Sheets.All.Where(s => s.Root.resolvedStyle.display == DisplayStyle.Flex).ToList();
 
-        // The lit block as the rule names it, from the slots as they are drawn now (the rule itself: LitBlockRuleTests)
         private VisualElement ExpectedLit()
         {
             var slots = new List<VisualElement>();
@@ -141,7 +130,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(Linear(light, SectionSheetRule.LightOf(sheet.Family.ColorToken)), material.GetVector(TsLight.HueId), sheet.Family.Key + ": light 1 is the theme's");
                 Assert.AreEqual(Linear(light, SectionSheetRule.Light2Of(sheet.Family.ColorToken)), material.GetVector(TsLight.Hue2Id), sheet.Family.Key + ": light 2 is the theme's");
                 Assert.AreEqual(1f, material.GetFloat(TsLight.AnimateId), "moving by default");
-                // - only a sheet near the view draws its glass (an off-screen material costs a SetPass every frame, measured)
                 var view = Stack.Scroll.contentViewport.layout.height;
                 float offset = Stack.Scroll.scrollOffset.y;
                 var r = sheet.Root.layout;
@@ -166,7 +154,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The colours along the first lit sheet's left padding strip (the glass between the sheet's edge and its blocks: no block covers it)
         private IEnumerator GlassStrip(SectionSheets.Sheet sheet, System.Action<Color[]> got)
         {
             yield return new WaitForEndOfFrame();
@@ -198,7 +185,6 @@ namespace TileStories.Tests
             return sum;
         }
 
-        // The first non-bare sheet, scrolled so its top part fills the viewport
         private IEnumerator ShowFirstSheet(System.Action<SectionSheets.Sheet> got)
         {
             var sheet = ShownSheets().First(s => !s.Run.Bare);
@@ -220,7 +206,7 @@ namespace TileStories.Tests
             float moving = Difference(at0, at6);
 
             yield return Push(c => c.card_settings.container.reduce_motion = true);
-            Assert.IsTrue(Light.ReduceMotion, "Reduce Motion reached the card's light");
+            Assert.IsTrue(Sheet.Root.ClassListContains(UiMotion.ReducedClass), "Reduce Motion reached the card's light");
             yield return ShowFirstSheet(s => sheet = s);
             foreach (var s in ShownSheets().Where(s => !s.Run.Bare))
                 Assert.AreEqual(0f, MaterialOf(s.Light).GetFloat(TsLight.AnimateId), s.Family.Key + ": _Animate 0");
@@ -229,7 +215,6 @@ namespace TileStories.Tests
             SetClock(6.5f);
             yield return GlassStrip(sheet, c => still6 = c);
             float standing = Difference(still0, still6);
-            // - the still frame still reads as lit glass: the same strip with the lights' colours taken away differs
             var material = MaterialOf(sheet.Light);
             Vector4 hue = material.GetVector(TsLight.HueId), hue2 = material.GetVector(TsLight.Hue2Id);
             material.SetVector(TsLight.HueId, Vector4.zero);
@@ -249,7 +234,6 @@ namespace TileStories.Tests
         public IEnumerator OneRimLight_FollowsTheBlockBeingRead_AsRealDragsScroll_FadingBetweenBlocks()
         {
             yield return OpenFull("lamp");
-            // - _3.3 S4a: the hero (no frame, no rim) is Full's whole view -- the rim light starts on the first block past it
             yield return CardTestInput.PastTheHero(Sheet);
             Assert.AreEqual(1, RimLayers().Count, "one rim light in the card");
             Assert.AreEqual(ExpectedLit(), Stack.RimLight.LitSlot, "at the top: the block the rule names");
@@ -259,12 +243,9 @@ namespace TileStories.Tests
             {
                 VisualElement before = Stack.RimLight.LitSlot;
                 float offsetBefore = Stack.Scroll.scrollOffset.y;
-                // - a real finger stroke up the part of the stack a finger reaches (a phone's ScrollView scrolls by touch; the floating bar
-                //   covers the viewport's foot)
                 var reach = CardTestInput.ReachableStack(Sheet);
                 yield return CardTestInput.TouchDrag(Stack.Scroll.panel, new Vector2(reach.center.x, reach.yMax - 40f), new Vector2(0f, -reach.height * 0.35f));
                 Assert.Greater(Stack.Scroll.scrollOffset.y, offsetBefore + 20f, "precondition: drag " + drag + " really scrolled the stack (" + offsetBefore + " -> " + Stack.Scroll.scrollOffset.y + ")");
-                // - the frame the light changes block: it fades out where it was, never jumps
                 if (Stack.RimLight.LitSlot != before && Stack.RimLight.Layer.parent == before && Stack.RimLight.Layer.resolvedStyle.opacity < 1f) sawFade = true;
                 yield return RestAfterTheGlide();
                 var expected = ExpectedLit();
@@ -278,7 +259,6 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(visited.Count, 3, "the drags walked the light over several blocks (" + visited.Count + ")");
             for (int i = 1; i < visited.Count; i++)
                 Assert.Greater(Stack.TopInScroll(visited[i]), Stack.TopInScroll(visited[i - 1]), "down the card, block after block");
-            // - a fade the drags may have stepped over is caught here on purpose: one step of scroll moves the light
             if (!sawFade)
             {
                 var from = Stack.RimLight.LitSlot;
@@ -291,8 +271,6 @@ namespace TileStories.Tests
             }
         }
 
-        // A finger's stroke leaves the stack gliding: wait until the scroll held still for 10 frames, then until the light stands faded in
-        // where it belongs (conditions, never seconds; 600 frames at most)
         private IEnumerator RestAfterTheGlide()
         {
             float last = float.NaN;
@@ -309,8 +287,6 @@ namespace TileStories.Tests
             for (int frame = 0; frame < 600 && (rim.Layer.parent != rim.LitSlot || rim.Layer.resolvedStyle.opacity < 1f); frame++) yield return null;
         }
 
-        // The rim's inner band of the lit block as drawn: rows of pixels just inside the slot's outer line, top and bottom (the outer line
-        // itself is the block's measured edge and never lit)
         private IEnumerator RimRow(System.Action<Color[]> got)
         {
             yield return new WaitForEndOfFrame();
@@ -358,8 +334,6 @@ namespace TileStories.Tests
             yield return RimRow(c => b = c);
             float turning = Difference(a, b);
             Debug.Log($"[Card] rim band ({a.Length} samples): a quarter turn {turning:0.000}");
-            // - the inner band is LIGHT metal in light mode, so white over it is a modest change per pixel (measured 0.74 summed over the
-            //   band); the floor is the still reading under Reduce Motion (0.000, asserted below), far under 0.5
             Assert.Greater(turning, 0.5f, "a quarter turn later the light lit another part of the rim (" + turning + ")");
 
             float lightAlpha = material.GetVector(TsLight.SweepId).w;
@@ -384,7 +358,6 @@ namespace TileStories.Tests
             Assert.Less(Difference(a, b), 0.02f, "under Reduce Motion the rim light stands still");
         }
 
-        // Points along the MIDDLE of the lit block's metal band on its four sides (panel units), past the rounded corners
         private static List<Vector2> BandPoints(VisualElement slot, float band)
         {
             var bound = slot.worldBound;
@@ -403,7 +376,6 @@ namespace TileStories.Tests
             return points;
         }
 
-        // The luminance (0..1, sRGB) of each point as drawn now
         private static IEnumerator Luminances(VisualElement under, List<Vector2> points, System.Action<float[]> got)
         {
             yield return new WaitForEndOfFrame();
@@ -424,14 +396,11 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        // _3.3 S4a: the light rides the rim's whole metal band (3 pt on light metal, the band the theme gives the mode) and is clearly visible
-        // travelling round the block being read -- measured as each band point's brightness swing over one turn of the clock (12 frames);
-        // dark metal keeps its quieter light (a narrower band, a smaller swing)
         [UnityTest]
         public IEnumerator TheRimLight_RidesTheWholeMetalBand_AndIsClearlyVisible_TravellingRoundTheBlock()
         {
             yield return OpenFull("lamp");
-            Stack.Scroll.scrollOffset = new Vector2(0f, Stack.HeaderView.HeroBottom() + 300f); // - among the blocks, past the hero (_3.3 S4a)
+            Stack.Scroll.scrollOffset = new Vector2(0f, Stack.HeaderView.HeroBottom() + 300f);
             yield return CardTestInput.Settle(0.6f);
             var report = new List<string>();
             var swings = new Dictionary<string, (float Max, float Share)>();
@@ -440,7 +409,7 @@ namespace TileStories.Tests
                 if (mode == CardOptions.ModeDark)
                 {
                     yield return TapMode(mode);
-                    Stack.Scroll.scrollOffset = new Vector2(0f, Stack.HeaderView.HeroBottom() + 300f); // - among the blocks, past the hero (_3.3 S4a)
+                    Stack.Scroll.scrollOffset = new Vector2(0f, Stack.HeaderView.HeroBottom() + 300f);
                     yield return CardTestInput.Settle(0.6f);
                 }
                 var slot = Stack.RimLight.LitSlot;
@@ -480,8 +449,6 @@ namespace TileStories.Tests
             Assert.Less(swings[CardOptions.ModeDark].Max, swings[CardOptions.ModeLight].Max, "dark keeps its quieter light (" + report[1] + ")");
         }
 
-        // Evidence for the visual check: the first sheet's glass and the lit block's rim every 0.5 s of clock over 6 s, light and dark, a
-        // contact sheet per sequence; the reduce-motion still frames; the light moving to the next block on scroll
         [UnityTest]
         public IEnumerator Evidence_FrameSequences()
         {
@@ -500,7 +467,6 @@ namespace TileStories.Tests
             SectionSheets.Sheet first = null;
             yield return ShowFirstSheet(s => first = s);
             yield return Sequence("reduced_glass_dark", Stack.Scroll.contentViewport, frames: 3);
-            // - the move on scroll: before, the fade, after
             var frames = new List<Texture2D>();
             Stack.Scroll.scrollOffset = new Vector2(0f, 700f);
             yield return CardTestInput.Settle(0.6f);
@@ -549,7 +515,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        // The frames side by side, in rows of up to seven
         private static void SaveContactSheet(string name, List<Texture2D> frames)
         {
             int w = frames.Max(f => f.width), h = frames.Max(f => f.height), across = Mathf.Min(7, frames.Count);

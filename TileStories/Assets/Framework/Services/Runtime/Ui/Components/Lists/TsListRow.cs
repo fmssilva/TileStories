@@ -1,4 +1,4 @@
-// A list row: a leading icon, words, a line and a trailing part.
+// A list row: icon, words, a line and a trailing part.
 using System;
 using UnityEngine.UIElements;
 
@@ -18,6 +18,8 @@ namespace TileStories.Services
         private Label _about;
         private TsProgress _progress;
 
+        public TsTap Answer { get; }
+
         public TsListRow() : this("") { }
 
         public TsListRow(string words, string line = "", string icon = "")
@@ -25,7 +27,7 @@ namespace TileStories.Services
             AddToClassList(Block);
             focusable = true;
             TsParts.AddFrameAndRing(this);
-            this.AddManipulator(new Clickable(() => Tapped?.Invoke()));
+            Answer = TsTap.Hook(this, () => Tapped?.Invoke(), look: TsTap.Looks.Shade);
             _text.AddToClassList(Block + "__text");
             _words.AddToClassList(Block + "__words");
             _text.Add(_words);

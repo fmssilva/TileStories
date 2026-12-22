@@ -13,8 +13,6 @@ namespace TileStories.Tests
     // The avatar button in its four places, in four looks.
     // DC-57, DC-64, DC-75, DC-83: the same TsAvatarButton in a panel's top row (L), the card bar (M), floating at half screen (M) and the
     // Mini (S), built under the four look roots on a real runtime panel (the shared PanelSettings' copy drawing into a texture, on a
-    // host the scene never saves): its size, the gold CTA light in every state (Selected and talking too), the badge on the face's
-    // corner; the voice widens the ring and grows the face while talking, and Reduce motion keeps it still (no voice, no spin).
     [Category("Services")]
     public class TsAvatarButtonViewTests
     {
@@ -25,7 +23,6 @@ namespace TileStories.Tests
         private static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
 
-        // The four places: (name, size)
         private static readonly (string place, string size)[] Places =
             { ("panel head", AvatarBadgeRule.L), ("card bar", AvatarBadgeRule.M), ("floating", AvatarBadgeRule.M), ("mini", AvatarBadgeRule.S) };
 
@@ -77,7 +74,6 @@ namespace TileStories.Tests
             }
             for (int f = 0; f < MaxFrames && !Ready(); f++)
             {
-                // - one player-loop frame: the panel lays out and paints
                 yield return null;
             }
             Assert.IsTrue(Ready(), $"the buttons never laid out within {MaxFrames} frames -- SETUP (panel) is wrong");
@@ -147,7 +143,8 @@ namespace TileStories.Tests
             yield return null;
             Assert.AreEqual(6f, b.RingWidthNow, 1e-3f, look + ", " + place + ": full voice, the ring at 6");
             Assert.AreEqual(1.06f, b.Face.resolvedStyle.scale.value.x, 1e-3f, "full voice: the face 6 % larger");
-            b.ReduceMotion = true;
+            b.EnableInClassList(UiMotion.ReducedClass, true);
+            b.Level = 1f;
             yield return null;
             Assert.AreEqual(3f, b.RingWidthNow, 1e-3f, "Reduce motion: the ring at rest");
             Assert.AreEqual(1f, b.Face.resolvedStyle.scale.value.x, 1e-3f, "Reduce motion: the face still");
@@ -155,7 +152,8 @@ namespace TileStories.Tests
             float turn = b.Turn;
             for (int f = 0; f < 12; f++) yield return null;
             Assert.AreEqual(turn, b.Turn, "Reduce motion: thinking does not spin");
-            b.ReduceMotion = false;
+            b.EnableInClassList(UiMotion.ReducedClass, false);
+            b.State = AvatarState.Think;
             float t0 = Time.realtimeSinceStartup;
             while (Mathf.Approximately(b.Turn, turn) && Time.realtimeSinceStartup - t0 < 2f) yield return null;
             Assert.AreNotEqual(turn, b.Turn, "thinking spins when motion is allowed");

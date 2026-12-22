@@ -7,9 +7,7 @@ using TileStories.Services;
 
 namespace TileStories.Media
 {
-    // An audio item's picture on the page (md-04): the Effect's disc, rings and bars, or the author's picture.
-    // AudioPictureRule picks it (MD-102, 324, 558, 562): Effect = a disc (preview.image, else the theme's material) in three rings, the
-    // voice's bars (TsVoiceWave) under it, rings and bars moving with the voice while it plays (Reduce Motion: still); Image = picture[0];
+    // An audio item's picture: the effect's disc, rings and bars.
     public sealed class AudioPiece
     {
         public const string Block = "md-audio";
@@ -50,7 +48,6 @@ namespace TileStories.Media
             {
                 bool moves = playing && AudioPictureRule.EffectMoves(reduced);
                 if (moves) _clock += dt;
-                Wave.ReduceMotion = !AudioPictureRule.EffectMoves(reduced);
                 Wave.Speaking = playing;
                 for (int i = 0; i < RingList.Count; i++)
                 {

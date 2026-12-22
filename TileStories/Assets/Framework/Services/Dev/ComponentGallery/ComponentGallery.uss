@@ -110,3 +110,10 @@
 .cg-demo__nav { margin-bottom: 0; }
 .cg-marks-bar { padding-top: var(--ts-space-6); }
 .cg-marks-over { position: absolute; bottom: var(--ts-space-3); align-self: center; }
+
+.cg-tap-cell { flex-grow: 1; flex-basis: 0; margin-right: var(--ts-space-1); }
+.cg-tap-cell > .ts-type { margin-bottom: var(--ts-space-1); }
+.cg-tap-stage { flex-grow: 0; flex-basis: auto; height: auto; min-height: var(--ts-demo-stage-s); margin-right: 0; padding: var(--ts-space-2); align-items: stretch; }
+.cg-tap-strip--stack { flex-direction: column; }
+.cg-tap-strip--stack > .cg-tap-cell { flex-grow: 0; flex-basis: auto; margin-right: 0; margin-bottom: var(--ts-space-2); }
+.cg-tap-edge-area { flex-grow: 1; min-height: var(--ts-demo-stage-s); margin-right: var(--ts-space-5); }

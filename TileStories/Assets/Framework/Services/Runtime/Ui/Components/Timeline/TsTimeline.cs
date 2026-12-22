@@ -1,4 +1,4 @@
-// The Timeline (MD-06, 21, 600; AT-209): one element, three looks: Media's lanes (md-11), the gallery grid by periods (U-CL C7), the // Stories block's dated events.
+// The Timeline: Media's lanes, period grid, or dated story events.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,7 +14,6 @@ namespace TileStories.Services
         public const string Vertical = "vertical", Horizontal = "horizontal";
         public static readonly string[] Looks = { Lanes, Events, Periods };
         public static readonly string[] Directions = { Vertical, Horizontal };
-        private static readonly CustomStyleProperty<float> GlideToken = new("--timeline-glide-ms");
         private static readonly CustomStyleProperty<float> DashToken = new("--timeline-dash-step");
         private static readonly CustomStyleProperty<float> GapToken = new("--timeline-dash-gap-step");
         private static readonly CustomStyleProperty<float> WidthToken = new("--timeline-dash-width");
@@ -25,6 +24,7 @@ namespace TileStories.Services
             public TsText Label, Name;
             public TsPeriodHead Period;
             public TsMediaGrid Grid;
+            public TsTap Answer;
             public bool IsNow;
         }
 
@@ -42,9 +42,8 @@ namespace TileStories.Services
         private readonly List<Event> _events = new();
         private readonly List<Event> _spare = new();
         private ScrollView _scroll;
-        private float _glideMs, _dash, _gap, _dashWidth;
+        private float _dash, _gap, _dashWidth;
         private EffectHandle _glide;
-        private const string GlideEase = "ease-out-cubic";
         private const float LineSlack = 1f;
         private bool _driving;
         private int _anchorLane = -1;
@@ -93,7 +92,6 @@ namespace TileStories.Services
             NowLine.Add(NowTag);
             Look = look;
             Direction = direction;
-            RegisterCallback<CustomStyleResolvedEvent>(e => _glideMs = e.customStyle.TryGetValue(GlideToken, out float ms) ? ms : 0f);
             RegisterCallback<GeometryChangedEvent>(_ => Settle());
             NowLine.RegisterCallback<GeometryChangedEvent>(_ => Settle());
         }
@@ -123,7 +121,6 @@ namespace TileStories.Services
             }
         }
 
-        public bool ReduceMotion { get; set; }
         public VisualElement Rail { get; }
         public VisualElement Lead { get; }
         public ScrollView Track { get; }
@@ -175,7 +172,7 @@ namespace TileStories.Services
             lane.Box.Add(lane.Card);
             int index = _lanes.Count;
             lane.Box.EnableInClassList(Block + "__lane--first", index == 0);
-            lane.Card.RegisterCallback<ClickEvent>(_ => { if (!_lanes[index].IsNow) Pick(index); });
+            lane.Answer = TsTap.Hook(lane.Card, () => { if (!_lanes[index].IsNow) Pick(index); }, look: TsTap.Looks.Shade);
             _lanes.Add(lane);
             Add(lane.Box);
             SetNow(Now);
@@ -289,16 +286,15 @@ namespace TileStories.Services
                 return;
             }
             _reachTries = 0;
-            float from = _scroll.scrollOffset.y;
-            if (!animate || ReduceMotion || TsParts.MotionOf(this).Reduce || _glideMs <= 0f || Mathf.Abs(target - from) < 0.5f)
+            if (!animate || !UiMotion.Plays(this, MotionRule.ScrollTo))
             {
                 Drive(target);
                 if (_look == Periods) Keep(index, ReachFrames);
                 return;
             }
             StopGlide();
-            _glide = UiEffects.Driver.Play(_scroll, EffectSlot.Motion, _glideMs / 1000.0, 0, _ => EffectPose.Rest,
-                extra: t => Drive(Mathf.Lerp(from, Mathf.Max(0f, Target(index)), (float)EffectCurveRule.Ease(GlideEase, t))), finish: () => { _glide = null; Settle(); if (_look == Periods) Keep(index, ReachFrames); });
+            _glide = TsScroll.GlideTo(_scroll, () => Mathf.Max(0f, Target(index)), drive: Drive,
+                finish: () => { _glide = null; Settle(); if (_look == Periods) Keep(index, ReachFrames); });
         }
 
         private void Keep(int index, int ticks) => schedule.Execute(() =>

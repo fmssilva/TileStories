@@ -1,4 +1,4 @@
-// The kit's one tap base: the still states, the press, the lit and strong states.
+// The kit's tap base: still, pressed, lit and strong states.
 using System;
 using UnityEngine.UIElements;
 
@@ -17,11 +17,9 @@ namespace TileStories.Services
             AddToClassList(block);
         }
 
-        protected void Presses(VisualElement face)
-        {
-            RegisterCallback<PointerDownEvent>(_ => { if (enabledInHierarchy) UiEffects.Play(face, EffectRoles.Press); }, TrickleDown.TrickleDown);
-            clicked += () => UiEffects.Feedback(this, UiCueRule.Tap);
-        }
+        public TsTap Answer { get; private set; }
+
+        public void Presses(VisualElement face, string cue = UiCueRule.Tap) => Answer = TsTap.Hook(this, null, face, TsTap.Looks.Style, cue);
 
         protected void HookState() => ButtonStates.Hook(this, ShowState);
 

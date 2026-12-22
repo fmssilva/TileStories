@@ -1,4 +1,4 @@
-﻿// The screen's edge a line leaves by (EdgeIndicatorView; the Wall's EdgeGuideRule)
+// The screen's edge a line leaves by (EdgeIndicatorView; the Wall's EdgeGuideRule)
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -42,6 +42,7 @@ namespace TileStories.Services
         public float SmallOff { get; private set; } = SmallGap;
 
         public event System.Action SmallTapped;
+        public TsTap Answer { get; }
 
         public EdgeIndicatorView()
         {
@@ -74,7 +75,7 @@ namespace TileStories.Services
             _name.style.whiteSpace = WhiteSpace.Normal;
             _small.Add(_name);
             _small.style.display = DisplayStyle.None;
-            _small.RegisterCallback<ClickEvent>(_ => TapSmall());
+            Answer = TsTap.Hook(_small, TapSmall);
             _small.Pick = PillPick;
             Add(_small);
             _arrow.AddToClassList(Block + "__arrow");

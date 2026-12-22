@@ -1,4 +1,4 @@
-// The demo pages: every page's prints with its kit elements' rects (KIT-AUDIT); the Sub-row frame's close sits on its line and a real tap closes it.
+// The demo pages' prints and rects; the Sub-row frame's close.
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
@@ -42,6 +42,20 @@ namespace TileStories.Tests
             var scene = SceneManager.GetSceneByPath(ScenePath);
             SceneManager.SetActiveScene(SceneManager.CreateScene("AfterDemoPagesGalleryTest"));
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_TapLooks()
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-KIT-MOTION-1", "prints");
+            System.IO.Directory.CreateDirectory(to);
+            yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.TapLooks }, null, null, new[] { "phone" });
+            foreach (var (style, mode) in ComponentGalleryHarness.Looks)
+            {
+                string stem = "taplooks_" + style + "_" + mode + "_phone.png";
+                System.IO.File.Copy(System.IO.Path.Combine(from, stem), System.IO.Path.Combine(to, stem), true);
+            }
         }
 
         [UnityTest, Explicit("prints")]

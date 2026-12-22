@@ -1,4 +1,4 @@
-// The Navigation bar: one painted bar of items, neutral until one is chosen (a raised disc, a pill or an underline), with at most one item lit apart (Highlight).
+// The Navigation bar: one painted bar of items, one chosen.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -190,7 +190,6 @@ namespace TileStories.Services
         public float Centre { get; private set; } = float.NaN;
         public float CentreTarget { get; private set; } = float.NaN;
         public bool Sliding => _slide != null && _sliding;
-        public bool ReduceMotion { get; set; }
         public Func<float> Clock { get; set; } = () => Time.unscaledTime;
 
         public float BarHeight { get; private set; }
@@ -376,7 +375,7 @@ namespace TileStories.Services
                 return;
             }
             CentreTarget = Row.layout.x + box.center.x;
-            if (!slide || ReduceMotion || float.IsNaN(Centre))
+            if (!slide || !UiMotion.Plays(this, MotionRule.Travel) || float.IsNaN(Centre))
             {
                 StopSlide();
                 Centre = CentreTarget;

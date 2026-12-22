@@ -38,13 +38,27 @@ namespace TileStories.Editor.Tests
         public void TheDefaults_AreTheLabsSixAndTheTwoSnapCues_InTheEditorsOrder_QuietByDefault()
         {
             var s = new UiCueSettings();
-            CollectionAssert.AreEqual(UiCueRule.Ids, s.cues.Select(c => c.id), "tap, open, found, collect, wrong, page, snapped, snap_hint");
+            CollectionAssert.AreEqual(UiCueRule.Ids, s.cues.Select(c => c.id), "tap, select, open, found, collect, wrong, page, snapped, snap_hint");
             Assert.IsFalse(s.sound, "sounds are off until the author turns them on (quiet by default)");
             Assert.IsTrue(s.haptics, "haptics on");
             Assert.AreEqual("none", UiCueRule.Find(s, UiCueRule.SoftOops).hap, "Soft oops never buzzes");
             Assert.AreEqual("hmm", UiCueRule.Find(s, UiCueRule.SoftOops).snd, "...it says hmm");
             Assert.AreEqual(("selection", "tick", 0.6f), (UiCueRule.Find(s, UiCueRule.Tap).hap, UiCueRule.Find(s, UiCueRule.Tap).snd, UiCueRule.Find(s, UiCueRule.Tap).vol));
             Assert.AreEqual("reward", UiCueRule.Find(s, UiCueRule.Reward).hap, "Reward: success twice");
+        }
+
+        [Test]
+        public void TheSelectionTick_IsItsOwnQuieterCue_AndAnOldDesignStillPlaysIt()
+        {
+            Assert.AreEqual(1, UiCueRule.Ids.ToList().IndexOf(UiCueRule.Select), "after Tap in the Editor's order");
+            Assert.AreEqual("Selection tick", UiCueRule.About[UiCueRule.Select].Name);
+            var s = new UiCueSettings();
+            var select = UiCueRule.Find(s, UiCueRule.Select);
+            Assert.AreEqual(("selection", "tick", 0.3f), (select.hap, select.snd, select.vol));
+            Assert.Less(select.vol, UiCueRule.Find(s, UiCueRule.Tap).vol, "a pick is quieter than a button");
+            var old = new UiCueSettings { cues = UiCue.Defaults().Where(c => c.id != UiCueRule.Select).ToList() };
+            Assert.IsFalse(UiCueRule.IsOwn(old, UiCueRule.Select));
+            Assert.AreEqual("tick", UiCueRule.Find(old, UiCueRule.Select).snd, "a design.json saved before the cue reads its default");
         }
 
         [Test]

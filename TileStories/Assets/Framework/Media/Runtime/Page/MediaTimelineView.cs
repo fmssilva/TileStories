@@ -59,7 +59,7 @@ namespace TileStories.Media
         {
             var time = _time?.Invoke();
             Listen(_clock?.Invoke());
-            Timeline.ReduceMotion = reduceMotion;
+            Timeline.EnableInClassList(UiMotion.ReducedClass, reduceMotion);
             Timeline.ClearLanes();
             _lanes.Clear();
             _stops.Clear();

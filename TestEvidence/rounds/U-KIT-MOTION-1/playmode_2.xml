@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="6" result="Passed" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-22 11:53:05Z" end-time="2026-12-22 11:53:15Z" duration="9.651213">
+  <test-suite type="TestSuite" id="3200" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1860" result="Passed" start-time="2026-12-22 11:53:05Z" end-time="2026-12-22 11:53:15Z" duration="9.651213" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1826" result="Passed" start-time="2026-12-22 11:53:05Z" end-time="2026-12-22 11:53:15Z" duration="9.570966" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3195" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1826" result="Passed" start-time="2026-12-22 11:53:05Z" end-time="2026-12-22 11:53:15Z" duration="9.545060" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3196" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1826" result="Passed" start-time="2026-12-22 11:53:05Z" end-time="2026-12-22 11:53:15Z" duration="9.531121" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2695" name="DemoPagesGalleryTests" fullname="TileStories.Tests.DemoPagesGalleryTests" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-22 11:53:05Z" end-time="2026-12-22 11:53:14Z" duration="8.651235" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2696" name="Prints_TapLooks" fullname="TileStories.Tests.DemoPagesGalleryTests.Prints_TapLooks" methodname="Prints_TapLooks" classname="TileStories.Tests.DemoPagesGalleryTests" runstate="Explicit" seed="1116710851" result="Passed" start-time="2026-12-22 11:53:05Z" end-time="2026-12-22 11:53:14Z" duration="8.612769" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2739" name="KitMotionTapTests" fullname="TileStories.Tests.KitMotionTapTests" classname="TileStories.Tests.KitMotionTapTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-22 11:53:14Z" end-time="2026-12-22 11:53:14Z" duration="0.567623" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2741" name="ARowAndATile_TapThroughTsTap_ASwitchTicks" fullname="TileStories.Tests.KitMotionTapTests.ARowAndATile_TapThroughTsTap_ASwitchTicks" methodname="ARowAndATile_TapThroughTsTap_ASwitchTicks" classname="TileStories.Tests.KitMotionTapTests" runstate="Runnable" seed="449122110" result="Passed" start-time="2026-12-22 11:53:14Z" end-time="2026-12-22 11:53:14Z" duration="0.174874" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2740" name="GlideTo_GlidesOverItsDuration_ReducedLandsAtOnce" fullname="TileStories.Tests.KitMotionTapTests.GlideTo_GlidesOverItsDuration_ReducedLandsAtOnce" methodname="GlideTo_GlidesOverItsDuration_ReducedLandsAtOnce" classname="TileStories.Tests.KitMotionTapTests" runstate="Runnable" seed="369282720" result="Passed" start-time="2026-12-22 11:53:14Z" end-time="2026-12-22 11:53:14Z" duration="0.385072" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2817" name="TsAvatarButtonViewTests" fullname="TileStories.Tests.TsAvatarButtonViewTests" classname="TileStories.Tests.TsAvatarButtonViewTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-22 11:53:14Z" end-time="2026-12-22 11:53:15Z" duration="0.307890" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="2818" name="FourPlaces_FourLooks_ItsSize_TheBadgeOnTheCorner" fullname="TileStories.Tests.TsAvatarButtonViewTests.FourPlaces_FourLooks_ItsSize_TheBadgeOnTheCorner" methodname="FourPlaces_FourLooks_ItsSize_TheBadgeOnTheCorner" classname="TileStories.Tests.TsAvatarButtonViewTests" runstate="Runnable" seed="1016615320" result="Passed" start-time="2026-12-22 11:53:14Z" end-time="2026-12-22 11:53:15Z" duration="0.092287" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2819" name="TheCtaLight_InEveryState_SelectedAndTalkingToo" fullname="TileStories.Tests.TsAvatarButtonViewTests.TheCtaLight_InEveryState_SelectedAndTalkingToo" methodname="TheCtaLight_InEveryState_SelectedAndTalkingToo" classname="TileStories.Tests.TsAvatarButtonViewTests" runstate="Runnable" seed="1990755907" result="Passed" start-time="2026-12-22 11:53:15Z" end-time="2026-12-22 11:53:15Z" duration="0.100813" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2820" name="TheVoice_RingAndFaceMove_ReduceMotion_KeepsItStill" fullname="TileStories.Tests.TsAvatarButtonViewTests.TheVoice_RingAndFaceMove_ReduceMotion_KeepsItStill" methodname="TheVoice_RingAndFaceMove_ReduceMotion_KeepsItStill" classname="TileStories.Tests.TsAvatarButtonViewTests" runstate="Runnable" seed="1141549334" result="Passed" start-time="2026-12-22 11:53:15Z" end-time="2026-12-22 11:53:15Z" duration="0.111375" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 0 times
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 3 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

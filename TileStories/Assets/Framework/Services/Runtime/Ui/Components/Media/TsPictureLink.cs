@@ -1,4 +1,4 @@
-// The Picture link: a link to a media item inside words, its picture in front.
+// The Picture link: a link to a media item, picture first.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -14,6 +14,8 @@ namespace TileStories.Services
         private readonly TsText _tag = new("", "small") { UnityBox = true, name = "tag", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private readonly TsText _words = new("", "label") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _next = new("next") { name = "next", pickingMode = PickingMode.Ignore };
+
+        public TsTap Answer { get; }
 
         public TsPictureLink() : this(null, "", "") { }
 
@@ -33,6 +35,7 @@ namespace TileStories.Services
             Picture = picture;
             Tag = tag;
             Words = words;
+            Answer = TsTap.Hook(this, null);
         }
 
         [UxmlAttribute] public Texture2D Picture { get => _picture.style.backgroundImage.value.texture; set { _picture.style.backgroundImage = value; _picture.EnableInClassList(Block + "__picture--none", value == null); } }

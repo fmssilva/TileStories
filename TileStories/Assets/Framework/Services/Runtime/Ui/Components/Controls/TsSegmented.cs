@@ -114,6 +114,7 @@ namespace TileStories.Services
         {
             int index = _items.Count;
             var item = new TsPressable(Block + "__item", () => { Choose(index); Picked?.Invoke(index); }) { name = "segment-" + index };
+            item.Presses(item, UiCueRule.Select);
             item.Add(TsParts.Frame());
             TsParts.Pill(item);
             item.Add(new TsVolume { name = "volume" });

@@ -48,7 +48,7 @@ namespace TileStories.Services
 
         private void Flip()
         {
-            Drifting = ThemeController.Motion == MotionLevel.Follow;
+            Drifting = UiMotion.Plays(this, MotionRule.AmbientLoop);
             if (!Drifting)
             {
                 _pic.RemoveFromClassList(FarClass);

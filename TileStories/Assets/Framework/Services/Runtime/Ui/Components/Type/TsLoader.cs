@@ -1,4 +1,4 @@
-// A loader's beat (U-CL K10, C2-7: the one copy of what the spinner and the tiles shared): one beat
+// A loader's beat: the one copy the spinner and tiles share.
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -34,7 +34,7 @@ namespace TileStories.Services
         private void Retime()
         {
             float beat = 0f;
-            if (TsParts.LoopsStill(this) || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryNumber(BeatToken, out beat) || beat <= 0f)
+            if (!UiMotion.Plays(this, MotionRule.AmbientLoop) || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryNumber(BeatToken, out beat) || beat <= 0f)
             {
                 Stop();
                 return;

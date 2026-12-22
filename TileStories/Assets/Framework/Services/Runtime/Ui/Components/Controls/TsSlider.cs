@@ -1,5 +1,4 @@
-// The Slider: Unity's Slider on the theme's tokens, its words and value above, marks below. Level 3 (KIT-U3): the track is sunk,
-// the fill the coloured tone, the knob raised n3 (--ts-el-slider-*); no «calha» of its own.
+// The Slider: Unity's Slider on the theme's tokens, with marks.
 using System;
 using UnityEngine.UIElements;
 
@@ -15,6 +14,8 @@ namespace TileStories.Services
         private readonly Slider _slider = new(0f, 1f) { name = "track" };
         private VisualElement _pin, _ends;
         private Func<float, string> _valueText;
+        private bool _dragging;
+        private int _step;
 
         public TsSlider() : this("", 0.5f) { }
 
@@ -40,7 +41,10 @@ namespace TileStories.Services
             var trackVolume = new TsVolume { name = "track-volume" };
             trackVolume.AddToClassList(Block + "__track-volume"); trackVolume.AddToClassList(TsRoughFrame.SeedSkip);
             tracker?.Insert(1, trackVolume);
-            _slider.RegisterValueChangedCallback(e => ShowValue());
+            _slider.RegisterCallback<PointerDownEvent>(_ => (_dragging, _step) = (true, UiCueRule.SliderStep(_slider.value)), TrickleDown.TrickleDown);
+            _slider.RegisterCallback<PointerUpEvent>(_ => _dragging = false, TrickleDown.TrickleDown);
+            _slider.RegisterCallback<PointerCaptureOutEvent>(_ => _dragging = false);
+            _slider.RegisterValueChangedCallback(e => { ShowValue(); Tick(e.newValue); });
             Add(_slider);
             _valueText = valueText;
             Words = words;
@@ -60,6 +64,14 @@ namespace TileStories.Services
         }
 
         public Slider Track => _slider;
+
+        private void Tick(float value)
+        {
+            int step = UiCueRule.SliderStep(value);
+            if (!_dragging || step == _step) return;
+            _step = step;
+            UiEffects.Feedback(this, UiCueRule.Select);
+        }
 
         [UxmlAttribute] public string Words { get => _label.text; set => _label.text = value ?? ""; }
         [UxmlAttribute] public float Value { get => _slider.value; set { _slider.SetValueWithoutNotify(Math.Max(0f, Math.Min(1f, value))); ShowValue(); } }

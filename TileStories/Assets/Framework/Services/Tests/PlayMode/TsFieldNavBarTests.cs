@@ -10,7 +10,7 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // TsField and TsNavBar in the four looks on a real panel: a real tap on every interactive part, Playful's hand frames, Premium's paint.
+    // TsField and TsNavBar in four looks: real taps on every part.
     [Category("Services")]
     public class TsFieldNavBarTests
     {
@@ -89,7 +89,7 @@ namespace TileStories.Tests
                 new TsNavBar.ItemLook { Words = "Stories", Icon = "bookOpen", SelectedIcon = "bookOpen", IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = "--ts-on-accent" },
                 new TsNavBar.ItemLook { Words = "Media", Icon = "camera", SelectedIcon = "camera", IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = "--ts-on-accent" },
             });
-            l.Bar.ReduceMotion = true;
+            l.Bar.EnableInClassList(UiMotion.ReducedClass, true);
             l.Bar.Tapped += i => _barTapped = i;
             var barBox = new VisualElement();
             barBox.style.marginTop = 60;
@@ -121,7 +121,6 @@ namespace TileStories.Tests
                 Assert.IsTrue(l.Search.Box.worldBound.Contains(l.Filters.worldBound.center) && l.Search.Box.worldBound.Contains(l.Mic.worldBound.center),
                     $"{l}: the mic and Filters sit inside the field");
                 Assert.IsTrue(l.Filters.ClassListContains("ts-ibtn--in-field"), $"{l}: a field tool wears the field context");
-                // - AT-257: at rest the tool is defined all round, a hand circle in the main line on a clear face (V11 «v disc»)
                 double restLw = 0;
                 if (playful)
                 {
@@ -158,10 +157,8 @@ namespace TileStories.Tests
                 else
                 {
                     var ring = Resolve(l.Root, "--ts-accent-ring");
-                    // - the ring's transition runs on the clock (--ts-duration, ~210 ms), not on frames: an unthrottled frame can be under 1 ms
                     var clock = System.Diagnostics.Stopwatch.StartNew();
                     while (l.Text.Box.resolvedStyle.borderTopColor != ring && clock.ElapsedMilliseconds < 2000) yield return null;
-                    // - Color's == (the wait's own test, Unity's float tolerance), not Equals: the transition can land a rounding step off the token
                     Assert.IsTrue(l.Text.Box.resolvedStyle.borderTopColor == ring, $"{l}: Premium: focus is the accent ring, once its transition ends ({l.Text.Box.resolvedStyle.borderTopColor} vs {ring})");
                 }
                 l.Text.Input.Blur();
@@ -274,7 +271,6 @@ namespace TileStories.Tests
                     bar.Choose(2);
                     for (int f = 0; f < 3; f++) yield return null;
                     Assert.AreEqual(1, Deformations(bar), $"{at}: chosen elsewhere: one deformation, the chosen one");
-                    // - over a bell the centre stays on the edge; in a cradle it sinks NB-101's share of its radius (U-AT3a3)
                     float sinkPx = NavBarShapeRule.Sink(depth, bar.RaisedDiscRadius);
                     Assert.AreEqual(bar.Row.worldBound.yMin + sinkPx, bar.Disc.worldBound.center.y, CentreTolerancePx, $"{at}: the chosen disc sits centred on the edge, {sinkPx:0.0} lower in a cradle");
                     float x = bar.Disc.worldBound.center.x - bar.worldBound.xMin;

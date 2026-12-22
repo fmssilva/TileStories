@@ -1,4 +1,5 @@
-// The page scroller: vertical (or a sideways strip), no bars, its content at least the page's height; it fades what it cuts.
+// The page scroller: no bars, fades what it cuts, glides to targets.
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -12,6 +13,8 @@ namespace TileStories.Services
         public const string Block = "ts-scroll";
         public const string CentreClass = Block + "--centre";
         public const string FadeStripToken = "--ts-fade-strip";
+        public const string GlideToken = "--ts-duration-slow";
+        public const string GlideEase = "ease-out-cubic";
         public enum Mask { Off, Cut, Edges }
 
         private bool _fill;
@@ -46,6 +49,31 @@ namespace TileStories.Services
         }
 
         public Mask MaskMode => _mask;
+
+        public EffectHandle GlideTo(VisualElement target, Action done = null) =>
+            GlideTo(this, () => target.worldBound.y - contentContainer.worldBound.y, done);
+
+        public static EffectHandle GlideTo(ScrollView scroll, Func<float> targetY, Action done = null, Action<float> drive = null, Action finish = null)
+        {
+            drive ??= y => scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, y);
+            float Clamped() => Mathf.Clamp(targetY(), 0f, Mathf.Max(0f, scroll.verticalScroller.highValue));
+            float from = scroll.scrollOffset.y;
+            double seconds = EnterExitPresetRule.Seconds(UiMotion.TokenReader(scroll)(GlideToken));
+            if (!UiMotion.Plays(scroll, MotionRule.ScrollTo) || seconds <= 0 || Mathf.Abs(Clamped() - from) < 0.5f)
+            {
+                UiEffects.Driver.Cancel(scroll, EffectSlot.Motion);
+                drive(Clamped());
+                finish?.Invoke();
+                done?.Invoke();
+                return null;
+            }
+            EventCallback<PointerDownEvent> grabbed = null;
+            grabbed = _ => UiEffects.Driver.Cancel(scroll, EffectSlot.Motion);
+            scroll.RegisterCallback(grabbed, TrickleDown.TrickleDown);
+            return UiEffects.Driver.Play(scroll, EffectSlot.Motion, seconds, 0, _ => EffectPose.Rest,
+                extra: t => drive(Mathf.Lerp(from, Clamped(), (float)EffectCurveRule.Ease(GlideEase, t))),
+                finish: () => { scroll.UnregisterCallback(grabbed, TrickleDown.TrickleDown); finish?.Invoke(); }, done: done);
+        }
 
         private void Refade(GeometryChangedEvent e) => Fade();
 

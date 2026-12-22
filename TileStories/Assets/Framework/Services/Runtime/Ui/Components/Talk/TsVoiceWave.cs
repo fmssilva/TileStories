@@ -1,4 +1,4 @@
-// The voice wave: rounded bars, a voice's pattern while it speaks or a take's levels.
+// The voice wave: rounded bars following a voice or a take.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -47,8 +47,7 @@ namespace TileStories.Services
             }
         }
 
-        public bool ReduceMotion { get; set; }
-        private bool Reduced => ReduceMotion || TsParts.MotionOf(this).Reduce;
+        private bool Reduced => !UiMotion.Plays(this, MotionRule.FollowVoice);
 
         public IReadOnlyList<float> Levels
         {

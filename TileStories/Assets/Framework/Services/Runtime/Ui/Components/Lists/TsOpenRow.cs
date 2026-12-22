@@ -1,4 +1,4 @@
-﻿// The Open Row: a preview's last line that opens a page.
+// The Open Row: a preview's last line that opens a page.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -14,12 +14,13 @@ namespace TileStories.Services
 
         public TsText Words { get; }
         public TsChevron Chevron { get; }
-        public string Emphasis { get; private set; } = Plain;
+        public string Emphasis => OpenRowMotionRule.Effective(_asked, !UiMotion.Plays(this, MotionRule.AmbientLoop));
         public Func<float> Clock { get; set; } = () => Time.realtimeSinceStartup;
         public Color32[] LastGlyphTints { get; private set; } = Array.Empty<Color32>();
 
         private readonly IVisualElementScheduledItem _tick;
         private Color _shine;
+        private string _asked = Plain;
 
         public static TsPanel OnPlate(string preview, TsOpenRow row)
         {
@@ -80,10 +81,10 @@ namespace TileStories.Services
             RegisterCallback<DetachFromPanelEvent>(_ => _tick.Pause());
         }
 
-        public void Show(string words, string emphasis, bool reduceMotion)
+        public void Show(string words, string emphasis)
         {
             Words.text = words ?? "";
-            Emphasis = OpenRowMotionRule.Effective(emphasis, reduceMotion);
+            _asked = emphasis;
             Run();
             Tick();
         }

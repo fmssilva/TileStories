@@ -5,10 +5,7 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The card's floating Guide button (DC-20, DC-44, DC-79): the App tab's Avatar button (M) at the sheet's bottom left, where the card shows
-    // no bar -- at Half always, at Full on a card too poor for a bar (DC-13) -- so the guide is one tap away in every state of the card's flow
-    // (CardFlowRule.GuideFloats). A tap runs the bar's Guide action (CardNavBarSettings.GuideAction) for the place. It FLOATS in its own layer
-    // right after the sheet: drawn over the sheet, never clipped by it, taking none of its room. The sheet owns one.
+    // The card's floating Guide button: the kit's Avatar button, bottom left.
     public sealed class CardGuideButton
     {
         public const string LayerClass = "poi-card-guide";
@@ -19,14 +16,12 @@ namespace TileStories.Card
 
         private string _place;
 
-        // Its layer over the sheet (no finger of its own: a tap beside the button reaches the card under it)
         public VisualElement Layer { get; }
         public TsAvatarButton Button { get; }
         public bool IsShown => Button.style.display == DisplayStyle.Flex;
 
         public CardGuideButton()
         {
-            // - the card's tokens live on these classes (CardTokens.uss), the theme's arrive from the app root
             Layer = new VisualElement { name = LayerClass, pickingMode = PickingMode.Ignore };
             Layer.AddToClassList("ts-card");
             Layer.AddToClassList("ts-theme-default");
@@ -41,15 +36,12 @@ namespace TileStories.Card
             Apply(false, 0f);
         }
 
-        // The place a tap asks the guide about, and Reduce motion (the button's ring and voice still)
-        public void Bind(string place, bool reduceMotion)
+        public void Bind(string place)
         {
             _place = place;
-            Button.ReduceMotion = reduceMotion;
             PoiCardHost.DressGuideFace?.Invoke(Button.Face);
         }
 
-        // Shown or not, `bottom` above the sheet's foot (its gap over what lies under it), at the bar's side inset from the left edge
         public void Apply(bool shown, float bottom)
         {
             Button.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;

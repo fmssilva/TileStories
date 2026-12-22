@@ -1,5 +1,4 @@
-// The Switch: Unity's Toggle drawn as a track and a knob. Level 3 (KIT-U3): the track sunk (on: the coloured tone), the knob raised n3
-// (--ts-el-switch-*); no «calha» of its own.
+// The Switch: Unity's Toggle drawn as a track and a knob.
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -32,12 +31,19 @@ namespace TileStories.Services
             SetValueWithoutNotify(on);
             _track = track;
             _knob = knob;
-            this.RegisterValueChangedCallback(_ => Wear());
+            RegisterCallback<PointerDownEvent>(_ => _touched = true, TrickleDown.TrickleDown);
+            this.RegisterValueChangedCallback(_ =>
+            {
+                Wear();
+                if (_touched) UiEffects.Feedback(this, UiCueRule.Select);
+                _touched = false;
+            });
             ButtonStates.Hook(this, Wear);
         }
 
         public const string TrackPick = ButtonStateRule.PickPrefix + "switch-track", OnPick = ButtonStateRule.PickPrefix + "switch-on", KnobPick = ButtonStateRule.PickPrefix + "switch-knob";
         private readonly VisualElement _track, _knob;
+        private bool _touched;
 
         public override void SetValueWithoutNotify(bool newValue)
         {

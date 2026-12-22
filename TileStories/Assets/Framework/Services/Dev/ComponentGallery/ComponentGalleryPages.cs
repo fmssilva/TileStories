@@ -1,4 +1,4 @@
-﻿// The ComponentGallery's pages: kit families and entry screens, kit views only.
+// The ComponentGallery's pages: kit families and entry screens, kit views only.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -27,6 +27,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Media: return Media(backdrop);
                 case ComponentGalleryHarness.Page.Downloads: return Downloads(backdrop);
                 case ComponentGalleryHarness.Page.Effects: return ComponentGalleryEffects.Build(backdrop);
+                case ComponentGalleryHarness.Page.TapLooks: return ComponentGalleryTapLooks.Build(backdrop);
                 case ComponentGalleryHarness.Page.Nav: return Nav(backdrop);
                 case ComponentGalleryHarness.Page.Fields: return Fields(backdrop);
                 case ComponentGalleryHarness.Page.States: return States(backdrop);

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -9,9 +9,7 @@ using Stop = TileStories.Services.SheetStopRule.Stop;
 
 namespace TileStories.Media
 {
-    // The item page's panel (md-09, md-16, md-07, md-17; MD-475, 484, 554, 569): a glass panel under the plate with its grabber and the
-    // Chevron ⌄ (Primary) that lowers it to its head (Peek) and raises it back (Half), then in one scroll: the first line («Photo · 1662»,
-    // only while the head shows the path: else the head says it, NB-95), the record's caption and credit, «In this picture · N» with one
+    // The item page's glass panel: grabber, about, points and animations.
     public sealed class MediaItemPanel
     {
         public const string Block = "md-panel";
@@ -416,22 +414,10 @@ namespace TileStories.Media
             }
         }
 
-        public void RevealAnimations(long ms)
+        public void RevealAnimations()
         {
-            if (Animations.style.display == DisplayStyle.None) return;
-            float to = Animations.layout.y;
-            if (float.IsNaN(to)) return;
-            float from = Scroll.scrollOffset.y;
-            if (ms <= 0) { Scroll.scrollOffset = new Vector2(0f, to); return; }
-            double start = Time.realtimeSinceStartupAsDouble;
-            IVisualElementScheduledItem item = null;
-            item = Scroll.schedule.Execute(() =>
-            {
-                float t = Mathf.Clamp01((float)((Time.realtimeSinceStartupAsDouble - start) * 1000.0 / ms));
-                float eased = 1f - Mathf.Pow(1f - t, 3f);
-                Scroll.scrollOffset = new Vector2(0f, Mathf.Lerp(from, to, eased));
-                if (t >= 1f) item.Pause();
-            }).Every(16);
+            if (Animations.style.display == DisplayStyle.None || float.IsNaN(Animations.layout.y)) return;
+            TsScroll.GlideTo(Scroll, () => Animations.layout.y);
         }
 
         private void Toggle()

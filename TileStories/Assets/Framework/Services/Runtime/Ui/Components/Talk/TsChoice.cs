@@ -34,6 +34,7 @@ namespace TileStories.Services
         {
             int index = _options.Count;
             var opt = new TsPressable(Block + "__opt", () => Select(index, true));
+            opt.Presses(opt, UiCueRule.Select);
             TsParts.AddFrameAndRing(opt);
             ButtonStates.Hook(opt, () => WearOption(opt));
             if (icon != "" || guide)

@@ -1,4 +1,4 @@
-// The App tab's read-along (1.2.7 Read-along; DC-175, DC-176, LY2-07): lights the words being said in any text, the one look for
+// The read-along: lights the words being said in any text.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -52,7 +52,7 @@ namespace TileStories.Services
         private TsReadAlong(TextElement text)
         {
             Text = text;
-            Reduced = () => TsParts.MotionOf(Text).Reduce;
+            Reduced = () => !UiMotion.Plays(Text, MotionRule.FollowVoice);
             Layer = new VisualElement { name = "ts-read-along", pickingMode = PickingMode.Ignore, userData = this };
             Layer.AddToClassList(LayerClass);
             Layer.style.position = Position.Absolute;

@@ -108,7 +108,6 @@ namespace TileStories.Tests
             for (int i = 0; i < 3; i++) yield return null;
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "hold and ready: Start hands over to the wall by itself");
             Assert.IsFalse(host.Covering);
-            // - the consent's page covers the wall in the same frame (the metrics on, never answered); a No, then the look, the visit
             var consent = host.EntryPage as ConsentView;
             Assert.IsNotNull(consent, "the consent's page over the wall");
             Assert.IsNotNull(consent.Lists.Q(className: ConsentView.YesListClass), "its two lists");
@@ -142,11 +141,10 @@ namespace TileStories.Tests
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
         }
 
-        // Frames of real time a wait may take before it fails (a transition of well under a second)
         private const float WaitSeconds = 4f;
 
         [UnityTest]
-        public IEnumerator StartLeaves_ItsWordsFirst_ThenThePictureAndTheGroundClear_AndAtOnceUnderCalmAndReduceMotion()
+        public IEnumerator StartLeaves_ItsWordsFirst_ThenThePictureAndTheGroundClear_CalmKeepsIt_ReducedCutIsAtOnce()
         {
             yield return null;
             Assert.AreEqual(MotionLevel.Follow, ThemeController.Motion, "precondition: the run follows the look's motion");
@@ -178,7 +176,6 @@ namespace TileStories.Tests
             Assert.IsTrue(wordsFirst, "the words had left while the picture still stood");
             yield return null;
             Assert.IsNull(host.Root.Q(className: AppScreensHost.GroundLeavingClass), "and the stand-in ground went with it");
-            // - the first pages end (a No, Skip to Azu's welcome, On my own; the Editor's camera is allowed): the next launches are later ones
             AppLaunchHost.Answer(false, ConsentWho.None);
             AppLaunchHost.PagesSkip();
             AppLaunchHost.PagesEntry(AppLaunchHost.EntryOwn);
@@ -186,19 +183,29 @@ namespace TileStories.Tests
             var (level, cut) = (ThemeController.Motion, ThemeController.ReduceCut);
             try
             {
-                foreach (var still in new[] { MotionLevel.Reduced, MotionLevel.Calm })
-                {
-                    ThemeController.SetMotion(still, false);
-                    AppLaunchHost.Begin(DeviceStateStore.Current, new AppScreensSettings());
-                    for (int i = 0; i < 3; i++) yield return null;
-                    start = host.View as StartView;
-                    Assert.IsNotNull(start, "precondition: Start shows (" + still + ")");
-                    AppLaunchHost.Hold();
-                    AppLaunchHost.Ready();
-                    Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
-                    Assert.IsNull(start.panel, still + ": Start goes at once");
-                    Assert.IsNull(host.Root.Q(className: AppScreensHost.GroundLeavingClass), still + ": no ground lingers");
-                }
+                ThemeController.SetMotion(MotionLevel.Calm, false);
+                AppLaunchHost.Begin(DeviceStateStore.Current, new AppScreensSettings());
+                for (int i = 0; i < 3; i++) yield return null;
+                start = host.View as StartView;
+                Assert.IsNotNull(start, "precondition: Start shows (Calm)");
+                AppLaunchHost.Hold();
+                AppLaunchHost.Ready();
+                Assert.AreEqual(RouterRule.Main, AppScreens.Router.View);
+                Assert.IsNotNull(start.panel, "Calm keeps the screen transition: Start leaves, not at once");
+                Assert.AreEqual(MotionForm.Play, UiMotion.Of(start, MotionRule.Transition));
+                until = Time.realtimeSinceStartup + WaitSeconds;
+                while (start.panel != null && Time.realtimeSinceStartup < until) yield return null;
+                Assert.IsNull(start.panel, "Calm: then Start is gone");
+
+                ThemeController.SetMotion(MotionLevel.Reduced, true);
+                AppLaunchHost.Begin(DeviceStateStore.Current, new AppScreensSettings());
+                for (int i = 0; i < 3; i++) yield return null;
+                start = host.View as StartView;
+                Assert.IsNotNull(start, "precondition: Start shows (Reduced, cut)");
+                AppLaunchHost.Hold();
+                AppLaunchHost.Ready();
+                Assert.IsNull(start.panel, "Reduced with cuts: Start goes at once");
+                Assert.IsNull(host.Root.Q(className: AppScreensHost.GroundLeavingClass), "Reduced with cuts: no ground lingers");
             }
             finally { ThemeController.SetMotion(level, cut); }
         }
@@ -213,7 +220,6 @@ namespace TileStories.Tests
             Assert.IsNotNull((host.View as StartView)?.LoadingLine, "precondition: Start with its loading line");
             Assert.AreEqual("azulejo_blue", Picture(host).name, "precondition: no picture named: the framework's tile picture");
 
-            // - a visitor who never passed the first pages: Start again, drawn from the new settings
             AppLaunchHost.UseSettings(new AppScreensSettings { start = new StartScreenSettings { lines = false, picture = "images/lisbon_1755" } });
             yield return null;
             var start = host.View as StartView;
@@ -228,7 +234,6 @@ namespace TileStories.Tests
             AppLaunchHost.PagesSkip();
             AppLaunchHost.PagesEntry(AppLaunchHost.EntryOwn);
 
-            // - once passed: the loading screen, which holds, then hands over by itself
             float began = Time.realtimeSinceStartup;
             AppLaunchHost.UseSettings(new AppScreensSettings { start = new StartScreenSettings { hold = 1 } });
             yield return null;
@@ -239,7 +244,6 @@ namespace TileStories.Tests
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "the hold handed over by itself");
             Assert.GreaterOrEqual(Time.realtimeSinceStartup - began, 0.95f, "after its second");
 
-            // - Show Start Off while Start holds: the wall at once, and the old hold hands nothing over later
             AppLaunchHost.UseSettings(new AppScreensSettings { start = new StartScreenSettings { hold = 1 } });
             yield return null;
             Assert.AreEqual(RouterRule.Start, AppScreens.Router.View, "precondition: Start holds");
