@@ -3,6 +3,10 @@
 The one Lab of TileStories. **Its entry is `lab_src/README.md`**: what the Lab is, its link, how to build, serve, test and publish,
 and where each domain lives. This page says only what this folder holds.
 
+**The Lab is a mockup tool, not the look reference (22 Dec).** It is behind Unity on the top bar, glass, accent and gold,
+the item page (no PathPage page) and the 1.2.x Editor stubs: list in `TestEvidence/rounds/U-LAB-CATCHUP/left.md`.
+Judge look and item-page behaviour from the decided mockup prints and Unity prints; the look is picked in Unity option sheets.
+
 | Path | What it is |
 |---|---|
 | `lab_src/` | the Lab: its code (`src/`), build, tests, tools and maps (`lab_src/README.md`, `lab_src/PROTOTYPE_STRUCTURE.md`) |
