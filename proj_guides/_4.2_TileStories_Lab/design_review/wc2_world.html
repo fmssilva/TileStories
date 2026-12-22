@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>WC2 · O contentor no mundo v2: as maquetas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1240px;margin:0 auto;padding:24px}
+h1{font-size:27px;margin:20px 0 4px}h2{margin:34px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px;font-size:21px}h3{margin:18px 0 6px;font-size:16px}
+.lead{color:#5a5246}
+.strip{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0;width:186px}figure img{width:186px;border-radius:12px;display:block;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+figure.w img,figure.w{width:250px}
+figcaption{font-size:12.5px;color:#3e382f;margin-top:4px;line-height:1.3}
+.rec{display:inline-block;background:#1f6f43;color:#fff;font:700 11px/1 system-ui;padding:3px 6px;border-radius:5px;margin-right:4px;vertical-align:1px}
+.new{display:inline-block;background:#b5651d;color:#fff;font:700 11px/1 system-ui;padding:3px 6px;border-radius:5px;vertical-align:1px}
+.box{background:#fff;border-radius:14px;padding:12px 16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.ver{background:#fff8e6;border-left:4px solid #e0a82e;border-radius:8px;padding:6px 12px;margin:8px 0;font-size:14px}
+.dec li{margin:3px 0}
+ul{margin:6px 0 6px 20px;padding:0}
+.tree{font:13px/1.5 Consolas,monospace;white-space:pre;background:#fff;border-radius:10px;padding:12px 14px;overflow:auto}
+.tree .n{color:#1f6f43;font-weight:700}.tree .c{color:#b5651d;font-weight:700}.tree .x{color:#a11;text-decoration:line-through}
+.why{color:#6b6255;font-size:13px}
+img.ed{width:100%;max-width:1170px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+</style></head><body><main>
+
+<h1>WC2 · O contentor no mundo v2: as maquetas</h1>
+<p class="lead">Decide o aspeto de tudo o que vai à parede antes de construir a pele (U-WC2-7): 10 maquetas, a recomendada primeiro em cada uma. ~12 min. Telemóvel vertical, Premium claro; os 4 looks onde o look muda. Plano aceite: <code>domains/world-container/_world-container.md</code> §11–§19; as decisões novas voltam para lá. Cada peça é uma peça da tab App pelo nome; <span class="new">kit novo</span> = peça que falta e entra no kit primeiro.</p>
+
+<h2>1 · Estados do lugar · Versão recomendada</h2>
+<ul>
+<li>O lugar decide os seus filhos por estado (regra pura do <code>PlaceWorldGroup</code>); nenhuma página o faz à mão.</li>
+<li>Dentro: os outros lugares esbatidos; a pousar: marcadores inertes (sem toque, mesmo aspeto); a animar: escondidos.</li>
+<li>Fora ≥ 1 s: as peças da parede esvaem-se 300 ms e ficam ancoradas; a doca fica.</li>
+</ul>
+<div class="ver"><b>Ver aqui:</b> o que se vê de cada filho (identidade, peça, doca, Azu, outros lugares) em cada quadro.</div>
+<div class="strip">
+<figure><img src="wc2/s1a_rest.jpg"><figcaption>1 · Repouso (o ecrã RA de hoje)</figcaption></figure>
+<figure><img src="wc2/s1b_ontap.jpg"><figcaption>2 · On tap: o lugar escolhido, os outros cedem pela escada</figcaption></figure>
+<figure><img src="wc2/s1c_inside.jpg"><figcaption><span class="rec">RECOMENDADO</span>3 · Dentro: página no mundo, os outros esbatidos</figcaption></figure>
+<figure><img src="wc2/s1d_placing.jpg"><figcaption>4 · A pousar: contorno do sítio, marcadores inertes</figcaption></figure>
+<figure><img src="wc2/s1e_anim.jpg"><figcaption>5 · Parede a animar: identidade e marcadores escondidos</figcaption></figure>
+<figure><img src="wc2/s1f_lost.jpg"><figcaption>6 · Fora ≥ 1 s: esvai 300 ms, a doca fica</figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3>
+<ul class="dec"><li>Tabela de estados do §12 tal como está → <b>Recomendado: assim</b> (os prints não mostram nenhuma colisão).</li></ul>
+
+<h2>2 · Chegada com as ajudas · Versão recomendada</h2>
+<ul>
+<li>Ordem: voa da doca (400 ms, rasto) → contorno tracejado do sítio + seta da peça ao sítio → sítio fora do ecrã = guia de borda (<code>EdgeIndicatorView</code>) → íman a &lt; 5 cm e &lt; 5° → encaixado: clarão + cantos (<code>TsShowFrame</code>) + «In place» (<code>TsNotice</code>) + toque leve.</li>
+<li>Contorno e seta em dourado: são «a indicação do caminho para um lugar» (AT-217), não um 4.º uso.</li>
+<li>Um jogo só desliga partes (máscara <code>PlacingAids</code>); no difícil fica a peça e o íman.</li>
+<li><span class="new">kit novo</span> <b>TsSnapAid</b> (nível 4): contorno tracejado + seta, num só sítio; o <b>rasto do voo</b> é um efeito da biblioteca (1.2.7), não uma peça.</li>
+</ul>
+<div class="ver"><b>Ver aqui:</b> a ordem das ajudas (a → e) e o que sobra quando um jogo as desliga (f).</div>
+<div class="strip">
+<figure><img src="wc2/s2a_fly.jpg"><figcaption>a · voa da doca, rasto</figcaption></figure>
+<figure><img src="wc2/s2b_target_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>b · contorno + seta (dourado)</figcaption></figure>
+<figure><img src="wc2/s2c_edge.jpg"><figcaption>c · sítio fora do ecrã: guia de borda</figcaption></figure>
+<figure><img src="wc2/s2d_magnet.jpg"><figcaption>d · perto: o íman puxa</figcaption></figure>
+<figure><img src="wc2/s2e_snapped.jpg"><figcaption>e · encaixado: clarão + cantos + «In place»</figcaption></figure>
+<figure><img src="wc2/s2f_game.jpg"><figcaption>f · jogo difícil: só a peça (o íman fica)</figcaption></figure>
+</div>
+<h3>Os 4 looks (b)</h3>
+<div class="strip">
+<figure><img src="wc2/s2b_target_pl.jpg"><figcaption>Premium claro</figcaption></figure>
+<figure><img src="wc2/s2b_target_pd.jpg"><figcaption>Premium escuro</figcaption></figure>
+<figure><img src="wc2/s2b_target_yl.jpg"><figcaption>Playful claro</figcaption></figure>
+<figure><img src="wc2/s2b_target_yd.jpg"><figcaption>Playful escuro</figcaption></figure>
+</div>
+<h3>Opções também analisadas</h3>
+<div class="strip">
+<figure><img src="wc2/s2b_target_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · contorno + seta, dourado</figcaption></figure>
+<figure><img src="wc2/s2_optB.jpg"><figcaption>Opção B · contorno + seta no acento <span class="why">— perde-se no azul dos azulejos</span></figcaption></figure>
+<figure><img src="wc2/s2_optC.jpg"><figcaption>Opção C · só contorno, sem seta <span class="why">— com a peça longe, não se liga uma ao outro</span></figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3>
+<ul class="dec">
+<li>Cor das ajudas → <b>Recomendado: dourado</b> (caminho para um lugar, AT-217; o azul some na parede de azulejo).</li>
+<li>Seta da peça ao sítio → <b>Recomendado: sim, pontilhada, desaparece ao encaixar</b>.</li>
+<li>Peça nova → <b>Recomendado: TsSnapAid no nível 4</b> (contorno + seta; um token de traço e o dourado do nível 1).</li>
+</ul>
+
+<h2>3 · A página no mundo, a mesma para os 6 tipos · Versão recomendada</h2>
+<ul>
+<li>Mesma cabeça, mesma aba de comandos por baixo da peça, mesma doca (painel de descrição com os 2 ímanes), mesma barra de itens: só o verbo muda.</li>
+<li>Foto, vídeo, então e agora = Encaixar (cantos dourados no sítio) · 3D = Flutuar sobre o anel · 360 = Janela · Animação = Por cima.</li>
+<li>A aba = opção <code>Form: tab</code> do <code>TsCommandRows</code> (Q4), não uma peça nova; On the wall fica o CTA dourado.</li>
+<li><span class="new">kit novo</span> <b>anel do 3D</b> (o chão do Flutuar): uma opção da peça 3D do kit, não do domínio.</li>
+</ul>
+<div class="ver"><b>Ver aqui:</b> que de um tipo para o outro só muda a peça e o andar do tipo nos comandos.</div>
+<div class="strip">
+<figure><img src="wc2/p3_photo_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>Foto · Encaixar</figcaption></figure>
+<figure><img src="wc2/p3_video.jpg"><figcaption>Vídeo · Encaixar, tempo no bordo</figcaption></figure>
+<figure><img src="wc2/p3_3d.jpg"><figcaption>3D · Flutuar sobre o anel</figcaption></figure>
+<figure><img src="wc2/p3_360.jpg"><figcaption>360 · Janela</figcaption></figure>
+<figure><img src="wc2/p3_thennow.jpg"><figcaption>Então e agora · Encaixar</figcaption></figure>
+<figure><img src="wc2/p3_anim.jpg"><figcaption>Animação · Por cima</figcaption></figure>
+</div>
+<h3>Os 4 looks (foto)</h3>
+<div class="strip">
+<figure><img src="wc2/p3_photo_pl.jpg"><figcaption>Premium claro</figcaption></figure>
+<figure><img src="wc2/p3_photo_pd.jpg"><figcaption>Premium escuro</figcaption></figure>
+<figure><img src="wc2/p3_photo_yl.jpg"><figcaption>Playful claro</figcaption></figure>
+<figure><img src="wc2/p3_photo_yd.jpg"><figcaption>Playful escuro</figcaption></figure>
+</div>
+<h3>Opções também analisadas</h3>
+<div class="strip">
+<figure><img src="wc2/p3_photo_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · aba debaixo da peça</figcaption></figure>
+<figure><img src="wc2/p3_optB.jpg"><figcaption>Opção B · comandos dentro da doca <span class="why">— longe da peça; a doca encolhida esconde-os</span></figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3>
+<ul class="dec">
+<li>Comandos do item no mundo → <b>Recomendado: aba debaixo da peça</b> (opção <code>Form</code> do <code>TsCommandRows</code>; segue a peça quando a pinça a muda).</li>
+<li>3D → <b>Recomendado: anel tracejado claro</b> sob o modelo (não dourado: não é caminho nem CTA).</li>
+</ul>
+
+<h2>4 · Posição do visitante · Versão recomendada</h2>
+<ul>
+<li>Uma pílula de cada vez sob a linha de cima (<code>TsNotice</code> toast), com ícone de direção; espera 1,5 s e histerese 0,2 m.</li>
+<li>Distância ideal: a peça ocupa 50 % do ecrã (40–60 %); presa aos sítios seguros da parede.</li>
+<li>Nunca por cima de uma frase do Azu; o Azu pode dizê-la num passo do tour.</li>
+</ul>
+<div class="ver"><b>Ver aqui:</b> a pílula sob a cabeça vs o balão do Azu; as quatro frases.</div>
+<div class="strip">
+<figure><img src="wc2/s4a_back.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · «Step back»: a peça não cabe</figcaption></figure>
+<figure><img src="wc2/s4b_closer.jpg"><figcaption>b · «Come closer»: a peça é pequena</figcaption></figure>
+<figure><img src="wc2/s4c_right.jpg"><figcaption>c · «A step to the right»</figcaption></figure>
+<figure><img src="wc2/s4d_good.jpg"><figcaption>d · «Good spot» (some em 1,5 s)</figcaption></figure>
+<figure><img src="wc2/s4_optB.jpg"><figcaption>Opção B · o Azu diz <span class="why">— tapa a peça e espera pela voz; fica só no tour</span></figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3>
+<ul class="dec"><li>Onde se diz → <b>Recomendado: pílula sob a cabeça</b> (curta, não tapa a peça; o Azu só no tour).</li>
+<li>«Good spot» → <b>Recomendado: sim, 1,5 s</b> (fecha o ciclo; sem ele o visitante não sabe que pode parar).</li></ul>
+
+<h2>5 · Parede perdida · Versão recomendada</h2>
+<ul>
+<li>≥ 1 s fora: esvai 300 ms (peças ancoradas, a doca fica) · ≥ 4 s: a pergunta do MD-234 como <code>TsNotice</code> banner empilhado com 2 ações · rastreio perdido: pílula «Point at the wall to find it again».</li>
+<li>[See it on screen] tonal · [Continue on the wall] principal; nunca salta sozinho; uma vez por lugar.</li>
+</ul>
+<div class="ver"><b>Ver aqui:</b> a pergunta empilhada (palavras inteiras, 2 botões à largura) nos 4 looks.</div>
+<div class="strip">
+<figure><img src="wc2/s5a_fade.jpg"><figcaption>a · fora ≥ 1 s: esvai</figcaption></figure>
+<figure><img src="wc2/s5b_question_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>b · ≥ 4 s: a pergunta</figcaption></figure>
+<figure><img src="wc2/s5c_lost.jpg"><figcaption>c · rastreio perdido</figcaption></figure>
+</div>
+<div class="strip" style="margin-top:8px">
+<figure><img src="wc2/s5b_question_pl.jpg"><figcaption>Premium claro</figcaption></figure>
+<figure><img src="wc2/s5b_question_pd.jpg"><figcaption>Premium escuro</figcaption></figure>
+<figure><img src="wc2/s5b_question_yl.jpg"><figcaption>Playful claro</figcaption></figure>
+<figure><img src="wc2/s5b_question_yd.jpg"><figcaption>Playful escuro</figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3>
+<ul class="dec"><li>Forma da pergunta → <b>Recomendado: banner empilhado</b> (o banner em linha do kit esmaga o texto: a opção «stack» passa a ser a da pergunta).</li></ul>
+
+<h2>6 · Fundo do ecrã inteiro quando a imagem encolhe · Versão recomendada</h2>
+<ul>
+<li>(b) ao vivo: transparente, a câmara e a parede atrás, marcadores inertes («sensação RA») · (a) offline: a própria imagem desfocada a encher (MD-321).</li>
+<li>Sai pelo ‹ do canto de cima à direita, sempre à vista; comandos numa cápsula.</li>
+</ul>
+<div class="ver"><b>Ver aqui:</b> qual fundo ao vivo e qual offline.</div>
+<div class="strip">
+<figure><img src="wc2/s6b_live_pl.jpg"><figcaption><span class="rec">RECOMENDADO ao vivo</span>(b) câmara atrás · Premium claro</figcaption></figure>
+<figure><img src="wc2/s6b_live_pd.jpg"><figcaption>(b) Premium escuro</figcaption></figure>
+<figure><img src="wc2/s6b_live_yl.jpg"><figcaption>(b) Playful claro</figcaption></figure>
+<figure><img src="wc2/s6b_live_yd.jpg"><figcaption>(b) Playful escuro</figcaption></figure>
+<figure><img src="wc2/s6a_blur_pl.jpg"><figcaption><span class="rec">RECOMENDADO offline</span>(a) imagem desfocada · claro</figcaption></figure>
+<figure><img src="wc2/s6a_blur_pd.jpg"><figcaption>(a) escuro</figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3>
+<ul class="dec"><li>Fundo → <b>Recomendado: (b) ao vivo, (a) offline</b> (Q5; offline não há câmara, o desfocado evita barras vazias).</li></ul>
+
+<h2>7 · Impressora · Versão recomendada</h2>
+<ul>
+<li>Ao rolar o About, a imagem sai inclinada do bordo de cima da doca, voa com rasto (450 ms) e pousa no sítio; no texto, a ligação marca «↑ on the wall».</li>
+<li>No máximo 3 de cada vez (orçamento); rolar para trás devolve-a pelo mesmo caminho.</li>
+</ul>
+<div class="ver"><b>Ver aqui:</b> os 3 quadros e a marca no texto.</div>
+<div class="strip">
+<figure><img src="wc2/s7a_out.jpg"><figcaption>a · sai inclinada do bordo</figcaption></figure>
+<figure><img src="wc2/s7b_fly.jpg"><figcaption>b · voa com rasto</figcaption></figure>
+<figure><img src="wc2/s7c_landed.jpg"><figcaption><span class="rec">RECOMENDADO</span>c · pousa; o texto marca ↑</figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3>
+<ul class="dec"><li>Marca no texto → <b>Recomendado: o mesmo chip «on the wall» com ↑</b> (uma peça, dois estados; sem marca nova).</li></ul>
+
+<h2>8 · Parede inerte enquanto se mexe numa peça · Versão recomendada</h2>
+<ul><li>Enquanto um dedo segura a peça, os marcadores não respondem; o aspeto não muda (Q3).</li></ul>
+<div class="ver"><b>Ver aqui:</b> igual sem toque vs esbatido.</div>
+<div class="strip">
+<figure><img src="wc2/s8a_same.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · iguais, só sem toque</figcaption></figure>
+<figure><img src="wc2/s8b_dim.jpg"><figcaption>Opção B · esbatidos <span class="why">— a parede pisca a cada gesto; ruído</span></figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3>
+<ul class="dec"><li>Aspeto inerte → <b>Recomendado: A, iguais</b> (o gesto dura segundos; esbater a parede inteira chama mais a atenção que a peça).</li></ul>
+
+<h2>9 · Anel «na parede» no Playful · Versão recomendada</h2>
+<ul><li>O botão On the wall escolhido (a peça já está na parede) no Playful: anel no acento, não dourado; o dourado fica para o On the wall por escolher (CTA).</li></ul>
+<div class="ver"><b>Ver aqui:</b> o anel do botão do meio na aba de comandos, Playful claro e escuro.</div>
+<div class="strip">
+<figure><img src="wc2/s9a_accent_yl.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · acento · Playful claro</figcaption></figure>
+<figure><img src="wc2/s9a_accent_yd.jpg"><figcaption>Opção A · acento · Playful escuro</figcaption></figure>
+<figure><img src="wc2/s9b_gold_yl.jpg"><figcaption>Opção B · dourado · claro <span class="why">— dourado = «toca-me», não «está feito»</span></figcaption></figure>
+<figure><img src="wc2/s9b_gold_yd.jpg"><figcaption>Opção B · dourado · escuro</figcaption></figure>
+</div>
+<div class="strip" style="margin-top:8px">
+<figure class="w"><img src="wc2/zoom_s9a_accent_yl.jpg"><figcaption><span class="rec">RECOMENDADO</span>A · zoom · claro</figcaption></figure>
+<figure class="w"><img src="wc2/zoom_s9a_accent_yd.jpg"><figcaption>A · zoom · escuro</figcaption></figure>
+<figure class="w"><img src="wc2/zoom_s9b_gold_yl.jpg"><figcaption>B · zoom · claro</figcaption></figure>
+<figure class="w"><img src="wc2/zoom_s9b_gold_yd.jpg"><figcaption>B · zoom · escuro</figcaption></figure>
+</div>
+<p class="why">Nota: o Lab ainda tem o acento antigo do Playful (marigold); a maqueta usa o decidido (AT-253: azul no claro, azul-céu #93B5EE no escuro).</p>
+<h3>Decisões a confirmar</h3>
+<ul class="dec"><li>Anel do escolhido → <b>Recomendado: acento</b> (Q6; AT-217: escolhido nunca é dourado).</li></ul>
+
+<h1>Maqueta final integrada</h1>
+<p class="lead">Todas as recomendações juntas, pela ordem de uma visita: o lugar aberto, a peça a chegar, encaixada, a página no mundo, o visitante posto, a parede perdida.</p>
+<div class="strip">
+<figure><img src="wc2/s1b_ontap.jpg"><figcaption>On tap</figcaption></figure>
+<figure><img src="wc2/s2b_target_pl.jpg"><figcaption>a pousar: contorno + seta</figcaption></figure>
+<figure><img src="wc2/s2e_snapped.jpg"><figcaption>encaixado</figcaption></figure>
+<figure><img src="wc2/p3_photo_pl.jpg"><figcaption>página no mundo</figcaption></figure>
+<figure><img src="wc2/s4a_back.jpg"><figcaption>«Step back»</figcaption></figure>
+<figure><img src="wc2/s5b_question_pl.jpg"><figcaption>parede perdida: a pergunta</figcaption></figure>
+</div>
+
+<h1>No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li><b>5.1 › um registo › In the world:</b> + «Its place on the wall» = <code>w:</code> + «Match 3 points» (o item à esquerda, a foto da parede à direita; 3 pares; erro em cm; vazio = a caixa do <code>w:</code>); igual para foto e 3D. Pôr uma foto no sítio: abrir o registo (1) › Match 3 points (2) › 6 toques.</li>
+<li><b>Best seen from:</b> «Auto ≈ 5,8 m» a cinzento; valor próprio em m; «Stand here» põe a câmara do Editor lá (2 cliques).</li>
+<li><b>1.2.8 In the world</b> + grupos: Place states (só leitura) · Placing hints · Snaps/Magnet · Off the wall · Flight · At once · Visitor position · Full background · Media in the world (só leitura), cada um com ▶ demo; 2.5 = os mesmos campos vazios.</li>
+<li><b>3.1.3 Standing:</b> fica; + leitura «Each piece's best spot» com aviso quando cai fora dos sítios seguros (9 Publish).</li>
+</ul>
+<img class="ed" src="wc2/editor.jpg" alt="Editor: 5.1 In the world, 1.2.8, 3.1.3">
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">▸ 0 Editor tools        (0.5 The Scene view › Handles <span class="c">~ + the 3 points of a medium, a model's points, standing spots</span>)
+▾ 1 App
+  ▸ 1.1 Profiles
+  ▾ 1.2 Styles
+    ▸ 1.2.1 Base … 1.2.4 Level 3
+    ▾ 1.2.5 Level 4 · Components   <span class="n">+ TsSnapAid (outline + arrow)</span>   <span class="c">~ TsCommandRows › Form: tab</span>
+    ▸ 1.2.6 Level 5 · 1.2.7 Effects and motion  <span class="c">~ + Trail (flight)</span>
+    ▾ 1.2.8 In the world
+        Screen band margin · Turn · Under an open control · Classes · Guiding to the place · Gestures · Who uses it
+        <span class="n">+ Place states (ro) ▶</span>
+        <span class="n">+ Placing hints: Outline · Arrow · Edge guide · Celebrate ▶</span>
+        <span class="n">+ Snaps when 10 % · Magnet 5 cm 5°</span>
+        <span class="n">+ Off the wall: Fade 1 s · Ask 4 s · Once per place ▶</span>
+        <span class="n">+ Flight 300 / 400 / 450 ms</span>
+        <span class="n">+ At once 1 · 1 · 3 · 1</span>
+        <span class="n">+ Visitor position: Fills 50 % · hint after 1.5 s ▶</span>
+        <span class="n">+ Full background: Live · Offline</span>
+        <span class="n">+ Media in the world (ro)</span>
+    ▸ 1.2.9 Media kit · 1.2.10 Lab tools
+  ▸ 1.3 … 1.9
+▾ 2 Marker Config  (2.5 In the world <span class="c">~ the same new fields, empty = the App's</span>)
+▾ 3 Places   (3.1.3 Standing <span class="c">~ + Each piece's best spot (ro)</span> · 3.3.2 <span class="n">+ Main on the wall</span> · 3.3.5 On the wall)
+▾ 5 Library  (5.1 All media › a record › In the world <span class="n">+ Its place on the wall (Match 3 points) · + Best seen from</span>)
+▾ 8 Languages &amp; Terms  (8.2 Terms <span class="n">+ the question, Step back, Come closer, A step to the left/right, Good spot, Point at the wall…, In place</span>)
+▾ 9 Publish  (<span class="n">+ Snap with no place · best spot outside the safe spots</span>)</div>
+
+<h1>Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>As regras são do contentor (Wall): <code>SnapAidRule</code> dá Guiar · Alvo · Encaixado; <code>StandingRule</code> dá a frase; <code>WallViewRule</code> + <code>OffWallFlow</code> a pergunta; <code>WorldFlyRule</code>/<code>WorldPrintRule</code> o voo. Por frame: <code>WorldLayer</code> (1 passe) → <code>PlaceWorldGroup</code> → peças.</li>
+<li>O aspeto é do kit: <code>TsSnapAid</code> (novo, Services.Ui), <code>TsShowFrame</code>, <code>EdgeIndicatorView</code>, <code>TsNotice</code>, <code>TsCommandRows</code> (Form tab), <code>CelebrateEffect</code>; a página só lhes entrega dados.</li>
+</ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+  Album/ AppShell/ Card/ DevTools/ Feedback/ Find/ Games/ Geo/ Guide/ Media/ PoiEditor/ Routes/ SharedPlay/ Stories/ TestKit/ WallTime/
+  Services/Runtime/Ui/Components/
+    Balloon/ Buttons/ Chips/ Controls/ Fields/ Icons/ Lists/ Media/ Mini/ Nav/ Page/ Surfaces/ Talk/
+    Edge/EdgeIndicatorView        =
+    Messages/TsNotice             <span class="c">~ banner «stack» for the question</span>
+    Show/TsShowFrame              =
+    <span class="n">+ Snap/TsSnapAid.cs</span>             (outline + arrow; UiMotion.Of, no own timers)
+  Wall/Runtime/
+    Data/ FlatWall/ Lines/ Markers/ OnTap/ Records/ Selection/ Session/ Show/ Tracking/ WallData/ WallLife/ Words/ Zoom/
+    Panel/World/
+      WorldLayer.cs               <span class="c">~ Hold() (inert), wall state, budget</span>
+      WallPanelView.cs IWallPanelContent.cs UiDocumentContent.cs ChosenPlaceGuide.cs  =
+      <span class="n">+ PlaceWorldGroup.cs  PictureQuadContent.cs  Object3DContent.cs  OffWallFlow.cs</span>
+    Rules/World/
+      EdgeGuideRule.cs WorldShowFrameRule.cs WorldSpotRule.cs …  =
+      <span class="n">+ PlaceGroupRule.cs  SnapAidRule.cs  WorldMediaRule.cs  WorldBudgetRule.cs  WallViewRule.cs  WorldFlyRule.cs  WorldPrintRule.cs</span>
+    Rules/Session/
+      ArSessionRule.cs LookAwayRule.cs  =      <span class="n">+ StandingRule.cs</span>
+lab_src/src/   (Lab: no build now; the study is page-only)
+  world/  world.js  wall-panel.js  edge-guide.js  standing-spots.js  =
+  editor/ world-rows.js            <span class="c">~ 1.2.8 groups (when the Lab catches up)</span></div>
+
+<h1>Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li><b>framework</b> (<code>WorldClasses</code> e as regras: 10 %, 5 cm/5°, 1 s/4 s, 300/400/450 ms, 50 %) → <b>app</b> <code>Apps/&lt;App&gt;/Data/app/world.json</code> (1.2.8 escreve) → <b>parede</b> <code>world.json</code> (2.5, só o que muda) + <code>wall.json › standing</code> (3.1.3) → <b>peça</b> registo da média.</li>
+<li>O Editor escreve só a célula mudada; vazio = herda. Visitante: só sessão (peças pousadas, «Continue» por lugar); chave nova <code>wall.hints</code> (settings, espera U-SET1).</li>
+</ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Assets/
+  Framework/Wall/Runtime/Records/WorldRecords.cs   (defaults; read-only to the developer)
+  Apps/LivingRoom/Data/
+    app/world.json              <span class="n">+ placing {outline, arrow, edge, celebrate, snap_area, magnet_cm, magnet_deg}</span>
+                                <span class="n">+ off_wall {fade_s, question_s, once_per_place} · fly {switch_ms, item_ms, print_ms}</span>
+                                <span class="n">+ budget {fit, over, float, pass} · standing {fill, hold_s} · full_bg {live, offline}</span>
+    world.json                  <span class="c">~ the same shape, only what this wall changes</span>
+    wall.json                   <span class="c">~ standing {spots, too_close_m, show_spot}</span>
+    places/&lt;id&gt;.json            <span class="n">+ world.identity {main}</span> · media[] › world <span class="n">+ match[3] {item, wall}, stand_m (−1 = auto)</span>
+  Content/Media/…               =</div>
+
+<h1>O que construir (Lab) · Caminho Unity</h1>
+<ul>
+<li><b>Lab:</b> nada agora (o Lab está em 08 Dez; o índice de hoje já não o constrói sem recuar o <code>EditorIndex.json</code>). As cenas desta página ficam em <code>design_review/wc2/</code> (inject.js, scenes.js, capture.js).</li>
+<li><b>Unity, pela ordem do §19:</b> WC2-1 hierarquia (estados, inerte) · WC2-2 pousar (<code>SnapAidRule</code> + <code>TsSnapAid</code> no kit primeiro, íman) · WC2-3 vista da parede (pergunta empilhada) · WC2-4 voo e impressora (rasto na biblioteca de efeitos) · WC2-5 posição (pílula) · WC2-6 Editor (Match 3 points, Best seen from) · WC2-7 pele (as escolhas desta folha).</li>
+<li><b>Depois da aprovação, atualizar:</b> <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code>, e a estrutura Unity no <code>_6.0_Unity_Implementation_Plan.md</code> / plano do bloco.</li>
+</ul>
+</main></body></html>
