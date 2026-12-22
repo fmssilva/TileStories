@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>NAV-PATH-LIST · «O teu caminho» na pele nova</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1240px;margin:0 auto;padding:24px}
+h1{font-size:27px;margin:24px 0 4px}h2{margin:34px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px;font-size:21px}h3{margin:18px 0 6px;font-size:16px}
+.lead{color:#5a5246}
+.strip{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0;width:230px}figure img{width:230px;border-radius:12px;display:block;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+figure.s,figure.s img{width:186px}
+figcaption{font-size:12.5px;color:#3e382f;margin-top:4px;line-height:1.3}
+.rec{display:inline-block;background:#1f6f43;color:#fff;font:700 11px/1 system-ui;padding:3px 6px;border-radius:5px;margin-right:4px;vertical-align:1px}
+.new{display:inline-block;background:#b5651d;color:#fff;font:700 11px/1 system-ui;padding:3px 6px;border-radius:5px;vertical-align:1px}
+.ver{background:#fff8e6;border-left:4px solid #e0a82e;border-radius:8px;padding:6px 12px;margin:8px 0;font-size:14px}
+ul{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+.tree{font:13px/1.5 Consolas,monospace;white-space:pre;background:#fff;border-radius:10px;padding:12px 14px;overflow:auto}
+.tree .n{color:#1f6f43;font-weight:700}.tree .c{color:#b5651d;font-weight:700}.tree .x{color:#a11;text-decoration:line-through}
+.why{color:#6b6255;font-size:13px}
+</style></head><body><main>
+
+<h1>NAV-PATH-LIST · «O teu caminho» (a lista do histórico) na pele nova</h1>
+<p class="lead">O que se confirma: a lista «Your path history» e a linha do caminho, desenhadas na linguagem decidida da tab App (prints de <code>app-tab/screens</code> e <code>media/screens/item-aspeto-looks.jpg</code>), nos 4 looks. A forma já está decidida (navbar §4–§5; NB-60/61/62/70/72/77/92/93/95; MD-540/541; regra de 22 Dez «nomes inteiros»): aqui só se vê como fica e há 3 perguntas de aspeto. ~5 min.
+Maquetas desenhadas sobre a parede do Lab (cópia limpa do HEAD), com os tokens do Lab; as faces das superfícies são as que se leem nos prints decididos (o vidro do Lab ainda é o de 8 Dez). Não havia maqueta desta lista na pele nova: as de <code>ap1_caminho_app</code> e <code>md2_media/md20_hist_*</code> e o print do Unity <code>navbar/screens/caminho-lista.jpg</code> são da pele antiga (valem pela estrutura). Looks por ordem: Premium claro · Premium escuro · Playful claro · Playful escuro.</p>
+
+<h2>1 · A lista aberta numa página de item (4 páginas) · Versão recomendada</h2>
+<ul>
+<li><b>A cabeça desce</b> (MD-540): a cabeça (✕ · título + caminho · na parede · ‹) fica onde está e passa a opaca; o painel cresce dela, uma só superfície até ao Cancel.</li>
+<li>«Your path history · 4 pages» · <b>«You are here: The palace in 3D»</b> num cartão próprio com o acento à esquerda, sem chevron, não se toca.</li>
+<li>«Previous pages»: uma linha = uma página, a mais recente em cima, a raiz no fim com «Where you started»; a que o Azu abriu diz «Azu showed you».</li>
+<li><b>Miniatura (NB-92) = a foto da própria página</b> (capa do lugar, imagem do item); sem foto, o ícone do tipo num poço (ex.: «Media», a galeria). Nunca uma captura automática do ecrã.</li>
+<li>Cancel (botão Secondary, largura toda) fixo em baixo; véu sobre o resto; tocar fora = Cancel. Abre ao tocar no caminho ou premindo ‹ 0,5 s.</li>
+</ul>
+<div class="strip">
+<figure><img src="nav_path_list/a_list4_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>Premium claro</figcaption></figure>
+<figure><img src="nav_path_list/a_list4_pd.jpg"><figcaption>Premium escuro</figcaption></figure>
+<figure><img src="nav_path_list/a_list4_yl.jpg"><figcaption>Playful claro</figcaption></figure>
+<figure><img src="nav_path_list/a_list4_yd.jpg"><figcaption>Playful escuro</figcaption></figure>
+</div>
+<h3>Movimento · «panel-enter» do estilo (MD-540); Reduzir movimento = esvair</h3>
+<div class="strip">
+<figure class="s"><img src="nav_path_list/m_1.jpg"><figcaption>1 · a cabeça fica opaca, o painel começa a crescer</figcaption></figure>
+<figure class="s"><img src="nav_path_list/m_2.jpg"><figcaption>2 · a meio; o véu vem com ele</figcaption></figure>
+<figure class="s"><img src="nav_path_list/m_3.jpg"><figcaption>3 · fim (igual ao print de cima)</figcaption></figure>
+</div>
+
+<h2>1 · Opções também analisadas</h2>
+<div class="strip">
+<figure class="s"><img src="nav_path_list/a_list4_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · painel opaco, miniatura 56, «Estás aqui» com miniatura</figcaption></figure>
+<figure class="s"><img src="nav_path_list/o_glass.jpg"><figcaption>Opção B · painel no vidro único — <span class="why">o texto da página atravessa (vê-se o «3D MODEL» por trás do Cancel)</span></figcaption></figure>
+<figure class="s"><img src="nav_path_list/o_here_nopic.jpg"><figcaption>Opção C · «Estás aqui» sem miniatura — <span class="why">perde a coluna e a confirmação visual da página</span></figcaption></figure>
+<figure class="s"><img src="nav_path_list/o_thumb64.jpg"><figcaption>Opção D · miniatura 64 (Unity hoje) — <span class="why">linhas mais altas, cabe menos na lista longa</span></figcaption></figure>
+</div>
+
+<h2>1 · Decisões a confirmar</h2>
+<ul>
+<li><b>Opaco ou vidro?</b> A MD-540 pede «uma só superfície opaca»; a regra ONE GLASS (21 Dez, <code>_app-tab.md</code> §1) só deixa o vidro opaco em 2 usos, e o Unity hoje veste o painel com <code>TsSurface "solid"</code> = vidro n1. → <b>Recomendado: opaco</b> (<code>--ts-surf-glass-solid</code>) e juntar «a lista do caminho e a cabeça que a abriu» aos usos do §1 (o Opção B mostra porquê). Atenção: no Premium escuro o token <code>solid</code> é preto puro (<code>rgb(0,0,0)</code>); a maqueta usa o tom que o vidro dá nos prints (#1F2025) → confirmar no Unity numa folha.</li>
+<li><b>Miniatura:</b> 56 pt, cantos <code>--ts-radius-m</code>, foto a encher; sem foto, ícone do tipo num poço do mesmo tamanho. → <b>Recomendado: 56</b> (a linha fica na altura de duas linhas do kit, 72; cabe mais uma página no ecrã).</li>
+<li><b>«Estás aqui» com miniatura?</b> → <b>Recomendado: sim</b> (mesma coluna das outras; o acento à esquerda já diz que é a atual).</li>
+</ul>
+
+<h2>2 · Histórico longo (12 páginas) · Versão recomendada</h2>
+<ul>
+<li>Só a lista rola; «You are here» e Cancel ficam; as pontas cortadas desvanecem (TsScroll).</li>
+<li>O painel pára 96 pt antes do fundo (linha a tracejado): o véu e a barra do item veem-se por baixo.</li>
+<li>Máximo 20 linhas, a raiz fica sempre (no fim). Separadores, Full, pontos e Animate são estados, não linhas (NB-62): por isso não há «Animate» na lista.</li>
+<li>Tipos sem foto própria (galeria «Media», «Stories», um jogo) usam o ícone do tipo.</li>
+</ul>
+<div class="strip">
+<figure><img src="nav_path_list/b_long_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>Premium claro · a meio da lista</figcaption></figure>
+<figure><img src="nav_path_list/b_long_pd.jpg"><figcaption>Premium escuro</figcaption></figure>
+<figure><img src="nav_path_list/b_long_yl.jpg"><figcaption>Playful claro</figcaption></figure>
+<figure><img src="nav_path_list/b_long_yd.jpg"><figcaption>Playful escuro</figcaption></figure>
+</div>
+<div class="strip" style="margin-top:10px">
+<figure class="s"><img src="nav_path_list/b_long_top.jpg"><figcaption>Ao abrir: o topo da lista (desvanece só em baixo)</figcaption></figure>
+<figure class="s"><img src="nav_path_list/b_long_end.jpg"><figcaption>No fim: a raiz «Where you started» (desvanece só em cima)</figcaption></figure>
+</div>
+
+<h2>3 · A linha do caminho com nomes inteiros · Versão recomendada</h2>
+<ul>
+<li>Regra de 22 Dez: «Home › … › página anterior». Primeiro saem os do meio (viram um «…»); «Home» e a anterior ficam sempre.</li>
+<li>Só se nem a anterior couber inteira leva «…» no fim; nunca se corta a meio de uma palavra e não há desvanecer.</li>
+<li>A base é a de onde se partiu: «Home» (a parede), «Explore» ou «You» (NB-80). Aparece a partir do 3.º nível (NB-95).</li>
+</ul>
+<div class="strip">
+<figure><img src="nav_path_list/c_line_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>Premium claro · página fechada</figcaption></figure>
+<figure><img src="nav_path_list/c_line_pd.jpg"><figcaption>Premium escuro</figcaption></figure>
+<figure><img src="nav_path_list/c_line_yl.jpg"><figcaption>Playful claro</figcaption></figure>
+<figure><img src="nav_path_list/c_line_yd.jpg"><figcaption>Playful escuro</figcaption></figure>
+<figure><img src="nav_path_list/c_cases.jpg"><figcaption>Os 5 casos (Premium claro): cabe tudo · o lugar sai inteiro · o meio é um «…» · a anterior longa leva «…» · base Explore</figcaption></figure>
+</div>
+<h2>3 · Decisões a confirmar</h2>
+<ul><li>Nenhuma: a regra já está decidida (U-NAV-CRUMB). Só se confirma o aspeto.</li></ul>
+
+<h1>Maqueta final integrada</h1>
+<p>As três vistas acima já são a maqueta final (Opção A em tudo): lista de 4 páginas, lista longa e linha do caminho, nos 4 looks. Peças, por nome do kit:</p>
+<div class="tree">PathListView (L4, Services/Runtime/Ui/Path)          ← véu + painel, sem componente novo (MD-541)
+├─ TsVeil glass                                      tocar = Cancel
+├─ TsPanelBar Top → Opaque  + TsTopBar               a cabeça que abriu a lista (✕ · título · PathLineView · disco · ‹)
+├─ TsSurface solid, aberta em cima                   <span class="c">face: --ts-surf-glass-solid (hoje vidro n1)</span>
+│  ├─ TsText eyebrow                                 «Your path history · {n} pages»
+│  ├─ TsListRow Chosen + ChosenPlain + Picture       «You are here: {title}» · tipo · sem chevron
+│  ├─ TsText eyebrow                                 «Previous pages»
+│  ├─ TsScroll → TsSurface card → TsList             só a lista rola, as pontas desvanecem
+│  │  └─ TsListRow Picture | Icon · TsChevron        <span class="c">miniatura 56 (hoje 64)</span>
+│  └─ TsButton tonal · Full                          «Cancel», fixo em baixo sobre uma linha fina
+└─ Playful: TsRoughFrame (traço fino) no painel, no cartão e no botão</div>
+
+<h1>No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Nada novo para o autor: a lista não tem escolhas (navbar §5: «Editor: nenhum»).</li>
+<li>A linha só-leitura «The path» (1.2.4 Components) ainda descreve a regra antiga («o lugar no máximo 30 %»): passa a «nomes inteiros; o meio vira um «…»; a anterior só leva «…» se não couber».</li>
+<li>As fotos vêm do que o autor já pôs: capa do lugar, imagem do item. Zero cliques novos.</li>
+</ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">Tab 1 · App
+▸ 1.1 Profiles
+▾ 1.2 Styles
+  ▸ 1.2.1 Tokens · ▸ 1.2.3 Elements
+  ▾ 1.2.4 Components
+      Panel bar (read only)
+      <span class="c">The path (read only)</span>          texto: regra dos nomes inteiros (22 Dez)
+  ▸ 1.2.7 Panels · ▸ 1.2.9 Effect defaults · ▸ 1.2.8 Page templates · ▸ 1.2.10 Materials · ▸ 1.2.5 Effects · ▸ 1.2.11 In the world · ▸ 1.2.12 Media kit · ▸ 1.2.6 Lab tools
+▸ 1.3 Screens · ▸ 1.4 Sound and haptics · ▸ 1.5 Policy · ▸ 1.6 … 1.9
+(outras tabs: nada)</div>
+
+<h1>Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Nenhuma peça nova; só aspeto nos donos do kit (regra 8): a face do painel opaca (tema / <code>TsSurface</code>), o tamanho da miniatura (token do <code>TsListRow</code>), o traço Playful (<code>TsRoughFrame</code>).</li>
+<li>Fluxo igual ao de hoje: toque no caminho ou <code>LongPress</code> no ‹ → <code>AppRouter</code> pede a sobreposição <code>path</code> → <code>PathListView</code> lê as linhas do <code>RouterRule</code>; foto = <code>AppRouter.PictureOf(endereço)</code> (→ <code>CardPath.PictureOf</code>: a imagem do lugar, bloco ou média da morada), senão <code>IconOf(tipo)</code>.</li>
+<li>Tocar numa linha → o router volta lá; a página repõe-se pelo <code>PathPage</code> (U-KIT-PAGE).</li>
+<li>A linha: <code>PathCrumbFitRule</code> já faz os nomes inteiros (U-NAV-CRUMB); nada muda.</li>
+</ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+▸ Album · Card · Feedback · Find · Games · Geo · Guide · Media · PoiEditor · Routes · SharedPlay · Stories · TestKit · Wall · WallTime · DevTools
+▾ AppShell/
+  ▾ Runtime/
+    ▸ Router/AppRouter.cs                    (PictureOf, IconOf: sem mudança)
+    ▸ Rules/Router/RouterRule.cs             (sem mudança)
+    ▸ Words/AppShell.words.json              (sem mudança)
+▾ Services/
+  ▸ LookKit/PathCrumbFitRule.cs              (sem mudança)
+  ▾ Runtime/Ui/
+    ▾ Path/
+        LongPress.cs · PathLineView.cs
+        <span class="c">PathListView.cs</span>                    o painel deixa de vestir o vidro n1 (Wear "solid" → face opaca)
+        <span class="c">Path.uss</span>                           .ts-path-open e o painel na face opaca
+    ▾ Components/
+      ▾ Lists/  <span class="c">TsListRow.cs · Lists.uss</span>        miniatura 56 (token), poço do ícone do tipo
+      ▾ Surfaces/ <span class="c">Surfaces.uss</span>                  .ts-surface--solid = --ts-surf-glass-solid
+    ▸ Theme/ <span class="c">Theme.default.asset</span>              --ts-surf-glass-solid do Premium escuro (folha)
+Lab: lab_src/src/ — nenhuma lista do caminho (procurei «Your path history», «pathList»: nada); não é preciso no Lab.</div>
+
+<h1>Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li><b>Nada é gravado:</b> o caminho vive só em memória, nesta visita (navbar §5).</li>
+<li>Foto de cada linha: a imagem que já existe — capa do lugar (<code>places/&lt;id&gt;.json</code>) ou o registo da média (<code>Data/media/&lt;home&gt;.json</code> + ficheiro em <code>Content/Media/&lt;home&gt;/</code>); sem imagem → ícone do tipo de página.</li>
+<li>Palavras: já em <code>AppShell.words.json</code> (NB-77/93).</li>
+<li>Aspeto: valores do tema (framework, só leitura para o developer).</li>
+</ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Assets/
+▾ Framework/Services/Runtime/Ui/Theme/Theme.default.asset   <span class="c">--ts-surf-glass-solid (PD)</span> · <span class="c">token da miniatura</span>
+▾ Framework/AppShell/Runtime/Words/AppShell.words.json     (sem mudança)
+▸ Apps/&lt;App&gt;/Data/places/&lt;id&gt;.json   a imagem do lugar / bloco / média da morada (CardPath.PictureOf; lido, sem mudança)
+▸ Apps/&lt;App&gt;/Data/media/&lt;home&gt;.json   o registo da média (lido, sem mudança)</div>
+
+<h1>O que construir (Lab) · Caminho Unity</h1>
+<ul>
+<li><b>Lab:</b> nada (a lista existe só no Unity).</li>
+<li><b>Unity (S, uma ronda de aspeto):</b> 1) face opaca do painel e da cabeça aberta no dono (<code>TsSurface</code>/tema) + folha do Premium escuro; 2) miniatura 56 e poço do ícone no <code>TsListRow</code>; 3) traço Playful no painel; 4) prints nos 4 looks + 2 paredes; <code>AppPathSceneTests</code>.</li>
+<li><b>Depois de aprovado, atualizar</b> <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code> (texto de «The path»), <code>PROTOTYPE_STRUCTURE.md</code>, e a estrutura Unity em <code>_6.0_Unity_Implementation_Plan.md</code>; o print escolhido entra em <code>navbar/_navbar.md</code> §5.</li>
+</ul>
+<div class="ver"><b>Não verificado:</b> as cores das faces são lidas dos prints decididos, não do tema do Unity; o traço Playful é uma linha regular (no Unity é pincel irregular); o ícone «na parede» da cabeça é o do Lab; a altura real do painel no Unity (paragem a 96 pt) não foi medida.</div>
+</main></body></html>

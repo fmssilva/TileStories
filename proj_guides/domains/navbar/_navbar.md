@@ -85,3 +85,4 @@ As duas barras de baixo (principal e do cartão) e o caminho no topo das página
 - **Prova:** print ao lado deste; `AppPathSceneTests`
 
 ### Notas
+- **22 Dez, maqueta com a pele nova:** `_4.2_TileStories_Lab/design_review/nav_path_list.html` (4 looks; lista curta, longa, caminho). Nenhuma peça nova. Por decidir na página de revisão: painel opaco (rec., junta-se aos usos de vidro opaco da aba App §1) ou vidro; miniatura 56 pt (rec.; hoje 64); «Estás aqui» com miniatura (rec. sim). Depois: o texto da linha 1.2.4 «The path» do Editor ainda descreve a regra antiga (raiz ≤ 30 %).
