@@ -40,6 +40,7 @@ namespace TileStories.Services
             RegisterCallback<CustomStyleResolvedEvent>(_ => Retime());
             RegisterCallback<AttachToPanelEvent>(_ => schedule.Execute(Retime));
             RegisterCallback<DetachFromPanelEvent>(_ => Stop());
+            UiMotion.Follow(this, Retime);
             ButtonStates.Hook(this, Wear);
         }
 

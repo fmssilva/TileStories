@@ -13,7 +13,7 @@ Proof cell, one kind per row:
   run: python tools/x.py args    exit 0 (only python scripts of this repo)
   file: path                     exists
   n/a: reason
-Every run also runs the fast checks (tools/kit_lint.py, token_lint.py, theme_values.py, kit_catalog.py --check: seconds, no Unity)
+Every run also runs the fast checks (tools/kit_lint.py, token_lint.py, theme_values.py, kit_catalog.py --check, settings_lint.py: seconds, no Unity)
 and the structure checks (ctx.py --round <id> --verify: context.md fresh, its owners resolve; ctx.py --links --since <Base>
 --round <id>: registry rows, header lines and their limits); `--compile` adds tools/compile.py
 (dotnet build of Unity's .csproj files, ~1 min). A red fast check is a problem of the round, unless none of the round's
@@ -218,7 +218,8 @@ def split_changes(root, base, globs, owner):
 KIT_MD = "proj_guides/domains/app-tab/kit.md"
 CHECK_INPUTS = {"kit_lint": [ASSETS + "/*"], "token_lint": [ASSETS + "/*"],
                 "theme_values": [ASSETS + "/*", "proj_guides/domains/app-tab/valores.md"],
-                "kit_catalog": [ASSETS + "/*", KIT_MD], "compile": [ASSETS + "/*"]}
+                "kit_catalog": [ASSETS + "/*", KIT_MD], "compile": [ASSETS + "/*"],
+                "settings_lint": [ASSETS + "/*", "proj_guides/domains/settings/keys.md", "tools/settings_catalog.py"]}
 
 
 def other_rounds_cause(name, own, foreign):
@@ -248,7 +249,7 @@ def comment_findings(root, base, foreign):
     return mine, theirs
 
 
-FAST_CHECKS = ("kit_lint", "token_lint", "theme_values", "kit_catalog")
+FAST_CHECKS = ("kit_lint", "token_lint", "theme_values", "kit_catalog", "settings_lint")
 FAST_ARGS = {"kit_catalog": ["--check"]}  # kit.md is what the code gives
 
 # The rules a round's changed files are judged on, one line each: (the check that judges it, the Paths it concerns: a
@@ -269,6 +270,7 @@ TOUCHED_RULES = (
     ("kit_lint", ASSETS + "/", None),
     ("token_lint", ASSETS + "/", None),
     ("theme_values", ASSETS + "/", None),
+    ("settings_lint", ASSETS + "/", None),
     ("kit_catalog", ASSETS + "/Framework/Services/Runtime/Ui", "kit.md is what the code gives: after changing a kit "
                                                                "part run `python tools/kit_catalog.py`"),
     ("img", "", "an `img:` proof: each print newer than the round's last .cs/.uss change"),
@@ -327,7 +329,7 @@ def fast_checks(root, with_compile):
             continue
         lines = [x for x in (out.stdout + out.stderr).splitlines() if x.strip()]
         if out.returncode:
-            red = [x for x in lines if not x.startswith(("  known", "  ", "kit_lint:", "token_lint:", "theme_values:", "compile:"))] or lines
+            red = [x for x in lines if not x.startswith(("  known", "  ", "kit_lint:", "token_lint:", "theme_values:", "compile:", "settings_lint:"))] or lines
             results.append((name, f"{name} red ({len(red)} lines), first: " + " | ".join(x.strip()[:140] for x in red[:3])))
         else:
             results.append((name, None))

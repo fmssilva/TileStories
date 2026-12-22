@@ -146,7 +146,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, _haptics.Played.Count, "...no second buzz");
 
             UiCueService.VibrationOn = false;
-            Assert.IsTrue(DeviceStateStore.Current.TryGet(UiCueService.VibrationKey, out var v) && v == "off", "kept in the visitor's store");
+            Assert.IsTrue(DeviceStateStore.Current.TryGet(AppSettings.Service.Key(ServicesSettings.SoundVibration).StoreKey, out var v) && v == "off", "kept in the visitor's store");
             Assert.AreEqual(HapticKind.None, UiCueService.Play(UiCueRule.Found).Haptic, "Vibration off: no haptic");
             Assert.AreEqual("found", UiCueService.Last.Sound, "...the sound is decided all the same");
             UiCueService.SoundsOn = false;

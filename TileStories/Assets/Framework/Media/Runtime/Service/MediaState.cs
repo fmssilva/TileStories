@@ -1,5 +1,5 @@
 ﻿// The Media pages' session state, never saved (MD-111).
-// MediaState = list, item, columns, filter, the open page; MediaItemState = one item page per level (point, rows, panel stop, Full, scroll, time);
+// MediaState = list, item, filter, the open page (columns are a setting key, MediaSettings); MediaItemState = one item page per level (point, rows, panel stop, Full, scroll, time);
 // MediaLineState = a page's line on the path: its level, its list, its way in and the line under it (MD-550); MediaMissing; GalleryFilter.
 using System.Collections.Generic;
 using TileStories.Data;
@@ -11,8 +11,6 @@ namespace TileStories.Media
     {
         public IReadOnlyList<string> List = new List<string>();
         public string Item = "";
-        public int Columns;
-        public bool ColumnsPinned;
         public GalleryFilter Filter = new GalleryFilter();
         public MediaItemState Page;
         public MediaMissing Missing;

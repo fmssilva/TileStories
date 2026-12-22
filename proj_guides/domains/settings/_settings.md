@@ -1,21 +1,21 @@
 # Definições · v1
 As escolhas do visitante (o 5.º eixo de cada ronda): um só dono, um registo de chaves, uma página de Definições, uma casa no Editor para os valores por omissão.
 
-**Este é o único doc das Definições.** Decisões (SE-xx) vivem em `_4.2_TileStories_Lab/design_review/decisions/settings-explore-you.md`; aqui só o que está em vigor, com o seu ID. A lista de chaves sai do registo quando a U-SET1 o gerar (`keys.md`); até lá a tabela do §6 é a lista.
+**Este é o único doc das Definições.** Decisões (SE-xx) vivem em `_4.2_TileStories_Lab/design_review/decisions/settings-explore-you.md`; aqui só o que está em vigor, com o seu ID. A lista de chaves é o `keys.md` (gerado do registo por `tools/settings_catalog.py`, U-SET1); a tabela do §6 fica como a decisão de origem.
 
 ## Estado por bloco
 | Bloco | O quê | Unity | Próxima ronda |
 |---|---|---|---|
-| Registo | chaves, serviço, guarda, migração | ✗ (só lojas espalhadas) | U-SET1 |
+| Registo | chaves, serviço, guarda, migração | ✓ U-SET1 (40 chaves; `settings_lint` na `round_check`) | U-SET2 (leitores do Guia e Find) |
 | Editor | 1.3.3 › Defaults | ✗ | U-SET2 |
 | Página | Definições + «New visitor» | ✗ | U-SET3 |
-| Som e vibração | volumes por canal, vibração | ✗ (só ligado/desligado) | U-SET1 (chaves) · U-SET3 (página) |
+| Som e vibração | volumes por canal, vibração | chaves ✓ (efeitos e força da vibração lidos em `UiCueService`; voz e música sem leitor) | U-SET3 (página) |
 
 ## Plano por rondas
 | # | Ronda | Faz | Prova no fim | Estado |
 |---|---|---|---|---|
 | 0 | U-SET-DOC (S, só docs) | este doc | `round_check` | feita |
-| 1 | U-SET1 · o registo (L) | §1 + as chaves de som do §4 | testes EditMode, `round_check` | a correr 22 Dez (ronda `rounds/U-SET1.md`) |
+| 1 | U-SET1 · o registo (L) | §1 + as chaves de som do §4 | testes EditMode, `round_check` | feita 22 Dez (falta o commit do Architect) |
 | 2 | U-SET2 · Editor e o resto (M) | §3: 1.3.3 › Defaults, F12 | testes de linha + 1 clique real por tipo | depois da 1 |
 | 3 | U-SET3 · a página (M) | §2 pela maqueta `st1_settings.html` (ST1c) + «New visitor» | prints nos 4 looks | depois da 2 |
 
@@ -90,10 +90,10 @@ As escolhas do visitante (o 5.º eixo de cada ronda): um só dono, um registo de
 | sound.cues | bool | on | V | 1.4 Sound and haptics | UiCueService | [SIM] |
 | sound.place | bool | on | V P | 1.3.3 (`settings.ambience` = pode mudar) | mistura de áudio (depois) | [SIM] |
 | sound.vibration | bool | on | V | 1.4 | UiCueService | [SIM] |
-| sound.voice_volume | float 0..1 | por fixar no 1.4 (U-SET1) | V | 1.4 | reprodução de voz (Guia, vídeos) | [SIM] |
+| sound.voice_volume | float 0..1 | 1 (U-SET1) | V | 1.4 | reprodução de voz (Guia, vídeos) | [SIM] |
 | sound.music_volume | float 0..1 | 0.8 (22 Dez) | V | 1.4 | reprodução da música do lugar | [SIM] |
-| sound.effects_volume | float 0..1 | por fixar no 1.4 (U-SET1) | V | 1.4 | `UiCueService.Play` | [SIM] |
-| sound.haptic_strength | float 0..1 | por fixar no 1.4 (U-SET1) | V | 1.4 | UiCueService | [SIM] |
+| sound.effects_volume | float 0..1 | 1 (U-SET1) | V | 1.4 | `UiCueService.Play` | [SIM] |
+| sound.haptic_strength | float 0..1 | 1 (U-SET1) | V | 1.4 | UiCueService | [SIM] |
 | sound.captions | bool | on | V | 1.2.9 › Item page › Captions at start | VideoPiece, AudioPiece, Guia | [SIM] |
 | motion.reduce | choice (full · calm · reduced) | o do telemóvel | V | — | ProfileRule → MotionRule | [SIM] |
 | media.columns | int 1..6 (0 = o do autor) | 0 | V | 1.2.9 › Gallery › Columns | MediaGalleryPage | [X] |

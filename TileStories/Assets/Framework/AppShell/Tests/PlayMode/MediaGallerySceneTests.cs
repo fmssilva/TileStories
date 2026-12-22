@@ -249,8 +249,8 @@ namespace TileStories.Tests
             Page.Pinch.End();
             yield return CardTestInput.Settle(0.4f);
             Assert.AreEqual(4, Page.Columns, "the lift sets 4 columns");
-            Assert.AreEqual(4, Media.State.Columns);
-            Assert.IsTrue(Media.State.ColumnsPinned, "pinned for the session");
+            Assert.AreEqual(4, MediaSettings.PinnedColumns);
+            Assert.IsTrue(AppSettings.Service.Picked(MediaSettings.Columns, out _), "pinned: a key kept for every visit");
             Assert.IsTrue(Page.Tiles.All(t => t.TileShape == TileShape.Square), "4 columns: squares, marks only");
             foreach (var t in Page.Tiles)
                 Assert.AreEqual((t.Chip.Words, t.Chip.resolvedStyle.display == DisplayStyle.Flex), (MediaTileView.MarkWords(t.Record, t.Kind), MediaTileView.MarkOf(t.Kind).Length > 0),
@@ -263,8 +263,7 @@ namespace TileStories.Tests
             Page.Pinch.End();
             yield return CardTestInput.Settle(0.4f);
             Assert.AreEqual(1, Page.Columns, "apart: one column");
-            Media.State.Columns = 0;
-            Media.State.ColumnsPinned = false;
+            MediaSettings.PinnedColumns = 0;
         }
 
         [UnityTest]
@@ -684,8 +683,7 @@ namespace TileStories.Tests
             }
             finally
             {
-                Media.State.Columns = 0;
-                Media.State.ColumnsPinned = false;
+                MediaSettings.PinnedColumns = 0;
             }
         }
 
@@ -914,8 +912,7 @@ namespace TileStories.Tests
                 yield return Print("07_pinch_" + look, folder);
                 Page.Pinch.End();
                 yield return CardTestInput.Settle(0.6f);
-                Media.State.Columns = 0;
-                Media.State.ColumnsPinned = false;
+                MediaSettings.PinnedColumns = 0;
                 yield return OpenInDock();
                 foreach (float pt in new[] { 440f, 300f, 260f })
                 {
@@ -955,8 +952,7 @@ namespace TileStories.Tests
                 yield return Print("dots_" + width + "_" + look, "rounds/U-KIT-FIX-C/raw");
                 Page.Pinch.Spread(1f);
                 Page.Pinch.End();
-                Media.State.Columns = 0;
-                Media.State.ColumnsPinned = false;
+                MediaSettings.PinnedColumns = 0;
                 yield return CardTestInput.Settle(0.4f);
                 yield return Tap(Page.Field);
                 yield return CardTestInput.Settle(0.6f);
@@ -982,8 +978,7 @@ namespace TileStories.Tests
                 Debug.Log("[U-KIT-FIX-D] dots " + width + " " + look + ": pill " + Page.Density.worldBound);
                 Page.Pinch.Spread(1f);
                 Page.Pinch.End();
-                Media.State.Columns = 0;
-                Media.State.ColumnsPinned = false;
+                MediaSettings.PinnedColumns = 0;
                 MediaPagePrints.Look("premium_light");
             }
         }
@@ -1288,8 +1283,7 @@ namespace TileStories.Tests
                             yield return CardTestInput.Settle(0.6f);
                             yield return Print("columns" + columns + "_pl");
                         }
-                        Media.State.Columns = 0;
-                        Media.State.ColumnsPinned = false;
+                        MediaSettings.PinnedColumns = 0;
                     }
                     Media.Close();
                     yield return CardTestInput.Settle(0.3f);

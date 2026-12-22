@@ -28,6 +28,15 @@ namespace TileStories.Services
 
         public const string ReducedClass = "ts-motion-reduced", CalmClass = "ts-motion-calm";
 
+        public static void Follow(VisualElement el, Action again)
+        {
+            el.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.MotionChanged -= again; ThemeController.MotionChanged += again; });
+            el.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.MotionChanged -= again);
+            if (el.panel == null) return;
+            ThemeController.MotionChanged -= again;
+            ThemeController.MotionChanged += again;
+        }
+
         public static MotionForm Of(VisualElement el, string kind) => MotionRule.Of(kind, LevelAt(el), UnderReduce);
 
         public static bool Plays(VisualElement el, string kind) => Of(el, kind) == MotionForm.Play;

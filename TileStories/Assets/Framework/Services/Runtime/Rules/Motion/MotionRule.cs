@@ -15,6 +15,8 @@ namespace TileStories.Services
     {
         Phone,
         Reduced,
+        Full,
+        Calm,
     }
 
     public enum MotionReason
@@ -102,8 +104,9 @@ namespace TileStories.Services
                 : pick == MotionPick.Reduced ? MotionReason.Visitor
                 : pick == MotionPick.Phone && phoneReduce ? MotionReason.Phone
                 : MotionReason.None;
-            bool calm = level == MotionLevel.Calm;
-            return new MotionResolved(why != MotionReason.None, calm, why != MotionReason.None ? why : calm ? MotionReason.Wall : MotionReason.None);
+            bool calm = level == MotionLevel.Calm || pick == MotionPick.Calm;
+            var calmWhy = level == MotionLevel.Calm ? MotionReason.Wall : MotionReason.Visitor;
+            return new MotionResolved(why != MotionReason.None, calm, why != MotionReason.None ? why : calm ? calmWhy : MotionReason.None);
         }
 
         public static MotionLevel LevelOf(MotionResolved m) => m.Reduce ? MotionLevel.Reduced : m.Calm ? MotionLevel.Calm : MotionLevel.Follow;
@@ -122,7 +125,8 @@ namespace TileStories.Services
         public static MotionLevel ParseLevel(string option) =>
             option == "calm" ? MotionLevel.Calm : option == Reduced ? MotionLevel.Reduced : MotionLevel.Follow;
 
-        public static MotionPick ParsePick(string pick) => pick == Reduced ? MotionPick.Reduced : MotionPick.Phone;
+        public static MotionPick ParsePick(string pick) =>
+            pick == Reduced ? MotionPick.Reduced : pick == "calm" ? MotionPick.Calm : pick == "full" ? MotionPick.Full : MotionPick.Phone;
 
         public static string EaseName(string name)
         {

@@ -1,4 +1,4 @@
-// Marks a screen's root with the app's look: the root classes of the ONE generated sheet (GeneratedSheetSpec.RootClasses) -- ts-app,
+// Marks a screen's root with the app's look: the sheet's root classes.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -206,7 +206,16 @@ namespace TileStories.Services
         }
 
         public static void SetText(string step) { Text = TextStepRule.TextOf(step); Remark(Load(DefaultThemeKey), false); }
-        public static void SetMotion(MotionLevel level, bool reduceCut) { Motion = level; ReduceCut = reduceCut; Remark(Load(DefaultThemeKey), false); }
+        public static event System.Action MotionChanged;
+
+        public static void SetMotion(MotionLevel level, bool reduceCut)
+        {
+            bool moved = Motion != level || ReduceCut != reduceCut;
+            Motion = level;
+            ReduceCut = reduceCut;
+            Remark(Load(DefaultThemeKey), false);
+            if (moved) MotionChanged?.Invoke();
+        }
         public static void SetSun(bool bright)
         {
             bool moved = SunBright != bright;
@@ -249,6 +258,7 @@ namespace TileStories.Services
             PartOptionsChanged = null;
             FormatChanged = null;
             ModeChanged = null;
+            MotionChanged = null;
             Marked.Clear();
             Tables.Clear();
         }

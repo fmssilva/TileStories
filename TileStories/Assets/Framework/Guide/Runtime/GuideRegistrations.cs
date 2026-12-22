@@ -1,3 +1,6 @@
+// Guide's registrations: keys, slices, notices, events, offline forms, lines, its panel.
+// AppShell's composition calls each Register (AppSettingsKeys, AppSaveSlices, AppMetricEvents, ...); the guide slice holds each place's
+// tour place, guidance the visits and first pages; New visitor clears both.
 using System.Collections.Generic;
 using System.Linq;
 using TileStories.Data;
@@ -5,60 +8,62 @@ using TileStories.Services;
 
 namespace TileStories.Guide
 {
-    // Guide's registrations: the guide save slice (each place's saved tour place), the guidance slice (the visits and the first
-    // pages' memory), the voice's notices, the tour's and the voice's events, the lines the guide says (the voice packs), the guide's panel.
-    // AppSaveSlices.Build calls Register. The launch (AppShell) reads and writes the guidance keys through DeviceStateStore.Current,
-    // the tour's host the guide keys; New visitor clears both slices, so the next launch is a first run again.
     public static class GuideRegistrations
     {
         private const string Owner = "Guide";
 
-        // The guide slice's keys: a place's saved tour place (TourPlace as JSON) under its prefix
         public const string GuidePrefix = "ts.guide.";
         public const string TourPlacePrefix = GuidePrefix + "tour_place.";
 
-        // The guidance slice's keys, every one under the prefix the slice declares
         public const string Prefix = "ts.guidance.";
         public const string Visits = Prefix + "visits";
         public const string PagesVisit = Prefix + "pages.visit", PagesHow = Prefix + "pages.how", PagesSkipped = Prefix + "pages.skipped",
             PagesEntry = Prefix + "pages.entry", PagesEntryUsed = Prefix + "pages.entry_used", PagesCamLater = Prefix + "pages.cam_later";
 
-        // A place's saved tour place key
         public static string TourPlaceKey(string placeId) => TourPlacePrefix + (placeId ?? "");
 
-        // guide: each place's saved tour place; guidance: how many launches, and how the first pages ended (seen at which visit, Show
-        // me how it works, Skip)
+        public const string Voice = "guide.voice", Speed = "guide.speed", Tips = "guide.tips", Music = "guide.music", Games = "guide.games",
+            Quiz = "guide.quiz", Suggest = "guide.suggest", MascotOn = "guide.mascot_on", Mascot = "guide.mascot";
+
+        public static void Register(SettingsRegistry keys)
+        {
+            const SettingScope both = SettingScope.Visitor | SettingScope.Wall;
+            keys.Declare(new SettingKey(Voice, Owner, SettingArea.Guide, SettingKind.Choice, "recorded", options: "recorded|phone", editorRow: "1.3.3", reader: "GuideVoiceResolver (U-SET2)"));
+            keys.Declare(new SettingKey(Speed, Owner, SettingArea.Guide, SettingKind.Float, "1", options: "0.75|1|1.25|1.5", editorRow: "1.3.3", reader: "GuideVoiceResolver (U-SET2)"));
+            keys.Declare(new SettingKey(Tips, Owner, SettingArea.Guide, SettingKind.Choice, "all", options: "all|essentials|off", editorRow: "1.3.3", reader: "guidance (later)"));
+            keys.Declare(new SettingKey(Music, Owner, SettingArea.Guide, SettingKind.Bool, "off", editorRow: "1.3.3", reader: "Guide (later)"));
+            keys.Declare(new SettingKey(Games, Owner, SettingArea.Guide, SettingKind.Bool, "on", editorRow: "1.3.3", reader: "the tour (later)"));
+            keys.Declare(new SettingKey(Quiz, Owner, SettingArea.Guide, SettingKind.Bool, "off", editorRow: "1.3.3", reader: "the tour (later)"));
+            keys.Declare(new SettingKey(Suggest, Owner, SettingArea.Guide, SettingKind.Choice, "visit", options: "visit|looks|off", editorRow: "1.3.3", reader: "Guide (later)"));
+            keys.Declare(new SettingKey(MascotOn, Owner, SettingArea.Guide, SettingKind.Bool, "on", scope: both, editorRow: "7.1", reader: "Guide (later)"));
+            keys.Declare(new SettingKey(Mascot, Owner, SettingArea.Guide, SettingKind.Choice, "", optionsFrom: "the mascot catalogue", scope: both, editorRow: "7.1", reader: "MascotProfile (U-SET2)", inSettings: false));
+        }
+
         public static void Register(SaveSliceRegistry slices)
         {
             slices.Register(new SaveSliceDecl("guide", Owner, new[] { GuidePrefix }, block: "M5a"));
             slices.Register(new SaveSliceDecl("guidance", Owner, new[] { Prefix }, block: "M2b1", parts: new[] { "tips" }));
         }
 
-        // The guide's panel (DC-74): floating from the button that opens it on every format, lit (the App tab's Panel CTA, DC-41/55);
-        // it leaves the main screen's chrome (the bar stays under it)
         public static void Register(OverlayRegistry overlays) =>
             overlays.Register(new OverlayDef(GuideActions.Panel, "The guide's panel", false, Owner, OverlayPresentation.Floating, cta: true));
 
-        // The voice's system notices (the Lab's unpromptedDef voice.none, voice.failed): the words alone for 1.5 s, the live voice failing
         public static void Register(UnpromptedRegistry things)
         {
             things.Register(new UnpromptedDecl(GuideVoiceService.NoVoiceNotice, UnpromptedClass.Notice, UnpromptedPace.Own, 15,
                 "No voice: captions only (after 1.5 s)", "guide.the-mascot", "GuideVoicePlayer"));
             things.Register(new UnpromptedDecl(GuideVoiceService.FailedNotice, UnpromptedClass.Notice, UnpromptedPace.Own, 15,
                 "The live voice failed and was handed on", "guide.the-mascot", "GuideVoiceService"));
-            // - DC-48: the question over the Guide button (an Ask offer on the offer pace, drawn until answered or folded)
             things.Register(new UnpromptedDecl(GuideAskOfferRule.Id, UnpromptedClass.Offer, UnpromptedPace.Offer, 18,
                 "The Guide button's question (a chip over the button)", "guide.the-mascot-speaks-up", "GuideAskOfferRule", OfferKind.Ask, holdsWhileDrawn: true));
         }
 
-        // The tour's events (start step skip stop complete answer) and the voice's (a line made live, from the cache, by its words alone)
         public static void Register(MetricEventList events)
         {
             events.Register(EventListV1.Reference.Single(d => d.Feature == GuideTourHost.EventFeature));
             events.Register(EventListV1.Reference.Single(d => d.Feature == GuideVoiceService.EventFeature));
         }
 
-        // Ask, the tours and a live voice without a network (App > 1.5 > Without a network; the Lab's offlineFormDef records)
         public static void Register(OfflineFormRegistry forms)
         {
             forms.Define(new OfflineForm("ask", "Ask (the live answers)", Owner, new[] { "ask", "card" },
@@ -69,9 +74,6 @@ namespace TileStories.Guide
                 slow: "The words at once, the voice when it comes", offline: "The words shown, silent (a recorded clip still plays)"));
         }
 
-        // The lines the guide says (the voice packs): every written tour's steps in each of their cells, "Where we were" before each
-        // step a later visit continues at and the changed tour's line, and Azu's intro lines (each set, the end's and the after
-        // lines) for each place whose tour is made from its card, its name filled (and "this place" where a set names it)
         public static void Register(SpokenLineRegistry lines)
         {
             lines.Register("guide.tours", TourLines);
@@ -135,7 +137,6 @@ namespace TileStories.Guide
             }
         }
 
-        // A set's word keys: guide.json's intro_sets when it lists the set, else the framework's at_in_<set>_1, _2... while they exist
         private static IEnumerable<string> IntroKeys(SpokenLineContext c, string set)
         {
             var own = c.Config?.guide?.intro_sets?.FirstOrDefault(s => s != null && s.set == set);
@@ -145,7 +146,6 @@ namespace TileStories.Guide
             return keys;
         }
 
-        // The places with a written tour
         private static IEnumerable<POIData> Toured(WallConfigData config) =>
             (config?.pois ?? new List<POIData>()).Where(p => p?.tour?.steps != null && p.tour.steps.Count > 0);
     }

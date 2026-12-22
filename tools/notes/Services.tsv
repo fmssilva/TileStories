@@ -45,6 +45,7 @@ TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme
 TileStories/Assets/Framework/Services/Runtime/Rules	pure Services rules, one sub-folder per feature
 TileStories/Assets/Framework/Services/Runtime/Rules/Consent	pure rules of consent and metrics: when consent is due, the gate, the one event schema. No storage, no network
 TileStories/Assets/Framework/Services/Runtime/Saves	the visitor's save store: the slice file store, the memory store, DeviceStateStore, New visitor
+TileStories/Assets/Framework/Services/Runtime/Settings	the setting keys: registry, service, AppSettings, prefs migration, Services' keys. Not a domain's keys (its Registrations) nor memory (save slices)
 TileStories/Assets/Framework/Services/Runtime/Study	the study's session, its file sink, the metrics port, the sampler, the version, the export port
 TileStories/Assets/Framework/Services/Runtime/Profile	The visitor's profile service, the app's one (AppProfile) and the device appearance port
 TileStories/Assets/Framework/Services/Runtime/Rules/Study	pure rules: the session id, the declared event list, the session file's line, what Export shares

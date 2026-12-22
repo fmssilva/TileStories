@@ -623,7 +623,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Peças:** `CelebrateEffect`, `novo:TsDialog`.
 - **Código:** `Services/Runtime/Ui/Effects/Celebrate/`, `Wall`
 - **Editor:** 1.2.7 › Celebration · 1.2.8
-- **Dados:** `app/world.json › placing.snap_overlap` (uma só regra de encaixe pela sobreposição; `_world-container.md` §20)
+- **Dados:** `app/world.json › placing.snap_overlap` (uma só regra de encaixe pela sobreposição; contentor no mundo §20)
 - **Prova:** print ao lado deste; `CelebrateEffectTests`
 
 ### Notas

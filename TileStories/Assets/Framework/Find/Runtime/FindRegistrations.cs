@@ -1,18 +1,21 @@
+// Find's registrations: its setting key, its save slice and its metric events.
+// The composition root calls each Register (AppSettingsKeys, AppSaveSlices, AppMetricEvents).
 using TileStories.Services;
 
 namespace TileStories.Find
 {
-    // Find's registrations: its save slice and its metric events.
-    // The composition root calls each Register (AppSaveSlices.Build, AppMetricEvents.Build); CompositionRootGuardTests holds that.
     public static class FindRegistrations
     {
         private const string Owner = "Find";
 
-        // find: the recent searches and the last result view, cleared by New visitor (a participant never sees the last one's searches)
+        public const string View = "find.view";
+
+        public static void Register(SettingsRegistry keys) =>
+            keys.Declare(new SettingKey(View, Owner, SettingArea.Visit, SettingKind.Choice, "", options: "list|map", editorRow: "1.3.7", reader: "ViewModeControl (U-SET2)", inSettings: false));
+
         public static void Register(SaveSliceRegistry slices) =>
             slices.Register(new SaveSliceDecl("find", Owner, new[] { RecentSearchesManager.PREFS_KEY, ViewModeControl.LastViewPrefsKey }, block: "M10"));
 
-        // search use (SearchUIHost)
         public static void Register(MetricEventList events) =>
             events.Register(new MetricEventDecl("search", new[] { "use" }, "M2a", "what = text | filter (never the words typed)", Owner));
     }

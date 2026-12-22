@@ -218,7 +218,8 @@ namespace TileStories.Media
         private int ScreenColumns()
         {
             var kit = _media?.Settings?.gallery;
-            return _media != null && _media.State.Columns > 0 ? _media.State.Columns : kit != null && kit.columns > 0 ? kit.columns : 2;
+            int pinned = MediaSettings.PinnedColumns;
+            return pinned > 0 ? pinned : kit != null && kit.columns > 0 ? kit.columns : 2;
         }
 
         private void Rescale(GeometryChangedEvent e)
@@ -251,7 +252,7 @@ namespace TileStories.Media
         {
             if (!InDock || pt <= 0f) return;
             var kit = _media?.Settings?.gallery;
-            int pinned = _media != null && _media.State.ColumnsPinned ? _media.State.Columns : 0;
+            int pinned = MediaSettings.PinnedColumns;
             var (layout, columns) = GridScaleRule.Of(true, pt, Landscape, kit != null && kit.columns > 0 ? kit.columns : 2, pinned, kit?.world_breaks);
             if (layout == Layout && (layout == GridLayout.Strip || columns == Columns)) return;
             Layout = layout;
@@ -311,11 +312,7 @@ namespace TileStories.Media
             ShowDensity(columns);
             _densityOff?.Pause();
             _densityOff = Density.schedule.Execute(() => Density.style.display = DisplayStyle.None).StartingIn(DensityShownMs);
-            if (_media != null)
-            {
-                _media.State.Columns = columns;
-                _media.State.ColumnsPinned = true;
-            }
+            MediaSettings.PinnedColumns = columns;
             if (columns == Columns) return;
             Columns = columns;
             Grid.AddToClassList(Block + "__grid--swap");

@@ -7,7 +7,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The composed save slices: their ids, the reference's owners and forget kinds, every saved key declared by its slice.
+    // The composed save slices: ids, owners, forget kinds, every saved key declared.
     [Category("AppShell")]
     public class AppSaveSlicesTests
     {
@@ -38,8 +38,8 @@ namespace TileStories.Editor.Tests
                 (new CardLocalState(new MemoryCardStateStore(), "wall").KeyOf("lamp", "block_1", "answer-0"), "card"),
                 (ProfileService.Key(ProfileService.Lang), "profile"),
                 (ProfileService.Key(ProfileService.Mode), "profile"),
-                (UiCueService.SoundsKey, "prefs"),
-                (UiCueService.VibrationKey, "prefs"),
+                (ServicesSaveKeys.Sounds, "prefs"),
+                (AppSettings.Service.Key(ServicesSettings.SoundVibration).StoreKey, "prefs"),
                 (RecentSearchesManager.PREFS_KEY, "find"),
                 (ViewModeControl.LastViewPrefsKey, "find"),
                 (ServicesSaveKeys.ConsentAnswer, "consent"),
@@ -56,7 +56,7 @@ namespace TileStories.Editor.Tests
             };
             foreach (var (key, slice) in keys) Assert.AreEqual(slice, slices.OwnerOf(key)?.Id, key);
             CollectionAssert.IsEmpty(slices.Undeclared(keys.Select(k => k.Key)));
-            CollectionAssert.AreEqual(new[] { "geo.planted" }, slices.Undeclared(new[] { "geo.planted", UiCueService.SoundsKey }), "a planted key no slice declares is named");
+            CollectionAssert.AreEqual(new[] { "geo.planted" }, slices.Undeclared(new[] { "geo.planted", ServicesSaveKeys.Sounds }), "a planted key no slice declares is named");
         }
 
         [Test]

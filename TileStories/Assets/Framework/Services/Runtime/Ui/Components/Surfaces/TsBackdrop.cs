@@ -36,6 +36,7 @@ namespace TileStories.Services
                 schedule.Execute(Flip).StartingIn(FirstLegAfterMs);
             };
             _pic.RegisterCallback(laidOut);
+            UiMotion.Follow(this, () => { if (UiMotion.Plays(this, MotionRule.AmbientLoop) != Drifting) Flip(); });
         }
 
         private VisualElement Part(string name)

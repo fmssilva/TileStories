@@ -42,6 +42,7 @@ namespace TileStories.Services
             Glyph = glyph;
             RegisterCallback<AttachToPanelEvent>(_ => Play());
             RegisterCallback<DetachFromPanelEvent>(_ => _ticker.Stop());
+            UiMotion.Follow(this, Play);
         }
 
         public static AnimatedIcon TimingOf(string glyph) => glyph switch

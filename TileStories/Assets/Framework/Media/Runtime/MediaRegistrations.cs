@@ -5,9 +5,9 @@ using TileStories.Wall;
 
 namespace TileStories.Media
 {
-    // Media's registrations: its two document families and its metric events. The composition root calls each Register
-    // (AppDocumentFamilies.Build, AppMetricEvents.Build);
-    // CompositionRootGuardTests holds that. The records themselves (media/<id>.json) stay WallRegistrations.Media's family: the record's
+    // Media's registrations: setting keys, two document families, metric events.
+    // The composition root calls each Register (AppSettingsKeys, AppDocumentFamilies, AppMetricEvents); the records themselves
+    // (media/<id>.json) stay WallRegistrations.Media's family.
     public static class MediaRegistrations
     {
         private const string Owner = "Media";
@@ -17,6 +17,8 @@ namespace TileStories.Media
 
         public static readonly WallDocumentFamily<MediaKitDocument> Kit =
             new WallDocumentFamily<MediaKitDocument>("media-kit", "media-kit.json", 1, Owner, WallDocumentScope.Wall);
+
+        public static void Register(SettingsRegistry keys) => MediaSettings.Register(keys);
 
         public static void Register(WallDocumentFamilyRegistry families)
         {

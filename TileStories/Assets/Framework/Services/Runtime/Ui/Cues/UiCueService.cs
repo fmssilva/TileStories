@@ -3,15 +3,12 @@ using UnityEngine;
 
 namespace TileStories.Services
 {
-    // Plays the six UI cues: a short sound and a haptic through IHaptics.
-    // Plays the design system's UI cues: a short sound (PlayOneShot) and a haptic through the IHaptics port (App > 1.4 Cues).
-    // UiCueRule decides what plays; this owns the clips, one 2D AudioSource and the visitor's two switches (Settings > Sound and motion
+    // Plays the UI cues: a short sound and a haptic.
+    // UiCueRule decides what plays; this owns the clips and one 2D AudioSource. The visitor's switches, the effects volume and
+    // the haptic strength are setting keys (sound.*), read through AppSettings at each play.
     public static class UiCueService
     {
         public const string ResourcesFolder = "TileStories/Cues/";
-        public const string SoundsKey = ServicesSaveKeys.Sounds;
-        public const string VibrationKey = ServicesSaveKeys.Vibration;
-        private const string Off = "off";
         public const float SameMomentS = 0.04f;
 
         public static UiCueSettings Settings { get; private set; } = new UiCueSettings();
@@ -28,14 +25,14 @@ namespace TileStories.Services
 
         public static bool SoundsOn
         {
-            get => IsOn(SoundsKey);
-            set => DeviceStateStore.Current.Set(SoundsKey, value ? "on" : Off);
+            get => AppSettings.Service.Bool(ServicesSettings.SoundCues);
+            set => AppSettings.Service.Set(ServicesSettings.SoundCues, value);
         }
 
         public static bool VibrationOn
         {
-            get => IsOn(VibrationKey);
-            set => DeviceStateStore.Current.Set(VibrationKey, value ? "on" : Off);
+            get => AppSettings.Service.Bool(ServicesSettings.SoundVibration);
+            set => AppSettings.Service.Set(ServicesSettings.SoundVibration, value);
         }
 
         public static UiCuePlay Play(string id) => Play(id, null, null);
@@ -45,14 +42,17 @@ namespace TileStories.Services
             float now = Time.realtimeSinceStartup;
             if (Last.Cue == id && now - _lastAt < SameMomentS) return default;
             _lastAt = now;
-            var play = UiCueRule.Decide(Settings, id, SoundsOn, VibrationOn, roleSound, roleHaptic);
+            var keys = AppSettings.Service;
+            var decided = UiCueRule.Decide(Settings, id, SoundsOn, VibrationOn, roleSound, roleHaptic);
+            var play = new UiCuePlay(decided.Cue, decided.Sound, decided.Volume * keys.Float(ServicesSettings.EffectsVolume), decided.Haptic,
+                decided.Level * keys.Float(ServicesSettings.HapticStrength));
             Last = play;
             if (play.Sound != "" && Application.isPlaying)
             {
                 var clip = ClipOf(play.Sound);
                 if (clip != null) Source().PlayOneShot(clip, play.Volume);
             }
-            if (play.Haptic != HapticKind.None) Haptics.Play(play.Haptic, play.Level);
+            if (play.Haptic != HapticKind.None && play.Level > 0f) Haptics.Play(play.Haptic, play.Level);
             return play;
         }
 
@@ -74,8 +74,6 @@ namespace TileStories.Services
             _source = null;
             Clips.Clear();
         }
-
-        private static bool IsOn(string key) => !DeviceStateStore.Current.TryGet(key, out string v) || v != Off;
 
         private static AudioSource Source()
         {

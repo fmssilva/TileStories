@@ -31,7 +31,7 @@ FW = "TileStories/Assets/Framework"
 KIT_MD = "proj_guides/domains/app-tab/kit.md"
 APP_TAB_MD = "proj_guides/domains/app-tab/_app-tab.md"
 APP_TAB_RULES = "Regras de todos os ecr"  # the «Regras de todos os ecrãs» heading: every visible round reads it
-ONTOLOGY = "proj_guides/domains/settings/settings_ontology.md"
+ONTOLOGY = "proj_guides/domains/settings/keys.md"  # generated from the registry (tools/settings_catalog.py)
 SETTINGS_REGISTRY_GLOB = FW + "/**/SettingsRegistry*.cs"  # U-SETTINGS: the one registry of visitor choices
 UI_ROOT = FW + "/Services/Runtime/Ui"
 GENERATED = {KIT_MD}  # sources a generator writes (their own --check guards them): never stale for a round
@@ -128,7 +128,7 @@ class Model:
         return sorted(set(out))
 
     def _ontology(self):
-        """[(number, title, owners text, [bullet lines])] of the settings ontology (until the registry exists)."""
+        """[(number, title, owners text, [row lines])] of the settings keys.md (one group per area, its owners, its key rows)."""
         path = self.repo.p(ONTOLOGY)
         groups, cur = [], None
         if not os.path.exists(path):
@@ -229,7 +229,7 @@ def card_L0(m):
     o += ["", "## data families (ids `data:<family>`; one JSON a document under `Apps/<Wall>/Data/`; [owner])"]
     o.append("- " + (" · ".join("%s=%s [%s]" % (f[0], f[1], f[3]) for f in m.families) or "none found"))
     o += ["", "## settings (ids `set:<key>`; %s)" % (
-        "the registry" if m.registry else "no registry yet (U-SETTINGS): groups from settings_ontology.md, keys planned")]
+        "the registry" if m.registry else "no registry yet (U-SETTINGS): groups planned")]
     for num, title, owners, _ in m.groups:
         o.append("- %s %s%s" % (num, words(title, 8), " [%s]" % words(owners, 4) if owners else ""))
     return "\n".join(C.ascii_text(x) for x in o) + "\n"
@@ -394,11 +394,14 @@ def card_set(m, key):
     o = ["# L2 settings: %s" % key, ""]
     if not m.registry:
         o.append("- planned: no registry of visitor choices yet (U-SETTINGS); a page reads «visitor value ?? app default».")
-    hits = [(g, ln) for g in m.groups for ln in g[3] if fold(key.rstrip(".*")) in fold(ln) or fold(key) == fold(g[0])]
-    groups = [g for g in m.groups if fold(key) == fold(g[0])] or sorted({g for g, _ in hits}, key=lambda g: g[0])
+    want = fold(key.rstrip(".*"))
+    groups = [g for g in m.groups if fold(key) == fold(g[0])]
+    groups += [g for g in m.groups if g not in groups and any(want in fold(ln) for ln in g[3])]
     for g in groups[:2]:
-        o.append("- ontology %s %s [%s]:" % (g[0], words(g[1], 10), words(g[2], 6)))
-        o += ["  " + words(ln.lstrip("- "), 24) for ln in g[3] if ln.startswith(("-", "|")) and not set(ln) <= set("|-: ")][:10]
+        rows = [ln for ln in g[3] if ln.startswith(("-", "|")) and not set(ln) <= set("|-: ")]
+        mine = [ln for ln in rows if want in fold(ln)] if fold(key) != fold(g[0]) else rows
+        o.append("- keys.md %s %s [%s]:" % (g[0], words(g[1], 10), words(g[2], 6)))
+        o += ["  " + words(ln.lstrip("- "), 24) for ln in (rows[:1] + mine)][:10]
     return "\n".join(C.ascii_text(x) for x in o) + "\n"
 
 

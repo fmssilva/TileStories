@@ -5,7 +5,7 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // Wall's document families (the config's node files and its places folder, from WallDataFileMap) and its metric events.
+    // Wall's registrations: its document families, setting keys and metric events.
     // WallConfigData keeps these families and gains none: a new document is a record family of its own domain. Their owner is
     // Wall while the config is one record; each moves to its domain when WallConfigData is split.
     public static class WallRegistrations
@@ -17,6 +17,20 @@ namespace TileStories.Wall
             ["wall"] = 3, ["markers"] = 4, ["card"] = 2, ["card-library"] = 2, ["terms"] = 2, ["words"] = 2, ["guide"] = 2,
             [WallDataFileMap.PlaceFamily] = 3,
         };
+
+        public const string Labels = "wall.labels", Pointers = "wall.pointers", TileLife = "wall.life", Minimap = "wall.minimap", Photo = "wall.photo",
+            Hints = "wall.hints";
+
+        public static void Register(SettingsRegistry keys)
+        {
+            const SettingScope both = SettingScope.Visitor | SettingScope.Wall;
+            keys.Declare(new SettingKey(Labels, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.3.3", reader: "the wall's labels (later)"));
+            keys.Declare(new SettingKey(Pointers, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.3.3", reader: "EdgeGuide (later)"));
+            keys.Declare(new SettingKey(TileLife, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.3.3", reader: "Wall Life (later)"));
+            keys.Declare(new SettingKey(Minimap, Owner, SettingArea.Wall, SettingKind.Choice, "auto", options: "auto|always|off", scope: both, editorRow: "1.3.3", reader: "the wall's mini-map (later)"));
+            keys.Declare(new SettingKey(Photo, Owner, SettingArea.Wall, SettingKind.Bool, "off", editorRow: "1.3.3", reader: "the wall in AR (later)"));
+            keys.Declare(new SettingKey(Hints, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.2.8", reader: "SnapAidRule, StandingRule (later)"));
+        }
 
         public static int VersionOf(string family) => Versions.TryGetValue(family ?? "", out int version) ? version
             : throw new System.ArgumentException("'" + family + "' is no family of the wall's config: it has no version", nameof(family));

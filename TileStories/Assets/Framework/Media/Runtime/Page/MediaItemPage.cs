@@ -198,6 +198,7 @@ namespace TileStories.Media
             Panorama.PointTapped += TapPoint;
             Panorama.PathTapped += id => _media?.Go(id);
             Panorama.Choose(State.Point);
+            if (MediaSettings.Keys.Bool(MediaSettings.Gyro)) Panorama.UseGyro(true);
             Stage.Add(Panorama.Root);
         }
 
@@ -217,7 +218,17 @@ namespace TileStories.Media
         private void UseGyro()
         {
             Panorama.UseGyro(!Panorama.GyroOn);
+            MediaSettings.Keys.Set(MediaSettings.Gyro, Panorama.GyroOn);
             if (TurnKey != null) TurnKey.Strong = Panorama.GyroOn;
+        }
+
+        private void UseRememberedSpeed(bool video)
+        {
+            if (!MediaSettings.Keys.Picked(MediaSettings.Speed, out _)) return;
+            float speed = MediaSettings.SpeedOr(AudioSpeedRule.Normal);
+            if (!AudioSpeedRule.OptionsOf(Speeds).Any(o => Mathf.Approximately(o, speed))) return;
+            if (video) _videoOwner?.SetSpeed(speed);
+            else _audioOwner?.SetSpeed(speed);
         }
 
         private void UseParts(bool on)
@@ -258,9 +269,10 @@ namespace TileStories.Media
             _cues = vtt != null ? VttRule.Parse(vtt.text) : new List<VttRule.Cue>();
             Playback = new ItemPlayback(Record, _audioOwner, _videoOwner);
             Playback.Changed += ShowTime;
+            UseRememberedSpeed(kind == MediaRecordKinds.Video);
             if (kind == MediaRecordKinds.Video)
             {
-                Video = new VideoPiece(Load(PosterOf(Record)), _cues, (_media?.Settings.item.captions ?? MediaKitDefaults.On) != MediaKitDefaults.Off);
+                Video = new VideoPiece(Load(PosterOf(Record)), _cues, MediaSettings.CaptionsOn((_media?.Settings.item.captions ?? MediaKitDefaults.On) != MediaKitDefaults.Off));
                 Stage.Add(Video.Root);
             }
             else
@@ -293,14 +305,21 @@ namespace TileStories.Media
         {
             switch (id)
             {
-                case KindCommandsRule.Speed: Playback.NextSpeed(Speeds); break;
+                case KindCommandsRule.Speed:
+                    Playback.NextSpeed(Speeds);
+                    if (AudioSpeedRule.OffersChoice(Speeds)) MediaSettings.Keys.Set(MediaSettings.Speed, Playback.Speed);
+                    break;
                 case KindCommandsRule.Back10: Playback.Step(-ItemPlayback.Skip); break;
                 case KindCommandsRule.Forward10: Playback.Step(ItemPlayback.Skip); break;
                 case KindCommandsRule.Play:
                     Playback.Toggle();
                     if (Playback.Playing) Hold();
                     break;
-                case KindCommandsRule.Captions: Video?.UseCaptions(!Video.CaptionsOn); break;
+                case KindCommandsRule.Captions:
+                    if (Video == null) break;
+                    Video.UseCaptions(!Video.CaptionsOn);
+                    MediaSettings.Keys.Set(MediaSettings.Captions, Video.CaptionsOn);
+                    break;
                 case KindCommandsRule.Words:
                     WordsOn = !WordsOn;
                     _chapterShown = -2;
@@ -438,7 +457,8 @@ namespace TileStories.Media
             string thenYear = Year(MediaWhenRule.Date(Record, _time));
             string nowYear = Year(Record.then_now?.now == "wall" || now == null ? "" : MediaWhenRule.Date(now, _time));
             ThenNow = new ThenNowPiece(Load(Record.file), now == null ? null : Load(now.file), thenYear, nowYear);
-            ThenNow.Use(ThenNowRule.Slide, State.At > 0f ? State.At : ThenNowRule.Start);
+            ThenNow.Use(MediaSettings.Keys.Choice(MediaSettings.Compare) == MediaSettings.Fade ? ThenNowRule.Fade : ThenNowRule.Slide,
+                State.At > 0f ? State.At : ThenNowRule.Start);
             ThenNow.Moved += at => State.At = at;
             Stage.Add(ThenNow.Root);
         }
@@ -536,14 +556,19 @@ namespace TileStories.Media
                 }
                 else if (command.Id == KindCommandsRule.TurnWithPhone && Panorama != null)
                 {
-                    TurnKey = new TsIconButton("turnPhone", "glass", "m", UseGyro) { name = "turn-with-phone", Label = AppWords.Get("md_turn_with_phone"), Form = ButtonStateRule.FormChecked };
+                    TurnKey = new TsIconButton("turnPhone", "glass", "m", UseGyro) { name = "turn-with-phone", Label = AppWords.Get("md_turn_with_phone"), Form = ButtonStateRule.FormChecked, Strong = Panorama.GyroOn };
                     TurnKey.AddToClassList(Block + "__key");
                     KindRow.Add(TurnKey);
                 }
                 else if (command.Id == KindCommandsRule.SlideFade && ThenNow != null)
                 {
                     SlideFade = new TsSegmented(new[] { AppWords.Get("md_slide"), AppWords.Get("md_fade") }) { name = "slide-fade" };
-                    SlideFade.Picked += i => ThenNow.Use(i == 1 ? ThenNowRule.Fade : ThenNowRule.Slide, ThenNow.Position);
+                    if (MediaSettings.Keys.Choice(MediaSettings.Compare) == MediaSettings.Fade) SlideFade.Choose(1);
+                    SlideFade.Picked += i =>
+                    {
+                        ThenNow.Use(i == 1 ? ThenNowRule.Fade : ThenNowRule.Slide, ThenNow.Position);
+                        MediaSettings.Keys.Set(MediaSettings.Compare, i == 1 ? MediaSettings.Fade : MediaSettings.Slide);
+                    };
                     KindRow.Add(SlideFade);
                 }
             }

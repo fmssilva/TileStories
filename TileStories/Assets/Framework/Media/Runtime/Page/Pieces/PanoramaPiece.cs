@@ -44,7 +44,7 @@ namespace TileStories.Media
         private PanoramaViewState _target;
         private float _aspect = KitTheme.Number(AspectToken);
         private float _width, _tallest;
-        private bool _cover, _attitudeBegun;
+        private bool _cover, _attitudeBegun, _left;
 
         public PanoramaPiece(ICardPreview preview, MediaRecord record, MediaSet set, Func<string, MediaRecord> find, WordAt at)
         {
@@ -57,6 +57,13 @@ namespace TileStories.Media
 
             Root = new VisualElement { name = "pano" };
             Root.AddToClassList(Block);
+            Root.RegisterCallback<DetachFromPanelEvent>(_ => { _sensor?.Pause(); EndAttitude(); });
+            Root.RegisterCallback<AttachToPanelEvent>(_ =>
+            {
+                if (!GyroOn || _left) return;
+                BeginAttitude();
+                _sensor?.Resume();
+            });
             Surface = new VisualElement { name = "pano-surface", pickingMode = PickingMode.Ignore };
             Surface.AddToClassList(Block + "__surface");
             Root.Add(Surface);
@@ -125,8 +132,7 @@ namespace TileStories.Media
             if (on)
             {
                 _follower = new PanoramaGyroFollower(State.Yaw);
-                DeviceAttitude.Begin();
-                _attitudeBegun = true;
+                if (Root.panel != null) BeginAttitude();
                 _sensor = Root.schedule.Execute(() => PollAttitude()).Every(SensorMs);
                 return;
             }
@@ -156,12 +162,20 @@ namespace TileStories.Media
 
         public void Leave()
         {
+            _left = true;
             _ease?.Pause();
             _sensor?.Pause();
             EndAttitude();
             if (_preview == null) return;
             _preview.Changed -= Refresh;
             _preview.Release(Key);
+        }
+
+        private void BeginAttitude()
+        {
+            if (_attitudeBegun) return;
+            DeviceAttitude.Begin();
+            _attitudeBegun = true;
         }
 
         private void EndAttitude()

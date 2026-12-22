@@ -6,7 +6,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // test10r [rule], [kinds] and [tokens]' easing (the Lab's services/motion.js reduceMotionFor, motionLevelOf, motionOfFor, motionEase)
+    // The motion rule: the Lab's reduce, level, kinds and easing (test10r).
     [Category("Services")]
     public class ServicesMotionRuleTests
     {
@@ -23,10 +23,12 @@ namespace TileStories.Editor.Tests
             {
                 var r = MotionRule.For(pick, level, phone);
                 bool want = level == MotionLevel.Reduced || pick == MotionPick.Reduced || (pick == MotionPick.Phone && phone);
+                bool calm = level == MotionLevel.Calm || pick == MotionPick.Calm;
                 var why = level == MotionLevel.Reduced ? MotionReason.Wall : pick == MotionPick.Reduced ? MotionReason.Visitor
-                    : pick == MotionPick.Phone && phone ? MotionReason.Phone : level == MotionLevel.Calm ? MotionReason.Wall : MotionReason.None;
+                    : pick == MotionPick.Phone && phone ? MotionReason.Phone : level == MotionLevel.Calm ? MotionReason.Wall
+                    : pick == MotionPick.Calm ? MotionReason.Visitor : MotionReason.None;
                 Assert.AreEqual(want, r.Reduce, level + " " + pick + " " + phone);
-                Assert.AreEqual(level == MotionLevel.Calm, r.Calm, level + " " + pick + " " + phone);
+                Assert.AreEqual(calm, r.Calm, level + " " + pick + " " + phone);
                 Assert.AreEqual(why, r.Why, level + " " + pick + " " + phone);
             }
         }

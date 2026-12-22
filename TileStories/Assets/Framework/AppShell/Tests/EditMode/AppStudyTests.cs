@@ -13,7 +13,7 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The study's session on a temp folder: consent, the session's file, a relaunch, New visitor, the composed event list.
+    // The study's session on a temp folder: consent, files, relaunch, New visitor.
     // Every case has its own store, folder, clock and random source; nothing touches the device's files.
     [Category("AppShell")]
     public class AppStudyTests
@@ -38,7 +38,6 @@ namespace TileStories.Editor.Tests
             if (Directory.Exists(_root)) Directory.Delete(_root, true);
         }
 
-        // A session over this test's store and folder (a new one = the app relaunched), with a planted build number
         private StudySession Session(int build = 212) =>
             new StudySession(() => _store, () => _root, AppMetricEvents.Build(), "1.0.0", build, () => _now, () => (_randoms++ * 7 % 31) / 31.0);
 
@@ -123,7 +122,7 @@ namespace TileStories.Editor.Tests
             session.Adaptation = false;
             new CardLocalState(_store, "wall").SetAnswer("lamp", "block_1", 0, 2);
             _store.Set(RecentSearchesManager.PREFS_KEY, "{\"entries\":[\"lamp\"]}");
-            _store.Set(UiCueService.SoundsKey, "off");
+            _store.Set(ServicesSaveKeys.Sounds, "off");
             _store.Set(ServicesSaveKeys.PacksPrefix + "base", "installed");
             int done = 0;
             Action onDone = () => done++;
@@ -132,7 +131,7 @@ namespace TileStories.Editor.Tests
             {
                 _now = _now.AddMinutes(12);
                 var cleared = VisitorReset.NewVisitor(AppSaveSlices.Build(), _store, session);
-                CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "card", "find", "guide", "guidance", "routes" }, cleared);  // routes: My list (On tap Save, U-OT5) is visitor data, cleared (Lab ForgetOrder)
+                CollectionAssert.AreEqual(new[] { "profile", "prefs", "consent", "card", "find", "guide", "guidance", "routes" }, cleared);
             }
             finally { VisitorReset.Done -= onDone; }
             Assert.AreEqual(1, done, "one event");
@@ -144,7 +143,7 @@ namespace TileStories.Editor.Tests
             StringAssert.StartsWith("v-", session.AnonymousId);
             Assert.AreEqual(-1, new CardLocalState(_store, "wall").Answer("lamp", "block_1", 0), "the answer is gone");
             Assert.IsFalse(_store.TryGet(RecentSearchesManager.PREFS_KEY, out _), "the recent searches are gone");
-            Assert.IsFalse(_store.TryGet(UiCueService.SoundsKey, out _), "sounds are back on");
+            Assert.IsFalse(_store.TryGet(ServicesSaveKeys.Sounds, out _), "sounds are back on");
             Assert.IsTrue(_store.TryGet(ServicesSaveKeys.PacksPrefix + "base", out string pack) && pack == "installed", "a download survives");
             Assert.IsFalse(session.Adaptation, "the researcher's switch survives");
             Assert.IsFalse(session.Log("card", "open", "lamp"), "nothing is written until the next Yes");
@@ -217,7 +216,6 @@ namespace TileStories.Editor.Tests
         public void TheEditorsStamp_IsTheVersionAndBuildZero_OnTheAppsComposedSession()
         {
             Assert.AreEqual(0, AppVersion.Build(), "no build number in the Editor");
-            // - the composed session is the app's static: the one before it comes back, so no later fixture reads this one
             var before = AppMetrics.Session;
             try
             {
@@ -234,7 +232,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEquivalent(new[] { "session", "profile", "app", "frame", "unprompted", "place", "time", "card", "search", "ar", "tour", "voice",
                 "stars", "sus", "ueq_p", "ueq_h", "survey", "know_pre", "know_post", "link", "show" }, composed.All.Select(f => f.Feature).ToList(), "M13a: the surveys' lines and scores; U-MD16a: link, show");
             CollectionAssert.IsEmpty(EventListV1.Differences(composed, EventListV1.Reference, new string[0]), "each feature's events and owner are the reference's");
-            // - the v1 freeze holds one more, its own block's: the researcher's mark
             CollectionAssert.AreEquivalent(new[] { "study" },
                 EventListV1.V1.Select(f => f.Feature).Except(composed.All.Select(f => f.Feature)).ToList());
         }
