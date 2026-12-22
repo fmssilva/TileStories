@@ -587,7 +587,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Código:** `FullViewRule`, `SeeThroughRule`, `ZoomPanRule`
 - **Editor:** 1.2.9 › Full screen commands
 - **Dados:** nada novo
-- **Prova:** `unity/md-15-full.jpg` (4 looks: comandos à vista, escondidos, See through a 50 %); `MediaItemPageSceneTests` (`Full_…`, `SeeThrough_…`, `TheMediaMini_XStopsTheSound_AndRemovesTheMini`). See through = a imagem fica translúcida sobre o que está atrás da página (no telemóvel, a câmara). Corrigido em U-MD-FULL-FIX: cápsula de vidro, pontos sempre à vista (fora do recorte ficam na borda), linha «Photo · 1662», sem quadrado. Por decidir: pontos escondem-se com os comandos? (rec. não). Por corrigir: no Playful o ícone do Full escolhido quase não se vê (`TsIconButton` forte).
+- **Prova:** `unity/md-15-full.jpg` (4 looks: comandos à vista, escondidos, See through a 50 %); `MediaItemPageSceneTests` (`Full_…`, `SeeThrough_…`, `TheMediaMini_XStopsTheSound_AndRemovesTheMini`). See through = a imagem fica translúcida sobre o que está atrás da página (no telemóvel, a câmara). Corrigido em U-MD-FULL-FIX: cápsula de vidro, pontos sempre à vista (fora do recorte ficam na borda), linha «Photo · 1662», sem quadrado. Por decidir: pontos escondem-se com os comandos? (rec. não). Ícone do botão escolhido no Playful e ponto inteiro na borda: corrigidos em U-KIT-FIX-E.
 
 ### Notas
 
