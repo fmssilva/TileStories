@@ -1,5 +1,5 @@
-// The gallery's Timeline view (AT-209, M19; MD-07, 600): the filtered set as one gallery grid by the wall's periods (TimelineLanesRule),
-// on TsTimeline's periods look; the chosen period lit (CTA). A visitor's scroll to another period writes the wall's clock (TimelineClockRule,
+// The gallery's Timeline view: the grid by the wall's periods.
+// The gallery's Timeline view (AT-209, M19; MD-07, 600): the filtered set as one gallery grid by the wall's periods (TimelineLanesRule), on TsTimeline's periods look; the chosen period lit (CTA). A visitor's scroll to another period writes the wall's clock (TimelineClockRule,
 // a sweep stops first); a move of the clock by anyone else, or a period chosen in the filter panel (Choose), glides its header to the top.
 using System;
 using System.Collections.Generic;
@@ -65,14 +65,14 @@ namespace TileStories.Media
             _stops.Clear();
             if (time?.YearsAxis == null || set == null) return;
             var filtered = new MediaSet(set.Subject, records?.ToList() ?? new List<MediaRecord>(), set.Stages, set.Axis);
-            _lanes.AddRange(TimelineLanesRule.Lanes(filtered, time, AppWords.Audience, Length(), DateTime.Now.Year, AppWords.Language));
+            _lanes.AddRange(TimelineLanesRule.Lanes(filtered, time, AppWords.Audience, Length(), DateTime.Now.Year, AppWords.Language, AppWords.Get("md_tl_undated")));
             var stops = time.YearsAxis.stops ?? new List<TimeStop>();
             var sections = new List<(TsMediaGrid, List<MediaRecord>)>();
             foreach (var lane in _lanes)
             {
                 _stops.Add(stops.FindIndex(s => s.id == lane.StopId));
                 var period = Timeline.AddPeriod(lane.Label, lane.Name, string.Format(AppWords.Get("md_tl_count"), lane.Items.Count));
-                period.Box.name = "period-" + lane.StopId;
+                period.Box.name = lane.StopId == TimelineLanesRule.UndatedId ? "period-undated" : "period-" + lane.StopId;
                 sections.Add((period.Grid, lane.Items));
             }
             if (DevLog.IsOn(LogDomain.Card))

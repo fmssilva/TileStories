@@ -1,24 +1,9 @@
-/* Media's gallery page (MediaGalleryPage, md-01 / md-22; U-MD4b): the overline (the kit's eyebrow with its lead rule), the top line (the Segmented and the Field-button at the
+/* Media's gallery page room: its line, grid, Timeline and strip.
+   (MediaGalleryPage, md-01 / md-22; U-MD4b): the overline (the kit's eyebrow with its lead rule), the top line (the Segmented and the Field-button at the
    right, no plate, MD-480), the one filter panel round the line while open (MD-481, MD-686: the kit's Filters panel, TsFilterPanel), the grid (the
    kit's TsMediaGrid), the Timeline view (the kit's periods look, AT-209) and Coming soon (no periods). Imported by
    the theme (TileStoriesTheme.tss). The page's room only: every look is its kit part's (U-CL A5); the room under the card's bar is the
-   card's (PoiCard.uss, the page slot). */
-
-.md-gallery {
-    flex-grow: 1;
-}
-
-.md-gallery__scroll {
-    flex-grow: 1;
-}
-
-.md-gallery__scroll > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
-    padding: var(--ts-space-3) var(--ts-space-4) 0 var(--ts-space-4);
-}
-
-.md-gallery__overline {
-    margin-bottom: var(--ts-space-3);
-}
+   card's (PoiCard.uss, the page slot). The page's frame (scroller, eyebrow, veil, pinned bar, density dots) is the kit's TsScrollPage. */
 
 /* the line fills its row (the page's top, or the kit panel's head): the field keeps its words, the segmented gives up side room (never words) */
 .md-gallery__line {
@@ -86,16 +71,7 @@
     justify-content: space-between;
 }
 
-/* the pinch (MD-133/323): the density dots over the grid's top while the fingers move (lit = the columns), the grid fading in at its
-   new density over --ts-duration-fade (Reduce Motion: a cut); MediaGalleryPage sets top at the grid's (U-CL A5 defect 8), the room
-   above the dots is their margin */
-.md-gallery__density {
-    position: absolute;
-    top: var(--ts-space-6);
-    margin-top: var(--ts-space-3);
-    align-self: center;
-}
-
+/* the pinch: the grid fades in at its new density over --ts-duration-fade (Reduce Motion: a cut) */
 .md-gallery__grid--swap {
     opacity: 0;
     transition-duration: 0s;

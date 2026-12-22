@@ -26,7 +26,7 @@ GALLERY = PROJECT / "Assets/Framework/Services/Dev/ComponentGallery"
 KIT_MD = ROOT / "proj_guides/domains/app-tab/kit.md"
 UI_BASES = {"VisualElement", "Button", "Label", "Toggle", "ScrollView", "TextField", "Image", "BindableElement"}
 # L5: the page skeletons a page is built on (a page = a skeleton + kit parts + data)
-SKELETONS = {"TsScreen", "PageView"}
+SKELETONS = {"TsScreen", "PageView", "TsScrollPage"}
 # a part no guard list and no "Level N" header places: its folder's level (marked * in kit.md)
 FOLDER_LEVELS = {"Surfaces": 1, "Glass": 1, "Light": 1, "Type": 2, "Buttons": 3, "Chips": 3, "Controls": 3, "Fields": 3, "Icons": 3,
                  "Page": 4, "Nav": 4, "Media": 4, "Mini": 4, "Talk": 4, "Messages": 4, "Lists": 4, "Timeline": 4, "Balloon": 4,

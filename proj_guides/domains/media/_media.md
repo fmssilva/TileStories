@@ -7,7 +7,7 @@ A galeria de um lugar, a página de cada item e as suas versões na parede.
 ## Estado por bloco
 | Bloco | Secções | Unity (linhas) | Próxima ronda |
 |---|---|---|---|
-| A · Galeria | §1–5 | 54 ✓ · 5 ~ · 3 ✗ · 1 ? · 1 n/a | U-MD-A-BUILD (M1 e M2 da Linha do tempo, M3 prints, o fio, o «● N», a pega) |
+| A · Galeria | §1–5 | 63 ✓ · 2 n/a (`feature_check.py media 1-5`) | feito em U-MD-A-BUILD (por fechar) |
 | B · Item | §6–13 | 77 ✓ · 16 ~ · 17 ✗ · 1 n/a | planear a seguir ao A: escolhas do visitante (Settings), continuar/capa, planta do 360, cor por ponto |
 | C · Parede | §14–17 | por auditar | auditoria C |
 | D · Animate | §18–19 | por auditar | auditoria D (leva as luzes e a cor da família Animate do §12) |
@@ -21,7 +21,7 @@ Cada ronda: o que faz, as secções e as imagens a abrir (com **ver aqui**), e o
 |---|---|---|---|---|---|
 | 0 | (U-KIT-CLEAN · aba App) | — | nomes antigos fora, cores no kit, catálogo, botões sem etiqueta, contraste | folhas na página de revisão | a correr |
 | 1 | U-MD-B1 | §6, 7, 9, 11, 13 | ver abaixo | folhas (a) (b); md-06, 07, 09, 11, 13 | a seguir |
-| 2 | U-MD-A-BUILD | §1–5 | sem data no fim, fio do período, vídeo alto + áudio, decisões do §1–5, `feature_check.py` | md-01, 02, 03 | na fila |
+| 2 | U-MD-A-BUILD | §1–5 | sem data no fim, fio do período, vídeo alto + áudio, decisões do §1–5, `feature_check.py` | md-01, 02, 03 | construída (folha `TestEvidence/rounds/U-MD-A-BUILD/blockA_sheet.jpg`) |
 | 3 | (U-SETTINGS · global) | — | um dono das escolhas do visitante | testes + Editor | por planear |
 | 4 | U-MD-B2 (mais tarde; antes precisa da maqueta da planta do 360, skill `design-study`) | §7, 8, 9, 10, 12, 13 | lembrar escolhas, «Continuar / Do início», capa e início, planta do 360; regiões no tempo no vídeo e na animação (marca na barra, realce enquanto dura: vinda da B1, linha 4b) | md-07 a md-10, md-13 | depois do 3 |
 | 5 | auditorias C → D → E | §14–17 · §18–19 · §20–25 | só leitura, como A e B | — | uma de cada vez |
@@ -54,7 +54,7 @@ Cada secção tem: maqueta e print Unity, **Fica / Comporta-se**, a tabela **Fun
 
 **Como corrigir:** escreve em `### Notas`, com `> GUARDAR:`, `> MUDAR:` ou `> TIRAR:`, e cola o print por baixo. Sem nota = fica como está.
 
-**Perguntas tuas:** §16, §18. **Prints em falta:** §1 (vídeo alto e áudio), §2 (2.ª linha aberta), §10 (planta), §26.
+**Perguntas tuas:** §16, §18. **Prints em falta:** §10 (planta), §26.
 
 Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
@@ -65,38 +65,40 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 ![Unity](unity/md-01.jpg)
 
-- **Fica:** Grid ‖ Timeline em palavras e um só botão de filtro; mosaico com a primeira peça grande (o primeiro destaque com estrela, senão o primeiro); vídeo alto ocupa duas filas; 3D e 360 em fundo bege; áudio em linha larga.
-- **Comporta-se:** vive dentro do cartão, com ⌄ e não ‹; a faixa de azulejos e a barra ficam. Pinça de 1 a 6 colunas. Ao descer, a linha do filtro fica presa no topo. Os vídeos e animações à vista (até 3) tocam em ciclo sem som. Tocar num mosaico abre o item com a lista filtrada; ‹ volta com o filtro.
+![Unity, a linha do áudio](unity/md-01b.jpg)
+
+- **Fica:** esqueleto do kit `TsScrollPage` (sobrelinha «MEDIA», rolo, véu, barra presa, pontos da pinça); Grid ‖ Timeline em palavras e um só botão de filtro; a primeira peça grande (o primeiro destaque com estrela, senão o primeiro); vídeo alto em duas filas com dois quadrados ao lado; 3D e 360 em fundo bege; áudio em linha larga.
+- **Comporta-se:** vive dentro do cartão, com ⌄ e não ‹; a faixa de azulejos e a barra ficam. Pinça de 1 a 6 colunas. Ao descer, a linha do filtro fica presa no topo. Os vídeos e animações à vista (até 3) tocam em ciclo sem som. Tocar num mosaico abre o item com a lista filtrada; ‹ volta com o filtro. Sem itens: `TsEmptyState` com o seu desenho (azulejo).
 
 | Funcionalidade | Unity | Prova | Id |
 |---|---|---|---|
-| Grid ‖ Timeline em palavras + um só botão-filtro (`TsField`) | ✓ | `MediaGalleryPage`; print; o Segmented só aparece com 3 ou mais datados | MD-168, 184, 480 |
-| Sobrelinha «MEDIA», sem caminho | ✓ | GS `TheGallery_IsTheCardsOwnPage_NoPathLine`; print | MD-567, 638 |
-| Vive dentro do cartão com ⌄; faixa e barra ficam | ✓ | GS `TheGalleryPage_PutsTheCardsHead`, `TheBarsMedia_OpensTheGallery`; print | MD-638, 677 |
-| 1.ª peça grande (1.º destaque com estrela, senão o 1.º) | ✓ | `GalleryTileRule` Big, `MediaHighlightsRule.Lead`; `TheFirstTile_IsBigAtTwoColumns`; print | MD-131, 681 |
-| Vídeo alto = 2 filas com 2 quadrados ao lado (a 2 colunas, 1 vez) | ~ | `Shapes_TheFirstVideoStartingARow…StandsTall_Once`; falta print com vídeo alto | MD-678 |
-| 3D e 360 em fundo bege nos 4 looks (o 3D mostra o glifo «spark»: o `UiIcons` não tem cubo) | ✓ | print | MD-679 |
-| Áudio em linha larga (miniatura · «AUDIO · 3:11 · 3 CHAPTERS» · título · ▶) | ~ | GS `TheAudioRow_ShowsItsKindLine`; `GalleryTileRule` Wide; sem print (o ▶ por confirmar) | MD-678 |
-| Print final do vídeo alto e do áudio nos 4 looks (dados de demonstração com 1 vídeo no início e 1 áudio) | ✗ | nenhuma; é o gap M3 do bloco A | MD-678 |
-| Chips de tipo («Video · 0:55», «3D model», «360° view», «Animation · 0:20», «Then & now») | ✓ | `ChipOf()`; print (o chip de vídeo só na maqueta) | MD-131 |
-| ↗ (Full) no mosaico grande | ✓ | `tile.FullTapped`; print; fica o Full do item | md-01 |
-| Pinça 1–6 colunas, pontos de densidade 1 s, a partir de 4 só a marca | ✓ | `GridDensityRule` + testes; GS `Pinch_TogetherGivesMoreColumns`; `TsDots` Density | MD-133, 323, 338, 451 |
-| Linha do filtro presa no topo ao descer | ✓ | `GalleryCollapseRule` + testes; GS `Collapse_ScrollPinsTheLine` | MD-130, 323, 450 |
-| Pré-visualização de vídeo/animação em ciclo sem som (≤ 3 à vista; 3D/360 volta lenta) | ✓ | `VideoPreviewPool`; GS `Previews_EveryVideoInViewLoops` | MD-698, 660 |
-| Tocar no mosaico abre o item com a lista filtrada; ‹ volta com o filtro | ✓ | GS `ATile_OpensItsItem` | MD-247 |
-| Item único = mosaico grande (`single_opens` desligado por omissão) | ✓ | `MediaKitRows` gallery-single-opens | MD-131, 525 |
-| Peças `TsMediaGrid`, `MediaTileView` (de Media, não do kit), `TsSegmented`, `TsField` | ✓ | `MediaGalleryPage.cs` | MD-131 |
-| Editor 1.2.9 › Gallery (subrow, single, kinds order, columns, collapse, scroll-to-period, filter-bar-look, periods-look, second-line, autoplay, hand-demo, world-breaks) | ✓ | `MediaKitRows.cs` 12 linhas × App + Wall; `EditorIndex.json` (3.1.8 / 3.3.4 = as linhas «changes-*» da parede; numeração impressa não conferida) | MD-129, 131, 133, 134, 147, 464, 641 |
-| Dados `places/<id>.json › media` | ✓ | `PlaceMediaSetDataTests` | MD-109 |
-| Pontos dourados «wall dot» só no mundo (não no ecrã) | ✓ | `tile.Shape(…, InDock && HasWallPlace)`; md-01 sem pontos, md-04 com | MD-640 |
+| Página no esqueleto do kit `TsScrollPage`; vazio = `TsEmptyState` com o desenho dele (Art) | ✓ | `EveryRuntimeFile_HoldsNoMoreThanItsAllowance`; `TheGallery_NoClipNoOverlap`; `unity/md-01.jpg` | U-KIT-SCAN C4, C5 |
+| Grid ‖ Timeline em palavras + um só botão-filtro (`TsField`); o Segmented só com 3 ou mais datados | ✓ | `TheKindFilter_NeedsTwoKinds_AndTheTimeline_ThreeDatedRecords`; `unity/md-01.jpg` | MD-168, 184, 480 |
+| Sobrelinha «MEDIA», sem caminho | ✓ | `TheGallery_IsTheCardsOwnPage_NoPathLine_TheCardsDown_AndTheGuideKeepsAzu` | MD-567, 638 |
+| Vive dentro do cartão com ⌄; faixa e barra ficam | ✓ | `TheGalleryPage_PutsTheCardsHead_OnThePageSurface`; `TheBarsMedia_OpensTheGallery_All_OverTheBlocks_AndAnotherGroupClosesIt` | MD-638, 677 |
+| 1.ª peça grande (1.º destaque com estrela, senão o 1.º) | ✓ | `TheFirstTile_IsBigAtTwoColumns_TheOthersSquare`; `Lead_TheFirstStarredOfAnyKind_ElseTheFirstRecord` | MD-131, 681 |
+| Vídeo alto = 2 filas com 2 quadrados ao lado (a 2 colunas, 1 vez) | ✓ | `Shapes_TheFirstVideoStartingARow_WithTwoSquaresAfter_StandsTall_Once`; `unity/md-01.jpg` | MD-678 |
+| 3D e 360 em fundo bege nos 4 looks (o 3D mostra o glifo «spark»: o `UiIcons` não tem cubo) | ✓ | `unity/md-01.jpg` | MD-679 |
+| Áudio em linha larga (miniatura · «AUDIO · 3:11 · 3 CHAPTERS» · título · ▶) | ✓ | `Audio_IsWideWhileTheTilesCarryWords_SquareFromFourColumnsAndInTheStrip`; `TheAudioRow_ShowsItsKindLine_OverItsTitle_InsideTheRow`; `unity/md-01b.jpg` | MD-678 |
+| Chips de tipo («Video · 0:55», «3D model», «360° view», «Animation», «Then & now») | ✓ | `unity/md-01.jpg` | MD-131 |
+| ↗ (Full) no mosaico grande | ✓ | `unity/md-01.jpg` | md-01 |
+| Pinça 1–6 colunas, pontos de densidade 1 s, a partir de 4 só a marca | ✓ | `TheNearestWholeColumnCount_FromOneToSix`; `OnlyTheMark_FromFourColumns`; `Pinch_TogetherGivesMoreColumns_DotsShow_ColumnsPinned` | MD-133, 323, 338, 451 |
+| Linha do filtro presa no topo ao descer | ✓ | `ScrollingDownByMoreThanOnePoint_Collapses_ASmallerStepDoesNot`; `Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens` | MD-130, 323, 450 |
+| Pré-visualização de vídeo/animação em ciclo sem som (≤ 3 à vista; 3D/360 volta lenta) | ✓ | `Lease_OnePerTile_CappedAt3_ReleasedOneServesTheNext`; `Previews_EveryVideoInViewLoops_PoolCapped_OffScreenPaused_ReduceMotionStill` | MD-698, 660 |
+| Tocar no mosaico abre o item com a lista filtrada; ‹ volta com o filtro | ✓ | `ATile_OpensItsItem_WithTheFilteredList_AndBackReturnsWithTheFilter` | MD-247 |
+| Item único = mosaico grande (`single_opens` desligado por omissão) | ✓ | `SingleOpens_AGalleryThatOpensWithOneRecord_IsThatItem_NeverWhenAFilterNarrowsIt` | MD-131, 525 |
+| Editor 1.2.9 › Gallery (12 linhas × App + Parede) | ✓ | `AnAppValue_WritesOnlyItsField_TheWallsOwnWinsOverIt_AndResetInheritsAgain`; `GalleryLookRows_FilterBarPeriodsSecondLine_OwnField_WallWins_ResetInherits` | MD-129, 131, 133, 134, 147, 464, 641 |
+| Dados `places/<id>.json › media` | ✓ | `APlaceWithMedia_ReadsItsSet_AndItsFileKeepsOnlyWhatIsSet` | MD-109 |
+| Pontos dourados «wall dot» só no mundo (não no ecrã) | ✓ | `unity/md-01.jpg` (sem pontos); `unity/md-04.jpg` (com) | MD-640 |
 
-- **Peças:** `TsMediaGrid`, `MediaTileView`, `TsSegmented`, `TsField`, `TsDots`.
+- **Peças:** `TsScrollPage` (L5), `TsMediaGrid`, `TsSegmented`, `TsField`, `TsDots`, `TsEmptyState`; `MediaTileView` é o ligador da Média ao `TsMediaTile`.
 - **Código:** `Framework/Media/Runtime/Page/` (`MediaGalleryPage`, `GalleryFilterBar`), `GalleryTileRule`, `GridDensityRule`, `GalleryCollapseRule`, `VideoPreviewPool`.
-- **Editor:** 1.2.9 › Gallery · 3.1.8 · 3.3.4
-- **Dados:** `places/<id>.json › media`
-- **Settings:** colunas escolhidas com a pinça (`MediaState.ColumnsPinned`, a passar para a fatia `prefs`, MD-654); o filtro nunca se guarda.
+- **Editor:** 1.2.9 › Gallery (subrow, single, kinds order, columns, collapse, scroll-to-period, filter-bar-look, periods-look, second-line, autoplay, hand-demo, world-breaks) · 3.1.8 «This wall changes» (as mesmas 12) · 3.3.4
+- **Dados:** `places/<id>.json › media` (`items`); `app/media.json › gallery.*`; `media-kit.json › changes.gallery.*`
+- **Settings:** colunas escolhidas com a pinça: `MediaState.ColumnsPinned` (chave a criar pela U-SETTINGS, fatia `prefs`, MD-654); o filtro nunca se guarda.
+- **Prints:** maqueta `screens/md-01-gallery-s.jpg` | Unity PL PD PlL PlD `unity/md-01.jpg`, `unity/md-01b.jpg`.
 
-**Decidido 21 Dez:** vídeo alto e áudio têm de aparecer no print final dos 4 looks (M3).
+**Decidido 21 Dez:** vídeo alto e áudio no print final dos 4 looks (M3, feito).
 
 **Por decidir:** nada.
 
@@ -107,39 +109,39 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 ![Unity](unity/md-02.jpg)
 
-- **Fica:** um só painel, o vidro único do look, com a linha de cima como cabeça («All · 12»); tipos em fila; períodos como teclas elevadas com pontos e a segunda linha por baixo da tecla escolhida; ordem em baixo (AT-255). Fechado, a barra fica nua, sem placa.
+![Unity, a segunda linha aberta](unity/md-02b.jpg)
+
+- **Fica:** um só painel, o vidro único do look, com a linha de cima como cabeça («All · 12»); tipos em fila; períodos como teclas elevadas com pontos e a segunda linha por baixo da tecla escolhida (fechada por omissão); ordem em baixo (AT-255). Fechado, a barra fica nua, sem placa.
 - **Comporta-se:** ordem dos tipos: All · 3D · 360° · Animations · Then & Now · Photos · Videos · Audio (MD-683). ⇅ roda entre Story order, Oldest first e Newest first (MD-639). Tocar num período filtra e move o relógio da parede; tocar outra vez volta a All.
 
 | Funcionalidade | Unity | Prova | Id |
 |---|---|---|---|
-| UM painel que inclui a linha de cima como cabeça; fechado a barra fica nua | ✓ | `TsFilterPanel` (head = Line); GS `TheOpenFilters_AreOneKitPanel_RoundTheLine`; TS `TheTimeline_KeepsTheGridsOneBar_BareUntilTheFiltersOpen`; passa a ser o vidro único, nunca sólido | MD-481, 686; vence MD-688/701 |
-| Botão «All · 12» (Field, texto + ícone), «All items (N)» / «<tipo> (N)» + período | ✓ | `GalleryFilterRule.Summary`, `Field.Lead/Rest`; print (palavras de `md_gal_lead`) | MD-168, 184, 480, 699 |
-| 2.ª linha do período com uma linha de acento no topo (MD-483) | ~ | o print não a mostra; recomendação: seguir o print; a linha fica até o developer decidir | MD-483 |
-| Estados do Field: premido afunda, escolhido = aro + acento, aberto = ⌃ + halo | ✓ | `Field.Chosen/Open`; prints Playful | MD-184, 627 |
-| Tipos em fila com ícone (Selected/CTA no tipo em destaque), ordem acima | ✓ | `MediaKitDefaults.KindsOrder`; GS `TheRail_FollowsTheKitsKindsOrder`; `Rows.Kinds[cta].Cta` | MD-128, 155, 683 |
-| Ajuste da fila (6 inteiros + meio com desvanecer; rola em L/XL) | ✓ | `SubRowFitRule`, `MeasureFit`; sem print próprio | MD-128 |
-| Períodos: eras como teclas elevadas + pontos (1 linha); escolhido = acento | ✓ | `AddPeriodKey/AddPeriodDot`, `UseKeyLayout(look)`; print | MD-185, 120, 134 |
-| 2.ª linha por baixo da tecla escolhida (1755 ⌃), fechada por omissão | ~ | `AddMoment`, `Rows.MomentDot`, inner_open = closed; falta print com a linha aberta | MD-147, 148, 166, 167, 649 |
-| Pé: «⇅ Story order» roda Story → Oldest → Newest; «N shown»; ⌃ fechar | ✓ | `StepOrder`, `Panel.SetFoot`; print | MD-639, 449, 483 |
-| Painel Over (aberto a partir do colapso, com véu) | ✓ | `TsVeil`; GS `Collapse_…VeilCloses` | MD-130, 450 |
-| Tocar num período filtra e move o relógio da parede | ✓ | `MoveClock`; GS `TheField_OpensThePanel…APeriodFiltersAndMovesTheClock` | MD-51, 168 |
-| «All» limpa; tocar de novo no tipo/período volta a All | ✓ | `AddKind` toggle, `PeriodBarRule.Tap` | MD-149, 75 |
-| Look da barra: Default (subrow) · Titled sections; períodos Header · Tabs | ✓ | `FilterBarLooks`, `PeriodsLooks`; GS `Looks_HeaderSpansTheEraKeys_TabsAndTitledSections` | MD-134, 150, 641 |
-| Sub-row com UM desenho (o do DC-82) | ✓ | comentário de `GalleryFilterBar` | MD-649 |
-| Dados: só na sessão do visitante (nunca guardado; vive com a pilha) | ✓ | `MediaState.Filter`; `MediaServiceTests` | MD-447, 465 |
-| Editor 1.2.9 › Gallery › Kinds order · Periods look | ✓ | rows gallery-kinds-order / periods-look | MD-128, 134 |
+| UM painel (o vidro único, nunca sólido) com a linha de cima como cabeça; fechado a barra fica nua | ✓ | `TheOpenFilters_AreOneKitPanel_RoundTheLine_ClosedTheLineIsBare`; `TheTimeline_KeepsTheGridsOneBar_BareUntilTheFiltersOpen`; `unity/md-02.jpg` | MD-481, 686; vence MD-688/701 |
+| Botão «All · 12» (Field, texto + ícone), «All items (N)» / «<tipo> (N)» + período | ✓ | `Summary_LeadIsTheKindAndTheCount_RestIsOnlyThePeriod`; `unity/md-02b.jpg` | MD-168, 184, 480, 699 |
+| Estados do Field: premido afunda, escolhido = aro + acento, aberto = ⌃ + halo | ✓ | `unity/md-02.jpg`; `unity/md-02b.jpg` | MD-184, 627 |
+| Segmented compacto: no Playful sem traço à mão (Q4) | ✓ | `unity/md-02.jpg` | Q4 |
+| Tipos em fila com ícone (o tipo em destaque aceso), na ordem do kit | ✓ | `Kinds_AreThePresentOnes_InTheKitsOrder`; `TheRail_FollowsTheKitsKindsOrder_NotTheSets` | MD-128, 155, 683 |
+| Ajuste da fila (inteiros + meio com desvanecer) | ✓ | `TheWholeOnesFromTheWidths_ThenTheNextHalf`; `unity/md-02.jpg` | MD-128 |
+| Períodos: eras como teclas elevadas + pontos (1 linha); escolhido = acento (um só token para o ponto, Q5) | ✓ | `State_TheWallsPeriodIsGold_TheChosenTheAccent_BothIsBoth`; `unity/md-02b.jpg` | MD-185, 120, 134 |
+| 2.ª linha por baixo da tecla escolhida (1755 ⌃), fechada por omissão; aberta ao escolher | ✓ | `HasInner_IsAStopInsideAHighlightWithZoomStops`; `unity/md-02.jpg` (fechada); `unity/md-02b.jpg` (aberta) | MD-147, 148, 166, 167, 649 |
+| Pé: «⇅ Story order» roda Story → Oldest → Newest; «N shown»; ⌃ fechar | ✓ | `TheThreeOrders_StoryOldestNewest_UndatedAfterInTheAuthorsOrder`; `unity/md-02.jpg` | MD-639, 449, 483 |
+| Painel Over (aberto a partir do colapso, com véu) | ✓ | `FieldTap_OpensOver_VeilOrScroll_Closes`; `Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens` | MD-130, 450 |
+| Tocar num período filtra e move o relógio da parede | ✓ | `TheField_OpensThePanel_AKindFilters_APeriodFiltersAndMovesTheClock` | MD-51, 168 |
+| «All» limpa; tocar de novo no tipo/período volta a All | ✓ | `Tap_ChoosesAPeriod_TheSamePeriodAgainIsAllTime_TheKindAndOrderStay`; `IsAll_IsNoKindAndNoPeriod_TheOrderDoesNotCount` | MD-149, 75 |
+| Look da barra: Default (subrow) · Titled sections; períodos Header · Tabs | ✓ | `Looks_HeaderSpansTheEraKeys_TabsAndTitledSections` | MD-134, 150, 641 |
+| Dados: só na sessão do visitante (nunca guardado; vive com a pilha) | ✓ | `Filter_SetsTheGalleryList_RaisesChanged_AndIsRefusedWithoutAGallery` | MD-447, 465 |
+| Editor 1.2.9 › Gallery › Kinds order · Periods look · Filter bar look · second line | ✓ | `TheKindsOrder_IsTheFrameworks_UntilAMoveMakesItOwn_AndResetInheritsAgain`; `GalleryLookRows_FilterBarPeriodsSecondLine_OwnField_WallWins_ResetInherits` | MD-128, 134 |
 
-- **Peças:** `SubRowView`, `TsFilterPanel`, `TsField`, `TsSegmented` (não há `TsChip`).
-- **Código:** `Framework/Media/Runtime/Page/` (`GalleryFilterBar`), `GalleryFilterRule`; `GalleryOrderRule` em `Framework/WallTime/Runtime/Rules/Gallery/` (MD-327).
-- **Editor:** 1.2.9 › Gallery › Kinds order · Periods look · Filter bar look
-- **Dados:** só na sessão do visitante
-- **Settings:** —
+- **Peças:** `TsFilterPanel`, `SubRowView`, `TsField`, `TsSegmented` (não há `TsChip`).
+- **Código:** `Framework/Media/Runtime/Page/` (`GalleryFilterBar`), `GalleryFilterRule`, `PeriodBarRule`; `GalleryOrderRule` em `Framework/WallTime/Runtime/Rules/Gallery/` (MD-327).
+- **Editor:** 1.2.9 › Gallery › Kinds order · Periods look · Filter bar look · Periods: second line
+- **Dados:** só na sessão do visitante (`MediaState.Filter`)
+- **Settings:** — (o filtro nunca se guarda)
+- **Prints:** maqueta `screens/filtros.jpg`, `screens/filtros-looks.jpg` | Unity PL PD PlL PlD `unity/md-02.jpg`, `unity/md-02b.jpg`.
 
-![looks](screens/filtros-looks.jpg)
+**Decidido 21 Dez:** o painel aberto é o vidro único do look, sem segunda superfície (Q1); a segunda linha fica fechada por omissão, com um print dela aberta (Q7); o ponto do período escolhido: um só token, decidido no print final (Q5); o Segmented compacto do Playful fica sem traço à mão (Q4). A linha de acento no topo da 2.ª linha (MD-483) sai: segue o print.
 
-**Decidido 21 Dez:** o trilho dos pontos dos períodos: cinzento pálido do acento (print) ou bege `--ts-progress-track`, decidido no mesmo print final (Q5); o painel aberto é o vidro único do look, sem segunda superfície (Q1); a segunda linha do período fica fechada por omissão e junta-se um print com ela aberta (Q7); o ponto do período escolhido: um só token, decidido no print final (Q5); o Segmented compacto do Playful fica sem traço à mão (Q4).
-
-**Por decidir:** nada.
+**Por decidir:** Q5 (o tamanho do ponto escolhido) — ver no print `unity/md-02b.jpg`.
 
 ### Notas
 
@@ -148,31 +150,34 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 ![Unity](unity/md-03.jpg)
 
-- **Fica:** a mesma grelha, agrupada por períodos; cada período tem um cabeçalho com o ano, o nome e a contagem, e uma linha até ao fim (opção B, AT-226). O período em que a parede está fica aberto no topo e aceso com a face do acento, como as outras escolhas.
-- **Comporta-se:** é a galeria normal com os itens por data e um separador por período. Escolher um período desliza até ele, se a opção «deslizar até ao período» estiver ligada (por omissão ligada; MD-703, AT-209); desligada, filtra. Sem datas, o item vai para o fim, numa faixa final «Undated». Sem 3 itens datados, a vista mostra «Coming soon».
+![Unity, o fim: Undated](unity/md-03b.jpg)
+
+- **Fica:** a mesma grelha, agrupada por períodos; cada período tem um cabeçalho (`TsPeriodHead`) com o ano, o nome, a contagem e uma linha até ao fim (opção B, AT-226). O período em que a parede está fica aberto no topo e aceso com a face do acento, como as outras escolhas. Os itens sem data fecham a lista numa última faixa «Undated».
+- **Comporta-se:** é a galeria normal com os itens por data e um separador por período. Escolher um período desliza até ele, se «deslizar até ao período» estiver ligado (por omissão; MD-703, AT-209); desligado, filtra. Rolar escreve o relógio da parede; a faixa «Undated» nunca o escreve. Sem 3 itens datados, a vista mostra «Coming soon».
 
 | Funcionalidade | Unity | Prova | Id |
 |---|---|---|---|
-| Mesma grelha agrupada por períodos (paragens do eixo Years), um cabeçalho por período | ✓ | `MediaTimelineView`, `TimelineLanesRule`; TS `ThePeriods_AreTheSetsYearsStops_OneGrid`; print (3 colunas quadradas; a maqueta tem 4) | MD-703, 327, 600 |
-| Cabeçalho = ano + nome + contagem + linha até ao fim | ✗ | `TsPeriodHead`: pílula com moldura própria, sem a linha; falta o fio no kit (gap M2) | AT-226, MD-692 |
-| Período da parede aberto no topo e aceso (face do acento) | ✓ | `ScrollToLane(now)`, `ts-period--cta`; TS `…ClocksPeriodLitAtTheTop` | MD-703, 693 |
-| Escolher período desliza até ele (opção ligada); desligada = filtra | ✓ | `ScrollToPeriodOn`; TS `ARealTap_OnAPeriodInTheFilters…`, `ScrollToPeriodOff_…` | MD-703, AT-209 |
-| Rolar escreve o relógio da parede; o relógio move a vista; o sweep pára | ✓ | `TimelineClockRule`; TS `ARealDrag_…`, `TheTimeControlMovingTheClock…`, `ARunningSweep_…` | MD-07, 600 |
-| Sem datas, o item vai para o fim | ✗ | `TimelineLanesRuleTests.AnUndatedRecord_IsInNoLane` afirma o contrário: o registo desaparece (gap M1) | MD-449 |
-| Sem 3 datados → «Coming soon» e separador escondido | ✓ | `ShowView`, `Soon`; `HasTimeline` | MD-19 |
-| Editor 1.2.9 › Gallery (scroll-to-period) | ✓ | row gallery-scroll-to-period | MD-703 |
-| Dados `when` (TimeTag) | ✓ | `MediaWhenRule`; os 6 registos de teste da LivingRoom não têm `when`: dar datas a alguns rascunhos (Castelo ou LivingRoom) antes dos prints, como as faixas do md-11 | MD-348 |
+| Mesma grelha agrupada por períodos (paragens do eixo Years), um cabeçalho por período | ✓ | `TheRibeiraPalaceSet_HasSixLanes_AsMd11_WithTheirCounts`; `ThePeriods_AreTheSetsYearsStops_OneGrid_TheClocksPeriodLitAtTheTop`; `unity/md-03.jpg` | MD-703, 327, 600 |
+| Cabeçalho = ano + nome + contagem + linha até ao fim (o `TsDivider` do kit dentro do `TsPeriodHead`) | ✓ | `TheTimeline_NoClipNoOverlap`; `unity/md-03.jpg` | AT-226, MD-692, M2 |
+| Período da parede aberto no topo e aceso (face do acento) | ✓ | `ThePeriods_AreTheSetsYearsStops_OneGrid_TheClocksPeriodLitAtTheTop` | MD-703, 693 |
+| Escolher período desliza até ele (opção ligada); desligada = filtra | ✓ | `ARealTap_OnAPeriodInTheFilters_ScrollsItsHeaderToTheTop_AndLightsIt`; `ScrollToPeriodOff_APeriodInTheFilters_FiltersTheList_NoGlide` | MD-703, AT-209 |
+| Rolar escreve o relógio da parede; o relógio move a vista; o sweep pára | ✓ | `ARealDrag_AcrossAPeriod_WritesTheClock_AndIsNeverFollowedBack`; `TheTimeControlMovingTheClock_ScrollsTheView_WithoutAWrite`; `ARunningSweep_StopsOnTheDrag_ThenOneWrite` | MD-07, 600 |
+| Sem datas, o item vai para o fim, numa faixa «Undated» (só quando há algum) que nunca escreve o relógio | ✓ | `UndatedRecords_CloseTheList_InALastUndatedLane_OnlyWhenSomeExist`; `TheUndatedLane_IsNeverTheWalls_AndNeverWritesTheClock`; `unity/md-03b.jpg` | MD-449, M1 |
+| Sem 3 datados → «Coming soon» e separador escondido | ✓ | `TheKindFilter_NeedsTwoKinds_AndTheTimeline_ThreeDatedRecords`; `NoDatedRecordOrNoSetOrNoTime_NoLanes` | MD-19 |
+| Editor 1.2.9 › Gallery (scroll-to-period) | ✓ | `AnAppValue_WritesOnlyItsField_TheWallsOwnWinsOverIt_AndResetInheritsAgain` | MD-703 |
+| Dados `when` (TimeTag) | ✓ | `AYear_AStop_AndAMoment_EachReadThroughTime` | MD-348 |
 | Cabeçalho do cartão aberto de uma faixa (About) | n/a | é do tipo «lanes», não da vista por períodos | MD-635 |
 
-- **Peças:** `TsPeriodHead`, `TsMediaGrid`.
+- **Peças:** `TsTimeline` (forma Periods), `TsPeriodHead` (com o `TsDivider`), `TsMediaGrid`.
 - **Código:** `Framework/Media/Runtime/Page/` (`MediaTimelineView`), `TimelineLanesRule`, `TimelineClockRule`.
-- **Editor:** 1.2.9 › Gallery
-- **Dados:** `when` do registo
+- **Editor:** 1.2.9 › Gallery › Scroll to the period
+- **Dados:** `when` do registo; a palavra «Undated» nas palavras da Média (chave md_tl_undated)
 - **Settings:** —
+- **Prints:** maqueta `screens/timeline.jpg` | Unity PL PD PlL PlD `unity/md-03.jpg`, `unity/md-03b.jpg`.
 
-**Decidido 21 Dez:** o ano da parede usa a face do acento, não o halo dourado (Q3). M1 e M2 ficam por fazer (✗ acima): fim da lista para os sem data, e o fio no `TsPeriodHead` do kit, nunca na página.
+**Decidido 21 Dez:** o ano da parede usa a face do acento, como está (Q3). M1 (faixa «Undated» no fim) e M2 (o fio no `TsPeriodHead` do kit) feitos.
 
-**Por decidir:** nada.
+**Por decidir:** a maqueta mostra as teclas dos períodos não acesos sem moldura (só o ano a negro); o Unity põe moldura em todas. Recomendação: ficar como está até decidires.
 
 ### Notas
 
@@ -181,30 +186,31 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 ![Unity](unity/md-04.jpg)
 
-- **Fica:** a mesma galeria num painel por cima da parede, com os pontos dourados dos itens nos azulejos e nos mosaicos.
-- **Comporta-se:** puxar a pega mostra mais; a doca não tem altura fixa e assenta num ímã. O contador «● N on the wall» só existe na fita (§5), não na doca alta. 6 pt entre a pega e a linha de botões.
+- **Fica:** a mesma galeria num painel (doca) por cima da parede, com os pontos dourados dos itens nos azulejos e nos mosaicos; a pega no topo; na cabeça só «Grid ‖ Timeline» e «All · N» (sem «● N», sem «Roomy»).
+- **Comporta-se:** puxar a pega mostra mais; a doca não tem altura fixa e assenta num ímã. 6 pt entre a pega e a linha de botões.
 
 | Funcionalidade | Unity | Prova | Id |
 |---|---|---|---|
-| Mesma galeria num painel (doca) por cima da parede | ✓ | `MediaGalleryPage.PlaceIn(TsSheet)`; GS `TheCardsDisc_PutsTheSamePage_InTheDock` | MD-107, 226 |
-| Pontos dourados dos itens nos azulejos e no mosaico | ✓ | print | MD-640 |
-| «● N» conta só o que o filtro deixa ver, mostrado só na fita | ~ | `OnWall(records)` sobre a lista filtrada; a doca alta mostra «All · 13» sem «● N»; a maqueta md-02 ainda o tem (a refazer) | MD-702, 699 |
-| Puxar a pega mostra mais; doca sem altura fixa, com ímã | ✓ | `TsSheet`; DS `ASlowDrag_RestsWhereTheFingerLeftIt`, `TheHandleTap_TogglesTheBlocksHeightAndHalf` | MD-248, 400, 450 |
-| 6 pt entre a pega e a linha de botões | ? | `.ts-sheet__gap` (`--ts-dock-head-gap`); DS `TheThinHead_Measures`, `ADrag_2PtAboveTheRow_MovesTheDock_NotAButton`; valor do token não conferido | MD-650, 264 |
-| Pega visível (traço no topo do painel) | ~ | `TsGrabber` existe; no print pequeno md-04 não se vê | md-02 |
-| Mosaicos na doca: só a marca do tipo; mosaico grande 2×2 a 3 colunas | ✓ | `GalleryTileRule.MarkOnly(inDock)`; `InTheDock_AtThreeColumns_TheBigTileIsTwoByTwo` | MD-451, 678 |
-| Linha de filtros dentro da doca (Field em `Dock.FilterRow`) | ✓ | `Seat()` | MD-264, 401 |
-| Desvanecer da fila cortada na doca | ✓ | `FadeGrid` Mask.Cut | MD-700 |
-| Editor 1.2.9 › Breakpoints · 4.3 | ✓ | row gallery-world-breaks; `CardDockRows` | MD-464 |
-| Dados `card.json › dock.height_cm` | ✓ | `CardConfigData`, `CardDockDataTests` | MD-418 |
+| Mesma galeria num painel (doca) por cima da parede | ✓ | `TheCardsDisc_PutsTheSamePage_InTheDockOverTheWall_AndBack` | MD-107, 226 |
+| Pontos dourados dos itens nos azulejos e no mosaico | ✓ | `OnWall_CountsTheRecordsThatSayWhereTheyGoInTheWorld`; `unity/md-04.jpg` | MD-640 |
+| Na doca alta só «All · N», sem «● N» (o contador vive na fita, §5) | ✓ | `unity/md-04.jpg` | MD-702, 699, Q2 |
+| Puxar a pega mostra mais; doca sem altura fixa, com ímã | ✓ | `ASlowDrag_RestsWhereTheFingerLeftIt_AFlickSnaps`; `TheHandleTap_TogglesTheBlocksHeightAndHalf` | MD-248, 400, 450 |
+| 6 pt entre a pega e a linha de botões | ✓ | `TheThinHead_Measures`; `ADrag_2PtAboveTheRow_MovesTheDock_NotAButton` | MD-650, 264 |
+| Pega visível (traço no topo do painel, `TsGrabber` do `TsSheet`) | ✓ | `TheThinHead_Measures`; `unity/md-04.jpg` | md-02, Q8 |
+| Mosaicos na doca: só a marca do tipo; mosaico grande 2×2 a 3 colunas | ✓ | `InTheDock_AtThreeColumns_TheBigTileIsTwoByTwo_WithTwoBeside_MarksOnly` | MD-451, 678 |
+| Linha de filtros dentro da doca (cabeça da doca) | ✓ | `TheHead_IsFilterRowFromTwoKindsOrOverSixItems_ElseNone`; `unity/md-04.jpg` | MD-264, 401 |
+| Desvanecer da fila cortada na doca | ✓ | `unity/md-04.jpg` | MD-700 |
+| Editor 1.2.9 › Breakpoints · 4.3 Dock height by family | ✓ | `Breakpoints_AreAPair_FirstOverSecond_ABadPairWritesNothingAndSaysWhy_ResetInherits` | MD-464 |
+| Dados `card.json › dock.height_cm` | ✓ | `AChangeAndABlocksOwnValues_AreWrittenAlone_AndReadBack` | MD-418 |
 
-- **Peças:** `TsSheet`, `TsMediaGrid`, `TsGrabber`.
-- **Código:** `Framework/Media/Runtime/Page/`, `GridScaleRule`
-- **Editor:** 1.2.9 › Breakpoints · 4.3
-- **Dados:** `card.json › dock.height_cm`
+- **Peças:** `TsSheet` (doca, com `TsGrabber`), `TsMediaGrid`, `TsSegmented`, `TsField`.
+- **Código:** `Framework/Media/Runtime/Page/` (`MediaGalleryPage.PlaceIn`), `GridScaleRule`
+- **Editor:** 1.2.9 › Breakpoints · 4.3 › Dock height by family
+- **Dados:** `card.json › dock.height_cm`; `app/media.json › gallery.world_breaks`
 - **Settings:** —
+- **Prints:** maqueta `screens/md-02-gallery-wall.jpg` (ainda com «● N» na cabeça: a refazer) | Unity PL PD PlL PlD `unity/md-04.jpg`.
 
-**Decidido 21 Dez:** o «● N» fica só na fita; sai do §4 e da maqueta (Q2). A pega vê-se no print grande; se faltar, o kit `TsSheet` ganha-a (Q8). Sem «Roomy» na cabeça da doca (Q6).
+**Decidido 21 Dez:** o «● N» fica só na fita (Q2). A pega vê-se no print grande (Q8: vê-se; o kit não precisou de mudar). Sem «Roomy» na cabeça da doca (Q6: não existe no código).
 
 **Por decidir:** nada.
 
@@ -220,21 +226,22 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 | Funcionalidade | Unity | Prova | Id |
 |---|---|---|---|
-| 400 pt ou mais: 3 colunas; 280–400: 4 colunas; menos de 280 ou deitado: fita numa linha | ✓ | `GridScaleRule` + testes; GS `TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways` | MD-248, 268, 280, 463 |
-| Fita: «N media · ● N on the wall» + botão de filtros (sliders) | ✓ | `StripHead`, `StripFilter`; print | MD-388, 637, 702 |
-| Tocar no botão da fita sobe a doca com o painel aberto | ✓ | `OpenFromStrip`; GS `TheStripsButton_RaisesTheDock_WithThePanelOpen` | MD-248 |
-| A pinça do visitante ganha sempre (só fica o ponto fita) | ✓ | `GridScaleRule`; GS `APinch_InTheDock_KeepsItsColumns_LowIsStillTheStrip` | MD-280 |
-| A doca pousa onde a fita cabe (ímã), sem vidro por baixo | ✓ | `StripMagnet`, `Dock.Motion.Magnet` | MD-700 |
-| Fita: a pré-visualização de vídeo mexe como a grelha | ✓ | `StartMotions` na fita | MD-698 |
-| Mosaico da fita (`--ts-media-strip-tile`), pontos dourados | ✓ | `StripTileToken`; print | md-28 |
-| Editor 1.2.9 › Breakpoints | ✓ | como o §4 | MD-464 |
-| Dados | ✓ | nada novo | — |
+| 400 pt ou mais: 3 colunas; 280–400: 4 colunas; menos de 280 ou deitado: fita numa linha | ✓ | `InTheDock_TheHeightDecides`; `TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways` | MD-248, 268, 280, 463 |
+| Fita: «N media · ● N on the wall» + botão de filtros (sliders) | ✓ | `OnWall_CountsTheRecordsThatSayWhereTheyGoInTheWorld`; `unity/md-05.jpg` | MD-388, 637, 702 |
+| Tocar no botão da fita sobe a doca com o painel aberto | ✓ | `TheStripsButton_RaisesTheDock_WithThePanelOpen_APeriodMovesTheClock` | MD-248 |
+| A pinça do visitante ganha sempre (só fica o ponto fita) | ✓ | `AfterAPinch_TheVisitorsColumnsWin_OnlyTheStripBreakStays`; `APinch_InTheDock_KeepsItsColumns_LowIsStillTheStrip` | MD-280 |
+| A doca pousa onde a fita cabe (ímã), sem vidro por baixo | ✓ | `TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways`; `unity/md-05.jpg` | MD-700 |
+| Fita: a pré-visualização de vídeo mexe como a grelha | ✓ | `Previews_EveryVideoInViewLoops_PoolCapped_OffScreenPaused_ReduceMotionStill` | MD-698 |
+| Mosaico da fita (`--ts-media-strip-tile`), pontos dourados | ✓ | `Audio_IsWideWhileTheTilesCarryWords_SquareFromFourColumnsAndInTheStrip`; `unity/md-05.jpg` | md-28 |
+| Editor 1.2.9 › Breakpoints | ✓ | `TheBreaks_AreTheKitsPair_AnythingElseReadsAsTheFrameworks`; `Breakpoints_AreAPair_FirstOverSecond_ABadPairWritesNothingAndSaysWhy_ResetInherits` | MD-464 |
+| Dados | n/a | nada novo | — |
 
-- **Peças:** `TsMediaGrid`.
-- **Código:** `GridScaleRule`, `GridDensityRule`
+- **Peças:** `TsSheet`, `TsMediaGrid`, `TsListRow` (a linha da fita), `TsIconButton`.
+- **Código:** `GridScaleRule`, `GridDensityRule`, `MediaGalleryPage` (a linha e o ímã da fita)
 - **Editor:** 1.2.9 › Breakpoints
 - **Dados:** nada novo
 - **Settings:** —
+- **Prints:** maqueta `screens/md-28-dock-shrink.jpg` | Unity PL PD PlL PlD `unity/md-05.jpg`.
 
 **Decidido 21 Dez:** nada novo.
 

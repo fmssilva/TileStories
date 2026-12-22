@@ -18,12 +18,13 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | the tabs' words (Explore · Guide · You; About · Stories · Media …) | `TsNavBar` (the app's and the card's nav bar) | a tab bar, not a button row: the sections' names (NB-02) |
 <!-- /hand-kept -->
 
-## L5 page skeletons (2)
+## L5 page skeletons (3)
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
 | PageView | - | `Ui/Screens/PageView.cs` | A page over its host (the card's TakeoverView, the Media item page): the kit Top bar on its own surface (Page; the Sheet page form Opaque with the Screen \|\| Wall ... | - | Sheet, Templates |
 | TsScreen | .ts-screen | `Ui/Components/Page/TsScreen.cs` | The page frame: one full screen of one form, its ground, backdrop and safe area. | ScreenForm; DockAboveFoot | Level4, Templates, V12Page |
+| TsScrollPage | .ts-scroll-page | `Ui/Components/Page/TsScrollPage.cs` | The scroll page: a page body that scrolls inside its host. | - | - |
 
 ## L4 components (46)
 
@@ -47,7 +48,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsDemoHand* | - | `Ui/Components/Show/TsDemoHand.cs` | The App tab's «Demo hand» (1.2.7, DC-218): one layer over the whole screen that paints the guide's hand (the guidance finger, 30 x 39, | - | Marks |
 | TsDemoRing* | .ts-demo-ring | `Ui/Components/Show/TsDemoRing.cs` | The Demo hand's drag form (MD-156): a 40 pt glass ring; path DemoHandRule.Drag, looks Show.uss. | - | - |
 | TsDots* | .ts-dots | `Ui/Components/Messages/TsDots.cs` | Progress as dots (the Lab's components/messages.js "progress", form dots), the kit's one dots part (U-CL K5): Steps = one short | Count; At; Shape; Upto; Pill; OnScrim; Shapes: steps, round | Marks, Pages, V12Page |
-| TsEmptyState* | .ts-empty | `Ui/Components/Page/TsEmptyState.cs` | States > Empty: a target not there yet; its pill, title, line and ways on. | - | Pages |
+| TsEmptyState* | .ts-empty | `Ui/Components/Page/TsEmptyState.cs` | States > Empty: a target not there yet, with its own picture. | Art | Pages |
 | TsFilterPanel | .ts-filters | `Ui/Components/Nav/TsFilterPanel.cs` | The Filters panel (KIT-U4A, D2; Media mockup panel): an eyebrow (caps, its lead rule; Titled off: none, as in the dock), then one inner box -- a head row (the ... | - | Levels |
 | TsIllustration* | .ts-illustration | `Ui/Components/Page/TsIllustration.cs` | The kit's pictures: the empty state's azulejo grid, an audio's effect disc and rings, the camera-off disc. | Kinds: azulejo, effect, camera-off | - |
 | TsItemBar* | .ts-itembar | `Ui/Components/Page/TsItemBar.cs` | The Item bar: a bar panel holding the Guide, the list's thumbs (media thumbs, a badge mark), the open one ringed, "n of N". | - | Pages, V12Page |
@@ -62,7 +63,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsNavBar | .ts-navbar | `Ui/Components/Nav/TsNavBar.cs` | The Navigation bar: one painted bar of items, neutral until one is chosen (a raised disc, a pill or an underline), with at most one item lit apart (Highlight). | - | Level4, Pages, Templates, V11Page, V12Page |
 | TsNotice | .ts-message | `Ui/Components/Messages/TsNotice.cs` | A system notice or toast: the app speaking about itself. | Words; Kind; Status; Sub; Icon; Compact; Wide; Stack; Below; Look; Kinds: system, toast; Statuses: info, warn, ok; Looks: disc, edge, tile | Level4, Marks, Pages, V12Page |
 | TsOpenRow | .ts-open-row | `Ui/Components/Lists/TsOpenRow.cs` | The Open Row: a preview's last line that opens a page. | - | V12Page |
-| TsPeriodHead* | .ts-period | `Ui/Components/Timeline/TsPeriodHead.cs` | The period section header (AT-209, M19, U-CL C7): a period's date key, its name and count over its tiles, a tap picks it. | Words | - |
+| TsPeriodHead* | .ts-period | `Ui/Components/Timeline/TsPeriodHead.cs` | The period section header: date key, name, count, line to the end. | Words | - |
 | TsPictureLink* | .ts-plink | `Ui/Components/Media/TsPictureLink.cs` | The Picture link: a link to a media item inside words, its picture in front. | Picture; Tag; Words | Pages |
 | TsPointLayer* | .ts-pointlayer | `Ui/Components/Page/TsPointLayer.cs` | The Point layer: numbered points over a picture, model or 360. | - | Pages |
 | TsPointMarker* | .ts-pointmarker | `Ui/Components/Page/TsPointMarker.cs` | The Point marker: a numbered disc in its number's category colour. | Number; Chosen; Path | Pages |

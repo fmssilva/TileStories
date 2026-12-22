@@ -4,8 +4,8 @@ using TileStories.WallTime;
 
 namespace TileStories.Editor.Tests
 {
-    // TimelineClockRule (MD-07, MD-600): scroll writes the wall's clock only when the lane changed; a move by anyone else scrolls the
-    // Timeline to its lane; the view's own write is never echoed back.
+    // TimelineClockRule: scroll writes the clock, a clock move scrolls the view.
+    // TimelineClockRule (MD-07, MD-600): scroll writes the wall's clock only when the lane changed; a move by anyone else scrolls the Timeline to its lane; the view's own write is never echoed back.
     // Lab wall's Years stops by index: 0 y1147 · 1 y1500 · 2 y1580 · 3 c1700 · 4 quake (1755) · 5 rebuild (1758) · 6 today
     [Category("Media")]
     public class TimelineClockRuleTests
@@ -18,10 +18,10 @@ namespace TileStories.Editor.Tests
         [Test]
         public void OnScroll_WritesOnceWhenTheLaneChanged_ThenNotWhileItStays()
         {
-            double wall = 3;   // the wall is at c. 1700
+            double wall = 3;
             Assert.IsFalse(TimelineClockRule.OnScroll(3, wall, false), "the lane under the line is the wall's: no write");
             Assert.IsTrue(TimelineClockRule.OnScroll(4, wall, false), "scrolled to 1755: write");
-            wall = 4;          // the write moved the wall
+            wall = 4;
             Assert.IsFalse(TimelineClockRule.OnScroll(4, wall, false), "still there: no second write");
         }
 
@@ -30,6 +30,15 @@ namespace TileStories.Editor.Tests
         {
             Assert.IsFalse(TimelineClockRule.OnScroll(4, 3, true), "a sweep in progress: the view only follows");
             Assert.IsFalse(TimelineClockRule.OnScroll(-1, 3, false), "no now lane");
+        }
+
+        [Test]
+        public void TheUndatedLane_IsNeverTheWalls_AndNeverWritesTheClock()
+        {
+            int[] withUndated = { 1, 2, 3, 4, 5, 6, -1 };
+            Assert.AreEqual(5, TimelineClockRule.LaneAt(6, withUndated), "Today stays the wall's lane, not the undated one after it");
+            Assert.AreEqual(0, TimelineClockRule.LaneAt(0, withUndated), "before the first lane = the first");
+            Assert.IsFalse(TimelineClockRule.OnScroll(withUndated[6], 3, false), "scrolled to Undated: no write");
         }
 
         [Test]
@@ -77,11 +86,10 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AWallOnAStopWithNoLane_NeverMakesTheViewWriteTheClockBack()
         {
-            var lanes = new[] { 1, 2, 3, 5 };   // no lane at stop 4
+            var lanes = new[] { 1, 2, 3, 5 };
             var wall = 4.0;
             int toLane = TimelineClockRule.OnClock(Move(Years, wall, TimeMover.Ask), lanes, false, Years);
             Assert.AreEqual(2, toLane);
-            // the view scrolls there; the scroll reports the lane's stop (3) and the view reads the wall through LaneStopAt
             Assert.IsFalse(TimelineClockRule.OnScroll(lanes[toLane], TimelineClockRule.LaneStopAt(wall, lanes), false));
         }
     }

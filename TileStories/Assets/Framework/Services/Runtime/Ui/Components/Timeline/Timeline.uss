@@ -1,4 +1,4 @@
-/* The Timeline (TsTimeline): Media's lanes on a rail and the Stories block's dated events. */
+/* The Timeline (TsTimeline): Media's lanes and Stories' dated events. */
 .ts-timeline { --timeline-glide-ms: var(--ts-timeline-glide-ms); }
 .ts-timeline__now-dash { --timeline-dash-step: var(--ts-timeline-dash-step); --timeline-dash-gap-step: var(--ts-timeline-dash-gap-step); --timeline-dash-width: var(--ts-timeline-dash-width); }
 
@@ -233,6 +233,13 @@
     color: var(--ts-ink-2);
     margin: 0 0 0 var(--ts-space-1);
     padding: 0;
+}
+
+.ts-period__rule {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: var(--ts-space-4);
+    margin: 0 0 0 var(--ts-space-3);
 }
 
 .ts-period--cta > .ts-period__key {

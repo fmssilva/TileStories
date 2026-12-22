@@ -10,13 +10,14 @@ using TileStories.WallTime;
 
 namespace TileStories.Media
 {
-    // Media's gallery page (MD-107: one page, two places; md-01 on the screen, U-MD4b part 1): the place's media as one grid under the
-    // family's overline ("MEDIA", MD-567: no path line at the gallery level) and the top line (MD-168/184/480): the Segmented
-    // Grid | Timeline in words (shown only when GalleryFilterRule.HasTimeline; Timeline = MediaTimelineView, U-MD5b; Coming soon with no lanes)
+    // Media's gallery page: the place's media as one filterable grid.
+    // Media's gallery page (MD-107: one page, two places; md-01 on the screen, U-MD4b part 1): the place's media as one grid under the family's overline ("MEDIA", MD-567: no path line at the gallery level) and the top line (MD-168/184/480): the Segmented
+    // Grid | Timeline in words (shown only when GalleryFilterRule.HasTimeline; Timeline = MediaTimelineView, U-MD5b; Coming soon with no lanes); on the kit's TsScrollPage.
     public sealed class MediaGalleryPage : IDisposable
     {
         public const string Block = "md-gallery";
 
+        public TsScrollPage Skeleton { get; }
         public VisualElement Root { get; }
         public TsScroll Scroll { get; }
         public TsText Overline { get; }
@@ -70,16 +71,12 @@ namespace TileStories.Media
             _files = files;
             _time = time;
             _clock = clock;
-            Root = new VisualElement { name = Block };
+            Skeleton = new TsScrollPage(Block, AppWords.Get("family_media"), GridDensityRule.Max);
+            Root = Skeleton.Root;
             Root.AddToClassList(Block);
-            Root.AddToClassList(TsSurface.OverContentClass);
-            Scroll = new TsScroll { name = "scroll" };
+            Scroll = Skeleton.Scroll;
             Scroll.AddToClassList(Block + "__scroll");
-            Root.Add(Scroll);
-
-            Overline = new TsText(AppWords.Get("family_media"), "eyebrow") { name = "overline", pickingMode = PickingMode.Ignore, Caps = true, LeadRule = true };
-            Overline.AddToClassList(Block + "__overline");
-            Scroll.Add(Overline);
+            Overline = Skeleton.Overline;
 
             Top = new VisualElement { name = "top" };
             Line = new VisualElement { name = "line" };
@@ -107,9 +104,8 @@ namespace TileStories.Media
             Grid = new TsMediaGrid { name = "grid" };
             Grid.AddToClassList(Block + "__grid");
             Scroll.Add(Grid);
-            Soon = new TsEmptyState("", "") { name = "soon" };
+            Soon = new TsEmptyState("", "", "azulejo") { name = "soon" };
             Soon.AddToClassList(Block + "__soon");
-            Soon.Illustration.Add(new TsIllustration());
             Scroll.Add(Soon);
             Timeline = new MediaTimelineView(Scroll, PinnedRoom, time, clock, sweeper, DrawPeriods);
             Scroll.Add(Timeline.Timeline);
@@ -122,19 +118,12 @@ namespace TileStories.Media
             StripFilter = new TsIconButton("sliders", "glass", "m", OpenFromStrip) { name = "strip-filter" };
             StripHead.Trailing = StripFilter;
 
-            Veil = new TsVeil { name = "veil" };
-            Veil.AddToClassList(Block + "__veil");
-            Veil.style.display = DisplayStyle.None;
+            Veil = Skeleton.Veil;
             Veil.RegisterCallback<ClickEvent>(_ => Step(GalleryBarEvent.VeilTap));
-            Root.Add(Veil);
-            Pinned = new TsTopBar(null, null, null) { name = "pinned", Form = TsTopBar.Pinned };
-            Pinned.style.display = DisplayStyle.None;
-            Root.Add(Pinned);
+            Pinned = Skeleton.Pinned;
             Scroll.verticalScroller.valueChanged += _ => Step(GalleryBarEvent.Scroll);
-            Density = new TsDots(GridDensityRule.Max, -1, "round") { name = "density", Pill = true, Upto = true };
-            Density.AddToClassList(Block + "__density");
-            Density.style.display = DisplayStyle.None;
-            Root.Add(Density);
+            Density = Skeleton.Dots;
+            Density.name = "density";
             Grid.AddManipulator(Pinch);
             Pinch.Began += () => { _pinchFrom = Columns; _densityOff?.Pause(); ShowDensity(Columns); };
             Pinch.Changed += scale => ShowDensity(GridDensityRule.Columns(_pinchFrom, scale));

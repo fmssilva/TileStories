@@ -225,3 +225,11 @@
 .ts-commands--floors .ts-commands__item > .ts-type { flex-grow: 1; -unity-text-align: middle-center; }
 .ts-commands--floors .ts-commands__all > .ts-ibtn > .ts-ibtn__disc { width: var(--ts-commands-disc); height: var(--ts-commands-disc); }
 .ts-commands--floors .ts-commands__all > .ts-ibtn--cta > .ts-ibtn__disc { width: var(--ts-commands-cta); height: var(--ts-commands-cta); }
+
+/* the scroll page (TsScrollPage, L5): the body fills its host; the content's room; the eyebrow over it; the pinch's dots over the
+   content's top (the page sets top at its grid's), the room above them their margin */
+.ts-scroll-page { flex-grow: 1; }
+.ts-scroll-page__scroll { flex-grow: 1; }
+.ts-scroll-page__scroll > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { padding: var(--ts-space-3) var(--ts-space-4) 0 var(--ts-space-4); }
+.ts-scroll-page__overline { margin-bottom: var(--ts-space-3); }
+.ts-scroll-page__dots { position: absolute; top: var(--ts-space-6); margin-top: var(--ts-space-3); align-self: center; }

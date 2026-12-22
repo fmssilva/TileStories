@@ -17,8 +17,8 @@ using GridLayout = TileStories.Media.GridLayout;
 
 namespace TileStories.Tests
 {
-    // Media's gallery page in the card on the REAL LivingRoom painting (U-MD4b, md-01 / md-22): a real tap on the card bar's Media opens it,
-    // the Field opens the one panel, a kind or a period filters, a tile opens its item and Back returns with the filter; the rail keeps
+    // Media's gallery page on the real LivingRoom painting, by real taps.
+    // Media's gallery page in the card on the REAL LivingRoom painting (U-MD4b, md-01 / md-22): a real tap on the card bar's Media opens it, the Field opens the one panel, a kind or a period filters, a tile opens its item and Back returns with the filter; the rail keeps
     // the kit's kinds order. The Explicit prints feed the md-01 / md-22 sheets (TestEvidence/U-MD4b).
     [Category("AppShell")]
     [Category("Media")]
@@ -998,6 +998,116 @@ namespace TileStories.Tests
                 yield return Prints_PropMedia(run);
             }
             finally { MediaPagePrints.Over = ""; }
+        }
+
+        private IEnumerator WithBlockAKinds()
+        {
+            for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
+            var place = Session.Config.pois.First(p => p != null && p.id == Place);
+            _recordsBefore = Media.Records.ToList();
+            _placeBefore = place.media;
+            var real = Media.SetOf(MediaSet.PlacePrefix + Place).Items.Where(r => !string.IsNullOrEmpty(r.id)).ToList();
+            var video = real.FirstOrDefault(r => r.kind == MediaRecordKinds.Video);
+            Assume.That(video, Is.Not.Null, "precondition: the painting has a video");
+            video = JsonUtility.FromJson<MediaRecord>(JsonUtility.ToJson(video));
+            video.length = 55;
+            if (string.IsNullOrEmpty(video.preview?.image)) video.preview = new MediaPreview { image = "video/lisbon_square_castle_poster.jpg" };
+            MediaChapter Chapter(float at, string name) => new MediaChapter { at = at, name = new System.Collections.Generic.List<ScopeCell> { new ScopeCell("en", name) } };
+            var extras = new System.Collections.Generic.List<MediaRecord>
+            {
+                video,
+                new MediaRecord { id = "m_g_model", kind = MediaRecordKinds.Model, file = "default:azulejo_arch" },
+                new MediaRecord { id = "m_g_pano", kind = MediaRecordKinds.Panorama, file = "default:tiled_room_360" },
+                new MediaRecord { id = "m_g_anim", kind = MediaRecordKinds.Animation, name = "Lights on at dusk", preview = new MediaPreview { image = "images/paco_gallery_2.jpg" } },
+                new MediaRecord
+                {
+                    id = "m_g_audio", kind = MediaRecordKinds.Audio, file = "audio/guide_paco_en.mp3", name = "The palace by the river", length = 191,
+                    preview = new MediaPreview { image = "images/paco_hotspots.jpg" },
+                    chapters = new System.Collections.Generic.List<MediaChapter> { Chapter(0, "The palace on the water"), Chapter(19, "The king moves down"), Chapter(90, "The earthquake") },
+                    when = new System.Collections.Generic.List<TimeTag> { new TimeTag { stops = new System.Collections.Generic.List<string> { "y1580" } } },
+                },
+            };
+            var lead = real.First(r => r.kind != MediaRecordKinds.Video);
+            var rest = real.Where(r => r != lead && r.id != video.id).ToList();
+            var records = _recordsBefore.Where(r => r.id != video.id).Concat(extras).ToList();
+            var ids = new System.Collections.Generic.List<string> { lead.id }.Concat(extras.Select(r => r.id)).Concat(rest.Select(r => r.id)).ToList();
+            for (int i = 0, n = 0; i < records.Count && n < 6; i++)
+            {
+                if (!ids.Contains(records[i].id) || records[i].kind == MediaRecordKinds.Audio || (ids.IndexOf(records[i].id) % 2) != 0) continue;
+                var copy = JsonUtility.FromJson<MediaRecord>(JsonUtility.ToJson(records[i]));
+                copy.world = new MediaWorld { verb = "lay" };
+                records[i] = copy;
+                n++;
+            }
+            CardHost.Of(Session).UseMedia(records);
+            place.media = new PlaceMediaSet { items = ids };
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_BlockA()
+        {
+            const string folder = "U-MD-A-BUILD/raw";
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    yield return WithBlockAKinds();
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        yield return OpenGallery();
+                        yield return CardTestInput.Settle(0.8f);
+                        yield return Print("a1_gallery_" + pair, folder);
+                        Debug.Log("[U-MD-A] " + pair + " tiles " + string.Join(" ", Page.Tiles.Select(t => t.Kind + ":" + t.TileShape)));
+                        var row = Page.Tiles.FirstOrDefault(t => t.TileShape == TileShape.Wide);
+                        if (row != null)
+                        {
+                            float y = row.Root.worldBound.yMax - Page.Scroll.contentContainer.worldBound.yMin - Page.Scroll.contentViewport.worldBound.height * 0.6f;
+                            Page.Scroll.scrollOffset = new Vector2(0f, Mathf.Max(0f, y));
+                            yield return CardTestInput.Settle(0.8f);
+                        }
+                        yield return Print("a2_gallery_audio_" + pair, folder);
+                        Page.Scroll.scrollOffset = Vector2.zero;
+                        yield return CardTestInput.Settle(0.4f);
+                        yield return Tap(Page.Field);
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return Print("b1_filters_" + pair, folder);
+                        int quake = Page.Filters.Points.ToList().FindIndex(x => x.id == "quake");
+                        if (quake >= 0) yield return Tap(Page.Filters.Rows.PeriodDots[quake]);
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return Print("b2_filters_second_line_" + pair, folder);
+                        Page.ShowFilters(false);
+                        Media.Filter(new GalleryFilter(), Clock.Rule, System.DateTime.Now.Year);
+                        yield return CardTestInput.Settle(0.4f);
+                        if (Page.Views.resolvedStyle.display == DisplayStyle.Flex)
+                        {
+                            yield return Tap(Page.Views.Items[1]);
+                            yield return CardTestInput.Settle(1f);
+                            yield return Print("c1_timeline_" + pair, folder);
+                            Page.Timeline.Timeline.ScrollToLane(Page.Timeline.Lanes.Count - 1, false);
+                            yield return CardTestInput.Settle(0.8f);
+                            yield return Print("c2_timeline_end_" + pair, folder);
+                            Debug.Log("[U-MD-A] " + pair + " lanes " + string.Join(" | ", Page.Timeline.Lanes.Select(l => (l.StopId == "" ? "undated" : l.StopId) + " " + l.Items.Count)));
+                            yield return Tap(Page.Views.Items[0]);
+                            yield return CardTestInput.Settle(0.4f);
+                        }
+                        Page.Scroll.scrollOffset = Vector2.zero;
+                        yield return OpenInDock(false);
+                        yield return HoldAt(560f);
+                        yield return Print("d1_dock_" + pair, folder);
+                        yield return HoldAt(260f);
+                        yield return Print("e1_dock_low_" + pair, folder);
+                        Media.Close();
+                        MediaGalleryMount.Current?.ForgetLast();
+                        AppScreens.Router?.ClosePath();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.UntilSettled(Card.Sheet);
+                        yield return CardTestInput.Settle(1f);
+                    }
+                }
+                finally { MediaPagePrints.Leave(Session); }
+            }
         }
 
         [UnityTest, Explicit("prints")]

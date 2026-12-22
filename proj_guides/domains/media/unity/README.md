@@ -1,18 +1,24 @@
 # Media em Unity: prints finais (U-CL-PROP-MEDIA, 21 dez)
 
-Um print por §, nos 4 looks (Premium claro · Premium escuro · Playful claro · Playful escuro), parede normal. Vidro único: PL .70 · PD .88 · PlL .60 · PlD .88, desfoque 0. Cada página usa só peças da tab App; Media sem cor, alfa, tinta ou aresta própria (G-E Media em `KitUseGuardTests`). Origem: `TileStories/TestEvidence/U-CL-PROP-MEDIA/final/`; maquetas em `../screens/`.
+Um print por §, nos 4 looks (Premium claro · Premium escuro · Playful claro · Playful escuro), parede normal. Vidro único: PL .70 · PD .88 · PlL .60 · PlD .88, desfoque 0. Cada página usa só peças da tab App; Media sem cor, alfa, tinta ou aresta própria (G-E Media em `KitUseGuardTests`). Origem: `TileStories/TestEvidence/U-CL-PROP-MEDIA/final/` (§1–5: `TileStories/TestEvidence/U-MD-A-BUILD/raw/`, U-MD-A-BUILD, `MediaGallerySceneTests.Prints_BlockA`); maquetas em `../screens/`.
 
 ## 1. Galeria no cartão
 
 ![Galeria no cartão](md-01.jpg)
 
+![Galeria no cartão: a linha do áudio](md-01b.jpg)
+
 ## 2. Painel de filtros
 
 ![Painel de filtros](md-02.jpg)
 
+![Painel de filtros: a segunda linha aberta](md-02b.jpg)
+
 ## 3. Linha do tempo
 
 ![Linha do tempo](md-03.jpg)
+
+![Linha do tempo: o fim, Undated](md-03b.jpg)
 
 ## 4. Galeria com a parede à vista
 

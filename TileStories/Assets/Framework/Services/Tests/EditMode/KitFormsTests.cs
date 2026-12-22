@@ -6,8 +6,8 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Editor.Tests
 {
-    // The kit's control forms, one role list, the chevron's glyph, the divider, round pills, the command rows, the media grid, the period head.
-    // (U-CL K6) A part puts a form on a control and the owner sheet paints it (KIT-12, C1-4); one role list
+    // The kit's control forms and parts, each built and checked in code.
+    // The kit's control forms, one role list, the chevron's glyph, the divider, round pills, the command rows, the media grid, the period head. (U-CL K6) A part puts a form on a control and the owner sheet paints it (KIT-12, C1-4); one role list
     // (C1-1); the chevron's glyph (KIT-36); the divider; the pill's round ends (AT-169).
     [Category("Services")]
     public class KitFormsTests
@@ -166,13 +166,41 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(c.ClassListContains(TsMediaGrid.NextClass), "a released tile comes back clean");
 
             var head = new TsPeriodHead("1755", "The earthquake", "\u00b7 4");
-            Assert.AreEqual(new VisualElement[] { head.Key, head.Name, head.Count }, head.Children().ToArray(), "the date key, the name, the count");
+            Assert.AreEqual(new VisualElement[] { head.Key, head.Name, head.Count, head.Rule }, head.Children().ToArray(), "the date key, the name, the count, the line to the end (M2)");
+            Assert.IsInstanceOf<TsDivider>(head.Rule, "the line is the kit's one divider");
+            Assert.AreEqual(PickingMode.Ignore, head.Rule.pickingMode);
             Assert.AreSame(head.Key, head.Date.parent);
             Assert.IsTrue(new VisualElement[] { head.Key, head.Date, head.Name, head.Count }.All(p => p.pickingMode == PickingMode.Ignore), "the head takes the tap");
             Assert.IsFalse(head.ClassListContains(TsPeriodHead.Block + "--cta"));
             head.Cta = true;
             Assert.IsTrue(head.ClassListContains(TsPeriodHead.Block + "--cta"), "lit: the CTA (AT-217)");
             Assert.IsNotNull(head.Key.Q<TsHalo>(), "the CTA's gold light round the date key");
+        }
+
+        [Test]
+        public void TheEmptyState_BringsItsOwnPicture_ByArt_NoneByDefault()
+        {
+            var none = new TsEmptyState("t", "l");
+            Assert.AreEqual("", none.Art);
+            Assert.IsNull(none.Picture);
+            Assert.AreEqual(0, none.Illustration.childCount, "no picture unless asked");
+            var tiles = new TsEmptyState("t", "l", "azulejo");
+            Assert.AreEqual("azulejo", tiles.Art);
+            Assert.AreSame(tiles.Picture, tiles.Illustration.Q<TsIllustration>(), "the picture is the kit's illustration, inside the state (C4)");
+            tiles.Art = "camera-off";
+            Assert.AreEqual(1, tiles.Illustration.childCount, "a new Art replaces the picture");
+            Assert.AreEqual("camera-off", tiles.Picture.Kind);
+        }
+
+        [Test]
+        public void TheScrollPage_IsTheScrollerEyebrowVeilPinnedBarAndDots_InThatOrder()
+        {
+            var page = new TsScrollPage("p", "MEDIA", 6);
+            Assert.AreEqual(new VisualElement[] { page.Scroll, page.Veil, page.Pinned, page.Dots }, page.Root.Children().ToArray(), "the layers over the scroller");
+            Assert.AreSame(page.Scroll, page.Overline.parent, "the eyebrow scrolls with the content");
+            Assert.IsTrue(page.Root.ClassListContains(TsScrollPage.Block));
+            Assert.IsTrue(new VisualElement[] { page.Veil, page.Pinned, page.Dots }.All(p => p.style.display == DisplayStyle.None), "veil, pinned bar and dots start hidden");
+            Assert.AreEqual(DisplayStyle.None, new TsScrollPage("q", "", 6).Overline.style.display.value, "no eyebrow words: no eyebrow");
         }
 
         [TestCase(24f, 40f, 20f)]

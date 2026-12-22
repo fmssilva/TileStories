@@ -1,3 +1,6 @@
+// The Timeline's lanes: Years stops with their records, Undated last.
+// The Timeline's lanes (MD-06, 327, 333, 348, 600), pure: the Years stops a record fits (PeriodBarRule.Points, never eras), each with the records that fit it (GalleryFilterRule.Fits; a span sits in each) in GalleryOrderRule's order; Label = the stop's date words (the name for «today»), Name = its name.
+// Records with no date (MediaWhenRule.Date empty) close the list in a last lane, Undated (StopId empty, M1, MD-449), only beside a dated lane.
 using System.Collections.Generic;
 using System.Linq;
 using TileStories.Data;
@@ -5,26 +8,21 @@ using TileStories.WallTime;
 
 namespace TileStories.Media
 {
-    // One lane of the Timeline: a Years stop and the records that fit it
     public sealed class TimelineLane
     {
         public string StopId = "";
 
-        // The stop's date words (the name for «today»)
         public string Label = "";
 
-        // The stop's name, in the visitor's words
         public string Name = "";
         public List<MediaRecord> Items = new List<MediaRecord>();
     }
 
-    // The Timeline's lanes (MD-06, 327, 333, 348, 600), pure. The lanes are the Years axis's visible stops that at least one record of the
-    // set fits (PeriodBarRule.Points: the one stop list). A lane's items are the records that fit the stop (GalleryFilterRule.Fits over
-    // the record's `when`), in GalleryOrderRule's order; a record that fits two stops (a span) sits in both. The «· N» count is the skin's.
-    // Lanes are stops, never eras (md-11).
     public static class TimelineLanesRule
     {
-        public static List<TimelineLane> Lanes(MediaSet set, TimeRule time, string audience, string length, int nowYear, string language)
+        public const string UndatedId = "";
+
+        public static List<TimelineLane> Lanes(MediaSet set, TimeRule time, string audience, string length, int nowYear, string language, string undatedWord = "")
         {
             var lanes = new List<TimelineLane>();
             var axis = time?.YearsAxis;
@@ -41,6 +39,10 @@ namespace TileStories.Media
                     Items = GalleryOrderRule.ByDate(fits, r => MediaWhenRule.Source(r, time), nowYear),
                 });
             }
+            if (lanes.Count == 0) return lanes;
+            var undated = set.Items.Where(r => r != null && MediaWhenRule.Date(r, time) == "").ToList();
+            if (undated.Count > 0)
+                lanes.Add(new TimelineLane { StopId = UndatedId, Label = undatedWord ?? "", Name = "", Items = undated });
             return lanes;
         }
     }

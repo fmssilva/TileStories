@@ -1,4 +1,6 @@
-// States > Empty: a target not there yet; its pill, title, line and ways on.
+// States > Empty: a target not there yet, with its own picture.
+// States > Empty: a target not there yet; its own picture (Art: a TsIllustration kind, empty = none), pill, title, line and ways on.
+// Callers pick the Art and never add a picture into it (U-KIT-SCAN C4).
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -10,7 +12,7 @@ namespace TileStories.Services
 
         public TsEmptyState() : this("", "") { }
 
-        public TsEmptyState(string title, string line)
+        public TsEmptyState(string title, string line, string art = "")
         {
             AddToClassList(Block);
             Illustration = new VisualElement { name = "illustration", pickingMode = PickingMode.Ignore };
@@ -28,7 +30,23 @@ namespace TileStories.Services
             Actions = new VisualElement { name = "actions" };
             Actions.AddToClassList(Block + "__actions");
             Add(Actions);
+            Art = art;
         }
+
+        [UxmlAttribute]
+        public string Art
+        {
+            get => Picture?.Kind ?? "";
+            set
+            {
+                Illustration.Clear();
+                Picture = string.IsNullOrEmpty(value) ? null : new TsIllustration(value);
+                if (Picture != null) Illustration.Add(Picture);
+                Illustration.style.display = Picture != null ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+        }
+
+        public TsIllustration Picture { get; private set; }
 
         public VisualElement Illustration { get; }
         public TsBadge Pill { get; }

@@ -1,4 +1,6 @@
-// The period section header (AT-209, M19, U-CL C7): a period's date key, its name and count over its tiles, a tap picks it.
+// The period section header: date key, name, count, line to the end.
+// The period section header (AT-209, M19, U-CL C7): a period's date key, its name and count over its tiles, then the kit's line to the
+// row's end (AT-226 option B, M2: TsDivider); a tap picks it.
 using System;
 using UnityEngine.UIElements;
 
@@ -21,6 +23,9 @@ namespace TileStories.Services
             Add(Name);
             Count = Part(new TsText(count, "caption"), "count");
             Add(Count);
+            Rule = new TsDivider { name = "rule" };
+            Rule.AddToClassList(Block + "__rule");
+            Add(Rule);
             Presses(Key);
             HookState();
         }
@@ -29,6 +34,7 @@ namespace TileStories.Services
         public TsText Date { get; }
         public TsText Name { get; }
         public TsText Count { get; }
+        public TsDivider Rule { get; }
 
         [UxmlAttribute] public string Words { get => Date.Words; set => Date.Words = value ?? ""; }
 

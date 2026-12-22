@@ -625,6 +625,13 @@
       "where": "A period's header in the Timeline view: how many of the gallery's items it holds ({0}, AT-209).",
       "cells": [{"key": "en", "value": "· {0}"}, {"key": "pt", "value": "· {0}"}],
       "lab": []
+    },
+    {
+      "key": "md_tl_undated",
+      "owner": "md:gallery",
+      "where": "The Timeline view's last period header: the items with no date, after every period (M1, MD-449).",
+      "cells": [{"key": "en", "value": "Undated"}, {"key": "pt", "value": "Sem data"}],
+      "lab": []
     }
   ]
 }
