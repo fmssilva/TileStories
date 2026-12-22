@@ -847,7 +847,6 @@
 --ts-timeline-dash-gap-step
 --ts-timeline-dash-step
 --ts-timeline-dash-width
---ts-timeline-glide-ms
 --ts-timeline-marker
 --ts-timeline-now
 --ts-timeline-now-at

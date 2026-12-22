@@ -24,7 +24,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 |---|---|---|---|---|---|
 | PageView | - | `Ui/Screens/PageView.cs` | A page over its host: head, page area, path list. | - | Sheet, Templates |
 | PathPage | - | `Ui/Screens/PathPage.cs` | One page on the app's path: every page skeleton composes one (U-KIT-PAGE). | - | - |
-| TsScreen | .ts-screen | `Ui/Components/Page/TsScreen.cs` | The page frame: one full screen of one form, its ground, backdrop and safe area. | ScreenForm; DockAboveFoot | Level4, Templates, V12Page |
+| TsScreen | .ts-screen | `Ui/Components/Page/TsScreen.cs` | The page frame: one full screen of one form. | ScreenForm; DockAboveFoot | Level4, Templates, V12Page |
 | TsScrollPage | .ts-scroll-page | `Ui/Components/Page/TsScrollPage.cs` | The scroll page: a page body that scrolls inside its host. | - | Pages |
 
 ## L4 components (46)
@@ -165,7 +165,7 @@ through `IWorldStage` (`WorldStage.Current`). Never a world-space panel, a proje
 | `Ui/Components/Components.uss` | .ts-celebrate |
 | `Ui/Components/Fields/Fields.uss` | .ts-field-group |
 | `Ui/Components/Lists/Lists.uss` | .ts-open-row-plate |
-| `Ui/Components/Media/Media.uss` | .ts-media-letterbox, .ts-motif-arch, .ts-motif-cartouche, .ts-motif-scallop, .ts-thumb |
+| `Ui/Components/Media/Media.uss` | .ts-media-letterbox, .ts-thumb |
 | `Ui/Components/Messages/Messages.uss` | .ts-pill |
 | `Ui/Components/Surfaces/Materials.uss` | .ts-mat-balloon, .ts-mat-frame, .ts-mat-tape, .ts-touch-tape |
 | `Ui/Components/Surfaces/Surfaces.uss` | .ts-glass-vol, .ts-hill, .ts-inked, .ts-mat-frame, .ts-over-content, .ts-surf, .ts-surf-top |

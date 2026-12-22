@@ -30,7 +30,7 @@ UI_BASES = {"VisualElement", "Button", "Label", "Toggle", "ScrollView", "TextFie
 # L5: the page skeletons a page is built on (a page = a skeleton + kit parts + data)
 SKELETONS = {"TsScreen", "PageView", "TsScrollPage", "PathPage"}
 # the skeletons that do not compose PathPage yet: skeleton -> the round that gives it one (U-KIT-AUDIT2 finding 1); shrink only
-SKELETONS_WITHOUT_PATH = {"TsScreen": "U-KIT-SKEL", "TsScrollPage": "U-KIT-SKEL"}
+SKELETONS_WITHOUT_PATH = {}
 COMPOSES_PATH = re.compile(r"\bnew\s+PathPage\b|:\s*PathPage\b|\bPathPage\s+\w+\s*[{;=]")
 ROUND_ID = re.compile(r"^U-[A-Z0-9]+(?:-[A-Z0-9]+)*$")
 # a part no guard list and no "Level N" header places: its folder's level (marked * in kit.md)
@@ -38,7 +38,7 @@ FOLDER_LEVELS = {"Surfaces": 1, "Glass": 1, "Light": 1, "Type": 2, "Buttons": 3,
                  "Page": 4, "Nav": 4, "Media": 4, "Mini": 4, "Talk": 4, "Messages": 4, "Lists": 4, "Timeline": 4, "Balloon": 4,
                  "Edge": 4, "Show": 4, "Packs": 4, "Path": 4, "Comet": 4, "Celebrate": 4}
 # classes every sheet styles but no part owns: the root, the looks, the formats, the shared children
-SHARED_BLOCKS = re.compile(r"^ts-(?:app|frame|icon|ring|live|style-.*|mode-.*|motion-.*|theme-.*|sun-.*|opt-.*|fmt-.*)$")
+SHARED_BLOCKS = re.compile(r"^ts-(?:app|frame|icon|ring|live|fmt-.*|opt-.*|(?:style|mode|motion|theme|sun|accent|roundness|density|edges|shadows|focus|depth|voice|motif|buttons|wobble)-.*)$")
 HAND_START, HAND_END = "<!-- hand-kept: labels -->", "<!-- /hand-kept -->"
 HAND_DEFAULT = "| label | page | why it is essential |\n|---|---|---|\n"
 CLASS = re.compile(r"^    public (?:(?:static|sealed|abstract|partial)\s+)*class (\w+)(?:\s*:\s*([\w.<>]+))?", re.M)

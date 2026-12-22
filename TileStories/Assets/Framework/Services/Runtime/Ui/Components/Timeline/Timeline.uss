@@ -1,5 +1,4 @@
 /* The Timeline (TsTimeline): Media's lanes and Stories' dated events. */
-.ts-timeline { --timeline-glide-ms: var(--ts-timeline-glide-ms); }
 .ts-timeline__now-dash { --timeline-dash-step: var(--ts-timeline-dash-step); --timeline-dash-gap-step: var(--ts-timeline-dash-gap-step); --timeline-dash-width: var(--ts-timeline-dash-width); }
 
 .ts-timeline--lanes {

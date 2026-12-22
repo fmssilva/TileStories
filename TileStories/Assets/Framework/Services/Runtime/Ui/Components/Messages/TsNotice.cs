@@ -1,6 +1,6 @@
-// A system notice or toast: the app speaking about itself. Level 4 (U-CL KIT-U4B, AT-268): the plate wears its pick (a system notice the
-// inverse tone, whose state halo takes the state's colour), the state disc is the level-3 status disc carrying the icon, and a plate with
-// two actions gives both the same neutral face; the colour is only in the disc and the halo.
+// A system notice or toast: the app speaking about itself.
+// Level 4 (U-CL KIT-U4B, AT-268): the plate wears its pick (a system notice the inverse tone, its state halo the state's colour); the
+// state disc is the level-3 status disc carrying the icon; two actions wear the same neutral face. Its tap goes through TsTap.
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -27,7 +27,7 @@ namespace TileStories.Services
         private readonly TsIconButton _close;
         private Action _closed;
         private string _kind = "system", _status = "info", _look = "";
-        private Clickable _tap;
+        private TsTap _tap;
 
         public TsNotice() : this("") { }
 
@@ -142,9 +142,8 @@ namespace TileStories.Services
         {
             set
             {
-                if (_tap != null) this.RemoveManipulator(_tap);
-                _tap = value != null ? new Clickable(value) : null;
-                if (_tap != null) this.AddManipulator(_tap);
+                _tap?.Unhook();
+                _tap = value != null ? TsTap.Hook(this, value) : null;
                 focusable = value != null;
                 EnableInClassList(Block + "--button", value != null);
             }

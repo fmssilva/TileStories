@@ -199,6 +199,18 @@
     --hand-lip-col: var(--ts-shadow-hard);
 }
 .ts-ibtn--face-balloon > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-mat-balloon); --hand-weight: "bold"; --hand-shine: "corner"; --hand-volume: "radial"; }
+.ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-guide > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-guide > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-el-role-guide); --hand-lip-col: var(--ts-el-role-guide-lip); }
+.ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-story > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-story > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-el-role-story); --hand-lip-col: var(--ts-el-role-story-lip); }
+.ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-media > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-media > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-el-role-media); --hand-lip-col: var(--ts-el-role-media-lip); }
+.ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-save > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-save > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-el-role-save); --hand-lip-col: var(--ts-el-role-save-lip); }
+.ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-play > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-play > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-el-role-play); --hand-lip-col: var(--ts-el-role-play-lip); }
+.ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-saved > .ts-ibtn__disc > .ts-frame, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-saved > .ts-ibtn__disc > .ts-frame { --hand-face: var(--ts-el-role-saved); --hand-lip-col: var(--ts-el-role-saved-lip); }
+.ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-guide > .ts-ibtn__disc > .ts-icon, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-guide > .ts-ibtn__disc > .ts-icon { color: var(--ts-el-role-guide-ink); }
+.ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-story > .ts-ibtn__disc > .ts-icon, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-story > .ts-ibtn__disc > .ts-icon { color: var(--ts-el-role-story-ink); }
+.ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-media > .ts-ibtn__disc > .ts-icon, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-el-role-media-ink); }
+.ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-save > .ts-ibtn__disc > .ts-icon, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-save > .ts-ibtn__disc > .ts-icon { color: var(--ts-el-role-save-ink); }
+.ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-play > .ts-ibtn__disc > .ts-icon, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-play > .ts-ibtn__disc > .ts-icon { color: var(--ts-el-role-play-ink); }
+.ts-style-balloons.ts-buttons-soft .ts-ibtn--face-balloon.ts-ibtn--role-saved > .ts-ibtn__disc > .ts-icon, .ts-style-balloons.ts-buttons-bold .ts-ibtn--face-balloon.ts-ibtn--role-saved > .ts-ibtn__disc > .ts-icon { color: var(--ts-el-role-saved-ink); }
 .ts-ibtn--face-balloon > .ts-ibtn__disc {
     width: var(--ts-fullballoon-w);
     height: var(--ts-fullballoon-h);

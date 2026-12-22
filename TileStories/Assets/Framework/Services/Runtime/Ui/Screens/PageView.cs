@@ -40,8 +40,10 @@ namespace TileStories.Services
 
         public PageView(VisualElement layer, string rootName, string pageName, bool sheetPage = false, string owner = null)
         {
-            Root = new TsScreen(sheetPage ? TsScreen.SheetForm : TsScreen.OverForm) { name = rootName };
-            Path = new PathPage(owner ?? rootName, Root) { Router = () => PathRouter?.Invoke(), Hide = () => Shut(true) };
+            Root = new TsScreen(sheetPage ? TsScreen.SheetForm : TsScreen.OverForm) { name = rootName, PathOwner = owner ?? rootName };
+            Path = Root.Path;
+            Path.Router = () => PathRouter?.Invoke();
+            Path.Hide = () => Shut(true);
             Bar = new TsTopBar(EndPath, GoBack, OpenList, sheetPage ? TogglePlace : null);
             Page = new VisualElement { name = pageName };
             if (sheetPage)

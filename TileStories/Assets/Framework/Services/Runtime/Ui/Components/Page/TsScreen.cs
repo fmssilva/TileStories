@@ -1,4 +1,5 @@
-// The page frame: one full screen of one form, its ground, backdrop and safe area.
+// The page frame: one full screen of one form.
+// Its ground, backdrop and safe area; level 5: its PathPage puts it on the app's path (opens from its button, closes back to it, its body's scroll as left).
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
@@ -20,6 +21,7 @@ namespace TileStories.Services
         private TsSheet _dock;
         private readonly List<(VisualElement Part, bool Top)> _kept = new();
         private bool _onPanel, _aboveFoot;
+        private PathPage _path;
 
         public TsScreen() : this(PageForm) { }
 
@@ -67,6 +69,23 @@ namespace TileStories.Services
             }
         }
 
+        public string PathOwner { get; set; }
+
+        public PathPage Path
+        {
+            get
+            {
+                if (_path != null) return _path;
+                _path = new PathPage(string.IsNullOrEmpty(PathOwner) ? name : PathOwner, this);
+                _path.Hide = _path.Leave;
+                return _path;
+            }
+        }
+
+        public void Open(string address, string kind, VisualElement origin = null, string baseAddress = "") => Path.Enter(address, kind, origin, baseAddress);
+
+        public void Close() => Path.Close();
+
         public VisualElement PageHead { get { Frame(); return _head; } }
         public TsScroll PageBody { get { Frame(); return _body; } }
         public VisualElement PageFoot { get { Frame(); return _foot; } }
@@ -108,6 +127,7 @@ namespace TileStories.Services
             _body = new TsScroll { FillPage = true };
             _body.AddToClassList(Block + "__body");
             Safe.Add(_body);
+            Path.Add(new ScrollPart(_body));
             _foot = Slot("__foot");
             _foot.RegisterCallback<GeometryChangedEvent>(_ => FitDock());
         }

@@ -106,6 +106,7 @@ Linha: `- [ ] ID · decisão · estado · fonte · dono Lab`. `DEC:n` = linha n 
 - [x] OT-129 · Abrir o On tap a partir de um modelo 3D ou de uma região: passa para o domínio dos Modelos (OT-21 sai do On tap) · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · — · U-OT13
 - [x] OT-130 · Realce de pincel atrás do nome do lugar: construir com o elemento Pincel da tab App (fecha OT-29) · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · OnTapView · U-OT13
 - [x] OT-131 · Coração de guardado: vermelho do papel «Saved» da tab App, nos 2 estilos (fecha OT-C1; papel novo na tab App se faltar) · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · OnTapView, tema · U-OT13
+  - Fita «Saved» vermelha no Playful: substituída por AT-250/251/269 a 22 dez (U-KIT-SKEL): toda a fita veste a escolha da fita; o coração vermelho fica.
 - [x] OT-132 · Disposição deitada (OT-33), textos L/XL (OT-34) e Guia largo no tablet (OT-69): depois da sessão no tablet · Dev 08 dez («tudo recomendado», 🔔 U-OT12) · — · U-OT13
 - [x] OT-133 · Guardado = papel «saved» completo (face/lip/ink): Premium mantém o vidro e o coração vermelho; Playful passa o papel a vermelho com tinta creme (coração vermelho no verde do Save escuro não chega a 4.5:1) · worker U-OT13 08 dez · Buttons.uss, tema
 - [x] OT-134 · Painel movido: o ⤢ do Playful sai para a borda de cima do balão, fora do texto; Premium mantém o canto · worker U-OT13 08 dez · WallPanelView.ShowChrome

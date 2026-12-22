@@ -59,6 +59,26 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_SkeletonPages([Values("before", "after")] string run)
+        {
+            string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");
+            string to = System.IO.Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-KIT-SKEL", run);
+            System.IO.Directory.CreateDirectory(to);
+            var pages = new[]
+            {
+                ComponentGalleryHarness.Page.PageBars, ComponentGalleryHarness.Page.TplSheet, ComponentGalleryHarness.Page.TplFull, ComponentGalleryHarness.Page.TplList,
+                ComponentGalleryHarness.Page.TplForm, ComponentGalleryHarness.Page.TplAr, ComponentGalleryHarness.Page.DemoLevel4, ComponentGalleryHarness.Page.DemoV12Cards,
+            };
+            yield return _harness.Capture(pages, null, null, new[] { "phone" });
+            foreach (var p in pages)
+                foreach (var (style, mode) in ComponentGalleryHarness.Looks)
+                {
+                    string stem = p.ToString().ToLowerInvariant() + "_" + style + "_" + mode + "_phone.png";
+                    System.IO.File.Copy(System.IO.Path.Combine(from, stem), System.IO.Path.Combine(to, stem), true);
+                }
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_KitAudit([Values("before", "after", "demo")] string run)
         {
             string from = System.IO.Path.Combine(Application.dataPath, "..", "TestEvidence", "DesignSystem");

@@ -1,4 +1,5 @@
-// Lays the Lab's theme table (LabExport/theme.json) into the ThemeAsset: every token, knob option, cut set, style and material, Lab-only
+// Lays the Lab's theme table (LabExport/theme.json) into the ThemeAsset.
+// Every token, knob option, cut set, style and material.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -166,7 +167,7 @@ namespace TileStories.Editor
             "--ts-point-marker-badge-icon", "--ts-point-marker-badge-shift", "--ts-itembar-thumb-step", "--ts-itembar-swipe",
             "--ts-chevron-secondary-alpha", "--ts-chevron-breath", "--ts-chevron-stroke-bold", "--ts-chevron-light-alpha", "--ts-dock-grab-zone", "--ts-dock-head-gap", "--ts-dock-grabber-height", "--ts-dock-progress",
             "--ts-timeline-now", "--ts-timeline-cell", "--ts-timeline-rail", "--ts-timeline-marker", "--ts-timeline-ring-top",
-            "--ts-timeline-rail-left", "--ts-timeline-tag", "--ts-timeline-now-at", "--ts-timeline-glide-ms", "--ts-timeline-dash-step",
+            "--ts-timeline-rail-left", "--ts-timeline-tag", "--ts-timeline-now-at", "--ts-timeline-dash-step",
             "--ts-timeline-dash-gap-step", "--ts-timeline-dash-width", "--ts-demo-arc-line", "--ts-demo-arc-dash", "--ts-demo-arc-gap",
             "--ts-navbar-hi-grow", "--ts-panelbar-fade-from", "--ts-itembar-inset", "--ts-itembar-float-gap", "--ts-chevron-tab-alpha",
             "--ts-eyebrow-caps", "--ts-press-scale", "--ts-press-scale-avatar", "--ts-press-scale-soft", "--ts-press-scale-tile", "--ts-cta-scale",

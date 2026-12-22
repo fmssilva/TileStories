@@ -1,10 +1,10 @@
 # Context: U-KIT-SKEL (generated: `python tools/ctx.py --round U-KIT-SKEL`; never edit by hand)
-<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-AUDIT2/findings.md#all": "53808dbc8308", "card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes": "f96c0004d572", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Buttons": "2d1d0648a438", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Fields": "039d63e14efe", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Messages": "772131766868", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page": "898eb7ab290f", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Screens": "511af836a518", "card:code:TileStories/Assets/Framework/Wall/Runtime/OnTap": "78e6fdd3e04e", "card:kit parts": "95549babf5da", "pack": "199916604c06", "proj_guides/domains/app-tab/_app-tab.md#all": "3f438357858a"} -->
+<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-AUDIT2/findings.md#all": "53808dbc8308", "card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes": "f96c0004d572", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Buttons": "2d1d0648a438", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Fields": "039d63e14efe", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Messages": "772131766868", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page": "48f4b5b5fc3a", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Screens": "511af836a518", "card:code:TileStories/Assets/Framework/Wall/Runtime/OnTap": "78e6fdd3e04e", "card:kit parts": "4d6843201f88", "pack": "32d8b690e363", "proj_guides/domains/app-tab/_app-tab.md#all": "27c81fe9d733"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: none named with a section.
 - Owners named: 3; names that resolve to nothing: 0.
-- Bytes per card: L0 4529, rules 1771, L1 TestKit 1778, L1 Wall 6553, kit 3974, app-tab rules 5947, code:Framework/Services/Runtime/Ui/Components/Page 1313, code:Framework/Services/Runtime/Ui/Screens 601, code:Framework/Services/Runtime/Ui/Components/Buttons 1214, code:Framework/Services/Runtime/Ui/Components/Messages 753, code:Framework/Services/Runtime/Ui/Components/Fields 447, code:Framework/Services/Runtime/Resources/TileStories/Themes 195, code:Framework/Wall/Runtime/OnTap 323, kit parts 609, kit parts in Paths 2792, test fixtures 1387
+- Bytes per card: L0 4529, rules 1771, L1 TestKit 1778, L1 Wall 6553, kit 3971, app-tab rules 5947, code:Framework/Services/Runtime/Ui/Components/Page 1289, code:Framework/Services/Runtime/Ui/Screens 601, code:Framework/Services/Runtime/Ui/Components/Buttons 1214, code:Framework/Services/Runtime/Ui/Components/Messages 753, code:Framework/Services/Runtime/Ui/Components/Fields 447, code:Framework/Services/Runtime/Resources/TileStories/Themes 195, code:Framework/Wall/Runtime/OnTap 323, kit parts 573, kit parts in Paths 2650, test fixtures 1387
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -21,7 +21,7 @@
 - Media (182; Media L7) the media of a place and of the wall: the record (picture, video, audio, 3D, 360, animation), the place's...
 - PoiEditor (252; Editor) the POI Editor: the Editor assembly's home
 - Routes (0; no asm) routes, My list and suggestions (M10): today only its interface words
-- Services (557; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
+- Services (558; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
 - TestKit (83; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
@@ -168,7 +168,7 @@ the painted wall in AR: config, session, tracking, markers, selection, the zoom
 ## L5 page skeletons (4)
 - PageView -- A page over its host: head, page area, path...
 - PathPage -- One page on the app's path: every page skeleton...
-- TsScreen -- The page frame: one full screen of one form,...
+- TsScreen -- The page frame: one full screen of one form.
 - TsScrollPage -- The scroll page: a page body that scrolls inside...
 ## L4 components (46)
 - DownloadsView -- Settings' Downloads area: the visit pack's size, its state...
@@ -261,7 +261,7 @@ the page parts: head, Item bar, Chevron, Point marker, Empty, their tokens and U
 - TsItemBar.cs -- The Item bar: a bar panel holding the Guide, the list's thumbs...
 - TsPointLayer.cs -- The Point layer: numbered points over a picture, model or 360.
 - TsPointMarker.cs -- The Point marker: a numbered disc in its number's category colour.
-- TsScreen.cs -- The page frame: one full screen of one form, its ground, backdrop...
+- TsScreen.cs -- The page frame: one full screen of one form.
 - TsScroll.cs -- The page scroller: no bars, fades what it cuts, glides to targets.
 - TsScrollPage.cs -- The scroll page: a page body that scrolls inside its host.
 - TsTopBar.cs -- The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band.
@@ -324,7 +324,7 @@ On tap: the float a tap on a place's marker opens on the wall. Not the card (Car
 - options: -
 - demo pages: Sheet, Templates
 - TsScreen: file ``Ui/Components/Page/TsScreen.cs`` . block .ts-screen
-- The page frame: one full screen of one form, its ground, backdrop and safe area.
+- The page frame: one full screen of one form.
 - options: ScreenForm; DockAboveFoot
 - demo pages: Level4, Templates, V12Page
 - TsScrollPage: file ``Ui/Components/Page/TsScrollPage.cs`` . block .ts-scroll-page
@@ -334,7 +334,7 @@ On tap: the float a tap on a place's marker opens on the wall. Not the card (Car
 
 # L2 design: kit parts the Paths files use (84, most used first; reuse them, never copy)
 
-- TsIconButton, TsSurface, TsNavBar, TsTopBar, TsIcon, TsSheet, TsHalo, TsField, TsVolume, TsTimeline, TsButton, TsText, TsPanelBar, TsPanel, TsProgress, TsRoughFrame, TsAvatarButton, TsLight, SubRowView, TsChevron, TsNotice, TsReadAlong, TsSegmented, FullBalloonView (+60 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIconButton, TsSurface, TsNavBar, TsTopBar, TsIcon, TsSheet, TsHalo, TsVolume, TsField, TsTimeline, TsButton, TsText, TsPanelBar, TsPanel, TsProgress, TsRoughFrame, TsAvatarButton, TsLight, SubRowView, TsChevron, TsReadAlong, TsNotice, TsSegmented, FullBalloonView (+60 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
 - The Icon button: the kit's disc in a 48 pt target; the on-the-wall glyph lights it (CTA) by default (AT-124).
 - options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
@@ -363,10 +363,10 @@ On tap: the float a tap on a place's marker opens on the wall. Not the card (Car
 - The CTA light round a lit part's shape, painted only outside it.
 - options: Shape; Radius; Sparks
 - demo pages: V12Page
-- TsField: file ``Ui/Components/Fields/TsField.cs`` . block .ts-field
-- The Text field, search box and Field button of the kit.
-- options: Lead; Rest; Size; Chosen; Open; Kind; Context; Material; State; Value; Placeholder; PlaceholderShort; Lines; Lift; Error; Kinds: text, search, button; Sizes: regular, compact; Contexts: content, chrome; Materials: ...
-- demo pages: Level4, Levels, MediaControls, Pages, V12Page
+- TsVolume: file ``Ui/Components/Surfaces/TsVolume.cs`` . block .ts-volume
+- The volume child: VolumeRule's layers (an old kind's --ts-surf-<kind>-volume/-drop, or a level-1 surface's relief, shadow, glass face, gradient and sunk layers, its ...
+- options: -
+- demo pages: -
 
 # L2 test fixtures of TestKit, Wall: print harnesses and helpers (reuse them, never copy)
 
@@ -377,4 +377,4 @@ On tap: the float a tap on a place's marker opens on the wall. Not the card (Car
 - LabWorldExpected.cs (Wall/Tests/EditMode) -- GENERATED by _compile_check/export_lab_world.js: what the Lab's own world container functions answer (world.js, wall-panel.js, labels.js) on fixed; members: Sizes, Turns, Bands, Spots, Fits, Lines, Scales
 - PanoramaFixture.cs (Wall/Tests/EditMode) -- The Panorama dev wall (proj_guides/_6.5_Panorama_Dev_Wall: wall.json, zones/*.json, places/*.json) and the panel's facts (_6.0 section 9: about; members: Plane, Units, Sections, Faces, Face, Places, PlaceOrder, PacoOutline
 
-- Total 36027 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 12256, nothing cut; biggest cards: L1 Wall 6553, app-tab rules 5947, L0 4529
+- Total 35822 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 12051, nothing cut; biggest cards: L1 Wall 6553, app-tab rules 5947, L0 4529

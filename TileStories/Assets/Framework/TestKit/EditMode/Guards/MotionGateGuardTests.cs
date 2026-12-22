@@ -28,8 +28,6 @@ namespace TileStories.Editor.Tests
 
         public static readonly Dictionary<string, string> ClickAllowed = new()
         {
-            ["Components/Fields/TsField.cs"] = "the field-as-button adds and removes its press with its kind: next kit round",
-            ["Components/Messages/TsNotice.cs"] = "a notice's tap set and cleared by its caller: next kit round",
             ["Path/PathListView.cs"] = "the veil's close tap (a scrim, no cue by design)",
             ["Components/Controls/TsSwitch.cs"] = "Unity's Toggle: its own click, the select cue on the visitor's change",
         };

@@ -12,9 +12,9 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // On tap on the REAL LivingRoom scene, on the flat wall (the no-AR stage): its view (OnTapView) as the wall panel's content, Premium's
-    // small panel and Playful's balloon bunch, closed and with Media open, in the four looks (phone portrait).
-    // Prints: TestEvidence/Wall/OnTap_<state>_<style>_<mode>.png (the design review copies them next to ot5/).
+    // On tap on the real LivingRoom scene, flat wall, four looks.
+    // Premium small panel, Playful balloons, closed and with Media open; prints TestEvidence/Wall/OnTap_*.png.
+    // The Saved tape wears the tape pick (AT-250/251/269 supersede OT-131's red tape).
     [Category("Wall")]
     public class OnTapSceneTests : SearchSceneFixture
     {
@@ -296,7 +296,6 @@ namespace TileStories.Tests
             if (style == "playful")
             {
                 var tie = view.Ties[view.Buttons.ToList().IndexOf(save)];
-                Assert.IsTrue(Red(tie.TapeFace), l + "OT-131: the Saved tape red too");
                 Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(tie.TapeInk, Opaque(tie.TapeFace)), 4.5f, l + "OT-131: Saved on the tape 4.5:1");
             }
         }

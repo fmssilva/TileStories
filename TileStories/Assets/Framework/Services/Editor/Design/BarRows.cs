@@ -1,6 +1,6 @@
-// App > 1.2.5 Level 4 · Components > Bars and rows (U-CL KIT-U4A, D6): each bar's or row's part picks its level-1 surface per Theme x Mode
-// (ElementRows.PickCell, the elements inside keep their level-3 picks); the bars' sizes are sliders (SurfaceRows.Cell; the label gap and
-// the card's sections are a reference to its home; KIT-FIX: the top bar's discs, the search bar and its discs are picks); the demo rows open the
+// App > 1.2.5 Level 4: Components > Bars and rows (KIT-U4A).
+// Each bar's or row's part picks its level-1 surface per Theme x Mode (ElementRows.PickCell; the elements inside keep their level-3 picks);
+// the bars' sizes are sliders (SurfaceRows.Cell); KIT-FIX: the top bar's discs, the search bar and its discs are picks; demo rows open the page.
 using System.Collections.Generic;
 using System.Linq;
 using TileStories.DevTools;
@@ -66,7 +66,6 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "subrow-body")]
         [EditorRow(Prefix + "subrow-well")]
         [EditorRow(Prefix + "subrow-day")]
-        [EditorRow(Prefix + "commands-body")]
         [EditorRow(Prefix + "commands-item")]
         [EditorRow(Prefix + "topbar-disc")]
         [EditorRow(Prefix + "search")]

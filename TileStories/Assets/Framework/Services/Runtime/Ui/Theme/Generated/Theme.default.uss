@@ -817,8 +817,6 @@
     --ts-chevron-secondary-alpha: 0.4;
     /* U-CL K9a (AT-186): the bold chevron's line; was PageTokens.uss' own */
     --ts-chevron-stroke-bold: 2.6;
-    /* U-CL K9a (AT-186): the glide to a lane, ms (TsTimeline); was TimelineTokens.uss' own */
-    --ts-timeline-glide-ms: 360;
     /* U-CL K9a (AT-186): the now line's dash; was TimelineTokens.uss' own */
     --ts-timeline-dash-step: 6;
     /* U-CL K9a (AT-186): the now line's dash gap; was TimelineTokens.uss' own */
@@ -2032,7 +2030,6 @@
     --ts-itembar-swipe: 44;
     --ts-chevron-secondary-alpha: 0.4;
     --ts-chevron-stroke-bold: 2.6;
-    --ts-timeline-glide-ms: 360;
     --ts-timeline-dash-step: 6;
     --ts-timeline-dash-gap-step: 3;
     --ts-timeline-dash-width: 2;

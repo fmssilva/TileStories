@@ -447,7 +447,11 @@ def glass_faces():
     return faces
 
 
-def look_vars():
+# a theme option's root class (ThemeTable's keys but style and motion): a rule under one reads that option's blocks too
+OPTION_CLASS = re.compile(r"\.(ts-(?:accent|roundness|density|edges|shadows|focus|depth|voice|motif|buttons|wobble)-[a-z0-9]+)\b")
+
+
+def look_vars(options=()):
     gen = GEN_USS.read_text(encoding="utf-8")
     blocks = {}
     for m in re.finditer(r"^(\.[^{\n]+)\{(.*?)^\}", gen, re.S | re.M):
@@ -456,7 +460,10 @@ def look_vars():
     looks = {}
     for look, (style, mode) in GLASS_LOOKS.items():
         d = {}
-        for sel in (base, base + ".ts-mode-" + mode, base + style, base + style + ".ts-mode-" + mode):
+        sels = [base, base + ".ts-mode-" + mode, base + style, base + style + ".ts-mode-" + mode]
+        for o in sorted(options):
+            sels += [base + "." + o, base + "." + o + ".ts-mode-" + mode]
+        for sel in sels:
             for b in blocks.get(sel, []):
                 d.update((k, v.strip()) for k, v in re.findall(r"(--[\w-]+)\s*:\s*([^;]+);", b))
         looks[look] = d
@@ -485,26 +492,37 @@ def check_glass(lint, out):
             text = strip_comments(f.read_text(encoding="utf-8", errors="replace"), False)
             for m in FACE_DECL.finditer(text):
                 prop, value = m.group(1), m.group(2).strip()
+                head = text[:m.start(1)]
+                rule = head[head.rfind("}") + 1:head.rfind("{")] if "{" in head else ""
+                alts = [set(OPTION_CLASS.findall(a)) for a in rule.split(",")] or [set()]
                 bad = []
-                for look, d in looks.items():
-                    v, chain = value, []
-                    for _ in range(8):
-                        r = re.fullmatch(r"var\((--[\w-]+)\)", v.strip())
-                        if not r:
-                            break
-                        chain.append(r.group(1))
-                        v = d.get(r.group(1), "")
-                    a = glass_alpha(v)
-                    if a is None or not 0 < a < 1 or set(chain) & NOT_FACES:
-                        continue
-                    glass = d.get("--ts-surf-glass-a")
-                    if not (set(chain) & faces) or glass is None or abs(float(glass) - a) > 0.006:
-                        bad.append(f"{look} {a:g}")
+                for opts in {frozenset(o) for o in alts}:
+                    bad += [b for b in glass_bad(value, faces, looks if not opts else look_vars(opts)) if b not in bad]
                 if bad:
                     line = text.count("\n", 0, m.start()) + 1
                     out.append(f"{p}:{line}: {prop}: {value} is see-through ({', '.join(bad)}) but not the one glass: read a face whose valores cell is `glass` or `solid`",
                                key=f"{p}: {prop}: {value} (one glass)")
     return n
+
+
+def glass_bad(value, faces, looks):
+    """The looks where a face value resolves see-through but is not the one glass."""
+    bad = []
+    for look, d in looks.items():
+        v, chain = value, []
+        for _ in range(8):
+            r = re.fullmatch(r"var\((--[\w-]+)\)", v.strip())
+            if not r:
+                break
+            chain.append(r.group(1))
+            v = d.get(r.group(1), "")
+        a = glass_alpha(v)
+        if a is None or not 0 < a < 1 or set(chain) & NOT_FACES:
+            continue
+        glass = d.get("--ts-surf-glass-a")
+        if not (set(chain) & faces) or glass is None or abs(float(glass) - a) > 0.006:
+            bad.append(f"{look} {a:g}")
+    return bad
 
 
 CLIENT_SKIP = ("Assets/Framework/Services/", "Assets/Framework/TestKit/", "Assets/Framework/DevTools/")

@@ -175,5 +175,18 @@ class BaselineTests(unittest.TestCase):
         self.assertIn("Assets/Framework/Card/Runtime/ArPlacement/ArPlacementService.cs", kit_lint.baseline_files())
 
 
+class OneGlassUnderAnOptionTests(unittest.TestCase):
+    """Section 7 (U-KIT-SKEL): a face under a theme option's class reads that option's blocks; see-through stays red everywhere."""
+
+    def test_a_role_paper_under_buttons_soft_is_opaque_and_green(self):
+        self.assertEqual([], kit_lint.glass_bad("var(--ts-el-role-guide)", kit_lint.glass_faces(), kit_lint.look_vars({"ts-buttons-soft"})))
+
+    def test_the_same_role_without_the_option_is_the_see_through_base_and_red(self):
+        self.assertEqual(4, len(kit_lint.glass_bad("var(--ts-el-role-guide)", kit_lint.glass_faces(), kit_lint.look_vars())))
+
+    def test_a_see_through_face_under_an_option_is_still_red(self):
+        self.assertTrue(kit_lint.glass_bad("var(--ts-glass-sheet)", kit_lint.glass_faces(), kit_lint.look_vars({"ts-buttons-soft"})))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

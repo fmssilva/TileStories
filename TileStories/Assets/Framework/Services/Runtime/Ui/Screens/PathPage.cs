@@ -79,6 +79,7 @@ namespace TileStories.Services
         private PageState _pending;
         private EffectHandle _closing;
         private int _closingVersion;
+        private int _shown;
 
         public PathPage(string owner, VisualElement root)
         {
@@ -134,6 +135,23 @@ namespace TileStories.Services
                 foreach (var part in _parts) part.Load(pending ?? new PageState { Owner = Owner, Address = Address });
             if (router != null && !Replaying && Address != "") router.Visit(Address, kind, jump, start, Fresh());
             if (Motion) UiEffects.OpenFromOriginWhenLaidOut(_root, origin);
+        }
+
+        public void Enter(string address, string kind, VisualElement origin = null, string baseAddress = "")
+        {
+            _shown++;
+            _root.style.display = DisplayStyle.Flex;
+            Open(address, kind, origin, "", false, baseAddress);
+        }
+
+        public void Leave()
+        {
+            int shown = _shown;
+            void Gone()
+            {
+                if (_shown == shown) _root.style.display = DisplayStyle.None;
+            }
+            if (!CloseToOrigin(Gone)) Gone();
         }
 
         public void Show(string address)

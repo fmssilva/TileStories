@@ -351,7 +351,7 @@ namespace TileStories.Tests
             "--ts-point-marker-radius", "--ts-point-marker-ring", "--ts-scroll-close-lift", "--ts-scrub-band", "--ts-scrub-clear", "--ts-segbar-knob",
             "--ts-segbar-mark", "--ts-segbar-names", "--ts-subrow-close-alpha", "--ts-subrow-close-lift", "--ts-subrow-head-halo-pull", "--ts-subrow-head-halo-room",
             "--ts-subrow-kind-gap", "--ts-subrow-kind-side", "--ts-timeline-cell", "--ts-timeline-dash-gap-step", "--ts-timeline-dash-step", "--ts-timeline-dash-width",
-            "--ts-timeline-glide-ms", "--ts-timeline-marker", "--ts-timeline-now", "--ts-timeline-now-at", "--ts-timeline-rail", "--ts-timeline-rail-left",
+            "--ts-timeline-marker", "--ts-timeline-now", "--ts-timeline-now-at", "--ts-timeline-rail", "--ts-timeline-rail-left",
             "--ts-timeline-ring-top", "--ts-timeline-tag", "--ts-progress-time-names", "--ts-progress-time-knob", "--ts-progress-time-mark",
             "--ts-masked-motif", "--masked-motif", "--ts-type-caps", "--type-caps", "--ts-eyebrow-caps",
             "--ts-navbar-hi-grow", "--ts-panelbar-fade-from", "--ts-chevron-tab-alpha", "--ts-itembar-inset", "--ts-itembar-float-gap", "--ts-text-halo-blur",
@@ -360,7 +360,7 @@ namespace TileStories.Tests
             "--ts-backdrop-far-scale", "--ts-tilt-celebrate", "--ts-tilt-frame", "--ts-tilt-tape", "--ts-tape-stretch", "--ts-tilt-hill",
             "--ts-tilt-tile-odd", "--ts-tilt-tile-even", "--ts-illustration-fly-x", "--ts-illustration-fly-y", "--ts-illustration-fly-turn", "--ts-illustration-ring-1-alpha",
             "--ts-illustration-ring-2-alpha", "--ts-illustration-ring-3-alpha", "--ts-media-fill-blur",
-            "--chevron-face", "--chevron-secondary-alpha", "--itembar-thumb-step", "--itembar-swipe", "--timeline-glide-ms",
+            "--chevron-face", "--chevron-secondary-alpha", "--itembar-thumb-step", "--itembar-swipe",
             "--timeline-dash-step", "--timeline-dash-gap-step", "--timeline-dash-width", "--demo-arc-line", "--demo-arc-dash", "--demo-arc-gap",
             "--panelbar-fade-from", "--navbar-hi-grow",
         };

@@ -1,6 +1,6 @@
 // The scroll page: a page body that scrolls inside its host.
 // Level 5 (U-KIT-SCAN C5): the eyebrow over the content, the scroller, the veil an Over panel closes on, the pinned top bar a page's top line
-// rides when it scrolls away (pinned in, it covers the eyebrow), and a pinch's dots on the eyebrow's row; every look is the parts' and Page.uss's.
+// rides when it scrolls away (pinned in, it covers the eyebrow), a pinch's dots on the eyebrow's row, and its PathPage (the path, its scroll as left).
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -15,8 +15,9 @@ namespace TileStories.Services
         public TsVeil Veil { get; }
         public TsTopBar Pinned { get; }
         public TsDots Dots { get; }
+        public PathPage Path { get; }
 
-        public TsScrollPage(string name, string overline, int dots)
+        public TsScrollPage(string name, string overline, int dots, string owner = null)
         {
             Root = new VisualElement { name = name };
             Root.AddToClassList(Block);
@@ -40,6 +41,13 @@ namespace TileStories.Services
             Dots.AddToClassList(Block + "__dots");
             Dots.style.display = DisplayStyle.None;
             Root.Add(Dots);
+            Path = new PathPage(owner ?? name, Root);
+            Path.Hide = Path.Leave;
+            Path.Add(new ScrollPart(Scroll));
         }
+
+        public void Open(string address, string kind, VisualElement origin = null, string baseAddress = "") => Path.Enter(address, kind, origin, baseAddress);
+
+        public void Close() => Path.Close();
     }
 }

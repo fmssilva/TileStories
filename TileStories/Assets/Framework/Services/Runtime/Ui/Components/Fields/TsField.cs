@@ -35,7 +35,7 @@ namespace TileStories.Services
         private readonly VisualElement _wordsBox = new() { name = "words-box", pickingMode = PickingMode.Ignore };
         private readonly TsText _words = new("", "body") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, enableRichText = true };
         private readonly TsIcon _filter = new("sliders") { name = "filter" };
-        private readonly Clickable _press;
+        private TsTap _press;
         private string _lead = "", _rest = "", _size = "regular";
         private bool _chosen, _open;
         private Action<string> _send;
@@ -71,7 +71,6 @@ namespace TileStories.Services
             _box.Add(_wordsBox);
             _box.Add(_filter);
             _wordsBox.RegisterCallback<GeometryChangedEvent>(_ => ShowWords());
-            _press = new Clickable(() => { if (_kind == "button" && _state != "disabled") Clicked?.Invoke(); });
             _message.AddToClassList(Block + "__msg");
             _message.Add(new TsIcon("info"));
             _message.Add(_messageWords);
@@ -280,7 +279,9 @@ namespace TileStories.Services
             _input.style.display = button ? DisplayStyle.None : DisplayStyle.Flex;
             _wordsBox.style.display = button ? DisplayStyle.Flex : DisplayStyle.None;
             _filter.style.display = button ? DisplayStyle.Flex : DisplayStyle.None;
-            if (button) _box.AddManipulator(_press); else _box.RemoveManipulator(_press);
+            bool tappable = button && _state != "disabled";
+            if (tappable && _press == null) _press = TsTap.Hook(_box, () => Clicked?.Invoke());
+            else if (!tappable && _press != null) { _press.Unhook(); _press = null; }
             if (button) ShowWords();
             _glass.style.display = _kind == "search" ? DisplayStyle.Flex : DisplayStyle.None;
             _spinner.style.display = loading ? DisplayStyle.Flex : DisplayStyle.None;

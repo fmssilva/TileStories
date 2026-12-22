@@ -3046,12 +3046,6 @@ MonoBehaviour:
       state: 0
       note: 'U-CL K9a (AT-186): the light bold chevron''s face alpha; was PageTokens.uss''
         own'
-    - name: --ts-timeline-glide-ms
-      value: 360
-      role: 
-      state: 0
-      note: 'U-CL K9a (AT-186): the glide to a lane, ms (TsTimeline); was TimelineTokens.uss''
-        own'
     - name: --ts-timeline-dash-step
       value: 6
       role: 

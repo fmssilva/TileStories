@@ -32,8 +32,8 @@ class SkeletonPathTests(unittest.TestCase):
         red = kit_catalog.skeleton_problems([part("PageView", COMPOSES)], {"PageView": "U-KIT-SKEL"})
         self.assertIn("take it off", red[0])
 
-    def test_the_repo_list_is_tsscreen_and_tsscrollpage_for_u_kit_skel_and_green(self):
-        self.assertEqual({"TsScreen": "U-KIT-SKEL", "TsScrollPage": "U-KIT-SKEL"}, kit_catalog.SKELETONS_WITHOUT_PATH)
+    def test_the_repo_list_is_empty_every_skeleton_composes_pathpage_and_green(self):
+        self.assertEqual({}, kit_catalog.SKELETONS_WITHOUT_PATH)
         self.assertEqual([], kit_catalog.skeleton_problems())
 
 

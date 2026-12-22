@@ -606,8 +606,8 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardHost.cs: scrollOffset= x2 (han
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: scrollOffset= x2 (hand scroll) | why: finding 5: the plain ScrollView's offset by hand → TsScroll: U-CL-CARD-1
 Assets/Framework/Media/Runtime/Page/MediaItemPage.cs: scrollOffset= x2 (hand scroll) | why: finding 14: resets the offset by hand → TsScroll / PathPage: U-GLOBALS-S (or U-KIT-ITEM)
 Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs: scrollOffset= x1 (hand scroll) | why: finding 14: jumps the scroll → TsScroll.GlideTo: U-GLOBALS-S (or U-KIT-ITEM)
-Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs: scrollOffset= x2 (hand scroll) | why: not in U-KIT-AUDIT2: the kit's timeline glides its lane itself (finding 2's unused --ts-timeline-glide-ms) → TsScroll.GlideTo: U-KIT-SKEL
-Assets/Framework/Services/Runtime/Ui/Path/PathListView.cs: scrollOffset= x1 (hand scroll) | why: not in U-KIT-AUDIT2: the path list puts its list at the current step itself → TsScroll.GlideTo: U-KIT-SKEL
+Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs: scrollOffset= x2 (hand scroll) | why: not a hand glide: Drive is TsScroll.GlideTo's drive callback (and the snap/period hold); the refill reset to top is the other: U-KIT-SKEL
+Assets/Framework/Services/Runtime/Ui/Path/PathListView.cs: scrollOffset= x1 (hand scroll) | why: not a glide: the list resets to top on refill: U-KIT-SKEL
 
 ## 14 world by hand · world placement outside the world container (U-KIT-GUARD2 snapshot); a reason a line
 Assets/Framework/AppShell/Runtime/AppGlassHost.cs: WorldToScreenPoint( x2 (world by hand) | why: not in U-KIT-AUDIT2: projects the wall's bounds for the glass (reads, places nothing) → the world layer's band: U-WC2
