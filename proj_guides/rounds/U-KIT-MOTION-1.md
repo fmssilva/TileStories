@@ -19,10 +19,10 @@ Look: `domains/app-tab/_app-tab.md` «Plano por rondas» row U-KIT-MOTION-1; sta
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | code | build plan with the 5 parts above + guard test design | file: TestEvidence/rounds/U-KIT-MOTION-1/plan.md | ≤ 2 pages | open |
-| 2 | design | option sheet content for F7 (press look per part) and F11 (tick) | file: TestEvidence/rounds/U-KIT-MOTION-1/plan.md | 1 section | open |
-| 3 | settings | which visitor keys it reads (Reduce Motion, Calm, sounds, vibration) and through what until U-SETTINGS | file: TestEvidence/rounds/U-KIT-MOTION-1/plan.md | 1 section | open |
-| 4 | editor | n/a | n/a: plan only | — | open |
-| 5 | data | n/a | n/a: plan only | — | open |
+| 1 | code | build plan with the 5 parts above + guard test design | file: TestEvidence/rounds/U-KIT-MOTION-1/plan.md | ≤ 2 pages | done |
+| 2 | design | option sheet content for F7 (press look per part) and F11 (tick) | file: TestEvidence/rounds/U-KIT-MOTION-1/plan.md | 1 section | done |
+| 3 | settings | which visitor keys it reads (Reduce Motion, Calm, sounds, vibration) and through what until U-SETTINGS | file: TestEvidence/rounds/U-KIT-MOTION-1/plan.md | 1 section | done |
+| 4 | editor | n/a | n/a: plan only | — | done |
+| 5 | data | n/a | n/a: plan only | — | done |
 
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. Closed round → the file is deleted (git keeps it).

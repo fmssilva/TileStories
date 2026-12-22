@@ -12,7 +12,7 @@ A linguagem visual e as peças partilhadas por toda a app. Os outros domínios a
 Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` F1–F20 (motion.md, state.md, domains.md).
 | Ronda | O quê | Estado |
 |---|---|---|
-| U-KIT-MOTION-1 | F3 uma só porta de movimento em todas as peças (Reduce Motion/Calm de `MotionRule`), F4 Calm mantém as transições, F5 `TsScroll.ScrollTo`, F7 toques sem som/pressão ganham a base do toque, F11 toque de seleção | depois da B1; folha só para F7/F11 |
+| U-KIT-MOTION-1 | F3 uma só porta de movimento em todas as peças (Reduce Motion/Calm de `MotionRule`), F4 Calm mantém as transições, F5 `TsScroll.ScrollTo`, F7 toques sem som/pressão ganham a base do toque, F11 toque de seleção | plano feito (`TestEvidence/rounds/U-KIT-MOTION-1/plan.md`), espera o teu sim; folha só para F7/F11 |
 | U-KIT-PAGE | F1 página abre a partir do botão e volta a ele (já existe `OpenFromOrigin`/`CloseToOrigin`), F2 `PathPage`: o esqueleto dá o estado ao router (rec. opção B de state.md) | precisa do teu sim (L) |
 | U-KIT-ENTER | F6 grelha/lista a entrar, F8 painéis com entrada/saída, F9 carrossel, F10 sons sem quem os chame | folhas F6, F9 |
 | U-KIT-GUARD | F13 kit.md diz o que cada peça traz, F14 kit_lint vê `ts-*` disfarçados, F20 conjuntos montados à mão → peça (C1–C6) + teste de composição repetida | depois das anteriores |
