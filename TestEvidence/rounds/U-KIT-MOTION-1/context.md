@@ -1,10 +1,10 @@
 # Context: U-KIT-MOTION-1 (generated: `python tools/ctx.py --round U-KIT-MOTION-1`; never edit by hand)
-<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-SCAN/fixes.md#all": "6b013d0f1a8e", "card:kit parts": "0addb4f0a311", "pack": "bddbe0058b43", "proj_guides/domains/app-tab/_app-tab.md#all": "9949320a1d85"} -->
+<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-MOTION-1/plan.md#1": "c05850f7a703", "TestEvidence/rounds/U-KIT-MOTION-1/plan.md#5": "6e7cc632b396", "TestEvidence/rounds/U-KIT-MOTION-1/plan.md#6": "60b9e2eaece8", "TestEvidence/rounds/U-KIT-MOTION-1/plan.md#8": "1bc8cb6b4e3c", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "cf19b7b507c4", "card:kit parts": "9c8eb8f24479", "pack": "f4e61710a7f3", "proj_guides/domains/app-tab/_app-tab.md#all": "4340caca6e1d"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
-- Sources: none named with a section.
-- Owners named: 1; names that resolve to nothing: 0.
-- Bytes per card: L0 4937, rules 425, kit 3955, app-tab rules 2585, kit parts 251
+- Sources: TestEvidence/rounds/U-KIT-MOTION-1/plan.md S1; TestEvidence/rounds/U-KIT-MOTION-1/plan.md S8; TestEvidence/rounds/U-KIT-MOTION-1/plan.md S5; TestEvidence/rounds/U-KIT-MOTION-1/plan.md S6.
+- Owners named: 2; names that resolve to nothing: 0.
+- Bytes per card: L0 4937, rules 1456, L1 Card 4721, L1 Media 4501, L1 TestKit 1771, kit 3930, app-tab rules 2585, code:Framework/Services/Runtime/Ui 536 CUT from 1622, kit parts 449, kit parts in Paths 2961, test fixtures 1403 CUT from 2159
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -63,8 +63,125 @@
 # Rules you will be checked on (round_check, on every file the round changes; generated from its checks)
 
 - paths: every file changed since Base sits inside the round's Paths (a .meta is free; a file another open round's Paths own is a note)
+- links: a code file (.cs, .uss, .uxml) added or changed since Base: a header comment, its line 1 at most 12 words (its line in the map)
+- links: a new folder with files: its row in tools/notes/<Domain>.tsv (what it holds + what does not go there), at most 40 words (80 for a domain or wall root); a deleted folder: its row deleted
+- comments_check: a .cs file changed since Base: comments only in its header (at most 3 lines, before the first type); none after code on a line; `// EXTERNAL:` lines are the one exception
+- kit_lint: Kit-use lint without Unity: no colour/alpha/look literal in the kit's components, the demo pages and the domain pages.
+- token_lint: Token-name lint without Unity: every `--ts-*` defined once, only allowed prefixes, the old (pre-level) names still in use.
+- theme_values: Theme values check without Unity: the theme asset and its generated USS equal valores.md, cell by cell, in the 4 looks.
+- kit_catalog: kit.md is what the code gives: after changing a kit part run `python tools/kit_catalog.py`
 - img: an `img:` proof: each print newer than the round's last .cs/.uss change
 - test: a `test:` fixture proof: its TestResults .xml in TestEvidence/rounds/<id>/, newer than the code
+
+# L1 Card (`Framework/Card`; asm Card L8 -> Media, Find, WallTime, Wall, Data, Services, Services.Ui, LookKit)
+
+the card: sheet, blocks, elements, navigation, media viewers, audio, video, preview, AR placement
+
+## code folders (.cs files; line = what it holds, what does not go there; ids `code:Card/<folder>`)
+- Dev/ (19) the card's dev code and galleries (TileStories.DevTools by .asmref): the card and nav harnesses, gallery definitions and media
+- Dev/CardGallery/ (0) CardGalleryScene.unity: the Phase A card gallery (CardGalleryTests load it)
+- Dev/CardNavGallery/ (0) CardNavGalleryScene.unity: the Phase A navigation gallery
+- Dev/GalleryVideo/ (0) gallery_short.mp4 (12 s) and gallery_long.mp4 (95 s): 160x90, 10 fps, silent, written by CardGalleryVideoGenerator
+- Editor/ (4) the card's Editor tools (TileStories.Editor by .asmref)
+- Editor/Dev/ (2) generators of the gallery media: the gallery video and the .glb writer
+- Runtime/ (237) assembly TileStories.Card (L8, namespace TileStories.Card)
+- Runtime/ArPlacement/ (3) the card's AR placement owner: ONE model in the world at a time [sub: Screen]
+- Runtime/Audio/ (3) the card clip length reader (a block's clip minutes); the audio owner lives in Media/Runtime/Playback [sub: Screen]
+- Runtime/Blocks/ (61) the block system's infrastructure (registry, stack builder, bind context, field reader); one sub-folder per block family [sub: About, Animate, Ar, Community, Guides, Media, Meta, Navigation, Play, Stories, Visit]
+- Runtime/Data/ (2) the card's config records (TileStories.Data by .asmref): CardConfigData and ElementOptions
+- Runtime/Elements/ (28) the composed blocks' elements: UI Toolkit pieces that draw on ANY panel, their element views and Components.uss
+- Runtime/Navigation/ (28) the card's ontology: the families and the nav model; Screen/ holds the bars and menus [sub: Screen]
+- Runtime/OnWall/ (1) the card on the wall (WP-110 Tablet + Mini): World/ holds CardOnWallView, a client of the world container [sub: World]
+- Runtime/Rules/ (70) pure card rules, one sub-folder per feature [sub: ArPlacement, Blocks, Elements, Navigation, Sheet, Show]
+- Runtime/Sheet/ (34) the card's host on the wall and the sheet: tap-outside dismissal; Screen/ holds the sheet, host and chrome [sub: Screen]
+- Runtime/Show/ (1) the card's show-target resolver (poi:, s:, b: addresses for the guide's shows). Not the show registry or player (Services/Runtime/Ui/Show, Guide/Runtime/Show)
+- Runtime/State/ (2) the card's local state and the poll results seam
+- Runtime/Time/ (1) the card's view of the wall's time: Screen/CardTimeChip (reads the wall's TimeState) [sub: Screen]
+- Runtime/Video/ (1) the card video views (the video owner lives in Media/Runtime/Playback) [sub: Screen]
+- Runtime/Words/ (0) the domain's interface words, written by the words importer
+- Tests/ (170) the card's tests
+- Tests/EditMode/ (96) EditMode (TileStories.Editor.Tests by .asmref): the block contract, elements, navigation, the card's rules and words
+- Tests/Live/ (7) TileStories.Editor.Tests.Live: the EditMode fixtures that ENTER Play Mode (10-45 s each); PlayModeEntryRuleTests keeps them here and only them
+- Tests/PlayMode/ (67) PlayMode (TileStories.Tests.Runtime by .asmref): the card scene, the Phase A gallery, media, navigation, preview
+
+## editor nodes it owns (`ed:<number>`)
+- 3.3.6 Card (15 rows, decided): its sections, its blocks in order and each block's content
+- 4.1 Card (6 rows, decided): how the sheet opens and looks, the next card's peek, the mini player
+- 4.2 Sections (3 rows, decided): the card's chapters, one per Navigation Bar item
+- 4.3 Blocks (17 rows, decided): the element looks, the block layouts, each block kind and the guide's entries on...
+- 4.4 Motion and card effects (2 rows, decided): how parts move and shine: motions, interactions, card effects
+- 4.5 Templates (2 rows, decided): the card starters a place applies (copied)
+- 4.6 Card Controls (7 rows, decided): the parts around the content: bar, top bar, page chrome
+- 4.7 See it as (1 rows, decided): the lens settings: the interests a visitor picks on the card
+- 4.9 On the wall (4 rows, decided): the card as the tablet beside its place: what it shows
+
+## data families (`data:<family>`)
+- owns none
+- reads app.profiles=app/profiles.json [Services]
+
+## settings (`set:<key>`)
+- none owned
+
+## kit parts its code uses (`kit:<Part>`)
+- PageView, PathLineView, PathListView, TsAnimatedIcon, TsAvatarButton, TsBadge, TsButton, TsChevron, TsChip, TsCompare, TsDemoHand, TsHalo, TsIcon, TsIconButton, TsLight, TsListRow, TsMaterial, TsMediaTile, TsMini, TsNavBar, TsOpenRow, TsPanelBar, TsProgress, TsReadAlong, TsShowFrame, TsStatusDot, TsSurface, TsText, TsTimeline, TsTopBar
+
+# L1 Media (`Framework/Media`; asm Media L7 -> WallTime, Wall, Data, Services, Services.Ui, LookKit)
+
+the media of a place and of the wall: the record (picture, video, audio, 3D, 360, animation), the place's and the wall's sets, the one playback, the media kit, the gallery and item pages. Kit parts it shows are the App tab's (Services/Runtime/Ui), never Media's own; the visitor's remembered choices belong to the settings registry (U-SETTINGS)
+
+## code folders (.cs files; line = what it holds, what does not go there; ids `code:Media/<folder>`)
+- Dev/ (0) Media's dev-only pages (TileStories.DevTools by .asmref); never in a build. Kit demo pages go in Services/Dev/ComponentGallery
+- Editor/ (8) Media's Editor rows and checks (TileStories.Editor by .asmref): the media kit, records, points, 3D and 360 rows, the Live Play Mode applier. Not runtime code; the rows' tree is EditorIndex.json
+- Runtime/ (103) assembly TileStories.Media (L7): runtime code by feature folder. Editor rows go in Media/Editor, tests in Media/Tests, dev pages in Media/Dev, UI parts in the App tab kit
+- Runtime/Data/ (4) the media records and documents (TileStories.Data by .asmref): MediaRecord and its parts, PlaceMediaSet, the media kit document and defaults. Plain data only: no rules, no Unity objects
+- Runtime/Page/ (18) Media's pages (the gallery, the item page, its panel and the timeline view): binders that put kit parts and data on a page. No look values, no own UI parts (kit first), no pure rules (Rules/) [sub: Pieces]
+- Runtime/Playback/ (9) the one playback: the loop over PlaybackRule and the card's audio and video owners and outputs. A view never owns an AudioSource or VideoPlayer; the Mini's look is the kit's
+- Runtime/Preview/ (8) the 3D and 360 preview owner the card and the item page read: one slot per block, the stage camera and lights. Not the item page's pieces (Page/Pieces)
+- Runtime/Rules/ (54) Media's pure rules (no Unity objects, EditMode-testable): playback, frames, commands, points, gallery, timeline, kit. Not views (Page/) nor state (Service/) [sub: Preview]
+- Runtime/Service/ (4) the media session: MediaService (records, kit, sets, the page stack, playback), its state and the item set. Not pages (Page/) nor pure rules (Rules/)
+- Runtime/Sets/ (4) the media sources: a place's (explicit ids or the card's files) and the wall's (media-kit set). Not the records (Data/) nor the gallery's order (Rules/)
+- Runtime/Show/ (1) Media's show-target resolver (m:, d:, p: addresses). Not the registry (Services/Runtime/Ui/Show)
+- Runtime/Words/ (0) Media's interface words (Media.words.json, md_* keys), written by the words importer. Never words inside code or the place's own texts
+- Tests/ (69) Media's tests (the test assemblies by .asmref). Shared fixtures go in TestKit
+- Tests/EditMode/ (68) Media's EditMode tests: rules, records, kit files and a place's set as data (TileStories.Editor.Tests by .asmref). Scene and page tests go in PlayMode
+- Tests/PlayMode/ (1) Media's PlayMode tests: the service and pages on the real wall (TileStories.Tests.Runtime by .asmref). Pure rules are tested in EditMode
+
+## editor nodes it owns (`ed:<number>`)
+- 1.2.9 Media kit (23 rows, decided): how media open, show and play in every place: the gallery, the item page,...
+- 3.1.8 The wall's media (23 rows, decided): the whole wall's media in the author's order, and what this wall changes of...
+- 3.3.4 Media (2 rows, decided): this place's media, each a link to the block that shows it, each file...
+
+## data families (`data:<family>`)
+- owns app.media = app/media.json (AppMediaDocument, App)
+- owns media-kit = media-kit.json (MediaKitDocument, Wall)
+- reads wall-life=wall-life.json [Wall]
+
+## settings (`set:<key>`)
+- 4 Som e movimento (Sound and motion) [Services (sinais) + Media (legendas)] (keys planned, U-SETTINGS)
+- 5 A Media (escolhas lembradas: mudam-se no seu ecra, Settings so... [Media] (keys planned, U-SETTINGS)
+
+## kit parts its code uses (`kit:<Part>`)
+- PageView, SubRowView, TsBadge, TsButton, TsChevron, TsChip, TsCommandRows, TsCompare, TsDemoArc, TsDemoRing, TsDots, TsEmptyState, TsField, TsFilterPanel, TsGrabber, TsIcon, TsIconButton, TsIllustration, TsItemBar, TsListRow, TsMediaFrame, TsMediaGrid, TsMediaTile, TsMiniPlan, TsPanel, TsPanelBar, TsPictureLink, TsPointLayer, TsPointMarker, TsProgress, TsReadAlong, TsScroll, TsScrollPage, TsSegmented, TsSheet, TsShowFrame, TsSlider, TsStatusDot, TsText, TsTimeline, TsTopBar, TsTransport, TsVeil, TsVoiceWave
+
+# L1 TestKit (`Framework/TestKit`; asm Editor.Tests -> Editor, Tests.Runtime, Card, WallTime, Media, Geo, Guide, Feedback, Find, Wall, Data, Services.Ui, Services, LookKit, AppShell, DevTools)
+
+the test assemblies' homes: shared fixtures and the architecture guards
+
+## code folders (.cs files; line = what it holds, what does not go there; ids `code:TestKit/<folder>`)
+- EditMode/ (62) assembly TileStories.Editor.Tests: the shared EditMode fixtures and the source-scanning guards
+- EditMode/Guards/ (33) the architecture and kit-use guards over the whole project (domain shape, composition root, kit use, skins) and their allowances. Not a domain's own tests (its Tests/ folder)
+- PlayMode/ (20) assembly TileStories.Tests.Runtime: the shared PlayMode fixtures (TestPaths, TestEvidence, FixedFrameForTheRun, ReferenceCard)
+
+## editor nodes it owns (`ed:<number>`)
+
+## data families (`data:<family>`)
+- owns none
+
+## settings (`set:<key>`)
+- none owned
+
+## kit parts its code uses (`kit:<Part>`)
+- EdgeIndicatorView, FullBalloonView, PageView, PathLineView, PathListView, ScrollPaper, SubRowArc, SubRowView, TsAnimatedIcon, TsAvatarButton, TsBackdrop, TsBadge, TsBubble, TsButton, TsChevron, TsChip, TsChoice, TsComet, TsCommandRows, TsDemoArc, TsDemoHand, TsDivider, TsDots, TsFade, TsField, TsFilterPanel, TsGlassSource, TsGlint, TsHalo, TsIcon, TsIconButton, TsIllustration, TsLight, TsListRow, TsLiveGround, TsMaskedImage, TsMaterial, TsMediaFrame, TsMini, TsMiniPlan, TsNavBar, TsNotice, TsOpenRow, TsPanel, TsPanelBar, TsPeriodKey, TsPressable, TsProgress, TsReadAlong, TsRoughFrame, TsScreen, TsSegmented, TsSheet, TsShowFrame, TsSlider, TsStatusDot, TsSurface, TsSwitch, TsText, TsTiles, TsTimeline, TsTopBar, TsTransport, TsVoiceRecorder, TsVoiceWave, TsVolume
 
 # Kit card (visible work): L5 + L4 name -- what, L3 names (`kit:<Part>` for a full row; L2/L1: `kit:L2`, `kit:L1`)
 
@@ -90,7 +207,7 @@
 - TsDemoArc -- The demo ring's dashed arc: the turn path drawn...
 - TsDemoHand -- The App tab's "Demo hand" (1.2.7, DC-218): one layer...
 - TsDemoRing -- The Demo hand's drag form (MD-156): a 40 pt...
-- TsDots -- Progress as dots (the Lab's components/messages.js "progress", form dots),...
+- TsDots -- Progress as dots, the kit's one dots part (U-CL...
 - TsEmptyState -- States > Empty: a target not there yet, with...
 - TsFilterPanel -- The Filters panel (KIT-U4A, D2; Media mockup panel): an...
 - TsIllustration -- The kit's pictures: the empty state's azulejo grid, an...
@@ -114,7 +231,7 @@
 - TsShowFrame -- The App tab's "Show frame" (1.2.7; DC-173, DC-174, DC-196,...
 - TsStatusRow -- The status row (V12d settings, AT-255, G-A D42): a...
 - TsTimeline -- The Timeline (MD-06, 21, 600; AT-209): one element, three...
-- TsTopBar -- The Top bar (AT-65/136/204/214): one 48 pt row (the...
+- TsTopBar -- The Top bar (AT-65/136/204/214): one 48 pt row, level...
 - TsTransfer -- The Transfer (U-CL KIT-U4B M7, transferencias print): a download's...
 - TsTransport -- The transport: one owner of the play, pause, seek...
 - TsVoiceRecorder -- The Voice recorder: the veil over its panel, the...
@@ -139,11 +256,67 @@
 - **Desfazer / refazer** (21 Dez): so onde se edita: no runtime, as paginas que criam (Compose e afins), com um padrao partilhado do kit; no Editor offline, o do Editor (`DocumentHistory`). Nunca nas paginas de ver.
 - Codigo das pecas: `Framework/Services/Runtime/Ui/Components/`. Valores: `Theme.default.asset`. O Editor passa a 1.2.1 a 1.2.10 pela ordem dos niveis (AT-270); os numeros aqui ja sao os novos.
 
+# L2 code: Framework/Services/Runtime/Ui/ (176 .cs; TileStories.Services.Ui)
+assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI shared by every domain, the theme and the panel kit
+
+- Actions/ (3) the app's one action registry and the item list every host holds (design system kit)
+- AssemblyInfo.cs -- The test assemblies read the shared UI's internal seams, as they read...
+- (cut: 11 more lines over this card's 600 bytes; in full: `ctx.py --level L2 code:TileStories/Assets/Framework/Services/Runtime/Ui`)
+
 # L2 design: the pack's kit parts (kit.md rows)
 
-- TsPressable: file ``Ui/Components/Buttons/TsPressable.cs`` . block -
-- The kit's one tap base: the still states, the press, the lit and strong states.
-- options: Tones: danger, system
-- demo pages: -
+- TsLight: file ``Ui/Components/Surfaces/Light/TsLight.cs`` . block -
+- The App tab's moving light (DC-160; born as the card's light, _3.3 P4.4c2, R11, R8 S4): the ONE owner of the UI Shader Graph
+- options: -
+- demo pages: V11Page
+- TsOpenRow: file ``Ui/Components/Lists/TsOpenRow.cs`` . block .ts-open-row
+- The Open Row: a preview's last line that opens a page.
+- options: -
+- demo pages: V12Page
 
-- Total 12869 bytes (budget 22425: one section 22000, each more 2500, + the rules block)
+# L2 design: kit parts the Paths files use (88, most used first; reuse them, never copy)
+
+- TsText, TsIconButton, TsNavBar, TsButton, TsChevron, TsSurface, TsTopBar, TsIcon, TsPanel, TsPanelBar, TsField, TsChip, TsListRow, TsTimeline, TsAvatarButton, TsProgress, TsSheet, SubRowView, TsSegmented, TsStatusDot, TsHalo, TsNotice, TsVolume, TsReadAlong (+64 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
+- A line of words in one type role, on its size token.
+- options: Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ...
+- demo pages: Effects, Level4, Levels, Marks, MediaControls
+- TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
+- The Icon button: the kit's disc in a 48 pt target; the on-the-wall glyph lights it (CTA) by default (AT-124).
+- options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
+- demo pages: Level4, Levels, Marks, MediaControls, Pages
+- TsNavBar: file ``Ui/Components/Nav/TsNavBar.cs`` . block .ts-navbar
+- The Navigation bar: one painted bar of items, neutral until one is chosen (a raised disc, a pill or an underline), with at most one item lit apart (Highlight).
+- options: -
+- demo pages: Level4, Pages, Templates, V11Page, V12Page
+- TsButton: file ``Ui/Components/Buttons/TsButton.cs`` . block .ts-btn
+- The Button: main, tonal, glass, outline (hairline or bold), text, soft, positive or CTA.
+- options: Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m
+- demo pages: Levels, Pages, Templates, V11Page, V12Page
+- TsChevron: file ``Ui/Components/Page/TsChevron.cs`` . block .ts-chevron
+- The Chevron: Primary opens a panel or page, Secondary a row.
+- options: Form; Direction
+- demo pages: Levels, Pages, Templates, V12Page
+- TsSurface: file ``Ui/Components/Surfaces/TsSurface.cs`` . block .ts-surface
+- TsSurface: the App tab's surfaces.
+- options: Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ...
+- demo pages: Levels, Pages, V11Page, V12Page
+- TsTopBar: file ``Ui/Components/Page/TsTopBar.cs`` . block .ts-topbar
+- The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band.
+- options: -
+- demo pages: Level4, Pages, Templates, V12Page
+- TsIcon: file ``Ui/Components/Icons/TsIcon.cs`` . block -
+- One UI line icon, drawn with Painter2D at the look's icon stroke (times the look's --ts-icon-stroke-scale: Playful dark 0.8, AT-122).
+- options: Key; Filled
+- demo pages: MediaControls, Pages, Sheet
+
+# L2 test fixtures of Card, Media, TestKit: print harnesses and helpers (reuse them, never copy)
+
+- CardBodyPrintsSceneTests (Card), CardTimelinePrintsSceneTests (Card), MediaBestOfPrintsTests (AppShell), MediaPagePrints (AppShell), CardGalleryChecks (Card), GalleryFixtures (Media), MediaB1Options (AppShell), PreviewPixels (Card)
+- CardBodyPrintsSceneTests.cs (Card/Tests/PlayMode) -- U-DC24 prints on the real LivingRoom scene: the painting's card body at Full against the LY2; members: Restore, Prints_K8CardBar, Prints_EveryBlockKind, Prints_Body_Phone_FourLooks, Prints_LifeDotTap_Phone, Prints_Body_Formats
+- CardTimelinePrintsSceneTests.cs (Card/Tests/PlayMode) -- The card's Stories timeline blocks printed before and after TsTimeline (U-MD5b); members: Restore, Prints_StoriesTimeline
+- MediaBestOfPrintsTests.cs (AppShell/Tests/PlayMode) -- Best of prints (Explicit; U-MD12c, MD-676 in U-MD4b): Best of, motion, wow, captions; TestEvidence/U-MD4b/<id>.png at x2; members: Restore, Prints_ExploreAll_Today, Prints_PropMediaG4, Prints_BestOf_AndWow, Prints_BestOf_Tablet, Prints_FourHighlights, Prints_Motion, Prints_ReduceMotion
+- MediaPagePrints.cs (AppShell/Tests/PlayMode) -- U-CL-PROP-MEDIA: one way to print a Media page -- the look set as the visitor sets; members: Look, Wall, Leave, Fit, Shot
+- (cut: 4 more lines over this card's 1517 bytes; in full: `ctx.py --level L2 code:<file>`)
+
+- Total 30564 bytes (budget 30956: one section 22000, each more 2500, + the rules block): 2 card(s) cut to fit, each says where its full card is

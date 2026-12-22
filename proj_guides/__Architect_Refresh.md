@@ -32,7 +32,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 - **Componente partilhado = plano inteiro primeiro:** todos os clientes e, por peça, as 4 dimensões; ele confirma; só depois construir.
 - **Ordem:** a base antes do conteúdo; no Unity um bloco só arranca se aquilo em que assenta já lá existir.
 - **Prioridade:** fazer bem → boa ordem → poucos tokens. As horas são estimativas, nunca metas.
-- **Comentários dele** = as `### Notas` do doc (GUARDAR / MUDAR / TIRAR, com print). Feito e aprovado → o print novo substitui o antigo, a nota sai, uma linha com ID e o porquê em `arquivo/`. Comentou numa página publicada → leio uma vez por ronda (`read_all_comments`, nunca os agentes) e passo a nota para o doc. Sem nota = aprovado; uma `PERGUNTA` sem resposta fica aberta.
+- **Comentários dele** = as `### Notas` do doc (GUARDAR / MUDAR / TIRAR, com print). Feito e aprovado → o print novo substitui o antigo, a nota sai, uma linha com ID e o porquê em `arquivo/`. Comentou numa página publicada → leio só quando ele pede (`read_all_comments`, nunca os agentes) e passo a nota para o doc. Sem nota = aprovado; uma `PERGUNTA` sem resposta fica aberta.
 
 ## 1. Falar com o developer
 - PT-PT, curto, bullets. Explicar uma vez, só com a resposta recomendada; uma linha por lançamento; cada ronda explicada uma vez, quando volta.
