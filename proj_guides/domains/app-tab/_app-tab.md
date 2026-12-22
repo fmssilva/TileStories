@@ -19,6 +19,12 @@ Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` 
 | U-KIT-MAP (só docs) | uma secção por subdomínio do kit que hoje não tem (22 Dez): movimento e efeitos (1.2.7), som e vibração (1.4), esqueletos de página (1.2.6), caminho e router, kit da média (1.2.9), com as 5 dimensões cada (design · código · Editor · dados · settings) e ligações para `world-container/_world-container.md` e `settings/_settings.md` | eu (Arquiteto), a seguir |
 | U-KIT-ENTER | F6 grelha/lista a entrar, F8 painéis com entrada/saída, F9 carrossel, F10 sons sem quem os chame | folhas F6, F9 |
 | U-KIT-GUARD | F13 kit.md diz o que cada peça traz, F14 kit_lint vê `ts-*` disfarçados, F20 conjuntos montados à mão → peça (C1–C6) + teste de composição repetida | depois das anteriores |
+| U-KIT-GUARD2 (sem Unity) | guardas rápidas para todos os donos globais (kit_lint §11 controlos crus, §12 movimento fora da porta, §13 rolar à mão, §10 Back fora do router, §14 mundo à mão; settings_lint `PlayerPrefs`; esqueleto sem `PathPage`; ronda que toca num ficheiro limpa a sua baseline). Fonte: auditoria `TestEvidence/rounds/U-KIT-AUDIT2/findings.md` (22 Dez) | a correr 22 Dez |
+| U-KIT-SKEL | achados 1–2: `TsScreen` e `TsScrollPage` compõem `PathPage`; TsField e TsNotice no `TsTap`; token `--ts-timeline-glide-ms` | M, Unity, depois da U-NAV-CRUMB |
+| U-GLOBALS-S | achados S fora do Cartão: movimento pela porta (12, 19, 23, 28, 29), toques pelo `TsTap` (13, 17, 20), rolar (14, 30), `ZoomControlView` (26); cada ficheiro sai da baseline | M, Unity |
+| U-CL-CARD-1..3 | o Cartão (antiga U-CL-PROPAGATE, maior dívida): 1 movimento pela porta (3, deixa de vir dos dados da parede) + Back/scroll (4, 5, 11); 2 botões e toques do kit (6, 7, 10); 3 elementos → peças do kit + linhas de aspeto (8, 9, .uss) | L, Unity, depois da U-KIT-ITEM |
+| U-CL-FIND · U-CL-GUIDE · U-CL-WALL · U-CL-SHELL | resto da antiga U-CL-PROPAGATE por domínio: Find 16 (F18), Guia 22, Parede/On tap 24, 27, Tempo 28 (F17), entrada/Explore 29 + .uss | nas rondas de cada domínio, cada uma baixa a sua baseline |
+| U-HEALTH (substitui U-FULL-N) | `test-suite-review` + `code-health-review` com corrida FULL | depois da fila do Unity |
 | Por domínio | F15 world-container → v2 (`world-container/_world-container.md` §11), F16 → U-SETTINGS (`settings/_settings.md`), F17 WallTime, F18 Find, F19 Cartão (rondas de área) | nas rondas de cada domínio |
 
 ## Regras de todos os ecrãs
