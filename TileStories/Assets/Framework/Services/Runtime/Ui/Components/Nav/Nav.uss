@@ -198,6 +198,9 @@
 .ts-filters--untitled > .ts-filters__title { display: none; }
 .ts-filters__inner { padding: var(--ts-space-2); }
 .ts-filters__head { flex-direction: row; justify-content: space-between; align-items: center; }
+/* the head keeps inside the inner box: the Segmented gives up side room down to its words, the Field button down to its lead (its rest fades) */
+.ts-filters__head > * { flex-shrink: 1; min-width: 0; }
+.ts-filters .ts-filters__head .ts-seg, .ts-filters .ts-filters__head .ts-field-group--button { flex-shrink: 1; }
 .ts-filters__kinds { flex-direction: row; justify-content: space-around; align-items: flex-start; margin-top: var(--ts-space-2); }
 /* KIT-U4A: mockup spacing - kinds right under the head, keys right under the kinds */
 .ts-filters .ts-subrow--head.ts-subrow--layout-row .ts-subrow__subs { padding-top: var(--ts-space-1); }

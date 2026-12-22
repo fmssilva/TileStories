@@ -340,6 +340,7 @@ namespace TileStories.DevTools
                 new TsField("button") { Lead = "All \u00b7 12", Size = "compact" }));
             pinnedShot.Add(pinned);
             page.Add(Section("Top bar in a panel (the avatar, the heading over its line) and pinned over a scroll (the gallery's line)", inPanel, pinnedShot));
+            page.Add(Section("Scroll page (L5): the eyebrow over the content and a pinch's dots; scrolled, the pinned bar", ScrollPageShot(false), ScrollPageShot(true)));
             page.Add(Section("Item bar: 1 of 12", ItemBarShot(backdrop, 12, 0)));
             page.Add(Section("Item bar: the filtered list, 2 of 5", ItemBarShot(backdrop, 5, 1)));
             return page;
@@ -435,6 +436,27 @@ namespace TileStories.DevTools
             var shot = Picture(backdrop, "cg-shot cg-shot--foot cg-itembar");
             shot.Add(bar);
             return shot;
+        }
+
+        private static VisualElement ScrollPageShot(bool scrolled)
+        {
+            var page = new TsScrollPage("cg-scroll-page", "Media", 6);
+            page.Scroll.Add(new TsListRow("Ribeira Palace", "12 things to see", "grid") { Trailing = new TsIcon("chev") });
+            page.Scroll.Add(new TsListRow("The great earthquake", "1 November 1755", "clock") { Trailing = new TsIcon("chev") });
+            page.Scroll.Add(new TsListRow("The new square", "Pombaline", "compass") { Trailing = new TsIcon("chev") });
+            if (scrolled)
+            {
+                page.Pinned.Hold(El("cg-md-head", new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { Size = "compact" },
+                    new TsField("button") { Lead = "All \u00b7 12", Size = "compact" }));
+                page.Pinned.style.display = DisplayStyle.Flex;
+                page.Pinned.PinnedIn = true;
+            }
+            else
+            {
+                page.Dots.At = 2;
+                page.Dots.style.display = DisplayStyle.Flex;
+            }
+            return El("cg-frame cg-shot cg-shot--top", page.Root);
         }
 
         private static VisualElement PageMarks(Texture2D backdrop)

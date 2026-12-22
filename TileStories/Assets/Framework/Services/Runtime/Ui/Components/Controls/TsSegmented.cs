@@ -171,13 +171,17 @@ namespace TileStories.Services
                 if (count != null && count.text != "" && count.resolvedStyle.display == DisplayStyle.Flex)
                     extras[i] += count.MeasureTextSize(count.text, 0, MeasureMode.Undefined, 0, MeasureMode.Undefined).x + count.resolvedStyle.marginLeft;
             }
+            float all = resolvedStyle.paddingLeft + resolvedStyle.paddingRight + resolvedStyle.borderLeftWidth + resolvedStyle.borderRightWidth;
             for (int i = 0; i < _items.Count; i++)
             {
                 var item = _items[i];
                 float basis = Mathf.Ceil(widest + extras[i]), least = Mathf.Ceil(tightest + extras[i]);
                 if (Mathf.Abs(item.style.flexBasis.value.value - basis) > 0.5f) item.style.flexBasis = basis;
                 if (item.style.minWidth.keyword != StyleKeyword.Undefined || Mathf.Abs(item.style.minWidth.value.value - least) > 0.5f) item.style.minWidth = least;
+                all += least + item.resolvedStyle.marginLeft + item.resolvedStyle.marginRight;
             }
+            all = Mathf.Ceil(all);
+            if (style.minWidth.keyword != StyleKeyword.Undefined || Mathf.Abs(style.minWidth.value.value - all) > 0.5f) style.minWidth = all;
         }
     }
 }

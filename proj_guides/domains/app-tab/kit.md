@@ -24,7 +24,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 |---|---|---|---|---|---|
 | PageView | - | `Ui/Screens/PageView.cs` | A page over its host (the card's TakeoverView, the Media item page): the kit Top bar on its own surface (Page; the Sheet page form Opaque with the Screen \|\| Wall ... | - | Sheet, Templates |
 | TsScreen | .ts-screen | `Ui/Components/Page/TsScreen.cs` | The page frame: one full screen of one form, its ground, backdrop and safe area. | ScreenForm; DockAboveFoot | Level4, Templates, V12Page |
-| TsScrollPage | .ts-scroll-page | `Ui/Components/Page/TsScrollPage.cs` | The scroll page: a page body that scrolls inside its host. | - | - |
+| TsScrollPage | .ts-scroll-page | `Ui/Components/Page/TsScrollPage.cs` | The scroll page: a page body that scrolls inside its host. | - | Pages |
 
 ## L4 components (46)
 
@@ -88,7 +88,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsChevron | .ts-chevron | `Ui/Components/Page/TsChevron.cs` | The Chevron: Primary opens a panel or page, Secondary a row. | Form; Direction | Levels, Pages, Templates, V12Page |
 | TsChip | .ts-chip | `Ui/Components/Chips/TsChip.cs` | The Chip: a filter or a suggestion, with an icon, dot or value. | Words; Kind; On; IconDisc; Icon; Value; Kinds: filter, suggestion | Levels, Marks, Pages, V11Page |
 | TsChipRow* | .ts-chiprow | `Ui/Components/Chips/TsChipRow.cs` | The Chip row: one scrolling line fading at its far edge, or wrapped. | Wrap; FadeOff | Pages, V11Page |
-| TsField | .ts-field | `Ui/Components/Fields/TsField.cs` | The Text field, search box and Field button: the kit's box, tools, clear X, message. | Lead; Rest; Size; Chosen; Open; Kind; Context; Material; State; Value; Placeholder; PlaceholderShort; Lines; Lift; Error; Kinds: text, search, button; Sizes: regular, compact; Contexts: content, chrome; Materials: ... | Level4, Levels, MediaControls, Pages, V12Page |
+| TsField | .ts-field | `Ui/Components/Fields/TsField.cs` | The Text field, search box and Field button of the kit. | Lead; Rest; Size; Chosen; Open; Kind; Context; Material; State; Value; Placeholder; PlaceholderShort; Lines; Lift; Error; Kinds: text, search, button; Sizes: regular, compact; Contexts: content, chrome; Materials: ... | Level4, Levels, MediaControls, Pages, V12Page |
 | TsIcon* | - | `Ui/Components/Icons/TsIcon.cs` | One UI line icon, drawn with Painter2D at the look's icon stroke (times the look's --ts-icon-stroke-scale: Playful dark 0.8, AT-122). | Key; Filled | MediaControls, Pages, Sheet |
 | TsIconButton | .ts-ibtn | `Ui/Components/Buttons/TsIconButton.cs` | The Icon button: the kit's disc in a 48 pt target; the on-the-wall glyph lights it (CTA) by default (AT-124). | Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon | Level4, Levels, Marks, MediaControls, Pages |
 | TsPeriodKey | .ts-period-key | `Ui/Components/Timeline/TsPeriodKey.cs` | The period key: the one raised date key, worn by the sub-row's period keys and the period head's key (AT-261). | - | Levels |

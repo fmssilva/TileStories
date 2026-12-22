@@ -203,6 +203,19 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(DisplayStyle.None, new TsScrollPage("q", "", 6).Overline.style.display.value, "no eyebrow words: no eyebrow");
         }
 
+        [Test]
+        public void TheScrollPage_HasItsDemoRow_AtRestWithDots_AndScrolledWithThePinnedBar()
+        {
+            var demo = TileStories.DevTools.ComponentGalleryPages.Build(TileStories.DevTools.ComponentGalleryHarness.Page.PageBars, null);
+            var pages = demo.Query(className: TsScrollPage.Block).ToList();
+            Assert.AreEqual(2, pages.Count, "the Page bars demo shows the scroll page twice");
+            var pinned = pages.Select(p => p.Q<TsTopBar>("pinned")).ToList();
+            Assert.AreEqual(DisplayStyle.None, pinned[0].style.display.value, "at rest: no pinned bar");
+            Assert.AreEqual(DisplayStyle.Flex, pinned[1].style.display.value, "scrolled: the pinned bar");
+            Assert.AreEqual(DisplayStyle.Flex, pages[0].Q<TsDots>("dots").style.display.value, "at rest: a pinch's dots");
+            Assert.IsTrue(pages.All(p => p.Q<TsScroll>("scroll").contentContainer.childCount > 1), "the eyebrow over the content");
+        }
+
         [TestCase(24f, 40f, 20f)]
         [TestCase(24f, 48f, 24f)]
         [TestCase(8f, 40f, 8f)]

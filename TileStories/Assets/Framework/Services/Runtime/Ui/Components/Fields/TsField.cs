@@ -1,5 +1,6 @@
-// The Text field, search box and Field button: the kit's box, tools, clear X, message. Level 3 (KIT-U3): the box wears its pick
-// (--ts-el-field-content / -search / -button); open or chosen adds the chosen ring, no halo of its own.
+// The Text field, search box and Field button of the kit.
+// Its box, tools, clear X, message. Level 3 (KIT-U3): the box wears its pick (--ts-el-field-content / -search / -button); open or chosen adds the
+// chosen ring, no halo of its own; a Field button never shrinks past its lead, and shows the lead alone when the rest has no room to fade.
 using System;
 using System.Text;
 using TileStories.LookKit;
@@ -157,9 +158,30 @@ namespace TileStories.Services
             if (_kind != "button") return;
             float room = _wordsBox.contentRect.width;
             string dot = ThemeController.TryResolverFor(_words, out var theme) && theme.TryColour(DotToken, out var gold) ? ColorUtility.ToHtmlStringRGB(gold) : null;
-            _words.text = _words.panel == null
-                ? Prefix(_lead, _rest, _lead.Length + _rest.Length, dot)
+            if (_words.panel == null)
+            {
+                _words.text = Prefix(_lead, _rest, _lead.Length + _rest.Length, dot);
+                return;
+            }
+            float lead = LeadWidth();
+            float all = Mathf.Ceil(_words.MeasureTextSize(Prefix(_lead, _rest, _lead.Length + _rest.Length), 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x);
+            if (Mathf.Abs(_wordsBox.style.flexBasis.value.value - all) > 0.5f) _wordsBox.style.flexBasis = all;
+            bool leadOnly = _rest != "" && room > 0f && room < lead + FadeWidth;
+            _words.text = leadOnly
+                ? Prefix(_lead, "", _lead.Length, dot)
                 : FadeMarkup(_lead, _rest, m => _words.MeasureTextSize(m, 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x, room, FadeWidth, dot);
+            KeepLead(lead);
+        }
+
+        private float LeadWidth() => _lead == "" ? 0f : _words.MeasureTextSize(Prefix(_lead, "", _lead.Length), 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x;
+
+        private void KeepLead(float lead)
+        {
+            var box = _box.resolvedStyle;
+            var icon = _filter.resolvedStyle;
+            float least = Mathf.Ceil(lead + box.paddingLeft + box.paddingRight + box.borderLeftWidth + box.borderRightWidth
+                + (icon.display == DisplayStyle.Flex ? icon.width + icon.marginLeft + icon.marginRight : 0f));
+            if (style.minWidth.keyword != StyleKeyword.Undefined || Mathf.Abs(style.minWidth.value.value - least) > 0.5f) style.minWidth = least;
         }
 
         private void ShowButtonState()

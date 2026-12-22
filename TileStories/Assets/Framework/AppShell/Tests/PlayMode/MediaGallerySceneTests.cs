@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
@@ -940,6 +940,23 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_FiltersPeriod([Values(390, 320)] int width, [Values("pl", "pd", "yl", "yd")] string look)
+        {
+            using (new CardTestInput.FixedGameViewSize(width, width == 390 ? 844 : 693))
+            {
+                MediaPagePrints.Look((look[0] == 'p' ? "premium_" : "playful_") + (look[1] == 'l' ? "light" : "dark"));
+                yield return WithTheMockupKinds();
+                yield return OpenGallery();
+                yield return Tap(Page.Field);
+                yield return CardTestInput.Settle(0.6f);
+                yield return TapAPeriod();
+                yield return Print("filters_" + width + "_" + look, "rounds/U-KIT-FIX-A/raw");
+                Debug.Log("[U-KIT-FIX-A] " + width + " " + look + ": inner " + Page.Panel.Inner.worldBound + " line " + Page.Line.worldBound + " field " + Page.Field.worldBound);
+                MediaPagePrints.Look("premium_light");
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Filters([Values("pl", "pd", "yl", "yd")] string look)
         {
             using (new CardTestInput.FixedGameViewSize(390, 844))
@@ -964,9 +981,9 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheGallery_NoClipNoOverlap()
+        public IEnumerator TheGallery_NoClipNoOverlap([Values(390, 320)] int width)
         {
-            using (new CardTestInput.FixedGameViewSize(390, 844))
+            using (new CardTestInput.FixedGameViewSize(width, width == 390 ? 844 : 693))
             {
                 var found = new System.Collections.Generic.List<string>();
                 try
@@ -980,13 +997,31 @@ namespace TileStories.Tests
                         yield return Tap(Page.Field);
                         yield return CardTestInput.Settle(0.6f);
                         found.AddRange(LayoutFit.NoClipNoOverlap(Page.Root).Select(f => pair + " filters: " + f));
+                        yield return TapAPeriod();
+                        found.AddRange(LayoutFit.NoClipNoOverlap(Page.Root).Select(f => pair + " period: " + f));
+                        found.AddRange(LayoutFit.OutOf(Page.Line, Page.Panel.Inner).Select(f => pair + " period head: " + f));
+                        found.AddRange(LayoutFit.OutOf(Page.Field, Page.Panel.Inner).Select(f => pair + " period field: " + f));
+                        var alphas = TsField.AlphasOf(Page.Field.Words.text);
+                        if (alphas.Take(Page.Field.Lead.Length).Any(a => a < 0.99f)) found.Add(pair + " period field: the lead «" + Page.Field.Lead + "» fades");
+                        Media.Filter(new GalleryFilter(), Clock.Rule, System.DateTime.Now.Year);
                         Page.ShowFilters(false);
                         yield return CardTestInput.Settle(0.3f);
                     }
                 }
                 finally { MediaPagePrints.Look("premium_light"); }
-                Assert.IsEmpty(found, string.Join("\n", found));
+                Assert.IsEmpty(found, width + " pt:\n" + string.Join("\n", found));
             }
+        }
+
+        private IEnumerator TapAPeriod()
+        {
+            var points = Page.Filters.Points.ToList();
+            int at = points.FindIndex(s => s.id == "quake");
+            if (at < 0) at = points.FindIndex(s => TimeRule.StopIndex(Clock.Rule.YearsAxis, s.id) != (int)Clock.ValueOf(Clock.Rule.YearsId));
+            Assert.GreaterOrEqual(at, 0, "a period to choose");
+            yield return Tap(Page.Filters.Rows.PeriodDots[at]);
+            yield return CardTestInput.Settle(0.6f);
+            Assert.IsNotEmpty(Page.Field.Rest, "the Field says the period");
         }
 
         [UnityTest, Explicit("prints")]

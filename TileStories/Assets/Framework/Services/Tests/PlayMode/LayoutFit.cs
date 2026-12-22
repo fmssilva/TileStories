@@ -1,6 +1,6 @@
-// U-CL-PROP-MEDIA (the developer's auto-fit rule, 21 Dec): one walk over a page's drawn tree -- a word wider than its box (no ellipsis asked)
-// is clipped; a one-word control with no side room is tight; words in the flow out of the drawn box round them spill; two in-flow controls
-// side by side that cover each other overlap. Each finding names the element, its words and its rects.
+// LayoutFit: the auto-fit walk over a drawn page tree.
+// U-CL-PROP-MEDIA (21 Dec): a word wider than its box is clipped (unless an ellipsis or an end fade is asked); a one-word control with no side room is tight; words out of the
+// drawn box round them spill; two in-flow controls side by side overlap; OutOf: a part past the drawn box it sits in. Each finding names the element, its words, its rects.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -17,6 +17,16 @@ namespace TileStories.Tests
         {
             var found = new List<string>();
             Walk(root, found);
+            return found;
+        }
+
+        public static List<string> OutOf(VisualElement part, VisualElement box)
+        {
+            var found = new List<string>();
+            if (part == null || box == null || !Shown(part)) return found;
+            Rect p = part.worldBound, b = box.worldBound;
+            if (p.xMin < b.xMin - Slack || p.xMax > b.xMax + Slack || p.yMin < b.yMin - Slack || p.yMax > b.yMax + Slack)
+                found.Add("out: " + Name(part) + " " + p + " past " + Name(box) + " " + b);
             return found;
         }
 
@@ -51,11 +61,17 @@ namespace TileStories.Tests
         {
             need = 0f;
             var s = t.resolvedStyle;
-            if (string.IsNullOrWhiteSpace(t.text) || s.textOverflow == TextOverflow.Ellipsis) return false;
+            if (string.IsNullOrWhiteSpace(t.text) || s.textOverflow == TextOverflow.Ellipsis || Faded(t.text)) return false;
             var parts = s.whiteSpace == WhiteSpace.NoWrap ? new[] { t.text } : t.text.Split(' ', '\n');
             foreach (string part in parts.Where(p => p.Trim() != ""))
                 need = Mathf.Max(need, t.MeasureTextSize(part, 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).x);
             return need > t.contentRect.width + Slack;
+        }
+
+        private static bool Faded(string markup)
+        {
+            var alphas = TsField.AlphasOf(markup);
+            return alphas.Length > 0 && alphas[alphas.Length - 1] < 0.5f;
         }
 
         private static bool Tight(VisualElement control, out string why)
