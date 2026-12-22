@@ -1,0 +1,2 @@
+- 15:50 · 32 prints + 5 zooms, page wc2b_world.html, sheet done; round_check: my rows ok, 3 open from another builder's .cs (U-SET1/Card) · next: report · sheet: TestEvidence/rounds/U-WC2-STUDY2/sheet.jpg
+- 15:00 · clean copy of HEAD built (C:/wc2b, port 8672); scenes b1-b5 written (wc2b/inject2.js, scenes.js) · next: first prints, self-review, page · sheet: TestEvidence/rounds/U-WC2-STUDY2/sheet.jpg (pending)

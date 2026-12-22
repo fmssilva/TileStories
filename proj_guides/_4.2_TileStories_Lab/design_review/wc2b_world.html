@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>WC2b · O que os comentários reabriram: chevrons, seta, barra, pergunta</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1240px;margin:0 auto;padding:24px}
+h1{font-size:27px;margin:20px 0 4px}h2{margin:34px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px;font-size:21px}h3{margin:18px 0 6px;font-size:16px}
+.lead{color:#5a5246}
+.strip{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0;width:186px}figure img{width:186px;border-radius:12px;display:block;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+figure.z,figure.z img{width:140px}
+figcaption{font-size:12.5px;color:#3e382f;margin-top:4px;line-height:1.3}
+.rec{display:inline-block;background:#1f6f43;color:#fff;font:700 11px/1 system-ui;padding:3px 6px;border-radius:5px;margin-right:4px;vertical-align:1px}
+.new{display:inline-block;background:#b5651d;color:#fff;font:700 11px/1 system-ui;padding:3px 6px;border-radius:5px;vertical-align:1px}
+.ver{background:#fff8e6;border-left:4px solid #e0a82e;border-radius:8px;padding:6px 12px;margin:8px 0;font-size:14px}
+.dec li{margin:3px 0}
+ul{margin:6px 0 6px 20px;padding:0}
+.tree{font:13px/1.5 Consolas,monospace;white-space:pre;background:#fff;border-radius:10px;padding:12px 14px;overflow:auto}
+.tree .n{color:#1f6f43;font-weight:700}.tree .c{color:#b5651d;font-weight:700}.tree .x{color:#a11;text-decoration:line-through}
+.why{color:#6b6255;font-size:13px}
+</style></head><body><main>
+
+<h1>WC2b · O que os comentários reabriram: chevrons, seta, barra, pergunta</h1>
+<p class="lead">Só os 5 pontos que os teus comentários de 22 Dez reabriram (<code>_world-container.md</code> §20); o resto da <a href="wc2_world.html">folha U-WC2-STUDY</a> fica decidido. Com isto a pele (U-WC2-7) pode ser construída. ~6 min. Telemóvel vertical, Premium claro; os 4 looks só no 1 e no 5. O Lab já constrói com o HEAD (U-LAB-CATCHUP); o que ainda difere do Unity está em <code>TestEvidence/rounds/U-LAB-CATCHUP/left.md</code> (o vidro e o traço do Playful, a barra de cima): serve para maquetas. <span class="new">kit novo</span> = o que entra no kit primeiro.</p>
+
+<h2>1 · Sítio fora do ecrã · Versão recomendada</h2>
+<ul>
+<li>Tudo junto: a peça encosta ao lado do ecrã mais perto do sítio · um chevron desse lado com o <b>ícone de telemóvel</b> («vira o telemóvel para aqui») · o brilho suave da borda · pulsar lento.</li>
+<li>Com 2 peças: cada chevron cola à borda da <b>sua</b> peça (à altura dela), não ao meio do ecrã.</li>
+<li><span class="new">kit novo</span> <b>EdgeIndicatorView › opção Ícone</b> (nenhum · telemóvel · pessoa) e <b>Âncora</b> (ecrã · peça): o chevron de hoje + um disco com o ícone no mesmo prato escuro; o chevron fica do lado de fora, o ícone do lado de dentro.</li>
+<li>Pulsar: um loop lento (~1,6 s) do <code>UiMotion.Of(chevron, loop)</code> na opacidade e escala do conjunto e no brilho; Reduzir movimento = fixo.</li>
+</ul>
+<div class="ver"><b>Ver aqui:</b> o par ícone + chevron na borda da peça, e que com 2 peças cada um fica com a sua.</div>
+<div class="strip">
+<figure><img src="wc2b/b1_one_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · 1 peça: encostada à direita, telemóvel + chevron + brilho</figcaption></figure>
+<figure><img src="wc2b/b1_two.jpg"><figcaption>b · 2 peças: cada chevron na borda da sua</figcaption></figure>
+<figure class="z"><img src="wc2b/zoom_b1_pl.jpg"><figcaption>zoom · Premium claro</figcaption></figure>
+<figure class="z"><img src="wc2b/zoom_b1_yd.jpg"><figcaption>zoom · Playful escuro</figcaption></figure>
+</div>
+<h3>O pulsar (3 quadros, loop lento)</h3>
+<div class="strip">
+<figure><img src="wc2b/b1_p1.jpg"><figcaption>baixo (45 %)</figcaption></figure>
+<figure><img src="wc2b/b1_p2.jpg"><figcaption>alto (100 %, escala 1,1)</figcaption></figure>
+<figure><img src="wc2b/b1_p3.jpg"><figcaption>baixo outra vez</figcaption></figure>
+</div>
+<h3>Os 4 looks (a)</h3>
+<div class="strip">
+<figure><img src="wc2b/b1_one_pl.jpg"><figcaption>Premium claro</figcaption></figure>
+<figure><img src="wc2b/b1_one_pd.jpg"><figcaption>Premium escuro</figcaption></figure>
+<figure><img src="wc2b/b1_one_yl.jpg"><figcaption>Playful claro</figcaption></figure>
+<figure><img src="wc2b/b1_one_yd.jpg"><figcaption>Playful escuro</figcaption></figure>
+</div>
+<h3>Opções também analisadas</h3>
+<div class="strip">
+<figure><img src="wc2b/b1_one_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · ícone + chevron na borda da peça</figcaption></figure>
+<figure><img src="wc2b/b1_optB.jpg"><figcaption>Opção B · o chevron de hoje, sem ícone, no ecrã <span class="why">— não diz «vira o telemóvel» nem se distingue do «anda»</span></figcaption></figure>
+<figure><img src="wc2b/b1_optC.jpg"><figcaption>Opção C · 2 peças, chevrons no meio das bordas do ecrã <span class="why">— não se sabe de que peça é cada um</span></figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3>
+<ul class="dec">
+<li>Chevron do sítio fora do ecrã → <b>Recomendado: A, ícone de telemóvel + chevron colado à peça</b> (diz o gesto e a peça).</li>
+<li>Pulsar → <b>Recomendado: loop lento ~1,6 s do UiMotion</b>, fixo com Reduzir movimento.</li>
+</ul>
+
+<h2>2 · Posição do visitante · Versão recomendada</h2>
+<ul>
+<li>O mesmo par, com o <b>ícone de pessoa</b> («anda para aqui»): para trás = em baixo, a apontar para baixo · mais perto = em cima · de lado = na borda desse lado.</li>
+<li>Telemóvel e pessoa no mesmo lado: em fila, separados (o telemóvel à altura da peça, a pessoa por baixo); nunca se tapam.</li>
+<li>Uma etiqueta curta (<code>TsNotice</code> toast: «Step back», «Walk this way») de vez em quando, ao lado do par; o resto do tempo só o ícone.</li>
+<li>A primeira vez, o Azu explica a pessoa num passo do tour (balão); depois nunca mais.</li>
+</ul>
+<div class="ver"><b>Ver aqui:</b> que o par «pessoa» se lê sem texto, e o telemóvel + a pessoa juntos sem se taparem.</div>
+<div class="strip">
+<figure><img src="wc2b/b2_both_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · os dois juntos, à direita, com etiqueta</figcaption></figure>
+<figure><img src="wc2b/b2_back.jpg"><figcaption>b · «Step back»: a peça não cabe</figcaption></figure>
+<figure><img src="wc2b/b2_closer.jpg"><figcaption>c · «Come closer» (sem etiqueta: só o par)</figcaption></figure>
+<figure><img src="wc2b/b2_left.jpg"><figcaption>d · «A step to the left»</figcaption></figure>
+<figure><img src="wc2b/b2_tour.jpg"><figcaption>e · 1.ª vez: o Azu explica (tour)</figcaption></figure>
+<figure class="z"><img src="wc2b/zoom_b2_pl.jpg"><figcaption>zoom · os dois juntos</figcaption></figure>
+</div>
+<h3>Os 4 looks (a)</h3>
+<div class="strip">
+<figure><img src="wc2b/b2_both_pl.jpg"><figcaption>Premium claro</figcaption></figure>
+<figure><img src="wc2b/b2_both_pd.jpg"><figcaption>Premium escuro</figcaption></figure>
+<figure><img src="wc2b/b2_both_yl.jpg"><figcaption>Playful claro</figcaption></figure>
+<figure><img src="wc2b/b2_both_yd.jpg"><figcaption>Playful escuro</figcaption></figure>
+</div>
+<h3>Opções também analisadas</h3>
+<div class="strip">
+<figure><img src="wc2b/b2_both_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · par pessoa + chevron, etiqueta às vezes</figcaption></figure>
+<figure><img src="wc2/s4a_back.jpg"><figcaption>Opção B · a pílula de texto sob a cabeça (STUDY) <span class="why">— texto sempre; não aponta para onde ir</span></figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3>
+<ul class="dec">
+<li>Sinal de posição → <b>Recomendado: A, o mesmo chevron com ícone de pessoa</b> (um só modelo para «vira» e «anda»).</li>
+<li>Etiqueta → <b>Recomendado: na 1.ª vez em cada lugar e depois de 8 s sem o visitante se mexer</b>; some ao cumprir.</li>
+<li>Os dois no mesmo lado → <b>Recomendado: em fila, telemóvel à altura da peça, pessoa a 1 chevron e meio de distância</b>.</li>
+</ul>
+
+<h2>3 · A seta (só quando é o visitante a levar a peça) · Versão recomendada</h2>
+<ul>
+<li>Sítio no ecrã + a peça a voar sozinha: sem seta (decidido). A seta só aparece com o dedo na peça (arrastar, jogo).</li>
+<li>Seta «3D» suave: uma fita que engrossa para a ponta, dourada translúcida (~60 %), uma aresta clara ao meio e uma sombra mole na parede; ponta larga no contorno do sítio.</li>
+<li><span class="new">kit novo</span> faz parte do <b>TsSnapAid</b> (contorno + seta), já previsto na STUDY; um token de opacidade da seta no nível 2.</li>
+</ul>
+<div class="ver"><b>Ver aqui:</b> a seta suave vs a pontilhada de hoje, com o dedo na peça.</div>
+<div class="strip">
+<figure><img src="wc2b/b3_soft.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · seta 3D suave, translúcida</figcaption></figure>
+<figure><img src="wc2b/b3_solid.jpg"><figcaption>Opção B · a mesma, opaca <span class="why">— tapa a parede por baixo; pesa mais que a peça</span></figcaption></figure>
+<figure><img src="wc2b/b3_beads.jpg"><figcaption>Opção C · 3 chevrons do tour <span class="why">— confunde-se com o chevron de borda do bloco 1</span></figcaption></figure>
+<figure><img src="wc2b/b3_today.jpg"><figcaption>Hoje · pontilhada <span class="why">— fina, some no azulejo</span></figcaption></figure>
+<figure class="z"><img src="wc2b/zoom_b3_soft.jpg"><figcaption>zoom · A</figcaption></figure>
+<figure class="z"><img src="wc2b/zoom_b3_today.jpg"><figcaption>zoom · hoje</figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3>
+<ul class="dec"><li>Seta → <b>Recomendado: A, fita 3D suave a ~60 %</b>; some ao encaixar.</li></ul>
+
+<h2>4 · Barra de comandos no mundo · Versão recomendada</h2>
+<ul>
+<li>Sempre ligada à peça, centrada na base. Largura = a da peça, presa entre o <b>mínimo</b> (os botões cabem para o dedo: n × 44 + folgas; 4 botões = 204) e <b>90 % do ecrã</b>.</li>
+<li>Base fora do que se vê (por baixo da doca ou do ecrã) → a barra sobe para dentro da peça, cápsula inteira.</li>
+<li>Peça junto a uma borda → a barra fica no ecrã (desliza para dentro, continua debaixo da peça).</li>
+<li>É o <code>TsCommandRows</code> (Form: tab) com uma regra de largura: <span class="new">kit novo</span> <b>opção Largura: a do pai</b> (mín. = botões, máx. 90 %); a regra pura vive no contentor (<code>WorldBarRule</code>), a peça só a pinta.</li>
+</ul>
+<div class="ver"><b>Ver aqui:</b> a barra nas 4 situações; a linha tracejada mede a largura.</div>
+<div class="strip">
+<figure><img src="wc2b/b4_normal.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · peça normal: = a peça</figcaption></figure>
+<figure><img src="wc2b/b4_tiny.jpg"><figcaption>b · peça minúscula: o mínimo</figcaption></figure>
+<figure><img src="wc2b/b4_huge.jpg"><figcaption>c · peça enorme: 90 %, sobe para dentro</figcaption></figure>
+<figure><img src="wc2b/b4_edge.jpg"><figcaption>d · peça junto à borda: fica no ecrã</figcaption></figure>
+<figure><img src="wc2/p3_photo_pl.jpg"><figcaption>Hoje (STUDY) · largura dos botões <span class="why">— não acompanha a peça</span></figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3>
+<ul class="dec">
+<li>Botões na barra larga → <b>Recomendado: espalhados por igual</b> (não juntos ao meio), para a barra ler-se como a base da peça.</li>
+<li>Base fora → <b>Recomendado: cápsula dentro da peça, 10 pt acima do que se vê</b>.</li>
+</ul>
+
+<h2>5 · Parede perdida: a pergunta · Versão recomendada</h2>
+<ul>
+<li>Nada se esvai antes: a peça fica normal no ecrã. A pergunta só aparece quando o rastreio se perde mesmo (o Immersal já não sabe onde está).</li>
+<li><code>TsNotice</code> banner empilhado (decidido na STUDY) com um ícone em cada botão: [<b>See it on screen</b>] (ícone «no ecrã», tonal) · [<b>Continue on the wall</b>] (ícone «na parede», principal).</li>
+<li>Palavras novas, porque já não é «não estás a apontar»: «We lost the wall.» / «Point at the wall to find it again, or see it all on screen.»</li>
+</ul>
+<div class="ver"><b>Ver aqui:</b> os ícones nos dois botões, nos 4 looks; a peça inteira por trás.</div>
+<div class="strip">
+<figure><img src="wc2b/b5_question_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>Premium claro</figcaption></figure>
+<figure><img src="wc2b/b5_question_pd.jpg"><figcaption>Premium escuro</figcaption></figure>
+<figure><img src="wc2b/b5_question_yl.jpg"><figcaption>Playful claro</figcaption></figure>
+<figure><img src="wc2b/b5_question_yd.jpg"><figcaption>Playful escuro</figcaption></figure>
+</div>
+<h3>Opções também analisadas</h3>
+<div class="strip">
+<figure><img src="wc2b/b5_question_pl.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · empilhado, ícone à esquerda das palavras</figcaption></figure>
+<figure><img src="wc2b/b5_optB.jpg"><figcaption>Opção B · dois mosaicos lado a lado, ícone em cima <span class="why">— «Continue on the wall» já enche o mosaico em M (em L parte); o dobro da altura</span></figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3>
+<ul class="dec">
+<li>Forma → <b>Recomendado: A, empilhado com ícones</b>.</li>
+<li>Palavras → <b>Recomendado: «We lost the wall.» / «Point at the wall to find it again, or see it all on screen.»</b> (o texto do MD-234 falava de apontar para fora, que já não pergunta nada).</li>
+<li>Rótulos nos botões → <b>Recomendado: sim, é uma escolha de dois que os ícones sozinhos não dizem</b>; entra em kit.md «Labels by opt-in» (pergunta ao Architect).</li>
+</ul>
+
+<h1>Maqueta final integrada</h1>
+<p class="lead">Pela ordem de uma visita: o sítio fora do ecrã, o visitante a pôr-se, a levar a peça com a seta, a página com a barra, a parede perdida.</p>
+<div class="strip">
+<figure><img src="wc2b/b1_one_pl.jpg"><figcaption>sítio fora do ecrã</figcaption></figure>
+<figure><img src="wc2b/b2_both_pl.jpg"><figcaption>vira + anda</figcaption></figure>
+<figure><img src="wc2b/b3_soft.jpg"><figcaption>a levar a peça: seta suave</figcaption></figure>
+<figure><img src="wc2b/b4_normal.jpg"><figcaption>página no mundo: barra = a peça</figcaption></figure>
+<figure><img src="wc2b/b5_question_pl.jpg"><figcaption>parede perdida: a pergunta</figcaption></figure>
+</div>
+
+<h1>No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Zero trabalho por omissão; cada escolha desta folha tem uma linha, editada no sítio. Mudar o ícone do chevron: 1.2.5 › Edge indicator › Icon (2 cliques).</li>
+<li>1.2.8 «Off the wall»: saem Fade e Ask after 4 s; fica «Ask when tracking is lost» + Once per place.</li>
+<li>1.2.8 «Visitor position»: + Label (first time · after 8 s still) e «Azu explains the first time» (liga o passo do tour do 7 Guide).</li>
+</ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">▸ 0 Editor tools
+▾ 1 App
+  ▸ 1.1 Profiles
+  ▾ 1.2 Styles
+    ▸ 1.2.1 Base · 1.2.2 Level 1 · Surfaces · 1.2.3 Level 2 · Lines and light <span class="n">+ Arrow opacity (60 %)</span> · 1.2.4 Level 3 · Elements
+    ▾ 1.2.5 Level 4 · Components
+        Edge indicator   <span class="n">+ Icon: none · phone · person</span>   <span class="n">+ Anchor: screen · piece</span>   <span class="c">~ Pulse: slow loop (1.6 s)</span>
+        TsSnapAid        <span class="c">~ Arrow: soft 3D (default) · dotted</span>
+        TsCommandRows    <span class="c">~ Form: tab › </span><span class="n">+ Width: the parent's (min = buttons, max 90 %)</span>
+        Toast and banner <span class="c">~ a notice's two choices: + an icon each</span>
+    ▸ 1.2.6 Level 5 · Pages and templates · 1.2.7 Effects and motion
+    ▾ 1.2.8 In the world
+        Placing hints     <span class="c">~ Arrow only when the visitor carries the piece</span>
+        Off the wall      <span class="x">Fade 1 s</span> <span class="x">Ask after 4 s</span>  <span class="n">+ Ask when tracking is lost</span> · Once per place ▶
+        Visitor position  Fills 50 % · <span class="n">+ Label: first time · after 8 s still</span> · <span class="n">+ Azu explains the first time</span> ▶
+    ▸ 1.2.9 Media kit · 1.2.10 Lab tools
+  ▸ 1.3 … 1.9
+▾ 7 Guide            (<span class="n">+ tour step «the walker»</span>)
+▾ 8 Languages &amp; Terms (8.2 Terms <span class="n">+ We lost the wall · Point at the wall to find it again… · Walk this way</span> <span class="x">You're not pointing at the wall</span>)</div>
+
+<h1>Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Regras puras no contentor: <code>EdgeGuideRule</code> ganha a âncora (o lado da peça) e um 2.º sinal (pessoa, da <code>StandingRule</code>) com a ordem «telemóvel à altura da peça, pessoa por baixo»; <code>WorldBarRule</code> (novo) dá a largura e o «sobe para dentro».</li>
+<li>Por frame: <code>WorldLayer</code> → <code>PlaceWorldGroup</code> → <code>EdgeGuideRule</code>/<code>StandingRule</code>/<code>WorldBarRule</code> → a peça do kit só pinta. <code>WallViewRule</code> perde o «fora ≥ 1 s» e pergunta só com o rastreio perdido.</li>
+</ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+  Album/ AppShell/ Card/ DevTools/ Feedback/ Find/ Games/ Geo/ Guide/ Media/ PoiEditor/ Routes/ SharedPlay/ Stories/ TestKit/ WallTime/
+  Services/Runtime/Ui/Components/
+    Balloon/ Buttons/ Chips/ Controls/ Fields/ Icons/ Lists/ Media/ Mini/ Nav/ Show/ Surfaces/ Talk/ Timeline/ Type/
+    Edge/EdgeIndicatorView.cs     <span class="c">~ Icon (phone/person) · Anchor (screen/piece) · slow pulse via UiMotion.Of</span>
+    Messages/                     <span class="c">~ a notice's two choices carry an icon</span>
+    Page/TsCommandRows.cs         <span class="c">~ Form tab: Width = the parent's, clamped</span>
+    <span class="n">+ Snap/TsSnapAid.cs</span>             (STUDY) <span class="c">~ the soft 3D arrow</span>
+  Wall/Runtime/Rules/
+    World/EdgeGuideRule.cs        <span class="c">~ anchor to the piece; two signals on one side, apart</span>
+    World/ <span class="n">+ WorldBarRule.cs</span>         (width = piece, [min, 90 %], inside when the base is hidden)
+    Session/ <span class="n">+ StandingRule.cs</span>       (STUDY) <span class="c">~ the person signal + the label's timing</span>
+lab_src/src/   (Lab: no build now; the study is page-only: design_review/wc2b/)</div>
+
+<h1>Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li><b>framework</b> (as regras: 1,6 s, 90 %, 44 pt por botão, 8 s) → <b>app</b> <code>app/world.json</code> (1.2.8 escreve) → <b>parede</b> <code>world.json</code> (só o que muda). Os looks (ícone, âncora, seta, largura) são do kit: <code>app/design.json</code> (1.2.5).</li>
+<li>Visitante: só sessão (a etiqueta já vista, o tour do «walker» já visto passa pelo dono das settings, U-SET1).</li>
+</ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Assets/Apps/LivingRoom/Data/
+  app/world.json     <span class="c">~ off_wall {</span><span class="x">fade_s, question_s</span><span class="c">, ask_on_lost, once_per_place}</span>
+                     <span class="c">~ standing {fill, hold_s, </span><span class="n">label_after_s: 8, azu_first: true</span><span class="c">}</span>
+  app/design.json    <span class="c">~ components › edge {icon, anchor, pulse_s} · snapAid {arrow: soft|dotted} · commands {tab_width: parent}</span>
+  world.json         <span class="c">~ the same shape, only what this wall changes</span></div>
+
+<h1>O que construir (Lab) · Caminho Unity</h1>
+<ul>
+<li><b>Lab:</b> nada (página só de maquetas; cenas em <code>design_review/wc2b/</code>: inject2.js, scenes.js, capture.js, sobre o <code>wc2/inject.js</code>).</li>
+<li><b>Unity:</b> WC2-2 pousar (a seta suave no <code>TsSnapAid</code>) · WC2-3 vista da parede (pergunta só com o rastreio perdido, ícones, palavras novas) · WC2-5 posição (par pessoa, etiqueta, passo do tour) · WC2-7 pele (Ícone/Âncora/pulsar no <code>EdgeIndicatorView</code>, largura do <code>TsCommandRows</code>) · U-MD10 a barra no mundo.</li>
+<li><b>Depois da aprovação, atualizar:</b> <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code>, e a estrutura Unity no <code>_6.0_Unity_Implementation_Plan.md</code> / plano do bloco; §20 do <code>_world-container.md</code> recebe as escolhas.</li>
+</ul>
+</main></body></html>
