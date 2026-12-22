@@ -8,7 +8,7 @@ Model: Opus, medium
 Goal: the world hierarchy (wall › zone (data) › place › piece) as one skeleton: `PlaceWorldGroup` + pure `PlaceGroupRule` decide what shows in each place state; `WorldLayer.Hold/Place` makes the wall inert while a piece is handled; `WorldBudgetRule` caps pieces at once; `IWorldStage` lets Services-side parts reach it; a guard stops any client from placing world UI itself.
 Replaces: D8 (moved), any client-side world-space placing found by the guard (baseline them honestly, each with its owner round).
 Out: placing aids (U-WC2-2), wall view and off-wall question (U-WC2-3), flight/printer (U-WC2-4), visitor position (U-WC2-5), Editor «Match 3 points» (U-WC2-6), skin (U-WC2-7). No new look: kit parts and tokens as they are.
-Look: n/a (no new look; demo scene prints only)
+Look: `domains/app-tab/_app-tab.md` «Regras de todos os ecrãs» (no new look; demo scene prints only)
 
 ## Pack
 - Plan: `TestEvidence/rounds/U-WC2-REPLAN/plan.md` (whole; §1 kit map, §2 skeleton map + guards, §3 U-WC2-1, §5 risks).
