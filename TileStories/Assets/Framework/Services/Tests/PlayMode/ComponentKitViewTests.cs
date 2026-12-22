@@ -59,6 +59,8 @@ namespace TileStories.Tests
             public TsIllustration Azulejo, Effect, CameraOff;
             public TsStatusDot Stop, Event;
             public TsProgress Time;
+            public TsDots DotsPill;
+            public VisualElement Picture;
             public readonly Dictionary<string, VisualElement> Mats = new();
             public int Taps;
             public override string ToString() => Style + " " + Mode;
@@ -206,6 +208,11 @@ namespace TileStories.Tests
                 new TsProgress.Span(222f, 98f, false, 0f, "3 The quake"),
             }, true);
             l.Time.ShowKnob(147f);
+            l.Picture = new VisualElement { name = "picture" };
+            l.Picture.style.height = 60f;
+            l.Picture.style.alignItems = Align.FlexStart;
+            l.DotsPill = new TsDots(6, 3, "round") { Pill = true, Upto = true, name = "dots-pill" };
+            l.Picture.Add(l.DotsPill);
             foreach (string kind in TsMaterial.Kinds)
             {
                 var piece = new VisualElement { name = "mat-" + kind };
@@ -215,7 +222,7 @@ namespace TileStories.Tests
             }
             foreach (var e in new VisualElement[] { l.List, l.HillBox, l.Mats["balloon"], l.Mats["frame"], l.SubRow, l.Seg, l.SegList, l.SegPlain, l.SegCompact, l.Scan, l.Slider, l.Bar, l.Segments, l.Over, l.Fits, l.BubbleDown,
                          sheetBox, l.Media, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark, l.IconTheme, l.IconLocal,
-                         l.TileRow, l.Compare, l.Transport, l.Azulejo, l.Effect, l.CameraOff, l.Stop, l.Event, l.Time })
+                         l.TileRow, l.Compare, l.Transport, l.Azulejo, l.Effect, l.CameraOff, l.Stop, l.Event, l.Time, l.Picture })
             {
                 e.style.flexShrink = 0f;
                 root.Add(e);
@@ -585,6 +592,43 @@ namespace TileStories.Tests
                 Assert.Greater(volume.LayerCount, 0, $"{l}: the raised shadow draws");
             }
         }
+
+        [Test]
+        public void DotsPill_OverAPicture_TheBrushKeepsToTheEdge_EveryDotAtTheMarksFloorOnLightAndDark()
+        {
+            const float MarksFloor = 3f;
+            foreach (var l in _looks)
+            {
+                var pill = l.DotsPill;
+                Assert.AreEqual(SurfaceDepth.Raised, TsSurface.DepthOf(pill), $"{l}: the pill is the level-1 glass");
+                var face = Ground(pill);
+                Assert.Greater(face.a, 0.5f, $"{l}: the pill draws its face, the picture never bare under the dots (U-KIT-FIX-D)");
+                var dots = pill.Query(className: TsDots.Block + "__dot").ToList();
+                Assert.AreEqual(6, dots.Count, $"{l}: six dots");
+                var hand = Hand(pill);
+                if (l.Style == "playful") Assert.IsNotNull(hand, $"{l}: AT-275 the fine brush on the pill");
+                if (hand != null)
+                    foreach (var poly in HandShapeRule.Build(hand).Polys)
+                        foreach (var p in poly.Points)
+                            foreach (var dot in dots)
+                                Assert.IsFalse(dot.layout.Contains(p), $"{l}: the brush crosses dot {dots.IndexOf(dot)} at {p} (dot {dot.layout})");
+                foreach (var picture in new[] { Color.white, Color.black })
+                {
+                    var under = Over(face, picture);
+                    foreach (var dot in dots)
+                    {
+                        bool lit = dot.ClassListContains(TsDots.Block + "__dot--now");
+                        var ink = lit ? dot.resolvedStyle.backgroundColor : dot.resolvedStyle.borderTopColor;
+                        if (!lit) Assert.Greater(dot.resolvedStyle.borderTopWidth, 0f, $"{l}: an unlit dot draws its ring");
+                        float ratio = UIAccessibility.ContrastRatio(Over(ink, under), under);
+                        Assert.GreaterOrEqual(ratio, MarksFloor, $"{l}: dot {dots.IndexOf(dot)} ({(lit ? "lit" : "ring")}) on the pill over a {(picture == Color.white ? "light" : "dark")} picture: {ratio:0.0}:1 (AT-264 marks 3:1)");
+                    }
+                }
+            }
+        }
+
+        private static Color Over(Color top, Color under) => new Color(
+            Mathf.Lerp(under.r, top.r, top.a), Mathf.Lerp(under.g, top.g, top.a), Mathf.Lerp(under.b, top.b, top.a), 1f);
 
         private static Color Ground(VisualElement part) => VolumeFace(part) ?? (Hand(part) is { } hand && hand.Face.a > 0f ? hand.Face : part.resolvedStyle.backgroundColor);
 

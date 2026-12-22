@@ -6,7 +6,8 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Editor.Tests
 {
-    // AT-261: the big kit components are built from the base ones (TsSurface, TsPanel, TsIconButton, TsAvatarButton, TsHalo, TsBadge, the one period key).
+    // AT-261: the big kit components are built from the base ones.
+    // TsSurface, TsPanel, TsIconButton, TsAvatarButton, TsHalo, TsBadge, the one period key.
     [Category("Services")]
     public class KitCompositionTests
     {
@@ -94,12 +95,13 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheDots_PillIsAGlassSurface()
+        public void TheDots_PillIsTheLevelOneGlass()
         {
             var dots = new TsDots(4, 0) { Pill = true };
-            Assert.AreEqual("glass", TsSurface.KindOf(dots), "the pill wears the glass surface");
+            Assert.AreEqual(SurfaceDepth.Raised, TsSurface.DepthOf(dots), "U-KIT-FIX-D: the pill wears the level-1 glass (raised n1), its face drawn in every look");
+            Assert.AreEqual("", TsSurface.KindOf(dots), "no old hand surface (its Playful brush drew no face)");
             dots.Pill = false;
-            Assert.IsTrue(dots.ClassListContains(TsSurface.Block + "--off"), "no pill: no face");
+            Assert.IsFalse(TsSurface.Worn(dots), "no pill: no face");
         }
 
         [Test]

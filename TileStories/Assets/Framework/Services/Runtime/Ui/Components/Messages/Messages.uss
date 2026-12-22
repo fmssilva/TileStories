@@ -57,14 +57,7 @@
 .ts-dots--pill > .ts-dots__count { color: var(--ts-ink); }
 .ts-dots--on-scrim > .ts-dots__dot { opacity: var(--ts-alpha-faint); background-color: var(--ts-on-scrim); }
 .ts-dots--on-scrim > .ts-dots__dot--now { opacity: 1; background-color: var(--ts-on-scrim); }
-.ts-dots--pill {
-    padding: var(--ts-space-2) var(--ts-space-3);
-    border-top-left-radius: var(--ts-pill-radius);
-    border-top-right-radius: var(--ts-pill-radius);
-    border-bottom-left-radius: var(--ts-pill-radius);
-    border-bottom-right-radius: var(--ts-pill-radius);
-}
-.ts-style-balloons .ts-dots--pill > .ts-frame { --hand: "pill"; }
+.ts-dots--pill { padding: var(--ts-space-2) var(--ts-space-3); }
 
 .ts-status-dot {
     flex-shrink: 0;

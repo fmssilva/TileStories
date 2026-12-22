@@ -1,10 +1,10 @@
 # Context: U-KIT-FIX-D (generated: `python tools/ctx.py --round U-KIT-FIX-D`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Media/Runtime/Page": "3fc4dc413e9c", "card:code:TileStories/Assets/Framework/Media/Runtime/Playback": "75d6c8770d72", "card:code:TileStories/Assets/Framework/Media/Runtime/Rules": "0036c7291be4", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components": "2c3ffce75b90", "card:data:app.media": "df8a61639212", "card:data:media-kit": "9d8c57bee605", "card:data:place": "c5232d7f9d73", "card:ed:1.2.9": "dc544debf0e3", "card:ed:3.1.8": "2751c1a1e635", "card:ed:3.3.4": "ea07a0f3add2", "card:kit parts": "97bcc6ce411d", "pack": "ef0033f40ed6", "proj_guides/domains/media/_media.md#1": "f12c9e8d88b2"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Media/Runtime/Page": "3fc4dc413e9c", "card:code:TileStories/Assets/Framework/Media/Runtime/Playback": "75d6c8770d72", "card:code:TileStories/Assets/Framework/Media/Runtime/Rules": "0036c7291be4", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components": "2c3ffce75b90", "card:data:app.media": "df8a61639212", "card:data:media-kit": "9d8c57bee605", "card:data:place": "c5232d7f9d73", "card:ed:1.2.9": "dc544debf0e3", "card:ed:3.1.8": "2751c1a1e635", "card:ed:3.3.4": "ea07a0f3add2", "card:kit parts": "b7815138b4e3", "pack": "ef0033f40ed6", "proj_guides/domains/media/_media.md#1": "f12c9e8d88b2"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/media/_media.md S1.
 - Owners named: 23; names that resolve to nothing: 0.
-- Bytes per card: L0 4937, rules 1456, L1 Media 4501, kit 3957, app-tab rules 2585, code:Framework/Media/Runtime/Page 587 CUT from 623, code:Framework/Services/Runtime/Ui/Components 548 CUT from 2495, code:Framework/Media/Runtime/Playback 413, code:Framework/Media/Runtime/Rules 576 CUT from 612, kit parts 551 CUT from 2300, data:app.media 508, data:media-kit 517, data:place 683, ed:1.2.9 564 CUT from 3724, ed:3.1.8 589 CUT from 4114, ed:3.3.4 516 CUT from 758, kit parts in Paths 527 CUT from 2957, test fixtures 290 CUT from 1110, planned 130
+- Bytes per card: L0 4937, rules 1456, L1 Media 4501, kit 3930, app-tab rules 2585, code:Framework/Media/Runtime/Page 587 CUT from 623, code:Framework/Services/Runtime/Ui/Components 548 CUT from 2495, code:Framework/Media/Runtime/Playback 413, code:Framework/Media/Runtime/Rules 576 CUT from 612, kit parts 534 CUT from 2225, data:app.media 508, data:media-kit 517, data:place 683, ed:1.2.9 564 CUT from 3724, ed:3.1.8 589 CUT from 4114, ed:3.3.4 516 CUT from 758, kit parts in Paths 527 CUT from 2957, test fixtures 290 CUT from 1110, planned 130
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -135,7 +135,7 @@ the media of a place and of the wall: the record (picture, video, audio, 3D, 360
 - TsDemoArc -- The demo ring's dashed arc: the turn path drawn...
 - TsDemoHand -- The App tab's "Demo hand" (1.2.7, DC-218): one layer...
 - TsDemoRing -- The Demo hand's drag form (MD-156): a 40 pt...
-- TsDots -- Progress as dots (the Lab's components/messages.js "progress", form dots),...
+- TsDots -- Progress as dots, the kit's one dots part (U-CL...
 - TsEmptyState -- States > Empty: a target not there yet, with...
 - TsFilterPanel -- The Filters panel (KIT-U4A, D2; Media mockup panel): an...
 - TsIllustration -- The kit's pictures: the empty state's azulejo grid, an...
@@ -215,11 +215,12 @@ Media's pure rules (no Unity objects, EditMode-testable): playback, frames, comm
 # L2 design: the pack's kit parts (kit.md rows)
 
 - TsDots: file ``Ui/Components/Messages/TsDots.cs`` . block .ts-dots
-- Progress as dots (the Lab's components/messages.js "progress", form dots), the kit's one dots part (U-CL K5): Steps = one short
+- Progress as dots, the kit's one dots part (U-CL K5).
 - TsEmptyState: file ``Ui/Components/Page/TsEmptyState.cs`` . block .ts-empty
 - States > Empty: a target not there yet, with its own picture.
 - TsField: file ``Ui/Components/Fields/TsField.cs`` . block .ts-field
-- (cut: 11 more lines over this card's 600 bytes; in full: `ctx.py --level L2 kit:<Part>`)
+- The Text field, search box and Field button of the kit.
+- (cut: 10 more lines over this card's 600 bytes; in full: `ctx.py --level L2 kit:<Part>`)
 
 # L2 data: app.media = `Apps/<Wall>/Data/app/media.json` (record AppMediaDocument; owner Media; scope App) > gallery.*
 
@@ -268,4 +269,4 @@ unity: MediaRecordRows (3.3.4 view, Media/Editor) . PlaceMediaSource (Media/Runt
 
 - MediaState.ColumnsPinned . prefs
 
-- Total 26107 bytes (budget 23456: one section 22000, each more 2500, + the rules block): OVER even with every card cut, the pack names too much
+- Total 26063 bytes (budget 23456: one section 22000, each more 2500, + the rules block): OVER even with every card cut, the pack names too much

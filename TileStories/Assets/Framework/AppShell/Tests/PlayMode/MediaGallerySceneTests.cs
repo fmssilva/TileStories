@@ -968,6 +968,27 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_DotsOverAPicture([Values(390, 320)] int width, [Values("pl", "pd", "yl", "yd")] string look)
+        {
+            using (new CardTestInput.FixedGameViewSize(width, width == 390 ? 844 : 693))
+            {
+                MediaPagePrints.Look((look[0] == 'p' ? "premium_" : "playful_") + (look[1] == 'l' ? "light" : "dark"));
+                yield return WithTheMockupKinds();
+                yield return OpenGallery();
+                Page.Pinch.Begin();
+                Page.Pinch.Spread(0.5f);
+                yield return CardTestInput.Settle(0.2f);
+                yield return Print("dots_" + width + "_" + look, "rounds/U-KIT-FIX-D/raw");
+                Debug.Log("[U-KIT-FIX-D] dots " + width + " " + look + ": pill " + Page.Density.worldBound);
+                Page.Pinch.Spread(1f);
+                Page.Pinch.End();
+                Media.State.Columns = 0;
+                Media.State.ColumnsPinned = false;
+                MediaPagePrints.Look("premium_light");
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Filters([Values("pl", "pd", "yl", "yd")] string look)
         {
             using (new CardTestInput.FixedGameViewSize(390, 844))

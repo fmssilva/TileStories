@@ -47,7 +47,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsDemoArc | .ts-demo-arc | `Ui/Components/Show/TsDemoArc.cs` | The demo ring's dashed arc: the turn path drawn over a 3D tile. | - | V12Page |
 | TsDemoHand* | - | `Ui/Components/Show/TsDemoHand.cs` | The App tab's «Demo hand» (1.2.7, DC-218): one layer over the whole screen that paints the guide's hand (the guidance finger, 30 x 39, | - | Marks |
 | TsDemoRing* | .ts-demo-ring | `Ui/Components/Show/TsDemoRing.cs` | The Demo hand's drag form (MD-156): a 40 pt glass ring; path DemoHandRule.Drag, looks Show.uss. | - | - |
-| TsDots* | .ts-dots | `Ui/Components/Messages/TsDots.cs` | Progress as dots (the Lab's components/messages.js "progress", form dots), the kit's one dots part (U-CL K5): Steps = one short | Count; At; Shape; Upto; Pill; OnScrim; Shapes: steps, round | Marks, Pages, V12Page |
+| TsDots* | .ts-dots | `Ui/Components/Messages/TsDots.cs` | Progress as dots, the kit's one dots part (U-CL K5). | Count; At; Shape; Upto; Pill; OnScrim; Shapes: steps, round | Marks, Pages, V12Page |
 | TsEmptyState* | .ts-empty | `Ui/Components/Page/TsEmptyState.cs` | States > Empty: a target not there yet, with its own picture. | Art | Pages |
 | TsFilterPanel | .ts-filters | `Ui/Components/Nav/TsFilterPanel.cs` | The Filters panel (KIT-U4A, D2; Media mockup panel): an eyebrow (caps, its lead rule; Titled off: none, as in the dock), then one inner box -- a head row (the ... | - | Levels |
 | TsIllustration* | .ts-illustration | `Ui/Components/Page/TsIllustration.cs` | The kit's pictures: the empty state's azulejo grid, an audio's effect disc and rings, the camera-off disc. | Kinds: azulejo, effect, camera-off | - |

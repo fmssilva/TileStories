@@ -1,0 +1,3 @@
+02:38 · header fix -> reran KitComposition 9/9, ComponentKitView 31/31, dots prints 8/8; sheet re-reviewed · next: round_check, report · TestEvidence/rounds/U-KIT-FIX-D/dots.jpg
+02:35 · fix in (TsDots pill = level-1 raised n1 glass; old hand-pill USS gone); ComponentKitViewTests 31/31 (new DotsPill test), KitCompositionTests 9/9; prints reviewed 4 looks 390/320 · next: round_check, report · TestEvidence/rounds/U-KIT-FIX-D/dots.jpg
+02:27 · ctx green, pack + FIX-C dots print read; cause: TsDots pill wears the old hand glass (Playful brush path draws no face, the picture shows through) · next: pill on the level-1 surface (raised n1), kit test, prints · -

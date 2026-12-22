@@ -1,4 +1,6 @@
-// Progress as dots (the Lab's components/messages.js "progress", form dots), the kit's one dots part (U-CL K5): Steps = one short
+// Progress as dots, the kit's one dots part (U-CL K5).
+// The Lab's components/messages.js "progress", form dots. Pill: the level-1 glass (raised n1) with its lines, so the dots
+// read on any picture and Playful's brush keeps to the pill's edge (U-KIT-FIX-D).
 using System;
 using UnityEngine.UIElements;
 
@@ -48,8 +50,8 @@ namespace TileStories.Services
             {
                 EnableInClassList(Block + "--pill", value);
                 _words.Weight = value ? "bold" : "role";
-                TsSurface.Wear(this, "glass", "s", value);
-                TsSurface.Off(this, !value);
+                if (value) TsSurface.Wear(this, SurfaceDepth.Raised, SurfaceTone.Normal, SurfaceStep.N1, "round");
+                else TsSurface.Bare(this);
             }
         }
 
