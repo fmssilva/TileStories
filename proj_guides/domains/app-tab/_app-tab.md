@@ -35,7 +35,7 @@ Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` 
   4. **Mundo:** o que vai à parede ou ao mundo passa pelo contentor no mundo (`PlaceWorldGroup`, `group.Lay`, página do item em `PagePlace.World`).
   5. **Escolhas do visitante:** chaves declaradas no `<Domínio>Registrations` e lidas pelo `AppSettings`; memória de página não é definição (vai no `PathPage`).
   6. **Editor e dados:** cada escolha do autor tem a sua linha (skill `editor-rows`); dados no esquema de `places/<id>.json` / `app/*.json`.
-  7. **Prova:** prints nos 4 looks; as guardas (`kit_lint`, `token_lint`, `settings_lint`, `MotionGateGuardTests`, a guarda do mundo) verdes. O plano escreve uma linha por passo: «do esqueleto» / «feito aqui» / «n/a + porquê».
+  7. **Prova:** prints nos 4 looks; as guardas verdes: `kit_lint` (§10 caminho e Back fora do router, §11 controlos crus do Unity, §12 movimento fora da porta, §13 rolar à mão, §14 mundo à mão), `kit_catalog --check` (esqueleto sem `PathPage`), `settings_lint` (chaves, `PlayerPrefs`), `token_lint`, `MotionGateGuardTests`; um ficheiro que a ronda toca sai da baseline (`round_check`). O plano escreve uma linha por passo: «do esqueleto» / «feito aqui» / «n/a + porquê».
 - **Cinco níveis:** 1 superfícies · 2 linhas e luz · 3 elementos · 4 componentes · 5 páginas. Só os níveis 1 e 2 têm valores de aspeto; os outros escolhem (AT-272).
 - **Dourado** só em três sítios: CTA, Guia e a indicação do caminho para um lugar (AT-217). Exceções escritas: a moldura do escolhido (abaixo) e a festa do encaixe no Premium, selo + faíscas, 1 s (22 Dez).
 - **Acento** (o que está escolhido): azul nos dois claros; marfim `#E2D8C6` no Premium escuro; azul-céu `#93B5EE` no Playful escuro (AT-253).

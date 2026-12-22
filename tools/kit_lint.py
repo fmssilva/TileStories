@@ -26,7 +26,22 @@ Checks (each a section in the output):
                         «New UI class allowed: <Name>». The baseline is today's domain UI (shrink only)
   10 path by hand      U-KIT-PAGE (22 Dec): a runtime file that calls the router's Visit / Keep / ReturnTo or listens to PageReturned
                         outside PathPage (Ui/Screens/PathPage.cs), the router (Services Navigation, AppShell Router) and the path's own
-                        parts (Ui/Path) is red: a page goes on the path through its skeleton's PathPage. Baseline: today's callers (shrink only)
+                        parts (Ui/Path) is red: a page goes on the path through its skeleton's PathPage. Baseline: today's callers (shrink only).
+                        Also the Back key read by hand (KeyCode.Escape, escapeKey, OwnsBackKey, .GoBack() outside the same owners)
+  11 raw controls      U-KIT-GUARD2 (22 Dec), 11-14 over every runtime C# file, comments and strings blanked, the owner's files exempt by path:
+                        new Button/Toggle/Slider/TextField/ScrollView/Clickable, RegisterCallback<ClickEvent>, a lone <PointerUpEvent> (no
+                        move tracked = a tap) outside the kit (Services/Runtime/Ui: MotionGateGuardTests owns its taps)
+  12 motion read       ThemeController.Motion / .ReduceCut, UiMotion.MotionNow(, reduce_motion, ReduceMotion / _reduceMotion outside the
+                        gate and the kit (Ui), the choice's owner (Profile, Settings), LookKit's pure rules, *Rule.cs, AppProfileHost (the feed)
+  13 hand scroll       .ScrollTo(, scrollOffset = outside TsScroll and PathPage
+  14 world by hand     AddComponent<UIDocument>, worldSpaceSizeMode; in screen UI code or outside the wall's own 3D engine (Wall/Runtime)
+                        also transform.(local)position =, WorldShowFrameRule.Project(, .WorldToScreenPoint( outside the world container
+                        (WallPanelView, WorldLayer, WallPanelFrame, UiDocumentContent) and the app's screen document (AppScreensHost)
+  A file's key in 10-14 carries its count (`x2`): more is red, fewer is red until the baseline is shrunk.
+Baseline (tools/kit_lint.baseline): one `## <section> · why` block a section; in sections 10-14 every line ends `| why: <finding, round>`.
+  --baseline only shrinks: it drops what is fixed and adds a key only as a section's first snapshot (no block yet), a lower count of a
+  known key, or a known key whose file moved; any other new key is refused (exit 1). round_check: a round that touches a file of the
+  baseline clears its lines, or its round file says `Baseline: kept <file> — <reason>`.
 Not mirrored (the Unity guards keep them): G-H head, G-I icon, type lines in sheets, icon pictures, mark tokens.
 """
 import re
@@ -669,7 +684,220 @@ def check_path(out):
     return n
 
 
+# ---------- 10 (back key), 11-14: a global owner's job done by hand ----------
+KIT_UI = "Assets/Framework/Services/Runtime/Ui/"
+
+
+_blanked = {}
+
+
+def blanked(text):
+    """The code with comments and strings blanked (newlines kept), once a text."""
+    if text not in _blanked:
+        _blanked[text] = PATH_STRING.sub(lambda m: " " * len(m.group(0)), strip_comments(text, True))
+    return _blanked[text]
+
+
+class OwnerRule:
+    """One global owner's guard: its regexes over a runtime file's code (comments and strings blanked), the files exempt by path (the
+    owner's own), a scope (which files it reads) and a hint. A file's key carries its count, so the baseline is a ratchet."""
+
+    def __init__(self, section, tag, rx, owners, hint, needles, scope=None, skip=None, rules_exempt=False):
+        self.section, self.tag, self.rx, self.owners, self.hint, self.needles = section, tag, re.compile(rx), owners, hint, needles
+        self.scope = scope or (lambda p, code: True)
+        self.rules_exempt = rules_exempt
+        self.skip = skip or (lambda m, code: False)
+
+    def owns(self, p):
+        return any(p.startswith(o) if o.endswith("/") else p == o for o in self.owners) or (self.rules_exempt and p.endswith("Rule.cs"))
+
+    def hits(self, p, text):
+        """{match: [lines]} of the owner's job this file does by hand."""
+        if self.owns(p):
+            return {}
+        if not any(n in text for n in self.needles):
+            return {}
+        code = blanked(text)
+        if not self.scope(p, code):
+            return {}
+        out = {}
+        for m in self.rx.finditer(code):
+            if not self.skip(m, code):
+                out.setdefault(re.sub(r"\s*([.(<>=?])\s*", r"\1", re.sub(r"\s+", " ", m.group(0))), []).append(code.count("\n", 0, m.start()) + 1)
+        return out
+
+
+def _lone_pointer_up(m, code):
+    """A PointerUpEvent is a tap only in a file that tracks no move (a drag, a pinch, a scrub tracks PointerMoveEvent)."""
+    return "PointerUpEvent" in m.group(0) and re.search(r"RegisterCallback\s*<\s*PointerMoveEvent\s*>", code) is not None
+
+
+def _world_scope(p, code):
+    """Screen UI code anywhere, and any domain outside the wall's own 3D engine (Wall/Runtime: markers, session, zoom)."""
+    return "UnityEngine.UIElements" in code or not p.startswith("Assets/Framework/Wall/Runtime/")
+
+
+WORLD_ALWAYS = re.compile(r"AddComponent\s*<\s*UIDocument\s*>|\bworldSpaceSizeMode\b")
+
+OWNER_RULES = (
+    OwnerRule("10 path by hand", "back key",
+              r"\bKeyCode\s*\.\s*Escape\b|\bescapeKey\b|\bOwnsBackKey\b|(?<=\.)GoBack\s*\(",
+              PATH_OWNERS,
+              "the Back key and the way back are the router's: the page's PathPage answers Back (kit.md, skill page-build)",
+              ("Escape", "escapeKey", "OwnsBackKey", "GoBack")),
+    OwnerRule("11 raw controls", "raw control",
+              r"\bnew\s+(?:Button|Toggle|Slider|SliderInt|TextField|ScrollView|Clickable)\s*[({]|RegisterCallback\s*<\s*(?:ClickEvent|PointerUpEvent)\s*>",
+              # the kit makes the raw controls (MotionGateGuardTests.EveryKitTap owns its taps)
+              # (+ two named files whose own pointer read is no tap with a cue: On tap's idle timer, Media's veil close, a scrim with no
+              # cue by design like PathListView in MotionGateGuardTests.ClickAllowed; U-KIT-AUDIT2 finding 13)
+              (KIT_UI, "Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs", "Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs"),
+              "a raw Unity control or own tap: use the kit part (TsButton, TsIconButton, TsChoice, TsTransport, TsScroll, TsTap.Hook)",
+              ("Button", "Toggle", "Slider", "TextField", "ScrollView", "Clickable", "ClickEvent", "PointerUpEvent"),
+              skip=_lone_pointer_up),
+    OwnerRule("12 motion read", "motion read",
+              r"\bThemeController\s*\.\s*(?:Motion|ReduceCut)\b|\bUiMotion\s*\.\s*MotionNow\s*\(|\breduce_motion\b|\b(?:_reduceMotion|ReduceMotion)\b",
+              # the gate and the kit (MotionGateGuardTests owns the kit); the visitor choice's owner; LookKit's pure rules take the gate's
+              # answer as an input; the composition root hands the phone's Reduce Motion to the theme
+              (KIT_UI, "Assets/Framework/Services/Runtime/Profile/", "Assets/Framework/Services/Runtime/Settings/", LOOKKIT,
+               "Assets/Framework/AppShell/Runtime/AppProfileHost.cs"),
+              "motion is asked of the one gate: UiMotion.Of(element, kind), never a flag of its own",
+              ("Motion", "ReduceCut", "reduce_motion", "reduceMotion"), rules_exempt=True),
+    OwnerRule("13 hand scroll", "hand scroll",
+              r"(?<=\.)ScrollTo\s*\(|\bscrollOffset\s*=(?!=)",
+              # the scroller glides, PathPage puts the page back as you left it
+              (KIT + "Page/TsScroll.cs", UI + "Screens/PathPage.cs"),
+              "scroll by the kit: TsScroll.GlideTo (a glide) or the page's PathPage Capture/Restore (as you left it)",
+              ("ScrollTo", "scrollOffset")),
+    OwnerRule("14 world by hand", "world by hand",
+              r"AddComponent\s*<\s*UIDocument\s*>|\bworldSpaceSizeMode\b|\btransform\s*\.\s*(?:local)?[Pp]osition\s*=(?!=)"
+              r"|\bWorldShowFrameRule\s*\.\s*Project\s*\(|(?<=\.)WorldTo(?:Screen|Viewport)Point\s*\(",
+              # the world container (its panels, its layer, its frame) and the app's one screen document
+              ("Assets/Framework/Wall/Runtime/Panel/World/WallPanelView.cs", "Assets/Framework/Wall/Runtime/Panel/World/WorldLayer.cs",
+               "Assets/Framework/Wall/Runtime/Panel/World/WallPanelFrame.cs", "Assets/Framework/Wall/Runtime/Panel/World/UiDocumentContent.cs",
+               "Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs"),
+              "what goes on the wall or in the world goes through the world container (PlaceWorldGroup, group.Lay, PagePlace.World)",
+              ("UIDocument", "worldSpaceSizeMode", "osition", "Project", "WorldTo"),
+              scope=lambda p, code: _world_scope(p, code) or WORLD_ALWAYS.search(code) is not None),
+)
+
+
+def owner_key(p, match, n, tag):
+    return f"{p}: {match} x{n} ({tag})"
+
+
+def check_owner_rule(rule, out, files):
+    for p, text in files:
+        for match, lines in rule.hits(p, text).items():
+            out.append(f"{p}:{lines[0]}: {match} x{len(lines)} (lines {', '.join(map(str, lines[:8]))}): {rule.hint}",
+                       key=owner_key(p, match, len(lines), rule.tag))
+    return len(files)
+
+
+# ---------- the baseline: one block a section, a reason a line, shrink only ----------
 BASELINE = ROOT / "tools" / "kit_lint.baseline"
+BASELINE_HEAD = "# kit_lint's known problems at the base commit, one block a section; shrink only (python tools/kit_lint.py --baseline)"
+WHY = " | why: "
+SECTION_OF_TAG = {"literal ratchet": "1 literal ratchet", "one glass": "7 one glass", "client look": "8 client pages",
+                  "domain UI class": "9 domain UI classes", "domain USS block": "9 domain UI classes", "domain UXML": "9 domain UI classes",
+                  "path by hand": "10 path by hand", **{r.tag: r.section for r in OWNER_RULES}}
+SECTION_ORDER = ["1 literal ratchet", "7 one glass", "8 client pages", "9 domain UI classes", "10 path by hand", "11 raw controls",
+                 "12 motion read", "13 hand scroll", "14 world by hand", "other"]
+# sections born with U-KIT-GUARD2: every baseline line says why it stays (its finding, its round)
+REASONED = {"10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand"}
+NAMES_OWNER = re.compile(r"\bfinding \d+|\bU-[A-Z0-9]+")
+COUNTED = re.compile(r"^(.*) x(\d+) \(([^()]+)\)$")
+
+
+def section_of(key):
+    m = re.search(r"\(([^()]+)\)$", key)
+    return SECTION_OF_TAG.get(m.group(1), "other") if m else "other"
+
+
+def read_baseline(path=None):
+    """({key: reason or ""}, {section: block line}) of the baseline file."""
+    path = path or BASELINE
+    known, blocks, section = {}, {}, "other"
+    if not path.is_file():
+        return known, blocks
+    for line in path.read_text(encoding="utf-8").split("\n"):
+        line = line.rstrip("\r")
+        if line.startswith("## "):
+            section = line[3:].split(" · ", 1)[0].strip()
+            blocks[section] = line
+        elif line and not line.startswith("#"):
+            key, _, why = line.partition(WHY)
+            known[key.rstrip()] = why.strip()
+    return known, blocks
+
+
+def baseline_files(path=None):
+    """{file under TileStories/: [keys]}: the files the baseline still holds (round_check: a round that touches one clears it)."""
+    out = {}
+    for key in read_baseline(path)[0]:
+        m = re.match(r"(Assets/[^:]+?\.(?:cs|uss|uxml))(?::| \()", key)
+        if m:
+            out.setdefault(m.group(1), []).append(key)
+    return out
+
+
+def unreasoned(known):
+    return sorted(k for k, why in known.items() if section_of(k) in REASONED and not NAMES_OWNER.search(why))
+
+
+def shrink(known, blocks, found):
+    """(new baseline {key: reason}, [keys refused]): the known problems still found; a new key only as a section's first snapshot (no
+    block yet; reason `?` until written), a lower count of a known one, or a known one whose file moved (same name, same problem)."""
+    new, refused = {}, []
+    gone = {k: w for k, w in known.items() if k not in found}
+
+    def stem(k):
+        m = COUNTED.match(k)
+        return (m.group(1), m.group(3), int(m.group(2))) if m else (k, None, None)
+
+    for k in sorted(found):
+        if k in known:
+            new[k] = known[k]
+            continue
+        s = section_of(k)
+        head, tag, n = stem(k)
+        lower = next((w for g, w in gone.items() if stem(g)[:2] == (head, tag) and n is not None and stem(g)[2] > n), None)
+        tail = k.split("/")[-1]
+        moved = next((w for g, w in gone.items() if g.split("/")[-1] == tail and g != k), None)
+        if lower is not None:
+            new[k] = lower
+        elif moved is not None:
+            new[k] = moved
+        elif s not in blocks and s in REASONED:
+            new[k] = "?" if s in REASONED else ""
+        else:
+            refused.append(k)
+    return new, refused
+
+
+BLOCK_WHY = {
+    "1 literal ratchet": "allowances live in UiKitGuardTests.cs",
+    "7 one glass": "domain sheets with their own see-through face; each domain's U-CL round clears its own (_app-tab «Plano por rondas»)",
+    "8 client pages": "domain pages naming a look (U-KIT-CLEAN snapshot); each domain's U-CL round clears its own (_app-tab «Plano por rondas»)",
+    "9 domain UI classes": "today's domain UI (U-KIT-CLEAN); a line leaves when its domain uses the kit part",
+    "10 path by hand": "the path and Back outside the router (U-KIT-PAGE, U-KIT-GUARD2); a reason a line",
+    "11 raw controls": "raw Unity controls and own taps outside the kit (U-KIT-GUARD2 snapshot, U-KIT-AUDIT2 findings); a reason a line",
+    "12 motion read": "motion read outside the gate UiMotion.Of (U-KIT-GUARD2 snapshot); a reason a line",
+    "13 hand scroll": "scroll by hand outside TsScroll / PathPage (U-KIT-GUARD2 snapshot); a reason a line",
+    "14 world by hand": "world placement outside the world container (U-KIT-GUARD2 snapshot); a reason a line",
+    "other": "problems with no section tag",
+}
+
+
+def write_baseline(new, blocks, path=None):
+    path = path or BASELINE
+    lines = [BASELINE_HEAD]
+    for s in SECTION_ORDER:
+        keys = sorted(k for k in new if section_of(k) == s)
+        if not keys and s not in blocks:
+            continue
+        lines += ["", blocks.get(s) or f"## {s} · {BLOCK_WHY[s]}"]
+        lines += [k + (WHY + new[k] if new[k] else "") for k in keys]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main():
@@ -695,28 +923,37 @@ def main():
     run("6 demo pages", lambda: lint.check_demo(out))
     run("7 one glass", lambda: check_glass(lint, out))
     run("8 client pages", lambda: check_clients(out))
-    known = {x for x in BASELINE.read_text(encoding="utf-8").split("\n") if x and not x.startswith("#")} if BASELINE.is_file() else set()
+    reasons, blocks = read_baseline()
+    known = set(reasons)
     run("9 domain UI classes", lambda: check_domain_ui(out, known))
-    run("10 path by hand", lambda: check_path(out))
+    run("10 path by hand", lambda: check_owner_rule(OWNER_RULES[0], out, files) and check_path(out))
+    for rule in OWNER_RULES[1:]:
+        run(rule.section, lambda rule=rule: check_owner_rule(rule, out, files))
     found = {}
     for key, msg in out:
         found.setdefault(key, msg)
     if "--baseline" in sys.argv:
-        BASELINE.write_text("# problems the Unity guards report at the base commit; shrink only (python tools/kit_lint.py --baseline)\n" + "\n".join(sorted(found)) + "\n", encoding="utf-8")
-        print(f"kit_lint: baseline written, {len(found)} known problems")
-        return 0
+        new, refused = shrink(reasons, blocks, found)
+        write_baseline(new, blocks)
+        for k in refused:
+            print(f"kit_lint: not added, the baseline only shrinks (fix it, or it is a section's first snapshot): {k}")
+        print(f"kit_lint: baseline written, {len(new)} known problems ({len(set(reasons) - set(new))} off, {len(refused)} refused)")
+        return 1 if refused else 0
     fresh = {k: m for k, m in found.items() if k not in known}
     fixed = sorted(known - set(found))
     for msg in sorted(fresh.values()):
         print(msg)
     for k in fixed:
         print(f"tools/kit_lint.baseline: fixed, take it off the baseline (python tools/kit_lint.py --baseline): {k}")
+    bare = unreasoned(reasons)
+    for k in bare:
+        print(f"tools/kit_lint.baseline: a line of section «{section_of(k)}» needs its reason (`{WHY.strip()} <finding, round>`): {k}")
     print("kit_lint:")
     print("\n".join(sections))
     for k in sorted(known & set(found)):
         print(f"  known (baseline): {k}")
-    print(f"kit_lint: {len(fresh) + len(fixed)} problems, {len(known & set(found))} known")
-    return 1 if fresh or fixed else 0
+    print(f"kit_lint: {len(fresh) + len(fixed) + len(bare)} problems, {len(known & set(found))} known")
+    return 1 if fresh or fixed or bare else 0
 
 
 if __name__ == "__main__":

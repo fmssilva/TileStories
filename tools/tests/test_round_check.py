@@ -194,6 +194,23 @@ class RoundCheck(unittest.TestCase):
         self.assertIn("OPEN         fast check kit_lint", out)
         self.assertIn("comments_check: 1 stray comment line(s), first: TileStories/Assets/F/A.cs", out)
 
+    def test_a_touched_file_still_in_a_baseline_is_open_unless_the_round_keeps_it(self):
+        self.put("tools/kit_lint.baseline", "# head\n\n## 11 raw controls · x\n"
+                 "Assets/F/A.cs: new Button( x1 (raw control) | why: finding 6\nAssets/G/Z.cs: new Button( x1 (raw control) | why: y\n")
+        self.put("tools/token_lint.baseline", "# names\n--ts-old-name\n")
+        self.put("TileStories/Assets/F/A.cs", "// A: the fixture's one class.\nclass A { int touched; }\n")
+        self.put("TileStories/Assets/F/C.uss", ".c { width: var(--ts-old-name); height: var(--ts-old-name-2x); }\n")
+        self.put("p.jpg", "x")
+        code, out, _ = self.round(self.row("file: p.jpg"))
+        self.assertEqual(code, 1, out)
+        self.assertIn("baseline: TileStories/Assets/F/A.cs is touched and still owes 1 kit_lint.baseline line(s)", out)
+        self.assertIn("baseline: TileStories/Assets/F/C.uss is touched and still owes 1 token_lint.baseline name(s): --ts-old-name", out)
+        self.assertNotIn("Z.cs", out)
+        kept = REST + "\nBaseline: kept TileStories/Assets/F/A.cs — the button moves in U-CL-CARD-2\nBaseline: kept Assets/F/C.uss -- renamed in U-X\n"
+        code, out, _ = self.round(self.row("file: p.jpg"), rest=kept)
+        self.assertEqual(code, 0, out)
+        self.assertIn("note         baseline kept: TileStories/Assets/F/A.cs — the button moves in U-CL-CARD-2", out)
+
     def test_states_are_written_into_the_file_as_it_is_now(self):
         self.put("p.jpg", "x")
         self.round(self.row("file: p.jpg"))

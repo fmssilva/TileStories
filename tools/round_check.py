@@ -19,6 +19,9 @@ and the structure checks (ctx.py --round <id> --verify: context.md fresh, its ow
 (dotnet build of Unity's .csproj files, ~1 min). A red fast check is a problem of the round, unless none of the round's
 changed files is one of its inputs and another open round's Paths own changed ones: then it is a note «other round: <id>»
 (comments_check and the links lines: per file).
+Baselines: a file the round changed that tools/kit_lint.baseline or tools/token_lint.baseline still holds (kit_lint: the file's lines;
+token_lint: an off-prefix name the file names) is open until its lines are gone, unless the round file has a line
+`Baseline: kept <file> — <reason>` (then a note).
 State: the script writes `done` or `open: why`. The worker may only write `blocked: why`; it is reported as NOT VERIFIED.
 """
 import argparse
@@ -271,6 +274,8 @@ TOUCHED_RULES = (
     ("token_lint", ASSETS + "/", None),
     ("theme_values", ASSETS + "/", None),
     ("settings_lint", ASSETS + "/", None),
+    ("baseline", ASSETS + "/", "a file the round changes that tools/kit_lint.baseline or token_lint.baseline still holds: its lines go, "
+                               "or the round file says `Baseline: kept <file> — <reason>`"),
     ("kit_catalog", ASSETS + "/Framework/Services/Runtime/Ui", "kit.md is what the code gives: after changing a kit "
                                                                "part run `python tools/kit_catalog.py`"),
     ("img", "", "an `img:` proof: each print newer than the round's last .cs/.uss change"),
@@ -334,6 +339,51 @@ def fast_checks(root, with_compile):
         else:
             results.append((name, None))
     return results
+
+
+KEPT = re.compile(r"^Baseline:[ \t]*kept[ \t]+`?([^`\s]+)`?[ \t]+(?:—|–|--?)[ \t]*(\S.{6,})$", re.M)
+BASELINE_FILE = re.compile(r"^(Assets/[^:]+?\.(?:cs|uss|uxml))(?::| \()")
+
+
+def baseline_lines(root):
+    """{TileStories/<file>: [kit_lint baseline keys]} and the token_lint baseline's names."""
+    files, names = {}, []
+    kit = root / "tools" / "kit_lint.baseline"
+    if kit.is_file():
+        for line in kit.read_text(encoding="utf-8").splitlines():
+            m = BASELINE_FILE.match(line) if line and not line.startswith("#") else None
+            if m:
+                files.setdefault("TileStories/" + m.group(1), []).append(line.split(" | why: ")[0])
+    tok = root / "tools" / "token_lint.baseline"
+    if tok.is_file():
+        names = [x.strip() for x in tok.read_text(encoding="utf-8").splitlines() if x.strip().startswith("--ts-")]
+    return files, names
+
+
+def baseline_debt(root, own, text):
+    """([(file, what)] still owed, [(file, reason)] kept): the round's changed files under TileStories/Assets that a baseline still
+    holds; a `Baseline: kept <file> — <reason>` line of the round file keeps one (a note, not open)."""
+    files, names = baseline_lines(root)
+    kept = {k: why for k, why in KEPT.findall(text)}
+    owed, noted = [], []
+    for f in sorted(x for x in own if x.startswith(ASSETS + "/")):
+        what = []
+        if f in files:
+            what.append(f"{len(files[f])} kit_lint.baseline line(s), first: {files[f][0][len(f) - len('TileStories/'):][:90]}")
+        path = root / f
+        if names and path.is_file() and f.endswith((".cs", ".uss", ".uxml", ".asset")):
+            body = path.read_text(encoding="utf-8", errors="replace")
+            used = [n for n in names if re.search(re.escape(n) + r"(?![\w-])", body)]
+            if used:
+                what.append(f"{len(used)} token_lint.baseline name(s): {', '.join(used[:3])}")
+        if not what:
+            continue
+        why = next((w for k, w in kept.items() if f == k or f.endswith("/" + k.lstrip("/"))), None)
+        if why:
+            noted.append((f, why))
+        else:
+            owed.append((f, "; ".join(what)))
+    return owed, noted
 
 
 def red_lines(text):
@@ -429,6 +479,11 @@ def main(argv=None, root=ROOT):
     if outside:
         problems.append(f"{len(outside)} changed file(s) outside Paths: " + ", ".join(outside[:5]))
     own, foreign = split_changes(root, base, globs, owner)
+    owed, noted = baseline_debt(root, own, text)
+    for f, why in noted:
+        print(f"note         baseline kept: {f} — {why}")
+    for f, what in owed:
+        problems.append(f"baseline: {f} is touched and still owes {what}: clear its lines, or `Baseline: kept {f} — <reason>`")
     if any(f.endswith(".cs") for f in files) and (root / "tools" / "comments_check.py").is_file():
         mine, theirs = comment_findings(root, base, foreign)
         for other, n in sorted(theirs.items()):

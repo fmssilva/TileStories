@@ -1,4 +1,6 @@
 """kit_lint section 10 «path by hand» (U-KIT-PAGE): a runtime file that calls the router's path by hand is red, PathPage and the router are not.
+Sections 10 (back key) and 11-14 (U-KIT-GUARD2): a global owner's job planted in a domain file is red, its owner's file is not; the
+baseline only shrinks and its lines in 10-14 say why.
 
 Run: python tools/tests/test_kit_lint.py    (Python 3 standard library only; nothing under TileStories/Assets is written)
 """
@@ -68,6 +70,109 @@ class PathByHandTests(unittest.TestCase):
             code = kit_lint.main()
         self.assertEqual(0, code, out.getvalue()[-2000:])
         self.assertIn("10 path by hand", out.getvalue())
+
+
+def rule(tag):
+    return next(r for r in kit_lint.OWNER_RULES if r.tag == tag)
+
+
+def hit(tag, path, code):
+    return sorted(rule(tag).hits(path, "using UnityEngine.UIElements;\n" + code))
+
+
+CARD = "Assets/Framework/Card/Runtime/Blocks/Some/SomeBlockView.cs"
+
+
+class OwnerRuleTests(unittest.TestCase):
+    def test_11_a_planted_raw_control_in_a_domain_is_red_in_the_kit_not(self):
+        code = "class V { void B() { var b = new Button(() => {}); var s = new  ScrollView(); x.RegisterCallback<ClickEvent>(On); } }"
+        self.assertEqual(["RegisterCallback<ClickEvent>", "new Button(", "new ScrollView("], hit("raw control", CARD, code))
+        self.assertEqual([], hit("raw control", "Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs", code))
+
+    def test_11_an_initializer_button_and_a_rule_file_are_red_too(self):
+        code = "class V { Button b = new Button { text = \"\" }; }"
+        self.assertEqual(["new Button {"], hit("raw control", CARD, code))
+        self.assertEqual(["new Button {"], hit("raw control", "Assets/Framework/Card/Runtime/Rules/Blocks/SomeRule.cs", code))
+
+    def test_11_a_lone_pointer_up_is_a_tap_a_drag_is_not_and_comments_or_strings_never(self):
+        tap = "class V { void A() { x.RegisterCallback<PointerUpEvent>(Up); } }"
+        drag = tap.replace("Up); }", "Up); x.RegisterCallback<PointerMoveEvent>(Move); }")
+        self.assertEqual(["RegisterCallback<PointerUpEvent>"], hit("raw control", CARD, tap))
+        self.assertEqual([], hit("raw control", CARD, drag))
+        self.assertEqual([], hit("raw control", CARD, '// new Button(\nclass V { string s = "new Button("; }'))
+
+    def test_12_a_planted_motion_read_is_red_the_gate_the_choice_owner_and_rules_not(self):
+        code = "class V { bool a = ThemeController.Motion; bool b => UiMotion.MotionNow(); bool _reduceMotion; bool c = cfg.reduce_motion; }"
+        self.assertEqual(["ThemeController.Motion", "UiMotion.MotionNow(", "_reduceMotion", "reduce_motion"], list(rule("motion read").hits(CARD, code)))
+        for owner in ("Assets/Framework/Services/Runtime/Ui/Motion/UiMotion.cs", "Assets/Framework/Services/Runtime/Profile/IDeviceAppearance.cs",
+                      "Assets/Framework/Card/Runtime/Rules/HeroMotionRule.cs", "Assets/Framework/Services/LookKit/Drift.cs"):
+            self.assertEqual({}, rule("motion read").hits(owner, code), owner)
+        self.assertEqual({}, rule("motion read").hits(CARD, "class V { void A(bool reduceMotion) { } }"))
+
+    def test_13_a_planted_hand_scroll_is_red_tsscroll_and_pathpage_not(self):
+        code = "class V { void A() { _scroll.scrollOffset = Vector2.zero; _scroll.ScrollTo(row); bool same = s.scrollOffset == o; } }"
+        self.assertEqual(["ScrollTo(", "scrollOffset="], hit("hand scroll", CARD, code))
+        for owner in ("Assets/Framework/Services/Runtime/Ui/Components/Page/TsScroll.cs", "Assets/Framework/Services/Runtime/Ui/Screens/PathPage.cs"):
+            self.assertEqual([], hit("hand scroll", owner, code), owner)
+
+    def test_10_a_planted_back_key_is_red_the_router_not(self):
+        code = "class V { void U() { if (Input.GetKeyDown(KeyCode.Escape)) _view.GoBack(); bool b = OwnsBackKey; } }"
+        self.assertEqual(["GoBack(", "KeyCode.Escape", "OwnsBackKey"], hit("back key", CARD, code))
+        self.assertEqual([], hit("back key", "Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs", code))
+
+    def test_14_a_planted_world_placement_is_red_the_container_and_the_walls_engine_not(self):
+        code = "class V { void A() { go.AddComponent<UIDocument>(); go.transform.position = p; var s = cam.WorldToScreenPoint(p); } }"
+        self.assertEqual(["AddComponent<UIDocument>", "WorldToScreenPoint(", "transform.position="], hit("world by hand", CARD, code))
+        self.assertEqual([], hit("world by hand", "Assets/Framework/Wall/Runtime/Panel/World/WorldLayer.cs", code))
+        engine = "class M { void A() { transform.position = p; } }"
+        self.assertEqual({}, rule("world by hand").hits("Assets/Framework/Wall/Runtime/Markers/World/MarkerView.cs", engine))
+        self.assertEqual(["transform.position="], list(rule("world by hand").hits("Assets/Framework/Media/Runtime/Page/X.cs", engine)))
+
+    def test_a_key_carries_its_count(self):
+        out = kit_lint.Problems()
+        kit_lint.check_owner_rule(rule("raw control"), out, [(CARD, "using UnityEngine.UIElements; class V { Button a = new Button(), b = new Button(); }")])
+        self.assertEqual([CARD + ": new Button( x2 (raw control)"], [k for k, _ in out])
+
+
+class BaselineTests(unittest.TestCase):
+    A = "Assets/Framework/Card/Runtime/A.cs"
+
+    def test_it_only_shrinks(self):
+        known = {self.A + ": new Button( x3 (raw control)": "finding 6: U-CL-CARD-2", self.A + ": scrollOffset= x1 (hand scroll)": "finding 5"}
+        blocks = {"11 raw controls": "## 11 raw controls · x", "13 hand scroll": "## 13 hand scroll · x"}
+        found = {self.A + ": new Button( x2 (raw control)", self.A + ": new Clickable( x1 (raw control)"}
+        new, refused = kit_lint.shrink(known, blocks, found)
+        self.assertEqual({self.A + ": new Button( x2 (raw control)": "finding 6: U-CL-CARD-2"}, new)
+        self.assertEqual([self.A + ": new Clickable( x1 (raw control)"], refused)
+
+    def test_a_count_that_grows_is_refused_a_section_first_snapshot_and_a_moved_file_are_taken(self):
+        known = {self.A + ": new Button( x1 (raw control)": "finding 6", "Assets/Framework/Card/Old/B.cs: GoBack( x1 (back key)": "finding 11"}
+        blocks = {"11 raw controls": "## 11", "10 path by hand": "## 10"}
+        found = {self.A + ": new Button( x2 (raw control)", "Assets/Framework/Card/New/B.cs: GoBack( x1 (back key)",
+                 self.A + ": scrollOffset= x1 (hand scroll)"}
+        new, refused = kit_lint.shrink(known, blocks, found)
+        self.assertEqual([self.A + ": new Button( x2 (raw control)"], refused)
+        self.assertEqual("finding 11", new["Assets/Framework/Card/New/B.cs: GoBack( x1 (back key)"])
+        self.assertEqual("?", new[self.A + ": scrollOffset= x1 (hand scroll)"])
+
+    def test_an_old_or_untagged_section_takes_no_first_snapshot(self):
+        found = {"Assets/X.cs: G-L = 2, allowed 1 (use the kit part)", "Assets/X.uss: color: red (client look)"}
+        new, refused = kit_lint.shrink({}, {}, found)
+        self.assertEqual({}, new)
+        self.assertEqual(sorted(found), refused)
+
+    def test_a_line_of_a_new_section_needs_its_reason(self):
+        known = {self.A + ": new Button( x1 (raw control)": "", self.A + ": x (client look)": "", "B.cs: GoBack( x1 (back key)": "?",
+                 "C.cs: GoBack( x1 (back key)": "finding 11: U-CL-CARD-1", "D.cs: GoBack( x1 (back key)": "a reason with no owner"}
+        self.assertEqual([self.A + ": new Button( x1 (raw control)", "B.cs: GoBack( x1 (back key)", "D.cs: GoBack( x1 (back key)"],
+                         kit_lint.unreasoned(known))
+
+    def test_the_repo_baseline_has_a_block_per_section_and_every_new_line_its_reason(self):
+        known, blocks = kit_lint.read_baseline()
+        self.assertEqual([], kit_lint.unreasoned(known))
+        for s in ("10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand"):
+            self.assertIn(s, blocks)
+        self.assertIn("Assets/Framework/Card/Runtime/ArPlacement/ArPlacementService.cs", kit_lint.baseline_files())
 
 
 if __name__ == "__main__":

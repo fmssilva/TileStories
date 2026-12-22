@@ -11,6 +11,8 @@ L3 ElementOwners, L1 FaceOwners, L2 LineOwners), else a "Level N" in its header,
 USS blocks no class owns are listed per sheet. The «Labels by opt-in» section is kept by hand: the script copies it from kit.md.
 --check also fails when a shipped file opts a button into its words (`Named = true`) and the labels table does not name that file's class
 (U-KIT-CLEAN row 9: a button carries no label by default; a label is an essential case listed here).
+--check also fails when a level-5 skeleton does not compose PathPage (the app's path, Back, «as you left it») and is not on
+SKELETONS_WITHOUT_PATH with the round that gives it one (U-KIT-GUARD2), or is on that list but composes it now (the list only shrinks).
 """
 import re
 import sys
@@ -27,6 +29,10 @@ KIT_MD = ROOT / "proj_guides/domains/app-tab/kit.md"
 UI_BASES = {"VisualElement", "Button", "Label", "Toggle", "ScrollView", "TextField", "Image", "BindableElement"}
 # L5: the page skeletons a page is built on (a page = a skeleton + kit parts + data)
 SKELETONS = {"TsScreen", "PageView", "TsScrollPage", "PathPage"}
+# the skeletons that do not compose PathPage yet: skeleton -> the round that gives it one (U-KIT-AUDIT2 finding 1); shrink only
+SKELETONS_WITHOUT_PATH = {"TsScreen": "U-KIT-SKEL", "TsScrollPage": "U-KIT-SKEL"}
+COMPOSES_PATH = re.compile(r"\bnew\s+PathPage\b|:\s*PathPage\b|\bPathPage\s+\w+\s*[{;=]")
+ROUND_ID = re.compile(r"^U-[A-Z0-9]+(?:-[A-Z0-9]+)*$")
 # a part no guard list and no "Level N" header places: its folder's level (marked * in kit.md)
 FOLDER_LEVELS = {"Surfaces": 1, "Glass": 1, "Light": 1, "Type": 2, "Buttons": 3, "Chips": 3, "Controls": 3, "Fields": 3, "Icons": 3,
                  "Page": 4, "Nav": 4, "Media": 4, "Mini": 4, "Talk": 4, "Messages": 4, "Lists": 4, "Timeline": 4, "Balloon": 4,
@@ -156,6 +162,28 @@ def unlisted_labels(table):
     return sorted(c for c in label_opt_ins() if f"`{c}`" not in table)
 
 
+def skeleton_problems(found=None, without=None):
+    """[problem]: a level-5 skeleton that composes no PathPage and is not on SKELETONS_WITHOUT_PATH with its round, or is listed but
+    composes it now. found = [(name, base, rel, text, at)] (the kit's parts when None)."""
+    repo, found = found is None, parts() if found is None else found
+    without = SKELETONS_WITHOUT_PATH if without is None else without
+    out, seen = [], set()
+    for n, _b, rel, text, _at in found:
+        if n not in SKELETONS or n in seen:
+            continue
+        seen.add(n)
+        composes = n == "PathPage" or COMPOSES_PATH.search(kit_lint.strip_comments(text, True)) is not None
+        if composes and n in without:
+            out.append(f"{n} composes PathPage now: take it off kit_catalog.SKELETONS_WITHOUT_PATH (shrink only)")
+        elif not composes and n not in without:
+            out.append(f"{n} ({rel}) is a level-5 skeleton without PathPage: compose one (the path, Back, as you left it; kit.md PathPage)")
+        elif not composes and not ROUND_ID.match(without[n]):
+            out.append(f"{n}: its SKELETONS_WITHOUT_PATH line names the round that gives it a PathPage, not «{without[n]}»")
+    out += [f"{n}: on SKELETONS_WITHOUT_PATH but not a level-5 skeleton" for n in sorted(set(without) - SKELETONS)]
+    out += [f"{n}: a level-5 skeleton kit_catalog.SKELETONS names is not in the kit" for n in sorted(SKELETONS - seen) if repo]
+    return out
+
+
 def render():
     levels, pages = owner_levels(), demos()
     rows, owned = [], set()
@@ -221,6 +249,10 @@ def main(argv=None):
         if missing:
             print("kit_catalog: a button shows its words (Named = true) where kit.md's «Labels by opt-in» does not list it: " + ", ".join(missing)
                   + " (a label is an essential case: add its row, or drop Named)")
+            return 1
+        bare = skeleton_problems()
+        if bare:
+            print("kit_catalog: " + "; ".join(bare))
             return 1
         print(f"kit_catalog: up to date, {n} parts")
         return 0

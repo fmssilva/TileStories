@@ -23,6 +23,7 @@ description: TileStories new page, new page skeleton or new mockup - the checkli
 | 7 | settings | visitor choices = keys declared in the domain's `<D>Registrations` (U-SET1 registry, `settings/keys.md`), read/written only through `AppSettings`; no `DeviceStateStore` or prefs literal in the page (`settings_lint` is red otherwise) |
 | 7b | world | anything on the wall or in the world goes through the world container: `PlaceWorldGroup.Open`, `group.Lay(item, PlacingAids)` or the item skeleton in `PagePlace.World`; never a world-space panel of the page's own (`_world-container.md` §19; guard from U-WC2-1) |
 | 8 | proof | prints in the 4 looks + the 2 test walls (skill `visual-check`); `OneGlassCensusTests`, `CompositionTests`, `LayoutFit` green |
+| 8b | guards | `python tools/round_check.py <id>` runs the fast guards of every row above: kit_lint §10 path/Back, §11 raw controls, §12 motion outside the gate, §13 hand scroll, §14 world by hand; `kit_catalog --check` (skeleton composes `PathPage`); `settings_lint` (keys, `PlayerPrefs`); a file the round touches leaves `kit_lint.baseline` / `token_lint.baseline` |
 
 ## 3. Mockup or design study
 Same checklist: the mockup is drawn with kit parts by name; a new part is marked «kit novo» on the sheet.
