@@ -1,10 +1,10 @@
 # Context: U-SET-DOC (generated: `python tools/ctx.py --round U-SET-DOC`; never edit by hand)
-<!-- ctx-fingerprint {"pack": "9abb4eae1798", "proj_guides/domains/_exemplo/LEIA-ME.md#all": "4251b79811fc", "proj_guides/domains/settings/_settings.md#1": "b222d8d9644f", "proj_guides/domains/settings/_settings.md#2": "e5e59839d970", "proj_guides/domains/settings/_settings.md#5": "d88525d35d51", "proj_guides/domains/settings/_settings.md#8": "da39a3ee5e6b", "proj_guides/domains/settings/settings_ontology.md#2": "e200b30cfe68"} -->
+<!-- ctx-fingerprint {"TestEvidence/rounds/U-SETTINGS/plan.md#2": "489cf5c1101b", "pack": "9abb4eae1798", "proj_guides/domains/_exemplo/LEIA-ME.md#all": "4251b79811fc", "proj_guides/domains/settings/_settings.md#1": "371c26e9f747", "proj_guides/domains/settings/_settings.md#2": "5c214a6f588d", "proj_guides/domains/settings/_settings.md#5": "1cbb02f1daf5", "proj_guides/domains/settings/_settings.md#8": "da39a3ee5e6b"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
-- Sources: proj_guides/domains/settings/_settings.md S1; proj_guides/domains/settings/_settings.md S5; proj_guides/domains/settings/_settings.md S2; proj_guides/domains/settings/_settings.md S8; proj_guides/domains/settings/settings_ontology.md S2.
+- Sources: proj_guides/domains/settings/_settings.md S1; proj_guides/domains/settings/_settings.md S5; proj_guides/domains/settings/_settings.md S2; proj_guides/domains/settings/_settings.md S8; TestEvidence/rounds/U-SETTINGS/plan.md S2.
 - Owners named: 0; names that resolve to nothing: 0.
-- Bytes per card: L0 4937, rules 425, kit 3916, app-tab rules 3387
+- Bytes per card: L0 4398, rules 425, kit 3916, app-tab rules 3387
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -49,16 +49,6 @@
 - app.design=app/design.json [Services] . app.feedback=app/feedback.json [Feedback] . app.media=app/media.json [Media] . app.on-tap=app/on-tap.json [Wall] . app.policy=app/policy.json [Services] . app.profiles=app/profiles.json [Services] . app.screens=app/screens.json [AppShell] . app.world=app/world.json [Wall] . card=card.json [Wall] . card-library=card-library.json [Wall] . eras=eras.json [WallTime] . feedback=feedback.json [Feedback] . geo=geo.json [Geo] . guide=guide.json [Wall] . markers=markers.json [Wall] . media-kit=media-kit.json [Media] . place=places/<id>.json [Wall] . terms=terms.json [Wall] . time=time.json [WallTime] . wall=wall.json [Wall] . wall-life=wall-life.json [Wall] . words=words/card.json [Wall] . world=world.json [Wall]
 
 ## settings (ids `set:<key>`; no registry yet (U-SETTINGS): groups from settings_ontology.md, keys planned)
-- 1 O visitante e o aspeto (Look and reading) [Services > perfil]
-- 2 O guia (Guide settings) [Guide]
-- 3 A parede (Wall settings, o  da Home) [Wall / ecra RA]
-- 4 Som e movimento (Sound and motion) [Services (sinais) + Media...]
-- 5 A Media (escolhas lembradas: mudam-se no seu ecra,... [Media]
-- 6 A tua visita (Your visit) [Services (packs), Geo, Find]
-- 7 Ajuda e sobre (Help and about) [AppShell / Services]
-- 8 Tu (You) [AppShell]
-- 9 Memoria e estado (nunca nas Definicoes; o Editor...
-- 10 So do autor (Editor; nunca do visitante)
 
 # Rules you will be checked on (round_check, on every file the round changes; generated from its checks)
 
@@ -141,4 +131,4 @@
 - **Desfazer / refazer** (21 Dez): so onde se edita: no runtime, as paginas que criam (Compose e afins), com um padrao partilhado do kit; no Editor offline, o do Editor (`DocumentHistory`). Nunca nas paginas de ver.
 - Codigo das pecas: `Framework/Services/Runtime/Ui/Components/`. Valores: `Theme.default.asset`. O Editor passa a 1.2.1 a 1.2.10 pela ordem dos niveis (AT-270); os numeros aqui ja sao os novos.
 
-- Total 13792 bytes (budget 32425: one section 22000, each more 2500, + the rules block)
+- Total 13231 bytes (budget 32425: one section 22000, each more 2500, + the rules block)
