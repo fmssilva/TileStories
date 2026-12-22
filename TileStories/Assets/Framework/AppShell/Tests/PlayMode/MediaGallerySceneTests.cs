@@ -947,11 +947,13 @@ namespace TileStories.Tests
                 MediaPagePrints.Look((look[0] == 'p' ? "premium_" : "playful_") + (look[1] == 'l' ? "light" : "dark"));
                 yield return WithTheMockupKinds();
                 yield return OpenGallery();
+                yield return Print("closed_" + width + "_" + look, "rounds/U-KIT-FIX-B/raw");
+                Debug.Log("[U-KIT-FIX-B] closed " + width + " " + look + ": line " + Page.Line.worldBound + " views " + Page.Views.worldBound + " field " + Page.Field.worldBound);
                 yield return Tap(Page.Field);
                 yield return CardTestInput.Settle(0.6f);
                 yield return TapAPeriod();
-                yield return Print("filters_" + width + "_" + look, "rounds/U-KIT-FIX-A/raw");
-                Debug.Log("[U-KIT-FIX-A] " + width + " " + look + ": inner " + Page.Panel.Inner.worldBound + " line " + Page.Line.worldBound + " field " + Page.Field.worldBound);
+                yield return Print("filters_" + width + "_" + look, "rounds/U-KIT-FIX-B/raw");
+                Debug.Log("[U-KIT-FIX-B] " + width + " " + look + ": inner " + Page.Panel.Inner.worldBound + " line " + Page.Line.worldBound + " field " + Page.Field.worldBound);
                 MediaPagePrints.Look("premium_light");
             }
         }

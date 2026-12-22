@@ -5,7 +5,7 @@
    the theme (TileStoriesTheme.tss). The page's room only: every look is its kit part's (U-CL A5); the room under the card's bar is the
    card's (PoiCard.uss, the page slot). The page's frame (scroller, eyebrow, veil, pinned bar, density dots) is the kit's TsScrollPage. */
 
-/* the line fills its row (the page's top, or the kit panel's head): the field keeps its words, the segmented gives up side room (never words) */
+/* the line fills its row (the page's top, or the kit panel's head); who keeps its words is the kit's filter-head rule (U-KIT-FIX-A) */
 .md-gallery__line {
     flex-grow: 1;
     flex-direction: row;
@@ -16,11 +16,6 @@
 .md-gallery__views {
     flex-shrink: 1;
     margin-right: var(--ts-space-2);
-}
-
-.md-gallery__field {
-    flex-grow: 0;
-    flex-shrink: 0;
 }
 
 .md-gallery__grid {

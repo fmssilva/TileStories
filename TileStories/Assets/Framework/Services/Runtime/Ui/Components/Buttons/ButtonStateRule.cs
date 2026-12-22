@@ -1,6 +1,6 @@
-// The button states' rules, pure: the hierarchy, the role hue and its strong Selected tone; the on-the-wall glyph lit by default (AT-124).
-// Level 3 (U-CL KIT-U3, AT-272/266/277/269): each element state's pick -- the level-1 surface and level-2 marks it wears, read as words
-// from the theme (`--ts-el-*`, valores.md) -- the disc's seven states, the chevron's line, and a role's group colour (`--ts-family-*`).
+// The button states' rules, pure: hierarchy, role hue, Selected tone, lit glyph.
+// Level 3 (U-CL KIT-U3, AT-272/266/277/269, AT-124): each element state's pick -- the level-1 surface and level-2 marks it wears, read as
+// words from the theme (`--ts-el-*`, valores.md) -- the disc's seven states, the chevron's line, a role's group colour (`--ts-family-*`).
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -187,6 +187,7 @@ namespace TileStories.Services
                     case "+bare": mark |= LineMark.Bare; break;
                     case "+path": mark |= LineMark.Path; break;
                     case "+off": mark |= LineMark.Off; break;
+                    case "+brushless": mark |= LineMark.Brushless; break;
                     default: throw new System.FormatException("an element pick has no word '" + w + "' (in '" + words + "')");
                 }
             }
@@ -201,7 +202,7 @@ namespace TileStories.Services
         {
             var words = new List<string> { Depth.ToString().ToLowerInvariant(), Step.ToString().ToLowerInvariant() };
             if (Tone != SurfaceTone.Normal) words.Add(Tone.ToString().ToLowerInvariant());
-            foreach (LineMark m in new[] { LineMark.Cta, LineMark.Chosen, LineMark.Bare, LineMark.Path, LineMark.Off })
+            foreach (LineMark m in new[] { LineMark.Cta, LineMark.Chosen, LineMark.Bare, LineMark.Path, LineMark.Off, LineMark.Brushless })
                 if ((Mark & m) != 0) words.Add("+" + m.ToString().ToLowerInvariant());
             return string.Join(" ", words);
         }

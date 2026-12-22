@@ -1,4 +1,5 @@
 // The Segmented control: two to five exclusive segments, the chosen one marked.
+// In a row it gives up side room down to its words; compact, it draws no Playful brush (Q4, 21 Dec).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -62,7 +63,8 @@ namespace TileStories.Services
             {
                 _size = Array.IndexOf(Sizes, value) >= 0 ? value : "regular";
                 TsParts.Modifier(this, Block, Sizes, _size);
-                if (_size == "compact") { RemoveFromClassList(Block + "--list"); Wear(); }
+                if (_size == "compact") RemoveFromClassList(Block + "--list");
+                Wear();
             }
         }
 
@@ -90,9 +92,10 @@ namespace TileStories.Services
                 foreach (var item in _items) TsSurface.Bare(item);
                 return;
             }
-            if (!ButtonStates.Wear(this, this, WellPick)) return;
+            var brush = _size == "compact" ? LineMark.Brushless : LineMark.None;
+            if (!ButtonStates.Wear(this, this, WellPick, more: brush)) return;
             for (int i = 0; i < _items.Count; i++)
-                if (i == _chosen) ButtonStates.Wear(_items[i], _items[i], KeyPick);
+                if (i == _chosen) ButtonStates.Wear(_items[i], _items[i], KeyPick, more: brush);
                 else TsSurface.Bare(_items[i]);
         }
 
@@ -182,6 +185,7 @@ namespace TileStories.Services
             }
             all = Mathf.Ceil(all);
             if (style.minWidth.keyword != StyleKeyword.Undefined || Mathf.Abs(style.minWidth.value.value - all) > 0.5f) style.minWidth = all;
+            if (style.flexShrink.keyword != StyleKeyword.Undefined || style.flexShrink.value != 1f) style.flexShrink = 1f;
         }
     }
 }

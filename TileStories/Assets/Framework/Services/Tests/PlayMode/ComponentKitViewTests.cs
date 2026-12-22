@@ -10,8 +10,8 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // The kit's later views and the three label families, resolved in four looks on a real runtime panel, read back from resolvedStyle.
-    // Views: segmented, slider, sheet, bubble, progress, media frame, chip row, masked image.
+    // The kit's later views and the three label families, in four looks.
+    // Read back from resolvedStyle on a real panel: segmented, slider, sheet, bubble, progress, media frame, chip row, masked image.
     // Families (app chrome, wall content, system notices) differ in two of ground, face, shape; no notice is glass, serif or drawn.
     [Category("Services")]
     public class ComponentKitViewTests
@@ -29,7 +29,7 @@ namespace TileStories.Tests
         {
             public string Style, Mode;
             public VisualElement Root;
-            public TsSegmented Seg, SegList, SegPlain;
+            public TsSegmented Seg, SegList, SegPlain, SegCompact;
             public TsShowFrame Scan;
             public TsSlider Slider;
             public TsProgress Bar, Segments;
@@ -115,6 +115,7 @@ namespace TileStories.Tests
             l.Seg = new TsSegmented(new[] { "Then", "Both", "Now" }, 1, style == "playful" ? "fill" : "thumb");
             l.SegList = new TsSegmented(new[] { "InternacionalizaçãoInternacional", "Phone", "English" }, 0);
             l.SegPlain = new TsSegmented(new[] { "EN", "PT" }, 0);
+            l.SegCompact = new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { Size = "compact" };
             l.Scan = new TsShowFrame { Look = TsShowFrame.ScanLook };
             l.Slider = new TsSlider("Then", 0.25f);
             l.Bar = new TsProgress("bar", 0.4f);
@@ -212,7 +213,7 @@ namespace TileStories.Tests
                 TsMaterial.Wear(piece, kind);
                 l.Mats[kind] = piece;
             }
-            foreach (var e in new VisualElement[] { l.List, l.HillBox, l.Mats["balloon"], l.Mats["frame"], l.SubRow, l.Seg, l.SegList, l.SegPlain, l.Scan, l.Slider, l.Bar, l.Segments, l.Over, l.Fits, l.BubbleDown,
+            foreach (var e in new VisualElement[] { l.List, l.HillBox, l.Mats["balloon"], l.Mats["frame"], l.SubRow, l.Seg, l.SegList, l.SegPlain, l.SegCompact, l.Scan, l.Slider, l.Bar, l.Segments, l.Over, l.Fits, l.BubbleDown,
                          sheetBox, l.Media, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark, l.IconTheme, l.IconLocal,
                          l.TileRow, l.Compare, l.Transport, l.Azulejo, l.Effect, l.CameraOff, l.Stop, l.Event, l.Time })
             {
@@ -242,7 +243,7 @@ namespace TileStories.Tests
             var masked = part as TsMaskedImage ?? part.Q<TsMaskedImage>();
             float radius = part.resolvedStyle.borderTopLeftRadius, half = part.layout.height / 2f;
             string shape = masked != null && masked.MotifShown != "soft" ? masked.MotifShown
-                : hand != null ? (hand.Shape == HandShapeKind.Pill ? "pill" : "rect")
+                : hand != null ? (hand.Shape == HandShapeKind.Pill || (hand.Shape == HandShapeKind.Box && hand.R >= hand.H / 2f - LayoutTolerancePx) ? "pill" : "rect")
                 : radius >= half - LayoutTolerancePx ? "pill" : "rect";
             _measured += $" [{part.name}: radius {radius:0.#}, height {part.layout.height:0.#}, ground {bg}]";
             return (ground, face, shape);
@@ -644,7 +645,9 @@ namespace TileStories.Tests
                     AssertColour(Token(l, "--ts-accent"), Ground(on), $"{l}: the chosen pill is the accent");
                     AssertColour(Token(l, "--ts-on-accent"), words.resolvedStyle.color, $"{l}: its words on the accent");
                     Assert.AreEqual(Token(l, LineRule.HandInkFine).a, HandShapeRule.Ink(Hand(l.SegPlain)).a, 0.01f, $"{l}: AT-112 the track wears the hand line (md-02 yl), the fine one (U-CL KIT-U4A: a sunk well draws LineRule.HandInkFine)");
-                    Assert.IsNull(Hand(on), $"{l}: V12d (AT-255): the chosen pill is the accent face with no hand line of its own, the track's line round it");
+                    Assert.IsNotNull(Hand(on), $"{l}: AT-275 (the fine brush on every element, newer than V12d AT-255): the chosen pill wears its own brush line");
+                    Assert.IsNull(Hand(l.SegCompact), $"{l}: Q4 (_media.md, 21 Dec): the compact segmented's track draws no brush in Playful");
+                    Assert.IsNull(Hand(l.SegCompact.Items[0]), $"{l}: Q4: nor its chosen pill");
                 }
                 else
                     Assert.AreNotEqual(Ground(on), Ground(l.SegPlain.Items[1]), $"{l}: the chosen segment lays its own ground");

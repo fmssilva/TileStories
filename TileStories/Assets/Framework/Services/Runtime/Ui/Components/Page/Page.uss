@@ -232,4 +232,5 @@
 .ts-scroll-page__scroll { flex-grow: 1; }
 .ts-scroll-page__scroll > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { padding: var(--ts-space-3) var(--ts-space-4) 0 var(--ts-space-4); }
 .ts-scroll-page__overline { margin-bottom: var(--ts-space-3); }
-.ts-scroll-page__dots { position: absolute; top: var(--ts-space-6); margin-top: var(--ts-space-3); align-self: center; }
+.ts-scroll-page__dots { position: absolute; top: var(--ts-space-3); right: var(--ts-space-4); }
+.ts-scroll-page--pinned .ts-scroll-page__overline { visibility: hidden; }

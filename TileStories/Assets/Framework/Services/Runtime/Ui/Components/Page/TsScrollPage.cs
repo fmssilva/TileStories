@@ -1,13 +1,13 @@
 // The scroll page: a page body that scrolls inside its host.
-// The scroll page (Level 5 skeleton; U-KIT-SCAN C5): a page body that scrolls inside its host (the card's page slot, a dock) -- the eyebrow over the content, the scroller, the veil an Over panel closes on, the pinned top bar a page's top line rides when it scrolls
-// away, and the dots a pinch shows. The page fills Scroll and picks which parts it shows; every look is the parts' and Page.uss's.
+// Level 5 (U-KIT-SCAN C5): the eyebrow over the content, the scroller, the veil an Over panel closes on, the pinned top bar a page's top line
+// rides when it scrolls away (pinned in, it covers the eyebrow), and a pinch's dots on the eyebrow's row; every look is the parts' and Page.uss's.
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
     public sealed class TsScrollPage
     {
-        public const string Block = "ts-scroll-page";
+        public const string Block = "ts-scroll-page", PinnedClass = Block + "--pinned";
 
         public VisualElement Root { get; }
         public TsScroll Scroll { get; }
@@ -35,6 +35,7 @@ namespace TileStories.Services
             Pinned = new TsTopBar(null, null, null) { name = "pinned", Form = TsTopBar.Pinned };
             Pinned.style.display = DisplayStyle.None;
             Root.Add(Pinned);
+            Pinned.PinnedInChanged += on => Root.EnableInClassList(PinnedClass, on);
             Dots = new TsDots(dots, -1, "round") { name = "dots", Pill = true, Upto = true };
             Dots.AddToClassList(Block + "__dots");
             Dots.style.display = DisplayStyle.None;

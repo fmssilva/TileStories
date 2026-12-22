@@ -1,4 +1,4 @@
-﻿// The gallery's global sections (U-AT3a): top bar and Playful hand line, per look.
+﻿// The gallery's global sections (U-AT3a): top bar, Playful hand line, per look.
 // On the Kit page since KIT-AUDIT Q3.
 using System.Collections;
 using System.Collections.Generic;
@@ -84,6 +84,16 @@ namespace TileStories.Tests
                 ComponentGalleryHarness.Page.Overlays, ComponentGalleryHarness.Page.DemoV12Media1, ComponentGalleryHarness.Page.DemoV12Item,
                 ComponentGalleryHarness.Page.DemoV11Card, ComponentGalleryHarness.Page.DemoV12Controls, ComponentGalleryHarness.Page.Avatar }, w => written = w, null, new[] { "phone" });
             Debug.Log("[U-CL K2] " + written);
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_PageBarsWithRects()
+        {
+            string written = null;
+            _harness.WriteRects = true;
+            try { yield return _harness.Capture(new[] { ComponentGalleryHarness.Page.PageBars }, w => written = w, null, new[] { "phone" }); }
+            finally { _harness.WriteRects = false; }
+            Debug.Log("[PageBars] " + written);
         }
 
         [UnityTest, Explicit("prints")]

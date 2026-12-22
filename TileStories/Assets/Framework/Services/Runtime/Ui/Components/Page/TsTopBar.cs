@@ -1,6 +1,6 @@
-// The Top bar (AT-65/136/204/214): one 48 pt row (the lead, the title over the path or a subtitle, up to 3 trail discs: TopBarDisc glass) on
-// level 1's top band (TsSurface.Top, AT-273), as tall as the row or the large title plus --ts-topbar-fade-tail (KIT-FIX), and an optional
-// search row under it (Search: the field wears ComponentPicks.Search, a bare filter icon in it, up to 2 SearchDisc discs beside it).
+// The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band.
+// The lead, the title over the path or a subtitle, up to 3 TopBarDisc glass trail discs (TsSurface.Top, AT-273), as tall as the row or the large title
+// plus --ts-topbar-fade-tail (KIT-FIX); an optional search row (ComponentPicks.Search, a bare filter icon, up to 2 SearchDisc discs); pinned, it says so.
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -220,7 +220,18 @@ namespace TileStories.Services
             Close.style.display = _hasClose && (LeadPart == null || _form == InPanel) ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        public bool PinnedIn { get => ClassListContains(PinnedInClass); set => EnableInClassList(PinnedInClass, value); }
+        public event Action<bool> PinnedInChanged;
+
+        public bool PinnedIn
+        {
+            get => ClassListContains(PinnedInClass);
+            set
+            {
+                if (value == PinnedIn) return;
+                EnableInClassList(PinnedInClass, value);
+                PinnedInChanged?.Invoke(value);
+            }
+        }
 
         public void Hold(VisualElement row)
         {

@@ -1,6 +1,6 @@
-// The App tab's level 2 (AT-272/274/275): which lines and light a level-1 surface wears -- outline (Premium), Playful's brush, the light
-// line or the disc's arc, the chosen ring, the CTA and path halos, the state halo, and the path ring (a hollow disc in the gold ink of the
-// way to a place, AT-217) -- as theme token names; no value lives here.
+// Level 2 (AT-272/274/275): which lines and light a level-1 surface wears.
+// Outline (Premium), Playful's brush (every face but a filled flat one or a Brushless pick), the light line or disc arc, the chosen ring,
+// the CTA, path and state halos, the path ring (a hollow gold-ink disc, AT-217) -- as theme token names; no value lives here.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -8,7 +8,7 @@ using System.Globalization;
 namespace TileStories.Services
 {
     [Flags]
-    public enum LineMark { None = 0, Chosen = 1, Cta = 2, Bare = 4, Off = 8, Path = 16 }
+    public enum LineMark { None = 0, Chosen = 1, Cta = 2, Bare = 4, Off = 8, Path = 16, Brushless = 32 }
 
     public enum LineOutline { None, Normal, Fine, Cta }
 
@@ -98,8 +98,8 @@ namespace TileStories.Services
                 outline = cta ? LineOutline.Cta : step == SurfaceStep.N1 ? LineOutline.Normal : LineOutline.Fine;
 
             var hand = HandWeight.None;
-            if (brush && depth != SurfaceDepth.Flat)
-                hand = cta ? HandWeight.Cta : step == SurfaceStep.N3 || light || depth == SurfaceDepth.Sunk ? HandWeight.Fine : HandWeight.Normal;
+            if (brush && !(depth == SurfaceDepth.Flat && filled) && (mark & LineMark.Brushless) == 0)
+                hand = cta ? HandWeight.Cta : step == SurfaceStep.N3 || light || depth != SurfaceDepth.Raised ? HandWeight.Fine : HandWeight.Normal;
 
             var glint = GlintForm.None;
             if (tone == SurfaceTone.Inverse || (raised && !disc)) glint = GlintForm.Panel;
