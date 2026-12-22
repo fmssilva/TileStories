@@ -56,13 +56,14 @@ namespace TileStories.Tests
             var now = Picture("m_palace_now", "images/paco_after_today.jpg", "The square today", "");
             var tall = Picture("m_tower", "images/castle_photo_1.jpg", "The castle's tower", "1900");
             var list = new List<MediaRecord> { procession, video, then, tall, now };
+            if (_withAudio) list.Add(new MediaRecord { id = "m_voice", kind = MediaRecordKinds.Audio, file = "audio/guide_paco_en.mp3", name = "The Palace Yard", length = 191 });
             if (_with3D) list.Add(new MediaRecord { id = "m_palace_3d", kind = MediaRecordKinds.Model, name = "The palace in 3D" });
             for (int i = 1; i <= 3; i++)
                 list.Add(new MediaRecord { id = "m_anim_" + i, kind = MediaRecordKinds.Animation, animation = new MediaAnimation { @base = new MediaAnimationBase { m = "m:m_procession" } } });
             return list;
         }
 
-        private static bool _with3D;
+        private static bool _with3D, _withAudio;
 
         private MediaSet Set(List<MediaRecord> records) => new MediaSet(MediaSet.PlacePrefix + Place,
             records.Where(r => r.kind != MediaRecordKinds.Animation && r.id != "m_palace_now" && r.id != "m_palace_3d").ToList());
@@ -70,6 +71,8 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator Restore()
         {
+            _withAudio = false;
+            Card.Audio?.Stop();
             if (Media.IsOpen) Media.Close();
             AppScreens.Router?.ClosePath();
             CardHost.Of(Session)?.UseMedia(null);
@@ -249,6 +252,32 @@ namespace TileStories.Tests
                 yield return CardTestInput.Tap(Page.panel, Middle(Page.Q("stage")));
                 yield return Frames(3);
                 Assert.IsFalse(Page.ClassListContains(MediaItemPage.Block + "--bare"), "a touch brings them back");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator TheMediaMini_XStopsTheSound_AndRemovesTheMini()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                _withAudio = true;
+                for (int i = 0; i < 120 && (Session.Config == null || Screens == null); i++) yield return null;
+                SelectionEventBus.Select(Place);
+                yield return CardTestInput.UntilSettled(Card.Sheet);
+                yield return Open("m_voice", false);
+                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q("key-play")));
+                for (int i = 0; i < 300 && !(Card.Audio.State == CardAudioState.Playing && Card.Audio.Position > 0.05f); i++) yield return null;
+                Assert.AreEqual(CardAudioState.Playing, Card.Audio.State, "the item plays through the card's owner");
+                Media.Close();
+                AppScreens.Router?.ClosePath();
+                SelectionEventBus.Clear();
+                yield return Frames(10);
+                Assert.IsTrue(Card.Mini.Shown, "the sound plays on in the Mini");
+                var mini = Card.Mini.Mini;
+                yield return CardTestInput.Tap(mini.panel, Middle(mini.CloseButton));
+                yield return Frames(8);
+                Assert.AreEqual(CardAudioState.Idle, Card.Audio.State, "X stops the sound");
+                Assert.IsFalse(Card.Mini.Shown, "and the Mini goes away");
             }
         }
 
@@ -625,6 +654,46 @@ namespace TileStories.Tests
                 finally { MediaPagePrints.Leave(Session); }
             }
             Assert.IsEmpty(found, string.Join("\n", found));
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_S15Full([Values("final")] string run)
+        {
+            _folder = "rounds/U-MD-PROOFS-1/prints";
+            try
+            {
+                using (new CardTestInput.FixedGameViewSize(390, 844))
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        _suffix = "_" + pair;
+                        yield return Open("m_procession", false);
+                        yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("slot-full")));
+                        yield return Frames(6);
+                        yield return Print("full_shown");
+                        float wait = Media.Settings.item.full_controls_s > 0f ? Media.Settings.item.full_controls_s : MediaKitDefaults.FullControlsS;
+                        yield return new WaitForSecondsRealtime(wait + 0.6f);
+                        yield return Print("full_hidden");
+                        Media.Close();
+                        AppScreens.Router?.ClosePath();
+                        yield return Open("m_procession", false);
+                        yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("see-through")));
+                        yield return Frames(6);
+                        yield return Print("see_through");
+                        Media.Close();
+                        AppScreens.Router?.ClosePath();
+                        yield return Frames(2);
+                    }
+                }
+            }
+            finally
+            {
+                _suffix = "";
+                _folder = Folder;
+                MediaPagePrints.Leave(Session);
+            }
         }
 
         [UnityTest, Explicit("prints")]
