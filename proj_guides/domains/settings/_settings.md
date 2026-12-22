@@ -91,7 +91,7 @@ As escolhas do visitante (o 5.º eixo de cada ronda): um só dono, um registo de
 | sound.place | bool | on | V P | 1.3.3 (`settings.ambience` = pode mudar) | mistura de áudio (depois) | [SIM] |
 | sound.vibration | bool | on | V | 1.4 | UiCueService | [SIM] |
 | sound.voice_volume | float 0..1 | por fixar no 1.4 (U-SET1) | V | 1.4 | reprodução de voz (Guia, vídeos) | [SIM] |
-| sound.music_volume | float 0..1 | 0.5 (substitui `guide.music_volume`) | V | 1.4 | reprodução da música do lugar | [SIM] |
+| sound.music_volume | float 0..1 | 0.8 (22 Dez) | V | 1.4 | reprodução da música do lugar | [SIM] |
 | sound.effects_volume | float 0..1 | por fixar no 1.4 (U-SET1) | V | 1.4 | `UiCueService.Play` | [SIM] |
 | sound.haptic_strength | float 0..1 | por fixar no 1.4 (U-SET1) | V | 1.4 | UiCueService | [SIM] |
 | sound.captions | bool | on | V | 1.2.9 › Item page › Captions at start | VideoPiece, AudioPiece, Guia | [SIM] |

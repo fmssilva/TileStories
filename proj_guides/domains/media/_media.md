@@ -185,7 +185,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 **Decidido 22 Dez (comentário no `md-03`):** fica como está no Unity: cada ano é uma linha com o botão do ano, o resumo, o total e o fio. O ano escolhido no filtro do tempo pode ganhar o CTA dourado (opção). Escolher um período rola a página até esse ano.
 
-**Por decidir:** escolher um período com a vista Grade aberta muda sozinho para a Linha do tempo? Rec.: não; a Grade já mostra só esse período, e a vista que o visitante escolheu fica (pergunta na página de revisão).
+**Decidido 22 Dez:** escolher um período com a Grade aberta não muda de vista: a Grade mostra só esse período; na Linha do tempo a página rola até esse ano.
 
 **Decidido 22 Dez (barra de topo + filtros):** a barra de topo da página passa a aceitar, como opção, a barra de filtros lá dentro: a altura ajusta-se, o degradê de transparência acompanha, sai o espaço a mais entre as duas, e uma linha suave com brilho, forte ao centro e a sumir nas bordas, separa-as. É uma opção do `TsTopBar` no kit (ronda U-KIT-TOPBAR, `_app-tab.md`), não uma peça nova.
 
@@ -307,8 +307,9 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - O painel tem 2 ímanes ao largar: perto da base natural do item → encosta-se a ela (o item no seu tamanho natural, a posição de repouso); com menos de ~1 cm de altura → esconde-se e fica só o ⌃. Tocar no ⌃ (ou puxá-lo) devolve o painel à última altura.
 - Um gesto rápido para cima leva ao máximo; para baixo esconde. Com Reduzir movimento, o íman é imediato.
 - A altura fica no estado da página (router): voltar à página repõe-na.
+- **No mundo** (22 Dez): o bloco do item e o painel separam-se: o painel ajusta-se como o visitante quiser e o item vive à parte, na parede, onde até a sua escala muda (contentor no mundo, `world-container/_world-container.md` §16).
 
-**Decidido 22 Dez (ecrã inteiro = um estado da mesma página, não uma página nova):** não entra no caminho. Ao entrar, o esqueleto guarda a altura dos painéis e o scroll; ao sair, repõe tudo como estava. Como se sai (rec., a confirmar na folha da U-KIT-ITEM): (1) o botão «Full» escolhido mostra o ícone de encolher e sai; (2) o gesto/tecla «voltar» sai primeiro do ecrã inteiro, antes de sair da página; (3) arrastar a imagem para baixo sai. Com os comandos escondidos, tocar na imagem mostra-os e o ⌃ fica sempre à vista. O ✕ do topo continua a fechar a página.
+**Decidido 22 Dez (ecrã inteiro = um estado da mesma página, não uma página nova):** não entra no caminho. Ao entrar, o esqueleto guarda a altura dos painéis e o scroll; ao sair, repõe tudo como estava. **Como se sai (decidido 22 Dez):** (1) um ‹ no canto superior direito, sempre à vista (também com os comandos escondidos), volta à página do item; (2) o botão «Full» escolhido mostra o ícone de encolher e sai; (3) o «voltar» do telemóvel sai primeiro do ecrã inteiro, antes de sair da página (`PathPage.BackInside`, U-KIT-PAGE). **Arrastar a imagem para baixo não sai**: com zoom numa imagem ou num 3D, arrastar é mexer no item. Com os comandos escondidos, tocar na imagem mostra-os. O ✕ do topo continua a fechar a página.
 
 **Por decidir:** nada.
 

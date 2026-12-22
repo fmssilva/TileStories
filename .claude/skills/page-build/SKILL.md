@@ -15,8 +15,8 @@ description: TileStories new page, new page skeleton or new mockup - the checkli
 | # | Dimension | Check |
 |---|---|---|
 | 1 | design | only kit parts and tokens; no colour, alpha or size of its own; a grouping container paints nothing; buttons without labels |
-| 2 | design | motion, sound, haptic come from the kit part (`UiMotion` roles, `UiCueService`, `TsPressable`); none hand-made; Reduce Motion / Calm respected (`MotionRule`) |
-| 3 | code | the page is a line of the app path: it calls `ScreenRouter.Current.Visit(address, kind, state)` and restores on `PageReturned(address, state)` (NB-60..84, `RouterRule`); its state object lists every variable to give back (scroll, open sections, chosen point, time, 3D orbit, 360 heading…) |
+| 2 | design | motion, sound, haptic come from the kit parts: a part asks `UiMotion.Of(element, kind)` (the one gate: Reduce Motion / Calm), taps go through `TsPressable` / `TsTap.Hook` (press + cue + haptic), the app's own scrolls through `TsScroll.GlideTo`; no flag, timer or sound of the page's own (`MotionGateGuardTests` is red otherwise) |
+| 3 | code | the page is a line of the app path through its skeleton's `PathPage` (U-KIT-PAGE): one `Open(address, kind, origin)` call; it opens from the button and closes back to it; the skeleton keeps and restores scroll and its parts; the page's `Capture`/`Restore` add only its own (open sections, chosen point, time, 3D orbit, 360 heading…). Never `Visit` / `PageReturned` by hand (kit_lint is red) |
 | 4 | code | rules in pure classes (`*Rule`), the view only draws |
 | 5 | editor | every author choice has a row (skill `editor-rows`); nothing new to edit = written n/a |
 | 6 | data | author data in `places/<id>.json` schema; visitor memory only through the settings owner (one key registry) |
