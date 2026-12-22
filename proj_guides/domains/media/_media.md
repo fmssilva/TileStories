@@ -587,7 +587,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Código:** `FullViewRule`, `SeeThroughRule`, `ZoomPanRule`
 - **Editor:** 1.2.9 › Full screen commands
 - **Dados:** nada novo
-- **Prova:** print ao lado deste; `MediaItemPageSceneTests`
+- **Prova:** `unity/md-15-full.jpg` (4 looks: comandos à vista, escondidos, See through a 50 %); `MediaItemPageSceneTests` (`Full_…`, `SeeThrough_…`, `TheMediaMini_XStopsTheSound_AndRemovesTheMini`). See through = a imagem fica translúcida sobre o que está atrás da página (no telemóvel, a câmara). **Por corrigir (U-MD-FULL-FIX):** comandos sem a cápsula de vidro, pontos 1 e 2 ausentes, subtítulo «Photo · 1662» em falta, quadrado atrás do olho no Playful escuro.
 
 ### Notas
 
