@@ -137,7 +137,7 @@ TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Words/Words.
 TileStories/Assets/Framework/Services/Tests/EditMode/Data	frozen test data of Services' EditMode fixtures
 TileStories/Assets/Framework/Services/Tests/EditMode/Data/card_strings_before.json	the EN and PT text every card key and LivingRoom word had in the retired string tables (frozen 2026-12-03)
 TileStories/Assets/Framework/Services/Runtime/Words/Services.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words
-TileStories/Assets/Framework/Services/Runtime/Ui/Screens	the page view and its foot-control slot (the registries, the router port and PagePlace moved to Services/Runtime/Navigation, U-CL K10)
+TileStories/Assets/Framework/Services/Runtime/Ui/Screens	the page view, its foot-control slot and the world container's door (IWorldStage; the registries, the router port and PagePlace moved to Services/Runtime/Navigation, U-CL K10)
 TileStories/Assets/Framework/Services/Runtime/Device	The phone's device ports: the camera permission (state, the phone's request, its Settings; Android and a stand-in); the phone's tier for the app (AppDevice: the hint, the warm-up's measure, the live step)
 TileStories/Assets/Framework/Services/Runtime/Network	the app's one network state and its notice (NetworkService, AppNetwork), the outbox kept on the phone (OutboxStore, IOutboxSender)
 TileStories/Assets/Framework/Services/Runtime/Visit	the visit's clock over VisitClockRule (VisitClock, AppVisit): the wall's first showing, New visitor, 30 minutes away

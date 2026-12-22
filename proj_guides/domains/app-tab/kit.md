@@ -143,6 +143,21 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsParts | - | `Ui/Components/TsParts.cs` | The kit's shared parts: modifier classes, frame child, focus ring. | ContractNames: --hand, --vol, --wave-rest, --icon-stroke, --fade-, --masked-motif, --stamp-tilt, --type-caps, --chevron-, --itembar-, --timeline-, --demo-arc-, --panelbar-, --navbar-hi-grow, --loader-beat | TapLooks |
 | TsRing | - | `Ui/Components/TsRing.cs` | The focus ring, painted outside its part by the look's gap and width. | - | - |
 
+## World container
+
+What goes on the wall or in the world is one call into the world container: a place's group (`WorldLayer.Place(id)`:
+`Open` a panel beside it, `Enter` a state), the inert wall (`Hold`), the pieces at once (`Admit`); the kit's skeletons reach it
+through `IWorldStage` (`WorldStage.Current`). Never a world-space panel, a projection or a position of a page's own
+(kit_lint section 14, WorldOwnerGuardTests). Laying a piece (`group.Lay`, `PlacingAids`) comes with U-WC2-2.
+
+| entry | file | what | calls |
+|---|---|---|---|
+| IWorldStage | `Ui/Screens/IWorldStage.cs` | The world container's door for the kit's skeletons (IWorldStage, WorldStage). | Use, ResetStaticState |
+| WorldLayer | `Wall/Runtime/Panel/World/WorldLayer.cs` | The wall's world layer: band, rows, places, inert count, pieces at once. | Place, StateOf, Enter, InertOf, Hold, Dispose, Admit, Of, Use, Add, Rows, Covers, Band |
+| PlaceWorldGroup | `Wall/Runtime/Panel/World/PlaceWorldGroup.cs` | One place in the world: its state and its one panel (D8). | Enter, Open, ClosePanel |
+| PlaceGroupRule | `Wall/Runtime/Rules/World/PlaceGroupRule.cs` | A place's state decides what each of its children shows. | Of, Row, HoldsAPanel, Name |
+| WorldBudgetRule | `Wall/Runtime/Rules/World/WorldBudgetRule.cs` | How many pieces the wall holds at once, by verb (MD-196). | Cap, Over |
+
 ## USS blocks no class owns
 
 | sheet | blocks |

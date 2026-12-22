@@ -7749,6 +7749,28 @@
          "mark": "new (MD-100, 316; U-MD2a)"
         },
         {
+         "id": "app.design-system.in-the-world.place-states",
+         "name": "Place states (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "PlaceGroupRule",
+         "help": "Read only: what a place shows in each of its 7 states (Rest, On tap, Inside, Placing, Wall animating, Wall lost, Handling a piece): its identity, region, On tap, page pieces, laid media, Azu and the other places. One rule in code decides it for every client; while a piece is placed or handled the wall's markers take no tap (inert). The play button shows the next state on the running wall (Play first).",
+         "block": "U-WC2-1",
+         "mark": "new (U-WC2-1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.at-once",
+         "name": "At once (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "WorldBudgetRule",
+         "help": "Read only: how many pieces the wall holds at the same time, by how each sits: snapped, over a snapped one, floating, passing. One more than that sends the oldest of its kind back to the dock.",
+         "block": "U-WC2-1",
+         "mark": "new (U-WC2-1)"
+        },
+        {
          "id": "app.design-system.in-the-world.who-uses-it",
          "name": "Who uses it and what it changes",
          "kind": "view",

@@ -3,7 +3,7 @@
 TileStories/Assets/Framework/Wall/Runtime/Lines	the wall's drawn lines: one line from a panel to its place (WorldLineView)
 TileStories/Assets/Framework/Wall/Runtime/Lines/World	the scene side of the lines: LineRenderer views in the markers' layer
 TileStories/Assets/Framework/Wall/Runtime/Panel	the wall panel: any content put on the wall beside a place (world container)
-TileStories/Assets/Framework/Wall/Runtime/Panel/World	the scene side: WallPanelView, WorldLayer (band, screen rows, world.json), WallPanel.uss
+TileStories/Assets/Framework/Wall/Runtime/Panel/World	the scene side: WorldLayer (band, rows, world.json, inert, budget), PlaceWorldGroup (a place's state, its one panel), WallPanelView, WallPanel.uss
 TileStories/Assets/Framework/Wall	the painted wall in AR: config, session, tracking, markers, selection, the zoom
 TileStories/Assets/Framework/Wall/Dev	the wall's dev code and galleries (TileStories.DevTools by .asmref): the demo stages and preview grids (WallDemoHost), marker, cluster and orientation harnesses and scenes
 TileStories/Assets/Framework/Wall/Dev/ClusterGallery	ClusterGalleryScene.unity: the Phase A cluster gallery

@@ -10,8 +10,8 @@ using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
-    // The main AR screen's chrome on the boot's app object: top buttons (in the search's top row), the action bar, the Mini's place and
-    // the guide's panel, on a chrome layer over the wall; what shows is ActionBarRule's; the guide's strip and options over the card;
+    // The main AR screen's chrome: top buttons, action bar, Mini, guide panel.
+    // The main AR screen's chrome on the boot's app object: top buttons (in the search's top row), the action bar, the Mini's place and the guide's panel, on a chrome layer over the wall; what shows is ActionBarRule's; the guide's strip and options over the card;
     // one Azu (DC-192): the Avatar buttons share AvatarSlots, MascotPresenceHost gives the face to one; the bar's ✦ opens the guide's panel.
     public sealed class MainScreenHost : MonoBehaviour
     {
@@ -406,6 +406,7 @@ namespace TileStories.AppShell
             _rowsWall = wall;
             if (wall == null) return;
             var layer = WorldLayer.Of(wall);
+            WorldStage.Use(layer);
             var bar = layer.Add(WorldRow.Bar, () => ScreenFrame.RectOf(Bar));
             var panel = layer.Add(WorldRow.Control, () => ScreenFrame.RectOf(_panel));
             var chat = layer.Add(WorldRow.Control, () => ScreenFrame.RectOf(_guidePanels?.Floating));
@@ -415,7 +416,7 @@ namespace TileStories.AppShell
             _azuWall.Walks = () => AzuPlacement.OnWall(AppLaunchHost.Wall?.Config?.guide?.azu?.world?.walks, ThemeController.Theme);
             _azuWall.Cell = () => AppLaunchHost.Wall?.Config?.guide?.azu?.world;
             _azuWall.Shows = AzuOnWallShows;
-            _unrows = () => { bar(); panel(); chat(); layer.Chosen.HalfTop = () => null; layer.Azu.Shows = () => false; _azuWall = null; };
+            _unrows = () => { bar(); panel(); chat(); WorldStage.Use(null); layer.Chosen.HalfTop = () => null; layer.Azu.Shows = () => false; _azuWall = null; };
         }
 
         private double? CardHalfTop()

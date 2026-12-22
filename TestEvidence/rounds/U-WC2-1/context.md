@@ -1,5 +1,5 @@
 # Context: U-WC2-1 (generated: `python tools/ctx.py --round U-WC2-1`; never edit by hand)
-<!-- ctx-fingerprint {"TestEvidence/rounds/U-WC2-REPLAN/plan.md#1": "83176a085ba6", "TestEvidence/rounds/U-WC2-REPLAN/plan.md#2": "6752dcb32079", "TestEvidence/rounds/U-WC2-REPLAN/plan.md#3": "67a912c30fc7", "TestEvidence/rounds/U-WC2-REPLAN/plan.md#5": "0fdde0da0269", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "b112f9d04882", "pack": "4b1f4cde7e56", "proj_guides/domains/app-tab/_app-tab.md#all": "3f438357858a", "proj_guides/domains/world-container/_world-container.md#11": "ea0cdaeca09e", "proj_guides/domains/world-container/_world-container.md#12": "f5941e596ee8", "proj_guides/domains/world-container/_world-container.md#20": "4306bb6ea72d"} -->
+<!-- ctx-fingerprint {"TestEvidence/rounds/U-WC2-REPLAN/plan.md#1": "83176a085ba6", "TestEvidence/rounds/U-WC2-REPLAN/plan.md#2": "6752dcb32079", "TestEvidence/rounds/U-WC2-REPLAN/plan.md#3": "67a912c30fc7", "TestEvidence/rounds/U-WC2-REPLAN/plan.md#5": "0fdde0da0269", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "5ad634897270", "pack": "2cc93de9c3e6", "proj_guides/domains/app-tab/_app-tab.md#all": "3f438357858a", "proj_guides/domains/world-container/_world-container.md#11": "ea0cdaeca09e", "proj_guides/domains/world-container/_world-container.md#12": "f5941e596ee8", "proj_guides/domains/world-container/_world-container.md#20": "4306bb6ea72d"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: TestEvidence/rounds/U-WC2-REPLAN/plan.md S1; TestEvidence/rounds/U-WC2-REPLAN/plan.md S2; TestEvidence/rounds/U-WC2-REPLAN/plan.md S3; TestEvidence/rounds/U-WC2-REPLAN/plan.md S5; proj_guides/domains/world-container/_world-container.md S11; proj_guides/domains/world-container/_world-container.md S20; proj_guides/domains/world-container/_world-container.md S12.
@@ -21,11 +21,11 @@
 - Media (182; Media L7) the media of a place and of the wall: the record (picture, video, audio, 3D, 360, animation), the place's...
 - PoiEditor (252; Editor) the POI Editor: the Editor assembly's home
 - Routes (0; no asm) routes, My list and suggestions (M10): today only its interface words
-- Services (556; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
+- Services (557; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
 - TestKit (83; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
-- Wall (287; Wall L4) the painted wall in AR: config, session, tracking, markers, selection, the zoom
+- Wall (295; Wall L4) the painted wall in AR: config, session, tracking, markers, selection, the zoom
 - WallTime (79; WallTime L5) the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState, the time control, the...
 - Apps/: LivingRoom the only wall with real content; the dev... . Panorama the printed Panorama dev wall (PW1, _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md): three...
 
@@ -76,20 +76,20 @@
 the painted wall in AR: config, session, tracking, markers, selection, the zoom
 
 ## code folders (.cs files; line = what it holds, what does not go there; ids `code:Wall/<folder>`)
-- Dev/ (19) the wall's dev code and galleries (TileStories.DevTools by .asmref): the demo stages and preview grids (WallDemoHost), marker, cluster and orientation harnesses and scenes
+- Dev/ (20) the wall's dev code and galleries (TileStories.DevTools by .asmref): the demo stages and preview grids (WallDemoHost), marker, cluster and orientation harnesses and scenes
 - Dev/ClusterGallery/ (0) ClusterGalleryScene.unity: the Phase A cluster gallery
 - Dev/MarkerGallery/ (0) MarkerGalleryScene.unity: the Phase A marker gallery, its backdrop and a reference screenshot [sub: Backdrops, Screenshots]
 - Dev/OrientationGallery/ (0) OrientationGalleryScene.unity: the Phase A orientation gallery
 - Editor/ (11) the wall's Editor tools (TileStories.Editor by .asmref): the cluster prefab wiring
-- Runtime/ (149) assembly TileStories.Wall (L4, namespace TileStories.Wall)
+- Runtime/ (152) assembly TileStories.Wall (L4, namespace TileStories.Wall)
 - Runtime/Data/ (19) assembly TileStories.Data (L3, namespace TileStories.Data): the wall's config records, WallConfigData (the root) and the marker system's enums and flags; Find's and the card's Data/ join it by .asmref
 - Runtime/FlatWall/ (1) the flat wall without AR (a phone without AR): its view [sub: World]
 - Runtime/Lines/ (1) the wall's drawn lines: one line from a panel to its place (WorldLineView) [sub: World]
 - Runtime/Markers/ (21) the marker pipeline: LODController and MarkerVisualSettings; World/ holds the uGUI marker views [sub: World]
 - Runtime/OnTap/ (2) On tap: the float a tap on a place's marker opens on the wall. Not the card (Card) nor the Sub-row part (the kit's SubRowView) [sub: World]
-- Runtime/Panel/ (7) the wall panel: any content put on the wall beside a place (world container) [sub: World]
+- Runtime/Panel/ (8) the wall panel: any content put on the wall beside a place (world container) [sub: World]
 - Runtime/Records/ (9) the Wall kit's plain records the rules read and answer (On tap, AR session, faces, sections, Wall Life); RulePurityTests scans them
-- Runtime/Rules/ (57) pure: positions, palettes, hierarchy, orientation, overlap and displacement, visuals, clusters, selection alpha, status ramps, taxonomy names, the wall languages record read (WallLanguageRule) [sub: Copy, Faces, Geometry, OnTap, Sections, Session, Units, WallLife, World]
+- Runtime/Rules/ (59) pure: positions, palettes, hierarchy, orientation, overlap and displacement, visuals, clusters, selection alpha, status ramps, taxonomy names, the wall languages record read (WallLanguageRule) [sub: Copy, Faces, Geometry, OnTap, Sections, Session, Units, WallLife, World]
 - Runtime/Selection/ (3) the tap selection: the event bus, the highlight controller, zoom on select
 - Runtime/Session/ (6) WallSession (loads, localises and spawns a wall, raises its lifecycle events), its dev hook and its config loader [sub: Screen]
 - Runtime/Show/ (1) the wall's show-target resolver (w: a place's marker). Not the registry (Services/Runtime/Ui/Show) nor the player (Guide/Runtime/Show)
@@ -98,9 +98,9 @@ the painted wall in AR: config, session, tracking, markers, selection, the zoom
 - Runtime/WallLife/ (2) Wall Life: the effect director (EffectDirector) and its player over the rules
 - Runtime/Words/ (0) the domain's interface words, written by the words importer
 - Runtime/Zoom/ (1) the zoom's on-screen controls [sub: Screen]
-- Tests/ (108) the wall's tests
-- Tests/EditMode/ (75) EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, zoom math, the LivingRoom scene wiring
-- Tests/PlayMode/ (33) PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
+- Tests/ (112) the wall's tests
+- Tests/EditMode/ (78) EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, zoom math, the LivingRoom scene wiring
+- Tests/PlayMode/ (34) PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
 
 ## editor nodes it owns (`ed:<number>`)
 - 1.2.8 In the world (12 rows, decided): every piece placed on the wall: the general rules, the classes, guiding to its...
@@ -269,7 +269,7 @@ the composition root: what names every owner
 - **Desfazer / refazer** (21 Dez): so onde se edita: no runtime, as paginas que criam (Compose e afins), com um padrao partilhado do kit; no Editor offline, o do Editor (`DocumentHistory`). Nunca nas paginas de ver.
 - Codigo das pecas: `Framework/Services/Runtime/Ui/Components/`. Valores: `Theme.default.asset`. O Editor passa a 1.2.1 a 1.2.10 pela ordem dos niveis (AT-270); os numeros aqui ja sao os novos.
 
-# L2 code: Framework/Services/Runtime/Ui/ (178 .cs; TileStories.Services.Ui)
+# L2 code: Framework/Services/Runtime/Ui/ (179 .cs; TileStories.Services.Ui)
 assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI shared by every domain, the theme and the panel kit
 
 - Actions/ (3) the app's one action registry and the item list every host holds (design system kit)
@@ -281,7 +281,7 @@ assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI sh
 - Motion/ (3) the shared enter and exit presets on the motion tokens (design system kit)
 - Packs/ (1) Settings' Downloads area: the visit pack's size, state and one button (DownloadsView, Packs.uss)
 - Path/ (3) the app's path: the line under a page's title, the list Your path history, the long press, their USS
-- Screens/ (3) the page view and its foot-control slot (the registries, the router port and PagePlace moved to Services/Runtime/Navigation, U-CL K10)
+- Screens/ (4) the page view and its foot-control slot (the registries, the router port and PagePlace moved to Services/Runtime/Navigation, U-CL K10)
 - Shared/ (8) the panel kit both UI systems use: PanelSettings, safe area, screen hit test, accessibility helpers, sprite and font key libraries
 - Show/ (2) the app's one show-target registry and its node. Not the address type (Runtime/Show) nor a domain's resolver (its own Show/ folder)
 - Theme/ (15) the theme: ThemeAsset, ThemeController, the generated USS and the .tss every panel loads

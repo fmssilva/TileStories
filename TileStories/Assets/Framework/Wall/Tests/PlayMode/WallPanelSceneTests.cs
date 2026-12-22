@@ -15,8 +15,8 @@ using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 namespace TileStories.Tests
 {
-    // The world container on the REAL LivingRoom scene, on the flat wall (the no-AR stage; plan WC W2, proofs 1-5 and 7-9): a wall panel
-    // beside a place holds a content drawn at 390 px (a card stub, an On tap stub: App tab elements), its one line from the marker's centre
+    // The world container on the real LivingRoom scene, flat wall.
+    // The world container on the REAL LivingRoom scene, on the flat wall (the no-AR stage; plan WC W2, proofs 1-5 and 7-9): a wall panel beside a place holds a content drawn at 390 px (a card stub, an On tap stub: App tab elements), its one line from the marker's centre
     // to its centre behind it, its size from the visitor's distance, its turn up to the cap, inside the band, on the free side, moved,
     [Category("Wall")]
     public class WallPanelSceneTests : SearchSceneFixture
@@ -613,6 +613,7 @@ namespace TileStories.Tests
         {
             yield return Panel(WallPanelDemo.CardSize);
             var v = View;
+            string first = v.AnchorId;
             var stub = Stub(new Vector2(300, 180), "ontap");
             var again = WallPanelView.Make(Session, v.AnchorId, WorldClasses.Panel, null, stub);
             Assert.AreSame(v, again, "the same container");
@@ -625,6 +626,31 @@ namespace TileStories.Tests
             Assert.IsTrue(v == null, "the first place's panel closed");
             Assert.AreEqual(1, WorldLayer.Of(Session).Panels.Count, "one open panel (WP-48)");
             Assert.AreEqual(other.PoiId, WorldLayer.Of(Session).Panels[0].AnchorId);
+            Assert.AreSame(next, WorldLayer.Of(Session).Place(other.PoiId).Panel, "D8 lives in the place's group: it holds the one panel");
+            Assert.IsNull(WorldLayer.Of(Session).Place(first).Panel, "the other place's group holds none");
+        }
+
+        [UnityTest]
+        public IEnumerator TheBudget_AFourthFloat_SendsTheOldestBack_ASecondSnapTheSnappedOne_ThePanelsStay()
+        {
+            yield return Panel(WallPanelDemo.CardSize);
+            var layer = WorldLayer.Of(Session);
+            var back = new List<string>();
+            var gone = new List<System.Action>();
+            for (int i = 1; i <= 4; i++)
+            {
+                string name = "float " + i;
+                gone.Add(layer.Admit(WorldVerb.Float, () => back.Add(name)));
+            }
+            CollectionAssert.AreEqual(new[] { "float 1" }, back, "a 4th float sends the oldest back to the dock");
+            gone.Add(layer.Admit(WorldVerb.Snap, () => back.Add("snap 1")));
+            gone.Add(layer.Admit(WorldVerb.Snap, () => back.Add("snap 2")));
+            CollectionAssert.AreEqual(new[] { "float 1", "snap 1" }, back, "a 2nd snap sends the snapped one back");
+            Assert.AreEqual(4, layer.Laid.Count, "3 floats and 1 snap on the wall");
+            yield return Frames(2);
+            Assert.IsTrue(View != null && View.Shown, "the place's panel is no laid piece: it stays");
+            foreach (var g in gone) g();
+            Assert.AreEqual(0, layer.Laid.Count, "each piece leaves the count when it goes");
         }
     }
 }

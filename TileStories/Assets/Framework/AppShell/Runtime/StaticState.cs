@@ -47,6 +47,7 @@ namespace TileStories.AppShell
             new Entry(typeof(ScreenUIHit), ScreenUIHit.ResetStaticState, "Claims"),
             new Entry(typeof(AppScreens), AppScreens.ResetStaticState, "Current", "Router", "Views"),
             new Entry(typeof(ScreenRouter), ScreenRouter.ResetStaticState, "Current"),
+            new Entry(typeof(WorldStage), WorldStage.ResetStaticState, "Current"),
             new Entry(typeof(PathPage), PathPage.ResetStaticState, "_live", "Replaying"),
             new Entry(typeof(CardPath), CardPath.ResetStaticState, "_attached"),
             new Entry(typeof(AppLaunch), AppLaunch.ResetStaticState, "Preset"),

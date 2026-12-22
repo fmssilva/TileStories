@@ -1,10 +1,11 @@
-// 1.2.8 In the world (the container's definition), 2.5 In the world (this wall's override) and each client's In the world
+// In the world rows: 1.2.8 (App), 2.5 (this wall), each client's cell.
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using TileStories.Data;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Editor
@@ -105,6 +106,41 @@ namespace TileStories.Editor
             var p = WorldClassResolver.Of(WorldClasses.Panel, null, null, App(ctx));
             EditorRowDrawers.Passive(row, "A " + N(p.Cm ?? 0) + " cm panel, at least " + N(p.Min?.Value ?? 0) + " % of the screen");
         }
+
+        public const string StatesRow = AppPrefix + "place-states", AtOnceRow = AppPrefix + "at-once";
+        public const string PlayWords = "▶ Next state on the Game view", PlayFirst = "▶ Press Play first: the stage runs on the wall";
+
+        internal static Func<bool> PlayingForTest;
+        internal static Func<PlaceState> PlayForTest;
+
+        [EditorRow(StatesRow)]
+        private static void DrawStates(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            bool playing = PlayingForTest?.Invoke() ?? Application.isPlaying;
+            bool go;
+            using (new EditorGUI.DisabledScope(!playing))
+                go = EditorRowDrawers.Press(row, playing ? PlayWords : PlayFirst);
+            if (go && playing)
+            {
+                if (PlayForTest != null) PlayForTest();
+                else WorldStatesDemo.Next(UnityEngine.Object.FindFirstObjectByType<WallSession>());
+            }
+            var shown = Application.isPlaying ? WorldStatesDemo.ShownOn(UnityEngine.Object.FindFirstObjectByType<WallSession>()) : (PlaceState?)null;
+            using (new EditorGUI.IndentLevelScope())
+                foreach (var st in PlaceGroupRule.States)
+                    POIEditorToolWindow.DrawReadOnlyField(PlaceGroupRule.Name(st) + (st == shown ? "  (shown)" : ""), StateLine(st));
+        }
+
+        public static string StateLine(PlaceState s)
+        {
+            var v = PlaceGroupRule.Of(s);
+            return string.Join(" · ", PlaceGroupRule.Children.Zip(PlaceGroupRule.Row(v), (c, x) => c + " " + PlaceGroupRule.Name(x))) + (v.Inert ? " · the wall inert" : "");
+        }
+
+        public static string AtOnce() => string.Join(" · ", WorldBudgetRule.Verbs.Select(v => v + " " + WorldBudgetRule.Cap(v))) + "; one more sends the oldest back";
+
+        [EditorRow(AtOnceRow)]
+        private static void DrawAtOnce(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, AtOnce());
 
         [EditorRow(AppPrefix + "class-panel")] private static void AppPanel(EditorPartContext c, EditorIndex.Row r) => ClassRow(c, r, Level.App, WorldClasses.Panel);
         [EditorRow(AppPrefix + "class-azu")] private static void AppAzu(EditorPartContext c, EditorIndex.Row r) => ClassRow(c, r, Level.App, WorldClasses.Azu);

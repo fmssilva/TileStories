@@ -44,6 +44,12 @@ HAND_DEFAULT = "| label | page | why it is essential |\n|---|---|---|\n"
 CLASS = re.compile(r"^    public (?:(?:static|sealed|abstract|partial)\s+)*class (\w+)(?:\s*:\s*([\w.<>]+))?", re.M)
 BLOCK = re.compile(r'const string (?:Block|RootClass)\s*=\s*"([a-z0-9-]+)"')
 SHORT = "Assets/Framework/Services/Runtime/Ui/"
+# the world container's entry points (U-WC2-1): what goes on the wall or in the world is one call into these, never placed by hand
+WALL = "Assets/Framework/Wall/Runtime/"
+WORLD_PARTS = (("IWorldStage", SHORT + "Screens/IWorldStage.cs"), ("WorldLayer", WALL + "Panel/World/WorldLayer.cs"),
+               ("PlaceWorldGroup", WALL + "Panel/World/PlaceWorldGroup.cs"), ("PlaceGroupRule", WALL + "Rules/World/PlaceGroupRule.cs"),
+               ("WorldBudgetRule", WALL + "Rules/World/WorldBudgetRule.cs"))
+DOOR = re.compile(r"^\s+public (?:static )?(?!class|enum|struct|interface|const|readonly|event)[\w<>\[\],.?]+ (\w+)\s*\(", re.M)
 
 
 def header(text, at):
@@ -184,6 +190,19 @@ def skeleton_problems(found=None, without=None):
     return out
 
 
+def world_rows():
+    """[(name, file, what, calls)] of the world container's entry points, from their code."""
+    out = []
+    for name, rel in WORLD_PARTS:
+        f = PROJECT / rel
+        if not f.is_file():
+            continue
+        text = f.read_text(encoding="utf-8-sig", errors="replace").replace("\r\n", "\n")
+        calls = list(dict.fromkeys(m.group(1) for m in DOOR.finditer(text)))
+        out.append((name, rel, header(text, 0), ", ".join(calls) or "-"))
+    return out
+
+
 def render():
     levels, pages = owner_levels(), demos()
     rows, owned = [], set()
@@ -225,6 +244,16 @@ def render():
         out += [f"## {titles[lv]} ({len(sel)})", "", "| part | block | file | what | options | demo pages |", "|---|---|---|---|---|---|"]
         for _lv, n, rel, what, opts, shown, block in sel:
             out.append(f"| {n} | {cell(block and '.' + block)} | `{rel.replace(SHORT, 'Ui/')}` | {cell(what)} | {cell(opts)} | {shown} |")
+        out.append("")
+    world = world_rows()
+    if world:
+        out += ["## World container", "",
+                "What goes on the wall or in the world is one call into the world container: a place's group (`WorldLayer.Place(id)`:",
+                "`Open` a panel beside it, `Enter` a state), the inert wall (`Hold`), the pieces at once (`Admit`); the kit's skeletons reach it",
+                "through `IWorldStage` (`WorldStage.Current`). Never a world-space panel, a projection or a position of a page's own",
+                "(kit_lint section 14, WorldOwnerGuardTests). Laying a piece (`group.Lay`, `PlacingAids`) comes with U-WC2-2.", "",
+                "| entry | file | what | calls |", "|---|---|---|---|"]
+        out += [f"| {n} | `{rel.replace(SHORT, 'Ui/').replace('Assets/Framework/', '')}` | {cell(what)} | {cell(calls)} |" for n, rel, what, calls in world]
         out.append("")
     extra = uss_blocks(owned)
     if extra:

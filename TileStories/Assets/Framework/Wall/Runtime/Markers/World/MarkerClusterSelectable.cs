@@ -4,16 +4,15 @@ using UnityEngine.EventSystems;
 
 namespace TileStories.Wall
 {
-    // Thin tap target on POI_Cluster.prefab: a tap on a cluster aggregate reports its member POIs
-    // through SelectionEventBus.SelectCluster (zoom-on-select zooms in so the cluster breaks apart).
-    // A cluster is not a POI, so it never becomes the selection.
+    // A cluster's tap (POI_Cluster.prefab): reports its members (SelectionEventBus.SelectCluster; zoom-on-select breaks it apart).
+    // A cluster is never the selection. Nothing while the wall is inert (WorldLayer.Hold).
     [DisallowMultipleComponent]
     [RequireComponent(typeof(MarkerClusterView))]
     public sealed class MarkerClusterSelectable : MonoBehaviour, IPointerClickHandler
     {
-        // Raised by uGUI's GraphicRaycaster when the cluster is tapped
         public void OnPointerClick(PointerEventData eventData)
         {
+            if (WorldLayer.InertOf(GetComponentInParent<WallSession>() ?? FindFirstObjectByType<WallSession>())) return;
             var view = GetComponent<MarkerClusterView>();
             if (view != null && view.MemberPoiIds != null)
                 SelectionEventBus.SelectCluster(new List<string>(view.MemberPoiIds));

@@ -6,12 +6,9 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // The wall's show targets (DC-211, DC-214, DC-216): the resolver of w: -- w:<place id> = that place's marker on the wall, and
-    // "@x,y,w,h" inside its box. Its live quad = the box's 4 corners projected now; in view = inside the guiding area (ChosenPlaceGuide).
-    // Reach: in view, Marker (its Go selects it, as a tap on it does); off, WorldMove (the visitor turns or walks: its Go shows the edge
-    // guide and answers whether it is in view yet). Show = the App tab's Show frame on it through the world layer's one pass (off: the
-    // edge guide first); Clear takes it away. A named region of the wall photo (w:<id>/d:<region>) waits for the wall photo's Media record
-    // (U-DC16 shape): none yet. AppShowTargets registers it with the running wall.
+    // The wall's show targets: a place's marker (w:) and areas inside it.
+    // The wall's show targets (DC-211/214/216): w:<place id> = that place's marker, "@x,y,w,h" an area inside its box. In view: Reach Marker (Go selects it as a tap does; nothing while the wall is inert); off: WorldMove and the edge guide.
+    // Show = the Show frame through the world layer's one pass; AppShowTargets registers it with the running wall.
     public sealed class WallShowTargets : IShowResolver
     {
         public const string MarkerKind = "marker", AreaKind = "area";
@@ -52,7 +49,6 @@ namespace TileStories.Wall
                 () => m != null ? ChosenPlaceGuide.MarkerBox(m, session.MarkerSpawnRoot) : null);
         }
 
-        // The places' markers (what list_targets walks from a wall root): none under a marker
         public IReadOnlyList<ShowNode> Children(ShowNode node) => Array.Empty<ShowNode>();
 
         private static MarkerView Marker(WallSession session, string id)
@@ -69,7 +65,7 @@ namespace TileStories.Wall
             bool seen = Seen(layer, corners());
             var node = new ShowNode { Path = path, Prefix = ShowTarget.Wall, Id = id, Kind = kind, Name = name, InView = seen };
             node.Reach = seen
-                ? new Reach(ReachKind.Marker, go: () => { SelectionEventBus.Select(id); return true; })
+                ? new Reach(ReachKind.Marker, go: () => { if (layer.Inert) return false; SelectionEventBus.Select(id); return true; })
                 : new Reach(ReachKind.WorldMove, go: () => { layer.Chosen.Show(path, corners); return Seen(layer, corners()); });
             node.Quad = () => Quad(corners());
             node.Show = _ => { layer.Chosen.Show(path, corners); return true; };
@@ -77,7 +73,6 @@ namespace TileStories.Wall
             return node;
         }
 
-        // The corners as seen now (the screen UI's points), null behind the camera or without one
         private static Vector2[] Quad(Vector3[] corners)
         {
             var cam = Camera.main;
@@ -94,7 +89,6 @@ namespace TileStories.Wall
             return q;
         }
 
-        // In the guiding area now (the last pass's area; before any pass, the screen)
         private static bool Seen(WorldLayer layer, Vector3[] corners)
         {
             var q = Quad(corners);
@@ -110,7 +104,6 @@ namespace TileStories.Wall
             return c.x >= a.L && c.x <= a.Right && c.y >= a.T && c.y <= a.Bottom;
         }
 
-        // A sub-box of a box's 4 corners (top-left first) by its 0-1 rect (bilinear: the box seen in perspective stays a quad)
         public static Vector3[] Inside(Vector3[] box, Rect r)
         {
             if (box == null) return null;
