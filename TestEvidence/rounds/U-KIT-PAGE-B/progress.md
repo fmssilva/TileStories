@@ -1,0 +1,4 @@
+14:23 · reviewer fixes 1-5 in (Full comes back shown, keep before Page nulled, no stale pending, crumb = NB-79 fade, why-names); PlayMode 66/67 (ShowPath only), EditMode 39/39, sheet_B reprinted · next: report
+14:07 · Architect's fix in: Media lines carry list/way/line-under, Return rebuilds them (link and back = 2 of 7, card's gallery and filter back); PlayMode 64/65 (only ShowPath hand test, reasoned), EditMode 39/39; sheet_B refreshed · next: report
+13:52 · B1+B2 built, BlockFullView.ReturnTo gone; my new scene test green; sheet_B out; fixed ShowPage disc icon leak and the swipe test's wait for the new close motion · next: final PlayMode + EditMode reruns, report · sheet: TestEvidence/rounds/U-KIT-PAGE-B/sheet_B.jpg
+13:42 · B1 Media item+gallery on PathPage, B2 CardPath on PathPage, baseline path-by-hand 0, compile+lints green · next: Unity refresh, PathPageTests + AppPathSceneTests · sheet: TestEvidence/rounds/U-KIT-PAGE-B/sheet_B.jpg (pending)

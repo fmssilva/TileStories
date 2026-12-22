@@ -34,15 +34,14 @@ namespace TileStories.Services
 
         private readonly List<Action> _leaving = new();
         private IMediaSource _hostMedia;
-        private bool _followed;
         private Action _gone;
 
         public const string SheetClass = "ts-pageview--sheet", RowClass = "ts-pageview__row", PageClass = "ts-pageview__page", WorldClass = "ts-pageview--world";
 
-        public PageView(VisualElement layer, string rootName, string pageName, bool sheetPage = false)
+        public PageView(VisualElement layer, string rootName, string pageName, bool sheetPage = false, string owner = null)
         {
             Root = new TsScreen(sheetPage ? TsScreen.SheetForm : TsScreen.OverForm) { name = rootName };
-            Path = new PathPage(rootName, Root) { Router = () => PathRouter?.Invoke(), Hide = () => Shut(!_followed) };
+            Path = new PathPage(owner ?? rootName, Root) { Router = () => PathRouter?.Invoke(), Hide = () => Shut(true) };
             Bar = new TsTopBar(EndPath, GoBack, OpenList, sheetPage ? TogglePlace : null);
             Page = new VisualElement { name = pageName };
             if (sheetPage)
@@ -72,14 +71,8 @@ namespace TileStories.Services
 
         public void Open(IMediaSource hostMedia, string address, string kind, VisualElement origin = null, string jump = "", string baseAddress = "")
         {
-            Show(hostMedia, false);
+            Show(hostMedia);
             Path.Open(address, kind, origin, jump, false, baseAddress);
-        }
-
-        public void Open(IMediaSource hostMedia, Func<string> address, string baseAddress)
-        {
-            Show(hostMedia, true);
-            Path.Follow(address, baseAddress);
         }
 
         public void Scroll(ScrollView scroll) => Path.Add(new ScrollPart(scroll));
@@ -160,11 +153,10 @@ namespace TileStories.Services
 
         public void Shut() => Shut(false);
 
-        private void Show(IMediaSource hostMedia, bool followed)
+        private void Show(IMediaSource hostMedia)
         {
             Shut();
             _gone?.Invoke();
-            _followed = followed;
             _hostMedia = hostMedia;
             Media = new ScopedMediaSource(hostMedia);
             Bar.Path.Use(() => PathRouter?.Invoke());

@@ -92,7 +92,7 @@ namespace TileStories.Card
             PageStrip.style.display = tiled ? DisplayStyle.Flex : DisplayStyle.None;
             PageSlot.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
             Root.EnableInClassList(OverWallClass, wall);
-            Flow.Where.Icon = wall ? "toScreen" : "onWall";
+            Flow.Where.Icon = wall ? "toScreen" : on ? "onWall" : "map";
             PlacePageRoom();
             TopBand.style.visibility = on && !wall ? Visibility.Hidden : StyleKeyword.Null;
             Stack.Scroll.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
@@ -529,6 +529,7 @@ namespace TileStories.Card
 
         public void Hide()
         {
+            Path?.Page.Shut();
             Takeover?.Close();
             Overlay?.Close();
             _context = null;
@@ -635,12 +636,7 @@ namespace TileStories.Card
             CloseButton.tooltip = crumb != null && crumb.BaseKey != "" ? AppWords.Get("path_close_" + crumb.BaseKey) : strings?.Get(CardStrings.Keys.Close) ?? "";
         }
 
-        private void BackOnePage()
-        {
-            var router = Path.Router;
-            var rows = router?.List();
-            if (rows != null && rows.Count >= 2) router.ReturnTo(rows[1].Address);
-        }
+        private void BackOnePage() => Path.Page.Previous();
 
         public PathListView PathList { get; private set; }
 

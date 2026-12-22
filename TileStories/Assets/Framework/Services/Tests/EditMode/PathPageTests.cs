@@ -1,5 +1,5 @@
 // PathPage on the real router: visits, keeps, restores its own line.
-// It ignores another owner's line (Lost), keeps one line across a sibling turn, and holds the one replay flag while a line is handed back.
+// Another owner's line lets it go only once its own left the path; one line across a sibling turn; the one replay flag while handed back.
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine.UIElements;
@@ -142,6 +142,46 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("", block.Address, "off the path");
             _router.ClosePath();
             Assert.AreEqual(1, lost, "a page off the path hears nothing more");
+        }
+
+        [Test]
+        public void AChildsLineHandedBack_LeavesThePageUnderIt_AndItsOwnStateStillComesBack()
+        {
+            var card = Page("card");
+            var block = Page("full");
+            var part = new Part { Value = 40f };
+            card.Add(part);
+            int lost = 0, restored = 0;
+            card.Lost = () => lost++;
+            card.Restore = _ => restored++;
+            card.Capture = () => "stop";
+            card.Open("poi:a", "card");
+            block.Open("poi:a/b:k", "block");
+            Page("viewer").Open("poi:a/b:k/m:0", "viewer");
+            _router.Back();
+            Assert.AreEqual("poi:a/b:k", _router.Here);
+            Assert.AreEqual((0, 0), (lost, restored), "the block's line: the card stays under it, on the path");
+            Assert.AreEqual("poi:a", card.Address);
+            part.Loaded = float.NaN;
+            _router.Back();
+            Assert.AreEqual((0, 1), (lost, restored), "its own line back: restored");
+            Assert.AreEqual(40f, part.Loaded, "with the scroll it kept when the block opened over it");
+        }
+
+        [Test]
+        public void BackInsideHere_AsksOnlyThePageShown()
+        {
+            var card = Page("card");
+            var item = Page("media");
+            int asked = 0;
+            card.BackInside = () => { asked++; return true; };
+            card.Open("poi:a", "card");
+            item.BackInside = () => false;
+            item.Open("poi:a/m:1", "item");
+            Assert.IsFalse(PathPage.BackInsideHere(), "the item shown has no inner step");
+            Assert.AreEqual(0, asked, "the card under it is not asked");
+            item.BackInside = () => true;
+            Assert.IsTrue(PathPage.BackInsideHere());
         }
 
         [Test]

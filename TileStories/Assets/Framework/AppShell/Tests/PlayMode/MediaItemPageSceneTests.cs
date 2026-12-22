@@ -321,6 +321,7 @@ namespace TileStories.Tests
                 Assert.AreEqual(1, Page.Q<TsItemBar>("item-bar").Current, "the bar rings it");
                 yield return CardTestInput.Tap(Page.panel, Middle(Page.Q("ts-topbar-back")));
                 yield return Frames(4);
+                yield return CardTestInput.EffectsDone();
                 Assert.AreEqual(MediaDepthRule.Gallery, Media.Levels.LastOrDefault(), "\u2039 went one page back: the gallery's level");
                 Assert.AreEqual(DisplayStyle.None, Page.resolvedStyle.display, "the gallery is not this page's (U-MD4b)");
             }

@@ -48,6 +48,7 @@ namespace TileStories.AppShell
             new Entry(typeof(AppScreens), AppScreens.ResetStaticState, "Current", "Router", "Views"),
             new Entry(typeof(ScreenRouter), ScreenRouter.ResetStaticState, "Current"),
             new Entry(typeof(PathPage), PathPage.ResetStaticState, "_live", "Replaying"),
+            new Entry(typeof(CardPath), CardPath.ResetStaticState, "_attached"),
             new Entry(typeof(AppLaunch), AppLaunch.ResetStaticState, "Preset"),
             new Entry(typeof(TileStories.Guide.GuideVoiceService), TileStories.Guide.GuideVoiceService.ResetStaticState, "Notice"),
             new Entry(typeof(TileStories.Guide.GuideOptionsSheet), TileStories.Guide.GuideOptionsSheet.ResetStaticState, "KeyboardHeight"),

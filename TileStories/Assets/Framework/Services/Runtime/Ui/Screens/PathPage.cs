@@ -1,6 +1,6 @@
 // One page on the app's path: every page skeleton composes one (U-KIT-PAGE).
-// Open visits its line (the page on top kept first) and grows from its button; a line of its own handed back is restored, another
-// lets it go back into that button; a line its owner reopens later keeps its state until then. Off the path only the motion plays.
+// Open visits its line (the page on top kept first) and grows from its button; a line of its own handed back is restored; a line that
+// left its own off the path lets it go back into that button; one its owner reopens later keeps its state. Off the path only the motion.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -76,7 +76,6 @@ namespace TileStories.Services
         private IScreenRouter _hooked;
         private string _base = "";
         private string _address = "";
-        private Func<string> _follow;
         private PageState _pending;
         private EffectHandle _closing;
         private int _closingVersion;
@@ -91,7 +90,7 @@ namespace TileStories.Services
         }
 
         public string Owner { get; }
-        public string Address => _follow != null ? _follow() ?? "" : _address;
+        public string Address => _address;
         public VisualElement Origin { get; private set; }
         public Func<IScreenRouter> Router { get; set; } = () => ScreenRouter.Current;
         public Func<object> Capture { get; set; }
@@ -99,6 +98,7 @@ namespace TileStories.Services
         public Action Lost { get; set; }
         public Func<bool> BackInside { get; set; }
         public Action Hide { get; set; }
+        public bool Motion { get; set; } = true;
 
         public bool IsHere
         {
@@ -124,7 +124,6 @@ namespace TileStories.Services
             if (router != null && !Replaying && !string.IsNullOrEmpty(address))
                 foreach (var page in _live.ToArray())
                     if (page.Address == router.Here) page.Keep();
-            _follow = null;
             _address = address ?? "";
             _base = baseAddress ?? "";
             if (Address != "" && !_live.Contains(this)) _live.Add(this);
@@ -133,34 +132,24 @@ namespace TileStories.Services
             _pending = null;
             if (!Replaying)
                 foreach (var part in _parts) part.Load(pending ?? new PageState { Owner = Owner, Address = Address });
-            if (router != null && !Replaying && Address != "") router.Visit(Address, kind, jump, start, new PageState { Owner = Owner, Address = Address });
-            UiEffects.OpenFromOriginWhenLaidOut(_root, origin);
-        }
-
-        public void Follow(Func<string> address, string baseAddress)
-        {
-            StopClosing();
-            Shut();
-            Origin = null;
-            _follow = address;
-            _base = baseAddress ?? "";
-            Hook();
+            if (router != null && !Replaying && Address != "") router.Visit(Address, kind, jump, start, Fresh());
+            if (Motion) UiEffects.OpenFromOriginWhenLaidOut(_root, origin);
         }
 
         public void Show(string address)
         {
             string was = Address;
-            if (_follow != null || was == "" || string.IsNullOrEmpty(address) || address == was) return;
+            if (was == "" || string.IsNullOrEmpty(address) || address == was) return;
             _address = address;
             foreach (var part in _parts) part.Load(new PageState { Owner = Owner, Address = address });
             var router = Live;
-            if (router != null && !Replaying && router.Here == was) router.Keep(was, new PageState { Owner = Owner, Address = address }, address);
+            if (router != null && !Replaying && router.Here == was) router.Keep(was, Fresh(), address);
         }
 
         public void Keep()
         {
             var router = Live;
-            if (router == null || Replaying || _follow != null || Address == "") return;
+            if (router == null || Replaying || Address == "") return;
             router.Keep(Address, Envelope());
         }
 
@@ -169,6 +158,20 @@ namespace TileStories.Services
             if (BackInside?.Invoke() == true) return;
             if (IsHere) Live.Back();
             else Close();
+        }
+
+        public void Previous()
+        {
+            var router = Live;
+            var rows = router?.List();
+            if (rows != null && rows.Count >= 2) router.ReturnTo(rows[1].Address);
+        }
+
+        public static bool BackInsideHere()
+        {
+            foreach (var page in _live.ToArray())
+                if (page.IsHere && page.BackInside?.Invoke() == true) return true;
+            return false;
         }
 
         public void Close()
@@ -189,9 +192,8 @@ namespace TileStories.Services
 
         public void Shut()
         {
-            if (_follow == null && _address == "") return;
+            if (_address == "") return;
             if (IsHere) Keep();
-            _follow = null;
             _address = "";
             _base = "";
             _live.Remove(this);
@@ -211,6 +213,15 @@ namespace TileStories.Services
         {
             Replaying = false;
             _live.Clear();
+        }
+
+        private PageState Fresh() => new() { Owner = Owner, Address = Address, Own = Capture?.Invoke() };
+
+        private bool OnPath(IScreenRouter router)
+        {
+            foreach (var row in router.List())
+                if (row.Address == Address) return true;
+            return false;
         }
 
         private PageState Envelope()
@@ -243,7 +254,7 @@ namespace TileStories.Services
 
         private void OnReturned(string address, object state)
         {
-            if (Replaying || _follow != null || Live == null || Live != _hooked) return;
+            if (Replaying || Live == null || Live != _hooked) return;
             _pending = null;
             if (Owner != "" && state is PageState own && own.Owner == Owner)
             {
@@ -253,13 +264,13 @@ namespace TileStories.Services
                     Restore?.Invoke(own);
                     if (Address != own.Address)
                     {
-                        _pending = own;
+                        if (!_live.Exists(p => p != this && p.Owner == Owner && p.Address == own.Address)) _pending = own;
                         return;
                     }
                     foreach (var part in _parts) part.Load(own);
                 });
             }
-            else if (Address != "")
+            else if (Address != "" && !OnPath(_hooked))
                 Replay(() =>
                 {
                     (Lost ?? Hide)?.Invoke();

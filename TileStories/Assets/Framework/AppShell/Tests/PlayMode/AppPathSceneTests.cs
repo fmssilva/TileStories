@@ -1,6 +1,6 @@
 // The app's path on the real LivingRoom scene, real taps.
 // The one head (card and pages), its path line and «Your path history» (NB-79..97, MD-284/539/540), phone portrait, Premium light;
-// a block page grows from its slot and comes back at its scroll from a viewer. Prints: TestEvidence/U-AP1c/*.png
+// a block page and a Media item grow from their slot or tile and come back as left. Prints: TestEvidence/U-AP1c/*.png
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -12,8 +12,10 @@ using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.Data;
 using TileStories.LookKit;
+using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
+using TileStories.WallTime;
 
 namespace TileStories.Tests
 {
@@ -31,6 +33,7 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator Leave()
         {
+            if (Session != null && MediaService.Of(Session).IsOpen) MediaService.Of(Session).Close();
             Sheet?.PathList?.Close();
             Takeover?.List?.Close();
             if (Takeover != null && Takeover.IsOpen) Takeover.Close();
@@ -338,6 +341,134 @@ namespace TileStories.Tests
             finally { UiEffects.Driver = keep; }
         }
 
+        private MediaService Media => MediaService.Of(Session);
+        private static MediaPageMount Item => MediaPageMount.Current;
+
+        private IEnumerator OpenGalleryTile(int tile)
+        {
+            var gallery = MediaGalleryMount.Current?.Page;
+            Assert.IsNotNull(gallery, "precondition: the card's gallery");
+            for (int i = 0; i < 120 && (gallery.Tiles.Count <= tile || gallery.Tiles[tile].Root.worldBound.height <= 0f); i++) yield return null;
+            yield return Tap(gallery.Tiles[tile].Root);
+            yield return CardTestInput.Settle(0.4f);
+            yield return CardTestInput.EffectsDone();
+            Assert.AreEqual(MediaDepthRule.Item, Media.Levels.LastOrDefault(), "the tile opens its item");
+            Assert.AreEqual(Media.Address, Router.Here, "the item's line on the path");
+            Assert.AreSame(gallery.Tiles[tile].Root, Item.View.Path.Origin, "the item page grew from its tile");
+        }
+
+        private IEnumerator OpenCardsGallery()
+        {
+            yield return OpenCard(Painting);
+            Sheet.SetStop(SheetStopRule.Stop.Full);
+            yield return CardTestInput.UntilSettled(Sheet);
+            Assert.IsTrue(Card.OpenMedia(Card.MediaSetOf(MediaSet.PlacePrefix + Painting), "", null, MediaOrigin.Kind.CardBar), "the bar's Media");
+            yield return CardTestInput.Settle(0.5f);
+        }
+
+        [UnityTest]
+        public IEnumerator MediaItem_LeftInFull_ComesBackInFull_ControlsShown_AndBackLeavesFullFirst()
+        {
+            yield return OpenCardsGallery();
+            yield return OpenGalleryTile(0);
+            string first = Router.Here, item = Media.State.Item;
+            yield return Tap(Item.View.Root.Q<TsIconButton>("slot-full"));
+            Assert.IsTrue(Item.Page.IsFull, "precondition: Full");
+            float wait = Media.Settings.item.full_controls_s > 0f ? Media.Settings.item.full_controls_s : MediaKitDefaults.FullControlsS;
+            yield return new WaitForSecondsRealtime(wait + 0.4f);
+            Assert.IsTrue(Item.Page.Bare, "precondition: the controls hid");
+
+            Media.Follow("poi:" + Painting + "/m:" + Media.State.List.First(k => k != item), Media.Address);
+            yield return CardTestInput.Settle(0.5f);
+            Router.Back();
+            yield return CardTestInput.Settle(0.3f);
+            Assert.AreEqual(first, Router.Here, "‹: the first item's line");
+            Assert.IsTrue(Item.Page.IsFull, "it comes back in Full, as left");
+            Assert.IsFalse(Item.Page.Bare, "with its controls shown");
+
+            Router.Back();
+            yield return CardTestInput.Settle(0.3f);
+            Assert.IsFalse(Item.Page.IsFull, "Back leaves Full first");
+            Assert.AreEqual(first, Router.Here, "and stays on the item's line");
+            Router.Back();
+            yield return CardTestInput.Settle(0.5f);
+            Assert.AreNotEqual(first, Router.Here, "then Back leaves the page");
+        }
+
+        [UnityTest]
+        public IEnumerator MediaItem_PointAndStop_AfterAPlaceLink_BackAsLeft()
+        {
+            yield return OpenCardsGallery();
+            yield return OpenGalleryTile(0);
+            string first = Router.Here;
+            Item.Page.State.Point = "d:x";
+            Item.Page.State.PanelStop = SheetStopRule.Stop.Full;
+            Media.Follow("poi:" + Lamp, Media.Address);
+            yield return CardTestInput.Settle(0.5f);
+            Assert.AreEqual(CardPath.AddressOf(Lamp), Router.Here, "a place link: the place's line");
+            Assert.AreEqual(PathJump.Link, Router.List()[0].Jump);
+            Assert.IsFalse(Item.View.IsOpen, "Media closed");
+            Router.Back();
+            yield return CardTestInput.Settle(0.5f);
+            Assert.AreEqual(first, Router.Here, "‹: the item's line");
+            Assert.AreEqual("d:x", Item.Page.State.Point, "its point as left");
+            Assert.AreEqual(SheetStopRule.Stop.Full, Item.Page.State.PanelStop, "its panel stop as left");
+        }
+
+        [UnityTest]
+        public IEnumerator MediaItem_FromTheCardsGallery_BackAsLeft_TheFilter_ThenThePanelTimeAndFilterAfterALink()
+        {
+            yield return OpenCardsGallery();
+            string card = CardPath.AddressOf(Painting);
+            Assert.AreEqual(card, Router.Here, "MD-677: the card's gallery has no line");
+            Media.Filter(new GalleryFilter { Kind = MediaRecordKinds.Picture }, WallTimeHost.Of(Session)?.State?.Rule, System.DateTime.Now.Year);
+            yield return CardTestInput.Settle(0.4f);
+            int shown = Media.State.List.Count;
+            Assert.Greater(shown, 1, "precondition: two pictures at least");
+
+            yield return OpenGalleryTile(0);
+            Router.Back();
+            yield return CardTestInput.Settle(0.5f);
+            yield return CardTestInput.EffectsDone();
+            Assert.AreEqual(card, Router.Here, "‹: the card's line");
+            CollectionAssert.AreEqual(new[] { MediaDepthRule.Gallery }, Media.Levels, "Media steps back to the card's gallery");
+            Assert.AreEqual(MediaRecordKinds.Picture, Media.State.Filter.Kind, "with its filter");
+            Assert.AreEqual(shown, Media.State.List.Count);
+            Assert.IsFalse(Item.View.IsOpen, "the item page went back into its tile");
+            Assert.AreEqual(DisplayStyle.None, Item.View.Root.resolvedStyle.display);
+
+            yield return OpenGalleryTile(0);
+            string first = Router.Here, item = Media.State.Item;
+            Item.Page.State.PanelStop = SheetStopRule.Stop.Full;
+            Item.Page.State.At = 3.25f;
+            string other = Media.State.List.First(k => k != item);
+            Media.Follow("poi:" + Painting + "/m:" + other, Media.Address);
+            yield return CardTestInput.Settle(0.5f);
+            Assert.AreNotEqual(first, Router.Here, "a link: a new line");
+            Assert.AreEqual(PathJump.Link, Router.List()[0].Jump);
+            Assert.AreEqual(first, Router.List()[1].Address, "over the first item's line");
+
+            Router.Back();
+            yield return CardTestInput.Settle(0.5f);
+            Assert.AreEqual(first, Router.Here, "‹: the first item's line");
+            Assert.IsTrue(Item.View.IsOpen);
+            Assert.AreEqual(item, Media.State.Item, "the first item again");
+            Assert.AreEqual(SheetStopRule.Stop.Full, Item.Page.State.PanelStop, "its panel as left");
+            Assert.AreEqual(3.25f, Item.Page.State.At, 0.001f, "its time as left (paused there)");
+            Assert.AreEqual(shown, Media.State.List.Count, "its filtered list as left (not the whole set)");
+            Assert.AreEqual(MediaRecordKinds.Picture, Media.State.Filter.Kind, "with its filter");
+
+            Router.Back();
+            yield return CardTestInput.Settle(0.5f);
+            yield return CardTestInput.EffectsDone();
+            Assert.AreEqual(card, Router.Here, "‹: the card's line");
+            Assert.IsFalse(Item.View.IsOpen, "the item page left");
+            CollectionAssert.AreEqual(new[] { MediaDepthRule.Gallery }, Media.Levels, "the card's gallery under it came back");
+            Assert.AreEqual(MediaRecordKinds.Picture, Media.State.Filter.Kind, "its filter chip still on");
+            Assert.AreEqual(shown, MediaGalleryMount.Current.Page.Tiles.Count, "the same 7 tiles");
+            Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the card as left");
+        }
+
         [UnityTest, Explicit("prints: U-KIT-PAGE build A sheet")]
         public IEnumerator Prints_BlockPage_OpenCloseReturn_FourLooks()
         {
@@ -432,16 +563,104 @@ namespace TileStories.Tests
             }
         }
 
+        [UnityTest, Explicit("prints: U-KIT-PAGE build B sheet")]
+        public IEnumerator Prints_MediaItem_OpenReturnClose_FourLooks()
+        {
+            const string B = "U-KIT-PAGE-B";
+            var keep = UiEffects.Driver;
+            double t = 0;
+            UiEffects.Driver = new UiEffectDriver(() => t);
+            try
+            {
+                foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+                {
+                    ThemeController.SetTheme(style);
+                    ThemeController.SetMode(mode);
+                    string look = style + "_" + mode;
+                    yield return OpenCard(Painting);
+                    Sheet.SetStop(SheetStopRule.Stop.Full);
+                    yield return CardTestInput.UntilSettled(Sheet);
+                    Card.OpenMedia(Card.MediaSetOf(MediaSet.PlacePrefix + Painting), "", null, MediaOrigin.Kind.CardBar);
+                    Media.Filter(new GalleryFilter { Kind = MediaRecordKinds.Picture }, WallTimeHost.Of(Session)?.State?.Rule, System.DateTime.Now.Year);
+                    t += 10;
+                    yield return CardTestInput.Settle(0.6f);
+                    var gallery = MediaGalleryMount.Current.Page;
+                    for (int i = 0; i < 120 && (gallery.Tiles.Count < 2 || gallery.Tiles[1].Root.worldBound.height <= 0f); i++) yield return null;
+                    var tile = gallery.Tiles[1];
+                    yield return Shot("open-item_" + look + "_0", B);
+                    double at = t;
+                    Media.Open(Media.Set, CarouselRule.KeyOf(tile.Record), new MediaOrigin(Media.Origin?.Path ?? "", tile.Root, "", MediaOrigin.Kind.GalleryTile));
+                    yield return Frames(3);
+                    t = at + 0.15;
+                    yield return Frames(2);
+                    yield return Shot("open-item_" + look + "_1", B);
+                    t = at + 10;
+                    yield return Frames(2);
+                    yield return CardTestInput.Settle(0.4f);
+                    yield return Shot("open-item_" + look + "_2", B);
+
+                    string item = Media.State.Item;
+                    Item.Page.State.PanelStop = SheetStopRule.Stop.Full;
+                    Media.Follow("poi:" + Painting + "/m:" + Media.State.List.First(k => k != item), Media.Address);
+                    t += 10;
+                    yield return CardTestInput.Settle(0.4f);
+                    yield return Shot("return-item_" + look + "_0", B);
+                    Router.Back();
+                    t += 10;
+                    yield return CardTestInput.Settle(0.4f);
+                    yield return Shot("return-item_" + look + "_1", B);
+
+                    Router.ClosePath();
+                    t += 10;
+                    yield return CardTestInput.Settle(0.3f);
+                    yield return OpenCard(Painting);
+                    Sheet.SetStop(SheetStopRule.Stop.Full);
+                    yield return CardTestInput.UntilSettled(Sheet);
+                    Card.OpenMedia(Card.MediaSetOf(MediaSet.PlacePrefix + Painting), "", null, MediaOrigin.Kind.CardBar);
+                    Media.Filter(new GalleryFilter { Kind = MediaRecordKinds.Picture }, WallTimeHost.Of(Session)?.State?.Rule, System.DateTime.Now.Year);
+                    t += 10;
+                    yield return CardTestInput.Settle(0.6f);
+                    gallery = MediaGalleryMount.Current.Page;
+                    for (int i = 0; i < 120 && (gallery.Tiles.Count < 2 || gallery.Tiles[1].Root.worldBound.height <= 0f); i++) yield return null;
+                    tile = gallery.Tiles[1];
+                    Media.Open(Media.Set, CarouselRule.KeyOf(tile.Record), new MediaOrigin(Media.Origin?.Path ?? "", tile.Root, "", MediaOrigin.Kind.GalleryTile));
+                    t += 10;
+                    yield return CardTestInput.Settle(0.4f);
+                    at = t;
+                    Item.View.GoBack();
+                    yield return Frames(3);
+                    yield return Shot("close-item_" + look + "_0", B);
+                    t = at + 0.15;
+                    yield return Frames(2);
+                    yield return Shot("close-item_" + look + "_1", B);
+                    t = at + 10;
+                    yield return Frames(2);
+                    yield return CardTestInput.Settle(0.4f);
+                    yield return Shot("close-item_" + look + "_2", B);
+                    if (Media.IsOpen) Media.Close();
+                    Router.ClosePath();
+                    t += 10;
+                    yield return CardTestInput.Settle(0.3f);
+                }
+            }
+            finally
+            {
+                UiEffects.Driver = keep;
+                ThemeController.SetTheme("premium");
+                ThemeController.SetMode("light");
+            }
+        }
+
         private static IEnumerator Frames(int n)
         {
             for (int i = 0; i < n; i++) yield return null;
         }
 
-        private static IEnumerator Shot(string name)
+        private static IEnumerator Shot(string name, string folder = "U-KIT-PAGE-A")
         {
             yield return new WaitForEndOfFrame();
             var shot = ScreenCapture.CaptureScreenshotAsTexture();
-            try { File.WriteAllBytes(TestEvidence.PathFor("U-KIT-PAGE-A", name + ".png"), shot.EncodeToPNG()); }
+            try { File.WriteAllBytes(TestEvidence.PathFor(folder, name + ".png"), shot.EncodeToPNG()); }
             finally { Object.Destroy(shot); }
         }
 

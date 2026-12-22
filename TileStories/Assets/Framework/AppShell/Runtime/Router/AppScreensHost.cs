@@ -76,7 +76,7 @@ namespace TileStories.AppShell
             EntryLayer = Layer(LayerClass);
             AppScreens.Router.Changed += OnChanged;
             AppScreens.Router.OwnsBackKey = true;
-            AppScreens.Router.InnerBack = CardInnerBack;
+            AppScreens.Router.InnerBack = () => PathPage.BackInsideHere() || CardInnerBack();
             AppFormatHost.Apply();
         }
 

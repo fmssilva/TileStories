@@ -54,8 +54,7 @@ namespace TileStories.Card
             if (!_sheet.IsOpen || context == null) return;
             var router = _sheet.Path.Router;
             string card = CardPath.AddressOf(context.Poi?.id);
-            if (router != null && card != "" && router.Here != card && !router.Here.StartsWith(card + "/")) CardPath.Opened(context.Poi.id);
-            if (!_sheet.Takeover.IsOpen && !PathPage.Replaying) _sheet.Path.KeepCard();
+            if (router != null && card != "" && router.Here != card && !router.Here.StartsWith(card + "/")) _sheet.Path.Open(context.Poi.id);
             _sheet.Overlay.Close();
             _sheet.Takeover.Open(nameOfPage, pageCount, startPage, context.Media, drawPage, context.Strings, iconOfPage, addressOfPage,
                 PageChromeRule.Wall(context.Settings?.components), kind, origin);

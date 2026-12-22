@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UIElements;
 using TileStories.Data;
 using TileStories.Services;
 using TileStories.Wall;
@@ -10,9 +11,9 @@ using TileStories.WallTime;
 
 namespace TileStories.Media
 {
-    // The session's one Media service (MD-27, 364), on the session's object (MediaService.Of(session), as CardHost.Of):
-    //   - Records: the wall's media records (media/<id>.json), read once: at once from the Editor's files, over frames on a device; the
-    //     ONE reader (the card's CardHost delegates here); UseRecords swaps them (a live push).
+    // The session's one Media service (MD-27, 364), on the session's object.
+    // MediaService.Of(session), as CardHost.Of: the wall's media records read once (the ONE reader; UseRecords swaps them), the kit,
+    // the sets, the page stack (its lines for the path: Line, LineAt, From = the tile the top level grew from) and the one playback.
     [DisallowMultipleComponent]
     public sealed class MediaService : MonoBehaviour, IMediaPort
     {
@@ -41,6 +42,7 @@ namespace TileStories.Media
             public IReadOnlyList<string> List = new List<string>();
             public MediaItemState Page = new MediaItemState();
             public MediaMissing Missing;
+            public VisualElement Element;
 
             public Level(string kind, MediaSet set, string item)
             {
@@ -62,7 +64,14 @@ namespace TileStories.Media
         public bool IsOpen => _stack.Count > 0;
 
         public string Address => _stack.Count > 0 ? AddressOf(_stack[_stack.Count - 1]) : "";
-        public MediaLineState Line => _stack.Count > 0 ? LineOf(_stack[_stack.Count - 1]) : null;
+        public MediaLineState Line => _stack.Count > 0 ? LineOf(_stack.Count - 1) : null;
+        public VisualElement From => _stack.Count > 0 ? _stack[_stack.Count - 1].Element : null;
+
+        public MediaLineState LineAt(string address)
+        {
+            int at = _stack.FindLastIndex(l => AddressOf(l) == address);
+            return at >= 0 ? LineOf(at) : null;
+        }
 
         public event Action Opened;
         public event Action Changed;
@@ -152,7 +161,7 @@ namespace TileStories.Media
                 Origin = origin ?? new MediaOrigin("");
                 State.Filter = new GalleryFilter();
             }
-            var level = new Level(kind, set, item ?? "");
+            var level = new Level(kind, set, item ?? "") { Element = origin?.Element };
             var way = origin?.Way ?? MediaOrigin.Kind.None;
             if (fromGallery && kind == MediaDepthRule.Item && way != MediaOrigin.Kind.None && MediaEntryRule.Of(way, item).List == MediaEntryRule.List.All && !State.List.Contains(item ?? "")
                 && !GalleryFilterRule.IsAll(State.Filter))
@@ -260,24 +269,39 @@ namespace TileStories.Media
             }
             else
             {
-                var set = SetOf(line.Subject);
                 _stack.Clear();
-                Origin = new MediaOrigin(line.Origin);
-                level = new Level(line.Kind == "" ? MediaDepthRule.Item : line.Kind, set, line.Item ?? "");
-                level.List = CarouselRule.ListFor(set, "", false);
-                if (level.Item != "" && !set.Items.Any(r => CarouselRule.KeyOf(r) == level.Item))
-                {
-                    level.Missing = new MediaMissing(line.Address, new ShowNearest(null, line.Item, ""), "");
-                    level.Item = "";
-                }
-                _stack.Add(level);
+                Origin = new MediaOrigin(line.Origin, way: line.Way);
+                level = Rebuilt(line);
             }
-            if (line.Page != null) level.Page = line.Page.Copy();
+            if (line.Page != null) level.Page = Again(line.Page);
             if (line.Filter != null) State.Filter = line.Filter;
             Show(level);
             if (wasOpen) Changed?.Invoke();
             else Opened?.Invoke();
             return true;
+        }
+
+        private Level Rebuilt(MediaLineState line)
+        {
+            if (line.Under != null) Rebuilt(line.Under);
+            var set = SetOf(line.Subject);
+            var level = new Level(line.Kind == "" ? MediaDepthRule.Item : line.Kind, set, line.Item ?? "");
+            level.List = line.List != null ? new List<string>(line.List) : CarouselRule.ListFor(set, "", false);
+            if (level.Item != "" && !set.Items.Any(r => CarouselRule.KeyOf(r) == level.Item))
+            {
+                level.Missing = new MediaMissing(line.Address, new ShowNearest(null, line.Item, ""), "");
+                level.Item = "";
+            }
+            if (line.Page != null) level.Page = Again(line.Page);
+            _stack.Add(level);
+            return level;
+        }
+
+        private static MediaItemState Again(MediaItemState page)
+        {
+            var copy = page.Copy();
+            if (copy.FullShownAt >= 0f) copy.FullShownAt = Time.realtimeSinceStartup;
+            return copy;
         }
 
         private string AddressOf(Level level) =>
@@ -289,11 +313,16 @@ namespace TileStories.Media
             return segments != null && segments.Count >= 2 ? segments[1].Id : "";
         }
 
-        private MediaLineState LineOf(Level level) => new MediaLineState
+        private MediaLineState LineOf(int at)
         {
-            Address = AddressOf(level), Kind = level.Kind, Subject = level.Set?.Subject ?? "",
-            Item = level.Missing != null ? ItemOf(level.Missing.Target) : level.Item, Origin = Origin?.Path ?? "", Page = level.Page?.Copy(), Filter = State.Filter,
-        };
+            var level = _stack[at];
+            return new MediaLineState
+            {
+                Address = AddressOf(level), Kind = level.Kind, Subject = level.Set?.Subject ?? "",
+                Item = level.Missing != null ? ItemOf(level.Missing.Target) : level.Item, Origin = Origin?.Path ?? "", Page = level.Page?.Copy(), Filter = State.Filter,
+                List = new List<string>(level.List), Way = Origin?.Way ?? MediaOrigin.Kind.None, Under = at > 0 ? LineOf(at - 1) : null,
+            };
+        }
 
         private void Show(Level level)
         {

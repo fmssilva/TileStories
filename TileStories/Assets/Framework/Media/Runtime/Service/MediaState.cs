@@ -1,6 +1,6 @@
-﻿// The Media pages' session state (never saved, MD-111): MediaState = list, item, gallery columns (pinned by a pinch, MD-280), filter, the open page, «not there yet»;
-// MediaItemState = one item page per stack level (MD-528, 516): selected point (last tapped), open point rows, panel stop and the stop before a tap, See through, Full,
-// scroll, time; MediaLineState = a page's line on the app path (MD-550, NB-63); MediaMissing = a link not there yet (MD-488, 523); GalleryFilter = kind, period, order (MD-447).
+﻿// The Media pages' session state, never saved (MD-111).
+// MediaState = list, item, columns, filter, the open page; MediaItemState = one item page per level (point, rows, panel stop, Full, scroll, time);
+// MediaLineState = a page's line on the path: its level, its list, its way in and the line under it (MD-550); MediaMissing; GalleryFilter.
 using System.Collections.Generic;
 using TileStories.Data;
 using TileStories.Services;
@@ -42,6 +42,9 @@ namespace TileStories.Media
         public string Address = "", Kind = "", Subject = "", Item = "", Origin = "";
         public MediaItemState Page;
         public GalleryFilter Filter;
+        public IReadOnlyList<string> List;
+        public MediaOrigin.Kind Way;
+        public MediaLineState Under;
     }
 
     public sealed class MediaMissing

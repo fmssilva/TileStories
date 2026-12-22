@@ -629,6 +629,13 @@ namespace TileStories.Media
 
         private bool _labelsDecided;
 
+        public bool LeaveFull()
+        {
+            if (!IsFull) return false;
+            ToggleFull();
+            return true;
+        }
+
         private void ToggleFull()
         {
             _labelsDecided = false;
