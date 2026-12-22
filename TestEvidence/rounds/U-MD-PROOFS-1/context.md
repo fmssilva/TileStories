@@ -1,5 +1,5 @@
 # Context: U-MD-PROOFS-1 (generated: `python tools/ctx.py --round U-MD-PROOFS-1`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Media/Runtime/Rules": "5153724b62da", "card:ed:1.2.9": "72f98ba645ac", "card:kit parts": "0fe926b6b6a5", "pack": "5758bddb04ba", "proj_guides/domains/media/_media.md#15": "7e4a2c73049a", "proj_guides/domains/media/_media.md#22": "63eb5082dd09"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Media/Runtime/Rules": "5153724b62da", "card:ed:1.2.9": "72f98ba645ac", "card:kit parts": "0fe926b6b6a5", "pack": "305fef53c43a", "proj_guides/domains/media/_media.md#15": "7e4a2c73049a", "proj_guides/domains/media/_media.md#22": "63eb5082dd09"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/media/_media.md S15; proj_guides/domains/media/_media.md S22.
