@@ -5466,67 +5466,6 @@
          ]
         },
         {
-         "id": "app.design-system.bars-rows.commands-body",
-         "name": "Command rows, body",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:bars-rows",
-         "help": "The command rows' body. Pick a surface per theme and mode; the elements inside keep their own picks.",
-         "block": "U-CL-U4A",
-         "mark": "new (round U-CL KIT-U4A)",
-         "cell": "theme-mode",
-         "options": [
-          {
-           "key": "raised n1",
-           "name": "Raised n1"
-          },
-          {
-           "key": "raised n2",
-           "name": "Raised n2"
-          },
-          {
-           "key": "raised n3",
-           "name": "Raised n3"
-          },
-          {
-           "key": "raised light",
-           "name": "Raised light"
-          },
-          {
-           "key": "raised auto",
-           "name": "Raised auto"
-          },
-          {
-           "key": "raised n2 chosen",
-           "name": "Raised n2 chosen"
-          },
-          {
-           "key": "raised n3 chosen",
-           "name": "Raised n3 chosen"
-          },
-          {
-           "key": "raised auto chosen",
-           "name": "Raised auto chosen"
-          },
-          {
-           "key": "flat",
-           "name": "Flat"
-          },
-          {
-           "key": "flat chosen",
-           "name": "Flat chosen"
-          },
-          {
-           "key": "sunk",
-           "name": "Sunk"
-          },
-          {
-           "key": "sunk chosen",
-           "name": "Sunk chosen"
-          }
-         ]
-        },
-        {
          "id": "app.design-system.bars-rows.commands-item",
          "name": "Command rows, item tier",
          "kind": "row",
