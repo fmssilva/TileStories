@@ -1,4 +1,6 @@
-// The app's path, seen (U-AP1c) on the real LivingRoom scene with real taps: the one head (card and pages), its path, «Your path history».
+// The app's path on the real LivingRoom scene, real taps.
+// The one head (card and pages), its path line and «Your path history» (NB-79..97, MD-284/539/540), phone portrait, Premium light;
+// a block page grows from its slot and comes back at its scroll from a viewer. Prints: TestEvidence/U-AP1c/*.png
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -15,13 +17,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // NB-79..97, MD-284/539/540 on the shipped wall, phone portrait, Premium light; one 48 pt row ✕ · title over path · disc · ⌄/‹:
-    //   - the root card and a section page: no path (NB-95); the card's title only at Full; ⌄ kept on the root
-    //   - from the 3rd page on: «Home › <place> › … › <previous>», a glass capsule at Half, plain under the title at Full and on pages;
-    //     the current page never in it; that card shows ‹ where ⌄ was and ‹ returns to the page before
-    //   - the list: opened by a tap on the path or ‹ held (not going back), rows newest first, «You are here», the start and the guide marked;
-    //     a row returns to its page; Cancel, the veil and Back close it; ✕ empties the path to its base (Home, Explore)
-    // Prints: TestEvidence/U-AP1c/*.png
     [Category("AppShell")]
     public class AppPathSceneTests : SearchSceneFixture
     {
@@ -55,9 +50,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(shot); }
         }
 
-        // U-DC25: the path's contrast on the REAL pixels (not the style colours): the screenshot's pixels under each label that are clearly not
-        // its ink are the ground it is read against; the ratio of its ink to the worst (5th percentile) and the median ground pixel. Logged
-        // as "[contrast] ..." and asserted at 4.5:1 on the worst.
         private static IEnumerator PixelContrast(string what, params TextElement[] labels)
         {
             yield return new WaitForSecondsRealtime(0.4f);
@@ -75,7 +67,6 @@ namespace TileStories.Tests
                     int x0 = Mathf.Clamp(Mathf.CeilToInt((r.xMin - origin.x) / unit), 0, shot.width), x1 = Mathf.Clamp(Mathf.FloorToInt((r.xMax - origin.x) / unit), 0, shot.width);
                     int yTop = Mathf.Clamp(Mathf.CeilToInt((r.yMin - origin.y) / unit), 0, shot.height), yBottom = Mathf.Clamp(Mathf.FloorToInt((r.yMax - origin.y) / unit), 0, shot.height);
                     Color32 ink = label.resolvedStyle.color;
-                    // - the ground: pixels with no ink-like pixel (an antialiased edge too) within 2 px
                     int w = x1 - x0, h = yBottom - yTop, top = shot.height - yBottom;
                     var near = new bool[w * h];
                     for (int y = 0; y < h; y++)
@@ -117,7 +108,6 @@ namespace TileStories.Tests
             yield return CardTestInput.EffectsDone();
         }
 
-        // `poi`'s card at Half, a new path from the main screen (as a marker's tap opens it)
         private IEnumerator OpenCard(string poi)
         {
             Assert.IsNotNull(Router, "precondition: the app's router runs in the scene");
@@ -134,7 +124,6 @@ namespace TileStories.Tests
         private string BlockOf(string poi, string kind) =>
             Sheet.Context.Poi.id == poi ? Sheet.Context.Poi.card.blocks.First(b => b.kind == kind).key : "";
 
-        // The card's block page of `kind`
         private IEnumerator OpenPage(string kind)
         {
             string key = BlockOf(Sheet.Context.Poi.id, kind);
@@ -144,7 +133,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Takeover.IsOpen && Sheet.FullView.BlockKey == key, "precondition: the " + kind + "'s page is open");
         }
 
-        // painting card › its gallery page › the lamp's card (a place link) › the lamp's gallery page
         private IEnumerator LongPath()
         {
             yield return OpenCard(Painting);
@@ -159,7 +147,6 @@ namespace TileStories.Tests
             Assert.AreEqual(3, Router.Crumb().Pages, "precondition: card › page › card");
         }
 
-        // One 48 pt row, centred on the ✕ (12.2): every shown button and the head column on the same middle
         private static void AssertOneRow(TsTopBar bar, VisualElement close, string where)
         {
             Assert.AreEqual(48f, bar.worldBound.height, 0.5f, where + ": one 48 pt row");
@@ -179,7 +166,6 @@ namespace TileStories.Tests
             Assert.IsFalse(Head.Path.IsTarget, "no path: the line takes no press");
             Assert.AreEqual(DisplayStyle.None, Head.Title.resolvedStyle.display, "Half: the hero says the name, no title in the head");
             Assert.AreEqual(DisplayStyle.Flex, Head.Where.resolvedStyle.display, "ONE other-place disc (MD-284)");
-            // - V12d (AT-255, Q-V12-1, Architect) supersedes AT-124 here: the disc that offers the wall is the plain map disc, no glow
             Assert.AreEqual("map", Head.Where.Icon, "on the screen the disc offers the wall (V12d, Q-V12-1: the plain map disc)");
             Assert.IsFalse(Head.Where.Cta, "V12d (Q-V12-1): the map disc unlit, no glow (was AT-124's lit On-the-wall disc)");
             Assert.AreEqual(DisplayStyle.Flex, Head.Down.resolvedStyle.display, "⌄ kept on the root");
@@ -273,7 +259,6 @@ namespace TileStories.Tests
             yield return PixelContrast("page at depth 4", line.BaseLabel, line.PreviousLabel);
             yield return Print("07_page_depth4");
 
-            // - ‹ from that page: the lamp's card again; ‹ there: the painting's gallery page again
             yield return Tap(Takeover.Back);
             Assert.IsFalse(Takeover.IsOpen, "‹: the page closed");
             Assert.AreEqual(CardPath.AddressOf(Lamp), Router.Here, "the lamp's card again");
@@ -285,7 +270,181 @@ namespace TileStories.Tests
             Assert.IsTrue(Takeover.IsOpen, "‹ on the card: the page before");
         }
 
-        // NB-69: off the root ‹ takes ⌄'s place, but a real drag down on the card at Half still minimises it (the Mini), the path kept
+        [UnityTest]
+        public IEnumerator BlockPage_BackFromViewer_ShowsItAtItsScroll()
+        {
+            yield return OpenCard(Painting);
+            string key = BlockOf(Painting, BuiltInBlocks.StoryKind);
+            yield return OpenPage(BuiltInBlocks.StoryKind);
+            Assert.AreSame(Sheet.Stack.SlotOfBlock(key), Takeover.Path.Origin, "the page grew from its block's slot");
+            var scroll = Sheet.FullView.Scroll;
+            float room = scroll.verticalScroller.highValue;
+            Assert.Greater(room, 60f, "precondition: the story's page scrolls");
+            float y = Mathf.Round(room * 0.6f);
+            scroll.scrollOffset = new Vector2(0f, y);
+            yield return CardTestInput.Settle(0.3f);
+            Assert.AreEqual(y, scroll.scrollOffset.y, 1f, "precondition: scrolled");
+            string page = Router.Here;
+
+            Sheet.OpenTakeover("picture", 1, 0, (view, container, media, n) => container.Add(new Label("picture")));
+            yield return CardTestInput.Settle(0.4f);
+            yield return CardTestInput.EffectsDone();
+            Assert.AreEqual(CardPath.ViewerAddress(page, 0), Router.Here, "the viewer is the line over the page");
+            Assert.IsFalse(Sheet.FullView.IsOpen);
+
+            yield return Tap(Takeover.Back);
+            yield return CardTestInput.Settle(0.4f);
+            Assert.AreEqual(page, Router.Here, "‹: the block page's line again");
+            Assert.IsTrue(Takeover.IsOpen && Sheet.FullView.BlockKey == key, "the block page shows again");
+            Assert.AreEqual(y, scroll.scrollOffset.y, 1f, "at the scroll it was left");
+            yield return Print("09_block_page_back_at_scroll");
+
+            yield return Tap(Takeover.Back);
+            Assert.IsFalse(Takeover.IsOpen, "‹ on the page: closed");
+            Assert.AreEqual(CardPath.AddressOf(Painting), Router.Here, "the card's line");
+            Assert.AreEqual(DisplayStyle.None, Takeover.Root.resolvedStyle.display, "the page went back into its slot and is gone");
+        }
+
+        [UnityTest]
+        public IEnumerator BlockPage_ReopenedWhileItCloses_IsWholeAgain()
+        {
+            yield return OpenCard(Painting);
+            string key = BlockOf(Painting, BuiltInBlocks.StoryKind);
+            yield return OpenPage(BuiltInBlocks.StoryKind);
+            var keep = UiEffects.Driver;
+            double t = 0;
+            UiEffects.Driver = new UiEffectDriver(() => t);
+            try
+            {
+                Takeover.GoBack();
+                yield return Frames(3);
+                t = 0.1;
+                yield return Frames(2);
+                var page = Takeover.Root;
+                Assert.IsTrue(page.parent != null && page.parent.ClassListContains("ts-fx-clip"), "precondition: caught mid-close");
+                Assert.AreEqual(PickingMode.Ignore, Takeover.Bar.Back.pickingMode, "a closing page takes no tap");
+                Sheet.OpenFullView(key);
+                yield return Frames(3);
+                t = 10;
+                yield return Frames(3);
+                Assert.IsTrue(Takeover.IsOpen && Sheet.FullView.BlockKey == key);
+                Assert.IsFalse(page.parent.ClassListContains("ts-fx-clip"), "out of the close's clip box");
+                Assert.AreEqual(1f, page.resolvedStyle.opacity, 0.01f, "whole: full opacity");
+                Assert.AreEqual(Vector3.one, page.resolvedStyle.scale.value, "no scale left from the close");
+                Assert.AreEqual(Vector3.zero, (Vector3)page.resolvedStyle.translate, "no move left from the close");
+                Assert.AreEqual(page.parent.worldBound.width, page.worldBound.width, 1f, "fills its layer");
+                Assert.AreEqual(PickingMode.Position, Takeover.Bar.Back.pickingMode, "takes taps again");
+            }
+            finally { UiEffects.Driver = keep; }
+        }
+
+        [UnityTest, Explicit("prints: U-KIT-PAGE build A sheet")]
+        public IEnumerator Prints_BlockPage_OpenCloseReturn_FourLooks()
+        {
+            var keep = UiEffects.Driver;
+            double t = 0;
+            UiEffects.Driver = new UiEffectDriver(() => t);
+            try
+            {
+                foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+                {
+                    ThemeController.SetTheme(style);
+                    ThemeController.SetMode(mode);
+                    string look = style + "_" + mode;
+                    yield return OpenCard(Painting);
+                    string key = BlockOf(Painting, BuiltInBlocks.StoryKind);
+                    var slot = Sheet.Stack.SlotOfBlock(key);
+                    Sheet.Stack.Scroll.ScrollTo(slot);
+                    yield return CardTestInput.Settle(0.3f);
+
+                    t = 0;
+                    Sheet.OpenFullView(key);
+                    yield return Frames(3);
+                    yield return Shot("open-block_" + look + "_0");
+                    t = 0.15;
+                    yield return Frames(2);
+                    yield return Shot("open-block_" + look + "_1");
+                    t = 10;
+                    yield return Frames(2);
+                    yield return CardTestInput.Settle(0.3f);
+                    yield return Shot("open-block_" + look + "_2");
+
+                    var scroll = Sheet.FullView.Scroll;
+                    scroll.scrollOffset = new Vector2(0f, Mathf.Round(scroll.verticalScroller.highValue * 0.6f));
+                    yield return CardTestInput.Settle(0.3f);
+                    yield return Shot("return-as-left_" + look + "_0");
+                    Sheet.OpenTakeover("picture", 1, 0, (view, container, media, n) => container.Add(new Label("picture")));
+                    t = 20;
+                    yield return Frames(3);
+                    t = 30;
+                    yield return CardTestInput.Settle(0.3f);
+                    Takeover.GoBack();
+                    yield return Frames(3);
+                    t = 40;
+                    yield return Frames(2);
+                    yield return CardTestInput.Settle(0.3f);
+                    yield return Shot("return-as-left_" + look + "_1");
+
+                    t = 50;
+                    Takeover.GoBack();
+                    yield return Frames(3);
+                    yield return Shot("close-block_" + look + "_0");
+                    t = 50.15;
+                    yield return Frames(2);
+                    yield return Shot("close-block_" + look + "_1");
+                    t = 60;
+                    yield return Frames(2);
+                    yield return CardTestInput.Settle(0.3f);
+                    yield return Shot("close-block_" + look + "_2");
+                    Router.ClosePath();
+                    yield return CardTestInput.Settle(0.3f);
+                }
+
+                ThemeController.SetTheme("premium");
+                ThemeController.SetMode("light");
+                ThemeController.SetMotion(MotionLevel.Reduced, false);
+                yield return OpenCard(Painting);
+                string block = BlockOf(Painting, BuiltInBlocks.StoryKind);
+                Sheet.Stack.Scroll.ScrollTo(Sheet.Stack.SlotOfBlock(block));
+                yield return CardTestInput.Settle(0.3f);
+                t = 100;
+                Sheet.OpenFullView(block);
+                yield return Frames(3);
+                t = 100.1;
+                yield return Frames(2);
+                yield return Shot("reduce_open_premium_light_1");
+                t = 110;
+                yield return Frames(2);
+                Takeover.GoBack();
+                yield return Frames(3);
+                t = 110.1;
+                yield return Frames(2);
+                yield return Shot("reduce_close_premium_light_1");
+                t = 120;
+                yield return Frames(2);
+            }
+            finally
+            {
+                UiEffects.Driver = keep;
+                ThemeController.SetMotion(MotionLevel.Follow, false);
+                ThemeController.SetTheme("premium");
+                ThemeController.SetMode("light");
+            }
+        }
+
+        private static IEnumerator Frames(int n)
+        {
+            for (int i = 0; i < n; i++) yield return null;
+        }
+
+        private static IEnumerator Shot(string name)
+        {
+            yield return new WaitForEndOfFrame();
+            var shot = ScreenCapture.CaptureScreenshotAsTexture();
+            try { File.WriteAllBytes(TestEvidence.PathFor("U-KIT-PAGE-A", name + ".png"), shot.EncodeToPNG()); }
+            finally { Object.Destroy(shot); }
+        }
+
         [UnityTest]
         public IEnumerator OffTheRoot_ARealDragDownAtHalf_StillMinimisesTheCard()
         {
@@ -294,7 +453,6 @@ namespace TileStories.Tests
             Assert.AreEqual(CardFlowRule.Place.Half, Card.FlowPlace, "precondition: the card at Half");
             string here = Router.Here;
             var panel = Sheet.Root.panel;
-            // - the finger down on the card's top where no button is (the grab strip or the header under it), as a visitor's thumb
             var strip = Sheet.Handle.worldBound;
             Vector2 at = new(float.NaN, strip.center.y);
             for (float x = strip.xMin + 2f; x < strip.xMax && float.IsNaN(at.x); x += 2f)
@@ -303,7 +461,6 @@ namespace TileStories.Tests
                 if (picked == Sheet.Handle || picked == Sheet.Stack.HeaderSlot || Sheet.Stack.HeaderSlot.Contains(picked)) at.x = x;
             }
             Assert.IsFalse(float.IsNaN(at.x), "the card's top is open to a finger at Half " + strip);
-            // - slowly, most of the way from Half to the foot: the release snaps down, never back up
             float now = 0f;
             Sheet.Drag.Clock = () => now;
             float down = (Sheet.Stops.Half - Sheet.Stops.Peek) * 0.8f;
@@ -345,7 +502,6 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(list.Panel.worldBound.yMin, Takeover.Bar.worldBound.yMax - 1f, "the panel grows from the head's foot");
             yield return Print("08_path_list");
 
-            // - the oldest row: the painting's card, the path cut back to it
             yield return Tap(list.PageRows[2]);
             Assert.IsFalse(list.IsOpen, "a row closes the list");
             Assert.AreEqual(CardPath.AddressOf(Painting), Router.Here, "back at the painting's card");

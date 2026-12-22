@@ -1,0 +1,3 @@
+13:18 · kept in the guard's baseline: PoiCardSheetView.cs:642 router.ReturnTo = the card head's ‹ jumping to the path list's previous row (a path-list jump, not a page of its own); B2 routes it through the sheet's PathPage.Back · reviewer fixes 1-7 in progress
+13:08 · A1-A4 built; PathPageTests 6/6, PlayMode 5 fixtures green; sheet_A out · next: report · sheet: TestEvidence/rounds/U-KIT-PAGE/sheet_A.jpg
+12:41 · A1 PathPage+PageView, A2 Card full view, A4 guard built; PathPageTests 6/6, AppPathSceneTests+OpenFromOrigin 13/13 · next: prints sheet_A · sheet: TestEvidence/rounds/U-KIT-PAGE/sheet_A.jpg (pending)

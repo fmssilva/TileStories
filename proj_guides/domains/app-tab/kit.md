@@ -18,11 +18,12 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | the tabs' words (Explore · Guide · You; About · Stories · Media …) | `TsNavBar` (the app's and the card's nav bar) | a tab bar, not a button row: the sections' names (NB-02) |
 <!-- /hand-kept -->
 
-## L5 page skeletons (3)
+## L5 page skeletons (4)
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
-| PageView | - | `Ui/Screens/PageView.cs` | A page over its host (the card's TakeoverView, the Media item page): the kit Top bar on its own surface (Page; the Sheet page form Opaque with the Screen \|\| Wall ... | - | Sheet, Templates |
+| PageView | - | `Ui/Screens/PageView.cs` | A page over its host: head, page area, path list. | - | Sheet, Templates |
+| PathPage | - | `Ui/Screens/PathPage.cs` | One page on the app's path: every page skeleton composes one (U-KIT-PAGE). | - | - |
 | TsScreen | .ts-screen | `Ui/Components/Page/TsScreen.cs` | The page frame: one full screen of one form, its ground, backdrop and safe area. | ScreenForm; DockAboveFoot | Level4, Templates, V12Page |
 | TsScrollPage | .ts-scroll-page | `Ui/Components/Page/TsScrollPage.cs` | The scroll page: a page body that scrolls inside its host. | - | Pages |
 

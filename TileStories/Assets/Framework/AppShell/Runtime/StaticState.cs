@@ -8,9 +8,9 @@ using TileStories.Media;
 
 namespace TileStories.AppShell
 {
-    // The runtime's mutable statics and the one call that returns them to what a fresh domain holds (_6.0 section 6, the red team's P6).
-    // The project enters Play Mode without a domain reload (Enter Play Mode Options), so a static outlives the Play Mode session -- and
-    // the test -- that set it. Each owner keeps its own reset (it knows its fresh value); this table only lists them, with the members
+    // The runtime's mutable statics and the one call that resets them all.
+    // What a fresh domain holds (_6.0 section 6, the red team's P6): Play Mode starts without a domain reload, so a static outlives the
+    // test that set it. Each owner keeps its own reset (it knows its fresh value); this table only lists them, with the members
     public static class StaticState
     {
         public readonly struct Entry
@@ -47,6 +47,7 @@ namespace TileStories.AppShell
             new Entry(typeof(ScreenUIHit), ScreenUIHit.ResetStaticState, "Claims"),
             new Entry(typeof(AppScreens), AppScreens.ResetStaticState, "Current", "Router", "Views"),
             new Entry(typeof(ScreenRouter), ScreenRouter.ResetStaticState, "Current"),
+            new Entry(typeof(PathPage), PathPage.ResetStaticState, "_live", "Replaying"),
             new Entry(typeof(AppLaunch), AppLaunch.ResetStaticState, "Preset"),
             new Entry(typeof(TileStories.Guide.GuideVoiceService), TileStories.Guide.GuideVoiceService.ResetStaticState, "Notice"),
             new Entry(typeof(TileStories.Guide.GuideOptionsSheet), TileStories.Guide.GuideOptionsSheet.ResetStaticState, "KeyboardHeight"),

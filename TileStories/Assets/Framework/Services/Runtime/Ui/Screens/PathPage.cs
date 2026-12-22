@@ -1,0 +1,278 @@
+// One page on the app's path: every page skeleton composes one (U-KIT-PAGE).
+// Open visits its line (the page on top kept first) and grows from its button; a line of its own handed back is restored, another
+// lets it go back into that button; a line its owner reopens later keeps its state until then. Off the path only the motion plays.
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace TileStories.Services
+{
+    public interface IPagePart
+    {
+        void Save(PageState state);
+        void Load(PageState state);
+    }
+
+    public sealed class PageState
+    {
+        public string Owner = "";
+        public string Address = "";
+        public float Scroll = float.NaN;
+        public object Own;
+    }
+
+    public sealed class ScrollPart : IPagePart
+    {
+        private readonly ScrollView _scroll;
+        private float _held = float.NaN;
+        private int _passes;
+
+        public ScrollPart(ScrollView scroll)
+        {
+            _scroll = scroll ?? throw new ArgumentNullException(nameof(scroll));
+            scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                _passes++;
+                Hold();
+            });
+            scroll.RegisterCallback<PointerDownEvent>(_ => _held = float.NaN, TrickleDown.TrickleDown);
+            scroll.RegisterCallback<WheelEvent>(_ => _held = float.NaN, TrickleDown.TrickleDown);
+        }
+
+        public void Save(PageState state)
+        {
+            if (_scroll.panel != null) state.Scroll = _scroll.scrollOffset.y;
+        }
+
+        public void Load(PageState state)
+        {
+            _held = state.Scroll;
+            _passes = 0;
+            Hold();
+        }
+
+        public bool Holding => !float.IsNaN(_held);
+
+        public static float Next(float held, float now, int passes) =>
+            float.IsNaN(held) || Mathf.Abs(now - held) < 0.5f || passes >= 4 ? float.NaN : held;
+
+        private void Hold()
+        {
+            if (float.IsNaN(_held) || _scroll.panel == null) return;
+            _scroll.scrollOffset = new Vector2(_scroll.scrollOffset.x, _held);
+            _held = Next(_held, _scroll.scrollOffset.y, _passes);
+        }
+    }
+
+    public sealed class PathPage
+    {
+        private static readonly List<PathPage> _live = new();
+
+        public static bool Replaying { get; private set; }
+
+        private readonly VisualElement _root;
+        private readonly List<IPagePart> _parts = new();
+        private IScreenRouter _hooked;
+        private string _base = "";
+        private string _address = "";
+        private Func<string> _follow;
+        private PageState _pending;
+        private EffectHandle _closing;
+        private int _closingVersion;
+
+        public PathPage(string owner, VisualElement root)
+        {
+            Owner = owner ?? "";
+            _root = root ?? throw new ArgumentNullException(nameof(root));
+            root.RegisterCallback<AttachToPanelEvent>(_ => Hook());
+            root.RegisterCallback<DetachFromPanelEvent>(_ => Unhook());
+            if (root.panel != null) Hook();
+        }
+
+        public string Owner { get; }
+        public string Address => _follow != null ? _follow() ?? "" : _address;
+        public VisualElement Origin { get; private set; }
+        public Func<IScreenRouter> Router { get; set; } = () => ScreenRouter.Current;
+        public Func<object> Capture { get; set; }
+        public Action<PageState> Restore { get; set; }
+        public Action Lost { get; set; }
+        public Func<bool> BackInside { get; set; }
+        public Action Hide { get; set; }
+
+        public bool IsHere
+        {
+            get
+            {
+                var router = Live;
+                return router != null && Address != "" && router.Here == Address;
+            }
+        }
+
+        private IScreenRouter Live => Router?.Invoke();
+
+        public void Add(IPagePart part)
+        {
+            if (part != null && !_parts.Contains(part)) _parts.Add(part);
+        }
+
+        public void Open(string address, string kind, VisualElement origin = null, string jump = "", bool start = false, string baseAddress = "")
+        {
+            StopClosing();
+            Origin = origin;
+            var router = Live;
+            if (router != null && !Replaying && !string.IsNullOrEmpty(address))
+                foreach (var page in _live.ToArray())
+                    if (page.Address == router.Here) page.Keep();
+            _follow = null;
+            _address = address ?? "";
+            _base = baseAddress ?? "";
+            if (Address != "" && !_live.Contains(this)) _live.Add(this);
+            Hook();
+            var pending = _pending != null && _pending.Address == Address ? _pending : null;
+            _pending = null;
+            if (!Replaying)
+                foreach (var part in _parts) part.Load(pending ?? new PageState { Owner = Owner, Address = Address });
+            if (router != null && !Replaying && Address != "") router.Visit(Address, kind, jump, start, new PageState { Owner = Owner, Address = Address });
+            UiEffects.OpenFromOriginWhenLaidOut(_root, origin);
+        }
+
+        public void Follow(Func<string> address, string baseAddress)
+        {
+            StopClosing();
+            Shut();
+            Origin = null;
+            _follow = address;
+            _base = baseAddress ?? "";
+            Hook();
+        }
+
+        public void Show(string address)
+        {
+            string was = Address;
+            if (_follow != null || was == "" || string.IsNullOrEmpty(address) || address == was) return;
+            _address = address;
+            foreach (var part in _parts) part.Load(new PageState { Owner = Owner, Address = address });
+            var router = Live;
+            if (router != null && !Replaying && router.Here == was) router.Keep(was, new PageState { Owner = Owner, Address = address }, address);
+        }
+
+        public void Keep()
+        {
+            var router = Live;
+            if (router == null || Replaying || _follow != null || Address == "") return;
+            router.Keep(Address, Envelope());
+        }
+
+        public void Back()
+        {
+            if (BackInside?.Invoke() == true) return;
+            if (IsHere) Live.Back();
+            else Close();
+        }
+
+        public void Close()
+        {
+            var router = Live;
+            bool online = IsHere && _base != "";
+            string under = _base;
+            Hide?.Invoke();
+            Shut();
+            if (online) Replay(() => router.ReturnTo(under));
+        }
+
+        public void End()
+        {
+            if (IsHere) Live.ClosePath();
+            else Close();
+        }
+
+        public void Shut()
+        {
+            if (_follow == null && _address == "") return;
+            if (IsHere) Keep();
+            _follow = null;
+            _address = "";
+            _base = "";
+            _live.Remove(this);
+        }
+
+        public bool CloseToOrigin(Action done)
+        {
+            StopClosing();
+            if (_root.panel == null || _root.resolvedStyle.display == DisplayStyle.None || !(_root.worldBound.width > 0)) return false;
+            var origin = Origin;
+            _closing = UiEffects.CloseToOrigin(_root, origin, origin?.panel != null, done: done);
+            _closingVersion = _closing?.Version ?? 0;
+            return _closing != null;
+        }
+
+        public static void ResetStaticState()
+        {
+            Replaying = false;
+            _live.Clear();
+        }
+
+        private PageState Envelope()
+        {
+            var state = new PageState { Owner = Owner, Address = Address, Own = Capture?.Invoke() };
+            foreach (var part in _parts) part.Save(state);
+            return state;
+        }
+
+        private void StopClosing()
+        {
+            if (_closing != null && _closing.Playing && _closing.Version == _closingVersion) UiEffects.Driver.Cancel(_closing.Element, _closing.Slot);
+            _closing = null;
+        }
+
+        private void Hook()
+        {
+            var router = Live ?? ScreenRouter.Current;
+            if (router == _hooked) return;
+            Unhook();
+            _hooked = router;
+            if (_hooked != null) _hooked.PageReturned += OnReturned;
+        }
+
+        private void Unhook()
+        {
+            if (_hooked != null) _hooked.PageReturned -= OnReturned;
+            _hooked = null;
+        }
+
+        private void OnReturned(string address, object state)
+        {
+            if (Replaying || _follow != null || Live == null || Live != _hooked) return;
+            _pending = null;
+            if (Owner != "" && state is PageState own && own.Owner == Owner)
+            {
+                own.Address = address ?? "";
+                Replay(() =>
+                {
+                    Restore?.Invoke(own);
+                    if (Address != own.Address)
+                    {
+                        _pending = own;
+                        return;
+                    }
+                    foreach (var part in _parts) part.Load(own);
+                });
+            }
+            else if (Address != "")
+                Replay(() =>
+                {
+                    (Lost ?? Hide)?.Invoke();
+                    Shut();
+                });
+        }
+
+        private static void Replay(Action step)
+        {
+            bool was = Replaying;
+            Replaying = true;
+            try { step(); }
+            finally { Replaying = was; }
+        }
+    }
+}

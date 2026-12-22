@@ -1,12 +1,12 @@
+// A page over its host: head, page area, path list.
+// The card's full view, the Media item page. Its PathPage puts it on the app's path: it opens from its button and closes back to it.
+// Sheet page form: the head Opaque with the Screen || Wall disc (MD-226/482), its head row on a dock in the world.
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // A page over its host (the card's TakeoverView, the Media item page): the kit Top bar on its own surface (Page; the Sheet page form
-    // Opaque with the Screen || Wall disc, MD-226/482), the page area, the path list and a media scope of its own; Back is the router's
-    // one line back, Close ends the path (NB-71). The Sheet page's head row sits under the head on the screen, in the world it rides a dock.
     public sealed class PageView
     {
         public TsScreen Root { get; }
@@ -16,9 +16,9 @@ namespace TileStories.Services
         public bool IsOpen { get; private set; }
         public ScopedMediaSource Media { get; private set; }
         public int HeldMedia => Media?.HeldCount ?? 0;
-        public string Address => IsOpen ? _address?.Invoke() ?? "" : "";
-        public bool Syncing { get; private set; }
+        public string Address => IsOpen ? Path.Address : "";
         public Func<IScreenRouter> PathRouter { get; set; }
+        public PathPage Path { get; }
 
         public TsPanelBar SheetHead { get; }
         public VisualElement HeadRow { get; }
@@ -34,14 +34,15 @@ namespace TileStories.Services
 
         private readonly List<Action> _leaving = new();
         private IMediaSource _hostMedia;
-        private Func<string> _address;
-        private string _base = "";
+        private bool _followed;
+        private Action _gone;
 
         public const string SheetClass = "ts-pageview--sheet", RowClass = "ts-pageview__row", PageClass = "ts-pageview__page", WorldClass = "ts-pageview--world";
 
         public PageView(VisualElement layer, string rootName, string pageName, bool sheetPage = false)
         {
             Root = new TsScreen(sheetPage ? TsScreen.SheetForm : TsScreen.OverForm) { name = rootName };
+            Path = new PathPage(rootName, Root) { Router = () => PathRouter?.Invoke(), Hide = () => Shut(!_followed) };
             Bar = new TsTopBar(EndPath, GoBack, OpenList, sheetPage ? TogglePlace : null);
             Page = new VisualElement { name = pageName };
             if (sheetPage)
@@ -69,22 +70,23 @@ namespace TileStories.Services
             Root.style.display = DisplayStyle.None;
         }
 
-        public void Open(IMediaSource hostMedia, Func<string> address, string baseAddress)
+        public void Open(IMediaSource hostMedia, string address, string kind, VisualElement origin = null, string jump = "", string baseAddress = "")
         {
-            Shut();
-            _address = address;
-            _base = baseAddress ?? "";
-            _hostMedia = hostMedia;
-            Media = new ScopedMediaSource(hostMedia);
-            Bar.Path.Use(() => PathRouter?.Invoke());
-            IsOpen = true;
-            Root.style.display = DisplayStyle.Flex;
+            Show(hostMedia, false);
+            Path.Open(address, kind, origin, jump, false, baseAddress);
         }
 
-        public void Clear(string was)
+        public void Open(IMediaSource hostMedia, Func<string> address, string baseAddress)
         {
-            var router = PathRouter?.Invoke();
-            if (router != null && was != "" && router.Here == was && Address != was) router.Keep(was, null, Address);
+            Show(hostMedia, true);
+            Path.Follow(address, baseAddress);
+        }
+
+        public void Scroll(ScrollView scroll) => Path.Add(new ScrollPart(scroll));
+
+        public void Clear(string now)
+        {
+            Path.Show(now);
             LeavePage();
             Media.ReleaseAll();
             Page.Clear();
@@ -97,10 +99,9 @@ namespace TileStories.Services
 
         public void EndPath()
         {
-            var router = PathRouter?.Invoke();
-            if (router != null && Address != "" && router.Here == Address)
+            if (Path.IsHere)
             {
-                router.ClosePath();
+                Path.End();
                 return;
             }
             Close();
@@ -114,23 +115,9 @@ namespace TileStories.Services
             List = PathListView.Open(Bar, Root, router, _hostMedia) ?? List;
         }
 
-        public void GoBack()
-        {
-            var router = PathRouter?.Invoke();
-            if (router != null && Address != "" && router.Here == Address) router.Back();
-            else Close();
-        }
+        public void GoBack() => Path.Back();
 
-        public void Close()
-        {
-            var router = PathRouter?.Invoke();
-            bool online = router != null && Address != "" && router.Here == Address && _base != "";
-            Shut();
-            if (!online) return;
-            Syncing = true;
-            try { router.ReturnTo(_base); }
-            finally { Syncing = false; }
-        }
+        public void Close() => Path.Close();
 
         public void SetPlace(PagePlace place)
         {
@@ -171,17 +158,43 @@ namespace TileStories.Services
             foreach (var release in leaving) release();
         }
 
-        public void Shut()
+        public void Shut() => Shut(false);
+
+        private void Show(IMediaSource hostMedia, bool followed)
+        {
+            Shut();
+            _gone?.Invoke();
+            _followed = followed;
+            _hostMedia = hostMedia;
+            Media = new ScopedMediaSource(hostMedia);
+            Bar.Path.Use(() => PathRouter?.Invoke());
+            IsOpen = true;
+            Root.style.display = DisplayStyle.Flex;
+        }
+
+        private void Shut(bool leaving)
         {
             if (!IsOpen) return;
+            Path.Shut();
             IsOpen = false;
-            LeavePage();
-            Media.ReleaseAll();
-            Page.Clear();
             Closing?.Invoke();
             _hostMedia = null;
-            _address = null;
-            Root.style.display = DisplayStyle.None;
+            var media = Media;
+            var taps = leaving ? Root.Query<VisualElement>().Where(e => e.pickingMode == PickingMode.Position).ToList() : new List<VisualElement>();
+            foreach (var e in taps) e.pickingMode = PickingMode.Ignore;
+            Action gone = null;
+            gone = () =>
+            {
+                if (_gone != gone) return;
+                _gone = null;
+                foreach (var e in taps) e.pickingMode = PickingMode.Position;
+                LeavePage();
+                media.ReleaseAll();
+                Page.Clear();
+                if (!IsOpen) Root.style.display = DisplayStyle.None;
+            };
+            _gone = gone;
+            if (!leaving || !Path.CloseToOrigin(gone)) gone();
         }
     }
 }

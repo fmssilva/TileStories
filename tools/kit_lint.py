@@ -24,6 +24,9 @@ Checks (each a section in the output):
   9 domain UI classes  U-KIT-CLEAN (21 Dec): a domain's own UI class (C# on a UI or kit base, a USS block, a UXML file) outside the baseline is
                         red when kit.md has a part like it (its name holds a kit part's stem), else unless a round file says
                         «New UI class allowed: <Name>». The baseline is today's domain UI (shrink only)
+  10 path by hand      U-KIT-PAGE (22 Dec): a runtime file that calls the router's Visit / Keep / ReturnTo or listens to PageReturned
+                        outside PathPage (Ui/Screens/PathPage.cs), the router (Services Navigation, AppShell Router) and the path's own
+                        parts (Ui/Path) is red: a page goes on the path through its skeleton's PathPage. Baseline: today's callers (shrink only)
 Not mirrored (the Unity guards keep them): G-H head, G-I icon, type lines in sheets, icon pictures, mark tokens.
 """
 import re
@@ -630,6 +633,42 @@ def new_ui_problem(name, key, stems, allowed):
     return None
 
 
+# ---------- 10 path by hand ----------
+PATH_CALL = re.compile(r"\b\w*[Rr]outer\w*(?:\??\.\w+)*\??\s*\.\s*(?:Visit|Keep|ReturnTo)\s*\(|\bPageReturned\s*[+-]=")
+PATH_ANY_CALL = re.compile(r"\b(\w+)\??\s*\.\s*(?:Visit|Keep|ReturnTo)\s*\(")
+PATH_ALIAS = re.compile(r"\b(?:I?Screen|App)?Router\??\s+(\w+)\s*[;=,){]|\bvar\s+(\w+)\s*=\s*[^;]*?[Rr]outer\b[^;]*;")
+PATH_STRING = re.compile(r'@?"(?:[^"\\\n]|\\.)*"')
+PATH_OWNERS = ("Assets/Framework/Services/Runtime/Ui/Screens/PathPage.cs", "Assets/Framework/Services/Runtime/Navigation/",
+               "Assets/Framework/AppShell/Runtime/Router/", "Assets/Framework/Services/Runtime/Ui/Path/PathListView.cs")
+
+
+def path_by_hand(p, text):
+    """[(line, call)] of the router's path calls a runtime file makes by hand (none in the path's owners): on a receiver named
+    *router*, or on a name the file declares as a router (an IScreenRouter field, parameter or local) or assigns from one (var r = ...Router...)."""
+    if p.startswith(PATH_OWNERS):
+        return []
+    code = PATH_STRING.sub(lambda m: " " * len(m.group(0)), strip_comments(text, True))
+    aliases = {a for m in PATH_ALIAS.finditer(code) for a in m.groups() if a}
+    hits = {m.start(): m.group(0) for m in PATH_CALL.finditer(code)}
+    for m in PATH_ANY_CALL.finditer(code):
+        if m.group(1) in aliases and not any(m.start() < k + len(v) and k < m.end() for k, v in hits.items()):
+            hits[m.start()] = m.group(0)
+    return [(code.count("\n", 0, k) + 1, re.sub(r"\s+", "", hits[k])) for k in sorted(hits)]
+
+
+def check_path(out):
+    n = 0
+    for f in sorted((PROJECT / "Assets/Framework").rglob("*.cs")):
+        p = f.relative_to(PROJECT).as_posix()
+        if "/Runtime/" not in p or any(x in p for x in ("/Tests/", "/Editor/", "/Dev/")):
+            continue
+        n += 1
+        for line, call in path_by_hand(p, f.read_text(encoding="utf-8", errors="replace")):
+            out.append(f"{p}:{line}: {call} by hand: open the page through its skeleton's PathPage (kit.md, skill page-build)",
+                       key=f"{p}: {call} (path by hand)")
+    return n
+
+
 BASELINE = ROOT / "tools" / "kit_lint.baseline"
 
 
@@ -658,6 +697,7 @@ def main():
     run("8 client pages", lambda: check_clients(out))
     known = {x for x in BASELINE.read_text(encoding="utf-8").split("\n") if x and not x.startswith("#")} if BASELINE.is_file() else set()
     run("9 domain UI classes", lambda: check_domain_ui(out, known))
+    run("10 path by hand", lambda: check_path(out))
     found = {}
     for key, msg in out:
         found.setdefault(key, msg)
