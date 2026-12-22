@@ -11,7 +11,7 @@ A galeria de um lugar, a página de cada item e as suas versões na parede.
 | B · Item | §6–13 | 77 ✓ · 16 ~ · 17 ✗ · 1 n/a | planear a seguir ao A: escolhas do visitante (Settings), continuar/capa, planta do 360, cor por ponto |
 | C · Parede | §14–17 | §15 ✓; §14, 16, 17 ✗ (World page da média não existe; `U-MD-C-AUDIT/gaps.md` M1–M8) | **espera o contentor no mundo v2** (22 Dez: sem páginas soltas no mundo; `world-container/_world-container.md` §11); Q1 selo sim, Q2 = MD-234, Q5/Q6 resolvidas lá |
 | D · Animate | §18–19 | regras + Editor ✓; página, parede a tocar, dados ✗ (`U-MD-D-AUDIT/gaps.md` G-D1–D7) | **mais tarde** (22 Dez: depois dos blocos A–C); o botão Animate dentro da página já existe (§12); a página Animate (§18) usa o esqueleto da galeria |
-| E · Entradas e Guia | §20–25 | §22, 23, 25 ✓ (prints 4 looks); §20, 21, 24 ✗/~ (`U-MD-E-AUDIT/gaps.md` G-E1–E6) | pílula «na parede» no About (S), leitura sozinha (M); §21 é do Guia, §24 da Guidance |
+| E · Entradas e Guia | §20–25 | §22, 23, 25 ✓ (prints 4 looks); §20, 21, 24 ✗/~ (`U-MD-E-AUDIT/gaps.md` G-E1–E6) | pílula «na parede» no About (S), leitura sozinha (M); §21 é do Guia, §24 da Guidance. **22 Dez:** as 3 perguntas do E (Mini por cima da barra, §24 para a Guidance, maqueta do §20) decidem-se quando chegarmos ao bloco E, com prints |
 | Parede inteira | §26 | por auditar | no fim do domínio |
 
 ## Plano por rondas (por esta ordem)
@@ -145,7 +145,9 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 **Decidido 21 Dez:** o painel aberto é o vidro único do look, sem segunda superfície (Q1); a segunda linha fica fechada por omissão, com um print dela aberta (Q7); o ponto do período escolhido: um só token, decidido no print final (Q5); o Segmented compacto do Playful fica sem traço à mão (Q4). A linha de acento no topo da 2.ª linha (MD-483) sai: segue o print.
 
-**Por decidir:** Q5 (o tamanho do ponto escolhido) — print e explicação na página de revisão (secção «Para decidir com print»).
+**Decidido 22 Dez (comentário no `md-02b`):** o ponto do período escolhido fica do tamanho de hoje (Q5). Os anos perdem o «c.» (só o ano), para caber mais. O botão de resumo («All · 3 · 1755 ⌃») nunca sai do ecrã nem corta palavras: se não cabe, perde partes inteiras, da última para a primeira: «All · N · 1755 ⌃» → «All · N ⌃» → «All ⌃» (regra do kit, `_app-tab.md`).
+
+**Por decidir:** nada.
 
 ### Notas
 
@@ -181,7 +183,11 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 
 **Decidido 21 Dez:** o ano da parede usa a face do acento, como está (Q3). M1 (faixa «Undated» no fim) e M2 (o fio no `TsPeriodHead` do kit) feitos.
 
-**Por decidir:** a maqueta mostra as teclas dos períodos não acesos sem moldura (só o ano a negro); o Unity põe moldura em todas. Rec.: seguir a maqueta. Prints lado a lado na página de revisão (secção «Para decidir com print»).
+**Decidido 22 Dez (comentário no `md-03`):** fica como está no Unity: cada ano é uma linha com o botão do ano, o resumo, o total e o fio. O ano escolhido no filtro do tempo pode ganhar o CTA dourado (opção). Escolher um período rola a página até esse ano.
+
+**Por decidir:** escolher um período com a vista Grade aberta muda sozinho para a Linha do tempo? Rec.: não; a Grade já mostra só esse período, e a vista que o visitante escolheu fica (pergunta na página de revisão).
+
+**Decidido 22 Dez (barra de topo + filtros):** a barra de topo da página passa a aceitar, como opção, a barra de filtros lá dentro: a altura ajusta-se, o degradê de transparência acompanha, sai o espaço a mais entre as duas, e uma linha suave com brilho, forte ao centro e a sumir nas bordas, separa-as. É uma opção do `TsTopBar` no kit (ronda U-KIT-TOPBAR, `_app-tab.md`), não uma peça nova.
 
 ### Notas
 
@@ -294,6 +300,15 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 **Decidido 21 Dez:** a barra de comandos ocupa a largura toda, mesmo só com 1 botão (Q2). Barra de topo: o caminho aparece a partir do 3.º nível, contando desde «Home» (Q1); tipo · data só no painel. **Bloco do item** (esqueleto de todas as páginas de item): um só painel de vidro com o palco e os comandos, sem painel intermédio (um contentor que só arruma não pinta nada); a barra dos comandos do item afundada; os botões com o vidro normal; escolhida a **a1** (folha `b1_options_a`, 21 Dez): sem painel à volta dos comandos, o andar do item afundado, os botões base no vidro. Botões sem etiqueta (regra do kit, `_app-tab.md`). As escolhas do visitante pertencem ao dono global das definições, a Média só lê e escreve chaves (M1). Tempos só ao arrastar (MD-586).
 
 **Decidido 22 Dez (esqueleto do item):** o comportamento da página de item é do **esqueleto do kit**, nunca de cada página: ecrã inteiro (o item expande-se na mesma página; os comandos ficam 2 s e somem, fica só o ⌃; MD-72/286), as paragens do painel de descrição (pega em cima, 3 paragens repartido · em cima · em baixo, deslizar para cima abre, o painel pode subir por cima do item e dos comandos; MD-43/71/96 — hoje só 2 paragens, na página da Média) e as listas que tocam dentro da página (Animate, §12). Hoje vivem em `MediaItemPage`/`MediaItemPanel` + `FullViewRule`: passam para o kit na ronda **U-KIT-ITEM** (`_app-tab.md`, plano por rondas); a Média só entrega dados.
+
+**Decidido 22 Dez (os dois painéis ajustam-se de forma contínua; substitui as 3 paragens de MD-43/71):**
+- Um só divisor entre o bloco do item (item + comandos, em cima) e o painel de descrição (em baixo). Arrastar a pega do painel muda as duas alturas de forma contínua; o item encaixa-se sempre por inteiro no espaço que tem.
+- O bloco do item tem uma altura mínima de ~4 cm (medida real no ecrã, token do kit); o painel nunca o tapa mais do que isso.
+- O painel tem 2 ímanes ao largar: perto da base natural do item → encosta-se a ela (o item no seu tamanho natural, a posição de repouso); com menos de ~1 cm de altura → esconde-se e fica só o ⌃. Tocar no ⌃ (ou puxá-lo) devolve o painel à última altura.
+- Um gesto rápido para cima leva ao máximo; para baixo esconde. Com Reduzir movimento, o íman é imediato.
+- A altura fica no estado da página (router): voltar à página repõe-na.
+
+**Decidido 22 Dez (ecrã inteiro = um estado da mesma página, não uma página nova):** não entra no caminho. Ao entrar, o esqueleto guarda a altura dos painéis e o scroll; ao sair, repõe tudo como estava. Como se sai (rec., a confirmar na folha da U-KIT-ITEM): (1) o botão «Full» escolhido mostra o ícone de encolher e sai; (2) o gesto/tecla «voltar» sai primeiro do ecrã inteiro, antes de sair da página; (3) arrastar a imagem para baixo sai. Com os comandos escondidos, tocar na imagem mostra-os e o ⌃ fica sempre à vista. O ✕ do topo continua a fechar a página.
 
 **Por decidir:** nada.
 
@@ -593,7 +608,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Código:** `FullViewRule`, `SeeThroughRule`, `ZoomPanRule`
 - **Editor:** 1.2.9 › Full screen commands
 - **Dados:** nada novo
-- **Prova:** `unity/md-15-full.jpg` (4 looks: comandos à vista, escondidos, See through a 50 %); `MediaItemPageSceneTests` (`Full_…`, `SeeThrough_…`, `TheMediaMini_XStopsTheSound_AndRemovesTheMini`). See through = a imagem fica translúcida sobre o que está atrás da página (no telemóvel, a câmara). Corrigido em U-MD-FULL-FIX: cápsula de vidro, pontos sempre à vista (fora do recorte ficam na borda), linha «Photo · 1662», sem quadrado. Por decidir: pontos escondem-se com os comandos? (rec. não). Ícone do botão escolhido no Playful e ponto inteiro na borda: corrigidos em U-KIT-FIX-E.
+- **Prova:** `unity/md-15-full.jpg` (4 looks: comandos à vista, escondidos, See through a 50 %); `MediaItemPageSceneTests` (`Full_…`, `SeeThrough_…`, `TheMediaMini_XStopsTheSound_AndRemovesTheMini`). See through = a imagem fica translúcida sobre o que está atrás da página (no telemóvel, a câmara). Corrigido em U-MD-FULL-FIX: cápsula de vidro, pontos sempre à vista (fora do recorte ficam na borda), linha «Photo · 1662», sem quadrado. **Decidido 22 Dez:** os pontos ficam sempre à vista, mesmo quando os comandos se escondem. Ícone do botão escolhido no Playful e ponto inteiro na borda: corrigidos em U-KIT-FIX-E.
 
 ### Notas
 
