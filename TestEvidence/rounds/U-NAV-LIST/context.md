@@ -1,10 +1,10 @@
 # Context: U-NAV-LIST (generated: `python tools/ctx.py --round U-NAV-LIST`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes": "f96c0004d572", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Path": "f55f0c2b5cdb", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated": "3a7d4690cd20", "card:kit parts": "2adce2041300", "pack": "137aebac296a", "proj_guides/domains/app-tab/_app-tab.md#all": "e52c49a1a016", "proj_guides/domains/navbar/_navbar.md#5": "192c34e8dac7"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes": "f96c0004d572", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Lists": "fddcb36ad149", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Path": "7f4e7461633d", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated": "3a7d4690cd20", "card:kit parts": "ebfdd9066546", "pack": "28968ca59111", "proj_guides/domains/app-tab/_app-tab.md#all": "db827e2d19cf", "proj_guides/domains/navbar/_navbar.md#5": "192c34e8dac7"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/navbar/_navbar.md S5.
 - Owners named: 4; names that resolve to nothing: 0.
-- Bytes per card: L0 4529, rules 1771, kit 3975, app-tab rules 5947, code:Framework/Services/Runtime/Ui/Path 538, code:Framework/Services/Runtime/Resources/TileStories/Themes 195, code:Framework/Services/Runtime/Ui/Theme/Generated 328, kit parts 901, kit parts in Paths 901
+- Bytes per card: L0 4529, rules 1771, kit 3963, app-tab rules 5947, code:Framework/Services/Runtime/Ui/Path 524, code:Framework/Services/Runtime/Ui/Components/Lists 545, code:Framework/Services/Runtime/Resources/TileStories/Themes 195, code:Framework/Services/Runtime/Ui/Theme/Generated 328, kit parts 812, kit parts in Paths 1497
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -83,7 +83,7 @@
 - EdgeIndicatorView -- The screen's edge a line leaves by (EdgeIndicatorView; the...
 - FullBalloonView -- The App tab's Full balloon: a balloon, its line...
 - PathLineView -- The app's path line under a page title, from...
-- PathListView -- "Your path history" (MD-540/541, NB-70): the head that opened...
+- PathListView -- "Path history": the path's pages in a glass panel...
 - ScrollPaper -- The Sub-row's Scroll layout's paper: a parchment sheet between...
 - SubRowArc -- The Sub-row's one top line (SubRowEdgeRule): straight between the...
 - SubRowView -- The Sub-row: the second row a client's open button...
@@ -163,7 +163,16 @@ the app's path: the line under a page's title, the list Your path history, the l
 - LongPress.cs -- A long press on a button (NB-70: on <, the path's list,...
 - Path.uss -- The app's path (NB-79..81, MD-539/540): the path line under a page's title...
 - PathLineView.cs -- The app's path line under a page title, from the router's crumb.
-- PathListView.cs -- "Your path history" (MD-540/541, NB-70): the head that opened it stays where...
+- PathListView.cs -- "Path history": the path's pages in a glass panel under a page...
+
+# L2 code: Framework/Services/Runtime/Ui/Components/Lists/ (4 .cs; TileStories.Services.Ui)
+the list row, the Tile and the Stamp, their family USS
+
+- Lists.uss -- Lists: the list row, its icon, words, trailing part and divider.
+- TsDivider.cs -- The Divider: the kit's one line between things, across or down; level...
+- TsList.cs -- A list: rows with dividers between them, on the card's frame in...
+- TsListRow.cs -- A list row: icon, words, a line and a trailing part.
+- TsOpenRow.cs -- The Open Row: a preview's last line that opens a page.
 
 # L2 code: Framework/Services/Runtime/Resources/TileStories/Themes/ (0 .cs; TileStories.Services)
 Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes/Theme.default)
@@ -177,21 +186,21 @@ Theme.default.uss: GENERATED from the theme asset by ThemeUssGenerator; never ed
 # L2 design: the pack's kit parts (kit.md rows)
 
 - PathListView: file ``Ui/Path/PathListView.cs`` . block .ts-path-list
-- "Your path history" (MD-540/541, NB-70): the head that opened it stays where it is and turns Opaque; the panel grows down from its foot as one surface with it: the ...
+- "Path history": the path's pages in a glass panel under a page head.
 - options: -
 - demo pages: -
 - TsListRow: file ``Ui/Components/Lists/TsListRow.cs`` . block .ts-row
 - A list row: icon, words, a line and a trailing part.
-- options: Chosen; ChosenPlain; ShowPressed; ShowFocus; Words; Bare; WallDot; Line; Icon; Expanded; About; Progress
+- options: Chosen; ChosenPlain; ShowPressed; ShowFocus; Words; Bare; WallDot; Line; Icon; IconWell; Expanded; About; Progress
 - demo pages: Pages, Sheet, TapLooks, Templates, V12Page
 - TsSheet: file ``Ui/Components/Surfaces/TsSheet.cs`` . block .ts-sheet
 - The Sheet: Peek, Half or Full with its grabber; the dock: free height, thin head.
 - options: Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full
 - demo pages: Pages, Sheet, Templates
 
-# L2 design: kit parts the Paths files use (3, most used first; reuse them, never copy)
+# L2 design: kit parts the Paths files use (5, most used first; reuse them, never copy)
 
-- PathLineView, TsIconButton, TsTopBar
+- PathLineView, TsIconButton, TsScroll, TsSurface, TsTopBar
 - PathLineView: file ``Ui/Path/PathLineView.cs`` . block .ts-path
 - The app's path line under a page title, from the router's crumb.
 - options: -
@@ -200,9 +209,17 @@ Theme.default.uss: GENERATED from the theme asset by ThemeUssGenerator; never ed
 - The Icon button: the kit's disc in a 48 pt target; the on-the-wall glyph lights it (CTA) by default (AT-124).
 - options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
 - demo pages: Level4, Levels, Marks, MediaControls, Pages
+- TsScroll: file ``Ui/Components/Page/TsScroll.cs`` . block .ts-scroll
+- The page scroller: no bars, fades its cuts, glides, carries drags.
+- options: FillPage; Centre
+- demo pages: -
+- TsSurface: file ``Ui/Components/Surfaces/TsSurface.cs`` . block .ts-surface
+- TsSurface: the App tab's surfaces.
+- options: Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ...
+- demo pages: Levels, Pages, V11Page, V12Page
 - TsTopBar: file ``Ui/Components/Page/TsTopBar.cs`` . block .ts-topbar
 - The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band.
 - options: -
 - demo pages: Level4, Pages, Templates, V12Page
 
-- Total 20281 bytes (budget 23771: one section 22000, each more 2500, + the rules block)
+- Total 21461 bytes (budget 23771: one section 22000, each more 2500, + the rules block)

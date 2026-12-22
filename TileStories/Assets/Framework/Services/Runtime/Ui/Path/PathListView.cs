@@ -1,3 +1,6 @@
+// «Path history»: the path's pages in a glass panel under a page head.
+// Current page (Chosen, not a target), previous pages newest first (a row returns to its page), Cancel at the foot;
+// a router overlay (PathList.Overlay): Back, Cancel and the veil close it (MD-540/541, NB-70, U-NAV-LIST).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,29 +8,20 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // «Your path history» (MD-540/541, NB-70): the head that opened it stays where it is and turns Opaque; the panel grows down from its
-    // foot as one surface with it: the title with the count, «You are here: <title>» (the row Chosen, not a target), «Previous pages»,
-    // the earlier pages newest first (picture, the name in 2 lines, the kind · where it started · «Azu showed you»), Cancel fixed at the
-    // foot; a veil over the rest (a tap = Cancel); with many pages only the rows scroll; the panel stops BottomRoom above the screen's foot.
-    // A router overlay (PathList.Overlay, NB-62): Back closes it first; a row returns to its page (ReturnTo). The CardMenuOverlay pattern
-    // (veil + panel) on the kit's parts (TsText, TsListRow, TsList, TsButton): no component of its own. One per panel, found by its name
-    // (no static instance); every page head opens it the same way (Open).
     public sealed class PathListView : VisualElement
     {
         public const string Block = "ts-path-list";
-        // MD-540: the panel stops this far above the screen's foot, so the veil shows under it
         public static float BottomRoom => KitTheme.Number("--ts-path-bottom-room");
-        public const string OpenGroundClass = "ts-path-open";
 
         public TsVeil Veil { get; }
         public VisualElement Panel { get; }
         public TsText Title { get; }
+        public TsText Current { get; }
         public TsListRow Here { get; }
         public TsText Section { get; }
-        public ScrollView Scroll { get; }
+        public TsScroll Scroll { get; }
         public TsList Rows { get; }
         public TsButton Cancel { get; }
-        // The earlier pages' rows, newest first, and the address each returns to
         public IReadOnlyList<TsListRow> PageRows => _rows;
         public IReadOnlyList<string> PageAddresses => _addresses;
         public bool IsOpen => style.display == DisplayStyle.Flex;
@@ -50,37 +44,35 @@ namespace TileStories.Services
             Veil.AddManipulator(new Clickable(Close));
             Panel = new VisualElement { name = Block + "-panel" };
             Panel.AddToClassList(Block + "__panel");
-            TsSurface.Wear(Panel, "solid", "m", false);
+            TsSurface.Wear(Panel, "glass");
             TsSurface.OpenTop(Panel, true);
-            Title = new TsText("", "eyebrow") { name = "title" };
+            Title = new TsText("", "heading") { name = "title" };
             Title.AddToClassList(Block + "__title");
-            Here = new TsListRow("") { name = "here", Chosen = true, ChosenPlain = true };
+            Current = new TsText("", "eyebrow") { name = "current" };
+            Current.AddToClassList(Block + "__section");
+            Here = new TsListRow("") { name = "here", Chosen = true, ChosenPlain = true, IconWell = true };
             Here.AddToClassList(Block + "__here");
             Here.focusable = false;
             Here.pickingMode = PickingMode.Ignore;
             Section = new TsText("", "eyebrow") { name = "previous" };
             Section.AddToClassList(Block + "__section");
-            Scroll = new ScrollView(ScrollViewMode.Vertical) { name = "rows-scroll" };
+            Scroll = new TsScroll { name = "rows-scroll" };
             Scroll.AddToClassList(Block + "__scroll");
-            // - a finger scrolls the rows; no arrow buttons on a phone's list
-            Scroll.verticalScrollerVisibility = ScrollerVisibility.Hidden;
             Rows = new TsList { name = "rows" };
             Rows.AddToClassList(Block + "__rows");
             TsSurface.Wear(Rows, "card", "m", false);
             Scroll.Add(Rows);
+            Scroll.MaskFade(Rows, TsScroll.Mask.Edges);
             var foot = new VisualElement { name = "foot" };
             foot.AddToClassList(Block + "__foot");
             Cancel = new TsButton("", "tonal", "m", Close) { name = "cancel" };
             foot.Add(Cancel);
-            foreach (var e in new VisualElement[] { Title, Here, Section, Scroll, foot }) Panel.Add(e);
+            foreach (var e in new VisualElement[] { Title, Current, Here, Section, Scroll, foot }) Panel.Add(e);
             Add(Veil);
             Add(Panel);
             style.display = DisplayStyle.None;
         }
 
-        // Open the list under `head` (its foot is where the panel starts; `ground` = the head's surface that turns Opaque with it, its
-        // width the panel's): the router's pages, pictures through `pictures` (given back on close; null: the rows' icons). Null when
-        // there is no page before this one (NB-70: ≥ 2 pages)
         public static PathListView Open(VisualElement head, VisualElement ground, IScreenRouter router, IMediaSource pictures)
         {
             if (head?.panel == null || router == null) return null;
@@ -94,7 +86,6 @@ namespace TileStories.Services
             return view;
         }
 
-        // Where the list lives: the nearest root that wears the app's look (ts-app: its tokens resolve there), else the panel's root
         private static VisualElement ThemedRoot(VisualElement head)
         {
             for (var e = head; e != null; e = e.parent)
@@ -102,7 +93,6 @@ namespace TileStories.Services
             return head.panel.visualTree;
         }
 
-        // The open list on `element`'s panel (null: none open)
         public static PathListView OpenOn(VisualElement element)
         {
             var view = element?.panel?.visualTree.Q<PathListView>(Block);
@@ -116,24 +106,19 @@ namespace TileStories.Services
             _pictures = pictures;
             _ground = ground;
             try { _router.Open(PathList.Overlay); }
-            catch (ArgumentException) { /* a router without the app's overlays (a harness): the list still opens, Back does not close it */ }
+            catch (ArgumentException) { }
             _router.PathChanged += OnPathChanged;
             Fill(rows);
             _head = head;
             Place(head, ground);
-            // - the head may still move (the card rising to Full to make room; a move of its sheet is no geometry change of its own): the
-            //   panel follows its foot while open
             _follow ??= schedule.Execute(Follow).Every(16);
             _follow.Resume();
-            _ground.AddToClassList(OpenGroundClass);
             style.display = DisplayStyle.Flex;
             UiEffects.Play(Panel, EffectRoles.EnterPanel);
         }
 
-        // Cancel, a tap on the veil, a row: the list closes (the router's overlay with it)
         public void Close() => Hide(true);
 
-        // A row: the list closes, the path returns to that page (its owner shows it as it was)
         public void Pick(int row)
         {
             if (row < 0 || row >= _addresses.Count) return;
@@ -153,7 +138,6 @@ namespace TileStories.Services
             _router = null;
             _follow?.Pause();
             _head = null;
-            _ground?.RemoveFromClassList(OpenGroundClass);
             _ground = null;
             if (_pictures != null) foreach (string p in _loaded) _pictures.Release(p);
             _loaded.Clear();
@@ -166,7 +150,6 @@ namespace TileStories.Services
             if (_head != null && _ground != null) Place(_head, _ground);
         }
 
-        // Back closed the router's overlay (or the path moved under it): the list goes
         private void OnPathChanged()
         {
             if (_router != null && !_router.IsOpen(PathList.Overlay)) Hide(false);
@@ -174,15 +157,14 @@ namespace TileStories.Services
 
         private void Fill(IReadOnlyList<PathRow> rows)
         {
-            int pages = rows.Count;
-            Title.Words = string.Format(AppWords.Get("path_list_title"), pages);
+            Title.Words = AppWords.Get("path_list_title");
+            Current.Words = AppWords.Get("path_current");
             Section.Words = AppWords.Get("path_previous");
             Cancel.Words = AppWords.Get("path_cancel");
             var here = rows[0];
-            Here.Words = string.Format(AppWords.Get("path_here"), here.Name);
+            Here.Words = here.Name;
             Here.Line = LineOf(here);
             Dress(Here, here);
-            // - only the rows go: the list keeps its own frame child (Playful's hand card)
             foreach (var old in _rows) old.RemoveFromHierarchy();
             _rows.Clear();
             _addresses.Clear();
@@ -190,7 +172,7 @@ namespace TileStories.Services
             {
                 var r = rows[i];
                 int index = _rows.Count;
-                var row = new TsListRow(r.Name, LineOf(r)) { name = "page-" + index };
+                var row = new TsListRow(r.Name, LineOf(r)) { name = "page-" + index, IconWell = true };
                 Dress(row, r);
                 var chev = TsChevron.Glyph(TsChevron.Right);
                 chev.pickingMode = PickingMode.Ignore;
@@ -201,10 +183,9 @@ namespace TileStories.Services
                 _rows.Add(row);
                 _addresses.Add(r.Address);
             }
-            Scroll.scrollOffset = Vector2.zero;
+            TsScroll.Drag(Scroll, Scroll.scrollOffset.y);
         }
 
-        // A row's line (Q6): «Where you started» on the root, the page's kind, «Azu showed you» on the guide's landing
         public static string LineOf(PathRow row)
         {
             var parts = new List<string>();
@@ -222,7 +203,6 @@ namespace TileStories.Services
             return word == key ? "" : word;
         }
 
-        // The row's picture, else its kind's icon
         private void Dress(TsListRow row, PathRow page)
         {
             Texture2D picture = null;
@@ -235,10 +215,8 @@ namespace TileStories.Services
             row.Icon = picture == null ? (string.IsNullOrEmpty(page.Icon) ? DefaultIcon : page.Icon) : "";
         }
 
-        // A row's icon when its page names none
         public const string DefaultIcon = "list";
 
-        // Under the head: the panel at the ground's width from the head's foot to BottomRoom above the screen's foot; the veil below
         private void Place(VisualElement head, VisualElement ground)
         {
             var root = parent;

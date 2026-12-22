@@ -7224,7 +7224,7 @@
          "part": "ap:tpl",
          "block": "M2.0",
          "mark": "new (U-AP1b)",
-         "help": "The way back through the pages opened this visit, under every page's title off the main screens: it starts with where the visitor started (the main screen, Explore or You), then the place, «…» for the pages between, and the page before. Always shown. ‹ goes one page back (a long press opens the list), a tap on the path opens «Your path history», ✕ goes back to where it started. At most 20 pages, the start kept, the place at most 30 % of the line; this visit only.",
+         "help": "The way back through the pages opened this visit, under every page's title off the main screens: it starts with where the visitor started (the main screen, Explore or You), then the place, «…» for the pages between, and the page before. Always shown. ‹ goes one page back (a long press opens the list), a tap on the path opens «Path history» (the current page, then the previous pages), ✕ goes back to where it started. When the line is short it drops whole names, never half a word: «Home › … › previous page»; the pages in the middle go first, Home and the page before always stay, and only when the page before does not fit whole does it end in «…». At most 20 pages, the start kept; this visit only.",
          "note": "Decided NB-60..89, MD-539/540. Unity: PathLineView + PathListView in Services/Runtime/Ui/Path (the router's path, AppShell); under the Panel bar: every page's head carries it (MD-482, 553)."
         },
         {

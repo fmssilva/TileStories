@@ -13,6 +13,7 @@ namespace TileStories.Services
         private readonly TsText _words = new("", "label") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
         private Label _line;
         private TsIcon _icon;
+        private VisualElement _well;
         private VisualElement _picture;
         private VisualElement _trailing;
         private Label _about;
@@ -70,10 +71,24 @@ namespace TileStories.Services
             get => _icon?.Key ?? "";
             set
             {
-                if (string.IsNullOrEmpty(value)) { _icon?.RemoveFromHierarchy(); _icon = null; return; }
-                if (_icon == null) { _icon = new TsIcon(); _icon.AddToClassList(Block + "__icon"); Insert(0, _icon); }
+                if (string.IsNullOrEmpty(value)) { _icon?.RemoveFromHierarchy(); _icon = null; PlaceIcon(); return; }
+                if (_icon == null) { _icon = new TsIcon(); _icon.AddToClassList(Block + "__icon"); }
                 _icon.Key = value;
+                PlaceIcon();
             }
+        }
+
+        public const string IconWellClass = Block + "--icon-well";
+        [UxmlAttribute] public bool IconWell { get => ClassListContains(IconWellClass); set { EnableInClassList(IconWellClass, value); PlaceIcon(); } }
+
+        private void PlaceIcon()
+        {
+            bool well = _icon != null && IconWell;
+            if (well && _well == null) { _well = new VisualElement { name = "well", pickingMode = PickingMode.Ignore }; _well.AddToClassList(Block + "__well"); TsSurface.Wear(_well, "well", "s", false); }
+            if (!well) { _well?.RemoveFromHierarchy(); _well = null; }
+            if (_icon == null) return;
+            if (well) { _well.Add(_icon); Insert(0, _well); }
+            else Insert(0, _icon);
         }
 
         public UnityEngine.Texture2D Picture

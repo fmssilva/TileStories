@@ -175,7 +175,7 @@ namespace TileStories.Editor
             "--ts-tilt-tape", "--ts-tape-stretch", "--ts-tilt-hill", "--ts-tilt-tile-odd", "--ts-tilt-tile-even", "--ts-illustration-fly-x",
             "--ts-illustration-fly-y", "--ts-illustration-fly-turn", "--ts-illustration-ring-1-alpha", "--ts-illustration-ring-2-alpha",
             "--ts-illustration-ring-3-alpha", "--ts-media-fill-blur", "--ts-text-halo-drop", "--ts-text-halo-blur", "--ts-text-halo-close-width",
-            "--ts-avatar-icon-ink"
+            "--ts-avatar-icon-ink", "--ts-size-row-thumb"
         };
 
         public static readonly string[] K9bTokens =

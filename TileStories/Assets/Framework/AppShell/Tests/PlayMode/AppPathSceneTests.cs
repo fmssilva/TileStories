@@ -1,5 +1,5 @@
 // The app's path on the real LivingRoom scene, real taps.
-// The one head (card and pages), its path line and «Your path history» (NB-79..97, MD-284/539/540), phone portrait, Premium light;
+// The one head (card and pages), its path line and «Path history» (NB-79..97, MD-284/539/540), phone portrait, Premium light;
 // a block page and a Media item grow from their slot or tile and come back as left. Prints: TestEvidence/U-AP1c/*.png
 using System.Collections;
 using System.IO;
@@ -691,6 +691,52 @@ namespace TileStories.Tests
             }
         }
 
+        [UnityTest, Explicit("prints: U-NAV-LIST sheet")]
+        public IEnumerator Prints_PathList_FourAndTwelvePages_FourLooks()
+        {
+            const string R = "rounds/U-NAV-LIST/raw";
+            string[] others = { "painting_economic", "lamp_economic", "painting_military", "lamp_military", "painting_religious", "lamp_religious",
+                "painting_residential", "lamp_residential", "camera" };
+            foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+            {
+                ThemeController.SetTheme(style);
+                ThemeController.SetMode(mode);
+                string look = style + "_" + mode;
+                yield return LongPath();
+                yield return OpenPage(BuiltInBlocks.GalleryKind);
+                yield return Tap(Takeover.Bar.Path);
+                Assert.AreEqual(3, Takeover.List.PageRows.Count, "precondition: 4 pages");
+                yield return Shot("list4_" + look, R);
+                Takeover.List.Close();
+                Takeover.Close();
+                Router.ClosePath();
+                yield return Frames(4);
+
+                yield return OpenCard(Painting);
+                foreach (string poi in others) Router.Visit(CardPath.AddressOf(poi), CardPath.Kind, "link");
+                Sheet.Path.OpenOther(Lamp);
+                SelectionEventBus.Select(Lamp);
+                yield return CardTestInput.UntilSettled(Sheet);
+                Sheet.SetStop(SheetStopRule.Stop.Half);
+                yield return CardTestInput.UntilSettled(Sheet);
+                yield return CardTestInput.Settle(0.3f);
+                yield return OpenPage(BuiltInBlocks.GalleryKind);
+                yield return Tap(Takeover.Bar.Path);
+                var list = Takeover.List;
+                Debug.Log("[U-NAV-LIST] " + look + " rows " + list.PageRows.Count);
+                yield return Shot("long_top_" + look, R);
+                TsScroll.Drag(list.Scroll, -list.Scroll.verticalScroller.highValue * 0.5f);
+                yield return CardTestInput.Settle(0.3f);
+                yield return Shot("long_mid_" + look, R);
+                list.Close();
+                Takeover.Close();
+                Router.ClosePath();
+                yield return Frames(4);
+            }
+            ThemeController.SetTheme("premium");
+            ThemeController.SetMode("light");
+        }
+
         [UnityTest]
         public IEnumerator OffTheRoot_ARealDragDownAtHalf_StillMinimisesTheCard()
         {
@@ -737,14 +783,27 @@ namespace TileStories.Tests
             var list = Takeover.List;
             Assert.IsNotNull(list, "a tap on the path opened the list");
             Assert.IsTrue(list.IsOpen && Router.IsOpen(PathList.Overlay), "the list is the router's overlay");
-            Assert.AreEqual(string.Format(AppWords.Get("path_list_title"), 4), list.Title.Words);
-            Assert.AreEqual(string.Format(AppWords.Get("path_here"), Takeover.TitleText), list.Here.Words, "«You are here: <title>»");
-            Assert.IsTrue(list.Here.Chosen && list.Here.pickingMode == PickingMode.Ignore, "Chosen, not a target");
+            Assert.AreEqual(AppWords.Get("path_list_title"), list.Title.Words, "«Path history», no count");
+            Assert.AreEqual(AppWords.Get("path_current"), list.Current.Words, "«Current page»");
+            Assert.AreEqual(AppWords.Get("path_previous"), list.Section.Words, "«Previous pages»");
+            Assert.AreEqual(list.Current.GetClasses().ToArray(), list.Section.GetClasses().ToArray(), "the two subtitles at one level");
+            Assert.AreEqual(Takeover.TitleText, list.Here.Words, "the page's own name, no «You are here:»");
+            Assert.IsTrue(list.Here.Chosen && list.Here.pickingMode == PickingMode.Ignore && !list.Here.focusable, "Chosen, not a target");
+            Assert.AreEqual("glass", TsSurface.KindOf(list.Panel), "the normal glass, like the other panels");
+            float thumb = float.NaN;
+            foreach (var row in list.PageRows.Prepend(list.Here))
+            {
+                var face = row.Q(className: TsListRow.Block + "__pic") ?? row.Q(className: TsListRow.Block + "__well");
+                Assert.IsNotNull(face, row.Words + ": a picture, else its kind's icon in a well");
+                if (float.IsNaN(thumb)) thumb = face.resolvedStyle.width;
+                Assert.Greater(thumb, 0f);
+                Assert.AreEqual(thumb, face.resolvedStyle.width, 0.5f, row.Words + ": one thumbnail size (the row's token) for pictures and icon wells");
+                Assert.AreEqual(thumb, face.resolvedStyle.height, 0.5f);
+            }
             var rows = Router.List().Where(r => !r.Here).ToList();
             Assert.AreEqual(3, list.PageRows.Count, "the three pages before");
             CollectionAssert.AreEqual(rows.Select(r => r.Address).ToList(), list.PageAddresses.ToList(), "newest first");
             StringAssert.Contains(AppWords.Get("path_started"), PathListView.LineOf(rows.Last()), "the root: «Where you started»");
-            Assert.IsTrue(Takeover.Bar.ClassListContains(PathListView.OpenGroundClass) || Takeover.Root.ClassListContains(PathListView.OpenGroundClass), "the head turns Opaque");
             Assert.GreaterOrEqual(list.Panel.worldBound.yMin, Takeover.Bar.worldBound.yMax - 1f, "the panel grows from the head's foot");
             yield return Print("08_path_list");
 
@@ -841,7 +900,8 @@ namespace TileStories.Tests
             Assert.AreEqual("Voltar ao Início", Takeover.Bar.Close.tooltip);
             Assert.AreEqual("Voltar uma página", Takeover.Bar.Back.tooltip);
             yield return Tap(Takeover.Bar.Path);
-            StringAssert.StartsWith("O teu caminho", Takeover.List.Title.Words);
+            Assert.AreEqual("Histórico do caminho", Takeover.List.Title.Words);
+            Assert.AreEqual("Página atual", Takeover.List.Current.Words);
             yield return Print("12_pt_list");
         }
     }

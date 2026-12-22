@@ -9,11 +9,13 @@
 }
 .ts-row--two { min-height: var(--ts-row-height-2); }
 .ts-row__icon { width: var(--ts-audio-glyph); height: var(--ts-audio-glyph); margin-right: var(--ts-space-3); color: var(--ts-accent-text); }
-.ts-row__pic {
-    width: var(--ts-thumb-size);
-    height: var(--ts-thumb-size);
+.ts-row__pic, .ts-row__well {
+    width: var(--ts-size-row-thumb);
+    height: var(--ts-size-row-thumb);
     margin-right: var(--ts-space-3);
 }
+.ts-row__well { flex-shrink: 0; align-items: center; justify-content: center; }
+.ts-row__well > .ts-row__icon { margin-right: 0; color: var(--ts-ink-2); }
 .ts-row__text { flex-grow: 1; flex-shrink: 1; }
 .ts-row__words { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
 .ts-row__line { color: var(--ts-ink-2); padding: 0; margin: var(--ts-space-1) 0 0 0; white-space: normal; }

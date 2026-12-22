@@ -958,21 +958,21 @@
     {
       "key": "path_list_title",
       "owner": "ap:comp",
-      "where": "The path's list (AP1b, MD-540): its title, an overline; {0} = how many pages.",
-      "cells": [{"key": "en", "value": "Your path history · {0} pages"}, {"key": "pt", "value": "O teu caminho · {0} páginas"}],
-      "lab": [{"key": "en", "value": "Your path history · {0} pages"}, {"key": "pt", "value": "O teu caminho · {0} páginas"}]
+      "where": "The path's list (AP1b, MD-540, U-NAV-LIST): its title, over the two subtitles Current page and Previous pages.",
+      "cells": [{"key": "en", "value": "Path history"}, {"key": "pt", "value": "Histórico do caminho"}],
+      "lab": [{"key": "en", "value": "Path history"}, {"key": "pt", "value": "Histórico do caminho"}]
     },
     {
-      "key": "path_here",
+      "key": "path_current",
       "owner": "ap:comp",
-      "where": "The path's list: the page shown now, its first row (Chosen, not a target); {0} = its name.",
-      "cells": [{"key": "en", "value": "You are here: {0}"}, {"key": "pt", "value": "Estás aqui: {0}"}],
-      "lab": [{"key": "en", "value": "You are here: {0}"}, {"key": "pt", "value": "Estás aqui: {0}"}]
+      "where": "The path's list: the subtitle over the page shown now (its one row, Chosen, not a target).",
+      "cells": [{"key": "en", "value": "Current page"}, {"key": "pt", "value": "Página atual"}],
+      "lab": [{"key": "en", "value": "Current page"}, {"key": "pt", "value": "Página atual"}]
     },
     {
       "key": "path_previous",
       "owner": "ap:comp",
-      "where": "The path's list: the overline over the pages before, newest first.",
+      "where": "The path's list: the subtitle over the pages before, newest first (at one level with Current page).",
       "cells": [{"key": "en", "value": "Previous pages"}, {"key": "pt", "value": "Páginas anteriores"}],
       "lab": [{"key": "en", "value": "Previous pages"}, {"key": "pt", "value": "Páginas anteriores"}]
     },

@@ -2532,6 +2532,8 @@
     --ts-dot-event: 12px;
     --ts-bubble-max-width: 85%;
     --ts-thumb-size: 64px;
+    /* U-NAV-LIST: a list row's picture and its icon well (TsListRow), --ts-radius-m corners */
+    --ts-size-row-thumb: 56px;
     --ts-bar-height: 44px;
     --ts-tab-underline: 3px;
     --ts-handle-height: 20px;

@@ -1,4 +1,4 @@
-﻿/* The app's path (NB-79..81, MD-539/540): the path line under a page's title (PathLineView) and the list «Your path history» that grows
+﻿/* The app's path (NB-79..81, MD-539/540): the path line under a page's title (PathLineView) and the list «Path history» that grows
    down from the head that opened it (PathListView). App tab tokens only. */
 
 /* ---- the path line: one line in the path's ink (a link), the parts' widths set by PathCrumbFitRule ---- */
@@ -49,8 +49,7 @@
     color: var(--ts-path-ink);
 }
 
-/* ---- the list: the veil under the head, the panel growing from the head's foot (the solid surface, open at its top: one Opaque
-   surface with it) ---- */
+/* ---- the list: the veil under the head, the panel growing from the head's foot (the normal glass, open at its top; U-NAV-LIST) ---- */
 .ts-path-list {
     position: absolute;
     left: 0;
@@ -66,11 +65,12 @@
 }
 
 .ts-path-list__title {
-    margin: var(--ts-space-2) 0 var(--ts-space-3) 0;
+    margin: var(--ts-space-2) 0 var(--ts-space-1) 0;
 }
 
+/* «Current page» and «Previous pages»: two subtitles at one level */
 .ts-path-list__section {
-    margin: var(--ts-space-4) 0 var(--ts-space-2) var(--ts-space-2);
+    margin: var(--ts-space-3) 0 var(--ts-space-2) var(--ts-space-2);
 }
 
 /* the page shown: a whole card of its own, Chosen by its accent edge on a white face (MD-540: not the row's wash: TsListRow.ChosenPlain), not a target */
@@ -108,9 +108,4 @@
     padding-top: var(--ts-space-3);
     border-top-width: var(--ts-line-width);
     border-top-color: var(--ts-hair);
-}
-
-/* the head that opened the list turns Opaque: the panel's own colour, one surface with it (MD-540) */
-.ts-path-open {
-    background-color: var(--ts-surf-raised-n1-face);
 }
