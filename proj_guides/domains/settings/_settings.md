@@ -15,7 +15,7 @@ As escolhas do visitante (o 5.º eixo de cada ronda): um só dono, um registo de
 | # | Ronda | Faz | Prova no fim | Estado |
 |---|---|---|---|---|
 | 0 | U-SET-DOC (S, só docs) | este doc | `round_check` | feita |
-| 1 | U-SET1 · o registo (L) | §1 + as chaves de som do §4 | testes EditMode, `round_check` | aceite 22 Dez; arranca depois da U-KIT-MOTION-1 (mesmo dono do Unity) |
+| 1 | U-SET1 · o registo (L) | §1 + as chaves de som do §4 | testes EditMode, `round_check` | a correr 22 Dez (ronda `rounds/U-SET1.md`) |
 | 2 | U-SET2 · Editor e o resto (M) | §3: 1.3.3 › Defaults, F12 | testes de linha + 1 clique real por tipo | depois da 1 |
 | 3 | U-SET3 · a página (M) | §2 pela maqueta `st1_settings.html` (ST1c) + «New visitor» | prints nos 4 looks | depois da 2 |
 
