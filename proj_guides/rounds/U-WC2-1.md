@@ -1,7 +1,7 @@
 # U-WC2-1 · world-container · hierarchy + guards (the skeleton every world client calls)
 Size: M
 Stage: build (plan: TestEvidence/rounds/U-WC2-REPLAN/plan.md §2 and §3 «U-WC2-1»; the developer's go, 22 Dec) — starts when Unity is free (after U-SET1 and U-NAV-CRUMB)
-Base: 6eeec50
+Base: 3a4a707
 Paths: TileStories/Assets/Framework/Wall/Runtime/**; TileStories/Assets/Framework/Wall/Tests/**; TileStories/Assets/Framework/Services/Runtime/Ui/**; TileStories/Assets/Framework/Services/Tests/**; TileStories/Assets/Framework/AppShell/Runtime/**; TileStories/Assets/Framework/AppShell/Tests/**; TileStories/Assets/Framework/Editor/**; tools/kit_catalog.py; tools/notes/*.tsv; proj_guides/domains/app-tab/kit.md; proj_guides/rounds/U-WC2-1.md; TestEvidence/rounds/U-WC2-1/*
 Model: Opus, medium
 
