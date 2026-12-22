@@ -43,9 +43,9 @@ Baseline: kept TileStories/Assets/Framework/Media/Runtime/Page/MediaGalleryPage.
 Baseline: kept TileStories/Assets/Framework/Media/Runtime/Page/MediaItemPage.cs — `--ts-media-stage-tallest`: an off-prefix theme name, the token rename / U-KIT-ITEM
 Baseline: kept TileStories/Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs — `--ts-media-model-aspect`, `--ts-media-part-fade`: off-prefix theme names, the token rename / U-KIT-ITEM
 Baseline: kept TileStories/Assets/Framework/Media/Runtime/Page/Pieces/PanoramaPiece.cs — `--ts-media-pano-aspect`: off-prefix theme name, the token rename / U-KIT-ITEM
-Baseline: kept TileStories/Assets/Framework/Services/Editor/Theme/ThemeTableImport.cs — its import list names every off-prefix token; only `--ts-path-fade-width` left (this round); the rest is the token rename
-Baseline: kept TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset — the whole theme table; only `--ts-path-fade-width` left (this round)
-Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss — generated from the theme asset; only `--ts-path-fade-width` left (this round)
+Baseline: kept TileStories/Assets/Framework/Services/Editor/Theme/ThemeTableImport.cs — its import list names every off-prefix token; `--ts-path-fade-width` removed this round; the rest is the off-prefix token rename
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset — the whole theme table; `--ts-path-fade-width` removed this round; the rest is the off-prefix token rename
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss — generated from the theme asset; `--ts-path-fade-width` removed this round; the rest is the off-prefix token rename
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss — 51 off-prefix nav/sub-row token names: the token rename; this round only adds the scroll ink rule
 Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/TsScroll.cs — `--ts-fade-strip`: off-prefix kit token name, the token rename
 Baseline: kept TileStories/Assets/Framework/Services/Tests/PlayMode/TsFieldNavBarTests.cs — `--ts-navbar-hi-size` is the kit token rename's (token_lint baseline owner); the test no longer names it
