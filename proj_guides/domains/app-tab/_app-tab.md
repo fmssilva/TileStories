@@ -256,7 +256,7 @@ Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` 
 
 - **Fica:** print da V12; as cores dos quatro botões passam às dos grupos (AT-269). O balão guarda a cor da categoria; nome numa fita; fitas dos botões claras no claro e escuras no escuro; tudo com linha à mão (AT-250/251).
 - **Comporta-se:** só o aspeto é decidido aqui. Que botões aparecem, e por que ordem, é do domínio On tap.
-- **Peças:** `FullBalloonView`, `TsPointer`.
+- **Peças:** `FullBalloonView`, `novo:TsPointer`.
 - **Código:** `4_Components/Balloon/`
 - **Editor:** 1.2.5 › Balão
 - **Dados:** cor da categoria do lugar

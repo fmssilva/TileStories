@@ -1,10 +1,10 @@
 # Context: U-SETTINGS (generated: `python tools/ctx.py --round U-SETTINGS`; never edit by hand)
-<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-SCAN/motion.md#all": "9b82bb1a4e65", "card:code:TileStories/Assets/Framework/Media/Runtime/Page": "e06360f460d0", "card:code:TileStories/Assets/Framework/Media/Runtime/Page/Pieces": "5139dfe39d07", "card:code:TileStories/Assets/Framework/Media/Runtime/Rules": "9f275a4f41ce", "card:code:TileStories/Assets/Framework/Media/Runtime/Service": "d7f69991b2b4", "card:code:TileStories/Assets/Framework/WallTime/Runtime/Rules/Gallery": "86f22fc371d2", "card:ed:1.2.9": "acfec072eba7", "card:ed:5.1": "91353f7ff64b", "card:kit parts": "becc0200872b", "pack": "fabc632f5193", "proj_guides/domains/media/_media.md#2": "6eac64c33c91", "proj_guides/domains/media/_media.md#7": "92ccadb6a8b9", "proj_guides/domains/settings/settings_ontology.md#all": "cff380e0bbc7"} -->
+<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-SCAN/motion.md#all": "9b82bb1a4e65", "card:code:TileStories/Assets/Framework/Media/Runtime/Page": "e06360f460d0", "card:code:TileStories/Assets/Framework/Media/Runtime/Page/Pieces": "5139dfe39d07", "card:code:TileStories/Assets/Framework/Media/Runtime/Rules": "9f275a4f41ce", "card:code:TileStories/Assets/Framework/Media/Runtime/Service": "d7f69991b2b4", "card:code:TileStories/Assets/Framework/WallTime/Runtime/Rules/Gallery": "86f22fc371d2", "card:ed:1.2.9": "acfec072eba7", "card:ed:5.1": "91353f7ff64b", "card:kit parts": "becc0200872b", "pack": "fabc632f5193", "proj_guides/domains/media/_media.md#2": "6eac64c33c91", "proj_guides/domains/media/_media.md#7": "d98833be2569", "proj_guides/domains/settings/settings_ontology.md#all": "cff380e0bbc7"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/media/_media.md S7; proj_guides/domains/media/_media.md S2.
 - Owners named: 23; names that resolve to nothing: 0.
-- Bytes per card: L0 4937, L1 Media 4501, code:Framework/Media/Runtime/Page 433, code:Framework/Media/Runtime/Page/Pieces 421, code:Framework/WallTime/Runtime/Rules/Gallery 213, code:Framework/Media/Runtime/Rules 668, code:Framework/Media/Runtime/Service 392, kit parts 2577, ed:1.2.9 2004, ed:5.1 274, settings planned 119
+- Bytes per card: L0 4937, rules 425, L1 Media 4501, code:Framework/Media/Runtime/Page 433, code:Framework/Media/Runtime/Page/Pieces 421, code:Framework/WallTime/Runtime/Rules/Gallery 213, code:Framework/Media/Runtime/Rules 668, code:Framework/Media/Runtime/Service 392, kit parts 2577, ed:1.2.9 2004, ed:5.1 274, test fixtures 1110, planned 143
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -59,6 +59,12 @@
 - 8 Tu (You) [AppShell]
 - 9 Memoria e estado (nunca nas Definicoes; o Editor...
 - 10 So do autor (Editor; nunca do visitante)
+
+# Rules you will be checked on (round_check, on every file the round changes; generated from its checks)
+
+- paths: every file changed since Base sits inside the round's Paths (a .meta is free; a file another open round's Paths own is a note)
+- img: an `img:` proof: each print newer than the round's last .cs/.uss change
+- test: a `test:` fixture proof: its TestResults .xml in TestEvidence/rounds/<id>/, newer than the code
 
 # L1 Media (`Framework/Media`; asm Media L7 -> WallTime, Wall, Data, Services, Services.Ui, LookKit)
 
@@ -186,8 +192,16 @@ unity: AppMediaDocument (app/media.json, family app.media), MediaKitRule (Media/
 unity: MediaRecord (Media/Runtime/Data) . rows MediaRecordRows (Media/Editor) . Details = RegionDrawer (PoiEditor/Editor/Places, U-DC16) . Depicts = TimeTagPicker (WallTime/Editor)
 
 
-# Settings named by the pack, planned (no registry yet, U-SETTINGS)
+# L2 test fixtures of Media: print harnesses and helpers (reuse them, never copy)
+
+- MediaBestOfPrintsTests (AppShell), MediaPagePrints (AppShell), GalleryFixtures (Media), MediaB1Options (AppShell)
+- MediaBestOfPrintsTests.cs (AppShell/Tests/PlayMode) -- Best of prints (Explicit; U-MD12c, MD-676 in U-MD4b): Best of, motion, wow, captions; TestEvidence/U-MD4b/<id>.png at x2; members: Restore, Prints_ExploreAll_Today, Prints_PropMediaG4, Prints_BestOf_AndWow, Prints_BestOf_Tablet, Prints_FourHighlights, Prints_Motion, Prints_ReduceMotion
+- MediaPagePrints.cs (AppShell/Tests/PlayMode) -- U-CL-PROP-MEDIA: one way to print a Media page -- the look set as the visitor sets; members: Look, Wall, Leave, Fit, Shot
+- GalleryFixtures.cs (Media/Tests/EditMode) -- The gallery tests' shared set and time (U-MD4a): a Years axis (1700 . 1755 . 1900; members: Time, Eras, Set, Stop, Moment
+- MediaB1Options.cs (AppShell/Tests/PlayMode) -- U-MD-B1 option sheets, test-only: (a) item block a1 bare commands + sunk item tier, a2 +; members: Block, PartColour, Fade, Colour, PhotoEffect, ModelEffect, Category, Palette8
+
+# Planned, named by the pack (not on disk yet: `novo:` names; settings keys until U-SETTINGS)
 
 - visitor.view.* . media . ts.media.resume.<id>
 
-- Total 18144 bytes (budget 24500: one section 22000, each more 2500)
+- Total 19729 bytes (budget 24925: one section 22000, each more 2500, + the rules block)

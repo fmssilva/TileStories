@@ -14,7 +14,7 @@ Shared. Where a new thing goes. What exists is never written here: `tools/ctx.py
 | folder | its registry row | 40 |
 | domain or wall root | its registry row | 80 |
 
-- **Checked:** `round_check` runs `ctx.py --links --since <Base>`: red on a code file added or changed without its line 1 or over 12 words, a folder without its row (a folder named only by its shape still needs one), a row over its limit, a row whose folder is gone.
+- **Checked:** `round_check` runs `ctx.py --links --since <Base>`: red on a code file added or changed without its line 1 or over 12 words, a folder without its row (a folder named only by its shape still needs one), a row over its limit, a row whose folder is gone; in a domain whose registry head says `# links: strict`, an owner a doc names that is not on disk (a planned one is written `novo:<name>` until it is built).
 - **`ctx.py` missing or failing:** `round_check` is red; stop and report it (GATE item).
 
 ## 1. Where a new thing goes

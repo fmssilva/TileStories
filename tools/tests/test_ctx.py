@@ -894,6 +894,139 @@ class LevelsCase(FixtureCase):
         self.assertIn("the round's pack names an owner that resolves to nothing: proj_guides/domains/time/_time.md S1 kit `TsGhost`", text)
 
 
+class RoundContextTune(LevelsCase):
+    """U-CTX-TUNE: the rules block, the kit parts the Paths files use, the domain's test fixtures, the cut, `novo:`."""
+
+    def read_context(self, rid="U-T"):
+        with open(os.path.join(self.root, "TestEvidence/rounds/%s/context.md" % rid), encoding="ascii") as f:
+            return f.read()
+
+    def test_the_context_shows_the_rules_the_paths_kit_parts_and_the_fixtures(self):
+        write(self.root, "proj_guides/domains/time/_time.md", CLEAN_DOC)
+        write(self.root, "TileStories/Assets/Framework/WallTime/Runtime/State/TimeView.cs",
+              "namespace TileStories.WallTime\n{\n    // The clock's page.\n    public class TimeView { TsScreen s; TsScreen t; }\n}\n")
+        write(self.root, "TileStories/Assets/Framework/AppShell/Tests/PlayMode/WallTimePagePrints.cs",
+              "namespace TileStories.Tests\n{\n    // One way to print a time page.\n    public static class WallTimePagePrints\n"
+              "    {\n        public static void Shot(string run) { }\n    }\n}\n")
+        write(self.root, "TileStories/Assets/Framework/WallTime/Tests/EditMode/TimeFixtures.cs",
+              "namespace TileStories.Editor.Tests\n{\n    // The time tests' shared axes.\n    internal static class TimeFixtures\n"
+              "    {\n        public static int Axes() => 2;\n    }\n}\n")
+        write(self.root, "TileStories/Assets/Framework/WallTime/Tests/EditMode/TimeRuleTests.cs",
+              "namespace TileStories.Editor.Tests\n{\n    // Tests.\n    public static class TimeRuleTests\n    {\n"
+              "        [Test] public static void A() { }\n    }\n}\n")
+        text, code = self.run_ctx("--round", "U-T")
+        self.assertEqual(code, 0, text)
+        got = self.read_context()
+        for want in ("# Rules you will be checked on", "its line 1 at most %d words" % ctx.LEAF_WORDS,
+                     "comments only in its header (at most 3 lines",
+                     "# L2 design: kit parts the Paths files use (1,", "- TsScreen: file",
+                     "# L2 test fixtures of WallTime", "WallTimePagePrints.cs (AppShell/Tests/PlayMode) -- One way to print a time page; members: Shot",
+                     "members: Shot", "TimeFixtures.cs (WallTime/Tests/EditMode)"):
+            self.assertIn(want, got)
+        self.assertNotIn("TimeRuleTests.cs", got)  # a test class, not a fixture
+        self.assertNotIn("- TsPanel: file ``Ui/TsPanel.cs`` . block .ts-panel\n- TsPanel", got)  # the pack's part: once
+        # the numbers are the checks' own: change one and the rules block follows
+        import comments_check
+        old = comments_check.HEADER_LINES
+        comments_check.HEADER_LINES = 5
+        try:
+            self.run_ctx("--round", "U-T")
+            self.assertIn("comments only in its header (at most 5 lines", self.read_context())
+        finally:
+            comments_check.HEADER_LINES = old
+        # a tools-only round: no code rules, no kit parts from Paths, no fixtures (no domain)
+        write(self.root, "proj_guides/rounds/U-T2.md", ROUND.replace("# U-T ", "# U-T2 ").replace(
+            "Paths: TileStories/Assets/Framework/WallTime/*", "Paths: tools/*").replace(
+            "Look: `proj_guides/domains/time/_time.md`", "Look: n/a").replace("`_time.md` §1", "`tools/x.md`"))
+        self.run_ctx("--round", "U-T2")
+        got = self.read_context("U-T2")
+        self.assertIn("- paths: every file changed", got)
+        for absent in ("- links:", "- comments_check:", "kit parts the Paths", "# L2 test fixtures"):
+            self.assertNotIn(absent, got)
+
+    def test_the_rules_block_matches_what_round_check_and_comments_check_do(self):
+        import round_check
+        import comments_check
+        runs = {"paths", "links", "comments_check", "img", "test"} | set(round_check.FAST_CHECKS)
+        self.assertLessEqual({r[0] for r in round_check.TOUCHED_RULES}, runs)
+        self.assertEqual({c for c, _ in round_check.touched_rules("tools/*")}, {"paths", "img", "test"})
+        code = {c for c, _ in round_check.touched_rules("TileStories/Assets/Framework/Media/*")}
+        self.assertLessEqual({"links", "comments_check", "kit_lint", "token_lint", "theme_values"}, code)
+        self.assertNotIn("kit_catalog", code)
+        self.assertIn("kit_catalog", {c for c, _ in round_check.touched_rules("TileStories/Assets/Framework/Services/*")})
+        # the header limit the block states is the one comments_check enforces: one line more is a stray comment
+        n = comments_check.HEADER_LINES
+        path = os.path.join(self.root, "Planted.cs")
+        for lines, stray in ((n, 0), (n + 1, 1)):
+            write(self.root, "Planted.cs", "".join("// header %d\n" % i for i in range(lines)) + "public class A { }\n")
+            self.assertEqual(len(comments_check.stray_comments(path)), stray, lines)
+
+    def test_an_over_budget_card_is_cut_and_says_so_and_a_pack_still_over_exits_1(self):
+        write(self.root, "proj_guides/domains/time/_time.md", CLEAN_DOC.replace("3.1.4 › Stops", "3.1.4"))
+        import ctx_levels
+        old = dict(ctx_levels.BUDGET)
+        try:
+            self.run_ctx("--round", "U-T")
+            full = self.read_context()
+            self.assertIn("- The time loupe [group, later] -- Another age", full)
+            ctx_levels.BUDGET["L2"] = 150
+            text, code = self.run_ctx("--round", "U-T")
+            self.assertEqual(code, 0, text)
+            got = self.read_context()
+            self.assertRegex(got, r"ed:3\.1\.4 \d+ CUT from \d+")
+            self.assertIn("more lines over this card's 150 bytes; in full: `ctx.py --level L2 ed:3.1.4`)", got)
+            self.assertIn("card(s) cut to fit", got)
+            # the cut card's print is the full card's: the cut alone never makes the context stale
+            self.assertEqual(self.run_ctx("--round", "U-T", "--verify")[1], 0)
+            # an Editor node folds to its groups first, each with the id that shows it in full
+            index = json.loads(json.dumps(INDEX))
+            loupe = index["tabs"][2]["nodes"][0]["nodes"][0]["rows"][1]
+            loupe["rows"] += [{"id": "l%d" % i, "name": "Row %d" % i, "kind": "row", "status": "later",
+                               "help": "A long help line that the fold hides from the card."} for i in range(6)]
+            write(self.root, "proj_guides/_6.1_Editor_Index/EditorIndex.json", json.dumps(index))
+            m = ctx_levels.Model(ctx.Repo(self.root), ctx.Tree(ctx.Repo(self.root)), ctx.EditorIndex(ctx.Repo(self.root)))
+            folded = ctx_levels.card_editor(m, "3.1.4", None, top_only=True)
+            self.assertEqual(ctx_levels.cut_card(m, "ed:3.1.4", ctx_levels.card_editor(m, "3.1.4"),
+                                                 ctx_levels.nbytes(folded)), folded)
+            self.assertIn("- The time loupe [group, later] -- 7 rows (`ctx.py --level L2 ed:3.1.4/The time loupe`)", folded)
+            self.assertIn("cut to its groups: 7 rows not shown", folded)
+            ctx_levels.BUDGET["L2"], ctx_levels.BUDGET["round"] = old["L2"], 3000
+            text, code = self.run_ctx("--round", "U-T")
+            self.assertEqual(code, 1, text)
+            self.assertIn("OVER, the pack names too much", text)
+            self.assertIn("OVER even with every card cut", self.read_context())
+        finally:
+            ctx_levels.BUDGET.clear()
+            ctx_levels.BUDGET.update(old)
+
+    def test_novo_names_a_planned_owner_listed_apart_never_red(self):
+        p = os.path.join(self.root, "DOMAINS.md")
+        with open(p, encoding="utf-8") as f:
+            text = f.read().replace("| _guide_time.md |", "| _guide_time.md; domains/time/_time.md |")
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        write(self.root, "tools/notes/WallTime.tsv", "# links: strict\n")
+        planned = TIME_DOC.replace("`TsGhost`", "`novo:TsGhost`").replace("`time.json`", "`novo:time.json`, `novo:TsScreen`")
+        write(self.root, "proj_guides/domains/time/_time.md", planned)
+        text, code = self.run_ctx("--links")
+        self.assertEqual(code, 0, text)
+        self.assertIn("## Planned (named `novo:<name>`: not built yet, not red) (3)", text)
+        self.assertIn("_time.md:9 kit `TsGhost`\n", text)
+        self.assertIn("data `TsScreen` exists now: drop the `novo:`", text)
+        self.assertIn("3 planned)", text)
+        text, code = self.run_ctx("--round", "U-T")
+        self.assertEqual(code, 0, text)
+        got = self.read_context()
+        self.assertIn("# Planned, named by the pack", got)
+        self.assertIn("novo:TsGhost", got)
+        self.assertEqual(self.run_ctx("--round", "U-T", "--verify")[1], 0)
+        # planted red: the same name without the marker, in a strict domain
+        write(self.root, "proj_guides/domains/time/_time.md", planned.replace("`novo:TsGhost`", "`TsGhost`"))
+        text, code = self.run_ctx("--links")
+        self.assertEqual(code, 1, text)
+        self.assertIn("_time.md:9 kit `TsGhost` names nothing on disk", text)
+
+
 class LimitsTable(unittest.TestCase):
     """The limits are written once, in .clinerules/10-structure.md section 0; ctx.py's numbers are the same."""
 

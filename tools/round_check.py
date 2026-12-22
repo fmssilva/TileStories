@@ -251,6 +251,65 @@ def comment_findings(root, base, foreign):
 FAST_CHECKS = ("kit_lint", "token_lint", "theme_values", "kit_catalog")
 FAST_ARGS = {"kit_catalog": ["--check"]}  # kit.md is what the code gives
 
+# The rules a round's changed files are judged on, one line each: (the check that judges it, the Paths it concerns: a
+# prefix, "" = every round). ctx.py --round prints them in context.md («Rules you will be checked on»), so a worker reads
+# them before the first red. {leaf} {folder} {root} {header} are the checks' own numbers; a fast check's line is its
+# script's docstring line 1.
+TOUCHED_RULES = (
+    ("paths", "", "every file changed since Base sits inside the round's Paths (a .meta is free; a file another open "
+                  "round's Paths own is a note)"),
+    ("links", ASSETS + "/", "a code file (.cs, .uss, .uxml) added or changed since Base: a header comment, its line 1 "
+                            "at most {leaf} words (its line in the map)"),
+    ("links", ASSETS + "/", "a new folder with files: its row in tools/notes/<Domain>.tsv (what it holds + what does not "
+                            "go there), at most {folder} words ({root} for a domain or wall root); a deleted folder: its "
+                            "row deleted"),
+    ("comments_check", ASSETS + "/", "a .cs file changed since Base: comments only in its header (at most {header} "
+                                     "lines, before the first type); none after code on a line; `// EXTERNAL:` lines "
+                                     "are the one exception"),
+    ("kit_lint", ASSETS + "/", None),
+    ("token_lint", ASSETS + "/", None),
+    ("theme_values", ASSETS + "/", None),
+    ("kit_catalog", ASSETS + "/Framework/Services/Runtime/Ui", "kit.md is what the code gives: after changing a kit "
+                                                               "part run `python tools/kit_catalog.py`"),
+    ("img", "", "an `img:` proof: each print newer than the round's last .cs/.uss change"),
+    ("test", "", "a `test:` fixture proof: its TestResults .xml in TestEvidence/rounds/<id>/, newer than the code"),
+)
+
+
+def docstring_line(root, name):
+    """Line 1 of a tools script's docstring ("" when it has none)."""
+    path = root / "tools" / f"{name}.py"
+    if not path.is_file():
+        return ""
+    m = re.search(r'"""(.*?)(?:\n|""")', path.read_text(encoding="utf-8", errors="replace"))
+    return m.group(1).strip() if m else ""
+
+
+def concerns(prefix, globs):
+    """A rule concerns a round when one of its Paths globs can hold a file under the rule's prefix."""
+    if not prefix:
+        return True
+    for g in globs:
+        fixed = re.split(r"[*?\[]", g, maxsplit=1)[0]
+        if fixed.startswith(prefix) or prefix.startswith(fixed):
+            return True
+    return False
+
+
+def touched_rules(paths, root=ROOT):
+    """[(check, rule text)] of TOUCHED_RULES that concern a round with this `Paths:` line, numbers filled from the checks."""
+    import ctx
+    import comments_check
+    nums = {"leaf": ctx.LEAF_WORDS, "folder": ctx.FOLDER_WORDS, "root": ctx.ROOT_WORDS, "header": comments_check.HEADER_LINES}
+    globs = path_globs(paths)
+    out = []
+    for check, prefix, text in TOUCHED_RULES:
+        if concerns(prefix, globs):
+            line = text.format(**nums) if text else docstring_line(root, check)
+            if line:
+                out.append((check, line))
+    return out
+
 
 def fast_checks(root, with_compile):
     """The Unity-free checks of tools/: [(name, problem or None)]; a check whose script is not in this root is not run."""

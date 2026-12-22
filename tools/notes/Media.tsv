@@ -1,5 +1,6 @@
 # tools/notes/Media.tsv -- Framework/Media's registry: path<TAB>line (folder: what it holds + what does NOT go there, within .clinerules/10-structure.md section 0;
 # file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
+# links: strict (an owner a domain doc names that is not on disk is red; a planned one is written `novo:<name>`)
 TileStories/Assets/Framework/Media/Runtime/Playback/CardAudioService.cs	the ONE ICardAudio: state machine (idle / loading / playing / paused / unavailable), switch-or-queue through AudioSwitchRule, fade, interruption
 TileStories/Assets/Framework/Media/Runtime/Playback/ICardAudio.cs	the card's one audio owner's contract: Play(track) / Pause / Resume / Seek / SetSpeed / Stop, State, Current, Changed event -- a view never owns an AudioSource, it asks this owner; AudioTrack (PoiId + ClipPath = one audio) and CardAudioState
 TileStories/Assets/Framework/Media/Runtime/Preview	the 3D and 360 preview owner the card and the item page read: one slot per block, the stage camera and lights. Not the item page's pieces (Page/Pieces)

@@ -1,5 +1,6 @@
 # tools/notes/Services.tsv -- Framework/Services's registry: path<TAB>line (folder: what it holds + what does NOT go there, within .clinerules/10-structure.md section 0;
 # file: only what its header does not say). Rules: tools/notes/_project.tsv head; checked by `ctx.py --links`.
+# links: strict (an owner a domain doc names that is not on disk is red; a planned one is written `novo:<name>`)
 TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/PanoramaUnlit.mat	The URP Unlit material CardPreviewStage copies per panorama handle (a Resources asset, so the shader is not stripped from a build).
 TileStories/Assets/Framework/Services	the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme); names no domain above it
 TileStories/Assets/Framework/Services/Editor	Editor tools of the shared services (TileStories.Editor by .asmref): the DevLog menu, fonts, media, theme

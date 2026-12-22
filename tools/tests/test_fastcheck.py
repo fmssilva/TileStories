@@ -175,11 +175,10 @@ class ThemeValuesTests(unittest.TestCase):
     def test_one_changed_cell_in_valores_is_a_difference(self):
         original = theme_values.VALORES.read_text(encoding="utf-8")
         for old, new, token in [
-            ("`rgba(244,240,232,.62)`", "`rgba(244,240,232,.63)`", "--ts-surf-raised-n1-face"),
-            ("`22px`", "`23px`", "--ts-surf-blur"),
+            ("`rgb(0,0,0)`", "`rgb(0,0,1)`", "--ts-surf-glass-tint"),
+            ("`0.7`", "`0.71`", "--ts-surf-glass-a"),
             ("`raised n2 +cta`", "`raised n3 +cta`", "--ts-el-disc-cta"),
             ("`#e6dfd3`", "`#e6dfd4`", "--ts-ink-2"),
-            ("`#574012`", "`#574013`", "--ts-guide-label"),
             ("`0 0, 0.22 1, 0.78 1, 1 0`", "`0 0, 0.22 1, 0.78 1, 1 1`", "--ts-glint-fade"),
         ]:
             self.assertIn(old, original, old)

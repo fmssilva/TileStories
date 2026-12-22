@@ -66,7 +66,7 @@ class RoundCheck(unittest.TestCase):
 
     def test_a_missing_or_stale_context_and_a_folder_without_a_registry_row_are_open(self):
         import shutil
-        for name in ("ctx.py", "ctx_levels.py"):
+        for name in ("ctx.py", "ctx_levels.py", "round_check.py", "comments_check.py"):  # ctx reads the rules of these two
             shutil.copy(HERE.parent.parent / name, self.root / "tools" / name)
         self.put("tools/notes/_project.tsv", "# registry\nTileStories/Assets/F\tthe fixture's code. Nothing else\n")
         self.put("p.jpg", "x")
@@ -99,7 +99,7 @@ class RoundCheck(unittest.TestCase):
     def with_ctx(self, pack="- Only this line.", rows=""):
         """The fixture with this repo's ctx.py, a registry and a fresh context.md; returns run() -> (code, out)."""
         import shutil
-        for name in ("ctx.py", "ctx_levels.py"):
+        for name in ("ctx.py", "ctx_levels.py", "round_check.py", "comments_check.py"):  # ctx reads the rules of these two
             shutil.copy(HERE.parent.parent / name, self.root / "tools" / name)
         self.put("tools/notes/_project.tsv", "# registry\nTileStories/Assets/F\tthe fixture's code. Nothing else\n" + rows)
         self.put("p.jpg", "x")

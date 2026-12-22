@@ -38,6 +38,10 @@ GENERATED = {KIT_MD}  # sources a generator writes (their own --check guards the
 OWNER_LINE = re.compile(r"^\s*- \*\*(Pe\w*as|C\w+digo|Editor|Dados|Settings|Parts|Code|Data):\*\*(.*)$")
 DIM_OF = {"pe": "kit", "pa": "kit", "c": "code", "ed": "ed", "da": "data", "se": "set"}
 DOC_SKIP = ("_archive", "arquivo", "/plans/", "_exemplo", "_todo")
+PLANNED = "novo:"  # a doc's owner name for a thing planned, not built yet: `novo:TsDialog` (--links lists it apart)
+KIT_CAP = 8  # kit parts the round's Paths files use: full rows for the most used, the rest by name
+KIT_NAMES = 24  # ... and at most this many names
+FIXTURE_CAP = 8  # test fixtures of the round's domains: a line each for the first ones, the rest by name
 
 
 def words(s, n):
@@ -294,7 +298,7 @@ def card_code(m, rel, only=None):
     return "\n".join(C.ascii_text(x) for x in o) + "\n"
 
 
-def card_editor(m, number, filt=None):
+def card_editor(m, number, filt=None, top_only=False):
     n = m.numbers.get(number)
     if n is None:
         raise LevelError("ed:%s: no such Editor node or tab" % number)
@@ -314,12 +318,23 @@ def card_editor(m, number, filt=None):
             rows = [(r, d) for r, d in rows if id(r) in keep]
         else:
             o.append("(no row named %r: all rows shown)" % filt)
+    hidden = 0
     for r, d in rows:
         if r.get("kind") in ("passive", "words", "ref"):
+            continue
+        if top_only and d > 0:
+            hidden += 1
+            continue
+        if top_only and r.get("rows"):
+            o.append("- %s [%s, %s] -- %d rows (`ctx.py --level L2 ed:%s/%s`)" % (
+                r.get("name"), r.get("kind", "row"), r.get("status", ""), len(C.all_rows(r)), number,
+                r.get("name")))
             continue
         data = " data `%s`" % r["data"] if r.get("data") and isinstance(r.get("data"), str) else ""
         o.append("%s- %s [%s, %s]%s -- %s" % ("  " * d, r.get("name"), r.get("kind", "row"), r.get("status", ""), data,
                                               words(r.get("help", ""), LEAF_WORDS)))
+    if hidden:
+        o.append("- (cut to its groups: %d rows not shown; a group in full: `ctx.py --level L2 ed:%s/<group>`)" % (hidden, number))
     return "\n".join(C.ascii_text(x) for x in o) + "\n"
 
 
@@ -423,6 +438,8 @@ def guess_dim(m, ident):
 def resolve(m, token, dim, domain=None):
     """A name an owner line gives -> (L2 id, filter) or ("planned", key) or None when it names nothing on disk."""
     t = token.strip().strip("`").strip()
+    if t.startswith(PLANNED):  # «planned, not built yet»: named on purpose, listed apart, never red
+        return ("planned", t)
     if re.match(r"^(kit|code|ed|data|set):", t):
         dim, t = t.split(":", 1)
     if not t:
@@ -490,8 +507,8 @@ def owner_names(line):
     label = fold(mm.group(1))
     dim = next(v for k, v in DIM_OF.items() if label.startswith(k))
     text = mm.group(2)
-    names = re.findall(r"\b(?:kit|code|ed|data|set):[^\s,;()·]+", text)
-    names += re.findall(r"`([^`]+)`", text)
+    names = re.findall(r"`([^`]+)`", text)
+    names += [x for x in re.findall(r"\b(?:kit|code|ed|data|set|novo):[^\s,;()·`]+", re.sub(r"`[^`]*`", "", text))]
     if dim == "ed":
         for chunk in re.split(r"\s·\s|;", re.sub(r"`[^`]*`", "", text)):
             num = re.search(r"(?<![\w.])(\d+(?:\.\d+)+)(?![\w.])", chunk)
@@ -705,10 +722,91 @@ def round_parts(m, rid):
             parts.append((key, card_data(m, rest, ids[key])))
         elif dim == "set" or (dim == "kit" and re.fullmatch(r"L\d", rest)):
             parts.append((key, card_L2(m, key)))
+    paths_kit = paths_kit_card(m, paths, ids)
+    if paths_kit:
+        parts.append(("kit parts in Paths", paths_kit))
+    fixtures = fixtures_card(m, domains)
+    if fixtures:
+        parts.append(("test fixtures", fixtures))
     if planned:
-        parts.append(("settings planned", "# Settings named by the pack, planned (no registry yet, U-SETTINGS)\n\n- "
-                      + " · ".join(planned) + "\n"))
+        parts.append(("planned", "# Planned, named by the pack (not on disk yet: `novo:` names; settings keys until "
+                      "U-SETTINGS)\n\n- " + " · ".join(planned) + "\n"))
+    parts.insert(1, ("rules", rules_card(paths)))
     return parts, ids, missing, used
+
+
+def rules_card(paths):
+    """«Rules you will be checked on»: round_check's touched-file rules that concern the round's Paths, generated."""
+    import round_check as R
+    o = ["# Rules you will be checked on (round_check, on every file the round changes; generated from its checks)", ""]
+    o += ["- %s: %s" % (check, text) for check, text in R.touched_rules(paths)]
+    return "\n".join(C.ascii_text(x) for x in o) + "\n"
+
+
+def paths_files(m, paths):
+    """The code files (.cs, .uss, .uxml) of the tree that the round's Paths globs cover."""
+    globs = [g.strip().split(" ")[0] for g in paths.split(";") if g.strip()]
+    globs = [g for g in globs if g.startswith("TileStories/Assets/")]
+    if not globs:
+        return []
+    root = m.tree.find("TileStories/Assets")
+    return [n for n in (root.files() if root else []) if n.ext in HEADED
+            and any(fnmatch.fnmatch(n.rel, g) or fnmatch.fnmatch(n.rel, g.rstrip("/") + "/*") for g in globs)]
+
+
+def paths_kit_card(m, paths, ids):
+    """The kit parts the files in Paths already use, the pack's own left out: full rows for the KIT_CAP most used."""
+    names = [p for p in m.kit["parts"] if "kit:" + p not in ids]
+    if not names:
+        return ""
+    rx = re.compile(r"\b(%s)\b" % "|".join(re.escape(p) for p in sorted(names, key=len, reverse=True)))
+    count = {}
+    for n in paths_files(m, paths):
+        if n.rel.startswith(UI_ROOT + "/"):
+            continue  # the kit's own files name themselves; the parts a page uses are what counts
+        for hit in rx.findall(C._read(m.repo.p(n.rel))):
+            count[hit] = count.get(hit, 0) + 1
+    if not count:
+        return ""
+    order = sorted(count, key=lambda p: (-count[p], p))
+    full, rest = order[:KIT_CAP], order[KIT_CAP:]
+    o = ["# L2 design: kit parts the Paths files use (%d, most used first; reuse them, never copy)" % len(order), "",
+         "- %s%s%s" % (", ".join(order[:KIT_NAMES]), " (+%d more)" % (len(order) - KIT_NAMES) if len(order) > KIT_NAMES else "",
+                       "; the full rows of the first %d below, the rest `--level L2 kit:<Part>`" % len(full) if rest else "")]
+    text = "\n".join(C.ascii_text(x) for x in o) + "\n"
+    return text + "".join(card_kit(m, k).split("\n", 1)[1].replace("- file", "- %s: file" % k, 1) for k in full)
+
+
+def fixtures_card(m, domains):
+    """A round domain's test fixtures (reuse, never copy): its print tests (`<Domain>*Print*`) and the static helper
+    classes of its tests (in its Tests/ folder, or in any Tests/ folder named `<Domain>*`)."""
+    fw = m.tree.find(FW)
+    if not domains or fw is None:
+        return ""
+    found = []
+    for n in fw.files():
+        if n.ext != ".cs" or "/Tests/" not in n.rel:
+            continue
+        stem = n.name[:-3]
+        mine = [d for d in domains if stem.startswith(d) or n.rel.startswith("%s/%s/Tests/" % (FW, d))]
+        if not mine:
+            continue
+        if stem.startswith(tuple(domains)) and "Print" in stem:
+            found.append(n)
+            continue
+        text = C._read(m.repo.p(n.rel))
+        if re.search(r"\bstatic\s+class\s+\w+", text) and not re.search(r"\[(Unity)?Test\b", text):
+            found.append(n)
+    if not found:
+        return ""
+    found.sort(key=lambda n: ("Print" not in n.name, n.name))
+    o = ["# L2 test fixtures of %s: print harnesses and helpers (reuse them, never copy)" % ", ".join(domains), "",
+         "- " + ", ".join("%s (%s)" % (n.name[:-3], n.rel[len(FW) + 1:].split("/")[0]) for n in found)]
+    for n in found[:FIXTURE_CAP]:
+        pub = [x[0] for x in n.members][:8]
+        o.append("- %s (%s) -- %s%s" % (n.name, n.rel[len(FW) + 1:].rsplit("/", 1)[0], words(C.first_sentence(n.desc or "?", 200), 16).rstrip("."),
+                                       "; members: " + ", ".join(dict.fromkeys(pub)) if pub else ""))
+    return "\n".join(C.ascii_text(x) for x in o) + "\n"
 
 
 def card_source(m, key):
@@ -730,10 +828,86 @@ def card_prints(m, parts):
     return {"card:" + k: sha(v) for k, v in parts if card_source(m, k)}
 
 
+FIXED = ("L0", "rules", "kit", "app-tab rules")  # cards never cut: the project, the rules, the kit card and its rules
+CUT_FLOOR = 600  # a cut card keeps at least this many bytes: its head and first lines
+
+
+def nbytes(text):
+    return len(C.ascii_text(text).encode("ascii", "replace"))
+
+
+def card_limit(key):
+    return BUDGET["kit"] if key.startswith("kit parts") else BUDGET["L2"]
+
+
+def cut_card(m, key, text, limit, filt=None):
+    """A card cut to `limit` bytes, never silently: an Editor node to its groups first, then whole lines off its end
+    with a line saying how many and where the full card is."""
+    if nbytes(text) <= limit:
+        return text
+    if key.startswith("ed:") and not filt:
+        text = card_editor(m, key[3:], None, top_only=True)
+        if nbytes(text) <= limit:
+            return text
+    if key.startswith("kit parts"):  # a part keeps its file and what it is; its options and demo pages go first
+        text = "\n".join(x for x in text.split("\n") if not x.startswith(("- options:", "- demo pages:"))) + "\n"
+        if nbytes(text) <= limit:
+            return text
+    full = "`ctx.py --level L2 %s`" % key if ":" in key else "`ctx.py --level L2 kit:<Part>`" if "kit" in key else \
+        "`ctx.py --level L2 code:<file>`"
+    lines, keep = text.rstrip("\n").split("\n"), []
+    for i, line in enumerate(lines):
+        foot = "- (cut: %d more lines over this card's %d bytes; in full: %s)" % (len(lines) - i, limit, full)
+        if nbytes("\n".join(keep + [line, foot])) > limit and i >= 3:  # a card keeps its head and first line
+            return "\n".join(keep + [foot]) + "\n"
+        keep.append(line)
+    return text
+
+
+CUT_ORDER = ("ed:", "data:", "set:", "code:", "test fixtures", "planned", "kit parts in Paths", "kit parts")
+
+
+def cut_rank(key):
+    """Which cards a pack over budget cuts first: the Editor nodes (they fold to their groups), the pack's own kit
+    parts last."""
+    return next((i for i, k in enumerate(CUT_ORDER) if key == k or (k.endswith(":") and key.startswith(k))), 0)
+
+
+def fit_parts(m, parts, ids, budget, fixed_bytes):
+    """Cuts each card over its own limit, then the biggest cut-able cards until the whole file fits `budget`
+    (`fixed_bytes`: the head and the foot); returns the parts and {key: bytes before the cut}."""
+    filt = lambda k: ids.get(k)
+    cut, out = {}, []
+    for k, v in parts:
+        if k in FIXED or k.startswith("L1 "):
+            out.append([k, v])
+            continue
+        w = cut_card(m, k, v, card_limit(k), filt(k))
+        if w != v:
+            cut[k] = nbytes(v)
+        out.append([k, w])
+    stuck = set()
+    total = lambda: fixed_bytes + sum(nbytes(v) + 1 for _, v in out)
+    while total() > budget:
+        movable = [p for p in out if p[0] not in FIXED and not p[0].startswith("L1 ") and p[0] not in stuck
+                   and nbytes(p[1]) > CUT_FLOOR]
+        if not movable:
+            break
+        p = min(movable, key=lambda p: (cut_rank(p[0]), -nbytes(p[1])))
+        before = nbytes(p[1])
+        w = cut_card(m, p[0], p[1], max(CUT_FLOOR, before - (total() - budget)), filt(p[0]))  # only what is over
+        if nbytes(w) >= before:
+            stuck.add(p[0])
+            continue
+        cut.setdefault(p[0], nbytes(dict(parts)[p[0]]))
+        p[1] = w
+    return [tuple(p) for p in out], cut
+
+
 def round_context(m, rid, out=None):
     repo = m.repo
     parts, ids, missing, used = round_parts(m, rid)
-    fp = dict(fingerprint(repo, rid), **card_prints(m, parts))
+    fp = dict(fingerprint(repo, rid), **card_prints(m, parts))  # the prints of the cards in full, before any cut
     stem = os.path.splitext(os.path.basename(rid))[0]
     head = ["# Context: %s (generated: `python tools/ctx.py --round %s`; never edit by hand)" % (stem, stem),
             "<!-- ctx-fingerprint %s -->" % json.dumps(fp, sort_keys=True),
@@ -743,20 +917,28 @@ def round_context(m, rid, out=None):
             "- Sources: " + ("; ".join(used) or "none named with a section") + ".",
             "- Owners named: %d; names that resolve to nothing: %d%s." % (
                 len(ids), len(missing), "".join("\n  - %s §%s %s `%s`" % x for x in missing))]
-    sizes = ", ".join("%s %d%s" % (k.replace("TileStories/Assets/", ""), len(v.encode("utf-8")),
-                                   " OVER" if ":" in k and len(v.encode("utf-8")) > BUDGET["L2"] else "") for k, v in parts)
+    budget = BUDGET["round"] + BUDGET["round_section"] * max(0, len([u for u in used if " S" in C.ascii_text(u)]) - 1)
+    budget += nbytes(dict(parts).get("rules", ""))  # the rules block is always there: on top of the pack's budget
+    head_bytes = nbytes("\n".join(head)) + sum(len(k) + 20 for k, _ in parts) + 160  # the head, the sizes line, the foot
+    parts, cut = fit_parts(m, parts, ids, budget, head_bytes)
+    sizes = ", ".join("%s %d%s" % (k.replace("TileStories/Assets/", ""), nbytes(v),
+                                   " CUT from %d" % cut[k] if k in cut else "") for k, v in parts)
     body = "\n".join(head) + "\n- Bytes per card: " + sizes + "\n\n" + "\n".join(v for _, v in parts)
     body = C.ascii_text(body)
     total = len(body.encode("ascii", "replace"))
-    budget = BUDGET["round"] + BUDGET["round_section"] * max(0, len([u for u in used if " S" in C.ascii_text(u)]) - 1)
-    body += "\n- Total %d bytes (budget %d: one section %d, each more %d)%s\n" % (
-        total, budget, BUDGET["round"], BUDGET["round_section"], "" if total <= budget else ": OVER, the pack names too much")
+    over = total > budget
+    body += "\n- Total %d bytes (budget %d: one section %d, each more %d, + the rules block)%s\n" % (
+        total, budget, BUDGET["round"], BUDGET["round_section"],
+        ": OVER even with every card cut, the pack names too much" if over else
+        (": %d card(s) cut to fit, each says where its full card is" % len(cut) if cut else ""))
     dest = out or context_path(repo, rid)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, "w", encoding="ascii", errors="replace", newline="\n") as f:
         f.write(body)
-    report = "ctx --round %s: wrote %s (%d bytes; %d owners; %d unresolved)\n" % (stem, repo.rel(dest), total, len(ids), len(missing))
-    return report, 0
+    report = "ctx --round %s: wrote %s (%d bytes of %d; %d owners; %d unresolved; %d card(s) cut)%s\n" % (
+        stem, repo.rel(dest), total, budget, len(ids), len(missing), len(cut),
+        ": OVER, the pack names too much: name fewer owners or narrow them (`ed:<n>/<group>`)" if over else "")
+    return report, 1 if over else 0
 
 
 def app_tab_rules(repo):
@@ -874,7 +1056,7 @@ def registry_file(rel):
 
 def links(m, since=None, rid=None):
     repo, tree = m.repo, m.tree
-    missing, loose, warn = [], [], []
+    missing, loose, warn, planned = [], [], [], []
     collapsed = [c.rel for c in tree.root.children if c.collapsed]
     for n in tree.root.walk():
         if not n.is_dir or n is tree.root or any(n.rel == c or n.rel.startswith(c + "/") for c in collapsed):
@@ -900,7 +1082,11 @@ def links(m, since=None, rid=None):
             dim, names = owner_names(line)
             for nm in names:
                 look = nm.split("/", 1)[0] if dim == "ed" and re.match(r"\d", nm) else nm
-                if resolve(m, look, dim, dom) is None:
+                if look.startswith(PLANNED):
+                    built = resolve(m, look[len(PLANNED):], dim, dom) not in (None, ("planned", look[len(PLANNED):]))
+                    planned.append("%s:%d %s `%s`%s" % (doc, no, dim, look[len(PLANNED):],
+                                                        " exists now: drop the `novo:`" if built else ""))
+                elif resolve(m, look, dim, dom) is None:
                     item = "%s:%d %s `%s` names nothing on disk" % (doc, no, dim, nm)
                     (missing if dom and dom.lower() in strict else warn).append(item)
     if rid:
@@ -919,12 +1105,14 @@ def links(m, since=None, rid=None):
     out = ["# ctx --links%s" % (" --since " + since if since else ""), ""]
     for title, items in (("Missing (an owner or a header that is not there)", missing),
                          ("Loose (a folder, row or number the registry does not match)", loose),
-                         ("Warnings (not red: docs not yet strict)", warn)):
+                         ("Warnings (not red: docs not yet strict)", warn),
+                         ("Planned (named `novo:<name>`: not built yet, not red)", planned)):
         out.append("## %s (%d)" % (title, len(items)))
         out += ["- " + x for x in items]
         out.append("")
     code = 1 if missing or loose else 0
-    out.append("Result: %s (%d missing, %d loose, %d warnings)" % ("OK" if not code else "FAIL", len(missing), len(loose), len(warn)))
+    out.append("Result: %s (%d missing, %d loose, %d warnings, %d planned)" % (
+        "OK" if not code else "FAIL", len(missing), len(loose), len(warn), len(planned)))
     return C.ascii_text("\n".join(out)) + "\n", code
 
 

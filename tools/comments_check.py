@@ -3,7 +3,7 @@ import re
 import subprocess
 import sys
 
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+HEADER_LINES = 3  # comment lines a file header may have before its first type (round_check's rules block reads it)
 
 
 def changed_files(base):
@@ -17,7 +17,7 @@ def stray_comments(path):
         lines = open(path, encoding="utf-8-sig").read().splitlines()
     except FileNotFoundError:
         return []
-    found, header_left, header_done = [], 3, False
+    found, header_left, header_done = [], HEADER_LINES, False
     decl = re.compile(r"\b(class|struct|interface|enum|record)\b")
     for n, line in enumerate(lines, 1):
         s = line.strip()
@@ -26,7 +26,7 @@ def stray_comments(path):
             if is_comment and header_left > 0:
                 header_left -= 1
                 continue
-            if header_left < 3 or decl.search(s):
+            if header_left < HEADER_LINES or decl.search(s):
                 header_done = True
         if s.startswith("// EXTERNAL:"):
             continue
@@ -36,6 +36,7 @@ def stray_comments(path):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     base = sys.argv[1] if len(sys.argv) > 1 else "HEAD"
     total = 0
     for path in changed_files(base):
