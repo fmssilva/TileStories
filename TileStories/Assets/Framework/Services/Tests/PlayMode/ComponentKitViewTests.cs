@@ -549,6 +549,68 @@ namespace TileStories.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator IconButton_TheChosenDisc_ItsIconAtTheMarksFloorOnItsFace_InEveryLook()
+        {
+            const float MarksFloor = 3f;
+            var buttons = new List<(Look l, TsIconButton b)>();
+            foreach (var l in _looks)
+            foreach (string form in new[] { ButtonStateRule.FormChecked, ButtonStateRule.FormStrong })
+            {
+                var b = new TsIconButton("full", "glass") { Form = form, Strong = true };
+                l.Root.Add(b);
+                buttons.Add((l, b));
+            }
+            for (int f = 0; f < 6; f++) yield return null;
+            foreach (var (l, b) in buttons)
+            {
+                var face = Ground(b.DiscFace);
+                var ink = b.Glyph.resolvedStyle.color;
+                foreach (var picture in new[] { Color.white, Color.black })
+                {
+                    var under = Over(face, picture);
+                    float ratio = UIAccessibility.ContrastRatio(Over(ink, under), under);
+                    Assert.GreaterOrEqual(ratio, MarksFloor, $"{l} {b.Form}: the chosen disc's icon on its face over a {(picture == Color.white ? "light" : "dark")} picture: {ratio:0.0}:1 (AT-264 marks 3:1, md-15 Full)");
+                }
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator PointLayer_APointBeyondTheShownPart_WaitsWholeAtTheEdge_ItsTargetInside()
+        {
+            var layers = new List<(Look l, TsPointLayer layer, TsPointMarker right, TsPointMarker left)>();
+            foreach (var l in _looks)
+            {
+                var host = new VisualElement();
+                host.style.position = Position.Absolute;
+                host.style.width = 300f;
+                host.style.height = 200f;
+                var layer = new TsPointLayer();
+                host.Add(layer);
+                l.Root.Add(host);
+                var right = layer.Point(1, null);
+                var left = layer.Point(2, null);
+                layer.OnPicture(new Rect(-150f, 0f, 600f, 200f));
+                layer.Box(0, new Rect(0.96f, 0.4f, 0.04f, 0.1f));
+                layer.Box(1, new Rect(0f, 0.4f, 0.04f, 0.1f));
+                layers.Add((l, layer, right, left));
+            }
+            for (int f = 0; f < 8; f++) yield return null;
+            foreach (var (l, layer, right, left) in layers)
+            {
+                var view = layer.contentRect;
+                foreach (var m in new[] { right, left })
+                {
+                    Assert.Greater(m.Reach, m.Half, $"{l}: precondition: the touch target is wider than the disc");
+                    var at = new Vector2(m.resolvedStyle.left, m.resolvedStyle.top);
+                    var target = new Rect(at.x - m.Reach, at.y - m.Reach, 2f * m.Reach, 2f * m.Reach);
+                    Assert.IsTrue(target.xMin >= view.xMin - 0.5f && target.xMax <= view.xMax + 0.5f, $"{l}: point {m.Number}'s whole target {target} inside the shown part {view}");
+                    float room = Mathf.Min(at.x - m.Half - view.xMin, view.xMax - at.x - m.Half);
+                    Assert.GreaterOrEqual(room, m.Reach - m.Half - 0.5f, $"{l}: point {m.Number}'s disc a margin off the edge, never cut ({room:0.0} px)");
+                }
+            }
+        }
+
         [Test]
         public void ThePanelSprites_AreRetired_FromTheKit()
         {

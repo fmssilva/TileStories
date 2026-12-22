@@ -1,6 +1,6 @@
 // The Point layer: numbered points over a picture, model or 360.
 // One TsPointMarker a point; a chosen box wears the gold show frame and its number moves beside it (PointMarkerPlaceRule; MD-405, 671; U-MD-B1-FIX); a spot (3D, 360) holds its number on it; a tap on a number never starts the stage's drag.
-// Pages only add points, give boxes (0..1 of the picture, OnPicture = its place, else the whole layer) or spots (pixels, null = hidden), and choose; a number never leaves the layer (Full's cover).
+// Pages only add points, give boxes (0..1 of the picture, OnPicture = its place, else the whole layer) or spots (pixels, null = hidden), and choose; a number never leaves the layer (Full's cover): its whole touch target stays inside, the disc a margin off the edge.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -74,7 +74,7 @@ namespace TileStories.Services
                 var box = new Rect(unit.x * picture.width, unit.y * picture.height, unit.width * picture.width, unit.height * picture.height);
                 var at = picture.position + (marker.Chosen ? PointMarkerPlaceRule.Beside(box, picture.size, marker.Half, marker.Line)
                     : PointMarkerPlaceRule.Middle(box, picture.size, marker.Half));
-                at = PointMarkerPlaceRule.InView(at, contentRect, marker.Half);
+                at = PointMarkerPlaceRule.InView(at, contentRect, marker.Reach);
                 marker.style.left = at.x;
                 marker.style.top = at.y;
                 if (marker.Chosen) Frame.SetRect(new Rect(picture.position + box.position, box.size));

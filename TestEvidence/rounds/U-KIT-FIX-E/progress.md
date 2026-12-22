@@ -1,0 +1,2 @@
+10:14 · PlayMode 36/36 green (ComponentKitViewTests + Full tests + S15 prints); sheet built, Playful Full icon visible, point 2 a margin off the edge · next round_check · sheet TestEvidence/rounds/U-KIT-FIX-E/full.jpg
+10:08 · kit fixes in (Buttons.uss Playful checked icon rule removed; TsPointMarker.Reach for InView) + 2 ComponentKitViewTests; compile + lints green · next Unity refresh, tests, md-15 print · sheet -

@@ -4,7 +4,7 @@ namespace TileStories.Services
 {
     // Where a point's number stands on its picture (TsPointLayer), pure.
     // Not chosen: its box's middle. Chosen: beside its gold frame (right at its top corner, else left, else above, else below), never over it (U-MD-B1-FIX, 21 Dec).
-    // Always inside the picture, and InView inside its shown part (Full's cover); nothing fits outside: the middle. Units: pixels; Half = the marker's drawn half, Gap = room from the frame.
+    // Always inside the picture, and InView inside its shown part (Full's cover); nothing fits outside: the middle. Units: pixels; Half = the marker's drawn half (InView: its touch target's), Gap = room from the frame.
     public static class PointMarkerPlaceRule
     {
         public static Vector2 Middle(Rect box, Vector2 picture, float half) => Inside(box.center, picture, half);

@@ -55,6 +55,7 @@ namespace TileStories.Services
         public Color Colour => _disc.resolvedStyle.backgroundColor;
         public float Line => Finite(_disc.resolvedStyle.borderTopWidth);
         public float Half => Finite(_disc.resolvedStyle.width) / 2f + Line;
+        public float Reach => Mathf.Max(Half, Finite(resolvedStyle.width) / 2f, Finite(resolvedStyle.height) / 2f);
         public TsHalo Ring => _ring;
         public TsHalo GlowHalo => _blur;
 

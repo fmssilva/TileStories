@@ -268,7 +268,8 @@ namespace TileStories.Tests
                 {
                     var marker = Page.Q<TsPointMarker>(name);
                     Assert.AreEqual(DisplayStyle.Flex, marker.resolvedStyle.display, name + " shows in Full");
-                    Assert.IsTrue(view.Contains(marker.worldBound.center), name + " inside the shown picture (" + marker.worldBound + " in " + view + ")");
+                    var whole = marker.worldBound;
+                    Assert.IsTrue(whole.xMin >= view.xMin - 0.5f && whole.yMin >= view.yMin - 0.5f && whole.xMax <= view.xMax + 0.5f && whole.yMax <= view.yMax + 0.5f, name + " whole inside the shown picture, its target too (" + marker.worldBound + " in " + view + ")");
                 }
                 Assert.IsTrue(TsSurface.Worn(Page.Q<TsCommandRows>("commands")), "Full's commands wear their own glass capsule");
                 Assert.IsFalse(TsSurface.Worn(Page.Q<TsCommandRows>("commands").ItemFloor), "the capsule is the one glass: its tier paints nothing");
@@ -685,7 +686,7 @@ namespace TileStories.Tests
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_S15Full([Values("final")] string run)
         {
-            _folder = "rounds/U-MD-PROOFS-1/prints";
+            _folder = "rounds/U-KIT-FIX-E/prints";
             try
             {
                 using (new CardTestInput.FixedGameViewSize(390, 844))

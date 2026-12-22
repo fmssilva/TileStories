@@ -106,7 +106,6 @@
 .ts-style-balloons .ts-ibtn--main.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-ibtn--cta > .ts-ibtn__disc { scale: var(--ts-cta-scale-disc) var(--ts-cta-scale-disc); }
 .ts-ibtn--checked > .ts-ibtn__disc > .ts-icon { color: var(--ts-accent-text); }
-.ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc > .ts-icon { color: var(--ts-bg); }
 .ts-style-balloons .ts-ibtn--checked > .ts-ibtn__disc > .ts-status-dot > .ts-status-dot__mark { color: var(--ts-on-accent); }
 .ts-style-balloons .ts-ibtn.ts--pressed > .ts-ibtn__disc > .ts-frame { --hand-lip: "0"; --hand-lip-x: "0"; }
 .ts-style-balloons .ts-ibtn.ts--pressed > .ts-ibtn__disc { scale: 1 1; opacity: 1; translate: var(--ts-outline-width) var(--ts-outline-width); }
