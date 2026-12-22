@@ -119,8 +119,8 @@ def ed_index():
 
     def walk(ns, tab):
         for n in ns:
-            ln = (n.get('lab') or {}).get('node')
-            assert ln and ln not in nodes, 'EditorIndex.json: node %s names no Lab node of its own (lab.node)' % n['number']
+            ln = (n.get('lab') or {}).get('node') or 'stub-' + n['number']  # a node the Lab has not drawn yet (U-LAB-CATCHUP): an empty page
+            assert ln not in nodes, 'EditorIndex.json: node %s names no Lab node of its own (lab.node)' % n['number']
             nodes[ln] = {'n': n['number'], 'name': n['name'], 'sub': n.get('sub', ''), 'block': n['block'], 'shown': n.get('shown', ''), 'tab': tab, 'scope': n.get('scope', ''),
                          'drawn': any(p.get('lab') for p in n['parts']) or bool(n.get('nodes')), 'todo': todo(n['rows'], n['block'], [])}
             walk(n.get('nodes', []), tab)
