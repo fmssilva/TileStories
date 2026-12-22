@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-22 16:55:20Z" end-time="2026-12-22 16:55:27Z" duration="6.566463">
+  <test-suite type="TestSuite" id="3211" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1867" result="Passed" start-time="2026-12-22 16:55:20Z" end-time="2026-12-22 16:55:27Z" duration="6.566463" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1833" result="Passed" start-time="2026-12-22 16:55:20Z" end-time="2026-12-22 16:55:27Z" duration="6.554470" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3202" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1833" result="Passed" start-time="2026-12-22 16:55:20Z" end-time="2026-12-22 16:55:27Z" duration="6.534679" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3203" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1833" result="Passed" start-time="2026-12-22 16:55:20Z" end-time="2026-12-22 16:55:27Z" duration="6.520349" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1269" name="MediaGallerySceneTests" fullname="TileStories.Tests.MediaGallerySceneTests" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" testcasecount="72" result="Passed" start-time="2026-12-22 16:55:20Z" end-time="2026-12-22 16:55:27Z" duration="6.516843" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 87ms.
+]]></output>
+            <test-case id="1273" name="Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens" fullname="TileStories.Tests.MediaGallerySceneTests.Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens" methodname="Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="2034386688" result="Passed" start-time="2026-12-22 16:55:23Z" end-time="2026-12-22 16:55:27Z" duration="4.179600" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 1 times: SearchSceneFixture's ready wait: 9 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

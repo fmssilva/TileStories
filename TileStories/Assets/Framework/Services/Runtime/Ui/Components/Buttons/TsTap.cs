@@ -25,16 +25,29 @@ namespace TileStories.Services
         {
             if (target == null) throw new ArgumentNullException(nameof(target));
             var tap = new TsTap(target, face, look, cue);
-            target.RegisterCallback<PointerDownEvent>(_ => tap.Press(), TrickleDown.TrickleDown);
-            Action answered = () =>
+            target.RegisterCallback<PointerDownEvent>(tap.Pressed, TrickleDown.TrickleDown);
+            tap._answered = () =>
             {
                 UiEffects.Feedback(target, tap.Cue);
                 tapped?.Invoke();
             };
-            if (target is Button button) button.clicked += answered;
-            else target.AddManipulator(new Clickable(answered));
+            if (target is Button button) button.clicked += tap._answered;
+            else target.AddManipulator(tap._clickable = new Clickable(tap._answered));
             return tap;
         }
+
+        public void Unhook()
+        {
+            Target.UnregisterCallback<PointerDownEvent>(Pressed, TrickleDown.TrickleDown);
+            if (Target is Button button) button.clicked -= _answered;
+            else if (_clickable != null) Target.RemoveManipulator(_clickable);
+            _clickable = null;
+        }
+
+        private Action _answered;
+        private Clickable _clickable;
+
+        private void Pressed(PointerDownEvent _) => Press();
 
         public void Press()
         {

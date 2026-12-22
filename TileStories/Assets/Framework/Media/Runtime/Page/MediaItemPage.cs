@@ -122,6 +122,7 @@ namespace TileStories.Media
             view.Page.RegisterCallback<CustomStyleResolvedEvent>(Restyled);
             _lastTick = Time.realtimeSinceStartup;
             _clock = view.Page.schedule.Execute(Tick).Every(100);
+            view.Closing += Closing;
             view.WhenPageLeaves(Leave);
         }
 
@@ -741,8 +742,11 @@ namespace TileStories.Media
 
         private string LineOf() => FirstLine(Record, _time, _media?.Records);
 
+        private void Closing() => Panorama?.Still();
+
         private void Leave()
         {
+            View.Closing -= Closing;
             _clock.Pause();
             if (Playback != null)
             {

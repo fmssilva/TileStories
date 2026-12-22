@@ -160,12 +160,17 @@ namespace TileStories.Media
             return true;
         }
 
-        public void Leave()
+        public void Still()
         {
             _left = true;
             _ease?.Pause();
             _sensor?.Pause();
             EndAttitude();
+        }
+
+        public void Leave()
+        {
+            Still();
             if (_preview == null) return;
             _preview.Changed -= Refresh;
             _preview.Release(Key);

@@ -16,11 +16,9 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // Phase A of the audio guide (_3.1 step 9A, 40-testing.md 4.4): both looks on the real gallery card, driven with REAL pointer events
-    // (a tap on play / pause / the speed chip / the captions switch, a drag along the scrubber) over the card's real audio service. The
-    // sound device is the gallery's silent ManualAudioOutput and audio time moves only through AdvanceAudio, so no assertion waits
-    // for a clip. The generic fit / contrast / tap-target / heading / render checks of every entry are CardGalleryTests' own
-    // (the audio entries are in the same list).
+    // The audio guide on the gallery card, by real pointer events.
+    // Silent ManualAudioOutput: audio time moves only through AdvanceAudio, so nothing waits for a clip.
+    // Fit, contrast, tap target and render checks of every entry are CardGalleryTests' own.
     [Category("Card")]
     public class CardAudioGalleryTests
     {
@@ -44,7 +42,6 @@ namespace TileStories.Tests
             }
             Assert.IsNotNull(_harness, "the gallery scene holds CardGalleryHarness");
             _harness.EnsureBuilt();
-            // - audio time is a number the test sets: real time never moves the gallery's clip
             _harness.AutoAdvanceAudio = false;
             yield return null;
         }
@@ -60,7 +57,6 @@ namespace TileStories.Tests
         private CardAudioService Audio => _harness.AudioService;
         private ManualAudioOutput Output => _harness.AudioOutput;
 
-        // Show a gallery entry and hand back its audio block's view (scrolled into view unless it is pinned under the header)
         private IEnumerator Show(string name, System.Action<AudioGuideBlockView> got)
         {
             _harness.Show(IndexOf(name));
@@ -69,7 +65,6 @@ namespace TileStories.Tests
             got((AudioGuideBlockView)view);
         }
 
-        // Show a block over a POI the test builds (an entry that is not in the gallery list), then hand back the audio views in stack order
         private IEnumerator ShowCustom(CardGalleryDefinitions.Entry entry, System.Action<System.Collections.Generic.List<AudioGuideBlockView>> got)
         {
             CardGalleryChecks.ShowEntry(_harness, entry);
@@ -77,7 +72,6 @@ namespace TileStories.Tests
             got(_harness.Sheet.Stack.BoundViews.Concat(_harness.Sheet.Stack.HeroActionViews).OfType<AudioGuideBlockView>().ToList());
         }
 
-        // A real tap at the centre of `target`
         private static IEnumerator Tap(VisualElement target)
         {
             yield return CardTestInput.Tap(target.panel, target.worldBound.center);
@@ -85,9 +79,7 @@ namespace TileStories.Tests
 
         private static string Words(AudioGuideBlockView v) => v.TimeText.text;
 
-        // ---------------- the player ----------------
-
-        [UnityTest]
+[UnityTest]
         public IEnumerator ThePlayer_ARealTapOnPlay_StartsTheAudio_TheButtonBecomesPause_ATapPauses_ATapResumes()
         {
             AudioGuideBlockView view = null;
@@ -139,7 +131,6 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(bar.height, 48f - 0.5f, "the bar's hit area is finger-tall");
             var panel = view.Root.panel;
 
-            // - nothing loaded yet: a press on the bar seeks nothing (and starts nothing)
             yield return CardTestInput.Tap(panel, new Vector2(bar.x + bar.width * 0.5f, bar.center.y));
             Assert.AreEqual(CardAudioState.Idle, Audio.State);
             Assert.AreEqual(0f, view.Scrubber.Fraction, "idle: the bar stays empty");
@@ -213,7 +204,6 @@ namespace TileStories.Tests
             _harness.AdvanceAudio(0.3f);
             Assert.AreEqual(CardGalleryDefinitions.ShortCaptionThree, view.CaptionLine.text, "at 0:08.5 the third");
 
-            // - a seek moves the line with the audio
             Rect bar = view.Scrubber.Root.worldBound;
             yield return CardTestInput.Tap(view.Root.panel, new Vector2(bar.x + bar.width * 0.1f, bar.center.y));
             Assert.AreEqual(CardGalleryDefinitions.ShortCaptionOne, view.CaptionLine.text, "scrubbed back to the start: the first line again");
@@ -289,9 +279,7 @@ namespace TileStories.Tests
             Assert.AreEqual(1, Output.LoadCount, "one audio, one load");
         }
 
-        // ---------------- states and words ----------------
-
-        [UnityTest]
+[UnityTest]
         public IEnumerator AClipThatIsNotThere_ShowsItsNote_TheButtonIsOffAndATapPlaysNothing()
         {
             AudioGuideBlockView view = null;
@@ -324,9 +312,7 @@ namespace TileStories.Tests
             yield return CardGalleryChecks.Render("Card_audio_player_unavailable_pt");
         }
 
-        // ---------------- one audio at a time ----------------
-
-        [UnityTest]
+[UnityTest]
         public IEnumerator AnotherCardsAudio_InSwitchMode_FadesTheFirstOutInHalfASecond_ThenPlaysTheSecond()
         {
             _harness.AudioMode = CardOptions.AudioSwitch;
@@ -381,7 +367,31 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, second.Note.resolvedStyle.display, "no longer waiting");
         }
 
-        // ---------------- the mini-player ----------------
+private static IEnumerator TitleReadsInTheFourLooks(MiniProbe mini)
+        {
+            string theme = ThemeController.Theme, mode = ThemeController.Mode;
+            try
+            {
+                foreach (var look in new[] { "premium", "playful" })
+                    foreach (var light in new[] { "light", "dark" })
+                    {
+                        ThemeController.SetTheme(look);
+                        ThemeController.SetMode(light);
+                        yield return CardTestInput.Settle(0.2f);
+                        yield return ThemePixelSet.SeenOverBackdrops("Card_audio_mini_" + look + "_" + light, new[] { ((VisualElement)mini.Title, (VisualElement)mini.Title) }, (backdrop, _, read) =>
+                        {
+                            Assert.Greater(read.InkPixels, 0, "precondition: the Mini's title draws pixels in " + look + " " + light + " over " + backdrop);
+                            Assert.GreaterOrEqual(read.Ratio, UIAccessibility.MinRatioNormalText,
+                                "the Mini's title reads in " + look + " " + light + " over " + backdrop + ": " + read.Ratio.ToString("F2") + ":1 (worst pixel " + (Color32)read.Worst + ")");
+                        });
+                    }
+            }
+            finally
+            {
+                ThemeController.SetTheme(theme);
+                ThemeController.SetMode(mode);
+            }
+        }
 
         [UnityTest]
         public IEnumerator TheMiniPlayer_AppearsWhenTheCardClosesOverPlayingAudio_HasItsOwnButton_AndATapOnItsTitleShowsTheCardAgain()
@@ -404,7 +414,7 @@ namespace TileStories.Tests
             Assert.AreEqual("pause", mini.PlayIcon);
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(mini.PlayButton.worldBound.width, mini.PlayButton.worldBound.height), "its button is finger-sized");
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(mini.OpenButton.worldBound.width, mini.OpenButton.worldBound.height), "so is its title");
-            Assert.GreaterOrEqual(CardTestInput.Contrast(mini.Title.resolvedStyle.color, CardTestInput.EffectiveBackground(mini.Title)), UIAccessibility.MinRatioNormalText);
+            yield return TitleReadsInTheFourLooks(mini);
             Assert.AreEqual("Pause", mini.PlayButton.tooltip);
             _harness.AdvanceAudio(1f);
             Assert.AreEqual("0:03 / 0:12", mini.TimeText.text, "it follows the clip");
@@ -437,7 +447,6 @@ namespace TileStories.Tests
             yield return Tap(_harness.Sheet.CloseButton);
             Assert.IsTrue(mini.IsShown, "precondition: the mini-player took over");
             Assert.AreEqual(CardAudioState.Playing, Audio.State);
-            // - the Mini grows out of the screen's foot (U-FX3 E5): measured at rest
             yield return CardTestInput.EffectsDone();
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(mini.StopButton.worldBound.width, mini.StopButton.worldBound.height), "the stop button is finger-sized: " + mini.StopButton.worldBound + " shell " + mini.Root.worldBound + " display " + mini.Root.resolvedStyle.display + " parent " + mini.Root.parent?.name);
             Assert.AreEqual("Stop", mini.StopButton.tooltip);
