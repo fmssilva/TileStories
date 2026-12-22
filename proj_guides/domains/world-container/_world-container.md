@@ -339,3 +339,8 @@ Folha: `proj_guides/_4.2_TileStories_Lab/design_review/wc2_world.html` (U-WC2-ST
 - **Impressora:** entra no esquema normal (voo, chevrons se o sítio está fora do ecrã). Peças que não encaixam na parede (Float): voam e pousam no mundo, mas ficam à vista enquanto o visitante lê sobre elas na doca; quando a doca fecha, ficam no seu sítio do mundo.
 - **Anel do escolhido no Playful:** é o que o Unity já tem (acento, AT-217); a folha usou o Lab antigo. Nada a decidir.
 
+### §20b · a 2.ª folha (U-WC2-STUDY2, `design_review/wc2b_world.html`), comentários dele 22 Dez
+- **Aceite:** seta = fita dourada suave, «3D», translúcida (~60 %), só quando o visitante leva a peça; barra de comandos = largura da peça entre o mínimo para o dedo e 90 % do ecrã, sobe para dentro da peça se a base sai; parede perdida = pergunta só quando se perde mesmo, ícone em cada botão, texto «We lost the wall.» / «Point at the wall to find it again, or see it all on screen.» (substitui MD-234).
+- **Chevrons (telemóvel e pessoa) e «Walk this way»:** a estrutura fica (ícone + chevron colado à peça, os dois em fila do lado certo, pulsar lento, etiqueta curta às vezes, o Azu explica no tour). **O aspeto decide-se depois, no Unity, com os tokens do kit** (folha de opções na tab App): ele quer experimentar mais leve, estilo CTA (botão do ícone com fundo dourado CTA, chevron sem fundo, mais grosso, dourado), sem base preta. Até lá: as peças do kit que já existem, com os seus tokens.
+- **Regra deste domínio daqui para a frente:** constrói-se o comportamento todo com as peças e tokens do kit que existem; os pormenores de aspeto ficam para folhas de opções no Unity no fim (U-WC2-7), nunca mais maquetas no Lab para escolher píxeis.
+
