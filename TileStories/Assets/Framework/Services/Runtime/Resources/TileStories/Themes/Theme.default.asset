@@ -1963,13 +1963,6 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was TsNavBar''s the bar''s hair line width'
-    - name: --ts-path-fade-width
-      value:
-        value: 36
-        unit: 0
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was PathLineView''s FadeWidth'
     - name: --ts-path-bottom-room
       value:
         value: 96

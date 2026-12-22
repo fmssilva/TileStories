@@ -1,7 +1,6 @@
 # kit_lint's known problems at the base commit, one block a section; shrink only (python tools/kit_lint.py --baseline)
 
 ## 7 one glass · domain sheets with their own see-through face; each domain's U-CL round clears its own (_app-tab «Plano por rondas»)
-Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss: background-color: var(--ts-tonal) (one glass)
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss: background-color: var(--ts-tonal) (one glass)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: background-color: var(--ts-tonal) (one glass)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-glass-sheet) (one glass)
@@ -19,15 +18,6 @@ Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss: border-color: 
 Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss: border-color: var(--ts-ink-2) (client look)
 Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss: color: var(--ts-ink) (client look)
 Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss: -unity-background-image-tint-color: var(--ts-accent-text) (client look)
-Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss: -unity-background-image-tint-color: var(--ts-ink-2) (client look)
-Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss: background-color: var(--ts-sheet-open) (client look)
-Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss: background-color: var(--ts-tonal) (client look)
-Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss: border-color: var(--ts-ink) (client look)
-Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss: color: var(--ts-accent-text) (client look)
-Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss: color: var(--ts-ink) (client look)
-Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/AppShell/Runtime/Main/MainScreenHost.cs: "--ts-accent" (client look)
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss: background-color: var(--ts-accent) (client look)
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss: background-color: var(--ts-scrim) (client look)
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss: background-color: var(--ts-sheet-open) (client look)
@@ -493,7 +483,6 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: GoBack( x2 (back
 Assets/Framework/Card/Runtime/Sheet/Screen/TakeoverView.cs: GoBack( x1 (back key) | why: not in U-KIT-AUDIT2: the full view's own GoBack, called by the card's Back chain: U-CL-CARD-1
 
 ## 11 raw controls · raw Unity controls and own taps outside the kit (U-KIT-GUARD2 snapshot, U-KIT-AUDIT2 findings); a reason a line
-Assets/Framework/AppShell/Runtime/Explore/Screen/ExploreView.cs: new Button( x1 (raw control) | why: finding 29: plain button → TsButton: U-CL-SHELL
 Assets/Framework/Card/Runtime/ArPlacement/Screen/PlacedModelChipView.cs: new Button( x2 (raw control) | why: not in U-KIT-AUDIT2: plain buttons on the placed-model chip → TsChip/TsIconButton: U-CL-CARD-2
 Assets/Framework/Card/Runtime/Blocks/About/ActionsBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-2
 Assets/Framework/Card/Runtime/Blocks/About/FunFactBlockView.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-2
@@ -540,22 +529,12 @@ Assets/Framework/Card/Runtime/Time/Screen/CardTimeChip.cs: new Button( x1 (raw c
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Button( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new ScrollView( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Toggle( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
-Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 17: own tap → TsTap.Hook: U-GLOBALS-S
 Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs: new Button( x1 (raw control) | why: finding 16: the results list → TsList/TsListRow: U-CL-FIND
 Assets/Framework/Find/Runtime/Screen/Search/SearchOverlayView.cs: new Button( x1 (raw control) | why: finding 16: plain button in the search overlay → TsIconButton: U-CL-FIND
-Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanelView.cs: new Clickable( x1 (raw control) | why: finding 20: own tap → TsTap.Hook: U-GLOBALS-S
-Assets/Framework/Guide/Runtime/Tour/Screen/GuideCardStrip.cs: new Clickable( x1 (raw control) | why: finding 20: own tap → TsTap.Hook: U-GLOBALS-S
-Assets/Framework/Media/Runtime/Page/MediaItemPage.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 13: own tap → TsTap.Hook: U-GLOBALS-S (or the item skeleton, U-KIT-ITEM)
-Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs: RegisterCallback<ClickEvent> x2 (raw control) | why: finding 13: own taps → TsTap.Hook: U-GLOBALS-S (or the item skeleton, U-KIT-ITEM)
-Assets/Framework/Media/Runtime/Page/Pieces/FloatingVideo.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 13: own tap → TsTap.Hook: U-GLOBALS-S
 Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 24: own tap → TsTap.Hook: U-CL-WALL
 Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs: new Button( x2 (raw control) | why: finding 28: plain buttons → TsIconButton: WallTime's U-CL round (F17)
 
 ## 12 motion read · motion read outside the gate UiMotion.Of (U-KIT-GUARD2 snapshot); a reason a line
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/CameraPageView.cs: ThemeController.Motion x1 (motion read) | why: finding 29: onboarding reads motion itself → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/EntryPageView.cs: ThemeController.Motion x1 (motion read) | why: finding 29 (as CameraPageView): → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/HelloView.cs: ThemeController.Motion x1 (motion read) | why: finding 29: → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/AppShell/Runtime/Onboarding/Screen/ScanFrameView.cs: ThemeController.Motion x2 (motion read) | why: finding 29: → UiMotion.Of: U-GLOBALS-S
 Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs: ReduceMotion x3 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-1
 Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs: _reduceMotion x10 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-1
 Assets/Framework/Card/Runtime/Blocks/CardContextBuilder.cs: ReduceMotion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-1
@@ -575,24 +554,10 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardHost.cs: ReduceMotion x2 (moti
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardHost.cs: ThemeController.Motion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-1
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: ReduceMotion x3 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-1
 Assets/Framework/Card/Runtime/Sheet/Screen/SectionSheets.cs: ReduceMotion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-1
-Assets/Framework/Guide/Runtime/Mascot/MascotPresenceHost.cs: ThemeController.Motion x2 (motion read) | why: finding 19: → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs: ThemeController.Motion x1 (motion read) | why: finding 19: → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/Guide/Runtime/Tour/GuideTourHost.cs: ThemeController.ReduceCut x1 (motion read) | why: finding 19: → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/Guide/Runtime/Tour/GuideTourHost.cs: UiMotion.MotionNow( x1 (motion read) | why: finding 19: → UiMotion.Of: U-GLOBALS-S
 Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs: _reduceMotion x5 (motion read) | why: finding 3: the card's flag reaches Media via PoiCardHost → AppMediaHost → UiMotion.Of: U-CL-CARD-1
-Assets/Framework/Media/Runtime/Page/MediaItemPage.cs: ThemeController.Motion x2 (motion read) | why: finding 12: → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs: ThemeController.Motion x1 (motion read) | why: finding 12: → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/Media/Runtime/Page/Pieces/PanoramaPiece.cs: ThemeController.Motion x1 (motion read) | why: finding 12: → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs: ThemeController.Motion x4 (motion read) | why: finding 23: → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs: ThemeController.Motion x1 (motion read) | why: finding 23: → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs: ThemeController.Motion x1 (motion read) | why: finding 23: → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/Wall/Runtime/Panel/World/WallPanelView.cs: ThemeController.Motion x1 (motion read) | why: finding 23: → UiMotion.Of: U-GLOBALS-S
 Assets/Framework/Wall/Runtime/WallLife/EffectDirector.cs: ThemeController.ReduceCut x1 (motion read) | why: not in U-KIT-AUDIT2: the wall's effects read ReduceCut → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/WallTime/Runtime/State/WallTimeHost.cs: ThemeController.ReduceCut x1 (motion read) | why: finding 28: → UiMotion.Of: U-GLOBALS-S
-Assets/Framework/WallTime/Runtime/State/WallTimeHost.cs: UiMotion.MotionNow( x1 (motion read) | why: finding 28: → UiMotion.Of: U-GLOBALS-S
 
 ## 13 hand scroll · scroll by hand outside TsScroll / PathPage (U-KIT-GUARD2 snapshot); a reason a line
-Assets/Framework/AppShell/Runtime/Main/MainScreenHost.cs: scrollOffset= x1 (hand scroll) | why: finding 30: hand scroll → TsScroll.GlideTo: U-GLOBALS-S
 Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: scrollOffset= x1 (hand scroll) | why: finding 5: the plain ScrollView's offset by hand → TsScroll: U-CL-CARD-1
 Assets/Framework/Card/Runtime/Blocks/Stories/DialogueBlockView.cs: ScrollTo( x1 (hand scroll) | why: finding 5: hand ScrollTo → TsScroll.GlideTo: U-CL-CARD-1
 Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: scrollOffset= x1 (hand scroll) | why: finding 5: the plain ScrollView's offset by hand → TsScroll: U-CL-CARD-1
@@ -604,8 +569,6 @@ Assets/Framework/Card/Runtime/Sheet/Screen/BlockStackView.cs: scrollOffset= x2 (
 Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs: ScrollTo( x1 (hand scroll) | why: finding 5: hand ScrollTo → TsScroll.GlideTo: U-CL-CARD-1
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardHost.cs: scrollOffset= x2 (hand scroll) | why: finding 11: restores scroll by hand over two ticks → PathPage Capture/Restore: U-CL-CARD-1
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: scrollOffset= x2 (hand scroll) | why: finding 5: the plain ScrollView's offset by hand → TsScroll: U-CL-CARD-1
-Assets/Framework/Media/Runtime/Page/MediaItemPage.cs: scrollOffset= x2 (hand scroll) | why: finding 14: resets the offset by hand → TsScroll / PathPage: U-GLOBALS-S (or U-KIT-ITEM)
-Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs: scrollOffset= x1 (hand scroll) | why: finding 14: jumps the scroll → TsScroll.GlideTo: U-GLOBALS-S (or U-KIT-ITEM)
 Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs: scrollOffset= x2 (hand scroll) | why: not a hand glide: Drive is TsScroll.GlideTo's drive callback (and the snap/period hold); the refill reset to top is the other: U-KIT-SKEL
 Assets/Framework/Services/Runtime/Ui/Path/PathListView.cs: scrollOffset= x1 (hand scroll) | why: not a glide: the list resets to top on refill: U-KIT-SKEL
 

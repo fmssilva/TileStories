@@ -320,7 +320,7 @@ namespace TileStories.Wall
             if (State.S0 <= 0) { State.S0 = s; _calm.Reset(s); }
             else if (portrait != _portrait && _lastS > 0) { State.S0 *= s / _lastS; _calm.Reset(s); }
             (_portrait, _lastS) = (portrait, s);
-            double shown = _calm.Step(s, Time.unscaledDeltaTime, ThemeController.Motion == MotionLevel.Reduced);
+            double shown = _calm.Step(s, Time.unscaledDeltaTime, !UiMotion.Plays(_doc != null ? _doc.rootVisualElement : null, MotionRule.Transition));
             SeenS = shown;
             return WorldSizeRule.AutoPt(Class, shortSide, State.S0, shown);
         }

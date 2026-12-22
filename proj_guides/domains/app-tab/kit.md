@@ -68,7 +68,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsPictureLink* | .ts-plink | `Ui/Components/Media/TsPictureLink.cs` | The Picture link: a link to a media item, picture first. | Picture; Tag; Words | Pages, TapLooks |
 | TsPointLayer* | .ts-pointlayer | `Ui/Components/Page/TsPointLayer.cs` | The Point layer: numbered points over a picture, model or 360. | - | Pages |
 | TsPointMarker* | .ts-pointmarker | `Ui/Components/Page/TsPointMarker.cs` | The Point marker: a numbered disc in its number's category colour. | Number; Chosen; Path | Pages, TapLooks |
-| TsScroll* | .ts-scroll | `Ui/Components/Page/TsScroll.cs` | The page scroller: no bars, fades what it cuts, glides to targets. | FillPage; Centre | - |
+| TsScroll* | .ts-scroll | `Ui/Components/Page/TsScroll.cs` | The page scroller: no bars, fades its cuts, glides, carries drags. | FillPage; Centre | - |
 | TsShowFrame | .ts-show-frame | `Ui/Components/Show/TsShowFrame.cs` | The App tab's «Show frame» (1.2.7; DC-173, DC-174, DC-196, DC-210): four L camera corners round what is shown, 3 pt in the CTA gold | Look | V12Page |
 | TsStatusRow* | .ts-statusrow | `Ui/Components/Messages/TsStatusRow.cs` | The status row (V12d settings, AT-255, G-A D42): a state told on its own glass row -- the state's disc with its status badge, the | - | V12Page |
 | TsTimeline | .ts-timeline | `Ui/Components/Timeline/TsTimeline.cs` | The Timeline: Media's lanes, period grid, or dated story events. | Look; Direction | TapLooks, Timeline |

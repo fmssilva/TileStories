@@ -4,21 +4,14 @@ using TileStories.Services;
 
 namespace TileStories.AppShell
 {
-    // Finding the wall after the Allow: four breathing corners, then Wall found's lock.
+    // Finding the wall: four breathing corners, then Wall found's lock.
     // The Lab's world/ar-states.js arStartSession, arFrameHtml and ar-states.css (round L3f/L3g): at the camera's Allow the session
     // starts; Finding the wall shows a light shade and four corners in the middle of the screen (between the search and the bar, a wall's
-    // shape), breathing out along their diagonals; no words (they would join after 3 s). The Lab stands in for the device with
-    // FindingMs of finding, then the lock: the corners open out and fade (LockMs), and the view leaves. Under Calm and Reduce Motion the
-    // corners stand still and the lock is a cut. Here until M3c: its WallArSessionHost drives the same view from ArSessionRule.Step
-    // (Localising -> Tracking) over ARSession's states, and hides the markers while finding (ArSessionStep.ContentShown). The corners are
-    // the App tab's Show frame in its scan look (AT-50): one painter for every frame.
     public sealed class ScanFrameView : VisualElement
     {
         public const string Block = "scan-frame";
         public const string LockClass = Block + "--lock", OutClass = Block + "--out";
-        // The Lab's AR_RULES start_ms (the device's stand-in: finding, then the lock) and lock_ms (Wall found)
         public const long FindingMs = 1800, LockMs = 700;
-        // The frame in the screen (the Lab's arFrameBox): the search's share above, the bar's below, a wall's shape
         public const float TopShare = 0.24f, BottomShare = 0.2f, WidthShare = 0.78f, Aspect = 1.7f, HeightOfWidth = 0.62f;
 
         private readonly VisualElement _box;
@@ -27,9 +20,7 @@ namespace TileStories.AppShell
 
         public VisualElement Box => _box;
         public TsShowFrame Frame => _frame;
-        // Finding (true) or found (false; the view then leaves)
         public bool Finding { get; private set; } = true;
-        // The corners breathe now (false under Calm and Reduce Motion)
         public bool Breathing { get; private set; }
 
         public ScanFrameView()
@@ -46,7 +37,6 @@ namespace TileStories.AppShell
             Add(_box);
             RegisterCallback<GeometryChangedEvent>(e => Place(e.newRect.size));
             _frame.RegisterCallback<GeometryChangedEvent>(e => _frame.SetRect(new Rect(Vector2.zero, e.newRect.size)));
-            // - the frame's move ends the breath's leg
             var move = new StylePropertyName("scale");
             _frame.RegisterCallback<TransitionEndEvent>(e => { if (e.target == _frame && e.stylePropertyNames.Contains(move)) Breathe(); });
             RegisterCallback<AttachToPanelEvent>(_ =>
@@ -56,7 +46,6 @@ namespace TileStories.AppShell
             });
         }
 
-        // Show it over `layer` (the screens' layer, under the chrome): finding, then found, then gone
         public static ScanFrameView Play(VisualElement layer)
         {
             if (layer == null) return null;
@@ -66,22 +55,20 @@ namespace TileStories.AppShell
             return view;
         }
 
-        // The wall is found: the corners open out and fade, then the view leaves (at once under Calm and Reduce Motion)
         public void Found()
         {
             if (!Finding) return;
             Finding = false;
             _lock?.Pause();
-            bool still = ThemeController.Motion != MotionLevel.Follow;
+            bool still = !(MotionRule.LevelOf(UiMotion.LevelAt(this)) == MotionLevel.Follow);
             AddToClassList(LockClass);
             if (still) RemoveFromHierarchy();
             else schedule.Execute(RemoveFromHierarchy).StartingIn(LockMs);
         }
 
-        // The breath's next leg (out along the diagonals, or back), none once found or under Calm and Reduce Motion
         private void Breathe()
         {
-            Breathing = Finding && ThemeController.Motion == MotionLevel.Follow;
+            Breathing = Finding && UiMotion.Plays(this, MotionRule.AmbientLoop);
             if (!Breathing)
             {
                 RemoveFromClassList(OutClass);
@@ -90,7 +77,6 @@ namespace TileStories.AppShell
             ToggleInClassList(OutClass);
         }
 
-        // The frame's box in this screen (the Lab's arFrameBox)
         private void Place(Vector2 screen)
         {
             if (screen.x <= 0 || screen.y <= 0) return;

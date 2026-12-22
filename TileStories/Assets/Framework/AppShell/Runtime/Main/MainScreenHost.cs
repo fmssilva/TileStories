@@ -21,7 +21,6 @@ namespace TileStories.AppShell
         public static readonly ItemListSpec BarSpec = new ItemListSpec("Action bar > Buttons", ActionScope.App, ActionBarRule.Max, "button");
         public static readonly ItemListSpec TopSpec = new ItemListSpec("Top buttons", ActionScope.App, 3, "button");
         private const int FindEvery = 15;
-        private const string Accent = "--ts-accent";
 
         private VisualElement _layer, _foot, _trailing;
         private GuidePanelView _panel;
@@ -204,7 +203,7 @@ namespace TileStories.AppShell
                 Bottom = bottom,
                 Words = () => TextBoxes.Seen(scroll.contentContainer, view),
                 Obstacles = obstacles,
-                Scroll = dy => scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, scroll.scrollOffset.y - dy),
+                Scroll = dy => TsScroll.Drag(scroll, dy),
             };
         }
 
@@ -466,7 +465,7 @@ namespace TileStories.AppShell
             Bar.Show(look, items.Select(it => new TsNavBar.ItemLook
             {
                 Words = AppWords.Get(it.Word), Icon = it.Icon, SelectedIcon = it.Icon,
-                IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, Accent), ChosenToken = NavBarLookRule.MainChosen,
+                IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconNeutral, null), ChosenToken = NavBarLookRule.MainChosen,
                 DiscInkToken = NavBarLookRule.InkOn(NavBarLookRule.MainChosen),
             }).ToList());
             for (int i = 0; i < items.Count; i++) Bar.Items[i].Button.tooltip = AppWords.Get(items[i].Word);

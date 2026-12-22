@@ -1,4 +1,4 @@
-// Azu on the card (DC-157, DC-172, DC-193..195): Playful, he walks out of his button to the picture the guide shows; a long press picks
+// Azu on the card: walks to the shown picture, carried home.
 // him up and a drop by his button sends him home. Premium (and Reduce Motion): he stays and his button's face looks toward the thing.
 using System;
 using System.Collections.Generic;
@@ -9,10 +9,6 @@ using TileStories.Services;
 
 namespace TileStories.Guide
 {
-    // What the card shows now, as the app's root reads it (the Guide never names the card): its place, the picture whose part the
-    // corners mark and the corners (null: no part of a picture shown), the stack's content (a dropped Azu stays on it and scrolls with
-    // it), the free band under the card's top row and above its foot, the words in view, the pieces he never stands on, and the card's
-    // scroll by a finger's travel (a drag on him without the long press scrolls the card, as anywhere else)
     public struct AzuCardScene
     {
         public string Place;
@@ -25,22 +21,11 @@ namespace TileStories.Guide
         public Action<float> Scroll;
     }
 
-    // One layer over the screens (as MascotJumpView), owned by the app's root, ticked each frame before the presence:
-    //   - Out: Playful walk (the 7.1.4 On the card cell), a part of a picture shown, AzuPlacement finds a spot: MascotPresence gives him
-    //     the Out place (no button wears him; the jump flies him there from his button); the figure stands at the spot once he landed,
-    //     following the picture as the card scrolls, faded out of the free band. The show ends (or the place changes): he jumps home.
-    //   - Look: Premium, Reduce Motion, or no spot: the button that holds him wears the look pose turned toward the thing (DC-157);
-    //     LookShare is the thing's side for the Live comet (LiveStateRule.For showAt).
-    //   - Taps (DC-193): a tap on him = his button's tap; a long press (0.35 s) picks him up (1.08x, a shadow; the card stops scrolling),
-    //     the 2 cm zone round his button shows and lights inside; a drop inside sends him home (the arc), elsewhere he stays (over words or
-    //     the corners: the nearest free spot) until the place ends. A drag before the long press scrolls the card. Premium or Long press
-    //     Off: no pick up. The first time he walks out per install the demo hand shows the gesture once with «Drag me home».
     public sealed class AzuOnCardView : VisualElement
     {
         public const string Block = "azu-on-card", FigureName = "azu-on-card-figure";
         public const string HintKey = GuideRegistrations.GuidePrefix + "drag_home_shown", HintWord = "drag_me_home";
         public const float CarriedScale = 1.08f, Slop = 8f;
-        // The hint: press on him, hold, drag to his button, lift (s); Reduce Motion: the ring and the words only
         public const float HintPressS = 0.5f, HintDragS = 0.9f, HintWordsS = 2.2f;
         private const long FrameMs = 16;
         private const string GoldToken = "--ts-wall-mark", ShadowToken = "--ts-glass-shadow";
@@ -50,12 +35,10 @@ namespace TileStories.Guide
         private readonly VisualElement _marks = new() { name = "azu-on-card-marks", pickingMode = PickingMode.Ignore };
         private readonly IVisualElementScheduledItem _tick;
 
-        // The spot: its anchor (the picture, or the content when dropped) and the box's offset from it
         private VisualElement _anchor;
         private Vector2 _offset;
         private string _place = "";
         private TsShowFrame _shown;
-        // The corners relative to the picture when he was placed (laid out late, or moved: place again before he lands)
         private Rect _placedFor;
         private bool _sentHome, _seen;
         private Vector2? _lastCentre;
@@ -71,6 +54,7 @@ namespace TileStories.Guide
         public AzuOnCardView(MascotPresenceHost presence)
         {
             _presence = presence;
+            Reduced = () => !UiMotion.Plays(this, MotionRule.Travel);
             name = Block;
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
@@ -94,37 +78,28 @@ namespace TileStories.Guide
             if (presence != null) presence.OutAt = () => _lastCentre;
         }
 
-        // The app's guide settings (guide.json: mascot.on_card, mascot.pick_up, mascot.catalog), the Style shown, Reduce Motion, the clock
         public Func<MascotSettings> Settings { get; set; } = () => null;
         public Func<string> Style { get; set; } = () => ThemeController.Theme;
-        public Func<bool> Reduced { get; set; } = () => ThemeController.Motion == MotionLevel.Reduced;
+        public Func<bool> Reduced { get; set; }
         public Func<float> Clock { get; set; } = () => Time.realtimeSinceStartup;
-        // The screen's dpi (Screen.dpi; 0 on some devices and the Editor: DropHomeRule's fallback)
         public Func<float> Dpi { get; set; } = () => Screen.dpi;
 
-        // He is out on the card (the presence's OnCard fact), where, and how
         public bool Out { get; private set; }
         public AzuSpot Spot { get; private set; } = AzuSpot.Stay;
         public bool Dropped { get; private set; }
         public bool Carried { get; private set; }
         public bool InZone { get; private set; }
-        // The figure drawn on the card now (landed, in the free band)
         public bool Seen => _seen;
         public MascotFigureView Figure => _figure;
-        // His box on the screen now (panel space)
         public Rect Box => Carried ? _carry : _anchor != null ? new Rect(_anchor.worldBound.position + _offset, Spot.Box.size) : Rect.zero;
-        // Premium: the button that looks, and the thing's side as a share of the turn (null: not looking)
         public TsAvatarButton Looking => _looking;
         public float? LookShare { get; private set; }
-        // The drop zone's centre and radius (panel space) while carried
         public Vector2 ZoneCentre => _home != null ? _home.worldBound.center : Vector2.zero;
         public float ZoneRadius => DropHomeRule.ZoneRadius(Dpi()) / PixelsPerPoint();
-        // The hint is on the screen now
         public bool Hinting => _hintAt >= 0f;
         public bool Walks => AzuPlacement.Walks(AzuPlacement.OnCard(Settings()?.on_card, Style()), Reduced());
         public bool PicksUp => Settings()?.pick_up ?? true;
 
-        // Each frame, before the presence: decide Out from the scene; the presence then moves him (`facts`: the app's, for his home button)
         public void Tick(AzuCardScene scene, AvatarSlots slots, PresenceInput facts)
         {
             _scene = scene;
@@ -141,10 +116,8 @@ namespace TileStories.Guide
                 _sentHome = false;
                 if (_shown != null && !Dropped && !Carried) PlaceAtTheShow();
             }
-            // - the frame laid out after it appeared: place again until he landed
             else if (_shown != null && !Dropped && !Carried && !Landed() && PlaceKey() != _placedFor)
                 PlaceAtTheShow();
-            // - the corners win over his place (DC-199): the zoom grew them under him
             else if (_shown != null && !Dropped && !Carried && Spot.Out && _anchor == scene.Picture && Box.Overlaps(Corners()))
                 PlaceAtTheShow();
             bool walks = Walks && !string.IsNullOrEmpty(_place);
@@ -153,8 +126,6 @@ namespace TileStories.Guide
             Look(!Out && _shown != null ? _presence?.Holder : null);
             Follow();
         }
-
-        // ---- the spot ----
 
         private void PlaceAtTheShow()
         {
@@ -191,7 +162,6 @@ namespace TileStories.Guide
             };
         }
 
-        // The corners' box on the screen (panel space), else the picture's
         private Rect Corners()
         {
             var c = _scene.Corners;
@@ -213,8 +183,6 @@ namespace TileStories.Guide
             _figure.Still.style.scale = new Scale(new Vector3(spot.Mirror ? -1f : 1f, 1f, 1f));
         }
 
-        // ---- Premium: the button's face looks toward the thing ----
-
         private void Look(TsAvatarButton button)
         {
             if (_looking != null && _looking != button)
@@ -231,14 +199,11 @@ namespace TileStories.Guide
             LookShare = AzuPlacement.ShowAt(button.worldBound, thing);
         }
 
-        // ---- the figure each frame: at its anchor, faded out of the band, drawn only once he landed out ----
-
         private void Follow()
         {
             bool landed = Landed();
             var box = Box;
             _lastCentre = Out && box.width > 0f ? box.center : (_presence != null && _presence.Place == MascotPlace.Out ? _lastCentre : null);
-            // - the Lab's: within 8 pt of the band's ends he fades; past them he is gone (not touchable either)
             var body = AzuPlacement.Body(box);
             float fade = Carried ? 1f : Mathf.Clamp01(Mathf.Min(body.yMin - (_scene.Top - 8f), _scene.Bottom + 8f - body.yMax) / 8f);
             _seen = landed && box.width > 0f && fade > 0f;
@@ -257,8 +222,6 @@ namespace TileStories.Guide
             TickHint();
             _marks.MarkDirtyRepaint();
         }
-
-        // ---- the finger (DC-193) ----
 
         private void OnDown(PointerDownEvent e)
         {
@@ -284,7 +247,6 @@ namespace TileStories.Guide
             else
             {
                 if (!_scrolling && Vector2.Distance(p, _down) > Slop) _scrolling = true;
-                // - a drag before the long press: the card scrolls under the finger, as anywhere else
                 if (_scrolling) _scene.Scroll?.Invoke(p.y - _last.y);
             }
             _last = p;
@@ -305,7 +267,6 @@ namespace TileStories.Guide
             _pointer = -1;
             if (_figure.HasPointerCapture(pointer)) _figure.ReleasePointer(pointer);
             if (Carried) Drop(at);
-            // - a tap: his button's tap (DC-65, the same event a finger fires there)
             else if (!_scrolling && _home != null) TsDemoHand.Press(_home);
             _scrolling = false;
         }
@@ -326,7 +287,6 @@ namespace TileStories.Guide
             InZone = false;
             if (home)
             {
-                // - inside the zone: he jumps back into his button (the presence's arc from where he was dropped)
                 _anchor = null;
                 _lastCentre = _carry.center;
                 Dropped = false;
@@ -334,7 +294,6 @@ namespace TileStories.Guide
                 Spot = AzuSpot.Stay;
                 return;
             }
-            // - elsewhere he stays until the place ends; over words or the corners he slides to the nearest free spot
             var free = AzuPlacement.Free(_carry, Scene());
             var box = free.Out ? free.Box : _carry;
             Spot = new AzuSpot(AzuSpotKind.Stand, box, free.Out ? free.Mirror : Spot.Mirror, MascotContract.Idle);
@@ -352,7 +311,6 @@ namespace TileStories.Guide
             _pointer = -1;
         }
 
-        // Panel points -> screen pixels (DropHomeRule measures in pixels at the screen's dpi)
         private Vector2 Px(Vector2 p) => p * PixelsPerPoint();
 
         private float PixelsPerPoint()
@@ -360,8 +318,6 @@ namespace TileStories.Guide
             var root = panel?.visualTree?.worldBound;
             return root.HasValue && root.Value.width > 1f ? Screen.width / root.Value.width : 1f;
         }
-
-        // ---- «Drag me home» (once per install, DeviceStateStore) ----
 
         private bool HintDone => !DropHomeRule.Drags(Walks) || !PicksUp || Hinting
             || (DeviceStateStore.App != null && DeviceStateStore.Current.TryGet(HintKey, out var v) && v == "1");
@@ -398,7 +354,6 @@ namespace TileStories.Guide
             hand.Tick(Clock());
             if (Reduced())
             {
-                // - Reduce Motion: the ring on him and the words, no glide
                 if (!hand.RippleShown && t < DemoHandRule.RippleS) hand.Ripple(from, Clock());
                 hand.Fade(words, t < HintWordsS ? 1f : 0f, false);
                 if (t >= HintWordsS) StopHint();
@@ -428,8 +383,6 @@ namespace TileStories.Guide
             hand.Fade(words, t < press ? t / press : t < lift ? 1f : Mathf.Clamp01(1f - (t - lift) / 0.3f), false);
             if (t >= lift + 0.3f) StopHint();
         }
-
-        // ---- the shadow under him while carried, the 2 cm zone round his button ----
 
         private static Color WithAlpha(Color c, float a) { c.a = a; return c; }
 

@@ -194,7 +194,7 @@ namespace TileStories.Media
         {
             _target = target;
             _ease?.Pause();
-            if (ThemeController.Motion == MotionLevel.Reduced) { State = target; Render(); return; }
+            if (!UiMotion.Plays(Root, MotionRule.Travel)) { State = target; Render(); return; }
             _ease = Root.schedule.Execute(Step).Every(16);
         }
 

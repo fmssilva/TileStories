@@ -684,30 +684,6 @@
   "token": "--ts-balloon-tape-wave"
  },
  {
-  "type": "TileStories.Services.FullBalloonView",
-  "member": "HaloPx",
-  "value": "2",
-  "token": "--ts-balloon-halo"
- },
- {
-  "type": "TileStories.Services.FullBalloonView",
-  "member": "TailStroke",
-  "value": "1.4",
-  "token": "--ts-balloon-tail-stroke"
- },
- {
-  "type": "TileStories.Services.FullBalloonView",
-  "member": "BandStroke",
-  "value": "1.6",
-  "token": "--ts-balloon-band-stroke"
- },
- {
-  "type": "TileStories.Services.FullBalloonView",
-  "member": "TailDeep",
-  "value": "0.28",
-  "token": "--ts-balloon-tail-deep"
- },
- {
   "type": "TileStories.Services.EdgeIndicatorView",
   "member": "GlowAlong",
   "value": "180",
@@ -808,12 +784,6 @@
   "member": "Dot",
   "value": "0.09",
   "token": "--ts-illustration-dot-share"
- },
- {
-  "type": "TileStories.Services.PathLineView",
-  "member": "FadeWidth",
-  "value": "36",
-  "token": "--ts-path-fade-width"
  },
  {
   "type": "TileStories.Services.PathListView",

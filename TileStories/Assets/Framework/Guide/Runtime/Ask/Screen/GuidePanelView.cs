@@ -1,4 +1,4 @@
-// The guide's panel (DC-19/41/67): one head, the conversation, the questions and the ask bar, on a TsPanel solid (lit, Live) or ink.
+// The guide's panel: head, conversation, questions and ask bar.
 // Placed after the card's hero, floating or over the Mini; it gives way step by step on a low screen (LY2-17/22).
 using System;
 using System.Collections.Generic;
@@ -83,7 +83,7 @@ namespace TileStories.Guide
             _showing.AddToClassList(Block + "__showing");
             words.Add(_showing);
             _line.AddToClassList(Block + "__line");
-            _line.AddManipulator(new Clickable(() => HeadTapped?.Invoke()));
+            TsTap.Hook(_line, () => HeadTapped?.Invoke(), look: TsTap.Looks.None);
             _sub.AddToClassList(Block + "__sub");
             words.Add(_line);
             words.Add(_sub);

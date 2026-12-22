@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-22 22:19:56Z" end-time="2026-12-22 22:21:03Z" duration="66.4652471">
+  <test-suite type="TestSuite" id="8970" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1875" result="Passed" start-time="2026-12-22 22:19:56Z" end-time="2026-12-22 22:21:03Z" duration="66.465247" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1841" result="Passed" start-time="2026-12-22 22:19:56Z" end-time="2026-12-22 22:21:03Z" duration="66.443398" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3214" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1841" result="Passed" start-time="2026-12-22 22:19:56Z" end-time="2026-12-22 22:21:03Z" duration="66.419910" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3215" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1841" result="Passed" start-time="2026-12-22 22:19:56Z" end-time="2026-12-22 22:21:03Z" duration="66.403277" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="3143" name="OnTapSceneTests" fullname="TileStories.Tests.OnTapSceneTests" classname="TileStories.Tests.OnTapSceneTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-22 22:19:56Z" end-time="2026-12-22 22:21:03Z" duration="66.400316" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 26 POIs.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 26 POIs.
+[WallSession] Wall localised. Spawning 26 POIs.
+[WallSession] Wall localised. Spawning 26 POIs.
+[WallSession] Ready 26/26 POIs in 124ms.
+[WallSession] Ready 26/26 POIs in 124ms.
+]]></output>
+            <test-case id="3147" name="EveryButton_TakesAFingerAt44Pt_TheDrawingUnchanged_InTheFourLooks" fullname="TileStories.Tests.OnTapSceneTests.EveryButton_TakesAFingerAt44Pt_TheDrawingUnchanged_InTheFourLooks" methodname="EveryButton_TakesAFingerAt44Pt_TheDrawingUnchanged_InTheFourLooks" classname="TileStories.Tests.OnTapSceneTests" runstate="Runnable" seed="1763818118" result="Passed" start-time="2026-12-22 22:19:59Z" end-time="2026-12-22 22:20:24Z" duration="25.147992" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 26 places, 9.04 x 2.49 m
+TileStories: [FlatWall] shown: 26 places, 9.04 x 2.49 m
+[OnTap] touch premium light ontap-guide drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium light ontap-guide drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium light ontap-guide drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium light ontap-guide drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium light ontap-card drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium light ontap-card drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium light ontap-card drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium light ontap-card drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium light ontap-media drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium light ontap-media drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium light ontap-media drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium light ontap-media drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium light ontap-save drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium light ontap-save drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium light ontap-save drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium light ontap-save drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium light: floor scale 0.920 pt/px (pinch 1.00)
+[OnTap] touch premium light: floor scale 0.920 pt/px (pinch 1.00)
+[OnTap] touch premium dark ontap-guide drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium dark ontap-guide drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium dark ontap-guide drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium dark ontap-guide drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium dark ontap-card drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium dark ontap-card drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium dark ontap-card drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium dark ontap-card drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium dark ontap-media drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium dark ontap-media drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium dark ontap-media drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium dark ontap-media drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium dark ontap-save drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium dark ontap-save drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch premium dark ontap-save drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium dark ontap-save drawn 44.2 x 44.2 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch premium dark: floor scale 0.920 pt/px (pinch 1.00)
+[OnTap] touch premium dark: floor scale 0.920 pt/px (pinch 1.00)
+[OnTap] touch playful light ontap-guide drawn 68.3 x 72.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful light ontap-guide drawn 68.3 x 72.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful light ontap-guide drawn 68.3 x 72.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful light ontap-guide drawn 68.3 x 72.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful light ontap-card drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful light ontap-card drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful light ontap-card drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful light ontap-card drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful light ontap-media drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful light ontap-media drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful light ontap-media drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful light ontap-media drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful light ontap-save drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful light ontap-save drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful light ontap-save drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful light ontap-save drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful light: floor scale 0.780 pt/px (pinch 1.00)
+[OnTap] touch playful light: floor scale 0.780 pt/px (pinch 1.00)
+[OnTap] touch playful dark ontap-guide drawn 68.3 x 72.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful dark ontap-guide drawn 68.3 x 72.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful dark ontap-guide drawn 68.3 x 72.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful dark ontap-guide drawn 68.3 x 72.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful dark ontap-card drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful dark ontap-card drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful dark ontap-card drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful dark ontap-card drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful dark ontap-media drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful dark ontap-media drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful dark ontap-media drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful dark ontap-media drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful dark ontap-save drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful dark ontap-save drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (21.50, 0.00) pt reached hit
+[OnTap] touch playful dark ontap-save drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful dark ontap-save drawn 72.8 x 75.3 pt, slop (0.00, 0.00) px, finger (0.00, -21.50) pt reached hit
+[OnTap] touch playful dark: floor scale 0.780 pt/px (pinch 1.00)
+[OnTap] touch playful dark: floor scale 0.780 pt/px (pinch 1.00)
+TileStories: [FlatWall] left
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3145" name="NearTheWall_ThePanelStaysOnTheScreen_ItsButtonsKeepAFingersSize" fullname="TileStories.Tests.OnTapSceneTests.NearTheWall_ThePanelStaysOnTheScreen_ItsButtonsKeepAFingersSize" methodname="NearTheWall_ThePanelStaysOnTheScreen_ItsButtonsKeepAFingersSize" classname="TileStories.Tests.OnTapSceneTests" runstate="Runnable" seed="255645907" result="Passed" start-time="2026-12-22 22:20:24Z" end-time="2026-12-22 22:20:27Z" duration="3.182399" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 26 places, 9.04 x 2.49 m
+TileStories: [FlatWall] shown: 26 places, 9.04 x 2.49 m
+[OnTap] near 4 premium: box 78,331.248854028897 234x227.551181102362 scale 0.92 fitK 1.00 stage InView
+[OnTap] near 4 premium: box 78,331.248854028897 234x227.551181102362 scale 0.92 fitK 1.00 stage InView
+[OnTap] near 4 playful: box 66.3000047206879,302.96000957489 257.399990558624x255.839990615845 scale 0.78 fitK 1.00 stage InView
+[OnTap] near 4 playful: box 66.3000047206879,302.96000957489 257.399990558624x255.839990615845 scale 0.78 fitK 1.00 stage InView
+[OnTap] near 8 premium: box 78,331.248792993741 234x227.551181102362 scale 0.92 fitK 1.00 stage InView
+[OnTap] near 8 premium: box 78,331.248792993741 234x227.551181102362 scale 0.92 fitK 1.00 stage InView
+[OnTap] near 8 playful: box 66.3000047206879,302.96000957489 257.399990558624x255.839990615845 scale 0.78 fitK 1.00 stage InView
+[OnTap] near 8 playful: box 66.3000047206879,302.96000957489 257.399990558624x255.839990615845 scale 0.78 fitK 1.00 stage InView
+TileStories: [FlatWall] left
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3146" name="TheSize_OpensAtSixCm_FollowsWalkingAtHalf_PinchAndReset_InThreeFormats" fullname="TileStories.Tests.OnTapSceneTests.TheSize_OpensAtSixCm_FollowsWalkingAtHalf_PinchAndReset_InThreeFormats" methodname="TheSize_OpensAtSixCm_FollowsWalkingAtHalf_PinchAndReset_InThreeFormats" classname="TileStories.Tests.OnTapSceneTests" runstate="Runnable" seed="1275993062" result="Passed" start-time="2026-12-22 22:20:27Z" end-time="2026-12-22 22:20:52Z" duration="24.869083" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 26 places, 9.04 x 2.49 m
+TileStories: [FlatWall] shown: 26 places, 9.04 x 2.49 m
+[OnTap] size phone 2m_open: body 234 dp = 3.71 cm = 60 % of the short side; expected 3.71 cm; S0 4.521 S 4.521
+[OnTap] size phone 2m_open: body 234 dp = 3.71 cm = 60 % of the short side; expected 3.71 cm; S0 4.521 S 4.521
+[OnTap] size phone 1m: body 234 dp = 3.71 cm = 60 % of the short side; expected 3.71 cm; S0 4.521 S 2.273
+[OnTap] size phone 1m: body 234 dp = 3.71 cm = 60 % of the short side; expected 3.71 cm; S0 4.521 S 2.273
+[OnTap] size phone 4m: body 234 dp = 3.71 cm = 60 % of the short side; expected 3.71 cm; S0 4.521 S 9.013
+[OnTap] size phone 4m: body 234 dp = 3.71 cm = 60 % of the short side; expected 3.71 cm; S0 4.521 S 9.013
+[OnTap] seen from behind phone: lamp / lamp fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind phone: lamp / lamp fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind phone: lamp / Halo fwd (0.45, 0.30, -0.84) scale (1.04, 1.04, 1.04)
+[OnTap] seen from behind phone: lamp / Halo fwd (0.45, 0.30, -0.84) scale (1.04, 1.04, 1.04)
+[OnTap] seen from behind phone: lamp / RippleOuter fwd (0.45, 0.30, -0.84) scale (1.28, 1.28, 1.28)
+[OnTap] seen from behind phone: lamp / RippleOuter fwd (0.45, 0.30, -0.84) scale (1.28, 1.28, 1.28)
+[OnTap] seen from behind phone: lamp / RippleMiddle fwd (0.45, 0.30, -0.84) scale (1.19, 1.19, 1.19)
+[OnTap] seen from behind phone: lamp / RippleMiddle fwd (0.45, 0.30, -0.84) scale (1.19, 1.19, 1.19)
+[OnTap] seen from behind phone: lamp / RippleInner fwd (0.45, 0.30, -0.84) scale (1.10, 1.10, 1.10)
+[OnTap] seen from behind phone: lamp / RippleInner fwd (0.45, 0.30, -0.84) scale (1.10, 1.10, 1.10)
+[OnTap] seen from behind phone: lamp / Label fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind phone: lamp / Label fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind phone: lamp / Symbol fwd (0.45, 0.30, -0.84) scale (1.07, 1.07, 1.07)
+[OnTap] seen from behind phone: lamp / Symbol fwd (0.45, 0.30, -0.84) scale (1.07, 1.07, 1.07)
+[OnTap] seen from behind phone: lamp / Icon fwd (0.45, 0.30, -0.84) scale (1.07, 1.07, 1.07)
+[OnTap] seen from behind phone: lamp / Icon fwd (0.45, 0.30, -0.84) scale (1.07, 1.07, 1.07)
+[OnTap] seen from behind phone: lamp / Ring fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind phone: lamp / Ring fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] pinched phone: 15 markers gave way under 23,68 351x341.326771653543
+[OnTap] pinched phone: 15 markers gave way under 23,68 351x341.326771653543
+[OnTap] time chip phone: (x:12.00, y:672.00, width:123.00, height:40.00) under the panel False
+[OnTap] time chip phone: (x:12.00, y:672.00, width:123.00, height:40.00) under the panel False
+Releasing render texture that is set to be RenderTexture.active!
+Releasing render texture that is set to be RenderTexture.active!
+[OnTap] size tablet_portrait 2m_open: body 378 dp = 6.00 cm = 37 % of the short side; expected 6.00 cm; S0 4.521 S 4.521
+[OnTap] size tablet_portrait 2m_open: body 378 dp = 6.00 cm = 37 % of the short side; expected 6.00 cm; S0 4.521 S 4.521
+[OnTap] size tablet_portrait 1m: body 534 dp = 8.48 cm = 53 % of the short side; expected 8.49 cm; S0 4.521 S 2.266
+[OnTap] size tablet_portrait 1m: body 534 dp = 8.48 cm = 53 % of the short side; expected 8.49 cm; S0 4.521 S 2.266
+[OnTap] size tablet_portrait 4m: body 267 dp = 4.24 cm = 27 % of the short side; expected 4.24 cm; S0 4.521 S 9.040
+[OnTap] size tablet_portrait 4m: body 267 dp = 4.24 cm = 27 % of the short side; expected 4.24 cm; S0 4.521 S 9.040
+[OnTap] seen from behind tablet_portrait: lamp / lamp fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind tablet_portrait: lamp / lamp fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind tablet_portrait: lamp / Halo fwd (0.45, 0.30, -0.84) scale (1.14, 1.14, 1.14)
+[OnTap] seen from behind tablet_portrait: lamp / Halo fwd (0.45, 0.30, -0.84) scale (1.14, 1.14, 1.14)
+[OnTap] seen from behind tablet_portrait: lamp / RippleOuter fwd (0.45, 0.30, -0.84) scale (1.28, 1.28, 1.28)
+[OnTap] seen from behind tablet_portrait: lamp / RippleOuter fwd (0.45, 0.30, -0.84) scale (1.28, 1.28, 1.28)
+[OnTap] seen from behind tablet_portrait: lamp / RippleMiddle fwd (0.45, 0.30, -0.84) scale (1.19, 1.19, 1.19)
+[OnTap] seen from behind tablet_portrait: lamp / RippleMiddle fwd (0.45, 0.30, -0.84) scale (1.19, 1.19, 1.19)
+[OnTap] seen from behind tablet_portrait: lamp / RippleInner fwd (0.45, 0.30, -0.84) scale (1.10, 1.10, 1.10)
+[OnTap] seen from behind tablet_portrait: lamp / RippleInner fwd (0.45, 0.30, -0.84) scale (1.10, 1.10, 1.10)
+[OnTap] seen from behind tablet_portrait: lamp / Label fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind tablet_portrait: lamp / Label fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind tablet_portrait: lamp / Symbol fwd (0.45, 0.30, -0.84) scale (1.11, 1.11, 1.11)
+[OnTap] seen from behind tablet_portrait: lamp / Symbol fwd (0.45, 0.30, -0.84) scale (1.11, 1.11, 1.11)
+[OnTap] seen from behind tablet_portrait: lamp / Icon fwd (0.45, 0.30, -0.84) scale (1.11, 1.11, 1.11)
+[OnTap] seen from behind tablet_portrait: lamp / Icon fwd (0.45, 0.30, -0.84) scale (1.11, 1.11, 1.11)
+[OnTap] seen from behind tablet_portrait: lamp / Ring fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind tablet_portrait: lamp / Ring fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] pinched tablet_portrait: 22 markers gave way under 16,340.891503157306 801.763921384746x744.495069857264
+[OnTap] pinched tablet_portrait: 22 markers gave way under 16,340.891503157306 801.763921384746x744.495069857264
+[OnTap] time chip tablet_portrait: (x:12.00, y:1271.00, width:142.00, height:40.00) under the panel False
+[OnTap] time chip tablet_portrait: (x:12.00, y:1271.00, width:142.00, height:40.00) under the panel False
+Releasing render texture that is set to be RenderTexture.active!
+Releasing render texture that is set to be RenderTexture.active!
+Releasing render texture that is set to be RenderTexture.active!
+Releasing render texture that is set to be RenderTexture.active!
+Releasing render texture that is set to be RenderTexture.active!
+Releasing render texture that is set to be RenderTexture.active!
+[OnTap] size tablet_landscape 2m_open: body 378 dp = 6.00 cm = 37 % of the short side; expected 6.00 cm; S0 4.521 S 4.521
+[OnTap] size tablet_landscape 2m_open: body 378 dp = 6.00 cm = 37 % of the short side; expected 6.00 cm; S0 4.521 S 4.521
+[OnTap] size tablet_landscape 1m: body 534 dp = 8.48 cm = 53 % of the short side; expected 8.49 cm; S0 4.521 S 2.265
+[OnTap] size tablet_landscape 1m: body 534 dp = 8.48 cm = 53 % of the short side; expected 8.49 cm; S0 4.521 S 2.265
+[OnTap] size tablet_landscape 4m: body 267 dp = 4.24 cm = 27 % of the short side; expected 4.24 cm; S0 4.521 S 9.035
+[OnTap] size tablet_landscape 4m: body 267 dp = 4.24 cm = 27 % of the short side; expected 4.24 cm; S0 4.521 S 9.035
+[OnTap] seen from behind tablet_landscape: lamp / lamp fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind tablet_landscape: lamp / lamp fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind tablet_landscape: lamp / Halo fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind tablet_landscape: lamp / Halo fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind tablet_landscape: lamp / RippleOuter fwd (0.45, 0.30, -0.84) scale (1.28, 1.28, 1.28)
+[OnTap] seen from behind tablet_landscape: lamp / RippleOuter fwd (0.45, 0.30, -0.84) scale (1.28, 1.28, 1.28)
+[OnTap] seen from behind tablet_landscape: lamp / RippleMiddle fwd (0.45, 0.30, -0.84) scale (1.19, 1.19, 1.19)
+[OnTap] seen from behind tablet_landscape: lamp / RippleMiddle fwd (0.45, 0.30, -0.84) scale (1.19, 1.19, 1.19)
+[OnTap] seen from behind tablet_landscape: lamp / RippleInner fwd (0.45, 0.30, -0.84) scale (1.10, 1.10, 1.10)
+[OnTap] seen from behind tablet_landscape: lamp / RippleInner fwd (0.45, 0.30, -0.84) scale (1.10, 1.10, 1.10)
+[OnTap] seen from behind tablet_landscape: lamp / Label fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind tablet_landscape: lamp / Label fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind tablet_landscape: lamp / Symbol fwd (0.45, 0.30, -0.84) scale (1.07, 1.07, 1.07)
+[OnTap] seen from behind tablet_landscape: lamp / Symbol fwd (0.45, 0.30, -0.84) scale (1.07, 1.07, 1.07)
+[OnTap] seen from behind tablet_landscape: lamp / Icon fwd (0.45, 0.30, -0.84) scale (1.07, 1.07, 1.07)
+[OnTap] seen from behind tablet_landscape: lamp / Icon fwd (0.45, 0.30, -0.84) scale (1.07, 1.07, 1.07)
+[OnTap] seen from behind tablet_landscape: lamp / Ring fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] seen from behind tablet_landscape: lamp / Ring fwd (0.45, 0.30, -0.84) scale (1.00, 1.00, 1.00)
+[OnTap] pinched tablet_landscape: 20 markers gave way under 16,68 801.779592916046x744.509621993472
+[OnTap] pinched tablet_landscape: 20 markers gave way under 16,68 801.779592916046x744.509621993472
+[OnTap] time chip tablet_landscape: (x:12.00, y:836.00, width:142.00, height:40.00) under the panel False
+[OnTap] time chip tablet_landscape: (x:12.00, y:836.00, width:142.00, height:40.00) under the panel False
+TileStories: [FlatWall] left
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3144" name="TheView_PremiumPanelAndPlayfulBunch_ClosedAndMediaOpen_InTheFourLooks" fullname="TileStories.Tests.OnTapSceneTests.TheView_PremiumPanelAndPlayfulBunch_ClosedAndMediaOpen_InTheFourLooks" methodname="TheView_PremiumPanelAndPlayfulBunch_ClosedAndMediaOpen_InTheFourLooks" classname="TileStories.Tests.OnTapSceneTests" runstate="Runnable" seed="1502025595" result="Passed" start-time="2026-12-22 22:20:52Z" end-time="2026-12-22 22:21:03Z" duration="10.675333" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 26 places, 9.04 x 2.49 m
+TileStories: [FlatWall] shown: 26 places, 9.04 x 2.49 m
+[OnTap] painting premium light: InView box 78,331.248792993741 234x227.551181102362 panelPt 234 scale 0.92 fitK 1.00 buttons 4 | view (x:0.00, y:0.00, width:254.00, height:247.00) root (x:0.00, y:0.00, width:254.00, height:247.00) ws (254.00, 247.00) main - ramp 0.45 met True
+[OnTap] painting premium light: InView box 78,331.248792993741 234x227.551181102362 panelPt 234 scale 0.92 fitK 1.00 buttons 4 | view (x:0.00, y:0.00, width:254.00, height:247.00) root (x:0.00, y:0.00, width:254.00, height:247.00) ws (254.00, 247.00) main - ramp 0.45 met True
+[OnTap] saved premium light: heart RGBA(0.784, 0.063, 0.180, 1.000) on RGBA(0.957, 0.941, 0.910, 0.700) = 5.18:1
+[OnTap] saved premium light: heart RGBA(0.784, 0.063, 0.180, 1.000) on RGBA(0.957, 0.941, 0.910, 0.700) = 5.18:1
+[OnTap] media premium light: box 78,240.965306559886 234x317.834645669291 panelPt 234 scale 0.92 fitK 1.00 tier Hard ws (254.00, 345.00) line string seen 25
+[OnTap] media premium light: box 78,240.965306559886 234x317.834645669291 panelPt 234 scale 0.92 fitK 1.00 tier Hard ws (254.00, 345.00) line string seen 25
+[OnTap] painting premium dark: InView box 78,331.248792993741 234x227.551181102362 panelPt 234 scale 0.92 fitK 1.00 buttons 4 | view (x:0.00, y:0.00, width:254.00, height:247.00) root (x:0.00, y:0.00, width:254.00, height:247.00) ws (254.00, 247.00) main - ramp 0.90 met True
+[OnTap] painting premium dark: InView box 78,331.248792993741 234x227.551181102362 panelPt 234 scale 0.92 fitK 1.00 buttons 4 | view (x:0.00, y:0.00, width:254.00, height:247.00) root (x:0.00, y:0.00, width:254.00, height:247.00) ws (254.00, 247.00) main - ramp 0.90 met True
+[OnTap] saved premium dark: heart RGBA(1.000, 0.420, 0.478, 1.000) on RGBA(0.000, 0.000, 0.000, 0.880) = 7.64:1
+[OnTap] saved premium dark: heart RGBA(1.000, 0.420, 0.478, 1.000) on RGBA(0.000, 0.000, 0.000, 0.880) = 7.64:1
+[OnTap] media premium dark: box 78,240.965306559886 234x317.834645669291 panelPt 234 scale 0.92 fitK 1.00 tier Hard ws (254.00, 345.00) line string seen 25
+[OnTap] media premium dark: box 78,240.965306559886 234x317.834645669291 panelPt 234 scale 0.92 fitK 1.00 tier Hard ws (254.00, 345.00) line string seen 25
+[OnTap] painting playful light: InView box 66.3000047206879,302.96000957489 257.399990558624x255.839990615845 panelPt 234 scale 0.78 fitK 1.00 buttons 4 | view (x:0.00, y:0.00, width:330.00, height:328.00) root (x:0.00, y:0.00, width:330.00, height:328.00) ws (330.00, 328.00) main (x:33.00, y:62.00, width:224.00, height:212.00) in (x:0.00, y:0.00, width:330.00, height:328.00) ramp 0.00 met False
+[OnTap] painting playful light: InView box 66.3000047206879,302.96000957489 257.399990558624x255.839990615845 panelPt 234 scale 0.78 fitK 1.00 buttons 4 | view (x:0.00, y:0.00, width:330.00, height:328.00) root (x:0.00, y:0.00, width:330.00, height:328.00) ws (330.00, 328.00) main (x:33.00, y:62.00, width:224.00, height:212.00) in (x:0.00, y:0.00, width:330.00, height:328.00) ramp 0.00 met False
+[OnTap] saved playful light: heart RGBA(1.000, 0.973, 0.925, 1.000) on RGBA(0.784, 0.063, 0.180, 1.000) = 5.57:1
+[OnTap] saved playful light: heart RGBA(1.000, 0.973, 0.925, 1.000) on RGBA(0.784, 0.063, 0.180, 1.000) = 5.57:1
+[OnTap] media playful light: box 15.9900065660477,184.400012969971 358.019986867905x374.39998626709 panelPt 234 scale 0.78 fitK 1.00 tier Hard ws (459.00, 480.00) line string seen 25
+[OnTap] media playful light: box 15.9900065660477,184.400012969971 358.019986867905x374.39998626709 panelPt 234 scale 0.78 fitK 1.00 tier Hard ws (459.00, 480.00) line string seen 25
+[OnTap] painting playful dark: InView box 66.3000047206879,302.96000957489 257.399990558624x255.839990615845 panelPt 234 scale 0.78 fitK 1.00 buttons 4 | view (x:0.00, y:0.00, width:330.00, height:328.00) root (x:0.00, y:0.00, width:330.00, height:328.00) ws (330.00, 328.00) main (x:33.00, y:62.00, width:224.00, height:212.00) in (x:0.00, y:0.00, width:330.00, height:328.00) ramp 0.00 met False
+[OnTap] painting playful dark: InView box 66.3000047206879,302.96000957489 257.399990558624x255.839990615845 panelPt 234 scale 0.78 fitK 1.00 buttons 4 | view (x:0.00, y:0.00, width:330.00, height:328.00) root (x:0.00, y:0.00, width:330.00, height:328.00) ws (330.00, 328.00) main (x:33.00, y:62.00, width:224.00, height:212.00) in (x:0.00, y:0.00, width:330.00, height:328.00) ramp 0.00 met False
+[OnTap] saved playful dark: heart RGBA(1.000, 0.973, 0.925, 1.000) on RGBA(0.702, 0.125, 0.184, 1.000) = 6.29:1
+[OnTap] saved playful dark: heart RGBA(1.000, 0.973, 0.925, 1.000) on RGBA(0.702, 0.125, 0.184, 1.000) = 6.29:1
+[OnTap] media playful dark: box 15.9900065660477,184.400012969971 358.019986867905x374.39998626709 panelPt 234 scale 0.78 fitK 1.00 tier Hard ws (459.00, 480.00) line string seen 25
+[OnTap] media playful dark: box 15.9900065660477,184.400012969971 358.019986867905x374.39998626709 panelPt 234 scale 0.78 fitK 1.00 tier Hard ws (459.00, 480.00) line string seen 25
+TileStories: [FlatWall] left
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 1 times: SearchSceneFixture's ready wait: 9 markers revealing
+[Waits] UntilSettled hit its cap 1 times: SearchSceneFixture's ready wait: 9 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

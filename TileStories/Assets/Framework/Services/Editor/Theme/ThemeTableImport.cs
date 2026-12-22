@@ -206,7 +206,7 @@ namespace TileStories.Editor
             "--ts-hand-dash-off", "--ts-hand-dash-on", "--ts-hand-tail-half-share", "--ts-hand-tall-pill", "--ts-illustration-corner-share",
             "--ts-illustration-dot-share", "--ts-illustration-line-share", "--ts-light-birth-share", "--ts-light-star", "--ts-live-speak-glow-max",
             "--ts-live-speak-glow-min", "--ts-live-speak-width-max", "--ts-navbar-edge-step", "--ts-navbar-hair-width",
-            "--ts-navbar-hi-over", "--ts-path-bottom-room", "--ts-path-fade-width", "--ts-readalong-fade-ms",
+            "--ts-navbar-hi-over", "--ts-path-bottom-room", "--ts-readalong-fade-ms",
             "--ts-readalong-glide-share", "--ts-readalong-head-dark", "--ts-readalong-head-light", "--ts-readalong-newline-share", "--ts-readalong-pad-x",
             "--ts-readalong-pad-y", "--ts-readalong-sentence-share", "--ts-readalong-sliver", "--ts-readalong-tail", "--ts-readalong-underline",
             "--ts-recorder-blur", "--ts-recorder-glow-loud", "--ts-recorder-glow-quiet",

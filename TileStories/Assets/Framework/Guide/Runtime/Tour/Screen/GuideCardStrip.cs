@@ -6,7 +6,7 @@ using TileStories.Services;
 
 namespace TileStories.Guide
 {
-    // The guide's strip at the card's foot while the guide speaks and the card is on the screen (Half, Full).
+    // The guide's strip at the card's foot while the guide speaks.
     // WP-123 (WP6 option A): a soft glass panel (TsPanel glass: the App tab's --ts-surf-glass-panel) with one caption line -- the sentence being
     // said, the word being said lit by the App tab's read-along (the host's reading target) -- over the Mini's controls in the Mini's order: -10 s · the capsule (ring = the visit's
     public sealed class GuideCardStrip : TsPanel
@@ -19,7 +19,7 @@ namespace TileStories.Guide
         private readonly Func<TourSettings> _settings;
         private readonly Label _caption = new() { name = CaptionName };
         private readonly VisualElement _row = new() { name = "guide-strip-row" };
-        private readonly Clickable _lineTap;
+        private TsTap _lineTap;
         private string _controls;
 
         public GuideCardStrip(Func<GuideTourHost> host, Func<TourSettings> settings) : base("glass")
@@ -30,7 +30,6 @@ namespace TileStories.Guide
             name = Block;
             AddToClassList(Block);
             _caption.AddToClassList(Block + "__caption");
-            _lineTap = new Clickable(TogglePause);
             Add(_caption);
             _row.AddToClassList(Block + "__row");
             Add(_row);
@@ -89,9 +88,10 @@ namespace TileStories.Guide
             Capsule = null;
             Pause = Stop = null;
             bool line = controls == MiniRule.ControlsLine;
-            _caption.RemoveManipulator(_lineTap);
+            _lineTap?.Unhook();
+            _lineTap = null;
             _caption.pickingMode = line ? PickingMode.Position : PickingMode.Ignore;
-            if (line) _caption.AddManipulator(_lineTap);
+            if (line) _lineTap = TsTap.Hook(_caption, TogglePause, look: TsTap.Looks.None);
             if (!line)
             {
                 Back = TsTransport.Key("back10", () => _host()?.Runner?.SeekBy(-TourRunner.SeekS), name: BackName, tooltip: AppWords.Get("dock_back10"));

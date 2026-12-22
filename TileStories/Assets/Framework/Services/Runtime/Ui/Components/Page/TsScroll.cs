@@ -1,4 +1,4 @@
-// The page scroller: no bars, fades what it cuts, glides to targets.
+// The page scroller: no bars, fades its cuts, glides, carries drags.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -74,6 +74,8 @@ namespace TileStories.Services
                 extra: t => drive(Mathf.Lerp(from, Clamped(), (float)EffectCurveRule.Ease(GlideEase, t))),
                 finish: () => { scroll.UnregisterCallback(grabbed, TrickleDown.TrickleDown); finish?.Invoke(); }, done: done);
         }
+
+        public static void Drag(ScrollView scroll, float dy) => scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, scroll.scrollOffset.y - dy);
 
         private void Refade(GeometryChangedEvent e) => Fade();
 

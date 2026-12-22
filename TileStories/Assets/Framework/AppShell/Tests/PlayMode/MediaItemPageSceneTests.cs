@@ -337,6 +337,7 @@ namespace TileStories.Tests
         private IEnumerator FollowTheMissingLink()
         {
             yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
+            yield return CardTestInput.EffectsDone();
             var link = Page.Q<TsPictureLink>("link");
             link.GetFirstAncestorOfType<ScrollView>().ScrollTo(link);
             yield return Frames(2);

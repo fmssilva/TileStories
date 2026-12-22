@@ -302,14 +302,18 @@ namespace TileStories.AppShell
                 sheet.Flow.Moved += CardMoved;
                 sheet.CloseRequested += CardClosed;
             }
-            Page = new MediaGalleryPage(_media, _card.Media, _time, _clock, _sweeper);
+            Page = new MediaGalleryPage(_media, _card.Media, _time, _clock, _sweeper, AppMediaHost.Owner);
             Previews = VideoPreviewPool.Players(() => _card.Media);
             Page.UseMotion(_card.Preview, _card.VideoService, _card.ReduceMotionShown, _card.ShownPoiId, Previews);
             sheet.Flow.WhereIntercept = TakeWhere;
             Put(PagePlaceRule.Open(_last, sheet.MayGoOnWallFamily(BuiltInFamilies.Media), _wallShown()));
             if (_router == null || AppMediaHost.InCardGallery(_media) || _media.Levels.LastOrDefault() != MediaDepthRule.Gallery) return;
             _shown = _media.Line;
-            _path = new PathPage(AppMediaHost.Owner, Page.Root) { Router = () => _router, Motion = false, Lost = () => { if (_media.IsOpen) _media.Close(); } };
+            _path = Page.Skeleton.Path;
+            _path.Router = () => _router;
+            _path.Motion = false;
+            _path.Hide = null;
+            _path.Lost = () => { if (_media.IsOpen) _media.Close(); };
             _path.Capture = () => AppMediaHost.LineOf(_media, _path.Address, _shown);
             _path.Open(_shown.Address, _shown.Kind, _media.From);
         }

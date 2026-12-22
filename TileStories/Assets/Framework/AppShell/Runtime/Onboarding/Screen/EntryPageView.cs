@@ -8,7 +8,7 @@ using TileStories.Services;
 
 namespace TileStories.AppShell
 {
-    // The first pages' frame (the Lab's gdPagePaint and fbPageHtml): the backdrop, the top strip (a bare kit top bar: dots, language chip),
+    // The first pages' frame: backdrop, top strip, middle and foot.
     // the middle (figure, title, lines; the kit's page scroller) and the foot (the buttons, at the thumb). Kinds: figure and words.
     // On the kit's page frame (TsScreen) with its picture backdrop and safe area; the parts enter one after another (PlayEntrance).
     public class EntryPageView : TsScreen
@@ -156,7 +156,7 @@ namespace TileStories.AppShell
 
         public void PlayEntrance()
         {
-            if (ThemeController.Motion != MotionLevel.Follow || _parts.Count == 0) return;
+            if (!(MotionRule.LevelOf(UiMotion.LevelAt(this)) == MotionLevel.Follow) || _parts.Count == 0) return;
             float.TryParse(UiMotion.TokenReader(this)(StaggerToken), NumberStyles.Float, CultureInfo.InvariantCulture, out float stagger);
             Entering = true;
             for (int i = 0; i < _parts.Count; i++)

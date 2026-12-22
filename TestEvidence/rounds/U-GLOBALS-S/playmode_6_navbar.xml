@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Failed(Child)" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-22 22:14:28Z" end-time="2026-12-22 22:14:34Z" duration="6.2854856">
+  <test-suite type="TestSuite" id="3219" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1875" result="Failed" site="Child" start-time="2026-12-22 22:14:28Z" end-time="2026-12-22 22:14:34Z" duration="6.285486" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1841" result="Failed" site="Child" start-time="2026-12-22 22:14:28Z" end-time="2026-12-22 22:14:34Z" duration="6.112124" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3214" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1841" result="Failed" site="Child" start-time="2026-12-22 22:14:28Z" end-time="2026-12-22 22:14:34Z" duration="6.084825" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3215" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1841" result="Failed" site="Child" start-time="2026-12-22 22:14:28Z" end-time="2026-12-22 22:14:34Z" duration="6.069473" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="2836" name="TsFieldNavBarTests" fullname="TileStories.Tests.TsFieldNavBarTests" classname="TileStories.Tests.TsFieldNavBarTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-22 22:14:28Z" end-time="2026-12-22 22:14:34Z" duration="6.066437" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="2837" name="Field_RealTaps_ClearEmptiesIt_AToolAnswers_FocusRings_ToolsSitInTheField" fullname="TileStories.Tests.TsFieldNavBarTests.Field_RealTaps_ClearEmptiesIt_AToolAnswers_FocusRings_ToolsSitInTheField" methodname="Field_RealTaps_ClearEmptiesIt_AToolAnswers_FocusRings_ToolsSitInTheField" classname="TileStories.Tests.TsFieldNavBarTests" runstate="Runnable" seed="49455056" result="Failed" start-time="2026-12-22 22:14:28Z" end-time="2026-12-22 22:14:30Z" duration="1.676555" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  playful light: Playful: on = the bold line, heavier than at rest
+  Expected: greater than 1.3999999761581421d
+  But was:  1.3999999761581421d
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.TsFieldNavBarTests+<Field_RealTaps_ClearEmptiesIt_AToolAnswers_FocusRings_ToolsSitInTheField>d__21.MoveNext () [0x00565] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\TsFieldNavBarTests.cs:151
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="2839" name="NavBar_LitIsNotChosen_ARealTapOnTheLitDisc_TheRingShowsOnlyWhenItIsChosen" fullname="TileStories.Tests.TsFieldNavBarTests.NavBar_LitIsNotChosen_ARealTapOnTheLitDisc_TheRingShowsOnlyWhenItIsChosen" methodname="NavBar_LitIsNotChosen_ARealTapOnTheLitDisc_TheRingShowsOnlyWhenItIsChosen" classname="TileStories.Tests.TsFieldNavBarTests" runstate="Runnable" seed="2064664946" result="Passed" start-time="2026-12-22 22:14:30Z" end-time="2026-12-22 22:14:32Z" duration="1.401421" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2840" name="NavBar_OnlyTheChosenDeforms_SinkOrRise_TheLitStaysBiggerAndFlat_LitChosenOneWithTheRing" fullname="TileStories.Tests.TsFieldNavBarTests.NavBar_OnlyTheChosenDeforms_SinkOrRise_TheLitStaysBiggerAndFlat_LitChosenOneWithTheRing" methodname="NavBar_OnlyTheChosenDeforms_SinkOrRise_TheLitStaysBiggerAndFlat_LitChosenOneWithTheRing" classname="TileStories.Tests.TsFieldNavBarTests" runstate="Runnable" seed="1799341179" result="Passed" start-time="2026-12-22 22:14:32Z" end-time="2026-12-22 22:14:33Z" duration="1.869304" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2838" name="NavBar_RealTaps_AnItemAndTheDisc_TheDiscRidesTheChosen_PlayfulDrawsByHand" fullname="TileStories.Tests.TsFieldNavBarTests.NavBar_RealTaps_AnItemAndTheDisc_TheDiscRidesTheChosen_PlayfulDrawsByHand" methodname="NavBar_RealTaps_AnItemAndTheDisc_TheDiscRidesTheChosen_PlayfulDrawsByHand" classname="TileStories.Tests.TsFieldNavBarTests" runstate="Runnable" seed="2028392440" result="Passed" start-time="2026-12-22 22:14:33Z" end-time="2026-12-22 22:14:34Z" duration="1.022359" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 0 times
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

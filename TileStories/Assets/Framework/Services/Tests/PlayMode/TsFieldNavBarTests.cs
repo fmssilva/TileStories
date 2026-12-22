@@ -17,6 +17,7 @@ namespace TileStories.Tests
         private const int MaxFrames = 240;
         private const float PageWidthPx = 390f, PageHeightPx = 900f;
         private const float CentreTolerancePx = 1.5f;
+        private const float LitDiscPx = 48f;
 
         private static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -108,6 +109,7 @@ namespace TileStories.Tests
         }
 
         private static HandSpec Hand(VisualElement part) => part.Q<TsRoughFrame>()?.Spec;
+        private static bool DrawnRound(HandSpec s) => s != null && (s.Shape == HandShapeKind.Circle || (s.Shape == HandShapeKind.Box && s.R >= System.Math.Min(s.W, s.H) / 2 - 1));
 
         [UnityTest]
         public IEnumerator Field_RealTaps_ClearEmptiesIt_AToolAnswers_FocusRings_ToolsSitInTheField()
@@ -125,11 +127,11 @@ namespace TileStories.Tests
                 if (playful)
                 {
                     var rest = Hand(l.Filters);
-                    Assert.AreEqual(HandShapeKind.Circle, rest?.Shape, $"{l}: Playful: a field tool at rest is a hand-drawn circle");
+                    Assert.IsTrue(DrawnRound(rest), $"{l}: Playful: a field tool at rest is drawn round by hand (AT-93; the brush draws a Box of half-size radius), was {rest?.Shape} R {rest?.R}");
                     Assert.AreEqual(0f, rest.Face.a, 0.01f, $"{l}: Playful: the circle's face clear, the tool's glyph on the field");
                     restLw = rest.Lw;
                 }
-                else Assert.Greater(l.Filters.Q(className: "ts-ibtn__disc").resolvedStyle.backgroundColor.a, 0f, $"{l}: Premium: the tool keeps its glass disc");
+                else Assert.Greater(Face(l.Filters.Q(className: "ts-ibtn__disc")), 0f, $"{l}: Premium: the tool keeps its glass disc (its painted volume)");
 
                 string told = null;
                 l.Search.Changed += v => told = v;
@@ -145,7 +147,7 @@ namespace TileStories.Tests
                 Assert.AreEqual(before + 1, _filtersTapped, $"{l}: a tap on Filters runs its action");
                 l.Filters.Selected = true;
                 for (int f = 0; f < 3; f++) yield return null;
-                if (playful) Assert.AreEqual(HandShapeKind.Circle, Hand(l.Filters)?.Shape, $"{l}: Playful: a filter on rings the tool by hand");
+                if (playful) Assert.IsTrue(DrawnRound(Hand(l.Filters)), $"{l}: Playful: a filter on rings the tool round by hand (AT-93), was {Hand(l.Filters)?.Shape}");
                 if (playful) Assert.Greater(Hand(l.Filters).Lw, restLw, $"{l}: Playful: on = the bold line, heavier than at rest");
                 l.Filters.Selected = false;
 
@@ -200,12 +202,12 @@ namespace TileStories.Tests
                 {
                     Assert.AreEqual(0f, bar.PaintedFill.a, $"{l}: Playful paints no Premium surface");
                     Assert.AreEqual(HandShapeKind.Box, bar.Frame.Spec?.Shape, $"{l}: Playful: the bar is a hand-drawn box");
-                    Assert.AreEqual(HandShapeKind.Circle, Hand(bar.Disc)?.Shape, $"{l}: Playful: the disc is a hand-drawn circle");
+                    Assert.IsTrue(DrawnRound(Hand(bar.Disc)), $"{l}: Playful: the disc is drawn round by hand (AT-93), was {Hand(bar.Disc)?.Shape}");
                 }
                 else
                 {
-                    Assert.Greater(bar.PaintedFill.a, 0f, $"{l}: Premium paints its surface");
-                    Assert.AreEqual(DisplayStyle.None, bar.Frame.resolvedStyle.display, $"{l}: Premium shows no hand frame");
+                    Assert.Greater(Face(bar.Body), 0f, $"{l}: Premium paints its surface (the body's volume)");
+                    Assert.IsNull(bar.Frame.Spec, $"{l}: Premium draws no hand line on the bar (the frame child stays, empty)");
                     Assert.AreNotEqual(0f, bar.BumpHeight, $"{l}: Premium Raised: the edge deforms at the chosen disc");
                 }
             }
@@ -230,8 +232,8 @@ namespace TileStories.Tests
                 Assert.AreEqual(DisplayStyle.None, bar.Disc.resolvedStyle.display, $"{l}: no chosen disc");
                 Assert.AreEqual(bar.Items[1].Button.worldBound.center.x, bar.Hi.worldBound.center.x, CentreTolerancePx, $"{l}: the lit disc sits over its button");
                 Assert.Less(bar.Hi.worldBound.center.y, bar.Items[1].Icon.worldBound.center.y, $"{l}: Lit and raised: the disc stands higher than the icon row");
-                if (l.Style == "playful") Assert.AreEqual(HandShapeKind.Circle, Hand(bar.HiFace)?.Shape, $"{l}: Playful: the lit disc is a hand-drawn circle");
-                else Assert.Greater(bar.HiFace.resolvedStyle.backgroundColor.a, 0f, $"{l}: Premium: the lit disc is filled");
+                if (l.Style == "playful") Assert.IsTrue(DrawnRound(Hand(bar.HiFace)), $"{l}: Playful: the lit disc is drawn round by hand (AT-93), was {Hand(bar.HiFace)?.Shape} R {Hand(bar.HiFace)?.R}");
+                else Assert.Greater(Face(bar.HiFace), 0f, $"{l}: Premium: the lit disc is filled (its painted volume)");
                 _barTapped = -1;
                 yield return CardTestInput.Tap(l.Root.panel, bar.Hi.worldBound.center);
                 yield return null;
@@ -264,7 +266,7 @@ namespace TileStories.Tests
                     bool sink = depth < 0f;
                     Assert.AreEqual(sink, bar.Sinks, $"{at}: the bar takes the depth's direction");
                     Assert.AreEqual(0, Deformations(bar), $"{at}: the lit button alone never deforms the bar");
-                    Assert.Greater(bar.HiSize, bar.DiscSize, $"{at}: the lit disc is bigger than a chosen one");
+                    Assert.AreEqual(LitDiscPx, bar.HiSize, 0.5f, $"{at}: the lit disc is the ✦'s own size (valores --ts-navbar-hi-size 48, beside a chosen 50: NB-101)");
                     Assert.AreEqual(bar.Items[1].Button.worldBound.center.x, bar.Hi.worldBound.center.x, CentreTolerancePx, $"{at}: the lit disc over its button");
                     Assert.AreEqual(bar.Row.worldBound.yMin + bar.Hi.worldBound.height * (0.5f - TsNavBar.HiOver), bar.Hi.worldBound.center.y, CentreTolerancePx, $"{at}: a third of the lit disc over the bar's edge (NB-55)");
                     yield return CardTestInput.Tap(l.Root.panel, bar.Items[2].Button.worldBound.center);
@@ -307,5 +309,7 @@ namespace TileStories.Tests
 
         private static Color Resolve(VisualElement under, string token) =>
             ThemeController.TryResolverFor(under, out var theme) && theme.TryColour(token, out Color c) ? c : default;
+
+        private static float Face(VisualElement el) => el?.Q<TsVolume>()?.FaceColour.a ?? 0f;
     }
 }

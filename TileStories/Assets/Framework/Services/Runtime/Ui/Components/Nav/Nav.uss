@@ -61,6 +61,8 @@
 .ts-subrow--layout-scroll .ts-subrow__subs { flex-direction: column; align-items: center; }
 .ts-subrow--layout-scroll .ts-subrow__kind { margin: 0; padding: var(--ts-scroll-kind-pad-top) 0 var(--ts-scroll-kind-pad-bottom) 0; min-height: var(--ts-scroll-kind-height); }
 .ts-subrow--layout-scroll .ts-subrow__close { right: var(--ts-space-1); top: var(--ts-scroll-close-lift); opacity: 1; }
+/* the kinds' words on the parchment take the scroll's ink in every look (cream --ts-ink on the paper in Playful dark was < 4.5:1) */
+.ts-subrow--layout-scroll .ts-subrow__kind > .ts-ibtn__label { color: var(--ts-scroll-ink); }
 
 .ts-navbar { overflow: visible; }
 .ts-navbar__surface { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }

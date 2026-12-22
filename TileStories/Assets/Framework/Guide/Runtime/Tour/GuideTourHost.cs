@@ -1,4 +1,4 @@
-// The tour's host on a wall: runner, voice, caption, saved place, told place, events, conversations.
+// The tour's host on a wall: runner, voice, caption, places, events.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,19 +10,6 @@ using TileStories.Wall;
 
 namespace TileStories.Guide
 {
-    // The tour's host on a wall: runner, voice, caption, saved place, told place, events, conversations.
-    // The tour's host on a wall: one per WallSession, on the session's object (GuideTourHost.Of(session); LivingRoomScene holds it
-    // with its caption's document, its look and the voice's AudioSource). Thin: the rules decide, the runner plays, it wires them.
-    //   - A tour of a place: its steps for this visitor (TourPlanRule.Told over the profile's Depth and Audience, a block's tags), each
-    //     line in the visitor's language and audience with the mascot's name (TourPlanRule.Says), said by the guide's one voice
-    //     (GuideVoiceService) through TourRunner; the classic caption lights each word as the voice says it, then hides.
-    //   - The saved place (TourPlaceRule): each step reached is kept in the visitor's store (the save slice "guide"), the end clears
-    //     it, a start from the start clears it (a changed tour says sv_changed once); a Stop keeps its step and sentence for this
-    //     visit. Continue: this visit's Stop goes back to its sentence; an earlier visit's place says "Where we were: ..." first.
-    //   - The told place: Start and each step set Wall Life's told place (EffectDirector.Told: the spotlight), Stop and End clear it.
-    //   - Events: tour start, step, skip (a step left before its line ended), stop, complete (what: place/step), answer (what:
-    //     question=option, the tour end's questions on the place's script); TourEnded for the app (the opinion's ask).
-    // Started from the dev panel's Start the tour until the hero's button and the guide's panel (the skin) are built.
     [DisallowMultipleComponent]
     public sealed class GuideTourHost : MonoBehaviour
     {
@@ -30,10 +17,8 @@ namespace TileStories.Guide
         public const string EventFeature = "tour";
         public const string EvStart = "start", EvStep = "step", EvSkip = "skip", EvStop = "stop", EvComplete = "complete", EvAnswer = "answer";
 
-        // The caption stays this long once a line has ended, then hides
         public const float CaptionAfterEndSeconds = 1.5f;
 
-        // This app run's visit when the visit clock has not started (a place kept now is offered on the next visit only)
         private static readonly string RunVisit = Guid.NewGuid().ToString("N").Substring(0, 8);
 
         [Tooltip("UIDocument the caption mounts into (the Shared PanelSettings).")]
@@ -51,30 +36,22 @@ namespace TileStories.Guide
         private string _source = "";
         private (string Place, string Step, int Word, string Visit)? _stop;
 
-        // The clock of the saved place (ms since the epoch) and the visit a place is kept in (tests set both)
         public Func<long> NowMs = () => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         public Func<string> Visit = () => AppVisit.Clock != null && AppVisit.Clock.T0 > 0 ? AppVisit.Clock.T0.ToString() : RunVisit;
 
         public TourCaption Caption { get; private set; }
 
-        // Raised at a tour's real end (its last step heard; never a Stop), with the place toured: the opinion's ask follows it
-        // (AppShell's AppFeedbackHost)
         public event Action<POIData> TourEnded;
 
-        // The guide's voice and the tour's runner (null until the first tour or UseOutput)
         public GuideVoiceService Voice { get; private set; }
-        // The conversation on each place, this visit only (GuideThread, DC-85)
         public GuideThreads Threads { get; } = new GuideThreads();
         public TourRunner Runner { get; private set; }
 
-        // The guide's shows, the visitor's way (DC-179): the hand on the steps to what the guide shows, from a chat, a cue or a tour step
         public GuideShowDirector Shows { get; private set; }
 
-        // The place toured now (null before the first tour) and the line being said ("" before)
         public POIData Place { get; private set; }
         public string Line { get; private set; } = "";
 
-        // The session's tour host, attached on first use
         public static GuideTourHost Of(WallSession session)
         {
             if (session == null) return null;
@@ -87,7 +64,6 @@ namespace TileStories.Guide
         private WallSession Session => _session != null ? _session : _session = GetComponent<WallSession>();
         private WallConfigData Config => Session != null ? Session.Config : null;
 
-        // Use another sound device (tests: a ManualAudioOutput whose time they set); a tour playing stops
         public void UseOutput(IAudioOutput output)
         {
             Runner?.Stop();
@@ -106,22 +82,15 @@ namespace TileStories.Guide
             Runner.CueFired += ShowCue;
         }
 
-        // A step's cue reached its word (DC-182, DC-212): the guide shows its target with the line; one that is gone shows nothing and
-        // warns, naming it by its word ("tower (missing)")
         private void ShowCue(GuideStep step, GuideCue cue)
         {
             if (GuideActions.ShowPath(cue.target, Line, out string why)) return;
             var at = new WordAt(AppWords.Language, AppWords.Audience);
-            // - a path that resolves but cannot show now (no card on screen) is no missing spot
             Debug.LogWarning("[Guide] " + Place?.id + " step " + step?.id + ": " + (string.IsNullOrEmpty(why)
                 ? "the cue " + CueRule.NameOf(cue, at) + " could not be shown now (" + cue.target + ")"
                 : CueRule.MissingWarning(cue, at, why)));
         }
 
-        // ---- the ways in ----
-
-        // The tour of a place (null: the wall's first toured place) from its start (Start again): its saved place and this visit's
-        // Stop go (a changed tour says so once)
         public void StartTour(POIData place = null)
         {
             place = place ?? TourPlanRule.FirstToured(Config?.pois);
@@ -134,7 +103,6 @@ namespace TileStories.Guide
             Play(place, steps, 0, 0);
         }
 
-        // Continue a place's stopped tour (its offer); nothing offered: from its start
         public void Continue(POIData place)
         {
             var offer = OfferFor(place);
@@ -154,7 +122,6 @@ namespace TileStories.Guide
             Play(place, steps, from, 0);
         }
 
-        // The one offer for a place: this visit's Stop, an earlier visit's place, or why none
         public TourOffer OfferFor(POIData place)
         {
             if (place == null) return new TourOffer(TourOfferKind.None, "", 0, 1, 0);
@@ -163,7 +130,6 @@ namespace TileStories.Guide
             return TourPlaceRule.Offer(AtRest(place), place.tour?.source ?? "", stop, Kept(place), Visit(), NowMs(), tour.resume, tour.forget);
         }
 
-        // An answer to one of the tour end's questions on the toured place's script: logged when both ids are its own
         public bool Answer(string questionId, string optionId)
         {
             var q = Place?.tour?.questions?.FirstOrDefault(x => x != null && x.id == questionId);
@@ -171,8 +137,6 @@ namespace TileStories.Guide
             AppMetrics.Log(EventFeature, EvAnswer, questionId + "=" + optionId);
             return true;
         }
-
-        // ---- the tour ----
 
         private void Play(POIData place, List<GuideStep> steps, int from, int word)
         {
@@ -183,17 +147,14 @@ namespace TileStories.Guide
             Runner.Start(steps, from, word);
         }
 
-        // The steps this visitor hears (the profile's Depth and Audience; a block's own tags)
         private List<GuideStep> Told(POIData place)
         {
             var options = AppProfile.Service?.Scope ?? new ScopeOptions(lang: Lang(), audience: Audience());
             return TourPlanRule.Told(place.tour.steps, r => BlockTags(place, r), options);
         }
 
-        // The minutes of the wall's first tour for this visitor (its told lines' seconds, the Lab's tourMinutes); 0 when no place has a tour
         public int TourMinutes() => TourMinutes(TourPlanRule.FirstToured(Config?.pois));
 
-        // The minutes of `place`'s tour for this visitor; 0 when it has no written tour (the guide's panel then tells no minutes)
         public int TourMinutes(POIData place)
         {
             if (place?.tour?.steps == null || place.tour.steps.Count == 0) return 0;
@@ -202,7 +163,6 @@ namespace TileStories.Guide
             return TourPlanRule.Minutes(VoiceLineKey.LinesSecs(texts, 1, null));
         }
 
-        // A place's steps at rest (none tagged Never)
         private static List<GuideStep> AtRest(POIData place) =>
             TourPlaceRule.AtRest(place?.tour?.steps, t => t == null || t.len != ShownRule.Never);
 
@@ -232,8 +192,6 @@ namespace TileStories.Guide
                 DeviceStateStore.Current?.Set(GuideRegistrations.TourPlaceKey(Place.id), JsonUtility.ToJson(TourPlaceRule.Keep(step, _source, Visit(), NowMs())));
         }
 
-        // DC-179: between two steps that follow each other, the hand takes the visitor's way to the step's block on the card that shows
-        // the place (the bar, the scroll, the page); the step's own light and words follow. A jump to a step, or no card: nothing
         private int _walkedFrom = -1;
         private void WalkTo(int i)
         {
@@ -249,7 +207,6 @@ namespace TileStories.Guide
             Shows.Play(targets.Resolve(here, "", out _), targets.Expand(target), "", showIt: false);
         }
 
-        // A Stop keeps its step and sentence for this visit (an intro or recap: the step after it; the end: nothing)
         private void OnStopped(int i, int word)
         {
             Log(EvStop, i);
@@ -292,13 +249,10 @@ namespace TileStories.Guide
             AppMetrics.Log(EventFeature, ev, (Place?.id ?? "") + "/" + (step?.id ?? ""));
         }
 
-        // A step the host says itself (the recap, the changed tour's line): its words in this language, at the hero
         private GuideStep WordsStep(string id, POIData place, string words) => new GuideStep
         {
             id = id, act = "recap", @ref = "hero", text = new List<ScopeCell> { new ScopeCell(Lang(), words) },
         };
-
-        // ---- the visitor ----
 
         private string Lang()
         {
@@ -311,10 +265,8 @@ namespace TileStories.Guide
         private string MascotName(string lang, string audience) =>
             Config != null ? MascotProfile.Name(AppWords.Table.WithWall(Config.card_settings.strings), lang, audience) : "";
 
-        // A block's tags ("b:<key>"; none for the hero, a story row before Stories)
         private static ShownTags BlockTags(POIData place, string @ref) => Block(place, @ref)?.tags;
 
-        // The words of the block a step reads when it has none of its own (its first word field)
         private static IReadOnlyList<ScopeCell> BlockWords(POIData place, GuideStep step)
         {
             var block = Block(place, step?.@ref);
@@ -324,13 +276,8 @@ namespace TileStories.Guide
         private static BlockInstanceData Block(POIData place, string @ref) =>
             @ref != null && @ref.StartsWith("b:") ? place?.card?.blocks?.FirstOrDefault(b => b != null && b.key == @ref.Substring(2)) : null;
 
-        // ---- the caption ----
-
-        // Where the line lights now (DC-199): the text the app's root picks (ReadTarget: the block in view, the Mini's sentence, the chat's
-        // bubble; null = nowhere), else the classic caption when it shows
         public Func<TextElement> ReadTarget { get; set; }
 
-        // The block the step being said reads (its key; "" when the step names no block): where the root looks for the line in view
         public string ReadingBlock
         {
             get
@@ -342,7 +289,6 @@ namespace TileStories.Guide
             }
         }
 
-        // The guide's voice lighting its words (TsReadAlong on the text ReadTarget picks)
         public VoiceReadAlong Reading { get; private set; }
 
         private void Read()
@@ -351,7 +297,6 @@ namespace TileStories.Guide
             Reading.LightOn(ReadTarget != null ? ReadTarget() : Caption != null && Caption.Shown ? Caption.Text : null);
         }
 
-        // The caption's root goes on the shared panel at once, hidden, so the panel is themed like every screen on it
         private void Start()
         {
             MountCaption();
@@ -375,7 +320,7 @@ namespace TileStories.Guide
             Shows = new GuideShowDirector
             {
                 HandOn = () => Config?.guide?.focus?.hand ?? true,
-                HandMotion = () => MotionRule.Of("hand", UiMotion.MotionNow(), ThemeController.ReduceCut ? ReducedTransition.Cut : ReducedTransition.Fade),
+                HandMotion = () => UiMotion.Of(document != null ? document.rootVisualElement : null, MotionRule.Hand),
             };
         }
 
@@ -383,7 +328,6 @@ namespace TileStories.Guide
         {
             Shows?.Tick();
             Runner?.Tick();
-            // - the next step's line shows at once (Say), so this hides only after the last line or a line with nothing after it
             if (_endedAt >= 0f && Time.realtimeSinceStartup - _endedAt > CaptionAfterEndSeconds)
             {
                 Caption?.Hide();
@@ -391,7 +335,6 @@ namespace TileStories.Guide
             }
         }
 
-        // - after every Update: the texts show this frame's sentence before the reading picks one (never a frame behind)
         private void LateUpdate() => Read();
 
         private void OnDestroy()

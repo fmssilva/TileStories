@@ -167,7 +167,7 @@ namespace TileStories.Media
         {
             Picture = new PicturePiece(Load(Record.file), Record);
             Picture.PointTapped += TapPoint;
-            Picture.Root.RegisterCallback<ClickEvent>(_ => SeeThrough?.PieceTapped());
+            TsTap.Hook(Picture.Root, () => SeeThrough?.PieceTapped(), look: TsTap.Looks.None);
             Picture.Choose(State.Point);
             Stage.Add(Picture.Root);
         }
@@ -254,14 +254,14 @@ namespace TileStories.Media
             string when = part != null && part.when != null && part.when.Count > 0 ? part.when[0].from ?? "" : "";
             Panel.ShowPart(part, when, part == null ? "" : PartsOverlayRule.Opens(part));
             ShowPartsList();
-            if (part != null) { State.PanelStop = Stop.Half; Panel.UseStop(Stop.Half); Panel.Scroll.scrollOffset = Vector2.zero; }
+            if (part != null) { State.PanelStop = Stop.Half; Panel.UseStop(Stop.Half); TsScroll.GlideTo(Panel.Scroll, () => 0f); }
         }
 
         private void ShowStop(int index)
         {
             if (TourKey != null) TourKey.Strong = index >= 0;
             Panel.ShowStop(index, Model.Stops.Count, index >= 0 ? Model.Stops[index].Text : "");
-            if (index >= 0) { Panel.UseStop(Stop.Half); Panel.Scroll.scrollOffset = Vector2.zero; }
+            if (index >= 0) { Panel.UseStop(Stop.Half); TsScroll.GlideTo(Panel.Scroll, () => 0f); }
         }
 
         private void DrawTime(string kind)
@@ -350,7 +350,7 @@ namespace TileStories.Media
             if (Keys.TryGetValue(KindCommandsRule.Words, out var words)) TimeRows.ShowOn(words, WordsOn);
             Video?.Show(Playback.Frame, now);
             Audio?.Show(now, Playback.Playing, _loop != null && _videoOwner != null && _videoOwner.IsCurrent(_loop) && _videoOwner.HasFrame ? _videoOwner.Texture : null,
-                ThemeController.Motion == MotionLevel.Reduced, dt);
+                !UiMotion.Plays(View.Root, MotionRule.Idle), dt);
             ShowChapter(chapters, now);
         }
 
@@ -707,7 +707,7 @@ namespace TileStories.Media
 
         private void Step(bool touched)
         {
-            var result = FullViewRule.Of(Time.realtimeSinceStartup - State.FullShownAt, touched, ThemeController.Motion == MotionLevel.Reduced,
+            var result = FullViewRule.Of(Time.realtimeSinceStartup - State.FullShownAt, touched, !UiMotion.Plays(View.Root, MotionRule.Transition),
                 _media?.Settings.item.full_controls_s ?? -1f);
             bool bare = result.View == FullViewRule.View.Hidden;
             if (bare == Bare) return;

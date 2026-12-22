@@ -5,26 +5,14 @@ using TileStories.Services;
 
 namespace TileStories.AppShell
 {
-    // The camera's panel: its demo, Turn on the camera, Continue without camera; refused, two ways.
+    // The camera's panel: its demo, Turn on the camera, Continue without.
     // The camera's panel (the Lab's guidance/present.js gdPagePaint, page "camera", gdCamDemoHtml; present.css .gdpg-panel; rounds L2f,
     // L3d, L3g): a panel rising from the foot over the wall itself (no backdrop, no top strip, no dots: the camera is not a page), right
-    // after Azu's welcome; the page before it fades away over it. Asking: a 16:9 viewfinder over a band of the wall's picture where
-    // three markers appear one after another and the top one opens its name (the wall's first place), on a loop; still with all shown
-    // under Calm and Reduce Motion. Then the title (gd_pg_cam_t), its line (gd_pg_cam), Turn on the camera (main: the phone's request)
-    // and Continue without camera (outline: the wall's photo, AppFlowRule.CamLater). Refused (and while the phone's Settings are open):
-    // the camera-off pictogram on a disc (TsIllustration camera-off), gd_pg_off_t, gd_pg_off, Continue with the photo (main:
-    // AppFlowRule.CamOffGo) and Open Settings (outline). Direct
-    // (the pages Off: the phone's request alone): the viewfinder only, no words, no button. The panel enters first
-    // (it rises), then its parts, the buttons last. Formats (Camera.uss): a column on a portrait screen (centred, narrower on a
-    // tablet), viewfinder | words | buttons on a landscape phone, viewfinder beside the words over two side-by-side buttons on a
-    // landscape tablet.
     public sealed class CameraPageView : EntryPageView
     {
         public const string OffClass = "cam--off", DirectClass = "cam--direct";
         public const string MarkOnClass = "cam-view__mk--shown", TagOnClass = "cam-view__tag--shown";
-        // The viewfinder's height for its width (16:9)
         public const float ViewRatio = 9f / 16f;
-        // The demo's beats (ms): a marker every Beat, the name after the third, the loop again after Hold
         public const long Beat = 600, Hold = 2400;
 
         private readonly VisualElement _art, _view, _off, _words;
@@ -45,11 +33,9 @@ namespace TileStories.AppShell
         public TsButton LaterButton => _later;
         public TsButton SettingsButton => _settings;
         public TsButton OffGoButton => _offGo;
-        // The demo's markers shown now (0-3) and its name open
         public int MarksShown { get { int n = 0; foreach (var m in _marks) if (m.ClassListContains(MarkOnClass)) n++; return n; } }
         public bool TagShown => _tag.ClassListContains(TagOnClass);
 
-        // place: the name the demo's open marker shows ("" none)
         public CameraPageView(Texture2D picture, string place, Action allow, Action later, Action settings, Action offGo)
             : base(TsBackdrop.Panel, null)
         {
@@ -108,7 +94,6 @@ namespace TileStories.AppShell
             Show(false, false);
         }
 
-        // The page's state: asking (off false) or refused (off true); direct: the phone's request alone (no words, no button)
         public void Show(bool off, bool direct)
         {
             Off = off;
@@ -137,11 +122,10 @@ namespace TileStories.AppShell
             Say(_settings, AppWords.Get("gd_pg_settings"));
         }
 
-        // The demo: still (all shown) under Calm and Reduce Motion, else a marker each beat, the name, a hold, again
         private void StartDemo()
         {
             _demo?.Pause();
-            if (ThemeController.Motion != MotionLevel.Follow)
+            if (!UiMotion.Plays(this, MotionRule.AmbientLoop))
             {
                 SetBeat(4);
                 return;
@@ -153,13 +137,11 @@ namespace TileStories.AppShell
 
         private void Step()
         {
-            // - beats 1-3 a marker each, 4 the name, then the hold's beats, then from the start
             _beat++;
             if (_beat > 4 + Hold / Beat) _beat = 0;
             SetBeat(Mathf.Min(_beat, 4));
         }
 
-        // Beat `b`: markers 0..b-1 shown, the name from beat 4
         public void SetBeat(int b)
         {
             for (int i = 0; i < 3; i++) _marks[i].EnableInClassList(MarkOnClass, i < b);

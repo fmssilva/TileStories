@@ -65,13 +65,14 @@ namespace TileStories.Media
         private readonly List<MediaTileView> _pool = new();
         private readonly List<string> _loaded = new();
 
-        public MediaGalleryPage(MediaService media, IMediaSource files, Func<TimeRule> time, Func<TimeState> clock, Func<TimeSweepRunner> sweeper = null)
+        public MediaGalleryPage(MediaService media, IMediaSource files, Func<TimeRule> time, Func<TimeState> clock, Func<TimeSweepRunner> sweeper = null,
+            string owner = null)
         {
             _media = media;
             _files = files;
             _time = time;
             _clock = clock;
-            Skeleton = new TsScrollPage(Block, AppWords.Get("family_media"), GridDensityRule.Max);
+            Skeleton = new TsScrollPage(Block, AppWords.Get("family_media"), GridDensityRule.Max, owner);
             Root = Skeleton.Root;
             Root.AddToClassList(Block);
             Scroll = Skeleton.Scroll;

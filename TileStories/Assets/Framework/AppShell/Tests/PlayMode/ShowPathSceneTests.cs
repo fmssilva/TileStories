@@ -1,4 +1,4 @@
-// The hand shows the way on the real scene: the guide taps, scrolls, opens, lights.
+// The hand shows the way on the real scene: taps, scrolls, opens.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -73,7 +73,7 @@ namespace TileStories.Tests
         private string TowerPath()
         {
             var block = Session.Config.pois.Single(p => p.id == Painting).card.blocks.Single(b => b.key == Gallery);
-            string file = BlockMediaRule.Images(block)[1];
+            string file = _towerFile = BlockMediaRule.Images(block)[1];
             CardHost.Of(Session).UseMedia(new List<MediaRecord>
             {
                 new MediaRecord
@@ -85,6 +85,11 @@ namespace TileStories.Tests
             });
             return "poi:" + Painting + "/b:" + Gallery + "/m:1/d:tower";
         }
+
+        private string _towerFile;
+
+        private Texture TakeoverPicture() =>
+            Sheet.Takeover.Page?.Q(className: "card-image__picture")?.resolvedStyle.backgroundImage.texture;
 
         private static bool Show(string target) =>
             AppActions.Current.Run(GuideActions.Show, new ActionContext
@@ -235,6 +240,7 @@ namespace TileStories.Tests
             Debug.Log("[U-DC17] long way took " + took.ToString("0.00") + " s: " + string.Join(" | ", Director.Log));
             Assert.LessOrEqual(took, ShowPathRule.LongWayMaxS + 1.2f, "about 3 s (+ the card's own rise)");
             Assert.IsTrue(Sheet.Takeover.IsOpen && Card.ShowMark.Frame != null, "the page open, the detail's corners");
+            Assert.AreEqual(Path.GetFileNameWithoutExtension(_towerFile), TakeoverPicture()?.name, "m:1 opens the set's second picture, the target's, not its first");
         }
 
 

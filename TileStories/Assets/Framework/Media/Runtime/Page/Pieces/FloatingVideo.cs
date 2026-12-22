@@ -4,7 +4,7 @@ using TileStories.Services;
 
 namespace TileStories.Media
 {
-    // The floating video (MD-23, 274): the Editor's Off option in place of the Mini, small at the top right.
+    // The floating video: a playing video left small at the top right.
     // With 1.2.9 > Item page > Leaving while playing = Floating video, closing a page with its video playing leaves this glass panel on the
     // pages layer, right under the search (never over the bar): the frame, play/pause, the progress, the time, X (stops the video). A tap on
     public sealed class FloatingVideo
@@ -37,7 +37,7 @@ namespace TileStories.Media
             Frame.AddToClassList(Block + "__frame");
             Frame.AddToClassList(TsMediaFrame.Letterbox);
             if (poster != null) TsMediaFrame.Show(Frame, poster);
-            Frame.RegisterCallback<ClickEvent>(_ => Reopen());
+            TsTap.Hook(Frame, Reopen, look: TsTap.Looks.None);
             Root.Add(Frame);
             var row = new VisualElement { name = "row" };
             row.AddToClassList(Block + "__row");

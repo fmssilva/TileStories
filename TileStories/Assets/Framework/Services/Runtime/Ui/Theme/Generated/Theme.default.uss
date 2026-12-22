@@ -510,8 +510,6 @@
     --ts-navbar-edge-step: 2px;
     /* U-CL K9b (AT-198): was TsNavBar's the bar's hair line width */
     --ts-navbar-hair-width: 1px;
-    /* U-CL K9b (AT-198): was PathLineView's FadeWidth */
-    --ts-path-fade-width: 36px;
     /* U-CL K9b (AT-198): was PathListView's BottomRoom */
     --ts-path-bottom-room: 96px;
     /* U-CL K9b (AT-198): FadeEdgeRule's StripWidth for its client to pass (A5: the gallery) */
@@ -1870,7 +1868,6 @@
     --ts-subrow-mist: 32px;
     --ts-navbar-edge-step: 2px;
     --ts-navbar-hair-width: 1px;
-    --ts-path-fade-width: 36px;
     --ts-path-bottom-room: 96px;
     --ts-fade-strip: 28px;
     --ts-media-side: 8px;

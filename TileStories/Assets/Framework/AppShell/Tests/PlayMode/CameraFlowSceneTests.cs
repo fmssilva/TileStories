@@ -10,14 +10,9 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The camera's paths on the real LivingRoomScene with the stand-in permission, through real taps.
+    // The camera's paths on the real scene, through real taps.
     // Round L3g's order: Start (hands over by itself) -> the consent (No) -> the look -> the visit -> Azu's welcome -> the camera's
     // panel; Turn on the camera -> the phone's request (the stand-in) -> the wall, the AR session enabled only then; refused -> the off
-    // panel -> Continue with the photo -> the wall's photo; Without the camera = Explore: refused -> Explore (its row: the panel again ->
-    // the wall); Skip on the look -> Azu's welcome -> On my own -> Continue without camera -> the wall's photo, no AR, the quiet mark
-    // (its Turn on the camera: the panel again -> Allow -> the wall). Azu says his line and question from the wall's pack, each word lit
-    // (a silent ManualAudioOutput whose clip time the test sets). The child path: A child, with a grown-up -> the guardian's yes -> the
-    // child's yes -> the look page in Playful and Fun.
     [Category("AppShell")]
     public class CameraFlowSceneTests : SearchSceneFixture
     {
@@ -49,12 +44,28 @@ namespace TileStories.Tests
             yield return null;
         }
 
+        private static IEnumerator PrintLooks(string name)
+        {
+            foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+            {
+                ThemeController.SetTheme(style);
+                ThemeController.SetMode(mode);
+                yield return Frames(6);
+                yield return new WaitForEndOfFrame();
+                var tex = ScreenCapture.CaptureScreenshotAsTexture();
+                try { System.IO.File.WriteAllBytes(TestEvidence.PathFor("U-GLOBALS-S", name + "_" + style + "_" + mode + ".png"), tex.EncodeToPNG()); }
+                finally { Object.Destroy(tex); }
+            }
+            ThemeController.SetTheme("premium");
+            ThemeController.SetMode("light");
+            yield return Frames(2);
+        }
+
         private static IEnumerator Frames(int n = 3)
         {
             for (int i = 0; i < n; i++) yield return null;
         }
 
-        // Frames until `done` holds, at most `seconds` of real time
         private static IEnumerator Until(System.Func<bool> done, float seconds = 4f)
         {
             float end = Time.realtimeSinceStartup + seconds;
@@ -69,7 +80,6 @@ namespace TileStories.Tests
             yield return Frames();
         }
 
-        // Start handed over (its hold and the launch's readiness), the consent's No: the look page
         private IEnumerator ToTheLook(AppScreensSettings settings = null)
         {
             AppLaunchHost.Begin(DeviceStateStore.Current, settings ?? new AppScreensSettings());
@@ -82,7 +92,6 @@ namespace TileStories.Tests
             Assert.AreEqual("@look", AppFlowRule.PageNow(AppLaunchHost.State, new AppFlowConfig()).Question, "the look page first");
         }
 
-        // ... the look's and the visit's Let's go, Azu's welcome's Guide me: the camera's panel
         private IEnumerator ToTheCameraPage(AppScreensSettings settings = null)
         {
             yield return ToTheLook(settings);
@@ -146,6 +155,7 @@ namespace TileStories.Tests
             Assert.IsTrue(explore.CameraRowShown, "the row Turn on the camera");
             Assert.AreEqual(AppWords.Get("explore_title"), explore.Title.Words);
             Assert.IsFalse(AppLaunchHost.ArRunning);
+            yield return PrintLooks("explore_cam");
             _cam.Answer = true;
             yield return Tap(explore.CameraRow);
             var panel = Host.EntryPage as CameraPageView;
@@ -156,7 +166,6 @@ namespace TileStories.Tests
             Assert.IsTrue(AppLaunchHost.ArRunning);
         }
 
-        // App > 1.3.4 Without the camera pushed live from the POI Editor while the panel is up reaches the run
         [UnityTest]
         public IEnumerator ALivePushOfWithoutTheCameraExplore_ReachesTheRun_ContinueWithoutCameraEndsOnExplore()
         {
@@ -176,7 +185,6 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator OnChoose_EachQuickIcon_IsOneRealTap_ItsEffectAtOnce_AndALookPickRestylesThePage()
         {
-            // - round L3g: the quick icons belong to Layout One page (the two pages ask light or dark and the text size themselves)
             _cam.State = CameraPermission.Allowed;
             var settings = new AppScreensSettings();
             settings.onboarding.layout = "one";
@@ -196,7 +204,6 @@ namespace TileStories.Tests
             Assert.AreEqual(AppWords.Get(service.Resolved.Options.Mode == "dark" ? "mode_dark" : "mode_light"), choose.QuickChip(AppShellActions.Mode).Words, "its words: the state now");
             yield return Tap(choose.QuickChip(AppShellActions.TextSize));
             Assert.AreEqual("s", service.Profile.text, "the text size: one tap, the next");
-            // - round L3g: the language left the quick icons (the visit page asks it, the top chip changes it)
             Assert.IsNull(choose.QuickChip(AppShellActions.Language), "no language among the quick icons");
             yield return Tap(choose.Choice(OnboardingQuestions.Style).Query<Button>(className: "ts-choice__opt").ToList()[1]);
             Assert.AreEqual("playful", service.Profile.theme);
@@ -230,7 +237,6 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator ContinueWithoutCamera_LeavesTheQuietMark_ItsTurnOnOpensThePanelAgain_AndAllowWakesTheWall()
         {
-            // - the mark belongs to the real launch (a run that starts on the wall never shows it)
             AppLaunch.Preset = LaunchPreset.Real;
             yield return ToTheLook();
             yield return Tap(((ChooseView)Host.EntryPage).SkipButton);

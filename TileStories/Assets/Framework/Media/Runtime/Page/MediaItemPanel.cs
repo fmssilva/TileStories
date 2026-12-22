@@ -210,7 +210,7 @@ namespace TileStories.Media
                 bool opened = address == chosen || (open != null && System.Linq.Enumerable.Contains(open, address));
                 var entry = Entry(point, i, picture, box, opened, address == chosen, opened ? link : null);
                 entry.name = "entry-" + (i + 1);
-                entry.RegisterCallback<ClickEvent>(_ => EntryTapped?.Invoke(address));
+                TsTap.Hook(entry, () => EntryTapped?.Invoke(address), look: TsTap.Looks.None);
                 Entries.Add(entry);
                 Points.Add(entry);
             }
@@ -296,7 +296,7 @@ namespace TileStories.Media
 
         public void Reveal(int index)
         {
-            if (index >= 0 && index < Entries.Count) Scroll.scrollOffset = new Vector2(0f, Points.layout.y);
+            if (index >= 0 && index < Entries.Count) TsScroll.GlideTo(Scroll, () => Points.layout.y);
         }
 
         public bool Headline { get; set; }
@@ -326,7 +326,7 @@ namespace TileStories.Media
                 float start = cue.Start;
                 var line = new TsText(cue.Text, "body") { name = "line-" + (Lines.Count + 1), Quiet = true };
                 line.AddToClassList(Block + "__line");
-                line.RegisterCallback<ClickEvent>(_ => LineTapped?.Invoke(start));
+                TsTap.Hook(line, () => LineTapped?.Invoke(start), look: TsTap.Looks.None);
                 Transcript.Add(line);
                 Lines.Add(line);
             }

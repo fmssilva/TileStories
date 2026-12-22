@@ -8,7 +8,7 @@ using TileStories.Wall;
 
 namespace TileStories.Find
 {
-    // The minimap (spec _2.6 section 8): a flat overview, one dot per POI at its marker's place (MinimapLayout); dots follow the result set
+    // The minimap: one dot per POI; a tap selects the nearest.
     // and the selection; a tap selects the nearest dot's POI. Plain C#: built into the parent the search UI hands it, on the kit's glass
     // surface; placed by SearchUI.uss.
     public sealed class MinimapView : IDisposable
@@ -21,6 +21,7 @@ namespace TileStories.Find
         private readonly Dictionary<string, VisualElement> _dots = new();
         private readonly Dictionary<string, Vector2> _positions = new();
         private HashSet<string> _visibleIds;
+        private Vector2 _downAt;
 
         public MinimapView(VisualElement parent)
         {
@@ -30,13 +31,13 @@ namespace TileStories.Find
             Root.AddToClassList("minimap");
             _map = new VisualElement { name = "minimap-map" };
             _map.AddToClassList("minimap-map");
-            _map.RegisterCallback<ClickEvent>(evt =>
+            _map.RegisterCallback<PointerDownEvent>(evt => _downAt = _map.WorldToLocal(evt.position), TrickleDown.TrickleDown);
+            TsTap.Hook(_map, () =>
             {
                 var size = _map.contentRect.size;
                 if (size.x <= 0f || size.y <= 0f) return;
-                Vector2 local = _map.WorldToLocal(evt.position);
-                TapAt(new Vector2(local.x / size.x, 1f - local.y / size.y));
-            });
+                TapAt(new Vector2(_downAt.x / size.x, 1f - _downAt.y / size.y));
+            }, look: TsTap.Looks.None);
             Root.Add(_map);
             parent.Add(Root);
 
