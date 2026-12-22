@@ -19,9 +19,9 @@ Look: `domains/app-tab/_app-tab.md` «Plano por rondas» row U-KIT-PAGE
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | code | build plan: PathPage API, defaults, callers moved, replay flag, guard design | file: TestEvidence/rounds/U-KIT-PAGE/plan.md | ≤ 3 pages | open: missing TestEvidence/rounds/U-KIT-PAGE/plan.md |
-| 2 | design | prints planned: open from origin / close back, 4 looks; return shows the page as left | file: TestEvidence/rounds/U-KIT-PAGE/plan.md | 1 section | open: missing TestEvidence/rounds/U-KIT-PAGE/plan.md |
-| 3 | data | the state a page captures (fields, who owns each), and room for U-KIT-ITEM's fields | file: TestEvidence/rounds/U-KIT-PAGE/plan.md | 1 section | open: missing TestEvidence/rounds/U-KIT-PAGE/plan.md |
+| 1 | code | build plan: PathPage API, defaults, callers moved, replay flag, guard design | file: TestEvidence/rounds/U-KIT-PAGE/plan.md | ≤ 3 pages | done |
+| 2 | design | prints planned: open from origin / close back, 4 looks; return shows the page as left | file: TestEvidence/rounds/U-KIT-PAGE/plan.md | 1 section | done |
+| 3 | data | the state a page captures (fields, who owns each), and room for U-KIT-ITEM's fields | file: TestEvidence/rounds/U-KIT-PAGE/plan.md | 1 section | done |
 | 4 | editor | n/a: no Editor rows (the path is read-only in 1.2.6) | n/a: plan only | — | done |
 | 5 | settings | n/a: page memory is not settings | n/a: plan only | — | done |
 
