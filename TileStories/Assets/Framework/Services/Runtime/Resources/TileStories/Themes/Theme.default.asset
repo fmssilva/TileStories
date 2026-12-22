@@ -539,7 +539,7 @@ MonoBehaviour:
       note: 
     - name: --ts-balloon-string
       value:
-        value: 2
+        value: 3
         unit: 0
       role: 
       state: 2

@@ -1,6 +1,6 @@
-/* On tap's view (OnTapView): Premium's small panel (Fan-out: the picture to the edge, the words on its ramp at the foot, the row,
-   the raised Sub-row) and Playful's balloon bunch (the main balloon's words, the portrait balloon, the scroll). Its line's tones are
-   its look's: the panel's ink line, the bunch's balloon skin (OT-19/58). */
+/* On tap's view: Premium's small panel, Playful's balloon bunch.
+   The panel: picture to the edge, words on its ramp, the row, the raised Sub-row; the bunch: main balloon, portrait, scroll.
+   Its line's tones are its look's: the panel's ink line (OT-19/58), the bunch's one string in the strings' ink (22 Dez). */
 .ts-ontap--panel {
     --ts-wall-panel-line: var(--ts-ontap-line);
     --ts-wall-panel-halo: var(--ts-ontap-halo);
@@ -21,8 +21,8 @@
 .ts-ontap__kinds { margin: 0 8px 8px 8px; width: auto; }
 
 .ts-ontap--bunch {
-    --ts-wall-panel-line: var(--ts-mat-balloon);
-    --ts-wall-panel-halo: var(--ts-line-ink);
+    --ts-wall-panel-line: var(--ts-hand-ink);
+    --ts-wall-panel-halo: var(--ts-clear);
 }
 .ts-ontap__body { width: 224px; height: 212px; justify-content: center; align-items: center; }
 .ts-ontap--bunch .ts-ontap__words { padding: 8px 30px 34px 30px; align-items: center; }

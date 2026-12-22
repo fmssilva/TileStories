@@ -7,9 +7,9 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // On tap's view: the float a tap on a place opens, as a wall panel's content (Premium's small panel, Playful's balloon bunch).
-    // On tap as the world container's client (OT-31, WP-69, plan WC clients 1-2): a UI document the wall panel sizes, places, turns and
-    // ties to its marker; this view only fills it, from App tab pieces (OT-24): TsIconButton (ButtonStates: Guide the CTA, OT-12/C3; the
+    // On tap's view: the float a tap on a place opens.
+    // A wall panel's content (OT-31, WP-69): Premium's small panel or Playful's balloon bunch, from App tab pieces (OT-24).
+    // The bunch's main string is one line in the strings' ink, its width the --ts-balloon-string token (developer, 22 Dez).
     public sealed class OnTapView : VisualElement
     {
         public const string Block = "ts-ontap";
@@ -18,6 +18,7 @@ namespace TileStories.Wall
         public const float MinScale = 0.92f;
         public const float BunchMinScale = 0.78f;
         public const float LinePx = 2.9f;
+        public const string MainStringToken = "--ts-balloon-string";
         public const float PanelW = 280f, PictureTop = 118f;
         public const float FaceRadius = 16f;
         public const float BodyW = 224f, BodyH = 212f;
@@ -119,7 +120,7 @@ namespace TileStories.Wall
             panel.Laid += OnLaid;
             panel.HeldShape = Balloon ? TsHalo.Balloon : TsHalo.Box;
             panel.HeldRadius = FaceRadius;
-            panel.ContentLineWidth = Balloon ? LinePx : null;
+            panel.ContentLineWidth = Balloon ? MainString() : null;
             panel.HeldChanged += LightHeld;
             var cam = Camera.main;
             double maxPt = panel.Class?.Max != null && cam != null ? panel.Class.Max.Value.Px(Math.Min(ScreenFrame.Of(cam).W, ScreenFrame.Of(cam).H)) : double.MaxValue;
@@ -342,6 +343,8 @@ namespace TileStories.Wall
             return float.IsNaN(h) || h < 1f ? 27f : h / 2f;
         }
 
+        private float MainString() => ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(MainStringToken, out float w) ? w : 2f * LinePx;
+
         private void OnLaid(WallPanelView p)
         {
             if (p.DesignSize.x > 0 && p.Box.W > 0)
@@ -351,6 +354,7 @@ namespace TileStories.Wall
                 foreach (var k in Kinds.Kinds.Append(Kinds.Chevron.Button)) if (k != null && Math.Abs(k.HitFloor - floor) > 0.25f) k.HitFloor = floor;
             }
             if (!Balloon || _main == null) return;
+            p.ContentLineWidth = MainString();
             var at = Centre + new Vector2(0, BodyH / 2 + TieGap);
             var seen = p.LineSeen;
             if (seen != null && seen.Count >= 2 && p.DesignSize.x > 0)

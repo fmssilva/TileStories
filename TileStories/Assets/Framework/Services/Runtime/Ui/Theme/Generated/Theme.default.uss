@@ -168,7 +168,7 @@
     --ts-balloon-bead: 48px;
     --ts-balloon-caption: 260px;
     --ts-balloon-panel: 60%;
-    --ts-balloon-string: 2px;
+    --ts-balloon-string: 3px;
     --ts-icon-button-l: 52px;
     --ts-switch-width: 52px;
     --ts-switch-height: 32px;
@@ -1673,7 +1673,7 @@
     --ts-balloon-bead: 48px;
     --ts-balloon-caption: 260px;
     --ts-balloon-panel: 60%;
-    --ts-balloon-string: 2px;
+    --ts-balloon-string: 3px;
     --ts-icon-button-l: 52px;
     --ts-switch-width: 52px;
     --ts-switch-height: 32px;

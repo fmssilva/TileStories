@@ -182,6 +182,7 @@
 
 .ts-subrow__row > .ts-frame { display: none; }
 .ts-style-balloons .ts-subrow--panel > .ts-subrow__row > .ts-frame { display: flex; --hand: "box"; --hand-r: "--ts-subrow-row-radius"; }
+.ts-style-balloons .ts-subrow--panel.ts-subrow--layout-scroll > .ts-subrow__row > .ts-frame { display: none; }
 
 .ts-style-glass .ts-subrow__inner, .ts-style-balloons .ts-subrow__inner { margin-top: var(--ts-subrow-inner-gap); }
 .ts-style-glass .ts-subrow--head .ts-subrow__kind, .ts-style-balloons .ts-subrow--head .ts-subrow__kind { min-width: var(--ts-subrow-head-disc); margin: 0 var(--ts-subrow-head-gap) 0 0; padding-left: 0; padding-right: 0; }

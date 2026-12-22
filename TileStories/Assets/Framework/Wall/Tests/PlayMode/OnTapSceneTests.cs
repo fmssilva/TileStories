@@ -14,7 +14,7 @@ namespace TileStories.Tests
 {
     // On tap on the real LivingRoom scene, flat wall, four looks.
     // Premium small panel, Playful balloons, closed and with Media open; prints TestEvidence/Wall/OnTap_*.png.
-    // The Saved tape wears the tape pick (AT-250/251/269 supersede OT-131's red tape).
+    // Kit picks win: tapes (AT-250/251/269 over OT-131), kind discs (KIT-U4A over OT-106).
     [Category("Wall")]
     public class OnTapSceneTests : SearchSceneFixture
     {
@@ -206,8 +206,12 @@ namespace TileStories.Tests
                     var media = view.Ties[view.Buttons.ToList().IndexOf(view.Button(OnTapRule.MediaSlotKey))];
                     Assert.AreEqual(media.Centre.y - OnTapView.ScrollOverMedia, kinds.layout.y, 1f, "the scroll's top by Media");
                     Assert.GreaterOrEqual(_panel.Scale, scale0 * 0.99, "the bunch slid, kept its closed scale (" + _panel.Tier + ")");
-                    Assert.AreEqual(OnTapView.LinePx, _panel.ContentLineWidth ?? 0f, 1e-3f, "the main line at the strings' width");
-                    foreach (var t in view.Ties) Assert.AreEqual(OnTapView.LinePx, t.LineWidth, 1e-3f);
+                    float main = 0f;
+                    Assert.IsTrue(ThemeController.TryResolverFor(view, out var th) && th.TryPixels(OnTapView.MainStringToken, out main), "precondition: the main string's token");
+                    Assert.AreEqual(main, _panel.ContentLineWidth ?? 0f, 1e-3f, "the main string at its token's width");
+                    Assert.IsTrue(th.TryPixels(LineRule.OutlineWidth, out float tie), "precondition: the strings' token");
+                    foreach (var t in view.Ties) Assert.AreEqual(tie, t.LineWidth, 1e-3f, "the strings at the kit's outline width");
+                    Assert.GreaterOrEqual(_panel.ContentLineWidth ?? 0f, 1.8f * tie, "OT 22 Dez: the main string about twice the strings");
                 }
                 Object.Destroy(_panel.gameObject);
                 _panel = null;
@@ -265,8 +269,9 @@ namespace TileStories.Tests
                 Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(tie.TapeInk, Opaque(tie.TapeFace)), 4.5f, l + "OT-22: " + b.name + "'s tape words 4.5:1");
             }
             Assert.IsNotNull(_panel.Line, l + "precondition: the line");
-            Near(Tok(view, style == "premium" ? "--ts-ontap-line" : "--ts-mat-balloon"), _panel.Line.Core, l + "OT-19/58: the line's core");
-            Near(Tok(view, style == "premium" ? "--ts-ontap-halo" : "--ts-line-ink"), _panel.Line.Halo, l + "OT-19/58: the line's edge");
+            Near(Tok(view, style == "premium" ? "--ts-ontap-line" : "--ts-hand-ink"), _panel.Line.Core, l + (style == "premium" ? "OT-19/58" : "OT 22 Dez: the strings' ink") + ": the line's core");
+            if (style == "premium") Near(Tok(view, "--ts-ontap-halo"), _panel.Line.Halo, l + "OT-19/58: the line's edge");
+            else Assert.Less(_panel.Line.Halo.a, 0.01f, l + "OT 22 Dez: one simple line, no edge");
             Assert.LessOrEqual(WorldLineView.HaloPt, 2f, l + "OT-19: a fine edge");
             if (style == "playful")
             {
@@ -323,11 +328,10 @@ namespace TileStories.Tests
             }
             else
             {
-                Color ground = disc.resolvedStyle.backgroundColor, ink = disc.Q<TsIcon>().resolvedStyle.color;
-                Near(Tok(view, "--ts-el-role-media"), ground, l + "OT-106: the media disc");
-                Near(Tok(view, "--ts-el-role-media-ink"), ink, l + "OT-106: the icon in the media ink");
-                Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(ink, Opaque(ground)), 4.5f, l + "OT-106: 4.5:1");
-                if (mode == "dark") Assert.Greater(ButtonStateRule.Luminance(ink), ButtonStateRule.Luminance(ground), l + "OT-106: light icons on the darker pink");
+                Color ground = default, ink = disc.Q<TsIcon>().resolvedStyle.color;
+                Assert.IsTrue(TsSurface.LookOf(disc) is { } look && ThemeController.TryResolverFor(view, out var theme) && theme.TryColour(look.Face, out ground), l + "precondition: the kind wears a surface pick");
+                Assert.Greater(ground.a, 0.5f, l + "precondition: the kind's drawn face");
+                Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(ink, Opaque(ground)), 4.5f, l + "KIT-U4A light disc (supersedes OT-106's pink): the icon 4.5:1");
             }
         }
 
