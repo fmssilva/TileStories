@@ -19,7 +19,7 @@ Look: `domains/media/_media.md` §15 (mockup `screens/md-23-full-see-through.jpg
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | Full (commands shown, then hidden) and See through at 50 % in PL, PD, YL, YD, md-23 beside | img: proj_guides/domains/media/unity/md-15-full.jpg | 390 phone | open: missing proj_guides/domains/media/unity/md-15-full.jpg |
+| 1 | design | Full (commands shown, then hidden) and See through at 50 % in PL, PD, YL, YD, md-23 mockup (screens/md-23-full-see-through.jpg) beside | img: proj_guides/domains/media/unity/md-15-full.jpg | 390 phone | open: missing proj_guides/domains/media/unity/md-15-full.jpg |
 | 2 | code | the media Mini's ✕ stops the sound and removes the Mini | test: MediaItemPageSceneTests | green, with the two §15 tests | open: no results newer than the code in TestEvidence/rounds/U-MD-PROOFS-1 |
 | 3 | editor | n/a: no Editor change | n/a: proofs only |  | done |
 | 4 | data | n/a: no data change | n/a: proofs only |  | done |
