@@ -694,6 +694,8 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Dados:** nada novo
 - **Prova:** print ao lado deste; `GuideShowSceneTests`, `MiniSceneTests`
 
+**Decidido 22 Dez:** quando o Guia aponta (ligação) para uma imagem que tem ficha na Média, abre a página do item da Média, a única página de item; não a vista cheia do Cartão. Abre onde o visitante escolheu ver as coisas (Screen ou Wall, a escolha global): no ecrã, a página do item; na parede, a mesma página no mundo (`PagePlace.World`). O teste `ShowPathSceneTests.TheHand_TapsTheBarItem…` passa a esperar isto (ronda U-NAV-CRUMB).
+
 ### Notas
 
 ## 22. Sair com a média a tocar
