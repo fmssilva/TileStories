@@ -19,10 +19,10 @@ Cada ronda: o que faz, as secções e as imagens a abrir (com **ver aqui**), e o
 
 | # | Ronda | Secções | Faz | Prova no fim | Estado |
 |---|---|---|---|---|---|
-| 0 | (U-KIT-CLEAN · aba App) | — | nomes antigos fora, cores no kit, catálogo, botões sem etiqueta, contraste | folhas na página de revisão | a correr |
-| 1 | U-MD-B1 | §6, 7, 9, 11, 13 | ver abaixo | folhas (a) (b); md-06, 07, 09, 11, 13 | a seguir |
-| 2 | U-MD-A-BUILD | §1–5 | sem data no fim, fio do período, vídeo alto + áudio, decisões do §1–5, `feature_check.py` | md-01, 02, 03 | construída (folha `TestEvidence/rounds/U-MD-A-BUILD/blockA_sheet.jpg`) |
-| 3 | (U-SETTINGS · global) | — | um dono das escolhas do visitante | testes + Editor | por planear |
+| 0 | (U-KIT-CLEAN · aba App) | — | nomes antigos fora, cores no kit, catálogo, botões sem etiqueta, contraste | folhas na página de revisão | ✓ fechada (7c65b96) |
+| 1 | U-MD-B1 | §6, 7, 9, 11, 13 | ver abaixo | folhas (a) (b); md-06, 07, 09, 11, 13 | ✓ fechada 21 Dez (de3aed0; + B1-FIX: ponto escolhido = peça do kit `TsPointLayer`) |
+| 2 | U-MD-A-BUILD | §1–5 | sem data no fim, fio do período, vídeo alto + áudio, decisões do §1–5, `feature_check.py` | md-01, 02, 03 | ✓ fechada 22 Dez (9d91bff; folha `TestEvidence/rounds/U-MD-A-BUILD/blockA_sheet.jpg`; Q5 tamanho do ponto do período por decidir em `unity/md-02b.jpg`; §3 molduras nas teclas sem luz por decidir) |
+| 3 | (U-SETTINGS · global) | — | um dono das escolhas do visitante | testes + Editor | plano a correr (22 Dez) |
 | 4 | U-MD-B2 (mais tarde; antes precisa da maqueta da planta do 360, skill `design-study`) | §7, 8, 9, 10, 12, 13 | lembrar escolhas, «Continuar / Do início», capa e início, planta do 360; regiões no tempo no vídeo e na animação (marca na barra, realce enquanto dura: vinda da B1, linha 4b) | md-07 a md-10, md-13 | depois do 3 |
 | 5 | auditorias C → D → E | §14–17 · §18–19 · §20–25 | só leitura, como A e B | — | uma de cada vez |
 
