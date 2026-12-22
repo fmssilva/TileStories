@@ -22,6 +22,14 @@ Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` 
 | Por domínio | F15 world-container → v2 (`world-container/_world-container.md` §11), F16 → U-SETTINGS (`settings/_settings.md`), F17 WallTime, F18 Find, F19 Cartão (rondas de área) | nas rondas de cada domínio |
 
 ## Regras de todos os ecrãs
+- **Receita para planear uma página, uma funcionalidade ou um domínio** (22 Dez; vai em todos os pacotes):
+  1. **Esqueleto:** procura no `kit.md` o esqueleto (nível 5) que serve; a página é esse esqueleto + dados. Não serve → compõe um esqueleto novo no kit a partir das maiores peças, com tudo de origem: `PathPage` (abre do botão, fecha para ele, caminho, ‹, volta como deixaste), movimento pela porta `UiMotion.Of`, toques pelo `TsTap`, rolar pelo `TsScroll`; só depois o usa a página.
+  2. **Peças:** dentro do esqueleto, a maior peça do kit que serve (nível 4 antes de 3, 3 antes de 2); nunca a cópia de uma peça numa página. Falta uma peça → entra no kit primeiro, com a sua folha de opções.
+  3. **Aspeto:** só tokens; nenhuma cor, alfa ou tamanho na página; o grupo que só agrupa não pinta. Pormenores por decidir → folha de opções no Unity, não valores inventados.
+  4. **Mundo:** o que vai à parede ou ao mundo passa pelo contentor no mundo (`PlaceWorldGroup`, `group.Lay`, página do item em `PagePlace.World`).
+  5. **Escolhas do visitante:** chaves declaradas no `<Domínio>Registrations` e lidas pelo `AppSettings`; memória de página não é definição (vai no `PathPage`).
+  6. **Editor e dados:** cada escolha do autor tem a sua linha (skill `editor-rows`); dados no esquema de `places/<id>.json` / `app/*.json`.
+  7. **Prova:** prints nos 4 looks; as guardas (`kit_lint`, `token_lint`, `settings_lint`, `MotionGateGuardTests`, a guarda do mundo) verdes. O plano escreve uma linha por passo: «do esqueleto» / «feito aqui» / «n/a + porquê».
 - **Cinco níveis:** 1 superfícies · 2 linhas e luz · 3 elementos · 4 componentes · 5 páginas. Só os níveis 1 e 2 têm valores de aspeto; os outros escolhem (AT-272).
 - **Dourado** só em três sítios: CTA, Guia e a indicação do caminho para um lugar (AT-217). Exceções escritas: a moldura do escolhido (abaixo) e a festa do encaixe no Premium, selo + faíscas, 1 s (22 Dez).
 - **Acento** (o que está escolhido): azul nos dois claros; marfim `#E2D8C6` no Premium escuro; azul-céu `#93B5EE` no Playful escuro (AT-253).
