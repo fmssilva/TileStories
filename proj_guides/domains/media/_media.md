@@ -7,9 +7,9 @@ A galeria de um lugar, a página de cada item e as suas versões na parede.
 ## Estado por bloco
 | Bloco | Secções | Unity (linhas) | Próxima ronda |
 |---|---|---|---|
-| A · Galeria | §1–5 | 63 ✓ · 2 n/a (`feature_check.py media 1-5`) | feito em U-MD-A-BUILD (por fechar) |
+| A · Galeria | §1–5 | 63 ✓ · 2 n/a (`feature_check.py media 1-5`) | ✓ fechado (9d91bff) |
 | B · Item | §6–13 | 77 ✓ · 16 ~ · 17 ✗ · 1 n/a | planear a seguir ao A: escolhas do visitante (Settings), continuar/capa, planta do 360, cor por ponto |
-| C · Parede | §14–17 | por auditar | auditoria C |
+| C · Parede | §14–17 | auditoria a correr | U-MD-C-AUDIT |
 | D · Animate | §18–19 | por auditar | auditoria D (leva as luzes e a cor da família Animate do §12) |
 | E · Entradas e Guia | §20–25 | por auditar | auditoria E |
 | Parede inteira | §26 | por auditar | no fim do domínio |
@@ -22,9 +22,9 @@ Cada ronda: o que faz, as secções e as imagens a abrir (com **ver aqui**), e o
 | 0 | (U-KIT-CLEAN · aba App) | — | nomes antigos fora, cores no kit, catálogo, botões sem etiqueta, contraste | folhas na página de revisão | ✓ fechada (7c65b96) |
 | 1 | U-MD-B1 | §6, 7, 9, 11, 13 | ver abaixo | folhas (a) (b); md-06, 07, 09, 11, 13 | ✓ fechada 21 Dez (de3aed0; + B1-FIX: ponto escolhido = peça do kit `TsPointLayer`) |
 | 2 | U-MD-A-BUILD | §1–5 | sem data no fim, fio do período, vídeo alto + áudio, decisões do §1–5, `feature_check.py` | md-01, 02, 03 | ✓ fechada 22 Dez (9d91bff; folha `TestEvidence/rounds/U-MD-A-BUILD/blockA_sheet.jpg`; Q5 tamanho do ponto do período por decidir em `unity/md-02b.jpg`; §3 molduras nas teclas sem luz por decidir) |
-| 3 | (U-SETTINGS · global) | — | um dono das escolhas do visitante | testes + Editor | plano a correr (22 Dez) |
+| 3 | (U-SETTINGS · global) | — | um dono das escolhas do visitante | testes + Editor | plano feito (d9ecb05), espera o sim |
 | 4 | U-MD-B2 (mais tarde; antes precisa da maqueta da planta do 360, skill `design-study`) | §7, 8, 9, 10, 12, 13 | lembrar escolhas, «Continuar / Do início», capa e início, planta do 360; regiões no tempo no vídeo e na animação (marca na barra, realce enquanto dura: vinda da B1, linha 4b) | md-07 a md-10, md-13 | depois do 3 |
-| 5 | auditorias C → D → E | §14–17 · §18–19 · §20–25 | só leitura, como A e B | — | uma de cada vez |
+| 5 | auditorias C → D → E | §14–17 · §18–19 · §20–25 | só leitura, como A e B | — | C a correr (22 Dez), depois D, E |
 
 ### Ronda 1 · U-MD-B1 · bloco do item e pontos
 **Objetivo (estado final):** todas as páginas de item usam um bloco de item com **um só painel de vidro** (palco + comandos, sem painel intermédio, barra do item afundada, botões no vidro normal); os pontos têm cor por número e um efeito de selecionado; §6, 7, 9, 11, 13 ficam como as maquetas naquilo que «ver aqui» indica.
