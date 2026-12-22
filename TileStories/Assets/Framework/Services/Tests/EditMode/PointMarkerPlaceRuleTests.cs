@@ -45,6 +45,16 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void InView_ANumberBeyondTheShownPart_WaitsAtItsEdge()
+        {
+            var view = new Rect(480f, 0f, 390f, 844f);
+            Assert.AreEqual(new Vector2(480f + Half, 300f), PointMarkerPlaceRule.InView(new Vector2(200f, 300f), view, Half), "left of the view: at its left edge");
+            Assert.AreEqual(new Vector2(870f - Half, 300f), PointMarkerPlaceRule.InView(new Vector2(1150f, 300f), view, Half), "right of it: at its right edge");
+            Assert.AreEqual(new Vector2(600f, 300f), PointMarkerPlaceRule.InView(new Vector2(600f, 300f), view, Half), "inside: where it was");
+            Assert.AreEqual(new Vector2(5f, 5f), PointMarkerPlaceRule.InView(new Vector2(5f, 5f), new Rect(0f, 0f, float.NaN, 0f), Half), "no view yet: unchanged");
+        }
+
+        [Test]
         public void TheWholePicture_NoRoomOutside_TheMiddle()
         {
             var all = new Rect(0f, 0f, Picture.x, Picture.y);

@@ -10,9 +10,9 @@ using Stop = TileStories.Services.SheetStopRule.Stop;
 
 namespace TileStories.Media
 {
-    // The Media item page (md-09, MD-475..489), one per open item on the app's PageView: the kit Top bar on its Auto surface (M discs, the
-    // item's name over the path or its kind and date as the bar's subtitle), the plate with the piece and the base bar's slots, the panel and
-    // the Item bar; Full lays the picture over the page. Reads and writes the level's MediaItemState (never a copy).
+    // The Media item page (md-09, MD-475..489), one per open item.
+    // On the app's PageView: the kit Top bar (Auto surface, M discs, the name over the path; in Full the kind and date while no path shows),
+    // the plate with the piece and the base bar's slots, the panel and the Item bar; Full lays the picture over the page. Reads and writes the level's MediaItemState.
     public sealed class MediaItemPage
     {
         public const string Block = "md-page";
@@ -643,6 +643,7 @@ namespace TileStories.Media
             Commands.Form = IsFull ? TsCommandRows.One : Plate.Kind == "stage" ? TsCommandRows.Banded : TsCommandRows.Floors;
             if (Panorama != null && Record != null) Panel.ShowPoints(Record, State.Point, State.Open, PointsPicture, Link, PointsListed);
             Head.Surface = TsPanelBar.Auto;
+            View.Bar.Spare = IsFull ? LineOf() : "";
             Head.PictureReach = IsFull ? float.PositiveInfinity : float.NaN;
             if (IsFull) Head.BringToFront(); else Head.SendToBack();
             foreach (var s in Slots) if (s.name == "slot-" + CommonSlotsRule.Full || s.name == "slot-" + CommonSlotsRule.StepIn) s.Strong = IsFull;

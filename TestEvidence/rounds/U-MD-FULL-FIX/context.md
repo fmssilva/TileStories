@@ -1,10 +1,10 @@
 # Context: U-MD-FULL-FIX (generated: `python tools/ctx.py --round U-MD-FULL-FIX`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Media/Runtime/Page": "eb951063d0e3", "card:code:TileStories/Assets/Framework/Media/Runtime/Rules": "a750dac96aed", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components": "2c3ffce75b90", "card:ed:1.2.9": "13d0c6946fae", "card:kit parts": "9ebf99544557", "pack": "3368c11bd424", "proj_guides/domains/media/_media.md#15": "94c1a9319a96"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Media/Runtime/Page": "34abb917fed4", "card:code:TileStories/Assets/Framework/Media/Runtime/Rules": "a750dac96aed", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components": "2c3ffce75b90", "card:ed:1.2.9": "13d0c6946fae", "card:kit parts": "f54f8060afde", "pack": "3368c11bd424", "proj_guides/domains/media/_media.md#15": "94c1a9319a96"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/media/_media.md S15.
 - Owners named: 9; names that resolve to nothing: 0.
-- Bytes per card: L0 4937, rules 1456, L1 Media 4501, kit 3930, app-tab rules 2585, code:Framework/Services/Runtime/Ui/Components 548 CUT from 2495, code:Framework/Media/Runtime/Page 583 CUT from 1484, code:Framework/Media/Runtime/Rules 572, kit parts 1385, ed:1.2.9 403, kit parts in Paths 730 CUT from 2951, test fixtures 290 CUT from 1110
+- Bytes per card: L0 4937, rules 1456, L1 Media 4501, kit 3930, app-tab rules 2585, code:Framework/Services/Runtime/Ui/Components 548 CUT from 2495, code:Framework/Media/Runtime/Page 583 CUT from 1475, code:Framework/Media/Runtime/Rules 572, kit parts 1291, ed:1.2.9 403, kit parts in Paths 841 CUT from 2951, test fixtures 290 CUT from 1110
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -210,7 +210,7 @@ Media's pure rules (no Unity objects, EditMode-testable): playback, frames, comm
 # L2 design: the pack's kit parts (kit.md rows)
 
 - TsCommandRows: file ``Ui/Components/Page/TsCommandRows.cs`` . block .ts-commands
-- The Command rows: an item's two floors of commands (AT-208, MD-475/476): row 1 this item's (a sunk tier, also for one control: sized to it, or the full width with ...
+- The Command rows: an item's two floors of commands (AT-208, MD-475/476).
 - options: Form; Fill
 - demo pages: Level4, Pages, V12Page
 - TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
@@ -237,15 +237,17 @@ unity: AppMediaDocument (app/media.json, family app.media), MediaKitRule (Media/
 
 # L2 design: kit parts the Paths files use (77, most used first; reuse them, never copy)
 
-- TsText, TsSurface, TsChevron, TsNavBar, TsSheet, TsButton, TsPanel, TsTimeline, TsField, TsMediaFrame, TsVolume, TsIcon, TsProgress, TsMediaGrid, TsScroll, TsPointMarker, SubRowView, TsListRow, TsReadAlong, TsRoughFrame, TsNotice, TsPanelBar, TsSegmented, TsStatusDot (+53 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsText, TsSurface, TsChevron, TsNavBar, TsSheet, TsButton, TsPanel, TsTimeline, TsField, TsMediaFrame, TsVolume, TsIcon, TsPointMarker, TsProgress, TsMediaGrid, TsScroll, SubRowView, TsListRow, TsReadAlong, TsRoughFrame, TsNotice, TsPanelBar, TsSegmented, TsStatusDot (+53 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
 - A line of words in one type role, on its size token.
 - TsSurface: file ``Ui/Components/Surfaces/TsSurface.cs`` . block .ts-surface
-- (cut: 13 more lines over this card's 757 bytes; in full: `ctx.py --level L2 kit:<Part>`)
+- TsSurface: the App tab's surfaces.
+- TsChevron: file ``Ui/Components/Page/TsChevron.cs`` . block .ts-chevron
+- (cut: 11 more lines over this card's 851 bytes; in full: `ctx.py --level L2 kit:<Part>`)
 
 # L2 test fixtures of Media: print harnesses and helpers (reuse them, never copy)
 
 - MediaBestOfPrintsTests (AppShell), MediaPagePrints (AppShell), GalleryFixtures (Media), MediaB1Options (AppShell)
 - (cut: 4 more lines over this card's 600 bytes; in full: `ctx.py --level L2 code:<file>`)
 
-- Total 23124 bytes (budget 23456: one section 22000, each more 2500, + the rules block): 4 card(s) cut to fit, each says where its full card is
+- Total 23141 bytes (budget 23456: one section 22000, each more 2500, + the rules block): 4 card(s) cut to fit, each says where its full card is

@@ -103,7 +103,7 @@
 .ts-commands__slot, .ts-commands__gap { flex-grow: 0; flex-basis: auto; align-items: center; }
 .ts-commands__gap { width: var(--ts-commands-disc); }
 .ts-commands__progress { position: absolute; top: var(--ts-space-1); left: var(--ts-space-4); right: var(--ts-space-4); }
-.ts-commands--one { flex-direction: row; padding: 0; border-radius: var(--ts-radius-l); }
+.ts-commands--one { flex-direction: row; padding: var(--ts-space-2) var(--ts-space-3); border-top-left-radius: var(--ts-radius-xl); border-top-right-radius: var(--ts-radius-xl); border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
 .ts-commands.ts-commands--one > .ts-commands__floor { margin: 0; border-radius: 0; background-color: var(--ts-clear); }
 .ts-commands--one > .ts-commands__floor > .ts-volume { display: none; }
 .ts-commands--one > .ts-commands__floor--item { flex-grow: 0; flex-shrink: 0; }

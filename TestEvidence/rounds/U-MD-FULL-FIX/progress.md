@@ -1,0 +1,3 @@
+10:03 · headers ≤12 words; one refresh; PlayMode 11/11 again; md-15-full.jpg remade from the fresh prints; lock released · next hand back · proj_guides/domains/media/unity/md-15-full.jpg
+10:00 · PlayMode 11/11 (incl. new Full_ThePointsStayInTheView + Prints_S15Full), EditMode PointMarkerPlaceRuleTests 5/5; md-15-full.jpg remade and reviewed beside md-23; lock released · next round_check · proj_guides/domains/media/unity/md-15-full.jpg
+09:57 · (a)-(d) coded at kit owners (TsCommandRows capsule, TsPointLayer InView, TsTopBar Spare, One tier bare); compile 0 + lints green · next Unity refresh, tests, prints · -

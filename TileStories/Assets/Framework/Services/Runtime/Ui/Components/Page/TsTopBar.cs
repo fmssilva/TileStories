@@ -1,5 +1,5 @@
 // The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band.
-// The lead, the title over the path or a subtitle, up to 3 TopBarDisc glass trail discs (TsSurface.Top, AT-273), as tall as the row or the large title
+// The lead, the title over the path or a subtitle (Spare: a line only while no path shows), up to 3 TopBarDisc glass trail discs (TsSurface.Top, AT-273), as tall as the row or the large title
 // plus --ts-topbar-fade-tail (KIT-FIX); an optional search row (ComponentPicks.Search, a bare filter icon, up to 2 SearchDisc discs); pinned, it says so.
 using System;
 using System.Linq;
@@ -35,6 +35,7 @@ namespace TileStories.Services
         public IReadOnlyList<VisualElement> TrailParts => _trail;
 
         private readonly TsText _subtitle = new("", "caption") { name = "ts-topbar-subtitle", pickingMode = PickingMode.Ignore };
+        private readonly TsText _spare = new("", "caption") { name = "ts-topbar-spare", pickingMode = PickingMode.Ignore };
         private readonly TsText _large = new("", "display") { name = "ts-topbar-large", pickingMode = PickingMode.Ignore };
         private readonly TsText _heading = new("", "heading") { name = "ts-topbar-heading", pickingMode = PickingMode.Ignore };
         private readonly List<VisualElement> _trail = new();
@@ -84,6 +85,10 @@ namespace TileStories.Services
             _subtitle.AddToClassList(RootClass + "__subtitle");
             Head.Add(Title);
             Head.Add(Path);
+            _spare.AddToClassList(RootClass + "__subtitle");
+            Head.Add(_spare);
+            Path.Drawn += ShowSpare;
+            ShowSpare();
             Head.RegisterCallback<GeometryChangedEvent>(e => { if (Math.Abs(e.oldRect.width - e.newRect.width) > 0.5f) Path.Refresh(); });
             Bar.Add(Close);
             Bar.Add(Head);
@@ -198,8 +203,22 @@ namespace TileStories.Services
             {
                 _subtitle.Words = value ?? "";
                 PlaceLine();
+                ShowSpare();
             }
         }
+
+        public string Spare
+        {
+            get => _spare.Words;
+            set
+            {
+                _spare.Words = value ?? "";
+                ShowSpare();
+            }
+        }
+
+        private void ShowSpare() =>
+            _spare.style.display = _spare.Words != "" && Path.parent == Head && !Path.Shown ? DisplayStyle.Flex : DisplayStyle.None;
 
         private void PlaceLine()
         {

@@ -256,6 +256,32 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator Full_ThePointsStayInTheView_AndATapOnOneChoosesIt()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return Open("m_procession", false);
+                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("slot-full")));
+                yield return Frames(6);
+                var view = Page.Q("stage").worldBound;
+                foreach (var name in new[] { "point-1", "point-2" })
+                {
+                    var marker = Page.Q<TsPointMarker>(name);
+                    Assert.AreEqual(DisplayStyle.Flex, marker.resolvedStyle.display, name + " shows in Full");
+                    Assert.IsTrue(view.Contains(marker.worldBound.center), name + " inside the shown picture (" + marker.worldBound + " in " + view + ")");
+                }
+                Assert.IsTrue(TsSurface.Worn(Page.Q<TsCommandRows>("commands")), "Full's commands wear their own glass capsule");
+                Assert.IsFalse(TsSurface.Worn(Page.Q<TsCommandRows>("commands").ItemFloor), "the capsule is the one glass: its tier paints nothing");
+                Assert.AreNotEqual("", Page.Q<TsText>("ts-topbar-spare").Words, "no path: the bar's line is the kind and date");
+                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
+                yield return Frames(3);
+                Assert.AreEqual("d:d2", Media.State.Page.Point, "a point is tappable in Full");
+                Assert.IsTrue(Page.Q<TsPointMarker>("point-2").Chosen);
+                Assert.IsTrue(Page.ClassListContains(MediaItemPage.Block + "--full"), "and Full stays");
+            }
+        }
+
+        [UnityTest]
         public IEnumerator TheMediaMini_XStopsTheSound_AndRemovesTheMini()
         {
             using (new CardTestInput.FixedGameViewSize(390, 844))

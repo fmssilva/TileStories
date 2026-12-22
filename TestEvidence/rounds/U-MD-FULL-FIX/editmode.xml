@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-22 10:00:19Z" end-time="2026-12-22 10:00:20Z" duration="0.5797635">
+  <test-suite type="TestSuite" id="3195" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4914" result="Passed" start-time="2026-12-22 10:00:19Z" end-time="2026-12-22 10:00:20Z" duration="0.579764" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="3197" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="4868" result="Passed" start-time="2026-12-22 10:00:19Z" end-time="2026-12-22 10:00:20Z" duration="0.481362" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9620" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="8805" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4868" result="Passed" start-time="2026-12-22 10:00:19Z" end-time="2026-12-22 10:00:20Z" duration="0.376835" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="8807" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="4029" result="Passed" start-time="2026-12-22 10:00:19Z" end-time="2026-12-22 10:00:20Z" duration="0.281850" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="8808" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="4029" result="Passed" start-time="2026-12-22 10:00:19Z" end-time="2026-12-22 10:00:20Z" duration="0.187436" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="7333" name="PointMarkerPlaceRuleTests" fullname="TileStories.Editor.Tests.PointMarkerPlaceRuleTests" classname="TileStories.Editor.Tests.PointMarkerPlaceRuleTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-22 10:00:20Z" end-time="2026-12-22 10:00:20Z" duration="0.107496" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Services" />
+              </properties>
+              <test-case id="7335" name="Chosen_BesideTheFrame_RightFirst_ThenLeft_ThenAbove_ThenBelow" fullname="TileStories.Editor.Tests.PointMarkerPlaceRuleTests.Chosen_BesideTheFrame_RightFirst_ThenLeft_ThenAbove_ThenBelow" methodname="Chosen_BesideTheFrame_RightFirst_ThenLeft_ThenAbove_ThenBelow" classname="TileStories.Editor.Tests.PointMarkerPlaceRuleTests" runstate="Runnable" seed="768904362" result="Passed" start-time="2026-12-22 10:00:20Z" end-time="2026-12-22 10:00:20Z" duration="0.004664" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7336" name="Chosen_NeverOverTheFrame_AndAlwaysInside" fullname="TileStories.Editor.Tests.PointMarkerPlaceRuleTests.Chosen_NeverOverTheFrame_AndAlwaysInside" methodname="Chosen_NeverOverTheFrame_AndAlwaysInside" classname="TileStories.Editor.Tests.PointMarkerPlaceRuleTests" runstate="Runnable" seed="95814244" result="Passed" start-time="2026-12-22 10:00:20Z" end-time="2026-12-22 10:00:20Z" duration="0.000716" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7337" name="InView_ANumberBeyondTheShownPart_WaitsAtItsEdge" fullname="TileStories.Editor.Tests.PointMarkerPlaceRuleTests.InView_ANumberBeyondTheShownPart_WaitsAtItsEdge" methodname="InView_ANumberBeyondTheShownPart_WaitsAtItsEdge" classname="TileStories.Editor.Tests.PointMarkerPlaceRuleTests" runstate="Runnable" seed="840047486" result="Passed" start-time="2026-12-22 10:00:20Z" end-time="2026-12-22 10:00:20Z" duration="0.000544" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7334" name="NotChosen_TheMiddle_KeptInside" fullname="TileStories.Editor.Tests.PointMarkerPlaceRuleTests.NotChosen_TheMiddle_KeptInside" methodname="NotChosen_TheMiddle_KeptInside" classname="TileStories.Editor.Tests.PointMarkerPlaceRuleTests" runstate="Runnable" seed="598573866" result="Passed" start-time="2026-12-22 10:00:20Z" end-time="2026-12-22 10:00:20Z" duration="0.000264" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="7338" name="TheWholePicture_NoRoomOutside_TheMiddle" fullname="TileStories.Editor.Tests.PointMarkerPlaceRuleTests.TheWholePicture_NoRoomOutside_TheMiddle" methodname="TheWholePicture_NoRoomOutside_TheMiddle" classname="TileStories.Editor.Tests.PointMarkerPlaceRuleTests" runstate="Runnable" seed="1077420600" result="Passed" start-time="2026-12-22 10:00:20Z" end-time="2026-12-22 10:00:20Z" duration="0.000164" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,6 +1,6 @@
-﻿// The Command rows: an item's two floors of commands (AT-208, MD-475/476): row 1 this item's (a sunk tier, also for one control: sized to it, or the full width with Fill), row 2 the ones every item has.
-// KIT-U4A (AT-276/226): no divider, 132 high from --ts-commands-* sizes; U-MD-B1 a1: the body paints nothing (it sits on its panel's glass),
-// the item tier wears its level-4 pick (sunk), the base slots stand on the glass.
+﻿// The Command rows: an item's two floors of commands (AT-208, MD-475/476).
+// Row 1 this item's (a sunk tier, also for one control: sized to it, or the full width with Fill), row 2 the ones every item has. KIT-U4A: no divider, --ts-commands-* sizes;
+// U-MD-B1 a1: the body paints nothing (on its panel's glass), the item tier its level-4 pick (sunk); One (Full, md-23) is itself the one glass capsule, its tier bare.
 using System;
 using UnityEngine.UIElements;
 
@@ -19,6 +19,7 @@ namespace TileStories.Services
             AddToClassList(Block);
             Item = Floor("item");
             All = Floor("all");
+            ButtonStates.Hook(this, Capsule);
             Form = Floors;
         }
 
@@ -28,7 +29,14 @@ namespace TileStories.Services
         public VisualElement AllFloor => All.parent;
 
         [UxmlAttribute] public string Form { get => _form; set { _form = value == One ? One : Floors;
- TsParts.Modifier(this, Block, Forms, _form); } }
+ TsParts.Modifier(this, Block, Forms, _form); Capsule(); _well?.Invoke(); } }
+
+        private Action _well;
+
+        private void Capsule()
+        {
+            if (_form == One) TsSurface.Wear(this, ComponentPicks.Of(this, ComponentPicks.PagePanel), "l"); else TsSurface.Bare(this);
+        }
 
         public const string FillClass = Block + "--fill";
         [UxmlAttribute] public bool Fill { get => ClassListContains(FillClass); set => EnableInClassList(FillClass, value); }
@@ -41,7 +49,7 @@ namespace TileStories.Services
             {
                 Progress = new TsProgress("bar", value) { name = "progress" };
                 Progress.AddToClassList(Block + "__progress");
-                Insert(0, Progress);
+                Insert(IndexOf(ItemFloor), Progress);
             }
             Progress.Value = value;
             return Progress;
@@ -84,8 +92,9 @@ namespace TileStories.Services
                 {
                     int shown = Shown(row);
                     floor.EnableInClassList(Block + "__floor--lone", shown == 1);
-                    if (shown > 0) TsSurface.Wear(floor, ComponentPicks.Of(floor, ComponentPicks.CommandsItem), "m"); else TsSurface.Bare(floor);
+                    if (shown > 0 && _form != One) TsSurface.Wear(floor, ComponentPicks.Of(floor, ComponentPicks.CommandsItem), "m"); else TsSurface.Bare(floor);
                 }
+                _well = Well;
                 ButtonStates.Hook(floor, Well);
                 row.RegisterCallback<GeometryChangedEvent>(_ => Well());
             }
