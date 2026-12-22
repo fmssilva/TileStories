@@ -240,9 +240,9 @@ _6.9_M3_Wall_Kit/_compile_check/export_lab_world.js ~ regex para D.app.world
 ### Plano por rondas (por esta ordem)
 | # | Ronda | Faz | Prova no fim | Estado |
 |---|---|---|---|---|
-| 1 | U-WC2-PLAN (L, só plano; líder Opus) | junta este §11 + MD-188/189/195/226/227/233/234/250/270/276/321/325/332 + `_estudos.md` + Lab «Safe standing spots» num plano das 5 dimensões (design · código · Editor · dados · settings), com a hierarquia, os clientes e as demos | este doc, secções novas por peça | por lançar |
-| 2 | U-WC2-STUDY (skill `design-study`) | maquetas: página no mundo (igual para todos os tipos), ajudas de encaixe, «chega-te para trás / para o lado», parede perdida, fundo do ecrã inteiro, «impressora» | folha na página de revisão | depois da 1 |
-| 3+ | rondas de build | por fatias (motor primeiro: hierarquia + encaixe + parede perdida; depois a pele; depois os clientes) | prints 4 looks + testes | depois do teu OK à 2 |
+| 1 | U-WC2-PLAN (L, só plano; líder Opus) | junta este §11 + MD-188/189/195/226/227/233/234/250/270/276/321/325/332 + `_estudos.md` + Lab «Safe standing spots» num plano das 5 dimensões (design · código · Editor · dados · settings), com a hierarquia, os clientes e as demos | §12–§19 abaixo; opções e pesquisas em `TestEvidence/rounds/U-WC2-PLAN/plan.md` | **plano feito 22 Dez, espera o teu OK** (Q1–Q7 no §19) |
+| 2 | U-WC2-STUDY (skill `design-study`) | as 10 maquetas do §19 | folha na página de revisão | depois da 1 |
+| 3+ | rondas de build | por fatias, pela ordem do §19 (motor primeiro, depois a pele, depois os clientes) | prints 4 looks + testes | depois do teu OK à 2 |
 
 ### Decisões em vigor (as de antes, confirmadas, e as de 22 Dez)
 - **Hierarquia** (MD-188/189, rec. de 12 Dez, falta o teu OK na U-WC2-PLAN): parede no mundo › zonas › lugares (POIs) › peças (On tap, blocos, média pousada, Azu); cada pai decide que filhos se veem em cada estado (repouso, On tap, dentro, a pousar, parede a animar, perdida). O contentor de hoje (§1–10) passa a ser o nível «peça».
@@ -259,3 +259,67 @@ _6.9_M3_Wall_Kit/_compile_check/export_lab_world.js ~ regex para D.app.world
 - **Pontos dentro de um item** (22 Dez): ficam na peça do kit `TsPointLayer` (o ponto fora do recorte espera na borda e toca-se). Tratar o item como um mundo próprio com ajudas para o mover: **não** (complexidade sem ganho). Se for preciso, mais tarde: tocar num ponto na borda leva a imagem até ele (uma opção do `TsPointLayer`).
 - **Anel dourado do tipo «na parede» no Playful** (pergunta da FIX-C): decide-se aqui, com as peças da parede todas juntas.
 - **Mais tarde, por esta ordem** (22 Dez): Compose (é do Álbum, MD-78) e o jogo de encaixe (Jogos) só depois do contentor v2 estar feito.
+
+## 12. v2 · hierarquia e estados (U-WC2-PLAN, rec.)
+Numeração: o nó «In the world» é hoje **1.2.8** (o §4 e as MD velhas dizem 1.2.11). Opções e pesquisas: `TestEvidence/rounds/U-WC2-PLAN/plan.md` §1.
+- **Quatro níveis, cada pai decide os filhos com uma regra pura:** **Parede no mundo** (`WorldLayer`, existe: 1 passe por frame, faixa, níveis app/parede; ganha o estado da parede, o «inerte» e o orçamento) › **Zona** (`ZoneWorldGroup`: só dados e endereço `w:<zona>` até o 1.º cliente, Animate ou Histórias) › **Lugar no mundo** (`PlaceWorldGroup` + `PlaceGroupRule`, um por POI; o D8 «um painel por lugar» muda-se do `WallPanelView` para aqui) › **Peça** (o contentor de hoje: `WallPanelView` + adaptador; adaptadores novos `PictureQuadContent`, `Object3DContent`).
+- **Filhos do lugar** (MD-188): identidade (marcador + nome · região · modelo · animação; a «principal» escolhe-se no Editor) · On tap · as peças da página (cartão/About) · média pousada · lugar do Azu.
+- **Orçamento da parede** (MD-196): no máximo 1 Encaixar + 1 Sobrepor + 3 Flutuar + 1 Passar ao mesmo tempo; o mais velho volta à doca (`WorldBudgetRule`).
+- **Peças inertes** (22 Dez): `WorldLayer.Hold()` (contagem; quem mexe numa peça ou a está a pousar pede-o, larga-o no fim); enquanto houver um, os toques de `MarkerSelectable`, `MarkerClusterSelectable` e `WallShowTargets` não fazem nada. Nenhuma página o faz à mão.
+
+| Estado do lugar | Identidade | Região | On tap | Peças da página | Média pousada | Azu | Outros lugares |
+|---|---|---|---|---|---|---|---|
+| Repouso | ✓ | — | — | — | — | casa | ✓ |
+| On tap | ✓ escolhido | ✓ | ✓ | — | — | ao lado | cedem pela escada (WP-48) |
+| Dentro (página no mundo) | ✓ escolhido | ✓ | sai (D8) | ✓ | a do item | ao lado da peça | esbatidos |
+| A pousar | ✓ | contorno tracejado do sítio | — | doca | a chegar, com ajudas | olha para o sítio | inertes |
+| Parede a animar | escondida | — | — | doca | sobreposição | — | escondidos |
+| Fora ≥ 1 s / perdida | esvai 300 ms, ancorada | esvai | esvai | a doca fica | esvai; a relocalizar Encaixar → Flutuar (MD-210) | — | esvaem |
+| A mexer numa peça | inerte | — | — | — | — | — | inertes |
+
+## 13. v2 · ajudas de encaixe (dono: o contentor, nunca a Média nem os Jogos)
+- **`SnapAidRule`** (puro, `Wall/Runtime/Rules/World`): entra o quad do sítio projetado (`WorldShowFrameRule.Project`) e a faixa; sai **Guiar** (sítio fora do ecrã → guia de borda, `EdgeGuideRule`) · **Alvo** (contorno tracejado dourado + seta da peça ao sítio) · **Encaixado** (≥ 10 % da área do sítio à vista, MD-121) com um só evento `Snapped` → clarão + cantos (`TsShowFrame`) + toque leve + cue `snapped` + `CelebrateEffect`. Sem `w:` = Flutuar, sem ajudas (MD-250).
+- **Interruptores por cliente:** quem chama passa uma máscara `PlacingAids {outline, arrow, edge, autoSnap, snapArea, celebrate}`; por omissão tudo ligado (a visita). Os Jogos («Put it in place») só desligam partes por dificuldade; nunca fazem ajudas próprias.
+- **Verbos** (`WorldMediaRule`, MD-196/216): Encaixar no `w:` · Flutuar perto do lugar (profundidade 1-3) · Passar num caminho · Sobrepor sobre a peça encaixada.
+- **A imagem no seu sítio:** 4 cantos no plano da parede (cm) = um quad no mundo, sem homografia (`PictureQuadContent`); por omissão a caixa do `w:`.
+
+## 14. v2 · posição do visitante
+- **`StandingRule`** (puro, `Wall/Runtime/Rules/Session`, ao lado do `LookAwayRule`): entra a pose do telemóvel face à parede e o sítio ideal da peça; sai OK · «Step back» · «Come closer» · «A step to the left/right», com histerese (0,2 m) e espera de 1,5 s.
+- **Distância ideal por peça:** automática pelo tamanho, para a peça encher ~60 % da largura do ecrã: `d = largura / (2·tan(hfov/2)·0,6)` (4 m de largura → ~6 m; 1,4 m → ~2 m); o autor pode pôr a sua. O sítio ideal é preso aos **sítios seguros** da parede (Lab `D.wall.spots`, «Too close» 1 m); fora deles, o mais perto.
+- Uma pílula de cada vez sob a linha de cima (`TsNotice`), nunca por cima de uma frase do Azu; o Azu pode dizê-la antes de um passo do tour (Lab).
+
+## 15. v2 · vista da parede, See through, fundo do ecrã inteiro
+- **`WallViewRule`** (puro, sobre `ArSessionRule` + `LookAwayRule`): Na parede · Ao lado (guia de borda) · Fora ≥ 1 s (as peças esvaem-se 300 ms, ancoradas; a doca fica) · Fora ≥ 4 s = a pergunta do MD-234 · Perdida (mesmo caminho, «Point at the wall to find it again») · A relocalizar (Encaixar mostra-se Flutuar até ao próximo sucesso, 300 ms). **`OffWallFlow`** (Wall) aplica-o ao `PlaceWorldGroup` e pede a pergunta ao `ArPopHost`: um `TsNotice` com 2 ações [See it on screen] (tonal) · [Continue on the wall] (principal); espera o fim da frase do Azu; Continue = não volta neste lugar nesta visita. Nunca salta sozinho.
+- **See through** (só Encaixar: foto, então e agora, animação): ao vivo = a própria peça no seu sítio na parede, translúcida sobre a câmara; offline = a foto da parede recortada pelos mesmos 4 cantos por trás da moldura. Um só dado (os cantos) serve os dois.
+- **Fundo do ecrã inteiro** quando a imagem encolhe: rec. (b) transparente com a câmara e os marcadores inertes ao vivo, (a) a própria imagem desfocada offline (MD-321); decide-se na folha da U-WC2-STUDY.
+
+## 16. v2 · voo, impressora e a página no mundo
+- **`WorldFlyRule`** (puro, MD-329): retângulo de origem no ecrã → pose na parede ao longo de t; 300 ms (interruptor), 400 ms (item a item), 450 ms (impressora), rasto; uma correção do rastreio a meio move o alvo; Reduzir movimento = aparece no sítio.
+- **`WorldPrintRule`** (puro, MD-195/325): posições das imagens no texto rolado → sai · a voar · pousada · volta; usa o orçamento (≤ 3 a flutuar). Clientes: o About (Cartão) e a Média.
+- **Página no mundo = o esqueleto do item (U-KIT-ITEM) em `PagePlace.World`** (MD-226/229/249): o bloco do item passa a peça (verbo do tipo); a aba de comandos debaixo da peça (rec.: uma opção `Form` do `TsCommandRows`, não uma peça nova); a doca = o mesmo painel de descrição com os 2 ímanes; «Full» = o estado de ecrã inteiro da mesma página, sair repõe o mundo como estava. O cliente só entrega dados.
+
+## 17. v2 · Editor do developer (fácil: zero trabalho por omissão, ≤ 3 cliques para mudar)
+- **5.1 › um registo › In the world** (existe: verbo): + *Its place on the wall* (escolher `w:` + «Draw on the wall photo»: arrastar = retângulo, as pegas = 4 cantos livres, vazio = a caixa do `w:`; «Show in Scene») · *Anchor* do 3D (posição, rodar, levantar; com `size_m`, `stands`) · *Best seen from* («Auto ≈ 5,8 m» a cinzento ou valor próprio; «Stand here» põe a câmara do Editor lá) · ▶.
+- **0.5 Scene view › Handles** (existe): + cantos de uma média, âncora de um modelo, sítios de pé (espelham as linhas; um arrasto = um Desfazer).
+- **1.2.8 In the world** (existe) + grupos: Place states (só leitura) · Placing hints · Off the wall · Flight · At once · Visitor position · Full background · Media in the world (só leitura); cada grupo com ▶ para a sua cena de demo. **2.5** = os mesmos campos vazios.
+- **3.1.3 Standing** (sítios seguros, Too close, sítio do espetáculo) · **3.3.2** + «Main on the wall» (MD-188) · **3.3.5** as peças do lugar · **8.2 Terms** as palavras novas · **9** avisos (Encaixar sem sítio; sítio ideal fora dos sítios seguros).
+- **Demos na tab App:** um palco de dev no Panorama impresso (`IWallDemoStages`, como o LOD demo), uma cena por estado; o ▶ das linhas da 1.2.8 abre-a. Simples mas realistas: são as mesmas regras e peças que os clientes chamam.
+
+## 18. v2 · dados e settings
+- **app** `app/world.json` (+ `placing`, `off_wall`, `fly`, `budget`, `standing`, `full_bg`) › **parede** `world.json` (alteração, mesma forma) + `wall.json › standing {spots, too_close_m, show_spot}` › **zona** `zones/<id>.json › world` (reservado) › **lugar** `places/<id>.json › world.identity` › **peça** `MediaWorld` (existe) + `corners[4]`, `stand_m`; `MediaModel` + `anchor` › **jogo** `games/<id>.json › aids` (mais tarde) › **visitante** só sessão (`WallPanelState`, peças pousadas, `off_wall.continued[lugar]`).
+- **Settings** (grupo 3 «A parede»; espera a U-SET1): uma chave nova `wall.hints` (bool, ligada; contorno, seta e pílulas de posição); `wall.pointers` (existe no plano) liga o guia de borda. Lidas: `motion.reduce`, `sound.vibration`, `sound.cues`, `media.place`. Não são chaves: o encaixe, a pergunta, o «Continue» por lugar (memória), as ajudas de um jogo, a distância ideal.
+
+## 19. v2 · rondas por ordem (motor primeiro; cada uma ≤ 6 linhas de aceitação)
+| # | Ronda | Faz | Aceitação (resumo) | Depende de |
+|---|---|---|---|---|
+| 1 | U-WC2-STUDY | 10 maquetas: estados do lugar · chegada com ajudas · página no mundo × 6 tipos · posição do visitante · parede perdida · fundo do Full (a/b) · impressora · parede inerte · anel Playful · Editor (5.1, 1.2.8, 3.1.3) | folha 4 looks na página de revisão | o teu OK a este plano |
+| 2 | U-WC2-1 · hierarquia | `PlaceWorldGroup` + `PlaceGroupRule`, `WorldLayer.Hold`, `WorldBudgetRule`; D8 muda-se; palco de demo + 1.ª cena | regra por estado (EditMode) · inerte (PlayMode, toque real) · orçamento · `WallPanelSceneTests`/`OnTapSceneTests` verdes · print da cena | 1 |
+| 3 | U-WC2-2 · pousar | `SnapAidRule`, `WorldMediaRule`, `PictureQuadContent`, `Snapped` → cantos + cue + vitória; `app/world.json › placing`; linhas 1.2.8 | 10 % (EditMode) · máscara de ajudas · encaixe com toque real · quebra plantada «1.º canto» vista a vermelho · linhas | 2 |
+| 4 | U-WC2-3 · vista da parede | `WallViewRule`, `OffWallFlow`, a pergunta no `ArPopHost`, relocalizar; `off_wall`; 8.2 Terms | tempos 1 s/4 s · uma vez por lugar · espera o Azu · nunca salta · prints | 2 |
+| 5 | U-WC2-4 · voo e impressora | `WorldFlyRule`, `WorldPrintRule`; `fly` | durações e Reduzir movimento · ≤ 3 · rolar para trás devolve · tira de 3 quadros | 3 |
+| 6 | U-WC2-5 · posição | `StandingRule`, `wall.json › standing`, pílula; chave `wall.hints` | auto 4 m → ~6 m · histerese · uma pílula de cada vez · 3.1.3 | 2, U-SET1 |
+| 7 | U-WC2-6 · Editor | cantos na foto da parede + pegas no Scene view, âncora 3D, «Best seen from» + «Stand here», 1.2.8 ▶ | 1 clique real por tipo de linha · um arrasto = um Desfazer · prints | 3, 6 |
+| 8 | U-WC2-7 · pele | as escolhas da folha da STUDY: contorno/seta, pílula, pergunta, fundo do Full, aspeto inerte, anel Playful | folha mockup \| Unity nos 4 looks | 1, 3-6 |
+| 9+ | clientes | U-MD10 (página no mundo, com U-KIT-ITEM) · U-MD11 (impressora, ligações) · On tap e cartão no `PlaceWorldGroup` · Azu (Guia) · 3D; depois Jogos («Put it in place») e Compose | nos seus domínios | 2-8 |
+
+**Perguntas (sigo a rec. até dizeres):** Q1 hierarquia de 4 níveis com a zona só em dados por agora (rec. sim) · Q2 uma só chave `wall.hints` (rec. uma) · Q3 marcadores inertes: iguais, só sem toque (rec.) ou esbatidos → STUDY · Q4 aba debaixo da peça = opção do `TsCommandRows` (rec.) em vez do `TsOrnament` novo do MD-251 · Q5 fundo do Full (b) ao vivo, (a) offline → STUDY · Q6 anel «na parede» no Playful em acento, não dourado (rec.) → STUDY · Q7 demos num palco de dev no Panorama impresso, aberto pelo ▶ da 1.2.8 (rec.) e não na galeria de componentes.
