@@ -21,11 +21,18 @@ List every reader/writer of the camera zoom with file:line, what it does, and ke
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | no zoom pill on the AR camera page, 4 looks | img: TestEvidence/rounds/U-AR-NOZOOM/nozoom.jpg | the «2×» pill gone, nothing else moved | open |
-| 2 | code | a pinch on the camera does not change the field of view; standing distance uses the lens; no reader of the removed zoom left | test: StandingRuleTests, StandingSceneTests, ArScreenSceneTests + the fixtures the plan lists | green | open |
-| 3 | editor | Editor rows/notices about camera zoom removed or updated | test: EditorRowBindingTests | green | open |
-| 4 | data | settings/data keys for zoom removed with their readers, or n/a | run: python tools/settings_lint.py | 0 | open |
-| 5 | settings | as 4 | n/a: covered by 4 | | open |
+| 1 | design | no zoom pill on the AR camera page, 4 looks | img: TestEvidence/rounds/U-AR-NOZOOM/nozoom.jpg | the «2×» pill gone, nothing else moved | done |
+| 2 | code | a pinch on the camera does not change the field of view; standing distance uses the lens; no reader of the removed zoom left | test: StandingRuleTests, StandingSceneTests, ArScreenSceneTests, PoiCardTapZoomTests, WallArSessionSceneTests | green | done |
+| 3 | editor | Editor rows/notices about camera zoom removed or updated | test: EditorRowBindingTests | green | done |
+| 4 | data | settings/data keys for zoom removed with their readers, or n/a | run: python tools/settings_lint.py | 0 | done |
+| 5 | settings | as 4 | n/a: covered by 4 |  | done |
 
 ## Go (Architect, 23 Dez)
 Plan `TestEvidence/rounds/U-AR-NOZOOM/plan.md` accepted. Q1 Zoom on Select goes too (camera zoom writer). Q2 the flat wall (offline photo) keeps its own pinch zoom in `FlatWallView` (1…6×, no double tap, no pill) — a different feature from the camera zoom. Q3 Paths widened (notes tsv, kit_lint baseline). Q4 update the `_2.4` Marker LOD spec §9-10 too (in Paths) and `_world-container.md` gesture table + row 6a2 size M. Q5 keep the `PoiCardTapZoomTests` name.
+
+## Baselines kept (worker)
+Baseline: kept TileStories/Assets/Framework/AppShell/Tests/PlayMode/CardTopFormatsSceneTests.cs — only its zoom line changed; the topbar token names belong to the top bar round (U-TOPBAR)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardHost.cs — only the tap-outside wiring changed; back key, motion read and hand scroll are U-CL-CARD-1's
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.cs — only the pending-close asserts changed; the gap token names are the card's token owner's
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/WorldBarGuardTests.cs — only the zoom-control branch went; the glass and bar names are what the guard itself checks
+Baseline: kept TileStories/Assets/Framework/Wall/Tests/PlayMode/OnTapSceneTests.cs — only the pill block changed; the On tap token names are the On tap look owner's

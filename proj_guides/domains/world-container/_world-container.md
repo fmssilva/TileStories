@@ -335,7 +335,7 @@ Este é o plano único: junta §11-§18, §20-§20e (o mais novo ganha) e as rec
 | U-WC2-4 voo, impressora, barra (M) | 29274be | `WorldFlyRule`, `WorldPrintRule`, `TsCommandRows` Form World, `WorldRow.Dock`, ‹ e sair da página devolvem à doca |
 | U-WC2-5 posição (M) | f543671 | `StandingRule/Flow` (campo de visão real), pílula «Move this way» 1×/30 s, Too close, 3.1.3 / 1.2.8 / 5.1 Auto; galeria = uma entrada Snap; o chevron 2D da pessoa sai na 8i |
 | U-WC2-8a festa ao reencaixar + barra (S) | 4437b5b | arrastar uma encaixada para fora, `Party` Full/Soft/None, barra dobra aos 4 s (`Folded`) |
-| U-AR-NOZOOM (M) | a terminar (go d6f086a) | zoom da câmara e Zoom on Select saem; a parede plana guarda a pinça da foto 1-6× |
+| U-AR-NOZOOM (M) | ebd0c55 | zoom da câmara e Zoom on Select saem; a parede plana guarda a pinça da foto 1-6× (a sua lente e a distância do LOD seguem a pinça) |
 
 ### Por fazer, por esta ordem
 **R1 · U-WC2-8b · direção verdadeira + área livre da câmara (M) · depois da U-AR-NOZOOM**
