@@ -1,8 +1,8 @@
 # U-WC2-2 · world-container · placing: one aids sequence + each place state's look
 Size: L
-Stage: plan (the developer, 22 Dec: «depois de refinar o plano podes implementar» — the Architect checks the plan and gives the go; look details stay for U-WC2-7)
+Stage: build (go 23 Dec after the plan TestEvidence/rounds/U-WC2-2/plan.md; the developer, 22 Dec: «depois de refinar o plano podes implementar» — the Architect checks the plan and gives the go; look details stay for U-WC2-7)
 Base: 5e0bd4c
-Paths: TileStories/Assets/Framework/Wall/**; TileStories/Assets/Framework/Media/Runtime/**; TileStories/Assets/Framework/Services/Runtime/**; TileStories/Assets/Framework/Services/Editor/Theme/ThemeTableImport.cs; TileStories/Assets/Framework/Services/Tests/**; TileStories/Assets/Framework/PoiEditor/Editor/**; TileStories/Assets/Framework/PoiEditor/Resources/**; TileStories/Assets/Framework/TestKit/**; TileStories/Assets/StreamingAssets/**/app/world.json; tools/kit_lint.baseline; tools/token_lint.baseline; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/valores.md; proj_guides/domains/world-container/_world-container.md; TestEvidence/rounds/U-WC2-2/*
+Paths: TileStories/Assets/Framework/Wall/**; TileStories/Assets/Framework/Media/Runtime/**; TileStories/Assets/Framework/Services/Runtime/**; TileStories/Assets/Framework/Services/Editor/Theme/ThemeTableImport.cs; TileStories/Assets/Framework/Services/Tests/**; TileStories/Assets/Framework/PoiEditor/Editor/**; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/Media/Editor/MediaRecordRows.cs; proj_guides/domains/settings/keys.md; TileStories/Assets/Framework/TestKit/**; TileStories/Assets/StreamingAssets/**/app/world.json; tools/kit_lint.baseline; tools/token_lint.baseline; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/valores.md; proj_guides/domains/world-container/_world-container.md; TestEvidence/rounds/U-WC2-2/*
 Model: Opus, medium
 
 Goal: a piece leaves the dock and reaches its spot on the wall by one aids sequence owned by the world container (fly → outline + arrow when the visitor carries it → one overlap snap → frame + cue + haptic + celebrate); a spot off screen puts the piece at the nearest side with the phone chevron. Each of the 7 place states looks different through the group's `PlaceView`. Games and Compose only change the overlap value and switch aids off.
@@ -23,6 +23,8 @@ Look: `domains/world-container/_world-container.md` §19 row 3, §20, §20b; bui
 - Owners: kit options on `TsShowFrame` (look `target`), `TsComet` (Ribbon), `EdgeIndicatorView` (Icon/Pair/Anchor); rules `SnapAidRule`, `WorldMediaRule`, `PlacingAids`; entry `group.Lay`; Editor 1.2.8 › Placing hints (+ ▶ to the Panorama demo stage), 5.1 › In the world › «Its place on the wall» picks `w:`; data `app/world.json › placing {snap_overlap}` (wall override same shape); settings keys `wall.hints`, `wall.pointers` (registry, U-SET1), read `motion.reduce`, `sound.cues`, `sound.vibration`.
 - Navigation: placing is a state of the item page, never a path row; ‹ returns the piece to the dock.
 - Restrictions: Unity one owner; Unity open → never checkout; never touch others' files (CardMenuOverlay.cs, NavBarRuleTests.cs, PoiEditor tests listed as modified in git status); size limits are warnings; follow the «Regras de todos os ecrãs» recipe in `_app-tab.md`.
+
+- Plan answers (Architect, 23 Dec): Q-1 the 3 paths added; Q-2 demos on the same stage as U-WC2-1 (`WorldStatesDemo`, LivingRoom flat wall); Q-3 `EdgeIndicatorView` Pair in U-WC2-5; Q-4 no «In place» pill this round; Q-5 measure `TsHalo` first, a new `TsHalo` option is allowed if none reaches 3:1 (an option on an existing part, not a new part); Q-6 token `--ts-comet-ribbon-alpha` 0.6 yes.
 
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
