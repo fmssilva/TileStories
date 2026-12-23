@@ -1,7 +1,7 @@
 # U-KIT-HAPTIC · app-tab kit · vibration without sound
 Size: S
 Stage: build
-Base: HEAD after U-WC2-8b closes
+Base: ea355db
 Paths: TileStories/Assets/Framework/Services/Runtime/Ui/Cues/*; TileStories/Assets/Framework/Services/Tests/EditMode/*Cue*; TileStories/Assets/Framework/Wall/Runtime/Panel/World/PlacingAidsView.cs; tools/kit_lint.baseline; proj_guides/domains/app-tab/kit.md
 Model: Sonnet + medium
 
@@ -19,9 +19,9 @@ Look: `domains/app-tab/_app-tab.md` row U-KIT-HAPTIC; plan `TestEvidence/rounds/
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | n/a: no look | n/a: no look | — | open |
-| 2 | code | `Haptic(cue, kind)` vibrates with the same switches, strength and de-dup as `Play`; vibration off → nothing; sound never plays | test: UiCueTests | green | open |
-| 3 | code | the soft party vibrates through `UiCueService.Haptic`; no hand call to `UiCueRule.Decide`/`Haptics.Play` left outside the cue service | run: python tools/kit_lint.py | ok | open |
-| 4 | editor | n/a: cue rows exist (1.4) | n/a: cue rows exist | — | open |
-| 5 | data | n/a: no data | n/a: no data | — | open |
-| 6 | settings | existing `sound.vibration` gates it | test: UiCueTests | green | open |
+| 1 | design | n/a: no look, a vibration only | n/a: no look, a vibration only | — | done |
+| 2 | code | `Haptic(cue, kind)` vibrates with the same switches, strength and de-dup as `Play`; vibration off → nothing; sound never plays | test: UiCueTests | green | done |
+| 3 | code | the soft party vibrates through `UiCueService.Haptic`; no hand call to `UiCueRule.Decide`/`Haptics.Play` left outside the cue service | run: python tools/kit_lint.py | ok | done |
+| 4 | editor | n/a: cue rows exist (1.4) | n/a: cue rows exist | — | done |
+| 5 | data | n/a: no data, no new key | n/a: no data, no new key | — | done |
+| 6 | settings | existing `sound.vibration` gates it | test: UiCueTests | green | done |

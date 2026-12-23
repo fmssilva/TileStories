@@ -126,8 +126,7 @@ namespace TileStories.Wall
             {
                 SoftCelebrations++;
                 UiEffects.Attention(Frame);
-                var tick = UiCueRule.Decide(UiCueService.Settings, UiCueRule.Snapped, false, UiCueService.VibrationOn, null, HapticKind.Light);
-                if (tick.Haptic != HapticKind.None) UiCueService.Haptics.Play(tick.Haptic, tick.Level * AppSettings.Service.Float(ServicesSettings.HapticStrength));
+                UiCueService.Haptic(UiCueRule.Snapped, HapticKind.Light);
                 return;
             }
             Celebrations++;

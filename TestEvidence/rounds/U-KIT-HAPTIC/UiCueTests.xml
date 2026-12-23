@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="9" result="Passed" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-23 17:23:42Z" end-time="2026-12-23 17:23:43Z" duration="0.6971364">
+  <test-suite type="TestSuite" id="1000" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4951" result="Passed" start-time="2026-12-23 17:23:42Z" end-time="2026-12-23 17:23:43Z" duration="0.697136" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1002" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="4905" result="Passed" start-time="2026-12-23 17:23:42Z" end-time="2026-12-23 17:23:43Z" duration="0.652502" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24360" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="6662" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="4905" result="Passed" start-time="2026-12-23 17:23:42Z" end-time="2026-12-23 17:23:43Z" duration="0.599889" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="6664" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="4106" result="Passed" start-time="2026-12-23 17:23:43Z" end-time="2026-12-23 17:23:43Z" duration="0.093915" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="6665" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="4106" result="Passed" start-time="2026-12-23 17:23:43Z" end-time="2026-12-23 17:23:43Z" duration="0.064473" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="5501" name="UiCueTests" fullname="TileStories.Editor.Tests.UiCueTests" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-23 17:23:43Z" end-time="2026-12-23 17:23:43Z" duration="0.061800" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Services" />
+              </properties>
+              <test-case id="5505" name="ASavedListWithoutTheNewCues_StillPlaysThem_FromTheDefaults_AndStaysAsItWas" fullname="TileStories.Editor.Tests.UiCueTests.ASavedListWithoutTheNewCues_StillPlaysThem_FromTheDefaults_AndStaysAsItWas" methodname="ASavedListWithoutTheNewCues_StillPlaysThem_FromTheDefaults_AndStaysAsItWas" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="635718471" result="Passed" start-time="2026-12-23 17:23:43Z" end-time="2026-12-23 17:23:43Z" duration="0.028608" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5510" name="EveryDefaultSound_HasItsClip" fullname="TileStories.Editor.Tests.UiCueTests.EveryDefaultSound_HasItsClip" methodname="EveryDefaultSound_HasItsClip" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="102597224" result="Passed" start-time="2026-12-23 17:23:43Z" end-time="2026-12-23 17:23:43Z" duration="0.006711" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5507" name="Haptic_NeedsTheAppsHaptics_TheVisitorsVibration_AndAPattern_AtTheStrength" fullname="TileStories.Editor.Tests.UiCueTests.Haptic_NeedsTheAppsHaptics_TheVisitorsVibration_AndAPattern_AtTheStrength" methodname="Haptic_NeedsTheAppsHaptics_TheVisitorsVibration_AndAPattern_AtTheStrength" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="1931222556" result="Passed" start-time="2026-12-23 17:23:43Z" end-time="2026-12-23 17:23:43Z" duration="0.002717" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5509" name="Haptic_VibratesAlone_WithPlaysSwitchesStrengthAndOneMoment_NeverASound" fullname="TileStories.Editor.Tests.UiCueTests.Haptic_VibratesAlone_WithPlaysSwitchesStrengthAndOneMoment_NeverASound" methodname="Haptic_VibratesAlone_WithPlaysSwitchesStrengthAndOneMoment_NeverASound" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="414830896" result="Passed" start-time="2026-12-23 17:23:43Z" end-time="2026-12-23 17:23:43Z" duration="0.003779" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5508" name="Service_PlaysTheHapticThroughThePort_KeepsTheVisitorsSwitches_AndOnePressIsOneMoment" fullname="TileStories.Editor.Tests.UiCueTests.Service_PlaysTheHapticThroughThePort_KeepsTheVisitorsSwitches_AndOnePressIsOneMoment" methodname="Service_PlaysTheHapticThroughThePort_KeepsTheVisitorsSwitches_AndOnePressIsOneMoment" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="586632515" result="Passed" start-time="2026-12-23 17:23:43Z" end-time="2026-12-23 17:23:43Z" duration="0.000785" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5506" name="Sound_NeedsTheAppsSounds_TheVisitorsSounds_TheCueOn_AndAVolume" fullname="TileStories.Editor.Tests.UiCueTests.Sound_NeedsTheAppsSounds_TheVisitorsSounds_TheCueOn_AndAVolume" methodname="Sound_NeedsTheAppsSounds_TheVisitorsSounds_TheCueOn_AndAVolume" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="1464747514" result="Passed" start-time="2026-12-23 17:23:43Z" end-time="2026-12-23 17:23:43Z" duration="0.001370" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5502" name="TheDefaults_AreTheLabsSixAndTheTwoSnapCues_InTheEditorsOrder_QuietByDefault" fullname="TileStories.Editor.Tests.UiCueTests.TheDefaults_AreTheLabsSixAndTheTwoSnapCues_InTheEditorsOrder_QuietByDefault" methodname="TheDefaults_AreTheLabsSixAndTheTwoSnapCues_InTheEditorsOrder_QuietByDefault" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="1505452048" result="Passed" start-time="2026-12-23 17:23:43Z" end-time="2026-12-23 17:23:43Z" duration="0.001113" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5503" name="TheSelectionTick_IsItsOwnQuieterCue_AndAnOldDesignStillPlaysIt" fullname="TileStories.Editor.Tests.UiCueTests.TheSelectionTick_IsItsOwnQuieterCue_AndAnOldDesignStillPlaysIt" methodname="TheSelectionTick_IsItsOwnQuieterCue_AndAnOldDesignStillPlaysIt" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="609250650" result="Passed" start-time="2026-12-23 17:23:43Z" end-time="2026-12-23 17:23:43Z" duration="0.001086" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5504" name="TheSnapCues_AreTheSoftChimeAtSixtyPercent_AndAHintWithNoSound" fullname="TileStories.Editor.Tests.UiCueTests.TheSnapCues_AreTheSoftChimeAtSixtyPercent_AndAHintWithNoSound" methodname="TheSnapCues_AreTheSoftChimeAtSixtyPercent_AndAHintWithNoSound" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="748756347" result="Passed" start-time="2026-12-23 17:23:43Z" end-time="2026-12-23 17:23:43Z" duration="0.001099" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

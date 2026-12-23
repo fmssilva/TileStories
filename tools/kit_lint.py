@@ -30,7 +30,8 @@ Checks (each a section in the output):
                         Also the Back key read by hand (KeyCode.Escape, escapeKey, OwnsBackKey, .GoBack() outside the same owners)
   11 raw controls      U-KIT-GUARD2 (22 Dec), 11-14 over every runtime C# file, comments and strings blanked, the owner's files exempt by path:
                         new Button/Toggle/Slider/TextField/ScrollView/Clickable, RegisterCallback<ClickEvent>, a lone <PointerUpEvent> (no
-                        move tracked = a tap) outside the kit (Services/Runtime/Ui: MotionGateGuardTests owns its taps)
+                        move tracked = a tap) outside the kit (Services/Runtime/Ui: MotionGateGuardTests owns its taps); a cue by hand
+                        (UiCueRule.Decide(, Haptics.Play() outside the kit's cue door UiCueService (U-KIT-HAPTIC)
   12 motion read       ThemeController.Motion / .ReduceCut, UiMotion.MotionNow(, reduce_motion, ReduceMotion / _reduceMotion outside the
                         gate and the kit (Ui), the choice's owner (Profile, Settings), LookKit's pure rules, *Rule.cs, AppProfileHost (the feed)
   13 hand scroll       .ScrollTo(, scrollOffset = outside TsScroll and PathPage
@@ -772,6 +773,12 @@ OWNER_RULES = (
               "a raw Unity control or own tap: use the kit part (TsButton, TsIconButton, TsChoice, TsTransport, TsScroll, TsTap.Hook)",
               ("Button", "Toggle", "Slider", "TextField", "ScrollView", "Clickable", "ClickEvent", "PointerUpEvent"),
               skip=_lone_pointer_up),
+    OwnerRule("11 raw controls", "cue by hand",
+              r"\bUiCueRule\s*\.\s*Decide\s*\(|\bHaptics\s*\.\s*Play\s*\(",
+              # the cue door decides and plays (UiCueService in the kit; U-KIT-HAPTIC)
+              (KIT_UI,),
+              "a cue decided or a vibration played by hand: UiCueService.Play(id) or UiCueService.Haptic(id, kind) (vibration alone)",
+              ("Decide", "Haptics")),
     OwnerRule("12 motion read", "motion read",
               r"\bThemeController\s*\.\s*(?:Motion|ReduceCut)\b|\bUiMotion\s*\.\s*MotionNow\s*\(|\breduce_motion\b|\b(?:_reduceMotion|ReduceMotion)\b",
               # the gate and the kit (MotionGateGuardTests owns the kit); the visitor choice's owner; LookKit's pure rules take the gate's

@@ -28,7 +28,7 @@ namespace TileStories.Editor.Tests
         public void TearDown()
         {
             DeviceStateStore.Current = _storeBefore;
-            UiCueService.Apply(null);
+            UiCueService.ResetStaticState();
             UiCueService.Haptics = _hapticsBefore;
         }
 
@@ -151,6 +151,29 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("found", UiCueService.Last.Sound, "...the sound is decided all the same");
             UiCueService.SoundsOn = false;
             Assert.AreEqual("", UiCueService.Play(UiCueRule.Open).Sound, "Sounds off: no sound");
+        }
+
+        [Test]
+        public void Haptic_VibratesAlone_WithPlaysSwitchesStrengthAndOneMoment_NeverASound()
+        {
+            UiCueService.Apply(Loud());
+            var played = UiCueService.Haptic(UiCueRule.Snapped, HapticKind.Light);
+            Assert.AreEqual((HapticKind.Light, ""), (played.Haptic, played.Sound), "the given kind, no sound though Snapped has one");
+            Assert.AreEqual((HapticKind.Light, 1f), _haptics.Played.Single(), "one buzz through the port");
+            Assert.AreEqual(default(UiCuePlay).Cue, UiCueService.Haptic(UiCueRule.Snapped, HapticKind.Light).Cue, "the same moment: nothing");
+            Assert.AreEqual(default(UiCuePlay).Cue, UiCueService.Play(UiCueRule.Snapped).Cue, "...shared with Play");
+            Assert.AreEqual(1, _haptics.Played.Count);
+
+            AppSettings.Service.Set(ServicesSettings.HapticStrength, 0.5f);
+            Assert.AreEqual(0.5f, UiCueService.Haptic(UiCueRule.Found, HapticKind.Light).Level, "the visitor's strength");
+            Assert.AreEqual(2, _haptics.Played.Count);
+
+            UiCueService.VibrationOn = false;
+            Assert.IsTrue(UiCueService.Haptic(UiCueRule.Open, HapticKind.Light).Silent, "Vibration off: nothing");
+            UiCueService.VibrationOn = true;
+            UiCueService.Apply(new UiCueSettings { sound = true, haptics = false });
+            Assert.IsTrue(UiCueService.Haptic(UiCueRule.Reward, HapticKind.Light).Silent, "the app's Haptics off: nothing");
+            Assert.AreEqual(2, _haptics.Played.Count, "...no buzz sent");
         }
 
         [Test]

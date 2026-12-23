@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace TileStories.Services
 {
-    // Plays the UI cues: a short sound and a haptic.
+    // Plays the UI cues: sound and haptic, or the haptic alone.
     // UiCueRule decides what plays; this owns the clips and one 2D AudioSource. The visitor's switches, the effects volume and
     // the haptic strength are setting keys (sound.*), read through AppSettings at each play.
     public static class UiCueService
@@ -37,13 +37,17 @@ namespace TileStories.Services
 
         public static UiCuePlay Play(string id) => Play(id, null, null);
 
-        public static UiCuePlay Play(string id, string roleSound, HapticKind? roleHaptic)
+        public static UiCuePlay Play(string id, string roleSound, HapticKind? roleHaptic) => Cue(id, roleSound, roleHaptic, true);
+
+        public static UiCuePlay Haptic(string id, HapticKind kind) => Cue(id, null, kind, false);
+
+        private static UiCuePlay Cue(string id, string roleSound, HapticKind? roleHaptic, bool withSound)
         {
             float now = Time.realtimeSinceStartup;
             if (Last.Cue == id && now - _lastAt < SameMomentS) return default;
             _lastAt = now;
             var keys = AppSettings.Service;
-            var decided = UiCueRule.Decide(Settings, id, SoundsOn, VibrationOn, roleSound, roleHaptic);
+            var decided = UiCueRule.Decide(Settings, id, withSound && SoundsOn, VibrationOn, roleSound, roleHaptic);
             var play = new UiCuePlay(decided.Cue, decided.Sound, decided.Volume * keys.Float(ServicesSettings.EffectsVolume), decided.Haptic,
                 decided.Level * keys.Float(ServicesSettings.HapticStrength));
             Last = play;
