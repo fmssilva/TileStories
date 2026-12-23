@@ -1,0 +1,28 @@
+# U-AR-NOZOOM · wall (AR camera) · the camera zoom goes out
+Size: M
+Stage: plan
+Base: 048d788
+Paths: TileStories/Assets/Framework/Wall/**; TileStories/Assets/Framework/AppShell/**; TileStories/Assets/Framework/Card/**; TileStories/Assets/Framework/Find/**; TileStories/Assets/Framework/PoiEditor/**; TileStories/Assets/Framework/TestKit/**; TileStories/Assets/Framework/Services/**; TileStories/Assets/Apps/LivingRoom/LivingRoomScene.unity; TileStories/Assets/Apps/Panorama/Dev/PanoramaDevScene.unity; TileStories/Assets/StreamingAssets/**; proj_guides/domains/world-container/_world-container.md; proj_guides/domains/settings/keys.md; proj_guides/domains/app-tab/kit.md; TestEvidence/rounds/U-AR-NOZOOM/*
+Model: Opus + medium
+
+Goal: the visitor can no longer zoom the camera (pinch on the camera and the «2×» zoom pill go out), so a pinch is free to scale pieces later (U-WC2-STUDY4) and the camera's field of view is always the lens's.
+Replaces: `ARZoomController` / `ARZoomState` and the zoom pill: deleted or switched off (plan says which); `StandingRule.Unzoomed` and the zoom read in `StandingFlow` (U-WC2-5) go with it; anything reading the zoom factor (`LODController`, `FlatWallView`, `WallRuntimeSettings`, `LivePlayModeZoomApplier`, `StaticState`, test fixtures) is simplified.
+Out: the offline flat-wall photo view (`FlatWallView`) may keep its own pan/zoom if it is a different feature from the camera zoom — the plan decides with evidence and asks if unsure; piece placing, standing, On tap, card tap-zoom (`PoiCardTapZoomTests` — check what it is) keep working.
+Look: `domains/world-container/_world-container.md` §20d («Zoom da câmara: sai, pelo menos por agora») and §19 row 6a2.
+
+## Pack
+- Decision in force: developer 23 Dez: «sobre isto de dar para fazer zoom na câmara… o melhor é remover essa funcionalidade, pelo menos por agora… vai dificultar sempre tudo… misturar controlar câmara vs itens». Recorded §20d.
+- Owners: `ARZoomController` (Wall) · `ARZoomState` · zoom pill (find its owner) · `LODController` · `FlatWallView` · settings keys with zoom (check `proj_guides/domains/settings/keys.md`) · Editor rows/notices that mention zoom (`EditorIndex.json`).
+- Restrictions: remove dead code, don't leave unused options; keep one owner per behaviour; if a settings key or Editor row goes, its data reader goes too (with a migration note if saved data had it).
+
+## Plan stage (do first, then stop and report)
+List every reader/writer of the camera zoom with file:line, what it does, and keep / remove / simplify for each; say whether the flat-wall photo zoom is the same feature; list the tests that change and the prints to take (camera page without the pill, 4 looks). Then wait for the go.
+
+## Acceptance
+| # | Dimension | Acceptance | Proof | Expected | State |
+|---|---|---|---|---|---|
+| 1 | design | no zoom pill on the AR camera page, 4 looks | img: TestEvidence/rounds/U-AR-NOZOOM/nozoom.jpg | the «2×» pill gone, nothing else moved | open |
+| 2 | code | a pinch on the camera does not change the field of view; standing distance uses the lens; no reader of the removed zoom left | test: StandingRuleTests, StandingSceneTests, ArScreenSceneTests + the fixtures the plan lists | green | open |
+| 3 | editor | Editor rows/notices about camera zoom removed or updated | test: EditorRowBindingTests | green | open |
+| 4 | data | settings/data keys for zoom removed with their readers, or n/a | run: python tools/settings_lint.py | 0 | open |
+| 5 | settings | as 4 | n/a: covered by 4 | | open |
