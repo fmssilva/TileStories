@@ -21,7 +21,8 @@ changed files is one of its inputs and another open round's Paths own changed on
 (comments_check and the links lines: per file).
 Baselines: a file the round changed that tools/kit_lint.baseline or tools/token_lint.baseline still holds (kit_lint: the file's lines;
 token_lint: an off-prefix name the file names) is open until its lines are gone, unless the round file has a line
-`Baseline: kept <file> — <reason>` (then a note).
+`Baseline: kept <file> — <reason>` whose reason names another round (U-…, with a file in proj_guides/rounds/ or a row in a domain
+plan) or a decision id (MD-123, AT-275): then a note; a reason naming neither is open.
 State: the script writes `done` or `open: why`. The worker may only write `blocked: why`; it is reported as NOT VERIFIED.
 """
 import argparse
@@ -360,9 +361,39 @@ def baseline_lines(root):
     return files, names
 
 
-def baseline_debt(root, own, text):
+ROUND_ID = re.compile(r"(?<![\w-])U-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*")
+DECISION_ID = re.compile(r"(?<![\w-])[A-Z]{2,5}-\d+[a-z]?(?![\w-])")
+
+
+def round_known(root, rid):
+    """A round id has a file in proj_guides/rounds/ or a table row in a domain plan (proj_guides/domains/**/*.md)."""
+    if (root / "proj_guides" / "rounds" / f"{rid}.md").is_file():
+        return True
+    word = re.compile(r"(?<![\w-])" + re.escape(rid) + r"(?![\w-])")
+    for p in (root / "proj_guides" / "domains").rglob("*.md"):
+        if any(line.startswith("|") and word.search(line) for line in p.read_text(encoding="utf-8", errors="replace").splitlines()):
+            return True
+    return False
+
+
+def kept_owner(root, why, own_id):
+    """The other round or decision a `Baseline: kept` reason names, or None. A round id may carry a trailing word
+    (`U-ICONS-2-follow`): its shorter prefixes are tried too."""
+    if DECISION_ID.search(why):
+        return DECISION_ID.search(why).group(0)
+    for m in ROUND_ID.finditer(why):
+        parts = m.group(0).split("-")
+        for n in range(len(parts), 1, -1):
+            rid = "-".join(parts[:n])
+            if rid != own_id and round_known(root, rid):
+                return rid
+    return None
+
+
+def baseline_debt(root, own, text, own_id=None):
     """([(file, what)] still owed, [(file, reason)] kept): the round's changed files under TileStories/Assets that a baseline still
-    holds; a `Baseline: kept <file> — <reason>` line of the round file keeps one (a note, not open)."""
+    holds; a `Baseline: kept <file> — <reason>` line of the round file keeps one (a note, not open) when the reason names another
+    round or a decision (`kept_owner`); a reason naming neither leaves the file owed."""
     files, names = baseline_lines(root)
     kept = {k: why for k, why in KEPT.findall(text)}
     owed, noted = [], []
@@ -379,8 +410,11 @@ def baseline_debt(root, own, text):
         if not what:
             continue
         why = next((w for k, w in kept.items() if f == k or f.endswith("/" + k.lstrip("/"))), None)
-        if why:
+        if why and kept_owner(root, why, own_id):
             noted.append((f, why))
+        elif why:
+            owed.append((f, "; ".join(what) + f" — its `Baseline: kept` reason names no other round (U-… with a file in "
+                         "proj_guides/rounds/ or a row in a domain plan) nor a decision id (MD-123): «" + why[:80] + "»"))
         else:
             owed.append((f, "; ".join(what)))
     return owed, noted
@@ -479,11 +513,11 @@ def main(argv=None, root=ROOT):
     if outside:
         problems.append(f"{len(outside)} changed file(s) outside Paths: " + ", ".join(outside[:5]))
     own, foreign = split_changes(root, base, globs, owner)
-    owed, noted = baseline_debt(root, own, text)
+    owed, noted = baseline_debt(root, own, text, a.id)
     for f, why in noted:
         print(f"note         baseline kept: {f} — {why}")
     for f, what in owed:
-        problems.append(f"baseline: {f} is touched and still owes {what}: clear its lines, or `Baseline: kept {f} — <reason>`")
+        problems.append(f"baseline: {f} is touched and still owes {what}: clear its lines, or `Baseline: kept {f} — <reason naming the other round or decision>`")
     if any(f.endswith(".cs") for f in files) and (root / "tools" / "comments_check.py").is_file():
         mine, theirs = comment_findings(root, base, foreign)
         for other, n in sorted(theirs.items()):

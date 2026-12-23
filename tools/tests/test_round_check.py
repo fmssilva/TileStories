@@ -206,7 +206,8 @@ class RoundCheck(unittest.TestCase):
         self.assertIn("baseline: TileStories/Assets/F/A.cs is touched and still owes 1 kit_lint.baseline line(s)", out)
         self.assertIn("baseline: TileStories/Assets/F/C.uss is touched and still owes 1 token_lint.baseline name(s): --ts-old-name", out)
         self.assertNotIn("Z.cs", out)
-        kept = REST + "\nBaseline: kept TileStories/Assets/F/A.cs — the button moves in U-CL-CARD-2\nBaseline: kept Assets/F/C.uss -- renamed in U-X\n"
+        self.put("proj_guides/rounds/U-CL-CARD-2.md", "# U-CL-CARD-2\nStage: plan\n")
+        kept = REST + "\nBaseline: kept TileStories/Assets/F/A.cs — the button moves in U-CL-CARD-2\nBaseline: kept Assets/F/C.uss -- renamed per AT-275\n"
         code, out, _ = self.round(self.row("file: p.jpg"), rest=kept)
         self.assertEqual(code, 0, out)
         self.assertIn("note         baseline kept: TileStories/Assets/F/A.cs — the button moves in U-CL-CARD-2", out)
