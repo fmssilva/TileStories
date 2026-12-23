@@ -27,7 +27,7 @@ Rules: `40` §3-§4. Paths, lock, restart: §7.
 - Unity stays behind: `40` §3 (watcher, Game view «Play Unfocused», no windows). `get_test_job` raises Unity via the server's focus nudge (`utils/focus_nudge.py`, can't disable).
 1. Before `run_tests`: `stat -c %s "$LOCALAPPDATA/Unity/Editor/Editor.log"`.
 2. Start; one line: what runs + expected time (§5).
-3. One `run_in_background` Bash watcher (never Monitor): wait for `[TestRun] ended` **after that offset**.
+3. One `run_in_background` Bash watcher (never Monitor): wait for `[TestRun] ended` **after that offset**. If Editor.log does not grow during the run (seen 23 Dez, U-VEIL-GLASS), wait on the mtime of `TestResults.xml` instead.
 4. Sleep: no Unity call until the watcher wakes you (the hook `test_job_guard.py` denies an early `get_test_job`; a deny = keep sleeping).
 5. On wake: `get_test_job` once. (`editor/state` reads don't nudge.) Report the server log's «nudge» count since round start = 0.
 - "Background" only if both `TestRunBoundary` lines say `(Unity behind)`; "(in front)" = green but proves nothing about focus.
