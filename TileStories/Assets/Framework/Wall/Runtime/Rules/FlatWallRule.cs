@@ -4,18 +4,12 @@ using UnityEngine;
 
 namespace TileStories.Wall
 {
-    // The flat wall without AR (decision: the wall's one photo, its markers, panned and zoomed by touch; App > 1.3.4 > A phone without
-    // AR = The flat wall). Pure, in the wall's frame (x right, y up, metres) and an orthographic camera's half height (its size):
-    //   - Extent: the places' box, padded by Pad on each side, never smaller than MinSideM;
-    //   - Fit: the size that shows the whole extent on a screen of this aspect (the farthest the visitor zooms out);
-    //   - SizeAt: the app's one zoom (ARZoomState's factor: pinch, double tap, the zoom buttons) on the fit, never farther than it;
-    //   - Clamp: the view's centre kept so the view stays on the extent (centred on an axis the view is wider than).
     public static class FlatWallRule
     {
         public const float Pad = 0.15f;
         public const float MinSideM = 0.5f;
+        public const float MaxZoom = 6f;
 
-        // The places' box in the wall frame, padded
         public static Rect Extent(IEnumerable<Vector2> points)
         {
             bool any = false;
@@ -31,14 +25,11 @@ namespace TileStories.Wall
             return new Rect(c.x - w / 2f, c.y - h / 2f, w, h);
         }
 
-        // The orthographic size that shows the whole extent at this aspect (width / height)
         public static float Fit(Rect extent, float aspect) =>
             Mathf.Max(extent.height / 2f, extent.width / (2f * Mathf.Max(0.01f, aspect)));
 
-        // The size at the app's zoom factor (1 = the fit; the factor's own range is the wall's zoom settings)
         public static float SizeAt(float fit, float zoomFactor) => fit / Mathf.Max(1f, zoomFactor);
 
-        // The view's centre kept on the extent
         public static Vector2 Clamp(Vector2 centre, float size, float aspect, Rect extent)
         {
             float halfW = size * aspect, halfH = size;

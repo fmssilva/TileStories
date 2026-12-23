@@ -1,3 +1,6 @@
+// Live Play Mode updates of the orientation domain (_2.1 13.5)
+// WallSession.ApplyOrientationSettings, MarkerBillboard.ReapplySettings and LODController.ReapplyClusterOrientation
+// change what a running marker does, measured on real objects.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,18 +19,13 @@ using UnityEditor;
 
 namespace TileStories.Tests
 {
-    // Live Play Mode updates of the orientation domain (_2.1 section 13.5): the runtime seams
-    // WallSession.ApplyOrientationSettings / MarkerBillboard.ReapplySettings /
-    // LODController.ReapplyClusterOrientation change what a RUNNING marker does, measured on real
-    // rotations of real POI_Marker / POI_Cluster prefabs after real frames (LateUpdate + smoothing).
-    // Harness = OrientationWallSessionIntegrationTests / OrientationClusterIntegrationTests idioms.
     [Category("Wall")]
     public class OrientationLiveUpdateTests
     {
         private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;
         private const string ClusterPrefabPath = FrameworkPaths.ClusterPrefab;
-        private const float Settle = 1.2f;       // seconds: >> the 0.12 s smoothing constant
-        private const float AngleTolerance = 2f; // degrees
+        private const float Settle = 1.2f;
+        private const float AngleTolerance = 2f;
 
         private WallConfigData _config;
         private readonly List<GameObject> _tracked = new();
@@ -42,13 +40,12 @@ namespace TileStories.Tests
             yield return TestWall.LoadAsync( c => config = c);
             Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
             _config = config;
-            _config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings(); // no grid camera in these tests
-            // Known start: world-up, always facing the camera, every-frame updates, no level overrides.
+            _config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();
             _config.orientation_settings = new OrientationSettings();
             foreach (var level in _config.hierarchy_levels) level.facing_mode_override = "";
 
             _look = MarkerVisualSettings.Default();
-            _look.Style = WallMarkerStyle.From(_config);   // the wall's own tables, for the markers this test initialises itself
+            _look.Style = WallMarkerStyle.From(_config);
 
             foreach (var stray in GameObject.FindGameObjectsWithTag("MainCamera")) Object.DestroyImmediate(stray);
             var camGO = new GameObject("TestCamera") { tag = "MainCamera" };
@@ -64,7 +61,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // Camera at (0,0,-2) looking along +Z, rolled by rollDeg, yawed by yawDeg about world up.
         private void PoseCamera(float yawDeg, float rollDeg)
         {
             var forward = Quaternion.Euler(0f, yawDeg, 0f) * Vector3.forward;
@@ -103,8 +99,6 @@ namespace TileStories.Tests
         private class LevelsHolder { public List<HierarchyLevelEntry> levels; }
 
         private static float Angle(Vector3 a, Vector3 b) => Vector3.Angle(a, b);
-
-        // ---------------- vertical alignment ----------------
 
         [UnityTest]
         public IEnumerator VerticalAlignment_WorldUpToScreenUpAndBack_ChangesTheRunningMarker()
@@ -156,8 +150,6 @@ namespace TileStories.Tests
             Assert.Less(Angle(marker.transform.up, Vector3.up), AngleTolerance, "The marker root must stay world_up.");
         }
 
-        // ---------------- facing ----------------
-
         [UnityTest]
         public IEnumerator Facing_WallFixedToCameraAndBack_KeepsTheAuthoredRotation()
         {
@@ -186,8 +178,6 @@ namespace TileStories.Tests
                 "Back to wall_fixed the marker must return to its AUTHORED rotation (Configure would have lost it).");
         }
 
-        // A POI's own Facing X/Y/Z (Specific Marker > Position) edited while the wall runs: a wall_fixed
-        // marker turns to the new authored angle, and a yaw_only one takes its X/Z tilt (Y stays live).
         [UnityTest]
         public IEnumerator PoiFacing_LiveEdit_TurnsTheRunningMarkerToTheNewAuthoredAngle()
         {
@@ -201,7 +191,6 @@ namespace TileStories.Tests
             Assert.Less(Quaternion.Angle(marker.transform.rotation, Quaternion.identity), AngleTolerance,
                 "Precondition: wall_fixed shows the authored (identity) rotation.");
 
-            // The window's private copy of the POI list, with this POI's facing edited
             var edited = JsonUtility.FromJson<PoisHolder>(JsonUtility.ToJson(new PoisHolder { pois = _config.pois })).pois;
             var editedPoi = edited.First(p => p.id == poi.id);
             editedPoi.editor_rotation_x_deg = 20f; editedPoi.editor_rotation_deg = 35f; editedPoi.editor_rotation_z_deg = 10f;
@@ -212,7 +201,6 @@ namespace TileStories.Tests
             Assert.Less(Quaternion.Angle(marker.transform.rotation, expected), AngleTolerance,
                 "wall_fixed: the running marker must turn to the newly authored Facing X/Y/Z, without a restart.");
 
-            // yaw_only keeps the authored X/Z tilt but replaces Y with the live camera yaw
             var yawOnly = CopyOf(_config.orientation_settings);
             yawOnly.facing_mode = "yaw_only";
             ws.ApplyOrientationSettings(yawOnly, LevelsCopy(_config));
@@ -251,13 +239,11 @@ namespace TileStories.Tests
                 "Another level's marker must keep facing the camera.");
         }
 
-        // ---------------- update cost ----------------
-
         [UnityTest]
         public IEnumerator UpdateCost_ChangeIsAppliedEvenWhenTheCameraIsStillAndTheModeWaitsForCameraMovement()
         {
             _config.orientation_settings.update_mode = "on_camera_delta";
-            _config.orientation_settings.camera_delta_deg = 90f;   // the camera never moves this much here
+            _config.orientation_settings.camera_delta_deg = 90f;
             PoseCamera(0f, 30f);
             var ws = SpawnWall();
             var marker = ws.SpawnedMarkers[0];
@@ -272,8 +258,6 @@ namespace TileStories.Tests
             Assert.Less(Angle(marker.transform.up, MarkerOrientationResolver.ScreenUpWorld(_cam)), AngleTolerance,
                 "A settings change must not wait for the camera to move by camera_delta_deg.");
         }
-
-        // ---------------- isolation ----------------
 
         [UnityTest]
         public IEnumerator ApplyOrientationSettings_UsesTheCallersCopy_AndLeavesEditedOriginalsAlone()
@@ -290,12 +274,10 @@ namespace TileStories.Tests
             Assert.AreSame(mine, ws.OrientationSettings);
 
             mine = null;
-            ws.ApplyOrientationSettings(null, null);   // a null push is ignored, not a crash
+            ws.ApplyOrientationSettings(null, null);
             yield return null;
             Assert.IsNotNull(marker.GetComponentInChildren<MarkerBillboard>().ConfiguredSettings);
         }
-
-        // ---------------- clusters (real LODController path) ----------------
 
         [UnityTest]
         public IEnumerator Clusters_OnScreenAggregateFollowsLiveVerticalAlignmentChange()
@@ -312,10 +294,8 @@ namespace TileStories.Tests
             SetPrivate(ws, "_config", _config);
             SetPrivate(ws, "correctionAnchor", anchorGO.transform);
 
-            ARZoomState.SetZoom(1f, 1f, 100f);
             var rig = new GameObject("LODControllerRig"); _tracked.Add(rig);
             var lod = rig.AddComponent<LODController>();
-            // the wall's own settings object: LODController follows WallSession.LodSettings every frame
             _config.lod_settings = new LodSettings
             {
                 enabled = true, density_response_mode = "cluster", density_radius_px = 80f, cluster_min_count = 2,

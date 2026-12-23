@@ -1,3 +1,5 @@
+// Live Play Mode config: who hears a change, and the appliers
+// The dispatcher's rule, its push list in apply order, and the Effects applier on a real WallSession with real markers.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -12,10 +14,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Live Play Mode config: the dispatcher's "who has to hear about this change" rule, and the
-    // Effects applier driving a REAL WallSession with REAL POI_Marker prefabs (built the same way
-    // OrientationWallSessionIntegrationTests builds one). The preview-grid rebuild needs Destroy and
-    // is proven in PlayMode (EffectsPreviewSpawnerTests); these tests keep the grid off.
     [Category("PoiEditor")]
     public class LivePlayModeConfigTests
     {
@@ -67,9 +65,6 @@ namespace TileStories.Editor.Tests
         private static void Set(object obj, string field, object value) =>
             obj.GetType().GetField(field, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(obj, value);
 
-        // ---------------- the dispatcher ----------------
-
-        // Real implementation of the applier interface that counts its calls.
         private class CountingApplier : ILivePlayModeApplier
         {
             private readonly System.Func<WallConfigData, string> _fingerprint;
@@ -84,22 +79,20 @@ namespace TileStories.Editor.Tests
             public void Apply(WallSession s, WallConfigData copy) { Calls++; LastCopy = copy; }
         }
 
-        // The push list's appliers, in the order the window's push applies them
         private static List<string> RegisteredOrder() =>
             ((List<ILivePlayModeApplier>)typeof(LivePlayModeConfigDispatcher).GetField("_appliers", BindingFlags.NonPublic | BindingFlags.Instance)
                 .GetValue(LivePlayModeConfigPush.CreateDispatcher())).Select(a => a.Name).ToList();
 
         [Test]
-        public void ThePushList_IsTodaysTwentyTwoDomains_InTheirApplyOrder()
+        public void ThePushList_IsTodaysTwentyOneDomains_InTheirApplyOrder()
         {
             CollectionAssert.AreEqual(new[]
             {
-                "effects", "orientation", "places", "marker", "poi-level", "lod", "zoom", "demo field", "displacement", "displacement demo",
+                "effects", "orientation", "places", "marker", "poi-level", "lod", "demo field", "displacement", "displacement demo",
                 "select filter search", "search demo", "detail card", "media records", "design system", "profiles", "screens", "policy", "time", "feedback", "world", "on tap",
             }, RegisteredOrder(), "every applier of the Editor assembly, in its Order");
         }
 
-        // Discovery takes only the Editor assembly's top-level appliers, and two appliers with one Order stop the push list
         [Test]
         public void Discovery_SkipsNestedAndForeignTypes_AndTwoAppliersWithOneOrderFail()
         {
@@ -189,7 +182,6 @@ namespace TileStories.Editor.Tests
             Assert.AreNotSame(config, a.LastCopy);
             Assert.AreNotSame(config.effect_defaults, a.LastCopy.effect_defaults,
                 "The running wall must never share objects with the window's config.");
-            // - faithful to the running wall's places: the dev test places leave the copy unless "Show dev test places" is on (WallDataFiles.DropDevFixtures)
             Assert.AreEqual(JsonUtility.ToJson(WallDataFiles.DropDevFixtures(Copy(config))), JsonUtility.ToJson(a.LastCopy), "The copy must be faithful.");
         }
 
@@ -220,8 +212,6 @@ namespace TileStories.Editor.Tests
                 "Live pushes exist for Play Mode only.");
         }
 
-        // ---------------- the Effects applier ----------------
-
         [Test]
         public void EffectsFingerprint_ChangesForEffectSettingsAndLevelEffectColumns_NotForOtherSections()
         {
@@ -250,7 +240,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void EffectsApplier_DrivesRealMarkers_ThroughEverySwitchAndLevelChoice()
         {
-            // The running wall gets its own copy, exactly like a real Play Mode run reading the file.
             var authoring = LoadShippedConfig();
             var level = authoring.hierarchy_levels[0];
             level.pulse = true;
@@ -276,18 +265,15 @@ namespace TileStories.Editor.Tests
 
             AssertRuns(true, MarkerRippleEffect.RippleStyle.Rings, MarkerHaloEffect.HaloVariant.Beacon, "spawned");
 
-            // 1. master switch off
             authoring.effect_defaults.effects_enabled = false;
             Assert.AreEqual(1, dispatcher.Push(session, authoring).Count);
             AssertRuns(false, null, null, "master off");
 
-            // 2. master back on, one effect's own checkbox off
             authoring.effect_defaults.effects_enabled = true;
             authoring.effect_defaults.ripple_rings.enabled = false;
             dispatcher.Push(session, authoring);
             AssertRuns(true, null, MarkerHaloEffect.HaloVariant.Beacon, "ripple_rings unchecked");
 
-            // 3. level columns choose different effects
             authoring.effect_defaults.ripple_rings.enabled = true;
             authoring.hierarchy_levels[0].ripple_effect = "ripple_discs";
             authoring.hierarchy_levels[0].halo_effect = "halo_ring";
@@ -295,19 +281,15 @@ namespace TileStories.Editor.Tests
             dispatcher.Push(session, authoring);
             AssertRuns(false, MarkerRippleEffect.RippleStyle.Discs, MarkerHaloEffect.HaloVariant.Ring, "level columns changed");
 
-            // 4. a change to an unrelated section pushes nothing and leaves the markers alone
             authoring.wall_name += "_x";
             Assert.IsEmpty(dispatcher.Push(session, authoring));
             AssertRuns(false, MarkerRippleEffect.RippleStyle.Discs, MarkerHaloEffect.HaloVariant.Ring, "unrelated edit");
 
-            // 5. the wall never shares objects with the window's config
             var wallDefaults = (EffectDefaults)typeof(WallSession).GetField("_effectDefaults", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(session);
             Assert.AreNotSame(authoring.effect_defaults, wallDefaults);
-            authoring.effect_defaults.effects_enabled = false;   // edited but NOT pushed
+            authoring.effect_defaults.effects_enabled = false;
             AssertRuns(false, MarkerRippleEffect.RippleStyle.Discs, MarkerHaloEffect.HaloVariant.Ring, "edited without a push");
         }
-
-        // ---------------- the Orientation applier ----------------
 
         [Test]
         public void OrientationFingerprint_ChangesForEveryOrientationField_AndLevelFacingOverride_NotForEffects()
@@ -315,7 +297,6 @@ namespace TileStories.Editor.Tests
             var applier = new LivePlayModeOrientationApplier();
             string baseline = applier.Fingerprint(LoadShippedConfig());
 
-            // Every public field of OrientationSettings, walked by reflection: a new field can never be forgotten.
             foreach (var field in typeof(OrientationSettings).GetFields(BindingFlags.Public | BindingFlags.Instance))
             {
                 var config = LoadShippedConfig();
@@ -379,8 +360,6 @@ namespace TileStories.Editor.Tests
             Assert.AreNotSame(authoring.orientation_settings, billboardA.ConfiguredSettings, "the wall never shares the window's object");
         }
 
-        // ---------------- the Marker applier ----------------
-
         [Test]
         public void MarkerFingerprint_ChangesForWallAndPoiMarkerFields_NotForEffectsOrFacing()
         {
@@ -433,13 +412,11 @@ namespace TileStories.Editor.Tests
             bool ringOnBefore = marker.transform.Find("Ring").GetComponent<UnityEngine.UI.Image>().enabled;
             Assert.IsTrue(ringOnBefore, "Precondition: the shipped POI has an outline ring.");
 
-            // 1. wall-level: turning the outline off hides the ring on the running marker
             authoring.marker_outline_mode = "none";
             var applied = dispatcher.Push(session, authoring);
             CollectionAssert.AreEqual(new[] { "marker" }, applied);
             Assert.IsFalse(marker.transform.Find("Ring").GetComponent<UnityEngine.UI.Image>().enabled, "outline off must hide the ring live");
 
-            // 2. wall-level: category colour edit reaches the running symbol
             authoring.marker_outline_mode = "uniform";
             var categoryEntry = authoring.category_styles.First(e => e.key == poi.category);
             categoryEntry.color_hex = "#00FF00";
@@ -447,24 +424,19 @@ namespace TileStories.Editor.Tests
             Color expected; ColorUtility.TryParseHtmlString("#00FF00", out expected);
             Assert.AreEqual(expected, symbol.color, "a live category colour edit must reach the running Symbol.");
 
-            // 3. per-POI: switching this POI to a different real category changes it live
             string otherCategory = authoring.category_styles.First(e => e.key != poi.category).key;
             poi.category = otherCategory;
             dispatcher.Push(session, authoring);
             Assert.AreNotEqual(expected, symbol.color, "the marker must recolour when its own POI.category changes live.");
 
-            // 4. an unrelated edit pushes nothing
             authoring.wall_name += "_x";
             Assert.IsEmpty(dispatcher.Push(session, authoring));
 
-            // 5. the wall never shares config objects with the window
             var sessionConfigField = typeof(WallSession).GetField("_config", BindingFlags.NonPublic | BindingFlags.Instance);
             var wallConfig = (WallConfigData)sessionConfigField.GetValue(session);
             Assert.AreNotSame(authoring.category_styles, wallConfig.category_styles);
         }
 
-        // icon_color_hex / icon_size_ratio (_2.2.1): the Marker section's Icon color / Icon size reach
-        // a real running marker's Symbol icon (colour + anchors) and its Badge icon colour, live.
         [Test]
         public void MarkerApplier_DrivesRealMarkers_IconColorAndSize()
         {
@@ -494,11 +466,6 @@ namespace TileStories.Editor.Tests
             Assert.Greater(widthAfter, widthBefore, "a live Icon size edit must grow the running icon");
         }
 
-        // label_gap_ratio / label_font_size_ratio (_2.2.1): wall-level ratios of the symbol
-        // diameter, resolved through MarkerVisualSettings the same way ring_size_ratio/
-        // badge_size_ratio already are. Proves the config actually reaches a real marker's real
-        // Label RectTransform/TextMeshProUGUI component, live, on a wall that shows its label
-        // (level_1 in the shipped config has show_label true).
         [Test]
         public void MarkerApplier_DrivesRealMarkers_LabelGapAndFontSizeRatios()
         {
@@ -525,9 +492,6 @@ namespace TileStories.Editor.Tests
                 "label_gap_ratio must reach the real marker's Label offset live");
         }
 
-        // Font system (_2.0_Labels_And_Fonts_Design.md): the wall's label_font_key reaches the real
-        // marker's TMP font asset live, through the same prefab-attached FontKeyLibrary MarkerView
-        // resolves at draw time.
         [Test]
         public void MarkerApplier_DrivesRealMarkers_LabelFontKey()
         {
@@ -549,10 +513,6 @@ namespace TileStories.Editor.Tests
                 "label_font_key must reach the real marker's TMP font asset live");
         }
 
-        // Marker Label Style (_2.0_Labels_And_Fonts_Design.md section 4), the whole contract on a real
-        // marker through the real applier: override ON = the level's own values win; while ON a wall
-        // default edit does NOT reach that level; switched OFF live = the level follows the wall
-        // default again (its stored values are ignored, not deleted).
         [Test]
         public void MarkerApplier_DrivesRealMarkers_LevelLabelStyleOverride_OnOffAndWallEdits()
         {
@@ -595,15 +555,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0.5f, level.label_font_size_ratio, "switching OFF keeps the level's stored values (just ignored)");
         }
 
-        // Confirms the exact gap a developer reported: editing the Hierarchy Levels table while
-        // Play Mode runs must show up on the real markers right away, for every column the marker
-        // applier owns (Size, Text Label, Spin Ring, Search Keywords -- Ripple/Halo/Pulse are
-        // covered by EffectsApplier_DrivesRealMarkers_ThroughEverySwitchAndLevelChoice above,
-        // Facing Override by OrientationApplier_RepointsRealMarkers... above). Reveal Delay/
-        // Duration are NOT asserted here: MarkerRevealEffect.Play only runs once, from
-        // MarkerView.Initialise, at spawn time (_2.3_Marker_Hierarchy.md section 5's "settled
-        // baseline" contract) -- a live edit to those two fields has nothing left to animate on an
-        // already-revealed marker, by design, not by a live-sync bug.
         [Test]
         public void MarkerApplier_DrivesRealMarkers_HierarchyLevelFields()
         {
@@ -618,22 +569,17 @@ namespace TileStories.Editor.Tests
             var rotatingField = typeof(MarkerRingView).GetField("_rotating", BindingFlags.NonPublic | BindingFlags.Instance);
             var dispatcher = new LivePlayModeConfigDispatcher(new ILivePlayModeApplier[] { new LivePlayModeMarkerApplier() });
 
-            // 1. Size (cm): the real Symbol RectTransform must resize live, no restart.
-            // `level` aliases authoring.hierarchy_levels[0], so the original value is captured
-            // BEFORE mutating -- reading level.size_cm afterwards would double-count the edit.
             float originalSizeCm = level.size_cm;
             authoring.hierarchy_levels[0].size_cm = originalSizeCm + 25f;
             var applied = dispatcher.Push(session, authoring);
             CollectionAssert.AreEqual(new[] { "marker" }, applied);
             Assert.AreEqual((originalSizeCm + 25f) / 100f, symbol.sizeDelta.x, 0.001f, "Size (cm) must resize the running marker live");
 
-            // 2. Text Label (Show/Don't Show): the real Label GameObject must toggle live.
             bool showBefore = label.activeSelf;
             authoring.hierarchy_levels[0].show_label = !showBefore;
             dispatcher.Push(session, authoring);
             Assert.AreEqual(!showBefore, label.activeSelf, "Text Label must show/hide the running marker's label live");
 
-            // 3. Spin Ring (rotate_contour): the real ring's rotation state must toggle live.
             authoring.hierarchy_levels[0].rotate_contour = true;
             dispatcher.Push(session, authoring);
             Assert.IsTrue((bool)rotatingField.GetValue(ring), "Spin Ring ON must start the running marker's ring rotating live");
@@ -641,8 +587,6 @@ namespace TileStories.Editor.Tests
             dispatcher.Push(session, authoring);
             Assert.IsFalse((bool)rotatingField.GetValue(ring), "Spin Ring OFF must stop the running marker's ring rotating live");
 
-            // 4. Search Keywords: not marker-visual, but must still round-trip live into the running
-            // wall's own config copy (POISearchIndex reads WallSession's config, not the window's).
             authoring.hierarchy_levels[0].search_keywords = new List<string> { "edited_live" };
             dispatcher.Push(session, authoring);
             var wallConfigField = typeof(WallSession).GetField("_config", BindingFlags.NonPublic | BindingFlags.Instance);
@@ -650,15 +594,10 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "edited_live" }, wallConfig.hierarchy_levels[0].search_keywords,
                 "Search Keywords must reach the running wall's own hierarchy_levels copy live");
 
-            // 5. an unrelated edit pushes nothing (same discipline as every other applier test)
             authoring.wall_name += "_x";
             Assert.IsEmpty(dispatcher.Push(session, authoring));
         }
 
-        // A POI's own Hierarchy Level assignment (Specific Marker > Marker Style > Hierarchy Level) is
-        // live: moving a real POI to another level resizes it, shows/hides its label, swaps its effects
-        // and its facing override at once -- and ONLY the poi-level applier reacts (the levels' own
-        // columns are untouched, so no other domain re-applies). All four real appliers, real order.
         [Test]
         public void PoiLevelApplier_MovingARealPoiToAnotherLevel_ChangesItsSizeLabelEffectsAndFacingLive()
         {
@@ -681,7 +620,7 @@ namespace TileStories.Editor.Tests
                 new LivePlayModeEffectsApplier(), new LivePlayModeOrientationApplier(),
                 new LivePlayModeMarkerApplier(), new LivePlayModePoiLevelApplier(),
             });
-            dispatcher.Push(session, authoring);   // first push to a new wall applies every domain once
+            dispatcher.Push(session, authoring);
 
             Assert.AreEqual(from.size_cm / 100f, symbol.sizeDelta.x, 0.001f, "precondition: the POI starts at its own level's size");
             Assert.IsTrue(label.activeSelf, "precondition: its level shows the label");

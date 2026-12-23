@@ -1,7 +1,6 @@
-// Formats (LY-01..19) on the real LivingRoom scene and its flat wall: the card's box per format (a centred column on a tablet held up, a
-// side sheet with one stop held sideways), the top row and the bar per format (a rail on a phone held sideways, beside the card on a
-// tablet held sideways), the Mini per format, the guide's strip and options inside the card's box. Prints:
-// TestEvidence/Formats/<n>_<state>_<format>_<style>_<mode>.png.
+// Formats (LY-01..19) on the real LivingRoom scene and its flat wall
+// The card's box, the top row and the bar per format (column, side sheet, rail), the Mini per format,
+// and the guide's strip and options inside the card's box; prints per format and look.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -81,14 +80,13 @@ namespace TileStories.Tests
             while (read.MoveNext()) yield return read.Current;
             WallArSessionHost.Of(Session).ShowFlat(true, AppLaunchHost.Picture(Session, screens));
             for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
-            ARZoomState.SetZoom(2f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
             yield return Frames(6);
         }
 
-        // The place's marker at the screen's lower middle (On tap and the tablet open above it)
         private IEnumerator Frame(string poiId, float zoom = 2f, float vx = 0.5f, float vy = 0.3f)
         {
-            ARZoomState.SetZoom(zoom, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(zoom);
             yield return Frames(4);
             var m = Marker(poiId);
             var at = m.transform.position;
@@ -97,7 +95,6 @@ namespace TileStories.Tests
             yield return Frames(4);
         }
 
-        // The format's frame, its classes on the roots and the layout settled
         private static IEnumerator Format(int w, int h)
         {
             yield return Frames(4);
@@ -118,10 +115,6 @@ namespace TileStories.Tests
 
         private static Rect Screen => Main.Layer.panel.visualTree.worldBound;
 
-        // ---- behaviour ----
-
-        // LY-09, LY-10, LY-C1, LY2-43: held sideways the card is a side sheet on the right at full height (360 / 440), with one stop -- Half
-        // is Full, Down goes to the Mini; its hero is at most 55 % of the height (phone) or 300 pt (tablet), the phone's with no overline
         [UnityTest]
         public IEnumerator Landscape_TheCard_IsASideSheet_AtFullHeight_WithOneStop([Values(0, 1)] int tablet)
         {
@@ -151,9 +144,6 @@ namespace TileStories.Tests
             }
         }
 
-        // LY-10, LY-25, LY2-17: a phone held sideways (390 and 360 high): at rest the hero, the guide's panel and the section bar never overlap;
-        // the panel gives way first (the suggestions, the context line, then the ask row; its invitation stays), the hero then follows, its
-        // title still under the top row
         [UnityTest]
         public IEnumerator PhoneLandscape_TheHero_TheGuidesPanel_AndTheBar_NeverOverlap([Values(390, 360)] int h)
         {
@@ -174,14 +164,11 @@ namespace TileStories.Tests
                 Assert.LessOrEqual(p.yMax, barTop + 0.5f, "the panel ends above the section bar, its raised discs too");
                 Assert.GreaterOrEqual(p.yMin, hero.yMax - 16.5f, "the panel rises only the section's overlap over the hero (LY-25)");
                 Assert.GreaterOrEqual(title.yMin, rowFoot - 0.5f, "the hero's title under the top row");
-                // - and it gives way only as needed: at the format's most (55 %), or the panel right over the bar
                 Assert.IsTrue(Mathf.Abs(hero.height - h * 0.55f) < 1f || Mathf.Abs(p.yMax - (barTop - PoiCardSheetView.PieceBarGap)) < 1f,
                     $"the hero gives way only as needed (hero {hero.height:F1}, panel to {p.yMax:F1}, bar at {barTop:F1})");
             }
         }
 
-        // LY-28: while the guide's strip stands over the card's foot, the card's own panel is hidden (nothing through the strip's glass),
-        // and the strip keeps at least 8 pt above the bar's raised discs
         [UnityTest]
         public IEnumerator TheGuidesStrip_HidesTheCardsPanel_AndClearsTheBarDiscs([Values(844, 390)] int w)
         {
@@ -198,11 +185,9 @@ namespace TileStories.Tests
                 var panel = Main.GuidePanels.OnCard;
                 Assert.IsTrue(Sheet.HeroPieceAway, "the card's panel is away while the strip shows");
                 Assert.AreEqual(DisplayStyle.None, panel.resolvedStyle.display, "nothing of the panel shows through the strip");
-                // - in the panel's place right under the hero, or, where that place is below the sheet's foot (Half held up), whole at the foot
                 Assert.LessOrEqual(strip.worldBound.yMax, Sheet.Root.worldBound.yMax + 0.5f, "the strip is whole inside the card");
                 if (Sheet.FootPieceInSlot)
                     Assert.That(strip.worldBound.yMin - Sheet.Stack.HeaderView.HeroPart.worldBound.yMax, Is.InRange(-100f, 16.5f), "right under the hero, no empty block between");
-                // - the bar is there at the stops that show it (not at Half on a portrait phone)
                 bool bar = BarShown();
                 TestContext.WriteLine($"w={w} bar={bar} strip={strip.worldBound.yMax:F1} barTop={BarTop(Sheet.Slots.Bar.Drawing):F1}");
                 if (bar) Assert.LessOrEqual(strip.worldBound.yMax, BarTop(Sheet.Slots.Bar.Drawing) - 8f + 0.5f, "the strip clears the bar's raised discs by 8 pt");
@@ -217,11 +202,8 @@ namespace TileStories.Tests
 
         private bool BarShown() => Sheet.Slots.Bar.Root.resolvedStyle.display != DisplayStyle.None && !Sheet.BottomArea.ClassListContains(CardChromeView.BottomHiddenClass);
 
-        // The bar's drawn top: its row, or its raised discs over it
         private static float BarTop(TsNavBar bar) => bar.Row.worldBound.yMin + Mathf.Min(0f, bar.BumpHeight);
 
-        // LY-08, LY-18: a tablet held up shows the card in a centred column of 640 with Half and Full; the hero never past 40 % of the screen;
-        // at Full the top row stays in view above it
         [UnityTest]
         public IEnumerator TabletPortrait_TheCard_IsACentredColumn_HalfAndFull_TheTopRowStays()
         {
@@ -243,7 +225,6 @@ namespace TileStories.Tests
             }
         }
 
-        // LY-18, LY-19: a tablet held sideways keeps the top row and the bar beside the open card (the card on the right)
         [UnityTest]
         public IEnumerator TabletLandscape_TheTopRowAndTheBar_StayBesideTheCard()
         {
@@ -262,8 +243,6 @@ namespace TileStories.Tests
             }
         }
 
-        // LY-05, LY-13, LY-11: a phone held sideways: the bar a rail at the right (its first item at the top), the top row clear of it; the
-        // Mini at the foot's left at the search's width; a tablet's Mini centred at 480
         [UnityTest]
         public IEnumerator PhoneLandscape_TheBarIsARailAtTheRight_TheMiniAtTheFootsLeft_ATabletsMiniCentred()
         {
@@ -278,14 +257,6 @@ namespace TileStories.Tests
                 var items = Main.Bar.Items;
                 Assert.Less(items[0].Button.worldBound.center.y, items[items.Count - 1].Button.worldBound.center.y, "the first item at the top");
                 Assert.LessOrEqual(Main.TopButtons.Last().worldBound.xMax, bar.xMin, "the top row clear of the rail");
-                // - the zoom's pill (when shown) docks at the foot beside the rail, never above the screen
-                var zoom = Object.FindFirstObjectByType<ZoomControlView>();
-                if (zoom != null && zoom.Pill.resolvedStyle.display == DisplayStyle.Flex)
-                {
-                    var pill = zoom.Pill.worldBound;
-                    Assert.GreaterOrEqual(pill.yMin, 0f, "the zoom pill on the screen");
-                    Assert.LessOrEqual(pill.xMax, bar.xMin, "...beside the rail");
-                }
                 yield return Open();
                 Card.GoTo(CardFlowRule.Place.Mini);
                 yield return CardTestInput.UntilSettled(Sheet, 0.6f);
@@ -304,7 +275,6 @@ namespace TileStories.Tests
             }
         }
 
-        // LY-12: the guide's strip and its options stay inside the card's box (the side sheet), never across the wall
         [UnityTest]
         public IEnumerator TheGuidesStripAndOptions_StayInsideTheCardsBox()
         {
@@ -344,10 +314,6 @@ namespace TileStories.Tests
             yield return Frames(10);
         }
 
-        // ---- the visual walk (prints only) ----
-
-        // Each format x Premium light / Playful dark: the main screen with the guide's panel, On tap, the card at its first stop and at Full,
-        // the guide on the wall (tablet + Mini), the guide's strip and options on the card, the Mini alone
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Formats([Values("premium_light", "playful_dark")] string pair, [Values(0, 1, 2, 3, 4)] int which)
         {

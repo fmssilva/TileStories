@@ -474,7 +474,6 @@ Assets/Framework/Media/Runtime/Page/MediaPage.uss: .md-video (domain USS block)
 Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs: class OnTapView (domain UI class)
 Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-panel (domain USS block)
 Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-pop (domain USS block)
-Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.uxml (domain UXML)
 
 ## 10 path by hand · the path and Back outside the router (U-KIT-PAGE, U-KIT-GUARD2); a reason a line
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardHost.cs: OwnsBackKey x1 (back key) | why: finding 11: the card reads Escape itself (Sheet.Back) → router / PathPage: U-CL-CARD-1

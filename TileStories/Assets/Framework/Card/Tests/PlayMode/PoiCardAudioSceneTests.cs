@@ -1,3 +1,6 @@
+// Phase B of the audio guide on the real LivingRoom scene
+// The shipped config and the fixture's real clips through the card's media source: the Lamp's narration, a 20 s tone,
+// the long English promotion; every action is a real tap or drag.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,19 +18,11 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of the audio guide (_3.1 step 9A): the REAL LivingRoomScene, its shipped config and the fixture's real clips loaded through the
-    // card's own media source. The Lamp carries a player on the castle's Portuguese narration (with placeholder captions),
-    // Lamp - Military a player on a 20 s generated tone, Lamp - Economic a player on the long English promotion. Every action is a real
-    // tap or drag on the panel. Only the sound DEVICE is a stand-in (a silent ManualAudioOutput) and the fade's clock a number, so the
-    // 200 s narration never costs 200 s of waiting; PoiCardRealAudioTests puts the real AudioSource under the same card.
     [Category("Card")]
     public class PoiCardAudioSceneTests : SearchSceneFixture
     {
-        // These checks are about the audio reader of a card at its own stops (the app's Peek as the Mini: MiniSceneTests): the card's own
-        // Peek stop, the app's bar aside (SearchSceneFixture.TheCardsOwnPeek)
         protected override bool TheCardsOwnPeek => true;
 
-        // A fresh wall before every test: every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back
         protected override string ReloadsEachTest => "every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back";
 
         private const string GuidePath = "audio/guide_castle_en.mp3";
@@ -47,17 +42,14 @@ namespace TileStories.Tests
             _out = new ManualAudioOutput();
             _audio = new CardAudioService(_out, () => Card.Media, () => _now, () => CardOptions.QueuesAudio(Live.container.audio_when_another_starts));
             Card.UseAudioService(_audio);
-            // - the card remembers in memory: a run never touches the developer's saved answers
             Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield break;
         }
 
-        // - the stack's audio blocks (DC-02: the hero has no Listen; the audio guide is a player in the stack)
         private List<AudioGuideBlockView> Views => Sheet.Stack.BoundViews.OfType<AudioGuideBlockView>().ToList();
         private AudioGuideBlockView Player => Views.Single(v => v.Variant == BuiltInBlocks.AudioGuidePlayer);
         private MiniProbe Mini => MiniProbe.Of(Card);
 
-        // Audio time passes in half-second frames (the device's clip, the fade's clock, the service's step)
         private void Advance(float seconds)
         {
             for (float t = 0f; t < seconds - 0.001f; t += 0.5f)
@@ -75,27 +67,22 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
         }
 
-        // The card at Full, resting: the player is scrolled into a finger's reach by each tap (TapInReach)
         private IEnumerator SelectAtFull(string poiId)
         {
             yield return Select(poiId);
             Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return CardTestInput.Settle();
-            // - a tap during the rise lands where the button was: wait for the sheet to rest at Full
             for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - Sheet.Stops.Full) > 0.5f; frame++) yield return null;
         }
 
         private IEnumerator OpenFull(string poiId)
         {
-            // - selecting the point that is already selected would clear it (a second tap on a marker deselects)
             if (SelectionEventBus.CurrentPoiId != poiId) yield return Select(poiId);
             Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return CardTestInput.UntilSettled(Card.Sheet);
-            // - a tap during the rise lands where the button was (_3.3 P4.4b: the hero's Listen missed, and the later "live edit" read Idle)
             for (int frame = 0; frame < 600 && Mathf.Abs(Sheet.Root.layout.height - Sheet.Stops.Full) > 0.5f; frame++) yield return null;
         }
 
-        // A real tap on the player that must start the narration: a missed tap names the setup, not the feature tested after it
         private IEnumerator TapListenAndPlay()
         {
             yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
@@ -110,18 +97,14 @@ namespace TileStories.Tests
 
         private const string CaptionOf2 = "You are standing on the highest hill of the old city, and from here you can see the whole river.";
 
-        // ---------------- what the wall's cards hold ----------------
-
         [Category("CardSmoke")]
         [UnityTest]
         public IEnumerator TheLamp_HoldsOnePlayerInItsStack_OnTheCastlesRealClip_TheHeroHasNoListen()
         {
-            // - the framework's Open At, whatever stop the shipped wall opens at (its own choice must not leak in, 40-testing)
             Live.container.open_stop = CardOptions.StopPeek;
             yield return Select("lamp");
             Assert.AreEqual(SheetStopRule.Stop.Peek, Sheet.Stop, "the card opens at peek (the framework default)");
             Assert.AreEqual(1, Views.Count, "one audio guide: the player");
-            // - DC-02: the hero's foot is overtitle, title and category; no Listen
             Assert.AreEqual(0, Sheet.Stack.HeroActionViews.OfType<AudioGuideBlockView>().Count(), "no Listen in the hero");
             Assert.AreSame(Header.PeekPart, Sheet.Stack.PeekPart, "the peek stop is the bar");
             Assert.AreEqual(CardAudioState.Idle, _audio.State, "opening a card plays nothing by itself");
@@ -162,8 +145,6 @@ namespace TileStories.Tests
             }
             Assert.AreEqual("Portugal, promotional audio", player.Title.text);
         }
-
-        // ---------------- playing ----------------
 
         [Category("Core")]
         [UnityTest]
@@ -218,16 +199,6 @@ namespace TileStories.Tests
             Advance(2f);
             Assert.AreEqual("0:10 / 2:44", Mini.TimeText.text, "it follows the clip");
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(Mini.OpenButton.worldBound.width, Mini.OpenButton.worldBound.height));
-            // - the AR zoom buttons keep the bottom-right corner: the mini-player must not cover them (the wall's Column choice, WP-101)
-            var zoomBefore = Session.ZoomSettings;
-            Session.ApplyZoomSettings(new ZoomSettings { enabled = true, controls = ZoomControls.Column });
-            yield return null;
-            yield return null;
-            var zoomRoot = Object.FindFirstObjectByType<ZoomControlView>().Root.Q("zoom-control-root");
-            Assert.IsNotNull(zoomRoot, "precondition: the wall has its zoom buttons");
-            Assert.IsTrue(zoomRoot.worldBound.width > 0f && zoomRoot.worldBound.height > 0f, "precondition: they are laid out");
-            Assert.IsFalse(Mini.Root.worldBound.Overlaps(zoomRoot.worldBound), "the mini-player " + Mini.Root.worldBound + " never covers the zoom buttons " + zoomRoot.worldBound);
-            Session.ApplyZoomSettings(zoomBefore);
             yield return Capture("Lamp_Audio_MiniPlayer");
 
             yield return Tap(Mini.PlayButton);
@@ -259,21 +230,12 @@ namespace TileStories.Tests
             Assert.IsTrue(Mini.IsShown, "precondition: the mini-player is on the wall");
             Assert.AreEqual(CardAudioState.Playing, _audio.State, "precondition: the narration plays on");
             for (int i = 0; i < 90 && Mini.StopButton.worldBound.width <= 0f; i++) yield return null;
-            // - the Mini grows out of the screen's foot (U-FX3 E5): measured at rest
             yield return CardTestInput.EffectsDone();
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(Mini.StopButton.worldBound.width, Mini.StopButton.worldBound.height), "X is finger-sized: " + Mini.StopButton.worldBound + " in " + Mini.Root.parent?.name + " shell " + Mini.Root.worldBound);
-            // - the bar is pinned above the zoom strip by its bottom offset, so it can only reach it by growing a second row
             float panelWidth = Mini.Root.panel.visualTree.worldBound.width;
             Assert.AreEqual(Mini.PlayButton.worldBound.center.y, Mini.StopButton.worldBound.center.y, 1f, "play and stop sit on one row at panel width " + panelWidth);
             Assert.AreEqual(Mini.PlayButton.worldBound.center.y, Mini.OpenButton.worldBound.center.y, 1f, "the title too: nothing wraps at panel width " + panelWidth);
             Assert.Greater(Mini.OpenButton.worldBound.width, Mini.StopButton.worldBound.width, "the title keeps more room than a button");
-            var zoomBefore = Session.ZoomSettings;
-            Session.ApplyZoomSettings(new ZoomSettings { enabled = true, controls = ZoomControls.Column });
-            yield return null;
-            yield return null;
-            var zoomRoot = Object.FindFirstObjectByType<ZoomControlView>().Root.Q("zoom-control-root");
-            Assert.IsFalse(Mini.Root.worldBound.Overlaps(zoomRoot.worldBound), "the mini-player (with its stop button) never covers the zoom buttons");
-            Session.ApplyZoomSettings(zoomBefore);
             var searchBar = Object.FindFirstObjectByType<SearchUIHost>().SearchBar.Root;
             Assert.IsTrue(searchBar.worldBound.width > 0f && searchBar.worldBound.height > 0f, "precondition: the search bar is laid out");
             Assert.IsFalse(Mini.Root.worldBound.Overlaps(searchBar.worldBound), "the mini-player " + Mini.Root.worldBound + " never covers the search bar " + searchBar.worldBound);
@@ -301,15 +263,12 @@ namespace TileStories.Tests
             Assert.IsFalse(Mini.IsShown);
             Assert.AreEqual(0, Card.Media.RefCount(GuidePath), "and the clip was given back");
 
-            // - switching to another point's card stops it too (the audio belongs to the card that started it)
             yield return SelectAtFull("lamp");
             yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
             Assert.AreEqual(CardAudioState.Playing, _audio.State);
             yield return Select("lamp_military");
             Assert.AreEqual(CardAudioState.Idle, _audio.State, "another point's card opened: the Lamp's audio stopped with Keep off");
         }
-
-        // ---------------- one audio at a time ----------------
 
         [UnityTest]
         public IEnumerator AnotherPointsAudio_InSwitchMode_FadesTheLampOutAndPlaysTheTone_InQueueMode_TheToneWaitsAndThenPlays()
@@ -336,7 +295,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1f, _out.Volume);
             Assert.AreEqual(0, Card.Media.RefCount(GuidePath), "the narration's clip was given back");
 
-            // - the same again with the setting on Queue: the tone plays, the Lamp is asked for and waits
             Live.container.audio_when_another_starts = CardOptions.AudioQueue;
             yield return SelectAtFull("lamp");
             yield return CardTestInput.TapInReach(Sheet, Player.PlayButton);
@@ -350,8 +308,6 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, Player.Note.resolvedStyle.display);
             Assert.AreEqual(0, _audio.Queue.Count);
         }
-
-        // ---------------- a live edit while it plays ----------------
 
         private static BlockInstanceData Block(WallConfigData config, string poi, string variant) =>
             config.pois.Single(p => p.id == poi).card.blocks.Single(b => b.kind == BuiltInBlocks.AudioGuideKind && b.variant == variant);
@@ -373,7 +329,6 @@ namespace TileStories.Tests
             float position = _audio.Position;
             int loads = _out.LoadCount;
 
-            // - the player's heading and both titles are rewritten in the Editor
             yield return Push(config =>
             {
                 foreach (var cell in Block(config, "lamp", BuiltInBlocks.AudioGuidePlayer).fields.Single(f => f.key == BlockKindDefinition.HeadingField).text.Where(t => t.key.Split('|')[0] == "en")) cell.value = "Hear it";
@@ -390,7 +345,6 @@ namespace TileStories.Tests
             Advance(2f);
             Assert.AreEqual("0:09 / 2:44", Player.TimeText.text, "and it plays on");
 
-            // - both audio blocks are deleted while it plays: the sound goes on, the mini-player shows it after the close
             yield return Push(config =>
             {
                 var blocks = config.pois.Single(p => p.id == "lamp").card.blocks;
@@ -425,8 +379,6 @@ namespace TileStories.Tests
             Assert.AreEqual("pause", player.PlayGlyph.Key, "and the player shows it playing");
         }
 
-        // ---------------- interruptions through the real MonoBehaviour ----------------
-
         [UnityTest]
         public IEnumerator TheRealAudioPlayerComponent_TicksTheService_AndForwardsTheAppPauseAndTheDeviceChange()
         {
@@ -446,7 +398,6 @@ namespace TileStories.Tests
             yield return null;
             Assert.Greater(changes, 0, "real frames tick the playing service (its players are redrawn)");
 
-            // - the phone call: Unity sends OnApplicationPause to every MonoBehaviour
             player.SendMessage("OnApplicationPause", true);
             Assert.IsFalse(_out.IsPlaying, "the app went to the background: the narration is paused");
             Assert.AreEqual(CardAudioState.Playing, _audio.State);
@@ -454,7 +405,6 @@ namespace TileStories.Tests
             Assert.IsTrue(_out.IsPlaying, "back: it goes on");
             Assert.AreEqual(5f, _out.Time, 0.01f, "from the same place");
 
-            // - the earbuds change: AudioSettings.OnAudioConfigurationChanged reaches the player's handler
             int loads = _out.LoadCount;
             _out.DropPlayback();
             typeof(CardAudioPlayer).GetMethod("OnConfigurationChanged", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
@@ -463,8 +413,6 @@ namespace TileStories.Tests
             Assert.IsTrue(_out.IsPlaying);
             Assert.AreEqual(5f, _out.Time, 0.01f, "at the position it had");
         }
-
-        // ---------------- Portuguese ----------------
 
         [UnityTest]
         public IEnumerator InPortuguese_ThePlayerAndTheMiniPlayerSpeakPortuguese()
@@ -478,7 +426,6 @@ namespace TileStories.Tests
             yield return CardTestInput.TapInReach(Sheet, player.PlayButton);
             Assert.AreEqual("Pausar", player.PlayButton.tooltip);
             yield return CardTestInput.TapInReach(Sheet, player.CaptionsButton);
-            // - _3.3 P1b: Per Language media -- the Portuguese card plays the Portuguese narration and shows its own captions
             Assert.AreEqual("audio/guide_castle_pt.mp3", _audio.Current.ClipPath, "the Portuguese card asked for the Portuguese file");
             Assert.AreEqual("guide_castle_pt", _out.Clip.name, "and the device plays it");
             Advance(3f);

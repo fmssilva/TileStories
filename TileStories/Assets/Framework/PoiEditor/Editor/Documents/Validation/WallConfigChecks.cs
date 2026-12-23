@@ -1,3 +1,6 @@
+// The POI Editor's config checks, as pure functions over a config
+// Hierarchy keys, marker taxonomy references and rows, level sizes, density thresholds, LOD bands, search enum and forced fields.
+// WallDataValidator runs them at load, Save and build; the window's alert lists them.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,13 +9,8 @@ using TileStories.Wall;
 
 namespace TileStories.Editor
 {
-    // Today's seven POI Editor checks (V8 of `_6.3_M1_Data_Kit/undo_and_io.md` section 5), moved unchanged out of the window into pure
-    // functions over a config: hierarchy keys, marker taxonomy references, taxonomy rows, the level sizes, density thresholds, LOD bands,
-    // search enum fields and forced search fields. WallDataValidator runs them at load, Save and build; the window's alert lists them.
-    // Every finding names things, never ids.
     internal static class WallConfigChecks
     {
-        // Every check, in the order the window's alert lists them
         public static List<EditorAlertItem> All(WallConfigData config)
         {
             var issues = new List<EditorAlertItem>();
@@ -27,10 +25,6 @@ namespace TileStories.Editor
             return issues;
         }
 
-        // Validates that every POI's hierarchy_level_key resolves to an entry
-        // in config.hierarchy_levels. Returns a list of issues (empty if clean).
-        // Also detects the edge case where hierarchy_levels is empty/null but
-        // POIs have non-empty hierarchy_level_key values.
         public static List<EditorAlertItem> HierarchyLevelKeys(WallConfigData config)
         {
             var issues = new List<EditorAlertItem>();
@@ -43,7 +37,6 @@ namespace TileStories.Editor
                     .Where(e => e != null && !string.IsNullOrEmpty(e.key))
                     .Select(e => e.key))
                 : new HashSet<string>();
-            // - a fix names the levels the way the dropdown lists them, never by key
             string levelNames = string.Join(", ", (config.hierarchy_levels ?? new List<HierarchyLevelEntry>())
                 .Where(e => e != null && !string.IsNullOrEmpty(e.key)).Select(e => "'" + EditorNames.Level(e) + "'"));
 
@@ -54,9 +47,6 @@ namespace TileStories.Editor
                 string key = poi.hierarchy_level_key;
                 if (string.IsNullOrEmpty(key))
                 {
-                    // Spec _2_3 section 11b: an UNSET key silently degrades to MarkerHierarchyResolver.Fallback --
-                    // surface it at editor time. Distinguished from the stale-key branch below so "no level
-                    // assigned" reads differently from "references a deleted level".
                     issues.Add(new EditorAlertItem(
                         subject: EditorNames.Poi(config.pois, poi),
                         value: "<empty>",
@@ -69,7 +59,6 @@ namespace TileStories.Editor
 
                 if (!levelKeys.Contains(key))
                 {
-                    // - the level's row is gone, so it has no name any more: quote exactly what its dropdown shows
                     issues.Add(new EditorAlertItem(
                         subject: EditorNames.Poi(config.pois, poi),
                         value: MissingAsShown(key),
@@ -83,11 +72,6 @@ namespace TileStories.Editor
             return issues;
         }
 
-        // Validates that every POI's category, badge_category, status_level_key and
-        // custom_symbol_key actually resolve to a taxonomy row (_2.2.1/2/3). A stale reference
-        // (the row was renamed or deleted after this POI was authored) degrades silently at
-        // runtime -- CategoryPalette/BadgeCategoryPalette/StatusRamp all fall back quietly -- so
-        // this surfaces it at editor time instead. Non-blocking: never auto-fixes.
         public static List<EditorAlertItem> MarkerTaxonomyReferences(WallConfigData config)
         {
             var issues = new List<EditorAlertItem>();
@@ -131,17 +115,12 @@ namespace TileStories.Editor
             return issues;
         }
 
-        // Every taxonomy row needs a name of its own: a visitor reads it (filter chip, card, results) and the
-        // developer picks it in a POI's dropdown. A blank name makes both show the hidden generated key instead;
-        // two rows with one name make two chips / dropdown entries nobody can tell apart. Rows are named by
-        // their table and position ("row 2"), never by their key.
         public static List<EditorAlertItem> TaxonomyRows(WallConfigData config)
         {
             var issues = new List<EditorAlertItem>();
             if (config == null)
                 return issues;
 
-            // - tab: the Editor tab the table is on ("Global Scene" unless given)
             void Check<T>(string table, string nameColumn, List<T> rows, Func<T, string> nameOf, string tab = "Global Scene") where T : class
             {
                 if (rows == null) return;
@@ -174,8 +153,6 @@ namespace TileStories.Editor
             return issues;
         }
 
-        // Spec _2_4 section 6: in a mode that shrinks, Shrink Starts At must be smaller than Crowded At,
-        // or markers never shrink (LODController.IsDensityConfigValid is the runtime's own detector).
         public static List<EditorAlertItem> DensityThresholds(WallConfigData config)
         {
             var issues = new List<EditorAlertItem>();
@@ -192,7 +169,6 @@ namespace TileStories.Editor
             return issues;
         }
 
-        // Spec _2_4 section 3: the Distance Bands table must go from near to far with sensible values
         public static List<EditorAlertItem> LodBands(WallConfigData config)
         {
             var issues = new List<EditorAlertItem>();
@@ -207,9 +183,6 @@ namespace TileStories.Editor
             return issues;
         }
 
-        // Every Select, Filter & Search option string must be one the runtime understands (the value
-        // arrays of SelectFilterSearchOptions, which the Editor dropdowns offer). A hand-edited or old
-        // config with anything else is reported; the runtime would fall back to a default.
         public static List<EditorAlertItem> SearchEnumFields(WallConfigData config)
         {
             var issues = new List<EditorAlertItem>();
@@ -227,7 +200,6 @@ namespace TileStories.Editor
                     fixHint: $"Pick one of the options in App > Find > {field}."));
             }
 
-            Check("Zoom Trigger", s.selection?.zoom?.trigger, SelectFilterSearchOptions.Triggers);
             Check("Search Mode", s.search?.mode, SelectFilterSearchOptions.Modes);
             Check("Match Words", s.search?.match_mode, SelectFilterSearchOptions.MatchModes);
             Check("Partial Words", s.search?.prefix_matching, SelectFilterSearchOptions.PrefixModes);
@@ -242,9 +214,6 @@ namespace TileStories.Editor
             return issues;
         }
 
-        // Validates that every POI has keywords for any search field marked as forced.
-        // Non-blocking -- shows a warning icon in the SpecificMarker editor as well,
-        // but also surfaces here so the developer sees it on load/save.
         public static List<EditorAlertItem> ForcedSearchFields(WallConfigData config)
         {
             var issues = new List<EditorAlertItem>();
@@ -279,12 +248,8 @@ namespace TileStories.Editor
             return issues;
         }
 
-        // A reference whose row was deleted has no name left: say exactly what its dropdown shows for it
         public static string MissingAsShown(string key) => "shown as '" + key + ReferencePopupOptions.MissingSuffix + "'";
 
-        // Soft sanity check on marker-symbol diameters: flags sizes outside the
-        // plausible range that usually indicate a unit typo (m vs cm). Warning
-        // only -- never blocks editing, never auto-fixes.
         public static List<EditorAlertItem> HierarchyLevelSizeRange(
             IEnumerable<global::TileStories.Data.HierarchyLevelEntry> levels)
         {

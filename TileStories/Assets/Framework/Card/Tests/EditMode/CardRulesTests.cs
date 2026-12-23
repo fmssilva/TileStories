@@ -1,3 +1,6 @@
+// The card's pure rules: BlockFieldReader and CardTapRule
+// Typed, language-aware reads; tap vs drag and tap-outside dismiss (_3.1 sections 3-4).
+// The sheet's stops: SheetStopRuleTests (Services) and CardSheetOptionsTests.
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
@@ -7,8 +10,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The card's pure rules (_3.1 sections 3-4): BlockFieldReader (typed, language-aware reads) and CardTapRule (tap vs drag,
-    // tap-outside dismiss). The sheet's stops: SheetStopRuleTests (Services) and CardSheetOptionsTests.
     [Category("Card")]
     public class CardRulesTests
     {
@@ -18,8 +19,6 @@ namespace TileStories.Editor.Tests
             foreach (var (lang, value) in entries) list.Add(new ScopeCell(lang, value));
             return list;
         }
-
-        // ---------------- BlockFieldReader ----------------
 
         [Test]
         public void Localized_ReadsTheVisitorLanguageOnly_NoOtherLanguageStandsIn()
@@ -70,8 +69,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(BlockFieldReader.HasContent(new BlockFieldValue(), BlockFieldType.Toggle), "a toggle always has a value");
         }
 
-        // ---------------- CardTapRule ----------------
-
         [Test]
         public void ATap_IsShortAndStill_ADragOrLongPressIsNot()
         {
@@ -90,14 +87,11 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(CardTapRule.ShouldDismiss(cardOpen: false, true, true, false), "no card open");
         }
 
-        // _3.3 S4a: a tap belongs to what was under its PRESS -- a block page's Back closes the page on the release, and the same point then
-        // shows the camera. The real CardTapOutside with no zoom (it closes at once) and no EventSystem in Edit Mode, so the release lands on
-        // nothing: only the press decides
         [Test]
         public void CardTapOutside_ATapThatLandedOnSomething_NeverClosesTheCard_EvenWhenItsReleaseFindsNothing()
         {
             int closes = 0;
-            var tapOutside = new CardTapOutside(() => 0f, () => new CardSettings(), () => null, () => true, () => closes++);
+            var tapOutside = new CardTapOutside(() => 0f, () => new CardSettings(), () => true, () => closes++);
             var at = new Vector2(40f, 40f);
             Assert.IsFalse(tapOutside.HandleScreenTap(at, at, 0f, 0.1f, pressedOnSomething: true), "the press landed on a button: the button's tap");
             Assert.AreEqual(0, closes, "...the card stays open");
@@ -105,7 +99,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, closes, "...closes the card");
         }
 
-        // _3.1 step 7B: only a whole web address ever reaches the device (today_map's Directions)
         [Test]
         public void WebLinkRule_OpensOnlyAWholeHttpOrHttpsAddress()
         {
@@ -118,7 +111,6 @@ namespace TileStories.Editor.Tests
                 Assert.IsFalse(WebLinkRule.IsOpenable(refused), "refused: '" + refused + "'");
                 Assert.AreEqual("", WebLinkRule.Openable(refused));
             }
-            // - a stored Url field: HasContent is "a link the card opens", so a required one that is not is not shown
             Assert.IsTrue(BlockFieldReader.HasContent(new BlockFieldValue { value = "https://example.org" }, BlockFieldType.Url));
             Assert.IsFalse(BlockFieldReader.HasContent(new BlockFieldValue { value = "example.org" }, BlockFieldType.Url));
         }

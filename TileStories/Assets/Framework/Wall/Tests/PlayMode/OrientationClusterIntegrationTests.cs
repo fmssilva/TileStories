@@ -1,3 +1,6 @@
+// Block 4 composition test (_2.1_Marker_Orientation.md section 15, test (c)): a
+// spawned cluster aggregate's rotation must change when the camera rotates, driven
+// through the REAL LODController cluster-spawn path (not a hand-built cluster -
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,13 +19,6 @@ using UnityEditor;
 
 namespace TileStories.Tests
 {
-    // Block 4 composition test (_2.1_Marker_Orientation.md section 15, test (c)): a
-    // spawned cluster aggregate's rotation must change when the camera rotates, driven
-    // through the REAL LODController cluster-spawn path (not a hand-built cluster -
-    // 40-testing.md 4.2.1 requires the actual call site be reached, not just grep-visible).
-    // This is the direct regression test for S7 (POI_Cluster.prefab previously had no
-    // MarkerBillboard at all and was spawned with Quaternion.identity forever).
-    // Harness mirrors ClusterPipelineIntegrationTests.cs's proven real-config approach.
     [Category("Wall")]
     public class OrientationClusterIntegrationTests
     {
@@ -58,11 +54,8 @@ namespace TileStories.Tests
             _config = config;
 
             _look = MarkerVisualSettings.Default();
-            _look.Style = WallMarkerStyle.From(_config);   // the wall's own tables, for the markers this test initialises itself
+            _look.Style = WallMarkerStyle.From(_config);
 
-            // - MarkerBillboard finds its camera through Camera.main, which is the FIRST MainCamera-tagged camera alive: one left by
-            // an earlier fixture (seen in full runs and in the model fixtures run before this one) made every billboard follow that
-            // camera, so turning this test's own camera moved nothing. Clear strays first, as EffectsPreviewRenderTests does.
             foreach (var stray in GameObject.FindGameObjectsWithTag("MainCamera"))
                 Object.DestroyImmediate(stray);
             var camGO = new GameObject("TestCam", typeof(Camera));
@@ -74,9 +67,6 @@ namespace TileStories.Tests
             _camera.fieldOfView = 60f;
             _tracked.Add(camGO);
 
-            // Real WallSession, inactive so Awake never fires - same idiom as
-            // ARZoomRoutingTests.cs - with _config injected so its OrientationSettings
-            // property resolves for LODController.EnsureSettings to pick up.
             var correctionAnchorGO = new GameObject("PlacementCorrectionAnchor");
             _tracked.Add(correctionAnchorGO);
 
@@ -87,7 +77,6 @@ namespace TileStories.Tests
             SetPrivate(_wallSession, "correctionAnchor", correctionAnchorGO.transform);
             _tracked.Add(wsGO);
 
-            ARZoomState.SetZoom(1f, 1f, 100f);
             _controller = MakeController(TestSettings());
             SetPrivate(_controller, "_camera", _camera);
             SetPrivate(_controller, "_wallSession", _wallSession);
@@ -138,8 +127,8 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator RealConfig_LampFamily_ClusterRotationChangesWhenCameraRotates()
         {
-            RunPipelineOnce(); // cycle 1: pendingClusters, densityState stays Normal
-            RunPipelineOnce(); // cycle 2: densityState commits Clustered -> real aggregate forms
+            RunPipelineOnce();
+            RunPipelineOnce();
 
             var views = GetPrivate<List<MarkerClusterView>>(_controller, "_activeClusterViews");
             Assert.AreEqual(1, views.Count, "exactly one real aggregate must form for the lamp family.");
@@ -149,13 +138,10 @@ namespace TileStories.Tests
             Assert.IsNotNull(billboard, "POI_Cluster.prefab must carry a MarkerBillboard (S7 regression).");
             Assert.IsNotNull(billboard.ConfiguredSettings, "LODController must have called MarkerBillboard.Configure for the new cluster view.");
 
-            yield return null; // let LateUpdate resolve the first rotation
+            yield return null;
             Quaternion before = clusterGO.transform.rotation;
 
             _camera.transform.RotateAround(LampCentroid, Vector3.up, 60f);
-            // - the billboard eases toward the new pose by Time.deltaTime (MarkerBillboard.RotationSmoothingTimeS), so ONE frame moves
-            // it by however long that frame was: wait for the move by condition, with a frame cap, instead of betting on one
-            // frame (40-testing 4.2.4b, "time is the test's").
             int frames = 0;
             while (frames < 60 && Quaternion.Angle(before, clusterGO.transform.rotation) <= 1f)
             {
@@ -168,8 +154,6 @@ namespace TileStories.Tests
                 "the real spawned cluster's rotation must change when the camera rotates - it must not be stuck at Quaternion.identity forever (S7)."
                 + " After " + frames + " frames, Time.deltaTime " + Time.deltaTime + ", timeScale " + Time.timeScale + ".");
         }
-
-        // ---- harness (mirrors ClusterPipelineIntegrationTests.cs) ----
 
         private static LodSettings TestSettings() => new()
         {

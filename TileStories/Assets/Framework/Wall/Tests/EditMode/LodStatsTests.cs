@@ -1,3 +1,6 @@
+// The live LOD readout: LodStats counts one evaluation's final units
+// Pure: fabricated units in each state the pipeline can leave a marker in; the window turns them into text.
+// The same counts on real markers are asserted by LodWallSceneTests.
 using System.Collections.Generic;
 using NUnit.Framework;
 using TileStories.Editor;
@@ -7,9 +10,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The live LOD readout (LOD > Test): LodStats counts one evaluation's final units, the window turns
-    // them into text. Pure: fabricated units in each state the pipeline can leave a marker in. The same
-    // counts on REAL markers are asserted by LodWallSceneTests.
     [Category("Wall")]
     public class LodStatsTests
     {
@@ -31,14 +31,14 @@ namespace TileStories.Tests
             cappedCluster.clusterMembers = new List<VisualUnit> { new(), new() };
             var units = new List<VisualUnit>
             {
-                Unit(0), Unit(0, shrink: 0.5f),                            // near band: 2 shown, 1 of them shrunk
-                Unit(1), Unit(1, visible: false),                          // far band: 1 shown, 1 cut by Max markers
-                Unit(1, visible: false, state: DensityState.Clustered),    // hidden by Select & Hide
-                Unit(0, inView: false, visible: false),                    // culled
+                Unit(0), Unit(0, shrink: 0.5f),
+                Unit(1), Unit(1, visible: false),
+                Unit(1, visible: false, state: DensityState.Clustered),
+                Unit(0, inView: false, visible: false),
                 cluster, cappedCluster,
             };
 
-            var s = LodStats.From(units, Bands, 2f);
+            var s = LodStats.From(units, Bands);
 
             Assert.AreEqual(6 + 4 + 2, s.Markers, "6 individual units + the members merged into both clusters");
             Assert.AreEqual(3, s.Shown);
@@ -48,7 +48,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1, s.OutOfView);
             Assert.AreEqual(1, s.Clusters);
             Assert.AreEqual(4, s.InClusters);
-            Assert.AreEqual(2f, s.ZoomFactor);
             Assert.AreEqual(2, s.Bands.Count);
             Assert.AreEqual((2, 2), (s.Bands[0].Shown, s.Bands[0].InBand), "near band: the culled marker is not in it");
             Assert.AreEqual((2, 5), (s.Bands[1].Shown, s.Bands[1].InBand), "far band: 1 marker + 1 cluster of 5 units");
@@ -61,14 +60,14 @@ namespace TileStories.Tests
             var s = new LodStats
             {
                 Markers = 28, Shown = 12, Shrunk = 4, Clusters = 1, InClusters = 9, HiddenByCrowding = 2,
-                HiddenByMaxMarkers = 3, OutOfView = 2, ZoomFactor = 1.5f,
+                HiddenByMaxMarkers = 3, OutOfView = 2,
                 Bands = new List<LodStats.Band> { new(2f, -1, 5, 5), new(9999f, 5, 9, 5) },
             };
             string text = POIEditorToolWindow.LodLiveReadout(s);
             StringAssert.Contains("Shown: 12 of 28 markers (4 smaller and fainter)", text);
             StringAssert.Contains("Clusters: 1 (holding 9 markers)", text);
             StringAssert.Contains("Hidden by crowding: 2 | by Max markers: 3 | out of view: 2", text);
-            StringAssert.Contains("Zoom: 1.5x", text);
+            StringAssert.DoesNotContain("Zoom", text, "no camera zoom to report");
             StringAssert.Contains("Band 1 (up to 2 m, all): 5 of 5 shown", text);
             StringAssert.Contains("Band 2 (up to 9999 m, max 5): 5 of 9 shown", text);
             foreach (char c in text) Assert.Less((int)c, 128, "ASCII only");

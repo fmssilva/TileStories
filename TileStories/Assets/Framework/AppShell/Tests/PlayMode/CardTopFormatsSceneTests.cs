@@ -1,5 +1,5 @@
-// U-DC22 on the real LivingRoom scene: the card's top band (the kit top bar's band, the card's colour fading under the buttons),
-// the hero's words and the domain's formats (phone/tablet x portrait/landscape, guide panel and Mini clear, the chosen place at Half).
+// U-DC22: the card's top band, hero words and formats on LivingRoom
+// The kit top bar's band with the card's colour fading under the buttons; phone/tablet x portrait/landscape.
 // Prints: TestEvidence/U-DC22/<state>_<format>_<style>_<mode>.png.
 using System.Collections;
 using System.Collections.Generic;
@@ -131,7 +131,6 @@ namespace TileStories.Tests
                 + Sheet.Flow.Down.worldBound + " foot " + ButtonsFoot() + " strip " + Sheet.TopBand.worldBound + " band " + Sheet.TopBand.worldBound
                 + " sheet " + Sheet.Root.worldBound + " scroll " + Sheet.Stack.Scroll.contentViewport.worldBound);
         }
-
 
         [UnityTest]
         public IEnumerator TheTopBar_HasNoBandOverThePicture_AndThePageSurfacePastIt()
@@ -286,7 +285,6 @@ namespace TileStories.Tests
             }
         }
 
-
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_TopStrip()
         {
@@ -379,7 +377,7 @@ namespace TileStories.Tests
                     var read = Session.Documents.Read(AppShellRegistrations.Screens, r => screens = r);
                     while (read.MoveNext()) yield return read.Current;
                     WallArSessionHost.Of(Session).ShowFlat(true, AppLaunchHost.Picture(Session, screens));
-                    ARZoomState.SetZoom(2f, 1f, 12f);
+                    UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
                     yield return Frames(4);
                     var marker = Marker(Painting);
                     yield return Put(marker, 0.5f, 0.3f);

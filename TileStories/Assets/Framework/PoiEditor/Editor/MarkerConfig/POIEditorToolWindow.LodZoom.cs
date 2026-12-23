@@ -1,9 +1,6 @@
 // POIEditorToolWindow.LodZoom.cs
-//
+// 
 // Partial: the LOD and Zoom sections of Global Scene (_2.4_Marker_LOD.md) -- their sub-foldouts,
-// the Distance Bands table, the LOD demo field controls and the live LOD readout. Texts live in
-// LodZoomHelp.cs, rules in LodEditorRules.cs, the shared row drawers in Shared/FieldRows.cs.
-
 using System;
 using System.Collections.Generic;
 using UnityEditor;
@@ -15,10 +12,6 @@ namespace TileStories.Editor
 {
     public partial class POIEditorToolWindow
     {
-        // ---- LOD section ----
-        // Sub-foldouts in the order a developer tunes them: Distance Bands (how many, by distance),
-        // Crowding (what a crowded marker does), Clusters (only when clusters can happen),
-        // Transitions & Performance, then the shared Test sub-foldout with the LOD demo field.
 
         private bool _showLodBands = true;
         private bool _showLodCrowding = true;
@@ -26,13 +19,10 @@ namespace TileStories.Editor
         private bool _showLodTransitions = true;
         private readonly TestGuideState _lodTest = new TestGuideState();
 
-        // Column widths of the Distance Bands table
         private const float LodBandDistanceWidth = 90f;
         private const float LodBandCountWidth = 90f;
         private const float LodBandDetailsWidth = 26f;
 
-        // Test seam: reports each band table cell's drawn rect (column name, row index) on Repaint.
-        // Null in production, so zero cost -- the same idea as HierarchyCheckboxRectProbe.
         internal static Action<string, int, Rect> LodBandCellRectProbe;
 
         private void DrawGlobalLodSection()
@@ -46,7 +36,6 @@ namespace TileStories.Editor
             var lod = _config.lod_settings;
             lod.enabled = DrawToggleField("Enable LOD", lod.enabled, LodEnabledHelp);
 
-            // off hides the settings (their values are kept); the Test stays, like every domain's
             if (lod.enabled)
             {
                 DrawLodBandsSubSection(lod);
@@ -59,18 +48,14 @@ namespace TileStories.Editor
             DrawDomainTestSubSection(_lodTest, LodSceneTestGuide, LodPlaymodeTestGuide, LodDeviceTestGuide, DrawLodTestControls);
         }
 
-        // LOD > Test, before the guides: the demo field, then what LOD is doing right now
         private void DrawLodTestControls()
         {
             DrawLodDemoFieldControls();
             DrawLodLiveReadout();
         }
 
-        // When a live readout (LOD, Displacement) was last drawn: OnInspectorUpdate keeps it moving only
-        // while one is on screen
         private double _liveReadoutDrawnAt = -1d;
 
-        // "Live LOD Readout": in Play Mode, what the running LOD pipeline decided in its last evaluation
         private void DrawLodLiveReadout()
         {
             EditorGUILayout.Space(4f);
@@ -94,14 +79,12 @@ namespace TileStories.Editor
             EditorRowEnd();
         }
 
-        // Keep the live readouts moving while Play runs and one was drawn in the last second
         private void RepaintLiveReadoutsWhilePlaying()
         {
             if (Application.isPlaying && EditorApplication.timeSinceStartup - _liveReadoutDrawnAt < 1d)
                 Repaint();
         }
 
-        // The readout's text, one fact per line (pure, so its wording is tested)
         internal static string LodLiveReadout(LodStats s)
         {
             var sb = new System.Text.StringBuilder();
@@ -112,7 +95,6 @@ namespace TileStories.Editor
             sb.Append("\nHidden by crowding: ").Append(s.HiddenByCrowding)
               .Append(" | by Max markers: ").Append(s.HiddenByMaxMarkers)
               .Append(" | out of view: ").Append(s.OutOfView);
-            sb.Append("\nZoom: ").Append(s.ZoomFactor.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)).Append("x");
             for (int i = 0; i < s.Bands.Count; i++)
             {
                 var b = s.Bands[i];
@@ -136,12 +118,10 @@ namespace TileStories.Editor
             foreach (string problem in LodEditorRules.BandProblems(lod.bands))
                 EditorGUILayout.HelpBox(problem, MessageType.Warning);
 
-            // + Add band and Suggest Values share one row, half the width each
             DrawEditorRow(out float rowWidth, out _, IndentLevel1);
             float half = (rowWidth - 4f) * 0.5f;
             if (GUILayout.Button("+ Add band", GUILayout.Width(half), GUILayout.ExpandWidth(false)))
             {
-                // a new far row: 1 m beyond the current last one, same count as that row
                 var last = lod.bands.Count > 0 ? lod.bands[lod.bands.Count - 1] : null;
                 lod.bands.Add(new LodBandEntry
                 {
@@ -157,8 +137,6 @@ namespace TileStories.Editor
             lod.hysteresis_margin_m = Mathf.Max(0f, DrawScalarField("Band Hysteresis (m)", lod.hysteresis_margin_m, LodBandHysteresisHelp, IndentLevel1));
         }
 
-        // The Distance Bands table: header + one row per band, each row a TableRowScope (the cells are
-        // EditorGUI rect controls). A delete is applied after the loop, so no layout group is ever left open.
         private void DrawLodBandTable(List<LodBandEntry> bands)
         {
             using (new TableRowScope())
@@ -207,9 +185,6 @@ namespace TileStories.Editor
                 LodBandCellRectProbe(column, row, GUILayoutUtility.GetLastRect());
         }
 
-        // Suggest Values: the POI-count starting point for the bands and the two crowding counts only.
-        // Every other LOD field (and Zoom) keeps its value. Runs inside the tab's mutation scope, so it
-        // is one undoable edit.
         internal void ApplySuggestedLodValues()
         {
             var suggested = LodAutoSuggest.Suggest(_config.pois?.Count ?? 0);
@@ -276,7 +251,6 @@ namespace TileStories.Editor
                 lod.fov_culling_margin_deg = Mathf.Max(0f, DrawScalarField("Culling Margin (deg)", lod.fov_culling_margin_deg, LodFovMarginHelp, IndentLevel1 + ConditionalAdvance));
         }
 
-        // "Add LOD demo field" and, while it is on, its settings (built by DemoFieldSpawner from WallSession)
         private void DrawLodDemoFieldControls()
         {
             if (_config.demo_field == null) _config.demo_field = new DemoFieldSettings();
@@ -286,7 +260,6 @@ namespace TileStories.Editor
             field.enabled = DrawToggleField("Add LOD demo field", field.enabled, DemoFieldHelp, IndentLevel1);
             bool justTurnedOn = field.enabled && !wasOn;
             MakeThisTheOnlyActiveDemoView(DemoView.LodDemoField, justTurnedOn);
-            // first time on: a few markers per level, so the field is never empty
             if (justTurnedOn && (field.level_counts == null || field.level_counts.Count == 0))
                 SeedDemoFieldCounts(field, 4);
             if (!field.enabled) return;
@@ -325,7 +298,6 @@ namespace TileStories.Editor
             EditorRowEnd();
         }
 
-        // Give every hierarchy level the same starting count (the switch's first tick)
         private void SeedDemoFieldCounts(DemoFieldSettings field, int perLevel)
         {
             field.level_counts = new List<DemoFieldLevelCount>();
@@ -335,7 +307,6 @@ namespace TileStories.Editor
                     field.level_counts.Add(new DemoFieldLevelCount { level_key = level.key, count = perLevel });
         }
 
-        // Write one level's count, adding its row if the level has none yet
         private static void SetDemoFieldCount(DemoFieldSettings field, string levelKey, int count)
         {
             if (field.level_counts == null) field.level_counts = new List<DemoFieldLevelCount>();
@@ -344,46 +315,5 @@ namespace TileStories.Editor
             else row.count = count;
         }
 
-        // ---- Zoom section ----
-
-        private bool _showZoomRange = true;
-        private bool _showZoomGestures = true;
-        private readonly TestGuideState _zoomTest = new TestGuideState();
-
-        private void DrawGlobalZoomSection()
-        {
-            if (_config == null || _config.zoom_settings == null)
-            {
-                EditorGUILayout.HelpBox("No zoom settings to configure.", MessageType.Info);
-                return;
-            }
-
-            var zoom = _config.zoom_settings;
-            zoom.enabled = DrawToggleField("Enable Zoom", zoom.enabled, ZoomEnabledHelp);
-            if (zoom.enabled)
-            {
-                EditorGUILayout.Space(4f);
-                _showZoomRange = EditorGUILayout.Foldout(_showZoomRange, "Zoom Range", true, EditorStyles.foldoutHeader);
-                if (_showZoomRange)
-                {
-                    zoom.min_factor = DrawSliderField("Min Zoom", zoom.min_factor, 1f, 10f, ZoomMinHelp, IndentLevel1);
-                    zoom.max_factor = DrawSliderField("Max Zoom", Mathf.Max(zoom.max_factor, zoom.min_factor), zoom.min_factor, 10f, ZoomMaxHelp, IndentLevel1);
-                }
-
-                EditorGUILayout.Space(4f);
-                _showZoomGestures = EditorGUILayout.Foldout(_showZoomGestures, "Gestures & Buttons", true, EditorStyles.foldoutHeader);
-                if (_showZoomGestures)
-                {
-                    zoom.tap_step = DrawSliderField("Double-Tap Step", zoom.tap_step, 1.1f, 4f, ZoomTapStepHelp, IndentLevel1);
-                    zoom.tap_levels = DrawIntSliderField("Double-Tap Levels", zoom.tap_levels, 1, 6, ZoomTapLevelsHelp, IndentLevel1);
-                    zoom.transition_duration_s = DrawSliderField("Transition (s)", zoom.transition_duration_s, 0f, 2f, ZoomTransitionHelp, IndentLevel1);
-                    zoom.double_tap_window_s = DrawSliderField("Double-Tap Window (s)", zoom.double_tap_window_s, 0.1f, 1f, ZoomDoubleTapWindowHelp, IndentLevel1);
-                    zoom.double_tap_move_tolerance_px = DrawSliderField("Tap Tolerance (px)", zoom.double_tap_move_tolerance_px, 5f, 200f, ZoomDoubleTapMoveToleranceHelp, IndentLevel1);
-                    zoom.controls = DrawPopupField("Zoom Controls", ZoomControls.Of(zoom), ZoomControls.Options, ZoomControls.Labels, ZoomControlsHelp, IndentLevel1);
-                }
-            }
-
-            DrawDomainTestSubSection(_zoomTest, ZoomSceneTestGuide, ZoomPlaymodeTestGuide, ZoomDeviceTestGuide);
-        }
     }
 }

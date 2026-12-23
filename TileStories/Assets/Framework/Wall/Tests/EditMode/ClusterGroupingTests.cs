@@ -1,3 +1,6 @@
+// Tier 0 (pure static API): ClusterGrouping (spec section 6.1).
+// No scene, no MonoBehaviour, no Camera -- screen-space positions and
+// effective distances are passed in by the caller, so the static math
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
@@ -7,10 +10,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Tier 0 (pure static API): ClusterGrouping (spec section 6.1).
-    // No scene, no MonoBehaviour, no Camera -- screen-space positions and
-    // effective distances are passed in by the caller, so the static math
-    // is fully deterministic and EditMode-runnable with new().
     [Category("Wall")]
     public class ClusterGroupingTests
     {
@@ -19,13 +18,8 @@ namespace TileStories.Tests
         [SetUp]
         public void SetUp()
         {
-            // Pin ARZoomState.ZoomFactor to 1f so CentroidEffectiveDistance == raw
-            // Vector3.Distance. SetZoom is the public write path (ZoomFactor is get-only).
-            ARZoomState.SetZoom(1f, 1f, 100f);
             _defaultBands = LodSettings.DefaultBands();
         }
-
-        // --- Group ---
 
         [Test]
         public void Group_EmptyInput_ReturnsEmpty()
@@ -46,7 +40,6 @@ namespace TileStories.Tests
         [Test]
         public void Group_TwoCloseMarkers_OneGroup()
         {
-            // 3-4-5 triangle: screen distance exactly 5 <= radius 10 -> clustered.
             var a = new VisualUnit { poiId = "p1" };
             var b = new VisualUnit { poiId = "p2" };
             var screen = new Dictionary<string, Vector2>
@@ -57,7 +50,6 @@ namespace TileStories.Tests
             var groups = ClusterGrouping.Group(new List<VisualUnit> { a, b }, screen, 10f);
             Assert.AreEqual(1, groups.Count);
             Assert.AreEqual(2, groups[0].Count);
-            // Members sorted by poiId (deterministic, spec section 6.1).
             Assert.AreEqual("p1", groups[0][0].poiId);
             Assert.AreEqual("p2", groups[0][1].poiId);
         }
@@ -74,7 +66,6 @@ namespace TileStories.Tests
             };
             var groups = ClusterGrouping.Group(new List<VisualUnit> { a, b }, screen, 10f);
             Assert.AreEqual(2, groups.Count);
-            // Group order by lowest poiId -> p1 group first.
             Assert.AreEqual("p1", groups[0][0].poiId);
             Assert.AreEqual("p2", groups[1][0].poiId);
         }
@@ -82,7 +73,6 @@ namespace TileStories.Tests
         [Test]
         public void Group_GroupOrderIsStableAcrossInputOrder()
         {
-            // Feed in reverse poiId order; output must still lead with the lowest poiId.
             var units = new List<VisualUnit>
             {
                 new VisualUnit { poiId = "p3" },
@@ -91,7 +81,7 @@ namespace TileStories.Tests
             };
             var screen = new Dictionary<string, Vector2>
             {
-                ["p3"] = new Vector2(100, 0), // p3 isolated: > radius from p1/p2 [expect 2 groups]
+                ["p3"] = new Vector2(100, 0),
                 ["p1"] = new Vector2(1, 0),
                 ["p2"] = new Vector2(2, 0),
             };
@@ -115,8 +105,6 @@ namespace TileStories.Tests
         [Test]
         public void Group_TransitiveChainOneConnectedComponent()
         {
-            // a-b within radius, b-c within radius, a-c NOT -- union-find must still
-            // merge all three into one component (not split a from c).
             var units = new List<VisualUnit>
             {
                 new VisualUnit { poiId = "a" },
@@ -142,13 +130,11 @@ namespace TileStories.Tests
             var screen = new Dictionary<string, Vector2>
             {
                 ["p1"] = new Vector2(0, 0),
-                ["p2"] = new Vector2(10, 0), // sqrMagnitude == radius^2 -> <= true
+                ["p2"] = new Vector2(10, 0),
             };
             var groups = ClusterGrouping.Group(new List<VisualUnit> { a, b }, screen, 10f);
             Assert.AreEqual(1, groups.Count);
         }
-
-        // --- Centroid ---
 
         [Test]
         public void Centroid_MeanOfWorldPositions()
@@ -169,8 +155,6 @@ namespace TileStories.Tests
             Assert.AreEqual(Vector3.zero, ClusterGrouping.Centroid(new List<VisualUnit>()));
         }
 
-        // --- CentroidEffectiveDistance ---
-
         [Test]
         public void CentroidEffectiveDistance_ZoomOne_EqualsRawDistance()
         {
@@ -178,8 +162,6 @@ namespace TileStories.Tests
             var cam = new Vector3(0, 0, 10);
             Assert.AreEqual(10f, ClusterGrouping.CentroidEffectiveDistance(centroid, cam), 1e-4f);
         }
-
-        // --- MemberIds ---
 
         [Test]
         public void MemberIds_ExtractsPoiIdsInOrder()
@@ -200,8 +182,6 @@ namespace TileStories.Tests
         {
             Assert.AreEqual(0, ClusterGrouping.MemberIds(new List<VisualUnit>()).Count);
         }
-
-        // --- Signature ---
 
         [Test]
         public void Signature_SortedPipeJoined()
@@ -230,8 +210,6 @@ namespace TileStories.Tests
             Assert.AreEqual("p1", ClusterGrouping.Signature(new List<string> { "p1" }));
         }
 
-        // --- Overlaps ---
-
         [Test]
         public void Overlaps_SharedMember_True()
         {
@@ -256,12 +234,9 @@ namespace TileStories.Tests
             Assert.IsFalse(ClusterGrouping.Overlaps(null, new List<string> { "a" }));
         }
 
-        // --- RepresentativeDistance (the Band Source rule) ---
-
         [Test]
         public void RepresentativeDistance_Centroid_UsesPassedCentroidDistance()
         {
-            // 10m centroid distance wins regardless of the members' own distances.
             var group = new List<VisualUnit> { new VisualUnit { poiId = "p1", effectiveDistance = 0f } };
             Assert.AreEqual(10f, ClusterGrouping.RepresentativeDistance(group, "centroid", 10f));
             Assert.AreEqual(2, LODController.FindBand(10f, _defaultBands).Index);
@@ -283,7 +258,6 @@ namespace TileStories.Tests
                 new VisualUnit { poiId = "a", effectiveDistance = 20f },
                 new VisualUnit { poiId = "b", effectiveDistance = 3f },
             };
-            // min member eff distance = 3f -> band 1 (2m..7m)
             float d = ClusterGrouping.RepresentativeDistance(group, "nearest_member", 999f);
             Assert.AreEqual(3f, d);
             Assert.AreEqual(1, LODController.FindBand(d, _defaultBands).Index);
@@ -297,13 +271,10 @@ namespace TileStories.Tests
                 new VisualUnit { poiId = "a", effectiveDistance = 3f },
                 new VisualUnit { poiId = "b", effectiveDistance = 20f },
             };
-            // max member eff distance = 20f -> band 2
             float d = ClusterGrouping.RepresentativeDistance(group, "farthest_member", 0f);
             Assert.AreEqual(20f, d);
             Assert.AreEqual(2, LODController.FindBand(d, _defaultBands).Index);
         }
-
-        // --- BuildAggregate ---
 
         [Test]
         public void BuildAggregate_PopulatesOwnedFields_LeavesCallerFieldsDefault()
@@ -322,8 +293,8 @@ namespace TileStories.Tests
             Assert.AreEqual(0, agg.hierarchyLevelIndex);
             Assert.AreEqual(DensityState.Clustered, agg.densityState);
             Assert.AreEqual(2, agg.clusterMembers.Count);
-            Assert.IsNull(agg.clusterView);                          // caller-owned
-            Assert.AreEqual(default(LodBand), agg.band);              // caller-owned
+            Assert.IsNull(agg.clusterView);
+            Assert.AreEqual(default(LodBand), agg.band);
         }
     }
 }

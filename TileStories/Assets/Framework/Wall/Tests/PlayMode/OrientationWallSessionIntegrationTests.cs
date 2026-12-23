@@ -1,3 +1,6 @@
+// Block 4 composition test (_2.1_Marker_Orientation.md section 15): proves
+// WallSession.SpawnPOIs's new orientation wiring is actually reached from the real
+// runtime bootstrap path, not just callable in isolation (40-testing.md 4.2.1). Follows
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,14 +21,6 @@ using UnityEditor;
 
 namespace TileStories.Tests
 {
-    // Block 4 composition test (_2.1_Marker_Orientation.md section 15): proves
-    // WallSession.SpawnPOIs's new orientation wiring is actually reached from the real
-    // runtime bootstrap path, not just callable in isolation (40-testing.md 4.2.1). Follows
-    // this codebase's established pattern (see ARZoomRoutingTests.cs) of building
-    // WallSession on an INACTIVE GameObject so Awake never fires, reflect-injecting _config,
-    // then invoking the private SpawnPOIs() directly - this avoids racing the real
-    // LoadConfigCoroutine/IWallTracker lifecycle, which every other integration test in this
-    // codebase also avoids for the same reason.
     [Category("Wall")]
     [Category("Core")]
     public class OrientationWallSessionIntegrationTests
@@ -45,10 +40,7 @@ namespace TileStories.Tests
             yield return TestWall.LoadAsync( c => config = c);
             Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load for this integration test.");
             _config = config;
-            // The developer's own dev-tool switch ("Add effects demo grid") in the shipped config must never
-            // change what an orientation test spawns (it adds a second camera on this test's render texture).
             _config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();
-
 
             foreach (var stray in GameObject.FindGameObjectsWithTag("MainCamera"))
                 Object.DestroyImmediate(stray);
@@ -124,10 +116,6 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator SpawnPOIs_WallFixed_UsesPoiAuthoredRotation()
         {
-            // Real bug caught while cross-checking Block 4 against Block 7: SpawnPOIs used to
-            // hard-set localRotation = Quaternion.identity before MarkerBillboard.Configure
-            // captured it as the "authored" rotation, so wall_fixed markers could never
-            // reflect editor_rotation_x/y/z_deg at runtime. Fixed in the same session.
             _config.orientation_settings.facing_mode = "wall_fixed";
             var poi = _config.pois.First();
             poi.editor_rotation_x_deg = 12f;
@@ -148,8 +136,6 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator SpawnPOIs_HierarchyLevelOverride_BeatsWallDefault()
         {
-            // Pick a real hierarchy level and give it an override programmatically - no
-            // shipped wall config authors this field yet since it is brand new.
             var overriddenLevel = _config.hierarchy_levels.First();
             overriddenLevel.facing_mode_override = "wall_fixed";
 
@@ -165,7 +151,6 @@ namespace TileStories.Tests
                 "The POI's hierarchy level override must reach MarkerBillboard.Configure, not the wall's default mode.");
         }
 
-        // Tier 0.5 - occlusion check on a real spawned marker (section 15 Block 4).
         [UnityTest]
         public IEnumerator SpawnPOIs_RealMarker_SymbolIsTopmostRaycastTarget()
         {
@@ -173,8 +158,6 @@ namespace TileStories.Tests
             Assert.Greater(ws.SpawnedMarkers.Count, 0);
             var marker = ws.SpawnedMarkers[0];
 
-            // Skip past the reveal fade/scale-in so tappability doesn't depend on frame
-            // timing (same fix as OrientationGalleryHarness.SpawnEntry / DisplacementGalleryTests).
             var reveal = marker.GetComponent<MarkerRevealEffect>();
             if (reveal != null) { reveal.SkipToEnd(); }
 
@@ -190,11 +173,6 @@ namespace TileStories.Tests
                 "A real WallSession-spawned marker's Symbol should be the topmost raycast target at its own centre.");
         }
 
-        // Topmost = the graphic with the highest draw depth that contains the point. This is what
-        // GraphicRaycaster does, minus its Display.RelativeMouseAt step: in the Editor that call
-        // returns (0,0,0) whenever the mouse is not over the Game view, so the raycaster reports
-        // zero hits regardless of the marker. The Symbol counts as hit when the topmost graphic is
-        // the Symbol itself or one of its own children (its icon), never a sibling or another marker.
         private static bool IsTopmostRaycastTarget(RectTransform target, Camera uiCamera)
         {
             var canvas = target.GetComponentInParent<Canvas>();

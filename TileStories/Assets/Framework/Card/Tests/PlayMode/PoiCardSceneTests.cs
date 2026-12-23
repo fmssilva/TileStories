@@ -1,3 +1,6 @@
+// Phase B of the POI Detail Card on the real LivingRoom scene
+// The shipped config (The Lamp = image_parallax header, Lamp - Military = compact, others no card), real selection
+// through the bus, real marker taps and real pointer drags on the sheet.
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
@@ -12,22 +15,15 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of the POI Detail Card (_3.1 section 7): the REAL LivingRoomScene with its PoiCard object, the
-    // shipped config (fixture: "The Lamp" = the authored image_parallax header with the wall's pictures, "Lamp - Military" = the compact one, every
-    // other POI = no card), real selection through the bus and real marker taps, real pointer drags on the sheet,
-    // and the X closing it (a drag below peek: PoiCardSheetDragSceneTests; a tap on empty camera space: PoiCardTapZoomTests).
     public partial class PoiCardSceneTests : SearchSceneFixture
     {
-        // The card's own Peek stop, the app's bar aside (SearchSceneFixture.TheCardsOwnPeek)
         protected override bool TheCardsOwnPeek => true;
 
         private PoiCardSheetView Sheet => Card.Sheet;
         private HeaderBlockView Header => (HeaderBlockView)Sheet.Stack.BoundViews[0];
 
-        // A word's cells as "key=value" lines (cells compare by their text, never by reference)
         private static string[] Cells(System.Collections.Generic.List<ScopeCell> word) => word.Select(c => c.key + "=" + c.value).ToArray();
 
-        // The running wall's own card settings (the host reads them on every selection)
         private CardSettings LiveSettings => CardHost.Of(Session).CardSettings;
 
         private IEnumerator Select(string poiId)
@@ -45,7 +41,6 @@ namespace TileStories.Tests
             Assert.AreEqual("lamp", Card.ShownPoiId);
             Assert.AreEqual(SheetStopRule.Stop.Peek, Sheet.Stop, "Open At = peek (the shipped default)");
             Assert.AreEqual("St George's Castle", Header.TitleText, "the authored title in the wall's first language, not the POI name");
-            // - _3.3 P4.4a: the header names no category any more (Quick Facts > Show Category does, QuickFactsShowTheCategory...)
             Assert.IsNull(Header.Root.Q(className: "card-chip"), "no category chip in the header");
             Assert.AreEqual("Medieval castle and royal palace", Header.SubtitleText);
 
@@ -66,7 +61,6 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilSettled(Sheet);
             Assert.AreEqual(SheetStopRule.Stop.Half, Sheet.Stop);
             Assert.LessOrEqual(Sheet.Root.resolvedStyle.height, Sheet.Layer.layout.height * 0.40f + 1f, "half never passes 40% of the screen");
-            // - _3.3 S4a: the hero is the whole sheet at Full, its words at its foot -- Half shows the hero's top, the words wait below
             Rect hero = Header.HeroPart.worldBound, view = Sheet.Stack.Scroll.contentViewport.worldBound;
             Assert.AreEqual(view.yMin, hero.yMin, 1f, "half shows the hero's top");
             Assert.Greater(hero.yMax, view.yMax + 1f, "...and the hero runs on under Half's foot");
@@ -82,8 +76,6 @@ namespace TileStories.Tests
             yield return Capture("Card_Lamp_Full");
         }
 
-        // _3.1 step 6C: the full stop would cover the search bar half-way, so the search top (bar, filter tray, view
-        // switch) steps aside while the card rests at full, and comes back at any lower stop or when the card closes
         [UnityTest]
         public IEnumerator AtFull_TheSearchBarStepsAside_BelowFullTheCardNeverOverlapsIt_AndItComesBackOnClose()
         {
@@ -133,20 +125,15 @@ namespace TileStories.Tests
 
         private void SetStopFull() => Sheet.SetStop(SheetStopRule.Stop.Full);
 
-        // The bar title's fade (--ts-duration, 0.22 s) with room for a slow frame; whole = within a hundredth
         private const float TitleFadeCap = 1f;
         private const float OpacityTolerance = 0.01f;
 
-        // UI Toolkit sends a transition's events to its element only: UntilSettled never hears the title's fade, so wait for the fade itself
         private static IEnumerator UntilFaded(VisualElement title, float opacity)
         {
             for (float end = Time.realtimeSinceStartup + TitleFadeCap; Mathf.Abs(title.resolvedStyle.opacity - opacity) > OpacityTolerance && Time.realtimeSinceStartup < end;)
                 yield return null;
         }
 
-        // _3.3 P4.4a (was _3.1 6C's collapse): the pinned header is the BAR -- one row that never changes size. At the top of Full the hero
-        // carries the title and the bar shows none; a real wheel scroll that takes the hero's title away hands it to the bar, and the top
-        // gives it back. Neither ever moves a stop or the bar's height
         [UnityTest]
         public IEnumerator ScrollingTheHeroAway_HandsTheTitleToTheBar_AndTheTopGivesItBack()
         {
@@ -188,7 +175,6 @@ namespace TileStories.Tests
             Assert.AreEqual(bar, stack.HeaderSlot.worldBound.height, 0.5f, "the bar is the same row");
             yield return Capture("Card_Lamp_Full_HeroTitle");
 
-            // - a new card always starts with its hero whole, even after a scrolled one
             for (int i = 0; i < 12 && !stack.BarShowsTitle; i++)
                 yield return CardTestInput.Wheel(stack.Scroll.contentViewport, 12f, frames: 4);
             Assert.IsTrue(stack.BarShowsTitle, "precondition: scrolled away again");
@@ -227,34 +213,17 @@ namespace TileStories.Tests
             float now = Time.unscaledTime;
             Assert.IsFalse(Card.HandleScreenTap(empty, empty + new Vector2(0f, Screen.height * 0.1f), now - 0.1f, now), "a drag across the wall is not a tap");
             Assert.IsTrue(Sheet.IsOpen);
-            Assert.IsFalse(Card.ClosePending);
-            // - a tap on nothing closing after the double-tap window, under real fingers: PoiCardTapZoomTests.OneRealTap_OnEmptySpace_...
         }
 
         [UnityTest]
-        public IEnumerator ZoomOff_ATapOnNothing_ClosesAtOnce()
+        public IEnumerator ATapOnNothing_ClosesAtOnce()
         {
-            Session.ZoomSettings.enabled = false;
             yield return Select("lamp");
             var empty = EmptyScreenPoint();
             float now = Time.unscaledTime;
-            Assert.IsTrue(Card.HandleScreenTap(empty, empty, now - 0.1f, now), "no double tap exists without zoom: nothing to wait for");
+            Assert.IsTrue(Card.HandleScreenTap(empty, empty, now - 0.1f, now), "no camera double tap: nothing to wait for");
             Assert.IsNull(SelectionEventBus.CurrentPoiId);
             Assert.IsFalse(Sheet.IsOpen);
-        }
-
-        [UnityTest]
-        public IEnumerator APendingClose_IsCancelledBySelectingAnotherPoi()
-        {
-            yield return Select("lamp");
-            var empty = EmptyScreenPoint();
-            float now = Time.unscaledTime;
-            Card.HandleScreenTap(empty, empty, now - 0.1f, now);
-            Assert.IsTrue(Card.ClosePending);
-            SelectionEventBus.Select("lamp_military");
-            yield return CardTestInput.Settle(Session.ZoomSettings.double_tap_window_s + 0.1f);
-            Assert.AreEqual("lamp_military", SelectionEventBus.CurrentPoiId, "the old tap never closes the newly selected card");
-            Assert.IsTrue(Sheet.IsOpen);
         }
 
         [UnityTest]
@@ -264,8 +233,7 @@ namespace TileStories.Tests
             yield return Select("lamp");
             var empty = EmptyScreenPoint();
             Assert.IsFalse(Card.HandleScreenTap(empty, empty, Time.unscaledTime - 0.1f, Time.unscaledTime));
-            Assert.IsFalse(Card.ClosePending, "Tap Outside Closes off: nothing is even pending");
-            yield return CardTestInput.Settle(Session.ZoomSettings.double_tap_window_s + 0.1f);
+            yield return CardTestInput.Settle(0.4f);
             Assert.IsTrue(Sheet.IsOpen, "Tap Outside Closes off: the card stays");
         }
 
@@ -281,7 +249,6 @@ namespace TileStories.Tests
             Assert.AreEqual(SheetStopRule.Stop.Half, Sheet.Stop, "switching POIs keeps the stop");
             Assert.AreEqual("lamp_military", Card.ShownPoiId);
             Assert.AreEqual("Castle Keep", Header.TitleText);
-            // - DC-311 (U-DC23 8fae468): no Subtitle of its own, so the hero line says its category and condition
             var keep = Session.Config.pois.Single(p => p.id == "lamp_military");
             string line = HeroLineRule.Of("", keep, Session.Config, "en").Words;
             Assert.IsNotEmpty(line, "precondition: the Castle Keep has a category");
@@ -294,7 +261,6 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator APoiWithNoCard_ShowsItsNameAndSummary()
         {
-            // - The Camera: a point with no blocks (The Painting has its own card since _3.2 step 17b)
             yield return Select("camera");
             var camera = ConfigCopy().pois.Single(p => p.id == "camera");
             Assert.AreEqual(PlaceText.EditorName(camera), Header.TitleText, "no header block: the point's name");
@@ -316,8 +282,6 @@ namespace TileStories.Tests
         {
             LiveSettings.container.open_stop = CardOptions.StopHalf;
             LiveSettings.container.half_max_ratio = 0.25f;
-            // - a header-only point (no authored card): its peek content (title + chip only, no pinned audio chip) is short enough
-            //   for the cap to actually bind; a mechanism test should not depend on how tall a specific point's own content is
             yield return Select("camera");
             Assert.AreEqual(SheetStopRule.Stop.Half, Sheet.Stop, "Open At = half");
             Assert.AreEqual(Sheet.Layer.layout.height * 0.25f, Sheet.Root.resolvedStyle.height, 1f, "Half Height Max = 25%");
@@ -330,15 +294,11 @@ namespace TileStories.Tests
             yield return Select("lamp");
             Assert.AreEqual("Castelo de São Jorge", Header.TitleText);
             Assert.AreEqual("Castelo medieval e paço real", Header.SubtitleText);
-            // - _3.3 P1b: the category's own Portuguese name (Category Names Per Language), never the English label on a PT card -- shown by
-            //   the first Quick Facts block's Show Category since P4.4a
             var facts = Sheet.Stack.BoundViews.OfType<QuickFactsBlockView>().First();
             Assert.AreEqual("Categoria", facts.Facts[0].Label.text, "the Category fact first, its label in the card's language");
             Assert.AreEqual("Governo Real", facts.Facts[0].Value.text, "the category in the card's language");
         }
 
-        // On the path the ✕ is named for the base it returns to (NB-71, NB-93: «Back to Home», U-AP1b), whatever the card's language
-        // or the wall's Card Texts; the card's own Close word (framework English, Portuguese) stays in the string table for off the path
         [UnityTest]
         public IEnumerator TheCloseButton_OnThePath_IsNamedForItsBase_TheCardsCloseWordStaysInTheTable()
         {
@@ -358,7 +318,6 @@ namespace TileStories.Tests
             Assert.AreEqual(AppWords.Get("path_close_main"), Sheet.CloseButton.tooltip, "the base's words, not the card's Close");
         }
 
-        // Open `poiId` at full and wait for the layout
         private IEnumerator OpenFull(string poiId)
         {
             yield return Select(poiId);
@@ -372,16 +331,11 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheLamp_IsTheFullCard_EveryKindAndVariantOfTiers1To4_InCatalogOrder()
         {
-            // - on the default bar: Sticky Action Automatic leaves the sticky look out (the option is the Navigation Bar fixture's)
             yield return OpenFull("lamp");
-            // - a kind the wall's own app registered (LivingRoom's size_comparison, _3.1 step 11) is that app's to test, not the framework
-            //   catalog's: this list is what BuiltInBlocks registers
             var builtIn = new BlockRegistry();
             BuiltInBlocks.Register(builtIn);
             CollectionAssert.AreEqual(new[]
             {
-                // - by family (the framework's Block Order since DC-04), the authored order inside each family; the place's own Best of
-                //   (a gallery the card adds, MD-142 / MD-669) right after the last Quick Facts
                 "header", "status", "status", "quick_facts", "quick_facts", "quick_facts", "gallery", "rich_text", "rich_text", "rich_text", "rich_text",
                 "fun_fact", "fun_fact", "pull_quote", "pull_quote", "process_steps", "swatches", "actions", "actions",
                 "timeline", "timeline", "person", "person", "story_chapters", "compare_points", "dialogue",
@@ -390,9 +344,6 @@ namespace TileStories.Tests
                 "knowledge_check", "knowledge_check", "knowledge_check", "poll", "collect", "feedback", "feedback",
                 "practical_info", "wall_locator", "wall_locator", "today_map", "today_map", "related", "related",
                 "sources", "sources",
-                // - the sources close the card (meta, last)
-                // - Tier 5 (10A.2b.3 on): the Lamp's own model_3d, panorama_360 and place_in_ar fixtures, excluded from THIS list on purpose
-                //   (its own name says Tiers 1 to 4) rather than folded in as more rows every time a later tier adds one
             }, ShownKinds().Where(k => builtIn.TryGet(k, out _) && k != BuiltInBlocks.Model3DKind && k != BuiltInBlocks.Panorama360Kind
                 && k != BuiltInBlocks.PlaceInArKind).ToList(),
                 "one block per kind and variant of Tiers 1 to 4 (the sticky look left out by the default bar), nothing skipped");
@@ -404,38 +355,29 @@ namespace TileStories.Tests
             CollectionAssert.IsEmpty(Sheet.Stack.HeroActionViews, "the hero holds no Listen (DC-02) and the default bar no sticky action");
         }
 
-        // _3.1 step 6C: every block of The Lamp shows its authored heading above it (a kind with a default heading --
-        // compare, sources -- shows that when none is written, the rest nothing), in the card's language, and the gap under
-        // every scrolling block is the one --ts-block-gap token
         [UnityTest]
         public IEnumerator TheLamp_EveryBlockShowsItsHeadingAboveIt_InTheCardsLanguage_AndEveryGapIsTheOneToken()
         {
             yield return OpenFull("lamp");
-            // - the question that waits for the reading is revealed the way a visitor does it, so every slot can be measured
             yield return ReadTheWholeCard();
             var lampConfig = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp");
             var strings = new CardStrings(AppWords.Table.WithWall(LiveSettings.strings), "en", AppWords.Audience);
             var stack = Sheet.Stack;
             var views = stack.BoundViews;
-            // - the card's order, not the authored one: the sources close the card (Sources At The End)
             var authoredStack = BlockStackBuilder.Build(lampConfig, LiveSettings, BlockRegistry.Shared, FindHost.Of(Session).SearchPois);
             Assert.AreEqual(lampConfig.card.blocks.Count, authoredStack.Entries.Count, "precondition: every authored block is on the card");
             var built = BlockStackBuilder.AddMedia(authoredStack, lampConfig, Card.MediaSetOf("poi:lamp"), LiveSettings, BlockRegistry.Shared).Entries;
-            // - the default bar's Sticky Action (Automatic) leaves the footer look out
             bool sticky = NavBarRule.StickyActionShown(LiveSettings.navigation);
             var stackOrder = built.Where(e => (sticky || !e.Definition.IsFooter(e.Variant))).ToList();
             Assert.AreEqual(stackOrder.Count, views.Count, "precondition: every block shown, in the card's order");
             float gap = -1f;
             int headed = 0;
-            // - layout snaps each edge to a physical pixel: one screen pixel in panel units is the honest tolerance
             float onePixel = RuntimePanelUtils.ScreenToPanel(stack.Scroll.panel, Vector2.right).x - RuntimePanelUtils.ScreenToPanel(stack.Scroll.panel, Vector2.zero).x;
             for (int i = 1; i < views.Count; i++)
             {
                 var block = stackOrder[i].Instance;
                 BlockRegistry.Shared.TryGet(block.kind, out var definition);
                 string authored = new BlockFieldReader(block, new WordAt("en", "expert")).Text(BlockKindDefinition.HeadingField);
-                // - DC-305: its own heading, else the kind's default heading, else its visitor name; a kind with its own label none, and
-                //   the card's own Best of none (its overline is its heading, md-25)
                 bool mediaLook = block.kind == BuiltInBlocks.GalleryKind && GalleryBlockView.IsMediaLook(stackOrder[i].Variant);
                 string expected = authored.Length > 0 ? authored : definition.OwnLabel || mediaLook ? "" : strings.Get(definition.DefaultHeadingKey ?? definition.LabelKey);
                 var heading = stack.HeadingOf(views[i]);
@@ -535,7 +477,6 @@ namespace TileStories.Tests
         [Category("CardSmoke")]
         [Category("Core")]
         [UnityTest]
-        // - the real way in (OT-21): the marker's tap opens its On tap, a finger on About opens the card
         public IEnumerator ARealMarkerTap_OpensTheCard_ForThatPoi()
         {
             var target = Session.SpawnedMarkers.Where(m => m != null && m.IsVisible && HasCard(m)).Select(m => (m, p: ScreenPointOf(m)))
@@ -548,21 +489,17 @@ namespace TileStories.Tests
             Assert.AreEqual(target.m.PoiId, Card.ShownPoiId);
         }
 
-        // Scroll the stack so `view`'s block sits at the top of the scroll area, and wait for the layout
         private IEnumerator ScrollTo(IBlockView view)
         {
             Sheet.Stack.Scroll.ScrollTo(Sheet.Stack.SlotOf(view));
             yield return CardTestInput.UntilSettled(Sheet, 0.2f);
         }
 
-        // A quiet events sink: the run's card events go nowhere, never into the app's log sink
         private sealed class QuietCardEvents : ICardEvents
         {
             public void Raise(CardEvent cardEvent) { }
         }
 
-        // The card of these tests remembers in memory, so a run never touches the developer's own saved answers (one test below
-        // reads the host's own state: the device store, which the run isolates too)
         [UnitySetUp]
         public IEnumerator UseAnInMemoryCardState()
         {
@@ -571,15 +508,12 @@ namespace TileStories.Tests
             yield break;
         }
 
-        // Scroll `target` where a finger reaches it (not under the chrome row or the floating bar), then a real tap on its centre
         private IEnumerator ScrollAndTap(VisualElement target)
         {
             yield return CardTestInput.TapInReach(Sheet, target);
             yield return null;
         }
 
-        // Read the card the way a visitor does: a real wheel, a few notches per frame, until the end of it (what reveals a block
-        // that waits for the reading)
         private IEnumerator ReadTheWholeCard()
         {
             for (int notch = 0; notch < 400 && !Sheet.Stack.ContentSeen; notch++) yield return CardTestInput.Wheel(Sheet.Stack.Scroll, 12f);
@@ -587,8 +521,6 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilSettled(Sheet, 0.15f);
         }
 
-        // _3.1 step 8A: the card's own state, when nothing replaces it, is the DEVICE's store scoped by the wall's id -- PlayerPrefs in the
-        // app (DeviceStateStore.App), this test's own store in a run, never the developer's: a real answer reaches it under the scoped key
         [UnityTest]
         public IEnumerator TheCardsOwnState_IsTheDeviceStoreScopedByTheWall_ARealAnswerReachesIt()
         {
@@ -598,7 +530,7 @@ namespace TileStories.Tests
             string wall = FindHost.Of(Session).SearchConfig.wall_id;
             string answerKey = new CardLocalState(device, wall).KeyOf("lamp", "block_43", "answer-0");
             Assert.IsFalse(device.TryGet(answerKey, out _), "precondition: nothing saved under the key");
-            Card.State = null; // - the host builds its own on the next selection: the device's
+            Card.State = null;
             yield return OpenFull("lamp");
             var quiz = Quizzes()[0];
             Assert.IsFalse(quiz.Answered, "precondition: not answered");

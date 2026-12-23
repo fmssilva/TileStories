@@ -1,8 +1,6 @@
-// Azu on the wall (U-DC21; DC-178, DC-191, DC-197, LY2-08) on the real LivingRoom scene, the flat wall (no AR): the guide shows a
-// place on the wall (w:<place>). Playful, Azu leaves his corner, walks with the comet behind him, stops beside the marker (never over
-// it, its name or the corners) and points; off the screen he leans on the exit edge beside the edge guide; Premium he stays home and
-// looks; Reduce Motion he appears there; an open guide panel takes him (he gives way). The prints are the round's visual walk
-// (TestEvidence/U-DC21/<what>_<look>.png).
+// Azu on the flat wall of the real LivingRoom scene
+// U-DC21 (DC-178, DC-191, DC-197, LY2-08): the guide shows a place on the wall (w:<place>).
+// Playful he walks to the marker and points, off screen he leans on the exit edge; Premium he stays home.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -85,11 +83,10 @@ namespace TileStories.Tests
             var read = Session.Documents.Read(AppShellRegistrations.Screens, r => screens = r);
             while (read.MoveNext()) yield return read.Current;
             WallArSessionHost.Of(Session).ShowFlat(true, AppLaunchHost.Picture(Session, screens));
-            ARZoomState.SetZoom(2f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
             yield return Frames(4);
         }
 
-        // The marker brought to the viewport point (vx, vy; 0-1 from the bottom left, outside = off the screen) by moving the camera
         private IEnumerator Put(MarkerView m, float vx, float vy)
         {
             for (int i = 0; i < 3; i++)
@@ -102,7 +99,6 @@ namespace TileStories.Tests
             yield return Frames(3);
         }
 
-        // The guide shows the place on the wall (the show path's leaf: w:<place>)
         private void ShowThePlace()
         {
             var nodes = AppShowTargets.Build().Resolve("w:" + Place, "", out string error);
@@ -163,7 +159,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(0, Azu.Trail.Path.Count, "the comet gone: nothing stays");
                 yield return Print("3_trail_gone_" + look, 0.05f);
 
-                // - off the screen: he leans on the right edge beside the edge guide
                 yield return Put(marker, 1.6f, 0.55f);
                 yield return Until(() => Azu.Arrived && Azu.Place.Kind == AzuWorldKind.Edge, "at the edge: " + Azu.Place.Kind);
                 Assert.AreEqual(EdgeSide.Right, Azu.Place.Edge);
@@ -171,7 +166,6 @@ namespace TileStories.Tests
                 Assert.Greater(Azu.Box.X + Azu.Box.W, 390 - 16, "leaning past the band's edge");
                 yield return Print("4_edge_" + look);
 
-                // - cleared: he walks home
                 yield return Put(marker, 0.55f, 0.55f);
                 _node.Clear();
                 yield return Until(() => !Azu.Out, "back home");
@@ -207,7 +201,6 @@ namespace TileStories.Tests
                 yield return Frames(3);
             }
 
-            // - Reduce Motion, Playful: he appears beside it, no walk, no comet
             Look("playful", "light");
             ThemeController.SetMotion(MotionLevel.Reduced, false);
             yield return Frames(4);
@@ -219,7 +212,6 @@ namespace TileStories.Tests
             yield return Print("6_reduce_motion_playful_light");
             ThemeController.SetMotion(MotionLevel.Follow, false);
 
-            // - the guide's panel opens: he gives way (the panel's head holds him; no figure on the wall)
             AppScreens.Router.Open(GuideActions.Panel);
             yield return CardTestInput.EffectsDone();
             yield return Frames(6);

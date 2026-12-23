@@ -1,3 +1,6 @@
+// On tap's flows on the real LivingRoom flat wall, by finger
+// The Input System's touchscreen through the EventSystem: the marker opens On tap and closes it again;
+// About opens the card, Guide starts the place's tour, Media opens its kinds.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -11,17 +14,11 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // On tap's flows on the REAL LivingRoom scene (flat wall, phone portrait): the marker and the panel's buttons by a real finger (the Input
-    // System's touchscreen through the EventSystem: the marker's uGUI click, the world-space document's raycaster for the buttons): the
-    // marker opens On tap (not the card) and closes it again; About opens the card; Guide starts the place's tour; Media opens its kinds
-    // in place, the chevron closes them, a kind opens the card at its block; Save saves and unsaves, On tap open; off the screen the edge
-    // guide takes the panel. Prints: TestEvidence/Wall/OnTapFlow_<step>_<style>.png.
     [Category("Wall")]
     public class OnTapFlowTests : SearchSceneFixture
     {
         private const string Place = "painting";
         private readonly System.Collections.Generic.List<GameObject> _hidden = new();
-        // The settings a test handed On tap live, put back after it (the session outlives the test)
         private TileStories.Data.OnTapSettings _settingsBefore;
 
         [UnityTearDown]
@@ -59,7 +56,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        // The flat wall, the place in the screen's lower middle, the look `style`
         private IEnumerator Stage(string style)
         {
             Assert.IsNotNull(OnTapHost.Actions, "precondition: the app composed On tap at boot (AppActions.Boot)");
@@ -69,9 +65,8 @@ namespace TileStories.Tests
             var read = Session.Documents.Read(TileStories.AppShell.AppShellRegistrations.Screens, r => screens = r);
             while (read.MoveNext()) yield return read.Current;
             WallArSessionHost.Of(Session).ShowFlat(true, TileStories.AppShell.AppLaunchHost.Picture(Session, screens));
-            ARZoomState.SetZoom(2f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
             yield return Frames(4);
-            // - the flat wall panned (as a finger would) until the place sits in the screen's lower middle (the float opens above it)
             var flat = WallArSessionHost.Of(Session).FlatView;
             for (int i = 0; i < 4; i++)
             {
@@ -80,7 +75,6 @@ namespace TileStories.Tests
                 yield return Frames(2);
             }
             Vector2 seen = Camera.main.WorldToScreenPoint(Marker().transform.position);
-            // - the demo wall's category variants of the place stand on its very spot (dev fixtures): out of the finger's way
             foreach (var m in Session.SpawnedMarkers)
                 if (m != null && m.PoiId != Place && m.gameObject.activeSelf && Vector2.Distance(Camera.main.WorldToScreenPoint(m.transform.position), seen) < 30f)
                 {
@@ -113,7 +107,6 @@ namespace TileStories.Tests
             yield return TapMarker();
             Assert.AreEqual(Place, Host.OpenPoiId, "the marker's tap opened On tap");
             yield return new WaitForSecondsRealtime(0.8f);
-            // - the presses' precondition: the row's buttons on the screen, clear of its edges
             foreach (var b in Host.View.Buttons)
             {
                 var px = ScreenOf(Host.Panel.Document, b);
@@ -130,7 +123,6 @@ namespace TileStories.Tests
             Assert.IsNull(SelectionEventBus.CurrentPoiId, "the card stays closed (About opens it)");
             Assert.AreEqual("guide,card,media,save", string.Join(",", Host.Row.Buttons.Select(b => b.Action)), "the row OT-11 over the app's registry");
             Assert.AreEqual(4, Host.View.Kinds.Kinds.Count, "Media's four kinds (the place's card holds each block)");
-            // - OT-128: its marker in sight, Selected while open
             Assert.IsTrue(Marker().Selected && Host.Marker == Marker(), "the tapped place's marker Selected");
             yield return new WaitForSecondsRealtime(0.8f);
             Assert.AreEqual(1f, Host.View.resolvedStyle.opacity, 0.01f, "entered: fully seen");
@@ -143,8 +135,6 @@ namespace TileStories.Tests
             yield return new WaitForSecondsRealtime(1.2f);
             bool Left() => !Object.FindObjectsByType<WallPanelView>(FindObjectsSortMode.None).Any(p => p.AnchorId == Place);
             Assert.IsTrue(Left(), "its panel gone");
-            // - U-OT12: it leaves by the style's panel entrance played backward (its role's duration, never a local one): seen leaving,
-            //   then gone (closed here straight after the tap's open, the finger's own waits would hide the leave)
             yield return TapMarker();
             yield return new WaitForSecondsRealtime(0.8f);
             Host.Close();
@@ -157,13 +147,10 @@ namespace TileStories.Tests
             Assert.IsNull(SelectionEventBus.CurrentPoiId, "and nothing selected");
         }
 
-        // OT-39: the line draws in from the marker as On tap opens; OT-14: a finger on the panel's words (not a button) is About; the eyebrow
-        // carries the place's category icon (its marker's)
         [UnityTest]
         public IEnumerator TheLineDrawsIn_TheEyebrowShowsTheCategory_ATapOnThePanel_IsAbout([Values("premium", "playful")] string style)
         {
             yield return Stage(style);
-            // - the marker's click without the finger's pauses: the line read at the open itself (a frame may outlast the draw)
             TapScreen(Camera.main.WorldToScreenPoint(Marker().transform.position));
             Assert.AreEqual(Place, Host.OpenPoiId, "precondition: open");
             Assert.AreEqual(0f, Host.Panel.Line.Drawn, "the line starts at the marker, nothing drawn yet");
@@ -181,7 +168,6 @@ namespace TileStories.Tests
             Assert.IsNull(Host.OpenPoiId, "On tap gave way to it");
         }
 
-        // A tap on empty space closes On tap (the card's one tap-outside path; nothing selected)
         [UnityTest]
         public IEnumerator ATapOnEmptySpace_ClosesOnTap()
         {
@@ -224,7 +210,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Host.View.MediaOpen, "Media opened its kinds");
             Assert.IsTrue(Host.View.Button("media").Strong, "Media shows Selected");
             Assert.AreEqual(Place, Host.OpenPoiId, "in the same On tap (OT-15)");
-            // - the kinds past the row's line slide; the mist at its far edge says so (OT-47)
             var k = Host.View.Kinds;
             float line = k.Slide.contentViewport.layout.width, all = k.Q(className: SubRowView.Block + "__subs").layout.width;
             Debug.Log("[OnTap] kinds " + style + ": line " + line + " kinds " + all + " over " + k.Over + " end " + k.AtEnd);
@@ -268,7 +253,6 @@ namespace TileStories.Tests
         public IEnumerator OffTheScreen_TheEdgeGuideTakesTheOpenPanel()
         {
             yield return Open("premium");
-            // - the wall panned (a finger dragging left) until the place leaves by the screen's left edge
             var flat = WallArSessionHost.Of(Session).FlatView;
             for (int i = 0; i < 40 && Host.Panel.Guide?.Stage == EdgeStage.InView; i++)
             {
@@ -281,9 +265,6 @@ namespace TileStories.Tests
             yield return Print("edge_premium");
         }
 
-        // Marker Config > 2.7 live (the POI Editor's push: LivePlayModeOnTapApplier > OnTapHost.Use): a row edited while On tap is open opens it
-        // again on the same place with the edit: a Body cell of Balloon turns Premium's panel into the bunch, a button taken out of the row
-        // leaves it; with an entrance after the line (Grow) the float stays hidden until its line has drawn in, then enters (U-OT6 Q3: no frame of the panel before its entrance)
         [UnityTest]
         public IEnumerator ARowEdit_ReachesTheOpenOnTap_AndTheFloatWaitsForItsLine()
         {
@@ -292,7 +273,6 @@ namespace TileStories.Tests
             _settingsBefore = JsonUtility.FromJson<TileStories.Data.OnTapSettings>(JsonUtility.ToJson(Host.Settings));
             var edit = JsonUtility.FromJson<TileStories.Data.OnTapSettings>(JsonUtility.ToJson(Host.Settings));
             edit.compose.Add(new TileStories.Data.TapComposeCells { part = OnTapComposeRule.Body, cells = { new ScopeCell("theme:premium|mode:light", "balloon") } });
-            // - an entrance after the line (Fan-out's own, Fly from the marker, leaves with the line: OnTapComposeRule.EntranceAfterLine)
             edit.compose.Add(new TileStories.Data.TapComposeCells { part = OnTapComposeRule.Entrance, cells = { new ScopeCell("theme:premium|mode:light", "grow") } });
             edit.buttons.RemoveAll(b => b.action == "save");
             Host.Use(edit);

@@ -1,3 +1,6 @@
+// Editor window for POI marker placement + wall-level marker editing.
+// Key behavior:
+// - Config JSON is edited in-memory, then written explicitly by Save.
 using UnityEditor;
 using UnityEngine;
 using System;
@@ -9,11 +12,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // Editor window for POI marker placement + wall-level marker editing.
-    // Key behavior:
-    // - Config JSON is edited in-memory, then written explicitly by Save.
-    // - Scene rig mutations use Unity Undo (objects/components).
-    // - Config data mutations use a local snapshot history for Ctrl+Z / Ctrl+Y.
     public partial class POIEditorToolWindow : EditorWindow
     {
         private const string DefaultWallDataFolder = EditorPaths.DefaultWallData;
@@ -22,7 +20,6 @@ namespace TileStories.Editor
         private const string DefaultFontLibraryPath = FrameworkPaths.MarkerFontLibrary;
         private const float SyncPositionTolerance = 0.001f;
 
-        // EditorPrefs key for the "Don't show again" toggle on un-verifying confirmed positions.
         internal const string VerifiedPositionLockedMessage = "Those positions are already verified. If you want to change them, click the Verified button to enable editing.";
 
         private readonly Dictionary<string, Vector3> _lastVerifiedPositions = new();
@@ -74,8 +71,6 @@ namespace TileStories.Editor
             return true;
         }
 
-        // Scene-view mouse gestures on the selected rig marker (drag = move/rotate, up =
-        // gesture end). Everything else in the scene GUI stream is ignored here.
         private void HandleSceneGui(SceneView sceneView)
         {
             if (_config == null || _config.pois == null || Event.current == null)
@@ -84,18 +79,12 @@ namespace TileStories.Editor
             if (Event.current.type != EventType.MouseDrag && Event.current.type != EventType.MouseUp)
                 return;
 
-            // A drag while a Move/Rotate/Rect handle owns the mouse (not a camera-orbit or
-            // pan) is the developer acting on the marker, even when the transform itself
-            // is then overwritten (Edit-Mode preview) or reverted (Verified lock).
             bool gizmoGesture = MarkerEditDetector.IsGizmoEditGesture(
                 Event.current.type == EventType.MouseDrag, GUIUtility.hotControl, Tools.viewToolActive, Tools.current);
 
             HandleSelectedMarkerEdit(revealOnEdit: true, gizmoGesture);
         }
 
-        // Runs ~10x/s while the window is open: keeps the sliders in sync with edits that
-        // never produce a Scene-view mouse event (the Inspector's Transform fields, undo).
-        // Never reveals -- only a real Scene-view gesture may move the window's scroll.
         private void OnInspectorUpdate()
         {
             RepaintLiveReadoutsWhilePlaying();
@@ -105,18 +94,11 @@ namespace TileStories.Editor
             HandleSelectedMarkerEdit(revealOnEdit: false, gizmoGesture: false);
         }
 
-        // Write a rig child's scene euler angles back into the POI's rotation fields,
-        // returning true when anything actually changed. Y maps to editor_rotation_deg
-        // (the Facing Y slider), X/Z to the pitch/roll fields. Normalizes each axis
-        // into [0, 360) so dragging past a full turn or through negative wraps cleanly.
-        // Pure (no SceneView), so it is Tier-0 testable.
         internal static bool SyncPoiRotationFromScene(POIData poi, Vector3 euler)
         {
             if (poi == null)
                 return false;
 
-            // Compare orientations, not raw triples: the scene reports a canonical euler
-            // triple that can differ from the stored one for the very same rotation.
             Quaternion stored = PoiRotationResolver.ToEulerQuaternion(poi.editor_rotation_x_deg, poi.editor_rotation_deg, poi.editor_rotation_z_deg);
             if (PoiRotationResolver.IsSameOrientation(Quaternion.Euler(euler), stored))
                 return false;
@@ -127,27 +109,17 @@ namespace TileStories.Editor
             return true;
         }
 
-        // ---- Static safety infrastructure ----
-        // PromptBeforePlayOrBuild is called by POIEditorRigSafetyCheck (Play
-        // Mode) and POIEditorRigBuildCheck (Build). The event subscription and
-        // play-mode hook live in the dedicated safety-check class instead, keeping
-        // this window class focused on editor logic.
-
-        // The gate before Play or a build while the POI Editor rig still holds its stand-in markers.
-        // True = go on, false = stop. Uses the open POI Editor (the one holding a config) to save.
-        // There is deliberately NO opt-out: an opt-out once let a build ship the stand-ins. Unattended: Cancel (Play not entered, the build fails).
         [EditorQuestion] internal const string PlayGateQuestion = "play-gate";
         [EditorQuestion] internal const string BuildGateQuestion = "build-gate";
 
         internal static bool PromptBeforePlayOrBuild(bool isBuild) =>
             PromptBeforePlayOrBuild(isBuild, FindOpenEditorWithConfig());
 
-        // Same, with the window that saves passed in (null = no POI Editor open: nothing can be saved)
         internal static bool PromptBeforePlayOrBuild(bool isBuild, POIEditorToolWindow tool)
         {
             int markerCount = GetRigChildCountStatic();
             if (markerCount == 0)
-                return true; // Nothing to warn about.
+                return true;
 
             bool canSave = tool != null && tool._config != null;
             int movedCount = 0;
@@ -161,13 +133,9 @@ namespace TileStories.Editor
                 ClearRigBeforePlayOrBuild(canSave && (movedCount > 0 || hasUnsavedEdits) ? tool : null);
                 return true;
             }
-            return answer == DecisionAnswer.Alternative; // Play With Duplicates (never offered for a build)
+            return answer == DecisionAnswer.Alternative;
         }
 
-        // Pure: the gate's question from the real state, so every label says exactly what its button does.
-        //  - something to save and a POI Editor to save it: "Save, Clear & Play/Build"
-        //  - nothing to save, or no POI Editor open (then the message says moves are lost): "Clear & Play/Build"
-        //  - Play only: "Play With Duplicates" leaves the stand-ins in (each marker then shows twice)
         internal static DecisionRequest BuildRigSafetyQuestion(int markerCount, bool isBuild, bool canSave,
             int movedCount, bool hasUnsavedEdits)
         {
@@ -207,14 +175,11 @@ namespace TileStories.Editor
             };
         }
 
-        // What the confirm button does: save (only when there is something to save and a window to
-        // save it; Play reads the saved Data/ and a build bakes it), then remove every stand-in. The developer already
-        // answered, so the rig is cleared directly -- Clear Rig's own question is not asked again.
         private static void ClearRigBeforePlayOrBuild(POIEditorToolWindow saveWith)
         {
             if (saveWith != null)
             {
-                saveWith.SaveAllToJson();          // CapturePositions + SaveConfig: Play reads Data/, a build bakes it
+                saveWith.SaveAllToJson();
             }
 
             var rig = GameObject.Find("POIEditorRig");
@@ -228,7 +193,6 @@ namespace TileStories.Editor
                 : "[POIEditorRigSafety] Cleared the rig (nothing saved).");
         }
 
-        // The POI Editor window that holds a config, if one is open (it is the one that can save)
         private static POIEditorToolWindow FindOpenEditorWithConfig()
         {
             foreach (var window in Resources.FindObjectsOfTypeAll<POIEditorToolWindow>())
@@ -237,14 +201,12 @@ namespace TileStories.Editor
             return null;
         }
 
-        // Safe static accessor -- does NOT require a window instance.
         internal static int GetRigChildCountStatic()
         {
             var rig = GameObject.Find("POIEditorRig");
             if (rig == null)
                 return 0;
 
-            // Only count children under a rig that is a child of PlacementCorrectionAnchor.
             if (rig.transform.parent == null || rig.transform.parent.name != "PlacementCorrectionAnchor")
                 return 0;
 
@@ -253,36 +215,23 @@ namespace TileStories.Editor
 
         [SerializeField] private WallConfigData _config;
         [SerializeField] private GameObject _wallMesh;
-        // The wall's data folder (Apps/<Wall>/Data): one file per document, loaded and saved by WallDataStore
         [SerializeField] private string _wallDataFolder = DefaultWallDataFolder;
         [SerializeField] private string _prefabPath = DefaultPrefabPath;
         [SerializeField] private Vector2 _scrollPos;
 
         internal const string NoWallLine = "No wall loaded: open DEV (above) and press Load & Populate Rig.";
 
-        // Default collapsed: matches the Specific Marker tab's default-collapsed POI
-        // sections, so a wall with many sections opens as a scannable list of closed
-        // foldouts instead of dumping every Global Scene section open at once.
-        // Labels, Text & Fonts (_2.0_Labels_And_Fonts_Design.md, 2026-09-22): wall-default label
-        // typography, placed first since it will also host future UI Toolkit text/font config.
         [SerializeField] private bool _showGlobalLabelsAndFonts = false;
         [SerializeField] private bool _showGlobalMarker = false;
-        // Block 6 (_2.1_Marker_Orientation.md): Orientation editor foldout, between Marker and Badge.
         [SerializeField] private bool _showGlobalOrientation = false;
         [SerializeField] private bool _showGlobalBadge = false;
         [SerializeField] private bool _showGlobalOutline = false;
         [SerializeField] private bool _showGlobalHierarchy = false;
         [SerializeField] private bool _showGlobalEffects = false;
-        // Block 2 (_2.4 rows 5b/12/13): LOD + AR-zoom editor foldouts.
         [SerializeField] private bool _showGlobalLod = false;
-        [SerializeField] private bool _showGlobalZoom = false;
-        // Block 8 (_2.5 section 11): Displacement editor foldout.
         [SerializeField] private bool _showGlobalDisplacement = false;
-        // Global Scene > Select, Filter & Search (_2.6)
         [SerializeField] private bool _showGlobalSearchFilter = false;
 
-        // Default collapsed: a POI's inner sections open one at a time, on request,
-        // instead of dumping all five at once every time a POI is expanded.
         [SerializeField] private bool _showPoiPosition = false;
         [SerializeField] private bool _showPoiMarkerStyle = false;
         [SerializeField] private bool _showPoiBadgeStyle = false;
@@ -291,7 +240,6 @@ namespace TileStories.Editor
         [SerializeField] private bool _showPoiMedia = false;
         [SerializeField] private bool _showPoiCardContent = false;
 
-        // Detail Card tab sections (_3.1), collapsed like every section
         [SerializeField] private bool _showCardContainer = false;
         [SerializeField] private bool _showCardSections = false;
         [SerializeField] private bool _showCardNavigation = false;
@@ -310,7 +258,6 @@ namespace TileStories.Editor
         [SerializeField] private bool _hasUnsavedChanges;
 
         private readonly Dictionary<string, bool> _poiFoldouts = new();
-        // The per-document undo, and the texts of the files as they are on disk (what Save compares against)
         private readonly DocumentHistory _history = new();
         private SortedDictionary<string, string> _savedTexts = new(System.StringComparer.Ordinal);
         private bool _isApplyingHistory;
@@ -332,18 +279,12 @@ namespace TileStories.Editor
             EnsureDefaultIconLibraryLoaded();
         }
 
-        // Unsubscribe BOTH scene handlers. HandleSceneGui used to stay subscribed after the
-        // window closed, so a dead window kept reacting to Scene-view drags with its stale
-        // config snapshot (e.g. a POI still "verified" there) -- reverting rotations and
-        // showing the verified warning while the live window said unverified.
         private void OnDisable()
         {
             SceneView.duringSceneGui -= HandleSceneGui;
             SceneView.duringSceneGui -= HandleOrientationPreviewSceneGui;
         }
 
-        // The window: tab 0's top (the tools line, Edit as, the line of folds: Phone preview, Editor preferences, DEV), the
-        // index's tab bar, then the selected tab's outline in its scroll view (Shell/POIEditorToolWindow.Outline.cs)
         private void OnGUI()
         {
             EndEditGestureIfFocusMoved();
@@ -359,8 +300,6 @@ namespace TileStories.Editor
                 return;
             }
 
-            // The top and the tab bar are a fixed header; the scroll wraps only the selected tab's outline (inside
-            // DrawTabContentContainer's coloured border) so neither scrolls away. No spacer between them.
             DrawPart(ScopeBar.PartId);
             EditorTopLine.Draw(partId => DrawPart(partId));
             DrawPart("tools:nav");
@@ -369,7 +308,6 @@ namespace TileStories.Editor
             EditorGUILayout.EndScrollView();
         }
 
-        /// Create a bold GUIStyle for foldout headers with the specified text color.
         private static GUIStyle CreateFoldoutStyle(Color textColor)
         {
             var style = new GUIStyle(EditorStyles.foldout);
@@ -379,11 +317,6 @@ namespace TileStories.Editor
             return style;
         }
 
-        /// Create a bold LABEL style carrying the same header color.
-        /// Used for the POI header NAME text. A foldout style must not be handed to
-        /// EditorGUI.LabelField: its normal/onNormal state carries the foldout-arrow
-        /// texture as a background, so the label paints a SECOND arrow next to the real
-        /// foldout arrow. A boldLabel-derived style has no such background.
         private static GUIStyle CreateHeaderLabelStyle(Color textColor)
         {
             var style = new GUIStyle(EditorStyles.boldLabel);
@@ -391,17 +324,6 @@ namespace TileStories.Editor
             return style;
         }
 
-        /// Draw a foldout with a bold colored title and its content when expanded.
-        /// When drawHeaderTrailing is provided it is drawn on the SAME row, right of the
-        /// title (e.g. a help "(i)" button), so a section can carry its own help inline.
-        /// By default the trailing content sits a fixed step after the title, and the row
-        /// spans the container's own (often much wider than 480) width. Pass
-        /// rightAlignTrailing: true to instead cap the WHOLE header row to the same shared
-        /// row-width convention every other row in this window uses (see
-        /// EditorRowWidthForIndent / the file-level "Reusable Row-Layout Command" note):
-        /// the title occupies the available space up to that cap, and the trailing content
-        /// (e.g. Position's Verified + help buttons) sits right-aligned at the capped row's
-        /// own right edge, not the container's.
         private static bool DrawFramedFoldout(ref bool expanded, Action content, string title, Color titleColor, Action drawHeaderTrailing = null, bool rightAlignTrailing = false)
         {
             var boldStyle = CreateFoldoutStyle(titleColor);
@@ -411,24 +333,6 @@ namespace TileStories.Editor
             }
             else if (rightAlignTrailing)
             {
-                // Same indent + capped-width formula as DrawEditorRow, but that helper's
-                // own BeginHorizontal is deliberately UNconstrained (every other caller
-                // sizes its individual controls to rowWidth instead) -- here the row needs
-                // GUILayout.FlexibleSpace() to fill exactly up to a capped boundary, which
-                // only works if the enclosing horizontal group itself is width-constrained.
-                //
-                // NO manual indent spacer here (unlike DrawEditorRow's real spacer Button):
-                // this row's first control is EditorGUI.Foldout, which -- unlike a plain
-                // GUILayout.Button -- already lands at the same x as a sibling plain
-                // EditorGUILayout.Foldout row (e.g. "Marker Style" right below) with zero
-                // extra spacing; GUILayoutUtility.GetRect here is not itself indent-aware,
-                // but neither is the sibling's implicit position, so the two already agree.
-                // Adding GUILayout.Space(indent) in front (a previous version of this code
-                // did) double-shifted this row's arrow past its siblings' -- confirmed by a
-                // real screenshot showing Position's arrow sitting well right of Marker
-                // Style's. The capped WIDTH still needs to reserve indent+rowWidth (not just
-                // rowWidth) so the trailing content's right edge doesn't shift left along
-                // with this fix -- only the leading spacer was ever the bug.
                 float indent = EditorGUI.IndentedRect(new Rect(0f, 0f, 0f, 0f)).x;
                 float rowWidth = EditorRowWidthForIndent(EditorGUIUtility.currentViewWidth, AddButtonRowRightMargin, indent);
                 using (new EditorGUILayout.HorizontalScope(GUILayout.Width(indent + rowWidth)))
@@ -445,14 +349,6 @@ namespace TileStories.Editor
             {
                 using (new EditorGUILayout.HorizontalScope())
                 {
-                    // Size the foldout to its title with a FIXED left-anchored rect so it
-                    // does NOT auto-expand: laying a default EditorGUILayout.Foldout out
-                    // directly eats the whole row, which would push the trailing help to
-                    // the far right edge regardless of the Space below. EditorGUILayout's
-                    // Foldout overload takes no GUILayoutOption, so the width is fixed via
-                    // an explicit GUI rect instead (matching IMGUI's left/width rules).
-                    // Width = measured title text + the arrow affordance. The trailing help
-                    // then sits a fixed step after the title, inside the heading zone.
                     float titleWidth = boldStyle.CalcSize(new GUIContent(title)).x + 20f;
                     Rect foldoutRect = GUILayoutUtility.GetRect(
                         new GUIContent(title), boldStyle, GUILayout.Width(titleWidth), GUILayout.ExpandWidth(false));
@@ -473,15 +369,10 @@ namespace TileStories.Editor
             return expanded;
         }
 
-        /// Draw a content container with colored top and left borders for visual section grouping.
         private static void DrawTabContentContainer(Action content, Color containerColor, string label = "", GUIStyle labelStyle = null)
         {
             using (new EditorGUI.IndentLevelScope())
             {
-                // Capture a valid start rect: when a label precedes the content we
-                // take its rect; otherwise reserve a zero-height control so GetLastRect
-                // is legal (calling it immediately after beginning a group throws
-                // "You cannot call GetLast immediately after beginning a group").
                 Rect startRect;
                 if (!string.IsNullOrEmpty(label))
                 {
@@ -499,15 +390,11 @@ namespace TileStories.Editor
                 Rect endRect = GUILayoutUtility.GetLastRect();
                 float height = Mathf.Max(0f, endRect.yMax - startY);
 
-                // Colored top border
                 EditorGUI.DrawRect(new Rect(startRect.x, startY, startRect.width, 2f), containerColor);
-                // Colored left border
                 EditorGUI.DrawRect(new Rect(startRect.x, startY, 3f, height), containerColor);
             }
         }
 
-        // Tab 0 > 0.7 Unity's developer chrome, the DEV fold of the top line: the scene configuration (the wall data folder, the marker
-        // prefab, the wall mesh) and Load & Populate Rig / Clear Rig
         [EditorPart("tools:chrome")]
         private void DrawDeveloperChromePart()
         {
@@ -516,9 +403,6 @@ namespace TileStories.Editor
                 DrawPathRow("Wall data folder", ref _wallDataFolder, null, out _, out _, out _);
                 DrawPathRow("Marker prefab", ref _prefabPath, "prefab", out _, out _, out _);
 
-                // Shared row: transparent indent spacer + width capped to
-                // max(MinRowWidth, min(visible panel, MaxRowWidth)). Here the
-                // stretchy element is the ObjectField; it takes the full rowWidth.
                 DrawEditorRow(out float meshRowWidth, out _);
                 _wallMesh = (GameObject)EditorGUILayout.ObjectField("Wall mesh (reference)", _wallMesh, typeof(GameObject), true,
                     GUILayout.Width(meshRowWidth), GUILayout.ExpandWidth(false));
@@ -527,9 +411,6 @@ namespace TileStories.Editor
 
             EditorGUILayout.Space(4f);
 
-            // Shared row: transparent indent spacer + width capped to
-            // max(MinRowWidth, min(visible panel, MaxRowWidth)). Two buttons
-            // share the capped row; each gets ~half minus the inter-button gap.
             DrawEditorRow(out float rigRowWidth, out _);
             {
                 float rigShare = Mathf.Max(0f, (rigRowWidth - 4f) / 2f);
@@ -550,7 +431,6 @@ namespace TileStories.Editor
             EditorRowEnd();
         }
 
-        // Tab 0 > 0.1 Editing, the tools line: Undo, Redo, then Save All to JSON (the per-document history)
         [EditorPart("tools:editing")]
         private void DrawEditingPart()
         {

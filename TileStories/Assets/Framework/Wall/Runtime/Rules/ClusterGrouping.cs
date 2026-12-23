@@ -1,3 +1,6 @@
+// Pure-static cluster geometry (spec §6.1). No MonoBehaviour, no Camera, no
+// scene: screen positions and world positions are passed in by the caller
+// (LODController.ReconcileClusters), so this entire class is Tier-0 testable.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -5,17 +8,8 @@ using UnityEngine;
 
 namespace TileStories.Wall
 {
-    // Pure-static cluster geometry (spec §6.1). No MonoBehaviour, no Camera, no
-    // scene: screen positions and world positions are passed in by the caller
-    // (LODController.ReconcileClusters), so this entire class is Tier-0 testable.
-    //
-    // A "group" is a connected component of markers whose 2D screen positions are
-    // within density_radius_px of each other (same criterion EvaluateDensity uses,
-    // spec §5). Output is deterministic -- group order by lowest poiId, members
-    // sorted by poiId -- so the same input set never reshuffles between cycles.
     public static class ClusterGrouping
     {
-        // Connected components via union-find over screen-space proximity.
         public static List<List<VisualUnit>> Group(List<VisualUnit> aggregatable, IReadOnlyDictionary<string, Vector2> screenPos, float radiusPx)
         {
             var groups = new List<List<VisualUnit>>();
@@ -65,7 +59,6 @@ namespace TileStories.Wall
             return groups;
         }
 
-        // Mean world position of group members (spec §6.1 centroid).
         public static Vector3 Centroid(List<VisualUnit> members)
         {
             if (members == null || members.Count == 0) return Vector3.zero;
@@ -74,15 +67,11 @@ namespace TileStories.Wall
             return sum / members.Count;
         }
 
-        // Centroid effective distance = real centroid distance / zoom factor (§10).
         public static float CentroidEffectiveDistance(Vector3 centroid, Vector3 camPos)
         {
-            float zoom = ARZoomState.ZoomFactor;
-            if (zoom <= 0f) zoom = 1f;
-            return Vector3.Distance(camPos, centroid) / zoom;
+            return Vector3.Distance(camPos, centroid);
         }
 
-        // True if the two id sets share any member (group-vs-pooled-view reuse test).
         public static bool Overlaps(IReadOnlyCollection<string> poolIds, IReadOnlyCollection<string> groupIds)
         {
             if (poolIds == null || groupIds == null || poolIds.Count == 0 || groupIds.Count == 0) return false;
@@ -94,8 +83,6 @@ namespace TileStories.Wall
             return false;
         }
 
-        // Stable cluster key: sorted, pipe-joined member ids. Drives band-hysteresis
-        // cache + dissolve-grace keying so a stable group keeps a stable signature.
         public static string Signature(IReadOnlyCollection<string> poiIds)
         {
             if (poiIds == null || poiIds.Count == 0) return string.Empty;
@@ -110,7 +97,6 @@ namespace TileStories.Wall
             return sb.ToString();
         }
 
-        // Extract member poiIds (helper for Signature/Overlaps/BuildAggregate).
         public static List<string> MemberIds(List<VisualUnit> group)
         {
             var ids = new List<string>(group != null ? group.Count : 0);
@@ -119,10 +105,6 @@ namespace TileStories.Wall
             return ids;
         }
 
-        // The distance that decides a cluster's LOD band, per the wall's Band Source: "centroid" (the
-        // default) is the centroid's effective distance passed in by the caller; "nearest_member" /
-        // "farthest_member" are the min / max of the members' zoom-adjusted effectiveDistance. An
-        // unknown value falls back to centroid. The caller runs the band lookup (with its hysteresis).
         public static float RepresentativeDistance(List<VisualUnit> group, string bandSource, float centroidEffectiveDistance)
         {
             if (group == null || group.Count == 0) return centroidEffectiveDistance;
@@ -145,9 +127,6 @@ namespace TileStories.Wall
             }
         }
 
-        // Build the aggregate VisualUnit that replaces a group of absorbed members.
-        // Sets worldPosition/poiId/priority/members/densityState and the band-deciding distance;
-        // leaves clusterView and band for the caller (the only two fields the caller owns, per §6.1).
         public static VisualUnit BuildAggregate(List<VisualUnit> group, int bestMemberPriority, Vector3 centroid, float bandDistance)
         {
             return new VisualUnit
@@ -163,7 +142,6 @@ namespace TileStories.Wall
             };
         }
 
-        // --- union-find internals ---
         private static int Find(int[] parent, int x)
         {
             while (parent[x] != x)

@@ -1,7 +1,6 @@
-// ST1-P: the prints of the Unity summary page (design_review/st1_resumo_final.html), one look per test case, phone portrait, whole screen.
-// Prints only (no behaviour is judged here beyond reaching the screen): TestEvidence/St1/<screen>_<style>_<mode>.png. Run by hand when the
-// summary's prints are refreshed; the other suites own the behaviour of each screen. The guide Mini test passes one look per run (the tour
-// keeps state between cases): run it with one test-case name at a time. Settings has no view yet, so it has no print.
+// ST1-P: the prints of the Unity summary page, one look each
+// Phone portrait, whole screen, TestEvidence/St1/<screen>_<style>_<mode>.png; prints only, run by hand.
+// The other suites own each screen's behaviour.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -86,7 +85,6 @@ namespace TileStories.Tests
 
         private static string Look(string style, string mode)
         {
-            // - the app's look follows the visitor's profile (the entry pages read it), the controller alone is not enough
             var service = AppProfileHost.Service;
             if (service != null)
             {
@@ -141,8 +139,6 @@ namespace TileStories.Tests
             yield return Print("scan", look);
         }
 
-        // LY-04, LY-17: the entry's two Choose pages (the look, «Make the visit yours») held sideways and on a tablet held up; prints
-        // TestEvidence/St1/fmt_<page>_<format>_<style>_<mode>.png
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_ChooseInTheFormats([Values("premium_light", "playful_dark")] string pair)
         {
@@ -157,7 +153,6 @@ namespace TileStories.Tests
                     yield return Frames();
                     AppLaunchHost.Hold();
                     AppLaunchHost.Ready();
-                    // - the start page may still hold a few frames: on to the first Choose page
                     for (int i = 0; i < 60 && !(AppHost.EntryPage is ChooseView); i++)
                     {
                         if (AppHost.EntryPage is ConsentView consent && consent.NoButton.worldBound.width > 0f) yield return Tap(consent.NoButton);
@@ -223,9 +218,9 @@ namespace TileStories.Tests
             _tour.UseOutput(new ManualAudioOutput());
             _tour.Voice.Secrets = () => new MemorySecretStore();
             string look = Look(style, mode);
-            ARZoomState.SetZoom(2f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
             yield return Frames(30);
-            ARZoomState.SetZoom(6f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(6f);
             yield return Frames(4);
             var at = Marker(place.id).transform.position;
             float d = Vector3.Dot(at - Cam.transform.position, Cam.transform.forward);

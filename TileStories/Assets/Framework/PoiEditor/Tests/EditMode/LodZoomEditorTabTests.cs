@@ -1,3 +1,5 @@
+// The POI Editor's LOD section with real clicks
+// Suggest Values, the show-this-row rules against the runtime's, and the help / guide text contract.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -13,8 +15,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Tests the POI Editor's LOD and Zoom sections with real clicks (_2.4_Marker_LOD.md section 6).
-    // Suggest Values, the show-this-row rules against the runtime's, and the help / guide text contract.
     [Category("PoiEditor")]
     public class LodZoomEditorTabTests
     {
@@ -134,8 +134,6 @@ namespace TileStories.Editor.Tests
             config.lod_settings.transition_fade_duration_s = 0.9f;
             config.lod_settings.density_response_mode = "cluster";
             config.lod_settings.cluster_size_ratio = 2.5f;
-            config.zoom_settings.max_factor = 6f;
-            var zoom = config.zoom_settings;
             string lodBefore = JsonUtility.ToJson(config.lod_settings);
 
             var editor = ScriptableObject.CreateInstance<POIEditorToolWindow>();
@@ -153,8 +151,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0.9f, config.lod_settings.transition_fade_duration_s, "Fade kept");
             Assert.AreEqual("cluster", config.lod_settings.density_response_mode, "Response kept");
             Assert.AreEqual(2.5f, config.lod_settings.cluster_size_ratio, "Cluster Size kept");
-            Assert.AreSame(zoom, config.zoom_settings, "Zoom untouched (it used to be reset with the whole LOD object)");
-            Assert.AreEqual(6f, config.zoom_settings.max_factor);
             Assert.AreNotEqual(lodBefore, JsonUtility.ToJson(config.lod_settings), "precondition: something was suggested");
         }
 
@@ -206,12 +202,12 @@ namespace TileStories.Editor.Tests
                 "Max markers 0 would hide every marker");
         }
 
-        private static readonly string[] Prefixes = { "Lod", "Zoom", "DemoField" };
+        private static readonly string[] Prefixes = { "Lod", "DemoField" };
 
         private static readonly string[] ForbiddenTerms =
         {
             ".md", ".cs", "_2.", "_5.1", "LivingRoom", "lamp", "painting_", "dev_marker_",
-            "LODController", "MarkerClusterView", "ARZoom", "Evaluate(", "CanvasGroup", "MarkerOverlapResolver",
+            "LODController", "MarkerClusterView", "Evaluate(", "CanvasGroup", "MarkerOverlapResolver",
             "_settings", "density_", "cluster_min", "shrink_start", "zoom_min", "zoom_max", "hysteresis_margin", "max_visible",
         };
 
@@ -230,7 +226,7 @@ namespace TileStories.Editor.Tests
         public void HelpAndGuides_AreAsciiAppAgnostic_AndNameOnlyEditorTabControls()
         {
             var texts = Texts();
-            Assert.Greater(texts.Count, 30, "precondition: the LOD / Zoom texts were really collected");
+            Assert.Greater(texts.Count, 20, "precondition: the LOD texts were really collected");
             foreach (var pair in texts)
             {
                 Assert.IsTrue(pair.Value.All(c => c < 128), pair.Key + " must be ASCII only");
@@ -245,11 +241,9 @@ namespace TileStories.Editor.Tests
         {
             var texts = Texts();
             var lodBlocks = new[] { "SETUP", "DISTANCE BANDS", "CROWDING", "CLUSTERS", "TRANSITIONS & PERFORMANCE" };
-            var zoomBlocks = new[] { "SETUP", "ZOOM RANGE", "GESTURES & BUTTONS" };
             foreach (var (guide, blocks) in new[]
                      {
                          ("LodSceneTestGuide", lodBlocks), ("LodPlaymodeTestGuide", lodBlocks), ("LodDeviceTestGuide", lodBlocks),
-                         ("ZoomSceneTestGuide", zoomBlocks), ("ZoomPlaymodeTestGuide", zoomBlocks), ("ZoomDeviceTestGuide", zoomBlocks),
                      })
             {
                 int last = -1;
@@ -260,7 +254,7 @@ namespace TileStories.Editor.Tests
                     last = at;
                 }
             }
-            foreach (string guide in new[] { "LodSceneTestGuide", "ZoomSceneTestGuide" })
+            foreach (string guide in new[] { "LodSceneTestGuide" })
                 Assert.AreEqual(Regex.Matches(texts[guide], @"\n\n[A-Z&, ]+\n").Count, Regex.Matches(texts[guide], "Not possible in Scene test").Count,
                     guide + ": every block after SETUP says the Scene view cannot show it");
         }
@@ -274,12 +268,12 @@ namespace TileStories.Editor.Tests
                     StringAssert.Contains(label, all, "option '" + label + "' (" + field + ") must be explained");
 
             string source = File.ReadAllText(EditorPaths.PoiEditorGlobalScene + "/POIEditorToolWindow.LodZoom.cs");
-            source = source.Substring(source.IndexOf("// ---- LOD section ----", System.StringComparison.Ordinal));
+            source = source.Substring(source.IndexOf("private void DrawGlobalLodSection", System.StringComparison.Ordinal));
             var labels = Regex.Matches(source, @"Draw(?:Toggle|Scalar|Int|Popup|Slider|IntSlider)Field\(""([^""]+)""")
                 .Cast<Match>().Select(m => Regex.Replace(m.Groups[1].Value, @" \(.*\)$", "")).Distinct().ToList();
             Assert.Greater(labels.Count, 20, "precondition: the section's controls were found");
             foreach (string label in labels)
-                StringAssert.Contains(label, all, "control '" + label + "' is never explained in the LOD / Zoom help or guides");
+                StringAssert.Contains(label, all, "control '" + label + "' is never explained in the LOD help or guides");
         }
 
         [Test]
@@ -288,7 +282,7 @@ namespace TileStories.Editor.Tests
             var editor = ScriptableObject.CreateInstance<POIEditorToolWindow>();
             try
             {
-                foreach (string field in new[] { "_lodTest", "_zoomTest" })
+                foreach (string field in new[] { "_lodTest" })
                 {
                     var state = typeof(POIEditorToolWindow).GetField(field, Instance).GetValue(editor);
                     var t = state.GetType();

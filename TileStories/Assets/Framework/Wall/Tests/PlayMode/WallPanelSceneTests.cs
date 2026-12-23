@@ -1,3 +1,6 @@
+// The world container on the real LivingRoom scene, flat wall.
+// The world container on the REAL LivingRoom scene, on the flat wall (the no-AR stage; plan WC W2, proofs 1-5 and 7-9): a wall panel beside a place holds a content drawn at 390 px (a card stub, an On tap stub: App tab elements), its one line from the marker's centre
+// to its centre behind it, its size from the visitor's distance, its turn up to the cap, inside the band, on the free side, moved,
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -15,9 +18,6 @@ using TouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 namespace TileStories.Tests
 {
-    // The world container on the real LivingRoom scene, flat wall.
-    // The world container on the REAL LivingRoom scene, on the flat wall (the no-AR stage; plan WC W2, proofs 1-5 and 7-9): a wall panel beside a place holds a content drawn at 390 px (a card stub, an On tap stub: App tab elements), its one line from the marker's centre
-    // to its centre behind it, its size from the visitor's distance, its turn up to the cap, inside the band, on the free side, moved,
     [Category("Wall")]
     public class WallPanelSceneTests : SearchSceneFixture
     {
@@ -33,15 +33,11 @@ namespace TileStories.Tests
             _screen = BackgroundSafeInput.AddEnabled<Touchscreen>();
         }
 
-        private ZoomSettings _zoomBefore;
-
         [UnityTearDown]
         public IEnumerator Leave()
         {
             foreach (var p in _panels) if (p != null) Object.Destroy(p.gameObject);
             _panels.Clear();
-            if (_zoomBefore != null && Session != null) Session.ApplyZoomSettings(_zoomBefore);
-            _zoomBefore = null;
             if (Session != null) WallArSessionHost.Of(Session).ShowFlat(false);
             if (Session != null) WorldLayer.Of(Session).Use(null);
             if (_screen != null && _screen.added) InputSystem.RemoveDevice(_screen);
@@ -136,9 +132,9 @@ namespace TileStories.Tests
             Assert.AreEqual(-WallPanelView.LiftCm / 100f, Vector3.Dot(v.transform.position - anchor.transform.position, n), 1e-3f, "the panel stands off the wall, nearer the camera");
             yield return Print("wc_line_card");
 
-            foreach (var zoom in new[] { 1f, 4f, 6f, 10f })
+            foreach (var zoom in new[] { 1f, 4f, 6f })
             {
-                ARZoomState.SetZoom(zoom, 1f, 12f);
+                UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(zoom);
                 yield return Frames(4);
                 double want = System.Math.Max(0.2, System.Math.Min(0.6, WorldSizeRule.Frac(60, v.DistanceM)));
                 Assert.AreEqual(want, v.PanelPt / f.W, 0.005, "zoom " + zoom + " (" + v.DistanceM.ToString("F2") + " m)");
@@ -294,14 +290,6 @@ namespace TileStories.Tests
             yield return Frames(3);
             Assert.AreEqual(1, layer.Rows(WorldRow.Top).Count, "the search row registered itself");
             Assert.AreEqual(1, layer.Rows(WorldRow.Bar).Count, "the bar registered itself");
-            var strip = Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None).Select(d => d.rootVisualElement?.Q("zoom-button-strip")).FirstOrDefault(e => e != null);
-            Assert.IsNotNull(strip, "precondition: the zoom view's column exists");
-            Assert.IsFalse(strip.resolvedStyle.display == DisplayStyle.Flex && strip.worldBound.width > 0f && strip.worldBound.height > 0f, "no zoom column under None + pill");
-            int others = layer.Rows(WorldRow.Side).Count;
-            _zoomBefore = Session.ZoomSettings;
-            Session.ApplyZoomSettings(new ZoomSettings { enabled = true, controls = ZoomControls.Column });
-            yield return Frames(3);
-            Assert.AreEqual(others + 1, layer.Rows(WorldRow.Side).Count, "the zoom column registered itself");
             var band = layer.Band(f);
             Assert.GreaterOrEqual(v.Box.Y, band.Y0 - 0.5, "under the top row");
             Assert.LessOrEqual(v.Box.Y + v.Box.H, band.Y1 + 0.5, "above the bar");
@@ -326,7 +314,7 @@ namespace TileStories.Tests
                 var fl = ScreenFrame.Of(Camera.main);
                 var bl = layer.Band(fl);
                 Assert.Greater(fl.W, fl.H, "precondition: landscape");
-                ARZoomState.SetZoom(6f, 1f, 12f);
+                UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(6f);
                 yield return Frames(4);
                 Assert.IsTrue(v.Capped, "precondition: the panel's own size is taller than the landscape band");
                 Assert.AreEqual(bl.Y1 - bl.Y0, v.Box.H, 0.5, "as tall as the band");
@@ -352,7 +340,7 @@ namespace TileStories.Tests
             var cam = Camera.main;
             var f = ScreenFrame.Of(cam);
             var flat = WallArSessionHost.Of(Session).FlatView;
-            var (zoom, centre) = (ARZoomState.ZoomFactor, flat.Centre);
+            var (zoom, centre) = (flat.Zoom, flat.Centre);
             var box = v.Box;
             var mid = f.ToPx(new Vector2((float)(box.X + box.W / 2), (float)(box.Y + box.H / 2)));
             float k = (float)(1 / f.PtPerPx);
@@ -384,7 +372,7 @@ namespace TileStories.Tests
             CollectionAssert.AreEqual(new[] { true }, told, "moved told once");
             bool overAnchor = v.AnchorSeen.X > v.Box.X && v.AnchorSeen.X < v.Box.X + v.Box.W && v.AnchorSeen.Y > v.Box.Y && v.AnchorSeen.Y < v.Box.Y + v.Box.H;
             Assert.AreEqual(!overAnchor, v.Line.Shown, "the line shows unless the panel was moved over its anchor");
-            Assert.AreEqual(zoom, ARZoomState.ZoomFactor, 1e-6, "the camera's zoom left alone");
+            Assert.AreEqual(zoom, flat.Zoom, 1e-6, "the wall's zoom left alone");
             Assert.AreEqual(centre, flat.Centre, "the wall's pan left alone");
             yield return Print("wc_moved");
 
@@ -441,7 +429,7 @@ namespace TileStories.Tests
             v.Hold(WallPanelDemo.Card(Session, v.AnchorId));
             var big = new WorldCell { size_cm = 90 };
             v.Cell = () => big;
-            ARZoomState.SetZoom(4f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(4f);
             yield return Frames(4);
             Assert.AreEqual(v.PanelPt, v.Box.W, 0.5, "the card in the same container: the panel's width");
             foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })

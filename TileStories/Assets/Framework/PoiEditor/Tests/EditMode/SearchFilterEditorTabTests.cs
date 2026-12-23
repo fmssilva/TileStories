@@ -1,3 +1,5 @@
+// Tests App > Find (1.3.7) in the real POI Editor window (_2.6).
+// Help and guide contract, every select_filter_search and search_demo field, and each branch drawing without throwing.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -16,8 +18,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Tests App > Find (1.3.7) in the real POI Editor window (_2.6).
-    // Help and guide contract, every select_filter_search and search_demo field, and each branch drawing without throwing.
     [Category("PoiEditor")]
     public class SearchFilterEditorTabTests
     {
@@ -40,8 +40,7 @@ namespace TileStories.Editor.Tests
 
         private static readonly string[] SearchHelpNames =
         {
-            "SearchEnabledHelp", "HighlightSelectionHelp", "DimOthersHelp", "ZoomOnSelectHelp", "ZoomTriggerHelp", "CrowdRadiusHelp",
-            "MinNeighboursHelp", "ZoomFactorHelp", "SearchModeHelp", "MatchModeHelp", "PrefixModeHelp", "TypoToleranceHelp",
+            "SearchEnabledHelp", "HighlightSelectionHelp", "DimOthersHelp", "SearchModeHelp", "MatchModeHelp", "PrefixModeHelp", "TypoToleranceHelp",
             "NoResultsHelp", "FacetGroupsHelp", "MismatchHelp", "DimFilteredHelp", "RelaxHelp", "DefaultViewHelp", "RememberViewHelp",
             "RecentSearchesHelp", "SuggestionsHelp", "MinimapEnabledHelp", "MinimapVisibilityHelp", "MinimapIconHelp",
             "MinimapDotSizeHelp", "MinimapTapTargetHelp", "MinimapProjectionHelp", "MinimapBoundsHelp", "VoiceEnabledHelp",
@@ -55,7 +54,7 @@ namespace TileStories.Editor.Tests
 
         private static readonly (string labels, string[] values)[] OptionPairs =
         {
-            ("ZoomTriggerLabels", SelectFilterSearchOptions.Triggers), ("SearchModeLabels", SelectFilterSearchOptions.Modes),
+            ("SearchModeLabels", SelectFilterSearchOptions.Modes),
             ("MatchModeLabels", SelectFilterSearchOptions.MatchModes), ("PrefixModeLabels", SelectFilterSearchOptions.PrefixModes),
             ("MismatchLabels", SelectFilterSearchOptions.Mismatches), ("ResultViewLabels", SelectFilterSearchOptions.Views),
             ("SuggestionSourceLabels", SelectFilterSearchOptions.SuggestionSources), ("MinimapVisibilityLabels", SelectFilterSearchOptions.Visibilities),
@@ -153,7 +152,7 @@ namespace TileStories.Editor.Tests
 
         private static readonly Dictionary<string, string[]> StringOptions = new()
         {
-            { "trigger", SelectFilterSearchOptions.Triggers }, { "mode", SelectFilterSearchOptions.Modes },
+            { "mode", SelectFilterSearchOptions.Modes },
             { "match_mode", SelectFilterSearchOptions.MatchModes }, { "prefix_matching", SelectFilterSearchOptions.PrefixModes },
             { "mismatch", SelectFilterSearchOptions.Mismatches }, { "default_view", SelectFilterSearchOptions.Views },
             { "suggestion_source", SelectFilterSearchOptions.SuggestionSources }, { "visibility", SelectFilterSearchOptions.Visibilities },
@@ -191,7 +190,7 @@ namespace TileStories.Editor.Tests
                 var redo = t.GetMethod("RedoConfigChange", Instance);
 
                 var leaves = Leaves();
-                Assert.GreaterOrEqual(leaves.Count, 43, "precondition: every field was found (36 settings + 7 demo)");
+                Assert.GreaterOrEqual(leaves.Count, 39, "precondition: every field was found (32 settings + 7 demo)");
                 foreach (var (path, owner, f) in leaves)
                 {
                     var config = new WallConfigData { wall_id = "undo" };
@@ -225,7 +224,7 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(expected[path], f.GetValue(owner(back)), path + " survives Save + Load");
 
             var bare = JsonUtility.FromJson<WallConfigData>("{\"wall_id\":\"x\"}");
-            Assert.IsNotNull(bare.select_filter_search?.selection?.zoom, "a config without the block gets every sub-block");
+            Assert.IsNotNull(bare.select_filter_search?.selection, "a config without the block gets every sub-block");
             Assert.IsTrue(bare.select_filter_search.enabled);
             Assert.IsFalse(bare.search_demo.enabled, "the dev-only demo is off by default");
         }
@@ -339,7 +338,7 @@ namespace TileStories.Editor.Tests
                     Assert.AreEqual(1, ((IList)validate.Invoke(window, null)).Count, path + ": an unknown value is reported");
                     strings++;
                 }
-                Assert.AreEqual(12, strings, "every option string is validated");
+                Assert.AreEqual(11, strings, "every option string is validated");
             }
             finally { UnityEngine.Object.DestroyImmediate(window); }
         }
@@ -444,7 +443,6 @@ namespace TileStories.Editor.Tests
                 var s = c.select_filter_search;
                 s.enabled = enabled;
                 s.selection.highlight_enabled = conditionalRowsOn;
-                s.selection.zoom.enabled = conditionalRowsOn;
                 s.filter.mismatch = conditionalRowsOn ? "dim" : "hide";
                 s.results.suggestions_enabled = conditionalRowsOn;
                 s.minimap.enabled = conditionalRowsOn;

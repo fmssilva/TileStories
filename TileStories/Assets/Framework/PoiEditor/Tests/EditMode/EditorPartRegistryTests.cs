@@ -1,3 +1,6 @@
+// The POI Editor's part registry against EditorIndex.json
+// Every part Unity holds or builds now has a drawer, every drawer names a part, every row's to names a node;
+// each check is also shown failing on a case made to fail.
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -14,9 +17,6 @@ using Debug = UnityEngine.Debug;
 
 namespace TileStories.Editor.Tests
 {
-    // The POI Editor's part registry against its index (EditorIndex.json; `_6.1_Editor_Index/README.md` "How Unity reads it" step 5,
-    // the Unity twin of the Lab's tree.js placement checks): every part Unity holds or builds now has a drawer, every drawer names a
-    // part, every row's `to` names a node. Each check is also shown failing on a case made to fail, so it cannot pass empty.
     [Category("PoiEditor")]
     public class EditorPartRegistryTests
     {
@@ -60,7 +60,7 @@ namespace TileStories.Editor.Tests
         public void EveryPartUnityHoldsOrBuildsNow_HasADrawer()
         {
             var required = EditorPartRegistry.Required(Index).Select(x => x.Part.Id).ToList();
-            CollectionAssert.IsSupersetOf(required, new[] { "tools:editing", "tools:nav", "tools:chrome", "g:0", "g:6", "g:2", "g:7", "g:8", "g:9", "g:10", "lib:stock" },
+            CollectionAssert.IsSupersetOf(required, new[] { "tools:editing", "tools:nav", "tools:chrome", "g:0", "g:6", "g:2", "g:7", "g:9", "g:10", "lib:stock" },
                 "the rule reads Unity-only and block M1");
             CollectionAssert.DoesNotContain(required, "tools:scene", "the Scene view's node hands off to the Scene view");
             CollectionAssert.DoesNotContain(required, "tools:preview", "a LAB part is never built");

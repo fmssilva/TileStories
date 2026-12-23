@@ -1,3 +1,5 @@
+// Every Global Scene domain ends in the same Test sub-foldout
+// One TestGuideState per domain: Test open by default, its three guides collapsed; walked by reflection.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -7,10 +9,6 @@ using UnityEngine;
 
 namespace TileStories.Editor.Tests
 {
-    // Every Global Scene domain ends in the SAME Test sub-foldout (Shared/POIEditorToolWindow.
-    // DomainTest.cs): one TestGuideState per domain -- Test open by default, its three guides
-    // collapsed (_5.1_Editor_Tab.md, "Domain Manual Tests"). Walked by reflection so a new domain is
-    // checked automatically, and no domain can grow its own private copy of the foldout logic again.
     [Category("PoiEditor")]
     public class DomainTestFoldoutTests
     {
@@ -28,7 +26,7 @@ namespace TileStories.Editor.Tests
                 CollectionAssert.IsSupersetOf(fields.Select(f => f.Name).ToList(), new[]
                 {
                     "_labelsAndFontsTest", "_markerTest", "_orientationTest", "_badgeTest", "_outlineTest", "_effectsTest", "_hierarchyTest",
-                    "_lodTest", "_zoomTest", "_displacementTest"
+                    "_lodTest", "_displacementTest"
                 }, "every visual domain has its Test sub-foldout state");
 
                 foreach (var field in fields)
@@ -43,7 +41,6 @@ namespace TileStories.Editor.Tests
             finally { Object.DestroyImmediate(window); }
         }
 
-        // The foldout mechanics exist once: no other file draws "How to ... Test" titles itself
         [Test]
         public void TheGuideFoldouts_AreDrawnOnlyByTheSharedHelper()
         {

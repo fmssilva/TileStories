@@ -160,7 +160,7 @@ TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardNavSceneTests.Hotspot.cs
 TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardPortugueseTests.cs	The Lamp's PT render read item by item: every non-ASCII glyph its PT card content uses (c-cedilla, a / e / i / o / u with accents, A with an accent)
 TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardRealAudioTests.cs	The REAL AudioSource + the real ~200s PT clip (castelo_s_jorge_guide_pt.mp3): real taps play / pause / seek / change speed, closing the card keeps it playing with the mini-player at the real position; asserts only what the engine reports right after a tap
 TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardSceneTests.Ar.cs	partial of PoiCardSceneTests: the Ar family's cases
-TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardTapZoomTests.cs	a real two-finger pinch on empty space still zooms the camera, on the card never (nor a double tap); a real pinch on The Lamp's zoom_image enlarges
+TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardTapZoomTests.cs	real fingers: taps close the card at once; pinches never zoom the camera
 TileStories/Assets/Framework/Card/Tests/PlayMode/SectionSheetSceneTests.cs	Phase B on the real scene: The Lamp's blocks one sheet per run of a family (interleaved: a family that comes back opens a new sheet), the frame's
 TileStories/Assets/Framework/Card/Runtime/Words	the domain's interface words, written by the words importer
 TileStories/Assets/Framework/Card/Runtime/Words/Card.words.json	the domain's interface words (key, owner, where, cells per language and audience); written by Tools > TileStories > Import Lab words

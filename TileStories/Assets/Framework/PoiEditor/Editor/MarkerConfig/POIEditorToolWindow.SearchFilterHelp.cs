@@ -1,18 +1,11 @@
 // POIEditorToolWindow.SearchFilterHelp.cs
-//
+// 
 // Partial: every text of the Select, Filter & Search section (_2.6_Select_Filter_Search.md) -- option
-// labels, (i) help bodies and the three Scene / Playmode / Device Test guides (_5.1_Editor_Tab.md, "Domain
-// Manual Tests"). Option VALUES come from SelectFilterSearchOptions (runtime), so the editor can only offer
-// values the runtime understands. Every text is ASCII, app-agnostic and names Editor Tab controls only
-// (SearchFilterEditorTabTests pins it).
-
 namespace TileStories.Editor
 {
     public partial class POIEditorToolWindow
     {
-        // ---- option labels, index-aligned with the SelectFilterSearchOptions value arrays ----
 
-        private static readonly string[] ZoomTriggerLabels = { "Marker", "Cluster", "Marker or Cluster" };
         private static readonly string[] SearchModeLabels = { "As you type", "On Enter" };
         private static readonly string[] MatchModeLabels = { "Every word", "Any word" };
         private static readonly string[] PrefixModeLabels = { "Off", "Names only", "All fields" };
@@ -24,8 +17,6 @@ namespace TileStories.Editor
         private static readonly string[] MinimapProjectionLabels = { "Auto", "Wall (front)", "Floor (top-down)" };
         private static readonly string[] MinimapBoundsLabels = { "Fit all POIs", "Manual" };
         private static readonly string[] VoiceIndicatorLabels = { "Mic text", "Listen bar" };
-
-        // ---- (i) help ----
 
         private static readonly string SearchEnabledHelp =
             "Lets visitors find points of interest: tap a marker to select it, type (or say) what they look for, filter by " +
@@ -39,24 +30,6 @@ namespace TileStories.Editor
 
         private static readonly string DimOthersHelp =
             "How visible the other markers stay while one is selected: 0 hides them, 1 does not dim at all.";
-
-        private static readonly string ZoomOnSelectHelp =
-            "Tapping a marker that sits in a crowd zooms the camera in, so the crowd separates and the next tap is precise. " +
-            "A marker on its own never zooms. Min Zoom and Max Zoom of the Zoom section still limit it.";
-
-        private static readonly string ZoomTriggerHelp =
-            "Which tap may zoom: a marker in a crowd, a cluster (a group of markers shown as one round aggregate, created " +
-            "by LOD), or both. A cluster always counts as a crowd.";
-
-        private static readonly string CrowdRadiusHelp =
-            "A tapped marker counts the other visible markers closer than this on screen (pixels). Screen pixels, like the " +
-            "LOD and Displacement distances.";
-
-        private static readonly string MinNeighboursHelp =
-            "How many markers must be that close before a tap zooms. 0 = every tap zooms.";
-
-        private static readonly string ZoomFactorHelp =
-            "How much one zoom-on-select magnifies: 2 doubles the current zoom.";
 
         private static readonly string SearchModeHelp =
             "As you type: results follow the text after a short pause in typing. On Enter: results appear only when the " +
@@ -190,7 +163,7 @@ namespace TileStories.Editor
         private static readonly string SearchDemoPerCategoryHelp = "Generated points per category column.";
 
         private static readonly string SearchDemoTestCasesHelp =
-            "Adds named test points, a tight clump of five 'Crowd' points (Zoom on Select, clusters with Run LOD) and a " +
+            "Adds named test points, a tight clump of five 'Crowd' points (clusters with Run LOD) and a " +
             "demo synonym group, and a test case per search behaviour: a query and the point it must find -- or must not " +
             "find, under the current Typo Tolerance, Partial Words or Match Words. The Live Search Readout judges every " +
             "case live ('Demo Test Cases'), and Demo Query runs one.";
@@ -205,7 +178,7 @@ namespace TileStories.Editor
 
         private static readonly string SearchDemoRunLodHelp =
             "Off: every demo point stays visible, so every search result can be seen. On: LOD acts on the demo too (the clump " +
-            "can become a cluster, which Zoom Trigger = Cluster lets you tap).";
+            "can become a cluster).";
 
         private static readonly string TryQueryHelp =
             "Play Mode: searches this text in the running app exactly as if the visitor typed it, so you can test from this " +
@@ -218,8 +191,6 @@ namespace TileStories.Editor
             "word or typo). Scores: a name 1.0, own keywords 0.7, synonyms 0.6, summary 0.4, taxonomy words 0.3; a partial " +
             "word x0.9, one typo x0.8, two typos x0.6. With the demo's Test Cases, 'Demo Test Cases' ends the readout: one " +
             "line per case, [ok] when the search does what the current settings should give, [!!] when it does not.";
-
-        // ---- per point: Specific Marker > Summary & Keywords ----
 
         private static readonly string PoiSummaryHelp =
             "A short description of this point in each of the wall's languages: shown on its card when the visitor selects it, and " +
@@ -247,8 +218,6 @@ namespace TileStories.Editor
             "(each Keyword Field and Others), its summary, the rows it belongs to (Category, Badge, Status, Level: the " +
             "row's name and that row's Search Keywords) and the synonyms of all of these. It is the exact list the " +
             "running search uses.";
-
-        // ---- the three Test guides ----
 
         private static readonly string SearchSceneTestGuide =
             "SETUP\n" +
@@ -294,11 +263,7 @@ namespace TileStories.Editor
             "- Run LOD on the demo: LOD acts on the demo too, so the clump can become a cluster.\n\n" +
             "SELECTION\n" +
             "- Click a marker in the Game view: its card opens at the bottom and, with Highlight Selection, the others fade " +
-            "to Dim Others To. Click it again (or X on the card): all back to full.\n" +
-            "- Zoom on Select: click one of the demo's 'Crowd' points -- the view zooms in by Zoom Factor. Click a lone point -- " +
-            "no zoom. Lower Crowd Radius (px) or raise Min Neighbours above the clump -- no zoom.\n" +
-            "- Zoom Trigger: Marker (a crowded marker zooms), Cluster (only a cluster zooms; tick Run LOD on the demo to get " +
-            "one), Marker or Cluster (both).\n\n" +
+            "to Dim Others To. Click it again (or X on the card): all back to full.\n\n" +
             "SEARCH\n" +
             "- Type in the search bar at the top of the Game view: the list, the map and the markers follow.\n" +
             "- Typo Tolerance: 0 = 'lantren' finds nothing, 1 = it finds 'Lantern Tower', 2 = 'obsrevatroy' also finds " +
@@ -347,8 +312,7 @@ namespace TileStories.Editor
             "adb pair <ip>:<port> with the pairing code, then adb connect <ip>:<port>).\n" +
             "- Logs: adb logcat -c, then adb logcat -s Unity > __logcat.txt, and read the file.\n\n" +
             "SELECTION\n" +
-            "- Tap markers with a finger: the card opens and the others fade; tap again to clear. Tap one in a crowd: the " +
-            "camera zooms in. Check a small or distant marker is still easy to hit.\n\n" +
+            "- Tap markers with a finger: the card opens and the others fade; tap again to clear. Check a small or distant marker is still easy to hit.\n\n" +
             "SEARCH\n" +
             "- Type with the phone keyboard: results follow the typing without lag.\n\n" +
             "FILTERS, RESULTS AND VIEWS, MINIMAP\n" +

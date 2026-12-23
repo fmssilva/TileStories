@@ -165,7 +165,7 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | WorldFlyRule | `Wall/Runtime/Rules/World/WorldFlyRule.cs` | A piece's flight between the screen and the wall (MD-329). | Token, Seconds, Frame, FloatSlot, TryFloatSlot, Away, Meets |
 | WorldPrintRule | `Wall/Runtime/Rules/World/WorldPrintRule.cs` | The printer: a picture leaves the dock and returns (MD-195/325). | Act |
 | StandingFlow | `Wall/Runtime/Panel/World/StandingFlow.cs` | Where the visitor stands for the piece in hand, applied each frame. | SideFor, Forget, Spots |
-| StandingRule | `Wall/Runtime/Rules/Session/StandingRule.cs` | Visitor position: a piece's best spot and the hint to reach it. | Hfov, Unzoomed, Distance, Best, Step, Side, Word |
+| StandingRule | `Wall/Runtime/Rules/Session/StandingRule.cs` | Visitor position: a piece's best spot and the hint to reach it. | Hfov, Distance, Best, Step, Side, Word |
 
 ## USS blocks no class owns
 

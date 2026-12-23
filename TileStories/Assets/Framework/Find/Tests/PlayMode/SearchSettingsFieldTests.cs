@@ -1,3 +1,6 @@
+// Every select_filter_search and search_demo field has a real test
+// A test names the field path it proves ("selection.dim_alpha"); CoverageGuard_EveryFieldHasARealTest walks both
+// settings classes by reflection and fails for any field no test names.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -14,9 +17,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Names the config field(s) a test proves, as a path under select_filter_search / search_demo
-    // ("selection.dim_alpha", "search_demo.run_lod"). CoverageGuard_EveryFieldHasARealTest walks both
-    // settings classes by reflection and fails for any field no test names -- a new field needs a new test.
     [AttributeUsage(AttributeTargets.Method, AllowMultiple = true)]
     public sealed class CoversFieldAttribute : Attribute
     {
@@ -24,14 +24,9 @@ namespace TileStories.Tests
         public CoversFieldAttribute(string path) => Path = path;
     }
 
-    // Every Select, Filter & Search setting, ONE AT A TIME, on the REAL wall scene with the search demo on: each
-    // test changes only its field through FindHost.Of(WallSession).ApplySearchSettings (the seam the Editor's live push
-    // calls), asserts what really changed on real markers / the real search UI, and saves a render of that
-    // state (TestEvidence/Search/Search_Field_*.png) for the vision checklist (_2.6.1).
     [Category("Find")]
     public class SearchSettingsFieldTests : SearchSceneFixture
     {
-        // A fresh wall before every test: the search UI keeps its field, filters, results and highlight between tests, no reset seam (red on a shared wall)
         protected override string ReloadsEachTest => "the search UI keeps its field, filters, results and highlight between tests, no reset seam (red on a shared wall)";
 
         private IEnumerator Demo()
@@ -47,8 +42,6 @@ namespace TileStories.Tests
         }
 
         private List<MarkerView> Others(string id) => Session.SpawnedMarkers.Where(m => m != null && m.PoiId != id).ToList();
-
-        // ---- the master switch ----
 
         [UnityTest, CoversField("enabled")]
         public IEnumerator Enabled_OffHidesTheUi_AndTapsSelectNothing()
@@ -66,8 +59,6 @@ namespace TileStories.Tests
             yield return ApplySearch(s => s.enabled = true);
             Assert.AreEqual(DisplayStyle.Flex, Host.SearchBar.Root.style.display.value, "back on live");
         }
-
-        // ---- Selection ----
 
         [UnityTest, CoversField("selection.highlight_enabled")]
         public IEnumerator HighlightSelection_DimsTheOthers_OnlyWhileOn()
@@ -96,120 +87,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1f, Marker(SearchDemoLayout.AccentId).SelectionAlpha, 1e-3, "the selected one full");
             yield return Capture("Field_selection_dim_alpha_0.6");
         }
-
-        // ---- Zoom on Select (the clump is a crowd, the test column a lone line 40 cm apart) ----
-
-        private IEnumerator SelectAndSettle(string id)
-        {
-            ARZoomState.SetZoom(1f, 1f, 4f);
-            SelectionEventBus.Clear();
-            SelectionEventBus.Select(id);
-            yield return Wait(0.8f);
-        }
-
-        [UnityTest, CoversField("selection.zoom.enabled")]
-        public IEnumerator ZoomOnSelect_Off_NeverZooms()
-        {
-            yield return Demo();
-            yield return ApplySearch(s => s.selection.zoom.enabled = false);
-            yield return SelectAndSettle(SearchDemoLayout.ClumpIdPrefix + "0");
-            Assert.AreEqual(1f, ARZoomState.ZoomFactor, 1e-3, "off: a crowded tap does not zoom");
-            yield return ApplySearch(s => s.selection.zoom.enabled = true);
-            yield return SelectAndSettle(SearchDemoLayout.ClumpIdPrefix + "0");
-            Assert.AreEqual(2f, ARZoomState.ZoomFactor, 0.05, "on: it zooms by Zoom Factor");
-            yield return Capture("Field_zoom_enabled_on");
-        }
-
-        [UnityTest, CoversField("selection.zoom.trigger")]
-        public IEnumerator ZoomTrigger_ClusterOnly_AMarkerTapNeverZooms()
-        {
-            yield return Demo();
-            yield return ApplySearch(s => s.selection.zoom.trigger = "cluster");
-            yield return SelectAndSettle(SearchDemoLayout.ClumpIdPrefix + "0");
-            Assert.AreEqual(1f, ARZoomState.ZoomFactor, 1e-3, "Cluster: a crowded MARKER does not zoom (a cluster tap does: SearchDemoTests)");
-            yield return ApplySearch(s => s.selection.zoom.trigger = "both");
-            yield return SelectAndSettle(SearchDemoLayout.ClumpIdPrefix + "0");
-            Assert.AreEqual(2f, ARZoomState.ZoomFactor, 0.05, "Marker or Cluster: it does");
-        }
-
-        // The grid marker nearest the screen centre (not a clump point): room for a full zoom, neighbours a
-        // grid spacing away
-        private string CentralGridMarkerId()
-        {
-            var centre = new Vector2(Screen.width, Screen.height) * 0.5f;
-            return Session.SpawnedMarkers.Where(m => !m.PoiId.StartsWith(SearchDemoLayout.ClumpIdPrefix))
-                .OrderBy(m => ((Vector2)Cam.WorldToScreenPoint(m.UndisplacedWorldPosition) - centre).sqrMagnitude).First().PoiId;
-        }
-
-        [UnityTest, CoversField("selection.zoom.neighbour_radius_px")]
-        public IEnumerator CrowdRadius_DecidesWhoCountsAsANeighbour()
-        {
-            yield return Demo();
-            string id = CentralGridMarkerId();
-            yield return ApplySearch(s => s.selection.zoom.neighbour_radius_px = ZoomOnSelectSettings.NeighbourRadiusMin);
-            yield return SelectAndSettle(id);
-            Assert.AreEqual(0, Session.ZoomOnSelect.LastNeighbourCount, "10 px: the grid's neighbours are too far");
-            Assert.AreEqual(1f, ARZoomState.ZoomFactor, 1e-3);
-            yield return ApplySearch(s => s.selection.zoom.neighbour_radius_px = 400f);
-            yield return SelectAndSettle(id);
-            Assert.GreaterOrEqual(Session.ZoomOnSelect.LastNeighbourCount, 2, "400 px: the neighbours count");
-            Assert.AreEqual(2f, ARZoomState.ZoomFactor, 0.05, "so the same tap zooms");
-        }
-
-        [UnityTest, CoversField("selection.zoom.min_neighbours")]
-        public IEnumerator MinNeighbours_IsTheCrowdSize()
-        {
-            yield return Demo();
-            yield return ApplySearch(s => s.selection.zoom.min_neighbours = 10);
-            yield return SelectAndSettle(SearchDemoLayout.ClumpIdPrefix + "1");
-            Assert.AreEqual(1f, ARZoomState.ZoomFactor, 1e-3, "10: the five-point clump is not a crowd");
-            yield return ApplySearch(s => { s.selection.zoom.min_neighbours = 0; s.selection.zoom.neighbour_radius_px = ZoomOnSelectSettings.NeighbourRadiusMin; });
-            yield return SelectAndSettle(CentralGridMarkerId());
-            Assert.AreEqual(0, Session.ZoomOnSelect.LastNeighbourCount, "precondition: a point with no neighbour");
-            Assert.AreEqual(2f, ARZoomState.ZoomFactor, 0.05, "0: every tap zooms, even a lone point");
-        }
-
-        [UnityTest, CoversField("selection.zoom.factor")]
-        public IEnumerator ZoomFactor_IsHowMuchOneSelectZooms_NeverLosingTheTappedPoint()
-        {
-            yield return Demo();
-            yield return ApplySearch(s => { s.selection.zoom.factor = 3f; s.selection.zoom.min_neighbours = 0; });
-            var centre = new Vector2(Screen.width, Screen.height) * 0.5f;
-            var central = Session.SpawnedMarkers.OrderBy(m => ((Vector2)Cam.WorldToScreenPoint(m.UndisplacedWorldPosition) - centre).sqrMagnitude).First();
-            yield return SelectAndSettle(central.PoiId);
-            Assert.AreEqual(3f, ARZoomState.ZoomFactor, 0.05, "a point near the centre: the full x3");
-            yield return Capture("Field_zoom_factor_3");
-
-            // - a point well off centre: a full zoom would push it off screen (the old rule did exactly that);
-            //   chosen at x1 -- offsets measured in the zoomed view would pick the wrong point
-            SelectionEventBus.Clear();
-            ARZoomState.SetZoom(1f, 1f, 4f);
-            yield return null;
-            yield return null;
-            bool OnScreen(Vector3 p) => p.z > 0f && p.x > 0f && p.x < Screen.width && p.y > 0f && p.y < Screen.height;
-            // - viewport offset 0 = centre, 1 = edge; the farthest point still inside 0.8 (past 0.85 nothing zooms)
-            float Offset(Vector3 p) => 2f * Mathf.Max(Mathf.Abs(p.x / Screen.width - 0.5f), Mathf.Abs(p.y / Screen.height - 0.5f));
-            var offCentre = Session.SpawnedMarkers.Select(m => (m, sp: Cam.WorldToScreenPoint(m.UndisplacedWorldPosition)))
-                .Where(x => OnScreen(x.sp) && Offset(x.sp) < 0.8f)
-                .OrderByDescending(x => Offset(x.sp))
-                .First();
-            // - x4 (the Zoom section's Max Zoom): uncapped, it would carry this point past the margin
-            const float big = 4f;
-            yield return ApplySearch(s => { s.selection.zoom.factor = big; s.selection.zoom.min_neighbours = 0; });
-            ARZoomState.SetZoom(1f, 1f, 4f);
-            yield return null;
-            float halfFov = Cam.fieldOfView * 0.5f * Mathf.Deg2Rad;
-            float uncapped = Offset(offCentre.sp) * Mathf.Tan(halfFov) / Mathf.Tan(halfFov / big);
-            Assert.Greater(uncapped, ZoomOnSelectController.KeepOnScreen, "precondition: a full x4 would push this point past the margin");
-            yield return SelectAndSettle(offCentre.m.PoiId);
-            Assert.Greater(ARZoomState.ZoomFactor, 1f, "it still zooms in");
-            Assert.Less(ARZoomState.ZoomFactor, big - 0.05f, "less than x4: capped");
-            Vector3 after = Cam.WorldToScreenPoint(offCentre.m.UndisplacedWorldPosition);
-            Assert.IsTrue(OnScreen(after), $"the tapped point stays on screen after the zoom ({after.x:0},{after.y:0} in {Screen.width}x{Screen.height})");
-            yield return Capture("Field_zoom_factor_4_off_centre");
-        }
-
-        // ---- Search ----
 
         [UnityTest, CoversField("search.mode")]
         public IEnumerator SearchMode_AsYouTypeWaitsForAPause_OnEnterWaitsForEnter()
@@ -288,8 +165,6 @@ namespace TileStories.Tests
             yield return Capture("Field_search_no_results");
         }
 
-        // ---- Filters ----
-
         private IEnumerator FacetToggle(string group, Action<FilterSettings, bool> set)
         {
             yield return Demo();
@@ -333,7 +208,6 @@ namespace TileStories.Tests
             yield return Demo();
             var cfg = ConfigCopy();
             Press(Host.Root.Q<Button>("search-filters"));
-            // - a category AND a level none of that category's demo POIs has: two filters with no POI in common
             string catA = cfg.category_styles[0].key;
             var emptyPair = FindHost.Of(Session).SearchPois.Where(p => p.category == catA).Select(p => p.hierarchy_level_key).Distinct().ToList();
             string levelNone = cfg.hierarchy_levels.Select(l => l.key).First(k => !emptyPair.Contains(k));
@@ -342,7 +216,7 @@ namespace TileStories.Tests
             yield return null;
             Assert.IsEmpty(Host.State.Ids, "precondition: the two filters share no POI");
             Assert.IsNotNull(Host.List.RelaxText, "on: a 'Remove filter' button");
-            Press(Host.Root.Q<Button>("search-filters"));   // close the tray: it covers the list
+            Press(Host.Root.Q<Button>("search-filters"));
             yield return Wait(0.2f);
             yield return Capture("Field_filter_relax_on");
             yield return ApplySearch(s => s.filter.relax_suggestion = false);
@@ -365,8 +239,6 @@ namespace TileStories.Tests
             Assert.AreEqual("No point fits these filters", Host.List.EmptyMessage, "no text typed: the filters message");
             yield return Capture("Field_search_no_results_filters");
         }
-
-        // ---- Results & Views ----
 
         [UnityTest, CoversField("results.default_view")]
         public IEnumerator DefaultView_IsWhereResultsShowFirst()
@@ -395,7 +267,7 @@ namespace TileStories.Tests
             yield return Demo();
             yield return ApplySearch(s => s.results.remember_last_view = true);
             Host.ViewModes.Choose(ViewMode.CameraHighlight);
-            yield return ApplySearch(s => s.results.remember_last_view = true);   // any rebuild = the app reopening the UI
+            yield return ApplySearch(s => s.results.remember_last_view = true);
             Assert.AreEqual(ViewMode.CameraHighlight, Host.ViewModes.Mode, "on: the device's last view");
             yield return ApplySearch(s => s.results.remember_last_view = false);
             Assert.AreEqual(ViewMode.List, Host.ViewModes.Mode, "off: always Default View");
@@ -421,7 +293,7 @@ namespace TileStories.Tests
 
             yield return ApplySearch(s => { s.results.recent_count = 3; s.results.suggestion_source = "category_distribution"; });
             Assert.AreNotEqual("lantern", Host.SearchBar.SuggestionTerms[0], "Categories: the wall's categories lead");
-            var categories = ConfigCopy().category_styles.SelectMany(c => WordCellRule.Texts(c.label)).ToList();   // a suggestion is a category NAME
+            var categories = ConfigCopy().category_styles.SelectMany(c => WordCellRule.Texts(c.label)).ToList();
             Assert.IsTrue(categories.Contains(Host.SearchBar.SuggestionTerms[0]));
         }
 
@@ -434,8 +306,6 @@ namespace TileStories.Tests
             yield return ApplySearch(s => s.results.suggestions_enabled = false);
             Assert.IsEmpty(Host.SearchBar.SuggestionTerms, "off: nothing");
         }
-
-        // ---- Minimap ----
 
         [UnityTest, CoversField("minimap.enabled")]
         public IEnumerator EnableMinimap_OffRemovesMapButtonAndMapView()
@@ -496,7 +366,6 @@ namespace TileStories.Tests
         public IEnumerator Projection_WallKeepsTheDemoRows_FloorFlattensThem()
         {
             yield return Demo();
-            // - the demo is a flat wall facing the camera: its rows differ in height, not in depth
             float Spread(IEnumerable<float> v) => v.Max() - v.Min();
             yield return ApplySearch(s => s.minimap.projection = "wall");
             float wallRows = Spread(Host.Minimap.Positions.Values.Select(p => p.y));
@@ -529,14 +398,11 @@ namespace TileStories.Tests
             yield return ApplySearch(s => s.minimap.visibility = "always");
             yield return Capture("Field_minimap_manual_bounds");
 
-            // - each corner on its own moves the dots
             yield return ApplySearch(s => { s.minimap.projection = "wall"; s.minimap.bounds_mode = "manual"; s.minimap.bounds_min = min - Vector3.one * 3f; s.minimap.bounds_max = max; });
             Assert.AreNotEqual(manual, Host.Minimap.Positions[SearchDemoLayout.AccentId], "Bounds Min");
             yield return ApplySearch(s => { s.minimap.projection = "wall"; s.minimap.bounds_mode = "manual"; s.minimap.bounds_min = min; s.minimap.bounds_max = max + Vector3.one * 3f; });
             Assert.AreNotEqual(manual, Host.Minimap.Positions[SearchDemoLayout.AccentId], "Bounds Max");
         }
-
-        // ---- Voice ----
 
         [UnityTest, CoversField("voice.enabled")]
         public IEnumerator Voice_TheMicSearchesWhatItHears()
@@ -547,7 +413,7 @@ namespace TileStories.Tests
             string saved = DebugTranscriber.EditorPhrase;
             try
             {
-                DebugTranscriber.EditorPhrase = "lantern";   // what the Editor's Try a Query sets
+                DebugTranscriber.EditorPhrase = "lantern";
                 yield return ApplySearch(s => s.voice.enabled = true);
                 Assert.IsTrue(Host.SearchBar.MicShown, "on: the mic");
                 Press(Host.Root.Q<Button>("search-mic"));
@@ -568,7 +434,6 @@ namespace TileStories.Tests
                 yield return ApplySearch(s => { s.voice.enabled = true; s.voice.indicator_style = style; });
                 string micWhileListening = null;
                 bool barWhileListening = false;
-                // - subscribed after the host, so it reads the bar as the host just drew it
                 Host.Voice.StateChanged += state =>
                 {
                     if (state != VoiceSearchState.Listening) return;
@@ -590,9 +455,6 @@ namespace TileStories.Tests
             }
         }
 
-        // ---- the guard ----
-
-        // Every leaf field of the two settings classes, as the path CoversField uses
         private static List<string> FieldPaths()
         {
             var paths = new List<string>();
@@ -618,7 +480,7 @@ namespace TileStories.Tests
                 .SelectMany(m => m.GetCustomAttributes<CoversFieldAttribute>().Select(a => a.Path))
                 .ToHashSet();
             var paths = FieldPaths();
-            Assert.GreaterOrEqual(paths.Count, 43, "precondition: every field was found");
+            Assert.GreaterOrEqual(paths.Count, 38, "precondition: every field was found");
             foreach (string path in paths)
                 Assert.IsTrue(covered.Contains(path), $"'{path}' has no [CoversField] test on the real scene: add one");
             foreach (string path in covered)

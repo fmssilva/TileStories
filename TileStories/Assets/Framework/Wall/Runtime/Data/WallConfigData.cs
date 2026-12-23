@@ -63,7 +63,6 @@ namespace TileStories.Data
         public EffectDefaults effect_defaults;
 
                 public LodSettings lod_settings = new();
-        public ZoomSettings zoom_settings = new();
 
         public DisplacementSettings displacement_settings = new();
 

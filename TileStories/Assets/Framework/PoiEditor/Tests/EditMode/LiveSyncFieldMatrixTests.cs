@@ -1,3 +1,6 @@
+// Live Play Mode sync, field by field, for the marker domains
+// Marker, Badge, Outline, Effects, Orientation and every per-POI field: one case per Editor Tab field on a real WallSession
+// with real POI_Marker prefabs; the running wall reads the new value and only the owning applier fired.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -18,19 +21,11 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Live Play Mode sync, FIELD BY FIELD, for the Marker / Badge / Outline / Effects / Orientation
-    // domains and every per-POI field: one test case per Editor Tab field. Each case spawns a REAL
-    // WallSession with REAL POI_Marker prefabs on the shipped wall config, edits the authoring config
-    // exactly as the field would, pushes it through the SAME applier list the window uses
-    // (LivePlayModeConfigPush.CreateDispatcher) and asserts the running marker really changed -- a
-    // snapshot of its images, label, ring, effect parameters and orientation settings, read off the
-    // real components. The completeness test makes every serialized field either a row here or an
-    // explicit, reasoned exclusion, so a new config field cannot silently skip the live path.
     [Category("PoiEditor")]
     public class LiveSyncFieldMatrixTests
     {
         private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;
-        private const string DefaultPoi = "lamp";      // shipped: level_1 (label, ripple discs, halo ring, pulse, spin), badge + status
+        private const string DefaultPoi = "lamp";
         private const BindingFlags AllInstance = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance;
 
         private readonly List<UnityEngine.Object> _created = new();
@@ -40,22 +35,17 @@ namespace TileStories.Editor.Tests
         {
             foreach (var o in _created) if (o != null) UnityEngine.Object.DestroyImmediate(o);
             _created.Clear();
-            // - the design rows move the app's look and cues: back to the defaults
             TileStories.AppShell.AppDesignHost.Apply(null);
         }
 
-        // ---------------- the matrix ----------------
-
         public sealed class Row
         {
-            public string Field;                       // the config path, e.g. "badge_corner"
-            public Action<WallConfigData> Setup;       // optional: state the field needs, before spawn
-            public Action<WallConfigData> Edit;        // the edit the Editor Tab field makes
-            public Action<WallDocumentSet> EditRecords; // or the edit lands in a record family's record (the documents the push carries)
+            public string Field;
+            public Action<WallConfigData> Setup;
+            public Action<WallConfigData> Edit;
+            public Action<WallDocumentSet> EditRecords;
             public string PoiId = DefaultPoi;
-            // Optional: what the field reaches when it is NOT the marker's look (the Detail Card's data). Read off the running wall before and after.
             public Func<WallSession, MarkerView, string> Probe;
-            // Optional: the ONE domain the edit must reach (a card edit must not re-apply the markers, nor a marker edit the card)
             public string Only;
             public override string ToString() => Field;
         }
@@ -69,7 +59,6 @@ namespace TileStories.Editor.Tests
         private static BadgeCategoryEntry Badge(WallConfigData c) => c.badge_categories.First(e => e.key == P(c).badge_category);
         private static OutlineLevelEntry Status(WallConfigData c) => c.outline_levels.First(e => e.key == P(c).status_level_key);
 
-        // Put the default POI's level on one ripple/halo choice so that effect's parameters are live on it
         private static Action<WallConfigData> Uses(string ripple, string halo) => c => { L(c).ripple_effect = ripple; L(c).halo_effect = halo; L(c).pulse = true; };
 
         private static IEnumerable<Row> MarkerRows()
@@ -84,8 +73,6 @@ namespace TileStories.Editor.Tests
             yield return R("category_styles[].icon_key", c => Cat(c).icon_key = "IconMilitary");
         }
 
-        // A badge row measures the badge, so it turns the badge on first: the demo wall's own Use Badge is its developer's choice
-        // and a test never rides on it (40-testing 4.2.3, "A fixture measures the framework, not the demo wall's choices")
         private static Row BadgeRow(string field, Action<WallConfigData> edit) => R(field, edit, c => c.marker_use_badge = true);
 
         private static IEnumerable<Row> BadgeRows()
@@ -114,7 +101,6 @@ namespace TileStories.Editor.Tests
         private static IEnumerable<Row> EffectRows()
         {
             yield return R("effect_defaults.effects_enabled", c => c.effect_defaults.effects_enabled = false);
-            // Every parameter of every effect block, walked by reflection so a new one is covered automatically
             var blocks = new (string block, Action<WallConfigData> uses)[]
             {
                 ("pulse", Uses("ripple_discs", "halo_ring")),
@@ -154,8 +140,6 @@ namespace TileStories.Editor.Tests
 
         private static IEnumerable<Row> OrientationRows()
         {
-            // - two valid values per field: the row writes whichever differs from the shipped config, so a
-            //   developer re-authoring the wall can never turn the edit into a silent no-op
             var alternatives = new Dictionary<string, string[]>
             {
                 { "vertical_alignment_mode", new[] { "screen_up", "world_up" } },
@@ -169,7 +153,7 @@ namespace TileStories.Editor.Tests
             };
             foreach (var f in typeof(OrientationSettings).GetFields(BindingFlags.Public | BindingFlags.Instance))
             {
-                if (f.Name == "edit_mode_preview_enabled") continue;   // excluded: Scene view only
+                if (f.Name == "edit_mode_preview_enabled") continue;
                 var field = f;
                 if (field.FieldType == typeof(string))
                 {
@@ -195,16 +179,12 @@ namespace TileStories.Editor.Tests
             yield return R("pois[].has_status", c => P(c).has_status = false);
             yield return R("pois[].status_level_key", c => P(c).status_level_key = "destroyed");
             yield return R("pois[].status_pct", c => P(c).status_pct = 100f, setup: c => P(c).status_level_key = null);
-            // What ticking Status unknown does (ApplyUnknownStatusDefaults; pinned by POIEditorAddPoiTests)
             yield return R("pois[].status_unknown", c => { P(c).status_unknown = true; P(c).status_level_key = "unknown"; P(c).badge_category = "unknown_damage"; });
             yield return R("pois[].editor_rotation_x_deg", c => P(c).editor_rotation_x_deg = 25f);
             yield return R("pois[].editor_rotation_deg", c => P(c).editor_rotation_deg = 40f);
             yield return R("pois[].editor_rotation_z_deg", c => P(c).editor_rotation_z_deg = 15f);
         }
 
-        // The POI Detail Card (_3.1 step 12): every card_settings field and a POI's own card. The running wall must end up holding the edit
-        // (the wall's card settings and the POI's card as the anchor's data -- what PoiCardHost reads), and ONLY the card domain re-applies.
-        // The pixels of the open card are proven in PlayMode (PoiCardLiveUpdateTests) and through the real window (LivePlayModeCardTests).
         private static string CardProbe(WallSession session, MarkerView marker) =>
             JsonUtility.ToJson(CardHost.Of(session).CardSettings) + "|" + JsonUtility.ToJson(CardHost.Of(session).Languages) + "|"
             + JsonUtility.ToJson(marker.GetComponentInParent<POIAnchor>().Data.card);
@@ -219,7 +199,6 @@ namespace TileStories.Editor.Tests
             yield return CardRow("card_settings.media_resources_path", c => c.card_settings.media_resources_path = "LivingRoom/OtherMedia");
             yield return CardRow("card_settings.default_media_library_resources_path", c => c.card_settings.default_media_library_resources_path = "LivingRoom/OtherMediaLibrary");
             yield return CardRow("card_settings.container", c => c.card_settings.container.half_max_ratio = c.card_settings.container.half_max_ratio > 0.3f ? 0.26f : 0.36f);
-            // _3.2 step 1: Block Order and the Families table (a live switch to by_family reorders the open card)
             yield return CardRow("card_settings.navigation", c =>
             {
                 c.card_settings.navigation.block_order = CardOptions.BlockOrderByFamily;
@@ -231,23 +210,18 @@ namespace TileStories.Editor.Tests
             yield return CardRow("card_settings.glossary", c => c.card_settings.glossary.Add(new GlossaryEntry
                 { term = "keep", definition = new List<ScopeCell> { new ScopeCell("en", "The strongest tower.") } }));
             yield return CardRow("card_settings.demo_card", c => { c.card_settings.demo_card.enabled = true; c.card_settings.demo_card.poi_id = DefaultPoi; });
-            // _3.3 S2a: the shared components' wall defaults (the Open Row's emphasis): an open story's row draws the new one
             yield return CardRow("card_settings.components", c => c.card_settings.components.open_row_emphasis = ElementOptions.EmphasisShine);
-            // _3.3 P3: the open sections' look (v6's Sections): a live Start reaches the open card's sections
             yield return CardRow("card_settings.sections", c => c.card_settings.sections.start = CardOptions.SectionStartWave);
             yield return CardRow("pois[].card", c => P(c).card.blocks.Add(new BlockInstanceData { key = "block_live_sync", kind = "show_on_wall" }));
-            // U-MD3b: the dock's heights and On the wall (4.3 by family, 3.3.6 a block's own), read live by CardDockRule on the running card's data
             yield return DockRow("card_settings.dock", c => c.card_settings.dock.height_cm.Add(new CardDockHeight { family = FamilyOf(DockBlock(c)), cm = 7.5f }));
             yield return DockRow("pois[].card.blocks[].dock_cm", c => DockBlock(c).dock_cm = 6.5f);
             yield return DockRow("pois[].card.blocks[].on_wall", c => DockBlock(c).on_wall = CardDockRule.Off);
         }
 
-        // The place's first block that has a dock (Visit is screen only)
         private static BlockInstanceData DockBlock(WallConfigData c) => P(c).card.blocks.First(b => FamilyOf(b) != BuiltInFamilies.Visit);
 
         private static string FamilyOf(BlockInstanceData block) => BlockRegistry.Shared.TryGet(block.kind, out var kind) ? kind.Family : "";
 
-        // What the dock reads off the running wall: each of the place's blocks' height (cm) and On the wall, by CardDockRule
         private static string DockProbe(WallSession session, MarkerView marker)
         {
             var settings = CardHost.Of(session).CardSettings;
@@ -258,14 +232,10 @@ namespace TileStories.Editor.Tests
         private static Row DockRow(string field, Action<WallConfigData> edit) =>
             new Row { Field = field, Edit = edit, Setup = c => c.card_settings.dock ??= new CardDockSettings(), Probe = DockProbe, Only = "detail card" };
 
-        // App > 1.1 Themes and 1.2 Design system (app/design.json): what the running app shows -- the Theme and the style it wears, a knob,
-        // Reduce Motion's cut, the cues' settings, bright light's and the app-state notices' look -- read off ThemeController,
-        // UiCueService, BrightLightReader and TsNotice
         private static string DesignProbe(WallSession session, MarkerView marker) =>
             ThemeController.Theme + "|" + ThemeController.StyleShown + "|" + ThemeController.KnobShown("accent") + "|" + ThemeController.ReduceCut + "|"
             + JsonUtility.ToJson(UiCueService.Settings) + "|" + JsonUtility.ToJson(TileStories.AppShell.BrightLightReader.Settings) + "|" + string.Join(",", ThemeController.PartOptions.OrderBy(kv => kv.Key).Select(kv => kv.Key + "=" + kv.Value));
 
-        // A row of app/design.json: its own record, not the config
         private static Row DesignRow(string field, Action<AppDesignSettings> edit) =>
             new Row { Field = "app.design:" + field, EditRecords = d => edit(d.Record(TileStories.AppShell.AppShellRegistrations.Design)), Probe = DesignProbe, Only = "design system" };
 
@@ -290,13 +260,12 @@ namespace TileStories.Editor.Tests
                 yield return new TestCaseData(row).SetName("LiveSync_" + row.Field);
         }
 
-        // Nudge one numeric/bool/colour field of a settings object to a different, in-range value
         private static void Nudge(FieldInfo field, object owner)
         {
             object value = field.GetValue(owner);
             if (field.FieldType == typeof(bool)) field.SetValue(owner, !(bool)value);
             else if (field.FieldType == typeof(float)) field.SetValue(owner, (float)value + 0.05f);
-            else if (field.FieldType == typeof(string)) field.SetValue(owner, "#123456");   // tint_color_hex
+            else if (field.FieldType == typeof(string)) field.SetValue(owner, "#123456");
             else Assert.Fail("no live-sync nudge for " + field.FieldType + " " + field.Name);
         }
 
@@ -308,13 +277,12 @@ namespace TileStories.Editor.Tests
             row.Setup?.Invoke(authoring);
             var session = NewSessionOn(Copy(authoring));
             var dispatcher = LivePlayModeConfigPush.CreateDispatcher();
-            // - the records' appliers read the documents the push carries: a fresh set, as a wall without the files
             var records = new WallDocumentSet();
             var kept = LivePlayModeConfigPush.Records;
             LivePlayModeConfigPush.Records = records;
             try
             {
-                dispatcher.Push(session, authoring);   // first push of a Play session: every domain once
+                dispatcher.Push(session, authoring);
 
                 var marker = session.SpawnedMarkers.First(m => m.name == row.PoiId);
                 string Read() => row.Probe != null ? row.Probe(session, marker) : Snapshot(marker);
@@ -332,12 +300,8 @@ namespace TileStories.Editor.Tests
             finally { LivePlayModeConfigPush.Records = kept; }
         }
 
-        // ---------------- completeness ----------------
-
-        // Serialized fields that are deliberately NOT part of this live marker matrix, with the reason
         private static readonly Dictionary<string, string> Excluded = new()
         {
-            // identity / notes / search: no marker visual
             { "category_styles[].key", "generated key POIs store: never edited in the Editor Tab" },
             { "category_styles[].label", "not drawn on markers (card, results, chips and search read it: TaxonomyRowIdentityTests)" },
             { "category_styles[].label_by_language[].key", "not drawn on markers (the card's chip reads it: TaxonomyRowIdentityTests)" },
@@ -359,54 +323,31 @@ namespace TileStories.Editor.Tests
             { "pois[].summary", "content card text, not the marker" },
             { "pois[].short_name", "Media's Coming soon sentence (MD-605), read when the page draws; not the marker" },
             { "pois[].search_keyword_fields", "search index: Select, Filter & Search (SearchFilterEditorTabTests fingerprints)" },
-            // window-managed paths and dev-only grids
             { "dev_places_enabled", "dev switch read at the wall's load (WallDataFiles.DropDevFixtures): the dev test places join or leave on the next Play" },
             { "pois[].dev_fixture", "a data mark read at the wall's load and the bake, never edited live" },
             { "outline_preview", "dev-only demo grid: its live rebuild needs Destroy, proven in PlayMode (OutlinePreviewRenderTests)" },
             { "effect_defaults.preview", "dev-only demo grid: live rebuild proven in PlayMode (EffectsPreviewSpawnerTests)" },
             { "orientation_settings.edit_mode_preview_enabled", "Scene view only: no runtime code reads it" },
-            // other domains (not live in Play Mode, own docs)
             { "wall_id", "wall identity" }, { "wall_name", "wall identity" }, { "immersal_map_id", "tracking" },
-            // Displacement acts through the LOD cycle, not on a marker's look: field by field on real markers in
-            // DisplacementSettingsRealMarkerTests / DisplacementDemoTests (PlayMode), fingerprints in DisplacementEditorTabTests
             { "displacement_settings", "DisplacementSettingsRealMarkerTests" }, { "displacement_demo", "DisplacementDemoTests" },
-            // LOD, Zoom and the LOD demo field: field by field in LodZoomLiveSyncTests (not marker visuals)
-            { "lod_settings", "LodZoomLiveSyncTests" }, { "zoom_settings", "LodZoomLiveSyncTests" }, { "demo_field", "LodZoomLiveSyncTests" },
-            // Select, Filter & Search acts on the search UI and the selection channel, not on a marker's look:
-            // every field live in SearchFilterEditorTabTests (fingerprints) and SearchSceneTests / SearchDemoTests (PlayMode)
+            { "lod_settings", "LodZoomLiveSyncTests" }, { "demo_field", "LodZoomLiveSyncTests" },
             { "select_filter_search", "SearchSceneTests" }, { "search_demo", "SearchDemoTests" },
             { "search_fields", "SearchFilterEditorTabTests" }, { "synonym_groups", "SearchFilterEditorTabTests" },
-            // Block templates are Editor presets the card never reads; a block made from one is a pois[].card edit, live like any
-            // (LivePlayModeStoryEditorTests.FromATemplate_...)
             { "card_settings.block_templates", "Editor-only presets: no runtime reader (LivePlayModeStoryEditorTests)" },
-            // The card on the wall's two world cells (4.9 rows, WorldRows): no running reader until the card joins the world container as
-            // a panel's content (plan WC W7); then the world applier's live push joins this matrix
             { "card_settings.on_the_wall", "the card on the wall's world cells: no running reader until WC W7 (WallWorldClassResolverTests)" },
-            // The guide: read when a tour step plays (GuideTourHost), never pushed into a running scene until the guide's block
-            // builds its Editor rows (GuideTourSceneTests, VoicePackImporterTests)
             { "pois[].tour", "the guide script: read when the step plays (GuideTourSceneTests)" },
             { "guide", "the guide's settings: read when a step plays (GuideTourSceneTests)" },
-            // A place's Wall Life uses: the effect director reads them at each wall load and respawn (EffectDirectorSceneTests); no
-            // Editor row writes them until 3.3.5's lists are built (M3h step 5), then their live push joins this matrix
             { "pois[].on_wall", "Wall Life uses: read by the effect director at load (EffectDirectorSceneTests); 3.3.5's rows not built yet" },
-            // The wall's plane: the units its sections, zones and distances read (the Editor's zone rows, the build's checks); no running
-            // wall reads it until its regions and sections are drawn
             { "plane", "the wall's scale: read by the zone rows and the build's checks (ZoneRowsTests), no running reader yet" },
-            // A place through time and the markers' mode through time (M4e1): read by the wall's time at each frame of a Wall Life use
-            // (PlacePresenceRule, WallTimePresenceTests); no Editor row writes them until 3.3.1's and 2.4's rows are built (M4e2), then their
-            // live push joins this matrix
             { "pois[].built", "a place through time: read by the wall's time (WallTimePresenceTests); 3.3.1's rows not built yet" },
             { "pois[].lost_in", "a place through time: read by the wall's time (WallTimePresenceTests); 3.3.1's rows not built yet" },
             { "pois[].today.state", "a place through time: read by the wall's time (WallTimePresenceTests); 3.3.1's rows not built yet" },
             { "time_markers.mode", "the markers through time: PlacePresenceRule's input (WallTimePresenceTests); no running reader until the markers' time skin, 2.4's row not built yet" },
             { "time_markers.after", "the markers through time: PlacePresenceRule's input (WallTimePresenceTests); no running reader until the markers' time skin, 2.4's row not built yet" },
             { "time_markers.tag", "the markers through time: PlacePresenceRule's input (WallTimePresenceTests); no running reader until the markers' time skin, 2.4's row not built yet" },
-            // The place media set (U-MD1a data; found red before U-MD3a): no live-sync row yet, its push is for the media lead to decide
             { "pois[].media.items", "a place's own media items: no live-sync row yet (U-MD1a data; the media lead decides its push)" },
             { "pois[].media.blocks", "a place's own media block overrides: no live-sync row yet (U-MD1a data; the media lead decides its push)" },
-            // The hero line's symbol (DC-311/317, U-DC23 8fae468): not drawn on markers; the card reads it when it binds (HeroLineRuleTests)
             { "category_styles[].symbol", "the hero line's symbol, read when the card binds (HeroLineRuleTests; 8fae468): not drawn on markers" },
-            // The printed wall's place fields (PW1 0251415): no running wall reads them yet
             { "pois[].soon", "Coming soon: only the Editor's zone rows read it (ZoneDocumentRules; PW1 0251415), no running reader yet" },
             { "pois[].note", "[AuthorOnly] the author's note, never read at runtime (PW1 0251415)" },
             { "pois[].regions", "a place's region shapes: no running reader until regions are drawn on the wall (PW1 0251415)" },
@@ -450,9 +391,6 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(missing, "Config fields with no live-sync row and no exclusion reason:\n" + string.Join("\n", missing));
         }
 
-        // ---------------- harness ----------------
-
-        // The wall is read once per fixture (TestWall.Load is ~200 ms); each case gets its own copy of the prepared document
         private static string _shippedJson;
 
         private static WallConfigData LoadShippedConfig()
@@ -461,7 +399,7 @@ namespace TileStories.Editor.Tests
             {
                 var config = TestWall.Load();
                 Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load.");
-                config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();   // demo grids need Destroy: PlayMode only
+                config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();
                 config.outline_preview = new OutlinePreviewSettings();
                 _shippedJson = JsonUtility.ToJson(config);
             }
@@ -469,7 +407,7 @@ namespace TileStories.Editor.Tests
         }
 
         [OneTimeTearDown]
-        public void ForgetTheShippedWall() => _shippedJson = null;   // the next fixture run reads the files again
+        public void ForgetTheShippedWall() => _shippedJson = null;
 
         private static WallConfigData Copy(WallConfigData c) => JsonUtility.FromJson<WallConfigData>(JsonUtility.ToJson(c));
 
@@ -495,7 +433,6 @@ namespace TileStories.Editor.Tests
         private static void Set(object obj, string field, object value) =>
             obj.GetType().GetField(field, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(obj, value);
 
-        // Everything a developer could see or a later frame would use, read off the real components
         private static string Snapshot(MarkerView marker)
         {
             var sb = new StringBuilder();
@@ -534,7 +471,6 @@ namespace TileStories.Editor.Tests
             return sb.ToString();
         }
 
-        // A component's own value fields (parameters, flags, tints), whatever their visibility
         private static string DumpFields(MonoBehaviour component)
         {
             var sb = new StringBuilder(component.GetType().Name).Append('{');

@@ -1,3 +1,6 @@
+// On tap on the real LivingRoom scene, flat wall, four looks.
+// Premium small panel, Playful balloons, closed and with Media open; prints TestEvidence/Wall/OnTap_*.png.
+// Kit picks win: tapes (AT-250/251/269 over OT-131), kind discs (KIT-U4A over OT-106).
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -12,9 +15,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // On tap on the real LivingRoom scene, flat wall, four looks.
-    // Premium small panel, Playful balloons, closed and with Media open; prints TestEvidence/Wall/OnTap_*.png.
-    // Kit picks win: tapes (AT-250/251/269 over OT-131), kind discs (KIT-U4A over OT-106).
     [Category("Wall")]
     public class OnTapSceneTests : SearchSceneFixture
     {
@@ -91,7 +91,7 @@ namespace TileStories.Tests
         public IEnumerator TheView_PremiumPanelAndPlayfulBunch_ClosedAndMediaOpen_InTheFourLooks()
         {
             yield return FlatWall();
-            ARZoomState.SetZoom(2f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
             yield return Frames(4);
             var anchor = Anchor();
             yield return Frames(3);
@@ -140,13 +140,8 @@ namespace TileStories.Tests
                 view.SetSaved(false);
                 Assert.IsFalse(heart.Filled, "OT-27: unsaved again");
                 Assert.AreEqual("save", view.Button("save").Role, "OT-131: unsaved, the Save role again");
-                var zoomView = Object.FindFirstObjectByType<ZoomControlView>();
-                var pillAt = ScreenFrame.RectOf(zoomView.Pill);
-                var panelBox = zoomView.Root.panel.visualTree.layout;
-                Assert.IsNotNull(pillAt, "the 2x pill shows while zoomed");
-                Assert.IsTrue(panelBox.Contains(zoomView.Pill.worldBound.center) && zoomView.Pill.worldBound.center.x > panelBox.width / 2 && zoomView.Pill.worldBound.center.y > panelBox.height / 2,
-                    "on the screen, bottom right: " + zoomView.Pill.worldBound);
-                Assert.IsNull(ScreenFrame.RectOf(zoomView.Root.Q("zoom-button-strip")), "no column under None + pill");
+                Assert.IsFalse(Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None).Any(d => d.rootVisualElement?.Q("zoom-pill") != null),
+                    "no zoom pill on the camera screen (U-AR-NOZOOM)");
                 _panel.State.Zoom = 1.12;
                 _panel.SetHeld(true);
                 yield return Frames(4);
@@ -220,7 +215,6 @@ namespace TileStories.Tests
                 Assert.IsFalse(anchor.Selected, "OT-128: back to its own look once closed");
             }
         }
-
 
         private static Color Tok(VisualElement under, string token)
         {
@@ -357,7 +351,7 @@ namespace TileStories.Tests
             foreach (float zoom in new[] { 4f, 8f })
                 foreach (var style in new[] { "premium", "playful" })
                 {
-                    ARZoomState.SetZoom(zoom, 1f, 12f);
+                    UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(zoom);
                     ThemeController.SetTheme(style);
                     ThemeController.SetMode("light");
                     yield return Frames(4);
@@ -390,7 +384,7 @@ namespace TileStories.Tests
             foreach (var (format, w, h) in new[] { ("phone", 390, 844), ("tablet_portrait", 1008, 1443), ("tablet_landscape", 1443, 1008) })
                 using (new CardTestInput.FixedGameViewSize(w, h))
                 {
-                    ARZoomState.SetZoom(2f, 1f, 12f);
+                    UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
                     yield return Frames(6);
                     var anchor = Anchor();
                     yield return Frames(3);
@@ -402,7 +396,7 @@ namespace TileStories.Tests
                         System.Math.Min(0.6 * shortPt, WorldSizeRule.OpenPt(6)) * k)));
                     foreach (var (at, zoom, k) in new[] { ("2m_open", 2f, 1.0), ("1m", 4f, System.Math.Sqrt(2)), ("4m", 1f, System.Math.Sqrt(0.5)) })
                     {
-                        ARZoomState.SetZoom(zoom, 1f, 12f);
+                        UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(zoom);
                         yield return new WaitForSecondsRealtime(1.5f);
                         double body = BodyPt();
                         Debug.Log("[OnTap] size " + format + " " + at + ": body " + body.ToString("F0") + " dp = " + (body / WorldSizeRule.DpPerCm).ToString("F2")
@@ -483,7 +477,7 @@ namespace TileStories.Tests
         public IEnumerator EveryButton_TakesAFingerAt44Pt_TheDrawingUnchanged_InTheFourLooks()
         {
             yield return FlatWall();
-            ARZoomState.SetZoom(2f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
             yield return Frames(4);
             var anchor = Anchor();
             yield return Frames(3);
@@ -557,7 +551,7 @@ namespace TileStories.Tests
             ThemeController.SetTheme("playful");
             ThemeController.SetMode("light");
             yield return OnTapSceneTests.FlatWallOf(Session);
-            ARZoomState.SetZoom(2f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
             for (int i = 0; i < 4; i++) yield return null;
             var cam = Camera.main;
             var m = Session.SpawnedMarkers.FirstOrDefault(x => x != null && x.PoiId == "painting") ?? Session.SpawnedMarkers.First(x => x != null);

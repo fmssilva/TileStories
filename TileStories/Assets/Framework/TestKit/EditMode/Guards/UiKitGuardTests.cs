@@ -1,3 +1,6 @@
+// The UI kit's literal guard: no literal colour or px
+// No literal colour or px in a UI sheet, no literal colour or style value in a UI view: every value a token.
+// Today's legacy is a shrink-only allowance per file; a new file has none.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -5,9 +8,6 @@ using NUnit.Framework;
 
 namespace TileStories.Editor.Tests
 {
-    // The UI kit's literal guard (M2.0 step 10): no literal colour or px in a UI sheet, no literal colour or style value in a UI view.
-    // Every value a token (LiteralGuardSpec's rules and files). Today's legacy is a ratchet: each file may hold at most its allowance,
-    // and a file that holds fewer asks for the allowance to come down. A new file has none.
     [Category("TestKit")]
     public class UiKitGuardTests
     {
@@ -33,7 +33,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = 2,
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeAsset.cs"] = 1,
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeColour.cs"] = 5,
-            ["Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.cs"] = 1,
             ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = 18,
             ["Assets/Framework/AppShell/Runtime/Main/MainScreenHost.cs"] = 1,
             ["Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs"] = 1,

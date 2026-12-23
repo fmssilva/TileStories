@@ -1,3 +1,6 @@
+// SECTION 14 / 16 L763-2: end-to-end integration of the cluster LOD pipeline
+// using the REAL LivingRoom config.json (not fabricated units).
+// Drives the genuine Evaluate() stage order end-to-end:
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -18,18 +21,6 @@ using UnityEditor;
 
 namespace TileStories.Tests
 {
-    // SECTION 14 / 16 L763-2: end-to-end integration of the cluster LOD pipeline
-    // using the REAL LivingRoom config.json (not fabricated units).
-    //
-    // Drives the genuine Evaluate() stage order end-to-end:
-    //   FrustumCull -> ComputeEffectiveDistances -> AssignBands ->
-    //   EvaluateDensity -> ApplyDensityResponse (x2, for 2-cycle density hysteresis
-    //   to COMMIT densityState=Clustered) -> ReconcileClusters -> ApplyCountCap ->
-    //   ApplyVisibility
-    // against the 6 real lamp_* POIs (all position_verified=true, clustered at
-    // the wall origin). Asserts the resulting aggregate's real member set, real
-    // per-category counts (6 distinct heritage categories), real pie slices, and the
-    // real "+6" count label -- then re-runs the pipeline to prove determinism.
     [Category("Wall")]
     [Category("Integration/ClusterPipeline/Real")]
     public class ClusterPipelineIntegrationTests
@@ -37,12 +28,9 @@ namespace TileStories.Tests
         private const string MarkerPrefab  = FrameworkPaths.MarkerPrefab;
         private const string ClusterPrefab = FrameworkPaths.ClusterPrefab;
 
-        // Real lamp_* family: all position, clustered near the wall origin
-        // (-0.95, -0.87, -4.18), each a distinct heritage category -> exactly one
-        // real aggregate of 6 members with 6 pie slices.
         private static readonly (string id, string category)[] LampFamily =
         {
-            ("lamp",                 "royal_government"), // must match StreamingAssets config (POI category key = style row key)
+            ("lamp",                 "royal_government"),
             ("lamp_religious",       "religious"),
             ("lamp_military",        "military"),
             ("lamp_residential",     "residential"),
@@ -61,18 +49,15 @@ namespace TileStories.Tests
         [UnitySetUp]
         public IEnumerator SetUp()
         {
-            // --- real config load from shipped StreamingAssets ---
             WallConfigData config = null;
             yield return TestWall.LoadAsync(
                 c => config = c);
             Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load for this integration test.");
             _config = config;
 
-            // --- the wall's own taxonomy as the markers' look tables ---
             var look = MarkerVisualSettings.Default();
             look.Style = WallMarkerStyle.From(_config);
 
-            // --- real camera standoff: lamps sit ~19m in front, centered, all in frustum ---
             var camGO = new GameObject("TestCam", typeof(Camera));
             _camera = camGO.GetComponent<Camera>();
             _camera.transform.position = LampCentroid + new Vector3(0f, 0f, 20f);
@@ -80,13 +65,9 @@ namespace TileStories.Tests
             _camera.fieldOfView = 60f;
             _tracked.Add(camGO);
 
-            // --- real LODController via the proven reflection harness ---
-            ARZoomState.SetZoom(1f, 1f, 100f);
             _controller = MakeController(TestSettings());
-            // camera + LookAt already positioned; assign to controller
             SetPrivate(_controller, "_camera", _camera);
 
-            // --- spawn the 6 REAL lamp_* POIs at REAL resolved positions ---
             var prefab = LoadMarkerPrefab();
             foreach (var (id, category) in LampFamily)
             {
@@ -132,15 +113,13 @@ namespace TileStories.Tests
         private LodSettings TestSettings()
         {
             var s = Settings("cluster");
-            s.density_radius_px = 80f;            // generous: 6 lamps (~0.45m at ~19m) project well inside
-            s.cluster_min_count = 2;              // 5 real neighbours >= 2 -> Clustered, comfortably off-boundary
-            s.density_safety_escalation_enabled = false; // no surprise escalation; deterministic on raw neighbour count
-            s.cluster_icon_mode = "pie_and_count";       // exercises real pie + "+N" label rendering
+            s.density_radius_px = 80f;
+            s.cluster_min_count = 2;
+            s.density_safety_escalation_enabled = false;
+            s.cluster_icon_mode = "pie_and_count";
             return s;
         }
 
-        // Reproduces Evaluate()'s real stage order exactly, returning the post-Reconcile
-        // units list (absorbed members stripped, aggregate inserted).
         private List<VisualUnit> RunPipelineOnce()
         {
             var visible = _controller.FrustumCull(_allMarkers);
@@ -155,28 +134,22 @@ namespace TileStories.Tests
             return units;
         }
 
-        // ===== TEST 1: real config -> real dense family -> real aggregate =====
         [UnityTest]
         public IEnumerator RealConfig_LampFamily_AggregatesIntoOneRealCluster()
         {
-            // Two real ApplyDensityResponse passes so the 2-cycle density hysteresis
-            // (CommitDensityState) actually commits densityState=Clustered -- the genuine
-            // reason ReconcileClusters has aggregatable members to fold.
-            RunPipelineOnce(); // cycle 1: pendingClusters=1, densityState stays Normal, no aggregate
-            var units = RunPipelineOnce(); // cycle 2: densityState committed Clustered -> aggregate forms
+            RunPipelineOnce();
+            var units = RunPipelineOnce();
 
             var views = GetPrivate<List<MarkerClusterView>>(_controller, "_activeClusterViews");
             Assert.AreEqual(1, views.Count, "exactly one real aggregate must form for the lamp family.");
 
             var cv = views[0];
 
-            // REAL member set == the 6 real lamp_* ids (no fabricated ordering).
             var memberIds = new HashSet<string>(cv.MemberPoiIds);
             CollectionAssert.AreEquivalent(LampFamily.Select(p => p.id).ToArray(),
                 memberIds.ToArray(),
                 "aggregate must contain exactly the 6 real lamp_* ids.");
 
-            // REAL per-category counts: 6 distinct heritage categories, each exactly once.
             var counts = cv.CategoryCounts;
             Assert.AreEqual(6, counts.Count, "pie must resolve exactly 6 real categories.");
             foreach (var (id, category) in LampFamily)
@@ -187,17 +160,13 @@ namespace TileStories.Tests
                     $"category '{category}' must appear exactly once in the real aggregate.");
             }
 
-            // REAL pie slices: one stacked slice per distinct category in pie_and_count mode.
             var slices = GetPrivate<List<GameObject>>(cv, "_slices");
             Assert.AreEqual(6, slices.Count, "pie_and_count must render 6 real slices for 6 categories.");
 
-            // REAL count label: "+6" sourced from the real member count.
             var countLabelText = GetPrivateText(cv, "countLabel");
             Assert.IsNotNull(countLabelText, "MarkerClusterView must wire a countLabel TMP.");
             Assert.AreEqual("+6", countLabelText, "count label must read '+6' for 6 real members.");
 
-            // REAL absorption: lamp members are stripped from the unit list (replaced by
-            // the aggregate), not left as standalone visible units.
             var lampIds = new HashSet<string>(LampFamily.Select(p => p.id));
             Assert.IsFalse(units.Any(u => u != null && u.marker != null && lampIds.Contains(u.marker.PoiId)),
                 "absorbed lamp members must not survive as standalone units.");
@@ -207,16 +176,13 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // ===== TEST 2: determinism -- re-run the real pipeline, snapshot must match =====
         [UnityTest]
         public IEnumerator RealConfig_LampFamily_DeterministicAcrossReRuns()
         {
-            RunPipelineOnce(); // cycle 1 (no aggregate yet)
-            RunPipelineOnce(); // cycle 2 (first real aggregate)
+            RunPipelineOnce();
+            RunPipelineOnce();
             var snap1 = Snapshot();
 
-            // Fresh re-run: densityState already committed Clustered, so this pass must
-            // REUSE (not duplicate) the pooled aggregate and produce an identical snapshot.
             RunPipelineOnce();
             RunPipelineOnce();
             var snap2 = Snapshot();
@@ -233,7 +199,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // ---- small snapshot helper for the determinism test ----
         private (int aggregateCount, List<string> memberIds, List<string> categories) Snapshot()
         {
             var views = GetPrivate<List<MarkerClusterView>>(_controller, "_activeClusterViews");
@@ -246,8 +211,6 @@ namespace TileStories.Tests
             }
             return (views.Count, members, cats);
         }
-
-        // =========================== proven harness (mirrors ClusterReconcilePlayModeTests) ===========================
 
         private static LodSettings Settings(string mode) => new()
         {
@@ -280,7 +243,6 @@ namespace TileStories.Tests
 #else
             Assert.Fail("ClusterPipelineIntegrationTests requires the Unity Editor (AssetDatabase).");
 #endif
-            // _wallSession left null: spawnRoot -> controller.transform, iconLibrary -> null.
             return controller;
         }
 
@@ -305,9 +267,6 @@ namespace TileStories.Tests
             return (T)f.GetValue(target);
         }
 
-        // Reads a serialized TMPro label's `text` via reflection so this assembly
-        // need not reference the TMPro type directly (matching the green sibling
-        // ClusterReconcilePlayModeTests, which avoids naming the type too).
         private static string GetPrivateText(object target, string name)
         {
             var f = target.GetType().GetField(name, BindingFlags.NonPublic | BindingFlags.Instance);

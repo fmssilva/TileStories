@@ -1,6 +1,6 @@
-// U-CL-PROP-MEDIA: one way to print a Media page -- the look set as the visitor sets it (profile + theme, as the V8 sweep), the flat
-// wall at its farthest fit (normal, or interior: the kit demo's darker wall, ComponentGalleryLevels), one PNG per page, look and wall (Over: every print of a run on one wall).
-// Out: TestEvidence/U-CL-PROP-MEDIA/<run>/<page>_<style>_<mode>_<wall>.png; the sheets come from the round's sheet script. Each print also feeds the client surface census and the composition proof (surf_census_clients.md, composition.md).
+// U-CL-PROP-MEDIA: prints a Media page in a look on a wall
+// The look set as the visitor sets it, the flat wall at its farthest fit (normal or interior), one PNG per page, look and wall.
+// Out: TestEvidence/U-CL-PROP-MEDIA/<run>/<page>_<style>_<mode>_<wall>.png; it also feeds the surface census and composition proof.
 using System.Collections;
 using System.IO;
 using UnityEngine;
@@ -41,7 +41,7 @@ namespace TileStories.Tests
             Hush();
             var host = WallArSessionHost.Of(session);
             host.ShowFlat(true, ComponentGalleryV12Page.Wall());
-            ARZoomState.SetZoom(1f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(1f);
             for (int i = 0; i < 4; i++) yield return null;
             var photo = host.FlatView != null ? host.FlatView.Photo : null;
             if (photo != null) photo.color = wall == "interior" ? new Color(InteriorLight, InteriorLight, InteriorLight, 1f) : Color.white;

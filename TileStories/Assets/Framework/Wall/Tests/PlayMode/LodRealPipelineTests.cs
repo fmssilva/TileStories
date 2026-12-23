@@ -1,3 +1,6 @@
+// LOD end to end on real objects (_2.4)
+// The shipped LivingRoom config spawned by a real WallSession, evaluated by a real LODController with the real
+// POI_Cluster prefab, seen by a real MainCamera rendering into a fixed portrait target.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,11 +18,6 @@ using UnityEditor;
 
 namespace TileStories.Tests
 {
-    // LOD domain (_2.4), end to end on REAL objects: the shipped LivingRoom config spawned by a real
-    // WallSession through the real POI_Marker prefab, evaluated by a real LODController holding the
-    // real POI_Cluster prefab, seen by a real MainCamera rendering into a fixed portrait target (so
-    // pixel sizes are deterministic). The lamp family (6 POIs within 30 cm) is the crowded region.
-    // Every assertion reads what the visitor would see: CanvasGroup alpha, root scale, cluster views.
     [Category("Wall")]
     [Category("Core")]
     public class LodRealPipelineTests
@@ -44,7 +42,6 @@ namespace TileStories.Tests
             Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load for this test.");
             _config = config;
             _config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();
-            ARZoomState.SetZoom(1f, 1f, 4f);
 
             var camGO = new GameObject("LodTestCamera", typeof(Camera)) { tag = "MainCamera" };
             _camera = camGO.GetComponent<Camera>();
@@ -58,21 +55,19 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            ARZoomState.SetZoom(1f, 1f, 4f);
             foreach (var o in _tracked)
                 if (o != null) Object.DestroyImmediate(o);
             _tracked.Clear();
             yield return null;
         }
 
-        // Spawn the real wall with these LOD settings and wire a real LODController to it
         private void Build(LodSettings lod)
         {
             _config.lod_settings = lod;
             var anchorGO = new GameObject("PlacementCorrectionAnchor");
             _spawnRoot = anchorGO.transform;
             var wsGO = new GameObject("WallSessionHolder");
-            wsGO.SetActive(false); // no Awake: no config reload, no tracker lookup
+            wsGO.SetActive(false);
             _session = wsGO.AddComponent<WallSession>();
             _tracked.Add(anchorGO);
             _tracked.Add(wsGO);
@@ -91,14 +86,12 @@ namespace TileStories.Tests
 #else
             Assert.Fail("Needs the Editor (AssetDatabase).");
 #endif
-            // settle every reveal so alpha/scale read the resting look, not a mid-animation frame
             foreach (var m in _session.SpawnedMarkers)
                 m.GetComponent<MarkerRevealEffect>()?.SkipToEnd();
             if (!_config.demo_field.enabled)
                 Assert.AreEqual(_config.pois.Count, _session.SpawnedMarkers.Count, "precondition: every POI spawned");
         }
 
-        // A LOD setup with instant fades and no automatic cycles (the test drives Evaluate itself)
         private static LodSettings Settings(string mode, List<LodBandEntry> bands = null) => new LodSettings
         {
             enabled = true,
@@ -122,7 +115,6 @@ namespace TileStories.Tests
             return sum / LampFamily.Length;
         }
 
-        // Put the camera `distance` metres in front of the lamp family, looking straight at it
         private void LookAtLampsFrom(float distance)
         {
             var c = LampCentroid();
@@ -130,8 +122,6 @@ namespace TileStories.Tests
             _camera.transform.LookAt(c);
         }
 
-        // Crowding radius (px) that just covers the lamp family on screen from the current camera, so
-        // every lamp marker has all 5 siblings as neighbours: measured, never a guessed constant.
         private float RadiusCoveringLampFamily()
         {
             float max = 0f;
@@ -149,7 +139,6 @@ namespace TileStories.Tests
         private static float Alpha(MarkerView m) => m.GetComponent<CanvasGroup>().alpha;
         private MarkerClusterView[] Clusters() => _spawnRoot.GetComponentsInChildren<MarkerClusterView>(true);
 
-        // Two cycles: density/cluster decisions only commit on the second agreeing cycle (spec 5)
         private void EvaluateTwice()
         {
             _lod.Evaluate();
@@ -159,7 +148,6 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator HiddenByCountCap_ComesBack_WhenTheCameraWalksCloser()
         {
-            // far band shows ONE marker; near band (under 2 m) shows all
             Build(Settings("none", new List<LodBandEntry>
             {
                 new LodBandEntry { max_distance_m = 2f, max_visible_count = -1 },
@@ -191,7 +179,6 @@ namespace TileStories.Tests
             foreach (var id in LampFamily)
             {
                 var m = Marker(id);
-                // 5 neighbours = cluster_min_count -> the ramp's end = shrink_min_factor (0.25)
                 Assert.AreEqual(0.25f, m.transform.localScale.x, 1e-3f, id + ": root scale follows the crowding factor");
                 Assert.AreEqual(0.25f, Alpha(m), 1e-3f, id + ": opacity follows the same factor");
                 Assert.IsTrue(m.IsVisible, id + ": Shrink & Fade never hides a marker");
@@ -203,7 +190,7 @@ namespace TileStories.Tests
         public IEnumerator SelectAndHide_RealLampFamily_KeepsItsMostImportantMarkers_AndHidesTheRest()
         {
             var lod = Settings("select_hide");
-            lod.cluster_min_count = 3;   // Crowded At: at most 3 of the family may stay near each other
+            lod.cluster_min_count = 3;
             Build(lod);
             yield return null;
 
@@ -211,7 +198,6 @@ namespace TileStories.Tests
             lod.density_radius_px = RadiusCoveringLampFamily();
             EvaluateTwice();
 
-            // levels: lamp 1, religious 2, military 3 stay; residential 4, economic 5, infrastructure 5 go
             foreach (var id in new[] { "lamp", "lamp_religious", "lamp_military" })
                 Assert.AreEqual(1f, Alpha(Marker(id)), 1e-4f, id + " is among the 3 most important: it must stay");
             foreach (var id in new[] { "lamp_residential", "lamp_economic", "lamp_infrastructure" })
@@ -242,7 +228,6 @@ namespace TileStories.Tests
             Assert.AreEqual(cluster.DiameterMetres, ((RectTransform)cluster.transform).sizeDelta.x * cluster.transform.lossyScale.x, 1e-4f,
                 "the cluster's real world width equals its diameter (metres, not pixels)");
 
-            // Tier 0.5 tap target (WCAG 2.5.5): the cluster's projected width on the real camera
             float dist = Vector3.Distance(_camera.transform.position, cluster.transform.position);
             float pixelsPerMetre = _camera.pixelHeight / (2f * dist * Mathf.Tan(_camera.fieldOfView * 0.5f * Mathf.Deg2Rad));
             float widthPx = cluster.DiameterMetres * pixelsPerMetre;
@@ -253,7 +238,6 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator BandSource_DecidesTheClusterBand()
         {
-            // bands chosen so the lamp family straddles 2 m: nearest member inside, farthest outside
             var bands = new List<LodBandEntry>
             {
                 new LodBandEntry { max_distance_m = 2f, max_visible_count = -1 },
@@ -262,7 +246,7 @@ namespace TileStories.Tests
             var lod = Settings("cluster", bands);
             Build(lod);
             yield return null;
-            LookAtLampsFrom(2.05f); // centroid just beyond 2 m; the family is 60 cm deep
+            LookAtLampsFrom(2.05f);
             lod.density_radius_px = RadiusCoveringLampFamily();
 
             int BandFor(string source)
@@ -279,7 +263,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1, BandFor("farthest_member"), "the farthest lamp member is beyond 2 m");
         }
 
-        // Evaluate()'s real stages 1-5b, returning the visual units right after cluster reconciliation
         private List<VisualUnit> RunStagesUpToClusters()
         {
             SetField(_lod, "_settings", _config.lod_settings);
@@ -308,12 +291,11 @@ namespace TileStories.Tests
             Assert.AreEqual(1, Clusters().Length, "precondition: a cluster exists");
             Assert.AreEqual(0f, Alpha(Marker("lamp")), 1e-4f, "precondition: lamp absorbed");
 
-            // live Play Mode edit: the wall gets a NEW settings object with LOD off
             var off = Settings("cluster");
             off.enabled = false;
             _config.lod_settings = off;
-            yield return null; // LODController.Update notices the swap
-            yield return null; // Destroy() lands at end of frame
+            yield return null;
+            yield return null;
 
             Assert.AreEqual(0, Clusters().Length, "every cluster view is removed");
             foreach (var m in _session.SpawnedMarkers)
@@ -343,9 +325,6 @@ namespace TileStories.Tests
             Assert.AreEqual(0.3f, Alpha(m), 1e-4f, "comes back at its selection dim, not full and not zero");
         }
 
-        // ---------------- the LOD demo field through the real pipeline ----------------
-
-        // Spawn the wall with the demo field on (the wall's own POIs hidden), camera at the origin looking +z
         private void BuildWithDemoField(LodSettings lod, int perLevel, int clump)
         {
             _camera.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
@@ -361,31 +340,12 @@ namespace TileStories.Tests
         private int VisibleCount() => _session.SpawnedMarkers.Count(m => Alpha(m) > 0.001f);
 
         [UnityTest]
-        public IEnumerator DemoField_ZoomingIn_RevealsMoreIndividualMarkers()
-        {
-            // default bands: all under 2 m, 15 under 7 m, 5 beyond -- the field spans 1.5 m .. 9.5 m
-            BuildWithDemoField(Settings("none", LodSettings.DefaultBands()), perLevel: 8, clump: 0);
-            yield return null;
-            Assert.AreEqual(_config.hierarchy_levels.Count * 8, _session.SpawnedMarkers.Count, "precondition: only demo markers run");
-
-            EvaluateTwice();
-            int atOneX = VisibleCount();
-            ARZoomState.SetZoom(4f, 1f, 4f);
-            EvaluateTwice();
-            int atFourX = VisibleCount();
-
-            Assert.Less(atOneX, _session.SpawnedMarkers.Count, "precondition: the band caps thin the field at 1x");
-            Assert.Greater(atFourX, atOneX, "zooming in (effective distance / 4) must unlock more markers -- the spec's zoom check");
-        }
-
-        [UnityTest]
         public IEnumerator DemoField_Clump_BecomesACluster_InHybrid_WhileTheScatteredMarkersStay()
         {
             var lod = Settings("hybrid");
             BuildWithDemoField(lod, perLevel: 1, clump: 8);
             yield return null;
 
-            // crowding radius measured from the clump's real on-screen spread (never a guess)
             var clumpMarkers = _session.SpawnedMarkers.Where(m => m.PoiId.StartsWith("demo_clump_")).ToList();
             Assert.AreEqual(8, clumpMarkers.Count, "precondition: the clump spawned");
             float spread = 0f;
@@ -401,10 +361,6 @@ namespace TileStories.Tests
             Assert.IsTrue(clusters.Any(c => clumpIds.All(id => c.MemberPoiIds.Contains(id))), "one cluster holds the whole clump");
         }
 
-        // ---------------- Tier 1 evidence: what the camera really renders ----------------
-
-        // Render the test camera once and save it under TestEvidence/Lod (a vision-check artefact);
-        // returns the rendered pixels (the caller destroys the texture)
         private Texture2D RenderToPng(string fileName)
         {
             _camera.clearFlags = CameraClearFlags.SolidColor;
@@ -421,7 +377,6 @@ namespace TileStories.Tests
             return tex;
         }
 
-        // The rendered colour at a world point, read from the texture the camera rendered into
         private Color PixelAt(Texture2D tex, Vector3 world)
         {
             Vector3 sp = _camera.WorldToScreenPoint(world);
@@ -449,8 +404,6 @@ namespace TileStories.Tests
             {
                 if (mode == "cluster" || mode == "hybrid")
                 {
-                    // Tier 0.5 pixel check: the cluster really draws its pie + dark centre disc (it once
-                    // rendered as a plain white square covering both)
                     var cluster = Clusters()[0];
                     var centre = cluster.transform.position;
                     var ring = centre + _camera.transform.right * (cluster.DiameterMetres * 0.40f);
@@ -459,7 +412,6 @@ namespace TileStories.Tests
                     Assert.Less(hole.grayscale, 0.3f, "the centre disc is dark (the '+N' sits on it), not white: " + hole);
                     Assert.IsFalse(pieRing.r > 0.95f && pieRing.g > 0.95f && pieRing.b > 0.95f, "the pie ring is coloured, not plain white: " + pieRing);
                     Assert.Greater(Mathf.Abs(pieRing.grayscale - _camera.backgroundColor.grayscale), 0.05f, "the pie ring is drawn (not background): " + pieRing);
-                    // the pie closes all the way round: no wedge-shaped gap anywhere in the ring
                     for (int i = 0; i < 12; i++)
                     {
                         float a = i * 30f * Mathf.Deg2Rad;
@@ -471,22 +423,6 @@ namespace TileStories.Tests
                 }
             }
             finally { Object.DestroyImmediate(tex); }
-        }
-
-        [UnityTest]
-        public IEnumerator DemoField_RendersZoomBeforeAndAfter_ForTheVisionCheck()
-        {
-            BuildWithDemoField(Settings("none", LodSettings.DefaultBands()), perLevel: 8, clump: 0);
-            yield return null;
-            EvaluateTwice();
-            int before = VisibleCount();
-            Object.DestroyImmediate(RenderToPng("LodDemoField_zoom_1x.png"));
-
-            ARZoomState.SetZoom(4f, 1f, 4f);
-            EvaluateTwice();
-            int after = VisibleCount();
-            Object.DestroyImmediate(RenderToPng("LodDemoField_zoom_4x_lod_only.png")); // same FOV: shows the LOD unlock alone
-            Assert.Greater(after, before, "more markers after zooming in");
         }
 
         private static void SetField(object obj, string name, object value)

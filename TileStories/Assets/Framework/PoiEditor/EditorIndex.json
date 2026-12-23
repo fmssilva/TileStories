@@ -9762,7 +9762,7 @@
        "role": "[D]",
        "owner": "screens",
        "status": "decided",
-       "sub": "the wall in the camera: the composer (the Mini, the AI button, Azu, the guide panel), the action bar, pointers, the hint, the strip, the zoom",
+       "sub": "the wall in the camera: the composer (the Mini, the AI button, Azu, the guide panel), the action bar, pointers, the hint, the strip",
        "help": "",
        "block": "M2",
        "shown": "built",
@@ -9888,17 +9888,6 @@
          "cell": "none",
          "default": "flat",
          "field": "app.screens:main.noCam"
-        },
-        {
-         "id": "app.screens.main-ar-screen.zoom-buttons",
-         "name": "Zoom buttons",
-         "kind": "ref",
-         "status": "decided",
-         "part": "ap:main",
-         "help": "Reference: the zoom controls on screen are the wall's (2.5 › Zoom › Zoom Controls: None + pill, One corner button, Column).",
-         "to": "global.orientation-lod-zoom-displacement",
-         "shows": "zoom_settings.controls",
-         "note": "The Lab keeps it in D.app.main; Unity stores it per wall (zoom_settings.controls, WP-101)."
         },
         {
          "id": "app.screens.main-ar-screen.top-buttons",
@@ -13097,7 +13086,7 @@
      "role": "[D]",
      "owner": "wall",
      "status": "decided",
-     "sub": "what this wall changes of the App tab's In the world (1.2.8): the same fields, empty = the App's; how markers face, thin out, zoom and make room",
+     "sub": "what this wall changes of the App tab's In the world (1.2.8): the same fields, empty = the App's; how markers face, thin out and make room",
      "help": "Only this wall's changes to the world container (the App tab's 1.2.8 In the world: the screen band, the default turn cap, under an open control, the classes, guiding to the place), each field empty = the App's; then Unity's existing sections, kept as they are (the Lab draws them locked).",
      "block": "M3",
      "shown": "built",
@@ -13105,7 +13094,6 @@
       "world.json (this wall's changes: the same fields as app/world.json; no file = the App's)",
       "orientation_settings",
       "lod_settings",
-      "zoom_settings",
       "displacement_settings"
      ],
      "unity": "WorldDocument (the wall's override) + WorldClassResolver (Wall/Runtime/Rules/World); Orientation.cs, LodZoom.cs, Displacement.cs",
@@ -13137,14 +13125,6 @@
        "status": "Unity-only",
        "lab": [
         "g:7"
-       ]
-      },
-      {
-       "id": "g:8",
-       "name": "Zoom",
-       "status": "Unity-only",
-       "lab": [
-        "g:8"
        ]
       },
       {
@@ -13447,16 +13427,6 @@
        "data": "lod_settings",
        "part": "g:7",
        "help": "How much detail shows with the distance.",
-       "block": "M3"
-      },
-      {
-       "id": "global.orientation-lod-zoom-displacement.zoom",
-       "name": "Zoom",
-       "kind": "row",
-       "status": "Unity-only",
-       "data": "zoom_settings",
-       "part": "g:8",
-       "help": "Range and gestures; the markers follow the zoom.",
        "block": "M3"
       },
       {

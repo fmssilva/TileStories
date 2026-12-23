@@ -34,16 +34,6 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void AZoomedCamera_TheSameBestDistance()
-        {
-            double at1 = StandingRule.Distance(4, 0, StandingRule.Hfov(StandingRule.Unzoomed(60, 1), 0.75), StandingRule.Unzoomed(60, 1));
-            double zoomedFov = 60 / 2.0;
-            double at2 = StandingRule.Distance(4, 0, StandingRule.Hfov(StandingRule.Unzoomed(zoomedFov, 2), 0.75), StandingRule.Unzoomed(zoomedFov, 2));
-            Assert.AreEqual(at1, at2, 1e-9, "a 2x pinch narrows the camera to 30°: un-zoomed, the best distance is the same");
-            Assert.Greater(StandingRule.Distance(4, 0, StandingRule.Hfov(zoomedFov, 0.75), zoomedFov), at1 * 1.5, "read raw, the zoom would push the visitor back");
-        }
-
-        [Test]
         public void Best_OwnWins_SnapsToTheSpotThatReaches_ElseTheNearest_NeverInsideTooClose()
         {
             Assert.AreEqual(6.0, StandingRule.Best(2, 6, -1, null, 1).Back, 1e-9, "no spots: the ideal itself");

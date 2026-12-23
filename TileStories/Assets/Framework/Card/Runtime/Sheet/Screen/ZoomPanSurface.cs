@@ -1,3 +1,6 @@
+// A picture in a frame the visitor can look into
+// The zoom_image block's frame and the lightbox's page: two fingers pinch it (1x..4x about the fingers), Ctrl + wheel does the same,
+// one finger moves an enlarged picture; PinchRule turns the spread into a scale, ZoomPanRule keeps it inside the frame.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -6,13 +9,6 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // A picture in a frame the visitor can look into (_3.1 Tier 2): the zoom_image block's frame and the lightbox's page
-    // (_3.1 [7B]) are this one surface. Two fingers pinch it (1x..4x, the point between the fingers stays put), Ctrl + wheel
-    // does the same on a desktop (a trackpad pinch arrives as exactly that), one finger moves an enlarged picture.
-    // At 1x a one-finger drag is not the surface's -- in a scrolling card the stack scrolls -- unless the surface pages
-    // (Swipes on): then a sideways drag turns the page (SwipePageRule). The AR camera never sees these fingers
-    // (ARZoomGestureInput leaves screen-UI touches alone). PinchRule turns the spread into a scale (MD-311), ZoomPanRule decides
-    // every position; this only follows the pointers and places the picture. Plain C#: the owner adds Frame where it wants it.
     public sealed class ZoomPanSurface
     {
         public VisualElement Frame { get; }
@@ -20,23 +16,18 @@ namespace TileStories.Card
         public ZoomPan State { get; private set; } = new(1f, Vector2.zero);
         public float Scale => State.Scale;
 
-        // Whether a one-finger sideways drag at 1x turns the page (Swiped) instead of being left to the parent
         public bool Swipes { get; set; }
 
-        // A page swipe ended: +1 = the next page, -1 = the previous one (SwipePageRule)
         public event System.Action<int> Swiped;
 
-        // Wheel notches per doubling of the scale (a Ctrl + wheel step)
         private const float WheelNotchesPerDoubling = 12f;
 
         private readonly Dictionary<int, Vector2> _pointers = new();
         private float _lastPinchDistance;
         private Vector2 _lastPanPoint;
-        // The one finger a page swipe may come from (-1: none): cancelled by a second finger or by the picture enlarging
         private int _swipePointer = -1;
         private Vector2 _swipeStart;
 
-        // `frameClass` / `imageClass`: the owner's look for the frame and the picture (its family's USS)
         public ZoomPanSurface(string frameClass, string imageClass)
         {
             Frame = new VisualElement();
@@ -55,14 +46,12 @@ namespace TileStories.Card
             Frame.RegisterCallback<GeometryChangedEvent>(_ => Place(ZoomPanRule.Clamp(State, FrameSize, Image.Aspect)));
         }
 
-        // Show the picture at `path` whole (1x, centred)
         public void Show(IMediaSource media, string path, CardStrings strings)
         {
             Image.Show(media, path, strings);
             Place(ZoomPanRule.Whole(FrameSize, Image.Aspect));
         }
 
-        // Let go of every finger and the picture; back to 1x
         public void Clear()
         {
             foreach (int id in new List<int>(_pointers.Keys)) Lift(id);
@@ -72,10 +61,8 @@ namespace TileStories.Card
 
         private Vector2 FrameSize => new(Frame.layout.width, Frame.layout.height);
 
-        // Zoom by `factor` about `point` (frame coordinates), as a pinch or a wheel does
         public void ZoomAbout(float factor, Vector2 point) => Place(ZoomPanRule.ZoomAbout(State, factor, point, FrameSize, Image.Aspect));
 
-        // Put the picture where `state` says: its size and top-left corner inside the frame
         private void Place(ZoomPan state)
         {
             State = state;
@@ -101,14 +88,12 @@ namespace TileStories.Card
             }
             else if (_pointers.Count == 1 && Enlarged)
             {
-                // - an enlarged picture: one finger moves it (and the stack must not scroll meanwhile)
                 _lastPanPoint = evt.localPosition;
                 Frame.CapturePointer(evt.pointerId);
                 evt.StopPropagation();
             }
             else if (_pointers.Count == 1 && Swipes)
             {
-                // - a paged surface at 1x: this finger may turn the page on release
                 _swipePointer = evt.pointerId;
                 _swipeStart = evt.localPosition;
                 Frame.CapturePointer(evt.pointerId);
@@ -139,12 +124,10 @@ namespace TileStories.Card
         private void OnPointerUp(PointerUpEvent evt)
         {
             bool mine = Frame.HasPointerCapture(evt.pointerId);
-            // - judged before Lift: a second finger or an enlarged picture already cancelled it
             int turn = evt.pointerId == _swipePointer && !Enlarged
                 ? SwipePageRule.Direction((Vector2)evt.localPosition - _swipeStart, Frame.layout.width) : 0;
             Lift(evt.pointerId);
             if (mine) evt.StopPropagation();
-            // - last: turning the page may clear the frame this handler runs on
             if (turn != 0) Swiped?.Invoke(turn);
         }
 
@@ -154,11 +137,9 @@ namespace TileStories.Card
             if (pointerId == _swipePointer) _swipePointer = -1;
             if (Frame.HasPointerCapture(pointerId)) Frame.ReleasePointer(pointerId);
             _lastPinchDistance = _pointers.Count >= 2 ? PinchDistance() : 0f;
-            // - the finger left on the picture after a pinch goes on moving it from where it is now
             foreach (var p in _pointers.Values) _lastPanPoint = p;
         }
 
-        // Ctrl + wheel zooms at the pointer; a plain wheel belongs to the parent (a card scrolls)
         private void OnWheel(WheelEvent evt)
         {
             if (!evt.ctrlKey && !evt.commandKey) return;

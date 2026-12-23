@@ -1,3 +1,6 @@
+// The runtime's mutable statics and the one call that resets them all.
+// What a fresh domain holds (_6.0 section 6, the red team's P6): Play Mode starts without a domain reload, so a static outlives the
+// test that set it. Each owner keeps its own reset (it knows its fresh value); this table only lists them, with the members
 using System;
 using System.Collections.Generic;
 using TileStories.Card;
@@ -8,9 +11,6 @@ using TileStories.Media;
 
 namespace TileStories.AppShell
 {
-    // The runtime's mutable statics and the one call that resets them all.
-    // What a fresh domain holds (_6.0 section 6, the red team's P6): Play Mode starts without a domain reload, so a static outlives the
-    // test that set it. Each owner keeps its own reset (it knows its fresh value); this table only lists them, with the members
     public static class StaticState
     {
         public readonly struct Entry
@@ -32,7 +32,6 @@ namespace TileStories.AppShell
             new Entry(typeof(MarkerOverlapResolver), MarkerOverlapResolver.ResetWarnings, "_warnedOnce"),
             new Entry(typeof(SelectionEventBus), SelectionEventBus.ResetStaticState,
                 "CurrentPoiId", "OnMarkerSelected", "OnSelectionCleared", "OnClusterSelected"),
-            new Entry(typeof(ARZoomState), ARZoomState.ResetStaticState, "ZoomFactor"),
             new Entry(typeof(ThemeController), ThemeController.ResetStaticState, "Mode", "Theme", "Picks", "AppCells", "ThemeStyles", "Text", "Motion", "ReduceCut", "SunBright", "Format", "PartPicks", "PartOptionsChanged", "FormatChanged", "ModeChanged", "MotionChanged", "Marked", "Tables"),
             new Entry(typeof(DeviceAttitude), DeviceAttitude.ResetStaticState, "_users"),
             new Entry(typeof(ButtonStates), ButtonStates.ResetStaticState, "Restyled"),

@@ -1,6 +1,6 @@
-// G-W (U-CL C3, AT-205, AT-197): the bars over the world and the nav bar wear the kit's look; no domain paints its own.
-// A domain sheet's world-bar selector paints no ground, edge, corner or fade, nor reads the world glass; no domain C# picks a nav fill
-// by style, overrides a nav frame's face or reads the world glass. Today's are a shrink-only allowance per file, each with its round.
+// G-W: the bars over the world wear the kit's look
+// A domain sheet's world-bar selector paints no ground, edge, corner or fade, nor reads the world glass;
+// no domain C# picks a nav fill by style or overrides a nav frame's face. Today's: a shrink-only allowance per file.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -19,7 +19,7 @@ namespace TileStories.Editor.Tests
         private static readonly Regex LineComment = new(@"//[^\n]*");
         private static readonly Regex Space = new(@"\s+");
         private static readonly Regex Class = new(@"\.([a-z0-9_-]+)");
-        private static readonly Regex Bar = new(@"^(search-(top|row|trailing|panel|bar)|view-modes|poi-card__nav-(top|bottom)|nav-bar__[a-z-]+|ts-zoom-control(__[a-z-]+)?|ts-time-entry|ts-time__chip|main-chrome__(bar|foot|top-button)|world-bar)(--[a-z0-9-]+)?$");
+        private static readonly Regex Bar = new(@"^(search-(top|row|trailing|panel|bar)|view-modes|poi-card__nav-(top|bottom)|nav-bar__[a-z-]+|ts-time-entry|ts-time__chip|main-chrome__(bar|foot|top-button)|world-bar)(--[a-z0-9-]+)?$");
         private static readonly Regex WorldGlass = new(@"--ts-(surf-glass-bar|chrome-glass-hero|surf-raised-n2-face)\b(?!-)");
         private static readonly Regex StyleFill = new(@"(Playful|IsPlayful\([^)]*\))\s*\?\s*TsNavBar\.Fill\w+");
         private static readonly Regex FrameFace = new(@"\bFrame\.FaceOverride\s*=");
@@ -107,7 +107,7 @@ namespace TileStories.Editor.Tests
 
         [TestCase(".search-row { background-color: var(--ts-glass-sheet); }")]
         [TestCase(".search-top { border-bottom-width: var(--ts-line-width); }")]
-        [TestCase(".ts-zoom-control__strip { border-top-left-radius: var(--ts-radius-l); }")]
+        [TestCase(".ts-time-entry { border-top-left-radius: var(--ts-radius-l); }")]
         [TestCase(".search-ui .x { --hand-face: var(--ts-surf-raised-n2-face); }")]
         public void APlantedBarInASheet_TurnsTheGuardRed(string line)
         {

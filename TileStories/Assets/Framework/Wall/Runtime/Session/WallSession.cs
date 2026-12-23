@@ -1,3 +1,6 @@
+// Orchestrates a wall session: config, anchors and live marker edits
+// Loads the config, waits for localisation, spawns POI anchors; no position logic (POIPositionResolver decides).
+// The domains above the wall follow its typed lifecycle events.
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,11 +9,6 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // Orchestrates a wall session: load config, wait for localisation, spawn POI anchors, and apply live marker edits.
-    // No position-deciding logic of its own -- delegates to POIPositionResolver.
-    // The domains above the wall follow it through its typed lifecycle events: Find's host (FindHost) re-indexes on MarkersChanged, the
-    // card's host (CardHost) holds the card settings, and the developer-only demos attach through the dev hook (IWallDemoStages, filled by
-    // TileStories.DevTools) and the Spawned / MarkerLookChanged / EffectLookChanged events. The session names none of them.
     public class WallSession : MonoBehaviour
     {
         [Tooltip("The wall's folder name, e.g. 'LivingRoom': Apps/<Wall>/Data in the Editor, StreamingAssets/<Wall>/index.json on a device")]
@@ -31,20 +29,12 @@ namespace TileStories.Wall
         private bool _configLoaded;
         private bool _saidWaiting;
 
-        // Resolved from config (RefreshVisualSettings), then passed to every marker
         private MarkerVisualSettings _visualSettings = MarkerVisualSettings.Default();
-        // The wall's own symbol libraries, by Addressables address (Content/Symbols/)
         private readonly WallSymbolLibraries _symbols = new WallSymbolLibraries();
-        // Exposed after SpawnPOIs completes so LODController and other systems
-        // can enumerate spawned markers without reaching into WallSession internals.
         public IReadOnlyList<MarkerView> SpawnedMarkers { get; private set; } = System.Array.Empty<MarkerView>();
 
-        // The dev hook (IWallDemoStages): how a session gets its developer-only demo stages. TileStories.DevTools sets it at load (Editor and
-        // development builds only); null in a release build, so the wall runs its own markers and no preview grid.
         public static System.Func<WallSession, IWallDemoStages> DemoStagesFactory { get; set; }
 
-        // This session's demo stages (null without the dev hook), made on first use: at Awake, or at the spawn itself when a test spawns a
-        // session whose object never woke
         public IWallDemoStages DemoStages
         {
             get
@@ -55,81 +45,42 @@ namespace TileStories.Wall
         }
         private IWallDemoStages _demoStages;
 
-        // The wall's config as loaded (null until it loads). The hosts above the wall (FindHost, CardHost) and the dev demos read it; the
-        // session's own Apply* methods and those hosts' live appliers are the only writers.
         public WallConfigData Config => _config;
 
-        // The wall's record documents (the families born with their own record, as the wall's time): a host reads its family's
-        // record here, the session names none of them
         public WallDocuments Documents => _documents ??= new WallDocuments(WallFolder, WallDataSources.ForThisPlayer());
         private WallDocuments _documents;
 
-        // The wall's folder name ("LivingRoom"): its Apps/<Wall> folder and its StreamingAssets folder
         public string WallFolder => wallFolder.Split('/')[0];
 
-        // The marker prefab the wall spawns its POIs from (the dev demos and preview grids spawn theirs from it too)
         public GameObject PoiAnchorPrefab => poiAnchorPrefab;
 
-        // Lifecycle events (typed, owned here; the domains above the wall and the dev demos subscribe):
-        // - the running markers, or what they carry (names, levels, keywords, taxonomy), changed: Find re-indexes (FindHost)
         public event System.Action MarkersChanged;
-        // - the wall's markers spawned and the running set was decided: the dev preview grids spawn
         public event System.Action Spawned;
-        // - a live marker-look edit reached every running marker: the dev preview grids rebuild
         public event System.Action MarkerLookChanged;
-        // - a live effect edit reached every running marker: the effects preview grid rebuilds
         public event System.Action EffectLookChanged;
 
-        // True once the running marker set was first announced (MarkersChanged): a host attached later builds from it at once
         public bool HasMarkerSet { get; private set; }
 
-        // LOD switched off, handed to LODController while a demo stage pauses LOD. One fixed
-        // object: LODController resets itself whenever the settings object it reads changes.
         private readonly LodSettings _lodPausedForDemo = new LodSettings { enabled = false };
 
-        // The wall's own POI markers; SpawnedMarkers is these, or a demo's while one is on.
         private List<MarkerView> _wallMarkers = new();
 
-        // Read-only access to the wall's LOD settings, used by LODController.
-        // May be null until config finishes loading in LoadConfigCoroutine.
         public LodSettings LodSettings => DemoStages != null && DemoStages.PausesLod ? _lodPausedForDemo : _config?.lod_settings;
-        // Read-only access to the wall's AR zoom settings (ARZoomController, ARZoomGestureInput).
-        public ZoomSettings ZoomSettings => _config?.zoom_settings;
-        // Read-only access to the wall's displacement settings (LODController's step 8 reads them every
-        // frame, so a new object from ApplyDisplacementSettings takes effect at once).
         public DisplacementSettings DisplacementSettings => _config?.displacement_settings;
-        // Read-only access to the wall's marker/label/badge/cluster orientation settings
-        // (_2.1_Marker_Orientation.md section 7), consumed by MarkerBillboard.Configure
-        // and by LODController for the cluster spawn path. Mirrors DisplacementSettings.
         public OrientationSettings OrientationSettings => _config?.orientation_settings;
 
-// Read-only access to the wall's resolved icon library + calibrated AR spawn
-// root, so the cluster system can place aggregates without reaching into
-// WallSession internals (mirrors the SpawnedMarkers pattern, spec §6.1).
 public SpriteKeyLibrary WallIconLibrary => _symbols.Icons;
 public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor : transform;
 
-        // The Select, Filter & Search settings (_2.6), read by the selection responders and the search UI
         public SelectFilterSearchSettings SelectFilterSearch => _config?.select_filter_search;
 
-        // The wall's resolved marker look (outline mode, outline levels...): the card's status block draws its
-        // colour through the SAME rule as the markers (CardStatusRule -> MarkerVisualResolver)
         public MarkerVisualSettings MarkerLook => _visualSettings;
 
-        // The wall's marker look tables (categories, badges, condition ramp, levels): this wall's own, never shared
         public WallMarkerStyle MarkerStyle => _visualSettings?.Style ?? WallMarkerStyle.Default;
 
-        // Selection responders (spec _2.6 section 11): the highlight / filter dim and zoom-on-select.
-        // Created after spawning, disposed in OnDisable so the static SelectionEventBus keeps no stale
-        // listeners across scene reloads.
         private SelectionHighlightController _selectionHighlight;
-        private ZoomOnSelectController _zoomOnSelect;
 
-        // The highlight controller (null while the domain is switched off), for the search UI and tests
         public SelectionHighlightController SelectionHighlight => _selectionHighlight;
-
-        // The zoom-on-select responder (null without a zoom controller in the scene)
-        public ZoomOnSelectController ZoomOnSelect => _zoomOnSelect;
 
         private void Awake()
         {
@@ -137,9 +88,7 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             _tracker = GetComponent<IWallTracker>();
             if (_tracker == null)
                 Debug.LogError("[WallSession] No IWallTracker component found on this GameObject. Add MockLocalizationProvider or ImmersalWallTracker.");
-            // - the AR session's host: its state machine shows and hides this wall's content (WallArSessionHost)
             WallArSessionHost.Of(this);
-            // - the effect director: Wall Life's uses capped by the policy, the phone's tier and the frame guard (EffectDirector)
             EffectDirector.Of(this);
 
             if (poiAnchorPrefab == null)
@@ -162,15 +111,11 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             if (_tracker != null)
                 _tracker.OnWallLocalised -= HandleWallLocalised;
 
-            // release bus subscriptions and restore all markers to full
             _selectionHighlight?.Dispose();
             _selectionHighlight = null;
-            _zoomOnSelect?.Dispose();
-            _zoomOnSelect = null;
             SelectionEventBus.ResetState();
         }
 
-        // Give the wall's symbol libraries back
         private void OnDestroy() => _symbols.Release();
 
         private IEnumerator LoadConfigCoroutine()
@@ -180,20 +125,15 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             if (_config == null)
                 yield break;
 
-            // - the markers wait for the wall's own symbols (Addressables: async on a device)
             yield return _symbols.Load(_config.wall_id);
             _configLoaded = true;
 
-            // Runtime reads only authored config and does no visual design fallbacks.
-            // Missing/invalid optional fields degrade to no-op visual behavior.
             RefreshVisualSettings();
 
-            // Capture effect defaults once; passed to every marker on spawn.
             _effectDefaults = _config.effect_defaults;
 
             Debug.Log($"[WallSession] Loaded '{_config.wall_name}' -- {_config.pois?.Count ?? 0} POIs.");
 
-            // If tracking already has a lock by the time config finishes, spawn immediately
             if (!_didSpawn && _tracker != null && _tracker.IsLocalised)
             {
                 HandleWallLocalised(_tracker.CurrentPose);
@@ -206,7 +146,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
 
             if (!_configLoaded || _config == null || _config.pois == null)
             {
-                // - the tracker locks again and again (every success): said once
                 if (!_saidWaiting) Debug.Log("[WallSession] Localized before config loaded. Waiting for config...");
                 _saidWaiting = true;
                 return;
@@ -220,7 +159,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             SpawnPOIs();
         }
 
-        // Make this session's demo stages through the dev hook, once (no hook: none)
         private void AttachDemoStages()
         {
             if (_demoStages != null || DemoStagesFactory == null) return;
@@ -229,9 +167,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
 
         private bool AnyDemoOn => DemoStages != null && DemoStages.AnyOn;
 
-        // Decide which markers the wall runs (LOD, displacement, selection, search): a dev demo's alone while one is on (the stages rebuild
-        // from the config first), the wall's own otherwise. LOD forgets every decision about the markers that are replaced, a new set
-        // clears the selection, and the set is announced (MarkersChanged).
         public void RebuildRunningMarkers()
         {
             AttachDemoStages();
@@ -245,13 +180,10 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             SpawnedMarkers = demoMarkers != null ? new List<MarkerView>(demoMarkers) : _wallMarkers;
             if (lod != null) lod.RestoreAllMarkers();
 
-            // - a new marker set is a new search set: nothing stays selected across the swap. The wall's own set staying the wall's own
-            //   is no swap: the first live push of a Play run applies every domain once, and it must not close the card being read
             if (!ReferenceEquals(markersBefore, SpawnedMarkers)) SelectionEventBus.Clear();
             RaiseMarkersChanged();
         }
 
-        // Announce that the running markers or what they carry changed (Find re-indexes)
         private void RaiseMarkersChanged()
         {
             AttachDemoStages();
@@ -259,8 +191,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             MarkersChanged?.Invoke();
         }
 
-        // Swap in new Select, Filter & Search settings on a running wall (FindHost.ApplySearchSettings calls it after taking the keyword
-        // vocabulary): the selection responders follow the master switch, the highlight refreshes, and the set is announced (re-index).
         public void ApplySelectFilterSearch(SelectFilterSearchSettings settings)
         {
             if (_config == null) return;
@@ -273,19 +203,15 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             RaiseMarkersChanged();
         }
 
-        // How a marker the wall did not spawn from its own POIs is set up (a dev demo's): exactly like a wall POI -- the wall's visual
-        // settings, effect defaults and orientation -- with an optional level look
         public void InitialiseMarker(MarkerView view, POIAnchor anchor, HierarchyStyle? styleOverride)
         {
             InitialiseMarkerLook(view, anchor, styleOverride);
             ConfigureBillboard(view.gameObject, anchor.Data.hierarchy_level_key);
         }
 
-        // The look part alone (a dev preview grid's cell: the grid faces the camera itself)
         public void InitialiseMarkerLook(MarkerView view, POIAnchor anchor, HierarchyStyle? styleOverride) =>
             view.Initialise(anchor, _visualSettings, MarkerEffectFlags.None, _effectDefaults, styleOverride);
 
-        // The scene's LOD pipeline: on this object in a wall scene, anywhere as a fallback
         private LODController FindLodController()
         {
             var lod = GetComponent<LODController>();
@@ -293,30 +219,18 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             return lod;
         }
 
-        // Swap in new LOD settings on a running wall. LODController notices the new object on its
-        // next frame, forgets every band/crowding/cluster decision and evaluates with the new rules.
         public void ApplyLodSettings(LodSettings settings)
         {
             if (_config == null || settings == null) return;
             _config.lod_settings = settings;
         }
 
-        // Swap in new zoom settings on a running wall (ARZoomController reads them every frame)
-        public void ApplyZoomSettings(ZoomSettings settings)
-        {
-            if (_config == null || settings == null) return;
-            _config.zoom_settings = settings;
-        }
-
-        // Swap in new displacement settings on a running wall. LODController notices the new object on its
-        // next frame, puts every marker back where it belongs and displaces with the new rules.
         public void ApplyDisplacementSettings(DisplacementSettings settings)
         {
             if (_config == null || settings == null) return;
             _config.displacement_settings = settings;
         }
 
-        // Orient one marker per the wall's OrientationSettings and its level's facing override
         private void ConfigureBillboard(GameObject marker, string hierarchyLevelKey)
         {
             var billboard = marker.GetComponentInChildren<MarkerBillboard>();
@@ -325,7 +239,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             billboard.Configure(_config.orientation_settings, facingModeOverride, MarkerSpawnRoot);
         }
 
-        // Keep the config and the markers' level table in step (live Play Mode edits): the markers share the settings object
         private void ReplaceHierarchyLevels(List<HierarchyLevelEntry> hierarchyLevels)
         {
             if (hierarchyLevels == null) return;
@@ -333,8 +246,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             if (_visualSettings != null) _visualSettings.Style = WallMarkerStyle.From(_config);
         }
 
-        // Resolve the wall-level marker look over the wall's symbol libraries. Called at load, at spawn (so a config injected
-        // without loading still spawns exactly as configured: its libraries load then) and on every live marker change.
         private void RefreshVisualSettings()
         {
             _symbols.LoadNow(_config.wall_id);
@@ -343,10 +254,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
                 Debug.LogWarning("[WallSession] marker_shape missing/invalid - leaving prefab symbol shape unchanged.");
         }
 
-        // Swap in new marker/badge/outline settings on a running wall: every spawned marker re-applies
-        // its visuals (no reveal restart). `source` is the caller's own copy of the config, never the
-        // authoring object; its POIs' values are written into the wall's own points by id, so per-POI edits
-        // show up and every reader (markers, search, card) keeps reading the one set of points.
         public void ApplyMarkerSettings(WallConfigData source)
         {
             if (_config == null || source == null) return;
@@ -376,26 +283,18 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             foreach (var marker in SpawnedMarkers)
             {
                 if (marker == null) continue;
-                // - a dev demo's marker runs its own point: it takes the same values by id
                 var own = marker.GetComponentInParent<POIAnchor>()?.Data;
                 if (own != null && !_config.pois.Contains(own)) TakePlaceValues(new List<POIData> { own }, source.pois);
                 marker.ReapplyVisuals(_visualSettings);
             }
 
-            // The dev preview grids reflect the wall's current levels/colours/mode and per-level looks (size, label, spin, reveal):
-            // the outline grid, then the effects/hierarchy grid, rebuild on every live marker-look edit (_2.3_Marker_Hierarchy.md section 8)
             AttachDemoStages();
             MarkerLookChanged?.Invoke();
 
-            // The demo field's markers copy each level's look at spawn: rebuild so they follow too.
             if (AnyDemoOn) RebuildRunningMarkers();
-            // Names, taxonomy labels and taxonomy keywords are searchable: re-index
             else RaiseMarkersChanged();
         }
 
-        // Swap in new orientation settings on a running wall: every spawned marker is re-pointed at
-        // them, with its own level's facing override. Clusters are LODController's job (its
-        // ReapplyClusterOrientation). The caller passes its own copy, never the authoring object.
         public void ApplyOrientationSettings(OrientationSettings settings, List<HierarchyLevelEntry> hierarchyLevels)
         {
             if (_config == null || settings == null) return;
@@ -413,9 +312,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             }
         }
 
-        // Swap in each spawned POI's authored facing (Facing X/Y/Z) on a running wall. Only the three
-        // editor_rotation fields are read from `pois` (the caller's own copy); wall_fixed markers turn
-        // to the new angle, yaw_only ones take its X/Z tilt, always_facing_camera ignores it.
         public void ApplyPoiFacing(List<POIData> pois)
         {
             if (_config == null || pois == null) return;
@@ -435,15 +331,9 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             }
         }
 
-        // A POI's authored facing as a local rotation in the wall frame: the one formula spawn, live edits and place_in_ar (ArPlacementService) share
         public static Quaternion AuthoredRotationOf(POIData poi) =>
             Quaternion.Euler(poi.editor_rotation_x_deg, poi.editor_rotation_deg, poi.editor_rotation_z_deg);
 
-        // Swap which hierarchy level each spawned POI uses, on a running wall: size, label, label
-        // style, effects and facing all follow the new level at once (no reveal restart). Only
-        // hierarchy_level_key is read from `pois` (the caller's own copy); every other POI field keeps
-        // its own domain's live path. Re-applies every matched marker, not only changed ones, so the
-        // result never depends on which other live applier ran first in the same push.
         public void ApplyPoiHierarchyLevels(List<POIData> pois)
         {
             if (_config == null || pois == null) return;
@@ -462,12 +352,9 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
                     billboard.ReapplySettings(_config.orientation_settings,
                         MarkerStyle.Levels.ResolveFacingModeOverride(source.hierarchy_level_key));
             }
-            // A POI's level is searchable and filterable: re-index
             RaiseMarkersChanged();
         }
 
-        // Swap in new effect settings on a running wall: every spawned marker re-applies its effects
-        // and the preview grid is rebuilt. The caller passes its own copy, never the authoring object.
         public void ApplyEffectSettings(EffectDefaults defaults, List<HierarchyLevelEntry> hierarchyLevels)
         {
             if (_config == null || defaults == null) return;
@@ -479,14 +366,11 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             foreach (var marker in SpawnedMarkers)
                 if (marker != null) marker.ReapplyEffects(defaults);
 
-            // The effects preview grid rebuilds (the dev hook), and a demo's markers follow
             AttachDemoStages();
             EffectLookChanged?.Invoke();
             if (AnyDemoOn) RebuildRunningMarkers();
         }
 
-        // The first spawn: the wall's look resolved, every place's marker made (ReconcilePlaces' one path), the selection
-        // responders wired, then the running markers announced
         private void SpawnPOIs()
         {
             AttachDemoStages();
@@ -497,37 +381,27 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             ReconcileMarkers(out _);
             SpawnedMarkers = _wallMarkers;
 
-            // Selection responders first: rebuilding the demos rebuilds the search index, which tells the
-            // search UI -- the highlight must already be there to take its result sets
             SelectionEventBus.ResetState();
             UpdateSelectionResponders();
 
-            // The running markers: the wall's own, or a dev demo's while one is on (the dev hook; Editor + development builds only)
             RebuildRunningMarkers();
 
             stopwatch.Stop();
             Debug.Log($"[WallSession] Ready {_spawnedPOIs.Count}/{_config.pois.Count} POIs in {stopwatch.ElapsedMilliseconds}ms.");
 
-            // The dev preview grids (effects, then outline; Editor + development builds only) spawn on this event
             AttachDemoStages();
             Spawned?.Invoke();
         }
 
-        // Make the wall's places these (a live edit's copy, by id): a known id keeps its own point and takes the new values, a new
-        // id joins, a gone id leaves; after the first spawn a new place gets its marker, a gone one's marker is destroyed, a moved
-        // one moves, the rest stay as they are. The one way markers come and go after the first spawn.
         public void ReconcilePlaces(IReadOnlyList<POIData> pois)
         {
             if (_config == null || pois == null) return;
             TakePlaces(pois);
             if (!_didSpawn || !ReconcileMarkers(out bool removed)) return;
-            // - a gone place cannot stay selected
             if (removed) SelectionEventBus.Clear();
             RebuildRunningMarkers();
         }
 
-        // The wall's own point list becomes `pois`' ids in their order: a known id keeps its object (its values overwritten),
-        // a new id's point joins as given
         private void TakePlaces(IReadOnlyList<POIData> pois)
         {
             _config.pois ??= new List<POIData>();
@@ -549,7 +423,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             _config.pois.AddRange(next);
         }
 
-        // Write a pushed copy's values into the matching points by id (none added or removed: the places are ReconcilePlaces')
         private static void TakePlaceValues(List<POIData> own, List<POIData> pushed)
         {
             if (own == null || pushed == null) return;
@@ -560,8 +433,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             }
         }
 
-        // Bring the wall's markers in line with its places: destroy a gone place's, make a new place's, move a moved one's, point
-        // each anchor at the wall's own point. Returns whether the set or a position changed (removed: a marker went).
         private bool ReconcileMarkers(out bool removed)
         {
             removed = false;
@@ -584,7 +455,6 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             {
                 if (poi == null) continue;
                 byId.TryGetValue(poi.id, out var go);
-                // Resolve position via the dedicated resolver (no position logic in this class)
                 if (!POIPositionResolver.TryResolvePosition(poi, out Vector3 localPos))
                 {
                     Debug.LogWarning($"[WallSession] Skipping POI '{poi.id}' -- position could not be resolved.");
@@ -602,13 +472,11 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
                 if (view != null) markers.Add(view);
             }
 
-            // - the list object stays the wall's own (a same set is no swap for RebuildRunningMarkers: the selection stays)
             _wallMarkers.Clear();
             _wallMarkers.AddRange(markers);
             return changed;
         }
 
-        // A gone place's marker leaves the scene (a test's wall in Edit Mode included)
         private static void DestroyMarker(GameObject go)
         {
             if (go == null) return;
@@ -616,17 +484,13 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             else DestroyImmediate(go);
         }
 
-        // One place's marker: the prefab at its spot, its authored facing, the wall's look and orientation
         private GameObject SpawnPlace(POIData poi, Vector3 localPos)
         {
-            // Instantiate new marker from prefab (always fresh, no reuse logic)
             var go = poiAnchorPrefab != null
                 ? Instantiate(poiAnchorPrefab, MarkerSpawnRoot)
                 : CreateAnchorOnlyObject(MarkerSpawnRoot, poi.id);
 
             go.transform.localPosition = localPos;
-            // The POI's authored editor rotation, so MarkerBillboard.Configure (below) captures it as the "authored" rotation
-            // wall_fixed uses fully and yaw_only uses partially (X/Z) (_2.1_Marker_Orientation.md section 13 point 2)
             go.transform.localRotation = AuthoredRotationOf(poi);
             go.name = poi.id;
 
@@ -637,11 +501,9 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             if (markerView != null)
                 markerView.Initialise(anchor, _visualSettings, MarkerEffectFlags.None, _effectDefaults);
 
-            // Orient this marker per the wall's OrientationSettings (_2.1_Marker_Orientation.md section 13)
             ConfigureBillboard(go, poi.hierarchy_level_key);
             _spawnedPOIs.Add(go);
 
-            // Per-POI placement detail: only with TileStories > Detail Logs > Wall ticked (one line per POI per spawn)
             if (DevLog.IsOn(LogDomain.Wall))
             {
                 var cam = Camera.main;
@@ -657,30 +519,18 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             return go;
         }
 
-        // Create the selection responders while the Select, Filter & Search domain is on, dispose them
-        // while it is off (the master switch, also live)
         private void UpdateSelectionResponders()
         {
             if (!ShouldWireSelectionResponders(_config))
             {
                 _selectionHighlight?.Dispose();
                 _selectionHighlight = null;
-                _zoomOnSelect?.Dispose();
-                _zoomOnSelect = null;
                 return;
             }
 
             _selectionHighlight ??= new SelectionHighlightController(this);
-            if (_zoomOnSelect == null)
-            {
-                // - scene singleton on its own rig (explicit != null, never ??: a missing component can be Unity's "fake null")
-                var zoom = GetComponent<ARZoomController>();
-                if (zoom == null) zoom = FindFirstObjectByType<ARZoomController>();
-                if (zoom != null) _zoomOnSelect = new ZoomOnSelectController(this, zoom);
-            }
         }
 
-        // The master switch: pure so the rule is testable without a scene
         internal static bool ShouldWireSelectionResponders(WallConfigData config) =>
             config?.select_filter_search == null || config.select_filter_search.enabled;
 

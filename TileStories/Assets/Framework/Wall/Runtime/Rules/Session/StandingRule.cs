@@ -15,8 +15,6 @@ namespace TileStories.Wall
         public static double Hfov(double vfovDeg, double aspect) =>
             2 * Math.Atan(Math.Tan(vfovDeg * Math.PI / 360) * aspect) * 180 / Math.PI;
 
-        public static double Unzoomed(double vfovDeg, double zoom) => Math.Clamp(vfovDeg * Math.Max(zoom, 1e-4), 1, 179);
-
         public static double Distance(double widthM, double heightM, double hfovDeg, double vfovDeg, double fill = FillDefault)
         {
             fill = Math.Clamp(fill <= 0 ? FillDefault : fill, FillMin, FillMax);

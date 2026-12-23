@@ -71,8 +71,7 @@ namespace TileStories.Wall
             var rel = visitor - wall.position;
             Along = Vector3.Dot(rel, right);
             Back = Mathf.Abs(Vector3.Dot(rel, normal));
-            bool zoomed = session.TryGetComponent(out ARZoomController zoom) && zoom.isActiveAndEnabled && cam == Camera.main;
-            double vfov = zoomed ? StandingRule.Unzoomed(cam.fieldOfView, ARZoomState.ZoomFactor) : cam.fieldOfView, hfov = StandingRule.Hfov(vfov, cam.aspect);
+            double vfov = cam.fieldOfView, hfov = StandingRule.Hfov(vfov, cam.aspect);
             AutoM = StandingRule.Distance(x1 - x0, y1 - y0, hfov, vfov, WorldClassResolver.FillOf(_layer.World, _layer.App));
             var standing = session.Config?.standing ?? new WallStanding();
             Best = StandingRule.Best((x0 + x1) / 2, AutoM, Lead.Item.World?.stand_m ?? -1, Spots(standing), standing.too_close_m);

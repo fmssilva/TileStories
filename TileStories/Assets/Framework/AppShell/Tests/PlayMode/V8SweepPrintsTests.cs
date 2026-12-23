@@ -1,4 +1,4 @@
-// U-CL SWEEP prints: every real page in the four looks with its surface census.
+// U-CL SWEEP prints: every real page in four looks with census
 // AT-240/241: each piece seen on the V8 glass or named. Out: TestEvidence/U-CL/sweep/<run>/<page>_<style>_<mode>.png|.tsv;
 // the sheets come from plans/U-CL-SWEEP/sweep_sheets.py.
 using System.Collections;
@@ -102,7 +102,7 @@ namespace TileStories.Tests
             var read = Session.Documents.Read(AppShellRegistrations.Screens, r => screens = r);
             while (read.MoveNext()) yield return read.Current;
             WallArSessionHost.Of(Session).ShowFlat(true, AppLaunchHost.Picture(Session, screens));
-            ARZoomState.SetZoom(2f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
             yield return Frames(4);
             var at = Marker(Place).transform.position;
             float d = Vector3.Dot(at - Cam.transform.position, Cam.transform.forward);

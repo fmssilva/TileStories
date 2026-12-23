@@ -1,3 +1,6 @@
+// Live Play Mode sync, field by field, for LOD and demo field
+// Every public field is walked by reflection and pushed through the window's applier list onto a real WallSession;
+// each case asserts the running wall reads the new value from its own copy and only the owning applier fired.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,22 +16,12 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Live Play Mode sync, FIELD BY FIELD, for the LOD, Zoom and LOD demo field settings (the companion
-    // of LiveSyncFieldMatrixTests, which covers the marker-visual domains). Every public field of
-    // LodSettings / ZoomSettings / DemoFieldSettings is walked by reflection -- a new field gets a case
-    // automatically -- edited in the authoring config and pushed through the SAME applier list the window
-    // uses (LivePlayModeConfigPush.CreateDispatcher) onto a REAL WallSession with REAL markers. Each case
-    // asserts the running wall now reads the new value, from its own copy (never the authoring object),
-    // and that only the owning domain's applier fired. What the runtime DOES with a swapped settings
-    // object is proven separately: LodRealPipelineTests (LOD off restores, clusters), the demo-field tests
-    // below, and ARZoom tests.
     [Category("PoiEditor")]
     public class LodZoomLiveSyncTests
     {
         private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;
         private readonly List<UnityEngine.Object> _created = new();
 
-        // Main cameras of the scene the EditMode run happens in, switched off while a test owns Camera.main
         private readonly List<Camera> _silencedCameras = new();
 
         [TearDown]
@@ -42,8 +35,8 @@ namespace TileStories.Editor.Tests
 
         public sealed class Row
         {
-            public string Block;         // lod_settings / zoom_settings / demo_field
-            public string Applier;       // the applier that must fire
+            public string Block;
+            public string Applier;
             public FieldInfo Field;
             public override string ToString() => Block + "." + Field.Name;
         }
@@ -51,17 +44,14 @@ namespace TileStories.Editor.Tests
         private static readonly (string block, Type type, string applier)[] Blocks =
         {
             ("lod_settings", typeof(LodSettings), "lod"),
-            ("zoom_settings", typeof(ZoomSettings), "zoom"),
             ("demo_field", typeof(DemoFieldSettings), "demo field"),
         };
 
-        // Alternative values for the string fields (each is a dropdown in the Editor Tab)
         private static readonly Dictionary<string, string> StringAlternatives = new()
         {
             { "density_response_mode", "select_hide" },
             { "cluster_icon_mode", "count_only" },
             { "cluster_band_source", "farthest_member" },
-            { "controls", "column" },
         };
 
         public static IEnumerable<TestCaseData> AllRows()
@@ -75,7 +65,6 @@ namespace TileStories.Editor.Tests
         private static object BlockOf(WallConfigData c, string block) =>
             typeof(WallConfigData).GetField(block).GetValue(c);
 
-        // Edit one field to a different, valid value; returns a text form of the new value
         private static string Edit(object owner, FieldInfo field)
         {
             var t = field.FieldType;
@@ -89,7 +78,7 @@ namespace TileStories.Editor.Tests
                 field.SetValue(owner, StringAlternatives[field.Name]);
             }
             else if (t == typeof(List<LodBandEntry>))
-                ((List<LodBandEntry>)value)[0].max_distance_m = 1.25f;          // the Distance Bands table
+                ((List<LodBandEntry>)value)[0].max_distance_m = 1.25f;
             else if (t == typeof(List<DemoFieldLevelCount>))
                 ((List<DemoFieldLevelCount>)value).Add(new DemoFieldLevelCount { level_key = "level_1", count = 3 });
             else Assert.Fail("no live-sync edit for " + t + " " + field.Name);
@@ -102,7 +91,7 @@ namespace TileStories.Editor.Tests
             var authoring = LoadShippedConfig();
             var session = NewSessionOn(Copy(authoring));
             var dispatcher = LivePlayModeConfigPush.CreateDispatcher();
-            dispatcher.Push(session, authoring);   // first push of a Play session: every domain once
+            dispatcher.Push(session, authoring);
 
             string expected = Edit(BlockOf(authoring, row.Block), row.Field);
             var applied = dispatcher.Push(session, authoring);
@@ -121,7 +110,6 @@ namespace TileStories.Editor.Tests
             var wallPose = new Pose(new Vector3(-1.2f, 0.3f, 0.4f), Quaternion.Euler(10f, 283f, 0f));
             cam.transform.SetPositionAndRotation(wallPose.position, wallPose.rotation);
             var authoring = LoadShippedConfig();
-            // - the running wall holds no dev test places (the dispatcher drops them from its private copy: U-DC2)
             var session = NewSessionOn(WallDataFiles.DropDevFixtures(Copy(authoring)));
             var wallIds = session.SpawnedMarkers.Select(m => m.PoiId).ToList();
             var dispatcher = LivePlayModeConfigPush.CreateDispatcher();
@@ -139,7 +127,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(DemoFieldStage.EditorStagePosition, WallDemoHost.Of(session).DemoFieldRoot.transform.position, "the field stands on the empty stage");
             Assert.AreEqual(DemoFieldStage.EditorStagePosition, cam.transform.position, "the camera moved to the stage's start");
 
-            // any other edit rebuilds the field in the SAME place, wherever the camera has walked since
             cam.transform.position += new Vector3(0f, 0f, 5f);
             demo.seed++;
             dispatcher.Push(session, authoring);
@@ -180,10 +167,6 @@ namespace TileStories.Editor.Tests
                 Assert.IsFalse(m.transform.Find("Label").gameObject.activeSelf, m.PoiId + ": no label while Show labels is off");
         }
 
-        // ---------------- harness ----------------
-
-        // A camera that IS Camera.main for this test: EditMode tests run inside the open scene, whose own
-        // main camera would otherwise be the one the demo field moves to its stage
         private GameObject NewOnlyMainCamera()
         {
             foreach (var other in UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsSortMode.None))

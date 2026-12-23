@@ -1,3 +1,6 @@
+// The dev-only search demo in the real wall scene
+// Driven through WallDemoHost.Of(WallSession).ApplySearchDemo (the Editor's live push seam) and searched through the real UI;
+// each demo control is changed alone and its effect on the real markers asserted.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,14 +14,9 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The dev-only search demo ("Add search demo", SearchDemoSettings) in the REAL wall scene, driven through
-    // WallDemoHost.Of(WallSession).ApplySearchDemo -- the seam the Editor's live push calls -- and searched through the real
-    // search UI. Each demo control is changed alone and what really changed on the real markers is asserted;
-    // every test case is found by its query; zoom-on-select runs on the real clump and a real cluster tap.
     [Category("Find")]
     public class SearchDemoTests : SearchSceneFixture
     {
-        // A fresh wall before every test: the search demo's stage and the search UI keep their state between tests, no reset seam (red on a shared wall)
         protected override string ReloadsEachTest => "the search demo's stage and the search UI keep their state between tests, no reset seam (red on a shared wall)";
 
         private SearchDemoSettings Demo(System.Action<SearchDemoSettings> edit = null)
@@ -31,7 +29,7 @@ namespace TileStories.Tests
         private IEnumerator TurnOn(SearchDemoSettings settings)
         {
             WallDemoHost.Of(Session).ApplySearchDemo(settings);
-            yield return Wait(1.2f);   // reveals finish
+            yield return Wait(1.2f);
         }
 
         private int Categories => ConfigCopy().category_styles.Count;
@@ -74,7 +72,6 @@ namespace TileStories.Tests
             foreach (var v in verdicts)
             {
                 Assert.IsTrue(v.Ok, "the readout's verdict on the running index: " + SearchDemoCheck.Line(v));
-                // - and what the visitor sees agrees: typed through the real search UI
                 Host.SetQuery(v.Case.Query);
                 Assert.AreEqual(v.Expected, Host.State.Ids.Contains(v.Case.PoiId), $"'{v.Case.Query}' through the UI ({v.Case.Note})");
                 if (!v.Expected) continue;
@@ -108,7 +105,7 @@ namespace TileStories.Tests
             Assert.Greater(marble.Count, 0, "precondition: demo POIs hold marble");
             CollectionAssert.AreEquivalent(marble, Host.State.Ids, "only the marble POIs");
             CollectionAssert.AreEquivalent(marble, MarkersAt(1f), "and only their markers stay shown");
-            Press(Host.Root.Q<Button>("search-filters"));   // close the tray: it covers the view
+            Press(Host.Root.Q<Button>("search-filters"));
             yield return Wait(0.2f);
             yield return Capture("Demo_FilterMaterial");
         }
@@ -146,7 +143,7 @@ namespace TileStories.Tests
             Assert.AreEqual(0.4f, wide, 1e-3);
 
             yield return TurnOn(Demo(s => s.run_lod = true));
-            Session.ApplyLodSettings(new LodSettings());   // the wall's LOD on
+            Session.ApplyLodSettings(new LodSettings());
             Assert.IsTrue(Session.LodSettings.enabled, "Run LOD on the demo: LOD runs on it");
         }
 
@@ -174,42 +171,10 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator ZoomOnSelect_ZoomsOnTheClump_NotOnALonePoint()
-        {
-            yield return TurnOn(Demo());
-            // - a radius well under the demo's spacing: only the clump is a crowd
-            yield return ApplySearch(s => { s.selection.zoom.enabled = true; s.selection.zoom.trigger = "marker"; s.selection.zoom.min_neighbours = 2;
-                s.selection.zoom.factor = 2f; s.selection.zoom.neighbour_radius_px = 30f; });
-            ARZoomState.SetZoom(1f, 1f, 4f);
-
-            SelectionEventBus.Select(SearchDemoLayout.IdPrefix + "accent");   // a lone test case
-            yield return Wait(0.6f);
-            Assert.AreEqual(1f, ARZoomState.ZoomFactor, 1e-3, "a lone point never zooms");
-            Assert.Less(Session.ZoomOnSelect.LastNeighbourCount, 2);
-            SelectionEventBus.Clear();
-
-            SelectionEventBus.Select(SearchDemoLayout.IdPrefix + "clump_0");
-            yield return Wait(1f);
-            Assert.GreaterOrEqual(Session.ZoomOnSelect.LastNeighbourCount, SearchDemoLayout.ClumpCount - 1, "the clump counts its members");
-            Assert.AreEqual(2f, ARZoomState.ZoomFactor, 0.05, "a crowded point zooms by Zoom Factor");
-            yield return Capture("Demo_ZoomOnSelect");
-            SelectionEventBus.Clear();
-
-            ARZoomState.SetZoom(1f, 1f, 4f);
-            yield return ApplySearch(s => s.selection.zoom.min_neighbours = 10);
-            SelectionEventBus.Select(SearchDemoLayout.IdPrefix + "clump_1");
-            yield return Wait(0.6f);
-            Assert.AreEqual(1f, ARZoomState.ZoomFactor, 1e-3, "Min Neighbours above the clump: no zoom");
-        }
-
-        [UnityTest]
-        public IEnumerator ARealTapOnACluster_ZoomsIn_WhenTheTriggerAllowsClusters()
+        public IEnumerator ARealTapOnACluster_HitsTheCluster_AndNeverSelects()
         {
             yield return TurnOn(Demo(s => s.run_lod = true));
-            // LOD on, hybrid: a marker with 3+ neighbours clusters, so the 5-point clump becomes one cluster
             Session.ApplyLodSettings(new LodSettings { cluster_min_count = 3 });
-            yield return ApplySearch(s => { s.selection.zoom.enabled = true; s.selection.zoom.trigger = "both"; s.selection.zoom.factor = 2f; });
-            ARZoomState.SetZoom(1f, 1f, 4f);
             MarkerClusterView cluster = null;
             for (int i = 0; i < 200 && cluster == null; i++)
             {
@@ -222,7 +187,6 @@ namespace TileStories.Tests
             yield return Wait(0.5f);
             yield return Capture("Demo_Cluster");
 
-            // the members merged into it are hidden -- and no longer take taps (they did during their fade-out)
             Assert.IsTrue(DemoMarkers().Where(m => cluster.MemberPoiIds.Contains(m.PoiId)).All(m => !m.IsVisible),
                 "precondition: LOD hides the clustered members");
             Vector3 sp = Cam.WorldToScreenPoint(cluster.transform.position);
@@ -232,20 +196,7 @@ namespace TileStories.Tests
             Assert.IsNotNull(handler != null ? handler.GetComponent<MarkerClusterSelectable>() : null,
                 "the topmost tap target at the cluster is the cluster itself, not '" + (handler != null ? handler.name : hit.name) + "'");
             yield return Wait(1f);
-            Assert.AreEqual(2f, ARZoomState.ZoomFactor, 0.05, "Zoom Trigger Marker or Cluster: a cluster tap zooms in");
             Assert.IsNull(SelectionEventBus.CurrentPoiId, "a cluster is never the selection");
-
-            ARZoomState.SetZoom(1f, 1f, 4f);
-            yield return ApplySearch(s => s.selection.zoom.trigger = "marker");
-            yield return Wait(0.3f);
-            var again = Object.FindObjectsByType<MarkerClusterView>(FindObjectsSortMode.None).FirstOrDefault(c => c.isActiveAndEnabled);
-            if (again != null)
-            {
-                sp = Cam.WorldToScreenPoint(again.transform.position);
-                TapScreen(new Vector2(sp.x, sp.y));
-                yield return Wait(0.6f);
-                Assert.AreEqual(1f, ARZoomState.ZoomFactor, 1e-3, "Zoom Trigger Marker: a cluster tap does not zoom");
-            }
         }
     }
 }

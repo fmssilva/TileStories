@@ -4,7 +4,7 @@ TileStories/Assets/Framework/Wall/Runtime/Lines	the wall's drawn lines: one line
 TileStories/Assets/Framework/Wall/Runtime/Lines/World	the scene side of the lines: LineRenderer views in the markers' layer
 TileStories/Assets/Framework/Wall/Runtime/Panel	the wall panel: any content put on the wall beside a place (world container)
 TileStories/Assets/Framework/Wall/Runtime/Panel/World	the scene side: WorldLayer (band, rows, world.json, inert, budget), PlaceWorldGroup (a place's state, its one panel), WallPanelView, WallPanel.uss
-TileStories/Assets/Framework/Wall	the painted wall in AR: config, session, tracking, markers, selection, the zoom
+TileStories/Assets/Framework/Wall	the painted wall in AR: config, session, tracking, markers, selection
 TileStories/Assets/Framework/Wall/Dev	the wall's dev code and galleries (TileStories.DevTools by .asmref): the demo stages and preview grids (WallDemoHost), marker, cluster and orientation harnesses and scenes
 TileStories/Assets/Framework/Wall/Dev/ClusterGallery	ClusterGalleryScene.unity: the Phase A cluster gallery
 TileStories/Assets/Framework/Wall/Dev/ClusterGallery/ClusterGalleryScene.unity	grid of cluster-aggregate variants
@@ -66,17 +66,12 @@ TileStories/Assets/Framework/Wall/Runtime/Rules/TaxonomyNames.cs	what a visitor 
 TileStories/Assets/Framework/Wall/Runtime/Rules/Units	the wall's units, cm and metres: the one place a length is converted. No other conversion goes elsewhere
 TileStories/Assets/Framework/Wall/Runtime/Rules/WallLife	pure rules of Wall Life: the director, looks, triggers, the flash cap and the frame guard. No views
 TileStories/Assets/Framework/Wall/Runtime/Rules/World	pure rules of pieces on the wall and screen: who gives way, scale, panel keep and turn, edge guide, the mascot's spot
-TileStories/Assets/Framework/Wall/Runtime/Selection	the tap selection: the event bus, the highlight controller, zoom on select
+TileStories/Assets/Framework/Wall/Runtime/Selection	the tap selection: the event bus, the highlight controller
 TileStories/Assets/Framework/Wall/Runtime/Selection/SelectionEventBus.cs	the one selection state: Select (re-selecting clears, decided before any listener), Clear, SelectCluster, CurrentPoiId, ResetState, ResetStaticState (StaticState); events
-TileStories/Assets/Framework/Wall/Runtime/Selection/ZoomOnSelectController.cs	zoom-on-select: counts the visible markers within Crowd Radius of the tapped one at their true places (CountNeighbours, independent of LOD), a cluster or a crowded marker zooms in (ComputeZoomTarget, MaxZoomKeepingOnScreen), an isolated marker never; ARZoomController stays the only zoom writer
 TileStories/Assets/Framework/Wall/Runtime/Session	WallSession (loads, localises and spawns a wall, raises its lifecycle events), its dev hook and its config loader
 TileStories/Assets/Framework/Wall/Runtime/Session/Screen	the AR button's screen views: its notice or mark and the AR status panel (UI Toolkit). Its decisions go in Rules/Session
-TileStories/Assets/Framework/Wall/Runtime/Session/WallSession.cs	boots one wall (WallFolder: its folder name): load config, wait for tracking, spawn markers, apply live marker edits, expose settings to LOD/zoom; raises MarkersChanged / Spawned / MarkerLookChanged / EffectLookChanged; the running markers are the wall's own or a dev demo's (RebuildRunningMarkers)
-TileStories/Assets/Framework/Wall/Runtime/Tracking	localisation (IWallTracker, Immersal, the Editor's mock tracker), the AR wall surface and the AR zoom (controller, gestures, math, state)
-TileStories/Assets/Framework/Wall/Runtime/Tracking/ARZoomController.cs	applies zoom to the camera FOV; the only writer of zoom state; reads WallSession.ZoomSettings every frame
-TileStories/Assets/Framework/Wall/Runtime/Tracking/ARZoomGestureInput.cs	reads touch input and calls the controller; a finger that STARTED on the screen UI (ScreenUIHit, judged once per touch id) is the UI's: never a camera zoom (a card picture's pinch, a double tap on a card image)
-TileStories/Assets/Framework/Wall/Runtime/Tracking/ARZoomMath.cs	pure pinch, double-tap and step-cycle math; AnimatedZoom eases over exactly Transition (s), frame-rate independent
-TileStories/Assets/Framework/Wall/Runtime/Tracking/ARZoomState.cs	current zoom factor and the effective-distance rule it implies
+TileStories/Assets/Framework/Wall/Runtime/Session/WallSession.cs	boots one wall (WallFolder: its folder name): load config, wait for tracking, spawn markers, apply live marker edits, expose settings to LOD; raises MarkersChanged / Spawned / MarkerLookChanged / EffectLookChanged; the running markers are the wall's own or a dev demo's (RebuildRunningMarkers)
+TileStories/Assets/Framework/Wall/Runtime/Tracking	localisation (IWallTracker, Immersal, the Editor's mock tracker), the AR wall surface
 TileStories/Assets/Framework/Wall/Runtime/Tracking/DevCameraInput.cs	shared free-fly input reader (WASD/RMB-drag/Alt+LMB-drag/arrows/scroll), gated on the mouse being over the Game view; the mock tracker and both demo-grid cameras use it
 TileStories/Assets/Framework/Wall/Runtime/Tracking/ImmersalWallTracker.cs	real implementation wrapping the Immersal Localizer
 TileStories/Assets/Framework/Wall/Runtime/Tracking/IWallTracker.cs	the tracking seam: OnWallLocalised(Pose)
@@ -86,12 +81,8 @@ TileStories/Assets/Framework/Wall/Runtime/WallData/WallDataFiles.cs	Split (WallC
 TileStories/Assets/Framework/Wall/Runtime/FlatWall	the flat wall without AR (a phone without AR): its view
 TileStories/Assets/Framework/Wall/Runtime/FlatWall/World	FlatWallView: the wall's photo, its markers, an orthographic camera, pan and pinch
 TileStories/Assets/Framework/Wall/Runtime/WallLife	Wall Life: the effect director (EffectDirector) and its player over the rules
-TileStories/Assets/Framework/Wall/Runtime/Zoom	the zoom's on-screen controls
-TileStories/Assets/Framework/Wall/Runtime/Zoom/Screen	the zoom buttons: UI Toolkit view, its .uxml and .uss
-TileStories/Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.uss	button styling, UI Toolkit USS only (no web-CSS gap/border/cursor/calc: UI Toolkit drops them with an import warning)
-TileStories/Assets/Framework/Wall/Runtime/Zoom/Screen/ZoomControlView.uxml	button layout; links ZoomControlView.uss with a ui:Style element
 TileStories/Assets/Framework/Wall/Tests	the wall's tests
-TileStories/Assets/Framework/Wall/Tests/EditMode	EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, zoom math, the LivingRoom scene wiring
+TileStories/Assets/Framework/Wall/Tests/EditMode	EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, the LivingRoom scene wiring
 TileStories/Assets/Framework/Wall/Tests/EditMode/CategoryPaletteTests.cs	taxonomy resolution
 TileStories/Assets/Framework/Wall/Tests/EditMode/ClusterGroupingTests.cs	cluster grouping and prefab contract
 TileStories/Assets/Framework/Wall/Tests/EditMode/ClusterReconcileTests.cs	cluster grouping and prefab contract
@@ -103,7 +94,7 @@ TileStories/Assets/Framework/Wall/Tests/EditMode/DisplacementHysteresisTests.cs	
 TileStories/Assets/Framework/Wall/Tests/EditMode/DisplacementSettingsDefaultsTests.cs	displacement math and defaults
 TileStories/Assets/Framework/Wall/Tests/EditMode/DisplacementTieBreakStrategyTests.cs	displacement math and defaults
 TileStories/Assets/Framework/Wall/Tests/EditMode/EditorCameraLookTests.cs	mock-camera look math including roll
-TileStories/Assets/Framework/Wall/Tests/EditMode/LivingRoomSceneWiringTests.cs	on the WallSession object, and ARZoomController / ARZoomGestureInput / ZoomControlView wired to it
+TileStories/Assets/Framework/Wall/Tests/EditMode/LivingRoomSceneWiringTests.cs	on the WallSession object; no camera-zoom rig left in the scene
 TileStories/Assets/Framework/Wall/Tests/EditMode/LODControllerTests.cs	LOD logic and authoring
 TileStories/Assets/Framework/Wall/Tests/EditMode/LodStatsTests.cs	LodStats counts every outcome once (clusters, capped clusters, culled), the readout's wording, DemoFieldStage's pure Editor/device placement rules
 TileStories/Assets/Framework/Wall/Tests/EditMode/MarkerHierarchyResolverTests.cs	MarkerHierarchyResolver: each configured level's style, label style resolution and StyleOf clamping
@@ -114,9 +105,7 @@ TileStories/Assets/Framework/Wall/Tests/EditMode/MarkerVisualResolverTests.cs	pc
 TileStories/Assets/Framework/Wall/Tests/EditMode/MarkerVisualsParserTests.cs	taxonomy resolution
 TileStories/Assets/Framework/Wall/Tests/EditMode/StatusRampTests.cs	taxonomy resolution
 TileStories/Assets/Framework/Wall/Tests/EditMode/WallAxisRuleTests.cs	Pure: a wall along world x / at an angle / along z all resolve right by the minimap's convention whatever the input order, height never counts
-TileStories/Assets/Framework/Wall/Tests/EditMode/ZoomControlViewEditModeTests.cs	assorted contracts
 TileStories/Assets/Framework/Wall/Tests/PlayMode	PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
-TileStories/Assets/Framework/Wall/Tests/PlayMode/ARZoomRoutingTests.cs	zoom routing and real FOV change
 TileStories/Assets/Framework/Wall/Tests/PlayMode/ClusterGalleryTests.cs	Phase A gallery assertions, driven by the same definition lists as the harnesses
 TileStories/Assets/Framework/Wall/Tests/PlayMode/ClusterReconcilePlayModeTests.cs	the real LOD pipeline end to end
 TileStories/Assets/Framework/Wall/Tests/PlayMode/DisplacementGalleryTests.cs	Phase A gallery assertions, driven by the same definition lists as the harnesses

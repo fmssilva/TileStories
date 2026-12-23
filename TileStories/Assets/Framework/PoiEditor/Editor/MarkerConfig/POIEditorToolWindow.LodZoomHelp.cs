@@ -1,14 +1,10 @@
 // POIEditorToolWindow.LodZoomHelp.cs
-//
+// 
 // Partial: every text of the LOD and Zoom sections -- option arrays, (i) help bodies and the three
-// Scene / Playmode / Device Test guides of each (_5.1_Editor_Tab.md, "Domain Manual Tests"). Every
-// text is ASCII, app-agnostic and names Editor Tab controls only (LodZoomHelpTextTests pins it).
-
 namespace TileStories.Editor
 {
     public partial class POIEditorToolWindow
     {
-        // ---- option arrays (saved value / what the developer reads) ----
 
         private static readonly string[] DensityModeOptions = { "none", "select_hide", "cluster", "shrink_and_fade", "hybrid" };
         private static readonly string[] DensityModeLabels = { "None", "Select & Hide", "Cluster", "Shrink & Fade", "Hybrid" };
@@ -16,8 +12,6 @@ namespace TileStories.Editor
         private static readonly string[] ClusterIconLabels = { "Pie & Count", "Dominant Category", "Count Only" };
         private static readonly string[] ClusterBandSourceOptions = { "centroid", "nearest_member", "farthest_member" };
         private static readonly string[] ClusterBandSourceLabels = { "Centroid", "Nearest Member", "Farthest Member" };
-
-        // ---- LOD (i) help ----
 
         private static readonly string LodEnabledHelp =
             "Level of detail: while the visitor moves, decides how many markers show and how prominently, from each marker's " +
@@ -27,7 +21,7 @@ namespace TileStories.Editor
 
         private static readonly string LodBandsHelp =
             "Distance bands, from near to far. A marker belongs to the first row whose 'Up to (m)' is larger than its distance " +
-            "(real distance divided by the current zoom, so zooming in counts as walking closer).\n\n" +
+            "(the real distance from the camera).\n\n" +
             "Max markers: how many markers (a cluster counts as one) the band shows; the lowest Hierarchy Levels go first. " +
             "-1 = all.\n\n" +
             "Give the last row a large 'Up to (m)' (for example 9999) so it catches everything farther away.\n\n" +
@@ -109,8 +103,6 @@ namespace TileStories.Editor
             "Culling Margin: degrees added around the camera's view for Frustum Culling only, so a marker just outside the screen edge is " +
             "already decided (and fading in) when it comes into view.";
 
-        // ---- LOD demo field (i) help ----
-
         private static readonly string DemoFieldHelp =
             "Developer only. In Play Mode, replaces the wall's POIs with generated markers: the numbers per Hierarchy Level " +
             "you choose below, scattered through a box that reaches through several Distance Bands, plus one dense clump. " +
@@ -139,49 +131,12 @@ namespace TileStories.Editor
         private static readonly string LodReadoutHelp =
             "In Play Mode, what LOD decided in its last evaluation, updated as you move: how many markers show, how many " +
             "are smaller and fainter (Shrink Floor), how many each rule hid (crowding, a band's Max markers, out of view), " +
-            "the clusters and how many markers they hold, the current zoom, and for each Distance Band how many of its " +
+            "the clusters and how many markers they hold, and for each Distance Band how many of its " +
             "markers show. Change a setting and watch the numbers answer. Works with the wall's own POIs and with the LOD " +
             "demo field.";
 
         private static readonly string DemoFieldReshuffleHelp =
             "Same settings = same field every time. Reshuffle scatters the markers differently.";
-
-        // ---- Zoom (i) help ----
-
-        private static readonly string ZoomEnabledHelp =
-            "Lets the visitor zoom the camera view in and out (pinch, double-tap, on-screen buttons). The markers zoom with the " +
-            "view, and zooming in counts as walking closer for the LOD Distance Bands, so more markers appear. Off: the view " +
-            "always stays at 1x.";
-
-        private static readonly string ZoomMinHelp =
-            "Smallest zoom. 1 = the camera's own view. Never set it below 1.";
-
-        private static readonly string ZoomMaxHelp =
-            "Largest zoom; nothing zooms further. Beyond about 5x the camera image gets blurry on most phones, and LOD treats " +
-            "the visitor as very close, so almost every marker shows.";
-
-        private static readonly string ZoomTapStepHelp =
-            "How much one double-tap zooms in (1.5 = one and a half times the current zoom).";
-
-        private static readonly string ZoomTapLevelsHelp =
-            "How many double-taps zoom in before the next one returns to 1x. 2 = zoom, zoom again, then back to 1x.";
-
-        private static readonly string ZoomTransitionHelp =
-            "Seconds a double-tap or button zoom takes to animate. A pinch follows the fingers directly and never animates.";
-
-        private static readonly string ZoomControlsHelp =
-            "Zoom Controls: what the screen shows for zoom; pinch and double tap work in every choice. None + pill (default): nothing at 1x, a small " +
-            "\"2x\" pill at the bottom right while zoomed (tap = back to 1x). One corner button: one small button there (tap = back " +
-            "to 1x, or one step in). Column: zoom in, back to 1x and zoom out buttons at the side; panels on the wall keep clear of " +
-            "it. Hidden while Enable Zoom is off.";
-
-        private static readonly string ZoomDoubleTapWindowHelp =
-            "Seconds within which the second tap must follow the first to count as a double-tap.";
-
-        private static readonly string ZoomDoubleTapMoveToleranceHelp =
-            "Tap Tolerance: how far, in pixels, the second tap may land from the first and still count as a double-tap rather than a drag.";
-
-        // ---- LOD Test guides ----
 
         private static readonly string LodSceneTestGuide =
             "SETUP\n" +
@@ -223,8 +178,6 @@ namespace TileStories.Editor
             "- Set Fade (s) to 1: every hide, show and shrink animates slowly. 0: instant.\n" +
             "- Untick Frustum Culling: nothing visible changes, it only saves work.\n" +
             "- Untick Enable LOD: every marker comes back at full size.\n\n" +
-            "ZOOM\n" +
-            "- Stand far from the field and zoom in (see the Zoom section's Test): more markers appear.\n\n" +
             "- Test Runner: run EditMode and PlayMode, zero failures.";
 
         private static readonly string LodDeviceTestGuide =
@@ -244,42 +197,5 @@ namespace TileStories.Editor
             "- A cluster is easy to tap and never covers most of the screen; it matches the markers' size on the wall.\n\n" +
             "TRANSITIONS & PERFORMANCE\n" +
             "- Walk for a few minutes: no stutter, the phone does not get hot. If it does, raise Evaluation Interval (s).";
-
-        // ---- Zoom Test guides ----
-
-        private static readonly string ZoomSceneTestGuide =
-            "SETUP\n" +
-            "- Zoom changes the running camera, so the Scene view never zooms.\n\n" +
-            "ZOOM RANGE\n" +
-            "- Not possible in Scene test, use Play Mode.\n\n" +
-            "GESTURES & BUTTONS\n" +
-            "- Not possible in Scene test, use Play Mode.";
-
-        private static readonly string ZoomPlaymodeTestGuide =
-            "SETUP\n" +
-            "- Click Save All to JSON, open the wall scene and press Play.\n" +
-            "- LIVE: every Zoom edit takes effect while Play Mode runs. Save All to JSON keeps it.\n" +
-            "- The Editor has no touch: pinch and double-tap need a phone. The on-screen buttons work with the mouse.\n\n" +
-            "ZOOM RANGE\n" +
-            "- Click the zoom in button until it stops: that is Max Zoom. Lower Max Zoom: the view zooms back out to it.\n" +
-            "- With LOD > Test > Add LOD demo field on, stand far away and zoom in: more markers appear.\n\n" +
-            "GESTURES & BUTTONS\n" +
-            "- Set Transition (s) to 1: button zooms animate slowly.\n" +
-            "- Untick Show On-Screen Buttons: the buttons disappear. Untick Enable Zoom: the view returns to 1x and the " +
-            "buttons disappear.";
-
-        private static readonly string ZoomDeviceTestGuide =
-            "SETUP\n" +
-            "- Phone: USB debugging on. Wi-Fi: adb pair <ip>:<port> with the pairing code, then adb connect <ip>:<port> " +
-            "(or npx adb-qr-connect).\n" +
-            "- Save All to JSON, then File > Build And Run.\n" +
-            "- Logs: adb logcat -c, then adb logcat -s Unity > __logcat.txt, and read the file.\n\n" +
-            "ZOOM RANGE\n" +
-            "- Pinch out: the camera image AND the markers zoom together, and stop at Max Zoom. Pinch in: back to Min Zoom.\n" +
-            "- Check the camera image stays sharp enough at Max Zoom on this phone.\n\n" +
-            "GESTURES & BUTTONS\n" +
-            "- Double-tap: zooms by Double-Tap Step, Double-Tap Levels times, then back to 1x.\n" +
-            "- Two slow taps or a small drag must NOT zoom (Double-Tap Window, Tap Tolerance).\n" +
-            "- The on-screen buttons sit clear of the notch and the home bar and are easy to tap.";
     }
 }

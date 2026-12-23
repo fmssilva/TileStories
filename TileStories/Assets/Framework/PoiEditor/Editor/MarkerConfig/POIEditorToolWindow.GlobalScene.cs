@@ -1,3 +1,4 @@
+// POIEditorToolWindow partial: the Global Scene tab's sections
 using System;
 using System.Collections.Generic;
 using UnityEditor;
@@ -8,29 +9,23 @@ namespace TileStories.Editor
 {
     public partial class POIEditorToolWindow
     {
-        // Tab 2 Marker Config's parts (EditorIndex.json), each today's section as it is, collapsed; the outline places them
 
-        // 2.1 Categories: the Category Symbols table
         [EditorPart("cat:table")]
         private void DrawMarkerPart() =>
             _showGlobalMarker = DrawFramedFoldout(ref _showGlobalMarker, DrawMarkerGlobalSection, "Marker", MarkerSectionColor);
 
-        // 2.2 Hierarchy levels
         [EditorPart("g:6")]
         private void DrawHierarchyPart() =>
             _showGlobalHierarchy = DrawFramedFoldout(ref _showGlobalHierarchy, DrawGlobalHierarchySection, "Hierarchy Levels", HierarchySectionColor);
 
-        // 2.3 Labels and tags: the wall's label typography
         [EditorPart("g:0")]
         private void DrawLabelsAndFontsPart() =>
             _showGlobalLabelsAndFonts = DrawFramedFoldout(ref _showGlobalLabelsAndFonts, DrawGlobalLabelsAndFontsSection, "Labels, Text & Fonts", LabelsAndFontsSectionColor);
 
-        // 2.4 Markers > Marker looks: the marker effects
         [EditorPart("mk:looks")]
         private void DrawEffectsPart() =>
             _showGlobalEffects = DrawFramedFoldout(ref _showGlobalEffects, DrawGlobalEffectsSection, "Effects", EffectsSectionColor);
 
-        // 2.4 Markers > Condition: the badge and the outline (one scale in the index)
         [EditorPart("cond:table")]
         private void DrawConditionPart()
         {
@@ -39,7 +34,6 @@ namespace TileStories.Editor
             _showGlobalOutline = DrawFramedFoldout(ref _showGlobalOutline, DrawGlobalOutlineSection, "Outline", OutlineSectionColor);
         }
 
-        // 2.5 Orientation, LOD, zoom, displacement
         [EditorPart("g:2")]
         private void DrawOrientationPart() =>
             _showGlobalOrientation = DrawFramedFoldout(ref _showGlobalOrientation, DrawGlobalOrientationSection, "Orientation", OrientationSectionColor);
@@ -48,24 +42,16 @@ namespace TileStories.Editor
         private void DrawLodPart() =>
             _showGlobalLod = DrawFramedFoldout(ref _showGlobalLod, DrawGlobalLodSection, "LOD", LodSectionColor);
 
-        [EditorPart("g:8")]
-        private void DrawZoomPart() =>
-            _showGlobalZoom = DrawFramedFoldout(ref _showGlobalZoom, DrawGlobalZoomSection, "Zoom", ZoomSectionColor);
-
         [EditorPart("g:9")]
         private void DrawDisplacementPart() =>
             _showGlobalDisplacement = DrawFramedFoldout(ref _showGlobalDisplacement, DrawGlobalDisplacementSection, "Displacement", DisplacementSectionColor);
 
-        // 2.6 Select, filter and search
         [EditorPart("g:10")]
         private void DrawSearchFilterPart() =>
             _showGlobalSearchFilter = DrawFramedFoldout(ref _showGlobalSearchFilter, DrawGlobalSearchFilterSection, "Select, Filter & Search", SearchFilterSectionColor);
 
         private readonly TestGuideState _hierarchyTest = new TestGuideState();
 
-        // Test seam: reports each table checkbox's (and the row's trash button's, column "delete") drawn rect (column name, row index) on Repaint.
-        // Null in production, so zero cost -- same idea as DrawSymbolTable's captureFirstRowRects.
-        // Lets HierarchyTableClickTests click the REAL checkbox where the developer sees it.
         internal static Action<string, int, Rect> HierarchyCheckboxRectProbe;
 
         private static void ReportCheckboxRect(string column, int row, Rect rect)
@@ -94,34 +80,21 @@ namespace TileStories.Editor
                 EditorGUILayout.HelpBox("No hierarchy levels defined. Add at least one row to enable hierarchy-based marker sizing.", MessageType.Info);
             }
 
-            // Column widths, shared by the header and every data row so they cannot drift
-            // (_5.1_Editor_Tab.md "Tables"). Groups are separated by TableGapBetweenGroups, siblings
-            // inside a group by TableGapWithinGroup; each group's (i) help button lives ONCE in the
-            // header at the group's right edge. PulseW/RotateW are generous on purpose: a CalcSize
-            // taken outside a real OnGUI pass clipped the titles, so they wait for a real capture.
             const float NameW = 140f, PriorityW = 75f, DetailsW = 26f, LabelStyleW = 26f, SizeW = 88f, ShowLabelW = 130f,
                 RippleW = 110f, HaloW = 110f, PulseW = 70f, RotateW = 100f, DelayW = 80f, DurationW = 80f,
                 FacingW = 175f, HelpBtnW = 22f, CheckboxGlyphW = 17f;
 
-            // Header row: every column gets a title here, so the row controls draw GUIContent.none
-            // instead of repeating it on every row.
             bool outlineEnabled = !string.Equals(_config.marker_outline_mode, "none", StringComparison.OrdinalIgnoreCase);
             if (count > 0)
             {
                 using (new TableRowScope())
                 {
-                    // Group: Hierarchy Level Name + Priority + Details. The name identifies the LEVEL
-                    // (the per-POI dropdown shows it); it is never a marker's on-wall text, which is
-                    // always the POI's own name. The Details column's header cell IS the group's help
-                    // button. Adjacent manual Rects, because miniBoldLabel's built-in margin showed as
-                    // a gap between two GUILayout labels.
                     Rect nameRect = GUILayoutUtility.GetRect(NameW + PriorityW, EditorGUIUtility.singleLineHeight, GUILayout.Width(NameW + PriorityW));
                     Rect priorityRect = new Rect(nameRect.x + NameW, nameRect.y, PriorityW, nameRect.height);
                     nameRect.width = NameW;
                     EditorGUI.LabelField(nameRect, "Hierarchy Level Name", EditorStyles.miniBoldLabel);
                     EditorGUI.LabelField(priorityRect, "Priority", EditorStyles.miniBoldLabel);
                     GUILayout.Space(TableGapWithinGroup);
-                    // Sized like the Details button below it, not HelpBtnW, so the two line up.
                     HelpInfoButton.Draw("Hierarchy Level Name, Priority, Details",
                         "HIERARCHY LEVEL NAME: identifies this level for humans -- shown in the 'which hierarchy " +
                         "level' dropdown on every POI. This is NOT the text that appears under any marker on the " +
@@ -134,14 +107,10 @@ namespace TileStories.Editor
 
                     GUILayout.Space(TableGapBetweenGroups);
 
-                    // Group: Marker Size (no help button: a centimetre value is self-explanatory).
                     EditorGUILayout.LabelField("Marker Size (cm)", EditorStyles.miniBoldLabel, GUILayout.Width(SizeW));
 
                     GUILayout.Space(TableGapBetweenGroups);
 
-                    // Group: Marker Label -- Show Marker Label? + the "Aa" Marker Label Style button.
-                    // Manual Rect title (same margin reason as above); the help button is sized like
-                    // the Aa button beneath it.
                     Rect showLabelRect = GUILayoutUtility.GetRect(ShowLabelW, EditorGUIUtility.singleLineHeight, GUILayout.Width(ShowLabelW));
                     EditorGUI.LabelField(showLabelRect, "Show Marker Label?", EditorStyles.miniBoldLabel);
                     GUILayout.Space(TableGapWithinGroup);
@@ -158,34 +127,24 @@ namespace TileStories.Editor
 
                     GUILayout.Space(TableGapBetweenGroups);
 
-                    // Group: Effects (Ripple / Halo / Pulse), titles centred over their columns.
-                    // Ripple + Halo are adjacent Rects, mirrored exactly in the data row so both
-                    // rows consume the same width and nothing to their right drifts.
                     Rect rippleHeaderRect = GUILayoutUtility.GetRect(RippleW + HaloW, EditorGUIUtility.singleLineHeight, GUILayout.Width(RippleW + HaloW));
                     Rect haloHeaderRect = new Rect(rippleHeaderRect.x + RippleW, rippleHeaderRect.y, HaloW, rippleHeaderRect.height);
                     rippleHeaderRect.width = RippleW;
                     EditorGUI.LabelField(rippleHeaderRect, "Ripple", CenteredMiniBoldLabel);
                     EditorGUI.LabelField(haloHeaderRect, "Halo", CenteredMiniBoldLabel);
                     GUILayout.Space(TableGapWithinGroup);
-                    // Rect-based: EditorGUILayout.LabelField's style margin shifted every later group.
                     Rect pulseHeaderRect = GUILayoutUtility.GetRect(PulseW, EditorGUIUtility.singleLineHeight, GUILayout.Width(PulseW));
                     EditorGUI.LabelField(pulseHeaderRect, "Pulse", CenteredMiniBoldLabel);
 
                     GUILayout.Space(TableGapBetweenGroups);
 
-                    // Group: Outline spin -- only meaningful (and only shown) while the wall's
-                    // Outline section is enabled; hidden entirely, header included, when it is off.
                     if (outlineEnabled)
                     {
-                        // Centred over its checkbox column, Rect-based like Pulse.
                         Rect spinHeaderRect = GUILayoutUtility.GetRect(RotateW, EditorGUIUtility.singleLineHeight, GUILayout.Width(RotateW));
                         EditorGUI.LabelField(spinHeaderRect, "Spin Ring", CenteredMiniBoldLabel);
                         GUILayout.Space(TableGapBetweenGroups);
                     }
 
-                    // Group: Reveal timing. One title spanning Delay + Duration; the help button sits
-                    // INSIDE the title's rightmost HelpBtnW px (an appended button would add width
-                    // the data row never spends and push Facing Override off its column).
                     Rect revealHeaderRect = GUILayoutUtility.GetRect(DelayW + DurationW, EditorGUIUtility.singleLineHeight, GUILayout.Width(DelayW + DurationW));
                     EditorGUI.LabelField(revealHeaderRect, "Reveal Timing (s)", EditorStyles.miniBoldLabel);
                     Rect revealHelpRect = new Rect(revealHeaderRect.xMax - HelpBtnW, revealHeaderRect.y, HelpBtnW, revealHeaderRect.height);
@@ -196,7 +155,6 @@ namespace TileStories.Editor
 
                     GUILayout.Space(TableGapBetweenGroups);
 
-                    // Group: Facing override
                     EditorGUILayout.LabelField("Facing Override", EditorStyles.miniBoldLabel, GUILayout.Width(FacingW));
                     HelpInfoButton.Draw("Facing Override",
                         "Overrides the wall's own Facing Options mode (Global Scene > Orientation) for POIs at this " +
@@ -206,12 +164,11 @@ namespace TileStories.Editor
 
                     GUILayout.Space(TableGapBetweenGroups);
 
-                    // Group: Search Keywords
                     EditorGUILayout.LabelField("Search Keywords", EditorStyles.miniBoldLabel);
                     HelpInfoButton.Draw("Search Keywords", HierarchySearchKeywordsHelp, HelpBtnW);
 
                     GUILayout.Space(TableGapBeforeDelete);
-                    EditorGUILayout.LabelField("", GUILayout.Width(26f)); // Remove (trash)
+                    EditorGUILayout.LabelField("", GUILayout.Width(26f));
                     GUILayout.Space(AddButtonRowRightMargin);
                 }
             }
@@ -221,15 +178,12 @@ namespace TileStories.Editor
                 var entry = _config.hierarchy_levels[i] ?? new HierarchyLevelEntry();
                 using (new TableRowScope())
                 {
-                    // Group: Hierarchy Level Name + Priority + Details, adjacent Rects like the header.
                     Rect nameFieldRect = GUILayoutUtility.GetRect(NameW + PriorityW, EditorGUIUtility.singleLineHeight, GUILayout.Width(NameW + PriorityW));
                     Rect priorityFieldRect = new Rect(nameFieldRect.x + NameW, nameFieldRect.y, PriorityW, nameFieldRect.height);
                     nameFieldRect.width = NameW;
                     entry.level_name = EditorGUI.TextField(nameFieldRect, entry.level_name);
-                    entry.priority = Mathf.Max(1, EditorGUI.IntField(priorityFieldRect, entry.priority)); // whole numbers >= 1 (0 used to mean 'unset')
+                    entry.priority = Mathf.Max(1, EditorGUI.IntField(priorityFieldRect, entry.priority));
                     GUILayout.Space(TableGapWithinGroup);
-                    // Details: EntryDetailsPopup (a free-text note). Raw GetRect + GUI.Button so no
-                    // style margin shifts it off the header's help button above.
                     Rect detailsBtnRect = GUILayoutUtility.GetRect(DetailsW, 22f, GUILayout.Width(DetailsW), GUILayout.Height(22f));
                     if (GUI.Button(detailsBtnRect, DetailsIcon))
                         EditorPopup.ShowAt(CreateDetailsPopup(
@@ -237,8 +191,6 @@ namespace TileStories.Editor
 
                     GUILayout.Space(TableGapBetweenGroups);
 
-                    // Group: Marker Size -- a soft warning icon, not a clamp (a large mural marker may
-                    // legitimately need a value outside 0.5-100cm).
                     using (new EditorGUILayout.HorizontalScope(GUILayout.Width(SizeW)))
                     {
                         GUILayout.FlexibleSpace();
@@ -254,17 +206,11 @@ namespace TileStories.Editor
 
                     GUILayout.Space(TableGapBetweenGroups);
 
-                    // Group: Marker Label -- checkbox centred under its title via a centred Rect.
                     Rect showLabelCellRect = GUILayoutUtility.GetRect(ShowLabelW, EditorGUIUtility.singleLineHeight, GUILayout.Width(ShowLabelW));
                     Rect showLabelCheckRect = new Rect(showLabelCellRect.x + (ShowLabelW - CheckboxGlyphW) / 2f, showLabelCellRect.y, CheckboxGlyphW, showLabelCellRect.height);
                     ReportCheckboxRect("show_label", i, showLabelCheckRect);
                     entry.show_label = EditorGUI.Toggle(showLabelCheckRect, entry.show_label);
                     GUILayout.Space(TableGapWithinGroup);
-                    // "Aa": opens this level's Marker Label Style window (functional config, its own
-                    // component -- not EntryDetailsPopup's free-text note). Same zero-margin raw
-                    // GetRect + GUI.Button as Details above, so it lines up under the header's help
-                    // button. Bold when the level overrides the wall default, so the table shows at a
-                    // glance which levels have their own label style.
                     var labelStyleContent = new GUIContent("Aa", entry.override_label_style
                         ? "Marker Label Style: this level uses its own gap/font size/font"
                         : "Marker Label Style: this level follows the wall default");
@@ -275,17 +221,12 @@ namespace TileStories.Editor
 
                     GUILayout.Space(TableGapBetweenGroups);
 
-                    // Group: Effects. Only effects ticked in Global Scene > Effects are offered; a
-                    // value pointing at a disabled effect stays visible as "(disabled)" so nothing is
-                    // silently lost. Ripple + Halo are adjacent Rects mirroring the header.
                     Rect rippleBodyRect = GUILayoutUtility.GetRect(RippleW + HaloW, EditorGUIUtility.singleLineHeight, GUILayout.Width(RippleW + HaloW));
                     Rect haloBodyRect = new Rect(rippleBodyRect.x + RippleW, rippleBodyRect.y, HaloW, rippleBodyRect.height);
                     rippleBodyRect.width = RippleW;
                     entry.ripple_effect = DrawEffectOptionPopup(rippleBodyRect, entry.ripple_effect, RippleEffectOptions, RippleEffectLabels);
                     entry.halo_effect = DrawEffectOptionPopup(haloBodyRect, entry.halo_effect, HaloEffectOptions, HaloEffectLabels);
                     GUILayout.Space(TableGapWithinGroup);
-                    // Centered under its title via a manually centered Rect -- a FlexibleSpace-padded
-                    // HorizontalScope let the toggle style's own margin nudge the glyph off-centre.
                     Rect pulseCellRect = GUILayoutUtility.GetRect(PulseW, EditorGUIUtility.singleLineHeight, GUILayout.Width(PulseW));
                     Rect pulseCheckRect = new Rect(pulseCellRect.x + (PulseW - CheckboxGlyphW) / 2f, pulseCellRect.y, CheckboxGlyphW, pulseCellRect.height);
                     ReportCheckboxRect("pulse", i, pulseCheckRect);
@@ -294,8 +235,6 @@ namespace TileStories.Editor
 
                     GUILayout.Space(TableGapBetweenGroups);
 
-                    // Group: Outline spin -- outline-gated, hidden entirely (row and header) when off.
-                    // Centred under its title like Pulse.
                     if (outlineEnabled)
                     {
                         Rect spinCellRect = GUILayoutUtility.GetRect(RotateW, EditorGUIUtility.singleLineHeight, GUILayout.Width(RotateW));
@@ -305,8 +244,6 @@ namespace TileStories.Editor
                         GUILayout.Space(TableGapBetweenGroups);
                     }
 
-                    // Group: Reveal timing -- Delay and Duration as adjacent Rects under the one
-                    // spanning title (TableRowScope keeps IndentedRect from opening a gap between them).
                     Rect delayRect = GUILayoutUtility.GetRect(DelayW + DurationW, EditorGUIUtility.singleLineHeight, GUILayout.Width(DelayW + DurationW));
                     Rect durationRect = new Rect(delayRect.x + DelayW, delayRect.y, DurationW, delayRect.height);
                     delayRect.width = DelayW;
@@ -315,7 +252,6 @@ namespace TileStories.Editor
 
                     GUILayout.Space(TableGapBetweenGroups);
 
-                    // Group: Facing Override (_2.1_Marker_Orientation.md section 4.3). "" = inherit.
                     int facingIdx = Array.IndexOf(FacingModeOverrideOptions, entry.facing_mode_override ?? "");
                     if (facingIdx < 0) facingIdx = 0;
                     facingIdx = EditorGUILayout.Popup(GUIContent.none, facingIdx, FacingModeOverrideLabels, GUILayout.Width(FacingW));
@@ -323,27 +259,18 @@ namespace TileStories.Editor
 
                     GUILayout.Space(TableGapBetweenGroups);
 
-                    // Group: Search Keywords -- extra index terms every POI at this level is
-                    // automatically indexed with (_2.6_Select_Filter_Search.md section 6). Same
-                    // shared cell every other taxonomy table's Search Keywords column uses.
                     entry.search_keywords = DrawKeywordListField(entry.search_keywords, GUILayout.ExpandWidth(true));
 
                     GUILayout.Space(TableGapBeforeDelete);
 
-                    // Remove (trash button)
                     string entryDisplayName = EditorNames.Level(entry);
                     bool deleteHierarchyClicked = DeleteButton.DrawLayout($"Delete hierarchy level: {entryDisplayName}");
                     ReportCheckboxRect("delete", i, GUILayoutUtility.GetLastRect());
 
-                    // Right-edge scrollbar clearance (_5.1_Editor_Tab.md "Row Indentation &
-                    // Spacing"): this table builds its own row layout instead of going
-                    // through DrawEditorRow, so this needs restating by hand.
                     GUILayout.Space(AddButtonRowRightMargin);
 
                     if (deleteHierarchyClicked)
                     {
-                        // Same rule as outline levels: the row key is identity, so a
-                        // delete that orphans POIs asks first. Nothing to propagate.
                         if (IdentityDeleteGuard.Confirm("Hierarchy level", entryDisplayName, CountPoisUsingHierarchyLevel(entry.key)))
                         {
                             _config.hierarchy_levels.RemoveAt(i);
@@ -358,9 +285,6 @@ namespace TileStories.Editor
             }
 
             EditorGUILayout.Space(4f);
-            // No cap on hierarchy rows -- developers may add as many as needed.
-            // Rendered as a shared editor row: transparent indent spacer + width
-            // capped to max(MinRowWidth, min(visible panel, MaxRowWidth)).
             DrawEditorRow(out float rowWidth, out _);
             if (GUILayout.Button("+ Add hierarchy level", GUILayout.Width(rowWidth), GUILayout.ExpandWidth(false)))
             {
@@ -384,14 +308,6 @@ namespace TileStories.Editor
             DrawDomainTestSubSection(_hierarchyTest, HierarchySceneTestGuide, HierarchyPlaymodeTestGuide, HierarchyDeviceTestGuide, DrawHierarchyPreviewSwitch);
         }
 
-        // "Add Hierarchy demo grid": the SAME Play-Mode preview switch Effects > Test calls "Add
-        // effects demo grid" (effect_defaults.preview, built by EffectsPreviewSpawner from
-        // WallSession) -- one underlying switch, surfaced from both sections since its second block
-        // (one cell per hierarchy level, using that level's real size/effects/reveal timing) is
-        // exactly this domain's own live preview. Not a second spawner: per 20-code-quality.md
-        // ("prove it isn't already built before you build it"), duplicating the grid/camera/focus
-        // machinery here would fork behaviour that already exists and is already tested
-        // (EffectsPreviewSpawnerTests, EffectsPreviewRenderTests).
         private void DrawHierarchyPreviewSwitch()
         {
             var preview = _config.effect_defaults.preview;

@@ -1,4 +1,4 @@
-// The card's five states (WP-110) on the real LivingRoom scene, through real taps.
+// The card's five states (WP-110) on LivingRoom, by real taps
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -16,10 +16,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // On tap > About -> Half (X · Screen|Wall with none chosen · Down); Screen -> Full (Screen chosen); Down -> Half; Wall -> Tablet + Mini
-    // (the card's blocks in a wall panel, the Mini: X · name · Up); Up -> Half; Down -> Mini only; Up -> Half; X -> closed. On tap > Guide ->
-    // Tablet + Mini with the guide's face (-10 s left of its capsule, WP-108). Each control is tapped for real, on the flat wall, phone portrait.
-    // Prints: TestEvidence/Card/CardFlow_<state>_<style>_<mode>.png (the design review copies them to u_dc1/).
     [Category("AppShell")]
     public class CardFlowSceneTests : SearchSceneFixture
     {
@@ -48,7 +44,6 @@ namespace TileStories.Tests
             Assert.Greater(e.worldBound.height, 0f, e.name + ": on the screen");
             yield return CardTestInput.Tap(e.panel, e.worldBound.center);
             yield return Frames(4);
-            // - a sheet opening out of its button (U-FX3) plays to its end before the next tap
             yield return CardTestInput.EffectsDone();
         }
 
@@ -70,8 +65,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // The place's marker brought to the screen's lower middle (On tap and the tablet open above it). Zoom-on-select may zoom and
-        // re-frame the flat wall when a crowded place's card opens: a step that needs the place in view brings it back first (Reframe)
         private MarkerView Anchor(string poiId)
         {
             var m = Marker(poiId);
@@ -81,17 +74,14 @@ namespace TileStories.Tests
             return m;
         }
 
-        // The flat wall at `zoom` (its seen width is the visitor's distance: WallPanelFrame), the place back at the lower middle
         private IEnumerator Reframe(string poiId, float zoom = 2f)
         {
-            ARZoomState.SetZoom(zoom, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(zoom);
             yield return Frames(4);
             Anchor(poiId);
             yield return Frames(4);
         }
 
-        // The tablet is the real 60 cm (class "panel", 20-60 % of the screen): at the rig's 2x the flat wall reads as ~3.6 m away and it rests
-        // at its 20 % floor; its prints stand at about the reading distance (WP-40, ~1.1 m): 6x
         private const float TabletZoom = 6f;
 
         private TsMini Mini => Card.Mini.Mini;
@@ -113,7 +103,7 @@ namespace TileStories.Tests
         public IEnumerator TheFiveStates_ByRealTaps_InTheFourLooks()
         {
             yield return FlatWall();
-            ARZoomState.SetZoom(2f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
             yield return Frames(4);
             var anchor = Anchor("painting");
             yield return Frames(3);
@@ -129,7 +119,7 @@ namespace TileStories.Tests
                 Assert.IsTrue(OnTapHost.Tap(Session, anchor.PoiId), "On tap opened");
                 yield return new WaitForSecondsRealtime(0.8f);
                 yield return Print("ontap" + look);
-                Debug.Log("[CardFlow] ontap cam " + Cam.transform.position + " zoom " + ARZoomState.ZoomFactor + " marker px " + Cam.WorldToScreenPoint(anchor.transform.position) + " ontap seen " + OnTap.Panel.AnchorSeen + " dist " + OnTap.Panel.DistanceM.ToString("F2") + " scale " + OnTap.Panel.Scale.ToString("F2"));
+                Debug.Log("[CardFlow] ontap cam " + Cam.transform.position + " marker px " + Cam.WorldToScreenPoint(anchor.transform.position) + " ontap seen " + OnTap.Panel.AnchorSeen + " dist " + OnTap.Panel.DistanceM.ToString("F2") + " scale " + OnTap.Panel.Scale.ToString("F2"));
                 yield return FingerOn(OnTap.Panel.Document, OnTap.View.Button(CardActions.Card));
                 yield return Frames(6);
                 AssertAt(CardFlowRule.Place.Half, "On tap > About -> Half");
@@ -139,22 +129,15 @@ namespace TileStories.Tests
                 Assert.IsNull(Card.Sheet.Root.Q("poi-card-grabber"), "WP-112: no drag handle bar");
                 Assert.IsNull(Card.Sheet.Root.Q("poi-card-settings"), "WP-113: no settings button on the card");
                 Assert.Less(Header.Root.worldBound.yMin - Card.Sheet.Root.worldBound.yMin, 8f, "WP-112: the header row close to the sheet's top");
-                Debug.Log("[CardFlow] zoom at Half " + ARZoomState.ZoomFactor + " cam " + Cam.transform.position + " marker px " + Cam.WorldToScreenPoint(anchor.transform.position));
+                Debug.Log("[CardFlow] at Half: cam " + Cam.transform.position + " marker px " + Cam.WorldToScreenPoint(anchor.transform.position));
                 yield return Print("half" + look);
-                // - Half -> Full by the sheet's own rise (MD-284: the head's one disc goes to the wall)
                 Card.Sheet.SetStop(SheetStopRule.Stop.Full);
                 yield return Frames(10);
                 AssertAt(CardFlowRule.Place.Full, "Half -> Full");
-                // - no ghost zoom pill through the Full card (U-WC4): the pill hides under it (shown only while zoomed)
-                var zoomView = Object.FindFirstObjectByType<ZoomControlView>();
-                Debug.Log("[CardFlow] full: zoom " + ARZoomState.ZoomFactor + " pill " + zoomView?.Pill?.resolvedStyle.display + " " + zoomView?.Pill?.resolvedStyle.visibility);
-                if (zoomView != null && zoomView.Pill.resolvedStyle.display == DisplayStyle.Flex)
-                    Assert.IsNull(ScreenFrame.RectOf(zoomView.Pill), "no zoom pill through the Full card");
                 if (Card.Sheet.Slots.Bar?.Drawing != null) Assert.AreEqual(DisplayStyle.Flex, Card.Sheet.Slots.Bar.Root.resolvedStyle.display, "WP-114: the section bar at Full");
                 yield return Print("full" + look);
                 if (style == "premium" && mode == "light")
                 {
-                    // - WP-126: scrolled, the card stays over the search bar (no search under its header)
                     Card.Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, 700f);
                     yield return Frames(10);
                     var search = Object.FindFirstObjectByType<TileStories.Find.SearchUIHost>();
@@ -165,11 +148,10 @@ namespace TileStories.Tests
                 }
                 yield return Tap(Header.Down);
                 AssertAt(CardFlowRule.Place.Half, "Full: Down -> Half");
-                Debug.Log("[CardFlow] zoom before Wall " + ARZoomState.ZoomFactor);
                 yield return Reframe(anchor.PoiId, TabletZoom);
                 yield return Tap(Header.Where);
                 yield return Frames(10);
-                Debug.Log("[CardFlow] tablet " + look + ": stage " + Card.OnWall.Panel?.Guide?.Stage + " box " + Card.OnWall.Panel?.Box + " scale " + Card.OnWall.Panel?.Scale.ToString("F2") + " zoom " + ARZoomState.ZoomFactor + " anchor " + Card.OnWall.Panel?.AnchorId + " seen " + Card.OnWall.Panel?.AnchorSeen + " marker px " + Cam.WorldToScreenPoint(anchor.transform.position) + " screen " + Screen.width + "x" + Screen.height + " cam " + Cam.transform.position + " dist " + Card.OnWall.Panel?.DistanceM.ToString("F2"));
+                Debug.Log("[CardFlow] tablet " + look + ": stage " + Card.OnWall.Panel?.Guide?.Stage + " box " + Card.OnWall.Panel?.Box + " scale " + Card.OnWall.Panel?.Scale.ToString("F2") + " anchor " + Card.OnWall.Panel?.AnchorId + " seen " + Card.OnWall.Panel?.AnchorSeen + " marker px " + Cam.WorldToScreenPoint(anchor.transform.position) + " screen " + Screen.width + "x" + Screen.height + " cam " + Cam.transform.position + " dist " + Card.OnWall.Panel?.DistanceM.ToString("F2"));
                 AssertAt(CardFlowRule.Place.Tablet, "Wall -> Tablet + Mini");
                 Assert.IsNotNull(Card.OnWall.Panel, "a wall panel holds the card");
                 Assert.Greater(Card.OnWall.Stack.Scroll.contentContainer.childCount, 0, "the card's blocks on the wall");
@@ -182,7 +164,6 @@ namespace TileStories.Tests
                 yield return Tap(Header.Down);
                 AssertAt(CardFlowRule.Place.Mini, "Half: Down -> Mini only");
                 yield return Print("mini" + look);
-                // - the guide shows media in Mini only (WP-110 M): a small panel above the Mini at the right, ~56 % of its width, the Azu side clear
                 var photo = Card.Media?.Load<Texture2D>(BlockMediaRule.PlacePhoto(Card.Place(anchor.PoiId)));
                 Mini.Pop(photo, "The guide shows", "The Ribeira Palace, c. 1660");
                 yield return Frames(4);
@@ -212,9 +193,8 @@ namespace TileStories.Tests
             _tour = GuideTourHost.Of(Session);
             _tour.UseOutput(new ManualAudioOutput());
             _tour.Voice.Secrets = () => new MemorySecretStore();
-            ARZoomState.SetZoom(2f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
             yield return Frames(30);
-            // - On tap read at the tablet's 6x: the neighbours' symbols under its panel give way, the real finger reaches Guide (U-WC4)
             yield return Reframe(place.id, TabletZoom);
             Assert.IsTrue(OnTapHost.Tap(Session, place.id), "On tap opened");
             yield return new WaitForSecondsRealtime(0.8f);
@@ -222,7 +202,6 @@ namespace TileStories.Tests
             Assume.That(guide, Is.Not.Null, "On tap offers the guide here");
             yield return FingerOn(OnTap.Panel.Document, guide);
             yield return Frames(20);
-            // - zoom-on-select may have re-framed the flat wall as the place was selected: the place back in view (the camera the visitor holds)
             yield return Reframe(place.id, TabletZoom);
             yield return Frames(10);
             Assert.AreEqual(CardFlowRule.Place.Tablet, Card.FlowPlace, "On tap > Guide -> Tablet + Mini");
@@ -237,7 +216,7 @@ namespace TileStories.Tests
             yield return Tap(Mini.EndButton);
             Assert.AreEqual(CardFlowRule.Place.Half, Card.FlowPlace, "the guide's Mini Up -> Half");
         }
-    
+
         private static MainScreenHost Main => MainScreenHost.Current;
 
         private IEnumerator Until(System.Func<bool> ok, float seconds = 5f)
@@ -246,10 +225,6 @@ namespace TileStories.Tests
             while (!ok() && Time.realtimeSinceStartup < until) yield return null;
         }
 
-        // The guide on the card (WP-123..125, WP-131..133, U-DC3): On tap > Guide -> Tablet + Mini; Up -> Half with the guide's strip (one
-        // caption line over -10 s · capsule · wave · pause · Up); each strip button tapped for real; Screen -> Full, the strip above the
-        // section bar, also scrolled; Up -> the guide's options, each of its buttons tapped for real, the keyboard lifting the sheet; Stop ->
-        // "Stop the visit?" -> Continue; the chevron minimises; Down, Down -> Mini only. Prints in the four looks: TestEvidence/Card/CardFlow_u_dc3_*.
         [UnityTest]
         public IEnumerator TheGuideOnTheCard_StripAndOptions_ByRealTaps_InTheFourLooks()
         {
@@ -260,7 +235,7 @@ namespace TileStories.Tests
             _tour = GuideTourHost.Of(Session);
             _tour.UseOutput(new ManualAudioOutput());
             _tour.Voice.Secrets = () => new MemorySecretStore();
-            ARZoomState.SetZoom(2f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
             yield return Frames(30);
             yield return Reframe(place.id);
             Assert.IsTrue(OnTapHost.Tap(Session, place.id), "On tap opened");
@@ -268,8 +243,6 @@ namespace TileStories.Tests
             var guide = OnTap.View.Button(GuideActions.Here);
             Assume.That(guide, Is.Not.Null, "On tap offers the guide here");
             Assert.IsTrue(guide.Cta, "OT-123: On tap's Guide is the CTA");
-            // - the On tap's own Guide tap is OnTapGuide_...'s (a neighbour's symbol stands over it at this framing since U-WC3): here the
-            //   same action starts the guide, and every control of the card's guide is tapped for real
             Assert.IsTrue(AppActions.Current.Run(GuideActions.Here, new ActionContext { Host = "ontap", Place = place.id }), "the guide here");
             yield return Until(() => Card.FlowPlace == CardFlowRule.Place.Tablet, 10f);
             Assert.AreEqual(CardFlowRule.Place.Tablet, Card.FlowPlace, "On tap > Guide -> Tablet + Mini");
@@ -295,7 +268,6 @@ namespace TileStories.Tests
                         Assert.AreNotEqual(TourPhase.Paused, _tour.Runner.Phase, "and resumes");
                     }
 
-                    // - Half with the strip
                     yield return Tap(Mini.EndButton);
                     yield return Frames(6);
                     Assert.AreEqual(CardFlowRule.Place.Half, Card.FlowPlace, "the guide's Mini Up -> Half");
@@ -314,8 +286,6 @@ namespace TileStories.Tests
                     yield return Print("u_dc3_11_ghalf" + look);
                     if (pl)
                     {
-                        // - DC-176/DC-263: the caption is plain words, never a tag; the word being said lights through the read-along
-                        //   (TsReadAlong on the strip's caption or the block in view, DC-199)
                         Assert.IsFalse(strip.Caption.text.Contains("<u>"), "no underline tag in the caption: " + strip.Caption.text);
                         if (_tour.Runner.Word >= 0) Assert.IsNotNull(_tour.Reading.On, "the word being said lights through the read-along: " + _tour.Runner.Word);
                         yield return Tap(strip.Back);
@@ -331,7 +301,6 @@ namespace TileStories.Tests
                         Assert.AreNotEqual(TourPhase.Paused, _tour.Runner.Phase, "Azu resumes");
                     }
 
-                    // - Full: the strip above the section bar while it shows
                     Card.Sheet.SetStop(SheetStopRule.Stop.Full);
                     yield return Frames(12);
                     Assert.AreEqual(CardFlowRule.Place.Full, Card.FlowPlace, "Half -> Full");
@@ -356,7 +325,6 @@ namespace TileStories.Tests
                         yield return Frames(6);
                     }
 
-                    // - the guide's options
                     yield return Tap(strip.Up);
                     var options = Main.GuideOptions;
                     Assert.IsNotNull(options, "WP-131: Up opens the guide's options");
@@ -375,7 +343,6 @@ namespace TileStories.Tests
                         yield return Tap(options.Speed);
                         Assert.AreNotEqual(speed, _tour.Voice.Player.Speed, "GV-04: the speed chip moves the speed");
                         yield return Tap(options.Speed);
-                        // - the chip's strip: a finger just under the 32 pt pill still counts
                         var sb = options.Speed.worldBound;
                         yield return CardTestInput.Tap(options.Speed.panel, new Vector2(sb.center.x, sb.yMax + options.Speed.Slop - 1f));
                         yield return Frames(3);
@@ -384,7 +351,6 @@ namespace TileStories.Tests
                             yield return Tap(b);
                             Assert.IsTrue(_tour.Runner.Playing, b.name + ": the guide goes on");
                         }
-                        // - Next: the next step (on the tour's last step it ends the tour, which would end this walk: that case is the runner's)
                         int at = _tour.Runner.Index;
                         if (at < _tour.Runner.Steps.Count - 1)
                         {
@@ -397,7 +363,6 @@ namespace TileStories.Tests
                         Assert.AreEqual(TourPhase.Paused, _tour.Runner.Phase, "the options' pause pauses");
                         yield return Tap(options.PauseButton);
                         Assert.AreNotEqual(TourPhase.Paused, _tour.Runner.Phase, "and resumes");
-                        // - WP-133: typing with the phone's keyboard open lifts the sheet over it
                         GuideOptionsSheet.KeyboardHeight = _ => 300f;
                         options.Ask.Input.Focus();
                         yield return Frames(6);
@@ -408,7 +373,6 @@ namespace TileStories.Tests
                         GuideOptionsSheet.KeyboardHeight = keyboard;
                         yield return Frames(4);
                         Assert.AreEqual(0f, options.Lift, 0.5f, "down again when the field lets go");
-                        // - Down minimises; Up again; Stop asks
                         yield return Tap(options.Down);
                         Assert.IsNull(Main.GuideOptions, "the chevron minimises");
                         yield return Tap(strip.Up);
@@ -429,7 +393,6 @@ namespace TileStories.Tests
                     yield return Tap(Main.GuideOptions.Down);
                     Assert.IsNull(Main.GuideOptions, "minimised");
 
-                    // - Down -> Half, Down -> Mini only (the guide's media over it), then back to the tablet for the next look
                     yield return Tap(Header.Down);
                     yield return Frames(6);
                     Assert.AreEqual(CardFlowRule.Place.Half, Card.FlowPlace, "Full: Down -> Half");

@@ -1,3 +1,6 @@
+// Select, Filter & Search in the real wall scene
+// Spec _2.6: the search UI a visitor sees over the wall's real markers and shipped config;
+// every test acts like a visitor (typing, chips, marker taps) or like the Editor's live push.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,17 +15,9 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Select, Filter & Search in the REAL wall scene (spec _2.6): the search UI a visitor sees, composed by the
-    // scene's SearchUIHost over the wall's real markers and shipped config. Every test acts like a visitor
-    // (typing, pressing a filter chip, tapping a marker through the EventSystem) or like the Editor's live push
-    // (FindHost.Of(WallSession).ApplySearchSettings) and checks that the results list, the minimap dots and the markers all
-    // show the SAME set -- the composition that was never wired before this review (the views existed, green,
-    // but no scene contained them).
     [Category("Find")]
     public class SearchSceneTests : SearchSceneFixture
     {
-        // A fresh wall before every test: the search UI keeps its field, filters, results and highlight between tests, no reset seam (red on a shared wall)
-        // the search's military set holds two dev test places
         protected override bool ShowsDevTestPlaces => true;
         protected override string ReloadsEachTest => "the search UI keeps its field, filters, results and highlight between tests, no reset seam (red on a shared wall)";
 
@@ -37,10 +32,8 @@ namespace TileStories.Tests
             Assert.AreEqual(FindHost.Of(Session).SearchPois.Count, FindHost.Of(Session).SearchIndex.PoiCount, "the index holds exactly those POIs");
             Assert.AreEqual(Session.SpawnedMarkers.Count, Host.Minimap.Positions.Count, "one map dot per running marker");
             Assert.IsNotNull(Session.SelectionHighlight, "the selection highlight runs");
-            Assert.IsNotNull(Session.ZoomOnSelect, "zoom-on-select runs (the scene has a zoom rig)");
             Assert.Greater(Host.SearchBar.SuggestionTerms.Count, 0, "suggestions under the empty field");
 
-            // idle: the camera view stays clear
             Assert.IsFalse(Host.State.Active);
             Assert.IsFalse(Host.List.IsShown || Host.ViewModes.IsShown || Host.Minimap.IsShown || Card.Sheet.IsOpen, "no list, map or card");
             Assert.AreEqual(Session.SpawnedMarkers.Count, MarkersAt(1f).Count, "no marker dimmed");
@@ -68,12 +61,10 @@ namespace TileStories.Tests
             Assert.AreEqual(Session.SpawnedMarkers.Count, MarkersAt(1f).Count, "every marker back");
         }
 
-        // The wall's own words, read from the running config (never re-typed): a point, and the words its name and keywords hold
         private POIData PoiOf(string id) => ConfigCopy().pois.Single(p => p.id == id);
 
         private static string LastWordOf(string text) => text.Split(' ').Last().ToLowerInvariant();
 
-        // The same word without its accents, the way a visitor types it on a keyboard without them
         private static string Unaccented(string text) =>
             new string(text.Normalize(System.Text.NormalizationForm.FormD)
                 .Where(c => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark).ToArray());
@@ -89,7 +80,6 @@ namespace TileStories.Tests
             Assert.AreEqual(PlaceText.EditorName(painting), Host.List.Rows[0].Name, "the row is named by the POI name, the marker's label");
             yield return Capture("Query_PalaceByName");
 
-            // - the Portuguese names are keywords (a POI name has no per-language form yet): first word, with and without accents
             foreach (var id in new[] { "lamp", "painting" })
             {
                 var poi = PoiOf(id);
@@ -106,9 +96,6 @@ namespace TileStories.Tests
             }
         }
 
-        // A language switch while the wall runs: the marker's label and the result row read the place's name in the new language at
-        // once, with no reload (both listen to AppWords.Changed). The painting is given a Portuguese name of its own in the running
-        // wall (the LivingRoom's names hold one text in both languages).
         [UnityTest]
         public IEnumerator ALanguageSwitch_RenamesTheMarkersLabel_AndTheResultRow_WithNoReload()
         {
@@ -145,17 +132,16 @@ namespace TileStories.Tests
             Assert.IsTrue(Host.Tray.IsOpen, "Filters opens the tray");
             yield return Capture("FilterTray");
 
-            Press(Host.Tray.Root.Q<Toggle>("facet-Category-military"));   // a real chip tap on the live panel
+            Press(Host.Tray.Root.Q<Toggle>("facet-Category-military"));
             yield return null;
             CollectionAssert.AreEquivalent(Military, Host.State.Ids, "a category chip alone");
             CollectionAssert.AreEquivalent(Military, MarkersAt(1f));
             Assert.IsTrue(Host.SearchBar.FiltersOn && Host.SearchBar.FilterCount == 1, "the Filters tool is on while a filter is");
 
-            Press(Host.Tray.Root.Q<Toggle>("facet-Badge-intact"));        // military AND intact: none of them
+            Press(Host.Tray.Root.Q<Toggle>("facet-Badge-intact"));
             yield return null;
             CollectionAssert.IsEmpty(Host.State.Ids, "an empty intersection shows nothing");
             Assert.IsTrue(Host.List.EmptyShown);
-            // - filters alone, no text: the filters message, never the query one with an empty ""
             Assert.AreEqual(ConfigCopy().select_filter_search.search.no_results_filters_message, Host.List.EmptyMessage);
             StringAssert.StartsWith("Remove filter: Military", Host.List.RelaxText, "dropping the category gives the most results -- named by its label, never its key");
             yield return Capture("NoResults_Relax");
@@ -202,9 +188,7 @@ namespace TileStories.Tests
                 .FirstOrDefault(x => x.p.HasValue && x.p.Value.y < Screen.height * 0.72f && x.p.Value.y > Screen.height * 0.4f);
             Assert.IsNotNull(target.m, "precondition: a place with a card is on screen, clear of the search bar and of where the card opens");
 
-            // - the marker's tap opens its On tap (OT-21), About selects the place
             var hit = TapScreen(target.p.Value);
-            // - what the tap reached, said in the failure message (this test once failed twice, then never again)
             string reached = $"aimed at '{target.m.PoiId}', hit '{(hit != null ? hit.transform.parent.name + "/" + hit.name : "nothing")}', " +
                 $"On tap open on: '{OnTap.OpenPoiId}'";
             Assert.IsNotNull(hit, "the tap hit something");
@@ -219,7 +203,6 @@ namespace TileStories.Tests
             Assert.AreEqual(selected, Card.ShownPoiId, "for the tapped marker's POI");
             yield return Capture("Selected_Card");
 
-            // - its marker tapped again: the card gives way to its On tap (one look open at a time)
             TapScreen(ScreenPointOf(Marker(selected)).Value);
             yield return Wait(0.6f);
             Assert.IsNull(SelectionEventBus.CurrentPoiId, "tapping it again clears the selection");
@@ -273,7 +256,6 @@ namespace TileStories.Tests
             Host.SetQuery("milit");
             Assert.IsNotEmpty(Host.State.Ids, "Partial Words All fields");
 
-            // - two category words: no point is in both categories, so Every word finds none and Any word finds the union
             yield return ApplySearch(s => s.search.match_mode = "all");
             Host.SetQuery("military religious");
             Assert.IsEmpty(Host.State.Ids, "Every word: nothing is both");
@@ -336,8 +318,6 @@ namespace TileStories.Tests
             Assert.AreEqual(VoiceSearchState.Result, Host.Voice.State);
         }
 
-        // The study's `search use` (consent Yes; the session's file under the test's own temp folder): a query typed in the real field
-        // and sent with Return writes one line, the same query again none, a filter chip one; never the words typed
         [UnityTest]
         public IEnumerator ATypedSearchAndAFilterChip_ThroughTheRealControls_EachWriteOneSearchUseLine()
         {
@@ -367,7 +347,6 @@ namespace TileStories.Tests
             StringAssert.DoesNotContain("military", text, "the words typed are never written");
         }
 
-        // Return in the search field, as the keyboard sends it
         private static void PressReturn(TextField field)
         {
             using var e = KeyDownEvent.GetPooled('\n', KeyCode.Return, EventModifiers.None);
@@ -381,9 +360,9 @@ namespace TileStories.Tests
             yield return ApplySearch(s => { s.results.suggestion_source = "recent_first"; s.results.recent_count = 3; });
             string remembered = LastWordOf(PlaceText.Editor(PoiOf("painting").name));
             Host.SetQuery(remembered);
-            SelectionEventBus.Select("painting");       // picking a result remembers the query
+            SelectionEventBus.Select("painting");
             SelectionEventBus.Clear();
-            yield return ApplySearch(s => { });          // any rebuild re-reads the suggestions
+            yield return ApplySearch(s => { });
             Assert.AreEqual(remembered, Host.SearchBar.SuggestionTerms[0], "Recent first: the device's last search first");
             yield return ApplySearch(s => s.results.suggestions_enabled = false);
             CollectionAssert.IsEmpty(Host.SearchBar.SuggestionTerms, "Suggestions off");

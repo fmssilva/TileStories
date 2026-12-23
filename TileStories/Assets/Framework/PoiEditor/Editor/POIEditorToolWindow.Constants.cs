@@ -1,3 +1,4 @@
+// POIEditorToolWindow partial: shared constants, colours and layout sizes
 using UnityEditor;
 using UnityEngine;
 using TileStories.Wall;
@@ -6,107 +7,36 @@ namespace TileStories.Editor
 {
     public partial class POIEditorToolWindow
     {
-        // Taxonomy table layout (marker / badge / outline tables).
-        // One rhythm for the whole window: a single gap between every logical
-        // column group, and a single gap between sibling controls inside one
-        // group. Tune both here instead of hunting per-table magic numbers.
         private const float TableGapBetweenGroups = 6f;
         private const float TableGapWithinGroup = 4f;
 
-        // A centered variant of miniBoldLabel, for header titles sitting over a column of
-        // dropdown/popup controls (those read center-ish, not left-aligned like a text field).
-        // Lazily built once, not per-frame -- EditorStyles.miniBoldLabel isn't safely readable
-        // before the editor GUI system is initialized, so this can't be a plain static readonly.
         private static GUIStyle _centeredMiniBoldLabel;
         private static GUIStyle CenteredMiniBoldLabel => _centeredMiniBoldLabel ?? (_centeredMiniBoldLabel = new GUIStyle(EditorStyles.miniBoldLabel) { alignment = TextAnchor.MiddleCenter });
 
-        // The Hierarchy table's "Aa" button when its level overrides the wall label style (created
-        // lazily: GUI.skin only exists inside OnGUI).
         private static GUIStyle _boldTableButton;
         private static GUIStyle BoldTableButton => _boldTableButton ?? (_boldTableButton = new GUIStyle(GUI.skin.button) { fontStyle = FontStyle.Bold });
 
-        // Extra breathing room before the Color group (Marker/Badge tables only) --
-        // developer screenshot feedback (2026-09-18) confirmed the standard
-        // between-groups gap read as visually too tight once the Symbol group's preview
-        // thumbnail sits directly next to the (now correctly narrow) color swatch.
         private const float TableGapBeforeColor = 20f;
 
-        // Extra breathing room before the Marker Table's destructive delete button --
-        // bigger than the standard between-groups gap so the danger affordance reads as
-        // clearly separated from the (non-destructive) keyword group next to it, not
-        // just another column boundary. Widened 16f -> 28f (2026-09-18, developer
-        // screenshot feedback): 16f still read as visually too close to the standard gap.
         private const float TableGapBeforeDelete = 28f;
 
-        // Row layout for non-table rows (buttons, stand-alone controls).
-        // SectionRowIndent: the left pad that makes a bare GUILayout row sit at the
-        // same x as EditorGUILayout content inside a foldout (GUILayout ignores
-        // EditorGUI.indentLevel; EditorGUILayout does not -- this constant bridges
-        // that gap so buttons align with the section's table rows).
-        // MaxRowWidth: cap for non-table rows (sliders, plain fields) so they never
-        // stretch across the whole window just because the taxonomy tables are wide.
-        // Narrow window -> narrower row; wide window -> wider row, capped here.
         private const float SectionRowIndent = 15f;
         private const float MaxRowWidth = 480f;
 
-        // INDENT LEVELS: the one vocabulary for how far a row sits to the right (_5.1_Editor_Tab.md,
-        // subject "Indentation"). Pass one of these as the `extraIndentPixels` argument of the shared
-        // field drawers (DrawScalarField/DrawIntField/DrawToggleField/DrawPopupField/DrawSliderField/
-        // DrawColorField) or of DrawEditorRow. The level of a row is decided by WHERE IT IS IN THE
-        // TREE, not by taste: a child sits one level right of its parent container.
-        //   IndentLevel0: direct child of a section (DrawFramedFoldout content) -- the ambient indent
-        //   IndentLevel1: child of a sub-foldout inside a section (Orientation's Vertical Alignment...)
-        //   IndentLevel2: child of a sub-foldout of a sub-foldout, or the text block of an open guide
-        //   IndentLevel3: one level deeper still
-        // Raw pixels, never EditorGUI.IndentLevelScope: a whole scope step also makes the row's own
-        // labelled control re-apply the ambient indent a second time (double-indent trap).
         private const float IndentStepPixels = 16f;
         private const float IndentLevel0 = 0f;
         private const float IndentLevel1 = IndentStepPixels;
         private const float IndentLevel2 = IndentStepPixels * 2f;
         private const float IndentLevel3 = IndentStepPixels * 3f;
 
-        // CONDITIONAL ADVANCE: a row shown only when another field has a value (e.g. "Up Reference"
-        // only when something is World Up) sits this much right of the level of its parent field. Add
-        // it to the level (IndentLevel1 + ConditionalAdvance); a doubly conditional row adds it twice.
-        // Half a level, a raw nudge (a full step reads as too far forward). Never fake indentation with
-        // leading spaces in a label: that shifts only the glyphs, not the row.
         private const float ConditionalAdvance = 8f;
 
-        // Floor for non-table rows: even on a very narrow panel a button/row must
-        // stay readable, so the width clamp is max(MinRowWidth, min(panel, MaxRowWidth)).
         private const float MinRowWidth = 180f;
 
-        // Right spacing between a row's controls and the visible panel edge, when the
-        // panel is narrow. This must clear the ScrollView's VERTICAL SCROLLBAR (~15px in
-        // the Pro skin): with the old 6f the row's right edge landed underneath the
-        // scrollbar whenever the list was long enough to scroll, so the last few pixels
-        // of every row were hidden. Used by the row width rule and must be stable across
-        // the Layout and Repaint IMGUI passes.
         private const float AddButtonRowRightMargin = 20f;
 
-        // Header pad for the Symbol/Style column: only the single within-group
-        // gap that also separates the ObjectField from the preview in the body
-        // rows. That puts the info button DIRECTLY OVER the preview thumbnail
-        // (the preview is the curated picker now -- there is no separate select
-        // button to make room for).
         private const float SymbolColumnPad = TableGapWithinGroup;
 
-        // Color group widths (marker / badge / outline tables).
-        // The first cell is the REAL working EditorGUILayout.ColorField, forced
-        // wide (ColorPickerWidth) so it is easy to click -- no flat draw-only
-        // swatch in front of it, which read as a dead cell. The hex field is the
-        // "color name". The pair sits flush (GUILayout's default inter-control
-        // spacing is already there), so the group width is just picker + hex.
-        // Narrowed from 60f (2026-09-18, developer screenshot feedback): 60f x
-        // singleLineHeight (~18f) is a 3.3:1 bar, not the "square-like" swatch a color
-        // picker cell should read as. 32f keeps it above the ColorGroup_WidthConstants_
-        // DerivedCorrectly test's 30f floor while getting close to square against the
-        // fixed row height. Note this constant itself was NEVER widened by the
-        // indent-doubling fix (Lesson 4) -- that bug was clipping the RENDERED width
-        // down to roughly a third of this constant, so fixing it made the picker jump
-        // from a broken ~20px back UP to whatever this constant said, which is why it
-        // suddenly looked "too wide" right after the gap fix landed.
         private const float ColorPickerWidth = 32f;
         private const float ColorHexFieldWidth = 90f;
         private const float ColorGroupWidth = ColorPickerWidth + ColorHexFieldWidth;
@@ -118,11 +48,6 @@ namespace TileStories.Editor
         private static readonly string[] ShapeOptions = { "circle", "rounded_square", "hexagon", "diamond", "star", "none" };
         private static readonly string[] ShapeLabels = { "Circle", "Rounded Square", "Hexagon", "Diamond", "Star", "None" };
 
-
-                // Show-label options (explicit wording per Â§6 of 2.3 doc, clearer than bare checkbox).
-
-        // --- Orientation editor constants (_2.1_Marker_Orientation.md v4) ---
-        // Vertical Alignment domain.
         private static readonly string[] VerticalAlignmentModeOptions = { "world_up", "screen_up" };
         private static readonly string[] VerticalAlignmentModeLabels = { "World Up", "Screen Up" };
         private static readonly string[] ChildVerticalAlignmentModeOptions = { "inherit", "world_up", "screen_up" };
@@ -130,16 +55,13 @@ namespace TileStories.Editor
         private static readonly string[] UpReferenceOptions = { "world_gravity", "spawn_root", "custom" };
         private static readonly string[] UpReferenceLabels = { "World Gravity", "Spawn Root", "Custom" };
 
-        // Facing Options domain.
         private static readonly string[] FacingModeOptions = { "wall_fixed", "yaw_only", "always_facing_camera" };
         private static readonly string[] FacingModeLabels = { "Wall Fixed", "Y Rotation Only", "Always Facing Camera" };
         private static readonly string[] FacingBasisOptions = { "view_plane", "camera_position" };
         private static readonly string[] FacingBasisLabels = { "View Plane", "Camera Position" };
-        // Hierarchy Levels table's per-level override column (section 4.3): "" = inherit the wall setting.
         private static readonly string[] FacingModeOverrideOptions = { "", "wall_fixed", "yaw_only", "always_facing_camera" };
         private static readonly string[] FacingModeOverrideLabels = { "Inherit", "Wall Fixed", "Y Rotation Only", "Always Facing Camera" };
 
-        // Update Cost domain.
         private static readonly string[] OrientationUpdateModeOptions = { "every_frame", "interval", "on_camera_delta" };
         private static readonly string[] OrientationUpdateModeLabels = { "Every Frame", "Interval", "On Camera Delta" };
 
@@ -154,10 +76,6 @@ namespace TileStories.Editor
         private static readonly string OrientationCameraDeltaHelp = "Degrees the camera must rotate before orientation re-resolves, used only when Update Mode is On Camera Delta.";
         private static readonly string EditModePreviewHelp = "Scene view ONLY. Shows the resolved Vertical Alignment / Facing Options directly on the Edit-Mode marker rig, without entering Play Mode. It has no effect in Play Mode or on a device, where the real orientation always runs. Nothing animates here (Edit Mode does not tick per-frame) - this checks the static result at the Scene camera's current angle only. The Scene camera cannot roll, so roll-dependent behaviour is tested in Play Mode. See the three 'How to ... Test' guides below for the step-by-step tests.";
 
-        // Three test guides, one per test area, each in its own collapsible foldout. One block per
-        // Orientation sub-section (Vertical Alignment, Facing Options, Update Cost), NOT per field:
-        // the fields under a sub-section are tested together. Terse slide-style bullets.
-        // ASCII only (20-code-quality.md 2.1); a test asserts that and that every sub-section is covered.
         private static readonly string OrientationSceneTestGuide =
             "SETUP\n" +
             "- Scene-Mode Preview ON (above), then DEV (the top line) > 'Load & Populate Rig'.\n" +
@@ -235,14 +153,11 @@ namespace TileStories.Editor
 
         private static readonly Color GlobalSectionColor = new Color(0.35f, 0.55f, 0.95f);
 
-        // Tab button and container colors for the enhanced visual hierarchy.
-        private static readonly Color GlobalSceneTabColor = new Color(0.15f, 0.50f, 0.95f); // vivid blue
-        private static readonly Color SpecificMarkerTabColor = new Color(0.00f, 0.78f, 0.38f); // vivid green
-        private static readonly Color DetailCardTabColor = new Color(0.90f, 0.55f, 0.10f); // amber (the card's accent)
+        private static readonly Color GlobalSceneTabColor = new Color(0.15f, 0.50f, 0.95f);
+        private static readonly Color SpecificMarkerTabColor = new Color(0.00f, 0.78f, 0.38f);
+        private static readonly Color DetailCardTabColor = new Color(0.90f, 0.55f, 0.10f);
         private static readonly Color CardContainerSectionColor = new Color(0.95f, 0.65f, 0.20f);
-        // Detail Card > Sections: beside Card Container, a tile-blue of its own
         private static readonly Color CardSectionsSectionColor = new Color(0.35f, 0.62f, 0.95f);
-        // Detail Card > Navigation (_3.2): between Card Container's amber and the Block Library's deeper orange
         private static readonly Color CardNavigationSectionColor = new Color(0.88f, 0.55f, 0.18f);
         private static readonly Color BlockLibrarySectionColor = new Color(0.80f, 0.45f, 0.15f);
         private static readonly Color CardComponentsSectionColor = new Color(0.75f, 0.50f, 0.18f);
@@ -250,7 +165,6 @@ namespace TileStories.Editor
         private static readonly Color CardGlossarySectionColor = new Color(0.60f, 0.50f, 0.25f);
         private static readonly Color CardDefaultMediaSectionColor = new Color(0.50f, 0.45f, 0.30f);
         private static readonly Color TabTextColor = Color.white;
-        // The tabs whose nodes Unity has not built yet (drawn as planned lines), and how faint a planned line is
         private static readonly Color PlannedTabColor = new Color(0.45f, 0.47f, 0.52f);
         private const float PlannedLineAlpha = 0.6f;
         private static readonly Color SceneConfigSectionColor = new Color(0.45f, 0.55f, 0.85f);
@@ -262,57 +176,39 @@ namespace TileStories.Editor
         private static readonly Color EffectsSectionColor = new Color(0.20f, 0.65f, 0.90f);
         private static readonly Color HierarchySectionColor = new Color(0.95f, 0.80f, 0.15f);
         private static readonly Color LodSectionColor = new Color(0.00f, 0.70f, 0.70f);
-                private static readonly Color ZoomSectionColor = new Color(0.80f, 0.20f, 0.70f);
 
-        // Displacement: its option arrays and texts live in GlobalScene/POIEditorToolWindow.DisplacementHelp.cs
         private static readonly Color DisplacementSectionColor = new Color(0.85f, 0.30f, 0.95f);
         private static readonly Color SearchFilterSectionColor = new Color(0.60f, 0.40f, 0.20f);
-        // Specific Marker tab: per-POI header foldouts pick a stable color from
-        // PoiHeaderPalette (deterministic FNV-1a hash of the POI id), so concrete
-        // POI header titles look varied instead of sharing one crimson. The five
-        // inner sub-section titles stay bold but render with the editor's default
-        // (uncolored) text via FoldoutDefaultColor.
         private static readonly Color[] PoiHeaderPalette = new Color[]
         {
-            new Color(0.95f, 0.25f, 0.25f), // red
-            new Color(0.95f, 0.55f, 0.10f), // orange
-            new Color(0.95f, 0.78f, 0.15f), // gold
-            new Color(0.45f, 0.80f, 0.20f), // lime
-            new Color(0.10f, 0.72f, 0.45f), // green
-            new Color(0.00f, 0.70f, 0.70f), // teal
-            new Color(0.15f, 0.60f, 0.95f), // sky blue
-            new Color(0.20f, 0.45f, 0.90f), // blue
-            new Color(0.45f, 0.45f, 0.95f), // indigo
-            new Color(0.70f, 0.40f, 0.95f), // violet
-            new Color(0.90f, 0.30f, 0.70f), // magenta
-            new Color(0.95f, 0.20f, 0.55f), // hot pink
+            new Color(0.95f, 0.25f, 0.25f),
+            new Color(0.95f, 0.55f, 0.10f),
+            new Color(0.95f, 0.78f, 0.15f),
+            new Color(0.45f, 0.80f, 0.20f),
+            new Color(0.10f, 0.72f, 0.45f),
+            new Color(0.00f, 0.70f, 0.70f),
+            new Color(0.15f, 0.60f, 0.95f),
+            new Color(0.20f, 0.45f, 0.90f),
+            new Color(0.45f, 0.45f, 0.95f),
+            new Color(0.70f, 0.40f, 0.95f),
+            new Color(0.90f, 0.30f, 0.70f),
+            new Color(0.95f, 0.20f, 0.55f),
         };
         private static Color FoldoutDefaultColor => EditorStyles.foldout.normal.textColor;
 
-        // Resolve a stable per-POI header color by hashing the POI key; the index
-        // seed is used as the hash source when the key is null/empty. Deterministic
-        // across repaints and editor sessions (no flicker), and reuses
-        // CategoryPalette's canonical FNV-1a StableHash so there is one hash
-        // implementation site shared with runtime category coloring.
         private static Color PoiHeaderColorFor(string poiKey, int fallbackSeed)
         {
             Color[] p = PoiHeaderPalette;
             if (p == null || p.Length == 0)
-                return new Color(0.80f, 0.22f, 0.28f); // defensive fallback = old crimson
+                return new Color(0.80f, 0.22f, 0.28f);
             string seed = string.IsNullOrEmpty(poiKey) ? fallbackSeed.ToString() : poiKey;
             int idx = (CategoryPalette.StableHash(seed) & 0x7FFFFFFF) % p.Length;
             return p[idx];
         }
 
-        // The Marker Table's trash glyph -- also the default icon for the shared
-        // DeleteButton (Shared/POIEditorToolWindow.DeleteButton.cs), so every delete
-        // affordance in the window uses the same glyph by construction.
         private static GUIContent _trashIcon;
         internal static GUIContent TrashIcon => _trashIcon ?? (_trashIcon = EditorGUIUtility.IconContent("d_TreeEditor.Trash"));
 
-        // Info glyph reused for read-only explanation buttons. Unity native
-        // icon first, bundled PNG fallback -- mirrors the pencil pattern so it
-        // survives domain reloads and never depends on editor skin names.
         public const string InfoIconAssetPath = EditorPaths.InfoIcon;
 
         private static GUIContent _infoIcon;
@@ -331,13 +227,6 @@ namespace TileStories.Editor
             }
         }
 
-        // Select glyph for the curated "Choose existing" picker button.
-        // Unity native assign icon first, bundled PNG fallback -- same caching
-        // pattern as TrashIcon / InfoIcon so it survives domain reloads.
-        // NOTE: the native probe uses FindTexture, NOT IconContent: on Unity 6
-        // (6000.x) "ProjectAssign" is not a registered skin name, and
-        // IconContent(name) LOGS "Unable to load the icon" for unknown names on
-        // every call before falling back. FindTexture returns null silently.
         public const string SelectIconAssetPath = EditorPaths.SelectIcon;
 
         private static GUIContent _selectIcon;
@@ -356,9 +245,6 @@ namespace TileStories.Editor
             }
         }
 
-        // Details glyph for the per-row edit-note buttons. Uses the bundled PNG
-        // (explicitly requested asset) with a text fallback if it ever goes
-        // missing -- unlike Info/Select there is no reliable native "three dots".
         public const string DetailsIconAssetPath = EditorPaths.DetailsIcon;
 
         private static GUIContent _detailsIcon;
@@ -375,16 +261,10 @@ namespace TileStories.Editor
             }
         }
 
-        // Pencil glyph for the per-POI header rename button. Loaded by asset
-        // path (not EditorGUIUtility.Load) so it survives domain reloads and
-        // never depends on the stray top-level Assets/Editor copy.
         internal const string EditIconAssetPath = EditorPaths.EditIcon;
 
-        // Crosshair glyph for the per-POI header focus button (selects + frames the marker).
         internal const string FocusIconAssetPath = EditorPaths.FocusIcon;
 
-        // Green plus glyph for the per-POI header ADD-NEAR button (adds a new POI below
-        // this one, using it as the template).
         internal const string AddIconAssetPath = EditorPaths.AddIcon;
 
         private static GUIContent _addIcon;
@@ -401,7 +281,6 @@ namespace TileStories.Editor
             }
         }
 
-        // POI header row icon-cluster help ((i) button between "+" and delete).
         internal static readonly string PoiHeaderIconsHelpBody =
             "What each icon on this row does, left to right after the name:\n\n" +
             "Crosshair (focus): selects this POI's marker and moves the Scene view camera " +
@@ -415,7 +294,6 @@ namespace TileStories.Editor
             "Trash (delete): permanently removes this POI from the config and from the Scene " +
             "rig, after a confirmation prompt.";
 
-        // Position & rotation setup help (Position foldout title row, (i) button).
         internal static readonly string PositionSetupHelpBody =
             "How to place this marker, step by step:\n\n" +
             "1. Select it. A newly added POI is auto-focused already; otherwise click the " +
@@ -432,7 +310,6 @@ namespace TileStories.Editor
             "wall's global Facing Options mode (Global Scene > Orientation) -- see the Facing " +
             "row's own help button for which mode reads which axis.";
 
-        // Facing Options row help ((i) button next to the slider itself).
         internal static readonly string EditRotationHelpBody =
             "Three sliders set this marker's authored facing: X (pitch), Y (yaw) and Z (roll), in " +
             "degrees. They are always identical -- you decide which ones matter for your wall.\n\n" +

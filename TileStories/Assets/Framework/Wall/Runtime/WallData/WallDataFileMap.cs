@@ -51,7 +51,7 @@ namespace TileStories.Wall
                 K("badge_corner"), K("badge_size_ratio"), K("ring_size_ratio"), K("icon_color_hex"), K("icon_size_ratio"),
                 K("label_gap_ratio"), K("label_font_size_ratio"), K("label_font_key"),
                 K("contour_spin_deg_per_s"), K("category_styles"), K("badge_categories"),
-                K("outline_levels"), K("hierarchy_levels"), K("effect_defaults"), K("lod_settings"), K("zoom_settings"),
+                K("outline_levels"), K("hierarchy_levels"), K("effect_defaults"), K("lod_settings"),
                 K("displacement_settings"), K("orientation_settings"), K("select_filter_search"), K("search_fields"), K("time_markers")),
             new WallDataNodeFile("card.json", "card",
                 C("enabled"), C("container"), C("navigation"), C("components"), C("sections"), C("on_the_wall"), C("dock")),

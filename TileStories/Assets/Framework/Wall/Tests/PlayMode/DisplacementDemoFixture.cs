@@ -1,3 +1,6 @@
+// Shared set-up of the Displacement PlayMode suites (_2.5)
+// The shipped LivingRoom config spawned by a real WallSession with the real POI_Marker prefab, a real LODController
+// running step 8 and a real MainCamera rendering into a fixed 1280 x 720 target.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -16,11 +19,6 @@ using UnityEditor;
 
 namespace TileStories.Tests
 {
-    // Shared set-up of the Displacement PlayMode suites (_2.5): the shipped LivingRoom config spawned by a
-    // real WallSession through the real POI_Marker prefab, a real LODController running step 8, and a real
-    // MainCamera rendering into a fixed 1280 x 720 target (pixel distances are deterministic). Scenarios
-    // come from the real dev-only displacement demo, switched on through WallDemoHost.Of(WallSession).ApplyDisplacementDemo
-    // -- the same seam the POI Editor's live push calls -- so every test also exercises the demo.
     public abstract class DisplacementDemoFixture
     {
         private const string MarkerPrefabPath = FrameworkPaths.MarkerPrefab;
@@ -42,12 +40,10 @@ namespace TileStories.Tests
             yield return TestWall.LoadAsync( c => config = c);
             Assert.IsNotNull(config, "The LivingRoom (TestWall.Load) must load for this test.");
             Config = config;
-            // - every other demo view off: the displacement demo is the only thing on screen
             Config.effect_defaults.preview = new EffectDefaults.EffectPreviewSettings();
             Config.outline_preview = new OutlinePreviewSettings();
             Config.demo_field = new DemoFieldSettings();
             Config.displacement_demo = new DisplacementDemoSettings();
-            ARZoomState.SetZoom(1f, 1f, 4f);
 
             var camGO = new GameObject("DisplacementTestCamera", typeof(Camera)) { tag = "MainCamera" };
             Cam = camGO.GetComponent<Camera>();
@@ -61,7 +57,7 @@ namespace TileStories.Tests
 
             var anchorGO = new GameObject("PlacementCorrectionAnchor");
             var wsGO = new GameObject("WallSessionHolder");
-            wsGO.SetActive(false); // no Awake: no config reload, no tracker lookup
+            wsGO.SetActive(false);
             Session = wsGO.AddComponent<WallSession>();
             _tracked.Add(anchorGO);
             _tracked.Add(wsGO);
@@ -88,16 +84,12 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
-            ARZoomState.SetZoom(1f, 1f, 4f);
             foreach (var o in _tracked)
                 if (o != null) Object.DestroyImmediate(o);
             _tracked.Clear();
             yield return null;
         }
 
-        // ---- driving the real seams ----
-
-        // Switch the demo on (or change it) and let displacement settle on it
         protected IEnumerator Demo(DisplacementDemoSettings demo)
         {
             demo.enabled = true;
@@ -106,15 +98,12 @@ namespace TileStories.Tests
             yield return Settle();
         }
 
-        // Swap the wall's displacement settings live and let them settle
         protected IEnumerator Displacement(DisplacementSettings settings)
         {
             Session.ApplyDisplacementSettings(settings);
             yield return Settle();
         }
 
-        // A frame for LODController.Update to pick up new settings objects, then three evaluations (the
-        // 2-cycle hysteresis commits on the second), each followed by a frame so LateUpdate draws lines
         protected IEnumerator Settle()
         {
             yield return null;
@@ -125,7 +114,6 @@ namespace TileStories.Tests
             }
         }
 
-        // Default settings with a few fields changed
         protected static DisplacementSettings D(System.Action<DisplacementSettings> edit = null)
         {
             var s = new DisplacementSettings();
@@ -139,8 +127,6 @@ namespace TileStories.Tests
             foreach (var reveal in WallDemoHost.Of(Session).DisplacementDemoRoot.GetComponentsInChildren<MarkerRevealEffect>())
                 reveal.SkipToEnd();
         }
-
-        // ---- reading what the visitor sees ----
 
         protected DisplacementStats Stats => Lod.LastDisplacementStats;
 
@@ -194,7 +180,6 @@ namespace TileStories.Tests
             return tex;
         }
 
-        // Evidence for the vision pass: TestEvidence/Displacement/<name>.png
         protected static void SavePng(Texture2D tex, string name) =>
             File.WriteAllBytes(TestEvidence.PathFor("Displacement", name + ".png"), tex.EncodeToPNG());
 

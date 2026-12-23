@@ -1,3 +1,5 @@
+// PlayMode companion to ClusterReconcileTests: the two Dissolve tests that reach
+// Destroy() in SweepStaleClusterViews must run here (Destroy is illegal in EditMode).
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
@@ -12,15 +14,11 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // PlayMode companion to ClusterReconcileTests: the two Dissolve tests that reach
-    // Destroy() in SweepStaleClusterViews must run here (Destroy is illegal in EditMode).
     [Category("Wall")]
     public class ClusterReconcilePlayModeTests
     {
         private const string ClusterPrefab = FrameworkPaths.ClusterPrefab;
         private readonly List<GameObject> _tracked = new();
-
-        [SetUp] public void SetUp() => ARZoomState.SetZoom(1f, 1f, 100f);
 
         [TearDown]
         public void TearDown()
@@ -77,7 +75,6 @@ namespace TileStories.Tests
 #else
             Assert.Fail("ClusterReconcilePlayModeTests requires the Unity Editor (AssetDatabase).");
 #endif
-            // _wallSession left null: spawnRoot -> controller.transform, iconLibrary -> null.
             return controller;
         }
 
@@ -122,24 +119,22 @@ namespace TileStories.Tests
         private static void AssertPooled(LODController controller, int count)
             => Assert.AreEqual(count, GetPrivate<List<MarkerClusterView>>(controller, "_activeClusterViews").Count);
 
-        // --- Dissolve destroy-path tests (moved from EditMode: Destroy() is PlayMode-only) ---
-
         [UnityTest]
         public IEnumerator Dissolve_GraceCycles_PooledViewSurvivesUntilThirdMiss()
         {
             var s = Settings("cluster"); s.cluster_dissolve_grace_cycles = 3;
             var c = MakeController(s, Vector3.zero);
             var m = Members(new Vector3(0, 0, -4f), "p1", "p2");
-            Run(c, m[0].unit, m[1].unit); // c1: view created + pooled
+            Run(c, m[0].unit, m[1].unit);
             Assert.AreEqual(1, GetPrivate<List<MarkerClusterView>>(c, "_activeClusterViews").Count);
-            Run(c); // c2: miss 1 -> survives (grace 3)
+            Run(c);
             Assert.AreEqual(1, GetPrivate<List<MarkerClusterView>>(c, "_activeClusterViews").Count);
-            Run(c); // c3: miss 2 -> survives
+            Run(c);
             Assert.AreEqual(1, GetPrivate<List<MarkerClusterView>>(c, "_activeClusterViews").Count);
-            Run(c); // c4: miss 3 (>= grace) -> hidden + removed from pool + Destroy scheduled
+            Run(c);
             Assert.AreEqual(0, GetPrivate<List<MarkerClusterView>>(c, "_activeClusterViews").Count,
                 "_activeClusterViews list rebuilt without the dissolved view");
-            yield return new WaitForSeconds(0.4f); // let delayed Destroy + fade finish
+            yield return new WaitForSeconds(0.4f);
         }
 
         [UnityTest]
@@ -148,12 +143,12 @@ namespace TileStories.Tests
             var s = Settings("cluster"); s.cluster_dissolve_grace_cycles = 0;
             var c = MakeController(s, Vector3.zero);
             var m = Members(new Vector3(0, 0, -4f), "p1", "p2");
-            Run(c, m[0].unit, m[1].unit); // c1: pooled
+            Run(c, m[0].unit, m[1].unit);
             var v = GetPrivate<List<MarkerClusterView>>(c, "_activeClusterViews")[0];
-            Run(c); // c2: grace 0 -> faded + Destroy scheduled
+            Run(c);
             Assert.AreEqual(0, GetPrivate<List<MarkerClusterView>>(c, "_activeClusterViews").Count,
                 "_activeClusterViews list rebuilt without the dissipated view");
-            yield return new WaitForSeconds(0.4f); // let Destroy(gameObject, 0.3f) fire
+            yield return new WaitForSeconds(0.4f);
             Assert.IsTrue(v == null, "grace-0 view destroyed immediately (no grace survival)");
         }
     }

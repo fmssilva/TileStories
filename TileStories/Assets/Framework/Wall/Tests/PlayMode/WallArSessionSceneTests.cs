@@ -23,8 +23,7 @@ namespace TileStories.Tests
         public IEnumerator BackToTracking()
         {
             var ar = Ar;
-            var zoom = Object.FindFirstObjectByType<ARZoomController>();
-            if (zoom != null) zoom.SetZoomImmediate(1f);
+            if (ar.FlatView != null) ar.FlatView.ZoomTo(1f);
             ar.DeviceStandIn = null;
             ar.NoArStandIn = false;
             Mock.Device = DeviceTracking.Tracking;
@@ -161,20 +160,28 @@ namespace TileStories.Tests
             Assert.AreEqual(target.PoiId, OnTap.OpenPoiId, "a tap on the flat wall opens the place's On tap (OT-21)");
 
             float fit = flat.Size;
-            var zoom = Object.FindFirstObjectByType<ARZoomController>();
-            Assert.IsNotNull(zoom, "precondition: the wall's zoom");
-            zoom.SetZoomImmediate(2f);
+            float fovBefore = cam.fieldOfView;
+            flat.ZoomTo(2f);
             yield return null;
             yield return null;
-            Assert.AreEqual(2f, ARZoomState.ZoomFactor, 1e-4, "precondition: the app's zoom at 2x");
+            Assert.AreEqual(2f, flat.Zoom, 1e-4, "precondition: the flat wall's own zoom at 2x");
             Assert.AreEqual(fit / 2f, flat.Size, 1e-4, "zoom 2x: twice as near");
+            Assert.AreEqual(fovBefore / 2f, cam.fieldOfView, 1e-3, "the flat wall's lens follows its zoom: markers keep their screen size");
+            var lod = Session.GetComponent<LODController>();
+            Assert.IsNotNull(lod, "precondition: the wall's LOD");
+            var near = lod.ComputeEffectiveDistances(new System.Collections.Generic.List<MarkerView> { target })[target.PoiId];
+            Assert.AreEqual(Vector3.Distance(cam.transform.position, target.UndisplacedWorldPosition) / 2f, near, 1e-3f, "LOD reads the flat wall's distance over its zoom");
+            flat.ZoomTo(99f);
+            Assert.AreEqual(FlatWallRule.MaxZoom, flat.Zoom, 1e-4, "never past its most");
+            flat.ZoomTo(2f);
             flat.Pan(new Vector2(-100000f, 0f));
             Assert.LessOrEqual(flat.Centre.x + flat.Size * cam.aspect, flat.Extent.xMax + 1e-4f, "the view stays on the wall");
 
-            zoom.SetZoomImmediate(1f);
+            flat.ZoomTo(1f);
             Ar.NoArStandIn = false;
             yield return Until(() => Ar.FlatView == null);
             Assert.IsFalse(cam.orthographic, "AR again: the camera as it was");
+            Assert.AreEqual(fovBefore, cam.fieldOfView, 1e-3, "...its lens too");
             Assert.AreEqual(camAt, cam.transform.position, "...at its place");
             SelectionEventBus.Clear();
 

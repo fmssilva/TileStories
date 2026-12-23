@@ -1,3 +1,6 @@
+// StaticState.ResetAll, owner by owner, back to a fresh domain
+// State put there through the owner's own API is gone after the call; every test runs between a snapshot
+// of every listed member and its restore, so the run and the developer's Editor keep their state.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -19,9 +22,6 @@ using TileStories.Media;
 
 namespace TileStories.Editor.Tests
 {
-    // StaticState.ResetAll, owner by owner: state put there through the owner's own API is gone after the call, back to what a fresh
-    // domain holds. ResetAll clears the statics of the open Editor too (its selection listeners, the palettes its scene configured), so
-    // every test runs between a snapshot of every listed member and its restore: the run and the developer's Editor keep their state.
     [Category("TestKit")]
     public class StaticStateResetTests
     {
@@ -33,7 +33,6 @@ namespace TileStories.Editor.Tests
         [TearDown]
         public void PutItBack() => _snapshot.Restore();
 
-        // Every Entry names members its owner really declares (the snapshot reaches each one)
         [Test]
         public void EveryEntry_NamesStaticsItsOwnerDeclares()
         {
@@ -61,17 +60,6 @@ namespace TileStories.Editor.Tests
             SelectionEventBus.Clear();
             SelectionEventBus.SelectCluster(new[] { "m0_a", "m0_b" });
             Assert.AreEqual(1, heard, "no listener of before the reset hears anything after it");
-        }
-
-        [Test]
-        public void TheZoom_IsBackAtOne()
-        {
-            ARZoomState.SetZoom(3f, 1f, 4f);
-            Assert.AreEqual(3f, ARZoomState.ZoomFactor, "precondition: zoomed in");
-
-            StaticState.ResetAll();
-
-            Assert.AreEqual(1f, ARZoomState.ZoomFactor);
         }
 
         [Test]
@@ -121,7 +109,7 @@ namespace TileStories.Editor.Tests
             StaticSnapshot.FieldOf(typeof(VoiceActivityIndicatorView), "s_unknownStyleLogged").SetValue(null, false);
             LogAssert.Expect(LogType.Warning, unknownStyle);
             VoiceActivityIndicatorView.ParseStyle("m0_style");
-            VoiceActivityIndicatorView.ParseStyle("m0_style");   // once: the second says nothing
+            VoiceActivityIndicatorView.ParseStyle("m0_style");
             var warned = (HashSet<string>)StaticSnapshot.FieldOf(typeof(MarkerOverlapResolver), "_warnedOnce").GetValue(null);
             warned.Add("m0_warning");
 

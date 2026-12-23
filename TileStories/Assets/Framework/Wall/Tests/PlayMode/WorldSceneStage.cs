@@ -25,7 +25,7 @@ namespace TileStories.Tests
             if (host.FlatView == null || !host.FlatView.isActiveAndEnabled)
                 host.ShowFlat(true, TileStories.AppShell.AppLaunchHost.Picture(session, screens));
             bool inside = at.x > 0 && at.x < 1 && at.y > 0 && at.y < 1;
-            ARZoomState.SetZoom(inside ? 2f : 4f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(inside ? 2f : 4f);
             for (int i = 0; i < 4; i++) yield return null;
             MarkerView Marker() => session.SpawnedMarkers.First(m => m != null && m.PoiId == place);
             var flat = host.FlatView;

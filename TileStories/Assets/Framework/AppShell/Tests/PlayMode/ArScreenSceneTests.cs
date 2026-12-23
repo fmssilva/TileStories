@@ -1,5 +1,6 @@
-// The AR screen's pieces on the real LivingRoom scene in the four looks: the bar's lit ✦ (CTA), On tap open, the edge's small panel, the
-// AR button; WP-71 by a real tap. (The main bar only ever chooses Explore: its CTA + Selected is printed on the States page.)
+// The AR screen's pieces on the real LivingRoom scene, four looks
+// The bar's lit CTA, On tap open, the edge's small panel and the AR button; WP-71 by a real tap.
+// The main bar only ever chooses Explore: its CTA + Selected is printed on the States page.
 using System.Collections;
 using System.IO;
 using NUnit.Framework;
@@ -15,9 +16,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Per look: On tap open on a place with the bar's ✦ lit (CTA) -> print; the camera turned away until the place is 4 m or more off the
-    // screen (Burst: the small panel at the edge, the chevron blinking) -> print; a real tap on the
-    // small panel opens the place's card at Half and On tap closes (WP-71). Prints: TestEvidence/ArScreen/<state>_<style>_<mode>.png.
     [Category("AppShell")]
     public class ArScreenSceneTests : SearchSceneFixture
     {
@@ -57,10 +55,9 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // The place's marker at the screen's lower middle, the flat wall at 2x
         private IEnumerator Frame()
         {
-            ARZoomState.SetZoom(2f, 1f, 12f);
+            UnityEngine.Object.FindFirstObjectByType<TileStories.Wall.FlatWallView>()?.ZoomTo(2f);
             yield return Frames(4);
             var at = Marker(Place).transform.position;
             float d = Vector3.Dot(at - Cam.transform.position, Cam.transform.forward);
@@ -86,7 +83,6 @@ namespace TileStories.Tests
                 yield return new WaitForSecondsRealtime(0.8f);
                 Assert.IsTrue(bar.HighlightShown && !bar.HighlightChosen, "the ✦ lit, not chosen (CTA)");
                 yield return Print("ontap" + look);
-                // - the place far off the screen: the small panel at the edge (Burst)
                 var panel = OnTap.Panel;
                 for (int i = 0; i < 80 && !panel.Burst; i++)
                 {

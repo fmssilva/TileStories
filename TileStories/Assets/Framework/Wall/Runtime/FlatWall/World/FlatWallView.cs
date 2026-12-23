@@ -1,4 +1,6 @@
-// The flat wall without AR: the wall's photo, its markers, pan and pinch
+// The flat wall without AR: photo, markers, pan, pinch zoom
+// The camera turns orthographic on the wall's photo; one finger pans, two fingers zoom 1x..FlatWallRule.MaxZoom
+// (never when a finger started on screen UI); its lens and LOD distance follow the zoom, so markers keep their screen size.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
@@ -8,16 +10,9 @@ using InputTouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 namespace TileStories.Wall
 {
-    // A phone without AR (WallArSessionHost.ShowFlat; App > 1.3.4 > A phone without AR = The flat wall): the scene's own camera turns
-    // orthographic and faces the wall's frame (its AR pose driver and camera feed paused), the wall's photo stands behind the places'
-    // markers, covering the whole view at the farthest zoom (FlatWallRule), and the markers stay the wall's own (taps, labels, LOD).
-    // The zoom is the app's one (ARZoomState: pinch, double tap, the zoom buttons, as in AR) on the fit; one finger pans past the tap's
-    // slop (the mouse's left drag in the Editor). Leaving restores the camera as it was. The tiled high-resolution copy comes after the pilot (M3L).
     public sealed class FlatWallView : MonoBehaviour
     {
-        // How far the camera stands in front of the nearest place (m): LOD's distance bands read it as a visitor's
         public const float ViewDistanceM = 2f;
-        // A drag shorter than this share of the screen's height is a tap (TapRule's 2 %)
         public const float TapSlopScreenRatio = 0.02f;
 
         private Camera _camera;
@@ -26,22 +21,25 @@ namespace TileStories.Wall
         private Quaternion _cameraLocalRot;
         private Transform _cameraParent;
         private bool _wasOrthographic;
-        private float _wasSize;
+        private float _wasSize, _wasFov;
         private int _wasMask;
         private int _layer;
         private readonly List<Behaviour> _paused = new List<Behaviour>();
-        private float _z;
+        private float _zNear;
+        private LODController _lod;
+        private bool _pinching;
+        private float _pinchZoom0, _pinchSpan0;
         private bool _dragging;
         private Vector2 _dragStart, _lastPointer;
 
         public Rect Extent { get; private set; }
         public float Fit { get; private set; }
+        public float Zoom { get; private set; } = 1f;
         public Vector2 Centre { get; private set; }
         public float Size => _camera != null ? _camera.orthographicSize : 0f;
         public Camera ViewCamera => _camera;
         public SpriteRenderer Photo { get; private set; }
 
-        // Make the flat wall over this session's markers (null without a main camera or places)
         public static FlatWallView Make(WallSession session, Texture2D photo)
         {
             var cam = Camera.main;
@@ -57,6 +55,8 @@ namespace TileStories.Wall
         {
             _root = session.MarkerSpawnRoot;
             _camera = cam;
+            _lod = session.GetComponent<LODController>();
+            if (_lod != null) _lod.DistanceScale = () => Zoom;
             var points = new List<Vector2>();
             float zNear = float.MaxValue, zFar = float.MinValue;
             foreach (var poi in session.Config != null && session.Config.pois != null ? session.Config.pois : new List<POIData>())
@@ -68,23 +68,23 @@ namespace TileStories.Wall
             }
             if (points.Count == 0) { zNear = zFar = 0f; points.Add(Vector2.zero); }
             Extent = FlatWallRule.Extent(points);
-            _z = zNear - ViewDistanceM;
+            _zNear = zNear;
 
-            // - the scene's camera, as it was: restored on leaving
             _cameraParent = cam.transform.parent;
             _cameraLocalPos = cam.transform.localPosition;
             _cameraLocalRot = cam.transform.localRotation;
             _wasOrthographic = cam.orthographic;
             _wasSize = cam.orthographicSize;
+            _wasFov = cam.fieldOfView;
             _wasMask = cam.cullingMask;
-            // - only the markers' layer and the photo: the room around a dev wall (its scan) is not the wall
             _layer = MarkerLayer(session);
             cam.cullingMask = 1 << _layer;
             Pause(cam.GetComponent<ARCameraBackground>());
             Pause(cam.GetComponent<UnityEngine.InputSystem.XR.TrackedPoseDriver>());
             cam.orthographic = true;
             Fit = FlatWallRule.Fit(Extent, cam.aspect);
-            cam.orthographicSize = FlatWallRule.SizeAt(Fit, ARZoomState.ZoomFactor);
+            cam.orthographicSize = FlatWallRule.SizeAt(Fit, Zoom);
+            cam.fieldOfView = _wasFov / Zoom;
             Centre = Extent.center;
             Place();
 
@@ -93,7 +93,6 @@ namespace TileStories.Wall
             TileStories.Services.TsLog.Info("[FlatWall] shown: " + points.Count + " places, " + Extent.width.ToString("F2") + " x " + Extent.height.ToString("F2") + " m");
         }
 
-        // The photo behind the farthest place, covering the view at the farthest zoom on any screen of this aspect
         private void MakePhoto(Texture2D photo, float zFar)
         {
             var go = new GameObject("FlatWallPhoto");
@@ -109,7 +108,6 @@ namespace TileStories.Wall
             Photo.sortingOrder = -100;
         }
 
-        // The layer the markers draw on (their canvases'); the UI layer before any marker exists
         private static int MarkerLayer(WallSession session)
         {
             foreach (var m in session.SpawnedMarkers)
@@ -125,15 +123,13 @@ namespace TileStories.Wall
             _paused.Add(b);
         }
 
-        // The camera at the view's centre, facing the wall's front
         private void Place()
         {
             Centre = FlatWallRule.Clamp(Centre, _camera.orthographicSize, _camera.aspect, Extent);
-            _camera.transform.position = _root.TransformPoint(new Vector3(Centre.x, Centre.y, _z));
+            _camera.transform.position = _root.TransformPoint(new Vector3(Centre.x, Centre.y, _zNear - ViewDistanceM));
             _camera.transform.rotation = _root.rotation;
         }
 
-        // Pan by a screen drag (px): the visitor's finger, and the tests' planted drags
         public void Pan(Vector2 screenDelta)
         {
             float metresPerPx = 2f * _camera.orthographicSize / Mathf.Max(1, Screen.height);
@@ -141,17 +137,27 @@ namespace TileStories.Wall
             Place();
         }
 
+        public void ZoomTo(float zoom)
+        {
+            Zoom = Mathf.Clamp(zoom, 1f, FlatWallRule.MaxZoom);
+            Frame();
+        }
+
+        private void Frame()
+        {
+            Fit = FlatWallRule.Fit(Extent, _camera.aspect);
+            _camera.orthographicSize = FlatWallRule.SizeAt(Fit, Zoom);
+            _camera.fieldOfView = _wasFov / Zoom;
+            Place();
+        }
+
         private void LateUpdate()
         {
             if (_camera == null) return;
-            // - the app's zoom (a screen turn changes the fit too)
-            Fit = FlatWallRule.Fit(Extent, _camera.aspect);
-            float size = FlatWallRule.SizeAt(Fit, ARZoomState.ZoomFactor);
-            if (!Mathf.Approximately(size, _camera.orthographicSize)) { _camera.orthographicSize = size; Place(); }
+            if (!Mathf.Approximately(FlatWallRule.SizeAt(FlatWallRule.Fit(Extent, _camera.aspect), Zoom), _camera.orthographicSize)) Frame();
             var touches = EnhancedTouch.Touch.activeTouches;
-            // - two fingers are the zoom's pinch (ARZoomGestureInput)
-            if (touches.Count >= 2) { _dragging = false; return; }
-            // - a finger that started on a wall panel is the panel's (its content), never the pan
+            if (touches.Count >= 2) { _dragging = false; Pinch(touches[0], touches[1]); return; }
+            _pinching = false;
             if (touches.Count == 1 && TileStories.Services.ScreenUIHit.IsClaimed(touches[0].startScreenPosition)) { _dragging = false; return; }
             if (touches.Count == 1) { Drag(touches[0].screenPosition, touches[0].phase == InputTouchPhase.Began); return; }
 #if UNITY_EDITOR
@@ -162,7 +168,17 @@ namespace TileStories.Wall
             _dragStart = Vector2.zero;
         }
 
-        // One pointer held: a pan once it passed the tap's slop (a short one stays a tap on a marker)
+        private void Pinch(EnhancedTouch.Touch a, EnhancedTouch.Touch b)
+        {
+            if (OnScreenUI(a) || OnScreenUI(b)) { _pinching = false; return; }
+            float span = Vector2.Distance(a.screenPosition, b.screenPosition);
+            if (!_pinching) { _pinching = true; _pinchZoom0 = Zoom; _pinchSpan0 = span; return; }
+            ZoomTo((float)TileStories.Services.PinchRule.Zoom(_pinchZoom0, _pinchSpan0, span, 1f, FlatWallRule.MaxZoom));
+        }
+
+        private static bool OnScreenUI(EnhancedTouch.Touch t) =>
+            TileStories.Services.ScreenUIHit.IsOverScreenUI(t.startScreenPosition) || TileStories.Services.ScreenUIHit.IsClaimed(t.startScreenPosition);
+
         private void Drag(Vector2 at, bool began)
         {
             if (began || (!_dragging && _dragStart == Vector2.zero)) { _dragStart = at; _lastPointer = at; _dragging = false; }
@@ -174,10 +190,12 @@ namespace TileStories.Wall
         private void OnDestroy()
         {
             EnhancedTouch.EnhancedTouchSupport.Disable();
+            if (_lod != null) _lod.DistanceScale = null;
             if (Photo != null && Photo.sprite != null) Destroy(Photo.sprite);
             if (_camera == null) return;
             _camera.orthographic = _wasOrthographic;
             _camera.orthographicSize = _wasSize;
+            _camera.fieldOfView = _wasFov;
             _camera.cullingMask = _wasMask;
             _camera.transform.SetParent(_cameraParent, true);
             _camera.transform.localPosition = _cameraLocalPos;

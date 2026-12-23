@@ -1,3 +1,6 @@
+// The real wall scene contains the LOD pipeline, wired to the wall
+// Every LOD test builds its own objects in code, so this contract keeps the shipped scene's LODController
+// wired to its WallSession, and proves the camera zoom rig is gone.
 using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
@@ -12,11 +15,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The real wall scene must actually CONTAIN the LOD pipeline and the zoom rig, wired to the
-    // wall's WallSession. Every LOD/zoom test builds its own objects in code, so without this
-    // contract the app shipped with no LODController at all (LOD, clusters and displacement never
-    // ran) and an ARZoomController with no WallSession (zoom silently disabled) while every test
-    // stayed green. Reads the SAVED scene file: opened additively when it is not already open.
     [Category("Wall")]
     public class LivingRoomSceneWiringTests
     {
@@ -34,7 +32,7 @@ namespace TileStories.Tests
             new SerializedObject(component).FindProperty(field).objectReferenceValue;
 
         [Test]
-        public void LivingRoomScene_HasTheLodPipelineAndZoomRig_WiredToTheWall()
+        public void LivingRoomScene_HasTheLodPipeline_WiredToTheWall_AndNoZoomRig()
         {
             var scene = SceneManager.GetSceneByPath(ScenePath);
             bool openedHere = !scene.isLoaded;
@@ -49,18 +47,8 @@ namespace TileStories.Tests
                 Assert.AreEqual(AssetDatabase.LoadAssetAtPath<GameObject>(ClusterPrefabPath), Ref(lod, "_clusterPrefab"),
                     "LODController can build clusters (POI_Cluster prefab assigned)");
 
-                var zoom = Only<ARZoomController>(scene);
-                Assert.AreSame(wall, Ref(zoom, "_wallSession"), "ARZoomController reads this wall's Zoom settings");
-                var gestures = Only<ARZoomGestureInput>(scene);
-                Assert.AreSame(zoom, Ref(gestures, "_zoom"), "pinch / double-tap drive the zoom controller");
-                Assert.AreSame(wall, Ref(gestures, "_wallSession"), "gestures read this wall's double-tap settings");
-
-                var buttons = Only<ZoomControlView>(scene);
-                Assert.AreSame(zoom, Ref(buttons, "_zoom"), "on-screen buttons drive the zoom controller");
-                Assert.IsNotNull(Ref(buttons, "_template"), "on-screen buttons have their layout");
-                var document = Ref(buttons, "_document") as UIDocument;
-                Assert.IsNotNull(document, "on-screen buttons mount into a UIDocument");
-                Assert.IsNotNull(document.panelSettings, "that UIDocument uses the shared PanelSettings");
+                Assert.IsFalse(scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Transform>(true)).Any(t => t.name == "ZoomRig"),
+                    "no camera zoom rig: the camera's field of view is always the lens's");
             }
             finally
             {
@@ -68,8 +56,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The POI Detail Card (_3.1): its own PoiCard object with its own UIDocument drawn above the search UI,
-        // bound to the wall and to both card stylesheets (tokens + layout)
         [Test]
         public void LivingRoomScene_HasThePoiCard_AboveTheSearchUi_WiredToTheWall()
         {
@@ -99,15 +85,11 @@ namespace TileStories.Tests
             }
         }
 
-        // Every block stylesheet on disk (CardParts.uss + one per family, _3.1 step 6C; Navigation.uss, _3.2 step 5a) is added by EVERY card
-        // host -- the wall's PoiCardHost and the Phase A CardGalleryHarness of both gallery scenes -- in the same order, CardParts first. A family .uss added
-        // without wiring would leave its blocks unstyled in one scene while the other looked right.
         [Test]
         public void BothCardHosts_AddEveryBlockStylesheet_InTheSameOrder()
         {
             const string cards = FrameworkPaths.Cards;
             const string blocks = FrameworkPaths.UiBlocks;
-            // - the components the composed blocks draw with (_3.3 S2a): their sheet is a card sheet like a family's
             const string components = FrameworkPaths.UiComponents;
             var onDisk = new[] { cards, FrameworkPaths.CardNavigation, blocks, components }.SelectMany(folder => System.IO.Directory.GetFiles(folder, "*.uss", System.IO.SearchOption.AllDirectories))
                 .Select(p => p.Replace('\\', '/'))
@@ -121,7 +103,6 @@ namespace TileStories.Tests
             foreach (var (path, type) in new[]
             {
                 (ScenePath, typeof(PoiCardHost)), (FrameworkPaths.CardGalleryScene, typeof(CardGalleryHarness)),
-                // - the navigation gallery (_3.2 step 5a) runs the same harness over its own list: the same sheets
                 (FrameworkPaths.CardNavGalleryScene, typeof(CardGalleryHarness)),
             })
             {
@@ -133,8 +114,6 @@ namespace TileStories.Tests
                     var host = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren(type, true)).Single();
                     var list = new SerializedObject(host).FindProperty("blockStyles");
                     var wired = Enumerable.Range(0, list.arraySize).Select(i => AssetDatabase.GetAssetPath(list.GetArrayElementAtIndex(i).objectReferenceValue)).ToList();
-                    // - a wall's own kinds bring their own stylesheets (_3.1 step 11): the wall scene may add sheets from Assets/Apps, and only there,
-                    //   after every framework one; the Phase A gallery is the framework's alone and names no app
                     var appSheets = wired.Where(w => w.StartsWith(FrameworkPaths.Apps + "/")).ToList();
                     var frameworkSheets = wired.Where(w => !w.StartsWith(FrameworkPaths.Apps + "/")).ToList();
                     CollectionAssert.AreEquivalent(onDisk, frameworkSheets, path + ": every block stylesheet, nothing missing or extra");

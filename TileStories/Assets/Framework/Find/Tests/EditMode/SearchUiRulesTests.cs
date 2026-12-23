@@ -1,3 +1,6 @@
+// Select, Filter & Search rules and views without a scene
+// Spec _2.6: the selection bus, the alpha rule, which panels show, the one result set, the facet evaluator and tray,
+// the results list, the minimap layout and view, and the detail card.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -13,10 +16,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The Select, Filter & Search rules and views without a scene (spec _2.6): the selection bus, the one
-    // alpha rule, zoom-on-select, which panels show, the one result set (search + filters + relax), the
-    // facet evaluator and tray, the results list, the minimap layout and view, the detail card, the search
-    // bar, voice, and the search demo's layout. Views are the real classes built into a plain VisualElement.
     [Category("Find")]
     public class SearchUiRulesTests
     {
@@ -25,8 +24,6 @@ namespace TileStories.Editor.Tests
 
         [TearDown]
         public void TearDown() => SelectionEventBus.ResetState();
-
-        // ---- selection bus ----
 
         [Test]
         public void SelectingTheSelectedPoiAgain_Clears_AndEveryListenerSeesOneEvent()
@@ -40,8 +37,8 @@ namespace TileStories.Editor.Tests
             {
                 SelectionEventBus.Select("a");
                 SelectionEventBus.Select("b");
-                SelectionEventBus.Select("b");     // re-tap: deselect
-                SelectionEventBus.Clear();         // nothing selected: no event
+                SelectionEventBus.Select("b");
+                SelectionEventBus.Clear();
                 CollectionAssert.AreEqual(new[] { "select:a", "select:b", "clear" }, events);
                 Assert.IsNull(SelectionEventBus.CurrentPoiId);
             }
@@ -67,75 +64,20 @@ namespace TileStories.Editor.Tests
             finally { SelectionEventBus.OnClusterSelected -= onCluster; }
         }
 
-        // ---- the one alpha rule ----
-
-        [TestCase(true, true, true, false, true, 1f)]     // selected: full even outside the result set
-        [TestCase(false, true, true, false, true, 0f)]    // outside the result set: the mismatch alpha, selection or not
+        [TestCase(true, true, true, false, true, 1f)]
+        [TestCase(false, true, true, false, true, 0f)]
         [TestCase(false, false, true, false, true, 0f)]
-        [TestCase(false, true, true, true, true, 0.3f)]   // in the set, another selected: the selection dim
-        [TestCase(false, true, false, false, true, 0.3f)] // no result set, another selected: the dim
-        [TestCase(false, true, false, false, false, 1f)]  // highlight off: no dim
-        [TestCase(false, false, true, true, true, 1f)]    // in the set, nothing selected: full
-        [TestCase(false, false, false, false, true, 1f)]  // nothing at all: full
+        [TestCase(false, true, true, true, true, 0.3f)]
+        [TestCase(false, true, false, false, true, 0.3f)]
+        [TestCase(false, true, false, false, false, 1f)]
+        [TestCase(false, false, true, true, true, 1f)]
+        [TestCase(false, false, false, false, true, 1f)]
         public void SelectionAlphaRule_TruthTable(bool isSelected, bool anySelected, bool resultSetActive, bool inResultSet,
             bool highlight, float expected)
         {
             Assert.AreEqual(expected, SelectionAlphaRule.AlphaFor(isSelected, anySelected, resultSetActive, inResultSet,
                 highlight, 0.3f, 0f), 1e-5);
         }
-
-        // ---- zoom-on-select ----
-
-        [Test]
-        public void ZoomOnSelect_EverySettingDecides()
-        {
-            var z = new ZoomOnSelectSettings { enabled = true, trigger = "marker", min_neighbours = 2, factor = 2f };
-            Assert.AreEqual(3f, ZoomOnSelectController.ComputeZoomTarget(z, false, 2, 1.5f), "a crowd of 2: zoom x2");
-            Assert.IsNull(ZoomOnSelectController.ComputeZoomTarget(z, false, 1, 1.5f), "below Min Neighbours: no zoom");
-            Assert.IsNull(ZoomOnSelectController.ComputeZoomTarget(z, true, 9, 1f), "trigger Marker: a cluster does not zoom");
-            z.trigger = "cluster";
-            Assert.IsNull(ZoomOnSelectController.ComputeZoomTarget(z, false, 9, 1f), "trigger Cluster: a marker does not zoom");
-            Assert.AreEqual(2f, ZoomOnSelectController.ComputeZoomTarget(z, true, 1, 1f), "a cluster is always a crowd");
-            z.trigger = "both";
-            Assert.AreEqual(2f, ZoomOnSelectController.ComputeZoomTarget(z, false, 2, 1f));
-            Assert.AreEqual(2f, ZoomOnSelectController.ComputeZoomTarget(z, true, 2, 1f));
-            z.factor = 3.5f;
-            Assert.AreEqual(3.5f, ZoomOnSelectController.ComputeZoomTarget(z, false, 2, 1f), 1e-5, "Zoom Factor");
-            z.enabled = false;
-            Assert.IsNull(ZoomOnSelectController.ComputeZoomTarget(z, false, 20, 1f), "Zoom on Select off");
-        }
-
-        [Test]
-        public void ZoomOnSelect_NeverPushesTheTappedPointOffScreen()
-        {
-            const float fov = 60f;
-            Assert.AreEqual(float.MaxValue, ZoomOnSelectController.MaxZoomKeepingOnScreen(Vector2.zero, fov), "the centre never limits");
-            foreach (float m in new[] { 0.1f, 0.3f, 0.5f, 0.8f })
-            {
-                float f = ZoomOnSelectController.MaxZoomKeepingOnScreen(new Vector2(m, -0.05f), fov);
-                // - after zooming by f (fov / f), the point's offset grows by tan(fov/2) / tan(fov/2f)
-                float after = m * Mathf.Tan(fov * 0.5f * Mathf.Deg2Rad) / Mathf.Tan(fov * 0.5f / f * Mathf.Deg2Rad);
-                Assert.AreEqual(ZoomOnSelectController.KeepOnScreen, after, 1e-3, $"offset {m}: the largest zoom lands it exactly on the margin");
-            }
-            Assert.AreEqual(1f, ZoomOnSelectController.MaxZoomKeepingOnScreen(new Vector2(0.9f, 0f), fov), "already past the margin: no room");
-
-            var z = new ZoomOnSelectSettings { factor = 3f, min_neighbours = 0 };
-            float cap = ZoomOnSelectController.MaxZoomKeepingOnScreen(new Vector2(0.5f, 0f), fov);
-            Assert.AreEqual(cap, ZoomOnSelectController.ComputeZoomTarget(z, false, 0, 1f, cap).Value, 1e-5, "Zoom Factor capped to keep it on screen");
-            Assert.IsNull(ZoomOnSelectController.ComputeZoomTarget(z, false, 0, 1f, 1.05f), "hardly any room: no pointless tiny zoom");
-            Assert.AreEqual(3f, ZoomOnSelectController.ComputeZoomTarget(z, false, 0, 1f, 10f).Value, 1e-5, "room enough: the full Zoom Factor");
-        }
-
-        [Test]
-        public void CountNeighbours_CountsTheOthersInsideTheRadius()
-        {
-            var others = new List<Vector2> { new(10, 0), new(0, 49), new(50, 1), new(300, 300) };
-            Assert.AreEqual(2, ZoomOnSelectController.CountNeighbours(Vector2.zero, others, 50f));
-            Assert.AreEqual(3, ZoomOnSelectController.CountNeighbours(Vector2.zero, others, 60f));
-            Assert.AreEqual(0, ZoomOnSelectController.CountNeighbours(Vector2.zero, others, 5f));
-        }
-
-        // ---- which panels show ----
 
         [Test]
         public void SearchPanelsRule_Table()
@@ -165,7 +107,6 @@ namespace TileStories.Editor.Tests
             var off = SearchPanelsRule.Resolve(true, ViewMode.Minimap, false, false, true, true, false);
             Assert.IsFalse(off.Minimap || off.MinimapButton, "Enable Minimap off: never");
 
-            // - the card at its full stop covers the top of the screen: the bar, the tray and the view switch step aside
             Assert.IsTrue(list.Top && idle.Top, "nothing covers the top: the search bar shows");
             var covered = SearchPanelsRule.Resolve(true, ViewMode.List, true, true, true, false, true);
             Assert.IsFalse(covered.Top || covered.ViewModes, "covered: no bar, no view switch");
@@ -175,12 +116,9 @@ namespace TileStories.Editor.Tests
                 Assert.IsFalse(SheetStopRule.CoversScreenTop(stop), stop + " leaves the top free (half is at most 40%)");
         }
 
-        // ---- view switch ----
-
         [Test]
         public void ViewModeControl_StartsFromTheSetting_OrTheRememberedView()
         {
-            // - the device's memory of the last view, of this test alone (never the developer's PlayerPrefs)
             using (var device = new IsolatedVisitorState())
             {
                 var control = new ViewModeControl(new VisualElement());
@@ -204,8 +142,6 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(ViewMode.List, reopened.Mode, "Remember Last View off: always Default View");
             }
         }
-
-        // ---- the one result set ----
 
         private static WallConfigData FacetWall() => new()
         {
@@ -265,7 +201,7 @@ namespace TileStories.Editor.Tests
             var c = FacetWall();
             var facets = new FacetSelection();
             facets.Set(FacetGroup.Category, "military", true);
-            facets.Set(FacetGroup.Badge, "intact", true);   // military AND intact: none
+            facets.Set(FacetGroup.Badge, "intact", true);
             var s = new SelectFilterSearchSettings();
             s.search.no_results_message = "Nothing for {query}";
             s.search.no_results_filters_message = "These filters leave nothing";
@@ -289,13 +225,11 @@ namespace TileStories.Editor.Tests
         public void StatusFacet_OnlyCountsPoisWithAStatus()
         {
             var c = FacetWall();
-            c.pois[0].status_level_key = "low";   // a stale key without has_status
+            c.pois[0].status_level_key = "low";
             var facets = new FacetSelection();
             facets.Set(FacetGroup.Status, "low", true);
             CollectionAssert.AreEquivalent(new[] { "b" }, FilterFacetEvaluator.CandidateIds(c.pois, facets));
         }
-
-        // ---- the filter tray ----
 
         [Test]
         public void FilterTray_ShowsEnabledGroupsByLabel_AndTogglesFilters()
@@ -314,7 +248,6 @@ namespace TileStories.Editor.Tests
             tray.Rebuild(groups);
             var chip = tray.Root.Q<Toggle>("facet-Badge-ruin");
             Assert.IsNotNull(chip, "one chip per row");
-            // (a real chip tap needs a live panel: SearchSceneTests taps one)
             tray.SetFacet(FacetGroup.Badge, "ruin", true);
             Assert.IsTrue(tray.Selection.IsActive(FacetGroup.Badge, "ruin"));
             Assert.IsTrue(chip.value, "the chip shows the filter is on");
@@ -322,7 +255,7 @@ namespace TileStories.Editor.Tests
             tray.SetFacet(FacetGroup.Badge, "ruin", true);
             Assert.AreEqual(1, changes, "setting a filter that is already on changes nothing");
 
-            groups[1].Choices.RemoveAt(0);          // 'intact' removed from the wall; 'ruin' stays
+            groups[1].Choices.RemoveAt(0);
             tray.Rebuild(groups);
             Assert.IsTrue(tray.Selection.IsActive(FacetGroup.Badge, "ruin"), "a rebuild keeps filters whose row still exists");
             tray.ClearAll();
@@ -330,7 +263,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(tray.Root.Q<Toggle>("facet-Badge-ruin").value, "Clear filters unticks the chips");
         }
 
-        // A wall with a "Period" Keyword Field on two POIs (spelled differently on each)
         private static WallConfigData PeriodWall(bool filterable)
         {
             var c = FacetWall();
@@ -382,8 +314,6 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("Remove filter: Gothic", ResultSetCoordinator.RelaxText(state.Relax.Value, FilterTrayView.BuildOptions(c, s.filter)));
         }
 
-        // ---- results list, card, search bar ----
-
         [Test]
         public void ResultsList_ShowsRows_OrTheMessageAndRelaxButton_AndARowTapSelects()
         {
@@ -394,7 +324,6 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(1, list.Rows.Count);
                 Assert.IsFalse(list.EmptyShown);
 
-                // (the relax button's real click needs a live panel: SearchSceneTests clicks it)
                 list.ShowRows(new List<ResultsListView.Row>(), "No matches", "Remove filter: X", () => { });
                 Assert.IsTrue(list.EmptyShown);
                 Assert.AreEqual("No matches", list.EmptyMessage);
@@ -408,7 +337,6 @@ namespace TileStories.Editor.Tests
             finally { list.Dispose(); }
         }
 
-        // The results rows and the card header's chip share one subtitle rule (the card itself: PoiCardSceneTests)
         [Test]
         public void PoiSubtitle_IsCategoryNameThenLevelName_EitherPartOptional()
         {
@@ -445,8 +373,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "religious" }, bar.SuggestionTerms);
         }
 
-        // ---- voice ----
-
         [Test]
         public void Voice_SearchesTheTranscript_AndNeedsABackend()
         {
@@ -470,8 +396,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(new VoiceSearchController(null, _ => { }).IsAvailable, "no backend: unavailable");
             voice.Dispose();
         }
-
-        // ---- minimap ----
 
         [Test]
         public void MinimapLayout_ProjectionAndBounds()
@@ -550,10 +474,6 @@ namespace TileStories.Editor.Tests
             finally { map.Dispose(); }
         }
 
-        // ---- the search demo's layout ----
-
-        // The index WallSession builds while the demo is on: the wall's taxonomy and vocabulary, the demo's POIs,
-        // plus the demo's own vocabulary (Material field, synonym group)
         private static (List<SearchDemoLayout.Entry> entries, WallConfigData searchConfig) DemoSearchConfig(SearchDemoSettings settings)
         {
             var wall = TestWall.Load();

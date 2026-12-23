@@ -1,11 +1,6 @@
 // POIEditorToolWindow.SearchFilter.cs
-//
+// 
 // Partial: the Select, Filter & Search section of Global Scene (_2.6_Select_Filter_Search.md). Enable, then
-// one sub-foldout per sub-block of select_filter_search -- Selection, Search, Filters, Results & Views,
-// Minimap, Voice -- then Keywords & Synonyms (the vocabulary: custom keyword fields and synonym groups) and
-// the shared Test sub-foldout (the search demo, Try a Query and the Live Search Readout). Texts live in
-// SearchFilterHelp.cs; option values in SelectFilterSearchOptions (runtime).
-
 using System.Collections.Generic;
 using System.Text;
 using UnityEditor;
@@ -18,7 +13,6 @@ namespace TileStories.Editor
 {
     public partial class POIEditorToolWindow
     {
-        // Keyword tables' own columns (this section's two tables only)
         private const float KeywordLabelColumnWidth = 130f;
         private const float KeywordRequiredColumnWidth = 64f;
         private const float KeywordFilterColumnWidth = 44f;
@@ -43,7 +37,6 @@ namespace TileStories.Editor
 
             s.enabled = DrawToggleField("Enable Select & Search", s.enabled, SearchEnabledHelp);
 
-            // off hides the settings (their values are kept); the Test stays, like every domain's
             if (s.enabled)
             {
                 DrawSearchSelectionSubSection(s.selection ??= new SelectionSettings());
@@ -59,7 +52,6 @@ namespace TileStories.Editor
                 DrawSearchTestControls);
         }
 
-        // What a tap does: the highlight dim and zoom-on-select
         private void DrawSearchSelectionSubSection(SelectionSettings sel)
         {
             if (!SubFoldout(ref _showSearchSelection, "Selection")) return;
@@ -70,20 +62,8 @@ namespace TileStories.Editor
                 sel.dim_alpha = DrawSliderField("Dim Others To", sel.dim_alpha, SelectionSettings.DimAlphaMin,
                     SelectionSettings.DimAlphaMax, DimOthersHelp, inner);
 
-            var zoom = sel.zoom ??= new ZoomOnSelectSettings();
-            zoom.enabled = DrawToggleField("Zoom on Select", zoom.enabled, ZoomOnSelectHelp, IndentLevel1);
-            if (!zoom.enabled) return;
-            zoom.trigger = DrawPopupField("Zoom Trigger", zoom.trigger, SelectFilterSearchOptions.Triggers, ZoomTriggerLabels,
-                ZoomTriggerHelp, inner);
-            zoom.neighbour_radius_px = DrawSliderField("Crowd Radius (px)", zoom.neighbour_radius_px,
-                ZoomOnSelectSettings.NeighbourRadiusMin, ZoomOnSelectSettings.NeighbourRadiusMax, CrowdRadiusHelp, inner);
-            zoom.min_neighbours = DrawIntSliderField("Min Neighbours", zoom.min_neighbours, ZoomOnSelectSettings.MinNeighboursMin,
-                ZoomOnSelectSettings.MinNeighboursMax, MinNeighboursHelp, inner);
-            zoom.factor = DrawSliderField("Zoom Factor", zoom.factor, ZoomOnSelectSettings.FactorMin, ZoomOnSelectSettings.FactorMax,
-                ZoomFactorHelp, inner);
         }
 
-        // How a query matches points
         private void DrawSearchSearchSubSection(SearchSettings search)
         {
             if (!SubFoldout(ref _showSearchSearch, "Search")) return;
@@ -99,7 +79,6 @@ namespace TileStories.Editor
             search.no_results_filters_message = DrawTextRow("No-Results (Filters)", search.no_results_filters_message, NoResultsFiltersHelp, IndentLevel1);
         }
 
-        // Which filters the visitor gets and what happens to everything else
         private void DrawSearchFiltersSubSection(FilterSettings filter)
         {
             if (!SubFoldout(ref _showSearchFilters, "Filters")) return;
@@ -115,7 +94,6 @@ namespace TileStories.Editor
             filter.relax_suggestion = DrawToggleField("Relax Suggestion", filter.relax_suggestion, RelaxHelp, IndentLevel1);
         }
 
-        // How results are shown, recent searches and suggestions
         private void DrawSearchResultsSubSection(ResultsSettings results)
         {
             if (!SubFoldout(ref _showSearchResults, "Results & Views")) return;
@@ -131,7 +109,6 @@ namespace TileStories.Editor
                     SelectFilterSearchOptions.SuggestionSources, SuggestionSourceLabels, SuggestionsHelp, IndentLevel1 + ConditionalAdvance);
         }
 
-        // The overview map
         private void DrawSearchMinimapSubSection(MinimapSettings map)
         {
             if (!SubFoldout(ref _showSearchMinimap, "Minimap")) return;
@@ -156,7 +133,6 @@ namespace TileStories.Editor
             map.bounds_max = DrawVector3Row("Bounds Max (m)", map.bounds_max, MinimapBoundsHelp, inner + ConditionalAdvance);
         }
 
-        // Speech input
         private void DrawSearchVoiceSubSection(VoiceSettings voice)
         {
             if (!SubFoldout(ref _showSearchVoice, "Voice")) return;
@@ -167,7 +143,6 @@ namespace TileStories.Editor
                     VoiceIndicatorLabels, VoiceIndicatorHelp, IndentLevel1 + ConditionalAdvance);
         }
 
-        // The search vocabulary: custom keyword fields and synonym groups
         private void DrawSearchKeywordsSubSection()
         {
             if (!SubFoldout(ref _showSearchKeywords, "Keywords & Synonyms")) return;
@@ -186,7 +161,6 @@ namespace TileStories.Editor
             DrawSynonymGroupsTable();
         }
 
-        // A collapsible sub-foldout title; true while open
         private static bool SubFoldout(ref bool open, string title)
         {
             EditorGUILayout.Space(4f);
@@ -194,7 +168,6 @@ namespace TileStories.Editor
             return open;
         }
 
-        // A labelled single-line text row on the shared row recipe
         private static string DrawTextRow(string label, string value, string helpText, float extraIndentPixels)
         {
             DrawEditorRow(out float rowWidth, out _, extraIndentPixels);
@@ -205,8 +178,6 @@ namespace TileStories.Editor
             return value;
         }
 
-        // A labelled Vector3 row on the shared row recipe (one line: IMGUI drops X/Y/Z onto a second
-        // line whenever wideMode is off, so it is forced on for this row only)
         private static Vector3 DrawVector3Row(string label, Vector3 value, string helpText, float extraIndentPixels)
         {
             DrawEditorRow(out float rowWidth, out _, extraIndentPixels);
@@ -220,9 +191,6 @@ namespace TileStories.Editor
             return value;
         }
 
-        // Custom keyword fields: Label, Required, Filter, Details, delete. Like every taxonomy table the row's
-        // key (what each POI's keyword list is stored under) is generated once and never shown, so renaming a
-        // field's label never moves a POI's keywords.
         private void DrawKeywordFieldsTable()
         {
             _config.search_fields ??= new List<SearchFieldDefinition>();
@@ -234,7 +202,6 @@ namespace TileStories.Editor
                 GUILayout.Space(TableGapBetweenGroups);
                 GUILayout.Label("Required", EditorStyles.miniBoldLabel, GUILayout.Width(KeywordRequiredColumnWidth));
                 GUILayout.Label("Filter", EditorStyles.miniBoldLabel, GUILayout.Width(KeywordFilterColumnWidth));
-                // - one (i) for the three columns, above the Details column (the tables' convention)
                 HelpInfoButton.Draw("Keyword Fields", "Label: " + KeywordFieldLabelHelp +
                     "\n\nRequired: " + KeywordFieldRequiredHelp + "\n\nFilter: " + KeywordFieldFilterHelp, 26f);
                 GUILayout.FlexibleSpace();
@@ -263,7 +230,6 @@ namespace TileStories.Editor
                 }
             }
 
-            // - applied after the loop: a row is never left half-drawn
             if (deleteIndex >= 0)
             {
                 var field = _config.search_fields[deleteIndex];
@@ -283,7 +249,6 @@ namespace TileStories.Editor
             EditorRowEnd();
         }
 
-        // Synonym groups: Word, the other words, delete
         private void DrawSynonymGroupsTable()
         {
             _config.synonym_groups ??= new List<SynonymGroup>();
@@ -322,7 +287,6 @@ namespace TileStories.Editor
             EditorRowEnd();
         }
 
-        // Select, Filter & Search > Test, before the guides: the demo, Try a Query, the readout
         private void DrawSearchTestControls()
         {
             DrawSearchDemoControls();
@@ -330,7 +294,6 @@ namespace TileStories.Editor
             DrawSearchLiveReadout();
         }
 
-        // "Add search demo" and, while it is on, its settings (built by SearchDemoSpawner from WallSession)
         private void DrawSearchDemoControls()
         {
             _config.search_demo ??= new SearchDemoSettings();
@@ -353,8 +316,6 @@ namespace TileStories.Editor
             demo.run_lod = DrawToggleField("Run LOD on the demo", demo.run_lod, SearchDemoRunLodHelp, inner);
         }
 
-        // "Try a Query": search a text in the running app as if the visitor typed it (it is also what the
-        // Editor mic hears); with the demo's test cases on, "Demo Query" picks one of them
         private void DrawTryQueryRow()
         {
             EditorGUILayout.Space(4f);
@@ -372,7 +333,6 @@ namespace TileStories.Editor
 
             var demo = _config.search_demo;
             if (demo == null || !demo.enabled || !demo.test_cases) return;
-            // - the popup's values are the queries themselves; "" = nothing picked (it always shows that again)
             var cases = SearchDemoLayout.TestCases();
             var queries = new string[cases.Count + 1];
             var labels = new string[cases.Count + 1];
@@ -396,7 +356,6 @@ namespace TileStories.Editor
 
         private static void RunTryQuery(string query) => FindFirstObjectByType<SearchUIHost>()?.SetQuery(query);
 
-        // "Live Search Readout": in Play Mode, what the running search shows right now
         private void DrawSearchLiveReadout()
         {
             EditorGUILayout.Space(4f);
@@ -412,7 +371,6 @@ namespace TileStories.Editor
                 _liveReadoutDrawnAt = EditorApplication.timeSinceStartup;
                 var host = FindFirstObjectByType<SearchUIHost>();
                 var wall = FindFirstObjectByType<WallSession>();
-                // - the demo's test cases, judged on the running index with the running settings
                 var demo = _config.search_demo;
                 var verdicts = wall != null && WallDemoHost.Of(wall).SearchDemoRoot != null && demo != null && demo.test_cases
                     ? SearchDemoCheck.Evaluate(FindHost.Of(wall).SearchIndex, wall.SelectFilterSearch?.search)
@@ -426,8 +384,6 @@ namespace TileStories.Editor
             EditorRowEnd();
         }
 
-        // The readout's text, one fact per line (pure, so its wording is tested); with the demo's test cases,
-        // one verdict line per case at the end
         internal static string SearchLiveReadout(string query, int activeFilters, int searchablePois, int indexedWords, ResultSetState state,
             IList<SearchDemoCheck.Verdict> demoVerdicts = null)
         {

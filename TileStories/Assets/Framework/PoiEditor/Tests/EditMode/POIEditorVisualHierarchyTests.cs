@@ -1,3 +1,6 @@
+// Tier-0 structural + reflection guards for the POI editor tool's
+// visual hierarchy: only the 2 top-level tab containers keep colored
+// boxes; per-POI header foldouts are bold + colored (PoiHeaderColor),
 using System;
 using System.IO;
 using System.Reflection;
@@ -6,13 +9,6 @@ using UnityEngine;
 
 namespace TileStories.Tests
 {
-    // Tier-0 structural + reflection guards for the POI editor tool's
-    // visual hierarchy: only the 2 top-level tab containers keep colored
-    // boxes; per-POI header foldouts are bold + colored (PoiHeaderColor),
-    // while the six Specific-Marker inner sub-sections render bold but
-    // uncolored (editor-default foldout text via FoldoutDefaultColor). The
-    // per-POI colored container is removed. These assertions prove the
-    // intended wiring is on disk rather than absent due to a stale recompile.
     [Category("PoiEditor")]
     public class POIEditorVisualHierarchyTests
     {
@@ -58,7 +54,6 @@ namespace TileStories.Tests
             return count;
         }
 
-        // Color constants drive the two outer containers and the inner titles.
         [Test]
         public void Color_Constants_ExpectedFieldsExist()
         {
@@ -72,11 +67,9 @@ namespace TileStories.Tests
             ReflectColor("EffectsSectionColor");
             ReflectColor("HierarchySectionColor");
             ReflectColor("LodSectionColor");
-            ReflectColor("ZoomSectionColor");
             ReflectColor("SearchFilterSectionColor");
         }
 
-        // The two now-removed colors must be gone so no dead references remain.
         [Test]
         public void Color_Constants_RemovedColorsAreGone()
         {
@@ -106,9 +99,7 @@ namespace TileStories.Tests
             Color sceneConfig = ReflectColor("SceneConfigSectionColor");
             Color globalSection = ReflectColor("GlobalSectionColor");
 
-            // The two big top-level containers must be visually separable.
             Assert.That(ColorDistance(global, specific), Is.GreaterThan(ColorEpsilon));
-            // Scene Configuration must not collide with either tab color.
             Assert.That(ColorDistance(sceneConfig, global), Is.GreaterThan(ColorEpsilon));
             Assert.That(ColorDistance(sceneConfig, specific), Is.GreaterThan(ColorEpsilon));
             Assert.That(ColorDistance(globalSection, global), Is.GreaterThan(ColorEpsilon));
@@ -117,8 +108,6 @@ namespace TileStories.Tests
         [Test]
         public void Color_Constants_GlobalInnerPaletteIsDistinct()
         {
-            // The 8 Global Scene inner sub-sections each carry their own color so
-            // the bold titles are individually distinguishable (no monochrome sea).
             var inner = new (string, Color)[]
             {
                 ("Marker", ReflectColor("MarkerSectionColor")),
@@ -127,7 +116,6 @@ namespace TileStories.Tests
                 ("Effects", ReflectColor("EffectsSectionColor")),
                 ("Hierarchy", ReflectColor("HierarchySectionColor")),
                 ("Lod", ReflectColor("LodSectionColor")),
-                ("Zoom", ReflectColor("ZoomSectionColor")),
                 ("SearchFilter", ReflectColor("SearchFilterSectionColor")),
             };
 
@@ -140,7 +128,6 @@ namespace TileStories.Tests
             }
         }
 
-        // DrawFramedFoldout keeps its signature (bold colored title + content).
         [Test]
         public void Method_DrawFramedFoldout_HasExpectedSignature()
         {
@@ -148,9 +135,6 @@ namespace TileStories.Tests
                 BindingFlags.NonPublic | BindingFlags.Static);
             Assert.IsNotNull(m, "DrawFramedFoldout should still exist");
             var ps = m.GetParameters();
-            // 6th param (rightAlignTrailing, bool) added so a caller like Position's
-            // header row can push its trailing content (Verified + help) to the row's
-            // far right edge instead of the default fixed-step placement.
             Assert.AreEqual(6, ps.Length);
             Assert.AreEqual(typeof(Action), ps[1].ParameterType);
             Assert.AreEqual(typeof(string), ps[2].ParameterType);
@@ -159,7 +143,6 @@ namespace TileStories.Tests
             Assert.AreEqual(typeof(bool), ps[5].ParameterType);
         }
 
-        // The outer-container helper is retained for the 2 big tab containers.
         [Test]
         public void Method_DrawTabContentContainer_HasExpectedSignature()
         {
@@ -183,8 +166,6 @@ namespace TileStories.Tests
             Assert.AreEqual(typeof(Color), ps[0].ParameterType);
         }
 
-        // Structural guard: per-POI colored container wrapper is gone and the
-        // 7 inner foldouts render directly under the POI header.
         [Test]
         public void Source_SpecificMarker_PerPoiContainerWrapperRemoved()
         {
@@ -196,8 +177,6 @@ namespace TileStories.Tests
                 "SpecificMarker should define 7 inner foldouts (Position, Marker Style, Badge Style, Outline, Summary & Keywords, Media (U-MD1b, MD-374..380), Card Content)");
         }
 
-        // Structural guard: left-border accent removed from DrawFramedFoldout,
-        // while the outer tab containers remain in the shell file.
         [Test]
         public void Source_MainFile_FramedFoldoutHasNoBorderAccent_ButOuterContainersRemain()
         {
@@ -210,8 +189,6 @@ namespace TileStories.Tests
                 "The outer tab containers (Global Scene, Specific Marker, Detail Card) must remain");
         }
 
-        // Structural guard: the per-POI IndentLevelScope wrapper that nests
-        // the six inner foldouts under each POI header is present in source.
         [Test]
         public void Source_SpecificMarker_PerPoiContainerWrapperPresent()
         {
@@ -220,8 +197,6 @@ namespace TileStories.Tests
                 "SpecificMarker must wrap per-POI sub-sections in EditorGUI.IndentLevelScope to nest under the POI header");
         }
 
-        // Structural guard: no Space() spacer between the tab bar and the selected
-        // tab's container, so the container sits flush beneath the tab button row.
         [Test]
         public void Source_MainFile_NoSpaceBetweenTabsAndTabContentContainer()
         {
@@ -235,10 +210,6 @@ namespace TileStories.Tests
                 "No EditorGUILayout.Space(...) should appear between the tab bar and the selected tab's container");
         }
 
-        // Structural guard: POI header foldouts are bold + colored via the shared
-        // CreateFoldoutStyle helper + PoiHeaderColorFor (stable per-POI palette
-        // color), while the seven inner sub-section foldouts pass the uncolored
-        // FoldoutDefaultColor token.
         [Test]
         public void Source_SpecificMarker_PoiHeaderViaPalette_InnerSectionsUncolored()
         {
@@ -263,7 +234,6 @@ namespace TileStories.Tests
                 "SearchKeywordsSectionColor must be gone from SpecificMarker source");
         }
 
-        // Tier-0: the per-POI header palette is a static Color[] of at least 10 entries.
         [Test]
         public void Color_Constants_PoiHeaderPalette_ArrayPresent_WithAtLeastTenColors()
         {
@@ -276,7 +246,6 @@ namespace TileStories.Tests
                 "PoiHeaderPalette should hold at least 10 colors");
         }
 
-        // Tier-0: palette entries are visually distinct (no two near-collisions).
         [Test]
         public void Color_Constants_PoiHeaderPalette_SelfDistinct()
         {
@@ -292,8 +261,6 @@ namespace TileStories.Tests
             }
         }
 
-        // Tier-0: PoiHeaderColorFor is deterministic per key, falls back to the
-        // index seed for empty keys, and always resolves to a palette member.
         [Test]
         public void Method_PoiHeaderColorFor_ReturnsPaletteMember_Stable_AndFallsBackToIndex()
         {
@@ -339,7 +306,6 @@ namespace TileStories.Tests
                 "Distinct POI keys should distribute across at least 2 palette colors");
         }
 
-        // Tier-0: the tab button row renders above BeginScrollView (pinned header).
         [Test]
         public void Source_MainFile_TabButtonsAboveScrollView()
         {
@@ -354,18 +320,12 @@ namespace TileStories.Tests
                 "No Space() spacer should appear between the tab button row and BeginScrollView");
         }
 
-        // Tier-0: DrawTabContentContainer must not call GetLastRect directly after the
-        // indent group begins when no label precedes the content (that throws
-        // "You cannot call GetLast immediately after beginning a group").
         [Test]
         public void Source_MainFile_TabContentContainer_ReservesRectWhenNoLabel()
         {
             string src = ReadSource(@"Framework\PoiEditor\Editor\POIEditorToolWindow.cs");
             Assert.IsTrue(src.Contains("GetControlRect(false, 0f"),
                 "Empty-label path must reserve a zero-height control rect instead of GetLastRect-after-group");
-            // Match the qualified call site: a comment may name the API by its
-            // bare name, but never as GUILayoutUtility.GetLastRect(), so the first
-            // real call site must follow a LabelField draw.
             int grIdx = src.IndexOf("GUILayoutUtility.GetLastRect()", StringComparison.Ordinal);
             int labelIdx = src.IndexOf("EditorGUILayout.LabelField", StringComparison.Ordinal);
             Assert.IsTrue(grIdx > labelIdx,
