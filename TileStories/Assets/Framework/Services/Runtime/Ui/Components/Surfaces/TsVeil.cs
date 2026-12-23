@@ -1,5 +1,5 @@
 // The Veil: the mode's glass over what lies under a piece.
-// It fills its parent; panel: the dense one under a panel over a page (path list, gallery panel; U-GLOBALS-S 23 Dec: the page text no longer reads through); scrim: the sheet's dim.
+// It fills its parent; glass by default (every panel's veil), scrim: the sheet's dim.
 using System;
 using UnityEngine.UIElements;
 
@@ -9,7 +9,7 @@ namespace TileStories.Services
     public partial class TsVeil : VisualElement
     {
         public const string Block = "ts-veil";
-        public static readonly string[] Forms = { "glass", "panel", "scrim" };
+        public static readonly string[] Forms = { "glass", "scrim" };
 
         private string _form = "glass";
 

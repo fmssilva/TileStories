@@ -1541,9 +1541,6 @@
     --ts-live-light-3: rgba(236, 160, 60, 0.8);
     /* DC-155: the living veil, frosted light glass */
     --ts-veil-glass: rgba(251, 248, 242, 0.72);
-    /* U-GLOBALS-S (23 Dec): the veil under a panel over a page (path list, gallery panel), the living veil's colour, opaque:
-       at 97 % (blended linear) the page text still read through */
-    --ts-surf-veil-panel: rgb(251, 248, 242);
     /* LY2-34: suggestions and the ask bar raised, near white (Premium keeps its own) */
     --ts-field-raised: rgb(253, 252, 250);
     /* AT-261 (U-CL KIT-AUDIT) */
@@ -2501,7 +2498,6 @@
     --ts-live-light-2: rgba(76, 123, 240, 0.18);
     --ts-live-light-3: rgba(255, 217, 138, 0.12);
     --ts-veil-glass: rgba(28, 26, 23, 0.82);
-    --ts-surf-veil-panel: rgb(28, 26, 23);
     --ts-field-raised: rgb(48, 50, 84);
     --ts-surf-glass-bar: rgba(26, 27, 30, 0.92);
     --ts-surf-glass-panel: var(--ts-surf-glass-bar);
@@ -3332,7 +3328,6 @@
     --ts-ink-3: rgb(201, 197, 230);
     --ts-line: rgb(143, 141, 184);
     --ts-veil: rgba(14, 18, 54, 0.98);
-    --ts-surf-veil-panel: rgb(16, 23, 58);
     --ts-chrome-glass-hero: rgb(24, 32, 80);
     --ts-navbar-main-chosen-ink: var(--ts-on-accent);
     --ts-navbar-main-chosen: var(--ts-accent);

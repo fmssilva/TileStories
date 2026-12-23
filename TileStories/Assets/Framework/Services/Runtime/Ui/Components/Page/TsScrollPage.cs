@@ -29,7 +29,7 @@ namespace TileStories.Services
             Overline.AddToClassList(Block + "__overline");
             Overline.style.display = string.IsNullOrEmpty(overline) ? DisplayStyle.None : DisplayStyle.Flex;
             Scroll.Add(Overline);
-            Veil = new TsVeil("panel") { name = "veil" };
+            Veil = new TsVeil() { name = "veil" };
             Veil.AddToClassList(Block + "__veil");
             Veil.style.display = DisplayStyle.None;
             Root.Add(Veil);

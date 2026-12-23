@@ -691,16 +691,26 @@ namespace TileStories.Tests
             }
         }
 
-        [UnityTest, Explicit("prints: U-GLOBALS-S veil sheet")]
-        public IEnumerator Prints_PathList_OverTheMediaItem_FourLooks()
+        [UnityTest, Explicit("prints: U-VEIL-GLASS veil sheet")]
+        public IEnumerator Prints_PathListAndGalleryFilters_TheGlassVeil_FourLooks()
         {
-            const string R = "rounds/U-GLOBALS-S/raw";
+            const string R = "rounds/U-VEIL-GLASS/raw";
             foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
             {
                 ThemeController.SetTheme(style);
                 ThemeController.SetMode(mode);
                 string look = style + "_" + mode;
                 yield return OpenCardsGallery();
+                var gallery = MediaGalleryMount.Current.Page;
+                gallery.Scroll.scrollOffset = new Vector2(0f, 400f);
+                yield return CardTestInput.Settle(0.8f);
+                yield return Tap(gallery.Field);
+                yield return CardTestInput.Settle(0.6f);
+                Assert.AreEqual(DisplayStyle.Flex, gallery.Veil.resolvedStyle.display, "precondition: the filters over the gallery, with the veil");
+                yield return Shot("veil_filters_" + look, R);
+                gallery.ShowFilters(false);
+                gallery.Scroll.scrollOffset = Vector2.zero;
+                yield return CardTestInput.Settle(0.5f);
                 yield return OpenGalleryTile(0);
                 Item.View.OpenList();
                 yield return CardTestInput.Settle(0.5f);
