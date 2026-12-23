@@ -1,8 +1,8 @@
 # U-WC2-4 · world-container · flight, printer, command bar (+ ‹ and the dock band from WC2-2/3)
 Size: M
-Stage: plan (the Architect checks the plan and gives the go; look details stay for U-WC2-7)
+Stage: build (go 23 Dec after TestEvidence/rounds/U-WC2-4/plan.md; look details stay for U-WC2-7)
 Base: 811797b
-Paths: TileStories/Assets/Framework/Wall/**; TileStories/Assets/Framework/AppShell/Runtime/**; TileStories/Assets/Framework/Services/Runtime/**; TileStories/Assets/Framework/Services/Editor/Theme/ThemeTableImport.cs; TileStories/Assets/Framework/Services/Tests/**; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/TestKit/**; TileStories/Assets/StreamingAssets/**/app/world.json; tools/kit_lint.baseline; tools/token_lint.baseline; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/valores.md; proj_guides/domains/settings/keys.md; proj_guides/domains/world-container/_world-container.md; TestEvidence/rounds/U-WC2-4/*
+Paths: TileStories/Assets/Framework/Wall/**; TileStories/Assets/Framework/AppShell/Runtime/**; TileStories/Assets/Framework/Services/Runtime/**; TileStories/Assets/Framework/Services/Editor/Theme/ThemeTableImport.cs; TileStories/Assets/Framework/Services/Tests/**; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/TestKit/**; TileStories/Assets/StreamingAssets/**/app/world.json; tools/kit_lint.baseline; tools/kit_catalog.py; tools/token_lint.baseline; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/valores.md; proj_guides/domains/settings/keys.md; proj_guides/domains/world-container/_world-container.md; TestEvidence/rounds/U-WC2-4/*
 Model: Opus, medium
 
 Goal: pictures fly out of the dock (the «printer») to their place with a trail; pieces that don't fit the wall (Float) fly and rest in the world, stay visible while the visitor reads about them in the dock and stay put when the dock closes; scrolling back in the dock returns a picture; leaving the page or ‹ flies every laid piece back to the dock. Each laid piece carries its command bar, centred on its base. The resting band keeps the dock (and the Guide) clear.
@@ -18,6 +18,8 @@ Look: `domains/world-container/_world-container.md` §19 (his rule above the tab
 - From U-WC2-2: ‹ returns the laid piece to the dock (not built in 2). From U-WC2-3 (§19 8b): `WorldLayer.Band` doesn't register the dock (or the Guide character) as a row, so a resting piece hides under the dock — fix in the band.
 - Owners: `TsComet` (trail), `TsCommandRows` Form World + `CommandRowsWidthRule`, `WorldFlyRule`, `WorldPrintRule`, `WorldLayer.Band`; Editor 1.2.8 › Flight + ▶ (demo stage `WorldStatesDemo`); data `app/world.json › fly`; settings read `motion.reduce`; nav: laid/flying pieces are states of the page, never path rows.
 - Restrictions: Unity one owner; Unity open → never checkout; never touch others' files (CardMenuOverlay.cs, NavBarRuleTests.cs, PoiEditor tests, design_review/otl + wcl2 pngs); size limits are warnings; the «Regras de todos os ecrãs» recipe in `_app-tab.md`.
+
+- Plan answers (Architect, 23 Dec): Q1 flight times = theme tokens by default, `app/world.json › fly` overrides when set (one reader); Q2 `TsComet` as is; Q3 ‹ order: page inner states → laid pieces fly back (stay on the page) → card steps → leave; Q4 `tools/kit_catalog.py` added to Paths (update the World container section: `WorldPiece`, `Print`, `Return`); Q6 reproduce the real dock first, one `layer.Add` in the host if missing; Q7 Form `world` = the type's buttons only.
 
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
