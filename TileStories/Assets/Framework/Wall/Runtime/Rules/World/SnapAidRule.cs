@@ -71,7 +71,7 @@ namespace TileStories.Wall
         public static double Bend => KitTheme.Double("--ts-line-ribbon-bend");
 
         public static double RestScale(double w, double h, ScreenRect band) =>
-            w <= 0 || h <= 0 ? 1 : Math.Min(1, Math.Min(RestShare * band.W / w, RestShare * band.H / h));
+            w <= 0 || h <= 0 || band.W <= 0 || band.H <= 0 ? 1 : Math.Min(1, Math.Min(RestShare * band.W / w, RestShare * band.H / h));
 
         public static ScreenRect Rest(EdgeSide side, double along, double w, double h, ScreenRect band)
         {

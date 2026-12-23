@@ -37,7 +37,7 @@ namespace TileStories.Wall
         private Vector2 _home;
         private float _flyT = -1f, _scale = 1f;
         private int _finger = -1;
-        private bool _mouse;
+        private bool _mouse, _settle;
         private Action _unbudget;
 
         public PlaceWorldGroup Group { get; private set; }
@@ -49,6 +49,7 @@ namespace TileStories.Wall
         public double Overlap { get; private set; }
         public bool Carried { get; private set; }
         public bool IsSnapped { get; private set; }
+        public bool Settling => _settle;
         public bool Floating { get; set; }
         public bool SpotOnScreen { get; private set; }
         public Rect SeenRect { get; private set; }
@@ -128,6 +129,7 @@ namespace TileStories.Wall
 
         public void Find()
         {
+            if (Floating && IsSnapped && _spot != null) _settle = true;
             Floating = _spot == null;
         }
 
@@ -156,8 +158,8 @@ namespace TileStories.Wall
             RestSide = EdgeSide.None;
             float scale = 1f;
             if (step == PlacingStep.Fly) FlyTo(spotCentre);
-            else _flyT = -1f;
-            if (step == PlacingStep.Guide && !Carried)
+            else if (!_settle) _flyT = -1f;
+            if (step == PlacingStep.Guide && !Carried && area.W > 0 && area.H > 0)
             {
                 var exit = EdgeGuideRule.Exit(new ScreenPoint(Math.Clamp(_home.x, area.L, area.Right), Math.Clamp(_home.y, area.T, area.Bottom)), seenSpot.Behind ? new ScreenPoint(area.L + area.W / 2, area.Bottom + area.H) : seenSpot, area.Right, area.Bottom);
                 RestSide = exit.Side;
@@ -174,7 +176,12 @@ namespace TileStories.Wall
                 _body.Size(Item.SizeM * _scale);
             }
             if (step == PlacingStep.Snapped && !IsSnapped) Snap(spotCentre);
-            if (IsSnapped) _centre = spotCentre;
+            if (IsSnapped && _settle && hasSpot)
+            {
+                FlyTo(spotCentre);
+                if (_flyT >= 1f) { _settle = false; _flyT = -1f; }
+            }
+            else if (IsSnapped) _centre = spotCentre;
 
             _body.Place(_centre - wall.forward * LiftM, wall);
             SeenRect = Bounds(cam, Corners(wall));

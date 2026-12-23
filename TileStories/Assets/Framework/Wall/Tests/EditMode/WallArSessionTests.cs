@@ -11,9 +11,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // WallArSession over ArSessionRule (M3c): a planted sequence raises each typed event once (state, content, steady, resumed,
-    // walked off), every state change is one study line `ar state <state>` and the first lock's carries the time to it; FlatWallRule
-    // frames the flat wall.
     [Category("Wall")]
     public class WallArSessionTests
     {
@@ -49,7 +46,6 @@ namespace TileStories.Editor.Tests
 
         private static void Run(WallArSession s, double seconds, DeviceTracking device = DeviceTracking.Tracking, bool localised = false, bool front = true)
         {
-            // - ten frames a second, the lock (if any) on the first
             for (int i = 0; i < Math.Round(seconds * 10); i++)
                 s.Step(new ArSessionInput { Dt = 0.1, Device = device, Localised = localised && i == 0, Foreground = front });
         }
@@ -70,21 +66,21 @@ namespace TileStories.Editor.Tests
             s.WalkedOff += () => walkedOff++;
 
             s.Started();
-            Run(s, 2.0, DeviceTracking.None);                    // finding: nothing yet
-            Run(s, 0.5, localised: true);                        // the first lock
-            Run(s, 1.5, DeviceTracking.None);                    // lost: the content fades after 1 s
-            Run(s, 1.0);                                         // the device tracks again: relocalising
-            Run(s, 0.5, localised: true);                        // the next lock
-            Run(s, 130, front: false);                           // the phone locked 130 s
-            Run(s, 0.5, localised: true);                        // back, found at once
+            Run(s, 2.0, DeviceTracking.None);
+            Run(s, 0.5, localised: true);
+            Run(s, 1.5, DeviceTracking.None);
+            Run(s, 1.0);
+            Run(s, 0.5, localised: true);
+            Run(s, 130, front: false);
+            Run(s, 0.5, localised: true);
 
             CollectionAssert.AreEqual(new[]
             {
                 "Localising>Localising", "Localising>Tracking", "Tracking>Lost", "Lost>Relocalising", "Relocalising>Tracking",
                 "Tracking>Background", "Background>Tracking",
             }, states, "each state change once, the first step names the start");
-            CollectionAssert.AreEqual(new[] { false, true, false, true, false, true }, content,
-                "finding hides, the lock shows, 1 s lost hides, relocalising shows (ghost), the background hides, back shows");
+            CollectionAssert.AreEqual(new[] { false, true, false, true }, content,
+                "finding hides, the lock shows, a loss never hides (nothing fades), the background hides, back shows");
             CollectionAssert.AreEqual(new[] { true, false, true, false, true }, steady, "steady only while tracking");
             Assert.AreEqual(1, resumed.Count, "one resume");
             Assert.AreEqual(130.0, resumed[0], 0.15, "the time away");
@@ -102,20 +98,19 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void AShortLoss_UnderTheFade_NeverHidesTheContent()
+        public void ALoss_NeverHidesTheContent()
         {
             var s = new WallArSession();
             var content = new List<bool>();
             Run(s, 0.1, localised: true);
             s.ContentChanged += v => content.Add(v);
-            Run(s, 0.9, DeviceTracking.None);
+            Run(s, 30, DeviceTracking.None);
             Assert.AreEqual(ArSessionState.Lost, s.Status.State);
             Run(s, 0.1, localised: true);
             Assert.AreEqual(ArSessionState.Tracking, s.Status.State);
-            CollectionAssert.IsEmpty(content, "0.9 s lost: the markers never faded");
+            CollectionAssert.IsEmpty(content, "30 s lost: the markers never faded");
         }
 
-        // ---- FlatWallRule ----
 
         [Test]
         public void TheFlatWall_FitsTheWholeExtent_ZoomsByTheAppsZoom_AndKeepsTheViewOnIt()
@@ -136,7 +131,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(FlatWallRule.MinSideM, FlatWallRule.Extent(new[] { Vector2.zero }).width, 1e-5, "one place: the smallest side");
         }
 
-        // ---- the main hint's form ----
 
         [Test]
         public void AWallWithNoArSession_TellsOnlyItsStepBackFromTheBackground()

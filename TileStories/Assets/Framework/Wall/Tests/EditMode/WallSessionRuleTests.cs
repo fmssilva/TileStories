@@ -4,8 +4,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The AR session's states (_6.0 section 8; _4.3 F1's Lost, _4.5.1 section 4.3's walk-off) and look-away (src/world/look-away.js,
-    // test12o [look])
     [Category("Wall")]
     public class WallSessionRuleTests
     {
@@ -34,14 +32,15 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void Lost_TheContentFadesAfter1S_ThenRelocalising_WallStepsWaitUntilTheLock()
+        public void Lost_NothingFades_TheHintAfter1S_ThenRelocalising_WallStepsWaitUntilTheLock()
         {
             var lost = S(Tracking(), 0.1, DeviceTracking.None);
             Assert.AreEqual((ArSessionState.Lost, true, false, TrackingHint.None), (lost.Next.State, lost.ContentShown, lost.WallSteady, lost.Hint));
             var at09 = S(lost.Next, 0.9, DeviceTracking.None);
             Assert.IsTrue(at09.ContentShown, "0.9 s lost: still shown");
             var at10 = S(at09.Next, 0.1, DeviceTracking.None);
-            Assert.AreEqual((false, TrackingHint.PointAtTheWall), (at10.ContentShown, at10.Hint), "1 s lost: faded");
+            Assert.AreEqual((true, TrackingHint.PointAtTheWall), (at10.ContentShown, at10.Hint), "1 s lost: still shown (nothing fades), the hint");
+            Assert.IsTrue(S(at10.Next, 60, DeviceTracking.None).ContentShown, "a minute lost: the markers stay");
             var reloc = S(at10.Next, 0.1);
             Assert.AreEqual((ArSessionState.Relocalising, true, false, TrackingHint.FindTheWall), (reloc.Next.State, reloc.ContentShown, reloc.WallSteady, reloc.Hint));
             var still = S(reloc.Next, 5);

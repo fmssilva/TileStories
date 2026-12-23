@@ -101,6 +101,8 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool Stack { get => ClassListContains(Block + "--stack"); set => EnableInClassList(Block + "--stack", value); }
 
+        [UxmlAttribute] public bool Column { get => ClassListContains(Block + "--column"); set { EnableInClassList(Block + "--column", value); if (value) Stack = true; } }
+
         [UxmlAttribute]
         public bool Below
         {
@@ -155,6 +157,7 @@ namespace TileStories.Services
         {
             var button = new TsButton(words, kind, "s", clicked) { name = "act-" + _acts.childCount };
             button.AddToClassList(Block + "__act");
+            button.EnableInClassList(Block + "__act--first", _acts.childCount == 0);
             _acts.Add(button);
             if (_kind == "system") SystemActs();
             ShowActions();

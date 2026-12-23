@@ -1090,6 +1090,8 @@
     --ts-duration-page-close: 0.3s;
     /* U-WC2-2: a laid piece's flight to its spot (U-WC2-4 owns the flight) */
     --ts-duration-piece-fly: 0.3s;
+    /* U-WC2-3: a snapped piece floats this long after the wall is found again, then settles */
+    --ts-duration-piece-settle: 0.3s;
     --ts-duration-slower: 0.5s;
     --ts-duration-fade: 0.2s;
     --ts-duration-pulse: 1.8s;
@@ -2184,6 +2186,7 @@
     --ts-duration-page-open: 0.3s;
     --ts-duration-page-close: 0.3s;
     --ts-duration-piece-fly: 0.3s;
+    --ts-duration-piece-settle: 0.3s;
     --ts-duration-slower: 0.5s;
     --ts-duration-fade: 0.2s;
     --ts-duration-pulse: 1.8s;

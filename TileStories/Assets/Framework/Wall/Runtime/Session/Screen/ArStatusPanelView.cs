@@ -1,4 +1,4 @@
-// What comes out of the AR button: the state's notice or mark, or the AR status panel.
+// Out of the AR button: notice, mark, question or status panel.
 using System;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -32,7 +32,13 @@ namespace TileStories.Wall
                 Act(Notice.AddAction(AppWords.Get("ar_use_photo"), null), ArStatusRule.ActPhoto);
                 Act(Notice.AddAction(AppWords.Get("ar_keep"), null, "main"), ArStatusRule.ActKeep);
             }
-            if (n.Form == ArStatusRule.Notice) Notice.Add(Close());
+            if (n.Ask)
+            {
+                Notice.Column = true;
+                Act(Notice.AddAction(AppWords.Get("off_wall_screen"), null), ArStatusRule.ActScreen).Icon = "phone";
+                Act(Notice.AddAction(AppWords.Get("off_wall_continue"), null, "main"), ArStatusRule.ActContinue).Icon = "ar";
+            }
+            else if (n.Form == ArStatusRule.Notice) Notice.Add(Close());
             Root.Add(Notice);
         }
 
@@ -99,10 +105,11 @@ namespace TileStories.Wall
             return x;
         }
 
-        private void Act(Button b, string key)
+        private T Act<T>(T b, string key) where T : Button
         {
             b.name = ActName(key);
             b.clicked += () => Acted?.Invoke(key);
+            return b;
         }
 
         public static string ActName(string key) => "ar-act-" + key;

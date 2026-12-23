@@ -3770,6 +3770,11 @@ MonoBehaviour:
       role: 
       state: 3
       note: 'U-WC2-2: a laid piece''s flight to its spot (U-WC2-4 owns the flight)'
+    - name: --ts-duration-piece-settle
+      value: 0.3
+      role: 
+      state: 3
+      note: 'U-WC2-3: a snapped piece floats this long after the wall is found again, then settles'
     - name: --ts-duration-slower
       value: 0.5
       role: 

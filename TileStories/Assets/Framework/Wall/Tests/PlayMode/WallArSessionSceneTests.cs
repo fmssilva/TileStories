@@ -1,4 +1,6 @@
 // The AR session on the real wall: lose, find, hint, flat wall
+// The real LivingRoomScene's mock tracker: lost, the markers stay (§20); the device back, Relocalising; the lock, the same markers.
+// The hint comes out of the AR button after 1 s lost (not with its row off) and leaves on the find; no AR: the flat wall.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,13 +13,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // WallArSessionHost on the real LivingRoomScene with its MockLocalizationProvider (M3c):
-    //   - lose the wall: Lost, the markers still shown under 1 s, faded after it (each marker's content channel, its alpha 0); the
-    //     device back without a lock: Relocalising, shown, not steady; the lock: Tracking, the SAME marker instances back;
-    //   - the hint (record main.hint) docks while lost after the fade, under the offline notice, words main_hint / main_hint_line;
-    //     none with App > 1.3.4 > Hint when the wall is out of view off; it leaves on the find;
-    //   - a phone without AR (the host's no-AR stand-in): the flat wall (an orthographic view facing the wall, the wall's photo, the
-    //     markers on screen, a real tap selects a place, the app's zoom zooms it); A phone without AR = Explore: Explore opens instead.
     [Category("Wall")]
     public class WallArSessionSceneTests : SearchSceneFixture
     {
@@ -41,11 +36,9 @@ namespace TileStories.Tests
             if (AppNetwork.Service != null) AppNetwork.Service.StandIn = null;
             if (AppScreens.Router != null && AppScreens.Router.View != RouterRule.Main) AppScreens.Router.Go(RouterRule.Main, RouterRule.Closed, true);
             yield return Until(() => ar.State == ArSessionState.Tracking && Session.SpawnedMarkers.All(m => m == null || m.ContentShown));
-            // - the markers' fade back in ends before the next test reads them
             yield return Wait(MaxReveal() + 0.2f);
         }
 
-        // Frames until `done` holds, at most `seconds` of real time
         private static IEnumerator Until(System.Func<bool> done, float seconds = 4f)
         {
             float end = Time.realtimeSinceStartup + seconds;
@@ -58,7 +51,7 @@ namespace TileStories.Tests
 
         [Category("Core")]
         [UnityTest]
-        public IEnumerator LoseTheWall_TheMarkersFadeAfterOneSecond_FindIt_RelocalisingThenTracking_TheSameMarkers()
+        public IEnumerator LoseTheWall_TheMarkersStay_FindIt_RelocalisingThenTracking_TheSameMarkers()
         {
             var ar = Ar;
             var before = Session.SpawnedMarkers.Where(m => m != null).ToList();
@@ -78,15 +71,10 @@ namespace TileStories.Tests
             Assert.AreEqual(ArSessionState.Lost, ar.State, "the device lost tracking: Lost");
             Assert.IsFalse(surface.IsLocalised, "lost: not steady (the card's place in AR waits)");
             Assert.AreEqual(1, changes, "one change for the card");
-            yield return Wait(0.5f);
-            Assert.Less(Time.realtimeSinceStartup - lostAt, 1f, "precondition: still under the fade");
-            Assert.IsTrue(ar.ContentShown && before.All(m => m.ContentShown), "under 1 s: the markers stay");
-            yield return Until(() => !ar.ContentShown, 2f);
-            Assert.IsFalse(ar.ContentShown, "1 s lost: the content hides");
-            Assert.GreaterOrEqual(Time.realtimeSinceStartup - lostAt, ar.Session.Rules.LostFadeS - 0.05, "not before the fade");
-            yield return Wait(MaxReveal() + 0.2f);
-            Assert.IsTrue(before.All(m => !m.ContentShown && AlphaOf(m) < 0.01f), "every marker faded out");
-            Assert.IsTrue(before.All(m => m != null), "hidden, never destroyed");
+            yield return Wait(2f + MaxReveal());
+            Assert.GreaterOrEqual(Time.realtimeSinceStartup - lostAt, 2f, "precondition: well past the old 1 s fade");
+            Assert.IsTrue(ar.ContentShown && before.All(m => m.ContentShown), "lost: nothing fades (§20)");
+            Assert.IsTrue(shown.All(m => AlphaOf(m) > 0.5f), "the drawn markers stay drawn");
 
             Mock.Device = DeviceTracking.Tracking;
             yield return Until(() => ar.State == ArSessionState.Relocalising);
@@ -110,7 +98,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheHint_ComesOutOfTheArButtonAfterTheFade_NotWithTheRowOff_AndLeavesOnTheFind()
+        public IEnumerator TheHint_ComesOutOfTheArButtonAfterOneSecond_NotWithTheRowOff_AndLeavesOnTheFind()
         {
             var pop = MainScreenHost.Current?.ArPop;
             Assert.IsNotNull(pop, "precondition: the main screen's AR pop");
@@ -120,7 +108,7 @@ namespace TileStories.Tests
             Mock.LockEveryS = 0f;
             Ar.DeviceStandIn = DeviceTracking.None;
             yield return Wait(0.5f);
-            Assert.IsNull(pop.View.Notice, "under the fade: no hint yet");
+            Assert.IsNull(pop.View.Notice, "under 1 s: no hint yet");
             Assert.AreEqual("gone", pop.Button.Status, "lost: the dot says it at once");
             yield return Until(() => pop.View.Notice != null && pop.Open && pop.View.Root.worldBound.width > 0f);
             yield return Wait(1f);
@@ -162,8 +150,6 @@ namespace TileStories.Tests
             Assert.IsFalse(Ar.WallSteady, "never steady: nothing stands in the room");
             yield return Wait(0.5f);
 
-            // - the markers drawn now are on the screen, and a real tap on one opens its On tap (one turned to the view: the dev room's
-            //   markers face its walls, a real wall's all face the visitor)
             var onScreen = Session.SpawnedMarkers.Where(m => m != null && AlphaOf(m) > 0.5f && ScreenPointOf(m) != null).ToList();
             Assert.Greater(onScreen.Count, 0, "markers on the flat wall's screen");
             var target = onScreen.FirstOrDefault(m => HasCard(m) && Vector3.Dot(m.transform.forward, cam.transform.forward) > 0.9f);
@@ -174,7 +160,6 @@ namespace TileStories.Tests
             yield return null;
             Assert.AreEqual(target.PoiId, OnTap.OpenPoiId, "a tap on the flat wall opens the place's On tap (OT-21)");
 
-            // - the app's zoom (pinch, double tap, the buttons: ARZoomState) zooms the flat wall; a pan stays on the wall
             float fit = flat.Size;
             var zoom = Object.FindFirstObjectByType<ARZoomController>();
             Assert.IsNotNull(zoom, "precondition: the wall's zoom");

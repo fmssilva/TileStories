@@ -108,6 +108,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(100, arrow[arrow.Count - 1].X, 1e-9, "the ribbon ends on the spot");
             Assert.AreEqual(1, SnapAidRule.RestScale(120, 80, band), 1e-9, "a small piece rests at its size");
             Assert.AreEqual(SnapAidRule.RestShare * 358 / 340, SnapAidRule.RestScale(340, 200, band), 1e-9, "a piece wider than the share shrinks to it at the side");
+            Assert.AreEqual(1, SnapAidRule.RestScale(340, 200, new ScreenRect(0, 400, 358, 0)), 1e-9, "a band with no room (a full card over it): no scale, never 0 or NaN");
         }
 
         [Test]

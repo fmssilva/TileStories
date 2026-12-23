@@ -314,8 +314,17 @@ namespace TileStories.AppShell
             _path.Motion = false;
             _path.Hide = null;
             _path.Lost = () => { if (_media.IsOpen) _media.Close(); };
+            _path.ToScreen = ToScreen;
             _path.Capture = () => AppMediaHost.LineOf(_media, _path.Address, _shown);
             _path.Open(_shown.Address, _shown.Kind, _media.From);
+        }
+
+        public bool ToScreen()
+        {
+            if (Page == null || _card?.Sheet == null || Place != PagePlace.World) return false;
+            _last = PagePlace.Screen;
+            Put(PagePlace.Screen);
+            return true;
         }
 
         private bool TakeWhere()

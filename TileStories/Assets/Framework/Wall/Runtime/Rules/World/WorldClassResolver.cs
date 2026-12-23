@@ -1,5 +1,5 @@
-// A client's world class now, and the snap overlap (pure).
-// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; SnapOverlapOf: wall > app > PlacingAids.VisitOverlap.
+// A client's world class, the snap overlap, the lost wall's wait.
+// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; SnapOverlapOf, AskAfterOf: wall > app > code.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -67,6 +67,12 @@ namespace TileStories.Wall
         {
             double? v = Rule(wall, app, w => w.placing?.snap_overlap ?? WorldCell.Empty);
             return v.HasValue && v.Value > 0 && v.Value <= 1 ? v.Value : PlacingAids.VisitOverlap;
+        }
+
+        public static double AskAfterOf(WorldDocument wall, WorldDocument app = null)
+        {
+            double? v = Rule(wall, app, w => w.off_wall?.ask_after_s ?? WorldCell.Empty);
+            return v.HasValue && v.Value > 0 ? v.Value : WallViewRule.AskAfterS;
         }
 
         public static List<string> Changed(string cls, WorldCell cell)

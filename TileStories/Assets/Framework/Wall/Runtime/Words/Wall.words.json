@@ -261,6 +261,34 @@
       "where": "Suggestions: {where} further than 8 m.",
       "cells": [{"key": "en", "value": "further along the wall"}, {"key": "pt", "value": "mais adiante na parede"}],
       "lab": [{"key": "en", "value": "further along the wall"}, {"key": "pt", "value": "mais adiante na parede"}]
+    },
+    {
+      "key": "off_wall_title",
+      "owner": "wall:off",
+      "where": "The lost-wall question's title (U-WC2-3): the localiser no longer knows where the wall is.",
+      "cells": [{"key": "en", "value": "We lost the wall."}, {"key": "pt", "value": "Perdemos a parede."}],
+      "lab": [{"key": "en", "value": "We lost the wall."}, {"key": "pt", "value": "Perdemos a parede."}]
+    },
+    {
+      "key": "off_wall_line",
+      "owner": "wall:off",
+      "where": "The lost-wall question's line under its title.",
+      "cells": [{"key": "en", "value": "Point at the wall to find it again, or see it all on screen."}, {"key": "pt", "value": "Aponta para a parede para a voltar a encontrar, ou vê tudo no ecrã."}],
+      "lab": [{"key": "en", "value": "Point at the wall to find it again, or see it all on screen."}, {"key": "pt", "value": "Aponta para a parede para a voltar a encontrar, ou vê tudo no ecrã."}]
+    },
+    {
+      "key": "off_wall_screen",
+      "owner": "wall:off",
+      "where": "The lost-wall question's button: the same page on the screen.",
+      "cells": [{"key": "en", "value": "See it on screen"}, {"key": "pt", "value": "Ver no ecrã"}],
+      "lab": [{"key": "en", "value": "See it on screen"}, {"key": "pt", "value": "Ver no ecrã"}]
+    },
+    {
+      "key": "off_wall_continue",
+      "owner": "wall:off",
+      "where": "The lost-wall question's button: stay on the wall.",
+      "cells": [{"key": "en", "value": "Continue on the wall"}, {"key": "pt", "value": "Continuar na parede"}],
+      "lab": [{"key": "en", "value": "Continue on the wall"}, {"key": "pt", "value": "Continuar na parede"}]
     }
   ]
 }

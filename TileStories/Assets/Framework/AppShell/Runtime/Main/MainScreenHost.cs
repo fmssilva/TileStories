@@ -1,3 +1,6 @@
+// The main AR screen's chrome: top buttons, action bar, Mini, guide panel.
+// The main AR screen's chrome on the boot's app object: top buttons (in the search's top row), the action bar, the Mini's place and the guide's panel, on a chrome layer over the wall; what shows is ActionBarRule's; the guide's strip and options over the card;
+// one Azu (DC-192): the Avatar buttons share AvatarSlots, MascotPresenceHost gives the face to one; the bar's ✦ opens the guide's panel.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -10,9 +13,6 @@ using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
-    // The main AR screen's chrome: top buttons, action bar, Mini, guide panel.
-    // The main AR screen's chrome on the boot's app object: top buttons (in the search's top row), the action bar, the Mini's place and the guide's panel, on a chrome layer over the wall; what shows is ActionBarRule's; the guide's strip and options over the card;
-    // one Azu (DC-192): the Avatar buttons share AvatarSlots, MascotPresenceHost gives the face to one; the bar's ✦ opens the guide's panel.
     public sealed class MainScreenHost : MonoBehaviour
     {
         public const string LayerClass = "main-chrome", BarClass = "main-chrome__bar", FootClass = "main-chrome__foot";
@@ -124,6 +124,7 @@ namespace TileStories.AppShell
             float railRoom = PlaceRail();
             _search?.SetRightInset(Mathf.Max(railRoom, wide && side > 0f ? side + BarGap : 0f));
             if (sheet != null) sheet.TopReserve ??= TopRowFoot;
+            ArPop.HeadFoot ??= PageHeadFoot;
             ArPop.Sync(screens.Root, ActionBarRule.BarShows(state, true, tourOn, AppScreens.Current.Overlays) && AppLaunchHost.Host.EntryPage == null);
             UiEffects.Driver.Tick();
         }
@@ -208,6 +209,13 @@ namespace TileStories.AppShell
         }
 
         private float BarGap => Mathf.Max(0f, Bar.FootClearance - Bar.BarHeight);
+
+        private float PageHeadFoot()
+        {
+            var flow = _card?.Sheet?.Flow;
+            var head = flow != null && flow.Shown && _card.Sheet.IsOpen ? flow.Root : null;
+            return head != null && head.panel != null && head.worldBound.height > 0f ? head.worldBound.yMax : TopRowFoot();
+        }
 
         private float TopRowFoot()
         {

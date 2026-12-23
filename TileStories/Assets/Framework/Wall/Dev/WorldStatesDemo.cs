@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// The Editor's 1.2.8 › Place states and Placing hints ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests) call the same Show and Lay.
+// 1.2.8's ▶ (Place states, Placing hints, Off the wall) and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests) call the same Show, Lay, OffWall.
 using System.Linq;
 using UnityEngine;
 using TileStories.Services;
@@ -63,6 +63,30 @@ namespace TileStories.Wall
             item.World.w = WorldMediaRule.Address(place);
             var aids = PlacingAids.Visit(WorldClassResolver.SnapOverlapOf(WorldLayer.Of(session).World, WorldLayer.Of(session).App));
             return group.Lay(item, carried ? aids.Carried() : aids, origin ?? DockRect());
+        }
+
+        public static bool OffWallLost(WallSession session) =>
+            session != null && session.TryGetComponent(out WallArSessionHost ar) && ar.DeviceStandIn == DeviceTracking.None;
+
+        public static bool OffWall(WallSession session, string poiId = null)
+        {
+            var layer = WorldLayer.Of(session);
+            if (layer == null) return false;
+            var ar = WallArSessionHost.Of(session);
+            if (OffWallLost(session))
+            {
+                ar.DeviceStandIn = null;
+                if (session.TryGetComponent(out MockLocalizationProvider mock)) mock.Lock();
+                return false;
+            }
+            if (!layer.Places.Any(g => g.Pieces.Any(p => p != null)))
+            {
+                string place = PlaceOf(session, poiId);
+                if (place == null) return false;
+                Lay(session, layer.Place(place), place, false);
+            }
+            ar.DeviceStandIn = DeviceTracking.None;
+            return true;
         }
 
         public static Rect DockRect()

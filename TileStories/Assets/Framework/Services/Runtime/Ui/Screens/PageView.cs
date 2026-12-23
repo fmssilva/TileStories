@@ -44,6 +44,7 @@ namespace TileStories.Services
             Path = Root.Path;
             Path.Router = () => PathRouter?.Invoke();
             Path.Hide = () => Shut(true);
+            Path.ToScreen = () => { if (!IsOpen || Place != PagePlace.World) return false; SetPlace(PagePlaceRule.Toggle(Place, MayGoOnWall(), true)); return true; };
             Bar = new TsTopBar(EndPath, GoBack, OpenList, sheetPage ? TogglePlace : null);
             Page = new VisualElement { name = pageName };
             if (sheetPage)

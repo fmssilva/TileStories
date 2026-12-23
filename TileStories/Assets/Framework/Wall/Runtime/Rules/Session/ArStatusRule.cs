@@ -1,4 +1,4 @@
-// The AR button's pure rule: its dot, its notice or mark, its status panel's rows.
+// The AR button's pure rule: dot, notice, question, status panel rows.
 using System.Collections.Generic;
 using TileStories.Data;
 
@@ -17,6 +17,7 @@ namespace TileStories.Wall
         public bool Slow;
         public bool PackFull;
         public bool CanRelocalise;
+        public bool Asking;
     }
 
     public sealed class ArNotice
@@ -27,6 +28,7 @@ namespace TileStories.Wall
         public string Line = "";
         public string Action = "";
         public bool Pick;
+        public bool Ask;
         public bool Warn;
     }
 
@@ -52,14 +54,15 @@ namespace TileStories.Wall
     {
         public const string FormStatus = "status", FormState = "state";
         public const string Mark = "mark", Notice = "notice";
-        public const string Ok = "", Finding = "finding", Again = "reloc", Limited = "limited", NoWall = "nowall", Flat = "flat", NoCam = "nocam";
-        public const string ActPhoto = "photo", ActLive = "live", ActAgain = "again", ActSettings = "settings", ActCamera = "camera", ActKeep = "keep";
+        public const string Ok = "", Finding = "finding", Again = "reloc", Limited = "limited", NoWall = "nowall", Flat = "flat", NoCam = "nocam", Ask = "ask";
+        public const string ActPhoto = "photo", ActLive = "live", ActAgain = "again", ActSettings = "settings", ActCamera = "camera", ActKeep = "keep", ActScreen = "screen", ActContinue = "continue";
         public const double FoldS = 5, FindWordsS = 3, AgainWordsS = 4, LostWordsS = 1;
 
         public static string Id(ArStatusInput i)
         {
             if (!i.CameraOn || i.CameraRefused) return NoCam;
             if (i.NoAr || i.OwnPhoto) return Flat;
+            if (i.Asking) return Ask;
             switch (i.State)
             {
                 case ArSessionState.Localising: return Finding;
@@ -79,12 +82,13 @@ namespace TileStories.Wall
                 case Finding:
                 case Again: return "look";
                 case Limited: return "limited";
-                case NoWall: return "gone";
+                case NoWall:
+                case Ask: return "gone";
                 default: return "ok";
             }
         }
 
-        public static bool Stays(string id) => id == NoWall || id == NoCam;
+        public static bool Stays(string id) => id == NoWall || id == NoCam || id == Ask;
 
         public static double FoldAfterS(string id, bool asked) => Stays(id) ? -1 : asked ? FoldS * 2 : FoldS;
 
@@ -95,6 +99,7 @@ namespace TileStories.Wall
             {
                 case NoCam: return new ArNotice { Form = Mark, Icon = "camera", Title = "ar_nocam", Action = ActCamera };
                 case Flat: return i.OwnPhoto ? new ArNotice { Form = Notice, Icon = "image", Title = "main_flat", Action = ActLive } : new ArNotice { Form = Mark, Icon = "grid", Title = "main_flat" };
+                case Ask: return new ArNotice { Form = Notice, Icon = "scan", Title = "off_wall_title", Line = "off_wall_line", Ask = true };
             }
             if (!i.HintsOn) return new ArNotice();
             switch (id)
@@ -144,6 +149,7 @@ namespace TileStories.Wall
                 case Again: return "ar_again_line";
                 case Limited: return "ar_fast_line";
                 case NoWall: return "main_hint_line";
+                case Ask: return "off_wall_line";
                 case Flat:
                 case NoCam: return "ar_do_flat";
                 default: return "ar_ok_line";

@@ -1,3 +1,5 @@
+// The screens host: the router's views; Back asks inner steps first.
+// IScreenLeave: a screen whose words leave before the view itself.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -10,7 +12,6 @@ using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
-    // A screen whose words leave before the view itself.
     public interface IScreenLeave
     {
         void Leave(System.Action then);
@@ -76,7 +77,7 @@ namespace TileStories.AppShell
             EntryLayer = Layer(LayerClass);
             AppScreens.Router.Changed += OnChanged;
             AppScreens.Router.OwnsBackKey = true;
-            AppScreens.Router.InnerBack = () => PathPage.BackInsideHere() || CardInnerBack();
+            AppScreens.Router.InnerBack = () => QuestionBack() || PathPage.BackInsideHere() || CardInnerBack();
             AppFormatHost.Apply();
         }
 
@@ -179,6 +180,12 @@ namespace TileStories.AppShell
             if (_sheet == null || !_sheet.IsOpen || _card == null || _sheet.BackStepsDown || AppScreens.Router.State.Overlays.Count > 0) return false;
             string card = CardPath.AddressOf(_card.ShownPoiId), here = AppScreens.Router.Here;
             return here == "" || here == card || here.StartsWith(card + "/");
+        }
+
+        private static bool QuestionBack()
+        {
+            var main = MainScreenHost.Current;
+            return main != null && main.ArPop.CloseQuestion();
         }
 
         private bool CardInnerBack()

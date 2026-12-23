@@ -251,6 +251,11 @@
 .ts-message--below > .ts-message__acts > .ts-btn--text { margin-left: 0; margin-right: auto; }
 .ts-message--system > .ts-message__text > .ts-message__sub { margin-top: 0; }
 .ts-message--system > .ts-message__acts > .ts-btn--text { padding-left: 0; padding-right: 0; }
+.ts-message.ts-message--system.ts-message--column { flex-wrap: nowrap; padding-right: var(--ts-notice-pad-x); }
+.ts-message.ts-message--system.ts-message--column > .ts-message__text { width: 100%; flex-grow: 0; }
+.ts-message--system.ts-message--column > .ts-message__acts { flex-direction: column; align-items: stretch; margin-left: 0; margin-top: var(--ts-notice-acts-gap); }
+.ts-message--column > .ts-message__acts > .ts-message__act { flex-grow: 0; flex-basis: auto; width: 100%; margin-left: 0; margin-top: var(--ts-notice-acts-between); white-space: nowrap; }
+.ts-message--column > .ts-message__acts > .ts-message__act--first { margin-top: 0; }
 .ts-message--system > .ts-message__acts > .ts-btn--main, .ts-message--system > .ts-message__acts > .ts-btn--outline, .ts-message--system > .ts-message__acts > .ts-btn--positive { padding-left: var(--ts-notice-button-pad); padding-right: var(--ts-notice-button-pad); }
 
 .ts-statusrow { flex-direction: row; align-items: center; padding: 0 var(--ts-statusrow-pad); }

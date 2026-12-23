@@ -7799,6 +7799,45 @@
          "mark": "new (U-WC2-2)"
         },
         {
+         "id": "app.design-system.in-the-world.off-wall-ask-after",
+         "name": "Off the wall › Ask after",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.off_wall.ask_after_s",
+         "part": "ap:world",
+         "range": {
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "unit": "s"
+         },
+         "help": "How long the wall must be really lost (the localiser no longer knows where it is: the device lost tracking, or it has not found the wall again) before the question «We lost the wall.» shows, once per place in a visit, for a place with a page or a piece on the wall. Pointing away, a lowered phone or tired arms never count: nothing fades. Empty: the framework's (2 s).",
+         "block": "U-WC2-3",
+         "mark": "new (U-WC2-3)"
+        },
+        {
+         "id": "app.design-system.in-the-world.off-wall-what",
+         "name": "Off the wall › What happens (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "WallViewRule",
+         "help": "Read only: looking away fades nothing and never asks; a real loss puts the place's pieces afloat (the markers stay) and, after Ask after, asks once per place: See it on screen (the same page on the screen, the same path line) or Continue on the wall; Back closes it and stays on the wall. It waits for the guide's sentence and never closes or jumps by itself while the wall is lost. Found again: the pieces float 300 ms (--ts-duration-piece-settle), then settle. The play button loses the wall on the running stage with a laid piece, then finds it (Play first).",
+         "block": "U-WC2-3",
+         "mark": "new (U-WC2-3)"
+        },
+        {
+         "id": "app.design-system.in-the-world.off-wall-words",
+         "name": "Off the wall › The words (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "Wall.words.json",
+         "help": "Read only: the question's two sentences and its two button words in the scope bar's language (Wall.words.json: off_wall_title, off_wall_line, off_wall_screen, off_wall_continue); a translator changes them with every interface word (8.3).",
+         "block": "U-WC2-3",
+         "mark": "new (U-WC2-3)"
+        },
+        {
          "id": "app.design-system.in-the-world.who-uses-it",
          "name": "Who uses it and what it changes",
          "kind": "view",
@@ -13193,6 +13232,23 @@
        "help": "A piece snaps into its place on the wall once it covers this share of its spot. Empty: the App tab's (1.2.8) (10 %).",
        "block": "U-WC2-2",
        "mark": "new (U-WC2-2)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.off-wall-ask-after",
+       "name": "Off the wall › Ask after",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.off_wall.ask_after_s",
+       "part": "g:world",
+       "range": {
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "unit": "s"
+       },
+       "help": "How long the wall must be really lost before the question shows. Empty: the App tab's (1.2.8) (2 s).",
+       "block": "U-WC2-3",
+       "mark": "new (U-WC2-3)"
       },
       {
        "id": "global.orientation-lod-zoom-displacement.orientation",

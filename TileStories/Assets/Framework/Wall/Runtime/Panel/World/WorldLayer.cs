@@ -1,6 +1,6 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
 // The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add); the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
-// the world panel settings, one PlaceWorldGroup per place (Place, its laid pieces ticked here), the inert count (Hold; leaving the wall drops every hold) and the pieces at once (Admit, WorldBudgetRule).
+// the world panel settings, one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), the inert count (Hold; leaving the wall drops every hold) and the pieces at once (Admit, WorldBudgetRule).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -32,8 +32,12 @@ namespace TileStories.Wall
         public AzuWorldView Azu => _azu ??= new AzuWorldView(this);
         private AzuWorldView _azu;
 
+        public OffWallFlow OffWall => _offWall ??= new OffWallFlow(this);
+        private OffWallFlow _offWall;
+
         private void LateUpdate()
         {
+            OffWall.Tick(Time.unscaledDeltaTime);
             foreach (var g in new List<PlaceWorldGroup>(_groups.Values)) g.Tick();
             _chosen?.Tick();
             _azu?.Tick();
