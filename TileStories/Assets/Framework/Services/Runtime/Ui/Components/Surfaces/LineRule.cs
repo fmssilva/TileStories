@@ -1,5 +1,5 @@
 // Level 2 (AT-272/274/275): which lines and light a level-1 surface wears.
-// Outline (Premium), Playful's brush (every face but a filled flat one or a Brushless pick), the light line or disc arc, the chosen ring,
+// Outline (Premium), Playful's brush (every face but a filled flat one or a Brushless pick; a toggle on, the chosen ring, draws the bold CTA weight, 23 Dec), the light line or disc arc, the chosen ring,
 // the CTA, path and state halos, the path ring (a hollow gold-ink disc, AT-217) -- as theme token names; no value lives here.
 using System;
 using System.Collections.Generic;
@@ -99,7 +99,7 @@ namespace TileStories.Services
 
             var hand = HandWeight.None;
             if (brush && !(depth == SurfaceDepth.Flat && filled) && (mark & LineMark.Brushless) == 0)
-                hand = cta ? HandWeight.Cta : step == SurfaceStep.N3 || light || depth != SurfaceDepth.Raised ? HandWeight.Fine : HandWeight.Normal;
+                hand = cta || ring == LineRing.Chosen ? HandWeight.Cta : step == SurfaceStep.N3 || light || depth != SurfaceDepth.Raised ? HandWeight.Fine : HandWeight.Normal;
 
             var glint = GlintForm.None;
             if (tone == SurfaceTone.Inverse || (raised && !disc)) glint = GlintForm.Panel;

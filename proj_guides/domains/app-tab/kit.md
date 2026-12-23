@@ -35,7 +35,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | EdgeIndicatorView | .ts-edge-indicator | `Ui/Components/Edge/EdgeIndicatorView.cs` | The screen's edge a line leaves by (EdgeIndicatorView; the Wall's EdgeGuideRule) | - | TapLooks, V12Page |
 | FullBalloonView | .ts-full-balloon | `Ui/Components/Balloon/FullBalloonView.cs` | The App tab's Full balloon: a balloon, its line and the tape tied round it, laid out in its parent's px. | - | V12Page |
 | PathLineView* | .ts-path | `Ui/Path/PathLineView.cs` | The app's path line under a page title, from the router's crumb. | - | - |
-| PathListView* | .ts-path-list | `Ui/Path/PathListView.cs` | «Path history»: the path's pages in a glass panel under a page head. | - | - |
+| PathListView* | .ts-path-list | `Ui/Path/PathListView.cs` | «Path history»: the path's pages in a glass panel. | - | - |
 | ScrollPaper* | - | `Ui/Components/Nav/ScrollPaper.cs` | The Sub-row's Scroll layout's paper: a parchment sheet between two wooden rollers, drawn for any height. | - | - |
 | SubRowArc* | - | `Ui/Components/Nav/SubRowArc.cs` | The Sub-row's one top line (SubRowEdgeRule): straight between the corners, in the level-2 light line's fade, clear at both ends (AT-126, AT-277; KIT-U4A: the arcs ... | - | - |
 | SubRowView | .ts-subrow | `Ui/Components/Nav/SubRowView.cs` | The Sub-row: the second row a client's open button shows. | Layout; Head; WellLook; PeriodLook; LayoutValues: row, scroll; WellLooks: raised, sunk, glow; PeriodLooks: raised, glow_underline, outline; KeyLayouts: header, tabs | Level4, MediaControls, Pages, V12Page |
@@ -111,7 +111,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsLoader* | - | `Ui/Components/Type/TsLoader.cs` | A loader's beat: the one copy the spinner and tiles share. | - | - |
 | TsMark* | .ts-mark | `Ui/Components/Type/TsMark.cs` | The screen's one marked line over its style's Highlight (Playful: a brush stroke). | - | Pages |
 | TsReadAlong* | - | `Ui/Components/Type/TsReadAlong.cs` | The read-along: lights the words being said in any text. | - | Pages, V11Page |
-| TsRoughFrame | .ts-rough-frame | `Ui/Components/Surfaces/TsRoughFrame.cs` | Playful's hand-drawn part: HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract), painted past its box; on a level-1 surface its ... | Seed; TailAt; Tail; TailSide; Sides: bottom, top, left, right | - |
+| TsRoughFrame | .ts-rough-frame | `Ui/Components/Surfaces/TsRoughFrame.cs` | Playful's hand-drawn part, painted past its box. | Seed; TailAt; Tail; TailSide; Sides: bottom, top, left, right | - |
 | TsSpinner* | .ts-spinner | `Ui/Components/Type/TsSpinner.cs` | The spinner loader: a round track whose accent quarter turns. | - | Pages |
 | TsText* | .ts-type | `Ui/Components/Type/TsText.cs` | A line of words in one type role, on its size token. | Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ... | Effects, Level4, Levels, Marks, MediaControls |
 | TsTiles* | .ts-tiles | `Ui/Components/Type/TsTiles.cs` | The tiles loader: five azulejo tiles moving in turn (Premium breathes, Playful hops). | - | Pages |
@@ -133,7 +133,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsSheet* | .ts-sheet | `Ui/Components/Surfaces/TsSheet.cs` | The Sheet: Peek, Half or Full with its grabber; the dock: free height, thin head. | Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full | Pages, Sheet, Templates |
 | TsSurface | .ts-surface | `Ui/Components/Surfaces/TsSurface.cs` | TsSurface: the App tab's surfaces. | Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ... | Levels, Pages, V11Page, V12Page |
 | TsTextPanel* | .ts-textpanel | `Ui/Components/Surfaces/TsTextPanel.cs` | The text panel (V12d item page, AT-255): a glass panel with its grab handle on its top edge, the eyebrow, the title and the body, | - | V12Page |
-| TsVeil* | .ts-veil | `Ui/Components/Surfaces/TsVeil.cs` | The Veil: the mode's glass over what lies under a piece, filling its parent. | Form; Forms: glass, scrim | - |
+| TsVeil* | .ts-veil | `Ui/Components/Surfaces/TsVeil.cs` | The Veil: the mode's glass over what lies under a piece. | Form; Forms: glass, panel, scrim | - |
 | TsVolume | .ts-volume | `Ui/Components/Surfaces/TsVolume.cs` | The volume child: VolumeRule's layers (an old kind's --ts-surf-<kind>-volume/-drop, or a level-1 surface's relief, shadow, glass face, gradient and sunk layers, its ... | - | - |
 
 ## Kit helpers (no level) (2)

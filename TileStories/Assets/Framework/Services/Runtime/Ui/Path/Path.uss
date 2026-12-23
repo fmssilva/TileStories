@@ -1,5 +1,5 @@
-﻿/* The app's path (NB-79..81, MD-539/540): the path line under a page's title (PathLineView) and the list «Path history» that grows
-   down from the head that opened it (PathListView). App tab tokens only. */
+﻿/* The app's path: its line under a page title and «Path history».
+   NB-79..81, MD-539/540: the path line under a page's title (PathLineView) and the list «Path history» that grows down from the head that opened it (PathListView). App tab tokens only. */
 
 /* ---- the path line: one line in the path's ink (a link), the parts' widths set by PathCrumbFitRule ---- */
 .ts-path {

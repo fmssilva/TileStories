@@ -1,6 +1,6 @@
-// The Playful hand line's pen (AT-210, fine-liner with pressure; AT-262/275 brush, kit_types.html brushPath: wobble waves 3, 8, 19 a loop,
-// width waves 2 and 11): fine, soft, irregular, tapered, overshooting its start, thinner into the corners; KIT-FIX: the outline itself
-// bends (HandShape: slow waves, uneven corners) and the face, glass, light and ink all follow that one shape.
+// The Playful hand line's pen: fine, soft, irregular, tapered, overshooting its start.
+// AT-210 fine-liner with pressure; AT-262/275 brush (kit_types.html brushPath: wobble waves 3, 8, 19 a loop, width waves 2 and 11),
+// thinner into the corners; a focus ring is a second stroke a gap outside; KIT-FIX: the outline itself bends (HandShape: slow waves, uneven corners) and the face, glass, light and ink all follow that one shape.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -44,7 +44,20 @@ namespace TileStories.Services
             geo.Polys.Add(new HandPoly { Points = Closed(left, right), Fill = ink });
             geo.Ink = ink;
             float o = (float)Math.Ceiling(s.Lw * (1 + pen.WidthSlow + pen.WidthFast) / 2 + pen.Wobble + pen.Drift + pen.Soft * 2 + (HandShape.Of(s)?.Reach ?? 0) + 1);
+            if (s.Ring.a > 0) o += Ring(geo, s, R);
             geo.Top = o; geo.Bottom = o; geo.Left = o; geo.Right = o;
+        }
+
+        private static float Ring(HandGeometry geo, HandSpec s, Func<double> R)
+        {
+            double g = (s.RingGap > 0 ? s.RingGap : 3) + s.Lw;
+            var ring = new HandSpec { Shape = s.Shape, W = s.W + 2 * g, H = s.H + 2 * g, R = s.R + g, Seed = s.Seed + 7, Lw = s.Lw, Pen = s.Pen };
+            var (left, right) = BrushSides(ring, R);
+            var at = V(-g, -g);
+            for (int i = 0; i < left.Count; i++) left[i] += at;
+            for (int i = 0; i < right.Count; i++) right[i] += at;
+            geo.Polys.Add(new HandPoly { Points = Closed(left, right), Fill = s.Ring });
+            return (float)Math.Ceiling(g + s.Lw);
         }
 
         public static (List<Vector2> left, List<Vector2> right) BrushSides(HandSpec s, Func<double> R)

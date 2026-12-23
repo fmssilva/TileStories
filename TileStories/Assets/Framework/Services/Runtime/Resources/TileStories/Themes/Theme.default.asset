@@ -5808,6 +5808,11 @@ MonoBehaviour:
         role: 
         state: 3
         note: 'DC-155: the living veil, frosted light glass'
+      - name: --ts-surf-veil-panel
+        value: {r: 0.9843137, g: 0.972549, b: 0.9490196, a: 1}
+        role: 
+        state: 3
+        note: 'U-GLOBALS-S (23 Dec): the veil under a panel over a page (path list, gallery panel), the living veil''s colour, opaque: at 97 % (blended linear) the page text still read through'
       - name: --ts-field-raised
         value: {r: 0.99215686, g: 0.9882353, b: 0.98039216, a: 1}
         role: 
@@ -7501,6 +7506,11 @@ MonoBehaviour:
         role: 
         state: 3
         note: 'DC-155: the living veil, dark glass 70 % (blended linear)'
+      - name: --ts-surf-veil-panel
+        value: {r: 0.10980392, g: 0.10196078, b: 0.09019608, a: 1}
+        role: 
+        state: 3
+        note: 'U-GLOBALS-S (23 Dec): the veil under a panel over a page, the living veil''s dark colour, opaque'
       - name: --ts-field-raised
         value: {r: 0.18823528, g: 0.19607843, b: 0.32941177, a: 1}
         role: 
@@ -18923,6 +18933,11 @@ MonoBehaviour:
           state: 3
           note: 'U-AT5 study input (built in U-AT4, values left for the option sheets):
             Playful''s own veil on navy, not Premium''s warm one'
+        - name: --ts-surf-veil-panel
+          value: {r: 0.0627451, g: 0.09019608, b: 0.22745098, a: 1}
+          role: 
+          state: 3
+          note: 'U-GLOBALS-S (23 Dec): Playful dark''s panel veil on its own navy ground, not Premium''s warm one'
         - name: --ts-chrome-glass-hero
           value: {r: 0.09411765, g: 0.1254902, b: 0.3137255, a: 1}
           role: 

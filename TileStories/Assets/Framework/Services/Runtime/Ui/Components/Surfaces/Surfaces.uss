@@ -1,4 +1,5 @@
-﻿/* Surfaces (the Lab's components/surfaces.css): the App tab's one surface kind set (TsSurface: glass, solid, ink, well, stage, card, nested, bar, sheet, stack) and TsPanel, the container that wears it. */
+﻿/* Surfaces: the App tab's surface kinds and their container.
+   The Lab's components/surfaces.css; TsSurface: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; TsPanel; TsVeil. */
 .ts-surface {
     border-width: var(--ts-line-width);
     border-color: var(--ts-hair);
@@ -220,6 +221,7 @@
 .ts-style-balloons .ts-panelbar--floating > .ts-frame { display: flex; --hand: "pill"; --hand-face: var(--ts-surf-raised-n1-face); --hand-lip: "0"; --hand-volume: "off"; }
 
 .ts-veil { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: var(--ts-veil-glass); }
+.ts-veil--panel { background-color: var(--ts-surf-veil-panel); }
 .ts-veil--scrim { background-color: var(--ts-scrim); }
 
 .ts-hills { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }

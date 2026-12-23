@@ -1,4 +1,4 @@
-// «Path history»: the path's pages in a glass panel under a page head.
+// «Path history»: the path's pages in a glass panel.
 // Current page (Chosen, not a target), previous pages newest first (a row returns to its page), Cancel at the foot;
 // a router overlay (PathList.Overlay): Back, Cancel and the veil close it (MD-540/541, NB-70, U-NAV-LIST).
 using System;
@@ -39,7 +39,7 @@ namespace TileStories.Services
             name = Block;
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
-            Veil = new TsVeil { name = Block + "-veil" };
+            Veil = new TsVeil("panel") { name = Block + "-veil" };
             Veil.AddToClassList(Block + "__veil");
             Veil.AddManipulator(new Clickable(Close));
             Panel = new VisualElement { name = Block + "-panel" };

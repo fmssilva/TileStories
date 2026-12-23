@@ -691,6 +691,40 @@ namespace TileStories.Tests
             }
         }
 
+        [UnityTest, Explicit("prints: U-GLOBALS-S veil sheet")]
+        public IEnumerator Prints_PathList_OverTheMediaItem_FourLooks()
+        {
+            const string R = "rounds/U-GLOBALS-S/raw";
+            foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
+            {
+                ThemeController.SetTheme(style);
+                ThemeController.SetMode(mode);
+                string look = style + "_" + mode;
+                yield return OpenCardsGallery();
+                yield return OpenGalleryTile(0);
+                Item.View.OpenList();
+                yield return CardTestInput.Settle(0.5f);
+                Assert.IsTrue(Item.View.List != null && Item.View.List.IsOpen, "precondition: the list over the item");
+                yield return Shot("veil_item_" + look, R);
+                Item.View.List.Close();
+                if (Media.IsOpen) Media.Close();
+                Router.ClosePath();
+                yield return CardTestInput.Settle(0.3f);
+
+                yield return LongPath();
+                yield return OpenPage(BuiltInBlocks.GalleryKind);
+                yield return Tap(Takeover.Bar.Path);
+                yield return CardTestInput.Settle(0.4f);
+                yield return Shot("veil_page_" + look, R);
+                Takeover.List.Close();
+                Takeover.Close();
+                Router.ClosePath();
+                yield return Frames(4);
+            }
+            ThemeController.SetTheme("premium");
+            ThemeController.SetMode("light");
+        }
+
         [UnityTest, Explicit("prints: U-NAV-LIST sheet")]
         public IEnumerator Prints_PathList_FourAndTwelvePages_FourLooks()
         {

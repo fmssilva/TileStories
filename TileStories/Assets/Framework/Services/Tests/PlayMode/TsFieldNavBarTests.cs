@@ -177,6 +177,30 @@ namespace TileStories.Tests
             }
         }
 
+        [UnityTest, Explicit("prints: U-GLOBALS-S toggle on vs rest")]
+        public IEnumerator Prints_FilterToggle_RestAndOn_FourLooks()
+        {
+            foreach (var l in _looks)
+            {
+                yield return Only(l);
+                foreach (bool on in new[] { false, true })
+                {
+                    l.Filters.Selected = on;
+                    for (int f = 0; f < 4; f++) yield return null;
+                    yield return new WaitForEndOfFrame();
+                    var keep = RenderTexture.active;
+                    RenderTexture.active = _texture;
+                    var shot = new Texture2D(_texture.width, _texture.height, TextureFormat.RGBA32, false);
+                    shot.ReadPixels(new Rect(0, 0, _texture.width, _texture.height), 0, 0);
+                    shot.Apply();
+                    RenderTexture.active = keep;
+                    try { System.IO.File.WriteAllBytes(TestEvidence.PathFor("rounds/U-GLOBALS-S/raw", $"toggle_{l.Style}_{l.Mode}_{(on ? "on" : "rest")}.png"), shot.EncodeToPNG()); }
+                    finally { Object.Destroy(shot); }
+                }
+                l.Filters.Selected = false;
+            }
+        }
+
         [UnityTest]
         public IEnumerator NavBar_RealTaps_AnItemAndTheDisc_TheDiscRidesTheChosen_PlayfulDrawsByHand()
         {

@@ -1,5 +1,5 @@
-﻿// Playful's hand-drawn part: HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract), painted past its box;
-// on a level-1 surface its volume sets Brush instead (LineRule's weight), and the spec is the surface's own shape in the brush's tokens.
+﻿// Playful's hand-drawn part, painted past its box.
+// HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract); on a level-1 surface its volume sets Brush instead (LineRule's weight), and the spec is the surface's own shape in the brush's tokens.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -240,6 +240,7 @@ namespace TileStories.Services
             {
                 Shape = HandShapeKind.Box, W = w, H = h, R = parent.resolvedStyle.borderTopLeftRadius, Seed = _seed >= 0 ? _seed : AutoSeed(),
                 Lw = Px(theme, LineRule.HandWidthToken(weight, w)), Ink = Colour(theme, LineRule.HandInkToken(weight)), Pen = pen,
+                Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap"),
                 Edge = _edge, EdgeStep = _edgeStep, EdgeSide = _edgeSide, EdgeKey = _edgeKey,
             };
         }
