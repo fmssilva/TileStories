@@ -35,7 +35,7 @@ Shared (both roles) unless tagged [A] / [W]. Role procedures: the packets.
 
 ## 4. Evidence
 - Done/passing only with re-derived proof: asserts that ran, named tests, itemised observations of opened captures. Not: "no errors", "compiled", another agent's summary.
-- **Status words aren't evidence.** One compile error → last-good assemblies, frozen counts, clean-looking console. Total unchanged after adding tests = stale build. Confirm: zero `error CS` in the Editor log, a moved `Library/ScriptAssemblies/*.dll` time, or the new type by reflection.
+- **Status words aren't evidence.** One compile error → last-good assemblies, frozen counts, clean-looking console. Total unchanged after adding tests = stale build. Confirm: `tools/compile.py` 0 errors (new files included), zero `error CS` in the Editor log, a moved `Library/ScriptAssemblies/*.dll` time, or the new type by reflection.
 - Old claims ("X exists / is missing") unverified until seen on disk.
 
 ## 5. Guides are v1 (no history)

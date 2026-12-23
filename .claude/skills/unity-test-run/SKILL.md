@@ -8,13 +8,13 @@ Rules: `40` §3-§4. Paths, lock, restart: §7.
 
 ## 1. Before
 - `mcpforunity://editor/state`: `tests.is_running` + `compilation.is_compiling` false. A job runs → wait; never cancel (loses results).
-- Save all → `refresh_unity` → `read_console` (Error) = zero `error CS`. Any later save → compile again.
+- Compile outside Unity first: `tools/compile.py` 0 errors (seconds; the same as VS Code). Then one `refresh_unity` just before the run job (the only Unity compile) → `read_console` (Error) = zero `error CS`. Comment- or header-only edits need `compile.py` only, no new Unity run.
 - Close capture/helper windows (they steal focus from real-click tests).
 - Before any run: `execute_code` `return TileStories.Editor.EditorAutomation.Preflight();` → `[Preflight] ready` or a refusal naming the scene / rig count / running job. Fix what it names; never save or clear for it. Every test run is unattended by itself (`TestRunBoundary`): questions answer Cancel and log.
 - Any run/build: ≥ 4 GB available (`(Get-Counter '\Memory\Available MBytes')`), else wait. Low because idle `AssetImportWorker`s are back (a Library wipe resets it) → `execute_code`: `EditorUserSettings.desiredImportWorkerCount = 1; standbyImportWorkerCount = 0; idleImportWorkerShutdownDelayMilliseconds = 30000; AssetDatabase.ForceToDesiredWorkerCount()`.
 
 ## 2. Parameters
-- Feature EditMode half: `assembly_names: ["TileStories.Editor.Tests", "TileStories.LivingRoom.Editor.Tests"]` (no `...Tests.Live`; `PlayModeEntryRuleTests` keeps Play Mode fixtures there).
+- Feature: the fixtures the round file names + their grep readers, by `test_names`; EditMode and PlayMode named in one go. Never the «EditMode half» (old tier). Print walks are `[Explicit]`: they run only when named.
 - PlayMode: `test_names: ["TileStories.Tests.CardVideoGalleryTests", ...]` — JSON array; a comma string = 0 tests.
 - Gallery cases: `group_names: ["CardGalleryTests\\..*\\(\"quick_facts"]` (regex over full name + params).
 - CORE: `category_names: ["Core"]`, PlayMode → EditMode.
@@ -24,7 +24,7 @@ Rules: `40` §3-§4. Paths, lock, restart: §7.
 - Test assemblies: 2 + Live (`Tests/EditMode` → `TileStories.Editor.Tests`, `Tests/PlayMode` → `TileStories.Tests.Runtime`). Architecture guards run in the EditMode half.
 
 ## 3. Wait without polling
-- Unity stays behind: `40` §3 (watcher, Game view «Play Unfocused», no windows). `get_test_job` raises Unity via the server's focus nudge (`utils/focus_nudge.py`, can't disable).
+- Unity stays behind: `40` §4 (watcher, Game view «Play Unfocused», no windows). `get_test_job` raises Unity via the server's focus nudge (`utils/focus_nudge.py`, can't disable).
 1. Before `run_tests`: `stat -c %s "$LOCALAPPDATA/Unity/Editor/Editor.log"`.
 2. Start; one line: what runs + expected time (§5).
 3. One `run_in_background` Bash watcher (never Monitor): wait for `[TestRun] ended` **after that offset**. If Editor.log does not grow during the run (seen 23 Dez, U-VEIL-GLASS), wait on the mtime of `TestResults.xml` instead.
@@ -37,7 +37,7 @@ Rules: `40` §3-§4. Paths, lock, restart: §7.
 ## 4. After
 - **Copy `TestResults.xml`** to `TestEvidence/rounds/<round id>/<run>.xml` now (`round_check` reads it there) (all failures; job shows 25; next run overwrites). Per-fixture times: `TestEvidence/Harness/fixture_times.csv`.
 - Zero failures; new tests present by name; unchanged total = stale build.
-- A red → rerun alone/small group: yours?
+- After a fix: rerun only the red cases (`test_names` of those cases). The round's whole selection runs once, last, after the last code edit. Never `get_test_job` with `wait_timeout` (the hook denies it); wait on the Editor.log watcher.
 - Update §5 when a time moves > ~10 %.
 
 ## 5. Run times

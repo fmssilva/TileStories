@@ -7,11 +7,11 @@ description: TileStories prints before tests - capture methods, the numbered fal
 Rules: `40` §1, §5.
 
 ## 1. Visual walk (after compile, BEFORE any automatic test; a gate)
-- **Every action:** press each button and sub-button, open each state (open, selected, empty, loading, error, long text); one print each. Not "it renders": what happens when pressed?
+- **Every action:** press each button and sub-button, open each state (open, selected, empty, loading, error, long text); each state appears in the walk's grid. Not "it renders": what happens when pressed?
 - **Every variant,** deepest on the likely finals (the defaults per style): Premium / Playful × light / dark.
 - **Four formats:** phone + tablet × portrait + landscape (§3).
 - **Lab:** by stage (`lab-round` §1). **Unity:** every variant the looks + formats round decided.
-- **Every Editor row of the element** and of its sub-parts: change it, print the phone: the effect shows at once? Any option pickable with the others adjusting, never blocked by a side effect? A row with no visible effect = defect or delete. Too many rows = say which to drop.
+- **Every Editor row of the element** and of its sub-parts: change it, its state appears in the walk's grid: the effect shows at once? Any option pickable with the others adjusting, never blocked by a side effect? A row with no visible effect = defect or delete. Too many rows = say which to drop.
 - **Judge each print as a designer** against `30` §3 (references §3.1, looks §3.2); Premium never a dark blob or two boxes that read as a broken design:
   - spread and grouping: nothing piled up, nothing covering text, related things together, equal gaps;
   - scrim: the lightest that keeps 4.5:1, a smooth ramp; in light mode try a light scrim + dark text;
@@ -32,7 +32,7 @@ Rules: `40` §1, §5.
   > 2. Model preview fills most of its frame? [yes/no: fraction]
 - Always the design questions: fills its frame? hierarchy at 390 px? finished product? ("Renders" once passed previews at 1/5 of their stage.)
 - Holistic "looks correct" = not done; redo item by item.
-- One capture per labelled grid, not per item.
+- One capture per labelled grid, not per item. **One print walk per round:** one `[Explicit]` test loops looks × formats (`CardTestInput.FixedGameViewSize` per format) × states in one Play session, writes one grid per look, and runs in the same job as the feature fixtures.
 
 ## 3. Four formats
 - Phone 390×844 + 844×390; tablet portrait + landscape (breakpoints `30` §3.6). Per tier: `40` §5.

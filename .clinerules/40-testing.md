@@ -38,7 +38,7 @@ Shared (worker tests; Architect sets tiers + reviews selections). Procedures = s
 
 | Tier | When | What | Cap |
 |---|---|---|---|
-| Feature | every round, each change | compile; EditMode half (no Live; full EditMode only if the TEST PLAN names it, e.g. an Editor live push); PlayMode fixtures of the changed code, named (own + every fixture a grep for the changed type/method/key finds) | ≤ 10 min |
+| Feature | every round, each change | `tools/compile.py`; the fixtures the round file names + every fixture a grep for the changed type/method/key finds, EditMode and PlayMode by `test_names` in one go; print walks `[Explicit]`, named only by the round that owns them; after a fix rerun only the red cases, the whole selection once at the end | ≤ 10 min |
 | CORE | every 4-5 rounds; a SHARED GROUND round (Architect orders) | `category_names: ["Core"]` PlayMode, then the full EditMode suite (every guard) | **≤ 15 min** (times: `unity-test-run` §5) |
 | FULL | after merged blocks (night/away); every 12-15 rounds; before close-out, device session, build | everything | **≤ 60 min** |
 

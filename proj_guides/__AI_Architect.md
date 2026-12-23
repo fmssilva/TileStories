@@ -40,6 +40,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - Untracked: delete only certain scratch; else ask.
 
 ## 4. Tests across rounds (tiers, caps, cadence: `40` §3; counters: `BOARD.md` §10.8)
+- **A checkpoint names its fixtures** (the go says which); it never runs print walks or the final selection. The next round's plan stage (no Unity) runs while the current round's tests run.
 - TEST PLAN names the tier and why (CORE: which shared-ground item) + the tests of whoever reads what changes (scope bar, part registry, static state, literal guards), so no repair round follows. No baseline unless the tree moved since the last green commit; then the cheapest one (the fixtures that read what moved), never CORE by default.
 - Per running worker, know its tier now (the heavy lock's `owner.txt` says it); tell the developer on request.
 - A tier over its cap → fixed in the same round (put it in the brief).
