@@ -1,4 +1,5 @@
-﻿// U-CL V12 (AT-255), dev only: the decided V12d frames (design_review/at1/v12/v12_mock.html?final=1, its final sheets) built from kit // parts only over the V8 mock's wall photo (the mock's .phone ground: 36 % 40 % at 1180 pt; the tall phones 30 % 22 %), each part at // the mock's place; every look va
+﻿// U-CL V12 (AT-255), dev only: the decided V12d frames from kit parts.
+// the decided V12d frames (design_review/at1/v12/v12_mock.html?final=1, its final sheets) built from kit parts only over the V8 mock's wall photo (the mock's .phone ground: 36 % 40 % at 1180 pt; the tall phones 30 % 22 %), each part at the mock's place; every look va
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -310,6 +311,19 @@ namespace TileStories.DevTools
             phone.Add(edge);
             edge.Hold(null, "The Domed church");
             edge.RegisterCallback<GeometryChangedEvent>(_ => edge.Show(EdgeSide.Right, new Vector2(390f, 132f), 1f, 0f, true, 1f));
+            var piece = new Rect(0f, 420f, 150f, 100f);
+            var phonePair = new EdgeIndicatorView { name = "v12-part-edge-phone", Icon = "phone", Anchor = piece };
+            var walkPair = new EdgeIndicatorView { name = "v12-part-edge-walk", Icon = "user", Pair = true, Lead = phonePair, Anchor = piece };
+            foreach (var e in new[] { phonePair, walkPair })
+            {
+                Place(e, 0f, 0f, 390f, 620f);
+                phone.Add(e);
+            }
+            walkPair.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                phonePair.Show(EdgeSide.Left, piece.center, 1f, 0f, false, 1f);
+                walkPair.Show(EdgeSide.Left, piece.center, 1f, 0f, false, 1f);
+            });
             for (int i = 0; i < 3; i++)
             {
                 var disc = new VisualElement { name = "v12-part-animate-" + i, pickingMode = PickingMode.Ignore };

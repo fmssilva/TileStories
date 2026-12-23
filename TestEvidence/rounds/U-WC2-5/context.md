@@ -1,16 +1,16 @@
 # Context: U-WC2-5 (generated: `python tools/ctx.py --round U-WC2-5`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Media/Runtime/Data": "d567b5b23e67", "card:kit parts": "36e275354269", "pack": "a8a698d9617e", "proj_guides/domains/app-tab/_app-tab.md#all": "3acbbfaf7dd9", "proj_guides/domains/world-container/_world-container.md#14": "7c4177e33aa4", "proj_guides/domains/world-container/_world-container.md#19": "a2e5893bb048", "proj_guides/domains/world-container/_world-container.md#20": "4306bb6ea72d", "proj_guides/domains/world-container/_world-container.md#3": "ef2f1a8e14fa"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Media/Runtime/Data": "1dd6e86cf182", "card:kit parts": "36e275354269", "pack": "c925126e9536", "proj_guides/domains/app-tab/_app-tab.md#all": "9e2e016aa5e2", "proj_guides/domains/world-container/_world-container.md#14": "7c4177e33aa4", "proj_guides/domains/world-container/_world-container.md#19": "f3110e2ad507", "proj_guides/domains/world-container/_world-container.md#20": "01577647d58c", "proj_guides/domains/world-container/_world-container.md#3": "ef2f1a8e14fa"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/world-container/_world-container.md S19; proj_guides/domains/world-container/_world-container.md S14; proj_guides/domains/world-container/_world-container.md S20; proj_guides/domains/world-container/_world-container.md S3.
 - Owners named: 1; names that resolve to nothing: 0.
-- Bytes per card: L0 4529, rules 1771, L1 Wall 6618, L1 Media 4345, L1 AppShell 3402, L1 PoiEditor 3654, L1 TestKit 1778, kit 3962, app-tab rules 5947, code:Framework/Media/Runtime/Data 644, kit parts 386, kit parts in Paths 2850, test fixtures 2173
+- Bytes per card: L0 4529, rules 1771, L1 Wall 6618, L1 Media 4345, L1 AppShell 3402, L1 PoiEditor 3654, L1 TestKit 1778, kit 3962, app-tab rules 5947, code:Framework/Media/Runtime/Data 638, kit parts 386, kit parts in Paths 2850, test fixtures 2173
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
 ## code `TileStories/Assets/Framework/<Domain>` (.cs files; ids `code:<path>`)
 - Album (0; no asm) the album, keepsakes and What next (M11): today only its interface words
-- AppShell (135; AppShell L15) the composition root: what names every owner
+- AppShell (136; AppShell L15) the composition root: what names every owner
 - Card (430; Card L8) the card: sheet, blocks, elements, navigation, media viewers, audio, video, preview, AR placement
 - DevTools (27; DevTools) assembly TileStories.DevTools (Editor and development builds only, namespace TileStories.DevTools): the...
 - Feedback (24; Feedback L14) consent, opinion and corrections, the study's surveys (M13): the questionnaire engine, its rules and words
@@ -25,7 +25,7 @@
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
 - TestKit (83; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
-- Wall (315; Wall L4) the painted wall in AR: config, session, tracking, markers, selection, the zoom
+- Wall (323; Wall L4) the painted wall in AR: config, session, tracking, markers, selection, the zoom
 - WallTime (79; WallTime L5) the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState, the time control, the...
 - Apps/: LivingRoom the only wall with real content; the dev... . Panorama the printed Panorama dev wall (PW1, _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md): three...
 
@@ -80,16 +80,16 @@ the painted wall in AR: config, session, tracking, markers, selection, the zoom
 - Dev/ClusterGallery/ (0) ClusterGalleryScene.unity: the Phase A cluster gallery
 - Dev/MarkerGallery/ (0) MarkerGalleryScene.unity: the Phase A marker gallery, its backdrop and a reference screenshot [sub: Backdrops, Screenshots]
 - Dev/OrientationGallery/ (0) OrientationGalleryScene.unity: the Phase A orientation gallery
-- Editor/ (11) the wall's Editor tools (TileStories.Editor by .asmref): the cluster prefab wiring
-- Runtime/ (162) assembly TileStories.Wall (L4, namespace TileStories.Wall)
-- Runtime/Data/ (19) assembly TileStories.Data (L3, namespace TileStories.Data): the wall's config records, WallConfigData (the root) and the marker system's enums and flags; Find's and the card's Data/ join it by .asmref
+- Editor/ (12) the wall's Editor tools (TileStories.Editor by .asmref): the cluster prefab wiring
+- Runtime/ (166) assembly TileStories.Wall (L4, namespace TileStories.Wall)
+- Runtime/Data/ (20) assembly TileStories.Data (L3, namespace TileStories.Data): the wall's config records, WallConfigData (the root) and the marker system's enums and flags; Find's and the card's Data/ join it by .asmref
 - Runtime/FlatWall/ (1) the flat wall without AR (a phone without AR): its view [sub: World]
 - Runtime/Lines/ (1) the wall's drawn lines: one line from a panel to its place (WorldLineView) [sub: World]
 - Runtime/Markers/ (21) the marker pipeline: LODController and MarkerVisualSettings; World/ holds the uGUI marker views [sub: World]
 - Runtime/OnTap/ (2) On tap: the float a tap on a place's marker opens on the wall. Not the card (Card) nor the Sub-row part (the kit's SubRowView) [sub: World]
-- Runtime/Panel/ (12) the wall panel: any content put on the wall beside a place (world container) [sub: World]
-- Runtime/Records/ (10) the Wall kit's plain records the rules read and answer (On tap, AR session, faces, sections, Wall Life); RulePurityTests scans them
-- Runtime/Rules/ (64) pure: positions, palettes, hierarchy, orientation, overlap and displacement, visuals, clusters, selection alpha, status ramps, taxonomy names, the wall languages record read (WallLanguageRule) [sub: Copy, Faces, Geometry, OnTap, Sections, Session, Units, WallLife, World]
+- Runtime/Panel/ (13) the wall panel: any content put on the wall beside a place (world container) [sub: World]
+- Runtime/Records/ (11) the Wall kit's plain records the rules read and answer (On tap, AR session, faces, sections, Wall Life); RulePurityTests scans them
+- Runtime/Rules/ (65) pure: positions, palettes, hierarchy, orientation, overlap and displacement, visuals, clusters, selection alpha, status ramps, taxonomy names, the wall languages record read (WallLanguageRule) [sub: Copy, Faces, Geometry, OnTap, Sections, Session, Units, WallLife, World]
 - Runtime/Selection/ (3) the tap selection: the event bus, the highlight controller, zoom on select
 - Runtime/Session/ (6) WallSession (loads, localises and spawns a wall, raises its lifecycle events), its dev hook and its config loader [sub: Screen]
 - Runtime/Show/ (1) the wall's show-target resolver (w: a place's marker). Not the registry (Services/Runtime/Ui/Show) nor the player (Guide/Runtime/Show)
@@ -98,17 +98,17 @@ the painted wall in AR: config, session, tracking, markers, selection, the zoom
 - Runtime/WallLife/ (2) Wall Life: the effect director (EffectDirector) and its player over the rules
 - Runtime/Words/ (0) the domain's interface words, written by the words importer
 - Runtime/Zoom/ (1) the zoom's on-screen controls [sub: Screen]
-- Tests/ (122) the wall's tests
-- Tests/EditMode/ (84) EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, zoom math, the LivingRoom scene wiring
-- Tests/PlayMode/ (38) PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
+- Tests/ (125) the wall's tests
+- Tests/EditMode/ (86) EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, zoom math, the LivingRoom scene wiring
+- Tests/PlayMode/ (39) PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
 
 ## editor nodes it owns (`ed:<number>`)
-- 1.2.8 In the world (17 rows, decided): every piece placed on the wall: the general rules, the classes, guiding to its...
+- 1.2.8 In the world (18 rows, decided): every piece placed on the wall: the general rules, the classes, guiding to its...
 - 2.1 Categories (1 rows, decided): the category table: words, colour, symbol
 - 2.2 Hierarchy Levels (1 rows, decided): what shows at each level of the wall, and the looks each level picks
 - 2.3 Labels and tags (4 rows, decided): the marker label looks and the tag looks
 - 2.4 Markers (8 rows, decided): the marker looks, the condition scale and the marker's time
-- 2.5 In the world (21 rows, decided): what this wall changes of the App tab's In the world (1.2.8): the same...
+- 2.5 In the world (22 rows, decided): what this wall changes of the App tab's In the world (1.2.8): the same...
 - 2.7 On tap (19 rows, decided): what a tap on a place shows: its looks, its buttons, where it stands
 - 3.1 The wall (0 rows, decided): the wall's own: identity and theme, tracking, standing, time, on the wall, questions
 - 3.1.1 Identity and theme (7 rows, decided): name and config, its media, its theme over the app's default, rights, sources, a...
@@ -188,13 +188,13 @@ the composition root: what names every owner
 - Editor/ (13) the app's build checks (TileStories.Editor by .asmref)
 - Editor/Build/ (9) build guards: dev features and the POI Editor rig never ship
 - Editor/Onboarding/ (1) Start's Editor lists: the pictures Start can stand on (App > 1.3.2)
-- Runtime/ (57) assembly TileStories.AppShell (L15, namespace TileStories.AppShell): StaticState, every mutable runtime static's reset
+- Runtime/ (58) assembly TileStories.AppShell (L15, namespace TileStories.AppShell): StaticState, every mutable runtime static's reset
 - Runtime/Data/ (1) AppShell records in TileStories.Data (by .asmref): the screens document
 - Runtime/Explore/ (1) Explore, the no-camera home: its screen view and sheet (the head and the camera row today; its list is M2b6's) [sub: Screen]
 - Runtime/Format/ (1) the screen format host: size, dpi and safe area to root classes and panel scale
 - Runtime/Haptics/ (1) the device's haptics plugin behind IHaptics (Nice Vibrations)
 - Runtime/Main/ (4) the main AR screen chrome: top buttons, action bar, the Mini place, the guide panel
-- Runtime/Notices/ (4) the system notices' dock under the search on the screens' notices layer, its host, and the network's notice drawn in it (M2a6)
+- Runtime/Notices/ (5) the system notices' dock under the search on the screens' notices layer, its host, and the network's notice drawn in it (M2a6)
 - Runtime/Onboarding/ (13) the launch: its preset and its host [sub: Screen]
 - Runtime/Router/ (2) the app router, the screens host document and its sheet
 - Runtime/Rules/ (2) pure AppShell rules, one sub-folder per feature [sub: Onboarding, Router]
@@ -376,7 +376,7 @@ the test assemblies' homes: shared fixtures and the architecture guards
 # L2 code: Framework/Media/Runtime/Data/ (4 .cs; TileStories.Data)
 the media records and documents (TileStories.Data by .asmref): MediaRecord and its parts, PlaceMediaSet, the media kit document and defaults. Plain data only: no rules, no Unity objects
 
-- MediaKinds.cs -- The kinds of a record (MediaRecord.kind, MD-317): a file kind, or "animation"...
+- MediaKinds.cs -- The parts of a media record: kinds, verbs, chapters, world, views, points.
 - MediaKitData.cs -- The media kit's values (Editor 1.2.9 Media kit, the App tab's; a...
 - MediaRecords.cs -- A media record: Apps/<Wall>/Data/media/<id>.json, one per media item (picture, video, audio, 3D,...
 - MediaSets.cs -- A place's media set (places/<id>.json > media; Editor 3.3.4).
@@ -390,7 +390,7 @@ the media records and documents (TileStories.Data by .asmref): MediaRecord and i
 
 # L2 design: kit parts the Paths files use (88, most used first; reuse them, never copy)
 
-- TsIconButton, TsText, TsButton, TsNavBar, TsSurface, TsTopBar, TsHalo, TsIcon, TsSheet, TsPanel, TsVolume, TsField, TsSegmented, TsChevron, TsPanelBar, TsAvatarButton, TsTimeline, SubRowView, TsChip, EdgeIndicatorView, TsLight, TsProgress, TsRoughFrame, TsScreen (+64 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIconButton, TsText, TsButton, TsNavBar, TsSurface, TsTopBar, TsHalo, TsIcon, TsSheet, TsPanel, TsVolume, TsField, TsSegmented, EdgeIndicatorView, TsChevron, TsPanelBar, TsAvatarButton, TsTimeline, SubRowView, TsChip, TsLight, TsProgress, TsRoughFrame, TsScreen (+64 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
 - The Icon button: the kit's disc in a 48 pt target; the on-the-wall glyph lights it (CTA) by default (AT-124).
 - options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
@@ -436,4 +436,4 @@ the media records and documents (TileStories.Data by .asmref): MediaRecord and i
 - LabWallFixture.cs (Wall/Tests/EditMode) -- The Lab's own wall, as its Node tests read it (test13e reads src/world/places.js and src/world/zones.js; test11w,; members: Plane, Units, Places, Finds, Find, Section, T, Look
 - LabWorldExpected.cs (Wall/Tests/EditMode) -- GENERATED by _compile_check/export_lab_world.js: what the Lab's own world container functions answer (world.js, wall-panel.js, labels.js) on fixed; members: Sizes, Turns, Bands, Spots, Fits, Lines, Scales
 
-- Total 43478 bytes (budget 31271: one section 22000, each more 2500, + the rules block): WARNING over budget by 12207, nothing cut; biggest cards: L1 Wall 6618, app-tab rules 5947, L0 4529
+- Total 43472 bytes (budget 31271: one section 22000, each more 2500, + the rules block): WARNING over budget by 12201, nothing cut; biggest cards: L1 Wall 6618, app-tab rules 5947, L0 4529

@@ -1,14 +1,12 @@
+// The app's system notices: the dock and what shows in it.
+// On the boot's object: the dock on the screens' notices layer under the wall's search, hidden while a first page shows;
+// the network's notice, the visit pack's offer and where to stand (StandingPillView) drawn in it; the look's pick redraws them.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
 
 namespace TileStories.AppShell
 {
-    // The system notices for the app: the dock on the app's notices layer, the network's notice and the visit pack's offer in it.
-    // On the boot's app object (as AppNetworkHost): once the screens' host exists it puts the dock on its notices layer (between the
-    // overlays and the first pages), keeps it under the wall's search (looked for now and then: the wall's document comes with its
-    // scene), hides it while a first page shows, draws the network's notice when it changed, the visit pack's offer when it is due. The look's pick (the part option KitOptions.Notice)
-    // redraws the notices at once. Every read goes through the app's statics at the call (a test swaps them).
     public sealed class AppNoticesHost : MonoBehaviour
     {
         public const string SearchBarName = "search-bar";
@@ -18,17 +16,16 @@ namespace TileStories.AppShell
         private VisualElement _search;
         private readonly NetworkNoticeView _network = new NetworkNoticeView();
         private readonly PackOfferView _offer = new PackOfferView();
+        private readonly StandingPillView _standing = new StandingPillView();
 
-        // The dock now (null before the screens' host exists)
         public SystemNoticeDock Dock => _dock;
 
-        // The network's view (its notice drawn now)
         public NetworkNoticeView Network => _network;
 
-        // The visit pack's offer (shown once, through the slot)
         public PackOfferView Offer => _offer;
 
-        // The host on the app's object (null in a scene without the boot)
+        public StandingPillView Standing => _standing;
+
         public static AppNoticesHost Current => FindFirstObjectByType<AppNoticesHost>();
 
         private void Update()
@@ -41,17 +38,17 @@ namespace TileStories.AppShell
                 screens.NoticesLayer.Add(_dock);
                 _network.Reset();
                 _offer.Reset();
+                _standing.Reset();
             }
-            // - the first pages cover it: Start and the entry layer's pages (the consent, Hello, Choose, the camera's)
             bool firstPages = screens.EntryPage != null || (AppScreens.Router != null && AppScreens.Router.View == RouterRule.Start);
             _dock.style.display = firstPages ? DisplayStyle.None : DisplayStyle.Flex;
             if ((_search == null || _search.panel == null) && Time.frameCount % FindEvery == 0) _search = FindSearch();
             if (_search != null && _search.resolvedStyle.display != DisplayStyle.None) _dock.Under(_search.worldBound, screens.NoticesLayer);
             _network.Sync(_dock, AppNetwork.Service, AppUnprompted.Host);
             _offer.Sync(_dock, AppUnprompted.Host);
+            _standing.Sync(_dock, AppUnprompted.Host);
         }
 
-        // The wall's search bar on any document of the scene (null: none yet)
         private static VisualElement FindSearch()
         {
             foreach (var doc in FindObjectsByType<UIDocument>(FindObjectsSortMode.None))

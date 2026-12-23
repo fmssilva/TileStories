@@ -1,6 +1,6 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
 // The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add), a Dock row replaces the Control rows that hold it; the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
-// the world panel settings, one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars) and the way back (ReturnLaid, Return).
+// the world panel settings, one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars) and the way back (ReturnLaid, Return).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -35,9 +35,17 @@ namespace TileStories.Wall
         public OffWallFlow OffWall => _offWall ??= new OffWallFlow(this);
         private OffWallFlow _offWall;
 
+        public StandingFlow Standing => _standing ??= new StandingFlow(this);
+        private StandingFlow _standing;
+
+        private int _order;
+
+        internal int NextOrder() => ++_order;
+
         private void LateUpdate()
         {
             OffWall.Tick(Time.unscaledDeltaTime);
+            Standing.Tick(Time.unscaledDeltaTime);
             foreach (var g in new List<PlaceWorldGroup>(_groups.Values)) g.Tick();
             _chosen?.Tick();
             _azu?.Tick();
@@ -117,21 +125,33 @@ namespace TileStories.Wall
         private sealed class Piece
         {
             public WorldVerb Verb;
-            public Action Back;
+            public string Entry = "";
+            public readonly List<Action> Backs = new();
         }
 
         private readonly List<Piece> _laid = new();
 
         public IReadOnlyList<WorldVerb> Laid => _laid.ConvertAll(p => p.Verb);
 
-        public Action Admit(WorldVerb verb, Action back)
+        public Action Admit(WorldVerb verb, Action back, string entry = "")
         {
-            var gone = WorldBudgetRule.Over(Laid, verb).ConvertAll(i => _laid[i]);
-            foreach (var p in gone) _laid.Remove(p);
-            var piece = new Piece { Verb = verb, Back = back };
-            _laid.Add(piece);
-            foreach (var p in gone) p.Back?.Invoke();
-            return () => _laid.Remove(piece);
+            var piece = string.IsNullOrEmpty(entry) ? null : _laid.Find(p => p.Verb == verb && p.Entry == entry);
+            var gone = new List<Piece>();
+            if (piece == null)
+            {
+                gone = WorldBudgetRule.Over(Laid, verb).ConvertAll(i => _laid[i]);
+                foreach (var p in gone) _laid.Remove(p);
+                piece = new Piece { Verb = verb, Entry = entry ?? "" };
+                _laid.Add(piece);
+            }
+            piece.Backs.Add(back);
+            foreach (var p in gone)
+                foreach (var b in new List<Action>(p.Backs)) b?.Invoke();
+            return () =>
+            {
+                piece.Backs.Remove(back);
+                if (piece.Backs.Count == 0) _laid.Remove(piece);
+            };
         }
 
         public bool ReturnLaid()

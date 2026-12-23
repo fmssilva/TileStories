@@ -132,6 +132,13 @@ namespace TileStories.Services
 
         public Rect? Anchor { get; set; }
 
+        [UxmlAttribute]
+        public bool Pair { get; set; }
+
+        public EdgeIndicatorView Lead { get; set; }
+
+        public bool Paired { get; private set; }
+
         public VisualElement IconDisc => _iconDisc;
         public Vector2 IconAt { get; private set; }
 
@@ -174,7 +181,13 @@ namespace TileStories.Services
             bool showSmall = small && side != EdgeSide.None;
             _small.style.display = showSmall ? DisplayStyle.Flex : DisplayStyle.None;
             var area = parent != null ? parent.layout : layout;
-            if (Anchor.HasValue && side != EdgeSide.None)
+            Paired = Pair && Lead != null && side != EdgeSide.None && Lead.Side == side;
+            if (Paired)
+            {
+                (ChevronAt, IconAt) = PairedAt(side, Lead.ChevronAt, Lead.IconAt, area.width, area.height, ChevronSize);
+                Point = Side == EdgeSide.Left || Side == EdgeSide.Right ? new Vector2(point.x, ChevronAt.y) : new Vector2(ChevronAt.x, point.y);
+            }
+            else if (Anchor.HasValue && side != EdgeSide.None)
             {
                 (ChevronAt, IconAt) = Anchored(side, Anchor.Value, area.width, area.height, ChevronSize);
                 Point = Side == EdgeSide.Left || Side == EdgeSide.Right ? new Vector2(point.x, ChevronAt.y) : new Vector2(ChevronAt.x, point.y);
@@ -219,7 +232,7 @@ namespace TileStories.Services
             bool icon = !string.IsNullOrEmpty(_iconGlyph.Key);
             _iconDisc.style.display = icon ? DisplayStyle.Flex : DisplayStyle.None;
             if (!icon) return;
-            if (!Anchor.HasValue) IconAt = ChevronAt - Outward(Side) * d;
+            if (!Anchor.HasValue && !Paired) IconAt = ChevronAt - Outward(Side) * d;
             _iconDisc.style.width = _iconDisc.style.height = d;
             _iconDisc.style.left = IconAt.x - d / 2f;
             _iconDisc.style.top = IconAt.y - d / 2f;
@@ -253,6 +266,16 @@ namespace TileStories.Services
             chev += shift;
             icon += shift;
             return (chev, icon);
+        }
+
+        public static (Vector2 Chevron, Vector2 Icon) PairedAt(EdgeSide side, Vector2 leadChevron, Vector2 leadIcon, float w, float h, float chevron)
+        {
+            float d = chevron * 1.4f, step = d * 1.5f, keep = d / 2f + ChevronInset;
+            bool across = side == EdgeSide.Left || side == EdgeSide.Right;
+            var along = across ? Vector2.up : Vector2.right;
+            float at = across ? leadChevron.y : leadChevron.x, room = across ? h : w;
+            if (at + step > room - keep && at - step >= keep) along = -along;
+            return (leadChevron + along * step, leadIcon + along * step);
         }
 
         public VisualElement Arrow => _arrow;

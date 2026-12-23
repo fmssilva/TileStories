@@ -8,10 +8,9 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The one manager composed for the app (AppUnprompted.Build) and the visit's slot host (AppUnpromptedHost): each composed record
-    // equals the Lab's record of its id; the host refuses an offer while a system notice shows and lets it go once the notice leaves,
-    // holds it behind the consent while the consent's page is drawn, shows it once a visit, logs each study outcome once with what = the
-    // record's id, and starts again for a new visit and a new visitor. Times on a fake clock, in visit seconds.
+    // The app's one unprompted manager and the visit's slot host (AppUnprompted.Build, AppUnpromptedHost).
+    // Each composed record equals the Lab's of its id (card.ask, wall.stand, wall.too_close have none); an offer waits for a system notice and the consent;
+    // once a visit, each outcome logged once with what = the id; a new visit or visitor starts again. Times on a fake clock, in visit seconds.
     [Category("AppShell")]
     public class AppUnpromptedTests
     {
@@ -62,13 +61,11 @@ namespace TileStories.Editor.Tests
         {
             var composed = AppUnprompted.Build().All;
             CollectionAssert.AreEquivalent(new[] { "net.notice", "net.say", "pack.offer", "power.saver", "audio.call", "bright.light", "consent", "main.hint", "time.offer", "time.grows",
-                    "voice.none", "voice.failed", "opinion", "card.ask" },
-                composed.Select(d => d.Id).ToList(), "Services' six, AppShell's consent, Wall's main AR screen hint, WallTime's offer and remark, the Guide voice's two and the Guide button's question, Feedback's opinion");
+                    "voice.none", "voice.failed", "opinion", "card.ask", "wall.stand", "wall.too_close" },
+                composed.Select(d => d.Id).ToList(), "Services' six, AppShell's consent, Wall's main AR screen hint, WallTime's offer and remark, the Guide voice's two and the Guide button's question, Feedback's opinion, Wall's where to stand and Too close");
             var lab = LabUnpromptedFixture.Records.ToDictionary(r => r.Id);
-            // - the Lab's `unity` column named the owner before it was built; Unity's real class (the Lab's parity: __mixed_TODOs.md)
             var built = new Dictionary<string, string> { ["voice.none"] = "GuideVoicePlayer", ["voice.failed"] = "GuideVoiceService" };
-            // - the Guide button's question was decided on the detail card's pages (DC-48), not as a Lab record: CardAskOfferTests holds its fields
-            foreach (var d in composed.Where(c => c.Id != "card.ask"))
+            foreach (var d in composed.Where(c => c.Id != "card.ask" && c.Id != "wall.stand" && c.Id != "wall.too_close"))
             {
                 Assert.IsTrue(lab.ContainsKey(d.Id), d.Id + ": a Lab record");
                 var r = lab[d.Id];

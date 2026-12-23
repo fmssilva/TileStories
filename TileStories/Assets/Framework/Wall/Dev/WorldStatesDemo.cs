@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints, Off the wall, Flight) and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests) call the same Show, Lay, OffWall, Print; Print's dock is kit parts only.
+// 1.2.8's ▶ (Place states, Placing hints, Off the wall, Flight, Visitor position), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests) call the same Show, Lay, OffWall, Print, Standing; Print's dock is kit parts only.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -187,6 +187,72 @@ namespace TileStories.Wall
             return true;
         }
 
+        public const string GalleryEntry = "demo:gallery";
+        public const double StepM = 1.2;
+
+        public static List<WorldPiece> Standing(WallSession session, StandingHint hint, bool two = false, string poiId = null)
+        {
+            var layer = WorldLayer.Of(session);
+            string place = PlaceOf(session, poiId);
+            if (layer == null || place == null) return null;
+            Reset(session);
+            var group = layer.Place(place);
+            var laid = new List<WorldPiece> { LayEntry(session, group, place, place, two ? GalleryEntry : "") };
+            if (two)
+            {
+                string other = session.SpawnedMarkers.Where(m => m != null && m.PoiId != place && m.gameObject.activeInHierarchy).Select(m => m.PoiId)
+                    .FirstOrDefault(o => WallPanelDemo.Guide(session, o).Photo != null);
+                if (other != null) laid.Add(LayEntry(session, group, other, other, GalleryEntry));
+            }
+            var flow = layer.Standing;
+            flow.Forget();
+            flow.PoseStandIn = () => Visitor(session, flow, hint);
+            return laid;
+        }
+
+        public static WorldPiece StandAt(WallSession session, StandSpot spot, string poiId = null)
+        {
+            var laid = Standing(session, StandingHint.Ok, false, poiId);
+            if (laid == null) return null;
+            var layer = WorldLayer.Of(session);
+            layer.Standing.PoseStandIn = () => At(session, spot.Along, spot.Back);
+            return laid[0];
+        }
+
+        private static WorldPiece LayEntry(WallSession session, PlaceWorldGroup group, string photoOf, string spotOf, string entry)
+        {
+            var item = new WorldItem { Id = "demo-" + photoOf, Picture = WallPanelDemo.Guide(session, photoOf).Photo, Entry = entry };
+            item.World.w = WorldMediaRule.Address(spotOf);
+            var piece = group.Lay(item, Aids(session), DockRect());
+            Commands(piece);
+            return piece;
+        }
+
+        private static Vector3? Visitor(WallSession session, StandingFlow flow, StandingHint hint)
+        {
+            var best = flow.Best;
+            double tooClose = session.Config?.standing?.too_close_m ?? WallStanding.TooCloseDefaultM;
+            return hint switch
+            {
+                StandingHint.TooClose => At(session, best.Along, tooClose * 0.6),
+                StandingHint.StepBack => At(session, best.Along, Mathf.Max(0.1f, (float)(best.Back - StepM))),
+                StandingHint.ComeCloser => At(session, best.Along, best.Back + StepM * 1.5),
+                StandingHint.Left => At(session, best.Along + StepM, best.Back),
+                StandingHint.Right => At(session, best.Along - StepM, best.Back),
+                _ => At(session, best.Along, best.Back),
+            };
+        }
+
+        private static Vector3? At(WallSession session, double along, double back)
+        {
+            var wall = session != null ? session.MarkerSpawnRoot : null;
+            var cam = Camera.main;
+            if (wall == null) return null;
+            var normal = wall.forward.normalized;
+            if (cam != null && Vector3.Dot(cam.transform.position - wall.position, normal) < 0) normal = -normal;
+            return wall.position + wall.right.normalized * (float)along + normal * (float)back;
+        }
+
         public static Rect DockRect()
         {
             var cam = Camera.main;
@@ -215,6 +281,8 @@ namespace TileStories.Wall
                 g.Enter(PlaceState.Rest);
             }
             layer.Chosen.Clear();
+            layer.Standing.PoseStandIn = null;
+            layer.Standing.Forget();
             foreach (var m in session.SpawnedMarkers)
                 if (m != null) m.SetGivenWay(false, 0f);
         }

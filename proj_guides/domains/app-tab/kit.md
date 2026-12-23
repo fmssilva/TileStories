@@ -33,7 +33,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
 | DownloadsView* | .ts-downloads | `Ui/Packs/DownloadsView.cs` | Settings' Downloads area: the visit pack's size, its state and its one button. | - | Pages |
-| EdgeIndicatorView | .ts-edge-indicator | `Ui/Components/Edge/EdgeIndicatorView.cs` | The screen's edge a line leaves by (EdgeIndicatorView; the Wall's EdgeGuideRule) | Icon | TapLooks, V12Page |
+| EdgeIndicatorView | .ts-edge-indicator | `Ui/Components/Edge/EdgeIndicatorView.cs` | The screen's edge a line leaves by (EdgeIndicatorView; the Wall's EdgeGuideRule) | Icon; Pair | TapLooks, V12Page |
 | FullBalloonView | .ts-full-balloon | `Ui/Components/Balloon/FullBalloonView.cs` | The App tab's Full balloon: a balloon, its line and the tape tied round it, laid out in its parent's px. | - | V12Page |
 | PathLineView* | .ts-path | `Ui/Path/PathLineView.cs` | The app's path line under a page title, from the router's crumb. | - | - |
 | PathListView* | .ts-path-list | `Ui/Path/PathListView.cs` | «Path history»: the path's pages in a glass panel. | - | - |
@@ -151,7 +151,8 @@ What goes on the wall or in the world is one call into the world container: a pl
 through `IWorldStage` (`WorldStage.Current`). Never a world-space panel, a projection or a position of a page's own
 (kit_lint section 14, WorldOwnerGuardTests). A piece is laid by `group.Lay(item, PlacingAids, origin)` (its flight, aids,
 snap and bar: `WorldPiece`, fill `piece.Commands`), pictures a dock's text scrolls past by `group.Print(slots, dockTop, aids)`;
-Back (`ReturnLaid`) and a page left (`PathPage.Shut` → `Return(owner)`) fly them back to their dock.
+Back (`ReturnLaid`) and a page left (`PathPage.Shut` → `Return(owner)`) fly them back to their dock. Where the visitor stands comes
+with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); a gallery laid together passes one `WorldItem.Entry`.
 
 | entry | file | what | calls |
 |---|---|---|---|
@@ -163,6 +164,8 @@ Back (`ReturnLaid`) and a page left (`PathPage.Shut` → `Return(owner)`) fly th
 | WorldPiece | `Wall/Runtime/Panel/World/WorldPiece.cs` | A laid piece: one aids sequence from dock to spot, and back. | Back, Return, Float, Find, Corners, OnWall |
 | WorldFlyRule | `Wall/Runtime/Rules/World/WorldFlyRule.cs` | A piece's flight between the screen and the wall (MD-329). | Token, Seconds, Frame, FloatSlot, TryFloatSlot, Away, Meets |
 | WorldPrintRule | `Wall/Runtime/Rules/World/WorldPrintRule.cs` | The printer: a picture leaves the dock and returns (MD-195/325). | Act |
+| StandingFlow | `Wall/Runtime/Panel/World/StandingFlow.cs` | Where the visitor stands for the piece in hand, applied each frame. | SideFor, Forget, Spots |
+| StandingRule | `Wall/Runtime/Rules/Session/StandingRule.cs` | Visitor position: a piece's best spot and the hint to reach it. | Hfov, Unzoomed, Distance, Best, Step, Side, Word |
 
 ## USS blocks no class owns
 

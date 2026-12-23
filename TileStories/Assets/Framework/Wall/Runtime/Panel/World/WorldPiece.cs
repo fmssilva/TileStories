@@ -1,5 +1,5 @@
 // A laid piece: one aids sequence from dock to spot, and back.
-// Leaves the dock and flies by WorldFlyRule (trail, printer tilt; spot on screen) or rests at the side nearest it clear of the dock and the Guide (off screen, phone chevron), outline + arrow while carried, one overlap snap, then corners + cue + haptic + celebrate (§20); a Float piece rests in a free slot of the world, room for its bar kept (smaller when full); its bar (TsCommandRows world) under it by CommandRowsWidthRule; Return flies it back to its dock (no dock rect: the dock row, else the nearest edge), still counted by the budget and never touched until gone.
+// Leaves the dock and flies by WorldFlyRule (trail, printer tilt; spot on screen) or rests at the side nearest it clear of the dock and the Guide (off screen, phone chevron; the person chevron where StandingFlow says), outline + arrow while carried, one overlap snap, then corners + cue + haptic + celebrate (§20); a Float piece rests in a free slot of the world, room for its bar kept (smaller when full); its bar (TsCommandRows world) under it by CommandRowsWidthRule; Return flies it back to its dock (no dock rect: the dock row, else the nearest edge), still counted by the budget and never touched until gone.
 // Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass; every decision is a rule's (SnapAidRule, WorldFlyRule). Games and Compose only pass another PlacingAids. LiftM: 1 cm off the wall plane so the quad never z-fights the wall photo.
 using System;
 using System.Collections.Generic;
@@ -15,6 +15,7 @@ namespace TileStories.Wall
     {
         public string Id = "";
         public string Owner = "";
+        public string Entry = "";
         public Texture Picture;
         public MediaWorld World = new();
         public float WidthM = DefaultWidthM;
@@ -73,6 +74,7 @@ namespace TileStories.Wall
         public PictureQuadContent Body => _body;
         public Vector3[] Spot => _spot?.Invoke();
         public int Snaps { get; private set; }
+        public int Order { get; private set; }
 
         public event Action<WorldPiece> Snapped;
 
@@ -96,7 +98,8 @@ namespace TileStories.Wall
             piece._kind = kind;
             piece._origin = origin;
             piece._fromDock = origin.HasValue && origin.Value.width > 0;
-            piece._unbudget = layer.Admit(piece.Verb, () => piece.Return());
+            piece._unbudget = layer.Admit(piece.Verb, () => piece.Return(), item.Entry);
+            piece.Order = layer.NextOrder();
             var cam = Camera.main;
             var start = origin ?? new Rect(0, 0, 0, 0);
             piece._home = origin.HasValue || cam == null ? start.center : new Vector2((float)ScreenFrame.Of(cam).W / 2, (float)ScreenFrame.Of(cam).H * 0.75f);
@@ -255,6 +258,7 @@ namespace TileStories.Wall
             float glow = still ? 1f : (float)EdgeGuideRule.GlowAlpha(EdgeStage.Squeeze, _view.Edge.Glass, now);
             var edgePt = RestSide == EdgeSide.Left || RestSide == EdgeSide.Right ? new Vector2(0, SeenRect.center.y) : new Vector2(SeenRect.center.x, 0);
             _view.Show(show, quad, arrow, RestSide, SeenRect, edgePt, chevron, glow, 1f);
+            _view.ShowWalk(_layer.Standing.SideFor(this), SeenRect, chevron);
         }
 
         private void FlyTo(Vector3 target)
@@ -303,6 +307,7 @@ namespace TileStories.Wall
                 float seenW = SeenSize(cam, wall).x / Mathf.Max(1e-4f, _grow);
                 _grow0 = to.HasValue && seenW > 1f ? Mathf.Clamp(to.Value.width / seenW, 0.05f, 1f) : 1f;
                 _view.Show(default, null, null, EdgeSide.None, SeenRect, Vector2.zero, 0, 0, 0);
+                _view.ShowWalk(EdgeSide.None, SeenRect, 0);
                 _view.Bar(null);
                 BarRect = null;
             }

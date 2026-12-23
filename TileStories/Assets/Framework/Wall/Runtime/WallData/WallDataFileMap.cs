@@ -1,8 +1,10 @@
+// The wall's data files: each WallConfigData path's one home.
+// A node file's key (WallDataKey: file key <- model path), a place file, or the developer switches (Editor state, never wall data).
+// Rows are Wall's document families (WallRegistrations); WallDataFileMapTests walks the model to prove every path has a home.
 using System.Collections.Generic;
 
 namespace TileStories.Wall
 {
-    // One key of a node file and the WallConfigData path it holds ("sections" <- "card_settings.sections")
     public readonly struct WallDataKey
     {
         public readonly string FileKey;
@@ -15,7 +17,6 @@ namespace TileStories.Wall
         }
     }
 
-    // One node file of Apps/<Wall>/Data/: its path, its family and its keys
     public sealed class WallDataNodeFile
     {
         public readonly string Path;
@@ -30,10 +31,6 @@ namespace TileStories.Wall
         }
     }
 
-    // The ONE table of the wall's data files (`_6.3_M1_Data_Kit/files.md`, the C# twin of livingroom_split.py's NODE_FILES,
-    // EDITOR_STATE and PLACE_ORDER_KEY): every WallConfigData path has exactly one home -- a node file's key, a place file, or the
-    // developer switches, which are Editor state and never wall data. WallDataFileMapTests walks the model to prove it.
-    // The table's rows are Wall's document families (WallRegistrations): their versions and "which family owns this file" live there.
     public static class WallDataFileMap
     {
         public const string PlacesFolder = "places";
@@ -46,7 +43,7 @@ namespace TileStories.Wall
         {
             new WallDataNodeFile(WallFile, "wall",
                 K("wall_id"), K("wall_name"), K("immersal_map_id"),
-                K("langs"), K("plane"),
+                K("langs"), K("plane"), K("standing"),
                 new WallDataKey("media_resources_path", "card_settings.media_resources_path"),
                 new WallDataKey("default_media_library_resources_path", "card_settings.default_media_library_resources_path")),
             new WallDataNodeFile("markers.json", "markers",
@@ -64,26 +61,20 @@ namespace TileStories.Wall
             new WallDataNodeFile("guide.json", "guide", G("voice"), G("speech"), G("tour"), G("focus"), G("offers"), G("ask"), G("game_ask"), G("mascot"), G("azu"), G("intro_sets")),
         };
 
-        // The developer switches: Editor state (EDITOR_INDEX 5.8), never in a wall's data or a build
         public static readonly IReadOnlyList<string> DeveloperSwitchPaths = new[]
         {
             "outline_preview", "dev_places_enabled", "demo_field", "displacement_demo", "search_demo", "effect_defaults.preview",
             "orientation_settings.edit_mode_preview_enabled", "card_settings.demo_card",
         };
 
-        // The developer switches' family name (Editor state, never a file)
         public const string DeveloperSwitchesFamily = "dev";
 
-        // A place's file path from the data folder
         public static string PlaceFile(string placeId) => PlacesFolder + "/" + placeId + ".json";
 
-        // A key whose file key is its model path
         private static WallDataKey K(string key) => new WallDataKey(key, key);
 
-        // A card_settings key under its own name
         private static WallDataKey C(string key) => new WallDataKey(key, "card_settings." + key);
 
-        // A guide key under its own name
         private static WallDataKey G(string key) => new WallDataKey(key, "guide." + key);
     }
 }

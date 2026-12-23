@@ -2,7 +2,6 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
-using TileStories.Guide;
 using TileStories.Services;
 using TileStories.Wall;
 
@@ -59,7 +58,7 @@ namespace TileStories.AppShell
         public void Sync(VisualElement root, bool shows)
         {
             var flow = OffWall;
-            if (flow != null) flow.GuideSpeaking = GuideSpeaking();
+            if (flow != null) flow.GuideSpeaking = AppUnprompted.GuideSpeaking();
             if (_root != root)
             {
                 _root = root;
@@ -224,13 +223,6 @@ namespace TileStories.AppShell
         }
 
         private static OffWallFlow OffWall => AppLaunchHost.Wall != null && AppLaunchHost.Wall.TryGetComponent(out WorldLayer layer) ? layer.OffWall : null;
-
-        private static bool GuideSpeaking()
-        {
-            var wall = AppLaunchHost.Wall;
-            if (wall == null || !wall.TryGetComponent(out GuideTourHost tour)) return false;
-            return tour.Voice?.Player != null && tour.Voice.Player.Speaking || tour.Runner != null && tour.Runner.Playing;
-        }
 
         private void Answer(OffWallAnswer answer)
         {

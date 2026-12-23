@@ -9,9 +9,9 @@ using TileStories.Tests;
 
 namespace TileStories.Editor.Tests
 {
-    // App > 1.5 Policy > What plays at once > Unprompted things on the real POI Editor window (M2a6): the index's name and (i), one
-    // line per composed record in the manager's order (system notices first, then one at a time), names and node names, never ids or
-    // module paths; drawing writes nothing.
+    // 1.5 Policy, Unprompted things, on the real POI Editor window (M2a6).
+    // The index's name and (i), one line per composed record in the manager's order (system notices first, then one at a time);
+    // names and node names, never ids or module paths; drawing writes nothing.
     [Category("Services")]
     public class UnpromptedRowsTests
     {
@@ -57,12 +57,13 @@ namespace TileStories.Editor.Tests
             var lines = UnpromptedRows.Lines();
             CollectionAssert.AreEqual(AppUnprompted.Build().InOrder.Select(d => d.Name).ToList(), lines.Select(l => l.Name).ToList(), "one line per composed record, in the manager's order");
             Assert.AreEqual(("The consent (once, after Start)", "How was your visit? (once a visit, a row in What next?)", "Take the visit with you? (once, after the consent, on Wi-Fi)"),
-                (lines[8].Name, lines[9].Name, lines[10].Name),
-                "the eight system notices first (the main AR screen's hint and the voice's two among them), then the two asks, then the offer");
+                (lines[9].Name, lines[10].Name, lines[11].Name),
+                "the nine system notices first (the main AR screen's hint, Too close and the voice's two among them), then the two asks, then the offer");
             Assert.AreEqual("System notice · while its state holds · node 1.5 Policy",
                 lines.Single(l => l.Name.StartsWith("Network: the banner", System.StringComparison.Ordinal)).Line, "class · pacing · node by name");
             Assert.IsTrue(lines.All(l => !l.Line.Contains(".js") && !l.Name.Contains("net.notice")), "names, never ids or module paths");
-            StringAssert.StartsWith("Its owner: NetworkNoticeView. A system notice", lines.First().Help);
+            StringAssert.StartsWith("Its owner: NetworkNoticeView. A system notice", lines.Single(l => l.Name.StartsWith("Network: the banner", System.StringComparison.Ordinal)).Help);
+            StringAssert.StartsWith("Its owner: StandingPillView.", lines.First().Help, "Too close, a safety notice, leads the dock");
         }
     }
 }

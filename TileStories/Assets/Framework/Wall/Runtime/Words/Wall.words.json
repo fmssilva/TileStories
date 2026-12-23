@@ -289,6 +289,20 @@
       "where": "The lost-wall question's button: stay on the wall.",
       "cells": [{"key": "en", "value": "Continue on the wall"}, {"key": "pt", "value": "Continuar na parede"}],
       "lab": [{"key": "en", "value": "Continue on the wall"}, {"key": "pt", "value": "Continuar na parede"}]
+    },
+    {
+      "key": "stand_move",
+      "owner": "wall:standing",
+      "where": "Visitor position (U-WC2-5): one pill for every direction (back, closer, left, right); the person chevron gives the direction.",
+      "cells": [{"key": "en", "value": "Move this way"}, {"key": "pt", "value": "Vai por aqui"}],
+      "lab": [{"key": "en", "value": "Move this way"}, {"key": "pt", "value": "Vai por aqui"}]
+    },
+    {
+      "key": "stand_too_close",
+      "owner": "wall:standing",
+      "where": "Visitor position, a safety notice: nearer the wall than its Too close (3.1.3); shows whatever the visitor's settings.",
+      "cells": [{"key": "en", "value": "A step back from the wall"}, {"key": "pt", "value": "Afasta-te um passo da parede"}],
+      "lab": [{"key": "en", "value": "A step back from the wall"}, {"key": "pt", "value": "Afasta-te um passo da parede"}]
     }
   ]
 }

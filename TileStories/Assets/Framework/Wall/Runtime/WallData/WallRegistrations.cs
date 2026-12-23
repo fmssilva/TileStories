@@ -29,7 +29,7 @@ namespace TileStories.Wall
             keys.Declare(new SettingKey(TileLife, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.3.3", reader: "Wall Life (later)"));
             keys.Declare(new SettingKey(Minimap, Owner, SettingArea.Wall, SettingKind.Choice, "auto", options: "auto|always|off", scope: both, editorRow: "1.3.3", reader: "the wall's mini-map (later)"));
             keys.Declare(new SettingKey(Photo, Owner, SettingArea.Wall, SettingKind.Bool, "off", editorRow: "1.3.3", reader: "the wall in AR (later)"));
-            keys.Declare(new SettingKey(Hints, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.2.8", reader: "WorldPiece (outline, arrow), StandingRule (later)"));
+            keys.Declare(new SettingKey(Hints, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.2.8", reader: "WorldPiece (outline, arrow), StandingFlow (person chevron, pill)"));
         }
 
         public static int VersionOf(string family) => Versions.TryGetValue(family ?? "", out int version) ? version
@@ -77,11 +77,17 @@ namespace TileStories.Wall
                 "what = the session's state (localising, tracking, limited, lost, relocalising, background, flat); the first lock: ms", Owner));
         }
 
-        public static void Register(UnpromptedRegistry things) =>
+        public static void Register(UnpromptedRegistry things)
+        {
             things.Register(new UnpromptedDecl(MainHintId, UnpromptedClass.Notice, UnpromptedPace.State, 20,
                 "Point your phone at the tiles (the wall out of view); the flat wall's mark", "app.screens.main-ar-screen", "MainHintView"));
+            things.Register(new UnpromptedDecl(StandId, UnpromptedClass.Tip, UnpromptedPace.State, 10,
+                "Where to stand: Step back, Come closer, a step aside (the piece in hand)", "app.design-system.in-the-world", "StandingPillView", holdsWhileDrawn: true));
+            things.Register(new UnpromptedDecl(TooCloseId, UnpromptedClass.Safety, UnpromptedPace.State, 10,
+                "Too close to the wall: a step back (whatever the settings)", "places.the-wall.standing", "StandingPillView"));
+        }
 
-        public const string MainHintId = "main.hint";
+        public const string MainHintId = "main.hint", StandId = "wall.stand", TooCloseId = "wall.too_close";
 
         public static void Register(OfflineFormRegistry forms) =>
             forms.Define(new OfflineForm("wall", "The wall, the markers, the cards and their pictures", Owner, new[] { "main", "explore", "card" }));
