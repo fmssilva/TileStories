@@ -1,10 +1,10 @@
 # Context: U-WC2-5 (generated: `python tools/ctx.py --round U-WC2-5`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Media/Runtime/Data": "d567b5b23e67", "card:kit parts": "36e275354269", "pack": "f6579fdef0a0", "proj_guides/domains/app-tab/_app-tab.md#all": "3acbbfaf7dd9", "proj_guides/domains/world-container/_world-container.md#14": "7c4177e33aa4", "proj_guides/domains/world-container/_world-container.md#19": "b979b5c881e4", "proj_guides/domains/world-container/_world-container.md#20": "4306bb6ea72d", "proj_guides/domains/world-container/_world-container.md#3": "ef2f1a8e14fa"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Media/Runtime/Data": "d567b5b23e67", "card:kit parts": "36e275354269", "pack": "a8a698d9617e", "proj_guides/domains/app-tab/_app-tab.md#all": "3acbbfaf7dd9", "proj_guides/domains/world-container/_world-container.md#14": "7c4177e33aa4", "proj_guides/domains/world-container/_world-container.md#19": "a2e5893bb048", "proj_guides/domains/world-container/_world-container.md#20": "4306bb6ea72d", "proj_guides/domains/world-container/_world-container.md#3": "ef2f1a8e14fa"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/world-container/_world-container.md S19; proj_guides/domains/world-container/_world-container.md S14; proj_guides/domains/world-container/_world-container.md S20; proj_guides/domains/world-container/_world-container.md S3.
 - Owners named: 1; names that resolve to nothing: 0.
-- Bytes per card: L0 4529, rules 1771, L1 Wall 6618, L1 Media 4345, L1 AppShell 3402, L1 PoiEditor 3654, L1 TestKit 1778, kit 3962, app-tab rules 5947, code:Framework/Media/Runtime/Data 644, kit parts 386, kit parts in Paths 2935, test fixtures 2173
+- Bytes per card: L0 4529, rules 1771, L1 Wall 6618, L1 Media 4345, L1 AppShell 3402, L1 PoiEditor 3654, L1 TestKit 1778, kit 3962, app-tab rules 5947, code:Framework/Media/Runtime/Data 644, kit parts 386, kit parts in Paths 2850, test fixtures 2173
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -388,9 +388,9 @@ the media records and documents (TileStories.Data by .asmref): MediaRecord and i
 - options: Words; Kind; Status; Sub; Icon; Compact; Wide; Stack; Column; Below; Look; Kinds: system, toast; Statuses: info, warn, ok; Looks: disc, edge, tile
 - demo pages: Level4, Marks, Pages, V12Page
 
-# L2 design: kit parts the Paths files use (86, most used first; reuse them, never copy)
+# L2 design: kit parts the Paths files use (88, most used first; reuse them, never copy)
 
-- TsIconButton, TsText, TsSurface, TsNavBar, TsTopBar, TsButton, TsIcon, TsSheet, TsHalo, TsVolume, TsField, TsTimeline, TsPanel, TsPanelBar, SubRowView, TsSegmented, TsChip, TsChevron, TsLight, TsProgress, TsRoughFrame, EdgeIndicatorView, TsAvatarButton, TsScreen (+62 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIconButton, TsText, TsButton, TsNavBar, TsSurface, TsTopBar, TsHalo, TsIcon, TsSheet, TsPanel, TsVolume, TsField, TsSegmented, TsChevron, TsPanelBar, TsAvatarButton, TsTimeline, SubRowView, TsChip, EdgeIndicatorView, TsLight, TsProgress, TsRoughFrame, TsScreen (+64 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
 - The Icon button: the kit's disc in a 48 pt target; the on-the-wall glyph lights it (CTA) by default (AT-124).
 - options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
@@ -399,30 +399,30 @@ the media records and documents (TileStories.Data by .asmref): MediaRecord and i
 - A line of words in one type role, on its size token.
 - options: Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ...
 - demo pages: Effects, Level4, Levels, Marks, MediaControls
-- TsSurface: file ``Ui/Components/Surfaces/TsSurface.cs`` . block .ts-surface
-- TsSurface: the App tab's surfaces.
-- options: Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ...
-- demo pages: Levels, Pages, V11Page, V12Page
-- TsNavBar: file ``Ui/Components/Nav/TsNavBar.cs`` . block .ts-navbar
-- The Navigation bar: one painted bar of items, one chosen.
-- options: -
-- demo pages: Level4, Pages, Templates, V11Page, V12Page
-- TsTopBar: file ``Ui/Components/Page/TsTopBar.cs`` . block .ts-topbar
-- The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band.
-- options: -
-- demo pages: Level4, Pages, Templates, V12Page
 - TsButton: file ``Ui/Components/Buttons/TsButton.cs`` . block .ts-btn
 - The Button: main, tonal, glass, outline (hairline or bold), text, soft, positive or CTA.
 - options: Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m
 - demo pages: Levels, Pages, Templates, V11Page, V12Page
+- TsNavBar: file ``Ui/Components/Nav/TsNavBar.cs`` . block .ts-navbar
+- The Navigation bar: one painted bar of items, one chosen.
+- options: -
+- demo pages: Level4, Pages, Templates, V11Page, V12Page
+- TsSurface: file ``Ui/Components/Surfaces/TsSurface.cs`` . block .ts-surface
+- TsSurface: the App tab's surfaces.
+- options: Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ...
+- demo pages: Levels, Pages, V11Page, V12Page
+- TsTopBar: file ``Ui/Components/Page/TsTopBar.cs`` . block .ts-topbar
+- The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band.
+- options: -
+- demo pages: Level4, Pages, Templates, V12Page
+- TsHalo: file ``Ui/Components/Surfaces/TsHalo.cs`` . block .ts-halo
+- The CTA light round a lit part's shape, painted only outside it.
+- options: Shape; Radius; Sparks; Edged
+- demo pages: V12Page
 - TsIcon: file ``Ui/Components/Icons/TsIcon.cs`` . block -
 - One UI line icon, drawn with Painter2D at the look's icon stroke (times the look's --ts-icon-stroke-scale: Playful dark 0.8, AT-122).
 - options: Key; Filled
 - demo pages: MediaControls, Pages, Sheet
-- TsSheet: file ``Ui/Components/Surfaces/TsSheet.cs`` . block .ts-sheet
-- The Sheet: Peek, Half or Full with its grabber; the dock: free height, thin head.
-- options: Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full
-- demo pages: Pages, Sheet, Templates
 
 # L2 test fixtures of Wall, Media, AppShell, PoiEditor, TestKit: print harnesses and helpers (reuse them, never copy)
 
@@ -436,4 +436,4 @@ the media records and documents (TileStories.Data by .asmref): MediaRecord and i
 - LabWallFixture.cs (Wall/Tests/EditMode) -- The Lab's own wall, as its Node tests read it (test13e reads src/world/places.js and src/world/zones.js; test11w,; members: Plane, Units, Places, Finds, Find, Section, T, Look
 - LabWorldExpected.cs (Wall/Tests/EditMode) -- GENERATED by _compile_check/export_lab_world.js: what the Lab's own world container functions answer (world.js, wall-panel.js, labels.js) on fixed; members: Sizes, Turns, Bands, Spots, Fits, Lines, Scales
 
-- Total 43563 bytes (budget 31271: one section 22000, each more 2500, + the rules block): WARNING over budget by 12292, nothing cut; biggest cards: L1 Wall 6618, app-tab rules 5947, L0 4529
+- Total 43478 bytes (budget 31271: one section 22000, each more 2500, + the rules block): WARNING over budget by 12207, nothing cut; biggest cards: L1 Wall 6618, app-tab rules 5947, L0 4529
