@@ -142,7 +142,8 @@ namespace TileStories.Editor
         [EditorRow(AtOnceRow)]
         private static void DrawAtOnce(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, AtOnce());
 
-        public const string AppSnapRow = AppPrefix + "placing-snap", WallSnapRow = WallPrefix + "placing-snap", SequenceRow = AppPrefix + "placing-sequence";
+        public const string AppSnapRow = AppPrefix + "placing-snap", WallSnapRow = WallPrefix + "placing-snap", SequenceRow = AppPrefix + "placing-sequence",
+            AgainRow = AppPrefix + "placing-again";
         public const string LayWords = "▶ Lay a piece on the Game view";
 
         internal static Func<WorldPiece> LayForTest;
@@ -203,6 +204,11 @@ namespace TileStories.Editor
             using (new EditorGUI.IndentLevelScope())
                 POIEditorToolWindow.DrawReadOnlyField("The sequence", Sequence());
         }
+
+        public static string Again() => SnapAidRule.Party(1, SnapCause.Placed).ToString();
+
+        [EditorRow(AgainRow)]
+        private static void DrawAgain(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, Again());
 
         public const string AppAskRow = AppPrefix + "off-wall-ask-after", WallAskRow = WallPrefix + "off-wall-ask-after", OffWallRow = AppPrefix + "off-wall-what",
             OffWallWordsRow = AppPrefix + "off-wall-words";

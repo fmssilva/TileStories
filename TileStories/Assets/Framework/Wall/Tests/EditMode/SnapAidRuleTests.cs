@@ -137,6 +137,33 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(wall.IsEmpty, "a set overlap is a value");
         }
 
+        [Test]
+        public void TheParty_FullTheFirstTime_SoftAfter_NoneWhenTheWallIsFoundAgain()
+        {
+            Assert.AreEqual(SnapParty.Full, SnapAidRule.Party(0, SnapCause.Placed), "the first snap: the full celebration");
+            Assert.AreEqual(SnapParty.Soft, SnapAidRule.Party(1, SnapCause.Placed), "dragged out and snapped again: soft");
+            Assert.AreEqual(SnapParty.Soft, SnapAidRule.Party(5, SnapCause.Placed), "every later snap: soft");
+            Assert.AreEqual(SnapParty.None, SnapAidRule.Party(0, SnapCause.Found), "back after the wall is found again: none");
+            Assert.AreEqual(SnapParty.None, SnapAidRule.Party(3, SnapCause.Found));
+        }
+
+        [Test]
+        public void APressLifts_OnlyPastTheTouchSlop()
+        {
+            Assert.IsFalse(SnapAidRule.Lifts(0, 0), "a tap");
+            Assert.IsFalse(SnapAidRule.Lifts(SnapAidRule.LiftSlop * 0.6, SnapAidRule.LiftSlop * 0.6), "a tap's wobble");
+            Assert.IsTrue(SnapAidRule.Lifts(SnapAidRule.LiftSlop + 0.1, 0), "past the slop");
+            Assert.IsTrue(SnapAidRule.Lifts(0, -SnapAidRule.LiftSlop - 0.1), "any direction");
+        }
+
+        [Test]
+        public void TheBar_FoldsAtTheHold_NeverUnderAScreenReader()
+        {
+            Assert.IsFalse(SnapAidRule.BarFolds(3.9, 4, false), "before the hold: open");
+            Assert.IsTrue(SnapAidRule.BarFolds(4, 4, false), "at the hold: folds");
+            Assert.IsFalse(SnapAidRule.BarFolds(60, 4, true), "a screen reader on: stays open");
+        }
+
         private static bool PointIn(WallPoint p, List<WallPoint> box) => p.X > box[0].X && p.X < box[1].X && p.Y > box[2].Y && p.Y < box[0].Y;
     }
 }

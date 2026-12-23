@@ -1,6 +1,6 @@
 // Placing a piece: one overlap snap rule, each step's aids.
 // _world-container.md §13, §20: a piece snaps by its overlap with its spot (the spot's share it covers, on the wall plane); the aids are steps of one sequence, never options.
-// Pure: WorldPiece runs it, the Editor's 1.2.8 › Placing hints reads its default, games only change the mask (PlacingAids).
+// Pure: WorldPiece runs it, 1.2.8 › Placing hints reads it, games change the mask (PlacingAids); U-WC2-8a: Party (Full, Soft, None), Lifts, BarFolds.
 using System;
 using System.Collections.Generic;
 using TileStories.Services;
@@ -8,6 +8,10 @@ using TileStories.Services;
 namespace TileStories.Wall
 {
     public enum PlacingStep { Fly, Guide, Target, Snapped, Float }
+
+    public enum SnapParty { None, Soft, Full }
+
+    public enum SnapCause { Placed, Found }
 
     public readonly struct PlacingAids
     {
@@ -57,6 +61,15 @@ namespace TileStories.Wall
             if (!spotOnScreen) return PlacingStep.Guide;
             return carried || !aids.Fly ? PlacingStep.Target : PlacingStep.Fly;
         }
+
+        public const double LiftSlop = 10;
+
+        public static SnapParty Party(int earlierSnaps, SnapCause cause) =>
+            cause == SnapCause.Found ? SnapParty.None : earlierSnaps <= 0 ? SnapParty.Full : SnapParty.Soft;
+
+        public static bool Lifts(double dx, double dy) => dx * dx + dy * dy > LiftSlop * LiftSlop;
+
+        public static bool BarFolds(double sinceTouch, double hold, bool screenReader) => !screenReader && sinceTouch >= hold;
 
         public static PlacingShow Show(PlacingStep step, bool carried, PlacingAids aids) => step switch
         {

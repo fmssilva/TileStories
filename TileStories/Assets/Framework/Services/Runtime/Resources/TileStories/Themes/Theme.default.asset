@@ -3795,6 +3795,16 @@ MonoBehaviour:
       role: 
       state: 3
       note: 'U-WC2-3: a snapped piece floats this long after the wall is found again, then settles'
+    - name: --ts-duration-bar-hold
+      value: 4
+      role: 
+      state: 3
+      note: 'U-WC2-8a: a piece''s bar in the world stays open this long, then folds to its tab'
+    - name: --ts-duration-bar-fold
+      value: 0.3
+      role: 
+      state: 3
+      note: 'U-WC2-8a: the bar''s fold to its tab'
     - name: --ts-duration-slower
       value: 0.5
       role: 

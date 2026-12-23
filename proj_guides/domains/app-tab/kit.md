@@ -44,7 +44,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsBubble | .ts-bubble | `Ui/Components/Talk/TsBubble.cs` | The Bubble: the guide's signed tip, a tail down, its actions. | Words; Who; Tail; Unsigned; Mine; Note; Flat; Tails: none, down | Pages |
 | TsChoice | .ts-choice | `Ui/Components/Talk/TsChoice.cs` | The Choice: a list or grid of options, the picked one marked. | Layout; Layouts: list, grid | Pages, V12Page |
 | TsComet* | .ts-comet | `Ui/Effects/Comet/TsComet.cs` | The App tab effect «Comet»: a gold trail along a path. | Ribbon | - |
-| TsCommandRows | .ts-commands | `Ui/Components/Page/TsCommandRows.cs` | The Command rows: an item's two floors of commands (AT-208, MD-475/476). | Form; Fill | Level4, Pages, V12Page |
+| TsCommandRows | .ts-commands | `Ui/Components/Page/TsCommandRows.cs` | The Command rows: an item's two floors of commands (AT-208, MD-475/476). | Form; Fill; Folded | Level4, Pages, V12Page |
 | TsCompare* | .ts-compare | `Ui/Components/Media/TsCompare.cs` | The compare frame: then over now, cut at a handle or faded. | Framed | Pages |
 | TsDemoArc | .ts-demo-arc | `Ui/Components/Show/TsDemoArc.cs` | The demo ring's dashed arc: the turn path drawn over a 3D tile. | - | V12Page |
 | TsDemoHand* | - | `Ui/Components/Show/TsDemoHand.cs` | The App tab's «Demo hand» (1.2.7, DC-218): one layer over the whole screen that paints the guide's hand (the guidance finger, 30 x 39, | - | Marks |
@@ -161,7 +161,7 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | PlaceWorldGroup | `Wall/Runtime/Panel/World/PlaceWorldGroup.cs` | One place in the world: state, one panel, laid pieces. | Enter, Apply, Open, ClosePanel, Print, StopPrint, ReturnAll, Lay, Spot |
 | PlaceGroupRule | `Wall/Runtime/Rules/World/PlaceGroupRule.cs` | A place's state decides what each of its children shows. | Of, Row, HoldsAPanel, Name |
 | WorldBudgetRule | `Wall/Runtime/Rules/World/WorldBudgetRule.cs` | How many pieces the wall holds at once, by verb (MD-196). | Cap, Over |
-| WorldPiece | `Wall/Runtime/Panel/World/WorldPiece.cs` | A laid piece: one aids sequence from dock to spot, and back. | Back, Return, Float, Find, Corners, OnWall |
+| WorldPiece | `Wall/Runtime/Panel/World/WorldPiece.cs` | A laid piece: one aids sequence from dock to spot, and back. | Back, Return, Float, Find, OpenBar, FoldBar, Corners, OnWall |
 | WorldFlyRule | `Wall/Runtime/Rules/World/WorldFlyRule.cs` | A piece's flight between the screen and the wall (MD-329). | Token, Seconds, Frame, FloatSlot, TryFloatSlot, Away, Meets |
 | WorldPrintRule | `Wall/Runtime/Rules/World/WorldPrintRule.cs` | The printer: a picture leaves the dock and returns (MD-195/325). | Act |
 | StandingFlow | `Wall/Runtime/Panel/World/StandingFlow.cs` | Where the visitor stands for the piece in hand, applied each frame. | SideFor, Forget, Spots |

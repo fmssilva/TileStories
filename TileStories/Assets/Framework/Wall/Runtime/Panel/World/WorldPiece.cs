@@ -1,9 +1,10 @@
 // A laid piece: one aids sequence from dock to spot, and back.
 // Leaves the dock and flies by WorldFlyRule (trail, printer tilt; spot on screen) or rests at the side nearest it clear of the dock and the Guide (off screen, phone chevron; the person chevron where StandingFlow says), outline + arrow while carried, one overlap snap, then corners + cue + haptic + celebrate (§20); a Float piece rests in a free slot of the world, room for its bar kept (smaller when full); its bar (TsCommandRows world) under it by CommandRowsWidthRule; Return flies it back to its dock (no dock rect: the dock row, else the nearest edge), still counted by the budget and never touched until gone.
-// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass; every decision is a rule's (SnapAidRule, WorldFlyRule). Games and Compose only pass another PlacingAids. LiftM: 1 cm off the wall plane so the quad never z-fights the wall photo.
+// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass; every decision is a rule's (SnapAidRule, WorldFlyRule). LiftM: 1 cm off the wall plane. U-WC2-8a: a press moved past the slop lifts a snapped piece (carried aids from then: no flight back), a tap opens its bar; snap party Full then Soft (SnapAidRule.Party); the bar opens on snap or landing, folds to its tab after --ts-duration-bar-hold (not under a screen reader), one open at a time.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Accessibility;
 using UnityEngine.InputSystem;
 using TileStories.Data;
 using TileStories.Services;
@@ -29,6 +30,9 @@ namespace TileStories.Wall
     {
         public const float LiftM = 0.01f;
         private static readonly Dictionary<int, WorldPiece> Fingers = new();
+        private static WorldPiece _open;
+        public static Func<bool> ScreenReader = () => AssistiveSupport.isScreenReaderEnabled;
+        public const string HoldToken = "--ts-duration-bar-hold";
 
         private PictureQuadContent _body;
         private PlacingAidsView _view;
@@ -37,6 +41,10 @@ namespace TileStories.Wall
         private Vector3 _centre, _from, _grab;
         private Vector3? _floatAt;
         private Vector2 _home;
+        private Vector2? _press;
+        private float _travel;
+        private double _barTouched = double.NegativeInfinity;
+        private bool _barShown;
         private Rect? _origin, _returnTo;
         private FlyKind _kind;
         private FlyFrame _frame = new(1, 1, 0, 1, true, false);
@@ -74,6 +82,8 @@ namespace TileStories.Wall
         public PictureQuadContent Body => _body;
         public Vector3[] Spot => _spot?.Invoke();
         public int Snaps { get; private set; }
+        public SnapParty Party { get; private set; } = SnapParty.None;
+        public bool BarOpen { get; private set; }
         public int Order { get; private set; }
 
         public event Action<WorldPiece> Snapped;
@@ -95,6 +105,9 @@ namespace TileStories.Wall
                 if (m != null) { seenLayer = m.gameObject.layer; break; }
             piece._body = new PictureQuadContent(go.transform, seenLayer, item.Picture, item.SizeM);
             piece._view = new PlacingAidsView(layer.ScreenRoot());
+            piece._view.Commands.Fold(true);
+            piece._view.Commands.Unfolded += piece.OpenBar;
+            piece._view.Commands.Touched += piece.TouchBar;
             piece._kind = kind;
             piece._origin = origin;
             piece._fromDock = origin.HasValue && origin.Value.width > 0;
@@ -124,11 +137,12 @@ namespace TileStories.Wall
         private bool Owns(Vector2 px)
         {
             var cam = Camera.main;
-            return !IsSnapped && !Returning && (Carried || cam != null && SeenRect.Contains(ScreenFrame.Of(cam).ToPt(px)));
+            return !Returning && (Carried || _press.HasValue || cam != null && SeenRect.Contains(ScreenFrame.Of(cam).ToPt(px)));
         }
 
         private void OnDestroy()
         {
+            if (_open == this) _open = null;
             _unbudget?.Invoke();
             _unbudget = null;
             _body?.Dispose();
@@ -172,7 +186,11 @@ namespace TileStories.Wall
 
         public void Find()
         {
-            if (Floating && IsSnapped && _spot != null) _settle = true;
+            if (Floating && IsSnapped && _spot != null)
+            {
+                _settle = true;
+                Party = SnapAidRule.Party(Snaps, SnapCause.Found);
+            }
             Floating = _spot == null;
         }
 
@@ -232,6 +250,8 @@ namespace TileStories.Wall
                 _body.Size(Item.SizeM * _scale * _grow);
             }
             if (step == PlacingStep.Snapped && !IsSnapped) Snap(spotCentre);
+            if (step == PlacingStep.Float && !Flying && !Carried && !_barShown) OpenBar();
+            if (BarOpen && !Carried && SnapAidRule.BarFolds(Time.unscaledTimeAsDouble - _barTouched, KitTheme.Number(HoldToken), ScreenReader())) FoldBar();
             if (IsSnapped && _settle && hasSpot)
             {
                 FlyTo(spotCentre);
@@ -342,7 +362,7 @@ namespace TileStories.Wall
         private void PlaceBar(ScreenFrame frame, ScreenRect area)
         {
             int n = _view.Buttons;
-            if (n == 0 || Flying || SeenRect.width <= 0 || area.W <= 0)
+            if (n == 0 || Flying || Carried || SeenRect.width <= 0 || area.W <= 0)
             {
                 BarRect = null;
                 _view.Bar(null);
@@ -405,11 +425,13 @@ namespace TileStories.Wall
             Floating = false;
             Let();
             _centre = spotCentre;
+            Party = SnapAidRule.Party(Snaps, SnapCause.Placed);
             Snaps++;
             var cam = Camera.main;
             var spot = Spot;
             var r = cam != null && spot != null ? Bounds(cam, spot) : SeenRect;
-            _view.Celebrate(r, Aids.Celebrate);
+            _view.Celebrate(r, Party, Aids.Celebrate);
+            OpenBar();
             Group?.Arrived(this);
             Snapped?.Invoke(this);
         }
@@ -419,14 +441,49 @@ namespace TileStories.Wall
             if (_finger >= 0 && Fingers.TryGetValue(_finger, out var owner) && owner == this) Fingers.Remove(_finger);
             _finger = -1;
             _mouse = false;
+            _press = null;
             Carried = false;
+        }
+
+        public void OpenBar()
+        {
+            if (_open != null && _open != this && _open.BarOpen) _open.FoldBar(false);
+            _open = this;
+            BarOpen = _barShown = true;
+            _barTouched = Time.unscaledTimeAsDouble;
+            _view.Commands.Fold(false);
+        }
+
+        public void FoldBar(bool animate = true)
+        {
+            BarOpen = false;
+            if (_open == this) _open = null;
+            _view.Commands.Fold(true, animate);
+        }
+
+        private void TouchBar() => _barTouched = Time.unscaledTimeAsDouble;
+
+        private void Pick(Camera cam, Vector2 at)
+        {
+            Carried = true;
+            Floating = false;
+            _grab = _centre - Under(cam, at);
+            Landed();
+        }
+
+        private void Lift()
+        {
+            IsSnapped = false;
+            _settle = false;
+            Aids = Aids.Carried();
+            FoldBar(false);
+            Group?.Lifted(this);
         }
 
         private static bool Taken(int touchId, WorldPiece by) => Fingers.TryGetValue(touchId, out var o) && o != null && o != by;
 
         private void Carry(Camera cam)
         {
-            if (IsSnapped) { if (Carried) Let(); return; }
             Vector2? down = null, at = null;
             bool up = false;
             foreach (var t in EnhancedTouch.Touch.activeTouches)
@@ -451,10 +508,18 @@ namespace TileStories.Wall
             }
             if (down.HasValue)
             {
-                Carried = true;
-                Floating = false;
-                _grab = _centre - Under(cam, down.Value);
-                Landed();
+                _press = down;
+                _travel = 0f;
+                if (!IsSnapped) Pick(cam, down.Value);
+            }
+            if (_press.HasValue && at.HasValue)
+            {
+                _travel = Mathf.Max(_travel, Vector2.Distance(at.Value, _press.Value));
+                if (IsSnapped && SnapAidRule.Lifts(at.Value.x - _press.Value.x, at.Value.y - _press.Value.y))
+                {
+                    Lift();
+                    Pick(cam, _press.Value);
+                }
             }
             if (Carried && at.HasValue)
             {
@@ -462,7 +527,12 @@ namespace TileStories.Wall
                 _home = at.Value;
                 if (_spot == null) { _floatAt = _centre; RestRect = null; }
             }
-            if (Carried && up) Let();
+            if (up && _press.HasValue)
+            {
+                bool tap = !SnapAidRule.Lifts(_travel, 0);
+                Let();
+                if (tap) OpenBar();
+            }
         }
 
         public Vector3[] Corners(Transform wall)

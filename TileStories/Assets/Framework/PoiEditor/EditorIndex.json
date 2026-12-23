@@ -7799,6 +7799,17 @@
          "mark": "new (U-WC2-2)"
         },
         {
+         "id": "app.design-system.in-the-world.placing-again",
+         "name": "Placing hints › Celebrate again (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "SnapAidRule",
+         "help": "Read only: the first snap of a piece gets the full celebration (corners, sound, vibration, the celebration); when the visitor drags it out and snaps it again, a soft one: the corners flash and a light vibration, no sound and no celebration. A piece flying back after the wall is found again gets none.",
+         "block": "U-WC2-8a",
+         "mark": "new (U-WC2-8a)"
+        },
+        {
          "id": "app.design-system.in-the-world.off-wall-ask-after",
          "name": "Off the wall › Ask after",
          "kind": "row",

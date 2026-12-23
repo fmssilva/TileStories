@@ -202,6 +202,11 @@ namespace TileStories.Wall
 
         internal void Arrived(WorldPiece piece) => Settled();
 
+        internal void Lifted(WorldPiece piece)
+        {
+            if (piece != null && piece.Spot != null) Enter(PlaceState.Placing);
+        }
+
         internal void Returned(WorldPiece piece) => Settled();
 
         internal void Leave(WorldPiece piece)

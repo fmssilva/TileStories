@@ -1,6 +1,6 @@
 // Placing a piece on the real wall, by a real drag.
 // The LivingRoom flat wall, phone portrait: a piece laid on the place by group.Lay (WorldStatesDemo.Lay, the same call the Editor's ▶ makes), carried by a real finger (the Input System touchscreen).
-// The drop ends with the piece's first corner outside its spot at ~40 % overlap, so a «first corner inside» rule fails it. Prints: states and off screen in the 4 looks (TestEvidence/Wall).
+// The drop ends with the piece's first corner outside its spot at ~40 % overlap, so a «first corner inside» rule fails it. U-WC2-8a: drag out and soft re-snap, the bar's fold. Prints: states, off screen, re-snap in the 4 looks (TestEvidence/Wall).
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -199,21 +199,148 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator ASnappedPiece_ADragOnIt_StaysSnapped_OneCueOneCelebration()
+        public IEnumerator ASnappedPiece_DraggedOut_Lifts_AndSnapsAgain_Soft()
         {
             var got = new List<object>();
             yield return LaySnapped(got);
             var piece = (WorldPiece)got[0];
             var haptics = (NullHaptics)got[1];
-            var at = piece.Centre;
-            yield return WorldSceneStage.Drag(Px(piece.SeenRect.center), Px(piece.SeenRect.center + new Vector2(60f, 90f)));
+            var group = WorldLayer.Of(Session).Place(Place);
+            Assert.AreEqual(SnapParty.Full, piece.Party, "the first snap: the full celebration");
+            var home = SpotRect(piece);
+            var away = new Vector2(home.center.x, home.yMin - home.height * 1.1f);
+            var from = piece.SeenRect.center;
+            var camAt = Camera.main.transform.position;
+            yield return WorldSceneStage.Drag(Px(from), Px(away));
             yield return Frames(4);
-            Assert.IsTrue(piece.IsSnapped, "snapped stays snapped");
-            Assert.IsFalse(piece.Carried, "a snapped piece is not picked up");
+            Assert.IsFalse(piece.IsSnapped, "a press moved past the slop lifts a snapped piece");
+            Assert.Less(piece.Overlap, 0.05, "dropped away from its spot (from " + from + " to " + away + ", seen " + piece.SeenRect + ", spot " + SpotRect(piece) + ", camera moved " + (Camera.main.transform.position - camAt).magnitude.ToString("0.000") + ", snap at " + piece.Aids.SnapOverlap + ")");
+            Assert.AreEqual(PlaceState.Placing, group.State, "lifted: the place is placing again");
+            Assert.IsFalse(piece.BarOpen, "no bar while carried, none on the drop");
+
+            yield return WorldSceneStage.Drag(Px(piece.SeenRect.center), Px(SpotRect(piece).center));
+            yield return Frames(4);
+            Assert.IsTrue(piece.IsSnapped, "carried back: snapped again");
+            Assert.AreEqual(2, piece.Snaps);
+            Assert.AreEqual(SnapParty.Soft, piece.Party, "a later snap: soft");
+            Assert.AreEqual(1, piece.View.Celebrations, "no second full celebration");
+            Assert.AreEqual(1, piece.View.SoftCelebrations, "one soft one");
+            Assert.AreEqual(2, haptics.Played.Count, "the soft one's light haptic");
+            Assert.AreEqual(HapticKind.Light, haptics.Played[1].Kind);
+            Assert.IsTrue(piece.BarOpen, "the bar opens on the snap");
+            Assert.AreEqual(PlaceState.Rest, group.State, "arrived again");
+        }
+
+        [UnityTest]
+        public IEnumerator TheSoftSnap_RespectsVibrationOff()
+        {
+            bool vibration = UiCueService.VibrationOn;
+            try
+            {
+                var got = new List<object>();
+                yield return LaySnapped(got);
+                var piece = (WorldPiece)got[0];
+                var haptics = (NullHaptics)got[1];
+                UiCueService.VibrationOn = false;
+                var home = SpotRect(piece);
+                yield return WorldSceneStage.Drag(Px(piece.SeenRect.center), Px(new Vector2(home.center.x, home.yMin - home.height * 1.1f)));
+                yield return Frames(4);
+                yield return WorldSceneStage.Drag(Px(piece.SeenRect.center), Px(SpotRect(piece).center));
+                yield return Frames(4);
+                Assert.AreEqual(SnapParty.Soft, piece.Party, "precondition: snapped again, soft");
+                Assert.AreEqual(1, haptics.Played.Count, "vibration off: the soft snap plays no haptic");
+            }
+            finally { UiCueService.VibrationOn = vibration; }
+        }
+
+        [UnityTest]
+        public IEnumerator ATapOnASnappedPiece_OpensItsBar_NeverLiftsIt()
+        {
+            var got = new List<object>();
+            yield return LaySnapped(got);
+            var piece = (WorldPiece)got[0];
+            piece.FoldBar(false);
+            yield return Frames(2);
+            Assert.IsTrue(piece.Commands.Folded, "precondition: folded to its tab");
+            var at = piece.Centre;
+            yield return Finger(Px(piece.SeenRect.center));
+            Assert.IsTrue(piece.BarOpen, "a tap on the piece opens its bar");
+            Assert.IsFalse(piece.Commands.Folded);
+            Assert.IsTrue(piece.IsSnapped, "a tap never lifts it");
             Assert.Less(Vector3.Distance(at, piece.Centre), 1e-4f, "it did not move");
-            Assert.AreEqual(1, piece.Snaps, "no second snap");
-            Assert.AreEqual(1, piece.View.Celebrations, "no second celebration");
-            Assert.AreEqual(1, haptics.Played.Count, "no second cue");
+            Assert.AreNotEqual(Place, OnTapHost.Of(Session).OpenPoiId, "the snapped piece owns the touch: the marker under it does not open");
+
+            piece.FoldBar(false);
+            yield return Frames(3);
+            var tab = piece.Commands.Tab;
+            Assert.AreEqual(DisplayStyle.Flex, tab.resolvedStyle.display, "the folded tab shows");
+            Assert.LessOrEqual(Mathf.Abs(tab.worldBound.center.x - piece.SeenRect.center.x), 2f, "centred under the piece");
+            Assert.GreaterOrEqual(tab.worldBound.yMin, piece.SeenRect.yMax - 1f, "at its base");
+            yield return Finger(Px(tab.worldBound.center));
+            Assert.IsTrue(piece.BarOpen, "a tap on the tab reopens the bar");
+        }
+
+        [UnityTest]
+        public IEnumerator TheBar_FoldsAfterTheHold_ATouchRestarts_AScreenReaderKeepsItOpen_ReduceMotionFoldsAtOnce()
+        {
+            var reader = WorldPiece.ScreenReader;
+            try
+            {
+                var got = new List<object>();
+                yield return LaySnapped(got);
+                var piece = (WorldPiece)got[0];
+                float hold = KitTheme.Number(WorldPiece.HoldToken);
+                Assert.AreEqual(4f, hold, 1e-4f, "the hold: 4 s");
+                Assert.IsTrue(piece.BarOpen, "open on the snap");
+                yield return new WaitForSecondsRealtime(hold * 0.6f);
+                var button = piece.Commands.Item[0];
+                yield return Finger(Px(button.worldBound.center));
+                yield return new WaitForSecondsRealtime(hold * 0.6f);
+                Assert.IsTrue(piece.BarOpen, "a touch on the bar restarts the hold");
+                yield return new WaitForSecondsRealtime(hold * 0.5f + KitTheme.Number(TsCommandRows.FoldToken) + 0.2f);
+                Assert.IsFalse(piece.BarOpen, "folds after the hold");
+                Assert.IsTrue(piece.Commands.Folded, "to its tab");
+                Assert.AreEqual(DisplayStyle.None, piece.Commands.ItemFloor.resolvedStyle.display, "the buttons go");
+
+                WorldPiece.ScreenReader = () => true;
+                piece.OpenBar();
+                yield return new WaitForSecondsRealtime(hold + 0.3f);
+                Assert.IsTrue(piece.BarOpen, "a screen reader on: the bar stays open");
+                WorldPiece.ScreenReader = () => false;
+                yield return Frames(2);
+                Assert.IsTrue(!piece.BarOpen && piece.Commands.Folding, "reader off: it folds, through the motion gate");
+
+                piece.OpenBar();
+                piece.View.Host.AddToClassList(UiMotion.ReducedClass);
+                piece.FoldBar();
+                Assert.IsTrue(piece.Commands.Folded && !piece.Commands.Folding, "Reduce motion: folded at once");
+                piece.View.Host.RemoveFromClassList(UiMotion.ReducedClass);
+            }
+            finally { WorldPiece.ScreenReader = reader; }
+        }
+
+        [UnityTest]
+        public IEnumerator OneBarOpenAtATime()
+        {
+            yield return Stage(new Vector2(0.5f, 0.35f));
+            var group = WorldLayer.Of(Session).Place(Place);
+            WorldPiece Float(string id)
+            {
+                var p = group.Lay(new WorldItem { Id = id, Picture = WallPanelDemo.Guide(Session, Place).Photo }, PlacingAids.Visit(), WorldStatesDemo.DockRect());
+                WorldStatesDemo.Commands(p);
+                return p;
+            }
+            var a = Float("float-a");
+            float t = Time.realtimeSinceStartup;
+            while (!a.BarOpen && Time.realtimeSinceStartup - t < 3f) yield return null;
+            Assert.IsTrue(a.BarOpen, "a Float piece's bar opens on landing");
+            var b = Float("float-b");
+            t = Time.realtimeSinceStartup;
+            while (!b.BarOpen && Time.realtimeSinceStartup - t < 3f) yield return null;
+            Assert.IsTrue(b.BarOpen, "the second lands open");
+            Assert.IsFalse(a.BarOpen, "one bar open at a time: the first folds");
+            a.OpenBar();
+            Assert.IsFalse(b.BarOpen, "and back");
         }
 
         [UnityTest]
@@ -234,22 +361,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1, piece.Snaps, "no second snap");
             Assert.AreEqual(1, piece.View.Celebrations, "no second celebration");
             Assert.AreEqual(1, haptics.Played.Count, "no second cue");
-        }
-
-        [UnityTest]
-        public IEnumerator AMarkerUnderASnappedPiece_StillOpensOnTap()
-        {
-            var got = new List<object>();
-            yield return LaySnapped(got);
-            var piece = (WorldPiece)got[0];
-            var marker = Session.SpawnedMarkers.First(m => m != null && m.PoiId == Place);
-            Vector2 px = Camera.main.WorldToScreenPoint(marker.transform.position);
-            var f = ScreenFrame.Of(Camera.main);
-            Assert.IsTrue(piece.SeenRect.Contains(f.ToPt(px)), "precondition: the marker sits under the snapped piece");
-            Assert.IsFalse(WorldLayer.Of(Session).Inert, "precondition: arrived, the wall takes taps");
-            yield return Finger(px);
-            yield return Frames(6);
-            Assert.AreEqual(Place, OnTapHost.Of(Session).OpenPoiId, "the snapped piece claims no touch: the marker's tap opens On tap");
         }
 
         [UnityTest]
@@ -295,6 +406,47 @@ namespace TileStories.Tests
             Assert.Greater(Vector2.Distance(chevronA, b.View.Edge.ChevronAt), 40f, "each chevron at its own piece: b's rests where b came from");
             Assert.Less(Vector2.Distance(b.View.Edge.IconAt, b.SeenRect.center), Mathf.Max(b.SeenRect.width, b.SeenRect.height), "b's phone on b");
             yield return Shot("WorldPlacing_off_two_b");
+        }
+
+        [UnityTest]
+        public IEnumerator Prints_ReSnap_FourLooks()
+        {
+            foreach (var (theme, mode) in Looks)
+            {
+                ThemeController.SetTheme(theme);
+                ThemeController.SetMode(mode);
+                string Name(int n, string what) => "resnap_" + n + "_" + what + "_" + theme + "_" + mode;
+                yield return Stage(new Vector2(0.5f, 0.4f));
+                var piece = WorldStatesDemo.Lay(Session, WorldLayer.Of(Session).Place(Place), Place, false);
+                float t = Time.realtimeSinceStartup;
+                while (!piece.IsSnapped && Time.realtimeSinceStartup - t < 3f) yield return null;
+                Assert.IsTrue(piece.IsSnapped, "precondition: snapped");
+                yield return Shot(Name(1, "snap"), 0.3f);
+                yield return Shot(Name(2, "bar"), 1.4f);
+                piece.FoldBar();
+                yield return Shot(Name(3, "folded"));
+                yield return Finger(Px(piece.Commands.Tab.worldBound.center));
+                Assert.IsTrue(piece.BarOpen, "the tab reopens the bar");
+                yield return Shot(Name(4, "reopened"), 0.2f);
+                var home = SpotRect(piece);
+                int seen = 0;
+                IEnumerator Watch()
+                {
+                    for (int i = 0; i < 40; i++)
+                    {
+                        if (piece.Carried && ++seen == 14) ScreenCapture.CaptureScreenshot(TestEvidence.PathFor("Wall", Name(5, "carry") + ".png"));
+                        yield return null;
+                    }
+                }
+                var watcher = Watch();
+                var drag = WorldSceneStage.Drag(Px(piece.SeenRect.center), Px(new Vector2(home.center.x + home.width * 0.3f, home.yMin - home.height * 0.9f)), 14);
+                while (drag.MoveNext() | watcher.MoveNext()) yield return drag.Current;
+                Assert.Greater(seen, 14, "the drag out carried it");
+                yield return WorldSceneStage.Drag(Px(piece.SeenRect.center), Px(SpotRect(piece).center));
+                Assert.AreEqual(SnapParty.Soft, piece.Party, "snapped again: soft");
+                yield return Shot(Name(6, "soft"), 0.05f);
+                WorldStatesDemo.Reset(Session);
+            }
         }
 
         [UnityTest]

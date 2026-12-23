@@ -1,7 +1,8 @@
 ﻿// The Command rows: an item's two floors of commands (AT-208, MD-475/476).
 // Row 1 this item's (a sunk tier, also for one control: sized to it, or the full width with Fill), row 2 the ones every item has. KIT-U4A: no divider, --ts-commands-* sizes;
-// U-MD-B1 a1: the body paints nothing, the item tier its level-4 pick (sunk); One (Full, md-23) is one glass capsule; World (U-WC2-4): row 1 only, under a piece in the world.
+// U-MD-B1 a1: the body paints nothing, the item tier its level-4 pick (sunk); One (Full, md-23) is one glass capsule; World (U-WC2-4): row 1 only, under a piece in the world; Folded (U-WC2-8a): the rows fade (motion gate) to one TsChevron tab that unfolds them.
 using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace TileStories.Services
@@ -20,6 +21,7 @@ namespace TileStories.Services
             Item = Floor("item");
             All = Floor("all");
             ButtonStates.Hook(this, Capsule);
+            RegisterCallback<PointerDownEvent>(_ => Touched?.Invoke(), TrickleDown.TrickleDown);
             Form = Floors;
         }
 
@@ -40,6 +42,69 @@ namespace TileStories.Services
 
         public const string FillClass = Block + "--fill";
         [UxmlAttribute] public bool Fill { get => ClassListContains(FillClass); set => EnableInClassList(FillClass, value); }
+
+        public const string FoldedClass = Block + "--folded", FoldToken = "--ts-duration-bar-fold";
+        private TsChevron _tab;
+        private IVisualElementScheduledItem _fading;
+
+        public event Action Unfolded, Touched;
+
+        public TsChevron Tab
+        {
+            get
+            {
+                if (_tab != null) return _tab;
+                _tab = new TsChevron(TsChevron.Down, TsChevron.Primary, () => { Fold(false); Unfolded?.Invoke(); }) { name = "fold-tab" };
+                _tab.AddToClassList(Block + "__tab");
+                _tab.style.alignSelf = Align.Center;
+                _tab.style.display = DisplayStyle.None;
+                Add(_tab);
+                return _tab;
+            }
+        }
+
+        [UxmlAttribute] public bool Folded { get => ClassListContains(FoldedClass); set => Fold(value); }
+
+        public bool Folding => _fading != null;
+
+        public void Fold(bool folded, bool animate = false)
+        {
+            _fading?.Pause();
+            _fading = null;
+            float seconds = (float)KitTheme.Number(FoldToken);
+            if (folded && animate && !Folded && seconds > 0f && panel != null && UiMotion.Plays(this, MotionRule.Transition))
+            {
+                float from = Time.realtimeSinceStartup;
+                _fading = schedule.Execute(() =>
+                {
+                    float k = (Time.realtimeSinceStartup - from) / seconds;
+                    if (k < 1f) { Rows(1f - k); return; }
+                    _fading?.Pause();
+                    _fading = null;
+                    Apply(true);
+                }).Every(0);
+                return;
+            }
+            Apply(folded);
+        }
+
+        private void Apply(bool folded)
+        {
+            EnableInClassList(FoldedClass, folded);
+            Rows(1f);
+            var hide = folded ? new StyleEnum<DisplayStyle>(DisplayStyle.None) : new StyleEnum<DisplayStyle>(StyleKeyword.Null);
+            ItemFloor.style.display = hide;
+            AllFloor.style.display = hide;
+            if (Progress != null) Progress.style.display = hide;
+            if (folded || _tab != null) Tab.style.display = folded ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private void Rows(float alpha)
+        {
+            var a = alpha >= 1f ? new StyleFloat(StyleKeyword.Null) : new StyleFloat(alpha);
+            ItemFloor.style.opacity = a;
+            AllFloor.style.opacity = a;
+        }
 
         public TsProgress Progress { get; private set; }
 

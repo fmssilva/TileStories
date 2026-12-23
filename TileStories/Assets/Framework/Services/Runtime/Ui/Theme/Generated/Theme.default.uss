@@ -1100,6 +1100,10 @@
     --ts-duration-piece-print: 0.45s;
     /* U-WC2-3: a snapped piece floats this long after the wall is found again, then settles */
     --ts-duration-piece-settle: 0.3s;
+    /* U-WC2-8a: a piece's bar in the world stays open this long, then folds to its tab */
+    --ts-duration-bar-hold: 4s;
+    /* U-WC2-8a: the bar's fold to its tab */
+    --ts-duration-bar-fold: 0.3s;
     --ts-duration-slower: 0.5s;
     --ts-duration-fade: 0.2s;
     --ts-duration-pulse: 1.8s;
@@ -2196,6 +2200,8 @@
     --ts-duration-piece-fly-item: 0.4s;
     --ts-duration-piece-print: 0.45s;
     --ts-duration-piece-settle: 0.3s;
+    --ts-duration-bar-hold: 4s;
+    --ts-duration-bar-fold: 0.3s;
     --ts-duration-slower: 0.5s;
     --ts-duration-fade: 0.2s;
     --ts-duration-pulse: 1.8s;

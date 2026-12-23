@@ -91,5 +91,16 @@ namespace TileStories.Editor.Tests
             Press(WorldRows.StatesRow);
             Assert.AreEqual(1, _played, "in Play the ▶ shows the next state, once a press");
         }
+
+        [UnityTest]
+        public IEnumerator PlacingHints_CelebrateAgain_ReadOnlySoft()
+        {
+            yield return Open();
+            var again = _drawn.FirstOrDefault(d => d.id == WorldRows.AgainRow);
+            Assert.AreEqual("passive", again.family, "1.2.8 › Placing hints › Celebrate again is read only");
+            StringAssert.Contains("Celebrate again", again.label);
+            Assert.AreEqual("Soft", again.value, "from the rule: a later snap's party");
+            Assert.AreEqual(SnapParty.Soft.ToString(), WorldRows.Again());
+        }
     }
 }

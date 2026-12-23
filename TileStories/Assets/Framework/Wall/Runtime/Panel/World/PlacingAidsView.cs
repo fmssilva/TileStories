@@ -1,5 +1,5 @@
 // A laid piece's screen aids: kit parts only, one set each.
-// The target outline (TsShowFrame target), the arrow (TsComet Ribbon), the flight's trail (TsComet), the phone chevron glued to the piece (EdgeIndicatorView Icon + Anchor), the person chevron (Icon user, Pair: beside the phone's, else at the piece's side the hint names), the snapped corners, the celebration and the piece's bar (TsCommandRows world).
+// The target outline (TsShowFrame target), the arrow (TsComet Ribbon), the flight's trail (TsComet), the phone chevron glued to the piece (EdgeIndicatorView Icon + Anchor), the person chevron (Icon user, Pair: beside the phone's, else at the piece's side the hint names), the snapped corners, the celebration (Full; Soft: the corners flash + a light haptic, no sound) and the piece's bar (TsCommandRows world, Folded to its tab).
 // WorldPiece drives it each frame (SnapAidRule decides what shows); it never decides itself.
 using System.Collections.Generic;
 using UnityEngine;
@@ -24,6 +24,7 @@ namespace TileStories.Wall
         public VisualElement Party => _party;
         public VisualElement Host => _host;
         public int Celebrations { get; private set; }
+        public int SoftCelebrations { get; private set; }
 
         internal PlacingAidsView(VisualElement root)
         {
@@ -87,8 +88,17 @@ namespace TileStories.Wall
             }
         }
 
-        internal void Celebrate(Rect spot, bool party)
+        internal void Celebrate(Rect spot, SnapParty kind, bool party)
         {
+            if (kind == SnapParty.None) return;
+            if (kind == SnapParty.Soft)
+            {
+                SoftCelebrations++;
+                UiEffects.Attention(Frame);
+                var tick = UiCueRule.Decide(UiCueService.Settings, UiCueRule.Snapped, false, UiCueService.VibrationOn, null, HapticKind.Light);
+                if (tick.Haptic != HapticKind.None) UiCueService.Haptics.Play(tick.Haptic, tick.Level * AppSettings.Service.Float(ServicesSettings.HapticStrength));
+                return;
+            }
             Celebrations++;
             _party.style.left = spot.x;
             _party.style.top = spot.y;
