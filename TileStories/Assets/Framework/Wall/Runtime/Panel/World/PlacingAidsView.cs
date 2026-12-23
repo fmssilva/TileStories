@@ -1,5 +1,5 @@
 // A laid piece's screen aids: kit parts only, one set each.
-// The target outline (TsShowFrame target), the arrow (TsComet Ribbon), the phone chevron glued to the piece (EdgeIndicatorView Icon + Anchor), the snapped corners and the celebration.
+// The target outline (TsShowFrame target), the arrow (TsComet Ribbon), the flight's trail (TsComet), the phone chevron glued to the piece (EdgeIndicatorView Icon + Anchor), the snapped corners, the celebration and the piece's bar (TsCommandRows world).
 // WorldPiece drives it each frame (SnapAidRule decides what shows); it never decides itself.
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,6 +18,8 @@ namespace TileStories.Wall
         public TsShowFrame Frame { get; } = new();
         public TsComet Arrow { get; } = new() { Ribbon = true };
         public EdgeIndicatorView Edge { get; } = new() { Icon = PhoneIcon };
+        public TsComet Trail { get; } = new() { name = "piece-trail" };
+        public TsCommandRows Commands { get; } = new() { name = "piece-commands", Form = TsCommandRows.World };
         public VisualElement Party => _party;
         public VisualElement Host => _host;
         public int Celebrations { get; private set; }
@@ -26,10 +28,14 @@ namespace TileStories.Wall
         {
             _host.StretchToParentSize();
             _party.style.position = Position.Absolute;
+            Commands.style.position = Position.Absolute;
+            Commands.style.display = DisplayStyle.None;
+            _host.Add(Trail);
             _host.Add(Frame);
             _host.Add(Arrow);
             _host.Add(Edge);
             _host.Add(_party);
+            _host.Add(Commands);
             root?.Add(_host);
         }
 
@@ -46,6 +52,26 @@ namespace TileStories.Wall
             Edge.Anchor = piece;
             if (show.Edge && side != EdgeSide.None) Edge.Show(side, edge, chevron, glow, false, plate);
             else Edge.Show(EdgeSide.None, Vector2.zero, 0, 0, false);
+        }
+
+        internal void Bar(Rect? at)
+        {
+            Commands.style.display = at.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!at.HasValue) return;
+            Commands.style.left = at.Value.x;
+            Commands.style.top = at.Value.y;
+            Commands.style.width = at.Value.width;
+        }
+
+        public int Buttons
+        {
+            get
+            {
+                int n = 0;
+                foreach (var c in Commands.Item.Children())
+                    if (c.style.display != DisplayStyle.None) n++;
+                return n;
+            }
         }
 
         internal void Celebrate(Rect spot, bool party)

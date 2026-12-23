@@ -1,6 +1,6 @@
 // One place in the world: state, one panel, laid pieces.
 // Enter sets the state and Apply shows each child as PlaceGroupRule's PlaceView says (the one applier: identity, region, page, laid pieces, others). Open puts a content beside the place (WP-48);
-// Lay lays a piece on the wall by the one aids sequence (WorldPiece, U-WC2-2). Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client.
+// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule; a slot waits while its piece still returns); ReturnAll and StopPrint act per owner. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,10 +9,21 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
+    public sealed class PrintSlot
+    {
+        public WorldItem Item;
+        public Func<Rect?> Slot;
+        public bool Printed { get; internal set; }
+        public WorldPiece Piece { get; internal set; }
+        internal Func<float?> Top;
+        internal PlacingAids Aids;
+    }
+
     public sealed class PlaceWorldGroup
     {
         private readonly WorldLayer _layer;
         private readonly List<WorldPiece> _pieces = new();
+        private readonly List<PrintSlot> _print = new();
         private IDisposable _hold;
         private PlaceState _before = PlaceState.Rest;
 
@@ -25,6 +36,7 @@ namespace TileStories.Wall
         public string SpotShown { get; private set; }
 
         public event Action<PlaceWorldGroup> Changed;
+        public event Action<WorldPiece> Laid;
 
         internal PlaceWorldGroup(WorldLayer layer, string poiId) => (_layer, PoiId) = (layer, poiId);
 
@@ -101,14 +113,76 @@ namespace TileStories.Wall
             if (PlaceGroupRule.HoldsAPanel(State)) Enter(PlaceState.Rest);
         }
 
-        public WorldPiece Lay(WorldItem item, PlacingAids aids, Rect? origin = null)
+        public IReadOnlyList<PrintSlot> Printing => _print;
+
+        public void Print(IEnumerable<PrintSlot> slots, Func<float?> dockTop, PlacingAids aids)
+        {
+            var add = new List<PrintSlot>(slots ?? Array.Empty<PrintSlot>());
+            foreach (var x in add)
+            {
+                _print.RemoveAll(y => y.Item?.Owner == x.Item?.Owner);
+                (x.Top, x.Aids) = (dockTop, aids);
+            }
+            _print.AddRange(add);
+        }
+
+        public void StopPrint(string owner = null)
+        {
+            if (owner == null) _print.Clear();
+            else _print.RemoveAll(x => x.Item?.Owner == owner);
+        }
+
+        public bool ReturnAll(string owner = null)
+        {
+            bool any = false;
+            foreach (var p in new List<WorldPiece>(_pieces))
+                if (p != null && !p.Returning && (owner == null || p.Item.Owner == owner))
+                {
+                    p.Return(SlotOf(p) ?? p.Origin);
+                    any = true;
+                }
+            if (owner != null) StopPrint(owner);
+            return any;
+        }
+
+        private Rect? SlotOf(WorldPiece p)
+        {
+            foreach (var x in _print)
+                if (x.Piece == p) return x.Slot?.Invoke();
+            return null;
+        }
+
+        private void PrintTick()
+        {
+            foreach (var x in new List<PrintSlot>(_print))
+            {
+                float? top = x.Top?.Invoke();
+                var r = x.Slot?.Invoke();
+                if (!top.HasValue || !r.HasValue || x.Item == null) continue;
+                var act = WorldPrintRule.Act(r.Value.yMin, r.Value.yMax, top.Value, x.Printed);
+                if (act == PrintAct.Lay)
+                {
+                    if (x.Piece != null && x.Piece.Returning) continue;
+                    x.Printed = true;
+                    x.Piece = Lay(x.Item, x.Aids, r, FlyKind.Print);
+                }
+                else if (act == PrintAct.Return)
+                {
+                    x.Printed = false;
+                    if (x.Piece != null && !x.Piece.Returning) x.Piece.Return(r);
+                }
+            }
+        }
+
+        public WorldPiece Lay(WorldItem item, PlacingAids aids, Rect? origin = null, FlyKind kind = FlyKind.Switch)
         {
             if (item == null || _layer.Session == null) return null;
             string spotId = WorldMediaRule.Spot(item.World);
             var size = item.SizeM;
-            var piece = WorldPiece.Make(this, _layer, item, aids, Spot(spotId, size), origin);
+            var piece = WorldPiece.Make(this, _layer, item, aids, Spot(spotId, size), origin, kind);
             _pieces.Add(piece);
             if (WorldMediaRule.Aided(piece.Verb) && spotId != null) Enter(PlaceState.Placing);
+            Laid?.Invoke(piece);
             return piece;
         }
 
@@ -126,24 +200,27 @@ namespace TileStories.Wall
             };
         }
 
-        internal void Arrived(WorldPiece piece)
-        {
-            if (State == PlaceState.Placing && _pieces.TrueForAll(p => p == null || p.IsSnapped || p.Floating)) Enter(_before == PlaceState.Placing ? PlaceState.Rest : _before);
-        }
+        internal void Arrived(WorldPiece piece) => Settled();
+
+        internal void Returned(WorldPiece piece) => Settled();
 
         internal void Leave(WorldPiece piece)
         {
             _pieces.Remove(piece);
-            if (State == PlaceState.Placing && _pieces.TrueForAll(p => p == null || p.IsSnapped || p.Floating)) Enter(_before == PlaceState.Placing ? PlaceState.Rest : _before);
+            Settled();
+        }
+
+        private void Settled()
+        {
+            if (State == PlaceState.Placing && _pieces.TrueForAll(p => p == null || p.IsSnapped || p.Floating || p.Returning)) Enter(_before == PlaceState.Placing ? PlaceState.Rest : _before);
         }
 
         internal void Tick()
         {
-            for (int i = _pieces.Count - 1; i >= 0; i--)
-            {
-                if (_pieces[i] == null) { _pieces.RemoveAt(i); continue; }
-                _pieces[i].Tick();
-            }
+            PrintTick();
+            _pieces.RemoveAll(p => p == null);
+            foreach (var p in new List<WorldPiece>(_pieces))
+                if (p != null) p.Tick();
         }
 
         private MarkerView Marker(string id)
@@ -160,6 +237,7 @@ namespace TileStories.Wall
             foreach (var p in new List<WorldPiece>(_pieces))
                 if (p != null) UnityEngine.Object.Destroy(p.gameObject);
             _pieces.Clear();
+            StopPrint();
             _hold?.Dispose();
             _hold = null;
             State = PlaceState.Rest;

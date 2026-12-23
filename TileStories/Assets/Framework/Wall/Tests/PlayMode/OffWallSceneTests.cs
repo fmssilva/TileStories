@@ -177,7 +177,7 @@ namespace TileStories.Tests
             bool snapped = piece.IsSnapped;
             yield return Find();
             Assert.IsTrue(piece.Floating || piece.Settling, "found: the piece still floats for the settle");
-            yield return Wait(OffWallFlow.SettleS + WorldPiece.FlyS + 0.4f);
+            yield return Wait(OffWallFlow.SettleS + (float)WorldFlyRule.Seconds(FlyKind.Switch) + 0.4f);
             Assert.IsFalse(piece.Floating, "then it settles");
             Assert.AreEqual(snapped, piece.IsSnapped, "snapped again at its spot");
             Assert.AreNotEqual(PlaceState.Lost, WorldLayer.Of(Session).Place(Place).State, "the place leaves Lost");

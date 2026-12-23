@@ -253,6 +253,66 @@ namespace TileStories.Editor
                 POIEditorToolWindow.DrawReadOnlyField("Buttons", Words(OffWallKeys[2]) + " · " + Words(OffWallKeys[3]));
         }
 
+        public static readonly string[] FlyKeys = { "fly-switch", "fly-item", "fly-print" };
+        public static readonly string[] FlyNames = { "Switch (ms)", "Item to item (ms)", "Printer (ms)" };
+        public const string FlightRow = AppPrefix + "fly-what", PrintWords = "▶ Print on the Game view";
+
+        internal static Func<bool> PrintForTest;
+
+        public static string AppFlyRow(FlyKind k) => AppPrefix + FlyKeys[(int)k];
+        public static string WallFlyRow(FlyKind k) => WallPrefix + FlyKeys[(int)k];
+
+        [EditorRow(AppPrefix + "fly-switch")] private static void AppFlySwitch(EditorPartContext c, EditorIndex.Row r) => Fly(c, r, Level.App, FlyKind.Switch);
+        [EditorRow(AppPrefix + "fly-item")] private static void AppFlyItem(EditorPartContext c, EditorIndex.Row r) => Fly(c, r, Level.App, FlyKind.Item);
+        [EditorRow(AppPrefix + "fly-print")] private static void AppFlyPrint(EditorPartContext c, EditorIndex.Row r) => Fly(c, r, Level.App, FlyKind.Print);
+        [EditorRow(WallPrefix + "fly-switch")] private static void WallFlySwitch(EditorPartContext c, EditorIndex.Row r) => Fly(c, r, Level.Wall, FlyKind.Switch);
+        [EditorRow(WallPrefix + "fly-item")] private static void WallFlyItem(EditorPartContext c, EditorIndex.Row r) => Fly(c, r, Level.Wall, FlyKind.Item);
+        [EditorRow(WallPrefix + "fly-print")] private static void WallFlyPrint(EditorPartContext c, EditorIndex.Row r) => Fly(c, r, Level.Wall, FlyKind.Print);
+
+        private static float FlyMs(WorldDocument w, FlyKind k)
+        {
+            var f = w.fly ??= new WorldFly();
+            return k == FlyKind.Item ? f.item_ms : k == FlyKind.Print ? f.print_ms : f.switch_ms;
+        }
+
+        private static void SetFlyMs(WorldDocument w, FlyKind k, float v)
+        {
+            var f = w.fly ??= new WorldFly();
+            if (k == FlyKind.Item) f.item_ms = v;
+            else if (k == FlyKind.Print) f.print_ms = v;
+            else f.switch_ms = v;
+        }
+
+        private static void Fly(EditorPartContext ctx, EditorIndex.Row row, Level l, FlyKind k)
+        {
+            if (k == FlyKind.Switch) EditorGUILayout.LabelField("Flight", EditorStyles.boldLabel);
+            var doc = Doc(ctx, l);
+            var app = App(ctx);
+            bool fromApp = l == Level.Wall && WorldCell.IsSet(FlyMs(app, k));
+            var r = row.Range;
+            SetFlyMs(doc, k, Inherit.Number(FlyNames[(int)k], FlyMs(doc, k), fromApp ? FlyMs(app, k) : Math.Round(WorldFlyRule.Seconds(k) * 1000), fromApp ? AppTab : "the theme's " + WorldFlyRule.Token(k),
+                (float)(r?.Min ?? 0), (float)(r?.Max ?? 1000), (float)(r?.Step ?? 50), row.Help));
+        }
+
+        public static string Flight() => "a trail behind every flight · Reduce motion: it appears in place · at most " + WorldBudgetRule.Cap(WorldVerb.Float)
+            + " floating at once, the oldest goes back · scrolling back returns a printed picture · Back and leaving the page fly every laid piece back to its dock";
+
+        [EditorRow(FlightRow)]
+        private static void DrawFlight(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            bool playing = PlayingForTest?.Invoke() ?? Application.isPlaying;
+            bool go;
+            using (new EditorGUI.DisabledScope(!playing))
+                go = EditorRowDrawers.Press(row, playing ? PrintWords : PlayFirst);
+            if (go && playing)
+            {
+                if (PrintForTest != null) PrintForTest();
+                else WorldStatesDemo.Print(UnityEngine.Object.FindFirstObjectByType<WallSession>());
+            }
+            using (new EditorGUI.IndentLevelScope())
+                POIEditorToolWindow.DrawReadOnlyField("What happens", Flight());
+        }
+
         [EditorRow(AppPrefix + "class-panel")] private static void AppPanel(EditorPartContext c, EditorIndex.Row r) => ClassRow(c, r, Level.App, WorldClasses.Panel);
         [EditorRow(AppPrefix + "class-azu")] private static void AppAzu(EditorPartContext c, EditorIndex.Row r) => ClassRow(c, r, Level.App, WorldClasses.Azu);
         [EditorRow(AppPrefix + "class-marker")] private static void AppMarker(EditorPartContext c, EditorIndex.Row r) => ClassRow(c, r, Level.App, WorldClasses.Marker);

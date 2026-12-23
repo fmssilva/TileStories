@@ -149,15 +149,20 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 What goes on the wall or in the world is one call into the world container: a place's group (`WorldLayer.Place(id)`:
 `Open` a panel beside it, `Enter` a state), the inert wall (`Hold`), the pieces at once (`Admit`); the kit's skeletons reach it
 through `IWorldStage` (`WorldStage.Current`). Never a world-space panel, a projection or a position of a page's own
-(kit_lint section 14, WorldOwnerGuardTests). Laying a piece (`group.Lay`, `PlacingAids`) comes with U-WC2-2.
+(kit_lint section 14, WorldOwnerGuardTests). A piece is laid by `group.Lay(item, PlacingAids, origin)` (its flight, aids,
+snap and bar: `WorldPiece`, fill `piece.Commands`), pictures a dock's text scrolls past by `group.Print(slots, dockTop, aids)`;
+Back (`ReturnLaid`) and a page left (`PathPage.Shut` → `Return(owner)`) fly them back to their dock.
 
 | entry | file | what | calls |
 |---|---|---|---|
 | IWorldStage | `Ui/Screens/IWorldStage.cs` | The world container's door for the kit's skeletons (IWorldStage, WorldStage). | Use, ResetStaticState |
-| WorldLayer | `Wall/Runtime/Panel/World/WorldLayer.cs` | The wall's world layer: band, rows, places, inert count, pieces at once. | LeaveTheWall, Place, StateOf, Enter, InertOf, Hold, Dispose, Admit, Of, Use, Add, Rows, Covers, Band |
-| PlaceWorldGroup | `Wall/Runtime/Panel/World/PlaceWorldGroup.cs` | One place in the world: state, one panel, laid pieces. | Enter, Apply, Open, ClosePanel, Lay, Spot |
+| WorldLayer | `Wall/Runtime/Panel/World/WorldLayer.cs` | The wall's world layer: band, rows, places, inert count, pieces at once. | LeaveTheWall, Place, StateOf, Enter, InertOf, Hold, Dispose, Admit, ReturnLaid, Return, PieceClear, Of, Use, Add, Rows, Covers, Band, ScreenRoot |
+| PlaceWorldGroup | `Wall/Runtime/Panel/World/PlaceWorldGroup.cs` | One place in the world: state, one panel, laid pieces. | Enter, Apply, Open, ClosePanel, Print, StopPrint, ReturnAll, Lay, Spot |
 | PlaceGroupRule | `Wall/Runtime/Rules/World/PlaceGroupRule.cs` | A place's state decides what each of its children shows. | Of, Row, HoldsAPanel, Name |
 | WorldBudgetRule | `Wall/Runtime/Rules/World/WorldBudgetRule.cs` | How many pieces the wall holds at once, by verb (MD-196). | Cap, Over |
+| WorldPiece | `Wall/Runtime/Panel/World/WorldPiece.cs` | A laid piece: one aids sequence from dock to spot, and back. | Back, Return, Float, Find, Corners, OnWall |
+| WorldFlyRule | `Wall/Runtime/Rules/World/WorldFlyRule.cs` | A piece's flight between the screen and the wall (MD-329). | Token, Seconds, Frame, FloatSlot, TryFloatSlot, Away, Meets |
+| WorldPrintRule | `Wall/Runtime/Rules/World/WorldPrintRule.cs` | The printer: a picture leaves the dock and returns (MD-195/325). | Act |
 
 ## USS blocks no class owns
 

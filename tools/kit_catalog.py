@@ -48,7 +48,8 @@ SHORT = "Assets/Framework/Services/Runtime/Ui/"
 WALL = "Assets/Framework/Wall/Runtime/"
 WORLD_PARTS = (("IWorldStage", SHORT + "Screens/IWorldStage.cs"), ("WorldLayer", WALL + "Panel/World/WorldLayer.cs"),
                ("PlaceWorldGroup", WALL + "Panel/World/PlaceWorldGroup.cs"), ("PlaceGroupRule", WALL + "Rules/World/PlaceGroupRule.cs"),
-               ("WorldBudgetRule", WALL + "Rules/World/WorldBudgetRule.cs"))
+               ("WorldBudgetRule", WALL + "Rules/World/WorldBudgetRule.cs"), ("WorldPiece", WALL + "Panel/World/WorldPiece.cs"),
+               ("WorldFlyRule", WALL + "Rules/World/WorldFlyRule.cs"), ("WorldPrintRule", WALL + "Rules/World/WorldPrintRule.cs"))
 DOOR = re.compile(r"^\s+public (?:static )?(?!class|enum|struct|interface|const|readonly|event)[\w<>\[\],.?]+ (\w+)\s*\(", re.M)
 
 
@@ -251,7 +252,9 @@ def render():
                 "What goes on the wall or in the world is one call into the world container: a place's group (`WorldLayer.Place(id)`:",
                 "`Open` a panel beside it, `Enter` a state), the inert wall (`Hold`), the pieces at once (`Admit`); the kit's skeletons reach it",
                 "through `IWorldStage` (`WorldStage.Current`). Never a world-space panel, a projection or a position of a page's own",
-                "(kit_lint section 14, WorldOwnerGuardTests). Laying a piece (`group.Lay`, `PlacingAids`) comes with U-WC2-2.", "",
+                "(kit_lint section 14, WorldOwnerGuardTests). A piece is laid by `group.Lay(item, PlacingAids, origin)` (its flight, aids,",
+                "snap and bar: `WorldPiece`, fill `piece.Commands`), pictures a dock's text scrolls past by `group.Print(slots, dockTop, aids)`;",
+                "Back (`ReturnLaid`) and a page left (`PathPage.Shut` → `Return(owner)`) fly them back to their dock.", "",
                 "| entry | file | what | calls |", "|---|---|---|---|"]
         out += [f"| {n} | `{rel.replace(SHORT, 'Ui/').replace('Assets/Framework/', '')}` | {cell(what)} | {cell(calls)} |" for n, rel, what, calls in world]
         out.append("")

@@ -1,6 +1,6 @@
 ﻿// The Command rows: an item's two floors of commands (AT-208, MD-475/476).
 // Row 1 this item's (a sunk tier, also for one control: sized to it, or the full width with Fill), row 2 the ones every item has. KIT-U4A: no divider, --ts-commands-* sizes;
-// U-MD-B1 a1: the body paints nothing (on its panel's glass), the item tier its level-4 pick (sunk); One (Full, md-23) is itself the one glass capsule, its tier bare.
+// U-MD-B1 a1: the body paints nothing, the item tier its level-4 pick (sunk); One (Full, md-23) is one glass capsule; World (U-WC2-4): row 1 only, under a piece in the world.
 using System;
 using UnityEngine.UIElements;
 
@@ -10,8 +10,8 @@ namespace TileStories.Services
     public partial class TsCommandRows : VisualElement
     {
         public const string Block = "ts-commands";
-        public const string Floors = "floors", Banded = "banded", One = "one";
-        public static readonly string[] Forms = { Floors, Banded, One };
+        public const string Floors = "floors", Banded = "banded", One = "one", World = "world";
+        public static readonly string[] Forms = { Floors, Banded, One, World };
         private string _form = Floors;
 
         public TsCommandRows()
@@ -28,7 +28,7 @@ namespace TileStories.Services
         public VisualElement ItemFloor => Item.parent;
         public VisualElement AllFloor => All.parent;
 
-        [UxmlAttribute] public string Form { get => _form; set { _form = value == One ? One : Floors;
+        [UxmlAttribute] public string Form { get => _form; set { _form = value == One || value == World ? value : Floors;
  TsParts.Modifier(this, Block, Forms, _form); Capsule(); _well?.Invoke(); } }
 
         private Action _well;

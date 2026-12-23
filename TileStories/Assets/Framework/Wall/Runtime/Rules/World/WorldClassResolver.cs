@@ -1,5 +1,5 @@
-// A client's world class, the snap overlap, the lost wall's wait.
-// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; SnapOverlapOf, AskAfterOf: wall > app > code.
+// World class, snap overlap, lost wall's wait, flight times, by level.
+// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; SnapOverlapOf, AskAfterOf: wall > app > code; FlyOf: wall > app > the theme's token.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -67,6 +67,18 @@ namespace TileStories.Wall
         {
             double? v = Rule(wall, app, w => w.placing?.snap_overlap ?? WorldCell.Empty);
             return v.HasValue && v.Value > 0 && v.Value <= 1 ? v.Value : PlacingAids.VisitOverlap;
+        }
+
+        public static double FlyOf(FlyKind kind, WorldDocument wall, WorldDocument app = null)
+        {
+            Func<WorldDocument, float> ms = kind switch
+            {
+                FlyKind.Item => w => w.fly?.item_ms ?? WorldCell.Empty,
+                FlyKind.Print => w => w.fly?.print_ms ?? WorldCell.Empty,
+                _ => w => w.fly?.switch_ms ?? WorldCell.Empty,
+            };
+            double? v = Rule(wall, app, ms);
+            return v.HasValue && v.Value > 0 ? v.Value / 1000.0 : WorldFlyRule.Seconds(kind);
         }
 
         public static double AskAfterOf(WorldDocument wall, WorldDocument app = null)

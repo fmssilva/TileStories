@@ -1,6 +1,6 @@
 // Media's composition at boot and its two pages on the app's path.
 // The item page (MediaPageMount) and the card's gallery (MediaGalleryMount), PathPages of owner "media": the item grows from its tile,
-// a Media line handed back is MediaService.Return (paused), one left off the path closes Media; MD-677: the card's gallery has no line.
+// a Media line handed back is MediaService.Return (paused), one left off the path closes Media; MD-677: the card's gallery has no line; on the wall its dock is the layer's Dock row.
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -31,7 +31,7 @@ namespace TileStories.AppShell
                 () => session.Config?.card_settings?.media_resources_path ?? "", hideUnder);
             if (card == null) return page;
             return new Both(page, new MediaGalleryMount(media, card, () => WallTimeHost.Of(session)?.State?.Rule,
-                () => WallTimeHost.Of(session)?.State, () => WallTimeHost.Of(session)?.Sweeper, () => router.View == RouterRule.Main, router));
+                () => WallTimeHost.Of(session)?.State, () => WallTimeHost.Of(session)?.Sweeper, () => router.View == RouterRule.Main, router, WorldLayer.Of(session)));
         }
 
         public const string Owner = "media";
@@ -234,6 +234,7 @@ namespace TileStories.AppShell
         private PagePlace _last = PagePlaceRule.Default;
         private PathPage _path;
         private MediaLineState _shown;
+        private readonly Action _undock;
 
         public MediaGalleryPage Page { get; private set; }
         public VideoPreviewPool Previews { get; private set; }
@@ -245,9 +246,10 @@ namespace TileStories.AppShell
         public void ForgetLast() => _last = PagePlaceRule.Default;
 
         public MediaGalleryMount(MediaService media, PoiCardHost card, Func<TimeRule> time, Func<TimeState> clock, Func<TimeSweepRunner> sweeper = null,
-            Func<bool> wallShown = null, IScreenRouter router = null)
+            Func<bool> wallShown = null, IScreenRouter router = null, WorldLayer layer = null)
         {
             _media = media;
+            _undock = layer?.Add(WorldRow.Dock, () => Place == PagePlace.World && Dock?.panel != null ? ScreenFrame.RectOf(Dock.Surface) : null);
             _router = router;
             _wallShown = wallShown ?? (() => false);
             _card = card;
@@ -284,6 +286,7 @@ namespace TileStories.AppShell
                 if (_hooked.Flow.WhereIntercept == TakeWhere) _hooked.Flow.WhereIntercept = null;
             }
             Shut();
+            _undock?.Invoke();
             if (Current == this) Current = null;
         }
 

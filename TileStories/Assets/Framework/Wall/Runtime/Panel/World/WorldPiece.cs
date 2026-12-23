@@ -1,6 +1,6 @@
-// A laid piece: one aids sequence from the dock to its spot.
-// Leaves the dock, flies (spot on screen) or rests at the side nearest it (off screen, phone chevron), outline + arrow while the visitor carries it, one overlap snap, then corners + cue + haptic + celebrate (§20).
-// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass; every decision is SnapAidRule's (Step alone snaps; snapped stays snapped). Games and Compose only pass another PlacingAids. LiftM: 1 cm off the wall plane so the quad never z-fights the wall photo.
+// A laid piece: one aids sequence from dock to spot, and back.
+// Leaves the dock and flies by WorldFlyRule (trail, printer tilt; spot on screen) or rests at the side nearest it clear of the dock and the Guide (off screen, phone chevron), outline + arrow while carried, one overlap snap, then corners + cue + haptic + celebrate (§20); a Float piece rests in a free slot of the world, room for its bar kept (smaller when full); its bar (TsCommandRows world) under it by CommandRowsWidthRule; Return flies it back to its dock (no dock rect: the dock row, else the nearest edge), still counted by the budget and never touched until gone.
+// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass; every decision is a rule's (SnapAidRule, WorldFlyRule). Games and Compose only pass another PlacingAids. LiftM: 1 cm off the wall plane so the quad never z-fights the wall photo.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,6 +14,7 @@ namespace TileStories.Wall
     public sealed class WorldItem
     {
         public string Id = "";
+        public string Owner = "";
         public Texture Picture;
         public MediaWorld World = new();
         public float WidthM = DefaultWidthM;
@@ -26,7 +27,6 @@ namespace TileStories.Wall
     public sealed class WorldPiece : MonoBehaviour
     {
         public const float LiftM = 0.01f;
-        public static float FlyS => KitTheme.Number("--ts-duration-piece-fly");
         private static readonly Dictionary<int, WorldPiece> Fingers = new();
 
         private PictureQuadContent _body;
@@ -34,10 +34,15 @@ namespace TileStories.Wall
         private WorldLayer _layer;
         private Func<Vector3[]> _spot;
         private Vector3 _centre, _from, _grab;
+        private Vector3? _floatAt;
         private Vector2 _home;
-        private float _flyT = -1f, _scale = 1f;
+        private Rect? _origin, _returnTo;
+        private FlyKind _kind;
+        private FlyFrame _frame = new(1, 1, 0, 1, true, false);
+        private double _flyS = -1;
+        private float _scale = 1f, _grow = 1f, _grow0 = 1f, _rest = 1f, _trailFade;
         private int _finger = -1;
-        private bool _mouse, _settle;
+        private bool _mouse, _settle, _fromDock;
         private Action _unbudget;
 
         public PlaceWorldGroup Group { get; private set; }
@@ -50,9 +55,18 @@ namespace TileStories.Wall
         public bool Carried { get; private set; }
         public bool IsSnapped { get; private set; }
         public bool Settling => _settle;
+        public bool Returning { get; private set; }
+        public bool Flying => _flyS >= 0 && !_frame.Done;
+        public FlyKind Kind => _kind;
+        public FlyFrame Flight => _frame;
+        public Rect? Origin => _origin;
+        public TsCommandRows Commands => _view.Commands;
+        public Rect? BarRect { get; private set; }
+        public bool BarInside { get; private set; }
         public bool Floating { get; set; }
         public bool SpotOnScreen { get; private set; }
         public Rect SeenRect { get; private set; }
+        public Rect? RestRect { get; private set; }
         public EdgeSide RestSide { get; private set; }
         public Vector3 Centre => _centre;
         public PlacingAidsView View => _view;
@@ -62,7 +76,7 @@ namespace TileStories.Wall
 
         public event Action<WorldPiece> Snapped;
 
-        internal static WorldPiece Make(PlaceWorldGroup group, WorldLayer layer, WorldItem item, PlacingAids aids, Func<Vector3[]> spot, Rect? origin)
+        internal static WorldPiece Make(PlaceWorldGroup group, WorldLayer layer, WorldItem item, PlacingAids aids, Func<Vector3[]> spot, Rect? origin, FlyKind kind = FlyKind.Switch)
         {
             var root = layer.Session.MarkerSpawnRoot;
             var go = new GameObject("World piece " + item.Id);
@@ -79,7 +93,10 @@ namespace TileStories.Wall
                 if (m != null) { seenLayer = m.gameObject.layer; break; }
             piece._body = new PictureQuadContent(go.transform, seenLayer, item.Picture, item.SizeM);
             piece._view = new PlacingAidsView(layer.ScreenRoot());
-            piece._unbudget = layer.Admit(piece.Verb, piece.Back);
+            piece._kind = kind;
+            piece._origin = origin;
+            piece._fromDock = origin.HasValue && origin.Value.width > 0;
+            piece._unbudget = layer.Admit(piece.Verb, () => piece.Return());
             var cam = Camera.main;
             var start = origin ?? new Rect(0, 0, 0, 0);
             piece._home = origin.HasValue || cam == null ? start.center : new Vector2((float)ScreenFrame.Of(cam).W / 2, (float)ScreenFrame.Of(cam).H * 0.75f);
@@ -104,12 +121,13 @@ namespace TileStories.Wall
         private bool Owns(Vector2 px)
         {
             var cam = Camera.main;
-            return !IsSnapped && (Carried || cam != null && SeenRect.Contains(ScreenFrame.Of(cam).ToPt(px)));
+            return !IsSnapped && !Returning && (Carried || cam != null && SeenRect.Contains(ScreenFrame.Of(cam).ToPt(px)));
         }
 
         private void OnDestroy()
         {
             _unbudget?.Invoke();
+            _unbudget = null;
             _body?.Dispose();
             _view?.Dispose();
         }
@@ -120,6 +138,28 @@ namespace TileStories.Wall
             Group?.Leave(this);
             Destroy(gameObject);
         }
+
+        public void Return(Rect? to = null)
+        {
+            if (this == null || Returning) return;
+            Returning = true;
+            Let();
+            _returnTo = to ?? _origin ?? AwayRect();
+            _flyS = -1;
+            _settle = false;
+            Group?.Returned(this);
+        }
+
+        private Rect? AwayRect()
+        {
+            var cam = Camera.main;
+            if (cam == null || _layer == null) return null;
+            var f = ScreenFrame.Of(cam);
+            var a = WorldFlyRule.Away(new ScreenRect(SeenRect.x, SeenRect.y, SeenRect.width, SeenRect.height), _layer.Rows(WorldRow.Dock), f.W, f.H);
+            return new Rect((float)a.L, (float)a.T, (float)a.W, (float)a.H);
+        }
+
+        public double FlySeconds => WorldClassResolver.FlyOf(_kind, _layer != null ? _layer.World : null, _layer != null ? _layer.App : null);
 
         public void Float()
         {
@@ -141,10 +181,17 @@ namespace TileStories.Wall
             var frame = ScreenFrame.Of(cam);
             var band = _layer.Band(frame);
             var area = new ScreenRect(band.X0, Math.Max(0, band.Y0), band.X1 - band.X0, band.Y1 - Math.Max(0, band.Y0));
+            if (Returning)
+            {
+                ReturnTick(cam, wall);
+                return;
+            }
+            var clear = _layer.PieceClear(this);
             var keys = AppSettings.Service;
             var aids = Aids.Seen(keys.Bool(WallRegistrations.Hints), keys.Bool(WallRegistrations.Pointers));
             var spot = Floating ? null : Spot;
             bool hasSpot = spot != null;
+            if (hasSpot) RestRect = WithBar(Bounds(cam, spot));
             var spotCentre = hasSpot ? (spot[0] + spot[1] + spot[2] + spot[3]) / 4f : _centre;
             var seenSpot = Seen(cam, spotCentre);
             SpotOnScreen = hasSpot && !seenSpot.Behind && seenSpot.X >= area.L && seenSpot.X <= area.Right && seenSpot.Y >= area.T && seenSpot.Y <= area.Bottom;
@@ -153,12 +200,18 @@ namespace TileStories.Wall
             Overlap = hasSpot ? SnapAidRule.Overlap(OnWall(Corners(wall)), OnWall(spot)) : 0;
             var step = IsSnapped && hasSpot ? PlacingStep.Snapped : SnapAidRule.Step(hasSpot, SpotOnScreen, Carried, Overlap, aids);
             if (!aids.Fly && step == PlacingStep.Fly) step = PlacingStep.Target;
+            if (step == PlacingStep.Snapped && !IsSnapped && Flying) step = PlacingStep.Fly;
             Step = step;
 
             RestSide = EdgeSide.None;
             float scale = 1f;
-            if (step == PlacingStep.Fly) FlyTo(spotCentre);
-            else if (!_settle) _flyT = -1f;
+            if (step == PlacingStep.Float && _spot == null && !Carried)
+            {
+                _floatAt ??= FloatSpot(cam, wall, area, clear);
+                FlyTo(_floatAt.Value);
+            }
+            else if (step == PlacingStep.Fly) FlyTo(spotCentre);
+            else if (!_settle) Landed();
             if (step == PlacingStep.Guide && !Carried && area.W > 0 && area.H > 0)
             {
                 var exit = EdgeGuideRule.Exit(new ScreenPoint(Math.Clamp(_home.x, area.L, area.Right), Math.Clamp(_home.y, area.T, area.Bottom)), seenSpot.Behind ? new ScreenPoint(area.L + area.W / 2, area.Bottom + area.H) : seenSpot, area.Right, area.Bottom);
@@ -167,24 +220,26 @@ namespace TileStories.Wall
                 scale = (float)SnapAidRule.RestScale(size.x, size.y, area);
                 size *= scale;
                 bool across = RestSide == EdgeSide.Left || RestSide == EdgeSide.Right;
-                var rest = SnapAidRule.Rest(RestSide, across ? exit.Y : exit.X, size.x, size.y, area);
+                var rest = SnapAidRule.Rest(RestSide, across ? exit.Y : exit.X, size.x, size.y, area, clear, WorldLayer.Gap);
                 _centre = Under(cam, new Vector2((float)(rest.L + rest.W / 2), (float)(rest.T + rest.H / 2)));
             }
             if (!Mathf.Approximately(scale, _scale))
             {
                 _scale = scale;
-                _body.Size(Item.SizeM * _scale);
+                _body.Size(Item.SizeM * _scale * _grow);
             }
             if (step == PlacingStep.Snapped && !IsSnapped) Snap(spotCentre);
             if (IsSnapped && _settle && hasSpot)
             {
                 FlyTo(spotCentre);
-                if (_flyT >= 1f) { _settle = false; _flyT = -1f; }
+                if (_frame.Done) { _settle = false; _flyS = -1; }
             }
             else if (IsSnapped) _centre = spotCentre;
 
-            _body.Place(_centre - wall.forward * LiftM, wall);
+            _body.Place(_centre - wall.forward * LiftM, wall, Flying ? (float)(WorldFlyRule.TiltDeg * _frame.Tilt) : 0f);
             SeenRect = Bounds(cam, Corners(wall));
+            DrawTrail();
+            PlaceBar(frame, area);
             var show = SnapAidRule.Show(step, Carried, aids);
             Showing = show;
             Vector2[] quad = hasSpot ? Quad(cam, spot) : null;
@@ -204,15 +259,143 @@ namespace TileStories.Wall
 
         private void FlyTo(Vector3 target)
         {
-            if (_flyT < 0f) { _flyT = 0f; _from = _centre; }
+            var cam = Camera.main;
+            if (_flyS < 0)
+            {
+                _flyS = 0;
+                _from = _centre;
+                _grow0 = 1f;
+                if (_fromDock && cam != null)
+                {
+                    float seenW = SeenSize(cam, _layer.Session.MarkerSpawnRoot).x / Mathf.Max(1e-4f, _grow);
+                    _grow0 = seenW > 1f ? Mathf.Clamp(_origin.Value.width / seenW, 0.05f, 1f) : 1f;
+                }
+                _fromDock = false;
+            }
+            else _flyS += Time.unscaledDeltaTime;
+            _frame = WorldFlyRule.Frame(_flyS, FlySeconds, !UiMotion.Plays(_view.Host, MotionRule.Transition), _kind);
+            _centre = Vector3.Lerp(_from, target, (float)_frame.Ease);
+            Grow(Mathf.Lerp(_grow0, _rest, (float)_frame.Grow));
+        }
+
+        private void Landed()
+        {
+            if (_flyS < 0) return;
+            _flyS = -1;
+            _frame = new FlyFrame(1, 1, 0, 1, true, false);
+            Grow(_rest);
+        }
+
+        private void Grow(float g)
+        {
+            if (Mathf.Approximately(g, _grow)) return;
+            _grow = g;
+            _body.Size(Item.SizeM * _scale * _grow);
+        }
+
+        private void ReturnTick(Camera cam, Transform wall)
+        {
+            var to = _returnTo;
+            if (_flyS < 0)
+            {
+                _flyS = 0;
+                _from = _centre;
+                float seenW = SeenSize(cam, wall).x / Mathf.Max(1e-4f, _grow);
+                _grow0 = to.HasValue && seenW > 1f ? Mathf.Clamp(to.Value.width / seenW, 0.05f, 1f) : 1f;
+                _view.Show(default, null, null, EdgeSide.None, SeenRect, Vector2.zero, 0, 0, 0);
+                _view.Bar(null);
+                BarRect = null;
+            }
+            else _flyS += Time.unscaledDeltaTime;
+            _frame = WorldFlyRule.Frame(_flyS, FlySeconds, !UiMotion.Plays(_view.Host, MotionRule.Transition), _kind);
+            var target = to.HasValue ? Under(cam, to.Value.center) : _from;
+            _centre = Vector3.Lerp(_from, target, (float)_frame.Ease);
+            Grow(Mathf.Lerp(_rest, _grow0, (float)_frame.Ease));
+            _body.Place(_centre - wall.forward * LiftM, wall, (float)(WorldFlyRule.TiltDeg * (_kind == FlyKind.Print ? _frame.Ease : 0)));
+            SeenRect = Bounds(cam, Corners(wall));
+            DrawTrail();
+            if (_frame.Done) Back();
+        }
+
+        private void DrawTrail()
+        {
+            var trail = _view.Trail;
+            if ((Flying || Returning) && _frame.Trail)
+            {
+                trail.Fade = 1f;
+                trail.Add(SeenRect.center);
+                _trailFade = 1f;
+                return;
+            }
+            if (_trailFade <= 0f) return;
             bool plays = UiMotion.Plays(_view.Host, MotionRule.Transition);
-            _flyT = plays ? Mathf.Min(1f, _flyT + Time.unscaledDeltaTime / FlyS) : 1f;
-            float e = 1f - (1f - _flyT) * (1f - _flyT);
-            _centre = Vector3.Lerp(_from, target, e);
+            _trailFade = plays ? Mathf.Max(0f, _trailFade - Time.unscaledDeltaTime / Mathf.Max(0.05f, (float)FlySeconds)) : 0f;
+            if (_trailFade > 0f) trail.Fade = _trailFade;
+            else trail.Clear();
+        }
+
+        private void PlaceBar(ScreenFrame frame, ScreenRect area)
+        {
+            int n = _view.Buttons;
+            if (n == 0 || Flying || SeenRect.width <= 0 || area.W <= 0)
+            {
+                BarRect = null;
+                _view.Bar(null);
+                return;
+            }
+            double target = KitTheme.Number(TouchToken), gap = KitTheme.Number(GapToken);
+            float h = BarHeight();
+            var (bar, inside) = CommandRowsWidthRule.Of(new ScreenRect(SeenRect.x, SeenRect.y, SeenRect.width, SeenRect.height), n, target, gap, h, frame.W, area, gap);
+            BarRect = new Rect((float)bar.L, (float)bar.T, (float)bar.W, (float)bar.H);
+            BarInside = inside;
+            _view.Bar(BarRect);
+        }
+
+        private Rect WithBar(Rect piece)
+        {
+            int n = _view.Buttons;
+            if (n == 0) return piece;
+            double gap = KitTheme.Number(GapToken);
+            float w = Mathf.Max(piece.width, (float)CommandRowsWidthRule.Min(n, KitTheme.Number(TouchToken), gap));
+            return new Rect(piece.center.x - w / 2, piece.y, w, piece.height + (float)gap + BarHeight());
+        }
+
+        private float BarHeight()
+        {
+            float h = _view.Commands.resolvedStyle.height;
+            return float.IsNaN(h) || h < 1f ? (float)KitTheme.Number(TouchToken) : h;
+        }
+
+        public const string TouchToken = "--ts-touch-target", GapToken = "--ts-space-2";
+
+        private Vector3 FloatSpot(Camera cam, Transform wall, ScreenRect area, List<ScreenRect> clear)
+        {
+            var size = SeenSize(cam, wall) / Mathf.Max(1e-4f, _grow);
+            double nearX = area.L + area.W / 2;
+            foreach (var m in _layer.Session.SpawnedMarkers)
+                if (m != null && Group != null && m.PoiId == Group.PoiId)
+                {
+                    var p = Seen(cam, m.transform.position);
+                    if (!p.Behind) nearX = p.X;
+                    break;
+                }
+            ScreenRect? slot = null;
+            Rect room = default;
+            foreach (double k in WorldFlyRule.RestScales)
+            {
+                _rest = (float)k;
+                room = WithBar(new Rect(0, 0, size.x * _rest, size.y * _rest));
+                slot = WorldFlyRule.TryFloatSlot(area, clear, nearX, room.width, room.height, WorldLayer.Gap);
+                if (slot.HasValue) break;
+            }
+            var s = slot ?? WorldFlyRule.FloatSlot(area, clear, nearX, room.width, room.height, WorldLayer.Gap);
+            RestRect = new Rect((float)s.L, (float)s.T, (float)s.W, (float)s.H);
+            return Under(cam, new Vector2((float)(s.L + s.W / 2), (float)(s.T + size.y * _rest / 2)));
         }
 
         private void Snap(Vector3 spotCentre)
         {
+            Landed();
             IsSnapped = true;
             Floating = false;
             Let();
@@ -266,12 +449,13 @@ namespace TileStories.Wall
                 Carried = true;
                 Floating = false;
                 _grab = _centre - Under(cam, down.Value);
-                _flyT = -1f;
+                Landed();
             }
             if (Carried && at.HasValue)
             {
                 _centre = Under(cam, at.Value) + _grab;
                 _home = at.Value;
+                if (_spot == null) { _floatAt = _centre; RestRect = null; }
             }
             if (Carried && up) Let();
         }

@@ -119,7 +119,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(new VisualElement[] { gap, slot }, rows.All.Children().ToArray(), "every item's commands on row 2");
             Assert.IsTrue(slot.ClassListContains("ts-commands__slot") && gap.ClassListContains("ts-commands__gap"));
             Assert.IsTrue(rows.ClassListContains("ts-commands--floors"), "under the piece by default");
-            foreach (string form in new[] { TsCommandRows.Floors, TsCommandRows.One })
+            foreach (string form in new[] { TsCommandRows.Floors, TsCommandRows.One, TsCommandRows.World })
             {
                 rows.Form = form;
                 Assert.AreEqual(new[] { "ts-commands--" + form }, rows.GetClasses().Where(c => c.StartsWith("ts-commands--")).ToArray(), form);

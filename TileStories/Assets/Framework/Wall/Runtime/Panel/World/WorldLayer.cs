@@ -1,6 +1,6 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
-// The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add); the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
-// the world panel settings, one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), the inert count (Hold; leaving the wall drops every hold) and the pieces at once (Admit, WorldBudgetRule).
+// The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add), a Dock row replaces the Control rows that hold it; the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
+// the world panel settings, one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars) and the way back (ReturnLaid, Return).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,7 +10,7 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    public enum WorldRow { Top, Bar, Control, Side }
+    public enum WorldRow { Top, Bar, Control, Side, Dock }
 
     [DefaultExecutionOrder(210)]
     public sealed class WorldLayer : MonoBehaviour, IWorldStage
@@ -134,6 +134,32 @@ namespace TileStories.Wall
             return () => _laid.Remove(piece);
         }
 
+        public bool ReturnLaid()
+        {
+            bool any = false;
+            foreach (var g in new List<PlaceWorldGroup>(_groups.Values)) any |= g.ReturnAll();
+            return any;
+        }
+
+        public void Return(string owner)
+        {
+            if (string.IsNullOrEmpty(owner)) return;
+            foreach (var g in new List<PlaceWorldGroup>(_groups.Values)) g.ReturnAll(owner);
+        }
+
+        public List<ScreenRect> PieceClear(WorldPiece except = null)
+        {
+            var o = Rows(WorldRow.Side);
+            if (_azu != null && _azu.Seen && _azu.Box.W > 0) o.Add(new ScreenRect(_azu.Box.X, _azu.Box.Y, _azu.Box.W, _azu.Box.H));
+            foreach (var g in _groups.Values)
+                foreach (var p in g.Pieces)
+                {
+                    var r = p != null && p != except && !p.Returning ? p.RestRect ?? (p.BarRect is Rect b && !p.BarInside ? Rect.MinMaxRect(Mathf.Min(p.SeenRect.xMin, b.xMin), Mathf.Min(p.SeenRect.yMin, b.yMin), Mathf.Max(p.SeenRect.xMax, b.xMax), Mathf.Max(p.SeenRect.yMax, b.yMax)) : p.SeenRect) : default;
+                    if (r.width > 0) o.Add(new ScreenRect(r.x, r.y, r.width, r.height));
+                }
+            return o;
+        }
+
         public static WorldLayer Of(WallSession session)
         {
             if (session == null) return null;
@@ -177,6 +203,17 @@ namespace TileStories.Wall
 
         public List<ScreenRect> Rows(WorldRow role)
         {
+            var o = Raw(role);
+            if (role != WorldRow.Control) return o;
+            var docks = Raw(WorldRow.Dock);
+            if (docks.Count == 0) return o;
+            o.RemoveAll(c => docks.Exists(d => Holds(c, d)));
+            o.AddRange(docks);
+            return o;
+        }
+
+        private List<ScreenRect> Raw(WorldRow role)
+        {
             var o = new List<ScreenRect>();
             foreach (var (r, f) in _rows)
             {
@@ -186,6 +223,9 @@ namespace TileStories.Wall
             }
             return o;
         }
+
+        private static bool Holds(ScreenRect outer, ScreenRect inner) =>
+            outer.L <= inner.L + 0.5 && outer.T <= inner.T + 0.5 && outer.L + outer.W >= inner.L + inner.W - 0.5 && outer.T + outer.H >= inner.T + inner.H - 0.5;
 
         public List<ScreenRect> Covers()
         {
@@ -205,7 +245,7 @@ namespace TileStories.Wall
             return ScreenBandRule.Of(f.W, f.H, WorldClassResolver.MarginOf(World, App), Gap, Rows(WorldRow.Top), bars.Count > 0 ? bars[0] : (ScreenRect?)null, Rows(WorldRow.Control), insets);
         }
 
-        internal VisualElement ScreenRoot()
+        public VisualElement ScreenRoot()
         {
             UIDocument top = null;
             foreach (var doc in FindObjectsByType<UIDocument>(FindObjectsSortMode.None))

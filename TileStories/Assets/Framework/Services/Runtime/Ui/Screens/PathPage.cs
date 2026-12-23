@@ -1,6 +1,6 @@
 // One page on the app's path: every page skeleton composes one (U-KIT-PAGE).
 // Open visits its line (the page on top kept first) and grows from its button; a line of its own handed back is restored; a line that
-// left its own off the path lets it go back into that button; one its owner reopens later keeps its state. Off the path only the motion.
+// left its own off the path lets it go back into that button; one its owner reopens later keeps its state. Off the path only the motion; Shut flies its laid pieces back (WorldStage.Return).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -220,6 +220,7 @@ namespace TileStories.Services
         {
             if (_address == "") return;
             if (IsHere) Keep();
+            WorldStage.Current?.Return(_address);
             _address = "";
             _base = "";
             _live.Remove(this);

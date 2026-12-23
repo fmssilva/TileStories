@@ -114,6 +114,11 @@
 .ts-commands--one .ts-commands__slot { flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
 .ts-commands--one .ts-ibtn__disc { width: var(--ts-chrome-disc); height: var(--ts-chrome-disc); }
 .ts-commands--one .ts-ibtn__label { margin-left: 0; margin-right: 0; white-space: nowrap; }
+.ts-commands--world { padding: 0; }
+.ts-commands--world > .ts-commands__floor--all { display: none; }
+.ts-commands--world > .ts-commands__floor--item { align-self: stretch; }
+.ts-commands--world .ts-commands__item { justify-content: space-around; }
+.ts-commands--world .ts-commands__item > .ts-ibtn > .ts-ibtn__disc { width: var(--ts-commands-disc); height: var(--ts-commands-disc); }
 
 .ts-chevron {
     align-items: center;

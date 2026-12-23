@@ -1,8 +1,11 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints, Off the wall) and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests) call the same Show, Lay, OffWall.
+// 1.2.8's ▶ (Place states, Placing hints, Off the wall, Flight) and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests) call the same Show, Lay, OffWall, Print; Print's dock is kit parts only.
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UIElements;
+using TileStories.Data;
 using TileStories.Services;
 
 namespace TileStories.Wall
@@ -61,9 +64,104 @@ namespace TileStories.Wall
         {
             var item = new WorldItem { Id = "demo-" + place, Picture = WallPanelDemo.Guide(session, place).Photo };
             item.World.w = WorldMediaRule.Address(place);
-            var aids = PlacingAids.Visit(WorldClassResolver.SnapOverlapOf(WorldLayer.Of(session).World, WorldLayer.Of(session).App));
-            return group.Lay(item, carried ? aids.Carried() : aids, origin ?? DockRect());
+            var piece = group.Lay(item, carried ? Aids(session).Carried() : Aids(session), origin ?? DockRect());
+            Commands(piece);
+            return piece;
         }
+
+        private static PlacingAids Aids(WallSession session) => PlacingAids.Visit(WorldClassResolver.SnapOverlapOf(WorldLayer.Of(session).World, WorldLayer.Of(session).App));
+
+        public static readonly string[] BarIcons = { "eye", "sparkle", "ar", "expand" };
+
+        public static void Commands(WorldPiece piece)
+        {
+            if (piece == null || piece.Commands.Item.childCount > 0) return;
+            foreach (var icon in BarIcons) piece.Commands.Item.Add(new TsIconButton(icon, "glass", "m") { name = "piece-" + icon });
+        }
+
+        public sealed class Printer
+        {
+            public TsTextPanel Dock;
+            public TsScroll Text;
+            public PathPage Page;
+            public PlaceWorldGroup Group;
+            public List<PrintSlot> Slots = new();
+            public System.Action Unrow;
+
+            public void Close()
+            {
+                Page?.Close();
+                Unrow?.Invoke();
+                Unrow = null;
+                Dock?.RemoveFromHierarchy();
+            }
+        }
+
+        public const string PrintOwner = "demo:printer";
+        public static Printer Printing { get; private set; }
+
+        public static Printer Print(WallSession session, string poiId = null)
+        {
+            var layer = WorldLayer.Of(session);
+            string place = PlaceOf(session, poiId);
+            var root = layer != null ? layer.ScreenRoot() : null;
+            if (layer == null || place == null || root == null) return null;
+            Reset(session);
+            var p = Printing = new Printer { Group = layer.Place(place) };
+            var guide = WallPanelDemo.Guide(session, place);
+            p.Dock = new TsTextPanel("About", guide.Name, "") { name = "print-dock" };
+            p.Dock.style.position = Position.Absolute;
+            p.Dock.style.left = p.Dock.style.right = Length.Percent(3);
+            var bars = layer.Rows(WorldRow.Bar);
+            float rootH = root.worldBound.height;
+            if (bars.Count > 0 && rootH > 0) p.Dock.style.bottom = rootH - (float)bars[0].T + (float)WorldLayer.Gap;
+            else p.Dock.style.bottom = Length.Percent(2);
+            p.Dock.style.height = Length.Percent(20);
+            p.Text = new TsScroll { name = "print-text" };
+            p.Text.style.flexGrow = 1;
+            p.Dock.Add(p.Text);
+            var others = session.SpawnedMarkers.Where(m => m != null && m.PoiId != place).Select(m => m.PoiId).Distinct().Where(o => WallPanelDemo.Guide(session, o).Photo != null).Take(2).ToList();
+            var pictures = new List<(string id, Texture photo, string spot)> { (place, guide.Photo, WorldMediaRule.Address(place)) };
+            foreach (var o in others) pictures.Add((o, WallPanelDemo.Guide(session, o).Photo, ""));
+            for (int i = 0; i < pictures.Count; i++)
+            {
+                p.Text.Add(new TsText(PrintWords[i % PrintWords.Length], "body") { name = "print-words-" + i });
+                var (id, photo, spot) = pictures[i];
+                var link = new TsPictureLink(photo as Texture2D, "", WallPanelDemo.Guide(session, id).Name) { name = "print-slot-" + i };
+                p.Text.Add(link);
+                var item = new WorldItem { Id = "print-" + id, Picture = photo, Owner = PrintOwner };
+                item.World.w = spot;
+                if (spot == "") item.World.verb = MediaWorldVerbs.Float;
+                p.Slots.Add(new PrintSlot { Item = item, Slot = () => Rect(link) });
+            }
+            for (int i = 0; i < 9; i++) p.Text.Add(new TsText(PrintWords[(i + 1) % PrintWords.Length], "body") { name = "print-tail-" + i });
+            root.Add(p.Dock);
+            p.Unrow = layer.Add(WorldRow.Dock, () => ScreenFrame.RectOf(p.Dock));
+            p.Page = new PathPage(PrintOwner, p.Dock) { Router = () => null, Motion = false };
+            p.Page.Open(PrintOwner, "demo");
+            p.Group.Laid += Commands;
+            p.Group.Print(p.Slots, () => Rect(p.Text)?.yMin, Aids(session));
+            return p;
+        }
+
+        public static void Scroll(Printer p, float to)
+        {
+            if (p?.Text == null) return;
+            p.Text.scrollOffset = new Vector2(0, Mathf.Clamp(to, 0f, Mathf.Max(0f, p.Text.verticalScroller.highValue)));
+        }
+
+        private static Rect? Rect(VisualElement e)
+        {
+            var r = ScreenFrame.RectOf(e);
+            return r.HasValue ? new Rect((float)r.Value.L, (float)r.Value.T, (float)r.Value.W, (float)r.Value.H) : (Rect?)null;
+        }
+
+        private static readonly string[] PrintWords =
+        {
+            "The palace stood right here, at the river's edge.",
+            "In 1662 the royal procession crossed the square on its way to the chapel.",
+            "On 1 November 1755 the earthquake and the fire took it.",
+        };
 
         public static bool OffWallLost(WallSession session) =>
             session != null && session.TryGetComponent(out WallArSessionHost ar) && ar.DeviceStandIn == DeviceTracking.None;
@@ -102,6 +200,14 @@ namespace TileStories.Wall
             var layer = WorldLayer.Of(session);
             if (layer == null) return;
             if (OnTapHost.Actions != null) OnTapHost.Of(session).Close(false);
+            if (Printing != null)
+            {
+                var printer = Printing;
+                Printing = null;
+                if (printer.Group != null) printer.Group.Laid -= Commands;
+                printer.Group?.StopPrint(PrintOwner);
+                printer.Close();
+            }
             foreach (var g in layer.Places.ToList())
             {
                 foreach (var p in g.Pieces.ToList()) if (p != null) p.Back();

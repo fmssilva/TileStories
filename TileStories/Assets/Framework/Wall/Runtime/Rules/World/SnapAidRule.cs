@@ -73,18 +73,30 @@ namespace TileStories.Wall
         public static double RestScale(double w, double h, ScreenRect band) =>
             w <= 0 || h <= 0 || band.W <= 0 || band.H <= 0 ? 1 : Math.Min(1, Math.Min(RestShare * band.W / w, RestShare * band.H / h));
 
-        public static ScreenRect Rest(EdgeSide side, double along, double w, double h, ScreenRect band)
+        public static ScreenRect Rest(EdgeSide side, double along, double w, double h, ScreenRect band, IReadOnlyList<ScreenRect> clear = null, double gap = 0)
         {
             w = Math.Min(w, band.W);
             h = Math.Min(h, band.H);
-            double x = Clamp(along - w / 2, band.L, band.Right - w), y = Clamp(along - h / 2, band.T, band.Bottom - h);
-            return side switch
+            bool across = side == EdgeSide.Left || side == EdgeSide.Right;
+            double size = across ? h : w, lo = across ? band.T : band.L, hi = across ? band.Bottom - h : band.Right - w;
+            double at = Clamp(along - size / 2, lo, hi);
+            ScreenRect At(double p) => side switch
             {
-                EdgeSide.Left => new ScreenRect(band.L, y, w, h),
-                EdgeSide.Right => new ScreenRect(band.Right - w, y, w, h),
-                EdgeSide.Top => new ScreenRect(x, band.T, w, h),
-                _ => new ScreenRect(x, band.Bottom - h, w, h),
+                EdgeSide.Left => new ScreenRect(band.L, p, w, h),
+                EdgeSide.Right => new ScreenRect(band.Right - w, p, w, h),
+                EdgeSide.Top => new ScreenRect(p, band.T, w, h),
+                _ => new ScreenRect(p, band.Bottom - h, w, h),
             };
+            var first = At(at);
+            if (!WorldFlyRule.Meets(first, clear, gap)) return first;
+            double best = double.NaN;
+            foreach (var o in clear)
+                foreach (double p in across ? new[] { o.T - gap - h, o.Bottom + gap } : new[] { o.L - gap - w, o.Right + gap })
+                {
+                    if (p < lo - 1e-6 || p > hi + 1e-6 || WorldFlyRule.Meets(At(p), clear, gap)) continue;
+                    if (double.IsNaN(best) || Math.Abs(p - at) < Math.Abs(best - at)) best = p;
+                }
+            return double.IsNaN(best) ? first : At(best);
         }
 
         public static List<ScreenPoint> Arrow(ScreenPoint from, ScreenPoint to, int steps = 16)

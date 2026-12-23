@@ -31,9 +31,9 @@ namespace TileStories.Wall
             Body.transform.localScale = Scale(Vector3.one);
         }
 
-        public void Place(Vector3 centre, Transform wall)
+        public void Place(Vector3 centre, Transform wall, float tiltDeg = 0f)
         {
-            Body.transform.SetPositionAndRotation(centre, wall.rotation);
+            Body.transform.SetPositionAndRotation(centre, wall.rotation * Quaternion.AngleAxis(tiltDeg, Vector3.forward));
             Body.transform.localScale = Scale(wall.lossyScale);
         }
 

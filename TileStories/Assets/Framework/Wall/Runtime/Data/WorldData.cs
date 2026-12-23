@@ -1,5 +1,5 @@
 // The world container's stored values, app to wall to cell.
-// The App tab's app/world.json, a wall's world.json (its override, same shape: classes, placing, off_wall) and a client's cell.
+// The App tab's app/world.json, a wall's world.json (its override, same shape: classes, placing, off_wall, fly) and a client's cell.
 using System;
 
 namespace TileStories.Data
@@ -76,6 +76,16 @@ namespace TileStories.Data
     }
 
     [Serializable]
+    public class WorldFly
+    {
+        public float switch_ms = WorldCell.Empty;
+        public float item_ms = WorldCell.Empty;
+        public float print_ms = WorldCell.Empty;
+
+        public bool IsEmpty => !WorldCell.IsSet(switch_ms) && !WorldCell.IsSet(item_ms) && !WorldCell.IsSet(print_ms);
+    }
+
+    [Serializable]
     public class WorldDocument
     {
         public string format = "world";
@@ -88,9 +98,10 @@ namespace TileStories.Data
         public WorldClassCells classes = new WorldClassCells();
         public WorldPlacing placing = new WorldPlacing();
         public WorldOffWall off_wall = new WorldOffWall();
+        public WorldFly fly = new WorldFly();
 
         public bool IsEmpty => !WorldCell.IsSet(band_margin) && !WorldCell.IsSet(turn_cap) && !WorldCell.IsSet(hide) && !WorldCell.IsSet(guide_squeeze_m)
-            && !WorldCell.IsSet(guide_burst_m) && (classes?.IsEmpty ?? true) && (placing?.IsEmpty ?? true) && (off_wall?.IsEmpty ?? true);
+            && !WorldCell.IsSet(guide_burst_m) && (classes?.IsEmpty ?? true) && (placing?.IsEmpty ?? true) && (off_wall?.IsEmpty ?? true) && (fly?.IsEmpty ?? true);
     }
 
     [Serializable]

@@ -7838,6 +7838,68 @@
          "mark": "new (U-WC2-3)"
         },
         {
+         "id": "app.design-system.in-the-world.fly-switch",
+         "name": "Flight › Switch",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.fly.switch_ms",
+         "part": "ap:world",
+         "range": {
+          "min": 0,
+          "max": 1000,
+          "step": 50,
+          "unit": "ms"
+         },
+         "help": "The flight of a piece between the screen and the wall when the visitor switches a page to the wall (and back). Empty: the theme's --ts-duration-piece-fly (300 ms). Reduce motion: it appears in place.",
+         "block": "U-WC2-4",
+         "mark": "new (U-WC2-4)"
+        },
+        {
+         "id": "app.design-system.in-the-world.fly-item",
+         "name": "Flight › Item to item",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.fly.item_ms",
+         "part": "ap:world",
+         "range": {
+          "min": 0,
+          "max": 1000,
+          "step": 50,
+          "unit": "ms"
+         },
+         "help": "The flight from one item's piece to the next on the wall. Empty: the theme's --ts-duration-piece-fly-item (400 ms).",
+         "block": "U-WC2-4",
+         "mark": "new (U-WC2-4)"
+        },
+        {
+         "id": "app.design-system.in-the-world.fly-print",
+         "name": "Flight › Printer",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.fly.print_ms",
+         "part": "ap:world",
+         "range": {
+          "min": 0,
+          "max": 1000,
+          "step": 50,
+          "unit": "ms"
+         },
+         "help": "The printer's flight: a picture leaves the dock's top edge tilted as the text scrolls past it, flies with its trail and lands at its spot (or rests in the world). Empty: the theme's --ts-duration-piece-print (450 ms).",
+         "block": "U-WC2-4",
+         "mark": "new (U-WC2-4)"
+        },
+        {
+         "id": "app.design-system.in-the-world.fly-what",
+         "name": "Flight › What happens (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "WorldFlyRule",
+         "help": "Read only: a trail behind every flight; Reduce motion: the piece appears in place; at most 3 floating at once (the oldest goes back); a printed picture that fits the wall snaps at its spot, one that does not rests in the world above the dock, clear of the guide, and stays there when the dock closes; scrolling back returns it; Back and leaving the page fly every laid piece back to its dock. Each laid piece carries its bar (the type's buttons) centred on its base. The play button opens the printer on the running stage (Play first).",
+         "block": "U-WC2-4",
+         "mark": "new (U-WC2-4)"
+        },
+        {
          "id": "app.design-system.in-the-world.who-uses-it",
          "name": "Who uses it and what it changes",
          "kind": "view",
@@ -13249,6 +13311,57 @@
        "help": "How long the wall must be really lost before the question shows. Empty: the App tab's (1.2.8) (2 s).",
        "block": "U-WC2-3",
        "mark": "new (U-WC2-3)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.fly-switch",
+       "name": "Flight › Switch",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.fly.switch_ms",
+       "part": "g:world",
+       "range": {
+        "min": 0,
+        "max": 1000,
+        "step": 50,
+        "unit": "ms"
+       },
+       "help": "The flight of a piece between the screen and the wall when the visitor switches a page to the wall (and back). Empty: the App tab's (1.2.8).",
+       "block": "U-WC2-4",
+       "mark": "new (U-WC2-4)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.fly-item",
+       "name": "Flight › Item to item",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.fly.item_ms",
+       "part": "g:world",
+       "range": {
+        "min": 0,
+        "max": 1000,
+        "step": 50,
+        "unit": "ms"
+       },
+       "help": "The flight from one item's piece to the next on the wall. Empty: the App tab's (1.2.8).",
+       "block": "U-WC2-4",
+       "mark": "new (U-WC2-4)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.fly-print",
+       "name": "Flight › Printer",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.fly.print_ms",
+       "part": "g:world",
+       "range": {
+        "min": 0,
+        "max": 1000,
+        "step": 50,
+        "unit": "ms"
+       },
+       "help": "The printer's flight: a picture leaves the dock's top edge tilted as the text scrolls past it, flies with its trail and lands at its spot (or rests in the world). Empty: the App tab's (1.2.8).",
+       "block": "U-WC2-4",
+       "mark": "new (U-WC2-4)"
       },
       {
        "id": "global.orientation-lod-zoom-displacement.orientation",

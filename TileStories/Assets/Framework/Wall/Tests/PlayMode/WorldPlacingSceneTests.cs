@@ -286,8 +286,11 @@ namespace TileStories.Tests
             Assert.Less(Vector2.Distance(a.View.Edge.IconAt, a.SeenRect.center), Mathf.Max(a.SeenRect.width, a.SeenRect.height), "a's phone on a");
             yield return Shot("WorldPlacing_off_two_a");
             var b = WorldStatesDemo.Lay(Session, layer.Place(Place), Place, false, new Rect(230, 520, 120, 80));
-            yield return Frames(10);
-            Assert.IsTrue(a == null, "one Snap at once (MD-196): the second sends the first back");
+            yield return Frames(2);
+            Assert.IsTrue(a == null || a.Returning, "one Snap at once (MD-196): the second sends the first back");
+            for (int i = 0; i < 120 && a != null; i++) yield return null;
+            Assert.IsTrue(a == null, "the first flew back");
+            yield return Frames(4);
             Assert.AreNotEqual(EdgeSide.None, b.RestSide, "b guided");
             Assert.Greater(Vector2.Distance(chevronA, b.View.Edge.ChevronAt), 40f, "each chevron at its own piece: b's rests where b came from");
             Assert.Less(Vector2.Distance(b.View.Edge.IconAt, b.SeenRect.center), Mathf.Max(b.SeenRect.width, b.SeenRect.height), "b's phone on b");

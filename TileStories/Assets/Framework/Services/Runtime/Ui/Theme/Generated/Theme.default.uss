@@ -936,6 +936,10 @@
     --ts-line-ribbon-bend: 0.18;
     /* U-WC2-2: a guided piece rests at most this share of the band (b1_one) */
     --ts-cmp-placing-rest-share: 0.42;
+    /* U-WC2-4: a piece's bar in the world is never wider than this share of the screen (§20) */
+    --ts-cmp-commands-world-max: 0.9;
+    /* U-WC2-4: the printer's picture leaves the dock tilted this much (deg), straight on landing (s7a) */
+    --ts-cmp-print-tilt: -8;
     /* U-CL K9b (AT-198): was ReadAlongBandRule's GlideShare */
     --ts-readalong-glide-share: 0.55;
     /* U-CL K9b (AT-198): was ReadAlongBandRule's NewLineShare */
@@ -1090,6 +1094,10 @@
     --ts-duration-page-close: 0.3s;
     /* U-WC2-2: a laid piece's flight to its spot (U-WC2-4 owns the flight) */
     --ts-duration-piece-fly: 0.3s;
+    /* U-WC2-4: a piece's flight from one item to the next */
+    --ts-duration-piece-fly-item: 0.4s;
+    /* U-WC2-4: the printer's flight, a picture out of the dock to the wall */
+    --ts-duration-piece-print: 0.45s;
     /* U-WC2-3: a snapped piece floats this long after the wall is found again, then settles */
     --ts-duration-piece-settle: 0.3s;
     --ts-duration-slower: 0.5s;
@@ -2108,6 +2116,8 @@
     --ts-line-ribbon-alpha: 0.6;
     --ts-line-ribbon-bend: 0.18;
     --ts-cmp-placing-rest-share: 0.42;
+    --ts-cmp-commands-world-max: 0.9;
+    --ts-cmp-print-tilt: -8;
     --ts-readalong-glide-share: 0.55;
     --ts-readalong-newline-share: 0.5;
     --ts-readalong-sentence-share: 0.6;
@@ -2186,6 +2196,8 @@
     --ts-duration-page-open: 0.3s;
     --ts-duration-page-close: 0.3s;
     --ts-duration-piece-fly: 0.3s;
+    --ts-duration-piece-fly-item: 0.4s;
+    --ts-duration-piece-print: 0.45s;
     --ts-duration-piece-settle: 0.3s;
     --ts-duration-slower: 0.5s;
     --ts-duration-fade: 0.2s;
