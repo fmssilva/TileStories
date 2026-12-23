@@ -1,5 +1,5 @@
 // A laid piece: one aids sequence from dock to spot, and back.
-// Leaves the dock and flies by WorldFlyRule (trail, printer tilt; spot on screen) or rests at the side nearest it clear of the dock and the Guide (off screen, phone chevron; the person chevron where StandingFlow says), outline + arrow while carried, one overlap snap, then corners + cue + haptic + celebrate (§20); a Float piece rests in a free slot of the world, room for its bar kept (smaller when full); its bar (TsCommandRows world) under it by CommandRowsWidthRule; Return flies it back to its dock (no dock rect: the dock row, else the nearest edge), still counted by the budget and never touched until gone.
+// Leaves the dock and flies by WorldFlyRule (trail, printer tilt; spot on screen) or rests where the true angle from the free area's centre leaves it (EdgeGuideRule.Bearing; a corner zone = the corner), clear of the dock, the side rows and the Guide by the chevron's room (off screen, phone chevron at that angle; the person chevron where StandingFlow says), outline + arrow while carried, one overlap snap, then corners + cue + haptic + celebrate (§20); a Float piece rests in a free slot of the world, room for its bar kept (smaller when full); its bar (TsCommandRows world) under it by CommandRowsWidthRule; Return flies it back to its dock (no dock rect: the dock row, else the nearest edge), still counted by the budget and never touched until gone.
 // Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass; every decision is a rule's (SnapAidRule, WorldFlyRule). LiftM: 1 cm off the wall plane. U-WC2-8a: a press moved past the slop lifts a snapped piece (carried aids from then: no flight back), a tap opens its bar; snap party Full then Soft (SnapAidRule.Party); the bar opens on snap or landing, folds to its tab after --ts-duration-bar-hold (not under a screen reader), one open at a time.
 using System;
 using System.Collections.Generic;
@@ -77,6 +77,8 @@ namespace TileStories.Wall
         public Rect SeenRect { get; private set; }
         public Rect? RestRect { get; private set; }
         public EdgeSide RestSide { get; private set; }
+        public EdgeBearing Bearing { get; private set; }
+        public Rect Area { get; private set; }
         public Vector3 Centre => _centre;
         public PlacingAidsView View => _view;
         public PictureQuadContent Body => _body;
@@ -104,7 +106,7 @@ namespace TileStories.Wall
             foreach (var m in layer.Session.SpawnedMarkers)
                 if (m != null) { seenLayer = m.gameObject.layer; break; }
             piece._body = new PictureQuadContent(go.transform, seenLayer, item.Picture, item.SizeM);
-            piece._view = new PlacingAidsView(layer.ScreenRoot());
+            piece._view = new PlacingAidsView(layer.WorldRoot());
             piece._view.Commands.Fold(true);
             piece._view.Commands.Unfolded += piece.OpenBar;
             piece._view.Commands.Touched += piece.TouchBar;
@@ -199,6 +201,7 @@ namespace TileStories.Wall
             var cam = Camera.main;
             if (cam == null || _layer == null || _layer.Session == null) return;
             var wall = _layer.Session.MarkerSpawnRoot;
+            if (!_view.Attached) _view.AttachTo(_layer.WorldRoot());
             var frame = ScreenFrame.Of(cam);
             var band = _layer.Band(frame);
             var area = new ScreenRect(band.X0, Math.Max(0, band.Y0), band.X1 - band.X0, band.Y1 - Math.Max(0, band.Y0));
@@ -225,6 +228,8 @@ namespace TileStories.Wall
             Step = step;
 
             RestSide = EdgeSide.None;
+            Bearing = default;
+            Area = new Rect((float)area.L, (float)area.T, (float)area.W, (float)area.H);
             float scale = 1f;
             if (step == PlacingStep.Float && _spot == null && !Carried)
             {
@@ -235,13 +240,19 @@ namespace TileStories.Wall
             else if (!_settle) Landed();
             if (step == PlacingStep.Guide && !Carried && area.W > 0 && area.H > 0)
             {
-                var exit = EdgeGuideRule.Exit(new ScreenPoint(Math.Clamp(_home.x, area.L, area.Right), Math.Clamp(_home.y, area.T, area.Bottom)), seenSpot.Behind ? new ScreenPoint(area.L + area.W / 2, area.Bottom + area.H) : seenSpot, area.Right, area.Bottom);
-                RestSide = exit.Side;
+                var bearing = EdgeGuideRule.Bearing(seenSpot, area);
+                Bearing = bearing;
+                RestSide = bearing.Side;
+            }
+            if (step == PlacingStep.Guide && !Carried && Bearing.Off)
+            {
+                var bearing = Bearing;
                 var size = SeenSize(cam, wall) / _scale;
                 scale = (float)SnapAidRule.RestScale(size.x, size.y, area);
                 size *= scale;
-                bool across = RestSide == EdgeSide.Left || RestSide == EdgeSide.Right;
-                var rest = SnapAidRule.Rest(RestSide, across ? exit.Y : exit.X, size.x, size.y, area, clear, WorldLayer.Gap);
+                double reach = WorldLayer.Gap + EdgeIndicatorView.AngleReach + (BarRect is Rect bar && !BarInside ? bar.height : 0f);
+                var room = EdgeIndicatorView.Direction((float)bearing.Deg).y > 0.3f ? new ScreenRect(area.L, area.T, area.W, Math.Max(size.y, area.H - reach)) : area;
+                var rest = SnapAidRule.Rest(RestSide, EdgeGuideRule.Along(bearing, room), size.x, size.y, room, clear, reach);
                 _centre = Under(cam, new Vector2((float)(rest.L + rest.W / 2), (float)(rest.T + rest.H / 2)));
             }
             if (!Mathf.Approximately(scale, _scale))
@@ -276,9 +287,9 @@ namespace TileStories.Wall
             bool still = UiMotion.Of(_view.Host, MotionRule.Cue) != MotionForm.Play;
             float chevron = still ? 1f : (float)EdgeGuideRule.ChevronAlpha(EdgeStage.Squeeze, now);
             float glow = still ? 1f : (float)EdgeGuideRule.GlowAlpha(EdgeStage.Squeeze, _view.Edge.Glass, now);
-            var edgePt = RestSide == EdgeSide.Left || RestSide == EdgeSide.Right ? new Vector2(0, SeenRect.center.y) : new Vector2(SeenRect.center.x, 0);
-            _view.Show(show, quad, arrow, RestSide, SeenRect, edgePt, chevron, glow, 1f);
-            _view.ShowWalk(_layer.Standing.SideFor(this), SeenRect, chevron);
+            var avoid = _layer.ScreenObstacles();
+            _view.Show(show, quad, arrow, RestSide, (float)Bearing.Deg, SeenRect, Area, avoid, chevron, glow, 1f);
+            _view.ShowWalk(_layer.Standing.SideFor(this), SeenRect, Area, avoid, chevron);
         }
 
         private void FlyTo(Vector3 target)
@@ -326,8 +337,8 @@ namespace TileStories.Wall
                 _from = _centre;
                 float seenW = SeenSize(cam, wall).x / Mathf.Max(1e-4f, _grow);
                 _grow0 = to.HasValue && seenW > 1f ? Mathf.Clamp(to.Value.width / seenW, 0.05f, 1f) : 1f;
-                _view.Show(default, null, null, EdgeSide.None, SeenRect, Vector2.zero, 0, 0, 0);
-                _view.ShowWalk(EdgeSide.None, SeenRect, 0);
+                _view.Show(default, null, null, EdgeSide.None, 0f, SeenRect, Area, null, 0, 0, 0);
+                _view.ShowWalk(EdgeSide.None, SeenRect, Area, null, 0);
                 _view.Bar(null);
                 BarRect = null;
             }

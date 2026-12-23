@@ -33,7 +33,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
 | DownloadsView* | .ts-downloads | `Ui/Packs/DownloadsView.cs` | Settings' Downloads area: the visit pack's size, its state and its one button. | - | Pages |
-| EdgeIndicatorView | .ts-edge-indicator | `Ui/Components/Edge/EdgeIndicatorView.cs` | The screen's edge a line leaves by (EdgeIndicatorView; the Wall's EdgeGuideRule) | Icon; Pair | TapLooks, V12Page |
+| EdgeIndicatorView | .ts-edge-indicator | `Ui/Components/Edge/EdgeIndicatorView.cs` | The screen's edge a line leaves by (EdgeIndicatorView; the Wall's EdgeGuideRule). | Icon; Pair; Angle | TapLooks, V12Page |
 | FullBalloonView | .ts-full-balloon | `Ui/Components/Balloon/FullBalloonView.cs` | The App tab's Full balloon: a balloon, its line and the tape tied round it, laid out in its parent's px. | - | V12Page |
 | PathLineView* | .ts-path | `Ui/Path/PathLineView.cs` | The app's path line under a page title, from the router's crumb. | - | - |
 | PathListView* | .ts-path-list | `Ui/Path/PathListView.cs` | «Path history»: the path's pages in a glass panel. | - | - |
@@ -157,7 +157,7 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | entry | file | what | calls |
 |---|---|---|---|
 | IWorldStage | `Ui/Screens/IWorldStage.cs` | The world container's door for the kit's skeletons (IWorldStage, WorldStage). | Use, ResetStaticState |
-| WorldLayer | `Wall/Runtime/Panel/World/WorldLayer.cs` | The wall's world layer: band, rows, places, inert count, pieces at once. | LeaveTheWall, Place, StateOf, Enter, InertOf, Hold, Dispose, Admit, ReturnLaid, Return, PieceClear, Of, Use, Add, Rows, Covers, Band, ScreenRoot |
+| WorldLayer | `Wall/Runtime/Panel/World/WorldLayer.cs` | The wall's world layer: band, rows, places, inert count, pieces at once. | LeaveTheWall, Place, StateOf, Enter, InertOf, Hold, Dispose, Admit, ReturnLaid, Return, PieceClear, Of, Use, Add, Rows, Covers, Band, ScreenRoot, WorldRoot, ScreenObstacles, OnScreenPx |
 | PlaceWorldGroup | `Wall/Runtime/Panel/World/PlaceWorldGroup.cs` | One place in the world: state, one panel, laid pieces. | Enter, Apply, Open, ClosePanel, Print, StopPrint, ReturnAll, Lay, Spot |
 | PlaceGroupRule | `Wall/Runtime/Rules/World/PlaceGroupRule.cs` | A place's state decides what each of its children shows. | Of, Row, HoldsAPanel, Name |
 | WorldBudgetRule | `Wall/Runtime/Rules/World/WorldBudgetRule.cs` | How many pieces the wall holds at once, by verb (MD-196). | Cap, Over |

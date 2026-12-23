@@ -324,6 +324,13 @@ namespace TileStories.DevTools
                 phonePair.Show(EdgeSide.Left, piece.center, 1f, 0f, false, 1f);
                 walkPair.Show(EdgeSide.Left, piece.center, 1f, 0f, false, 1f);
             });
+            foreach (var (n, at, deg, side) in new[] { ("corner", new Rect(236f, 150f, 140f, 92f), 318f, EdgeSide.Top), ("down", new Rect(200f, 520f, 140f, 92f), 112f, EdgeSide.Bottom) })
+            {
+                var angled = new EdgeIndicatorView { name = "v12-part-edge-angle-" + n, Icon = "phone", Angle = true, Anchor = at };
+                Place(angled, 0f, 0f, 390f, 620f);
+                phone.Add(angled);
+                angled.RegisterCallback<GeometryChangedEvent>(_ => angled.ShowAngle(side, deg, at.center, 1f, 1f, 1f));
+            }
             for (int i = 0; i < 3; i++)
             {
                 var disc = new VisualElement { name = "v12-part-animate-" + i, pickingMode = PickingMode.Ignore };
@@ -379,7 +386,6 @@ namespace TileStories.DevTools
             tools.style.flexDirection = FlexDirection.Row;
             tools.style.justifyContent = Justify.SpaceBetween;
             tools.Add(new TsButton("Through time", "glass", "s") { Icon = "clock", name = name + "-through-time" });
-            tools.Add(new TsButton("2×", "glass", "s") { Icon = "expand", name = name + "-zoom" });
             phone.Add(tools);
             var bar = MainBar(name + "-mainbar");
             Place(bar, 30f, 648f - BarHeadroom, 330f, float.NaN);

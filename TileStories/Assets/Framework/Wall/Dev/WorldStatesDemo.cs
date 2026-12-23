@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints, Off the wall, Flight, Visitor position), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests) call the same Show, Lay, OffWall, Print, Standing; Print's dock is kit parts only.
+// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Off the wall, Flight, Visitor position), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests) call the same Show, Lay, OffWall, Print, Standing; Print's dock is kit parts only.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -144,6 +144,66 @@ namespace TileStories.Wall
             return p;
         }
 
+        public static TsTextPanel DemoDock { get; private set; }
+        private static System.Action _undock;
+
+        public static List<WorldPiece> Toward(WallSession session, float deg, bool dock = false, bool two = false, string poiId = null, StandingHint? walk = null)
+        {
+            var layer = WorldLayer.Of(session);
+            var cam = Camera.main;
+            var flat = Object.FindFirstObjectByType<FlatWallView>();
+            if (layer == null || cam == null || flat == null) return null;
+            Reset(session);
+            if (dock) OpenDock(session, layer, PlaceOf(session, poiId));
+            flat.ZoomTo(4f);
+            var markers = session.SpawnedMarkers.Where(m => m != null && m.gameObject.activeInHierarchy && WallPanelDemo.Guide(session, m.PoiId).Photo != null && (poiId == null || m.PoiId == poiId)).ToList();
+            float rad = deg * Mathf.Deg2Rad;
+            var dir = new Vector2(Mathf.Cos(rad), -Mathf.Sin(rad));
+            var mid = new Vector2(Screen.width / 2f, Screen.height / 2f);
+            float Aim(MarkerView m)
+            {
+                var want = mid + dir * (0.85f * Mathf.Max(Screen.width, Screen.height));
+                for (int i = 0; i < 6; i++) flat.Pan(want - WorldLayer.OnScreenPx(cam, m.transform.position));
+                var v = WorldLayer.OnScreenPx(cam, m.transform.position) - mid;
+                bool off = Mathf.Abs(v.x) > mid.x || Mathf.Abs(v.y) > mid.y;
+                return off ? Vector2.Dot(v.normalized, dir) : -2f;
+            }
+            var best = markers.OrderByDescending(Aim).FirstOrDefault();
+            if (best == null) return null;
+            Aim(best);
+            string place = best.PoiId;
+            var group = layer.Place(place);
+            if (walk is StandingHint hint)
+            {
+                layer.Standing.Forget();
+                layer.Standing.PoseStandIn = () => Visitor(session, layer.Standing, hint);
+            }
+            if (!two) return new List<WorldPiece> { Lay(session, group, place, false) };
+            var laid = new List<WorldPiece> { LayEntry(session, group, place, place, GalleryEntry) };
+            var at = WorldLayer.OnScreenPx(cam, best.transform.position);
+            string other = markers.Where(m => m.PoiId != place)
+                .OrderByDescending(m => Vector2.Distance(WorldLayer.OnScreenPx(cam, m.transform.position), at)).Select(m => m.PoiId).FirstOrDefault();
+            if (other != null) laid.Add(LayEntry(session, group, other, other, GalleryEntry));
+            return laid;
+        }
+
+        private static void OpenDock(WallSession session, WorldLayer layer, string place)
+        {
+            var root = layer.ScreenRoot();
+            if (root == null) return;
+            DemoDock = new TsTextPanel("About", WallPanelDemo.Guide(session, place).Name, PrintWords[0]) { name = "demo-dock" };
+            DemoDock.style.position = Position.Absolute;
+            DemoDock.style.left = DemoDock.style.right = Length.Percent(3);
+            var bars = layer.Rows(WorldRow.Bar);
+            float rootH = root.worldBound.height;
+            if (bars.Count > 0 && rootH > 0) DemoDock.style.bottom = rootH - (float)bars[0].T + (float)WorldLayer.Gap;
+            else DemoDock.style.bottom = Length.Percent(2);
+            DemoDock.style.height = Length.Percent(20);
+            root.Add(DemoDock);
+            var shown = DemoDock;
+            _undock = layer.Add(WorldRow.Dock, () => ScreenFrame.RectOf(shown));
+        }
+
         public static void Scroll(Printer p, float to)
         {
             if (p?.Text == null) return;
@@ -280,6 +340,10 @@ namespace TileStories.Wall
                 g.ClosePanel();
                 g.Enter(PlaceState.Rest);
             }
+            _undock?.Invoke();
+            _undock = null;
+            DemoDock?.RemoveFromHierarchy();
+            DemoDock = null;
             layer.Chosen.Clear();
             layer.Standing.PoseStandIn = null;
             layer.Standing.Forget();

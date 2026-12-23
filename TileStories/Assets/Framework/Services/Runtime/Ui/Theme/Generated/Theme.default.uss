@@ -490,6 +490,8 @@
     --ts-edge-glow-along: 180px;
     /* U-CL K9b (AT-198): was EdgeIndicatorView's GlowDepth */
     --ts-edge-glow-depth: 26px;
+    /* U-WC2-8b: the Angle glow ellipse's half-depth toward the target (~1 cm; across = --ts-edge-glow-along), §20e */
+    --ts-cmp-edge-glow-toward: 64px;
     /* U-CL K9b (AT-198): was EdgeIndicatorView's MidDepth */
     --ts-edge-mid-depth: 8px;
     /* U-CL K9b (AT-198): was EdgeIndicatorView's ChevronInset */
@@ -1888,6 +1890,7 @@
     --ts-balloon-band-stroke: 1.6px;
     --ts-edge-glow-along: 180px;
     --ts-edge-glow-depth: 26px;
+    --ts-cmp-edge-glow-toward: 64px;
     --ts-edge-mid-depth: 8px;
     --ts-edge-chevron-inset: 6px;
     --ts-edge-plate-rim: 1.5px;

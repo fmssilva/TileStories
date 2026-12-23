@@ -1893,6 +1893,13 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was EdgeIndicatorView''s GlowDepth'
+    - name: --ts-cmp-edge-glow-toward
+      value:
+        value: 64
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-WC2-8b: the Angle glow ellipse''s half-depth toward the target (~1 cm; across = --ts-edge-glow-along), §20e'
     - name: --ts-edge-mid-depth
       value:
         value: 8

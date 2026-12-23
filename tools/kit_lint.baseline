@@ -571,7 +571,6 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: scrollOffset= x2
 Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs: scrollOffset= x2 (hand scroll) | why: not a hand glide: Drive is TsScroll.GlideTo's drive callback (and the snap/period hold); the refill reset to top is the other: U-KIT-SKEL
 
 ## 14 world by hand · world placement outside the world container (U-KIT-GUARD2 snapshot); a reason a line
-Assets/Framework/AppShell/Runtime/AppGlassHost.cs: WorldToScreenPoint( x2 (world by hand) | why: not in U-KIT-AUDIT2: projects the wall's bounds for the glass (reads, places nothing) → the world layer's band: U-WC2
 Assets/Framework/Card/Runtime/ArPlacement/ArPlacementService.cs: transform.localPosition= x2 (world by hand) | why: finding 25: places the AR model by hand → group.Lay: U-WC2
 Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs: transform.localPosition= x2 (world by hand) | why: not in U-KIT-AUDIT2: an offscreen preview stage (render texture), not the wall → U-WC2, or an owner exemption (a question to the Architect)
 Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs: transform.position= x1 (world by hand) | why: not in U-KIT-AUDIT2: an offscreen preview stage (render texture), not the wall → U-WC2, or an owner exemption (a question to the Architect)

@@ -1,6 +1,6 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
 // The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add), a Dock row replaces the Control rows that hold it; the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
-// the world panel settings, one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars) and the way back (ReturnLaid, Return).
+// the world panel settings, one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid, Return), the world's own screen document under every screen document (WorldRoot: one below the lowest, ties by name), the screen obstacles (ScreenObstacles) and a world box on screen (OnScreenPx, the glass).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -276,6 +276,55 @@ namespace TileStories.Wall
             }
             return top != null ? top.rootVisualElement : null;
         }
+
+        public const string WorldDocumentName = "WorldAidsDocument";
+        private UIDocument _worldDoc;
+
+        public VisualElement WorldRoot()
+        {
+            UIDocument low = null;
+            foreach (var doc in FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
+            {
+                if (doc == null || doc == _worldDoc || doc.panelSettings == null || doc.panelSettings.renderMode != PanelRenderMode.ScreenSpaceOverlay || doc.panelSettings.targetTexture != null) continue;
+                if (doc.rootVisualElement == null || doc.rootVisualElement.panel == null) continue;
+                if (low == null || doc.sortingOrder < low.sortingOrder || doc.sortingOrder == low.sortingOrder && string.CompareOrdinal(doc.name, low.name) < 0) low = doc;
+            }
+            if (low == null) return _worldDoc != null ? _worldDoc.rootVisualElement : null;
+            if (_worldDoc == null)
+            {
+                var go = new GameObject(WorldDocumentName);
+                go.transform.SetParent(transform, false);
+                go.SetActive(false);
+                _worldDoc = go.AddComponent<UIDocument>();
+                _worldDoc.panelSettings = low.panelSettings;
+                _worldDoc.sortingOrder = low.sortingOrder - 1;
+                go.SetActive(true);
+                var root = _worldDoc.rootVisualElement;
+                root.pickingMode = PickingMode.Ignore;
+                root.StretchToParentSize();
+            }
+            else if (_worldDoc.sortingOrder >= low.sortingOrder) _worldDoc.sortingOrder = low.sortingOrder - 1;
+            ThemeController.Apply(_worldDoc.rootVisualElement);
+            return _worldDoc.rootVisualElement;
+        }
+
+        public List<Rect> ScreenObstacles()
+        {
+            var o = new List<Rect>();
+            foreach (var role in new[] { WorldRow.Top, WorldRow.Bar, WorldRow.Dock, WorldRow.Side })
+                foreach (var r in Rows(role)) o.Add(new Rect((float)r.L, (float)r.T, (float)r.W, (float)r.H));
+            if (_azu != null && _azu.Seen && _azu.Box.W > 0) o.Add(new Rect((float)_azu.Box.X, (float)_azu.Box.Y, (float)_azu.Box.W, (float)_azu.Box.H));
+            return o;
+        }
+
+        public static Rect OnScreenPx(Camera cam, Bounds box)
+        {
+            if (cam == null) return default;
+            Vector3 lo = cam.WorldToScreenPoint(box.min), hi = cam.WorldToScreenPoint(box.max);
+            return Rect.MinMaxRect(lo.x, lo.y, hi.x, hi.y);
+        }
+
+        public static Vector2 OnScreenPx(Camera cam, Vector3 at) => cam != null ? (Vector2)cam.WorldToScreenPoint(at) : default;
 
         internal void Join(WallPanelView panel)
         {

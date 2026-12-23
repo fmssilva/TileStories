@@ -541,7 +541,7 @@ namespace TileStories.Editor
                     "How much it grows or shrinks as the visitor walks after it opened: 0 stays the same on the screen, 100 behaves like a real object on the wall.");
                 cell.follow = WorldCell.IsSet(followPct) ? followPct / 100 : WorldCell.Empty;
                 cell.pinch_max = Inherit.Number("Pinch, at most (% of the short side)", cell.pinch_max, (float)(at.PinchMax?.Value ?? 0), from(c => WorldCell.IsSet(c.pinch_max)),
-                    20, 100, 5, "How big the visitor's pinch can make it. At most above applies to its own size only, so the camera's zoom keeps some wall.");
+                    20, 100, 5, "How big the visitor's pinch can make it. At most above applies to its own size only.");
             }
             if (withHide)
             {

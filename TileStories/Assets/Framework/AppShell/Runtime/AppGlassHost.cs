@@ -1,4 +1,5 @@
-// The app's glass world (U-CL-PROP-MEDIA): one hidden TsGlassSource under every screen, fed the flat wall's photo where it lies on screen, so each n1 face blurs the wall behind it; the live AR feed is round U-AR-BLUR.
+// The app's glass world: one hidden glass source under every screen.
+// U-CL-PROP-MEDIA: the TsGlassSource is fed the flat wall's photo where it lies on screen (WorldLayer.OnScreenPx), so each n1 face blurs the wall behind it; the live AR feed is round U-AR-BLUR.
 using System.Diagnostics;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -47,10 +48,9 @@ namespace TileStories.AppShell
                 Source.Clear();
                 return;
             }
-            var b = photo.bounds;
-            Vector3 lo = cam.WorldToScreenPoint(b.min), hi = cam.WorldToScreenPoint(b.max);
-            float rw = Mathf.Max(1f, hi.x - lo.x), rh = Mathf.Max(1f, hi.y - lo.y);
-            var place = new Vector4(Screen.width / rw, Screen.height / rh, -lo.x / rw, -lo.y / rh);
+            var seen = WorldLayer.OnScreenPx(cam, photo.bounds);
+            float rw = Mathf.Max(1f, seen.width), rh = Mathf.Max(1f, seen.height);
+            var place = new Vector4(Screen.width / rw, Screen.height / rh, -seen.xMin / rw, -seen.yMin / rh);
             var grade = new Vector4(photo.color.r, 1f, 1f, 0f);
             var world = photo.sprite.texture;
             if (world == _world && place == _place && grade == _grade && Source.HasWorld) return;

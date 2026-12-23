@@ -1,4 +1,6 @@
-// Guiding to the place: the stages by distance, the edge the line leaves by, the squeeze and the lights
+// Guiding to the place: stages, edges, squeeze, lights and the true angle.
+// EdgeGuideRule on a 390 x 844 pt phone, 1 pt per cm unless said: distance off the screen, the stage between the levels' pair, the look rule,
+// the first crossing on four edges, the squeeze and the blink; U-WC2-8b: one bearing per octant and behind, the corner zone, from the free area's centre.
 using NUnit.Framework;
 using TileStories.Data;
 using TileStories.Services;
@@ -6,9 +8,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // EdgeGuideRule (D3, AT-24/27/34..43; plan WC: WC-U2) on a phone's screen (390 x 844 pt), 1 pt per cm on the wall unless said: the
-    // place's distance off the screen in metres, the stage between Squeezed from and Bursts at (the levels' pair), the look rule's
-    // states over it, the first crossing with the screen's rectangle on the four edges, the squeeze and the blink
     [Category("Wall")]
     public class WallEdgeGuideRuleTests
     {
@@ -54,7 +53,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual((EdgeSide.Right, W, 422.0), EdgeGuideRule.Exit(Middle, new ScreenPoint(600, 422), W, H));
             Assert.AreEqual((EdgeSide.Top, 195.0, 0.0), EdgeGuideRule.Exit(Middle, new ScreenPoint(195, -300), W, H), "the phone down: the top edge");
             Assert.AreEqual((EdgeSide.Bottom, 195.0, H), EdgeGuideRule.Exit(Middle, new ScreenPoint(195, 1200), W, H));
-            // - off a corner: the edge the line crosses first (left at 0.661 of the way, before the top at 0.808), at the line's height
             var (side, x, y) = EdgeGuideRule.Exit(Middle, new ScreenPoint(-100, -100), W, H);
             Assert.AreEqual(EdgeSide.Left, side);
             Assert.AreEqual(0, x, 1e-9);
@@ -117,7 +115,6 @@ namespace TileStories.Editor.Tests
             Assert.Greater(EdgeGuideRule.PlateAlpha(EdgeStage.Burst), EdgeGuideRule.ChevronAlpha(EdgeStage.Burst, 0.6), "at the blink's low the plate stays");
         }
 
-        // ---- the chosen place at Half (DC-80, DC-87, DC-88) ----
 
         [Test]
         public void TheScreenAboveTheCard_IsTheCamerasAreaAboveAHalfCard()
@@ -135,22 +132,132 @@ namespace TileStories.Editor.Tests
             var seen = EdgeGuideRule.Always(new ScreenPoint(200, 300), W, Above);
             Assert.AreEqual(EdgeStage.InView, seen.Stage);
             Assert.AreEqual(EdgeSide.None, seen.Side);
-            // - just off the right edge (a few cm, where the panel's guide would still be soft): lit at once
             var right = EdgeGuideRule.Always(new ScreenPoint(W + 5, 250), W, Above);
             Assert.AreEqual((EdgeStage.Squeeze, EdgeSide.Right), (right.Stage, right.Side), "always the glow and the blinking chevron");
             Assert.AreEqual(1, EdgeGuideRule.PlateAlpha(right.Stage));
             Assert.AreEqual(1, EdgeGuideRule.GlowAlpha(right.Stage, true, 0.6), "glass: the glow fixed");
             Assert.AreEqual(1, EdgeGuideRule.Squash(right), "no panel pressed: no squash");
             Assert.AreEqual(W, right.X, 1e-9);
-            // - under the Half card: on the screen, below the camera's area = off by the bottom edge, the chevron pointing down
             var under = EdgeGuideRule.Always(new ScreenPoint(195, 700), W, Above);
             Assert.AreEqual((EdgeStage.Squeeze, EdgeSide.Bottom), (under.Stage, under.Side));
             Assert.AreEqual(Above, under.Y, 1e-9, "the chevron at the card's top edge");
             Assert.AreEqual(90, EdgeGuideRule.ChevronDeg(under.Side), "pointing down");
-            // - behind the camera (projected mirrored): turn the other way
             var behind = EdgeGuideRule.Always(new ScreenPoint(300, 250, behind: true), W, Above);
             Assert.AreEqual(EdgeSide.Left, behind.Side, "seen on the right while behind: the place is to the left");
             Assert.AreEqual(EdgeSide.Bottom, EdgeGuideRule.Always(new ScreenPoint(W / 2, Above / 2, behind: true), W, Above).Side, "right behind: turn round");
+        }
+        private static readonly ScreenRect Free = new(0, 120, 390, 560);
+
+        [Test]
+        public void OneBearingPerOctant_TheTrueAngle_FromTheFreeAreasCentre()
+        {
+            double cx = Free.L + Free.W / 2, cy = Free.T + Free.H / 2;
+            var seen = new System.Collections.Generic.HashSet<(EdgeSide, EdgeSide)>();
+            for (int k = 0; k < 8; k++)
+            {
+                double deg = 45 * k + 10;
+                var p = new ScreenPoint(cx + 2000 * System.Math.Cos(deg * System.Math.PI / 180), cy + 2000 * System.Math.Sin(deg * System.Math.PI / 180));
+                var b = EdgeGuideRule.Bearing(p, Free);
+                Assert.AreEqual(deg, b.Deg, 1e-6, "octant " + k + ": the true angle, never a side's");
+                Assert.IsTrue(b.Off, "off the area");
+                Assert.IsTrue(b.X >= Free.L - 1e-6 && b.X <= Free.Right + 1e-6 && b.Y >= Free.T - 1e-6 && b.Y <= Free.Bottom + 1e-6, "the exit on the free area's edge");
+                Assert.AreEqual(System.Math.Atan2(b.Y - cy, b.X - cx) * 180 / System.Math.PI, deg > 180 ? deg - 360 : deg, 1e-6, "the exit on the line from the free area's centre");
+                seen.Add((b.Side, b.Corner));
+            }
+            Assert.GreaterOrEqual(seen.Count, 6, "the octants land on different sides and corners");
+            var up = EdgeGuideRule.Bearing(new ScreenPoint(cx, -500), Free);
+            Assert.AreEqual((270.0, EdgeSide.Top, EdgeSide.None), (up.Deg, up.Side, up.Corner), "straight up: the top's middle");
+            Assert.AreEqual(Free.T, up.Y, 1e-9, "the free area's top, not the screen's");
+            var down = EdgeGuideRule.Bearing(new ScreenPoint(cx, 2000), Free);
+            Assert.AreEqual((90.0, EdgeSide.Bottom), (down.Deg, down.Side));
+            Assert.AreEqual(Free.Bottom, down.Y, 1e-9, "above the nav bar / dock");
+            Assert.IsFalse(EdgeGuideRule.Bearing(new ScreenPoint(cx + 10, cy), Free).Off, "in the free area: no edge");
+            Assert.IsTrue(EdgeGuideRule.Bearing(new ScreenPoint(cx, 60), Free).Off, "under the search (above the free area's top): off, on the screen or not");
+        }
+
+        [Test]
+        public void Behind_OneRule_TheMirrorThroughTheCentre_PushedOff()
+        {
+            double cx = Free.L + Free.W / 2, cy = Free.T + Free.H / 2;
+            var behindRight = EdgeGuideRule.Bearing(new ScreenPoint(cx + 100, cy, behind: true), Free);
+            Assert.AreEqual(EdgeSide.Left, behindRight.Side, "seen on the right while behind: turn left");
+            Assert.AreEqual(180, behindRight.Deg, 1e-6);
+            var behindIn = EdgeGuideRule.Bearing(new ScreenPoint(cx + 20, cy + 10, behind: true), Free);
+            Assert.IsTrue(behindIn.Off, "behind is never in view, even mirrored into the middle");
+            var dead = EdgeGuideRule.Bearing(new ScreenPoint(cx, cy, behind: true), Free);
+            Assert.AreEqual((EdgeSide.Bottom, 90.0), (dead.Side, dead.Deg), "right behind: turn round, the bottom");
+            var t = EdgeGuideRule.Toward(new ScreenPoint(cx + 100, cy, behind: true), Free);
+            Assert.IsFalse(t.Behind);
+            Assert.Less(t.X, Free.L, "pushed off the area");
+            Assert.AreEqual(EdgeGuideRule.Always(new ScreenPoint(300, 250, behind: true), W, 506).Side, EdgeSide.Left, "Always reads the same rule");
+        }
+
+        [Test]
+        public void TheCornerZone_FifteenPercentOfASidesEnd_RestsThePieceInTheCorner()
+        {
+            double share = EdgeGuideRule.CornerShare;
+            Assert.AreEqual(0.15, share, 1e-9);
+            Assert.AreEqual(EdgeSide.Right, EdgeGuideRule.CornerOf(EdgeSide.Top, Free.Right - 0.14 * Free.W, Free.T, Free), "14 % from the end: the corner");
+            Assert.AreEqual(EdgeSide.None, EdgeGuideRule.CornerOf(EdgeSide.Top, Free.Right - 0.16 * Free.W, Free.T, Free), "16 %: the side");
+            Assert.AreEqual(EdgeSide.Top, EdgeGuideRule.CornerOf(EdgeSide.Left, Free.L, Free.T + 0.10 * Free.H, Free));
+            Assert.AreEqual(EdgeSide.Bottom, EdgeGuideRule.CornerOf(EdgeSide.Right, Free.Right, Free.Bottom - 0.05 * Free.H, Free));
+            double cx = Free.L + Free.W / 2, cy = Free.T + Free.H / 2;
+            var diag = EdgeGuideRule.Bearing(new ScreenPoint(cx + 3000, cy - 3000 * Free.H / Free.W), Free);
+            Assert.AreNotEqual(EdgeSide.None, diag.Corner, "the diagonal: a corner");
+            var rest = SnapAidRule.Rest(diag.Side, EdgeGuideRule.Along(diag, Free), 120, 80, Free);
+            Assert.AreEqual(Free.Right, rest.Right, 1e-6, "in the corner: at the right");
+            Assert.AreEqual(Free.T, rest.T, 1e-6, "and at the top");
+            var mid = EdgeGuideRule.Bearing(new ScreenPoint(cx, -500), Free);
+            var midRest = SnapAidRule.Rest(mid.Side, EdgeGuideRule.Along(mid, Free), 120, 80, Free);
+            Assert.AreEqual(cx, midRest.L + midRest.W / 2, 1e-6, "outside the zone: centred on the exit");
+        }
+
+        [Test]
+        public void TheExit_OnAFreeArea_NotTheScreen()
+        {
+            var (side, x, y) = EdgeGuideRule.Exit(new ScreenPoint(195, 400), new ScreenPoint(195, 2000), Free);
+            Assert.AreEqual((EdgeSide.Bottom, 195.0, Free.Bottom), (side, x, y));
+            Assert.AreEqual(EdgeSide.Left, EdgeGuideRule.Exit(new ScreenPoint(195, 400), new ScreenPoint(-50, 400), new ScreenRect(40, 120, 300, 560)).Side);
+            Assert.AreEqual(40, EdgeGuideRule.Exit(new ScreenPoint(195, 400), new ScreenPoint(-50, 400), new ScreenRect(40, 120, 300, 560)).X, 1e-9, "the area's left, not the screen's 0");
+        }
+
+        [Test]
+        public void NotFinite_BehindStraightDown_AndNoAreaNoBearing()
+        {
+            foreach (var bad in new[] { double.NaN, double.PositiveInfinity, double.NegativeInfinity })
+            {
+                var b = EdgeGuideRule.Bearing(new ScreenPoint(bad, 300), Free);
+                Assert.AreEqual((EdgeSide.Bottom, 90.0), (b.Side, b.Deg), "a place with no screen point: behind, straight down");
+                Assert.IsTrue(double.IsFinite(b.X) && double.IsFinite(b.Y), "the exit is a real point");
+                var c = EdgeGuideRule.Bearing(new ScreenPoint(100, bad, behind: true), Free);
+                Assert.AreEqual((EdgeSide.Bottom, 90.0), (c.Side, c.Deg));
+            }
+            Assert.IsFalse(EdgeGuideRule.Bearing(new ScreenPoint(5000, 300), new ScreenRect(0, 0, 0, 500)).Off, "no width: no bearing");
+            Assert.IsFalse(EdgeGuideRule.Bearing(new ScreenPoint(5000, 300), new ScreenRect(0, 0, 390, 0)).Off, "no height: no bearing");
+            Assert.IsFalse(EdgeGuideRule.Bearing(new ScreenPoint(5000, 300), new ScreenRect(double.NaN, 0, 390, 500)).Off, "a broken area: no bearing");
+        }
+
+        [Test]
+        public void TheOctantBoundaries_ExactDegrees_TheSideTheRayMeetsFirst()
+        {
+            double cx = Free.L + Free.W / 2, cy = Free.T + Free.H / 2, hw = Free.W / 2, hh = Free.H / 2;
+            var axis = new[] { (0, EdgeSide.Right), (90, EdgeSide.Bottom), (180, EdgeSide.Left), (270, EdgeSide.Top) };
+            foreach (var (deg, side) in axis)
+            {
+                double r = deg * System.Math.PI / 180;
+                var b = EdgeGuideRule.Bearing(new ScreenPoint(cx + 3000 * System.Math.Cos(r), cy + 3000 * System.Math.Sin(r)), Free);
+                Assert.AreEqual(deg, b.Deg, 1e-9, $"{deg}");
+                Assert.AreEqual((side, EdgeSide.None), (b.Side, b.Corner), $"{deg}: the middle of the side");
+            }
+            foreach (var deg in new[] { 45, 135, 225, 315 })
+            {
+                double r = deg * System.Math.PI / 180, dx = System.Math.Cos(r), dy = System.Math.Sin(r);
+                var b = EdgeGuideRule.Bearing(new ScreenPoint(cx + 3000 * dx, cy + 3000 * dy), Free);
+                Assert.AreEqual(deg, b.Deg, 1e-9, $"{deg}");
+                var side = System.Math.Abs(dx) * hh >= System.Math.Abs(dy) * hw ? (dx > 0 ? EdgeSide.Right : EdgeSide.Left) : (dy > 0 ? EdgeSide.Bottom : EdgeSide.Top);
+                Assert.AreEqual(side, b.Side, $"{deg}: the side the ray meets first");
+                Assert.AreEqual(System.Math.Atan2(b.Y - cy, b.X - cx) * 180 / System.Math.PI, deg > 180 ? deg - 360 : deg, 1e-6, $"{deg}: the exit on the ray");
+            }
         }
     }
 }

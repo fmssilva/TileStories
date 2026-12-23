@@ -1,6 +1,6 @@
 // Placing a piece on the real wall, by a real drag.
 // The LivingRoom flat wall, phone portrait: a piece laid on the place by group.Lay (WorldStatesDemo.Lay, the same call the Editor's ▶ makes), carried by a real finger (the Input System touchscreen).
-// The drop ends with the piece's first corner outside its spot at ~40 % overlap, so a «first corner inside» rule fails it. U-WC2-8a: drag out and soft re-snap, the bar's fold. Prints: states, off screen, re-snap in the 4 looks (TestEvidence/Wall).
+// The drop ends with the piece's first corner outside its spot at ~40 % overlap, so a «first corner inside» rule fails it. U-WC2-8a: drag out and soft re-snap, the bar's fold. U-WC2-8b: the true angle on the free area (WorldStatesDemo.Toward). The walk chevron and a real bar tap under the screen documents. Prints: states, off screen, angles, re-snap in the 4 looks, Azu beside a bottom block.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -176,9 +176,202 @@ namespace TileStories.Tests
             Assert.AreEqual(PlacingAidsView.PhoneIcon, edge.Icon, "with the phone icon");
             Assert.AreEqual(DisplayStyle.Flex, edge.IconDisc.style.display.value, "the phone disc shows");
             Assert.Greater(edge.GlowAlpha, 0f, "the edge glow");
-            bool across = edge.Side == EdgeSide.Left || edge.Side == EdgeSide.Right;
-            Assert.AreEqual(across ? r.center.y : r.center.x, across ? edge.ChevronAt.y : edge.ChevronAt.x, 1f, "glued to the piece's edge, not the screen's middle");
+            Assert.IsTrue(edge.Angle, "the phone chevron at the true angle (U-WC2-8b)");
+            Assert.Less(OffLine(edge.IconAt, edge.ChevronAt, edge.Deg), 1f, "the phone disc and the chevron on one line (one block)");
+            Assert.Less(Vector2.Distance(edge.IconAt, r.center), Mathf.Max(r.width, r.height), "glued to the piece");
             Assert.IsFalse(piece.Showing.Outline, "no outline while its spot is off screen");
+        }
+
+        private static float OffLine(Vector2 p, Vector2 from, float deg)
+        {
+            var d = EdgeIndicatorView.Direction(deg);
+            var v = p - from;
+            return Mathf.Abs(v.x * d.y - v.y * d.x);
+        }
+
+        private static Rect Box(Vector2 c, float d) => new(c.x - d / 2f, c.y - d / 2f, d, d);
+
+        private static bool Meets(Rect a, ScreenRect b) => a.xMin < b.Right && a.xMax > b.L && a.yMin < b.Bottom && a.yMax > b.T;
+
+        private static readonly float[] Angles = { 0f, 45f, 90f, 135f, 180f, 225f, 270f, 315f };
+
+        private void CheckAngle(WorldPiece piece, string what)
+        {
+            var layer = WorldLayer.Of(Session);
+            Assert.AreEqual(PlacingStep.Guide, piece.Step, what + ": its spot off the free area");
+            Assert.IsTrue(piece.Bearing.Off, what);
+            var area = piece.Area;
+            var spot = SpotRect(piece).center;
+            float want = Mathf.Repeat(Mathf.Atan2(spot.y - area.center.y, spot.x - area.center.x) * Mathf.Rad2Deg, 360f);
+            Assert.Less(Mathf.Abs(Mathf.DeltaAngle(want, (float)piece.Bearing.Deg)), 1f, what + ": the true angle from the free area's centre (" + want + " vs " + piece.Bearing.Deg + ")");
+            var edge = piece.View.Edge;
+            Assert.AreEqual((float)piece.Bearing.Deg, edge.Deg, 0.01f, what + ": the chevron turned to it");
+            Assert.AreEqual(edge.ChevronAt, edge.GlowCentre, what + ": the ellipse centred on the chevron");
+            Assert.Greater(edge.GlowAlpha, 0f, what + ": the glow lit");
+            Assert.Less(OffLine(edge.IconAt, edge.ChevronAt, edge.Deg), 1f, what + ": the phone disc behind the chevron on the same line (one block)");
+            float d = edge.ChevronSize * 1.4f;
+            var chevron = Box(edge.ChevronAt, d);
+            Assert.IsTrue(chevron.xMin >= area.xMin - 0.5f && chevron.xMax <= area.xMax + 0.5f && chevron.yMin >= area.yMin - 0.5f && chevron.yMax <= area.yMax + 0.5f,
+                what + ": the chevron inside the free area " + area + ", at " + chevron);
+            foreach (var role in new[] { WorldRow.Top, WorldRow.Bar, WorldRow.Dock, WorldRow.Side })
+                foreach (var r in layer.Rows(role))
+                {
+                    Assert.IsFalse(Meets(chevron, r), what + ": the chevron never under the " + role + " row");
+                    Assert.IsFalse(Meets(Box(edge.IconAt, d), r), what + ": the phone disc never under the " + role + " row");
+                }
+            var disc = Box(edge.IconAt, d);
+            Assert.IsTrue(Within(disc, area), what + ": the phone disc inside the free area " + area + ", at " + disc);
+            if (layer.Azu.Seen && layer.Azu.Box.W > 0)
+            {
+                var azu = new ScreenRect(layer.Azu.Box.X, layer.Azu.Box.Y, layer.Azu.Box.W, layer.Azu.Box.H);
+                Assert.IsFalse(Meets(chevron, azu), what + ": never under Azu");
+                Assert.IsFalse(Meets(disc, azu), what + ": the phone disc never under Azu");
+            }
+            Assert.AreEqual(area, edge.GlowBox, what + ": the ellipse's clip is the free area");
+            Assert.AreEqual(Overflow.Hidden, edge.GlowClip.style.overflow.value, what + ": the ellipse clipped to it");
+            Assert.IsTrue(Within(edge.GlowClip.worldBound, area), what + ": the ellipse within the band, never under the dock or nav: " + edge.GlowClip.worldBound);
+            if (piece.View.BarBox is Rect bar)
+            {
+                Assert.IsFalse(chevron.Overlaps(bar), what + ": the chevron never over its own piece's bar " + bar);
+                Assert.IsFalse(disc.Overlaps(bar), what + ": the phone disc never over its own piece's bar " + bar);
+            }
+        }
+
+        private static bool Within(Rect r, Rect area) =>
+            r.xMin >= area.xMin - 0.5f && r.xMax <= area.xMax + 0.5f && r.yMin >= area.yMin - 0.5f && r.yMax <= area.yMax + 0.5f;
+
+        [UnityTest]
+        public IEnumerator OffAtEveryAngle_TheChevronAtTheTrueAngle_OneBlock_OnTheFreeArea_DockAndSearchOpen()
+        {
+            yield return Stage(new Vector2(0.5f, 0.4f));
+            var layer = WorldLayer.Of(Session);
+            Assert.Greater(layer.Rows(WorldRow.Top).Count, 0, "precondition: the search row registered");
+            var sides = new HashSet<(EdgeSide, EdgeSide)>();
+            foreach (float deg in Angles)
+            {
+                var laid = WorldStatesDemo.Toward(Session, deg, dock: true);
+                Assert.IsNotNull(laid, "the demo lays it");
+                yield return Frames(10);
+                Assert.Greater(layer.Rows(WorldRow.Dock).Count, 0, "the dock open");
+                CheckAngle(laid[0], "toward " + deg);
+                Assert.Less(layer.Rows(WorldRow.Dock)[0].T, layer.Rows(WorldRow.Bar).Count > 0 ? layer.Rows(WorldRow.Bar)[0].T + 1 : 99999, "the dock above the nav bar");
+                Assert.LessOrEqual(laid[0].Area.yMax, (float)layer.Rows(WorldRow.Dock)[0].T, "the free area ends above the dock");
+                sides.Add((laid[0].Bearing.Side, laid[0].Bearing.Corner));
+            }
+            Assert.GreaterOrEqual(sides.Count, 4, "the angles land on different edges and corners: " + string.Join(", ", sides));
+        }
+
+        [UnityTest]
+        public IEnumerator FlatWall_PanFar_TheChevronAtTheTrueAngle()
+        {
+            yield return Stage(new Vector2(1.6f, 0.4f));
+            var piece = WorldStatesDemo.Lay(Session, WorldLayer.Of(Session).Place(Place), Place, false);
+            yield return Frames(8);
+            CheckAngle(piece, "the flat wall panned far");
+        }
+
+        [UnityTest]
+        public IEnumerator TheWalkChevron_InsideTheFreeArea_ClearOfTheRows()
+        {
+            yield return Stage(new Vector2(0.5f, 0.4f));
+            var layer = WorldLayer.Of(Session);
+            foreach (float deg in new[] { 0f, 90f, 180f })
+            {
+                var laid = WorldStatesDemo.Toward(Session, deg, dock: true, walk: StandingHint.Left);
+                Assert.IsNotNull(laid, "the demo lays it");
+                var piece = laid[0];
+                var walk = piece.View.Walk;
+                float t = Time.realtimeSinceStartup;
+                while (walk.Side == EdgeSide.None && Time.realtimeSinceStartup - t < 5f) yield return null;
+                yield return Frames(3);
+                string what = "toward " + deg + ", walk " + walk.Side;
+                Assert.AreNotEqual(EdgeSide.None, walk.Side, what + ": the person chevron shows");
+                CheckAngle(piece, what);
+                var area = piece.Area;
+                float d = walk.ChevronSize * 1.4f;
+                var wc = Box(walk.ChevronAt, d);
+                var wi = Box(walk.IconAt, d);
+                Assert.IsTrue(Within(wc, area) && Within(wi, area), what + ": the person chevron and its disc inside the free area " + area + ": " + wc + " / " + wi);
+                foreach (var o in layer.ScreenObstacles())
+                {
+                    Assert.IsFalse(wc.Overlaps(o), what + ": the person chevron clear of " + o);
+                    Assert.IsFalse(wi.Overlaps(o), what + ": its disc clear of " + o);
+                }
+                var edge = piece.View.Edge;
+                Assert.IsFalse(wc.Overlaps(Box(edge.ChevronAt, d)) || wi.Overlaps(Box(edge.IconAt, d)), what + ": never over the phone block");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator Prints_AzuBesideABottomBlock()
+        {
+            yield return Stage(new Vector2(0.5f, 0.4f));
+            var layer = WorldLayer.Of(Session);
+            var laid = WorldStatesDemo.Toward(Session, 90f);
+            yield return Frames(10);
+            Assert.IsTrue(layer.Azu.Seen && layer.Azu.Box.W > 0, "precondition: Azu on the screen");
+            CheckAngle(laid[0], "toward 90 beside Azu");
+            yield return Shot("azu_bottom_90_premium_light", 0.6f);
+        }
+
+        [UnityTest]
+        public IEnumerator TwoPieces_OnTheirOwnEdges_NeverOverEachOther()
+        {
+            yield return Stage(new Vector2(0.5f, 0.4f));
+            var laid = WorldStatesDemo.Toward(Session, 0f, two: true);
+            Assert.AreEqual(2, laid.Count, "precondition: two gallery pieces");
+            yield return Frames(12);
+            var guided = laid.Where(p => p != null && p.Step == PlacingStep.Guide).ToList();
+            Assert.Greater(guided.Count, 0, "at least one off the free area");
+            var a = laid[0].SeenRect;
+            var b = laid[1].SeenRect;
+            Assert.IsFalse(a.Overlaps(b), "the two pieces never over each other: " + a + " / " + b);
+            foreach (var p in guided)
+            {
+                CheckAngle(p, p.Item.Id);
+                var other = p == laid[0] ? b : a;
+                Assert.IsFalse(Box(p.View.Edge.ChevronAt, p.View.Edge.ChevronSize * 1.4f).Overlaps(other), p.Item.Id + ": its chevron never over the other piece");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator PointersOff_NoChevronNoGlow()
+        {
+            yield return Stage(new Vector2(0.5f, 0.4f));
+            AppSettings.Service.Set(WallRegistrations.Pointers, false);
+            try
+            {
+                var laid = WorldStatesDemo.Toward(Session, 0f);
+                yield return Frames(8);
+                var edge = laid[0].View.Edge;
+                Assert.AreEqual(EdgeSide.None, edge.Side, "wall.pointers off: no chevron");
+                Assert.AreEqual(0f, edge.ChevronAlpha);
+                Assert.AreEqual(0f, edge.GlowAlpha, "and no glow");
+                AppSettings.Service.Set(WallRegistrations.Pointers, true);
+                yield return Frames(4);
+                Assert.AreNotEqual(EdgeSide.None, edge.Side, "on again: the chevron back");
+            }
+            finally
+            {
+                AppSettings.Service.Set(WallRegistrations.Pointers, "");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator Prints_Angles_FourLooks()
+        {
+            foreach (var (theme, mode) in Looks)
+            {
+                ThemeController.SetTheme(theme);
+                ThemeController.SetMode(mode);
+                yield return Stage(new Vector2(0.5f, 0.4f));
+                foreach (float deg in Angles)
+                {
+                    WorldStatesDemo.Toward(Session, deg, dock: deg >= 180f);
+                    yield return Shot("angle_" + (int)deg + "_" + theme + "_" + mode, 0.6f);
+                }
+                WorldStatesDemo.Reset(Session);
+            }
         }
 
         private IEnumerator LaySnapped(List<object> into)
@@ -278,6 +471,34 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(tab.worldBound.yMin, piece.SeenRect.yMax - 1f, "at its base");
             yield return Finger(Px(tab.worldBound.center));
             Assert.IsTrue(piece.BarOpen, "a tap on the tab reopens the bar");
+        }
+
+        [UnityTest]
+        public IEnumerator ARealTapOnThePiecesBar_Works_WithTheCardAndSearchDocumentsAbove()
+        {
+            var got = new List<object>();
+            yield return LaySnapped(got);
+            var piece = (WorldPiece)got[0];
+            piece.OpenBar();
+            yield return Frames(4);
+            var layer = WorldLayer.Of(Session);
+            var aids = layer.GetComponentsInChildren<UIDocument>(true).FirstOrDefault(d => d.name == WorldLayer.WorldDocumentName);
+            Assert.IsNotNull(aids, "the world's own document");
+            Assert.AreSame(aids.rootVisualElement, piece.View.Host.parent, "the piece's aids live in it");
+            var above = Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None)
+                .Where(d => d != aids && d.rootVisualElement?.panel != null && d.panelSettings == aids.panelSettings && d.sortingOrder > aids.sortingOrder).ToList();
+            Assert.GreaterOrEqual(above.Count, 2, "the card's and the search's documents above it: " + string.Join(", ", above.Select(d => d.name + ":" + d.sortingOrder)));
+            Assert.IsFalse(Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None).Any(d => d != aids && d.panelSettings == aids.panelSettings && d.sortingOrder <= aids.sortingOrder), "every other screen document above it");
+            Assert.AreEqual(layer.WorldRoot(), layer.WorldRoot(), "one root, every call");
+            var button = piece.Commands.Item[0];
+            int taps = 0;
+            button.RegisterCallback<ClickEvent>(_ => taps++, TrickleDown.TrickleDown);
+            var at = button.worldBound.center;
+            var picked = button.panel.Pick(at);
+            Assert.IsTrue(picked == button || button.Contains(picked), "nothing above picks where it is empty: " + picked?.name);
+            yield return Finger(Px(at));
+            yield return Frames(2);
+            Assert.AreEqual(1, taps, "a real tap reaches the bar's button");
         }
 
         [UnityTest]
@@ -393,7 +614,7 @@ namespace TileStories.Tests
             var a = WorldStatesDemo.Lay(Session, layer.Place(Place), Place, false, new Rect(40, 140, 120, 80));
             yield return Frames(10);
             Assert.AreNotEqual(EdgeSide.None, a.RestSide, "a guided");
-            Vector2 chevronA = a.View.Edge.ChevronAt;
+            var sideA = a.RestSide;
             Assert.Less(Vector2.Distance(a.View.Edge.IconAt, a.SeenRect.center), Mathf.Max(a.SeenRect.width, a.SeenRect.height), "a's phone on a");
             yield return Shot("WorldPlacing_off_two_a");
             var b = WorldStatesDemo.Lay(Session, layer.Place(Place), Place, false, new Rect(230, 520, 120, 80));
@@ -403,7 +624,7 @@ namespace TileStories.Tests
             Assert.IsTrue(a == null, "the first flew back");
             yield return Frames(4);
             Assert.AreNotEqual(EdgeSide.None, b.RestSide, "b guided");
-            Assert.Greater(Vector2.Distance(chevronA, b.View.Edge.ChevronAt), 40f, "each chevron at its own piece: b's rests where b came from");
+            Assert.AreEqual(sideA, b.RestSide, "the same spot, the same edge: the rest comes from the free area's centre, never from the dock a piece left (U-WC2-8b)");
             Assert.Less(Vector2.Distance(b.View.Edge.IconAt, b.SeenRect.center), Mathf.Max(b.SeenRect.width, b.SeenRect.height), "b's phone on b");
             yield return Shot("WorldPlacing_off_two_b");
         }
