@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>WC2d · Mexer nas peças em 3D, onde estar, onde está a parede, a parede perdida e várias peças</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1240px;margin:0 auto;padding:24px}
+h1{font-size:27px;margin:20px 0 4px}h2{margin:34px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px;font-size:21px}h3{margin:18px 0 6px;font-size:16px}
+.lead{color:#5a5246}
+.strip{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0;width:186px}figure img{width:186px;border-radius:12px;display:block;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+figcaption{font-size:12.5px;color:#3e382f;margin-top:4px;line-height:1.3}
+.rec{display:inline-block;background:#1f6f43;color:#fff;font:700 11px/1 system-ui;padding:3px 6px;border-radius:5px;margin-right:4px;vertical-align:1px}
+.new{display:inline-block;background:#b5651d;color:#fff;font:700 11px/1 system-ui;padding:3px 6px;border-radius:5px;vertical-align:1px}
+.dec li{margin:3px 0}
+ul{margin:6px 0 6px 20px;padding:0}
+.tree{font:13px/1.5 Consolas,monospace;white-space:pre;background:#fff;border-radius:10px;padding:12px 14px;overflow:auto}
+.tree .n{color:#1f6f43;font-weight:700}.tree .c{color:#b5651d;font-weight:700}.tree .x{color:#a11;text-decoration:line-through}
+.why{color:#6b6255;font-size:13px}
+</style>
+</head><body><main>
+<h1>WC2d · Mexer nas peças em 3D, onde estar, onde está a parede, a parede perdida e várias peças</h1>
+<p class="lead">Os pontos que reabriste a 23 Dez (§20d). Cada um com a versão recomendada primeiro, depois as opções. Telemóvel ao alto, Premium claro (o aspeto fino fica para as folhas do Unity, U-WC2-7). ~9 min. As 6 dimensões e as rondas: <code>TestEvidence/rounds/U-WC2-STUDY4/study.md</code>. <span class="new">novo</span> = opção ou peça nova; as etiquetas pequenas nas imagens são legendas da maqueta, não da app.</p>
+
+<h2>1 · Mexer numa peça em 3D · Versão recomendada</h2>
+<ul>
+<li><b>Gestos sempre ligados, sem modo:</b> 1 dedo = mover ao longo da parede (encaixada ou a flutuar; à frente da parede move-se no plano paralelo) · <b>pinça = tamanho</b> 0,25×–4×, ímanes a 1× e a «cabe no sítio» · <b>2 dedos a arrastar = inclinar</b> (a tua proposta: roda à volta da reta perpendicular ao arrasto, pelo centro), <b>1 cm ≈ 15°</b>, inércia 0,3 s, foto plana no máximo ±75°, 3D livre · <b>rodar 2 dedos</b> = no próprio plano, ímanes a 0°/90° · <b>duplo toque</b> = volta ao sítio.</li>
+<li><b>Uma mão: um só botão novo «Ajustar»</b> no grupo comum da barra (ícone novo <code>axes</code>) <span class="new">novo</span>: mostra a tua ideia, <b>3 pares de setas 3D translúcidas</b> (x vermelho, y verde, z azul = profundidade) relativas à peça; arrastar uma seta com o polegar move só nesse eixo; pega no canto = tamanho; pega em cima = inclinar.</li>
+<li><b>Profundidade</b> −0,5 m (atrás) a +2 m (à frente), sombra na parede que cresce com a distância; <b>atrás da parede = fantasma</b> (~45 %, aro tracejado); entre a peça e a parede vê-se o <b>verso</b>.</li>
+<li><b>✕ suave</b> no canto superior esquerdo, aparece com a barra e dobra com ela; a peça volta à doca, a página fica; tocar na peça da doca volta a pô-la. <b>«Fit to place»</b> no canto superior direito ~4 s depois de mexer (só numa peça com sítio).</li>
+<li>Volta a encaixar só se estiver quase plana (&lt; 10°), junto à parede (&lt; 5 cm) e quase do tamanho (±15 %) + a regra dos 10 %; festa suave. Compose e Jogos usam o mesmo, com a máscara <code>PlacingAids.Handle</code> (jogo fácil: só mover + Fit; difícil: chega torta, sem Fit).</li>
+</ul>
+<div class="strip">
+<figure><img src="wc2d/m1_select.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · escolhida: barra tipo | comum (Ajustar, Full), ✕ no canto</figcaption></figure>
+<figure><img src="wc2d/m2_move.jpg"><figcaption>b · 1 dedo: mover ao longo da parede</figcaption></figure>
+<figure><img src="wc2d/m3_pinch.jpg"><figcaption>c · pinça: tamanho; «Fit to place» ~4 s</figcaption></figure>
+<figure><img src="wc2d/m4_tilt.jpg"><figcaption>d · 2 dedos a arrastar: inclina à volta do eixo ⟂</figcaption></figure>
+<figure><img src="wc2d/m5_twist.jpg"><figcaption>e · rodar 2 dedos: no plano, ímanes 0°/90°</figcaption></figure>
+<figure><img src="wc2d/m6_adjust.jpg"><figcaption>f · «Ajustar»: setas x/y/z, pegas; 1 polegar</figcaption></figure>
+<figure><img src="wc2d/m7_depth.jpg"><figcaption>g · seta azul: 60 cm à frente, sombra na parede</figcaption></figure>
+<figure><img src="wc2d/m8_ghost.jpg"><figcaption>h · atrás da parede: fantasma</figcaption></figure>
+<figure><img src="wc2d/m9_side.jpg"><figcaption>i · o visitante andou para o lado: vê a profundidade</figcaption></figure>
+<figure><img src="wc2d/m10_between.jpg"><figcaption>j · entre a peça e a parede: o verso</figcaption></figure>
+<figure><img src="wc2d/m11_close.jpg"><figcaption>k · ✕: a peça voa para a doca</figcaption></figure>
+<figure><img src="wc2d/m12_reopen.jpg"><figcaption>l · tocar na doca: volta ao mundo</figcaption></figure>
+</div>
+<h3>Opções também analisadas</h3>
+<div class="strip">
+<figure><img src="wc2d/m4_tilt.jpg"><figcaption><span class="rec">RECOMENDADO</span>Rodar A · arrasto a 2 dedos (a tua) + rodar</figcaption></figure>
+<figure><img src="wc2d/o1_rings.jpg"><figcaption>Rodar B · 3 anéis <span class="why">— difícil no telemóvel, tapa a imagem</span></figcaption></figure>
+<figure><img src="wc2d/o2_twistonly.jpg"><figcaption>Rodar C · só no plano (STUDY3) <span class="why">— não é 3D</span></figcaption></figure>
+<figure><img src="wc2d/m6_adjust.jpg"><figcaption><span class="rec">RECOMENDADO</span>Mover 3 eixos A · setas RGB em «Ajustar»</figcaption></figure>
+<figure><img src="wc2d/o3_walk.jpg"><figcaption>Mover B · segurar e andar <span class="why">— treme, cansa, pouco preciso; bom para o Compose mais tarde</span></figcaption></figure>
+<figure><img src="wc2d/o4_slider.jpg"><figcaption>Mover C · régua de profundidade <span class="why">— controlo 2D para uma ideia 3D</span></figcaption></figure>
+<figure><img src="wc2d/o5_bar8.jpg"><figcaption>Comandos B · 4 botões na barra <span class="why">— barra mais larga que a peça, modos a mais</span></figcaption></figure>
+<figure><img src="wc2d/o6_x_always.jpg"><figcaption>✕ B · sempre em todas <span class="why">— ruído com 3 peças</span></figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3><ul class="dec">
+<li>Gestos sempre ligados + um só «Ajustar» para uma mão e profundidade → <b>Recomendado: sim</b> (não 4 botões).</li>
+<li>Inclinar: 1 cm ≈ 15°, inércia 0,3 s, foto plana ±75°, 3D livre → <b>Recomendado: estes valores</b>, linhas na 1.2.8 para afinar no aparelho.</li>
+<li>✕ com a barra (dobra com ela) → <b>Recomendado: com a barra</b>.</li>
+<li>«Fit to place» com palavras ~4 s (uma linha «Labels by opt-in») + duplo toque → <b>Recomendado: sim</b>.</li>
+<li>Reencaixar só quase plana, junto à parede e quase do tamanho → <b>Recomendado: &lt; 10°, &lt; 5 cm, ±15 %</b>.</li>
+</ul>
+
+<h2>2 · Onde o visitante deve estar · Versão recomendada</h2>
+<ul>
+<li>Em vez do chevron 2D da pessoa: <b>um boneco 3D verde translúcido</b> (a brilhar) num disco no chão, com <b>uma seta 3D no chão</b> para esquerda/direita/frente (para a parede)/trás e as diagonais; o disco pulsa (1,6 s; parado com Reduzir movimento).</li>
+<li>Na <b>base da área livre da câmara, ao centro</b>, não preso a uma peça (acima da doca aberta; acima da barra de navegação no início).</li>
+<li>Chegou: o disco enche de verde com ✓ e some (~1 s). A pílula «Move this way» fica como decidido; «Too close» é aviso à parte.</li>
+<li>Cor diferente do chevron do telemóvel (dourado, na borda da peça): nunca se confundem nem se tapam.</li>
+</ul>
+<div class="strip">
+<figure><img src="wc2d/p1_back.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · para trás</figcaption></figure>
+<figure><img src="wc2d/p2_closer.jpg"><figcaption>b · para a frente (para a parede)</figcaption></figure>
+<figure><img src="wc2d/p3_left.jpg"><figcaption>c · para a esquerda</figcaption></figure>
+<figure><img src="wc2d/p4_diag.jpg"><figcaption>d · para trás e para a direita</figcaption></figure>
+<figure><img src="wc2d/p6_pulse.jpg"><figcaption>e · pulsar (quadro fraco)</figcaption></figure>
+<figure><img src="wc2d/p5_ok.jpg"><figcaption>f · chegou: ✓ e some</figcaption></figure>
+<figure><img src="wc2d/p7_home.jpg"><figcaption>g · no início: acima da barra de navegação</figcaption></figure>
+</div>
+<h3>Opções também analisadas</h3>
+<div class="strip">
+<figure><img src="wc2d/p1_back.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · boneco + seta no chão</figcaption></figure>
+<figure><img src="wc2d/p8_steps.jpg"><figcaption>Opção B · só pegadas <span class="why">— esquerda vs frente menos claro</span></figcaption></figure>
+<figure><img src="wc2d/p9_floor.jpg"><figcaption>Opção C · anel no chão real («fica aqui») <span class="why">— a altura do chão não se sabe; sai do ecrã quando tens de recuar</span></figcaption></figure>
+<figure><img src="wc2d/p10_today.jpg"><figcaption>Opção D · hoje: chevron 2D <span class="why">— lê-se como cima/baixo</span></figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3><ul class="dec">
+<li>Indicador → <b>Recomendado: boneco verde translúcido + seta 3D no chão, base da área da câmara, ao centro</b>.</li>
+<li>Dono → <b>Recomendado: peça do contentor</b> (<code>StandingFigureView</code>), passa ao kit quando as Rotas precisarem de «anda até lá».</li>
+</ul>
+
+<h2>3 · Onde está a parede (minimapa real) · Versão recomendada</h2>
+<ul>
+<li><b>Planta da parede</b> em cima à direita, sob a cabeça: a parede à escala com os lugares (o aberto em dourado), o visitante à distância real e o <b>cone de visão real</b> da câmara, uma marca de 1 m. <b>Parede em cima, fixa</b>; o cone roda.</li>
+<li>Só com o rastreio bom, <b>a parede inteira fora da área da câmara ≥ 1 s</b> e o telemóvel não baixado; some logo que volta parede ao ecrã. <b>Nunca com a parede perdida</b>: aí só o painel.</li>
+<li>Unity: o kit já tem o <code>TsMiniPlan</code> (cone + ponto do 360) → <span class="new">opção nova</span> <b>Wall</b>; o Find fica com o seu <code>MinimapView</code> (não se muda de casa).</li>
+</ul>
+<div class="strip">
+<figure><img src="wc2d/n1_away.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · a apontar para fora: planta</figcaption></figure>
+<figure><img src="wc2d/n2_back.jpg"><figcaption>b · a parede volta: a planta some</figcaption></figure>
+<figure><img src="wc2d/n3_lost.jpg"><figcaption>c · perdida a sério: sem planta, só o painel</figcaption></figure>
+</div>
+<h3>Opções também analisadas</h3>
+<div class="strip">
+<figure><img src="wc2d/n1_away.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · parede em cima, fixa</figcaption></figure>
+<figure><img src="wc2d/n4_radar.jpg"><figcaption>Opção B · radar que roda contigo <span class="why">— gira enquanto rodas, a parede salta</span></figcaption></figure>
+<figure><img src="wc2d/n5_arc.jpg"><figcaption>Opção C · arco à volta do boneco <span class="why">— mistura «onde estar» com «para onde apontar»</span></figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3><ul class="dec">
+<li>Planta → <b>Recomendado: parede em cima, no <code>TsMiniPlan</code> › Wall, só a apontar para fora ≥ 1 s</b>.</li>
+</ul>
+
+<h2>4 · Parede perdida: a pergunta e «parede encontrada» · Versão recomendada</h2>
+<ul>
+<li>Painel RA (sai do botão RA, AR-14; numa página do item fica sob a cabeça): sobrelinha pequena «Wall lost», <b>a mensagem é a ação ideal: «Point your phone at the wall to see everything again.»</b></li>
+<li>Dois botões <b>suaves, empilhados, sem CTA</b>, com ícone: ✓ «Continue as you are» · ecrã «Continue on screen». Lado a lado corta «Continue on screen» a 390 pt.</li>
+<li>Continue as you are: fecha; a peça fica congelada; cantos a procurar + pílula. Continue on screen: a página no ecrã (mesma linha do caminho).</li>
+<li><b>Encontrada:</b> festa suave = os cantos abrem (AR-20, 700 ms) + toque leve, sem faíscas (o dourado é do encaixe); <b>aviso RA verde</b> «Wall found. AR is working again.» com <b>OK</b>, some aos ~4 s (AR-18/20, AR-C1). <span class="new">novo</span> estado <code>Found</code> no <code>ArStatusRule</code>, só a meio da visita (nunca na 1.ª fixação).</li>
+</ul>
+<div class="strip">
+<figure><img src="wc2d/q1_ask.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · perdida: a ação é a mensagem</figcaption></figure>
+<figure><img src="wc2d/q2_cont.jpg"><figcaption>b · Continue as you are: cantos a procurar</figcaption></figure>
+<figure><img src="wc2d/q3_found.jpg"><figcaption>c · encontrada: cantos abrem + aviso verde, OK</figcaption></figure>
+<figure><img src="wc2d/q4_after.jpg"><figcaption>d · ~4 s depois: some, peça no sítio</figcaption></figure>
+<figure><img src="wc2d/q5_home.jpg"><figcaption>e · no início: o mesmo aviso, do botão RA</figcaption></figure>
+</div>
+<h3>Opções também analisadas</h3>
+<div class="strip">
+<figure><img src="wc2d/q1_ask.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · empilhados, suaves</figcaption></figure>
+<figure><img src="wc2d/q6_tiles.jpg"><figcaption>Opção B · 2 mosaicos lado a lado <span class="why">— pesam mais do que a mensagem</span></figcaption></figure>
+<figure><img src="wc2d/q7_old.jpg"><figcaption>Opção C · hoje: «We lost the wall.» + CTA <span class="why">— diz o problema, não a ação; o CTA saiu</span></figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3><ul class="dec">
+<li>Pergunta → <b>Recomendado: ação como mensagem, 2 botões suaves empilhados com ícone</b>.</li>
+<li>Encontrada → <b>Recomendado: cantos abrem + aviso RA verde com OK, ~4 s; peças voltam sem festa</b>.</li>
+</ul>
+
+<h2>5 · Várias peças e a borda da área da câmara · Versão recomendada</h2>
+<ul>
+<li><b>Sobrepor por omissão:</b> cada peça nova ~10 cm à frente da anterior (paralaxe ao andar), a tapar ~10 %; a mais nova por cima e levantada.</li>
+<li><b>Grelha que se adapta</b> à área livre: escolhe colunas × linhas com o maior tamanho a 10 %; sem espaço sobe a sobreposição até <b>50 %</b>; depois a mais velha volta à doca (orçamento ≤ 3 fica). Uma regra em pontos, para qualquer aparelho.</li>
+<li><b>Uma encaixada + outras:</b> a encaixada é a âncora e fica; as outras à volta, à frente, podem tapar ≤ 10 % das suas bordas. <b>Só a flutuar:</b> grelha centrada no lugar.</li>
+<li><b>Área livre da câmara</b> (decidido): entre a barra de topo/pesquisa (+ pílula), a doca/folha aberta e a barra de navegação/itens. Chevrons, brilho, peças encostadas e o boneco usam <b>as suas</b> bordas.</li>
+</ul>
+<div class="strip">
+<figure><img src="wc2d/s1_two.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · duas: 10 % por cima, 10 cm à frente</figcaption></figure>
+<figure><img src="wc2d/s2_three.jpg"><figcaption>b · três: grelha 2 + 1</figcaption></figure>
+<figure><img src="wc2d/s3_tight.jpg"><figcaption>c · pouco espaço: até 50 %</figcaption></figure>
+<figure><img src="wc2d/s4_snapped.jpg"><figcaption>d · uma encaixada + duas à volta</figcaption></figure>
+<figure><img src="wc2d/s9_formats.jpg"><figcaption>e · a mesma regra em 4 formatos (esquema)</figcaption></figure>
+<figure><img src="wc2d/s7_area.jpg"><figcaption>f · borda da área livre: abaixo da pesquisa, acima da navegação</figcaption></figure>
+<figure><img src="wc2d/s8_today.jpg"><figcaption>g · hoje (U-WC2-5): o par tapa a pesquisa; a 2.ª peça sobre a navegação</figcaption></figure>
+</div>
+<h3>Opções também analisadas</h3>
+<div class="strip">
+<figure><img src="wc2d/s2_three.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · grelha com sobreposição</figcaption></figure>
+<figure><img src="wc2d/s5_cascade.jpg"><figcaption>Opção B · cascata (STUDY3) <span class="why">— gasta a largura, esconde a mais velha primeiro</span></figcaption></figure>
+<figure><img src="wc2d/s6_fan.jpg"><figcaption>Opção C · leque <span class="why">— bom deitado, pequeno ao alto</span></figcaption></figure>
+</div>
+<h3>Decisões a confirmar</h3><ul class="dec">
+<li>Várias peças → <b>Recomendado: grelha pela área livre, 10 % → 50 %, 10 cm à frente, depois a mais velha volta</b>.</li>
+<li>Com uma encaixada → <b>Recomendado: a encaixada é a âncora; as outras à volta</b>.</li>
+</ul>
+
+<h2>6 · Nas páginas de demo do Unity: ver a profundidade</h2>
+<ul>
+<li>O <code>WorldStatesDemo</code> ganha uma linha <b>View</b> no painel do ▶: Frente · 45° esq. · 45° dir. · Lado · Entre a peça e a parede (põe a câmara pela pose do <code>MockLocalizationProvider</code>, sem 2.ª câmara).</li>
+<li><b>Orbitar a peça:</b> Alt + arrastar (ou botão direito) roda à volta do centro da peça, a roda muda a distância; usa o <code>DevCameraInput</code> que já existe (WASD/rato já voam hoje). Só no Editor.</li>
+<li>Os prints de cada estado: Frente + 45° + Entre, nos 4 looks.</li>
+</ul>
+
+<h1>Maqueta final integrada</h1>
+<div class="strip">
+<figure><img src="wc2d/z1_final.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · peça escolhida (✕ + barra com Ajustar), outra à frente a 10 cm, boneco verde, pílula</figcaption></figure>
+<figure><img src="wc2d/z2_final_away.jpg"><figcaption>b · a apontar para fora: peça na borda com o telemóvel, planta real, boneco</figcaption></figure>
+</div>
+
+<h1>No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Zero cliques: os valores por omissão chegam (gestos, limites, planta, aviso, sobreposição).</li>
+<li>Um grupo novo na 1.2.8, <b>Handling</b>, com os limites para afinar no aparelho; os outros só ganham uma linha cada.</li>
+<li>Os Jogos e o Compose ligam/desligam partes pela máscara (nos seus nós, mais tarde).</li>
+</ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">▸ 0 · Global Scene
+▾ 1 · App
+  ▾ 1.2 Styles
+    ▾ 1.2.8 In the world
+        Place states · Placing hints · Flight · Full background · Media in the world
+      ▾ <span class="n">Handling</span>  <span class="n">(novo) Size range 0,25–4× · Turn speed 15°/cm · Tilt at most 75° · Depth range −0,5…2 m · Fit shows for 4 s · ▶</span>
+      ▾ Off the wall
+          Asks after (2 s) · Fades after (1 s)
+          <span class="n">Wall plan after (1 s)</span>
+          <span class="n">Found notice for (4 s)</span>
+      ▾ At once
+          <span class="n">Overlap 10 % · Overlap at most 50 % · In front by 10 cm</span>
+      ▾ Visitor position
+          <span class="n">Shows as: Figure on the floor (só leitura)</span>
+  ▸ 1.3 Screens
+▸ 2 · Marker Config  (2.5: os mesmos campos novos, vazios)
+▸ 3 · Places  (3.1.3 Standing: o ▶ mostra o boneco)
+▸ 4 · Card · 5 · Media · 6 · Routes &amp; Games (mais tarde: aids.handle)
+▸ 7 · Guide
+▾ 8 · Terms  <span class="c">off_wall_title · off_wall_line · off_wall_continue · off_wall_screen</span> <span class="n">+ ar_found · ar_ok</span>
+▸ 9 · Publish</div>
+
+<h1>Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>A peça deixa de ser um ponto no plano da parede: <code>WorldPiece</code> guarda uma <b>pose</b> (posição, rotação, escala); <code>PieceTransformRule</code> (puro) transforma os gestos em pose com limites, ímanes, inércia e o reencaixe em 3D.</li>
+<li>Um toque: <code>PieceGestures</code> lê os dedos (1 dono, <code>ScreenUIHit.Claim</code>) → regra → pose → <code>PictureQuadContent</code> (duas faces + corte na parede = fantasma).</li>
+<li><code>WorldArrangeRule</code> substitui o <code>FloatSlot</code>/escada; <code>EdgeGuideRule</code> e ele recebem o retângulo livre do <code>WorldLayer.Band</code>.</li>
+<li>Nenhum cliente muda: Media, Compose e Jogos só passam a máscara.</li>
+</ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+  Album · AppShell · Card · DevTools · Feedback · Find · Games · Geo · Guide · Media · PoiEditor · Routes · SharedPlay · Stories · TestKit · WallTime
+  ▾ Services/Runtime/Ui/Components/
+    ▾ Icons/TsIcon.cs  <span class="n">+ axes</span>
+    ▾ Media/TsMiniPlan.cs  <span class="c">+ Wall (parede, lugares, ponto, cone, escala)</span>
+    ▾ Page/TsCommandRows.cs  (World: + 1 botão comum, sem mudança de forma)
+  ▾ Wall/
+    ▾ Runtime/Rules/World/
+        <span class="n">PieceTransformRule.cs</span>  <span class="n">WorldArrangeRule.cs</span>
+        EdgeGuideRule.cs  <span class="c">retângulo livre</span>
+        SnapAidRule.cs  <span class="c">+ PlacingAids.Handle; reencaixe em 3D</span>
+        WorldFlyRule.cs  <span class="x">FloatSlot / RestScales (escada)</span>
+    ▾ Runtime/Rules/Session/
+        ArStatusRule.cs  <span class="c">+ Found</span>   WallViewRule.cs  <span class="c">+ planta (fora ≥ 1 s)</span>   StandingRule.cs (sem mudança)
+    ▾ Runtime/Panel/World/
+        WorldPiece.cs  <span class="c">pose em vez de centro no plano; ✕; Fit</span>
+        <span class="n">PieceGestures.cs  PieceGizmoView.cs  StandingFigureView.cs</span>
+        PictureQuadContent.cs  <span class="c">duas faces + corte na parede</span>
+        StandingFlow.cs  <span class="c">boneco em vez do chevron da pessoa</span>
+        WorldLayer.cs  <span class="c">Band = área livre; planta</span>
+    ▾ Runtime/Session/Screen/ArStatusPanelView.cs  <span class="c">pergunta nova; aviso Found</span>
+    ▾ Runtime/Tracking/ARZoomController.cs  <span class="x">(U-AR-NOZOOM)</span>   MockLocalizationProvider.cs  <span class="c">+ órbita (Editor)</span>
+    ▾ Dev/WorldStatesDemo.cs  <span class="c">+ View (Frente · 45° · Lado · Entre)</span>  <span class="n">DemoViewRule.cs</span>
+    ▸ Data · FlatWall · Lines · Markers · OnTap · Records · Selection · Show · WallData · WallLife · Words
+Lab (lab_src/src/): sem mudança (decidido §20b: o aspeto fino escolhe-se no Unity).</div>
+
+<h1>Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+<li>Framework: os valores por omissão no código (<code>WorldClassResolver</code>). App: <code>app/world.json</code>. Parede: <code>world.json</code> (mesma forma, vazio = herda). Visitante: só sessão (a pose das peças); o Compose grava as poses no Álbum (mais tarde).</li>
+<li>Sem família nova; campos novos vazios por omissão (sem migração). Palavras novas em 8.2.</li>
+</ul>
+<h2>Estrutura dos dados</h2>
+<div class="tree">Assets/Apps/&lt;App&gt;/Data/app/world.json
+  <span class="n">handling { size_min, size_max, turn_deg_cm, tilt_max, depth_min_m, depth_max_m, fit_hold_s }</span>
+  <span class="n">arrange { overlap, overlap_max, step_cm }</span>
+  off_wall { ask_after_s, fade_after_s, <span class="n">plan_after_s, found_s</span> }
+Data/world.json  (os mesmos, vazios = os da App)
+games/&lt;id&gt;.json › aids.handle  (mais tarde)
+settings: wall.minimap (existe, 1.º leitor) · wall.hints · motion.reduce · sound.vibration</div>
+
+<h1>O que construir · Caminho Unity</h1>
+<ol>
+<li><b>U-AR-NOZOOM</b> (S) — liberta a pinça.</li>
+<li><b>U-WC2-8b</b> (S) direção + área livre da câmara (uma borda para tudo).</li>
+<li><b>U-WC2-8g</b> (L) mexer: pose, pinça, inclinar 15°/cm, rodar, ímanes, ✕, Fit, reencaixe 3D, 1.2.8 Handling. <i>Muda a 6c.</i></li>
+<li><b>U-WC2-8h</b> (M) «Ajustar» (setas RGB, pegas), profundidade + sombra, fantasma, verso; View + órbita no demo.</li>
+<li><b>U-WC2-8c</b> (M) Follow/Stay (Follow só para a peça no seu sítio).</li>
+<li><b>U-WC2-8f</b> (M) várias peças: <code>WorldArrangeRule</code>. <i>Substitui a 6f.</i></li>
+<li><b>U-WC2-8i</b> (M) o boneco 3D. <i>Muda o par da U-WC2-5.</i></li>
+<li><b>U-WC2-8d</b> (M) perda a sério v2 com a pergunta nova e o aviso Found. <i>Muda a 6d.</i></li>
+<li><b>U-WC2-8e</b> (M) planta da parede no <code>TsMiniPlan</code>. <i>Muda a 6e.</i></li>
+<li>Depois U-WC2-6 (Editor) e U-WC2-7 (pele: verde do boneco, alfas das setas e do fantasma, ✕ e Fit nas folhas).</li>
+</ol>
+<p class="why">Depois de aprovado: atualizar <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code>, o §19/§20d do <code>_world-container.md</code> e a linha «Labels by opt-in» do kit.md (Fit to place; palavras novas da pergunta).</p>
+</main></body></html>
