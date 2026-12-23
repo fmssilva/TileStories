@@ -77,4 +77,4 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 
 ### 10.9 Pontas soltas
 - Vivem no `_todo.md` de cada domínio (`proj_guides/domains/<d>/_todo.md`; transversais: `domains/_todo_geral.md`). Leio o do domínio antes de planear a ronda dele.
-- **Estudos sem Unity a correr (23 Dez, noite):** U-ICONS-CHECK (refs dele vs desenhos; ícones locais; opções para os ícones por ver) · U-KIT-SEP (separadores como secção global da tab App) · auditoria de eficiência ✓ (procedimentos corrigidos 95c574c; U-TOOLS-SPEED a correr: compile.py vê ficheiros novos, Baseline kept só com dono) → depois uma página de revisão com: barra de topo + separadores, ícones (refs, opções novas, prints).
+- **Escolhas dele 23 Dez (noite), nos planos (`app-tab/_app-tab.md`):** barra de topo = linha A → U-KIT-TOPBAR fase B pronta; separadores: 5 níveis, sem regra de níveis → U-KIT-SEP-1 pronta; ícones: P7-P10 + «move» = o desenho dele + «Use icon colour» (Premium não, Playful sim) + traço mais fino no Premium (folha na U-ICONS-PRINTS).
