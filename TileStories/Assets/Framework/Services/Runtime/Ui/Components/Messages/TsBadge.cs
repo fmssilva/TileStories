@@ -1,4 +1,4 @@
-// The Badge: a picture's tag, or a caption on the photo plate, in the page ink. Level 3 (KIT-U3): the strong badge (selo) wears --ts-el-badge.
+// The Badge: a picture's tag, or a caption on the photo plate.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -14,7 +14,7 @@ namespace TileStories.Services
         public static readonly string[] PillShapes = { "round", "tag" };
 
         private readonly TsText _words = new("", "small") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };
-        private readonly TsIcon _check = new("check") { name = "check" };
+        private readonly TsIcon _check = new(TsIcons.Check) { name = "check" };
         private string _form = "tag";
         private string _icon = "";
 
@@ -85,7 +85,7 @@ namespace TileStories.Services
             _words.UnityBox = !caption;
         }
 
-        private void Glyph() => _check.Key = _icon.Length > 0 ? _icon : _form == "soon" ? "sparkles" : "check";
+        private void Glyph() => _check.Function = _icon.Length > 0 ? _icon : _form == "soon" ? TsIcons.Sparkles : TsIcons.Check;
 
         [UxmlAttribute] public bool Glass { get => ClassListContains(Block + "--glass"); set => EnableInClassList(Block + "--glass", value); }
     }

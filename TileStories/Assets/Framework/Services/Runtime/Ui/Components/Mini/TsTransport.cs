@@ -7,10 +7,10 @@ namespace TileStories.Services
     public static class TsTransport
     {
         public const string Block = "ts-transport";
-        public static readonly string[] Keys = { "back10", "fwd10", "prev", "next", "play", "pause", "stop" };
+        public static readonly string[] Keys = { TsIcons.Back10, TsIcons.Fwd10, TsIcons.Prev, TsIcons.Next, TsIcons.Play, TsIcons.Pause, TsIcons.Stop };
         public static readonly string[] Sizes = { "s", "m" };
 
-        public static bool IsMain(string key) => key == "play" || key == "pause";
+        public static bool IsMain(string key) => TsIcons.IsPlayback(key);
 
         public static TsIconButton Key(string key, Action tapped, string size = "s", string name = null, string tooltip = null)
         {

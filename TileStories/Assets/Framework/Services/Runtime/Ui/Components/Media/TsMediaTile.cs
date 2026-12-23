@@ -74,7 +74,7 @@ namespace TileStories.Services
             Chip.style.display = string.IsNullOrEmpty(words) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
-        public void ShowTag(string words, string icon = "animate")
+        public void ShowTag(string words, string icon = TsIcons.Animate)
         {
             Tag.Words = words ?? "";
             Tag.Icon = string.IsNullOrEmpty(words) ? "" : icon;
@@ -104,10 +104,10 @@ namespace TileStories.Services
         private void Parts()
         {
             if (Play != null) return;
-            Play = new TsIconButton("play", "solid", "l") { name = "play", pickingMode = PickingMode.Ignore, focusable = false };
+            Play = new TsIconButton(TsIcons.Play, "solid", "l") { name = "play", pickingMode = PickingMode.Ignore, focusable = false };
             Play.AddToClassList(Block + "__play");
             Add(Play);
-            Full = new TsIconButton("expand", "glass", "s", () => FullTapped?.Invoke()) { name = "full" };
+            Full = new TsIconButton(TsIcons.FullScreen, "glass", "s", () => FullTapped?.Invoke()) { name = "full" };
             Full.AddToClassList(Block + "__full");
             Add(Full);
             Wide = new VisualElement { name = "wide", pickingMode = PickingMode.Ignore };
@@ -121,7 +121,7 @@ namespace TileStories.Services
             words.Add(WideLine);
             words.Add(WideTitle);
             Wide.Add(words);
-            var play = new TsIconButton("play", "main", "m") { name = "wide-play", pickingMode = PickingMode.Ignore, focusable = false };
+            var play = new TsIconButton(TsIcons.Play, "main", "m") { name = "wide-play", pickingMode = PickingMode.Ignore, focusable = false };
             play.AddToClassList(Block + "__wide-play");
             Wide.Add(play);
             Add(Wide);

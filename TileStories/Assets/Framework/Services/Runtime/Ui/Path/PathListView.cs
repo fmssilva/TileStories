@@ -215,7 +215,7 @@ namespace TileStories.Services
             row.Icon = picture == null ? (string.IsNullOrEmpty(page.Icon) ? DefaultIcon : page.Icon) : "";
         }
 
-        public const string DefaultIcon = "list";
+        public const string DefaultIcon = TsIcons.History;
 
         private void Place(VisualElement head, VisualElement ground)
         {

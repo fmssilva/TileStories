@@ -811,8 +811,8 @@
     --ts-navbar-disc-filled: 32;
     /* U-CL K9a (AT-186): the bar icons' line (pt; --icon-stroke); was NavTokens.uss' own */
     --ts-navbar-stroke: 1.8;
-    /* U-CL K9a (AT-186): the bold bar icons' line; was NavTokens.uss' own */
-    --ts-navbar-stroke-bold: 2.6;
+    /* U-ICONS-1: the bold icon line (chosen or on), one drawing; was --ts-navbar-stroke-bold */
+    --ts-icon-stroke-bold: 2.6;
     /* U-CL K9a (AT-186): the disc icon's line; was NavTokens.uss' own */
     --ts-navbar-disc-stroke: 2;
     /* U-CL K9a (AT-186): the Sub-row chevron's alpha (OT-104); was NavTokens.uss' own */
@@ -2057,7 +2057,7 @@
     --ts-navbar-cradle-gap: 4;
     --ts-navbar-disc-filled: 32;
     --ts-navbar-stroke: 1.8;
-    --ts-navbar-stroke-bold: 2.6;
+    --ts-icon-stroke-bold: 2.6;
     --ts-navbar-disc-stroke: 2;
     --ts-subrow-close-alpha: 0.55;
     --ts-itembar-thumb-step: 50;
@@ -2785,7 +2785,6 @@
     --ts-halo-state-pool-inset: 0.08;
     --ts-halo-state-pool-alpha: 0.55;
     --ts-surf-disabled-alpha: 0.42;
-    --ts-disc-light-icon-stroke: 2.4;
     --ts-navbar-height: 56;
     --ts-navbar-chosen: 50;
     --ts-navbar-bump-half: 60;
@@ -2968,7 +2967,6 @@
     --ts-halo-state-pool-inset: 0.08;
     --ts-halo-state-pool-alpha: 0.55;
     --ts-surf-disabled-alpha: 0.42;
-    --ts-disc-light-icon-stroke: 2.4;
     --ts-navbar-height: 56;
     --ts-navbar-chosen: 50;
     --ts-navbar-bump-half: 60;
@@ -2998,7 +2996,7 @@
     --ts-size-stat: 36px;
     --ts-size-ornament: 68px;
     --ts-outline-width: 2.8px;
-    --ts-icon-stroke: 3px;
+    --ts-icon-stroke: 2px;
     --ts-size-display-xl: 56px;
     --ts-size-panel-title: 27.5px;
     --ts-icon-button-main: 56px;
@@ -3237,7 +3235,6 @@
     --ts-glint-halo-size: 1;
     --ts-glint-buttons: 1;
     --ts-glint-low-top: 1;
-    --ts-icon-stroke-scale: 0.6;
     --ts-surf-gradient: 0.3;
     --ts-surf-gradient-reach: 0.7;
     --ts-surf-saturate: 1.5;
@@ -3257,7 +3254,6 @@
     --ts-hand-taper: 9;
     --ts-hand-taper-floor: 0.12;
     --ts-surf-disabled-alpha: 0.42;
-    --ts-disc-light-icon-stroke: 2.4;
     --ts-navbar-height: 56;
     --ts-navbar-chosen: 50;
     --ts-navbar-bump-half: 60;
@@ -3485,7 +3481,6 @@
     --ts-glow-edge-peak: 0.38;
     --ts-glow-edge-mid: 0.1;
     --ts-glow-burst: 0.65;
-    --ts-icon-stroke-scale: 0.6;
     --ts-glow-rim: 1;
     --ts-glow-rim-a: 0;
     --ts-glow-drop-1: 4;
@@ -3530,7 +3525,6 @@
     --ts-hand-taper: 9;
     --ts-hand-taper-floor: 0.12;
     --ts-surf-disabled-alpha: 0.42;
-    --ts-disc-light-icon-stroke: 2.4;
     --ts-navbar-height: 56;
     --ts-navbar-chosen: 50;
     --ts-navbar-bump-half: 60;

@@ -38,12 +38,17 @@ Checks (each a section in the output):
   14 world by hand     AddComponent<UIDocument>, worldSpaceSizeMode; in screen UI code or outside the wall's own 3D engine (Wall/Runtime)
                         also transform.(local)position =, WorldShowFrameRule.Project(, .WorldToScreenPoint( outside the world container
                         (WallPanelView, WorldLayer, WallPanelFrame, UiDocumentContent) and the app's screen document (AppScreensHost)
-  A file's key in 10-14 carries its count (`x2`): more is red, fewer is red until the baseline is shrunk.
+  15 icon by name     U-ICONS-1 (23 Dec): a drawing name (UiIcons) as a string in an icon position (new TsIcon/TsIconButton/
+                        TsAnimatedIcon("x"), Icon/Key/Glyph/Function = "x", Animate/AddTool/ShowTag("x"), ActionDef's icon, ItemRef's icon,
+                        CardIconKeys.Glyph("x"), UXML icon="x") outside Ui/Components/Icons/: ask the function (TsIcons.Map). A content symbol
+                        (TsIcons.Symbols) is exempt. Runtime files and the demo pages (Dev/); baseline: domains U-ICONS-2, demos U-ICONS-DEMO
+  16 icon outside the list  the same positions holding a name that is no function, alias, symbol or drawing: red, no baseline
+  A file's key in 10-15 carries its count (`x2`): more is red, fewer is red until the baseline is shrunk.
 Baseline (tools/kit_lint.baseline): one `## <section> · why` block a section; in sections 10-14 every line ends `| why: <finding, round>`.
   --baseline only shrinks: it drops what is fixed and adds a key only as a section's first snapshot (no block yet), a lower count of a
   known key, or a known key whose file moved; any other new key is refused (exit 1). round_check: a round that touches a file of the
   baseline clears its lines, or its round file says `Baseline: kept <file> — <reason>`.
-Not mirrored (the Unity guards keep them): G-H head, G-I icon, type lines in sheets, icon pictures, mark tokens.
+Not mirrored (the Unity guards keep them): G-H head, G-I lone glyphs and icon pictures, type lines in sheets, mark tokens.
 """
 import re
 import sys
@@ -806,6 +811,83 @@ OWNER_RULES = (
 )
 
 
+# ---------- 15-16: icons by function (U-ICONS-1) ----------
+ICONS = PROJECT / "Assets/Framework/Services/Runtime/Ui/Components/Icons/"
+ICONS_OWNER = "Assets/Framework/Services/Runtime/Ui/Components/Icons/"
+_Q = r'"([\w-]*)"'
+ICON_POSITIONS = [
+    re.compile(r"\bnew\s+(?:TsIcon|TsIconButton|TsAnimatedIcon)\s*\(\s*" + _Q),
+    re.compile(r"\b(?:TsIcon|TsIconButton|TsAnimatedIcon)\s+\w+\s*=\s*new\s*\(\s*" + _Q),
+    re.compile(r"(?:\.|\b)(?:Animate|AddTool)\s*\(\s*" + _Q),
+    re.compile(r"\bCardIconKeys\s*\.\s*Glyph\s*\(\s*" + _Q),
+    re.compile(r"\bShowTag\s*\([^;]*?,\s*" + _Q),
+    re.compile(r"\bnew\s+ActionDef\s*\(\s*[^,]+,\s*\"[^\"]*\"\s*,\s*" + _Q),
+    re.compile(r"\bnew\s+ItemRef\s*\(\s*[^,]+,\s*" + _Q),
+]
+ICON_ASSIGN = re.compile(r"(?:\b(?:Icon|Glyph|Function|DefaultIcon|OutIcon|WallGlyph|IconKey)|\b\w*(?:[Ii]con|[Gg]lyph|[Mm]ark)\w*\.Key)\s*=(?!=)([^;{},\n]*)")
+ICON_UXML = re.compile(r"\b(?:icon|glyph|key)\s*=\s*" + _Q)
+STRING = re.compile(_Q)
+
+
+def icon_names():
+    """(drawings, functions and aliases, symbols) read from UiIcons.cs and TsIcons.cs."""
+    ui = (ICONS / "UiIcons.cs").read_text(encoding="utf-8")
+    drawings = {re.sub(r"_\d+$", "", k) for k in re.findall(r'\["([\w-]+)"\]\s*=\s*"<', ui)}
+    reg = (ICONS / "TsIcons.cs").read_text(encoding="utf-8")
+    consts = dict(re.findall(r"\b(\w+)\s*=\s*\"(\w*)\"", reg))
+    functions = {consts[n] for n in re.findall(r"\bF\(\s*(\w+)\s*,", reg) if n in consts}
+    functions |= set(re.findall(r'\["([\w-]+)"\]\s*=\s*\w+', reg))
+    block = re.search(r"Symbols\s*=\s*new\[\]\s*\{([^}]*)\}", reg)
+    symbols = set(re.findall(r'"([\w-]+)"', block.group(1))) if block else set()
+    return drawings, functions, symbols
+
+
+def icon_literals(p, text):
+    """The string names in icon positions of one file: [(name, line)]."""
+    if p.endswith(".uxml"):
+        code, hits = text, [(m.group(1), m.start()) for m in ICON_UXML.finditer(text)]
+    else:
+        code = strip_comments(text, True)
+        hits = [(m.group(1), m.start()) for rx in ICON_POSITIONS for m in rx.finditer(code)]
+        for m in ICON_ASSIGN.finditer(code):
+            expr = m.group(1)
+            hits += [(s.group(1), m.start()) for s in STRING.finditer(expr)
+                     if not re.search(r"(?:[=!]=|\+)\s*$", expr[:s.start()]) and not re.match(r"\s*(?:[=!]=|\+)", expr[s.end():])]
+    return [(n, code.count("\n", 0, at) + 1) for n, at in hits if n]
+
+
+def icon_files(lint):
+    picked = []
+    for p in lint.project_files((".cs", ".uxml")):
+        if p.startswith(ICONS_OWNER) or any(x in p for x in ("/Generated/", "/Tests/", "/Editor/", "/TestKit/", "/DevTools/")):
+            continue
+        if "/Runtime/" in p or "/Dev/" in p or p.startswith("Assets/Apps/"):
+            picked.append((p, lint.read(p)))
+    return picked
+
+
+def check_icons(out, files, section):
+    drawings, functions, symbols = icon_names()
+    for p, text in files:
+        by_name, unknown = [], []
+        for name, line in icon_literals(p, text):
+            if name in symbols or name in functions:
+                continue
+            if name in drawings:
+                by_name.append((name, line))
+            else:
+                unknown.append((name, line))
+        if section == 15 and by_name:
+            lines = ", ".join(f"{n}@{l}" for n, l in by_name[:8])
+            out.append(f"{p}: {len(by_name)} icon(s) by drawing name ({lines}): ask the function (TsIcons.<Function>), kit.md «Icons»",
+                       key=f"{p}: icon by name x{len(by_name)} (icon by name)")
+        if section == 16:
+            for name, line in unknown:
+                out.append(f"{p}:{line}: icon \"{name}\" is no function, alias, symbol or drawing (TsIcons.cs)",
+                           key=f"{p}: {name} (icon outside the list)")
+    return len(files)
+
+
 def owner_key(p, match, n, tag):
     return f"{p}: {match} x{n} ({tag})"
 
@@ -824,11 +906,12 @@ BASELINE_HEAD = "# kit_lint's known problems at the base commit, one block a sec
 WHY = " | why: "
 SECTION_OF_TAG = {"literal ratchet": "1 literal ratchet", "one glass": "7 one glass", "client look": "8 client pages",
                   "domain UI class": "9 domain UI classes", "domain USS block": "9 domain UI classes", "domain UXML": "9 domain UI classes",
-                  "path by hand": "10 path by hand", **{r.tag: r.section for r in OWNER_RULES}}
+                  "path by hand": "10 path by hand", "icon by name": "15 icon by name", "icon outside the list": "16 icon outside the list",
+                  **{r.tag: r.section for r in OWNER_RULES}}
 SECTION_ORDER = ["1 literal ratchet", "7 one glass", "8 client pages", "9 domain UI classes", "10 path by hand", "11 raw controls",
-                 "12 motion read", "13 hand scroll", "14 world by hand", "other"]
+                 "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name", "16 icon outside the list", "other"]
 # sections born with U-KIT-GUARD2: every baseline line says why it stays (its finding, its round)
-REASONED = {"10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand"}
+REASONED = {"10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name"}
 NAMES_OWNER = re.compile(r"\bfinding \d+|\bU-[A-Z0-9]+")
 COUNTED = re.compile(r"^(.*) x(\d+) \(([^()]+)\)$")
 
@@ -909,6 +992,8 @@ BLOCK_WHY = {
     "12 motion read": "motion read outside the gate UiMotion.Of (U-KIT-GUARD2 snapshot); a reason a line",
     "13 hand scroll": "scroll by hand outside TsScroll / PathPage (U-KIT-GUARD2 snapshot); a reason a line",
     "14 world by hand": "world placement outside the world container (U-KIT-GUARD2 snapshot); a reason a line",
+    "15 icon by name": "icons asked by drawing name outside the kit (U-ICONS-1 snapshot); a reason a line",
+    "16 icon outside the list": "never baselined: a name the registry does not know",
     "other": "problems with no section tag",
 }
 
@@ -954,6 +1039,9 @@ def main():
     run("10 path by hand", lambda: check_owner_rule(OWNER_RULES[0], out, files) and check_path(out))
     for rule in OWNER_RULES[1:]:
         run(rule.section, lambda rule=rule: check_owner_rule(rule, out, files))
+    iconed = icon_files(lint)
+    run("15 icon by name", lambda: check_icons(out, iconed, 15))
+    run("16 icon outside the list", lambda: check_icons(out, iconed, 16))
     found = {}
     for key, msg in out:
         found.setdefault(key, msg)

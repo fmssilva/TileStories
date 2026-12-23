@@ -1,4 +1,6 @@
-// An animated UI icon: frames played once, resting on the glyph.
+// An animated UI icon: its function's frames in a smooth endless loop.
+// Frames and timing are the function's (TsIcons, U-ICONS-1); bold reaches every frame; a pair's on drawing shows still; Glyph and Function are one value.
+// It rests while detached, under Reduce Motion (UiMotion, AmbientLoop) or not shown (display none up the tree, laid out empty: the ticker stops, the next layout that shows it restarts it); hidden, it skips frames.
 using TileStories.LookKit;
 using UnityEngine.UIElements;
 
@@ -9,11 +11,13 @@ namespace TileStories.Services
     {
         public new const string UssClass = "ts-animated-icon";
 
-        private string _glyph = "";
+        private string _glyph = "", _drawing = "";
         private AnimatedIcon _timing = AnimatedIconRule.Animate;
         private readonly KitTicker _ticker;
 
         public int Frame { get; private set; }
+
+        public bool Looping => _ticker.Running;
 
         [UxmlAttribute]
         public string Glyph
@@ -22,8 +26,10 @@ namespace TileStories.Services
             set
             {
                 _glyph = value ?? "";
+                _drawing = TsIcons.Drawing(_glyph);
                 _timing = TimingOf(_glyph);
-                Show(_timing.Rest);
+                Frame = _timing.Rest;
+                Function = _glyph;
             }
         }
 
@@ -42,15 +48,23 @@ namespace TileStories.Services
             Glyph = glyph;
             RegisterCallback<AttachToPanelEvent>(_ => Play());
             RegisterCallback<DetachFromPanelEvent>(_ => _ticker.Stop());
+            RegisterCallback<GeometryChangedEvent>(_ => { if (!Shown) _ticker.Stop(); else if (!_ticker.Running) Play(); });
             UiMotion.Follow(this, Play);
         }
 
-        public static AnimatedIcon TimingOf(string glyph) => glyph switch
+        public static AnimatedIcon TimingOf(string glyph) => TsIcons.FramesOf(glyph) ?? AnimatedIconRule.Animate;
+
+        public bool Shown
         {
-            "onWall" => AnimatedIconRule.OnTheWall,
-            "compose" => AnimatedIconRule.Compose,
-            _ => AnimatedIconRule.Animate
-        };
+            get
+            {
+                if (panel == null) return false;
+                if (layout.width <= 0f || layout.height <= 0f) return false;
+                for (VisualElement e = this; e != null; e = e.parent)
+                    if (e.resolvedStyle.display == DisplayStyle.None) return false;
+                return true;
+            }
+        }
 
         public void Play()
         {
@@ -65,14 +79,25 @@ namespace TileStories.Services
 
         private void Tick(float t)
         {
-            Show(AnimatedIconRule.FrameAt(t, _timing, !UiMotion.Plays(this, MotionRule.AmbientLoop)));
-            if (t >= AnimatedIconRule.Ends(_timing)) _ticker.Stop();
+            if (!Shown) { _ticker.Stop(); return; }
+            if (!visible || resolvedStyle.visibility == Visibility.Hidden) return;
+            int frame = AnimatedIconRule.FrameAt(t, _timing, !UiMotion.Plays(this, MotionRule.AmbientLoop));
+            if (frame != Frame) Show(frame);
+        }
+
+        protected override void Resolve()
+        {
+            if (Function != _glyph) Glyph = Function;
+            else Show(Frame);
         }
 
         private void Show(int frame)
         {
             Frame = frame;
-            Key = _glyph.Length == 0 ? "" : UiIcons.FrameKey(_glyph, frame);
+            string on = On ? TsIcons.Drawing(_glyph, false, true) : _drawing;
+            if (on != _drawing || _drawing.Length == 0) { ShowDrawing(on); return; }
+            string key = UiIcons.FrameKey(_drawing, frame);
+            ShowDrawing(UiIcons.Has(key) ? key : _drawing);
         }
     }
 }

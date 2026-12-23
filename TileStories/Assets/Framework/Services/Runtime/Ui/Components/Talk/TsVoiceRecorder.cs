@@ -1,4 +1,4 @@
-// The Voice recorder: the veil over its panel, the tap plate, the hold pill, its gestures.
+// The Voice recorder: veil, tap plate, hold pill and gestures.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -30,7 +30,7 @@ namespace TileStories.Services
         private readonly VisualElement _pill = Part("pill");
         private readonly TsStatusDot _pillDot = Dot();
         private readonly TsText _pillTime = new("", "label") { UnityBox = true, name = "pill-time" };
-        private readonly TsIcon _pillIcon = new("back") { name = "pill-icon" };
+        private readonly TsIcon _pillIcon = new(TsIcons.Back) { name = "pill-icon" };
         private readonly TsText _pillWords = new("", "label") { UnityBox = true, name = "pill-words" };
         private readonly VisualElement _lock = Part("lock");
         private readonly List<float> _levels = new();
@@ -46,12 +46,12 @@ namespace TileStories.Services
             AddToClassList(Block);
             Clock = () => Time.realtimeSinceStartup;
             Avatar = new TsAvatarButton(AvatarBadgeRule.L) { name = "avatar", pickingMode = PickingMode.Ignore };
-            _play = Tool("play", "glass", "play", () => Apply(VoiceRecorderRule.Play(_step)));
-            _delete = Tool("trash", "glass", "delete", () => Apply(VoiceRecorderRule.Delete(_step, Clock())));
+            _play = Tool(TsIcons.Play, "glass", "play", () => Apply(VoiceRecorderRule.Play(_step)));
+            _delete = Tool(TsIcons.Trash, "glass", "delete", () => Apply(VoiceRecorderRule.Delete(_step, Clock())));
             _delete.Tone = "danger";
-            _center = Tool("pause", "glass", "center", () => Apply(_step.Mode == RecorderMode.Recording ? VoiceRecorderRule.Pause(_step, Clock()) : VoiceRecorderRule.Resume(_step, Clock())));
-            _send = Tool("send", "main", "send", () => Apply(VoiceRecorderRule.Send(_step, Clock())));
-            _held = Tool("mic", "glass", "held", null);
+            _center = Tool(TsIcons.Pause, "glass", "center", () => Apply(_step.Mode == RecorderMode.Recording ? VoiceRecorderRule.Pause(_step, Clock()) : VoiceRecorderRule.Resume(_step, Clock())));
+            _send = Tool(TsIcons.Send, "main", "send", () => Apply(VoiceRecorderRule.Send(_step, Clock())));
+            _held = Tool(TsIcons.Mic, "glass", "held", null);
             _held.pickingMode = PickingMode.Ignore;
             _center.Cta = true;
             _held.Cta = true;
@@ -66,7 +66,7 @@ namespace TileStories.Services
             TsSurface.Wear(_plate, "stack", "l");
             TsSurface.Wear(_pill, "stack", "l");
             TsSurface.Wear(_lock, "stack", "l");
-            _lock.Add(new TsIcon("lock"));
+            _lock.Add(new TsIcon(TsIcons.Lock));
             _lock.Add(TsChevron.Glyph(TsChevron.Up));
             _glow.AddToClassList(Block + "__glow");
             _head.Add(_glow);
@@ -274,11 +274,11 @@ namespace TileStories.Services
             _pillTime.text = clock;
             _dot.style.display = paused ? DisplayStyle.None : DisplayStyle.Flex;
             _play.style.display = paused ? DisplayStyle.Flex : DisplayStyle.None;
-            _play.Icon = m == RecorderMode.Previewing ? "pause" : "play";
+            _play.Icon = m == RecorderMode.Previewing ? TsIcons.Pause : TsIcons.Play;
             _time.PlaceInFront(paused ? _wave : _dot);
             _wave.Levels = TsVoiceWave.Fit(_levels, WaveCount, paused);
             _wave.Played = paused ? _played : 1f;
-            _center.Icon = paused ? "mic" : "pause";
+            _center.Icon = paused ? TsIcons.Mic : TsIcons.Pause;
             _center.Glyph.Filled = !paused;
             _play.Glyph.Filled = true;
             _center.tooltip = Word(paused ? "vrec_resume" : "vrec_pause");
@@ -289,11 +289,11 @@ namespace TileStories.Services
             _pill.EnableInClassList(Block + "__pill--cancel", cancel);
             _pillDot.style.display = cancel ? DisplayStyle.None : DisplayStyle.Flex;
             _pillTime.style.display = cancel || m == RecorderMode.HoldLocked ? DisplayStyle.None : DisplayStyle.Flex;
-            _pillIcon.Key = cancel ? "trash" : "back";
+            _pillIcon.Function = cancel ? TsIcons.Trash : TsIcons.Back;
             _pillIcon.Filled = cancel;
             _pillIcon.style.display = m == RecorderMode.HoldLocked ? DisplayStyle.None : DisplayStyle.Flex;
             _pillWords.text = Word(VoiceRecorderRule.PillWord(m));
-            _held.Icon = m == RecorderMode.HoldLocked ? "lock" : "mic";
+            _held.Icon = m == RecorderMode.HoldLocked ? TsIcons.Lock : TsIcons.Mic;
             _held.Cta = !cancel;
         }
 

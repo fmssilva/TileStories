@@ -28,11 +28,11 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsScreen | .ts-screen | `Ui/Components/Page/TsScreen.cs` | The page frame: one full screen of one form. | ScreenForm; DockAboveFoot | Level4, Templates, V12Page |
 | TsScrollPage | .ts-scroll-page | `Ui/Components/Page/TsScrollPage.cs` | The scroll page: a page body that scrolls inside its host. | - | Pages |
 
-## L4 components (46)
+## L4 components (48)
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
-| DownloadsView* | .ts-downloads | `Ui/Packs/DownloadsView.cs` | Settings' Downloads area: the visit pack's size, its state and its one button. | - | Pages |
+| DownloadsView* | .ts-downloads | `Ui/Packs/DownloadsView.cs` | Settings' Downloads area: the visit pack's size, state and button. | - | Pages |
 | EdgeIndicatorView | .ts-edge-indicator | `Ui/Components/Edge/EdgeIndicatorView.cs` | The screen's edge a line leaves by (EdgeIndicatorView; the Wall's EdgeGuideRule). | Icon; Pair; Angle | TapLooks, V12Page |
 | FullBalloonView | .ts-full-balloon | `Ui/Components/Balloon/FullBalloonView.cs` | The App tab's Full balloon: a balloon, its line and the tape tied round it, laid out in its parent's px. | - | V12Page |
 | PathLineView* | .ts-path | `Ui/Path/PathLineView.cs` | The app's path line under a page title, from the router's crumb. | - | - |
@@ -40,8 +40,10 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | ScrollPaper* | - | `Ui/Components/Nav/ScrollPaper.cs` | The Sub-row's Scroll layout's paper: a parchment sheet between two wooden rollers, drawn for any height. | - | - |
 | SubRowArc* | - | `Ui/Components/Nav/SubRowArc.cs` | The Sub-row's one top line (SubRowEdgeRule): straight between the corners, in the level-2 light line's fade, clear at both ends (AT-126, AT-277; KIT-U4A: the arcs ... | - | - |
 | SubRowView | .ts-subrow | `Ui/Components/Nav/SubRowView.cs` | The Sub-row: the second row a client's open button shows. | Layout; Head; WellLook; PeriodLook; LayoutValues: row, scroll; WellLooks: raised, sunk, glow; PeriodLooks: raised, glow_underline, outline; KeyLayouts: header, tabs | Level4, MediaControls, Pages, V12Page |
-| TsAnimatedIcon | - | `Ui/Components/Icons/TsAnimatedIcon.cs` | An animated UI icon: frames played once, resting on the glyph. | Glyph | V12Page |
+| TsAnimatedIcon | - | `Ui/Components/Icons/TsAnimatedIcon.cs` | An animated UI icon: its function's frames in a smooth endless loop. | Glyph | Icons, V12Page |
+| TsBadge* | .ts-badge | `Ui/Components/Messages/TsBadge.cs` | The Badge: a picture's tag, or a caption on the photo plate. | Words; Form; Tight; Icon; Glass; Forms: tag, soon, caption, wall, strong; PillShapes: round, tag | Levels, Marks, Pages |
 | TsBubble | .ts-bubble | `Ui/Components/Talk/TsBubble.cs` | The Bubble: the guide's signed tip, a tail down, its actions. | Words; Who; Tail; Unsigned; Mine; Note; Flat; Tails: none, down | Pages |
+| TsChevron* | .ts-chevron | `Ui/Components/Page/TsChevron.cs` | The Chevron: Primary opens a panel or page, Secondary a row. | Form; Direction | Levels, Pages, Templates, V12Page |
 | TsChoice | .ts-choice | `Ui/Components/Talk/TsChoice.cs` | The Choice: a list or grid of options, the picked one marked. | Layout; Layouts: list, grid | Pages, V12Page |
 | TsComet* | .ts-comet | `Ui/Effects/Comet/TsComet.cs` | The App tab effect «Comet»: a gold trail along a path. | Ribbon | - |
 | TsCommandRows | .ts-commands | `Ui/Components/Page/TsCommandRows.cs` | The Command rows: an item's two floors of commands (AT-208, MD-475/476). | Form; Fill; Folded | Level4, Pages, V12Page |
@@ -60,7 +62,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsMediaFrame* | .ts-media | `Ui/Components/Media/TsMediaFrame.cs` | The Media frame: every block picture's frame. | Picture; Flush; Bleed; ThumbRadii: m, s, round | Pages, V12Page |
 | TsMediaGrid* | .ts-media-grid | `Ui/Components/Media/TsMediaGrid.cs` | The media grid (U-CL C7): rows of TsMediaTile, a tall or big tile's column of two beside it, holes that keep a short row's widths. | Dense; BigSpan | - |
 | TsMediaTile* | .ts-media-tile | `Ui/Components/Media/TsMediaTile.cs` | The media tile: one picture tile for every grid and strip. | Shape; Size; Stage; Mark; Shapes: square, big, wide, tall; Sizes: m, s | Pages, TapLooks, Timeline |
-| TsMini | .ts-mini | `Ui/Components/Mini/TsMini.cs` | The Mini: the card's small sheet at the screen's foot, the guide's controls with it. | - | Levels |
+| TsMini | .ts-mini | `Ui/Components/Mini/TsMini.cs` | The Mini: the card's small sheet at the screen's foot. | - | Levels |
 | TsMiniPlan* | .ts-mini-plan | `Ui/Components/Media/TsMiniPlan.cs` | A 360's mini-plan (MD-14, 472; kit since U-CL-PROP-MEDIA, G-P): a compass tile, north up, its ring, view cone and viewer's dot painted from the theme's ... | - | - |
 | TsNavBar | .ts-navbar | `Ui/Components/Nav/TsNavBar.cs` | The Navigation bar: one painted bar of items, one chosen. | - | Level4, Pages, Templates, V11Page, V12Page |
 | TsNotice | .ts-message | `Ui/Components/Messages/TsNotice.cs` | A system notice or toast: the app speaking about itself. | Words; Kind; Status; Sub; Icon; Compact; Wide; Stack; Column; Below; Look; Kinds: system, toast; Statuses: info, warn, ok; Looks: disc, edge, tile | Level4, Marks, Pages, V12Page |
@@ -71,28 +73,27 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsPointMarker* | .ts-pointmarker | `Ui/Components/Page/TsPointMarker.cs` | The Point marker: a numbered disc in its number's category colour. | Number; Chosen; Path | Pages, TapLooks |
 | TsScroll* | .ts-scroll | `Ui/Components/Page/TsScroll.cs` | The page scroller: no bars, fades its cuts, glides, carries drags. | FillPage; Centre | - |
 | TsShowFrame | .ts-show-frame | `Ui/Components/Show/TsShowFrame.cs` | The App tab's «Show frame»: camera corners round what is shown. | Look; Looks: show, scan, target | V12Page |
-| TsStatusRow* | .ts-statusrow | `Ui/Components/Messages/TsStatusRow.cs` | The status row (V12d settings, AT-255, G-A D42): a state told on its own glass row -- the state's disc with its status badge, the | - | V12Page |
+| TsStatusRow* | .ts-statusrow | `Ui/Components/Messages/TsStatusRow.cs` | The status row: a state told on its own glass row. | - | V12Page |
 | TsTimeline | .ts-timeline | `Ui/Components/Timeline/TsTimeline.cs` | The Timeline: Media's lanes, period grid, or dated story events. | Look; Direction | TapLooks, Timeline |
 | TsTopBar | .ts-topbar | `Ui/Components/Page/TsTopBar.cs` | The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band. | - | Level4, Pages, Templates, V12Page |
-| TsTransfer | .ts-transfer | `Ui/Components/Messages/TsTransfer.cs` | The Transfer (U-CL KIT-U4B M7, transferências print): a download's plate -- icon + title, the item and its state, one action, the progress in its well while it moves, ... | - | Level4, V12Page |
-| TsTransport | .ts-transport | `Ui/Components/Mini/TsTransport.cs` | The transport: one owner of the play, pause, seek and stop keys. | Keys: back10, fwd10, prev, next, play, pause, stop; Sizes: s, m | Level4, Pages, V12Page |
-| TsVoiceRecorder* | .ts-vrec | `Ui/Components/Talk/TsVoiceRecorder.cs` | The Voice recorder: the veil over its panel, the tap plate, the hold pill, its gestures. | - | Pages |
+| TsTransfer | .ts-transfer | `Ui/Components/Messages/TsTransfer.cs` | The Transfer: a download's plate with its state and one action. | - | Level4, V12Page |
+| TsTransport | .ts-transport | `Ui/Components/Mini/TsTransport.cs` | The transport: one owner of the play, pause, seek and stop keys. | Sizes: s, m | Level4, Pages, V12Page |
+| TsVoiceRecorder* | .ts-vrec | `Ui/Components/Talk/TsVoiceRecorder.cs` | The Voice recorder: veil, tap plate, hold pill and gestures. | - | Pages |
 | TsVoiceWave* | .ts-wave | `Ui/Components/Talk/TsVoiceWave.cs` | The voice wave: rounded bars following a voice or a take. | - | - |
 
-## L3 elements (18)
+## L3 elements (17)
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
 | TsAvatarButton* | .ts-avbtn | `Ui/Components/Buttons/TsAvatarButton.cs` | The Avatar button: the guide's face, ring, badge and gold light. | Size | Levels, Pages, V11Page, V12Page |
-| TsBadge | .ts-badge | `Ui/Components/Messages/TsBadge.cs` | The Badge: a picture's tag, or a caption on the photo plate, in the page ink. | Words; Form; Tight; Icon; Glass; Forms: tag, soon, caption, wall, strong; PillShapes: round, tag | Levels, Marks, Pages |
-| TsButton | .ts-btn | `Ui/Components/Buttons/TsButton.cs` | The Button: main, tonal, glass, outline (hairline or bold), text, soft, positive or CTA. | Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m | Levels, Pages, Templates, V11Page, V12Page |
+| TsButton | .ts-btn | `Ui/Components/Buttons/TsButton.cs` | The Button: main, tonal, glass, outline, text, soft, positive or CTA. | Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m | Levels, Pages, Templates, V11Page, V12Page |
 | TsButtonStack* | .ts-button-stack | `Ui/Components/Buttons/TsButtonStack.cs` | A button pair or stack: equal widths side by side, stacked when words overflow. | - | Templates, V12Page |
-| TsChevron | .ts-chevron | `Ui/Components/Page/TsChevron.cs` | The Chevron: Primary opens a panel or page, Secondary a row. | Form; Direction | Levels, Pages, Templates, V12Page |
-| TsChip | .ts-chip | `Ui/Components/Chips/TsChip.cs` | The Chip: a filter or a suggestion, with an icon, dot or value. | Words; Kind; On; IconDisc; Icon; Value; Kinds: filter, suggestion | Levels, Marks, Pages, V11Page |
+| TsChip | .ts-chip | `Ui/Components/Chips/TsChip.cs` | The Chip: a filter or a suggestion, with icon, dot or value. | Words; Kind; On; IconDisc; Icon; Value; Kinds: filter, suggestion | Levels, Marks, Pages, V11Page |
 | TsChipRow* | .ts-chiprow | `Ui/Components/Chips/TsChipRow.cs` | The Chip row: one scrolling line fading at its far edge, or wrapped. | Wrap; FadeOff | Pages, V11Page |
 | TsField | .ts-field | `Ui/Components/Fields/TsField.cs` | The Text field, search box and Field button of the kit. | Lead; Rest; Size; Chosen; Open; Kind; Context; Material; State; Value; Placeholder; PlaceholderShort; Lines; Lift; Error; Kinds: text, search, button; Sizes: regular, compact; Contexts: content, chrome; Materials: ... | Level4, Levels, MediaControls, Pages, V12Page |
-| TsIcon* | - | `Ui/Components/Icons/TsIcon.cs` | One UI line icon, drawn with Painter2D at the look's icon stroke (times the look's --ts-icon-stroke-scale: Playful dark 0.8, AT-122). | Key; Filled | MediaControls, Pages, Sheet |
-| TsIconButton | .ts-ibtn | `Ui/Components/Buttons/TsIconButton.cs` | The Icon button: the kit's disc in a 48 pt target; the on-the-wall glyph lights it (CTA) by default (AT-124). | Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon | Level4, Levels, Marks, MediaControls, Pages |
+| TsIcon* | - | `Ui/Components/Icons/TsIcon.cs` | One UI line icon, drawn with Painter2D at the look's icon stroke. | Function; Bold; Filled | Icons, MediaControls, Pages, Sheet |
+| TsIconButton | .ts-ibtn | `Ui/Components/Buttons/TsIconButton.cs` | The Icon button: the kit's disc in a 48 pt target. | Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon | Icons, Level4, Levels, Marks, MediaControls |
+| TsIcons* | - | `Ui/Components/Icons/TsIcons.cs` | The kit's icons by function: drawing, family, state pair, frames, mood. | - | Icons, Pages |
 | TsPeriodKey | .ts-period-key | `Ui/Components/Timeline/TsPeriodKey.cs` | The period key: the one raised date key, worn by the sub-row's period keys and the period head's key (AT-261). | - | Levels |
 | TsPressable* | - | `Ui/Components/Buttons/TsPressable.cs` | The kit's tap base: still, pressed, lit and strong states. | Tones: danger, system | - |
 | TsProgress | .ts-progress | `Ui/Components/Messages/TsProgress.cs` | Progress as a bar, segments or a media time bar, with its two clocks. | Thin; Listening; Marks; Shapes: bar, segments, time | Levels, Marks, Pages |
@@ -114,7 +115,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsReadAlong* | - | `Ui/Components/Type/TsReadAlong.cs` | The read-along: lights the words being said in any text. | - | Pages, V11Page |
 | TsRoughFrame | .ts-rough-frame | `Ui/Components/Surfaces/TsRoughFrame.cs` | Playful's hand-drawn part, painted past its box. | Seed; TailAt; Tail; TailSide; Sides: bottom, top, left, right | - |
 | TsSpinner* | .ts-spinner | `Ui/Components/Type/TsSpinner.cs` | The spinner loader: a round track whose accent quarter turns. | - | Pages |
-| TsText* | .ts-type | `Ui/Components/Type/TsText.cs` | A line of words in one type role, on its size token. | Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ... | Effects, Level4, Levels, Marks, MediaControls |
+| TsText* | .ts-type | `Ui/Components/Type/TsText.cs` | A line of words in one type role, on its size token. | Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ... | Effects, Icons, Level4, Levels, Marks |
 | TsTiles* | .ts-tiles | `Ui/Components/Type/TsTiles.cs` | The tiles loader: five azulejo tiles moving in turn (Premium breathes, Playful hops). | - | Pages |
 
 ## L1 surfaces (15)
@@ -166,6 +167,99 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | WorldPrintRule | `Wall/Runtime/Rules/World/WorldPrintRule.cs` | The printer: a picture leaves the dock and returns (MD-195/325). | Act |
 | StandingFlow | `Wall/Runtime/Panel/World/StandingFlow.cs` | Where the visitor stands for the piece in hand, applied each frame. | SideFor, Forget, Spots |
 | StandingRule | `Wall/Runtime/Rules/Session/StandingRule.cs` | Visitor position: a piece's best spot and the hint to reach it. | Hfov, Distance, Best, Step, Side, Word |
+
+## Icons by function (81)
+
+A page asks for a function, never a drawing: `new TsIconButton(TsIcons.Map)`, `Icon = TsIcons.Close` (kit_lint sections 15-16).
+Chosen or on draws the same drawing bold (`TsIcon.Bold`, `--ts-icon-stroke-bold`); a pair shows its second drawing when on
+(`TsIcon.On`, a `checked` button); an animated function loops (`TsAnimatedIcon`). A missing function enters `TsIcons.cs` first;
+a wall never changes a function's icon. A category's line symbol is a content symbol (`TsIcons.Symbols`). All on the demo page Icons.
+Pairs: an action pair shows the NEXT action (playing → pause, on the wall → to the screen); a state pair shows the CURRENT state
+(checked = the state is on: muted → mute); a toggle keeps its drawing and goes bold.
+
+| function | `TsIcons.` | drawing | family | meaning | more |
+|---|---|---|---|---|---|
+| model_3d | Model3d | model3d | media | 3D model | - |
+| view_360 | View360 | view360 | media | 360 view | - |
+| before_after | BeforeAfter | beforeAfter | media | Before and after | - |
+| media | Media | image | media | Media | - |
+| gallery | Gallery | gallery | media | Gallery | - |
+| animate | Animate | animate | media | Animate | animated |
+| compose | Compose | compose | media | Compose | animated |
+| on_the_wall | OnTheWall | onWall | ar | On the wall | pair action → toScreen, animated |
+| to_screen | ToScreen | toScreen | ar | To the screen | - |
+| full_screen | FullScreen | expand | media | Full screen | pair action → collapse |
+| fit | Fit | fit | media | Fit | - |
+| points | Points | points | media | Points | - |
+| guided_tour | GuidedTour | tour | guides | Guided tour | - |
+| see_through | SeeThrough | eye | media | See through | - |
+| turn_phone | TurnPhone | turnPhone | ar | Turn the phone | - |
+| play | Play | play | media | Play | pair action → pause |
+| cc | Cc | cc | media | Captions | pair toggle |
+| video | Video | video | media | Video | - |
+| about | About | info | about | About | - |
+| story | Story | storyBook | stories | Story | Playful storyBookStars |
+| guide | Guide | guideStar | cta | Guide | - |
+| listen | Listen | headphones | guides | Listen | - |
+| games | Games | knight | play | Games | - |
+| visit | Visit | pin | visit | Visit | - |
+| community | Community | people | community | Community | - |
+| sources | Sources | sources | about | Sources | - |
+| search | Search | search | nav | Search | - |
+| send | Send | send | cta | Send | - |
+| filter | Filter | filters | nav | Filter | - |
+| order | Order | sort | stories | Order | - |
+| map | Map | map | visit | Map | - |
+| explore | Explore | binoculars | nav | Explore | - |
+| history | History | history | nav | History | - |
+| back | Back | back | nav | Back | - |
+| close | Close | close | nav | Close | - |
+| minimise | Minimise | down | nav | Minimise | - |
+| save | Save | heart | community | Save | - |
+| share | Share | share | community | Share | - |
+| download | Download | download | app | Download | - |
+| cloud | Cloud | cloud | app | Cloud content | - |
+| ar | Ar | arCube | ar | AR | - |
+| you | You | user | app | You | - |
+| settings | Settings | gear | app | Settings | - |
+| language | Language | language | app | Language | - |
+| text_size | TextSize | textSize | app | Text size | - |
+| mode | Mode | moon | app | Light or dark | pair action → sun |
+| sound | Sound | sound | media | Sound | pair state → mute |
+| offline | Offline | offline | mood | Offline | mood offline |
+| warning | Warning | warning | mood | Warning | mood warn |
+| error | Error | error | mood | Error | mood error |
+| info | Info | info | nav | Information | - |
+| ar_searching | ArSearching | arSearching | ar | AR searching | animated |
+| ar_point | ArPoint | arWall | ar | AR point at the wall | - |
+| ar_found | ArFound | arFound | ar | AR wall found | - |
+| ar_limited | ArLimited | arLimited | ar | AR limited | mood warn |
+| ar_relocalising | ArRelocalising | arRelocal | ar | AR finding the wall again | - |
+| ar_lost | ArLost | arLost | ar | AR lost | mood error |
+| scale | Scale | scale | ar | Scale | proposed |
+| move | Move | move | ar | Move | proposed |
+| reset | Reset | again | ar | Reset | - |
+| undo | Undo | undo | nav | Undo | proposed |
+| check | Check | check | nav | Done | - |
+| up | Up | up | nav | Up | - |
+| down | Down | down | nav | Down | - |
+| forward | Forward | chev | nav | Forward | - |
+| more | More | more | nav | More | - |
+| add | Add | add | nav | Add | - |
+| mic | Mic | mic | app | Speak | - |
+| trash | Trash | trash | app | Delete | - |
+| lock | Lock | lock | app | Locked | - |
+| spark | Spark | spark | cta | The guide's spark | - |
+| sparkles | Sparkles | sparkles | cta | Something new | - |
+| pause | Pause | pause | media | Pause | - |
+| stop | Stop | stop | media | Stop | - |
+| prev | Prev | prev | media | Previous | - |
+| next | Next | next | media | Next | - |
+| back10 | Back10 | back10 | media | Back 10 seconds | - |
+| fwd10 | Fwd10 | fwd10 | media | Forward 10 seconds | - |
+| compare | Compare | compare | media | Compare | - |
+| arrow | Arrow | arrow | nav | This way | - |
+| camera_off | CameraOff | cameraOff | app | Camera off | - |
 
 ## USS blocks no class owns
 

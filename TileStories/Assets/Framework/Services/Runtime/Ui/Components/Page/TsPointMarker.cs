@@ -83,7 +83,7 @@ namespace TileStories.Services
                 if (!on) { _path?.RemoveFromHierarchy(); _path = null; return; }
                 if (_path == null)
                 {
-                    _path = new TsButton("", "glass", "s") { name = "path", Icon = "chev", pickingMode = PickingMode.Ignore };
+                    _path = new TsButton("", "glass", "s") { name = "path", Icon = TsIcons.Forward, pickingMode = PickingMode.Ignore };
                     _path.AddToClassList(Block + "__path");
                     _path.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
                     Add(_path);

@@ -122,8 +122,8 @@ namespace TileStories.Services
                 style.display = _kind == "status" && _status == "" ? new StyleEnum<DisplayStyle>(DisplayStyle.None) : new StyleEnum<DisplayStyle>(StyleKeyword.Null);
                 TsParts.Modifier(this, Block, Statuses, _status);
                 _half.style.display = _status == "look" || _status == "limited" ? DisplayStyle.Flex : DisplayStyle.None;
-                _mark.Key = _status == "gone" ? "info" : _status == "error" ? "close" : _status == "chosen" ? "check" : "";
-                _mark.style.display = _mark.Key != "" ? DisplayStyle.Flex : DisplayStyle.None;
+                _mark.Function = _status == "gone" ? TsIcons.Info : _status == "error" ? TsIcons.Close : _status == "chosen" ? TsIcons.Check : "";
+                _mark.style.display = _mark.Function != "" ? DisplayStyle.Flex : DisplayStyle.None;
                 _mark.style.rotate = _status == "gone" ? new Rotate(180f) : new Rotate(0f);
                 Retime();
             }

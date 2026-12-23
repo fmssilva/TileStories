@@ -1,3 +1,4 @@
+// App > 1.2 read-only rows: fonts, icons by function, comet, steps.
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -9,9 +10,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // The design system's own Editor rows and lists (App > 1.2.1 Base, 1.2.6 Pages and templates, 1.2.7 Effects and motion).
-    // The parts ap:look, ap:motion, ap:type, ap:frames, ap:fonts and ap:icons are drawn from the index; these are
-    // the rows whose storage is no plain field (a knob's cells, keyed by knob in app/design.json's theme.knobs), the read-only views
     public static class DesignRows
     {
 
@@ -162,7 +160,7 @@ namespace TileStories.Editor
         private static void DrawUiIcons(EditorPartContext ctx, EditorIndex.Row row) =>
             EditorRowDrawers.Passive(row, IconsLine());
 
-        public static string IconsLine() => UiIcons.All.Count + " line icons: " + string.Join(" . ", UiIcons.All.Keys);
+        public static string IconsLine() => TsIcons.All.Count + " icons by function: " + string.Join(" . ", TsIcons.All.Select(f => f.Id + " (" + f.Drawing + ")"));
 
         [EditorRow("app.design-system.effects.comet")]
         private static void DrawComet(EditorPartContext ctx, EditorIndex.Row row) =>

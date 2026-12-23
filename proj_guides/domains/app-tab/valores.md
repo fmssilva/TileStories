@@ -207,7 +207,7 @@ Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (1
 | --ts-navbar-bump-half · --ts-navbar-hi-rise · --ts-navbar-hi-size | 60 · 16 · 48 px | barra de navegação: meia largura do berço (NB-101; o berço é mais largo do que o disco de 50) · quanto o ✦ da barra principal sobe acima da barra · o disco do ✦ (maqueta barra-principal: 0,84 e 0,29 da altura da barra; a palavra «Guide» fica à vista) |
 | --ts-commands-well · -disc · -play · -row2 · -cta · -gap | 48 · 38 · 44 · 44 · 42 · 8 px; sem divisória; altura total 132 | linhas de comando |
 | --ts-topbar-fade-tail | 20 px | barra de topo: a faixa tem a altura do conteúdo (linha ou título grande) mais esta cauda do esvanecer (KIT-FIX) |
-| --ts-disc-light-icon-stroke | 2,4 | disco leve (ícone bold) |
+| --ts-icon-stroke-bold | 2,6 | ícone escolhido ou ligado: o mesmo desenho em negrito (U-ICONS-1; o disco leve volta ao normal) |
 | --ts-disc-s · -m · -l | 36 · 44 · 56 | discos |
 | --ts-disc-point | 16 px | ponto da linha do tempo por escolher (E18; o escolhido é --ts-subrow-dot-chosen; maquetas sub-row e filtros: metade do escolhido) |
 

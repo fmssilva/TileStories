@@ -31,7 +31,7 @@ namespace TileStories.Services
         public const float ContrastMin = 3f;
         public const string ArrowPick = ButtonStateRule.PickPrefix + "disc-path", PillPick = ButtonStateRule.PickPrefix + "chip";
         private readonly VisualElement _arrow = new() { name = "edge-arrow", pickingMode = PickingMode.Ignore };
-        private readonly TsIcon _arrowIcon = new("arrow") { name = "edge-arrow-icon", pickingMode = PickingMode.Ignore };
+        private readonly TsIcon _arrowIcon = new(TsIcons.Arrow) { name = "edge-arrow-icon", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _iconDisc = new() { name = "edge-icon", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _iconGlyph = new("") { name = "edge-icon-glyph", pickingMode = PickingMode.Ignore };
 

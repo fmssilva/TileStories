@@ -1,0 +1,214 @@
+// The icon list by function: complete, pairs and loops whole, old names.
+// A loop rests while not really shown; pairs swap by the Action / State rule.
+using System;
+using System.Collections;
+using System.Linq;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+using TileStories.Services;
+
+namespace TileStories.Editor.Tests
+{
+    [Category("Services")]
+    public class IconRegistryTests
+    {
+        [Test]
+        public void EveryFunction_ResolvesToADrawing_WithAFamilyAndAMeaning()
+        {
+            Assert.GreaterOrEqual(TsIcons.All.Count, 80, "precondition: the whole list");
+            CollectionAssert.AllItemsAreUnique(TsIcons.All.Select(f => f.Id), "one entry per function");
+            foreach (var fn in TsIcons.All)
+            {
+                Assert.IsTrue(TsIcons.Resolves(fn.Id), fn.Id + ": draws");
+                Assert.IsNotEmpty(IconPathRule.Parse(TsIcons.Svg(fn.Drawing)), fn.Id + ": its drawing parses");
+                Assert.IsFalse(string.IsNullOrEmpty(fn.Family) || string.IsNullOrEmpty(fn.Meaning), fn.Id + ": a family and a meaning");
+                if (fn.PlayfulDrawing != null) Assert.IsTrue(UiIcons.Has(fn.PlayfulDrawing), fn.Id + ": its Playful drawing");
+            }
+        }
+
+        [Test]
+        public void TwoFunctions_ShareADrawing_OnlyWhenTheListSaysSo()
+        {
+            foreach (var same in TsIcons.All.GroupBy(f => f.Drawing).Where(g => g.Count() > 1))
+            {
+                var fns = same.ToList();
+                Assert.IsTrue(fns.Skip(1).All(f => f.SharesWith == fns[0].Id || fns[0].SharesWith == f.Id),
+                    same.Key + " drawn by " + string.Join(", ", fns.Select(f => f.Id)) + " without SharesWith");
+            }
+            foreach (var fn in TsIcons.All.Where(f => f.SharesWith != ""))
+                Assert.AreEqual(TsIcons.Of(fn.SharesWith).Drawing, fn.Drawing, fn.Id + " shares " + fn.SharesWith + "'s drawing");
+        }
+
+        [Test]
+        public void EveryPair_HasItsSecondDrawing_AndATogglePairKeepsItsOwn()
+        {
+            foreach (var fn in TsIcons.All.Where(f => f.Pair != IconPair.None))
+            {
+                Assert.IsTrue(TsIcons.Svg(fn.PairDrawing).Length > 0, fn.Id + ": its second drawing " + fn.PairDrawing);
+                Assert.AreEqual(fn.PairDrawing, TsIcons.Drawing(fn.Id, on: true), fn.Id + ": On shows the second drawing");
+                if (fn.Pair == IconPair.Toggle) Assert.AreEqual(fn.Drawing, fn.PairDrawing, fn.Id + ": a toggle only turns bold");
+                else Assert.AreNotEqual(fn.Drawing, fn.PairDrawing, fn.Id + ": an action or state swaps the drawing");
+            }
+            Assert.AreEqual((IconPair.Action, "toScreen"), (TsIcons.Of(TsIcons.OnTheWall).Pair, TsIcons.Of(TsIcons.OnTheWall).PairDrawing));
+            Assert.AreEqual(IconPair.Toggle, TsIcons.Of(TsIcons.Cc).Pair);
+        }
+
+        [Test]
+        public void TheThreeNewDrawings_AreMarkedProposed_AndResetUsesAgain()
+        {
+            CollectionAssert.AreEquivalent(new[] { TsIcons.Scale, TsIcons.Move, TsIcons.Undo }, TsIcons.All.Where(f => f.Proposed).Select(f => f.Id));
+            Assert.AreEqual("again", TsIcons.Of(TsIcons.Reset).Drawing);
+            Assert.AreNotEqual(TsIcons.Of(TsIcons.Scale).Drawing, TsIcons.Of(TsIcons.FullScreen).Drawing, "scale is not expand");
+        }
+
+        [Test]
+        public void OldDrawingNames_LoadAsTheirFunction_AndSymbolsStayWords()
+        {
+            foreach (var kv in TsIcons.Aliases)
+            {
+                Assert.IsTrue(TsIcons.IsFunction(kv.Value), kv.Key + " -> " + kv.Value + ": a function");
+                Assert.AreEqual(kv.Value, TsIcons.FunctionOf(kv.Key), kv.Key + ": loads as its function");
+                Assert.IsTrue(TsIcons.Resolves(kv.Key), kv.Key + ": still draws");
+            }
+            Assert.AreEqual(TsIcons.Settings, TsIcons.FunctionOf("gear"));
+            Assert.AreEqual(TsIcons.Save, TsIcons.FunctionOf("heart"));
+            Assert.AreEqual(TsIcons.Of(TsIcons.Settings).Drawing, new TsIcon("gear").Drawn, "a saved old name draws its function");
+            foreach (string symbol in TsIcons.Symbols)
+            {
+                Assert.IsFalse(TsIcons.IsFunction(symbol), symbol + ": a line symbol, not a function");
+                Assert.AreEqual("", TsIcons.FunctionOf(symbol), symbol + ": never read as an action");
+                Assert.IsTrue(TsIcons.Resolves(symbol), symbol + ": draws as itself");
+            }
+            Assert.AreEqual("", TsIcons.Drawing("no-such-icon"), "an unknown name draws nothing");
+        }
+
+        [Test]
+        public void KitParts_TakeFunctionIds_BoldOnlyWhenChosenOrOn()
+        {
+            var map = new TsIconButton(TsIcons.Map);
+            Assert.AreEqual((TsIcons.Map, TsIcons.Of(TsIcons.Map).Drawing, false), (map.Icon, map.Glyph.Drawn, map.Glyph.Bold), "normal: the line");
+            map.Strong = true;
+            Assert.IsTrue(map.Glyph.Bold, "chosen: the same drawing, bold");
+
+            var cc = new TsIconButton(TsIcons.Cc) { Form = ButtonStateRule.FormChecked, Strong = true };
+            Assert.AreEqual((TsIcons.Of(TsIcons.Cc).Drawing, true), (cc.Glyph.Drawn, cc.Glyph.Bold), "a toggle on: bold, same drawing");
+
+            var wall = new TsIconButton(TsIcons.OnTheWall) { Form = ButtonStateRule.FormChecked, Strong = true };
+            Assert.AreEqual((true, "toScreen"), (wall.Glyph.On, wall.Glyph.Drawn), "an action on: its second drawing");
+
+            var sound = new TsIconButton(TsIcons.Sound) { Form = ButtonStateRule.FormChecked };
+            Assert.AreEqual("sound", sound.Glyph.Drawn, "a state pair off: the current state, sound");
+            sound.Strong = true;
+            Assert.AreEqual((true, "mute"), (sound.Glyph.On, sound.Glyph.Drawn), "a state pair checked = the state is on: muted draws mute");
+
+            var moving = new TsIconButton(TsIcons.OnTheWall) { Form = ButtonStateRule.FormChecked };
+            moving.Animate(TsIcons.OnTheWall);
+            Assert.AreEqual((TsIcons.OnTheWall, TsIcons.OnTheWall), (moving.Icon, moving.Animated.Glyph), "animated: Function stays the glyph");
+            moving.Strong = true;
+            Assert.AreEqual((true, "toScreen"), (moving.Glyph.On, moving.Glyph.Drawn), "animated: its pair still swaps");
+            moving.Icon = TsIcons.Compose;
+            Assert.AreEqual(TsIcons.Compose, moving.Animated.Glyph, "animated: a later Icon = moves the loop");
+
+            var play = new TsIconButton(TsIcons.Play, "main");
+            Assert.IsTrue(play.Glyph.Filled, "the main play is solid");
+
+            var chip = new TsChip("Azulejo", "filter", true);
+            var check = chip.Query<TsIcon>().ToList().FirstOrDefault(i => i.Function == TsIcons.Check);
+            Assert.IsNotNull(check, "the chip's check is asked for by function");
+            Assert.IsTrue(check.Bold, "a chip on: its check is bold");
+        }
+
+        [Test]
+        public void ADisabledChosenDisc_KeepsItsChosenFace()
+        {
+            Assert.AreEqual(ButtonStateRule.DiscState.DisabledChosen, ButtonStateRule.DiscOf(false, false, "", ButtonStateRule.State.Selected));
+            Assert.AreEqual(ButtonStateRule.DiscState.Disabled, ButtonStateRule.DiscOf(false, false, "", ButtonStateRule.State.Normal));
+            Assert.AreEqual(ButtonStateRule.DiscPick[ButtonStateRule.DiscState.Chosen], ButtonStateRule.DiscPick[ButtonStateRule.DiscState.DisabledChosen]);
+            Assert.IsTrue(ButtonStateRule.Bold(ButtonStateRule.State.Selected, false) && ButtonStateRule.Bold(ButtonStateRule.State.Normal, true));
+            Assert.IsFalse(ButtonStateRule.Bold(ButtonStateRule.State.Normal, false), "bold only when chosen or on");
+        }
+
+        [Test]
+        public void TheParser_ReadsLayers_Dashes_Quadratics_AndEllipses()
+        {
+            var layers = IconPathRule.Layers("<path d=\"M2 2h10\"/><path d=\"M2 6h10\" opacity=\"0.35\" stroke-width=\"1.4\"/><circle cx=\"5\" cy=\"5\" r=\"1\" fill=\"1\"/>");
+            Assert.AreEqual(3, layers.Count, "three looks, three layers");
+            Assert.AreEqual((1f, 1f), (layers[0].Opacity, layers[0].Width));
+            Assert.AreEqual(0.35f, layers[1].Opacity, 1e-5f);
+            Assert.AreEqual(0.7f, layers[1].Width, 1e-5f, "a width is a share of the look's stroke 2");
+            Assert.IsTrue(layers[2].Fill);
+            var dashed = IconPathRule.Parse("<path d=\"M0 0h12\" stroke-dasharray=\"2 2\"/>");
+            Assert.AreEqual(3, dashed.Count(o => o.Op == IconOp.Kind.Line), "a 12 line in 2-2 dashes: three dashes");
+            var quad = IconPathRule.Parse("<path d=\"M0 0Q6 6 12 0\"/>");
+            Assert.AreEqual(IconOp.Kind.Cubic, quad[1].Op, "a quadratic becomes a cubic");
+            Assert.AreEqual((12f, 0f), (quad[1].X, quad[1].Y));
+            var ellipse = IconPathRule.Parse("<ellipse cx=\"12\" cy=\"12\" rx=\"6\" ry=\"3\"/>");
+            Assert.AreEqual(18f, ellipse.Max(o => o.X), 1e-4f);
+            Assert.AreEqual(15f, ellipse.Max(o => o.Y), 1e-4f);
+        }
+
+        [Test]
+        public void Loops_HaveEveryFrame_AndAnAnimatedIconAsksByFunction()
+        {
+            foreach (var fn in TsIcons.All.Where(f => f.Frames.HasValue))
+                for (int f = 0; f < fn.Frames.Value.Frames; f++)
+                    Assert.IsTrue(UiIcons.Has(UiIcons.FrameKey(fn.Drawing, f)), fn.Id + " frame " + f);
+            var moving = new TsAnimatedIcon(TsIcons.OnTheWall);
+            Assert.AreEqual(UiIcons.FrameKey("onWall", AnimatedIconRule.OnTheWall.Rest), moving.Drawn, "off a panel it shows its rest frame");
+        }
+
+        [UnityTest]
+        public IEnumerator ALoop_StopsUnderAHiddenAncestor_RunsWhenShownAgain_StopsDetached()
+        {
+            var window = ScriptableObject.CreateInstance<EditorWindow>();
+            window.titleContent = new GUIContent("IconLoopShownTests");
+            UnityBehind.ShowUtility(window);
+            window.position = new Rect(120, 120, 240, 160);
+            try
+            {
+                var page = new VisualElement();
+                page.AddToClassList(ThemeController.AppClass);
+                page.style.width = 200;
+                page.style.height = 100;
+                var sheet = new VisualElement();
+                var icon = new TsAnimatedIcon(TsIcons.OnTheWall);
+                icon.style.width = 24;
+                icon.style.height = 24;
+                sheet.Add(icon);
+                page.Add(sheet);
+                window.rootVisualElement.Add(page);
+                yield return Until(window, () => icon.Looping && icon.layout.width > 0f);
+                Assert.IsTrue(icon.Looping && icon.layout.width > 0f, "precondition: shown, it loops");
+
+                page.style.display = DisplayStyle.None;
+                yield return Until(window, () => !icon.Looping);
+                Assert.IsFalse(icon.Looping, "an ancestor display none: the ticker stops");
+                for (int i = 0; i < 5; i++) yield return null;
+                Assert.IsFalse(icon.Looping, "and stays stopped while hidden");
+
+                page.style.display = DisplayStyle.Flex;
+                yield return Until(window, () => icon.Looping);
+                Assert.IsTrue(icon.Looping, "shown again: it loops again");
+
+                sheet.RemoveFromHierarchy();
+                Assert.IsFalse(icon.Looping, "detached: the ticker stops");
+            }
+            finally
+            {
+                window.Close();
+            }
+        }
+
+        private static IEnumerator Until(EditorWindow window, Func<bool> done)
+        {
+            for (int frame = 0; frame < 120 && !done(); frame++)
+            {
+                window.Repaint();
+                yield return null;
+            }
+        }
+    }
+}

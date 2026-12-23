@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace TileStories.Editor.Tests
 {
-    // ButtonStateRule and GlowRule: the App tab's state hierarchy, the strong role tone, and the glow table per look x mode.
+    // ButtonStateRule and GlowRule: state hierarchy, strong tone, glow table.
     // AT-25 (CTA + Selected > Selected > CTA > Normal), AT-32 (Selected = the button's own hue, strong; no hue = the accent; hues off =
     // the accent), AT-43 (the decided glow tokens, design_review/ot5/src/inject8.js X.TOK).
     [Category("Services")]
@@ -13,8 +13,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void OnTheWall_IsTheCta_ByDefault_ToTheScreenIsNot_AnOwnersChoiceHoldsUntilTheGlyphChanges()
         {
-            Assert.IsTrue(ButtonStateRule.LitByDefault("onWall"), "AT-124: On the wall lights its button");
-            Assert.IsFalse(ButtonStateRule.LitByDefault("toScreen"), "AT-124: To the screen does not");
+            Assert.IsTrue(ButtonStateRule.LitByDefault(TsIcons.OnTheWall), "AT-124: On the wall lights its button");
+            Assert.IsFalse(ButtonStateRule.LitByDefault(TsIcons.ToScreen), "AT-124: To the screen does not");
             var b = new TsIconButton("onWall", "glass", "s");
             Assert.IsTrue(b.Cta, "built with the wall glyph: lit");
             b.Icon = "toScreen";
@@ -120,6 +120,7 @@ namespace TileStories.Editor.Tests
                 [ButtonStateRule.DiscState.Chosen] = (SurfaceTone.Chosen, SurfaceStep.N2, LineMark.None),
                 [ButtonStateRule.DiscState.Cta] = (SurfaceTone.Normal, SurfaceStep.N2, LineMark.Cta),
                 [ButtonStateRule.DiscState.CtaChosen] = (SurfaceTone.Chosen, SurfaceStep.N2, LineMark.Cta),
+                [ButtonStateRule.DiscState.DisabledChosen] = (SurfaceTone.Chosen, SurfaceStep.N2, LineMark.None),
             };
             foreach (var (style, mode) in new[] { ("glass", "light"), ("glass", "dark"), ("balloons", "light"), ("balloons", "dark") })
             {
@@ -142,7 +143,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheDiscState_FollowsTheButton_DisabledOverCtaOverChosenOverLightOverGroup()
         {
-            Assert.AreEqual(ButtonStateRule.DiscState.Disabled, ButtonStateRule.DiscOf(false, true, "media", ButtonStateRule.State.CtaSelected));
+            Assert.AreEqual(ButtonStateRule.DiscState.DisabledChosen, ButtonStateRule.DiscOf(false, true, "media", ButtonStateRule.State.CtaSelected), "disabled keeps its chosen face (U-ICONS-1)");
+            Assert.AreEqual(ButtonStateRule.DiscState.Disabled, ButtonStateRule.DiscOf(false, true, "media", ButtonStateRule.State.Cta));
             Assert.AreEqual(ButtonStateRule.DiscState.CtaChosen, ButtonStateRule.DiscOf(true, true, "", ButtonStateRule.State.CtaSelected));
             Assert.AreEqual(ButtonStateRule.DiscState.Cta, ButtonStateRule.DiscOf(true, false, "", ButtonStateRule.State.Cta));
             Assert.AreEqual(ButtonStateRule.DiscState.Chosen, ButtonStateRule.DiscOf(true, true, "media", ButtonStateRule.State.Selected));

@@ -1,4 +1,4 @@
-// The kit-use guards in ratchet mode: no runtime file holds more raw parts, looks, painters, heads or icons than its allowance.
+// The kit-use guards in ratchet mode, per runtime file.
 // Rules: KitUseGuardSpec. Allowances: KitUseAllowances (each line names the U-CL round that closes it). No UI sheet sets type (K3a).
 using System.Collections.Generic;
 using System.IO;
@@ -109,6 +109,7 @@ namespace TileStories.Editor.Tests
         [TestCase("G-H", KitUseGuardSpec.TopBarOwner, "var x = new TsIconButton(\"close\", \"glass\", \"s\");")]
         [TestCase("G-H", "Assets/Framework/Services/Runtime/Ui/Components/Fields/TsField.cs", "var x = new TsIconButton(\"close\", \"glass\", \"s\");")]
         [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = new TsIcon(\"close\");")]
+        [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var i = new TsIcon(\"on_the_wall\");")]
         [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var k = CardIconKeys.Glyph(\"star\");")]
         [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var s = \"Tap \u2726 for help\";")]
         [TestCase("G-I", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "var s = \"Loading\u2026\";")]

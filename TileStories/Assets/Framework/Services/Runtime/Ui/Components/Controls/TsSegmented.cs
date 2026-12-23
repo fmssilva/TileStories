@@ -118,7 +118,7 @@ namespace TileStories.Services
             item.Add(TsParts.Frame());
             TsParts.Pill(item);
             item.Add(new TsVolume { name = "volume" });
-            item.Add(new TsIcon("check") { name = "check" });
+            item.Add(new TsIcon(TsIcons.Check) { name = "check", Bold = true });
             var label = new TsText(words, "chip") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };
             label.AddToClassList(Block + "__words");
             item.Add(label);

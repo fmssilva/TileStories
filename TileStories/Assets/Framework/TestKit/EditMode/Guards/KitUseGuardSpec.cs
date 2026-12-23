@@ -1,4 +1,4 @@
-// Kit-use guards (G-L raw Label/TextField, G-C look from C#, G-P painter, G-H head outside TsTopBar, G-I icon outside TsIcon, G-K kit colour,
+// Kit-use guards per runtime file, held to KitUseAllowances.
 // G-T look number in kit C#; type lines, K3a) per runtime file, held to KitUseAllowances; level owners and the demo: no face literal and G-W
 // no line/rim/glint/halo literal (KIT-U2); element and component owners G-E no face or edge colour of their own (KIT-U3/U4A; U4B: a component's
 using System.Collections.Generic;
@@ -87,7 +87,7 @@ namespace TileStories.Editor.Tests
                 case "G-P": return ui || p.StartsWith(LookKit) ? 0 : Painter.Matches(code).Count;
                 case "G-H": return !ui ? HeadClass.Matches(code).Count : p == TopBarOwner || !KitHeadClass.IsMatch(code) ? 0 : HeadControl.Matches(code).Count;
                 case "G-I": return p.Contains("/Icons/") ? 0 : Icon.Matches(code).Count + LoneGlyph.Matches(code).Count + IconPicture.Matches(code).Count
-                    + IconName.Matches(code).Cast<Match>().Count(m => UiIcons.Of(m.Groups[1].Value) == "");
+                    + IconName.Matches(code).Cast<Match>().Count(m => !TsIcons.Resolves(m.Groups[1].Value));
                 case "G-K": return ui ? KitColour.Matches(code).Count : 0;
                 case "G-T": return ui || p.StartsWith(LookKit) ? LookNumbers(p, code) : 0;
                 default: throw new KeyNotFoundException(guard);

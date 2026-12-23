@@ -576,3 +576,21 @@ Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs: transform.localPosit
 Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs: transform.position= x1 (world by hand) | why: not in U-KIT-AUDIT2: an offscreen preview stage (render texture), not the wall → U-WC2, or an owner exemption (a question to the Architect)
 Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs: WorldShowFrameRule.Project( x3 (world by hand) | why: finding 25: projects the wall to place Azu by hand → group.Lay: U-WC2
 Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs: WorldShowFrameRule.Project( x1 (world by hand) | why: finding 25: projects the place's corners by hand → group.Lay: U-WC2
+
+## 15 icon by name · icons asked by drawing name outside the kit (U-ICONS-1 snapshot); a reason a line
+Assets/Framework/AppShell/Runtime/AppShellActions.cs: icon by name x3 (icon by name) | why: U-ICONS-2 (domains to the registry)
+Assets/Framework/AppShell/Runtime/Data/AppShellSettings.cs: icon by name x2 (icon by name) | why: U-ICONS-2 (domains to the registry)
+Assets/Framework/Card/Runtime/Blocks/About/FunFactBlockView.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
+Assets/Framework/Card/Runtime/Blocks/Community/FeedbackBlockView.cs: icon by name x2 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
+Assets/Framework/Card/Runtime/Elements/PullQuoteElement.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
+Assets/Framework/Card/Runtime/Sheet/CardActions.cs: icon by name x2 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
+Assets/Framework/Card/Runtime/Sheet/CardShowActions.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
+Assets/Framework/Find/Runtime/FindActions.cs: icon by name x1 (icon by name) | why: U-ICONS-2 (domains to the registry)
+Assets/Framework/Media/Runtime/Page/MediaItemPage.cs: icon by name x2 (icon by name) | why: U-ICONS-2 (domains to the registry)
+Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs: icon by name x1 (icon by name) | why: U-ICONS-2 (domains to the registry)
+Assets/Framework/Media/Runtime/Page/Pieces/AnimationOverlay.cs: icon by name x2 (icon by name) | why: U-ICONS-2 (domains to the registry)
+Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs: icon by name x1 (icon by name) | why: U-ICONS-2 (domains to the registry)
+Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs: icon by name x17 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry)
+Assets/Framework/Wall/Runtime/Data/OnTapSettings.cs: icon by name x1 (icon by name) | why: U-ICONS-2 (domains to the registry)
+Assets/Framework/Wall/Runtime/Rules/Session/ArStatusRule.cs: icon by name x3 (icon by name) | why: U-ICONS-2 (domains to the registry)
+Assets/Framework/Wall/Runtime/Session/Screen/ArStatusPanelView.cs: icon by name x1 (icon by name) | why: U-ICONS-2 (domains to the registry)

@@ -1,3 +1,4 @@
+// The card's swipe, icon words, languages and reading rules, pure.
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -9,13 +10,9 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The pure rules of step 8A-fix (_3.1): the swipe's grab rule, the card words' kit drawings, and the show-after-reading placement
-    // rule with the Editor warning that uses it; and the card's pages (_3.2 step 14): which page a swipe lands on, how a drag follows the
-    // finger, and which drags a paged area leaves to the parts inside it.
     [Category("Card")]
     public class CardGlyphAndReadingRulesTests
     {
-        // ---------------- SwipeGrabRule ----------------
 
         [Test]
         public void SwipeGrab_NeedsMoreThanTheSlop_AndAClearlySidewaysDrag()
@@ -30,7 +27,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(SwipeGrabRule.ClaimsPointer(new Vector2(41f, 40f)), "just more across than down");
         }
 
-        // _3.2 step 14: an area holding whole blocks (the card's pages) leaves a finger to a part that drags by itself; a button is no such part
         [Test]
         public void APagedArea_LeavesAFingerToAPartThatDragsByItself_NeverToAButton()
         {
@@ -40,15 +36,12 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(SwipeGrabRule.LeavesToPart(false, false, true), "taken at touch-down by a stage, a slider, a scrubber");
         }
 
-        // ---------------- SwipePageRule (the card's pages, _3.2 step 14) ----------------
 
-        // The page a released swipe lands on, at 358 px pages (a 390 px phone less the 32 px peek; the threshold is a share of the width)
         [Test]
         public void ASwipe_TurnsOnePageInItsDirection_OnlyPastTheThreshold_AndNeverPastTheFirstOrLast()
         {
             const float width = 358f;
             float threshold = SwipePageRule.MinTravelShare * width;
-            // - half a pixel either side of the threshold (exactly on it is a float's last bit, not a behaviour)
             Assert.AreEqual(1, SwipePageRule.Direction(new Vector2(-threshold - 0.5f, 0f), width), "left just past the threshold: the next page");
             Assert.AreEqual(0, SwipePageRule.Direction(new Vector2(-threshold + 0.5f, 0f), width), "a hair short of it: no turn");
             Assert.AreEqual(-1, SwipePageRule.Direction(new Vector2(threshold + 20f, 0f), width), "right: the previous page");
@@ -76,9 +69,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0f, SwipePageRule.DragOffset(0f, hasPrevious: false, hasNext: false));
         }
 
-        // ---------------- CardIconKeys: every card word is a kit drawing ----------------
 
-        // AT-177: the card draws no icon of its own -- each word of its data maps once to a UiIcons key the kit's TsIcon draws
         [Test]
         public void EveryCardWord_MapsToAKitDrawing_AnUnknownWordDrawsNothing()
         {
@@ -86,8 +77,8 @@ namespace TileStories.Editor.Tests
             {
                 string key = CardIconKeys.KitKeyOf(word);
                 Assert.IsNotEmpty(key, word + " maps to a kit key");
-                Assert.IsNotEmpty(UiIcons.Of(key), word + ": the kit draws " + key);
-                Assert.IsNotEmpty(IconPathRule.Parse(UiIcons.Of(key)), word + ": " + key + " parses");
+                Assert.IsTrue(TsIcons.Resolves(key), word + ": the kit draws " + key);
+                Assert.IsNotEmpty(IconPathRule.Parse(TsIcons.Svg(TsIcons.Drawing(key))), word + ": " + key + " parses");
             }
             Assert.AreEqual("", CardIconKeys.KitKeyOf("no_such_word"));
             Assert.AreEqual("", CardIconKeys.KitKeyOf(null));
@@ -108,7 +99,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("", CardIconKeys.GlyphOf(slot).Key, "an unknown word draws nothing");
         }
 
-        // A language in the card's settings is named as its speakers name it (the wall's record, 8.1); a code with no name shows the code
         [Test]
         public void ALanguage_IsNamedByItsNativeName_ACodeWithNoNameShowsTheCode()
         {
@@ -121,7 +111,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("FR", WallLanguageRule.NameOf(null, "fr"));
         }
 
-        // ---------------- show after reading ----------------
 
         [Test]
         public void ABlockThatWaitsForTheReading_IsInView_OnlyWhenNothingButMetaFollowsIt()

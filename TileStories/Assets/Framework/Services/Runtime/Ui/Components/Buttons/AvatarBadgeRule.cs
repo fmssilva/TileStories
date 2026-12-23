@@ -1,4 +1,4 @@
-// The Avatar button's rules, pure: its states, the badge each shows, its sizes, its ring and its voice.
+// The Avatar button's rules: states, badges, sizes, ring and voice.
 using UnityEngine;
 
 namespace TileStories.Services
@@ -32,7 +32,7 @@ namespace TileStories.Services
         public static float Badge(string size) => Mathf.Max(Px(size) * BadgeShare, BadgeMin);
 
         public static string Icon(AvatarState state) =>
-            state == AvatarState.Normal ? OutIcon : state == AvatarState.Talk ? "pause" : state == AvatarState.Listen || state == AvatarState.Think ? "stop" : "play";
+            state == AvatarState.Normal ? OutIcon : state == AvatarState.Talk ? TsIcons.Pause : state == AvatarState.Listen || state == AvatarState.Think ? TsIcons.Stop : TsIcons.Play;
 
         public static string Word(AvatarState state) =>
             state == AvatarState.Normal ? "gb_label" : state == AvatarState.Talk ? "gcap_pause" : state == AvatarState.Pause ? "gcap_resume"
@@ -44,7 +44,7 @@ namespace TileStories.Services
 
         public static bool ShowsProgress(AvatarState state) => state == AvatarState.Talk || state == AvatarState.Pause;
 
-        public const string OutIcon = "sparkles";
+        public const string OutIcon = TsIcons.Sparkles;
         public static float OutInk => KitTheme.Number("--ts-avatar-badge-out-ink");
         public static float OutStarShare => KitTheme.Number("--ts-avatar-badge-out-star-share");
 

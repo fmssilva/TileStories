@@ -1,4 +1,4 @@
-// The status row (V12d settings, AT-255, G-A D42): a state told on its own glass row -- the state's disc with its status badge, the
+// The status row: a state told on its own glass row.
 using System;
 using UnityEngine.UIElements;
 
@@ -23,7 +23,7 @@ namespace TileStories.Services
             Title.AddToClassList(Block + "__title");
             words.Add(Title);
             Add(words);
-            Close = new TsIconButton("close", "glass", "s", () => closed?.Invoke()) { name = "statusrow-close" };
+            Close = new TsIconButton(TsIcons.Close, "glass", "s", () => closed?.Invoke()) { name = "statusrow-close" };
             Close.AddToClassList(Block + "__close");
             Add(Close);
         }

@@ -110,7 +110,8 @@
   "U-CL-U3",
   "U-CL-U4A",
   "U-CL-U4B",
-  "U-CL-U5"
+  "U-CL-U5",
+  "U-ICONS-1"
  ],
  "indexParts": [
   "ap:look",
@@ -1793,7 +1794,7 @@
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "level 0: the style's choices (styles, roundness, density, voice, line style), its fonts, type, icons and shapes, and the global colours (groups, accent, CTA gold, status)",
+       "sub": "level 0: the style's choices (styles, roundness, density, voice, line style), its fonts, type and shapes, and the global colours (groups, accent, CTA gold, status)",
        "help": "Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Theme, one cell at a time.",
        "block": "M2.0",
        "shown": "built",
@@ -1829,14 +1830,6 @@
          "status": "decided",
          "lab": [
           "ap:type"
-         ]
-        },
-        {
-         "id": "ap:icons",
-         "name": "UI icons",
-         "status": "decided",
-         "lab": [
-          "ap:icons"
          ]
         },
         {
@@ -2027,44 +2020,6 @@
          "help": "The eleven type roles (title, eyebrow, body…): font, size step, weight.",
          "block": "M2.0",
          "source": "TsText.Roles"
-        },
-        {
-         "id": "app.design-system.ui-icons",
-         "name": "UI icons",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:icons",
-         "help": "The one line set."
-        },
-        {
-         "id": "app.design-system.ui-icons.animate",
-         "name": "UI icons › Animated",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:icons",
-         "mark": "new (U-MD2b)",
-         "help": "Read only: Animate (a ball bouncing in a film frame), On the wall (the arrow goes to the wall and back) and Compose (the editing stars twinkle) move twice when they show, then rest on their still drawing; under Reduce motion they stay still.",
-         "unity": "TsAnimatedIcon + AnimatedIconRule, UiIcons.Frames (Services/Ui/Components/Icons), MD-137/341/626"
-        },
-        {
-         "id": "app.design-system.ui-icons.screen-wall-pair",
-         "name": "UI icons › To the screen and On the wall",
-         "kind": "passive",
-         "status": "decided",
-         "part": "ap:icons",
-         "mark": "new (U-MD2b)",
-         "help": "Read only: one pair of icons. On the wall: the arrow into the tiles. To the screen: the arrow leaving the tiles for the phone, at the same 45 degrees.",
-         "unity": "UiIcons toScreen, onWall, MD-334/625"
-        },
-        {
-         "id": "app.design-system.playful-s-doodles-in-ui-icons",
-         "name": "Playful's doodles in UI icons",
-         "kind": "row",
-         "status": "later",
-         "part": "ap:icons",
-         "help": "W's kids kit as Playful's icon set.",
-         "block": "M15",
-         "note": "Designed in L15."
         },
         {
          "id": "app.design-system.primitives.shapes",
@@ -2760,22 +2715,77 @@
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "level 3: each element (discs, chevrons, buttons, fields, segmented, switch, slider, chips, time points, period keys, badge, progress) picks its surface and lines; disc sizes (the group colours are 1.2.1's)",
+       "sub": "level 3: the icons by function, then each element (discs, chevrons, buttons, fields, segmented, switch, slider, chips, time points, period keys, badge, progress) picks its surface and lines; disc sizes (the group colours are 1.2.1's)",
        "help": "An element only picks a surface (depth, step, tone) and its lines; it never paints itself. The disc has seven states (disabled, light, normal, coloured, chosen, call to action, both). Its picks live in the theme per style and mode; an edit here restyles every element at once, the demo screens too.2.4).",
        "block": "U-CL-U3",
        "shown": "built",
-       "unity": "ButtonStateRule (disc states, picks) + ButtonStates.Wear on TsSurface; TsIconButton, TsChevron, TsButton, TsField, TsSegmented, TsSwitch, TsSlider, TsChip, TsStatusDot, TsPeriodKey, TsBadge, TsProgress; theme picks --ts-el-* and --ts-family-* (valores.md)",
+       "unity": "TsIcons (icons by function); ButtonStateRule (disc states, picks) + ButtonStates.Wear on TsSurface; TsIconButton, TsChevron, TsButton, TsField, TsSegmented, TsSwitch, TsSlider, TsChip, TsStatusDot, TsPeriodKey, TsBadge, TsProgress; theme picks --ts-el-* and --ts-family-* (valores.md)",
        "test": "ElementsEditorNodeTests",
        "parts": [
         {
+         "id": "ap:icons",
+         "name": "Icons",
+         "status": "decided",
+         "block": "U-ICONS-1",
+         "lab": [
+          "ap:icons"
+         ]
+        },
+        {
          "id": "ap:elements",
-         "name": "Elements",
+         "name": "Buttons",
          "status": "decided",
          "block": "U-CL-U3",
          "inline": true
         }
        ],
        "rows": [
+        {
+         "id": "app.design-system.ui-icons",
+         "name": "Icons",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:icons",
+         "help": "Read only: every icon by its function (map, close, on the wall…), the drawing it shows and its family. A page asks for a function, never a drawing; normal and bold come from the same drawing.",
+         "block": "U-ICONS-1",
+         "unity": "TsIcons (Services/Ui/Components/Icons): function, drawing, family, pair, frames, mood"
+        },
+        {
+         "id": "app.design-system.elements.icon-stroke",
+         "name": "Icon line",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:icons",
+         "help": "Read only: the icon line per look, and the bold line a chosen or switched-on icon wears (the same drawing, a thicker line).",
+         "block": "U-ICONS-1",
+         "unity": "--ts-icon-stroke, --ts-icon-stroke-bold (valores.md)"
+        },
+        {
+         "id": "app.design-system.elements.icons-page",
+         "name": "Icons page",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:icons",
+         "help": "Opens the Icons page in the Game view, in the four looks: every function normal and bold, its pair and its loop, the disc states, the nav bar's line and the line symbols.",
+         "block": "U-ICONS-1",
+         "options": [
+          {
+           "key": "icons",
+           "name": "Icons"
+          }
+         ],
+         "default": "icons"
+        },
+        {
+         "id": "app.design-system.playful-s-doodles-in-ui-icons",
+         "name": "Playful's doodles in UI icons",
+         "kind": "row",
+         "status": "later",
+         "part": "ap:icons",
+         "help": "W's kids kit as Playful's icon set.",
+         "block": "M15",
+         "note": "Designed in L15."
+        },
         {
          "id": "app.design-system.elements.disc-normal",
          "name": "Disc, normal",
@@ -4806,22 +4816,6 @@
           "min": 8,
           "max": 24,
           "step": 1
-         }
-        },
-        {
-         "id": "app.design-system.elements.light-icon-stroke",
-         "name": "Light disc icon stroke",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:elements",
-         "help": "The stroke of a light disc's bold icon.",
-         "block": "U-CL-U3",
-         "mark": "new (round U-CL KIT-U3)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 1.5,
-          "max": 3,
-          "step": 0.1
          }
         },
         {
@@ -23836,6 +23830,27 @@
    "was": "1.2.5",
    "why": "a reference row became the top bar's and the search's own level-4 picks (KIT-FIX)",
    "proposal": "KIT-FIX"
+  },
+  {
+   "id": "app.design-system.ui-icons.animate",
+   "name": "UI icons › Animated",
+   "was": "1.2.1",
+   "why": "The icons by function list shows which icons loop; the loop is endless and stops when hidden (U-ICONS-1).",
+   "proposal": "U-ICONS-1"
+  },
+  {
+   "id": "app.design-system.ui-icons.screen-wall-pair",
+   "name": "UI icons › To the screen and On the wall",
+   "was": "1.2.1",
+   "why": "A pair is a property of its function in the icons list (U-ICONS-1).",
+   "proposal": "U-ICONS-1"
+  },
+  {
+   "id": "app.design-system.elements.light-icon-stroke",
+   "name": "Light disc icon stroke",
+   "was": "1.2.4",
+   "why": "One bold line for every chosen or switched-on icon (--ts-icon-stroke-bold, U-ICONS-1).",
+   "proposal": "U-ICONS-1"
   }
  ],
  "renamed": [
@@ -25309,6 +25324,13 @@
    "fromId": "app.design-system.elements.field-search",
    "id": "app.design-system.bars-rows.search",
    "proposal": "KIT-FIX"
+  },
+  {
+   "what": "UI icons",
+   "from": "1.2.1",
+   "to": "1.2.4",
+   "id": "ap:icons",
+   "proposal": "U-ICONS-1"
   }
  ],
  "labTodos": [

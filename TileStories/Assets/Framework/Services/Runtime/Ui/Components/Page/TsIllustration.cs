@@ -51,7 +51,7 @@ namespace TileStories.Services
             }
             if (Kind == "camera-off")
             {
-                Add(new TsIcon("cameraOff"));
+                Add(new TsIcon(TsIcons.CameraOff));
                 return;
             }
             Grid = new VisualElement { name = "grid", pickingMode = PickingMode.Ignore };

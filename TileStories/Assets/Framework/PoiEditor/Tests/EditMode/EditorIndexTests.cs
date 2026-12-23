@@ -1,6 +1,6 @@
-// U-CL KIT-U5 (AT-270): the App tab's Styles are numbered by level, 1.2.1 Base to 1.2.10 Lab tools, the level nodes say their level, a
-// vacated number is retired and never used again, every retired or moved id still leads to its home through `moved`, and the level
-// nodes 1.2.2-1.2.5 hold only rows that edit a value (or jump to their home): no planned, later or read-only line.
+// The App tab's Styles numbered by level; level nodes hold value rows.
+// A vacated number is retired and never used again, every retired or moved id still leads to its home through `moved`, and the level
+// nodes 1.2.2-1.2.5 hold only rows that edit a value (or jump to their home): no planned, later or read-only line (1.2.4's Icons list excepted).
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -52,7 +52,7 @@ namespace TileStories.Editor.Tests
         {
             var bad = new List<string>();
             foreach (var node in Styles.Nodes.Where(n => n.Number is "1.2.2" or "1.2.3" or "1.2.4" or "1.2.5"))
-                foreach (var row in EditorIndex.AllRows(node.Rows))
+                foreach (var row in EditorIndex.AllRows(node.Rows).Where(r => r.Part != ElementRows.IconsPart))
                 {
                     bool live = EditorRowDispatch.IsLive(Index, node, row);
                     bool edits = row.Kind != EditorIndex.KindPassive && row.Kind != "view" && row.Kind != EditorIndex.KindList;

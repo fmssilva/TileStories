@@ -38,7 +38,7 @@ namespace TileStories.Services
             Add(ThenClip);
             Handle = new VisualElement { name = "handle", pickingMode = PickingMode.Ignore };
             Handle.AddToClassList(Block + "__handle");
-            Knob = new TsIconButton("compare", "glass", "m") { name = "knob", pickingMode = PickingMode.Ignore, focusable = false };
+            Knob = new TsIconButton(TsIcons.Compare, "glass", "m") { name = "knob", pickingMode = PickingMode.Ignore, focusable = false };
             Knob.AddToClassList(Block + "__knob");
             Knob.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
             Handle.Add(Knob);

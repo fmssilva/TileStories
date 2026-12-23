@@ -238,7 +238,7 @@ namespace TileStories.Services
             live.Lights = new TsLiveGround { name = "live-ground" };
             live.Lights.AddToClassList(LightsClass);
             live.Rim = LayerElement(RimClass);
-            live.Star = new TsIcon("spark") { name = "live-star", pickingMode = PickingMode.Ignore, Filled = true, Ink = StarInkToken };
+            live.Star = new TsIcon(TsIcons.Spark) { name = "live-star", pickingMode = PickingMode.Ignore, Filled = true, Ink = StarInkToken };
             live.Star.AddToClassList(StarClass);
             live.Star.style.position = Position.Absolute;
             live.Star.style.width = live.Star.style.height = StarSize;

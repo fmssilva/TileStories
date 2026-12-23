@@ -3029,11 +3029,11 @@ MonoBehaviour:
       state: 0
       note: 'U-CL K9a (AT-186): the bar icons'' line (pt; --icon-stroke); was NavTokens.uss''
         own'
-    - name: --ts-navbar-stroke-bold
+    - name: --ts-icon-stroke-bold
       value: 2.6
       role: 
       state: 0
-      note: 'U-CL K9a (AT-186): the bold bar icons'' line; was NavTokens.uss'' own'
+      note: 'U-ICONS-1: the bold icon line (chosen or on), one drawing; was --ts-navbar-stroke-bold'
     - name: --ts-navbar-disc-stroke
       value: 2
       role: 
@@ -12547,11 +12547,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-disc-light-icon-stroke
-          value: 2.4
-          role: 
-          state: 0
-          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-navbar-height
           value: 56
           role: 
@@ -14663,11 +14658,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-disc-light-icon-stroke
-          value: 2.4
-          role: 
-          state: 0
-          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-navbar-height
           value: 56
           role: 
@@ -16167,7 +16157,7 @@ MonoBehaviour:
         note: 
       - name: --ts-icon-stroke
         value:
-          value: 3
+          value: 2
           unit: 0
         role: 
         state: 3
@@ -17534,11 +17524,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 
-        - name: --ts-icon-stroke-scale
-          value: 0.6
-          role: 
-          state: 0
-          note: 
         - name: --ts-surf-gradient
           value: 0.3
           role: 
@@ -17634,11 +17619,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-disc-light-icon-stroke
-          value: 2.4
-          role: 
-          state: 0
-          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-navbar-height
           value: 56
           role: 
@@ -19883,12 +19863,6 @@ MonoBehaviour:
           role: 
           state: 3
           note: 
-        - name: --ts-icon-stroke-scale
-          value: 0.6
-          role: 
-          state: 0
-          note: 'AT-212 (U-CL C1, Arq 16 Dec, provisional): Playful dark strokes
-            one lighter step'
         - name: --ts-glow-rim
           value: 1
           role: 
@@ -20124,11 +20098,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
-        - name: --ts-disc-light-icon-stroke
-          value: 2.4
-          role: 
-          state: 0
-          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-navbar-height
           value: 56
           role: 

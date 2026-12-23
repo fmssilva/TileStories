@@ -86,7 +86,7 @@
 .ts-navbar__item:hover, .ts-navbar__item:active { background-color: var(--ts-clear); }
 .ts-navbar__icon { width: var(--ts-navbar-icon); height: var(--ts-navbar-icon); }
 .ts-navbar__icon.ts-icon, .ts-navbar__icon .ts-icon { --icon-stroke: var(--ts-navbar-stroke); }
-.ts-navbar--bold .ts-navbar__item--chosen .ts-navbar__icon.ts-icon, .ts-navbar--bold .ts-navbar__item--chosen .ts-navbar__icon .ts-icon, .ts-navbar--bold .ts-navbar__disc-icon.ts-icon, .ts-navbar--bold .ts-navbar__disc-icon .ts-icon { --icon-stroke: var(--ts-navbar-stroke-bold); }
+.ts-navbar--bold .ts-navbar__item--chosen .ts-navbar__icon.ts-icon, .ts-navbar--bold .ts-navbar__item--chosen .ts-navbar__icon .ts-icon, .ts-navbar--bold .ts-navbar__disc-icon.ts-icon, .ts-navbar--bold .ts-navbar__disc-icon .ts-icon { --icon-stroke: var(--ts-icon-stroke-bold); }
 .ts-navbar__label { white-space: nowrap; margin: var(--ts-space-1) 0 0 0; padding: 0; }
 .ts-navbar--labels-text .ts-navbar__label { margin: 0; }
 .ts-navbar--top .ts-navbar__item { flex-direction: column-reverse; }

@@ -31,7 +31,7 @@ namespace TileStories.Services
 
         public enum State { Normal = 0, Cta = 1, Selected = 2, CtaSelected = 3 }
 
-        public enum DiscState { Disabled, Light, Normal, Coloured, Chosen, Cta, CtaChosen }
+        public enum DiscState { Disabled, Light, Normal, Coloured, Chosen, Cta, CtaChosen, DisabledChosen }
 
         public enum ChevronLine { Accent, Cta }
 
@@ -39,7 +39,7 @@ namespace TileStories.Services
         {
             { DiscState.Disabled, PickPrefix + "disc-normal" }, { DiscState.Light, PickPrefix + "disc-light" }, { DiscState.Normal, PickPrefix + "disc-normal" },
             { DiscState.Coloured, PickPrefix + "disc-coloured" }, { DiscState.Chosen, PickPrefix + "disc-chosen" }, { DiscState.Cta, PickPrefix + "disc-cta" },
-            { DiscState.CtaChosen, PickPrefix + "disc-cta-chosen" },
+            { DiscState.CtaChosen, PickPrefix + "disc-cta-chosen" }, { DiscState.DisabledChosen, PickPrefix + "disc-chosen" },
         };
 
         public static readonly string[] PickNames =
@@ -52,7 +52,7 @@ namespace TileStories.Services
 
         public static readonly string[] Tokens = PickNames.Select(n => PickPrefix + n)
             .Concat(new[] { "about", "stories", "media", "play", "visit" }.Select(g => FamilyPrefix + g))
-            .Concat(new[] { "--ts-disc-s", "--ts-disc-m", "--ts-disc-l", "--ts-disc-label-gap", "--ts-disc-point", "--ts-disc-light-icon-stroke" }).ToArray();
+            .Concat(new[] { "--ts-disc-s", "--ts-disc-m", "--ts-disc-l", "--ts-disc-label-gap", "--ts-disc-point" }).ToArray();
 
         public static string ButtonPick(string kind) =>
             kind == "text" ? null : PickPrefix + "button-" + (System.Array.IndexOf(OwnPickKinds, kind) >= 0 ? kind : "glass");
@@ -65,7 +65,7 @@ namespace TileStories.Services
 
         public static DiscState DiscOf(bool enabled, bool light, string group, State state)
         {
-            if (!enabled) return DiscState.Disabled;
+            if (!enabled) return Strong(state) ? DiscState.DisabledChosen : DiscState.Disabled;
             if (state == State.CtaSelected) return DiscState.CtaChosen;
             if (state == State.Cta) return DiscState.Cta;
             if (state == State.Selected) return DiscState.Chosen;
@@ -96,8 +96,10 @@ namespace TileStories.Services
 
         public static State Of(bool cta, bool selected) => selected ? (cta ? State.CtaSelected : State.Selected) : (cta ? State.Cta : State.Normal);
 
-        public const string WallGlyph = "onWall";
-        public static bool LitByDefault(string icon) => icon == WallGlyph;
+        public const string WallGlyph = TsIcons.OnTheWall;
+        public static bool LitByDefault(string icon) => TsIcons.IsLitByDefault(icon);
+
+        public static bool Bold(State shown, bool on) => Strong(shown) || on;
 
         public static bool Lit(State s) => s == State.Cta || s == State.CtaSelected;
         public static bool Strong(State s) => s == State.Selected || s == State.CtaSelected;

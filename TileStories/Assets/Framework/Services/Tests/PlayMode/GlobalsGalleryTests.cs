@@ -347,7 +347,7 @@ namespace TileStories.Tests
             "--ts-itembar-thumb-step", "--ts-media-tile-wide-cover", "--ts-media-tile-wide-row", "--ts-navbar-bump-half", "--ts-navbar-cradle-gap", "--ts-navbar-disc-filled",
             "--ts-navbar-disc-icon-filled", "--ts-navbar-disc-icon-raised", "--ts-navbar-disc-stroke", "--ts-navbar-float-gap", "--ts-navbar-height-compact",
             "--ts-navbar-icon", "--ts-navbar-inset", "--ts-navbar-pad", "--ts-navbar-raised-radius", "--ts-navbar-room", "--ts-navbar-stroke",
-            "--ts-navbar-stroke-bold", "--ts-point-marker",
+            "--ts-icon-stroke-bold", "--ts-point-marker",
             "--ts-point-marker-radius", "--ts-point-marker-ring", "--ts-scroll-close-lift", "--ts-scrub-band", "--ts-scrub-clear", "--ts-segbar-knob",
             "--ts-segbar-mark", "--ts-segbar-names", "--ts-subrow-close-alpha", "--ts-subrow-close-lift", "--ts-subrow-head-halo-pull", "--ts-subrow-head-halo-room",
             "--ts-subrow-kind-gap", "--ts-subrow-kind-side", "--ts-timeline-cell", "--ts-timeline-dash-gap-step", "--ts-timeline-dash-step", "--ts-timeline-dash-width",

@@ -1,4 +1,4 @@
-// The Bubble: the guide's signed tip, a tail down, its actions. Level 4 (U4B, DC-288): a flat chat message wears its pick, the visitor's
+// The Bubble: the guide's signed tip, a tail down, its actions.
 // smooth in the accent, the Azu's a smooth tone beside it (no outline on either).
 using System;
 using UnityEngine;
@@ -36,7 +36,7 @@ namespace TileStories.Services
             hierarchy.Add(_tail);
             _in.AddToClassList(Block + "__in");
             _sign.AddToClassList(Block + "__sign");
-            _sign.Add(new TsIcon("spark"));
+            _sign.Add(new TsIcon(TsIcons.Spark));
             _who.AddToClassList(Block + "__who");
             _sign.Add(_who);
             _picture.AddToClassList(Block + "__picture");

@@ -61,13 +61,13 @@ namespace TileStories.Services
             Bar.AddToClassList(RootClass + "__row");
             Add(Bar);
             _onClose = onClose;
-            Close = Slot("close", "s", () => _onClose?.Invoke());
+            Close = Slot(TsIcons.Close, "s", () => _onClose?.Invoke());
             Close.name = "ts-topbar-close";
             Func<bool> wasHeld = () => false;
             BackChevron = Chevron("ts-topbar-back", TsChevron.Left, () => { if (!wasHeld()) onBack?.Invoke(); });
             Back = BackChevron.Button;
             wasHeld = LongPress.On(Back, () => onList?.Invoke());
-            Where = new TsIconButton("map", "glass", "s", () => onWhere?.Invoke()) { name = "ts-topbar-where" };
+            Where = new TsIconButton(TsIcons.Map, "glass", "s", () => onWhere?.Invoke()) { name = "ts-topbar-where" };
             Where.AddToClassList(RootClass + "__where");
             Where.Context = TsIconButton.InHead;
             Where.HeadPick = ComponentPicks.TopBarDisc;
@@ -278,7 +278,7 @@ namespace TileStories.Services
             SearchRow.AddToClassList(SearchClass);
             field.AddToClassList(SearchClass + "-field");
             SearchRow.Add(field);
-            FilterTool = filter != null ? field.AddTool("sliders", filterName, filter, bare: true) : null;
+            FilterTool = filter != null ? field.AddTool(TsIcons.Filter, filterName, filter, bare: true) : null;
             int shown = 0;
             foreach (var disc in discs ?? Array.Empty<VisualElement>())
             {

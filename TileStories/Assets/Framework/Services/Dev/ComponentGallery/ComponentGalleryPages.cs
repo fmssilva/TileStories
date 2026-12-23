@@ -28,6 +28,7 @@ namespace TileStories.DevTools
                 case ComponentGalleryHarness.Page.Downloads: return Downloads(backdrop);
                 case ComponentGalleryHarness.Page.Effects: return ComponentGalleryEffects.Build(backdrop);
                 case ComponentGalleryHarness.Page.TapLooks: return ComponentGalleryTapLooks.Build(backdrop);
+                case ComponentGalleryHarness.Page.Icons: return ComponentGalleryIcons.Build(backdrop);
                 case ComponentGalleryHarness.Page.Nav: return Nav(backdrop);
                 case ComponentGalleryHarness.Page.Fields: return Fields(backdrop);
                 case ComponentGalleryHarness.Page.States: return States(backdrop);
@@ -70,8 +71,8 @@ namespace TileStories.DevTools
         private static TsCommandRows LoneWell(bool fill)
         {
             var rows = new TsCommandRows { name = fill ? "cg-commands-fill" : "cg-commands-fit", Form = TsCommandRows.Floors, Fill = fill };
-            rows.Item.Add(new TsIconButton("eye", "glass", "m") { name = "cg-commands-eye" });
-            rows.AddSlot(new TsIconButton("expand", "glass", "m") { name = "cg-commands-expand" });
+            rows.Item.Add(new TsIconButton(TsIcons.SeeThrough, "glass", "m") { name = "cg-commands-eye" });
+            rows.AddSlot(new TsIconButton(TsIcons.FullScreen, "glass", "m") { name = "cg-commands-expand" });
             return rows;
         }
 
@@ -132,11 +133,11 @@ namespace TileStories.DevTools
                 new TsText("Button", "title"),
                 Row(Labeled("Normal", main), Labeled("Pressed", pressed)),
                 Row(Labeled("Disabled", disabled), Labeled("Focused", focused)),
-                Row(Labeled("Tonal", new TsButton("Save", "tonal") { Icon = "heart" }), Labeled("Glass", new TsButton("Map", "glass") { Icon = "compass" }), Labeled("Outline", new TsButton("Map", "outline"))),
+                Row(Labeled("Tonal", new TsButton("Save", "tonal") { Icon = TsIcons.Save }), Labeled("Glass", new TsButton("Map", "glass") { Icon = TsIcons.Map }), Labeled("Outline", new TsButton("Map", "outline"))),
                 Row(Labeled("Text", new TsButton("See all", "text"))),
                 Row(Labeled("S 40", new TsButton("Small", "main", "s")), Labeled("M 48", new TsButton("Regular"))),
                 new TsButton("Put it on the wall") { Full = true },
-                Row(Labeled("Icon buttons", new TsIconButton("search")), Labeled("Solid", new TsIconButton("gear", "solid")), Labeled("Main", new TsIconButton("play", "main")), new TsIconButton("tour") { Named = true, Label = "Tour" })));
+                Row(Labeled("Icon buttons", new TsIconButton(TsIcons.Search)), Labeled("Solid", new TsIconButton(TsIcons.Settings, "solid")), Labeled("Main", new TsIconButton(TsIcons.Play, "main")), new TsIconButton(TsIcons.GuidedTour) { Named = true, Label = "Tour" })));
 
             var family = new TsChip("Family", "filter", true);
             family.Dot(true, "ts-dot--stories");
@@ -147,14 +148,14 @@ namespace TileStories.DevTools
             scroll.Add(Section("Chips",
                 new TsText("Chip", "title"),
                 Row(family, history, art),
-                Row(new TsChip("Who built it?", "suggestion"), new TsChip("Tell me more", "suggestion") { Icon = "sparkles" }),
+                Row(new TsChip("Who built it?", "suggestion"), new TsChip("Tell me more", "suggestion") { Icon = TsIcons.Sparkles }),
                 Row(new TsChip("Speed", "suggestion") { Value = "1x" }, Labeled("Pressed", new TsChip("Story", "filter", true) { ShowPressed = true }))));
 
             var on = new TsSwitch(true);
             scroll.Add(Section("Controls and lists",
                 new TsListRow("Reduce motion", "Calm fades instead of moves", "sliders") { Trailing = new TsSwitch(false) },
                 new TsListRow("Sound", "", "sound") { Trailing = on },
-                new TsListRow("Language", "English", "chat") { Trailing = new TsIcon("chev") }));
+                new TsListRow("Language", "English", "chat") { Trailing = new TsIcon(TsIcons.Forward) }));
 
             scroll.Add(Section("Command rows: width (fit the content, or Fill the parent)",
                 Labeled("Fit (default)", LoneWell(false)), Labeled("Fill", LoneWell(true))));
@@ -162,7 +163,7 @@ namespace TileStories.DevTools
             scroll.Add(Section("List states",
                 new TsList { name = "cg-list" }));
             var states = scroll.Q("cg-list");
-            states.Add(new TsListRow("Rest", "Plain", "chat") { Trailing = new TsIcon("chev") });
+            states.Add(new TsListRow("Rest", "Plain", "chat") { Trailing = new TsIcon(TsIcons.Forward) });
             states.Add(new TsListRow("Pressed", "The shade", "chat") { ShowPressed = true });
             states.Add(new TsListRow("Focus", "The ring", "chat") { ShowFocus = true });
             states.Add(new TsListRow("Chosen", "The visitor's pick", "chat") { Chosen = true });
@@ -183,11 +184,11 @@ namespace TileStories.DevTools
             var messages = new List<VisualElement>();
             foreach (string look in TsNotice.Looks)
             {
-                var banner = new TsNotice("You are offline: the stories you saved still play.", "system", "warn") { Icon = "cloud", Sub = "What you send goes later.", Wide = true, Look = look };
+                var banner = new TsNotice("You are offline: the stories you saved still play.", "system", "warn") { Icon = TsIcons.Cloud, Sub = "What you send goes later.", Wide = true, Look = look };
                 banner.AddAction("OK", null);
                 messages.Add(Labeled(look, banner));
-                messages.Add(Row(new TsNotice("Offline", "system", "warn") { Icon = "cloud", Compact = true, Tapped = () => { }, Look = look },
-                    new TsNotice("Saved to your album.", "system", "ok") { Icon = "check", Look = look },
+                messages.Add(Row(new TsNotice("Offline", "system", "warn") { Icon = TsIcons.Cloud, Compact = true, Tapped = () => { }, Look = look },
+                    new TsNotice("Saved to your album.", "system", "ok") { Icon = TsIcons.Check, Look = look },
                     new TsNotice("Getting the wall ready", "system", "info") { Look = look }));
             }
             var offer = new TsNotice("Take the visit with you?", "toast") { Sub = "Download it now and it works even without a network.", Stack = true, Wide = true };
@@ -213,10 +214,6 @@ namespace TileStories.DevTools
                 new TsText("TileStories", "display-xl"), new TsText("Make the visit yours", "display"), new TsText("A title", "title"),
                 new TsText("A heading", "heading"), new TsText("Body: the words a block tells, in the body face.", "body"),
                 new TsText("A label", "label"), new TsText("A caption under a picture", "caption"), new TsText("An eyebrow", "eyebrow")));
-
-            var icons = El("cg-icons");
-            foreach (var key in UiIcons.All.Keys) icons.Add(new TsIcon(key));
-            scroll.Add(Section("Icons", icons));
 
             scroll.Add(Section("Type options (AT-146, AT-147)",
                 new TsText("Open: a larger body line", "open"), new TsText("Small: the smallest words", "small"),
@@ -327,7 +324,7 @@ namespace TileStories.DevTools
             capsule.Add(new TsPanelBar(Head(), TsPanelBar.OverMedia, TsPanelBar.Top));
             var opaque = El("cg-frame", new TsPanelBar(Head(), TsPanelBar.Opaque, TsPanelBar.Top));
             var bottom = Picture(backdrop, "cg-shot cg-shot--foot");
-            bottom.Add(new TsPanelBar(Row(new TsIconButton("expand", "glass", "s")), TsPanelBar.Gradient, TsPanelBar.Bottom));
+            bottom.Add(new TsPanelBar(Row(new TsIconButton(TsIcons.FullScreen, "glass", "s")), TsPanelBar.Gradient, TsPanelBar.Bottom));
             page.Add(Section("Panel bar: Gradient on top, the item page's head on Gradient, as the capsule over a picture and on Opaque, Gradient at the foot", gradient, onPicture, capsule, opaque, bottom));
             var guideHead = new TsTopBar(null, null, null) { Form = TsTopBar.InPanel };
             guideHead.Lead(Avatar("m", AvatarState.Cta));
@@ -371,7 +368,7 @@ namespace TileStories.DevTools
                 Section("Bars (AT-66, NB-101): the card bar at rest and each group chosen; the main bar at rest and Explore chosen", GroupBars()),
                 Section("Hand line (AT-64): bold CTA, normal button, normal panel; a solid panel with a raised well (E6)",
                     Row(Labeled("CTA bold", new TsButton("Start")), Labeled("Normal", new TsButton("Later", "outline"))),
-                    Row(Labeled("Glass", new TsButton("Map", "glass")), Labeled("Disc", new TsIconButton("search")), Labeled("Main disc", new TsIconButton("play", "main"))),
+                    Row(Labeled("Glass", new TsButton("Map", "glass")), Labeled("Disc", new TsIconButton(TsIcons.Search)), Labeled("Main disc", new TsIconButton(TsIcons.Play, "main"))),
                     panel),
             };
         }
@@ -384,7 +381,7 @@ namespace TileStories.DevTools
             var col = new List<VisualElement>();
             for (int chosen = -1; chosen < BarGroups.Length; chosen++)
             {
-                var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = "sparkles", SelectedIcon = "sparkles", IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
+                var items = new List<TsNavBar.ItemLook> { new() { Words = "Guide", Icon = TsIcons.Sparkles, SelectedIcon = TsIcons.Sparkles, IconToken = "--ts-ink-2", ChosenToken = "--ts-accent", DiscInkToken = NavBarLookRule.InkOn("--ts-accent") } };
                 foreach (var (words, icon, family) in BarGroups)
                 {
                     string token = "--ts-family-" + family;
@@ -442,9 +439,9 @@ namespace TileStories.DevTools
         private static VisualElement ScrollPageShot(bool scrolled)
         {
             var page = new TsScrollPage("cg-scroll-page", "Media", 6);
-            page.Scroll.Add(new TsListRow("Ribeira Palace", "12 things to see", "grid") { Trailing = new TsIcon("chev") });
-            page.Scroll.Add(new TsListRow("The great earthquake", "1 November 1755", "clock") { Trailing = new TsIcon("chev") });
-            page.Scroll.Add(new TsListRow("The new square", "Pombaline", "compass") { Trailing = new TsIcon("chev") });
+            page.Scroll.Add(new TsListRow("Ribeira Palace", "12 things to see", "grid") { Trailing = new TsIcon(TsIcons.Forward) });
+            page.Scroll.Add(new TsListRow("The great earthquake", "1 November 1755", "clock") { Trailing = new TsIcon(TsIcons.Forward) });
+            page.Scroll.Add(new TsListRow("The new square", "Pombaline", "compass") { Trailing = new TsIcon(TsIcons.Forward) });
             if (scrolled)
             {
                 page.Pinned.Hold(El("cg-md-head", new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { Size = "compact" },
@@ -483,8 +480,8 @@ namespace TileStories.DevTools
             framed.Add(layer);
             page.Add(Section("Point layer: 2 chosen, its gold frame, its number beside the frame", framed));
             var empty = new TsEmptyState("The palace in 3D is still on its way", "This model isn't on this wall yet. Meanwhile, the Ribeira Palace has 11 more things to see.");
-            empty.Actions.Add(new TsButton("See the palace's 11") { Icon = "grid" });
-            empty.Actions.Add(new TsButton("Back", "glass") { Icon = "back" });
+            empty.Actions.Add(new TsButton("See the palace's 11") { Icon = TsIcons.Gallery });
+            empty.Actions.Add(new TsButton("Back", "glass") { Icon = TsIcons.Back });
             page.Add(Section("States > Empty: Coming soon", El("cg-frame", empty)));
             var stage = new TsPanel("stage") { name = "cg-stage" };
             stage.Add(new TsText("Stage: the plate over the wall", "heading"));
@@ -511,8 +508,8 @@ namespace TileStories.DevTools
             overPic.Add(Titled("", "close", "settings", TsTopBar.Large, TsPanelBar.OverMedia));
             var sheetShot = Picture(backdrop, "cg-shot cg-shot--tall");
             var sheet = new TsSheet("Ribeira Palace", "Royal \u00b7 lost in 1755");
-            sheet.Add(new TsListRow("Stories", "", "chat") { Trailing = new TsIcon("chev") });
-            sheet.Add(new TsListRow("Tours", "", "tour") { Trailing = new TsIcon("chev") });
+            sheet.Add(new TsListRow("Stories", "", "chat") { Trailing = new TsIcon(TsIcons.Forward) });
+            sheet.Add(new TsListRow("Tours", "", "tour") { Trailing = new TsIcon(TsIcons.Forward) });
             sheetShot.Add(sheet);
             page.Add(Section("Overlays",
                 new TsText("Top bar", "title"),
@@ -634,14 +631,14 @@ namespace TileStories.DevTools
             }
             var buttons = Row();
             for (int k = 0; k < 4; k++)
-                buttons.Add(new TsButton("Guide", "tonal", "s") { Icon = "sparkles", Role = "guide", Cta = k % 2 == 1, Strong = k >= 2 });
+                buttons.Add(new TsButton("Guide", "tonal", "s") { Icon = TsIcons.Sparkles, Role = "guide", Cta = k % 2 == 1, Strong = k >= 2 });
             var onTap = Picture(backdrop);
             onTap.style.height = StyleKeyword.Auto;
             var panel = new TsPanel("glass");
-            panel.Add(Row(new TsIconButton("sparkles", "glass") { Named = true, Role = "guide", Label = "Guide", Cta = true },
-                new TsIconButton("info", "glass") { Named = true, Role = "story", Label = "About" },
-                new TsIconButton("image", "glass") { Named = true, Role = "media", Label = "Media", Strong = true },
-                new TsIconButton("heart", "glass") { Named = true, Role = "save", Label = "Save" }));
+            panel.Add(Row(new TsIconButton(TsIcons.Sparkles, "glass") { Named = true, Role = "guide", Label = "Guide", Cta = true },
+                new TsIconButton(TsIcons.About, "glass") { Named = true, Role = "story", Label = "About" },
+                new TsIconButton(TsIcons.Media, "glass") { Named = true, Role = "media", Label = "Media", Strong = true },
+                new TsIconButton(TsIcons.Save, "glass") { Named = true, Role = "save", Label = "Save" }));
             onTap.Add(panel);
             page.Add(Section("The board (r13): Normal, CTA, Selected, CTA + Selected", Board()));
             page.Add(Section("States",
@@ -666,7 +663,7 @@ namespace TileStories.DevTools
             return new[]
             {
                 new TsText("Avatar button", "caption"), Line(k => Avatar("m", k % 2 == 1 ? AvatarState.Cta : AvatarState.Normal, k >= 2)),
-                new TsText("Icon button", "caption"), Line(k => new TsIconButton("heart", "glass") { Form = ButtonStateRule.FormChecked, Cta = k % 2 == 1, Strong = k >= 2 }),
+                new TsText("Icon button", "caption"), Line(k => new TsIconButton(TsIcons.Save, "glass") { Form = ButtonStateRule.FormChecked, Cta = k % 2 == 1, Strong = k >= 2 }),
                 new TsText("Bar item: Normal, CTA, Selected; then CTA + Selected", "caption"), BoardBar(1, 2), BoardBar(0, 0),
                 new TsText("Button", "caption"), Line(k => new TsButton("Ask", "tonal", "m") { Cta = k % 2 == 1, Strong = k >= 2 }),
                 new TsText("Panel", "caption"), Line(k => k >= 2 ? new TsText("-", "caption") : PanelCell(k == 1)),
@@ -687,7 +684,7 @@ namespace TileStories.DevTools
             int count = lit == chosen ? 1 : 3;
             var items = new List<TsNavBar.ItemLook>();
             for (int i = 0; i < count; i++)
-                items.Add(new TsNavBar.ItemLook { Words = "About", Icon = "info", SelectedIcon = "info", IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconGroup, about),
+                items.Add(new TsNavBar.ItemLook { Words = "About", Icon = TsIcons.About, SelectedIcon = TsIcons.About, IconToken = NavBarLookRule.IconToken(NavBarLookRule.IconGroup, about),
                     ChosenToken = about, DiscInkToken = NavBarLookRule.InkOn(about) });
             bar.RegisterCallback<AttachToPanelEvent>(_ => bar.Show(new TsNavBar.Look { Fill = bar.Playful ? TsNavBar.FillSolid : TsNavBar.FillGlass, Indicator = TsNavBar.IndicatorRaised }, items));
             bar.RegisterCallback<GeometryChangedEvent>(_ => { if (bar.HighlightIndex != lit) bar.Highlight(lit); if (bar.ChosenIndex != chosen) bar.Choose(chosen); });
@@ -731,8 +728,8 @@ namespace TileStories.DevTools
             floating.Add(El("cg-over", Avatar("m", AvatarState.Cta)));
             var places = Row(Labeled("Panel head L", Avatar("l", AvatarState.Talk, level: 0.5f)), Labeled("Card bar M", Avatar("m", AvatarState.Cta)),
                 Labeled("Mini S", Avatar("s", AvatarState.Talk, level: 0.5f)));
-            var send = Row(Labeled("Send", new TsIconButton("send", "main")), Labeled("Icon", El("cg-icons", new TsIcon("send"))),
-                Labeled("Button CTA", new TsButton("Ask the guide", "cta", "s") { Icon = "sparkles" }), Labeled("Tonal", new TsButton("Later", "tonal", "s")));
+            var send = Row(Labeled("Send", new TsIconButton(TsIcons.Send, "main")), Labeled("Icon", El("cg-icons", new TsIcon(TsIcons.Send))),
+                Labeled("Button CTA", new TsButton("Ask the guide", "cta", "s") { Icon = TsIcons.Sparkles }), Labeled("Tonal", new TsButton("Later", "tonal", "s")));
             page.Add(Section("Avatar button",
                 new TsText("States (M): the badge is what a tap does; the gold light always", "caption"), states,
                 new TsText("Sizes", "caption"), sizes,
@@ -806,11 +803,11 @@ namespace TileStories.DevTools
             var page = Page();
             var chrome = Picture(backdrop, "cg-shot cg-shot--top");
             var search = Field("search", "Search or ask", "", "", "chrome");
-            search.AddTool("mic", "Speak");
-            search.AddTool("sliders", "Filters").Selected = true;
+            search.AddTool(TsIcons.Mic, "Speak");
+            search.AddTool(TsIcons.Filter, "Filters").Selected = true;
             chrome.Add(search);
             var content = Field("search", "Search the wall", "Paco", "", "content");
-            content.AddTool("sliders", "Filters");
+            content.AddTool(TsIcons.Filter, "Filters");
             page.Add(Section("Fields",
                 new TsText("Search box over the camera: the mic and Filters in the field (a filter on)", "caption"), chrome,
                 new TsText("Search box on a page, filled", "caption"), content,

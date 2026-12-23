@@ -15,7 +15,7 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Rows drawn from the index in the real POI Editor window, and a planted index.
+    // Rows drawn from the index in the real POI Editor window.
     // 1.2.1 Base, 1.2.7 Effects and motion, the type parts' passives and 1.5's one row: label, (i), order and the edited cell come from the index.
     [Category("PoiEditor")]
     public class EditorRowDrawersTests
@@ -330,14 +330,16 @@ namespace TileStories.Editor.Tests
             yield return OpenApp(TestWall.Load());
             foreach (string part in new[] { "ap:fonts", "ap:icons", "ap:colours" })
                 Assert.IsFalse(EditorPartRegistry.Drawers.ContainsKey(part), part + ": no hand drawer, drawn from its rows");
-            var parts = new[] { "ap:fonts", "ap:type", "ap:icons", "ap:frames" };
+            var parts = new[] { "ap:fonts", "ap:type", "ap:frames" };
             var baseNode = Node("app.design-system.looks");
+            var elements = Node("app.design-system.elements");
             var pages = Node("app.design-system.templates");
             var baseRows = DrawnOrder(baseNode).Where(r => parts.Contains(r.Part)).ToList();
+            var iconRows = DrawnOrder(elements).Where(r => r.Part == "ap:icons").ToList();
             var pageRows = DrawnOrder(pages).ToList();
-            Assert.IsTrue(baseRows.Any(r => EditorRowDispatch.IsLive(Index, baseNode, r)) && pageRows.Any(r => EditorRowDispatch.IsLive(Index, pages, r)),
-                "precondition: 1.2.1's type parts and 1.2.6 each hold built, bound rows");
-            foreach (var (node, rows) in new[] { (baseNode, baseRows), (pages, pageRows) })
+            Assert.IsTrue(baseRows.Any(r => EditorRowDispatch.IsLive(Index, baseNode, r)) && iconRows.Any(r => EditorRowDispatch.IsLive(Index, elements, r))
+                && pageRows.Any(r => EditorRowDispatch.IsLive(Index, pages, r)), "precondition: 1.2.1's type parts, 1.2.4's Icons and 1.2.6 each hold built, bound rows");
+            foreach (var (node, rows) in new[] { (baseNode, baseRows), (elements, iconRows), (pages, pageRows) })
             {
                 var drawn = _drawn.Where(d => rows.Any(r => r.Id == d.Id)).ToList();
                 CollectionAssert.AreEqual(rows.Select(r => r.Id), drawn.Select(d => d.Id), node.Number + ": every row, in the index's order");
@@ -364,11 +366,11 @@ namespace TileStories.Editor.Tests
                 StringAssert.Contains(face, Value("app.design-system.fonts"), "every face of the theme's type");
             foreach (var style in Table.Options("style").Where(o => o.Type != null && !string.IsNullOrEmpty(o.Type.DisplayFont)))
                 StringAssert.Contains(style.Type.DisplayFont, Value("app.design-system.fonts"), style.Option + "'s display face");
-            Assert.Greater(UiIcons.All.Count, 0, "precondition: the icon set is not empty");
-            StringAssert.StartsWith(UiIcons.All.Count + " line icons: ", Value("app.design-system.ui-icons"));
-            foreach (string icon in UiIcons.All.Keys) StringAssert.Contains(icon, Value("app.design-system.ui-icons"));
+            Assert.Greater(TsIcons.All.Count, 0, "precondition: the icon list is not empty");
+            StringAssert.StartsWith(TsIcons.All.Count + " icons by function: ", Value("app.design-system.ui-icons"));
+            foreach (var fn in TsIcons.All) StringAssert.Contains(fn.Id + " (" + fn.Drawing + ")", Value("app.design-system.ui-icons"));
             foreach (string doodles in new[] { "app.design-system.playful-s-doodles-in-ui-icons" })
-                StringAssert.EndsWith("planned, " + baseNode.BlockOf(EditorIndex.AllRows(baseNode.Rows).Single(r => r.Id == doodles)), _drawn.Single(d => d.Id == doodles).Label);
+                StringAssert.EndsWith("planned, " + elements.BlockOf(EditorIndex.AllRows(elements.Rows).Single(r => r.Id == doodles)), _drawn.Single(d => d.Id == doodles).Label);
 
             foreach (var (id, node, tab) in new[]
             {

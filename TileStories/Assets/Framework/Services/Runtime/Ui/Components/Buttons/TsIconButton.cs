@@ -1,6 +1,6 @@
-// The Icon button: the kit's disc in a 48 pt target; the on-the-wall glyph lights it (CTA) by default (AT-124). Level 3 (KIT-U3, AT-266/
-// 269/277): its face wears the pick of its state (disabled, light, normal, coloured, chosen, CTA, CTA + chosen) or of the line a chevron
-// opens from; glass and solid are the normal disc, main the chosen one, plain no face; the special faces (seal, round, balloon) stay theirs.
+// The Icon button: the kit's disc in a 48 pt target.
+// Its face wears the pick of its state (disabled, light, normal, coloured, chosen, CTA, CTA + chosen) or of the line a chevron opens from (269/277); glass and solid are the normal disc, main the chosen one, plain no face; the special faces (seal, round, balloon) stay theirs.
+// Checked swaps a pair (IconPair): Action to the NEXT action (play → pause), State to the CURRENT state (Sound → mute = muted), Toggle goes bold; Animate keeps Function = glyph, so Icon and pairs still work.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -64,8 +64,8 @@ namespace TileStories.Services
         public override bool ContainsPoint(Vector2 localPoint) =>
             localPoint.x >= -_slop.x && localPoint.x <= layout.width + _slop.x && localPoint.y >= -_slop.y && localPoint.y <= layout.height + _slop.y;
 
-        [UxmlAttribute] public string Icon { get => _icon.Key; set { bool lit = ButtonStateRule.LitByDefault(_icon.Key); _icon.Key = value; _icon.Filled = _kind == "main" && (value == "play" || value == "pause"); if (ButtonStateRule.LitByDefault(value) != lit) Cta = !lit; } }
-        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Kinds, _kind); ShowState(); } }
+        [UxmlAttribute] public string Icon { get => _icon.Function; set { bool lit = ButtonStateRule.LitByDefault(_icon.Function); _icon.Function = value; _icon.Filled = _kind == "main" && TsIcons.IsPlayback(value); if (ButtonStateRule.LitByDefault(value) != lit) Cta = !lit; ShowState(); } }
+        [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Kinds, _kind); _icon.Filled = _kind == "main" && TsIcons.IsPlayback(_icon.Function); ShowState(); } }
         [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Modifier(this, Block, Sizes, _size); } }
         [UxmlAttribute] public string Context
         {
@@ -113,7 +113,7 @@ namespace TileStories.Services
 
         public void Animate(string glyph)
         {
-            var moving = new TsAnimatedIcon(glyph);
+            var moving = new TsAnimatedIcon(glyph) { Bold = _icon.Bold, Filled = _icon.Filled };
             _disc.Insert(_disc.IndexOf(_icon), moving);
             _icon.RemoveFromHierarchy();
             _icon = moving;
@@ -159,6 +159,10 @@ namespace TileStories.Services
                 TsSurface.Ink(this, GroupShown == "" ? null : GroupShown);
             }
             else ButtonStates.Show(this, Block, _disc, Shown, Role, _haloShape, _icon);
+            var pair = TsIcons.Of(_icon.Function)?.Pair ?? IconPair.None;
+            bool swaps = pair is IconPair.Action or IconPair.State;
+            _icon.On = check && swaps;
+            _icon.Bold = ButtonStateRule.Bold(Shown, check && !swaps);
             EnableInClassList(Block + "--checked", check);
             _dot.Status = check ? "chosen" : _status;
             ShowLabel();

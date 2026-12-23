@@ -12,7 +12,7 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // U-MD2b's pieces on the Component Gallery's Media controls page, real taps on the real panel (Premium light).
+    // U-MD2b's pieces on the gallery's Media controls page, real taps.
     // The Field button takes one tap anywhere on it; the compact Segmented stands 40 pt on one row; the Sub-row's keys keep 2 pt between
     // them and its dots are 22 pt; the animated icon rests on its still frame.
     [Category("Services")]
@@ -168,7 +168,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheAnimatedIcon_EndsOnItsRestFrame()
+        public IEnumerator TheAnimatedIcon_LoopsForEver_FrameByTheRule()
         {
             var button = Find<TsIconButton>("animated-animate");
             var icon = button.Animated;
@@ -177,15 +177,16 @@ namespace TileStories.Tests
             icon.Clock = () => now;
             icon.Play();
             Assert.AreEqual(0, icon.Frame, "starts on frame 0");
-            now = 0.3;
+            now = 0.35;
             yield return null;
             yield return null;
-            Assert.AreEqual(AnimatedIconRule.FrameAt(0.3f, AnimatedIconRule.Animate, false), icon.Frame, "frame by the rule");
-            now = AnimatedIconRule.Ends(AnimatedIconRule.Animate) + 0.1;
+            int frame = AnimatedIconRule.FrameAt(0.35f, AnimatedIconRule.Animate, false);
+            Assert.AreEqual(frame, icon.Frame, "frame by the rule");
+            now = 0.35 + 10 * AnimatedIconRule.Animate.Cycle;
             yield return null;
             yield return null;
-            Assert.AreEqual(AnimatedIconRule.Animate.Rest, icon.Frame, "rests on its frame (the 3rd)");
-            Assert.AreEqual("animate_" + AnimatedIconRule.Animate.Rest, icon.Key);
+            Assert.AreEqual(frame, icon.Frame, "ten loops later it still moves, on the same beat (U-ICONS-1)");
+            Assert.AreEqual("animate_" + frame, icon.Key);
         }
 
         [UnityTest, Explicit("prints")]

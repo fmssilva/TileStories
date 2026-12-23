@@ -205,6 +205,36 @@ def world_rows():
     return out
 
 
+ICONS_CS = UI_DIR / "Components/Icons/TsIcons.cs"
+ICON_ROW = re.compile(r'\bF\(\s*(\w+)\s*,\s*"(\w+)"\s*,\s*(\w+)\s*,\s*"([^"]*)"([^\n]*)\),')
+
+
+def icon_rows():
+    """[(function, const, drawing, family, meaning, extras)] of the icon registry, from TsIcons.cs."""
+    if not ICONS_CS.is_file():
+        return []
+    text = ICONS_CS.read_text(encoding="utf-8")
+    consts = dict(re.findall(r"\b(\w+)\s*=\s*\"(\w*)\"", text))
+    rows = []
+    for const, drawing, family, meaning, rest in ICON_ROW.findall(text):
+        extras = []
+        pair = re.search(r"IconPair\.(\w+)(?:,\s*\"(\w+)\")?", rest)
+        if pair:
+            extras.append(f"pair {pair.group(1).lower()}" + (f" → {pair.group(2)}" if pair.group(2) else ""))
+        if "frames:" in rest:
+            extras.append("animated")
+        mood = re.search(r"mood:\s*(\w+)", rest)
+        if mood:
+            extras.append("mood " + consts.get(mood.group(1), mood.group(1)))
+        playful = re.search(r'playful:\s*"(\w+)"', rest)
+        if playful:
+            extras.append("Playful " + playful.group(1))
+        if "proposed: true" in rest:
+            extras.append("proposed")
+        rows.append((consts.get(const, const), const, drawing, consts.get(family, family), meaning, ", ".join(extras) or "-"))
+    return rows
+
+
 def render():
     levels, pages = owner_levels(), demos()
     rows, owned = [], set()
@@ -259,6 +289,18 @@ def render():
                 "with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); a gallery laid together passes one `WorldItem.Entry`.", "",
                 "| entry | file | what | calls |", "|---|---|---|---|"]
         out += [f"| {n} | `{rel.replace(SHORT, 'Ui/').replace('Assets/Framework/', '')}` | {cell(what)} | {cell(calls)} |" for n, rel, what, calls in world]
+        out.append("")
+    icons = icon_rows()
+    if icons:
+        out += [f"## Icons by function ({len(icons)})", "",
+                "A page asks for a function, never a drawing: `new TsIconButton(TsIcons.Map)`, `Icon = TsIcons.Close` (kit_lint sections 15-16).",
+                "Chosen or on draws the same drawing bold (`TsIcon.Bold`, `--ts-icon-stroke-bold`); a pair shows its second drawing when on",
+                "(`TsIcon.On`, a `checked` button); an animated function loops (`TsAnimatedIcon`). A missing function enters `TsIcons.cs` first;",
+                "a wall never changes a function's icon. A category's line symbol is a content symbol (`TsIcons.Symbols`). All on the demo page Icons.",
+                "Pairs: an action pair shows the NEXT action (playing → pause, on the wall → to the screen); a state pair shows the CURRENT state",
+                "(checked = the state is on: muted → mute); a toggle keeps its drawing and goes bold.", "",
+                "| function | `TsIcons.` | drawing | family | meaning | more |", "|---|---|---|---|---|---|"]
+        out += [f"| {fid} | {c} | {d} | {fam} | {m} | {x} |" for fid, c, d, fam, m, x in icons]
         out.append("")
     extra = uss_blocks(owned)
     if extra:

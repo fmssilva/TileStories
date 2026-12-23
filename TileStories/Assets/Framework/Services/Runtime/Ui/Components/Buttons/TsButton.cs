@@ -1,4 +1,4 @@
-﻿// The Button: main, tonal, glass, outline (hairline or bold), text, soft, positive or CTA. Its face wears the kind's level-3 pick (KIT-U3).
+﻿// The Button: main, tonal, glass, outline, text, soft, positive or CTA.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -85,7 +85,7 @@ namespace TileStories.Services
                     _icon = new TsIcon();
                     _icon.AddToClassList(Block + "__icon");
                 }
-                _icon.Key = _iconKey;
+                _icon.Function = _iconKey;
                 if (_icon.parent != this) Insert(IndexOf(_words), _icon);
                 ShowCheck();
             }
@@ -102,6 +102,7 @@ namespace TileStories.Services
             if (system || !Worn(state, check))
                 ButtonStates.Show(this, Block, this, state, Role, TsHalo.Pill, _words, _icon);
             EnableInClassList(Block + "--checked", check);
+            if (_icon != null) _icon.Bold = ButtonStateRule.Bold(state, check);
             ShowCheck();
         }
 
@@ -127,7 +128,7 @@ namespace TileStories.Services
             bool check = Checked;
             if (check && _check == null)
             {
-                _check = new TsIcon { name = "check", Key = "check", pickingMode = PickingMode.Ignore };
+                _check = new TsIcon(TsIcons.Check) { name = "check", pickingMode = PickingMode.Ignore, Bold = true };
                 _check.AddToClassList(Block + "__check");
             }
             if (_check != null)

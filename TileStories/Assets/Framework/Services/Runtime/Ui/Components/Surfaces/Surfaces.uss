@@ -69,7 +69,6 @@
 .ts-app .ts-surf--chosen > .ts-icon, .ts-app .ts-surf--chosen .ts-type, .ts-app .ts-inked .ts-surf--chosen > .ts-icon { color: var(--ts-on-accent); }
 .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-path > .ts-icon { color: var(--ts-on-wall-mark); }
 .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-info > .ts-icon, .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-warn > .ts-icon, .ts-app .ts-surf.ts-surf--chosen.ts-surf--hue-ok > .ts-icon { color: var(--ts-system-bg); }
-.ts-app .ts-surf--light > .ts-icon { --icon-stroke: var(--ts-disc-light-icon-stroke); }
 .ts-inked:disabled { opacity: var(--ts-surf-disabled-alpha); }
 .ts-app .ts-surf > .ts-volume, .ts-app .ts-surf-top > .ts-volume { display: flex; }
 .ts-surf-top > .ts-glint { display: none; }

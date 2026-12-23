@@ -1,4 +1,4 @@
-// The Mini: the card's small sheet at the screen's foot, the guide's controls with it.
+// The Mini: the card's small sheet at the screen's foot.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -9,13 +9,13 @@ namespace TileStories.Services
     {
         public new const string Block = "ts-mini";
 
-        private readonly TsIconButton _close = new("close", "glass", "s") { name = "mini-close" };
+        private readonly TsIconButton _close = new(TsIcons.Close, "glass", "s") { name = "mini-close" };
         private readonly TsPressable _open = new(Block + "__open") { name = "mini-open" };
         private readonly VisualElement _pic = new() { name = "mini-pic", pickingMode = PickingMode.Ignore };
         private readonly TsText _title = new("", "chip") { UnityBox = true, name = "mini-title", pickingMode = PickingMode.Ignore, Weight = "bold", Ellipsis = true };
         private readonly TsText _sub = new("", "small") { UnityBox = true, name = "mini-sub", pickingMode = PickingMode.Ignore, Ellipsis = true };
         private readonly VisualElement _controls = new() { name = "mini-controls" };
-        private readonly TsIconButton _end = new("pin", "glass", "s") { name = "mini-end" };
+        private readonly TsIconButton _end = new(TsIcons.Visit, "glass", "s") { name = "mini-end" };
         private readonly TsText _caption = new("", "caption") { UnityBox = true, name = "mini-caption", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _foot = new() { name = "mini-foot" };
         private readonly TsPressable _pop = new(Block + "__pop") { name = "mini-pop" };

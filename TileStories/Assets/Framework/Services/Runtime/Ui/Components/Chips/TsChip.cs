@@ -1,4 +1,4 @@
-// The Chip: a filter or a suggestion, with an icon, dot or value. Level 3 (KIT-U3): it wears --ts-el-chip, on --ts-el-chip-on (+ ✓).
+// The Chip: a filter or a suggestion, with icon, dot or value.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -12,7 +12,7 @@ namespace TileStories.Services
         public static readonly string[] Kinds = { "filter", "suggestion" };
 
         private readonly TsText _words = new("", "chip") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
-        private readonly TsIcon _check = new("check") { name = "check" };
+        private readonly TsIcon _check = new(TsIcons.Check) { name = "check", Bold = true };
         private TsIcon _icon;
         private TsStatusDot _dot;
         private TsText _value;
@@ -69,19 +69,20 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Words { get => _words.Words; set => _words.Words = value ?? ""; }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "filter"; TsParts.Modifier(this, Block, Kinds, _kind); } }
-        [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set { EnableInClassList(Block + "--on", value); _words.Weight = value ? "bold" : "role"; Wear(); } }
+        [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set { EnableInClassList(Block + "--on", value); _words.Weight = value ? "bold" : "role"; if (_icon != null) _icon.Bold = value; Wear(); } }
 
         [UxmlAttribute] public bool IconDisc { get => ClassListContains(Block + "--icon-disc"); set => EnableInClassList(Block + "--icon-disc", value); }
 
         [UxmlAttribute]
         public string Icon
         {
-            get => _icon?.Key ?? "";
+            get => _icon?.Function ?? "";
             set
             {
                 if (string.IsNullOrEmpty(value)) { _icon?.RemoveFromHierarchy(); _icon = null; return; }
                 _icon ??= new TsIcon();
-                _icon.Key = value;
+                _icon.Function = value;
+                _icon.Bold = On;
                 if (_icon.parent != this) Insert(IndexOf(_words), _icon);
             }
         }

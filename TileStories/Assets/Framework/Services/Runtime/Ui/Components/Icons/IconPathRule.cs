@@ -1,4 +1,6 @@
-// One drawing step of an icon in its 24-unit box: move, line, cubic curve or close (every SVG form reduced to these four)
+// One drawing step of an icon: move, line, curve, close.
+// Every SVG form reduces to these four; a layer is a run of elements drawn alike (opacity, width as a share of the look's
+// stroke, fill); dashes become short lines, a zero dash a dot (U-ICONS-1).
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -19,29 +21,126 @@ namespace TileStories.Services
         }
     }
 
+    public sealed class IconLayer
+    {
+        public readonly List<IconOp> Ops = new();
+        public float Opacity = 1f, Width = 1f, FillOpacity = 1f;
+        public bool Fill;
+
+        public bool SameLook(IconLayer o) => Opacity == o.Opacity && Width == o.Width && Fill == o.Fill && FillOpacity == o.FillOpacity;
+    }
+
     public static class IconPathRule
     {
-        private static readonly Regex Element = new Regex("<(path|circle|rect)\\s([^>]*)/?>");
-        private static readonly Regex Attribute = new Regex("([a-z]+)=\"([^\"]*)\"");
+        private static readonly Regex Element = new Regex("<(path|circle|ellipse|rect)\\s([^>]*)/?>");
+        private static readonly Regex Attribute = new Regex("([a-z-]+)=\"([^\"]*)\"");
         private static readonly Regex Token = new Regex("[A-Za-z]|[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?");
         private const float Kappa = 0.5522848f;
 
         public static List<IconOp> Parse(string svg)
         {
             var ops = new List<IconOp>();
+            foreach (var layer in Layers(svg)) ops.AddRange(layer.Ops);
+            return ops;
+        }
+
+        public static List<IconLayer> Layers(string svg)
+        {
+            var layers = new List<IconLayer>();
             foreach (Match e in Element.Matches(svg ?? ""))
             {
                 var a = new Dictionary<string, string>();
                 foreach (Match m in Attribute.Matches(e.Groups[2].Value)) a[m.Groups[1].Value] = m.Groups[2].Value;
-                float F(string k) => a.TryGetValue(k, out var v) ? float.Parse(v, CultureInfo.InvariantCulture) : 0f;
+                float F(string k, float otherwise = 0f) => a.TryGetValue(k, out var v) ? float.Parse(v, CultureInfo.InvariantCulture) : otherwise;
+                var ops = new List<IconOp>();
                 switch (e.Groups[1].Value)
                 {
                     case "path": Path(a.TryGetValue("d", out var d) ? d : "", ops); break;
                     case "circle": Ellipse(F("cx"), F("cy"), F("r"), F("r"), ops); break;
+                    case "ellipse": Ellipse(F("cx"), F("cy"), F("rx"), F("ry"), ops); break;
                     case "rect": Rect(F("x"), F("y"), F("width"), F("height"), a.ContainsKey("rx") ? F("rx") : F("ry"), ops); break;
                 }
+                if (a.TryGetValue("stroke-dasharray", out var dash)) ops = Dashed(ops, Numbers(dash));
+                var look = new IconLayer
+                {
+                    Opacity = F("opacity", 1f), Width = F("stroke-width", 2f) / 2f, FillOpacity = F("fill-opacity", 1f),
+                    Fill = a.TryGetValue("fill", out var fill) && fill != "none",
+                };
+                var last = layers.Count > 0 ? layers[layers.Count - 1] : null;
+                if (last == null || !last.SameLook(look)) layers.Add(last = look);
+                last.Ops.AddRange(ops);
             }
-            return ops;
+            return layers;
+        }
+
+        private static List<float> Numbers(string list)
+        {
+            var n = new List<float>();
+            foreach (Match m in Token.Matches(list)) n.Add(float.Parse(m.Value, CultureInfo.InvariantCulture));
+            return n;
+        }
+
+        public static List<IconOp> Dashed(List<IconOp> ops, List<float> pattern)
+        {
+            float total = 0f;
+            foreach (float p in pattern) total += Math.Max(0f, p);
+            if (pattern.Count == 0 || total <= 0f) return ops;
+            if (pattern.Count % 2 == 1) pattern.AddRange(pattern.ToArray());
+            var outOps = new List<IconOp>();
+            foreach (var line in Polylines(ops))
+            {
+                int at = 0;
+                float left = pattern[0], ox = line[0].x, oy = line[0].y;
+                bool on = true;
+                if (left <= 0f) { outOps.Add(new IconOp(IconOp.Kind.Move, ox, oy)); outOps.Add(new IconOp(IconOp.Kind.Line, ox + 0.01f, oy)); }
+                else outOps.Add(new IconOp(IconOp.Kind.Move, ox, oy));
+                for (int i = 1; i < line.Count; i++)
+                {
+                    float x0 = line[i - 1].x, y0 = line[i - 1].y, x1 = line[i].x, y1 = line[i].y;
+                    float len = (float)Math.Sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0)), done = 0f;
+                    while (len - done > 1e-4f)
+                    {
+                        float step = Math.Min(left, len - done);
+                        done += step;
+                        left -= step;
+                        float px = x0 + (x1 - x0) * done / len, py = y0 + (y1 - y0) * done / len;
+                        outOps.Add(new IconOp(on ? IconOp.Kind.Line : IconOp.Kind.Move, px, py));
+                        if (left > 1e-4f) continue;
+                        at = (at + 1) % pattern.Count;
+                        left = pattern[at];
+                        on = at % 2 == 0;
+                        if (on && left <= 1e-4f) { outOps.Add(new IconOp(IconOp.Kind.Move, px, py)); outOps.Add(new IconOp(IconOp.Kind.Line, px + 0.01f, py)); }
+                    }
+                }
+            }
+            return outOps;
+        }
+
+        private static List<List<(float x, float y)>> Polylines(List<IconOp> ops)
+        {
+            var lines = new List<List<(float x, float y)>>();
+            List<(float x, float y)> cur = null;
+            (float x, float y) start = (0, 0), pen = (0, 0);
+            foreach (var op in ops)
+            {
+                switch (op.Op)
+                {
+                    case IconOp.Kind.Move: cur = new List<(float, float)> { (op.X, op.Y) }; lines.Add(cur); start = pen = (op.X, op.Y); break;
+                    case IconOp.Kind.Line: cur?.Add((op.X, op.Y)); pen = (op.X, op.Y); break;
+                    case IconOp.Kind.Cubic:
+                        for (int s = 1; s <= 12; s++)
+                        {
+                            float t = s / 12f, u = 1 - t;
+                            cur?.Add((u * u * u * pen.x + 3 * u * u * t * op.X1 + 3 * u * t * t * op.X2 + t * t * t * op.X,
+                                      u * u * u * pen.y + 3 * u * u * t * op.Y1 + 3 * u * t * t * op.Y2 + t * t * t * op.Y));
+                        }
+                        pen = (op.X, op.Y);
+                        break;
+                    case IconOp.Kind.Close: cur?.Add(start); pen = start; break;
+                }
+            }
+            lines.RemoveAll(l => l.Count < 2);
+            return lines;
         }
 
         public static void Path(string d, List<IconOp> ops)
@@ -83,6 +182,14 @@ namespace TileStories.Services
                         x = ox + N(); y = oy + N();
                         ops.Add(new IconOp(IconOp.Kind.Cubic, x, y, x1, y1, x2, y2));
                         cx = x2; cy = y2; lastCubic = true;
+                        break;
+                    }
+                    case 'Q':
+                    {
+                        float qx = ox + N(), qy = oy + N();
+                        float ex = ox + N(), ey = oy + N();
+                        ops.Add(new IconOp(IconOp.Kind.Cubic, ex, ey, x + 2f / 3f * (qx - x), y + 2f / 3f * (qy - y), ex + 2f / 3f * (qx - ex), ey + 2f / 3f * (qy - ey)));
+                        x = ex; y = ey; lastCubic = false;
                         break;
                     }
                     case 'S':

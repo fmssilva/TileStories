@@ -1,4 +1,4 @@
-// The Chevron: Primary opens a panel or page, Secondary a row. Level 3 (KIT-U3, AT-277): a light disc in the colour of the line it
+// The Chevron: Primary opens a panel or page, Secondary a row.
 // opens from -- accent, or the gold of a CTA line (no face, a gold ring and icon); with no line, a plain light disc.
 using System;
 using UnityEngine;
@@ -22,7 +22,7 @@ namespace TileStories.Services
         public TsChevron(string direction, string form = Primary, Action clicked = null)
         {
             AddToClassList(Block);
-            Button = new TsIconButton("down", "glass", "s", clicked) { name = "button", Light = true };
+            Button = new TsIconButton(TsIcons.Down, "glass", "s", clicked) { name = "button", Light = true };
             Add(Button);
             Disc = Button.Q(className: TsIconButton.Block + "__disc");
             Direction = direction;
@@ -36,7 +36,7 @@ namespace TileStories.Services
             return glyph;
         }
 
-        private static string GlyphKey(string direction) => direction == Up ? "up" : direction == Left ? "back" : direction == Right ? "chev" : "down";
+        private static string GlyphKey(string direction) => direction == Up ? TsIcons.Up : direction == Left ? TsIcons.Back : direction == Right ? TsIcons.Forward : TsIcons.Down;
 
         public TsIconButton Button { get; }
         public VisualElement Disc { get; }

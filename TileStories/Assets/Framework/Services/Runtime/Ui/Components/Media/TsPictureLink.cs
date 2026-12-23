@@ -13,7 +13,7 @@ namespace TileStories.Services
         private readonly VisualElement _picture = new() { name = "picture", pickingMode = PickingMode.Ignore };
         private readonly TsText _tag = new("", "small") { UnityBox = true, name = "tag", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private readonly TsText _words = new("", "label") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore };
-        private readonly TsIcon _next = new("next") { name = "next", pickingMode = PickingMode.Ignore };
+        private readonly TsIcon _next = new(TsIcons.Next) { name = "next", pickingMode = PickingMode.Ignore };
 
         public TsTap Answer { get; }
 

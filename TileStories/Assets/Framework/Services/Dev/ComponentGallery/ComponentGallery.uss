@@ -17,6 +17,10 @@
 .cg-cell > .ts-type--caption { margin-top: var(--ts-space-1); }
 .cg-icons { flex-direction: row; flex-wrap: wrap; }
 .cg-icons > .ts-icon { width: var(--ts-audio-glyph); height: var(--ts-audio-glyph); margin: var(--ts-space-2); color: var(--ts-ink); }
+.cg-icon-row { flex-direction: row; align-items: center; margin-bottom: var(--ts-space-2); }
+.cg-icon-row > .cg-icons { flex-shrink: 0; flex-wrap: nowrap; }
+.cg-icon-row__words { flex-grow: 1; flex-shrink: 1; margin-left: var(--ts-space-2); }
+.cg-icons--navbar > .ts-icon { --icon-stroke: var(--ts-navbar-stroke); }
 
 .cg-screen { flex-grow: 1; }
 .cg-flow { flex-grow: 1; padding: var(--ts-space-5); justify-content: space-between; }

@@ -1,6 +1,6 @@
-// App > 1.2.4 Level 3 · Elements (U-CL KIT-U3, AT-272): each element row picks its level-1 surface (depth, step, tone) per
-// Theme x Mode; its level-2 line marks (+cta, +chosen, +bare, +path) stay as the theme has them and show beside the pick. The disc
-// sizes, label gap and light icon stroke are sliders (SurfaceRows.Cell); the group colours are 1.2.1's (ColourRows).
+// App > 1.2.4 Level 3: the Icons part, then the Buttons.
+// Each element row picks its level-1 surface per Theme x Mode; its line marks stay and show beside the pick (U-CL KIT-U3).
+// The disc sizes are sliders (SurfaceRows.Cell); the icon line is read here, its page opens from the Icons part (U-ICONS-1).
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -14,6 +14,12 @@ namespace TileStories.Editor
     {
         public const string Node = "app.design-system.elements", Part = "ap:elements", Prefix = Node + ".";
         public const string DemoRow = Prefix + "demo-screen", SheetsRow = Prefix + "element-sheets";
+        public const string IconsPart = "ap:icons", IconsRow = "app.design-system.ui-icons", StrokeRow = Prefix + "icon-stroke", IconsPageRow = Prefix + "icons-page";
+
+        public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> IconsPageOf = new Dictionary<string, ComponentGalleryHarness.Page>
+        {
+            ["icons"] = ComponentGalleryHarness.Page.Icons,
+        };
 
         public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> DemoOf = new Dictionary<string, ComponentGalleryHarness.Page>
         {
@@ -42,14 +48,13 @@ namespace TileStories.Editor
             [Prefix + "disc-l"] = "--ts-disc-l",
             [Prefix + "disc-label-gap"] = "--ts-disc-label-gap",
             [Prefix + "disc-point"] = "--ts-disc-point",
-            [Prefix + "light-icon-stroke"] = "--ts-disc-light-icon-stroke",
         };
 
         public static string TokenOf(string rowId) => ButtonStateRule.PickPrefix + rowId.Substring(Prefix.Length);
 
         internal static ThemeAsset AssetForTest;
         internal static System.Action<ComponentGalleryHarness.Page> OpenForTest;
-        private static string _wall = "", _sheet = "";
+        private static string _wall = "", _sheet = "", _icons = "";
         private static ThemeAsset Asset => AssetForTest != null ? AssetForTest : ThemeController.Load(ThemeController.DefaultThemeKey);
         private static readonly Dictionary<string, (string Theme, string Mode)> LayoutCell = new();
         private static bool _save;
@@ -81,6 +86,27 @@ namespace TileStories.Editor
         [EditorRow(DemoRow)]
         private static void DrawDemo(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Demo(row, ref _wall, DemoOf, OpenForTest);
 
+        [EditorRow(IconsPageRow)]
+        private static void DrawIconsPage(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Demo(row, ref _icons, IconsPageOf, OpenForTest);
+
+        [EditorRow(StrokeRow)]
+        private static void DrawStroke(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, StrokeLine(Asset));
+
+        public static string StrokeLine(ThemeAsset asset)
+        {
+            if (asset == null) return "no theme asset";
+            var cells = new List<string>();
+            foreach (var style in asset.Styles)
+                foreach (var mode in style.modes)
+                {
+                    var theme = asset.ResolverFor(mode.key, new[] { "style-" + style.key });
+                    string line = theme.TryPixels(TsIcon.StrokeToken, out float s) ? s.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) : "?";
+                    string bold = theme.TryNumber(TsIcon.BoldToken, out float b) || theme.TryPixels(TsIcon.BoldToken, out b) ? b.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) : "?";
+                    cells.Add(EditorRowDrawers.NameOf(style.key) + " " + EditorRowDrawers.NameOf(mode.key) + " " + line + ", bold " + bold);
+                }
+            return string.Join(" . ", cells);
+        }
+
         [EditorRow(SheetsRow)]
         private static void DrawSheets(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Demo(row, ref _sheet, SheetsOf, OpenForTest);
 
@@ -89,7 +115,6 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "disc-l")]
         [EditorRow(Prefix + "disc-label-gap")]
         [EditorRow(Prefix + "disc-point")]
-        [EditorRow(Prefix + "light-icon-stroke")]
         private static void DrawMeasure(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Cell(ctx, row, Asset, MeasureOf[row.Id], "Elements");
 
         [EditorRow(Prefix + "disc-normal")]

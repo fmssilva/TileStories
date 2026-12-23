@@ -1,4 +1,4 @@
-// Shows a button's state on its face: the state classes, the gold halo when lit, the strong role tone when selected. Level 3 (KIT-U3):
+// Shows a button's state on its face: classes, halo, strong tone.
 // an element's face wears its state's pick (ButtonStateRule) through TsSurface, and its ink, instead of painting itself.
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -70,7 +70,7 @@ namespace TileStories.Services
                 return;
             }
             var disc = ButtonStateRule.DiscOf(root.enabledSelf, light, group, state);
-            bool filled = disc == ButtonStateRule.DiscState.Chosen || disc == ButtonStateRule.DiscState.CtaChosen;
+            bool filled = disc is ButtonStateRule.DiscState.Chosen or ButtonStateRule.DiscState.CtaChosen or ButtonStateRule.DiscState.DisabledChosen;
             string ink = disc == ButtonStateRule.DiscState.Coloured ? group : filled ? (string.IsNullOrEmpty(group) ? TsSurface.AccentInk : group) : ring ? TsSurface.AccentInk : null;
             bool bare = disc == ButtonStateRule.DiscState.Normal || disc == ButtonStateRule.DiscState.Disabled || disc == ButtonStateRule.DiscState.Light;
             Wear(root, face, plain != null && bare ? plain : ButtonStateRule.DiscPick[disc], group, ink, ring && !filled ? LineMark.Chosen : LineMark.None);

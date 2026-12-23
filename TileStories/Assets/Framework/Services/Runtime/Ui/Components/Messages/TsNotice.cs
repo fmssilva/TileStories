@@ -48,7 +48,7 @@ namespace TileStories.Services
             Add(_text);
             _acts.AddToClassList(Block + "__acts");
             Add(_acts);
-            _close = new TsIconButton("close", "plain", "s", () => _closed?.Invoke()) { name = "close" };
+            _close = new TsIconButton(TsIcons.Close, "plain", "s", () => _closed?.Invoke()) { name = "close" };
             _close.AddToClassList(Block + "__close");
             Add(_close);
             Closed = null;

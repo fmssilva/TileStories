@@ -62,7 +62,7 @@ namespace TileStories.Services
             opt.Add(text);
             var mark = new VisualElement { pickingMode = PickingMode.Ignore };
             mark.AddToClassList(Block + "__mark");
-            mark.Add(new TsIcon("check"));
+            mark.Add(new TsIcon(TsIcons.Check) { Bold = true });
             ButtonStates.Hook(mark, () => ButtonStates.Wear(mark, mark, ButtonStateRule.PickPrefix + "badge", size: "round"));
             opt.Add(mark);
             _options.Add(opt);

@@ -21,7 +21,7 @@ namespace TileStories.Services
         public static readonly string[] Lifts = { "raised" };
 
         private readonly VisualElement _box = new() { name = "box" };
-        private readonly TsIcon _glass = new("search") { name = "glass" };
+        private readonly TsIcon _glass = new(TsIcons.Search) { name = "glass" };
         private readonly TextField _input = new() { name = "input" };
         private readonly VisualElement _tools = new() { name = "tools", pickingMode = PickingMode.Ignore };
         private readonly TsIconButton _clear;
@@ -34,7 +34,7 @@ namespace TileStories.Services
         private TsIconButton _ask;
         private readonly VisualElement _wordsBox = new() { name = "words-box", pickingMode = PickingMode.Ignore };
         private readonly TsText _words = new("", "body") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, enableRichText = true };
-        private readonly TsIcon _filter = new("sliders") { name = "filter" };
+        private readonly TsIcon _filter = new(TsIcons.Filter) { name = "filter" };
         private TsTap _press;
         private string _lead = "", _rest = "", _size = "regular";
         private bool _chosen, _open;
@@ -55,7 +55,7 @@ namespace TileStories.Services
             _input.textEdition.placeholder = _placeholder;
             _input.textEdition.hidePlaceholderOnFocus = false;
             _tools.AddToClassList(Block + "__tools");
-            _clear = new TsIconButton("close", "glass", "s", () => Value = "") { name = "clear" };
+            _clear = new TsIconButton(TsIcons.Close, "glass", "s", () => Value = "") { name = "clear" };
             _clear.Context = "field";
             _clear.AddToClassList(Block + "__clear");
             _spinner.AddToClassList(Block + "__spinner");
@@ -72,7 +72,7 @@ namespace TileStories.Services
             _box.Add(_filter);
             _wordsBox.RegisterCallback<GeometryChangedEvent>(_ => ShowWords());
             _message.AddToClassList(Block + "__msg");
-            _message.Add(new TsIcon("info"));
+            _message.Add(new TsIcon(TsIcons.Info));
             _message.Add(_messageWords);
             Add(_box);
             Add(_message);
@@ -188,7 +188,7 @@ namespace TileStories.Services
             var state = ButtonState;
             _box.EnableInClassList(Block + "--chosen", ButtonStateRule.Strong(state));
             _box.EnableInClassList(Block + "--open", _open);
-            _filter.Key = _open ? "up" : "sliders";
+            _filter.Function = _open ? TsIcons.Up : TsIcons.Filter;
             Wear();
         }
 
@@ -245,7 +245,7 @@ namespace TileStories.Services
         public TsIconButton AddAskTools(Action<string> send)
         {
             _send = send;
-            _ask = AddTool("mic", "", () => { if (FieldLinesRule.SendShown(Value)) SendNow(); });
+            _ask = AddTool(TsIcons.Mic, "", () => { if (FieldLinesRule.SendShown(Value)) SendNow(); });
             _ask.name = "ask";
             _ask.RegisterCallback<PointerDownEvent>(e =>
             {
@@ -289,7 +289,7 @@ namespace TileStories.Services
             _message.style.display = _error != "" ? DisplayStyle.Flex : DisplayStyle.None;
             if (_ask == null) return;
             bool send = FieldLinesRule.SendShown(_input.value);
-            _ask.Icon = send ? "send" : "mic";
+            _ask.Icon = send ? TsIcons.Send : TsIcons.Mic;
             _ask.Kind = send ? "main" : "glass";
             _ask.tooltip = AppWords.Get(send ? "vrec_send" : "vrec_mic");
         }
