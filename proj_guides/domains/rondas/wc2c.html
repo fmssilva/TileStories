@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><title>WC2c · O contentor no mundo: o fluxo inteiro, estado a estado</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:15px/1.45 system-ui,Segoe UI,sans-serif;margin:0;background:#f4f1ea;color:#1d1a15}
+main{max-width:1240px;margin:0 auto;padding:24px}
+h1{font-size:27px;margin:20px 0 4px}h2{margin:34px 0 10px;border-bottom:2px solid #d9cfbd;padding-bottom:4px;font-size:21px}h3{margin:18px 0 6px;font-size:16px}
+.lead{color:#5a5246}
+.strip{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0;width:186px}figure img{width:186px;border-radius:12px;display:block;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+figure.z,figure.z img{width:140px}
+figcaption{font-size:12.5px;color:#3e382f;margin-top:4px;line-height:1.3}
+.rec{display:inline-block;background:#1f6f43;color:#fff;font:700 11px/1 system-ui;padding:3px 6px;border-radius:5px;margin-right:4px;vertical-align:1px}
+.new{display:inline-block;background:#b5651d;color:#fff;font:700 11px/1 system-ui;padding:3px 6px;border-radius:5px;vertical-align:1px}
+.ver{background:#fff8e6;border-left:4px solid #e0a82e;border-radius:8px;padding:6px 12px;margin:8px 0;font-size:14px}
+.dec li{margin:3px 0}
+ul{margin:6px 0 6px 20px;padding:0}
+.tree{font:13px/1.5 Consolas,monospace;white-space:pre;background:#fff;border-radius:10px;padding:12px 14px;overflow:auto}
+.tree .n{color:#1f6f43;font-weight:700}.tree .c{color:#b5651d;font-weight:700}.tree .x{color:#a11;text-decoration:line-through}
+.why{color:#6b6255;font-size:13px}
+</style>
+</head><body><main>
+<h1>WC2c · O contentor no mundo: o fluxo inteiro, estado a estado</h1>
+<p class="lead">Os 7 pontos «A estudar» do §20c + os decididos (festa mais suave, barra que se esconde, peças Float sem lugar). Cada cenário em 3-5 quadros, a recomendação primeiro; alternativas só onde há escolha. Telemóvel vertical, Premium claro (o aspeto fica para a U-WC2-7). ~8 min. Tabela completa estado × situação e as 6 dimensões: <code>TestEvidence/rounds/U-WC2-STUDY3/study.md</code>. <span class="new">opção nova</span> = opção nova numa peça do kit que já existe.</p>
+<h2>1 · Arranque: a localizar na página inicial · Versão recomendada</h2><ul><li>Não é uma perda: cantos a respirar (<code>ScanFrameView</code>), marcadores escondidos, palavras aos 3 s com [Use the wall photo] [Keep AR on] (Lab L3f). Nunca a pergunta.</li><li>Uma página aberta antes de haver parede (Explorar, ligação, Guia) mostra a peça no ecrã; na 1.ª fixação a peça voa para o sítio.</li><li>Código: o <code>ArSessionRule</code> já separa <i>Localising</i> (nunca teve parede) de <i>Lost/Relocalising</i> (teve).</li></ul>
+<div class="strip"><figure><img src="wc2c/a2_words.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · a localizar: cantos; palavras aos 3 s</figcaption></figure><figure><img src="wc2c/a3_found.jpg"><figcaption>b · encontrada: os cantos abrem, marcadores entram (300 ms)</figcaption></figure><figure><img src="wc2c/a4_home.jpg"><figcaption>c · na parede</figcaption></figure><figure><img src="wc2c/a5_early.jpg"><figcaption>d · página aberta antes: a peça espera no ecrã</figcaption></figure></div>
+<h2>2 · Pousar, 1.º encaixe, barra 4 s → chevron · Versão recomendada</h2><ul><li>1.º encaixe = festa inteira (clarão, cantos, selo «In place», faíscas, som, toque).</li><li>A barra abre ao encaixar, fica ~4 s (token <code>--ts-duration-bar-hold</code>), qualquer toque recomeça; depois dobra para um separador de vidro com um chevron <span class="new">opção nova</span> <code>TsCommandRows</code> World › <b>Folded</b>.</li><li>Tocar no chevron ou na peça reabre 4 s; só uma barra aberta de cada vez; com leitor de ecrã fica aberta.</li></ul>
+<div class="strip"><figure><img src="wc2c/b1_out.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · sai da doca, voa</figcaption></figure><figure><img src="wc2c/b2_snap1.jpg"><figcaption>b · 1.º encaixe: festa inteira</figcaption></figure><figure><img src="wc2c/b3_bar.jpg"><figcaption>c · barra aberta ~4 s</figcaption></figure><figure><img src="wc2c/b4_fold.jpg"><figcaption>d · dobra: chevron suave</figcaption></figure><figure><img src="wc2c/b5_tap.jpg"><figcaption>e · toque → reabre</figcaption></figure></div>
+<h2>3 · Ajudas permanentes: a peça encaixada quando o telemóvel roda · Versão recomendada</h2><ul><li><b>Follow</b> (visita, por omissão): a peça ativa fica no sítio enquanto ≥ 50 % dela está na faixa; abaixo de 50 % durante 0,3 s descola, desliza para o ponto da borda mais perto do sítio, <b>100 % à vista</b>, com o telemóvel + chevron + brilho; quando ≥ 60 % do sítio volta, voa e reencaixa (festa suave). 10 pontos de folga = sem tremer.</li><li><b>Stay</b> (jogos, Compose: várias peças pousadas): encaixa e fica na parede, sai do ecrã com ela.</li><li>Braços em baixo congela tudo (sem descolar nem voar).</li><li>Hoje (código): só Stay — <code>WorldPiece</code> prende a peça ao sítio em cada frame depois do encaixe.</li></ul>
+<div class="strip"><figure><img src="wc2c/c1_snapped.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · encaixada</figcaption></figure><figure><img src="wc2c/c2_held.jpg"><figcaption>b · rodou: 68 % à vista → fica na parede</figcaption></figure><figure><img src="wc2c/c3_detach.jpg"><figcaption>c · &lt; 50 %: descola, encosta, telemóvel + brilho</figcaption></figure><figure><img src="wc2c/c4_back.jpg"><figcaption>d · voltou ≥ 60 %: voa e reencaixa (suave)</figcaption></figure></div>
+<h3>Opções também analisadas</h3><div class="strip"><figure><img src="wc2c/c3_detach.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · Follow, peça 100 % à vista</figcaption></figure><figure><img src="wc2c/c6_peek.jpg"><figcaption>Opção B · peça a espreitar 90 % <span class="why">— corta o conteúdo e a barra; o chevron + brilho já dizem «está lá fora»</span></figcaption></figure><figure><img src="wc2c/c5_stay.jpg"><figcaption>Opção C · Stay (é a opção dos jogos, não da visita) <span class="why">— na visita o visitante perde a peça que lê</span></figcaption></figure></div>
+<h3>Decisões a confirmar</h3><ul class="dec"><li>Ajudas depois do encaixe → <b>Recomendado: Follow na visita, Stay nos jogos/Compose</b>, linha na 1.2.8 › Placing hints e <code>app/world.json › placing.hold</code>.</li><li>Descolar / voltar → <b>Recomendado: 50 % / 60 %</b> (<code>placing.keep_share</code>).</li><li>Peça encostada → <b>Recomendado: 100 % à vista</b>.</li></ul>
+<h2>4 · Direção exata em qualquer ângulo · Versão recomendada</h2><ul><li>Hoje (código lido): o <code>EdgeGuideRule.Exit</code> acha o ponto exato, mas devolve só 4 lados; o chevron do <code>EdgeIndicatorView</code> roda em 4 passos; a etiqueta fica a meio da borda da peça; o raio parte da doca (<code>_home</code>) e não do centro; atrás da câmara há 2 regras diferentes.</li><li>Recomendado: <code>EdgeGuideRule.Bearing</code> (ângulo do centro da faixa ao sítio; atrás = espelho, uma só regra); zona de canto (15 % da ponta de um lado) = a peça no canto; <span class="new">opção nova</span> <code>EdgeIndicatorView</code> › <b>Angle</b>: o chevron roda ao ângulo verdadeiro; no canto brilham os 2 lados (60 % cada). O mesmo para o chevron da pessoa.</li></ul>
+<div class="strip"><figure><img src="wc2c/d1_diag.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · sítio em cima à direita: canto, chevron a 45°</figcaption></figure><figure><img src="wc2c/d2_down.jpg"><figcaption>b · em baixo à esquerda</figcaption></figure><figure><img src="wc2c/d3_behind.jpg"><figcaption>c · atrás: em baixo, «Turn round» no minimapa</figcaption></figure><figure><img src="wc2c/d4_today.jpg"><figcaption>Opção B · hoje: só 4 lados <span class="why">— o chevron aponta para a direita e o sítio está em cima</span></figcaption></figure></div>
+<h2>5 · Arrastar a peça encaixada para fora e voltar · Versão recomendada</h2><ul><li>Premir e mover além da folga do toque levanta a peça (hoje o <code>Carry</code> recusa uma peça encaixada); um toque só abre a barra.</li><li>Reencaixar = festa <b>suave</b>: só o clarão dos cantos + toque leve, sem selo, faíscas nem som (<code>SnapAidRule.Party</code>: Full · Soft · None). Voltar depois de relocalizar = sem festa.</li></ul>
+<div class="strip"><figure><img src="wc2c/e1_grab.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · premir a peça encaixada</figcaption></figure><figure><img src="wc2c/e2_carry.jpg"><figcaption>b · fora: contorno + fita</figcaption></figure><figure><img src="wc2c/e3_snap2.jpg"><figcaption>c · reencaixa: só cantos + toque leve</figcaption></figure><figure><img src="wc2c/b2_snap1.jpg"><figcaption>(comparar) 1.º encaixe: festa inteira</figcaption></figure></div>
+<h2>6 · Apontar para fora vs braços em baixo · Versão recomendada</h2><ul><li>Parte da parede à vista: o chevron da peça chega.</li><li><b>A parede inteira fora</b> da faixa ≥ 1 s (rastreio bom, não baixado): <b>minimapa</b> em cima à direita, por baixo da cabeça: a parede, os lugares, a caixa do que a câmara vê, o lugar ativo aceso; «Turn round» passados 90°. Chave <code>wall.minimap</code> (existe, auto = esta regra).</li><li>Unity: o <code>MinimapView</code> passa do Find para o kit com a opção <b>View</b> (MD-658 já pedia um só «Mini-map»); o Find continua a usá-lo.</li><li>Braços em baixo (<code>Lowered</code>, 1,5 s): nada guia (sem chevron, brilho nem minimapa); a página continua legível.</li></ul>
+<div class="strip"><figure><img src="wc2c/f1_away.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · fora do sítio: chevron + brilho</figcaption></figure><figure><img src="wc2c/f2_mini.jpg"><figcaption>b · a parede inteira fora ≥ 1 s: + minimapa</figcaption></figure><figure><img src="wc2c/f3_lowered.jpg"><figcaption>c · braços em baixo: nada guia</figcaption></figure><figure><img src="wc2c/f4_home.jpg"><figcaption>d · sem página (início): aviso + minimapa (Lab)</figcaption></figure></div>
+<h2>7 · Parede perdida a sério, página no ecrã · Versão recomendada</h2><ul><li><b>A proposta dele, adotada</b> (reabre o «nada se esvai» do §20): 0–1 s nada muda (o Immersal recupera em ~2 s); <b>a 1 s</b> esvai-se o conteúdo da parede (marcadores, nomes, linhas, regiões, Wall Life, outras peças pousadas: já não estariam no sítio); <b>a página que o visitante lê fica</b>: a doca igual, e a peça ativa <b>congela no vidro</b> onde estava (sem cantos, sombra mais funda).</li><li><b>A 2 s</b> a pergunta (como hoje, 1× por lugar, espera o Azu).</li><li>Continue → cantos a respirar onde estava a parede + «Point at the wall to find it again». Encontrada → o conteúdo volta (300 ms) e a peça voa para o sítio, <b>sem festa</b>. See it on screen → a página no ecrã; nunca volta sozinha.</li></ul>
+<div class="strip"><figure><img src="wc2c/g1_reading.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · a ler, na parede</figcaption></figure><figure><img src="wc2c/g2_fade.jpg"><figcaption>b · perdida ≥ 1 s: parede esvai, a peça congela</figcaption></figure><figure><img src="wc2c/g3_ask.jpg"><figcaption>c · ≥ 2 s: a pergunta</figcaption></figure><figure><img src="wc2c/g4_continue.jpg"><figcaption>d · Continue: cantos a procurar</figcaption></figure><figure><img src="wc2c/g5_found.jpg"><figcaption>e · encontrada: volta ao sítio, sem festa</figcaption></figure></div>
+<h3>Opções também analisadas</h3><div class="strip"><figure><img src="wc2c/g2_fade.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · esvai a parede, a página fica</figcaption></figure><figure><img src="wc2c/g6_screen.jpg"><figcaption>(ramo) See it on screen: a página no ecrã</figcaption></figure><figure><img src="wc2c/g1_reading.jpg"><figcaption>Opção B · hoje: nada se esvai <span class="why">— deixa conteúdo mal encaixado numa parede que o telemóvel já não conhece</span></figcaption></figure></div>
+<h2>8 · Parede perdida, página NA parede (cartão na parede / On tap) · Versão recomendada</h2><ul><li>O painel congela no vidro onde estava; a linha e os marcadores esvaem-se; a 2 s a pergunta. Encontrada: volta à sua âncora.</li></ul>
+<div class="strip"><figure><img src="wc2c/h1_card.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · cartão na parede</figcaption></figure><figure><img src="wc2c/h2_frozen.jpg"><figcaption>b · ≥ 1 s: congela, a parede esvai</figcaption></figure><figure><img src="wc2c/h3_ask.jpg"><figcaption>c · ≥ 2 s: a pergunta</figcaption></figure></div>
+<h2>9 · Peças Float sem lugar (regra genérica, qualquer aparelho) · Versão recomendada</h2><ul><li>Uma escada em pontos da faixa (sem valores por aparelho; telemóvel/tablet, ao alto/deitado): (1) lugar livre ao tamanho de repouso → (2) encolher nos passos <code>RestScales</code> até um piso (lado curto ≥ 2 alvos de toque) → (3) cascata: a mais nova por cima, cada mais velha fica ≥ 40 % à vista e com a barra dobrada → (4) nada cabe: a mais velha volta à doca (o orçamento ≤ 3 Float fica).</li></ul>
+<div class="strip"><figure><img src="wc2c/i1_one.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · uma: lugar livre</figcaption></figure><figure><img src="wc2c/i2_shrink.jpg"><figcaption>b · três: encolhem</figcaption></figure><figure><img src="wc2c/i3_overlap.jpg"><figcaption>c · pouco espaço: cascata, a mais nova por cima</figcaption></figure></div>
+<h3>Opções também analisadas</h3><div class="strip"><figure><img src="wc2c/i3_overlap.jpg"><figcaption><span class="rec">RECOMENDADO</span>Opção A · encolher → cascata → a mais velha volta</figcaption></figure><figure><img src="wc2c/i4_return.jpg"><figcaption>Opção B · a mais velha volta logo <span class="why">— some enquanto se lê; instável</span></figcaption></figure><figure><img src="wc2c/i5_tiny.jpg"><figcaption>Opção C · só encolher <span class="why">— ilegível</span></figcaption></figure></div>
+<h2>10 · Tamanho e rotação · Versão recomendada</h2><ul><li>Visita: não. A peça escala e roda sozinha (os 3 pontos); o encaixe a 10 % não pede precisão; pinça numa foto encaixada não faz nada (Float e 3D mantêm pinça = tamanho, MD-216).</li><li>Jogos (mais tarde, ronda dos Jogos): <code>PlacingAids.Fit = Visitor</code>: <b>pinça a 2 dedos = tamanho, rodar a 2 dedos = rodar no plano da parede (só z)</b>; x/y nunca numa foto plana. Sem ícone «expandir» em cada peça; o Azu ensina o gesto uma vez.</li></ul>
+<div class="strip"><figure><img src="wc2c/j1_visit.jpg"><figcaption><span class="rec">RECOMENDADO</span>a · visita: encaixa sozinha</figcaption></figure><figure><img src="wc2c/j2_game.jpg"><figcaption>b · jogo difícil: pinça + rodar a 2 dedos</figcaption></figure></div>
+<h2>Decisões a confirmar</h2><ul class="dec">
+<li>Ajudas depois do encaixe → <b>Recomendado: Follow na visita, Stay nos jogos/Compose; 50 % / 60 %</b>.</li>
+<li>Peça encostada à borda → <b>Recomendado: 100 % à vista</b>.</li>
+<li>Perda a sério → <b>Recomendado: esvai a parede a 1 s, a página/peça lida congela no vidro, pergunta a 2 s, volta sem festa</b>.</li>
+<li>Minimapa → <b>Recomendado: só com a parede inteira fora ≥ 1 s</b> (os chevrons fazem o resto).</li>
+<li>Float sem lugar → <b>Recomendado: encolher → cascata → a mais velha volta</b>.</li>
+<li>Editor → <b>Recomendado: «Place it» (arrastar no Scene) por omissão, «Match 3 points» para afinar, os mesmos dados</b>.</li>
+<li>Tamanho/rotação → <b>Recomendado: não na visita; pinça + rodar a 2 dedos só nos jogos</b>.</li>
+</ul>
+<h1>No Editor</h1><h2>O que muda e detalhes importantes</h2><ul><li>Zero cliques: o sítio = a caixa <code>w:</code> real (hoje é o centro do marcador + o tamanho do item).</li><li>1 arrasto: <b>«Place it»</b> no Scene (0.5 Handles): a imagem a 50 % sobre a foto da parede, mover/escalar/rodar, 1 arrasto = 1 Desfazer; o programa escreve os 3 pares (cantos SE, SD, IE ↔ os seus pontos na parede) em <code>match[3]</code>.</li><li>Precisão: <b>«Match 3 points»</b> (enquadramento diferente da parede): 3 toques no item + 3 na parede, o 4.º par mostra o erro em cm. 3D igual com a caixa da base.</li><li>Correspondência automática por visão: não (custo; falha em azulejo azul e branco).</li></ul>
+<h2>Estrutura recomendada da tab</h2><div class="tree">▸ 0 · Global Scene
+  ▾ 0.5 Scene view › Handles  <span class="c">+ «Place it»: a média sobre a parede (mover · escalar · rodar)</span>
+▾ 1 · App
+  ▾ 1.2 Styles
+    ▾ 1.2.8 In the world
+        Place states (só leitura)
+      ▾ Placing hints
+          Snap overlap
+          <span class="n">After it snaps: Follows the visitor · Stays on the wall</span>
+          <span class="n">Lets go under (50 %)</span>
+          <span class="n">Celebrate again: Soft (só leitura)</span>
+      ▾ Off the wall
+          Asks after (2 s)
+          <span class="n">Fades after (1 s)</span>
+          <span class="n">Minimap after (1 s)</span>
+        Flight · At once · Visitor position · Full background
+  ▸ 1.3 Screens  (1.3.4 Main AR screen: o arranque, sem mudança)
+▸ 2 · Marker Config  (2.5 In the world: os mesmos campos novos, vazios)
+▸ 3 · Wall
+▸ 4 · Card
+▾ 5 · Media
+  ▾ 5.1 › um registo › In the world
+      Its place on the wall: <span class="n">Place it (por omissão)</span> · <span class="c">Match 3 points (afinar)</span> · erro em cm
+      Best seen from
+▸ 6 · Routes & Games  (mais tarde: aids.hold, aids.fit)
+▸ 7 · Guide · 8 · Terms · 9 · Publish</div>
+<h1>Na estrutura do código</h1><h2>O que muda e detalhes importantes</h2><ul><li>Tudo no esqueleto do contentor; nenhum cliente muda.</li><li><code>WorldLayer</code> (1 passe/frame) → <code>OffWallFlow</code> (perda: esvai / congela / pergunta) → <code>PlaceWorldGroup</code> aplica <code>PlaceGroupRule.Of(Lost)</code> novo → cada <code>WorldPiece</code> corre <code>SnapAidRule</code> (Keep, Party) + <code>EdgeGuideRule.Bearing</code>.</li><li>O <code>MinimapView</code> muda de casa (Find → kit), sem duplicar.</li></ul>
+<h2>Estrutura de pastas</h2><div class="tree">TileStories/Assets/Framework/
+  Album · AppShell · Card · DevTools · Feedback · Games · Geo · Guide · Media · PoiEditor · Routes · SharedPlay · Stories · TestKit · WallTime
+  ▾ Find/Runtime/Screen/Minimap/
+      <span class="x">MinimapView.cs</span>  (muda para o kit)
+  ▾ Services/Runtime/Ui/Components/
+    ▾ Edge/EdgeIndicatorView.cs  <span class="c">+ Angle</span>
+    ▾ Page/TsCommandRows.cs  <span class="c">+ World › Folded</span>
+    ▾ Mini/  <span class="n">+ MinimapView.cs (+ View)</span>
+  ▾ Wall/Runtime/
+    ▾ Rules/World/
+        EdgeGuideRule.cs  <span class="c">+ Bearing, canto, uma regra «atrás»</span>
+        SnapAidRule.cs  <span class="c">+ PlacingAids.Hold, Keep(50/60 %), Party(Full·Soft·None)</span>
+        PlaceGroupRule.cs  <span class="c">Lost: parede esvai, ativa congela</span>
+        WorldFlyRule.cs  <span class="c">+ FloatLadder</span>
+        WorldMatchRule.cs  <span class="n">(U-WC2-6)</span>
+    ▾ Rules/Session/
+        WallViewRule.cs  <span class="c">+ FadeAfterS, Away da parede inteira</span>
+        ArSessionRule.cs · LookAwayRule.cs  (sem mudança)
+    ▾ Panel/World/
+        WorldPiece.cs  <span class="c">Carry levanta encaixada; Follow; barra 4 s</span>
+        OffWallFlow.cs  <span class="c">congela / volta sem festa</span>
+        PlaceWorldGroup.cs  <span class="c">Spot = caixa w: real</span>
+    ▸ Data · FlatWall · Lines · Markers · OnTap · Records · Selection · Session · Show · Tracking · WallData · WallLife · Words · Zoom</div>
+<h1>Nos dados</h1><h2>O que muda e detalhes importantes</h2><ul><li>Framework: os valores por omissão no código (<code>WorldClassResolver</code>). App: <code>app/world.json</code>. Parede: <code>world.json</code> (mesma forma, vazio = herda). Visitante: só sessão.</li><li>Sem família nova; campos novos em <code>WorldPlacing</code>/<code>WorldOffWall</code>, vazios por omissão (sem migração).</li></ul><h2>Estrutura dos dados</h2><div class="tree">Assets/Apps/&lt;App&gt;/Data/app/world.json
+  placing { snap_overlap, <span class="n">hold, keep_share</span> }
+  off_wall { ask_after_s, <span class="n">fade_after_s, minimap_after_s</span> }
+Data/world.json  (os mesmos, vazios = os da App)
+Data/media/&lt;home&gt;.json › MediaWorld { verb, w:, stand_m, <span class="n">match[3] {item, wall}</span> }
+settings: wall.minimap (existe, 1.º leitor) · wall.hints · wall.pointers</div>
+<h1>O que construir · Caminho Unity</h1><ol><li><b>U-WC2-8a</b> (S) reencaixe + festa suave + barra 4 s → chevron.</li><li><b>U-WC2-8b</b> (S) direção em qualquer ângulo.</li><li><b>U-WC2-8c</b> (M) Follow / Stay.</li><li><b>U-WC2-8d</b> (M) perda a sério v2 + arranque.</li><li><b>U-WC2-8e</b> (M) minimapa (kit).</li><li><b>U-WC2-8f</b> (S) Float sem lugar.</li><li><b>U-WC2-6</b> ganha «Place it» + caixa <code>w:</code> real; tamanho/rotação espera pelos Jogos; depois U-WC2-7 (pele).</li></ol><p class="why">Depois de aprovado: atualizar <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code> e o plano do contentor (<code>_world-container.md</code> §20c).</p>
+</main></body></html>
