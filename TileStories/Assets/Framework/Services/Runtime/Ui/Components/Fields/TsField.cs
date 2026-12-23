@@ -1,8 +1,7 @@
 // The Text field, search box and Field button of the kit.
 // Its box, tools, clear X, message. Level 3 (KIT-U3): the box wears its pick (--ts-el-field-content / -search / -button); open or chosen adds the
-// chosen ring, no halo of its own; a Field button never shrinks past its lead, and shows the lead alone when the rest has no room to fade.
+// chosen ring, no halo of its own; a Field button's words that do not fit drop whole parts, last first, down to the first (22 Dec rule).
 using System;
-using System.Text;
 using TileStories.LookKit;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -99,45 +98,33 @@ namespace TileStories.Services
         [UxmlAttribute] public bool Chosen { get => _chosen; set { _chosen = value; ShowButtonState(); } }
         [UxmlAttribute] public bool Open { get => _open; set { _open = value; ShowButtonState(); } }
         public bool ShowPressed { get => _box.ClassListContains(TsParts.PressedClass); set => _box.EnableInClassList(TsParts.PressedClass, value); }
-        public float FadeWidth => FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken));
         public const char Dot = TsText.WallDotGlyph;
         public const string DotToken = TsText.WallDotToken;
+        public const char PartBreak = '\u00b7';
 
-        public static string FadeMarkup(string lead, string rest, Func<string, float> widthOf, float room, float fade, string dot = null)
+        public static string PartsMarkup(string lead, string rest, Func<string, float> widthOf, float room, string dot = null)
         {
             lead ??= "";
             rest ??= "";
-            string all = lead + rest;
-            float total = widthOf(Prefix(lead, rest, all.Length));
-            var edges = float.IsNaN(room) || room <= 0f ? FadeEdges.None : FadeEdgeRule.Edges(0f, room, total);
-            if (edges == FadeEdges.None) return Prefix(lead, rest, all.Length, dot);
-            var sb = new StringBuilder();
-            float before = 0f;
-            for (int i = 0; i < all.Length; i++)
-            {
-                float after = widthOf(Prefix(lead, rest, i + 1));
-                float a = FadeEdgeRule.AlphaAt((before + after) / 2f, room, edges, fade);
-                if (i == 0 && lead.Length > 0) sb.Append("<b>");
-                if (i == lead.Length && lead.Length > 0) sb.Append("</b>");
-                string alpha = Mathf.RoundToInt(Mathf.Clamp01(a) * 255f).ToString("X2");
-                sb.Append("<alpha=#").Append(alpha).Append('>');
-                sb.Append(all[i] == '<' ? "<noparse><</noparse>" : all[i] == Dot && dot != null ? "<color=#" + dot + alpha + ">" + Dot + "</color>" : all[i].ToString());
-                if (i == all.Length - 1 && i < lead.Length) sb.Append("</b>");
-                before = after;
-            }
-            return sb.ToString();
+            var cuts = Cuts(lead + rest);
+            if (float.IsNaN(room) || room <= 0f) return Prefix(lead, rest, cuts[cuts.Count - 1], dot);
+            for (int k = cuts.Count - 1; k > 0; k--)
+                if (widthOf(Prefix(lead, rest, cuts[k])) <= room + 0.5f) return Prefix(lead, rest, cuts[k], dot);
+            return Prefix(lead, rest, cuts[0], dot);
         }
 
-        public static float[] AlphasOf(string markup)
+        private static System.Collections.Generic.List<int> Cuts(string all)
         {
-            var found = new System.Collections.Generic.List<float>();
-            int at = 0;
-            while ((at = markup.IndexOf("<alpha=#", at, StringComparison.Ordinal)) >= 0)
+            var cuts = new System.Collections.Generic.List<int>();
+            for (int i = 0; i < all.Length; i++)
             {
-                found.Add(Convert.ToInt32(markup.Substring(at + 8, 2), 16) / 255f);
-                at += 8;
+                if (all[i] != PartBreak) continue;
+                int end = i;
+                while (end > 0 && all[end - 1] == ' ') end--;
+                if (end > 0 && (cuts.Count == 0 || cuts[cuts.Count - 1] < end)) cuts.Add(end);
             }
-            return found.ToArray();
+            if (cuts.Count == 0 || cuts[cuts.Count - 1] < all.Length) cuts.Add(all.Length);
+            return cuts;
         }
 
         private static string Prefix(string lead, string rest, int count, string dot = null)
@@ -162,17 +149,12 @@ namespace TileStories.Services
                 _words.text = Prefix(_lead, _rest, _lead.Length + _rest.Length, dot);
                 return;
             }
-            float lead = LeadWidth();
-            float all = Mathf.Ceil(_words.MeasureTextSize(Prefix(_lead, _rest, _lead.Length + _rest.Length), 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x);
+            Func<string, float> width = m => _words.MeasureTextSize(m, 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x;
+            float all = Mathf.Ceil(width(Prefix(_lead, _rest, _lead.Length + _rest.Length)));
             if (Mathf.Abs(_wordsBox.style.flexBasis.value.value - all) > 0.5f) _wordsBox.style.flexBasis = all;
-            bool leadOnly = _rest != "" && room > 0f && room < lead + FadeWidth;
-            _words.text = leadOnly
-                ? Prefix(_lead, "", _lead.Length, dot)
-                : FadeMarkup(_lead, _rest, m => _words.MeasureTextSize(m, 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x, room, FadeWidth, dot);
-            KeepLead(lead);
+            _words.text = PartsMarkup(_lead, _rest, width, room, dot);
+            KeepLead(_lead == "" ? 0f : width(Prefix(_lead, _rest, Cuts(_lead + _rest)[0])));
         }
-
-        private float LeadWidth() => _lead == "" ? 0f : _words.MeasureTextSize(Prefix(_lead, "", _lead.Length), 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x;
 
         private void KeepLead(float lead)
         {

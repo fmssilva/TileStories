@@ -107,7 +107,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
-| TsDivider | .ts-divider | `Ui/Components/Lists/TsDivider.cs` | The Divider: the kit's one line between things, across or down; level 2 (AT-261/272): track and rail wear one look, --ts-divider*. | Form; Down | Levels, V12Page |
+| TsDivider | .ts-divider | `Ui/Components/Lists/TsDivider.cs` | The Divider: the kit's one line between things, across or down. | Form; Down | Levels, V12Page |
 | TsGlint | .ts-glint | `Ui/Components/Surfaces/TsGlint.cs` | The glass glints child (AT-236/238): GlintRule's lights, before the hand line. | - | - |
 | TsHalo | .ts-halo | `Ui/Components/Surfaces/TsHalo.cs` | The CTA light round a lit part's shape, painted only outside it. | Shape; Radius; Sparks; Edged | V12Page |
 | TsLoader* | - | `Ui/Components/Type/TsLoader.cs` | A loader's beat: the one copy the spinner and tiles share. | - | - |

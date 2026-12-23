@@ -345,6 +345,7 @@ namespace TileStories.AppShell
         {
             var sheet = _card.Sheet;
             Place = place;
+            Page.Skeleton.Head = place == PagePlace.World ? null : sheet.Flow.Bar;
             if (place == PagePlace.World)
             {
                 if (Dock == null) Dock = new TsSheet(true) { name = "md-gallery-dock", BlockCm = _ => _card.Sheet?.DockCmOfFamily(BuiltInFamilies.Media) ?? -1f };
@@ -370,6 +371,7 @@ namespace TileStories.AppShell
             _path?.Shut();
             _path = null;
             Page.PlaceIn(null);
+            Page.Skeleton.Head = null;
             Page.Dispose();
             Page = null;
             Previews?.Dispose();

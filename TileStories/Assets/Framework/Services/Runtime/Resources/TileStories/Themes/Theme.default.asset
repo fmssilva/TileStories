@@ -1899,7 +1899,8 @@ MonoBehaviour:
         unit: 0
       role: 
       state: 0
-      note: 'U-WC2-8b: the Angle glow ellipse''s half-depth toward the target (~1 cm; across = --ts-edge-glow-along), §20e'
+      note: "U-WC2-8b: the Angle glow ellipse's half-depth toward the target (~1
+        cm; across = --ts-edge-glow-along), \xA720e"
     - name: --ts-edge-mid-depth
       value:
         value: 8
@@ -3370,12 +3371,14 @@ MonoBehaviour:
       value: 0.9
       role: 
       state: 0
-      note: 'U-WC2-4: a piece''s bar in the world is never wider than this share of the screen (§20)'
+      note: "U-WC2-4: a piece's bar in the world is never wider than this share of
+        the screen (\xA720)"
     - name: --ts-cmp-print-tilt
       value: -8
       role: 
       state: 0
-      note: 'U-WC2-4: the printer''s picture leaves the dock tilted this much (deg), straight on landing (s7a)'
+      note: 'U-WC2-4: the printer''s picture leaves the dock tilted this much (deg),
+        straight on landing (s7a)'
     - name: --ts-readalong-glide-share
       value: 0.55
       role: 
@@ -3801,12 +3804,14 @@ MonoBehaviour:
       value: 0.3
       role: 
       state: 3
-      note: 'U-WC2-3: a snapped piece floats this long after the wall is found again, then settles'
+      note: 'U-WC2-3: a snapped piece floats this long after the wall is found again,
+        then settles'
     - name: --ts-duration-bar-hold
       value: 4
       role: 
       state: 3
-      note: 'U-WC2-8a: a piece''s bar in the world stays open this long, then folds to its tab'
+      note: 'U-WC2-8a: a piece''s bar in the world stays open this long, then folds
+        to its tab'
     - name: --ts-duration-bar-fold
       value: 0.3
       role: 
@@ -4444,7 +4449,8 @@ MonoBehaviour:
         unit: 0
       role: 
       state: 0
-      note: 'U-NAV-LIST: a list row''s picture and its icon well (TsListRow), --ts-radius-m corners'
+      note: 'U-NAV-LIST: a list row''s picture and its icon well (TsListRow), --ts-radius-m
+        corners'
     - name: --ts-bar-height
       value:
         value: 44
@@ -12057,7 +12063,20 @@ MonoBehaviour:
           value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white rim, the same in the 4 looks; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white
+            rim, the same in the 4 looks; from valores.md'
+        - name: --ts-line-light
+          value: {r: 0.23921569, g: 0.21176471, b: 0.1764706, a: 0.35}
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
+        - name: --ts-line-light-glow
+          value: {r: 1, g: 1, b: 1, a: 0.9}
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -12065,14 +12084,16 @@ MonoBehaviour:
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur;
+            from valores.md'
         - name: --ts-surf-category-glow-down
           value:
             value: 2
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop;
+            from valores.md'
         - name: --ts-glow-ring-w
           value:
             value: 2
@@ -12355,6 +12376,30 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-line-light-width
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
+        - name: --ts-line-light-glow-width
+          value:
+            value: 10
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
+        - name: --ts-cmp-topbar-filters-tail
+          value:
+            value: 24
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
         numbers:
         - name: --ts-glow-ring-a
           value: 0
@@ -12586,7 +12631,8 @@ MonoBehaviour:
           value: 0.45
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha;
+            from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -13328,6 +13374,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-fade
+          value:
+            stops:
+            - {x: 0, y: 0}
+            - {x: 0.5, y: 1}
+            - {x: 1, y: 0}
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
         gradients: []
         picks:
         - name: --ts-el-disc-normal
@@ -14161,7 +14217,20 @@ MonoBehaviour:
           value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white rim, the same in the 4 looks; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white
+            rim, the same in the 4 looks; from valores.md'
+        - name: --ts-line-light
+          value: {r: 1, g: 1, b: 1, a: 0.45}
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
+        - name: --ts-line-light-glow
+          value: {r: 1, g: 1, b: 1, a: 0.18}
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -14169,14 +14238,16 @@ MonoBehaviour:
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur;
+            from valores.md'
         - name: --ts-surf-category-glow-down
           value:
             value: 2
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop;
+            from valores.md'
         - name: --ts-glow-ring-w
           value:
             value: 1.5
@@ -14459,6 +14530,30 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-line-light-width
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
+        - name: --ts-line-light-glow-width
+          value:
+            value: 10
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
+        - name: --ts-cmp-topbar-filters-tail
+          value:
+            value: 24
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
         numbers:
         - name: --ts-glow-ring-a
           value: 0
@@ -14697,7 +14792,8 @@ MonoBehaviour:
           value: 0.45
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha;
+            from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -15449,6 +15545,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-fade
+          value:
+            stops:
+            - {x: 0, y: 0}
+            - {x: 0.5, y: 1}
+            - {x: 1, y: 0}
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
         gradients: []
         picks:
         - name: --ts-el-disc-normal
@@ -16996,7 +17102,20 @@ MonoBehaviour:
           value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white rim, the same in the 4 looks; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white
+            rim, the same in the 4 looks; from valores.md'
+        - name: --ts-line-light
+          value: {r: 0.23921569, g: 0.21176471, b: 0.1764706, a: 0.35}
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
+        - name: --ts-line-light-glow
+          value: {r: 1, g: 1, b: 1, a: 0.9}
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -17004,14 +17123,16 @@ MonoBehaviour:
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur;
+            from valores.md'
         - name: --ts-surf-category-glow-down
           value:
             value: 2
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop;
+            from valores.md'
         - name: --ts-glow-ring-w
           value:
             value: 2
@@ -17370,6 +17491,30 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-line-light-width
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
+        - name: --ts-line-light-glow-width
+          value:
+            value: 10
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
+        - name: --ts-cmp-topbar-filters-tail
+          value:
+            value: 24
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
         numbers:
         - name: --ts-glow-ring-a
           value: 1
@@ -17668,7 +17813,8 @@ MonoBehaviour:
           value: 0.45
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha;
+            from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -18285,6 +18431,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-fade
+          value:
+            stops:
+            - {x: 0, y: 0}
+            - {x: 0.5, y: 1}
+            - {x: 1, y: 0}
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
         gradients: []
         picks:
         - name: --ts-el-disc-normal
@@ -19450,7 +19606,20 @@ MonoBehaviour:
           value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white rim, the same in the 4 looks; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white
+            rim, the same in the 4 looks; from valores.md'
+        - name: --ts-line-light
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.5}
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
+        - name: --ts-line-light-glow
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.2}
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -19458,14 +19627,16 @@ MonoBehaviour:
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur;
+            from valores.md'
         - name: --ts-surf-category-glow-down
           value:
             value: 2
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop;
+            from valores.md'
         - name: --ts-glow-ring-w
           value:
             value: 1.5
@@ -19824,6 +19995,30 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-line-light-width
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
+        - name: --ts-line-light-glow-width
+          value:
+            value: 10
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
+        - name: --ts-cmp-topbar-filters-tail
+          value:
+            value: 24
+            unit: 0
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
         numbers:
         - name: --ts-glow-ring-a
           value: 0.75
@@ -20147,7 +20342,8 @@ MonoBehaviour:
           value: 0.45
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha; from valores.md'
+          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha;
+            from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -20669,6 +20865,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-fade
+          value:
+            stops:
+            - {x: 0, y: 0}
+            - {x: 0.5, y: 1}
+            - {x: 1, y: 0}
+          role: 
+          state: 0
+          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
+            bar''s filter-row tail; values = option B until the pick'
         gradients: []
         picks:
         - name: --ts-el-disc-normal

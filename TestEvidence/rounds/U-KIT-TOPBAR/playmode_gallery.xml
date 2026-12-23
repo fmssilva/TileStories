@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="26" result="Passed" total="26" passed="20" failed="0" inconclusive="0" skipped="6" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-23 20:02:39Z" end-time="2026-12-23 20:05:47Z" duration="187.259408">
+  <test-suite type="TestSuite" id="9018" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1905" result="Passed" start-time="2026-12-23 20:02:39Z" end-time="2026-12-23 20:05:47Z" duration="187.259408" total="26" passed="20" failed="0" inconclusive="0" skipped="6" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="6817" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1871" result="Passed" start-time="2026-12-23 20:02:39Z" end-time="2026-12-23 20:05:47Z" duration="187.241961" total="26" passed="20" failed="0" inconclusive="0" skipped="6" asserts="0">
+      <properties>
+        <property name="_PID" value="24360" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="9013" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1871" result="Passed" start-time="2026-12-23 20:02:39Z" end-time="2026-12-23 20:05:47Z" duration="187.221291" total="26" passed="20" failed="0" inconclusive="0" skipped="6" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="9014" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1871" result="Passed" start-time="2026-12-23 20:02:39Z" end-time="2026-12-23 20:05:47Z" duration="187.206542" total="26" passed="20" failed="0" inconclusive="0" skipped="6" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="8527" name="MediaControlsGalleryTests" fullname="TileStories.Tests.MediaControlsGalleryTests" classname="TileStories.Tests.MediaControlsGalleryTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-23 20:02:39Z" end-time="2026-12-23 20:03:28Z" duration="48.789146" total="8" passed="7" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="8535" name="Prints_MediaControlsPage" fullname="TileStories.Tests.MediaControlsGalleryTests.Prints_MediaControlsPage" methodname="Prints_MediaControlsPage" classname="TileStories.Tests.MediaControlsGalleryTests" runstate="Explicit" seed="1697997285" result="Skipped" label="Explicit" start-time="2026-12-23 20:02:39Z" end-time="2026-12-23 20:02:39Z" duration="0.000998" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+            </test-case>
+            <test-case id="8532" name="SubRowKeysAndDots_4PtGaps_22PtDots" fullname="TileStories.Tests.MediaControlsGalleryTests.SubRowKeysAndDots_4PtGaps_22PtDots" methodname="SubRowKeysAndDots_4PtGaps_22PtDots" classname="TileStories.Tests.MediaControlsGalleryTests" runstate="Runnable" seed="1004556701" result="Passed" start-time="2026-12-23 20:02:39Z" end-time="2026-12-23 20:02:47Z" duration="7.233955" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[TsIcons: 'onWall_4' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'onWall_5' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'onWall_6' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'onWall_7' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'compose_6' is no icon function, alias, symbol or drawing; it draws nothing.
+TsIcons: 'compose_7' is no icon function, alias, symbol or drawing; it draws nothing.
+]]></output>
+            </test-case>
+            <test-case id="8534" name="TheAnimatedIcon_LoopsForEver_FrameByTheRule" fullname="TileStories.Tests.MediaControlsGalleryTests.TheAnimatedIcon_LoopsForEver_FrameByTheRule" methodname="TheAnimatedIcon_LoopsForEver_FrameByTheRule" classname="TileStories.Tests.MediaControlsGalleryTests" runstate="Runnable" seed="935296492" result="Passed" start-time="2026-12-23 20:02:47Z" end-time="2026-12-23 20:02:54Z" duration="7.282422" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8529" name="TheCompactRow_40Pt_OneLine_TheFieldNoWiderThanItsWords" fullname="TileStories.Tests.MediaControlsGalleryTests.TheCompactRow_40Pt_OneLine_TheFieldNoWiderThanItsWords" methodname="TheCompactRow_40Pt_OneLine_TheFieldNoWiderThanItsWords" classname="TileStories.Tests.MediaControlsGalleryTests" runstate="Runnable" seed="1820945580" result="Passed" start-time="2026-12-23 20:02:54Z" end-time="2026-12-23 20:03:00Z" duration="6.410727" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8530" name="TheCompactSegmented_AsMd10_TheThumbFlush_TheCountsLighterAndSmaller" fullname="TileStories.Tests.MediaControlsGalleryTests.TheCompactSegmented_AsMd10_TheThumbFlush_TheCountsLighterAndSmaller" methodname="TheCompactSegmented_AsMd10_TheThumbFlush_TheCountsLighterAndSmaller" classname="TileStories.Tests.MediaControlsGalleryTests" runstate="Runnable" seed="1677997676" result="Passed" start-time="2026-12-23 20:03:00Z" end-time="2026-12-23 20:03:07Z" duration="6.975205" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-FX5] compact widths: Grid|Timeline 146 pt, Wall 3|Pictures 4|3D 1 208 pt
+]]></output>
+            </test-case>
+            <test-case id="8528" name="TheFieldButton_OneTapAnywhere_ClicksOnce" fullname="TileStories.Tests.MediaControlsGalleryTests.TheFieldButton_OneTapAnywhere_ClicksOnce" methodname="TheFieldButton_OneTapAnywhere_ClicksOnce" classname="TileStories.Tests.MediaControlsGalleryTests" runstate="Runnable" seed="801896778" result="Passed" start-time="2026-12-23 20:03:07Z" end-time="2026-12-23 20:03:15Z" duration="7.652930" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8533" name="TheFiltersPanelHead_NoLineNorChevron_RoundKinds_ThePrintsWordSizes_ARaisedWhen" fullname="TileStories.Tests.MediaControlsGalleryTests.TheFiltersPanelHead_NoLineNorChevron_RoundKinds_ThePrintsWordSizes_ARaisedWhen" methodname="TheFiltersPanelHead_NoLineNorChevron_RoundKinds_ThePrintsWordSizes_ARaisedWhen" classname="TileStories.Tests.MediaControlsGalleryTests" runstate="Runnable" seed="182183498" result="Passed" start-time="2026-12-23 20:03:15Z" end-time="2026-12-23 20:03:22Z" duration="6.740250" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8531" name="TheTooLongField_DropsWholeParts_NoCutWord_NoBandOverThem" fullname="TileStories.Tests.MediaControlsGalleryTests.TheTooLongField_DropsWholeParts_NoCutWord_NoBandOverThem" methodname="TheTooLongField_DropsWholeParts_NoCutWord_NoBandOverThem" classname="TileStories.Tests.MediaControlsGalleryTests" runstate="Runnable" seed="1383925582" result="Passed" start-time="2026-12-23 20:03:22Z" end-time="2026-12-23 20:03:28Z" duration="6.483538" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="7037" name="MediaGallerySceneTests" fullname="TileStories.Tests.MediaGallerySceneTests" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" testcasecount="76" result="Passed" start-time="2026-12-23 20:03:28Z" end-time="2026-12-23 20:04:40Z" duration="71.948656" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 220ms.
+]]></output>
+            <test-case id="7041" name="Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens" fullname="TileStories.Tests.MediaGallerySceneTests.Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens" methodname="Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="978225924" result="Passed" start-time="2026-12-23 20:03:32Z" end-time="2026-12-23 20:03:37Z" duration="5.493187" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="7118" name="TheGallery_NoClipNoOverlap" fullname="TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-23 20:03:37Z" end-time="2026-12-23 20:04:33Z" duration="55.896117" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="7116" name="TheGallery_NoClipNoOverlap(390)" fullname="TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap(390)" methodname="TheGallery_NoClipNoOverlap" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1088191398" result="Passed" start-time="2026-12-23 20:03:37Z" end-time="2026-12-23 20:04:05Z" duration="28.016737" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="7117" name="TheGallery_NoClipNoOverlap(320)" fullname="TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap(320)" methodname="TheGallery_NoClipNoOverlap" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="969351438" result="Passed" start-time="2026-12-23 20:04:05Z" end-time="2026-12-23 20:04:33Z" duration="27.868803" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="7047" name="TheOpenFilters_AreOneKitPanel_RoundTheLine_ClosedTheLineIsBare" fullname="TileStories.Tests.MediaGallerySceneTests.TheOpenFilters_AreOneKitPanel_RoundTheLine_ClosedTheLineIsBare" methodname="TheOpenFilters_AreOneKitPanel_RoundTheLine_ClosedTheLineIsBare" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="219894182" result="Passed" start-time="2026-12-23 20:04:33Z" end-time="2026-12-23 20:04:38Z" duration="4.994085" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 41ms.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="7232" name="MediaTimelineSceneTests" fullname="TileStories.Tests.MediaTimelineSceneTests" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-23 20:04:40Z" end-time="2026-12-23 20:05:47Z" duration="66.462961" total="14" passed="9" failed="0" inconclusive="0" skipped="5" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 43ms.
+]]></output>
+            <test-case id="7238" name="ARealDrag_AcrossAPeriod_WritesTheClock_AndIsNeverFollowedBack" fullname="TileStories.Tests.MediaTimelineSceneTests.ARealDrag_AcrossAPeriod_WritesTheClock_AndIsNeverFollowedBack" methodname="ARealDrag_AcrossAPeriod_WritesTheClock_AndIsNeverFollowedBack" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="387295008" result="Passed" start-time="2026-12-23 20:04:42Z" end-time="2026-12-23 20:04:47Z" duration="4.730871" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7234" name="ARealTap_OnAPeriodInTheFilters_ScrollsItsHeaderToTheTop_AndLightsIt" fullname="TileStories.Tests.MediaTimelineSceneTests.ARealTap_OnAPeriodInTheFilters_ScrollsItsHeaderToTheTop_AndLightsIt" methodname="ARealTap_OnAPeriodInTheFilters_ScrollsItsHeaderToTheTop_AndLightsIt" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="1123097174" result="Passed" start-time="2026-12-23 20:04:47Z" end-time="2026-12-23 20:04:53Z" duration="5.945129" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL C7] filter tap today: gap 584 -> 0, now 4, years 6
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7236" name="ARealTap_OnAPeriodsHeader_ScrollsItToTheTop_AndWritesTheClock" fullname="TileStories.Tests.MediaTimelineSceneTests.ARealTap_OnAPeriodsHeader_ScrollsItToTheTop_AndWritesTheClock" methodname="ARealTap_OnAPeriodsHeader_ScrollsItToTheTop_AndWritesTheClock" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="683603502" result="Passed" start-time="2026-12-23 20:04:53Z" end-time="2026-12-23 20:04:58Z" duration="5.425148" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7240" name="ARunningSweep_StopsOnTheDrag_ThenOneWrite" fullname="TileStories.Tests.MediaTimelineSceneTests.ARunningSweep_StopsOnTheDrag_ThenOneWrite" methodname="ARunningSweep_StopsOnTheDrag_ThenOneWrite" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="1673789640" result="Passed" start-time="2026-12-23 20:04:58Z" end-time="2026-12-23 20:05:03Z" duration="5.127451" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="7243" name="Prints_PropMedia" fullname="TileStories.Tests.MediaTimelineSceneTests.Prints_PropMedia" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Explicit" testcasecount="1" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-23 20:05:03Z" end-time="2026-12-23 20:05:03Z" duration="0.000990" total="1" passed="0" failed="0" inconclusive="0" skipped="1" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7242" name="Prints_PropMedia(&quot;final&quot;)" fullname="TileStories.Tests.MediaTimelineSceneTests.Prints_PropMedia(&quot;final&quot;)" methodname="Prints_PropMedia" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="1981387738" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="7248" name="Prints_Timeline" fullname="TileStories.Tests.MediaTimelineSceneTests.Prints_Timeline" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Explicit" testcasecount="4" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-23 20:05:03Z" end-time="2026-12-23 20:05:03Z" duration="0.000208" total="4" passed="0" failed="0" inconclusive="0" skipped="4" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7244" name="Prints_Timeline(&quot;pl&quot;)" fullname="TileStories.Tests.MediaTimelineSceneTests.Prints_Timeline(&quot;pl&quot;)" methodname="Prints_Timeline" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="1116182425" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7245" name="Prints_Timeline(&quot;pd&quot;)" fullname="TileStories.Tests.MediaTimelineSceneTests.Prints_Timeline(&quot;pd&quot;)" methodname="Prints_Timeline" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="1206750852" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7246" name="Prints_Timeline(&quot;yl&quot;)" fullname="TileStories.Tests.MediaTimelineSceneTests.Prints_Timeline(&quot;yl&quot;)" methodname="Prints_Timeline" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="431583778" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7247" name="Prints_Timeline(&quot;yd&quot;)" fullname="TileStories.Tests.MediaTimelineSceneTests.Prints_Timeline(&quot;yd&quot;)" methodname="Prints_Timeline" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="444953237" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="7235" name="ScrollToPeriodOff_APeriodInTheFilters_FiltersTheList_NoGlide" fullname="TileStories.Tests.MediaTimelineSceneTests.ScrollToPeriodOff_APeriodInTheFilters_FiltersTheList_NoGlide" methodname="ScrollToPeriodOff_APeriodInTheFilters_FiltersTheList_NoGlide" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="1947915967" result="Passed" start-time="2026-12-23 20:05:03Z" end-time="2026-12-23 20:05:09Z" duration="5.851387" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7233" name="ThePeriods_AreTheSetsYearsStops_OneGrid_TheClocksPeriodLitAtTheTop" fullname="TileStories.Tests.MediaTimelineSceneTests.ThePeriods_AreTheSetsYearsStops_OneGrid_TheClocksPeriodLitAtTheTop" methodname="ThePeriods_AreTheSetsYearsStops_OneGrid_TheClocksPeriodLitAtTheTop" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="288144854" result="Passed" start-time="2026-12-23 20:05:09Z" end-time="2026-12-23 20:05:13Z" duration="3.751409" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[U-CL C7] periods: y1500 c. 1500 The court moves to the river · 1 | y1580 1580s The Torreao rises · 1 | c1700 c. 1700 As painted · 3 | quake 1755 The earthquake · 3 | today Today Today · 2
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7239" name="TheTimeControlMovingTheClock_ScrollsTheView_WithoutAWrite" fullname="TileStories.Tests.MediaTimelineSceneTests.TheTimeControlMovingTheClock_ScrollsTheView_WithoutAWrite" methodname="TheTimeControlMovingTheClock_ScrollsTheView_WithoutAWrite" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="1422518281" result="Passed" start-time="2026-12-23 20:05:13Z" end-time="2026-12-23 20:05:17Z" duration="4.506926" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7237" name="TheTimeline_KeepsTheGridsOneBar_BareUntilTheFiltersOpen" fullname="TileStories.Tests.MediaTimelineSceneTests.TheTimeline_KeepsTheGridsOneBar_BareUntilTheFiltersOpen" methodname="TheTimeline_KeepsTheGridsOneBar_BareUntilTheFiltersOpen" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="532467806" result="Passed" start-time="2026-12-23 20:05:17Z" end-time="2026-12-23 20:05:22Z" duration="4.456857" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7241" name="TheTimeline_NoClipNoOverlap" fullname="TileStories.Tests.MediaTimelineSceneTests.TheTimeline_NoClipNoOverlap" methodname="TheTimeline_NoClipNoOverlap" classname="TileStories.Tests.MediaTimelineSceneTests" runstate="Runnable" seed="1142115271" result="Passed" start-time="2026-12-23 20:05:22Z" end-time="2026-12-23 20:05:45Z" duration="22.742369" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 43ms.
+[Waits] UntilSettled hit its cap 14 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap(390) (cap 0.45 s): 0.0,0.0,0.0,0.0,1.00;0.0|16.0,633.0,0.0,0.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,0.0,0.0,0.0,1.00;0.0,0.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap(320) (cap 0.45 s): 0.0,0.0,320.0,693.0,1.00;0.0|0.0,1.0,320.0,383.0,1.00;8.0,304.0,304.0,222.0,1.00;16.0,550.0,96.0,36.0,1.00;0.0,586.0,320.0,4228.0,1.00;0.0,4814.0,320.0,2124.0,1.00;0.0,6938.0,320.0,3119.0,1.00;0.0,10057.0,320.0,1650.0,1.00;0.0,11707.0,320.0,1225.0,1.00;0.0,12932.0,320.0,696.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,585.0,320.0,108.0,1.00;0.0,693.0,320.0,0.0,1.00;1.00| || TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap(320) (cap 0.45 s): 0.0,692.0,320.0,1.0,1.00;0.0|16.0,748.0,101.0,36.0,1.00;0.0,692.0,0.0,0.0,0.00;0.0,693.0,0.0,0.0,1.00;0.0,693.0,320.0,0.0,1.00;1.00| || TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap(320) (cap 0.45 s): 0.0,0.0,320.0,693.0,1.00;0.0|0.0,1.0,320.0,383.0,1.00;8.0,304.0,304.0,225.0,1.00;16.0,553.0,101.0,36.0,1.00;0.0,589.0,320.0,4436.0,1.00;0.0,5025.0,320.0,2264.0,1.00;0.0,7289.0,320.0,3174.0,1.00;0.0,10463.0,320.0,1703.0,1.00;0.0,12166.0,320.0,1251.0,1.00;0.0,13417.0,320.0,769.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,585.0,320.0,108.0,1.00;0.0,693.0,320.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.MediaTimelineSceneTests.ARealTap_OnAPeriodInTheFilters_ScrollsItsHeaderToTheTop_AndLightsIt (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5550.0,0.0,0.0,1.00;0.0,7482.0,0.0,0.0,1.00;0.0,10565.0,0.0,0.0,1.00;0.0,12144.0,0.0,0.0,1.00;0.0,13374.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaTimelineSceneTests.ThePeriods_AreTheSetsYearsStops_OneGrid_TheClocksPeriodLitAtTheTop (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,3892.0,1.00;0.0,5550.0,390.0,1932.0,1.00;0.0,7482.0,390.0,3083.0,1.00;0.0,10565.0,390.0,1579.0,1.00;0.0,12144.0,390.0,1230.0,1.00;0.0,13374.0,390.0,657.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaTimelineSceneTests.TheTimeline_NoClipNoOverlap (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5550.0,0.0,0.0,1.00;0.0,7482.0,0.0,0.0,1.00;0.0,10565.0,0.0,0.0,1.00;0.0,12144.0,0.0,0.0,1.00;0.0,13374.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,797.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaTimelineSceneTests.TheTimeline_NoClipNoOverlap (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;16.0,636.0,111.0,36.0,1.00;0.0,672.0,390.0,4107.0,1.00;0.0,4779.0,390.0,2060.0,1.00;0.0,6839.0,390.0,3137.0,1.00;0.0,9976.0,390.0,1627.0,1.00;0.0,11603.0,390.0,1259.0,1.00;0.0,12862.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaTimelineSceneTests.TheTimeline_NoClipNoOverlap (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;16.0,1666.0,0.0,0.0,1.00;0.0,1702.0,0.0,0.0,1.00;0.0,5809.0,0.0,0.0,1.00;0.0,7869.0,0.0,0.0,1.00;0.0,11006.0,0.0,0.0,1.00;0.0,12633.0,0.0,0.0,1.00;0.0,13892.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaTimelineSceneTests.TheTimeline_NoClipNoOverlap (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;16.0,636.0,111.0,36.0,1.00;0.0,672.0,390.0,4107.0,1.00;0.0,4779.0,390.0,2060.0,1.00;0.0,6839.0,390.0,3137.0,1.00;0.0,9976.0,390.0,1627.0,1.00;0.0,11603.0,390.0,1259.0,1.00;0.0,12862.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 3 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

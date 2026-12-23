@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-23 20:06:51Z" end-time="2026-12-23 20:07:53Z" duration="62.1601127">
+  <test-suite type="TestSuite" id="9020" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1905" result="Passed" start-time="2026-12-23 20:06:51Z" end-time="2026-12-23 20:07:53Z" duration="62.160113" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="6817" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1871" result="Passed" start-time="2026-12-23 20:06:51Z" end-time="2026-12-23 20:07:53Z" duration="62.135325" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24360" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="9013" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1871" result="Passed" start-time="2026-12-23 20:06:51Z" end-time="2026-12-23 20:07:53Z" duration="62.104366" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="9014" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1871" result="Passed" start-time="2026-12-23 20:06:51Z" end-time="2026-12-23 20:07:53Z" duration="62.080045" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="7037" name="MediaGallerySceneTests" fullname="TileStories.Tests.MediaGallerySceneTests" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" testcasecount="76" result="Passed" start-time="2026-12-23 20:06:51Z" end-time="2026-12-23 20:07:53Z" duration="62.054577" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 137ms.
+[WallSession] Ready 18/18 POIs in 137ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="7064" name="Prints_TopBarOptions" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_TopBarOptions" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="4" result="Passed" start-time="2026-12-23 20:06:54Z" end-time="2026-12-23 20:07:51Z" duration="57.733376" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="7060" name="Prints_TopBarOptions(&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_TopBarOptions(&quot;pl&quot;)" methodname="Prints_TopBarOptions" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1159207071" result="Passed" start-time="2026-12-23 20:06:54Z" end-time="2026-12-23 20:07:08Z" duration="13.851565" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+[Card] default media key not found: azulejo_arch
+[Card] default media key not found: azulejo_arch
+[U-KIT-TOPBAR] a pl: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:64.00) line (x:0.00, y:47.00, width:390.00, height:6.00) drawn 390
+[U-KIT-TOPBAR] a pl: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:64.00) line (x:0.00, y:47.00, width:390.00, height:6.00) drawn 390
+[U-KIT-TOPBAR] a pl open: panel (x:16.00, y:56.00, width:358.00, height:307.00) band (x:0.00, y:52.00, width:390.00, height:331.00)
+[U-KIT-TOPBAR] a pl open: panel (x:16.00, y:56.00, width:358.00, height:307.00) band (x:0.00, y:52.00, width:390.00, height:331.00)
+[U-KIT-TOPBAR] b pl: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:76.00) line (x:0.00, y:47.00, width:390.00, height:10.00) drawn 390
+[U-KIT-TOPBAR] b pl: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:76.00) line (x:0.00, y:47.00, width:390.00, height:10.00) drawn 390
+[U-KIT-TOPBAR] b pl open: panel (x:16.00, y:56.00, width:358.00, height:307.00) band (x:0.00, y:52.00, width:390.00, height:343.00)
+[U-KIT-TOPBAR] b pl open: panel (x:16.00, y:56.00, width:358.00, height:307.00) band (x:0.00, y:52.00, width:390.00, height:343.00)
+[U-KIT-TOPBAR] c pl: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:92.00) line (x:0.00, y:47.00, width:390.00, height:16.00) drawn 390
+[U-KIT-TOPBAR] c pl: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:92.00) line (x:0.00, y:47.00, width:390.00, height:16.00) drawn 390
+[U-KIT-TOPBAR] c pl open: panel (x:16.00, y:56.00, width:358.00, height:307.00) band (x:0.00, y:52.00, width:390.00, height:359.00)
+[U-KIT-TOPBAR] c pl open: panel (x:16.00, y:56.00, width:358.00, height:307.00) band (x:0.00, y:52.00, width:390.00, height:359.00)
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="7061" name="Prints_TopBarOptions(&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_TopBarOptions(&quot;pd&quot;)" methodname="Prints_TopBarOptions" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="2054482103" result="Passed" start-time="2026-12-23 20:07:08Z" end-time="2026-12-23 20:07:21Z" duration="13.896088" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+[U-KIT-TOPBAR] a pd: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:64.00) line (x:0.00, y:44.00, width:390.00, height:6.00) drawn 390
+[U-KIT-TOPBAR] a pd: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:64.00) line (x:0.00, y:44.00, width:390.00, height:6.00) drawn 390
+[U-KIT-TOPBAR] a pd open: panel (x:16.00, y:56.00, width:358.00, height:307.00) band (x:0.00, y:52.00, width:390.00, height:331.00)
+[U-KIT-TOPBAR] a pd open: panel (x:16.00, y:56.00, width:358.00, height:307.00) band (x:0.00, y:52.00, width:390.00, height:331.00)
+[U-KIT-TOPBAR] b pd: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:76.00) line (x:0.00, y:44.00, width:390.00, height:10.00) drawn 390
+[U-KIT-TOPBAR] b pd: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:76.00) line (x:0.00, y:44.00, width:390.00, height:10.00) drawn 390
+[U-KIT-TOPBAR] b pd open: panel (x:16.00, y:56.00, width:358.00, height:307.00) band (x:0.00, y:52.00, width:390.00, height:343.00)
+[U-KIT-TOPBAR] b pd open: panel (x:16.00, y:56.00, width:358.00, height:307.00) band (x:0.00, y:52.00, width:390.00, height:343.00)
+[U-KIT-TOPBAR] c pd: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:92.00) line (x:0.00, y:44.00, width:390.00, height:16.00) drawn 390
+[U-KIT-TOPBAR] c pd: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:92.00) line (x:0.00, y:44.00, width:390.00, height:16.00) drawn 390
+[U-KIT-TOPBAR] c pd open: panel (x:16.00, y:56.00, width:358.00, height:307.00) band (x:0.00, y:52.00, width:390.00, height:359.00)
+[U-KIT-TOPBAR] c pd open: panel (x:16.00, y:56.00, width:358.00, height:307.00) band (x:0.00, y:52.00, width:390.00, height:359.00)
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="7062" name="Prints_TopBarOptions(&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_TopBarOptions(&quot;yl&quot;)" methodname="Prints_TopBarOptions" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1830312140" result="Passed" start-time="2026-12-23 20:07:21Z" end-time="2026-12-23 20:07:36Z" duration="15.038135" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+[U-KIT-TOPBAR] a yl: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:64.00) line (x:0.00, y:44.00, width:390.00, height:6.00) drawn 390
+[U-KIT-TOPBAR] a yl: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:64.00) line (x:0.00, y:44.00, width:390.00, height:6.00) drawn 390
+[U-KIT-TOPBAR] a yl open: panel (x:16.00, y:56.00, width:358.00, height:308.00) band (x:0.00, y:52.00, width:390.00, height:332.00)
+[U-KIT-TOPBAR] a yl open: panel (x:16.00, y:56.00, width:358.00, height:308.00) band (x:0.00, y:52.00, width:390.00, height:332.00)
+[U-KIT-TOPBAR] b yl: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:76.00) line (x:0.00, y:44.00, width:390.00, height:10.00) drawn 390
+[U-KIT-TOPBAR] b yl: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:76.00) line (x:0.00, y:44.00, width:390.00, height:10.00) drawn 390
+[U-KIT-TOPBAR] b yl open: panel (x:16.00, y:56.00, width:358.00, height:308.00) band (x:0.00, y:52.00, width:390.00, height:344.00)
+[U-KIT-TOPBAR] b yl open: panel (x:16.00, y:56.00, width:358.00, height:308.00) band (x:0.00, y:52.00, width:390.00, height:344.00)
+[U-KIT-TOPBAR] c yl: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:92.00) line (x:0.00, y:44.00, width:390.00, height:16.00) drawn 390
+[U-KIT-TOPBAR] c yl: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:92.00) line (x:0.00, y:44.00, width:390.00, height:16.00) drawn 390
+[U-KIT-TOPBAR] c yl open: panel (x:16.00, y:56.00, width:358.00, height:308.00) band (x:0.00, y:52.00, width:390.00, height:360.00)
+[U-KIT-TOPBAR] c yl open: panel (x:16.00, y:56.00, width:358.00, height:308.00) band (x:0.00, y:52.00, width:390.00, height:360.00)
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="7063" name="Prints_TopBarOptions(&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_TopBarOptions(&quot;yd&quot;)" methodname="Prints_TopBarOptions" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="839552392" result="Passed" start-time="2026-12-23 20:07:36Z" end-time="2026-12-23 20:07:51Z" duration="14.929131" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+[U-KIT-TOPBAR] a yd: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:64.00) line (x:0.00, y:44.00, width:390.00, height:6.00) drawn 390
+[U-KIT-TOPBAR] a yd: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:64.00) line (x:0.00, y:44.00, width:390.00, height:6.00) drawn 390
+[U-KIT-TOPBAR] a yd open: panel (x:16.00, y:56.00, width:358.00, height:308.00) band (x:0.00, y:52.00, width:390.00, height:332.00)
+[U-KIT-TOPBAR] a yd open: panel (x:16.00, y:56.00, width:358.00, height:308.00) band (x:0.00, y:52.00, width:390.00, height:332.00)
+[U-KIT-TOPBAR] b yd: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:76.00) line (x:0.00, y:44.00, width:390.00, height:10.00) drawn 390
+[U-KIT-TOPBAR] b yd: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:76.00) line (x:0.00, y:44.00, width:390.00, height:10.00) drawn 390
+[U-KIT-TOPBAR] b yd open: panel (x:16.00, y:56.00, width:358.00, height:308.00) band (x:0.00, y:52.00, width:390.00, height:344.00)
+[U-KIT-TOPBAR] b yd open: panel (x:16.00, y:56.00, width:358.00, height:308.00) band (x:0.00, y:52.00, width:390.00, height:344.00)
+[U-KIT-TOPBAR] c yd: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:92.00) line (x:0.00, y:44.00, width:390.00, height:16.00) drawn 390
+[U-KIT-TOPBAR] c yd: row (x:60.00, y:4.00, width:318.00, height:48.00) box (x:0.00, y:52.00, width:390.00, height:52.00) band (x:0.00, y:52.00, width:390.00, height:92.00) line (x:0.00, y:44.00, width:390.00, height:16.00) drawn 390
+[U-KIT-TOPBAR] c yd open: panel (x:16.00, y:56.00, width:358.00, height:308.00) band (x:0.00, y:52.00, width:390.00, height:360.00)
+[U-KIT-TOPBAR] c yd open: panel (x:16.00, y:56.00, width:358.00, height:308.00) band (x:0.00, y:52.00, width:390.00, height:360.00)
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 46ms.
+[WallSession] Ready 18/18 POIs in 46ms.
+[Waits] UntilSettled hit its cap 4 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.MediaGallerySceneTests.Prints_TopBarOptions("yl") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4107.0,1.00;0.0,4735.0,390.0,2060.0,1.00;0.0,6795.0,390.0,3137.0,1.00;0.0,9932.0,390.0,1627.0,1.00;0.0,11559.0,390.0,1259.0,1.00;0.0,12818.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaGallerySceneTests.Prints_TopBarOptions("yd") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4107.0,1.00;0.0,4735.0,390.0,2060.0,1.00;0.0,6795.0,390.0,3137.0,1.00;0.0,9932.0,390.0,1627.0,1.00;0.0,11559.0,390.0,1259.0,1.00;0.0,12818.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || SearchSceneFixture's ready wait: 12 markers revealing
+[Waits] UntilSettled hit its cap 4 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.MediaGallerySceneTests.Prints_TopBarOptions("yl") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4107.0,1.00;0.0,4735.0,390.0,2060.0,1.00;0.0,6795.0,390.0,3137.0,1.00;0.0,9932.0,390.0,1627.0,1.00;0.0,11559.0,390.0,1259.0,1.00;0.0,12818.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaGallerySceneTests.Prints_TopBarOptions("yd") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4107.0,1.00;0.0,4735.0,390.0,2060.0,1.00;0.0,6795.0,390.0,3137.0,1.00;0.0,9932.0,390.0,1627.0,1.00;0.0,11559.0,390.0,1259.0,1.00;0.0,12818.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

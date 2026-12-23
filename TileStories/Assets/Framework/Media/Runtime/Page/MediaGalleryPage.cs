@@ -139,6 +139,7 @@ namespace TileStories.Media
         {
             if (_media != null) _media.Changed -= Refresh;
             Unhook();
+            Skeleton.Pin(null);
             Timeline.Dispose();
             ClearTiles();
             Root.RemoveFromHierarchy();
@@ -357,15 +358,11 @@ namespace TileStories.Media
             {
                 Seat();
                 Top.style.minHeight = StyleKeyword.Null;
-                Pinned.PinnedIn = false;
-                Pinned.style.display = DisplayStyle.None;
             }
             else if (was == GalleryBar.Open)
             {
                 Top.style.minHeight = Line.layout.height;
                 Seat();
-                Pinned.style.display = DisplayStyle.Flex;
-                Pinned.schedule.Execute(() => Pinned.PinnedIn = Bar != GalleryBar.Open);
             }
             if (next == GalleryBar.Over) ShowFilters(true);
             Veil.style.display = next == GalleryBar.Over ? DisplayStyle.Flex : DisplayStyle.None;
@@ -380,7 +377,8 @@ namespace TileStories.Media
         private float PinnedRoom()
         {
             if (InDock || !CollapseOn) return 0f;
-            if (Pinned.resolvedStyle.display == DisplayStyle.Flex && Pinned.layout.height > 0f) return Pinned.layout.height;
+            float room = Skeleton.PinnedRoom;
+            if (room > 0f) return room;
             return Line.layout.height + Pinned.resolvedStyle.paddingTop + Pinned.resolvedStyle.paddingBottom;
         }
 
@@ -426,10 +424,10 @@ namespace TileStories.Media
             var held = FiltersOpen ? Panel : Line;
             if (Bar != GalleryBar.Open)
             {
-                Pinned.Hold(held);
+                Skeleton.Pin(held);
                 return;
             }
-            Pinned.Hold(null);
+            Skeleton.Pin(null);
             Top.Insert(0, held);
         }
 

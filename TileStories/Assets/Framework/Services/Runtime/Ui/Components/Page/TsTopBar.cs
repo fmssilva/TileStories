@@ -1,6 +1,6 @@
 // The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band.
 // The lead, the title over the path or a subtitle (Spare: a line only while no path shows), up to 3 TopBarDisc glass trail discs (TsSurface.Top, AT-273), as tall as the row or the large title
-// plus --ts-topbar-fade-tail (KIT-FIX); an optional search row (ComponentPicks.Search, a bare filter icon, up to 2 SearchDisc discs); pinned, it says so.
+// plus --ts-topbar-fade-tail (KIT-FIX); an optional search row; an optional filter row under a light line, its band grown to hold it (U-KIT-TOPBAR).
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -40,8 +40,12 @@ namespace TileStories.Services
         private readonly TsText _heading = new("", "heading") { name = "ts-topbar-heading", pickingMode = PickingMode.Ignore };
         private readonly List<VisualElement> _trail = new();
         private readonly VisualElement _top = new() { name = "ts-topbar-top" };
-        public const string FadeTail = "--ts-topbar-fade-tail";
-        private float _tail;
+        public const string FadeTail = "--ts-topbar-fade-tail", FiltersTail = "--ts-cmp-topbar-filters-tail";
+        public const string FiltersClass = RootClass + "__filters", FiltersBandClass = FiltersClass + "-band", FiltersLineClass = FiltersClass + "-line",
+            FiltersRowClass = FiltersClass + "-row";
+        private float _tail, _filtersTail;
+        private VisualElement _filtersBox, _filtersBand;
+        private FadePainter _filtersPaint;
         private bool _themeMedium;
         private string _form = Row;
         private Action _onClose;
@@ -149,7 +153,9 @@ namespace TileStories.Services
                 _themeMedium = medium;
                 ShowCapsule();
             }
-            _tail = ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(FadeTail, out float t) ? t : 0f;
+            bool themed = ThemeController.TryResolverFor(this, out var theme);
+            _tail = themed && theme.TryPixels(FadeTail, out float t) ? t : 0f;
+            _filtersTail = themed && theme.TryPixels(FiltersTail, out float f) ? f : _tail;
             FitBand();
         }
 
@@ -158,9 +164,75 @@ namespace TileStories.Services
             float foot = Bar.layout.yMax;
             if (_large.resolvedStyle.display != DisplayStyle.None && !float.IsNaN(_large.layout.yMax)) foot = Mathf.Max(foot, _large.layout.yMax);
             if (float.IsNaN(foot) || foot <= 0f) return;
-            float h = foot + _tail;
+            bool filters = FiltersShown;
+            float h = foot + (filters ? 0f : _tail);
             if (Mathf.Abs(_top.resolvedStyle.height - h) > 0.5f) _top.style.height = h;
             foreach (var v in _top.hierarchy.Children().OfType<TsVolume>()) v.TopFoot = foot;
+            if (!filters) return;
+            if (Mathf.Abs(_filtersBox.style.top.value.value - foot) > 0.5f) _filtersBox.style.top = foot;
+            float rows = _filtersBox.layout.height;
+            if (float.IsNaN(rows) || rows <= 0f) return;
+            float band = rows + _filtersTail;
+            if (Mathf.Abs(_filtersBand.style.height.value.value - band) > 0.5f) _filtersBand.style.height = band;
+            foreach (var v in _filtersBand.hierarchy.Children().OfType<TsVolume>()) v.TopFoot = rows;
+            if (_filtersPaint == null || !ThemeController.TryResolverFor(this, out var theme)) return;
+            if (!theme.TryColour("--ts-glass-sheet", out var sheet) || !theme.TryNumber("--ts-topbar-alpha", out float alpha)) return;
+            _filtersPaint.Options = new FadeOptions(TopBarRule.Page(sheet, alpha, rows, _filtersTail));
+        }
+
+        public VisualElement FiltersRow { get; private set; }
+        public VisualElement FiltersBox => _filtersBox;
+        public VisualElement FiltersBand => _filtersBand;
+        public TsDivider FiltersLine { get; private set; }
+        public bool FiltersShown => FiltersRow != null && _filtersBox != null;
+
+        public float FiltersFoot => FiltersShown ? _filtersBox.worldBound.yMax : float.NaN;
+
+        public void Filters(VisualElement row)
+        {
+            if (FiltersRow == row) return;
+            if (FiltersRow != null)
+            {
+                FiltersRow.RemoveFromClassList(FiltersRowClass);
+                if (FiltersRow.parent == _filtersBox) FiltersRow.RemoveFromHierarchy();
+            }
+            FiltersRow = row;
+            if (row == null)
+            {
+                if (_filtersBox != null) _filtersBox.style.display = DisplayStyle.None;
+                FitBand();
+                return;
+            }
+            if (_filtersBox == null)
+            {
+                _filtersBox = new VisualElement { name = "ts-topbar-filters" };
+                _filtersBox.AddToClassList(FiltersClass);
+                _filtersBand = new VisualElement { name = "ts-topbar-filters-band" };
+                _filtersBand.AddToClassList(FiltersBandClass);
+                if (Band != null) _filtersBand.AddManipulator(_filtersPaint = new FadePainter(new FadeOptions(null)));
+                else TsSurface.Top(_filtersBand);
+                _filtersBox.Add(_filtersBand);
+                FiltersLine = new TsDivider(TsDivider.Light) { name = "ts-topbar-filters-line" };
+                FiltersLine.AddToClassList(FiltersLineClass);
+                _filtersBox.Add(FiltersLine);
+                Add(_filtersBox);
+                _filtersBox.RegisterCallback<GeometryChangedEvent>(_ => FitBand());
+                RegisterCallback<GeometryChangedEvent>(_ => SpanFilters());
+            }
+            row.AddToClassList(FiltersRowClass);
+            _filtersBox.Add(row);
+            _filtersBox.style.display = DisplayStyle.Flex;
+            SpanFilters();
+            FitBand();
+        }
+
+        private void SpanFilters()
+        {
+            if (!FiltersShown || parent == null) return;
+            float x = layout.x, w = parent.layout.width;
+            if (float.IsNaN(x) || float.IsNaN(w)) return;
+            if (Mathf.Abs(_filtersBox.style.left.value.value + x) > 0.5f) _filtersBox.style.left = -x;
+            if (Mathf.Abs(_filtersBox.style.width.value.value - w) > 0.5f) _filtersBox.style.width = w;
         }
 
         public bool WhereLit { get => Where.Cta; set => Where.Cta = value; }

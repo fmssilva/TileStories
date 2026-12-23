@@ -60,6 +60,7 @@
 .ts-divider { background-color: var(--ts-divider); border-top-left-radius: var(--ts-divider-width); border-top-right-radius: var(--ts-divider-width); border-bottom-left-radius: var(--ts-divider-width); border-bottom-right-radius: var(--ts-divider-width); }
 .ts-divider--across { height: var(--ts-divider-width); }
 .ts-divider--down { width: var(--ts-divider-width); }
+.ts-divider--light { background-color: initial; }
 
 .ts-open-row {
     flex-direction: row;

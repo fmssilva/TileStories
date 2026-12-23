@@ -215,15 +215,20 @@ namespace TileStories.Tests
             Page.Scroll.scrollOffset = new Vector2(0f, 300f);
             yield return CardTestInput.Settle(0.5f);
             Assert.AreEqual(GalleryBar.Collapsed, Page.Bar, "a scroll down collapses the bar");
-            Assert.AreSame(Page.Pinned, Page.Line.parent, "the top line is pinned");
-            Assert.AreEqual(Page.Root.worldBound.yMin, Page.Pinned.worldBound.yMin, 1f, "flush at the page's top, under the head's strip");
+            var head = Card.Sheet.Flow.Bar;
+            Assert.AreSame(head.FiltersBox, Page.Line.parent, "the top line is pinned inside the card's top bar (U-KIT-TOPBAR)");
+            Assert.AreEqual(head.Bar.worldBound.yMax, head.FiltersBox.worldBound.yMin, 1f, "right under the head's row, no gap");
+            Assert.AreEqual(Page.Root.worldBound.width, head.FiltersBox.worldBound.width, 1f, "across the whole page");
+            Assert.Greater(head.FiltersBand.worldBound.yMax, head.FiltersBox.worldBound.yMax, "its band grown past the row: the fade's tail");
+            Assert.AreEqual(DisplayStyle.None, Page.Pinned.resolvedStyle.display, "no second pinned bar");
             Assert.Greater(Page.Top.resolvedStyle.minHeight.value, 0f, "its place in the flow kept (no jump)");
             yield return Tap(Page.Field);
             Assert.AreEqual(GalleryBar.Over, Page.Bar, "the Field opens the panel over the page");
             Assert.IsTrue(Page.FiltersOpen);
             Assert.AreEqual(DisplayStyle.Flex, Page.Veil.resolvedStyle.display, "with the veil");
             var veil = Page.Veil.worldBound;
-            float below = Mathf.Max(veil.yMin, Page.Pinned.worldBound.yMax);
+            Assert.AreSame(head.FiltersBox, Page.Panel.parent, "Over: the panel inside the top bar");
+            float below = Mathf.Max(veil.yMin, head.FiltersBox.worldBound.yMax);
             Assume.That(veil.yMax - below, Is.GreaterThan(20f), "precondition: the veil shows below the panel");
             yield return CardTestInput.Tap(Page.Veil.panel, new Vector2(veil.center.x, (below + veil.yMax) * 0.5f));
             yield return CardTestInput.Settle(0.3f);
@@ -233,6 +238,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.5f);
             Assert.AreEqual(GalleryBar.Open, Page.Bar, "the top opens it");
             Assert.AreSame(Page.Top, Page.Line.parent, "the line back in the flow");
+            Assert.IsFalse(head.FiltersShown, "the top bar lets it go");
             Assert.AreEqual(DisplayStyle.None, Page.Pinned.resolvedStyle.display);
         }
 
@@ -422,10 +428,12 @@ namespace TileStories.Tests
             Page.Scroll.scrollOffset = new Vector2(0f, 300f);
             yield return CardTestInput.Settle(0.5f);
             Assume.That(Page.Bar, Is.EqualTo(GalleryBar.Collapsed), "the painting's gallery scrolls");
-            Assert.AreSame(Page.Pinned, Page.Line.parent, "collapsed: the line pinned, bare");
+            var head = Card.Sheet.Flow.Bar;
+            Assert.AreSame(head.FiltersBox, Page.Line.parent, "collapsed: the line pinned in the top bar, bare");
             yield return Tap(Page.Field);
             Assert.AreEqual(GalleryBar.Over, Page.Bar);
-            Assert.AreSame(Page.Pinned, Page.Panel.parent, "Over: the same panel, pinned");
+            Assert.AreSame(head.FiltersBox, Page.Panel.parent, "Over: the same panel, in the top bar");
+            Assert.Greater(head.FiltersBand.worldBound.yMax, Page.Panel.worldBound.yMax, "the band reaches past the panel's foot");
             Assert.AreSame(Page.Panel.Head, Page.Line.parent);
         }
 
@@ -740,6 +748,98 @@ namespace TileStories.Tests
             }
         }
 
+        private static readonly string[] TopBarTokens = { TsDivider.LightInk, TsDivider.LightGlow, TsDivider.LightGlowWidth, TsTopBar.FiltersTail };
+
+        private static void TopBarOption(string option, System.Collections.Generic.Dictionary<string, object> saved)
+        {
+            var asset = ThemeController.Load(ThemeController.DefaultThemeKey);
+            float strength = option == "a" ? 0.6f : option == "c" ? 1.6f : 1f;
+            float glow = option == "a" ? 6f : option == "c" ? 16f : 10f, tail = option == "a" ? 12f : option == "c" ? 40f : 24f;
+            foreach (var style in asset.Styles)
+            foreach (var mode in style.modes)
+            {
+                var t = mode.tokens;
+                string at = style.key + "/" + mode.key + "/";
+                for (int i = 0; i < t.colours.Count; i++)
+                {
+                    var c = t.colours[i];
+                    if (c.name != TsDivider.LightInk && c.name != TsDivider.LightGlow) continue;
+                    if (!saved.ContainsKey(at + c.name)) saved[at + c.name] = c.value;
+                    var v = (Color)saved[at + c.name];
+                    v.a = Mathf.Clamp01(v.a * strength);
+                    c.value = v;
+                    t.colours[i] = c;
+                }
+                for (int i = 0; i < t.lengths.Count; i++)
+                {
+                    var l = t.lengths[i];
+                    if (l.name != TsDivider.LightGlowWidth && l.name != TsTopBar.FiltersTail) continue;
+                    if (!saved.ContainsKey(at + l.name)) saved[at + l.name] = l.value;
+                    l.value = new ThemeLength { value = l.name == TsTopBar.FiltersTail ? tail : glow, unit = ThemeLengthUnit.Px };
+                    t.lengths[i] = l;
+                }
+            }
+            asset.ForgetResolvers();
+        }
+
+        private static void TopBarRestore(System.Collections.Generic.Dictionary<string, object> saved)
+        {
+            var asset = ThemeController.Load(ThemeController.DefaultThemeKey);
+            foreach (var style in asset.Styles)
+            foreach (var mode in style.modes)
+            {
+                var t = mode.tokens;
+                string at = style.key + "/" + mode.key + "/";
+                for (int i = 0; i < t.colours.Count; i++)
+                    if (saved.TryGetValue(at + t.colours[i].name, out var c)) { var x = t.colours[i]; x.value = (Color)c; t.colours[i] = x; }
+                for (int i = 0; i < t.lengths.Count; i++)
+                    if (saved.TryGetValue(at + t.lengths[i].name, out var l)) { var x = t.lengths[i]; x.value = (ThemeLength)l; t.lengths[i] = x; }
+            }
+            asset.ForgetResolvers();
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_TopBarOptions([Values("pl", "pd", "yl", "yd")] string look)
+        {
+            var saved = new System.Collections.Generic.Dictionary<string, object>();
+            string pair = (look[0] == 'p' ? "premium_" : "playful_") + (look[1] == 'l' ? "light" : "dark");
+            string flip = (look[0] == 'p' ? "premium_" : "playful_") + (look[1] == 'l' ? "dark" : "light");
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    MediaPagePrints.Look(pair);
+                    yield return WithTheMockupKinds();
+                    yield return OpenGallery();
+                    Page.Scroll.scrollOffset = new Vector2(0f, 300f);
+                    yield return CardTestInput.Settle(0.6f);
+                    Assume.That(Page.Bar, Is.EqualTo(GalleryBar.Collapsed), "the gallery pinned its line");
+                    var head = Card.Sheet.Flow.Bar;
+                    foreach (string option in new[] { "a", "b", "c" })
+                    {
+                        TopBarOption(option, saved);
+                        MediaPagePrints.Look(flip);
+                        yield return CardTestInput.Settle(0.2f);
+                        MediaPagePrints.Look(pair);
+                        yield return CardTestInput.Settle(0.4f);
+                        yield return Print(option + "_pinned_" + look, "rounds/U-KIT-TOPBAR/raw");
+                        Debug.Log("[U-KIT-TOPBAR] " + option + " " + look + ": row " + head.Bar.worldBound + " box " + head.FiltersBox.worldBound + " band " + head.FiltersBand.worldBound + " line " + head.FiltersLine.worldBound + " drawn " + head.FiltersLine.Drawn);
+                        yield return Tap(Page.Field);
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return Print(option + "_open_" + look, "rounds/U-KIT-TOPBAR/raw");
+                        Debug.Log("[U-KIT-TOPBAR] " + option + " " + look + " open: panel " + Page.Panel.worldBound + " band " + head.FiltersBand.worldBound);
+                        Page.Step(GalleryBarEvent.VeilTap);
+                        yield return CardTestInput.Settle(0.4f);
+                    }
+                }
+                finally
+                {
+                    TopBarRestore(saved);
+                    MediaPagePrints.Look("premium_light");
+                }
+            }
+        }
+
         private IEnumerator Print(string id, string folder = Folder)
         {
             for (int i = 0; i < 6; i++) yield return null;
@@ -1030,8 +1130,8 @@ namespace TileStories.Tests
                         found.AddRange(LayoutFit.OutOf(Page.Field, Page.Panel.Inner).Select(f => pair + " period field: " + f));
                         found.AddRange(WordsApart(Page.Filters.Rows.PeriodDots).Select(f => pair + " period words: " + f));
                         found.AddRange(NextKindHalf().Select(f => pair + " kinds: " + f));
-                        var alphas = TsField.AlphasOf(Page.Field.Words.text);
-                        if (alphas.Take(Page.Field.Lead.Length).Any(a => a < 0.99f)) found.Add(pair + " period field: the lead «" + Page.Field.Lead + "» fades");
+                        string first = Page.Field.Lead.Split(TsField.PartBreak)[0].Trim();
+                        if (!Page.Field.Words.text.Contains(first)) found.Add(pair + " period field: the lead's first part «" + first + "» dropped");
                         Media.Filter(new GalleryFilter(), Clock.Rule, System.DateTime.Now.Year);
                         Page.ShowFilters(false);
                         yield return CardTestInput.Settle(0.3f);

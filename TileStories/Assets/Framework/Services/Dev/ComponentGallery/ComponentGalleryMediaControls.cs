@@ -21,7 +21,7 @@ namespace TileStories.DevTools
                 Line(Cell("Normal", Field("field-normal", false, false, false)), Cell("Pressed", Field("field-pressed", true, false, false))),
                 Line(Cell("Chosen", Field("field-chosen", false, true, false)), Cell("Open", Field("field-open", false, false, true))),
                 Line(Cell("Regular size", new TsField("button") { name = "field-regular", Lead = "Any time" })),
-                Line(Cell("Too long: the words fade under the icon", El("cg-narrow", Field("field-fading", false, false, false))))));
+                Line(Cell("Too long: whole parts drop, last first", El("cg-narrow", Field("field-fading", false, false, false))))));
             page.Add(Section("md-22: the filters open", Open()));
             page.Add(Section("Sub-row: the well's looks", Line(Well("raised"), Well("sunk"), Well("glow"))));
             page.Add(Section("Sub-row: the period keys' looks", Keys("raised"), Keys("glow_underline"), Keys("outline")));

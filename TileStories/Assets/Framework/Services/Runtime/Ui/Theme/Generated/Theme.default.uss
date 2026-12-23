@@ -2706,6 +2706,8 @@
     --ts-surf-category-8: rgb(52, 119, 131);
     --ts-surf-category-ink: rgb(255, 255, 255);
     --ts-surf-category-chosen: rgb(30, 58, 138);
+    --ts-line-light: rgba(61, 54, 45, 0.35);
+    --ts-line-light-glow: rgba(255, 255, 255, 0.9);
     --ts-surf-category-glow-size: 3px;
     --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 2px;
@@ -2748,6 +2750,9 @@
     --ts-disc-point: 16px;
     --ts-topbar-fade-tail: 20px;
     --ts-surf-glass-blur: 0px;
+    --ts-line-light-width: 1px;
+    --ts-line-light-glow-width: 10px;
+    --ts-cmp-topbar-filters-tail: 24px;
     --ts-glow-ring-a: 0;
     --ts-glow-halo-a: 0.42;
     --ts-glow-halo-blur: 14;
@@ -2887,6 +2892,8 @@
     --ts-surf-category-8: rgb(52, 119, 131);
     --ts-surf-category-ink: rgb(255, 255, 255);
     --ts-surf-category-chosen: rgb(30, 58, 138);
+    --ts-line-light: rgba(255, 255, 255, 0.45);
+    --ts-line-light-glow: rgba(255, 255, 255, 0.18);
     --ts-surf-category-glow-size: 3px;
     --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 1.5px;
@@ -2929,6 +2936,9 @@
     --ts-disc-point: 16px;
     --ts-topbar-fade-tail: 20px;
     --ts-surf-glass-blur: 0px;
+    --ts-line-light-width: 1px;
+    --ts-line-light-glow-width: 10px;
+    --ts-cmp-topbar-filters-tail: 24px;
     --ts-glow-ring-a: 0;
     --ts-glow-halo-a: 0.3;
     --ts-glow-halo-blur: 14;
@@ -3154,6 +3164,8 @@
     --ts-surf-category-8: rgb(52, 119, 131);
     --ts-surf-category-ink: rgb(255, 255, 255);
     --ts-surf-category-chosen: rgb(30, 58, 138);
+    --ts-line-light: rgba(61, 54, 45, 0.35);
+    --ts-line-light-glow: rgba(255, 255, 255, 0.9);
     --ts-surf-category-glow-size: 3px;
     --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 2px;
@@ -3207,6 +3219,9 @@
     --ts-hand-shape-wobble: 2.5px;
     --ts-topbar-fade-tail: 20px;
     --ts-surf-glass-blur: 0px;
+    --ts-line-light-width: 1px;
+    --ts-line-light-glow-width: 10px;
+    --ts-cmp-topbar-filters-tail: 24px;
     --ts-glow-ring-a: 1;
     --ts-glow-halo-a: 0.4;
     --ts-glow-halo-blur: 11;
@@ -3421,6 +3436,8 @@
     --ts-surf-category-8: rgb(52, 119, 131);
     --ts-surf-category-ink: rgb(255, 255, 255);
     --ts-surf-category-chosen: rgb(30, 58, 138);
+    --ts-line-light: rgba(214, 226, 255, 0.5);
+    --ts-line-light-glow: rgba(214, 226, 255, 0.2);
     --ts-surf-category-glow-size: 3px;
     --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 1.5px;
@@ -3474,6 +3491,9 @@
     --ts-hand-shape-wobble: 2.5px;
     --ts-topbar-fade-tail: 20px;
     --ts-surf-glass-blur: 0px;
+    --ts-line-light-width: 1px;
+    --ts-line-light-glow-width: 10px;
+    --ts-cmp-topbar-filters-tail: 24px;
     --ts-glow-ring-a: 0.75;
     --ts-glow-halo-a: 0;
     --ts-glow-halo-blur: 9;

@@ -1,5 +1,5 @@
 // LayoutFit: the auto-fit walk over a drawn page tree.
-// U-CL-PROP-MEDIA (21 Dec): a word wider than its box is clipped (unless an ellipsis or an end fade is asked); a one-word control with no side room is tight; words out of the
+// U-CL-PROP-MEDIA (21 Dec): a word wider than its box is clipped (unless an ellipsis is asked); a one-word control with no side room is tight; words out of the
 // drawn box round them spill; two in-flow controls side by side overlap; OutOf: a part past the drawn box it sits in. Each finding names the element, its words, its rects.
 using System.Collections.Generic;
 using System.Linq;
@@ -61,17 +61,11 @@ namespace TileStories.Tests
         {
             need = 0f;
             var s = t.resolvedStyle;
-            if (string.IsNullOrWhiteSpace(t.text) || s.textOverflow == TextOverflow.Ellipsis || Faded(t.text)) return false;
+            if (string.IsNullOrWhiteSpace(t.text) || s.textOverflow == TextOverflow.Ellipsis) return false;
             var parts = s.whiteSpace == WhiteSpace.NoWrap ? new[] { t.text } : t.text.Split(' ', '\n');
             foreach (string part in parts.Where(p => p.Trim() != ""))
                 need = Mathf.Max(need, t.MeasureTextSize(part, 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).x);
             return need > t.contentRect.width + Slack;
-        }
-
-        private static bool Faded(string markup)
-        {
-            var alphas = TsField.AlphasOf(markup);
-            return alphas.Length > 0 && alphas[alphas.Length - 1] < 0.5f;
         }
 
         private static bool Tight(VisualElement control, out string why)

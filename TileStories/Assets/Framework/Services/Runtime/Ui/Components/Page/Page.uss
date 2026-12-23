@@ -64,6 +64,11 @@
 .ts-topbar__search { flex-direction: row; align-items: center; margin-top: var(--ts-space-2); }
 .ts-topbar__search-field { flex-grow: 1; flex-shrink: 1; min-width: 0; }
 .ts-topbar__search-disc { flex-shrink: 0; margin-left: var(--ts-space-2); }
+/* U-KIT-TOPBAR: the filter row inside the bar, under its row, across the bar's host; one band grows to hold it, the light line on the seam */
+.ts-topbar__filters { position: absolute; left: 0; top: 0; padding: var(--ts-space-1) 0 var(--ts-space-2) 0; }
+.ts-topbar__filters-band { position: absolute; left: 0; top: 0; right: 0; }
+.ts-topbar__filters-line { position: absolute; left: 0; top: 0; right: 0; translate: 0 -50%; }
+.ts-topbar__filters-row { margin: 0 var(--ts-space-4) 0 var(--ts-space-4); }
 
 .ts-itembar {
     margin: 0 var(--ts-itembar-inset) var(--ts-itembar-float-gap) var(--ts-itembar-inset);

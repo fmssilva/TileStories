@@ -7,45 +7,37 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Editor.Tests
 {
-    // The Field button: one target, ButtonStateRule's states, the words fading by their own alpha.
-    // MD-168, 184, 264, 480. The fade is the words' alpha (FadeEdgeRule Mask), never a band laid over them: whole inside, falling to nothing under the icon.
+    // The Field button: one target, its states, whole parts dropping.
+    // MD-168, 184, 264, 480; ButtonStateRule's states; the 22 Dec kit rule: last part first, down to the first, never a cut word.
     [Category("Services")]
     public class FieldButtonStateTests
     {
         private static float Width(string markup) => System.Text.RegularExpressions.Regex.Replace(markup, "<[^>]*>", "").Length * 10f;
 
         [Test]
-        public void TheWordsFade_ByTheirOwnAlpha_WholeInside_NothingPastTheRoom()
+        public void WordsThatDoNotFit_DropWholeParts_LastFirst_DownToTheFirst()
         {
-            string markup = TsField.FadeMarkup("All \u00b7 12", " \u00b7 all time \u00b7 story", Width, 150f, FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken)));
-            var alphas = TsField.AlphasOf(markup);
-            Assert.AreEqual(27, alphas.Length, "every letter carries its alpha");
-            Assert.AreEqual(1f, alphas[0], 1e-3f, "the first letter whole");
-            Assert.AreEqual(1f, alphas[9], 1e-3f, "inside the room, before the fade: whole");
-            for (int i = 1; i < alphas.Length; i++) Assert.LessOrEqual(alphas[i], alphas[i - 1] + 1e-3f, "falling toward the icon, never rising (letter " + i + ")");
-            Assert.Greater(alphas[13], 0f, "inside the fade: partly seen");
-            Assert.Less(alphas[13], 1f, "inside the fade: partly gone");
-            Assert.AreEqual(0f, alphas.Last(), 1e-3f, "past the room: nothing");
-            StringAssert.StartsWith("<b>", markup, "the lead words bold");
+            const string lead = "All \u00b7 12", rest = " \u00b7 all time \u00b7 story";
+            Assert.AreEqual("<b>All \u00b7 12</b> \u00b7 all time \u00b7 story", TsField.PartsMarkup(lead, rest, Width, 400f), "room for all: all");
+            Assert.AreEqual("<b>All \u00b7 12</b> \u00b7 all time", TsField.PartsMarkup(lead, rest, Width, 200f), "the last part drops whole");
+            Assert.AreEqual("<b>All \u00b7 12</b>", TsField.PartsMarkup(lead, rest, Width, 100f), "then the next");
+            Assert.AreEqual("<b>All</b>", TsField.PartsMarkup(lead, rest, Width, 50f), "down to the first part (22 Dec: All \u00b7 N \u00b7 1755 > All \u00b7 N > All)");
+            Assert.AreEqual("<b>All</b>", TsField.PartsMarkup(lead, rest, Width, 10f), "the first part always shows; never a cut word");
         }
 
         [Test]
-        public void WordsThatFit_ShowWhole_NoAlpha()
+        public void WordsThatFit_ShowWhole()
         {
-            string markup = TsField.FadeMarkup("Any time", "", Width, 200f, FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken)));
-            Assert.AreEqual("<b>Any time</b>", markup);
-            Assert.AreEqual(0, TsField.AlphasOf(markup).Length);
+            Assert.AreEqual("<b>Any time</b>", TsField.PartsMarkup("Any time", "", Width, 200f));
         }
 
         [Test]
-        public void TheDotInTheWords_WearsTheGoldDotToken_WholeAndFading()
+        public void TheDotInTheWords_WearsTheGoldDotToken()
         {
-            string whole = TsField.FadeMarkup("All time", " \u00b7 \u25cf 6", Width, 400f, FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken)), "D6A23A");
+            string whole = TsField.PartsMarkup("All time", " \u00b7 \u25cf 6", Width, 400f, "D6A23A");
             StringAssert.IsMatch(@"<color=#D6A23A><size=[\d.]+px><voffset=-0\.12em>\u25cf</voffset></size></color> 6", whole, "the dot gold at the wall-dot size, the number the words' own");
-            string faded = TsField.FadeMarkup("All time", " \u00b7 \u25cf 6 on the wall", Width, 150f, FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken)), "D6A23A");
-            StringAssert.Contains("<color=#D6A23A", faded, "fading: still gold, with the letter's alpha");
-            Assert.AreEqual(Mathf.RoundToInt(Width(faded) / 10f), TsField.AlphasOf(faded).Length, "every letter still carries its alpha");
-            StringAssert.DoesNotContain("<color", TsField.FadeMarkup("All time", " \u00b7 \u25cf 6", Width, 400f, FadeEdgeRule.Width(0f, KitTheme.Number(TsScroll.FadeStripToken))), "no token: the words' own colour");
+            Assert.AreEqual("<b>All time</b>", TsField.PartsMarkup("All time", " \u00b7 \u25cf 6 on the wall", Width, 150f, "D6A23A"), "no room: the dot's part drops whole");
+            StringAssert.DoesNotContain("<color", TsField.PartsMarkup("All time", " \u00b7 \u25cf 6", Width, 400f), "no token: the words' own colour");
             Assert.AreEqual("--ts-wall-mark", TsField.DotToken, "the tiles' gold dot");
         }
 
@@ -57,7 +49,7 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(f.Box.ClassListContains("ts-field--compact"), "compact: 40 pt");
             Assert.IsTrue(f.ClassListContains("ts-field-group--button"), "sized to its words");
             Assert.IsInstanceOf<TsIcon>(f.FilterIcon, "a plain icon, no disc of its own");
-            Assert.AreEqual("sliders", f.FilterIcon.Key);
+            Assert.AreEqual(TsIcons.Filter, f.FilterIcon.Function, "the filter function (U-ICONS-1: asked by function)");
             Assert.AreEqual(DisplayStyle.None, f.Input.style.display.value, "no text input in button mode");
 
             f.Chosen = true;
@@ -66,7 +58,7 @@ namespace TileStories.Editor.Tests
 
             f.Open = true;
             Assert.AreEqual(ButtonStateRule.State.CtaSelected, f.ButtonState);
-            Assert.AreEqual("up", f.FilterIcon.Key, "open: the up");
+            Assert.AreEqual(TsIcons.Up, f.FilterIcon.Function, "open: the up");
             Assert.AreEqual(0, f.Box.Query<TsHalo>().ToList().Count, "no halo of its own (KIT-U3 E11: the chosen ring is the open state)");
             Assert.AreEqual(0, f.Box.Children().OfType<TsRing>().Count(), "no ring element round the open field (AT-96)");
             Assert.IsNull(f.Box.Q(className: "ts-field__notch"), "no notch (MD-481)");

@@ -115,14 +115,17 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheFadingField_TheWordsLoseTheirAlpha_NoBandOverThem()
+        public IEnumerator TheTooLongField_DropsWholeParts_NoCutWord_NoBandOverThem()
         {
             var field = Find<TsField>("field-fading");
             yield return null;
-            var alphas = TsField.AlphasOf(field.Words.text);
-            Assert.Greater(alphas.Length, 0, "precondition: too long, the words fade");
-            Assert.AreEqual(1f, alphas[0], 1e-3f, "the first letter whole");
-            Assert.Less(alphas[alphas.Length - 1], 0.05f, "gone under the icon");
+            string shown = System.Text.RegularExpressions.Regex.Replace(field.Words.text, "<[^>]*>", "");
+            string all = field.Lead + field.Rest;
+            Assert.Less(shown.Length, all.Length, "precondition: too long, some parts drop");
+            StringAssert.StartsWith(shown, all, "the first parts, in order");
+            Assert.IsTrue(shown.Length == all.Length || all.Substring(shown.Length).TrimStart().StartsWith(TsField.PartBreak.ToString()), "cut only before a part: never a word (" + shown + ")");
+            float need = field.Words.MeasureTextSize(field.Words.text, 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).x;
+            Assert.LessOrEqual(need, field.Words.parent.contentRect.width + 1f, "what shows fits its room");
             foreach (var child in field.Box.Children())
                 Assert.IsFalse(child.resolvedStyle.backgroundColor.a > 0.01f && child.worldBound.Overlaps(field.Words.worldBound) && child != field.Words.parent,
                     "no painted band over the words: " + child.name);

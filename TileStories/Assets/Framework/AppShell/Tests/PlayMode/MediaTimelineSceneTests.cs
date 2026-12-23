@@ -1,6 +1,6 @@
-// The gallery's Timeline view on the REAL LivingRoom painting (AT-209, M19): one grid by the set's Years periods, the clock's period lit
-// at the top; a period chosen in the filter panel or by its header glides to the top, lit; a real drag across a period writes the
-// wall's clock (Visitor), never followed back; the time control scrolls the view; a running sweep stops on the drag; Explicit prints.
+// The gallery's Timeline view on the REAL LivingRoom painting (AT-209, M19).
+// One grid by the set's Years periods, the clock's period lit at the top; a period chosen in the filters or by its header glides to the
+// top, lit; a real drag writes the wall's clock, never followed back; the time control scrolls the view; a sweep stops on the drag.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -197,13 +197,16 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.6f);
             Assert.IsTrue(Page.TimelineShown, "the Timeline view");
             Assert.AreSame(line, Page.Line, "the same bar instance");
-            Assert.IsTrue(Page.Line.parent == Page.Top || Page.Line.parent == Page.Pinned, "the Timeline's bar is bare, as the grid's (MD-701): in place or pinned as the page scrolls");
+            Assert.IsTrue(Page.Line.parent == Page.Top || Page.Line.parent == Card.Sheet.Flow.Bar.FiltersBox, "the Timeline's bar is bare, as the grid's (MD-701): in place or pinned as the page scrolls");
             Assert.IsNull(Page.Panel.parent, "no plate round it");
-            Assert.AreEqual(1, Page.Root.Query<VisualElement>(className: MediaGalleryPage.Block + "__line").ToList().Count, "one bar in the page");
+            var head = Card.Sheet.Flow.Bar;
+            int lines = Page.Root.Query<VisualElement>(className: MediaGalleryPage.Block + "__line").ToList().Count
+                + (head.FiltersShown ? head.FiltersBox.Query<VisualElement>(className: MediaGalleryPage.Block + "__line").ToList().Count : 0);
+            Assert.AreEqual(1, lines, "one bar in the page and its top bar");
             yield return Tap(Page.Field);
             Assert.AreSame(Page.Panel.Head, Page.Line.parent, "the filters open: the panel's head (MD-481)");
             yield return Tap(Page.Field);
-            Assert.IsTrue(Page.Line.parent == Page.Top || Page.Line.parent == Page.Pinned, "closed again: bare");
+            Assert.IsTrue(Page.Line.parent == Page.Top || Page.Line.parent == Card.Sheet.Flow.Bar.FiltersBox, "closed again: bare");
         }
 
         [UnityTest]
