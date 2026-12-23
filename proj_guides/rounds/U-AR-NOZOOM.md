@@ -1,8 +1,8 @@
 # U-AR-NOZOOM · wall (AR camera) · the camera zoom goes out
 Size: M
-Stage: plan
+Stage: build
 Base: 048d788
-Paths: TileStories/Assets/Framework/Wall/**; TileStories/Assets/Framework/AppShell/**; TileStories/Assets/Framework/Card/**; TileStories/Assets/Framework/Find/**; TileStories/Assets/Framework/PoiEditor/**; TileStories/Assets/Framework/TestKit/**; TileStories/Assets/Framework/Services/**; TileStories/Assets/Apps/LivingRoom/LivingRoomScene.unity; TileStories/Assets/Apps/Panorama/Dev/PanoramaDevScene.unity; TileStories/Assets/StreamingAssets/**; proj_guides/domains/world-container/_world-container.md; proj_guides/domains/settings/keys.md; proj_guides/domains/app-tab/kit.md; TestEvidence/rounds/U-AR-NOZOOM/*
+Paths: TileStories/Assets/Framework/Wall/**; TileStories/Assets/Framework/AppShell/**; TileStories/Assets/Framework/Card/**; TileStories/Assets/Framework/Find/**; TileStories/Assets/Framework/PoiEditor/**; TileStories/Assets/Framework/TestKit/**; TileStories/Assets/Framework/Services/**; TileStories/Assets/Apps/LivingRoom/LivingRoomScene.unity; TileStories/Assets/Apps/Panorama/Dev/PanoramaDevScene.unity; TileStories/Assets/StreamingAssets/**; proj_guides/domains/world-container/_world-container.md; proj_guides/domains/settings/keys.md; proj_guides/domains/app-tab/kit.md; tools/notes/*.tsv; tools/kit_lint.baseline; proj_guides/_2.4_Marker_LOD.md; TestEvidence/rounds/U-AR-NOZOOM/*
 Model: Opus + medium
 
 Goal: the visitor can no longer zoom the camera (pinch on the camera and the «2×» zoom pill go out), so a pinch is free to scale pieces later (U-WC2-STUDY4) and the camera's field of view is always the lens's.
@@ -26,3 +26,6 @@ List every reader/writer of the camera zoom with file:line, what it does, and ke
 | 3 | editor | Editor rows/notices about camera zoom removed or updated | test: EditorRowBindingTests | green | open |
 | 4 | data | settings/data keys for zoom removed with their readers, or n/a | run: python tools/settings_lint.py | 0 | open |
 | 5 | settings | as 4 | n/a: covered by 4 | | open |
+
+## Go (Architect, 23 Dez)
+Plan `TestEvidence/rounds/U-AR-NOZOOM/plan.md` accepted. Q1 Zoom on Select goes too (camera zoom writer). Q2 the flat wall (offline photo) keeps its own pinch zoom in `FlatWallView` (1…6×, no double tap, no pill) — a different feature from the camera zoom. Q3 Paths widened (notes tsv, kit_lint baseline). Q4 update the `_2.4` Marker LOD spec §9-10 too (in Paths) and `_world-container.md` gesture table + row 6a2 size M. Q5 keep the `PoiCardTapZoomTests` name.
