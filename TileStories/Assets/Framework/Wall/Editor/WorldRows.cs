@@ -142,6 +142,68 @@ namespace TileStories.Editor
         [EditorRow(AtOnceRow)]
         private static void DrawAtOnce(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, AtOnce());
 
+        public const string AppSnapRow = AppPrefix + "placing-snap", WallSnapRow = WallPrefix + "placing-snap", SequenceRow = AppPrefix + "placing-sequence";
+        public const string LayWords = "▶ Lay a piece on the Game view";
+
+        internal static Func<WorldPiece> LayForTest;
+
+        [EditorRow(AppSnapRow)] private static void AppSnap(EditorPartContext ctx, EditorIndex.Row row) => Snap(ctx, row, Level.App);
+        [EditorRow(WallSnapRow)] private static void WallSnap(EditorPartContext ctx, EditorIndex.Row row) => Snap(ctx, row, Level.Wall);
+
+        private static void Snap(EditorPartContext ctx, EditorIndex.Row row, Level l)
+        {
+            EditorGUILayout.LabelField("Placing hints", EditorStyles.boldLabel);
+            var doc = Doc(ctx, l);
+            var app = App(ctx);
+            doc.placing ??= new WorldPlacing();
+            app.placing ??= new WorldPlacing();
+            bool fromApp = l == Level.Wall && WorldCell.IsSet(app.placing.snap_overlap);
+            float own = WorldCell.IsSet(doc.placing.snap_overlap) ? Mathf.Round(doc.placing.snap_overlap * 100f) : WorldCell.Empty;
+            var r = row.Range;
+            float got = Inherit.Number("Snap from (overlap, %)", own, (fromApp ? app.placing.snap_overlap : PlacingAids.VisitOverlap) * 100.0, fromApp ? AppTab : Code,
+                (float)(r?.Min ?? 5), (float)(r?.Max ?? 95), (float)(r?.Step ?? 5), row.Help);
+            if (got != own) doc.placing.snap_overlap = WorldCell.IsSet(got) ? got / 100f : WorldCell.Empty;
+        }
+
+        public const string ItsPlaceRow = "library.all-media.its-place";
+
+        [EditorRow(ItsPlaceRow)]
+        private static void DrawItsPlace(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            if (!(ctx.Item is MediaRecord r)) return;
+            r.world ??= new MediaWorld();
+            string verb = r.world.verb ?? "";
+            if (verb != "" && verb != MediaWorldVerbs.Fit) return;
+            var pois = ctx.Documents?.Config?.pois ?? new List<POIData>();
+            var keys = new List<string>();
+            var names = new List<string>();
+            for (int i = 0; i < pois.Count; i++)
+            {
+                if (pois[i] == null || string.IsNullOrEmpty(pois[i].id)) continue;
+                keys.Add(WorldMediaRule.Address(pois[i].id));
+                names.Add(EditorNames.Poi(i, pois[i]));
+            }
+            r.world.w = POIEditorToolWindow.DrawReferencePopupField(row.Name, r.world.w ?? "", keys, names, true, row.Help) ?? "";
+        }
+
+        public static string Sequence() => "leaves the dock › flies to its spot, or rests at the side nearest it with the phone chevron › outline and arrow while carried › snaps at the overlap › corners, sound, vibration, celebration";
+
+        [EditorRow(SequenceRow)]
+        private static void DrawSequence(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            bool playing = PlayingForTest?.Invoke() ?? Application.isPlaying;
+            bool go;
+            using (new EditorGUI.DisabledScope(!playing))
+                go = EditorRowDrawers.Press(row, playing ? LayWords : PlayFirst);
+            if (go && playing)
+            {
+                if (LayForTest != null) LayForTest();
+                else WorldStatesDemo.Placing(UnityEngine.Object.FindFirstObjectByType<WallSession>());
+            }
+            using (new EditorGUI.IndentLevelScope())
+                POIEditorToolWindow.DrawReadOnlyField("The sequence", Sequence());
+        }
+
         [EditorRow(AppPrefix + "class-panel")] private static void AppPanel(EditorPartContext c, EditorIndex.Row r) => ClassRow(c, r, Level.App, WorldClasses.Panel);
         [EditorRow(AppPrefix + "class-azu")] private static void AppAzu(EditorPartContext c, EditorIndex.Row r) => ClassRow(c, r, Level.App, WorldClasses.Azu);
         [EditorRow(AppPrefix + "class-marker")] private static void AppMarker(EditorPartContext c, EditorIndex.Row r) => ClassRow(c, r, Level.App, WorldClasses.Marker);

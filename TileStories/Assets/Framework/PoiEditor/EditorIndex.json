@@ -7771,6 +7771,34 @@
          "mark": "new (U-WC2-1)"
         },
         {
+         "id": "app.design-system.in-the-world.placing-snap",
+         "name": "Placing hints › Snap from (overlap)",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.placing.snap_overlap",
+         "part": "ap:world",
+         "range": {
+          "min": 5,
+          "max": 95,
+          "step": 5,
+          "unit": "%"
+         },
+         "help": "A piece snaps into its place on the wall once it covers this share of its spot (one rule, one value). Games raise it per level (easy about 50 %, hard about 90 %); the visitor never has to hit it to the millimetre. Empty: the framework's (10 %).",
+         "block": "U-WC2-2",
+         "mark": "new (U-WC2-2)"
+        },
+        {
+         "id": "app.design-system.in-the-world.placing-sequence",
+         "name": "Placing hints › The sequence (read only)",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "SnapAidRule",
+         "help": "Read only: the aids are steps of one sequence, never options: the piece leaves the dock, flies to its spot (on the screen) or rests at the screen side nearest it with the phone chevron (off the screen), shows the dashed outline and the arrow while the visitor carries it, snaps by the overlap above, then the corners, the sound, the vibration and the celebration. Games and Compose only switch aids off and raise the overlap; the visitor's Hints and Pointers settings hide the outline and arrow, or the chevron. The play button lays a piece on the running wall (Play first).",
+         "block": "U-WC2-2",
+         "mark": "new (U-WC2-2)"
+        },
+        {
          "id": "app.design-system.in-the-world.who-uses-it",
          "name": "Who uses it and what it changes",
          "kind": "view",
@@ -13150,6 +13178,23 @@
        "mark": "new (round WC-L1)"
       },
       {
+       "id": "global.orientation-lod-zoom-displacement.world.placing-snap",
+       "name": "Placing hints › Snap from (overlap)",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.placing.snap_overlap",
+       "part": "g:world",
+       "range": {
+        "min": 5,
+        "max": 95,
+        "step": 5,
+        "unit": "%"
+       },
+       "help": "A piece snaps into its place on the wall once it covers this share of its spot. Empty: the App tab's (1.2.8) (10 %).",
+       "block": "U-WC2-2",
+       "mark": "new (U-WC2-2)"
+      },
+      {
        "id": "global.orientation-lod-zoom-displacement.orientation",
        "name": "Orientation",
        "kind": "row",
@@ -17756,6 +17801,18 @@
          "block": "U-MD1b",
          "mark": "new (MD-270, U-MD1b)",
          "data": "D.media[].world"
+        },
+        {
+         "id": "library.all-media.its-place",
+         "name": "Its place on the wall",
+         "kind": "row",
+         "status": "decided",
+         "owner": "media",
+         "part": "ml:all",
+         "help": "The place on the wall this picture fits, by name: the piece flies there and snaps with the placing hints (1.2.8). Empty: it floats near its place. Shown when In the world fits a place or is automatic.",
+         "block": "U-WC2-2",
+         "mark": "new (U-WC2-2)",
+         "data": "D.media[].world.w"
         },
         {
          "id": "library.all-media.spot",

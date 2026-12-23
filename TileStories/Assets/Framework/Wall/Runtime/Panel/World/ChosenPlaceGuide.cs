@@ -38,6 +38,8 @@ namespace TileStories.Wall
 
         public string ShownId { get; private set; }
 
+        public string Look { get; set; } = TsShowFrame.ShowLook;
+
         public void Clear() => Show(null, null);
 
         internal void Tick()
@@ -80,6 +82,7 @@ namespace TileStories.Wall
 
             if (Frame.OnBand && g.Stage == EdgeStage.InView)
             {
+                _frame.Look = Look;
                 _frame.SetQuad(Frame.Quad);
                 _indicator.Show(EdgeSide.None, Vector2.zero, 0, 0, false);
                 return;

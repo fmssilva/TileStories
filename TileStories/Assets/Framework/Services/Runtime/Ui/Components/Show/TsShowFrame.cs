@@ -1,4 +1,5 @@
-// The App tab's «Show frame» (1.2.7; DC-173, DC-174, DC-196, DC-210): four L camera corners round what is shown, 3 pt in the CTA gold
+// The App tab's «Show frame»: camera corners round what is shown.
+// 1.2.7 (DC-173, DC-174, DC-196, DC-210): four L corners, 3 pt in the CTA gold; looks show, scan, target (U-WC2-2: the dashed gold outline of a piece's spot).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -10,7 +11,10 @@ namespace TileStories.Services
     {
         public const string Block = "ts-show-frame", CloseName = "ts-show-frame-close";
         public const string GoldToken = "--ts-wall-mark", UnderToken = "--ts-frame-under", ScanToken = "--ts-on-scrim", ScanRoundToken = "--ts-radius-m";
-        public const string ShowLook = "show", ScanLook = "scan";
+        public const string ShowLook = "show", ScanLook = "scan", TargetLook = "target";
+        public static readonly string[] Looks = { "show", "scan", "target" };
+        public static float Dash => KitTheme.Number("--ts-line-frame-dash");
+        public static float Gap => KitTheme.Number("--ts-line-frame-gap");
 
         private readonly TsIconButton _close = new("close", "glass", "s") { name = CloseName, OverMedia = true };
         private Rect _rect;
@@ -58,7 +62,13 @@ namespace TileStories.Services
         public string Look
         {
             get => _look;
-            set { _look = value == ScanLook ? ScanLook : ShowLook; EnableInClassList(Block + "--scan", _look == ScanLook); MarkDirtyRepaint(); }
+            set
+            {
+                _look = value == ScanLook || value == TargetLook ? value : ShowLook;
+                EnableInClassList(Block + "--scan", _look == ScanLook);
+                EnableInClassList(Block + "--target", _look == TargetLook);
+                MarkDirtyRepaint();
+            }
         }
 
         public void SetRect(Rect rect)
@@ -112,6 +122,12 @@ namespace TileStories.Services
             var painter = mgc.painter2D;
             painter.lineCap = LineCap.Round;
             painter.lineJoin = LineJoin.Round;
+            if (_look == TargetLook)
+            {
+                Outline(painter, p, ShowFrameRule.Stroke + 2f * ShowFrameRule.Under, _under, 0f, 0f);
+                Outline(painter, p, ShowFrameRule.Stroke, Ink, Dash, Gap);
+                return;
+            }
             float round = HasUnder ? 0f : Mathf.Min(_round, len);
             if (HasUnder) Corners(painter, p, len, ShowFrameRule.Stroke + 2f * ShowFrameRule.Under, _under, 0f);
             Corners(painter, p, len, ShowFrameRule.Stroke, Ink, round);
@@ -130,6 +146,33 @@ namespace TileStories.Services
                 else painter.LineTo(at);
                 painter.LineTo(at + Toward(at, next, len));
                 painter.Stroke();
+            }
+        }
+
+        private static void Outline(Painter2D painter, Vector2[] p, float width, Color colour, float dash, float gap)
+        {
+            painter.lineWidth = width;
+            painter.strokeColor = colour;
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 a = p[i], b = p[(i + 1) % 4];
+                float side = Vector2.Distance(a, b);
+                if (dash <= 0f || side < 1e-3f)
+                {
+                    painter.BeginPath();
+                    painter.MoveTo(a);
+                    painter.LineTo(b);
+                    painter.Stroke();
+                    continue;
+                }
+                var d = (b - a) / side;
+                for (float s = 0f; s < side; s += dash + gap)
+                {
+                    painter.BeginPath();
+                    painter.MoveTo(a + d * s);
+                    painter.LineTo(a + d * Mathf.Min(side, s + dash));
+                    painter.Stroke();
+                }
             }
         }
 

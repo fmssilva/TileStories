@@ -1,5 +1,5 @@
 // The CTA light round a lit part's shape, painted only outside it.
-// Even-odd bands: Premium ring + halo, Playful rim + two glows; Soft: a chosen disc's band or blur (ChosenBlurRule family).
+// Even-odd bands: Premium ring + halo, Playful rim + two glows; Soft: a chosen disc's band or blur (ChosenBlurRule family). Edged: a gold band + an ink hairline on top (a held panel, ≥ 3:1 on any wall).
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -40,6 +40,11 @@ namespace TileStories.Services
         public float Strength { get => _strength; set { value = Mathf.Max(0f, value); if (Mathf.Approximately(_strength, value)) return; _strength = value; MarkDirtyRepaint(); } }
         private float _strength = 1f;
         public static float ThinShare => KitTheme.Number("--ts-halo-thin-share");
+
+        [UxmlAttribute] public bool Edged { get => _edged; set { if (_edged == value) return; _edged = value; MarkDirtyRepaint(); } }
+        private bool _edged;
+        public static float EdgeW => KitTheme.Number("--ts-line-halo-edge");
+        public static float EdgeInkW => KitTheme.Number("--ts-line-halo-edge-ink");
 
         public bool Soft { get => _soft; set { if (_soft == value) return; _soft = value; MarkDirtyRepaint(); } }
         private bool _soft;
@@ -101,6 +106,11 @@ namespace TileStories.Services
                 Glow(p, r, g.HaloSpread, g.HaloBlur, Mathf.Min(1f, g.HaloA * _strength));
                 if (g.HaloSpread > 0f) Band(p, r, 0f, g.HaloSpread, WithAlpha(HaloColour, g.HaloA * thin));
                 Band(p, r, 0f, g.RingW * thin, WithAlpha(Gold, g.RingA * thin));
+            }
+            if (_edged)
+            {
+                Band(p, r, 0f, EdgeW, Gold);
+                Band(p, r, EdgeW, EdgeW + EdgeInkW, _edge);
             }
             Paints++;
         }

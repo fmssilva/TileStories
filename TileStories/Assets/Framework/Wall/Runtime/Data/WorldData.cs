@@ -1,4 +1,5 @@
-// The world container's stored values: the App tab's app/world.json, a wall's world.json (its override) and a client's cell
+// The world container's stored values, app to wall to cell.
+// The App tab's app/world.json, a wall's world.json (its override, same shape: classes, placing.snap_overlap) and a client's cell.
 using System;
 
 namespace TileStories.Data
@@ -59,6 +60,14 @@ namespace TileStories.Data
     }
 
     [Serializable]
+    public class WorldPlacing
+    {
+        public float snap_overlap = WorldCell.Empty;
+
+        public bool IsEmpty => !WorldCell.IsSet(snap_overlap);
+    }
+
+    [Serializable]
     public class WorldDocument
     {
         public string format = "world";
@@ -69,9 +78,10 @@ namespace TileStories.Data
         public float guide_squeeze_m = WorldCell.Empty;
         public float guide_burst_m = WorldCell.Empty;
         public WorldClassCells classes = new WorldClassCells();
+        public WorldPlacing placing = new WorldPlacing();
 
         public bool IsEmpty => !WorldCell.IsSet(band_margin) && !WorldCell.IsSet(turn_cap) && !WorldCell.IsSet(hide) && !WorldCell.IsSet(guide_squeeze_m)
-            && !WorldCell.IsSet(guide_burst_m) && (classes?.IsEmpty ?? true);
+            && !WorldCell.IsSet(guide_burst_m) && (classes?.IsEmpty ?? true) && (placing?.IsEmpty ?? true);
     }
 
     [Serializable]

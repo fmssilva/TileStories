@@ -32,7 +32,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
 | DownloadsView* | .ts-downloads | `Ui/Packs/DownloadsView.cs` | Settings' Downloads area: the visit pack's size, its state and its one button. | - | Pages |
-| EdgeIndicatorView | .ts-edge-indicator | `Ui/Components/Edge/EdgeIndicatorView.cs` | The screen's edge a line leaves by (EdgeIndicatorView; the Wall's EdgeGuideRule) | - | TapLooks, V12Page |
+| EdgeIndicatorView | .ts-edge-indicator | `Ui/Components/Edge/EdgeIndicatorView.cs` | The screen's edge a line leaves by (EdgeIndicatorView; the Wall's EdgeGuideRule) | Icon | TapLooks, V12Page |
 | FullBalloonView | .ts-full-balloon | `Ui/Components/Balloon/FullBalloonView.cs` | The App tab's Full balloon: a balloon, its line and the tape tied round it, laid out in its parent's px. | - | V12Page |
 | PathLineView* | .ts-path | `Ui/Path/PathLineView.cs` | The app's path line under a page title, from the router's crumb. | - | - |
 | PathListView* | .ts-path-list | `Ui/Path/PathListView.cs` | «Path history»: the path's pages in a glass panel. | - | - |
@@ -42,7 +42,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsAnimatedIcon | - | `Ui/Components/Icons/TsAnimatedIcon.cs` | An animated UI icon: frames played once, resting on the glyph. | Glyph | V12Page |
 | TsBubble | .ts-bubble | `Ui/Components/Talk/TsBubble.cs` | The Bubble: the guide's signed tip, a tail down, its actions. | Words; Who; Tail; Unsigned; Mine; Note; Flat; Tails: none, down | Pages |
 | TsChoice | .ts-choice | `Ui/Components/Talk/TsChoice.cs` | The Choice: a list or grid of options, the picked one marked. | Layout; Layouts: list, grid | Pages, V12Page |
-| TsComet* | .ts-comet | `Ui/Effects/Comet/TsComet.cs` | The App tab effect «Comet» as a trail: a sharp gold head and a tail that fades along a path's last points. | - | - |
+| TsComet* | .ts-comet | `Ui/Effects/Comet/TsComet.cs` | The App tab effect «Comet»: a gold trail along a path. | Ribbon | - |
 | TsCommandRows | .ts-commands | `Ui/Components/Page/TsCommandRows.cs` | The Command rows: an item's two floors of commands (AT-208, MD-475/476). | Form; Fill | Level4, Pages, V12Page |
 | TsCompare* | .ts-compare | `Ui/Components/Media/TsCompare.cs` | The compare frame: then over now, cut at a handle or faded. | Framed | Pages |
 | TsDemoArc | .ts-demo-arc | `Ui/Components/Show/TsDemoArc.cs` | The demo ring's dashed arc: the turn path drawn over a 3D tile. | - | V12Page |
@@ -69,7 +69,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsPointLayer* | .ts-pointlayer | `Ui/Components/Page/TsPointLayer.cs` | The Point layer: numbered points over a picture, model or 360. | - | Pages |
 | TsPointMarker* | .ts-pointmarker | `Ui/Components/Page/TsPointMarker.cs` | The Point marker: a numbered disc in its number's category colour. | Number; Chosen; Path | Pages, TapLooks |
 | TsScroll* | .ts-scroll | `Ui/Components/Page/TsScroll.cs` | The page scroller: no bars, fades its cuts, glides, carries drags. | FillPage; Centre | - |
-| TsShowFrame | .ts-show-frame | `Ui/Components/Show/TsShowFrame.cs` | The App tab's «Show frame» (1.2.7; DC-173, DC-174, DC-196, DC-210): four L camera corners round what is shown, 3 pt in the CTA gold | Look | V12Page |
+| TsShowFrame | .ts-show-frame | `Ui/Components/Show/TsShowFrame.cs` | The App tab's «Show frame»: camera corners round what is shown. | Look; Looks: show, scan, target | V12Page |
 | TsStatusRow* | .ts-statusrow | `Ui/Components/Messages/TsStatusRow.cs` | The status row (V12d settings, AT-255, G-A D42): a state told on its own glass row -- the state's disc with its status badge, the | - | V12Page |
 | TsTimeline | .ts-timeline | `Ui/Components/Timeline/TsTimeline.cs` | The Timeline: Media's lanes, period grid, or dated story events. | Look; Direction | TapLooks, Timeline |
 | TsTopBar | .ts-topbar | `Ui/Components/Page/TsTopBar.cs` | The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band. | - | Level4, Pages, Templates, V12Page |
@@ -107,7 +107,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 |---|---|---|---|---|---|
 | TsDivider | .ts-divider | `Ui/Components/Lists/TsDivider.cs` | The Divider: the kit's one line between things, across or down; level 2 (AT-261/272): track and rail wear one look, --ts-divider*. | Form; Down | Levels, V12Page |
 | TsGlint | .ts-glint | `Ui/Components/Surfaces/TsGlint.cs` | The glass glints child (AT-236/238): GlintRule's lights, before the hand line. | - | - |
-| TsHalo | .ts-halo | `Ui/Components/Surfaces/TsHalo.cs` | The CTA light round a lit part's shape, painted only outside it. | Shape; Radius; Sparks | V12Page |
+| TsHalo | .ts-halo | `Ui/Components/Surfaces/TsHalo.cs` | The CTA light round a lit part's shape, painted only outside it. | Shape; Radius; Sparks; Edged | V12Page |
 | TsLoader* | - | `Ui/Components/Type/TsLoader.cs` | A loader's beat: the one copy the spinner and tiles share. | - | - |
 | TsMark* | .ts-mark | `Ui/Components/Type/TsMark.cs` | The screen's one marked line over its style's Highlight (Playful: a brush stroke). | - | Pages |
 | TsReadAlong* | - | `Ui/Components/Type/TsReadAlong.cs` | The read-along: lights the words being said in any text. | - | Pages, V11Page |
@@ -153,8 +153,8 @@ through `IWorldStage` (`WorldStage.Current`). Never a world-space panel, a proje
 | entry | file | what | calls |
 |---|---|---|---|
 | IWorldStage | `Ui/Screens/IWorldStage.cs` | The world container's door for the kit's skeletons (IWorldStage, WorldStage). | Use, ResetStaticState |
-| WorldLayer | `Wall/Runtime/Panel/World/WorldLayer.cs` | The wall's world layer: band, rows, places, inert count, pieces at once. | Place, StateOf, Enter, InertOf, Hold, Dispose, Admit, Of, Use, Add, Rows, Covers, Band |
-| PlaceWorldGroup | `Wall/Runtime/Panel/World/PlaceWorldGroup.cs` | One place in the world: its state and its one panel (D8). | Enter, Open, ClosePanel |
+| WorldLayer | `Wall/Runtime/Panel/World/WorldLayer.cs` | The wall's world layer: band, rows, places, inert count, pieces at once. | LeaveTheWall, Place, StateOf, Enter, InertOf, Hold, Dispose, Admit, Of, Use, Add, Rows, Covers, Band |
+| PlaceWorldGroup | `Wall/Runtime/Panel/World/PlaceWorldGroup.cs` | One place in the world: state, one panel, laid pieces. | Enter, Apply, Open, ClosePanel, Lay, Spot |
 | PlaceGroupRule | `Wall/Runtime/Rules/World/PlaceGroupRule.cs` | A place's state decides what each of its children shows. | Of, Row, HoldsAPanel, Name |
 | WorldBudgetRule | `Wall/Runtime/Rules/World/WorldBudgetRule.cs` | How many pieces the wall holds at once, by verb (MD-196). | Cap, Over |
 

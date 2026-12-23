@@ -1,4 +1,5 @@
-// A client's world class now: its cell > the wall's world.json > the App tab's app/world.json > WorldClasses (pure)
+// A client's world class now, and the snap overlap (pure).
+// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; SnapOverlapOf: wall > app > PlacingAids.VisitOverlap.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -60,6 +61,12 @@ namespace TileStories.Wall
             double s = Own(cell?.guide_squeeze_m) ?? Rule(wall, app, w => w.guide_squeeze_m) ?? DefaultSqueezeM;
             double b = Own(cell?.guide_burst_m) ?? Rule(wall, app, w => w.guide_burst_m) ?? DefaultBurstM;
             return b > s && s > 0 ? (s, b) : (DefaultSqueezeM, DefaultBurstM);
+        }
+
+        public static double SnapOverlapOf(WorldDocument wall, WorldDocument app = null)
+        {
+            double? v = Rule(wall, app, w => w.placing?.snap_overlap ?? WorldCell.Empty);
+            return v.HasValue && v.Value > 0 && v.Value <= 1 ? v.Value : PlacingAids.VisitOverlap;
         }
 
         public static List<string> Changed(string cls, WorldCell cell)

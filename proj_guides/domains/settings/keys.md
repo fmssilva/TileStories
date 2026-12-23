@@ -32,12 +32,12 @@ One row = one `SettingKey`. A reader asks `AppSettings.Service` by the id, never
 
 | id | kind | options | default | scope | store | Editor | reader | old names | in Settings |
 |---|---|---|---|---|---|---|---|---|---|
-| wall.hints | bool | — | on | visitor, wall | R | 1.2.8 | SnapAidRule, StandingRule (later) | — | yes |
+| wall.hints | bool | — | on | visitor, wall | R | 1.2.8 | WorldPiece (outline, arrow), StandingRule (later) | — | yes |
 | wall.labels | bool | — | on | visitor, wall | R | 1.3.3 | the wall's labels (later) | — | yes |
 | wall.life | bool | — | on | visitor, wall | R | 1.3.3 | Wall Life (later) | — | yes |
 | wall.minimap | choice | auto · always · off | auto | visitor, wall | R | 1.3.3 | the wall's mini-map (later) | — | yes |
 | wall.photo | bool | — | off | visitor | R | 1.3.3 | the wall in AR (later) | — | yes |
-| wall.pointers | bool | — | on | visitor, wall | R | 1.3.3 | EdgeGuide (later) | — | yes |
+| wall.pointers | bool | — | on | visitor, wall | R | 1.3.3 | WorldPiece (placing edge), EdgeGuide (later) | — | yes |
 
 ## 4 · Sound and motion · donos: Services
 

@@ -64,6 +64,7 @@ namespace TileStories.Wall
         public double Turn { get; private set; }
         public double Seen => Yaw - Turn;
         public bool Hidden { get; private set; }
+        public bool Docked { get; set; }
         public bool Shown => Placed && !Hidden && !Burst && isActiveAndEnabled;
         public bool Placed { get; private set; }
         public bool InReach { get; private set; }
@@ -177,7 +178,7 @@ namespace TileStories.Wall
                 _glowHost = new VisualElement { name = "wall-panel-held", pickingMode = PickingMode.Ignore };
                 _glowHost.AddToClassList(RootClass + "__held");
                 _glowHost.style.position = Position.Absolute;
-                _glow = new TsHalo();
+                _glow = new TsHalo { Edged = true };
                 _glowHost.Add(_glow);
                 _reset = new TsIconButton("expand", "glass", "s", Home) { name = "wall-panel-reset", tooltip = "Back to its place" };
                 _reset.AddToClassList(RootClass + "__reset");
@@ -464,7 +465,7 @@ namespace TileStories.Wall
             AnchorSeen = seenA;
             Yaw = fr.Yaw;
             Turn = WallPanelTurnRule.Turn(fr.Yaw, Class) ?? 0;
-            Hidden = Class.Hide == WorldHide.Hide && ScreenBandRule.MiddleUnder(band, new ScreenRect(b.X, b.Y, b.W, b.H));
+            Hidden = Docked || Class.Hide == WorldHide.Hide && ScreenBandRule.MiddleUnder(band, new ScreenRect(b.X, b.Y, b.W, b.H));
             Placed = true;
 
             var lifted = anchorW - fr.Normal * (Lift / 100f);

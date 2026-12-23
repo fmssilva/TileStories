@@ -1,0 +1,64 @@
+// A laid piece's screen aids: kit parts only, one set each.
+// The target outline (TsShowFrame target), the arrow (TsComet Ribbon), the phone chevron glued to the piece (EdgeIndicatorView Icon + Anchor), the snapped corners and the celebration.
+// WorldPiece drives it each frame (SnapAidRule decides what shows); it never decides itself.
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+using TileStories.Services;
+
+namespace TileStories.Wall
+{
+    public sealed class PlacingAidsView
+    {
+        public const string HostName = "placing-aids", PhoneIcon = "phone";
+
+        private readonly VisualElement _host = new() { name = HostName, pickingMode = PickingMode.Ignore };
+        private readonly VisualElement _party = new() { name = "placing-celebrate", pickingMode = PickingMode.Ignore };
+
+        public TsShowFrame Frame { get; } = new();
+        public TsComet Arrow { get; } = new() { Ribbon = true };
+        public EdgeIndicatorView Edge { get; } = new() { Icon = PhoneIcon };
+        public VisualElement Party => _party;
+        public VisualElement Host => _host;
+        public int Celebrations { get; private set; }
+
+        internal PlacingAidsView(VisualElement root)
+        {
+            _host.StretchToParentSize();
+            _party.style.position = Position.Absolute;
+            _host.Add(Frame);
+            _host.Add(Arrow);
+            _host.Add(Edge);
+            _host.Add(_party);
+            root?.Add(_host);
+        }
+
+        public bool Attached => _host.panel != null;
+
+        internal void Show(PlacingShow show, Vector2[] spot, IReadOnlyList<Vector2> arrow, EdgeSide side, Rect piece, Vector2 edge, float chevron, float glow, float plate)
+        {
+            if (show.Corners) Frame.Look = TsShowFrame.ShowLook;
+            else if (show.Outline) Frame.Look = TsShowFrame.TargetLook;
+            if ((show.Outline || show.Corners) && spot != null) Frame.SetQuad(spot);
+            else Frame.Clear();
+            if (show.Arrow && arrow != null && arrow.Count > 1) Arrow.Draw(arrow);
+            else Arrow.Clear();
+            Edge.Anchor = piece;
+            if (show.Edge && side != EdgeSide.None) Edge.Show(side, edge, chevron, glow, false, plate);
+            else Edge.Show(EdgeSide.None, Vector2.zero, 0, 0, false);
+        }
+
+        internal void Celebrate(Rect spot, bool party)
+        {
+            Celebrations++;
+            _party.style.left = spot.x;
+            _party.style.top = spot.y;
+            _party.style.width = spot.width;
+            _party.style.height = spot.height;
+            if (party) UiEffects.Play(_party, EffectRoles.Celebrate);
+            else UiEffects.Feedback(_party, UiCueRule.Snapped);
+        }
+
+        internal void Dispose() => _host.RemoveFromHierarchy();
+    }
+}

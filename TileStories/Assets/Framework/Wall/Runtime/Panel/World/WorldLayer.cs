@@ -1,6 +1,6 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
 // The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add); the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
-// the world panel settings, one PlaceWorldGroup per place (Place), the inert count (Hold) and the pieces at once (Admit, WorldBudgetRule).
+// the world panel settings, one PlaceWorldGroup per place (Place, its laid pieces ticked here), the inert count (Hold; leaving the wall drops every hold) and the pieces at once (Admit, WorldBudgetRule).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -34,17 +34,29 @@ namespace TileStories.Wall
 
         private void LateUpdate()
         {
+            foreach (var g in new List<PlaceWorldGroup>(_groups.Values)) g.Tick();
             _chosen?.Tick();
             _azu?.Tick();
         }
+
+        private void OnDisable() => LeaveTheWall();
 
         private void OnDestroy()
         {
             _chosen?.Dispose();
             _azu?.Dispose();
-            foreach (var g in _groups.Values) g.Leave();
+            LeaveTheWall();
             if (ReferenceEquals(WorldStage.Current, this)) WorldStage.Use(null);
         }
+
+        public void LeaveTheWall()
+        {
+            foreach (var g in _groups.Values) g.Leave();
+            _holds = 0;
+            _visit++;
+        }
+
+        private int _visit;
 
         private readonly Dictionary<string, PlaceWorldGroup> _groups = new();
         private int _holds;
@@ -69,7 +81,8 @@ namespace TileStories.Wall
         public IDisposable Hold()
         {
             _holds++;
-            return new Release(() => _holds = Math.Max(0, _holds - 1));
+            int visit = _visit;
+            return new Release(() => { if (visit == _visit) _holds = Math.Max(0, _holds - 1); });
         }
 
         private sealed class Release : IDisposable

@@ -1,0 +1,134 @@
+// Placing a piece: one overlap snap rule, each step's aids.
+// _world-container.md §13, §20: a piece snaps by its overlap with its spot (the spot's share it covers, on the wall plane); the aids are steps of one sequence, never options.
+// Pure: WorldPiece runs it, the Editor's 1.2.8 › Placing hints reads its default, games only change the mask (PlacingAids).
+using System;
+using System.Collections.Generic;
+using TileStories.Services;
+
+namespace TileStories.Wall
+{
+    public enum PlacingStep { Fly, Guide, Target, Snapped, Float }
+
+    public readonly struct PlacingAids
+    {
+        public const double VisitOverlap = 0.10, EasyOverlap = 0.50, HardOverlap = 0.90;
+
+        public readonly bool Outline, Arrow, Edge, Fly, Celebrate;
+        public readonly double SnapOverlap;
+
+        public PlacingAids(bool outline, bool arrow, bool edge, bool fly, bool celebrate, double snapOverlap)
+        {
+            (Outline, Arrow, Edge, Fly, Celebrate) = (outline, arrow, edge, fly, celebrate);
+            SnapOverlap = Math.Max(0.01, Math.Min(1, snapOverlap));
+        }
+
+        public static PlacingAids Visit(double snapOverlap = VisitOverlap) => new(true, true, true, true, true, snapOverlap);
+
+        public static PlacingAids Game(double snapOverlap) => new(false, false, true, false, true, snapOverlap);
+
+        public PlacingAids Carried() => new(Outline, Arrow, Edge, false, Celebrate, SnapOverlap);
+
+        public PlacingAids Seen(bool hints, bool pointers) => new(Outline && hints, Arrow && hints, Edge && pointers, Fly, Celebrate, SnapOverlap);
+    }
+
+    public readonly struct PlacingShow
+    {
+        public readonly bool Outline, Arrow, Edge, Corners;
+
+        public PlacingShow(bool outline, bool arrow, bool edge, bool corners) => (Outline, Arrow, Edge, Corners) = (outline, arrow, edge, corners);
+    }
+
+    public static class SnapAidRule
+    {
+        public static double Overlap(IReadOnlyList<WallPoint> piece, IReadOnlyList<WallPoint> spot)
+        {
+            if (piece == null || spot == null || piece.Count < 3 || spot.Count < 3) return 0;
+            double whole = Math.Abs(WallShapeRule.Area(spot));
+            if (whole < 1e-12) return 0;
+            return Math.Min(1, Math.Abs(WallShapeRule.Area(Clip(piece, spot))) / whole);
+        }
+
+        public static bool Snaps(double overlap, PlacingAids aids) => overlap + 1e-9 >= aids.SnapOverlap;
+
+        public static PlacingStep Step(bool hasSpot, bool spotOnScreen, bool carried, double overlap, PlacingAids aids)
+        {
+            if (!hasSpot) return PlacingStep.Float;
+            if (!carried && Snaps(overlap, aids)) return PlacingStep.Snapped;
+            if (!spotOnScreen) return PlacingStep.Guide;
+            return carried || !aids.Fly ? PlacingStep.Target : PlacingStep.Fly;
+        }
+
+        public static PlacingShow Show(PlacingStep step, bool carried, PlacingAids aids) => step switch
+        {
+            PlacingStep.Fly => new PlacingShow(aids.Outline, false, false, false),
+            PlacingStep.Target => new PlacingShow(aids.Outline, aids.Arrow && carried, false, false),
+            PlacingStep.Guide => new PlacingShow(false, false, aids.Edge, false),
+            PlacingStep.Snapped => new PlacingShow(false, false, false, true),
+            _ => default,
+        };
+
+        public static double RestShare => KitTheme.Double("--ts-cmp-placing-rest-share");
+        public static double Bend => KitTheme.Double("--ts-line-ribbon-bend");
+
+        public static double RestScale(double w, double h, ScreenRect band) =>
+            w <= 0 || h <= 0 ? 1 : Math.Min(1, Math.Min(RestShare * band.W / w, RestShare * band.H / h));
+
+        public static ScreenRect Rest(EdgeSide side, double along, double w, double h, ScreenRect band)
+        {
+            w = Math.Min(w, band.W);
+            h = Math.Min(h, band.H);
+            double x = Clamp(along - w / 2, band.L, band.Right - w), y = Clamp(along - h / 2, band.T, band.Bottom - h);
+            return side switch
+            {
+                EdgeSide.Left => new ScreenRect(band.L, y, w, h),
+                EdgeSide.Right => new ScreenRect(band.Right - w, y, w, h),
+                EdgeSide.Top => new ScreenRect(x, band.T, w, h),
+                _ => new ScreenRect(x, band.Bottom - h, w, h),
+            };
+        }
+
+        public static List<ScreenPoint> Arrow(ScreenPoint from, ScreenPoint to, int steps = 16)
+        {
+            double dx = to.X - from.X, dy = to.Y - from.Y, bend = Bend;
+            double cx = (from.X + to.X) / 2 - dy * bend, cy = (from.Y + to.Y) / 2 + dx * bend;
+            var o = new List<ScreenPoint>(steps + 1);
+            for (int i = 0; i <= steps; i++)
+            {
+                double t = (double)i / steps, u = 1 - t;
+                o.Add(new ScreenPoint(u * u * from.X + 2 * u * t * cx + t * t * to.X, u * u * from.Y + 2 * u * t * cy + t * t * to.Y));
+            }
+            return o;
+        }
+
+        public static List<WallPoint> Clip(IReadOnlyList<WallPoint> subject, IReadOnlyList<WallPoint> convex)
+        {
+            var output = new List<WallPoint>(subject);
+            double turn = Math.Sign(WallShapeRule.Area(convex));
+            if (turn == 0) return new List<WallPoint>();
+            for (int i = 0; i < convex.Count && output.Count > 0; i++)
+            {
+                WallPoint a = convex[i], b = convex[(i + 1) % convex.Count];
+                var input = output;
+                output = new List<WallPoint>();
+                for (int j = 0; j < input.Count; j++)
+                {
+                    WallPoint p = input[j], q = input[(j + 1) % input.Count];
+                    bool pin = Side(a, b, p) * turn >= 0, qin = Side(a, b, q) * turn >= 0;
+                    if (pin) output.Add(p);
+                    if (pin != qin) output.Add(Cross(a, b, p, q));
+                }
+            }
+            return output;
+        }
+
+        private static double Side(WallPoint a, WallPoint b, WallPoint p) => (b.X - a.X) * (p.Y - a.Y) - (b.Y - a.Y) * (p.X - a.X);
+
+        private static WallPoint Cross(WallPoint a, WallPoint b, WallPoint p, WallPoint q)
+        {
+            double sp = Side(a, b, p), sq = Side(a, b, q), t = sp / (sp - sq);
+            return new WallPoint(p.X + (q.X - p.X) * t, p.Y + (q.Y - p.Y) * t);
+        }
+
+        private static double Clamp(double v, double lo, double hi) => hi < lo ? lo : Math.Max(lo, Math.Min(hi, v));
+    }
+}

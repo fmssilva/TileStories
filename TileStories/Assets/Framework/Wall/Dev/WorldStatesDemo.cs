@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
-// The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule. Shows what today's parts already draw: On tap, the card on the wall in the same container (D8), the Show frame on the spot, the held glow.
-// The Editor's 1.2.8 › Place states ▶ and the states print (WorldLayerHoldSceneTests) call the same Show.
+// The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
+// The Editor's 1.2.8 › Place states and Placing hints ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests) call the same Show and Lay.
 using System.Linq;
 using UnityEngine;
 using TileStories.Services;
@@ -39,18 +39,38 @@ namespace TileStories.Wall
             if (layer == null || place == null) return null;
             Reset(session);
             var group = layer.Place(place);
-            var marker = session.SpawnedMarkers.First(m => m != null && m.PoiId == place);
             var view = PlaceGroupRule.Of(state);
             if (view.OnTap == PlaceSeen.Shown && OnTapHost.Actions != null) OnTapHost.Of(session).TapPlace(place);
             if (view.Page != PlaceSeen.None && view.Page != PlaceSeen.Kept || state == PlaceState.Handling || state == PlaceState.Lost)
                 group.Open(WorldClasses.Panel, null, WallPanelDemo.Card(session, place));
-            if (view.Region == PlaceSeen.Outline) layer.Chosen.Show("w:" + place, () => ChosenPlaceGuide.MarkerBox(marker, session.MarkerSpawnRoot));
-            if (state == PlaceState.Handling && group.Panel != null) group.Panel.SetHeld(true);
-            if (view.Others == PlaceSeen.Hidden)
-                foreach (var m in session.SpawnedMarkers)
-                    if (m != null) m.SetGivenWay(true, WallPanelView.GiveWayFadeS);
+            if (view.Laid != PlaceSeen.None) Lay(session, group, place, state == PlaceState.Placing);
             group.Enter(state);
             return group;
+        }
+
+        public static WorldPiece Placing(WallSession session, string poiId = null)
+        {
+            var layer = WorldLayer.Of(session);
+            string place = PlaceOf(session, poiId);
+            if (layer == null || place == null) return null;
+            Reset(session);
+            return Lay(session, layer.Place(place), place, false);
+        }
+
+        public static WorldPiece Lay(WallSession session, PlaceWorldGroup group, string place, bool carried, Rect? origin = null)
+        {
+            var item = new WorldItem { Id = "demo-" + place, Picture = WallPanelDemo.Guide(session, place).Photo };
+            item.World.w = WorldMediaRule.Address(place);
+            var aids = PlacingAids.Visit(WorldClassResolver.SnapOverlapOf(WorldLayer.Of(session).World, WorldLayer.Of(session).App));
+            return group.Lay(item, carried ? aids.Carried() : aids, origin ?? DockRect());
+        }
+
+        public static Rect DockRect()
+        {
+            var cam = Camera.main;
+            if (cam == null) return new Rect(0, 0, 0, 0);
+            var f = ScreenFrame.Of(cam);
+            return new Rect((float)(f.W * 0.3), (float)(f.H * 0.72), (float)(f.W * 0.4), (float)(f.H * 0.1));
         }
 
         public static void Reset(WallSession session)
@@ -60,6 +80,7 @@ namespace TileStories.Wall
             if (OnTapHost.Actions != null) OnTapHost.Of(session).Close(false);
             foreach (var g in layer.Places.ToList())
             {
+                foreach (var p in g.Pieces.ToList()) if (p != null) p.Back();
                 g.ClosePanel();
                 g.Enter(PlaceState.Rest);
             }

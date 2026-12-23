@@ -27,6 +27,8 @@ namespace TileStories.Services
         public const string ArrowPick = ButtonStateRule.PickPrefix + "disc-path", PillPick = ButtonStateRule.PickPrefix + "chip";
         private readonly VisualElement _arrow = new() { name = "edge-arrow", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _arrowIcon = new("arrow") { name = "edge-arrow-icon", pickingMode = PickingMode.Ignore };
+        private readonly VisualElement _iconDisc = new() { name = "edge-icon", pickingMode = PickingMode.Ignore };
+        private readonly TsIcon _iconGlyph = new("") { name = "edge-icon-glyph", pickingMode = PickingMode.Ignore };
 
         private readonly VisualElement _paint = new() { name = "edge-glow", pickingMode = PickingMode.Ignore };
         private readonly TsPanel _small = new("glass") { name = "edge-small" };
@@ -86,6 +88,14 @@ namespace TileStories.Services
             _arrow.style.display = DisplayStyle.None;
             Add(_arrow);
             ButtonStates.Hook(_arrow, () => ButtonStates.Wear(_arrow, _arrow, ArrowPick, TsSurface.PathHue, null, LineMark.None, "round"));
+            _iconDisc.AddToClassList(Block + "__icon");
+            _iconDisc.style.position = Position.Absolute;
+            _iconDisc.style.alignItems = Align.Center;
+            _iconDisc.style.justifyContent = Justify.Center;
+            _iconDisc.Add(_iconGlyph);
+            _iconDisc.style.display = DisplayStyle.None;
+            Add(_iconDisc);
+            ButtonStates.Hook(_iconDisc, () => ButtonStates.Wear(_iconDisc, _iconDisc, ArrowPick, TsSurface.PathHue, null, LineMark.None, "round"));
             RegisterCallback<CustomStyleResolvedEvent>(_ => ReadSizes());
         }
 
@@ -112,6 +122,18 @@ namespace TileStories.Services
             _photoClip.style.width = _photoClip.style.height = SmallPhotoSize;
             _photoClip.style.borderTopLeftRadius = _photoClip.style.borderTopRightRadius = _photoClip.style.borderBottomLeftRadius = _photoClip.style.borderBottomRightRadius = SmallPhotoSize / 2;
         }
+
+        [UxmlAttribute]
+        public string Icon
+        {
+            get => _iconGlyph.Key;
+            set { _iconGlyph.Key = value ?? ""; PlaceArrow(); }
+        }
+
+        public Rect? Anchor { get; set; }
+
+        public VisualElement IconDisc => _iconDisc;
+        public Vector2 IconAt { get; private set; }
 
         public EdgeSide Side { get; private set; }
         public Vector2 Point { get; private set; }
@@ -152,7 +174,12 @@ namespace TileStories.Services
             bool showSmall = small && side != EdgeSide.None;
             _small.style.display = showSmall ? DisplayStyle.Flex : DisplayStyle.None;
             var area = parent != null ? parent.layout : layout;
-            ChevronAt = ChevronCentre(side, point, area.width, area.height, ChevronSize);
+            if (Anchor.HasValue && side != EdgeSide.None)
+            {
+                (ChevronAt, IconAt) = Anchored(side, Anchor.Value, area.width, area.height, ChevronSize);
+                Point = Side == EdgeSide.Left || Side == EdgeSide.Right ? new Vector2(point.x, ChevronAt.y) : new Vector2(ChevronAt.x, point.y);
+            }
+            else ChevronAt = ChevronCentre(side, point, area.width, area.height, ChevronSize);
             if (showSmall)
             {
                 float sh = _small.layout.height, sw = _small.layout.width;
@@ -189,6 +216,43 @@ namespace TileStories.Services
             _arrowIcon.style.opacity = ChevronAlpha;
             Rotate toSide = new(Side switch { EdgeSide.Left => -90f, EdgeSide.Top => 0f, EdgeSide.Bottom => 180f, _ => 90f });
             _arrowIcon.style.rotate = toSide;
+            bool icon = !string.IsNullOrEmpty(_iconGlyph.Key);
+            _iconDisc.style.display = icon ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!icon) return;
+            if (!Anchor.HasValue) IconAt = ChevronAt - Outward(Side) * d;
+            _iconDisc.style.width = _iconDisc.style.height = d;
+            _iconDisc.style.left = IconAt.x - d / 2f;
+            _iconDisc.style.top = IconAt.y - d / 2f;
+            _iconDisc.style.opacity = PlateAlpha;
+            _iconGlyph.style.opacity = Mathf.Max(PlateAlpha, ChevronAlpha);
+        }
+
+        public static Vector2 Outward(EdgeSide side) => side switch
+        {
+            EdgeSide.Left => Vector2.left,
+            EdgeSide.Right => Vector2.right,
+            EdgeSide.Top => Vector2.down,
+            EdgeSide.Bottom => Vector2.up,
+            _ => Vector2.zero,
+        };
+
+        public static (Vector2 Chevron, Vector2 Icon) Anchored(EdgeSide side, Rect anchor, float w, float h, float chevron)
+        {
+            float d = chevron * 1.4f, half = d / 2f;
+            var mid = anchor.center;
+            Vector2 icon = side switch
+            {
+                EdgeSide.Left => new Vector2(anchor.xMin, mid.y),
+                EdgeSide.Right => new Vector2(anchor.xMax, mid.y),
+                EdgeSide.Top => new Vector2(mid.x, anchor.yMin),
+                _ => new Vector2(mid.x, anchor.yMax),
+            };
+            var chev = icon + Outward(side) * d;
+            float keep = Mathf.Max(half, chevron * KitTheme.Number("--ts-edge-plate-share")) + ChevronInset;
+            var shift = new Vector2(Mathf.Clamp(chev.x, keep, w - keep) - chev.x, Mathf.Clamp(chev.y, keep, h - keep) - chev.y);
+            chev += shift;
+            icon += shift;
+            return (chev, icon);
         }
 
         public VisualElement Arrow => _arrow;

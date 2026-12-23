@@ -1,0 +1,35 @@
+// How a media sits in the world: verb and spot.
+// MD-196/216/250: Fit on its w: spot = Snap; Float near the place (no aids); Pass along a path; Over on the snapped piece. "" = auto: Snap with a spot, else Float.
+// Pure: group.Lay asks it; a Snap without a spot floats.
+using TileStories.Data;
+
+namespace TileStories.Wall
+{
+    public static class WorldMediaRule
+    {
+        public const string SpotPrefix = "w:";
+
+        public static string Spot(MediaWorld world)
+        {
+            string w = world?.w?.Trim() ?? "";
+            if (w.StartsWith(SpotPrefix)) w = w.Substring(SpotPrefix.Length);
+            return w.Length > 0 ? w : null;
+        }
+
+        public static string Address(string placeId) => string.IsNullOrEmpty(placeId) ? "" : SpotPrefix + placeId;
+
+        public static WorldVerb Verb(MediaWorld world)
+        {
+            bool spot = Spot(world) != null;
+            return (world?.verb ?? "") switch
+            {
+                MediaWorldVerbs.Float => WorldVerb.Float,
+                MediaWorldVerbs.Pass => WorldVerb.Pass,
+                MediaWorldVerbs.Over => WorldVerb.Overlay,
+                _ => spot ? WorldVerb.Snap : WorldVerb.Float,
+            };
+        }
+
+        public static bool Aided(WorldVerb verb) => verb == WorldVerb.Snap;
+    }
+}

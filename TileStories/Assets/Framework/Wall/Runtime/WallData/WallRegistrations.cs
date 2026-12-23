@@ -25,11 +25,11 @@ namespace TileStories.Wall
         {
             const SettingScope both = SettingScope.Visitor | SettingScope.Wall;
             keys.Declare(new SettingKey(Labels, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.3.3", reader: "the wall's labels (later)"));
-            keys.Declare(new SettingKey(Pointers, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.3.3", reader: "EdgeGuide (later)"));
+            keys.Declare(new SettingKey(Pointers, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.3.3", reader: "WorldPiece (placing edge), EdgeGuide (later)"));
             keys.Declare(new SettingKey(TileLife, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.3.3", reader: "Wall Life (later)"));
             keys.Declare(new SettingKey(Minimap, Owner, SettingArea.Wall, SettingKind.Choice, "auto", options: "auto|always|off", scope: both, editorRow: "1.3.3", reader: "the wall's mini-map (later)"));
             keys.Declare(new SettingKey(Photo, Owner, SettingArea.Wall, SettingKind.Bool, "off", editorRow: "1.3.3", reader: "the wall in AR (later)"));
-            keys.Declare(new SettingKey(Hints, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.2.8", reader: "SnapAidRule, StandingRule (later)"));
+            keys.Declare(new SettingKey(Hints, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.2.8", reader: "WorldPiece (outline, arrow), StandingRule (later)"));
         }
 
         public static int VersionOf(string family) => Versions.TryGetValue(family ?? "", out int version) ? version

@@ -1,6 +1,6 @@
 // The inert wall by a real finger; the place-states print.
 // The inert wall by a real finger on the LivingRoom scene: while a piece is held, a marker's tap does nothing. The same tap after the release opens On tap (the control); a place entering Placing holds the wall itself until it leaves.
-// Through the Input System's touchscreen and the marker's uGUI click (as OnTapFlowTests), the flat wall, phone portrait.
+// Through the Input System's touchscreen and the marker's uGUI click (as OnTapFlowTests), the flat wall (WorldSceneStage), phone portrait; a cluster, a show target, holds in holds.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -48,31 +48,7 @@ namespace TileStories.Tests
             for (int i = 0; i < n; i++) yield return null;
         }
 
-        private IEnumerator Stage()
-        {
-            Assert.IsNotNull(OnTapHost.Actions, "precondition: the app composed On tap at boot");
-            TileStories.Data.AppScreensSettings screens = null;
-            var read = Session.Documents.Read(TileStories.AppShell.AppShellRegistrations.Screens, r => screens = r);
-            while (read.MoveNext()) yield return read.Current;
-            WallArSessionHost.Of(Session).ShowFlat(true, TileStories.AppShell.AppLaunchHost.Picture(Session, screens));
-            ARZoomState.SetZoom(2f, 1f, 12f);
-            yield return Frames(4);
-            var flat = WallArSessionHost.Of(Session).FlatView;
-            for (int i = 0; i < 4; i++)
-            {
-                Vector2 px = Camera.main.WorldToScreenPoint(Marker().transform.position);
-                flat.Pan(new Vector2(Screen.width * 0.5f, Screen.height * 0.3f) - px);
-                yield return Frames(2);
-            }
-            Vector2 seen = Camera.main.WorldToScreenPoint(Marker().transform.position);
-            foreach (var m in Session.SpawnedMarkers)
-                if (m != null && m.PoiId != Place && m.gameObject.activeSelf && Vector2.Distance(Camera.main.WorldToScreenPoint(m.transform.position), seen) < 30f)
-                {
-                    _hidden.Add(m.gameObject);
-                    m.gameObject.SetActive(false);
-                }
-            Assert.IsTrue(seen.x > 4 && seen.x < Screen.width - 4 && seen.y > 30 && seen.y < Screen.height - 30, "precondition: the place on the screen: " + seen);
-        }
+        private IEnumerator Stage() => WorldSceneStage.Flat(Session, Place, new Vector2(0.5f, 0.3f), _hidden);
 
         private IEnumerator TapMarker()
         {
@@ -106,6 +82,62 @@ namespace TileStories.Tests
             Assert.IsNull(Tap.OpenPoiId, "placing: the tap does nothing");
             group.Enter(PlaceState.Rest);
             Assert.IsFalse(layer.Inert, "leaving Placing releases it");
+        }
+
+        [UnityTest]
+        public IEnumerator WhileHeld_AClusterTap_AndAShowTargetGo_DoNothing_AHoldInAHold_LeavingDropsEveryHold()
+        {
+            yield return Stage();
+            var layer = WorldLayer.Of(Session);
+            var go = new GameObject("test cluster");
+            go.transform.SetParent(Session.transform, false);
+            go.AddComponent<MarkerClusterView>();
+            var cluster = go.AddComponent<MarkerClusterSelectable>();
+            typeof(MarkerClusterView).GetField("_memberPoiIds", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                .SetValue(go.GetComponent<MarkerClusterView>(), new HashSet<string> { Place });
+            int clusters = 0;
+            System.Action<IReadOnlyList<string>> count = _ => clusters++;
+            SelectionEventBus.OnClusterSelected += count;
+            try
+            {
+                var show = new WallShowTargets(() => Session).Resolve(null, new ShowTarget.Segment(ShowTarget.Wall, Place), out string error);
+                Assert.IsNotNull(show, error);
+                Assert.IsTrue(show.InView, "precondition: the place in view");
+
+                var outer = layer.Hold();
+                var inner = layer.Hold();
+                cluster.OnPointerClick(null);
+                Assert.AreEqual(0, clusters, "inert: a cluster's tap reports nothing");
+                Assert.IsFalse(show.Reach.Go(), "inert: a show target's go selects nothing");
+                Assert.IsNull(SelectionEventBus.CurrentPoiId);
+                inner.Dispose();
+                Assert.IsTrue(layer.Inert, "a hold inside a hold: the outer one still holds");
+                outer.Dispose();
+                Assert.IsFalse(layer.Inert, "both released");
+                cluster.OnPointerClick(null);
+                Assert.AreEqual(1, clusters, "released: the cluster's tap reports its members (the control)");
+                Assert.IsTrue(show.Reach.Go(), "and the show target selects its place");
+                Assert.AreEqual(Place, SelectionEventBus.CurrentPoiId);
+                SelectionEventBus.Clear();
+
+                var late = layer.Hold();
+                layer.Place(Place).Enter(PlaceState.Placing);
+                Assert.IsTrue(layer.Inert);
+                layer.LeaveTheWall();
+                Assert.IsFalse(layer.Inert, "leaving the wall drops every hold");
+                Assert.AreEqual(PlaceState.Rest, layer.Place(Place).State, "and every place rests");
+                late.Dispose();
+                Assert.IsFalse(layer.Inert, "a hold from before the leave releases nothing twice");
+                var next = layer.Hold();
+                Assert.IsTrue(layer.Inert, "the next visit holds again");
+                next.Dispose();
+                Assert.IsFalse(layer.Inert);
+            }
+            finally
+            {
+                SelectionEventBus.OnClusterSelected -= count;
+                Object.Destroy(go);
+            }
         }
 
         [UnityTest]
