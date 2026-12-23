@@ -39,7 +39,7 @@ Rules: `40` §1, §5.
 - Tablet minimum: phone layout centred at max width doesn't break.
 
 ## 4. Capturing
-- Game view: `manage_camera` screenshot → `TestEvidence/<domain>/`.
+- Game view: the round's print-walk test (ScreenCapture inside the PlayMode test, via `run_tests`) → `TestEvidence/<domain>/`. Never `manage_camera`/`manage_scene` screenshot, Window menus, `GetWindow`/`Focus()` in `execute_code`: they bring Unity to the front (hook `unity_focus_guard.py` denies them); open windows with `UnityBehind`.
 - "Prints identical" claims: compare RGB (Pillow `getbbox()` on an RGBA diff reads alpha only) against a second run of the same code (card captures carry run noise ≤ 8/255; the AR wall and video time text vary more).
 - POI Editor: grab the window itself with `GUIView.GrabPixels` (reflection; model: F0b1's captures), never `ReadScreenPixel` (it reads the desktop: other applications). `EditorAutomation.Begin("capture")` (clear the notice queue before `End()`); close after. **Dark skin** by default. "Before" captures: at STEP 1, before the first save.
 - Desktop captures read the screen: open each; another app = private → delete.

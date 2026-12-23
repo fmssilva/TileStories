@@ -13,6 +13,15 @@
             "command": "python -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/test_job_guard.py\""
           }
         ]
+      },
+      {
+        "matcher": "mcp__UnityMCP__(manage_camera|manage_scene|execute_menu_item|execute_code)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/unity_focus_guard.py\""
+          }
+        ]
       }
     ],
     "SubagentStop": [
