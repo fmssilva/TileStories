@@ -1,10 +1,10 @@
 # Context: U-GLOBALS-S (generated: `python tools/ctx.py --round U-GLOBALS-S`; never edit by hand)
-<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-AUDIT2/findings.md#all": "53808dbc8308", "card:code:TileStories/Assets/Framework/Find/Runtime/Screen/Minimap": "1ef1c40905c9", "card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes": "f96c0004d572", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "8204c6c140bf", "card:kit parts": "84cb92fd634f", "pack": "bb3abdfd11c5", "proj_guides/domains/app-tab/_app-tab.md#all": "ac0286bde227"} -->
+<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-AUDIT2/findings.md#all": "53808dbc8308", "card:code:TileStories/Assets/Framework/Find/Runtime/Screen/Minimap": "1ef1c40905c9", "card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes": "f96c0004d572", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "8204c6c140bf", "card:kit parts": "b42a3477c35c", "pack": "08f2b88c7ff6", "proj_guides/domains/app-tab/_app-tab.md#all": "304a291819e8"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: none named with a section.
-- Owners named: 6; names that resolve to nothing: 0.
-- Bytes per card: L0 4529, rules 1771, L1 AppShell 3402, L1 Guide 4097, L1 Wall 6553, L1 Media 4345, L1 Find 1739, L1 WallTime 2248, L1 TestKit 1778, kit 3975, app-tab rules 5947, code:Framework/Find/Runtime/Screen/Minimap 191, code:Framework/Services/Runtime/Ui 1663, code:Framework/Services/Runtime/Resources/TileStories/Themes 195, kit parts 1697, kit parts in Paths 2617, test fixtures 2138
+- Owners named: 7; names that resolve to nothing: 0.
+- Bytes per card: L0 4529, rules 1771, L1 AppShell 3402, L1 Guide 4097, L1 Wall 6553, L1 Media 4345, L1 Find 1739, L1 WallTime 2248, L1 TestKit 1778, kit 3961, app-tab rules 5947, code:Framework/Find/Runtime/Screen/Minimap 191, code:Framework/Services/Runtime/Ui 1663, code:Framework/Services/Runtime/Resources/TileStories/Themes 195, kit parts 1925, kit parts in Paths 2622, test fixtures 2138
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -356,7 +356,7 @@ the test assemblies' homes: shared fixtures and the architecture guards
 - EdgeIndicatorView -- The screen's edge a line leaves by (EdgeIndicatorView; the...
 - FullBalloonView -- The App tab's Full balloon: a balloon, its line...
 - PathLineView -- The app's path line under a page title, from...
-- PathListView -- "Your path history" (MD-540/541, NB-70): the head that opened...
+- PathListView -- "Path history": the path's pages in a glass panel.
 - ScrollPaper -- The Sub-row's Scroll layout's paper: a parchment sheet between...
 - SubRowArc -- The Sub-row's one top line (SubRowEdgeRule): straight between the...
 - SubRowView -- The Sub-row: the second row a client's open button...
@@ -466,6 +466,10 @@ Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes
 - A system notice or toast: the app speaking about itself.
 - options: Words; Kind; Status; Sub; Icon; Compact; Wide; Stack; Below; Look; Kinds: system, toast; Statuses: info, warn, ok; Looks: disc, edge, tile
 - demo pages: Level4, Marks, Pages, V12Page
+- TsRoughFrame: file ``Ui/Components/Surfaces/TsRoughFrame.cs`` . block .ts-rough-frame
+- Playful's hand-drawn part, painted past its box.
+- options: Seed; TailAt; Tail; TailSide; Sides: bottom, top, left, right
+- demo pages: -
 - TsScroll: file ``Ui/Components/Page/TsScroll.cs`` . block .ts-scroll
 - The page scroller: no bars, fades its cuts, glides, carries drags.
 - options: FillPage; Centre
@@ -483,9 +487,9 @@ Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes
 - options: -
 - demo pages: TapLooks
 
-# L2 design: kit parts the Paths files use (84, most used first; reuse them, never copy)
+# L2 design: kit parts the Paths files use (83, most used first; reuse them, never copy)
 
-- TsText, TsButton, TsNavBar, TsTopBar, TsChevron, TsIcon, TsPanel, TsSheet, TsAvatarButton, TsField, TsHalo, TsChip, TsReadAlong, TsVolume, SubRowView, TsLight, TsProgress, TsTimeline, TsPanelBar, TsSegmented, TsListRow, TsMediaFrame, TsPointMarker, TsRoughFrame (+60 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsText, TsButton, TsNavBar, TsTopBar, TsChevron, TsIcon, TsPanel, TsSheet, TsAvatarButton, TsField, TsHalo, TsChip, TsReadAlong, TsVolume, SubRowView, TsLight, TsProgress, TsTimeline, TsPanelBar, TsSegmented, TsListRow, TsMediaFrame, TsPointMarker, EdgeIndicatorView (+59 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
 - A line of words in one type role, on its size token.
 - options: Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ...
@@ -531,4 +535,4 @@ Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes
 - LabSpotExpected.cs (Wall/Tests/EditMode) -- GENERATED by _compile_check/export_lab_spot.js: what the Lab's own tapSpotSolve answers on fixed scenes (a 390 x 844; members: Scenes
 - LabWallFixture.cs (Wall/Tests/EditMode) -- The Lab's own wall, as its Node tests read it (test13e reads src/world/places.js and src/world/zones.js; test11w,; members: Plane, Units, Places, Finds, Find, Section, T, Look
 
-- Total 50193 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 26422, nothing cut; biggest cards: L1 Wall 6553, app-tab rules 5947, L0 4529
+- Total 50412 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 26641, nothing cut; biggest cards: L1 Wall 6553, app-tab rules 5947, L0 4529
