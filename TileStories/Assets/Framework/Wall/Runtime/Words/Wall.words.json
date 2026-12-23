@@ -303,6 +303,13 @@
       "where": "Visitor position, a safety notice: nearer the wall than its Too close (3.1.3); shows whatever the visitor's settings.",
       "cells": [{"key": "en", "value": "A step back from the wall"}, {"key": "pt", "value": "Afasta-te um passo da parede"}],
       "lab": [{"key": "en", "value": "A step back from the wall"}, {"key": "pt", "value": "Afasta-te um passo da parede"}]
+    },
+    {
+      "key": "piece_reset_undo",
+      "owner": "wall:handling",
+      "where": "A laid piece reset (double tap or its Reset button): a toast for a few seconds; a tap undoes the reset.",
+      "cells": [{"key": "en", "value": "Reset · Undo"}, {"key": "pt", "value": "Reposto · Desfazer"}],
+      "lab": [{"key": "en", "value": "Reset · Undo"}, {"key": "pt", "value": "Reposto · Desfazer"}]
     }
   ]
 }

@@ -1,5 +1,5 @@
-// World class, snap overlap, lost wall's wait, flight times, fill, by level.
-// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; SnapOverlapOf, AskAfterOf, FillOf: wall > app > code; FlyOf: wall > app > the theme's token.
+// World class, snap, lost wall wait, flights, fill, handling, by level.
+// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; SnapOverlapOf, AskAfterOf, FillOf, HandlingOf: wall > app > code; FlyOf: wall > app > the theme's token.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -67,6 +67,16 @@ namespace TileStories.Wall
         {
             double? v = Rule(wall, app, w => w.placing?.snap_overlap ?? WorldCell.Empty);
             return v.HasValue && v.Value > 0 && v.Value <= 1 ? v.Value : PlacingAids.VisitOverlap;
+        }
+
+        public static HandlingLimits HandlingOf(WorldDocument wall, WorldDocument app = null)
+        {
+            double Of(Func<WorldHandling, float> f, double code) => Rule(wall, app, w => w.handling != null ? f(w.handling) : WorldCell.Empty) ?? code;
+            double Mag(Func<WorldMagnet, float> f, double code) => Of(h => h.magnet != null ? f(h.magnet) : WorldCell.Empty, code);
+            return new HandlingLimits(Of(h => h.size_min, HandlingLimits.SizeMinDefault), Of(h => h.size_max, HandlingLimits.SizeMaxDefault),
+                Of(h => h.turn_deg_cm, HandlingLimits.DegPerCmDefault), Of(h => h.inertia_s, HandlingLimits.InertiaDefault), Of(h => h.tilt_max, HandlingLimits.TiltMaxDefault),
+                Mag(m => m.pos_cm, HandlingLimits.MagnetCmDefault), Mag(m => m.rot_deg, HandlingLimits.MagnetTwistDefault), Mag(m => m.tilt_deg, HandlingLimits.MagnetTiltDefault),
+                Mag(m => m.scale, HandlingLimits.MagnetScaleDefault), Of(h => h.controls_hide_s, HandlingLimits.HideDefault));
         }
 
         public static double FlyOf(FlyKind kind, WorldDocument wall, WorldDocument app = null)

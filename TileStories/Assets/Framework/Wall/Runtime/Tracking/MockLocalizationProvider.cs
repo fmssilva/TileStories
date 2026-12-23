@@ -1,16 +1,11 @@
 // The Editor's wall tracker: settable device tracking, WASD fly camera
+// Editor / dev-device mock: fires OnWallLocalised at once (no Immersal scan), then locks every LockEveryS while the device tracks; Device, ArSupported and LoseTracking/Relocalise let tests and dev tools set its state.
+// In the Editor (DevCameraInput, over the Game view only): look with right mouse, Alt + left or arrows; WASD + Q/E move; Z/C roll; a demo's OrbitTarget turns Alt + drag into an orbit round it and the wheel into its distance; Place puts the camera at a pose (the demo views); the orbit and Place are Editor only.
 using System;
 using UnityEngine;
 
 namespace TileStories.Wall
 {
-    /// <summary>
-    /// Editor / dev-device mock. Immediately fires OnWallLocalised so POIs appear
-    /// without needing a real Immersal scan. Adds WASD + mouse-look in the Editor.
-    /// Attach this instead of ImmersalWallTracker when testing locally.
-    /// In the Editor, look is available via: right mouse, Alt + left mouse, or arrow keys.
-    /// Movement is via WASD (horizontal) and Q/E (vertical). Look is via arrows, mouse, or Alt+click.
-    /// </summary>
     public class MockLocalizationProvider : MonoBehaviour, IWallTracker
     {
         [Tooltip("Offset applied to Pose.identity so the 'wall' sits in front of the camera.")]
@@ -28,19 +23,22 @@ namespace TileStories.Wall
         [Tooltip("While the device tracks, a lock every this many seconds (as Immersal localises now and then).")]
         [SerializeField] private float lockEveryS = 0.5f;
 
+#if UNITY_EDITOR
+        public const float OrbitDegPerPx = 0.25f, WheelStep = 0.1f, OrbitNearM = 0.15f;
+
+        public static Func<Vector3?> OrbitTarget;
+#endif
+
         private float _rollDeg;
         private float _sinceLockS;
 
         public bool IsLocalised { get; private set; }
         public Pose CurrentPose { get; private set; }
 
-        // The device's own tracking (the Editor has none: tests and the dev tools set it); Tracking at start
         public DeviceTracking Device { get; set; } = DeviceTracking.Tracking;
 
-        // The phone runs AR (false: a phone without AR, for the flat wall's tests)
         public bool ArSupported { get; set; } = true;
 
-        // Seconds between locks while the device tracks (0: no lock but the first)
         public float LockEveryS { get => lockEveryS; set => lockEveryS = value; }
 
         public event Action<Pose> OnWallLocalised;
@@ -51,17 +49,14 @@ namespace TileStories.Wall
             Lock();
         }
 
-        // Lose the wall, as a phone does when the camera turns away: the device stops tracking (tests, and a developer checking a lost state)
         public void LoseTracking() => Device = DeviceTracking.None;
 
-        // The device tracks again and the wall is found at once at the same pose
         public void Relocalise()
         {
             Device = DeviceTracking.Tracking;
             Lock();
         }
 
-        // One successful localisation at the wall's pose
         public void Lock()
         {
             _sinceLockS = 0f;
@@ -69,7 +64,26 @@ namespace TileStories.Wall
             OnWallLocalised?.Invoke(CurrentPose);
         }
 
-        // The tracker's periodic lock while the device tracks (unscaled: a test's time scale never stops it)
+#if UNITY_EDITOR
+        public void Place(Pose camera)
+        {
+            var main = Camera.main;
+            if (main == null) return;
+            _rollDeg = 0f;
+            main.transform.SetPositionAndRotation(camera.position, camera.rotation);
+        }
+
+        public static Pose Orbit(Pose camera, Vector3 target, Vector2 deltaPx, float wheel)
+        {
+            var offset = camera.position - target;
+            float d = Mathf.Max(OrbitNearM, offset.magnitude * (1f - Mathf.Sign(wheel) * (Mathf.Abs(wheel) > 0.01f ? WheelStep : 0f)));
+            var right = camera.rotation * Vector3.right;
+            var turn = Quaternion.AngleAxis(deltaPx.x * OrbitDegPerPx, Vector3.up) * Quaternion.AngleAxis(-deltaPx.y * OrbitDegPerPx, right);
+            var at = target + (turn * offset).normalized * d;
+            return new Pose(at, Quaternion.LookRotation(target - at, Vector3.up));
+        }
+#endif
+
         private void LateUpdate()
         {
             if (Device == DeviceTracking.None || lockEveryS <= 0f) return;
@@ -78,24 +92,20 @@ namespace TileStories.Wall
         }
 
 #if UNITY_EDITOR
-        // Reads WASD/look/roll input through the shared DevCameraInput (Runtime/DevTools) --
-        // the same reader the demo grid cameras use (EffectsPreviewFocus/OutlinePreviewFocus) --
-        // so this project has exactly one place that knows which keys/mouse buttons mean what,
-        // gated on the mouse actually being over the Game view.
         private void Update()
         {
-            // - check the camera BEFORE touching .transform: with no main camera (a scene unloading,
-            //   a test that owns its own camera) the old order threw every frame
             var main = Camera.main;
             if (main == null) return;
             var cam = main.transform;
 
             var input = DevCameraInput.ReadThisFrame();
+            var target = OrbitTarget?.Invoke();
+            if (target.HasValue && (input.Orbit || Mathf.Abs(input.Wheel) > 0.01f))
+            {
+                Place(Orbit(new Pose(cam.position, cam.rotation), target.Value, input.Orbit ? input.LookDelta : Vector2.zero, input.Wheel));
+                return;
+            }
 
-            // lookSensitivity now scales every look source uniformly (mouse-drag and arrow keys
-            // alike) -- previously mouse-drag silently ignored this field entirely, which is why
-            // "Mouse-look sensitivity" not doing anything to the mouse was a latent bug, not
-            // intentional behaviour, fixed here as part of unifying onto DevCameraInput.
             if (input.LookDelta != Vector2.zero)
                 ApplyLookDelta(input.LookDelta * lookSensitivity);
 
@@ -112,8 +122,6 @@ namespace TileStories.Wall
             }
         }
 
-        // Delegate to EditorCameraLook for the pure rotation math; this keeps
-        // the MonoBehaviour thin and the math independently unit-testable.
         private void ApplyLookDelta(Vector2 delta)
         {
             var main = Camera.main;

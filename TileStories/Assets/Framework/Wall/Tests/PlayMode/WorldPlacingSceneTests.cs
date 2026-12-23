@@ -145,7 +145,7 @@ namespace TileStories.Tests
             var watcher = Watch();
             var drag = WorldSceneStage.Drag(Px(start), Px(new Vector2(spot.center.x, spot.yMax + spot.height)), 14);
             while (drag.MoveNext() | watcher.MoveNext()) yield return drag.Current;
-            Assert.IsNotEmpty(shown, "the finger carried the piece");
+            Assert.IsNotEmpty(shown, "the finger carried the piece (" + layer.Gestures.Trace + "; from " + start + ")");
             Assert.IsTrue(shown.All(s => s), "carried: the gold ribbon from the piece to its spot");
             yield return Frames(3);
             Assert.IsFalse(piece.Showing.Arrow, "let go: the arrow goes");

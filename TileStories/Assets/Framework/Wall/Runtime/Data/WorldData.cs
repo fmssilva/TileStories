@@ -1,5 +1,5 @@
 // The world container's stored values, app to wall to cell.
-// The App tab's app/world.json, a wall's world.json (its override, same shape: classes, placing, off_wall, fly, standing) and a client's cell.
+// The App tab's app/world.json, a wall's world.json (its override, same shape: classes, placing, off_wall, fly, standing, handling) and a client's cell.
 using System;
 
 namespace TileStories.Data
@@ -94,6 +94,32 @@ namespace TileStories.Data
     }
 
     [Serializable]
+    public class WorldMagnet
+    {
+        public float pos_cm = WorldCell.Empty;
+        public float rot_deg = WorldCell.Empty;
+        public float tilt_deg = WorldCell.Empty;
+        public float scale = WorldCell.Empty;
+
+        public bool IsEmpty => !WorldCell.IsSet(pos_cm) && !WorldCell.IsSet(rot_deg) && !WorldCell.IsSet(tilt_deg) && !WorldCell.IsSet(scale);
+    }
+
+    [Serializable]
+    public class WorldHandling
+    {
+        public float size_min = WorldCell.Empty;
+        public float size_max = WorldCell.Empty;
+        public float turn_deg_cm = WorldCell.Empty;
+        public float inertia_s = WorldCell.Empty;
+        public float tilt_max = WorldCell.Empty;
+        public WorldMagnet magnet = new WorldMagnet();
+        public float controls_hide_s = WorldCell.Empty;
+
+        public bool IsEmpty => !WorldCell.IsSet(size_min) && !WorldCell.IsSet(size_max) && !WorldCell.IsSet(turn_deg_cm) && !WorldCell.IsSet(inertia_s)
+            && !WorldCell.IsSet(tilt_max) && (magnet?.IsEmpty ?? true) && !WorldCell.IsSet(controls_hide_s);
+    }
+
+    [Serializable]
     public class WorldDocument
     {
         public string format = "world";
@@ -108,9 +134,11 @@ namespace TileStories.Data
         public WorldOffWall off_wall = new WorldOffWall();
         public WorldFly fly = new WorldFly();
         public WorldStanding standing = new WorldStanding();
+        public WorldHandling handling = new WorldHandling();
 
         public bool IsEmpty => !WorldCell.IsSet(band_margin) && !WorldCell.IsSet(turn_cap) && !WorldCell.IsSet(hide) && !WorldCell.IsSet(guide_squeeze_m)
-            && !WorldCell.IsSet(guide_burst_m) && (classes?.IsEmpty ?? true) && (placing?.IsEmpty ?? true) && (off_wall?.IsEmpty ?? true) && (fly?.IsEmpty ?? true) && (standing?.IsEmpty ?? true);
+            && !WorldCell.IsSet(guide_burst_m) && (classes?.IsEmpty ?? true) && (placing?.IsEmpty ?? true) && (off_wall?.IsEmpty ?? true) && (fly?.IsEmpty ?? true) && (standing?.IsEmpty ?? true)
+            && (handling?.IsEmpty ?? true);
     }
 
     [Serializable]

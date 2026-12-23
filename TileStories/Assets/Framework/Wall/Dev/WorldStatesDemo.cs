@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Off the wall, Flight, Visitor position), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests) call the same Show, Lay, OffWall, Print, Standing; Print's dock is kit parts only.
+// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Off the wall, Flight, Visitor position, Handling with its View: markers hidden, the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -145,7 +145,67 @@ namespace TileStories.Wall
         }
 
         public static TsTextPanel DemoDock { get; private set; }
+        public static PathPage DemoPage { get; private set; }
+        public static TsPictureLink Thumbnail { get; private set; }
         private static System.Action _undock;
+
+        public const string HandlingOwner = "demo:handling";
+        public static readonly PiecePose Sample = new(12f, Quaternion.AngleAxis(25f, new Vector3(1f, 1f, 0f).normalized), 1.3f);
+
+        public static WorldPiece Handling(WallSession session, DemoView view = DemoView.Front, bool turned = true, string poiId = null)
+        {
+            var layer = WorldLayer.Of(session);
+            if (layer == null) return null;
+            Reset(session);
+            string place = PlaceOf(session, poiId);
+            if (place == null) return null;
+            var group = layer.Place(place);
+            Look(session, group, place, view, turned ? Sample.Scale : 1f);
+            foreach (var m in session.SpawnedMarkers)
+                if (m != null && m.gameObject.activeSelf)
+                {
+                    m.gameObject.SetActive(false);
+                    HiddenMarkers.Add(m.gameObject);
+                }
+            var flow = layer.Standing;
+            flow.PoseStandIn = () => Visitor(session, flow, StandingHint.Ok);
+            OpenDock(session, layer, place);
+            DemoPage = new PathPage(HandlingOwner, DemoDock) { Router = () => null, Motion = false };
+            DemoPage.Open(HandlingOwner, "demo");
+            WorldPiece piece = null;
+            void LayIt()
+            {
+                piece = Lay(session, group, place, false, Rect(Thumbnail));
+                if (piece != null && turned) piece.Snapped += Turn;
+            }
+            void Turn(WorldPiece p)
+            {
+                p.Snapped -= Turn;
+                p.SetPose(Sample);
+            }
+            Thumbnail = new TsPictureLink(WallPanelDemo.Guide(session, place).Photo as Texture2D, "", WallPanelDemo.Guide(session, place).Name, LayIt) { name = "demo-thumbnail" };
+            DemoDock.Add(Thumbnail);
+            LayIt();
+            return piece;
+        }
+
+        private static readonly List<GameObject> HiddenMarkers = new();
+
+        public static void Look(WallSession session, PlaceWorldGroup group, string place, DemoView view, float scale = 1f)
+        {
+#if UNITY_EDITOR
+            var cam = Camera.main;
+            var wall = session != null ? session.MarkerSpawnRoot : null;
+            if (cam == null || wall == null || cam.orthographic || !session.TryGetComponent(out MockLocalizationProvider mock)) return;
+            var spot = group.Spot(place, Vector2.one * (float)WorldItem.DefaultWidthM)?.Invoke();
+            if (spot == null) return;
+            var centre = (spot[0] + spot[1] + spot[2] + spot[3]) / 4f;
+            float width = Vector3.Distance(spot[0], spot[1]) * scale;
+            float d = DemoViewRule.Distance(width, (float)StandingRule.Hfov(cam.fieldOfView, cam.aspect));
+            mock.Place(DemoViewRule.Of(view, centre, wall.forward, wall.up, d, cam.fieldOfView, DemoViewRule.Raise));
+            MockLocalizationProvider.OrbitTarget = () => centre;
+#endif
+        }
 
         public static List<WorldPiece> Toward(WallSession session, float deg, bool dock = false, bool two = false, string poiId = null, StandingHint? walk = null)
         {
@@ -342,11 +402,19 @@ namespace TileStories.Wall
             }
             _undock?.Invoke();
             _undock = null;
+            DemoPage?.Close();
+            DemoPage = null;
+            Thumbnail = null;
+#if UNITY_EDITOR
+            MockLocalizationProvider.OrbitTarget = null;
+#endif
             DemoDock?.RemoveFromHierarchy();
             DemoDock = null;
             layer.Chosen.Clear();
             layer.Standing.PoseStandIn = null;
             layer.Standing.Forget();
+            foreach (var g in HiddenMarkers) if (g != null) g.SetActive(true);
+            HiddenMarkers.Clear();
             foreach (var m in session.SpawnedMarkers)
                 if (m != null) m.SetGivenWay(false, 0f);
         }

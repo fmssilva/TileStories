@@ -19,12 +19,12 @@ Look: `domains/world-container/_world-container.md` §19 R2 (the whole row is th
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | Handling state: controls around the piece, held halo, Repor shown after a change; Front / 45° / Between × 4 looks + flat wall | img: TestEvidence/rounds/U-WC2-8g/handling.jpg | controls on the piece, inside the camera free area, under screen UI | open |
-| 2 | code | each real gesture changes only its axis within limits; magnets and re-snap on both sides of each threshold; Repor and double tap return exact; controls show on tap, hide at 2 s; ✕ → dock and the thumbnail puts it back | test: PieceTransformRuleTests, PieceHandlingSceneTests | green | open |
-| 3 | editor | 1.2.8 › Handling: Size range · Turn speed · Tilt at most · Magnets · Controls hide after · ▶ opens the Handling demo | test: HandlingEditorTests | rows write app/world.json | open |
-| 4 | data | `app/world.json › handling` with the defaults above; the visitor's pose is session only | test: WorldHandlingDataTests | defaults load, empty = app default | open |
-| 5 | settings | motion.reduce = no inertia; sound.vibration gates the magnet tick | test: PieceHandlingSceneTests | green | open |
-| 6 | navigation | ‹ closes open controls first, then returns pieces (ReturnLaid); ✕ keeps the page and path row | test: PieceHandlingSceneTests | green | open |
+| 1 | design | Handling state: controls around the piece, held halo, Repor shown after a change; Front / 45° / Between × 4 looks + flat wall | img: TestEvidence/rounds/U-WC2-8g/handling.jpg | controls on the piece, inside the camera free area, under screen UI | done |
+| 2 | code | each real gesture changes only its axis within limits; magnets and re-snap on both sides of each threshold; Repor and double tap return exact; controls show on tap, hide at 2 s; ✕ → dock and the thumbnail puts it back | test: PieceTransformRuleTests, PieceHandlingSceneTests | green | done |
+| 3 | editor | 1.2.8 › Handling: Size range · Turn speed · Tilt at most · Magnets · Controls hide after · ▶ opens the Handling demo | test: HandlingEditorTests | rows write app/world.json | done |
+| 4 | data | `app/world.json › handling` with the defaults above; the visitor's pose is session only | test: WorldHandlingDataTests | defaults load, empty = app default | done |
+| 5 | settings | motion.reduce = no inertia; sound.vibration gates the magnet tick | test: PieceHandlingSceneTests | green | done |
+| 6 | navigation | ‹ closes open controls first, then returns pieces (ReturnLaid); ✕ keeps the page and path row | test: PieceHandlingSceneTests | green | done |
 
 ## Plan (worker, 23 Dez) — waits for the go
 Read: `context.md` (fresh, `ctx.py --verify` green; 7 owners, 0 unresolved), L0, L1 Wall, L1 PoiEditor, kit card + «Regras de todos os ecrãs», `_world-container.md` §3 (+ gesture table), §19 rules + R2..R4, §19b, §19c, §20d/§20e; code WorldPiece, PlacingAidsView, PictureQuadContent, WorldLayer, PlaceWorldGroup, SnapAidRule, PlaceGroupRule, WorldClassResolver, WorldData (AppWorldDocument), FlatWallView, ScreenUIHit, PinchRule, WallPanelView (its held halo + panel gestures), WorldStatesDemo, DevCameraInput, MockLocalizationProvider, WorldRows (1.2.8), TsIcons, TsNotice, StandingPillView, UiCueRule, AppScreensHost InnerBack; tests WorldPlacingSceneTests, WorldSceneStage, RulePurityTests. Mockups opened: wc2d m1 select, m3 pinch, m4 tilt, m5 twist, m11 close, m12 reopen (+ text of section 1 and 6); U-WC2-8b edge.jpg. The mockup's «Ajustar» and «Fit to place» are superseded by §19 R2 / §20e (controls column scale · [move 8h] · Repor; Repor not Fit). Tree compiles (`compile.py`: 0 errors, 25 projects).
@@ -98,3 +98,11 @@ The first finger decides, once, until every finger is up: it begins on screen UI
 
 ## Go (Architect, 23 Dez)
 Plan accepted. Paths replaced as Q1. Q2-Q7: take your recommendations (axis lock; Editor-only mouse; «Reset · Undo» toast in AppShell notices like StandingPillView; position magnet = pull, overlap stays the test; ✕ uses FlyOf timing, note if not 300 ms; Hold() without PlaceState.Handling). Build A→D with the checkpoints; if two-finger simulated touches flake, drive PieceGestures' frame input and say so.
+
+## Build notes (worker, 23 Dez)
+Baseline: kept TileStories/Assets/Framework/Wall/Runtime/Panel/World/WorldPiece.cs — `--ts-touch-target` is the existing bar/size floor read through KitTheme.Number (TouchToken), the kit token, not a look line.
+Position magnet: a silent pull to the spot centre within magnet.pos_cm (no tick): the snap that follows has its own cue and haptic, so a tick there would double it; twist, tilt and size magnets tick (accepted by the Architect, review 23 Dez).
+Bar over a piece: a tap on the piece's bar is the bar's (two quick taps there never reset); a drag from it past the slop carries the piece (PieceGestures Owner.Bar → Promote).
+Reset with the spot off screen (or no flight in the aids): the automatic pose at the automatic centre at once (a Reset-cause snap, no party); the undo restores pose, centre, pulls and the pending flight together.
+Touch floor: read from the untilted seen size (PieceTransformRule.Untilted), so a pinch on a tilted piece never jumps the size.
+Dev only: DemoViewRule lives in Wall/Dev (TileStories.DevTools, UNITY_EDITOR || DEVELOPMENT_BUILD); MockLocalizationProvider's Orbit, Place and OrbitTarget are #if UNITY_EDITOR.

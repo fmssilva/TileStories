@@ -20,7 +20,8 @@ namespace TileStories.Wall
         public EdgeIndicatorView Edge { get; } = new() { Icon = PhoneIcon, Angle = true };
         public EdgeIndicatorView Walk { get; } = new() { name = "walk-indicator", Icon = WalkIcon, Pair = true };
         public TsComet Trail { get; } = new() { name = "piece-trail" };
-        public TsCommandRows Commands { get; } = new() { name = "piece-commands", Form = TsCommandRows.World };
+        public const string CommandsName = "piece-commands";
+        public TsCommandRows Commands { get; } = new() { name = CommandsName, Form = TsCommandRows.World };
         public VisualElement Party => _party;
         public VisualElement Host => _host;
         public int Celebrations { get; private set; }

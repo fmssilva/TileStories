@@ -1,5 +1,5 @@
 // A laid picture on the wall: one sprite, no document.
-// The piece's body (U-WC2-2, REPLAN risk 4): a SpriteRenderer on the wall's plane (the flat wall photo's own way: the built-in sprite material, never stripped from a device build), its size in metres. Made by group.Lay only.
+// The piece's body (U-WC2-2, REPLAN risk 4): a SpriteRenderer on the wall's plane (the flat wall photo's own way: the built-in sprite material, never stripped from a device build), its size in metres; turned by the visitor's pose (U-WC2-8g). Made by group.Lay only.
 using UnityEngine;
 
 namespace TileStories.Wall
@@ -31,9 +31,11 @@ namespace TileStories.Wall
             Body.transform.localScale = Scale(Vector3.one);
         }
 
-        public void Place(Vector3 centre, Transform wall, float tiltDeg = 0f)
+        public void Place(Vector3 centre, Transform wall, float tiltDeg = 0f) => Place(centre, wall.rotation * Quaternion.AngleAxis(tiltDeg, Vector3.forward), wall);
+
+        public void Place(Vector3 centre, Quaternion rotation, Transform wall)
         {
-            Body.transform.SetPositionAndRotation(centre, wall.rotation * Quaternion.AngleAxis(tiltDeg, Vector3.forward));
+            Body.transform.SetPositionAndRotation(centre, rotation);
             Body.transform.localScale = Scale(wall.lossyScale);
         }
 

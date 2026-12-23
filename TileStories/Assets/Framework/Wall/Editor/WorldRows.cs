@@ -574,6 +574,79 @@ namespace TileStories.Editor
 
         private static string ModeKeyOf(WorldTurnMode m) => m == WorldTurnMode.Cap ? "cap" : m == WorldTurnMode.Face ? "face" : m == WorldTurnMode.Up ? "up" : "plane";
 
+        public const string HandlingSizeRow = AppPrefix + "handling-size", HandlingTurnRow = AppPrefix + "handling-turn", HandlingTiltRow = AppPrefix + "handling-tilt",
+            HandlingMagnetsRow = AppPrefix + "handling-magnets", HandlingHideRow = AppPrefix + "handling-hide", HandlingPlayRow = AppPrefix + "handling-play";
+        public const string HandleWords = "▶ Handle a piece on the Game view";
+
+        internal static Action<DemoView> HandleForTest;
+        private static DemoView _view;
+
+        private static WorldHandling Handling(WorldDocument w) => w.handling ??= new WorldHandling();
+        private static WorldMagnet Magnet(WorldDocument w) => Handling(w).magnet ??= new WorldMagnet();
+
+        private static void HandlingNumber(EditorPartContext ctx, EditorIndex.Row row, string label, Func<WorldDocument, float> get, Action<WorldDocument, float> set,
+            double code, float min, float max, float step)
+        {
+            var doc = App(ctx);
+            set(doc, Inherit.Number(label, get(doc), code, Code, min, max, step, row.Help));
+        }
+
+        [EditorRow(HandlingSizeRow)]
+        private static void DrawHandlingSize(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            EditorGUILayout.LabelField("Handling", EditorStyles.boldLabel);
+            HandlingNumber(ctx, row, "Smallest (x)", w => Handling(w).size_min, (w, v) => Handling(w).size_min = v, HandlingLimits.SizeMinDefault, 0.1f, 1f, 0.05f);
+            HandlingNumber(ctx, row, "Largest (x)", w => Handling(w).size_max, (w, v) => Handling(w).size_max = v, HandlingLimits.SizeMaxDefault, 1f, 8f, 0.5f);
+        }
+
+        [EditorRow(HandlingTurnRow)]
+        private static void DrawHandlingTurn(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            HandlingNumber(ctx, row, "Turn speed (deg/cm)", w => Handling(w).turn_deg_cm, (w, v) => Handling(w).turn_deg_cm = v, HandlingLimits.DegPerCmDefault, 5f, 45f, 1f);
+            HandlingNumber(ctx, row, "Keeps turning for (s)", w => Handling(w).inertia_s, (w, v) => Handling(w).inertia_s = v, HandlingLimits.InertiaDefault, 0f, 1f, 0.05f);
+        }
+
+        [EditorRow(HandlingTiltRow)]
+        private static void DrawHandlingTilt(EditorPartContext ctx, EditorIndex.Row row) =>
+            HandlingNumber(ctx, row, "Tilt at most (deg)", w => Handling(w).tilt_max, (w, v) => Handling(w).tilt_max = v, HandlingLimits.TiltMaxDefault, 0f, 90f, 5f);
+
+        [EditorRow(HandlingMagnetsRow)]
+        private static void DrawHandlingMagnets(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            HandlingNumber(ctx, row, "Magnet: position (cm)", w => Magnet(w).pos_cm, (w, v) => Magnet(w).pos_cm = v, HandlingLimits.MagnetCmDefault, 0f, 30f, 1f);
+            HandlingNumber(ctx, row, "Magnet: turn (deg)", w => Magnet(w).rot_deg, (w, v) => Magnet(w).rot_deg = v, HandlingLimits.MagnetTwistDefault, 0f, 30f, 1f);
+            HandlingNumber(ctx, row, "Magnet: tilt (deg)", w => Magnet(w).tilt_deg, (w, v) => Magnet(w).tilt_deg = v, HandlingLimits.MagnetTiltDefault, 0f, 15f, 1f);
+            var doc = App(ctx);
+            float own = WorldCell.IsSet(Magnet(doc).scale) ? Mathf.Round(Magnet(doc).scale * 100f) : WorldCell.Empty;
+            float got = Inherit.Number("Magnet: size (%)", own, HandlingLimits.MagnetScaleDefault * 100.0, Code, 0f, 30f, 1f, row.Help);
+            if (got != own) Magnet(doc).scale = WorldCell.IsSet(got) ? got / 100f : WorldCell.Empty;
+        }
+
+        [EditorRow(HandlingHideRow)]
+        private static void DrawHandlingHide(EditorPartContext ctx, EditorIndex.Row row) =>
+            HandlingNumber(ctx, row, "Controls hide after (s)", w => Handling(w).controls_hide_s, (w, v) => Handling(w).controls_hide_s = v, HandlingLimits.HideDefault, 1f, 10f, 0.5f);
+
+        public static string HandlingWhat() => "one finger moves · pinch sizes · two fingers tilt (not on the flat wall) · twist turns · double tap or Reset: back to its place · ✕ back to its dock";
+
+        [EditorRow(HandlingPlayRow)]
+        private static void DrawHandlingPlay(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            bool playing = PlayingForTest?.Invoke() ?? Application.isPlaying;
+            var keys = DemoViewRule.Views.Select(v => v.ToString()).ToArray();
+            string picked = POIEditorToolWindow.DrawPopupField("View", _view.ToString(), keys, DemoViewRule.Views.Select(DemoViewRule.Name).ToArray(), row.Help);
+            if (Enum.TryParse(picked, out DemoView v)) _view = v;
+            bool go;
+            using (new EditorGUI.DisabledScope(!playing))
+                go = EditorRowDrawers.Press(row, playing ? HandleWords : PlayFirst);
+            if (go && playing)
+            {
+                if (HandleForTest != null) HandleForTest(_view);
+                else WorldStatesDemo.Handling(UnityEngine.Object.FindFirstObjectByType<WallSession>(), _view);
+            }
+            using (new EditorGUI.IndentLevelScope())
+                POIEditorToolWindow.DrawReadOnlyField("What the visitor can do", HandlingWhat());
+        }
+
         private static string N(double v) => v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
     }
 

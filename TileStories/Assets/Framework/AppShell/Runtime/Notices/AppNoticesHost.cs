@@ -1,6 +1,6 @@
 // The app's system notices: the dock and what shows in it.
 // On the boot's object: the dock on the screens' notices layer under the wall's search, hidden while a first page shows;
-// the network's notice, the visit pack's offer and where to stand (StandingPillView) drawn in it; the look's pick redraws them.
+// the network's notice, the visit pack's offer and where to stand (StandingPillView) and a piece's reset undo (PieceResetToastView) drawn in it; the look's pick redraws them.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -17,6 +17,7 @@ namespace TileStories.AppShell
         private readonly NetworkNoticeView _network = new NetworkNoticeView();
         private readonly PackOfferView _offer = new PackOfferView();
         private readonly StandingPillView _standing = new StandingPillView();
+        private readonly PieceResetToastView _reset = new PieceResetToastView();
 
         public SystemNoticeDock Dock => _dock;
 
@@ -25,6 +26,8 @@ namespace TileStories.AppShell
         public PackOfferView Offer => _offer;
 
         public StandingPillView Standing => _standing;
+
+        public PieceResetToastView PieceReset => _reset;
 
         public static AppNoticesHost Current => FindFirstObjectByType<AppNoticesHost>();
 
@@ -39,6 +42,7 @@ namespace TileStories.AppShell
                 _network.Reset();
                 _offer.Reset();
                 _standing.Reset();
+                _reset.Reset();
             }
             bool firstPages = screens.EntryPage != null || (AppScreens.Router != null && AppScreens.Router.View == RouterRule.Start);
             _dock.style.display = firstPages ? DisplayStyle.None : DisplayStyle.Flex;
@@ -47,6 +51,7 @@ namespace TileStories.AppShell
             _network.Sync(_dock, AppNetwork.Service, AppUnprompted.Host);
             _offer.Sync(_dock, AppUnprompted.Host);
             _standing.Sync(_dock, AppUnprompted.Host);
+            _reset.Sync(_dock);
         }
 
         private static VisualElement FindSearch()

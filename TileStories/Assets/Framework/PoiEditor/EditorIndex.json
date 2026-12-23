@@ -7804,6 +7804,102 @@
          "mark": "new (U-WC2-8a)"
         },
         {
+         "id": "app.design-system.in-the-world.handling-size",
+         "name": "Handling › Size range",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.handling.size_min",
+         "part": "ap:world",
+         "range": {
+          "min": 0.1,
+          "max": 8,
+          "step": 0.05,
+          "unit": "x"
+         },
+         "help": "How small and how big the visitor can make a laid piece with a pinch, as a share of its automatic size. A piece never gets smaller than a touch target on the screen. Empty: the framework's (0.25x to 4x).",
+         "block": "U-WC2-8g",
+         "mark": "new (U-WC2-8g)"
+        },
+        {
+         "id": "app.design-system.in-the-world.handling-turn",
+         "name": "Handling › Turn speed",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.handling.turn_deg_cm",
+         "part": "ap:world",
+         "range": {
+          "min": 0,
+          "max": 45,
+          "step": 1,
+          "unit": "deg/cm"
+         },
+         "help": "How fast two fingers dragged over a piece tilt it, like rolling a ball (degrees per centimetre of drag on the wall), and how long it keeps turning after the fingers let go. Reduce motion: it stops at once. Empty: the framework's (15 deg/cm, 0.3 s).",
+         "block": "U-WC2-8g",
+         "mark": "new (U-WC2-8g)"
+        },
+        {
+         "id": "app.design-system.in-the-world.handling-tilt",
+         "name": "Handling › Tilt at most",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.handling.tilt_max",
+         "part": "ap:world",
+         "range": {
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "unit": "deg"
+         },
+         "help": "How far a flat picture can tilt away from the wall's plane. A 3D model turns freely. The flat wall (a photo of the wall) has no tilt. Empty: the framework's (75 deg).",
+         "block": "U-WC2-8g",
+         "mark": "new (U-WC2-8g)"
+        },
+        {
+         "id": "app.design-system.in-the-world.handling-magnets",
+         "name": "Handling › Magnets",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.handling.magnet",
+         "part": "ap:world",
+         "range": {
+          "min": 0,
+          "max": 30,
+          "step": 1,
+          "unit": "cm / deg / %"
+         },
+         "help": "Near its automatic place, size and turn, a piece is pulled back to it with a light vibration: position, turn in the plane, tilt and size, each with its own reach. It snaps back to its place only when every one of them holds. Empty: the framework's (10 cm, 10 deg, 3 deg, 10 %).",
+         "block": "U-WC2-8g",
+         "mark": "new (U-WC2-8g)"
+        },
+        {
+         "id": "app.design-system.in-the-world.handling-hide",
+         "name": "Handling › Controls hide after",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.handling.controls_hide_s",
+         "part": "ap:world",
+         "range": {
+          "min": 1,
+          "max": 10,
+          "step": 0.5,
+          "unit": "s"
+         },
+         "help": "A tap on a piece shows its controls around it (close, size, reset); they hide this long after the piece stops moving. Reset stays shown while the piece differs from its automatic place. Empty: the framework's (2 s).",
+         "block": "U-WC2-8g",
+         "mark": "new (U-WC2-8g)"
+        },
+        {
+         "id": "app.design-system.in-the-world.handling-play",
+         "name": "Handling › Show it",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "WorldStatesDemo",
+         "help": "Lays a piece on the running wall, turned and sized, with its controls open, seen from the View picked (front, 45 degrees left or right, the side, or between the piece and the wall). In the Game view Alt + drag orbits the piece and the wheel changes the distance (Editor only). Play first.",
+         "block": "U-WC2-8g",
+         "mark": "new (U-WC2-8g)"
+        },
+        {
          "id": "app.design-system.in-the-world.off-wall-ask-after",
          "name": "Off the wall › Ask after",
          "kind": "row",

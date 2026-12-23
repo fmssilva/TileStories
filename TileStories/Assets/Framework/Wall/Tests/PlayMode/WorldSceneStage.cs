@@ -1,6 +1,6 @@
 // The flat-wall stage for the world container's scene tests and prints.
 // Shows the flat wall at zoom 2, pans so the place's marker sits at a screen share (x right, y up; outside 0..1 = off screen, zoom 4, the first side the pan reaches) and hides the markers crowding it.
-// Drag: one real finger (its own touchscreen, focus-free) from one pixel to another in steps.
+// Drag: one real finger (its own touchscreen, focus-free) from one pixel to another in steps; Fingers, Turn, DoubleTap, Hold: the same for two fingers, taps and a held finger.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -76,6 +76,85 @@ namespace TileStories.Tests
             finally
             {
                 if (finger != null && finger.added) InputSystem.RemoveDevice(finger);
+            }
+        }
+
+        public static IEnumerator Fingers(Vector2[] fromPx, Vector2[] toPx, int moves = 10, int stagger = 2)
+        {
+            using var input = new BackgroundSafeInput();
+            var screen = BackgroundSafeInput.AddEnabled<Touchscreen>();
+            try
+            {
+                for (int i = 0; i < 2; i++) yield return null;
+                for (int f = 0; f < fromPx.Length; f++)
+                {
+                    InputSystem.QueueStateEvent(screen, new TouchState { touchId = 90 + f, phase = UnityEngine.InputSystem.TouchPhase.Began, position = fromPx[f], pressure = 1f });
+                    for (int i = 0; i < stagger; i++) yield return null;
+                }
+                for (int i = 0; i < 2; i++) yield return null;
+                for (int m = 1; m <= moves; m++)
+                {
+                    for (int f = 0; f < fromPx.Length; f++)
+                        InputSystem.QueueStateEvent(screen, new TouchState { touchId = 90 + f, phase = UnityEngine.InputSystem.TouchPhase.Moved, position = Vector2.Lerp(fromPx[f], toPx[f], (float)m / moves), pressure = 1f });
+                    yield return null;
+                    yield return null;
+                }
+                for (int f = 0; f < fromPx.Length; f++)
+                    InputSystem.QueueStateEvent(screen, new TouchState { touchId = 90 + f, phase = UnityEngine.InputSystem.TouchPhase.Ended, position = toPx[f], pressure = 1f });
+                for (int i = 0; i < 3; i++) yield return null;
+            }
+            finally
+            {
+                if (screen != null && screen.added) InputSystem.RemoveDevice(screen);
+            }
+        }
+
+        public static IEnumerator Turn(Vector2 centrePx, float radiusPx, float fromDeg, float toDeg, int moves = 12)
+        {
+            Vector2 At(float deg, float sign) => centrePx + sign * radiusPx * new Vector2(Mathf.Cos(deg * Mathf.Deg2Rad), Mathf.Sin(deg * Mathf.Deg2Rad));
+            yield return Fingers(new[] { At(fromDeg, 1), At(fromDeg, -1) }, new[] { At(toDeg, 1), At(toDeg, -1) }, moves);
+        }
+
+        public static IEnumerator Hold(Vector2 px, IEnumerator whileHeld)
+        {
+            using var input = new BackgroundSafeInput();
+            var screen = BackgroundSafeInput.AddEnabled<Touchscreen>();
+            try
+            {
+                for (int i = 0; i < 2; i++) yield return null;
+                InputSystem.QueueStateEvent(screen, new TouchState { touchId = 60, phase = UnityEngine.InputSystem.TouchPhase.Began, position = px, pressure = 1f });
+                for (int i = 0; i < 4; i++) yield return null;
+                while (whileHeld.MoveNext()) yield return whileHeld.Current;
+                InputSystem.QueueStateEvent(screen, new TouchState { touchId = 60, phase = UnityEngine.InputSystem.TouchPhase.Ended, position = px, pressure = 1f });
+                for (int i = 0; i < 3; i++) yield return null;
+            }
+            finally
+            {
+                if (screen != null && screen.added) InputSystem.RemoveDevice(screen);
+            }
+        }
+
+        public static IEnumerator DoubleTap(Vector2 px)
+        {
+            using var input = new BackgroundSafeInput();
+            var screen = BackgroundSafeInput.AddEnabled<Touchscreen>();
+            try
+            {
+                for (int i = 0; i < 2; i++) yield return null;
+                for (int t = 0; t < 2; t++)
+                {
+                    InputSystem.QueueStateEvent(screen, new TouchState { touchId = 70 + t, phase = UnityEngine.InputSystem.TouchPhase.Began, position = px, pressure = 1f });
+                    yield return null;
+                    yield return null;
+                    InputSystem.QueueStateEvent(screen, new TouchState { touchId = 70 + t, phase = UnityEngine.InputSystem.TouchPhase.Ended, position = px, pressure = 1f });
+                    yield return null;
+                    yield return null;
+                }
+                for (int i = 0; i < 3; i++) yield return null;
+            }
+            finally
+            {
+                if (screen != null && screen.added) InputSystem.RemoveDevice(screen);
             }
         }
     }

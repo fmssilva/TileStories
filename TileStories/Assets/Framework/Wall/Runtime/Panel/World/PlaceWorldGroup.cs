@@ -1,6 +1,6 @@
 // One place in the world: state, one panel, laid pieces.
 // Enter sets the state and Apply shows each child as PlaceGroupRule's PlaceView says (the one applier: identity, region, page, laid pieces, others). Open puts a content beside the place (WP-48);
-// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule; a slot waits while its piece still returns); ReturnAll and StopPrint act per owner. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client.
+// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule; a slot waits while its piece still returns); ReturnAll and StopPrint act per owner; Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -144,6 +144,8 @@ namespace TileStories.Wall
             if (owner != null) StopPrint(owner);
             return any;
         }
+
+        internal void Close(WorldPiece p) => p.Return(SlotOf(p) ?? p.Origin);
 
         private Rect? SlotOf(WorldPiece p)
         {
