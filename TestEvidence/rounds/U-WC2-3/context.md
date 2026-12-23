@@ -1,8 +1,8 @@
 # Context: U-WC2-3 (generated: `python tools/ctx.py --round U-WC2-3`; never edit by hand)
-<!-- ctx-fingerprint {"pack": "91e7f00fd334", "proj_guides/domains/app-tab/_app-tab.md#all": "3acbbfaf7dd9", "proj_guides/domains/world-container/_world-container.md#19": "474473618578", "proj_guides/domains/world-container/_world-container.md#20": "4306bb6ea72d", "proj_guides/domains/world-container/_world-container.md#3": "ef2f1a8e14fa", "proj_guides/domains/world-container/_world-container.md#5": "f191ea0715bb"} -->
+<!-- ctx-fingerprint {"pack": "abc00771fb3d", "proj_guides/domains/app-tab/_app-tab.md#19": "da39a3ee5e6b", "proj_guides/domains/app-tab/_app-tab.md#20": "da39a3ee5e6b", "proj_guides/domains/world-container/_world-container.md#19": "474473618578", "proj_guides/domains/world-container/_world-container.md#20": "4306bb6ea72d", "proj_guides/domains/world-container/_world-container.md#3": "ef2f1a8e14fa", "proj_guides/domains/world-container/_world-container.md#5": "f191ea0715bb"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
-- Sources: proj_guides/domains/world-container/_world-container.md S19; proj_guides/domains/world-container/_world-container.md S20; proj_guides/domains/world-container/_world-container.md S3; proj_guides/domains/world-container/_world-container.md S5.
+- Sources: proj_guides/domains/app-tab/_app-tab.md S20; proj_guides/domains/app-tab/_app-tab.md S19; proj_guides/domains/world-container/_world-container.md S19; proj_guides/domains/world-container/_world-container.md S20; proj_guides/domains/world-container/_world-container.md S3; proj_guides/domains/world-container/_world-container.md S5.
 - Owners named: 0; names that resolve to nothing: 0.
 - Bytes per card: L0 4529, rules 1771, L1 Wall 6554, L1 AppShell 3402, L1 PoiEditor 3654, L1 TestKit 1778, kit 3962, app-tab rules 5947, kit parts in Paths 2935, test fixtures 2088
 
@@ -384,4 +384,4 @@ the test assemblies' homes: shared fixtures and the architecture guards
 - MediaB1Options.cs (AppShell/Tests/PlayMode) -- U-MD-B1 option sheets, test-only: (a) item block a1 bare commands + sunk item tier, a2 +; members: Block, PartColour, Fade, Colour, PhotoEffect, ModelEffect, Category, Palette8
 - PanoramaFixture.cs (Wall/Tests/EditMode) -- The Panorama dev wall (proj_guides/_6.5_Panorama_Dev_Wall: wall.json, zones/*.json, places/*.json) and the panel's facts (_6.0 section 9: about; members: Plane, Units, Sections, Faces, Face, Places, PlaceOrder, PacoOutline
 
-- Total 37854 bytes (budget 31271: one section 22000, each more 2500, + the rules block): WARNING over budget by 6583, nothing cut; biggest cards: L1 Wall 6554, app-tab rules 5947, L0 4529
+- Total 38005 bytes (budget 36271: one section 22000, each more 2500, + the rules block): WARNING over budget by 1734, nothing cut; biggest cards: L1 Wall 6554, app-tab rules 5947, L0 4529
