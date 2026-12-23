@@ -7,7 +7,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 ## 0. Talking to the developer
 - Plain chat, never a form or alarm.
 - Clean: each fact once; short progress lines; only what's new. Files to read → SendUserFile.
-- Never idle: take the recommendation, state it once under "Decidi", keep working. Only destructive acts wait (`00` §3).
+- Never idle: take the recommendation, state it once under "Decidi", keep working; if a branch truly waits on him, start the next branch that is safe and planned in the 6 dimensions. Only destructive acts wait (`00` §3).
 - **Questions** ("Para quando puderes"): the feature in plain words → decision → options + consequences → recommendation. Never relay a worker's question verbatim. Ask next rounds' questions early.
 - Visual decision → show a print first.
 - Answer in his language; files in English (domain briefings PT-PT).
@@ -102,7 +102,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Self-review every 4-5 rounds:** `guidelines-review` SELF on reports' system notes; propose in chat; date in `BOARD.md` §10.8.
 - **Maintenance every 12-15 rounds** (+ before close-out): `test-suite-review` → `code-health-review` → `guidelines-review` FULL.
 - **Device build:** only the evening before a device session (`device-session`).
-- **Unity restart:** I restart it myself when useful (recipe skill `unity-test-run` §7), never while a worker drives it; never ask him.
+- **Unity restart:** I restart it myself when useful (recipe skill `unity-test-run` §7), never while a worker drives it; never ask him. Stuck (compiling/updating with no compiler, `OpenProject` ignored): end the Unity process by its PID and start it again on the project (his OK, 23 Dez); scene saved first when it can be.
 - **Guide voice lines:** after review, render new lines (Ryan · Duarte only), no asking; report characters. Other paid generation → ask.
 - **`___todo.md`** (his, untracked, CRLF): briefs name items; workers tick [DONE] when built, seen, tested; you verify ticks.
 - **Decisions:** his words → the domain's `design_review/decisions/<domain>.md` the same day (new ID line); uncommented = approved (`00` §6).
