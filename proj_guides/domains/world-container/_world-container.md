@@ -314,6 +314,11 @@ Numeração: o nó «In the world» é hoje **1.2.8** (o §4 e as MD velhas dize
 ## 19. v2 · rondas por ordem (motor primeiro; cada uma ≤ 6 linhas de aceitação)
 Plano completo (mapa do kit, mapa dos esqueletos, 6 dimensões por ronda): `TestEvidence/rounds/U-WC2-REPLAN/plan.md` (U-WC2-REPLAN, 22 Dez). Regra: só peças e tokens do kit que existem (opções novas em peças existentes, nenhuma peça nova); o aspeto escolhe-se na U-WC2-7. Cada cliente faz uma só chamada (`group.Open`, `group.Lay` ou o esqueleto do item em `PagePlace.World`); guarda de arquitetura contra posições/projeções/voos feitos fora do contentor.
 
+**Regra dele (23 Dez) para todas as rondas do contentor, do motor aos clientes:**
+- **As 6 dimensões em cada ronda:** design (só peças e tokens do kit; opções novas em peças existentes) · código (no esqueleto do contentor, nunca no cliente) · Editor (linha na 1.2.8 com ▶) · dados · definições · navegação. O plano de cada ronda diz, para cada uma, «vem do esqueleto», «feito aqui» ou «não se aplica, porquê».
+- **Demo antes do cliente:** cada ronda acaba com o seu estado no palco de demo (`WorldStatesDemo`, ▶ da 1.2.8), com prints nos 4 looks. A pele (U-WC2-7) escolhe-se só nessas páginas de demo, em folhas de opções.
+- **Propagar aos clientes (9+):** cada cliente faz uma só chamada (`group.Open`, `group.Lay` ou o esqueleto do item em `PagePlace.World`) e entrega dados; não tem código de pôr, encaixar, voar ou guiar. Prova por cliente: a guarda de arquitetura verde, a sua lista na baseline encolhe para zero, e prints do cliente iguais à demo. Falta alguma coisa ao cliente → acrescenta-se ao esqueleto e à demo primeiro, nunca no cliente.
+
 | # | Ronda | Faz (design · código · Editor · dados · settings · navegação) | Aceitação (resumo) | Depende de |
 |---|---|---|---|---|
 | 1 | U-WC2-STUDY ✓ (760110f) · 1b U-WC2-STUDY2 ✓ (29bccc9) · U-WC2-REPLAN ✓ | maquetas e comentários (§20, §20b); este plano | folhas aceites | — |
