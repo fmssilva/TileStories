@@ -1,8 +1,8 @@
 # U-WC2-8QA · world container · real-touch check of handling a piece, edge cases
 Size: M
-Stage: plan
+Stage: build
 Base: e5866c0
-Paths: TileStories/Assets/Framework/Wall/Tests/PlayMode/*; fixes only in TileStories/Assets/Framework/Wall/Runtime/{Rules/World,Panel/World}/* and Wall/Editor/WorldRows.cs; TestEvidence/rounds/U-WC2-8QA/; proj_guides/domains/world-container/_world-container.md (§19 notes)
+Paths: TileStories/Assets/Framework/Wall/Tests/PlayMode/*; fixes only in TileStories/Assets/Framework/Wall/Runtime/{Rules/World,Panel/World}/* and Wall/Editor/WorldRows.cs, Wall/Runtime/Data/WorldData.cs (only if a default moves), Wall/Tests/EditMode/{PieceTransformRuleTests,HandlingEditorTests}.cs, PoiEditor/EditorIndex.json (Turn speed unit); TestEvidence/rounds/U-WC2-8QA/; proj_guides/domains/world-container/_world-container.md (§19 notes)
 Model: Opus, medium
 
 Goal: every way a visitor handles a piece (move, pinch, tilt, twist, 3-axis arrows, depth, snap, reset) is proven with real simulated fingers in edge cases, and anything that feels wrong is fixed in the container skeleton, not in a client.
@@ -15,6 +15,9 @@ Look: `world-container/_world-container.md` §20e, §20f; state: decided behavio
 - Mockups: wc2d m1–m12 (`proj_guides/_4.2_TileStories_Lab/lab_src/design_review/` or the review page wc2d/) for intended behaviour only.
 - Owners: `PieceGestures`, `PieceTransformRule`, `WorldPiece`, `PieceGizmoView`; Editor 1.2.8 › Handling; data `app/world.json › handling`.
 - Restrictions: real touches through the Input System test fixture (unity-playmode-fixture skill), no calling handlers directly; print walk is one `[Explicit("print walk")]` test run by name (U-TEST-SPEED rule); compile with tools/compile.py first.
+
+## Go (Architect, 24 Dez)
+Plan in the progress file accepted. Q1 yes (paths above) · Q2 yes, rerun PieceHandlingSceneTests + PieceTransformRuleTests · Q3 tilt in degrees per finger cm · Q4 twist magnet at 0° only (§19 R2); note 90° as an open item · speeds proof path = speeds.txt. Each defect D1–D4 is fixed only after its case fails first.
 
 ## Plan stage asks
 List the cases (at least those below), the fixture/helpers you reuse, how you measure speeds, and which values become Editor-tunable. Then wait for the go.
