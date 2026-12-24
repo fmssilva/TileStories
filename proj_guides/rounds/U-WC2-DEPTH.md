@@ -2,7 +2,7 @@
 Size: S
 Stage: build
 Base: 7963410
-Paths: TileStories/Assets/Framework/Wall/Runtime/Rules/World/*; TileStories/Assets/Framework/Wall/Runtime/Panel/World/*; TileStories/Assets/Framework/Wall/Runtime/Markers/*; TileStories/Assets/Framework/Wall/Runtime/FlatWall/*; TileStories/Assets/Framework/Wall/Runtime/Lines/*; TileStories/Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs; TileStories/Assets/Framework/Wall/Editor/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; proj_guides/domains/world-container/*; proj_guides/domains/app-tab/_app-tab.md; proj_guides/domains/app-tab/kit.md; TestEvidence/rounds/U-WC2-DEPTH/*
+Paths: TileStories/Assets/Framework/Wall/Runtime/Rules/World/*; TileStories/Assets/Framework/Wall/Runtime/Panel/World/*; TileStories/Assets/Framework/Wall/Runtime/Markers/*; TileStories/Assets/Framework/Wall/Runtime/FlatWall/*; TileStories/Assets/Framework/Wall/Runtime/Lines/*; TileStories/Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs; TileStories/Assets/Framework/Wall/Editor/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; proj_guides/domains/world-container/*; proj_guides/domains/app-tab/_app-tab.md; proj_guides/domains/app-tab/kit.md; TestEvidence/rounds/U-WC2-DEPTH/*; TileStories/Assets/Framework/Wall/Runtime/Session/WallSession.cs; TileStories/Assets/Framework/Wall/Runtime/Data/*; TileStories/Assets/Apps/Panorama/Tests/PlayMode/PanoramaDevSceneTests.cs
 Model: Opus, medium
 
 Goal: world things sort by their real distance from the wall, so a marker 5 cm in front of the wall is under a piece floating 10 cm in front, from any viewing angle; fixed bands only where depth ties or lies. Spec: `TestEvidence/rounds/U-WC2-STUDY5/study.md` part A and `A1.png`/`A3.png`; decisions `_world-container.md` §20g (STUDY5 A, recommendations followed until he answers).
@@ -19,10 +19,10 @@ Out: the gallery arrangement (8f2), piece size (8f2), helpers.
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | Panorama prints: markers under floating pieces head-on and at 45°, snapped piece over its markers, pushed-back piece under them; 4 looks + flat wall | img: TestEvidence/rounds/U-WC2-DEPTH/depth.jpg | as A1.png | open |
-| 2 | code | order from distance; bands only for the exceptions | test: WorldDepthGuardTests | green | open |
-| 3 | code | real scene: draw order follows depth from two angles | test: DrawOrderFollowsDepth | green | open |
-| 4 | editor | Marker class «In front of the wall» (5 cm) + read-only «World layers» on 1.2.8 | test: WorldDepthGuardTests | rows present, one owner | open |
+| 1 | design | Panorama prints: markers under floating pieces head-on and at 45°, snapped piece over its markers, pushed-back piece under them; 4 looks + flat wall | img: TestEvidence/rounds/U-WC2-DEPTH/depth.jpg | as A1.png | open: missing TestEvidence/rounds/U-WC2-DEPTH/depth.jpg |
+| 2 | code | order from distance; bands only for the exceptions | test: WorldDepthGuardTests | green | open: no results newer than the code in TestEvidence/rounds/U-WC2-DEPTH |
+| 3 | code | real scene: draw order follows depth from two angles | test: DrawOrderFollowsDepth | green | open: no results newer than the code in TestEvidence/rounds/U-WC2-DEPTH |
+| 4 | editor | Marker class «In front of the wall» (5 cm) + read-only «World layers» on 1.2.8 | test: WorldDepthGuardTests | rows present, one owner | open: no results newer than the code in TestEvidence/rounds/U-WC2-DEPTH |
 | 5 | data | the marker lift is a class value with a 5 cm default; nothing per wall needed | n/a: default in the class row, no wall data | n/a: default in the class row, no wall data | done |
 | 6 | settings | n/a: no visitor choice | n/a: no visitor choice | n/a: no visitor choice | done |
 | 7 | navigation | n/a: same page state | n/a: same page state | n/a: same page state | done |
