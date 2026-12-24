@@ -376,6 +376,8 @@ Este é o plano único: junta §11-§18, §20-§20e (o mais novo ganha) e as rec
 - Demo: estado **Follow** (o Mock roda o telemóvel) e **Stay**.
 - Aceitação: histerese 50/60 (EditMode) · Stay não segue · peça mexida não segue · Lowered congela · parede plana: pan para fora segue igual · prints.
 
+- **Plano aceite 24 Dez (ronda `rounds/U-WC2-8c.md`):** peça ativa = a última pousada ou tocada (as outras fazem Stay) · Lowered = `LookAwayRule` no pitch da câmara (45° durante 1,5 s), que a 8e reutiliza · `wall.pointers` esconde chevron e brilho · uma peça mexida fica onde foi posta em todos os modos (corrige a falha da 8g) · `hold «stay»` no Editor também põe as visitas em Stay; o Stay de um preset de Jogos/Compose ganha sempre · sem token novo (`--ts-cmp-placing-rest-share` já existe).
+
 **R5 · U-WC2-8f · várias peças: arranjo (M) · depois da 8c**
 - Faz: `WorldArrangeRule` (puro, em pontos da área livre, qualquer aparelho e orientação): cada peça nova ~10 cm à frente da anterior (paralaxe ao andar), tapa ~10 % dela, a mais nova por cima e levantada; grelha que se adapta (colunas × linhas que dão a maior peça: telemóvel ao alto 2 colunas, deitado 3 em linha, tablet 2×2 / 3+1); sem espaço a sobreposição cresce até 50 %, depois a mais antiga volta à doca (orçamento ≤ 3 Float). Uma encaixada é a âncora: as que flutuam arranjam-se à volta e podem tapar ≤ 10 % das suas bordas. O painel do cartão/On tap evita a peça pousada (`WorldSpotRule` recebe-a como obstáculo). Sai a escada `FloatSlot`/`RestScales`.
 - Design: aspeto de repouso existente; as mais antigas com a barra `Folded`.
