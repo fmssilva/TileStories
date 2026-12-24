@@ -23,3 +23,5 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 
 ## MD-L5 (14 dez)
 - DC-331 = (a) termos de kind `interest` (escolha provisória do Arquiteto, DC-332; o dev revê às 10:00): escrito na parte 2 do `U-DC29_go.md`; se mudar, a parte 2 refaz só o passo 1.
+
+- **From U-WC2-MARK review (24 Dec):** `CardOnWallView.cs:64` still has its own sortingOrder loop over `OnTapHost.SortingOrder`. Drop it in the card round; `WallPanelView.Stack` (via `WorldStackRule`) is the only owner of world draw orders.
