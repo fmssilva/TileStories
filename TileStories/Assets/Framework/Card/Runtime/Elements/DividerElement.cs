@@ -1,59 +1,25 @@
+// The Divider element: the kit's TsDivider between two parts of a page.
+// Its Separator choice names the form (old Line / Tile Ornament rows read as track / symbol); the block family's colour inks it.
 using UnityEngine.UIElements;
 using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The divider element (_3.3 R14.2, the prototype's azulejo divider): a pause between two parts of the page -- a thin full-width line, or
-    // a small tile ornament (a vector: "azulejo") in the block family's colour between two hairlines. Nothing to read.
-    public sealed class DividerElement : VisualElement, IElementComponent
+    public sealed class DividerElement : IElementComponent
     {
-        public VisualElement Root => this;
-        public VisualElement LeadingLine { get; }
-        public TsIcon Ornament { get; }
-        public VisualElement TrailingLine { get; }
+        public TsDivider Line { get; } = new() { name = "ts-el-divider-line" };
+        public VisualElement Root => Line;
+        public string Form => Line.Form;
 
-        private readonly NavTint _tint;
-
-        public DividerElement()
-        {
-            ElementStyle.Init(this, BuiltInElements.Divider);
-            pickingMode = PickingMode.Ignore;
-            LeadingLine = Line("ts-el-divider-line-a");
-            Ornament = CardIconKeys.Glyph("azulejo");
-            Ornament.name = "ts-el-divider-ornament";
-            Ornament.AddToClassList("ts-el-divider__ornament");
-            TrailingLine = Line("ts-el-divider-line-b");
-            Add(LeadingLine);
-            Add(Ornament);
-            Add(TrailingLine);
-            _tint = new NavTint(this);
-        }
-
-        // Whether the bound row draws the tile ornament
-        public bool ShowsOrnament { get; private set; }
+        public DividerElement() => ElementStyle.Init(Line, BuiltInElements.Divider);
 
         public void Bind(ElementRow row, ElementBindContext context)
         {
-            ElementStyle.Apply(this, row, context);
-            ShowsOrnament = context.StyleOf(BuiltInElements.OrnamentStyle, row) == BuiltInElements.OrnamentAzulejo;
-            Ornament.style.display = ShowsOrnament ? DisplayStyle.Flex : DisplayStyle.None;
-            TrailingLine.style.display = ShowsOrnament ? DisplayStyle.Flex : DisplayStyle.None;
-            _tint.Clear();
-            Ornament.style.color = StyleKeyword.Null;
-            if (ShowsOrnament) _tint.Ink(Ornament, context.FamilyToken);
+            ElementStyle.Apply(Line, row, context);
+            Line.Form = DividerNameRule.Element(context.StyleOf(BuiltInElements.SeparatorStyle, row));
+            Line.Ink = context.FamilyToken;
         }
 
-        public void Unbind()
-        {
-            _tint.Clear();
-            Ornament.style.color = StyleKeyword.Null;
-        }
-
-        private static VisualElement Line(string name)
-        {
-            var line = new VisualElement { name = name, pickingMode = PickingMode.Ignore };
-            line.AddToClassList("ts-el-divider__line");
-            return line;
-        }
+        public void Unbind() => Line.Ink = null;
     }
 }

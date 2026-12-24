@@ -215,7 +215,7 @@ namespace TileStories.Services
                 _filtersBand = new VisualElement { name = "ts-topbar-filters-band" };
                 _filtersBand.AddToClassList(FiltersBandClass);
                 _filtersBox.Add(_filtersBand);
-                FiltersLine = new TsDivider(TsDivider.Light) { name = "ts-topbar-filters-line" };
+                FiltersLine = new TsDivider(TsDivider.Light) { name = "ts-topbar-filters-line", Fine = true };
                 FiltersLine.AddToClassList(FiltersLineClass);
                 _filtersBox.Add(FiltersLine);
                 Add(_filtersBox);

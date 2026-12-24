@@ -66,11 +66,28 @@ KIT-FIX (19 Dec): os valores das palavras do developer nesse dia (forma do pince
 | `--ts-halo-state-pool-alpha` | 2 | halo de estado: opacidade da poça | `0.55` | `0.55` | `0.55` | `0.55` |
 | `--ts-divider` | 2 | divisória (linha do tempo, régua): cor = tinta 2 a 30 % | `rgba(61,54,45,.30)` | `rgba(217,209,195,.30)` | `rgba(61,54,45,.30)` | `rgba(220,214,245,.30)` |
 | `--ts-divider-width` | 2 | divisória: espessura | `2px` | `2px` | `2px` | `2px` |
-| `--ts-line-light` | 2 | linha de luz entre a barra de topo e os filtros (U-KIT-TOPBAR; opção A, a fina, escolhida 23 Dez): a linha | `rgba(61,54,45,.21)` | `rgba(255,255,255,.27)` | `rgba(61,54,45,.21)` | `rgba(214,226,255,.30)` |
-| `--ts-line-light-glow` | 2 | linha de luz: o brilho à volta | `rgba(255,255,255,.54)` | `rgba(255,255,255,.108)` | `rgba(255,255,255,.54)` | `rgba(214,226,255,.12)` |
+| `--ts-line-light` | 2 | linha de luz (separador nível 2, `TsDivider light`; a linha por omissão entre barras, opção B, U-KIT-SEP-1; alfas medidos no 2b de separators.jpg e compensados para a mistura linear do Unity): a linha | `rgba(61,54,45,.55)` | `rgba(255,255,255,.25)` | `rgba(61,54,45,.55)` | `rgba(214,226,255,.28)` |
+| `--ts-line-light-glow` | 2 | linha de luz: o brilho à volta | `rgba(255,255,255,.90)` | `rgba(255,255,255,.045)` | `rgba(255,255,255,.90)` | `rgba(214,226,255,.05)` |
 | `--ts-line-light-width` | 2 | linha de luz: espessura da linha | `1px` | `1px` | `1px` | `1px` |
-| `--ts-line-light-glow-width` | 2 | linha de luz: altura do brilho | `6px` | `6px` | `6px` | `6px` |
+| `--ts-line-light-glow-width` | 2 | linha de luz: altura do brilho | `10px` | `10px` | `10px` | `10px` |
 | `--ts-line-light-fade` | 2 | linha de luz: forte ao centro, some nas pontas (posição, opacidade) | `0 0, 0.5 1, 1 0` | `0 0, 0.5 1, 1 0` | `0 0, 0.5 1, 1 0` | `0 0, 0.5 1, 1 0` |
+| `--ts-line-light-fine` | 2 | linha de luz fina (`Fine`; a costura da barra de topo com filtros, opção A escolhida 23 Dez, U-KIT-TOPBAR): a linha | `rgba(61,54,45,.21)` | `rgba(255,255,255,.27)` | `rgba(61,54,45,.21)` | `rgba(214,226,255,.30)` |
+| `--ts-line-light-fine-glow` | 2 | linha de luz fina: o brilho | `rgba(255,255,255,.54)` | `rgba(255,255,255,.108)` | `rgba(255,255,255,.54)` | `rgba(214,226,255,.12)` |
+| `--ts-line-light-fine-glow-width` | 2 | linha de luz fina: altura do brilho | `6px` | `6px` | `6px` | `6px` |
+| `--ts-line-symbol-size` | 2 | separador nível 3 (linha com símbolo, 3a): tamanho do símbolo ao centro | `20px` | `20px` | `20px` | `20px` |
+| `--ts-line-symbol-gap` | 2 | linha com símbolo: espaço entre o símbolo e cada braço | `10px` | `10px` | `10px` | `10px` |
+| `--ts-line-symbol-arm-width` | 2 | linha com símbolo: espessura dos braços | `1px` | `1px` | `1px` | `1px` |
+| `--ts-line-symbol-arm-alpha` | 2 | linha com símbolo: opacidade dos braços (na cor da família) | `0.6` | `0.6` | `0.6` | `0.6` |
+| `--ts-line-tiles-size` | 2 | separador nível 4 (linha de azulejos, 4a): lado de cada azulejo | `22px` | `22px` | `22px` | `22px` |
+| `--ts-line-tiles-joint` | 2 | linha de azulejos: junta entre azulejos | `1px` | `1px` | `1px` | `1px` |
+| `--ts-line-tiles-strip` | 2 | linha de azulejos com imagem própria (Divider Image do cartão): altura da faixa | `24px` | `24px` | `24px` | `24px` |
+| `--ts-line-tiles-reveal-time` | 2 | linha de azulejos: segundos do revelar quando ninguém dá o scroll (demo, elemento) | `1.2` | `1.2` | `1.2` | `1.2` |
+| `--ts-line-tiles-drift-speed` | 2 | linha de azulejos: deriva (só mosaico e imagem), pontos por segundo | `10` | `10` | `10` | `10` |
+| `--ts-line-flourish-height` | 2 | separador nível 5 (linha importante, volutas + azulejo, 5a): altura | `34px` | `34px` | `34px` | `34px` |
+| `--ts-line-flourish-stroke` | 2 | linha importante: espessura do traço | `1.6px` | `1.6px` | `1.6px` | `1.6px` |
+| `--ts-line-flourish-symbol` | 2 | linha importante: tamanho do símbolo ao centro | `20px` | `20px` | `20px` | `20px` |
+| `--ts-line-flourish-wobble` | 2 | linha importante: tremor do traço à mão (Playful), em pontos | `0` | `0` | `0.8` | `0.8` |
+| `--ts-line-flourish-draw-time` | 2 | linha importante: segundos do desenhar-se ao entrar | `1.6` | `1.6` | `1.6` | `1.6` |
 | `--ts-line-dash` | 2 | linha tracejada sobre uma imagem (arco da demo) | `rgba(255,255,255,.92)` | `rgba(255,255,255,.92)` | `rgba(255,255,255,.92)` | `rgba(255,255,255,.92)` |
 | `--ts-hand-ink` | 2 | pincel: tinta | — | — | `rgb(27,20,70)` | `rgb(255,248,236)` |
 | `--ts-hand-ink-fine` | 2 | pincel: tinta fina (n3, afundado, disco leve) | — | — | `rgba(27,20,70,.35)` | `rgba(214,226,255,.45)` |
@@ -135,6 +152,11 @@ Cada parte de uma barra ou linha escolhe uma superfície do nível 1 (com as lin
 
 | Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
 |---|---|---|---|---|---|---|
+| `--ts-cmp-divider-symbol` | 4 | separadores (U-KIT-SEP-1): o símbolo dos níveis 3 e 5 (um nome de `TsIcons.Symbols`) | `azulejo` | `azulejo` | `azulejo` | `azulejo` |
+| `--ts-cmp-divider-arms` | 4 | separadores: os braços do nível 3 (`fade` esvanecem nas pontas, 3a · `solid`) | `fade` | `fade` | `fade` | `fade` |
+| `--ts-cmp-divider-pattern` | 4 | separadores: o padrão do nível 4 (`tile-row` 4a · `mosaic` 4d · `mosaic-fine` 4c) | `tile-row` | `tile-row` | `tile-row` | `tile-row` |
+| `--ts-cmp-divider-tiles-motion` | 4 | separadores: o movimento do nível 4 (`reveal` com o scroll · `still` · `drift`, só no mosaico) | `reveal` | `reveal` | `reveal` | `reveal` |
+| `--ts-cmp-divider-flourish-motion` | 4 | separadores: o movimento do nível 5 (`draw` desenha-se ao entrar · `still`) | `draw` | `draw` | `draw` | `draw` |
 | `--ts-cmp-navbar-body` | 4 | corpo das barras de navegação (principal e do cartão), ao longo do berço | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-filters-body` | 4 | painel de filtros: corpo («— Media») | `raised n1` | `raised n1` | `raised n1` | `raised n1` |
 | `--ts-cmp-filters-inner` | 4 | painel de filtros: caixa de dentro (segmentado, tipos, períodos, ordem); no escuro um plano sobre o vidro preto da base, que fica à vista (KIT-FIX) | `raised auto` | `flat` | `raised auto` | `flat` |

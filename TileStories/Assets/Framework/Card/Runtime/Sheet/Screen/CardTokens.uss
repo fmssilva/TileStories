@@ -1,4 +1,5 @@
-/* The POI Detail Card's OWN tokens (_3.3 R12.2, T3): its sizes -- the sheet's layout, every block's and navigation element's
+﻿/* The POI Detail Card's own tokens: sizes and numbers C# reads.
+   The POI Detail Card's OWN tokens (_3.3 R12.2, T3): its sizes -- the sheet's layout, every block's and navigation element's
    measures -- and the plain numbers C# reads from the card's root (--ts-sheet-top-gap, --ts-hero-min-height,
    --ts-track-peek, --ts-float-gap). They sit on the card's roots (.ts-card) because a custom property
    is only in the customStyle of the element that DECLARES it (_3.3 R8 S1).
@@ -99,7 +100,7 @@
     --ts-nav-float-top: 54px;
     /* OPEN sections (_3.3 P3, v6's Sections): the side gutter (and minus it: a picture's bleed to the screen's edges), the section's top over its
        eyebrow (the first's a little less), its foot, the space over a block after the first, the eyebrow and its 28 x 3 rule,
-       the start's tiles (24 with 1 pt joints, top corners 24) and wave, the gap a drawn start keeps under a divider, the ornament's tile and lines */
+       the start's tiles (24 with 1 pt joints, top corners 24) and wave, the gap a drawn start keeps under a divider (the divider itself: TsDivider) */
     --ts-open-gutter: 24px;
     --ts-open-bleed: -24px;
     --ts-open-section-top: 48px;
@@ -110,8 +111,6 @@
     --ts-open-tile-radius: 24px;
     --ts-open-wave: 30px;
     --ts-open-divider-gap: 40px;
-    --ts-open-ornament-tile: 22px;
-    --ts-open-ornament-line: 72px;
     /* The Navigation bar on the card (v5): its height and raised disc over the theme's (the rest: the theme's --ts-navbar-*) */
     --ts-navbar-height: 62;
     --ts-navbar-disc-raised: 40;

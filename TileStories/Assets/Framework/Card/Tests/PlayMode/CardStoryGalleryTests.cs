@@ -1,3 +1,6 @@
+// The story on the real gallery card: every text and element style.
+// Fed CardGalleryDefinitions.Story (_3.3 S2a): each element's options drawn as chosen (the Divider as its TsDivider form), inside
+// the phone frame, every word at 7:1 on the render.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -16,14 +19,6 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // Phase A of the story (_3.3 S2a) on the real gallery card (Assets/Dev/CardGallery), fed CardGalleryDefinitions.Story: every text and
-    // structure element x every style option x light / dark on its PAGE (opened by a real tap on its preview) -- inside the 390 pt frame,
-    // >= 7:1 on the RENDER, each option drawing what it says (the tone's token colour, sizes in order, the alignment, the drop cap's lines,
-    // the numbers, the ornament, the spacer's heights); the PREVIEW capped at --ts-preview-max of the card's full height with the fade and
-    // the Open Row (a whole touch target, its words and minutes from their sources), a short story whole; the Open Row's plain / nudge /
-    // shine as frame sequences with the brightest frame's ratio; a Custom preview. Every render is judged with the rows' motion settled
-    // (ElementMotion.Finish: a reveal starts transparent); the media elements and the motion are CardStoryMediaGalleryTests'. Renders in
-    // TestEvidence/Card/Story/.
     [Category("Card")]
     public class CardStoryGalleryTests
     {
@@ -64,9 +59,6 @@ namespace TileStories.Tests
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
         }
 
-        // ---------------- helpers ----------------
-
-        // Show a story entry at the full stop in `mode` and hand back its card view (the preview)
         private IEnumerator ShowStory(string content, string mode, System.Action<ComposedBlockView> got)
         {
             ThemeController.SetMode(mode);
@@ -81,7 +73,6 @@ namespace TileStories.Tests
             got(composed);
         }
 
-        // A REAL tap on the preview's centre opens the page in the full view: the second view, bound as the page
         private IEnumerator OpenPage(ComposedBlockView preview, System.Action<ComposedBlockView> got)
         {
             yield return CardTestInput.TapInReach(_harness.Sheet, preview.Preview);
@@ -119,7 +110,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Mathf.Abs(expected.r - actual.r) < 0.01f && Mathf.Abs(expected.g - actual.g) < 0.01f && Mathf.Abs(expected.b - actual.b) < 0.01f,
                 what + ": expected " + (Color32)expected + " but was " + (Color32)actual);
 
-        // The part of a component whose colour the TONE sets (the words of a text; the box's title; the quote's mark)
         private static VisualElement ToneTarget(IElementComponent component) => component switch
         {
             LineElement line => line.Text,
@@ -130,7 +120,6 @@ namespace TileStories.Tests
             _ => null,
         };
 
-        // The words whose size the SIZE sets
         private static VisualElement SizeTarget(IElementComponent component) => component switch
         {
             LineElement line => line.Text,
@@ -140,8 +129,6 @@ namespace TileStories.Tests
             PullQuoteElement quote => quote.Quote.Paragraphs[0],
             _ => null,
         };
-
-        // ---------------- every element x every option x both modes, on the page ----------------
 
         [Ignore("redesign: every story element x option x mode on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
@@ -169,7 +156,6 @@ namespace TileStories.Tests
                 scroll.ScrollTo(component.Root);
                 yield return CardTestInput.Settle(0.12f);
 
-                // - every option is a class, and the class draws what it says
                 string option = sheetRows[i].Option, value = sheetRows[i].Value;
                 foreach (var style in element.StyleFields ?? new BlockFieldDefinition[0])
                 {
@@ -181,7 +167,6 @@ namespace TileStories.Tests
                 if (toneTarget != null && (option == BuiltInElements.ToneStyle || option == ""))
                 {
                     string tone = option == BuiltInElements.ToneStyle ? value : element.Field(BuiltInElements.ToneStyle)?.ChoiceDefault;
-                    // - the gallery's story is an About block: its family colour; a quote's neutral mark is the line colour, never ink
                     string token = tone switch
                     {
                         BuiltInElements.ToneFamily => "--ts-family-about",
@@ -225,14 +210,12 @@ namespace TileStories.Tests
                 }
                 if (component is DividerElement divider)
                 {
-                    bool ornament = option == BuiltInElements.OrnamentStyle && value == BuiltInElements.OrnamentAzulejo;
-                    Assert.AreEqual(ornament, divider.ShowsOrnament, what);
-                    Assert.AreEqual(ornament ? DisplayStyle.Flex : DisplayStyle.None, divider.Ornament.resolvedStyle.display, what + ": the ornament");
-                    if (ornament) AssertColour(Token(divider, "--ts-family-about"), divider.Ornament.resolvedStyle.color, what + ": the ornament in the family colour");
-                    Assert.Greater(divider.LeadingLine.layout.width, 0f, what + ": its line is drawn");
+                    string form = option == BuiltInElements.SeparatorStyle ? DividerNameRule.Element(value) : TsDivider.Track;
+                    Assert.AreEqual(form, divider.Form, what + ": the kit's line in that form");
+                    Assert.AreEqual(Token(divider.Line, "--ts-family-about"), Token(divider.Line, divider.Line.Ink), what + ": in the family colour");
+                    Assert.Greater(divider.Line.layout.width, 0f, what + ": its line is drawn");
                 }
 
-                // - fit: inside the phone frame and the page's own width; then the render, >= 7:1 for every word
                 var labels = component.Root.Query<Label>().ToList().Where(l => !string.IsNullOrEmpty(l.text) && CardTestInput.IsShown(l, component.Root)).ToList();
                 yield return Capture(content + "_" + mode + "_" + i, shot =>
                 {
@@ -243,12 +226,9 @@ namespace TileStories.Tests
                         Assert.GreaterOrEqual(label.worldBound.xMin, frame.xMin - 0.5f, what + " '" + label.text + "' starts inside the 390 pt frame");
                         Assert.LessOrEqual(label.worldBound.xMax, frame.xMax + 0.5f, what + " '" + label.text + "' ends inside it");
                         Assert.LessOrEqual(label.worldBound.xMax, page.Page.worldBound.xMax + 0.5f, what + ": inside the page");
-                        // - and inside what the full view SHOWS: a page wider than its scroll's viewport is clipped at the sides
                         Assert.GreaterOrEqual(label.worldBound.xMin, visible.xMin - 0.5f, what + " '" + Short(label.text) + "' starts inside the full view's visible page (" + visible + ")");
                         Assert.LessOrEqual(label.worldBound.xMax, visible.xMax + 0.5f, what + " '" + Short(label.text) + "' ends inside it");
                         if (!visible.Contains(label.worldBound.center)) continue;
-                        // - a drop cap's letter is drawn deeper than its two-line box by design (the lines beside it set the row): its ground
-                        //   is read above, before and after it, never under it, where the letter itself is
                         var judged = visible;
                         if (label.ClassListContains("card-text__dropcap")) judged.yMax = label.worldBound.yMax;
                         var (ratio, at) = CardGalleryChecks.WordsOnRender(shot, label, judged);
@@ -267,7 +247,6 @@ namespace TileStories.Tests
 
         private static string Short(string text) => text.Length <= 24 ? text : text.Substring(0, 24);
 
-        // Two translations equal within half a panel unit (the layout's own rounding)
         private sealed class FloatTolerance : System.Collections.IComparer
         {
             private readonly float _tolerance;
@@ -275,9 +254,6 @@ namespace TileStories.Tests
             public int Compare(object x, object y) => Mathf.Abs((float)x - (float)y) <= _tolerance ? 0 : 1;
         }
 
-        // ---------------- the preview ----------------
-
-        // The words the Open Row must say for an entry: the kind's words and the block's minutes, joined as the card's texts say
         private string ExpectedOpenRowWords(CardGalleryDefinitions.Entry entry)
         {
             var poi = CardGalleryDefinitions.Poi(entry);
@@ -289,9 +265,6 @@ namespace TileStories.Tests
             return string.Format(strings.Get(CardStrings.Keys.OpenRowMeta), strings.Get(CardStrings.Keys.OpenRowStory), time);
         }
 
-        // The magazine is taller than the cap: its rows are cut at --ts-preview-max of the card's full height (the measured full stop) with
-        // the fade over the cut, the Open Row last -- a whole touch target saying the kind's words and the counted minutes, >= 7:1 on the
-        // render; Automatic draws the Page's picture, eyebrow, title and lede, every text at its smallest size
         [UnityTest]
         public IEnumerator ATallPreview_IsCappedAtHalfTheCard_CutWithAFade_ThenTheOpenRow_InBothModes([Values("light", "dark")] string mode)
         {
@@ -320,13 +293,10 @@ namespace TileStories.Tests
                 Assert.GreaterOrEqual(ratio, UIAccessibility.MinRatioEnhancedText, mode + ": the Open Row's words on the render, at " + at);
             });
 
-            // - the magazine (the prototype's shape): Automatic draws the Page's picture, its eyebrow + title, its first text, every text at
-            //   its smallest size; it is cut exactly when its rows are taller than the room above the Open Row
             yield return ShowStory(CardGalleryDefinitions.StoryMagazine, mode, v => preview = v);
             CollectionAssert.AreEqual(new[] { BuiltInElements.Picture, BuiltInElements.Eyebrow, BuiltInElements.Title, BuiltInElements.Lede },
                 preview.Shown.Select(s => s.Content.Kind), "Automatic: the Page's picture, its eyebrow + title, its first text");
             Assert.IsInstanceOf<PictureElement>(preview.Shown[0].Component, "the picture drawn by its component");
-            // - the review fix (S2b): no slot heading over a composed block -- its own title is its heading
             var heading = _harness.Sheet.Stack.HeadingOf(preview);
             Assert.IsTrue(heading.ClassListContains(BlockStackView.OwnTitleClass) && heading.resolvedStyle.display == DisplayStyle.None,
                 "no slot heading above the story's own title");
@@ -338,7 +308,6 @@ namespace TileStories.Tests
             yield return Capture("magazine_preview_" + mode, null);
         }
 
-        // A story shorter than the cap shows whole: no cut, no fade -- the Open Row still says there is a page
         [UnityTest]
         public IEnumerator AShortStory_ShowsWhole_WithNoFade_AndItsOpenRow()
         {
@@ -352,8 +321,6 @@ namespace TileStories.Tests
             yield return Capture("short_preview_light", null);
         }
 
-        // A REAL tap on the preview opens the page in the full view: every Page row in order, no Open Row; Back returns to the card at the
-        // same stop and scroll, the preview still bound
         [UnityTest]
         public IEnumerator ARealTapOnThePreview_OpensThePage_EveryRowInOrder_AndBackReturnsToTheCard([Values("light", "dark")] string mode)
         {
@@ -384,9 +351,6 @@ namespace TileStories.Tests
             Assert.AreSame(preview, stack.BoundViews[1], "the card's preview stayed bound");
         }
 
-        // The Open Row's three emphases over the card's clock: plain never moves; nudge steps the chevron out NudgeFar and back, the words'
-        // colour fixed; shine also sweeps a light across the words -- every glyph's tint on every frame >= 7:1 on the block's surface, the
-        // brightest frame included (the frames saved for the eye); Reduce Motion draws shine as plain
         [Ignore("redesign: the Open Row's emphases as frame sequences on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator TheOpenRow_PlainNudgeShine_AsFrameSequences_TheBrightestFrameAtSevenToOne([Values("plain", "nudge", "shine")] string emphasis,
@@ -417,7 +381,6 @@ namespace TileStories.Tests
                     float ratio = UIAccessibility.ContrastRatio(tint, surface);
                     worst = Mathf.Min(worst, ratio);
                 }
-                // - the brightest frame: where the words' tints stray furthest from their own colour
                 float stray = row.LastGlyphTints.Length == 0 ? 0f : row.LastGlyphTints.Max(t => Mathf.Abs(((Color)t).grayscale - row.Words.resolvedStyle.color.grayscale));
                 if (stray > brightestStray) { brightestStray = stray; brightestFrame = f; }
                 yield return Capture("open_row_" + emphasis + "_" + mode + "_" + f.ToString("00"), null);
@@ -433,7 +396,6 @@ namespace TileStories.Tests
             }
             else
             {
-                // - the nudge runs on its own 2.6 s cycle: sampled at its own keyframes (0, the far step at 70 %, back at 80 %)
                 var steps = new List<float>();
                 foreach (float share in new[] { 0f, 0.7f, 0.8f })
                 {
@@ -450,7 +412,6 @@ namespace TileStories.Tests
             if (emphasis == ElementOptions.EmphasisShine) Assert.Greater(tints.Count, 3, "shine: the light changes the words' tints across the frames");
         }
 
-        // Reduce Motion (the wall's switch): a shining Open Row is drawn plain -- still chevron, one colour
         [UnityTest]
         public IEnumerator UnderReduceMotion_AShiningOpenRow_IsPlain()
         {
@@ -476,10 +437,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1, tints.Count, "the words keep one colour");
         }
 
-        // ---------------- Custom preview, reuse ----------------
-
-        // Custom: the listed rows -- an own row, a link to the Page's title drawn in the LINK's style (large, not the compact size), and a
-        // link whose Page row is gone, which draws nothing
         [UnityTest]
         public IEnumerator ACustomPreview_DrawsItsOwnRow_ALinkInItsOwnStyle_AndNothingForABrokenLink()
         {
@@ -494,7 +451,6 @@ namespace TileStories.Tests
             yield return Capture("custom_preview_light", null);
         }
 
-        // The components are pooled: showing the magazine again, and another story, makes no new component of a kind it already made
         [UnityTest]
         public IEnumerator ShowingTheStoryAgain_ReusesItsComponents()
         {

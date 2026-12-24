@@ -1,3 +1,6 @@
+// Detail Card > Sections on the real window (PoiEditorWindowHost).
+// Its rows are v6's in v6's order; every pick writes its row only, one Undo step; Divider Image shows under the Tile line;
+// Tint Depth is a real drag (_3.3 fourth round).
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -8,13 +11,10 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // Detail Card > Sections (_3.3 fourth round, v6's Tweaks "Sections") on the REAL window (PoiEditorWindowHost): its rows are v6's in v6's
-    // order, beside Card Container (right after it); drawing writes nothing (an old config, an out-of-range Intensity); each pick writes its
-    // row only, one undo step; Divider Image's row only under Divider = Image; Card Container's Blocks row; and an opened Bar Group's Section
-    // Style (the card's Start named in its blank) writes only that group's row
     [Category("PoiEditor")]
     public class CardSectionsEditorTabTests
     {
@@ -71,7 +71,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardOptions.SectionStartTiles, SectionStyleRule.Start(Card.sections), "v6's defaults: Tiles");
             Assert.AreEqual(CardOptions.BlocksOpen, Card.container.blocks, "Blocks Open");
 
-            // - an Intensity past the cap (v6's 0.30) is shown at the cap and never rewritten by a draw
             Pick(() => Card.sections.intensity = 0.3f);
             _window.SetWindowField("_hasUnsavedChanges", false);
             yield return Draw();
@@ -80,23 +79,21 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
-        public IEnumerator EveryPick_WritesItsRowOnly_OneUndoStep_AndDividerImageShowsUnderImage()
+        public IEnumerator EveryPick_WritesItsRowOnly_OneUndoStep_AndDividerImageShowsUnderTheTileLine()
         {
             Open("_showCardSections");
             yield return Draw();
             string before = JsonUtility.ToJson(Card.sections);
-            Pick(() => Card.sections.divider = CardOptions.SectionDividerImage);
+            Pick(() => Card.sections.divider = TsDivider.Tiles);
             yield return Draw();
-            CollectionAssert.Contains(Titles, "Divider Image", "Divider = Image shows the strip picture's row");
+            CollectionAssert.Contains(Titles, "Divider Image", "Divider = Tile line shows the strip picture's row");
             var picked = JsonUtility.FromJson<CardSectionSettings>(before);
-            picked.divider = CardOptions.SectionDividerImage;
+            picked.divider = TsDivider.Tiles;
             Assert.AreEqual(JsonUtility.ToJson(picked), JsonUtility.ToJson(Card.sections), "only Divider changed");
             yield return _window.PressUndo();
             Assert.AreEqual(before, JsonUtility.ToJson(Card.sections), "one real Ctrl+Z takes it back");
         }
 
-        // P3d: Tint Depth a slider right after Intensity -- a REAL drag along its track (press, moves, release in one editor tick) writes the
-        // depth the card reads, as ONE undo step; Replay right after Motion, only while the tiles turn (Reveal, Drift), a pick one undo step
         [UnityTest]
         public IEnumerator TintDepth_ARealDragWritesIt_OneUndoStep_AndReplayShowsOnlyWhereTheTilesTurn()
         {

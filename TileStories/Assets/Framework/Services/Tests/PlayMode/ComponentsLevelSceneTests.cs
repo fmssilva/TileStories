@@ -127,7 +127,7 @@ namespace TileStories.Tests
             var top = root.Q("level4").Q<TsTopBar>("top-filters");
             Assert.IsTrue(top != null && top.FiltersShown, "the page shows a top bar holding its filters");
             float tail = 0f, glow = 0f, under = 0f;
-            Assert.IsTrue(ThemeController.TryResolverFor(top, out var theme) && theme.TryPixels(TsTopBar.FiltersTail, out tail) && theme.TryPixels(TsDivider.LightGlowWidth, out glow) && theme.TryPixels(TsTopBar.Under, out under),
+            Assert.IsTrue(ThemeController.TryResolverFor(top, out var theme) && theme.TryPixels(TsTopBar.FiltersTail, out tail) && theme.TryPixels(TsDivider.FineGlowWidth, out glow) && theme.TryPixels(TsTopBar.Under, out under),
                 "the theme holds the filters' tail, the solid's reach under them and the light line's glow");
             Assert.AreEqual(top.Bar.layout.yMax, top.TopBand.layout.height, 0.6f, "the bar's own band stops at its row: its tail moves under the filters");
             Assert.AreEqual(top.Bar.worldBound.yMax, top.FiltersBox.worldBound.y, 0.6f, "the filters start where the row ends: no gap");

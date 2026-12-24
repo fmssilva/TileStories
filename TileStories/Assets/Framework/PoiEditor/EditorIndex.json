@@ -2496,11 +2496,11 @@
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "level 2: the outlines (normal, fine, CTA, chosen), the light line and the disc light, the CTA and state glows, the divider and the Playful brush",
+       "sub": "level 2: the outlines (normal, fine, CTA, chosen), the light line and the disc light, the CTA and state glows, the Playful brush; the Separators: five levels from a base line to an important line",
        "help": "Each surface wears its lines by its depth, tone and step: Premium an outline from light to shadow, Playful a hand-drawn brush; the light line on top, the glows on the call to action and on a notice. Its values live in the theme per style and mode; an edit here restyles every surface at once, the demo screen too.2.3).",
        "block": "U-CL-U2",
        "shown": "built",
-       "unity": "LineRule (outline, ring, brush, light, halo) on TsSurface + TsVolume, TsGlint, TsRoughFrame; theme level-2 tokens (valores.md)",
+       "unity": "LineRule (outline, ring, brush, light, halo) on TsSurface + TsVolume, TsGlint, TsRoughFrame; theme level-2 tokens (valores.md); TsDivider (Separators: track, light, symbol, tiles, flourish; --ts-line-* and --ts-cmp-divider-* picks)",
        "test": "LinesEditorNodeTests",
        "parts": [
         {
@@ -2508,6 +2508,13 @@
          "name": "Lines and light",
          "status": "decided",
          "block": "U-CL-U2",
+         "inline": true
+        },
+        {
+         "id": "ap:separators",
+         "name": "Separators",
+         "status": "decided",
+         "block": "U-KIT-SEP-1",
          "inline": true
         }
        ],
@@ -2641,38 +2648,6 @@
          }
         },
         {
-         "id": "app.design-system.lines.divider",
-         "name": "Divider",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:lines",
-         "help": "How visible the dividing line between rows (the time line, a ruler) is: its opacity over the page.",
-         "block": "U-CL-U2",
-         "mark": "new (round U-CL KIT-U2)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
-         "id": "app.design-system.lines.divider-light",
-         "name": "Divider, light",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:lines",
-         "help": "How strong the light line is (a hair with a soft glow, strongest at the centre and gone at the ends; it parts the top bar from its filters): the hair's opacity over the page; its glow follows in proportion.",
-         "block": "U-KIT-TOPBAR",
-         "mark": "new (round U-KIT-TOPBAR)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0,
-          "max": 1,
-          "step": 0.01
-         }
-        },
-        {
          "id": "app.design-system.lines.brush",
          "name": "Brush",
          "kind": "row",
@@ -2709,6 +2684,341 @@
          "help": "Opens the App tab's demo screen for lines and light (every outline, the light lines, the halos, the divider and the brush) in the Game view, in the four looks, over the wall picked: normal or a dark interior. Every row above restyles it at once.",
          "block": "U-CL-U2",
          "mark": "new (round U-CL KIT-U2)",
+         "options": [
+          {
+           "key": "normal",
+           "name": "Normal wall"
+          },
+          {
+           "key": "interior",
+           "name": "Dark interior"
+          }
+         ],
+         "default": "normal"
+        },
+        {
+         "id": "app.design-system.lines.divider",
+         "name": "Base line",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:separators",
+         "help": "Level 1 of the separators: the plain line between rows and parts (lists, the time line, a ruler, a card section). Its opacity over the page.",
+         "block": "U-CL-U2",
+         "mark": "new (round U-CL KIT-U2)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.lines.divider-light",
+         "name": "Light line",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:separators",
+         "help": "Level 2: a hair with a soft glow, strongest at the centre and gone at the ends; the default line between bars. The hair's opacity over the page; its glow follows in proportion.",
+         "block": "U-KIT-TOPBAR",
+         "mark": "new (round U-KIT-TOPBAR)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.lines.divider-light-fine",
+         "name": "Light line, fine",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:separators",
+         "help": "Level 2, fine: the thinner light line, the seam between a top bar and its filters. The hair's opacity over the page; its glow follows in proportion.",
+         "block": "U-KIT-SEP-1",
+         "mark": "new (round U-KIT-SEP-1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.lines.separator-symbol",
+         "name": "Line with symbol: symbol",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:separators",
+         "help": "Level 3 (and the important line's centre): the kit symbol between the two arms, in the colour of the part it sits in.",
+         "block": "U-KIT-SEP-1",
+         "mark": "new (round U-KIT-SEP-1)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "access",
+           "name": "Access"
+          },
+          {
+           "key": "anchor",
+           "name": "Anchor"
+          },
+          {
+           "key": "azulejo",
+           "name": "Azulejo"
+          },
+          {
+           "key": "bookOpen",
+           "name": "Book open"
+          },
+          {
+           "key": "bridge",
+           "name": "Bridge"
+          },
+          {
+           "key": "camera",
+           "name": "Camera"
+          },
+          {
+           "key": "church",
+           "name": "Church"
+          },
+          {
+           "key": "clock",
+           "name": "Clock"
+          },
+          {
+           "key": "crack",
+           "name": "Crack"
+          },
+          {
+           "key": "crown",
+           "name": "Crown"
+          },
+          {
+           "key": "flag",
+           "name": "Flag"
+          },
+          {
+           "key": "gone",
+           "name": "Gone"
+          },
+          {
+           "key": "home",
+           "name": "Home"
+          },
+          {
+           "key": "key",
+           "name": "Key"
+          },
+          {
+           "key": "landmark",
+           "name": "Landmark"
+          },
+          {
+           "key": "music",
+           "name": "Music"
+          },
+          {
+           "key": "question",
+           "name": "Question"
+          },
+          {
+           "key": "route",
+           "name": "Route"
+          },
+          {
+           "key": "ruins",
+           "name": "Ruins"
+          },
+          {
+           "key": "ship",
+           "name": "Ship"
+          },
+          {
+           "key": "star",
+           "name": "Star"
+          },
+          {
+           "key": "sun",
+           "name": "Sun"
+          },
+          {
+           "key": "ticket",
+           "name": "Ticket"
+          },
+          {
+           "key": "tilde",
+           "name": "Tilde"
+          },
+          {
+           "key": "tower",
+           "name": "Tower"
+          },
+          {
+           "key": "tree",
+           "name": "Tree"
+          },
+          {
+           "key": "water",
+           "name": "Water"
+          }
+         ],
+         "default": "azulejo"
+        },
+        {
+         "id": "app.design-system.lines.separator-arms",
+         "name": "Line with symbol: arms",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:separators",
+         "help": "Level 3: the two arms either side of the symbol. Fade: they fade out to the ends. Solid: one even line to the ends.",
+         "block": "U-KIT-SEP-1",
+         "mark": "new (round U-KIT-SEP-1)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "fade",
+           "name": "Fade"
+          },
+          {
+           "key": "solid",
+           "name": "Solid"
+          }
+         ],
+         "default": "fade"
+        },
+        {
+         "id": "app.design-system.lines.separator-symbol-size",
+         "name": "Line with symbol: size",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:separators",
+         "help": "Level 3: the symbol's size, in points.",
+         "block": "U-KIT-SEP-1",
+         "mark": "new (round U-KIT-SEP-1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 12,
+          "max": 32,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.lines.separator-pattern",
+         "name": "Tile line: pattern",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:separators",
+         "help": "Level 4: what the tile line draws. Tile row: a row of tiles. Mosaic: woven tesserae, four rows. Fine mosaic: two rows of round tesserae fading to the ends, light enough for long lists. A card's Divider Image, when set, replaces the pattern.",
+         "block": "U-KIT-SEP-1",
+         "mark": "new (round U-KIT-SEP-1)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "tile-row",
+           "name": "Tile row"
+          },
+          {
+           "key": "mosaic",
+           "name": "Mosaic"
+          },
+          {
+           "key": "mosaic-fine",
+           "name": "Fine mosaic"
+          }
+         ],
+         "default": "tile-row"
+        },
+        {
+         "id": "app.design-system.lines.separator-tiles-motion",
+         "name": "Tile line: motion",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:separators",
+         "help": "Level 4: Reveal: the tiles turn in one after the other as the line comes into view. Still: always whole. Drift: the pattern slides slowly sideways (a mosaic or a picture only; a tile row reveals instead). Reduce Motion shows it still.",
+         "block": "U-KIT-SEP-1",
+         "mark": "new (round U-KIT-SEP-1)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "reveal",
+           "name": "Reveal"
+          },
+          {
+           "key": "still",
+           "name": "Still"
+          },
+          {
+           "key": "drift",
+           "name": "Drift"
+          }
+         ],
+         "default": "reveal"
+        },
+        {
+         "id": "app.design-system.lines.separator-tile-size",
+         "name": "Tile line: tile size",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:separators",
+         "help": "Level 4: the side of each tile of the tile row, in points.",
+         "block": "U-KIT-SEP-1",
+         "mark": "new (round U-KIT-SEP-1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 12,
+          "max": 32,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.lines.separator-flourish-motion",
+         "name": "Important line: motion",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:separators",
+         "help": "Level 5: Draw: the curls and the line draw themselves in when the line first shows. Still: always whole. Reduce Motion shows it still.",
+         "block": "U-KIT-SEP-1",
+         "mark": "new (round U-KIT-SEP-1)",
+         "cell": "theme-mode",
+         "options": [
+          {
+           "key": "draw",
+           "name": "Draw"
+          },
+          {
+           "key": "still",
+           "name": "Still"
+          }
+         ],
+         "default": "draw"
+        },
+        {
+         "id": "app.design-system.lines.separator-flourish-height",
+         "name": "Important line: height",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:separators",
+         "help": "Level 5: the height of the curls and the centre symbol's band, in points.",
+         "block": "U-KIT-SEP-1",
+         "mark": "new (round U-KIT-SEP-1)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 24,
+          "max": 48,
+          "step": 1
+         }
+        },
+        {
+         "id": "app.design-system.lines.separators-demo",
+         "name": "Demo screen",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:separators",
+         "help": "Opens the Separators demo page (the five levels on a glass sheet and on the open ground) in the Game view, in the four looks, over the wall picked: normal or a dark interior. Every Separators row restyles it at once.",
+         "block": "U-KIT-SEP-1",
+         "mark": "new (round U-KIT-SEP-1)",
          "options": [
           {
            "key": "normal",

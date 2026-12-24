@@ -71,9 +71,9 @@ namespace TileStories.Tests
         public void TheThemesLevel2Values_EqualValoresMd_InTheFourLooks()
         {
             var all = SurfaceValues.Read(SurfaceValues.Text());
-            CollectionAssert.AreEquivalent(SurfaceRule.Tokens.Concat(LineRule.Tokens).Concat(TsDivider.LightTokens).Concat(ButtonStateRule.Tokens).Concat(ComponentPicks.Tokens).Concat(ComponentPicks.Measures), all.Select(c => c.Token).Distinct(),
+            CollectionAssert.AreEquivalent(SurfaceRule.Tokens.Concat(LineRule.Tokens).Concat(TsDivider.Tokens).Concat(ButtonStateRule.Tokens).Concat(ComponentPicks.Tokens).Concat(ComponentPicks.Measures), all.Select(c => c.Token).Distinct(),
                 "precondition: valores.md names exactly the level-1, level-2, level-3 and level-4 (KIT-U4A) rules' tokens");
-            var cells = Level(LineRule.Tokens.Concat(TsDivider.LightTokens).ToArray());
+            var cells = Level(LineRule.Tokens.Concat(TsDivider.Tokens).ToArray());
             Assert.That(cells.Count, Is.GreaterThan(LineRule.Tokens.Length * 2), "precondition: the level-2 rows are read");
             foreach (string playfulOnly in new[] { LineRule.HandInk, LineRule.HandTaper })
                 Assert.IsFalse(cells.Any(c => c.Token == playfulOnly && c.Style == "glass"), "precondition: «—» leaves Premium without " + playfulOnly);

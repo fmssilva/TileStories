@@ -107,7 +107,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
-| TsDivider | .ts-divider | `Ui/Components/Lists/TsDivider.cs` | The Divider: the kit's one line between things, across or down. | Form; Down | Levels, V12Page |
+| TsDivider | .ts-divider | `Ui/Components/Lists/TsDivider.cs` | The Divider: the kit's one separator, five levels from plain to artistic. | Form; Down; Fine; FormNames: Base line, Light line, Line with symbol, Tile line, Important line | Levels, Separators, V12Page |
 | TsGlint | .ts-glint | `Ui/Components/Surfaces/TsGlint.cs` | The glass glints child (AT-236/238): GlintRule's lights, before the hand line. | - | - |
 | TsHalo | .ts-halo | `Ui/Components/Surfaces/TsHalo.cs` | The CTA light round a lit part's shape, painted only outside it. | Shape; Radius; Sparks; Edged | V12Page |
 | TsLoader* | - | `Ui/Components/Type/TsLoader.cs` | A loader's beat: the one copy the spinner and tiles share. | - | - |
@@ -133,7 +133,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsPanel* | .ts-panel | `Ui/Components/Surfaces/TsPanel.cs` | The Panel: the container that wears a surface kind (TsSurface); lit (CTA), with its head. | Kind; Size; Cta; Sizes: s, m, l | MediaControls, Pages, Templates, V11Page, V12Page |
 | TsPanelBar* | .ts-panelbar | `Ui/Components/Surfaces/TsPanelBar.cs` | The Panel bar (1.2.6, MD-482): a page's top or bottom bar surface under the row a client hands it (the Top bar, a search field, a | Surface; Side | Pages, Templates, V12Page |
 | TsSheet* | .ts-sheet | `Ui/Components/Surfaces/TsSheet.cs` | The Sheet: Peek, Half or Full with its grabber; the dock: free height, thin head. | Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full | Pages, Sheet, Templates |
-| TsSurface | .ts-surface | `Ui/Components/Surfaces/TsSurface.cs` | TsSurface: the App tab's surfaces. | Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ... | Levels, Pages, V11Page, V12Page |
+| TsSurface | .ts-surface | `Ui/Components/Surfaces/TsSurface.cs` | TsSurface: the App tab's surfaces. | Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ... | Levels, Pages, Separators, V11Page, V12Page |
 | TsTextPanel* | .ts-textpanel | `Ui/Components/Surfaces/TsTextPanel.cs` | The text panel (V12d item page, AT-255): a glass panel with its grab handle on its top edge, the eyebrow, the title and the body, | - | V12Page |
 | TsVeil* | .ts-veil | `Ui/Components/Surfaces/TsVeil.cs` | The Veil: the mode's glass over what lies under a piece. | Form; Forms: glass, scrim | - |
 | TsVolume | .ts-volume | `Ui/Components/Surfaces/TsVolume.cs` | The volume child: VolumeRule's layers (an old kind's --ts-surf-<kind>-volume/-drop, or a level-1 surface's relief, shadow, glass face, gradient and sunk layers, its ... | - | - |

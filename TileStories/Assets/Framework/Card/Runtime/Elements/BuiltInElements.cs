@@ -1,13 +1,12 @@
+// The framework's v1 elements, registered into ElementRegistry.Shared (_3.3 R14.2).
+// Text, Media and Structure elements; each style option a closed list with a designed default (R14.8); help texts app-agnostic.
+// The Divider's Separator is a TsDivider form; its old values (line, azulejo) convert on load (U-KIT-SEP-1).
 using System.Collections.Generic;
 using TileStories.Data;
 using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The framework's v1 elements (_3.3 R14.2), registered into ElementRegistry.Shared (and any registry a test builds): Text -- title,
-    // eyebrow, heading, lede, paragraph, callout, pull quote, list; Media -- picture, picture pair, carousel, video; Structure -- divider,
-    // spacer. Each style option is a closed list with a designed default, so a new row looks right before anyone touches it (R14.8).
-    // Every help text is framework-authored and app-agnostic.
     public static class BuiltInElements
     {
         public const string Title = "title";
@@ -25,13 +24,11 @@ namespace TileStories.Card
         public const string Divider = "divider";
         public const string Spacer = "spacer";
 
-        // Content sub-fields
         public const string TextField = "text";
         public const string CalloutTitleField = "title";
         public const string AttributionField = "attribution";
         public const string PosterField = "poster";
 
-        // Style options and their values
         public const string ToneStyle = "tone";
         public const string ToneNeutral = "neutral";
         public const string ToneFamily = "family";
@@ -56,12 +53,8 @@ namespace TileStories.Card
         public const string FrameStyle = "frame";
         public const string FrameRectangle = "rectangle";
         public const string FrameArch = "arch";
-        public const string OrnamentStyle = "ornament";
-        public const string OrnamentLine = "line";
-        public const string OrnamentAzulejo = "azulejo";
+        public const string SeparatorStyle = "ornament";
 
-        // Reading weights: a picture is looked at for about 10 s, a carousel's pictures are swiped past faster, a video counts as half a
-        // minute (its real length is not known to a pure rule; the block's Reading Time can always be set by hand)
         public const float PictureSeconds = 10f;
         public const float CarouselPictureSeconds = 6f;
         public const float VideoSeconds = 30f;
@@ -70,13 +63,11 @@ namespace TileStories.Card
         private const string LongTextHelp = "Leave an empty line between paragraphs. Write [[word]] to link a word to its Glossary entry.";
         private const string CaptionHelp = " Each picture may carry a caption in every wall language and a credit line.";
 
-        // Register the v1 set into `registry`, in the order the "+ Add element" menu lists them, each with its component
         public static void Register(ElementRegistry registry)
         {
             foreach (var element in All()) registry.Register(element, ComponentOf(element.Key));
         }
 
-        // The factory of an element's component (Runtime/UI/Components): every v1 element has one; null for a key this set does not hold
         public static System.Func<IElementComponent> ComponentOf(string key) => key switch
         {
             Title or Eyebrow or Heading => () => new LineElement(key),
@@ -93,7 +84,6 @@ namespace TileStories.Card
             _ => null,
         };
 
-        // The v1 set, new definitions each call
         public static IReadOnlyList<ElementKindDefinition> All() => new[]
         {
             Text(Title, "Title", CardIconKeys.Book, ElementPreviewRole.Title, BlockFieldType.LocalizedText,
@@ -166,10 +156,10 @@ namespace TileStories.Card
             new ElementKindDefinition
             {
                 Key = Divider, DisplayName = "Divider", IconKey = CardIconKeys.More, Category = ElementCategory.Structure,
-                Help = "A pause between two parts of the page: a thin line or a small tile ornament.",
+                Help = "A pause between two parts of the page: one of the kit's separators, from a plain line to a flourish.",
                 StyleFields = new[]
                 {
-                    Choice(OrnamentStyle, "Ornament", OrnamentLine, new[] { OrnamentLine, OrnamentAzulejo }, new[] { "Line", "Tile Ornament" }, "A thin line, or a small tile ornament."),
+                    Separator(),
                 },
                 MotionChoices = new[] { ElementOptions.MotionAuto, ElementOptions.MotionNone, ElementOptions.MotionReveal }, AutoMotion = ElementOptions.MotionReveal,
             },
@@ -182,14 +172,11 @@ namespace TileStories.Card
             },
         };
 
-        // What text elements may do (Auto: reveal), what a single picture may do (Auto: a subtle parallax), what a pair may do, and a strip or
-        // a clip, which never pan or zoom inside their frame
         private static readonly string[] TextMotions = { ElementOptions.MotionAuto, ElementOptions.MotionNone, ElementOptions.MotionReveal, ElementOptions.MotionSlideIn };
         private static readonly string[] PictureMotions = ElementOptions.Motions;
         private static readonly string[] PairMotions = { ElementOptions.MotionAuto, ElementOptions.MotionNone, ElementOptions.MotionReveal, ElementOptions.MotionSlideIn, ElementOptions.MotionParallax };
         private static readonly string[] StripMotions = TextMotions;
 
-        // A one-text element: its words (required), tone + size + alignment, revealed on entry
         private static ElementKindDefinition Text(string key, string name, string icon, ElementPreviewRole role, BlockFieldType type, string help,
             string tone, string size) => new()
         {
@@ -200,7 +187,6 @@ namespace TileStories.Card
             PreviewRole = role, SearchFields = new[] { TextField },
         };
 
-        // A media element: its media list, width + frame, its motions and taps; the captions count for search, the credits do not
         private static ElementKindDefinition Media(string key, string name, string icon, MediaKind kind, int min, int max, float seconds,
             string[] motions, string auto, string[] taps, string width, string help) => new()
         {
@@ -235,6 +221,14 @@ namespace TileStories.Card
 
         private static BlockFieldDefinition Choice(string key, string label, string defaultValue, string[] options, string[] labels, string help) =>
             new() { Key = key, Type = BlockFieldType.Choice, Label = label, Options = options, OptionLabels = labels, ChoiceDefault = defaultValue, Help = help };
+
+        private static BlockFieldDefinition Separator()
+        {
+            var field = Choice(SeparatorStyle, "Separator", TsDivider.Track, TsDivider.Forms, TsDivider.FormNames,
+                "One of the App tab's five separators (Lines and light > Separators): a base line, a light line, a line with a symbol, a tile line or an important line.");
+            field.Renamed = DividerNameRule.OldElement;
+            return field;
+        }
 
         private static BlockFieldDefinition Tone(string defaultTone) => Choice(ToneStyle, "Tone", defaultTone,
             new[] { ToneNeutral, ToneFamily, ToneAccent, ToneInverse }, new[] { "Neutral", "Family Colour", "Accent", "Inverse" },

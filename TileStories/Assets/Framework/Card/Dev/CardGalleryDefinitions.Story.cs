@@ -1,51 +1,40 @@
+// The card gallery's story entries: previews, pages, a sheet per element.
+// A magazine and a short story, every style option of each element (the Divider in its five TsDivider forms), the Open Row's
+// emphases, a Custom preview, the media rows together and one story per recorded motion (_3.3 S2a, S2b); English only.
 using System.Collections.Generic;
 using TileStories.Data;
 using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The story part of the gallery list (_3.3 S2a, S2b): the composed kind's PREVIEW on the card and its PAGE in the full view. A magazine (the
-    // prototype's shape: a picture, eyebrow, title, lede, paragraphs, a drop cap, headings, a callout, a pull quote, a divider -- long enough to
-    // be cut), a short one (shown whole), one SHEET per element whose Page holds a row per style option (every tone, size, alignment, the drop
-    // cap, numbers, the ornament; every media element's width x frame, with its media, captions and credits), the Open Row's three emphases,
-    // a Custom preview, the four media rows together (a video that plays in place, and one that opens the player), and one story per motion
-    // the frame sequences record (a reveal, a parallax picture, a slow zoom beside a pan). Each entry is one language (English).
     public static partial class CardGalleryDefinitions
     {
-        // The content names of the story entries (Entry.Content)
         public const string StoryMagazine = "magazine";
         public const string StoryShort = "short";
-        // A preview taller than the cap whatever its picture: a long lede (the magazine's preview fits until its picture is drawn, S2b)
         public const string StoryTall = "tall";
         public const string StoryCustom = "custom";
         public const string StoryMedia = "media";
-        // The media rows with a video whose tap opens the full-screen player
         public const string StoryPlayer = "player";
-        // One story per motion the frame sequences record (StoryMotionPrefix + effect)
         public const string StoryMotionPrefix = "motion_";
         public static readonly string[] StoryMotions = { ElementOptions.MotionReveal, ElementOptions.MotionParallax, ElementOptions.MotionSlowZoom };
         public const string StorySheetPrefix = "sheet_";
         public const string StoryEmphasisPrefix = "emphasis_";
 
-        // The text and structure elements, in the order their sheets are listed
         public static readonly string[] StorySheetElements =
         {
             BuiltInElements.Title, BuiltInElements.Eyebrow, BuiltInElements.Heading, BuiltInElements.Lede, BuiltInElements.Paragraph,
             BuiltInElements.Callout, BuiltInElements.PullQuote, BuiltInElements.List, BuiltInElements.Divider, BuiltInElements.Spacer,
         };
 
-        // The media elements, in the order their sheets are listed
         public static readonly string[] StoryMediaSheetElements =
         {
             BuiltInElements.Picture, BuiltInElements.PicturePair, BuiltInElements.Carousel, BuiltInElements.Video,
         };
 
-        // The gallery's media a media row shows: its pictures (CardGalleryDefinitions.Pictures), a video clip (Videos) and its poster
         public const string StoryVideoClip = "short.mp4";
         public const string StoryVideoPoster = "wide.png";
         public static readonly string[] StoryCarouselPictures = { "one.png", "two.png", "three.png", "four.png" };
 
-        // A row of a sheet: the element, the one style option it shows ("" = every option at its default) and that option's value
         public readonly struct SheetRow
         {
             public readonly string Option;
@@ -58,7 +47,6 @@ namespace TileStories.Card
             }
         }
 
-        // The rows of an element's sheet: the defaults first, then one row per value of each of its style options
         public static List<SheetRow> SheetRowsOf(ElementKindDefinition element)
         {
             var rows = new List<SheetRow> { new("", "") };
@@ -87,7 +75,6 @@ namespace TileStories.Card
                 list.Add(new Entry(BuiltInBlocks.StoryKind, BuiltInBlocks.StoryMagazine, StoryMotionPrefix + motion, MotionStory(motion)));
         }
 
-        // The magazine: the prototype's page in fabricated words, a full-bleed picture first
         private static BlockInstanceData Magazine()
         {
             var block = StoryBlock();
@@ -103,13 +90,12 @@ namespace TileStories.Card
             Text(callout, BuiltInElements.CalloutTitleField, "What was inside");
             Style(callout, BuiltInElements.ToneStyle, BuiltInElements.ToneFamily);
             Words(block, BuiltInElements.PullQuote, "Where the palace had stood, an open square was laid out, facing the river like a grand front door.");
-            Style(Row(block, BuiltInElements.Divider), BuiltInElements.OrnamentStyle, BuiltInElements.OrnamentAzulejo);
+            Style(Row(block, BuiltInElements.Divider), BuiltInElements.SeparatorStyle, TsDivider.Symbol);
             Words(block, BuiltInElements.Heading, "One morning in November");
             Words(block, BuiltInElements.Paragraph, "On a morning in November an earthquake shook the palace, a wave came up the river and fire finished what was left. The library, the archive and almost everything inside were lost.");
             return block;
         }
 
-        // A story whose Automatic preview (eyebrow, title, a long lede) is taller than half the card
         private static BlockInstanceData TallStory()
         {
             var block = StoryBlock();
@@ -124,7 +110,6 @@ namespace TileStories.Card
             return block;
         }
 
-        // A short story that fits under the cap; `emphasis` (null = the wall's) set through the block's own Open Row override
         private static BlockInstanceData ShortStory(string emphasis)
         {
             var block = StoryBlock();
@@ -140,8 +125,6 @@ namespace TileStories.Card
             return block;
         }
 
-        // An element's sheet: one row per style option, the defaults first. Words long enough to wrap on the phone (the size and alignment
-        // show); a media row with its media, captions and credits
         private static BlockInstanceData Sheet(string key)
         {
             var block = StoryBlock();
@@ -166,7 +149,6 @@ namespace TileStories.Card
             _ => label + ". When the king found the old castle on the hill too cramped for a court growing rich on the sea trade, he moved down to the water's edge.",
         };
 
-        // A Custom preview: its own teaser line, a link to the Page's title drawn large, and a link whose Page row is gone (nothing shows)
         private static BlockInstanceData CustomPreview()
         {
             var block = StoryBlock();
@@ -185,7 +167,6 @@ namespace TileStories.Card
             return block;
         }
 
-        // The four media rows on one page, around words: a picture, a pair, a carousel, a video whose tap is `videoTap`
         private static BlockInstanceData MediaRows(string videoTap)
         {
             var block = StoryBlock();
@@ -201,8 +182,6 @@ namespace TileStories.Card
             return block;
         }
 
-        // A story long enough to scroll on its page, with the motion `effect` on its picture: a reveal on every row (the picture too); a
-        // parallax picture; a slow zoom with a strong pan beside it lower down, so only one of the two moves at a time
         private static BlockInstanceData MotionStory(string effect)
         {
             var block = StoryBlock();
@@ -222,8 +201,6 @@ namespace TileStories.Card
             return block;
         }
 
-        // A media row's media: a picture (wide), a pair (then / now), a carousel (four), a video (the clip and its poster); each item with a
-        // caption (`label` first, so a sheet row says which option it shows) and a credit
         private static ElementRow FillMedia(ElementRow row, string key, string label)
         {
             string Caption(string words) => label.Length > 0 ? label + ": " + words : words;
@@ -250,8 +227,6 @@ namespace TileStories.Card
 
         private static List<ScopeCell> CaptionIn(string words) => new() { new ScopeCell("en", words) };
 
-        // ---------------- builders ----------------
-
         private static BlockInstanceData StoryBlock()
         {
             var block = new BlockInstanceData { key = "block_2", kind = BuiltInBlocks.StoryKind };
@@ -259,7 +234,6 @@ namespace TileStories.Card
             return block;
         }
 
-        // A new Page row of `element`, born filled with its defaults (ElementRow.Create)
         private static ElementRow Row(BlockInstanceData block, string element)
         {
             ElementRegistry.Shared.TryGet(element, out var definition);
@@ -290,7 +264,6 @@ namespace TileStories.Card
             return row;
         }
 
-        // The block's stored value with this key, created when missing
         private static BlockFieldValue Value(BlockInstanceData block, string key)
         {
             var value = block.fields.Find(f => f.key == key);

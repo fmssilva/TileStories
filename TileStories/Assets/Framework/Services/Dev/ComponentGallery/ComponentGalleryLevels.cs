@@ -1,6 +1,6 @@
-// U-CL KIT-U1..U4A (AT-263/272/274/266): the App tab's demo screen at the decided print's places, over the normal or interior wall: level 1
-// (surfaces only, lines off), level 2 (the same surfaces with the lines and light LineRule picks, the chosen and CTA marks, the dividers) or
-// level 3 (the kit's real elements: discs, fields, segmented, keys, points, buttons, Azu) or level 4 (the kit's real bars and rows: ComponentGalleryLevel4)
+﻿// The App tab's demo screens, level by level, over a wall.
+// AT-263/272/274/266, at the decided print's places over the normal or interior wall: level 1 (surfaces only), level 2 (lines and light, dividers),
+// level 3 (the kit's elements), level 4 (bars and rows: ComponentGalleryLevel4); U-KIT-SEP-1: the Separators page (ComponentGallerySeparators).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -28,11 +28,15 @@ namespace TileStories.DevTools
             [Page.DemoComponents] = new Vector4(1f, 1f, 1f, 0f),
             [Page.DemoMessages] = new Vector4(1f, 1f, 1f, 0f),
             [Page.DemoTopBars] = new Vector4(1f, 1f, 1f, 0f),
+            [Page.DemoSeparators] = new Vector4(1f, 1f, 1f, 0f),
+            [Page.DemoSeparatorsDark] = new Vector4(0.42f, 0.8f, 1f, 0f),
         };
 
         private static bool _lines, _elements, _components;
 
-        public static bool Lines(Page page) => page == Page.DemoLevel2 || page == Page.DemoLevel2Dark || Elements(page);
+        public static bool Lines(Page page) => page == Page.DemoLevel2 || page == Page.DemoLevel2Dark || Separators(page) || Elements(page);
+
+        public static bool Separators(Page page) => page == Page.DemoSeparators || page == Page.DemoSeparatorsDark;
 
         public static bool Elements(Page page) => page == Page.DemoLevel3 || page == Page.DemoLevel3Dark || page == Page.DemoDiscStates || Components(page);
 
@@ -57,6 +61,7 @@ namespace TileStories.DevTools
             if (page == Page.DemoComponents) return ComponentGalleryLevel4.Parts(screen);
             if (page == Page.DemoMessages) return ComponentGalleryLevel4.Messages(screen);
             if (page == Page.DemoTopBars) return ComponentGalleryLevel4.TopBars(screen);
+            if (Separators(page)) return ComponentGallerySeparators.Build(screen);
             if (!_components) screen.Add(Top());
             if (page == Page.DemoDiscStates) return DiscStates(screen);
             if (_elements) return Level3(screen);

@@ -195,6 +195,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(bar.FiltersBox, row.parent);
             Assert.IsTrue(row.ClassListContains(TsTopBar.FiltersRowClass));
             Assert.AreEqual(TsDivider.Light, bar.FiltersLine.Form, "the level-2 light line between them");
+            Assert.IsTrue(bar.FiltersLine.Fine, "the seam wears the fine light line (A, U-KIT-TOPBAR)");
             Assert.Less(bar.FiltersBox.IndexOf(bar.FiltersLine), bar.FiltersBox.IndexOf(row), "the line over the row");
             Assert.AreEqual(0, bar.FiltersBox.IndexOf(bar.FiltersBand), "the band behind both");
             Assert.AreEqual(DisplayStyle.Flex, bar.Bar.style.display.value, "the bar's own row stays");

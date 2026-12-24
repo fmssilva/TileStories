@@ -1,3 +1,6 @@
+// The element registry and the v1 elements (_3.3 R14.1, R14.2, R14.8).
+// The built-in set is the guide's list in its order; every option a closed list with a default; an app registers its own
+// element like a framework one; the Divider's Separator offers the five TsDivider forms.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,14 +11,9 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The element registry and the v1 elements (_3.3 R14.1, R14.2, R14.8): the built-in set is the guide's list in its order and
-    // categories; every element registers, and a NEW row of each is born filled with its defaults with only its required words left to
-    // mark; the registry refuses each broken definition (one test case per rule, from a valid definition with one thing broken); an app
-    // registers its own element like a framework one; and BlockRegistry knows what an Elements field may be -- the shipped kinds unchanged.
     [Category("Card")]
     public class ElementRegistryTests
     {
-        // The v1 list of R14.2, typed once from the guide: Text, then Media, then Structure
         private static readonly (string key, ElementCategory category)[] V1 =
         {
             ("title", ElementCategory.Text), ("eyebrow", ElementCategory.Text), ("heading", ElementCategory.Text), ("lede", ElementCategory.Text),
@@ -34,7 +32,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheGuidesStyleOptions_AreOffered_WhereR14_2NamesThem()
         {
-            // - Text: tone + size on every text element, drop cap on the paragraph; Media: width + frame; the divider's line / azulejo
             foreach (var e in ElementRegistry.Shared.All.Where(e => e.Category == ElementCategory.Text))
             {
                 Assert.IsNotNull(e.Field(BuiltInElements.ToneStyle), e.Key + " offers a tone");
@@ -47,11 +44,9 @@ namespace TileStories.Editor.Tests
                 CollectionAssert.AreEqual(new[] { "rectangle", "arch" }, e.Field(BuiltInElements.FrameStyle).Options, e.Key);
             }
             Assert.IsNotNull(Element(BuiltInElements.Paragraph).Field(BuiltInElements.DropCapStyle));
-            CollectionAssert.AreEqual(new[] { "line", "azulejo" }, Element(BuiltInElements.Divider).Field(BuiltInElements.OrnamentStyle).Options);
-            // - motion: pictures may pan or zoom; text never does (it would travel under the reader's eye)
+            CollectionAssert.AreEqual(TsDivider.Forms, Element(BuiltInElements.Divider).Field(BuiltInElements.SeparatorStyle).Options);
             Assert.IsTrue(Element(BuiltInElements.Picture).OffersMotion(ElementOptions.MotionPan));
             Assert.IsFalse(Element(BuiltInElements.Paragraph).OffersMotion(ElementOptions.MotionParallax));
-            // - tap: a picture opens the viewer or nothing, a video plays in place or opens the player, a carousel only swipes
             CollectionAssert.AreEqual(new[] { "open_viewer", "none" }, Element(BuiltInElements.Picture).TapChoices);
             CollectionAssert.AreEqual(new[] { "play_in_place", "open_player" }, Element(BuiltInElements.Video).TapChoices);
             Assert.IsNull(Element(BuiltInElements.Carousel).TapChoices);
@@ -73,7 +68,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(element.TapChoices?.First() ?? "", row.Tap, key + ": the element's first tap, none where it has no choice");
             Assert.IsFalse(row.Validated, "a new row starts to be validated (R14.8)");
 
-            // - the empty fields are MARKED, never filled with invented words: exactly the required ones, plus a media list below its minimum
             var page = PaintingStory.Value(block, PaintingStory.PageField);
             page.items.Add(row.Data);
             var problems = ElementValidation.Of(new ElementScope(block, PaintingStory.StoryKind(), null, null, null), ElementRegistry.Shared);
@@ -84,7 +78,6 @@ namespace TileStories.Editor.Tests
 
         private static IEnumerable<string> V1Keys() => V1.Select(e => e.key);
 
-        // One valid definition and a way to break it, per Validate rule
         private static IEnumerable<TestCaseData> Breaks()
         {
             yield return Case("no key", d => d.Key = " ", "no key");
@@ -141,7 +134,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AnApp_RegistersItsOwnElement_AndItIsCheckedAndReadLikeAFrameworkOne()
         {
-            // - an app's own element (a map snippet: one picture, its caption searchable) beside the framework's, in a registry of its own
             var registry = new ElementRegistry();
             BuiltInElements.Register(registry);
             var map = new ElementKindDefinition
@@ -186,7 +178,6 @@ namespace TileStories.Editor.Tests
             var listed = PaintingStory.StoryKind();
             listed.Fields = new[] { new BlockFieldDefinition { Key = "page", Type = BlockFieldType.Elements, Label = "Page", ItemFields = new[] { Text("a") } } };
             StringAssert.Contains("lists item fields", BlockRegistry.Validate(listed));
-            // - a surface key is the card's even on a kind with no Page (as 'minutes' is on a clip kind): with a Page it would be two fields
             var takesASurfaceKey = PaintingStory.StoryKind();
             takesASurfaceKey.Fields = new[] { new BlockFieldDefinition { Key = BlockSurfaces.PreviewModeField, Type = BlockFieldType.Toggle, Label = "x" } };
             StringAssert.Contains("takes a key every kind shares", BlockRegistry.Validate(takesASurfaceKey));
@@ -194,8 +185,6 @@ namespace TileStories.Editor.Tests
             twiceWithAPage.Fields = new[] { Page("page"), new BlockFieldDefinition { Key = BlockSurfaces.PreviewModeField, Type = BlockFieldType.Toggle, Label = "x" } };
             StringAssert.Contains("two fields are keyed 'preview_mode'", BlockRegistry.Validate(twiceWithAPage));
 
-            // - the one shipped composing kind is the story (_3.3 S2a): its own Page, then the surface fields; every other kind keeps exactly the
-            //   fields it had, and BlockSurfaces sees no Page on it
             foreach (var kind in BlockRegistry.Shared.All)
             {
                 if (kind.Key == BuiltInBlocks.StoryKind)
@@ -217,7 +206,6 @@ namespace TileStories.Editor.Tests
             return e;
         }
 
-        // A small valid text element: one required text, one closed style, reveal on entry
         private static ElementKindDefinition Valid() => new()
         {
             Key = "note", DisplayName = "Note", IconKey = CardIconKeys.Info, Category = ElementCategory.Text, Help = "A note.",

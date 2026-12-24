@@ -43,6 +43,10 @@ Checks (each a section in the output):
                         CardIconKeys.Glyph("x"), UXML icon="x") outside Ui/Components/Icons/: ask the function (TsIcons.Map). A content symbol
                         (TsIcons.Symbols) is exempt. Runtime files and the demo pages (Dev/); baseline: domains U-ICONS-2, demos U-ICONS-DEMO
   16 icon outside the list  the same positions holding a name that is no function, alias, symbol or drawing: red, no baseline
+  17 separators       U-KIT-SEP-1 (24 Dec): every separator is TsDivider (Ui/Components/Lists/): outside it no C# class named *Divider* or
+                        *Separator* on VisualElement, no *Divider*/*Separator* element's height, background or border set by hand, and no
+                        runtime sheet rule on a divider/separator selector with a background-color, border width/colour or height. No baseline.
+                        Mirrored by TsDividerTests.NoSeparatorIsDrawnOutsideTheKit
   A file's key in 10-15 carries its count (`x2`): more is red, fewer is red until the baseline is shrunk.
 Baseline (tools/kit_lint.baseline): one `## <section> · why` block a section; in sections 10-14 every line ends `| why: <finding, round>`.
   --baseline only shrinks: it drops what is fixed and adds a key only as a section's first snapshot (no block yet), a lower count of a
@@ -811,6 +815,41 @@ OWNER_RULES = (
 )
 
 
+# ---------- 17: separators (U-KIT-SEP-1) ----------
+SEPARATOR_OWNER = "Assets/Framework/Services/Runtime/Ui/Components/Lists/"
+SEPARATOR_CS = re.compile(r"\bclass\s+\w*(?:Divider|Separator)\w*\s*:\s*VisualElement\b"
+                          r"|\b\w*(?:Divider|Separator)\w*\s*\.\s*style\s*\.\s*(?:height|backgroundColor|border\w*(?:Width|Color))\s*=(?!=)")
+SEPARATOR_SELECTOR = re.compile(r"divider|separator")
+SEPARATOR_LOOK = re.compile(r"(?:^|;|\s)(?:background-color|border-[a-z-]*(?:width|color)|height)\s*:")
+
+
+def check_separators(lint, out):
+    """A separator drawn outside TsDivider: a C# class or a hand-set look on a divider element, or a divider rule in a runtime sheet."""
+    n = 0
+    for p in lint.project_files((".cs", ".uss")):
+        if p.startswith(SEPARATOR_OWNER) or "/Runtime/" not in p or any(x in p for x in ("/Tests/", "/Editor/", "/Generated/")):
+            continue
+        text = lint.read(p)
+        n += 1
+        if p.endswith(".cs"):
+            if "Divider" not in text and "Separator" not in text:
+                continue
+            code = blanked(text)
+            for m in SEPARATOR_CS.finditer(code):
+                line = code.count("\n", 0, m.start()) + 1
+                out.append(f"{p}:{line}: a separator by hand: use TsDivider (kit.md «Lists»; one of its five forms)",
+                           key=f"{p}: {re.sub(r'\s+', ' ', m.group(0))} (separator by hand)")
+        else:
+            code = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.S)
+            for m in re.finditer(r"([^{}]+)\{([^}]*)\}", code):
+                if SEPARATOR_SELECTOR.search(m.group(1)) and SEPARATOR_LOOK.search(m.group(2)):
+                    line = code.count("\n", 0, m.start(1) + len(m.group(1)) - len(m.group(1).lstrip())) + 1
+                    sel = m.group(1).strip().split("\n")[-1].strip()
+                    out.append(f"{p}:{line}: {sel} draws a separator in the sheet: the line is TsDivider's, keep only its place (margin)",
+                               key=f"{p}: {sel} (separator by hand)")
+    return n
+
+
 # ---------- 15-16: icons by function (U-ICONS-1) ----------
 ICONS = PROJECT / "Assets/Framework/Services/Runtime/Ui/Components/Icons/"
 ICONS_OWNER = "Assets/Framework/Services/Runtime/Ui/Components/Icons/"
@@ -1042,6 +1081,7 @@ def main():
     iconed = icon_files(lint)
     run("15 icon by name", lambda: check_icons(out, iconed, 15))
     run("16 icon outside the list", lambda: check_icons(out, iconed, 16))
+    run("17 separators", lambda: check_separators(lint, out))
     found = {}
     for key, msg in out:
         found.setdefault(key, msg)

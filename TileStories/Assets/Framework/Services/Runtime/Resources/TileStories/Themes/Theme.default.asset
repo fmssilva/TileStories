@@ -12074,20 +12074,27 @@ MonoBehaviour:
           value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white
-            rim, the same in the 4 looks; from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-line-light
+          value: {r: 0.23921569, g: 0.21176471, b: 0.1764706, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-glow
+          value: {r: 1, g: 1, b: 1, a: 0.9}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-fine
           value: {r: 0.23921569, g: 0.21176471, b: 0.1764706, a: 0.21}
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
-        - name: --ts-line-light-glow
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-fine-glow
           value: {r: 1, g: 1, b: 1, a: 0.54}
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -12095,16 +12102,14 @@ MonoBehaviour:
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur;
-            from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-category-glow-down
           value:
             value: 2
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop;
-            from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-glow-ring-w
           value:
             value: 2
@@ -12393,16 +12398,14 @@ MonoBehaviour:
             unit: 0
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-line-light-glow-width
           value:
-            value: 6
+            value: 10
             unit: 0
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-cmp-topbar-filters-tail
           value:
             value: 12
@@ -12410,7 +12413,78 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23
+            Dec'
+        - name: --ts-line-light-fine-glow-width
+          value:
+            value: 6
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-symbol-size
+          value:
+            value: 20
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-symbol-gap
+          value:
+            value: 10
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-symbol-arm-width
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-size
+          value:
+            value: 22
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-joint
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-strip
+          value:
+            value: 24
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-height
+          value:
+            value: 34
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-stroke
+          value:
+            value: 1.6
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-symbol
+          value:
+            value: 20
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 0
@@ -12642,8 +12716,32 @@ MonoBehaviour:
           value: 0.45
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha;
-            from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-line-symbol-arm-alpha
+          value: 0.6
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-reveal-time
+          value: 1.2
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-drift-speed
+          value: 10
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-wobble
+          value: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-draw-time
+          value: 1.6
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -13393,8 +13491,7 @@ MonoBehaviour:
             - {x: 1, y: 0}
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         gradients: []
         picks:
         - name: --ts-el-disc-normal
@@ -13753,6 +13850,36 @@ MonoBehaviour:
             from valores.md'
         - name: --ts-cmp-search-disc
           value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-symbol
+          value: azulejo
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-arms
+          value: fade
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-pattern
+          value: tile-row
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-tiles-motion
+          value: reveal
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-flourish-motion
+          value: draw
           role: 
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
@@ -14228,20 +14355,27 @@ MonoBehaviour:
           value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white
-            rim, the same in the 4 looks; from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-line-light
+          value: {r: 1, g: 1, b: 1, a: 0.25}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-glow
+          value: {r: 1, g: 1, b: 1, a: 0.045}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-fine
           value: {r: 1, g: 1, b: 1, a: 0.27}
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
-        - name: --ts-line-light-glow
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-fine-glow
           value: {r: 1, g: 1, b: 1, a: 0.108}
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -14249,16 +14383,14 @@ MonoBehaviour:
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur;
-            from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-category-glow-down
           value:
             value: 2
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop;
-            from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-glow-ring-w
           value:
             value: 1.5
@@ -14547,16 +14679,14 @@ MonoBehaviour:
             unit: 0
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-line-light-glow-width
           value:
-            value: 6
+            value: 10
             unit: 0
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-cmp-topbar-filters-tail
           value:
             value: 12
@@ -14564,7 +14694,78 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23
+            Dec'
+        - name: --ts-line-light-fine-glow-width
+          value:
+            value: 6
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-symbol-size
+          value:
+            value: 20
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-symbol-gap
+          value:
+            value: 10
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-symbol-arm-width
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-size
+          value:
+            value: 22
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-joint
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-strip
+          value:
+            value: 24
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-height
+          value:
+            value: 34
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-stroke
+          value:
+            value: 1.6
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-symbol
+          value:
+            value: 20
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 0
@@ -14803,8 +15004,32 @@ MonoBehaviour:
           value: 0.45
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha;
-            from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-line-symbol-arm-alpha
+          value: 0.6
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-reveal-time
+          value: 1.2
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-drift-speed
+          value: 10
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-wobble
+          value: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-draw-time
+          value: 1.6
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -15564,8 +15789,7 @@ MonoBehaviour:
             - {x: 1, y: 0}
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         gradients: []
         picks:
         - name: --ts-el-disc-normal
@@ -15924,6 +16148,36 @@ MonoBehaviour:
             from valores.md'
         - name: --ts-cmp-search-disc
           value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-symbol
+          value: azulejo
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-arms
+          value: fade
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-pattern
+          value: tile-row
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-tiles-motion
+          value: reveal
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-flourish-motion
+          value: draw
           role: 
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
@@ -17113,20 +17367,27 @@ MonoBehaviour:
           value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white
-            rim, the same in the 4 looks; from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-line-light
+          value: {r: 0.23921569, g: 0.21176471, b: 0.1764706, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-glow
+          value: {r: 1, g: 1, b: 1, a: 0.9}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-fine
           value: {r: 0.23921569, g: 0.21176471, b: 0.1764706, a: 0.21}
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
-        - name: --ts-line-light-glow
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-fine-glow
           value: {r: 1, g: 1, b: 1, a: 0.54}
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -17134,16 +17395,14 @@ MonoBehaviour:
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur;
-            from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-category-glow-down
           value:
             value: 2
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop;
-            from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-glow-ring-w
           value:
             value: 2
@@ -17508,16 +17767,14 @@ MonoBehaviour:
             unit: 0
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-line-light-glow-width
           value:
-            value: 6
+            value: 10
             unit: 0
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-cmp-topbar-filters-tail
           value:
             value: 12
@@ -17525,7 +17782,78 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23
+            Dec'
+        - name: --ts-line-light-fine-glow-width
+          value:
+            value: 6
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-symbol-size
+          value:
+            value: 20
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-symbol-gap
+          value:
+            value: 10
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-symbol-arm-width
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-size
+          value:
+            value: 22
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-joint
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-strip
+          value:
+            value: 24
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-height
+          value:
+            value: 34
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-stroke
+          value:
+            value: 1.6
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-symbol
+          value:
+            value: 20
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 1
@@ -17824,8 +18152,32 @@ MonoBehaviour:
           value: 0.45
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha;
-            from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-line-symbol-arm-alpha
+          value: 0.6
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-reveal-time
+          value: 1.2
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-drift-speed
+          value: 10
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-wobble
+          value: 0.8
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-draw-time
+          value: 1.6
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -18450,8 +18802,7 @@ MonoBehaviour:
             - {x: 1, y: 0}
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         gradients: []
         picks:
         - name: --ts-el-disc-normal
@@ -18810,6 +19161,36 @@ MonoBehaviour:
             from valores.md'
         - name: --ts-cmp-search-disc
           value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-symbol
+          value: azulejo
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-arms
+          value: fade
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-pattern
+          value: tile-row
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-tiles-motion
+          value: reveal
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-flourish-motion
+          value: draw
           role: 
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
@@ -19617,20 +19998,27 @@ MonoBehaviour:
           value: {r: 0.11764706, g: 0.22745098, b: 0.5411765, a: 1}
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white
-            rim, the same in the 4 looks; from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-line-light
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.28}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-glow
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.05}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-fine
           value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.3}
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
-        - name: --ts-line-light-glow
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-light-fine-glow
           value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.12}
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -19638,16 +20026,14 @@ MonoBehaviour:
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its blur;
-            from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-surf-category-glow-down
           value:
             value: 2
             unit: 0
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its drop;
-            from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-glow-ring-w
           value:
             value: 1.5
@@ -20012,16 +20398,14 @@ MonoBehaviour:
             unit: 0
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-line-light-glow-width
           value:
-            value: 6
+            value: 10
             unit: 0
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-cmp-topbar-filters-tail
           value:
             value: 12
@@ -20029,7 +20413,78 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23
+            Dec'
+        - name: --ts-line-light-fine-glow-width
+          value:
+            value: 6
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-symbol-size
+          value:
+            value: 20
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-symbol-gap
+          value:
+            value: 10
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-symbol-arm-width
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-size
+          value:
+            value: 22
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-joint
+          value:
+            value: 1
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-strip
+          value:
+            value: 24
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-height
+          value:
+            value: 34
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-stroke
+          value:
+            value: 1.6
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-symbol
+          value:
+            value: 20
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 0.75
@@ -20353,8 +20808,32 @@ MonoBehaviour:
           value: 0.45
           role: 
           state: 0
-          note: 'U-MD-B1-FIX (21 Dec): the chosen point''s white glow, its alpha;
-            from valores.md'
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-line-symbol-arm-alpha
+          value: 0.6
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-reveal-time
+          value: 1.2
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-tiles-drift-speed
+          value: 10
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-wobble
+          value: 0.8
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-flourish-draw-time
+          value: 1.6
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -20884,8 +21363,7 @@ MonoBehaviour:
             - {x: 1, y: 0}
           role: 
           state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         gradients: []
         picks:
         - name: --ts-el-disc-normal
@@ -21244,6 +21722,36 @@ MonoBehaviour:
             from valores.md'
         - name: --ts-cmp-search-disc
           value: raised n1
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-symbol
+          value: azulejo
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-arms
+          value: fade
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-pattern
+          value: tile-row
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-tiles-motion
+          value: reveal
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-cmp-divider-flourish-motion
+          value: draw
           role: 
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),

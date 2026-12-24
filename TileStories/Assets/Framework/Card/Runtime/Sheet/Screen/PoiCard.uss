@@ -1,4 +1,5 @@
-/* The POI Detail Card's CONTAINER (PoiCardSheetView, BlockStackView): the layer, the sheet, its grabber and X, the
+﻿/* The POI Detail Card's container: layer, sheet, header, stack, footer.
+   The POI Detail Card's CONTAINER (PoiCardSheetView, BlockStackView): the layer, the sheet, its grabber and X, the
    pinned header slot, the scrolling stack, the footer and the rule every block shares. The blocks' own looks are in
    CardParts.uss (parts several families use) and Blocks/<Family>/<Family>.uss; the host adds them after this file.
    Written ONLY with the --ts-* tokens of CardTokens.uss: no literal colour, size or radius here or in C# (_3.1 section 3,
@@ -659,37 +660,8 @@
     margin-top: var(--ts-open-section-top-first);
 }
 
-.card-open-section__divider--hairline {
-    height: var(--ts-line-width);
+.card-open-section__divider {
     margin: 0 var(--ts-open-gutter);
-}
-
-.card-open-section__divider--ornament {
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    padding: var(--ts-space-1) 0 var(--ts-space-2) 0;
-}
-
-.card-open-section__divider-line {
-    width: var(--ts-open-ornament-line);
-    height: var(--ts-line-width);
-    margin: 0 var(--ts-space-3);
-}
-
-.card-open-section__divider-tiles {
-    height: var(--ts-open-tile);
-    flex-grow: 1;
-}
-
-.card-open-section__divider--ornament > .card-open-section__divider-tiles {
-    width: var(--ts-open-ornament-tile);
-    height: var(--ts-open-ornament-tile);
-    flex-grow: 0;
-}
-
-.card-open-section__divider-strip {
-    flex-grow: 1;
 }
 
 .card-open-section__gap {

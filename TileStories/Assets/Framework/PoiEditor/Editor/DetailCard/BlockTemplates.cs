@@ -1,37 +1,25 @@
-// BlockTemplates.cs
-//
-// Detail Card > Block Library > Templates (_3.3 R14.4, R14.5): named compositions of element rows -- each row's element, look, motion and
-// tap, never content -- that a point's block is made FROM. A template is a PRESET, like a Card Starter or a navigation Preset: adding a
-// block from one COPIES its rows (fresh ids) and nothing stays linked, so the point then owns its structure. "Re-apply" adds back the
-// template's rows the block lacks, matched by STRUCTURE (the order of the rows' elements), never touching a row the block has or any
-// content. The framework's built-in templates ship here as code; a wall's own live in card_settings.block_templates. A template is held
-// as a BlockInstanceData with no content, so the story Editor's table and edits work on it unchanged. Pure: no window, no IMGUI.
-
+// Detail Card > Block Library > Templates: presets of element rows.
+// A template holds each row's element, look, motion and tap, never content (_3.3 R14.4, R14.5); adding a block COPIES its rows,
+// Re-apply adds back the rows a block lacks by structure. Built-in templates ship here; a wall's own live in its data.
 using System.Collections.Generic;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor
 {
     internal static class BlockTemplates
     {
-        // A wall template's key (template_N, never shown) and the built-ins' (never stored in a wall's list)
         public const string KeyPrefix = "template_";
         public const string BuiltInPrefix = "builtin_";
         public const string MagazineKey = BuiltInPrefix + "story_magazine";
         public const string ShortKey = BuiltInPrefix + "story_short";
 
-        // The "+ Add block" picker of templates (NamedOptionPickerPopup): one open picker of this kind at a time
         public const string PickerKind = "block-template-picker";
         public const string PickerTitle = "Add A Block From A Template";
 
         public static bool IsBuiltIn(string key) => key != null && key.StartsWith(BuiltInPrefix, System.StringComparison.Ordinal);
 
-        // ---------------- the templates ----------------
-
-        // The framework's built-in templates, new objects each call (an edit of one never reaches the code's): "Story -- magazine", the
-        // shipped story's structure with its looks (a picture on the text column, eyebrow, title, lede, a drop-cap paragraph, headed parts, a callout,
-        // a pull quote, a pair, a tile ornament, a carousel, a video); "Story -- short": title, lede, paragraph, picture
         public static List<BlockTemplateData> BuiltIn(ElementRegistry elements)
         {
             var magazine = NewTemplate(MagazineKey, "Story -- magazine", BuiltInBlocks.StoryKind);
@@ -49,7 +37,7 @@ namespace TileStories.Editor
             AddRow(magazine, elements, BuiltInElements.Paragraph);
             AddRow(magazine, elements, BuiltInElements.PullQuote);
             AddRow(magazine, elements, BuiltInElements.PicturePair);
-            AddRow(magazine, elements, BuiltInElements.Divider, (BuiltInElements.OrnamentStyle, BuiltInElements.OrnamentAzulejo));
+            AddRow(magazine, elements, BuiltInElements.Divider, (BuiltInElements.SeparatorStyle, TsDivider.Symbol));
             AddRow(magazine, elements, BuiltInElements.Carousel);
             AddRow(magazine, elements, BuiltInElements.Video);
 
@@ -61,7 +49,6 @@ namespace TileStories.Editor
             return new List<BlockTemplateData> { magazine, shortStory };
         }
 
-        // Every template a wall offers, in the table's order: the built-ins, then the wall's own
         public static List<BlockTemplateData> All(CardSettings settings, ElementRegistry elements)
         {
             var all = BuiltIn(elements);
@@ -70,7 +57,6 @@ namespace TileStories.Editor
             return all;
         }
 
-        // The template with this key (a built-in, or the wall's own), or null
         public static BlockTemplateData Find(CardSettings settings, ElementRegistry elements, string key)
         {
             if (string.IsNullOrEmpty(key)) return null;
@@ -79,19 +65,15 @@ namespace TileStories.Editor
             return null;
         }
 
-        // The words a template is shown by ("(unnamed template)" for a blank name: never its key)
         public static string NameOf(BlockTemplateData template) =>
             template == null ? "" : string.IsNullOrWhiteSpace(template.name) ? "(unnamed template)" : template.name;
 
-        // A template's rows, in order
         public static IReadOnlyList<BlockItemData> RowsOf(BlockTemplateData template) =>
             BlockSurfaces.PageRows(template?.block, KindOf(template));
 
-        // The kind a template makes, or null when no such kind is registered
         public static BlockKindDefinition KindOf(BlockTemplateData template) =>
             template?.block != null && BlockRegistry.Shared.TryGet(template.block.kind, out var kind) ? kind : null;
 
-        // "Story, 4 rows: Title, Lede, Paragraph, Picture" (the picker's line under a template's name)
         public static string Describe(BlockTemplateData template, ElementRegistry elements)
         {
             var rows = RowsOf(template);
@@ -101,10 +83,6 @@ namespace TileStories.Editor
             return kind + ", " + (rows.Count == 1 ? "1 row" : rows.Count + " rows") + ": " + string.Join(", ", names);
         }
 
-        // ---------------- copying rows ----------------
-
-        // A NEW row of `into` with `source`'s structure: the element's defaults (ElementRow.Create: a fresh id, not validated, no content),
-        // then the source's look, motion and tap. Null when the source's element is not registered (nothing to build it from)
         public static ElementRow? CopyStructure(BlockInstanceData into, ElementRow source, ElementRegistry elements)
         {
             if (!elements.TryGet(source.Kind, out var element)) return null;
@@ -117,10 +95,6 @@ namespace TileStories.Editor
             return row;
         }
 
-        // ---------------- the wall's templates ----------------
-
-        // "Save as template" (Card Content): a new wall template from `block`'s Page -- each row's structure, no content -- named `name`.
-        // The block is then made from it (its Template line names it). Returns the template
         public static BlockTemplateData SaveAs(CardSettings settings, IReadOnlyList<POIData> pois, BlockInstanceData block, BlockKindDefinition kind,
             string name, ElementRegistry elements)
         {
@@ -139,7 +113,6 @@ namespace TileStories.Editor
             return template;
         }
 
-        // A wall copy of any template (a built-in's is how a developer makes one to edit), named "<name> (copy)", right after the wall's own
         public static BlockTemplateData Duplicate(CardSettings settings, IReadOnlyList<POIData> pois, BlockTemplateData source, ElementRegistry elements)
         {
             var copy = NewTemplate(NextKey(settings, pois), NameOf(source) + " (copy)", source.block.kind);
@@ -157,15 +130,12 @@ namespace TileStories.Editor
             return copy;
         }
 
-        // Delete the wall's template `key` (a built-in cannot be). The blocks made from it keep every row; their Template line then says
-        // the template is gone. Returns whether one went
         public static bool Remove(CardSettings settings, string key)
         {
             if (IsBuiltIn(key) || settings?.block_templates == null) return false;
             return settings.block_templates.RemoveAll(t => t != null && t.key == key) > 0;
         }
 
-        // How many blocks of the wall were made from template `key`
         public static int BlocksMadeFrom(IReadOnlyList<POIData> pois, string key)
         {
             int count = 0;
@@ -177,8 +147,6 @@ namespace TileStories.Editor
             return count;
         }
 
-        // The key of a NEW wall template: template_N with the smallest N no template holds AND no block still names -- a block made from a
-        // deleted template must never come to point at a new one (its Template line and Re-apply would follow the wrong rows)
         public static string NextKey(CardSettings settings, IReadOnlyList<POIData> pois)
         {
             var used = new HashSet<string>();
@@ -193,10 +161,6 @@ namespace TileStories.Editor
             return KeyPrefix + n;
         }
 
-        // ---------------- using a template ----------------
-
-        // A NEW block of `card` made from `template`: the next block key, the template's kind and look, a COPY of every row (fresh ids, the
-        // rows' structure, no content) and the template's key remembered. The caller adds it to the card
         public static BlockInstanceData NewBlock(POICardData card, BlockTemplateData template, ElementRegistry elements)
         {
             var kind = KindOf(template);
@@ -220,11 +184,6 @@ namespace TileStories.Editor
             return block;
         }
 
-        // "Re-apply" (R14.4): add to `block` the template's rows it lacks, by STRUCTURE -- the longest run of the template's elements that
-        // the block's Page already holds in the same order counts as present (rows the developer added, moved apart or wrote stay as they
-        // are); every other template row is added as a fresh copy, in its template place: right before the block row that holds the next
-        // template row found, else right after the row of the last one found. Never removes, reorders or writes into a row the block has.
-        // Returns the rows added, in order
         public static List<ElementRow> Reapply(BlockInstanceData block, BlockKindDefinition kind, BlockTemplateData template, ElementRegistry elements)
         {
             var added = new List<ElementRow>();
@@ -237,9 +196,6 @@ namespace TileStories.Editor
                 if (matchedTo[t] < 0 && elements.TryGet(new ElementRow(templateRows[t]).Kind, out _)) missing.Add(t);
             if (missing.Count == 0) return added;
 
-            // - each missing row's anchor, fixed before inserting: the block row held by the next template row that is present (it goes right
-            //   before it); with none after it, the row held by the last present one (it goes after it, so a row the developer added at the
-            //   end stays last); with none at all, the end
             int lastPresent = -1;
             for (int t = 0; t < templateRows.Count; t++) if (matchedTo[t] >= 0) lastPresent = t;
             var before = new List<BlockItemData>();
@@ -266,8 +222,6 @@ namespace TileStories.Editor
             return added;
         }
 
-        // For each template row, the index of the block row it is matched to (-1 = missing): the longest common subsequence of the two
-        // lists' element kinds, ties resolved towards the earliest rows
         internal static int[] MatchByStructure(IReadOnlyList<BlockItemData> template, IReadOnlyList<BlockItemData> block)
         {
             int n = template.Count, m = block.Count;
@@ -287,7 +241,6 @@ namespace TileStories.Editor
             return matched;
         }
 
-        // What Re-apply tells the developer it did (a notice: the result of their own click)
         public static string ReapplyMessage(string templateName, IReadOnlyList<ElementRow> added, ElementRegistry elements)
         {
             if (added.Count == 0) return "Nothing to add: this block already has every row of \"" + templateName + "\". Its own rows and words are unchanged.";
@@ -296,8 +249,6 @@ namespace TileStories.Editor
             return "Added " + (added.Count == 1 ? "1 row" : added.Count + " rows") + " from \"" + templateName + "\": " + string.Join(", ", names) +
                    ". Each is empty, in its place in the template; the block's other rows and words are unchanged. Ctrl+Z takes them back.";
         }
-
-        // ---------------- helpers ----------------
 
         private static bool SameElement(BlockItemData a, BlockItemData b) => new ElementRow(a).Kind == new ElementRow(b).Kind;
 
@@ -309,11 +260,9 @@ namespace TileStories.Editor
             return template;
         }
 
-        // The template block's Page list (created), or a throwaway list for a kind that composes nothing
         private static List<BlockItemData> TemplatePage(BlockTemplateData template, BlockKindDefinition kind) =>
             kind != null && BlockSurfaces.Composes(kind) ? ElementEdits.PageList(template.block, kind) : new List<BlockItemData>();
 
-        // A built-in row: the element's defaults, then the given looks
         private static void AddRow(BlockTemplateData template, ElementRegistry elements, string element, params (string Key, string Value)[] looks)
         {
             if (!elements.TryGet(element, out var definition)) return;

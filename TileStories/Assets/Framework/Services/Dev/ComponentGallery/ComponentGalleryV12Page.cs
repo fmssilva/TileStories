@@ -516,7 +516,6 @@ namespace TileStories.DevTools
             var host = new TsPanel("solid") { name = "sub1-lines-host" };
             phone.Add(At(host, 134f, 190f, 244f, 50f));
             host.Add(new TsDivider(TsDivider.Track) { name = "sub1-line-divider-track" });
-            host.Add(new TsDivider(TsDivider.Rail) { name = "sub1-line-divider-rail" });
             string[] halos = { TsHalo.Disc, TsHalo.Pill, TsHalo.Box, TsHalo.Balloon };
             for (int i = 0; i < halos.Length; i++)
                 phone.Add(At(new TsHalo { Shape = halos[i], name = "sub1-halo-" + halos[i] }, 20f + i * 92f, 270f, halos[i] == TsHalo.Pill ? 72f : 52f, 52f));

@@ -1,3 +1,6 @@
+// SectionStyleRule, tier 0: v6's defaults and every option's reading.
+// An old config loads (old divider names read as TsDivider forms); the nearest level wins; the Intensity cap keeps every eyebrow
+// token and the body ink at 7:1 over a black and a white camera (_3.3 fourth round, P3).
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -7,11 +10,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // Tier 0 of SectionStyleRule (_3.3 fourth round, P3): v6's defaults and every option read with its default, an old config loading
-    // unchanged, the three levels (the group's Section Style over Vary over the card's Start), no divider before the first section, the
-    // tint's amounts (Bands every other section, the fade over Tint Depth), Replay, the sRGB mix painted exactly through the panel's linear blend, and the
-    // contrast the Intensity cap keeps -- every eyebrow token and the body ink at 7:1 over every Start at Intensity max, light and dark,
-    // over a black and a white camera (the theme's own values)
     [Category("Card")]
     public class SectionStyleRuleTests
     {
@@ -30,13 +28,11 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(SectionStyleRule.Of(s, 1, 1, "").Once);
             Assert.AreEqual(120f, SectionStyleRule.Of(s, 1, 1, "").TintDepth);
             Assert.IsTrue(SectionStyleRule.IsOpen(new CardContainerSettings()), "Blocks Open by default");
-            // - a config written before P3 has no sections, no blocks, no Section Style: it loads as the defaults
             var old = JsonUtility.FromJson<CardSettings>("{\"container\":{\"open_stop\":\"half\"},\"navigation\":{\"bar\":{\"items\":[{\"key\":\"about\",\"families\":[\"about\"]}]}}}");
             Assert.AreEqual(CardOptions.SectionStartTiles, old.sections.start);
             Assert.AreEqual(CardOptions.BlocksOpen, old.container.blocks);
             Assert.AreEqual("", old.navigation.bar.items[0].section_style);
             Assert.AreEqual(CardOptions.StopHalf, old.container.open_stop, "its own values kept");
-            // - a P3c config has sections without Replay or Tint Depth: it loads them as the defaults
             var p3c = JsonUtility.FromJson<CardSettings>("{\"sections\":{\"start\":\"wave\",\"motion\":\"drift\"}}");
             Assert.AreEqual(CardOptions.SectionStartWave, p3c.sections.start, "its own Start kept");
             Assert.AreEqual(CardOptions.SectionReplayEveryPass, SectionStyleRule.Replay(p3c.sections));
@@ -45,7 +41,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardSectionSettings.TintDepthMin, SectionStyleRule.TintDepth(new CardSectionSettings { tint_depth = 2f }), "clamped low");
             Assert.AreEqual(CardSectionSettings.TintDepthMax, SectionStyleRule.TintDepth(new CardSectionSettings { tint_depth = 900f }), "clamped high");
             Assert.AreEqual(120f, SectionStyleRule.TintDepth(new CardSectionSettings { tint_depth = float.NaN }), "unreadable = the default");
-            // - an unknown value reads as the default; intensity clamped to the cap
             var odd = new CardSectionSettings { start = "zigzag", divider = "?", colour = "pink", motion = "spin", vary = "x", intensity = 0.3f, replay = "twice" };
             Assert.AreEqual(CardOptions.SectionReplayEveryPass, SectionStyleRule.Replay(odd));
             CollectionAssert.AreEqual(new[] { "Every Pass", "Once" }, CardOptions.SectionReplayLabels);
@@ -57,15 +52,13 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(CardSectionSettings.IntensityMax, SectionStyleRule.Intensity(odd), "v6's 0.30 reads as the cap");
             Assert.IsFalse(SectionStyleRule.IsOpen(new CardContainerSettings { blocks = CardOptions.BlocksCards }));
             CollectionAssert.AreEqual(new[] { "Plain", "Bands", "Fade", "Wave", "Tiles" }, CardOptions.SectionStartLabels, "v6's names and order");
-            CollectionAssert.AreEqual(new[] { "None", "Hairline", "Ornament", "Azulejo", "Mosaic", "Image" }, CardOptions.SectionDividerLabels);
+            CollectionAssert.AreEqual(new[] { "None", "Base line", "Light line", "Line with symbol", "Tile line", "Important line" }, DividerNameRule.SectionLabels, "the kit's line names");
         }
 
-        // _3.3 P3a review (f): one ornament per boundary -- a Tiles or Wave Start replaces the divider before it, at every level it comes
-        // from (the card's Start, Vary, a group's Section Style); Plain, Bands and Fade keep it, and the first section never has one
         [Test]
         public void ATilesOrWaveStart_ReplacesTheDividerBeforeIt_ThePlainerStartsKeepIt()
         {
-            foreach (string divider in CardOptions.SectionDividers)
+            foreach (string divider in DividerNameRule.SectionForms)
                 foreach (string start in CardOptions.SectionStarts)
                 {
                     var s = new CardSectionSettings { start = start, divider = divider };
@@ -78,9 +71,9 @@ namespace TileStories.Editor.Tests
             var card = new CardSectionSettings { start = CardOptions.SectionStartFade, divider = CardOptions.SectionDividerMosaic };
             Assert.AreEqual(CardOptions.SectionDividerNone, SectionStyleRule.Of(card, 1, 1, CardOptions.SectionStartTiles).Divider,
                 "a group's own Tiles takes its divider away, for that group alone");
-            Assert.AreEqual(CardOptions.SectionDividerMosaic, SectionStyleRule.Of(card, 2, 2, "").Divider, "...the card's Fade sections keep theirs");
+            Assert.AreEqual(TsDivider.Tiles, SectionStyleRule.Of(card, 2, 2, "").Divider, "...the card's Fade sections keep theirs (old Mosaic reads as the Tile line)");
             card.vary = CardOptions.SectionVaryByGroup;
-            CollectionAssert.AreEqual(new[] { "mosaic", "none", "none", "mosaic" },
+            CollectionAssert.AreEqual(new[] { TsDivider.Tiles, "none", "none", TsDivider.Tiles },
                 Enumerable.Range(1, 4).Select(g => SectionStyleRule.Of(card, g, g - 1, "").Divider), "By Group: fade keeps it, wave and tiles replace it");
             Assert.AreEqual(CardOptions.SectionDividerNone, SectionStyleRule.Divider(new CardSectionSettings()), "precondition: the default card has no divider");
         }
@@ -97,15 +90,13 @@ namespace TileStories.Editor.Tests
                 Enumerable.Range(0, 6).Select(g => SectionStyleRule.Of(s, g, g, "").Start), "By Group: v6's walk, group by group");
             Assert.AreEqual(CardOptions.SectionStartPlain, SectionStyleRule.Of(s, 2, 2, CardOptions.SectionStartPlain).Start, "...the group's own still wins");
             Assert.AreEqual(CardOptions.SectionDividerNone, SectionStyleRule.Of(s, 0, 0, "").Divider, "nothing stands before the first section");
-            Assert.AreEqual(CardOptions.SectionDividerAzulejo, SectionStyleRule.Of(s, 3, 3, "").Divider, "a Fade start keeps the card's divider");
+            Assert.AreEqual(TsDivider.Tiles, SectionStyleRule.Of(s, 3, 3, "").Divider, "a Fade start keeps the card's divider (old azulejo: the tile line)");
             Assert.AreEqual("--ts-family-about", SectionStyleRule.TintToken(CardOptions.SectionColourGroup, "--ts-family-about"));
             Assert.AreEqual(SectionStyleRule.AccentToken, SectionStyleRule.TintToken(CardOptions.SectionColourAccent, "--ts-family-about"));
             Assert.AreEqual(SectionStyleRule.NeutralToken, SectionStyleRule.TintToken(CardOptions.SectionColourNeutral, "--ts-family-about"));
             Assert.AreEqual("--ts-family-about-text", SectionStyleRule.TextOf("--ts-family-about"), "the eyebrow's words: the colour's text token");
         }
 
-        // The P3c review (d): the tint is a short band under the section's start, fading over Tint Depth (120 by default), then the paper --
-        // at every depth the slider reaches; Bands keeps its flat whole-section tint; Plain none
         [Test]
         public void TheTint_FadesOverTintDepth_ThenThePaper_BandsTintEveryOtherSectionFlat_PlainNone()
         {
@@ -145,13 +136,10 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(want.g, seen.g, 0.004f, a + ": green");
                 Assert.AreEqual(want.b, seen.b, 0.004f, a + ": blue");
             }
-            // - why: the raw alpha of the bright tint over the dark sheet, blended in linear, is far brighter than v6's glow
             var raw = SectionStyleRule.BlendLinear(sheet, new Color(tint.r, tint.g, tint.b, 0.12f));
             Assert.Greater(raw.r, Color.Lerp(sheet, tint, 0.12f).r + 0.1f, "precondition of the rule: a raw alpha reads far brighter");
         }
 
-        // The light card: a DARK tint over the light sheet lands on v6's mix too, every channel -- at the amount it would need a colour darker
-        // than black (each hue clamped to the same black: Group, Accent and Neutral drew one grey), so it is drawn a little more opaque
         [Test]
         public void ADarkTint_OverTheLightSheet_LandsOnV6sMix_AndKeepsItsHue()
         {
@@ -175,8 +163,6 @@ namespace TileStories.Editor.Tests
             Assert.Greater(navySeen.b, navySeen.r + 0.03f, "...the navy one reads blue");
         }
 
-        // The cap's reason, on the theme's own values: at Intensity max every eyebrow token and the body ink keep 7:1 over every Start's
-        // tint (each family's, the accent, the neutral), the open sheet over a black and a white camera, light and dark
         [Test]
         public void AtIntensityMax_EveryEyebrowAndTheBodyInk_Keep7To1_OverEveryTint_LightAndDark_OverAnyCamera()
         {

@@ -1,4 +1,5 @@
-/* The UI components (_3.3 R14.2, R17.5): the element components a composed block draws its rows with, the Open Row and the composed view.
+﻿/* The card's element components: rows, the Open Row, the composed view.
+   The UI components (_3.3 R14.2, R17.5): the element components a composed block draws its rows with, the Open Row and the composed view.
    Written only with the theme's tokens (T2) and the components' own T3 tokens (ElementTokens.uss), which default to theme tokens or to a value on the
    4 / 8 scale (D7). Drawn on any panel (R15.2): nothing here names the card's sheet. Sizes: the prototype's magazine page (_3.3.1).
    --ts-el-leading (per element, read by its component): the lines' pitch as a percentage of the FACE's own line height -- TextCore's
@@ -298,24 +299,7 @@
 /* ---------------- divider, spacer ---------------- */
 
 .ts-el-divider {
-    flex-direction: row;
-    align-items: center;
     margin-top: var(--ts-el-gap-section);
-    min-height: 34px;
-}
-
-.ts-el-divider__line {
-    flex-grow: 1;
-    height: 2px;
-    background-color: var(--ts-hair);
-}
-
-.ts-el-divider__ornament {
-    width: 34px;
-    height: 34px;
-    margin: 0 var(--ts-space-3);
-    color: var(--ts-accent-text);
-    flex-shrink: 0;
 }
 
 .ts-el-spacer { margin-top: 0; }

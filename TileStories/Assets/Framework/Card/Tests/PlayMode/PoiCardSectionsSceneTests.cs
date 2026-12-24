@@ -1,3 +1,6 @@
+// The card's OPEN sections on the real scene with real input.
+// The default Blocks Open, every option value (the divider as each TsDivider form), the start tiles' reveal and drift, Reduce
+// Motion still, and the tint band (_3.3 fourth round).
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,9 +15,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The card's OPEN sections on the REAL scene with the Ribeira Palace's card and real input: the default Blocks Open, every option value,
-    // the pairs that interact, the Reveal under real drags, Tint Depth on the render, and the landing under the top band's foot.
-    // Prints feed the sections sheets.
     [Category("Card")]
     public class PoiCardSectionsSceneTests : SearchSceneFixture
     {
@@ -193,7 +193,7 @@ namespace TileStories.Tests
         private static IEnumerable<string> OptionValues()
         {
             foreach (string v in CardOptions.SectionStarts) yield return "start=" + v;
-            foreach (string v in CardOptions.SectionDividers) yield return "divider=" + v;
+            foreach (string v in DividerNameRule.SectionForms) yield return "divider=" + v;
             foreach (string v in CardOptions.SectionColours) yield return "colour=" + v;
             foreach (string v in CardOptions.SectionMotions) yield return "motion=" + v;
             foreach (string v in CardOptions.SectionVaries) yield return "vary=" + v;
@@ -251,15 +251,14 @@ namespace TileStories.Tests
                     Assert.AreEqual(DisplayStyle.None, sections[0].Open.Divider.resolvedStyle.display, "never before the first section");
                     bool drawn = value != CardOptions.SectionDividerNone;
                     Assert.AreEqual(drawn, second.Divider.resolvedStyle.display == DisplayStyle.Flex, value + ": the divider before the second");
-                    if (value == CardOptions.SectionDividerHairline) Assert.AreEqual(1f, second.Divider.layout.height, 0.5f, "a 1 pt line");
-                    if (value == CardOptions.SectionDividerOrnament)
+                    if (drawn) Assert.AreEqual(value, second.Divider.Form, value + ": the kit's line in that form");
+                    if (value == TsDivider.Track) Assert.AreEqual(CardTestInput.TokenPx("--ts-divider-width"), second.Divider.layout.height, 0.5f, "the base line's width");
+                    if (value == TsDivider.Symbol) Assert.AreEqual(CardTestInput.TokenPx(TsDivider.SymbolSize), second.Divider.SymbolIcon.layout.width, 0.5f, "one symbol between two arms");
+                    if (value == TsDivider.Tiles)
                     {
-                        Assert.AreEqual(22f, second.DividerTiles.layout.width, 0.5f, "one 22 pt tile");
-                        Assert.AreEqual(DisplayStyle.Flex, second.OrnamentLeft.resolvedStyle.display, "between two lines");
+                        Assert.AreEqual(second.Edge.layout.width - 2f * CardTestInput.TokenPx("--ts-open-gutter"), second.Divider.layout.width, 1f, "a strip of tiles across");
+                        Assert.AreEqual("picture", second.Divider.PatternNow, "Divider Image: the strip's picture repeated");
                     }
-                    if (value == CardOptions.SectionDividerAzulejo) Assert.AreEqual(second.Edge.layout.width, second.DividerTiles.layout.width, 1f, "a strip of tiles across");
-                    if (value == CardOptions.SectionDividerMosaic || value == CardOptions.SectionDividerImage)
-                        Assert.IsNotNull(second.DividerStrip.resolvedStyle.backgroundImage.texture, value + ": the strip's picture repeated");
                     Assert.AreEqual(DisplayStyle.None, second.StartTiles.resolvedStyle.display, value + ": no tile row under the divider");
                     break;
                 case "colour":
@@ -316,6 +315,43 @@ namespace TileStories.Tests
             }
             ThemeController.SetMode(CardOptions.ModeLight);
             yield return CardTestInput.Settle(0.2f);
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_TheSectionDivider_InEachLevel_FourLooks()
+        {
+            try
+            {
+                foreach (string style in new[] { "premium", "playful" })
+                    foreach (string mode in CardOptions.Modes)
+                        foreach (string form in TsDivider.Forms)
+                        {
+                            var profile = TileStories.AppShell.AppProfileHost.Service;
+                            profile?.Set(ProfileService.Theme, style, ProfileService.SettingsSource);
+                            profile?.Set(ProfileService.Mode, mode, ProfileService.SettingsSource);
+                            ThemeController.SetTheme(style);
+                            ThemeController.SetMode(mode);
+                            yield return Open(c => { c.sections.divider = form; c.sections.start = CardOptions.SectionStartFade; });
+                            var section = Sections[1];
+                            yield return ShowSection(section);
+                            Scroll.scrollOffset = new Vector2(0f, Stack.TopInScroll(section.Root) - Scroll.contentViewport.layout.height / 3f);
+                            yield return CardTestInput.UntilStill(Sheet);
+                            section.Open.Divider.Progress = 1f;
+                            yield return CardTestInput.Settle(0.2f);
+                            Assert.AreEqual(form, section.Open.Divider.Form, style + " " + mode + ": the section's line in its form");
+                            Texture2D shot = null;
+                            yield return ThemePixelSet.GrabStill("card_" + form, null, r => shot = r);
+                            Assert.IsNotNull(shot, "precondition: the print was grabbed");
+                            System.IO.File.WriteAllBytes(TestEvidence.PathFor("rounds/U-KIT-SEP-1/card", $"card_{style}_{mode}_{form}.png"), shot.EncodeToPNG());
+                            Object.Destroy(shot);
+                        }
+            }
+            finally
+            {
+                TileStories.AppShell.AppProfileHost.Service?.Set(ProfileService.Theme, "premium", ProfileService.SettingsSource);
+                ThemeController.SetTheme("premium");
+                ThemeController.SetMode(CardOptions.ModeLight);
+            }
         }
 
         [Ignore("redesign: Start x Colour tints on the render; the card onto the global tokens G1-G43, M2b")]
@@ -497,9 +533,10 @@ namespace TileStories.Tests
                 Assert.AreEqual(0f, section.Open.StartTileOptions.Offset, "the Start never slides: it rests");
                 Assert.IsTrue(AllWhole(section, 16), "...and is whole up there");
 
-                yield return Open(c => { c.sections.motion = CardOptions.SectionMotionDrift; c.sections.divider = CardOptions.SectionDividerAzulejo; c.sections.start = CardOptions.SectionStartFade; c.container.reduce_motion = reduce; });
+                yield return Open(c => { c.sections.motion = CardOptions.SectionMotionDrift; c.sections.divider = CardOptions.SectionDividerMosaic; c.sections.start = CardOptions.SectionStartFade; c.container.reduce_motion = reduce; });
                 section = Sections[1];
                 Assert.AreEqual(DisplayStyle.Flex, section.Open.Divider.resolvedStyle.display, "precondition: before a Fade start the divider is drawn");
+                Assert.AreEqual(TsDivider.Mosaic, section.Open.Divider.PatternNow, "an old mosaic card keeps its mosaic pattern");
                 now = 0;
                 foreach (var s in Sections)
                 {
@@ -511,8 +548,8 @@ namespace TileStories.Tests
                 Assert.AreEqual(!reduce, section.Open.Drifting, reduce ? "Reduce Motion: no drift" : "Drift runs once the row shows");
                 now = 1.3;
                 for (int f = 0; f < 3; f++) yield return null;
-                if (reduce) Assert.AreEqual(0f, section.Open.DividerTileOptions.Offset, "Reduce Motion: the divider holds still");
-                else Assert.AreEqual(13f, section.Open.DividerTileOptions.Offset, 0.5f, "Drift: the divider's tiles slide 10 pt a second");
+                if (reduce) Assert.AreEqual(0f, section.Open.DriftOffset, "Reduce Motion: the divider holds still");
+                else Assert.AreEqual(13f, section.Open.DriftOffset, 0.5f, "Drift: the old mosaic slides 10 pt a second");
             }
         }
 

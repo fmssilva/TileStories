@@ -1,3 +1,6 @@
+// Block templates and the story Editor's last rows, on the real window.
+// Add, look, move, delete and Undo on a template's rows; a block made from a template; the Custom preview rows
+// (_3.3 S3b: R14.4, R14.5, R17.1, R17.3).
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,14 +18,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // Block templates and the story Editor's last rows (_3.3 S3b: R14.4, R14.5, R17.1, R17.3, the S3a review) on the REAL POI Editor window
-    // with REAL clicks and typing on the shipped wall, each gesture in one editor tick (40-testing 4.2.3), every effect read back from the
-    // config and through BlockTemplates / BlockSurfaces, each ONE undo step taken back by a real Ctrl+Z:
-    //   - Detail Card > Block Library > Templates: the built-ins listed, Duplicate, rename, edit a template's rows with the Page's own
-    //     table, delete with its question (Cancel / Confirm)
-    //   - Card Content: Save as template, "+ From a template...", Re-apply (only the missing rows), the Card Starter's template rows
-    //   - the compact dropdown (more than 4 options), the Preview's Tap and Block Entry rows
-    // Questions are answered through EditorDecision.Responder: a test never meets a modal (40-testing 4.2.2).
     [Category("PoiEditor")]
     public class BlockTemplateEditorTabTests
     {
@@ -58,7 +53,6 @@ namespace TileStories.Editor.Tests
         private POIData Point(string id) => _window.Config.pois.Single(p => p.id == id);
         private List<BlockTemplateData> WallTemplates => _window.Config.card_settings.block_templates;
 
-        // The window on the shipped wall, on `tab` with `foldout` open; every question recorded and answered `answer`
         private IEnumerator Open(string tab, string foldout, DecisionAnswer answer = DecisionAnswer.Cancel, Action before = null)
         {
             _asked.Clear();
@@ -69,10 +63,8 @@ namespace TileStories.Editor.Tests
             yield return _window.WaitForRepaint();
         }
 
-        // Detail Card > Block Library, open
         private IEnumerator OpenTheLibrary(DecisionAnswer answer = DecisionAnswer.Cancel) => Open("card", "_showCardBlockLibrary", answer);
 
-        // Specific Marker > `poiId` > Card Content, its block `blockKey` open (when given)
         private IEnumerator OpenCardContent(string poiId, string blockKey = null, params string[] composedParts)
         {
             yield return Open("places", "_showPoiCardContent", DecisionAnswer.Cancel, () =>
@@ -98,10 +90,9 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(stepsBefore, _window.UndoStepsLeft, what + ": Ctrl+Z took it back");
         }
 
-        // A real click on the button that opens a picker of `kind`, then a real click on its row `index`
         private IEnumerator PickFrom(string buttonProbe, string kind, int index)
         {
-            EditorPopup.ShowWhileUnattended = true;   // the picker is a real popup (only here: the notices stay in the queue the tests read)
+            EditorPopup.ShowWhileUnattended = true;
             var seen = new Dictionary<int, Rect>();
             NamedOptionPickerPopup.RowRectProbe = (i, r) => seen[i] = r;
             yield return Click(buttonProbe);
@@ -119,8 +110,6 @@ namespace TileStories.Editor.Tests
             EditorPopup.ShowWhileUnattended = false;
         }
 
-        // Set up state through the window's own history (one recorded step, like any popup edit), so what a test measures after it is
-        // only the gesture under test
         private IEnumerator Setup(Action edit)
         {
             typeof(POIEditorToolWindow).GetMethod("ApplyPopupEdit", Instance).Invoke(_window.Editor, new object[] { edit });
@@ -128,8 +117,6 @@ namespace TileStories.Editor.Tests
         }
 
         private static List<string> Kinds(IEnumerable<BlockItemData> rows) => rows.Select(r => new ElementRow(r).Kind).ToList();
-
-        // ---------------- Detail Card > Block Library > Templates ----------------
 
         [UnityTest]
         public IEnumerator TheTemplatesTable_ListsTheBuiltIns_Duplicate_ThenARealRename_EachOneUndoStep_AndDrawingWritesNothing()
@@ -172,17 +159,16 @@ namespace TileStories.Editor.Tests
                 "a template's table has no Validated and no P marks");
             int steps = _window.UndoStepsLeft;
 
-            // - "+ Add element", then Divider from the same palette as the Page's
             yield return Click("Template page add#0");
             yield return Click("Template page add " + BuiltInElements.Divider + "#0");
             CollectionAssert.AreEqual(new[] { BuiltInElements.Title, BuiltInElements.Lede, BuiltInElements.Paragraph, BuiltInElements.Picture, BuiltInElements.Divider },
                 Kinds(BlockTemplates.RowsOf(WallTemplates.Single())), "the divider added at the end");
             Assert.AreEqual(steps + 1, _window.UndoStepsLeft, "add: one step");
-            // - the new row is born open: its Look is there, its content is not (a template holds no words)
-            Assert.IsTrue(_window.ScreenRects.ContainsKey("Template page look ornament 1#4"), "the new row's Look");
+            Assert.IsTrue(_window.ScreenRects.ContainsKey("Template page look ornament#4"), "the new row's Look: the Separator, a list of the five lines");
             Assert.IsFalse(_window.ScreenRects.Keys.Any(k => k.StartsWith("Template page text")), "no content field in a template");
+            yield return Click("Template page look ornament#4");
             yield return Click("Template page look ornament 1#4");
-            Assert.AreEqual(BuiltInElements.OrnamentAzulejo, new ElementRow(BlockTemplates.RowsOf(WallTemplates.Single())[4]).Value(BuiltInElements.OrnamentStyle));
+            Assert.AreEqual(TsDivider.Forms[1], new ElementRow(BlockTemplates.RowsOf(WallTemplates.Single())[4]).Value(BuiltInElements.SeparatorStyle));
             Assert.AreEqual(steps + 2, _window.UndoStepsLeft, "a look: one step");
 
             yield return Click("Template page up#4");
@@ -203,7 +189,6 @@ namespace TileStories.Editor.Tests
         {
             var answer = confirm ? DecisionAnswer.Confirm : DecisionAnswer.Cancel;
             yield return OpenTheLibrary(answer);
-            // - a wall template, and a block made from it on The Camera (through the window's history)
             yield return Setup(() =>
             {
                 var config = _window.Config;
@@ -230,8 +215,6 @@ namespace TileStories.Editor.Tests
             yield return UndoesInOneStep(steps, "Delete Template");
             Assert.AreEqual(1, WallTemplates.Count, "Ctrl+Z: the template is back");
         }
-
-        // ---------------- Card Content: Save as template, + From a template, Re-apply, the Card Starter ----------------
 
         [UnityTest]
         public IEnumerator SaveAsTemplate_ARealClickMakesATemplateOfTheStorysStructure_NamedAfterThePoint_SaysWhere_AndCtrlZ()
@@ -270,7 +253,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { BuiltInElements.Title, BuiltInElements.Lede, BuiltInElements.Paragraph, BuiltInElements.Picture },
                 Kinds(BlockSurfaces.PageRows(block, Story)));
             Assert.IsTrue(Field<Dictionary<string, bool>>("_cardBlockFoldouts")[EmptyPoint + "/" + block.key], "the new block opens");
-            // - the card's own rule names what is left to fill: a required row with no complete content
             var built = BlockStackBuilder.Build(Point(EmptyPoint), _window.Config.card_settings, BlockRegistry.Shared, _window.Config.pois);
             Assert.IsTrue(built.Skipped.Any(s => ReferenceEquals(s.Instance, block)), "an empty story is named under its row, not shown to a visitor");
             yield return _window.WaitForRepaint();
@@ -287,7 +269,6 @@ namespace TileStories.Editor.Tests
             yield return PickFrom("Card add from template#0", BlockTemplates.PickerKind, 0);
             var block = Point(EmptyPoint).card.blocks.Last();
             Assert.AreEqual(17, BlockSurfaces.PageRows(block, Story).Count, "precondition: a magazine block");
-            // - the developer deletes the eyebrow (row 2) and the video (row 17) with real clicks, and writes the title
             yield return Click("Story page delete#16");
             yield return Click("Story page delete#1");
             yield return Setup(() =>
@@ -338,12 +319,9 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(before, Point(authored).card.blocks.Select(b => b.key));
         }
 
-        // ---------------- the compact dropdown, the Preview's Tap and Block Entry ----------------
-
         [UnityTest]
         public IEnumerator MoreThanFourOptions_IsOneCompactDropdown_ARealClickOpensItsList_APickClosesIt_FourOrFewerStaySegments_AndCtrlZ()
         {
-            // - the hero picture (7 effects) and the title (4) open on their Motion parts
             yield return OpenCardContent(Painting, StoryKey, "row/el_12", "row/el_12/Motion", "row/el_2", "row/el_2/Motion");
             Assert.IsTrue(_window.ScreenRects.ContainsKey("Story page motion effect 0#2"), "the title's 4 effects stay segments, all in view");
             Assert.IsTrue(_window.ScreenRects.ContainsKey("Story page motion effect#0"), "the picture's effect is one dropdown");

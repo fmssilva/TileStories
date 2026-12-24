@@ -1,8 +1,5 @@
-// POIEditorToolWindow.CardSectionsHelp.cs
-//
-// Partial: every (i) text and Test guide of Detail Card > Sections and of the Bar Groups' Section Style (ASCII, app-agnostic, Editor controls
-// only).
-
+// Partial: every (i) text and Test guide of Detail Card > Sections.
+// Also the Bar Groups' Section Style; ASCII, app-agnostic, Editor controls only.
 namespace TileStories.Editor
 {
     public partial class POIEditorToolWindow
@@ -21,16 +18,13 @@ namespace TileStories.Editor
             "colour, rounded at the top corners, then the fade.";
 
         private const string CardSectionsDividerHelp =
-            "What stands between two sections (never before the first). None (the default): only space. Hairline: a thin line. Ornament: one " +
-            "tile between two short lines. Azulejo: a strip of tiles. Mosaic: small woven tiles. Image: your own tileable strip picture " +
-            "(Divider Image), repeated across.";
+            "What stands between two sections (never before the first): one of the App tab's separators (App > Styles > Lines and light > " +
+            "Separators). None (the default): only space. Base line, Light line, Line with symbol, Tile line (with Divider Image: your own " +
+            "tileable strip instead of the tiles) or Important line. Each one's look (symbol, pattern, motion) is set there, for every card.";
 
         private const string CardSectionsDividerImageHelp =
             "The strip picture Divider Image repeats across the card: a path under the card's Media Folder (Card Container), for example " +
-            "dividers/strip.png. Make it tileable: its left and right edges must meet. It is drawn 24 points high.";
-
-        private const string CardSectionsNoImageNote =
-            "Divider is Image but no Divider Image is set: no divider draws. Type the strip picture's path under the Media Folder.";
+            "dividers/strip.png. Make it tileable: its left and right edges must meet. Empty: the Tile line's own pattern.";
 
         private const string CardSectionsColourHelp =
             "The colour a section's start is drawn in. Group (the default): its Navigation Bar group's colour. Accent: the theme's accent for " +

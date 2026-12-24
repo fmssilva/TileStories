@@ -100,11 +100,11 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheDivider_HasOneFormAndOneWay()
         {
-            var d = new TsDivider(TsDivider.Rail, true);
-            Assert.IsTrue(d.ClassListContains("ts-divider--rail") && d.ClassListContains("ts-divider--down"));
+            var d = new TsDivider(TsDivider.Tiles, true);
+            Assert.IsTrue(d.ClassListContains("ts-divider--tiles") && d.ClassListContains("ts-divider--down"));
             d.Form = TsDivider.Track;
             d.Down = false;
-            Assert.IsFalse(d.ClassListContains("ts-divider--rail") || d.ClassListContains("ts-divider--down"));
+            Assert.IsFalse(d.ClassListContains("ts-divider--tiles") || d.ClassListContains("ts-divider--down"));
             Assert.IsTrue(d.ClassListContains("ts-divider--track") && d.ClassListContains("ts-divider--across"));
             Assert.AreEqual(PickingMode.Ignore, d.pickingMode, "a line takes no tap");
         }

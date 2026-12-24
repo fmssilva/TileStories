@@ -57,10 +57,13 @@
 
 .ts-row--chosen-plain.ts-row--chosen { background-color: var(--ts-surface); }
 
-.ts-divider { background-color: var(--ts-divider); border-top-left-radius: var(--ts-divider-width); border-top-right-radius: var(--ts-divider-width); border-bottom-left-radius: var(--ts-divider-width); border-bottom-right-radius: var(--ts-divider-width); }
-.ts-divider--across { height: var(--ts-divider-width); }
-.ts-divider--down { width: var(--ts-divider-width); }
-.ts-divider--light { background-color: initial; }
+.ts-divider--track { background-color: var(--ts-divider); border-top-left-radius: var(--ts-divider-width); border-top-right-radius: var(--ts-divider-width); border-bottom-left-radius: var(--ts-divider-width); border-bottom-right-radius: var(--ts-divider-width); }
+.ts-divider--track.ts-divider--across { height: var(--ts-divider-width); }
+.ts-divider--track.ts-divider--down { width: var(--ts-divider-width); }
+.ts-divider--symbol, .ts-divider--flourish { flex-direction: row; justify-content: center; align-items: center; }
+.ts-divider--tiles { overflow: hidden; }
+.ts-divider__symbol { flex-shrink: 0; }
+.ts-divider__fill { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
 
 .ts-open-row {
     flex-direction: row;

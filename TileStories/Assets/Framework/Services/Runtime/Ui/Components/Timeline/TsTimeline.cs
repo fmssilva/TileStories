@@ -62,7 +62,7 @@ namespace TileStories.Services
         public TsTimeline(string look, string direction = Vertical)
         {
             AddToClassList(Block);
-            Rail = new TsDivider(TsDivider.Rail, true) { name = "rail" };
+            Rail = new TsDivider(TsDivider.Track, true) { name = "rail" };
             Rail.AddToClassList(Block + "__rail");
             Lead = new VisualElement { name = "lead", pickingMode = PickingMode.Ignore };
             Lead.AddToClassList(Block + "__lead");
@@ -460,7 +460,7 @@ namespace TileStories.Services
         {
             var e = new Event
             {
-                Box = new VisualElement(), Dot = new TsStatusDot("event"), Rail = new TsDivider(TsDivider.Rail, true), Body = new VisualElement(), Date = new TsText("", "caption") { UnityBox = true, Weight = "bold" },
+                Box = new VisualElement(), Dot = new TsStatusDot("event"), Rail = new TsDivider(TsDivider.Track, true), Body = new VisualElement(), Date = new TsText("", "caption") { UnityBox = true, Weight = "bold" },
                 Title = new TsText("", "label") { UnityBox = true },
             };
             e.Box.AddToClassList(Block + "__event");

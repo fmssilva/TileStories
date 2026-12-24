@@ -2712,8 +2712,10 @@
     --ts-surf-category-8: rgb(52, 119, 131);
     --ts-surf-category-ink: rgb(255, 255, 255);
     --ts-surf-category-chosen: rgb(30, 58, 138);
-    --ts-line-light: rgba(61, 54, 45, 0.21);
-    --ts-line-light-glow: rgba(255, 255, 255, 0.54);
+    --ts-line-light: rgba(61, 54, 45, 0.55);
+    --ts-line-light-glow: rgba(255, 255, 255, 0.9);
+    --ts-line-light-fine: rgba(61, 54, 45, 0.21);
+    --ts-line-light-fine-glow: rgba(255, 255, 255, 0.54);
     --ts-surf-category-glow-size: 3px;
     --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 2px;
@@ -2757,8 +2759,18 @@
     --ts-topbar-fade-tail: 20px;
     --ts-surf-glass-blur: 0px;
     --ts-line-light-width: 1px;
-    --ts-line-light-glow-width: 6px;
+    --ts-line-light-glow-width: 10px;
     --ts-cmp-topbar-filters-tail: 12px;
+    --ts-line-light-fine-glow-width: 6px;
+    --ts-line-symbol-size: 20px;
+    --ts-line-symbol-gap: 10px;
+    --ts-line-symbol-arm-width: 1px;
+    --ts-line-tiles-size: 22px;
+    --ts-line-tiles-joint: 1px;
+    --ts-line-tiles-strip: 24px;
+    --ts-line-flourish-height: 34px;
+    --ts-line-flourish-stroke: 1.6px;
+    --ts-line-flourish-symbol: 20px;
     --ts-glow-ring-a: 0;
     --ts-glow-halo-a: 0.42;
     --ts-glow-halo-blur: 14;
@@ -2804,6 +2816,11 @@
     --ts-surf-glass-a: 0.7;
     --ts-surf-category-tint: 0.45;
     --ts-surf-category-glow-alpha: 0.45;
+    --ts-line-symbol-arm-alpha: 0.6;
+    --ts-line-tiles-reveal-time: 1.2;
+    --ts-line-tiles-drift-speed: 10;
+    --ts-line-flourish-wobble: 0;
+    --ts-line-flourish-draw-time: 1.6;
     --ts-chosen-blur-alpha: 0.45;
 }
 
@@ -2898,8 +2915,10 @@
     --ts-surf-category-8: rgb(52, 119, 131);
     --ts-surf-category-ink: rgb(255, 255, 255);
     --ts-surf-category-chosen: rgb(30, 58, 138);
-    --ts-line-light: rgba(255, 255, 255, 0.27);
-    --ts-line-light-glow: rgba(255, 255, 255, 0.108);
+    --ts-line-light: rgba(255, 255, 255, 0.25);
+    --ts-line-light-glow: rgba(255, 255, 255, 0.045);
+    --ts-line-light-fine: rgba(255, 255, 255, 0.27);
+    --ts-line-light-fine-glow: rgba(255, 255, 255, 0.108);
     --ts-surf-category-glow-size: 3px;
     --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 1.5px;
@@ -2943,8 +2962,18 @@
     --ts-topbar-fade-tail: 20px;
     --ts-surf-glass-blur: 0px;
     --ts-line-light-width: 1px;
-    --ts-line-light-glow-width: 6px;
+    --ts-line-light-glow-width: 10px;
     --ts-cmp-topbar-filters-tail: 12px;
+    --ts-line-light-fine-glow-width: 6px;
+    --ts-line-symbol-size: 20px;
+    --ts-line-symbol-gap: 10px;
+    --ts-line-symbol-arm-width: 1px;
+    --ts-line-tiles-size: 22px;
+    --ts-line-tiles-joint: 1px;
+    --ts-line-tiles-strip: 24px;
+    --ts-line-flourish-height: 34px;
+    --ts-line-flourish-stroke: 1.6px;
+    --ts-line-flourish-symbol: 20px;
     --ts-glow-ring-a: 0;
     --ts-glow-halo-a: 0.3;
     --ts-glow-halo-blur: 14;
@@ -2991,6 +3020,11 @@
     --ts-surf-glass-a: 0.88;
     --ts-surf-category-tint: 0.45;
     --ts-surf-category-glow-alpha: 0.45;
+    --ts-line-symbol-arm-alpha: 0.6;
+    --ts-line-tiles-reveal-time: 1.2;
+    --ts-line-tiles-drift-speed: 10;
+    --ts-line-flourish-wobble: 0;
+    --ts-line-flourish-draw-time: 1.6;
     --ts-chosen-blur-alpha: 0.45;
 }
 
@@ -3170,8 +3204,10 @@
     --ts-surf-category-8: rgb(52, 119, 131);
     --ts-surf-category-ink: rgb(255, 255, 255);
     --ts-surf-category-chosen: rgb(30, 58, 138);
-    --ts-line-light: rgba(61, 54, 45, 0.21);
-    --ts-line-light-glow: rgba(255, 255, 255, 0.54);
+    --ts-line-light: rgba(61, 54, 45, 0.55);
+    --ts-line-light-glow: rgba(255, 255, 255, 0.9);
+    --ts-line-light-fine: rgba(61, 54, 45, 0.21);
+    --ts-line-light-fine-glow: rgba(255, 255, 255, 0.54);
     --ts-surf-category-glow-size: 3px;
     --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 2px;
@@ -3226,8 +3262,18 @@
     --ts-topbar-fade-tail: 20px;
     --ts-surf-glass-blur: 0px;
     --ts-line-light-width: 1px;
-    --ts-line-light-glow-width: 6px;
+    --ts-line-light-glow-width: 10px;
     --ts-cmp-topbar-filters-tail: 12px;
+    --ts-line-light-fine-glow-width: 6px;
+    --ts-line-symbol-size: 20px;
+    --ts-line-symbol-gap: 10px;
+    --ts-line-symbol-arm-width: 1px;
+    --ts-line-tiles-size: 22px;
+    --ts-line-tiles-joint: 1px;
+    --ts-line-tiles-strip: 24px;
+    --ts-line-flourish-height: 34px;
+    --ts-line-flourish-stroke: 1.6px;
+    --ts-line-flourish-symbol: 20px;
     --ts-glow-ring-a: 1;
     --ts-glow-halo-a: 0.4;
     --ts-glow-halo-blur: 11;
@@ -3285,6 +3331,11 @@
     --ts-surf-glass-a: 0.6;
     --ts-surf-category-tint: 0.45;
     --ts-surf-category-glow-alpha: 0.45;
+    --ts-line-symbol-arm-alpha: 0.6;
+    --ts-line-tiles-reveal-time: 1.2;
+    --ts-line-tiles-drift-speed: 10;
+    --ts-line-flourish-wobble: 0.8;
+    --ts-line-flourish-draw-time: 1.6;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
@@ -3442,8 +3493,10 @@
     --ts-surf-category-8: rgb(52, 119, 131);
     --ts-surf-category-ink: rgb(255, 255, 255);
     --ts-surf-category-chosen: rgb(30, 58, 138);
-    --ts-line-light: rgba(214, 226, 255, 0.3);
-    --ts-line-light-glow: rgba(214, 226, 255, 0.12);
+    --ts-line-light: rgba(214, 226, 255, 0.28);
+    --ts-line-light-glow: rgba(214, 226, 255, 0.05);
+    --ts-line-light-fine: rgba(214, 226, 255, 0.3);
+    --ts-line-light-fine-glow: rgba(214, 226, 255, 0.12);
     --ts-surf-category-glow-size: 3px;
     --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 1.5px;
@@ -3498,8 +3551,18 @@
     --ts-topbar-fade-tail: 20px;
     --ts-surf-glass-blur: 0px;
     --ts-line-light-width: 1px;
-    --ts-line-light-glow-width: 6px;
+    --ts-line-light-glow-width: 10px;
     --ts-cmp-topbar-filters-tail: 12px;
+    --ts-line-light-fine-glow-width: 6px;
+    --ts-line-symbol-size: 20px;
+    --ts-line-symbol-gap: 10px;
+    --ts-line-symbol-arm-width: 1px;
+    --ts-line-tiles-size: 22px;
+    --ts-line-tiles-joint: 1px;
+    --ts-line-tiles-strip: 24px;
+    --ts-line-flourish-height: 34px;
+    --ts-line-flourish-stroke: 1.6px;
+    --ts-line-flourish-symbol: 20px;
     --ts-glow-ring-a: 0.75;
     --ts-glow-halo-a: 0;
     --ts-glow-halo-blur: 9;
@@ -3561,6 +3624,11 @@
     --ts-surf-glass-a: 0.88;
     --ts-surf-category-tint: 0.45;
     --ts-surf-category-glow-alpha: 0.45;
+    --ts-line-symbol-arm-alpha: 0.6;
+    --ts-line-tiles-reveal-time: 1.2;
+    --ts-line-tiles-drift-speed: 10;
+    --ts-line-flourish-wobble: 0.8;
+    --ts-line-flourish-draw-time: 1.6;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {

@@ -34,6 +34,25 @@ namespace TileStories.Editor.Tests
             {
                 ["StepsPerQuarter"] = "geometry: how finely the Sub-row line's turn is cut to carry its fade (no look value; U-CL C8)",
             },
+            ["Assets/Framework/Services/LookKit/DotRow.cs"] = new()
+            {
+                ["Rows"] = "shape: the fine mosaic's raster (rows, dot radius, end fade), on the mosaic's pitch",
+                ["Radius"] = "shape: the fine mosaic's raster (rows, dot radius, end fade), on the mosaic's pitch",
+                ["FadeShare"] = "shape: the fine mosaic's raster (rows, dot radius, end fade), on the mosaic's pitch",
+            },
+            ["Assets/Framework/Services/LookKit/Flourish.cs"] = new()
+            {
+                ["BoxHeight"] = "shape: the flourish's own 400 x 40 design box (dividers.jpg 5a)",
+                ["Mid"] = "shape: the flourish's own 400 x 40 design box (dividers.jpg 5a)",
+                ["LineStart"] = "shape: the flourish's line, gap, end dot and diamonds in its design box",
+                ["CentreGap"] = "shape: the flourish's line, gap, end dot and diamonds in its design box",
+                ["DotAt"] = "shape: the flourish's line, gap, end dot and diamonds in its design box",
+                ["DotRadius"] = "shape: the flourish's line, gap, end dot and diamonds in its design box",
+                ["DiamondNear"] = "shape: the flourish's line, gap, end dot and diamonds in its design box",
+                ["DiamondAlpha"] = "shape: the outer diamond's share of the line's ink (a part alpha, like TileRow's)",
+                ["CurveSteps"] = "geometry: how finely a curl's cubic is cut",
+                ["LeftCurls"] = "shape: the curls' cubic points in the design box",
+            },
             ["Assets/Framework/Services/LookKit/PathCrumbFitRule.cs"] = new()
             {
                 ["ShownFrom"] = "behaviour: the crumbs' fit (the root's share, when crumbs fold)",
@@ -416,7 +435,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Card/Runtime/Blocks/Media/PreviewBlockView.cs"] = (2, "A10"),
                 ["Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs"] = (2, "A10"),
                 ["Assets/Framework/Card/Runtime/Elements/CalloutElement.cs"] = (2, "A8"),
-                ["Assets/Framework/Card/Runtime/Elements/DividerElement.cs"] = (2, "A8"),
                 ["Assets/Framework/Card/Runtime/Elements/ElementMotion.cs"] = (4, "A8"),
                 ["Assets/Framework/Card/Runtime/Elements/LineElement.cs"] = (2, "A8"),
                 ["Assets/Framework/Card/Runtime/Elements/ListElement.cs"] = (3, "A8"),
@@ -428,7 +446,7 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/CardImage.cs"] = (2, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs"] = (6, "A7"),
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/Light/RimLightView.cs"] = (3, "A7"),
-                ["Assets/Framework/Card/Runtime/Sheet/Screen/OpenSectionView.cs"] = (9, "A7"),
+                ["Assets/Framework/Card/Runtime/Sheet/Screen/OpenSectionView.cs"] = (3, "A7"),
                 ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = (7, "A14"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (3, "A3"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs"] = (2, "A3"),
@@ -468,6 +486,7 @@ namespace TileStories.Editor.Tests
             ["G-K"] = new()
             {
                 ["Assets/Framework/Services/Runtime/Ui/Components/KitPaint.cs"] = (5, "A5 design pass: the kit's C# ink and edge writes (an ink; U-CL C8: an edge, its four sides: the Sub-row close's ring at the row's alpha), each client named in its header; the face left in U4B F"),
+                ["Assets/Framework/Services/Runtime/Ui/Components/Lists/TsDivider.cs"] = (1, "A5 (U-KIT-SEP-1): the Tile line's mosaic strip is a white mask tinted by the line's ink token, which only C# can resolve per client"),
                 ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsSurface.cs"] = (1, "A5 design pass (moved here from KitPaint in U4B F): a role button's computed face (ButtonStateRule hue x state from --ts-el-role-*) is painted by level 1, not by a component"),
             },
             ["G-T"] = new()
