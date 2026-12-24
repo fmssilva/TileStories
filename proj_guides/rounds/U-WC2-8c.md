@@ -1,7 +1,7 @@
 # U-WC2-8c · world-container · permanent aids Follow / Stay
 Size: M
-Stage: plan
-Base: 96d1a5f
+Stage: build
+Base: a931153
 Paths: TileStories/Assets/Framework/Wall/Runtime/Rules/World/*; TileStories/Assets/Framework/Wall/Runtime/Panel/World/*; TileStories/Assets/Framework/Wall/Editor/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Edge/*; TileStories/Assets/Framework/Wall/Runtime/Data/WorldData.cs; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/StreamingAssets/*; proj_guides/domains/world-container/*; TestEvidence/rounds/U-WC2-8c/*
 Model: Opus, medium
 
