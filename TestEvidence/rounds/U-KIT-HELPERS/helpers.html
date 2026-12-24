@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>U-KIT-HELPERS · Helpers no mundo e no ecrã</title>
+<style>
+/* Page chrome (study page only, not a kit look) */
+:root{--pg:#F4F1EC;--pgink:#1d1a16;--pgmut:#6b645a;--pgline:#e0d9cd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--pgink);font:14px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif}
+header.bar{position:sticky;top:0;z-index:5;background:#fffdf9ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--pgline);padding:8px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header.bar b{font-size:15px}
+header.bar label{font-size:13px;color:var(--pgmut);display:flex;gap:6px;align-items:center}
+header.bar button{font:inherit;font-size:13px;border:1px solid var(--pgline);background:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}
+header.bar button.on{background:#1d1a16;color:#fff}
+main{max-width:1320px;margin:0 auto;padding:10px 22px 80px}
+h1{font-size:24px;margin:18px 0 2px}
+h2{font-size:19px;margin:34px 0 6px;padding-top:8px;border-top:2px solid var(--pgline)}
+h3{font-size:15px;margin:16px 0 6px}
+p.sub{color:var(--pgmut);margin:0 0 10px}
+ul{margin:4px 0 8px 18px;padding:0}
+li{margin:2px 0}
+.tag{display:inline-block;background:#1d1a16;color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.tag.new{background:#2F7A4B}.tag.chg{background:#C2701B}.tag.world{background:#3D5BA8}.tag.screen{background:#7a6a55}
+.opts{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0 6px}
+.opt{background:#fff;border:1px solid var(--pgline);border-radius:14px;padding:10px 12px 10px;width:calc(50% - 9px);min-width:420px}
+.opt.rec{border:2px solid #1d1a16}
+.opt h4{margin:0 0 6px;font-size:14px}
+.pair{display:flex;gap:8px}
+.cell{flex:1;text-align:center;font-size:11.5px;color:var(--pgmut)}
+.cell svg{width:100%;height:auto;display:block;border-radius:10px;overflow:hidden}
+.opt .why{font-size:12.5px;margin-top:6px}
+.opt .why b{color:#1d1a16}
+.dec{background:#fffaf0;border-left:4px solid #C2701B;padding:6px 12px;margin:10px 0;border-radius:6px}
+.dec li{list-style:none;margin-left:-14px}
+.phones{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}
+.phone{width:calc(25% - 12px);min-width:250px;text-align:center;font-size:12px;color:var(--pgmut)}
+.phone svg{width:100%;height:auto;border-radius:26px;box-shadow:0 6px 24px rgba(0,0,0,.18);display:block;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0 10px;background:#fff}
+th,td{border:1px solid var(--pgline);padding:4px 7px;text-align:left;vertical-align:top}
+th{background:#f7f3ec}
+.tree{font:12px/1.5 Consolas,monospace;background:#fff;border:1px solid var(--pgline);border-radius:8px;padding:10px 14px;white-space:pre;overflow:auto}
+.tree .n{color:#2F7A4B;font-weight:700}.tree .c{color:#C2701B;font-weight:700}.tree .x{text-decoration:line-through;color:#999}
+.strip{display:flex;gap:6px}
+.strip .cell{flex:1}
+.note{font-size:12px;color:var(--pgmut)}
+/* Looks: the kit's values (Theme.default.uss, valores.md). Premium = glass, Playful = balloons */
+.lk-pl{--gold:#F2B544;--goldhi:#FFF1C8;--goldlo:#B8802C;--ink:#14110D;--glass:rgba(244,240,232,.72);--rim:rgba(255,255,255,.92);--accent:#1E3A8A;--pos:#2F7A4B;--poshi:#A9E2BC;--ax:#B3261E;--ay:#2F7A4B;--az:#1E3A8A;--chip:#14110D;--onGold:#14110D;--shade:rgba(20,17,13,.35)}
+.lk-pd{--gold:#F2B544;--goldhi:#FFF1C8;--goldlo:#B8802C;--ink:#F5EFE6;--glass:rgba(16,14,12,.66);--rim:rgba(255,255,255,.20);--accent:#E2D8C6;--pos:#7FCB93;--poshi:#D3F3DC;--ax:#F2867E;--ay:#7FCB93;--az:#9BC6FD;--chip:#F5EFE6;--onGold:#14110D;--shade:rgba(0,0,0,.45)}
+.lk-yl{--gold:#F2B544;--goldhi:#FFF1C8;--goldlo:#B8802C;--ink:#14110D;--glass:rgba(244,240,232,.62);--rim:rgba(255,255,255,.95);--accent:#1E3A8A;--pos:#1E7D45;--poshi:#B6F5C9;--ax:#E5533F;--ay:#2DB86A;--az:#3D7BF0;--chip:#14110D;--onGold:#14110D;--shade:rgba(20,17,13,.35);--jhi:#FFE7A3;--jmid:#F7B940;--jlo:#D9822B;--ghi:#C9FAD6;--gmid:#3DCB7A;--glo:#178C4C;--coral:#FF7A59;--violet:#8C6CFF;--teal:#2FB7C9}
+.lk-yd{--gold:#F2B544;--goldhi:#FFF1C8;--goldlo:#B8802C;--ink:#F3EEE4;--glass:rgba(16,26,58,.66);--rim:rgba(255,255,255,.28);--accent:#93B5EE;--pos:#6FDB98;--poshi:#D6FBE2;--ax:#FF8A78;--ay:#6FDB98;--az:#8FB8FF;--chip:#F3EEE4;--onGold:#14110D;--shade:rgba(0,0,0,.45);--jhi:#FFE7A3;--jmid:#F7B940;--jlo:#D9822B;--ghi:#C9FAD6;--gmid:#3DCB7A;--glo:#178C4C;--coral:#FF8C6E;--violet:#A58CFF;--teal:#45CADB}
+.wallimg{}
+.darkwall .wallimg{filter:brightness(.42) saturate(.8)}
+/* Motion: durations from the kit (--ts-duration-pulse 1.8 s, -celebrate 1.2 s, -drift 26 s, -reveal .48 s ...) */
+svg [class]{transform-box:fill-box;transform-origin:center}
+.run{animation:run 1.8s cubic-bezier(.33,1,.68,1) infinite}
+@keyframes run{0%{opacity:.14}10%{opacity:1}38%{opacity:.14}100%{opacity:.14}}
+.runpf{animation:runpf 1.8s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes runpf{0%{opacity:.18;transform:scale(.78)}10%{opacity:1;transform:scale(1.14)}20%{transform:scale(1)}40%{opacity:.18;transform:scale(.86)}100%{opacity:.18;transform:scale(.78)}}
+.streak{animation:streak 1.8s cubic-bezier(.33,1,.68,1) infinite}
+@keyframes streak{0%{opacity:0;transform:translateX(-22px)}10%{opacity:.85;transform:translateX(0)}34%{opacity:0;transform:translateX(4px)}100%{opacity:0}}
+.breathe{animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
+.breatheS{animation:breatheS 1.8s ease-in-out infinite}
+@keyframes breatheS{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1)}}
+.comet{animation:comet 1.8s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes comet{0%{transform:translateX(-90px);opacity:0}15%{opacity:1}75%{transform:translateX(10px);opacity:1}100%{transform:translateX(18px);opacity:0}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-5px)}}
+.bobpf{animation:bobpf 2.4s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes bobpf{0%,100%{transform:translate(0,0) scale(1,1)}40%{transform:translate(7px,-8px) scale(.96,1.05)}55%{transform:translate(7px,-8px) scale(1.04,.96)}}
+.sheen{animation:sheen 2.6s ease-in-out infinite}
+@keyframes sheen{0%,35%{transform:translateX(-120px)}75%,100%{transform:translateX(140px)}}
+.slide{animation:slide 1.8s cubic-bezier(.33,1,.68,1) infinite}
+@keyframes slide{0%{transform:translateX(-10px);opacity:0}18%{opacity:1}70%{transform:translateX(62px);opacity:1}100%{transform:translateX(78px);opacity:0}}
+.slidepf{animation:slidepf 1.8s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes slidepf{0%{transform:translateX(-10px) scale(.6);opacity:0}18%{opacity:1;transform:translateX(10px) scale(1.1)}70%{transform:translateX(62px) scale(1);opacity:1}100%{transform:translateX(78px) scale(.9);opacity:0}}
+.glowp{animation:glowp 1.8s ease-in-out infinite}
+@keyframes glowp{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.85;transform:scale(1.06)}}
+.hop{animation:hop 1.8s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes hop{0%,60%,100%{transform:translateY(0) scale(1,1)}70%{transform:translateY(2px) scale(1.06,.94)}80%{transform:translateY(-6px) scale(.97,1.04)}90%{transform:translateY(0) scale(1,1)}}
+.ripple{animation:ripple 1.8s cubic-bezier(.33,1,.68,1) infinite}
+@keyframes ripple{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1);opacity:0}}
+.spin{animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drop{animation:drop 2.4s infinite}
+@keyframes drop{0%{transform:translateY(-70px);opacity:0;animation-timing-function:cubic-bezier(.55,0,1,.45)}12%{opacity:1}30%{transform:translateY(0);animation-timing-function:ease-out}38%{transform:translateY(-10px);animation-timing-function:ease-in}46%{transform:translateY(0)}85%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+.dropsh{animation:dropsh 2.4s infinite}
+@keyframes dropsh{0%{transform:scale(.3);opacity:0}30%{transform:scale(1);opacity:.5}38%{transform:scale(.8)}46%{transform:scale(1)}85%{opacity:.5}100%{opacity:0}}
+.close4{animation:close4 2.4s cubic-bezier(.33,1,.68,1) infinite}
+@keyframes close4{0%{transform:scale(1.7);opacity:0}30%{transform:scale(1);opacity:1}45%{transform:scale(1.06)}60%,100%{transform:scale(1);opacity:1}}
+.bead{animation:bead 1.8s cubic-bezier(.33,1,.68,1) infinite}
+@keyframes bead{0%{transform:translate(0,0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.lift{animation:lift 3s cubic-bezier(.33,1,.68,1) infinite}
+@keyframes lift{0%,15%{transform:translateY(0) scale(1)}30%,70%{transform:translateY(-5px) scale(1.035)}85%,100%{transform:translateY(0) scale(1)}}
+.liftsh{animation:liftsh 3s cubic-bezier(.33,1,.68,1) infinite}
+@keyframes liftsh{0%,15%{opacity:.25;transform:scale(1)}30%,70%{opacity:.5;transform:translateY(5px) scale(1.08)}85%,100%{opacity:.25;transform:scale(1)}}
+.nudge{animation:nudge 3s cubic-bezier(.33,1,.68,1) infinite}
+@keyframes nudge{0%,25%{opacity:0;transform:translate(0,0)}40%{opacity:1}62%{opacity:1;transform:translate(var(--dx),var(--dy))}75%,100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.jiggle{animation:jiggle .5s ease-in-out infinite}
+@keyframes jiggle{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.march{animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-20}}
+.flow{animation:flow 1.8s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.snapin{animation:snapin 3.2s infinite}
+@keyframes snapin{0%{transform:translate(-62px,40px) rotate(-6deg);animation-timing-function:cubic-bezier(.33,1,.68,1)}40%{transform:translate(-14px,9px) rotate(-1.5deg);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}52%{transform:translate(0,0) rotate(0)}100%{transform:translate(0,0)}}
+.snapcorner{animation:snapcorner 3.2s infinite}
+@keyframes snapcorner{0%,50%{opacity:0;transform:scale(1.25)}58%{opacity:1;transform:scale(1)}88%{opacity:1}100%{opacity:0}}
+.snapsheen{animation:snapsheen 3.2s infinite}
+@keyframes snapsheen{0%,54%{transform:translateX(-120px);opacity:0}56%{opacity:.9}74%{transform:translateX(120px);opacity:.9}75%,100%{opacity:0}}
+.targetfade{animation:targetfade 3.2s infinite}
+@keyframes targetfade{0%,50%{opacity:1}60%,100%{opacity:0}}
+.slidelin{animation:slidelin 3.2s infinite linear}
+@keyframes slidelin{0%{transform:translate(-62px,40px)}52%,100%{transform:translate(0,0)}}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.4s cubic-bezier(.33,1,.68,1) infinite}
+@keyframes draw{0%{stroke-dashoffset:var(--len)}35%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.draw2{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw2 2.4s cubic-bezier(.33,1,.68,1) infinite}
+@keyframes draw2{0%,25%{stroke-dashoffset:var(--len)}50%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.pop{animation:pop 2.4s cubic-bezier(.34,1.56,.64,1) infinite}
+@keyframes pop{0%{transform:scale(0)}22%{transform:scale(1.18)}32%,85%{transform:scale(1);opacity:1}100%{opacity:0;transform:scale(1)}}
+.burst{animation:burst 2.4s cubic-bezier(.33,1,.68,1) infinite}
+@keyframes burst{0%,15%{transform:translate(0,0) scale(.3);opacity:0}25%{opacity:1}60%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}100%{opacity:0}}
+.rise{animation:rise 2.4s cubic-bezier(.33,1,.68,1) infinite}
+@keyframes rise{0%,20%{transform:translateY(10px);opacity:0}40%{transform:translateY(-14px);opacity:1}80%{transform:translateY(-22px);opacity:1}100%{transform:translateY(-26px);opacity:0}}
+.goldin{animation:goldin 2.4s ease-in-out infinite}
+@keyframes goldin{0%,15%{opacity:0}35%,85%{opacity:1}100%{opacity:0}}
+.sweep{animation:sweep 2.4s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes sweep{0%{transform:translateY(-110px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(110px);opacity:0}}
+.twinkle{animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}40%,60%{opacity:1;transform:scale(1)}}
+.coach{animation:coach 2.4s ease-in-out infinite}
+@keyframes coach{0%,100%{transform:translateX(-26px) rotate(-8deg)}50%{transform:translateX(26px) rotate(8deg)}}
+.flyp{offset-path:var(--p);animation:flyp 2.4s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes flyp{0%{offset-distance:0%;opacity:0}10%{opacity:1}75%{offset-distance:100%;opacity:1}100%{offset-distance:100%;opacity:0}}
+.guide{animation:guide 3.2s infinite}
+@keyframes guide{0%,48%{opacity:0}52%,70%{opacity:1}85%,100%{opacity:0}}
+.stick{animation:stick 3.2s infinite}
+@keyframes stick{0%{transform:translate(-46px,36px);animation-timing-function:cubic-bezier(.33,1,.68,1)}45%{transform:translate(-4px,3px);animation-timing-function:cubic-bezier(.34,1.56,.64,1)}52%,100%{transform:translate(0,0)}}
+.zone{animation:zone 3.2s infinite}
+@keyframes zone{0%,5%{opacity:0}12%,50%{opacity:1}60%,100%{opacity:0}}
+.handles{animation:handles 3.2s infinite}
+@keyframes handles{0%,52%{opacity:0;transform:scale(.9)}60%,100%{opacity:1;transform:scale(1)}}
+.warm{animation:warm 3s ease-in-out infinite}
+@keyframes warm{0%{opacity:.15;transform:scale(.7)}70%{opacity:.95;transform:scale(1.05)}100%{opacity:.15;transform:scale(.7)}}
+.spot{animation:spot 3s ease-in-out infinite}
+@keyframes spot{0%,15%{opacity:0}35%,80%{opacity:1}100%{opacity:0}}
+/* Reduce motion / Calm: everything still, the still state of each helper shows (kit rule: UiMotion.Of, Reduced = still) */
+.rm *{animation:none !important}
+.rm .rmhide{display:none}
+.anim-only{}
+.rm .anim-only{display:none}
+.still-only{display:none}
+.rm .still-only{display:inline}
+</style>
+</head>
+<body>
+<header class="bar">
+  <b>U-KIT-HELPERS</b>
+  <label>Modo <button data-mode="light" class="on">claro</button><button data-mode="dark">escuro</button></label>
+  <label>Parede <button data-wall="normal" class="on">normal</button><button data-wall="dark">interior escuro</button></label>
+  <label><button id="rmBtn">Reduzir movimento: não</button></label>
+  <span class="note">Cada opção: Premium à esquerda, Playful à direita, no modo escolhido. Sem Unity; valores do kit (`Theme.default.uss`).</span>
+</header>
+<main id="main"></main>
+<script>
+/* ---------- helpers for the page ---------- */
+const Q=new URLSearchParams(location.search);
+let MODE=Q.get('mode')||'light', WALL=Q.get('wall')||'normal', RM=Q.get('rm')==='1';
+let U=0;
+const lk=(st,mode)=>'lk-'+(st==='pr'?'p':'y')+(mode==='dark'?'d':'l');
+const wall=(oy=0,ox=0,w=240,h=388)=>`<image class="wallimg" href="assets/wall.jpg" x="${-ox}" y="${-oy}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`;
+function defs(u){return `<defs>
+<linearGradient id="gold${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--goldhi)"/><stop offset=".45" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--goldlo)"/></linearGradient>
+<linearGradient id="jelly${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--jhi,var(--goldhi))"/><stop offset=".5" style="stop-color:var(--jmid,var(--gold))"/><stop offset="1" style="stop-color:var(--jlo,var(--goldlo))"/></linearGradient>
+<linearGradient id="warmj${u}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--jmid,var(--gold))"/><stop offset=".6" style="stop-color:var(--jmid,var(--gold))"/><stop offset="1" style="stop-color:var(--coral,var(--gold))"/></linearGradient>
+<linearGradient id="gjel${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ghi,var(--poshi))"/><stop offset=".55" style="stop-color:var(--gmid,var(--pos))"/><stop offset="1" style="stop-color:var(--glo,var(--pos))"/></linearGradient>
+<radialGradient id="glow${u}"><stop offset="0" style="stop-color:var(--gold);stop-opacity:.95"/><stop offset=".45" style="stop-color:var(--gold);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--gold);stop-opacity:0"/></radialGradient>
+<radialGradient id="gglow${u}"><stop offset="0" style="stop-color:var(--pos);stop-opacity:.8"/><stop offset="1" style="stop-color:var(--pos);stop-opacity:0"/></radialGradient>
+<radialGradient id="gglass${u}" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" style="stop-color:var(--poshi);stop-opacity:.9"/><stop offset=".85" style="stop-color:var(--pos);stop-opacity:.78"/><stop offset="1" style="stop-color:var(--pos);stop-opacity:.9"/></radialGradient>
+<radialGradient id="ggold${u}" cx=".38" cy=".3" r=".8"><stop offset="0" style="stop-color:var(--goldhi)"/><stop offset=".6" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--goldlo)"/></radialGradient>
+<radialGradient id="gjball${u}" cx=".35" cy=".28" r=".85"><stop offset="0" style="stop-color:#fff"/><stop offset=".22" style="stop-color:var(--ghi,var(--poshi))"/><stop offset=".7" style="stop-color:var(--gmid,var(--pos))"/><stop offset="1" style="stop-color:var(--glo,var(--pos))"/></radialGradient>
+<radialGradient id="vig${u}" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient>
+<linearGradient id="sheen${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="streak${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--gold);stop-opacity:0"/><stop offset="1" style="stop-color:var(--gold);stop-opacity:.75"/></linearGradient>
+<linearGradient id="sweepg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="b4${u}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="b9${u}" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="b2${u}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.6"/></filter>
+<filter id="hand${u}"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+<filter id="sh${u}" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>`}
+function frame(st,mode,inner,{w=240,h=240,oy=60,ox=0,cap=''}={}){const u=++U;
+  return `<div class="cell"><svg viewBox="0 0 ${w} ${h}" class="${lk(st,mode)}">${defs(u)}${wall(oy,ox,Math.max(w,240),Math.max(h*1.62,388))}<rect width="${w}" height="${h}" fill="url(#vig${u})"/>${inner(u,st)}</svg>${cap}</div>`}
+const ink=`style="stroke:var(--ink)"`;
+/* ---------- building blocks ---------- */
+function chev(u,st,s=24,{bold=false}={}){ /* pointing right, centred at 0,0 */
+  if(st==='pr'){const d=`M${-s*.28},${-s*.5} L${s*.24},0 L${-s*.28},${s*.5}`;
+    const w=bold?5.6:4.6;
+    return `<path d="${d}" fill="none" stroke="#14110D" stroke-width="${w+5}" stroke-linecap="round" stroke-linejoin="round" filter="url(#b4${u})" opacity=".35"/>
+    <path d="${d}" fill="none" style="stroke:var(--gold)" stroke-width="${w+7}" stroke-linecap="round" stroke-linejoin="round" filter="url(#b4${u})" opacity=".55"/>
+    <path d="${d}" fill="none" stroke="rgba(20,17,13,.55)" stroke-width="${w+1.6}" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" fill="none" stroke="url(#gold${u})" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`}
+  const P=[[-.46,-.5],[-.12,-.5],[.34,0],[-.12,.5],[-.46,.5],[-.02,0]].map(p=>(p[0]*s).toFixed(1)+','+(p[1]*s).toFixed(1)).join(' ');
+  return `<polygon points="${P}" style="fill:var(--gold)" filter="url(#b4${u})" opacity=".55"/>
+  <polygon points="${P}" fill="url(#jelly${u})" stroke-linejoin="round" stroke-width="2" ${ink} filter="url(#hand${u})"/>
+  <path d="M${-s*.36},${-s*.42} L${-s*.12},${-s*.42} L${s*.14},${-s*.12}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/>`}
+function phoneDisc(u,st,r=17){
+  const face=st==='pr'?`url(#gold${u})`:`url(#jelly${u})`;
+  return `<circle r="${r+10}" fill="url(#glow${u})" class="glowp" opacity=".6"/>
+  <circle r="${r}" fill="${face}" ${st==='pf'?`stroke-width="2" ${ink} filter="url(#hand${u})"`:`stroke="rgba(20,17,13,.18)" stroke-width=".8"`}/>
+  ${st==='pf'?`<ellipse cx="-5" cy="-8" rx="6" ry="3.2" fill="#fff" opacity=".7"/>`:`<path d="M-${r-3},-4 A${r-3},${r-3} 0 0 1 ${r-3},-4" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/>`}
+  <rect x="-5" y="-8.5" width="10" height="17" rx="2.6" fill="none" style="stroke:var(--onGold)" stroke-width="1.9"/><line x1="-1.6" y1="5.2" x2="1.6" y2="5.2" style="stroke:var(--onGold)" stroke-width="1.6" stroke-linecap="round"/>`}
+function pieceRect(u,x,y,w,h,{dash=false,rim=true}={}){
+  return `<g filter="url(#sh${u})"><image href="assets/piece.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></g>${rim?`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>`:''}`}
+function check(u,st,r=14){
+  if(st==='pr')return `<circle r="${r+8}" fill="url(#glow${u})" opacity=".7"/><circle r="${r}" fill="url(#gold${u})" stroke="rgba(20,17,13,.2)" stroke-width=".8"/><path d="M-6,0 L-1.5,4.8 L6.5,-4.6" fill="none" style="stroke:var(--onGold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<circle r="${r+8}" fill="url(#glow${u})" opacity=".7"/><circle r="${r}" fill="url(#jelly${u})" stroke-width="2" ${ink} filter="url(#hand${u})"/><ellipse cx="-4" cy="-7" rx="5" ry="2.6" fill="#fff" opacity=".75"/><path d="M-6.5,0 L-1.5,5.5 L7,-5" fill="none" style="stroke:var(--onGold)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`}
+const strip=(n,i)=>`animation-delay:${(i*0.18).toFixed(2)}s`;
+
+/* ---------- H1 chevrons ---------- */
+function H1A(u,st){ // light run, glued to the edge of the free area
+  const still=[.42,.7,1];let g='';for(let i=0;i<3;i++){const x=128+i*34;
+    g+=`<g transform="translate(${x},120)"><g class="${st==='pr'?'run':'runpf'}" style="${strip(3,i)};opacity:${still[i]}">
+    ${st==='pr'?`<rect class="streak anim-only" style="${strip(3,i)}" x="-40" y="-3" width="34" height="6" rx="3" fill="url(#streak${u})"/>`:''}${chev(u,st,34)}</g></g>`}
+  return `<g transform="translate(78,120)">${phoneDisc(u,st,21)}</g>${g}`}
+function H1B(u,st){ // today: one chevron breathing
+  return `<g transform="translate(110,120)">${phoneDisc(u,st,21)}</g><g transform="translate(156,120)"><g class="breatheS">${chev(u,st,30)}</g></g>`}
+function H1C(u,st){ // comet: a chevron with a motion-blurred tail
+  return `<g transform="translate(70,120)">${phoneDisc(u,st,21)}</g><g transform="translate(196,120)"><g class="comet">
+  <rect x="-70" y="-6" width="66" height="12" rx="6" fill="url(#streak${u})" filter="url(#b2${u})" class="anim-only"/>
+  <rect x="-50" y="-2" width="46" height="4" rx="2" fill="#fff" opacity=".55" class="anim-only"/>${chev(u,st,36,{bold:true})}</g></g>`}
+/* ---------- H2 edge glow ---------- */
+function H2A(u,st){ // the free area's rim, lit toward the target
+  return `${rimLight(u,st,8,8,224,224,232,120,130)}
+  <g transform="translate(140,120)">${phoneDisc(u,st,17)}</g>${[0,1,2].map(i=>`<g transform="translate(${172+i*20},120)"><g class="${st==='pr'?'run':'runpf'}" style="${strip(3,i)};opacity:${[.45,.72,1][i]}">${chev(u,st,22)}</g></g>`).join('')}`}
+function rimLight(u,st,x,y,w,h,cx,cy,r){ /* the free area's rim lit toward (cx,cy): a radial gradient as the stroke paint, no mask */
+  return `<defs><radialGradient id="rl${u}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${r}"><stop offset="0" style="stop-color:var(--goldhi)"/><stop offset=".3" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold);stop-opacity:0"/></radialGradient>
+  <radialGradient id="rv${u}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${r*.75}"><stop offset="0" style="stop-color:var(--gold);stop-opacity:.5"/><stop offset="1" style="stop-color:var(--gold);stop-opacity:0"/></radialGradient></defs>
+  <g class="breathe" style="opacity:.9"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="url(#rv${u})"/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="none" stroke="url(#rl${u})" stroke-width="14" filter="url(#b9${u})"/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="22" fill="none" stroke="url(#rl${u})" stroke-width="${st==='pr'?2.6:4.2}" ${st==='pf'?`filter="url(#hand${u})"`:''}/></g>`}
+function H2B(u,st){ // today: the ellipse
+  return `<g class="breathe"><ellipse cx="214" cy="120" rx="36" ry="88" fill="url(#glow${u})" opacity=".8"/></g><g transform="translate(180,120)">${phoneDisc(u,st,17)}</g><g transform="translate(214,120)">${chev(u,st,22)}</g>`}
+function H2C(u,st){ // curtain: the whole edge as a band of light
+  return `<g class="breathe"><rect x="196" y="0" width="44" height="240" fill="url(#bandg${u})"/></g><defs><linearGradient id="bandg${u}" x1="1" y1="0" x2="0" y2="0"><stop offset="0" style="stop-color:var(--gold);stop-opacity:.75"/><stop offset="1" style="stop-color:var(--gold);stop-opacity:0"/></linearGradient></defs><g transform="translate(180,120)">${phoneDisc(u,st,17)}</g><g transform="translate(214,120)">${chev(u,st,22)}</g>`}
+/* ---------- H3 pointer arrow (3D) ---------- */
+const ARW='M-34,-11 L4,-11 L4,-25 L36,0 L4,25 L4,11 L-34,11 Z';
+function H3A(u,st){
+  const front=st==='pr'?`fill="rgba(255,255,255,.62)" stroke="url(#gold${u})" stroke-width="3"`:`fill="url(#warmj${u})" stroke-width="2.4" ${ink} filter="url(#hand${u})"`;
+  const side=st==='pr'?`style="fill:var(--goldlo)" opacity=".75"`:`style="fill:var(--jlo)"`;
+  return `<ellipse cx="120" cy="196" rx="44" ry="8" style="fill:var(--shade)" filter="url(#b4${u})"/>
+  <g transform="translate(118,118) rotate(-32)"><g class="${st==='pr'?'bob':'bobpf'}">
+   <path d="${ARW}" style="fill:var(--gold)" filter="url(#b9${u})" opacity="${st==='pr'?.55:.35}"/>
+   <path d="${ARW}" transform="translate(3,6)" ${side} stroke-linejoin="round" stroke-width="6" style="stroke:var(--goldlo)"/>
+   ${st==='pr'?`<path d="${ARW}" fill="none" stroke="rgba(20,17,13,.5)" stroke-width="5" stroke-linejoin="round"/>`:''}<path d="${ARW}" ${front} stroke-linejoin="round"/>
+   <clipPath id="ac${u}"><path d="${ARW}"/></clipPath>
+   <g clip-path="url(#ac${u})"><rect class="sheen anim-only" x="-20" y="-40" width="22" height="80" fill="url(#sheen${u})" transform="skewX(-20)"/></g>
+   <path d="M-30,-6 L2,-6 L2,-17 L22,-2" fill="none" stroke="#fff" stroke-opacity="${st==='pr'?.85:.9}" stroke-width="${st==='pr'?1.6:3}" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></g>`}
+function H3B(u,st){ // HUD outline
+  const c=st==='pr'?'var(--gold)':'var(--teal,var(--gold))';
+  return `<g transform="translate(118,118) rotate(-32)"><g class="bob"><path d="${ARW}" fill="none" style="stroke:${c}" stroke-width="7" filter="url(#b4${u})" opacity=".6"/>
+  <path d="${ARW}" fill="rgba(0,0,0,.12)" style="stroke:${c}" stroke-width="1.6"/><path d="M-26,-4 L-6,-4 M-26,4 L-14,4 M10,-12 L26,0 L10,12" fill="none" style="stroke:${c}" stroke-width="1.6"/></g></g>`}
+function H3C(u,st){ // today: the gold ribbon (TsComet Ribbon)
+  return `<path d="M40,190 C90,180 120,120 186,70" fill="none" style="stroke:var(--gold)" stroke-width="10" opacity=".55" stroke-linecap="round" filter="url(#b2${u})"/><path d="M178,58 L196,64 L186,82" fill="none" style="stroke:var(--gold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`}
+/* ---------- H4 visitor figure ---------- */
+function figure(u,st,{gold=false}={}){
+  const body='M98,196 C96,156 164,156 162,196 C162,204 98,204 98,196 Z';
+  if(st==='pr'){const f=gold?`url(#ggold${u})`:`url(#gglass${u})`;
+    return `<path d="${body}" style="fill:${gold?'var(--gold)':'var(--pos)'}" filter="url(#b4${u})" opacity=".45"/><circle cx="130" cy="138" r="21" style="fill:${gold?'var(--gold)':'var(--pos)'}" filter="url(#b4${u})" opacity=".45"/><path d="${body}" fill="${f}" stroke="#fff" stroke-opacity=".8" stroke-width="1.2"/><circle cx="130" cy="138" r="19" fill="${f}" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+    <path d="M114,132 A17,17 0 0 1 128,121" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/><path d="M106,184 C108,170 118,164 128,163" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>`}
+  const f=gold?`url(#jelly${u})`:`url(#gjball${u})`;
+  return `<path d="${body}" fill="${f}" stroke-width="2" ${ink} filter="url(#hand${u})"/><circle cx="130" cy="138" r="19" fill="${f}" stroke-width="2" ${ink} filter="url(#hand${u})"/>
+  <ellipse cx="123" cy="130" rx="7" ry="4.5" fill="#fff" opacity=".85"/><ellipse cx="113" cy="176" rx="6" ry="9" fill="#fff" opacity=".5" transform="rotate(25 113 176)"/>`}
+function floorArrow(u,st){ // flattened arrow on the floor, slides out from under the figure
+  const fill=st==='pr'?`fill="url(#gglass${u})" stroke="#fff" stroke-opacity=".6" stroke-width="1"`:`fill="url(#gjel${u})" stroke-width="2" ${ink}`;
+  return `<g transform="translate(130,204) scale(1,.38)"><g class="${st==='pr'?'slide':'slidepf'}" style="opacity:1;transform:translateX(52px)"><path d="M-6,-12 L18,-12 L18,-24 L44,0 L18,24 L18,12 L-6,12 Z" ${fill} stroke-linejoin="round"/></g></g>`}
+function H4A(u,st){
+  return `<g class="glowp"><ellipse cx="130" cy="204" rx="58" ry="16" fill="url(#gglow${u})"/></g>
+  <ellipse cx="130" cy="204" rx="40" ry="11" fill="none" style="stroke:var(--pos)" stroke-width="2" opacity=".8"/>
+  ${floorArrow(u,st)}<g class="${st==='pr'?'':'hop'}">${figure(u,st)}</g>`}
+function H4arrive(u,st){
+  return `<g class="goldin" style="opacity:1"><ellipse cx="130" cy="204" rx="58" ry="16" fill="url(#glow${u})"/></g>
+  <ellipse cx="130" cy="204" rx="40" ry="11" fill="none" style="stroke:var(--gold)" stroke-width="2"/>
+  ${figure(u,st)}<g class="goldin" style="opacity:1">${figure(u,st,{gold:true})}</g>
+  <g transform="translate(130,96)"><g class="rise" style="opacity:1">${check(u,st,13)}</g></g>`}
+function H4B(u,st){ // figure + three floor chevrons lighting 1-2-3
+  let g='';for(let i=0;i<3;i++)g+=`<g transform="translate(${172+i*20},204) scale(1,.42)"><g class="${st==='pr'?'run':'runpf'}" style="${strip(3,i)};opacity:${[.42,.7,1][i]}">${st==='pr'?chev(u,st,30).replaceAll('var(--gold)','var(--pos)').replace(`url(#gold${u})`,`url(#gglass${u})`):chev(u,st,30).replaceAll(`url(#jelly${u})`,`url(#gjel${u})`).replaceAll('var(--gold)','var(--pos)')}</g></g>`;
+  return `<ellipse cx="130" cy="204" rx="40" ry="11" fill="none" style="stroke:var(--pos)" stroke-width="2" opacity=".8"/>${g}${figure(u,st)}`}
+function H4C(u,st){ // location pin with an avatar (ref_102)
+  return `<g transform="translate(130,120)"><g class="bob"><path d="M0,58 C-14,30 -40,14 -40,-12 A40,40 0 0 1 40,-12 C40,14 14,30 0,58 Z" style="fill:var(--ax)" stroke="#fff" stroke-width="2"/><circle cy="-12" r="27" style="fill:var(--az)"/><circle cy="-20" r="9" fill="#cfe6ff"/><path d="M-16,4 C-14,-8 14,-8 16,4 Z" fill="#cfe6ff"/></g></g>`}
+/* ---------- H5 target / destination ---------- */
+function H5A(u,st){
+  const ring=(i)=>`<circle r="66" fill="none" style="stroke:var(--gold);${'animation-delay:'+(i*0.6)+'s'}" stroke-width="${st==='pr'?2.6:4.5}" class="ripple rmhide" opacity="0" ${st==='pf'?`filter="url(#hand${u})"`:''}/>`;
+  return `<g transform="translate(120,118)">${ring(0)}${ring(1)}${ring(2)}
+  <circle r="34" fill="none" style="stroke:var(--gold)" stroke-width="1.6" stroke-dasharray="3 7" class="spin" opacity=".9"/>
+  <circle r="34" fill="url(#glow${u})" opacity=".95"/>
+  ${st==='pr'?`<circle r="15" fill="url(#gold${u})" stroke="rgba(20,17,13,.45)" stroke-width="1.2"/><circle r="4.6" fill="#fff"/>`:`<path d="M0,-14 L4,-4 L14,-4 L6,3 L9,13 L0,7 L-9,13 L-6,3 L-14,-4 L-4,-4 Z" fill="url(#jelly${u})" stroke-width="1.8" ${ink} stroke-linejoin="round" class="hop"/>`}</g>`}
+function H5B(u,st){
+  return `<g transform="translate(120,150)"><ellipse rx="16" ry="5" style="fill:var(--shade)" class="dropsh" filter="url(#b2${u})"/><g class="drop"><g transform="translate(0,-2)">
+  <path d="M0,0 C-6,-12 -20,-20 -20,-34 A20,20 0 0 1 20,-34 C20,-20 6,-12 0,0 Z" fill="${st==='pr'?`url(#gold${u})`:`url(#jelly${u})`}" ${st==='pf'?`stroke-width="2" ${ink}`:`stroke="rgba(20,17,13,.25)"`}/><circle cy="-34" r="7" fill="#fff"/></g></g></g>`}
+function H5C(u,st){ // show frame corners close in
+  const c=(sx,sy)=>`<path d="M${sx*34},${sy*16} L${sx*34},${sy*34} L${sx*16},${sy*34}" fill="none" stroke="url(#gold${u})" stroke-width="3.2" stroke-linecap="round" ${st==='pf'?`filter="url(#hand${u})"`:''}/>`;
+  return `<g transform="translate(120,118)"><g class="close4">${c(-1,-1)}${c(1,-1)}${c(1,1)}${c(-1,1)}</g></g>`}
+function H5here(u,st){ // you are here: the wall plan (TsMiniPlan option Wall)
+  return `<g transform="translate(30,40)"><rect width="180" height="160" rx="16" style="fill:var(--glass);stroke:var(--rim)"/>
+  <rect x="18" y="22" width="144" height="8" rx="3" style="fill:var(--ink)" opacity=".75"/><circle cx="62" cy="26" r="4" style="fill:var(--gold)"/><circle cx="112" cy="26" r="4" fill="#fff" stroke="#999"/>
+  <path d="M90,118 L46,40 L134,40 Z" fill="url(#cone${u})"/><defs><linearGradient id="cone${u}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs>
+  <circle cx="90" cy="118" r="22" fill="none" style="stroke:var(--accent)" stroke-width="2" class="ripple rmhide"/>
+  <circle cx="90" cy="118" r="8" style="fill:var(--accent)" stroke="#fff" stroke-width="2.4"/>
+  <text x="90" y="150" text-anchor="middle" font-size="10" style="fill:var(--ink)" font-family="sans-serif">1 m</text></g>`}
+/* ---------- H6 move gizmo ---------- */
+function tube(u,st,x1,y1,x2,y2,col,i){
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI;
+  const tip=st==='pr'?`<path d="M0,-6 L11,0 L0,6 Z" style="fill:${col}" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/>`:`<circle r="7.5" style="fill:${col}" stroke-width="1.8" ${ink}/><circle cx="-2" cy="-2.6" r="2.4" fill="#fff" opacity=".8"/>`;
+  return `<g transform="translate(${x1},${y1}) rotate(${a.toFixed(1)})">
+  <line x1="0" y1="0" x2="${L}" y2="0" style="stroke:${col}" stroke-width="${st==='pr'?9:11}" stroke-linecap="round" opacity=".28" filter="url(#b2${u})"/>
+  <line x1="0" y1="0" x2="${L}" y2="0" style="stroke:${col}" stroke-width="${st==='pr'?4.5:6}" stroke-linecap="round" opacity=".7"/>
+  <line x1="2" y1="-1.1" x2="${L-2}" y2="-1.1" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+  <circle r="2.6" fill="#fff" class="bead anim-only" style="--dx:${L-6}px;--dy:0px;animation-delay:${i*0.3}s"/>
+  <g transform="translate(${L},0)">${tip}</g></g>`}
+function H6A(u,st){
+  return `${pieceRect(u,80,94,80,48)}<rect x="80" y="94" width="80" height="48" fill="none" style="stroke:var(--gold)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  ${tube(u,st,166,118,214,118,'var(--ax)',0)}${tube(u,st,74,118,26,118,'var(--ax)',1)}${tube(u,st,120,88,120,40,'var(--ay)',2)}${tube(u,st,120,148,120,196,'var(--ay)',3)}${tube(u,st,150,146,184,180,'var(--az)',4)}${tube(u,st,90,90,62,62,'var(--az)',5)}
+  <circle cx="120" cy="118" r="5" fill="#fff" stroke="rgba(0,0,0,.3)"/>`}
+function fat(x,y,a,col){return `<g transform="translate(${x},${y}) rotate(${a})"><path d="M0,-9 L26,-9 L26,-18 L46,0 L26,18 L26,9 L0,9 Z" style="fill:${col}" opacity=".55"/></g>`}
+function H6B(u,st){ return `${pieceRect(u,80,94,80,48)}${fat(166,118,0,'var(--ax)')}${fat(74,118,180,'var(--ax)')}${fat(120,88,-90,'var(--ay)')}${fat(120,148,90,'var(--ay)')}${fat(150,146,45,'var(--az)')}`}
+function H6C(u,st){ // dots + ring
+  const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="9" style="fill:var(--glass);stroke:${c}" stroke-width="3"/>`;
+  return `${pieceRect(u,80,94,80,48)}<ellipse cx="120" cy="118" rx="70" ry="52" fill="none" style="stroke:var(--gold)" stroke-width="1.6" stroke-dasharray="5 5" class="spin" opacity=".8"/>${dot(206,118,'var(--ax)')}${dot(34,118,'var(--ax)')}${dot(120,50,'var(--ay)')}${dot(120,186,'var(--ay)')}${dot(176,170,'var(--az)')}`}
+/* ---------- H7 can be grabbed ---------- */
+function nudgeArrow(u,st,x,y,a,dx,dy){return `<g transform="translate(${x},${y}) rotate(${a})"><g class="nudge anim-only" style="--dx:${dx}px;--dy:${dy}px">${chev(u,st,11)}</g></g>`}
+function H7A(u,st){
+  return `<g class="liftsh" style="opacity:.3"><rect x="82" y="100" width="76" height="46" rx="3" style="fill:var(--shade)" filter="url(#b4${u})"/></g>
+  <g class="lift">${pieceRect(u,80,92,80,48)}<rect x="80" y="92" width="80" height="48" fill="none" stroke="url(#gold${u})" stroke-width="1.6" opacity=".9"/></g>
+  ${nudgeArrow(u,st,172,116,0,6,0)}${nudgeArrow(u,st,68,116,180,6,0)}${nudgeArrow(u,st,120,80,-90,6,0)}${nudgeArrow(u,st,120,152,90,6,0)}`}
+function H7B(u,st){ // demo hand drags it (TsDemoHand)
+  return `<g class="stick" style="animation-duration:3.2s">${pieceRect(u,80,92,80,48)}<g transform="translate(130,124)"><circle r="16" fill="#fff" opacity=".35"/><circle r="10" style="fill:var(--glass);stroke:var(--rim)" stroke-width="1.5"/></g></g>`}
+function H7C(u,st){ return `<g class="jiggle">${pieceRect(u,80,92,80,48)}</g>`}
+/* ---------- H8 snap ---------- */
+function corner4(u,st,x,y,w,h){const c=(px,py,sx,sy)=>`<path d="M${px},${py+sy*12} L${px},${py} L${px+sx*12},${py}" fill="none" stroke="url(#gold${u})" stroke-width="3.2" stroke-linecap="round" ${st==='pf'?`filter="url(#hand${u})"`:''}/>`;
+  return c(x-4,y-4,1,1)+c(x+w+4,y-4,-1,1)+c(x+w+4,y+h+4,-1,-1)+c(x-4,y+h+4,1,-1)}
+function H8A(u,st){
+  return `<g class="targetfade"><rect x="80" y="94" width="80" height="48" rx="2" fill="rgba(242,181,68,.10)" style="stroke:var(--gold)" stroke-width="2" stroke-dasharray="6 4" class="march"/></g>
+  <g class="snapin">${pieceRect(u,80,94,80,48)}<clipPath id="sc${u}"><rect x="80" y="94" width="80" height="48"/></clipPath><g clip-path="url(#sc${u})"><rect class="snapsheen anim-only" x="100" y="80" width="26" height="80" fill="url(#sheen${u})" transform="skewX(-18)"/></g></g>
+  <g class="snapcorner" style="opacity:1">${corner4(u,st,80,94,80,48)}</g>
+  <g transform="translate(176,84)"><g class="snapcorner" style="opacity:1">${check(u,st,10)}</g></g>`}
+function H8B(u,st){ return `<rect x="80" y="94" width="80" height="48" fill="none" style="stroke:var(--gold)" stroke-width="2" stroke-dasharray="6 4"/><g class="slidelin">${pieceRect(u,80,94,80,48)}</g>`}
+/* ---------- H9 trails and routes ---------- */
+function H9A(u,st){ // flight trail: gold dust (Premium) / confetti (Playful)
+  const P="path('M30,200 C70,120 150,170 190,70')";let g='';
+  const cols=st==='pr'?['var(--gold)','var(--goldhi)','var(--gold)']:['var(--gold)','var(--coral)','var(--violet)','var(--teal)','var(--gmid)'];
+  for(let i=0;i<9;i++)g+=`<circle r="${st==='pr'?1.6+(i%3)*.6:3+(i%2)}" style="fill:${cols[i%cols.length]};--p:${P};animation-delay:${(i*0.05).toFixed(2)}s;opacity:.0" class="flyp anim-only"/>`;
+  return `<path d="M30,200 C70,120 150,170 190,70" fill="none" style="stroke:var(--gold)" stroke-width="1" stroke-dasharray="2 6" opacity=".6"/>${g}
+  <g style="--p:${P};" class="flyp" ><rect x="-18" y="-11" width="36" height="22" fill="#fff"/><image href="assets/piece.jpg" x="-17" y="-10" width="34" height="20" preserveAspectRatio="xMidYMid slice"/></g>
+  <g transform="translate(190,70)" class="still-only">${pieceRect(u,-18,-11,36,22)}</g>`}
+function H9B(u,st){ // a route on the wall: done = solid, next = flowing dots, next stop = beacon
+  return `<path d="M30,190 C60,150 80,160 100,130" fill="none" style="stroke:var(--gold)" stroke-width="${st==='pr'?2.4:4}" stroke-linecap="round" opacity=".9"/>
+  <path d="M100,130 C130,90 170,120 200,60" fill="none" style="stroke:var(--gold)" stroke-width="${st==='pr'?10:12}" stroke-linecap="round" opacity=".25" filter="url(#b4${u})"/>
+  <path d="M100,130 C130,90 170,120 200,60" fill="none" style="stroke:var(--gold)" stroke-width="${st==='pr'?3:5.5}" stroke-linecap="round" stroke-dasharray="0.1 12" class="flow"/>
+  ${[[30,190],[100,130]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="url(#gold${u})" stroke="#fff" stroke-width="1.5"/>`).join('')}
+  <g transform="translate(200,60)"><circle r="26" fill="none" style="stroke:var(--gold)" stroke-width="2" class="ripple rmhide"/><circle r="16" fill="url(#glow${u})"/><circle r="8" fill="${st==='pr'?`url(#gold${u})`:`url(#jelly${u})`}" stroke="#fff" stroke-width="1.5"/></g>`}
+function H9C(u,st){ // footsteps
+  let g='';const pts=[[40,196],[62,180],[84,170],[106,152],[128,144],[150,126],[172,116],[194,96]];
+  pts.forEach((p,i)=>g+=`<g transform="translate(${p[0]},${p[1]}) rotate(-35)"><ellipse rx="4" ry="7" style="fill:var(--gold);animation-delay:${i*0.12}s" class="breathe" opacity=".8"/></g>`);return g}
+/* ---------- H10 success ---------- */
+function H10A(u,st){
+  if(st==='pr')return `<g transform="translate(120,118)"><circle r="44" fill="url(#glow${u})" class="goldin" style="opacity:.6"/><circle r="34" style="fill:var(--glass);stroke:var(--rim)" stroke-width="1"/>
+  <circle r="30" fill="none" stroke="url(#gold${u})" stroke-width="3" class="draw" style="--len:190;stroke-dashoffset:0" transform="rotate(-90)"/>
+  <path d="M-12,0 L-3,9 L13,-9" fill="none" style="stroke:var(--gold);--len:40;stroke-dashoffset:0" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" class="draw2"/>
+  ${[0,1,2,3,4,5].map(i=>{const a=i*60-90,dx=Math.cos(a*Math.PI/180)*46,dy=Math.sin(a*Math.PI/180)*46;return `<g transform="translate(${(dx*.7).toFixed(0)},${(dy*.7).toFixed(0)}) rotate(${a+90})"><path d="M0,-4 L0,4" style="stroke:var(--gold);--dx:${(dx*.3).toFixed(0)}px;--dy:${(dy*.3).toFixed(0)}px" stroke-width="2" stroke-linecap="round" class="burst anim-only"/></g>`}).join('')}</g>`;
+  const cols=['var(--gold)','var(--coral)','var(--violet)','var(--teal)','var(--gmid)','var(--gold)'];
+  return `<g transform="translate(120,118)"><g class="pop">${check(u,st,26)}</g>${cols.map((c,i)=>{const a=i*60-60,dx=Math.cos(a*Math.PI/180)*58,dy=Math.sin(a*Math.PI/180)*58;return `<path d="M0,-7 L2,-2 L7,-2 L3,1 L4.5,6.5 L0,3.5 L-4.5,6.5 L-3,1 L-7,-2 L-2,-2 Z" style="fill:${c};--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px" stroke-width="1" ${ink} class="burst anim-only"/>`}).join('')}</g>`}
+function H10B(u,st){ const cols=['var(--gold)','var(--ax)','var(--az)','var(--ay)'];let g='';for(let i=0;i<40;i++){const x=(i*53)%240,y=(i*97)%240;g+=`<rect x="${x}" y="${y}" width="6" height="3" style="fill:${cols[i%4]};animation-delay:${(i%8)*.15}s" transform="rotate(${i*37} ${x} ${y})" class="twinkle"/>`}return g}
+/* ---------- H11 finding the wall ---------- */
+function corners(u,st,cl=''){const c=(sx,sy)=>`<path d="M${sx*70},${sy*40} L${sx*70},${sy*70} L${sx*40},${sy*70}" fill="none" style="stroke:#fff" stroke-width="3.2" stroke-linecap="round" ${st==='pf'?`filter="url(#hand${u})"`:''}/>`;
+  return `<g transform="translate(120,120)"><g class="${cl}">${c(-1,-1)}${c(1,-1)}${c(1,1)}${c(-1,1)}</g></g>`}
+function H11A(u,st){
+  const dots=[[70,80],[150,96],[110,140],[170,160],[80,170],[130,70],[60,130],[180,120]].map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${st==='pr'?1.8:3}" style="fill:${st==='pr'?'var(--goldhi)':['var(--gold)','var(--teal)','var(--coral)','var(--violet)'][i%4]};animation-delay:${(i*0.27).toFixed(2)}s" class="twinkle anim-only"/>`).join('');
+  return `<rect width="240" height="240" fill="rgba(0,0,0,.18)"/><clipPath id="cl${u}"><rect x="50" y="50" width="140" height="140"/></clipPath><g clip-path="url(#cl${u})"><rect class="sweep anim-only" x="50" y="60" width="140" height="40" fill="url(#sweepg${u})"/></g>${dots}${corners(u,st,'breatheS')}`}
+function H11B(u,st){return `<rect width="240" height="240" fill="rgba(0,0,0,.18)"/>${corners(u,st,'breatheS')}`}
+function H11C(u,st){return `<rect width="240" height="240" fill="rgba(0,0,0,.18)"/>${corners(u,st)}<g transform="translate(120,124)"><g class="coach"><rect x="-14" y="-24" width="28" height="48" rx="6" style="fill:var(--glass);stroke:#fff" stroke-width="2"/><circle cy="18" r="2" fill="#fff"/></g></g>`}
+/* ---------- H12 Compose guides (story 9:16) ---------- */
+function H12A(u,st){ // guides only while dragging: safe zones, centre line flash, then handles
+  const W=180,H=320;
+  return `<rect x="0" y="0" width="${W}" height="${H*.14}" fill="rgba(0,0,0,.28)" class="zone"/><rect x="0" y="${H*.8}" width="${W}" height="${H*.2}" fill="rgba(0,0,0,.28)" class="zone"/>
+  <line x1="${W/2}" y1="0" x2="${W/2}" y2="${H}" style="stroke:var(--gold)" stroke-width="1.4" class="guide"/><line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" style="stroke:var(--gold)" stroke-width="1.4" class="guide"/>
+  <g class="stick">${pieceRect(u,W/2-50,H/2-30,100,60,{rim:true})}
+   <g class="handles" style="opacity:1"><rect x="${W/2-53}" y="${H/2-33}" width="106" height="66" fill="none" style="stroke:var(--gold)" stroke-width="1.4"/>
+   ${[[-53,-33],[53,-33],[53,33],[-53,33]].map(p=>`<circle cx="${W/2+p[0]}" cy="${H/2+p[1]}" r="5.5" style="fill:var(--glass);stroke:var(--gold)" stroke-width="2"/>`).join('')}
+   <line x1="${W/2}" y1="${H/2-33}" x2="${W/2}" y2="${H/2-50}" style="stroke:var(--gold)" stroke-width="1.4"/><circle cx="${W/2}" cy="${H/2-54}" r="6" style="fill:var(--glass);stroke:var(--gold)" stroke-width="2"/></g></g>
+  <g transform="translate(${W/2},${H-26})" class="zone"><circle r="15" style="fill:var(--glass);stroke:var(--rim)" stroke-width="1.2"/><path d="M-6,-4 L6,-4 M-4,-4 L-3,7 L3,7 L4,-4 M-2,-7 L2,-7" fill="none" ${ink} stroke-width="1.6" stroke-linecap="round"/></g>`}
+function H12B(u,st){const W=180,H=320;let g='';for(let i=1;i<3;i++){g+=`<line x1="${W*i/3}" y1="0" x2="${W*i/3}" y2="${H}" stroke="#fff" stroke-opacity=".6"/><line x1="0" y1="${H*i/3}" x2="${W}" y2="${H*i/3}" stroke="#fff" stroke-opacity=".6"/>`}
+  return g+pieceRect(u,W/2-50,H/2-30,100,60)}
+/* ---------- H13 highlights on the wall (from the Lab's region looks) ---------- */
+function H13A(u,st){ // spotlight: the rest of the wall dims, a soft edge, the rim breathes
+  return `<defs><mask id="sp${u}"><rect width="240" height="240" fill="#fff"/><ellipse cx="128" cy="112" rx="58" ry="44" fill="#000" filter="url(#b9${u})"/></mask></defs>
+  <rect width="240" height="240" fill="rgba(8,10,20,.5)" mask="url(#sp${u})" class="spot" style="opacity:1"/>
+  <g class="breathe"><ellipse cx="128" cy="112" rx="56" ry="42" fill="none" style="stroke:var(--gold)" stroke-width="${st==='pr'?1.4:3}" opacity=".85" ${st==='pf'?`filter="url(#hand${u})"`:''}/></g>`}
+function H13B(u,st){ // focus brackets
+  return `<g transform="translate(128,112)"><g class="close4">${[[-1,-1],[1,-1],[1,1],[-1,1]].map(([sx,sy])=>`<path d="M${sx*62},${sy*30} L${sx*62},${sy*46} L${sx*44},${sy*46}" fill="none" stroke="url(#gold${u})" stroke-width="2.6" stroke-linecap="round"/>`).join('')}</g></g>`}
+function H13C(u,st){ // wash: a warm light swept over the region
+  return `<defs><radialGradient id="wa${u}"><stop offset="0" stop-color="#FFF1D0" stop-opacity=".75"/><stop offset="1" stop-color="#FFF1D0" stop-opacity="0"/></radialGradient></defs><g class="breathe"><ellipse cx="128" cy="112" rx="74" ry="56" fill="url(#wa${u})" style="mix-blend-mode:screen"/></g>`}
+/* ---------- H14 game hint: warm / cold ---------- */
+function H14A(u,st){
+  return `<g transform="translate(150,96)"><g class="warm" style="opacity:.7"><circle r="40" fill="url(#glow${u})"/></g></g>
+  <g transform="translate(60,184)"><circle r="20" style="fill:var(--glass);stroke:var(--rim)"/><circle r="12" fill="none" style="stroke:var(--gold)" stroke-width="3" stroke-dasharray="50 80" transform="rotate(-90)"/><text y="4" text-anchor="middle" font-size="9" font-family="sans-serif" style="fill:var(--ink)">quente</text></g>`}
+
+/* ---------- the phone (recommended whole) ---------- */
+function chrome(u){ return `<rect x="14" y="18" width="232" height="34" rx="17" style="fill:var(--glass);stroke:var(--rim)" stroke-width="1"/><circle cx="34" cy="35" r="6" fill="none" ${ink} stroke-width="1.6"/><text x="48" y="39" font-size="11" font-family="sans-serif" style="fill:var(--ink)" opacity=".65">Search or ask</text>
+<rect x="26" y="490" width="208" height="46" rx="23" style="fill:var(--glass);stroke:var(--rim)"/><circle cx="130" cy="513" r="18" fill="url(#gold${u})"/><path d="M130,503 L133,510 L140,513 L133,516 L130,523 L127,516 L120,513 L127,510 Z" style="fill:var(--onGold)"/>
+<text x="64" y="519" font-size="10" text-anchor="middle" font-family="sans-serif" style="fill:var(--ink)">Explore</text><text x="196" y="519" font-size="10" text-anchor="middle" font-family="sans-serif" style="fill:var(--ink)">You</text>`}
+const LKN=(st,mode)=>({pl:'Premium claro',pd:'Premium escuro',yl:'Playful claro',yd:'Playful escuro'})[(st==='pr'?'p':'y')+(mode==='dark'?'d':'l')];
+const PWALL=()=>wall(20,60,400,640);
+function phoneA(st,mode){const u=++U;
+  const run=[0,1,2].map(i=>`<g transform="translate(${196+i*20},262)"><g class="${st==='pr'?'run':'runpf'}" style="${strip(3,i)};opacity:${[.42,.7,1][i]}">${st==='pr'?`<rect class="streak anim-only" style="${strip(3,i)}" x="-26" y="-2.5" width="22" height="5" rx="2.5" fill="url(#streak${u})"/>`:''}${chev(u,st,22)}</g></g>`).join('');
+  return `<div class="phone"><svg viewBox="0 0 260 560" class="${lk(st,mode)}">${defs(u)}${PWALL()}<rect width="260" height="560" fill="url(#vig${u})"/>
+  ${rimLight(u,st,6,62,248,416,254,262,170)}
+  <g transform="translate(96,240)">${pieceRect(u,0,0,62,42)}</g>
+  <g transform="translate(176,262)">${phoneDisc(u,st,15)}</g>${run}
+  <g transform="translate(32,252) scale(.75)">${H4A(u,st)}</g>
+  <rect x="78" y="64" width="104" height="24" rx="12" style="fill:var(--glass);stroke:var(--rim)"/><text x="130" y="80" font-size="10.5" text-anchor="middle" font-family="sans-serif" style="fill:var(--ink)">Move this way</text>
+  ${chrome(u)}</svg>${LKN(st,mode)}</div>`}
+function ctl(x,y,kind,on){const icon=kind==='x'?`<path d="M-4,-4 L4,4 M4,-4 L-4,4" style="stroke:${on?'#fff':'var(--ink)'}" stroke-width="1.7" stroke-linecap="round"/>`:
+  kind==='s'?`<path d="M-4,4 L4,-4 M0,-4 L4,-4 L4,0 M-4,0 L-4,4 L0,4" fill="none" style="stroke:var(--ink)" stroke-width="1.6" stroke-linecap="round"/>`:
+  kind==='m'?`<path d="M0,-5 L0,5 M-5,0 L5,0" style="stroke:${on?'#fff':'var(--ink)'}" stroke-width="1.7" stroke-linecap="round"/>`:
+  `<path d="M3.5,-3 A4.5,4.5 0 1 0 4.4,1.5 M3.5,-3 L3.8,-6 M3.5,-3 L0.6,-3.6" fill="none" style="stroke:var(--ink)" stroke-width="1.5" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x},${y})"><circle r="11" style="fill:${on?'var(--accent)':'var(--glass)'};stroke:var(--rim)" stroke-width="1"/>${icon}</g>`}
+function phoneB(st,mode){const u=++U; // handling a piece: gizmo + the piece's controls
+  return `<div class="phone"><svg viewBox="0 0 260 560" class="${lk(st,mode)}">${defs(u)}${PWALL()}<rect width="260" height="560" fill="url(#vig${u})"/>
+  <g transform="translate(-26,110) scale(1.3)">${H6A(u,st)}</g>
+  ${ctl(66,236,'x')}${ctl(204,184,'s')}${ctl(204,210,'m',true)}${ctl(204,236,'r')}
+  ${chrome(u)}</svg>${LKN(st,mode)}</div>`}
+function phoneC(st,mode){const u=++U; // Compose: a story 9:16 over the frozen frame
+  return `<div class="phone"><svg viewBox="0 0 260 560" class="${lk(st,mode)}">${defs(u)}<rect width="260" height="560" style="fill:var(--glass)"/>
+  <g transform="translate(40,86)" data-tshift="1300"><clipPath id="cv${u}"><rect width="180" height="320" rx="10"/></clipPath><g clip-path="url(#cv${u})">${wall(140,120,420,660)}${H12A(u,st)}</g><rect width="180" height="320" rx="10" fill="none" style="stroke:var(--rim)" stroke-width="1.4"/></g>
+  <rect x="14" y="18" width="232" height="34" rx="17" style="fill:var(--glass);stroke:var(--rim)"/><text x="130" y="39" font-size="11" text-anchor="middle" font-family="sans-serif" style="fill:var(--ink)">Story 9:16 · Instagram</text>
+  <rect x="150" y="500" width="96" height="36" rx="18" fill="url(#gold${u})"/><text x="198" y="522" font-size="11" text-anchor="middle" font-family="sans-serif" style="fill:var(--onGold)">Share</text>
+  </svg>${LKN(st,mode)}</div>`}
+/* ---------- page data ---------- */
+const PR='pr',PF='pf';
+const FAM=[
+ {id:'h1',name:'Chevrons de direção',layer:'screen',use:'Peça fora da área livre (contentor), ponto do Guia fora do ecrã, próxima paragem do circuito, alvo de jogo fora do ecrã.',
+  opts:[
+   {k:'A',name:'Corrida de luz',f:H1A,rec:true,look:'Premium: 3 chevrons finos em ouro CTA, brilho suave por trás, sem base. Playful: chevrons gordos de gelatina dourada, contorno a pincel, brilho branco no braço de cima.',
+    motion:'Acendem 1-2-3 (0,18 s entre cada) com um rasto curto que se apaga (desfoque de movimento barato: um quad em degradê), depois descansam; ciclo 1,8 s (--ts-duration-pulse). Playful: cada um salta (ease-out-back). Reduzir movimento: os 3 parados a 42/70/100 %.',
+    unity:'EdgeIndicatorView Angle ganha a forma «Run» (Painter2D, já desenha o chevron) + o rasto = 1 quad em degradê por chevron. 0 shaders novos.'},
+   {k:'B',name:'Respirar (hoje)',f:H1B,look:'Um chevron + disco.',motion:'Pulsa 1,8 s.',why:'Lê-se como «botão», não como «vai por aqui»; é o «2010» de que ele se queixa.'},
+   {k:'C',name:'Cometa',f:H1C,look:'Um chevron mais grosso com cauda longa (ref_96).',motion:'Corre do disco para a borda e some.',why:'O mais dramático, mas um só sinal a correr cansa ao fim de 10 s e a cauda passa por cima da peça.'}]},
+ {id:'h2',name:'Brilho da borda',layer:'screen',use:'Com os chevrons: diz «a borda certa». Também: Guia a chamar para fora do ecrã, jogo «está ali».',
+  opts:[
+   {k:'A',name:'Aro de luz da área livre',f:H2A,rec:true,look:'O contorno arredondado da área da câmara aceso só na direção do alvo (máscara radial), mais um véu dourado por dentro. Playful: o aro a pincel, mais grosso.',
+    motion:'Respira com os chevrons (mesmo ciclo 1,8 s). Sem recorte: desvanece por baixo da UI de ecrã (§20f). Reduzir: aceso parado a 85 %.',
+    unity:'1 VisualElement com Painter2D (arco + traço) + o sprite de brilho pré-desfocado do TsHalo. Escolha que a §20f deixou para a U-WC2-7: a recomendação é esta.'},
+   {k:'B',name:'Elipse (hoje)',f:H2B,look:'Elipse dourada por baixo do chevron.',motion:'Pulsa.',why:'Lê-se como uma mancha solta, não como a borda (o que ele disse na §20f).'},
+   {k:'C',name:'Cortina',f:H2C,look:'Toda a borda iluminada (como o «dano» nos jogos).',motion:'Respira.',why:'Mostra o lado, não o ângulo; numa diagonal fica errado.'}]},
+ {id:'h3',name:'Seta de apontar (3D)',layer:'world',use:'Circuitos/tours («a próxima paragem é ali»), Guia/Azu a apontar para um sítio da parede, jogos («procura aqui»), Compose («põe aqui»).',
+  opts:[
+   {k:'A',name:'Seta de vidro e ouro / gelatina',f:H3A,rec:true,look:'Premium: face de vidro clara, aro dourado, espessura dourada, reflexo fino (ref_98). Playful: gelatina quente ouro→coral com brilho branco e contorno a pincel (ref_99/100).',
+    motion:'Balança devagar na direção que aponta (2,4 s); um reflexo passa de 2,6 em 2,6 s. Playful: comprime e estica. Entra crescendo do ponto (0,48 s, --ts-duration-reveal). Reduzir: parada, sem reflexo.',
+    unity:'Malha extrudida (feita em código, ~60 triângulos) + material MatCap (1 textura por look) = 1 draw call. Material novo HelperMatcap (Shader Graph unlit, ~6 nós). Sombra = sprite.'},
+   {k:'B',name:'Seta HUD',f:H3B,look:'Contorno técnico (ref_97).',motion:'Balança.',why:'Linguagem sci-fi fora dos azulejos e do vidro do kit; no Premium claro some sobre a parede branca.'},
+   {k:'C',name:'Fita (hoje, TsComet Ribbon)',f:H3C,look:'Fita dourada plana.',motion:'—',why:'Fica para o «leva a peça até ali» (é o caminho, não o destino); como seta solta lê-se fraca.'}]},
+ {id:'h4',name:'Boneco do visitante',layer:'world',use:'Posição do visitante (U-WC2-8i), «Best seen from», tour («vem para aqui ver»), jogos que pedem para andar.',
+  opts:[
+   {k:'A',name:'Boneco suave + seta que sai de baixo',f:H4A,rec:true,look:'Premium: boneco de vidro verde (--ts-positive) com aro branco, anel no chão. Playful: boneco de brinquedo em gelatina verde com brilho grande, contorno a pincel (ref_101).',
+    motion:'A seta nasce debaixo do boneco e corre na direção certa (1,8 s), some e volta; o anel do chão respira. Playful: o boneco dá um pulinho no fim de cada corrida. Chegada: ver abaixo. Reduzir: seta parada à frente do boneco.',
+    unity:'StandingFigureView (R6): 2 malhas (cabeça, corpo) + seta plana, mesmo HelperMatcap; numa câmara de sobreposição, sem luz nem sombra real (sprite).'},
+   {k:'B',name:'Boneco + 3 chevrons no chão',f:H4B,look:'Os chevrons da H1, deitados no chão, em verde.',motion:'1-2-3.',why:'A 2.ª via que ele próprio pôs (§20e). Boa, mas a seta lê melhor diagonais e frente/trás.'},
+   {k:'C',name:'Pino com avatar',f:H4C,look:'ref_102.',motion:'Balança.',why:'Lê-se como GPS num mapa, não como «tu aqui, à frente da parede».'}],
+  extra:{name:'Chegada (A)',f:H4arrive,txt:'O boneco fica dourado, sobe um ✓ dourado (CTA), some tudo (1,2 s, --ts-duration-celebrate); vibração leve. Reduzir: dourado + ✓ parados 1 s, depois some.'}},
+ {id:'h5',name:'Alvo, destino e «estás aqui»',layer:'world',use:'Próxima paragem do circuito, sítio de um jogo, ponto do Guia, sítio onde pousar no Compose, «estás aqui» na planta (R8).',
+  opts:[
+   {k:'A',name:'Farol',f:H5A,rec:true,look:'Disco dourado com ponto branco + anel tracejado a rodar muito devagar + ondas. Playful: estrela de gelatina.',
+    motion:'3 ondas saem do centro (1,8 s, desfasadas 0,6 s); o anel roda 26 s (--ts-duration-drift); entra com «pop». Reduzir: disco + anel parados.',
+    unity:'Na parede (cm): 1 quad com sprite do anel + 1 quad de onda por camada, aditivos e pequenos. Mesma família do MarkerRippleEffect que existe.'},
+   {k:'B',name:'Pino que cai',f:H5B,look:'Pino dourado.',motion:'Cai e ressalta (ease-out-bounce).',why:'Bom para «pousei aqui» no Compose; como destino na parede tapa o que se quer ver.'},
+   {k:'C',name:'Cantos que fecham',f:H5C,look:'Os cantos do TsShowFrame.',motion:'Fecham e fixam.',why:'Já é o «escolhido» (moldura); como destino repetia o mesmo sinal com outro sentido.'}],
+  extra:{name:'«Estás aqui» na planta',f:H5here,txt:'Ponto de acento com aro branco + cone de visão real em degradê + onda lenta; 1 m de escala. É o TsMiniPlan opção Wall (R8), não uma peça nova.'}},
+ {id:'h6',name:'Pegas de mexer (3 eixos)',layer:'world',use:'Mexer na peça (U-WC2-8h), Compose em cena 3D, Jogos (só os eixos que o nível deixa).',
+  opts:[
+   {k:'A',name:'Tubos de vidro',f:H6A,rec:true,look:'Tubos finos translúcidos nas cores dos eixos (vermelho/verde/azul do kit) com um fio de luz branca e ponta cónica sólida. Playful: tubos mais gordos com bola de gelatina na ponta.',
+    motion:'Uma conta de luz corre ao longo de cada tubo para fora (diz «arrasta para ali»), desfasadas 0,3 s. Ao agarrar: esse eixo acende 100 %, os outros descem a 20 %. Reduzir: tubos parados, sem conta.',
+    unity:'PieceGizmoView já é 1 malha / 1 draw call: muda a forma (tubo + cone) e põe a conta como 2.º vértice animado no shader UI/Default por cor de vértice; 0 shaders novos.'},
+   {k:'B',name:'Setas cheias (hoje)',f:H6B,look:'Setas largas a 55 %.',motion:'—',why:'Tapam a peça e a parede; é o que mais parece «2010».'},
+   {k:'C',name:'Pontos + anel',f:H6C,look:'Bolas nas pontas + anel de rodar.',motion:'Anel roda.',why:'Limpo, mas sem direção legível e o anel promete rodar (decidido: rodar só por gestos, §19c Q3).'}]},
+ {id:'h7',name:'«Pode agarrar-se»',layer:'world',use:'Peça pousada que se pode mexer, peça de jogo (puzzle «Put the tiles back»), autocolante do Compose, 1.ª vez que o visitante vê uma peça.',
+  opts:[
+   {k:'A',name:'Levanta e respira',f:H7A,rec:true,look:'A peça sobe 5 pt com a sombra a crescer e 4 chevrons pequenos a sair das bordas. Playful: chevrons de gelatina.',
+    motion:'Uma vez ao pousar e depois de 8 s sem toque, no máximo 3 vezes por peça (não em ciclo infinito: ensinar e parar, Apple WWDC 2017). Reduzir: sombra maior parada 1 s.',
+    unity:'WorldPiece: escala + offset da sombra (já tem sombra) + 4 chevrons do EdgeIndicator em pequeno. 0 shaders novos.'},
+   {k:'B',name:'Mão demo',f:H7B,look:'TsDemoHand (existe) arrasta a peça.',motion:'Arrasta e larga.',why:'Fica para o tour do Azu (ensinar a 1.ª vez); como sinal permanente é pesado.'},
+   {k:'C',name:'Abanar',f:H7C,look:'A peça treme.',motion:'±1,6°.',why:'No iOS quer dizer «modo de apagar».'}]},
+ {id:'h8',name:'Encaixe e íman',layer:'world',use:'Pousar no sítio (contentor), puzzle dos jogos, reencaixe, Compose com ímanes ao centro.',
+  opts:[
+   {k:'A',name:'Íman',f:H8A,rec:true,look:'Contorno dourado tracejado que marcha; ao encaixar, cantos dourados + reflexo que passa + ✓ pequeno. Playful: cantos a pincel, ✓ de gelatina.',
+    motion:'A peça aproxima-se, a 10 % de sobreposição é puxada com mola (ease-out-back, 0,3 s), os cantos estalam, o reflexo varre (0,36 s), toque leve. Reduzir: salta para o sítio, cantos parados 1 s.',
+    unity:'Já há quase tudo (SnapAidRule, TsShowFrame target, festa): falta a mola no WorldFlyRule e o reflexo (o RimSweep.shadergraph do kit) na peça.'},
+   {k:'B',name:'Contorno parado (hoje)',f:H8B,look:'Tracejado fixo.',motion:'Desliza linear.',why:'Sem a sensação de «íman»: o visitante não sente o encaixe.'}]},
+ {id:'h9',name:'Rastos e caminhos',layer:'world',use:'Voo da doca para a parede (WorldFlyRule), impressora, linha do circuito na parede (route-way do Lab), Azu a andar.',
+  opts:[
+   {k:'A',name:'Poeira de ouro / confetes',f:H9A,rec:true,look:'Premium: pontinhos dourados que ficam para trás e se apagam. Playful: confetes coloridos das famílias.',
+    motion:'O rasto vive 0,3 s atrás da peça (voo 0,3-0,45 s, tokens que existem). Reduzir: sem voo, sem rasto (aparece no sítio).',
+    unity:'TsComet ganha a forma «Dust»: até 12 pontos num só mesh UI; ou ParticleSystem pequeno (12 partículas, Unlit) no mundo.'},
+   {k:'B',sib:true,name:'Linha do circuito',f:H9B,rec:true,look:'Feito = linha cheia; a seguir = pontos que correm para a próxima paragem; a próxima = farol (H5A).',
+    motion:'Os pontos correm 1,8 s por ciclo. Reduzir: pontos parados.',
+    unity:'LineRenderer (já no WorldLineView) com textura de pontos e offset de UV animado; 1 draw call.'},
+   {k:'C',name:'Pegadas',f:H9C,look:'Pegadas douradas.',motion:'Acendem em fila.',why:'Na parede vertical não fazem sentido; no chão o tracking não ajuda.'}]},
+ {id:'h10',name:'Sucesso (✓)',layer:'both',use:'Encaixe, chegada ao sítio, jogo certo, paragem concluída, publicação feita.',
+  opts:[
+   {k:'A',name:'Selo / ✓ de gelatina',f:H10A,rec:true,look:'Premium: o anel dourado desenha-se, o ✓ desenha-se, 6 faíscas finas (selo do kit). Playful: ✓ gordo salta + 6 estrelas das cores das famílias.',
+    motion:'1,2 s (--ts-duration-celebrate), uma vez. Reduzir: o ✓ parado 1 s.',
+    unity:'É o CelebrateEffect (gold_seal / confetti) que existe, mais pequeno (opção Small): sem peça nova.'},
+   {k:'B',name:'Confetes de ecrã inteiro',f:H10B,look:'Chuva de confetes.',motion:'Cai.',why:'Na RA tapa a parede; só para o fim de um jogo.'}]},
+ {id:'h11',name:'Procurar a parede (RA)',layer:'screen',use:'Arranque (a localizar), parede perdida/a relocalizar (R7), parede reencontrada.',
+  opts:[
+   {k:'A',name:'Cantos + varrimento + pontos',f:H11A,rec:true,look:'Os 4 cantos do scan + uma luz que varre de cima para baixo + pontinhos que acendem onde a câmara «vê» (como o ARKit). Playful: pontos coloridos, cantos a pincel.',
+    motion:'Varrimento 2,4 s; cantos respiram 1,8 s; encontrado = os cantos abrem até à parede (0,7 s) e somem. Reduzir: só os cantos parados.',
+    unity:'ScanFrameView (existe) + 1 quad de varrimento em degradê + 8 pontos UI. Os pontos podem ser os feature points reais (ARFoundation) numa 2.ª fase.'},
+   {k:'B',name:'Cantos a respirar (hoje)',f:H11B,look:'Só os cantos.',motion:'Respiram.',why:'Não diz que está a trabalhar.'},
+   {k:'C',name:'Telemóvel que se mexe (coaching)',f:H11C,look:'O telemóvel de lado a lado (Apple coaching).',motion:'Balança.',why:'Fica como 2.º degrau: aos 3 s sem parede (já no R7 com o aviso).'}]},
+ {id:'h12',name:'Guias do Compose (ecrã e cena 3D)',layer:'screen',use:'Compose: arranjar itens numa story 9:16 / post 4:5 e numa cena 3D; publicar no Instagram.',
+  opts:[
+   {k:'A',name:'Guias só ao arrastar',f:H12A,rec:true,tall:true,look:'Ao arrastar: as zonas seguras da story escurecem (topo 14 %, baixo 20 %: Meta), linhas douradas ao centro quando o centro alinha, lixo em baixo. Ao largar: caixa de seleção com 4 pegas e pega de rodar.',
+    motion:'Guia acende 0,2 s quando alinha (íman 6 pt + toque leve), apaga ao largar. Reduzir: igual mas sem fades (cortes).',
+    unity:'Peça nova do kit TsComposeGuides (UI Toolkit, Painter2D). Na cena 3D: as mesmas guias projetadas no plano da parede/chão (grelha que desvanece à volta do item).'},
+   {k:'B',name:'Grelha sempre',f:H12B,tall:true,look:'Terços sempre à vista.',motion:'—',why:'Polui a pré-visualização do que vai ser publicado.'}]},
+ {id:'h13',name:'Realces na parede (das regiões do Lab)',layer:'world',use:'Guia/Azu «olha aqui», paragem do tour, achado de um jogo (hunt), região de um ponto da Média, Wall Life.',
+  opts:[
+   {k:'A',name:'Foco (o resto escurece)',f:H13A,rec:true,look:'A parede escurece à volta (0,45), borda macia que esconde um contorno impreciso, aro dourado fino. Playful: aro a pincel. = rg_spotlight do Lab.',
+    motion:'Entra 0,6 s, aro respira; sai 0,3 s. Reduzir: entra a cortar, aro parado.',
+    unity:'1 quad do tamanho da parede com máscara suave (textura da forma da região, 256 px) no plano da parede; 1 draw call.'},
+   {k:'B',name:'Parênteses de foco',f:H13B,look:'rg_brackets do Lab.',motion:'Fecham.',why:'Bom quando o realce não pode escurecer nada (ex.: fotos lado a lado).'},
+   {k:'C',name:'Banho de luz',f:H13C,look:'rg_wash do Lab: luz quente por cima.',motion:'Respira.',why:'Bonito, mas no Premium claro sobre azulejo branco quase não se vê.'}]},
+ {id:'h14',name:'Dica de jogo (quente/frio)',layer:'world',use:'Jogos «Find it on the wall», puzzle, quiz rally; dificuldade = que ajudas ligam.',
+  opts:[
+   {k:'A',name:'Brilho que aquece',f:H14A,rec:true,look:'Um brilho dourado na zona certa que aquece quanto mais perto o centro do ecrã está; medidor pequeno no canto.',
+    motion:'Intensidade segue a distância (sem ciclo). Reduzir: a mesma intensidade, sem pulsar.',
+    unity:'Sprite aditivo no plano da parede; HelperHintRule (puro) dá a intensidade.'}]}
+];
+
+function optHtml(fam,o){
+  const pair=[PR,PF].map(st=>frame(st,MODE,o.f,{w:o.tall?180:240,h:o.tall?320:240,oy:o.tall?40:60,cap:(st===PR?'Premium':'Playful')+' '+(MODE==='dark'?'escuro':'claro')})).join('');
+  return `<div class="opt ${o.rec?'rec':''}" id="${fam.id}-${o.k}"><h4>${o.sib?'Helper irmão':'Opção '+o.k} · ${o.name}${o.rec?'<span class="tag">RECOMENDADO</span>':''}</h4><div class="pair">${pair}</div>
+  <div class="why"><b>Aspeto:</b> ${o.look}<br><b>Movimento:</b> ${o.motion}${o.unity?`<br><b>Unity / custo:</b> ${o.unity}`:''}${o.why?`<br><b>Porque não:</b> ${o.why}`:''}</div></div>`}
+function famHtml(f){
+  const layer=f.layer==='world'?'<span class="tag world">MUNDO</span>':f.layer==='screen'?'<span class="tag screen">ECRÃ</span>':'<span class="tag world">MUNDO</span><span class="tag screen">ECRÃ</span>';
+  const ex=f.extra?`<div class="opt"><h4>${f.extra.name}</h4><div class="pair">${[PR,PF].map(st=>frame(st,MODE,f.extra.f,{cap:(st===PR?'Premium':'Playful')})).join('')}</div><div class="why">${f.extra.txt}</div></div>`:'';
+  return `<h2 id="${f.id}">${f.id.toUpperCase()} · ${f.name} ${layer}</h2><p class="sub"><b>Clientes:</b> ${f.use}</p><div class="opts">${f.opts.map(o=>optHtml(f,o)).join('')}${ex}</div>`}
+
+function render(){U=0;
+  document.body.classList.toggle('rm',RM);document.body.classList.toggle('darkwall',WALL==='dark');
+  const only=Q.get('only');
+  let h=`<h1>Helpers · objetos auxiliares no mundo e no ecrã</h1><p class="sub">O que se decide: uma família nova da tab App («Helpers»), o aspeto e o movimento de cada helper no Premium e no Playful, e onde vive no código, no Editor e nos dados. ~12 min. Texto completo, inventário e rondas: <code>study.md</code>.</p>
+  <h2 id="rec">Versão recomendada · a mesma cena nos 4 looks</h2>
+  <ul><li>A peça está fora da área livre, à direita: <b>corrida de luz</b> (3 chevrons 1-2-3) + <b>aro da área livre aceso</b> desse lado (H1A + H2A).</li>
+  <li>O visitante deve dar um passo para a direita: <b>boneco suave</b> com a seta a sair de debaixo dele (H4A) + a pílula «Move this way» que existe.</li>
+  <li>Premium = linha fina, ouro CTA, vidro; Playful = gelatina, brilho branco, linha a pincel, pequenos saltos. Mesma geometria, mesmos tempos.</li>
+  <li>Tudo pela porta de movimento (<code>UiMotion.Of</code>): Reduzir movimento / Calm = parado e legível (botão em cima).</li></ul>
+  <div class="phones">${phoneA(PR,'light')}${phoneA(PR,'dark')}${phoneA(PF,'light')}${phoneA(PF,'dark')}</div>
+  <h3>Mesma família noutros estados</h3><div class="phones">${phoneB(PR,MODE)}${phoneB(PF,MODE)}${phoneC(PR,MODE)}${phoneC(PF,MODE)}</div>
+  <p class="note">Mexer na peça: tubos de vidro (H6A) + controlos da peça (✕, escala, mover escolhido, Repor). Compose: guias só ao arrastar sobre a story 9:16 (H12A).</p>`;
+  h+=FAM.map(famHtml).join('');
+  h+=`<h2 id="final">Maqueta final integrada</h2><p class="sub">= a «Versão recomendada» acima (4 looks) + os 3 estados. Escolhas: H1A · H2A · H3A · H4A (+ chegada) · H5A · H6A · H7A · H8A · H9A + H9B · H10A · H11A · H12A · H13A · H14A.</p>
+  <h2 id="dec">Decisões a confirmar</h2><div class="dec"><ul>
+  <li>1 · Nome: «Helpers» já existe no kit.md («Kit helpers (no level)») → <b>Recomendado: esta família fica «Helpers»; a do kit.md passa a «Kit utilities».</b></li>
+  <li>2 · Uma família com 2 camadas (ecrã, mundo) ou duas famílias → <b>Recomendado: uma, cada linha marcada ECRÃ/MUNDO.</b></li>
+  <li>3 · Premium vs Playful diferem em quê → <b>Recomendado: só material e easing</b> (mesma forma, tempos e sentido).</li>
+  <li>4 · Dourado nos helpers que levam a um lugar (H1, H2, H3, H5, rota H9) e exceção escrita para as guias do Compose → <b>Recomendado: sim aos dois.</b></li>
+  <li>5 · Shader novo HelperMatcap (1 unlit + 3 matcaps) para o 3D brilhante → <b>Recomendado: sim.</b></li>
+  <li>6 · Intensidade do autor (Subtle · Normal · Lively) em <code>app/helpers.json</code> → <b>Recomendado: sim, só autor; sem chave nova do visitante.</b></li>
+  <li>7 · Calm = um ciclo e depois parado → <b>Recomendado: sim.</b></li>
+  <li>8-21 · uma escolha por família (H1…H14) → <b>Recomendado: a opção A de cada uma</b> (+ linha do circuito na H9; Azu aponta nos tours; pontos reais do ARFoundation numa 2.ª fase; formatos Story 9:16 · Post 4:5 · Square).</li>
+  <li>22 · Rondas: HELPERS-1 absorve a U-WC2-8b2 e a pele dos helpers sai da U-WC2-7 → <b>Recomendado: sim</b> (ordem em <code>study.md</code> §7).</li>
+  <li>23 · Blender → <b>Recomendado: não é preciso</b> (malhas simples em código).</li></ul></div>
+  <h2 id="editor">No Editor</h2><ul>
+  <li><b>1.2.5 Level 4 · Components › grupo novo «Helpers»</b>: uma linha por família com o seu aspeto (forma, escolha recomendada por omissão) e ▶ que abre a página de demo «Helpers» da tab App; Premium e Playful lado a lado (como a página «Icons»).</li>
+  <li><b>1.2.2 Level 1 › «World materials»</b> (novo): os 3 materiais do mundo (vidro, ouro, gelatina) e o brilho, por look; só se mexe se quiser.</li>
+  <li><b>1.2.8 In the world</b> fica com os números de comportamento (quando aparece, quanto tempo, histerese) — já lá estão; cada grupo ganha «Helper: …» só de leitura com ligação à linha da 1.2.5.</li>
+  <li><b>Jogos (6.2)</b>: «Helpers by level» (Easy · Normal · Hard: que helpers ligam) — dados <code>games/&lt;id&gt;.json › aids</code> (já previsto). <b>Compose (1.9.2)</b>: formatos (Story 9:16, Post 4:5, Square) e «Guides: on drag · off».</li></ul>
+  <div class="tree">1 App
+ ▸ 1.1 Profiles
+ ▾ 1.2 Styles
+    ▸ 1.2.1 Base
+    ▾ 1.2.2 Level 1 · Surfaces
+       <span class="n">+ World materials   (Glass · Gold · Jelly · Glow sprite; por look)</span>
+    ▸ 1.2.3 Level 2 · Lines and light
+    ▸ 1.2.4 Level 3 · Elements
+    ▾ 1.2.5 Level 4 · Components
+       <span class="n">+ Helpers  ▶ demo
+          Direction chevrons   Run · Breathe · Comet          (Run)
+          Edge light           Rim · Ellipse · Curtain        (Rim)
+          Pointer arrow        Glass/Jelly 3D · HUD · Ribbon  (3D)
+          Visitor figure       Figure + arrow · + chevrons    (Figure + arrow)
+          Target               Beacon · Pin · Corners         (Beacon)
+          Move handles         Tubes · Arrows · Dots          (Tubes)
+          Can be grabbed       Lift · Demo hand · off         (Lift)
+          Snap                 Magnet · Plain                 (Magnet)
+          Trail                Dust · Comet                   (Dust)
+          Route line           Flowing dots · Solid           (Flowing dots)
+          Success              Seal/Jelly · Confetti          (Seal/Jelly)
+          Finding the wall     Sweep · Corners · Coach        (Sweep)
+          Wall highlight       Spotlight · Brackets · Wash    (Spotlight)
+          Compose guides       On drag · Grid · Off           (On drag)
+          Game hint            Warm glow · off                (Warm glow)</span>
+    ▸ 1.2.6 Level 5 · Pages and templates
+    ▸ 1.2.7 Effects and motion
+    ▾ 1.2.8 In the world   <span class="c">(cada grupo: «Helper: …» só de leitura → 1.2.5)</span>
+    ▸ 1.2.9 Media kit
+ ▸ 1.3 Screens · ▸ 1.4 Sound and haptics · …
+ ▾ 1.9 After the visit › 1.9.2 Capture and share  <span class="n">+ Formats · Guides</span>
+6 Experiences › 6.2 Games  <span class="n">+ Helpers by level</span></div>
+  <h2 id="code">Na estrutura do código</h2><ul>
+  <li><b>Um dono:</b> <code>Helpers</code> (fachada no kit). Os clientes pedem por função e intenção, nunca desenham: <code>Helpers.Show(HelperKind.Direction, target, owner)</code> devolve um <code>HelperHandle</code> (Move/Hide); o aspeto vem do look e da linha 1.2.5.</li>
+  <li><b>Duas camadas:</b> ecrã (UI Toolkit, pt, no documento do mundo por baixo da UI de ecrã: <code>WorldLayer.WorldRoot</code>) e mundo (malhas/quads em cm no plano da parede ou em 3D). As regras (quando, onde) ficam onde estão (<code>SnapAidRule</code>, <code>EdgeGuideRule</code>, <code>StandingRule</code>…).</li>
+  <li>As vistas que existem passam a ser «helpers» do dono, sem duplicar: <code>EdgeIndicatorView</code>, <code>PieceGizmoView</code>, <code>TsComet</code>, <code>TsShowFrame</code>, <code>ScanFrameView</code>, <code>CelebrateEffect</code>, <code>MarkerRippleEffect</code>.</li></ul>
+  <div class="tree">TileStories/Assets/Framework/
+ ▸ AppShell · Album · Card · Find · Games · Guide · Media · Routes · …
+ ▾ Services/Runtime/Ui/
+    ▾ Components/
+       ▸ Buttons · Chips · … · Show · Surfaces
+       <span class="c">~ Edge/EdgeIndicatorView.cs        (+ forma Run, rasto)</span>
+       <span class="n">+ Helpers/
+          Helpers.cs                    (fachada: Show(kind, target, owner) → HelperHandle)
+          HelperKind.cs · HelperLookRule.cs (puro: look + linha 1.2.5 → forma, tempos)
+          TsComposeGuides.cs            (ecrã)
+          Helpers.uss</span>
+    ▾ Effects/
+       <span class="c">~ Comet/TsComet.cs                (+ forma Dust)</span>
+       <span class="c">~ Celebrate/CelebrateEffect.cs    (+ Small)</span>
+    <span class="n">+ World/                             (assembly Services.Ui ou novo Services.World)
+       HelperMeshes.cs                (seta, boneco, tubo: malhas em código)
+       HelperMatcap.shadergraph       (1 shader unlit, matcap + rim)
+       Matcaps/ premium_glass · premium_gold · playful_jelly (.png 128 px)
+       WallHighlightView.cs           (foco / parênteses / banho, no plano da parede)</span>
+ ▾ Wall/Runtime/Panel/World/
+    <span class="c">~ PieceGizmoView.cs    (tubos + conta)</span>
+    <span class="c">~ PlacingAidsView.cs   (pede ao Helpers, já não monta peças)</span>
+    <span class="n">+ StandingFigureView.cs (R6, usa HelperMeshes)</span>
+ ▾ Services/Dev/ComponentGallery/
+    <span class="n">+ ComponentGalleryHelpers.cs   (página «Helpers»: 4 looks, cada família, Reduce motion)</span></div>
+  <h2 id="data">Nos dados</h2><ul>
+  <li><b>Framework</b>: tokens no <code>Theme.default.asset</code> (aspeto) e nada mais. <b>App</b>: <code>app/helpers.json › pick{família: opção}</code> (vazio = recomendada) e <code>materials{premium,playful}</code>. <b>Parede</b>: nada (uma parede nunca muda o aspeto de um helper; como os ícones). <b>Jogo</b>: <code>games/&lt;id&gt;.json › aids{easy,normal,hard}</code>. <b>Compose</b>: <code>app/compose.json › formats, guides</code>. <b>Visitante</b>: <code>wall.hints</code>, <code>motion.reduce</code>, e (rec.) <code>helpers.intensity</code>.</li></ul>
+  <h2 id="build">O que construir · Caminho Unity</h2><p class="sub">Rondas e perguntas: <code>study.md</code> §6-§8. Depois da escolha: atualizar <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>kit.md</code> (kit_catalog), <code>_app-tab.md</code> e <code>_world-container.md</code> §19.</p>`;
+  const m=document.getElementById('main');m.innerHTML=h;
+  if(only){[...m.children].forEach(c=>c.style.display='none');let on=false;[...m.children].forEach(c=>{if(c.id===only)on=true;else if(on&&c.tagName==='H2')on=false;if(on)c.style.display=''});}
+  const t=Q.get('t');if(t!==null){requestAnimationFrame(()=>document.getAnimations().forEach(a=>{const el=a.effect&&a.effect.target;const sh=el&&el.closest?el.closest('[data-tshift]'):null;a.pause();a.currentTime=+t+(sh?+sh.dataset.tshift:0)}))}
+  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE));
+  document.querySelectorAll('[data-wall]').forEach(b=>b.classList.toggle('on',b.dataset.wall===WALL));
+  document.getElementById('rmBtn').textContent='Reduzir movimento: '+(RM?'sim':'não');
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{MODE=b.dataset.mode;render()});
+document.querySelectorAll('[data-wall]').forEach(b=>b.onclick=()=>{WALL=b.dataset.wall;render()});
+document.getElementById('rmBtn').onclick=()=>{RM=!RM;render()};
+render();
+</script>
+</body>
+</html>
