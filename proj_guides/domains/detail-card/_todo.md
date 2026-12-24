@@ -25,3 +25,4 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - DC-331 = (a) termos de kind `interest` (escolha provisória do Arquiteto, DC-332; o dev revê às 10:00): escrito na parte 2 do `U-DC29_go.md`; se mudar, a parte 2 refaz só o passo 1.
 
 - **From U-WC2-MARK review (24 Dec):** `CardOnWallView.cs:64` still has its own sortingOrder loop over `OnTapHost.SortingOrder`. Drop it in the card round; `WallPanelView.Stack` (via `WorldStackRule`) is the only owner of world draw orders.
+- **Barra de topo (auditoria 24 Dez):** U-CL-CARD-2: o ✕ do cartão entra no `TsTopBar` (hoje `TsIconButton("close")` ao lado, `PoiCardSheetView.cs:213-221`); `NavMenuHeader` (`NavItems.cs` ~110) → `TsTopBar` InPanel; decidir se o slot de topo da navegação (`NavSlots.Top`) vai para `TsTopBar.Filters`. U-CL-CARD-3: chips do Takeover (`TakeoverView.cs:56-61`) → `View.Bar.Filters(...)`; renomear as classes `-head/-top/-band` dos blocos (G-H A6/A7/A9-A11).

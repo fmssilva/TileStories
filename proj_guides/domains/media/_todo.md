@@ -13,3 +13,5 @@ Só o que não é dos §1–13 (esses estão em `_media.md`). Cada uma com dono 
 ## U-MD2b (a6d7ec5), o que não é da galeria
 - Os prints da galeria saem a ×1 numa grelha de 780: pequena mudança no arnês para sair a ×2 (390 pt em 780 px), para as folhas serem pt a pt.
 - Chip dourado «In place» sobre o selo dourado: contraste por medir (§16).
+
+- **Barra de topo (auditoria 24 Dez):** renomear `md-item-page__head` e `md-panel__stop-head` (entradas G-H A4 só de nome) para a lista G-H descer a 0; a página Animações nasce sobre o esqueleto da galeria (barra de topo e filtros de graça).
