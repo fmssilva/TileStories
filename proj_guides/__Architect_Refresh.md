@@ -35,7 +35,9 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 - **Comentários dele** = as `### Notas` do doc (GUARDAR / MUDAR / TIRAR, com print). Feito e aprovado → o print novo substitui o antigo, a nota sai, uma linha com ID e o porquê em `arquivo/`. Comentou numa página publicada → leio só quando ele pede (`read_all_comments`, nunca os agentes) e passo a nota para o doc. Sem nota = aprovado; uma `PERGUNTA` sem resposta fica aberta.
 
 ## 1. Falar com o developer
-- PT-PT, curto, bullets. Explicar uma vez, só com a resposta recomendada; uma linha por lançamento; cada ronda explicada uma vez, quando volta.
+- PT-PT, curto, bullets. Explicar uma vez, só com a resposta recomendada.
+- **Sem repetições (pedido dele, 24 Dez):** não narrar o caminho (vou lançar → lançado → construído com erros → revisor → a corrigir → feito). Falar só quando há (a) uma decisão dele, com prints e recomendação, ou (b) uma ronda fechada e vista por mim: o que mudou, o que vale a pena ver, o que ficou de fora. Correções internas, revisores e reruns não se contam. Nada que já está dito ou nos docs; aí só digo onde está.
+- Sem limite de perguntas: todas as decisões que ele tem de tomar, cada uma com recomendação; conciso mas completo.
 - O conteúdo em palavras, nunca só códigos; nomes claros dos docs (o domínio em palavras).
 - Perguntas 🔔: primeiro o que a funcionalidade faz, depois a recomendação. Nunca formulários.
 - Modo contínuo: não parar à espera; decidir pela recomendação e reportar.
