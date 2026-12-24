@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Fresh read-only check of one built TileStories round (size M or L) against its round file, after round_check is green.
+description: Fresh read-only check of one built TileStories round (size M or L) against its round file, when the code is complete and the print walk is looked at, before the final test selection run.
 tools: Read, Grep, Glob
 model: sonnet
 ---

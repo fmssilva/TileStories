@@ -79,7 +79,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 - **Exception:** a new task type outside the normal flow (a script, an audit, a one-off) → a direct brief, and if it repeats, its how goes into a skill.
 - **Check the code before proposing:** grep what the code already does; write it as a hypothesis for the worker to verify; reject any plan step without "existing: …" / "none found: …" (`__AI_worker.md` §3).
 - **Plan gate (M and L):** `Stage: plan` → the worker returns its plan; I open every mockup print myself and check that each decision in the pack has a plan line + a row, and that each step says what exists. L: the sheet goes to the developer first. Then `Stage: build`. S: no gate; `round_check` and the diff are the check.
-- **Review (M and L):** after `round_check` is green, a fresh `reviewer` (round file, paths, prints; never the builder's report). BLOCKERs back to the builder once; more than one wrong print in the same family → the whole family is redone from its kit owner; the same item fails twice → it stops and goes to the developer.
+- **Review (M and L):** when the code is complete and the print walk is looked at, **before the final test selection run** (U-SPEED-AUDIT 24 Dez: a blocker found after the final run costs a second run, 5-37 min measured), a fresh `reviewer` (round file, paths, prints; never the builder's report). BLOCKERs back to the builder once; more than one wrong print in the same family → the whole family is redone from its kit owner; the same item fails twice → it stops and goes to the developer.
 - **HOW self-check before a launch or SendMessage:** values, layers or a look in my words → replace with the decision IDs + print paths.
 - **Separate critic** only for shared ground (one fresh read-only subagent, same five questions).
 - Chat: a 3-6 line summary.
@@ -101,6 +101,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 ## 8. Recurring
 - **Home:** `BOARD.md` §10 = the one tracking doc (big picture, active domains, queues, cadence + last dates); update each round. What happened = the chat.
 - **Process efficiency, at least once a day:** timeline of the day's rounds, time per phase (plan · build · walk · tests · lock waits), tokens, unrequested test runs (CORE/full/EditMode half not in the brief), repair-only rounds, idle lanes. One fix each, in the rules + chat; date in `BOARD.md` §10.8.
+- **Guard acceptance rows:** every guard or census row names its planted-stray case (a test that plants the forbidden thing and goes red); `round_check` green stays the close gate.
 - **Self-review every 4-5 rounds:** `guidelines-review` SELF on reports' system notes; propose in chat; date in `BOARD.md` §10.8.
 - **Maintenance every 12-15 rounds** (+ before close-out): `test-suite-review` → `code-health-review` → `guidelines-review` FULL.
 - **Device build:** only the evening before a device session (`device-session`).
