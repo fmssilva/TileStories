@@ -1,8 +1,8 @@
 # U-KIT-TOPBAR-D · app-tab · top bar curve: max opacity per look + automatic hold point; equal gap around the filters line
 Size: M
-Stage: plan (written, waiting for the go)
+Stage: build (go 25 Dez; starts when Unity is free after U-WC2-8f2) (written, waiting for the go)
 Base: ffcbaaf62
-Paths: TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/*; TileStories/Assets/Framework/Services/Runtime/Ui/Styles/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/PoiEditor/Editor/*; TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs; TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardChromeMarksSceneTests.cs; proj_guides/domains/app-tab/valores.md; proj_guides/domains/app-tab/_app-tab.md; proj_guides/EDITOR_INDEX.md; tools/kit_lint.baseline; TestEvidence/rounds/U-KIT-TOPBAR-D/*
+Paths: TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/*; TileStories/Assets/Framework/Services/Runtime/Ui/Styles/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/PoiEditor/Editor/*; TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs; TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardChromeMarksSceneTests.cs; proj_guides/domains/app-tab/valores.md; proj_guides/domains/app-tab/_app-tab.md; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; tools/theme_values.py; TileStories/Assets/Framework/Services/Runtime/Ui/Theme/*; proj_guides/domains/app-tab/kit.md; TileStories/Assets/Framework/PoiEditor/Tests/EditMode/SurfaceEditorNodeTests.cs; tools/kit_lint.baseline; TestEvidence/rounds/U-KIT-TOPBAR-D/*
 Model: Opus, medium
 
 Goal: the top bar's gradient is one curve with two values a client may pass (max opacity, hold point); by default light 93 %, dark 94 %, and the hold point sits automatically at the middle of the bar's lowest element; the gap path→line equals the gap line→filters.
@@ -26,7 +26,7 @@ Look: `TestEvidence/rounds/U-TOPBAR-D-STUDY2/rec.jpg` (decided 25 Dez), `study.m
 | 2 | code | Auto hold point = middle of the lowest element in all bar shapes (title, title+path, +buttons, +filters, large title, 2-line title) | test: TsTopBarTests | px values within 1 px of the measured centres | open |
 | 3 | code | Client override: MaxOpacity / HoldPoint set on one bar change only that bar | test: TsTopBarTests | green | open |
 | 4 | design | Gap path→line = gap line→chips (same token) | test: TopBarSceneTests | equal within 1 px, 4 looks | open |
-| 5 | editor | 2 rows in 1.2.2 with ▶ demo; curve row gone; EDITOR_INDEX + EditorIndex.json in step | run: python tools/round_check.py U-KIT-TOPBAR-D | editor check ok | open |
+| 5 | editor | 2 rows in 1.2.2 with ▶ demo; EDITOR_INDEX + EditorIndex.json in step | run: python tools/round_check.py U-KIT-TOPBAR-D | editor check ok | open |
 | 6 | data | tokens generated from valores.md; dead knee tokens removed | run: python tools/round_check.py U-KIT-TOPBAR-D | token check ok | open |
 | 7 | design | Demo prints: the 4 bar shapes × camera AR (tiles behind the text) + scrolling page, 4 looks, beside the decided mockup | img: TestEvidence/rounds/U-KIT-TOPBAR-D/topbar.jpg | looked at by Architect | open |
 | 8 | settings | none | n/a: no visitor choice | — | open |
@@ -77,3 +77,6 @@ design: TsTopBar + TsPanelBar + TsVolume, tokens `--ts-topbar-max/-hold/-line-ga
 2. Hold point token «auto»: a theme number cannot hold a word. Rec.: `--ts-topbar-hold` = 0 means auto (a 0 % flat run is never a real pick; Fixed is 10-90 %); keeps theme_values and the Editor's cell writer as they are.
 3. App override in `design.json › theme`: today only knob cells go there; the 1.2.2 rows write the kit default in the asset. Rec.: same as the neighbours this round; an app override when a wall asks.
 4. Gap token: rec. a new bar measure `--ts-topbar-line-gap` 8 px (tunable later in 1.2.5 beside the fade tail) rather than `--ts-space-2` read from C#.
+
+## Go (Architect, 25 Dez)
+Accepted: (1) Paths widened as listed above (theme_values.py, Theme.default asset + generated uss under Ui/Theme — check the real folder and say if it differs, kit.md, SurfaceEditorNodeTests, the real EDITOR_INDEX path). (2) `--ts-topbar-hold` = 0 means automatic; a fixed value 10-90 %. (3) Both new rows write into the theme file like the other 1.2.2 rows; no design.json override this round. (4) New bar measure `--ts-topbar-line-gap` = 8 px, above and below the separator line. (5) Row 5 has no curve row to remove (fixed in the table). Build once Unity is free.
