@@ -2716,6 +2716,18 @@
     --ts-line-light-glow: rgba(255, 255, 255, 0.9);
     --ts-line-light-fine: rgba(61, 54, 45, 0.21);
     --ts-line-light-fine-glow: rgba(255, 255, 255, 0.54);
+    --ts-family-media-tint: rgba(168, 203, 246, 0.55);
+    --ts-family-about-tint: rgba(158, 224, 214, 0.55);
+    --ts-family-stories-tint: rgba(246, 207, 140, 0.55);
+    --ts-family-play-tint: rgba(249, 180, 168, 0.55);
+    --ts-family-visit-tint: rgba(174, 226, 184, 0.55);
+    --ts-family-navigation-tint: rgba(214, 229, 154, 0.55);
+    --ts-family-app-tint: rgba(211, 198, 245, 0.55);
+    --ts-icon-tint-cta: rgb(247, 210, 122);
+    --ts-icon-tint-chosen: rgba(255, 255, 255, 0.3);
+    --ts-icon-mood-warn: rgb(168, 106, 16);
+    --ts-icon-mood-offline: rgb(194, 83, 26);
+    --ts-icon-mood-error: rgb(192, 57, 43);
     --ts-surf-category-glow-size: 3px;
     --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 2px;
@@ -2821,6 +2833,7 @@
     --ts-line-tiles-drift-speed: 10;
     --ts-line-flourish-wobble: 0;
     --ts-line-flourish-draw-time: 1.6;
+    --ts-icon-fill-offset: 0;
     --ts-chosen-blur-alpha: 0.45;
 }
 
@@ -2919,6 +2932,18 @@
     --ts-line-light-glow: rgba(255, 255, 255, 0.045);
     --ts-line-light-fine: rgba(255, 255, 255, 0.27);
     --ts-line-light-fine-glow: rgba(255, 255, 255, 0.108);
+    --ts-family-media-tint: rgba(63, 127, 208, 0.55);
+    --ts-family-about-tint: rgba(28, 140, 129, 0.55);
+    --ts-family-stories-tint: rgba(168, 118, 31, 0.55);
+    --ts-family-play-tint: rgba(201, 78, 64, 0.55);
+    --ts-family-visit-tint: rgba(46, 138, 80, 0.55);
+    --ts-family-navigation-tint: rgba(111, 138, 34, 0.55);
+    --ts-family-app-tint: rgba(122, 99, 198, 0.55);
+    --ts-icon-tint-cta: rgb(168, 116, 36);
+    --ts-icon-tint-chosen: rgba(20, 26, 74, 0.16);
+    --ts-icon-mood-warn: rgb(245, 192, 99);
+    --ts-icon-mood-offline: rgb(246, 160, 106);
+    --ts-icon-mood-error: rgb(242, 139, 130);
     --ts-surf-category-glow-size: 3px;
     --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 1.5px;
@@ -3025,6 +3050,7 @@
     --ts-line-tiles-drift-speed: 10;
     --ts-line-flourish-wobble: 0;
     --ts-line-flourish-draw-time: 1.6;
+    --ts-icon-fill-offset: 0;
     --ts-chosen-blur-alpha: 0.45;
 }
 
@@ -3208,6 +3234,21 @@
     --ts-line-light-glow: rgba(255, 255, 255, 0.9);
     --ts-line-light-fine: rgba(61, 54, 45, 0.21);
     --ts-line-light-fine-glow: rgba(255, 255, 255, 0.54);
+    --ts-line-outline-cta-top: rgb(255, 241, 200);
+    --ts-line-outline-cta-mid: rgb(242, 181, 68);
+    --ts-line-outline-cta-bottom: rgb(184, 128, 44);
+    --ts-family-media-tint: rgb(168, 203, 246);
+    --ts-family-about-tint: rgb(158, 224, 214);
+    --ts-family-stories-tint: rgb(246, 207, 140);
+    --ts-family-play-tint: rgb(249, 180, 168);
+    --ts-family-visit-tint: rgb(174, 226, 184);
+    --ts-family-navigation-tint: rgb(214, 229, 154);
+    --ts-family-app-tint: rgb(211, 198, 245);
+    --ts-icon-tint-cta: rgb(247, 210, 122);
+    --ts-icon-tint-chosen: rgba(255, 255, 255, 0.3);
+    --ts-icon-mood-warn: rgb(168, 106, 16);
+    --ts-icon-mood-offline: rgb(194, 83, 26);
+    --ts-icon-mood-error: rgb(192, 57, 43);
     --ts-surf-category-glow-size: 3px;
     --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 2px;
@@ -3336,6 +3377,8 @@
     --ts-line-tiles-drift-speed: 10;
     --ts-line-flourish-wobble: 0.8;
     --ts-line-flourish-draw-time: 1.6;
+    --ts-line-outline-cta-mid-at: 0.45;
+    --ts-icon-fill-offset: 0.9;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons.ts-mode-dark {
@@ -3497,6 +3540,21 @@
     --ts-line-light-glow: rgba(214, 226, 255, 0.05);
     --ts-line-light-fine: rgba(214, 226, 255, 0.3);
     --ts-line-light-fine-glow: rgba(214, 226, 255, 0.12);
+    --ts-line-outline-cta-top: rgb(255, 241, 200);
+    --ts-line-outline-cta-mid: rgb(242, 181, 68);
+    --ts-line-outline-cta-bottom: rgb(184, 128, 44);
+    --ts-family-media-tint: rgb(63, 127, 208);
+    --ts-family-about-tint: rgb(28, 140, 129);
+    --ts-family-stories-tint: rgb(168, 118, 31);
+    --ts-family-play-tint: rgb(201, 78, 64);
+    --ts-family-visit-tint: rgb(46, 138, 80);
+    --ts-family-navigation-tint: rgb(111, 138, 34);
+    --ts-family-app-tint: rgb(122, 99, 198);
+    --ts-icon-tint-cta: rgb(168, 116, 36);
+    --ts-icon-tint-chosen: rgba(20, 26, 74, 0.16);
+    --ts-icon-mood-warn: rgb(245, 192, 99);
+    --ts-icon-mood-offline: rgb(246, 160, 106);
+    --ts-icon-mood-error: rgb(242, 139, 130);
     --ts-surf-category-glow-size: 3px;
     --ts-surf-category-glow-down: 2px;
     --ts-glow-ring-w: 1.5px;
@@ -3629,6 +3687,8 @@
     --ts-line-tiles-drift-speed: 10;
     --ts-line-flourish-wobble: 0.8;
     --ts-line-flourish-draw-time: 1.6;
+    --ts-line-outline-cta-mid-at: 0.45;
+    --ts-icon-fill-offset: 0.9;
 }
 
 .ts-app.ts-theme-default.ts-style-balloons {

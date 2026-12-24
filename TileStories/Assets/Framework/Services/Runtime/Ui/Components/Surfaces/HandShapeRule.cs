@@ -1,4 +1,5 @@
-﻿// The Lab's hand generator (components/frames.js handShape + shapes.js shapeRing) as pure geometry: a spec in, filled polygons out.
+﻿// The Lab's hand generator as pure geometry: spec in, polygons out.
+// Ports components/frames.js handShape and shapes.js shapeRing.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -31,6 +32,7 @@ namespace TileStories.Services
         public char EdgeSide = 't';
         public string EdgeKey = "";
         public HandPen Pen;
+        public Gradient Shade;
 
         public double EdgeAt(double x)
         {
@@ -41,7 +43,7 @@ namespace TileStories.Services
         }
 
         public string Key() =>
-            $"{Shape}|{W:0.##}|{H:0.##}|{R:0.##}|{Seed}|{Lw:0.###}|{Lo}|{Hi}|{Breaks}|{Amp:0.##}|{Lip:0.##}|{LipDx:0.##}|{RingGap}|{Band}|{Face}|{Ink}|{LipCol}|{Ground}|{Shine}|{Ring}|{string.Join(",", InkAlt)}|{Volume}|{Radial}{RadialRim:0.##}{RadialLight:0.##}|{OpenBottom}|{ShineCorner}|{(Tail == null ? "" : $"{Tail.Side}{Tail.Pos:0.#}/{Tail.Depth}/{Tail.Inside}")}|{EdgeSide}{EdgeKey}|{Pen?.Key()}";
+            $"{Shape}|{W:0.##}|{H:0.##}|{R:0.##}|{Seed}|{Lw:0.###}|{Lo}|{Hi}|{Breaks}|{Amp:0.##}|{Lip:0.##}|{LipDx:0.##}|{RingGap}|{Band}|{Face}|{Ink}|{LipCol}|{Ground}|{Shine}|{Ring}|{string.Join(",", InkAlt)}|{Volume}|{Radial}{RadialRim:0.##}{RadialLight:0.##}|{OpenBottom}|{ShineCorner}|{(Tail == null ? "" : $"{Tail.Side}{Tail.Pos:0.#}/{Tail.Depth}/{Tail.Inside}")}|{EdgeSide}{EdgeKey}|{Pen?.Key()}|{(Shade != null ? "shade" : "")}";
     }
 
     public struct HandPoly
@@ -49,6 +51,7 @@ namespace TileStories.Services
         public Vector2[] Points;
         public Color Fill;
         public float Stroke;
+        public Gradient Shade;
     }
 
     public sealed class HandGeometry

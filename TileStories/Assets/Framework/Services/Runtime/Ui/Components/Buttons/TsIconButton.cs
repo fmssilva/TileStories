@@ -163,6 +163,7 @@ namespace TileStories.Services
             bool swaps = pair is IconPair.Action or IconPair.State;
             _icon.On = check && swaps;
             _icon.Bold = ButtonStateRule.Bold(Shown, check && !swaps);
+            _icon.Face = IconColourRule.FaceOf(Shown);
             EnableInClassList(Block + "--checked", check);
             _dot.Status = check ? "chosen" : _status;
             ShowLabel();

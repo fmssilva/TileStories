@@ -12095,6 +12095,73 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-family-media-tint
+          value: {r: 0.65882355, g: 0.79607844, b: 0.9647059, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-about-tint
+          value: {r: 0.61960787, g: 0.8784314, b: 0.8392157, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-stories-tint
+          value: {r: 0.9647059, g: 0.8117647, b: 0.54901963, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-play-tint
+          value: {r: 0.9764706, g: 0.7058824, b: 0.65882355, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-visit-tint
+          value: {r: 0.68235296, g: 0.8862745, b: 0.72156864, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-navigation-tint
+          value: {r: 0.8392157, g: 0.8980392, b: 0.6039216, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-app-tint
+          value: {r: 0.827451, g: 0.7764706, b: 0.9607843, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-icon-tint-cta
+          value: {r: 0.96862745, g: 0.8235294, b: 0.47843137, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-tint-chosen
+          value: {r: 1, g: 1, b: 1, a: 0.3}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-mood-warn
+          value: {r: 0.65882355, g: 0.41568628, b: 0.0627451, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-mood-offline
+          value: {r: 0.7607843, g: 0.3254902, b: 0.101960786, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-mood-error
+          value: {r: 0.7529412, g: 0.22352941, b: 0.16862746, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -12739,6 +12806,11 @@ MonoBehaviour:
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-line-flourish-draw-time
           value: 1.6
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-fill-offset
+          value: 0
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
@@ -14376,6 +14448,73 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-family-media-tint
+          value: {r: 0.24705882, g: 0.49803922, b: 0.8156863, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-about-tint
+          value: {r: 0.10980392, g: 0.54901963, b: 0.5058824, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-stories-tint
+          value: {r: 0.65882355, g: 0.4627451, b: 0.12156863, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-play-tint
+          value: {r: 0.7882353, g: 0.30588236, b: 0.2509804, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-visit-tint
+          value: {r: 0.18039216, g: 0.5411765, b: 0.3137255, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-navigation-tint
+          value: {r: 0.43529412, g: 0.5411765, b: 0.13333334, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-app-tint
+          value: {r: 0.47843137, g: 0.3882353, b: 0.7764706, a: 0.55}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-icon-tint-cta
+          value: {r: 0.65882355, g: 0.45490196, b: 0.14117648, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-tint-chosen
+          value: {r: 0.078431375, g: 0.101960786, b: 0.2901961, a: 0.16}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-mood-warn
+          value: {r: 0.9607843, g: 0.7529412, b: 0.3882353, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-mood-offline
+          value: {r: 0.9647059, g: 0.627451, b: 0.41568628, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-mood-error
+          value: {r: 0.9490196, g: 0.54509807, b: 0.50980395, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -15027,6 +15166,11 @@ MonoBehaviour:
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-line-flourish-draw-time
           value: 1.6
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-fill-offset
+          value: 0
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
@@ -17388,6 +17532,88 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-outline-cta-top
+          value: {r: 1, g: 0.94509804, b: 0.78431374, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-outline-cta-mid
+          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-outline-cta-bottom
+          value: {r: 0.72156864, g: 0.5019608, b: 0.17254902, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-family-media-tint
+          value: {r: 0.65882355, g: 0.79607844, b: 0.9647059, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-about-tint
+          value: {r: 0.61960787, g: 0.8784314, b: 0.8392157, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-stories-tint
+          value: {r: 0.9647059, g: 0.8117647, b: 0.54901963, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-play-tint
+          value: {r: 0.9764706, g: 0.7058824, b: 0.65882355, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-visit-tint
+          value: {r: 0.68235296, g: 0.8862745, b: 0.72156864, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-navigation-tint
+          value: {r: 0.8392157, g: 0.8980392, b: 0.6039216, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-app-tint
+          value: {r: 0.827451, g: 0.7764706, b: 0.9607843, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-icon-tint-cta
+          value: {r: 0.96862745, g: 0.8235294, b: 0.47843137, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-tint-chosen
+          value: {r: 1, g: 1, b: 1, a: 0.3}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-mood-warn
+          value: {r: 0.65882355, g: 0.41568628, b: 0.0627451, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-mood-offline
+          value: {r: 0.7607843, g: 0.3254902, b: 0.101960786, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-mood-error
+          value: {r: 0.7529412, g: 0.22352941, b: 0.16862746, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -18175,6 +18401,16 @@ MonoBehaviour:
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-line-flourish-draw-time
           value: 1.6
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-outline-cta-mid-at
+          value: 0.45
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-fill-offset
+          value: 0.9
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
@@ -20019,6 +20255,88 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-outline-cta-top
+          value: {r: 1, g: 0.94509804, b: 0.78431374, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-outline-cta-mid
+          value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-outline-cta-bottom
+          value: {r: 0.72156864, g: 0.5019608, b: 0.17254902, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-family-media-tint
+          value: {r: 0.24705882, g: 0.49803922, b: 0.8156863, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-about-tint
+          value: {r: 0.10980392, g: 0.54901963, b: 0.5058824, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-stories-tint
+          value: {r: 0.65882355, g: 0.4627451, b: 0.12156863, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-play-tint
+          value: {r: 0.7882353, g: 0.30588236, b: 0.2509804, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-visit-tint
+          value: {r: 0.18039216, g: 0.5411765, b: 0.3137255, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-navigation-tint
+          value: {r: 0.43529412, g: 0.5411765, b: 0.13333334, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-family-app-tint
+          value: {r: 0.47843137, g: 0.3882353, b: 0.7764706, a: 1}
+          role: 
+          state: 0
+          note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
+            from valores.md'
+        - name: --ts-icon-tint-cta
+          value: {r: 0.65882355, g: 0.45490196, b: 0.14117648, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-tint-chosen
+          value: {r: 0.078431375, g: 0.101960786, b: 0.2901961, a: 0.16}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-mood-warn
+          value: {r: 0.9607843, g: 0.7529412, b: 0.3882353, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-mood-offline
+          value: {r: 0.9647059, g: 0.627451, b: 0.41568628, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-mood-error
+          value: {r: 0.9490196, g: 0.54509807, b: 0.50980395, a: 1}
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -20831,6 +21149,16 @@ MonoBehaviour:
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         - name: --ts-line-flourish-draw-time
           value: 1.6
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-line-outline-cta-mid-at
+          value: 0.45
+          role: 
+          state: 0
+          note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-icon-fill-offset
+          value: 0.9
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'

@@ -1,10 +1,10 @@
 # Context: U-ICONS-PLAYFUL-B (generated: `python tools/ctx.py --round U-ICONS-PLAYFUL-B`; never edit by hand)
-<!-- ctx-fingerprint {"TestEvidence/rounds/U-ICONS-PLAN/plan.md#all": "c76b2d9458db", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "57e3207492d3", "card:kit parts": "571c9d5e05b0", "pack": "6df5a22d073e", "proj_guides/domains/app-tab/_app-tab.md#all": "e17b5dc61986"} -->
+<!-- ctx-fingerprint {"TestEvidence/rounds/U-ICONS-PLAN/plan.md#all": "c76b2d9458db", "card:code:TileStories/Assets/Framework/PoiEditor/Editor/LivePlayModeConfig": "e4d021df8082", "card:code:TileStories/Assets/Framework/Services/Runtime/Data": "6d0211bb5c68", "card:code:TileStories/Assets/Framework/Services/Runtime/Rules/Icons": "5e1b7d1e84fd", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "5179c17853d3", "card:kit parts": "571c9d5e05b0", "pack": "26987153b536", "proj_guides/domains/app-tab/_app-tab.md#all": "5a96dc714c81"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: none named with a section.
 - Owners named: 2; names that resolve to nothing: 0.
-- Bytes per card: L0 4519, rules 1771, L1 TestKit 1787, kit 4055, app-tab rules 8110, code:Framework/Services/Runtime/Ui 1663, kit parts 405, kit parts in Paths 2816
+- Bytes per card: L0 4557, rules 1771, L1 TestKit 1787, L1 PoiEditor 3706, kit 4055, app-tab rules 8110, code:Framework/Services/Runtime/Ui 1663, code:Framework/Services/Runtime/Data 782, code:Framework/PoiEditor/Editor/LivePlayModeConfig 2266, code:Framework/Services/Runtime/Rules/Icons 311, kit parts 405, kit parts in Paths 2814
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -21,7 +21,7 @@
 - Media (182; Media L7) the media of a place and of the wall: the record (picture, video, audio, 3D, 360, animation), the place's...
 - PoiEditor (253; Editor) the POI Editor: the Editor assembly's home
 - Routes (0; no asm) routes, My list and suggestions (M10): today only its interface words
-- Services (569; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
+- Services (574; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
 - TestKit (83; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
@@ -46,7 +46,7 @@
 - a page = an L5 skeleton + the largest parts + data; only L1-L2 hold look values (tokens); a missing part goes into the kit first
 
 ## data families (ids `data:<family>`; one JSON a document under `Apps/<Wall>/Data/`; [owner])
-- app.design=app/design.json [Services] . app.feedback=app/feedback.json [Feedback] . app.media=app/media.json [Media] . app.on-tap=app/on-tap.json [Wall] . app.policy=app/policy.json [Services] . app.profiles=app/profiles.json [Services] . app.screens=app/screens.json [AppShell] . app.world=app/world.json [Wall] . card=card.json [Wall] . card-library=card-library.json [Wall] . eras=eras.json [WallTime] . feedback=feedback.json [Feedback] . geo=geo.json [Geo] . guide=guide.json [Wall] . markers=markers.json [Wall] . media-kit=media-kit.json [Media] . place=places/<id>.json [Wall] . terms=terms.json [Wall] . time=time.json [WallTime] . wall=wall.json [Wall] . wall-life=wall-life.json [Wall] . words=words/card.json [Wall] . world=world.json [Wall]
+- app.design=app/design.json [Services] . app.feedback=app/feedback.json [Feedback] . app.icons=app/icons.json [Services] . app.media=app/media.json [Media] . app.on-tap=app/on-tap.json [Wall] . app.policy=app/policy.json [Services] . app.profiles=app/profiles.json [Services] . app.screens=app/screens.json [AppShell] . app.world=app/world.json [Wall] . card=card.json [Wall] . card-library=card-library.json [Wall] . eras=eras.json [WallTime] . feedback=feedback.json [Feedback] . geo=geo.json [Geo] . guide=guide.json [Wall] . markers=markers.json [Wall] . media-kit=media-kit.json [Media] . place=places/<id>.json [Wall] . terms=terms.json [Wall] . time=time.json [WallTime] . wall=wall.json [Wall] . wall-life=wall-life.json [Wall] . words=words/card.json [Wall] . world=world.json [Wall]
 
 ## settings (ids `set:<key>`; the registry)
 - 1 Look and reading [Services]
@@ -90,6 +90,53 @@ the test assemblies' homes: shared fixtures and the architecture guards
 
 ## kit parts its code uses (`kit:<Part>`)
 - EdgeIndicatorView, FullBalloonView, PageView, PathLineView, PathListView, ScrollPaper, SubRowArc, SubRowView, TsAnimatedIcon, TsAvatarButton, TsBackdrop, TsBadge, TsBubble, TsButton, TsChevron, TsChip, TsChoice, TsComet, TsCommandRows, TsDemoArc, TsDemoHand, TsDivider, TsDots, TsFade, TsField, TsFilterPanel, TsGlassSource, TsGlint, TsHalo, TsIcon, TsIconButton, TsIcons, TsIllustration, TsLight, TsListRow, TsLiveGround, TsMaskedImage, TsMaterial, TsMediaFrame, TsMini, TsMiniPlan, TsNavBar, TsNotice, TsOpenRow, TsPanel, TsPanelBar, TsPeriodKey, TsPressable, TsProgress, TsReadAlong, TsRoughFrame, TsScreen, TsSegmented, TsSheet, TsShowFrame, TsSlider, TsStatusDot, TsSurface, TsSwitch, TsTap, TsText, TsTiles, TsTimeline, TsTopBar, TsTransport, TsVoiceRecorder, TsVoiceWave, TsVolume
+
+# L1 PoiEditor (`Framework/PoiEditor`; asm Editor -> Wall, Card, WallTime, Media, Geo, Guide, Feedback, Find, Data, Services.Ui, Services, LookKit, AppShell, DevTools)
+
+the POI Editor: the Editor assembly's home
+
+## code folders (.cs files; line = what it holds, what does not go there; ids `code:PoiEditor/<folder>`)
+- Editor/ (156) assembly TileStories.Editor (never ships): the POI Editor window, one partial class across many files, and EditorPaths
+- Editor/AssetPaths/ (2) the window's asset path helpers
+- Editor/ConfigData/ (3) the window's config load, save and history
+- Editor/DetailCard/ (22) the Detail Card tab: card settings, blocks, words, glossary
+- Editor/Documents/ (12) the wall's data files on disk [sub: Bake, Migrations, Validation]
+- Editor/Kit/ (18) reusable pieces every section draws through: rows, tables, layout, keyword lists [sub: Icons]
+- Editor/LivePlayModeConfig/ (19) pushes window edits to the running Play Mode scene, one applier per domain
+- Editor/MarkerConfig/ (19) the Marker Config tab: wall-wide marker, LOD, displacement, effects and search sections
+- Editor/Places/ (19) the Places tab: per-POI editing [sub: Icons]
+- Editor/Popups/ (16) EditorPopup and EditorDecision: the window's only popups and dialogs
+- Editor/Publish/ (5) Tab 9 Publish: the home rows' checks as lines, 9.2 Content and its readiness report
+- Editor/RigLifecycle/ (1) the POI Editor rig's lifecycle in the scene
+- Editor/Scope/ (2) the scope bar (Editor tools > 0.2, Edit as): the window's one scope, its rule and its two preferences
+- Editor/Shell/ (10) the POI Editor's shell: the index model, its registries of part and row drawers, the outline renderer. Not a domain's rows (each domain's Editor/ folder)
+- Editor/Top/ (3) the window's top line of folds: Phone preview (0.4), Editor preferences (0.10), DEV (0.7)
+- Tests/ (97) the POI Editor's tests
+- Tests/EditMode/ (97) EditMode (TileStories.Editor.Tests by .asmref): the window's rows, tables, popups, undo, save and help texts [sub: Data]
+
+## editor nodes it owns (`ed:<number>`)
+- 0.1 Editing (3 rows, decided): Undo and Redo, the wall picker, Save
+- 0.2 The scope bar (4 rows, decided): the editing scope for every tab: the options an edit lands in, and what...
+- 0.4 Phone preview (10 rows, decided): the phone's simulated state, in groups: The phone, Time, Dev panel (Unity: its equivalents)...
+- 0.6 Editor navigation (3 rows, decided): the outline, the accordion bar, Open to level, Find, the demos
+- 0.3 Profile differences (0 rows, later): every cell of the wall that differs between options, with a filter by option
+- 0.5 The Scene view (3 rows, Unity-only): where shapes, anchors, corners and offsets are drawn
+- 0.7 Unity's developer chrome (4 rows, Unity-only): project-wide machinery that never ships to visitors
+- 0.8 The assistant's panel (1 rows, later): where the Claude or MCP assistant works
+- 0.10 Editor preferences (6 rows, decided): how the Editor behaves on this computer, never saved to the wall
+- 9.1 Setup (0 rows, decided): the journey, one line a step: wall, languages, tracking, standing, places
+- 9.2 Content (0 rows, decided): per section: places with a card, a guide script, alt text; empty cells
+- 9.7 Before a build (0 rows, decided): stand-in markers, developer switches, the open scene, the last bake, the mascot's missing poses...
+
+## data families (`data:<family>`)
+- owns none
+- reads app.design=app/design.json [Services] . app.icons=app/icons.json [Services] . app.policy=app/policy.json [Services] . app.profiles=app/profiles.json [Services] . app.screens=app/screens.json [AppShell]
+
+## settings (`set:<key>`)
+- none owned
+
+## kit parts its code uses (`kit:<Part>`)
+- TsDivider, TsIcons
 
 # Kit card (visible work): L5 + L4 name -- what, L3 names (`kit:<Part>` for a full row; L2/L1: `kit:L2`, `kit:L1`)
 
@@ -198,12 +245,12 @@ the test assemblies' homes: shared fixtures and the architecture guards
 - **Desfazer / refazer** (21 Dez): so onde se edita: no runtime, as paginas que criam (Compose e afins), com um padrao partilhado do kit; no Editor offline, o do Editor (`DocumentHistory`). Nunca nas paginas de ver.
 - Codigo das pecas: `Framework/Services/Runtime/Ui/Components/`. Valores: `Theme.default.asset`. O Editor passa a 1.2.1 a 1.2.10 pela ordem dos niveis (AT-270); os numeros aqui ja sao os novos.
 
-# L2 code: Framework/Services/Runtime/Ui/ (181 .cs; TileStories.Services.Ui)
+# L2 code: Framework/Services/Runtime/Ui/ (182 .cs; TileStories.Services.Ui)
 assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI shared by every domain, the theme and the panel kit
 
 - Actions/ (3) the app's one action registry and the item list every host holds (design system kit)
 - AssemblyInfo.cs -- The test assemblies read the shared UI's internal seams, as they read...
-- Components/ (134) the component kit: one view per component, one USS per family, tokens only
+- Components/ (135) the component kit: one view per component, one USS per family, tokens only
 - Cues/ (1) UiCueService: the six UI cues' sounds and haptics, the visitor's two switches
 - Effects/ (6) the effects' player: UiEffectDriver, EffectHandle, the UiEffects facade
 - Frames/ (0) Playful's 34 hand-drawn 9-slice frames (the Lab's SVGs as PNG, 200 px per unit)
@@ -214,6 +261,43 @@ assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI sh
 - Shared/ (8) the panel kit both UI systems use: PanelSettings, safe area, screen hit test, accessibility helpers, sprite and font key libraries
 - Show/ (2) the app's one show-target registry and its node. Not the address type (Runtime/Show) nor a domain's resolver (its own Show/ folder)
 - Theme/ (15) the theme: ThemeAsset, ThemeController, the generated USS and the .tss every panel loads
+
+# L2 code: Framework/Services/Runtime/Data/ (5 .cs; TileStories.Data)
+Services' records in TileStories.Data (by .asmref): AppDesignSettings, the wall's app/design.json
+
+- AppDesignSettings.cs -- The wall's app/design.json: start Theme, knob cells, bright light, Reduce Motion, cues.
+- AppIconsSettings.cs -- The wall's app/icons.json: the icons' author choices (1.2.4 Icons).
+- ProfilesDefinition.cs -- App > 1.1 Profiles, the file Apps/<Wall>/Data/app/profiles.json (app.schema.json "app.profiles"; the Lab's D.app.audiences,...
+- ServicesPolicy.cs -- App > 1.5 Policy: Apps/<Wall>/Data/app/policy.json (the family app.policy, AppShellRegistrations.Policy): one record, a...
+- WallLanguages.cs -- Languages & Terms > 8.1 Languages (the Lab's D.wall.langs): the wall's languages...
+
+# L2 code: Framework/PoiEditor/Editor/LivePlayModeConfig/ (19 .cs; TileStories.Editor)
+pushes window edits to the running Play Mode scene, one applier per domain
+
+- ILivePlayModeApplier.cs -- One domain's way of re-applying its part of the wall config to...
+- LivePlayModeCardApplier.cs -- Live Play Mode updates for the POI Detail Card (_3.1 step 12):...
+- LivePlayModeConfigDispatcher.cs -- Decides WHICH domains a config push has to reach: remembers each applier's...
+- LivePlayModeConfigPush.cs -- The window's one live push: each config change goes to the running...
+- LivePlayModeDemoFieldApplier.cs -- Live Play Mode updates for the dev-only LOD demo field: any change...
+- LivePlayModeDesignApplier.cs -- Live Play Mode updates for App > 1.2 Design system (app/design.json, app/icons.json).
+- LivePlayModeDisplacementApplier.cs -- Live Play Mode updates for the Displacement domain (_2.5): overlap distance, what...
+- LivePlayModeDisplacementDemoApplier.cs -- Live Play Mode updates for the dev-only displacement demo: any change (switch,...
+- LivePlayModeEffectsApplier.cs -- Live Play Mode updates for the Effects domain (_2.2.4): the effect definitions,...
+- LivePlayModeLodApplier.cs -- Live Play Mode updates for the LOD domain (_2.4): distance bands, crowding...
+- LivePlayModeMarkerApplier.cs -- Live Play Mode updates for the Marker/Badge/Outline domain (_2.2.1/2/3), plus the Hierarchy...
+- LivePlayModeOrientationApplier.cs -- Live Play Mode updates for the Orientation domain (_2.1): the wall's orientation_settings...
+- LivePlayModePlacesApplier.cs -- A place added, moved or removed in the POI Editor (or brought...
+- LivePlayModePoiLevelApplier.cs -- Live Play Mode updates for a POI's own Hierarchy Level assignment (Specific...
+- LivePlayModePolicyApplier.cs -- Live Play Mode updates for App > 1.5 Policy (app/policy.json).
+- LivePlayModeProfilesApplier.cs -- Live Play Mode updates for App > 1.1 Profiles (app/profiles.json).
+- LivePlayModeScreensApplier.cs -- Live Play Mode updates for App > 1.3 Screens (app/screens.json).
+- LivePlayModeSearchApplier.cs -- Live Play Mode updates for the Select, Filter & Search domain (_2.6):...
+- LivePlayModeSearchDemoApplier.cs -- Live Play Mode updates for the dev-only search & filter demo: any...
+
+# L2 code: Framework/Services/Runtime/Rules/Icons/ (1 .cs; TileStories.Services)
+pure rules of the icons that the data and the kit both read: the "Use icon colour" defaults. Drawing and colour stay in Ui/Components/Icons
+
+- IconColourDefault.cs -- "Use icon colour" defaults: Premium line only, Playful colour.
 
 # L2 design: the pack's kit parts (kit.md rows)
 
@@ -248,7 +332,7 @@ assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI sh
 - TsButton: file ``Ui/Components/Buttons/TsButton.cs`` . block .ts-btn
 - The Button: main, tonal, glass, outline, text, soft, positive or CTA.
 - options: Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m
-- demo pages: Levels, Pages, Templates, V11Page, V12Page
+- demo pages: Icons, Levels, Pages, Templates, V11Page
 - TsTopBar: file ``Ui/Components/Page/TsTopBar.cs`` . block .ts-topbar
 - The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band.
 - options: -
@@ -262,4 +346,4 @@ assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI sh
 - options: Function; Bold; Filled
 - demo pages: Icons, MediaControls, Pages, Sheet
 
-- Total 26014 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 2243, nothing cut; biggest cards: app-tab rules 8110, L0 4519, kit 4055
+- Total 33547 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 9776, nothing cut; biggest cards: app-tab rules 8110, L0 4557, kit 4055

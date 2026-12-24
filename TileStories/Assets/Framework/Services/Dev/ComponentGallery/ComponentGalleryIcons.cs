@@ -1,4 +1,5 @@
-// The App tab's Icons page: every function, normal, bold, pair, loop.
+// The App tab's Icons page: functions, pairs, loops, colour states.
+// Every function normal and bold, its pair and its loop; then the colour states block.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -17,6 +18,7 @@ namespace TileStories.DevTools
             scroll.AddToClassList("cg-page");
             scroll.Add(Functions());
             scroll.Add(States());
+            scroll.Add(Colour());
             scroll.Add(NavStroke());
             scroll.Add(Symbols());
             return scroll;
@@ -66,9 +68,32 @@ namespace TileStories.DevTools
             return section;
         }
 
-        private static TsIconButton Disc(string function, string words, bool strong = false, bool check = false, bool enabled = true)
+        public static readonly string[] ColourFunctions =
         {
-            var disc = new TsIconButton(function, "glass", "m") { Named = true, Label = words, name = "disc-" + words.Replace(' ', '-').Replace("+", "and") };
+            TsIcons.Media, TsIcons.Story, TsIcons.About, TsIcons.Games, TsIcons.Visit, TsIcons.Search, TsIcons.Settings, TsIcons.Close, TsIcons.Offline,
+        };
+
+        public static VisualElement Colour()
+        {
+            var section = Section("Colour · normal, chosen, call to action, CTA + chosen, disabled (1.2.4 Use icon colour)");
+            section.name = "colour";
+            foreach (string fn in ColourFunctions)
+            {
+                string at = "colour-" + fn + "-";
+                var row = Discs(Disc(fn, "normal", name: at + "normal"), Disc(fn, "chosen", strong: true, name: at + "chosen"), Disc(fn, "CTA", cta: true, name: at + "cta"),
+                    Disc(fn, "CTA + chosen", strong: true, cta: true, name: at + "cta-chosen"), Disc(fn, "disabled", enabled: false, name: at + "disabled"));
+                row.name = "colour-" + fn;
+                section.Add(row);
+            }
+            section.Add(Discs(Disc(TsIcons.Guide, "Guide", cta: true, name: "colour-guide-cta"), Disc(TsIcons.Guide, "Open", strong: true, cta: true, name: "colour-guide-open"),
+                Disc(TsIcons.OnTheWall, "Wall", cta: true, name: "colour-wall-cta"), new TsButton("Start the tour", "cta") { Icon = TsIcons.Guide, name = "colour-cta-words" }));
+            return section;
+        }
+
+        private static TsIconButton Disc(string function, string words, bool strong = false, bool check = false, bool enabled = true, bool cta = false, string name = null)
+        {
+            var disc = new TsIconButton(function, "glass", "m") { Named = true, Label = words, name = name ?? "disc-" + words.Replace(' ', '-').Replace("+", "and") };
+            if (cta) disc.Cta = true;
             if (check) disc.Form = ButtonStateRule.FormChecked;
             disc.Strong = strong;
             disc.SetEnabled(enabled);

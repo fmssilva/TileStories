@@ -119,7 +119,7 @@ namespace TileStories.Tests
             {
                 foreach (string mode in new[] { "light", "dark" })
                 {
-                    yield return Shoot(() => StrokeColumn(mode, options, true), 390, 1400, 2f, System.IO.Path.Combine(to, "stroke_premium_" + mode + ".png"));
+                    yield return Shoot(_harness, () => StrokeColumn(mode, options, true), 390, 1400, 2f, System.IO.Path.Combine(to, "stroke_premium_" + mode + ".png"));
                     var col = _harness.GetComponent<UIDocument>().rootVisualElement.Q("stroke-column");
                     for (int i = 0; i < StrokeOptions.Length; i++)
                     {
@@ -131,7 +131,7 @@ namespace TileStories.Tests
                         Assert.AreEqual(24f, block.Q("asked").Q<TsIconButton>().Glyph.worldBound.width, 0.5f, "row 3 is the asked 24 pt");
                         if (i > 0) Assert.AreEqual(StrokeOptions[i].stroke, block.Q<TsNavBar>().Query<TsIcon>().First().Stroke, 0.01f, StrokeOptions[i].words + ": the bar too");
                     }
-                    yield return Shoot(() => StrokeColumn(mode, options, false), 390, 460, 1f, System.IO.Path.Combine(to, "navbar_1x_premium_" + mode + ".png"));
+                    yield return Shoot(_harness, () => StrokeColumn(mode, options, false), 390, 460, 1f, System.IO.Path.Combine(to, "navbar_1x_premium_" + mode + ".png"));
                 }
             }
             finally
@@ -189,9 +189,9 @@ namespace TileStories.Tests
             return col;
         }
 
-        private IEnumerator Shoot(System.Func<VisualElement> build, int w, int h, float scale, string file)
+        internal static IEnumerator Shoot(ComponentGalleryHarness harness, System.Func<VisualElement> build, int w, int h, float scale, string file)
         {
-            var doc = _harness.GetComponent<UIDocument>();
+            var doc = harness.GetComponent<UIDocument>();
             var shared = doc.panelSettings;
             var settings = Object.Instantiate(shared);
             settings.scaleMode = PanelScaleMode.ConstantPixelSize;
@@ -202,7 +202,7 @@ namespace TileStories.Tests
             try
             {
                 doc.panelSettings = settings;
-                _harness.Show(ComponentGalleryHarness.Page.Icons, 0);
+                harness.Show(ComponentGalleryHarness.Page.Icons, 0);
                 doc.rootVisualElement.Clear();
                 doc.rootVisualElement.Add(build());
                 for (int f = 0; f < 8; f++) yield return null;

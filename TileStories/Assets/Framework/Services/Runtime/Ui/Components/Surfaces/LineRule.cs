@@ -1,5 +1,5 @@
 // Level 2 (AT-272/274/275): which lines and light a level-1 surface wears.
-// Outline (Premium), Playful's brush (every face but a filled flat one or a Brushless pick; a toggle on, the chosen ring, draws the bold CTA weight, 23 Dec), the light line or disc arc, the chosen ring,
+// Outline (Premium), Playful's brush (every face but a filled flat one or a Brushless pick; a toggle on, the chosen ring, draws the bold CTA weight, 23 Dec; a CTA's own brush is Gold, the CTA gradient, U-ICONS-PLAYFUL-B), the light line or disc arc, the chosen ring,
 // the CTA, path and state halos, the path ring (a hollow gold-ink disc, AT-217) -- as theme token names; no value lives here.
 using System;
 using System.Collections.Generic;
@@ -14,7 +14,7 @@ namespace TileStories.Services
 
     public enum LineRing { None, Chosen, Point, Path }
 
-    public enum HandWeight { None, Normal, Fine, Cta }
+    public enum HandWeight { None, Normal, Fine, Cta, Gold }
 
     public enum HaloKind { None, Cta, Point, State }
 
@@ -100,7 +100,7 @@ namespace TileStories.Services
 
             var hand = HandWeight.None;
             if (brush && !(depth == SurfaceDepth.Flat && filled) && (mark & LineMark.Brushless) == 0)
-                hand = cta || ring == LineRing.Chosen ? HandWeight.Cta : step == SurfaceStep.N3 || light || depth != SurfaceDepth.Raised ? HandWeight.Fine : HandWeight.Normal;
+                hand = cta ? HandWeight.Gold : ring == LineRing.Chosen ? HandWeight.Cta : step == SurfaceStep.N3 || light || depth != SurfaceDepth.Raised ? HandWeight.Fine : HandWeight.Normal;
 
             var glint = GlintForm.None;
             if (tone == SurfaceTone.Inverse || (raised && !disc)) glint = GlintForm.Panel;
@@ -117,7 +117,7 @@ namespace TileStories.Services
         public static string HandWidthToken(HandWeight w, float across) => w switch
         {
             HandWeight.Fine => HandFine,
-            HandWeight.Cta => HandCta,
+            HandWeight.Cta or HandWeight.Gold => HandCta,
             HandWeight.Normal => across < SmallFace ? HandSmall : HandNormal,
             _ => "",
         };

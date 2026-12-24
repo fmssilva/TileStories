@@ -1,3 +1,6 @@
+// Every file of every wall's Data/ has exactly one document family.
+// The guard a new document meets when its registration is forgotten, each check shown failing on a handed case; then the
+// descriptor's fields (scope, kind, version) and the running wall's read of a record through its documents.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,16 +16,11 @@ using TileStories.WallTime;
 
 namespace TileStories.Editor.Tests
 {
-    // The wall's document families (AppDocumentFamilies.Build): every file of every wall's Data/ has exactly one family.
-    // The guard a new domain meets when it adds a document and forgets its registration: its file has no family. Each check is
-    // also shown failing on a case handed to the function. Then the descriptor's fields (scope, kind, version) and the running
-    // wall's read of a record through its documents.
     [Category("Wall")]
     public class WallDocumentFamilyTests
     {
         private static WallDocumentFamilyRegistry Families => AppDocumentFamilies.Build();
 
-        // Every wall's data files, by wall and document key
         private static List<(string Wall, string Key)> RealFiles()
         {
             var files = new List<(string, string)>();
@@ -99,9 +97,9 @@ namespace TileStories.Editor.Tests
                 Assert.IsNotEmpty(family.Owner, family.Id);
                 Assert.AreEqual(family.IsConfig, family.RecordType == null, family.Id + ": a record family names its record, a config family none");
             }
-            CollectionAssert.AreEqual(new[] { "app.world", "app.on-tap", "app.profiles", "app.design", "app.screens", "app.policy", "app.feedback", "app.media" },
+            CollectionAssert.AreEqual(new[] { "app.world", "app.on-tap", "app.profiles", "app.design", "app.icons", "app.screens", "app.policy", "app.feedback", "app.media" },
                 families.Where(f => f.Scope == WallDocumentScope.App).Select(f => f.Id),
-                "The world container's definition, On tap's, the App tab's design, profiles, screens, policy, feedback and media-kit files are the app's; every other family is the wall's");
+                "The world container's definition, On tap's, the App tab's design, icons, profiles, screens, policy, feedback and media-kit files are the app's; every other family is the wall's");
             var world = Families.FamilyOf("world.json");
             Assert.AreEqual(("world", WallDocumentScope.Wall, typeof(WorldDocument), "Wall"), (world.Id, world.Scope, world.RecordType, world.Owner),
                 "the world container's general rules: the wall's world.json");
@@ -128,7 +126,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0, none.axes.Count, "no file: a fresh record, no axes");
         }
 
-        // Run a read to its end; true when it waited at least once
         private static bool Step(IEnumerator read)
         {
             bool waited = false;

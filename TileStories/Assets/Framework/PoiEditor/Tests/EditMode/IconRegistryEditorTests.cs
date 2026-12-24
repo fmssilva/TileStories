@@ -18,8 +18,8 @@ namespace TileStories.Editor.Tests
             var elements = Node(ElementRows.Node);
             CollectionAssert.AreEqual(new[] { (ElementRows.IconsPart, "Icons"), (ElementRows.Part, "Buttons") },
                 elements.Parts.Select(p => (p.Id, p.Name)).ToList(), "1.2.4: Icons, then Buttons");
-            CollectionAssert.AreEqual(new[] { ElementRows.IconsRow, ElementRows.StrokeRow, ElementRows.IconsPageRow, "app.design-system.playful-s-doodles-in-ui-icons" },
-                elements.RowsOf(ElementRows.IconsPart).Select(r => r.Id).ToList(), "the list, its line, its page, then the doodles to come");
+            CollectionAssert.AreEqual(new[] { ElementRows.IconsRow, ElementRows.StrokeRow, ElementRows.IconsPageRow, "app.design-system.elements.icon-colour", "app.design-system.playful-s-doodles-in-ui-icons" },
+                elements.RowsOf(ElementRows.IconsPart).Select(r => r.Id).ToList(), "the list, its line, its page, its colour, then the doodles to come");
             var first = elements.Rows.First();
             Assert.AreEqual(ElementRows.IconsPart, first.Part, "the Icons rows come first");
             var look = Node("app.design-system.looks");

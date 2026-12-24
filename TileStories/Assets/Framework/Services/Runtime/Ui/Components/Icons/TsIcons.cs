@@ -13,7 +13,7 @@ namespace TileStories.Services
         public string Id, Drawing, Family, Meaning, PairDrawing, PlayfulDrawing, Mood = "", SharesWith = "";
         public IconPair Pair;
         public AnimatedIcon? Frames;
-        public bool Proposed;
+        public bool Proposed, NoFill;
     }
 
     public static class TsIcons
@@ -33,7 +33,7 @@ namespace TileStories.Services
             Back10 = "back10", Fwd10 = "fwd10", Compare = "compare", Arrow = "arrow", CameraOff = "camera_off";
 
         public const string MediaFamily = "media", ArFamily = "ar", Guides = "guides", AboutFamily = "about", Stories = "stories", Cta = "cta",
-            PlayFamily = "play", Nav = "nav", VisitFamily = "visit", CommunityFamily = "community", MoodFamily = "mood", App = "app";
+            PlayFamily = "play", Nav = "nav", VisitFamily = "visit", CommunityFamily = "community", MoodFamily = "mood", App = "app", Meta = "meta";
 
         public const string MoodWarn = "warn", MoodOffline = "offline", MoodError = "error";
 
@@ -49,8 +49,8 @@ namespace TileStories.Services
             F(OnTheWall, "onWall", ArFamily, "On the wall", IconPair.Action, "toScreen", frames: AnimatedIconRule.OnTheWall),
             F(ToScreen, "toScreen", ArFamily, "To the screen"),
             F(FullScreen, "expand", MediaFamily, "Full screen", IconPair.Action, "collapse"),
-            F(Fit, "fit", MediaFamily, "Fit"),
-            F(Points, "points", MediaFamily, "Points"),
+            F(Fit, "fit", MediaFamily, "Fit", noFill: true),
+            F(Points, "points", MediaFamily, "Points", noFill: true),
             F(GuidedTour, "tour", Guides, "Guided tour"),
             F(SeeThrough, "eye", MediaFamily, "See through"),
             F(TurnPhone, "turnPhone", ArFamily, "Turn the phone"),
@@ -64,7 +64,7 @@ namespace TileStories.Services
             F(Games, "knight", PlayFamily, "Games"),
             F(Visit, "pin", VisitFamily, "Visit"),
             F(Community, "people", CommunityFamily, "Community"),
-            F(Sources, "sources", AboutFamily, "Sources"),
+            F(Sources, "sources", Meta, "Sources"),
             F(Search, "search", Nav, "Search"),
             F(Send, "send", Cta, "Send"),
             F(Filter, "filters", Nav, "Filter"),
@@ -140,11 +140,11 @@ namespace TileStories.Services
         private static readonly HashSet<string> SymbolSet = new(Symbols);
 
         private static IconFunction F(string id, string drawing, string family, string meaning, IconPair pair = IconPair.None, string pairDrawing = null,
-            AnimatedIcon? frames = null, string mood = "", string playful = null, string shares = "", bool proposed = false) =>
+            AnimatedIcon? frames = null, string mood = "", string playful = null, string shares = "", bool proposed = false, bool noFill = false) =>
             new IconFunction
             {
                 Id = id, Drawing = drawing, Family = family, Meaning = meaning, Pair = pair, PairDrawing = pair == IconPair.Toggle ? drawing : pairDrawing,
-                Frames = frames, Mood = mood, PlayfulDrawing = playful, SharesWith = shares, Proposed = proposed,
+                Frames = frames, Mood = mood, PlayfulDrawing = playful, SharesWith = shares, Proposed = proposed, NoFill = noFill,
             };
 
         public static bool IsFunction(string id) => id != null && ById.ContainsKey(id);
@@ -173,7 +173,6 @@ namespace TileStories.Services
         private static readonly HashSet<string> Warned = new();
 #endif
 
-        // A name nothing draws: blank, and one warning per name in the Editor and dev builds
         private static string Unknown(string name)
         {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD

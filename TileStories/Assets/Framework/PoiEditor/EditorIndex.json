@@ -3103,6 +3103,30 @@
          "default": "icons"
         },
         {
+         "id": "app.design-system.elements.icon-colour",
+         "name": "Use icon colour",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:icons",
+         "block": "U-ICONS-PLAYFUL-B",
+         "mark": "new (round U-ICONS-PLAYFUL-B)",
+         "data": "D.app.icons.color",
+         "field": "app.icons:color",
+         "options": [
+          {
+           "key": "colour",
+           "name": "Colour"
+          },
+          {
+           "key": "line",
+           "name": "Line only"
+          }
+         ],
+         "cell": "theme",
+         "help": "Colour: every icon's closed shapes fill with its group's colour (a soft offset print), a chosen icon with a veil of its face, a call to action's with gold; state icons colour only their warning part; arrows and lines stay plain. Line only: one ink. One choice per Style (Playful colour, Premium line by default).",
+         "unity": "IconColourRule + TsIcon (Services/Ui/Components/Icons), ThemeController.SetIconColours; app/icons.json color (AppIconsSettings)"
+        },
+        {
          "id": "app.design-system.playful-s-doodles-in-ui-icons",
          "name": "Playful's doodles in UI icons",
          "kind": "row",

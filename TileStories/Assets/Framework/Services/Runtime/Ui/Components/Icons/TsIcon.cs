@@ -1,6 +1,6 @@
 // One UI line icon, drawn with Painter2D at the look's icon stroke.
-// Asked by function (TsIcons, U-ICONS-1); Bold draws the same drawing at --ts-icon-stroke-bold (chosen or on), On shows a pair's
-// second drawing; each layer keeps its opacity, width share and fill. Key is the resolved drawing.
+// Asked by function (TsIcons); Bold = the same drawing at --ts-icon-stroke-bold, On = a pair's second drawing; Key = the resolved drawing.
+// Colour (U-ICONS-PLAYFUL-B): with the Style's box on, a first pass fills the closed shapes with IconColourRule's tint, offset; the mood mark takes its colour.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -18,6 +18,11 @@ namespace TileStories.Services
 
         private string _name = "", _key = "";
         private List<IconLayer> _layers = new();
+        private List<IconOp> _closed = new();
+        private Color _tint, _mood;
+        private bool _tinted, _moody;
+        private float _offset;
+        private IconFace _face;
         private readonly float _baseStroke = 2f;
         private float _stroke;
         private string _ink;
@@ -25,6 +30,16 @@ namespace TileStories.Services
         private bool _filled, _bold, _on, _playful;
 
         public float Stroke => _stroke;
+
+        public bool Tinted => _tinted && _closed.Count > 0;
+
+        public Color Tint => _tint;
+
+        public IconFace Face
+        {
+            get => _face;
+            set { if (_face == value) return; _face = value; ReadColour(); }
+        }
 
         [UxmlAttribute]
         public string Function
@@ -90,15 +105,23 @@ namespace TileStories.Services
             Function = function;
             generateVisualContent += Draw;
             RegisterCallback<CustomStyleResolvedEvent>(_ => ReadStroke());
-            RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= ReadLook; ThemeController.ModeChanged += ReadLook; ReadLook(); });
-            RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= ReadLook);
+            RegisterCallback<AttachToPanelEvent>(_ =>
+            {
+                ThemeController.ModeChanged -= ReadLook;
+                ThemeController.ModeChanged += ReadLook;
+                ThemeController.IconColourChanged -= ReadColour;
+                ThemeController.IconColourChanged += ReadColour;
+                ReadLook();
+            });
+            RegisterCallback<DetachFromPanelEvent>(_ => { ThemeController.ModeChanged -= ReadLook; ThemeController.IconColourChanged -= ReadColour; });
         }
 
         protected void ShowDrawing(string drawing)
         {
             _key = drawing ?? "";
             _layers = IconPathRule.Layers(TsIcons.Svg(_key));
-            MarkDirtyRepaint();
+            _closed = UiIcons.IsSolid(_key) ? new List<IconOp>() : IconPathRule.ClosedShapes(_layers);
+            ReadColour();
         }
 
         protected virtual void Resolve() => ShowDrawing(TsIcons.Drawing(_name, _playful, _on));
@@ -109,6 +132,23 @@ namespace TileStories.Services
             if (playful != _playful) { _playful = playful; Resolve(); }
             ReadStroke();
             ReadInk();
+            ReadColour();
+        }
+
+        private void ReadColour()
+        {
+            _tinted = _moody = false;
+            _offset = 0f;
+            if (panel != null && ThemeController.TryResolverFor(this, out var theme))
+            {
+                var f = TsIcons.Of(_name);
+                bool on = ThemeController.IconColourOn(ThemeController.StyleOf(this));
+                string tint = IconColourRule.TintToken(f, _face, on), mood = IconColourRule.MoodToken(f, on);
+                _tinted = tint != "" && theme.TryColour(tint, out _tint);
+                _moody = mood != "" && theme.TryColour(mood, out _mood);
+                if (_tinted && theme.TryNumber(IconColourRule.Offset, out float offset)) _offset = offset;
+            }
+            MarkDirtyRepaint();
         }
 
         private void ReadStroke()
@@ -138,29 +178,44 @@ namespace TileStories.Services
             p.lineJoin = LineJoin.Round;
             var colour = resolvedStyle.color;
             bool solid = UiIcons.IsSolid(_key);
+            if (_tinted && !_filled && _closed.Count > 0)
+            {
+                var tint = _tint;
+                tint.a *= colour.a;
+                p.fillColor = tint;
+                p.BeginPath();
+                Trace(p, _closed, (x, y) => P(x + _offset, y + _offset));
+                p.Fill(FillRule.OddEven);
+            }
             foreach (var layer in _layers)
             {
                 var c = colour;
+                if (layer.Mood && _moody) { c = _mood; c.a *= colour.a; }
                 c.a *= layer.Opacity;
                 p.lineWidth = _stroke * k * layer.Width;
                 p.strokeColor = c;
                 p.BeginPath();
-                foreach (var op in layer.Ops)
-                {
-                    switch (op.Op)
-                    {
-                        case IconOp.Kind.Move: p.MoveTo(P(op.X, op.Y)); break;
-                        case IconOp.Kind.Line: p.LineTo(P(op.X, op.Y)); break;
-                        case IconOp.Kind.Cubic: p.BezierCurveTo(P(op.X1, op.Y1), P(op.X2, op.Y2), P(op.X, op.Y)); break;
-                        case IconOp.Kind.Close: p.ClosePath(); break;
-                    }
-                }
+                Trace(p, layer.Ops, P);
                 var fill = c;
                 fill.a *= layer.Fill ? layer.FillOpacity : 1f;
                 p.fillColor = fill;
                 if (solid) p.Fill();
                 else if (_filled || layer.Fill) p.Fill(FillRule.OddEven);
                 if (!solid) p.Stroke();
+            }
+        }
+
+        private static void Trace(Painter2D p, List<IconOp> ops, System.Func<float, float, Vector2> at)
+        {
+            foreach (var op in ops)
+            {
+                switch (op.Op)
+                {
+                    case IconOp.Kind.Move: p.MoveTo(at(op.X, op.Y)); break;
+                    case IconOp.Kind.Line: p.LineTo(at(op.X, op.Y)); break;
+                    case IconOp.Kind.Cubic: p.BezierCurveTo(at(op.X1, op.Y1), at(op.X2, op.Y2), at(op.X, op.Y)); break;
+                    case IconOp.Kind.Close: p.ClosePath(); break;
+                }
             }
         }
     }

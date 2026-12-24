@@ -41,7 +41,7 @@ namespace TileStories.Services
                 soft.a *= (float)SoftInk;
                 geo.Polys.Add(new HandPoly { Points = Closed(softLeft, softRight), Fill = soft });
             }
-            geo.Polys.Add(new HandPoly { Points = Closed(left, right), Fill = ink });
+            geo.Polys.Add(new HandPoly { Points = Closed(left, right), Fill = ink, Shade = s.Shade });
             geo.Ink = ink;
             float o = (float)Math.Ceiling(s.Lw * (1 + pen.WidthSlow + pen.WidthFast) / 2 + pen.Wobble + pen.Drift + pen.Soft * 2 + (HandShape.Of(s)?.Reach ?? 0) + 1);
             if (s.Ring.a > 0) o += Ring(geo, s, R);

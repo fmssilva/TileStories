@@ -339,6 +339,7 @@ namespace TileStories.Services
                 var item = _looks[i];
                 Color icon = overImage ? white : Colour(item.IconToken ?? "--ts-ink-2");
                 KitPaint.Ink(_items[i].Icon, chosen ? chosenColour : icon);
+                if (_items[i].Icon is TsIcon glyph) glyph.Face = chosen ? IconFace.Strong : IconFace.Plain;
                 KitPaint.Ink(_items[i].Label, overImage ? white
                     : Colour(NavBarLookRule.LabelToken(chosen, hi || item.Guide, item.IconToken, item.ChosenToken, item.ChosenWordsToken)));
                 _items[i].Label.style.unityFontStyleAndWeight = NavBarLookRule.LabelBold(chosen, hi || item.Guide || NavBarLookRule.Neutral(item.IconToken))

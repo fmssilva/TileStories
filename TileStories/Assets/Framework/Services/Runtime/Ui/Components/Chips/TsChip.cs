@@ -46,6 +46,14 @@ namespace TileStories.Services
 
         private string _rest;
         public string RestPick { get => _rest ?? Pick; set { _rest = string.IsNullOrEmpty(value) ? null : value; Wear(); } }
+        private void IconState()
+        {
+            if (_icon == null) return;
+            var shown = On ? ButtonStateRule.State.Selected : ButtonStateRule.State.Normal;
+            _icon.Bold = ButtonStateRule.Bold(shown, false);
+            _icon.Face = IconColourRule.FaceOf(shown);
+        }
+
         private void Wear() => ButtonStates.Wear(this, this, On ? OnPick : RestPick);
 
         public float Slop => _slop;
@@ -69,7 +77,7 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string Words { get => _words.Words; set => _words.Words = value ?? ""; }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "filter"; TsParts.Modifier(this, Block, Kinds, _kind); } }
-        [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set { EnableInClassList(Block + "--on", value); _words.Weight = value ? "bold" : "role"; if (_icon != null) _icon.Bold = value; Wear(); } }
+        [UxmlAttribute] public bool On { get => ClassListContains(Block + "--on"); set { EnableInClassList(Block + "--on", value); _words.Weight = value ? "bold" : "role"; IconState(); Wear(); } }
 
         [UxmlAttribute] public bool IconDisc { get => ClassListContains(Block + "--icon-disc"); set => EnableInClassList(Block + "--icon-disc", value); }
 
@@ -82,7 +90,7 @@ namespace TileStories.Services
                 if (string.IsNullOrEmpty(value)) { _icon?.RemoveFromHierarchy(); _icon = null; return; }
                 _icon ??= new TsIcon();
                 _icon.Function = value;
-                _icon.Bold = On;
+                IconState();
                 if (_icon.parent != this) Insert(IndexOf(_words), _icon);
             }
         }

@@ -1,3 +1,6 @@
+// The measured palettes: every text or meaning pair, every look, by arithmetic.
+// Text >= 7:1 (WCAG AAA), icons / borders / focus >= 4.5:1, body APCA Lc >= 75 (_3.3 R12.6, D1); icon colour >= 3:1.
+// The render half (glass, rim, scrim over a photo) is ThemeFrameSceneTests / PoiCardHeroSceneTests.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -10,9 +13,6 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // The measured palettes (_3.3 R12.6, D1): every pair of the theme asset that holds text or meaning, in every mode and under every accent
-    // option, by arithmetic -- text >= 7:1 (WCAG AAA) on every surface it sits on, icons / borders / focus >= 4.5:1, body text APCA Lc >= 75.
-    // The render half (glass, rim, scrim over a photo) is ThemeFrameSceneTests / PoiCardHeroSceneTests.
     internal static class ThemeContrastAudit
     {
         public static readonly string[] Surfaces = { "--ts-surface", "--ts-surface-2", "--ts-bg", "--ts-bar" };
@@ -233,6 +233,33 @@ namespace TileStories.Tests
                     Assert.IsEmpty(failed, style + " " + mode + " fails:\n" + failed);
                 }
             File.WriteAllLines(TestEvidence.PathFor("Theme", "contrast_kit_pieces.txt"), table);
+        }
+
+        [Test]
+        public void IconColour_InEveryLook_TheInkClearsItsFill_AndTheMoodItsGround()
+        {
+            var theme = Theme();
+            var table = new List<string>();
+            foreach (string style in new[] { "glass", "balloons" })
+                foreach (string mode in theme.ModeKeys)
+                {
+                    var look = theme.ResolverFor(mode, new List<string> { "style-" + style }.Concat(theme.ToTable().Style(style).Own.Select(kv => kv.Key + "-" + kv.Value)));
+                    string tag = style + " " + mode + ": ";
+                    Color C(string name) { Assert.IsTrue(look.TryColour(name, out var c), tag + "the theme defines " + name); return c; }
+                    var pairs = new List<ThemeContrastAudit.Pair>();
+                    var tints = IconColourRule.TintFamilies.Select(f => IconColourRule.FamilyPrefix + f + IconColourRule.TintSuffix).Append(IconColourRule.CtaTint);
+                    foreach (string tint in tints)
+                        foreach (string ground in new[] { "--ts-surface", "--ts-bg" })
+                            pairs.Add(new(tag + "--ts-ink over " + tint + " on " + ground, UIAccessibility.ContrastRatio(C("--ts-ink"), ThemeContrastAudit.LinearOver(C(tint), C(ground))), 3f));
+                    foreach (string mood in new[] { TsIcons.MoodWarn, TsIcons.MoodOffline, TsIcons.MoodError })
+                        foreach (string ground in new[] { "--ts-surface", "--ts-bg" })
+                            pairs.Add(new(tag + IconColourRule.MoodPrefix + mood + " on " + ground, UIAccessibility.ContrastRatio(C(IconColourRule.MoodPrefix + mood), C(ground)), 3f));
+                    Assert.IsTrue(look.TryNumber(IconColourRule.Offset, out float offset) && offset >= 0f, tag + "the fill offset");
+                    table.AddRange(pairs.Select(p => p.ToString()));
+                    string failed = Failures(pairs);
+                    Assert.IsEmpty(failed, style + " " + mode + " fails:\n" + failed);
+                }
+            File.WriteAllLines(TestEvidence.PathFor("Theme", "contrast_icon_colour.txt"), table);
         }
 
         [Test]

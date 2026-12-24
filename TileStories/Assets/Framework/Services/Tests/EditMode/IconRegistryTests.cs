@@ -1,5 +1,5 @@
-// The icon list by function: complete, pairs and loops whole, old names.
-// A loop rests while not really shown; pairs swap by the Action / State rule.
+// The icon list by function, its pairs, loops, names and colour rule.
+// A loop rests while not really shown; pairs swap by the Action / State rule; one owner fills an icon, by Style and face.
 using System;
 using System.Collections;
 using System.Linq;
@@ -198,6 +198,84 @@ namespace TileStories.Editor.Tests
             }
             finally
             {
+                window.Close();
+            }
+        }
+
+        [Test]
+        public void TheColourRule_FillsOnlyClosedShapes_ChosenThenCtaThenFamily_MoodNeverFills()
+        {
+            var media = TsIcons.Of(TsIcons.Media);
+            Assert.AreEqual("", IconColourRule.TintToken(media, IconFace.Plain, false), "box off: nothing fills");
+            Assert.AreEqual("--ts-family-media-tint", IconColourRule.TintToken(media, IconFace.Plain, true));
+            Assert.AreEqual(IconColourRule.CtaTint, IconColourRule.TintToken(media, IconFace.Cta, true), "CTA wins over the family");
+            Assert.AreEqual(IconColourRule.ChosenTint, IconColourRule.TintToken(media, IconFace.Strong, true), "the chosen veil wins");
+            Assert.AreEqual("", IconColourRule.TintToken(TsIcons.Of(TsIcons.Offline), IconFace.Plain, true), "a state icon never fills");
+            Assert.AreEqual("--ts-icon-mood-offline", IconColourRule.MoodToken(TsIcons.Of(TsIcons.Offline), true), "its mark takes the mood");
+            Assert.AreEqual("", IconColourRule.MoodToken(TsIcons.Of(TsIcons.Offline), false), "box off: one ink");
+            foreach (string id in new[] { TsIcons.Fit, TsIcons.Points, TsIcons.Sources })
+                Assert.AreEqual("", IconColourRule.TintToken(TsIcons.Of(id), IconFace.Plain, true), id + ": no fill");
+            var none = new[] { TsIcons.MoodFamily, TsIcons.Meta };
+            foreach (var fn in TsIcons.All.Where(f => f.Mood == "" && !f.NoFill && !none.Contains(f.Family)))
+                if (fn.Family == TsIcons.Cta) Assert.AreEqual(IconColourRule.CtaTint, IconColourRule.TintToken(fn, IconFace.Plain, true), fn.Id + ": a CTA icon takes the gold tint");
+                else StringAssert.EndsWith("-tint", IconColourRule.TintToken(fn, IconFace.Plain, true), fn.Id + " (" + fn.Family + "): its family has a tint");
+            foreach (string open in new[] { TsIcons.Back, TsIcons.Close, TsIcons.Down, TsIcons.Download, TsIcons.Up })
+                Assert.IsEmpty(IconPathRule.ClosedShapes(IconPathRule.Layers(TsIcons.Svg(TsIcons.Drawing(open)))), open + ": an open drawing never fills");
+            foreach (string shut in new[] { TsIcons.Media, TsIcons.Save, TsIcons.Search, TsIcons.Map })
+                Assert.IsNotEmpty(IconPathRule.ClosedShapes(IconPathRule.Layers(TsIcons.Svg(TsIcons.Drawing(shut)))), shut + ": its closed shapes fill");
+            foreach (string mood in new[] { TsIcons.Offline, TsIcons.Warning, TsIcons.Error, TsIcons.ArLimited, TsIcons.ArLost })
+                Assert.IsTrue(IconPathRule.Layers(TsIcons.Svg(TsIcons.Drawing(mood))).Any(l => l.Mood), mood + ": its mood part is marked");
+        }
+
+        [Test]
+        public void ThePerStyleBox_DefaultsPremiumOffPlayfulOn_AndTheFileRoundTrips()
+        {
+            var none = new AppIconsSettings();
+            Assert.AreEqual((false, true), (none.ColourOn(AppIconsSettings.Premium), none.ColourOn(AppIconsSettings.Playful)), "defaults");
+            var empty = new AppIconsSettings { color = new System.Collections.Generic.List<ScopeCell>() };
+            Assert.AreEqual((false, true), (empty.ColourOn(AppIconsSettings.Premium), empty.ColourOn(AppIconsSettings.Playful)), "empty = the defaults");
+            var flipped = new AppIconsSettings { color = new System.Collections.Generic.List<ScopeCell>
+            {
+                new ScopeCell("theme:premium", AppIconsSettings.Colour),
+                new ScopeCell("theme:playful", AppIconsSettings.Line),
+            } };
+            var back = JsonUtility.FromJson<AppIconsSettings>(JsonUtility.ToJson(flipped));
+            Assert.AreEqual((true, false), (back.ColourOn(AppIconsSettings.Premium), back.ColourOn(AppIconsSettings.Playful)), "a choice per Style survives the file");
+        }
+
+        [UnityTest]
+        public IEnumerator AnIcon_FillsByItsStylesBox_AndItsFace()
+        {
+            var window = ScriptableObject.CreateInstance<EditorWindow>();
+            window.titleContent = new GUIContent("IconColourTests");
+            UnityBehind.ShowUtility(window);
+            window.position = new Rect(120, 120, 240, 160);
+            try
+            {
+                var premium = new VisualElement();
+                var playful = new VisualElement();
+                ThemeController.ApplyLook(premium, "premium", "light");
+                ThemeController.ApplyLook(playful, "playful", "light");
+                var plain = new TsIcon(TsIcons.Media);
+                var shown = new TsIcon(TsIcons.Media);
+                var open = new TsIcon(TsIcons.Back);
+                premium.Add(plain);
+                playful.Add(shown);
+                playful.Add(open);
+                window.rootVisualElement.Add(premium);
+                window.rootVisualElement.Add(playful);
+                ThemeController.SetIconColours(null);
+                yield return Until(window, () => shown.Tinted);
+                Assert.AreEqual((false, true, false), (plain.Tinted, shown.Tinted, open.Tinted), "defaults: Premium line, Playful colour, an open drawing never");
+                Assert.IsTrue(ThemeController.TryResolverFor(shown, out var look) && look.TryColour("--ts-family-media-tint", out var tint) && tint == shown.Tint, "the family tint");
+                shown.Face = IconFace.Strong;
+                Assert.IsTrue(look.TryColour(IconColourRule.ChosenTint, out var veil) && veil == shown.Tint, "chosen: the veil");
+                ThemeController.SetIconColours(new System.Collections.Generic.Dictionary<string, bool> { ["glass"] = true, ["balloons"] = false });
+                Assert.AreEqual((true, false), (plain.Tinted, shown.Tinted), "the box flips each Style live");
+            }
+            finally
+            {
+                ThemeController.SetIconColours(null);
                 window.Close();
             }
         }

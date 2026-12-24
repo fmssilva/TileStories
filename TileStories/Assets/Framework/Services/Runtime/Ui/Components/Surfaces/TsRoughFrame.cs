@@ -1,5 +1,5 @@
 ﻿// Playful's hand-drawn part, painted past its box.
-// HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract); on a level-1 surface its volume sets Brush instead (LineRule's weight), and the spec is the surface's own shape in the brush's tokens.
+// HandShapeRule's drawing of the --hand* spec its USS sets (the Lab's frames.js contract); on a level-1 surface its volume sets Brush instead (LineRule's weight; Gold fills it with the CTA gradient), and the spec is the surface's own shape in the brush's tokens.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -236,11 +236,12 @@ namespace TileStories.Services
             if (!ThemeController.TryResolverFor(this, out var theme)) return null;
             var pen = Pen(theme);
             if (pen == null || !pen.Brush) return null;
+            var gold = weight == HandWeight.Gold ? Gold(theme) : null;
             return new HandSpec
             {
                 Shape = HandShapeKind.Box, W = w, H = h, R = parent.resolvedStyle.borderTopLeftRadius, Seed = _seed >= 0 ? _seed : AutoSeed(),
-                Lw = Px(theme, LineRule.HandWidthToken(weight, w)), Ink = Colour(theme, LineRule.HandInkToken(weight)), Pen = pen,
-                Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap"),
+                Lw = Px(theme, LineRule.HandWidthToken(weight, w)), Ink = gold != null ? gold.Evaluate(0.5f) : Colour(theme, LineRule.HandInkToken(weight)), Pen = pen,
+                Shade = gold, Ring = _c.Ring, RingGap = Px(theme, "--ts-focus-gap"),
                 Edge = _edge, EdgeStep = _edgeStep, EdgeSide = _edgeSide, EdgeKey = _edgeKey,
             };
         }
@@ -306,6 +307,17 @@ namespace TileStories.Services
 
         private static Color Colour(ThemeResolver theme, string token) => theme.TryColour(token, out var c) ? c : default;
 
+        private static Gradient Gold(ThemeResolver theme)
+        {
+            string t = LineRule.OutlineCta;
+            if (!theme.TryColour(t + LineRule.Top, out var top) || !theme.TryColour(t + LineRule.Bottom, out var bottom)) return null;
+            var keys = new List<GradientColorKey> { new(top, 0f), new(bottom, 1f) };
+            if (theme.TryColour(t + LineRule.Mid, out var mid) && theme.TryNumber(t + LineRule.MidAt, out float at)) keys.Insert(1, new GradientColorKey(mid, at));
+            var g = new Gradient();
+            g.SetKeys(keys.ToArray(), new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) });
+            return g;
+        }
+
         private void Draw(MeshGenerationContext mgc)
         {
             if (_geo == null) return;
@@ -315,12 +327,21 @@ namespace TileStories.Services
                 if (poly.Points.Length < 2) continue;
                 if (poly.Stroke > 0f) { Dashes(p, poly); continue; }
                 p.fillColor = poly.Fill;
+                if (poly.Shade != null) p.fillGradient = FillGradient.MakeLinearGradient(poly.Shade, new Vector2(0f, Top(poly, true)), new Vector2(0f, Top(poly, false)), AddressMode.Clamp);
                 p.BeginPath();
                 p.MoveTo(poly.Points[0]);
                 for (int i = 1; i < poly.Points.Length; i++) p.LineTo(poly.Points[i]);
                 p.ClosePath();
                 p.Fill();
+                if (poly.Shade != null) p.fillGradient = default;
             }
+        }
+
+        private static float Top(HandPoly poly, bool top)
+        {
+            float y = poly.Points[0].y;
+            foreach (var pt in poly.Points) y = top ? Mathf.Min(y, pt.y) : Mathf.Max(y, pt.y);
+            return y;
         }
 
         private static void Dashes(Painter2D p, HandPoly poly)

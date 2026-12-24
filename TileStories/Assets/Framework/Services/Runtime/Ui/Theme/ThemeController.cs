@@ -29,6 +29,9 @@ namespace TileStories.Services
         public const string PartOptionPrefix = "ts-opt-";
 
         public static event System.Action PartOptionsChanged;
+        public static event System.Action IconColourChanged;
+        private static readonly Dictionary<string, bool> IconColours = new();
+        private static Dictionary<string, bool> _iconDefaults;
 
         private static readonly List<VisualElement> Marked = new();
         public const string AppClass = "ts-app";
@@ -116,6 +119,34 @@ namespace TileStories.Services
         private static IEnumerable<string> PartClasses(IEnumerable<KeyValuePair<string, string>> options) =>
             options.Where(kv => !string.IsNullOrEmpty(kv.Value)).OrderBy(kv => kv.Key, System.StringComparer.Ordinal)
                 .Select(kv => PartOptionPrefix + kv.Key + "-" + kv.Value);
+
+        public static bool IconColourOn(string style)
+        {
+            if (IconColours.TryGetValue(style ?? "", out bool on)) return on;
+            _iconDefaults ??= IconColoursOf(IconColourDefault.On);
+            return _iconDefaults.TryGetValue(style ?? "", out on) && on;
+        }
+
+        public static Dictionary<string, bool> IconColoursOf(System.Func<string, bool> onForTheme)
+        {
+            var table = TableOf(Load(DefaultThemeKey));
+            var byStyle = new Dictionary<string, bool>();
+            foreach (string theme in IconColourDefault.Themes)
+            {
+                string style = table?.StyleOf(theme) ?? "";
+                if (style != "") byStyle[style] = onForTheme(theme);
+            }
+            return byStyle;
+        }
+
+        public static void SetIconColours(IEnumerable<KeyValuePair<string, bool>> byStyle)
+        {
+            var now = (byStyle ?? Enumerable.Empty<KeyValuePair<string, bool>>()).ToDictionary(kv => kv.Key, kv => kv.Value);
+            if (now.Count == IconColours.Count && now.All(kv => IconColours.TryGetValue(kv.Key, out bool v) && v == kv.Value)) return;
+            IconColours.Clear();
+            foreach (var kv in now) IconColours[kv.Key] = kv.Value;
+            IconColourChanged?.Invoke();
+        }
 
         public static void SetMode(string mode)
         {
@@ -256,6 +287,9 @@ namespace TileStories.Services
             Format = null;
             PartPicks.Clear();
             PartOptionsChanged = null;
+            IconColours.Clear();
+            _iconDefaults = null;
+            IconColourChanged = null;
             FormatChanged = null;
             ModeChanged = null;
             MotionChanged = null;

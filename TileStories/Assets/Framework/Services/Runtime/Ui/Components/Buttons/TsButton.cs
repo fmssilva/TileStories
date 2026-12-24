@@ -102,7 +102,7 @@ namespace TileStories.Services
             if (system || !Worn(state, check))
                 ButtonStates.Show(this, Block, this, state, Role, TsHalo.Pill, _words, _icon);
             EnableInClassList(Block + "--checked", check);
-            if (_icon != null) _icon.Bold = ButtonStateRule.Bold(state, check);
+            if (_icon != null) { _icon.Bold = ButtonStateRule.Bold(state, check); _icon.Face = IconColourRule.FaceOf(state); }
             ShowCheck();
         }
 

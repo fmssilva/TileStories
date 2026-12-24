@@ -86,7 +86,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
 | TsAvatarButton* | .ts-avbtn | `Ui/Components/Buttons/TsAvatarButton.cs` | The Avatar button: the guide's face, ring, badge and gold light. | Size | Levels, Pages, V11Page, V12Page |
-| TsButton | .ts-btn | `Ui/Components/Buttons/TsButton.cs` | The Button: main, tonal, glass, outline, text, soft, positive or CTA. | Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m | Levels, Pages, Templates, V11Page, V12Page |
+| TsButton | .ts-btn | `Ui/Components/Buttons/TsButton.cs` | The Button: main, tonal, glass, outline, text, soft, positive or CTA. | Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m | Icons, Levels, Pages, Templates, V11Page |
 | TsButtonStack* | .ts-button-stack | `Ui/Components/Buttons/TsButtonStack.cs` | A button pair or stack: equal widths side by side, stacked when words overflow. | - | Templates, V12Page |
 | TsChip | .ts-chip | `Ui/Components/Chips/TsChip.cs` | The Chip: a filter or a suggestion, with icon, dot or value. | Words; Kind; On; IconDisc; Icon; Value; Kinds: filter, suggestion | Level4, Levels, Marks, Pages, V11Page |
 | TsChipRow* | .ts-chiprow | `Ui/Components/Chips/TsChipRow.cs` | The Chip row: one scrolling line fading at its far edge, or wrapped. | Wrap; FadeOff | Level4, Pages, V11Page |
@@ -204,7 +204,7 @@ Pairs: an action pair shows the NEXT action (playing → pause, on the wall → 
 | games | Games | knight | play | Games | - |
 | visit | Visit | pin | visit | Visit | - |
 | community | Community | people | community | Community | - |
-| sources | Sources | sources | about | Sources | - |
+| sources | Sources | sources | meta | Sources | - |
 | search | Search | search | nav | Search | - |
 | send | Send | send | cta | Send | - |
 | filter | Filter | filters | nav | Filter | - |

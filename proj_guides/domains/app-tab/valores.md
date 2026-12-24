@@ -38,7 +38,7 @@ KIT-FIX (19 Dec): os valores das palavras do developer nesse dia (forma do pince
 | `--ts-glint-line` | 2 | linha de luz (esvanece nos cantos: 0 → 22 % → 78 % → 0) | `#fff` | `rgba(255,255,255,.80)` | `#fff` | `rgba(214,226,255,.85)` |
 | `--ts-line-outline-width` | 2 | largura do contorno normal (n1) | `1.5px` | `1.5px` | `1.5px` | `1.5px` |
 | `--ts-line-outline-fine-width` | 2 | largura do contorno fino (n2, n3) | `1px` | `1px` | `1px` | `1px` |
-| `--ts-line-outline-cta` | 2 | contorno CTA (dourado, 2 px; no Playful é o pincel) | `linear-gradient(180deg, #FFF1C8 0%, #F2B544 45%, #B8802C 100%)` | `linear-gradient(180deg, #FFF1C8 0%, #F2B544 45%, #B8802C 100%)` | — | — |
+| `--ts-line-outline-cta` | 2 | contorno CTA (dourado, 2 px; no Playful o pincel CTA pinta-se com este gradiente, U-ICONS-PLAYFUL-B) | `linear-gradient(180deg, #FFF1C8 0%, #F2B544 45%, #B8802C 100%)` | `linear-gradient(180deg, #FFF1C8 0%, #F2B544 45%, #B8802C 100%)` | `linear-gradient(180deg, #FFF1C8 0%, #F2B544 45%, #B8802C 100%)` | `linear-gradient(180deg, #FFF1C8 0%, #F2B544 45%, #B8802C 100%)` |
 | `--ts-line-outline-cta-width` | 2 | largura do contorno CTA | `2px` | `2px` | `2px` | `2px` |
 | `--ts-line-outline-chosen-width` | 2 | anel do escolhido, por fora (cor = acento) | `2.5px` | `2.5px` | `2.5px` | `2.5px` |
 | `--ts-line-outline-chosen-gap` | 2 | ponto escolhido: folga da cor da face n3 antes do anel de acento (anel até 4 px) | `2px` | `2px` | `2px` | `2px` |
@@ -194,6 +194,24 @@ A única casa das cores dos grupos é o tema (AT-269): a barra, o balão e os bo
 | `--ts-family-media` | 3 | cor do grupo Media (ícone, rótulo, face escolhida) (D, 21 Dec: nos escuros mais claros, ≥ 5:1 sobre a parede clara a .70) | `#0E2E5C` | `#CEE0F9` | `#0E2E5C` | `#DDE9FB` |
 | `--ts-family-play` | 3 | cor do grupo Games (ícone, rótulo, face escolhida) (D, 21 Dec: nos escuros mais claros, ≥ 5:1 sobre a parede clara a .70) | `#5B1611` | `#FACECA` | `#5B1611` | `#FCDDD9` |
 | `--ts-family-visit` | 3 | cor do grupo Visit (ícone, rótulo, face escolhida) (D, 21 Dec: nos escuros mais claros, ≥ 5:1 sobre a parede clara a .70) | `#0B351A` | `#C3EACC` | `#0B351A` | `#D7F1DD` |
+| `--ts-family-media-tint` | 3 | enchimento duotom dos ícones da família Media, RA e Guias (U-ICONS-PLAYFUL-B; só com «Use icon colour» ligado; Premium = véu suave, folha de opções) | `rgba(168,203,246,.55)` | `rgba(63,127,208,.55)` | `#A8CBF6` | `#3F7FD0` |
+| `--ts-family-about-tint` | 3 | enchimento duotom dos ícones da família About (U-ICONS-PLAYFUL-B; só com «Use icon colour» ligado; Premium = véu suave, folha de opções) | `rgba(158,224,214,.55)` | `rgba(28,140,129,.55)` | `#9EE0D6` | `#1C8C81` |
+| `--ts-family-stories-tint` | 3 | enchimento duotom dos ícones da família Stories (U-ICONS-PLAYFUL-B; só com «Use icon colour» ligado; Premium = véu suave, folha de opções) | `rgba(246,207,140,.55)` | `rgba(168,118,31,.55)` | `#F6CF8C` | `#A8761F` |
+| `--ts-family-play-tint` | 3 | enchimento duotom dos ícones da família Games e Comunidade (U-ICONS-PLAYFUL-B; só com «Use icon colour» ligado; Premium = véu suave, folha de opções) | `rgba(249,180,168,.55)` | `rgba(201,78,64,.55)` | `#F9B4A8` | `#C94E40` |
+| `--ts-family-visit-tint` | 3 | enchimento duotom dos ícones da família Visit (U-ICONS-PLAYFUL-B; só com «Use icon colour» ligado; Premium = véu suave, folha de opções) | `rgba(174,226,184,.55)` | `rgba(46,138,80,.55)` | `#AEE2B8` | `#2E8A50` |
+| `--ts-family-navigation-tint` | 3 | enchimento duotom dos ícones da família navegação (procurar, mapa, voltar…) (U-ICONS-PLAYFUL-B; só com «Use icon colour» ligado; Premium = véu suave, folha de opções) | `rgba(214,229,154,.55)` | `rgba(111,138,34,.55)` | `#D6E59A` | `#6F8A22` |
+| `--ts-family-app-tint` | 3 | enchimento duotom dos ícones da família app (tu, definições, língua, texto, modo, descarregar) (U-ICONS-PLAYFUL-B; só com «Use icon colour» ligado; Premium = véu suave, folha de opções) | `rgba(211,198,245,.55)` | `rgba(122,99,198,.55)` | `#D3C6F5` | `#7A63C6` |
+
+## Cor dos ícones (nível 3)
+O `TsIcon` enche as formas fechadas do desenho com a tinta da família da função, desviada, e traça por cima (U-ICONS-PLAYFUL-B, decidido 23 Dez). Liga-se por estilo no Editor › Icons «Use icon colour» (`app/icons.json`; por omissão Premium desligado, Playful ligado): estes valores só pintam com a caixa ligada. Ordem: escolhido > CTA > família; os ícones de estado pintam só a parte marcada do desenho com a cor de mood.
+| Token | Nível | O que é | Premium claro | Premium escuro | Playful claro | Playful escuro |
+|---|---|---|---|---|---|---|
+| `--ts-icon-tint-cta` | 3 | enchimento do ícone num CTA (o ✦ do Guia, Enviar): ganha à família | `#F7D27A` | `#A87424` | `#F7D27A` | `#A87424` |
+| `--ts-icon-tint-chosen` | 3 | enchimento sobre a face forte (escolhido): um véu da face, ganha ao CTA | `rgba(255,255,255,.30)` | `rgba(20,26,74,.16)` | `rgba(255,255,255,.30)` | `rgba(20,26,74,.16)` |
+| `--ts-icon-fill-offset` | 3 | desvio do enchimento, em unidades da grelha 24 (0 = duotom limpo; Playful = carimbo à mão) | `0` | `0` | `0.9` | `0.9` |
+| `--ts-icon-mood-warn` | 3 | parte marcada de um ícone de aviso (≥ 3:1 na face) | `#A86A10` | `#F5C063` | `#A86A10` | `#F5C063` |
+| `--ts-icon-mood-offline` | 3 | parte marcada do ícone sem rede (o traço) | `#C2531A` | `#F6A06A` | `#C2531A` | `#F6A06A` |
+| `--ts-icon-mood-error` | 3 | parte marcada de um ícone de erro | `#C0392B` | `#F28B82` | `#C0392B` | `#F28B82` |
 
 ## Cores de categoria (nível 1)
 Uma paleta global de 8 cores para numerar e distinguir coisas (`_app-tab.md`, regras de todos os ecrãs; 1.º uso: os pontos da Média). Os valores do modo claro valem nos 4 looks; texto sempre branco. Cada cor é a mais clara em que o branco lê a 5:1 (5,05–5,11:1), croma OKLCH 0,13; as 8 matizes têm a maior distância mínima entre si (CIEDE2000 17,5) e vêm por ordem: cada número o mais longe dos anteriores (1, 2, 3 distinguem-se primeiro). Escolhida a paleta B (21 Dez, U-MD-B1 paragem 2); aro branco nos 4 looks.

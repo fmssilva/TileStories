@@ -1,6 +1,6 @@
 // One drawing step of an icon: move, line, curve, close.
 // Every SVG form reduces to these four; a layer is a run of elements drawn alike (opacity, width as a share of the look's
-// stroke, fill); dashes become short lines, a zero dash a dot (U-ICONS-1).
+// stroke, fill, the mood mark); dashes become short lines, a zero dash a dot (U-ICONS-1); ClosedShapes are the sub-paths a duotone fills.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -25,9 +25,9 @@ namespace TileStories.Services
     {
         public readonly List<IconOp> Ops = new();
         public float Opacity = 1f, Width = 1f, FillOpacity = 1f;
-        public bool Fill;
+        public bool Fill, Mood;
 
-        public bool SameLook(IconLayer o) => Opacity == o.Opacity && Width == o.Width && Fill == o.Fill && FillOpacity == o.FillOpacity;
+        public bool SameLook(IconLayer o) => Opacity == o.Opacity && Width == o.Width && Fill == o.Fill && FillOpacity == o.FillOpacity && Mood == o.Mood;
     }
 
     public static class IconPathRule
@@ -36,6 +36,25 @@ namespace TileStories.Services
         private static readonly Regex Attribute = new Regex("([a-z-]+)=\"([^\"]*)\"");
         private static readonly Regex Token = new Regex("[A-Za-z]|[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?");
         private const float Kappa = 0.5522848f;
+        public const string MoodMark = "mood";
+
+        public static List<IconOp> ClosedShapes(List<IconLayer> layers)
+        {
+            var shapes = new List<IconOp>();
+            foreach (var layer in layers)
+            {
+                if (layer.Fill || layer.Mood) continue;
+                int from = -1;
+                for (int i = 0; i <= layer.Ops.Count; i++)
+                {
+                    bool end = i == layer.Ops.Count || layer.Ops[i].Op == IconOp.Kind.Move;
+                    if (!end) continue;
+                    if (from >= 0 && layer.Ops[i - 1].Op == IconOp.Kind.Close) shapes.AddRange(layer.Ops.GetRange(from, i - from));
+                    from = i;
+                }
+            }
+            return shapes;
+        }
 
         public static List<IconOp> Parse(string svg)
         {
@@ -65,6 +84,7 @@ namespace TileStories.Services
                 {
                     Opacity = F("opacity", 1f), Width = F("stroke-width", 2f) / 2f, FillOpacity = F("fill-opacity", 1f),
                     Fill = a.TryGetValue("fill", out var fill) && fill != "none",
+                    Mood = a.TryGetValue("class", out var cls) && cls == MoodMark,
                 };
                 var last = layers.Count > 0 ? layers[layers.Count - 1] : null;
                 if (last == null || !last.SameLook(look)) layers.Add(last = look);

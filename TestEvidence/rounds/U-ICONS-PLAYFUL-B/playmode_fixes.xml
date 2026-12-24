@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="3" failed="0" inconclusive="0" skipped="2" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-24 11:58:35Z" end-time="2026-12-24 11:59:11Z" duration="36.2923891">
+  <test-suite type="TestSuite" id="9226" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2001" result="Passed" start-time="2026-12-24 11:58:35Z" end-time="2026-12-24 11:59:11Z" duration="36.292389" total="5" passed="3" failed="0" inconclusive="0" skipped="2" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="6920" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1967" result="Passed" start-time="2026-12-24 11:58:35Z" end-time="2026-12-24 11:59:11Z" duration="36.274739" total="5" passed="3" failed="0" inconclusive="0" skipped="2" asserts="0">
+      <properties>
+        <property name="_PID" value="24360" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="9221" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1967" result="Passed" start-time="2026-12-24 11:58:35Z" end-time="2026-12-24 11:59:11Z" duration="36.249176" total="5" passed="3" failed="0" inconclusive="0" skipped="2" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="9222" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1967" result="Passed" start-time="2026-12-24 11:58:35Z" end-time="2026-12-24 11:59:11Z" duration="36.233366" total="5" passed="3" failed="0" inconclusive="0" skipped="2" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="8619" name="IconColourPixelTests" fullname="TileStories.Tests.IconColourPixelTests" classname="TileStories.Tests.IconColourPixelTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-24 11:58:35Z" end-time="2026-12-24 11:59:04Z" duration="29.515164" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="8620" name="Premium_ColourOff_DrawsTheIconsAsTheBase" fullname="TileStories.Tests.IconColourPixelTests.Premium_ColourOff_DrawsTheIconsAsTheBase" methodname="Premium_ColourOff_DrawsTheIconsAsTheBase" classname="TileStories.Tests.IconColourPixelTests" runstate="Runnable" seed="273715433" result="Passed" start-time="2026-12-24 11:58:35Z" end-time="2026-12-24 11:58:46Z" duration="11.224519" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[U-ICONS-PLAYFUL-B] Premium light: 0 of 296400 pixels differ by more than 2/255
+[U-ICONS-PLAYFUL-B] Premium dark: 0 of 296400 pixels differ by more than 2/255
+]]></output>
+            </test-case>
+            <test-case id="8621" name="Prints_Colour_FourLooks_BoxOnAndOff_AndThePremiumTintOptions" fullname="TileStories.Tests.IconColourPixelTests.Prints_Colour_FourLooks_BoxOnAndOff_AndThePremiumTintOptions" methodname="Prints_Colour_FourLooks_BoxOnAndOff_AndThePremiumTintOptions" classname="TileStories.Tests.IconColourPixelTests" runstate="Explicit" seed="423213064" result="Passed" start-time="2026-12-24 11:58:46Z" end-time="2026-12-24 11:59:04Z" duration="18.272070" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="print walk" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="8622" name="IconsPageSceneTests" fullname="TileStories.Tests.IconsPageSceneTests" classname="TileStories.Tests.IconsPageSceneTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-24 11:59:04Z" end-time="2026-12-24 11:59:11Z" duration="6.713248" total="3" passed="1" failed="0" inconclusive="0" skipped="2" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="8624" name="Prints_Icons_FourLooks" fullname="TileStories.Tests.IconsPageSceneTests.Prints_Icons_FourLooks" methodname="Prints_Icons_FourLooks" classname="TileStories.Tests.IconsPageSceneTests" runstate="Explicit" seed="1362398821" result="Skipped" label="Explicit" start-time="2026-12-24 11:59:04Z" end-time="2026-12-24 11:59:04Z" duration="0.000432" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="print walk" />
+              </properties>
+              <reason>
+                <message><![CDATA[print walk]]></message>
+              </reason>
+            </test-case>
+            <test-case id="8625" name="Prints_PremiumStrokeOptions" fullname="TileStories.Tests.IconsPageSceneTests.Prints_PremiumStrokeOptions" methodname="Prints_PremiumStrokeOptions" classname="TileStories.Tests.IconsPageSceneTests" runstate="Explicit" seed="1119187730" result="Skipped" label="Explicit" start-time="2026-12-24 11:59:04Z" end-time="2026-12-24 11:59:04Z" duration="0.000002" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="print walk" />
+              </properties>
+              <reason>
+                <message><![CDATA[print walk]]></message>
+              </reason>
+            </test-case>
+            <test-case id="8623" name="TheIconsPage_ShowsEveryFunction_NormalAndBold_ItsPairAndItsLoop" fullname="TileStories.Tests.IconsPageSceneTests.TheIconsPage_ShowsEveryFunction_NormalAndBold_ItsPairAndItsLoop" methodname="TheIconsPage_ShowsEveryFunction_NormalAndBold_ItsPairAndItsLoop" classname="TileStories.Tests.IconsPageSceneTests" runstate="Runnable" seed="718894310" result="Passed" start-time="2026-12-24 11:59:04Z" end-time="2026-12-24 11:59:11Z" duration="6.706811" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 0 times
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
