@@ -39,6 +39,7 @@ Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` 
 | U-CL-CARD-1..3 | o Cartão (antiga U-CL-PROPAGATE, maior dívida): 1 movimento pela porta (3, deixa de vir dos dados da parede) + Back/scroll (4, 5, 11); 2 botões e toques do kit (6, 7, 10); 3 elementos → peças do kit + linhas de aspeto (8, 9, .uss) | L, Unity, depois da U-KIT-ITEM |
 | U-CL-FIND · U-CL-GUIDE · U-CL-WALL · U-CL-SHELL | resto da antiga U-CL-PROPAGATE por domínio: Find 16 (F18), Guia 22, Parede/On tap 24, 27, Tempo 28 (F17), entrada/Explore 29 + .uss Da U-GLOBALS-S: WALL ← achado 26 (Zoom UXML → `TsIconButton`, religar `_template` nas cenas LivingRoom/Panorama + `LivingRoomSceneWiringTests`) e 28 (botões com texto do TimeControl: `TsIconButton` ou opção de etiqueta no kit); GUIDE ← `GuidePanelPlacesTests.TheAskLine` x2 vermelho desde 22d9fe8 (`GuidePanelView.cs:131` põe sempre a linha curta no lugar Card; DC-104 quer a longa onde cabe): decidir e alinhar; **Services (da U-WC2-8a):** `UiCueService.Haptic(cue, kind)`, vibração sem som, para a festa suave (hoje `PlacingAidsView` chama `UiCueRule.Decide` + `Haptics.Play`); SHELL ← 29 (linhas de aspeto nos .uss do onboarding) e 30 (`SystemNoticeDock` → peça do kit para uma pilha de avisos, se 2 clientes; **da U-WC2-5:** `SystemNoticeDockSceneTests` falhou 1× no Premium claro, disco alfa 0,70 contra ≥ 0,93, sem mudança nesse código: ver se é instável ou real) | nas rondas de cada domínio, cada uma baixa a sua baseline |
 | U-HEALTH (substitui U-FULL-N) | `test-suite-review` + `code-health-review` com corrida FULL; vigiar `OnTapSceneTests…InTheFourLooks` «playful dark: the kinds enter» (falhou 1 vez em 5, U-GLOBALS-S) e `MediaGallerySceneTests.Collapse_…VeilCloses…` (falhou 1 vez, U-MD-REDS); testes de contraste sobre vidro passam a ler os renders (`ThemePixelSet.SeenOverBackdrops`), não o `backgroundColor` | depois da fila do Unity |
+| U-KIT-TOUCH-TOKEN | `--ts-touch-target` (alvo de toque, fora dos prefixos de nível) passa a um nome com prefixo (`--ts-el-*` ou `--ts-size-*`) e os 5 .cs que o leem mudam juntos; tira-o do `token_lint.baseline` (pedido pela U-WC2-DEPTH: `WorldPiece.cs` ficou com `Baseline: kept`) | S, sem Unity; por planear |
 | Por domínio | F15 world-container → v2 (`world-container/_world-container.md` §11), F16 → U-SETTINGS (`settings/_settings.md`), F17 WallTime, F18 Find, F19 Cartão (rondas de área) | nas rondas de cada domínio |
 
 ## Regras de todos os ecrãs
@@ -48,6 +49,24 @@ Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` 
   2b. **Ícones:** uma função mostra o ícone do registo (`TsIcons`, por id de função); falta uma função ou um desenho → entra primeiro no kit; uma página nunca nomeia um desenho (guardas `kit_lint` §15/§16 a partir da U-ICONS-1).
   3. **Aspeto:** só tokens; nenhuma cor, alfa ou tamanho na página; o grupo que só agrupa não pinta. Pormenores por decidir → folha de opções no Unity, não valores inventados.
   4. **Mundo:** o que vai à parede ou ao mundo passa pelo contentor no mundo (`PlaceWorldGroup`, `group.Lay`, página do item em `PagePlace.World`).
+  4b. **Camadas do mundo** (U-WC2-DEPTH, 24 Dez; um só dono em código: `WorldStackRule`, lida só para ler na 1.2.8 › World layers, sem dados nem definições). O que está no mundo desenha-se pela **distância real à parede** (certa de qualquer ângulo); faixas fixas só onde a profundidade empata ou mente. O ecrã fica sempre por cima do mundo. Um cliente nunca escreve uma ordem nem um desvio ao longo da normal da parede (`WorldStackGuardTests`, `WorldDepthGuardTests` ficam vermelhas); a distância vem de `WorldDepth`.
+
+     | Camada (da frente para trás) | Por | Quem desenha | O número que se muda |
+     |---|---|---|---|
+     | Avisos do sistema | ecrã | `TsNotice` / `ArPopHost` | — |
+     | UI de ecrã (barra de topo, doca, navegação, barra do item) | ecrã | as páginas | — |
+     | Camada de ecrã do mundo (chevrons, brilho da borda, boneco) | ecrã | `WorldLayer.WorldRoot` (abaixo do documento de ecrã mais baixo) | — |
+     | Controlos e setas da peça | faixa | `PieceControlsView`, `PieceGizmoView` | — |
+     | Painel na parede (On tap, cartão) | faixa | `WallPanelView` | — |
+     | Peça segurada | faixa | `WorldPiece` | — |
+     | Peças a flutuar | profundidade (10 cm em diante) | `WorldPiece` | 1.2.8 › At once › In front by |
+     | Peça encaixada (1 cm, ordena a 5,5 cm: pele da parede) | profundidade* | `WorldPiece` | — |
+     | Marcadores, clusters, etiquetas (5 cm numa parede plana; numa sala 3D o ponto dos dados) | profundidade | `MarkerView`, `MarkerClusterView` | 1.2.8 › Classes › Marker › In front of the wall (5 cm) |
+     | Linhas | faixa | `WorldLineView`, `MarkerLeaderLine` | — |
+     | Fantasma (parte atrás da parede) | na malha da peça | `PictureQuadContent` | — |
+     | Foto da parede (parede plana) | faixa | `FlatWallView` | — |
+
+     Peça a flutuar empurrada para menos de 5 cm vai para baixo dos marcadores. Sem buffer de profundidade (só para peças 3D que se cruzam, mais tarde).
   5. **Escolhas do visitante:** chaves declaradas no `<Domínio>Registrations` e lidas pelo `AppSettings`; memória de página não é definição (vai no `PathPage`).
   6. **Editor e dados:** cada escolha do autor tem a sua linha (skill `editor-rows`); dados no esquema de `places/<id>.json` / `app/*.json`.
   7. **Prova:** prints nos 4 looks; as guardas verdes: `kit_lint` (§10 caminho e Back fora do router, §11 controlos crus do Unity, §12 movimento fora da porta, §13 rolar à mão, §14 mundo à mão), `kit_catalog --check` (esqueleto sem `PathPage`), `settings_lint` (chaves, `PlayerPrefs`), `token_lint`, `MotionGateGuardTests`; um ficheiro que a ronda toca sai da baseline (`round_check`). O plano escreve uma linha por passo: «do esqueleto» / «feito aqui» / «n/a + porquê».

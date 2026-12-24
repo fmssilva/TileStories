@@ -1,5 +1,5 @@
 // Orchestrates a wall session: config, anchors and live marker edits
-// Loads the config, waits for localisation, spawns POI anchors; no position logic (POIPositionResolver decides).
+// Loads the config, waits for localisation, spawns POI anchors; no position logic (POIPositionResolver decides; a wall-plane place's marker stands MarkerCm in front: UseMarkerCm, from the world container's Marker class).
 // The domains above the wall follow its typed lifecycle events.
 using System.Collections;
 using System.Collections.Generic;
@@ -433,6 +433,15 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             }
         }
 
+        public float MarkerCm { get; private set; } = WorldDepth.MarkerCm;
+
+        public void UseMarkerCm(float cm)
+        {
+            if (Mathf.Approximately(cm, MarkerCm)) return;
+            MarkerCm = cm;
+            if (_config != null && _didSpawn && ReconcileMarkers(out _)) RebuildRunningMarkers();
+        }
+
         private bool ReconcileMarkers(out bool removed)
         {
             removed = false;
@@ -455,12 +464,13 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             {
                 if (poi == null) continue;
                 byId.TryGetValue(poi.id, out var go);
-                if (!POIPositionResolver.TryResolvePosition(poi, out Vector3 localPos))
+                if (!POIPositionResolver.TryResolvePosition(poi, out Vector3 dataPos))
                 {
                     Debug.LogWarning($"[WallSession] Skipping POI '{poi.id}' -- position could not be resolved.");
                     if (go != null) { _spawnedPOIs.Remove(go); DestroyMarker(go); changed = removed = true; }
                     continue;
                 }
+                var localPos = WorldDepth.Lifted(dataPos, _config.plane != null && _config.plane.w > 0f, MarkerCm);
                 if (go == null) { go = SpawnPlace(poi, localPos); changed = true; }
                 else
                 {
@@ -469,7 +479,9 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
                     if (go.transform.localPosition != localPos) { go.transform.localPosition = localPos; changed = true; }
                 }
                 var view = go.GetComponentInChildren<MarkerView>();
-                if (view != null) markers.Add(view);
+                if (view == null) continue;
+                view.StackOn(MarkerSpawnRoot);
+                markers.Add(view);
             }
 
             _wallMarkers.Clear();

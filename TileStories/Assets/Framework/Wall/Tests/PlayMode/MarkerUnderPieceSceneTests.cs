@@ -1,5 +1,5 @@
 // The wall's marks under the pieces, by real taps on LivingRoom.
-// Real taps on LivingRoom: a snapped piece takes the tap over its medallion, the tab (never on its bar's edge) opens the place in flat and AR, the piece gone the marker is back; floating pieces stack by Order and take the taps of another place's marker and a real POI_Cluster under them; a piece held by a real finger makes the wall inert; freed, a tucked marker gets back its displacement and hidden label.
+// Real taps on LivingRoom: a snapped piece takes the tap over its medallion (another place's marker taken nearer the wall than the piece: the room's own markers sort by their depth, U-WC2-DEPTH), the tab (never on its bar's edge) opens the place in flat and AR, the piece gone the marker is back; floating pieces stack by their distance from the wall, then Order, and take the taps of another place's marker and a real POI_Cluster under them; a piece held by a real finger makes the wall inert; freed, a tucked marker gets back its displacement and hidden label.
 // Prints (Explicit): snapped, 3 floating, Follow away × 4 looks in AR + the flat wall snapped → TestEvidence/Wall/marks_*.png, sheet TestEvidence/rounds/U-WC2-MARK/marks.jpg; the walk ends with no flat camera, no piece, no tab left.
 using System.Collections;
 using System.Collections.Generic;
@@ -88,6 +88,8 @@ namespace TileStories.Tests
         private static Vector2 Pt(Vector2 px) => ScreenFrame.Of(Camera.main).ToPt(px);
         private static Vector2 Seen(Vector3 world) => Camera.main.WorldToScreenPoint(world);
         private static Vector3 Home(MarkerView m) => m.SymbolCentreWorld + (m.UndisplacedWorldPosition - m.transform.position);
+
+        private float Cm(MarkerView m) => WorldDepth.Cm(m.UndisplacedWorldPosition, Session.MarkerSpawnRoot.position, Session.MarkerSpawnRoot.forward);
 
         private static int MarkOrder(MarkerView m)
         {
@@ -186,7 +188,7 @@ namespace TileStories.Tests
             var inside = new Vector2(r.xMin + r.width * 0.75f, r.yMin + r.height * 0.3f);
             Vector2 px = ScreenFrame.Of(Camera.main).ToPx(inside);
             Assert.IsTrue(piece.Holds(inside), "precondition: a point well inside the piece");
-            var other = Session.SpawnedMarkers.First(m => m != null && m.PoiId != Place && m.gameObject.activeInHierarchy);
+            var other = Session.SpawnedMarkers.First(m => m != null && m.PoiId != Place && m.gameObject.activeInHierarchy && Cm(m) < WorldDepth.SkinCm);
             _moved.Add((other.transform, other.transform.position));
             var ray = Camera.main.ScreenPointToRay(px);
             var wall = new Plane(Session.MarkerSpawnRoot.forward, other.SymbolCentreWorld);
@@ -210,7 +212,7 @@ namespace TileStories.Tests
             yield return Snapped(laid, flat: false, PlacingHold.Follow);
             var piece = laid[0];
             var m = Marker();
-            Assert.AreEqual(WorldStackRule.Body(true, 0), piece.Body.Renderer.sortingOrder, "snapped and untouched: the laid band");
+            Assert.AreEqual(WorldStackRule.Body(true, 0), piece.Body.Renderer.sortingOrder, "snapped and untouched: the wall's skin");
             Assert.Less(MarkOrder(m), piece.Body.Renderer.sortingOrder, "its marker under it");
             Assert.IsTrue(Layer.Tucked.Contains(Place), "its medallion tucked in AR too" + Why(piece));
             yield return new WaitForEndOfFrame();
@@ -221,7 +223,7 @@ namespace TileStories.Tests
             yield return Until(() => piece.Away && !piece.Flying, 5f);
             yield return Frames(4);
             Assert.IsTrue(piece.Away, "precondition: Follow let it go");
-            Assert.AreEqual(WorldStackRule.Body(false, 0), piece.Body.Renderer.sortingOrder, "away: the floating band");
+            Assert.AreEqual(WorldStackRule.Piece(new StackPiece(piece.Order, false, false, piece.WallCm), 0), piece.Body.Renderer.sortingOrder, "away: by its distance from the wall");
             Assert.IsFalse(Layer.Tucked.Contains(Place), "its place no longer under it: the medallion freed" + Why(piece));
             Assert.Less(Vector3.Distance(m.transform.position, m.UndisplacedWorldPosition), 1e-4f, "back on its point");
         }
@@ -239,15 +241,16 @@ namespace TileStories.Tests
             for (int i = 0; i < pieces.Count; i++)
             {
                 Assert.IsFalse(pieces[i].OnTheWall, "precondition: floating, not laid");
-                Assert.AreEqual(WorldStackRule.Body(false, i), pieces[i].Body.Renderer.sortingOrder, "each piece stacks itself by its Order (WorldPiece.Dress → StackOf), rank " + i);
+                Assert.AreEqual(WorldStackRule.Piece(new StackPiece(pieces[i].Order, false, false, pieces[i].WallCm), i), pieces[i].Body.Renderer.sortingOrder, "each piece stacks itself by its distance from the wall, then its Order (WorldPiece.Dress → StackOf), rank " + i);
+                if (i > 0) Assert.Greater(pieces[i].Body.Renderer.sortingOrder, pieces[i - 1].Body.Renderer.sortingOrder, "the newer, nearer piece over the older");
             }
             var top = pieces[2];
             var r = top.SeenRect;
             Vector2 a = new(r.xMin + r.width * 0.3f, r.yMin + r.height * 0.35f), b = new(r.xMin + r.width * 0.7f, r.yMin + r.height * 0.6f);
             Assert.IsTrue(top.Holds(a) && top.Holds(b) && NotOnTheBar(top, a) && NotOnTheBar(top, b), "precondition: two points well inside the newest piece");
 
-            var other = Session.SpawnedMarkers.FirstOrDefault(m => m != null && m.PoiId != Place && m.gameObject.activeInHierarchy && InView(m.SymbolCentreWorld));
-            Assert.IsNotNull(other, "precondition: another place's marker in front of the camera");
+            var other = Session.SpawnedMarkers.FirstOrDefault(m => m != null && m.PoiId != Place && m.gameObject.activeInHierarchy && InView(m.SymbolCentreWorld) && Cm(m) < pieces[0].WallCm);
+            Assert.IsNotNull(other, "precondition: another place's marker in front of the camera, nearer the wall than the pieces");
             _moved.Add((other.transform, other.transform.position));
             other.transform.position += OnTheWall(a, other.SymbolCentreWorld) - other.SymbolCentreWorld;
             yield return Frames(4);
@@ -287,9 +290,15 @@ namespace TileStories.Tests
                 yield return Until(() => !Layer.Places.Any(g => g.Pieces.Any(p => p != null)), 5f);
                 yield return Frames(4);
                 Assert.IsFalse(Layer.Inert, "precondition: the pieces gone, the wall live");
+                foreach (var near in Session.SpawnedMarkers.Where(n => n != null && n != other && n.PoiId != Place && n.gameObject.activeInHierarchy && Cm(n) > Cm(other)
+                             && Vector2.Distance(Seen(n.SymbolCentreWorld), Seen(view.transform.position)) < 80f).ToList())
+                {
+                    near.gameObject.SetActive(false);
+                    _hidden.Add(near.gameObject);
+                }
                 yield return Finger(Seen(view.transform.position));
                 yield return Frames(4);
-                Assert.AreEqual(1, clusters, "the pieces gone, the same real tap reaches the cluster (the control)");
+                Assert.AreEqual(1, clusters, "the pieces gone, the same real tap reaches the cluster (the control; a room's marker nearer the camera there is set aside, it would draw and take the tap over the cluster) [open " + Tap.OpenPoiId + ", selected " + SelectionEventBus.CurrentPoiId + "]");
             }
             finally
             {

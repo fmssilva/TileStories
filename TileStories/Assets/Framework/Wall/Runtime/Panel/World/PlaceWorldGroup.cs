@@ -208,7 +208,7 @@ namespace TileStories.Wall
                 var root = _layer.Session.MarkerSpawnRoot;
                 if (m == null || root == null) return null;
                 Vector3 c = m.SymbolCentreWorld + (m.UndisplacedWorldPosition - m.transform.position), r = root.right.normalized * (sizeM.x / 2f), u = root.up.normalized * (sizeM.y / 2f);
-                c -= root.forward * Vector3.Dot(c - root.position, root.forward);
+                c = WorldDepth.OnWall(c, root.position, root.forward);
                 return new[] { c - r + u, c + r + u, c + r - u, c - r - u };
             };
         }

@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: floats from the other places' photos laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case): the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again. U-WC2-MARK: no state hides the wall's markers; they draw under the pieces (WorldStackRule) and the place's own one shows as a tab at its piece's edge.
+// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: floats from the other places' photos laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case): the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again. U-WC2-MARK: no state hides the wall's markers; they draw under the pieces (WorldStackRule) and the place's own one shows as a tab at its piece's edge. U-WC2-DEPTH: Layers (1.2.8 › World layers ▶, LayerViews: Front, 45°): the place's own snapped + 3 floats, the newest pushed back to PushedCm (PushBack) once they settle; prints on the Panorama wall.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -316,7 +316,7 @@ namespace TileStories.Wall
         public const float AtOnceFrame = 1.2f, TightFrame = 0.6f, TightDock = 55f;
         public static List<TsPictureLink> AtOnceThumbnails { get; } = new();
 
-        public static void AtOnce(WallSession session, AtOnceCase c, string poiId = null)
+        public static void AtOnce(WallSession session, AtOnceCase c, string poiId = null, DemoView view = DemoView.Front, System.Action<List<WorldPiece>> laid = null)
         {
             var layer = WorldLayer.Of(session);
             string place = PlaceOf(session, poiId);
@@ -324,7 +324,7 @@ namespace TileStories.Wall
             Reset(session);
             var group = layer.Place(place);
             float wide = Camera.main != null ? Mathf.Pow(Mathf.Max(1f, Camera.main.aspect), 1.5f) : 1f;
-            Look(session, group, place, DemoView.Front, 1f, 0f, (c.Tight ? TightFrame : AtOnceFrame) * wide * (float)WorldItem.DefaultWidthM);
+            Look(session, group, place, view, 1f, 0f, (c.Tight ? TightFrame : AtOnceFrame) * wide * (float)WorldItem.DefaultWidthM);
             OpenDock(session, layer, place, c.Tight || c.Crowd ? TightDock : 20f);
             var row = new VisualElement { name = "demo-at-once-row" };
             row.style.flexDirection = FlexDirection.Row;
@@ -359,6 +359,7 @@ namespace TileStories.Wall
                     Commands(piece);
                     AtOncePieces.Add(piece);
                 }
+                laid?.Invoke(AtOncePieces);
             }
             void Laid(GeometryChangedEvent e)
             {
@@ -369,6 +370,22 @@ namespace TileStories.Wall
         }
 
         public static List<WorldPiece> AtOncePieces { get; } = new();
+
+        public static readonly AtOnceCase LayersCase = new("layers", 3, true);
+        public static readonly DemoView[] LayerViews = { DemoView.Front, DemoView.Left45 };
+        public const float PushedCm = 3f;
+
+        public static void Layers(WallSession session, DemoView view, string poiId = null) =>
+            AtOnce(session, LayersCase, poiId, view, pieces => PushedBack = pieces.LastOrDefault(p => p != null && p.Item.World.verb == MediaWorldVerbs.Float));
+
+        public static WorldPiece PushedBack { get; private set; }
+
+        public static bool PushBack(WorldPiece piece, float cm = PushedCm)
+        {
+            if (piece == null || !piece.Handling.Can(PieceHandle.Depth)) return false;
+            piece.SetPose(piece.Pose.With(depth: piece.Depth + (cm - piece.WallCm) / 100f));
+            return true;
+        }
 
         private static void OpenDock(WallSession session, WorldLayer layer, string place, float heightPct = 20f)
         {
@@ -539,6 +556,7 @@ namespace TileStories.Wall
             Thumbnail = null;
             AtOnceThumbnails.Clear();
             AtOncePieces.Clear();
+            PushedBack = null;
 #if UNITY_EDITOR
             MockLocalizationProvider.OrbitTarget = null;
 #endif

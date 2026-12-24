@@ -1,5 +1,5 @@
 // World class, snap, lost wall wait, flights, fill, handling, arrange, by level.
-// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; SnapOverlapOf, HoldOf, KeepOf, AskAfterOf, FillOf, HandlingOf, ArrangeOf: wall > app > code; FlyOf: wall > app > the theme's token.
+// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; MarkerCmOf (a marker in front of a flat wall): wall > app > WorldDepth.MarkerCm; SnapOverlapOf, HoldOf, KeepOf, AskAfterOf, FillOf, HandlingOf, ArrangeOf: wall > app > code; FlyOf: wall > app > the theme's token.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -50,6 +50,9 @@ namespace TileStories.Wall
         private static double? Own(float? v) => v.HasValue && WorldCell.IsSet(v.Value) ? v.Value : (double?)null;
 
         public const double DefaultCap = 30;
+
+        public static float MarkerCmOf(WorldDocument wall, WorldDocument app = null) =>
+            (float)(Own(wall?.classes?.Of(WorldClasses.Marker)?.lift_cm) ?? Own(app?.classes?.Of(WorldClasses.Marker)?.lift_cm) ?? WorldDepth.MarkerCm);
 
         public const double DefaultMargin = 16;
         public static double MarginOf(WorldDocument wall, WorldDocument app = null) => Rule(wall, app, w => w.band_margin) ?? DefaultMargin;
@@ -143,6 +146,7 @@ namespace TileStories.Wall
             if (d.OpenCm.HasValue && WorldCell.IsSet(cell.pinch_max)) o.Add("pinch at most " + N(cell.pinch_max) + " %");
             if (WorldCell.IsSet(cell.hide)) o.Add(cell.hide + "s under controls");
             if (d.LineCm.HasValue && WorldCell.IsSet(cell.line_cm)) o.Add("line " + N(cell.line_cm) + " cm");
+            if (cls == WorldClasses.Marker && WorldCell.IsSet(cell.lift_cm)) o.Add(N(cell.lift_cm) + " cm in front of the wall");
             if (WorldCell.IsSet(cell.guide_squeeze_m)) o.Add("squeezed from " + N(cell.guide_squeeze_m) + " m");
             if (WorldCell.IsSet(cell.guide_burst_m)) o.Add("bursts at " + N(cell.guide_burst_m) + " m");
             return o;

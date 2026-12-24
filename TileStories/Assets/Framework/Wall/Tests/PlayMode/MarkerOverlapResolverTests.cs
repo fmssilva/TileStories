@@ -1,6 +1,6 @@
 // The marker billboard, the world draw order, the tab under a piece.
 // MarkerBillboard faces the camera with world-gravity up, written only in LateUpdate; the grouping and displacement math lives in DisplacementComputeTests and DisplacementLabelTests.
-// U-WC2-MARK: a displaced marker's true point rides with its wall; WorldStackRule's bands (marks < laid < floating < panel < controls), the ranks by Order with the held one last, and Tuck (the place's medallion at its piece's nearest edge, half showing, never the bar's edge), on real renderers too.
+// U-WC2-MARK: a displaced marker's true point rides with its wall; WorldStackRule's order (marks by depth < the skin < floating by depth < held < panel < controls), the ranks by Order with the held one last, and Tuck (the place's medallion at its piece's nearest edge, half showing, never the bar's edge), on real renderers too.
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
@@ -58,16 +58,17 @@ namespace TileStories.Tests
         }
 
         [Test]
-        public void TheStack_WallMarks_UnderLaid_UnderFloating_UnderThePanel_UnderTheControls_AtEveryRank()
+        public void TheStack_WallMarks_UnderTheSkin_UnderFloating_UnderThePanel_UnderTheControls_AtEveryRank()
         {
             Assert.Less(WorldStackRule.Wall, WorldStackRule.LineHalo, "the flat wall's photo under everything");
             Assert.Less(WorldStackRule.LineHalo, WorldStackRule.LineCore, "the line's halo under its core");
             Assert.Less(WorldStackRule.LineCore, WorldStackRule.Marks, "the lines under the marks (WP-59)");
             for (int r = 0; r < WorldStackRule.Ranks + 2; r++)
             {
-                Assert.Greater(WorldStackRule.Shadow(true, r), WorldStackRule.Marks, "a laid piece's shadow over the marks, rank " + r);
+                Assert.Greater(WorldStackRule.Shadow(true, r), WorldStackRule.Mark(WorldDepth.MarkerCm), "a laid piece's shadow over the marks at 5 cm, rank " + r);
                 Assert.Less(WorldStackRule.Body(true, r), WorldStackRule.Shadow(false, 0), "every laid piece under every floating one, rank " + r);
                 Assert.Less(WorldStackRule.Body(false, r), WorldStackRule.Panel, "every floating piece under the panel, rank " + r);
+                Assert.Less(WorldStackRule.Piece(new StackPiece(0, false, true), r), WorldStackRule.Panel, "the held piece too, rank " + r);
                 Assert.AreEqual(WorldStackRule.Body(true, r) - 1, WorldStackRule.Shadow(true, r), "a shadow just under its own body");
                 if (r > 0 && r < WorldStackRule.Ranks)
                     Assert.Greater(WorldStackRule.Shadow(false, r), WorldStackRule.Body(false, r - 1), "a higher rank over the lower one's body, rank " + r);
@@ -85,7 +86,7 @@ namespace TileStories.Tests
             Assert.AreEqual(3, WorldStackRule.Rank(pieces, 4), "the held one over every other floating piece, however old");
             Assert.AreEqual(0, WorldStackRule.Rank(pieces, 2), "a laid piece ranks only among the laid");
             var bodies = WorldStackRule.Bodies(pieces);
-            Assert.Less(bodies[2], bodies[1], "the laid one under the oldest floating");
+            Assert.Less(bodies[2], bodies[1], "the laid one (the skin) under the oldest floating");
             Assert.Greater(bodies[4], bodies[3], "the held one drawn last");
         }
 
@@ -211,7 +212,7 @@ namespace TileStories.Tests
                 foreach (var c in marker.GetComponentsInChildren<Canvas>(true)) marks = Mathf.Max(marks, c.sortingOrder);
                 foreach (var r in marker.GetComponentsInChildren<Renderer>(true)) marks = Mathf.Max(marks, r.sortingOrder);
                 Assert.AreEqual(WorldStackRule.Marks, marks, "the prefab marker draws at the Marks band");
-                Assert.AreEqual(WorldStackRule.Body(true, 0), body.Renderer.sortingOrder, "a piece's body as built, no Stack call: the laid band (WorldPiece.Dress restacks it by StackOf, proved in MarkerUnderPieceSceneTests)");
+                Assert.AreEqual(WorldStackRule.Body(true, 0), body.Renderer.sortingOrder, "a piece's body as built, no Stack call: the wall's skin (WorldPiece.Dress restacks it by StackOf, proved in MarkerUnderPieceSceneTests)");
                 Assert.Less(marks, body.ShadowBody.GetComponent<MeshRenderer>().sortingOrder, "the marker under the piece's shadow");
                 bool found = false;
                 foreach (var a in root.GetComponentsInChildren<MeshRenderer>(true))

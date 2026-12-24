@@ -1,6 +1,6 @@
 // A place's marker on the wall: symbol, ring, badge, label, effects.
 // The uGUI world-space marker (POI_Marker.prefab: Symbol, Ring, Badge as MarkerCircleGlyphView / MarkerRingView, a TMP label, optional Pulse / Ripple / Halo effects): its look from MarkerVisualSettings, its label, visibility, density and selection alpha, and the tap target; a prefab without effects never animates.
-// Displacement and the tab under a piece (U-WC2-MARK) move the root by a screen offset (ApplyMarkerOffset) from a base kept in its parent's space, so a wall that moves (AR relocalisation, the flat wall) carries it; UndisplacedWorldPosition is where it really is; Keep / Restore hand the tab back the state it found (offset, label).
+// Displacement and the tab under a piece (U-WC2-MARK) move the root by a screen offset (ApplyMarkerOffset) from a base kept in its parent's space, so a wall that moves (AR relocalisation, the flat wall) carries it; UndisplacedWorldPosition is where it really is; Keep / Restore hand the tab back the state it found (offset, label); StackOn: its canvas at its distance from the wall (WorldStackRule.Mark).
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -480,6 +480,11 @@ namespace TileStories.Wall
                 _hasMarkerOffset = true;
             }
             SetLabelVisible(k.Label);
+        }
+
+        public void StackOn(Transform wall)
+        {
+            if (wall != null && TryGetComponent(out Canvas canvas)) canvas.sortingOrder = WorldStackRule.Mark(WorldDepth.Cm(transform.position, wall.position, wall.forward));
         }
 
         public Vector3 UndisplacedWorldPosition => _hasMarkerOffset ? BaseWorld : transform.position;

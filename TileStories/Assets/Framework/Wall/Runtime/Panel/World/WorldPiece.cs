@@ -1,6 +1,6 @@
 // A laid piece: dock to spot and back; the visitor handles it.
 // Leaves the dock and flies by WorldFlyRule (trail, printer tilt; spot on screen) or rests where the true angle from the free area's centre leaves it (EdgeGuideRule.Bearing; a corner zone = the corner), clear of the dock, the side rows and the Guide by the chevron's room (off screen, phone chevron at that angle; the person chevron where StandingFlow says), outline + arrow while carried, one overlap snap, then corners + cue + haptic + celebrate (§20); a Float piece rests in its slot of the layer's arrangement (WorldLayer.Arrange, WorldArrangeRule: its size, its depth step nearer, a glide when the set changes); its bar (TsCommandRows world) under it by CommandRowsWidthRule; Return flies it back to its dock (no dock rect: the dock row, else the nearest edge), still counted by the budget and never touched until gone.
-// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass after its PieceGestures; every decision is a rule's (SnapAidRule, WorldFlyRule, PieceTransformRule). LiftM: 1 cm off the wall plane. A press moved past the slop lifts a snapped piece, a tap opens its bar and its controls (PieceControlsView); snap party Full then Soft; the bar folds after --ts-duration-bar-hold (not under a screen reader), one open at a time. U-WC2-8g: a Pose (the aids' centre and size, the visitor's twist, tilt and size with magnets), re-snap only near the automatic pose, Reset (double tap, its button) flies it home, Close (✕) flies it to its dock. U-WC2-8h: a Depth on the pose seats it off the wall (Seat; off the wall it stays in the room, never rested at the screen edge: PieceTransformRule.Guided), the move arrows (PieceGizmoView, Along: one axis, z with the depth and near limits), the body cut at the wall and its shadow (PictureQuadContent, the look read from the kit's tokens: Dress), the arrows close on a tap elsewhere or after gizmo_hide_s; WorldPiece.Tick is a profiler marker. U-WC2-8QA: a drag whose ray grazes the wall waits (PieceTransformRule.OnPlane); a re-snap after the first needs the place's magnet too (Resnaps); a turn is never a carry (BeginTurn lets go), so a piece turned back into its magnets re-snaps. U-WC2-8c: Follow (PieceFollow, SnapAidRule.Keep on its spot's share of the free area): the active, untouched snapped piece glides Away to the Guide rest, comes back by the settle flight with a Soft party; Stay, a moved or carried piece never follow; a lowered phone (WorldLayer.Lowered) still lets go, never brings it back, freezes it on the glass, no chevron; a place still in the area leaves by its nearest side (EdgeGuideRule.Nearest), the size eases with the flight, the chevron's room kept between the piece and the area's edge, a find with its place off rests it again; a moved piece is never pulled to the edge; a piece off the free area hides its bar. U-WC2-MARK: the body's draw order is the layer's (StackOf: on the wall while snapped and untouched, else floating), its seen quad (SeenQuad) tucks its place's medallion.
+// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass after its PieceGestures; every decision is a rule's (SnapAidRule, WorldFlyRule, PieceTransformRule). LiftM: 1 cm off the wall plane. A press moved past the slop lifts a snapped piece, a tap opens its bar and its controls (PieceControlsView); snap party Full then Soft; the bar folds after --ts-duration-bar-hold (not under a screen reader), one open at a time. U-WC2-8g: a Pose (the aids' centre and size, the visitor's twist, tilt and size with magnets), re-snap only near the automatic pose, Reset (double tap, its button) flies it home, Close (✕) flies it to its dock. U-WC2-8h: a Depth on the pose seats it off the wall (Seat; off the wall it stays in the room, never rested at the screen edge: PieceTransformRule.Guided), the move arrows (PieceGizmoView, Along: one axis, z with the depth and near limits), the body cut at the wall and its shadow (PictureQuadContent, the look read from the kit's tokens: Dress), the arrows close on a tap elsewhere or after gizmo_hide_s; WorldPiece.Tick is a profiler marker. U-WC2-8QA: a drag whose ray grazes the wall waits (PieceTransformRule.OnPlane); a re-snap after the first needs the place's magnet too (Resnaps); a turn is never a carry (BeginTurn lets go), so a piece turned back into its magnets re-snaps. U-WC2-8c: Follow (PieceFollow, SnapAidRule.Keep on its spot's share of the free area): the active, untouched snapped piece glides Away to the Guide rest, comes back by the settle flight with a Soft party; Stay, a moved or carried piece never follow; a lowered phone (WorldLayer.Lowered) still lets go, never brings it back, freezes it on the glass, no chevron; a place still in the area leaves by its nearest side (EdgeGuideRule.Nearest), the size eases with the flight, the chevron's room kept between the piece and the area's edge, a find with its place off rests it again; a moved piece is never pulled to the edge; a piece off the free area hides its bar. U-WC2-MARK: the body's draw order is the layer's (StackOf: on the wall while snapped and untouched, else floating), its seen quad (SeenQuad) tucks its place's medallion. U-WC2-DEPTH: floats start WorldDepth.FrontCm off the wall; WallCm (its body's distance from the wall) is the stack's key.
 using System;
 using System.Collections.Generic;
 using Unity.Profiling;
@@ -27,7 +27,7 @@ namespace TileStories.Wall
 
     public sealed class WorldPiece : MonoBehaviour
     {
-        public const float LiftM = 0.01f;
+        public const float LiftM = WorldDepth.LiftCm / 100f;
         public const string TickName = "WorldPiece.Tick";
         private static readonly ProfilerMarker TickMarker = new(TickName);
         private static WorldPiece _open;
@@ -561,7 +561,7 @@ namespace TileStories.Wall
                 RestRect = null;
                 return _centre;
             }
-            _arrange1 = (float)(slot.DepthCm / 100.0);
+            _arrange1 = WorldDepth.FloatM(slot.DepthCm);
             var r = slot.Rect;
             var target = Under(cam, new Vector2((float)(r.L + r.W / 2), (float)(r.T + r.H / 2)), Depth + _arrange1);
             float seen = Bounds(cam, CornersAt(wall, target - wall.forward * (Depth + _arrange1), Item.SizeM * (_scale * _pose.Scale))).height;
@@ -1067,6 +1067,8 @@ namespace TileStories.Wall
         public float SeatDepth => Depth + _arrangeM;
 
         public Vector3 Seat(Transform wall) => _centre - wall.forward * SeatDepth;
+
+        public float WallCm => (LiftM + SeatDepth) * 100f;
 
         private static ScreenPoint Seen(Camera cam, Vector3 world)
         {

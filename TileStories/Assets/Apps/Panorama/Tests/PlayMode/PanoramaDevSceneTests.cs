@@ -1,4 +1,6 @@
-// The Panorama dev scene: each print with its markers, and the Castelo's media for real
+// The Panorama dev scene: its prints' markers and the Castelo's media.
+// The printed dev wall in the Editor (fake AR: the mock tracker, WallPrintsBackdrop's prints), the REAL Panorama data through the REAL WallSession.
+// Each print shows every place on it in view, its marker WorldDepth.MarkerCm in front of its point (U-WC2-DEPTH); the Castelo's records each open in Media and their files load from the Editor-only Resources folder; a print of each goes to TestEvidence/Panorama/.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -18,16 +20,11 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Panorama.Tests
 {
-    // The printed dev wall in the Editor (fake AR: the mock tracker, WallPrintsBackdrop's prints): the REAL Panorama data through the
-    // REAL WallSession. Each print shows every place that stands on it, at its face cm, in view; the Castelo's records each open in
-    // Media and their files load from the Editor-only Resources folder by the wall's media path. A print of each goes to
-    // TestEvidence/Panorama/.
     [Category("Panorama")]
     public class PanoramaDevSceneTests
     {
         private const string ScenePath = FrameworkPaths.Apps + "/Panorama/Dev/PanoramaDevScene.unity";
         private const string Castelo = "castelo_de_sao_jorge";
-        // - a marker stands at its place's own point (float positions through two transforms)
         private const float SpotToleranceM = 0.001f;
 
         private WallSession _session;
@@ -53,7 +50,16 @@ namespace TileStories.Panorama.Tests
             Assert.IsNotNull(_backdrop.Root, "the backdrop built");
         }
 
-        // Check, per print, that each place on it has its marker at its own point, inside the camera's view, and print it
+        [UnityOneTimeTearDown]
+        public IEnumerator UnloadTheScene()
+        {
+            SelectionEventBus.ResetState();
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            SceneManager.SetActiveScene(SceneManager.CreateScene("AfterPanoramaDevSceneTests"));
+            if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
+            yield return null;
+        }
+
         [UnityTest]
         public IEnumerator EachPrint_ShowsItsPlacesMarkers_AtTheirFaceCm_InView([Values("print_v1_c", "print_v2_a", "print_v2_b")] string faceId)
         {
@@ -69,8 +75,8 @@ namespace TileStories.Panorama.Tests
             {
                 var marker = _session.SpawnedMarkers.FirstOrDefault(m => m != null && m.GetComponentInParent<POIAnchor>()?.Data?.id == poi.id);
                 Assert.IsNotNull(marker, poi.id + " has a marker");
-                Vector3 expected = root.TransformPoint(new Vector3(poi.position.x, poi.position.y, 0f));
-                Assert.Less(Vector3.Distance(expected, marker.transform.position), SpotToleranceM, poi.id + " at its place's point");
+                Vector3 expected = root.TransformPoint(WorldDepth.Lifted(new Vector3(poi.position.x, poi.position.y, 0f), true));
+                Assert.Less(Vector3.Distance(expected, marker.transform.position), SpotToleranceM, poi.id + " at its place's point, MarkerCm in front");
                 Vector3 vp = cam.WorldToViewportPoint(marker.transform.position);
                 Assert.That(vp.z, Is.GreaterThan(0f), poi.id + " in front of the camera");
                 Assert.That(vp.x, Is.InRange(0f, 1f), poi.id + " inside the view");
@@ -79,7 +85,6 @@ namespace TileStories.Panorama.Tests
             yield return Print(faceId);
         }
 
-        // Check every Castelo record opens in Media at its item, and every file it names loads by the wall's media path
         [UnityTest]
         public IEnumerator TheCastelo_OpensEveryMediaKind_AndEachFileLoadsFromItsEditorResources()
         {

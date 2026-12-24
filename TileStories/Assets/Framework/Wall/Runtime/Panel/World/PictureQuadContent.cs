@@ -123,7 +123,7 @@ namespace TileStories.Wall
             if (ShadowBody.activeSelf != on) ShadowBody.SetActive(on);
             if (!on) return;
             var s = wall.lossyScale;
-            ShadowBody.transform.SetPositionAndRotation(foot - wall.forward * (WorldPiece.LiftM / 2f), flat);
+            ShadowBody.transform.SetPositionAndRotation(foot + WorldDepth.Off(wall.forward, WorldDepth.LiftCm / 2f), flat);
             ShadowBody.transform.localScale = new Vector3(SizeM.x * ShadowScale / Mathf.Max(1e-6f, s.x), SizeM.y * ShadowScale / Mathf.Max(1e-6f, s.y), 1f);
             var c = shadow;
             c.a /= ShadowScale * ShadowScale;

@@ -19,13 +19,14 @@ namespace TileStories.Data
         public float pinch_max = Empty;
         public string hide = "";
         public float line_cm = Empty;
+        public float lift_cm = Empty;
         public float guide_squeeze_m = Empty;
         public float guide_burst_m = Empty;
 
         public static bool IsSet(float v) => v >= 0f;
         public static bool IsSet(string v) => !string.IsNullOrEmpty(v);
 
-        public bool IsEmpty => !IsSet(turn_mode) && !IsSet(turn_cap) && !IsSet(size_cm) && !IsSet(size_min) && !IsSet(size_max) && !IsSet(size_open_cm) && !IsSet(follow) && !IsSet(pinch_max) && !IsSet(hide) && !IsSet(line_cm)
+        public bool IsEmpty => !IsSet(turn_mode) && !IsSet(turn_cap) && !IsSet(size_cm) && !IsSet(size_min) && !IsSet(size_max) && !IsSet(size_open_cm) && !IsSet(follow) && !IsSet(pinch_max) && !IsSet(hide) && !IsSet(line_cm) && !IsSet(lift_cm)
             && !IsSet(guide_squeeze_m) && !IsSet(guide_burst_m);
     }
 

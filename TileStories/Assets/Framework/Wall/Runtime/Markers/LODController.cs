@@ -1,6 +1,6 @@
 // The LOD pipeline: which markers show, cluster or shrink
 // Every distance is the real 3D distance from the camera to the marker's undisplaced position, over DistanceScale (the flat wall's zoom);
-// it is the only writer of density state, and runs bands, crowding, clusters and displacement each cycle.
+// it is the only writer of density state, and runs bands, crowding, clusters and displacement each cycle; a cluster's canvas sorts at its centroid's distance from the wall (WorldStackRule.Mark).
 using System.Collections.Generic;
 using UnityEngine;
 using TileStories.Data;
@@ -507,6 +507,7 @@ namespace TileStories.Wall
                 if (isNew) view.Initialize(memberViews, iconLibrary, _settings);
                 else view.Refresh(memberViews, iconLibrary, _settings);
                 view.PositionAt(centroid, spawnRoot);
+                if (view.TryGetComponent(out Canvas clusterCanvas)) clusterCanvas.sortingOrder = WorldStackRule.Mark(WorldDepth.Cm(centroid, spawnRoot.position, spawnRoot.forward));
 
                 float bandDistance = ClusterGrouping.RepresentativeDistance(group, _settings.cluster_band_source, centroidEff);
                 LodBand committedBand;
