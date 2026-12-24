@@ -55,8 +55,9 @@ Checks (each a section in the output):
                         Mirrored by TsDividerTests.NoSeparatorIsDrawnOutsideTheKit
   18 world order by hand  U-WORLD-LAYERS-0 (24 Dec), 18-19 over every C# file of Assets/Framework and Assets/Apps but tests, Editor and
                         generated code (runtime, Dev demos, DevTools), comments and strings blanked: a sortingOrder / SortingOrder / HaloOrder /
-                        CoreOrder write outside WorldStackRule whose value is no band or call of it (a sum, an alias, a number: red), any
-                        renderQueue or sorting layer write. Allowed lines read from WorldStackGuardTests.Allowed (its Wall/Runtime scan, widened)
+                        CoreOrder write outside the owners (WorldStackRule, WorldLayers, ScreenStack: red, even of a band); a const alias
+                        only when it is exactly a band or one balanced call of WorldStackRule / ScreenStack (a sum: red); any renderQueue or
+                        sorting layer write. The only exceptions: this baseline's §18 lines (WorldStackGuardTests reads them)
   19 world depth by hand  an offset along the wall's normal (x.forward *, * x.forward, x.Normal *, normal *, localPosition.z =; a turned
                         Vector3.forward is no normal) outside WorldDepth and the owners and allowed files of WorldDepthGuardTests; screen UI
                         (the kit's Ui/) has no wall and is exempt
@@ -827,6 +828,12 @@ OWNER_RULES = (
               "what goes on the wall or in the world goes through the world container (PlaceWorldGroup, group.Lay, PagePlace.World)",
               ("UIDocument", "worldSpaceSizeMode", "osition", "Project", "WorldTo"),
               scope=lambda p, code: _world_scope(p, code) or WORLD_ALWAYS.search(code) is not None),
+    OwnerRule("14 world by hand", "screen root by hand",
+              r"(?<=\.)ScreenRoot\s*\(",
+              # the world's screen rows have one door (WorldLayers.Root: the world's screen layer, or Screen UI for Azu; U-WORLD-LAYERS-1)
+              ("Assets/Framework/Wall/Runtime/Panel/World/WorldLayer.cs", "Assets/Framework/Wall/Runtime/Panel/World/WorldLayers.cs"),
+              "a world drawer's screen host is WorldLayers.Root(layer, WorldLayerId.WorldScreen) (under the screen UI) or its declared Screen UI row",
+              ("ScreenRoot",)),
     OwnerRule("21 helper by hand", "helper by hand",
               r"\bnew\s+(?:EdgeIndicatorView|TsComet|TsShowFrame)\s*[({]|\b(?:EdgeIndicatorView|TsComet|TsShowFrame)\s+\w+\s*(?:\{[^{}]*\}\s*)?=\s*new\s*[({]",
               # the kit builds them: Helpers (Ui/Components/Helpers) and the kit parts that hold one (TsPointLayer, TsRoughFrame)
@@ -973,13 +980,32 @@ def check_icons(out, files, section):
 
 # ---------- 18-20: the world's draw order and depth by hand (U-WORLD-LAYERS-0) ----------
 WALL_RT = "Assets/Framework/Wall/Runtime"
-STACK_GUARD = PROJECT / "Assets/Framework/Wall/Tests/EditMode/WorldStackGuardTests.cs"
 DEPTH_GUARD = PROJECT / "Assets/Framework/Wall/Tests/EditMode/WorldDepthGuardTests.cs"
-STACK_OWNER = WALL_RT + "/Rules/World/WorldStackRule.cs"
+STACK_OWNERS = (WALL_RT + "/Rules/World/WorldStackRule.cs", WALL_RT + "/Panel/World/WorldLayers.cs", "Assets/Framework/Services/Runtime/Ui/Screens/ScreenStack.cs")
 # WorldStackGuardTests.Write, its lhs widened by nothing, its rhs never a lambda's arrow
-ORDER_WRITE = re.compile(r"(?P<lhs>[\w.]*\b(?:sortingOrder|SortingOrder|HaloOrder|CoreOrder))\s*(?P<op>[+\-*/]?=)(?![=>])\s*(?P<rhs>[^;]+);")
+ORDER_WRITE = re.compile(r"(?P<decl>\bconst\s+int\s+)?(?P<lhs>[\w.]*\b(?:sortingOrder|SortingOrder|HaloOrder|CoreOrder))\s*(?P<op>[+\-*/]?=)(?![=>])\s*(?P<rhs>[^;]+);")
 LAYER_WRITE = re.compile(r"[\w.]*\b(?:renderQueue|sortingLayerName|sortingLayerID|sortingLayer)\s*[+\-*/]?=(?![=>])")
-THROUGH_THE_RULE = re.compile(r"^WorldStackRule\.\w+(?:\([^;]*\))?$")
+RULE_HEAD = re.compile(r"^(?:WorldStackRule|ScreenStack)\.\w+")
+
+
+def through_the_rule(rhs):
+    """A band or one balanced call of the rule, nothing after it (WorldStackGuardTests.ThroughTheRule)."""
+    m = RULE_HEAD.match(rhs)
+    if not m:
+        return False
+    rest = rhs[m.end():].strip()
+    if not rest:
+        return True
+    if rest[0] != "(":
+        return False
+    depth = 0
+    for i, ch in enumerate(rest):
+        depth += ch == "("
+        if ch == ")":
+            depth -= 1
+            if depth == 0:
+                return i == len(rest) - 1
+    return False
 # WorldDepthGuardTests.Normal (a turned axis, Vector3.forward, is no normal) + the other spellings of the wall's normal
 DEPTH_WRITE = re.compile(r"(?<![\w.])(?!Vector3\.)[A-Za-z_][\w.]*\.forward\s*\*|\*\s*(?!Vector3\.)[A-Za-z_][\w.]*\.forward\b"
                          r"|(?<![\w.])(?:[A-Za-z_][\w.]*\.)?\w*[Nn]ormal\s*\*|\*\s*(?:[A-Za-z_][\w.]*\.)?\w*[Nn]ormal\b"
@@ -1011,15 +1037,15 @@ def guard_owners(text):
     return [root + p for p in re.findall(r'Root\s*\+\s*"([^"]+)"', body)]
 
 
-def order_hits(p, text, allowed):
+def order_hits(p, text):
     """{normalised write: [lines]} of the draw orders a file writes by hand (WorldStackGuardTests.Strays, every root)."""
-    if p == STACK_OWNER or not any(n in text for n in ("ortingOrder", "HaloOrder", "CoreOrder", "renderQueue", "sortingLayer")):
+    if p in STACK_OWNERS or not any(n in text for n in ("ortingOrder", "HaloOrder", "CoreOrder", "renderQueue", "sortingLayer")):
         return {}
-    code, ok, out = blanked(text), allowed.get(p, []), {}
+    code, out = blanked(text), {}
     for m in ORDER_WRITE.finditer(code):
         rhs = re.sub(r"\s+", " ", m.group("rhs").strip())
         line = re.sub(r"\s+", " ", m.group("lhs") + " = " + rhs)
-        if m.group("op") == "=" and THROUGH_THE_RULE.match(rhs) or line in ok:
+        if m.group("decl") and m.group("op") == "=" and through_the_rule(rhs):
             continue
         out.setdefault(line, []).append(code.count("\n", 0, m.start()) + 1)
     for m in LAYER_WRITE.finditer(code):
@@ -1038,13 +1064,12 @@ def depth_hits(p, text, owners):
 
 
 def check_world_order(lint, out, files=None):
-    """18: a sortingOrder (or Sorting/Halo/Core Order) written outside WorldStackRule whose value is not one of its bands or calls,
-    or any renderQueue / sorting layer write; WorldStackGuardTests' allowed lines stay allowed."""
+    """18: a sortingOrder (or Sorting/Halo/Core Order) written outside the owners (a const alias only as one band or balanced call of
+    the rule), or any renderQueue / sorting layer write; the baseline's §18 lines are the only exceptions."""
     files = files if files is not None else world_files(lint)
-    allowed = guard_paths(STACK_GUARD.read_text(encoding="utf-8"), "Allowed")
     for p, text in files:
-        for line, at in order_hits(p, text, allowed).items():
-            out.append(f"{p}:{at[0]}: {line} x{len(at)}: a draw order of its own; world: a band or call of WorldStackRule; screen documents: ScreenStack (U-WORLD-LAYERS-1); _app-tab 4b",
+        for line, at in order_hits(p, text).items():
+            out.append(f"{p}:{at[0]}: {line} x{len(at)}: a draw order of its own; world: WorldLayers.Seat; screen documents: ScreenStack.Seat (U-WORLD-LAYERS-1); _app-tab 4b",
                        key=owner_key(p, line, len(at), "world order by hand"))
     return len(files)
 
@@ -1062,12 +1087,37 @@ def check_world_depth(lint, out, files=None):
     return len(files)
 
 
+_SEATERS = {}
+
+
+def seats_its_line(text):
+    """True when code (comments and strings blanked) seats a LineRenderer it names through the door: WorldLayers.Seat(<that renderer>."""
+    code = blanked(text)
+    names = set(re.findall(r"\bLineRenderer\s+(\w+)", code)) | set(re.findall(r"(\w+)\s*=\s*[\w.]*GetComponent(?:InChildren)?<LineRenderer>", code))
+    return any(re.search(r"\bWorldLayers\.Seat\(\s*" + re.escape(n) + r"\b", code) for n in names)
+
+
+def seats(guid):
+    """True when the C# script of this guid seats its own LineRenderer through the door (seats_its_line; U-WORLD-LAYERS-1)."""
+    if not _SEATERS:
+        for meta in (PROJECT / "Assets/Framework").rglob("*.cs.meta"):
+            g = re.search(r"^guid: (\w+)", meta.read_text(encoding="utf-8", errors="replace"), re.M)
+            if g:
+                _SEATERS[g.group(1)] = seats_its_line(meta.with_suffix("").read_text(encoding="utf-8", errors="replace"))
+    return _SEATERS.get(guid, False)
+
+
 def asset_hits(text):
     """{what: count} of the orders a scene or prefab saves: a non-zero sorting order or layer (also as a prefab override), a LineRenderer
-    (the lines' order is WorldLineView's, set in code)."""
+    (the lines' order is code's) unless a script on its GameObject seats it (WorldLayers.Seat)."""
     heads = list(ASSET_DOC.finditer(text))
     docs = [(m.group(1), m.group(2), text[m.end():n.start() if n else len(text)]) for m, n in zip(heads, heads[1:] + [None])]
     names = {fid: (re.search(r"^  m_Name: ?(.*)$", body, re.M) or [None, ""])[1].strip() for cls, fid, body in docs if cls == "1"}
+    seated = set()
+    for cls, fid, body in docs:
+        go, script = re.search(r"^  m_GameObject: \{fileID: (-?\d+)", body, re.M), re.search(r"^  m_Script: \{fileID: -?\d+, guid: (\w+)", body, re.M)
+        if cls == "114" and go and script and seats(script.group(1)):
+            seated.add(go.group(1))
     out = {}
 
     def add(what):
@@ -1084,7 +1134,7 @@ def asset_hits(text):
         for prop, v in re.findall(r"propertyPath: (m_SortingOrder|m_SortingLayerID|m_SortingLayer)\s*\n\s*value: (-?\d+)", body):
             if int(v) != 0:
                 add(f"{name} override {prop} {v}")
-        if cls == LINE_RENDERER:
+        if cls == LINE_RENDERER and not (go and go.group(1) in seated):
             add(f"{name} LineRenderer saved")
     return out
 

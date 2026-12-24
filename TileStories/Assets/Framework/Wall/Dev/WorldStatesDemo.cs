@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: floats from the other places' photos laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case): the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again. U-WC2-MARK: no state hides the wall's markers; they draw under the pieces (WorldStackRule) and the place's own one shows as a tab at its piece's edge. U-WC2-DEPTH: Layers (1.2.8 › World layers ▶, LayerViews: Front, 45°): the place's own snapped + 3 floats, the newest pushed back to PushedCm (PushBack) once they settle; prints on the Panorama wall.
+// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: floats from the other places' photos laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case): the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again. U-WC2-MARK: no state hides the wall's markers; they draw under the pieces (WorldStackRule) and the place's own one shows as a tab at its piece's edge. U-WC2-DEPTH: Layers (1.2.8 › World layers ▶, LayerViews: Front, 45°): the place's own snapped + 3 floats, the newest pushed back to PushedCm (PushBack) once they settle, and the reserved rows' placeholders (Reserve, seated through WorldLayers, each over what it must read against: Surface flat under the snapped piece's corner, 3D helpers under the move arrows, Opaque 3D 20 cm off over a float's corner, or where the caller says; U-WORLD-LAYERS-1); prints on the Panorama wall.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -153,7 +153,7 @@ namespace TileStories.Wall
         {
             var layer = WorldLayer.Of(session);
             string place = PlaceOf(session, poiId);
-            var root = layer != null ? layer.ScreenRoot() : null;
+            var root = WorldLayers.Root(layer, WorldLayerId.ScreenUi);
             if (layer == null || place == null || root == null) return null;
             Reset(session);
             var p = Printing = new Printer { Group = layer.Place(place) };
@@ -253,7 +253,7 @@ namespace TileStories.Wall
             float width = widthM > 0f ? widthM : Vector3.Distance(spot[0], spot[1]) * scale;
             float d = DemoViewRule.Distance(width, (float)StandingRule.Hfov(cam.fieldOfView, cam.aspect));
             mock.Place(DemoViewRule.Of(view, centre, wall.forward, wall.up, d, cam.fieldOfView, DemoViewRule.Raise, depthM));
-            var seat = centre - wall.forward * depthM;
+            var seat = WorldLayers.Place(wall, centre, depthM * 100f);
             MockLocalizationProvider.OrbitTarget = () => seat;
 #endif
         }
@@ -376,7 +376,83 @@ namespace TileStories.Wall
         public const float PushedCm = 3f;
 
         public static void Layers(WallSession session, DemoView view, string poiId = null) =>
-            AtOnce(session, LayersCase, poiId, view, pieces => PushedBack = pieces.LastOrDefault(p => p != null && p.Item.World.verb == MediaWorldVerbs.Float));
+            AtOnce(session, LayersCase, poiId, view, pieces =>
+            {
+                PushedBack = pieces.LastOrDefault(p => p != null && p.Item.World.verb == MediaWorldVerbs.Float);
+                Reserve(session, poiId);
+            });
+
+        public static readonly List<Renderer> Placeholders = new();
+        public static readonly (WorldLayerId Id, float Cm, string Token)[] Reserved =
+        {
+            (WorldLayerId.Surface, 0f, "--ts-surf-category-3"), (WorldLayerId.Helpers3D, 12f, "--ts-surf-category-5"), (WorldLayerId.Opaque3D, 20f, "--ts-surf-category-1"),
+        };
+        public const float PlaceholderM = 0.12f;
+
+        public static void Reserve(WallSession session, string poiId = null, IReadOnlyDictionary<WorldLayerId, Vector3> at = null)
+        {
+            Unreserve();
+            var layer = WorldLayer.Of(session);
+            var root = session != null ? session.MarkerSpawnRoot : null;
+            string place = PlaceOf(session, poiId);
+            if (layer == null || root == null || place == null) return;
+            var spot = layer.Place(place).Spot(place, Vector2.one * (float)WorldItem.DefaultWidthM)?.Invoke();
+            var centre = spot != null ? (spot[0] + spot[1] + spot[2] + spot[3]) / 4f - root.up * (float)WorldItem.DefaultWidthM : root.position;
+            ThemeController.TryResolverFor(layer.WorldRoot(), out var theme);
+            int seen = session.SpawnedMarkers.FirstOrDefault(m => m != null)?.gameObject.layer ?? root.gameObject.layer;
+            for (int i = 0; i < Reserved.Length; i++)
+            {
+                var (id, cm, token) = Reserved[i];
+                var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                Object.Destroy(go.GetComponent<Collider>());
+                go.name = "reserved " + id;
+                go.layer = seen;
+                go.transform.SetParent(root, false);
+                var over = at != null && at.TryGetValue(id, out var given) ? given : Over(id, root) ?? centre + root.right * ((i - 1) * PlaceholderM * 1.5f);
+                go.transform.SetPositionAndRotation(WorldLayers.Place(root, WorldDepth.OnWall(over, root.position, root.forward), cm), root.rotation);
+                go.transform.localScale = Vector3.one * PlaceholderM / Mathf.Max(1e-4f, root.lossyScale.x);
+                var r = go.GetComponent<MeshRenderer>();
+                r.sharedMaterial = new Material(Shader.Find(id == WorldLayerId.Opaque3D ? "Universal Render Pipeline/Unlit" : "Sprites/Default"))
+                {
+                    color = theme != null && theme.TryColour(token, out var c) ? c : default,
+                };
+                WorldLayers.Seat(r, id, cm);
+                Placeholders.Add(r);
+            }
+        }
+
+        private static Vector3? Over(WorldLayerId id, Transform wall)
+        {
+            Renderer Drawn(WorldLayerId layer) => Object.FindObjectsByType<WorldLayerTag>(FindObjectsSortMode.InstanceID)
+                .Where(t => t.Layer == layer && !t.OfRenderer.Under && t.TryGetComponent(out Renderer r) && r.enabled && r.gameObject.activeInHierarchy)
+                .Select(t => t.GetComponent<Renderer>()).FirstOrDefault();
+            var target = id switch
+            {
+                WorldLayerId.Surface => Drawn(WorldLayerId.LaidPiece),
+                WorldLayerId.Helpers3D => Drawn(WorldLayerId.PieceControls) ?? Drawn(WorldLayerId.FloatingPieces),
+                _ => Drawn(WorldLayerId.FloatingPieces),
+            };
+            if (target == null) return null;
+            var b = target.bounds;
+            float Half(Vector3 axis) => Mathf.Abs(b.extents.x * axis.x) + Mathf.Abs(b.extents.y * axis.y) + Mathf.Abs(b.extents.z * axis.z);
+            return id switch
+            {
+                WorldLayerId.Surface => b.center - wall.right * Half(wall.right) - wall.up * Half(wall.up),
+                WorldLayerId.Helpers3D => b.center,
+                _ => b.center + wall.right * Half(wall.right) + wall.up * Half(wall.up),
+            };
+        }
+
+        public static void Unreserve()
+        {
+            foreach (var r in Placeholders)
+                if (r != null)
+                {
+                    Object.Destroy(r.sharedMaterial);
+                    Object.Destroy(r.gameObject);
+                }
+            Placeholders.Clear();
+        }
 
         public static WorldPiece PushedBack { get; private set; }
 
@@ -389,7 +465,7 @@ namespace TileStories.Wall
 
         private static void OpenDock(WallSession session, WorldLayer layer, string place, float heightPct = 20f)
         {
-            var root = layer.ScreenRoot();
+            var root = WorldLayers.Root(layer, WorldLayerId.ScreenUi);
             if (root == null) return;
             DemoDock = new TsTextPanel("About", WallPanelDemo.Guide(session, place).Name, PrintWords[0]) { name = "demo-dock" };
             DemoDock.style.position = Position.Absolute;
@@ -514,9 +590,8 @@ namespace TileStories.Wall
             var wall = session != null ? session.MarkerSpawnRoot : null;
             var cam = Camera.main;
             if (wall == null) return null;
-            var normal = wall.forward.normalized;
-            if (cam != null && Vector3.Dot(cam.transform.position - wall.position, normal) < 0) normal = -normal;
-            return wall.position + wall.right.normalized * (float)along + normal * (float)back;
+            bool facing = cam != null && Vector3.Dot(cam.transform.position - wall.position, wall.forward) < 0;
+            return wall.position + wall.right.normalized * (float)along + WorldDepth.Off(wall.forward, (facing ? 1f : -1f) * (float)back * 100f);
         }
 
         public static Rect DockRect()
@@ -557,6 +632,7 @@ namespace TileStories.Wall
             AtOnceThumbnails.Clear();
             AtOncePieces.Clear();
             PushedBack = null;
+            Unreserve();
 #if UNITY_EDITOR
             MockLocalizationProvider.OrbitTarget = null;
 #endif

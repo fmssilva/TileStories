@@ -1,6 +1,6 @@
 // A laid picture on the wall: one mesh, its ghost, its shadow.
 // The piece's body (U-WC2-2; U-WC2-8h): a quad mesh on the Sprites/Default material (WorldLineView's; Cull Off, so its back shows mirrored), its size in metres, turned by the visitor's pose; cut at the wall plane (PieceTransformRule.Clip): the part in front whole, the part behind a ghost at PieceLook.Ghost with a dashed edge, the back seen from between faded the same; a soft shadow on the wall grows with depth (PieceTransformRule.ShadowScale). Made by group.Lay only.
-// WorldPiece hands it the look each frame (PieceLook, read from the kit's tokens there) and its place in the world's draw order (Stack: WorldStackRule, the shadow just under the body); the mesh rebuilds only when the cut, the side seen or the look change.
+// WorldPiece hands it the look each frame (PieceLook, read from the kit's tokens there) and its place in the world's draw order (Stack: WorldLayers.Seat, the shadow just under the body); the mesh rebuilds only when the cut, the side seen or the look change.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -68,16 +68,15 @@ namespace TileStories.Wall
             _shadowRenderer = ShadowBody.AddComponent<MeshRenderer>();
             _shadowRenderer.sharedMaterial = ShadowMaterial();
             ShadowBody.SetActive(false);
-            Stack(WorldStackRule.Body(true, 0));
+            Stack(WorldLayerId.LaidPiece, WorldDepth.SkinCm, 0);
             Size(sizeM);
             Build(new List<Vector3>(Unit), new List<Vector2>(UnitUv), new List<Vector3>(), new List<Vector2>(), new List<bool>(), false);
         }
 
-        public void Stack(int body)
+        public void Stack(WorldLayerId id, float cm, int rank)
         {
-            if (Renderer.sortingOrder == body && _shadowRenderer.sortingOrder == body - 1) return;
-            Renderer.sortingOrder = body;
-            _shadowRenderer.sortingOrder = body - 1;
+            WorldLayers.Seat(Renderer, id, cm, rank);
+            WorldLayers.Seat(_shadowRenderer, id, cm, rank, under: true);
         }
 
         public void Size(Vector2 sizeM)

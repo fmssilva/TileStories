@@ -337,7 +337,6 @@ namespace TileStories.Wall
 
         public const double BalloonBand = 0.79;
 
-        public const double LiftCm = 10;
         public const double LiftMaxCm = 12;
 
         public const double LandPt = 330;

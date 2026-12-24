@@ -129,7 +129,7 @@ namespace TileStories.Tests
                 if (marker != null) Assert.Less(lr.sortingOrder, marker.sortingOrder, "under the marker");
             }
             var n = Session.MarkerSpawnRoot.forward;
-            Assert.AreEqual(-WallPanelView.LiftCm / 100f, Vector3.Dot(v.transform.position - anchor.transform.position, n), 1e-3f, "the panel stands off the wall, nearer the camera");
+            Assert.AreEqual(-WorldDepth.PanelCm / 100f, Vector3.Dot(v.transform.position - anchor.transform.position, n), 1e-3f, "the panel stands off the wall, nearer the camera");
             yield return Print("wc_line_card");
 
             foreach (var zoom in new[] { 1f, 4f, 6f })

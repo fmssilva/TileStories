@@ -176,29 +176,35 @@ class BaselineTests(unittest.TestCase):
 
 
 class WorldLayersTests(unittest.TestCase):
-    """Sections 18-20 (U-WORLD-LAYERS-0): a draw order, a wall offset or a saved order planted outside the one owner is red; the owner,
-    a read through it, an allowed line and a turned axis are not."""
+    """Sections 18-20 (U-WORLD-LAYERS-0/1): a draw order written outside the owners, a wall offset or a saved order is red; the owners,
+    an exact alias of the rule, a turned axis and a line renderer its script really seats are not."""
     PLANT = "Assets/Framework/Games/Runtime/World/Planted.cs"
 
     def orders(self, p, code):
-        allowed = kit_lint.guard_paths(kit_lint.STACK_GUARD.read_text(encoding="utf-8"), "Allowed")
-        return sorted(kit_lint.order_hits(p, code, allowed))
+        return sorted(kit_lint.order_hits(p, code))
 
     def depths(self, p, code):
         text = kit_lint.DEPTH_GUARD.read_text(encoding="utf-8")
         return sorted(kit_lint.depth_hits(p, code, set(kit_lint.guard_owners(text)) | set(kit_lint.guard_paths(text, "Allowed"))))
 
-    def test_18_a_planted_order_is_red_a_band_a_call_a_comparison_and_an_allowed_line_are_not(self):
-        red = ("class P { void A() { r.sortingOrder = 7; c.sortingOrder = other.sortingOrder + 1; r.sortingOrder += WorldStackRule.Marks;"
-               " d.sortingOrder = OnTapHost.SortingOrder; m.renderQueue = 3000; r.sortingLayerName = \"Top\"; } }")
-        self.assertEqual(["c.sortingOrder = other.sortingOrder + 1", "d.sortingOrder = OnTapHost.SortingOrder", "m.renderQueue=",
-                          "r.sortingLayerName=", "r.sortingOrder = 7", "r.sortingOrder = WorldStackRule.Marks"], self.orders(self.PLANT, red))
-        green = ("class P { int SortingOrder => WorldStackRule.Panel; void A() { r.sortingOrder = WorldStackRule.Marks;"
-                 " x.sortingOrder = WorldStackRule.Body(true, rank); if (r.sortingOrder == 3 || r.sortingOrder >= 4) return; } // r.sortingOrder = 9;\n}")
+    def test_18_a_write_outside_the_owners_is_red_an_exact_alias_a_comparison_and_the_owners_are_not(self):
+        red = ("class P { const int A = WorldStackRule.Order(x) + Other(y); void A() { r.sortingOrder = 7; c.sortingOrder = other.sortingOrder + 1;"
+               " r.sortingOrder += WorldStackRule.Marks; d.sortingOrder = WorldStackRule.Panel; m.renderQueue = 3000; r.sortingLayerName = \"Top\"; } }")
+        self.assertEqual(["SortingOrder = WorldStackRule.Order(x) + Other(y)", "c.sortingOrder = other.sortingOrder + 1", "d.sortingOrder = WorldStackRule.Panel",
+                          "m.renderQueue=", "r.sortingLayerName=", "r.sortingOrder = 7", "r.sortingOrder = WorldStackRule.Marks"],
+                         self.orders(self.PLANT, red.replace("const int A", "const int SortingOrder")))
+        green = ("class P { public const int SortingOrder = WorldStackRule.Panel; const int O = WorldStackRule.Order(Id(a), 1);"
+                 " void A() { if (r.sortingOrder == 3 || r.sortingOrder >= 4) return; } // r.sortingOrder = 9;\n}")
         self.assertEqual([], self.orders(self.PLANT, green))
-        self.assertEqual(["lr.sortingOrder = order"], self.orders(self.PLANT, "class P { void A() { lr.sortingOrder = order; } }"))
-        self.assertEqual([], self.orders(kit_lint.WALL_RT + "/Lines/World/WorldLineView.cs", "class P { void A() { lr.sortingOrder = order; } }"))
-        self.assertEqual([], self.orders(kit_lint.STACK_OWNER, "class P { void A() { r.sortingOrder = 3; } }"))
+        for owner in kit_lint.STACK_OWNERS:
+            self.assertEqual([], self.orders(owner, "class P { void A() { r.sortingOrder = order; } }"))
+        self.assertTrue(kit_lint.through_the_rule("WorldStackRule.Order(Id(a), 1)"))
+        self.assertFalse(kit_lint.through_the_rule("WorldStackRule.Order(a) + WorldStackRule.Order(b)"))
+
+    def test_20_a_line_renderer_is_seated_only_by_a_real_seat_call_for_it(self):
+        self.assertTrue(kit_lint.seats_its_line("class M { void S() { if (TryGetComponent(out LineRenderer leader)) WorldLayers.Seat(leader, id); } }"))
+        self.assertFalse(kit_lint.seats_its_line("class M { LineRenderer leader; // WorldLayers.Seat(leader, id)\n}"))
+        self.assertFalse(kit_lint.seats_its_line("class M { LineRenderer leader; Renderer body; void S() { WorldLayers.Seat(body, id); } }"))
 
     def test_19_a_planted_wall_offset_is_red_worlddepth_the_owners_and_a_turned_axis_are_not(self):
         red = "class P { void A() { p = c - wall.forward * 0.05f;\n q = 0.02f * root.forward + c;\n v = a - fr.Normal * (Lift / 100f);\n w = n + normal * d;\n t.localPosition.z = 1; } }"

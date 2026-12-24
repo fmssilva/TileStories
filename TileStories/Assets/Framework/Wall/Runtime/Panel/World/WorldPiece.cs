@@ -157,11 +157,11 @@ namespace TileStories.Wall
             foreach (var m in layer.Session.SpawnedMarkers)
                 if (m != null) { seenLayer = m.gameObject.layer; break; }
             piece._body = new PictureQuadContent(go.transform, seenLayer, item.Picture, item.SizeM);
-            piece._view = new PlacingAidsView(layer.WorldRoot());
+            piece._view = new PlacingAidsView(WorldLayers.Root(layer, WorldLayerId.WorldScreen));
             piece._view.Commands.Fold(true);
             piece._view.Commands.Unfolded += piece.OpenBar;
             piece._view.Commands.Touched += piece.TouchBar;
-            piece._controls = new PieceControlsView(layer.WorldRoot(), piece.Close, piece.ResetPose, piece.ToggleGizmo);
+            piece._controls = new PieceControlsView(WorldLayers.Root(layer, WorldLayerId.WorldScreen), piece.Close, piece.ResetPose, piece.ToggleGizmo);
             piece._gizmo = new PieceGizmoView(go.transform, seenLayer);
             piece._controls.SizeStarted += piece.BeginTurn;
             piece._controls.SizeDragged += piece.SizeBy;
@@ -299,8 +299,8 @@ namespace TileStories.Wall
             var cam = Camera.main;
             if (cam == null || _layer == null || _layer.Session == null) return;
             var wall = _layer.Session.MarkerSpawnRoot;
-            if (!_view.Attached) _view.AttachTo(_layer.WorldRoot());
-            if (!_controls.Attached) _controls.AttachTo(_layer.WorldRoot());
+            if (!_view.Attached) _view.AttachTo(WorldLayers.Root(_layer, WorldLayerId.WorldScreen));
+            if (!_controls.Attached) _controls.AttachTo(WorldLayers.Root(_layer, WorldLayerId.WorldScreen));
             var frame = ScreenFrame.Of(cam);
             var area = FreeArea(frame);
             if (Returning)
@@ -901,7 +901,8 @@ namespace TileStories.Wall
             float Px(string token, float or) => theme != null && theme.TryPixels(token, out float v) ? v : or;
             float m(float pt) => pt / Mathf.Max(1e-3f, ptPerM);
             var look = new PieceLook(KitTheme.Number(GhostToken), Ink(LineRule.Dash), m(Px(DashToken, 8f)), m(Px(GapToken2, 4f)), m(Px(LineRule.DividerWidth, 2f)), Ink(LineRule.Shadow));
-            _body.Stack(_layer.StackOf(this));
+            var seat = _layer.StackOf(this);
+            _body.Stack(seat.Id, seat.Cm, seat.Rank);
             _body.Cut(wall, cam.transform.position, look);
             _body.Shade(wall, _centre, wall.rotation * Quaternion.AngleAxis(_pose.Twist, Vector3.forward), Returning || Flying ? 0f : SeatDepth, look.Shadow);
             bool motion = UiMotion.Plays(_controls.Host, MotionRule.Cue);

@@ -1,3 +1,6 @@
+// The development build's frame time line and its developer settings tap.
+// One small line in the top corner (average ms, fps, the window's worst frame), refreshed four times a second, on ScreenStack.Dev over every panel; a tap opens DevSettingsPanel.
+// It borrows the scene's own runtime PanelSettings (no asset), mounts again when a scene loads while unmounted; Secrets and Export are a test's own when set before Mount (else DeviceSecrets, the device's export); started on a device only (DeviceDevBoot).
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
@@ -5,29 +8,21 @@ using TileStories.Services;
 
 namespace TileStories.DevTools
 {
-    // The development build's on-screen frame time: one small line in the top corner (average ms, fps, the window's worst frame),
-    // refreshed four times a second, on top of every panel. A tap opens the developer settings (DevSettingsPanel). It mounts on the
-    // scene's own runtime panel (the PanelSettings the wall's UIDocuments use), so it adds no asset; a scene without a UIDocument
-    // shows nothing until the next scene has one. Started on a device only (DeviceDevBoot); tests mount it themselves.
     public class FrameTimeReadout : MonoBehaviour
     {
         private const int WindowFrames = 60;
         private const float RefreshSeconds = 0.25f;
-        private const int SortingOrder = 10000;
 
         private readonly FrameTimeWindow _window = new FrameTimeWindow(WindowFrames);
         private UIDocument _document;
         private float _sinceRefresh;
 
-        // The store the settings write the Ask key to (DeviceSecrets unless a test sets its own before Mount)
         public ISecretStore Secrets { get; set; }
-        // Where Export sessions hands the session files (the device's export unless a test sets its own before Mount)
         public ISessionExport Export { get; set; }
         public Label Label { get; private set; }
         public DevSettingsPanel Settings { get; private set; }
         public bool IsMounted => _document != null;
 
-        // Mount on the first loaded scene's panel, and again whenever a scene loads while unmounted
         private void Start()
         {
             SceneManager.sceneLoaded += OnSceneLoaded;
@@ -41,14 +36,12 @@ namespace TileStories.DevTools
             if (!IsMounted) TryMountOnScenePanel();
         }
 
-        // Borrow the PanelSettings of any UIDocument the scene has
         private void TryMountOnScenePanel()
         {
             var any = FindAnyObjectByType<UIDocument>();
             if (any != null && any.panelSettings != null) Mount(any.panelSettings);
         }
 
-        // Build the read-out and the settings on panelSettings, above every other document
         public void Mount(PanelSettings panelSettings)
         {
             if (IsMounted) return;
@@ -57,11 +50,11 @@ namespace TileStories.DevTools
             host.transform.SetParent(transform, false);
             _document = host.AddComponent<UIDocument>();
             _document.panelSettings = panelSettings;
-            _document.sortingOrder = SortingOrder;
+            ScreenStack.Seat(_document, ScreenStackId.Dev);
             host.SetActive(true);
 
             var root = _document.rootVisualElement;
-            root.pickingMode = PickingMode.Ignore;   // only the line and the panel take taps; the AR view keeps the rest
+            root.pickingMode = PickingMode.Ignore;
 
             Label = new Label(_window.Text()) { name = "dev-frame-time" };
             Label.style.position = Position.Absolute;
@@ -80,11 +73,9 @@ namespace TileStories.DevTools
             Settings.style.display = DisplayStyle.None;
             root.Add(Settings);
 
-            // - keep the line below the notch: the safe area's top inset, in panel units
             root.RegisterCallback<GeometryChangedEvent>(_ => PlaceBelowTheNotch(root));
         }
 
-        // Open or close the developer settings
         public void ToggleSettings()
         {
             if (Settings == null) return;

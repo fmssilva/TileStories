@@ -1,6 +1,6 @@
 // The world's depth has one owner: WorldDepth, and the order reads it.
 // Every offset along the wall's normal a runtime file of the wall writes is WorldDepth's, WorldPiece's seat or PieceTransformRule's, or on Allowed with its reason; WorldStackRule sorts by distance from the wall, bands only where depth ties or lies (U-WC2-DEPTH, §20g A).
-// 1.2.8 on the real window: Classes › Marker › In front of the wall (5 cm, empty = the level under, one Undo) and the read-only World layers with its ▶.
+// 1.2.8 on the real window: Classes › Marker and Classes › Wall panel › In front of the wall (5 / 10 cm, empty = the level under, one Undo) and the read-only World layers with its ▶ and its columns.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -101,12 +101,14 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheLayersTable_TwelveRows_DepthOnlyForPiecesAndMarks_OneOwner()
+        public void TheLayersTable_SeventeenTypedRows_DepthOnlyForPiecesAndMarks_OneOwner()
         {
-            Assert.AreEqual(12, WorldStackRule.Layers.Count);
+            Assert.AreEqual(17, WorldStackRule.Layers.Count);
+            CollectionAssert.AreEqual(System.Enum.GetValues(typeof(WorldLayerId)), WorldStackRule.Layers.Select(l => l.Id).ToArray(), "one row a layer id, in the id's order");
+            CollectionAssert.AreEquivalent(new[] { WorldLayerId.Helpers3D, WorldLayerId.Surface, WorldLayerId.Opaque3D }, WorldStackRule.Layers.Where(l => l.Reserved).Select(l => l.Id), "the reserved rows");
             CollectionAssert.AreEqual(new[] { "Floating pieces", "Laid piece (snapped)", "Markers, clusters, labels" },
                 WorldStackRule.Layers.Where(l => l.By == LayerBy.Depth).Select(l => l.Name).ToArray(), "by depth: the floats, the skin and the marks, front to back");
-            Assert.AreEqual(3, WorldStackRule.Layers.TakeWhile(l => l.By == LayerBy.Screen).Count(), "the screen first: always over the world");
+            Assert.AreEqual(5, WorldStackRule.Layers.TakeWhile(l => l.By == LayerBy.Screen).Count(), "the screen first: always over the world");
             StringAssert.Contains("In front of the wall", WorldStackRule.Layers.Single(l => l.Name.StartsWith("Markers")).Row, "the marks' number lives in its class row");
         }
 
@@ -128,6 +130,7 @@ namespace TileStories.Editor.Tests
 
         private const string Node = "app.design-system.in-the-world", Part = "ap:world", WallNode = "global.orientation-lod-zoom-displacement", WallPart = "g:world";
         private const string AppMarkerRow = WorldRows.AppPrefix + "class-marker", WallMarkerRow = WorldRows.WallPrefix + "class-marker";
+        private const string AppPanelRow = WorldRows.AppPrefix + "class-panel", WallPanelRow = WorldRows.WallPrefix + "class-panel";
         private IEditorPartHost Host => (IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(_window.Editor);
         private readonly List<(string id, string family, string label, string help, string value)> _drawn = new();
         private PoiEditorWindowHost _window;
@@ -150,6 +153,8 @@ namespace TileStories.Editor.Tests
             Inherit.PickForTest = null;
             SessionState.EraseBool("TileStories.WorldRows." + AppMarkerRow);
             SessionState.EraseBool("TileStories.WorldRows." + WallMarkerRow);
+            SessionState.EraseBool("TileStories.WorldRows." + AppPanelRow);
+            SessionState.EraseBool("TileStories.WorldRows." + WallPanelRow);
             EditorPartContext.SetOpen(Part, null, false);
             EditorPartContext.SetOpen(WallPart, null, false);
             OutlineFolds.ForgetNode(Node);
@@ -158,12 +163,12 @@ namespace TileStories.Editor.Tests
             _window = null;
         }
 
-        private IEnumerator Open(bool wall)
+        private IEnumerator Open(bool wall, bool panel = false)
         {
             _window = new PoiEditorWindowHost(TestWall.Load(), "_showGlobalMarker");
             EditorPartContext.SetOpen(wall ? WallPart : Part, null, true);
             OutlineFolds.SetNodeOpen(wall ? WallNode : Node, true);
-            SessionState.SetBool("TileStories.WorldRows." + (wall ? WallMarkerRow : AppMarkerRow), true);
+            SessionState.SetBool("TileStories.WorldRows." + (panel ? wall ? WallPanelRow : AppPanelRow : wall ? WallMarkerRow : AppMarkerRow), true);
             _window.SetWindowField("_selectedTab", wall ? "global" : "app");
             yield return Repaint();
         }
@@ -219,6 +224,34 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
+        public IEnumerator Panel_InFrontOfTheWall_TypedOnTheAppTab_OneUndo_TheRuntimeReadsIt_ResetEmpty()
+        {
+            yield return Open(false, panel: true);
+            Assert.IsFalse(WorldCell.IsSet(Host.Record(WallRegistrations.AppWorld).classes.panel.lift_cm), "precondition: the app ships the framework's 10 cm");
+            Assert.AreEqual(WorldDepth.PanelCm, WorldClassResolver.PanelCmOf(Host.Record(WallRegistrations.World), Host.Record(WallRegistrations.AppWorld)), "empty: 10 cm");
+            int undo = _window.UndoStepsLeft;
+            Pick(WorldRows.PanelLiftName, "14");
+            Assert.AreEqual(14f, Host.Record(WallRegistrations.AppWorld).classes.panel.lift_cm, 1e-6, "app/world.json › classes.panel.lift_cm");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+            Assert.AreEqual(14f, WorldClassResolver.PanelCmOf(Host.Record(WallRegistrations.World), Host.Record(WallRegistrations.AppWorld)), "the runtime reads it");
+            Assert.IsFalse(WorldCell.IsSet(Host.Record(WallRegistrations.AppWorld).classes.marker.lift_cm), "the marker's cell untouched");
+            Pick(WorldRows.PanelLiftName, "reset");
+            Assert.IsFalse(WorldCell.IsSet(Host.Record(WallRegistrations.AppWorld).classes.panel.lift_cm), "reset: empty again, 10 cm");
+        }
+
+        [UnityTest]
+        public IEnumerator Panel_InFrontOfTheWall_OnThe25_InheritsTheApps_ItsOwnWins()
+        {
+            yield return Open(true, panel: true);
+            Host.Record(WallRegistrations.AppWorld).classes.panel.lift_cm = 12f;
+            yield return Repaint();
+            Assert.AreEqual(12f, WorldClassResolver.PanelCmOf(Host.Record(WallRegistrations.World), Host.Record(WallRegistrations.AppWorld)), "empty: the App tab's");
+            Pick(WorldRows.PanelLiftName, "6");
+            Assert.AreEqual(6f, Host.Record(WallRegistrations.World).classes.panel.lift_cm, 1e-6, "world.json › classes.panel.lift_cm");
+            Assert.AreEqual(6f, WorldClassResolver.PanelCmOf(Host.Record(WallRegistrations.World), Host.Record(WallRegistrations.AppWorld)), "the wall wins");
+        }
+
+        [UnityTest]
         public IEnumerator WorldLayers_ReadOnly_EveryLayerFrontToBack_ThePlayGreyedUntilPlay_ThenItsSteps()
         {
             yield return Open(false);
@@ -226,7 +259,13 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(WorldRows.PlayFirst, row.value, "out of Play: Press Play first");
             Assert.AreEqual("passive", _drawn.First(d => d.id == WorldRows.LayersRow).family, "the row itself is read only");
             foreach (var l in WorldStackRule.Layers)
+            {
                 StringAssert.Contains(l.Who, WorldRows.LayerLine(l), l.Name + ": its line names who draws it, from the rule");
+                if (l.Setting != "") StringAssert.Contains("hidden by: " + l.Setting, WorldRows.LayerLine(l), l.Name + ": what hides it");
+                if (l.LostWall != "") StringAssert.Contains("lost wall: " + l.LostWall, WorldRows.LayerLine(l), l.Name + ": the lost wall");
+                if (l.GivesWay != "") StringAssert.Contains("gives way: " + l.GivesWay, WorldRows.LayerLine(l), l.Name + ": who gives way");
+                if (l.Reserved) StringAssert.Contains("(reserved)", WorldRows.LayerLine(l), l.Name);
+            }
             var steps = new List<int>();
             WorldRows.LayersForTest = i => { steps.Add(i); return true; };
             Press(WorldRows.LayersRow);

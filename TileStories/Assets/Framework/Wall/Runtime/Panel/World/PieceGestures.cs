@@ -186,7 +186,7 @@ namespace TileStories.Wall
 
         private string Path(VisualElement e)
         {
-            var world = _layer.WorldRoot();
+            var world = WorldLayers.Root(_layer, WorldLayerId.WorldScreen);
             string path = "";
             for (int i = 0; e != null && i < 8; e = e.parent, i++) path += (e == world ? "[world]" : e.name + ":" + e.GetType().Name + (e.visible ? "" : "(hidden)")) + "<";
             return path;
@@ -212,7 +212,7 @@ namespace TileStories.Wall
 
         private bool Within(VisualElement picked, string name)
         {
-            var world = _layer.WorldRoot();
+            var world = WorldLayers.Root(_layer, WorldLayerId.WorldScreen);
             for (var e = picked; e != null && e != world; e = e.parent)
                 if (e.name == name) return world != null && world.Contains(picked);
             return false;
@@ -220,7 +220,7 @@ namespace TileStories.Wall
 
         private bool ScreenOwns(VisualElement picked)
         {
-            var world = _layer.WorldRoot();
+            var world = WorldLayers.Root(_layer, WorldLayerId.WorldScreen);
             if (picked == null) return false;
             if (world == null || picked != world && !world.Contains(picked)) return true;
             bool button = false;

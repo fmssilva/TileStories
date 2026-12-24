@@ -116,7 +116,7 @@ namespace TileStories.Wall
         private bool Ensure()
         {
             if (_host != null && _host.panel != null) return true;
-            var root = _layer.ScreenRoot();
+            var root = WorldLayers.Root(_layer, WorldLayerId.WorldScreen);
             if (root == null) return false;
             _frame?.Dispose();
             _indicator?.Dispose();

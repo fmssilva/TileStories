@@ -1,4 +1,6 @@
 // Tests for OnTapComposeRule against the Lab's composer digest
+// The resolver over every pickable combination on every recipe (no declared need broken, the body never changed, never a silent change, the Lab's answers by FNV-1a digest), recipes round-trip, fallback warnings, greyed options, cascades and cells, on the Lab's registries (LabComposeExpected).
+// Each style's default recipe is data on the shipped theme's style option; the declarations match the Lab's (the lift: WorldDepth.PanelCm).
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -9,10 +11,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // On tap's composer (src/world/on-tap-compose.js, rounds L2b, L3b-L3e): test15n [compose]'s resolver over every pickable combination on
-    // every recipe (no declared need broken, the body never changed, never a silent change, the Lab's own answers by digest), [recipes]
-    // (each round-trips), [fallback] (the named warnings), the greyed options (tapOptionWhy), the cascades (tapCascade) and the cells, on the
-    // Lab's registries (LabComposeExpected, generated from the committed Lab)
     [Category("Wall")]
     public class WallOnTapComposeRuleTests
     {
@@ -59,7 +57,7 @@ namespace TileStories.Editor.Tests
             {
                 ["halo_pt"] = OnTapDecl.HaloPt, ["ring_pt"] = OnTapDecl.RingPt, ["balloon_band"] = OnTapDecl.BalloonBand,
                 ["idle_max_pt"] = OnTapDecl.IdleMaxPt, ["idle_max_deg"] = OnTapDecl.IdleMaxDeg, ["idle_hold_s"] = OnTapDecl.IdleHoldS,
-                ["lift_cm"] = OnTapDecl.LiftCm, ["lift_max_cm"] = OnTapDecl.LiftMaxCm, ["land_pt"] = OnTapDecl.LandPt,
+                ["lift_cm"] = WorldDepth.PanelCm, ["lift_max_cm"] = OnTapDecl.LiftMaxCm, ["land_pt"] = OnTapDecl.LandPt,
                 ["layer_k.pic"] = OnTapDecl.LayerK.Pic, ["layer_k.words"] = OnTapDecl.LayerK.Words, ["layer_k.btns"] = OnTapDecl.LayerK.Btns,
                 ["scrim.min"] = OnTapDecl.Scrim.Min, ["scrim.max"] = OnTapDecl.Scrim.Max, ["scrim.step"] = OnTapDecl.Scrim.Step, ["scrim.target"] = OnTapDecl.Scrim.Target,
                 ["ramp.paper_lum"] = OnTapDecl.Ramp.PaperLum, ["ramp.deep_lum"] = OnTapDecl.Ramp.DeepLum, ["ramp.start"] = OnTapDecl.Ramp.Start, ["ramp.foot"] = OnTapDecl.Ramp.Foot,
@@ -132,7 +130,6 @@ namespace TileStories.Editor.Tests
                     }
                     foreach (var w in p.Warnings) warnCount[w.Text] = (warnCount.TryGetValue(w.Text, out var c) ? c : 0) + 1;
                     foreach (var u in p.Unused) unusedCount[u] = (unusedCount.TryGetValue(u, out var c) ? c : 0) + 1;
-                    // - the plan's line hashed as it is read (the Lab's FNV-1a over "recipe|width|roles|parts|warnings|unused\n"), no string built
                     h = Fnv(Fnv(Fnv(Fnv(Fnv(Fnv(h, r.Key), '|'), widthText), '|'), rolesText), '|');
                     for (int i = 0; i < OnTapComposeRule.Order.Count; i++)
                     {
@@ -163,7 +160,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(LabComposeExpected.ComboDigest, h, "every plan, warning and unused part as the Lab's own tapComposeResolve");
         }
 
-        // FNV-1a over UTF-16 code units, as the Lab's digest
         private static uint Fnv(uint h, char ch) => unchecked((h ^ ch) * 16777619);
 
         private static uint Fnv(uint h, string s)
@@ -300,7 +296,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("any(layers!single|picture=piece)", TapNeed.AnyOf("w", TapNeed.PartNot("layers", null, "single"), TapNeed.PartIn("picture", null, "piece")).ToString());
         }
 
-        // Each style's default recipe is data on the shipped theme's style option (round L3b: Premium opens Fan-out), as the Lab decided
         [Test]
         public void EachStylesRecipe_IsDataOnTheThemesStyleOption_AsTheLabDecided()
         {

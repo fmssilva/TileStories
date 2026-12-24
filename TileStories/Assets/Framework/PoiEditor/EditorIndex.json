@@ -8074,9 +8074,9 @@
          "status": "decided",
          "part": "ap:world",
          "source": "WorldStackRule",
-         "help": "What draws over what, front to back: screen (system notices, screen UI, the world's screen layer) always over the world; bands where depth ties or lies (piece controls, the wall panel, the held piece, lines, the ghost, the wall photo); the rest by its real distance from the wall (floating pieces, a snapped piece as the wall's skin at 5.5 cm, markers). One owner in code, WorldStackRule; a client never sets an order (WorldStackGuardTests). The two numbers you change live in their own rows: Classes › Marker › In front of the wall, At once › In front by.",
+         "help": "What draws over what, front to back, one line a layer with what hides it, what it does when the wall is lost and who gives way: screen (dev overlays, system notices, pages, screen UI, the world's screen layer) always over the world; bands where depth ties or lies (piece controls, 3D helpers, the wall panel, the held piece, lines, the ghost, the wall photo); the surface flush on the wall in a fixed inner order; the rest by its real distance from the wall (floating pieces, a snapped piece as the wall's skin at 5.5 cm, markers with their leader lines); opaque 3D by the depth buffer. Reserved layers (3D helpers, surface, opaque 3D) have no client yet: the ▶ shows a placeholder for each. One door in code, WorldLayers.Seat over WorldStackRule; a client never sets an order (WorldStackGuardTests, the census WorldLayerCensusTests). The numbers you change live in their own rows: Classes › Marker and Classes › Wall panel › In front of the wall, At once › In front by.",
          "block": "M3",
-         "mark": "new (round U-WC2-DEPTH)"
+         "mark": "changed (round U-WORLD-LAYERS-1)"
         },
         {
          "id": "app.design-system.in-the-world.class-panel",
@@ -8085,7 +8085,7 @@
          "status": "decided",
          "data": "D.app.world.classes.panel",
          "part": "ap:world",
-         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Opens at (cm on the screen) · Follows walking (%) · Pinch, at most (% of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: On tap, the card on the wall: turns toward the camera up to 30°, opens at 6 cm on the screen, follows walking 50 %, 20-60 % of the short side, pinch up to 90 %, hides, line 60 cm.",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Opens at (cm on the screen) · Follows walking (%) · Pinch, at most (% of the short side) · Under an open control · Line, at most (Wall panel, 3D object) · In front of the wall (cm; On tap stops at 12). Empty: the framework's (WorldClasses). Framework: On tap, the card on the wall: turns toward the camera up to 30°, opens at 6 cm on the screen, follows walking 50 %, 20-60 % of the short side, pinch up to 90 %, hides, line 60 cm, 10 cm in front of the wall.",
          "block": "M3",
          "mark": "new (round WC-L1)"
         },
@@ -13868,7 +13868,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.panel",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Opens at (cm on the screen) · Follows walking (%) · Pinch, at most (% of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: On tap, the card on the wall: turns toward the camera up to 30°, opens at 6 cm on the screen, follows walking 50 %, 20-60 % of the short side, pinch up to 90 %, hides, line 60 cm.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Opens at (cm on the screen) · Follows walking (%) · Pinch, at most (% of the short side) · Under an open control · Line, at most (Wall panel, 3D object) · In front of the wall (cm; On tap stops at 12). Empty: the App tab's (1.2.8). Framework: On tap, the card on the wall: turns toward the camera up to 30°, opens at 6 cm on the screen, follows walking 50 %, 20-60 % of the short side, pinch up to 90 %, hides, line 60 cm, 10 cm in front of the wall.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },

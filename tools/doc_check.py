@@ -66,13 +66,13 @@ def check(path):
 ROOT = Path(__file__).resolve().parent.parent
 APP_TAB = ROOT / "proj_guides/domains/app-tab/_app-tab.md"
 STACK_RULE = ROOT / "TileStories/Assets/Framework/Wall/Runtime/Rules/World/WorldStackRule.cs"
-BY = {"ecrã": "Screen", "faixa": "Band", "profundidade": "Depth"}
+BY = {"ecrã": "Screen", "faixa": "Band", "profundidade": "Depth", "superfície": "Surface", "opaco": "Opaque"}
 
 
 def code_layers(cs):
     """[(name, by)] of WorldStackRule.Layers, front to back."""
     body = cs.split("Layers = new[]", 1)[1].split("};", 1)[0]
-    return re.findall(r'new WorldLayerRow\("([^"]+)",\s*LayerBy\.(\w+)', body)
+    return re.findall(r'new WorldLayerRow\(WorldLayerId\.\w+,\s*"([^"]+)",\s*LayerBy\.(\w+)', body)
 
 
 def doc_layers(md):

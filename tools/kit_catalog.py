@@ -47,6 +47,7 @@ SHORT = "Assets/Framework/Services/Runtime/Ui/"
 # the world container's entry points (U-WC2-1): what goes on the wall or in the world is one call into these, never placed by hand
 WALL = "Assets/Framework/Wall/Runtime/"
 WORLD_PARTS = (("IWorldStage", SHORT + "Screens/IWorldStage.cs"), ("WorldLayer", WALL + "Panel/World/WorldLayer.cs"),
+               ("WorldLayers", WALL + "Panel/World/WorldLayers.cs"), ("WorldStackRule", WALL + "Rules/World/WorldStackRule.cs"),
                ("PlaceWorldGroup", WALL + "Panel/World/PlaceWorldGroup.cs"), ("PlaceGroupRule", WALL + "Rules/World/PlaceGroupRule.cs"),
                ("WorldBudgetRule", WALL + "Rules/World/WorldBudgetRule.cs"), ("WorldPiece", WALL + "Panel/World/WorldPiece.cs"),
                ("WorldFlyRule", WALL + "Rules/World/WorldFlyRule.cs"), ("WorldPrintRule", WALL + "Rules/World/WorldPrintRule.cs"),

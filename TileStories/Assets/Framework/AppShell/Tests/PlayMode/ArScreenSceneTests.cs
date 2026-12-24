@@ -1,8 +1,9 @@
 // The AR screen's pieces on the real LivingRoom scene, four looks
-// The bar's lit CTA, On tap open, the edge's small panel and the AR button; WP-71 by a real tap.
+// The bar's lit CTA, On tap open, the edge's small panel and the AR button; WP-71 by a real tap; the chevron's small panel on the world's screen layer, under the screen UI, still reached by a tap (U-WORLD-LAYERS-1).
 // The main bar only ever chooses Explore: its CTA + Selected is printed on the States page.
 using System.Collections;
 using System.IO;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -63,6 +64,34 @@ namespace TileStories.Tests
             float d = Vector3.Dot(at - Cam.transform.position, Cam.transform.forward);
             Cam.transform.position += at - Cam.ViewportToWorldPoint(new Vector3(0.5f, 0.3f, d));
             yield return Frames(4);
+        }
+
+        [UnityTest]
+        public IEnumerator TheChevronsSmallPanel_OnTheWorldsScreenLayer_UnderTheScreenUi_ARealTapStillOpensTheCard()
+        {
+            yield return FlatWall();
+            yield return Frame();
+            Assert.IsTrue(OnTapHost.Tap(Session, Place), "On tap opened");
+            yield return new WaitForSecondsRealtime(0.8f);
+            var panel = OnTap.Panel;
+            for (int i = 0; i < 80 && !panel.Burst; i++)
+            {
+                Cam.transform.position += Cam.transform.right * 0.25f;
+                yield return Frames(2);
+            }
+            Assert.IsTrue(panel.Burst, "precondition: the small panel");
+            yield return Frames(6);
+            var small = panel.Indicator.SmallPanel;
+            var world = WorldLayer.Of(Session).WorldRoot();
+            Assert.IsTrue(world != null && world.Contains(small), "the chevron's small panel sits on the world's screen layer");
+            var worldDoc = UnityEngine.Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None).Single(d => d.name == WorldLayer.WorldDocumentName);
+            Assert.AreEqual(ScreenStack.World, worldDoc.sortingOrder, "that layer is under every screen document");
+            var picked = small.panel.Pick(small.worldBound.center);
+            Assert.IsTrue(picked != null && (picked == small || small.Contains(picked)), "no screen UI over it takes the tap: " + (picked == null ? "nothing" : picked.name));
+            yield return CardTestInput.Tap(small.panel, small.worldBound.center);
+            yield return Frames(8);
+            Assert.AreEqual(CardFlowRule.Place.Half, Card.FlowPlace, "the tap reaches it: the place's card at Half");
+            Assert.IsNull(OnTap.OpenPoiId, "and On tap closes");
         }
 
         [UnityTest]

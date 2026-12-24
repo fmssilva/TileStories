@@ -590,28 +590,12 @@ Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV11Page.cs: icon 
 Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs: icon by name x24 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
 
 ## 18 world order by hand · draw orders written outside WorldStackRule (U-WORLD-LAYERS-0 snapshot); a line leaves with its round
-Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs: SortingOrder = 10 x1 (world order by hand) | why: the pages' screen document order (study #31); ScreenStack.Pages takes it, U-WORLD-LAYERS-1
-Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs: host._document.sortingOrder = SortingOrder x1 (world order by hand) | why: writes its own const (study #31); reads ScreenStack.Pages, U-WORLD-LAYERS-1
 Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs: r.sortingOrder = OnTapHost.SortingOrder x1 (world order by hand) | why: the card on the wall writes the panel's alias (study #15); goes through group.Open (W7), U-CL-CARD-WORLD
-Assets/Framework/DevTools/Device/FrameTimeReadout.cs: SortingOrder = 10000 x1 (world order by hand) | why: dev readout's own order (study #31 note); ScreenStack.Dev takes it, U-WORLD-LAYERS-1
-Assets/Framework/DevTools/Device/FrameTimeReadout.cs: _document.sortingOrder = SortingOrder x1 (world order by hand) | why: writes its own const (study #31 note); reads ScreenStack.Dev, U-WORLD-LAYERS-1
 
 ## 19 world depth by hand · offsets along the wall's normal outside WorldDepth (U-WORLD-LAYERS-0 snapshot); a line leaves with its round
 Assets/Framework/Card/Runtime/Rules/ArPlacement/ArPlacementRule.cs: normal* x1 (world depth by hand) | why: the 3D model's offset off the wall (study #16); Object3DContent, row O, U-MD-3D-WORLD
-Assets/Framework/Wall/Dev/WorldStatesDemo.cs: normal* x1 (world depth by hand) | why: the demo's own seat along the normal (study #19); WorldLayers.Place, U-WORLD-LAYERS-1
-Assets/Framework/Wall/Dev/WorldStatesDemo.cs: wall.forward* x1 (world depth by hand) | why: the demo's own seat (study #19); WorldLayers.Place, U-WORLD-LAYERS-1
-Assets/Framework/Wall/Runtime/Panel/World/WallPanelView.cs: fr.Normal* x1 (world depth by hand) | why: the panel's own lift, LiftCm 10 (study #14); WorldDepth.PanelCm + classes.panel.lift_cm, U-WORLD-LAYERS-1
 
 ## 20 order in assets · draw orders saved in scenes and prefabs (U-WORLD-LAYERS-0 snapshot); a line leaves with its round
-Assets/Apps/LivingRoom/LivingRoomScene.unity: PoiCard m_SortingOrder 2 x1 (order in assets) | why: a screen document's order saved in the scene (study #29-30); the scene reads ScreenStack, U-WORLD-LAYERS-1
-Assets/Apps/LivingRoom/LivingRoomScene.unity: SearchUI m_SortingOrder 1 x1 (order in assets) | why: a screen document's order saved in the scene (study #29-30); the scene reads ScreenStack, U-WORLD-LAYERS-1
-Assets/Apps/LivingRoom/LivingRoomScene.unity: TimeControl m_SortingOrder 1 x1 (order in assets) | why: a screen document's order saved in the scene (study #29-30); the scene reads ScreenStack, U-WORLD-LAYERS-1
-Assets/Apps/LivingRoom/LivingRoomScene.unity: TourStep m_SortingOrder 1 x1 (order in assets) | why: a screen document's order saved in the scene (study #29-30); the scene reads ScreenStack, U-WORLD-LAYERS-1
-Assets/Apps/Panorama/Dev/PanoramaDevScene.unity: PoiCard m_SortingOrder 2 x1 (order in assets) | why: a screen document's order saved in the scene (study #29-30); the scene reads ScreenStack, U-WORLD-LAYERS-1
-Assets/Apps/Panorama/Dev/PanoramaDevScene.unity: SearchUI m_SortingOrder 1 x1 (order in assets) | why: a screen document's order saved in the scene (study #29-30); the scene reads ScreenStack, U-WORLD-LAYERS-1
-Assets/Apps/Panorama/Dev/PanoramaDevScene.unity: TimeControl m_SortingOrder 1 x1 (order in assets) | why: a screen document's order saved in the scene (study #29-30); the scene reads ScreenStack, U-WORLD-LAYERS-1
-Assets/Apps/Panorama/Dev/PanoramaDevScene.unity: TourStep m_SortingOrder 1 x1 (order in assets) | why: a screen document's order saved in the scene (study #29-30); the scene reads ScreenStack, U-WORLD-LAYERS-1
-Assets/Framework/Wall/Runtime/Markers/World/POI_Marker.prefab: POI_Marker LineRenderer saved x1 (order in assets) | why: the marker leader line at saved order 0, no band (study #3); through Seat in W3, U-WORLD-LAYERS-1
 
 ## 21 helper by hand · helper parts built outside Helpers (U-KIT-HELPERS-1 snapshot); a line leaves with its HELPERS round
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/ScanFrameView.cs: TsShowFrame _frame=new( x1 (helper by hand) | why: H11 the scan frame, asks Helpers in U-KIT-HELPERS-4

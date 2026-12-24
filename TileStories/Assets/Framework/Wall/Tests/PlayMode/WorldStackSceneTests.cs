@@ -1,6 +1,6 @@
 // The real Panorama wall: draw order follows distance from the wall.
-// On the printed dev wall (mock AR), WorldStatesDemo.Layers lays the place's own piece snapped and 3 floats, the newest pushed back to 3 cm: from the front and at 45°, every marker (5 cm) and cluster is under every float in front of it and under the skin, over the pushed-back one (U-WC2-DEPTH).
-// Prints (Explicit): head-on and 45° × 4 looks + the flat wall → TestEvidence/Wall/depth_*.png, sheet TestEvidence/rounds/U-WC2-DEPTH/depth.jpg; the walk ends with no piece, no tab, no flat camera, the look and the camera as found; the scene unloads after. The flat wall has no depth handle: nothing pushed back there.
+// On the printed dev wall (mock AR), WorldStatesDemo.Layers lays the place's own piece snapped and 3 floats, the newest pushed back to 3 cm: from the front and at 45°, every marker (5 cm) and cluster is under every float in front of it and under the skin, over the pushed-back one (U-WC2-DEPTH). The wall panel stands its own number off the wall (10 cm), whatever the marker's cell (U-WORLD-LAYERS-1).
+// Prints (Explicit): head-on and 45° × 4 looks + the flat wall, with the move arrows open and the reserved rows' placeholders over what they read against, + the Opaque 3D placeholder half over an open panel → TestEvidence/Wall/depth_*.png, sheet TestEvidence/rounds/U-WORLD-LAYERS-1/layers.jpg; the walk ends with no piece, no tab, no flat camera, the look and the camera as found; the scene unloads after. The flat wall has no depth handle: nothing pushed back there.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -18,115 +18,8 @@ using UnityEditor.SceneManagement;
 namespace TileStories.Tests
 {
     [Category("Wall")]
-    public class WorldStackSceneTests
+    public class WorldStackSceneTests : PanoramaWorldFixture
     {
-        private const string ScenePath = FrameworkPaths.Apps + "/Panorama/Dev/PanoramaDevScene.unity";
-        private const string Face = "print_v2_a";
-        private static readonly (string theme, string mode)[] Looks = { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
-        private WallSession _session;
-        private WallPrintsBackdrop _backdrop;
-        private WorldLayer Layer => WorldLayer.Of(_session);
-        private readonly List<GameObject> _hidden = new();
-        private Pose _camera;
-        private float _fov;
-
-        [UnityOneTimeSetUp]
-        public IEnumerator LoadTheScene()
-        {
-#if UNITY_EDITOR
-            yield return EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
-#endif
-            for (int i = 0; i < 600 && (_session == null || _session.Config == null || _session.SpawnedMarkers.Count == 0); i++)
-            {
-                if (_session == null) _session = Object.FindFirstObjectByType<WallSession>();
-                yield return null;
-            }
-            Assert.IsNotNull(_session?.Config, "the Panorama wall loaded");
-            _backdrop = Object.FindFirstObjectByType<WallPrintsBackdrop>();
-            for (int i = 0; i < 120 && (_backdrop == null || _backdrop.Root == null); i++) yield return null;
-            Assert.IsNotNull(_backdrop?.Root, "the backdrop built");
-            Assert.IsNotNull(Layer, "the world layer");
-            for (int i = 0; i < 30; i++) yield return null;
-        }
-
-        [UnityOneTimeTearDown]
-        public IEnumerator UnloadTheScene()
-        {
-            SelectionEventBus.ResetState();
-            var scene = SceneManager.GetSceneByPath(ScenePath);
-            SceneManager.SetActiveScene(SceneManager.CreateScene("AfterWorldStackSceneTests"));
-            if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
-            yield return null;
-        }
-
-        [UnitySetUp]
-        public IEnumerator Stand()
-        {
-            ThemeController.SetTheme("premium");
-            ThemeController.SetMode("light");
-            Assert.IsTrue(_backdrop.Stand(Face), "the camera stands at " + Face);
-            yield return null;
-            _camera = new Pose(Camera.main.transform.position, Camera.main.transform.rotation);
-            _fov = Camera.main.fieldOfView;
-        }
-
-        [UnityTearDown]
-        public IEnumerator Leave()
-        {
-            yield return Reset();
-            ThemeController.SetTheme("premium");
-            ThemeController.SetMode("light");
-            foreach (var g in _hidden) if (g != null) g.SetActive(true);
-            _hidden.Clear();
-            yield return null;
-        }
-
-        private IEnumerator Reset()
-        {
-            WorldStatesDemo.Reset(_session);
-            WallArSessionHost.Of(_session).ShowFlat(false);
-            for (int i = 0; i < 3; i++) yield return null;
-            if (Camera.main != null)
-            {
-                Camera.main.transform.SetPositionAndRotation(_camera.position, _camera.rotation);
-                Camera.main.fieldOfView = _fov;
-            }
-            for (int i = 0; i < 2; i++) yield return null;
-        }
-
-        private static IEnumerator Until(System.Func<bool> done, float s = 6f)
-        {
-            float t = Time.realtimeSinceStartup;
-            while (!done() && Time.realtimeSinceStartup - t < s) yield return null;
-        }
-
-        private static IEnumerator Wait(float s)
-        {
-            float t = Time.realtimeSinceStartup;
-            while (Time.realtimeSinceStartup - t < s) yield return null;
-        }
-
-        private string Place => WorldStatesDemo.PlaceOf(_session);
-
-        private IEnumerator Layers(DemoView view)
-        {
-            string place = Place;
-            Assert.IsNotNull(place, "precondition: a place in view");
-            WorldStatesDemo.Layers(_session, view, place);
-            yield return Until(() => WorldStatesDemo.AtOncePieces.Count == 4 && WorldStatesDemo.AtOncePieces.All(p => p != null && !p.Flying && !p.Settling)
-                && WorldStatesDemo.AtOncePieces.Where(p => !p.IsSnapped).All(p => p.Slot.HasValue));
-            yield return Wait(0.6f);
-            Assert.AreEqual(4, WorldStatesDemo.AtOncePieces.Count, "precondition: the snapped piece and 3 floats laid");
-            var back = WorldStatesDemo.PushedBack;
-            Assert.IsNotNull(back, "precondition: the newest float to push back");
-            for (int i = 0; i < 3 && !Camera.main.orthographic && Mathf.Abs(back.WallCm - WorldStatesDemo.PushedCm) > 0.25f; i++)
-            {
-                Assert.IsTrue(WorldStatesDemo.PushBack(back), "a float may be pushed back (Handling › Depth)");
-                yield return Wait(0.4f);
-            }
-            for (int i = 0; i < 4; i++) yield return null;
-        }
-
         private IEnumerable<(string what, int order, float cm)> Marks()
         {
             var root = _session.MarkerSpawnRoot;
@@ -153,7 +46,7 @@ namespace TileStories.Tests
             foreach (var (what, order, cm) in marks.Where(x => x.what.StartsWith("marker")))
             {
                 Assert.AreEqual(WorldDepth.MarkerCm, cm, 0.05f, what + ": a wall-plane place stands MarkerCm in front of the wall");
-                Assert.AreEqual(WorldStackRule.Mark(cm), order, what + ": its canvas at its depth");
+                Assert.AreEqual(WorldStackRule.Order(WorldLayerId.Markers, cm, WorldStackRule.MarkRank), order, what + ": its canvas at its depth, one over its leader line");
             }
             var pieces = WorldStatesDemo.AtOncePieces;
             var skin = pieces.Single(p => p.IsSnapped);
@@ -183,13 +76,32 @@ namespace TileStories.Tests
             Assert.Less(back.Body.Renderer.sortingOrder, skin.Body.Renderer.sortingOrder, "the pushed-back float under the skin too (3 cm < 5.5)");
         }
 
-        private static IEnumerator Shot(string name)
+        [UnityTest]
+        public IEnumerator Panel_StandsItsOwnNumberOffTheWall_TheMarkersCellDoesNotMoveIt()
         {
-            yield return Wait(0.8f);
-            yield return new WaitForEndOfFrame();
-            var tex = ScreenCapture.CaptureScreenshotAsTexture();
-            try { File.WriteAllBytes(TestEvidence.PathFor("Wall", name + ".png"), tex.EncodeToPNG()); }
-            finally { Object.Destroy(tex); }
+            string place = Place;
+            Layer.Place(place).Open(WorldClasses.Panel, null, WallPanelDemo.Card(_session, place));
+            WallPanelView panel = null;
+            yield return Until(() => (panel = OpenPanel) != null);
+            yield return Wait(0.5f);
+            Assert.IsNotNull(panel, "precondition: the panel open");
+            var marker = _session.SpawnedMarkers.First(m => m != null && m.PoiId == place);
+            Assert.AreEqual(WorldDepth.MarkerCm, CmOf(marker.UndisplacedWorldPosition), 0.05f, "precondition: a wall-plane place, its marker 5 cm off");
+            Assert.AreEqual(WorldDepth.PanelCm, CmOf(panel.transform.position), 0.3f, "10 means 10 cm from the wall, not from the marker");
+            Assert.AreEqual(WorldStackRule.Order(WorldLayerId.WallPanel), panel.GetComponentInChildren<Renderer>().sortingOrder, "in the Wall panel row");
+            float was = _session.MarkerCm;
+            try
+            {
+                _session.UseMarkerCm(12f);
+                yield return Wait(0.5f);
+                marker = _session.SpawnedMarkers.First(m => m != null && m.PoiId == place);
+                Assert.AreEqual(12f, CmOf(marker.UndisplacedWorldPosition), 0.05f, "precondition: the marker's cell moved the marker");
+                Assert.AreEqual(WorldDepth.PanelCm, CmOf(panel.transform.position), 0.3f, "the marker's cell does not move the panel");
+            }
+            finally
+            {
+                _session.UseMarkerCm(was);
+            }
         }
 
         [UnityTest, Explicit("print walk")]
@@ -202,7 +114,7 @@ namespace TileStories.Tests
                 ThemeController.SetMode(mode);
                 foreach (var view in WorldStatesDemo.LayerViews)
                 {
-                    yield return Layers(view);
+                    yield return Layers(view, arrows: true);
                     yield return Shot("depth_" + (view == DemoView.Front ? "front" : "45") + "_" + theme + "_" + mode);
                     yield return Reset();
                 }
@@ -218,8 +130,11 @@ namespace TileStories.Tests
             var marker = _session.SpawnedMarkers.First(m => m != null && m.PoiId == place);
             flat.Pan(new Vector2(Screen.width * 0.5f, Screen.height * 0.55f) - (Vector2)Camera.main.WorldToScreenPoint(marker.transform.position));
             for (int i = 0; i < 3; i++) yield return null;
-            yield return Layers(DemoView.Front);
+            yield return Layers(DemoView.Front, arrows: true);
             yield return Shot("depth_flat_premium_light");
+            yield return Reset();
+            yield return OpaqueOverThePanel();
+            yield return Shot("depth_opaque_panel_premium_light");
             yield return Reset();
             foreach (var g in _hidden) if (g != null) g.SetActive(true);
             _hidden.Clear();

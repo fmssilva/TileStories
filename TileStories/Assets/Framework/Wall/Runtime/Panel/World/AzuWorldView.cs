@@ -1,3 +1,6 @@
+// Azu's figure on the wall, a client of the world container.
+// Ticked in the WorldLayer's one pass after the chosen-place guide (it reads that pass's frame and edge guide); drawn on the Screen UI row (WorldLayers.Root: Azu is screen UI, §20h).
+// Home: his corner at the band's bottom left (AzuWorldSpot.Home), idle; the root shows him only while he is home or on the wall.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,9 +10,6 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // Azu's figure on the wall, a client of the world container.
-    // its one pass, after the chosen-place guide (it reads that pass's frame and edge guide):
-    //   - home: his corner at the band's bottom left (AzuWorldSpot.Home), idle; the root shows him only while he is home or on the wall
     public sealed class AzuWorldView
     {
         public const string HostName = "azu-world", FigureName = "azu-world-figure";
@@ -207,7 +207,7 @@ namespace TileStories.Wall
         private bool Ensure()
         {
             if (_host != null && _host.panel != null) return true;
-            var root = _layer.ScreenRoot();
+            var root = WorldLayers.Root(_layer, WorldLayerId.ScreenUi);
             if (root == null) return false;
             _host = new VisualElement { name = HostName, pickingMode = PickingMode.Ignore };
             _host.style.position = Position.Absolute;
@@ -223,9 +223,7 @@ namespace TileStories.Wall
             _figure.Add(_still);
             _host.Add(_comet);
             _host.Add(_figure);
-            var guide = root.Q(ChosenPlaceGuide.HostName);
-            if (guide != null) root.Insert(root.IndexOf(guide), _host);
-            else root.Add(_host);
+            root.Add(_host);
             _dressed = null;
             return true;
         }

@@ -1,4 +1,6 @@
-// Marker Config > 2.7 On tap: the Recipe, Compose (a row per part), the code's declarations, the buttons and their words
+// Marker Config > 2.7 On tap rows, edited in place on app/on-tap.json
+// Recipe (a design cell, empty = the style's own), Compose (Body first, one row per part; an option the parts above rule out shows why and is refused; only a Recipe or Body pick moves other cells, OnTapComposeRule.Cascade, one Undo step), the declarations line (OnTapDecl, the lift: the panel's number, WorldClassResolver.PanelCmOf), Buttons and From the search (the kit's items, a label per language).
+// A row drawn inside another has its own [EditorRow] that draws nothing; row ids are literals (render_index.py reads them); every edit is made while drawing, one Undo step, pushed live (LivePlayModeOnTapApplier); OT-126: no Arc round the marker nor its Ring turn offered.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,18 +12,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor
 {
-    // On tap's rows (part tap:looks; the Lab's editor/world-rows.js tapComposeRows + the item lists), edited in place on app/on-tap.json:
-    //   - Recipe: a design cell (the scope bar's Style x Mode); empty = the style's own (OnTapComposeRule.StyleRecipeOf).
-    //   - Compose: a foldout ("<recipe>: N parts overridden"), Body first, then one row per part (OnTapComposeRule.Order): "From the
-    //     recipe" first; an option that cannot go with the parts above shows why and is refused; an overridden part carries a dot and
-    //     Back to the recipe; a part the body does not draw (or with one option left) is a read-only line. Only a Recipe or Body pick
-    //     moves other cells (OnTapComposeRule.Cascade), in the same Undo step, and the note under the Recipe names each move.
-    //   - Line widths: the code's declarations (OnTapDecl), read only, inside Compose.
-    //   - Buttons, From the search: the kit's item list; each item holds its label (one field per language: the scope bar's), Save its
-    //     Saved label, Media its sub-buttons (locality); From the search its Close. Coming soon's words sit under Compose > Body.
-    // A row drawn inside another (the words, Media's sub-buttons) has its own [EditorRow] that draws nothing where the index lists it.
-    // Row ids are literals in the attributes (render_index.py reads them to derive the node's `shown`).
-    // Every edit is made while drawing: the window makes it one Undo step and pushes it live (LivePlayModeOnTapApplier).
     public static class OnTapRows
     {
         public const string Prefix = "global.on-tap.";
@@ -30,21 +20,15 @@ namespace TileStories.Editor
             FoundRow = Prefix + "found", CloseRow = Prefix + "close-label", SoonRow = Prefix + "coming-soon-on-the-wall";
         public static string PartRow(string part) => ComposeRow + "." + part;
 
-        // The words' owner in the wall's word list (Languages & Terms names it)
         public const string WordsOwner = "Marker Config > On tap";
-        // The phone the Editor greys picks for (needs that yield at run time are ignored: OptionWhy)
         private static readonly TapEnv EditorEnv = new TapEnv(390, true);
 
-        // OT-126: the pilot's Editor offers neither the Arc round the marker nor its Ring turn (nor the Panel + ring recipe they make);
-        // the rule keeps them (OnTapArcRule, the Lab's parity) for later
         internal static readonly HashSet<string> PilotLater = new() { OnTapComposeRule.Place + ".arc", OnTapComposeRule.Sub + ".ringturn" };
         internal const string LaterRecipe = "ring";
         internal static IReadOnlyList<TapPartDef> Offered(TapPart part) => part.Options.Where(o => !PilotLater.Contains(part.Key + "." + o.Key)).ToList();
         internal static IReadOnlyList<TapRecipe> OfferedRecipes => OnTapComposeRule.Recipes.Where(r => r.Key != LaterRecipe).ToList();
 
-        // A test's pick for a word row, by its label (null: none)
         internal static Func<string, string> WordPickForTest;
-        // What the last Recipe or Body pick moved (null: nothing)
         internal static string CascadeNote;
 
         private static bool _composeOpen;
@@ -61,8 +45,6 @@ namespace TileStories.Editor
         private static ScopeField PartField(string part) => new ScopeField("app.onTap.compose." + part, ScopeKind.Design);
         private static string Style(ScopeOptions at) => at.Get(ScopeDimension.Theme);
         private static string Mode(ScopeOptions at) => at.Get(ScopeDimension.Mode);
-
-        // ---- the Recipe ----
 
         [EditorRow("global.on-tap.recipe")]
         private static void DrawRecipe(EditorPartContext ctx, EditorIndex.Row row)
@@ -89,8 +71,6 @@ namespace TileStories.Editor
             if (!string.IsNullOrEmpty(CascadeNote)) EditorGUILayout.HelpBox(CascadeNote, MessageType.Info);
         }
 
-        // A pick that may change which rows draw below it (a part read only, greyed, unused) is applied at the next Layout, before any
-        // row is laid out, as one Undo step of its own (the window's popup edit): IMGUI must draw the same controls through one event
         private static void Later(EditorPartContext ctx, Action edit)
         {
             _pending = () => ctx.Edit(edit);
@@ -105,7 +85,6 @@ namespace TileStories.Editor
             edit();
         }
 
-        // A Recipe or Body pick: each override of this cell that no longer works goes back (OnTapComposeRule.Cascade), named in the note
         private static void Cascade(EditorPartContext ctx, OnTapSettings s, ScopeOptions at, string what)
         {
             var over = OnTapComposeRule.OverridesOf(s, StyleRecipe, Style(at), Mode(at));
@@ -117,7 +96,6 @@ namespace TileStories.Editor
                 OnTapComposeRule.Registry.Part(c.Part)?.Name + " became " + OnTapComposeRule.Def(c.Part, c.To)?.Name + " (was " + OnTapComposeRule.Def(c.Part, c.From)?.Name + ")"));
         }
 
-        // One part's cell at the scope (every empty cell too under the scope bar's For everyone, when the author picked it)
         private static void WritePart(EditorPartContext ctx, OnTapSettings s, ScopeOptions at, string part, string value, bool fill)
         {
             s.compose ??= new List<TapComposeCells>();
@@ -129,8 +107,6 @@ namespace TileStories.Editor
         [EditorRow("global.on-tap.its-categories")]
         private static void DrawCategories(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Reference(ctx, row);
 
-        // ---- Compose ----
-
         [EditorRow("global.on-tap.compose")]
         private static void DrawCompose(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -140,7 +116,6 @@ namespace TileStories.Editor
             int n = OnTapComposeRule.OverridesOf(s, StyleRecipe, Style(at), Mode(at)).Count;
             _composeOpen = ctx.Foldout("compose", "Compose  ·  " + OnTapComposeRule.Recipe(recipe)?.Name
                 + (n > 0 ? ": " + n + " part" + (n > 1 ? "s" : "") + " overridden" : ": every part from the recipe"));
-            // - what the phone would put back (a part the parts above rule out), in sight open or closed
             foreach (var w in OnTapComposeRule.Resolve(recipe, OnTapComposeRule.OverridesOf(s, StyleRecipe, Style(at), Mode(at)), EditorEnv).Warnings)
                 EditorGUILayout.HelpBox(w.Text, MessageType.Warning);
         }
@@ -158,7 +133,6 @@ namespace TileStories.Editor
         [EditorRow("global.on-tap.compose.entrance")] private static void Entrance(EditorPartContext c, EditorIndex.Row r) => Part(c, r, OnTapComposeRule.Entrance);
         [EditorRow("global.on-tap.compose.idle")] private static void Idle(EditorPartContext c, EditorIndex.Row r) => Part(c, r, OnTapComposeRule.Idle);
 
-        // - Line route is no part of the composer (TAP_PART_ORDER has none): the line takes its route from its Line option
         [EditorRow("global.on-tap.compose.route")]
         private static void Route(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -167,7 +141,6 @@ namespace TileStories.Editor
                 POIEditorToolWindow.DrawReadOnlyField("Line route", "Around the model (each Line's own route; not a part to pick)", row.Help);
         }
 
-        // One part's row: "From the recipe" first, every option (one that cannot go with the parts above named and refused)
         private static void Part(EditorPartContext ctx, EditorIndex.Row row, string part)
         {
             if (!_composeOpen) return;
@@ -230,7 +203,6 @@ namespace TileStories.Editor
             }
         }
 
-        // An overridden part's Back to the recipe, under its row at the value column
         private static bool BackButton()
         {
             EditorGUILayout.BeginHorizontal();
@@ -240,7 +212,6 @@ namespace TileStories.Editor
             return back;
         }
 
-        // Coming soon's words are drawn under Compose > Body
         [EditorRow("global.on-tap.coming-soon-on-the-wall")] private static void Soon(EditorPartContext ctx, EditorIndex.Row row) { }
 
         [EditorRow("global.on-tap.hinge-and-line-widths")]
@@ -248,22 +219,19 @@ namespace TileStories.Editor
         {
             if (!_composeOpen) return;
             using (new EditorGUI.IndentLevelScope())
-                EditorRowDrawers.Passive(row, WidthsLine());
+                EditorRowDrawers.Passive(row, WidthsLine(WorldClassResolver.PanelCmOf(ctx.Record(WallRegistrations.World), ctx.Record(WallRegistrations.AppWorld))));
         }
 
-        // The code's declarations as one line (OnTapDecl, OnTapBunchRule)
-        public static string WidthsLine()
+        public static string WidthsLine(float panelCm)
         {
             var b = OnTapDecl.Bunch;
             var k = OnTapDecl.LayerK;
             return N(OnTapDecl.LinePt["straight"]) + " pt line + " + N(OnTapDecl.HaloPt) + " pt halo · ring " + N(OnTapDecl.RingPt) + " pt · bunch: "
-                + b.Slots.Length + " places, split " + N(b.KnotPt) + " pt under the knot, turned at most " + N(b.TurnDeg) + "° · lift " + N(OnTapDecl.LiftCm)
+                + b.Slots.Length + " places, split " + N(b.KnotPt) + " pt under the knot, turned at most " + N(b.TurnDeg) + "° · lift " + N(panelCm)
                 + " cm (at most " + N(OnTapDecl.LiftMaxCm) + "); layered: picture " + N(k.Pic) + ", words " + N(k.Words) + ", buttons " + N(k.Btns);
         }
 
         private static string N(double v) => v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
-
-        // ---- Buttons and From the search ----
 
         [EditorRow("global.on-tap.buttons")]
         private static void DrawButtons(EditorPartContext ctx, EditorIndex.Row row)
@@ -283,7 +251,6 @@ namespace TileStories.Editor
             });
         }
 
-        // Save's Saved label and Media's sub-buttons are drawn inside their items (Buttons)
         [EditorRow("global.on-tap.saved-label")] private static void Saved(EditorPartContext ctx, EditorIndex.Row row) { }
         [EditorRow("global.on-tap.media")] private static void Media(EditorPartContext ctx, EditorIndex.Row row) { }
 
@@ -296,22 +263,17 @@ namespace TileStories.Editor
             WordRow(ctx, "Close (✕)", "tap_close", "The summary card's ✕ (its name for a screen reader), in every language of the wall.");
         }
 
-        // The Close label is drawn under From the search
         [EditorRow("global.on-tap.close-label")] private static void Close(EditorPartContext ctx, EditorIndex.Row row) { }
 
         private static void ListTitle(EditorIndex.Row row, string sub) =>
             EditorGUILayout.LabelField(new GUIContent(row.Name + "  ·  " + sub, row.Help), EditorStyles.boldLabel);
 
-        // An item's label, by its words' key
         private static void Label(EditorPartContext ctx, ItemRef item)
         {
             if (item == null || string.IsNullOrEmpty(item.word)) return;
             WordRow(ctx, "Label", item.word, "The button's words, in the scope bar's language; empty = the framework's.");
         }
 
-        // ---- the words: the wall's own wording over the framework's (card_settings.strings; a cell per language) ----
-
-        // One word in the scope bar's language: the wall's own, else the framework's (typing it back, or clearing it, inherits again)
         public static void WordRow(EditorPartContext ctx, string label, string key, string help)
         {
             var config = ctx.Documents?.Config;
@@ -331,7 +293,6 @@ namespace TileStories.Editor
         public static string OwnWord(IReadOnlyList<WordEntry> list, string key, string lang) =>
             list?.FirstOrDefault(w => w != null && w.key == key)?.cells?.FirstOrDefault(c => c != null && c.key == lang)?.value ?? "";
 
-        // The wall's cell for one language ("" removes it: the framework's shows)
         public static void SetWord(List<WordEntry> list, string key, string lang, string text)
         {
             var entry = list.FirstOrDefault(w => w != null && w.key == key);
@@ -353,7 +314,6 @@ namespace TileStories.Editor
             return WordPickForTest(label);
         }
 
-        // Back to a fresh domain (the caches read the theme and the registry once)
         internal static void Forget()
         {
             _registry = null;

@@ -1,6 +1,6 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
 // The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add), a Dock row replaces the Control rows that hold it; the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
-// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: one below the lowest, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule over the untouched Float pieces round the snapped anchor, solved again when the set, the free area, the screen's obstacles or which pieces stand in the way change, a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid). U-WC2-MARK: each piece's place in the world's draw order (StackOf, WorldStackRule: by its distance from the wall (WallCm), a snapped one as the skin, the held one last) and the tab (Tuck: a place's medallion (its symbol's undisplaced centre) under its own piece moves to the piece's nearest edge, never the edge its bar sits on (no bar shown: any edge), half showing, its label hidden; freed, the marker goes back to what it was before (displacement, label); Untuck on leaving the wall).
+// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: at ScreenStack.World, the lowest doc's panel settings, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule over the untouched Float pieces round the snapped anchor, solved again when the set, the free area, the screen's obstacles or which pieces stand in the way change, a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid). U-WC2-MARK: each piece's place in the world's draw order (StackOf, WorldStackRule: by its distance from the wall (WallCm), a snapped one as the skin, the held one last) and the tab (Tuck: a place's medallion (its symbol's undisplaced centre) under its own piece moves to the piece's nearest edge, never the edge its bar sits on (no bar shown: any edge), half showing, its label hidden; freed, the marker goes back to what it was before (displacement, label); Untuck on leaving the wall).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -58,7 +58,7 @@ namespace TileStories.Wall
 
         private readonly List<StackPiece> _stack = new();
 
-        public int StackOf(WorldPiece piece)
+        public (WorldLayerId Id, float Cm, int Rank) StackOf(WorldPiece piece)
         {
             _stack.Clear();
             int me = -1;
@@ -69,8 +69,8 @@ namespace TileStories.Wall
                     if (p == piece) me = _stack.Count;
                     _stack.Add(Stacked(p));
                 }
-            if (me < 0) return WorldStackRule.Piece(Stacked(piece), 0);
-            return WorldStackRule.Piece(_stack[me], WorldStackRule.Rank(_stack, me));
+            var at = me < 0 ? Stacked(piece) : _stack[me];
+            return (WorldStackRule.LayerOf(at), at.Cm, me < 0 ? 0 : WorldStackRule.Rank(_stack, me));
         }
 
         private static StackPiece Stacked(WorldPiece p) => new(p.Order, p.OnTheWall && p.SeatDepth <= 0f, p.Held || p.Carried, p.WallCm);
@@ -447,6 +447,8 @@ namespace TileStories.Wall
 
         public void Use(WorldDocument world) => Use(world, App);
 
+        public float PanelCm => WorldClassResolver.PanelCmOf(World, App);
+
         private bool _held;
 
         public Action Add(WorldRow role, Func<ScreenRect?> rect)
@@ -533,13 +535,12 @@ namespace TileStories.Wall
                 go.SetActive(false);
                 _worldDoc = go.AddComponent<UIDocument>();
                 _worldDoc.panelSettings = low.panelSettings;
-                _worldDoc.sortingOrder = low.sortingOrder - 1;
+                ScreenStack.Seat(_worldDoc, ScreenStackId.World);
                 go.SetActive(true);
                 var root = _worldDoc.rootVisualElement;
                 root.pickingMode = PickingMode.Ignore;
                 root.StretchToParentSize();
             }
-            else if (_worldDoc.sortingOrder >= low.sortingOrder) _worldDoc.sortingOrder = low.sortingOrder - 1;
             ThemeController.Apply(_worldDoc.rootVisualElement);
             return _worldDoc.rootVisualElement;
         }

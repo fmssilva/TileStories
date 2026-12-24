@@ -1,6 +1,6 @@
 // The wall panel: any content put on the wall beside a place.
 // The wall panel: any content put on the wall beside a place, by the world container's rules. Per frame from its class (WorldClassResolver): anchor and line, spot (WorldSpotRule), size, turn, edge guide, the visitor's pinch/move/home; the laid pieces are hard obstacles (LaidRects), and when nothing fits clear of them even through the Fit ladder it raises Crowded (CrowdedChanged); its place group then docks it.
-// Made only by its place's PlaceWorldGroup (Spawn; D8 lives there); Make is the clients' old door, routed through the group. Its renderers draw at WorldStackRule.Panel (Stack, every frame, for every client: over the pieces, under their controls).
+// Made only by its place's PlaceWorldGroup (Spawn; D8 lives there); Make is the clients' old door, routed through the group. Its renderers sit in the Wall panel row (Stack: WorldLayers.Seat, every frame, for every client: over the pieces, under their controls), Lift off the wall (its distance from a plane wall, whatever the marker's own; empty: Classes › Wall panel › In front of the wall, WorldLayer.PanelCm); its guide chevron on the world's screen layer.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,7 +18,6 @@ namespace TileStories.Wall
         public const double LookGapPt = 32;
         public const double SpaceGapPt = 8;
         public const double TouchTargetPt = 44;
-        public const float LiftCm = 10f;
         public const float UnitsPerPanelPx = 0.01f;
         public const string RootClass = "ts-wall-panel";
         public const string PageClass = "ts-wall-panel__page";
@@ -82,7 +81,9 @@ namespace TileStories.Wall
 
         public EdgeIndicatorView Indicator => _guideHelper?.Part<EdgeIndicatorView>();
         public event Action SmallTapped;
-        public float Lift { get; set; } = LiftCm;
+        private bool PlaneWall => _session != null && _session.Config?.plane != null && _session.Config.plane.w > 0f;
+        public float Lift { get => _lift ?? (_layer != null ? _layer.PanelCm : WorldDepth.PanelCm); set => _lift = value; }
+        private float? _lift;
         public Vector2 IdlePt { get; set; }
         public float IdleDeg { get; set; }
         public float DesignPxPerCm { get; private set; }
@@ -297,7 +298,7 @@ namespace TileStories.Wall
         {
             GetComponentsInChildren(true, _drawn);
             foreach (var r in _drawn)
-                if (r.sortingOrder != WorldStackRule.Panel) r.sortingOrder = WorldStackRule.Panel;
+                WorldLayers.Seat(r, WorldLayerId.WallPanel, Lift);
         }
 
         private bool OwnsScreenPoint(Vector2 px)
@@ -492,7 +493,7 @@ namespace TileStories.Wall
             Hidden = Docked || Class.Hide == WorldHide.Hide && ScreenBandRule.MiddleUnder(band, new ScreenRect(b.X, b.Y, b.W, b.H));
             Placed = true;
 
-            var lifted = anchorW - fr.Normal * (Lift / 100f);
+            var lifted = (PlaneWall ? WorldDepth.OnWall(anchorW, _session.MarkerSpawnRoot.position, fr.Normal) : anchorW) + WorldDepth.Off(fr.Normal, Lift);
             var centre = fr.UnderScreen(new Vector2((float)(b.X + b.W / 2), (float)(b.Y + b.H / 2)), lifted);
             var left = fr.UnderScreen(new Vector2((float)b.X, (float)(b.Y + b.H / 2)), lifted);
             var right = fr.UnderScreen(new Vector2((float)(b.X + b.W), (float)(b.Y + b.H / 2)), lifted);
@@ -575,7 +576,7 @@ namespace TileStories.Wall
         {
             if (_guideHelper == null)
             {
-                var root = _layer != null ? _layer.ScreenRoot() : null;
+                var root = WorldLayers.Root(_layer, WorldLayerId.WorldScreen);
                 if (root == null) return;
                 _guideHelper = Helpers.Show(HelperKind.Toward, HelperTarget.On(root), this);
                 Indicator.Hold(_guidePhoto, _guideName);

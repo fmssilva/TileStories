@@ -19,7 +19,6 @@ namespace TileStories.AppShell
 
     public sealed class AppScreensHost : MonoBehaviour
     {
-        public const int SortingOrder = 10;
         public const string RootClass = "app-screens", GroundClass = "app-screens__ground", GroundOnClass = "app-screens__ground--shown";
         public const string LayerClass = "app-screens__layer", ViewClass = "app-screens__view";
         public const string GroundLeavingClass = "app-screens__ground--leaving";
@@ -55,7 +54,7 @@ namespace TileStories.AppShell
             var host = go.AddComponent<AppScreensHost>();
             host._document = go.AddComponent<UIDocument>();
             host._document.panelSettings = any.panelSettings;
-            host._document.sortingOrder = SortingOrder;
+            ScreenStack.Seat(host._document, ScreenStackId.Pages);
             go.SetActive(true);
             host.Build();
             return host;

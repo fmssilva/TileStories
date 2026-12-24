@@ -13,6 +13,14 @@ namespace TileStories.Editor.Tests
             {
                 ["StepsPerQuarter"] = "geometry: the cone arc's points per 90 degrees (smoothness of a drawn arc, no look value; U-CL-PROP-MEDIA)",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Screens/ScreenStack.cs"] = new()
+            {
+                ["World"] = "order: the world's screen document under every screen document (a draw order, no look value; U-WORLD-LAYERS-1)",
+                ["Ui"] = "order: the screen UI documents (a draw order, no look value; U-WORLD-LAYERS-1)",
+                ["Card"] = "order: the card's document over the screen UI (a draw order, no look value; U-WORLD-LAYERS-1)",
+                ["Pages"] = "order: the pages' document, takeovers and notices (a draw order, no look value; U-WORLD-LAYERS-1)",
+                ["Dev"] = "order: the dev readout over everything (a draw order, no look value; U-WORLD-LAYERS-1)",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Theme/ThemeColour.cs"] = new()
             {
                 ["Untinted"] = "identity: the blurred wall's texture drawn untinted, and the white of the face's top gradient (valores: its alpha is --ts-surf-gradient; U-CL KIT-U1, U-KIT-CLEAN)",

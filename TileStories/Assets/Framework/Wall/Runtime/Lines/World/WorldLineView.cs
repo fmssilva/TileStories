@@ -1,5 +1,5 @@
 // One world line, anchor to panel: a core over a halo.
-// The world's one line (WP-45/47/59; the Lab's wpLineSvg / wpLineWidth): anchor centre to panel centre along WorldLineRule's points (straight, soft S, coil), at WorldStackRule's Lines band, under the marks and the panel (seen only between them); width = the Line class's (cm on the wall, its min px, at most ScreenScale.LineMaxPx; the halo HaloPt more each side), tones --ts-ontap-line over --ts-ontap-halo.
+// The world's one line (WP-45/47/59; the Lab's wpLineSvg / wpLineWidth): anchor centre to panel centre along WorldLineRule's points (straight, soft S, coil), seated in the Lines row (WorldLayers.Seat: the halo rank 0, the core 1), under the marks and the panel (seen only between them); width = the Line class's (cm on the wall, its min px, at most ScreenScale.LineMaxPx; the halo HaloPt more each side), tones --ts-ontap-line over --ts-ontap-halo.
 // Two LineRenderers facing the camera. DrawIn grows the drawn share from the anchor (OT-39); Width is the core as last drawn; Draw takes two points or a polyline (the anchor first).
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,8 +9,6 @@ namespace TileStories.Wall
     public sealed class WorldLineView : MonoBehaviour
     {
         public const float HaloPt = (float)OnTapDecl.HaloPt;
-        public const int HaloOrder = WorldStackRule.LineHalo;
-        public const int CoreOrder = WorldStackRule.LineCore;
 
         private LineRenderer _core;
         private LineRenderer _halo;
@@ -73,12 +71,12 @@ namespace TileStories.Wall
             var view = go.AddComponent<WorldLineView>();
             view._ownsMaterial = shared == null;
             view._material = shared != null ? shared : new Material(Shader.Find("Sprites/Default"));
-            view._halo = view.Renderer("Halo", layer, HaloOrder);
-            view._core = view.Renderer("Core", layer, CoreOrder);
+            view._halo = view.Renderer("Halo", layer, 0);
+            view._core = view.Renderer("Core", layer, 1);
             return view;
         }
 
-        private LineRenderer Renderer(string name, int layer, int order)
+        private LineRenderer Renderer(string name, int layer, int rank)
         {
             var go = new GameObject(name);
             go.transform.SetParent(transform, false);
@@ -89,7 +87,7 @@ namespace TileStories.Wall
             lr.positionCount = 2;
             lr.alignment = LineAlignment.View;
             lr.numCapVertices = 4;
-            lr.sortingOrder = order;
+            WorldLayers.Seat(lr, WorldLayerId.Lines, rank: rank);
             lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             lr.receiveShadows = false;
             return lr;

@@ -283,6 +283,7 @@ GameObject:
   - component: {fileID: 732977954}
   - component: {fileID: 732977953}
   - component: {fileID: 732977952}
+  - component: {fileID: 732977955}
   m_Layer: 0
   m_Name: PoiCard
   m_TagString: Untagged
@@ -335,7 +336,7 @@ MonoBehaviour:
   m_PanelSettings: {fileID: 11400000, guid: 6823324fdf520a3428074ea45d980b29, type: 2}
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 0}
-  m_SortingOrder: 2
+  m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
@@ -358,6 +359,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &732977955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 732977951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1ef224c41c956643b72989a1898cfd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TileStories.Services.Ui::TileStories.Services.ScreenSeat
+  Layer: 1
 --- !u!1 &900097257
 GameObject:
   m_ObjectHideFlags: 0
@@ -731,6 +745,7 @@ GameObject:
   - component: {fileID: 1604849444}
   - component: {fileID: 1604849443}
   - component: {fileID: 1604849442}
+  - component: {fileID: 1604849445}
   m_Layer: 0
   m_Name: TourStep
   m_TagString: Untagged
@@ -850,7 +865,7 @@ MonoBehaviour:
   m_PanelSettings: {fileID: 11400000, guid: 6823324fdf520a3428074ea45d980b29, type: 2}
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 0}
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
@@ -873,6 +888,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1604849445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1604849440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1ef224c41c956643b72989a1898cfd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TileStories.Services.Ui::TileStories.Services.ScreenSeat
+  Layer: 0
 --- !u!1 &1733960529
 GameObject:
   m_ObjectHideFlags: 0
@@ -1402,6 +1430,7 @@ GameObject:
   - component: {fileID: 2115570488}
   - component: {fileID: 2115570487}
   - component: {fileID: 2115570486}
+  - component: {fileID: 2115570489}
   m_Layer: 0
   m_Name: SearchUI
   m_TagString: Untagged
@@ -1438,7 +1467,7 @@ MonoBehaviour:
   m_PanelSettings: {fileID: 11400000, guid: 6823324fdf520a3428074ea45d980b29, type: 2}
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 0}
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
@@ -1461,6 +1490,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2115570489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2115570485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1ef224c41c956643b72989a1898cfd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TileStories.Services.Ui::TileStories.Services.ScreenSeat
+  Layer: 0
 --- !u!1 &2135745104
 GameObject:
   m_ObjectHideFlags: 0
@@ -1472,6 +1514,7 @@ GameObject:
   - component: {fileID: 2135745107}
   - component: {fileID: 2135745106}
   - component: {fileID: 2135745105}
+  - component: {fileID: 2135745108}
   m_Layer: 0
   m_Name: TimeControl
   m_TagString: Untagged
@@ -1509,7 +1552,7 @@ MonoBehaviour:
   m_PanelSettings: {fileID: 11400000, guid: 6823324fdf520a3428074ea45d980b29, type: 2}
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 0}
-  m_SortingOrder: 1
+  m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
   m_WorldSpaceWidth: 1920
@@ -1532,6 +1575,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2135745108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2135745104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1ef224c41c956643b72989a1898cfd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TileStories.Services.Ui::TileStories.Services.ScreenSeat
+  Layer: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

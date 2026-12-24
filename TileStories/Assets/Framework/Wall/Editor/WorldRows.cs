@@ -1,5 +1,5 @@
 // In the world rows: 1.2.8 (App), 2.5 (this wall), each client's cell.
-// U-WC2-DEPTH: World layers (read only, WorldStackRule.Layers, its ▶ Layers: head-on, 45°, pushed back) and Classes › Marker › In front of the wall. U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at. U-WC2-8f: At once › Overlap · Overlap at most · In front by, the At once ▶ (WorldStatesDemo.AtOnce, one case a press).
+// U-WC2-DEPTH: World layers (read only, WorldStackRule.Layers, its ▶ Layers: head-on, 45°, pushed back) and Classes › Marker › In front of the wall. U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at. U-WC2-8f: At once › Overlap · Overlap at most · In front by, the At once ▶ (WorldStatesDemo.AtOnce, one case a press). U-WORLD-LAYERS-1: World layers lists the typed rows (WorldLayerId) with what hides each, the lost wall and who gives way; Classes › Wall panel › In front of the wall (WorldClassResolver.PanelCmOf, empty 10 cm).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -135,7 +135,14 @@ namespace TileStories.Editor
         }
 
         public static string LayerLine(WorldLayerRow l) =>
-            (l.By == LayerBy.Screen ? "screen" : l.By == LayerBy.Band ? "band" : "depth") + " · " + l.Draws + " · " + l.Who + (string.IsNullOrEmpty(l.Row) ? "" : " · its row: " + l.Row);
+            ByName(l.By) + (l.Reserved ? " (reserved)" : "") + " · " + l.Draws + " · " + l.Who + (string.IsNullOrEmpty(l.Row) ? "" : " · its row: " + l.Row)
+            + (string.IsNullOrEmpty(l.Setting) ? "" : " · hidden by: " + l.Setting) + (string.IsNullOrEmpty(l.LostWall) ? "" : " · lost wall: " + l.LostWall)
+            + (string.IsNullOrEmpty(l.GivesWay) ? "" : " · gives way: " + l.GivesWay);
+
+        private static string ByName(LayerBy by) => by switch
+        {
+            LayerBy.Screen => "screen", LayerBy.Band => "band", LayerBy.Depth => "depth", LayerBy.Surface => "surface band", _ => "depth buffer",
+        };
 
         public const string StatesRow = AppPrefix + "place-states", AtOnceRow = AppPrefix + "at-once";
         public const string PlayWords = "▶ Next state on the Game view", PlayFirst = "▶ Press Play first: the stage runs on the wall";
@@ -717,6 +724,9 @@ namespace TileStories.Editor
                 cell.hide = Inherit.Choice("Under an open control", cell.hide, HideKeys[(int)at.Hide], hideFrom, HideKeys, HideNames,
                     "What it does when a sheet, the Mini or the guide's panel opens over its middle.");
             }
+            if (cls == WorldClasses.Panel)
+                cell.lift_cm = Inherit.Number(PanelLiftName, cell.lift_cm, WorldClassResolver.PanelCmOf(wall, app), from(c => WorldCell.IsSet(c.lift_cm)), 0, 30, 0.5f,
+                    "How far the wall panel (On tap, the card on the wall) stands in front of the wall; empty: 10 cm, over every floating piece's first layer. On tap stops at 12 cm.");
             if (cls == WorldClasses.Marker)
                 cell.lift_cm = Inherit.Number(MarkerLiftName, cell.lift_cm, WorldClassResolver.MarkerCmOf(wall, app), from(c => WorldCell.IsSet(c.lift_cm)), 0, 30, 0.5f,
                     "How far a place's marker stands in front of a flat wall; the floating pieces start at 10 cm, so they draw over it from any angle. A marker in a 3D room keeps its own point.");
@@ -725,7 +735,7 @@ namespace TileStories.Editor
                     "How far from its place it may stand on the real wall.");
         }
 
-        public const string MarkerLiftName = "In front of the wall (cm)";
+        public const string MarkerLiftName = "In front of the wall (cm)", PanelLiftName = MarkerLiftName;
 
         private static (float Min, float Max, float Step) CmRange(string cls) =>
             cls == WorldClasses.Line ? (0.1f, 2f, 0.1f) : cls == WorldClasses.Azu ? (5f, 60f, 1f) : cls == WorldClasses.Object3D ? (10f, 300f, 5f) : (20f, 150f, 5f);

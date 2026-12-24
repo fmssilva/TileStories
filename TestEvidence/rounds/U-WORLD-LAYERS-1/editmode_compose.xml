@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-24 21:26:15Z" end-time="2026-12-24 21:28:41Z" duration="146.7419552">
+  <test-suite type="TestSuite" id="9340" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5095" result="Passed" start-time="2026-12-24 21:26:15Z" end-time="2026-12-24 21:28:41Z" duration="146.741955" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="3423" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="5049" result="Passed" start-time="2026-12-24 21:26:15Z" end-time="2026-12-24 21:28:41Z" duration="146.547009" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="29708" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="9254" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5049" result="Passed" start-time="2026-12-24 21:26:15Z" end-time="2026-12-24 21:28:41Z" duration="146.385085" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="9256" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="4249" result="Passed" start-time="2026-12-24 21:26:15Z" end-time="2026-12-24 21:28:41Z" duration="146.272538" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="9257" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="4249" result="Passed" start-time="2026-12-24 21:26:15Z" end-time="2026-12-24 21:28:41Z" duration="146.140626" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="8845" name="WallOnTapComposeRuleTests" fullname="TileStories.Editor.Tests.WallOnTapComposeRuleTests" classname="TileStories.Editor.Tests.WallOnTapComposeRuleTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-24 21:26:15Z" end-time="2026-12-24 21:28:41Z" duration="146.130867" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Wall" />
+              </properties>
+              <test-case id="8854" name="EachStylesRecipe_IsDataOnTheThemesStyleOption_AsTheLabDecided" fullname="TileStories.Editor.Tests.WallOnTapComposeRuleTests.EachStylesRecipe_IsDataOnTheThemesStyleOption_AsTheLabDecided" methodname="EachStylesRecipe_IsDataOnTheThemesStyleOption_AsTheLabDecided" classname="TileStories.Editor.Tests.WallOnTapComposeRuleTests" runstate="Runnable" seed="1670245345" result="Passed" start-time="2026-12-24 21:26:15Z" end-time="2026-12-24 21:26:15Z" duration="0.013440" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8847" name="EveryPickableCombination_OnEveryRecipe_KeepsTheBody_BreaksNoNeed_NamesEveryChange_AndAnswersAsTheLab" fullname="TileStories.Editor.Tests.WallOnTapComposeRuleTests.EveryPickableCombination_OnEveryRecipe_KeepsTheBody_BreaksNoNeed_NamesEveryChange_AndAnswersAsTheLab" methodname="EveryPickableCombination_OnEveryRecipe_KeepsTheBody_BreaksNoNeed_NamesEveryChange_AndAnswersAsTheLab" classname="TileStories.Editor.Tests.WallOnTapComposeRuleTests" runstate="Runnable" seed="1948762624" result="Passed" start-time="2026-12-24 21:26:15Z" end-time="2026-12-24 21:28:41Z" duration="145.777074" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8853" name="NoOptionWorks_ThePartIsUnused_AndAnUnknownEnvValueFailsItsNeed" fullname="TileStories.Editor.Tests.WallOnTapComposeRuleTests.NoOptionWorks_ThePartIsUnused_AndAnUnknownEnvValueFailsItsNeed" methodname="NoOptionWorks_ThePartIsUnused_AndAnUnknownEnvValueFailsItsNeed" classname="TileStories.Editor.Tests.WallOnTapComposeRuleTests" runstate="Runnable" seed="1404765333" result="Passed" start-time="2026-12-24 21:28:41Z" end-time="2026-12-24 21:28:41Z" duration="0.000377" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8848" name="NoPick_EverChangesTheBody_EveryOptionOfEveryPartOverEveryBody" fullname="TileStories.Editor.Tests.WallOnTapComposeRuleTests.NoPick_EverChangesTheBody_EveryOptionOfEveryPartOverEveryBody" methodname="NoPick_EverChangesTheBody_EveryOptionOfEveryPartOverEveryBody" classname="TileStories.Editor.Tests.WallOnTapComposeRuleTests" runstate="Runnable" seed="1998064531" result="Passed" start-time="2026-12-24 21:28:41Z" end-time="2026-12-24 21:28:41Z" duration="0.198289" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8852" name="TheCascades_AsTheLab_EveryMoveNamed_AndTheirOverridesResolveWithoutAWarning" fullname="TileStories.Editor.Tests.WallOnTapComposeRuleTests.TheCascades_AsTheLab_EveryMoveNamed_AndTheirOverridesResolveWithoutAWarning" methodname="TheCascades_AsTheLab_EveryMoveNamed_AndTheirOverridesResolveWithoutAWarning" classname="TileStories.Editor.Tests.WallOnTapComposeRuleTests" runstate="Runnable" seed="469330153" result="Passed" start-time="2026-12-24 21:28:41Z" end-time="2026-12-24 21:28:41Z" duration="0.021154" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8855" name="TheCells_TheRecipePerStyle_ThePlacesOverItsLevels_EachPartsOverride_ThePlacesMarkerWins" fullname="TileStories.Editor.Tests.WallOnTapComposeRuleTests.TheCells_TheRecipePerStyle_ThePlacesOverItsLevels_EachPartsOverride_ThePlacesMarkerWins" methodname="TheCells_TheRecipePerStyle_ThePlacesOverItsLevels_EachPartsOverride_ThePlacesMarkerWins" classname="TileStories.Editor.Tests.WallOnTapComposeRuleTests" runstate="Runnable" seed="1794631895" result="Passed" start-time="2026-12-24 21:28:41Z" end-time="2026-12-24 21:28:41Z" duration="0.000914" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8851" name="TheGreyedOptions_AsTheLab_TheWidthIgnored" fullname="TileStories.Editor.Tests.WallOnTapComposeRuleTests.TheGreyedOptions_AsTheLab_TheWidthIgnored" methodname="TheGreyedOptions_AsTheLab_TheWidthIgnored" classname="TileStories.Editor.Tests.WallOnTapComposeRuleTests" runstate="Runnable" seed="1703605001" result="Passed" start-time="2026-12-24 21:28:41Z" end-time="2026-12-24 21:28:41Z" duration="0.000872" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8856" name="TheMarkerTheEntranceAndTheArcLook_ByThePlan" fullname="TileStories.Editor.Tests.WallOnTapComposeRuleTests.TheMarkerTheEntranceAndTheArcLook_ByThePlan" methodname="TheMarkerTheEntranceAndTheArcLook_ByThePlan" classname="TileStories.Editor.Tests.WallOnTapComposeRuleTests" runstate="Runnable" seed="286436377" result="Passed" start-time="2026-12-24 21:28:41Z" end-time="2026-12-24 21:28:41Z" duration="0.000137" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8850" name="TheNamedWarnings_AsTheLab_StringsWithoutALine_HideWithTheArc_ConstellationOnAPhone_TheRolesAlike_ButtonsAlone" fullname="TileStories.Editor.Tests.WallOnTapComposeRuleTests.TheNamedWarnings_AsTheLab_StringsWithoutALine_HideWithTheArc_ConstellationOnAPhone_TheRolesAlike_ButtonsAlone" methodname="TheNamedWarnings_AsTheLab_StringsWithoutALine_HideWithTheArc_ConstellationOnAPhone_TheRolesAlike_ButtonsAlone" classname="TileStories.Editor.Tests.WallOnTapComposeRuleTests" runstate="Runnable" seed="438247526" result="Passed" start-time="2026-12-24 21:28:41Z" end-time="2026-12-24 21:28:41Z" duration="0.000883" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8846" name="TheRegistriesAndRecipes_AreTheLabs_12Parts58Options12Recipes" fullname="TileStories.Editor.Tests.WallOnTapComposeRuleTests.TheRegistriesAndRecipes_AreTheLabs_12Parts58Options12Recipes" methodname="TheRegistriesAndRecipes_AreTheLabs_12Parts58Options12Recipes" classname="TileStories.Editor.Tests.WallOnTapComposeRuleTests" runstate="Runnable" seed="1681055136" result="Passed" start-time="2026-12-24 21:28:41Z" end-time="2026-12-24 21:28:41Z" duration="0.009166" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8849" name="TheTwelveRecipes_RoundTrip_OnATablet_AndOnAPhoneAllButConstellation" fullname="TileStories.Editor.Tests.WallOnTapComposeRuleTests.TheTwelveRecipes_RoundTrip_OnATablet_AndOnAPhoneAllButConstellation" methodname="TheTwelveRecipes_RoundTrip_OnATablet_AndOnAPhoneAllButConstellation" classname="TileStories.Editor.Tests.WallOnTapComposeRuleTests" runstate="Runnable" seed="319162720" result="Passed" start-time="2026-12-24 21:28:41Z" end-time="2026-12-24 21:28:41Z" duration="0.001858" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

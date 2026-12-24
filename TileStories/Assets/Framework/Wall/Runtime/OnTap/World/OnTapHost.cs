@@ -1,3 +1,6 @@
+// On tap's host: a marker's tap opens its On tap.
+// The flow (the Lab's on-tap.js; OT-11/14/15/17/39, plan U-OT5 4b): open the place's row (OnTapRule.Buttons over the app's one action registry, Actions, set by the composition root at boot) on a wall panel of its place's group.
+// Its lift starts from the panel's own (Classes › Wall panel › In front of the wall) through OnTapDepthRule; SortingOrder is the Wall panel band the card on the wall still reads (U-CL-CARD-WORLD).
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,9 +12,6 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // On tap's host: a marker's tap opens its On tap.
-    // The flow (the Lab's on-tap.js; OT-11/14/15/17/39, plan U-OT5 4b):
-    //   - open: the place's row (OnTapRule.Buttons over the app's one action registry: Actions, set by the composition root at boot; the
     public sealed class OnTapHost : MonoBehaviour
     {
         public const string HostName = "on tap";
@@ -166,7 +166,7 @@ namespace TileStories.Wall
             (View, Panel, OpenPoiId, Row) = (view, panel, poiId, row);
             Marker = _session.SpawnedMarkers.FirstOrDefault(m => m != null && m.PoiId == poiId);
             if (Marker != null && OnTapComposeRule.MarkerOf(plan, true, false, false) == "show") Marker.SetSelected(true);
-            Depth = OnTapDepthRule.Of(plan[OnTapComposeRule.Lift], new TapFacing(0, false, 0, 0), 0, 0, 0, 1, null);
+            Depth = OnTapDepthRule.Of(plan[OnTapComposeRule.Lift], new TapFacing(0, false, 0, 0), 0, 0, 0, 1, null, null, panel.Lift);
             panel.Lift = (float)(Depth.Layered ? Depth.WordsZ : Depth.Z);
             var size = view.Content.DesignSize;
             Idle = OnTapIdleRule.Of(OnTapIdleRule.LookOf(plan[OnTapComposeRule.Idle]), FormAt(view), size.magnitude / 2);
