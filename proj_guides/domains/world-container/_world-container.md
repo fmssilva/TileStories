@@ -390,6 +390,8 @@ Este é o plano único: junta §11-§18, §20-§20e (o mais novo ganha) e as rec
 - Demo: **At once** com 1-4 peças, só a flutuar e 1 encaixada + a flutuar, nos 4 formatos.
 - Aceitação: telemóvel/tablet × ao alto/deitado × 2 casos (EditMode) · 10 % → 50 % → a mais antiga volta · o cartão nunca sobre a peça pousada · parede plana igual · prints.
 
+- **Plano aceite 24 Dez (`rounds/U-WC2-8f.md`):** `WorldLayer.Arrange` é o único dono do conjunto · orçamento fica ≤ 3 Float · re-arranja só quando o conjunto muda ou a área vira ao alto/deitado · peça mexida sai do arranjo e passa a obstáculo · sem espaço o painel do cartão encolhe e depois vai à doca · linhas espelho no 2.5 · degraus de 10 % até 50 %.
+
 **R6 · U-WC2-8i · boneco 3D da posição (M) · depois da 8f**
 - Faz: `StandingFigureView`: boneco 3D verde translúcido, a brilhar e a pulsar, ao centro em baixo da área livre, sem ligação a uma peça; uma seta 3D sai de debaixo dele e corre na direção certa (esquerda, direita, frente, trás, diagonais); sem mancha. À chegada as setas somem, o boneco fica dourado e sobe um ✓ dourado (CTA), depois some tudo. Substitui o chevron 2D da pessoa (o par da U-WC2-5); o chevron do telemóvel fica na peça; a pílula «Move this way» e o aviso «Too close» ficam.
 - Design: `--ts-positive`, `--ts-glow-*`, dourado CTA, ícone `check`; tokens novos `--ts-cmp-standing-size/-alpha`.
