@@ -77,6 +77,6 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 
 ### 10.9 Pontas soltas
 - Vivem no `_todo.md` de cada domínio (`proj_guides/domains/<d>/_todo.md`; transversais: `domains/_todo_geral.md`). Leio o do domínio antes de planear a ronda dele.
-- **Vermelhos da Parede (24 Dez, U-TEST-SPEED, não provados antigos):** TimeControl ×4, WallPanel ×2, WorldPlacing drag/tap/carry ×3 (→ a U-WC2-8QA vê primeiro), WallArSession, EffectDirector, WorldPrint Back, TowardTheBottom_BesideAzu → U-HEALTH.
+- **Vermelhos da Parede (24 Dez, U-TEST-SPEED, não provados antigos):** TimeControl ×4, WallPanel ×2, WorldPlacing drag/tap/carry ×3 (sozinhos 18/18 verdes: dependem da ordem da corrida grande), WallArSession, EffectDirector, WorldPrint Back, TowardTheBottom_BesideAzu → U-HEALTH.
 - **Escolhas dele 23 Dez (noite), nos planos (`app-tab/_app-tab.md`):** barra de topo = linha A → U-KIT-TOPBAR fase B pronta; separadores: 5 níveis, sem regra de níveis → U-KIT-SEP-1 pronta; ícones: P7-P10 + «move» = o desenho dele + «Use icon colour» (Premium não, Playful sim) + traço mais fino no Premium (folha na U-ICONS-PRINTS).
 - **Estudo feito (24 Dez), à espera dele na página de revisão:** U-KIT-HELPERS (23 decisões; HELPERS-1 absorveria a 8b2, por isso a 8b2 espera) — secção «Helpers» da tab App (setas, chevrons, pegas, marcas, boneco), aspeto + movimento nível jogo, Premium vs Playful, use cases (contentor, Jogos, circuitos, Compose/Instagram); para ele ver de manhã.
