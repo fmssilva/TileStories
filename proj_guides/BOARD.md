@@ -78,3 +78,4 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 ### 10.9 Pontas soltas
 - Vivem no `_todo.md` de cada domínio (`proj_guides/domains/<d>/_todo.md`; transversais: `domains/_todo_geral.md`). Leio o do domínio antes de planear a ronda dele.
 - **Escolhas dele 23 Dez (noite), nos planos (`app-tab/_app-tab.md`):** barra de topo = linha A → U-KIT-TOPBAR fase B pronta; separadores: 5 níveis, sem regra de níveis → U-KIT-SEP-1 pronta; ícones: P7-P10 + «move» = o desenho dele + «Use icon colour» (Premium não, Playful sim) + traço mais fino no Premium (folha na U-ICONS-PRINTS).
+- **Estudo a correr (24 Dez, sem Unity):** U-KIT-HELPERS — secção «Helpers» da tab App (setas, chevrons, pegas, marcas, boneco), aspeto + movimento nível jogo, Premium vs Playful, use cases (contentor, Jogos, circuitos, Compose/Instagram); para ele ver de manhã.
