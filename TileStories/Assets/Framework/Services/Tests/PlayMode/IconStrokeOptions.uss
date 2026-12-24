@@ -1,0 +1,4 @@
+/* Test-only Premium icon stroke options for the U-ICONS-PRINTS print walk. */
+.so-150 .ts-icon, .so-150 .ts-navbar .ts-icon, .so-150 .ts-navbar__icon.ts-icon, .so-150 .ts-navbar__disc-icon.ts-icon { --icon-stroke: 1.5; }
+.so-125 .ts-icon, .so-125 .ts-navbar .ts-icon, .so-125 .ts-navbar__icon.ts-icon, .so-125 .ts-navbar__disc-icon.ts-icon { --icon-stroke: 1.25; }
+.so-100 .ts-icon, .so-100 .ts-navbar .ts-icon, .so-100 .ts-navbar__icon.ts-icon, .so-100 .ts-navbar__disc-icon.ts-icon { --icon-stroke: 1; }
