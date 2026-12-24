@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-24 16:48:21Z" end-time="2026-12-24 16:48:26Z" duration="4.7545345">
+  <test-suite type="TestSuite" id="9289" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2040" result="Passed" start-time="2026-12-24 16:48:21Z" end-time="2026-12-24 16:48:26Z" duration="4.754535" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="6937" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2006" result="Passed" start-time="2026-12-24 16:48:21Z" end-time="2026-12-24 16:48:26Z" duration="4.733435" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="29708" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="9284" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2006" result="Passed" start-time="2026-12-24 16:48:21Z" end-time="2026-12-24 16:48:26Z" duration="4.717964" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="9285" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2006" result="Passed" start-time="2026-12-24 16:48:21Z" end-time="2026-12-24 16:48:26Z" duration="4.703905" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="8890" name="SceneLeakGuardSceneTests" fullname="TileStories.Tests.SceneLeakGuardSceneTests" classname="TileStories.Tests.SceneLeakGuardSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-24 16:48:21Z" end-time="2026-12-24 16:48:26Z" duration="4.684872" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="TestKit" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 180ms.
+]]></output>
+            <test-case id="8892" name="AQueryLeftBehind_IsReported" fullname="TileStories.Tests.SceneLeakGuardSceneTests.AQueryLeftBehind_IsReported" methodname="AQueryLeftBehind_IsReported" classname="TileStories.Tests.SceneLeakGuardSceneTests" runstate="Runnable" seed="1343124358" result="Passed" start-time="2026-12-24 16:48:24Z" end-time="2026-12-24 16:48:24Z" duration="0.199293" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="8891" name="ASelectionLeftBehind_IsReported_WithTheCardItOpened" fullname="TileStories.Tests.SceneLeakGuardSceneTests.ASelectionLeftBehind_IsReported_WithTheCardItOpened" methodname="ASelectionLeftBehind_IsReported_WithTheCardItOpened" classname="TileStories.Tests.SceneLeakGuardSceneTests" runstate="Runnable" seed="432407588" result="Passed" start-time="2026-12-24 16:48:24Z" end-time="2026-12-24 16:48:26Z" duration="1.577518" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="8899" name="UnattendedRunTests" fullname="TileStories.Tests.UnattendedRunTests" classname="TileStories.Tests.UnattendedRunTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-24 16:48:26Z" end-time="2026-12-24 16:48:26Z" duration="0.015568" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="TestKit" />
+            </properties>
+            <test-case id="8900" name="ThePlayModeRun_IsUnattended" fullname="TileStories.Tests.UnattendedRunTests.ThePlayModeRun_IsUnattended" methodname="ThePlayModeRun_IsUnattended" classname="TileStories.Tests.UnattendedRunTests" runstate="Runnable" seed="221440251" result="Passed" start-time="2026-12-24 16:48:26Z" end-time="2026-12-24 16:48:26Z" duration="0.001413" asserts="0">
+              <properties>
+                <property name="Category" value="Core" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 2 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.SceneLeakGuardSceneTests.ASelectionLeftBehind_IsReported_WithTheCardItOpened (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,5219.0,1.00;0.0,6877.0,390.0,2269.0,1.00;0.0,9146.0,390.0,5779.0,1.00;0.0,14925.0,390.0,1635.0,1.00;0.0,16560.0,390.0,2019.0,1.00;0.0,18579.0,390.0,1100.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00|
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

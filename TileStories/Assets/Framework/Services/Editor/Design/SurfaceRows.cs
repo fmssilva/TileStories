@@ -1,12 +1,13 @@
-// App > 1.2.2 Level 1 · Surfaces (U-CL KIT-U1, AT-263/265; one glass U-CL-PROP-MEDIA): the one glass's opacity (every face), the inverse tone, blur and saturation, one cell per
-// Theme x Mode; Cell (shared with the lines', elements' and bars' sliders; a halo's strength = its glow layer's alpha) writes the asset in one
-// Undo step and regenerates its one sheet, so every screen and the demo follow; Demo opens a level's demo page.
+// App > 1.2.2 Surfaces: glass opacity, inverse tone, blur, saturation per look.
+// One cell per Theme x Mode (U-CL KIT-U1, AT-263/265; one glass U-CL-PROP-MEDIA); Cell, shared with the lines', elements' and bars' sliders
+// (a halo's strength = its glow layer's alpha), writes the asset in one Undo step and regenerates its sheet; Demo opens a level's demo page.
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TileStories.DevTools;
 using TileStories.Services;
 
@@ -131,14 +132,19 @@ namespace TileStories.Editor
         public static void Open(ComponentGalleryHarness.Page page)
         {
             var harness = Object.FindFirstObjectByType<ComponentGalleryHarness>();
-            if (harness == null && !EditorApplication.isPlaying && EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            if (harness == null && !EditorApplication.isPlaying)
             {
+                if (Enumerable.Range(0, SceneManager.sceneCount).Any(i => SceneManager.GetSceneAt(i).isDirty))
+                {
+                    EditorNotice.Queue("Save the open scene first", "The open scene has unsaved changes and the demo screen would replace it. Save the scene (Ctrl+S), then press the demo button again.");
+                    return;
+                }
                 EditorSceneManager.OpenScene(GalleryScene);
                 harness = Object.FindFirstObjectByType<ComponentGalleryHarness>();
             }
             if (harness == null) return;
             harness.Show(page, -1);
-            EditorApplication.ExecuteMenuItem("Window/General/Game");
+            UnityBehind.ShowGameView();
         }
 
         [EditorRow(Prefix + "glass")]

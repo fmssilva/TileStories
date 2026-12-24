@@ -7,10 +7,19 @@ using UnityEngine;
 
 namespace TileStories.Editor
 {
-    // Opens and focuses Editor windows without taking the OS foreground from the developer's app.
-    // Unity behind: windows open unfocused, keyboard focus moves inside Unity only, Play Mode focuses no Game view.
+    // Opens and focuses Editor windows without raising Unity over the developer's app.
+    // Windows open unfocused, keyboard focus moves inside Unity only, the Game view row shows it the same way;
+    // every Play Mode view is set to Play Unfocused after each domain reload and before Play starts (none open: one opens behind).
+    [InitializeOnLoad]
     public static class UnityBehind
     {
+        static UnityBehind()
+        {
+            EditorApplication.delayCall += () => KeepPlayModeViewsUnfocused();
+            EditorApplication.playModeStateChanged -= BeforePlay;
+            EditorApplication.playModeStateChanged += BeforePlay;
+        }
+
         public static bool UnityInFront => ForegroundProcessId() == CurrentProcessId;
 
         public static T OpenUtility<T>(string title) where T : EditorWindow
@@ -35,25 +44,45 @@ namespace TileStories.Editor
             else FocusView(window);
         }
 
-        public static bool PlayModeViewsUnfocused()
+        public static bool KeepPlayModeViewsUnfocused()
         {
-            if (EnterPlayModeBehavior == null || GameView == null) return false;
-            var views = Resources.FindObjectsOfTypeAll(PlayModeView);
-            if (views.Length == 0)
-            {
-                var gameView = (EditorWindow)ScriptableObject.CreateInstance(GameView);
-                EnterPlayModeBehavior.SetValue(gameView, PlayUnfocused);
-                ShowUtility(gameView);
-                return true;
-            }
+            if (EnterPlayModeBehavior == null) return false;
             bool changed = false;
-            foreach (var view in views)
+            foreach (var view in Resources.FindObjectsOfTypeAll(PlayModeView))
             {
                 if (Equals(EnterPlayModeBehavior.GetValue(view), PlayUnfocused)) continue;
                 EnterPlayModeBehavior.SetValue(view, PlayUnfocused);
                 changed = true;
             }
             return changed;
+        }
+
+        public static bool PlayModeViewsUnfocused()
+        {
+            if (EnterPlayModeBehavior == null || GameView == null) return false;
+            if (Resources.FindObjectsOfTypeAll(PlayModeView).Length > 0) return KeepPlayModeViewsUnfocused();
+            OpenGameView();
+            return true;
+        }
+
+        public static void ShowGameView()
+        {
+            if (GameView == null) return;
+            var views = Resources.FindObjectsOfTypeAll(GameView);
+            if (views.Length == 0) OpenGameView();
+            else Focus((EditorWindow)views[0]);
+        }
+
+        private static void BeforePlay(PlayModeStateChange change)
+        {
+            if (change == PlayModeStateChange.ExitingEditMode) PlayModeViewsUnfocused();
+        }
+
+        private static void OpenGameView()
+        {
+            var gameView = (EditorWindow)ScriptableObject.CreateInstance(GameView);
+            EnterPlayModeBehavior?.SetValue(gameView, PlayUnfocused);
+            ShowUtility(gameView);
         }
 
         private static IntPtr OtherAppInFront()
