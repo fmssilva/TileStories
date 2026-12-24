@@ -2,6 +2,7 @@
 """Doc check: a domain decision doc shows only what is true now, with one current image per screen.
 
 python tools/doc_check.py <doc.md> [...]      exit 0 = clean
+python tools/doc_check.py                     the code-synced tables: _app-tab.md rule 4b = WorldStackRule.Layers (U-WORLD-LAYERS-0)
 Doc: `Estado: maqueta | pronto | unity`; each screen is `## <n>. <name>` with one `![agora](...)`.
 Any state: images exist, one `agora` per screen, no history words, no unused file in screens/, size cap.
 pronto/unity: also no `### Notas` / `### Proposta` left, and the lines Fica, Editor, Dados, Prova + Código are filled.
@@ -62,14 +63,66 @@ def check(path):
     return out
 
 
+ROOT = Path(__file__).resolve().parent.parent
+APP_TAB = ROOT / "proj_guides/domains/app-tab/_app-tab.md"
+STACK_RULE = ROOT / "TileStories/Assets/Framework/Wall/Runtime/Rules/World/WorldStackRule.cs"
+BY = {"ecrã": "Screen", "faixa": "Band", "profundidade": "Depth"}
+
+
+def code_layers(cs):
+    """[(name, by)] of WorldStackRule.Layers, front to back."""
+    body = cs.split("Layers = new[]", 1)[1].split("};", 1)[0]
+    return re.findall(r'new WorldLayerRow\("([^"]+)",\s*LayerBy\.(\w+)', body)
+
+
+def doc_layers(md):
+    """[(name, by)] of the table under rule 4b: the first `code` name of the first cell, the «Por» cell's first word."""
+    part = md.split("4b. **Camadas do mundo**", 1)[1]
+    rows = []
+    for line in part.split("\n")[1:]:
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not line.strip().startswith("|"):
+            if rows:
+                break
+            continue
+        if len(cells) < 2 or cells[1] == "Por" or set(cells[0]) <= set("-"):
+            continue
+        name = re.search(r"`([^`]+?)(?::[^`]*)?`", cells[0])
+        word = re.match(r"[^\s(*]+", cells[1])
+        rows.append((name.group(1) if name else cells[0], BY.get(word.group(0) if word else "", cells[1])))
+    return rows
+
+
+def check_world_layers(md=None, cs=None):
+    """The 4b table equals the code's rows: the same names, in the same order, each with the same «Por»."""
+    md = md if md is not None else APP_TAB.read_text(encoding="utf-8-sig")
+    cs = cs if cs is not None else STACK_RULE.read_text(encoding="utf-8-sig")
+    code, doc = code_layers(cs), doc_layers(md)
+    out = []
+    if not code:
+        out.append("WorldStackRule.Layers: nenhuma linha lida")
+    for i in range(max(len(code), len(doc))):
+        c = code[i] if i < len(code) else None
+        d = doc[i] if i < len(doc) else None
+        if c != d:
+            out.append(f"4b linha {i + 1}: doc {d or '(falta)'} ≠ código {c or '(falta)'}")
+    return out, len(code)
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except AttributeError:
         pass
-    if len(sys.argv) < 2:
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
         print(__doc__)
         return 2
+    if len(sys.argv) < 2:
+        hits, n = check_world_layers()
+        for h in hits:
+            print(f"_app-tab.md: {h}")
+        print(f"doc_check: tabela 4b = WorldStackRule.Layers ({n} linhas): " + ("ok" if not hits else f"{len(hits)} problema(s)"))
+        return 1 if hits else 0
     bad = 0
     for a in sys.argv[1:]:
         p = Path(a)

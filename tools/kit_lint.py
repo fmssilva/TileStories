@@ -50,8 +50,17 @@ Checks (each a section in the output):
                         *Separator* on VisualElement, no *Divider*/*Separator* element's height, background or border set by hand, and no
                         runtime sheet rule on a divider/separator selector with a background-color, border width/colour or height. No baseline.
                         Mirrored by TsDividerTests.NoSeparatorIsDrawnOutsideTheKit
-  A file's key in 10-15 carries its count (`x2`): more is red, fewer is red until the baseline is shrunk.
-Baseline (tools/kit_lint.baseline): one `## <section> · why` block a section; in sections 10-14 every line ends `| why: <finding, round>`.
+  18 world order by hand  U-WORLD-LAYERS-0 (24 Dec), 18-19 over every C# file of Assets/Framework and Assets/Apps but tests, Editor and
+                        generated code (runtime, Dev demos, DevTools), comments and strings blanked: a sortingOrder / SortingOrder / HaloOrder /
+                        CoreOrder write outside WorldStackRule whose value is no band or call of it (a sum, an alias, a number: red), any
+                        renderQueue or sorting layer write. Allowed lines read from WorldStackGuardTests.Allowed (its Wall/Runtime scan, widened)
+  19 world depth by hand  an offset along the wall's normal (x.forward *, * x.forward, x.Normal *, normal *, localPosition.z =; a turned
+                        Vector3.forward is no normal) outside WorldDepth and the owners and allowed files of WorldDepthGuardTests; screen UI
+                        (the kit's Ui/) has no wall and is exempt
+  20 order in assets    a .prefab/.unity under Assets/Framework or Assets/Apps saving a non-zero m_SortingOrder / sorting layer (also as a
+                        prefab override) or a LineRenderer (the lines' order is code's). No Unity mirror
+  A file's key in 10-15 and 18-20 carries its count (`x2`): more is red, fewer is red until the baseline is shrunk.
+Baseline (tools/kit_lint.baseline): one `## <section> · why` block a section; in sections 10-15 and 18-20 every line ends `| why: <finding, round>`.
   --baseline only shrinks: it drops what is fixed and adds a key only as a section's first snapshot (no block yet), a lower count of a
   known key, or a known key whose file moved; any other new key is refused (exit 1). round_check: a round that touches a file of the
   baseline clears its lines, or its round file says `Baseline: kept <file> — <reason>`.
@@ -953,6 +962,140 @@ def check_icons(out, files, section):
     return len(files)
 
 
+# ---------- 18-20: the world's draw order and depth by hand (U-WORLD-LAYERS-0) ----------
+WALL_RT = "Assets/Framework/Wall/Runtime"
+STACK_GUARD = PROJECT / "Assets/Framework/Wall/Tests/EditMode/WorldStackGuardTests.cs"
+DEPTH_GUARD = PROJECT / "Assets/Framework/Wall/Tests/EditMode/WorldDepthGuardTests.cs"
+STACK_OWNER = WALL_RT + "/Rules/World/WorldStackRule.cs"
+# WorldStackGuardTests.Write, its lhs widened by nothing, its rhs never a lambda's arrow
+ORDER_WRITE = re.compile(r"(?P<lhs>[\w.]*\b(?:sortingOrder|SortingOrder|HaloOrder|CoreOrder))\s*(?P<op>[+\-*/]?=)(?![=>])\s*(?P<rhs>[^;]+);")
+LAYER_WRITE = re.compile(r"[\w.]*\b(?:renderQueue|sortingLayerName|sortingLayerID|sortingLayer)\s*[+\-*/]?=(?![=>])")
+THROUGH_THE_RULE = re.compile(r"^WorldStackRule\.\w+(?:\([^;]*\))?$")
+# WorldDepthGuardTests.Normal (a turned axis, Vector3.forward, is no normal) + the other spellings of the wall's normal
+DEPTH_WRITE = re.compile(r"(?<![\w.])(?!Vector3\.)[A-Za-z_][\w.]*\.forward\s*\*|\*\s*(?!Vector3\.)[A-Za-z_][\w.]*\.forward\b"
+                         r"|(?<![\w.])(?:[A-Za-z_][\w.]*\.)?\w*[Nn]ormal\s*\*|\*\s*(?:[A-Za-z_][\w.]*\.)?\w*[Nn]ormal\b"
+                         r"|\blocalPosition\s*\.\s*z\s*=(?![=>])")
+# screen UI knows no wall: a normal there is a 2D curve's (DemoHandRule)
+DEPTH_EXEMPT = (KIT_UI,)
+ASSET_DOC = re.compile(r"^--- !u!(\d+) &(-?\d+)[^\n]*\n", re.M)
+LINE_RENDERER = "120"
+
+
+def world_files(lint):
+    """Every C# file of the framework and the apps but tests, Editor code and generated code (runtime, Dev demos, DevTools)."""
+    return [(p, lint.read(p)) for p in lint.project_files((".cs",)) if not any(x in p for x in ("/Tests/", "/Editor/", "/TestKit/", "/Generated/"))]
+
+
+def guard_paths(text, name):
+    """{path: [allowed lines] or reason} of a Unity guard's `Name` table, `Root + "/x.cs"` keys resolved."""
+    root = re.search(r'const string Root = "([^"]+)"', text).group(1)
+    body = text.split(name + " =", 1)[1].split("};", 1)[0]
+    out = {}
+    for key, value in re.findall(r'\[\s*Root\s*\+\s*"([^"]+)"\s*\]\s*=\s*([^\n]*)', body):
+        out[root + key] = re.findall(r'"((?:[^"\\]|\\.)*)"', value)
+    return out
+
+
+def guard_owners(text):
+    root = re.search(r'const string Root = "([^"]+)"', text).group(1)
+    body = text.split("Owners =", 1)[1].split("};", 1)[0]
+    return [root + p for p in re.findall(r'Root\s*\+\s*"([^"]+)"', body)]
+
+
+def order_hits(p, text, allowed):
+    """{normalised write: [lines]} of the draw orders a file writes by hand (WorldStackGuardTests.Strays, every root)."""
+    if p == STACK_OWNER or not any(n in text for n in ("ortingOrder", "HaloOrder", "CoreOrder", "renderQueue", "sortingLayer")):
+        return {}
+    code, ok, out = blanked(text), allowed.get(p, []), {}
+    for m in ORDER_WRITE.finditer(code):
+        rhs = re.sub(r"\s+", " ", m.group("rhs").strip())
+        line = re.sub(r"\s+", " ", m.group("lhs") + " = " + rhs)
+        if m.group("op") == "=" and THROUGH_THE_RULE.match(rhs) or line in ok:
+            continue
+        out.setdefault(line, []).append(code.count("\n", 0, m.start()) + 1)
+    for m in LAYER_WRITE.finditer(code):
+        out.setdefault(re.sub(r"\s+", "", m.group(0)), []).append(code.count("\n", 0, m.start()) + 1)
+    return out
+
+
+def depth_hits(p, text, owners):
+    """{offset: [lines]} of the offsets along the wall's normal a file writes by hand (WorldDepthGuardTests.Strays, every root)."""
+    if p in owners or p.startswith(DEPTH_EXEMPT) or not any(n in text for n in ("forward", "ormal", "localPosition")):
+        return {}
+    code, out = blanked(text), {}
+    for m in DEPTH_WRITE.finditer(code):
+        out.setdefault(re.sub(r"\s+", "", m.group(0)), []).append(code.count("\n", 0, m.start()) + 1)
+    return out
+
+
+def check_world_order(lint, out, files=None):
+    """18: a sortingOrder (or Sorting/Halo/Core Order) written outside WorldStackRule whose value is not one of its bands or calls,
+    or any renderQueue / sorting layer write; WorldStackGuardTests' allowed lines stay allowed."""
+    files = files if files is not None else world_files(lint)
+    allowed = guard_paths(STACK_GUARD.read_text(encoding="utf-8"), "Allowed")
+    for p, text in files:
+        for line, at in order_hits(p, text, allowed).items():
+            out.append(f"{p}:{at[0]}: {line} x{len(at)}: a draw order of its own; world: a band or call of WorldStackRule; screen documents: ScreenStack (U-WORLD-LAYERS-1); _app-tab 4b",
+                       key=owner_key(p, line, len(at), "world order by hand"))
+    return len(files)
+
+
+def check_world_depth(lint, out, files=None):
+    """19: an offset along the wall's normal (x.forward *, * x.forward, x.Normal *, normal *, localPosition.z =) outside WorldDepth and
+    the depth owners WorldDepthGuardTests names (and its allowed files)."""
+    files = files if files is not None else world_files(lint)
+    text = DEPTH_GUARD.read_text(encoding="utf-8")
+    owners = set(guard_owners(text)) | set(guard_paths(text, "Allowed"))
+    for p, code in files:
+        for hit, at in depth_hits(p, code, owners).items():
+            out.append(f"{p}:{at[0]}: {hit} x{len(at)}: a distance from the wall of its own; use WorldDepth (Off, OnWall, Cm, Lifted)",
+                       key=owner_key(p, hit, len(at), "world depth by hand"))
+    return len(files)
+
+
+def asset_hits(text):
+    """{what: count} of the orders a scene or prefab saves: a non-zero sorting order or layer (also as a prefab override), a LineRenderer
+    (the lines' order is WorldLineView's, set in code)."""
+    heads = list(ASSET_DOC.finditer(text))
+    docs = [(m.group(1), m.group(2), text[m.end():n.start() if n else len(text)]) for m, n in zip(heads, heads[1:] + [None])]
+    names = {fid: (re.search(r"^  m_Name: ?(.*)$", body, re.M) or [None, ""])[1].strip() for cls, fid, body in docs if cls == "1"}
+    out = {}
+
+    def add(what):
+        out[what] = out.get(what, 0) + 1
+
+    for cls, fid, body in docs:
+        go = re.search(r"^  m_GameObject: \{fileID: (-?\d+)", body, re.M)
+        name = names.get(go.group(1), "") if go else ""
+        name = name or "(unnamed)"
+        for prop in ("m_SortingOrder", "m_SortingLayerID", "m_SortingLayer"):
+            v = re.search(rf"^  {prop}: (-?\d+)\s*$", body, re.M)
+            if v and int(v.group(1)) != 0:
+                add(f"{name} {prop} {v.group(1)}")
+        for prop, v in re.findall(r"propertyPath: (m_SortingOrder|m_SortingLayerID|m_SortingLayer)\s*\n\s*value: (-?\d+)", body):
+            if int(v) != 0:
+                add(f"{name} override {prop} {v}")
+        if cls == LINE_RENDERER:
+            add(f"{name} LineRenderer saved")
+    return out
+
+
+def check_order_in_assets(lint, out):
+    """20: a scene or prefab under the framework or the apps that saves a draw order (see asset_hits)."""
+    n = 0
+    for p in lint.project_files((".prefab", ".unity")):
+        if "/Tests/" in p:
+            continue
+        n += 1
+        text = (PROJECT / p).read_text(encoding="utf-8", errors="replace")
+        if "m_Sorting" not in text and "!u!120 " not in text:
+            continue
+        for what, count in asset_hits(text).items():
+            out.append(f"{p}: {what} x{count}: a draw order saved in an asset; the order is code's (WorldStackRule; screen documents: ScreenStack)",
+                       key=owner_key(p, what, count, "order in assets"))
+    return n
+
+
 def owner_key(p, match, n, tag):
     return f"{p}: {match} x{n} ({tag})"
 
@@ -972,11 +1115,14 @@ WHY = " | why: "
 SECTION_OF_TAG = {"literal ratchet": "1 literal ratchet", "one glass": "7 one glass", "client look": "8 client pages",
                   "domain UI class": "9 domain UI classes", "domain USS block": "9 domain UI classes", "domain UXML": "9 domain UI classes",
                   "path by hand": "10 path by hand", "icon by name": "15 icon by name", "icon outside the list": "16 icon outside the list",
-                  **{r.tag: r.section for r in OWNER_RULES}}
+                  "world order by hand": "18 world order by hand", "world depth by hand": "19 world depth by hand",
+                  "order in assets": "20 order in assets", **{r.tag: r.section for r in OWNER_RULES}}
 SECTION_ORDER = ["1 literal ratchet", "7 one glass", "8 client pages", "9 domain UI classes", "10 path by hand", "11 raw controls",
-                 "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name", "16 icon outside the list", "other"]
+                 "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name", "16 icon outside the list", "18 world order by hand",
+                 "19 world depth by hand", "20 order in assets", "other"]
 # sections born with U-KIT-GUARD2: every baseline line says why it stays (its finding, its round)
-REASONED = {"10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name"}
+REASONED = {"10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name",
+            "18 world order by hand", "19 world depth by hand", "20 order in assets"}
 NAMES_OWNER = re.compile(r"\bfinding \d+|\bU-[A-Z0-9]+")
 COUNTED = re.compile(r"^(.*) x(\d+) \(([^()]+)\)$")
 
@@ -1059,6 +1205,9 @@ BLOCK_WHY = {
     "14 world by hand": "world placement outside the world container (U-KIT-GUARD2 snapshot); a reason a line",
     "15 icon by name": "icons asked by drawing name outside the kit (U-ICONS-1 snapshot); a reason a line",
     "16 icon outside the list": "never baselined: a name the registry does not know",
+    "18 world order by hand": "draw orders written outside WorldStackRule (U-WORLD-LAYERS-0 snapshot); a line leaves with its round",
+    "19 world depth by hand": "offsets along the wall's normal outside WorldDepth (U-WORLD-LAYERS-0 snapshot); a line leaves with its round",
+    "20 order in assets": "draw orders saved in scenes and prefabs (U-WORLD-LAYERS-0 snapshot); a line leaves with its round",
     "other": "problems with no section tag",
 }
 
@@ -1108,6 +1257,10 @@ def main():
     run("15 icon by name", lambda: check_icons(out, iconed, 15))
     run("16 icon outside the list", lambda: check_icons(out, iconed, 16))
     run("17 separators", lambda: check_separators(lint, out))
+    worlds = world_files(lint)
+    run("18 world order by hand", lambda: check_world_order(lint, out, worlds))
+    run("19 world depth by hand", lambda: check_world_depth(lint, out, worlds))
+    run("20 order in assets", lambda: check_order_in_assets(lint, out))
     found = {}
     for key, msg in out:
         found.setdefault(key, msg)

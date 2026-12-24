@@ -47,5 +47,24 @@ class DocCheck(unittest.TestCase):
         self.assertTrue(any("Dados" in x for x in self.run_on(body=BODY.replace("- **Dados:** x\n", "- **Dados:**\n"))))
 
 
+class WorldLayersTable(unittest.TestCase):
+    """U-WORLD-LAYERS-0: the 4b table of _app-tab.md equals WorldStackRule.Layers (names, order, «Por»)."""
+    CS = 'Layers = new[] { new WorldLayerRow("Screen UI", LayerBy.Screen, "a", "b"), new WorldLayerRow("Lines", LayerBy.Band, "c", "d"), };'
+    MD = ("  4b. **Camadas do mundo** x\n\n     | Camada | Por | Quem |\n     |---|---|---|\n"
+          "     | UI de ecrã (`Screen UI`: barra) | ecrã | as páginas |\n     | Linhas (`Lines`) | faixa (7200) | `WorldLineView` |\n\n  5. x\n")
+
+    def test_the_repo_table_equals_the_code(self):
+        self.assertEqual([], dc.check_world_layers()[0])
+
+    def test_equal_is_green(self):
+        self.assertEqual([], dc.check_world_layers(self.MD, self.CS)[0])
+
+    def test_a_planted_row_a_wrong_by_or_a_swapped_order_is_red(self):
+        self.assertEqual(1, len(dc.check_world_layers(self.MD.replace("faixa (7200)", "profundidade"), self.CS)[0]))
+        self.assertEqual(1, len(dc.check_world_layers(self.MD.replace("\n\n  5.", "\n     | Nova (`New layer`) | faixa | x |\n\n  5."), self.CS)[0]))
+        swapped = self.CS.replace('"Screen UI", LayerBy.Screen', "X").replace('"Lines", LayerBy.Band', '"Screen UI", LayerBy.Screen').replace("X", '"Lines", LayerBy.Band')
+        self.assertEqual(2, len(dc.check_world_layers(self.MD, swapped)[0]))
+
+
 if __name__ == "__main__":
     unittest.main()

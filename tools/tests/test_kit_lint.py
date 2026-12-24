@@ -175,6 +175,54 @@ class BaselineTests(unittest.TestCase):
         self.assertIn("Assets/Framework/Card/Runtime/ArPlacement/ArPlacementService.cs", kit_lint.baseline_files())
 
 
+class WorldLayersTests(unittest.TestCase):
+    """Sections 18-20 (U-WORLD-LAYERS-0): a draw order, a wall offset or a saved order planted outside the one owner is red; the owner,
+    a read through it, an allowed line and a turned axis are not."""
+    PLANT = "Assets/Framework/Games/Runtime/World/Planted.cs"
+
+    def orders(self, p, code):
+        allowed = kit_lint.guard_paths(kit_lint.STACK_GUARD.read_text(encoding="utf-8"), "Allowed")
+        return sorted(kit_lint.order_hits(p, code, allowed))
+
+    def depths(self, p, code):
+        text = kit_lint.DEPTH_GUARD.read_text(encoding="utf-8")
+        return sorted(kit_lint.depth_hits(p, code, set(kit_lint.guard_owners(text)) | set(kit_lint.guard_paths(text, "Allowed"))))
+
+    def test_18_a_planted_order_is_red_a_band_a_call_a_comparison_and_an_allowed_line_are_not(self):
+        red = ("class P { void A() { r.sortingOrder = 7; c.sortingOrder = other.sortingOrder + 1; r.sortingOrder += WorldStackRule.Marks;"
+               " d.sortingOrder = OnTapHost.SortingOrder; m.renderQueue = 3000; r.sortingLayerName = \"Top\"; } }")
+        self.assertEqual(["c.sortingOrder = other.sortingOrder + 1", "d.sortingOrder = OnTapHost.SortingOrder", "m.renderQueue=",
+                          "r.sortingLayerName=", "r.sortingOrder = 7", "r.sortingOrder = WorldStackRule.Marks"], self.orders(self.PLANT, red))
+        green = ("class P { int SortingOrder => WorldStackRule.Panel; void A() { r.sortingOrder = WorldStackRule.Marks;"
+                 " x.sortingOrder = WorldStackRule.Body(true, rank); if (r.sortingOrder == 3 || r.sortingOrder >= 4) return; } // r.sortingOrder = 9;\n}")
+        self.assertEqual([], self.orders(self.PLANT, green))
+        self.assertEqual(["lr.sortingOrder = order"], self.orders(self.PLANT, "class P { void A() { lr.sortingOrder = order; } }"))
+        self.assertEqual([], self.orders(kit_lint.WALL_RT + "/Lines/World/WorldLineView.cs", "class P { void A() { lr.sortingOrder = order; } }"))
+        self.assertEqual([], self.orders(kit_lint.STACK_OWNER, "class P { void A() { r.sortingOrder = 3; } }"))
+
+    def test_19_a_planted_wall_offset_is_red_worlddepth_the_owners_and_a_turned_axis_are_not(self):
+        red = "class P { void A() { p = c - wall.forward * 0.05f;\n q = 0.02f * root.forward + c;\n v = a - fr.Normal * (Lift / 100f);\n w = n + normal * d;\n t.localPosition.z = 1; } }"
+        self.assertEqual(["*root.forward", "fr.Normal*", "localPosition.z=", "normal*", "wall.forward*"], self.depths(self.PLANT, red))
+        green = ("class P { void A() { p = c + WorldDepth.Off(wall.forward, WorldDepth.MarkerCm); var n = wall.forward;"
+                 " var f = turn * Vector3.forward * d; var s = x.normalized * 2; var z = t.localPosition.z == 0; } }")
+        self.assertEqual([], self.depths(self.PLANT, green))
+        self.assertEqual([], self.depths(kit_lint.WALL_RT + "/Panel/World/WorldPiece.cs", "class P { void A() { p = c - wall.forward * SeatDepth; } }"))
+        self.assertEqual([], self.depths(kit_lint.KIT_UI + "Components/Show/X.cs", "class P { Vector2 A() => mid + normal * Bend; }"))
+
+    def test_20_a_saved_order_or_line_renderer_is_red_a_zero_order_is_not(self):
+        scene = ("--- !u!1 &10\nGameObject:\n  m_Name: Panel\n--- !u!114 &11\nMonoBehaviour:\n  m_GameObject: {fileID: 10}\n  m_SortingOrder: 3\n"
+                 "--- !u!1 &20\nGameObject:\n  m_Name: Lead\n--- !u!120 &21\nLineRenderer:\n  m_GameObject: {fileID: 20}\n  m_SortingLayerID: 0\n  m_SortingOrder: 0\n"
+                 "--- !u!1001 &30\nPrefabInstance:\n  m_Modification:\n    m_Modifications:\n    - target: {fileID: 1}\n      propertyPath: m_SortingOrder\n      value: 5\n")
+        self.assertEqual({"Panel m_SortingOrder 3": 1, "Lead LineRenderer saved": 1, "(unnamed) override m_SortingOrder 5": 1}, kit_lint.asset_hits(scene))
+        self.assertEqual({}, kit_lint.asset_hits("--- !u!1 &10\nGameObject:\n  m_Name: A\n--- !u!212 &11\nSpriteRenderer:\n  m_GameObject: {fileID: 10}\n  m_SortingOrder: 0\n"))
+
+    def test_the_new_sections_take_reasoned_baselines(self):
+        known, blocks = kit_lint.read_baseline()
+        for s in ("18 world order by hand", "19 world depth by hand", "20 order in assets"):
+            self.assertIn(s, blocks)
+            self.assertIn(s, kit_lint.REASONED)
+
+
 class OneGlassUnderAnOptionTests(unittest.TestCase):
     """Section 7 (U-KIT-SKEL): a face under a theme option's class reads that option's blocks; see-through stays red everywhere."""
 
