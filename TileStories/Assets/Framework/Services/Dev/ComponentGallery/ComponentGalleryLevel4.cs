@@ -1,10 +1,12 @@
-// The App tab's level-4 demo: the kit's real bars and rows.
-// At the decided prints' places (r3_d4_componentes): the card bar over the level-3 screen, the parts page (main bar, card bars, command rows,
-// sub-row lines) and the top bars page (alone, a second line, three buttons, the search, the filters inside: U-KIT-TOPBAR).
+﻿// The App tab's level-4 demo: the kit's real bars and rows.
+// At the decided prints' places (r3_d4_componentes): the card bar over the level-3 screen, the parts page and the 4 top bars pages:
+// each bar in a full-width host a phone top tall (title, path, buttons; filters, card, dock; a scrolled PageView; 3 curves, onboarding).
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.UIElements;
 using TileStories.Services;
+using Page = TileStories.DevTools.ComponentGalleryHarness.Page;
 
 namespace TileStories.DevTools
 {
@@ -172,41 +174,120 @@ namespace TileStories.DevTools
             return screen;
         }
 
-        public static readonly float[] TopBarsAt = { 11f, 171f, 331f, 491f, 671f };
-
-        public static VisualElement TopBars(VisualElement screen)
+        public static readonly Page[] TopBarPages = { Page.DemoTopBars, Page.DemoTopBarsMore, Page.DemoTopBarsPage, Page.DemoTopBarsCurves };
+        public static readonly (string name, Page page, float top, float height)[] TopBarHosts =
         {
-            TsTopBar Bar(string name, string sub, int trail, bool search, float y, bool filters = false)
+            ("top-title", Page.DemoTopBars, 0f, 280f), ("top-path", Page.DemoTopBars, 282f, 280f), ("top-buttons", Page.DemoTopBars, 564f, 280f),
+            ("top-filters", Page.DemoTopBarsMore, 0f, 280f), ("top-card", Page.DemoTopBarsMore, 282f, 280f), ("top-dock", Page.DemoTopBarsMore, 564f, 280f),
+        };
+        public const float CurvesHeight = 300f, OnboardingAt = 304f, OnboardingHeight = 84f, ScrolledBy = 120f;
+
+        public static VisualElement TopBars(VisualElement screen, Page page)
+        {
+            TsTopBar Bar(string name, string title)
             {
-                var top = new TsTopBar(() => { }, null, null) { name = name };
-                top.SetTitle("The Ribeira Palace");
-                if (sub != "") top.Subtitle = sub;
+                var top = new TsTopBar(() => { }, () => { }, () => { }) { name = name };
+                top.SetTitle(title);
                 top.SetEnd(false, false);
-                foreach (string icon in new[] { "map", "down", "info" }.Take(trail)) top.AddTrail(TsTopBar.Slot(icon, "m"));
-                top.SetDiscs("m");
-                if (search)
-                {
-                    var field = new TsField("search", "Search or ask") { name = name + "-search", Context = "chrome" };
-                    top.Search(field, () => { }, "Filters", new VisualElement[] { TsTopBar.Slot("gear", "m"), TsTopBar.Slot("scan", "m") });
-                }
-                if (filters)
-                {
-                    var row = new TsChipRow { name = name + "-row" };
-                    row.Add(new TsChip("All", "filter", true));
-                    foreach (string kind in new[] { "Pictures", "Video", "Sound" }) row.Add(new TsChip(kind));
-                    top.Filters(row);
-                }
-                top.style.position = Position.Absolute;
-                top.style.left = 0f;
-                top.style.top = y;
-                top.style.width = Width;
                 return top;
             }
-            screen.Add(Bar("top-lead", "", 0, false, TopBarsAt[0]));
-            screen.Add(Bar("top-line", "Belém · 1755", 1, false, TopBarsAt[1]));
-            screen.Add(Bar("top-three", "", 3, false, TopBarsAt[2]));
-            screen.Add(Bar("top-search", "", 2, true, TopBarsAt[3]));
-            screen.Add(Bar("top-filters", "", 1, false, TopBarsAt[4], true));
+            VisualElement Host(string name, float x, float y, float w, float h)
+            {
+                var host = new VisualElement { name = name + "-host" };
+                host.AddToClassList(TsTopBar.HostClass);
+                host.style.position = Position.Absolute;
+                host.style.left = x;
+                host.style.top = y;
+                host.style.width = w;
+                host.style.height = h;
+                screen.Add(host);
+                return host;
+            }
+            VisualElement Chips(string name)
+            {
+                var row = new TsChipRow { name = name + "-row" };
+                row.Add(new TsChip("All", "filter", true));
+                foreach (string kind in new[] { "Pictures", "Video", "Sound" }) row.Add(new TsChip(kind));
+                return row;
+            }
+            var hosts = TopBarHosts.Where(h => h.page == page).ToDictionary(h => h.name, h => Host(h.name, 0f, h.top, Width, h.height));
+            if (page == Page.DemoTopBars)
+            {
+                hosts["top-title"].Add(Bar("top-title", "The Ribeira Palace"));
+                var path = Bar("top-path", "The royal procession");
+                path.SetEnd(true, false);
+                path.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Media"));
+                hosts["top-path"].Add(path);
+                var buttons = Bar("top-buttons", "The Ribeira Palace");
+                buttons.AddTrail(TsTopBar.Slot(TsIcons.Share));
+                buttons.AddTrail(TsTopBar.Slot(TsIcons.Info));
+                hosts["top-buttons"].Add(buttons);
+            }
+            else if (page == Page.DemoTopBarsMore)
+            {
+                var filters = Bar("top-filters", "The Ribeira Palace");
+                filters.AddTrail(TsTopBar.Slot(TsIcons.Map));
+                filters.Filters(Chips("top-filters"));
+                hosts["top-filters"].Add(filters);
+                var card = new TsTopBar(() => { }, () => { }, () => { }, () => { }, () => { }) { name = "top-card" };
+                card.SetTitle("Ribeira Palace");
+                card.SetEnd(false, true);
+                card.OverMedia = true;
+                card.SetLook(true, false);
+                hosts["top-card"].Add(card);
+                var dock = new TsTopBar(() => { }, () => { }, () => { }, () => { }, () => { }) { name = "top-dock" };
+                dock.SetTitle("Ribeira Palace");
+                dock.Where.Icon = TsIcons.ToScreen;
+                dock.SetEnd(false, true);
+                dock.Filters(Chips("top-dock"));
+                hosts["top-dock"].Add(dock);
+            }
+            else if (page == Page.DemoTopBarsPage)
+            {
+                var view = new PageView(screen, "top-page-view", "top-page-body");
+                view.Bar.name = "top-page";
+                view.Bar.SetTitle("The royal procession");
+                view.Bar.SetEnd(true, false);
+                view.Bar.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Media"));
+                view.Root.ScreenForm = TsScreen.PageForm;
+                var scroll = new TsScroll { name = "top-page-scroll" };
+                scroll.style.flexGrow = 1f;
+                for (int round = 0; round < 2; round++)
+                foreach (var (words, line, icon) in new[] { ("Ribeira Palace", "12 things to see", "grid"), ("The great earthquake", "1 November 1755", "clock"), ("The new square", "Pombaline", "compass"),
+                    ("The river gate", "Where the king landed", "pin"), ("The cathedral", "Sé de Lisboa", "book"), ("The tiles", "Blue and white, 1720", "image"), ("The crowd", "Who walked behind", "star") })
+                    scroll.Add(new TsListRow(words, line, icon) { Trailing = new TsIcon(TsIcons.Forward) });
+                view.Page.Add(scroll);
+                view.Root.style.display = DisplayStyle.Flex;
+                void Scrolled(GeometryChangedEvent _)
+                {
+                    if (scroll.contentContainer.layout.height <= scroll.layout.height + ScrolledBy) return;
+                    scroll.scrollOffset = new UnityEngine.Vector2(0f, ScrolledBy);
+                    scroll.contentContainer.UnregisterCallback<GeometryChangedEvent>(Scrolled);
+                }
+                scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(Scrolled);
+            }
+            else
+            {
+                float cw = (Width - 4f) / 3f;
+                for (int i = 0; i < TopBarRule.Curves.Length; i++)
+                {
+                    string curve = TopBarRule.Curves[i];
+                    var bar = Bar("top-curve-" + curve, ((char)('A' + i)).ToString());
+                    bar.Curve = curve;
+                    Host("top-curve-" + curve, i * (cw + 2f), 0f, cw, CurvesHeight).Add(bar);
+                }
+                var onboarding = new TsScreen(TsScreen.PaperForm) { name = "top-onboarding-host" };
+                onboarding.style.left = 0f;
+                onboarding.style.top = OnboardingAt;
+                onboarding.style.width = Width;
+                onboarding.style.height = OnboardingHeight;
+                onboarding.style.right = StyleKeyword.Auto;
+                onboarding.style.bottom = StyleKeyword.Auto;
+                var entry = Bar("top-onboarding", "Before you start");
+                entry.SetEnd(true, false);
+                onboarding.Add(entry);
+                screen.Add(onboarding);
+            }
             return screen;
         }
 

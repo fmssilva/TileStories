@@ -1,4 +1,4 @@
-// The kit-use guards' allowances: each file's hits and its zeroing round.
+﻿// The kit-use guards' allowances: each file's hits and its zeroing round.
 // Each file's hits today and the U-CL round that brings them to zero; shrink only (D-2): a file over its count fails, under it asks for the count to come down, at 0 leaves the list.
 // Rounds: U-CL master plan section 5 (K = kit rounds, A = area rounds).
 using System.Collections.Generic;
@@ -215,9 +215,13 @@ namespace TileStories.Editor.Tests
                 ["EndShare"] = "shape: how much of the open line's length its ends taper over (the pen's own geometry, AT-214)",
                 ["EndThin"] = "shape: the open line's width at its very ends, a share of its pressed width (AT-214)",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/TsTopBar.cs"] = new()
+            {
+                ["RecheckMs"] = "behaviour: how often a bar whose fade auto switched off looks again for scroll content added later (time, not a look; U-KIT-TOPBAR-C)",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TopBarRule.cs"] = new()
             {
-                ["LineIn"] = "shape: the share of the foot line's width it takes to reach full ink from each side (AT-214 B)",
+                ["Steps"] = "geometry: the stops a painted band samples its curve at (smoothness of the fade, no look value; U-KIT-TOPBAR-C)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light/LiveStateRule.cs"] = new()
             {

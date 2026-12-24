@@ -1,4 +1,5 @@
-// The Panel bar (1.2.6, MD-482): a page's top or bottom bar surface under the row a client hands it (the Top bar, a search field, a
+﻿// The Panel bar (1.2.6, MD-482): a page's top or bottom bar surface.
+// Under the row a client hands it; holding a TsTopBar it carries (the bar paints its one band), else Top: TopBarRule's curve, Bottom: a fade.
 using System;
 using System.Linq;
 using UnityEngine;
@@ -28,8 +29,8 @@ namespace TileStories.Services
         private Color _fadeColour;
         private float _fadeFrom;
         private Color _sheet, _dark;
-        private float _alpha = 1f, _ramp, _under, _veil;
-        private float _pictureReach = float.NaN, _statusBar, _foot = float.NaN;
+        private float _top;
+        private float _pictureReach = float.NaN, _foot = float.NaN;
 
         public TsPanelBar() : this(null, Gradient, Top) { }
 
@@ -39,6 +40,7 @@ namespace TileStories.Services
             if (row == null) return;
             Add(row);
             EnableInClassList(Block + "--titled", row is TsTopBar bar && bar.Form != TsTopBar.Row);
+            if (row is TsTopBar && side == Top) Carries = true;
         }
 
         private TsPanelBar(string surface, string side)
@@ -66,11 +68,8 @@ namespace TileStories.Services
         {
             if (!ThemeController.TryResolverFor(this, out var theme)) return;
             if (!theme.TryColour("--ts-glass-sheet", out _sheet)) _sheet = default;
-            if (!theme.TryColour("--ts-topbar-over-media", out _dark)) _dark = default;
-            if (!theme.TryNumber("--ts-topbar-alpha", out _alpha)) _alpha = 1f;
-            if (!theme.TryPixels("--ts-topbar-fade", out _ramp)) _ramp = 0f;
-            if (!theme.TryPixels("--ts-topbar-under", out _under)) _under = 0f;
-            if (!theme.TryNumber("--ts-topbar-veil", out _veil)) _veil = 0f;
+            if (!theme.TryColour(SurfaceRule.TopOverMedia, out _dark)) _dark = default;
+            _top = theme.TryStops(SurfaceRule.TopFade, out var stops) && stops.stops is { Count: > 0 } s ? s[0].y : 0f;
         }
 
         public string Shown => _surface != Auto ? _surface : TopBarRule.OverPicture(_pictureReach, layout.height) ? OverMedia : Page;
@@ -79,40 +78,25 @@ namespace TileStories.Services
 
         public FadeOptions Fade => _painter.Options;
 
-        public float Foot { get => _foot; set { if (_foot.Equals(value)) return; _foot = value; Paint(); } }
+        public event Action ShownChanged;
 
-        public float StatusBar { get => _statusBar; set { _statusBar = Mathf.Max(0f, value); Paint(); } }
+        public float Foot { get => _foot; set { if (_foot.Equals(value)) return; _foot = value; Paint(); } }
 
         private void Paint()
         {
             string shown = Shown;
-            if (_side == Top && (shown == Page || shown == OverMedia))
+            float h = Mathf.Max(1f, float.IsNaN(_foot) ? layout.height : Mathf.Max(layout.height, _foot));
+            if (_side == Top)
             {
-                float solid = TopBarRule.SolidTo(Mathf.Max(1f, float.IsNaN(_foot) ? layout.height : _foot), _under);
-                float reach = shown == Page ? solid + _ramp : _statusBar;
-                if (Mathf.Abs(_fade.resolvedStyle.height - reach) > 0.01f) _fade.style.height = reach;
-                _painter.Options = new FadeOptions(shown == Page ? TopBarRule.Page(_sheet, _alpha, solid, _ramp) : TopBarRule.Veil(_dark, _veil, _statusBar));
+                var ink = shown == Page ? _sheet : shown == OverMedia ? _dark : _fadeColour;
+                _painter.Options = new FadeOptions(TopBarRule.Bar(ink, shown == Gradient ? _top * _fadeFrom : _top, h, TopBarRule.Default));
                 return;
             }
-            _fade.style.height = StyleKeyword.Null;
             var from = _fadeColour;
             from.a *= _fadeFrom;
-            float h = Mathf.Max(1f, layout.height);
-            if (_side == Top) _painter.Options = new FadeOptions(TopBarRule.Gradient(from, h, RowFoot()));
-            else
-            {
-                var clear = from;
-                clear.a = 0f;
-                _painter.Options = new FadeOptions(new System.Collections.Generic.List<FadeStop> { new(0f, clear), new(h, from) });
-            }
-        }
-
-        private float RowFoot()
-        {
-            if (!float.IsNaN(_foot)) return _foot;
-            foreach (var child in Children())
-                if (child != _fade && child is not TsRoughFrame && child.resolvedStyle.display != DisplayStyle.None) return child.layout.yMax;
-            return 0f;
+            var clear = from;
+            clear.a = 0f;
+            _painter.Options = new FadeOptions(new System.Collections.Generic.List<FadeStop> { new(0f, clear), new(h, from) });
         }
 
         public bool Carries
@@ -131,6 +115,7 @@ namespace TileStories.Services
             {
                 TsParts.Modifier(this, Block, Shows, shown);
                 Paint();
+                ShownChanged?.Invoke();
             }
             foreach (var row in Children().OfType<TsTopBar>()) row.OverMedia = shown == OverMedia;
         }

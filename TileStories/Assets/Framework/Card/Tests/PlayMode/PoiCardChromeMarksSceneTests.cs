@@ -1,3 +1,6 @@
+// Phase B of the card's chrome on the real LivingRoomScene.
+// The X and the settings marks read at 7:1 against what they are drawn over, on the real Game view's render, over every hero
+// picture and past the hero (the top band under the row); each stop's render is the evidence (TestEvidence/Premium/P1, P2).
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,9 +15,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of the card's chrome on the REAL LivingRoomScene: the X and the settings marks read at 7:1 against what they are drawn over,
-    // measured on the real Game view's render, over every hero picture of the test wall and past the hero (the top band under the row).
-    // Each stop's render is the visual check's evidence (TestEvidence/Premium/P1, P2).
     [Category("Card")]
     [Ignore("redesign: the chrome marks' contrast and band on the render; the card onto the global tokens G1-G43, M2b")]
     public class PoiCardChromeMarksSceneTests : SearchSceneFixture
@@ -155,17 +155,15 @@ namespace TileStories.Tests
                 var stops = Sheet.TopBand.Fade.Stops;
                 Assert.Greater(stops.Count, 1, "precondition: Fade draws the Page surface");
                 Assert.IsTrue(CardTokenColours.TryResolve(band, PoiCardSheetView.CardColourToken, out Color card), "precondition: the card's colour");
-                float alpha = 0f;
-            Assert.IsTrue(ThemeController.TryResolverFor(Sheet.TopBand, out var theme) && theme.TryNumber("--ts-topbar-alpha", out alpha), "precondition: the bar's alpha");
-                float barUnder = CardTestInput.TokenPx("--ts-topbar-under"), ramp = CardTestInput.TokenPx("--ts-topbar-fade");
+                float barUnder = CardTestInput.TokenPx("--ts-topbar-under");
                 float rowFoot = Mathf.Max(Sheet.CloseButton.worldBound.yMax, Sheet.Stack.HeaderSlot.worldBound.yMax) - row.yMin;
                 float strip = TopBarRule.SolidTo(Sheet.ButtonsFoot(), barUnder);
-                Assert.GreaterOrEqual(strip, rowFoot + barUnder - OnePixel, "the solid part reaches --ts-topbar-under under the row");
-                var tint = LookKit.FadeRule.ColourAt(stops, strip - 1f);
-                Assert.AreEqual(alpha, tint.a, 0.01f, "AT-65: the sheet's colour at --ts-topbar-alpha under the row");
+                Assert.GreaterOrEqual(strip, rowFoot + barUnder - OnePixel, "the band reaches --ts-topbar-under under the row");
+                Assert.AreEqual(0.9f, LookKit.FadeRule.ColourAt(stops, 0f).a, 0.01f, "U-KIT-TOPBAR-C: the one gradient, 90 % at the top");
+                Assert.Less(LookKit.FadeRule.ColourAt(stops, strip, below: false).a, 0.02f, "...to nothing at the band's foot");
+                Assert.AreEqual(strip, band.Q(className: TsPanelBar.Block + "__fade").layout.height, OnePixel, "the surface as tall as the band");
+                var tint = LookKit.FadeRule.ColourAt(stops, rowFoot * 0.5f);
                 Assert.AreEqual(card.r, tint.r, 0.01f, "the card's own colour");
-                Assert.Less(LookKit.FadeRule.ColourAt(stops, strip + ramp, below: false).a, 0.02f, "then --ts-topbar-fade to nothing");
-                Assert.AreEqual(strip + ramp, band.Q(className: TsPanelBar.Block + "__fade").layout.height, OnePixel, "the surface as tall as its solid part and ramp");
                 var t = tint.linear;
                 Color Over(Color under) => Color.Lerp(under.linear, new Color(t.r, t.g, t.b, 1f), tint.a).gamma;
                 through = CardTestInput.Contrast(Over(ink), Over(surface));

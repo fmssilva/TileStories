@@ -1,0 +1,1092 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="111" result="Passed" total="111" passed="40" failed="0" inconclusive="0" skipped="71" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-24 15:14:25Z" end-time="2026-12-24 15:19:03Z" duration="277.6415872">
+  <test-suite type="TestSuite" id="9273" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2035" result="Passed" start-time="2026-12-24 15:14:25Z" end-time="2026-12-24 15:19:03Z" duration="277.641587" total="111" passed="40" failed="0" inconclusive="0" skipped="71" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="6927" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2001" result="Passed" start-time="2026-12-24 15:14:25Z" end-time="2026-12-24 15:19:03Z" duration="277.611959" total="111" passed="40" failed="0" inconclusive="0" skipped="71" asserts="0">
+      <properties>
+        <property name="_PID" value="29708" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="9268" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2001" result="Passed" start-time="2026-12-24 15:14:25Z" end-time="2026-12-24 15:19:03Z" duration="277.577473" total="111" passed="40" failed="0" inconclusive="0" skipped="71" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="9269" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2001" result="Passed" start-time="2026-12-24 15:14:25Z" end-time="2026-12-24 15:19:03Z" duration="277.553307" total="111" passed="40" failed="0" inconclusive="0" skipped="71" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="7005" name="CardTopFormatsSceneTests" fullname="TileStories.Tests.CardTopFormatsSceneTests" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-24 15:14:25Z" end-time="2026-12-24 15:14:51Z" duration="25.549801" total="13" passed="7" failed="0" inconclusive="0" skipped="6" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 349ms.
+]]></output>
+            <test-case id="7012" name="PhoneLandscape_TheBlockBeingRead_ClearsTheGuidesMini" fullname="TileStories.Tests.CardTopFormatsSceneTests.PhoneLandscape_TheBlockBeingRead_ClearsTheGuidesMini" methodname="PhoneLandscape_TheBlockBeingRead_ClearsTheGuidesMini" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Runnable" seed="168510398" result="Passed" start-time="2026-12-24 15:14:29Z" end-time="2026-12-24 15:14:34Z" duration="4.549066" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_21 variant= value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7011" name="PhoneLandscape_TheMainPanel_FitsBetweenTheTopRowAndTheBar_ItsAskBarWhole" fullname="TileStories.Tests.CardTopFormatsSceneTests.PhoneLandscape_TheMainPanel_FitsBetweenTheTopRowAndTheBar_ItsAskBarWhole" methodname="PhoneLandscape_TheMainPanel_FitsBetweenTheTopRowAndTheBar_ItsAskBarWhole" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Runnable" seed="279057156" result="Passed" start-time="2026-12-24 15:14:34Z" end-time="2026-12-24 15:14:35Z" duration="1.159300" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="7019" name="Prints_ChosenPlace" fullname="TileStories.Tests.CardTopFormatsSceneTests.Prints_ChosenPlace" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Explicit" testcasecount="2" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-24 15:14:35Z" end-time="2026-12-24 15:14:35Z" duration="0.002301" total="2" passed="0" failed="0" inconclusive="0" skipped="2" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7017" name="Prints_ChosenPlace(&quot;premium_light&quot;)" fullname="TileStories.Tests.CardTopFormatsSceneTests.Prints_ChosenPlace(&quot;premium_light&quot;)" methodname="Prints_ChosenPlace" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Runnable" seed="1632565155" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7018" name="Prints_ChosenPlace(&quot;playful_dark&quot;)" fullname="TileStories.Tests.CardTopFormatsSceneTests.Prints_ChosenPlace(&quot;playful_dark&quot;)" methodname="Prints_ChosenPlace" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Runnable" seed="921058145" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="7016" name="Prints_Formats" fullname="TileStories.Tests.CardTopFormatsSceneTests.Prints_Formats" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Explicit" testcasecount="2" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-24 15:14:35Z" end-time="2026-12-24 15:14:35Z" duration="0.000137" total="2" passed="0" failed="0" inconclusive="0" skipped="2" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7014" name="Prints_Formats(&quot;premium_light&quot;)" fullname="TileStories.Tests.CardTopFormatsSceneTests.Prints_Formats(&quot;premium_light&quot;)" methodname="Prints_Formats" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Runnable" seed="2128041052" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7015" name="Prints_Formats(&quot;playful_dark&quot;)" fullname="TileStories.Tests.CardTopFormatsSceneTests.Prints_Formats(&quot;playful_dark&quot;)" methodname="Prints_Formats" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Runnable" seed="805737988" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="7013" name="Prints_TopStrip" fullname="TileStories.Tests.CardTopFormatsSceneTests.Prints_TopStrip" methodname="Prints_TopStrip" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Explicit" seed="1456260912" result="Skipped" label="Explicit" start-time="2026-12-24 15:14:35Z" end-time="2026-12-24 15:14:35Z" duration="0.000282" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+            </test-case>
+            <test-case id="7020" name="Prints_ZoomClose" fullname="TileStories.Tests.CardTopFormatsSceneTests.Prints_ZoomClose" methodname="Prints_ZoomClose" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Explicit" seed="2042915209" result="Skipped" label="Explicit" start-time="2026-12-24 15:14:35Z" end-time="2026-12-24 15:14:35Z" duration="0.000002" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+            </test-case>
+            <test-case id="7008" name="TheChatHead_SaysTheContextOnce_InYoureReading" fullname="TileStories.Tests.CardTopFormatsSceneTests.TheChatHead_SaysTheContextOnce_InYoureReading" methodname="TheChatHead_SaysTheContextOnce_InYoureReading" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Runnable" seed="259252615" result="Passed" start-time="2026-12-24 15:14:35Z" end-time="2026-12-24 15:14:37Z" duration="2.530924" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7007" name="TheHerosTitle_IsBare" fullname="TileStories.Tests.CardTopFormatsSceneTests.TheHerosTitle_IsBare" methodname="TheHerosTitle_IsBare" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Runnable" seed="1929706921" result="Passed" start-time="2026-12-24 15:14:37Z" end-time="2026-12-24 15:14:39Z" duration="1.856843" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7009" name="TheLiveRim_StandsStillWhileAzuFlies" fullname="TileStories.Tests.CardTopFormatsSceneTests.TheLiveRim_StandsStillWhileAzuFlies" methodname="TheLiveRim_StandsStillWhileAzuFlies" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Runnable" seed="42092966" result="Passed" start-time="2026-12-24 15:14:39Z" end-time="2026-12-24 15:14:41Z" duration="1.895374" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7006" name="TheTopBar_HasNoBandOverThePicture_AndThePageSurfacePastIt" fullname="TileStories.Tests.CardTopFormatsSceneTests.TheTopBar_HasNoBandOverThePicture_AndThePageSurfacePastIt" methodname="TheTopBar_HasNoBandOverThePicture_AndThePageSurfacePastIt" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Runnable" seed="2135263012" result="Passed" start-time="2026-12-24 15:14:41Z" end-time="2026-12-24 15:14:45Z" duration="4.106953" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7010" name="TheZoomsClose_IsA32PtDisc" fullname="TileStories.Tests.CardTopFormatsSceneTests.TheZoomsClose_IsA32PtDisc" methodname="TheZoomsClose_IsA32PtDisc" classname="TileStories.Tests.CardTopFormatsSceneTests" runstate="Runnable" seed="1824207910" result="Passed" start-time="2026-12-24 15:14:45Z" end-time="2026-12-24 15:14:49Z" duration="3.801688" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_10 variant= value=media
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 57ms.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="8587" name="ComponentsLevelSceneTests" fullname="TileStories.Tests.ComponentsLevelSceneTests" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-24 15:14:51Z" end-time="2026-12-24 15:15:13Z" duration="22.315694" total="11" passed="3" failed="0" inconclusive="0" skipped="8" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-case id="8592" name="Prints_KitFix" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_KitFix" methodname="Prints_KitFix" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Explicit" seed="1169795859" result="Skipped" label="Explicit" start-time="2026-12-24 15:14:51Z" end-time="2026-12-24 15:14:51Z" duration="0.000003" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+            </test-case>
+            <test-case id="8591" name="Prints_Level4_FourLooks_TwoWalls" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_Level4_FourLooks_TwoWalls" methodname="Prints_Level4_FourLooks_TwoWalls" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Explicit" seed="756513368" result="Skipped" label="Explicit" start-time="2026-12-24 15:14:51Z" end-time="2026-12-24 15:14:51Z" duration="0.000001" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="8599" name="Prints_U4B" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Explicit" testcasecount="6" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-24 15:14:51Z" end-time="2026-12-24 15:14:51Z" duration="0.000359" total="6" passed="0" failed="0" inconclusive="0" skipped="6" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="8593" name="Prints_U4B(&quot;notice&quot;)" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B(&quot;notice&quot;)" methodname="Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="547837653" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="8594" name="Prints_U4B(&quot;guide&quot;)" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B(&quot;guide&quot;)" methodname="Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="2099541986" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="8595" name="Prints_U4B(&quot;cards&quot;)" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B(&quot;cards&quot;)" methodname="Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="802238409" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="8596" name="Prints_U4B(&quot;balloon&quot;)" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B(&quot;balloon&quot;)" methodname="Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="1129256" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="8597" name="Prints_U4B(&quot;timeline&quot;)" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B(&quot;timeline&quot;)" methodname="Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="546910015" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="8598" name="Prints_U4B(&quot;screen&quot;)" fullname="TileStories.Tests.ComponentsLevelSceneTests.Prints_U4B(&quot;screen&quot;)" methodname="Prints_U4B" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="1304226177" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="8589" name="TheDemoPages_NoClipNoOverlap" fullname="TileStories.Tests.ComponentsLevelSceneTests.TheDemoPages_NoClipNoOverlap" methodname="TheDemoPages_NoClipNoOverlap" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="500997557" result="Passed" start-time="2026-12-24 15:14:51Z" end-time="2026-12-24 15:15:00Z" duration="8.569055" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8588" name="TheDemoScreen_OpensOverTheTwoWalls_WithTheKitsBarsAndRows" fullname="TileStories.Tests.ComponentsLevelSceneTests.TheDemoScreen_OpensOverTheTwoWalls_WithTheKitsBarsAndRows" methodname="TheDemoScreen_OpensOverTheTwoWalls_WithTheKitsBarsAndRows" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="306372783" result="Passed" start-time="2026-12-24 15:15:00Z" end-time="2026-12-24 15:15:07Z" duration="7.102915" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8590" name="TheTopBarsDiscs_AndTheSearch_WearTheirLevel4Picks" fullname="TileStories.Tests.ComponentsLevelSceneTests.TheTopBarsDiscs_AndTheSearch_WearTheirLevel4Picks" methodname="TheTopBarsDiscs_AndTheSearch_WearTheirLevel4Picks" classname="TileStories.Tests.ComponentsLevelSceneTests" runstate="Runnable" seed="2067689275" result="Passed" start-time="2026-12-24 15:15:07Z" end-time="2026-12-24 15:15:13Z" duration="6.630986" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="7160" name="MediaGallerySceneTests" fullname="TileStories.Tests.MediaGallerySceneTests" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" testcasecount="76" result="Passed" start-time="2026-12-24 15:15:13Z" end-time="2026-12-24 15:17:43Z" duration="149.978351" total="76" passed="19" failed="0" inconclusive="0" skipped="57" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+]]></output>
+            <test-case id="7173" name="AGuideShow_OfAnItemTheFilterHides_SetsAllFirst" fullname="TileStories.Tests.MediaGallerySceneTests.AGuideShow_OfAnItemTheFilterHides_SetsAllFirst" methodname="AGuideShow_OfAnItemTheFilterHides_SetsAllFirst" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="59980715" result="Passed" start-time="2026-12-24 15:15:15Z" end-time="2026-12-24 15:15:19Z" duration="3.624341" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[Card] media not found: Resources/LivingRoom/CardMedia/audio/guide_paco_en
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7177" name="APinch_InTheDock_KeepsItsColumns_LowIsStillTheStrip" fullname="TileStories.Tests.MediaGallerySceneTests.APinch_InTheDock_KeepsItsColumns_LowIsStillTheStrip" methodname="APinch_InTheDock_KeepsItsColumns_LowIsStillTheStrip" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="921103015" result="Passed" start-time="2026-12-24 15:15:19Z" end-time="2026-12-24 15:15:29Z" duration="9.920618" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7172" name="ATile_OpensItsItem_WithTheFilteredList_AndBackReturnsWithTheFilter" fullname="TileStories.Tests.MediaGallerySceneTests.ATile_OpensItsItem_WithTheFilteredList_AndBackReturnsWithTheFilter" methodname="ATile_OpensItsItem_WithTheFilteredList_AndBackReturnsWithTheFilter" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="882276934" result="Passed" start-time="2026-12-24 15:15:29Z" end-time="2026-12-24 15:15:34Z" duration="5.122550" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7164" name="Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens" fullname="TileStories.Tests.MediaGallerySceneTests.Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens" methodname="Collapse_ScrollPinsTheLine_FieldOpensOver_VeilCloses_TopOpens" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="2036046675" result="Passed" start-time="2026-12-24 15:15:34Z" end-time="2026-12-24 15:15:39Z" duration="4.587511" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7167" name="Looks_HeaderSpansTheEraKeys_TabsAndTitledSections" fullname="TileStories.Tests.MediaGallerySceneTests.Looks_HeaderSpansTheEraKeys_TabsAndTitledSections" methodname="Looks_HeaderSpansTheEraKeys_TabsAndTitledSections" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="97487955" result="Passed" start-time="2026-12-24 15:15:39Z" end-time="2026-12-24 15:15:43Z" duration="3.841593" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7165" name="Pinch_TogetherGivesMoreColumns_DotsShow_ColumnsPinned" fullname="TileStories.Tests.MediaGallerySceneTests.Pinch_TogetherGivesMoreColumns_DotsShow_ColumnsPinned" methodname="Pinch_TogetherGivesMoreColumns_DotsShow_ColumnsPinned" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="2066818649" result="Passed" start-time="2026-12-24 15:15:43Z" end-time="2026-12-24 15:15:47Z" duration="4.879778" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7166" name="Previews_EveryVideoInViewLoops_PoolCapped_OffScreenPaused_ReduceMotionStill" fullname="TileStories.Tests.MediaGallerySceneTests.Previews_EveryVideoInViewLoops_PoolCapped_OffScreenPaused_ReduceMotionStill" methodname="Previews_EveryVideoInViewLoops_PoolCapped_OffScreenPaused_ReduceMotionStill" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="799311022" result="Passed" start-time="2026-12-24 15:15:47Z" end-time="2026-12-24 15:15:51Z" duration="3.110046" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="7215" name="Prints_A5Gallery" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="12" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:51Z" duration="0.000511" total="12" passed="0" failed="0" inconclusive="0" skipped="12" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7203" name="Prints_A5Gallery(&quot;before&quot;,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;before&quot;,&quot;pl&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1386721424" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7204" name="Prints_A5Gallery(&quot;before&quot;,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;before&quot;,&quot;pd&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="647110804" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7205" name="Prints_A5Gallery(&quot;before&quot;,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;before&quot;,&quot;yl&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1274916500" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7206" name="Prints_A5Gallery(&quot;before&quot;,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;before&quot;,&quot;yd&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="74406089" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7207" name="Prints_A5Gallery(&quot;after&quot;,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;after&quot;,&quot;pl&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="394021340" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7208" name="Prints_A5Gallery(&quot;after&quot;,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;after&quot;,&quot;pd&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1757645690" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7209" name="Prints_A5Gallery(&quot;after&quot;,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;after&quot;,&quot;yl&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1683363312" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7210" name="Prints_A5Gallery(&quot;after&quot;,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;after&quot;,&quot;yd&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1622048060" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7211" name="Prints_A5Gallery(&quot;p3a&quot;,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;p3a&quot;,&quot;pl&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1110039237" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7212" name="Prints_A5Gallery(&quot;p3a&quot;,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;p3a&quot;,&quot;pd&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1915616598" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7213" name="Prints_A5Gallery(&quot;p3a&quot;,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;p3a&quot;,&quot;yl&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="126557508" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7214" name="Prints_A5Gallery(&quot;p3a&quot;,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_A5Gallery(&quot;p3a&quot;,&quot;yd&quot;)" methodname="Prints_A5Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1254781037" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="7244" name="Prints_BlockA" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_BlockA" methodname="Prints_BlockA" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" seed="882516626" result="Skipped" label="Explicit" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:51Z" duration="0.000002" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+            </test-case>
+            <test-case id="7202" name="Prints_CardsMediaSectionStart" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_CardsMediaSectionStart" methodname="Prints_CardsMediaSectionStart" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" seed="371891880" result="Skipped" label="Explicit" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:51Z" duration="0.000001" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="7182" name="Prints_Dock" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="4" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:51Z" duration="0.000164" total="4" passed="0" failed="0" inconclusive="0" skipped="4" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7178" name="Prints_Dock(&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock(&quot;pl&quot;)" methodname="Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="648661390" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7179" name="Prints_Dock(&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock(&quot;pd&quot;)" methodname="Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1910717119" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7180" name="Prints_Dock(&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock(&quot;yl&quot;)" methodname="Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="896753035" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7181" name="Prints_Dock(&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock(&quot;yd&quot;)" methodname="Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1844284208" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="7233" name="Prints_DotsOverAPicture" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_DotsOverAPicture" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="8" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:51Z" duration="0.000315" total="8" passed="0" failed="0" inconclusive="0" skipped="8" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7225" name="Prints_DotsOverAPicture(390,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_DotsOverAPicture(390,&quot;pl&quot;)" methodname="Prints_DotsOverAPicture" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1773746195" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7226" name="Prints_DotsOverAPicture(390,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_DotsOverAPicture(390,&quot;pd&quot;)" methodname="Prints_DotsOverAPicture" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1379077016" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7227" name="Prints_DotsOverAPicture(390,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_DotsOverAPicture(390,&quot;yl&quot;)" methodname="Prints_DotsOverAPicture" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1248338676" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7228" name="Prints_DotsOverAPicture(390,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_DotsOverAPicture(390,&quot;yd&quot;)" methodname="Prints_DotsOverAPicture" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1758013017" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7229" name="Prints_DotsOverAPicture(320,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_DotsOverAPicture(320,&quot;pl&quot;)" methodname="Prints_DotsOverAPicture" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1672692836" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7230" name="Prints_DotsOverAPicture(320,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_DotsOverAPicture(320,&quot;pd&quot;)" methodname="Prints_DotsOverAPicture" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="125780217" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7231" name="Prints_DotsOverAPicture(320,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_DotsOverAPicture(320,&quot;yl&quot;)" methodname="Prints_DotsOverAPicture" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="211219803" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7232" name="Prints_DotsOverAPicture(320,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_DotsOverAPicture(320,&quot;yd&quot;)" methodname="Prints_DotsOverAPicture" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="196922993" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="7238" name="Prints_Filters" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Filters" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="4" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:51Z" duration="0.000163" total="4" passed="0" failed="0" inconclusive="0" skipped="4" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7234" name="Prints_Filters(&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Filters(&quot;pl&quot;)" methodname="Prints_Filters" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1442565800" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7235" name="Prints_Filters(&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Filters(&quot;pd&quot;)" methodname="Prints_Filters" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="914072375" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7236" name="Prints_Filters(&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Filters(&quot;yl&quot;)" methodname="Prints_Filters" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1810433954" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7237" name="Prints_Filters(&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Filters(&quot;yd&quot;)" methodname="Prints_Filters" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="733831444" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="7224" name="Prints_FiltersPeriod" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_FiltersPeriod" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="8" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:51Z" duration="0.000309" total="8" passed="0" failed="0" inconclusive="0" skipped="8" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7216" name="Prints_FiltersPeriod(390,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_FiltersPeriod(390,&quot;pl&quot;)" methodname="Prints_FiltersPeriod" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1467553137" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7217" name="Prints_FiltersPeriod(390,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_FiltersPeriod(390,&quot;pd&quot;)" methodname="Prints_FiltersPeriod" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="496479469" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7218" name="Prints_FiltersPeriod(390,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_FiltersPeriod(390,&quot;yl&quot;)" methodname="Prints_FiltersPeriod" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="2045863860" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7219" name="Prints_FiltersPeriod(390,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_FiltersPeriod(390,&quot;yd&quot;)" methodname="Prints_FiltersPeriod" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1433081778" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7220" name="Prints_FiltersPeriod(320,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_FiltersPeriod(320,&quot;pl&quot;)" methodname="Prints_FiltersPeriod" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="872209389" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7221" name="Prints_FiltersPeriod(320,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_FiltersPeriod(320,&quot;pd&quot;)" methodname="Prints_FiltersPeriod" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="753888012" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7222" name="Prints_FiltersPeriod(320,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_FiltersPeriod(320,&quot;yl&quot;)" methodname="Prints_FiltersPeriod" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="779640049" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7223" name="Prints_FiltersPeriod(320,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_FiltersPeriod(320,&quot;yd&quot;)" methodname="Prints_FiltersPeriod" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="270420271" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="7247" name="Prints_Gallery" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Gallery" methodname="Prints_Gallery" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" seed="464221767" result="Skipped" label="Explicit" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:51Z" duration="0.000002" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="7196" name="Prints_K5" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="8" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:51Z" duration="0.000314" total="8" passed="0" failed="0" inconclusive="0" skipped="8" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7188" name="Prints_K5(&quot;before&quot;,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;before&quot;,&quot;pl&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="214605441" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7189" name="Prints_K5(&quot;before&quot;,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;before&quot;,&quot;pd&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1096450266" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7190" name="Prints_K5(&quot;before&quot;,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;before&quot;,&quot;yl&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="519806118" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7191" name="Prints_K5(&quot;before&quot;,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;before&quot;,&quot;yd&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="420702089" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7192" name="Prints_K5(&quot;after&quot;,&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;after&quot;,&quot;pl&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1333891174" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7193" name="Prints_K5(&quot;after&quot;,&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;after&quot;,&quot;pd&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="803904106" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7194" name="Prints_K5(&quot;after&quot;,&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;after&quot;,&quot;yl&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1654551897" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7195" name="Prints_K5(&quot;after&quot;,&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_K5(&quot;after&quot;,&quot;yd&quot;)" methodname="Prints_K5" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="226556599" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="7246" name="Prints_PropMedia" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_PropMedia" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="1" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:51Z" duration="0.000049" total="1" passed="0" failed="0" inconclusive="0" skipped="1" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7245" name="Prints_PropMedia(&quot;final&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_PropMedia(&quot;final&quot;)" methodname="Prints_PropMedia" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="612039724" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="7243" name="Prints_PropMediaInterior" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_PropMediaInterior" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="1" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:51Z" duration="0.000048" total="1" passed="0" failed="0" inconclusive="0" skipped="1" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7242" name="Prints_PropMediaInterior(&quot;final&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_PropMediaInterior(&quot;final&quot;)" methodname="Prints_PropMediaInterior" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1002475204" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="7201" name="Prints_Round4c" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Round4c" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="4" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:51Z" duration="0.000156" total="4" passed="0" failed="0" inconclusive="0" skipped="4" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7197" name="Prints_Round4c(&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Round4c(&quot;pl&quot;)" methodname="Prints_Round4c" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1757173490" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7198" name="Prints_Round4c(&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Round4c(&quot;pd&quot;)" methodname="Prints_Round4c" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="214904422" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7199" name="Prints_Round4c(&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Round4c(&quot;yl&quot;)" methodname="Prints_Round4c" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1144642375" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7200" name="Prints_Round4c(&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Round4c(&quot;yd&quot;)" methodname="Prints_Round4c" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="651979607" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="7187" name="Prints_TopBar" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_TopBar" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="4" result="Skipped" label="Explicit" site="SetUp" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:51Z" duration="0.000159" total="4" passed="0" failed="0" inconclusive="0" skipped="4" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+              <test-case id="7183" name="Prints_TopBar(&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_TopBar(&quot;pl&quot;)" methodname="Prints_TopBar" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="169118267" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7184" name="Prints_TopBar(&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_TopBar(&quot;pd&quot;)" methodname="Prints_TopBar" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="220333925" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7185" name="Prints_TopBar(&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_TopBar(&quot;yl&quot;)" methodname="Prints_TopBar" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="235487678" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+              <test-case id="7186" name="Prints_TopBar(&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_TopBar(&quot;yd&quot;)" methodname="Prints_TopBar" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="2011121959" result="Skipped" label="Explicit" site="Parent" start-time="0001-01-01 00:00:00Z" end-time="0001-01-01 00:00:00Z" duration="0.000000" asserts="0">
+                <properties />
+                <reason>
+                  <message><![CDATA[prints]]></message>
+                </reason>
+              </test-case>
+            </test-suite>
+            <test-case id="7171" name="TheAudioRow_ShowsItsKindLine_OverItsTitle_InsideTheRow" fullname="TileStories.Tests.MediaGallerySceneTests.TheAudioRow_ShowsItsKindLine_OverItsTitle_InsideTheRow" methodname="TheAudioRow_ShowsItsKindLine_OverItsTitle_InsideTheRow" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1178068004" result="Passed" start-time="2026-12-24 15:15:51Z" end-time="2026-12-24 15:15:53Z" duration="2.846314" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7162" name="TheBarsMedia_OpensTheGallery_All_OverTheBlocks_AndAnotherGroupClosesIt" fullname="TileStories.Tests.MediaGallerySceneTests.TheBarsMedia_OpensTheGallery_All_OverTheBlocks_AndAnotherGroupClosesIt" methodname="TheBarsMedia_OpensTheGallery_All_OverTheBlocks_AndAnotherGroupClosesIt" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="2034771977" result="Passed" start-time="2026-12-24 15:15:53Z" end-time="2026-12-24 15:15:57Z" duration="3.390706" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_2 variant=nav_bar value=about
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7174" name="TheCardsDisc_PutsTheSamePage_InTheDockOverTheWall_AndBack" fullname="TileStories.Tests.MediaGallerySceneTests.TheCardsDisc_PutsTheSamePage_InTheDockOverTheWall_AndBack" methodname="TheCardsDisc_PutsTheSamePage_InTheDockOverTheWall_AndBack" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="502942035" result="Passed" start-time="2026-12-24 15:15:57Z" end-time="2026-12-24 15:16:08Z" duration="11.307177" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[Card] default media key not found: azulejo_arch
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7175" name="TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways" fullname="TileStories.Tests.MediaGallerySceneTests.TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways" methodname="TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1696627467" result="Passed" start-time="2026-12-24 15:16:08Z" end-time="2026-12-24 15:16:18Z" duration="10.433380" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b p2] GridScaleRule measured: 440 -> Grid 3; 300 -> Grid 4; 260 -> Strip; 260 released -> 157 pt; Half 354.5 Full 709
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7168" name="TheField_OpensThePanel_AKindFilters_APeriodFiltersAndMovesTheClock" fullname="TileStories.Tests.MediaGallerySceneTests.TheField_OpensThePanel_AKindFilters_APeriodFiltersAndMovesTheClock" methodname="TheField_OpensThePanel_AKindFilters_APeriodFiltersAndMovesTheClock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1323603971" result="Passed" start-time="2026-12-24 15:16:18Z" end-time="2026-12-24 15:16:25Z" duration="6.695192" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b] period tap y1500: years 3 -> 1, tiles 1 of 10
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7163" name="TheGallery_IsTheCardsOwnPage_NoPathLine_TheCardsDown_AndTheGuideKeepsAzu" fullname="TileStories.Tests.MediaGallerySceneTests.TheGallery_IsTheCardsOwnPage_NoPathLine_TheCardsDown_AndTheGuideKeepsAzu" methodname="TheGallery_IsTheCardsOwnPage_NoPathLine_TheCardsDown_AndTheGuideKeepsAzu" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="388637462" result="Passed" start-time="2026-12-24 15:16:25Z" end-time="2026-12-24 15:16:30Z" duration="4.870078" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b] in-card gallery: here 'poi:painting' rows 1 flow True
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="7241" name="TheGallery_NoClipNoOverlap" fullname="TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-24 15:16:30Z" end-time="2026-12-24 15:17:23Z" duration="52.838819" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="7239" name="TheGallery_NoClipNoOverlap(390)" fullname="TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap(390)" methodname="TheGallery_NoClipNoOverlap" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="298323453" result="Passed" start-time="2026-12-24 15:16:30Z" end-time="2026-12-24 15:16:57Z" duration="26.688551" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="7240" name="TheGallery_NoClipNoOverlap(320)" fullname="TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap(320)" methodname="TheGallery_NoClipNoOverlap" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="218304770" result="Passed" start-time="2026-12-24 15:16:57Z" end-time="2026-12-24 15:17:23Z" duration="26.139559" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="7161" name="TheGalleryPage_PutsTheCardsHead_OnThePageSurface" fullname="TileStories.Tests.MediaGallerySceneTests.TheGalleryPage_PutsTheCardsHead_OnThePageSurface" methodname="TheGalleryPage_PutsTheCardsHead_OnThePageSurface" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1038039260" result="Passed" start-time="2026-12-24 15:17:23Z" end-time="2026-12-24 15:17:26Z" duration="3.054983" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7170" name="TheOpenFilters_AreOneKitPanel_RoundTheLine_ClosedTheLineIsBare" fullname="TileStories.Tests.MediaGallerySceneTests.TheOpenFilters_AreOneKitPanel_RoundTheLine_ClosedTheLineIsBare" methodname="TheOpenFilters_AreOneKitPanel_RoundTheLine_ClosedTheLineIsBare" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1296979552" result="Passed" start-time="2026-12-24 15:17:26Z" end-time="2026-12-24 15:17:31Z" duration="4.691135" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7169" name="TheRail_FollowsTheKitsKindsOrder_NotTheSets" fullname="TileStories.Tests.MediaGallerySceneTests.TheRail_FollowsTheKitsKindsOrder_NotTheSets" methodname="TheRail_FollowsTheKitsKindsOrder_NotTheSets" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="1439385893" result="Passed" start-time="2026-12-24 15:17:31Z" end-time="2026-12-24 15:17:34Z" duration="3.251028" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="7176" name="TheStripsButton_RaisesTheDock_WithThePanelOpen_APeriodMovesTheClock" fullname="TileStories.Tests.MediaGallerySceneTests.TheStripsButton_RaisesTheDock_WithThePanelOpen_APeriodMovesTheClock" methodname="TheStripsButton_RaisesTheDock_WithThePanelOpen_APeriodMovesTheClock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="363334747" result="Passed" start-time="2026-12-24 15:17:34Z" end-time="2026-12-24 15:17:41Z" duration="7.445553" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[U-MD4b p2] period tap in the dock: years 3 -> 1
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="8743" name="TopBarSceneTests" fullname="TileStories.Tests.TopBarSceneTests" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-24 15:17:43Z" end-time="2026-12-24 15:19:03Z" duration="79.699700" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <test-suite type="ParameterizedMethod" id="8751" name="AnOpaquePage_ThatNeverScrolls_HasNoFade_ItsHeadInTheSamePlaces" fullname="TileStories.Tests.TopBarSceneTests.AnOpaquePage_ThatNeverScrolls_HasNoFade_ItsHeadInTheSamePlaces" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-24 15:17:43Z" end-time="2026-12-24 15:17:56Z" duration="12.936939" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="8749" name="AnOpaquePage_ThatNeverScrolls_HasNoFade_ItsHeadInTheSamePlaces(0)" fullname="TileStories.Tests.TopBarSceneTests.AnOpaquePage_ThatNeverScrolls_HasNoFade_ItsHeadInTheSamePlaces(0)" methodname="AnOpaquePage_ThatNeverScrolls_HasNoFade_ItsHeadInTheSamePlaces" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" seed="1088540902" result="Passed" start-time="2026-12-24 15:17:43Z" end-time="2026-12-24 15:17:50Z" duration="6.270176" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8750" name="AnOpaquePage_ThatNeverScrolls_HasNoFade_ItsHeadInTheSamePlaces(3)" fullname="TileStories.Tests.TopBarSceneTests.AnOpaquePage_ThatNeverScrolls_HasNoFade_ItsHeadInTheSamePlaces(3)" methodname="AnOpaquePage_ThatNeverScrolls_HasNoFade_ItsHeadInTheSamePlaces" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" seed="448969252" result="Passed" start-time="2026-12-24 15:17:50Z" end-time="2026-12-24 15:17:56Z" duration="6.650355" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="8752" name="EveryHeadElement_IsInsideItsBar_AKitDiscOnTheBand" fullname="TileStories.Tests.TopBarSceneTests.EveryHeadElement_IsInsideItsBar_AKitDiscOnTheBand" methodname="EveryHeadElement_IsInsideItsBar_AKitDiscOnTheBand" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" seed="281076988" result="Passed" start-time="2026-12-24 15:17:56Z" end-time="2026-12-24 15:18:03Z" duration="7.233456" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="8757" name="Prints_TopBars" fullname="TileStories.Tests.TopBarSceneTests.Prints_TopBars" methodname="Prints_TopBars" classname="TileStories.Tests.TopBarSceneTests" runstate="Explicit" seed="517506651" result="Passed" start-time="2026-12-24 15:18:03Z" end-time="2026-12-24 15:18:15Z" duration="11.235443" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="8748" name="TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook" fullname="TileStories.Tests.TopBarSceneTests.TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-24 15:18:15Z" end-time="2026-12-24 15:18:41Z" duration="26.676643" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="8744" name="TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook(0)" fullname="TileStories.Tests.TopBarSceneTests.TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook(0)" methodname="TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" seed="2078370222" result="Passed" start-time="2026-12-24 15:18:15Z" end-time="2026-12-24 15:18:21Z" duration="6.527617" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8745" name="TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook(1)" fullname="TileStories.Tests.TopBarSceneTests.TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook(1)" methodname="TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" seed="544152633" result="Passed" start-time="2026-12-24 15:18:21Z" end-time="2026-12-24 15:18:28Z" duration="6.581649" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8746" name="TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook(2)" fullname="TileStories.Tests.TopBarSceneTests.TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook(2)" methodname="TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" seed="742481727" result="Passed" start-time="2026-12-24 15:18:28Z" end-time="2026-12-24 15:18:35Z" duration="6.770914" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8747" name="TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook(3)" fullname="TileStories.Tests.TopBarSceneTests.TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook(3)" methodname="TheBand_SpansItsHost_FromItsTopEdge_ToTheContentsFoot_InEveryLook" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" seed="1339595760" result="Passed" start-time="2026-12-24 15:18:35Z" end-time="2026-12-24 15:18:41Z" duration="6.791882" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="8755" name="TheBandsPixels_FallSmoothly_FromNinetyPercent_ToNothing" fullname="TileStories.Tests.TopBarSceneTests.TheBandsPixels_FallSmoothly_FromNinetyPercent_ToNothing" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-24 15:18:41Z" end-time="2026-12-24 15:18:55Z" duration="13.455564" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="8753" name="TheBandsPixels_FallSmoothly_FromNinetyPercent_ToNothing(0)" fullname="TileStories.Tests.TopBarSceneTests.TheBandsPixels_FallSmoothly_FromNinetyPercent_ToNothing(0)" methodname="TheBandsPixels_FallSmoothly_FromNinetyPercent_ToNothing" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" seed="1870074110" result="Passed" start-time="2026-12-24 15:18:41Z" end-time="2026-12-24 15:18:48Z" duration="6.718651" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8754" name="TheBandsPixels_FallSmoothly_FromNinetyPercent_ToNothing(3)" fullname="TileStories.Tests.TopBarSceneTests.TheBandsPixels_FallSmoothly_FromNinetyPercent_ToNothing(3)" methodname="TheBandsPixels_FallSmoothly_FromNinetyPercent_ToNothing" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" seed="1823220187" result="Passed" start-time="2026-12-24 15:18:48Z" end-time="2026-12-24 15:18:55Z" duration="6.726911" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="8756" name="TheBarsButtons_KeepTheirPathCalls_Close_Back_AndTheHeldBackOpensTheList" fullname="TileStories.Tests.TopBarSceneTests.TheBarsButtons_KeepTheirPathCalls_Close_Back_AndTheHeldBackOpensTheList" methodname="TheBarsButtons_KeepTheirPathCalls_Close_Back_AndTheHeldBackOpensTheList" classname="TileStories.Tests.TopBarSceneTests" runstate="Runnable" seed="1190766252" result="Passed" start-time="2026-12-24 15:18:55Z" end-time="2026-12-24 15:19:03Z" duration="8.144111" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 14 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.CardTopFormatsSceneTests.PhoneLandscape_TheBlockBeingRead_ClearsTheGuidesMini (cap 0.45 s): 484.0,344.0,360.0,46.0,1.00;0.0|485.0,344.0,359.0,215.0,1.00;485.0,344.0,0.0,0.0,1.00;485.0,575.0,359.0,3864.0,1.00;485.0,4439.0,359.0,2018.0,1.00;485.0,6457.0,359.0,3100.0,1.00;485.0,9557.0,359.0,1579.0,1.00;485.0,11136.0,359.0,1225.0,1.00;485.0,12361.0,359.0,678.0,1.00;484.0,344.0,0.0,0.0,0.00;485.0,390.0,359.0,0.0,1.00;485.0,390.0,359.0,0.0,1.00;1.00| || TileStories.Tests.CardTopFormatsSceneTests.TheHerosTitle_IsBare (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5550.0,0.0,0.0,1.00;0.0,7482.0,0.0,0.0,1.00;0.0,10565.0,0.0,0.0,1.00;0.0,12144.0,0.0,0.0,1.00;0.0,13374.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.CardTopFormatsSceneTests.TheTopBar_HasNoBandOverThePicture_AndThePageSurfacePastIt (cap 0.60 s): 0.0,506.0,390.0,338.0,1.00;0.0|0.0,507.0,390.0,338.0,1.00;8.0,765.0,374.0,222.0,1.00;0.0,507.0,0.0,0.0,1.00;0.0,1003.0,390.0,3892.0,1.00;0.0,4895.0,390.0,1932.0,1.00;0.0,6827.0,390.0,3083.0,1.00;0.0,9910.0,390.0,1579.0,1.00;0.0,11489.0,390.0,1230.0,1.00;0.0,12719.0,390.0,657.0,1.00;0.0,506.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || SearchSceneFixture's ready wait: 9 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.MediaGallerySceneTests.Looks_HeaderSpansTheEraKeys_TabsAndTitledSections (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,222.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,625.0,390.0,3892.0,1.00;0.0,4517.0,390.0,1932.0,1.00;0.0,6449.0,390.0,3083.0,1.00;0.0,9532.0,390.0,1579.0,1.00;0.0,11111.0,390.0,1230.0,1.00;0.0,12341.0,390.0,657.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaGallerySceneTests.TheAudioRow_ShowsItsKindLine_OverItsTitle_InsideTheRow (cap 0.45 s): 0.0,797.0,390.0,47.0,1.00;0.0|0.0,798.0,390.0,844.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,390.0,3892.0,1.00;0.0,5550.0,390.0,1932.0,1.00;0.0,7482.0,390.0,3083.0,1.00;0.0,10565.0,390.0,1579.0,1.00;0.0,12144.0,390.0,1230.0,1.00;0.0,13374.0,390.0,657.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap(390) (cap 0.45 s): 0.0,802.0,390.0,42.0,1.00;0.0|0.0,803.0,390.0,844.0,1.00;16.0,1671.0,101.0,36.0,1.00;0.0,1707.0,390.0,4107.0,1.00;0.0,5814.0,390.0,2060.0,1.00;0.0,7874.0,390.0,3137.0,1.00;0.0,11011.0,390.0,1627.0,1.00;0.0,12638.0,390.0,1259.0,1.00;0.0,13897.0,390.0,708.0,1.00;0.0,802.0,0.0,0.0,0.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap(390) (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;16.0,1666.0,0.0,0.0,1.00;0.0,1702.0,0.0,0.0,1.00;0.0,5809.0,0.0,0.0,1.00;0.0,7869.0,0.0,0.0,1.00;0.0,11006.0,0.0,0.0,1.00;0.0,12633.0,0.0,0.0,1.00;0.0,13892.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,797.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap(320) (cap 0.45 s): 0.0,49.0,320.0,644.0,1.00;0.0|0.0,50.0,320.0,382.0,1.00;8.0,352.0,304.0,225.0,1.00;16.0,601.0,101.0,36.0,1.00;0.0,637.0,320.0,4437.0,1.00;0.0,5074.0,320.0,2264.0,1.00;0.0,7338.0,320.0,3174.0,1.00;0.0,10512.0,320.0,1703.0,1.00;0.0,12215.0,320.0,1251.0,1.00;0.0,13466.0,320.0,769.0,1.00;0.0,49.0,0.0,0.0,0.00;0.0,585.0,320.0,108.0,1.00;0.0,693.0,320.0,0.0,1.00;1.00| || TileStories.Tests.MediaGallerySceneTests.TheGallery_NoClipNoOverlap(320) (cap 0.45 s): 0.0,0.0,0.0,0.0,1.00;0.0|0.0,1.0,0.0,0.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,0.0,0.0,0.0,1.00;0.0,0.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaGallerySceneTests.TheOpenFilters_AreOneKitPanel_RoundTheLine_ClosedTheLineIsBare (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5550.0,0.0,0.0,1.00;0.0,7482.0,0.0,0.0,1.00;0.0,10565.0,0.0,0.0,1.00;0.0,12144.0,0.0,0.0,1.00;0.0,13374.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,797.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 9 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 4 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

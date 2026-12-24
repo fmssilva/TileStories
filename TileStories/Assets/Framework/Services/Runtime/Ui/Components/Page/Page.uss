@@ -59,14 +59,23 @@
     transition-duration: var(--ts-duration-fade);
 }
 .ts-topbar--pinned-in { translate: 0 0; }
-/* KIT-U4A: the bar sits on level 1's full-width top band (TsSurface.Top, AT-273); a search row may follow (D2) */
-.ts-topbar__top { position: absolute; left: 0; right: 0; top: 0; }
+/* his rule (24 Dez): one band behind the whole bar, placed by C# over its host's full width from the host's top; a search row may follow (D2) */
+.ts-topbar__top { position: absolute; left: 0; top: 0; }
+/* the path's words where the band thins (U-KIT-TOPBAR-C): ringed in the band's own ink, so they read on it over any picture */
+.ts-topbar__path--on-band .ts-path__part, .ts-topbar__path--on-band .ts-path__step {
+    text-shadow: 0 0 var(--ts-text-halo-blur) var(--ts-top-fade);
+    -unity-text-outline-width: var(--ts-text-halo-close-width);
+    -unity-text-outline-color: var(--ts-top-fade);
+}
+.ts-topbar--over-media .ts-topbar__path--on-band .ts-path__part, .ts-topbar--over-media .ts-topbar__path--on-band .ts-path__step {
+    text-shadow: 0 0 var(--ts-text-halo-blur) var(--ts-topbar-over-media);
+    -unity-text-outline-color: var(--ts-topbar-over-media);
+}
 .ts-topbar__search { flex-direction: row; align-items: center; margin-top: var(--ts-space-2); }
 .ts-topbar__search-field { flex-grow: 1; flex-shrink: 1; min-width: 0; }
 .ts-topbar__search-disc { flex-shrink: 0; margin-left: var(--ts-space-2); }
-/* U-KIT-TOPBAR: the filter row inside the bar, under its row, across the bar's host; one band grows to hold it, the light line on the seam */
+/* the filter row inside the bar, under its row, across the bar's host; the one band grows to hold it, line A on the seam (U-KIT-TOPBAR-C) */
 .ts-topbar__filters { position: absolute; left: 0; top: 0; padding: var(--ts-space-1) 0 var(--ts-space-2) 0; }
-.ts-topbar__filters-band { position: absolute; left: 0; top: 0; right: 0; }
 .ts-topbar__filters-line { position: absolute; left: 0; top: 0; right: 0; translate: 0 -50%; }
 .ts-topbar__filters-row { margin: 0 var(--ts-space-4) 0 var(--ts-space-4); }
 

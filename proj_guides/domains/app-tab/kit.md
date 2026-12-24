@@ -23,7 +23,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
-| PageView | - | `Ui/Screens/PageView.cs` | A page over its host: head, page area, path list. | - | Sheet, Templates |
+| PageView | - | `Ui/Screens/PageView.cs` | A page over its host: head, page area, path list. | - | Level4, Sheet, Templates |
 | PathPage | - | `Ui/Screens/PathPage.cs` | One page on the app's path: every page skeleton composes one (U-KIT-PAGE). | - | - |
 | TsScreen | .ts-screen | `Ui/Components/Page/TsScreen.cs` | The page frame: one full screen of one form. | ScreenForm; DockAboveFoot | Level4, Templates, V12Page |
 | TsScrollPage | .ts-scroll-page | `Ui/Components/Page/TsScrollPage.cs` | The scroll page: a page body that scrolls inside its host. | - | Pages |
@@ -57,7 +57,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsIllustration* | .ts-illustration | `Ui/Components/Page/TsIllustration.cs` | The kit's pictures: empty-state grid, audio disc, camera-off disc. | Kinds: azulejo, effect, camera-off | - |
 | TsItemBar* | .ts-itembar | `Ui/Components/Page/TsItemBar.cs` | The Item bar: a bar panel holding the Guide, the list's thumbs (media thumbs, a badge mark), the open one ringed, "n of N". | - | Pages, V12Page |
 | TsList* | .ts-list | `Ui/Components/Lists/TsList.cs` | A list: rows with dividers between them, on the card's frame in Playful. | - | Pages |
-| TsListRow* | .ts-row | `Ui/Components/Lists/TsListRow.cs` | A list row: icon, words, a line and a trailing part. | Chosen; ChosenPlain; ShowPressed; ShowFocus; Words; Bare; WallDot; Line; Icon; IconWell; Expanded; About; Progress | Pages, Sheet, TapLooks, Templates, V12Page |
+| TsListRow* | .ts-row | `Ui/Components/Lists/TsListRow.cs` | A list row: icon, words, a line and a trailing part. | Chosen; ChosenPlain; ShowPressed; ShowFocus; Words; Bare; WallDot; Line; Icon; IconWell; Expanded; About; Progress | Level4, Pages, Sheet, TapLooks, Templates |
 | TsMaskedImage* | .ts-masked | `Ui/Components/Media/TsMaskedImage.cs` | A picture clipped to the look's content motif by the TsMaskedImage UI Shader Graph. | Picture; Motif; Reveal; Motifs: soft, arch, scallop, cartouche | Pages |
 | TsMediaFrame* | .ts-media | `Ui/Components/Media/TsMediaFrame.cs` | The Media frame: every block picture's frame. | Picture; Flush; Bleed; ThumbRadii: m, s, round | Pages, V12Page |
 | TsMediaGrid* | .ts-media-grid | `Ui/Components/Media/TsMediaGrid.cs` | The media grid (U-CL C7): rows of TsMediaTile, a tall or big tile's column of two beside it, holes that keep a short row's widths. | Dense; BigSpan | - |
@@ -71,11 +71,11 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsPictureLink* | .ts-plink | `Ui/Components/Media/TsPictureLink.cs` | The Picture link: a link to a media item, picture first. | Picture; Tag; Words | Pages, TapLooks |
 | TsPointLayer* | .ts-pointlayer | `Ui/Components/Page/TsPointLayer.cs` | The Point layer: numbered points over a picture, model or 360. | - | Pages |
 | TsPointMarker* | .ts-pointmarker | `Ui/Components/Page/TsPointMarker.cs` | The Point marker: a numbered disc in its number's category colour. | Number; Chosen; Path | Pages, TapLooks |
-| TsScroll* | .ts-scroll | `Ui/Components/Page/TsScroll.cs` | The page scroller: no bars, fades its cuts, glides, carries drags. | FillPage; Centre | - |
+| TsScroll* | .ts-scroll | `Ui/Components/Page/TsScroll.cs` | The page scroller: no bars, fades its cuts, glides, carries drags. | FillPage; Centre | Level4 |
 | TsShowFrame | .ts-show-frame | `Ui/Components/Show/TsShowFrame.cs` | The App tab's «Show frame»: camera corners round what is shown. | Look; Looks: show, scan, target | V12Page |
 | TsStatusRow* | .ts-statusrow | `Ui/Components/Messages/TsStatusRow.cs` | The status row: a state told on its own glass row. | - | V12Page |
 | TsTimeline | .ts-timeline | `Ui/Components/Timeline/TsTimeline.cs` | The Timeline: Media's lanes, period grid, or dated story events. | Look; Direction | TapLooks, Timeline |
-| TsTopBar | .ts-topbar | `Ui/Components/Page/TsTopBar.cs` | The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band. | - | Level4, Pages, Templates, V12Page |
+| TsTopBar | .ts-topbar | `Ui/Components/Page/TsTopBar.cs` | The Top bar (AT-65/136/204/214): every page head's one skeleton. | - | Level4, Pages, Templates, V12Page |
 | TsTransfer | .ts-transfer | `Ui/Components/Messages/TsTransfer.cs` | The Transfer: a download's plate with its state and one action. | - | Level4, V12Page |
 | TsTransport | .ts-transport | `Ui/Components/Mini/TsTransport.cs` | The transport: one owner of the play, pause, seek and stop keys. | Sizes: s, m | Level4, Pages, V12Page |
 | TsVoiceRecorder* | .ts-vrec | `Ui/Components/Talk/TsVoiceRecorder.cs` | The Voice recorder: veil, tap plate, hold pill and gestures. | - | Pages |
@@ -91,9 +91,9 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsChip | .ts-chip | `Ui/Components/Chips/TsChip.cs` | The Chip: a filter or a suggestion, with icon, dot or value. | Words; Kind; On; IconDisc; Icon; Value; Kinds: filter, suggestion | Level4, Levels, Marks, Pages, V11Page |
 | TsChipRow* | .ts-chiprow | `Ui/Components/Chips/TsChipRow.cs` | The Chip row: one scrolling line fading at its far edge, or wrapped. | Wrap; FadeOff | Level4, Pages, V11Page |
 | TsField | .ts-field | `Ui/Components/Fields/TsField.cs` | The Text field, search box and Field button of the kit. | Lead; Rest; Size; Chosen; Open; Kind; Context; Material; State; Value; Placeholder; PlaceholderShort; Lines; Lift; Error; Kinds: text, search, button; Sizes: regular, compact; Contexts: content, chrome; Materials: ... | Level4, Levels, MediaControls, Pages, V12Page |
-| TsIcon* | - | `Ui/Components/Icons/TsIcon.cs` | One UI line icon, drawn with Painter2D at the look's icon stroke. | Function; Bold; Filled | Icons, MediaControls, Pages, Sheet |
+| TsIcon* | - | `Ui/Components/Icons/TsIcon.cs` | One UI line icon, drawn with Painter2D at the look's icon stroke. | Function; Bold; Filled | Icons, Level4, MediaControls, Pages, Sheet |
 | TsIconButton | .ts-ibtn | `Ui/Components/Buttons/TsIconButton.cs` | The Icon button: the kit's disc in a 48 pt target. | Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon | Icons, Level4, Levels, Marks, MediaControls |
-| TsIcons* | - | `Ui/Components/Icons/TsIcons.cs` | The kit's icons by function: drawing, family, state pair, frames, mood. | - | Icons, Pages |
+| TsIcons* | - | `Ui/Components/Icons/TsIcons.cs` | The kit's icons by function: drawing, family, state pair, frames, mood. | - | Icons, Level4, Pages |
 | TsPeriodKey | .ts-period-key | `Ui/Components/Timeline/TsPeriodKey.cs` | The period key: the one raised date key, worn by the sub-row's period keys and the period head's key (AT-261). | - | Levels |
 | TsPressable* | - | `Ui/Components/Buttons/TsPressable.cs` | The kit's tap base: still, pressed, lit and strong states. | Tones: danger, system | - |
 | TsProgress | .ts-progress | `Ui/Components/Messages/TsProgress.cs` | Progress as a bar, segments or a media time bar, with its two clocks. | Thin; Listening; Marks; Shapes: bar, segments, time | Levels, Marks, Pages |
@@ -131,12 +131,12 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsLiveGround | .ts-live-ground | `Ui/Components/Surfaces/Light/TsLiveGround.cs` | The Live ground's layer (AT-247, V11): LiveGroundRule's soft blobs drawn as baked pictures, each blob's radial stops from the theme, under its frost (the CTA tone's ... | - | - |
 | TsMaterial* | - | `Ui/Components/Surfaces/TsMaterial.cs` | Dresses a non-panel element in one of the theme's wear materials (balloon, frame: the paper card pinned with tape). | Kinds: balloon, frame | Pages |
 | TsPanel* | .ts-panel | `Ui/Components/Surfaces/TsPanel.cs` | The Panel: the container that wears a surface kind (TsSurface); lit (CTA), with its head. | Kind; Size; Cta; Sizes: s, m, l | MediaControls, Pages, Templates, V11Page, V12Page |
-| TsPanelBar* | .ts-panelbar | `Ui/Components/Surfaces/TsPanelBar.cs` | The Panel bar (1.2.6, MD-482): a page's top or bottom bar surface under the row a client hands it (the Top bar, a search field, a | Surface; Side | Pages, Templates, V12Page |
+| TsPanelBar* | .ts-panelbar | `Ui/Components/Surfaces/TsPanelBar.cs` | The Panel bar (1.2.6, MD-482): a page's top or bottom bar surface. | Surface; Side | Pages, Templates, V12Page |
 | TsSheet* | .ts-sheet | `Ui/Components/Surfaces/TsSheet.cs` | The Sheet: Peek, Half or Full with its grabber; the dock: free height, thin head. | Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full | Pages, Sheet, Templates |
 | TsSurface | .ts-surface | `Ui/Components/Surfaces/TsSurface.cs` | TsSurface: the App tab's surfaces. | Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ... | Levels, Pages, Separators, V11Page, V12Page |
 | TsTextPanel* | .ts-textpanel | `Ui/Components/Surfaces/TsTextPanel.cs` | The text panel (V12d item page, AT-255): a glass panel with its grab handle on its top edge, the eyebrow, the title and the body, | - | V12Page |
 | TsVeil* | .ts-veil | `Ui/Components/Surfaces/TsVeil.cs` | The Veil: the mode's glass over what lies under a piece. | Form; Forms: glass, scrim | - |
-| TsVolume | .ts-volume | `Ui/Components/Surfaces/TsVolume.cs` | The volume child: VolumeRule's layers (an old kind's --ts-surf-<kind>-volume/-drop, or a level-1 surface's relief, shadow, glass face, gradient and sunk layers, its ... | - | - |
+| TsVolume | .ts-volume | `Ui/Components/Surfaces/TsVolume.cs` | The volume child: VolumeRule's layers for a surface. | - | - |
 
 ## Kit helpers (no level) (2)
 

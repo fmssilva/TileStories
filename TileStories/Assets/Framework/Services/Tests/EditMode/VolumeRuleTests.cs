@@ -1,3 +1,5 @@
+// VolumeRule: the Premium shadow lists read into layers.
+// And the bands each layer paints on a face (V7l).
 using System.Linq;
 using NUnit.Framework;
 using TileStories.Services;
@@ -5,7 +7,6 @@ using UnityEngine;
 
 namespace TileStories.Editor.Tests
 {
-    // VolumeRule: the Lab's Premium shadow lists read into layers, and the bands each layer paints on a face (V7l).
     [Category("Services")]
     public class VolumeRuleTests
     {
@@ -133,17 +134,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0f, a0, 0.01f);
             Assert.AreEqual(200f, a1, 0.01f);
             Assert.IsFalse(Face.Span(-1f, out _, out _));
-        }
-
-        [Test]
-        public void TopShare_TheContentHoldsHalfTheKnee_TheTailFadesOut_NoFootIsTheWholeBand()
-        {
-            Assert.AreEqual(0.105f, VolumeRule.TopShare(30f, 80f, 60f, 0.42f), 0.001f, "half the content: a quarter of the way to the knee");
-            Assert.AreEqual(0.21f, VolumeRule.TopShare(60f, 80f, 60f, 0.42f), 0.001f, "the content's foot: half the knee");
-            Assert.AreEqual(0.605f, VolumeRule.TopShare(70f, 80f, 60f, 0.42f), 0.001f, "half the tail: half way from there to clear");
-            Assert.AreEqual(1f, VolumeRule.TopShare(80f, 80f, 60f, 0.42f), 0.001f, "the band's foot: clear");
-            Assert.AreEqual(0.5f, VolumeRule.TopShare(40f, 80f, float.NaN, 0.42f), 0.001f, "no foot: y over the height");
-            Assert.AreEqual(0.5f, VolumeRule.TopShare(40f, 80f, 90f, 0.42f), 0.001f, "a foot past the band: y over the height");
         }
     }
 }

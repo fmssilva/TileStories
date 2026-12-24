@@ -38,7 +38,6 @@ namespace TileStories.Editor
             [Prefix + "navbar-hi-size"] = "--ts-navbar-hi-size",
             [Prefix + "navbar-bump-half"] = "--ts-navbar-bump-half",
             [Prefix + "topbar-fade-tail"] = "--ts-topbar-fade-tail",
-            [Prefix + "topbar-filters-tail"] = TsTopBar.FiltersTail,
         };
 
         public static IEnumerable<string> PickRows => ComponentPicks.BarTokens.Select(t => Prefix + t.Substring(ComponentPicks.Prefix.Length));
@@ -95,7 +94,6 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "navbar-hi-size")]
         [EditorRow(Prefix + "navbar-bump-half")]
         [EditorRow(Prefix + "topbar-fade-tail")]
-        [EditorRow(Prefix + "topbar-filters-tail")]
         private static void DrawMeasure(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Cell(ctx, row, Asset, MeasureOf[row.Id], "Bars and rows");
     }
 }

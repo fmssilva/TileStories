@@ -2772,7 +2772,6 @@
     --ts-surf-glass-blur: 0px;
     --ts-line-light-width: 1px;
     --ts-line-light-glow-width: 10px;
-    --ts-cmp-topbar-filters-tail: 12px;
     --ts-line-light-fine-glow-width: 6px;
     --ts-line-symbol-size: 20px;
     --ts-line-symbol-gap: 10px;
@@ -2988,7 +2987,6 @@
     --ts-surf-glass-blur: 0px;
     --ts-line-light-width: 1px;
     --ts-line-light-glow-width: 10px;
-    --ts-cmp-topbar-filters-tail: 12px;
     --ts-line-light-fine-glow-width: 6px;
     --ts-line-symbol-size: 20px;
     --ts-line-symbol-gap: 10px;
@@ -3304,7 +3302,6 @@
     --ts-surf-glass-blur: 0px;
     --ts-line-light-width: 1px;
     --ts-line-light-glow-width: 10px;
-    --ts-cmp-topbar-filters-tail: 12px;
     --ts-line-light-fine-glow-width: 6px;
     --ts-line-symbol-size: 20px;
     --ts-line-symbol-gap: 10px;
@@ -3610,7 +3607,6 @@
     --ts-surf-glass-blur: 0px;
     --ts-line-light-width: 1px;
     --ts-line-light-glow-width: 10px;
-    --ts-cmp-topbar-filters-tail: 12px;
     --ts-line-light-fine-glow-width: 6px;
     --ts-line-symbol-size: 20px;
     --ts-line-symbol-gap: 10px;

@@ -1,12 +1,12 @@
+﻿// The Top bar's slots and forms: lead, trail, subtitle, four forms.
+// U-CL K2a/K2b: lead in the close's place, at most 3 trails, subtitle, panel and Pinned; U-KIT-TOPBAR: filters inside, the scroll page
+// pinning into its host's head; U-KIT-TOPBAR-C: its host and its one band.
 using NUnit.Framework;
 using UnityEngine.UIElements;
 using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The Top bar's slots and forms: lead, trail, subtitle, its four forms.
-    // U-CL K2a: a client's lead in the close's place, at most 3 trail parts (AT-140), a subtitle in place of the path, the two title forms.
-    // U-CL K2b: in a panel and Pinned; U-KIT-TOPBAR: a filter row inside, the scroll page pinning into its host's head.
     [Category("Services")]
     public class TsTopBarTests
     {
@@ -197,7 +197,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(TsDivider.Light, bar.FiltersLine.Form, "the level-2 light line between them");
             Assert.IsTrue(bar.FiltersLine.Fine, "the seam wears the fine light line (A, U-KIT-TOPBAR)");
             Assert.Less(bar.FiltersBox.IndexOf(bar.FiltersLine), bar.FiltersBox.IndexOf(row), "the line over the row");
-            Assert.AreEqual(0, bar.FiltersBox.IndexOf(bar.FiltersBand), "the band behind both");
+            Assert.AreEqual(0, bar.FiltersBox.IndexOf(bar.FiltersLine), "no band of their own: the bar's one band grows behind them");
             Assert.AreEqual(DisplayStyle.Flex, bar.Bar.style.display.value, "the bar's own row stays");
             var other = new VisualElement();
             bar.Filters(other);
@@ -209,21 +209,96 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheFiltersBand_IsPaintedLikeTheBand_WhenItsSurfaceComesAfterTheRow()
+        public void TheHost_IsTheNearestScreenSheetOrMarkedHost_ElseTheParentPastItsCarryingBand()
         {
-            var host = new VisualElement();
+            var screen = new TsScreen();
+            var column = new VisualElement();
+            screen.Add(column);
             var bar = Bar();
-            host.Add(bar);
-            bar.Filters(new VisualElement { name = "line" });
-            Assert.IsFalse(bar.FiltersBandPainted, "no band yet: the filters wear the bar's own glass top");
-            Assert.IsTrue(bar.FiltersBand.ClassListContains(TsSurface.TopClass));
-            bar.Surface = TsPanelBar.Page;
-            Assert.IsTrue(bar.FiltersBandPainted, "the surface set after Filters(row): the filters band follows the Band, painted");
-            Assert.IsFalse(bar.FiltersBand.ClassListContains(TsSurface.TopClass), "and drops the glass top");
-            var late = Bar();
-            late.BandIn(host, TsPanelBar.Page);
-            late.Filters(new VisualElement());
-            Assert.IsTrue(late.FiltersBandPainted, "a band first, then the row: painted too");
+            column.Add(bar);
+            Assert.AreEqual(screen, bar.Host, "a page head spans its screen, past the wrappers between");
+            var marked = new VisualElement();
+            marked.AddToClassList(TsTopBar.HostClass);
+            column.Add(marked);
+            marked.Add(bar);
+            Assert.AreEqual(marked, bar.Host, "a marked host is nearer");
+            var sheet = new VisualElement();
+            var card = Bar();
+            sheet.Add(card);
+            card.Surface = TsPanelBar.Page;
+            Assert.AreEqual(sheet, card.Host, "no screen above: the parent, past the band that carries the bar");
+            var own = new VisualElement();
+            card.Host = own;
+            Assert.AreEqual(own, card.Host, "a skeleton may name it");
+        }
+
+        [Test]
+        public void TheBand_IsOneLevelOneTopSurface_ItsCurvePicked_OverMediaInTheMediaInk()
+        {
+            var bar = Bar();
+            var volume = bar.TopBand.Q<TsVolume>();
+            Assert.IsNotNull(volume, "the band's one painter");
+            Assert.IsTrue(volume.TopBand);
+            Assert.AreEqual(TopBarRule.Default, bar.Curve, "the decided curve by default");
+            bar.Curve = TopBarRule.Linear;
+            Assert.AreEqual(TopBarRule.Linear, volume.TopCurve, "the option sheet's pick reaches the painter");
+            bar.Curve = "nope";
+            Assert.AreEqual(TopBarRule.Default, bar.Curve, "an unknown curve falls back");
+            bar.OverMedia = true;
+            Assert.IsTrue(volume.TopOverMedia, "over a picture: the same shape in the media ink");
+            Assert.AreEqual("scrim", bar.Title.On, "over a picture: the title in the on-scrim ink, like its discs");
+            bar.OverMedia = false;
+            Assert.IsFalse(volume.TopOverMedia);
+            Assert.AreEqual("", bar.Title.On);
+        }
+
+        [Test]
+        public void TheFade_IsAuto_OffOnlyOnAnOpaqueScreenThatNeverScrolls()
+        {
+            Assert.AreEqual(TsTopBar.FadeAuto, Bar().Fade);
+            Assert.IsFalse(TsTopBar.FadeWanted(TsTopBar.FadeAuto, new TsScreen(TsScreen.PaperForm)), "paper: opaque, nothing scrolls");
+            Assert.IsFalse(TsTopBar.FadeWanted(TsTopBar.FadeAuto, new TsScreen(TsScreen.PageForm)), "page: opaque too");
+            Assert.IsTrue(TsTopBar.FadeWanted(TsTopBar.FadeAuto, new TsScreen(TsScreen.OverForm)), "over the world: the fade");
+            Assert.IsTrue(TsTopBar.FadeWanted(TsTopBar.FadeAuto, new VisualElement()), "a sheet or a card: the fade");
+            Assert.IsTrue(TsTopBar.FadeWanted(TsTopBar.FadeOn, new TsScreen(TsScreen.PaperForm)), "forced on");
+            Assert.IsFalse(TsTopBar.FadeWanted(TsTopBar.FadeOff, new TsScreen(TsScreen.OverForm)), "forced off");
+            var bar = Bar();
+            bar.Fade = "nope";
+            Assert.AreEqual(TsTopBar.FadeAuto, bar.Fade, "an unknown option is auto");
+        }
+
+        [Test]
+        public void APanelBarHoldingTheTopBar_Carries_ItPaintsNothingOfItsOwn()
+        {
+            var bar = Bar();
+            var band = new TsPanelBar(bar, TsPanelBar.Page, TsPanelBar.Top);
+            Assert.IsTrue(band.Carries, "the top bar paints its own band: one painter");
+            var foot = new TsPanelBar(new VisualElement(), TsPanelBar.Gradient, TsPanelBar.Bottom);
+            Assert.IsFalse(foot.Carries, "a bottom bar keeps its own fade");
+        }
+
+        [Test]
+        public void AClientsHead_FromBandIn_IsTheHost_ItHoldsTheOneBand_UnderItsMarks_GlassMapsOntoTheBand()
+        {
+            var card = new VisualElement { name = "card" };
+            var close = new VisualElement { name = "close" };
+            card.Add(close);
+            var bar = Bar();
+            card.Add(bar);
+            var head = bar.BandIn(card, TsPanelBar.Page);
+            Assert.AreSame(head, bar.Host, "the client's head strip is the bar's host, not the whole card");
+            Assert.AreSame(head, bar.TopBand.parent, "the one band lives in the head, under the client's own marks");
+            Assert.AreEqual(0, card.IndexOf(head), "the head is the card's back layer");
+            Assert.Less(card.IndexOf(head), card.IndexOf(close));
+            Assert.IsTrue(head.Carries, "the head paints nothing itself: one painter");
+            Assert.AreEqual(PickingMode.Ignore, head.pickingMode, "the band never takes a tap");
+            Assert.AreEqual(PickingMode.Ignore, bar.TopBand.pickingMode);
+            var volume = bar.TopBand.Q<TsVolume>();
+            Assert.IsFalse(volume.TopGlass, "Fade: the band in the page ink");
+            head.Surface = TsPanelBar.Glass;
+            Assert.IsTrue(volume.TopGlass, "the card's Glass setting: the same band in the glass ink");
+            head.Surface = TsPanelBar.Page;
+            Assert.IsFalse(volume.TopGlass);
         }
 
         [Test]

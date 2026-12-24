@@ -1,6 +1,6 @@
-﻿// The volume child: VolumeRule's layers (an old kind's --ts-surf-<kind>-volume/-drop, or a level-1 surface's relief, shadow, glass face, gradient
-// and sunk layers, its level-2 outline, ring and halos), each alpha set for Unity's linear blend; it follows the sibling brush's HandShape
-// (KIT-FIX; blurred shadows keep the box), hands the brush weight to the hand line and its light to the glint; TopFoot: the band's content.
+﻿// The volume child: VolumeRule's layers for a surface.
+// An old kind's --ts-surf-<kind>-volume/-drop or a level-1 surface's relief, shadow, glass face, gradient, sunk layers, outline, ring
+// and halos (Unity's linear blend); follows the brush's HandShape (KIT-FIX); a top band: TopBarRule's curve over its whole height.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -37,12 +37,26 @@ namespace TileStories.Services
             set { _top = value; _key = null; Refresh(); }
         }
 
-        public float TopFoot
+        public string TopCurve
         {
-            get => _topFoot;
-            set { if (_topFoot.Equals(value)) return; _topFoot = value; MarkDirtyRepaint(); }
+            get => _topCurve;
+            set { if (_topCurve == value) return; _topCurve = value; MarkDirtyRepaint(); }
         }
-        private float _topFoot = float.NaN;
+        private string _topCurve = TopBarRule.Default;
+
+        public bool TopOverMedia
+        {
+            get => _topOverMedia;
+            set { if (_topOverMedia == value) return; _topOverMedia = value; _key = null; Refresh(); }
+        }
+        private bool _topOverMedia;
+
+        public bool TopGlass
+        {
+            get => _topGlass;
+            set { if (_topGlass == value) return; _topGlass = value; _key = null; Refresh(); }
+        }
+        private bool _topGlass;
 
         public SurfaceLook? Surface
         {
@@ -177,7 +191,7 @@ namespace TileStories.Services
                 HandOn(Pick);
                 if (_top) Top(theme);
             }
-            string key = Pick + "#" + (Outline is { } o ? Key(o) : "") + "#" + string.Join("|", inset.ConvertAll(Key)) + "#" + string.Join("|", outer.ConvertAll(Key)) + "#" + _face + _gradient + _reach + "#" + _top + _topColour + _topMask + string.Join(",", _topStops);
+            string key = Pick + "#" + (Outline is { } o ? Key(o) : "") + "#" + string.Join("|", inset.ConvertAll(Key)) + "#" + string.Join("|", outer.ConvertAll(Key)) + "#" + _face + _gradient + _reach + "#" + _top + _topOverMedia + _topGlass + _topColour + _topMask + string.Join(",", _topStops);
             if (key == _key) return;
             _key = key;
             _inset = inset;
@@ -239,7 +253,7 @@ namespace TileStories.Services
 
         private void Top(ThemeResolver theme)
         {
-            theme.TryColour(SurfaceRule.PageTop, out _topColour);
+            theme.TryColour(_topOverMedia ? SurfaceRule.TopOverMedia : _topGlass ? SurfaceRule.N1Face : SurfaceRule.PageTop, out _topColour);
             theme.TryNumber(SurfaceRule.TopBlurMask, out _topMask);
             if (theme.TryStops(SurfaceRule.TopFade, out var stops) && stops.stops != null) _topStops = stops.stops;
         }
@@ -258,10 +272,10 @@ namespace TileStories.Services
 
         private void DrawTop(MeshGenerationContext mgc, RRect face)
         {
-            float Share(float y) => VolumeRule.TopShare(y - face.Y, face.H, _topFoot, _topStops.Count > 1 ? _topStops[1].x : 0f);
+            float Share(float y) => TopBarRule.Share(face.H <= 0f ? 0f : (y - face.Y) / face.H, _topCurve);
             var blurred = _source?.BlurredFor(SurfaceRule.GlassBlur);
             if (blurred != null) Emit(mgc, VolumeRule.Fill(face, y => White(Mask(Share(y)))), blurred);
-            Emit(mgc, VolumeRule.Fill(face, y => ThemeColour.WithAlpha(_topColour, _topColour.a * Stop(Share(y)) * Mask(Share(y)))), null);
+            Emit(mgc, VolumeRule.Fill(face, y => ThemeColour.WithAlpha(_topColour, Stop(Share(y)))), null);
         }
 
         private static string Key(ShadowLayer l) => $"{l.X},{l.Y},{l.Blur},{l.Spread},{l.Colour},{l.Graded},{l.Mid},{l.MidAt},{l.Bottom}";

@@ -28,6 +28,9 @@ namespace TileStories.DevTools
             [Page.DemoComponents] = new Vector4(1f, 1f, 1f, 0f),
             [Page.DemoMessages] = new Vector4(1f, 1f, 1f, 0f),
             [Page.DemoTopBars] = new Vector4(1f, 1f, 1f, 0f),
+            [Page.DemoTopBarsMore] = new Vector4(1f, 1f, 1f, 0f),
+            [Page.DemoTopBarsPage] = new Vector4(1f, 1f, 1f, 0f),
+            [Page.DemoTopBarsCurves] = new Vector4(1f, 1f, 1f, 0f),
             [Page.DemoSeparators] = new Vector4(1f, 1f, 1f, 0f),
             [Page.DemoSeparatorsDark] = new Vector4(0.42f, 0.8f, 1f, 0f),
         };
@@ -41,7 +44,7 @@ namespace TileStories.DevTools
         public static bool Elements(Page page) => page == Page.DemoLevel3 || page == Page.DemoLevel3Dark || page == Page.DemoDiscStates || Components(page);
 
         public static bool Components(Page page) => page == Page.DemoLevel4 || page == Page.DemoLevel4Dark || page == Page.DemoComponents
-            || page == Page.DemoMessages || page == Page.DemoTopBars;
+            || page == Page.DemoMessages || System.Array.IndexOf(ComponentGalleryLevel4.TopBarPages, page) >= 0;
 
         public static bool Shows(Page page) => Walls.ContainsKey(page);
 
@@ -60,7 +63,7 @@ namespace TileStories.DevTools
 
             if (page == Page.DemoComponents) return ComponentGalleryLevel4.Parts(screen);
             if (page == Page.DemoMessages) return ComponentGalleryLevel4.Messages(screen);
-            if (page == Page.DemoTopBars) return ComponentGalleryLevel4.TopBars(screen);
+            if (System.Array.IndexOf(ComponentGalleryLevel4.TopBarPages, page) >= 0) return ComponentGalleryLevel4.TopBars(screen, page);
             if (Separators(page)) return ComponentGallerySeparators.Build(screen);
             if (!_components) screen.Add(Top());
             if (page == Page.DemoDiscStates) return DiscStates(screen);

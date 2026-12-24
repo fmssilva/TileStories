@@ -1,10 +1,10 @@
 # Context: U-KIT-TOPBAR-C (generated: `python tools/ctx.py --round U-KIT-TOPBAR-C`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Editor/Design": "e0ad8ca417d9", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "5179c17853d3", "card:kit parts": "d5f955751a91", "pack": "cb2bacaf5d9c", "proj_guides/domains/app-tab/_app-tab.md#all": "5c1d065bff25"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Editor/Design": "e0ad8ca417d9", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "5179c17853d3", "card:kit parts": "c2bc52cb0033", "pack": "e88397ae1571", "proj_guides/domains/app-tab/_app-tab.md#all": "9e4db9067a47"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: none named with a section.
 - Owners named: 3; names that resolve to nothing: 0.
-- Bytes per card: L0 4557, rules 1771, L1 TestKit 1787, kit 4055, app-tab rules 8110, code:Framework/Services/Runtime/Ui 1663, code:Framework/Services/Editor/Design 999, kit parts 579, kit parts in Paths 2788
+- Bytes per card: L0 4557, rules 1771, L1 TestKit 1787, kit 4063, app-tab rules 8970, code:Framework/Services/Runtime/Ui 1663, code:Framework/Services/Editor/Design 999, kit parts 584, kit parts in Paths 2806
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -21,7 +21,7 @@
 - Media (182; Media L7) the media of a place and of the wall: the record (picture, video, audio, 3D, 360, animation), the place's...
 - PoiEditor (253; Editor) the POI Editor: the Editor assembly's home
 - Routes (0; no asm) routes, My list and suggestions (M10): today only its interface words
-- Services (574; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
+- Services (576; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
 - TestKit (83; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
@@ -142,7 +142,7 @@ the test assemblies' homes: shared fixtures and the architecture guards
 - TsShowFrame -- The App tab's "Show frame": camera corners round what...
 - TsStatusRow -- The status row: a state told on its own...
 - TsTimeline -- The Timeline: Media's lanes, period grid, or dated story...
-- TsTopBar -- The Top bar (AT-65/136/204/214): one 48 pt row, level...
+- TsTopBar -- The Top bar (AT-65/136/204/214): every page head's one skeleton.
 - TsTransfer -- The Transfer: a download's plate with its state and...
 - TsTransport -- The transport: one owner of the play, pause, seek...
 - TsVoiceRecorder -- The Voice recorder: veil, tap plate, hold pill and...
@@ -162,23 +162,25 @@ the test assemblies' homes: shared fixtures and the architecture guards
 
      | Camada (da frente para tras) | Por | Quem desenha | O numero que se muda |
      |---|---|---|---|
-     | Avisos do sistema | ecra | `TsNotice` / `ArPopHost` | -- |
-     | UI de ecra (barra de topo, doca, navegacao, barra do item) | ecra | as paginas | -- |
-     | Camada de ecra do mundo (chevrons, brilho da borda, boneco) | ecra | `WorldLayer.WorldRoot` (abaixo do documento de ecra mais baixo) | -- |
-     | Controlos e setas da peca | faixa | `PieceControlsView`, `PieceGizmoView` | -- |
-     | Painel na parede (On tap, cartao) | faixa | `WallPanelView` | -- |
-     | Peca segurada | faixa | `WorldPiece` | -- |
-     | Pecas a flutuar | profundidade (10 cm em diante) | `WorldPiece` | 1.2.8 > At once > In front by |
-     | Peca encaixada (1 cm, ordena a 5,5 cm: pele da parede) | profundidade* | `WorldPiece` | -- |
-     | Marcadores, clusters, etiquetas (5 cm numa parede plana; numa sala 3D o ponto dos dados) | profundidade | `MarkerView`, `MarkerClusterView` | 1.2.8 > Classes > Marker > In front of the wall (5 cm) |
-     | Linhas | faixa | `WorldLineView`, `MarkerLeaderLine` | -- |
-     | Fantasma (parte atras da parede) | na malha da peca | `PictureQuadContent` | -- |
-     | Foto da parede (parede plana) | faixa | `FlatWallView` | -- |
+     | Avisos do sistema (`System notices`) | ecra | `TsNotice` / `ArPopHost` | -- |
+     | UI de ecra (`Screen UI`: barra de topo, doca, navegacao, barra do item) | ecra | as paginas | -- |
+     | Camada de ecra do mundo (`World's screen layer`: chevrons, brilho da borda, boneco, ajudas de colocar, controlos da peca x escala mover repor) | ecra | `WorldLayer.WorldRoot` (abaixo do documento de ecra mais baixo): `PlacingAidsView`, `PieceControlsView` | -- |
+     | Setas da peca no mundo (`Piece controls`: so a malha das setas do gizmo) | faixa (7200) | `PieceGizmoView` | -- |
+     | Painel na parede (`Wall panel`: On tap, cartao) | faixa | `WallPanelView` | -- |
+     | Peca segurada (`Held piece`) | faixa | `WorldPiece` | -- |
+     | Pecas a flutuar (`Floating pieces`) | profundidade (10 cm em diante) | `WorldPiece` | 1.2.8 > At once > In front by |
+     | Peca encaixada (`Laid piece (snapped)`: 1 cm, ordena a 5,5 cm, pele da parede) | profundidade* | `WorldPiece` | -- |
+     | Marcadores, clusters, etiquetas (`Markers, clusters, labels`: 5 cm numa parede plana; numa sala 3D o ponto dos dados) | profundidade | `MarkerView`, `MarkerClusterView` | 1.2.8 > Classes > Marker > In front of the wall (5 cm) |
+     | Linhas (`Lines`) | faixa | `WorldLineView`, `MarkerLeaderLine` | -- |
+     | Fantasma (`Ghost (behind the wall)`: parte atras da parede) | faixa (na malha da peca) | `PictureQuadContent` | -- |
+     | Foto da parede (`Wall photo (flat wall)`: parede plana) | faixa | `FlatWallView` | -- |
+
+     Cada linha nomeia entre plicas a sua linha de `WorldStackRule.Layers`, pela mesma ordem e com o mesmo "Por" (`python tools/doc_check.py` fica vermelho se a tabela e o codigo divergirem). Guardas rapidas sem Unity: `kit_lint` S18 (ordem escrita fora de `WorldStackRule`), S19 (desvio ao longo da normal da parede fora de `WorldDepth`), S20 (ordem guardada em cenas e prefabs); cada uma com baseline que so encolhe, cada linha com a ronda que a tira.
 
      Peca a flutuar empurrada para menos de 5 cm vai para baixo dos marcadores. Sem buffer de profundidade (so para pecas 3D que se cruzam, mais tarde).
   5. **Escolhas do visitante:** chaves declaradas no `<Dominio>Registrations` e lidas pelo `AppSettings`; memoria de pagina nao e definicao (vai no `PathPage`).
   6. **Editor e dados:** cada escolha do autor tem a sua linha (skill `editor-rows`); dados no esquema de `places/<id>.json` / `app/*.json`.
-  7. **Prova:** prints nos 4 looks; as guardas verdes: `kit_lint` (S10 caminho e Back fora do router, S11 controlos crus do Unity, S12 movimento fora da porta, S13 rolar a mao, S14 mundo a mao), `kit_catalog --check` (esqueleto sem `PathPage`), `settings_lint` (chaves, `PlayerPrefs`), `token_lint`, `MotionGateGuardTests`; um ficheiro que a ronda toca sai da baseline (`round_check`). O plano escreve uma linha por passo: "do esqueleto" / "feito aqui" / "n/a + porque".
+  7. **Prova:** prints nos 4 looks; as guardas verdes: `kit_lint` (S10 caminho e Back fora do router, S11 controlos crus do Unity, S12 movimento fora da porta, S13 rolar a mao, S14 mundo a mao, S18-20 ordem e profundidade do mundo a mao), `kit_catalog --check` (esqueleto sem `PathPage`), `settings_lint` (chaves, `PlayerPrefs`), `token_lint`, `MotionGateGuardTests`; um ficheiro que a ronda toca sai da baseline (`round_check`). O plano escreve uma linha por passo: "do esqueleto" / "feito aqui" / "n/a + porque".
 - **Cinco niveis:** 1 superficies . 2 linhas e luz . 3 elementos . 4 componentes . 5 paginas. So os niveis 1 e 2 tem valores de aspeto; os outros escolhem (AT-272).
 - **Dourado** so em tres sitios: CTA, Guia e a indicacao do caminho para um lugar (AT-217). Excecoes escritas: a moldura do escolhido (abaixo) e a festa do encaixe no Premium, selo + faiscas, 1 s (22 Dez).
 - **Acento** (o que esta escolhido): azul nos dois claros; marfim `#E2D8C6` no Premium escuro; azul-ceu `#93B5EE` no Playful escuro (AT-253).
@@ -234,23 +236,23 @@ the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
 - PageView: file ``Ui/Screens/PageView.cs`` . block -
 - A page over its host: head, page area, path list.
 - options: -
-- demo pages: Sheet, Templates
+- demo pages: Level4, Sheet, Templates
 - TsScrollPage: file ``Ui/Components/Page/TsScrollPage.cs`` . block .ts-scroll-page
 - The scroll page: a page body that scrolls inside its host.
 - options: -
 - demo pages: Pages
 - TsTopBar: file ``Ui/Components/Page/TsTopBar.cs`` . block .ts-topbar
-- The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band.
+- The Top bar (AT-65/136/204/214): every page head's one skeleton.
 - options: -
 - demo pages: Level4, Pages, Templates, V12Page
 
 # L2 design: kit parts the Paths files use (88, most used first; reuse them, never copy)
 
-- TsIcons, TsText, TsIconButton, TsNavBar, TsDivider, TsButton, TsSurface, TsIcon, TsPanelBar, TsChevron, TsField, TsPanel, TsSheet, TsTimeline, SubRowView, TsListRow, TsSegmented, TsTap, TsChip, TsProgress, TsAvatarButton, TsStatusDot, TsVolume, TsHalo (+64 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIcons, TsText, TsIconButton, TsNavBar, TsDivider, TsButton, TsSurface, TsIcon, TsPanelBar, TsChevron, TsPanel, TsField, TsSheet, TsTimeline, TsListRow, TsScreen, SubRowView, TsSegmented, TsTap, TsChip, TsProgress, TsAvatarButton, TsStatusDot, TsVolume (+64 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
 - The kit's icons by function: drawing, family, state pair, frames, mood.
 - options: -
-- demo pages: Icons, Pages
+- demo pages: Icons, Level4, Pages
 - TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
 - A line of words in one type role, on its size token.
 - options: Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ...
@@ -278,6 +280,6 @@ the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
 - TsIcon: file ``Ui/Components/Icons/TsIcon.cs`` . block -
 - One UI line icon, drawn with Painter2D at the look's icon stroke.
 - options: Function; Bold; Filled
-- demo pages: Icons, MediaControls, Pages, Sheet
+- demo pages: Icons, Level4, MediaControls, Pages, Sheet
 
-- Total 27252 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 3481, nothing cut; biggest cards: app-tab rules 8110, L0 4557, kit 4055
+- Total 28143 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 4372, nothing cut; biggest cards: app-tab rules 8970, L0 4557, kit 4063

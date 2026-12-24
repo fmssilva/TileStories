@@ -12473,15 +12473,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
-        - name: --ts-cmp-topbar-filters-tail
-          value:
-            value: 12
-            unit: 0
-          role: 
-          state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23
-            Dec'
         - name: --ts-line-light-fine-glow-width
           value:
             value: 6
@@ -13539,8 +13530,8 @@ MonoBehaviour:
         - name: --ts-surf-top-fade
           value:
             stops:
-            - {x: 0, y: 0.95}
-            - {x: 0.42, y: 0.85}
+            - {x: 0, y: 0.9}
+            - {x: 0.5, y: 0.45}
             - {x: 1, y: 0}
           role: 
           state: 0
@@ -14826,15 +14817,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
-        - name: --ts-cmp-topbar-filters-tail
-          value:
-            value: 12
-            unit: 0
-          role: 
-          state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23
-            Dec'
         - name: --ts-line-light-fine-glow-width
           value:
             value: 6
@@ -15909,8 +15891,8 @@ MonoBehaviour:
         - name: --ts-surf-top-fade
           value:
             stops:
-            - {x: 0, y: 0.95}
-            - {x: 0.42, y: 0.85}
+            - {x: 0, y: 0.9}
+            - {x: 0.5, y: 0.45}
             - {x: 1, y: 0}
           role: 
           state: 0
@@ -18001,15 +17983,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
-        - name: --ts-cmp-topbar-filters-tail
-          value:
-            value: 12
-            unit: 0
-          role: 
-          state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23
-            Dec'
         - name: --ts-line-light-fine-glow-width
           value:
             value: 6
@@ -19014,8 +18987,8 @@ MonoBehaviour:
         - name: --ts-surf-top-fade
           value:
             stops:
-            - {x: 0, y: 0.95}
-            - {x: 0.42, y: 0.85}
+            - {x: 0, y: 0.9}
+            - {x: 0.5, y: 0.45}
             - {x: 1, y: 0}
           role: 
           state: 0
@@ -20724,15 +20697,6 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
-        - name: --ts-cmp-topbar-filters-tail
-          value:
-            value: 12
-            unit: 0
-          role: 
-          state: 0
-          note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option A (the thin line), his pick 23
-            Dec'
         - name: --ts-line-light-fine-glow-width
           value:
             value: 6
@@ -21667,8 +21631,8 @@ MonoBehaviour:
         - name: --ts-surf-top-fade
           value:
             stops:
-            - {x: 0, y: 0.95}
-            - {x: 0.42, y: 0.85}
+            - {x: 0, y: 0.9}
+            - {x: 0.5, y: 0.45}
             - {x: 1, y: 0}
           role: 
           state: 0

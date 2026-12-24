@@ -1,4 +1,5 @@
-// The top bar's surfaces (AT-65, AT-214): the Gradient solid under the row, the Page ramp, the status-bar veil, the picture switch.
+// The top bar's one gradient (his rule, 24 Dez).
+// 90 % at the top to nothing at the foot, smooth and never rising, per curve; the picture switch.
 using NUnit.Framework;
 using TileStories.LookKit;
 using TileStories.Services;
@@ -9,53 +10,44 @@ namespace TileStories.Editor.Tests
     [Category("Services")]
     public class TopBarRuleTests
     {
-        [TestCase(42f, 6f, 48f)]
-        [TestCase(0f, 6f, 0f)]
-        [TestCase(float.NaN, 6f, 0f)]
-        public void TheSolidReach_IsTheButtonsFoot_PlusUnder(float foot, float under, float reach) =>
-            Assert.AreEqual(reach, TopBarRule.SolidTo(foot, under), 1e-4f);
-
         [Test]
-        public void ThePageSurface_IsSolidAtItsAlpha_ThenRampsToNothing_ThroughTheKnee()
+        public void EachCurve_RunsFromTheTop_ToNothing_NeverRising_NoFlatRun_NoJump([ValueSource(typeof(TopBarRule), nameof(TopBarRule.Curves))] string curve)
         {
-            var sheet = new Color(0.98f, 0.97f, 0.95f, 0.7f);
-            var stops = TopBarRule.Page(sheet, 0.94f, 48f, 22f);
-            Assert.AreEqual(0.94f, FadeRule.ColourAt(stops, 0f).a, 1e-4f, "AT-65: the sheet's colour at --ts-topbar-alpha, whatever the sheet's own alpha");
-            Assert.AreEqual(0.94f, FadeRule.ColourAt(stops, 47f).a, 1e-4f, "solid to the reach");
-            Assert.AreEqual(0.94f * 0.55f, FadeRule.ColourAt(stops, 48f + 22f * 0.35f).a, 1e-4f, "AT-65: x 0.55 at 35 % of the ramp");
-            Assert.AreEqual(0f, FadeRule.ColourAt(stops, 70f, below: false).a, 1e-4f, "nothing at the ramp's foot");
-            Assert.AreEqual(sheet.r, FadeRule.ColourAt(stops, 10f).r, 1e-4f, "the sheet's own colour");
-        }
-
-        [Test]
-        public void TheGradientSurface_IsSolidUnderTheWholeRow_ThenFadesThroughTheKnee()
-        {
-            var from = new Color(0.1f, 0.1f, 0.1f, 0.9f);
-            var stops = TopBarRule.Gradient(from, 80f, 48f);
-            Assert.AreEqual(0.9f, FadeRule.ColourAt(stops, 0f).a, 1e-4f, "AT-204: 90 % at the top");
-            Assert.AreEqual(0.9f, FadeRule.ColourAt(stops, 47.9f).a, 1e-4f, "AT-214: the page's colour solid under the whole row (its bottom line too)");
-            Assert.AreEqual(0.9f * 0.55f, FadeRule.ColourAt(stops, 48f + 32f * 0.35f).a, 1e-4f, "x 0.55 at 35 % of the ramp");
-            Assert.AreEqual(0f, FadeRule.ColourAt(stops, 80f, below: false).a, 1e-4f, "clear at the bar's foot");
-        }
-
-        [TestCase(float.NaN, 0f)]
-        [TestCase(-5f, 0f)]
-        [TestCase(120f, 80f)]
-        public void TheGradient_ClampsTheRowFoot_IntoTheBar(float rowFoot, float solid)
-        {
-            var stops = TopBarRule.Gradient(new Color(1f, 1f, 1f, 0.9f), 80f, rowFoot);
-            Assert.AreEqual(solid, stops[1].Offset, 1e-4f, "solid to the row's foot, inside the bar");
+            var ink = new Color(0.98f, 0.97f, 0.95f, 0.3f);
+            var stops = TopBarRule.Bar(ink, 0.9f, 120f, curve);
+            Assert.AreEqual(0.9f, FadeRule.ColourAt(stops, 0f).a, 1e-4f, "90 % at the top, whatever the ink's own alpha");
+            Assert.AreEqual(0f, FadeRule.ColourAt(stops, 120f, below: false).a, 1e-4f, "nothing at the bar's foot");
+            Assert.AreEqual(120f, stops[stops.Count - 1].Offset, 1e-4f, "over the whole height");
+            Assert.AreEqual(ink.r, FadeRule.ColourAt(stops, 30f).r, 1e-4f, "the ink's own colour");
+            float last = FadeRule.ColourAt(stops, 0f).a;
+            for (float y = 0f; y <= 120f; y += 1f)
+            {
+                float a = FadeRule.ColourAt(stops, y, below: false).a;
+                Assert.LessOrEqual(a, last + 1e-5f, curve + ": never rises at " + y);
+                Assert.Less(last - a, 0.9f * 3f / 120f + 1e-3f, curve + ": no jump at " + y + " (at most 3x the straight line's step)");
+                last = a;
+            }
+            for (int i = 1; i < stops.Count - 1; i++)
+                Assert.Less(stops[i].Colour.a, stops[i - 1].Colour.a, curve + ": no flat run inside the bar (stop " + i + ")");
         }
 
         [Test]
-        public void TheVeil_FadesBehindTheStatusBarOnly_AndNoneWithoutOne()
+        public void TheSmoothCurve_IsTheDefault_SoftAtBothEnds_HalfAtTheMiddle()
         {
-            var dark = new Color(0.05f, 0.05f, 0.04f, 0.8f);
-            var stops = TopBarRule.Veil(dark, 0.38f, 24f);
-            Assert.AreEqual(0.38f, FadeRule.ColourAt(stops, 0f).a, 1e-4f, "AT-65: 38 % at the top");
-            Assert.AreEqual(0f, FadeRule.ColourAt(stops, 24f, below: false).a, 1e-4f, "nothing under the status bar");
-            Assert.IsNull(TopBarRule.Veil(dark, 0.38f, 0f), "no status bar, no veil");
+            Assert.AreEqual(TopBarRule.Smooth, TopBarRule.Default);
+            Assert.AreEqual(0.5f, TopBarRule.Share(0.5f, TopBarRule.Smooth), 1e-4f, "half way: half the fade");
+            Assert.Less(TopBarRule.Share(0.1f, TopBarRule.Smooth), TopBarRule.Share(0.1f, TopBarRule.Linear), "softer than the line under the top");
+            Assert.Greater(TopBarRule.Share(0.9f, TopBarRule.Smooth), TopBarRule.Share(0.9f, TopBarRule.Linear), "and softer at the foot: no edge where it ends");
+            Assert.Less(TopBarRule.Share(0.5f, TopBarRule.Hold), TopBarRule.Share(0.5f, TopBarRule.Linear), "Hold keeps more ink near the top");
+            Assert.AreEqual(TopBarRule.Share(0.4f, TopBarRule.Smooth), TopBarRule.Share(0.4f, "unknown"), 1e-6f, "an unknown curve is the default");
         }
+
+        [TestCase(0f, 0.9f)]
+        [TestCase(1f, 0f)]
+        [TestCase(-1f, 0.9f)]
+        [TestCase(2f, 0f)]
+        public void TheAlpha_IsClampedToTheBar(float t, float alpha) =>
+            Assert.AreEqual(alpha, TopBarRule.Alpha(0.9f, t, TopBarRule.Smooth), 1e-4f);
 
         [TestCase(300f, 60f, true)]
         [TestCase(50f, 60f, false)]

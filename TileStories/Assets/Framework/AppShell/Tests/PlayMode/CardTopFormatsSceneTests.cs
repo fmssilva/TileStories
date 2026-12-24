@@ -1,4 +1,4 @@
-// U-DC22: the card's top band, hero words and formats on LivingRoom
+﻿// U-DC22: the card's top band, hero words and formats on LivingRoom
 // The kit top bar's band with the card's colour fading under the buttons; phone/tablet x portrait/landscape.
 // Prints: TestEvidence/U-DC22/<state>_<format>_<style>_<mode>.png.
 using System.Collections;
@@ -136,9 +136,7 @@ namespace TileStories.Tests
         public IEnumerator TheTopBar_HasNoBandOverThePicture_AndThePageSurfacePastIt()
         {
             yield return Open();
-            float under = CardTestInput.TokenPx("--ts-topbar-under"), ramp = CardTestInput.TokenPx("--ts-topbar-fade");
-            float alpha = 0f;
-            Assert.IsTrue(ThemeController.TryResolverFor(Sheet.TopBand, out var theme) && theme.TryNumber("--ts-topbar-alpha", out alpha), "precondition: the bar's alpha");
+            float under = CardTestInput.TokenPx("--ts-topbar-under");
             void AssertReach(string where) =>
                 Assert.AreEqual(Sheet.ButtonsFoot() + under, Sheet.TopBand.layout.height, 0.5f, where + ": the solid reach, --ts-topbar-under under the buttons");
             AssertReach("Half");
@@ -154,11 +152,33 @@ namespace TileStories.Tests
             AssertReach("Full, past the hero");
             var cut = Sheet.TopBand.Fade.Stops;
             float strip = Sheet.TopBand.layout.height;
-            Assert.AreEqual(alpha, LookKit.FadeRule.ColourAt(cut, 0f).a, 0.01f, "the sheet's colour at --ts-topbar-alpha at the top");
-            Assert.AreEqual(alpha, LookKit.FadeRule.ColourAt(cut, strip - 1f).a, 0.01f, "...down to the solid reach");
-            Assert.AreEqual(alpha * TopBarRule.KneeAlpha, LookKit.FadeRule.ColourAt(cut, strip + ramp * TopBarRule.RampKnee).a, 0.01f, "x 0.55 at 35 % of the ramp");
-            Assert.Less(LookKit.FadeRule.ColourAt(cut, strip + ramp, below: false).a, 0.01f, "then nothing");
+            Assert.AreEqual(0.9f, LookKit.FadeRule.ColourAt(cut, 0f).a, 0.01f, "U-KIT-TOPBAR-C: the one gradient, 90 % at the top");
+            Assert.AreEqual(0.45f, LookKit.FadeRule.ColourAt(cut, strip * 0.5f).a, 0.01f, "...half way at half its height (smooth curve)");
+            Assert.Less(LookKit.FadeRule.ColourAt(cut, strip, below: false).a, 0.01f, "...to nothing at its foot: no solid band");
             Assert.AreEqual(1f, Sheet.TopBand.resolvedStyle.opacity, 0.01f, "the Page surface shows past the hero");
+        }
+
+        [UnityTest]
+        public IEnumerator TheCardsHead_HostsTheOneBand_ToItsFoot_UnderTheCloseAndMenu_WhichStayTappable()
+        {
+            yield return Full();
+            Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, Sheet.Stack.HeaderView.HeroBottom() + 300f);
+            yield return Frames(4);
+            yield return new WaitForSecondsRealtime(0.6f);
+            var bar = Sheet.Flow.Bar;
+            Assert.AreSame(Sheet.TopBand, bar.Host, "the card's head strip is the band's host, not the whole card");
+            Assert.AreSame(Sheet.TopBand, bar.TopBand.parent, "the band in the head, the card's back layer");
+            var head = Sheet.TopBand.worldBound;
+            var band = bar.TopBand.worldBound;
+            Assert.AreEqual(head.yMin, band.yMin, 0.6f, "from the head's top edge");
+            Assert.AreEqual(head.width, band.width, 0.6f, "the head's full width");
+            Assert.AreEqual(Sheet.ButtonsFoot() + CardTestInput.TokenPx("--ts-topbar-under"), band.height, 0.6f, "to the head's foot");
+            Assert.AreEqual(DisplayStyle.Flex, Sheet.CloseButton.resolvedStyle.display, "precondition: the ✕ shows at Full");
+            foreach (var mark in new VisualElement[] { Sheet.CloseButton, Sheet.MenuButton }.Where(m => m.resolvedStyle.display == DisplayStyle.Flex))
+            {
+                var picked = Sheet.Root.panel.Pick(mark.worldBound.center);
+                Assert.IsTrue(picked == mark || mark.Contains(picked), mark.name + ": a tap on it reaches it, the band never takes it (picked " + picked?.name + ")");
+            }
         }
 
         [UnityTest]

@@ -5268,29 +5268,13 @@
        "rows": [
         {
          "id": "app.design-system.bars-rows.topbar-fade-tail",
-         "name": "Top bar, fade below the row",
+         "name": "Top bar, fade below the content",
          "kind": "row",
          "status": "decided",
          "part": "ap:bars-rows",
-         "help": "How far the top bar's fading band reaches below its row (or the large title), in points; the band is as tall as its content plus this.",
+         "help": "How far the top bar's one gradient reaches below its last row (the row, the large title, the search or the filters), in points; the gradient runs from the top of the bar's container to there.",
          "block": "U-CL-KIT-FIX",
          "mark": "new (round U-CL KIT-FIX)",
-         "cell": "theme-mode",
-         "range": {
-          "min": 0,
-          "max": 48,
-          "step": 1
-         }
-        },
-        {
-         "id": "app.design-system.bars-rows.topbar-filters-tail",
-         "name": "Top bar, fade below the filters",
-         "kind": "row",
-         "status": "decided",
-         "part": "ap:bars-rows",
-         "help": "When a page holds its filters inside the top bar: how far the fading band reaches below the filters, in points; the band is as tall as the filters plus this.",
-         "block": "U-KIT-TOPBAR",
-         "mark": "new (round U-KIT-TOPBAR)",
          "cell": "theme-mode",
          "range": {
           "min": 0,

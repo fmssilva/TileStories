@@ -242,7 +242,7 @@ Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (1
 ## Medidas
 | Medida | Valor | Onde |
 |---|---|---|
-| --ts-surf-top-fade | 95 % → 85 % a 42 % → 0 % em 132 px; (D, 21 Dec: sem desfoque o caminho escuro caía para 3.3:1 sobre a parede nítida) na barra de topo a altura é a do conteúdo + `--ts-topbar-fade-tail` (KIT-FIX); desfoque esvanece com máscara 45 % → 0 | barra de topo (a toda a largura) |
+| --ts-surf-top-fade | 90 % → 45 % a 50 % → 0 % em 132 px; (regra dele, 24 Dez: um só degradê do topo do contentor-pai ao pé da barra, curva suave `TopBarRule`, escolha na folha de opções A linear · B suave · C segura em cima) (D, 21 Dec: sem desfoque o caminho escuro caía para 3.3:1 sobre a parede nítida) na barra de topo a altura vai do topo do contentor-pai ao pé do conteúdo (com filtros, ao pé dos filtros) + `--ts-topbar-fade-tail`; desfoque esvanece com máscara 45 % → 0 | barra de topo (a toda a largura) |
 | --ts-surf-tone-cta-lights | as 3 luzes do Live (V11) por baixo do vidro CTA | painel do Guia |
 | --ts-line-outline-width · -fine · -chosen · -cta | 1,5 · 1 · 2,5 · 2 px | contorno |
 | --ts-glint-fade | 0 → 22 % → 78 % → 0 (horizontal), 1,5 px, a 2,5 px do topo | linha de luz |
@@ -251,8 +251,7 @@ Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (1
 | --ts-navbar-height · --ts-navbar-chosen · --ts-disc-label-gap · --ts-navbar-icon · --ts-navbar-guide | 56 · 50 · 2 · 20 · 38 px | barra de navegação |
 | --ts-navbar-bump-half · --ts-navbar-hi-rise · --ts-navbar-hi-size | 60 · 16 · 48 px | barra de navegação: meia largura do berço (NB-101; o berço é mais largo do que o disco de 50) · quanto o ✦ da barra principal sobe acima da barra · o disco do ✦ (maqueta barra-principal: 0,84 e 0,29 da altura da barra; a palavra «Guide» fica à vista) |
 | --ts-commands-well · -disc · -play · -row2 · -cta · -gap | 48 · 38 · 44 · 44 · 42 · 8 px; sem divisória; altura total 132 | linhas de comando |
-| --ts-topbar-fade-tail | 20 px | barra de topo: a faixa tem a altura do conteúdo (linha ou título grande) mais esta cauda do esvanecer (KIT-FIX) |
-| cauda com filtros (`--ts-cmp-topbar-filters-tail`) | 12 px | barra de topo com filtros dentro (U-KIT-TOPBAR; opção A escolhida 23 Dez): a faixa vai até ao pé dos filtros mais esta cauda do esvanecer |
+| --ts-topbar-fade-tail | 20 px | barra de topo: o degradê acaba esta medida abaixo do pé do conteúdo (linha, título grande, pesquisa ou filtros: a mesma; U-KIT-TOPBAR-C) |
 | --ts-icon-stroke | 1,5 Premium · 2 Playful | traço base dos ícones (U-ICONS-2: Premium B 1,5, era 2; a barra de navegação usa este traço, P10) |
 | --ts-icon-stroke-bold | 2,6 | ícone escolhido ou ligado: o mesmo desenho em negrito (U-ICONS-1; o disco leve volta ao normal) |
 | --ts-disc-s · -m · -l | 36 · 44 · 56 | discos |

@@ -1,4 +1,6 @@
-// The top bar's surfaces as fade stops: Gradient (the page's colour solid under the whole row, then the ramp: AT-204/214), Page and // Over a picture; Line, the foot line across the bar (AT-214 B: clear at the sides, full ink over the middle share).
+// The top bar's one gradient: 90 % at the top to nothing.
+// His rule, 24 Dez: from the host's top edge to the bar's foot, one smooth curve over the whole height (Linear, Smooth, Hold: the
+// option sheet; --ts-surf-top-fade's top alpha); the picture switch.
 using System.Collections.Generic;
 using TileStories.LookKit;
 using UnityEngine;
@@ -7,49 +9,40 @@ namespace TileStories.Services
 {
     public static class TopBarRule
     {
-        public static float RampKnee => KitTheme.Number("--ts-topbar-fade-knee");
-        public static float KneeAlpha => KitTheme.Number("--ts-topbar-fade-knee-alpha");
-        public static List<FadeStop> Gradient(Color from, float height, float rowFoot)
+        public const string Linear = "linear", Smooth = "smooth", Hold = "hold";
+        public static readonly string[] Curves = { Linear, Smooth, Hold };
+        public const string Default = Smooth;
+        public const int Steps = 16;
+
+        public static float Share(float t, string curve)
         {
-            float solid = float.IsNaN(rowFoot) ? 0f : Mathf.Clamp(rowFoot, 0f, height);
-            return Page(from, from.a, solid, height - solid);
+            t = Mathf.Clamp01(float.IsNaN(t) ? 0f : t);
+            return curve switch
+            {
+                Linear => t,
+                Hold => t * t,
+                _ => t * t * (3f - 2f * t),
+            };
         }
 
-        public const float LineIn = 0.3f;
+        public static float Alpha(float top, float t, string curve) => Mathf.Clamp01(top) * (1f - Share(t, curve));
 
-        public static List<FadeStop> Line(Color ink, float width)
+        public static List<FadeStop> Bar(Color ink, float top, float height, string curve)
         {
-            var clear = ink;
-            clear.a = 0f;
-            float w = Mathf.Max(0f, width);
-            return new List<FadeStop> { new(0f, clear), new(w * LineIn, ink), new(w * (1f - LineIn), ink), new(w, clear) };
+            var stops = new List<FadeStop>(Steps + 1);
+            float h = Mathf.Max(0f, height);
+            for (int i = 0; i <= Steps; i++)
+            {
+                float t = i / (float)Steps;
+                var c = ink;
+                c.a = Alpha(top, t, curve);
+                stops.Add(new FadeStop(t * h, c));
+            }
+            return stops;
         }
 
         public static float SolidTo(float buttonsFoot, float under) =>
             float.IsNaN(buttonsFoot) || buttonsFoot <= 0f ? 0f : buttonsFoot + Mathf.Max(0f, under);
-
-        public static List<FadeStop> Page(Color sheet, float alpha, float solidTo, float fade)
-        {
-            var top = sheet;
-            top.a = Mathf.Clamp01(alpha);
-            var knee = top;
-            knee.a = top.a * KneeAlpha;
-            var clear = top;
-            clear.a = 0f;
-            solidTo = Mathf.Max(0f, solidTo);
-            fade = Mathf.Max(0f, fade);
-            return new List<FadeStop> { new(0f, top), new(solidTo, top), new(solidTo + fade * RampKnee, knee), new(solidTo + fade, clear) };
-        }
-
-        public static List<FadeStop> Veil(Color dark, float alpha, float height)
-        {
-            if (height <= 0f) return null;
-            var top = dark;
-            top.a = Mathf.Clamp01(alpha);
-            var clear = dark;
-            clear.a = 0f;
-            return new List<FadeStop> { new(0f, top), new(height, clear) };
-        }
 
         public static bool OverPicture(float pictureBottom, float barFoot) =>
             !float.IsNaN(pictureBottom) && !float.IsNaN(barFoot) && pictureBottom > barFoot;

@@ -45,6 +45,8 @@ namespace TileStories.Services
 
         [UxmlAttribute] public string ScreenForm { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : PageForm; TsParts.Modifier(this, Block, Forms, _form); } }
 
+        public bool Opaque => _form == PageForm || _form == PaperForm;
+
         public TsBackdrop Backdrop
         {
             get => _backdrop;

@@ -1,4 +1,7 @@
-﻿using System.Collections;
+﻿// Media's gallery page on the real LivingRoom painting, by real taps.
+// In the card (U-MD4b, md-01 / md-22): the card bar's Media opens it, the Field opens the panel, a kind or period filters, a tile
+// opens its item and Back returns with the filter; the rail keeps the kit's kinds order; Explicit prints feed md-01 / md-22.
+using System.Collections;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
@@ -17,9 +20,6 @@ using GridLayout = TileStories.Media.GridLayout;
 
 namespace TileStories.Tests
 {
-    // Media's gallery page on the real LivingRoom painting, by real taps.
-    // Media's gallery page in the card on the REAL LivingRoom painting (U-MD4b, md-01 / md-22): a real tap on the card bar's Media opens it, the Field opens the one panel, a kind or a period filters, a tile opens its item and Back returns with the filter; the rail keeps
-    // the kit's kinds order. The Explicit prints feed the md-01 / md-22 sheets (TestEvidence/U-MD4b).
     [Category("AppShell")]
     [Category("Media")]
     public class MediaGallerySceneTests : SearchSceneFixture
@@ -219,10 +219,7 @@ namespace TileStories.Tests
             Assert.AreSame(head.FiltersBox, Page.Line.parent, "the top line is pinned inside the card's top bar (U-KIT-TOPBAR)");
             Assert.AreEqual(head.Bar.worldBound.yMax, head.FiltersBox.worldBound.yMin, 1f, "right under the head's row, no gap");
             Assert.AreEqual(Page.Root.worldBound.width, head.FiltersBox.worldBound.width, 1f, "across the whole page");
-            Assert.Greater(head.FiltersBand.worldBound.yMax, head.FiltersBox.worldBound.yMax, "its band grown past the row: the fade's tail");
-            Assert.IsTrue(head.FiltersBandPainted, "the filters band is painted like the card's band");
-            float solid = TileStories.LookKit.FadeRule.ColourAt(head.FiltersFade, head.FiltersBox.layout.height - 1f).a;
-            Assert.That(solid, Is.GreaterThan(0.99f), "a clean band under the filters row, as md-02b (alpha " + solid + ")");
+            Assert.Greater(head.TopBand.worldBound.yMax, head.FiltersBox.worldBound.yMax, "the bar's one band grown past the filters: only the height changes (U-KIT-TOPBAR-C)");
             Assert.AreEqual(DisplayStyle.None, Page.Pinned.resolvedStyle.display, "no second pinned bar");
             Assert.Greater(Page.Top.resolvedStyle.minHeight.value, 0f, "its place in the flow kept (no jump)");
             yield return Tap(Page.Field);
@@ -436,7 +433,7 @@ namespace TileStories.Tests
             yield return Tap(Page.Field);
             Assert.AreEqual(GalleryBar.Over, Page.Bar);
             Assert.AreSame(head.FiltersBox, Page.Panel.parent, "Over: the same panel, in the top bar");
-            Assert.Greater(head.FiltersBand.worldBound.yMax, Page.Panel.worldBound.yMax, "the band reaches past the panel's foot");
+            Assert.Greater(head.TopBand.worldBound.yMax, Page.Panel.worldBound.yMax, "the band reaches past the panel's foot");
             Assert.AreSame(Page.Panel.Head, Page.Line.parent);
         }
 

@@ -1,6 +1,6 @@
-// G-T (U-CL C2, AT-204): a page's top is the one kit top bar's (TsTopBar on its Panel bar: the 0 to 90 % gradient, TopBarRule's stops).
-// No other code draws top stops or builds a top Panel bar, no domain sheet paints or sizes its own top shade, band or fade, nor defines
-// its height token. No allowance is left (U-CL C2 phase 2: every page wears the kit top bar, AT-214).
+// G-T: a page's top is the one kit top bar's.
+// AT-204, his rule 24 Dez: no other code draws top stops or a top Panel bar, no domain sheet paints its own top band, and no head
+// element (✕, ‹, menu) sits on the bar's line (--ts-bar-top) outside TsTopBar; allowances only for the card's head (U-CL-CARD-2).
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -24,13 +24,17 @@ namespace TileStories.Editor.Tests
         private static readonly Regex LineComment = new(@"//[^\n]*");
         private static readonly Regex Space = new(@"\s+");
         private static readonly Regex Class = new(@"\.([a-z0-9_-]+)");
-        private static readonly Regex TopStops = new(@"\bTopBarRule\.(Page|Gradient|Veil)\s*\(");
+        private static readonly Regex TopStops = new(@"\bTopBarRule\.(Bar|Page|Gradient|Veil)\s*\(");
+        private static readonly Regex HeadLine = new(@"\btop\s*:\s*var\(\s*--ts-bar-top\s*\)");
         private static readonly Regex TopBand = new(@"new\s+TsPanelBar\s*\([^;]*TsPanelBar\.Top\b|\bSide\s*=\s*TsPanelBar\.Top\b");
         private static readonly Regex Band = new(@"(top-shade|top-fade|chrome-band|top-band|topband|head-band|top-bar|topbar|page-head|page-top)(--|__|$)");
         private static readonly Regex BandToken = new(@"^--[a-z0-9-]*(top-(fade|shade|band)|chrome-band|topbar|top-bar)[a-z0-9-]*$");
         private static readonly Regex Zero = new(@"^0(px)?$");
 
-        public static readonly Dictionary<string, (int count, string owner)> Allowed = new();
+        public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
+        {
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (3, "U-CL-CARD-2: the card's own ✕, menu and title row on the bar's line, beside the kit bar"),
+        };
 
         private static bool Paints(Dictionary<string, string> props) => props.Any(p =>
             (p.Key == "background-color" && !p.Value.Contains("--ts-clear")) || p.Key == "background-image" || p.Key == "height"
@@ -50,6 +54,7 @@ namespace TileStories.Editor.Tests
                     if (at > 0) props[d.Substring(0, at).Trim()] = d.Substring(at + 1).Trim();
                 }
                 found.AddRange(props.Keys.Where(k => BandToken.IsMatch(k)).Select(k => "token " + path + " :: " + k));
+                if (HeadLine.IsMatch(chunk.Substring(open + 1))) found.Add("head " + path + " :: " + Space.Replace(chunk.Substring(0, open).Trim(), " "));
                 if (!Paints(props)) continue;
                 foreach (string raw in chunk.Substring(0, open).Split(','))
                 {
@@ -107,6 +112,7 @@ namespace TileStories.Editor.Tests
         [TestCase(".md-x__head-band { background-color: var(--ts-bg); }")]
         [TestCase(".md-x__topbar { border-bottom-width: var(--ts-line-width); }")]
         [TestCase(".md-x { --md-top-fade-height: 76px; }")]
+        [TestCase(".md-x__close { position: absolute; top: var(--ts-bar-top); left: var(--ts-chrome-inset); }")]
         public void APlantedTopInASheet_TurnsTheGuardRed(string line)
         {
             const string path = "Assets/Framework/Media/Runtime/Page/MediaPage.uss";
@@ -115,7 +121,7 @@ namespace TileStories.Editor.Tests
         }
 
         [TestCase("Painter.Options = new FadeOptions(TopBarRule.Page(card, alpha, solid, ramp));")]
-        [TestCase("Painter.Options = new FadeOptions(TopBarRule.Gradient(from, h));")]
+        [TestCase("Painter.Options = new FadeOptions(TopBarRule.Bar(ink, 0.9f, h, TopBarRule.Smooth));")]
         [TestCase("var head = new TsPanelBar(bar, TsPanelBar.Glass, TsPanelBar.Top) { name = \"x-head\" };")]
         public void APlantedTopInCode_TurnsTheGuardRed(string line)
         {
@@ -128,7 +134,7 @@ namespace TileStories.Editor.Tests
         public void TheOwners_ABottomBar_AVeilAndAScrollFade_StayGreen()
         {
             Assert.IsEmpty(CodeFindings(Owners[0], "var band = new TsPanelBar(this, TsPanelBar.Gradient, TsPanelBar.Top);"), "the top bar owns its band");
-            Assert.IsEmpty(CodeFindings(Owners[1], "_painter.Options = new FadeOptions(TopBarRule.Gradient(from, h));"), "the panel bar draws the gradient");
+            Assert.IsEmpty(CodeFindings(Owners[1], "_painter.Options = new FadeOptions(TopBarRule.Bar(ink, _top, h, TopBarRule.Default));"), "the panel bar draws the gradient");
             const string path = "Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs";
             Assert.IsEmpty(CodeFindings(path, "var foot = new TsPanelBar(row, TsPanelBar.Gradient, TsPanelBar.Bottom);\n" +
                 "bool over = TopBarRule.OverPicture(reach, foot);\nvar veil = new TsBackdrop(TsBackdrop.Words, picture);\n" +

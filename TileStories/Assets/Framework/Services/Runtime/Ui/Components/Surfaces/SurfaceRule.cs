@@ -1,6 +1,6 @@
-﻿// The App tab's level 1 (AT-263/265): a surface's theme tokens and nesting step.
-// Depth x tone x step -> the tokens a surface paints with, and the step a nested face takes; the 8 category colours (21 Dec, number -> --ts-surf-category-N, 9 wraps to 1), the same in the 4 looks, white words and rim on each, a chosen one's blue line;
-// a 3D part takes its point's colour softened toward white by --ts-surf-category-tint (the texture shows through).
+﻿// The App tab's level 1 (AT-263/265): a surface's tokens and nesting.
+// Depth x tone x step -> the tokens a surface paints with and a nested face's step; 8 category colours (21 Dec, --ts-surf-category-N,
+// 9 wraps to 1), white words and rim; a 3D part softened by --ts-surf-category-tint; the top band's page and media inks.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -40,7 +40,7 @@ namespace TileStories.Services
         public const string SunkEdgeWidth = Prefix + "sunk-edge-width", SunkRingWidth = Prefix + "sunk-ring-width";
         public const string SunkLipWidth = Prefix + "sunk-lip-width", SunkLipOutWidth = Prefix + "sunk-lip-out-width";
         public const string Inverse = Prefix + "tone-inverse", CtaFrost = Prefix + "tone-cta-frost";
-        public const string PageTop = "--ts-top-fade", Accent = "--ts-accent";
+        public const string PageTop = "--ts-top-fade", TopOverMedia = "--ts-topbar-over-media", Accent = "--ts-accent";
         public const string TopFade = Prefix + "top-fade", TopFadeHeight = Prefix + "top-fade-height", TopBlurMask = Prefix + "top-blur-mask";
         public const string DisabledAlpha = Prefix + "disabled-alpha";
 

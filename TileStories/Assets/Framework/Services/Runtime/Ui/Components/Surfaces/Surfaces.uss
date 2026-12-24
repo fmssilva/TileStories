@@ -187,11 +187,9 @@
 .ts-panelbar--glass { background-color: var(--ts-surf-raised-n1-face); border-bottom-width: var(--ts-line-width); border-color: var(--ts-hair); }
 .ts-panelbar--glass > .ts-panelbar__fade { display: none; }
 .ts-panelbar--page, .ts-panelbar--over-media { padding: 0; overflow: visible; }
-.ts-panelbar--page > .ts-panelbar__fade, .ts-panelbar--over-media > .ts-panelbar__fade { bottom: auto; }
 .ts-panelbar--opaque { background-color: var(--ts-surf-raised-n1-face); }
 .ts-panelbar--opaque > .ts-panelbar__fade { display: none; }
 .ts-panelbar--row { padding: 0; }
-.ts-panelbar--row.ts-panelbar--gradient.ts-panelbar--top { padding-bottom: var(--ts-topbar-gradient-ramp); }
 .ts-panelbar--row.ts-panelbar--gradient.ts-panelbar--bottom { padding-top: var(--ts-space-5); }
 .ts-panelbar--row.ts-panelbar--titled.ts-panelbar--top { padding: 0 var(--ts-space-2) var(--ts-space-2) var(--ts-space-2); }
 .ts-panelbar--titled > .ts-topbar { padding: 0; }

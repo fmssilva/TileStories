@@ -1,6 +1,6 @@
-// The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band.
-// Lead, title over the path or a subtitle, up to 3 glass trail discs (AT-273), a band as tall as the row plus --ts-topbar-fade-tail (KIT-FIX), a search row;
-// Filters(row): a row under the light line on one band, solid (--ts-surf-glass-solid's opacity) to its foot + --ts-topbar-under, then the filters tail, painted like the Band (U-KIT-TOPBAR).
+﻿// The Top bar (AT-65/136/204/214): every page head's one skeleton.
+// Lead or ✕, title over the path or a subtitle, up to 3 glass trails, a search row, Filters(row) under line A; one band behind it all
+// (his rule, 24 Dez): its Host's full width from its top edge to the content's foot + the tail; Fade auto: off on an opaque page that never scrolls.
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -39,13 +39,11 @@ namespace TileStories.Services
         private readonly TsText _large = new("", "display") { name = "ts-topbar-large", pickingMode = PickingMode.Ignore };
         private readonly TsText _heading = new("", "heading") { name = "ts-topbar-heading", pickingMode = PickingMode.Ignore };
         private readonly List<VisualElement> _trail = new();
-        private readonly VisualElement _top = new() { name = "ts-topbar-top" };
-        public const string FadeTail = "--ts-topbar-fade-tail", FiltersTail = "--ts-cmp-topbar-filters-tail", Under = "--ts-topbar-under";
-        public const string FiltersClass = RootClass + "__filters", FiltersBandClass = FiltersClass + "-band", FiltersLineClass = FiltersClass + "-line",
-            FiltersRowClass = FiltersClass + "-row";
-        private float _tail, _filtersTail, _under;
-        private VisualElement _filtersBox, _filtersBand;
-        private FadePainter _filtersPaint;
+        private readonly VisualElement _top = new() { name = "ts-topbar-top", pickingMode = PickingMode.Ignore };
+        public const string FadeTail = "--ts-topbar-fade-tail", HostClass = "ts-topbar-host";
+        public const string FiltersClass = RootClass + "__filters", FiltersLineClass = FiltersClass + "-line", FiltersRowClass = FiltersClass + "-row";
+        private float _tail;
+        private VisualElement _filtersBox, _host, _watched;
         private bool _themeMedium;
         private string _form = Row;
         private Action _onClose;
@@ -106,6 +104,9 @@ namespace TileStories.Services
             RegisterCallback<CustomStyleResolvedEvent>(e => ReadTheme(e.customStyle));
             Bar.RegisterCallback<GeometryChangedEvent>(_ => FitBand());
             _large.RegisterCallback<GeometryChangedEvent>(_ => FitBand());
+            RegisterCallback<GeometryChangedEvent>(_ => FitBand());
+            RegisterCallback<AttachToPanelEvent>(_ => Watch(Host));
+            RegisterCallback<DetachFromPanelEvent>(_ => { Watch(null); Recheck(false); });
             _hasClose = onClose != null;
             Close.style.display = _hasClose ? DisplayStyle.Flex : DisplayStyle.None;
             Where.style.display = onWhere == null ? DisplayStyle.None : DisplayStyle.Flex;
@@ -128,7 +129,7 @@ namespace TileStories.Services
                     Band = new TsPanelBar(this, value, TsPanelBar.Top) { name = name + "-band" };
                     if (host != null) host.Insert(at, Band);
                     Band.Carries = true;
-                    WearFiltersBand();
+                    Watch(Host);
                 }
                 else Band.Surface = value;
             }
@@ -140,13 +141,103 @@ namespace TileStories.Services
             Band.AddToClassList(BandInClass);
             host.Insert(0, Band);
             Band.Carries = true;
-            WearFiltersBand();
+            _head = Band;
+            Band.Add(_top);
+            Band.ShownChanged += TopInk;
+            Host = Band;
+            TopInk();
             return Band;
+        }
+
+        private TsPanelBar _head;
+
+        private void TopInk()
+        {
+            if (TopVolume is { } v) v.TopGlass = _head != null && _head.Shown == TsPanelBar.Glass;
         }
 
         public bool OverContent { get => ClassListContains(TsSurface.OverContentClass); set => EnableInClassList(TsSurface.OverContentClass, value); }
 
         public VisualElement TopBand => _top;
+
+        public VisualElement Host
+        {
+            get => _host ?? FindHost();
+            set { _host = value; Watch(Host); FitBand(); }
+        }
+
+        public const string FadeAuto = "auto", FadeOn = "on", FadeOff = "off", PathOnBandClass = RootClass + "__path--on-band";
+        public const long RecheckMs = 250;
+        public static readonly string[] Fades = { FadeAuto, FadeOn, FadeOff };
+        private string _fade = FadeAuto;
+        private bool _fadeShown = true;
+
+        public string Fade
+        {
+            get => _fade;
+            set { _fade = Array.IndexOf(Fades, value) >= 0 ? value : FadeAuto; FitBand(); }
+        }
+
+        public bool FadeShown => _fadeShown;
+
+        public static bool FadeWanted(string fade, VisualElement host) =>
+            fade == FadeOn || (fade != FadeOff && !(host is TsScreen { Opaque: true } && !Scrolls(host)));
+
+        public static bool Scrolls(VisualElement host) =>
+            host.Query<ScrollView>().ToList().Any(s => s.contentContainer.layout.height > s.contentViewport.layout.height + 0.5f);
+
+        public string Curve
+        {
+            get => TopVolume?.TopCurve ?? TopBarRule.Default;
+            set { if (TopVolume is { } v) v.TopCurve = Array.IndexOf(TopBarRule.Curves, value) >= 0 ? value : TopBarRule.Default; }
+        }
+
+        private TsVolume TopVolume => _top.hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
+
+        private VisualElement FindHost()
+        {
+            for (var e = parent; e != null; e = e.parent)
+                if (e is TsScreen || e.ClassListContains(HostClass) || e.ClassListContains(TsSheet.Block)) return e;
+            return parent is TsPanelBar { Carries: true } band && band.parent != null ? band.parent : parent;
+        }
+
+        private readonly List<VisualElement> _contents = new();
+
+        private void Watch(VisualElement host)
+        {
+            if (_watched != host)
+            {
+                _watched?.UnregisterCallback<GeometryChangedEvent>(OnHostMoved);
+                foreach (var c in _contents) c.UnregisterCallback<GeometryChangedEvent>(OnHostMoved);
+                _contents.Clear();
+                _watched = host;
+                _watched?.RegisterCallback<GeometryChangedEvent>(OnHostMoved);
+            }
+            Rehook();
+            FitBand();
+        }
+
+        private void Rehook()
+        {
+            if (_watched == null) return;
+            foreach (var scroll in _watched.Query<ScrollView>().ToList())
+                if (!_contents.Contains(scroll.contentContainer))
+                {
+                    _contents.Add(scroll.contentContainer);
+                    scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(OnHostMoved);
+                }
+        }
+
+        private IVisualElementScheduledItem _recheck;
+
+        private void Recheck(bool on)
+        {
+            if (!on) { _recheck?.Pause(); return; }
+            _recheck ??= schedule.Execute(() => { Rehook(); FitBand(); }).Every(RecheckMs);
+            _recheck.Resume();
+        }
+
+        private void OnHostMoved(GeometryChangedEvent _) => FitBand();
 
         private void ReadTheme(ICustomStyle style)
         {
@@ -156,40 +247,51 @@ namespace TileStories.Services
                 _themeMedium = medium;
                 ShowCapsule();
             }
-            bool themed = ThemeController.TryResolverFor(this, out var theme);
-            _tail = themed && theme.TryPixels(FadeTail, out float t) ? t : 0f;
-            _filtersTail = themed && theme.TryPixels(FiltersTail, out float f) ? f : _tail;
-            _under = themed && theme.TryPixels(Under, out float u) ? u : 0f;
+            _tail = ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(FadeTail, out float t) ? t : 0f;
             FitBand();
         }
 
         private void FitBand()
         {
             float foot = Bar.layout.yMax;
-            if (_large.resolvedStyle.display != DisplayStyle.None && !float.IsNaN(_large.layout.yMax)) foot = Mathf.Max(foot, _large.layout.yMax);
             if (float.IsNaN(foot) || foot <= 0f) return;
-            bool filters = FiltersShown;
-            float h = foot + (filters ? 0f : _tail);
+            foreach (var part in new[] { _large, SearchRow })
+                if (part != null && part.parent == this && part.resolvedStyle.display != DisplayStyle.None && !float.IsNaN(part.layout.yMax)) foot = Mathf.Max(foot, part.layout.yMax);
+            var host = Host;
+            bool fade = host == null || FadeWanted(_fade, host);
+            Recheck(!fade && _fade == FadeAuto && panel != null);
+            if (fade != _fadeShown)
+            {
+                _fadeShown = fade;
+                ShowCapsule();
+            }
+            Rect at = host == null || host.panel == null ? new Rect(0f, 0f, layout.width, 0f) : host.worldBound, me = worldBound;
+            var origin = _top.parent == null || _top.parent == this ? me : _top.parent.worldBound;
+            float dx = host == null || float.IsNaN(at.x) || float.IsNaN(me.x) ? 0f : at.x - me.x, dy = host == null || float.IsNaN(at.y) || float.IsNaN(me.y) ? 0f : at.y - me.y;
+            float width = float.IsNaN(at.width) || at.width <= 0f ? layout.width : at.width;
+            if (FiltersShown)
+            {
+                Near(_filtersBox, foot, dx, width);
+                float rows = _filtersBox.layout.height;
+                if (!float.IsNaN(rows) && rows > 0f) foot += rows;
+            }
+            float oy = host == null || float.IsNaN(at.y) || float.IsNaN(origin.y) ? dy : at.y - origin.y, ox = host == null || float.IsNaN(at.x) || float.IsNaN(origin.x) ? dx : at.x - origin.x;
+            Near(_top, oy, ox, width);
+            float h = foot - dy + _tail;
+            if (_head != null && host == _head && !float.IsNaN(at.height) && at.height > 0f) h = FiltersShown ? Mathf.Max(at.height, h) : at.height;
             if (Mathf.Abs(_top.resolvedStyle.height - h) > 0.5f) _top.style.height = h;
-            foreach (var v in _top.hierarchy.Children().OfType<TsVolume>()) v.TopFoot = foot;
-            if (!filters) return;
-            if (Mathf.Abs(_filtersBox.style.top.value.value - foot) > 0.5f) _filtersBox.style.top = foot;
-            float rows = _filtersBox.layout.height;
-            if (float.IsNaN(rows) || rows <= 0f) return;
-            float solid = TopBarRule.SolidTo(rows, _under), band = solid + _filtersTail;
-            if (Mathf.Abs(_filtersBand.style.height.value.value - band) > 0.5f) _filtersBand.style.height = band;
-            foreach (var v in _filtersBand.hierarchy.Children().OfType<TsVolume>()) v.TopFoot = solid;
-            if (_filtersPaint == null || !ThemeController.TryResolverFor(this, out var theme)) return;
-            if (!theme.TryColour("--ts-glass-sheet", out var sheet) || !theme.TryColour(SurfaceRule.GlassSolid, out var opaque)) return;
-            _filtersPaint.Options = new FadeOptions(TopBarRule.Page(sheet, opaque.a, solid, _filtersTail));
+        }
+
+        private static void Near(VisualElement e, float top, float left, float width)
+        {
+            if (Mathf.Abs(e.style.top.value.value - top) > 0.5f || e.style.top.keyword != StyleKeyword.Undefined) e.style.top = top;
+            if (Mathf.Abs(e.style.left.value.value - left) > 0.5f || e.style.left.keyword != StyleKeyword.Undefined) e.style.left = left;
+            if (Mathf.Abs(e.style.width.value.value - width) > 0.5f || e.style.width.keyword != StyleKeyword.Undefined) e.style.width = width;
         }
 
         public VisualElement FiltersRow { get; private set; }
         public VisualElement FiltersBox => _filtersBox;
-        public VisualElement FiltersBand => _filtersBand;
         public TsDivider FiltersLine { get; private set; }
-        public bool FiltersBandPainted => _filtersPaint != null;
-        public IReadOnlyList<FadeStop> FiltersFade => _filtersPaint?.Options?.Stops;
         public bool FiltersShown => FiltersRow != null && _filtersBox != null;
 
         public float FiltersFoot => FiltersShown ? _filtersBox.worldBound.yMax : float.NaN;
@@ -213,47 +315,16 @@ namespace TileStories.Services
             {
                 _filtersBox = new VisualElement { name = "ts-topbar-filters" };
                 _filtersBox.AddToClassList(FiltersClass);
-                _filtersBand = new VisualElement { name = "ts-topbar-filters-band" };
-                _filtersBand.AddToClassList(FiltersBandClass);
-                _filtersBox.Add(_filtersBand);
                 FiltersLine = new TsDivider(TsDivider.Light) { name = "ts-topbar-filters-line", Fine = true };
                 FiltersLine.AddToClassList(FiltersLineClass);
                 _filtersBox.Add(FiltersLine);
                 Add(_filtersBox);
                 _filtersBox.RegisterCallback<GeometryChangedEvent>(_ => FitBand());
-                RegisterCallback<GeometryChangedEvent>(_ => SpanFilters());
             }
             row.AddToClassList(FiltersRowClass);
             _filtersBox.Add(row);
             _filtersBox.style.display = DisplayStyle.Flex;
-            SpanFilters();
-            WearFiltersBand();
-        }
-
-        private void WearFiltersBand()
-        {
-            if (_filtersBand == null) return;
-            bool painted = Band != null;
-            if (painted && _filtersPaint == null) _filtersBand.AddManipulator(_filtersPaint = new FadePainter(new FadeOptions(null)));
-            if (!painted && _filtersPaint != null)
-            {
-                _filtersBand.RemoveManipulator(_filtersPaint);
-                _filtersPaint = null;
-            }
-            if (!painted) TsSurface.Top(_filtersBand);
-            else _filtersBand.RemoveFromClassList(TsSurface.TopClass);
-            foreach (var v in _filtersBand.hierarchy.Children().OfType<TsVolume>()) v.style.display = painted ? DisplayStyle.None : DisplayStyle.Flex;
-            _filtersBand.MarkDirtyRepaint();
             FitBand();
-        }
-
-        private void SpanFilters()
-        {
-            if (!FiltersShown || parent == null) return;
-            float x = layout.x, w = parent.layout.width;
-            if (float.IsNaN(x) || float.IsNaN(w)) return;
-            if (Mathf.Abs(_filtersBox.style.left.value.value + x) > 0.5f) _filtersBox.style.left = -x;
-            if (Mathf.Abs(_filtersBox.style.width.value.value - w) > 0.5f) _filtersBox.style.width = w;
         }
 
         public bool WhereLit { get => Where.Cta; set => Where.Cta = value; }
@@ -269,6 +340,8 @@ namespace TileStories.Services
             {
                 _overMedia = value;
                 EnableInClassList(OverMediaClass, value);
+                Title.On = value ? "scrim" : "";
+                if (TopVolume is { } v) v.TopOverMedia = value;
                 ShowCapsule();
             }
         }
@@ -436,7 +509,7 @@ namespace TileStories.Services
             bool form = _form == Row || _form == Pinned;
             bool words = _titleShown && TitleIn && (form || !_overMedia);
             bool pinned = _form == Pinned;
-            _top.style.display = _form == Row || _form == Large ? DisplayStyle.Flex : DisplayStyle.None;
+            _top.style.display = (_form == Row || _form == Large) && _fadeShown ? DisplayStyle.Flex : DisplayStyle.None;
             if (pinned) TsSurface.Wear(this, "sheet", "l", false);
             TsSurface.Off(this, !pinned);
             Title.Role = "heading";
@@ -447,6 +520,7 @@ namespace TileStories.Services
             foreach (var b in Buttons()) b.OverMedia = false;
             Head.EnableInClassList(HeadPathOnlyClass, _overMedia && !words && !_pathCapsule);
             bool capsule = _pathCapsule || (_overMedia && !words);
+            Path.EnableInClassList(PathOnBandClass, !capsule && _fadeShown);
             if (Path.Capsule == capsule) return;
             Path.Capsule = capsule;
             Path.Refresh();

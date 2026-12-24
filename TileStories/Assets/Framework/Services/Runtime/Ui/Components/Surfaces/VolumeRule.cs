@@ -1,6 +1,6 @@
-// Premium's volume as pure geometry: the Lab's shadow lists (--ts-surf-glass-volume, --ts-surf-solid-drop) in, bands of rows out (V7l layer table), each layer's alpha set for Unity's linear blend so its pixel is the Lab's (U-AT5 study).
-// KIT-FIX: Warp bends a face's rows to the hand shape on a shared WarpPiece grid (rows share edge vertices, no seams); TopShare maps the top band:
-// its content holds the fade to half the knee (TopHold), the tail fades the rest.
+// Premium's volume as geometry: shadow lists in, rows out.
+// Each layer's alpha set for Unity's linear blend so its pixel is the Lab's (V7l, U-AT5); KIT-FIX: Warp bends a face's rows to the
+// hand shape on a shared WarpPiece grid (rows share edge vertices, no seams).
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -143,15 +143,7 @@ namespace TileStories.Services
             return bent;
         }
 
-        public const float WarpPiece = 4f, TopHold = 0.5f;
-
-        public static float TopShare(float y, float height, float foot, float knee)
-        {
-            if (height <= 0f) return 0f;
-            if (float.IsNaN(foot) || foot <= 0f || foot >= height || knee <= 0f || knee >= 1f) return Mathf.Clamp01(y / height);
-            float held = knee * TopHold;
-            return y <= foot ? Mathf.Clamp01(y / foot) * held : held + (1f - held) * Mathf.Clamp01((y - foot) / (height - foot));
-        }
+        public const float WarpPiece = 4f;
 
         public static List<VolumeQuad> Warp(List<VolumeQuad> quads, RRect face, Func<float, float, Vector2> shift, float band, float reach)
         {
