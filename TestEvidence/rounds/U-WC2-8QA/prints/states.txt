@@ -1,0 +1,9 @@
+marker premium light: marker at (165.99, 422.00), piece (x:81.30, y:370.54, width:169.38, height:102.92)
+marker premium dark: marker at (165.99, 422.00), piece (x:81.30, y:370.54, width:169.38, height:102.92)
+marker playful light: marker at (165.99, 422.00), piece (x:81.30, y:370.54, width:169.38, height:102.92)
+marker playful dark: marker at (165.99, 422.00), piece (x:81.30, y:370.54, width:169.38, height:102.92)
+bar premium light: bar (x:16.00, y:666.00, width:304.89, height:48.00), inside True, piece (x:13.55, y:536.75, width:304.89, height:185.25), area (x:16.00, y:68.00, width:358.00, height:666.00)
+bar premium dark: bar (x:16.00, y:666.00, width:304.89, height:48.00), inside True, piece (x:13.55, y:536.75, width:304.89, height:185.25), area (x:16.00, y:68.00, width:358.00, height:666.00)
+bar playful light: bar (x:16.00, y:666.00, width:304.89, height:48.00), inside True, piece (x:13.55, y:536.75, width:304.89, height:185.25), area (x:16.00, y:68.00, width:358.00, height:666.00)
+bar playful dark: bar (x:16.00, y:666.00, width:304.89, height:48.00), inside True, piece (x:13.55, y:536.75, width:304.89, height:185.25), area (x:16.00, y:68.00, width:358.00, height:666.00)
+ar: bar (x:49.99, y:546.90, width:232.00, height:48.00), inside False

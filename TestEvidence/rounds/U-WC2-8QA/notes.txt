@@ -1,0 +1,16 @@
+ArrowsPinchReset: x and z 1 cm, pinch ×1.5, double tap: back exactly (0 mm)
+At45: Left45 right under 0.001 pt, off the wall ±0 mm, moved 21.331 cm; Left45 up under 0.001 pt, off the wall ±0 mm, moved 14.767 cm; Left45 diagonal under 0.001 pt, off the wall ±0 mm, moved 49.733 cm; Right45 right under 0 pt, off the wall ±0 mm, moved 27.477 cm; Right45 up under 0 pt, off the wall ±0 mm, moved 18.988 cm; Right45 diagonal under 0 pt, off the wall ±0 mm, moved 52.576 cm
+AxisLock: pivot pinch: size 1.667×, tilt 0°, twist 0°; pivot twist: twist 30.256°, tilt 0°; push 0.4 cm: tilt 7.466°, size 1×
+Flat.resnap: twist, size and position back by hand: snapped True, ticks 1, party Soft
+Flat: zoom 2 under 0 pt, off the wall ±0 mm, moved 17.851 cm; pinch off the piece: photo zoom 2 → 3.2, piece 1.5× → 1.5×; zoom 3.2 under 0 pt, off the wall ±0 mm, moved 9.297 cm
+LiftOne: after the 2nd finger lifts, the 1st moved it 17.365 cm, largest step 9.402 pt/frame
+MoveFirst: moved back over its spot while twisted, then twisted back: snapped True, 0 cm off, twist 0°, overlap 1, carried False (axis Twist; piece at (259.49, 317.99); axis Twist; piece at (258.97, 318.38); piece at (288.60, 318.38); piece at (194.93, 273.49); axis Twist; piece at (241.50, 319.90); piece at (270.88, 271.18); piece at (270.88, 271.18); axis Size; piece at (230.32, 319.58); arrow Z at (240.95, 341.22); arrow X at (334.96, 320.72); screen hit:VisualElement<piece-move:TsIconButton<piece-controls-column:VisualEl)
+PinchThenPush: size 1.8×, tilt 0°
+ReduceMotion: flick: no coast; Reset home in 0 frames after the double tap
+RotateMoveScale.resnap: twist, size and position back by hand: snapped True, ticks 1, party Soft
+RotateMoveScale: no jump; largest seen step 9.859 pt (bound 22.898)
+ScaleTiltMove.resnap: twist, size and position back by hand: snapped True, ticks 1, party Soft
+ScaleTiltMove.tiltBack: tilted 13.228°, the same push back by hand leaves 0° (magnet 3°)
+ScaleTiltMove: no jump; largest seen step 9.499 pt (bound 22.898)
+Side: side 1.5 cm: largest step 14.196 cm/frame, at 1.771 m; side -3 cm: largest step 22.32 cm/frame, at 0.823 m
+TiltPerCm: 0.6 m: 4.5° for 0.3 finger cm (row 15°/cm → 4.5°); 2.5 m: 4.5° for 0.3 finger cm (row 15°/cm → 4.5°)

@@ -1,5 +1,5 @@
 // Handling a laid piece: turn, size, depth, the move arrows, limits, magnets.
-// §19 R2: twist in the wall's plane, tilt like a ball, size 0.25-4x never under the touch target (Untilted); magnets near the automatic pose; one axis per two-finger gesture; tilt coasts. §19 R3: an arrow moves one axis (Along: the finger's ray on the axis; z along its screen line, the mockup's diagonal when seen head-on), depth -0.5..2 m never nearer the camera than near_m, the face cut at the wall plane (Clip: front, ghost), the back seen from between, the shadow grows with depth (ShadowGrowPerM: placeholder for U-WC2-7).
+// §19 R2: twist in the wall's plane, tilt like a ball by the fingers' travel (Roll: degrees per finger cm at any distance, U-WC2-8QA), size 0.25-4x never under the touch target (Untilted); magnets near the automatic pose; one axis per two-finger gesture, locked on the fingers (Split); tilt coasts; a re-snap after the first needs every magnet, the place's too (Resnaps). §19 R3: an arrow moves one axis (Along: the finger's ray on the axis; z along its screen line, the mockup's diagonal when seen head-on), depth -0.5..2 m never nearer the camera than near_m, the face cut at the wall plane (Clip: front, ghost), the back seen from between, the shadow grows with depth (ShadowGrowPerM: placeholder for U-WC2-7).
 // Pure: WorldPiece keeps the pose, PieceGestures feeds the fingers, 1.2.8 › Handling writes the limits (WorldClassResolver.HandlingOf).
 using System;
 using System.Collections.Generic;
@@ -51,7 +51,7 @@ namespace TileStories.Wall
 
     public static class PieceTransformRule
     {
-        public const double LockSpan = 0.08, LockTwistDeg = 8, LockTiltM = 0.005;
+        public const double LockSpan = 0.08, LockTwistDeg = 8, LockTiltPt = 12;
 
         public static float Size(float scale0, double span0, double span, HandlingLimits l, double seenMinPtAt1 = 0, double floorPt = 0)
         {
@@ -79,9 +79,11 @@ namespace TileStories.Wall
             return Quaternion.Slerp(Quaternion.identity, tilt, (float)(maxDeg / deg));
         }
 
-        public static HandleAxis Split(double span0, double span, double twistDeg, Vector2 dragM, bool tilt)
+        public static Vector2 Roll(Vector2 fingerPt, float ptPerCm) => ptPerCm <= 0f ? Vector2.zero : new Vector2(fingerPt.x, -fingerPt.y) / (ptPerCm * 100f);
+
+        public static HandleAxis Split(double span0, double span, double twistDeg, Vector2 pushPt, bool tilt)
         {
-            double size = span0 > 0 ? Math.Abs(span / span0 - 1) / LockSpan : 0, twist = Math.Abs(Wrap(twistDeg)) / LockTwistDeg, roll = tilt ? dragM.magnitude / LockTiltM : 0;
+            double size = span0 > 0 ? Math.Abs(span / span0 - 1) / LockSpan : 0, twist = Math.Abs(Wrap(twistDeg)) / LockTwistDeg, roll = tilt ? pushPt.magnitude / LockTiltPt : 0;
             double best = Math.Max(size, Math.Max(twist, roll));
             if (best < 1) return HandleAxis.None;
             return best == size ? HandleAxis.Size : best == twist ? HandleAxis.Twist : HandleAxis.Tilt;
@@ -105,7 +107,7 @@ namespace TileStories.Wall
 
         public static bool PullsPlace(double distanceM, HandlingLimits l) => distanceM * 100 <= l.MagnetCm;
 
-        public static bool Resnaps(PiecePose shown) => shown.IsAuto;
+        public static bool Resnaps(PiecePose shown, double distanceM, bool again, HandlingLimits l) => shown.IsAuto && (!again || PullsPlace(distanceM, l));
 
         public static PiecePose Untilted(PiecePose p) => new(p.Twist, Quaternion.identity, 1f, p.Depth);
 

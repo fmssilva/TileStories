@@ -1,0 +1,38 @@
+U-WC2-8QA speeds (real touches, phone 390x844 pt, 62.992 pt per finger cm; AR = the Editor's mock camera; move and arrows on a piece twisted 20°, outside the place's magnet)
+measure | where | value | unit | rec | 1.2.8 row
+tilt | Front 0.6 m | 15 | deg per finger cm | 15 per finger cm (row value; feel on the device, R12) | Turn speed
+tilt coast after a flick | Front 0.6 m | 2.744 | deg | keep 0.3 s | Keeps turning for
+tilt coast lasts | Front 0.6 m | 0.226 | s | keep 0.3 s | Keeps turning for
+twist | Front 0.6 m | 1 | deg per finger deg | keep 1:1 | none (fixed)
+size | Front 0.6 m | 1 | size per span ratio | keep 1:1 | Smallest / Largest
+move, 1 finger | Front 0.6 m | 0.05 | m per finger cm | keep under the finger | none (fixed)
+move, off the finger | Front 0.6 m | 0.001 | pt | ≤ 8 pt | none (fixed)
+arrow X | Front 0.6 m | 0.051 | m per finger cm | keep under the finger | none (fixed)
+arrow Z | Front 0.6 m | 0 | m per finger cm | keep | Depth range
+tilt | Front 1.2 m | 15 | deg per finger cm | 15 per finger cm (row value; feel on the device, R12) | Turn speed
+tilt coast after a flick | Front 1.2 m | 2.768 | deg | keep 0.3 s | Keeps turning for
+tilt coast lasts | Front 1.2 m | 0.243 | s | keep 0.3 s | Keeps turning for
+twist | Front 1.2 m | 1 | deg per finger deg | keep 1:1 | none (fixed)
+size | Front 1.2 m | 1 | size per span ratio | keep 1:1 | Smallest / Largest
+move, 1 finger | Front 1.2 m | 0.102 | m per finger cm | keep under the finger | none (fixed)
+move, off the finger | Front 1.2 m | 0.001 | pt | ≤ 8 pt | none (fixed)
+arrow X | Front 1.2 m | 0.102 | m per finger cm | keep under the finger | none (fixed)
+arrow Z | Front 1.2 m | 0.194 | m per finger cm | keep | Depth range
+tilt | Front 2.5 m | 15 | deg per finger cm | 15 per finger cm (row value; feel on the device, R12) | Turn speed
+tilt coast after a flick | Front 2.5 m | 2.795 | deg | keep 0.3 s | Keeps turning for
+tilt coast lasts | Front 2.5 m | 0.242 | s | keep 0.3 s | Keeps turning for
+twist | Front 2.5 m | 1 | deg per finger deg | keep 1:1 | none (fixed)
+size | Front 2.5 m | 1 | size per span ratio | keep 1:1 | Smallest / Largest
+move, 1 finger | Front 2.5 m | 0.213 | m per finger cm | keep under the finger | none (fixed)
+move, off the finger | Front 2.5 m | 0.001 | pt | ≤ 8 pt | none (fixed)
+arrow X | Front 2.5 m | 0 | m per finger cm | keep under the finger | none (fixed)
+arrow Z | Front 2.5 m | 0.388 | m per finger cm | keep | Depth range
+tilt | Left45 1.2 m | 15 | deg per finger cm | 15 per finger cm (row value; feel on the device, R12) | Turn speed
+tilt coast after a flick | Left45 1.2 m | 2.752 | deg | keep 0.3 s | Keeps turning for
+tilt coast lasts | Left45 1.2 m | 0.233 | s | keep 0.3 s | Keeps turning for
+twist | Left45 1.2 m | 1 | deg per finger deg | keep 1:1 | none (fixed)
+size | Left45 1.2 m | 1 | size per span ratio | keep 1:1 | Smallest / Largest
+move, 1 finger | Left45 1.2 m | 0.128 | m per finger cm | keep under the finger | none (fixed)
+move, off the finger | Left45 1.2 m | 0 | pt | ≤ 8 pt | none (fixed)
+arrow X | Left45 1.2 m | 0.081 | m per finger cm | keep under the finger | none (fixed)
+arrow Z | Left45 1.2 m | 0.138 | m per finger cm | keep | Depth range

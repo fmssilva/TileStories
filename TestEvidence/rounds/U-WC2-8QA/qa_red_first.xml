@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="14" result="Failed(Child)" total="14" passed="5" failed="8" inconclusive="0" skipped="1" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-24 01:07:37Z" end-time="2026-12-24 01:09:08Z" duration="91.252455">
+  <test-suite type="TestSuite" id="3300" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1950" result="Failed" site="Child" start-time="2026-12-24 01:07:37Z" end-time="2026-12-24 01:09:08Z" duration="91.252455" total="14" passed="5" failed="8" inconclusive="0" skipped="1" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1916" result="Failed" site="Child" start-time="2026-12-24 01:07:37Z" end-time="2026-12-24 01:09:08Z" duration="91.225621" total="14" passed="5" failed="8" inconclusive="0" skipped="1" asserts="0">
+      <properties>
+        <property name="_PID" value="24360" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3295" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1916" result="Failed" site="Child" start-time="2026-12-24 01:07:37Z" end-time="2026-12-24 01:09:08Z" duration="91.200490" total="14" passed="5" failed="8" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3296" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1916" result="Failed" site="Child" start-time="2026-12-24 01:07:37Z" end-time="2026-12-24 01:09:08Z" duration="91.187317" total="14" passed="5" failed="8" inconclusive="0" skipped="1" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="3178" name="PieceHandlingQaTests" fullname="TileStories.Tests.PieceHandlingQaTests" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" testcasecount="14" result="Failed" site="Child" start-time="2026-12-24 01:07:37Z" end-time="2026-12-24 01:09:08Z" duration="91.182657" total="14" passed="5" failed="8" inconclusive="0" skipped="1" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 224ms.
+]]></output>
+            <test-case id="3179" name="At45_AOneFingerDrag_StaysOnTheWallPlane_UnderTheFinger" fullname="TileStories.Tests.PieceHandlingQaTests.At45_AOneFingerDrag_StaysOnTheWallPlane_UnderTheFinger" methodname="At45_AOneFingerDrag_StaysOnTheWallPlane_UnderTheFinger" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" seed="81229452" result="Failed" start-time="2026-12-24 01:07:40Z" end-time="2026-12-24 01:07:42Z" duration="1.346427" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Left45 right: it moved (piece at (203.23, 290.05); )
+  Expected: greater than 0.00999999978f
+  But was:  0.0f
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.PieceHandlingQaTests+<Stroke>d__32.MoveNext () [0x001e6] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\PieceHandlingQaTests.cs:154
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3186" name="AxisLock_APivotPinchSizes_APivotTwistTwists_APushTilts" fullname="TileStories.Tests.PieceHandlingQaTests.AxisLock_APivotPinchSizes_APivotTwistTwists_APushTilts" methodname="AxisLock_APivotPinchSizes_APivotTwistTwists_APushTilts" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" seed="600882145" result="Failed" start-time="2026-12-24 01:07:42Z" end-time="2026-12-24 01:07:45Z" duration="2.940868" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  a pinch with one finger still never tilts (pivot pinch: size 1×, tilt 75°, twist 0°)
+  Expected: 0.0d +/- 0.0099999997764825821d
+  But was:  74.999992370605469d
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.PieceHandlingQaTests+<AxisLock_APivotPinchSizes_APivotTwistTwists_APushTilts>d__40.MoveNext () [0x0022a] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\PieceHandlingQaTests.cs:338
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 32ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3189" name="FlatWall_Sequences_UnderTheFingerAtAnyZoom_NoTilt_PinchOwnership" fullname="TileStories.Tests.PieceHandlingQaTests.FlatWall_Sequences_UnderTheFingerAtAnyZoom_NoTilt_PinchOwnership" methodname="FlatWall_Sequences_UnderTheFingerAtAnyZoom_NoTilt_PinchOwnership" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" seed="410465271" result="Failed" start-time="2026-12-24 01:07:45Z" end-time="2026-12-24 01:07:53Z" duration="8.602250" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  a pinch off the piece is the wall's, never the piece's
+  Expected: 1.5d +/- 9.9999997473787516E-05d
+  But was:  2.4000000953674316d
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.PieceHandlingQaTests+<FlatWall_Sequences_UnderTheFingerAtAnyZoom_NoTilt_PinchOwnership>d__44.MoveNext () [0x00468] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\PieceHandlingQaTests.cs:464
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 33ms.
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3180" name="FromTheSide_AGrazingDrag_NeverJumps" fullname="TileStories.Tests.PieceHandlingQaTests.FromTheSide_AGrazingDrag_NeverJumps" methodname="FromTheSide_AGrazingDrag_NeverJumps" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" seed="1612851427" result="Failed" start-time="2026-12-24 01:07:53Z" end-time="2026-12-24 01:07:57Z" duration="3.402608" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  a grazing drag never throws the piece (side -3 cm: largest step 38.552 cm/frame, at 0.94 m)
+  Expected: less than or equal to 0.25f
+  But was:  0.385517567f
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.PieceHandlingQaTests+<FromTheSide_AGrazingDrag_NeverJumps>d__34.MoveNext () [0x001f8] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\PieceHandlingQaTests.cs:192
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 32ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3185" name="PinchThenPush_InOneHold_TheAxisStaysSize" fullname="TileStories.Tests.PieceHandlingQaTests.PinchThenPush_InOneHold_TheAxisStaysSize" methodname="PinchThenPush_InOneHold_TheAxisStaysSize" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" seed="2090509656" result="Passed" start-time="2026-12-24 01:07:57Z" end-time="2026-12-24 01:08:00Z" duration="3.736981" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 31ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3192" name="Prints_RealStates_FourLooks" fullname="TileStories.Tests.PieceHandlingQaTests.Prints_RealStates_FourLooks" methodname="Prints_RealStates_FourLooks" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Explicit" seed="433136397" result="Skipped" label="Explicit" start-time="2026-12-24 01:08:00Z" end-time="2026-12-24 01:08:00Z" duration="0.000186" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="print walk" />
+              </properties>
+              <reason>
+                <message><![CDATA[print walk]]></message>
+              </reason>
+            </test-case>
+            <test-case id="3190" name="ReduceMotion_NoCoast_ResetAtOnce_MagnetsStillPull" fullname="TileStories.Tests.PieceHandlingQaTests.ReduceMotion_NoCoast_ResetAtOnce_MagnetsStillPull" methodname="ReduceMotion_NoCoast_ResetAtOnce_MagnetsStillPull" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" seed="596454376" result="Passed" start-time="2026-12-24 01:08:00Z" end-time="2026-12-24 01:08:04Z" duration="3.428294" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3183" name="Sequence_ArrowsPinchReset_NoJumps_ResetExact" fullname="TileStories.Tests.PieceHandlingQaTests.Sequence_ArrowsPinchReset_NoJumps_ResetExact" methodname="Sequence_ArrowsPinchReset_NoJumps_ResetExact" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" seed="243414667" result="Passed" start-time="2026-12-24 01:08:04Z" end-time="2026-12-24 01:08:09Z" duration="4.703697" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3188" name="Sequence_MoveFirstThenTwistBack_StillResnaps" fullname="TileStories.Tests.PieceHandlingQaTests.Sequence_MoveFirstThenTwistBack_StillResnaps" methodname="Sequence_MoveFirstThenTwistBack_StillResnaps" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" seed="1159695768" result="Failed" start-time="2026-12-24 01:08:09Z" end-time="2026-12-24 01:08:15Z" duration="6.805572" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the order of the way back does not matter: it re-snaps
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.PieceHandlingQaTests+<Sequence_MoveFirstThenTwistBack_StillResnaps>d__43.MoveNext () [0x0034a] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\PieceHandlingQaTests.cs:435
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3181" name="Sequence_RotateMoveScale_NoJumps_ThenMagnetsResnap" fullname="TileStories.Tests.PieceHandlingQaTests.Sequence_RotateMoveScale_NoJumps_ThenMagnetsResnap" methodname="Sequence_RotateMoveScale_NoJumps_ThenMagnetsResnap" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" seed="1904185735" result="Passed" start-time="2026-12-24 01:08:15Z" end-time="2026-12-24 01:08:23Z" duration="7.417745" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3182" name="Sequence_ScaleTiltMove_NoJumps_ThenMagnetsResnap" fullname="TileStories.Tests.PieceHandlingQaTests.Sequence_ScaleTiltMove_NoJumps_ThenMagnetsResnap" methodname="Sequence_ScaleTiltMove_NoJumps_ThenMagnetsResnap" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" seed="1097274758" result="Failed" start-time="2026-12-24 01:08:23Z" end-time="2026-12-24 01:08:26Z" duration="2.844236" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  ScaleTiltMove: the pose never jumps
+  Expected: <empty>
+  But was:  < "frame 2217 tilt 10.36° > 2.35", "frame 2219 tilt 10.345° > 2.35", "frame 2221 tilt 10.33° > 2.35", "frame 2223 tilt 10.316° > 2.35", "frame 2225 tilt 10.302° > 2.35", "frame 2227 tilt 10.287° > 2.35", "frame 2229 tilt 10.273° > 2.35", "frame 2231 tilt 2.788° > 2.35" >
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.PieceHandlingQaTests.NoJumps (System.String name, TileStories.Wall.WorldPiece p, System.Single fingerPt, System.Single fingerDeg, System.Single fingerLog, System.Single fingerCm) [0x00341] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\PieceHandlingQaTests.cs:606
+at TileStories.Tests.PieceHandlingQaTests+<Sequence_ScaleTiltMove_NoJumps_ThenMagnetsResnap>d__36.MoveNext () [0x0019c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\PieceHandlingQaTests.cs:224
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3191" name="Speeds_Measured" fullname="TileStories.Tests.PieceHandlingQaTests.Speeds_Measured" methodname="Speeds_Measured" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" seed="732029299" result="Passed" start-time="2026-12-24 01:08:26Z" end-time="2026-12-24 01:09:03Z" duration="37.728827" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 60ms.
+[PieceHandlingQa] speeds:
+U-WC2-8QA speeds (real touches, phone 390x844 pt, 62.992 pt per finger cm; AR = the Editor's mock camera)
+measure | where | value | unit | rec | 1.2.8 row
+tilt | Front 0.6 m | 75.716 | deg per finger cm | 15 per finger cm (row value; feel on the device, R12) | Turn speed
+tilt coast after a flick | Front 0.6 m | 18.486 | deg | keep 0.3 s | Keeps turning for
+tilt coast lasts | Front 0.6 m | 0.245 | s | keep 0.3 s | Keeps turning for
+twist | Front 0.6 m | 1 | deg per finger deg | keep 1:1 | none (fixed)
+size | Front 0.6 m | 1 | size per span ratio | keep 1:1 | Smallest / Largest
+move, 1 finger | Front 0.6 m | 0 | m per finger cm | keep under the finger | none (fixed)
+move, off the finger | Front 0.6 m | 62.992 | pt | ≤ 8 pt | none (fixed)
+arrow X | Front 0.6 m | 0 | m per finger cm | keep under the finger | none (fixed)
+arrow Z | Front 0.6 m | 0 | m per finger cm | keep | Depth range
+tilt | Front 1.2 m | 151.612 | deg per finger cm | 15 per finger cm (row value; feel on the device, R12) | Turn speed
+tilt coast after a flick | Front 1.2 m | 36.483 | deg | keep 0.3 s | Keeps turning for
+tilt coast lasts | Front 1.2 m | 0.177 | s | keep 0.3 s | Keeps turning for
+twist | Front 1.2 m | 1 | deg per finger deg | keep 1:1 | none (fixed)
+size | Front 1.2 m | 1 | size per span ratio | keep 1:1 | Smallest / Largest
+move, 1 finger | Front 1.2 m | 0 | m per finger cm | keep under the finger | none (fixed)
+move, off the finger | Front 1.2 m | 62.991 | pt | ≤ 8 pt | none (fixed)
+arrow X | Front 1.2 m | 0 | m per finger cm | keep under the finger | none (fixed)
+arrow Z | Front 1.2 m | 0.166 | m per finger cm | keep | Depth range
+tilt | Front 2.5 m | 250 | deg per finger cm | 15 per finger cm (row value; feel on the device, R12) | Turn speed
+tilt coast after a flick | Front 2.5 m | 0 | deg | keep 0.3 s | Keeps turning for
+tilt coast lasts | Front 2.5 m | 0 | s | keep 0.3 s | Keeps turning for
+twist | Front 2.5 m | 0 | deg per finger deg | keep 1:1 | none (fixed)
+size | Front 2.5 m | 1 | size per span ratio | keep 1:1 | Smallest / Largest
+move, 1 finger | Front 2.5 m | 0 | m per finger cm | keep under the finger | none (fixed)
+move, off the finger | Front 2.5 m | 62.991 | pt | ≤ 8 pt | none (fixed)
+arrow X | Front 2.5 m | 0 | m per finger cm | keep under the finger | none (fixed)
+arrow Z | Front 2.5 m | 0.359 | m per finger cm | keep | Depth range
+tilt | Left45 1.2 m | 149.438 | deg per finger cm | 15 per finger cm (row value; feel on the device, R12) | Turn speed
+tilt coast after a flick | Left45 1.2 m | 35.083 | deg | keep 0.3 s | Keeps turning for
+tilt coast lasts | Left45 1.2 m | 0.163 | s | keep 0.3 s | Keeps turning for
+twist | Left45 1.2 m | 1 | deg per finger deg | keep 1:1 | none (fixed)
+size | Left45 1.2 m | 1 | size per span ratio | keep 1:1 | Smallest / Largest
+move, 1 finger | Left45 1.2 m | 0 | m per finger cm | keep under the finger | none (fixed)
+move, off the finger | Left45 1.2 m | 62.992 | pt | ≤ 8 pt | none (fixed)
+arrow X | Left45 1.2 m | 0 | m per finger cm | keep under the finger | none (fixed)
+arrow Z | Left45 1.2 m | 0.136 | m per finger cm | keep | Depth range
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3187" name="Tilt_DegreesPerFingerCm_TheSameAtAnyDistance" fullname="TileStories.Tests.PieceHandlingQaTests.Tilt_DegreesPerFingerCm_TheSameAtAnyDistance" methodname="Tilt_DegreesPerFingerCm_TheSameAtAnyDistance" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" seed="301249548" result="Failed" start-time="2026-12-24 01:09:03Z" end-time="2026-12-24 01:09:05Z" duration="1.478319" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the Turn speed row in degrees per finger cm, at any distance (0.6 m: 22.715° for 0.3 finger cm (row 15°/cm → 4.5°))
+  Expected: 4.5d +/- 1.5749999731779099d
+  But was:  22.714923858642578d
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.PieceHandlingQaTests+<Tilt_DegreesPerFingerCm_TheSameAtAnyDistance>d__41.MoveNext () [0x001bc] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\PieceHandlingQaTests.cs:373
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3184" name="TwoFingers_LiftOne_TheOtherMovesOn_NoJump" fullname="TileStories.Tests.PieceHandlingQaTests.TwoFingers_LiftOne_TheOtherMovesOn_NoJump" methodname="TwoFingers_LiftOne_TheOtherMovesOn_NoJump" classname="TileStories.Tests.PieceHandlingQaTests" runstate="Runnable" seed="1171768646" result="Failed" start-time="2026-12-24 01:09:05Z" end-time="2026-12-24 01:09:08Z" duration="3.603832" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the finger left on the piece moves it on (axis Twist; piece at (145.00, 319.90); )
+  Expected: greater than 0.0299999993f
+  But was:  0.0f
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.PieceHandlingQaTests+<TwoFingers_LiftOne_TheOtherMovesOn_NoJump>d__38.MoveNext () [0x003ea] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\PieceHandlingQaTests.cs:295
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 37ms.
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 8 times: SearchSceneFixture's ready wait: 9 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

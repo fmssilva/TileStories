@@ -86,7 +86,7 @@ namespace TileStories.Editor.Tests
             {
                 ("Smallest (x)", "0.5", l => l.SizeMin, 0.5),
                 ("Largest (x)", "3", l => l.SizeMax, 3),
-                ("Turn speed (deg/cm)", "20", l => l.DegPerCm, 20),
+                ("Turn speed (deg per finger cm)", "20", l => l.DegPerCm, 20),
                 ("Keeps turning for (s)", "0.5", l => l.InertiaS, 0.5),
                 ("Tilt at most (deg)", "60", l => l.TiltMax, 60),
                 ("Magnet: position (cm)", "5", l => l.MagnetCm, 5),

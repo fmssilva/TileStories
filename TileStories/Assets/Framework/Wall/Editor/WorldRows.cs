@@ -604,7 +604,7 @@ namespace TileStories.Editor
         [EditorRow(HandlingTurnRow)]
         private static void DrawHandlingTurn(EditorPartContext ctx, EditorIndex.Row row)
         {
-            HandlingNumber(ctx, row, "Turn speed (deg/cm)", w => Handling(w).turn_deg_cm, (w, v) => Handling(w).turn_deg_cm = v, HandlingLimits.DegPerCmDefault, 5f, 45f, 1f);
+            HandlingNumber(ctx, row, "Turn speed (deg per finger cm)", w => Handling(w).turn_deg_cm, (w, v) => Handling(w).turn_deg_cm = v, HandlingLimits.DegPerCmDefault, 5f, 45f, 1f);
             HandlingNumber(ctx, row, "Keeps turning for (s)", w => Handling(w).inertia_s, (w, v) => Handling(w).inertia_s = v, HandlingLimits.InertiaDefault, 0f, 1f, 0.05f);
         }
 

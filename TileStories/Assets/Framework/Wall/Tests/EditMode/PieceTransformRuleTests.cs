@@ -1,5 +1,5 @@
 // Handling a piece: each axis alone, limits, magnets on both sides.
-// PieceTransformRule (pure): size 0.25-4x and the touch floor, twist wrap, tilt 15 deg/cm and its cap, one axis per gesture, magnets in and out, re-snap only at the automatic pose, the coast, the masks; U-WC2-8h: an arrow moves one axis, depth and near limits on both sides, the depth magnet, the cut at the wall, the back seen from between, the shadow, the z arrow head-on.
+// PieceTransformRule (pure): size 0.25-4x and the touch floor, twist wrap, tilt 15 deg per finger cm (Roll) and its cap, one axis per gesture locked on the fingers (a pivot pinch or twist too), magnets in and out, re-snap only at the automatic pose (a later one inside the place's magnet too), the coast, the masks; U-WC2-8h: an arrow moves one axis, depth and near limits on both sides, the depth magnet, the cut at the wall, the back seen from between, the shadow, the z arrow head-on.
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
@@ -64,11 +64,23 @@ namespace TileStories.Editor.Tests
         [Test]
         public void Split_LocksTheFirstAxisPastItsThreshold()
         {
-            Assert.AreEqual(HandleAxis.None, PieceTransformRule.Split(100, 105, 3, new Vector2(0.002f, 0), true));
+            Assert.AreEqual(HandleAxis.None, PieceTransformRule.Split(100, 105, 3, new Vector2(5f, 0), true));
             Assert.AreEqual(HandleAxis.Size, PieceTransformRule.Split(100, 112, 3, Vector2.zero, true));
             Assert.AreEqual(HandleAxis.Twist, PieceTransformRule.Split(100, 102, 12, Vector2.zero, true));
-            Assert.AreEqual(HandleAxis.Tilt, PieceTransformRule.Split(100, 101, 1, new Vector2(0, 0.01f), true));
-            Assert.AreEqual(HandleAxis.None, PieceTransformRule.Split(100, 101, 1, new Vector2(0, 0.01f), false), "no tilt (the flat wall): a two-finger drag does nothing");
+            Assert.AreEqual(HandleAxis.Tilt, PieceTransformRule.Split(100, 101, 1, new Vector2(0, 15f), true));
+            Assert.AreEqual(HandleAxis.None, PieceTransformRule.Split(100, 101, 1, new Vector2(0, 15f), false), "no tilt (the flat wall): a two-finger drag does nothing");
+            Assert.AreEqual(HandleAxis.Size, PieceTransformRule.Split(120, 130, 0, new Vector2(5f, 0), true), "one finger still, the other out: the midpoint drifts half as far, still a pinch");
+            Assert.AreEqual(HandleAxis.Twist, PieceTransformRule.Split(120, 121, 8.5, new Vector2(0, -8.5f), true), "one finger still, the other round it: still a twist");
+        }
+
+        [Test]
+        public void Roll_IsTheFingersTravel_InMetresOfFinger_YUp()
+        {
+            var r = PieceTransformRule.Roll(new Vector2(0f, -63f), 63f);
+            Assert.AreEqual(0.01f, r.y, 1e-6f, "1 finger cm up the screen = 1 cm of drag up");
+            Assert.AreEqual(0f, r.x, 1e-6f);
+            Assert.AreEqual(15f, Vector3.Angle(PieceTransformRule.Tilt(Quaternion.identity, r, L) * Vector3.forward, Vector3.forward), 0.05f, "the row's degrees per finger cm, at any distance");
+            Assert.AreEqual(Vector2.zero, PieceTransformRule.Roll(new Vector2(10f, 0f), 0f));
         }
 
         [Test]
@@ -95,10 +107,13 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ReSnap_OnlyAtTheAutomaticPose_AndReset_IsExact()
         {
-            Assert.IsTrue(PieceTransformRule.Resnaps(PieceTransformRule.Magnet(new PiecePose(9.9f, Quaternion.AngleAxis(2.9f, Vector3.up), 1.09f), L)), "every axis inside its magnet");
-            Assert.IsFalse(PieceTransformRule.Resnaps(PieceTransformRule.Magnet(new PiecePose(10.1f, Quaternion.identity, 1f), L)), "twist outside");
-            Assert.IsFalse(PieceTransformRule.Resnaps(PieceTransformRule.Magnet(new PiecePose(0, Quaternion.AngleAxis(3.1f, Vector3.up), 1f), L)), "tilt outside");
-            Assert.IsFalse(PieceTransformRule.Resnaps(PieceTransformRule.Magnet(new PiecePose(0, Quaternion.identity, 1.11f), L)), "size outside");
+            Assert.IsTrue(PieceTransformRule.Resnaps(PieceTransformRule.Magnet(new PiecePose(9.9f, Quaternion.AngleAxis(2.9f, Vector3.up), 1.09f), L), 0, false, L), "every axis inside its magnet");
+            Assert.IsFalse(PieceTransformRule.Resnaps(PieceTransformRule.Magnet(new PiecePose(10.1f, Quaternion.identity, 1f), L), 0, false, L), "twist outside");
+            Assert.IsFalse(PieceTransformRule.Resnaps(PieceTransformRule.Magnet(new PiecePose(0, Quaternion.AngleAxis(3.1f, Vector3.up), 1f), L), 0, false, L), "tilt outside");
+            Assert.IsFalse(PieceTransformRule.Resnaps(PieceTransformRule.Magnet(new PiecePose(0, Quaternion.identity, 1.11f), L), 0, false, L), "size outside");
+            Assert.IsTrue(PieceTransformRule.Resnaps(PiecePose.Auto, 0.5, false, L), "the first placing: the overlap alone decides");
+            Assert.IsTrue(PieceTransformRule.Resnaps(PiecePose.Auto, 0.099, true, L), "a later snap: inside the place's magnet");
+            Assert.IsFalse(PieceTransformRule.Resnaps(PiecePose.Auto, 0.101, true, L), "a later snap: outside the place's magnet, it stays where the visitor put it");
             var auto = PiecePose.Auto;
             Assert.IsTrue(auto.IsAuto);
             Assert.AreEqual(Quaternion.identity, auto.Turn);
@@ -175,7 +190,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(cm + 0.001f, PieceTransformRule.Magnet(new PiecePose(0, Quaternion.identity, 1f, cm + 0.001f), L).Depth, 1e-6, "just outside: held");
             Assert.IsTrue(PieceTransformRule.Entered(PieceTransformRule.Pulls(new PiecePose(0, Quaternion.identity, 1f, 0.5f), L), PieceTransformRule.Pulls(new PiecePose(0, Quaternion.identity, 1f, 0.05f), L)), "entering the depth magnet ticks");
             Assert.IsFalse(new PiecePose(0, Quaternion.identity, 1f, 0.2f).IsAuto, "a piece off the wall is not automatic");
-            Assert.IsFalse(PieceTransformRule.Resnaps(PieceTransformRule.Magnet(new PiecePose(0, Quaternion.identity, 1f, 0.2f), L)), "no re-snap off the wall");
+            Assert.IsFalse(PieceTransformRule.Resnaps(PieceTransformRule.Magnet(new PiecePose(0, Quaternion.identity, 1f, 0.2f), L), 0, false, L), "no re-snap off the wall");
             Assert.AreEqual(0.4f, new PiecePose(0, Quaternion.identity, 1f).With(depth: 0.4f).Depth, 1e-6);
         }
 

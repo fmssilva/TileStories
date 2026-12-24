@@ -162,7 +162,7 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | PlaceWorldGroup | `Wall/Runtime/Panel/World/PlaceWorldGroup.cs` | One place in the world: state, one panel, laid pieces. | Enter, Apply, Open, ClosePanel, Print, StopPrint, ReturnAll, Lay, Spot |
 | PlaceGroupRule | `Wall/Runtime/Rules/World/PlaceGroupRule.cs` | A place's state decides what each of its children shows. | Of, Row, HoldsAPanel, Name |
 | WorldBudgetRule | `Wall/Runtime/Rules/World/WorldBudgetRule.cs` | How many pieces the wall holds at once, by verb (MD-196). | Cap, Over |
-| WorldPiece | `Wall/Runtime/Panel/World/WorldPiece.cs` | A laid piece: dock to spot and back; the visitor handles it. | Holds, Back, Return, Float, Find, OpenBar, FoldBar, SetPose, ShowTheControls, HideControls, ResetPose, Close, ToggleGizmo, OpenGizmo, CloseGizmo, OnPlane, Corners, OnWall, Seat |
+| WorldPiece | `Wall/Runtime/Panel/World/WorldPiece.cs` | A laid piece: dock to spot and back; the visitor handles it. | Holds, Back, Return, Float, Find, OpenBar, FoldBar, SetPose, ShowTheControls, HideControls, ResetPose, Close, ToggleGizmo, OpenGizmo, CloseGizmo, Corners, OnWall, Seat |
 | WorldFlyRule | `Wall/Runtime/Rules/World/WorldFlyRule.cs` | A piece's flight between the screen and the wall (MD-329). | Token, Seconds, Frame, FloatSlot, TryFloatSlot, Away, Meets |
 | WorldPrintRule | `Wall/Runtime/Rules/World/WorldPrintRule.cs` | The printer: a picture leaves the dock and returns (MD-195/325). | Act |
 | StandingFlow | `Wall/Runtime/Panel/World/StandingFlow.cs` | Where the visitor stands for the piece in hand, applied each frame. | SideFor, Forget, Spots |

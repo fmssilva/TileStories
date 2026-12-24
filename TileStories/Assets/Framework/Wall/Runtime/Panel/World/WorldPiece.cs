@@ -1,6 +1,6 @@
 // A laid piece: dock to spot and back; the visitor handles it.
 // Leaves the dock and flies by WorldFlyRule (trail, printer tilt; spot on screen) or rests where the true angle from the free area's centre leaves it (EdgeGuideRule.Bearing; a corner zone = the corner), clear of the dock, the side rows and the Guide by the chevron's room (off screen, phone chevron at that angle; the person chevron where StandingFlow says), outline + arrow while carried, one overlap snap, then corners + cue + haptic + celebrate (§20); a Float piece rests in a free slot of the world, room for its bar kept (smaller when full); its bar (TsCommandRows world) under it by CommandRowsWidthRule; Return flies it back to its dock (no dock rect: the dock row, else the nearest edge), still counted by the budget and never touched until gone.
-// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass after its PieceGestures; every decision is a rule's (SnapAidRule, WorldFlyRule, PieceTransformRule). LiftM: 1 cm off the wall plane. A press moved past the slop lifts a snapped piece, a tap opens its bar and its controls (PieceControlsView); snap party Full then Soft; the bar folds after --ts-duration-bar-hold (not under a screen reader), one open at a time. U-WC2-8g: a Pose (the aids' centre and size, the visitor's twist, tilt and size with magnets), re-snap only near the automatic pose, Reset (double tap, its button) flies it home, Close (✕) flies it to its dock. U-WC2-8h: a Depth on the pose seats it off the wall (Seat; off the wall it stays in the room, never rested at the screen edge: PieceTransformRule.Guided), the move arrows (PieceGizmoView, Along: one axis, z with the depth and near limits), the body cut at the wall and its shadow (PictureQuadContent, the look read from the kit's tokens: Dress), the arrows close on a tap elsewhere or after gizmo_hide_s; WorldPiece.Tick is a profiler marker.
+// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass after its PieceGestures; every decision is a rule's (SnapAidRule, WorldFlyRule, PieceTransformRule). LiftM: 1 cm off the wall plane. A press moved past the slop lifts a snapped piece, a tap opens its bar and its controls (PieceControlsView); snap party Full then Soft; the bar folds after --ts-duration-bar-hold (not under a screen reader), one open at a time. U-WC2-8g: a Pose (the aids' centre and size, the visitor's twist, tilt and size with magnets), re-snap only near the automatic pose, Reset (double tap, its button) flies it home, Close (✕) flies it to its dock. U-WC2-8h: a Depth on the pose seats it off the wall (Seat; off the wall it stays in the room, never rested at the screen edge: PieceTransformRule.Guided), the move arrows (PieceGizmoView, Along: one axis, z with the depth and near limits), the body cut at the wall and its shadow (PictureQuadContent, the look read from the kit's tokens: Dress), the arrows close on a tap elsewhere or after gizmo_hide_s; WorldPiece.Tick is a profiler marker. U-WC2-8QA: a drag whose ray grazes the wall waits (PieceTransformRule.OnPlane); a re-snap after the first needs the place's magnet too (Resnaps); a turn is never a carry (BeginTurn lets go), so a piece turned back into its magnets re-snaps.
 using System;
 using System.Collections.Generic;
 using Unity.Profiling;
@@ -271,7 +271,7 @@ namespace TileStories.Wall
             SpotOnScreen = hasSpot && !seenSpot.Behind && seenSpot.X >= area.L && seenSpot.X <= area.Right && seenSpot.Y >= area.T && seenSpot.Y <= area.Bottom;
 
             Overlap = hasSpot ? SnapAidRule.Overlap(OnWall(CornersNow(wall), _pieceOnWall), OnWall(spot, _spotOnWall)) : 0;
-            var step = IsSnapped && hasSpot ? PlacingStep.Snapped : SnapAidRule.Step(hasSpot, SpotOnScreen, Carried, PieceTransformRule.Resnaps(_pose) ? Overlap : 0, aids);
+            var step = IsSnapped && hasSpot ? PlacingStep.Snapped : SnapAidRule.Step(hasSpot, SpotOnScreen, Carried, PieceTransformRule.Resnaps(_pose, Vector3.Distance(_centre, spotCentre), Snaps > 0 && !_goHome, Limits) ? Overlap : 0, aids);
             if (_goHome && hasSpot && SpotOnScreen && !Carried) step = _flyS >= 0 && _frame.Done ? PlacingStep.Snapped : PlacingStep.Fly;
             if (!aids.Fly && step == PlacingStep.Fly) step = PlacingStep.Target;
             if (step == PlacingStep.Guide && !PieceTransformRule.Guided(Depth)) step = PlacingStep.Target;
@@ -573,6 +573,7 @@ namespace TileStories.Wall
             if (!Carried) return;
             if (SnapAidRule.Lifts(_travel, 0)) { _moved = true; _goHome = false; }
             var wall = _layer.Session.MarkerSpawnRoot;
+            if (!PieceTransformRule.OnPlane(RayAt(cam, at), wall.forward)) return;
             var c = (Hits(cam, at, Depth, out var under) ? under + _grab : PieceTransformRule.PastPlane(RayAt(cam, at), Seat(wall), wall.forward, wall.right, (float)Limits.NearM) + wall.forward * Depth);
             c = PieceTransformRule.OffNear(c - wall.forward * Depth, cam.transform.position, wall.forward, wall.right, (float)Limits.NearM) + wall.forward * Depth;
             var spot = Floating ? null : Spot;
@@ -610,6 +611,7 @@ namespace TileStories.Wall
 
         internal void BeginTurn()
         {
+            Let();
             _turn0 = _raw;
             _coastTilt = false;
             _lastDrag = Vector2.zero;
@@ -885,16 +887,6 @@ namespace TileStories.Wall
             Let();
             _gizmoAt = Time.unscaledTimeAsDouble;
             Wake();
-        }
-
-        public Vector2 OnPlane(Camera cam, Vector2 pt)
-        {
-            var wall = _layer.Session.MarkerSpawnRoot;
-            var ray = cam.ScreenPointToRay(ScreenFrame.Of(cam).ToPx(pt));
-            var plane = new Plane(wall.forward, Seat(wall));
-            var hit = plane.Raycast(ray, out float d) ? ray.GetPoint(d) : _centre;
-            var v = hit - wall.position;
-            return new Vector2(Vector3.Dot(v, wall.right.normalized), Vector3.Dot(v, wall.up.normalized));
         }
 
         public Vector3[] Corners(Transform wall) => (Vector3[])CornersNow(wall).Clone();

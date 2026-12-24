@@ -196,9 +196,10 @@ namespace TileStories.Tests
             yield return WorldSceneStage.Turn(Px(p.SeenRect.center), 60f, 30f, 3f);
             yield return Frames(3);
             Assert.AreEqual(0f, p.Pose.Twist, 1e-4f, "within the turn magnet: pulled to its automatic turn");
-            Assert.AreEqual(UiCueRule.SnapHint, UiCueService.Last.Cue, "the magnet's tick");
-            Assert.GreaterOrEqual(_played.Played.Count, 1, "with a light vibration");
+            Assert.GreaterOrEqual(_played.Played.Count, 1, "the magnet's tick: a light vibration");
             Assert.AreEqual(HapticKind.Light, _played.Played[0].Kind);
+            Assert.IsTrue(p.IsSnapped, "never moved, turned back into every magnet: it re-snaps (U-WC2-8QA)");
+            Assert.AreEqual(UiCueRule.Snapped, UiCueService.Last.Cue, "the tick, then the soft snap");
 
             UiCueService.VibrationOn = false;
             yield return WorldSceneStage.Turn(Px(p.SeenRect.center), 60f, 0f, 30f);

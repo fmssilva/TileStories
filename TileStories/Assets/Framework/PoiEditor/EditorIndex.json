@@ -7831,9 +7831,9 @@
           "min": 0,
           "max": 45,
           "step": 1,
-          "unit": "deg/cm"
+          "unit": "deg per finger cm"
          },
-         "help": "How fast two fingers dragged over a piece tilt it, like rolling a ball (degrees per centimetre of drag on the wall), and how long it keeps turning after the fingers let go. Reduce motion: it stops at once. Empty: the framework's (15 deg/cm, 0.3 s).",
+         "help": "How fast two fingers dragged over a piece tilt it, like rolling a ball (degrees per centimetre the fingers travel on the screen, the same near or far), and how long it keeps turning after the fingers let go. Reduce motion: it stops at once. Empty: the framework's (15 deg per finger cm, 0.3 s).",
          "block": "U-WC2-8g",
          "mark": "new (U-WC2-8g)"
         },

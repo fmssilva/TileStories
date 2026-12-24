@@ -1,5 +1,5 @@
 // The laid pieces' touches: the first finger decides, once.
-// §3 touch table: a gesture whose first finger begins on screen UI, a piece's controls or a wall panel is theirs; on an open move arrow (U-WC2-8h) the piece's, one axis from the touch's start, only that finger drives it and its lift ends it, later fingers ignored; on a piece's bar a tap is the bar's, a drag past the slop the piece's; on a piece (the topmost) the piece's, else the wall's; later fingers join it; a gesture begun anywhere but on a piece, its controls or its bar closes that piece's arrows. One finger moves, two lock one axis (PieceTransformRule.Split): size, twist, tilt; a tap shows the controls and the bar, a double tap resets.
+// §3 touch table: a gesture whose first finger begins on screen UI, a piece's controls or a wall panel is theirs; on an open move arrow (U-WC2-8h) the piece's, one axis from the touch's start, only that finger drives it and its lift ends it, later fingers ignored; on a piece's bar a tap is the bar's, a drag past the slop the piece's; on a piece (the topmost) the piece's, else the wall's; later fingers join it; a gesture begun anywhere but on a piece, its controls or its bar closes that piece's arrows. One finger moves, two lock one axis on the fingers' own travel (PieceTransformRule.Split): size, twist, tilt (Roll: per finger cm); a lifted finger hands the gesture to the one left, which moves it on, never a tap; a tap shows the controls and the bar, a double tap resets.
 // One per WorldLayer, ticked before the pieces; one ScreenUIHit claim; the wall is inert while a piece is held (WorldLayer.Hold). In the Editor only: the mouse is one finger, the wheel sizes, Shift+drag tilts, Ctrl+drag twists; Alt is the demo's orbit. Trace: the last decisions, for test messages.
 using System;
 using System.Collections.Generic;
@@ -21,7 +21,7 @@ namespace TileStories.Wall
         private Owner _who;
         private WorldPiece _piece;
         private IDisposable _hold;
-        private bool _two, _mouseKeys;
+        private bool _two, _mouseKeys, _multi;
         private Vector2 _a0, _b0, _barAt;
         private HandleAxis _axis;
         private GizmoAxis _arrow;
@@ -275,12 +275,12 @@ namespace TileStories.Wall
         {
             double span0 = Vector2.Distance(_a0, _b0), span = Vector2.Distance(a, b);
             double twist = -Vector2.SignedAngle(_b0 - _a0, b - a);
-            var drag = _piece.OnPlane(cam, (a + b) / 2f) - _piece.OnPlane(cam, (_a0 + _b0) / 2f);
+            var push = (a + b) / 2f - (_a0 + _b0) / 2f;
             bool tilt = _piece.Handling.Can(PieceHandle.Tilt);
-            if (_axis == HandleAxis.None && (_axis = PieceTransformRule.Split(span0, span, twist, drag, tilt)) != HandleAxis.None) Note("axis " + _axis);
+            if (_axis == HandleAxis.None && (_axis = PieceTransformRule.Split(span0, span, twist, push, tilt)) != HandleAxis.None) Note("axis " + _axis);
             if (_axis == HandleAxis.Size && _piece.Handling.Can(PieceHandle.Size)) _piece.TurnSize(span0, span);
             else if (_axis == HandleAxis.Twist && _piece.Handling.Can(PieceHandle.Twist)) _piece.TurnTwist((float)twist);
-            else if (_axis == HandleAxis.Tilt && tilt) _piece.TurnTilt(drag);
+            else if (_axis == HandleAxis.Tilt && tilt) _piece.TurnTilt(PieceTransformRule.Roll(push, DockHeightRule.PtPerCm));
         }
 
         private bool EditorKeys(Camera cam, Vector2 at)
@@ -299,7 +299,7 @@ namespace TileStories.Wall
             }
             var c = _piece.SeenRect.center;
             if (ctrl && _piece.Handling.Can(PieceHandle.Twist)) _piece.TurnTwist(-Vector2.SignedAngle(_a0 - c, at - c));
-            else if (shift && _piece.Handling.Can(PieceHandle.Tilt)) _piece.TurnTilt(_piece.OnPlane(cam, at) - _piece.OnPlane(cam, _a0));
+            else if (shift && _piece.Handling.Can(PieceHandle.Tilt)) _piece.TurnTilt(PieceTransformRule.Roll(at - _a0, DockHeightRule.PtPerCm));
             return true;
 #else
             return false;
@@ -330,6 +330,13 @@ namespace TileStories.Wall
             foreach (var id in _ids)
                 if (_at.TryGetValue(id, out var v)) pts.Add(v);
             if (pts.Count >= 2) { (_a0, _b0) = (pts[0], pts[1]); _axis = HandleAxis.None; _piece.BeginTurn(); }
+            else if (pts.Count == 1 && _two)
+            {
+                _piece.EndTurn();
+                (_two, _multi) = (false, true);
+                _piece.Press(cam, pts[0]);
+                Note("one finger left: moves on");
+            }
             else if (pts.Count == 1) _piece.Regrab(cam, pts[0]);
         }
 
@@ -339,7 +346,7 @@ namespace TileStories.Wall
             else if (_who == Owner.Piece && _piece != null && release)
             {
                 if (_two || _mouseKeys) _piece.EndTurn();
-                bool tap = !_two && !_mouseKeys && _piece.Release();
+                bool tap = !_two && !_mouseKeys && _piece.Release() && !_multi;
                 if (tap)
                 {
                     double now = Time.unscaledTimeAsDouble;
@@ -355,7 +362,7 @@ namespace TileStories.Wall
             _hold = null;
             _who = Owner.None;
             _piece = null;
-            _two = _mouseKeys = false;
+            _two = _mouseKeys = _multi = false;
             _arrow = GizmoAxis.None;
             _arrowId = NoId;
             _ids.Clear();
