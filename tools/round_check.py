@@ -253,8 +253,8 @@ def comment_findings(root, base, foreign):
     return mine, theirs
 
 
-FAST_CHECKS = ("kit_lint", "token_lint", "theme_values", "kit_catalog", "settings_lint")
-FAST_ARGS = {"kit_catalog": ["--check"]}  # kit.md is what the code gives
+FAST_CHECKS = ("kit_lint", "token_lint", "theme_values", "kit_catalog", "settings_lint", "test_lint")
+FAST_ARGS = {"kit_catalog": ["--check"], "test_lint": ["--prints"]}  # kit.md is what the code gives
 
 # The rules a round's changed files are judged on, one line each: (the check that judges it, the Paths it concerns: a
 # prefix, "" = every round). ctx.py --round prints them in context.md («Rules you will be checked on»), so a worker reads

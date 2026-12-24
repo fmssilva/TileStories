@@ -298,7 +298,7 @@ namespace TileStories.Tests
             Assert.AreEqual(PagePlace.World, Mount.Place, "precondition: the gallery on the wall");
         }
 
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator Prints_TheFlightStrip_AndALaidPieceWithItsBar_FourLooks()
         {
             foreach (var (theme, mode) in Looks)

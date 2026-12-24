@@ -195,7 +195,7 @@ namespace TileStories.Tests
             WorldLayer.Of(Session).OffWall.SessionStandIn = null;
         }
 
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator Prints_FourLooks_StepBack_ComeCloser_LeftWithPill_TwoPieces()
         {
             int n = 0;

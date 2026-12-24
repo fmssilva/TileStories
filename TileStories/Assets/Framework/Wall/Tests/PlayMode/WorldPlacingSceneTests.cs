@@ -303,7 +303,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator Prints_AzuBesideABottomBlock()
+        public IEnumerator TowardTheBottom_BesideAzu_TheChevronAtTheTrueAngle_ClearOfAzu()
         {
             yield return Stage(new Vector2(0.5f, 0.4f));
             var layer = WorldLayer.Of(Session);
@@ -311,6 +311,15 @@ namespace TileStories.Tests
             yield return Frames(10);
             Assert.IsTrue(layer.Azu.Seen && layer.Azu.Box.W > 0, "precondition: Azu on the screen");
             CheckAngle(laid[0], "toward 90 beside Azu");
+        }
+
+        [UnityTest, Explicit("print walk")]
+        public IEnumerator Prints_AzuBesideABottomBlock()
+        {
+            yield return Stage(new Vector2(0.5f, 0.4f));
+            WorldStatesDemo.Toward(Session, 90f);
+            yield return Frames(10);
+            Assert.IsTrue(WorldLayer.Of(Session).Azu.Seen, "precondition: Azu on the screen");
             yield return Shot("azu_bottom_90_premium_light", 0.6f);
         }
 
@@ -357,7 +366,7 @@ namespace TileStories.Tests
             }
         }
 
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator Prints_Angles_FourLooks()
         {
             foreach (var (theme, mode) in Looks)
@@ -594,7 +603,7 @@ namespace TileStories.Tests
             Assert.IsTrue(piece.IsSnapped, "the visit flies it straight to its spot and snaps (no arrow)");
         }
 
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator Prints_OffScreen_FourLooks_OneAndASecond()
         {
             int n = 0;
@@ -609,6 +618,17 @@ namespace TileStories.Tests
             }
             ThemeController.SetTheme("premium");
             ThemeController.SetMode("light");
+            yield return TwoOffScreen(true);
+        }
+
+        [UnityTest]
+        public IEnumerator TwoOffScreen_TheSecondSendsTheFirstBack_AndRestsOnTheSameEdge()
+        {
+            yield return TwoOffScreen(false);
+        }
+
+        private IEnumerator TwoOffScreen(bool print)
+        {
             yield return Stage(new Vector2(1.6f, 0.4f));
             var layer = WorldLayer.Of(Session);
             var a = WorldStatesDemo.Lay(Session, layer.Place(Place), Place, false, new Rect(40, 140, 120, 80));
@@ -616,7 +636,7 @@ namespace TileStories.Tests
             Assert.AreNotEqual(EdgeSide.None, a.RestSide, "a guided");
             var sideA = a.RestSide;
             Assert.Less(Vector2.Distance(a.View.Edge.IconAt, a.SeenRect.center), Mathf.Max(a.SeenRect.width, a.SeenRect.height), "a's phone on a");
-            yield return Shot("WorldPlacing_off_two_a");
+            if (print) yield return Shot("WorldPlacing_off_two_a");
             var b = WorldStatesDemo.Lay(Session, layer.Place(Place), Place, false, new Rect(230, 520, 120, 80));
             yield return Frames(2);
             Assert.IsTrue(a == null || a.Returning, "one Snap at once (MD-196): the second sends the first back");
@@ -626,10 +646,10 @@ namespace TileStories.Tests
             Assert.AreNotEqual(EdgeSide.None, b.RestSide, "b guided");
             Assert.AreEqual(sideA, b.RestSide, "the same spot, the same edge: the rest comes from the free area's centre, never from the dock a piece left (U-WC2-8b)");
             Assert.Less(Vector2.Distance(b.View.Edge.IconAt, b.SeenRect.center), Mathf.Max(b.SeenRect.width, b.SeenRect.height), "b's phone on b");
-            yield return Shot("WorldPlacing_off_two_b");
+            if (print) yield return Shot("WorldPlacing_off_two_b");
         }
 
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator Prints_ReSnap_FourLooks()
         {
             foreach (var (theme, mode) in Looks)
@@ -670,7 +690,7 @@ namespace TileStories.Tests
             }
         }
 
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator Prints_TheSevenStates_FourLooks()
         {
             foreach (var (theme, mode) in Looks)

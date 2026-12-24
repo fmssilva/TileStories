@@ -156,7 +156,7 @@ namespace TileStories.Tests
             }
         }
 
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator Prints_TheStatesPage_InTheFourLooks()
         {
             foreach (var l in _looks)

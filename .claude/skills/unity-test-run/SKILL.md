@@ -19,7 +19,7 @@ Rules: `40` §3-§4. Paths, lock, restart: §7.
 - Gallery cases: `group_names: ["CardGalleryTests\\..*\\(\"quick_facts"]` (regex over full name + params).
 - CORE: `category_names: ["Core"]`, PlayMode → EditMode.
 - Card review phase: the component's selection (`_Test_Suite_2.md` §3.2: one `test_names` run + one `group_names` run) + `category_names: ["CardSmoke"]` alone.
-- `[Explicit]` doesn't exclude from unfiltered runs; MCP can't exclude a category.
+- `[Explicit]` doesn't exclude from unfiltered runs; MCP can't exclude a category. `category_names` also runs `[Explicit]` tests (Unity matches the fixture's category): a domain's suite = its fixtures in `test_names` (U-TEST-SPEED: Wall by category 898 s, by names 589 s).
 - A group regex `^ns\.(A|B)\.` also runs `[Explicit]` print walks: a baseline and its after-run use the same filter shape; feature runs list `test_names`.
 - Test assemblies: 2 + Live (`Tests/EditMode` → `TileStories.Editor.Tests`, `Tests/PlayMode` → `TileStories.Tests.Runtime`). Architecture guards run in the EditMode half.
 

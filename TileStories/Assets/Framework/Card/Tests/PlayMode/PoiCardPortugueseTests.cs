@@ -1,3 +1,6 @@
+// The Lamp's card in Portuguese: its font draws every letter.
+// The real LivingRoomScene: each non-ASCII letter of a visible text is asked of the font that draws it (a missing glyph shows as an empty box).
+// Print walk: the rich text, the feedback and the poll scrolled to the top and captured to be read.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,10 +16,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // _3.1 step 9-pre: visitor text is real Portuguese now, so the card's own font has to DRAW it. On the REAL LivingRoomScene
-    // the Lamp's card is opened in Portuguese and every letter outside ASCII that any of its visible texts uses is asked of the
-    // font that draws that text -- a letter the font lacks would show as an empty box -- and the blocks a reader meets first
-    // (a rich text, the feedback, the poll) are captured to be read item by item.
     [Category("Card")]
     public class PoiCardPortugueseTests : SearchSceneFixture
     {
@@ -55,8 +54,7 @@ namespace TileStories.Tests
             Debug.Log("[Card] Portuguese letters on the Lamp card: " + new string(seen.ToArray()));
         }
 
-        // The rich text, the feedback and the poll in Portuguese, each scrolled to the top of the stack and captured
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator TheLampInPortuguese_RichTextFeedbackAndPoll_AreCapturedToBeRead()
         {
             Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
@@ -74,7 +72,6 @@ namespace TileStories.Tests
             }
         }
 
-        // Whether the font that draws `element` has a glyph for `c`: true / false, or null when no font could be found
         private static bool? FontDraws(TextElement element, char c)
         {
             var definition = element.resolvedStyle.unityFontDefinition;

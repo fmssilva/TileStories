@@ -1,5 +1,6 @@
-// The guide shows (U-DC9; DC-77, DC-85) on the real LivingRoom scene: panel -> the guide's Mini -> the block lit -> Up back to the chat.
-// The prints test is the round's visual walk (TestEvidence/Guide/udc9_<what>_<format>_<look>.png).
+// The guide shows a block: panel, Mini, lit block, Up (U-DC9).
+// DC-77, DC-85: the panel folds into the Mini, the card scrolls to the block and marks it (a point: the camera corners; a block: the gold bar, U-DC15, DC-221);
+// Up brings the chat back, Stay keeps the panel; U-DC10: the bar slides out and back. Print walk: TestEvidence/Guide/udc9_<what>_<format>_<look>.png.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -18,11 +19,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // - a show action (CardShowActions) runs over the open panel: the panel folds into the guide's Mini at the card's foot ("Showing
-    //   you" + the words said + Up), the card scrolls to the block and marks it (a point: the camera corners' 44 pt frame on it; a
-    //   block: the gold bar at its left, U-DC15, DC-221 -- no ring, no rim)
-    // - the end of the words leaves the Mini; Up opens the conversation again with "Showed you: ..." in it
-    // - Stay leaves the panel open; from the Mini the card rises (the reading jump raises it as the nav says); an unknown block shows nothing
     [Category("AppShell")]
     public class GuideShowSceneTests : SearchSceneFixture
     {
@@ -92,7 +88,6 @@ namespace TileStories.Tests
             return AppActions.Current.Run(key, new ActionContext { Host = "main", From = "the guide", Place = place, Args = args });
         }
 
-        // The show's light is on and the card stands still on it
         private IEnumerator UntilShown()
         {
             for (int i = 0; i < 240 && Card.ShowMark.On == null; i++) yield return null;
@@ -208,8 +203,6 @@ namespace TileStories.Tests
             Assert.IsFalse(Panels.ShowsMini);
         }
 
-        // U-DC10 cleanup: the bar slides out after a show, and its lit Guide item (raised above the bar) goes with it -- never an arc left
-        // over the guide's Mini
         [UnityTest]
         public IEnumerator AfterAShow_TheBarsLitGuideItem_GoesWithTheBar_OnPhoneAndTablet([Values(390, 820)] int width)
         {
@@ -227,15 +220,12 @@ namespace TileStories.Tests
                 Assert.AreNotEqual(Visibility.Hidden, bar.resolvedStyle.visibility, "LY2-09: the bar stays under the Mini");
                 Assert.LessOrEqual(Panels.Floating.worldBound.yMax, bar.worldBound.yMin + 1f, "the Mini stands on top of the bar, never over it");
                 Assert.IsFalse(Sheet.Guide.IsShown && Sheet.Guide.Button.worldBound.Overlaps(Panels.Floating.worldBound), "nor the floating Guide button");
-                // - Up brings the chat back, and the bar with its lit item
                 yield return Tap(Panels.Floating.Up);
                 yield return CardTestInput.EffectsDone();
                 Assert.AreNotEqual(Visibility.Hidden, Sheet.Slots.Bar.Root.resolvedStyle.visibility, "the bar is back when the Mini goes");
                 SelectionEventBus.Clear();
             }
         }
-
-        // ---- the visual walk (prints only; behaviour is the tests above) ----
 
         private static string Look(string style, string mode)
         {
@@ -259,7 +249,7 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator Prints_PanelMiniLitChat_APoorPlace_PhoneAndTablet(
             [Values("premium", "playful")] string style, [Values("light", "dark")] string mode)
         {

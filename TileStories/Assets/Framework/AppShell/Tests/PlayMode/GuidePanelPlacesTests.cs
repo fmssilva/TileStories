@@ -1,5 +1,6 @@
-// The guide's panel in its three places (U-DC8) on the real LivingRoom scene, through real taps: after the card's hero, floating from the
-// button over the card, over the Mini. The prints test is the round's visual walk (TestEvidence/Guide/udc8_<what>_<format>_<look>.png).
+// The guide's panel in its three places, through real taps (U-DC8).
+// On the card after the hero (DC-19, DC-40, DC-44, DC-324, DC-325, DC-283, LY2-36, DC-104, DC-127), floating over the card's foot (DC-20, DC-43),
+// over the Mini (DC-20, DC-45). Print walk: TestEvidence/Guide/udc8_<what>_<format>_<look>.png.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -18,11 +19,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // - on the card (DC-19, DC-40, DC-44): the panel right after the hero, its head (Avatar L + "Tap and I'll show you <place>" + minutes),
-    //   the place's questions; no floating Guide while that head shows; scrolled past it, the Guide floats
-    // - floating (DC-20, DC-43): the floating Guide or the bar's Guide item open the panel over the card's foot, the card staying put; the
-    //   bar's item with the card's panel in view only puts the visitor in the field
-    // - over the Mini (DC-20, DC-45): with no tour the Mini shows the Avatar button; a tap opens the panel over the Mini for its place
     [Category("AppShell")]
     public class GuidePanelPlacesTests : SearchSceneFixture
     {
@@ -119,9 +115,6 @@ namespace TileStories.Tests
             Assert.IsFalse(Sheet.Root.ClassListContains(PoiCardSheetView.PieceOverHeroClass));
         }
 
-        // DC-324, DC-325 (mockups dc-01 / r01 and dc-03 / k01, the run's 390 x 844 phone): the hero follows the stop -- at Half its head
-        // peeks at the half sheet's foot as before, at Full it rests at ~388 pt from the screen's top; scrolled, a change of stop keeps
-        // what the visitor reads where it was (the hero's new height lands at once, the scroll moves with it)
         [UnityTest]
         public IEnumerator OnTheCard_TheHeroFollowsTheStop_TheHeadAt388AtFull_ScrolledTheReadingPlaceStays()
         {
@@ -143,7 +136,6 @@ namespace TileStories.Tests
             Assert.AreEqual(388f, fullHead, 4f, "Full: the head where the mockup has it (DC-324)");
             Assert.IsTrue(Sheet.HeroPieceHeadInView, "...in view");
 
-            // - scrolled at Full, then down to Half: the panel (what is read) stays at the same place in the sheet
             Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, 600f);
             yield return Frames(6);
             float before = panel.worldBound.yMin - Sheet.Root.worldBound.yMin;
@@ -155,7 +147,6 @@ namespace TileStories.Tests
             Assert.AreEqual(before, panel.worldBound.yMin - Sheet.Root.worldBound.yMin, 1f, "the reading place stays: the scroll moved with the hero");
         }
 
-        // DC-283, LY2-36: the rest panel's questions stand whole -- the first, then the shortest that fit; a hidden one would not have fitted
         [UnityTest]
         public IEnumerator OnTheCard_TheRestPanelShowsWholeQuestions_TheFirstThenTheShortestThatFit()
         {
@@ -290,8 +281,6 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, guide.resolvedStyle.display, "1.x The guide's button with no tour: Hidden");
         }
 
-        // - DC-104: the ask bar's line never cut: where the long one does not fit its words' own box, the short one, in every place
-        // - DC-127: a place with no visit to show invites a question instead of "Tap and I'll show you ..."
         [UnityTest]
         public IEnumerator TheAskLine_ShortWhereTheLongDoesNotFit_APoorPlaceInvitesAQuestion([Values("premium", "playful")] string style)
         {
@@ -324,8 +313,6 @@ namespace TileStories.Tests
             StringAssert.Contains(AppWords.Get("ask_cta_line").Replace("{place}", painting), Panels.OnCard.Line.text, "a toured place keeps its line");
         }
 
-        // ---- the visual walk (prints only; behaviour is the tests above) ----
-
         private static string Look(string style, string mode)
         {
             var service = AppProfileHost.Service;
@@ -355,7 +342,7 @@ namespace TileStories.Tests
             yield return Frames(3);
         }
 
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator Prints_ThreePlaces_APoorPlace_PhoneAndTablet(
             [Values("premium", "playful")] string style, [Values("light", "dark")] string mode)
         {
@@ -400,8 +387,7 @@ namespace TileStories.Tests
             }
         }
 
-        // The options and the tour, phone, Premium light: after the hero, ink, no field, a tour running
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator Prints_TheOptions_AndATourRunning()
         {
             Look("premium", "light");

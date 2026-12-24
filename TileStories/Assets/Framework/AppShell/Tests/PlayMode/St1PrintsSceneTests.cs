@@ -168,7 +168,7 @@ namespace TileStories.Tests
             }
         }
 
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator TheMainScreenSheets_Search_ArPanel_GuidePanel_Settings(
             [Values("premium", "playful")] string style, [Values("light", "dark")] string mode)
         {

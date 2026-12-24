@@ -1,0 +1,17 @@
+U-TEST-SPEED · Wall PlayMode suite (the 39 fixtures of category "Wall"), Unity up since 23 Dez 15:05, Unity behind both runs
+
+Run A  category_names ["Wall"], after the change        898 s  275 run  260 pass 15 fail   wall_after.xml
+Run B  test_names = the same 39 fixtures, after          589 s  265 run  252 pass 13 fail   wall_after_bynames.xml (10 Explicit skipped)
+
+Finding: Unity's category filter matches a test by its fixture's category too (CategoryFilterExtended + GetAllCategoriesFromTest),
+so [Explicit] tests RUN in a category run: run A still spent 294 s on print walks (178 s the 7 made Explicit here, 116 s the 3 that were already Explicit).
+[Explicit] skips them only in runs by test_names (fixture names) - run B: 0 Explicit ran.
+
+Before (by fixture names, base f5582c7), estimated from these runs, not re-run (no checkout with Unity open):
+  run B 589 s + the 7 now-Explicit Wall print walks as timed in run A 178 s - the 2 split tests 5 s (their checks ran inside the print walks) = 762 s
+Saved by name: ~173 s (2.9 min) per Wall PlayMode run. Saved by category: 0 (run A).
+
+Pass count, by name: before 252 + 7 print walks (6 passed in run A, Prints_AzuBesideABottomBlock failed its precondition) ; after 252 incl. the 2 split tests
+  (TwoOffScreen_... passes; TowardTheBottom_BesideAzu_... fails the same "precondition: Azu on the screen" its print walk failed in run A).
+The 13 failures of run B are the same tests in run A, none in a file this round changed beyond its attribute lines; run A's 2 more: Prints_AzuBesideABottomBlock
+(above) and OnTapSceneTests.TheView_PremiumPanelAndPlayfulBunch_... (passed in run B: flaky).

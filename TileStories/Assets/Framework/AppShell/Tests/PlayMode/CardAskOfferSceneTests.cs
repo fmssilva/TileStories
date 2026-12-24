@@ -1,6 +1,6 @@
-// The Guide button's question (U-DC10; DC-22, DC-48, DC-72) on the real LivingRoom scene: the bubble over the floating Guide button, its
-// chip into the panel's field, Not now, the fold, and the gates. The prints test is the round's visual walk
-// (TestEvidence/Guide/udc10_<what>_<format>_<look>.png).
+// The Guide button's question on the real LivingRoom scene (U-DC10).
+// DC-22, DC-48, DC-72: the bubble over the floating Guide button, its chip into the panel's field, Not now, the fold, the gates;
+// the visit's first minutes hold the offer, the panel scrolled out floats the Guide. Print walk: TestEvidence/Guide/udc10_<what>_<format>_<look>.png.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -79,7 +79,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.IsOpen && Sheet.Stop == stop && Card.ShownPoiId == place, "precondition: " + place + "'s card at " + stop);
         }
 
-        // The card opens in the visit's first minutes (no offer while it settles), then the visit is past them with the pace new
         private IEnumerator OpenQuiet(string place, SheetStopRule.Stop stop)
         {
             _visitS = 30;
@@ -88,7 +87,6 @@ namespace TileStories.Tests
             _visitS = 400;
         }
 
-        // The guide's panel on the card scrolls out of view: the Guide button floats (CardFlowRule.GuideFloats)
         private IEnumerator PastTheHead()
         {
             Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, 900f);
@@ -194,8 +192,6 @@ namespace TileStories.Tests
             Assert.IsNull(Offer.Bubble, "the panel opened by the visitor takes the place");
         }
 
-        // ---- the visual walk (prints only; behaviour is the tests above) ----
-
         private static string Look(string style, string mode)
         {
             var service = AppProfileHost.Service;
@@ -218,7 +214,7 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator Prints_TheOffer_OverTheButtonAndOverTheBar_PhoneAndTablet(
             [Values("premium", "playful")] string style, [Values("light", "dark")] string mode)
         {

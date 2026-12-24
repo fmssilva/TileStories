@@ -947,7 +947,7 @@ class RoundContextTune(LevelsCase):
     def test_the_rules_block_matches_what_round_check_and_comments_check_do(self):
         import round_check
         import comments_check
-        runs = {"paths", "links", "comments_check", "img", "test"} | set(round_check.FAST_CHECKS)
+        runs = {"paths", "links", "comments_check", "img", "test", "baseline"} | set(round_check.FAST_CHECKS)
         self.assertLessEqual({r[0] for r in round_check.TOUCHED_RULES}, runs)
         self.assertEqual({c for c, _ in round_check.touched_rules("tools/*")}, {"paths", "img", "test"})
         code = {c for c, _ in round_check.touched_rules("TileStories/Assets/Framework/Media/*")}

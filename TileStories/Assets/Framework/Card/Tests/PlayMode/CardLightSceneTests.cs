@@ -449,7 +449,7 @@ namespace TileStories.Tests
             Assert.Less(swings[CardOptions.ModeDark].Max, swings[CardOptions.ModeLight].Max, "dark keeps its quieter light (" + report[1] + ")");
         }
 
-        [UnityTest]
+        [UnityTest, Explicit("print walk")]
         public IEnumerator Evidence_FrameSequences()
         {
             yield return OpenFull("lamp");
