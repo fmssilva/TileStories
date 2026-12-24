@@ -19,10 +19,12 @@ Out: the gallery arrangement (8f2), piece size (8f2), helpers.
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | Panorama prints: markers under floating pieces head-on and at 45°, snapped piece over its markers, pushed-back piece under them; 4 looks + flat wall | img: TestEvidence/rounds/U-WC2-DEPTH/depth.jpg | as A1.png | open: missing TestEvidence/rounds/U-WC2-DEPTH/depth.jpg |
+| 1 | design | Panorama prints: markers under floating pieces head-on and at 45°, snapped piece over its markers, pushed-back piece under them; 4 looks + flat wall | img: TestEvidence/rounds/U-WC2-DEPTH/depth.jpg | as A1.png | open: older than the code: TestEvidence/rounds/U-WC2-DEPTH/depth.jpg |
 | 2 | code | order from distance; bands only for the exceptions | test: WorldDepthGuardTests | green | open: no results newer than the code in TestEvidence/rounds/U-WC2-DEPTH |
 | 3 | code | real scene: draw order follows depth from two angles | test: DrawOrderFollowsDepth | green | open: no results newer than the code in TestEvidence/rounds/U-WC2-DEPTH |
 | 4 | editor | Marker class «In front of the wall» (5 cm) + read-only «World layers» on 1.2.8 | test: WorldDepthGuardTests | rows present, one owner | open: no results newer than the code in TestEvidence/rounds/U-WC2-DEPTH |
 | 5 | data | the marker lift is a class value with a 5 cm default; nothing per wall needed | n/a: default in the class row, no wall data | n/a: default in the class row, no wall data | done |
 | 6 | settings | n/a: no visitor choice | n/a: no visitor choice | n/a: no visitor choice | done |
 | 7 | navigation | n/a: same page state | n/a: same page state | n/a: same page state | done |
+
+Baseline: kept TileStories/Assets/Framework/Wall/Runtime/Panel/World/WorldPiece.cs — `--ts-touch-target` is the kit-wide token; its rename is round U-KIT-TOUCH-TOKEN (`app-tab/_todo.md`)
