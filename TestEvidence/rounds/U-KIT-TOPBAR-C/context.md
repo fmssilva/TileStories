@@ -1,10 +1,10 @@
 # Context: U-KIT-TOPBAR-C (generated: `python tools/ctx.py --round U-KIT-TOPBAR-C`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Editor/Design": "e0ad8ca417d9", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "5179c17853d3", "card:kit parts": "d5f955751a91", "pack": "bab5a99b2d82", "proj_guides/domains/app-tab/_app-tab.md#all": "5c1d065bff25"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Editor/Design": "e0ad8ca417d9", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "5179c17853d3", "card:kit parts": "d5f955751a91", "pack": "cb2bacaf5d9c", "proj_guides/domains/app-tab/_app-tab.md#all": "5c1d065bff25"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: none named with a section.
 - Owners named: 3; names that resolve to nothing: 0.
-- Bytes per card: L0 4557, rules 1771, L1 TestKit 1787, kit 4055, app-tab rules 8110, code:Framework/Services/Runtime/Ui 1663, code:Framework/Services/Editor/Design 999, kit parts 579, kit parts in Paths 2786
+- Bytes per card: L0 4557, rules 1771, L1 TestKit 1787, kit 4055, app-tab rules 8110, code:Framework/Services/Runtime/Ui 1663, code:Framework/Services/Editor/Design 999, kit parts 579, kit parts in Paths 2788
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -246,7 +246,7 @@ the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
 
 # L2 design: kit parts the Paths files use (88, most used first; reuse them, never copy)
 
-- TsIcons, TsText, TsIconButton, TsNavBar, TsDivider, TsButton, TsSurface, TsIcon, TsPanelBar, TsChevron, TsField, TsPanel, TsSheet, TsTimeline, TsListRow, TsSegmented, TsTap, TsChip, TsProgress, TsAvatarButton, TsStatusDot, TsVolume, TsHalo, TsNotice (+64 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIcons, TsText, TsIconButton, TsNavBar, TsDivider, TsButton, TsSurface, TsIcon, TsPanelBar, TsChevron, TsField, TsPanel, TsSheet, TsTimeline, SubRowView, TsListRow, TsSegmented, TsTap, TsChip, TsProgress, TsAvatarButton, TsStatusDot, TsVolume, TsHalo (+64 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
 - The kit's icons by function: drawing, family, state pair, frames, mood.
 - options: -
@@ -280,4 +280,4 @@ the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
 - options: Function; Bold; Filled
 - demo pages: Icons, MediaControls, Pages, Sheet
 
-- Total 27250 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 3479, nothing cut; biggest cards: app-tab rules 8110, L0 4557, kit 4055
+- Total 27252 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 3481, nothing cut; biggest cards: app-tab rules 8110, L0 4557, kit 4055
