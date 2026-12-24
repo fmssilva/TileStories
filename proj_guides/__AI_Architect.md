@@ -7,6 +7,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 ## 0. Talking to the developer
 - Plain chat, never a form or alarm.
 - Clean: each fact once; short progress lines; only what's new. Files to read → SendUserFile.
+- Report a round once, at its close (no «launching / planned / built» chain). No caps on questions or decisions — his or a study's: concise, never repeated, but complete (24 Dez).
 - Never idle: take the recommendation, state it once under "Decidi", keep working; if a branch truly waits on him, start the next branch that is safe and planned in the 6 dimensions. Only destructive acts wait (`00` §3).
 - **Questions** ("Para quando puderes"): the feature in plain words → decision → options + consequences → recommendation. Never relay a worker's question verbatim. Ask next rounds' questions early.
 - Visual decision → show a print first.
