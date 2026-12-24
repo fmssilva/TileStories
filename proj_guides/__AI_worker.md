@@ -80,3 +80,5 @@ You build one round, ordered by `proj_guides/rounds/<id>.md`. The developer neve
 
 ## 8. Report
 Skill `round-close`: first line `Round: <id>`, at most 40 lines.
+
+- **Cópias temporárias do projeto** (git archive, worktree, build do Lab em caminho curto): só em `C:/Users/franc/AppData/Local/Temp/ts_<ronda>`, nunca na raiz de `C:`; apaga-as no fim da ronda e diz no relatório que o fizeste.

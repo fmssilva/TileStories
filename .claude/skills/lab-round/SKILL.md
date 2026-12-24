@@ -37,7 +37,7 @@ description: A TileStories Lab round (HTML prototype, proj_guides/_4.2_TileStori
 ## 3. Test tiers
 - **Feature (~5-15 min), every round:** own test files + mutation, the touched tab's self-test (`tests/runtest8.ps1 -tabs <tab>`), ≤ 1-2 named files for a changed shared function. Never "every module you change".
 - **Core every 4-5 rounds, full every 12-15,** only when the Architect orders them, only when essential. Shared-code rounds still close on Feature; their core run is pulled forward.
-- Core/full run on a worktree of the merged HEAD beside the next round (Lab only; Unity never; never beside a builder's tests or captures); worktree at a short path (`C:/Users/franc/wtf_<date>`: 260-char limit); remove it: stop its processes, `rm -rf`, `git worktree prune`. Reds → items of the running round.
+- Core/full run on a worktree of the merged HEAD beside the next round (Lab only; Unity never; never beside a builder's tests or captures); worktree at a short path (`C:/Users/franc/AppData/Local/Temp/ts_wtf_<date>`: 260-char limit; never the root of C:); remove it: stop its processes, `rm -rf`, `git worktree prune`. Reds → items of the running round.
 - **Limits:** 10-min limit per file; walks `-minutes 10`; check CPU/memory first; one heavy run; reds rerun alone, never a 2nd full. A walk far slower than last time = a leak.
 - Full skips `*_live`. Most long-tier reds = stale checks after renames → next round.
 - Local: `node run_tests.js [--core] [--only=a,b]`; server `tools/serve.py` (port 8642); `python -m pip` (3.13).
