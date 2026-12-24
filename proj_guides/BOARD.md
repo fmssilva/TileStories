@@ -6,7 +6,7 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 **Ramos, por ordem (um no Unity de cada vez; se um parar à espera dele, passa ao seguinte):**
 1. **Barra de topo (kit):** U-KIT-TOPBAR-C ✓ (80d9820) → 🔔 curva da barra em páginas que rolam (rec. C, página de revisão 3d) → U-KIT-DOCKHEAD (rec. C) → U-CL-CARD-2 (cabeça do cartão + doca + ícones do Cartão; texto de ajuda «Glass» desatualizado em `POIEditorToolWindow.DetailCardHelp.cs:54-58`).
 2. **Ferramentas:** U-UNITY-UNFOCUS ✓ (a987fcb; ele confirma na próxima ronda com testes se o Unity ficou atrás).
-3. **Helpers + camadas do mundo:** U-KIT-HELPERS-1 (L; escolhas feitas, `app-tab/_app-tab.md`) → U-WORLD-LAYERS-1 (M; §20h do contentor).
+3. **Helpers + camadas do mundo:** U-KIT-HELPERS-1 ✓ (29b0cbc; 🔔 pico do brilho da borda 0,25/0,35/0,5 na página de revisão; luz da borda do Toward → HELPERS-2) → U-WORLD-LAYERS-1 (M; §20h do contentor).
 4. **Contentor no mundo:** U-WC2-8f2 (parede de quadros, moldura por peça, §20g/§20i) → U-KIT-HELPERS-2 → 8i (boneco 3D) → 8d → 8e → U-WC2-6 (3 pontos no Editor) → U-WC2-6b → U-WC2-7 (pele) → clientes (§19b).
 5. **Kit, resto:** U-ICONS-DEMO (S) · U-KIT-ITEM (painéis do item, `media/_media.md` §6) · U-SET2 (linhas do Editor das Definições) · U-THEME-RENAME (tokens mortos, incl. `--ts-topbar-gradient-ramp`, knee, knee-alpha, veil, alpha; `--ts-page-ground` translúcido) · U-HEALTH (vermelhos antigos: LiveSync `standing.*`, On tap instável, ComponentKitViewTests).
 **À espera dele:** prints finais da barra de topo (vêm da TOPBAR-C); sala de teste (marcadores do meio da sala à frente das peças, rec. aceitar); ícone de mover (reenviar o desenho, se o quiser igual).
@@ -86,6 +86,7 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 
 ### 10.9 Pontas soltas
 - Vivem no `_todo.md` de cada domínio (`proj_guides/domains/<d>/_todo.md`; transversais: `domains/_todo_geral.md`). Leio o do domínio antes de planear a ronda dele.
+- **Vermelho do Azu (24 Dez, visto na U-KIT-HELPERS-1, não causado por ela):** `AzuOnWallSceneTests` Playful «comet gone» falha às vezes: o Azu chegou (Beside, parado) mas ficam 16 pontos do rasto depois de TrailFadeS + 0,1 s → o rasto deixa de esvair ao chegar, ou o relógio do esvair recomeça (`AzuWorldView.cs:89-91`). A mensagem do teste já diz o estado → U-HEALTH (parte Azu).
 - **Vermelho do LiveSync (24 Dez, visto na U-ICONS-PLAYFUL-B):** `LiveSyncFieldMatrixTests` `standing.*` falha desde a U-WC2-5 (f543671): as linhas novas «Standing» não têm linha nem razão de exclusão na matriz → U-HEALTH.
 - **Vermelhos da Parede (24 Dez, U-TEST-SPEED, não provados antigos):** TimeControl ×4, WallPanel ×2, WorldPlacing drag/tap/carry ×3 (sozinhos 18/18 verdes: dependem da ordem da corrida grande), WallArSession, EffectDirector, WorldPrint Back, TowardTheBottom_BesideAzu → U-HEALTH.
 - **Escolhas dele 23 Dez (noite), nos planos (`app-tab/_app-tab.md`):** barra de topo = linha A → U-KIT-TOPBAR fase B pronta; separadores: 5 níveis, sem regra de níveis → U-KIT-SEP-1 pronta; ícones: P7-P10 + «move» = o desenho dele + «Use icon colour» (Premium não, Playful sim) + traço mais fino no Premium (folha na U-ICONS-PRINTS).
