@@ -1,10 +1,10 @@
 # Context: U-KIT-HELPERS-1 (generated: `python tools/ctx.py --round U-KIT-HELPERS-1`; never edit by hand)
-<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-HELPERS/study.md#7": "7ab73a4b4dc2", "card:code:TileStories/Assets/Framework/Services/Editor/Design": "e0ad8ca417d9", "card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes": "f96c0004d572", "card:code:TileStories/Assets/Framework/Services/Runtime/Rules": "2100674e52a5", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "5179c17853d3", "card:kit parts": "0a7e4b2c5e74", "pack": "9fa6d55ee488", "proj_guides/domains/app-tab/_app-tab.md#all": "9e4db9067a47", "proj_guides/domains/world-container/_world-container.md#17": "8a555e94a7a3", "proj_guides/domains/world-container/_world-container.md#20": "a9c1a5094a44"} -->
+<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-HELPERS/study.md#7": "7ab73a4b4dc2", "card:code:TileStories/Assets/Framework/Services/Editor/Design": "b816b051ed2e", "card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes": "f96c0004d572", "card:code:TileStories/Assets/Framework/Services/Runtime/Rules": "d1300574565e", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "ea50a91c9c28", "card:kit parts": "6e8ea2978701", "pack": "70bad8398c77", "proj_guides/domains/app-tab/_app-tab.md#all": "9e4db9067a47", "proj_guides/domains/world-container/_world-container.md#17": "8a555e94a7a3", "proj_guides/domains/world-container/_world-container.md#20": "a9c1a5094a44"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: TestEvidence/rounds/U-KIT-HELPERS/study.md S7; proj_guides/domains/world-container/_world-container.md S20; proj_guides/domains/world-container/_world-container.md S17.
 - Owners named: 2; names that resolve to nothing: 0.
-- Bytes per card: L0 4557, rules 1771, L1 Wall 6473, L1 TestKit 1787, kit 4063, app-tab rules 8970, code:Framework/Services/Runtime/Ui 1663, code:Framework/Services/Runtime/Rules 2193, code:Framework/Services/Editor/Design 999, code:Framework/Services/Runtime/Resources/TileStories/Themes 195, kit parts 527, kit parts in Paths 2592, test fixtures 1594
+- Bytes per card: L0 4599, rules 1771, L1 Wall 6473, L1 TestKit 1787, kit 4045, app-tab rules 8970, code:Framework/Services/Runtime/Ui 1663, code:Framework/Services/Runtime/Rules 2371, code:Framework/Services/Editor/Design 1087, code:Framework/Services/Runtime/Resources/TileStories/Themes 195, kit parts 441, kit parts in Paths 2787, test fixtures 1594
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -21,11 +21,11 @@
 - Media (182; Media L7) the media of a place and of the wall: the record (picture, video, audio, 3D, 360, animation), the place's...
 - PoiEditor (253; Editor) the POI Editor: the Editor assembly's home
 - Routes (0; no asm) routes, My list and suggestions (M10): today only its interface words
-- Services (576; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
+- Services (587; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
-- TestKit (83; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
-- Wall (334; Wall L4) the painted wall in AR: config, session, tracking, markers, selection
+- TestKit (85; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
+- Wall (335; Wall L4) the painted wall in AR: config, session, tracking, markers, selection
 - WallTime (79; WallTime L5) the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState, the time control, the...
 - Apps/: LivingRoom the only wall with real content; the dev... . Panorama the printed Panorama dev wall (PW1, _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md): three...
 
@@ -46,7 +46,7 @@
 - a page = an L5 skeleton + the largest parts + data; only L1-L2 hold look values (tokens); a missing part goes into the kit first
 
 ## data families (ids `data:<family>`; one JSON a document under `Apps/<Wall>/Data/`; [owner])
-- app.design=app/design.json [Services] . app.feedback=app/feedback.json [Feedback] . app.icons=app/icons.json [Services] . app.media=app/media.json [Media] . app.on-tap=app/on-tap.json [Wall] . app.policy=app/policy.json [Services] . app.profiles=app/profiles.json [Services] . app.screens=app/screens.json [AppShell] . app.world=app/world.json [Wall] . card=card.json [Wall] . card-library=card-library.json [Wall] . eras=eras.json [WallTime] . feedback=feedback.json [Feedback] . geo=geo.json [Geo] . guide=guide.json [Wall] . markers=markers.json [Wall] . media-kit=media-kit.json [Media] . place=places/<id>.json [Wall] . terms=terms.json [Wall] . time=time.json [WallTime] . wall=wall.json [Wall] . wall-life=wall-life.json [Wall] . words=words/card.json [Wall] . world=world.json [Wall]
+- app.design=app/design.json [Services] . app.feedback=app/feedback.json [Feedback] . app.helpers=app/helpers.json [Services] . app.icons=app/icons.json [Services] . app.media=app/media.json [Media] . app.on-tap=app/on-tap.json [Wall] . app.policy=app/policy.json [Services] . app.profiles=app/profiles.json [Services] . app.screens=app/screens.json [AppShell] . app.world=app/world.json [Wall] . card=card.json [Wall] . card-library=card-library.json [Wall] . eras=eras.json [WallTime] . feedback=feedback.json [Feedback] . geo=geo.json [Geo] . guide=guide.json [Wall] . markers=markers.json [Wall] . media-kit=media-kit.json [Media] . place=places/<id>.json [Wall] . terms=terms.json [Wall] . time=time.json [WallTime] . wall=wall.json [Wall] . wall-life=wall-life.json [Wall] . words=words/card.json [Wall] . world=world.json [Wall]
 
 ## settings (ids `set:<key>`; the registry)
 - 1 Look and reading [Services]
@@ -97,9 +97,9 @@ the painted wall in AR: config, session, tracking, markers, selection
 - Runtime/WallData/ (7) the wall's data files in memory (`_6.3_M1_Data_Kit` steps 1-2): pure
 - Runtime/WallLife/ (2) Wall Life: the effect director (EffectDirector) and its player over the rules
 - Runtime/Words/ (0) the domain's interface words, written by the words importer
-- Tests/ (133) the wall's tests
+- Tests/ (134) the wall's tests
 - Tests/EditMode/ (90) EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, the LivingRoom scene wiring
-- Tests/PlayMode/ (43) PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
+- Tests/PlayMode/ (44) PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
 
 ## editor nodes it owns (`ed:<number>`)
 - 1.2.8 In the world (29 rows, decided): every piece placed on the wall: the general rules, the classes, guiding to its...
@@ -147,8 +147,8 @@ the painted wall in AR: config, session, tracking, markers, selection
 the test assemblies' homes: shared fixtures and the architecture guards
 
 ## code folders (.cs files; line = what it holds, what does not go there; ids `code:TestKit/<folder>`)
-- EditMode/ (63) assembly TileStories.Editor.Tests: the shared EditMode fixtures and the source-scanning guards
-- EditMode/Guards/ (34) the architecture and kit-use guards over the whole project (domain shape, composition root, kit use, skins) and their allowances. Not a domain's own tests (its Tests/ folder)
+- EditMode/ (65) assembly TileStories.Editor.Tests: the shared EditMode fixtures and the source-scanning guards
+- EditMode/Guards/ (36) the architecture and kit-use guards over the whole project (domain shape, composition root, kit use, skins) and their allowances. Not a domain's own tests (its Tests/ folder)
 - PlayMode/ (20) assembly TileStories.Tests.Runtime: the shared PlayMode fixtures (TestPaths, TestEvidence, FixedFrameForTheRun, ReferenceCard)
 
 ## editor nodes it owns (`ed:<number>`)
@@ -171,7 +171,7 @@ the test assemblies' homes: shared fixtures and the architecture guards
 - TsScrollPage -- The scroll page: a page body that scrolls inside...
 ## L4 components (48)
 - DownloadsView -- Settings' Downloads area: the visit pack's size, state and...
-- EdgeIndicatorView -- The screen's edge a line leaves by (EdgeIndicatorView; the...
+- EdgeIndicatorView -- The screen's edge a line leaves by, drawn for...
 - FullBalloonView -- The App tab's Full balloon: a balloon, its line...
 - PathLineView -- The app's path line under a page title, from...
 - PathListView -- "Path history": the path's pages in a glass panel.
@@ -201,7 +201,7 @@ the test assemblies' homes: shared fixtures and the architecture guards
 - TsMediaGrid -- The media grid (U-CL C7): rows of TsMediaTile, a...
 - TsMediaTile -- The media tile: one picture tile for every grid...
 - TsMini -- The Mini: the card's small sheet at the screen's...
-- TsMiniPlan -- A 360's mini-plan (MD-14, 472; kit since U-CL-PROP-MEDIA, G-P):...
+- TsMiniPlan -- A 360's mini-plan: compass tile, ring, view cone, viewer's...
 - TsNavBar -- The Navigation bar: one painted bar of items, one...
 - TsNotice -- A system notice or toast: the app speaking about...
 - TsOpenRow -- The Open Row: a preview's last line that opens...
@@ -271,12 +271,12 @@ the test assemblies' homes: shared fixtures and the architecture guards
 - **Desfazer / refazer** (21 Dez): so onde se edita: no runtime, as paginas que criam (Compose e afins), com um padrao partilhado do kit; no Editor offline, o do Editor (`DocumentHistory`). Nunca nas paginas de ver.
 - Codigo das pecas: `Framework/Services/Runtime/Ui/Components/`. Valores: `Theme.default.asset`. O Editor passa a 1.2.1 a 1.2.10 pela ordem dos niveis (AT-270); os numeros aqui ja sao os novos.
 
-# L2 code: Framework/Services/Runtime/Ui/ (182 .cs; TileStories.Services.Ui)
+# L2 code: Framework/Services/Runtime/Ui/ (184 .cs; TileStories.Services.Ui)
 assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI shared by every domain, the theme and the panel kit
 
 - Actions/ (3) the app's one action registry and the item list every host holds (design system kit)
 - AssemblyInfo.cs -- The test assemblies read the shared UI's internal seams, as they read...
-- Components/ (135) the component kit: one view per component, one USS per family, tokens only
+- Components/ (137) the component kit: one view per component, one USS per family, tokens only
 - Cues/ (1) UiCueService: the six UI cues' sounds and haptics, the visitor's two switches
 - Effects/ (6) the effects' player: UiEffectDriver, EffectHandle, the UiEffects facade
 - Frames/ (0) Playful's 34 hand-drawn 9-slice frames (the Lab's SVGs as PNG, 200 px per unit)
@@ -288,7 +288,7 @@ assembly TileStories.Services.Ui (L2, namespace TileStories.Services): the UI sh
 - Show/ (2) the app's one show-target registry and its node. Not the address type (Runtime/Show) nor a domain's resolver (its own Show/ folder)
 - Theme/ (15) the theme: ThemeAsset, ThemeController, the generated USS and the .tss every panel loads
 
-# L2 code: Framework/Services/Runtime/Rules/ (56 .cs; TileStories.Services)
+# L2 code: Framework/Services/Runtime/Rules/ (57 .cs; TileStories.Services)
 pure Services rules, one sub-folder per feature
 
 - Consent/ (2) pure rules of consent and metrics: when consent is due, the gate, the one event schema. No storage, no network
@@ -296,6 +296,7 @@ pure Services rules, one sub-folder per feature
 - Device/ (1) the phone's tier rule: the hint, the warm-up's median, High's headroom, the thermal drop, each tier's loops, showcase and form
 - Effects/ (13) pure rules: the effects' kinds and forms; the Effects library's roles and curves
 - Gestures/ (1) pure rules: every gesture on every media surface and what it does, one table (GestureMap; the Editor lists it read only)
+- Helpers/ (1) pure rule: the helpers' light run, Calm's one run, Reduced's still form, the run length (HelperLookRule). Not the parts that draw it (Ui/Components/Helpers, Edge)
 - Icons/ (1) pure rules of the icons that the data and the kit both read: the "Use icon colour" defaults. Drawing and colour stay in Ui/Components/Icons
 - Motion/ (3) pure rules: Reduce Motion and Calm, what each motion kind does (M2 kit)
 - Network/ (2) the network rule (the notice's banner, mark, Back online) and the offline forms registry each domain registers into
@@ -311,7 +312,7 @@ pure Services rules, one sub-folder per feature
 - Voice/ (4) pure rules of a rendered voice line: its key, its record, the reading head, the voice level. No playback
 - Words/ (9) pure word rules: the visitor language resolve, a word cell, packs, formats, the word CSV and its importer (M2 kit words part)
 
-# L2 code: Framework/Services/Editor/Design/ (10 .cs; TileStories.Editor)
+# L2 code: Framework/Services/Editor/Design/ (11 .cs; TileStories.Editor)
 the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
 
 - BarRows.cs -- App > 1.2.5 Level 4: Components > Bars and rows (KIT-U4A).
@@ -320,10 +321,11 @@ the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
 - EffectRoleRows.cs -- App > 1.2.7 Effects and motion > Effect defaults (U-FX3, AT-07): the...
 - ElementRows.cs -- App > 1.2.4 Level 3: the Icons part, then the Buttons.
 - GlassRows.cs -- The old panels' glass rows of App > 1.2.2 Level 1 ....
+- HelperRows.cs -- App > 1.2.5 Level 4: Components > Helpers (U-KIT-HELPERS-1).
 - LineRows.cs -- App > 1.2.3 Lines and light, and its Separators group.
 - MessageRows.cs -- App > 1.2.5 Level 4 . Components > Messages and Guide (U-CL...
 - POIEditorToolWindow.DesignSystem.cs -- The design system's hand parts: 1.2.1 Base's token table, 1.3.1 Actions (with...
-- SurfaceRows.cs -- App > 1.2.2 Level 1 . Surfaces (U-CL KIT-U1, AT-263/265; one glass...
+- SurfaceRows.cs -- App > 1.2.2 Surfaces: glass opacity, inverse tone, blur, saturation per look.
 
 # L2 code: Framework/Services/Runtime/Resources/TileStories/Themes/ (0 .cs; TileStories.Services)
 Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes/Theme.default)
@@ -332,9 +334,9 @@ Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes
 # L2 design: the pack's kit parts (kit.md rows)
 
 - TsMiniPlan: file ``Ui/Components/Media/TsMiniPlan.cs`` . block .ts-mini-plan
-- A 360's mini-plan (MD-14, 472; kit since U-CL-PROP-MEDIA, G-P): a compass tile, north up, its ring, view cone and viewer's dot painted from the theme's ...
+- A 360's mini-plan: compass tile, ring, view cone, viewer's dot.
 - options: -
-- demo pages: -
+- demo pages: Helpers
 - TsShowFrame: file ``Ui/Components/Show/TsShowFrame.cs`` . block .ts-show-frame
 - The App tab's "Show frame": camera corners round what is shown.
 - options: Look; Looks: show, scan, target
@@ -342,7 +344,7 @@ Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes
 
 # L2 design: kit parts the Paths files use (89, most used first; reuse them, never copy)
 
-- TsIcons, TsText, TsIconButton, TsNavBar, TsTopBar, TsDivider, TsButton, TsIcon, TsSurface, TsPanelBar, TsChevron, TsPanel, TsHalo, TsField, TsSheet, TsListRow, TsTimeline, TsScreen, TsSegmented, TsTap, TsChip, EdgeIndicatorView, SubRowView, TsProgress (+65 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIcons, TsText, TsIconButton, TsNavBar, TsTopBar, TsDivider, TsButton, TsSurface, TsIcon, TsPanelBar, TsChevron, TsPanel, TsHalo, EdgeIndicatorView, TsField, TsSheet, TsListRow, TsTimeline, TsScreen, TsSegmented, TsTap, TsChip, SubRowView, TsProgress (+65 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
 - The kit's icons by function: drawing, family, state pair, frames, mood.
 - options: -
@@ -350,7 +352,7 @@ Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes
 - TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
 - A line of words in one type role, on its size token.
 - options: Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ...
-- demo pages: Effects, Icons, Level4, Levels, Marks
+- demo pages: Effects, Helpers, Icons, Level4, Levels
 - TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
 - The Icon button: the kit's disc in a 48 pt target.
 - options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
@@ -371,10 +373,10 @@ Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes
 - The Button: main, tonal, glass, outline, text, soft, positive or CTA.
 - options: Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m
 - demo pages: Icons, Levels, Pages, Templates, V11Page
-- TsIcon: file ``Ui/Components/Icons/TsIcon.cs`` . block -
-- One UI line icon, drawn with Painter2D at the look's icon stroke.
-- options: Function; Bold; Filled
-- demo pages: Icons, MediaControls, Pages, Sheet
+- TsSurface: file ``Ui/Components/Surfaces/TsSurface.cs`` . block .ts-surface
+- TsSurface: the App tab's surfaces.
+- options: Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ...
+- demo pages: Levels, Pages, Separators, V11Page, V12Page
 
 # L2 test fixtures of Wall, TestKit: print harnesses and helpers (reuse them, never copy)
 
@@ -386,4 +388,4 @@ Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes
 - PanoramaFixture.cs (Wall/Tests/EditMode) -- The Panorama dev wall (proj_guides/_6.5_Panorama_Dev_Wall: wall.json, zones/*.json, places/*.json) and the panel's facts (_6.0 section 9: about; members: Plane, Units, Sections, Faces, Face, Places, PlaceOrder, PacoOutline
 - WorldSceneStage.cs (Wall/Tests/PlayMode) -- The flat-wall stage for the world container's scene tests and prints; members: Flat, Drag, Fingers, Turn, Hold, Touches, Calm, DoubleTap
 
-- Total 39024 bytes (budget 28771: one section 22000, each more 2500, + the rules block): WARNING over budget by 10253, nothing cut; biggest cards: app-tab rules 8970, L1 Wall 6473, L0 4557
+- Total 39424 bytes (budget 28771: one section 22000, each more 2500, + the rules block): WARNING over budget by 10653, nothing cut; biggest cards: app-tab rules 8970, L1 Wall 6473, L0 4599

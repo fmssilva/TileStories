@@ -95,6 +95,7 @@ TileStories/Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryScene
 TileStories/Assets/Framework/Services/Dev/ComponentGallery/Backdrop.jpg	the gallery's wall picture (the Lab's lisbon_1755 draft) under Start and the consent panel
 TileStories/Assets/Framework/Services/Runtime/Rules/Scope	pure rules: the scope's cells, dimensions and declared fields (M2 kit)
 TileStories/Assets/Framework/Services/Runtime/Rules/Motion	pure rules: Reduce Motion and Calm, what each motion kind does (M2 kit)
+TileStories/Assets/Framework/Services/Runtime/Rules/Helpers	pure rule: the helpers' light run, Calm's one run, Reduced's still form, the run length (HelperLookRule). Not the parts that draw it (Ui/Components/Helpers, Edge)
 TileStories/Assets/Framework/Services/Runtime/Rules/Profile	pure rules: the visitor's profile; the text steps (M2 kit)
 TileStories/Assets/Framework/Services/Runtime/Rules/Effects	pure rules: the effects' kinds and forms; the Effects library's roles and curves
 TileStories/Assets/Framework/Services/Runtime/Rules/Icons	pure rules of the icons that the data and the kit both read: the «Use icon colour» defaults. Drawing and colour stay in Ui/Components/Icons
@@ -164,6 +165,7 @@ TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Ui/Light	the
 TileStories/Assets/Framework/Services/Runtime/Show	the address of anything showable (ShowTarget). Not the registry (Ui/Show) nor a domain's resolver (its own Show/ folder)
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Balloon	the kit's Full balloon (L4): view, pure geometry rule, sheet. Not the place's On tap content (Wall/Runtime/OnTap)
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Edge	the kit's edge indicator (L4): the screen edge a wall line leaves by. Not the rule that picks the edge (Wall's EdgeGuideRule)
+TileStories/Assets/Framework/Services/Runtime/Ui/Components/Helpers	the helpers' one owner (Helpers.Show: every direction chevron, frame, comet and beacon a domain shows) and the minimap beacon. Not a domain's geometry (the client passes it)
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Mini	the kit's Mini (L4): the small sheet at the screen's foot, its faces, rule, driver and transport keys. Not the audio or video owners (Media/Runtime/Playback)
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Show	the kit's show parts (L4): demo hand, demo ring and arc, show frame, with their pure rules. Not when a show plays (Guide/Runtime/Show)
 TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Glass	the glass surface's blur: the world behind the glass and its blur plan. Not the glass kind's tokens (Theme) nor the shader (Resources/TileStories/Ui/Glass)

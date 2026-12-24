@@ -418,13 +418,9 @@ namespace TileStories.Wall
                 arrow = new List<Vector2>();
                 foreach (var p in SnapAidRule.Arrow(new ScreenPoint(SeenRect.center.x, SeenRect.center.y), seenSpot)) arrow.Add(new Vector2((float)p.X, (float)p.Y));
             }
-            double now = Time.unscaledTimeAsDouble;
-            bool still = UiMotion.Of(_view.Host, MotionRule.Cue) != MotionForm.Play;
-            float chevron = still ? 1f : (float)EdgeGuideRule.ChevronAlpha(EdgeStage.Squeeze, now);
-            float glow = still ? 1f : (float)EdgeGuideRule.GlowAlpha(EdgeStage.Squeeze, _view.Edge.Glass, now);
             var avoid = _layer.ScreenObstacles();
-            _view.Show(show, quad, arrow, RestSide, (float)Bearing.Deg, SeenRect, Area, avoid, chevron, glow, 1f);
-            _view.ShowWalk(_layer.Standing.SideFor(this), SeenRect, Area, avoid, chevron);
+            _view.Show(show, quad, arrow, RestSide, (float)Bearing.Deg, SeenRect, Area, avoid);
+            _view.ShowWalk(_layer.Standing.SideFor(this), SeenRect, Area, avoid);
         }
 
         private void FlyTo(Vector3 target, bool toSlot = false)
@@ -485,8 +481,8 @@ namespace TileStories.Wall
                 _from = _centre;
                 float seenW = SeenSize(cam, wall).x / Mathf.Max(1e-4f, _grow);
                 _grow0 = to.HasValue && seenW > 1f ? Mathf.Clamp(to.Value.width / seenW, 0.05f, 1f) : 1f;
-                _view.Show(default, null, null, EdgeSide.None, 0f, SeenRect, Area, null, 0, 0, 0);
-                _view.ShowWalk(EdgeSide.None, SeenRect, Area, null, 0);
+                _view.Show(default, null, null, EdgeSide.None, 0f, SeenRect, Area, null);
+                _view.ShowWalk(EdgeSide.None, SeenRect, Area, null);
                 _view.Bar(null);
                 BarRect = null;
             }

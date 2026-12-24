@@ -1,7 +1,6 @@
-// U-CL K9b Part 2 (AT-198, KIT-17/18, C2-2): the kit's own look numbers left C# for the theme's shared set, byte for byte.
-// K9bKitValues.json = every moved member (its type, its name) and the literal it held at HEAD 8b592a4: the member now reads the theme
-// (KitTheme) and gives exactly that float. The values built from them, and the inline literals that became tokens, are checked below
-// against the HEAD expressions.
+// U-CL K9b: kit look numbers moved to the theme, byte for byte.
+// AT-198, KIT-17/18, C2-2. K9bKitValues.json = every moved member and its literal at HEAD 8b592a4: the member now reads the theme (KitTheme)
+// and gives exactly that float; the values built from them and the inline literals that became tokens are checked against HEAD.
 using System.IO;
 using System.Reflection;
 using System.Text.RegularExpressions;
@@ -22,7 +21,7 @@ namespace TileStories.Editor.Tests
         public void EveryMovedMember_GivesItsHeadLiteral_ByteForByte()
         {
             var rows = Regex.Matches(File.ReadAllText(Frozen), @"""type"": ""([^""]+)"",\s*""member"": ""([^""]+)"",\s*""value"": ""([^""]+)""");
-            Assert.Greater(rows.Count, 130, "precondition: the frozen members were read (AT-261: the deleted parts' members dropped)");
+            Assert.GreaterOrEqual(rows.Count, 130, "precondition: the frozen members were read (AT-261: the deleted parts' members dropped; U-KIT-TOPBAR-C: the fade knee dropped)");
             var bad = new List<string>();
             foreach (Match row in rows)
             {

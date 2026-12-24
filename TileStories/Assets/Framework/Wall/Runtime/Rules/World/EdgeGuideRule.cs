@@ -1,5 +1,5 @@
 // Guiding to the place: one mechanism for a place off screen.
-// Stages InView, Edge (< 2 m), Squeeze (2-4 m), Burst (>= 4 m, Away, Lost), Rest (Lowered); the chevron blinks, the glow fixed on glass (AT-24/27/34..43). Pure.
+// Stages InView, Edge (< 2 m), Squeeze (2-4 m), Burst (>= 4 m, Away, Lost), Rest (Lowered): how present the run and the edge light are; their timing is the helpers' (HelperLookRule). Pure.
 // Bearing (U-WC2-8b, §20d): the true angle from the free area's centre to the place, its exit side, a corner zone (15 % of a side's end: Along rests the piece in the corner); Toward: the one behind-the-camera rule (a non-finite place = behind, straight down; an empty area guides nowhere); Nearest (U-WC2-8c): a place still inside leaves by its nearest side.
 using System;
 using TileStories.Services;
@@ -40,8 +40,6 @@ namespace TileStories.Wall
     {
         public const double SqueezeMin = 0.7;
         public const double ChevronPt = 26;
-        public const double BlinkS = 1.2;
-        public const double BlinkLow = 0.25;
         public const double EdgeChevron = 0.5;
         public const double CornerShare = 0.15;
 
@@ -159,16 +157,12 @@ namespace TileStories.Wall
 
         public static double Squash(EdgeGuide g) => g == null || g.Stage != EdgeStage.Squeeze ? 1 : 1 - (1 - SqueezeMin) * Math.Max(0, Math.Min(1, g.T));
 
-        public static double Blink(double timeS) => BlinkLow + (1 - BlinkLow) * (0.5 + 0.5 * Math.Cos(2 * Math.PI * timeS / BlinkS));
-
-        public static double ChevronAlpha(EdgeStage stage, double timeS) =>
-            stage == EdgeStage.Edge ? EdgeChevron * Blink(timeS) : stage == EdgeStage.Squeeze || stage == EdgeStage.Burst ? Blink(timeS) : 0;
-
         public static double PlateAlpha(EdgeStage stage) =>
             stage == EdgeStage.Edge ? EdgeChevron : stage == EdgeStage.Squeeze || stage == EdgeStage.Burst ? 1 : 0;
 
-        public static double GlowAlpha(EdgeStage stage, bool glass, double timeS) =>
-            stage == EdgeStage.Burst ? 1 : stage == EdgeStage.Squeeze ? (glass ? 1 : Blink(timeS)) : 0;
+        public static double GlowLevel(EdgeStage stage) => stage == EdgeStage.Squeeze || stage == EdgeStage.Burst ? 1 : 0;
+
+        public static bool Steady(EdgeStage stage) => stage == EdgeStage.Burst;
 
         public static double ChevronDeg(EdgeSide side) => side == EdgeSide.Left ? 180 : side == EdgeSide.Top ? 270 : side == EdgeSide.Bottom ? 90 : 0;
     }

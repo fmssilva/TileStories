@@ -1,6 +1,6 @@
 // App > 1.2.5 Level 4 · Components in the real POI Editor.
 // Its rows are the index's (a surface pick per bar part, the sizes, options, references, three demos); a pick writes its cell (line marks kept),
-// a slider its size, each reference and demo its one click; a pick edit or a look change wears every bar again.
+// a slider its size, each reference and demo its one click; a pick edit or a look change wears every bar again; Helpers writes app/helpers.json.
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -11,6 +11,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.AppShell;
 using TileStories.DevTools;
 using TileStories.Services;
 using TileStories.Tests;
@@ -37,6 +38,7 @@ namespace TileStories.Editor.Tests
             EditorRowDrawers.DrawnProbe = (id, family, label, help, value) => _drawn.Add((id, family, label, help, value));
             EditorPartContext.SetOpen(BarRows.Part, null, true);
             EditorPartContext.SetOpen(MessageRows.Part, null, true);
+            EditorPartContext.SetOpen(HelperRows.Part, null, true);
         }
 
         [TearDown]
@@ -46,6 +48,8 @@ namespace TileStories.Editor.Tests
             EditorRowDrawers.PickForTest = null;
             EditorPartContext.SetOpen(BarRows.Part, null, false);
             EditorPartContext.SetOpen(MessageRows.Part, null, false);
+            EditorPartContext.SetOpen(HelperRows.Part, null, false);
+            HelperRows.OpenForTest = null;
             BarRows.AssetForTest = null;
             BarRows.OpenForTest = null;
             MessageRows.AssetForTest = null;
@@ -330,6 +334,47 @@ namespace TileStories.Editor.Tests
             string shown = _mode.Length > 0 ? _mode : theme.DefaultMode;
             ThemeController.SetMode(theme.ModeKeys.First(m => m != shown));
             foreach (var (part, token) in parts) Assert.IsTrue(TsSurface.Worn(part) && part.ClassListContains(TsSurface.Level), token + ": a look change wears it again");
+        }
+        private AppHelpersSettings HelpersRecord =>
+            ((IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(_window.Editor))
+            .Record(AppShellRegistrations.Helpers);
+
+        [UnityTest]
+        public IEnumerator TheHelpersGroup_DrawsItsRows_ASlideAndAPickWriteTheRecord_OneUndoEach()
+        {
+            yield return Open("glass");
+            var rows = EditorIndex.Shared.Find(HelperRows.Node).Node.RowsOf(HelperRows.Part).Select(r => r.Id).ToList();
+            CollectionAssert.AreEqual(new[] { HelperRows.RunLengthRow, HelperRows.EdgeLightRow, HelperRows.PageRow }, rows, "run length, edge light, the demo last");
+            Assert.AreEqual(("number", "2"), _drawn.Where(x => x.Id == HelperRows.RunLengthRow).Select(x => (x.Family, x.Value)).Single(), "a slider, default 2");
+            Assert.AreEqual(("choice", "ellipse"), _drawn.Where(x => x.Id == HelperRows.EdgeLightRow).Select(x => (x.Family, x.Value)).Single(), "a pick, default ellipse");
+
+            int undo = _window.UndoStepsLeft;
+            Assert.IsTrue(Click(HelperRows.RunLengthRow, "4"), "precondition: the slider took the slide");
+            Assert.AreEqual(4, HelpersRecord.run_length, "the slide wrote app/helpers.json's run_length");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+            yield return _window.PressUndo();
+            Assert.AreEqual(2, HelpersRecord.run_length, "one Undo step restores it");
+
+            Assert.IsTrue(Click(HelperRows.EdgeLightRow, "rim"), "precondition: the pick took the click");
+            Assert.AreEqual("rim", HelpersRecord.edge_light, "the pick wrote edge_light");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+            yield return _window.PressUndo();
+            Assert.AreEqual("ellipse", HelpersRecord.edge_light, "one Undo step restores it");
+        }
+
+        [UnityTest]
+        public IEnumerator HelpersPage_OnePick_OpensThatWall([Values("normal", "interior")] string wall)
+        {
+            var opened = new List<ComponentGalleryHarness.Page>();
+            HelperRows.OpenForTest = opened.Add;
+            yield return Open("glass");
+            var others = HelperRows.PageOf.Keys.Where(k => k != wall).ToList();
+            foreach (var pick in new[] { wall }.Concat(others).Append(wall))
+            {
+                Click(HelperRows.PageRow, pick);
+                yield return Repaint();
+            }
+            Assert.AreEqual(HelperRows.PageOf[wall], opened.Last(), wall + ": one pick opens that wall's helpers page");
         }
     }
 }

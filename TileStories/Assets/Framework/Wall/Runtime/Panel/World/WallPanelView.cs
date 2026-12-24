@@ -78,7 +78,9 @@ namespace TileStories.Wall
         public double SquashX { get; private set; } = 1;
         public double SquashY { get; private set; } = 1;
         public bool Burst => Guide != null && Guide.Stage == EdgeStage.Burst;
-        public EdgeIndicatorView Indicator { get; private set; }
+        private HelperHandle _guideHelper;
+
+        public EdgeIndicatorView Indicator => _guideHelper?.Part<EdgeIndicatorView>();
         public event Action SmallTapped;
         public float Lift { get; set; } = LiftCm;
         public Vector2 IdlePt { get; set; }
@@ -285,7 +287,8 @@ namespace TileStories.Wall
             if (_layer != null) _layer.Leave(this);
             Content?.Unmount();
             if (Line != null) Destroy(Line.gameObject);
-            Indicator?.RemoveFromHierarchy();
+            _guideHelper?.Dispose();
+            _guideHelper = null;
         }
 
         private readonly List<Renderer> _drawn = new();
@@ -570,19 +573,15 @@ namespace TileStories.Wall
 
         private void ShowGuide()
         {
-            if (Indicator == null)
+            if (_guideHelper == null)
             {
                 var root = _layer != null ? _layer.ScreenRoot() : null;
                 if (root == null) return;
-                Indicator = new EdgeIndicatorView();
+                _guideHelper = Helpers.Show(HelperKind.Toward, HelperTarget.On(root), this);
                 Indicator.Hold(_guidePhoto, _guideName);
                 Indicator.SmallTapped += () => SmallTapped?.Invoke();
-                root.Add(Indicator);
             }
-            double now = Time.unscaledTimeAsDouble;
-            bool glass = Indicator.Glass;
-            Indicator.Show(Hidden ? EdgeSide.None : Guide.Side, new Vector2((float)Guide.X, (float)Guide.Y), (float)EdgeGuideRule.ChevronAlpha(Guide.Stage, now),
-                (float)EdgeGuideRule.GlowAlpha(Guide.Stage, glass, now), Burst, (float)EdgeGuideRule.PlateAlpha(Guide.Stage));
+            _guideHelper.Move(Hidden ? default : ChosenPlaceGuide.TargetOf(Guide, Burst));
         }
 
         private static SpotBox FlatOf(WallPanelFrame fr, ScreenRect r, Vector3 plane)

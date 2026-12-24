@@ -21,7 +21,7 @@ namespace TileStories.Editor.Tests
     public class EditorRowDrawersTests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
-        private static readonly string[] OpenParts = { "ap:look", "ap:colours", "ap:surf", "ap:surf-old", "ap:lines", "ap:messages-guide", "ap:motion", "ap:type", "ap:frames", "ap:fonts", "ap:icons", "ap:tpl", "ap:defaults", "ap:fxdef", "pol:perf", "p:x" };
+        private static readonly string[] OpenParts = { "ap:look", "ap:colours", "ap:surf", "ap:surf-old", "ap:lines", "ap:messages-guide", "ap:helpers", "ap:motion", "ap:type", "ap:frames", "ap:fonts", "ap:icons", "ap:tpl", "ap:defaults", "ap:fxdef", "pol:perf", "p:x" };
 
         private PoiEditorWindowHost _window;
         private readonly List<(string Id, string Family, string Label, string Help, string Value)> _drawn = new List<(string, string, string, string, string)>();

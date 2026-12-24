@@ -1,6 +1,6 @@
 // Guiding to the place: stages, edges, squeeze, lights and the true angle.
 // EdgeGuideRule on a 390 x 844 pt phone, 1 pt per cm unless said: distance off the screen, the stage between the levels' pair, the look rule,
-// the first crossing on four edges, the squeeze and the blink; U-WC2-8b: one bearing per octant and behind, the corner zone, from the free area's centre; U-WC2-8c: Nearest.
+// the first crossing on four edges, the squeeze and the presence (the run's timing: HelperLookRuleTests); U-WC2-8b: one bearing per octant and behind, the corner zone, from the free area's centre; U-WC2-8c: Nearest.
 using NUnit.Framework;
 using TileStories.Data;
 using TileStories.Services;
@@ -86,33 +86,18 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheLights_TheChevronBlinks_TheGlowFixedOnGlass_BlinkingWithout_FixedAtTheBurst()
-        {
-            Assert.AreEqual(1, EdgeGuideRule.Blink(0), 1e-9, "lit at 0");
-            Assert.AreEqual(EdgeGuideRule.BlinkLow, EdgeGuideRule.Blink(0.6), 1e-9, "its low halfway through the 1.2 s period (a soft fade, never off)");
-            Assert.AreEqual(1, EdgeGuideRule.Blink(1.2), 1e-9);
-            Assert.AreEqual(0, EdgeGuideRule.ChevronAlpha(EdgeStage.InView, 0));
-            Assert.AreEqual(0, EdgeGuideRule.ChevronAlpha(EdgeStage.Rest, 0));
-            Assert.AreEqual(0.5, EdgeGuideRule.ChevronAlpha(EdgeStage.Edge, 0), 1e-9, "at the edge already a soft chevron (AT-27)");
-            Assert.AreEqual(EdgeGuideRule.BlinkLow, EdgeGuideRule.ChevronAlpha(EdgeStage.Squeeze, 0.6), 1e-9, "blinking from 2 m");
-            Assert.AreEqual(EdgeGuideRule.BlinkLow, EdgeGuideRule.ChevronAlpha(EdgeStage.Burst, 0.6), 1e-9, "and at the burst, both looks (AT-41)");
-            Assert.AreEqual(0, EdgeGuideRule.GlowAlpha(EdgeStage.Edge, true, 0), "no glow before 2 m");
-            Assert.AreEqual(1, EdgeGuideRule.GlowAlpha(EdgeStage.Squeeze, true, 0.6), "Premium: fixed (AT-39)");
-            Assert.AreEqual(EdgeGuideRule.BlinkLow, EdgeGuideRule.GlowAlpha(EdgeStage.Squeeze, false, 0.6), 1e-9, "Playful: with the chevron");
-            Assert.AreEqual(1, EdgeGuideRule.GlowAlpha(EdgeStage.Burst, false, 0.6), "at the burst lit and fixed in both (AT-41)");
-            Assert.AreEqual((180.0, 0.0, 270.0, 90.0), (EdgeGuideRule.ChevronDeg(EdgeSide.Left), EdgeGuideRule.ChevronDeg(EdgeSide.Right),
-                EdgeGuideRule.ChevronDeg(EdgeSide.Top), EdgeGuideRule.ChevronDeg(EdgeSide.Bottom)), "pointing out of its edge");
-        }
-
-        [Test]
-        public void ThePlate_StaysSteadyAtTheBlinksTop_OnlyTheGoldBlinks()
+        public void ThePresence_SoftAtTheEdge_LitFrom2m_TheGlowFrom2m_SteadyAtTheBurst_TheTimingIsTheHelpers()
         {
             Assert.AreEqual(0, EdgeGuideRule.PlateAlpha(EdgeStage.InView));
             Assert.AreEqual(0, EdgeGuideRule.PlateAlpha(EdgeStage.Rest));
-            Assert.AreEqual(EdgeGuideRule.EdgeChevron, EdgeGuideRule.PlateAlpha(EdgeStage.Edge), 1e-9, "the soft chevron's plate at the edge");
-            Assert.AreEqual(1, EdgeGuideRule.PlateAlpha(EdgeStage.Squeeze), "never a faded grey disc while the gold blinks low");
-            Assert.AreEqual(1, EdgeGuideRule.PlateAlpha(EdgeStage.Burst));
-            Assert.Greater(EdgeGuideRule.PlateAlpha(EdgeStage.Burst), EdgeGuideRule.ChevronAlpha(EdgeStage.Burst, 0.6), "at the blink's low the plate stays");
+            Assert.AreEqual(EdgeGuideRule.EdgeChevron, EdgeGuideRule.PlateAlpha(EdgeStage.Edge), 1e-9, "at the edge already a soft run (AT-27)");
+            Assert.AreEqual(1, EdgeGuideRule.PlateAlpha(EdgeStage.Squeeze), "lit from 2 m");
+            Assert.AreEqual(1, EdgeGuideRule.PlateAlpha(EdgeStage.Burst), "and at the burst, both looks (AT-41)");
+            Assert.AreEqual(0, EdgeGuideRule.GlowLevel(EdgeStage.Edge), "no glow before 2 m");
+            Assert.AreEqual(1, EdgeGuideRule.GlowLevel(EdgeStage.Squeeze), "the edge light from 2 m; it breathes with the run (HelperLookRule, §20f)");
+            Assert.AreEqual((false, true), (EdgeGuideRule.Steady(EdgeStage.Squeeze), EdgeGuideRule.Steady(EdgeStage.Burst)), "at the burst lit and steady (AT-41)");
+            Assert.AreEqual((180.0, 0.0, 270.0, 90.0), (EdgeGuideRule.ChevronDeg(EdgeSide.Left), EdgeGuideRule.ChevronDeg(EdgeSide.Right),
+                EdgeGuideRule.ChevronDeg(EdgeSide.Top), EdgeGuideRule.ChevronDeg(EdgeSide.Bottom)), "pointing out of its edge");
         }
 
 
@@ -135,7 +120,7 @@ namespace TileStories.Editor.Tests
             var right = EdgeGuideRule.Always(new ScreenPoint(W + 5, 250), W, Above);
             Assert.AreEqual((EdgeStage.Squeeze, EdgeSide.Right), (right.Stage, right.Side), "always the glow and the blinking chevron");
             Assert.AreEqual(1, EdgeGuideRule.PlateAlpha(right.Stage));
-            Assert.AreEqual(1, EdgeGuideRule.GlowAlpha(right.Stage, true, 0.6), "glass: the glow fixed");
+            Assert.AreEqual(1, EdgeGuideRule.GlowLevel(right.Stage), "the edge light lit");
             Assert.AreEqual(1, EdgeGuideRule.Squash(right), "no panel pressed: no squash");
             Assert.AreEqual(W, right.X, 1e-9);
             var under = EdgeGuideRule.Always(new ScreenPoint(195, 700), W, Above);

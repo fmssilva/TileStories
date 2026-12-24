@@ -527,8 +527,8 @@ namespace TileStories.Tests
                     ThemeController.SetTheme(style);
                     ThemeController.SetMode(mode);
                     yield return Frames(3);
-                    Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(v.Indicator.ChevronGold, v.Indicator.Plate), EdgeIndicatorView.ContrastMin,
-                        style + " " + mode + ": the chevron's gold on its plate");
+                    Assert.AreEqual(1f, v.Indicator.ChevronGold.a, 1e-3f, style + " " + mode + ": the run's gold, opaque");
+                    Assert.AreNotEqual(v.Indicator.ChevronGold, v.Indicator.Plate, style + " " + mode + ": its ink under-line, no plate (U-KIT-HELPERS-1 H1)");
                     yield return Print("wc_guide_burst_" + style + "_" + mode);
                 }
                 var clip = v.Indicator.PhotoClip;

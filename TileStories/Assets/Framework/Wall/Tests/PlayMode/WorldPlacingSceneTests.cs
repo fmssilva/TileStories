@@ -229,9 +229,9 @@ namespace TileStories.Tests
                 Assert.IsFalse(Meets(chevron, azu), what + ": never under Azu");
                 Assert.IsFalse(Meets(disc, azu), what + ": the phone disc never under Azu");
             }
-            Assert.AreEqual(area, edge.GlowBox, what + ": the ellipse's clip is the free area");
-            Assert.AreEqual(Overflow.Hidden, edge.GlowClip.style.overflow.value, what + ": the ellipse clipped to it");
-            Assert.IsTrue(Within(edge.GlowClip.worldBound, area), what + ": the ellipse within the band, never under the dock or nav: " + edge.GlowClip.worldBound);
+            Assert.AreNotEqual(Overflow.Hidden, edge.GlowLayer.style.overflow.value, what + ": the edge light never clipped (§20f)");
+            Assert.AreEqual(piece.View.Host.layout.size, edge.GlowBox.size, what + ": the light's layer is the whole world layer, not the free area");
+            Assert.AreSame(WorldLayer.Of(Session).WorldRoot(), piece.View.Host.parent, what + ": its host the world's document, under every screen document");
             if (piece.View.BarBox is Rect bar)
             {
                 Assert.IsFalse(chevron.Overlaps(bar), what + ": the chevron never over its own piece's bar " + bar);

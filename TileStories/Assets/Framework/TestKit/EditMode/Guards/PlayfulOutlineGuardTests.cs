@@ -1,5 +1,6 @@
-// A Playful outline, rule or underline is drawn by the one hand painter (HandShapeRule via TsRoughFrame), never a USS border or own stroke.
-// Marks (dots, rings, knobs, thumbs, badges) stay straight; today's straight outlines are a shrink-only allowance per file (U-CL C1).
+// Playful outlines, rules and underlines: drawn only by the hand painter.
+// The one hand painter is HandShapeRule via TsRoughFrame, never a USS border or own stroke; marks (dots, rings, knobs, thumbs, badges) stay
+// straight; today's straight outlines are a shrink-only allowance per file (U-CL C1).
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -29,6 +30,8 @@ namespace TileStories.Editor.Tests
         {
             ["Assets/Framework/Services/Runtime/Ui/Components/Balloon/FullBalloonView.cs"] = "the balloon's string and tape",
             ["Assets/Framework/Services/Runtime/Ui/Components/Edge/EdgeIndicatorView.cs"] = "the edge chevron",
+            ["Assets/Framework/Services/LookKit/Flourish.cs"] = "the separator's level-5 flourish, an ornament (U-KIT-SEP-1)",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Helpers/HelperBeacon.cs"] = "the helpers' beacon (a mark: disc and star)",
             ["Assets/Framework/Services/Runtime/Ui/Components/Icons/TsIcon.cs"] = "icons",
             ["Assets/Framework/Services/Runtime/Ui/Components/Messages/TsProgress.cs"] = "progress ring",
             ["Assets/Framework/Services/Runtime/Ui/Components/Nav/ScrollPaper.cs"] = "the scroll's wood and paper",
@@ -50,7 +53,6 @@ namespace TileStories.Editor.Tests
         public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
         {
             ["Assets/Apps/LivingRoom/Scripts/SizeComparison/SizeComparison.uss"] = (1, A12),
-            ["Assets/Framework/AppShell/Runtime/Explore/Screen/Explore.uss"] = (1, A2),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss"] = (7, A1),
             ["Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss"] = (2, A1),
             ["Assets/Framework/Card/Runtime/Blocks/About/About.uss"] = (7, A9),
@@ -62,7 +64,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Elements/Components.uss"] = (1, A8),
             ["Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss"] = (15, A7),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardParts.uss"] = (2, A6),
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (6, A6),
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (4, A6),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (1, A14),
             ["Assets/Framework/Services/Runtime/Ui/Components/Media/Media.uss"] = (1, Rule),
             ["Assets/Framework/Services/Runtime/Ui/Components/Messages/Messages.uss"] = (1, C4),

@@ -111,7 +111,8 @@
   "U-CL-U4A",
   "U-CL-U4B",
   "U-CL-U5",
-  "U-ICONS-1"
+  "U-ICONS-1",
+  "U-KIT-HELPERS-1"
  ],
  "indexParts": [
   "ap:look",
@@ -120,6 +121,7 @@
   "ap:elements",
   "ap:bars-rows",
   "ap:messages-guide",
+  "ap:helpers",
   "ap:motion",
   "ap:type",
   "ap:frames",
@@ -5242,11 +5244,11 @@
        "role": "[D]",
        "owner": "services",
        "status": "decided",
-       "sub": "level 4: the bars and rows (top bar, search, filters, sub-row, command rows, navigation) and the messages and Guide (notices, Guide panel, chat, choices, Mini, transfers, balloon) pick their surfaces; the bars' sizes",
+       "sub": "level 4: the bars and rows (top bar, search, filters, sub-row, command rows, navigation) and the messages and Guide (notices, Guide panel, chat, choices, Mini, transfers, balloon) pick their surfaces; the bars' sizes; the helpers (direction chevrons and their edge light, the beacon)",
        "help": "A bar, a row or a message only picks a surface (depth, tone, step) and its lines for each of its parts; the elements inside keep their own picks. Its picks and sizes live in the theme per style and mode; an edit here restyles every component at once, the demo screens too.",
        "block": "M2.0",
        "shown": "built",
-       "unity": "ComponentPicks (theme picks --ts-cmp-*, valores.md) worn by TsSurface.Wear; TsTopBar, TsFilterPanel, SubRowView, TsTimeline, TsCommandRows, TsTransport, TsNavBar; sizes --ts-navbar-*, --ts-commands-*; ComponentPicks.MessageTokens (theme picks --ts-cmp-*, valores.md) worn by ComponentPicks.Wear; TsNotice, TsBubble, TsChoice, TsMini, TsProgress, FullBalloonView, TsOpenRow; the pin face derived by FullBalloonRule.PinFace",
+       "unity": "ComponentPicks (theme picks --ts-cmp-*, valores.md) worn by TsSurface.Wear; TsTopBar, TsFilterPanel, SubRowView, TsTimeline, TsCommandRows, TsTransport, TsNavBar; sizes --ts-navbar-*, --ts-commands-*; ComponentPicks.MessageTokens (theme picks --ts-cmp-*, valores.md) worn by ComponentPicks.Wear; TsNotice, TsBubble, TsChoice, TsMini, TsProgress, FullBalloonView, TsOpenRow; the pin face derived by FullBalloonRule.PinFace; Helpers.Show (Services/Ui/Components/Helpers) builds every helper, HelperLookRule times it; app/helpers.json (AppHelpersSettings)",
        "test": "ComponentsEditorNodeTests",
        "lab": {
         "node": "1.2.5"
@@ -5263,6 +5265,12 @@
          "name": "Messages and Guide",
          "status": "decided",
          "block": "U-CL-U4B"
+        },
+        {
+         "id": "ap:helpers",
+         "name": "Helpers",
+         "status": "decided",
+         "block": "U-KIT-HELPERS-1"
         }
        ],
        "rows": [
@@ -7487,6 +7495,73 @@
          "block": "U-CL-U4B",
          "mark": "new (round U-CL KIT-U4B)",
          "default": "messages"
+        },
+        {
+         "id": "app.design-system.helpers.run-length",
+         "name": "Direction chevrons, run length",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:helpers",
+         "block": "U-KIT-HELPERS-1",
+         "mark": "new (round U-KIT-HELPERS-1)",
+         "data": "D.app.helpers.run_length",
+         "field": "app.helpers:run_length",
+         "cell": "none",
+         "default": "2",
+         "range": {
+          "min": 1,
+          "max": 5,
+          "step": 1
+         },
+         "help": "How many chevrons light one after the other in the direction run (the phone's and the person's, and the guide to a place off screen). 2 by default: short, so a piece can sit at the screen's edge; 3 for games and tours with room; 5 reads as a runway.",
+         "unity": "EdgeIndicatorView RunLength, set by Helpers (Services/Ui); app/helpers.json run_length (AppHelpersSettings)"
+        },
+        {
+         "id": "app.design-system.helpers.edge-light",
+         "name": "Edge light",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:helpers",
+         "block": "U-KIT-HELPERS-1",
+         "mark": "new (round U-KIT-HELPERS-1)",
+         "data": "D.app.helpers.edge_light",
+         "field": "app.helpers:edge_light",
+         "cell": "none",
+         "options": [
+          {
+           "key": "ellipse",
+           "name": "Ellipse"
+          },
+          {
+           "key": "rim",
+           "name": "Rim"
+          }
+         ],
+         "default": "ellipse",
+         "help": "The gold light at the screen's edge where the direction run points. Ellipse: a soft ellipse centred on the run. Rim: the edge of the camera's free area, lit toward the run. Both breathe with the run and pass under the search, the dock and the bars.",
+         "unity": "EdgeIndicatorView EdgeLight (Services/Ui); app/helpers.json edge_light (AppHelpersSettings)"
+        },
+        {
+         "id": "app.design-system.helpers.helpers-page",
+         "name": "Helpers page",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:helpers",
+         "block": "U-KIT-HELPERS-1",
+         "mark": "new (round U-KIT-HELPERS-1)",
+         "options": [
+          {
+           "key": "normal",
+           "name": "Normal wall"
+          },
+          {
+           "key": "interior",
+           "name": "Interior wall"
+          }
+         ],
+         "default": "normal",
+         "help": "Opens the Helpers page in the Game view, in the four looks: the direction run at each edge and a corner, with the dock open, the phone and person pair, run lengths 1, 2, 3 and 5, both edge lights, the beacon on the mini-plan, and the Calm and Reduce motion still forms.",
+         "unity": "ComponentGalleryHelpers (Services/Dev/ComponentGallery), HelperRows (Services/Editor/Design)"
         }
        ]
       },
@@ -26606,10 +26681,10 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1079,
+  "rows": 1112,
   "rowsAddedFromLog": 96,
-  "decided": 977,
-  "unityOnly": 38,
+  "decided": 1011,
+  "unityOnly": 37,
   "later": 64,
   "itemLists": 17,
   "shown": {

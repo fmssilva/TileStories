@@ -612,3 +612,9 @@ Assets/Apps/Panorama/Dev/PanoramaDevScene.unity: SearchUI m_SortingOrder 1 x1 (o
 Assets/Apps/Panorama/Dev/PanoramaDevScene.unity: TimeControl m_SortingOrder 1 x1 (order in assets) | why: a screen document's order saved in the scene (study #29-30); the scene reads ScreenStack, U-WORLD-LAYERS-1
 Assets/Apps/Panorama/Dev/PanoramaDevScene.unity: TourStep m_SortingOrder 1 x1 (order in assets) | why: a screen document's order saved in the scene (study #29-30); the scene reads ScreenStack, U-WORLD-LAYERS-1
 Assets/Framework/Wall/Runtime/Markers/World/POI_Marker.prefab: POI_Marker LineRenderer saved x1 (order in assets) | why: the marker leader line at saved order 0, no band (study #3); through Seat in W3, U-WORLD-LAYERS-1
+
+## 21 helper by hand · helper parts built outside Helpers (U-KIT-HELPERS-1 snapshot); a line leaves with its HELPERS round
+Assets/Framework/AppShell/Runtime/Onboarding/Screen/ScanFrameView.cs: TsShowFrame _frame=new( x1 (helper by hand) | why: H11 the scan frame, asks Helpers in U-KIT-HELPERS-4
+Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs: new TsShowFrame { x1 (helper by hand) | why: H13 the card's show mark, asks Helpers in U-KIT-HELPERS-3
+Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs: TsComet _comet=new( x1 (helper by hand) | why: H9 the mascot's jump trail, asks Helpers in U-KIT-HELPERS-3
+Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs: new TsComet { x1 (helper by hand) | why: H9 Azu's trail on the wall, asks Helpers in U-KIT-HELPERS-3

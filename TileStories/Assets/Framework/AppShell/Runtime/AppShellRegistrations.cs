@@ -1,5 +1,5 @@
 // AppShell's registrations: the app documents, screens, overlay, unprompted record, welcome lines.
-// App documents Services owns are named here (Services sits under Wall and cannot name a family): app/profiles, design, icons, screens, policy.
+// App documents Services owns are named here (Services sits under Wall and cannot name a family): app/profiles, design, icons, helpers, screens, policy.
 // AppDocumentFamilies.Build calls Register; a host reads its record through WallSession.Documents.
 using System.Collections.Generic;
 using System.Linq;
@@ -21,6 +21,9 @@ namespace TileStories.AppShell
         public static readonly WallDocumentFamily<AppIconsSettings> Icons =
             new WallDocumentFamily<AppIconsSettings>("app.icons", "app/icons.json", 1, "Services", WallDocumentScope.App);
 
+        public static readonly WallDocumentFamily<AppHelpersSettings> Helpers =
+            new WallDocumentFamily<AppHelpersSettings>("app.helpers", "app/helpers.json", 1, "Services", WallDocumentScope.App);
+
         public static readonly WallDocumentFamily<AppScreensSettings> Screens =
             new WallDocumentFamily<AppScreensSettings>("app.screens", "app/screens.json", 1, Owner, WallDocumentScope.App);
 
@@ -37,6 +40,7 @@ namespace TileStories.AppShell
             families.Add(Profiles);
             families.Add(Design);
             families.Add(Icons);
+            families.Add(Helpers);
             families.Add(Screens);
             families.Add(Policy);
         }

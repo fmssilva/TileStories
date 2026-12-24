@@ -256,6 +256,7 @@ Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (1
 | --ts-icon-stroke-bold | 2,6 | ícone escolhido ou ligado: o mesmo desenho em negrito (U-ICONS-1; o disco leve volta ao normal) |
 | --ts-disc-s · -m · -l | 36 · 44 · 56 | discos |
 | --ts-disc-point | 16 px | ponto da linha do tempo por escolher (E18; o escolhido é --ts-subrow-dot-chosen; maquetas sub-row e filtros: metade do escolhido) |
+| --ts-cmp-helper-chevron · -gap · -stroke · -beacon · -ripple · --ts-cmp-edge-rim-width · -rim-reach · --ts-cmp-helper-run-length · -rest · -still · -glow-low · -pop · -ripples · --ts-duration-helper-step · --ts-cmp-edge-glow-peak | 22 · 6 · 4 · 12 · 14 · 2,6 · 170 px; pico da luz da borda 0,35 (elipse por baixo da peça e aro; opções 0,25 · 0,35 · 0,5 na página de demo); corrida 2 · repouso 0,14 · parado 0,42 · luz mínima 0,5 · salto 0,18 · 2 ondas; passo 0,18 s no pulso de 1,8 s (U-KIT-HELPERS-1: corrida de luz, Calmo uma corrida e parado, Reduzido parado 42/100) | ajudas de direção (Helpers, EdgeIndicatorView, HelperBeacon) |
 
 ## Nome antigo → nome novo
 Os nomes de «Hoje» já não existem (U-KIT-CLEAN): `tools/token_lint.py` fica vermelho se um voltar. Entre parênteses, o nome de nível que guardou o valor de hoje até o desenho passar para o «Novo».

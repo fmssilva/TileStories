@@ -1,6 +1,6 @@
-// A laid piece's screen aids: kit parts only, one set each.
-// The target outline (TsShowFrame target), the arrow (TsComet Ribbon), the flight's trail (TsComet), the phone chevron glued to the piece (EdgeIndicatorView Icon + Anchor + Angle: the true angle, the glow ellipse, kept in the free area), the person chevron (Icon user, Pair: beside the phone's, else at the piece's side the hint names), the snapped corners, the celebration (Full; Soft: the corners flash + a light haptic, no sound) and the piece's bar (TsCommandRows world, Folded to its tab).
-// WorldPiece drives it each frame (SnapAidRule decides what shows); it never decides itself. Its host sits in the world's own document under the screen UI (WorldLayer.WorldRoot); the block and the person chevron keep inside the free area, clear of the screen rows, Azu and the piece's own bar.
+// A laid piece's screen aids, asked of Helpers.Show, one set a piece.
+// The target outline (Target), the carry arrow (CarryArrow), the flight's trail (Trail), the phone's light run glued to the piece (Turn: the true angle, the
+// edge light, kept in the free area), the person's run (Walk, beside the phone's), the snapped corners, the celebration and the piece's bar (TsCommandRows world).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -15,11 +15,14 @@ namespace TileStories.Wall
         private readonly VisualElement _host = new() { name = HostName, pickingMode = PickingMode.Ignore };
         private readonly VisualElement _party = new() { name = "placing-celebrate", pickingMode = PickingMode.Ignore };
 
-        public TsShowFrame Frame { get; } = new();
-        public TsComet Arrow { get; } = new() { Ribbon = true };
-        public EdgeIndicatorView Edge { get; } = new() { Icon = PhoneIcon, Angle = true };
-        public EdgeIndicatorView Walk { get; } = new() { name = "walk-indicator", Icon = WalkIcon, Pair = true };
-        public TsComet Trail { get; } = new() { name = "piece-trail" };
+        private readonly HelperHandle _frame, _arrow, _edge, _walk, _trail;
+
+        public TsShowFrame Frame => _frame.Part<TsShowFrame>();
+        public TsComet Arrow => _arrow.Part<TsComet>();
+        public EdgeIndicatorView Edge => _edge.Part<EdgeIndicatorView>();
+        public EdgeIndicatorView Walk => _walk.Part<EdgeIndicatorView>();
+        public TsComet Trail => _trail.Part<TsComet>();
+        public HelperHandle EdgeHelper => _edge;
         public const string CommandsName = "piece-commands";
         public TsCommandRows Commands { get; } = new() { name = CommandsName, Form = TsCommandRows.World };
         public VisualElement Party => _party;
@@ -33,11 +36,11 @@ namespace TileStories.Wall
             _party.style.position = Position.Absolute;
             Commands.style.position = Position.Absolute;
             Commands.style.display = DisplayStyle.None;
-            _host.Add(Trail);
-            _host.Add(Frame);
-            _host.Add(Arrow);
-            _host.Add(Edge);
-            _host.Add(Walk);
+            _trail = Helpers.Show(HelperKind.Trail, HelperTarget.On(_host, "piece-trail"), this);
+            _frame = Helpers.Show(HelperKind.Target, HelperTarget.On(_host), this);
+            _arrow = Helpers.Show(HelperKind.CarryArrow, HelperTarget.On(_host), this);
+            _edge = Helpers.Show(HelperKind.Turn, HelperTarget.On(_host), this);
+            _walk = Helpers.Show(HelperKind.Walk, HelperTarget.On(_host, "walk-indicator"), this);
             Walk.Lead = Edge;
             _host.Add(_party);
             _host.Add(Commands);
@@ -52,7 +55,7 @@ namespace TileStories.Wall
             root.Insert(0, _host);
         }
 
-        internal void Show(PlacingShow show, Vector2[] spot, IReadOnlyList<Vector2> arrow, EdgeSide side, float deg, Rect piece, Rect area, IReadOnlyList<Rect> avoid, float chevron, float glow, float plate)
+        internal void Show(PlacingShow show, Vector2[] spot, IReadOnlyList<Vector2> arrow, EdgeSide side, float deg, Rect piece, Rect area, IReadOnlyList<Rect> avoid)
         {
             if (show.Corners) Frame.Look = TsShowFrame.ShowLook;
             else if (show.Outline) Frame.Look = TsShowFrame.TargetLook;
@@ -60,21 +63,19 @@ namespace TileStories.Wall
             else Frame.Clear();
             if (show.Arrow && arrow != null && arrow.Count > 1) Arrow.Draw(arrow);
             else Arrow.Clear();
-            Edge.Anchor = EdgeIndicatorView.Direction(deg).y > 0.3f ? WithBar(piece, Edge.ChevronSize * 1.4f) : piece;
-            Edge.Area = area;
-            Edge.Avoid = WithOwnBar(avoid);
-            if (show.Edge && side != EdgeSide.None) Edge.ShowAngle(side, deg, piece.center, chevron, glow, plate);
-            else Edge.Show(EdgeSide.None, Vector2.zero, 0, 0, false);
+            bool on = show.Edge && side != EdgeSide.None;
+            _edge.Move(new HelperTarget
+            {
+                Side = on ? side : EdgeSide.None, Deg = deg, Point = piece.center, Area = area, Avoid = WithOwnBar(avoid),
+                Anchor = EdgeIndicatorView.Direction(deg).y > 0.3f ? WithBar(piece, Edge.ChevronSize * 1.4f) : piece, Chevron = 1f, Glow = 1f, Plate = 1f,
+            });
         }
 
-        internal void ShowWalk(EdgeSide hint, Rect piece, Rect area, IReadOnlyList<Rect> avoid, float chevron)
+        internal void ShowWalk(EdgeSide hint, Rect piece, Rect area, IReadOnlyList<Rect> avoid)
         {
-            Walk.Area = area;
-            Walk.Avoid = WithOwnBar(avoid);
             var side = hint == EdgeSide.None ? EdgeSide.None : Edge.Side != EdgeSide.None ? Edge.Side : hint;
             if (side == EdgeSide.Bottom) piece = WithBar(piece, Walk.ChevronSize * 1.4f);
-            Walk.Anchor = piece;
-            Walk.Show(side, piece.center, chevron, 0f, false, 1f);
+            _walk.Move(new HelperTarget { Side = side, Point = piece.center, Area = area, Avoid = WithOwnBar(avoid), Anchor = piece, Chevron = 1f, Plate = 1f });
         }
 
         public Rect? BarBox
@@ -139,6 +140,10 @@ namespace TileStories.Wall
             else UiEffects.Feedback(_party, UiCueRule.Snapped);
         }
 
-        internal void Dispose() => _host.RemoveFromHierarchy();
+        internal void Dispose()
+        {
+            foreach (var h in new[] { _trail, _frame, _arrow, _edge, _walk }) h.Dispose();
+            _host.RemoveFromHierarchy();
+        }
     }
 }

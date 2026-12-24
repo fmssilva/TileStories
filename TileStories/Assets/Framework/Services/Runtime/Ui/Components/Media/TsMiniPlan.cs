@@ -1,10 +1,11 @@
+// A 360's mini-plan: compass tile, ring, view cone, viewer's dot.
+// MD-14, 472 (kit since U-CL-PROP-MEDIA): north up, painted from the theme's --ts-media-plan-* rows; the cone is given (a domain rule computes it); no
+// plan picture yet (MD-472). Beacon(at): the helpers' beacon (H5, Helpers.Show) at a point of the tile (0-1 each way).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 namespace TileStories.Services
 {
-    // A 360's mini-plan (MD-14, 472; kit since U-CL-PROP-MEDIA, G-P): a compass tile, north up, its ring, view cone and viewer's dot
-    // painted from the theme's --ts-media-plan-* rows; the cone is given (a domain rule computes it); no plan picture yet (MD-472).
     public sealed class TsMiniPlan : VisualElement
     {
         public const string Block = "ts-mini-plan";
@@ -24,12 +25,32 @@ namespace TileStories.Services
             pickingMode = PickingMode.Ignore;
             generateVisualContent += Draw;
             RegisterCallback<CustomStyleResolvedEvent>(_ => Restyled());
+            RegisterCallback<GeometryChangedEvent>(_ => PlaceBeacon());
         }
 
         public void Show((float From, float To) cone)
         {
             Cone = cone;
             MarkDirtyRepaint();
+        }
+
+        private HelperHandle _beacon;
+
+        public HelperBeacon BeaconView => _beacon?.Part<HelperBeacon>();
+        public Vector2? BeaconAt { get; private set; }
+
+        public void Beacon(Vector2? at)
+        {
+            BeaconAt = at;
+            _beacon ??= Helpers.Show(HelperKind.Beacon, HelperTarget.On(this, "mini-plan-beacon"), this);
+            PlaceBeacon();
+        }
+
+        private void PlaceBeacon()
+        {
+            var rect = contentRect;
+            bool laid = rect.width > 0f && rect.height > 0f;
+            BeaconView?.At(BeaconAt.HasValue && laid ? rect.position + Vector2.Scale(BeaconAt.Value, rect.size) : null);
         }
 
         public static List<Vector2> ConePolygon(float fromDeg, float toDeg, Vector2 centre, float radius)

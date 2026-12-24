@@ -1,6 +1,6 @@
-// The screen's edge a line leaves by (EdgeIndicatorView; the Wall's EdgeGuideRule).
-// Angle (U-WC2-8b, §20e): the chevron at the true angle, the phone disc behind it on the same line, a gold ellipse centred on the chevron
-// (--ts-edge-glow-along across, --ts-cmp-edge-glow-toward toward the target), one block kept inside the free area and clear of Avoid, the ellipse clipped to it; the glyph stays upright.
+// The screen's edge a line leaves by, drawn for Helpers.
+// The light run (H1): RunLength gold chevrons with an ink under-line, no plate, a short streak, on one line with the gold phone disc (disc-path) at the true angle
+// (§20e; EdgeGuideRule picks the edge); the edge light (H2, --ts-cmp-edge-glow-peak): an ellipse on the run, under the piece, or the area's rim (§20f).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -24,20 +24,28 @@ namespace TileStories.Services
         public static float SmallH => KitTheme.Number("--ts-edge-small-h");
         public static float SmallPhoto => KitTheme.Number("--ts-edge-small-photo");
         public static float SmallW => KitTheme.Number("--ts-edge-small-w");
+        public static float RunChevron => KitTheme.Number("--ts-cmp-helper-chevron");
+        public static float RunGap => KitTheme.Number("--ts-cmp-helper-gap");
+        public static float RunStroke => KitTheme.Number("--ts-cmp-helper-stroke");
+        public static float RimWidth => KitTheme.Number("--ts-cmp-edge-rim-width");
+        public static float RimReach => KitTheme.Number("--ts-cmp-edge-rim-reach");
+        public static float GlowPeak => KitTheme.Number("--ts-cmp-edge-glow-peak");
+        public static float RunStep => RunChevron * 0.5f + RunGap;
         private static float ChevronInset => KitTheme.Number("--ts-edge-chevron-inset");
         private const int Bands = 7;
         public static float PlateR => ChevronPt * KitTheme.Number("--ts-edge-plate-share");
         public static float PlateRim => KitTheme.Number("--ts-edge-plate-rim");
         public const float ContrastMin = 3f;
-        public const string ArrowPick = ButtonStateRule.PickPrefix + "disc-path", PillPick = ButtonStateRule.PickPrefix + "chip";
+        public const string DiscPick = ButtonStateRule.PickPrefix + "disc-path", PillPick = ButtonStateRule.PickPrefix + "chip";
         private readonly VisualElement _arrow = new() { name = "edge-arrow", pickingMode = PickingMode.Ignore };
-        private readonly TsIcon _arrowIcon = new(TsIcons.Arrow) { name = "edge-arrow-icon", pickingMode = PickingMode.Ignore };
+        private readonly VisualElement _streak = new() { name = "edge-streak", pickingMode = PickingMode.Ignore };
+        private readonly VisualElement[] _run = new VisualElement[HelperLookRule.RunMax];
+        private readonly float[] _alphas = { 1f, 1f, 1f, 1f, 1f };
         private readonly VisualElement _iconDisc = new() { name = "edge-icon", pickingMode = PickingMode.Ignore };
         private readonly TsIcon _iconGlyph = new("") { name = "edge-icon-glyph", pickingMode = PickingMode.Ignore };
 
-        private readonly VisualElement _paint = new() { name = "edge-glow", pickingMode = PickingMode.Ignore };
-        private readonly VisualElement _glowClip = new() { name = "edge-glow-clip", pickingMode = PickingMode.Ignore };
-        private readonly VisualElement _glowFill = new() { name = "edge-glow-fill", pickingMode = PickingMode.Ignore };
+        private readonly VisualElement _paint = new() { name = "edge-paint", pickingMode = PickingMode.Ignore };
+        private readonly VisualElement _glow = new() { name = "edge-glow", pickingMode = PickingMode.Ignore };
         private readonly TsPanel _small = new("glass") { name = "edge-small" };
         private readonly VisualElement _photoClip = new() { name = "edge-photo-clip", pickingMode = PickingMode.Ignore };
         private readonly Image _photo = new() { name = "edge-photo", pickingMode = PickingMode.Ignore, scaleMode = ScaleMode.ScaleAndCrop };
@@ -58,16 +66,13 @@ namespace TileStories.Services
             name = "edge-indicator";
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
+            _glow.AddToClassList(Block + "__glow");
+            _glow.generateVisualContent += PaintLight;
+            _glow.style.display = DisplayStyle.None;
+            Add(_glow);
             _paint.AddToClassList(Block + "__paint");
             _paint.generateVisualContent += Paint;
             Add(_paint);
-            _glowClip.style.position = Position.Absolute;
-            _glowClip.style.overflow = Overflow.Hidden;
-            _glowClip.style.display = DisplayStyle.None;
-            _glowFill.StretchToParentSize();
-            _glowFill.generateVisualContent += PaintEllipse;
-            _glowClip.Add(_glowFill);
-            Add(_glowClip);
 
             _small.style.position = Position.Absolute;
             _small.AddToClassList(Block + "__small");
@@ -94,14 +99,23 @@ namespace TileStories.Services
             Answer = TsTap.Hook(_small, TapSmall);
             _small.Pick = PillPick;
             Add(_small);
+            _streak.AddToClassList(Block + "__streak");
+            _streak.generateVisualContent += PaintStreak;
+            Add(_streak);
             _arrow.AddToClassList(Block + "__arrow");
             _arrow.style.position = Position.Absolute;
-            _arrow.style.alignItems = Align.Center;
-            _arrow.style.justifyContent = Justify.Center;
-            _arrow.Add(_arrowIcon);
             _arrow.style.display = DisplayStyle.None;
             Add(_arrow);
-            ButtonStates.Hook(_arrow, () => ButtonStates.Wear(_arrow, _arrow, ArrowPick, TsSurface.PathHue, null, LineMark.None, "round"));
+            for (int i = 0; i < _run.Length; i++)
+            {
+                int at = i;
+                var chevron = new VisualElement { name = "edge-run-" + i, pickingMode = PickingMode.Ignore };
+                chevron.AddToClassList(Block + "__run");
+                chevron.style.position = Position.Absolute;
+                chevron.generateVisualContent += ctx => PaintChevron(ctx, at);
+                _run[i] = chevron;
+                Add(chevron);
+            }
             _iconDisc.AddToClassList(Block + "__icon");
             _iconDisc.style.position = Position.Absolute;
             _iconDisc.style.alignItems = Align.Center;
@@ -109,7 +123,7 @@ namespace TileStories.Services
             _iconDisc.Add(_iconGlyph);
             _iconDisc.style.display = DisplayStyle.None;
             Add(_iconDisc);
-            ButtonStates.Hook(_iconDisc, () => ButtonStates.Wear(_iconDisc, _iconDisc, ArrowPick, TsSurface.PathHue, null, LineMark.None, "round"));
+            ButtonStates.Hook(_iconDisc, () => ButtonStates.Wear(_iconDisc, _iconDisc, DiscPick, TsSurface.PathHue, null, LineMark.None, "round"));
             RegisterCallback<CustomStyleResolvedEvent>(_ => ReadSizes());
         }
 
@@ -152,10 +166,23 @@ namespace TileStories.Services
         [UxmlAttribute]
         public bool Angle { get; set; }
 
+        private int _runLength = HelperLookRule.RunDefault;
+
+        [UxmlAttribute]
+        public int RunLength { get => _runLength; set => _runLength = HelperLookRule.Run(value); }
+
+        private string _edgeLight = HelperLookRule.Ellipse;
+
+        [UxmlAttribute]
+        public string EdgeLight { get => _edgeLight; set { string now = HelperLookRule.EdgeLight(value); if (now == _edgeLight) return; _edgeLight = now; _glow.MarkDirtyRepaint(); } }
+
         public float Deg { get; private set; }
         public Rect? Area { get; set; }
         public IReadOnlyList<Rect> Avoid { get; set; }
-        public VisualElement GlowClip => _glowClip;
+        public VisualElement GlowLayer => _glow;
+        public float? Peak { get => _peak; set { if (_peak == value) return; _peak = value; _glow.MarkDirtyRepaint(); } }
+        public float PeakNow => _peak ?? GlowPeak;
+        private float? _peak;
 
         public EdgeIndicatorView Lead { get; set; }
 
@@ -169,6 +196,7 @@ namespace TileStories.Services
         public float ChevronAlpha { get; private set; }
         public float PlateAlpha { get; private set; }
         public float GlowAlpha { get; private set; }
+        public float StreakAlpha { get; private set; }
         public bool Small => _small.resolvedStyle.display != DisplayStyle.None && _small.style.display != DisplayStyle.None;
         public VisualElement SmallPanel => _small;
         public Vector2 ChevronAt { get; private set; }
@@ -177,6 +205,22 @@ namespace TileStories.Services
         public Color Plate { get; private set; }
         public VisualElement PhotoClip => _photoClip;
         public bool Glass => _ring.Resolve() && _ring.Glass;
+        public IReadOnlyList<VisualElement> Run => _run;
+        public float RunAlpha(int i) => i >= 0 && i < _runLength ? _alphas[i] : 0f;
+        public Vector2 RunAt(int i) => ChevronAt + Toward * ((i - (_runLength - 1) / 2f) * RunStep);
+        public Vector2 Toward => Angle ? Direction(Deg) : Outward(Side);
+
+        public float RunHalf => (_runLength - 1) * RunStep / 2f + RunChevron * 0.25f + RunStroke;
+
+        internal void Light(int i, float alpha, float scale)
+        {
+            if (i < 0 || i >= _run.Length) return;
+            _alphas[i] = Mathf.Clamp01(alpha);
+            var s = new Scale(new Vector3(scale, scale, 1f));
+            _run[i].style.scale = s;
+        }
+
+        internal void LightStreak(float alpha) => StreakAlpha = Mathf.Clamp01(alpha);
 
         public void Hold(Texture photo, string placeName)
         {
@@ -204,28 +248,29 @@ namespace TileStories.Services
             _small.style.display = showSmall ? DisplayStyle.Flex : DisplayStyle.None;
             var area = parent != null ? parent.layout : layout;
             Paired = Pair && Lead != null && side != EdgeSide.None && Lead.Side == side;
+            float half = RunHalf;
             if (Angle && side != EdgeSide.None)
             {
                 var room = Area ?? new Rect(0, 0, area.width, area.height);
-                (ChevronAt, IconAt) = Angled(Deg, Anchor, point, room, ChevronSize, Avoid);
+                (ChevronAt, IconAt) = Angled(Deg, Anchor, point, room, ChevronSize, Avoid, half);
                 Point = ChevronAt;
             }
             else if (Paired)
             {
                 (ChevronAt, IconAt) = Area.HasValue
-                    ? PairedAt(side, Lead.ChevronAt, Lead.IconAt, Area.Value, ChevronSize, Avoid)
+                    ? PairedAt(side, Lead.ChevronAt, Lead.IconAt, Area.Value, ChevronSize, Avoid, half)
                     : PairedAt(side, Lead.ChevronAt, Lead.IconAt, area.width, area.height, ChevronSize);
                 Point = Side == EdgeSide.Left || Side == EdgeSide.Right ? new Vector2(point.x, ChevronAt.y) : new Vector2(ChevronAt.x, point.y);
             }
             else if (Anchor.HasValue && side != EdgeSide.None)
             {
-                (ChevronAt, IconAt) = Anchored(side, Anchor.Value, area.width, area.height, ChevronSize);
+                (ChevronAt, IconAt) = Anchored(side, Anchor.Value, area.width, area.height, ChevronSize, half);
                 Point = Side == EdgeSide.Left || Side == EdgeSide.Right ? new Vector2(point.x, ChevronAt.y) : new Vector2(ChevronAt.x, point.y);
             }
-            else ChevronAt = ChevronCentre(side, point, area.width, area.height, ChevronSize);
+            else ChevronAt = ChevronCentre(side, point, area.width, area.height, ChevronSize, half);
             if (showSmall)
             {
-                float sh = _small.layout.height, sw = _small.layout.width;
+                float sh = _small.layout.height;
                 if (_pill) { PlacePill(); PlaceArrow(); _paint.MarkDirtyRepaint(); return; }
                 var r = SmallRect(side, point, area.width, area.height, float.IsNaN(sh) || sh < SmallHeight ? SmallHeight : sh, SmallWidth, SmallOff);
                 _small.style.left = r.x;
@@ -236,19 +281,21 @@ namespace TileStories.Services
             _paint.MarkDirtyRepaint();
         }
 
+        private (Vector2, Vector2, float, int, string, Rect, Rect?, float) _drawn;
+
         private void PlaceGlow()
         {
             bool on = Angle && Side != EdgeSide.None && GlowAlpha > 0f;
-            _glowClip.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+            _glow.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
             if (!on) return;
-            var parentArea = parent != null ? parent.layout : layout;
-            var room = Area ?? new Rect(0, 0, parentArea.width, parentArea.height);
-            _glowClip.style.left = room.x;
-            _glowClip.style.top = room.y;
-            _glowClip.style.width = room.width;
-            _glowClip.style.height = room.height;
-            GlowBox = room;
-            _glowFill.MarkDirtyRepaint();
+            _glow.style.opacity = GlowAlpha;
+            var whole = parent != null ? parent.layout : layout;
+            GlowBox = new Rect(0f, 0f, whole.width, whole.height);
+            var room = Area ?? GlowBox;
+            var now = (ChevronAt, IconAt, Deg, _runLength, _edgeLight, room, Anchor, PeakNow);
+            if (now.Equals(_drawn)) return;
+            _drawn = now;
+            _glow.MarkDirtyRepaint();
         }
 
         public Rect GlowBox { get; private set; }
@@ -261,9 +308,12 @@ namespace TileStories.Services
 
         public static Vector2 Direction(float deg) => new(Mathf.Cos(deg * Mathf.Deg2Rad), Mathf.Sin(deg * Mathf.Deg2Rad));
 
-        public static (Vector2 Chevron, Vector2 Icon) Angled(float deg, Rect? anchor, Vector2 point, Rect area, float chevron, IReadOnlyList<Rect> avoid = null)
+        private static float Spacing(float chevron, float runHalf) => chevron * 1.4f + Mathf.Max(0f, runHalf - chevron * 0.7f);
+
+        public static (Vector2 Chevron, Vector2 Icon) Angled(float deg, Rect? anchor, Vector2 point, Rect area, float chevron, IReadOnlyList<Rect> avoid = null,
+            float runHalf = 0f)
         {
-            float d = chevron * 1.4f;
+            float d = chevron * 1.4f, gap = Spacing(chevron, runHalf);
             var dir = Direction(deg);
             Vector2 icon;
             if (anchor.HasValue && anchor.Value.width > 0f && anchor.Value.height > 0f)
@@ -273,9 +323,9 @@ namespace TileStories.Services
                 float ty = Mathf.Abs(dir.y) > 1e-5f ? a.height / 2f / Mathf.Abs(dir.y) : float.MaxValue;
                 icon = a.center + dir * Mathf.Min(tx, ty);
             }
-            else icon = point - dir * d;
-            var chev = icon + dir * d;
-            float keep = Keep(chevron);
+            else icon = point - dir * gap;
+            var chev = icon + dir * gap;
+            float keep = Keep(chevron, runHalf);
             var perp = new Vector2(-dir.y, dir.x);
             var first = Fit(chev, icon, area, keep);
             foreach (float k in new[] { 0f, 1f, -1f, 2f, -2f })
@@ -286,7 +336,8 @@ namespace TileStories.Services
             return first;
         }
 
-        private static float Keep(float chevron) => Mathf.Max(chevron * 0.7f, chevron * KitTheme.Number("--ts-edge-plate-share")) + ChevronInset;
+        private static float Keep(float chevron, float runHalf = 0f) =>
+            Mathf.Max(Mathf.Max(chevron * 0.7f, chevron * KitTheme.Number("--ts-edge-plate-share")), runHalf) + ChevronInset;
 
         public static (Vector2 Chevron, Vector2 Icon) Fit(Vector2 chev, Vector2 icon, Rect area, float keep)
         {
@@ -323,25 +374,43 @@ namespace TileStories.Services
         {
             bool on = Side != EdgeSide.None && ChevronAlpha > 0f;
             _arrow.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+            _streak.style.display = on && StreakAlpha > 0f ? DisplayStyle.Flex : DisplayStyle.None;
+            float g = RunChevron, d = ChevronSize * 1.4f;
+            for (int i = 0; i < _run.Length; i++)
+            {
+                bool lit = on && i < _runLength;
+                _run[i].style.display = lit ? DisplayStyle.Flex : DisplayStyle.None;
+                if (!lit) continue;
+                var at = RunAt(i);
+                _run[i].style.width = _run[i].style.height = g;
+                _run[i].style.left = at.x - g / 2f;
+                _run[i].style.top = at.y - g / 2f;
+                _run[i].style.opacity = ChevronAlpha * _alphas[i];
+            }
             if (!on) return;
-            float d = ChevronSize * 1.4f;
             _arrow.style.width = _arrow.style.height = d;
             _arrow.style.left = ChevronAt.x - d / 2f;
             _arrow.style.top = ChevronAt.y - d / 2f;
-            _arrow.style.opacity = PlateAlpha;
-            _arrowIcon.style.opacity = ChevronAlpha;
-            Rotate toSide = Angle ? new Rotate(Deg + 90f) : new(Side switch { EdgeSide.Left => -90f, EdgeSide.Top => 0f, EdgeSide.Bottom => 180f, _ => 90f });
-            _arrowIcon.style.rotate = toSide;
+            _streak.style.opacity = ChevronAlpha * StreakAlpha;
             bool icon = !string.IsNullOrEmpty(_iconGlyph.Key);
+            if (!Anchor.HasValue && !Paired && !Angle) IconAt = ChevronAt - Outward(Side) * Spacing(ChevronSize, RunHalf);
+            var now = (ChevronAt, IconAt, Angle ? Deg : (float)Side, _runLength, _edgeLight, default(Rect));
+            if (!now.Equals(_placed))
+            {
+                _placed = now;
+                foreach (var c in _run) c.MarkDirtyRepaint();
+                _streak.MarkDirtyRepaint();
+            }
             _iconDisc.style.display = icon ? DisplayStyle.Flex : DisplayStyle.None;
             if (!icon) return;
-            if (!Anchor.HasValue && !Paired && !Angle) IconAt = ChevronAt - Outward(Side) * d;
             _iconDisc.style.width = _iconDisc.style.height = d;
             _iconDisc.style.left = IconAt.x - d / 2f;
             _iconDisc.style.top = IconAt.y - d / 2f;
             _iconDisc.style.opacity = PlateAlpha;
             _iconGlyph.style.opacity = Mathf.Max(PlateAlpha, ChevronAlpha);
         }
+
+        private (Vector2, Vector2, float, int, string, Rect) _placed;
 
         public static Vector2 Outward(EdgeSide side) => side switch
         {
@@ -352,9 +421,9 @@ namespace TileStories.Services
             _ => Vector2.zero,
         };
 
-        public static (Vector2 Chevron, Vector2 Icon) Anchored(EdgeSide side, Rect anchor, float w, float h, float chevron)
+        public static (Vector2 Chevron, Vector2 Icon) Anchored(EdgeSide side, Rect anchor, float w, float h, float chevron, float runHalf = 0f)
         {
-            float d = chevron * 1.4f, half = d / 2f;
+            float d = Spacing(chevron, runHalf), half = chevron * 0.7f;
             var mid = anchor.center;
             Vector2 icon = side switch
             {
@@ -364,7 +433,7 @@ namespace TileStories.Services
                 _ => new Vector2(mid.x, anchor.yMax),
             };
             var chev = icon + Outward(side) * d;
-            float keep = Mathf.Max(half, chevron * KitTheme.Number("--ts-edge-plate-share")) + ChevronInset;
+            float keep = Mathf.Max(Mathf.Max(half, chevron * KitTheme.Number("--ts-edge-plate-share")), runHalf) + ChevronInset;
             var shift = new Vector2(Mathf.Clamp(chev.x, keep, w - keep) - chev.x, Mathf.Clamp(chev.y, keep, h - keep) - chev.y);
             chev += shift;
             icon += shift;
@@ -381,9 +450,10 @@ namespace TileStories.Services
             return (leadChevron + along * step, leadIcon + along * step);
         }
 
-        public static (Vector2 Chevron, Vector2 Icon) PairedAt(EdgeSide side, Vector2 leadChevron, Vector2 leadIcon, Rect area, float chevron, IReadOnlyList<Rect> avoid = null)
+        public static (Vector2 Chevron, Vector2 Icon) PairedAt(EdgeSide side, Vector2 leadChevron, Vector2 leadIcon, Rect area, float chevron, IReadOnlyList<Rect> avoid = null,
+            float runHalf = 0f)
         {
-            float d = chevron * 1.4f, step = d * 1.5f, keep = Keep(chevron);
+            float d = chevron * 1.4f, step = d * 1.5f, keep = Keep(chevron, runHalf);
             bool across = side == EdgeSide.Left || side == EdgeSide.Right;
             var along = across ? Vector2.up : Vector2.right;
             var lead = new List<Rect> { new(leadChevron.x - d / 2f, leadChevron.y - d / 2f, d, d), new(leadIcon.x - d / 2f, leadIcon.y - d / 2f, d, d) };
@@ -400,10 +470,10 @@ namespace TileStories.Services
 
         public VisualElement Arrow => _arrow;
 
-        public static Vector2 ChevronCentre(EdgeSide side, Vector2 p, float w, float h, float? chevronSize = null)
+        public static Vector2 ChevronCentre(EdgeSide side, Vector2 p, float w, float h, float? chevronSize = null, float runHalf = 0f)
         {
             float chevron = chevronSize ?? ChevronPt;
-            float inset = chevron / 2f + ChevronInset, half = chevron / 2f;
+            float inset = Mathf.Max(chevron / 2f, runHalf) + ChevronInset, half = chevron / 2f;
             switch (side)
             {
                 case EdgeSide.Left: return new Vector2(inset, Mathf.Clamp(p.y, half, h - half));
@@ -428,17 +498,76 @@ namespace TileStories.Services
             return new Rect(Mathf.Clamp(x, 0, Mathf.Max(0, w - smallW)), Mathf.Clamp(y, 0, Mathf.Max(0, h - smallH)), smallW, smallH);
         }
 
+        private bool Inks(out Color gold, out Color ink, out float inkW)
+        {
+            gold = ink = default;
+            inkW = 0f;
+            if (!_ring.Resolve()) return false;
+            gold = _ring.Gold;
+            ink = gold;
+            if (ThemeController.TryResolverFor(this, out var theme))
+            {
+                if (theme.TryColour("--ts-line-ink", out var line)) ink = line;
+                if (theme.TryPixels(TsIcon.StrokeToken, out float w)) inkW = w;
+            }
+            return true;
+        }
+
         private void Paint(MeshGenerationContext mgc)
         {
-            if (Side == EdgeSide.None || !_ring.Resolve()) return;
+            if (Side == EdgeSide.None || !Inks(out var gold, out var ink, out _)) return;
             var r = _paint.contentRect;
             if (r.width <= 1f || r.height <= 1f) return;
-            var p = mgc.painter2D;
             var look = _ring.Look;
-            var gold = _ring.Gold;
-            if (GlowAlpha > 0f && !Angle) Glow(p, r, gold, look.EdgePeak * GlowAlpha, look.EdgeMid * GlowAlpha);
-            (ChevronGold, Plate) = (_arrow.resolvedStyle.backgroundColor.a > 0f ? _arrow.resolvedStyle.backgroundColor : gold, _arrowIcon.resolvedStyle.color);
+            if (GlowAlpha > 0f && !Angle) Glow(mgc.painter2D, r, gold, look.EdgePeak * GlowAlpha, look.EdgeMid * GlowAlpha);
+            (ChevronGold, Plate) = (gold, ink);
             Paints++;
+        }
+
+        private void PaintChevron(MeshGenerationContext mgc, int i)
+        {
+            if (Side == EdgeSide.None || i >= _runLength || !Inks(out var gold, out var ink, out float inkW)) return;
+            float g = RunChevron, stroke = RunStroke;
+            var u = Toward;
+            var v = new Vector2(-u.y, u.x);
+            var c = new Vector2(g / 2f, g / 2f);
+            var tip = c + u * (g * 0.25f);
+            var a = c - u * (g * 0.25f) + v * (g * 0.5f);
+            var b = c - u * (g * 0.25f) - v * (g * 0.5f);
+            var p = mgc.painter2D;
+            p.lineJoin = LineJoin.Round;
+            p.lineCap = LineCap.Round;
+            foreach (var (colour, width) in new[] { (ink, stroke + 2f * inkW), (gold, stroke) })
+            {
+                p.strokeColor = colour;
+                p.lineWidth = width;
+                p.BeginPath();
+                p.MoveTo(a);
+                p.LineTo(tip);
+                p.LineTo(b);
+                p.Stroke();
+            }
+        }
+
+        private void PaintStreak(MeshGenerationContext mgc)
+        {
+            if (Side == EdgeSide.None || !Inks(out var gold, out _, out _)) return;
+            var u = Toward;
+            bool icon = !string.IsNullOrEmpty(_iconGlyph.Key);
+            var from = icon ? IconAt + u * (ChevronSize * 0.7f) : RunAt(0) - u * RunStep;
+            var to = RunAt(_runLength - 1);
+            var fade = new Gradient();
+            fade.SetKeys(new[] { new GradientColorKey(gold, 0f), new GradientColorKey(gold, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(gold.a, 1f) });
+            var p = mgc.painter2D;
+            p.lineWidth = RunStroke;
+            p.lineCap = LineCap.Round;
+            p.strokeGradient = fade;
+            p.BeginPath();
+            p.MoveTo(from);
+            p.LineTo(to);
+            p.Stroke();
+            p.strokeGradient = null;
         }
 
         private void Glow(Painter2D p, Rect r, Color gold, float peak, float mid)
@@ -481,10 +610,11 @@ namespace TileStories.Services
 
         public Vector2 GlowCentre => ChevronAt;
 
-        private void PaintEllipse(MeshGenerationContext mgc)
+        private void PaintLight(MeshGenerationContext mgc)
         {
-            if (!Angle || Side == EdgeSide.None || GlowAlpha <= 0f || !_ring.Resolve()) return;
-            Ellipse(mgc.painter2D, _ring.Gold, _ring.Look.EdgePeak * GlowAlpha);
+            if (!Angle || Side == EdgeSide.None || !_ring.Resolve()) return;
+            if (_edgeLight == HelperLookRule.Rim) RimLight(mgc.painter2D, _ring.Gold, PeakNow, Area ?? GlowBox);
+            else Ellipse(mgc.painter2D, _ring.Gold, PeakNow);
         }
 
         private void Ellipse(Painter2D p, Color gold, float peak)
@@ -493,20 +623,86 @@ namespace TileStories.Services
             var v = new Vector2(-u.y, u.x);
             float each = 1f - Mathf.Pow(1f - Mathf.Clamp01(peak), 1f / Bands);
             var at = GlowCentre - GlowBox.position;
+            const int n = 48;
+            var ring = new List<Vector2>(n);
             for (int i = Bands; i >= 1; i--)
             {
                 float k = (float)i / Bands, toward = GlowToward * k, across = GlowAlong * k;
-                p.BeginPath();
-                const int n = 48;
-                for (int j = 0; j <= n; j++)
+                ring.Clear();
+                for (int j = 0; j < n; j++)
                 {
                     float a = 2f * Mathf.PI * j / n;
-                    var pt = at + u * (toward * Mathf.Cos(a)) + v * (across * Mathf.Sin(a));
-                    if (j == 0) p.MoveTo(pt); else p.LineTo(pt);
+                    ring.Add(at + u * (toward * Mathf.Cos(a)) + v * (across * Mathf.Sin(a)));
                 }
-                p.ClosePath();
+                p.BeginPath();
+                Path(p, ring);
+                if (Anchor is Rect piece) Path(p, Inside(piece, ring));
                 p.fillColor = WithAlpha(gold, each);
-                p.Fill();
+                p.Fill(FillRule.OddEven);
+            }
+        }
+
+        private static List<Vector2> Inside(Rect box, List<Vector2> ring)
+        {
+            var poly = new List<Vector2> { new(box.xMin, box.yMin), new(box.xMax, box.yMin), new(box.xMax, box.yMax), new(box.xMin, box.yMax) };
+            float turn = Mathf.Sign(Cross(ring[1] - ring[0], ring[2] - ring[1]));
+            for (int e = 0; e < ring.Count && poly.Count > 0; e++)
+            {
+                Vector2 a = ring[e], b = ring[(e + 1) % ring.Count];
+                var kept = new List<Vector2>();
+                for (int i = 0; i < poly.Count; i++)
+                {
+                    Vector2 c = poly[i], d = poly[(i + 1) % poly.Count];
+                    bool cIn = turn * Cross(b - a, c - a) >= 0f, dIn = turn * Cross(b - a, d - a) >= 0f;
+                    if (cIn) kept.Add(c);
+                    if (cIn != dIn)
+                    {
+                        float ca = Cross(b - a, c - a), da = Cross(b - a, d - a);
+                        kept.Add(c + (d - c) * (ca / (ca - da)));
+                    }
+                }
+                poly = kept;
+            }
+            return poly;
+        }
+
+        private static float Cross(Vector2 a, Vector2 b) => a.x * b.y - a.y * b.x;
+
+        private static void Path(Painter2D p, List<Vector2> points)
+        {
+            if (points.Count < 3) return;
+            p.MoveTo(points[0]);
+            for (int i = 1; i < points.Count; i++) p.LineTo(points[i]);
+            p.ClosePath();
+        }
+
+        private void RimLight(Painter2D p, Color gold, float peak, Rect room)
+        {
+            float reach = RimReach, width = RimWidth, step = RunStep;
+            var at = ChevronAt;
+            var corners = new[] { new Vector2(room.xMin, room.yMin), new Vector2(room.xMax, room.yMin), new Vector2(room.xMax, room.yMax), new Vector2(room.xMin, room.yMax) };
+            p.lineCap = LineCap.Butt;
+            for (int side = 0; side < 4; side++)
+            {
+                Vector2 a = corners[side], b = corners[(side + 1) % 4];
+                float length = Vector2.Distance(a, b);
+                int pieces = Mathf.Max(1, Mathf.CeilToInt(length / step));
+                for (int j = 0; j < pieces; j++)
+                {
+                    var s0 = Vector2.Lerp(a, b, (float)j / pieces);
+                    var s1 = Vector2.Lerp(a, b, (float)(j + 1) / pieces);
+                    float near = 1f - Vector2.Distance((s0 + s1) / 2f, at) / reach;
+                    if (near <= 0f) continue;
+                    for (int band = Bands; band >= 1; band--)
+                    {
+                        p.strokeColor = WithAlpha(gold, 1f - Mathf.Pow(1f - Mathf.Clamp01(peak * near), 1f / Bands));
+                        p.lineWidth = width * band;
+                        p.BeginPath();
+                        p.MoveTo(s0);
+                        p.LineTo(s1);
+                        p.Stroke();
+                    }
+                }
             }
         }
 

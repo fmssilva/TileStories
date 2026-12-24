@@ -105,8 +105,12 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Edge/EdgeIndicatorView.cs"] = new()
             {
                 ["Bands"] = "shape: the glow's raster bands",
-                ["ContrastMin"] = "a11y: the plate's least contrast",
-                ["n"] = "shape: the plate's tessellation steps",
+                ["ContrastMin"] = "a11y: the run's gold on its ink under-line, least contrast",
+                ["n"] = "shape: the edge light's tessellation steps",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Helpers/HelperBeacon.cs"] = new()
+            {
+                ["points"] = "shape: the Playful beacon's star points (H5; U-KIT-HELPERS-1)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Fields/FieldLinesRule.cs"] = new()
             {

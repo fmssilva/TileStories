@@ -492,6 +492,20 @@
     --ts-edge-glow-depth: 26px;
     /* U-WC2-8b: the Angle glow ellipse's half-depth toward the target (~1 cm; across = --ts-edge-glow-along), §20e */
     --ts-cmp-edge-glow-toward: 64px;
+    /* U-KIT-HELPERS-1: the light run's chevron (H1) */
+    --ts-cmp-helper-chevron: 22px;
+    /* U-KIT-HELPERS-1: the gap between two chevrons of the run */
+    --ts-cmp-helper-gap: 6px;
+    /* U-KIT-HELPERS-1: the run's gold line; its ink under-line adds --ts-icon-stroke each side */
+    --ts-cmp-helper-stroke: 4px;
+    /* U-KIT-HELPERS-1: the beacon's disc (H5) */
+    --ts-cmp-helper-beacon: 12px;
+    /* U-KIT-HELPERS-1: how far the beacon's rings spread past its disc */
+    --ts-cmp-helper-ripple: 14px;
+    /* U-KIT-HELPERS-1: the rim edge light's line (H2 Rim) */
+    --ts-cmp-edge-rim-width: 2.6px;
+    /* U-KIT-HELPERS-1: how far along the free area's rim the light reaches from the run */
+    --ts-cmp-edge-rim-reach: 170px;
     /* U-CL K9b (AT-198): was EdgeIndicatorView's MidDepth */
     --ts-edge-mid-depth: 8px;
     /* U-CL K9b (AT-198): was EdgeIndicatorView's ChevronInset */
@@ -1040,6 +1054,19 @@
     --ts-balloon-tail-deep: 0.28;
     /* U-CL K9b (AT-198): was EdgeIndicatorView's PlateR share */
     --ts-edge-plate-share: 0.7;
+    /* U-KIT-HELPERS-1: chevrons in the run by default (app/helpers.json run_length, 1-5) */
+    --ts-cmp-helper-run-length: 2;
+    /* U-KIT-HELPERS-1: a run chevron's alpha at rest */
+    --ts-cmp-helper-rest: 0.14;
+    /* U-KIT-HELPERS-1: the still form's first chevron (Reduce motion, Calm after one run); the tip 1 */
+    --ts-cmp-helper-still: 0.42;
+    /* U-KIT-HELPERS-1: the edge light's low as it breathes with the run */
+    --ts-cmp-helper-glow-low: 0.5;
+    --ts-cmp-edge-glow-peak: 0.35;
+    /* U-KIT-HELPERS-1: Playful's pop: a chevron's scale over 1 as it lights */
+    --ts-cmp-helper-pop: 0.18;
+    /* U-KIT-HELPERS-1: the beacon's rings */
+    --ts-cmp-helper-ripples: 2;
     /* U-CL K9b (AT-198): was ButtonStateRule's RoleHue (a look whose role tokens carry no hue) */
     --ts-el-role-hue-guide: 43;
     /* U-CL K9b (AT-198): was ButtonStateRule's RoleHue (a look whose role tokens carry no hue) */
@@ -1113,6 +1140,8 @@
     --ts-duration-slower: 0.5s;
     --ts-duration-fade: 0.2s;
     --ts-duration-pulse: 1.8s;
+    /* U-KIT-HELPERS-1: the light run: one chevron to the next */
+    --ts-duration-helper-step: 0.18s;
     --ts-duration-drift: 26s;
     --ts-duration-long: 1.1s;
     --ts-duration-press: 0.07s;
@@ -1895,6 +1924,20 @@
     --ts-edge-glow-along: 180px;
     --ts-edge-glow-depth: 26px;
     --ts-cmp-edge-glow-toward: 64px;
+    /* U-KIT-HELPERS-1: the light run's chevron (H1) */
+    --ts-cmp-helper-chevron: 22px;
+    /* U-KIT-HELPERS-1: the gap between two chevrons of the run */
+    --ts-cmp-helper-gap: 6px;
+    /* U-KIT-HELPERS-1: the run's gold line; its ink under-line adds --ts-icon-stroke each side */
+    --ts-cmp-helper-stroke: 4px;
+    /* U-KIT-HELPERS-1: the beacon's disc (H5) */
+    --ts-cmp-helper-beacon: 12px;
+    /* U-KIT-HELPERS-1: how far the beacon's rings spread past its disc */
+    --ts-cmp-helper-ripple: 14px;
+    /* U-KIT-HELPERS-1: the rim edge light's line (H2 Rim) */
+    --ts-cmp-edge-rim-width: 2.6px;
+    /* U-KIT-HELPERS-1: how far along the free area's rim the light reaches from the run */
+    --ts-cmp-edge-rim-reach: 170px;
     --ts-edge-mid-depth: 8px;
     --ts-edge-chevron-inset: 6px;
     --ts-edge-plate-rim: 1.5px;
@@ -2173,6 +2216,19 @@
     --ts-balloon-tape-wave: 1.6;
     --ts-balloon-tail-deep: 0.28;
     --ts-edge-plate-share: 0.7;
+    /* U-KIT-HELPERS-1: chevrons in the run by default (app/helpers.json run_length, 1-5) */
+    --ts-cmp-helper-run-length: 2;
+    /* U-KIT-HELPERS-1: a run chevron's alpha at rest */
+    --ts-cmp-helper-rest: 0.14;
+    /* U-KIT-HELPERS-1: the still form's first chevron (Reduce motion, Calm after one run); the tip 1 */
+    --ts-cmp-helper-still: 0.42;
+    /* U-KIT-HELPERS-1: the edge light's low as it breathes with the run */
+    --ts-cmp-helper-glow-low: 0.5;
+    --ts-cmp-edge-glow-peak: 0.35;
+    /* U-KIT-HELPERS-1: Playful's pop: a chevron's scale over 1 as it lights */
+    --ts-cmp-helper-pop: 0.18;
+    /* U-KIT-HELPERS-1: the beacon's rings */
+    --ts-cmp-helper-ripples: 2;
     --ts-el-role-hue-guide: 43;
     --ts-el-role-hue-story: 206;
     --ts-el-role-hue-media: 338;
@@ -2214,6 +2270,8 @@
     --ts-duration-slower: 0.5s;
     --ts-duration-fade: 0.2s;
     --ts-duration-pulse: 1.8s;
+    /* U-KIT-HELPERS-1: the light run: one chevron to the next */
+    --ts-duration-helper-step: 0.18s;
     --ts-duration-drift: 26s;
     --ts-duration-long: 1.1s;
     --ts-duration-press: 0.07s;

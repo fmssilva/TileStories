@@ -372,18 +372,6 @@
   "token": "--ts-light-star"
  },
  {
-  "type": "TileStories.Services.TopBarRule",
-  "member": "RampKnee",
-  "value": "0.35",
-  "token": "--ts-topbar-fade-knee"
- },
- {
-  "type": "TileStories.Services.TopBarRule",
-  "member": "KneeAlpha",
-  "value": "0.55",
-  "token": "--ts-topbar-fade-knee-alpha"
- },
- {
   "type": "TileStories.Services.TsRoughFrame",
   "member": "TallPill",
   "value": "72",

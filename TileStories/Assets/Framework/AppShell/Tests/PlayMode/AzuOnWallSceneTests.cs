@@ -156,7 +156,7 @@ namespace TileStories.Tests
                 Assert.AreEqual(seen.X + seen.W / 2 < Azu.Box.X + Azu.Box.W / 2, Azu.FacesLeft, "facing the marker");
                 yield return Print("2_arrived_" + look, 0.05f);
                 yield return new WaitForSecondsRealtime(AzuWorldView.TrailFadeS + 0.1f);
-                Assert.AreEqual(0, Azu.Trail.Path.Count, "the comet gone: nothing stays");
+                Assert.AreEqual(0, Azu.Trail.Path.Count, "the comet gone: nothing stays (arrived " + Azu.Arrived + ", " + Azu.Place.Kind + ", walking " + Azu.Walking + ", t " + Time.unscaledTime.ToString("0.00") + ")");
                 yield return Print("3_trail_gone_" + look, 0.05f);
 
                 yield return Put(marker, 1.6f, 0.55f);

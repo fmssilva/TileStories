@@ -1,3 +1,6 @@
+// The chosen place always guided, and the Show frame on wall targets.
+// The card at Half (HalfTop: the sheet's top in the screen UI's points, set by the AppShell's root) guides to the chosen marker; a wall target shown
+// (DC-214, WallShowTargets) gets the kit frame (Helpers Highlight) or the light run toward it (Helpers Toward). Owned by the WorldLayer, ticked once a frame.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -5,17 +8,13 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // The chosen place always guided, and the Show frame on wall targets.
-    // the Show frame on a wall target (DC-214, WallShowTargets). Owned by the WorldLayer, ticked in its one pass per frame.
-    //   - The card at Half (HalfTop: the sheet's top in the screen UI's points, set by the AppShell's root; null = no card, Full or the
     public sealed class ChosenPlaceGuide
     {
         public const string HostName = "chosen-place-guide";
 
         private readonly WorldLayer _layer;
         private VisualElement _host;
-        private TsShowFrame _frame;
-        private EdgeIndicatorView _indicator;
+        private HelperHandle _frame, _indicator;
         private Func<Vector3[]> _shown;
 
         internal ChosenPlaceGuide(WorldLayer layer) => _layer = layer;
@@ -26,8 +25,8 @@ namespace TileStories.Wall
         public WorldFrame Frame { get; private set; }
         public EdgeGuide Guide { get; private set; }
         public ScreenRect Area { get; private set; }
-        public TsShowFrame FrameView => _frame;
-        public EdgeIndicatorView Indicator => _indicator;
+        public TsShowFrame FrameView => _frame?.Part<TsShowFrame>();
+        public EdgeIndicatorView Indicator => _indicator?.Part<EdgeIndicatorView>();
         public bool InView => Guide != null && Guide.Stage == EdgeStage.InView && Frame != null && Frame.OnBand;
 
         public void Show(string id, Func<Vector3[]> corners)
@@ -82,18 +81,20 @@ namespace TileStories.Wall
 
             if (Frame.OnBand && g.Stage == EdgeStage.InView)
             {
-                _frame.Look = Look;
-                _frame.SetQuad(Frame.Quad);
-                _indicator.Show(EdgeSide.None, Vector2.zero, 0, 0, false);
+                FrameView.Look = Look;
+                FrameView.SetQuad(Frame.Quad);
+                _indicator.Hide();
                 return;
             }
-            _frame.Clear();
-            double now = Time.unscaledTimeAsDouble;
-            bool still = UiMotion.Of(_frame, MotionRule.Cue) != MotionForm.Play;
-            float chevron = still ? 1f : (float)EdgeGuideRule.ChevronAlpha(g.Stage, now);
-            float glow = still ? 1f : (float)EdgeGuideRule.GlowAlpha(g.Stage, _indicator.Glass, now);
-            _indicator.Show(g.Side, new Vector2((float)g.X, (float)g.Y), chevron, glow, false, (float)EdgeGuideRule.PlateAlpha(g.Stage));
+            _frame.Hide();
+            _indicator.Move(TargetOf(g));
         }
+
+        public static HelperTarget TargetOf(EdgeGuide g, bool small = false) => new()
+        {
+            Side = g.Side, Point = new Vector2((float)g.X, (float)g.Y), Chevron = (float)EdgeGuideRule.PlateAlpha(g.Stage), Glow = (float)EdgeGuideRule.GlowLevel(g.Stage),
+            Plate = (float)EdgeGuideRule.PlateAlpha(g.Stage), Steady = EdgeGuideRule.Steady(g.Stage), Small = small,
+        };
 
         private MarkerView Chosen()
         {
@@ -117,15 +118,15 @@ namespace TileStories.Wall
             if (_host != null && _host.panel != null) return true;
             var root = _layer.ScreenRoot();
             if (root == null) return false;
+            _frame?.Dispose();
+            _indicator?.Dispose();
             _host = new VisualElement { name = HostName, pickingMode = PickingMode.Ignore };
             _host.style.position = Position.Absolute;
             _host.style.left = 0;
             _host.style.top = 0;
             _host.style.right = 0;
-            _frame = new TsShowFrame();
-            _indicator = new EdgeIndicatorView();
-            _host.Add(_frame);
-            _host.Add(_indicator);
+            _frame = Helpers.Show(HelperKind.Highlight, HelperTarget.On(_host), this);
+            _indicator = Helpers.Show(HelperKind.Toward, HelperTarget.On(_host), this);
             root.Add(_host);
             return true;
         }
@@ -134,10 +135,15 @@ namespace TileStories.Wall
         {
             Frame = null;
             Guide = null;
-            _frame?.Clear();
-            _indicator?.Show(EdgeSide.None, Vector2.zero, 0, 0, false);
+            _frame?.Hide();
+            _indicator?.Hide();
         }
 
-        internal void Dispose() => _host?.RemoveFromHierarchy();
+        internal void Dispose()
+        {
+            _frame?.Dispose();
+            _indicator?.Dispose();
+            _host?.RemoveFromHierarchy();
+        }
     }
 }

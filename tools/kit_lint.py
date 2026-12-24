@@ -38,6 +38,9 @@ Checks (each a section in the output):
   14 world by hand     AddComponent<UIDocument>, worldSpaceSizeMode; in screen UI code or outside the wall's own 3D engine (Wall/Runtime)
                         also transform.(local)position =, WorldShowFrameRule.Project(, .WorldToScreenPoint( outside the world container
                         (WallPanelView, WorldLayer, WallPanelFrame, UiDocumentContent) and the app's screen document (AppScreensHost)
+  21 helper by hand    U-KIT-HELPERS-1 (24 Dec): a helper part (EdgeIndicatorView, TsComet, TsShowFrame) built outside the kit (Services/Runtime/Ui:
+                        its owner Helpers and the parts that hold one) by `new X(`/`new X {` or a typed field/property `X name = new(`; a client asks
+                        Helpers.Show(kind, target, owner). Demos (Dev/) and tests are not read. Baseline: today's builders, each with its HELPERS round
   15 icon by name     U-ICONS-1 (23 Dec): a drawing name (UiIcons) as a string in an icon position (new TsIcon/TsIconButton/
                         TsAnimatedIcon("x"), Icon/Key/Glyph/Function = "x", Animate/AddTool/ShowTag("x"), ActionDef's icon, ItemRef's icon,
                         CardIconKeys.Glyph("x"), UXML icon="x") outside Ui/Components/Icons/: ask the function (TsIcons.Map). A content symbol
@@ -824,6 +827,12 @@ OWNER_RULES = (
               "what goes on the wall or in the world goes through the world container (PlaceWorldGroup, group.Lay, PagePlace.World)",
               ("UIDocument", "worldSpaceSizeMode", "osition", "Project", "WorldTo"),
               scope=lambda p, code: _world_scope(p, code) or WORLD_ALWAYS.search(code) is not None),
+    OwnerRule("21 helper by hand", "helper by hand",
+              r"\bnew\s+(?:EdgeIndicatorView|TsComet|TsShowFrame)\s*[({]|\b(?:EdgeIndicatorView|TsComet|TsShowFrame)\s+\w+\s*(?:\{[^{}]*\}\s*)?=\s*new\s*[({]",
+              # the kit builds them: Helpers (Ui/Components/Helpers) and the kit parts that hold one (TsPointLayer, TsRoughFrame)
+              (KIT_UI,),
+              "a helper built by hand: ask the helpers' owner, Helpers.Show(kind, target, owner) (kit.md «Helpers»)",
+              ("EdgeIndicatorView", "TsComet", "TsShowFrame")),
 )
 
 
@@ -1119,10 +1128,10 @@ SECTION_OF_TAG = {"literal ratchet": "1 literal ratchet", "one glass": "7 one gl
                   "order in assets": "20 order in assets", **{r.tag: r.section for r in OWNER_RULES}}
 SECTION_ORDER = ["1 literal ratchet", "7 one glass", "8 client pages", "9 domain UI classes", "10 path by hand", "11 raw controls",
                  "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name", "16 icon outside the list", "18 world order by hand",
-                 "19 world depth by hand", "20 order in assets", "other"]
+                 "19 world depth by hand", "20 order in assets", "21 helper by hand", "other"]
 # sections born with U-KIT-GUARD2: every baseline line says why it stays (its finding, its round)
 REASONED = {"10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name",
-            "18 world order by hand", "19 world depth by hand", "20 order in assets"}
+            "18 world order by hand", "19 world depth by hand", "20 order in assets", "21 helper by hand"}
 NAMES_OWNER = re.compile(r"\bfinding \d+|\bU-[A-Z0-9]+")
 COUNTED = re.compile(r"^(.*) x(\d+) \(([^()]+)\)$")
 
@@ -1208,6 +1217,7 @@ BLOCK_WHY = {
     "18 world order by hand": "draw orders written outside WorldStackRule (U-WORLD-LAYERS-0 snapshot); a line leaves with its round",
     "19 world depth by hand": "offsets along the wall's normal outside WorldDepth (U-WORLD-LAYERS-0 snapshot); a line leaves with its round",
     "20 order in assets": "draw orders saved in scenes and prefabs (U-WORLD-LAYERS-0 snapshot); a line leaves with its round",
+    "21 helper by hand": "helper parts built outside Helpers (U-KIT-HELPERS-1 snapshot); a line leaves with its HELPERS round",
     "other": "problems with no section tag",
 }
 

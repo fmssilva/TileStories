@@ -264,7 +264,7 @@ def render():
            "## Labels by opt-in", "",
            "Buttons carry no label by default. A page shows a label only for an essential case listed here (the page opts in by name).", "",
            HAND_START, hand_kept().rstrip("\n"), HAND_END, ""]
-    titles = {5: "L5 page skeletons", 4: "L4 components", 3: "L3 elements", 2: "L2 lines and type", 1: "L1 surfaces", 0: "Kit helpers (no level)"}
+    titles = {5: "L5 page skeletons", 4: "L4 components", 3: "L3 elements", 2: "L2 lines and type", 1: "L1 surfaces", 0: "Kit utilities (no level)"}
 
     def cell(s):
         return (s or "-").replace("|", "\\|")

@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 106 nodes, 976 rows (873 decided, 38 Unity-only, 65 later; 17 item lists). Nodes shown: 35 built, 28 built (part), 34 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 105 nodes, 1056 rows (954 decided, 38 Unity-only, 64 later; 17 item lists). Nodes shown: 36 built, 27 built (part), 33 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -115,7 +115,7 @@ Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2
 ### 4.0 · The tree at a glance
 
 - **0 · Editor tools**: 0.1 Editing (M1, built) · 0.2 The scope bar (M2a2, built) · 0.4 Phone preview (M2, built) · 0.6 Editor navigation (M1, built) · 0.3 Profile differences (M14, later) · 0.5 The Scene view (M1, built) · 0.7 Unity's developer chrome (M1, built) · 0.8 The assistant's panel (M14, later) · 0.10 Editor preferences (M1 · M2a2, built)
-- **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Styles (M2.0, built (part)) [1.2.1 Tokens (M2.0, built) · 1.2.3 Elements (M2.0, built) · 1.2.4 Components (M2.0, built) · 1.2.7 Panels (M2.1, built) · 1.2.9 Effect defaults (M2.1, built) · 1.2.8 Page templates (M2.1, planned) · 1.2.10 Materials (M2.1, built) · 1.2.5 Effects (M2.0, built) · 1.2.11 In the world (M3, built) · 1.2.12 Media kit (U-MD1b, built) · 1.2.6 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
+- **1 · App**: 1.1 Profiles (M2a2, built) · 1.2 Styles (M2.0, built) [1.2.1 Base (M2.0, built) · 1.2.2 Level 1 · Surfaces (U-CL-U1, built) · 1.2.3 Level 2 · Lines and light (U-CL-U2, built) · 1.2.4 Level 3 · Elements (U-CL-U3, built) · 1.2.5 Level 4 · Components (M2.0, built) · 1.2.6 Level 5 · Pages and templates (M2.1, built) · 1.2.7 Effects and motion (M2.0, built) · 1.2.8 In the world (M3, built) · 1.2.9 Media kit (U-MD1b, built) · 1.2.10 Lab tools (none, LAB)] · 1.3 Screens (M2.0, built (part)) [1.3.1 Actions (M2.0, built) · 1.3.2 Start and first run (M2a, built (part)) · 1.3.3 Settings and You (M2.0 · M2, built (part)) · 1.3.4 Main AR screen (M2, built) · 1.3.6 Explore and Today's city (M2 · M9, planned) · 1.3.7 Find (M10, built (part))] · 1.4 Sound and haptics (M2, built (part)) · 1.5 Policy (M2, built (part)) · 1.6 On every wall (M14, later) · 1.7 Feedback (M2 · M13, built) · 1.8 Together (M8, planned) · 1.9 After the visit (M11, planned) [1.9.1 What next? (M11, planned) · 1.9.2 Capture and share (M11, planned) · 1.9.3 Album (M11, planned)]
 - **2 · Marker Config**: 2.1 Categories (M3, built) · 2.2 Hierarchy Levels (M3, built (part)) · 2.3 Labels and tags (M3, built (part)) · 2.4 Markers (M3, built (part)) · 2.5 In the world (M3, built) · 2.7 On tap (M3, built)
 - **3 · Places**: 3.1 The wall (M3, built (part)) [3.1.1 Identity and theme (M3, planned) · 3.1.2 Tracking (M3, built) · 3.1.3 Standing (M3, planned) · 3.1.4 The wall's time (M4, built) · 3.1.5 On the wall (M3, planned) · 3.1.6 Questions (M7, built (part)) · 3.1.7 Georeference (M9, planned) · 3.1.8 The wall's media (U-MD1b, built)] · 3.2 A zone (M3, built (part)) · 3.3 A POI (M3, built (part)) [3.3.1 Identity (M3, built (part)) · 3.3.2 Position and shape (M3, planned) · 3.3.3 Marker look (M3, planned) · 3.3.4 Media (M3, built (part)) · 3.3.5 On the wall (M3, planned) · 3.3.6 Card (M3 · M6 · M12, planned) · 3.3.7 Guide script (M5, planned)]
 - **4 · Detail Card**: 4.1 Card (M1 · M12, built (part)) · 4.2 Sections (M1 · M12, built) · 4.3 Blocks (M1 · M12, built) · 4.4 Motion and card effects (M12, planned) · 4.5 Templates (M1 · M12, built (part)) · 4.6 Card Controls (M1 · M2.0 · M12, built) · 4.7 See it as (M12, planned) · 4.9 On the wall (M2, built (part)) · 4.8 Test (none, LAB)
@@ -395,63 +395,36 @@ Definition rows, never scoped by the bar ("Defines every audience"). What an aud
 
 A style is a whole look; each Theme (1.1) picks one. Its rows are design cells (Theme · Mode): an empty cell shows the style's own value; the scope bar's Theme and Mode decide the cell edited (a style's tab moves the bar to the Theme using it). A wall's own pick is 3.1.1 › Theme. The chain: tokens, elements, components, panels, page templates; materials and effects shared.
 
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built (part) 13 of 14
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built
 - **Data:** `D.theme`, `D.app.theme`, `D.app.motion`
 - **Unity:** ThemeAsset, Theme.default.uss, CardTokens.uss, Runtime/UI/Components, FontKeyLibrary
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 - **Never owns:** a part used on one screen (→ 1.3); card-only parts (→ 4.3, 4.6); the guide's own UI (→ 7.1, 7.2); finding parts (→ 1.3.7); media looks (→ 5.2); marker symbols (→ 2.4); a wall's own theme pick (→ 3.1.1 Theme); a domain's own panel (→ its domain: the AR panel is 1.4's from V7f)
 
-##### 1.2.1 · Tokens [D]
+##### 1.2.1 · Base [D]
 
-*the style's values: palette, shape, space, lines, depth, type, glass and accessibility, light and dark*
+*level 0: the style's choices (styles, roundness, density, voice, line style), its fonts, type, icons and shapes, and the global colours (groups, accent, CTA gold, status)*
 
 Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Theme, one cell at a time.
 
 - **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built
-- **Parts, in order:** `ap:look` Tokens (Lab: `ap:look`, `ap:depth`) · `ap:tok` Token table (Lab: `ap:tok`, `ap:adds`; DEV) · `ap:adds` Additions for the ThemeAsset (new; LAB)
+- **Parts, in order:** `ap:look` Base (new) · `ap:colours` Global colours (new; U-CL-U5) · `ap:fonts` Fonts · `ap:type` Type · `ap:icons` UI icons · `ap:frames` Shapes and frames · `ap:tok` Token table (Lab: `ap:tok`, `ap:adds`; DEV) · `ap:adds` Additions for the ThemeAsset (new; LAB)
 - **Unity:** ThemeAsset (styles, knobs, options); ThemeController sets the root classes
-- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
+- **Test:** GlobalColoursEditorNodeTests
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Styles (the catalogue) (list) | decided | `D.theme.styles` | `ap:look` | Glass (the Premium default) · Balloons (the Playful default): each a whole look, its palette, its own knob options, fonts and frames; each Theme picks one (1.1 › Themes). Shown as the node's tabs; + New style comes with V7b. |
 | **Style essentials** | decided |  | `ap:look` | The top group of a style's Tokens: its main choices together, each row the cell it always had: Opacity per mode (Glass opacity; Balloons opaque), Line (Materials › Balloon › Outline), Corners (Roundness), Line style and the Tilt it sets, Accent, Role colours (Button colours) with the seven roles' swatches and contrast, the Balloon values (line, lip, shine, corners, fill), Tape on the card, Sign post on a place. Nothing copied. |
 | Tilt (read only) | decided |  | `ap:look` | Read only: the resting tilt of the loose pieces (the Mini, the tags, the tablet on the wall, a dialog's panel; its buttons straight), set by Line style (--ts-tilt: Sketchy and Doodle 1.4 degrees, Neat 0). Sheets and rows of buttons never tilt. |
-| The seven roles (read only) | decided |  | `ap:look` | Read only: Main, Story, Save, Media, Play, Guide and Destructive in the shown style and mode, each a swatch with its words' contrast (4.5:1 at least). Balloons: orange, sky, mint, pink, grape, sun, red with white ink; dark: the deep tones with cream ink. |
-| Glass material | decided | `D.theme.styles.<style>.material` | `ap:look` | The material the style's glass pieces wear over the camera (the bar, the top buttons, the labels, the chips, the Mini, the panels): Glass or a copy of it (1.2.10). Greyed for a style that draws its own ground (Balloons' sticker). *source 1.2.10 Materials (the glass family).* |
-| Glass opacity | decided | `D.app.theme.glassOpacity` | `ap:look` | How much of the camera the bars' glass hides (the bars, the top buttons, the labels, the chips, the Mini), in linear light: one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every screen at once. Under the readability floor measured on the sunlit and shaded walls (each letter: 95 % of its strokes at 4.5:1, none under 3:1) the row warns; never a block. *cell theme-mode; range 0.5-1.* |
-| Panel glass | decided | `D.app.theme.glassPanel` | `ap:look` | How solid the panels over the camera are (the guide's panel, the AR status, dialogs, notices, the panels in the world): the panel glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every panel at once; text on it keeps 4.5:1. *cell theme-mode; range 0.5-1.* |
-| Sheet glass | decided | `D.app.theme.glassSheet` | `ap:look` | How solid the sheets over the camera are (the card at Half and Full, the search sheet): the sheet glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every sheet at once; text on it keeps 4.5:1. *cell theme-mode; range 0.5-1.* |
-| Stacked sheet glass | decided | `D.app.theme.glassStack` | `ap:look` | How solid a sheet or panel is when it opens over another one (options over the card, a stop sheet over the guide): the stacked glass's alpha, one design cell per Theme and Mode, the style's own value in the theme. Near solid by default, so what lies under it (a title, a picture) never ghosts through its words. A style that draws a solid ground shows it greyed. *cell theme-mode; range 0.5-1.* |
-| Media glass | decided | `D.app.theme.glassMedia` | `ap:look` | The see-through behind media on the camera (the photo, video and then-and-now viewers): the media glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (Premium light 40 %, dark 48 %; Bright light 70 %). A style that draws a solid ground shows it greyed (Playful keeps a solid frame with the camera around it). *cell theme-mode; range 0.2-1.* |
-| Stage glass | decided | `D.app.theme.glassStage` | `ap:look` | The see-through stage behind a 3D model on a page (the camera shows through it): the stage glass's alpha, one design cell per Theme and Mode, 30 % in both styles and both modes. The plate under the controls stays the panel glass. *cell theme-mode; range 0.1-1.* |
-| Tab glass (read only) | decided |  | `ap:look` | The glass of the button tab under a piece and of the disc on a second line: the over glass, derived beside it at the same density (read only; Glass opacity moves it). A style that draws a solid ground shows it greyed. |
-| Bright light | decided | `D.app.brightLight.mode` | `ap:look` | Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' contact shadow stronger, in every look; tokens only (the sun state). Off: the look's own glass. *field app.design:bright_light.mode; options Auto · Off; default "auto".* |
-| Accent | decided | `D.app.theme.accent` | `ap:look` | Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Theme · Mode). *source ThemeTable.Knob; cell theme-mode.* |
-| Gold ink (read only) | decided |  | `ap:look` | Read only: the gold for thin marks on a light panel (a voice wave, a recording dot's ring), mixed with ink so it reads on beige. Light looks wear it; dark looks keep the pure gold. The CTA light itself is always the pure gold. |
 | Roundness | decided | `D.app.theme.roundness` | `ap:look` | Sharp · Soft · Round: the radius steps. A design cell (Theme · Mode). *source ThemeTable.Knob; cell theme-mode.* |
 | Density | decided | `D.app.theme.density` | `ap:look` | Comfortable · Compact: spaces one step down; the card gutter it sets, read only. A design cell (Theme · Mode). *source ThemeTable.Knob; cell theme-mode.* |
-| Control edges | decided | `D.app.theme.edges` | `ap:look` | Clear · Quiet: the controls' outline. A design cell (Theme · Mode). *source ThemeTable.Knob; cell theme-mode.* |
-| Shadows | decided | `D.app.theme.shadows` | `ap:look` | Off · Standard · Strong: the shadow recipes. A design cell (Theme · Mode). *source ThemeTable.Knob; cell theme-mode.* |
 | World depth | decided | `D.app.theme.depth` | `ap:look` | Flat · Layered · Deep: how far the story's parts stand off the wall (label +1 cm, panel +4 cm in Layered), their lean toward the phone (50 %, at most 25 degrees) and their contact shadow. A design cell (Style · Mode); Premium Layered, Playful Flat. *source ThemeTable.Knob; cell theme-mode.* |
 | Type voice | decided | `D.app.theme.voice` | `ap:look` | Editorial · Quiet: the entry pages' display line (Display XL 64 / 56 pt, left, tight) or the hero size, centred. A design cell; Premium Editorial, Playful Quiet. *source ThemeTable.Knob; cell theme-mode.* |
 | Shape motif | decided | `D.app.theme.motif` | `ap:look` | Arch · Scallop · Cartouche · Soft: the shape of the story's own parts (On tap's picture, a place's name on the wall, entry pictures); never app chrome. A design cell; Premium Arch, Playful Soft. *source ThemeTable.Knob; cell theme-mode.* |
 | Button colours | decided | `D.app.theme.buttons` | `ap:look` | Accent · Soft by role · Bold by role: each action its role's face, lip and ink (Story sky, Guide sun, Save coral, Media mint, Play grape), one saturated main per view. A design cell; Premium Accent, Playful Soft by role. *source ThemeTable.Knob; cell theme-mode.* |
 | Line style | decided | `D.app.theme.wobble` | `ap:look` | Clean · Sketchy · Doodle (the data keys neat · sketchy · doodle): a drawn frame's wobble along its whole edge. A design cell (Theme · Mode). *source ThemeTable.Knob; cell theme-mode.* |
-| Formats · the tablet layout (read only) | decided |  | `ap:look` | Read only: phone or tablet, portrait or landscape, from the screen's size (shortest side 600 or more: a tablet; wider than tall: landscape); each format's tokens (the reading column, the side sheet, the bar's width, the columns, the search's width) lay the shell out for it; the safe area through SafeAreaHelper. *source FormatRule.* *Note: Lab: D.theme.formats + screen/formats.css (round L2e); the four formats printed in design_review/l2e/.* |
 | Tokens (11 families) [V] **DEV** | decided | `D.theme` | `ap:tok` | Read only: every token by family (colour roles, tints and gradient, type sizes, space, radius, lines, shadows, glass, motion, alphas, sizes), its value in each Style · Mode cell, its contrast and its Addition mark. The layers (Lab only) beside them. *reads app.design-system.tokens.* |
-
-##### 1.2.3 · Elements [D]
-
-*text, icons and shapes: the fonts, the type steps and roles, the UI icons, the content motif and the drawn frame*
-
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built
-- **Parts, in order:** `ap:fonts` Fonts · `ap:type` Type · `ap:icons` UI icons · `ap:frames` Shapes and frames
-- **Unity:** FontKeyLibrary (Fredoka + Halo), SpriteKeyLibrary (icons), Playful frames as 9-slice sprites
-- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-
-| Row | Status | Data | Part | What it is |
-|---|---|---|---|---|
 | Fonts (read only) | decided |  | `ap:fonts` | One library for the UI and the marker labels; each face row holds its pick, its words (Aa) and its Unity key (DEV). |
 | Text steps (read only) | decided |  | `ap:type` | S 0.9 · M 1 · L 1.2 · XL 1.36; a 13 pt floor. *source TextStepRule.* |
 | Type roles (read only) | decided |  | `ap:type` | The eleven type roles (title, eyebrow, body…): font, size step, weight. *source TsText.Roles.* |
@@ -461,99 +434,209 @@ Every knob is a design cell (Style · Mode); a wall's own pick is 3.1.1 › Them
 | Playful's doodles in UI icons | later · M15 |  | `ap:icons` | W's kids kit as Playful's icon set. *Note: Designed in L15.* |
 | Shapes (read only) | decided |  | `ap:frames` | The content motif (Arch · Scallop · Cartouche · Soft: TsMaskedImage) and Playful's drawn frame from three seeds with a bubble's tail in the same outline (RoughFrame), drawn as samples. *source ThemeTable.Options.* |
 | Playful frames (read only) | decided |  | `ap:frames` | The Balloon frames: drawn per style and mode from the tokens (Materials › Balloon › Outline: Hand-drawn, Brush, Generated; each piece a 9-slice sprite with its line, lip and shine), or W's 9 frames x flat/raised x light/dark = 34 pictures (Hand-drawn W); their 9-slice margins (DEV). *source FrameworkPaths.UiFrames.* |
+| Type roles › Highlight | decided | `D.app.components.type.highlight` | `ap:type` | Off · Brush: the screen's one marked line (the card's eyebrow; a tag or a quote that asks for it) on a painted brush stroke in the Guide colour, its words the Guide ink. Glass Off, Balloons Brush. Unity: a 9-slice sprite behind the label (Import). *cell theme-mode; options Off · Brush; default "Glass: Off; Balloons: Brush".* |
+| Group, About | decided |  | `ap:colours` | The colour of the About group, one home for every place that shows it: the navigation bar's icon and label, the coloured disc and its chosen face, the group's balloons. A design cell (Theme · Mode). *cell theme-mode.* |
+| Group, Stories | decided |  | `ap:colours` | The colour of the Stories group, one home for every place that shows it: the navigation bar's icon and label, the coloured disc and its chosen face, the group's balloons. A design cell (Theme · Mode). *cell theme-mode.* |
+| Group, Media | decided |  | `ap:colours` | The colour of the Media group, one home for every place that shows it: the navigation bar's icon and label, the coloured disc and its chosen face, the group's balloons. A design cell (Theme · Mode). *cell theme-mode.* |
+| Group, Games | decided |  | `ap:colours` | The colour of the Games group, one home for every place that shows it: the navigation bar's icon and label, the coloured disc and its chosen face, the group's balloons. A design cell (Theme · Mode). *cell theme-mode.* |
+| Group, Visit | decided |  | `ap:colours` | The colour of the Visit group, one home for every place that shows it: the navigation bar's icon and label, the coloured disc and its chosen face, the group's balloons. A design cell (Theme · Mode). *cell theme-mode.* |
+| Accent | decided | `D.app.theme.accent` | `ap:colours` | Heritage · Azulejo · Terracotta · Garden · Cobalt, each measured 7:1. A design cell (Theme · Mode). *source ThemeTable.Knob; cell theme-mode.* |
+| Accent colour | decided |  | `ap:colours` | The colour of the accent picked above in this Mode: the chosen ring, the accent line, the accent chevron. A design cell (Theme · Mode). *cell theme-mode.* |
+| CTA gold | decided |  | `ap:colours` | The call-to-action gold: the CTA disc's ring and glow, the CTA outline and the guide's light. A design cell (Theme · Mode). *cell theme-mode.* |
+| Gold ink | decided |  | `ap:colours` | The gold for thin marks on a light face (a voice wave, a read-along word, the CTA chevron), mixed with ink so it reads on beige. A design cell (Theme · Mode). *cell theme-mode.* |
+| Status, info | decided |  | `ap:colours` | The state colour of an information notice: its state disc and its state glow. A design cell (Theme · Mode). *cell theme-mode.* |
+| Status, warning | decided |  | `ap:colours` | The state colour of a warning notice: its state disc and its state glow. A design cell (Theme · Mode). *cell theme-mode.* |
+| Status, ok | decided |  | `ap:colours` | The state colour of a notice that something worked and the ok dot: its state disc and its state glow. A design cell (Theme · Mode). *cell theme-mode.* |
+| Status, error | decided |  | `ap:colours` | The state colour of the error dot: its state disc and its state glow. A design cell (Theme · Mode). *cell theme-mode.* |
+| Demo screen | decided |  | `ap:look` | Opens the App tab's demo screen at level 4 (the whole screen: bars, rows, messages) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. A global colour edited here shows on it at once. *options Normal wall · Wall in the sun · Dark interior; default "normal".* |
 
-##### 1.2.4 · Components [D]
+##### 1.2.2 · Level 1 · Surfaces [D]
 
-*every shared component but the panels (1.2.7): its variants, parts, states, enter and exit, and the options the author picks*
+*level 1: the three depths (raised, flat, sunk), the steps n1-n3 and the two tones (CTA, inverse); every element and component picks these*
 
-A part one screen alone uses stays on that screen's node (1.3); the card's own parts are 4.6's.
+Each face is a depth, a tone and a step (a face inside another rises a step). Its values live in the theme per style and mode (--ts-surf-*); an edit here restyles every surface at once, the demo screen too.
+
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** U-CL-U1 · **Shown:** built
+- **Parts, in order:** `ap:surf` Surfaces (new; U-CL-U1) · `ap:surf-old` Old panels (until U6) (new; U-CL-U5)
+- **Unity:** TsSurface (depth, tone, step) + TsVolume; theme --ts-surf-* (SurfaceRule)
+- **Test:** SurfaceEditorNodeTests
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Raised, step 1 | decided |  | `ap:surf` | The face of a raised surface on the wall (panels, bars, the navigation bar): its alpha over the blurred wall, one cell per Theme and Mode. *cell theme-mode; range 0-1.* |
+| Raised, step 2 | decided |  | `ap:surf` | A raised face on a step-1 face (a group inside a panel): its alpha. No blur of its own; it sits on the glass. *cell theme-mode; range 0-1.* |
+| Raised, step 3 | decided |  | `ap:surf` | A raised face inside a sunk well or on a step-2 face (period keys, the day panel, points): its alpha. *cell theme-mode; range 0-1.* |
+| Light disc | decided |  | `ap:surf` | The light disc (round buttons inside a panel): its alpha. *cell theme-mode; range 0-1.* |
+| Flat | decided |  | `ap:surf` | A flat face (no relief, no shadow): its alpha. *cell theme-mode; range 0-1.* |
+| Sunk | decided |  | `ap:surf` | The floor of a sunk well (segmented control, timeline): its alpha; its inner shadow, edge, ring and lips come with it. *cell theme-mode; range 0-1.* |
+| CTA tone | decided |  | `ap:surf` | The frost over the Guide's lights on a CTA surface: its alpha. The lights stay under it. *cell theme-mode; range 0-1.* |
+| Inverse tone | decided |  | `ap:surf` | The near-solid plate of a notice: its alpha. Text on it keeps 4.5:1. *cell theme-mode; range 0-1.* |
+| Glass blur (px) | decided |  | `ap:surf` | How far the wall behind a step-1 face is blurred, in points. Every step-1 face and the navigation bar use it. *cell theme-mode; range 0-40.* |
+| Glass saturation | decided |  | `ap:surf` | How much colour the blurred wall keeps behind the glass (1 = as it is). *cell theme-mode; range 1-2.* |
+| Bright light | decided | `D.app.brightLight.mode` | `ap:surf` | Auto · Off: outdoors in sun, past its threshold (the camera frame's mean brightness: AR Foundation light estimation) the glass and the chips turn near solid and the wall labels' contact shadow stronger, in every look; tokens only (the sun state). Off: the look's own glass. *field app.design:bright_light.mode; options Auto · Off; default "auto".* |
+| Shadows | decided | `D.app.theme.shadows` | `ap:surf` | Off · Standard · Strong: the shadow recipes. A design cell (Theme · Mode). *source ThemeTable.Knob; cell theme-mode.* |
+| Demo screen | decided |  | `ap:surf` | Opens the App tab's demo screen (level 1: every depth, step and tone) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. Every row above restyles it at once. *options Normal wall · Wall in the sun · Dark interior; default "normal".* |
+| Glass opacity | decided | `D.app.theme.glassOpacity` | `ap:surf-old` | How much of the camera the bars' glass hides (the bars, the top buttons, the labels, the chips, the Mini), in linear light: one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every screen at once. Under the readability floor measured on the sunlit and shaded walls (each letter: 95 % of its strokes at 4.5:1, none under 3:1) the row warns; never a block. *cell theme-mode; range 0.5-1.* |
+| Sheet glass | decided | `D.app.theme.glassSheet` | `ap:surf-old` | How solid the sheets over the camera are (the card at Half and Full, the search sheet): the sheet glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every sheet at once; text on it keeps 4.5:1. *cell theme-mode; range 0.5-1.* |
+| Stacked sheet glass | decided | `D.app.theme.glassStack` | `ap:surf-old` | How solid a sheet or panel is when it opens over another one (options over the card, a stop sheet over the guide): the stacked glass's alpha, one design cell per Theme and Mode, the style's own value in the theme. Near solid by default, so what lies under it (a title, a picture) never ghosts through its words. A style that draws a solid ground shows it greyed. *cell theme-mode; range 0.5-1.* |
+| Media glass | decided | `D.app.theme.glassMedia` | `ap:surf-old` | The see-through behind media on the camera (the photo, video and then-and-now viewers): the media glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (Premium light 40 %, dark 48 %; Bright light 70 %). A style that draws a solid ground shows it greyed (Playful keeps a solid frame with the camera around it). *cell theme-mode; range 0.2-1.* |
+| Stage glass | decided | `D.app.theme.glassStage` | `ap:surf-old` | The see-through stage behind a 3D model on a page (the camera shows through it): the stage glass's alpha, one design cell per Theme and Mode, 30 % in both styles and both modes. The plate under the controls stays the panel glass. *cell theme-mode; range 0.1-1.* |
+| Panel glass (old panels) | decided | `D.app.theme.glassPanel` | `ap:surf-old` | How solid the panels over the camera are (the guide's panel, the AR status, dialogs, notices, the panels in the world): the panel glass's alpha, one design cell per Theme and Mode, the style's own value in the theme (the scope bar picks the cell; the other mode shown beside it). A style that draws a solid ground shows it greyed. One edit restyles every panel at once; text on it keeps 4.5:1. Moved to 1.2.2 (U-CL KIT-U1): the old panels' face until they wear the level-1 surfaces (U6); the level-1 panels use Raised, step 1. *cell theme-mode; range 0.5-1.* |
+
+##### 1.2.3 · Level 2 · Lines and light [D]
+
+*level 2: the outlines (normal, fine, CTA, chosen), the light line and the disc light, the CTA and state glows, the divider and the Playful brush*
+
+Each surface wears its lines by its depth, tone and step: Premium an outline from light to shadow, Playful a hand-drawn brush; the light line on top, the glows on the call to action and on a notice. Its values live in the theme per style and mode; an edit here restyles every surface at once, the demo screen too.2.3).
+
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** U-CL-U2 · **Shown:** built
+- **Parts, in order:** `ap:lines` Lines and light (new; U-CL-U2)
+- **Unity:** LineRule (outline, ring, brush, light, halo) on TsSurface + TsVolume, TsGlint, TsRoughFrame; theme level-2 tokens (valores.md)
+- **Test:** LinesEditorNodeTests
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Outline, normal | decided |  | `ap:lines` | The width of the thin light-to-shadow outline around a raised step-1 face (panels, bars, keys on the wall), in points. Premium wears it; Playful draws the brush instead. *cell theme-mode; range 0-3.* |
+| Outline, fine | decided |  | `ap:lines` | The width of the outline around a face inside another (steps 2 and 3: keys, chips, small discs), in points. *cell theme-mode; range 0-3.* |
+| Outline, CTA | decided |  | `ap:lines` | The width of the gold outline around the one call to action (the guide's panel, its disc), in points. Premium only; Playful marks it with the brush and gold ticks. *cell theme-mode; range 0-4.* |
+| Chosen ring | decided |  | `ap:lines` | The width of the accent ring around the chosen item (a picked period, the chosen point), in points. *cell theme-mode; range 0-4.* |
+| Light line | decided |  | `ap:lines` | How bright the light line along the top of a raised face is (it fades in and out at the corners): its opacity. *cell theme-mode; range 0-1.* |
+| Disc light | decided |  | `ap:lines` | How bright the small arc of light at ten o'clock on a round button is: its opacity. *cell theme-mode; range 0-1.* |
+| CTA glow | decided |  | `ap:lines` | How strong the gold glow around the call to action is: its opacity. Usually softer in the dark mode. *cell theme-mode; range 0-1.* |
+| State glow | decided |  | `ap:lines` | How strong the soft pool of the state colour under a notice is (its lit line stays): its opacity. *cell theme-mode; range 0-1.* |
+| Divider | decided |  | `ap:lines` | How visible the dividing line between rows (the time line, a ruler) is: its opacity over the page. *cell theme-mode; range 0-1.* |
+| Brush | decided |  | `ap:lines` | The width of the hand-drawn brush line around a Playful face, in points (fine and CTA lines follow it). Premium has no brush. *cell theme-mode; range 0.5-3.* |
+| Control edges | decided | `D.app.theme.edges` | `ap:lines` | Clear · Quiet: the controls' outline. A design cell (Theme · Mode). *source ThemeTable.Knob; cell theme-mode.* |
+| Demo screen | decided |  | `ap:lines` | Opens the App tab's demo screen for lines and light (every outline, the light lines, the halos, the divider and the brush) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. Every row above restyles it at once. *options Normal wall · Wall in the sun · Dark interior; default "normal".* |
+
+##### 1.2.4 · Level 3 · Elements [D]
+
+*level 3: each element (discs, chevrons, buttons, fields, segmented, switch, slider, chips, time points, period keys, badge, progress) picks its surface and lines; disc sizes (the group colours are 1.2.1's)*
+
+An element only picks a surface (depth, step, tone) and its lines; it never paints itself. The disc has seven states (disabled, light, normal, coloured, chosen, call to action, both). Its picks live in the theme per style and mode; an edit here restyles every element at once, the demo screens too.2.4).
+
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** U-CL-U3 · **Shown:** built
+- **Parts, in order:** `ap:elements` Elements (new; U-CL-U3)
+- **Unity:** ButtonStateRule (disc states, picks) + ButtonStates.Wear on TsSurface; TsIconButton, TsChevron, TsButton, TsField, TsSegmented, TsSwitch, TsSlider, TsChip, TsStatusDot, TsPeriodKey, TsBadge, TsProgress; theme picks --ts-el-* and --ts-family-* (valores.md)
+- **Test:** ElementsEditorNodeTests
+
+| Row | Status | Data | Part | What it is |
+|---|---|---|---|---|
+| Disc, normal | decided |  | `ap:elements` | The everyday round button: its surface. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Disc, light | decided |  | `ap:elements` | The light disc (sub-row keys, chevrons): a light face with no outline and a bold icon. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Disc, coloured | decided |  | `ap:elements` | A disc that belongs to a group (the bar to choose from): the face of a normal disc, its icon and label in the group's colour. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Disc, chosen | decided |  | `ap:elements` | A chosen disc: filled with the accent, or with its group's colour. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Disc, call to action | decided |  | `ap:elements` | The most important disc of the screen: its surface; the gold call-to-action line and glow come with it. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Disc, call to action and chosen | decided |  | `ap:elements` | The open Guide's disc: filled, with the gold call-to-action line and glow. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Path disc | decided |  | `ap:elements` | The path's disc (the edge arrow to a place off the screen): filled in the CTA gold, its icon dark. Pick a surface per theme and mode. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Chevron, accent line | decided |  | `ap:elements` | The chevron that opens from an accent line: a light disc, its icon in the accent. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Chevron, gold line | decided |  | `ap:elements` | The chevron that opens from a gold (call-to-action) line: a see-through disc with a gold ring and icon. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Button, main | decided |  | `ap:elements` | The main button with words: its surface (filled with the accent). Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Button, glass | decided |  | `ap:elements` | The glass button with words (outline buttons read as glass); a call-to-action button adds the gold line. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Button, tonal | decided |  | `ap:elements` | The tonal button with words: an opaque face. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Button, positive | decided |  | `ap:elements` | The positive button with words: filled with the success colour. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Field button | decided |  | `ap:elements` | The field that opens a list («All · 12»): its surface; open or chosen adds the chosen ring. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Search bar | decided |  | `ap:elements` | The search bar over the camera: its surface. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Field in a panel | decided |  | `ap:elements` | A text field inside a panel: its surface. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Segmented, well | decided |  | `ap:elements` | The well the segmented keys sit in. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Segmented, chosen key | decided |  | `ap:elements` | The chosen key of a segmented control (the others have no face). Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Switch, track off | decided |  | `ap:elements` | The switch's track when off. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Switch, track on | decided |  | `ap:elements` | The switch's track when on. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Switch, knob | decided |  | `ap:elements` | The switch's knob. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Slider, track | decided |  | `ap:elements` | The slider's track. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Slider, fill | decided |  | `ap:elements` | The filled part of the slider's track. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Slider, knob | decided |  | `ap:elements` | The slider's knob. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Chip | decided |  | `ap:elements` | A chip (filter or suggestion): its surface. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Chip, on | decided |  | `ap:elements` | A chip that is on (with its check). Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Time point | decided |  | `ap:elements` | A point on the timeline: its surface; chosen fills it and adds the ring, the call to action adds the gold line. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Status disc | decided |  | `ap:elements` | A notice's state on a disc (offline, info, done): its surface, filled with the state's colour, the icon in the light ink. Pick a surface per theme and mode. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Period key | decided |  | `ap:elements` | The key that names a period on the timeline. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Period key, chosen | decided |  | `ap:elements` | The period key when chosen. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Badge, strong | decided |  | `ap:elements` | The strong badge: its surface. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Progress, track | decided |  | `ap:elements` | The progress bar's track. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Progress, fill | decided |  | `ap:elements` | The filled part of the progress bar. Pick a surface per theme and mode; its lines (call to action, chosen ring) stay as decided. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Disc size, small | decided |  | `ap:elements` | The small disc's size, in points. *cell theme-mode; range 24-48.* |
+| Disc size, medium | decided |  | `ap:elements` | The medium disc's size, in points. *cell theme-mode; range 32-56.* |
+| Disc size, large | decided |  | `ap:elements` | The large disc's size, in points. *cell theme-mode; range 44-72.* |
+| Disc label gap | decided |  | `ap:elements` | The gap between a disc and its label, in points. *cell theme-mode; range 0-8.* |
+| Timeline point | decided |  | `ap:elements` | The size of a timeline's unchosen point, in points. *cell theme-mode; range 8-24.* |
+| Light disc icon stroke | decided |  | `ap:elements` | The stroke of a light disc's bold icon. *cell theme-mode; range 1.5-3.* |
+| Demo screen | decided |  | `ap:elements` | Opens the App tab's demo screen for elements (discs, chevrons, buttons, fields, segmented, time points, period keys, the bar) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. Every row above restyles it at once. *options Normal wall · Wall in the sun · Dark interior; default "normal".* |
+| Element sheets | decided |  | `ap:elements` | Opens a sheet of elements in the Game view, in the four looks: the disc's states (light, normal, coloured, chosen, call to action, both, disabled), its sizes and the two chevrons; or the controls page (segmented, switches, slider, buttons, chips). *options Disc states · Controls; default "disc-states".* |
+
+##### 1.2.5 · Level 4 · Components [D]
+
+*level 4: the bars and rows (top bar, search, filters, sub-row, command rows, navigation) and the messages and Guide (notices, Guide panel, chat, choices, Mini, transfers, balloon) pick their surfaces; the bars' sizes*
+
+A bar, a row or a message only picks a surface (depth, tone, step) and its lines for each of its parts; the elements inside keep their own picks. Its picks and sizes live in the theme per style and mode; an edit here restyles every component at once, the demo screens too.
 
 - **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built
-- **Parts, in order:** `ap:comp` Components
-- **Unity:** Services/Runtime/Ui/Components/<Family>/XxxView ([UxmlElement]), one USS per family; AppComponents (scope cells)
-- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
+- **Parts, in order:** `ap:bars-rows` Bars and rows (new; U-CL-U4A) · `ap:messages-guide` Messages and Guide (new; U-CL-U4B)
+- **Unity:** ComponentPicks (theme picks --ts-cmp-*, valores.md) worn by TsSurface.Wear; TsTopBar, TsFilterPanel, SubRowView, TsTimeline, TsCommandRows, TsTransport, TsNavBar; sizes --ts-navbar-*, --ts-commands-*; ComponentPicks.MessageTokens (theme picks --ts-cmp-*, valores.md) worn by ComponentPicks.Wear; TsNotice, TsBubble, TsChoice, TsMini, TsProgress, FullBalloonView, TsOpenRow; the pin face derived by FullBalloonRule.PinFace
+- **Test:** ComponentsEditorNodeTests
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Components (list) | decided | `D.theme` | `ap:comp` | Each shared component with its options (design cells where it declares them), declared properties, words (Aa) and demo: button, icon button, chip (Edge fade), segmented, switch, slider, row and list, tile, panel, sheet, top bar, dialog, messages (Cue surface), badge, progress, loading (Tiles), bubble, choice, the Stamp, the type roles (Question), the Media frame, the Reconstruction label and How we know. Each component › Variants · Parts · States · Enter and exit (read only, from its declaration; the kit page draws each); a list's rows and a choice's options › Entrance (a design cell: Rise · Alternate sides · Fade · None). |
-| › Toast and banner › App-state notices | decided | `D.app.components.message.notice` | `ap:comp` | How a notice about the app itself looks (offline, a slow network, back online, the pack offer): a solid inverse plate (dark in light mode, light in dark mode), sans, straight, never glass, docked under the search, so it never reads as a place's label. Status disc (the default): the status icon in a round disc of its colour. Edge strip: its colour down the left edge and on the icon. Icon tile: the icon in a small square of its colour. *field app.design:components.notice; options Status disc · Edge strip · Icon tile; default "disc".* |
-| Navigation bar → card.card-controls | decided |  | `ap:comp` | Reference: the Navigation bar is one shared component; its two users set its look: the card's bar of sections (4.6) and the action bar (1.3.4). *Note: Built in the Lab (L2): components/nav.js, family nav. Unity: NavBarView in Services/Runtime/Ui/Components/Navigation/.* |
-| Pointer → app.screens.main-ar-screen | decided |  | `ap:comp` | Reference: the Pointer's options are the main screen's (1.3.4 › Pointing), its one user. *Note: Built in the Lab (L2): components/nav.js, world/pointing.js draws with it. Unity: PointerView.* |
-| Card | decided | `D.app.components.card` | `ap:comp` | Thumb, eyebrow, title, line and its actions (an item list), built on Panel; layouts tag, summary and tile: the Tile uses it; On tap's tag and its summary card take it with the On-tap look picked for M3. *Note: Built in the Lab (L2): components/surfaces.js; the Tile on it; On tap left as is while its look is explored (_6.14 R3). Unity: CardView. Each component's options: D.app.components.<id>.<key> (components/registry.js).* |
-| Sub-row › Well | decided | `D.app.components.wellLook` | `ap:comp` | The look of the open Sub-row's well: Raised (the default: the lightest surface on the bar's glass) · Sunk (pressed into it) · Glow (an accent rim). Every Sub-row in the app takes it unless a screen sets its own. *field app.design:components.wellLook; options Raised · Sunk · Glow; default "raised".* |
-| Sub-row › Period keys | decided | `D.app.components.periodLook` | `ap:comp` | The look of the period keys over the time dots: Raised (the default) · Glow and underline · Outline. The keys stand 2 pt apart; the dots are 22 pt, the chosen one in the accent, the moment in the wall's gold. *field app.design:components.periodLook; options Raised · Glow and underline · Outline; default "raised".* |
-| Navigation bar · Deformation | decided | `D.app.components.navBar.depth` | `ap:comp` | How the bar's edge bends under the chosen button, from -1 to 1. -1 (the default): it sinks into a cradle round the chosen button's disc. 0: the bar stays flat. 1: it rises into a bell round the disc. Only the chosen button bends the bar; the lit button never does (it is bigger and lit instead). Both bars wear it: the action bar and the card's bar of sections. *field app.design:components.navDepth; range -1-1; default -1.* *Note: Decided NB-18..20 (one signed slider, sink by default). Unity: TsNavBar.AppDepth, read by MainScreenHost and the card's NavBarView.* |
-| Navigation bar › Highlight | decided | `D.app.components.navBar.highlight` | `ap:comp` | One button can be lit as the more important one: a disc with volume, a little higher than the row (the action bar lights the guide's star). It is a look, not a selection: no button is chosen until the visitor taps it or is on its page; a chosen button shows its ring on top of the light. None: every button is the same. *field app.design:components.navHighlight; options One button · None; default "one".* *Note: Built in the Lab (V7m): components/nav.js navBar highlight. Unity: TsNavBar.Highlight.* |
-| Navigation bar › Highlight look | decided | `D.app.components.navBar.hiLook` | `ap:comp` | Lit and raised (recommended): the lit disc stands a little higher than the row. Lit only: the same disc at the row's height. Either way the lit item wears the CTA light (the gold glow), never the Selected accent alone. *field app.design:components.navHiLook; options Lit and raised · Lit only; default "raised".* *Note: Built in the Lab (V7m): components/nav.js navBar hiLook. Unity: TsNavBar.Look.HiLook.* |
-| Avatar button (read only) | decided |  | `ap:comp` | Read only: the guide's one button everywhere (the guide panel's head, the bar, floating at half screen, the Mini): the chosen mascot's face, a ring with the tour's time and a badge with what a tap does (play, pause, stop). Sizes S, M, L; states CTA, Talking, Paused, Listening, Thinking, Out (Azu is elsewhere: the app's ✦ in ink with the ring), plus Selected (the accent behind the face). The gold CTA light stays in every state; the voice moves the ring's width and the face's scale; under Reduce motion it stays still. |
-| Buttons › Selected › Form (read only) | decided |  | `ap:comp` | Read only: how a selected button shows, chosen by where it is used, never per wall. Strong (the app's default): the face painted in the accent or its role's tone (the App tab, the bars). Checked: the accent ring on a light face with a ✓ badge on the disc's corner, or a ✓ before the words (the gallery's kinds, the item page's Animate, Full, See through, Turn with the phone, Parts, Tour, CC and Words, the Mini's pause). Thumb: the Segmented's sliding thumb, no ✓. Selected stays one of the four states (Normal, CTA, Selected, CTA + Selected). |
-| Voice recorder (read only) | decided |  | `ap:comp` | Read only: the guide's recorder over its panel. Tap the mic: the panel darkens ("Listening..."), the plate records (dot, time, wave; delete, pause, send); paused it plays the take back (play, wave, time; delete, record more, send). Hold the mic: lifting sends, sliding left cancels, sliding up locks it on. Recording is the CTA gold (the dot and the wave in Gold ink, the time in ink); red only on delete and "Let go to cancel". Plates: glass with light from above (Premium), an opaque drawn plate (Playful). A sound and a vibration at start, cancel and send. |
-| Read-along (read only) | decided |  | `ap:comp` | Read only: the light on the words being said, wherever they show (captions, the guide's panels, a block's own text, pages). Its look is the theme's read-along tokens: the head word lit with a gold underline, a continuous band per line with a tail fading behind it; dark looks use a lighter head so the lit word keeps its contrast. Its style, trail and glide are the guide's (7.1.3 Highlight what is read). |
-| Show frame (read only) | decided |  | `ap:comp` | Read only: the camera corners that show a detail: four gold corners with a dark line, 28 % of the shorter side (12-26 pt), 44 pt on a point; a small detail zooms in by one factor (at most 4x); a soft close after 1.2 s. Used by the card, the 3D model and the wall. How the guide uses it: 7.2 Focus. |
-| Demo hand (read only) | decided |  | `ap:comp` | Read only: the see-through hand that shows the visitor's own way to something: it glides in from about 1.4 cm away from the side that covers no words being read, presses, leaves a soft grey ring and taps the real control; a scroll shows a small pill that bobs the way the page moves. Under Reduce Motion only the ring and the tap. Who uses it: tours, the live guide's shows, Show me, the Lay it on the wall game's hints. On or off: 7.2 The hand shows the way. |
-| Timeline (read only) | decided |  | `ap:comp` | Read only: one timeline for Media, the Stories block and By date; its lanes are the wall's Years stops (3.1.4). Lanes: a rail with one ring per lane; a closed lane is one row (its date, its name and how many); only the lane under the dashed now line opens, with its media, its ring filled. Scrolling the lanes moves the wall's time; moving the time scrolls them (a glide, a jump under Reduce Motion). The Stories block draws its dated events with it, down the card or side by side. |
-| Panel bar (read only) | decided |  | `ap:comp` | Read only: the bar at the top or the foot of a page, a panel or the dock. Top bar surfaces, chosen on their own by what is under the bar: Page (the sheet's own colour, nearly solid down to just under the buttons, then a short soft fade; no shadow under the bar) or Over a picture (no band: dark round buttons and a dark capsule for the title, with a light veil under the phone's status line). Other surfaces: Opaque (the page's own colour: the dock's head and the full pages'), Glass (the band) and Gradient (a bottom bar's fade). Forms: the Top bar (✕ or ‹ at the left, the title over the path, one or two round buttons at the right; the other place plain, lit as an option) or a row it carries (the item page's head). |
-| The path (read only) (read only) | decided |  | `ap:comp` | The way back through the pages opened this visit, under every page's title off the main screens: it starts with where the visitor started (the main screen, Explore or You), then the place, «…» for the pages between, and the page before. Always shown. ‹ goes one page back (a long press opens the list), a tap on the path opens «Your path history», ✕ goes back to where it started. At most 20 pages, the start kept, the place at most 30 % of the line; this visit only. *Note: Decided NB-60..89, MD-539/540. Unity: PathLineView + PathListView in Services/Runtime/Ui/Path (the router's path, AppShell); under the Panel bar: every page's head carries it (MD-482, 553).* |
-| Item bar (read only) | decided |  | `ap:comp` | Read only: the item page's bar, in the place and at the height of the card's bar (66 pt), on the Navigation bar's frame: the Guide button first, then the list's thumbnails (the open one ringed in the accent, each with its kind's mark), then «3 of 12» (a filtered list counts only its own: «2 of 5»). A swipe goes to the next item, a tap on a thumbnail opens it; at the ends it stops (no wrap). |
-| Chevron (read only) | decided |  | `ap:comp` | Read only: one family of chevrons. Primary: the glass disc with its edge, raised (open or close a panel or a page). Secondary: the disc's face at 40 %, no edge, no shadow (open a row, the filters). Alert: the gold ring and a glow that breathes every 1.6 s (the way to a container in the world); under Reduce motion it stays still. Up, down, left or right. |
-| Point marker (read only) | decided |  | `ap:comp` | Read only: a point on a picture, a video (at its moment), a 360, a 3D model or the wall: the numbered disc in the section's colour with a white ring, in a 44 pt target; a point that opens another place wears the link badge; the chosen point an accent ring. |
-| States › Empty (read only) | decided |  | `ap:comp` | Read only: what a page shows when its target is not there yet. Form Coming soon: the theme's illustration, the light gold pill «Coming soon», the title, one line and the ways on (a main button, Back). Serves the Media and any target not yet published. |
-| Countdown pill (read only) | decided |  | `ap:comp` | Read only: a ring that empties over the seconds, "Closes in N" and Keep open. It goes at the end, on Keep open or on any tap in its panel. Under Reduce motion only the number shows. |
-| The card-only parts → card.card-controls | decided |  | `ap:comp` | Navigation bar, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6. |
-| Map | later · M9 |  | `ap:comp` | A shared map component (moved up from 4.3's element look); waits on Unity's map engine. |
-| **Mini player** | later · M5 |  | `ap:comp` | One element for the card's audio and the guide's Mini: its look, resume, keep the audio; its place on the main screen is 1.3.4's. *Note: Its rows are designed in L5 (the card's 4.1 Mini player and the guide's Mini merge here).* |
-| Kinds (list) | decided | `D.app.components` | `ap:comp` | Inside each component's foldout: one foldout per kind (Primary · Secondary · Quiet · Outline · Text · Success · Warning · Destructive, as the family has them): its roles (ground, ink, edge) in the bar's Theme and mode with their contrast, its states with their cue (never colour alone), its contexts (content, app chrome), its Unity classes. Read only: a style restyles every kind through its roles (1.2.1). *source components/registry.js compVariants, COMP_ROLES, COMP_STATES; Unity: the View's ts-<cls>--<kind> / --<state> / --chrome.* |
-| Material (pick) | decided | `D.app.components.<component>.material` | `ap:comp` | In each component that sits over the camera (button, icon button, field, sheet, dialog, tile): the material it wears in the app chrome, a dropdown of 1.2.10's materials (Glass, Solid, Balloon: the balloon's face, the line and the hard lip, round V7d3); one it cannot wear yet greyed with the reason (V7d). *cell theme-mode; default "Glass (Balloons: Solid; Sheet, Dialog, Tile: Solid)".* |
-| Label type (pick) | decided | `D.app.components.button.type` | `ap:comp` | The type role of a medium button's words, from 1.2.3's type roles; small and large keep their size's. *default "label".* |
-| Configured (list) | decided | `D.app.components.<component>.configured` | `ap:comp` | Inside each component's foldout: its kinds, then its named copies (Name, Kind, Context; red Delete, a pick of it falls back to the first kind; + New configured …): what a panel's pick (1.2.7) lists. + New… on a pick adds a copy of the one picked here and opens it. |
-| Text field and search box (list) | decided | `D.app.components.field` | `ap:comp` | The field family: the text field and the search box (the AR screen's top row only places it): Form (plain, outlined; a design cell), Material (app chrome); states empty, focus, filled, error (a ! and its message), disabled, loading. The guide's ask bar, Find's search, the tour end's ask and the postcard's words take its input part. |
-| Text field and search box › Lines (read only) | decided |  | `ap:comp` | Read only: 1 · up to 3. A field of up to 3 lines (the guide's ask bar) grows with its words and scrolls inside past the third; Enter is a new line and only Send sends (Ctrl or Cmd + Enter on a physical keyboard); the phone's keyboard is multiline. Its words fall to their short form when the long ones do not fit, never cut. Its tool is the mic while empty and Send (the paper plane) once it holds words. Raised on a lit panel: near white with Premium's glass volume; Playful keeps its outlined field. |
-| Text field and search box › Field button (read only) | decided |  | `ap:comp` | Read only: the field as one button (the gallery's filters): the count and what is shown, bold first, the rest fading under the filter icon when it does not fit; sized to its words, at the row's end. Pressed: a touch smaller and sunk. Chosen: the accent ring, words and icon. Open: chosen, a ring outside it and the up chevron; no notch. Regular or compact (40 pt). |
-| Segmented › Size (read only) | decided |  | `ap:comp` | Read only: Regular · Compact. Compact is one 40 pt pill row, each segment as wide as its words, words in every look; it never becomes a list; the chosen segment is the look's own (a raised thumb in Premium, the accent in Playful) with no hand stroke. |
-| Effects (pick) | decided | `D.app.components.<component>.<effect>` | `ap:comp` | In each component: Button (Press motion, Press sound, Press haptic, Entrance), Chip (Press motion), Switch (Press haptic), Panel, Sheet, Dialog, Toast and banner (Entrance), List and row, Choice (Entrance): From the style, a preset of the role, or + New… (a copy in 1.2.5); a set value shows ↺. *default "From the style (1.2.9)".* |
-| Type roles › Highlight | decided | `D.app.components.type.highlight` | `ap:comp` | Off · Brush: the screen's one marked line (the card's eyebrow; a tag or a quote that asks for it) on a painted brush stroke in the Guide colour, its words the Guide ink. Glass Off, Balloons Brush. Unity: a 9-slice sprite behind the label (Import). *cell theme-mode; options Off · Brush; default "Glass: Off; Balloons: Brush".* |
-| Sheet › Free height (read only) | decided |  | `ap:comp` | Read only: the dock rests anywhere between Peek (3 cm) and half the screen where the finger leaves it; a flick snaps to a stop; pulled under 0.6 x 3 cm it closes. A tap on its handle toggles the block's height and half; each block's height is kept for the visit. Its thin head: a 12 pt grab zone and one 40 pt row (filters, or the page's controls with the 3 pt progress edge), the content at 60 pt. *Note: Decided MD-164, MD-191, MD-264, MD-266, MD-267, MD-309, MD-400.* |
+| Top bar → app.design-system.surfaces | decided |  | `ap:bars-rows` | Reference: the top bar is the flat surface with the top gradient, one home in Level 1 · Surfaces; its discs are the elements'. |
+| Search bar → app.design-system.elements | decided |  | `ap:bars-rows` | Reference: the search bar is the search field element (Level 3 · Elements); its filter is a bare icon, no disc. |
+| Filters panel, body | decided |  | `ap:bars-rows` | The filters panel's outer body (its title above the inner box). Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Filters panel, inner box | decided |  | `ap:bars-rows` | The filters panel's inner box: the segmented control, the kinds, the periods and the order. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Sub-row, body | decided |  | `ap:bars-rows` | The sub-row's body under a card's bar. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Sub-row, period well | decided |  | `ap:bars-rows` | The well that holds the period keys, in the sub-row and in the filters panel. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Sub-row, day line | decided |  | `ap:bars-rows` | The second line under the chosen period key (its days), in the sub-row and in the filters panel. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Command rows, body | decided |  | `ap:bars-rows` | The command rows' body. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Command rows, item tier | decided |  | `ap:bars-rows` | The upper tier that holds the item's own commands (play, back, forward). Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Command rows, item tier height | decided |  | `ap:bars-rows` | The upper tier's height, in points. *cell theme-mode; range 36-64.* |
+| Command rows, disc size | decided |  | `ap:bars-rows` | The size of the command discs, in points. *cell theme-mode; range 28-48.* |
+| Command rows, play size | decided |  | `ap:bars-rows` | The size of the play disc, in points. *cell theme-mode; range 36-56.* |
+| Command rows, lower row height | decided |  | `ap:bars-rows` | The lower row's height, in points. *cell theme-mode; range 36-56.* |
+| Command rows, call to action size | decided |  | `ap:bars-rows` | The size of the call-to-action disc at the lower row's end, in points. *cell theme-mode; range 32-56.* |
+| Command rows, gap | decided |  | `ap:bars-rows` | The gap between the two tiers, in points. *cell theme-mode; range 0-16.* |
+| Navigation, body | decided |  | `ap:bars-rows` | The body of the navigation bars (the main bar and the card's bar), along its shape. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Navigation, bar height | decided |  | `ap:bars-rows` | The navigation bar's height, in points. *cell theme-mode; range 44-72.* |
+| Navigation, chosen disc | decided |  | `ap:bars-rows` | The chosen item's disc, in points. *cell theme-mode; range 36-64.* |
+| Navigation, icon size | decided |  | `ap:bars-rows` | An item's icon, in points. *cell theme-mode; range 16-28.* |
+| Navigation, guide size | decided |  | `ap:bars-rows` | The guide's picture in the card's bar, in points. *cell theme-mode; range 28-48.* |
+| Navigation, label gap → app.design-system.elements | decided |  | `ap:bars-rows` | Reference: the gap between an item's icon and its word is the discs' label gap (Elements), one home for every disc. |
+| Navigation, highlight rise | decided |  | `ap:bars-rows` | How far the highlight disc rises above the bar, in points. *cell theme-mode; range 0-24.* |
+| Navigation, highlight size | decided |  | `ap:bars-rows` | The highlight disc's size, in points. *cell theme-mode; range 36-64.* |
+| Navigation, cradle half-width | decided |  | `ap:bars-rows` | Half the width of the cradle the bar sinks into under the chosen disc, in points. *cell theme-mode; range 30-90.* |
+| Card bar sections → card.sections | decided |  | `ap:bars-rows` | Reference: the card's bar shows one item per section; the sections, their order and their words are the card's (Sections). |
+| Navigation bar · Deformation | decided | `D.app.components.navBar.depth` | `ap:bars-rows` | How the bar's edge bends under the chosen button, from -1 to 1. -1 (the default): it sinks into a cradle round the chosen button's disc. 0: the bar stays flat. 1: it rises into a bell round the disc. Only the chosen button bends the bar; the lit button never does (it is bigger and lit instead). Both bars wear it: the action bar and the card's bar of sections. *field app.design:components.navDepth; range -1-1; default -1.* *Note: Decided NB-18..20 (one signed slider, sink by default). Unity: TsNavBar.AppDepth, read by MainScreenHost and the card's NavBarView.* |
+| Navigation bar › Highlight | decided | `D.app.components.navBar.highlight` | `ap:bars-rows` | One button can be lit as the more important one: a disc with volume, a little higher than the row (the action bar lights the guide's star). It is a look, not a selection: no button is chosen until the visitor taps it or is on its page; a chosen button shows its ring on top of the light. None: every button is the same. *field app.design:components.navHighlight; options One button · None; default "one".* *Note: Built in the Lab (V7m): components/nav.js navBar highlight. Unity: TsNavBar.Highlight.* |
+| Navigation bar › Highlight look | decided | `D.app.components.navBar.hiLook` | `ap:bars-rows` | Lit and raised (recommended): the lit disc stands a little higher than the row. Lit only: the same disc at the row's height. Either way the lit item wears the CTA light (the gold glow), never the Selected accent alone. *field app.design:components.navHiLook; options Lit and raised · Lit only; default "raised".* *Note: Built in the Lab (V7m): components/nav.js navBar hiLook. Unity: TsNavBar.Look.HiLook.* |
+| Sub-row › Well | decided | `D.app.components.wellLook` | `ap:bars-rows` | The look of the open Sub-row's well: Raised (the default: the lightest surface on the bar's glass) · Sunk (pressed into it) · Glow (an accent rim). Every Sub-row in the app takes it unless a screen sets its own. *field app.design:components.wellLook; options Raised · Sunk · Glow; default "raised".* |
+| Sub-row › Period keys | decided | `D.app.components.periodLook` | `ap:bars-rows` | The look of the period keys over the time dots: Raised (the default) · Glow and underline · Outline. The keys stand 2 pt apart; the dots are 22 pt, the chosen one in the accent, the moment in the wall's gold. *field app.design:components.periodLook; options Raised · Glow and underline · Outline; default "raised".* |
+| Demo screen | decided |  | `ap:bars-rows` | Opens the App tab's demo screen for bars and rows (the top bar with its search, the filters panel, the card's bar) in the Game view, in the four looks, over the wall picked: normal, in the sun or a dark interior. Every row above restyles it at once. *options Normal wall · Wall in the sun · Dark interior; default "normal".* |
+| Components page | decided |  | `ap:bars-rows` | Opens the page of the bars and rows the demo screen lacks (the command rows, the sub-row's lines, the main bar) in the Game view, in the four looks. *default "components".* |
+| Notice plate | decided |  | `ap:messages-guide` | The system notice's plate (an app state: offline, storage full, a download waiting); its status disc and its buttons are Elements'. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Toast plate | decided |  | `ap:messages-guide` | A short message's plate, the one that shows for a moment and goes by itself. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Guide panel body | decided |  | `ap:messages-guide` | The Guide panel's body, around the guide's words, its chips and its asks. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Guide panel chips | decided |  | `ap:messages-guide` | The suggestion chips on the Guide panel (TRY ASKING). Pick a surface per theme and mode; a neutral plate keeps them apart from the lit panel. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Chat: visitor bubble | decided |  | `ap:messages-guide` | The visitor's bubble in the guide's chat. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Chat: Azu bubble | decided |  | `ap:messages-guide` | The guide's bubble in the chat; the phrase being read lights up inside it. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Choice card | decided |  | `ap:messages-guide` | A choice card the visitor has not chosen. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Choice card chosen | decided |  | `ap:messages-guide` | A choice card once chosen. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Mini body | decided |  | `ap:messages-guide` | The guide's mini player: the small bar that stays while the visitor walks. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Transfer plate | decided |  | `ap:messages-guide` | A transfer's plate: a download or an upload with its progress. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Transfer action | decided |  | `ap:messages-guide` | The Transfer's one action (Download, Try again, Remove). Pick a surface per theme and mode: a filled pill on the plate, its words keep the best contrast. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Balloon body | decided |  | `ap:messages-guide` | The On-tap balloon's body; its colour comes from the place's group. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Balloon label tape | decided |  | `ap:messages-guide` | The tape the balloon's name sits on. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Pin face | decided |  | `ap:messages-guide` | Derived, not a surface: a pin's face takes its group's one hue; this value (hsv S V) sets that hue's saturation and brightness per theme and mode. Shown here; it lives in the theme. *cell theme-mode.* |
+| Open row plate | decided |  | `ap:messages-guide` | An open row's plate: a row that opens in place to show more. Pick a surface per theme and mode; the elements inside keep their own picks. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Animate icon disc | decided |  | `ap:messages-guide` | The disc under an Animate icon over the wall. Pick a surface per theme and mode; the darks want an opaque dark face. *cell theme-mode; options Raised n1 · Raised n2 · Raised n3 · Raised light · Raised auto · Raised n2 chosen · Raised n3 chosen · Raised auto chosen · Raised n1 call to action · Raised n1 inverse · Flat · Flat chosen · Sunk · Sunk chosen.* |
+| Toast and banner › App-state notices | decided | `D.app.components.message.notice` | `ap:messages-guide` | How a notice about the app itself looks (offline, a slow network, back online, the pack offer): a solid inverse plate (dark in light mode, light in dark mode), sans, straight, never glass, docked under the search, so it never reads as a place's label. Status disc (the default): the status icon in a round disc of its colour. Edge strip: its colour down the left edge and on the icon. Icon tile: the icon in a small square of its colour. *field app.design:components.notice; options Status disc · Edge strip · Icon tile; default "disc".* |
+| Aurora | decided | `D.app.materials.glass.aurora` | `ap:messages-guide` | On (the default) · Off: the guide's Live panels carry slow lights behind the words, warm in light mode, the aurora in dark; capped so the words keep 7:1; never on another panel. *field app.design:components.aurora; options On · Off.* |
+| Live light | decided |  | `ap:messages-guide` | How the guide's Live panels move: Comet (a gold light runs round the edge, faster while it thinks), Still (the lights stand, the edge stays lit) or Off (the CTA light only). Reduce Motion always stands still. *field app.design:components.liveLight; options Comet · Still · Off; default "comet".* |
+| Messages page | decided |  | `ap:messages-guide` | Opens the App tab's page of messages and the guide (the notice, the Guide panel, the chat, the choices, the mini, the transfers, the balloon, the small parts) in the Game view, in the four looks. Every row above restyles it at once. *default "messages".* |
 
-##### 1.2.7 · Panels [D]
+##### 1.2.6 · Level 5 · Pages and templates [D]
 
-*the generic panels: panel, card, sheet, top bar, dialog, toast and banner, the navigation bar*
-
-The component registry's panel families, each configured once per style; a domain composes them (the AR panel is 1.4's, On tap's bodies 2.7's).
-
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.1 · **Shown:** built
-- **Parts, in order:** `ap:panels` Panels (M2.1)
-- **Unity:** ThemeAsset.styles and ThemeAsset.surfaces (PROPOSED, V7 block 13)
-- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-
-| Row | Status | Data | Part | What it is |
-|---|---|---|---|---|
-| Panels (list) | decided | `D.app.components` | `ap:panels` | Panel, Card, Sheet and grabber, Top bar, Dialog, Toast and banner, Navigation bar: one foldout each, its options (picked once for the app; a varying one per Theme · Mode cell), variants, parts, states and Unity home. |
-| Each panel's picks (pick) | decided | `D.app.components.<panel>.<pick>` | `ap:panels` | The chain: a panel picks configured components and a material. Dialog: Main button (Primary), Other button (Text), Material (Solid); a Warning or Destructive dialog draws its main button in its own kind. Toast and banner: Action button (Text). Sheet: Material (Solid). Panel: Popup material (Solid; the anchored panel, a term's definition). *cell theme-mode.* |
-| Panel · States (read only) | decided |  | `ap:panels` | Normal · CTA · Live: a panel that invites wears the gold CTA light; the guide's panels are Live: a gold comet round the edge, slow lights behind the words and a glow that follows the voice. Their owner declares it. |
-| Panel · Top row inset (read only) | decided |  | `ap:panels` | Read only: a panel's top row of buttons, the same on every panel: touch targets from the very top edge and a small step from the sides, so round buttons sit evenly in the corners; the Mini stays centred. |
-
-##### 1.2.9 · Effect defaults [D]
-
-*the style's default per role from the library: 9 motions, 3 sounds, 2 haptics*
-
-What every component, panel and template of the style plays unless it names its own effect (V7e).
-
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.1 · **Shown:** built
-- **Parts, in order:** `ap:fxdef` Effect defaults (M2.0)
-- **Unity:** ThemeAsset.styles[i].effects (EffectRoleRows); played by UiEffects
-- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-
-| Row | Status | Data | Part | What it is |
-|---|---|---|---|---|
-| Effect per role (list) | decided | `D.theme.styles[].effects` | `ap:fxdef` | One line per role (Content enters, A panel enters, A list enters, Something leaves, A press, Attention, A page opens, A carousel turns, Parallax, Tap sound, Open sound, Success sound, Press haptic, Success haptic): the style's preset from the library, one cell per style (the scope bar's Theme picks the style it wears). Each line offers only its own shelf (an entrance the entrances, a sound the sounds); a dot marks a pick of the style's own. Every button, panel, page and screen plays its role, so one pick restyles them all at once. Defaults: Glass calm (Rise, Dim and shrink, Tick), Balloons bouncy (Bounce in, Lip down, Pop). |
-
-##### 1.2.8 · Page templates [D]
-
-*six generic skeletons a page picks: each its zones (a pick of 1.2.4 / 1.2.7, On or Off) and its effects by role*
+*six generic skeletons a page picks: each its zones (a pick of 1.2.5 / 1.2.2, On or Off) and its effects by role*
 
 A tab shared by every style, beside Materials and Effects: the structure is the same in every style; the style dresses it and gives the effects' defaults. A page picks a template (the Detail Card Sheet page; a story, a block's page and a term Full page with hero; Explore and You List page; Settings Form page; the AR screen AR screen).
 
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.1 · **Shown:** planned
+- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.1 · **Shown:** built
 - **Parts, in order:** `ap:tpl` Page templates (M2.1)
 - **Unity:** TsScreen forms page/paper/sheet/over (Kit/Page/TsScreen) + PageView; gallery TplSheet/TplFull/TplList/TplForm/TplAr
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
@@ -563,44 +646,23 @@ A tab shared by every style, beside Materials and Effects: the structure is the 
 | Templates (list) | decided | `D.app.templates` | `ap:tpl` | Sheet page, Full page with hero, List page, Carousel page, Form page, AR screen: each its name, every zone On or Off with its part, its entry, page open and close, hero parallax, list entry, and the pages that use it; + New template. |
 | Item page › Item bar | decided | `design.json › templates.item_page.item_bar` | `ap:tpl` | Where the item page's Item bar stands: Bottom (in the card bar's place, the default), Top, or Arrows only (‹ n of 12 › without thumbnails). One place for every item page (Media, Stories, Games). *options Bottom · Top · Arrows only; default "bottom".* *Note: Decided MD-247, MD-304. Unity: TsItemBar (Services/Ui/Components/Page); the setting is read when the item page is built (U-MD6b part 2).* |
 | Sheet page (read only) | decided |  | `ap:tpl` | Read only: the page in a sheet. Its head on the Panel bar Opaque (close, the name over the path, the Screen \|\| Wall disc, back), one head row (the page's filters or its controls) and the content. On the screen the row sits flush under the head; in the world the head stays on top and the row and the content ride the dock at the foot. Thin head only. *Note: Decided MD-226, MD-257, MD-264, MD-278, MD-337. With no world host yet (U-MD10) the disc shows the page on the wall the card's way (MD-599).* |
+| Formats · the tablet layout (read only) | decided |  | `ap:tpl` | Read only: phone or tablet, portrait or landscape, from the screen's size (shortest side 600 or more: a tablet; wider than tall: landscape); each format's tokens (the reading column, the side sheet, the bar's width, the columns, the search's width) lay the shell out for it; the safe area through SafeAreaHelper. *source FormatRule.* *Note: Lab: D.theme.formats + screen/formats.css (round L2e); the four formats printed in design_review/l2e/.* |
+| Panel bar (read only) | decided |  | `ap:tpl` | Read only: the bar at the top or the foot of a page, a panel or the dock. Top bar surfaces, chosen on their own by what is under the bar: Page (the sheet's own colour, nearly solid down to just under the buttons, then a short soft fade; no shadow under the bar) or Over a picture (no band: dark round buttons and a dark capsule for the title, with a light veil under the phone's status line). Other surfaces: Opaque (the page's own colour: the dock's head and the full pages'), Glass (the band) and Gradient (a bottom bar's fade). Forms: the Top bar (✕ or ‹ at the left, the title over the path, one or two round buttons at the right; the other place plain, lit as an option) or a row it carries (the item page's head). |
+| The path (read only) (read only) | decided |  | `ap:tpl` | The way back through the pages opened this visit, under every page's title off the main screens: it starts with where the visitor started (the main screen, Explore or You), then the place, «…» for the pages between, and the page before. Always shown. ‹ goes one page back (a long press opens the list), a tap on the path opens «Your path history», ✕ goes back to where it started. At most 20 pages, the start kept, the place at most 30 % of the line; this visit only. *Note: Decided NB-60..89, MD-539/540. Unity: PathLineView + PathListView in Services/Runtime/Ui/Path (the router's path, AppShell); under the Panel bar: every page's head carries it (MD-482, 553).* |
+| Item bar (read only) | decided |  | `ap:tpl` | Read only: the item page's bar, in the place and at the height of the card's bar (66 pt), on the Navigation bar's frame: the Guide button first, then the list's thumbnails (the open one ringed in the accent, each with its kind's mark), then «3 of 12» (a filtered list counts only its own: «2 of 5»). A swipe goes to the next item, a tap on a thumbnail opens it; at the ends it stops (no wrap). |
+| States › Empty (read only) | decided |  | `ap:tpl` | Read only: what a page shows when its target is not there yet. Form Coming soon: the theme's illustration, the light gold pill «Coming soon», the title, one line and the ways on (a main button, Back). Serves the Media and any target not yet published. |
+| Countdown pill (read only) | decided |  | `ap:tpl` | Read only: a ring that empties over the seconds, "Closes in N" and Keep open. It goes at the end, on Keep open or on any tap in its panel. Under Reduce motion only the number shows. |
+| Sheet › Free height (read only) | decided |  | `ap:tpl` | Read only: the dock rests anywhere between Peek (3 cm) and half the screen where the finger leaves it; a flick snaps to a stop; pulled under 0.6 x 3 cm it closes. A tap on its handle toggles the block's height and half; each block's height is kept for the visit. Its thin head: a 12 pt grab zone and one 40 pt row (filters, or the page's controls with the 3 pt progress edge), the content at 60 pt. *Note: Decided MD-164, MD-191, MD-264, MD-266, MD-267, MD-309, MD-400.* |
+| The card-only parts → card.card-controls | decided |  | `ap:tpl` | Navigation bar, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6. |
+| Map | later · M9 |  | `ap:tpl` | A shared map component (moved up from 4.3's element look); waits on Unity's map engine. |
+| Demo screen | decided |  | `ap:tpl` | Opens a level-5 page template (sheet, full page, list, form, AR screen) of the component gallery in the Game view, in the four looks. *options Sheet · Full page · List · Form · AR screen; default "sheet".* |
 
-##### 1.2.10 · Materials [D]
+##### 1.2.7 · Effects and motion [D]
 
-*the named surfaces every style and domain picks: Glass, Solid, Ink, Balloon, Paper, Wood, Brass plaque, Photo scrim*
-
-Each material is defined once (its tokens per style and mode, its class); a style, a component and a domain pick it by name, never redefine it. A new look of a ground is a new material here.
-
-- **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.1 · **Shown:** built
-- **Parts, in order:** `ap:mat` Materials (M2.1)
-- **Unity:** ThemeAsset.styles and ThemeAsset.surfaces (PROPOSED, V7 block 13)
-- **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-
-| Row | Status | Data | Part | What it is |
-|---|---|---|---|---|
-| Materials [V] | decided |  | `ap:mat` | Read only: each material, its tokens in the bar's Theme and mode, its class, who uses it and its Unity path (components/surfaces.js MATERIALS). |
-| Surfaces (read only) | decided |  | `ap:mat` | Glass · Solid · Ink: each material's foldout shows a panel of it in the four looks (V7b: the Grounds foldout folded in); elevation 1-3, the aurora light. |
-| + New material (button) | decided |  | `ap:mat` | A copy of a glass material, its name yours; read only until a style wears it (1.2.1 Tokens › Glass › Glass material). Create material · Cancel. |
-| Volume | decided | `D.app.materials.glass.volume` | `ap:mat` | On (the default) · Off: a line with shine on top, a soft shade at the foot and an edge shadow fitted to the piece, on every glass piece and on the style's solid panels over the picture. Unity: border colours, one gradient sprite, one blurred 9-slice shadow sprite (Import). *options On · Off.* |
-| Cloud | decided | `D.app.materials.glass.cloud` | `ap:mat` | Off (the default) · On: the glass's density varies in soft, still patches between Cloud from and Cloud to. Unity: a UI Shader Graph material (Build, a spike only). *options Off · On.* |
-| Cloud from | decided | `D.app.materials.glass.cloudLo` | `ap:mat` | The cloud's thinnest density (linear, 88 % by default); greyed while the cloud is off; under the readability floor it warns. *range 0.5-1.* |
-| Cloud to | decided | `D.app.materials.glass.cloudHi` | `ap:mat` | The cloud's densest patches (linear, 98 % by default); greyed while the cloud is off. *range 0.5-1.* |
-| Cloud drift | decided | `D.app.materials.glass.drift` | `ap:mat` | Off (the default) · On: the cloud slides slowly (about 10 px a second); still under Reduce Motion; greyed while the cloud is off. *options Off · On.* |
-| Aurora | decided | `D.app.materials.glass.aurora` | `ap:mat` | On (the default) · Off: the guide's Live panels carry slow lights behind the words, warm in light mode, the aurora in dark; capped so the words keep 7:1; never on another panel. *field app.design:components.aurora; options On · Off.* |
-| Live light | decided |  | `ap:mat` | How the guide's Live panels move: Comet (a gold light runs round the edge, faster while it thinks), Still (the lights stand, the edge stays lit) or Off (the CTA light only). Reduce Motion always stands still. *field app.design:components.liveLight; options Comet · Still · Off; default "comet".* |
-| Balloon › Outline | decided | `D.app.materials.balloon.outline` | `ap:mat` | The Balloon pieces' drawn line, one generator for every Playful part in both modes (the face follows the line, the lip, the shine): Hand-drawn (a wavy thin-thick line with a few short breaks, the default; its thin, thick and breaks below), Brush (bigger swings, no breaks), Generated (an even line), Hand-drawn W (W's 9-slice pictures, frozen: kept only as a fallback). Unity: Painter2D in TsRoughFrame, fed the generator's spec (theme.json › hand). *options Hand-drawn · Brush · Generated · Hand-drawn W; default "hand".* |
-| Balloon › Line normal | decided | `D.app.materials.balloon.lineLo` | `ap:mat` | Hand-drawn: the line's normal weight -- the bar, the panel and sheet, a normal button, the Sub-row's line, the top bar's and the bar's discs (2.1 px by default); one closed line, its width ±20 % along it, no breaks, no second line (AT-64); greyed unless the outline is Hand-drawn. *range 1-4; default 2.1.* |
-| Balloon › Line bold | decided | `D.app.materials.balloon.lineHi` | `ap:mat` | Hand-drawn: the line's bold weight -- the CTA and the chosen disc (3.4 px by default); greyed unless the outline is Hand-drawn. *range 2-5; default 3.4.* |
-| Balloon › Volume | decided | `D.app.materials.balloon.volume` | `ap:mat` | On (the default) · Off: each Balloon face carries a soft shade along its lower edge and a painted shine stroke, so the pieces read as inflated. Unity: drawn by TsRoughFrame (Painter2D). *options On · Off; default "on".* |
-| Balloon › Tape on the card | decided | `D.app.materials.balloon.tape` | `ap:mat` | A strip of paper tape holds the card's top corner (Paper's tape colour). Unity: a VectorImage, rotated (Import). *options On · Off; default "on".* |
-| Balloon › Category dot on names | decided | `D.app.materials.balloon.catdot` | `ap:mat` | The places' names on the wall and the pointers to places off the screen carry their category's colour dot, ringed in the tag's ink (a category, never a status). Unity: WallLabelView's and PointerView's dot, a VectorImage. *options On · Off; default "on".* |
-| Balloon › Sign post on a place | decided | `D.app.materials.balloon.post` | `ap:mat` | The chosen place's name hangs on a little wooden sign post (Wood's colours). Unity: a 9-slice board + a post VectorImage (Import). *options The chosen place · Off; default "selected".* |
-
-##### 1.2.5 · Effects [D]
-
-*the shared library: motion, sound and haptic presets, each with its Reduce Motion form; what Reduce Motion keeps*
+*the shared library: motion, sound and haptic presets with their Reduce Motion forms, each role's default effect, and the moving kit parts (Azu, the show frame, the demo hand)*
 
 - **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.0 · **Shown:** built
-- **Parts, in order:** `ap:motion` Motion
+- **Parts, in order:** `ap:motion` Motion · `ap:fxdef` Effect defaults (M2.0)
 - **Unity:** UiMotion.Enter/Exit(el, preset); MotionService; UiCueService + IHaptics over app/design.json cues (UiCueSettings)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -613,8 +675,12 @@ Each material is defined once (its tokens per style and mode, its class); a styl
 | Comet (read only) | decided |  | `ap:motion` | Read only: the App tab's one comet -- a sharp gold head and a tail that fades -- and who uses it: the Live edge of the guide's panels, Azu's trail when he jumps, the read-along's tail. |
 | Under Reduce Motion | decided | `D.app.motion.reduced` | `ap:motion` | What still moves when the visitor asks for less motion: a fade, or nothing. *field app.design:motion_reduced; options Fades · Cuts; default "fade".* |
 | Sound and haptics → app.sound-and-haptics | decided |  | `ap:motion` | Reference: every cue (its sound, its haptic) and their channels are 1.4 Sound and haptics'. |
+| Effect per role (list) | decided | `D.theme.styles[].effects` | `ap:fxdef` | One line per role (Content enters, A panel enters, A list enters, Something leaves, A press, Attention, A page opens, A carousel turns, Parallax, Tap sound, Open sound, Success sound, Press haptic, Success haptic): the style's preset from the library, one cell per style (the scope bar's Theme picks the style it wears). Each line offers only its own shelf (an entrance the entrances, a sound the sounds); a dot marks a pick of the style's own. Every button, panel, page and screen plays its role, so one pick restyles them all at once. Defaults: Glass calm (Rise, Dim and shrink, Tick), Balloons bouncy (Bounce in, Lip down, Pop). |
+| Avatar button (read only) | decided |  | `ap:motion` | Read only: the guide's one button everywhere (the guide panel's head, the bar, floating at half screen, the Mini): the chosen mascot's face, a ring with the tour's time and a badge with what a tap does (play, pause, stop). Sizes S, M, L; states CTA, Talking, Paused, Listening, Thinking, Out (Azu is elsewhere: the app's ✦ in ink with the ring), plus Selected (the accent behind the face). The gold CTA light stays in every state; the voice moves the ring's width and the face's scale; under Reduce motion it stays still. |
+| Show frame (read only) | decided |  | `ap:motion` | Read only: the camera corners that show a detail: four gold corners with a dark line, 28 % of the shorter side (12-26 pt), 44 pt on a point; a small detail zooms in by one factor (at most 4x); a soft close after 1.2 s. Used by the card, the 3D model and the wall. How the guide uses it: 7.2 Focus. |
+| Demo hand (read only) | decided |  | `ap:motion` | Read only: the see-through hand that shows the visitor's own way to something: it glides in from about 1.4 cm away from the side that covers no words being read, presses, leaves a soft grey ring and taps the real control; a scroll shows a small pill that bobs the way the page moves. Under Reduce Motion only the ring and the tap. Who uses it: tours, the live guide's shows, Show me, the Lay it on the wall game's hints. On or off: 7.2 The hand shows the way. |
 
-##### 1.2.11 · In the world [R]
+##### 1.2.8 · In the world [R]
 
 *every piece placed on the wall: the general rules, the classes, guiding to its place; who uses it*
 
@@ -642,11 +708,11 @@ The world container, defined once for the app (WP-67): the general rules (the sc
 | Classes › 3D object | decided | `D.app.world.classes.object3d` | `ap:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the short side, hides, line 60 cm. |
 | Guiding to the place › Squeezed from | decided | `D.app.world.guide.squeeze_m` | `ap:world` | Its place off the screen this far on the wall from its anchor: the panel slides to the edge the line leaves by and is squeezed against it, the chevron and the glow lit there (AT-42). Empty: the framework's (2 m). Unity: EdgeGuideRule (WC-U2). *range 1-6 m.* |
 | Guiding to the place › Bursts at | decided | `D.app.world.guide.burst_m` | `ap:world` | This far it bursts into the small panel at that edge: photo and name, a gold rim, the chevron blinking (AT-34/41). Always past Squeezed from, else a warning and the framework's pair. Empty: the framework's (4 m). *range 2-10 m.* |
-| Guiding to the place › The edge's glow → app.design-system.looks | decided |  |  | Reference: the glow of the edge, the small panel's rim and the burst are each style's glow tokens (--ts-glow-*, AT-43), 1.2.1 Tokens. |
-| Gestures → app.design-system.media-kit | decided |  | `ap:world` | Reference: the gestures on a piece in the world are 1.2.12 Media kit's. |
+| Guiding to the place › The edge's glow → app.design-system.looks | decided |  |  | Reference: the glow of the edge, the small panel's rim and the burst are each style's glow tokens (--ts-glow-*, AT-43), 1.2.1 Base. |
+| Gestures → app.design-system.media-kit | decided |  | `ap:world` | Reference: the gestures on a piece in the world are 1.2.9 Media kit's. |
 | Who uses it and what it changes [V] | decided |  | `ap:world` | Read only: each client (On tap, the card on the wall and its line, Azu, the markers, the chosen place at Half (DC-88: no cell of its own), the labels, Time's patches; the 3D object planned) with what its own cell changes, a › to its node; the other lines named with their homes. *source WorldClasses.* |
 
-##### 1.2.12 · Media kit [R]
+##### 1.2.9 · Media kit [R]
 
 *how media open, show and play in every place: the gallery, the item page, Animate; who uses it*
 
@@ -657,11 +723,11 @@ The media kit, once for the app: how media open, show and play in every place th
 - **Parts, in order:** `ap:media` Media kit (new)
 - **Unity:** AppMediaDocument (app/media.json, family app.media), MediaKitRule (Media/Runtime/Rules), MediaKitRows (Media/Editor)
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-- **Note (for the developer):** Lab: md4_media_kit/12_editor_1212 (mockup); the Gallery look rows come with U-MD4, Gestures with U-MD2; the item bar stays in 1.2.8 (MD-304).
+- **Note (for the developer):** Lab: md4_media_kit/12_editor_1212 (mockup); the Gallery look rows come with U-MD4, Gestures with U-MD2; the item bar stays in 1.2.6 (MD-304).
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| General rules (read only) (read only) | decided |  | `ap:media` | The same for every app: the pages stack at most 4 deep (Gallery, Item, On the wall, Compose; Animate never stacks); one playback at a time (what just started plays, the others pause and resume where they were); each place's suggested ranges warn and never block. Every page is on the visitor's path (1.2.4 › Panel bar › The path): ‹ goes one page back, ✕ back to where the path started; a page that comes back (‹, or from the path's list) shows as it was left, paused, nothing playing. |
+| General rules (read only) (read only) | decided |  | `ap:media` | The same for every app: the pages stack at most 4 deep (Gallery, Item, On the wall, Compose; Animate never stacks); one playback at a time (what just started plays, the others pause and resume where they were); each place's suggested ranges warn and never block. Every page is on the visitor's path (1.2.6 › Panel bar › The path): ‹ goes one page back, ✕ back to where the path started; a page that comes back (‹, or from the path's list) shows as it was left, paused, nothing playing. |
 | Presentations (read only) (read only) | decided |  | `ap:media` | Where the kit's pages show: on the sheet (the card), over the camera (On tap), in the world (the World page) and small (the Mini). |
 | **Gallery** | decided |  | `ap:media` |  |
 | › Media Sub-row | decided | `D.app.media.gallery.subrow` | `ap:media` | Whether the card and On tap also show a Sub-row of the media kinds. Off by default: the gallery's filter already lists them. *options Off · On.* |
@@ -689,8 +755,10 @@ The media kit, once for the app: how media open, show and play in every place th
 | › View | decided | `D.app.media.animate.view` | `ap:media` | How the Animate page lays out its animations: a list or a grid. Empty: List. *options List · Grid.* |
 | Gestures (read only) (read only) | decided |  | `ap:media` | Every gesture on every media surface and what it does, one table for the app (read only; the code's GestureMap). |
 | Who uses it (read only) | decided |  | `ap:media` | Read only: each client that hands the kit its set, a link to its node: a place (3.3.4) and its card (4.3), On tap (2.7), the guide (7.2), the whole wall (3.1.8); a zone (3.2) and a route (6.1) are planned. |
+| Voice recorder (read only) | decided |  | `ap:media` | Read only: the guide's recorder over its panel. Tap the mic: the panel darkens ("Listening..."), the plate records (dot, time, wave; delete, pause, send); paused it plays the take back (play, wave, time; delete, record more, send). Hold the mic: lifting sends, sliding left cancels, sliding up locks it on. Recording is the CTA gold (the dot and the wave in Gold ink, the time in ink); red only on delete and "Let go to cancel". Plates: glass with light from above (Premium), an opaque drawn plate (Playful). A sound and a vibration at start, cancel and send. |
+| Read-along (read only) | decided |  | `ap:media` | Read only: the light on the words being said, wherever they show (captions, the guide's panels, a block's own text, pages). Its look is the theme's read-along tokens: the head word lit with a gold underline, a continuous band per line with a tail fading behind it; dark looks use a lighter head so the lit word keeps its contrast. Its style, trail and glide are the guide's (7.1.3 Highlight what is read). |
 
-##### 1.2.6 · Lab tools [D] LAB
+##### 1.2.10 · Lab tools [D] LAB
 
 *the Lab's own colour tools and the kit page*
 
@@ -824,9 +892,9 @@ One registry: a domain registers its actions; every item list picks from it by s
 | › AR button › Find the wall again | decided | `D.app.main.arPanel.again` | `ap:main` | The AR status panel's Find the wall again: the session looks for the wall again, then locks on it. Shown while the camera is on and the wall is live. *field app.screens:main.arPanel.again; options On · Off; default true.* |
 | › AR button › Offer the wall's photo | decided | `D.app.main.arPanel.photo` | `ap:main` | The AR notices of a session in trouble (finding the wall, moving fast, lost, finding it again) offer a choice: Use the wall photo (grey, it turns AR off: the flat wall) or Keep AR on (it folds the notice). Off: only the notice's close button; the AR status panel keeps its own row. *field app.screens:main.arPanel.photo; options On · Off; default true.* |
 | Action bar › Buttons (item list) | decided | `D.app.main.buttons.items` | `ap:main` | The bar's buttons, left to right: each an action from the registry, its icon and words, On/Off (it replaces the five Button n picks). *Item list: actions (ACTION registry), scope app, at most 5.* *default null.* *Note: Default items: explore, menu, you.* |
-| Action bar › Lit button | decided | `D.app.main.bar.highlight` | `ap:bar` | Which button the bar lights as the more important one: the guide's star (the default), the first or the last button. Its look is the Navigation bar's Highlight (1.2.4); it is lit, never chosen, until the visitor taps it. *field app.screens:main.barLit; options The guide's star · The first button · The last button; default "menu".* *Note: Built in the Lab (V7m): world/guide-button.js, components/nav.js. Unity: MainScreenHost.DrawBar.* |
+| Action bar › Lit button | decided | `D.app.main.bar.highlight` | `ap:bar` | Which button the bar lights as the more important one: the guide's star (the default), the first or the last button. Its look is the Navigation bar's Highlight (1.2.5); it is lit, never chosen, until the visitor taps it. *field app.screens:main.barLit; options The guide's star · The first button · The last button; default "menu".* *Note: Built in the Lab (V7m): world/guide-button.js, components/nav.js. Unity: MainScreenHost.DrawBar.* |
 | A phone held sideways | decided | `D.app.main.landBar` | `ap:bar` | Where the bar stands on a phone held sideways. Rail at the side (the default): a column at the trailing edge, so the wall keeps the screen's whole height (the scarce side); the Mini goes to the foot's left. Bar at the foot: the same bar as held up, centred at the format's max width; the wall loses its height under it. A tablet keeps the bar at the foot either way. *field app.screens:main.landBar; options Rail at the side · Bar at the foot; default "rail".* *Note: Lab: screen/main.js landBar, screen/formats.css. Unity: MainScreenHost (Rail).* |
-| **Action bar › Fill · Labels · Shape** | decided |  | `ap:bar` | The bar's per-use props of the Navigation bar (1.2.4): fill, labels, shape. |
+| **Action bar › Fill · Labels · Shape** | decided |  | `ap:bar` | The bar's per-use props of the Navigation bar (1.2.5): fill, labels, shape. |
 | › Fill | decided | `D.app.main.bar.fill` | `ap:bar` | The bar's background: blurred glass or the panel's colour. *cell theme-mode; options Glass · Solid; default "glass".* |
 | › Labels | decided | `D.app.main.bar.labels` | `ap:bar` | Words under each icon, or icons only. *cell theme-mode; options Icon and words · Icon only; default "both".* |
 | › Shape | decided | `D.app.main.bar.shape` | `ap:bar` | A rounded floating bar or edge to edge. *cell theme-mode; options Floating · Full width; default "floating".* |
@@ -907,7 +975,7 @@ A Cue is a named haptic plus a sound that a game, a card, a screen or an On-tap 
 - **Parts, in order:** `ap:uicues` Cues · `s4h` UI sounds and the mix · `ap:cues` UI sounds, Cues and the mix (new; later)
 - **Unity:** AudioSource one-shots; native haptics
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
-- **Note (for the developer):** Every cue is here (D.app.cues: app/sound.json): the design system's six and the others in one list; 1.2.5 Motion refers here.
+- **Note (for the developer):** Every cue is here (D.app.cues: app/sound.json): the design system's six and the others in one list; 1.2.7 Effects and motion refers here.
 - **Never owns:** what plays at once (→ 1.5); the guide's music (→ 7.1.2); sounds on the wall (→ their Media here); which sound a card event plays (→ 4.1); messages to the museum (→ 1.7 Feedback)
 
 | Row | Status | Data | Part | What it is |
@@ -919,7 +987,7 @@ A Cue is a named haptic plus a sound that a game, a card, a screen or an On-tap 
 | › Sound (pick) | decided | `D.app.cues.cues[].snd` | `ap:uicues` | One of the UI sounds below, or None. *default "none".* *Note: Options are the UI sounds registry, names never ids; per-cue defaults differ.* |
 | › Played by (read only) | decided |  | `ap:uicues` | Read only: the events that play it. *source CueRegistry.* |
 | › Try (button) | decided |  | `ap:uicues` | Plays the cue as the visitor gets it. |
-| UI sounds → app.design-system.effects.sound | decided |  | `s4h` | Reference: the named UI sounds and their volumes are 1.2.5 Effects › Sound's (the one home). |
+| UI sounds → app.design-system.effects.sound | decided |  | `s4h` | Reference: the named UI sounds and their volumes are 1.2.7 Effects and motion › Sound's (the one home). |
 | The audio mix (read only) | decided |  | `s4h` | Read only: one table, the voice first, then a scene's sounds, the music bed, the sound of the place, UI sounds; one ducking rule: while the guide speaks every other layer plays at Under the voice (Guide 7.1). *source MixLayers.* *Note: Lab: phone/feedback.js MIX_LAYERS + mixGain (round L2e); D.app.sound.underVoice retired, merged into Under the voice (D.guide.musicDuck).* |
 
 #### 1.5 · Policy [R]
@@ -977,7 +1045,7 @@ No lower owner on purpose: a wall may only be quieter, never louder (its quieter
 | › Over the budget for (s) | decided | `D.app.effectPolicy.guard.over_s` | `pol:perf` | How long the frames stay over the budget before a loop steps down (2 s). *field app.policy:effects.guard.over_s; range 0.5-10 s; default 2.* |
 | › Back after (s) | decided | `D.app.effectPolicy.guard.back_s` | `pol:perf` | How long the frames stay under the budget before every loop comes back (10 s). *field app.policy:effects.guard.back_s; range 2-30 s; default 10.* |
 | › Battery saver | later · M2a |  | `pol:perf` | When the phone saves its battery, the loops in view step down as under the frame guard. *Note: No Lab behaviour: designed with M2a's device state (its key is born there).* |
-| › Bright light from | decided | `D.app.brightLight.threshold` | `pol:perf` | The camera's brightness (0-1) at which Bright light turns on (0.8 by default: a sunlit wall of pale tiles); the look Bright light gives is 1.2.1's. *field app.design:bright_light.threshold; range 0.5-1; default 0.8.* |
+| › Bright light from | decided | `D.app.brightLight.threshold` | `pol:perf` | The camera's brightness (0-1) at which Bright light turns on (0.8 by default: a sunlit wall of pale tiles); the look Bright light gives is 1.2.2's. *field app.design:bright_light.threshold; range 0.5-1; default 0.8.* |
 
 #### 1.6 · On every wall [I]
 
@@ -1216,9 +1284,9 @@ The wall's default picks are design cells (Style · Mode).
 
 #### 2.5 · In the world [D]
 
-*what this wall changes of the App tab's In the world (1.2.11): the same fields, empty = the App's; how markers face, thin out, zoom and make room*
+*what this wall changes of the App tab's In the world (1.2.8): the same fields, empty = the App's; how markers face, thin out, zoom and make room*
 
-Only this wall's changes to the world container (the App tab's 1.2.11 In the world: the screen band, the default turn cap, under an open control, the classes, guiding to the place), each field empty = the App's; then Unity's existing sections, kept as they are (the Lab draws them locked).
+Only this wall's changes to the world container (the App tab's 1.2.8 In the world: the screen band, the default turn cap, under an open control, the classes, guiding to the place), each field empty = the App's; then Unity's existing sections, kept as they are (the Lab draws them locked).
 
 - **Scope:** Wall · **Owner:** The wall · **Status:** decided · **Block:** M3 · **Shown:** built
 - **Data:** `world.json (this wall's changes: the same fields as app/world.json; no file = the App's)`, `orientation_settings`, `lod_settings`, `zoom_settings`, `displacement_settings`
@@ -1228,18 +1296,18 @@ Only this wall's changes to the world container (the App tab's 1.2.11 In the wor
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Screen band margin | decided | `D.wall.world.band.margin` | `g:world` | The free band every piece keeps inside: the screen less this margin, the top row, the bar and every open control reaching below 60 % of the screen's height (that share a rule in code, ScreenBandRule.LowShare). Empty: the App tab's (1.2.11). A typed field with its step. Unity: ScreenBandRule. *range 0-40 px.* |
-| Turn, at most (default) | decided | `D.wall.world.turn.cap` | `g:world` | The cap every capped piece takes unless its class or its own In the world sets one. Empty: the App tab's (1.2.11). *range 0-90 deg.* |
+| Screen band margin | decided | `D.wall.world.band.margin` | `g:world` | The free band every piece keeps inside: the screen less this margin, the top row, the bar and every open control reaching below 60 % of the screen's height (that share a rule in code, ScreenBandRule.LowShare). Empty: the App tab's (1.2.8). A typed field with its step. Unity: ScreenBandRule. *range 0-40 px.* |
+| Turn, at most (default) | decided | `D.wall.world.turn.cap` | `g:world` | The cap every capped piece takes unless its class or its own In the world sets one. Empty: the App tab's (1.2.8). *range 0-90 deg.* |
 | Under an open control (default) | decided | `D.wall.world.hide` | `g:world` | What a piece does under an open control unless its class or its own In the world says. Empty: each class's default (panels, Azu, markers, names hide; lines fade; patches stay). *options Hides · Fades · Stays.* |
-| Classes › Wall panel | decided | `D.wall.world.classes.panel` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Opens at (cm on the screen) · Follows walking (%) · Pinch, at most (% of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: On tap, the card on the wall: turns toward the camera up to 30°, opens at 6 cm on the screen, follows walking 50 %, 20-60 % of the short side, pinch up to 90 %, hides, line 60 cm. |
-| Classes › Azu + balloon | decided | `D.wall.world.classes.azu` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: faces the camera, 15 cm, 64-96 px, hides. |
-| Classes › Marker | decided | `D.wall.world.classes.marker` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: up = the world's, the level's cm, at least 44 px, hides. |
-| Classes › Label | decided | `D.wall.world.classes.label` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: as its marker, the marker's ratio, hides. |
-| Classes › Line | decided | `D.wall.world.classes.line` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: on the wall, 0.4 cm, at least 1 px, fades. |
-| Classes › Patch | decided | `D.wall.world.classes.patch` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: on the wall, exact cm on the tiles, stays. |
-| Classes › 3D object | decided | `D.wall.world.classes.object3d` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.11). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the short side, hides, line 60 cm. |
-| Guiding to the place › Squeezed from | decided | `D.wall.world.guide.squeeze_m` | `g:world` | Its place off the screen this far on the wall from its anchor: the panel slides to the edge the line leaves by and is squeezed against it, the chevron and the glow lit there (AT-42). Empty: the App tab's (1.2.11) (2 m). Unity: EdgeGuideRule (WC-U2). *range 1-6 m.* |
-| Guiding to the place › Bursts at | decided | `D.wall.world.guide.burst_m` | `g:world` | This far it bursts into the small panel at that edge: photo and name, a gold rim, the chevron blinking (AT-34/41). Always past Squeezed from, else a warning and the framework's pair. Empty: the App tab's (1.2.11) (4 m). *range 2-10 m.* |
+| Classes › Wall panel | decided | `D.wall.world.classes.panel` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Opens at (cm on the screen) · Follows walking (%) · Pinch, at most (% of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: On tap, the card on the wall: turns toward the camera up to 30°, opens at 6 cm on the screen, follows walking 50 %, 20-60 % of the short side, pinch up to 90 %, hides, line 60 cm. |
+| Classes › Azu + balloon | decided | `D.wall.world.classes.azu` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: faces the camera, 15 cm, 64-96 px, hides. |
+| Classes › Marker | decided | `D.wall.world.classes.marker` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: up = the world's, the level's cm, at least 44 px, hides. |
+| Classes › Label | decided | `D.wall.world.classes.label` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: as its marker, the marker's ratio, hides. |
+| Classes › Line | decided | `D.wall.world.classes.line` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: on the wall, 0.4 cm, at least 1 px, fades. |
+| Classes › Patch | decided | `D.wall.world.classes.patch` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: on the wall, exact cm on the tiles, stays. |
+| Classes › 3D object | decided | `D.wall.world.classes.object3d` | `g:world` | A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the short side, hides, line 60 cm. |
+| Guiding to the place › Squeezed from | decided | `D.wall.world.guide.squeeze_m` | `g:world` | Its place off the screen this far on the wall from its anchor: the panel slides to the edge the line leaves by and is squeezed against it, the chevron and the glow lit there (AT-42). Empty: the App tab's (1.2.8) (2 m). Unity: EdgeGuideRule (WC-U2). *range 1-6 m.* |
+| Guiding to the place › Bursts at | decided | `D.wall.world.guide.burst_m` | `g:world` | This far it bursts into the small panel at that edge: photo and name, a gold rim, the chevron blinking (AT-34/41). Always past Squeezed from, else a warning and the framework's pair. Empty: the App tab's (1.2.8) (4 m). *range 2-10 m.* |
 | Orientation | Unity-only · M3 | `orientation_settings` | `g:2` | How markers, labels and badges face the camera. |
 | LOD | Unity-only · M3 | `lod_settings` | `g:7` | How much detail shows with the distance. |
 | Zoom | Unity-only · M3 | `zoom_settings` | `g:8` | Range and gestures; the markers follow the zoom. |
@@ -1487,25 +1555,25 @@ The whole wall's media, in the author's order, and what this wall changes of the
 |---|---|---|---|---|
 | The wall's set (list) | decided | `D.mediaKit.set.items` | `wall:media` | The whole wall's media, in the author's order: the media of the wall itself. Pick a record by its name to add it; up, down and remove act here (the record stays in 5.1). |
 | **This wall changes** | decided |  | `wall:media` | Only what this wall changes of the media kit: an empty field shows the App tab's value, greyed; a value of its own shows Own · Reset. |
-| › Gallery > Media Sub-row | decided | `D.mediaKit.changes.gallery.subrow` | `wall:media` | Whether the card and On tap also show a Sub-row of the media kinds. Off by default: the gallery's filter already lists them. Empty: the App tab's (1.2.12). *options Off · On.* |
-| › Gallery > A single item opens directly | decided | `D.mediaKit.changes.gallery.single_opens` | `wall:media` | When the gallery opens with one item, the item opens at once. Off by default: the item stays one large tile and one tap opens it. Empty: the App tab's (1.2.12). *options Off · On.* |
-| › Gallery > Kinds order | decided | `D.mediaKit.changes.gallery.kinds_order` | `wall:media` | The order of the kinds in the gallery's filter; only the kinds a place has show. Up and down move a kind. Empty: the App tab's (1.2.12). *options 3D · 360 · Animations · Then & now · Photos · Videos · Audio.* |
-| › Gallery > Columns | decided | `D.mediaKit.changes.gallery.columns` | `wall:media` | How many columns the gallery's grid starts with, 1 to 6; the visitor's pinch changes it. Empty: the App tab's (1.2.12). *range 1-6 columns.* |
-| › Gallery > Collapse on scroll | decided | `D.mediaKit.changes.gallery.collapse` | `wall:media` | When the visitor scrolls the grid, the filter panel folds away and only its first row stays; scrolling to the top opens it again. Empty: the App tab's (1.2.12). *options On · Off.* |
-| › Gallery > Filter bar look | decided | `D.mediaKit.changes.gallery.filter_bar_look` | `wall:media` | The filter panel's look. Sub-row: the kinds, the When block and the order in one panel. Titled sections: the same panel with the titles Kind, When and Order over its parts; the order stays one button in its foot. Empty: the App tab's (1.2.12). *options Sub-row · Titled sections.* |
-| › Gallery > Periods look | decided | `D.mediaKit.changes.gallery.periods.look` | `wall:media` | How the eras stand over the points. Header row: each era a key over its own points. Tabs: the eras as plain tabs with a line between them. Empty: the App tab's (1.2.12). *options Header row · Tabs.* |
-| › Gallery > Periods: second line | decided | `D.mediaKit.changes.gallery.periods.inner_open` | `wall:media` | A moment's second line (its hours or days under the point). Closed: it opens when the visitor taps the moment's point. Open: it shows at once. Empty: the App tab's (1.2.12). *options Closed · Open.* |
-| › Gallery > Best of: Autoplay | decided | `D.mediaKit.changes.gallery.autoplay` | `wall:media` | A video or an animation in the card's Best of plays muted in a loop in its tile (its chosen part, or the first seconds); off screen it pauses. Off, or Reduce Motion: the still cover. Empty: the App tab's (1.2.12). *options On · Off.* |
-| › Gallery > Best of: Hand demo | decided | `D.mediaKit.changes.gallery.hand_demo` | `wall:media` | Once per card opening, a ring drags across a 3D tile (it turns) and a 360 tile (it pans) for 3 s, then fades and the tile rests. Off, or Reduce Motion: no ring. Empty: the App tab's (1.2.12). *options On · Off.* |
-| › Gallery > Breakpoints | decided | `D.mediaKit.changes.gallery.world_breaks` | `wall:media` | In the dock the grid scales with its height: 3 columns when tall, 4 below the first height, one sideways strip below the second (or in landscape). After the visitor pinches, only the strip break stays. Empty: the App tab's (1.2.12). *range 120-800 pt.* |
-| › Item page > Leaving while playing | decided | `D.mediaKit.changes.item.leaving` | `wall:media` | Closing an item page while a video or a sound plays: the Mini keeps the sound with its cover and chapter, or the video keeps playing small, floating. Empty: the App tab's (1.2.12). *options Mini · Floating video.* |
-| › Item page > 3D stage | decided | `D.mediaKit.changes.item.stage_3d` | `wall:media` | A 3D model on the screen page stands on a see-through stage (the camera shows behind it) or on a solid one. Empty: the App tab's (1.2.12). *options See-through · Solid.* |
-| › Item page > Point label | decided | `D.mediaKit.changes.item.point_label` | `wall:media` | What a tap on a point of a picture, a 360 or a 3D shows: its entry in the panel (the panel rises to it), a label above the controls, a label at the point, or the panel alone. A second tap on the same point closes it. Empty: the App tab's (1.2.12). *options Entry in the panel · Above the controls · At the point · Panel only.* |
-| › Item page > Full screen commands | decided | `D.mediaKit.changes.item.full_controls_s` | `wall:media` | In full screen the commands show for this long after a tap, then only the up arrow stays. Empty: the App tab's (1.2.12). *range 1-3 s.* |
-| › Animate > Plays the first at once | decided | `D.mediaKit.changes.animate.plays_first` | `wall:media` | Animate starts the first animation at once. Empty: the App tab's (1.2.12). *options On · Off.* |
-| › Animate > Scrolls to the list | decided | `D.mediaKit.changes.animate.scroll_to_list` | `wall:media` | Tapping Animate scrolls the panel to the list of animations. Empty: the App tab's (1.2.12). *options On · Off.* |
-| › Animate > Filter | decided | `D.mediaKit.changes.animate.filter` | `wall:media` | How the Animate list is grouped: by where it plays (Wall, Pictures, 3D), as one row of chips, or as a list with a map toggle. Empty: the App tab's (1.2.12). *options By group · Chips · List / Map.* |
-| › Animate > View | decided | `D.mediaKit.changes.animate.view` | `wall:media` | How the Animate page lays out its animations: a list or a grid. Empty: the App tab's (1.2.12). *options List · Grid.* |
+| › Gallery > Media Sub-row | decided | `D.mediaKit.changes.gallery.subrow` | `wall:media` | Whether the card and On tap also show a Sub-row of the media kinds. Off by default: the gallery's filter already lists them. Empty: the App tab's (1.2.9). *options Off · On.* |
+| › Gallery > A single item opens directly | decided | `D.mediaKit.changes.gallery.single_opens` | `wall:media` | When the gallery opens with one item, the item opens at once. Off by default: the item stays one large tile and one tap opens it. Empty: the App tab's (1.2.9). *options Off · On.* |
+| › Gallery > Kinds order | decided | `D.mediaKit.changes.gallery.kinds_order` | `wall:media` | The order of the kinds in the gallery's filter; only the kinds a place has show. Up and down move a kind. Empty: the App tab's (1.2.9). *options 3D · 360 · Animations · Then & now · Photos · Videos · Audio.* |
+| › Gallery > Columns | decided | `D.mediaKit.changes.gallery.columns` | `wall:media` | How many columns the gallery's grid starts with, 1 to 6; the visitor's pinch changes it. Empty: the App tab's (1.2.9). *range 1-6 columns.* |
+| › Gallery > Collapse on scroll | decided | `D.mediaKit.changes.gallery.collapse` | `wall:media` | When the visitor scrolls the grid, the filter panel folds away and only its first row stays; scrolling to the top opens it again. Empty: the App tab's (1.2.9). *options On · Off.* |
+| › Gallery > Filter bar look | decided | `D.mediaKit.changes.gallery.filter_bar_look` | `wall:media` | The filter panel's look. Sub-row: the kinds, the When block and the order in one panel. Titled sections: the same panel with the titles Kind, When and Order over its parts; the order stays one button in its foot. Empty: the App tab's (1.2.9). *options Sub-row · Titled sections.* |
+| › Gallery > Periods look | decided | `D.mediaKit.changes.gallery.periods.look` | `wall:media` | How the eras stand over the points. Header row: each era a key over its own points. Tabs: the eras as plain tabs with a line between them. Empty: the App tab's (1.2.9). *options Header row · Tabs.* |
+| › Gallery > Periods: second line | decided | `D.mediaKit.changes.gallery.periods.inner_open` | `wall:media` | A moment's second line (its hours or days under the point). Closed: it opens when the visitor taps the moment's point. Open: it shows at once. Empty: the App tab's (1.2.9). *options Closed · Open.* |
+| › Gallery > Best of: Autoplay | decided | `D.mediaKit.changes.gallery.autoplay` | `wall:media` | A video or an animation in the card's Best of plays muted in a loop in its tile (its chosen part, or the first seconds); off screen it pauses. Off, or Reduce Motion: the still cover. Empty: the App tab's (1.2.9). *options On · Off.* |
+| › Gallery > Best of: Hand demo | decided | `D.mediaKit.changes.gallery.hand_demo` | `wall:media` | Once per card opening, a ring drags across a 3D tile (it turns) and a 360 tile (it pans) for 3 s, then fades and the tile rests. Off, or Reduce Motion: no ring. Empty: the App tab's (1.2.9). *options On · Off.* |
+| › Gallery > Breakpoints | decided | `D.mediaKit.changes.gallery.world_breaks` | `wall:media` | In the dock the grid scales with its height: 3 columns when tall, 4 below the first height, one sideways strip below the second (or in landscape). After the visitor pinches, only the strip break stays. Empty: the App tab's (1.2.9). *range 120-800 pt.* |
+| › Item page > Leaving while playing | decided | `D.mediaKit.changes.item.leaving` | `wall:media` | Closing an item page while a video or a sound plays: the Mini keeps the sound with its cover and chapter, or the video keeps playing small, floating. Empty: the App tab's (1.2.9). *options Mini · Floating video.* |
+| › Item page > 3D stage | decided | `D.mediaKit.changes.item.stage_3d` | `wall:media` | A 3D model on the screen page stands on a see-through stage (the camera shows behind it) or on a solid one. Empty: the App tab's (1.2.9). *options See-through · Solid.* |
+| › Item page > Point label | decided | `D.mediaKit.changes.item.point_label` | `wall:media` | What a tap on a point of a picture, a 360 or a 3D shows: its entry in the panel (the panel rises to it), a label above the controls, a label at the point, or the panel alone. A second tap on the same point closes it. Empty: the App tab's (1.2.9). *options Entry in the panel · Above the controls · At the point · Panel only.* |
+| › Item page > Full screen commands | decided | `D.mediaKit.changes.item.full_controls_s` | `wall:media` | In full screen the commands show for this long after a tap, then only the up arrow stays. Empty: the App tab's (1.2.9). *range 1-3 s.* |
+| › Animate > Plays the first at once | decided | `D.mediaKit.changes.animate.plays_first` | `wall:media` | Animate starts the first animation at once. Empty: the App tab's (1.2.9). *options On · Off.* |
+| › Animate > Scrolls to the list | decided | `D.mediaKit.changes.animate.scroll_to_list` | `wall:media` | Tapping Animate scrolls the panel to the list of animations. Empty: the App tab's (1.2.9). *options On · Off.* |
+| › Animate > Filter | decided | `D.mediaKit.changes.animate.filter` | `wall:media` | How the Animate list is grouped: by where it plays (Wall, Pictures, 3D), as one row of chips, or as a list with a map toggle. Empty: the App tab's (1.2.9). *options By group · Chips · List / Map.* |
+| › Animate > View | decided | `D.mediaKit.changes.animate.view` | `wall:media` | How the Animate page lays out its animations: a list or a grid. Empty: the App tab's (1.2.9). *options List · Grid.* |
 
 #### 3.2 · A zone [I]
 
@@ -1741,7 +1809,7 @@ The card's default-look picks (the sheet and top band) are design cells (Style �
 | Sheet | decided | `D.card.cardCfg` | `s1` | Enable, opens at, half max, full, tap outside, the phone's Back. |
 | Card layout | decided | `D.card.cardCfg` | `s1` | Scroll · Accordion, Open one at a time, top band, swipe strips. |
 | Next card peek | decided | `D.card.cardCfg` | `s1` | At Peek a chip names the next place in the wall's order; a tap opens its card at Half. |
-| Mini player → app.design-system.ui-components | decided |  | `s1` | Reference: the Mini player is one shared component (1.2.4 › Mini player): its look, resume and keeping the audio; its place on the main screen is 1.3.4's. |
+| Mini player → app.design-system.ui-components | decided |  | `s1` | Reference: the Mini player is one shared component (1.2.5 › Mini body): its look, resume and keeping the audio; its place on the main screen is 1.3.4's. |
 | Mini player › Controls while the guide talks | decided | `D.guide.miniCtl` | `s1` | Row 1 of the Mini while the guide talks, minimised or on the wall: the capsule and -10 s (the default) · the capsule, -10 s and Stop · Tap on the line (no buttons). Row 2 is the live caption. The guide strip at the foot of the card (half and full screen) takes the same choice; its Up to the guide options is always there. *field guide:tour.mini_ctl; options The capsule and -10 s · The capsule, -10 s and Stop · Tap on the line; default "pause".* |
 | Mini player › The guide's button with no tour | decided | `D.guide.ask.mini_cta` | `s1` | While the card stands minimised (the Mini only, or the tablet and the Mini) and no tour plays: the guide's lit Avatar button in the Mini (the default), its tap opening the guide's panel over the Mini with the place's questions; Hidden leaves the Mini to the place. While the guide talks its capsule stands there instead. *field guide:ask.mini_cta; options The lit button · Hidden; default true.* |
 | Look | decided | `D.card.cardCfg` | `s1` | The sheet and top band picks. |
@@ -1788,11 +1856,11 @@ A kind's option may be a design cell (Style · Mode) or a content cell (Audience
 | Element looks (list) | decided | `D.blocks.styles` | `s3` | Title, eyebrow, heading, lede, paragraph, callout, pull quote, list, map, timeline, swatch row, divider, spacer: with Aa and demo content; a picture element's own Frame and Width. |
 | Block layouts (list) | decided | `D.blocks.patterns` | `s3` | Linked: a layout owns its rows' styles; a place only fills its content. |
 | Each block kind (list) | decided | `D.card.blockDefs` | `s3` | Offered, default variant, its options and declared properties, default words (Aa), its preview, its full page, its demo; every option a row with its ▶. |
-| Video › Captions on at start | decided | `pois[].card.blocks[].fields.captions_start` | `s3` | Whether the caption line shows as soon as the video is shown; the visitor can still switch it. Empty: as the media kit (1.2.12 Item page > Captions at start), named in the row. Needs a Captions file. *options As the media kit · On · Off; default "".* *Note: Decided MD-674 (key captions_start; the old captions_on toggle moved here, the shipped blocks written Off so no card changed). Resolver: MediaKitRule.Captions.* |
-| Audio guide › Captions on at start | decided | `pois[].card.blocks[].fields.captions_start` | `s3` | Whether the caption line shows as soon as the card opens; the visitor can still switch it. Empty: as the media kit (1.2.12 Item page > Captions at start), named in the row. Needs a Captions file. *options As the media kit · On · Off; default "".* *Note: Decided MD-674. Resolver: MediaKitRule.Captions.* |
-| Animate › Filter | decided | `pois[].card.blocks[].fields.filter` | `s3` | How the visitor narrows the place's animations: by group, with chips, or a list beside a map. Empty: as the media kit (1.2.12 Animate > Filter), named in the row. *options As the media kit · By group · Chips · List / Map; default "".* *Note: Decided MD-575 (the card's Animate section = one block of kind animate, look List). Inherits 1.2.12 (MediaKitRule.ItemValue); the block draws nothing and no card shows it until the Animate page (part 2).* |
-| Animate › View | decided | `pois[].card.blocks[].fields.view` | `s3` | The place's animations as a list or a grid. Empty: as the media kit (1.2.12 Animate > View), named in the row. *options As the media kit · List · Grid; default "".* *Note: Decided MD-575 (the card's Animate section = one block of kind animate, look List). Inherits 1.2.12 (MediaKitRule.ItemValue); the block draws nothing and no card shows it until the Animate page (part 2).* |
-| Audio guide › Speeds | decided | `pois[].card.blocks[].fields.speeds` | `s3` | The speed button's steps on this player. Empty: as the media kit (1.2.12 Item page > Speeds), named in the row. *options As the media kit · Narration · Wide · Off; default "".* *Note: Decided MD-674. Resolver: MediaKitRule.Speeds; the stored values kept as they were.* |
+| Video › Captions on at start | decided | `pois[].card.blocks[].fields.captions_start` | `s3` | Whether the caption line shows as soon as the video is shown; the visitor can still switch it. Empty: as the media kit (1.2.9 Item page > Captions at start), named in the row. Needs a Captions file. *options As the media kit · On · Off; default "".* *Note: Decided MD-674 (key captions_start; the old captions_on toggle moved here, the shipped blocks written Off so no card changed). Resolver: MediaKitRule.Captions.* |
+| Audio guide › Captions on at start | decided | `pois[].card.blocks[].fields.captions_start` | `s3` | Whether the caption line shows as soon as the card opens; the visitor can still switch it. Empty: as the media kit (1.2.9 Item page > Captions at start), named in the row. Needs a Captions file. *options As the media kit · On · Off; default "".* *Note: Decided MD-674. Resolver: MediaKitRule.Captions.* |
+| Animate › Filter | decided | `pois[].card.blocks[].fields.filter` | `s3` | How the visitor narrows the place's animations: by group, with chips, or a list beside a map. Empty: as the media kit (1.2.9 Animate > Filter), named in the row. *options As the media kit · By group · Chips · List / Map; default "".* *Note: Decided MD-575 (the card's Animate section = one block of kind animate, look List). Inherits 1.2.9 (MediaKitRule.ItemValue); the block draws nothing and no card shows it until the Animate page (part 2).* |
+| Animate › View | decided | `pois[].card.blocks[].fields.view` | `s3` | The place's animations as a list or a grid. Empty: as the media kit (1.2.9 Animate > View), named in the row. *options As the media kit · List · Grid; default "".* *Note: Decided MD-575 (the card's Animate section = one block of kind animate, look List). Inherits 1.2.9 (MediaKitRule.ItemValue); the block draws nothing and no card shows it until the Animate page (part 2).* |
+| Audio guide › Speeds | decided | `pois[].card.blocks[].fields.speeds` | `s3` | The speed button's steps on this player. Empty: as the media kit (1.2.9 Item page > Speeds), named in the row. *options As the media kit · Narration · Wide · Off; default "".* *Note: Decided MD-674. Resolver: MediaKitRule.Speeds; the stored values kept as they were.* |
 | In the world | decided | `D.card.blockDefs` | `s3` | Each kind's default stage and the allowed ones (Inline: Out of the wall, the default · In the balloon), with its ▶ on the wall. *effect: unproven in the Lab.* |
 | Dock height by family | decided | `D.card.dock.height_cm` | `s3` | How high the dock opens for each kind of block, in centimetres (2-10); empty = the framework's (About 4.5, Media 3, Stories 3.5, Animate 5.5, Games 2, Guide 2). A block can change its own in its card. |
 | Quick Facts › Its life line | decided | `D.card.blockDefs` | `s3` | Shown · Hidden. |
@@ -1860,16 +1928,16 @@ Each card-only part as one foldout: options, declared properties, Aa, demo.
 
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
-| Navigation bar · Section pager · Open Row · Expand Row | decided | `D.card.ctl` | `s5` | Expand Row shows 4.1's Open one at a time. The bar's look is the Navigation bar component's (1.2.4); the pager and the rows stay here. |
+| Navigation bar · Section pager · Open Row · Expand Row | decided | `D.card.ctl` | `s5` | Expand Row shows 4.1's Open one at a time. The bar's look is the Navigation bar component's (1.2.5); the pager and the rows stay here. |
 | Navigation bar · Bar Actions (item list) | decided | `D.card.ctl` | `s5` | The bar's items before its groups: an item list of the app's actions (the Guide by default, drawn as its avatar). Navigation Bar > Bar Actions. *Item list: ?, scope ?.* |
 | The Guide button on a Half card | decided | `D.guide.ask.half_button` | `s5` | Floating (the default): the guide's Avatar button at the card's bottom left at half screen (and at full screen on a card with no bar), shown once the head of the card's guide panel is out of view; a tap opens the guide's panel growing from it, the card staying where it was. Hidden: no floating button. *field guide:ask.half_button; options Floating · Hidden; default "floating".* |
-| Back · Breadcrumb · Top bar · Page chrome → app.design-system.ui-components.panel-bar | decided |  | `s5` | Reference: the card's top bar is the App tab's one Top bar (close, the page's name over the path, the other place, one page back; its surface by what is under it, AT-65): 1.2.4 › Panel bar. |
+| Back · Breadcrumb · Top bar · Page chrome → app.design-system.ui-components.panel-bar | decided |  | `s5` | Reference: the card's top bar is the App tab's one Top bar (close, the page's name over the path, the other place, one page back; its surface by what is under it, AT-65): 1.2.6 › Panel bar. |
 | Glossary popup · Term page · Contents sheet | decided | `D.card.ctl` | `s5` | Their words and look (a term's content is 8.2's). |
 | Placed model chip · jump motion · Page foot · section opener · block frame | decided | `D.card.ctl` | `s5` | One part each. |
 | Loading and states | decided | `D.card.states` | `s5` | The soon state and its page text, the mascot and AR scan states (the skeleton, tiles and spinner are 1.2's). |
 | Hints [V] | decided | `D.card.hints` | `s5` | The guidance as the card shows it (a view). |
 | Picture viewer · Video player | decided | `D.card.ctl` | `s5` | Their words and Shown (their look values are 5.2's). |
-| Top bar buttons → app.design-system.ui-components.panel-bar | decided |  | `s5` | Reference: the top bar's buttons (left slot ✕ or ‹, 1-2 right buttons) are the App tab's Top bar's, AT-65: 1.2.4 › Panel bar. |
+| Top bar buttons → app.design-system.ui-components.panel-bar | decided |  | `s5` | Reference: the top bar's buttons (left slot ✕ or ‹, 1-2 right buttons) are the App tab's Top bar's, AT-65: 1.2.6 › Panel bar. |
 | Sticky action | later · M12 | `D.card.ctl` | `s5` | The one action that stays at the card's foot (a pick from the actions). *Note: Designed in L12.* |
 
 #### 4.7 · See it as [D]
@@ -2375,7 +2443,7 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 | › Glide | decided | `D.guide.speech.glide` | `gt:speech` | On (the default): the light slides through each word in time with the voice. Off: it steps word by word. Reduce Motion always steps word by word; the tail stays. *field guide:speech.glide; options On · Off; default true.* |
 | Where the words show | decided | `D.guide` | `gt:speech` | Words during a tour (In the balloon, the default; at text L and in the card the teleprompter), Its height, A tip's bubble. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | The panels | decided | `D.app.components.panel.light` | `gt:speech` | The Mini, the open panel and the teleprompter; the panels in dark mode; Try. |
-| The Mini player → app.design-system.ui-components | decided |  | `gt:speech` | Reference: the Mini is the shared Mini player (1.2.4). |
+| The Mini player → app.design-system.ui-components | decided |  | `gt:speech` | Reference: the Mini is the shared Mini (1.2.5 › Mini body). |
 | Captions | decided | `D.guide` | `s7cap` | On (Visitor may change it) and their look. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | Ask when the sound is off | decided | `D.guide` | `s7cap` | On · Off: the in-tour ask. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 
@@ -2453,7 +2521,7 @@ The mascot's character and liveliness vary by Audience (cells); its default look
 | The tour's movement | decided | `D.guide` | `s7move` | How the guide moves between stops. *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | The hand shows the way | decided | `D.guide.focus.hand` | `s7move` | The guide reaches what it shows the way a visitor would: a hand taps the bar, scrolls, opens the page. Off: the same steps, no hand. Long paths show the first and the last step. A tap by the visitor jumps to the end. *field guide:focus.hand; options On · Off; default true.* |
 | Guide panel | decided | `D.guide` | `s7dock` | Look, words, voice moving, speed button, starts at, controls at Mini, the talk button, sounds, suggested questions shown; Tour controls' words (Aa). *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
-| The Mini player → app.design-system.ui-components | decided |  | `s7dock` | Reference: the guide panel's Mini is the shared Mini player (1.2.4). |
+| The Mini player → app.design-system.ui-components | decided |  | `s7dock` | Reference: the guide panel's Mini is the shared Mini (1.2.5 › Mini body). |
 | Stop | decided | `D.guide.stopUndo` | `s7dock` | Ask first (the default): X on the Mini while the guide talks, or Stop, pauses the guide and a small sheet asks "Stop the visit?" (Continue the visit / Stop); the Mini stays until it is answered. With the guide silent X closes at once. Undo toast: Stop ends the tour at once, with no question. *field guide:tour.stop_undo; options Ask first · Undo toast; default "ask".* |
 | Ways in | decided | `D.guide` | `gt:ways` | The Guide button (icon, side, label folds), the ✦ menu and its entries (Things to try, How to use the card, What next?, Today's city), Start the guide glows; the ✦ menu at Half shows the card's own items only (a fixed rule). *until guide.the-tour.the-star-menu.* *Note: Split in L5: one key per row (the Guide's 89 D.guide.* keys).* |
 | Continue the tour | decided | `D.guide.svOn` | `gt:resume` | On: a tour left before its end (Stop, the card closed, another place, the app left) is offered on the next visit too, as "Continue the tour (step 5 of 13)" beside "Start again", the mascot saying "Where we were: ..." first; a tour changed since starts again and says so once. Off: only a Stop in this visit is offered, back to its sentence. *field guide:tour.resume; options On · Off; default true.* |
@@ -2813,6 +2881,46 @@ What the clean-ups retired, renamed and moved: version 0 from the Lab's tree and
 | 2.7 › Compose › Facing | 2.7 | the Wall panel class's Turn toward me (2.5) decides: 90 = it always faces the phone, less = it turns toward the phone up to its cap | V7f2 |
 | 2.7 · Place, size and turn | 2.7 | its own In the world part on this node holds the panel's place, size and turn (the developer, 06 dec: each client in its own domain) | V9L2 |
 | 4.9 · Place, size and turn | 4.9 | its own In the world part on this node holds the panel's place, size and turn (the developer, 06 dec: each client in its own domain) | V9L2 |
+| 1.2.1 · Tab glass | 1.2.1 | derived from Sheet glass; the old panels' glass goes with TsPanel (U6) | AT-270 |
+| 1.2.1 · Glass material | 1.2.1 | the surfaces' depth and tone are the material now (K8) | AT-270 |
+| 1.2.1 · The seven roles | 1.2.1 | the role colours are the group colours (AT-269, --ts-role-* leaves in U6) | AT-270 |
+| 1.2.7 · Panels | 1.2.7 | a panel is a surface (depth, tone, step) now (K8) | AT-270 |
+| 1.2.7 · Each panel's picks | 1.2.7 | a panel is a surface (depth, tone, step) now (K8) | AT-270 |
+| 1.2.7 · Panel · States | 1.2.7 | a panel is a surface (depth, tone, step) now (K8) | AT-270 |
+| 1.2.7 · Panel · Top row inset | 1.2.7 | the sheet's top row is a level-4 component's measure (K8) | AT-270 |
+| 1.2.10 · Materials | 1.2.10 | the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1) | AT-270 |
+| 1.2.10 · Surfaces | 1.2.10 | the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1) | AT-270 |
+| 1.2.10 · + New material | 1.2.10 | the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1) | AT-270 |
+| 1.2.10 · Volume | 1.2.10 | the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1) | AT-270 |
+| 1.2.10 · Cloud | 1.2.10 | the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1) | AT-270 |
+| 1.2.10 · Cloud from | 1.2.10 | the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1) | AT-270 |
+| 1.2.10 · Cloud to | 1.2.10 | the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1) | AT-270 |
+| 1.2.10 · Cloud drift | 1.2.10 | the glass volume and cloud are the surfaces' relief and steps now (K8, §9 U1) | AT-270 |
+| 1.2.10 · Balloon › Outline | 1.2.10 | the balloon wears the base lines (K8) | AT-270 |
+| 1.2.10 · Balloon › Line normal | 1.2.10 | the balloon wears the base lines (K8) | AT-270 |
+| 1.2.10 · Balloon › Line bold | 1.2.10 | the balloon wears the base lines (K8) | AT-270 |
+| 1.2.10 · Balloon › Volume | 1.2.10 | the balloon body's pick holds its relief (K8) | AT-270 |
+| 1.2.10 · Balloon › Category dot on names | 1.2.10 | the category colour is the balloon body's (K8) | AT-270 |
+| 1.2.10 · Balloon › Tape on the card | 1.2.10 | one row for the name tape: Balloon label tape (U4B) | AT-270 |
+| 1.2.10 · Balloon › Sign post on a place | 1.2.10 | the sign post is the pin's face (U4B) | AT-270 |
+| 1.2.4 · Components | 1.2.4 | a read-only list of the kit's families: each family's rows are in 1.2.4 and 1.2.5 now | AT-270 |
+| 1.2.4 · Navigation bar | 1.2.4 | the navigation bar's rows live in 1.2.5 itself | AT-270 |
+| 1.2.4 · Pointer | 1.2.4 | the pointer is the pin (U4B) | AT-270 |
+| 1.2.4 · Card | 1.2.4 | the card is the choice card (K8) | AT-270 |
+| 1.2.4 · Buttons › Selected › Form | 1.2.4 | the chosen form is the disc's chosen pick (U3) | AT-270 |
+| 1.2.4 · Chevron | 1.2.4 | the chevron rows are elements (U3) | AT-270 |
+| 1.2.4 · Point marker | 1.2.4 | the point marker is the timeline point (U3) | AT-270 |
+| 1.2.4 · Kinds | 1.2.4 | an M2.1 plan the level picks replace (K8) | AT-270 |
+| 1.2.4 · Material | 1.2.4 | an M2.1 plan the level picks replace (K8) | AT-270 |
+| 1.2.4 · Label type | 1.2.4 | an M2.1 plan the level picks replace (K8) | AT-270 |
+| 1.2.4 · Configured | 1.2.4 | an M2.1 plan the level picks replace (K8) | AT-270 |
+| 1.2.4 · Effects | 1.2.4 | an M2.1 plan; effects are 1.2.7's | AT-270 |
+| 1.2.4 · Text field and search box › Lines | 1.2.4 | the field is an element (U3) | AT-270 |
+| 1.2.4 · Text field and search box › Field button | 1.2.4 | the field button is an element (U3) | AT-270 |
+| 1.2.4 · Text field and search box | 1.2.4 | the field is an element (U3) | AT-270 |
+| 1.2.4 · Segmented › Size | 1.2.4 | the segmented is an element (U3) | AT-270 |
+| 1.2.4 · Timeline | 1.2.4 | the timeline sits in the sub-row's day line (U4A) | AT-270 |
+| 1.2.4 · Mini player | 1.2.4 | the Mini is a level-4 component (U4B) | AT-270 |
 
 **Renamed**
 
@@ -2848,6 +2956,7 @@ What the clean-ups retired, renamed and moved: version 0 from the Lab's tree and
 
 | What | From | To | Proposal |
 |---|---|---|---|
+| Panel glass | 1.2.1 | 1.2.2 | U-CL KIT-U1 (D4) |
 | The wall's parts | 3.1 | 3.1.1-3.1.6 | P4 |
 | Cut into N sections (wall:sections) | 3.1 | 3.2 | P5 |
 | Shared play and Roles (exp:sharedplay) | 6.0 | 1.8 Together | P8 |
@@ -2931,6 +3040,100 @@ What the clean-ups retired, renamed and moved: version 0 from the Lab's tree and
 | The presentation | 5.2 | 1.2.12 | MD-31 |
 | Picture viewer | 5.2 | 1.2.12 | MD-31 |
 | The video player's options | 5.2 | 1.2.12 | MD-31 |
+| Fonts | 1.2.3 | 1.2.1 | AT-270 |
+| Text steps | 1.2.3 | 1.2.1 | AT-270 |
+| Type roles | 1.2.3 | 1.2.1 | AT-270 |
+| UI icons | 1.2.3 | 1.2.1 | AT-270 |
+| UI icons › Animated | 1.2.3 | 1.2.1 | AT-270 |
+| UI icons › To the screen and On the wall | 1.2.3 | 1.2.1 | AT-270 |
+| Playful's doodles in UI icons | 1.2.3 | 1.2.1 | AT-270 |
+| Shapes | 1.2.3 | 1.2.1 | AT-270 |
+| Playful frames | 1.2.3 | 1.2.1 | AT-270 |
+| Type roles › Highlight | 1.2.4 | 1.2.1 | AT-270 |
+| Tab glass | 1.2.1 | 1.2.1 | AT-270 |
+| Glass material | 1.2.1 | 1.2.2 | AT-270 |
+| The seven roles | 1.2.1 | 1.2.4 | AT-270 |
+| Group colour, About | 1.2.14 | 1.2.1 | AT-270 |
+| Group colour, Stories | 1.2.14 | 1.2.1 | AT-270 |
+| Group colour, Media | 1.2.14 | 1.2.1 | AT-270 |
+| Group colour, Games | 1.2.14 | 1.2.1 | AT-270 |
+| Group colour, Visit | 1.2.14 | 1.2.1 | AT-270 |
+| Bright light | 1.2.1 | 1.2.2 | AT-270 |
+| Shadows | 1.2.1 | 1.2.2 | AT-270 |
+| Glass opacity | 1.2.1 | 1.2.2 | AT-270 |
+| Sheet glass | 1.2.1 | 1.2.2 | AT-270 |
+| Stacked sheet glass | 1.2.1 | 1.2.2 | AT-270 |
+| Media glass | 1.2.1 | 1.2.2 | AT-270 |
+| Stage glass | 1.2.1 | 1.2.2 | AT-270 |
+| Panels | 1.2.7 | 1.2.2 | AT-270 |
+| Each panel's picks | 1.2.7 | 1.2.2 | AT-270 |
+| Panel · States | 1.2.7 | 1.2.2 | AT-270 |
+| Panel · Top row inset | 1.2.7 | 1.2.5 | AT-270 |
+| Materials | 1.2.10 | 1.2.2 | AT-270 |
+| Surfaces | 1.2.10 | 1.2.2 | AT-270 |
+| + New material | 1.2.10 | 1.2.2 | AT-270 |
+| Volume | 1.2.10 | 1.2.2 | AT-270 |
+| Cloud | 1.2.10 | 1.2.2 | AT-270 |
+| Cloud from | 1.2.10 | 1.2.2 | AT-270 |
+| Cloud to | 1.2.10 | 1.2.2 | AT-270 |
+| Cloud drift | 1.2.10 | 1.2.2 | AT-270 |
+| Control edges | 1.2.1 | 1.2.3 | AT-270 |
+| Balloon › Outline | 1.2.10 | 1.2.3 | AT-270 |
+| Balloon › Line normal | 1.2.10 | 1.2.3 | AT-270 |
+| Balloon › Line bold | 1.2.10 | 1.2.3 | AT-270 |
+| Aurora | 1.2.10 | 1.2.5 | AT-270 |
+| Live light | 1.2.10 | 1.2.5 | AT-270 |
+| Balloon › Volume | 1.2.10 | 1.2.5 | AT-270 |
+| Balloon › Category dot on names | 1.2.10 | 1.2.5 | AT-270 |
+| Balloon › Tape on the card | 1.2.10 | 1.2.5 | AT-270 |
+| Balloon › Sign post on a place | 1.2.10 | 1.2.5 | AT-270 |
+| Components | 1.2.4 | 1.2.5 | AT-270 |
+| Navigation bar | 1.2.4 | 1.2.5 | AT-270 |
+| Pointer | 1.2.4 | 1.2.5 | AT-270 |
+| Card | 1.2.4 | 1.2.5 | AT-270 |
+| Buttons › Selected › Form | 1.2.4 | 1.2.4 | AT-270 |
+| Chevron | 1.2.4 | 1.2.4 | AT-270 |
+| Point marker | 1.2.4 | 1.2.4 | AT-270 |
+| Kinds | 1.2.4 | 1.2.5 | AT-270 |
+| Material | 1.2.4 | 1.2.5 | AT-270 |
+| Label type | 1.2.4 | 1.2.5 | AT-270 |
+| Configured | 1.2.4 | 1.2.5 | AT-270 |
+| Effects | 1.2.4 | 1.2.7 | AT-270 |
+| Text field and search box › Lines | 1.2.4 | 1.2.4 | AT-270 |
+| Text field and search box › Field button | 1.2.4 | 1.2.4 | AT-270 |
+| Text field and search box | 1.2.4 | 1.2.4 | AT-270 |
+| Segmented › Size | 1.2.4 | 1.2.4 | AT-270 |
+| Timeline | 1.2.4 | 1.2.5 | AT-270 |
+| Mini player | 1.2.4 | 1.2.5 | AT-270 |
+| Bars and rows | 1.2.15 | 1.2.5 | AT-270 |
+| Messages and Guide | 1.2.16 | 1.2.5 | AT-270 |
+| Formats · the tablet layout | 1.2.1 | 1.2.6 | AT-270 |
+| Panel bar | 1.2.4 | 1.2.6 | AT-270 |
+| The path (read only) | 1.2.4 | 1.2.6 | AT-270 |
+| Item bar | 1.2.4 | 1.2.6 | AT-270 |
+| States › Empty | 1.2.4 | 1.2.6 | AT-270 |
+| Countdown pill | 1.2.4 | 1.2.6 | AT-270 |
+| Sheet › Free height | 1.2.4 | 1.2.6 | AT-270 |
+| The card-only parts | 1.2.4 | 1.2.6 | AT-270 |
+| Map | 1.2.4 | 1.2.6 | AT-270 |
+| Effect per role | 1.2.9 | 1.2.7 | AT-270 |
+| Avatar button | 1.2.4 | 1.2.7 | AT-270 |
+| Show frame | 1.2.4 | 1.2.7 | AT-270 |
+| Demo hand | 1.2.4 | 1.2.7 | AT-270 |
+| Effect defaults | 1.2.9 | 1.2.7 | AT-270 |
+| Voice recorder | 1.2.4 | 1.2.9 | AT-270 |
+| Read-along | 1.2.4 | 1.2.9 | AT-270 |
+| Elements (fonts, type, icons, shapes) | 1.2.3 | 1.2.1 | AT-270 |
+| Panels | 1.2.7 | 1.2.2 | AT-270 |
+| Materials | 1.2.10 | 1.2.2 | AT-270 |
+| Lines and light → Level 2 · Lines and light | 1.2.13 | 1.2.3 | AT-270 |
+| Elements → Level 3 · Elements | 1.2.14 | 1.2.4 | AT-270 |
+| Components → Level 4 · Components | 1.2.4 | 1.2.5 | AT-270 |
+| Page templates → Level 5 · Pages and templates | 1.2.8 | 1.2.6 | AT-270 |
+| Effects → Effects and motion | 1.2.5 | 1.2.7 | AT-270 |
+| In the world → In the world | 1.2.11 | 1.2.8 | AT-270 |
+| Media kit → Media kit | 1.2.12 | 1.2.9 | AT-270 |
+| Lab tools → Lab tools | 1.2.6 | 1.2.10 | AT-270 |
 
 ### 4.9.1 · Lab keys with no row yet
 
@@ -2958,7 +3161,7 @@ Each TODO line of the Lab's `tree.js` with the round it named (rounds that will 
 | 1.1 | What a visit length changes (V11) | P3.5b | retired: What an audience changes (V8) · What a theme changes (V9) · What a visit length changes (V11) |
 | 1.1 | Interests: the emphasis rule (glow and ★ on markers, first among pointers) | P4 | retired: Interests: the emphasis rule |
 | 1.2 | What a theme changes (V9): Premium's or Playful's own values across the wall | P3.5b | retired: What an audience changes (V8) · What a theme changes (V9) · What a visit length changes (V11) |
-| 1.2 | Playful's doodles in UI icons (W's kids kit) | P4 | 1.2.3 › Playful's doodles in UI icons (later · M15) |
+| 1.2 | Playful's doodles in UI icons (W's kids kit) | P4 | 1.2.1 › Playful's doodles in UI icons (later · M15) |
 | 1.2 | The action bar's look | P4 | 1.3.4 › Action bar › Fill · Labels · Shape (decided) |
 | 1.3 | Main AR screen: the Mini player's place | P6 | 1.3.4 › Mini position (decided) |
 | 1.3 | Explore menu: Games and Moments, the order by audience, Longest tour | after P6 | app.screens.explore-menu.games-the-order-by-audience |
