@@ -1,6 +1,6 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
 // The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add), a Dock row replaces the Control rows that hold it; the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
-// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: one below the lowest, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched) and the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall).
+// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: one below the lowest, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule over the untouched Float pieces round the snapped anchor, solved again when the set, the free area, the screen's obstacles or which pieces stand in the way change, a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -75,6 +75,7 @@ namespace TileStories.Wall
             Gestures.Wheel();
             OffWall.Tick(Time.unscaledDeltaTime);
             Standing.Tick(Time.unscaledDeltaTime);
+            Arrange();
             foreach (var g in new List<PlaceWorldGroup>(_groups.Values)) g.Tick();
             _chosen?.Tick();
             _azu?.Tick();
@@ -236,6 +237,99 @@ namespace TileStories.Wall
                 }
             return o;
         }
+
+        public List<ScreenRect> LaidRects()
+        {
+            var o = new List<ScreenRect>();
+            foreach (var g in _groups.Values)
+                foreach (var p in g.Pieces)
+                    if (p != null && p.Laid is Rect r && r.width > 0) o.Add(new ScreenRect(r.x, r.y, r.width, r.height));
+            return o;
+        }
+
+        public ScreenRect FreeArea(ScreenFrame frame)
+        {
+            var band = Band(frame);
+            return new ScreenRect(band.X0, Math.Max(0, band.Y0), band.X1 - band.X0, band.Y1 - Math.Max(0, band.Y0));
+        }
+
+        public Arrangement Arranged { get; private set; }
+        private string _arrangeKey = "", _seenKey = "";
+        private int _steady;
+        private float _backSince = -1f;
+        public const int SteadyFrames = 2;
+        public const float BackHoldS = 0.5f;
+        public const double KeyStepPt = 8;
+
+        internal void Arrange()
+        {
+            var cam = Camera.main;
+            if (cam == null || Session == null || Session.MarkerSpawnRoot == null) return;
+            var members = new List<WorldPiece>();
+            var others = new List<WorldPiece>();
+            WorldPiece anchor = null;
+            foreach (var g in _groups.Values)
+                foreach (var p in g.Pieces)
+                {
+                    if (p == null) continue;
+                    var role = p.Role;
+                    if (role == ArrangeRole.Member) members.Add(p);
+                    else if (role == ArrangeRole.Anchor && p.RestPicture.HasValue && (anchor == null || p.Order > anchor.Order)) anchor = p;
+                    if (role == ArrangeRole.Obstacle || role == ArrangeRole.Anchor) others.Add(p);
+                }
+            members.Sort((a, b) => a.Order.CompareTo(b.Order));
+            var f = ScreenFrame.Of(cam);
+            var area = FreeArea(f);
+            var obstacles = Rows(WorldRow.Side);
+            if (_azu != null && _azu.Seen && _azu.Box.W > 0) obstacles.Add(new ScreenRect(_azu.Box.X, _azu.Box.Y, _azu.Box.W, _azu.Box.H));
+            var key = new System.Text.StringBuilder(f.W > f.H ? "w" : "t").Append(anchor != null ? anchor.Order : 0);
+            foreach (var p in members) key.Append(',').Append(p.Order);
+            string set = key.ToString();
+            Keyed(key.Append('|'), area);
+            foreach (var o in obstacles) Keyed(key.Append(';'), o);
+            foreach (var p in others)
+                if (p != anchor && p.Laid is Rect r && r.width > 0)
+                {
+                    obstacles.Add(new ScreenRect(r.x, r.y, r.width, r.height));
+                    key.Append('#').Append(p.Order);
+                }
+            string k = key.ToString();
+            if (k != _seenKey) (_seenKey, _steady) = (k, 0);
+            bool setChanged = !_arrangeKey.StartsWith(set + "|", StringComparison.Ordinal);
+            if (++_steady < SteadyFrames && !setChanged || k == _arrangeKey) return;
+            if (members.Count == 0)
+            {
+                (_arrangeKey, Arranged) = (k, null);
+                return;
+            }
+            var mid = new ScreenPoint(area.L + area.W / 2, area.T + area.H / 2);
+            var boxes = members.ConvertAll(p => p.ArrangeSize(cam, mid));
+            ScreenRect? at = null;
+            if (anchor != null && anchor.RestPicture is Rect pic)
+            {
+                at = new ScreenRect(pic.x, pic.y, pic.width, pic.height);
+                if (anchor.RestRect is Rect rest && rest.yMax > pic.yMax + 1) obstacles.Add(new ScreenRect(rest.x, pic.yMax, rest.width, rest.yMax - pic.yMax));
+            }
+            double floor = 2 * KitTheme.Number(WorldPiece.TouchToken), gap = KitTheme.Number(WorldPiece.GapToken);
+            var near = members[members.Count - 1].Near(cam, area);
+            var shares = WorldClassResolver.ArrangeOf(World, App);
+            var arr = WorldArrangeRule.Of(area, boxes, at, obstacles, near, shares, floor, gap);
+            if (!arr.Solved) return;
+            for (int i = 0; i < members.Count; i++)
+                if (arr.Slots[i] is ArrangeSlot s) boxes[i] = members[i].ArrangeSize(cam, new ScreenPoint(s.Rect.L + s.Rect.W / 2, s.Rect.T + s.Rect.H / 2));
+            var again = WorldArrangeRule.Of(area, boxes, at, obstacles, near, shares, floor, gap);
+            if (again.Solved && again.Back.Count <= arr.Back.Count) arr = again;
+            if (arr.Back.Count == 0) _backSince = -1f;
+            else if (_backSince < 0f) _backSince = Time.unscaledTime;
+            if (_backSince >= 0f && Time.unscaledTime - _backSince < BackHoldS) return;
+            _backSince = -1f;
+            (_arrangeKey, Arranged) = (k, arr);
+            for (int i = 0; i < members.Count; i++) members[i].ArrangeTo(arr.Slots[i]);
+            foreach (int i in arr.Back) members[i].Return();
+        }
+
+        private static void Keyed(System.Text.StringBuilder key, ScreenRect r) =>
+            key.Append(Math.Round(r.L / KeyStepPt)).Append(',').Append(Math.Round(r.T / KeyStepPt)).Append(',').Append(Math.Round(r.W / KeyStepPt)).Append(',').Append(Math.Round(r.H / KeyStepPt));
 
         public static WorldLayer Of(WallSession session)
         {

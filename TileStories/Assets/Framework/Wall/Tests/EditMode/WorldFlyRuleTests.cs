@@ -1,8 +1,7 @@
 // The flight, the printer, the pieces at once and the resting clear.
 // 300/400/450 ms by kind (the theme's, app/world.json › fly overrides, the wall's wins); Reduce motion appears in place; a live target; the printer's out / still / back; ≤ 3 Float;
-// a Float rests in a free slot and a guided piece slides past the dock and the Guide (SnapAidRule.Rest). Pure.
+// a guided piece slides past the dock and the Guide (SnapAidRule.Rest); where a Float rests: WorldArrangeRuleTests. Pure.
 using System.Collections.Generic;
-using System.Linq;
 using NUnit.Framework;
 using TileStories.Data;
 using TileStories.Services;
@@ -77,27 +76,6 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void AFloat_RestsInAFreeSlot_NearItsPlace_ClearOfTheDockTheGuideAndTheOthers()
-        {
-            var band = new ScreenRect(16, 100, 358, 500);
-            var dock = new ScreenRect(0, 560, 390, 284);
-            var guide = new ScreenRect(150, 100, 90, 90);
-            var clear = new List<ScreenRect> { dock, guide };
-            var a = WorldFlyRule.FloatSlot(band, clear, 195, 120, 80, 8);
-            Assert.IsFalse(WorldFlyRule.Meets(a, clear, 8), "clear of the dock and the Guide");
-            Assert.GreaterOrEqual(a.L, band.L);
-            Assert.LessOrEqual(a.Right, band.Right);
-            Assert.AreEqual(band.T, a.T, 1e-9, "the band's upper part first");
-            clear.Add(a);
-            var b = WorldFlyRule.FloatSlot(band, clear, 195, 120, 80, 8);
-            clear.Add(b);
-            var c = WorldFlyRule.FloatSlot(band, clear, 195, 120, 80, 8);
-            Assert.IsFalse(WorldFlyRule.Meets(c, new List<ScreenRect> { a, b, dock, guide }, 8), "three slots, none over another");
-            var near = WorldFlyRule.FloatSlot(band, new List<ScreenRect>(), 60, 120, 80, 8);
-            Assert.AreEqual(band.L, near.L, 1e-9, "near its place's marker");
-        }
-
-        [Test]
         public void APieceWithNoDockRect_ReturnsToTheDockRow_ElseToTheNearestEdge()
         {
             var piece = new ScreenRect(40, 500, 100, 80);
@@ -117,24 +95,12 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void AFullBand_HasNoFreeSlot_SoTheFloatRestsSmaller()
-        {
-            var band = new ScreenRect(0, 0, 200, 200);
-            var taken = new List<ScreenRect> { new(0, 0, 200, 100) };
-            Assert.IsNull(WorldFlyRule.TryFloatSlot(band, taken, 100, 180, 120, 8), "no room at full size");
-            var small = WorldFlyRule.TryFloatSlot(band, taken, 100, 180 * 0.64, 120 * 0.64, 8);
-            Assert.IsTrue(small.HasValue && !WorldFlyRule.Meets(small.Value, taken, 8), "a smaller rest fits");
-            Assert.AreEqual(1.0, WorldFlyRule.RestScales[0], "full size first");
-            Assert.IsTrue(WorldFlyRule.RestScales.Zip(WorldFlyRule.RestScales.Skip(1), (a, b) => a > b).All(x => x), "then smaller");
-        }
-
-        [Test]
         public void AGuidedPiece_SlidesAlongItsSide_PastTheGuide_ElseStays()
         {
             var band = new ScreenRect(16, 100, 358, 500);
             var guide = new ScreenRect(16, 300, 90, 90);
             var r = SnapAidRule.Rest(EdgeSide.Left, 340, 100, 80, band, new List<ScreenRect> { guide }, 8);
-            Assert.IsFalse(WorldFlyRule.Meets(r, new List<ScreenRect> { guide }, 8), "past the Guide");
+            Assert.IsFalse(WorldArrangeRule.Meets(r, new List<ScreenRect> { guide }, 8), "past the Guide");
             Assert.AreEqual(band.L, r.L, 1e-9, "on its side");
             var free = SnapAidRule.Rest(EdgeSide.Left, 200, 100, 80, band, new List<ScreenRect> { guide }, 8);
             Assert.AreEqual(160, free.T, 1e-9, "nothing in the way: where it was");

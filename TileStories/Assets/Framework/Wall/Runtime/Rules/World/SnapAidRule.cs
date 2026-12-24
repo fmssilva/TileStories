@@ -152,12 +152,12 @@ namespace TileStories.Wall
                 _ => new ScreenRect(p, band.Bottom - h, w, h),
             };
             var first = At(at);
-            if (!WorldFlyRule.Meets(first, clear, gap)) return first;
+            if (!WorldArrangeRule.Meets(first, clear, gap)) return first;
             double best = double.NaN;
             foreach (var o in clear)
                 foreach (double p in across ? new[] { o.T - gap - h, o.Bottom + gap } : new[] { o.L - gap - w, o.Right + gap })
                 {
-                    if (p < lo - 1e-6 || p > hi + 1e-6 || WorldFlyRule.Meets(At(p), clear, gap)) continue;
+                    if (p < lo - 1e-6 || p > hi + 1e-6 || WorldArrangeRule.Meets(At(p), clear, gap)) continue;
                     if (double.IsNaN(best) || Math.Abs(p - at) < Math.Abs(best - at)) best = p;
                 }
             return double.IsNaN(best) ? first : At(best);

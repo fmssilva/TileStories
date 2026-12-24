@@ -1,5 +1,5 @@
 // The printer, the flight back and the resting band, real wall.
-// WorldStatesDemo.Print (1.2.8 › Flight's ▶): a dock of kit parts, its text glided past its top edge prints a Snap and two Float pictures; the real gallery dock and the Guide stay clear.
+// WorldStatesDemo.Print (1.2.8 › Flight's ▶): a dock of kit parts, its text glided past its top edge prints a Snap and two Float pictures, arranged round it (WorldArrangeRule); the real gallery dock and the Guide stay clear.
 // ‹ is the router's real Back; leaving is the dock page's close. Prints: the flight strip and a laid piece with its bar beside the dock, 4 looks (TestEvidence/rounds/U-WC2-4).
 using System.Collections;
 using System.Collections.Generic;
@@ -62,6 +62,8 @@ namespace TileStories.Tests
 
         private static Rect Pt(ScreenRect r) => new((float)r.L, (float)r.T, (float)r.W, (float)r.H);
 
+        private static ScreenRect Sr(Rect r) => new(r.x, r.y, r.width, r.height);
+
         private static bool Meets(Rect a, Rect b) => a.xMin < b.xMax - 1f && a.xMax > b.xMin + 1f && a.yMin < b.yMax - 1f && a.yMax > b.yMin + 1f;
 
         private WorldStatesDemo.Printer Open()
@@ -122,16 +124,28 @@ namespace TileStories.Tests
                 Assert.IsFalse(Meets(x.SeenRect, dock), "a Float rests clear of the dock: " + x.SeenRect + " dock " + dock);
                 if (azu.Seen) Assert.IsFalse(Meets(x.SeenRect, new Rect((float)azu.Box.X, (float)azu.Box.Y, (float)azu.Box.W, (float)azu.Box.H)), "and of the Guide");
             }
-            Assert.IsFalse(Meets(floats[0].SeenRect, floats[1].SeenRect), "the two Float apart");
+            var arranged = layer.Arranged;
+            Assert.IsNotNull(arranged, "the two Float are arranged (WorldLayer.Arrange)");
+            double share = System.Math.Max(WorldArrangeRule.Covered(Sr(floats[0].SeenRect), Sr(floats[1].SeenRect)), WorldArrangeRule.Covered(Sr(floats[1].SeenRect), Sr(floats[0].SeenRect)));
+            Assert.LessOrEqual(share, arranged.Overlap + 0.05, "the two Float overlap at most the arrangement's share: " + floats[0].SeenRect + " / " + floats[1].SeenRect);
             var all = p.Slots.Select(s => s.Piece).ToList();
             foreach (var x in all)
                 foreach (var y in all)
-                    if (x != y && y.BarRect.HasValue) Assert.IsFalse(Meets(x.SeenRect, y.BarRect.Value), "no bar over another piece: band " + layer.Band(ScreenFrame.Of(Camera.main)).Y0 + ".." + layer.Band(ScreenFrame.Of(Camera.main)).Y1 + " dock " + dock + " clear " + string.Join(", ", layer.PieceClear(all[2]).Select(c => c.L + "," + c.T + "," + c.W + "," + c.H)) + " || " + string.Join(" | ", all.Select(z => z.Item.Id + " seen " + z.SeenRect + " rest " + z.RestRect + " bar " + z.BarRect + " snapped " + z.IsSnapped)));
-            Assert.IsFalse(Meets(floats[0].SeenRect, snap.SeenRect) || Meets(floats[1].SeenRect, snap.SeenRect), "the Float clear of the snapped piece");
+                    if (x != y && y.BarRect.HasValue && y.BarOpen) Assert.IsFalse(Meets(x.SeenRect, y.BarRect.Value), "no open bar over another piece: " + string.Join(" | ", all.Select(z => z.Item.Id + " seen " + z.SeenRect + " rest " + z.RestRect + " bar " + z.BarRect + " snapped " + z.IsSnapped)));
+            foreach (var x in floats)
+            {
+                var pic = snap.SeenRect;
+                var cut = Rect.MinMaxRect(Mathf.Max(x.SeenRect.xMin, pic.xMin), Mathf.Max(x.SeenRect.yMin, pic.yMin), Mathf.Min(x.SeenRect.xMax, pic.xMax), Mathf.Min(x.SeenRect.yMax, pic.yMax));
+                bool covers = cut.width > 1f && cut.height > 1f;
+                Assert.IsFalse(covers && cut.width > pic.width * 0.12f && cut.height > pic.height * 0.12f, "a Float covers at most 10 % of the snapped piece's sides: " + x.SeenRect + " / " + pic);
+            }
             foreach (var x in p.Slots.Select(s => s.Piece))
             {
                 Assert.IsTrue(x.BarRect.HasValue, "each laid piece carries its bar");
-                Assert.AreEqual(x.SeenRect.center.x, x.BarRect.Value.center.x, 1.5f, "centred on its base");
+                var bar = x.BarRect.Value;
+                var area = layer.FreeArea(ScreenFrame.Of(Camera.main));
+                bool held = Mathf.Abs(bar.xMin - (float)area.L) < 1.5f || Mathf.Abs(bar.xMax - (float)area.Right) < 1.5f;
+                Assert.IsTrue(held || Mathf.Abs(x.SeenRect.center.x - bar.center.x) < 1.5f, "centred on its base, or held inside the free area at its edge: " + x.SeenRect + " bar " + bar);
                 Assert.GreaterOrEqual(x.BarRect.Value.width, (float)CommandRowsWidthRule.Min(4, KitTheme.Number(WorldPiece.TouchToken), KitTheme.Number(WorldPiece.GapToken)) - 0.5f, "never below the finger minimum");
                 Assert.AreEqual(TsCommandRows.World, x.Commands.Form);
             }

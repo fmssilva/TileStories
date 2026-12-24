@@ -1,5 +1,5 @@
 // In the world rows: 1.2.8 (App), 2.5 (this wall), each client's cell.
-// U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at.
+// U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at. U-WC2-8f: At once › Overlap · Overlap at most · In front by, the At once ▶ (WorldStatesDemo.AtOnce, one case a press).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -138,10 +138,79 @@ namespace TileStories.Editor
             return string.Join(" · ", PlaceGroupRule.Children.Zip(PlaceGroupRule.Row(v), (c, x) => c + " " + PlaceGroupRule.Name(x))) + (v.Inert ? " · the wall inert" : "");
         }
 
-        public static string AtOnce() => string.Join(" · ", WorldBudgetRule.Verbs.Select(v => v + " " + WorldBudgetRule.Cap(v))) + "; one more sends the oldest back";
+        public static string AtOnce() => string.Join(" · ", WorldBudgetRule.Verbs.Select(v => v + " " + WorldBudgetRule.Cap(v))) + "; one more sends the oldest back, and so does no room even at Overlap at most";
+
+        public const string AtOnceWords = "▶ Several pieces on the Game view";
+        internal static Func<int, bool> AtOnceForTest;
+        private static int _atOnceStep;
 
         [EditorRow(AtOnceRow)]
-        private static void DrawAtOnce(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, AtOnce());
+        private static void DrawAtOnce(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            EditorGUILayout.LabelField("At once", EditorStyles.boldLabel);
+            EditorRowDrawers.Passive(row, AtOnce());
+            bool playing = PlayingForTest?.Invoke() ?? Application.isPlaying;
+            bool go;
+            using (new EditorGUI.DisabledScope(!playing))
+                go = EditorRowDrawers.Press(row, playing ? AtOnceWords + " (" + WorldStatesDemo.AtOnceCases[_atOnceStep].Name + ")" : PlayFirst);
+            if (!go || !playing) return;
+            if (AtOnceForTest != null) AtOnceForTest(_atOnceStep);
+            else WorldStatesDemo.AtOnce(UnityEngine.Object.FindFirstObjectByType<WallSession>(), WorldStatesDemo.AtOnceCases[_atOnceStep]);
+            _atOnceStep = (_atOnceStep + 1) % WorldStatesDemo.AtOnceCases.Length;
+        }
+
+        public const string AppArrangeRow = AppPrefix + "arrange-overlap", WallArrangeRow = WallPrefix + "arrange-overlap",
+            AppStepRow = AppPrefix + "arrange-step", WallStepRow = WallPrefix + "arrange-step";
+        public const string OverlapLabel = "Overlap (%)", OverlapMaxLabel = "Overlap at most (%)", StepLabel = "In front by (cm)";
+        public const string BadOverlap = "Overlap at most must not be under Overlap, nor over 90 %: the framework's 10 % / 50 % apply.";
+
+        [EditorRow(AppArrangeRow)] private static void AppArrange(EditorPartContext ctx, EditorIndex.Row row) => Arrange(ctx, row, Level.App);
+        [EditorRow(WallArrangeRow)] private static void WallArrange(EditorPartContext ctx, EditorIndex.Row row) => Arrange(ctx, row, Level.Wall);
+        [EditorRow(AppStepRow)] private static void AppStep(EditorPartContext ctx, EditorIndex.Row row) => ArrangeStep(ctx, row, Level.App);
+        [EditorRow(WallStepRow)] private static void WallStep(EditorPartContext ctx, EditorIndex.Row row) => ArrangeStep(ctx, row, Level.Wall);
+
+        private static void Arrange(EditorPartContext ctx, EditorIndex.Row row, Level l)
+        {
+            if (l == Level.Wall) EditorGUILayout.LabelField("At once", EditorStyles.boldLabel);
+            var doc = Doc(ctx, l);
+            var app = App(ctx);
+            doc.arrange ??= new WorldArrange();
+            app.arrange ??= new WorldArrange();
+            float Pct(float v) => WorldCell.IsSet(v) ? Mathf.Round(v * 100f) : WorldCell.Empty;
+            var r = row.Range;
+            float Share(string label, float own, float appV, double code)
+            {
+                bool fromApp = l == Level.Wall && WorldCell.IsSet(appV);
+                float o = Pct(own);
+                float got = Inherit.Number(label, o, (fromApp ? appV : code) * 100.0, fromApp ? AppTab : Code, (float)(r?.Min ?? 0), (float)(r?.Max ?? 80), (float)(r?.Step ?? 5), row.Help);
+                return got == o ? own : WorldCell.IsSet(got) ? got / 100f : WorldCell.Empty;
+            }
+            doc.arrange.overlap = Share(OverlapLabel, doc.arrange.overlap, app.arrange.overlap, ArrangeShares.OverlapDefault);
+            doc.arrange.overlap_max = Share(OverlapMaxLabel, doc.arrange.overlap_max, app.arrange.overlap_max, ArrangeShares.MaxDefault);
+            if (WarnsOverlap(l == Level.App ? null : Wall(ctx), app)) EditorGUILayout.HelpBox(BadOverlap, MessageType.Warning);
+        }
+
+        private static void ArrangeStep(EditorPartContext ctx, EditorIndex.Row row, Level l)
+        {
+            var doc = Doc(ctx, l);
+            var app = App(ctx);
+            doc.arrange ??= new WorldArrange();
+            app.arrange ??= new WorldArrange();
+            bool fromApp = l == Level.Wall && WorldCell.IsSet(app.arrange.step_cm);
+            var r = row.Range;
+            doc.arrange.step_cm = Inherit.Number(StepLabel, doc.arrange.step_cm, fromApp ? app.arrange.step_cm : ArrangeShares.StepCmDefault, fromApp ? AppTab : Code,
+                (float)(r?.Min ?? 0), (float)(r?.Max ?? 50), (float)(r?.Step ?? 1), row.Help);
+        }
+
+        public static bool WarnsOverlap(WorldDocument w, WorldDocument app)
+        {
+            double Of(Func<WorldArrange, float> f, double code)
+            {
+                if (w?.arrange != null && WorldCell.IsSet(f(w.arrange))) return f(w.arrange);
+                return app?.arrange != null && WorldCell.IsSet(f(app.arrange)) ? f(app.arrange) : code;
+            }
+            return !new ArrangeShares(Of(a => a.overlap, ArrangeShares.OverlapDefault), Of(a => a.overlap_max, ArrangeShares.MaxDefault), ArrangeShares.StepCmDefault).Valid;
+        }
 
         public const string AppSnapRow = AppPrefix + "placing-snap", WallSnapRow = WallPrefix + "placing-snap", SequenceRow = AppPrefix + "placing-sequence",
             AgainRow = AppPrefix + "placing-again";

@@ -1,3 +1,6 @@
+// The wall panel: any content put on the wall beside a place.
+// The wall panel: any content put on the wall beside a place, by the world container's rules. Per frame from its class (WorldClassResolver): anchor and line, spot (WorldSpotRule), size, turn, edge guide, the visitor's pinch/move/home; the laid pieces are hard obstacles (LaidRects), and when nothing fits clear of them even through the Fit ladder it raises Crowded (CrowdedChanged); its place group then docks it.
+// Made only by its place's PlaceWorldGroup (Spawn; D8 lives there); Make is the clients' old door, routed through the group.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,9 +12,6 @@ using InputTouchPhase = UnityEngine.InputSystem.TouchPhase;
 
 namespace TileStories.Wall
 {
-    // The wall panel: any content put on the wall beside a place.
-    // The wall panel: any content put on the wall beside a place, by the world container's rules. Per frame from its class (WorldClassResolver): anchor and line, spot (WorldSpotRule), size, turn, edge guide, the visitor's pinch/move/home.
-    // Made only by its place's PlaceWorldGroup (Spawn; D8 lives there); Make is the clients' old door, routed through the group.
     [DefaultExecutionOrder(200)]
     public sealed class WallPanelView : MonoBehaviour
     {
@@ -69,6 +69,8 @@ namespace TileStories.Wall
         public bool Placed { get; private set; }
         public bool InReach { get; private set; }
         public bool Capped { get; private set; }
+        public bool Crowded { get; private set; }
+        public event Action<WallPanelView> CrowdedChanged;
         public FitTier Tier { get; private set; }
         public double FitK { get; private set; } = 1;
         public EdgeGuide Guide { get; private set; }
@@ -386,6 +388,8 @@ namespace TileStories.Wall
             var hard = new List<SpotBox> { Around(A) };
             foreach (var r in _layer.Rows(WorldRow.Side)) hard.Add(FlatOf(fr, r, anchorW));
             foreach (var r in band.Obstacles) hard.Add(FlatOf(fr, r, anchorW));
+            var free = new List<SpotBox>(hard);
+            foreach (var r in _layer.LaidRects()) hard.Add(FlatOf(fr, r, anchorW));
             var soft = new List<SpotBox>();
             foreach (var m in _session.SpawnedMarkers)
                 if (m != null && m != _anchor && m.gameObject.activeInHierarchy) soft.Add(Around(fr.Flat(m.transform.position)));
@@ -396,6 +400,13 @@ namespace TileStories.Wall
             var fit = WorldSpotRule.Fit(A, w, h, look, SpaceGapPt, reach, hard, soft, band, floorW, State.Side, project);
             InReach = fit != null;
             fit ??= WorldSpotRule.Fit(A, w, h, look, SpaceGapPt, 1e4, hard, soft, band, floorW, State.Side, project);
+            bool crowded = fit == null && hard.Count > free.Count;
+            if (crowded != Crowded)
+            {
+                Crowded = crowded;
+                CrowdedChanged?.Invoke(this);
+            }
+            if (Crowded) fit = WorldSpotRule.Fit(A, w, h, look, SpaceGapPt, 1e4, free, soft, band, floorW, State.Side, project);
             var spot = fit?.Spot;
             FitK = fit?.K ?? 1;
             Tier = fit?.Tier ?? FitTier.All;

@@ -8113,9 +8113,43 @@
          "status": "decided",
          "part": "ap:world",
          "source": "WorldBudgetRule",
-         "help": "Read only: how many pieces the wall holds at the same time, by how each sits: snapped, over a snapped one, floating, passing. One more than that sends the oldest of its kind back to the dock.",
+         "help": "Read only: how many pieces the wall holds at the same time, by how each sits: snapped, over a snapped one, floating, passing. One more than that sends the oldest of its kind back to the dock, and so does a float with no room left even at Overlap at most. The play button lays several pieces on the running wall, one case a press: one to three floating, a fourth, one snapped with two or three floating, a tight free area, pieces too large for the card to stay beside them (Play first).",
          "block": "U-WC2-1",
          "mark": "new (U-WC2-1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.arrange-overlap",
+         "name": "At once › Overlap · Overlap at most",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.arrange.overlap",
+         "part": "ap:world",
+         "range": {
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "unit": "%"
+         },
+         "help": "Several floating pieces are arranged in one grid in the camera's free area: each newer piece covers Overlap of the one before it in its row, the newest on top. Only when the pieces would be smaller than two touch targets does the overlap grow, in 10 % steps, up to Overlap at most; past that the oldest goes back to its dock. A snapped piece stays where it is and the floating ones may cover Overlap of its sides. Overlap at most must not be under Overlap (and at most 90 %), else a warning and the framework's pair. Empty: the framework's (10 % and 50 %).",
+         "block": "U-WC2-8f",
+         "mark": "new (U-WC2-8f)"
+        },
+        {
+         "id": "app.design-system.in-the-world.arrange-step",
+         "name": "At once › In front by",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.arrange.step_cm",
+         "part": "ap:world",
+         "range": {
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "cm"
+         },
+         "help": "Each newer floating piece sits this much nearer the visitor than the one before it, so walking past shows their depth. Empty: the framework's (10 cm).",
+         "block": "U-WC2-8f",
+         "mark": "new (U-WC2-8f)"
         },
         {
          "id": "app.design-system.in-the-world.placing-snap",
@@ -13876,6 +13910,40 @@
        "help": "On this wall: a following piece lets go under this share of its place in view and comes back at the second. Comes back at must be above Lets go under. Empty: the App tab's (1.2.8) (50 % and 60 %).",
        "block": "U-WC2-8c",
        "mark": "new (U-WC2-8c)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.arrange-overlap",
+       "name": "At once › Overlap · Overlap at most",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.arrange.overlap",
+       "part": "g:world",
+       "range": {
+        "min": 0,
+        "max": 80,
+        "step": 5,
+        "unit": "%"
+       },
+       "help": "On this wall: how much a newer floating piece covers the one before it, and how far that may grow before the oldest goes back. Empty: the App tab's (1.2.8) (10 % and 50 %).",
+       "block": "U-WC2-8f",
+       "mark": "new (U-WC2-8f)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.arrange-step",
+       "name": "At once › In front by",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.arrange.step_cm",
+       "part": "g:world",
+       "range": {
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "unit": "cm"
+       },
+       "help": "On this wall: how much nearer each newer floating piece sits. Empty: the App tab's (1.2.8) (10 cm).",
+       "block": "U-WC2-8f",
+       "mark": "new (U-WC2-8f)"
       },
       {
        "id": "global.orientation-lod-zoom-displacement.world.off-wall-ask-after",

@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between): markers hidden, the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again.
+// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: floats from the other places' photos laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case): markers hidden, the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -249,7 +249,7 @@ namespace TileStories.Wall
 
         private static readonly List<GameObject> HiddenMarkers = new();
 
-        public static void Look(WallSession session, PlaceWorldGroup group, string place, DemoView view, float scale = 1f, float depthM = 0f)
+        public static void Look(WallSession session, PlaceWorldGroup group, string place, DemoView view, float scale = 1f, float depthM = 0f, float widthM = 0f)
         {
 #if UNITY_EDITOR
             var cam = Camera.main;
@@ -258,7 +258,7 @@ namespace TileStories.Wall
             var spot = group.Spot(place, Vector2.one * (float)WorldItem.DefaultWidthM)?.Invoke();
             if (spot == null) return;
             var centre = (spot[0] + spot[1] + spot[2] + spot[3]) / 4f;
-            float width = Vector3.Distance(spot[0], spot[1]) * scale;
+            float width = widthM > 0f ? widthM : Vector3.Distance(spot[0], spot[1]) * scale;
             float d = DemoViewRule.Distance(width, (float)StandingRule.Hfov(cam.fieldOfView, cam.aspect));
             mock.Place(DemoViewRule.Of(view, centre, wall.forward, wall.up, d, cam.fieldOfView, DemoViewRule.Raise, depthM));
             var seat = centre - wall.forward * depthM;
@@ -306,7 +306,79 @@ namespace TileStories.Wall
             return laid;
         }
 
-        private static void OpenDock(WallSession session, WorldLayer layer, string place)
+        public readonly struct AtOnceCase
+        {
+            public readonly string Name;
+            public readonly int Floats;
+            public readonly bool Snapped, Tight, Crowd;
+
+            public AtOnceCase(string name, int floats, bool snapped = false, bool tight = false, bool crowd = false) => (Name, Floats, Snapped, Tight, Crowd) = (name, floats, snapped, tight, crowd);
+        }
+
+        public static readonly AtOnceCase[] AtOnceCases =
+        {
+            new("1 floating", 1), new("2 floating", 2), new("3 floating", 3), new("a 4th floating", 4), new("1 snapped + 2", 2, true), new("1 snapped + 3", 3, true), new("tight", 3, false, true), new("crowded card", 3, false, false, true),
+        };
+
+        public const string AtOnceOwner = "demo:at-once";
+        public const float AtOnceFrame = 1.2f, TightFrame = 0.6f, TightDock = 55f;
+        public static List<TsPictureLink> AtOnceThumbnails { get; } = new();
+
+        public static void AtOnce(WallSession session, AtOnceCase c, string poiId = null)
+        {
+            var layer = WorldLayer.Of(session);
+            string place = PlaceOf(session, poiId);
+            if (layer == null || place == null) return;
+            Reset(session);
+            var group = layer.Place(place);
+            float wide = Camera.main != null ? Mathf.Pow(Mathf.Max(1f, Camera.main.aspect), 1.5f) : 1f;
+            Look(session, group, place, DemoView.Front, 1f, 0f, (c.Tight ? TightFrame : AtOnceFrame) * wide * (float)WorldItem.DefaultWidthM);
+            OpenDock(session, layer, place, c.Tight || c.Crowd ? TightDock : 20f);
+            var row = new VisualElement { name = "demo-at-once-row" };
+            row.style.flexDirection = FlexDirection.Row;
+            DemoDock.Add(row);
+            var photos = session.SpawnedMarkers.Where(m => m != null && m.PoiId != place).Select(m => m.PoiId).Distinct().Where(o => WallPanelDemo.Guide(session, o).Photo != null).ToList();
+            if (photos.Count == 0) photos.Add(place);
+            var thumbs = new List<(TsPictureLink link, WorldItem item)>();
+            if (c.Snapped)
+            {
+                var own = new TsPictureLink(WallPanelDemo.Guide(session, place).Photo as Texture2D, "", WallPanelDemo.Guide(session, place).Name) { name = "at-once-own" };
+                row.Add(own);
+                AtOnceThumbnails.Add(own);
+            }
+            for (int i = 0; i < c.Floats; i++)
+            {
+                string o = photos[i % photos.Count];
+                var item = new WorldItem { Id = "at-once-" + i + "-" + o, Picture = WallPanelDemo.Guide(session, o).Photo, Owner = AtOnceOwner };
+                item.World.verb = MediaWorldVerbs.Float;
+                var link = new TsPictureLink(item.Picture as Texture2D, "", WallPanelDemo.Guide(session, o).Name) { name = "at-once-" + i };
+                row.Add(link);
+                AtOnceThumbnails.Add(link);
+                thumbs.Add((link, item));
+            }
+            DemoPage = new PathPage(AtOnceOwner, DemoDock) { Router = () => null, Motion = false };
+            DemoPage.Open(AtOnceOwner, "demo");
+            void LayAll()
+            {
+                if (c.Snapped) AtOncePieces.Add(Lay(session, group, place, false, Rect(AtOnceThumbnails[0])));
+                foreach (var (link, item) in thumbs)
+                {
+                    var piece = group.Lay(item, Aids(session), Rect(link) ?? DockRect());
+                    Commands(piece);
+                    AtOncePieces.Add(piece);
+                }
+            }
+            void Laid(GeometryChangedEvent e)
+            {
+                row.UnregisterCallback<GeometryChangedEvent>(Laid);
+                if (DemoDock != null && row.panel != null) LayAll();
+            }
+            row.RegisterCallback<GeometryChangedEvent>(Laid);
+        }
+
+        public static List<WorldPiece> AtOncePieces { get; } = new();
+
+        private static void OpenDock(WallSession session, WorldLayer layer, string place, float heightPct = 20f)
         {
             var root = layer.ScreenRoot();
             if (root == null) return;
@@ -317,7 +389,7 @@ namespace TileStories.Wall
             float rootH = root.worldBound.height;
             if (bars.Count > 0 && rootH > 0) DemoDock.style.bottom = rootH - (float)bars[0].T + (float)WorldLayer.Gap;
             else DemoDock.style.bottom = Length.Percent(2);
-            DemoDock.style.height = Length.Percent(20);
+            DemoDock.style.height = Length.Percent(heightPct);
             root.Add(DemoDock);
             var shown = DemoDock;
             _undock = layer.Add(WorldRow.Dock, () => ScreenFrame.RectOf(shown));
@@ -473,6 +545,8 @@ namespace TileStories.Wall
             DemoPage?.Close();
             DemoPage = null;
             Thumbnail = null;
+            AtOnceThumbnails.Clear();
+            AtOncePieces.Clear();
 #if UNITY_EDITOR
             MockLocalizationProvider.OrbitTarget = null;
 #endif

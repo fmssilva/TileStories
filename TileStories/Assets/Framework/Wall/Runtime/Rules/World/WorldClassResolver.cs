@@ -1,5 +1,5 @@
-// World class, snap, lost wall wait, flights, fill, handling, by level.
-// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; SnapOverlapOf, HoldOf, KeepOf, AskAfterOf, FillOf, HandlingOf: wall > app > code; FlyOf: wall > app > the theme's token.
+// World class, snap, lost wall wait, flights, fill, handling, arrange, by level.
+// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; SnapOverlapOf, HoldOf, KeepOf, AskAfterOf, FillOf, HandlingOf, ArrangeOf: wall > app > code; FlyOf: wall > app > the theme's token.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -94,6 +94,13 @@ namespace TileStories.Wall
                 Mag(m => m.scale, HandlingLimits.MagnetScaleDefault), Of(h => h.controls_hide_s, HandlingLimits.HideDefault),
                 -Of(h => h.depth_behind_m, -HandlingLimits.DepthMinDefault), Of(h => h.depth_max_m, HandlingLimits.DepthMaxDefault),
                 Of(h => h.near_m, HandlingLimits.NearDefault), Of(h => h.gizmo_hide_s, HandlingLimits.GizmoHideDefault));
+        }
+
+        public static ArrangeShares ArrangeOf(WorldDocument wall, WorldDocument app = null)
+        {
+            double Of(Func<WorldArrange, float> f, double code) => Rule(wall, app, w => w.arrange != null ? f(w.arrange) : WorldCell.Empty) ?? code;
+            var a = new ArrangeShares(Of(x => x.overlap, ArrangeShares.OverlapDefault), Of(x => x.overlap_max, ArrangeShares.MaxDefault), Of(x => x.step_cm, ArrangeShares.StepCmDefault));
+            return a.Valid ? a : ArrangeShares.Default;
         }
 
         public static double FlyOf(FlyKind kind, WorldDocument wall, WorldDocument app = null)

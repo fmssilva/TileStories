@@ -1,5 +1,5 @@
 // The world container's stored values, app to wall to cell.
-// The App tab's app/world.json, a wall's world.json (its override, same shape: classes, placing, off_wall, fly, standing, handling) and a client's cell.
+// The App tab's app/world.json, a wall's world.json (its override, same shape: classes, placing, off_wall, fly, standing, handling, arrange) and a client's cell.
 using System;
 
 namespace TileStories.Data
@@ -128,6 +128,16 @@ namespace TileStories.Data
     }
 
     [Serializable]
+    public class WorldArrange
+    {
+        public float overlap = WorldCell.Empty;
+        public float overlap_max = WorldCell.Empty;
+        public float step_cm = WorldCell.Empty;
+
+        public bool IsEmpty => !WorldCell.IsSet(overlap) && !WorldCell.IsSet(overlap_max) && !WorldCell.IsSet(step_cm);
+    }
+
+    [Serializable]
     public class WorldDocument
     {
         public string format = "world";
@@ -143,10 +153,11 @@ namespace TileStories.Data
         public WorldFly fly = new WorldFly();
         public WorldStanding standing = new WorldStanding();
         public WorldHandling handling = new WorldHandling();
+        public WorldArrange arrange = new WorldArrange();
 
         public bool IsEmpty => !WorldCell.IsSet(band_margin) && !WorldCell.IsSet(turn_cap) && !WorldCell.IsSet(hide) && !WorldCell.IsSet(guide_squeeze_m)
             && !WorldCell.IsSet(guide_burst_m) && (classes?.IsEmpty ?? true) && (placing?.IsEmpty ?? true) && (off_wall?.IsEmpty ?? true) && (fly?.IsEmpty ?? true) && (standing?.IsEmpty ?? true)
-            && (handling?.IsEmpty ?? true);
+            && (handling?.IsEmpty ?? true) && (arrange?.IsEmpty ?? true);
     }
 
     [Serializable]

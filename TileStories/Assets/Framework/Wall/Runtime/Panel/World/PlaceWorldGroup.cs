@@ -1,5 +1,5 @@
 // One place in the world: state, one panel, laid pieces.
-// Enter sets the state and Apply shows each child as PlaceGroupRule's PlaceView says (the one applier: identity, region, page, laid pieces, others). Open puts a content beside the place (WP-48);
+// Enter sets the state and Apply shows each child as PlaceGroupRule's PlaceView says (the one applier: identity, region, page, laid pieces, others; the panel docks when its page says so or when it is Crowded by laid pieces). Open puts a content beside the place (WP-48);
 // Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule; a slot waits while its piece still returns); ReturnAll and StopPrint act per owner; Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client.
 using System;
 using System.Collections.Generic;
@@ -74,7 +74,8 @@ namespace TileStories.Wall
             }
             if (_panel != null)
             {
-                _panel.Docked = v.Page == PlaceSeen.Dock;
+                _page = v.Page;
+                Redock(_panel);
                 _panel.SetHeld(v.Identity == PlaceSeen.Inert);
             }
             foreach (var p in _pieces)
@@ -91,12 +92,22 @@ namespace TileStories.Wall
         }
 
         private bool _faded;
+        private PlaceSeen _page;
+
+        private void Redock(WallPanelView panel)
+        {
+            if (panel == _panel && panel != null) panel.Docked = _page == PlaceSeen.Dock || panel.Crowded;
+        }
 
         public WallPanelView Open(string cls, Func<WorldCell> cell, IWallPanelContent content)
         {
             if (content == null || WorldClasses.Of(cls) == null) return null;
             if (Panel != null) _panel.Take(cls, cell, content);
-            else _panel = WallPanelView.Spawn(_layer, PoiId, cls, cell, content);
+            else
+            {
+                _panel = WallPanelView.Spawn(_layer, PoiId, cls, cell, content);
+                if (_panel != null) _panel.CrowdedChanged += Redock;
+            }
             if (Panel != null) _layer.ClosePanelsBut(_panel);
             return Panel;
         }
