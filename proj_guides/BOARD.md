@@ -5,7 +5,7 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 ### 10.0 Agora (ler primeiro depois de compactar) · 24 Dez
 **Ramos, por ordem (um no Unity de cada vez; se um parar à espera dele, passa ao seguinte):**
 1. **Barra de topo (kit):** U-KIT-TOPBAR-C ✓ (80d9820) → 🔔 curva da barra em páginas que rolam (rec. C, página de revisão 3d) → U-KIT-DOCKHEAD (rec. C) → U-CL-CARD-2 (cabeça do cartão + doca + ícones do Cartão; texto de ajuda «Glass» desatualizado em `POIEditorToolWindow.DetailCardHelp.cs:54-58`).
-2. **Ferramentas:** U-UNITY-UNFOCUS (S; Unity não salta nos testes) logo a seguir à TOPBAR-C.
+2. **Ferramentas:** U-UNITY-UNFOCUS ✓ (a987fcb; ele confirma na próxima ronda com testes se o Unity ficou atrás).
 3. **Helpers + camadas do mundo:** U-KIT-HELPERS-1 (L; escolhas feitas, `app-tab/_app-tab.md`) → U-WORLD-LAYERS-1 (M; §20h do contentor).
 4. **Contentor no mundo:** U-WC2-8f2 (parede de quadros, moldura por peça, §20g/§20i) → U-KIT-HELPERS-2 → 8i (boneco 3D) → 8d → 8e → U-WC2-6 (3 pontos no Editor) → U-WC2-6b → U-WC2-7 (pele) → clientes (§19b).
 5. **Kit, resto:** U-ICONS-DEMO (S) · U-KIT-ITEM (painéis do item, `media/_media.md` §6) · U-SET2 (linhas do Editor das Definições) · U-THEME-RENAME (tokens mortos, incl. `--ts-topbar-gradient-ramp`, knee, knee-alpha, veil, alpha; `--ts-page-ground` translúcido) · U-HEALTH (vermelhos antigos: LiveSync `standing.*`, On tap instável, ComponentKitViewTests).
