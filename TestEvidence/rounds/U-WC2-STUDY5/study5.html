@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>U-WC2-STUDY5 · Profundidade, parede de quadros, tamanho real</title>
+<style>
+  :root { --gold:#C9A24A; --gold2:#E7C873; --ink:#1d1a16; --ink2:#5d564c; --paper:#f6f2ea; --glass:rgba(250,247,240,.82); --line:#d9d1c3; --pos:#3E9B6A; --danger:#C2463F; --accent:#3D6FB6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 "Segoe UI", system-ui, sans-serif; color:var(--ink); background:#efe9de; }
+  main { max-width:1500px; margin:0 auto; padding:24px 32px 80px; }
+  h1 { font:600 26px/1.2 Georgia, serif; margin:8px 0 4px; }
+  h2 { font:600 20px/1.25 Georgia, serif; margin:36px 0 8px; border-top:1px solid var(--line); padding-top:18px; }
+  h3 { font:600 15px/1.3 "Segoe UI", sans-serif; margin:18px 0 6px; }
+  .sub { color:var(--ink2); margin:0 0 14px; }
+  ul { margin:6px 0 10px 18px; padding:0; } li { margin:2px 0; }
+  .rec { display:inline-block; background:var(--gold); color:#fff; font:700 10px/1 sans-serif; letter-spacing:.08em; padding:4px 7px; border-radius:3px; vertical-align:middle; margin-left:6px; }
+  .fig { display:inline-block; background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; margin:6px 10px 10px 0; vertical-align:top; }
+  .cap { font-size:12px; color:var(--ink2); margin-top:8px; max-width:100%; }
+  .cap b { color:var(--ink); }
+  .row { display:flex; gap:14px; align-items:flex-end; flex-wrap:nowrap; }
+  .tree { font:12px/1.5 Consolas, monospace; background:#fff; border:1px solid var(--line); border-radius:6px; padding:10px 14px; white-space:pre; overflow:auto; }
+  .new { color:#2f8a4f; font-weight:600; } .chg { color:#c46a12; font-weight:600; } .del { color:#a33; text-decoration:line-through; }
+  .dec li { margin:4px 0; } .dec b.r { color:#8a6a1e; }
+  /* device */
+  .dev { position:relative; overflow:hidden; border-radius:18px; background:#222 center/cover no-repeat; box-shadow:0 0 0 6px #1a1a1a, 0 6px 18px rgba(0,0,0,.25); transform-origin:0 0; }
+  .devwrap { position:relative; }
+  .area { position:absolute; border:1.5px dashed rgba(255,255,255,.75); border-radius:6px; pointer-events:none; }
+  .area span { position:absolute; left:6px; top:-1px; transform:translateY(-100%); font:600 11px sans-serif; color:#fff; text-shadow:0 1px 2px #000; }
+  .topbar { position:absolute; height:44px; border-radius:22px; background:var(--glass); box-shadow:0 2px 8px rgba(0,0,0,.18); display:flex; align-items:center; padding:0 16px; font-size:15px; color:#6b6358; backdrop-filter:blur(6px); }
+  .topbar .ic { width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.7); margin-left:auto; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08); }
+  .dock { position:absolute; border-radius:16px; background:var(--glass); box-shadow:0 2px 12px rgba(0,0,0,.2); padding:12px 16px; backdrop-filter:blur(6px); }
+  .dock .ey { font:700 11px sans-serif; letter-spacing:.1em; color:#6b6358; }
+  .dock .tt { font:600 20px Georgia, serif; margin:2px 0 8px; }
+  .thumbs { display:flex; gap:6px; flex-wrap:nowrap; }
+  .thumbs i { display:block; width:40px; height:30px; border-radius:4px; background:#999 center/cover; position:relative; flex:none; opacity:.55; }
+  .thumbs i.on { opacity:1; box-shadow:0 0 0 2px var(--gold); }
+  .navbar { position:absolute; height:52px; border-radius:26px; background:var(--glass); box-shadow:0 2px 10px rgba(0,0,0,.18); display:flex; justify-content:space-around; align-items:center; font-size:11px; color:#6b6358; }
+  .navbar .g { width:38px; height:38px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 3px #fff8; }
+  .piece { position:absolute; background:#888 center/cover no-repeat; border-radius:2px; outline:1px solid rgba(255,255,255,.65); }
+  .piece.act { outline:2px solid var(--gold2); box-shadow:0 0 0 4px rgba(231,200,115,.35), 0 10px 22px rgba(0,0,0,.45) !important; }
+  .piece .dz { position:absolute; right:3px; bottom:3px; font:700 9px sans-serif; color:#fff; background:rgba(0,0,0,.55); padding:1px 4px; border-radius:3px; }
+  .piece .bar { position:absolute; left:50%; bottom:-14px; transform:translateX(-50%); width:26px; height:12px; border-radius:6px; background:var(--glass); box-shadow:0 1px 3px rgba(0,0,0,.3); }
+  .mk { position:absolute; width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%; background:radial-gradient(circle,#b58bd8 0 52%, var(--gold) 54% 70%, #f3e2b0 72% 100%); box-shadow:0 2px 5px rgba(0,0,0,.4); }
+  .mk.own { background:radial-gradient(circle,#c98ee8 0 52%, var(--gold) 54% 70%, #fff3cc 72% 100%); }
+  .ghost { position:absolute; border:1.5px dashed rgba(255,255,255,.9); opacity:.45; background:center/cover; }
+  .call { position:absolute; font:600 11px/1.2 sans-serif; color:#fff; background:rgba(20,18,15,.78); padding:3px 6px; border-radius:4px; white-space:nowrap; }
+  .call.g { background:rgba(150,112,30,.92); }
+  .badge { position:absolute; font:700 11px sans-serif; color:#fff; background:rgba(20,18,15,.72); padding:3px 7px; border-radius:10px; }
+  /* editor mock */
+  .ed { background:#c8c8c8; border:1px solid #888; border-radius:4px; font:12px/1.35 "Segoe UI", sans-serif; color:#111; width:560px; }
+  .ed .hd { background:#a9a9a9; padding:4px 8px; font-weight:600; border-bottom:1px solid #888; }
+  .ed .r { display:flex; align-items:center; padding:3px 8px; border-bottom:1px solid #b8b8b8; min-height:24px; }
+  .ed .r .k { width:200px; flex:none; } .ed .r.ind .k { padding-left:14px; }
+  .ed .r .v { flex:1; display:flex; gap:6px; align-items:center; }
+  .ed .f { background:#efefef; border:1px solid #8a8a8a; border-radius:3px; padding:1px 6px; min-width:44px; }
+  .ed .f.inh { color:#777; font-style:italic; }
+  .ed .b { background:#e4e4e4; border:1px solid #8a8a8a; border-radius:3px; padding:1px 8px; }
+  .ed .ro { color:#444; }
+  .ed .nw { border-left:3px solid #2f8a4f; } .ed .ch { border-left:3px solid #c46a12; }
+  table.lay { border-collapse:collapse; font-size:12px; }
+  table.lay td, table.lay th { border-bottom:1px solid #b8b8b8; padding:3px 8px; text-align:left; vertical-align:top; }
+  table.lay th { background:#b5b5b5; }
+  table.lay tr.scr td { background:#d9e2ee; }
+  table.lay tr.dep td { background:#e6efe2; }
+</style>
+</head>
+<body>
+<main>
+<h1>Profundidade no mundo, parede de quadros e tamanho real das peças</h1>
+<p class="sub">U-WC2-STUDY5 · decide a regra universal de profundidade, o arranjo de várias peças (substitui o «máx. 3 a flutuar») e o tamanho real de cada peça · ~12 min · Premium claro, EN nos textos do ecrã. As maquetas da parede de quadros são <b>calculadas pela própria regra</b> (<code>gallery.js</code>, pura), não desenhadas à mão.</p>
+
+<!-- ============ A ============ -->
+<h2>A · Profundidade vs ordem de desenho · Versão recomendada <span class="rec">RECOMENDADO</span></h2>
+<ul>
+  <li><b>Profundidade real primeiro:</b> o que está mais longe da parede desenha-se por cima. Para planos paralelos à parede isto vale <b>para qualquer posição do visitante à frente da parede</b>; a distância à câmara não serve (um marcador pequeno ganha a uma peça grande vista de lado: o defeito da 8QA).</li>
+  <li><b>Profundidades na parede real:</b> marcadores a <b>5 cm</b> · peças a flutuar desde <b>10 cm</b> (camadas 10 / 15 / 20 cm) · peça encaixada colada à parede (1 cm, para bater certo com o sítio ao andar).</li>
+  <li><b>As faixas do <code>WorldStackRule</code> só onde a profundidade empata ou mente:</b> foto da parede plana, fantasma atrás da parede, linhas (sempre por trás), <b>peça encaixada = pele da parede</b> (ordena como se estivesse a 5,5 cm: por cima dos marcadores, por baixo das que flutuam), peça segurada, painel (On tap, cartão), controlos/setas.</li>
+  <li><b>A UI de ecrã está sempre por cima de tudo o que é do mundo</b> (barra de topo, doca, navegação, avisos); a camada de ecrã do mundo (chevrons, brilho da borda, boneco) fica por baixo dela.</li>
+  <li>Peça empurrada para trás pelo visitante (&lt; 5 cm): os marcadores ficam por cima dela — é o real; o medalhão do próprio lugar continua a espreitar na borda (U-WC2-MARK).</li>
+</ul>
+<div class="fig" id="A1"></div>
+<div class="fig" id="A2"></div>
+
+<h3>A · Opções também analisadas</h3>
+<div class="row">
+  <div class="fig" id="A2a" style="width:240px"></div>
+  <div class="fig" id="A2b" style="width:240px"></div>
+  <div class="fig" id="A2c" style="width:240px"></div>
+</div>
+
+<h3>A · Na tab App: tabela «World layers» (1.2.8 In the world, só leitura)</h3>
+<div class="fig" id="A3"></div>
+
+<h3>A · Decisões a confirmar</h3>
+<ul class="dec">
+  <li>Ordem do mundo = profundidade real, faixas só nas exceções → <b class="r">Recomendado: sim</b> (uma regra, verdadeira para qualquer ângulo de visão).</li>
+  <li>Marcadores a 5 cm da parede (linha «In front of the wall» na classe Marker, 1.2.8) → <b class="r">Recomendado: 5 cm</b>; os POI de sala 3D (LivingRoom) mantêm a posição dos dados.</li>
+  <li>Peça encaixada fica a 1 cm e ordena como pele da parede (por cima dos marcadores) → <b class="r">Recomendado: sim</b> (a 6 cm desalinhava ~6 cm do sítio vista a 45°).</li>
+  <li>As demos do mundo correm na parede impressa (Panorama) com os marcadores a 5 cm → <b class="r">Recomendado: sim</b>; LivingRoom fica para modelos 3D na sala.</li>
+</ul>
+
+<!-- ============ B ============ -->
+<h2>B · Várias peças = parede de quadros · Versão recomendada <span class="rec">RECOMENDADO</span></h2>
+<ul>
+  <li><b>A 1.ª peça é o quadro principal</b> e fica onde está; cada nova junta-se por fora, alternando lados (esquerda, direita, depois uma fila abaixo do centro para fora) — <b>as que já lá estão não mexem</b> (medido com a regra pura: ≤ 5 % em 21 de 36 passos; os outros 15 são passos de alívio ou a contagem a oscilar com peças de tamanhos diferentes → na 8f2 a regra recebe o arranjo anterior e guarda cada lugar que ainda cabe).</li>
+  <li><b>Tamanhos com hierarquia:</b> principal = o seu tamanho real · a 2.ª = 80 % do seu real · as outras = 60 % do seu real; nunca maiores que o real; nunca abaixo de <b>3 cm no ecrã</b> (lado maior).</li>
+  <li><b>Quantas cabem sai do espaço:</b> telemóvel ao alto ≈ 3 · deitado ≈ 5 · tablet ao alto e deitado até 10 (teto). Quando aperta, por esta ordem: menos ar em cima → sobreposição 10 → 30 % → as pequenas encolhem até 3 cm → sobreposição até 50 % → a principal encolhe até 70 % → a mais antiga (nunca a principal) volta à doca e a nova fica no lugar dela.</li>
+  <li><b>3D:</b> principal a 10 cm, as outras em camadas de 15 e 20 cm alternadas; cada uma tapa a vizinha de dentro em ~10 %, a mais perto por cima (pela regra A).</li>
+  <li>Só a peça ativa (dourada) mostra a barra; as outras ficam dobradas (o «chevron» da 8a).</li>
+</ul>
+<div id="Bgrid"></div>
+
+<h3>B · Estável: a mesma parede de 1 a 10 peças (tablet ao alto)</h3>
+<div class="fig" id="B2"></div>
+
+<h3>B · Opções também analisadas</h3>
+<div class="row">
+  <div class="fig" id="B3a" style="width:300px"></div>
+  <div class="fig" id="B3b" style="width:300px"></div>
+  <div class="fig" id="B3c" style="width:300px"></div>
+</div>
+
+<h3>B · Decisões a confirmar</h3>
+<ul class="dec">
+  <li>A 1.ª peça fica a principal; as novas por fora → <b class="r">Recomendado: sim</b> (estável; a nova chega com o voo e a luz dourada de ativa, não precisa de ser a maior).</li>
+  <li>Mínimo 3 cm no ecrã medido no lado maior → <b class="r">Recomendado: lado maior</b> (no lado menor o telemóvel só leva 2).</li>
+  <li>Teto 10 peças (linha «At most») → <b class="r">Recomendado: 10</b>.</li>
+  <li>Quando o tamanho real fica abaixo de 3 cm (visitante longe): ganha o mínimo e a pílula «Move this way» pede para chegar → <b class="r">Recomendado: sim</b> (o real é o teto, o mínimo é o piso).</li>
+  <li>Camadas de profundidade: 3 (10 / 15 / 20 cm) em vez de +10 cm por peça → <b class="r">Recomendado: 3 camadas de 5 cm</b> (10 peças a +10 cm iam a 1 m da parede).</li>
+  <li>Sai a fila de barras reservada (hoje cada fila guarda a altura da barra): só a ativa mostra a barra, por cima das vizinhas → <b class="r">Recomendado: sim</b>.</li>
+</ul>
+
+<!-- ============ C ============ -->
+<h2>C · Tamanho real de cada peça · Versão recomendada <span class="rec">RECOMENDADO</span></h2>
+<ul>
+  <li><b>Encaixa (foto, então e agora, animação com <code>w:</code>):</b> o tamanho é o do sítio — só leitura, «From its place 62 × 41 cm».</li>
+  <li><b>Não encaixa (Float):</b> uma linha <b>Size in the world</b>: largura em cm (a altura vem da imagem); vazia = 40 cm da 1.2.8 (o valor de hoje, nada muda).</li>
+  <li><b>«Lay it on the wall»</b>: pousa a peça sobre a foto da parede na Scene, à escala, com uma pega de canto; arrastar muda só a largura (um Desfazer); a posição nunca se grava.</li>
+</ul>
+<div class="fig" id="C1"></div>
+<div class="fig" id="C2"></div>
+
+<h3>C · Decisões a confirmar</h3>
+<ul class="dec">
+  <li>Guardar só a largura (<code>MediaWorld.width_cm</code>), altura pela imagem → <b class="r">Recomendado: sim</b> (nunca deforma).</li>
+  <li>Vazio = 40 cm, linha «A piece without its size» na 1.2.8 › At once → <b class="r">Recomendado: sim</b> (zero migração).</li>
+  <li>A linha e os dados entram na U-WC2-8f2; o «Lay it on the wall» na U-WC2-6 (a mesma ferramenta da Scene do «Place it») → <b class="r">Recomendado: assim</b>.</li>
+</ul>
+
+<!-- ============ final ============ -->
+<h2>Maqueta final integrada</h2>
+<ul>
+  <li>Tablet ao alto: a foto da Ribeira encaixada no seu sítio (pele da parede, 1 cm) é a principal; 5 peças a flutuar à volta em 15 / 20 cm; os marcadores a 5 cm ficam por baixo de todas; o medalhão do lugar espreita na borda da encaixada; a ativa tem a barra.</li>
+</ul>
+<div class="fig" id="F1" style="width:460px"></div>
+
+<h2>No Editor</h2>
+<div class="tree" id="T1">▸ 0 Editing …
+▾ 1 App
+  ▾ 1.2 Styles
+    ▾ 1.2.8 In the world
+        Classes › Marker      <span class="chg">~ + In front of the wall (cm) 5</span>
+        <span class="new">+ World layers (read only)   the table above; ▶ Layers (side view in the demo)</span>
+        At once (read only)   <span class="chg">~ «a gallery wall: the first stays, the others round it…»</span>
+        At once › Overlap · Overlap at most        = 10 % · 50 %
+        At once › In front by                      <span class="chg">~ 10 cm → In front by 10 cm · Layers 3 × 5 cm</span>
+        <span class="new">+ At once › Smallest on screen     3 cm (long side)</span>
+        <span class="new">+ At once › At most                10</span>
+        <span class="new">+ At once › A piece without its size   40 cm</span>
+        ▸ Placing hints · Handling · Off the wall · Flight · Visitor position …
+  ▸ 1.3 … 1.9
+▾ 2 Marker Config
+  ▾ 2.5 In the world      <span class="chg">~ the same new rows, empty = the App's</span>
+▸ 3 Places
+▸ 4 Detail Card
+▾ 5 Library
+  ▾ 5.1 Media › a record › In the world
+        Verb · Its place on the wall (w:)
+        <span class="new">+ Size in the world   width cm · height from the picture · [Lay it on the wall] (U-WC2-6)  · Fit: «From its place» (read only)</span>
+▸ 6 … 9</div>
+
+<h2>Na estrutura do código</h2>
+<div class="tree" id="T2">TileStories/Assets/Framework/
+▸ AppShell/ Card/ Find/ Guide/ Media/ PoiEditor/ Services/ …
+▾ Wall/
+  ▾ Runtime/
+    ▾ Rules/World/
+        <span class="chg">WorldStackRule.cs      ~ + Depth(kind, cm, rank): one sort key from the real depth; bands stay only for Wall, Ghost, Lines, Skin, Held, Panel, Controls</span>
+        <span class="chg">WorldArrangeRule.cs    ~ rewritten: gallery (hero stays, outward fill, slot reuse, tiers, relief ladder, cap, layers)</span>
+        <span class="new">WorldDepth.cs          + the depths in one place: MarkerCm 5 (class cell), SkinCm, FrontCm 10, LayerCm 5 (pure)</span>
+        WorldClassResolver.cs  ~ reads classes.marker.lift_cm, arrange.{min_cm, at_most, layers, layer_cm, default_cm}
+    ▾ Panel/World/
+        <span class="chg">WorldPiece.cs          ~ StackOf passes its seat depth; WidthM from MediaWorld.width_cm</span>
+        <span class="chg">WorldLayer.cs          ~ Arrange: no bar rows; StackOf(kind, depth)</span>
+    ▾ Session/WallSession.cs  <span class="chg">~ spawns a wall-plane POI at WorldDepth.MarkerCm along the wall's normal</span>
+    ▸ Markers/World/          <span class="chg">~ MarkerView / cluster canvases: order = WorldStackRule.Depth(Mark, their depth)</span>
+  ▾ Dev/WorldStatesDemo.cs   <span class="chg">~ + Layers view; AtOnce cases 1-10 on the Panorama wall</span>
+  ▾ Tests/
+      EditMode/WorldStackGuardTests.cs  = (any order write outside the rule is red)
+      <span class="new">EditMode/WorldDepthGuardTests.cs  + any offset along the wall's normal outside WorldDepth / WorldPiece.Seat / PieceTransformRule is red</span>
+      <span class="new">EditMode/WorldArrangeRuleTests.cs  ~ counts per format, steady (0 moves except at a relief step), floor, cap, slot reuse</span>
+      <span class="new">PlayMode/WorldStackSceneTests.cs  + DrawOrderFollowsDepth: every overlapping pair on screen in the demo</span>
+▸ Media/Runtime/Data/MediaKinds.cs   <span class="chg">~ MediaWorld + width_cm (−1 = empty)</span></div>
+
+<h2>Nos dados</h2>
+<div class="tree" id="T3">Assets/
+▾ Framework/Wall/Runtime/Rules/World/WorldClasses (código)   marker.lift_cm 5 · arrange {min_cm 3, at_most 10, layers 3, layer_cm 5, default_cm 40}
+▾ Apps/&lt;App&gt;/Data/
+    app/world.json      <span class="chg">~ classes.marker.lift_cm · arrange.{overlap, overlap_max, step_cm→front_cm, min_cm, at_most, layers, layer_cm, default_cm}</span>  (1.2.8)
+    world.json          <span class="chg">~ the same shape, empty = the app's</span>  (2.5)
+    media/&lt;home&gt;.json   <span class="chg">~ records[].world.width_cm</span>  (5.1; empty = default_cm; a Fit item ignores it: its place's size)
+  visitor: session only (poses, which pieces are out) — never saved</div>
+
+<h2>O que construir · Caminho Unity</h2>
+<ul>
+  <li><b>U-WC2-DEPTH (S)</b>: WorldStackRule.Depth + WorldDepth + marcadores a 5 cm + demos no Panorama + guarda + DrawOrderFollowsDepth · prints Layers × 4 looks.</li>
+  <li><b>U-WC2-8f2 (M)</b>: WorldArrangeRule galeria + linhas da 1.2.8/2.5 + <code>width_cm</code> + 5.1 Size in the world · prints AtOnce 1/2/3/5/8 × 4 formatos.</li>
+  <li><b>U-WC2-6 (M, já na fila)</b>: + «Lay it on the wall».</li>
+  <li>Depois da aprovação, atualizar <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code>, <code>PROTOTYPE_STRUCTURE.md</code> e a estrutura Unity no <code>_6.0_Unity_Implementation_Plan.md</code>.</li>
+</ul>
+</main>
+
+<script src="gallery.js"></script>
+<script>
+const AS = '../../../proj_guides/_4.2_TileStories_Lab/lab_src/assets/';
+const WALL = AS + 'belem_wall.jpg';
+const IM = [
+  ['paco_hero.jpg', 720/405, 50], ['paco_gallery_2.jpg', 720/539, 40], ['paco_gallery_3.jpg', 675/900, 35],
+  ['lebas_1757_patriarchal_square.jpg', 896/579, 45], ['paco_gallery_1.jpg', 720/414, 40], ['lebas_1757_patriarchal_tower.jpg', 845/573, 40],
+  ['paco_before_1755.jpg', 720/540, 30], ['scene_today_still.jpg', 520/264, 45], ['paco_gallery_2.jpg', 720/539, 35], ['paco_gallery_3.jpg', 675/900, 30],
+].map(([src, a, cm]) => ({ src: AS + src, a, cm }));
+
+// formats: points, points per screen cm, screen cm per wall cm at the composing distance, free area, chrome
+const F = {
+  phone_p: { W:390, H:844, ppc:61, k:0.109, d:'0,6 m', area:{x:16,y:74,w:358,h:420}, name:'Telemóvel ao alto', scale:0.5,
+    chrome: { top:{x:12,y:14,w:366}, dock:{x:12,y:540,w:366,h:120}, nav:{x:40,y:772,w:310} }, marks:[[0.2,0.55],[0.78,0.3],[0.5,0.85],[0.15,0.12]] },
+  phone_l: { W:844, H:390, ppc:61, k:0.177, d:'0,6 m', area:{x:16,y:60,w:760,h:268}, name:'Telemóvel deitado', scale:0.5,
+    chrome: { top:{x:12,y:8,w:520}, dock:{x:12,y:334,w:560,h:50,mini:1}, navc:{x:788,y:40,w:46,h:310} }, marks:[[0.1,0.7],[0.9,0.3],[0.45,0.9],[0.7,0.85]] },
+  tab_p: { W:820, H:1180, ppc:51, k:0.205, d:'0,8 m', area:{x:24,y:80,w:772,h:746}, name:'Tablet ao alto', scale:0.32,
+    chrome: { top:{x:130,y:14,w:560}, dock:{x:24,y:840,w:772,h:230}, nav:{x:140,y:1100,w:540} }, marks:[[0.15,0.2],[0.85,0.15],[0.1,0.85],[0.88,0.8],[0.5,0.95]] },
+  tab_l: { W:1180, H:820, ppc:51, k:0.221, d:'0,8 m', area:{x:24,y:76,w:1132,h:514}, name:'Tablet deitado', scale:0.32,
+    chrome: { top:{x:300,y:14,w:580}, dock:{x:24,y:600,w:1132,h:140}, nav:{x:320,y:752,w:540} }, marks:[[0.06,0.2],[0.94,0.2],[0.08,0.85],[0.92,0.85],[0.5,0.95]] },
+};
+
+const el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) Object.assign(e.style, css); if (html != null) e.innerHTML = html; return e; };
+const px = v => v + 'px';
+
+function device(fmt, opts) {
+  const f = F[fmt], o = opts || {};
+  const wrap = el('div', 'devwrap', { width: px(f.W * f.scale), height: px(f.H * f.scale) });
+  const d = el('div', 'dev', { width: px(f.W), height: px(f.H), backgroundImage: `url(${WALL})`, transform: `scale(${f.scale})` });
+  wrap.appendChild(d);
+  const A = f.area;
+  // markers at 5 cm: drawn before the pieces (under them)
+  (o.marks || f.marks).forEach(([u, v]) => d.appendChild(el('div', 'mk', { left: px(A.x + u * A.w), top: px(A.y + v * A.h) })));
+  const c = f.chrome;
+  const tb = el('div', 'topbar', { left: px(c.top.x), top: px(c.top.y), width: px(c.top.w) }, '⌕&nbsp; Search or ask<span class="ic"></span>');
+  if (c.dock) {
+    const dk = el('div', 'dock', { left: px(c.dock.x), top: px(c.dock.y), width: px(c.dock.w), height: px(c.dock.h) });
+    dk.innerHTML = c.dock.mini ? '<div class="thumbs"></div>' : '<div class="ey">ABOUT</div><div class="tt">Ribeira Palace</div><div class="thumbs"></div>';
+    d.appendChild(dk);
+  }
+  if (c.nav) d.appendChild(el('div', 'navbar', { left: px(c.nav.x), top: px(c.nav.y), width: px(c.nav.w) }, '<span>Explore</span><span class="g"></span><span>You</span>'));
+  if (c.navc) d.appendChild(el('div', 'navbar', { left: px(c.navc.x), top: px(c.navc.y), width: px(c.navc.w), height: px(c.navc.h), flexDirection: 'column', borderRadius: '23px' }, '<span class="g" style="width:30px;height:30px"></span>'));
+  d.appendChild(tb);
+  if (o.area !== false) { const a = el('div', 'area', { left: px(A.x), top: px(A.y), width: px(A.w), height: px(A.h) }); a.appendChild(el('span', null, null, 'free area')); d.appendChild(a); }
+  return { wrap, d, f };
+}
+
+function pieceEl(s, img, active, opts) {
+  const sh = Math.round(s.depthCm / 2.5);
+  const p = el('div', 'piece' + (active ? ' act' : ''), { left: px(s.x), top: px(s.y), width: px(s.w), height: px(s.h), backgroundImage: `url(${img.src})`,
+    boxShadow: `0 ${sh}px ${sh * 2}px rgba(0,0,0,${0.18 + s.depthCm / 80})`, zIndex: String(100 + Math.round(s.depthCm * 4) + (active ? 1 : 0)) });
+  if (!(opts && opts.noDepth)) p.appendChild(el('span', 'dz', null, s.depthCm + ' cm'));
+  if (active) p.appendChild(el('span', 'bar'));
+  return p;
+}
+
+function galleryFrame(fmt, n, opt) {
+  const o = opt || {};
+  const { wrap, d, f } = device(fmt, o);
+  const list = (o.order || IM).slice(0, n);
+  const L = Gallery.gallery(f.area, list, Object.assign({ ppc: f.ppc, k: f.k }, o.rule || {}));
+  const newest = list.length - 1;
+  L.slots.forEach(s => d.appendChild(pieceEl(s, list[s.i], s.i === newest, o)));
+  // the place's own medallion peeks at the hero's right edge (U-WC2-MARK tab)
+  const h = L.slots[0];
+  d.appendChild(el('div', 'mk own', { left: px(h.x + h.w), top: px(h.y + h.h * 0.5), zIndex: '90', clipPath: 'inset(0 0 0 50%)' }));
+  const th = d.querySelector('.thumbs');
+  if (th) list.forEach((p, i) => { const t = el('i', L.back.includes(i) ? '' : 'on', { backgroundImage: `url(${p.src})` }); th.appendChild(t); });
+  return { wrap, L, f };
+}
+
+function figure(id, nodes, cap) {
+  const host = document.getElementById(id);
+  const row = el('div', 'row'); nodes.forEach(n => row.appendChild(n)); host.appendChild(row);
+  host.appendChild(el('div', 'cap', null, cap));
+}
+
+// ---------- B grid ----------
+const counts = [1, 2, 3, 5, 8];
+const grid = document.getElementById('Bgrid');
+for (const fmt of ['phone_p', 'phone_l', 'tab_p', 'tab_l']) {
+  const fig = el('div', 'fig'); fig.id = 'B1_' + fmt; grid.appendChild(fig);
+  const row = el('div', 'row', { alignItems: 'flex-start' });
+  const notes = [];
+  for (const n of counts) {
+    const col = el('div');
+    const g = galleryFrame(fmt, n);
+    col.appendChild(g.wrap);
+    const shown = g.L.slots.length, back = g.L.back.length, minL = Math.min(...g.L.slots.map(s => s.longCm)).toFixed(1);
+    col.appendChild(el('div', 'cap', { width: px(g.f.W * g.f.scale) }, `<b>${n} peça${n > 1 ? 's' : ''}</b> · ${shown} na parede${back ? ` · <b>${back} na doca</b>` : ''} · sobrep. ${g.L.overlap} % · menor ${minL} cm`));
+    row.appendChild(col);
+  }
+  fig.appendChild(row);
+  fig.appendChild(el('div', 'cap', null, `<b>Opção A · ${F[fmt].name}</b> <span class="rec">RECOMENDADO</span> · composto a ${F[fmt].d} (o tamanho real a essa distância) · área livre ${(F[fmt].area.w / F[fmt].ppc).toFixed(1)} × ${(F[fmt].area.h / F[fmt].ppc).toFixed(1)} cm · na doca: dourado = na parede, esbatido = voltou`));
+}
+
+// ---------- B2 steady strip (tablet portrait 1..10) ----------
+(() => {
+  const nodes = [];
+  for (let n = 1; n <= 10; n++) {
+    const save = F.tab_p.scale; F.tab_p.scale = 0.15;
+    const g = galleryFrame('tab_p', n, { area: false, noDepth: true });
+    F.tab_p.scale = save;
+    const c = el('div'); c.appendChild(g.wrap); c.appendChild(el('div', 'cap', null, `<b>${n}</b> · ${g.L.overlap} %`)); nodes.push(c);
+  }
+  figure('B2', nodes, '<b>Opção A</b> <span class="rec">RECOMENDADO</span> · cada nova peça entra por fora; o conjunto pode deslizar inteiro para ficar centrado, mas nenhuma peça muda de lugar em relação às outras, exceto nos passos de alívio (sobreposição, encolher, uma volta à doca), que deslizam com a duração do Switch.');
+})();
+
+// ---------- B3 options ----------
+(() => {
+  const a = galleryFrame('tab_p', 5);
+  figure('B3a', [a.wrap], '<b>Opção A · a 1.ª fica a principal, as novas por fora</b> <span class="rec">RECOMENDADO</span> — estável, equilibrada, tamanhos variados.');
+  // B: the newest becomes the hero (order reversed every time: everything moves on each add)
+  const rev = IM.slice(0, 5).slice().reverse();
+  const b = galleryFrame('tab_p', 5, { order: rev });
+  figure('B3b', [b.wrap], '<b>Opção B · a mais nova passa a principal</b> — chama mais a atenção à nova, mas a cada peça nova todas mudam de lugar e de tamanho (salto).');
+  const c = el('img', null, { width: px(820 * 0.32), height: px(1180 * 0.32), borderRadius: '10px', objectFit: 'cover' });
+  c.src = '../../../TileStories/TestEvidence/Wall/arrange_tablet_3floating_premium_light.png';
+  figure('B3c', [c], '<b>Opção C · hoje (U-WC2-8f): grelha de iguais, máx. 3 a flutuar</b> — todas da mesma altura numa fila; não enche o tablet; é o que ele pediu para trocar.');
+})();
+
+// ---------- A1 side view ----------
+(() => {
+  const W = 1300, H = 450, x0 = 150, cmPx = 20; // 0..30 cm, then the panel/controls region
+  const X = cm => x0 + cm * cmPx;
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Segoe UI, sans-serif" font-size="12">`;
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fbf9f4"/>`;
+  // wall
+  s += `<rect x="${x0 - 26}" y="30" width="26" height="370" fill="#cdbfa6"/><text x="${x0 - 13}" y="22" text-anchor="middle" font-weight="600">Parede</text>`;
+  // ghost behind
+  s += `<rect x="${x0 - 50}" y="300" width="5" height="60" fill="none" stroke="#777" stroke-dasharray="4 3"/><text x="${x0 - 56}" y="378" text-anchor="end" fill="#555">fantasma (atrás)</text>`;
+  // axis
+  s += `<line x1="${x0}" y1="415" x2="${X(31)}" y2="415" stroke="#444"/>`;
+  for (let c = 0; c <= 30; c += 5) s += `<line x1="${X(c)}" y1="411" x2="${X(c)}" y2="419" stroke="#444"/><text x="${X(c)}" y="436" text-anchor="middle">${c} cm</text>`;
+  const bar = (cm, y, h, col, label, sub) => `<rect x="${X(cm) - 3}" y="${y}" width="6" height="${h}" fill="${col}" rx="2"/><text x="${X(cm) + 8}" y="${y + 12}" font-weight="600">${label}</text>${sub ? `<text x="${X(cm) + 8}" y="${y + 27}" fill="#555">${sub}</text>` : ''}`;
+  s += `<path d="M${X(5)} 70 C ${X(3)} 110, ${X(1.5)} 150, ${X(0.6)} 190" stroke="#C9A24A" stroke-width="2" fill="none"/><text x="${X(0.9)}" y="200" fill="#8a6a1e">linhas (sempre por trás)</text>`;
+  s += bar(1, 250, 70, '#7a8a6a', 'encaixada 1 cm', '= pele da parede: ordena a 5,5');
+  s += bar(5, 40, 50, '#9b6fc4', 'marcadores 5 cm', 'por profundidade');
+  s += bar(10, 120, 110, '#3d6fb6', 'principal 10 cm', 'a flutuar: por profundidade');
+  s += bar(15, 30, 70, '#3d6fb6', '15 cm', '');
+  s += bar(20, 250, 70, '#3d6fb6', '20 cm', '');
+  s += bar(3, 340, 55, '#c46a12', 'empurrada p/ trás 3 cm', 'fica por baixo dos marcadores');
+  // exceptions on the right
+  const ex = X(34);
+  s += `<line x1="${ex - 18}" y1="30" x2="${ex - 18}" y2="400" stroke="#bbb" stroke-dasharray="3 3"/>`;
+  s += `<text x="${ex}" y="44" font-weight="700">Por cima de qualquer profundidade (faixas)</text>`;
+  [['segurada (enquanto o dedo está nela)', '#3d6fb6'], ['painel: On tap, cartão na parede', '#a07a2a'], ['controlos e setas da peça', '#C2463F']].forEach(([t, c], i) => s += `<rect x="${ex}" y="${62 + i * 30}" width="14" height="14" fill="${c}" rx="3"/><text x="${ex + 22}" y="${74 + i * 30}">${t}</text>`);
+  s += `<text x="${ex}" y="178" font-weight="700">Ecrã (sempre por cima do mundo)</text>`;
+  [['camada de ecrã do mundo: chevrons, brilho, boneco', '#E7C873'], ['UI de ecrã: barra de topo, doca, navegação', '#d0c6b4'], ['avisos do sistema (TsNotice)', '#9aa9bd']].forEach(([t, c], i) => s += `<rect x="${ex}" y="${196 + i * 30}" width="14" height="14" fill="${c}" rx="3"/><text x="${ex + 22}" y="${208 + i * 30}">${t}</text>`);
+  s += `<text x="${ex}" y="300" fill="#555">→ o visitante (câmara) está deste lado</text></svg>`;
+  const host = el('div', null, null, s);
+  figure('A1', [host], '<b>Opção A · Profundidade real primeiro, faixas só nas exceções</b> <span class="rec">RECOMENDADO</span> · corte de lado: distância à parede. Para planos paralelos à parede, mais longe da parede = mais perto de qualquer câmara à frente dela, por isso a ordem é a mesma de todos os ângulos.');
+})();
+
+// ---------- A2 front view + options ----------
+function frontView(variant) {
+  const { wrap, d, f } = device('phone_p', { marks: [] });
+  const A = f.area;
+  const laid = { x: 40, y: 300, w: 170, h: 120, depthCm: 1 }, fl1 = { x: 150, y: 110, w: 200, h: 140, depthCm: 10 }, back = { x: 30, y: 120, w: 120, h: 90, depthCm: 3 };
+  const mk = (x, y, z, own) => { const m = el('div', 'mk' + (own ? ' own' : ''), { left: px(x), top: px(y), zIndex: String(z) }); d.appendChild(m); return m; };
+  const order = variant === 'B' ? { laid: 110, fl: 140, back: 130, mark: 50 } : { laid: 125, fl: 140, back: 110, mark: 120 };
+  const pe = (s, img, z) => { const p = pieceEl(s, img, false); p.style.zIndex = String(z); d.appendChild(p); return p; };
+  pe(laid, IM[1], order.laid);
+  pe(fl1, IM[0], order.fl);
+  pe(back, IM[6], order.back);
+  // markers: one under the float, one under the laid skin, one over the pushed-back piece
+  mk(290, 160, order.mark); mk(120, 360, order.mark); mk(85, 170, order.mark);
+  if (variant === 'C') { d.appendChild(el('div', 'badge', { left: '20px', top: '440px', zIndex: '300', whiteSpace: 'normal', width: '330px', borderRadius: '6px' }, 'Igual à A no ecrã quando funciona, mas: os marcadores e as etiquetas são telas uGUI transparentes (sem ZWrite); ligar a profundidade da GPU obriga a mudar shaders e falha nas bordas transparentes.')); }
+  // own medallion tab at the float's left edge
+  const own = mk(fl1.x, fl1.y + 40, 139, true); own.style.clipPath = 'inset(0 50% 0 0)';
+  const call = (x, y, t, g) => d.appendChild(el('div', 'call' + (g ? ' g' : ''), { left: px(x), top: px(y), zIndex: '400' }, t));
+  if (variant === 'A') {
+    call(160, 258, 'marcador a 5 cm, por baixo da de 10 cm');
+    call(150, 432, 'encaixada = pele: marcador por baixo');
+    call(20, 216, 'empurrada a 3 cm: o marcador fica por cima', true);
+    call(150, 92, 'medalhão do lugar espreita (MARK)');
+  } else if (variant === 'B') {
+    call(20, 216, 'empurrada a 3 cm, mas ainda tapa o marcador', true);
+  }
+  return wrap;
+}
+figure('A2', [frontView('A')], '<b>Opção A</b> <span class="rec">RECOMENDADO</span> · vista de frente: a profundidade decide (marcadores por baixo das peças a 10 cm e da pele encaixada; por cima de uma peça empurrada para trás).');
+figure('A2a', [frontView('A')], '<b>Opção A · profundidade + exceções</b> <span class="rec">RECOMENDADO</span>');
+figure('A2b', [frontView('B')], '<b>Opção B · só as faixas (a U-WC2-MARK como está)</b> — pousadas e a flutuar sempre por cima das marcas, mesmo uma peça empurrada para trás da marca: mente quando o visitante usa a profundidade (8h).');
+figure('A2c', [frontView('C')], '<b>Opção C · buffer de profundidade da GPU (ZWrite)</b> — exato também com peças inclinadas, mas obriga a mexer em todos os shaders uGUI/Sprites e quebra as bordas transparentes; fica para quando houver peças 3D a cruzar-se.');
+
+// ---------- A3 world layers table (App tab, read only) ----------
+(() => {
+  const rows = [
+    ['scr', 'System notices', 'screen', 'always on top', 'TsNotice / ArPopHost', '—'],
+    ['scr', 'Screen UI', 'screen', 'over every world thing', 'top bar, dock, nav bar, item bar', '—'],
+    ['scr', "World's screen layer", 'screen', 'under the screen UI (WorldRoot)', 'chevrons, edge glow, visitor figure', '—'],
+    ['', 'Piece controls', 'band', 'over every world thing', 'PieceControlsView, PieceGizmoView', '—'],
+    ['', 'Wall panel', 'band', 'over every piece', 'On tap, the card on the wall', '—'],
+    ['', 'Held piece', 'band', 'over the other pieces while held', 'WorldPiece', '—'],
+    ['dep', 'Floating pieces', 'depth', 'by distance from the wall', 'WorldPiece (gallery 10 · 15 · 20 cm)', 'At once › In front by · Layers'],
+    ['dep', 'Laid piece (snapped)', 'depth*', 'as at 5.5 cm: over the markers (the wall\'s skin)', 'WorldPiece', '—'],
+    ['dep', 'Markers, clusters, labels', 'depth', 'by distance from the wall', 'MarkerView, MarkerClusterView', 'Classes › Marker › In front of the wall 5 cm'],
+    ['', 'Lines', 'band', 'always behind the marks', 'WorldLineView, MarkerLeaderLine', '—'],
+    ['', 'Ghost (behind the wall)', 'band', 'over the wall photo only', 'PictureQuadContent', '—'],
+    ['', 'Wall photo (flat wall)', 'band', 'at the back', 'FlatWallView', '—'],
+  ];
+  let h = '<div class="ed"><div class="hd">1.2.8 In the world › World layers (read only) · ▶ Layers</div><table class="lay"><tr><th>Layer (front → back)</th><th>By</th><th>Draws</th><th>Who draws it</th><th>Its row</th></tr>';
+  rows.forEach(r => h += `<tr class="${r[0]}"><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`);
+  h += '</table><div class="r ro" style="border:0">One owner in code: WorldStackRule (source). A client never sets an order: WorldStackGuardTests turns red.</div></div>';
+  figure('A3', [el('div', null, { width: '760px' }, h.replace('class="ed"', 'class="ed" style="width:760px"'))], '<b>Novo grupo só de leitura na 1.2.8</b> · azul = ecrã, verde = pela profundidade, branco = faixa. Os dois números que se mudam vivem nas linhas que já são suas (Marker, At once).');
+})();
+
+// ---------- C editor ----------
+(() => {
+  const ed = `<div class="ed">
+    <div class="hd">5.1 Media › Ribeira Palace, 1750 (photo) › In the world</div>
+    <div class="r"><span class="k">Verb</span><span class="v"><span class="f">Float ▾</span></span></div>
+    <div class="r"><span class="k">Its place on the wall</span><span class="v"><span class="f inh">— (floats near its place)</span></span></div>
+    <div class="r nw"><span class="k">Size in the world</span><span class="v"><span class="f">45</span> cm wide · <span class="ro">34 cm high (from the picture)</span> <span class="b">Lay it on the wall</span> <span class="b">Reset</span></span></div>
+    <div class="r"><span class="k">Best seen from</span><span class="v"><span class="f inh">Auto ≈ 1,1 m</span></span></div>
+    <div class="hd" style="margin-top:8px">5.1 Media › Ribeira, then and now (fit)</div>
+    <div class="r"><span class="k">Verb</span><span class="v"><span class="f">Fit ▾</span></span></div>
+    <div class="r"><span class="k">Its place on the wall</span><span class="v"><span class="f">w:ribeira</span> <span class="b">Place it</span></span></div>
+    <div class="r nw"><span class="k">Size in the world</span><span class="v"><span class="ro">From its place: 62 × 41 cm (read only)</span></span></div>
+    <div class="hd" style="margin-top:8px">1.2.8 In the world › At once</div>
+    <div class="r"><span class="k">Overlap · Overlap at most</span><span class="v"><span class="f inh">10 %</span><span class="f inh">50 %</span></span></div>
+    <div class="r ch"><span class="k">In front by · Layers</span><span class="v"><span class="f inh">10 cm</span> · <span class="f inh">3</span> × <span class="f inh">5 cm</span></span></div>
+    <div class="r nw"><span class="k">Smallest on screen</span><span class="v"><span class="f inh">3 cm</span> <span class="ro">long side</span></span></div>
+    <div class="r nw"><span class="k">At most</span><span class="v"><span class="f inh">10</span></span></div>
+    <div class="r nw"><span class="k">A piece without its size</span><span class="v"><span class="f inh">40 cm</span> wide</span></div>
+  </div>`;
+  figure('C1', [el('div', null, null, ed)], '<b>Opção A · uma linha «Size in the world» por registo</b> <span class="rec">RECOMENDADO</span> · verde = novo, laranja = muda. Cinzento itálico = herdado.');
+  // scene view mock: the wall photo with the piece at scale
+  const sv = el('div', null, { position: 'relative', width: '620px', height: '420px', background: `url(${WALL}) center/cover`, borderRadius: '6px', overflow: 'hidden', boxShadow: '0 0 0 1px #888' });
+  sv.appendChild(el('div', null, { position: 'absolute', left: 0, top: 0, right: 0, height: '22px', background: '#3c3c3c', color: '#ddd', font: '12px sans-serif', padding: '3px 8px' }, 'Scene · Lay it on the wall · Ribeira Palace, 1750'));
+  const p = el('div', 'piece', { left: '250px', top: '150px', width: '150px', height: '113px', backgroundImage: `url(${IM[1].src})`, outline: '2px solid #E7C873' }); sv.appendChild(p);
+  sv.appendChild(el('div', null, { position: 'absolute', left: '392px', top: '255px', width: '16px', height: '16px', background: '#E7C873', border: '2px solid #fff', borderRadius: '3px' }));
+  sv.appendChild(el('div', 'call g', { left: '250px', top: '272px' }, '45 cm → arrastar o canto muda só a largura'));
+  // a 1 m ruler on the wall photo for scale
+  sv.appendChild(el('div', null, { position: 'absolute', left: '40px', top: '370px', width: '333px', height: '6px', background: 'repeating-linear-gradient(90deg,#fff 0 33px,#222 33px 66px)' }));
+  sv.appendChild(el('div', 'call', { left: '40px', top: '384px' }, '1 m na parede (escala da foto, wall.json › plane)'));
+  sv.appendChild(el('div', 'call', { left: '360px', top: '40px' }, 'guarda só o tamanho; a posição não'));
+  figure('C2', [sv], '<b>«Lay it on the wall»</b> (U-WC2-6) · a peça à escala sobre a foto da parede, para o autor ver se 45 cm é grande ou pequeno ao pé dos azulejos.');
+})();
+
+// ---------- F1 final ----------
+(() => {
+  const f = F.tab_p;
+  const anchor = { x: 130, y: 250, w: 560, h: 322 }; // the snapped photo on its place, at its place's real size (62 cm at 0,8 m ≈ 12,6 cm; a little smaller here: its place is off-centre)
+  const list = [{ src: AS + 'paco_gallery_1.jpg', a: 720 / 414, cm: 62 }].concat(IM.slice(1, 6));
+  const save = F.tab_p.scale; F.tab_p.scale = 0.5;
+  const { wrap, d } = device('tab_p');
+  F.tab_p.scale = save;
+  const L = Gallery.gallery(f.area, list, { ppc: f.ppc, k: f.k, anchor });
+  L.slots.forEach(s => d.appendChild(pieceEl(s, list[s.i], s.i === list.length - 1)));
+  const h = L.slots[0];
+  d.appendChild(el('div', 'mk own', { left: px(h.x + h.w), top: px(h.y + h.h * 0.5), zIndex: '127', clipPath: 'inset(0 0 0 50%)' }));
+  d.appendChild(el('div', 'call g', { left: px(h.x), top: px(h.y + h.h + 6), zIndex: '400', fontSize: '18px' }, 'encaixada · pele (1 cm) · o medalhão espreita à direita'));
+  const th = d.querySelector('.thumbs'); list.forEach((p, i) => th.appendChild(el('i', L.back.includes(i) ? '' : 'on', { backgroundImage: `url(${p.src})` })));
+  figure('F1', [wrap], `<b>Maqueta final</b> · tablet ao alto a 0,8 m: 1 encaixada (âncora) + ${L.slots.length - 1} a flutuar (${L.back.length} na doca) · sobreposição ${L.overlap} % · marcadores a 5 cm por baixo de tudo · a ativa (dourada) com a barra.`);
+})();
+</script>
+</body>
+</html>

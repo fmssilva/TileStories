@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>Mundo · profundidade, parede de quadros, tamanho (U-WC2-STUDY5)</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;color:#1d1a16;background:#f6f3ee}h1{font-size:22px}h2{font-size:18px;margin-top:28px}img{width:100%;border:1px solid #ddd;border-radius:8px;background:#fff}figure{margin:10px 0 18px}figcaption{color:#6b645a;font-size:13px}ol li{margin:4px 0}.rec{color:#8a6a10;font-weight:600}</style></head><body>
+<h1>Mundo · profundidade, parede de quadros, tamanho das peças</h1>
+<p>Estudo U-WC2-STUDY5 (24 Dez), sem Unity. Maquetas aproximadas (só Premium claro); os números em cm usam densidades de ecrã estimadas, que a ronda mede no aparelho.</p>
+<h2>A · Profundidade real primeiro</h2>
+<figure><img src="wc2e/A1.jpg"><figcaption>Corte de lado: marcadores a 5 cm, peça encaixada a 1 cm (pele da parede, por cima dos marcadores), peças a flutuar a 10/15/20 cm; empurrada para trás de 5 cm fica por baixo dos marcadores. Por cima de tudo: segurada, painel, controlos; e o ecrã sempre por cima do mundo.</figcaption></figure>
+<figure><img src="wc2e/A3.jpg"><figcaption>A tabela «Camadas do mundo» na tab App.</figcaption></figure>
+<h2>B · Várias peças = parede de quadros</h2>
+<figure><img src="wc2e/B1_phone_p.jpg"><figcaption>Telemóvel ao alto: 1, 2, 3, 5, 8 peças (cabem 3; as outras ficam na doca).</figcaption></figure>
+<figure><img src="wc2e/B1_phone_l.jpg"><figcaption>Telemóvel deitado.</figcaption></figure>
+<figure><img src="wc2e/B1_tab_p.jpg"><figcaption>Tablet ao alto.</figcaption></figure>
+<figure><img src="wc2e/B1_tab_l.jpg"><figcaption>Tablet deitado.</figcaption></figure>
+<figure><img src="wc2e/B2.jpg"><figcaption>Uma parede a crescer de 1 a 10 peças (estabilidade: o que mexe a cada peça nova).</figcaption></figure>
+<h2>C · Tamanho real de cada peça</h2>
+<figure><img src="wc2e/C1.jpg"><figcaption>Linhas do Editor: largura real (cm); vazio = 40 cm, como hoje.</figcaption></figure>
+<figure><img src="wc2e/C2.jpg"><figcaption>«Lay it on the wall» no Editor: pousar para ver a escala (guarda só o tamanho).</figcaption></figure>
+<h2>Maqueta final</h2>
+<figure><img src="wc2e/F1.jpg"></figure>
+<h2>Decisões (recomendo sim a todas)</h2>
+<ol>
+<li>A ordem de desenho segue a distância à parede; ordem fixa só nas exceções (foto, fantasma, linhas, encaixada, segurada, painel, controlos).</li>
+<li>Marcadores a 5 cm da parede (valor no Editor, classe do marcador). Marcadores numa sala 3D mantêm a posição dos dados.</li>
+<li>A peça encaixada fica a 1 cm e desenha-se por cima dos marcadores.</li>
+<li>Uma peça a flutuar empurrada para menos de 5 cm vai para baixo dos marcadores.</li>
+<li>As demos do mundo correm na parede Panorama; a sala (LivingRoom) fica para modelos 3D.</li>
+<li>Buffer de profundidade da GPU: agora não.</li>
+<li>A primeira peça fica a principal e não sai.</li>
+<li>Os 3 cm mínimos medem-se no lado maior.</li>
+<li>Uma peça de 3 cm nunca fica mais de 30 % tapada; 40–50 % só em peças maiores.</li>
+<li>Máximo de peças: 10.</li>
+<li>O tamanho real é o teto e 3 cm o chão; se chocam, ganha o chão e a pílula pede para te aproximares.</li>
+<li>Três camadas de profundidade (10 / 15 / 20 cm), em vez de +10 cm por peça.</li>
+<li>Quando falta espaço: mais sobreposição, depois peças mais pequenas, depois a mais antiga (não a principal) volta à doca e a nova fica no lugar dela.</li>
+<li>Só a peça ativa mostra a barra; não se reserva espaço para barras.</li>
+<li>A regra nova recebe a arrumação anterior, para não mexer nas peças sem precisar.</li>
+<li>Tamanho = só a largura; a altura vem da imagem.</li>
+<li>Linha do tamanho e dados na ronda 8f2; «Lay it on the wall» na U-WC2-6.</li>
+<li>Ronda U-WC2-DEPTH (pequena) já a seguir.</li>
+<li>A parede plana usa a mesma ordem e a mesma arrumação.</li>
+</ol></body></html>
