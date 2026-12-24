@@ -1,3 +1,6 @@
+// The gallery's one filter panel's body (md-22, MD-481).
+// The rows the page puts in the kit's Filters panel (TsFilterPanel: head, this body, Order and ShownWords its foot),
+// each one SubRowView in the App tab's Sub-row default (MD-145, MD-649); kinds by their function icons.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,9 +12,6 @@ using TileStories.WallTime;
 
 namespace TileStories.Media
 {
-    // The gallery's one filter panel's body (md-22, MD-481; U-MD4b): the rows the page puts in the kit's Filters panel (TsFilterPanel: the
-    // page's top line its head, this its body, Order and ShownWords its foot). Its rows are one SubRowView in the App tab's Sub-row default
-    // (MD-145: never a second bar; MD-649: its one design, DC-82, never overridden here):
     public sealed class GalleryFilterBar
     {
         public const string Block = "md-filters";
@@ -40,7 +40,7 @@ namespace TileStories.Media
         {
             Root = new VisualElement { name = Block };
             Root.AddToClassList(Block);
-            Order = new TsButton("", "outline", "s", StepOrder) { name = "order", Icon = "order" };
+            Order = new TsButton("", "outline", "s", StepOrder) { name = "order", Icon = TsIcons.Order };
         }
 
         public void Show(MediaSet set, GalleryFilter filter, TimeRule time, IReadOnlyList<string> kindsOrder, string ctaKind, int shown, bool innerOpen,
@@ -59,7 +59,7 @@ namespace TileStories.Media
             Root.Insert(0, Rows);
             string lang = AppWords.Language, audience = AppWords.Audience;
 
-            AddKind("", AppWords.Get("md_gal_all"), "grid");
+            AddKind("", AppWords.Get("md_gal_all"), TsIcons.Gallery);
             foreach (var (kind, _) in GalleryFilterRule.Kinds(set, kindsOrder)) AddKind(kind, AppWords.Get("md_rail_" + kind), RailIcon(kind));
             int chosenKind = _kinds.IndexOf(_filter.Kind ?? "");
             Rows.ChosenKind = chosenKind < 0 ? 0 : chosenKind;
@@ -182,8 +182,8 @@ namespace TileStories.Media
 
         public static string RailIcon(string kind) => kind switch
         {
-            MediaRecordKinds.Picture => "image",
-            _ => MediaTileView.MarkOf(kind) is { Length: > 0 } icon ? icon : "image",
+            MediaRecordKinds.Picture => TsIcons.Media,
+            _ => MediaTileView.MarkOf(kind) is { Length: > 0 } icon ? icon : TsIcons.Media,
         };
     }
 }

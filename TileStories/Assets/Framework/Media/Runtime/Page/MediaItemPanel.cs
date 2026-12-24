@@ -167,7 +167,7 @@ namespace TileStories.Media
         {
             var row = new VisualElement { pickingMode = PickingMode.Ignore };
             row.AddToClassList(Block + "__info");
-            var icon = new TsIcon("info") { pickingMode = PickingMode.Ignore };
+            var icon = new TsIcon(TsIcons.Info) { pickingMode = PickingMode.Ignore };
             icon.AddToClassList(TsText.QuietClass);
             row.Add(icon);
             foreach (var w in words)
@@ -226,7 +226,7 @@ namespace TileStories.Media
             Feature.Add(new TsText(PlaceText.Visitor.Of(part.name), "title") { name = "part-name", pickingMode = PickingMode.Ignore });
             Feature.Add(new TsText(PlaceText.Visitor.Of(part.text), "body") { name = "part-text", pickingMode = PickingMode.Ignore });
             if (!string.IsNullOrEmpty(opens))
-                Feature.Add(new TsButton(AppWords.Get("md_part_opens"), "outline", "m", () => PartOpened?.Invoke(opens)) { name = "part-opens", Icon = "turn3d" });
+                Feature.Add(new TsButton(AppWords.Get("md_part_opens"), "outline", "m", () => PartOpened?.Invoke(opens)) { name = "part-opens", Icon = TsIcons.TurnModel });
         }
 
         public void ShowStop(int index, int count, string text)
@@ -259,7 +259,7 @@ namespace TileStories.Media
                 var part = parts[i];
                 if (part == null) continue;
                 string id = part.id;
-                var row = new TsListRow(PlaceText.Visitor.Of(part.name)) { name = "part-row-" + (i + 1), Chosen = id == chosen, Trailing = new TsIcon { Key = "search" } };
+                var row = new TsListRow(PlaceText.Visitor.Of(part.name)) { name = "part-row-" + (i + 1), Chosen = id == chosen, Trailing = new TsIcon { Key = TsIcons.Search } };
                 row.Insert(0, new TsPointMarker(i + 1) { Chosen = id == chosen, pickingMode = PickingMode.Ignore });
                 row.Tapped += () => PartTapped?.Invoke(id);
                 PartRows.Add(row);
@@ -280,7 +280,7 @@ namespace TileStories.Media
                 }
                 bool tiles = invite.Id == InviteBlocksRule.OnItsTiles;
                 Invites.Add(Card(invite.Id, picture, AppWords.Get(tiles ? "md_invite_on_its_tiles" : "md_invite_make_it_yours"),
-                    AppWords.Get(tiles ? "md_invite_on_its_tiles_line" : "md_invite_make_it_yours_line"), tiles ? "onWall" : "compose", tiles));
+                    AppWords.Get(tiles ? "md_invite_on_its_tiles_line" : "md_invite_make_it_yours_line"), tiles ? TsIcons.OnTheWall : TsIcons.Compose, tiles));
             }
         }
 
@@ -402,13 +402,13 @@ namespace TileStories.Media
                 {
                     end = new VisualElement { name = "end" };
                     end.AddToClassList(Block + "__anim-end");
-                    end.Add(new TsIconButton("animate", "glass", "m", () => play?.Invoke(index)) { name = "anim-play" });
+                    end.Add(new TsIconButton(TsIcons.Play, "glass", "m", () => play?.Invoke(index)) { name = "anim-play" });
                     if (row.About != "") end.Add(new TsChevron(TsChevron.Down, TsChevron.Secondary, () => expand?.Invoke(index)) { name = "anim-expand" });
                     row.Trailing = end;
                 }
                 var key = end.Q<TsIconButton>("anim-play");
                 key.Kind = on ? "main" : "glass";
-                key.Icon = on && !paused ? "pause" : "animate";
+                key.Icon = on && !paused ? TsIcons.Pause : TsIcons.Play;
                 var chevron = end.Q<TsChevron>("anim-expand");
                 if (chevron != null) chevron.Direction = row.Expanded ? TsChevron.Up : TsChevron.Down;
             }

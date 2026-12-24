@@ -51,7 +51,7 @@ namespace TileStories.Tests
             public TsListRow Row;
             public TsList List;
             public TsHills Hills;
-            public TsIcon IconTheme, IconLocal;
+            public TsIcon IconTheme, IconLocal, IconBar;
             public VisualElement HillBox;
             public VisualElement TileRow, Transport;
             public TsMediaTile MediaTile;
@@ -185,7 +185,9 @@ namespace TileStories.Tests
             l.HillBox.Add(l.Hills);
             l.IconTheme = new TsIcon("list");
             l.IconLocal = new TsIcon("list");
-            l.IconLocal.AddToClassList("ts-navbar__icon");
+            l.IconLocal.AddToClassList("ts-navbar__disc-icon");
+            l.IconBar = new TsIcon("list");
+            l.IconBar.AddToClassList("ts-navbar__icon");
             l.TileRow = new VisualElement { name = "tile-row" };
             l.TileRow.style.flexDirection = FlexDirection.Row;
             l.TileRow.style.height = 120f;
@@ -221,7 +223,7 @@ namespace TileStories.Tests
                 l.Mats[kind] = piece;
             }
             foreach (var e in new VisualElement[] { l.List, l.HillBox, l.Mats["balloon"], l.Mats["frame"], l.SubRow, l.Seg, l.SegList, l.SegPlain, l.SegCompact, l.Scan, l.Slider, l.Bar, l.Segments, l.Over, l.Fits, l.BubbleDown,
-                         sheetBox, l.Media, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark, l.IconTheme, l.IconLocal,
+                         sheetBox, l.Media, l.LookMasked, l.Chrome, l.Content, l.System, l.Toast, l.Solid, l.Glass, l.Ink, l.SwitchOn, l.SwitchOff, l.Choice, l.Mark, l.IconTheme, l.IconLocal, l.IconBar,
                          l.TileRow, l.Compare, l.Transport, l.Azulejo, l.Effect, l.CameraOff, l.Stop, l.Event, l.Time, l.Picture })
             {
                 e.style.flexShrink = 0f;
@@ -332,17 +334,19 @@ namespace TileStories.Tests
         }
 
         [Test]
-        public void Icon_ALocalStroke_WinsOverTheLooks()
+        public void Icon_ALocalStroke_WinsOverTheLooks_TheBarIconKeepsTheLooks()
         {
             foreach (var l in _looks)
             {
                 Assert.IsTrue(ThemeController.TryResolverFor(l.IconTheme, out var theme), $"{l}: a resolver");
                 Assert.IsTrue(theme.TryPixels(TsIcon.StrokeToken, out float look), $"{l}: the look has {TsIcon.StrokeToken}");
-                Assert.IsTrue(l.IconLocal.customStyle.TryGetValue(TsIcon.LocalStroke, out float local), $"{l}: precondition: the bar's USS gives its icon an --icon-stroke");
-                Assert.AreEqual(1.8f, local, 0.001f, $"{l}: the bar's line is the AT2 print's 1.8 (the theme's --ts-navbar-stroke)");
-                Assert.AreEqual(local, l.IconLocal.Stroke, 0.001f, $"{l}: the bar icon draws at its own stroke, not the look's {look}");
+                Assert.IsTrue(l.IconLocal.customStyle.TryGetValue(TsIcon.LocalStroke, out float local), $"{l}: precondition: the bar's USS gives its disc icon an --icon-stroke");
+                Assert.AreEqual(2f, local, 0.001f, $"{l}: the disc's line (the theme's --ts-navbar-disc-stroke)");
+                Assert.AreEqual(local, l.IconLocal.Stroke, 0.001f, $"{l}: the disc icon draws at its own stroke, not the look's {look}");
+                Assert.IsFalse(l.IconBar.customStyle.TryGetValue(TsIcon.LocalStroke, out float _), $"{l}: P10: no own line for a bar icon");
+                Assert.AreEqual(l.IconTheme.Stroke, l.IconBar.Stroke, 0.001f, $"{l}: P10: a bar icon draws at the look's icon stroke");
             }
-            Assert.IsTrue(_looks.Any(l => ThemeController.TryResolverFor(l.IconTheme, out var t) && t.TryPixels(TsIcon.StrokeToken, out float s) && Mathf.Abs(s - 1.8f) > 0.1f),
+            Assert.IsTrue(_looks.Any(l => ThemeController.TryResolverFor(l.IconTheme, out var t) && t.TryPixels(TsIcon.StrokeToken, out float s) && Mathf.Abs(s - 2f) > 0.1f),
                 "precondition: at least one look's stroke differs from the bar's, so the test can tell");
         }
 

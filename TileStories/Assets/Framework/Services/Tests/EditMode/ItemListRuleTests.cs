@@ -1,3 +1,6 @@
+// An item list over the one action registry.
+// Order, unknown and unoffered items, the icon (a function; an old drawing name read as its function) and words, the label, the pin;
+// the cap warns and never truncates silently (test15j [row]: a sixth button warns, the phone shows 5); the Editor's add.
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -5,9 +8,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // An item list over the registry (world/on-tap.js tapItems; editor/world-rows.js wrTapList; test15j [row]'s kernels: a sixth
-    // button warns and the phone shows 5; a new action picked from the one registry plays): order, unknown and unoffered items, the
-    // icon and words, the label, the pin, the cap that warns and never truncates silently, the Editor's add
     [Category("Services")]
     public class ItemListRuleTests
     {
@@ -61,14 +61,25 @@ namespace TileStories.Editor.Tests
             var r = LabActionsFixture.Registry();
             r.Register(new ActionDef("cont", "Continue the tour", "tour", "wn_continue", c => true,
                 label: c => c.Has("mid_tour") ? "Continue: step 5 of 13" : ""));
-            var items = new[] { new ItemRef("card", "", ""), new ItemRef("save", "star", "tap_keep"), new ItemRef("cont", "", "wn_back") };
+            var items = new[] { new ItemRef("card", "", ""), new ItemRef("save", TsIcons.Spark, "tap_keep"), new ItemRef("cont", "", "wn_back") };
             var res = ItemListRule.Resolve(items, r, Row, LabActionsFixture.Place("paco", "mid_tour"));
             Assert.AreEqual(("lines", "tap_story"), (res.Shown[0].Icon, res.Shown[0].Word), "empty: the action's own");
-            Assert.AreEqual(("star", "tap_keep"), (res.Shown[1].Icon, res.Shown[1].Word), "the author's");
+            Assert.AreEqual((TsIcons.Spark, "tap_keep"), (res.Shown[1].Icon, res.Shown[1].Word), "the author's function");
             Assert.IsTrue(res.Shown[1].Stays);
             Assert.AreEqual("Continue: step 5 of 13", res.Shown[2].Word, "the label's state over the item's words");
             res = ItemListRule.Resolve(items, r, Row, LabActionsFixture.Place("paco"));
             Assert.AreEqual("wn_back", res.Shown[2].Word, "no state: the item's words");
+        }
+
+        [Test]
+        public void AnItemsOldDrawingName_LoadsAsItsFunction_AnythingElseIsTheActionsOwn()
+        {
+            var items = new[] { new ItemRef("card", "heart", ""), new ItemRef("save", "star", ""), new ItemRef("guide", "no-such-icon", "") };
+            var res = ItemListRule.Resolve(items, LabActionsFixture.Registry(), Row, LabActionsFixture.Place("paco"));
+            Assert.AreEqual(TsIcons.Save, res.Shown[0].Icon, "an old drawing name: its function");
+            Assert.AreEqual("heart", res.Shown[1].Icon, "a line symbol is no function: the action's own");
+            Assert.AreEqual("sparkles", res.Shown[2].Icon, "an unknown name: the action's own");
+            Assert.IsEmpty(res.Problems, "never a problem: the item still plays");
         }
 
         [Test]
@@ -133,11 +144,11 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void Add_TheFirstActionThatFitsAndIsNotInTheListYet_WithItsIconAndWords()
+        public void Add_TheFirstActionThatFitsAndIsNotInTheListYet_WithItsWords_ItsIconTheActionsOwn()
         {
             var r = LabActionsFixture.Registry();
             var n = ItemListRule.NewItem(LabActionsFixture.Buttons(), r, Row);
-            Assert.AreEqual(("tour", "tour", "tap_guide", true), (n.action, n.icon, n.word, n.on), "card, guide, save and media are in");
+            Assert.AreEqual(("tour", "", "tap_guide", true), (n.action, n.icon, n.word, n.on), "card, guide, save and media are in; the icon the action's own");
             Assert.AreEqual("card", ItemListRule.NewItem(null, r, Row).action);
             var all = r.All.Select(a => new ItemRef(a.Key)).ToList();
             Assert.AreEqual("card", ItemListRule.NewItem(all, r, Row).action, "every action in: the first again");

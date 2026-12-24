@@ -1,8 +1,12 @@
 // The icon list by function, its pairs, loops, names and colour rule.
 // A loop rests while not really shown; pairs swap by the Action / State rule; one owner fills an icon, by Style and face.
+// The by-name guard reads kit_lint §15's files; unlike §15 it also counts a line symbol outside the onboarding/consent pictures.
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -57,11 +61,16 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheThreeNewDrawings_AreMarkedProposed_AndResetUsesAgain()
+        public void TheDecidedDrawings_AreNoLongerProposed_AndEachMeaningHasItsOwn()
         {
-            CollectionAssert.AreEquivalent(new[] { TsIcons.Scale, TsIcons.Move, TsIcons.Undo }, TsIcons.All.Where(f => f.Proposed).Select(f => f.Id));
+            CollectionAssert.IsEmpty(TsIcons.All.Where(f => f.Proposed).Select(f => f.Id), "P9: every new drawing decided");
             Assert.AreEqual("again", TsIcons.Of(TsIcons.Reset).Drawing);
             Assert.AreNotEqual(TsIcons.Of(TsIcons.Scale).Drawing, TsIcons.Of(TsIcons.FullScreen).Drawing, "scale is not expand");
+            Assert.AreEqual(("turn3d", "sparkle", "arLetters", "storyBookStars"),
+                (TsIcons.Of(TsIcons.TurnModel).Drawing, TsIcons.Of(TsIcons.Style).Drawing, TsIcons.Of(TsIcons.Ar).Drawing, TsIcons.Of(TsIcons.Story).Drawing));
+            Assert.AreEqual((TsIcons.View360, TsIcons.TurnModel, TsIcons.Story, TsIcons.Ar),
+                (TsIcons.FunctionOf("compass"), TsIcons.FunctionOf("turn3d"), TsIcons.FunctionOf("storyBook"), TsIcons.FunctionOf("arCube")), "the old drawings load as their function");
+            Assert.AreEqual((TsIcons.Save, "", "", ""), (TsIcons.FunctionOf("heart"), TsIcons.FunctionOf("star"), TsIcons.FunctionOf("no-such-icon"), TsIcons.FunctionOf(null)), "one loader: a symbol or an unknown name is no function");
         }
 
         [Test]
@@ -277,6 +286,141 @@ namespace TileStories.Editor.Tests
             {
                 ThemeController.SetIconColours(null);
                 window.Close();
+            }
+        }
+
+        private const string Q = "\"([\\w-]*)\"";
+        private static readonly Regex[] IconAt =
+        {
+            new(@"\bnew\s+(?:TsIcon|TsIconButton|TsAnimatedIcon)\s*\(\s*" + Q),
+            new(@"\b(?:TsIcon|TsIconButton|TsAnimatedIcon)\s+\w+\s*=\s*new\s*\(\s*" + Q),
+            new(@"(?:\.|\b)(?:Animate|AddTool)\s*\(\s*" + Q),
+            new(@"\bCardIconKeys\s*\.\s*Glyph\s*\(\s*" + Q),
+            new(@"\bShowTag\s*\([^;]*?,\s*" + Q),
+            new(@"\bnew\s+ActionDef\s*\(\s*[^,]+,\s*""[^""]*""\s*,\s*" + Q),
+            new(@"\bnew\s+ItemRef\s*\(\s*[^,]+,\s*" + Q),
+            new(@"\bTsTransport\s*\.\s*Key\s*\(\s*" + Q),
+            new(@"\b(?:AddOption|AddKind)\s*\([^;]*?,\s*" + Q + @"\s*\)"),
+        };
+        private static readonly Regex[] IconSet =
+        {
+            new(@"(?:\b(?:Icon|Glyph|Function|DefaultIcon|OutIcon|WallGlyph|IconKey)|\b\w*(?:[Ii]con|[Gg]lyph|[Mm]ark)\w*\.Key)\s*=(?!=)([^;{},\n]*)"),
+            new(@"\b\w*Icons?\s*=(?!=)\s*(?:new\b[^;]*?\{([^;]*?)\}|([^;{}\n]*))"),
+        };
+        private static readonly Regex IconSwitch = new(@"\b(?:\w*Icon\w*|MarkOf)\s*\([^)]*\)\s*=>\s*[^;]*?\bswitch\b([^;]*);");
+        private static readonly Regex Literal = new(Q);
+        private static readonly Regex CommentOrString = new("(\"(?:[^\"\\\\\\n]|\\\\.)*\")|//[^\\n]*|/\\*.*?\\*/", RegexOptions.Singleline);
+        private static readonly Regex IconUxml = new(@"\b(?:icon|glyph|key)\s*=\s*" + Q);
+        private static readonly string[] Roots = { "Assets/Framework", "Assets/Apps" }, Skipped = { "/Generated/", "/Tests/", "/Editor/", "/TestKit/", "/DevTools/" },
+            ContentPictures = { "Assets/Framework/AppShell/Runtime/Onboarding/Screen/ChooseView.cs", "Assets/Framework/AppShell/Runtime/Onboarding/Screen/ConsentView.cs" };
+        private const string IconsOwner = "Assets/Framework/Services/Runtime/Ui/Components/Icons/";
+        private static readonly Dictionary<string, int> StillByName = new()
+        {
+            ["Assets/Framework/Card/Runtime/Audio/Screen/CardMiniFace.cs"] = 1, ["Assets/Framework/Card/Runtime/Blocks/About/FunFactBlockView.cs"] = 1,
+            ["Assets/Framework/Card/Runtime/Blocks/Community/FeedbackBlockView.cs"] = 3, ["Assets/Framework/Card/Runtime/Blocks/Media/PreviewBlockView.cs"] = 1,
+            ["Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs"] = 1, ["Assets/Framework/Card/Runtime/Blocks/Play/CollectBlockView.cs"] = 1,
+            ["Assets/Framework/Card/Runtime/Elements/PullQuoteElement.cs"] = 1, ["Assets/Framework/Card/Runtime/Sheet/CardActions.cs"] = 2,
+            ["Assets/Framework/Card/Runtime/Sheet/CardShowActions.cs"] = 1, ["Assets/Framework/Card/Runtime/Sheet/Screen/CompactRowView.cs"] = 1,
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs"] = 2,
+            ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryLevels.cs"] = 5, ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryMediaControls.cs"] = 4,
+            ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryPages.cs"] = 2, ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGallerySheet.cs"] = 2,
+            ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV11Page.cs"] = 1, ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs"] = 22,
+        };
+
+        private static IEnumerable<string> IconScope(string project)
+        {
+            foreach (string root in Roots)
+                foreach (string full in Directory.EnumerateFiles(project + root, "*", SearchOption.AllDirectories))
+                {
+                    string p = full.Replace('\\', '/').Substring(project.Length);
+                    if (!(p.EndsWith(".cs") || p.EndsWith(".uxml")) || p.StartsWith(IconsOwner) || Skipped.Any(p.Contains)) continue;
+                    if (p.Contains("/Runtime/") || p.Contains("/Dev/") || p.StartsWith("Assets/Apps/")) yield return p;
+                }
+        }
+
+        [Test]
+        public void NoClientPageNamesADrawing_TheCardAndDemosOnlyShrink()
+        {
+            var byName = new HashSet<string>(UiIcons.All.Keys.Concat(TsIcons.Aliases.Keys).Where(n => !TsIcons.IsFunction(n) && !TsIcons.IsSymbol(n)));
+            string project = Path.GetDirectoryName(Application.dataPath).Replace('\\', '/') + "/";
+            var found = new List<string>();
+            int read = 0;
+            foreach (string p in IconScope(project))
+            {
+                read++;
+                string text = File.ReadAllText(project + p);
+                var at = new HashSet<(string, int)>();
+                string code = text;
+                if (p.EndsWith(".uxml"))
+                    foreach (Match m in IconUxml.Matches(text)) at.Add((m.Groups[1].Value, m.Index));
+                else
+                {
+                    code = CommentOrString.Replace(text, m => m.Groups[1].Success ? m.Value : "");
+                    foreach (var rx in IconAt)
+                        foreach (Match m in rx.Matches(code)) at.Add((m.Groups[1].Value, m.Index));
+                    foreach (var rx in IconSet)
+                        foreach (Match m in rx.Matches(code))
+                        {
+                            var body = m.Groups[1].Success ? m.Groups[1] : m.Groups[2];
+                            foreach (Match s in Literal.Matches(body.Value))
+                                if (!Regex.IsMatch(body.Value.Substring(0, s.Index), @"(?:[=!]=|\+)\s*$") && !Regex.IsMatch(body.Value.Substring(s.Index + s.Length), @"^\s*(?:[=!]=|\+|\])"))
+                                    at.Add((s.Groups[1].Value, body.Index + s.Index));
+                        }
+                    foreach (Match m in IconSwitch.Matches(code))
+                        foreach (Match s in Literal.Matches(m.Groups[1].Value))
+                            if (!Regex.IsMatch(m.Groups[1].Value.Substring(s.Index + s.Length), @"^\s*(?:=>|or\b|and\b|,\s*\w+\s*=>)"))
+                                at.Add((s.Groups[1].Value, m.Groups[1].Index + s.Index));
+                }
+                bool pictures = ContentPictures.Contains(p);
+                var lines = at.Where(h => byName.Contains(h.Item1) || TsIcons.IsSymbol(h.Item1) && !pictures)
+                    .Select(h => (h.Item1, code.Take(h.Item2).Count(c => c == '\n') + 1)).Distinct().ToList();
+                StillByName.TryGetValue(p, out int allowed);
+                if (lines.Count > allowed)
+                    found.Add(p + ": " + string.Join(", ", lines.Select(l => l.Item1 + "@" + l.Item2)) + (allowed > 0 ? " (allowed " + allowed + ")" : ""));
+            }
+            Assert.Greater(read, 800, "precondition: kit_lint §15's files were read");
+            CollectionAssert.IsEmpty(found, "a client page asks the function (TsIcons.<Function>); a line symbol only as onboarding/consent pictures; the Card (U-CL-CARD-2) and demo pages (U-ICONS-DEMO) only shrink");
+        }
+
+        [Serializable]
+        private class ListFile { public List<ItemRef> buttons = new(); }
+
+        [Test]
+        public void AWallsOldDrawingNames_LoadAsTheirFunction_AnUnknownOneIsTheActionsOwn()
+        {
+            var file = JsonUtility.FromJson<ListFile>("{\"buttons\":[{\"action\":\"card\",\"icon\":\"gear\"},{\"action\":\"save\",\"icon\":\"heart\"},{\"action\":\"media\",\"icon\":\"no-such-icon\"},{\"action\":\"guide\",\"icon\":\"sun\"}]}");
+            var shown = ItemListRule.Resolve(file.buttons, LabActionsFixture.Registry(), new ItemListSpec("On tap › Buttons", ActionScope.Place, 5, "button"),
+                LabActionsFixture.Place("paco", "gallery")).Shown;
+            Assert.AreEqual((TsIcons.Settings, TsIcons.Save, "image", "sparkles"), (shown[0].Icon, shown[1].Icon, shown[2].Icon, shown[3].Icon), "gear and heart read as their functions; an unknown name or a symbol (sun): the action's own");
+            Assert.IsTrue(shown.All(s => TsIcons.Resolves(s.Icon)), "every one draws");
+        }
+
+        [Test]
+        public void IconLabels_OffByDefault_TheAuthorsWordElseTheWallsWord_AndTheFileRoundTrips()
+        {
+            var file = new AppIconsSettings { show_labels = true };
+            file.SetLabel(TsIcons.Map, "Planta");
+            file.SetLabel(TsIcons.Save, "");
+            var back = JsonUtility.FromJson<AppIconsSettings>(JsonUtility.ToJson(file));
+            Assert.IsTrue(back.show_labels, "the box survives the file");
+            Assert.AreEqual(("Planta", ""), (back.LabelOf(TsIcons.Map), back.LabelOf(TsIcons.Save)), "a word per function; empty = none");
+            Assert.IsFalse(new AppIconsSettings().show_labels, "off by default");
+            try
+            {
+                ThemeController.SetIconLabels(false, back.Labels());
+                Assert.AreEqual("", ThemeController.IconLabel(TsIcons.Map), "box off: no label");
+                ThemeController.SetIconLabels(true, back.Labels());
+                Assert.AreEqual("Planta", ThemeController.IconLabel(TsIcons.Map), "the author's word");
+                var plain = new TsIconButton(TsIcons.Map);
+                Assert.AreEqual("Planta", plain.LabelShown, "a kit button shows it");
+                var own = new TsIconButton(TsIcons.Map) { Named = true, Label = "Mapa" };
+                Assert.AreEqual("Mapa", own.LabelShown, "a button's own label wins");
+                ThemeController.SetIconLabels(false, null);
+                Assert.AreEqual("", new TsIconButton(TsIcons.Map).LabelShown, "the box off: no label");
+            }
+            finally
+            {
+                ThemeController.SetIconLabels(false, null);
             }
         }
 

@@ -253,6 +253,7 @@ Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (1
 | --ts-commands-well · -disc · -play · -row2 · -cta · -gap | 48 · 38 · 44 · 44 · 42 · 8 px; sem divisória; altura total 132 | linhas de comando |
 | --ts-topbar-fade-tail | 20 px | barra de topo: a faixa tem a altura do conteúdo (linha ou título grande) mais esta cauda do esvanecer (KIT-FIX) |
 | cauda com filtros (`--ts-cmp-topbar-filters-tail`) | 12 px | barra de topo com filtros dentro (U-KIT-TOPBAR; opção A escolhida 23 Dez): a faixa vai até ao pé dos filtros mais esta cauda do esvanecer |
+| --ts-icon-stroke | 1,5 Premium · 2 Playful | traço base dos ícones (U-ICONS-2: Premium B 1,5, era 2; a barra de navegação usa este traço, P10) |
 | --ts-icon-stroke-bold | 2,6 | ícone escolhido ou ligado: o mesmo desenho em negrito (U-ICONS-1; o disco leve volta ao normal) |
 | --ts-disc-s · -m · -l | 36 · 44 · 56 | discos |
 | --ts-disc-point | 16 px | ponto da linha do tempo por escolher (E18; o escolhido é --ts-subrow-dot-chosen; maquetas sub-row e filtros: metade do escolhido) |

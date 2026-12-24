@@ -197,6 +197,14 @@ namespace TileStories.Services
 
         public static string Strong(string words) => "<b>" + words + "</b>";
 
+        public const string LinkToken = "--ts-link-line";
+
+        public static string LinkInk(VisualElement at) =>
+            at != null && ThemeController.TryResolverFor(at, out var theme) && theme.TryColour(LinkToken, out var ink) ? ColorUtility.ToHtmlStringRGBA(ink) : null;
+
+        public static string LinkMarkup(VisualElement at, string words) =>
+            (LinkInk(at) is string ink ? "<u color=#" + ink + ">" : "<u>") + words + "</u>";
+
         private void ShowDot()
         {
             if (_wallDot) Show();

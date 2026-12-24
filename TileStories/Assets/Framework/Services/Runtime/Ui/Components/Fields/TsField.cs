@@ -44,6 +44,7 @@ namespace TileStories.Services
         public TsField(string kind, string placeholder = "")
         {
             AddToClassList(Block + "-group");
+            AddToClassList(TsIconButton.NoIconLabelsClass);
             _box.AddToClassList(Block);
             _box.Add(TsParts.Frame());
             TsParts.Volume(_box);

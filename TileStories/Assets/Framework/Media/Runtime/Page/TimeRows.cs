@@ -1,3 +1,6 @@
+// The time kinds' rows (md-03, 04): KindCommandsRule's ids as keys.
+// A video or audio: speed pill · -10 · play/pause (accent disc) · +10 · CC or Words (MD-288).
+// Keys is pure (TimeRowsTests); Build makes the buttons and hands each tap back by its id.
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
@@ -6,13 +9,8 @@ using TileStories.Services;
 
 namespace TileStories.Media
 {
-    // The kind rows of the time kinds (md-03, 04): KindCommandsRule's ids as the screen's keys.
-    // A video or an audio: 1x (a pill; gone with the Speeds kit field Off) · -10 · play/pause (the accent disc) · +10 · CC on a video
-    // with captions, Words on an audio with a transcript (MD-288; a pill with a check while on). Keys is pure (TimeRowsTests); Build makes
-    // the buttons in a row and hands each tap back by its id. The animation's row is AnimationOverlay's.
     public static class TimeRows
     {
-        // One key of the row: its command id, its icon ("" none), its words ("" none), a pill (words) or a disc (icon), the row's main
         public readonly struct Key
         {
             public readonly string Id;
@@ -31,7 +29,6 @@ namespace TileStories.Media
             }
         }
 
-        // The keys of a video or audio record in order; `speeds` = the kit's item.speeds (off = no 1x); `speed` = the speed now
         public static List<Key> Keys(MediaRecord record, string speeds, float speed)
         {
             var keys = new List<Key>();
@@ -44,9 +41,9 @@ namespace TileStories.Media
                     case KindCommandsRule.Speed:
                         if (AudioSpeedRule.OffersChoice(speeds)) keys.Add(new Key(command.Id, "", AudioSpeedRule.Label(speed), true, false));
                         break;
-                    case KindCommandsRule.Back10: keys.Add(new Key(command.Id, "back10", "", false, false)); break;
-                    case KindCommandsRule.Play: keys.Add(new Key(command.Id, "play", "", false, true)); break;
-                    case KindCommandsRule.Forward10: keys.Add(new Key(command.Id, "fwd10", "", false, false)); break;
+                    case KindCommandsRule.Back10: keys.Add(new Key(command.Id, TsIcons.Back10, "", false, false)); break;
+                    case KindCommandsRule.Play: keys.Add(new Key(command.Id, TsIcons.Play, "", false, true)); break;
+                    case KindCommandsRule.Forward10: keys.Add(new Key(command.Id, TsIcons.Fwd10, "", false, false)); break;
                     case KindCommandsRule.Captions: keys.Add(new Key(command.Id, "", AppWords.Get("md_cc"), true, false)); break;
                     case KindCommandsRule.Words: keys.Add(new Key(command.Id, "", AppWords.Get("md_words"), true, false)); break;
                 }
@@ -54,7 +51,6 @@ namespace TileStories.Media
             return keys;
         }
 
-        // The keys' buttons in `row` (cleared first), each tap handed back by id; the returned map finds a key's button by id
         public static Dictionary<string, VisualElement> Build(VisualElement row, IReadOnlyList<Key> keys, Action<string> tapped)
         {
             row.Clear();
@@ -65,7 +61,6 @@ namespace TileStories.Media
                 VisualElement button;
                 if (key.Pill)
                 {
-                    // - md-03/04: 1x an outlined pill; CC / Words glass while off (ShowOn)
                     var pill = new TsButton(key.Words, id == KindCommandsRule.Speed ? "outline" : "glass", "s", () => tapped?.Invoke(id)) { name = "key-" + id };
                     if (key.Icon != "") pill.Icon = key.Icon;
                     button = pill;
@@ -78,7 +73,6 @@ namespace TileStories.Media
                     button = disc;
                 }
                 button.AddToClassList(MediaItemPage.Block + "__key");
-                // - a tapped key never keeps the focus ring (md-03: the play disc stays plain after a tap)
                 button.focusable = false;
                 if (key.Main) button.AddToClassList(MediaItemPage.Block + "__key--main");
                 row.Add(button);
@@ -87,7 +81,6 @@ namespace TileStories.Media
             return made;
         }
 
-        // A pill's on state (CC, Words: the kit's Checked form, MD-594/607; 1x: never)
         public static void ShowOn(VisualElement button, bool on)
         {
             if (!(button is TsButton pill)) return;

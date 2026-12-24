@@ -30,7 +30,7 @@ namespace TileStories.Services
             ArLost = "ar_lost", Scale = "scale", Move = "move", Reset = "reset", Undo = "undo",
             Check = "check", Up = "up", Down = "down", Forward = "forward", More = "more", Add = "add", Mic = "mic", Trash = "trash",
             Lock = "lock", Spark = "spark", Sparkles = "sparkles", Pause = "pause", Stop = "stop", Prev = "prev", Next = "next",
-            Back10 = "back10", Fwd10 = "fwd10", Compare = "compare", Arrow = "arrow", CameraOff = "camera_off";
+            Back10 = "back10", Fwd10 = "fwd10", Compare = "compare", Arrow = "arrow", CameraOff = "camera_off", Camera = "camera", TurnModel = "turn_model", Style = "style";
 
         public const string MediaFamily = "media", ArFamily = "ar", Guides = "guides", AboutFamily = "about", Stories = "stories", Cta = "cta",
             PlayFamily = "play", Nav = "nav", VisitFamily = "visit", CommunityFamily = "community", MoodFamily = "mood", App = "app", Meta = "meta";
@@ -58,7 +58,7 @@ namespace TileStories.Services
             F(Cc, "cc", MediaFamily, "Captions", IconPair.Toggle),
             F(Video, "video", MediaFamily, "Video"),
             F(About, "info", AboutFamily, "About"),
-            F(Story, "storyBook", Stories, "Story", playful: "storyBookStars"),
+            F(Story, "storyBookStars", Stories, "Story"),
             F(Guide, "guideStar", Cta, "Guide"),
             F(Listen, "headphones", Guides, "Listen"),
             F(Games, "knight", PlayFamily, "Games"),
@@ -79,7 +79,7 @@ namespace TileStories.Services
             F(Share, "share", CommunityFamily, "Share"),
             F(Download, "download", App, "Download"),
             F(Cloud, "cloud", App, "Cloud content"),
-            F(Ar, "arCube", ArFamily, "AR"),
+            F(Ar, "arLetters", ArFamily, "AR"),
             F(You, "user", App, "You"),
             F(Settings, "gear", App, "Settings"),
             F(Language, "language", App, "Language"),
@@ -96,10 +96,10 @@ namespace TileStories.Services
             F(ArLimited, "arLimited", ArFamily, "AR limited", mood: MoodWarn),
             F(ArRelocalising, "arRelocal", ArFamily, "AR finding the wall again"),
             F(ArLost, "arLost", ArFamily, "AR lost", mood: MoodError),
-            F(Scale, "scale", ArFamily, "Scale", proposed: true),
-            F(Move, "move", ArFamily, "Move", proposed: true),
+            F(Scale, "scale", ArFamily, "Scale"),
+            F(Move, "move", ArFamily, "Move"),
             F(Reset, "again", ArFamily, "Reset"),
-            F(Undo, "undo", Nav, "Undo", proposed: true),
+            F(Undo, "undo", Nav, "Undo"),
             F(Check, "check", Nav, "Done"),
             F(Up, "up", Nav, "Up"),
             F(Down, "down", Nav, "Down"),
@@ -120,6 +120,9 @@ namespace TileStories.Services
             F(Compare, "compare", MediaFamily, "Compare"),
             F(Arrow, "arrow", Nav, "This way"),
             F(CameraOff, "cameraOff", App, "Camera off"),
+            F(Camera, "camera", App, "Camera"),
+            F(TurnModel, "turn3d", MediaFamily, "Turn the model"),
+            F(Style, "sparkle", MediaFamily, "Style"),
         };
 
         public static readonly IReadOnlyDictionary<string, string> Aliases = new Dictionary<string, string>
@@ -127,13 +130,15 @@ namespace TileStories.Services
             ["onWall"] = OnTheWall, ["toScreen"] = ToScreen, ["expand"] = FullScreen, ["model3d"] = Model3d, ["panorama"] = View360,
             ["eye"] = SeeThrough, ["turnPhone"] = TurnPhone, ["tour"] = GuidedTour, ["image"] = Media, ["headphones"] = Listen,
             ["user"] = You, ["gear"] = Settings, ["heart"] = Save, ["sliders"] = Filter, ["sort"] = Order, ["chev"] = Forward, ["pin"] = Visit,
-            ["die"] = Games, ["people"] = Community, ["cameraOff"] = CameraOff, ["scan"] = ArSearching,
+            ["die"] = Games, ["people"] = Community, ["cameraOff"] = CameraOff, ["scan"] = ArSearching, ["compass"] = View360,
+            ["turn3d"] = TurnModel, ["storyBook"] = Story, ["arCube"] = Ar,
         };
 
         public static readonly IReadOnlyList<string> Symbols = new[]
         {
-            "access", "anchor", "azulejo", "bookOpen", "bridge", "camera", "church", "clock", "crack", "crown", "flag", "gone", "home",
-            "key", "landmark", "music", "question", "route", "ruins", "ship", "star", "sun", "ticket", "tilde", "tower", "tree", "water",
+            "access", "anchor", "azulejo", "bookOpen", "bridge", "church", "clock", "crack", "crown", "expert", "flag", "gone", "home",
+            "key", "landmark", "list", "music", "question", "route", "ruins", "ship", "sparkle", "star", "sun", "ticket", "tilde", "tower",
+            "tree", "water",
         };
 
         private static readonly Dictionary<string, IconFunction> ById = All.ToDictionary(f => f.Id);

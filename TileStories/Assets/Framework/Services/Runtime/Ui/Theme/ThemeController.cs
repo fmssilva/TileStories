@@ -32,6 +32,9 @@ namespace TileStories.Services
         public static event System.Action IconColourChanged;
         private static readonly Dictionary<string, bool> IconColours = new();
         private static Dictionary<string, bool> _iconDefaults;
+        public static event System.Action IconLabelsChanged;
+        private static readonly Dictionary<string, string> IconLabels = new();
+        public static bool IconLabelsOn { get; private set; }
 
         private static readonly List<VisualElement> Marked = new();
         public const string AppClass = "ts-app";
@@ -146,6 +149,27 @@ namespace TileStories.Services
             IconColours.Clear();
             foreach (var kv in now) IconColours[kv.Key] = kv.Value;
             IconColourChanged?.Invoke();
+        }
+
+        public const string IconWordPrefix = "ic_";
+
+        public static string IconLabel(string function)
+        {
+            string id = TsIcons.FunctionOf(function);
+            if (!IconLabelsOn || id == "") return "";
+            if (IconLabels.TryGetValue(id, out string own)) return own;
+            return AppWords.Table.Has(IconWordPrefix + id) ? AppWords.Get(IconWordPrefix + id) : "";
+        }
+
+        public static void SetIconLabels(bool on, IEnumerable<KeyValuePair<string, string>> byFunction)
+        {
+            var now = (byFunction ?? Enumerable.Empty<KeyValuePair<string, string>>()).Where(kv => !string.IsNullOrEmpty(kv.Value))
+                .GroupBy(kv => TsIcons.FunctionOf(kv.Key)).Where(g => g.Key != "").ToDictionary(g => g.Key, g => g.Last().Value);
+            if (on == IconLabelsOn && now.Count == IconLabels.Count && now.All(kv => IconLabels.TryGetValue(kv.Key, out string v) && v == kv.Value)) return;
+            IconLabelsOn = on;
+            IconLabels.Clear();
+            foreach (var kv in now) IconLabels[kv.Key] = kv.Value;
+            IconLabelsChanged?.Invoke();
         }
 
         public static void SetMode(string mode)
@@ -290,6 +314,9 @@ namespace TileStories.Services
             IconColours.Clear();
             _iconDefaults = null;
             IconColourChanged = null;
+            IconLabels.Clear();
+            IconLabelsOn = false;
+            IconLabelsChanged = null;
             FormatChanged = null;
             ModeChanged = null;
             MotionChanged = null;

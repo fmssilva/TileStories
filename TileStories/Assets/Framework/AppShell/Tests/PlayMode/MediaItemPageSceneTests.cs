@@ -740,6 +740,43 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_IconClients([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair,
+            [Values("colour", "line", "labels")] string icons)
+        {
+            var parts = pair.Split('_');
+            if (icons == "labels" && pair != "playful_light") Assert.Ignore("labels on: one look");
+            Look(parts[0], parts[1]);
+            AppDesignHost.ApplyIcons(new AppIconsSettings
+            {
+                color = new List<ScopeCell> { new ScopeCell("theme:" + parts[0], icons == "line" ? AppIconsSettings.Line : AppIconsSettings.Colour) },
+                show_labels = icons == "labels",
+            });
+            _folder = "U-ICONS-2";
+            _suffix = "_" + pair + "_" + icons;
+            try
+            {
+                using (new CardTestInput.FixedGameViewSize(390, 844))
+                {
+                    yield return null;
+                    yield return Open("m_procession", true);
+                    yield return Print("md-09");
+                    Media.Close();
+                    AppScreens.Router.ClosePath();
+                    yield return Open("m_procession", false);
+                    yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("slot-full")));
+                    yield return Print("md-23");
+                    Media.Close();
+                }
+            }
+            finally
+            {
+                AppDesignHost.ApplyIcons(null);
+                _folder = Folder;
+                _suffix = "";
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Tablet()
         {
             Look("premium", "light");

@@ -4308,7 +4308,7 @@ MonoBehaviour:
       note: 
     - name: --ts-icon-stroke
       value:
-        value: 2
+        value: 1.5
         unit: 0
       role: 
       state: 0

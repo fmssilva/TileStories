@@ -2561,7 +2561,7 @@
     --ts-pill-radius: 24px;
     --ts-system-edge: 4px;
     --ts-chip-radius: 18px;
-    --ts-icon-stroke: 2px;
+    --ts-icon-stroke: 1.5px;
     --ts-chrome-disc: 36px;
     --ts-chip-height: 36px;
     --ts-pill-min-width: 96px;

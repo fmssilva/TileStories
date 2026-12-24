@@ -1,3 +1,6 @@
+// The guide's options: the sheet the strip's Up opens (WP-125).
+// A low TsSheet stacked over the card: minimise, the step's words, the time bar, speed chips, prev, -10 s, pause, +10 s, next, Stop,
+// the questions and the Ask field with its mic; the keyboard lifts it (WP-133). Passive: Tick reads the tour host.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,13 +11,6 @@ using TileStories.Services;
 
 namespace TileStories.Guide
 {
-    // The guide's options: the sheet the card's guide strip's Up opens (WP-125, WP7 screen 14).
-    // On TsSheet, stacked over the card (the App tab's --ts-glass-stack, ST-88), low, no grabber, no head: the minimise chevron tucked in its top-right corner, the step's
-    // words from its top (the sentence being said), the time bar of the line (TsProgress), the controls -- speed (TsChip, 0.5x-2x: GV-04),
-    // previous, -10 s, pause (the same as the capsule), +10 s, next, Stop ("Stop the visit?") -- the questions to ask (TsChip suggestions,
-    // when the place offers any) and the Ask field with its mic (AR-12: until the Ask lands, asking opens the guide's panel). No "Azu ·
-    // stop n of m", no Aa, no resize, no drawing of Azu. While the visitor types, the phone's keyboard lifts the sheet so the field stays in
-    // view (WP-133: TouchScreenKeyboard.area, in the panel's points). Passive: Tick reads the tour host; no tour state here.
     public sealed class GuideOptionsSheet : TsSheet
     {
         public new const string Block = "guide-options";
@@ -37,9 +33,8 @@ namespace TileStories.Guide
             GrabberOff = true;
             Stacked = true;
             Surface.AddToClassList(Block + "__surface");
-            // - WP-125: no head (title, line, its close): the chevron in the corner minimises
             HeadOff = true;
-            Down = new TsIconButton("down", "glass", "s", () => Minimised?.Invoke()) { name = DownName, tooltip = AppWords.Get("dock_small") };
+            Down = new TsIconButton(TsIcons.Minimise, "glass", "s", () => Minimised?.Invoke()) { name = DownName, tooltip = AppWords.Get("dock_small") };
             Down.AddToClassList(Block + "__down");
             Surface.Add(Down);
 
@@ -47,7 +42,6 @@ namespace TileStories.Guide
             Words.AddToClassList(Block + "__words");
             Add(Words);
 
-            // - the tour's time: the kit's bar with its two clocks (GUIDE-10)
             TimeBar = new TsProgress("bar", 0f) { name = "guide-options-bar" };
             TimeBar.AddToClassList(Block + "__time");
             TimeBar.Clocks("", "");
@@ -55,12 +49,12 @@ namespace TileStories.Guide
 
             var controls = TsTransport.Row("guide-options-controls");
             Speed = new TsChip("1x", "filter", false, NextSpeed) { name = SpeedName };
-            PrevButton = TsTransport.Key("prev", () => Runner?.Previous(), name: PrevName, tooltip: AppWords.Get("dock_seek"));
-            BackButton = TsTransport.Key("back10", () => Runner?.SeekBy(-TourRunner.SeekS), name: BackName, tooltip: AppWords.Get("dock_back10"));
-            PauseButton = TsTransport.Key("pause", () => Runner?.TogglePause(), name: PauseName);
-            FwdButton = TsTransport.Key("fwd10", () => Runner?.SeekBy(TourRunner.SeekS), name: FwdName, tooltip: AppWords.Get("dock_fwd10"));
-            NextButton = TsTransport.Key("next", () => Runner?.Next(), name: NextName, tooltip: AppWords.Get("dock_seek"));
-            StopButton = TsTransport.Key("stop", () => StopTapped?.Invoke(MiniRule.CloseAsks(true, _settings()?.stop_undo)), name: StopName, tooltip: AppWords.Get("guide_stop_ask"));
+            PrevButton = TsTransport.Key(TsIcons.Prev, () => Runner?.Previous(), name: PrevName, tooltip: AppWords.Get("dock_seek"));
+            BackButton = TsTransport.Key(TsIcons.Back10, () => Runner?.SeekBy(-TourRunner.SeekS), name: BackName, tooltip: AppWords.Get("dock_back10"));
+            PauseButton = TsTransport.Key(TsIcons.Pause, () => Runner?.TogglePause(), name: PauseName);
+            FwdButton = TsTransport.Key(TsIcons.Fwd10, () => Runner?.SeekBy(TourRunner.SeekS), name: FwdName, tooltip: AppWords.Get("dock_fwd10"));
+            NextButton = TsTransport.Key(TsIcons.Next, () => Runner?.Next(), name: NextName, tooltip: AppWords.Get("dock_seek"));
+            StopButton = TsTransport.Key(TsIcons.Stop, () => StopTapped?.Invoke(MiniRule.CloseAsks(true, _settings()?.stop_undo)), name: StopName, tooltip: AppWords.Get("guide_stop_ask"));
             foreach (var c in new VisualElement[] { Speed, PrevButton, BackButton, PauseButton, FwdButton, NextButton, StopButton }) controls.Add(c);
             Add(controls);
 
@@ -77,28 +71,22 @@ namespace TileStories.Guide
                 if (e.keyCode != KeyCode.Return && e.keyCode != KeyCode.KeypadEnter) return;
                 Send(Ask.Value);
             });
-            Mic = new TsIconButton("mic", "glass", "m", () => Send(Ask.Value)) { name = MicName, tooltip = AppWords.Get("dock_voice") };
+            Mic = new TsIconButton(TsIcons.Mic, "glass", "m", () => Send(Ask.Value)) { name = MicName, tooltip = AppWords.Get("dock_voice") };
             ask.Add(Ask);
             ask.Add(Mic);
             Add(ask);
         }
 
-        // The phone's keyboard height in the panel's points while it is open (0: closed); a test sets its own
         public static Func<VisualElement, float> KeyboardHeight { get; set; } = DeviceKeyboardHeight;
 
-        // Back to the device's own keyboard reading (StaticState.ResetAll)
         public static void ResetStaticState() => KeyboardHeight = DeviceKeyboardHeight;
 
-        // The questions this place offers to ask (none: the row hides)
         public Func<IReadOnlyList<string>> Questions { get; set; } = () => Array.Empty<string>();
 
-        // The chevron: back to the strip
         public event Action Minimised;
 
-        // Stop: true = ask first ("Stop the visit?"), false = stop at once
         public event Action<bool> StopTapped;
 
-        // A question asked (a chip, the field's Enter, the mic): the words
         public event Action<string> Asked;
 
         public TsIconButton Down { get; }
@@ -114,13 +102,11 @@ namespace TileStories.Guide
         public ScrollView QuestionsRow => _questions;
         public TsField Ask { get; }
         public TsIconButton Mic { get; }
-        // How far the keyboard lifts the sheet now (panel points)
         public float Lift { get; private set; }
 
         private TourRunner Runner => _host()?.Runner;
         private GuideVoicePlayer Player => _host()?.Voice?.Player;
 
-        // Follow the tour: the words, the time, the speed, paused or not, the questions, the keyboard
         public void Tick()
         {
             var runner = Runner;
@@ -128,7 +114,7 @@ namespace TileStories.Guide
             var words = _host().Caption?.Words.ToList();
             Words.Words = GuideMiniRule.Sentence(words, Math.Max(0, runner.Word));
             bool paused = runner.Phase == TourPhase.Paused;
-            PauseButton.Icon = paused ? "play" : "pause";
+            PauseButton.Icon = paused ? TsIcons.Play : TsIcons.Pause;
             PauseButton.tooltip = AppWords.Get(paused ? "gcap_resume" : "gcap_pause");
             var player = Player;
             double length = player?.Length ?? 0, elapsed = player?.Elapsed ?? 0;
@@ -143,10 +129,8 @@ namespace TileStories.Guide
             Surface.style.bottom = Lift;
         }
 
-        // "1x", "1.5x" (the chip's words)
         public static string SpeedWords(float speed) => speed.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture) + "x";
 
-        // m:ss
         public static string Clock(double seconds)
         {
             int s = Mathf.Max(0, Mathf.RoundToInt((float)seconds));
@@ -184,7 +168,6 @@ namespace TileStories.Guide
             _questions.style.display = list.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        // The device's keyboard (TouchScreenKeyboard.area, screen pixels from the top) in the panel's points
         private static float DeviceKeyboardHeight(VisualElement e)
         {
             if (!TouchScreenKeyboard.visible || e?.panel == null) return 0f;

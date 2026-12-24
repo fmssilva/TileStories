@@ -1,3 +1,5 @@
+// The App tab's button states on real parts in four looks.
+// The icon button, the Button, the Sub-row and the main bar's lit ✦; an icon label drops whole when it has no room.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +12,6 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // The App tab's button states on real parts in the four looks: the icon button, the Button, the Sub-row and the main bar's lit ✦.
     [Category("Services")]
     public class ButtonStatesSceneTests
     {
@@ -153,6 +154,36 @@ namespace TileStories.Tests
                 Assert.AreNotEqual(LineMark.None, TsSurface.MarkOf(chosen.HiFace) & LineMark.Cta, $"{l}: chosen: still lit");
                 Assert.IsTrue(chosen.Hi.ClassListContains(TsIconButton.Block + "--strong"), $"{l}: chosen: the strong state");
                 Assert.AreEqual(SurfaceTone.Chosen, TsSurface.ToneOf(chosen.HiFace), $"{l}: chosen: the chosen tone");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator AnIconLabel_ThatDoesNotFit_DropsWhole_NeverOverlapsANeighbour()
+        {
+            var labels = new Dictionary<string, string> { [TsIcons.Animate] = "Animate the model", [TsIcons.Compose] = "Compose it", [TsIcons.OnTheWall] = "On the wall" };
+            var narrow = new VisualElement { style = { flexDirection = FlexDirection.Row, width = 132f } };
+            var tight = new[] { TsIcons.Animate, TsIcons.Compose, TsIcons.OnTheWall }.Select(f => new TsIconButton(f)).ToArray();
+            foreach (var b in tight) narrow.Add(b);
+            var wide = new VisualElement { style = { flexDirection = FlexDirection.Row, width = PageWidthPx, justifyContent = Justify.SpaceAround } };
+            var roomy = new TsIconButton(TsIcons.Map);
+            wide.Add(roomy);
+            _looks[0].Root.Add(narrow);
+            _looks[0].Root.Add(wide);
+            try
+            {
+                ThemeController.SetIconLabels(true, labels);
+                for (int f = 0; f < 12; f++) yield return null;
+                Assert.IsTrue(roomy.LabelShown != "" && roomy.LabelFits, "precondition: a label with room shows");
+                Assert.IsFalse(tight[0].LabelFits, "«Animate the model» has no room in a 44 pt slot: it drops whole");
+                var shown = tight.Where(b => b.LabelFits).Select(b => b.Q<TsText>(className: TsIconButton.Block + "__label").worldBound).ToList();
+                for (int a = 0; a < shown.Count; a++)
+                    for (int b = a + 1; b < shown.Count; b++)
+                        Assert.IsFalse(shown[a].Overlaps(shown[b]), "two shown labels never overlap");
+                Assert.IsTrue(shown.All(r => r.xMin >= narrow.worldBound.xMin - 0.5f && r.xMax <= narrow.worldBound.xMax + 0.5f), "a shown label stays inside its row");
+            }
+            finally
+            {
+                ThemeController.SetIconLabels(false, null);
             }
         }
 

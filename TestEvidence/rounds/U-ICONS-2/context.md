@@ -1,10 +1,10 @@
 # Context: U-ICONS-2 (generated: `python tools/ctx.py --round U-ICONS-2`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Editor/Design": "e0ad8ca417d9", "card:code:TileStories/Assets/Framework/Services/Runtime/Data": "6d0211bb5c68", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "5179c17853d3", "card:kit parts": "9254b2628901", "pack": "07c8c1a0d5d7", "proj_guides/__AI_worker.md#all": "cc95a979cae7", "proj_guides/domains/app-tab/_app-tab.md#all": "805f0791cac4"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Editor/Design": "e0ad8ca417d9", "card:code:TileStories/Assets/Framework/Services/Runtime/Data": "6d0211bb5c68", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui": "5179c17853d3", "card:kit parts": "9254b2628901", "pack": "ed77a2e6abb5", "proj_guides/__AI_worker.md#all": "cc95a979cae7", "proj_guides/domains/app-tab/_app-tab.md#all": "805f0791cac4"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: none named with a section.
 - Owners named: 2; names that resolve to nothing: 0.
-- Bytes per card: L0 4557, rules 1771, L1 AppShell 3449, L1 Guide 4097, L1 Find 1739, L1 Wall 6473, L1 Media 4345, L1 PoiEditor 3706, kit 4055, app-tab rules 8110, code:Framework/Services/Runtime/Ui 1663, code:Framework/Services/Runtime/Data 782, code:Framework/Services/Editor/Design 999, kit parts 434, kit parts in Paths 2842, test fixtures 2117
+- Bytes per card: L0 4557, rules 1771, L1 AppShell 3449, L1 Guide 4106, L1 Find 1757, L1 Wall 6473, L1 Media 4354, L1 PoiEditor 3706, kit 4055, app-tab rules 8110, code:Framework/Services/Runtime/Ui 1663, code:Framework/Services/Runtime/Data 782, code:Framework/Services/Editor/Design 999, kit parts 434, kit parts in Paths 2844, test fixtures 2117
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -154,7 +154,7 @@ the guide (_6.10_Guide_Kit; born in M1 with one tour step): the tour, its voice 
 - 2 The guide [Guide, Services]
 
 ## kit parts its code uses (`kit:<Part>`)
-- TsAvatarButton, TsBadge, TsBubble, TsChip, TsComet, TsDemoHand, TsField, TsGrabber, TsIconButton, TsListRow, TsMini, TsPanel, TsProgress, TsReadAlong, TsSheet, TsShowFrame, TsTap, TsText, TsTransport, TsVoiceRecorder, TsVoiceWave
+- TsAvatarButton, TsBadge, TsBubble, TsChip, TsComet, TsDemoHand, TsField, TsGrabber, TsIconButton, TsIcons, TsListRow, TsMini, TsPanel, TsProgress, TsReadAlong, TsSheet, TsShowFrame, TsTap, TsText, TsTransport, TsVoiceRecorder, TsVoiceWave
 
 # L1 Find (`Framework/Find`; asm Find L7 -> Wall, Data, Services, Services.Ui)
 
@@ -183,7 +183,7 @@ the one finder: the search index, query state, filter, results and the minimap
 - 6 Your visit [Find, Services]
 
 ## kit parts its code uses (`kit:<Part>`)
-- TsField, TsIcon, TsIconButton, TsListRow, TsProgress, TsSegmented, TsSurface, TsTap
+- TsField, TsIcon, TsIconButton, TsIcons, TsListRow, TsPanel, TsProgress, TsSegmented, TsSurface, TsTap
 
 # L1 Wall (`Framework/Wall`; asm Wall L4 -> Data, Services, Services.Ui, Immersal.Core)
 
@@ -291,7 +291,7 @@ the media of a place and of the wall: the record (picture, video, audio, 3D, 360
 - 5 Media (remembered on their screen) [Media]
 
 ## kit parts its code uses (`kit:<Part>`)
-- PageView, SubRowView, TsBadge, TsButton, TsChevron, TsChip, TsCommandRows, TsCompare, TsDemoArc, TsDemoRing, TsDots, TsEmptyState, TsField, TsFilterPanel, TsGrabber, TsIcon, TsIconButton, TsIllustration, TsItemBar, TsListRow, TsMediaFrame, TsMediaGrid, TsMediaTile, TsMiniPlan, TsPanel, TsPanelBar, TsPictureLink, TsPointLayer, TsPointMarker, TsProgress, TsReadAlong, TsScroll, TsScrollPage, TsSegmented, TsSheet, TsShowFrame, TsSlider, TsStatusDot, TsTap, TsText, TsTimeline, TsTopBar, TsTransport, TsVeil, TsVoiceWave
+- PageView, SubRowView, TsBadge, TsButton, TsChevron, TsChip, TsCommandRows, TsCompare, TsDemoArc, TsDemoRing, TsDots, TsEmptyState, TsField, TsFilterPanel, TsGrabber, TsIcon, TsIconButton, TsIcons, TsIllustration, TsItemBar, TsListRow, TsMediaFrame, TsMediaGrid, TsMediaTile, TsMiniPlan, TsPanel, TsPanelBar, TsPictureLink, TsPointLayer, TsPointMarker, TsProgress, TsReadAlong, TsScroll, TsScrollPage, TsSegmented, TsSheet, TsShowFrame, TsSlider, TsStatusDot, TsTap, TsText, TsTimeline, TsTopBar, TsTransport, TsVeil, TsVoiceWave
 
 # L1 PoiEditor (`Framework/PoiEditor`; asm Editor -> Wall, Card, WallTime, Media, Geo, Guide, Feedback, Find, Data, Services.Ui, Services, LookKit, AppShell, DevTools)
 
@@ -500,7 +500,7 @@ the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
 
 # L2 design: kit parts the Paths files use (88, most used first; reuse them, never copy)
 
-- TsIconButton, TsText, TsDivider, TsButton, TsSurface, TsTopBar, TsChevron, TsNavBar, TsSheet, TsNotice, TsPanel, TsField, SubRowView, TsVolume, TsReadAlong, EdgeIndicatorView, TsHalo, TsListRow, TsAvatarButton, TsTimeline, TsPointMarker, TsProgress, TsShowFrame, TsCommandRows (+64 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIconButton, TsText, TsDivider, TsButton, TsSurface, TsTopBar, TsChevron, TsNavBar, TsSheet, TsPanel, TsNotice, TsField, SubRowView, TsVolume, TsListRow, TsReadAlong, EdgeIndicatorView, TsHalo, TsAvatarButton, TsTimeline, TsPointMarker, TsShowFrame, TsCommandRows, TsMediaFrame (+64 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
 - The Icon button: the kit's disc in a 48 pt target.
 - options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
@@ -546,4 +546,4 @@ the POI Editor's App > 1.2 Design system and 1.3.1 Actions drawers
 - LabSpotExpected.cs (Wall/Tests/EditMode) -- GENERATED by _compile_check/export_lab_spot.js: what the Lab's own tapSpotSolve answers on fixed scenes (a 390 x 844; members: Scenes
 - LabWallFixture.cs (Wall/Tests/EditMode) -- The Lab's own wall, as its Node tests read it (test13e reads src/world/places.js and src/world/zones.js; test11w,; members: Plane, Units, Places, Finds, Find, Section, T, Look
 
-- Total 52349 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 28578, nothing cut; biggest cards: app-tab rules 8110, L1 Wall 6473, L0 4557
+- Total 52387 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 28616, nothing cut; biggest cards: app-tab rules 8110, L1 Wall 6473, L0 4557

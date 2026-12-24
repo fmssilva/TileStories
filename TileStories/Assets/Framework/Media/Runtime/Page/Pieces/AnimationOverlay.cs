@@ -1,3 +1,6 @@
+// An animation playing in place over the item's picture (md-08).
+// The base picture stays; the overlay keeps the animation's time (mute, MD-506/527), loops by AnimationViewRule.Loops,
+// ends a one-shot on Again (the reset icon); its row: play/pause, the progress, Style.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -6,9 +9,6 @@ using TileStories.Services;
 
 namespace TileStories.Media
 {
-    // An animation playing in place over the item's picture (md-08; MD-559, 116, 139, 140, 153): its clock, its row, «Again».
-    // The base picture stays; the overlay keeps the animation's time (mute: never a player of the playback, MD-506, 527), loops by the
-    // record or the look (AnimationViewRule.Loops) and ends a one-shot on «Again». Its kind row: play/pause · the progress (a slider the
     public sealed class AnimationOverlay
     {
         public const string Block = "md-anim";
@@ -35,7 +35,7 @@ namespace TileStories.Media
         {
             Layer = new VisualElement { name = "animation", pickingMode = PickingMode.Ignore };
             Layer.AddToClassList(Block);
-            Again = new TsIconButton("again", "main", "l", () => { Seek(0f); Play(); }) { name = "again", Named = true, Label = AppWords.Get("md_again") };
+            Again = new TsIconButton(TsIcons.Reset, "main", "l", () => { Seek(0f); Play(); }) { name = "again", Named = true, Label = AppWords.Get("md_again") };
             Again.AddToClassList(Block + "__again");
             Again.style.display = DisplayStyle.None;
             Layer.Add(Again);
@@ -96,7 +96,7 @@ namespace TileStories.Media
         public void BuildRow(VisualElement row)
         {
             row.Clear();
-            PlayKey = new TsIconButton("pause", "main", "l", Toggle) { name = "key-play", tooltip = AppWords.Get("md_key_play"), focusable = false };
+            PlayKey = new TsIconButton(TsIcons.Pause, "main", "l", Toggle) { name = "key-play", tooltip = AppWords.Get("md_key_play"), focusable = false };
             PlayKey.AddToClassList(MediaItemPage.Block + "__key");
             row.Add(PlayKey);
             Progress = new TsSlider("", 0f) { name = "progress", ValueHidden = true };
@@ -107,7 +107,7 @@ namespace TileStories.Media
             Time.AddToClassList(Block + "__time");
             row.Add(Time);
             int styles = Record?.animation?.styles?.Count ?? 0;
-            StyleKey = new TsButton(AppWords.Get("md_style"), "glass", "s") { name = "key-style", Icon = "sparkle" };
+            StyleKey = new TsButton(AppWords.Get("md_style"), "glass", "s") { name = "key-style", Icon = TsIcons.Style };
             StyleKey.style.display = styles > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             row.Add(StyleKey);
             Draw();
@@ -118,7 +118,7 @@ namespace TileStories.Media
             bool showAgain = AnimationViewRule.ShowsAgain(Loops, Ended);
             Again.style.display = showAgain ? DisplayStyle.Flex : DisplayStyle.None;
             Again.pickingMode = PickingMode.Position;
-            if (PlayKey != null) PlayKey.Icon = Playing ? "pause" : "play";
+            if (PlayKey != null) PlayKey.Icon = Playing ? TsIcons.Pause : TsIcons.Play;
             Progress?.Track.SetValueWithoutNotify(Length > 0f ? At / Length : 0f);
             if (Time != null) Time.text = AudioTimeRule.Format(At) + " / " + AudioTimeRule.Format(Length);
             if (Record != null) Painter?.Invoke(Record, Layer, At);

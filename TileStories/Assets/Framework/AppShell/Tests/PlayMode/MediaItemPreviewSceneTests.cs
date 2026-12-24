@@ -230,7 +230,7 @@ namespace TileStories.Tests
         {
             yield return Open("m_arch");
             Assert.AreEqual(DisplayStyle.Flex, Model.Hint.resolvedStyle.display, "\u00abDrag to turn\u00bb on the stage");
-            Assert.AreEqual("turn3d", Model.Hint.Icon);
+            Assert.AreEqual(TsIcons.TurnModel, Model.Hint.Icon);
             float yaw = Model.State.Yaw;
             yield return CardTestInput.DragFrom(Page.panel, Middle(Model.Root), new Vector2(-160f, 0f));
             yield return Frames(4);
@@ -368,7 +368,7 @@ namespace TileStories.Tests
             try
             {
                 yield return Open("m_room");
-                Assert.AreEqual("turnPhone", ItemPage.TurnKey.Icon);
+                Assert.AreEqual(TsIcons.TurnPhone, ItemPage.TurnKey.Icon);
                 yield return CardTestInput.Tap(Page.panel, Middle(ItemPage.TurnKey));
                 yield return Frames(2);
                 Assert.IsTrue(Pano.GyroOn);

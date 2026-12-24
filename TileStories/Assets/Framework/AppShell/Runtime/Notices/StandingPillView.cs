@@ -9,7 +9,7 @@ namespace TileStories.AppShell
 {
     public sealed class StandingPillView
     {
-        public const string Icon = "user";
+        public const string Icon = TsIcons.You;
 
         private string _drawn = "";
         private bool _shown;

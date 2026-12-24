@@ -168,7 +168,7 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | StandingFlow | `Wall/Runtime/Panel/World/StandingFlow.cs` | Where the visitor stands for the piece in hand, applied each frame. | SideFor, Forget, Spots |
 | StandingRule | `Wall/Runtime/Rules/Session/StandingRule.cs` | Visitor position: a piece's best spot and the hint to reach it. | Hfov, Distance, Best, Step, Side, Word |
 
-## Icons by function (81)
+## Icons by function (84)
 
 A page asks for a function, never a drawing: `new TsIconButton(TsIcons.Map)`, `Icon = TsIcons.Close` (kit_lint sections 15-16).
 Chosen or on draws the same drawing bold (`TsIcon.Bold`, `--ts-icon-stroke-bold`); a pair shows its second drawing when on
@@ -198,7 +198,7 @@ Pairs: an action pair shows the NEXT action (playing → pause, on the wall → 
 | cc | Cc | cc | media | Captions | pair toggle |
 | video | Video | video | media | Video | - |
 | about | About | info | about | About | - |
-| story | Story | storyBook | stories | Story | Playful storyBookStars |
+| story | Story | storyBookStars | stories | Story | - |
 | guide | Guide | guideStar | cta | Guide | - |
 | listen | Listen | headphones | guides | Listen | - |
 | games | Games | knight | play | Games | - |
@@ -219,7 +219,7 @@ Pairs: an action pair shows the NEXT action (playing → pause, on the wall → 
 | share | Share | share | community | Share | - |
 | download | Download | download | app | Download | - |
 | cloud | Cloud | cloud | app | Cloud content | - |
-| ar | Ar | arCube | ar | AR | - |
+| ar | Ar | arLetters | ar | AR | - |
 | you | You | user | app | You | - |
 | settings | Settings | gear | app | Settings | - |
 | language | Language | language | app | Language | - |
@@ -236,10 +236,10 @@ Pairs: an action pair shows the NEXT action (playing → pause, on the wall → 
 | ar_limited | ArLimited | arLimited | ar | AR limited | mood warn |
 | ar_relocalising | ArRelocalising | arRelocal | ar | AR finding the wall again | - |
 | ar_lost | ArLost | arLost | ar | AR lost | mood error |
-| scale | Scale | scale | ar | Scale | proposed |
-| move | Move | move | ar | Move | proposed |
+| scale | Scale | scale | ar | Scale | - |
+| move | Move | move | ar | Move | - |
 | reset | Reset | again | ar | Reset | - |
-| undo | Undo | undo | nav | Undo | proposed |
+| undo | Undo | undo | nav | Undo | - |
 | check | Check | check | nav | Done | - |
 | up | Up | up | nav | Up | - |
 | down | Down | down | nav | Down | - |
@@ -260,6 +260,9 @@ Pairs: an action pair shows the NEXT action (playing → pause, on the wall → 
 | compare | Compare | compare | media | Compare | - |
 | arrow | Arrow | arrow | nav | This way | - |
 | camera_off | CameraOff | cameraOff | app | Camera off | - |
+| camera | Camera | camera | app | Camera | - |
+| turn_model | TurnModel | turn3d | media | Turn the model | - |
+| style | Style | sparkle | media | Style | - |
 
 ## USS blocks no class owns
 

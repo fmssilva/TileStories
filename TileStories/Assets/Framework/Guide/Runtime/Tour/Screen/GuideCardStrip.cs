@@ -1,3 +1,5 @@
+// The guide's strip at the card's foot while the guide speaks.
+// WP-123: a glass TsPanel with one caption line (the word said lit by the read-along) over the Mini's controls in the Mini's order.
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -6,9 +8,6 @@ using TileStories.Services;
 
 namespace TileStories.Guide
 {
-    // The guide's strip at the card's foot while the guide speaks.
-    // WP-123 (WP6 option A): a soft glass panel (TsPanel glass: the App tab's --ts-surf-glass-panel) with one caption line -- the sentence being
-    // said, the word being said lit by the App tab's read-along (the host's reading target) -- over the Mini's controls in the Mini's order: -10 s · the capsule (ring = the visit's
     public sealed class GuideCardStrip : TsPanel
     {
         public new const string Block = "guide-strip";
@@ -35,7 +34,7 @@ namespace TileStories.Guide
             Add(_row);
             Wave = new TsVoiceWave { name = WaveName };
             Wave.AddToClassList(Block + "__wave");
-            Up = new TsIconButton("up", "glass", "s", () => UpTapped?.Invoke()) { name = UpName };
+            Up = new TsIconButton(TsIcons.Up, "glass", "s", () => UpTapped?.Invoke()) { name = UpName };
             Up.AddToClassList(Block + "__up");
         }
 
@@ -74,7 +73,7 @@ namespace TileStories.Guide
             }
             if (Pause != null)
             {
-                Pause.Icon = paused ? "play" : "pause";
+                Pause.Icon = paused ? TsIcons.Play : TsIcons.Pause;
                 Pause.tooltip = AppWords.Get(paused ? "gcap_resume" : "gcap_pause");
             }
             Up.tooltip = AppWords.Get("dock_open");
@@ -94,7 +93,7 @@ namespace TileStories.Guide
             if (line) _lineTap = TsTap.Hook(_caption, TogglePause, look: TsTap.Looks.None);
             if (!line)
             {
-                Back = TsTransport.Key("back10", () => _host()?.Runner?.SeekBy(-TourRunner.SeekS), name: BackName, tooltip: AppWords.Get("dock_back10"));
+                Back = TsTransport.Key(TsIcons.Back10, () => _host()?.Runner?.SeekBy(-TourRunner.SeekS), name: BackName, tooltip: AppWords.Get("dock_back10"));
                 _row.Add(Back);
                 Capsule = new GuideCapsule(AvatarBadgeRule.M) { name = CapsuleName, Voice = () => _host()?.Voice?.Player?.Level ?? 0f };
                 Capsule.clicked += TogglePause;
@@ -103,13 +102,13 @@ namespace TileStories.Guide
             _row.Add(Wave);
             if (!line)
             {
-                Pause = TsTransport.Key("pause", TogglePause, name: PauseName);
+                Pause = TsTransport.Key(TsIcons.Pause, TogglePause, name: PauseName);
                 Pause.AddToClassList(Block + "__pause");
                 _row.Add(Pause);
             }
             if (MiniRule.StopButtonShown(controls, true))
             {
-                Stop = TsTransport.Key("stop", () => StopTapped?.Invoke(MiniRule.CloseAsks(true, _settings()?.stop_undo)), name: StopName, tooltip: AppWords.Get("guide_stop_ask"));
+                Stop = TsTransport.Key(TsIcons.Stop, () => StopTapped?.Invoke(MiniRule.CloseAsks(true, _settings()?.stop_undo)), name: StopName, tooltip: AppWords.Get("guide_stop_ask"));
                 _row.Add(Stop);
             }
             _row.Add(Up);

@@ -1,6 +1,6 @@
 // Applies the wall's app/design.json and app/icons.json to the running app.
-// Theme styles, knob cells, profile, cues, bright light, part options, icon colour per Style; read through WallSession.Documents on a wall's
-// scene load and on each live push (LivePlayModeDesignApplier), null = defaults. Bright light: Auto reads the AR camera's estimate.
+// Theme styles, knob cells, profile, cues, bright light, part options, icon colour per Style and icon labels; read on scene load
+// and on each live push (LivePlayModeDesignApplier), null = defaults. Bright light: Auto reads the AR camera's estimate.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -57,7 +57,12 @@ namespace TileStories.AppShell
             ThemeController.SetPartOptions(KitOptions.Valid(PartOptionsOf(design.components)));
         }
 
-        public static void ApplyIcons(AppIconsSettings icons) => ThemeController.SetIconColours(ThemeController.IconColoursOf((icons ?? new AppIconsSettings()).ColourOn));
+        public static void ApplyIcons(AppIconsSettings icons)
+        {
+            icons ??= new AppIconsSettings();
+            ThemeController.SetIconColours(ThemeController.IconColoursOf(icons.ColourOn));
+            ThemeController.SetIconLabels(icons.show_labels, icons.Labels());
+        }
 
         private static Dictionary<string, string> PartOptionsOf(AppComponentPicks c)
         {

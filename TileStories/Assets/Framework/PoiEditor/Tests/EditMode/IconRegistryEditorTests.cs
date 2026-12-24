@@ -18,8 +18,9 @@ namespace TileStories.Editor.Tests
             var elements = Node(ElementRows.Node);
             CollectionAssert.AreEqual(new[] { (ElementRows.IconsPart, "Icons"), (ElementRows.Part, "Buttons") },
                 elements.Parts.Select(p => (p.Id, p.Name)).ToList(), "1.2.4: Icons, then Buttons");
-            CollectionAssert.AreEqual(new[] { ElementRows.IconsRow, ElementRows.StrokeRow, ElementRows.IconsPageRow, "app.design-system.elements.icon-colour", "app.design-system.playful-s-doodles-in-ui-icons" },
-                elements.RowsOf(ElementRows.IconsPart).Select(r => r.Id).ToList(), "the list, its line, its page, its colour, then the doodles to come");
+            CollectionAssert.AreEqual(new[] { ElementRows.IconsRow, ElementRows.StrokeRow, ElementRows.IconsPageRow, "app.design-system.elements.icon-colour",
+                "app.design-system.elements.show-icon-labels", ElementRows.LabelsRow, "app.design-system.playful-s-doodles-in-ui-icons" },
+                elements.RowsOf(ElementRows.IconsPart).Select(r => r.Id).ToList(), "the list, its line, its page, its colour, its labels, then the doodles to come");
             var first = elements.Rows.First();
             Assert.AreEqual(ElementRows.IconsPart, first.Part, "the Icons rows come first");
             var look = Node("app.design-system.looks");
@@ -68,7 +69,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual((frame, frame + IconFunctionPopup.DrawingSuffix), (keys4[selected4], labels4[selected4]), "a drawing that still draws shows as one");
             var item = new ItemRef("card", "lines", "tap_story");
             ItemListEdits.Pick(item, LabActionsFixture.Registry().Find("save"));
-            Assert.AreEqual(TsIcons.Save, TsIcons.FunctionOf(item.icon), "a pick keeps the action's icon, read as its function");
+            Assert.AreEqual("", item.icon, "a pick leaves the icon to the action's own function (U-ICONS-2)");
         }
     }
 }

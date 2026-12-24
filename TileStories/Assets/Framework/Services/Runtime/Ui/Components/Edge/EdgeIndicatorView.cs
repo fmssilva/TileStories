@@ -140,7 +140,7 @@ namespace TileStories.Services
         [UxmlAttribute]
         public string Icon
         {
-            get => _iconGlyph.Key;
+            get => _iconGlyph.Function;
             set { _iconGlyph.Key = value ?? ""; PlaceArrow(); }
         }
 

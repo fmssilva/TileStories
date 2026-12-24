@@ -1,3 +1,6 @@
+// Azu's welcome: the guide, his greeting and question, two ways in.
+// The last first page before the camera (the Lab's gdPagePaint hello): the guide's figure, title and line, the question,
+// and two ways in as a TsChoice list: the guided tour, or on my own.
 using System;
 using System.Globalization;
 using System.Linq;
@@ -9,9 +12,6 @@ using TileStories.Services;
 
 namespace TileStories.AppShell
 {
-    // Azu's welcome: the guide, his greeting and question, two ways in.
-    // Azu's welcome, the last of the first pages before the camera (the Lab's guidance/present.js gdPagePaint, page "hello"; round L3g):
-    // a figure page of the entry's frame. The middle: the guide's figure (MascotFigureView, a still picture), the title (gd_pg_hello_t,
     public sealed class HelloView : EntryPageView
     {
         public const int Guided = 0, Own = 1;
@@ -113,8 +113,8 @@ namespace TileStories.AppShell
             _waysSlot.Clear();
             _ways = new TsChoice("list");
             string guidedLine = _minutes > 0 ? string.Format(CultureInfo.InvariantCulture, AppWords.Get("gd_pg_guided_l"), _minutes) : "";
-            UIAccessibility.SetRoleAndLabel(_ways.AddOption(AppWords.Get("gd_pg_guided"), guidedLine, "tour"), "button", AppWords.Get("gd_pg_guided"));
-            UIAccessibility.SetRoleAndLabel(_ways.AddOption(AppWords.Get("gd_pg_own"), AppWords.Get("gd_pg_own_l"), "sparkles"), "button", AppWords.Get("gd_pg_own"));
+            UIAccessibility.SetRoleAndLabel(_ways.AddOption(AppWords.Get("gd_pg_guided"), guidedLine, TsIcons.GuidedTour), "button", AppWords.Get("gd_pg_guided"));
+            UIAccessibility.SetRoleAndLabel(_ways.AddOption(AppWords.Get("gd_pg_own"), AppWords.Get("gd_pg_own_l"), TsIcons.Sparkles), "button", AppWords.Get("gd_pg_own"));
             _ways.Picked += i => (i == Guided ? _guided : _own)?.Invoke();
             _waysSlot.Add(_ways);
             Speak();

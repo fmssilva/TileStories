@@ -233,7 +233,6 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: "--ts-glass-shee
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: TsSurface.Wear( (client look)
 Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs: TsSurface.Wear( (client look)
 Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs: TsSurface.Wear( (client look)
-Assets/Framework/Find/Runtime/Screen/Search/SearchOverlayView.cs: TsSurface.Wear( (client look)
 Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: background-color: var(--surface-raised) (client look)
 Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: background-color: var(--text-primary) (client look)
 Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: border-color: var(--outline) (client look)
@@ -242,7 +241,6 @@ Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: color: var(--text-prim
 Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: color: var(--text-secondary) (client look)
 Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: color: var(--ts-gold-ink) (client look)
 Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanelView.cs: "--ts-link-line" (client look)
 Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs: "--ts-glass-shadow" (client look)
 Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs: "--ts-ink" (client look)
 Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss: color: var(--ts-accent-text) (client look)
@@ -526,7 +524,6 @@ Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Button( x1 (r
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new ScrollView( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Toggle( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
 Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs: new Button( x1 (raw control) | why: finding 16: the results list → TsList/TsListRow: U-CL-FIND
-Assets/Framework/Find/Runtime/Screen/Search/SearchOverlayView.cs: new Button( x1 (raw control) | why: finding 16: plain button in the search overlay → TsIconButton: U-CL-FIND
 Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 24: own tap → TsTap.Hook: U-CL-WALL
 Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs: new Button( x2 (raw control) | why: finding 28: plain buttons → TsIconButton: WallTime's U-CL round (F17)
 
@@ -575,19 +572,19 @@ Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs: WorldShowFrameRule.Pr
 Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs: WorldShowFrameRule.Project( x1 (world by hand) | why: finding 25: projects the place's corners by hand → group.Lay: U-WC2
 
 ## 15 icon by name · icons asked by drawing name outside the kit (U-ICONS-1 snapshot); a reason a line
-Assets/Framework/AppShell/Runtime/AppShellActions.cs: icon by name x3 (icon by name) | why: U-ICONS-2 (domains to the registry)
-Assets/Framework/AppShell/Runtime/Data/AppShellSettings.cs: icon by name x2 (icon by name) | why: U-ICONS-2 (domains to the registry)
+Assets/Framework/Card/Runtime/Audio/Screen/CardMiniFace.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass; U-ICONS-2 widened §15)
 Assets/Framework/Card/Runtime/Blocks/About/FunFactBlockView.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
 Assets/Framework/Card/Runtime/Blocks/Community/FeedbackBlockView.cs: icon by name x2 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
+Assets/Framework/Card/Runtime/Blocks/Media/PreviewBlockView.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass; U-ICONS-2 widened §15)
+Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass; U-ICONS-2 widened §15)
 Assets/Framework/Card/Runtime/Elements/PullQuoteElement.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
 Assets/Framework/Card/Runtime/Sheet/CardActions.cs: icon by name x2 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
 Assets/Framework/Card/Runtime/Sheet/CardShowActions.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
-Assets/Framework/Find/Runtime/FindActions.cs: icon by name x1 (icon by name) | why: U-ICONS-2 (domains to the registry)
-Assets/Framework/Media/Runtime/Page/MediaItemPage.cs: icon by name x2 (icon by name) | why: U-ICONS-2 (domains to the registry)
-Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs: icon by name x1 (icon by name) | why: U-ICONS-2 (domains to the registry)
-Assets/Framework/Media/Runtime/Page/Pieces/AnimationOverlay.cs: icon by name x2 (icon by name) | why: U-ICONS-2 (domains to the registry)
-Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs: icon by name x1 (icon by name) | why: U-ICONS-2 (domains to the registry)
-Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs: icon by name x17 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry)
-Assets/Framework/Wall/Runtime/Data/OnTapSettings.cs: icon by name x1 (icon by name) | why: U-ICONS-2 (domains to the registry)
-Assets/Framework/Wall/Runtime/Rules/Session/ArStatusRule.cs: icon by name x3 (icon by name) | why: U-ICONS-2 (domains to the registry)
-Assets/Framework/Wall/Runtime/Session/Screen/ArStatusPanelView.cs: icon by name x1 (icon by name) | why: U-ICONS-2 (domains to the registry)
+Assets/Framework/Card/Runtime/Sheet/Screen/CompactRowView.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass; U-ICONS-2 widened §15)
+Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: icon by name x2 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass; U-ICONS-2 widened §15)
+Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryLevels.cs: icon by name x5 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
+Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryMediaControls.cs: icon by name x4 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
+Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryPages.cs: icon by name x1 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
+Assets/Framework/Services/Dev/ComponentGallery/ComponentGallerySheet.cs: icon by name x2 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
+Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV11Page.cs: icon by name x1 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
+Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs: icon by name x24 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)

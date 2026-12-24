@@ -35,8 +35,8 @@ namespace TileStories.Wall
             if (n.Ask)
             {
                 Notice.Column = true;
-                Act(Notice.AddAction(AppWords.Get("off_wall_screen"), null), ArStatusRule.ActScreen).Icon = "phone";
-                Act(Notice.AddAction(AppWords.Get("off_wall_continue"), null, "main"), ArStatusRule.ActContinue).Icon = "ar";
+                Act(Notice.AddAction(AppWords.Get("off_wall_screen"), null), ArStatusRule.ActScreen).Icon = TsIcons.ToScreen;
+                Act(Notice.AddAction(AppWords.Get("off_wall_continue"), null, "main"), ArStatusRule.ActContinue).Icon = TsIcons.Ar;
             }
             else if (n.Form == ArStatusRule.Notice) Notice.Add(Close());
             Root.Add(Notice);
@@ -51,7 +51,7 @@ namespace TileStories.Wall
             head.AddToClassList(HeadClass);
             var badge = new VisualElement { name = "ar-panel-badge", pickingMode = PickingMode.Ignore };
             badge.AddToClassList(HeadClass + "-badge");
-            badge.Add(new TsIcon("ar"));
+            badge.Add(new TsIcon(TsIcons.Ar));
             badge.Add(new TsStatusDot { Status = p.Dot, Corner = true });
             head.Add(badge);
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -100,7 +100,7 @@ namespace TileStories.Wall
 
         private TsIconButton Close()
         {
-            var x = new TsIconButton("close", "glass", "s", () => Acted?.Invoke(CloseKey)) { name = "ar-close", tooltip = AppWords.Get("ar_close") };
+            var x = new TsIconButton(TsIcons.Close, "glass", "s", () => Acted?.Invoke(CloseKey)) { name = "ar-close", tooltip = AppWords.Get("ar_close") };
             x.AddToClassList(PanelClass + "__x");
             return x;
         }

@@ -57,7 +57,7 @@ namespace TileStories.Editor
         {
             if (item == null || action == null) return;
             item.action = action.Key;
-            item.icon = action.Icon;
+            item.icon = "";
             item.word = action.Word;
         }
 

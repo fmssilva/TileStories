@@ -74,8 +74,9 @@ namespace TileStories.Tests
         internal static OnTapView OpenOn(WallSession session, string poiId, out WallPanelView panel)
         {
             var s = new OnTapSettings();
-            var kinds = s.media.Select(m => new TapButton(m.action, m.icon, m.word, true)).ToList();
-            var row = s.buttons.Select(b => new TapButton(b.action, b.icon, b.word, b.action != "card", b.action == OnTapRule.MediaSlotKey,
+            string IconOf(ItemRef it) => it.icon != "" ? it.icon : TileStories.AppShell.AppActions.Current?.Resolve(it.action, out _)?.Icon ?? "";
+            var kinds = s.media.Select(m => new TapButton(m.action, IconOf(m), m.word, true)).ToList();
+            var row = s.buttons.Select(b => new TapButton(b.action, IconOf(b), b.word, b.action != "card", b.action == OnTapRule.MediaSlotKey,
                 b.action == OnTapRule.MediaSlotKey ? kinds : null)).ToList();
             var view = new OnTapView(OnTapPlaceWords.Of(session, poiId), row, kinds, ThemeController.Theme == "playful");
             panel = WallPanelView.Make(session, poiId, WorldClasses.Panel, null, view.Content);

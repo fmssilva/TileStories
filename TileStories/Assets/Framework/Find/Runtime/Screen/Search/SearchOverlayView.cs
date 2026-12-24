@@ -1,3 +1,6 @@
+// The search field: the kit's search box, its tools, the suggestions.
+// In-field tools: voice and Filters; suggestions are kit rows. It reports what the visitor does, never decides results.
+// "dynamic" reports the query after a short typing pause, "explicit" only on Enter (spec _2.6 §5, 12, 13).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,9 +10,6 @@ using TileStories.Services;
 
 namespace TileStories.Find
 {
-    // The search field: the kit's search box, its in-field tools (voice, Filters), the suggestions.
-    // Spec _2.6 sections 5, 12, 13. It reports what the visitor does and decides nothing about results. "dynamic" search reports the query after a short pause in
-    // typing, "explicit" only on Enter. Plain C#: built into the parent the search UI hands it.
     public sealed class SearchOverlayView
     {
         public const long DebounceMs = 150;
@@ -48,9 +48,9 @@ namespace TileStories.Find
             _input.RegisterCallback<FocusInEvent>(_ => ShowSuggestionsIfEmpty());
             _input.RegisterCallback<FocusOutEvent>(_ => Suggestions.schedule.Execute(() => Suggestions.style.display = DisplayStyle.None).ExecuteLater(200));
 
-            _mic = Field.AddTool("mic", AppWords.Get("find_mic"), () => MicPressed?.Invoke());
+            _mic = Field.AddTool(TsIcons.Mic, AppWords.Get("find_mic"), () => MicPressed?.Invoke());
             _mic.name = MicName;
-            _filters = Field.AddTool("sliders", AppWords.Get("find_filters"), () => FiltersPressed?.Invoke());
+            _filters = Field.AddTool(TsIcons.Filter, AppWords.Get("find_filters"), () => FiltersPressed?.Invoke());
             _filters.name = FiltersName;
             parent.Add(Field);
 
@@ -60,9 +60,8 @@ namespace TileStories.Find
             var below = parent.parent ?? parent;
             below.Add(_listenBar);
 
-            Suggestions = new VisualElement { name = "search-suggestions" };
+            Suggestions = new TsPanel("glass") { name = "search-suggestions" };
             Suggestions.AddToClassList("search-panel");
-            TsSurface.Wear(Suggestions, "glass");
             Suggestions.AddToClassList("search-suggestions");
             Suggestions.style.display = DisplayStyle.None;
             below.Add(Suggestions);
@@ -118,13 +117,13 @@ namespace TileStories.Find
             foreach (var term in _suggestions)
             {
                 var t = term;
-                var b = new Button(() =>
+                var row = new TsListRow(t) { name = "suggestion-" + t, tooltip = $"Search for {t}" };
+                row.Tapped += () =>
                 {
                     SetQuery(t);
                     Submitted?.Invoke(t);
-                }) { name = "suggestion-" + t, text = t, tooltip = $"Search for {t}" };
-                b.AddToClassList("suggestion");
-                Suggestions.Add(b);
+                };
+                Suggestions.Add(row);
             }
         }
 

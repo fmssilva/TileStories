@@ -1,3 +1,6 @@
+// An index row's family drawers: choice, switch, text, number, cell, reference, passive.
+// Each draws through the window's shared rows (POIEditorToolWindow.Draw*Field), its label and (i) the index's name and help;
+// Value draws a row bound by `field` from its type, an [EditorRow] drawer calls one family itself.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -8,9 +11,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // The family drawers of an index row: choice, switch, number, cell, reference, passive.
-    // Each draws through the window's shared rows (POIEditorToolWindow.Draw*Field), its label and (i) the index's `name` and
-    // `help`. Value draws a row bound by `field` from the field's type; an [EditorRow] drawer calls Choice, Cell or Passive with
     public static class EditorRowDrawers
     {
         public const string StyleOwnMark = " (style's own)";
@@ -83,6 +83,14 @@ namespace TileStories.Editor
             if (test != null) now = test == "true";
             Drawn(row, "switch", current ? "true" : "false");
             return now != current ? now : (bool?)null;
+        }
+
+        public static string Text(EditorIndex.Row row, string current)
+        {
+            string now = POIEditorToolWindow.DrawTextField(row.Name, current ?? "", row.Help);
+            now = TestPick(row, current ?? "") ?? now;
+            Drawn(row, "text", current ?? "");
+            return now != (current ?? "") ? now : null;
         }
 
         public static double? Number(EditorIndex.Row row, double current, bool whole)

@@ -1,5 +1,6 @@
-// The 17 Visit-a-place screens per look, for the side-by-side sheet (tools/sheet.py --unity-dir TestEvidence/<Folder>).
-// Prints: TestEvidence/<Folder>/<screen id>.png (Premium light) and <screen id>_<style>_<mode>.png; formats <screen id>_<format>.png.
+// The Visit-a-place screens per look, for the side-by-side sheet.
+// Prints: TestEvidence/<Folder>/<screen id>.png (Premium light) and <screen id>_<style>_<mode>.png; formats <screen id>_<format>.png;
+// U-ICONS-2: the icon clients per look with icon colour on, off and labels on (TestEvidence/U-ICONS-2).
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -167,7 +168,6 @@ namespace TileStories.Tests
 
         private IEnumerator Screens(bool all)
         {
-            // dc-01 Half
             yield return Open();
             Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
             yield return Frames(8);
@@ -176,7 +176,6 @@ namespace TileStories.Tests
             yield return Print("dc-01-half-card");
             Log("dc-12", "chosen place in view at Half");
             yield return Print("dc-12-wall-frame");
-            // dc-02 Full top, and the head's title in once the hero's title passed under it
             yield return Open(Painting, SheetStopRule.Stop.Full);
             Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
             yield return new WaitForSecondsRealtime(0.5f);
@@ -192,14 +191,12 @@ namespace TileStories.Tests
             yield return SectionAtTop("About");
             yield return Print("dc-02-full-card-top");
             yield return Print("dc-13-about-body");
-            // dc-03 the guide's panel on the card at rest (Full, at the top)
             yield return Open(Painting, SheetStopRule.Stop.Full);
             Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
             yield return new WaitForSecondsRealtime(0.5f);
             var onCard = Panels.OnCard;
             Log("dc-03", "try " + onCard.TryAsking.resolvedStyle.display + " context " + onCard.Context.resolvedStyle.display + " ask ph '" + onCard.AskBar.PlaceholderShown + "'");
             yield return Print("dc-03-guide-panel-rest");
-            // dc-04 the chat (at Full: the bar under it), answering
             yield return Open(Painting, SheetStopRule.Stop.Full);
             yield return SectionAtTop("About");
             yield return Chat();
@@ -209,7 +206,6 @@ namespace TileStories.Tests
                 + " floating " + Panels.Floating.worldBound + " bar " + Sheet.Slots.Bar?.Root.worldBound);
             yield return Print("dc-04-chat");
             Panels.Pinned = null;
-            // dc-05 the recorder at Full
             var rec = Panels.Floating.Recorder;
             rec.Pose(RecorderMode.Recording, 7f, Enumerable.Range(0, 60).Select(i => 0.2f + 0.7f * Mathf.Abs(Mathf.Sin(i * 0.9f) * Mathf.Cos(i * 0.31f))).ToList());
             rec.GlowLevel = 0.6f;
@@ -218,7 +214,6 @@ namespace TileStories.Tests
             yield return Print("dc-05-recorder");
             rec.Pose(RecorderMode.Idle, 0f, null);
             yield return Reset();
-            // dc-07 the guide reads a block; dc-08 it shows a detail; dc-09 the zoom
             yield return Open(Painting, SheetStopRule.Stop.Full);
             yield return OpenPanel();
             Card.ShowMark.Clear();
@@ -239,12 +234,10 @@ namespace TileStories.Tests
             Log("dc-09", "zoomed " + Card.ShowMark.Zoomed + " scale " + Card.ShowMark.ZoomState.Scale);
             yield return Print("dc-09-zoom");
             yield return Reset();
-            // dc-15 the card's bar at Full, About read
             yield return Open(Painting, SheetStopRule.Stop.Full);
             yield return SectionAtTop("About");
             Log("dc-15", "nav current " + Sheet.Nav.Current + " block " + Sheet.Nav.CurrentBlock + " chosen " + Sheet.Slots.Bar.Drawing.ChosenIndex + " entries " + Sheet.Slots.Bar.Entries.Count + " targets " + string.Join(",", Sheet.Nav.Model.Targets.Take(6)));
             yield return Print("dc-15-card-navbar");
-            // dc-14 the Stories block
             var story = Sheet.Stack.BoundViews.OfType<ComposedBlockView>().FirstOrDefault();
             if (story != null)
             {
@@ -252,7 +245,6 @@ namespace TileStories.Tests
                 yield return new WaitForSecondsRealtime(0.8f);
                 yield return Print("dc-14-stories-block");
             }
-            // dc-16 the offer, at Full over the bar's Guide item
             yield return Open(Painting, SheetStopRule.Stop.Full);
             yield return SectionAtTop("Media");
             _tour.Threads.Clear();
@@ -260,7 +252,6 @@ namespace TileStories.Tests
             yield return new WaitForSecondsRealtime(1.2f);
             yield return Print("dc-16-offer");
             yield return Reset();
-            // dc-06 the card's Mini on the wall with the main panel on top
             yield return Open();
             Card.Go(CardFlowRule.Move.Down);
             yield return CardTestInput.UntilSettled(Sheet, 0.6f);
@@ -269,13 +260,11 @@ namespace TileStories.Tests
             Log("dc-06", "place " + Card.FlowPlace + " mini sub '" + Card.Mini?.Mini?.SubLabel.text + "'");
             yield return Print("dc-06-mini");
             yield return Reset();
-            // dc-11 the main screen's panel
             yield return OpenPanel();
             Log("dc-11", "search mic " + Object.FindFirstObjectByType<TileStories.Find.SearchUIHost>()?.SearchBar.MicShown + " try " + Main.Panel.TryAsking.resolvedStyle.display
                 + " ask ph '" + Main.Panel.AskBar.PlaceholderShown + "' chips " + string.Join(" | ", Main.Panel.Chips.Query<Label>().ToList().Select(l => l.text + ":" + l.resolvedStyle.visibility + ":" + l.worldBound.xMax)));
             yield return Print("dc-11-main-panel");
             yield return Reset();
-            // dc-17 a poor place, Half and Full
             yield return Open(Poor);
             Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
             yield return Frames(6);
@@ -304,8 +293,49 @@ namespace TileStories.Tests
             }
         }
 
-        // U-FX2 (DC-327): every media block of The Painting at Full, one print each -- a picture, video or stage on the text column, a strip
-        // to the screen's edges -- in the four looks: TestEvidence/U-FX2/fx2-<kind>[_<look>].png
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_IconClients([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair,
+            [Values("colour", "line", "labels")] string icons)
+        {
+            var parts = pair.Split('_');
+            if (icons == "labels" && pair != "playful_light") Assert.Ignore("labels on: one look");
+            Look(parts[0], parts[1]);
+            AppDesignHost.ApplyIcons(new AppIconsSettings
+            {
+                color = new List<ScopeCell> { new ScopeCell("theme:" + parts[0], icons == "line" ? AppIconsSettings.Line : AppIconsSettings.Colour) },
+                show_labels = icons == "labels",
+            });
+            _folder = "U-ICONS-2";
+            _suffix = "_" + pair + "_" + icons;
+            try
+            {
+                using (new CardTestInput.FixedGameViewSize(390, 844))
+                {
+                    yield return null;
+                    yield return Open(Painting, SheetStopRule.Stop.Full);
+                    Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+                    yield return new WaitForSecondsRealtime(0.5f);
+                    yield return Print("dc-03");
+                    yield return SectionAtTop("About");
+                    yield return Print("dc-15");
+                    yield return Chat();
+                    Panels.Pinned = GuideMood.Speak;
+                    yield return Frames(6);
+                    yield return Print("dc-04");
+                    yield return Reset();
+                    yield return OpenPanel();
+                    yield return Print("dc-11");
+                    yield return Reset();
+                }
+            }
+            finally
+            {
+                AppDesignHost.ApplyIcons(null);
+                _folder = Folder;
+                _suffix = "";
+            }
+        }
+
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_MediaFrames_Phone([Values("premium_light", "premium_dark", "playful_light", "playful_dark")] string pair)
         {
@@ -331,8 +361,6 @@ namespace TileStories.Tests
             _folder = Folder;
         }
 
-        // U-MD3b: the card's sheet at each stop, held sideways and on a tablet, and at Half and Full in the four looks, for the before / after
-        // RGB compare of the card's move onto the App tab's sheet engine: TestEvidence/U-MD3b/<run>/sheet-<state>[_<look>].png
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_SheetStops([Values("before1", "before2", "after1", "after2")] string run)
         {
@@ -380,7 +408,6 @@ namespace TileStories.Tests
             _folder = Folder;
         }
 
-        // 15.3: the card, the chat and the main panel in phone landscape and tablet portrait (Premium light)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Formats()
         {
@@ -404,7 +431,6 @@ namespace TileStories.Tests
             _suffix = "";
         }
 
-        // 10.7: the hand on its way (the guide shows a block from the main screen: the hand opens the card)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Hand()
         {

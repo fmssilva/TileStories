@@ -1,4 +1,6 @@
-// Tests for OnTapRule: hit, outcome and the button lists
+// On tap's rule: hit, outcome and the button lists.
+// test11w [tap]: a click on a point opens its look, on the empty wall closes it, a Story click is the card's; test15j [row]: one row over the registry,
+// the media slot, a 6th button warns, a new action plays; [world]: placement, the line's entrance (parts: WallOnTapComposeRuleTests).
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -8,15 +10,11 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // On tap (src/world/on-tap.js, src/world/world.js worldHit and its click): test11w [tap]'s kernels (a click on a point opens its
-    // look; a click on the empty wall closes it; a Story click is the card's), test15j [row] (one row over the one registry, the media
-    // slot, a 6th button warns, a new action plays) and [world]'s rules (placement, the line's entrance; the parts: WallOnTapComposeRuleTests)
     [Category("Wall")]
     public class WallOnTapRuleTests
     {
         private static List<WallPoint> Outline(WallShape s) => WallShapeRule.Outline(s, 1).Points;
 
-        // The Paco (a region and a point), its tile part as a smaller region of another place, and the Forte as a point
         private static List<TapCandidate> Candidates() => new List<TapCandidate>
         {
             new TapCandidate { Id = "paco_da_ribeira", Presence = TapPresence.Both, OnScreen = true, ScreenX = 200, ScreenY = 300, Regions = { Outline(PanoramaFixture.PacoOutline()) } },
@@ -53,7 +51,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(WallTapKind.Nothing, OnTapRule.Outcome(null, false, false, false).Kind);
         }
 
-        // The Paco with all four media, an arch with none, one with only a gallery; On tap's own media slot in the Lab's registry
         private static OnTapPlace Palace() => new OnTapPlace { Id = "paco_da_ribeira", Card = true, Facts = { "then_now", "gallery", "model", "pano" } };
         private static OnTapPlace Arch() => new OnTapPlace { Id = "arco_da_rua_augusta", Card = true };
         private static OnTapPlace OneMedium() => new OnTapPlace { Id = "se", Card = true, Facts = { "gallery", "walkable" } };
@@ -70,7 +67,7 @@ namespace TileStories.Editor.Tests
             var reg = Registry(s);
             var palace = OnTapRule.Buttons(Palace(), s, reg);
             Assert.AreEqual("guide,card,media,save", Keys(palace), "OT-11: Guide · About · Media · Save in one line");
-            Assert.AreEqual(("info", "tap_about"), (palace.Buttons[1].Icon, palace.Buttons[1].Word), "About (OT-11: Story is out)");
+            Assert.AreEqual((TsIcons.About, "tap_about"), (palace.Buttons[1].Icon, palace.Buttons[1].Word), "About (OT-11: Story is out)");
             Assert.IsTrue(palace.Buttons[3].Stays, "Save keeps On tap open");
             Assert.IsEmpty(palace.Problems);
             Assert.AreEqual("guide,card,save", Keys(OnTapRule.Buttons(Arch(), s, reg)), "no medium: no media slot");

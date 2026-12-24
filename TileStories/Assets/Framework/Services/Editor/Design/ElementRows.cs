@@ -1,10 +1,11 @@
 // App > 1.2.4 Level 3: the Icons part, then the Buttons.
 // Each element row picks its level-1 surface per Theme x Mode; its line marks stay and show beside the pick (U-CL KIT-U3).
-// The disc sizes are sliders (SurfaceRows.Cell); the icon line is read here, its page opens from the Icons part (U-ICONS-1).
+// Disc sizes are sliders; the icon line is read here, the Icons page opens here, a Label per icon function (U-ICONS-2).
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using TileStories.AppShell;
 using TileStories.DevTools;
 using TileStories.Services;
 
@@ -15,6 +16,7 @@ namespace TileStories.Editor
         public const string Node = "app.design-system.elements", Part = "ap:elements", Prefix = Node + ".";
         public const string DemoRow = Prefix + "demo-screen", SheetsRow = Prefix + "element-sheets";
         public const string IconsPart = "ap:icons", IconsRow = "app.design-system.ui-icons", StrokeRow = Prefix + "icon-stroke", IconsPageRow = Prefix + "icons-page";
+        public const string LabelsRow = Prefix + "icon-labels";
 
         public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> IconsPageOf = new Dictionary<string, ComponentGalleryHarness.Page>
         {
@@ -91,6 +93,32 @@ namespace TileStories.Editor
 
         [EditorRow(StrokeRow)]
         private static void DrawStroke(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, StrokeLine(Asset));
+
+        public static EditorIndex.Row LabelRowOf(EditorIndex.Row table, IconFunction fn)
+        {
+            string kit = AppWords.Table.Has(ThemeController.IconWordPrefix + fn.Id) ? AppWords.Get(ThemeController.IconWordPrefix + fn.Id) : "";
+            return new EditorIndex.Row
+            {
+                Id = table.Id + "." + fn.Id, Name = fn.Meaning, Part = table.Part, Kind = table.Kind,
+                Help = "The word under the " + fn.Meaning.ToLowerInvariant() + " icon (drawing " + fn.Drawing + "). Empty: the kit's word"
+                    + (kit != "" ? " «" + kit + "»" : "") + ". Shown only when Show icon labels is on.",
+            };
+        }
+
+        [EditorRow(LabelsRow)]
+        private static void DrawLabels(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            var icons = ctx.Record(AppShellRegistrations.Icons);
+            int own = icons.labels?.Count(l => l != null && l.word != "") ?? 0;
+            EditorRowDrawers.Passive(row, own + " of " + TsIcons.All.Count + " with the author's word");
+            if (!ctx.Foldout(row.Id, row.Name + " (" + TsIcons.All.Count + ")")) return;
+            using (new EditorGUI.IndentLevelScope())
+                foreach (var fn in TsIcons.All)
+                {
+                    string now = EditorRowDrawers.Text(LabelRowOf(row, fn), icons.LabelOf(fn.Id));
+                    if (now != null) icons.SetLabel(fn.Id, now.Trim());
+                }
+        }
 
         public static string StrokeLine(ThemeAsset asset)
         {

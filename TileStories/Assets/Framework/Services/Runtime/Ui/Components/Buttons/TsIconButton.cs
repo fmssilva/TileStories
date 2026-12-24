@@ -11,6 +11,7 @@ namespace TileStories.Services
     public partial class TsIconButton : TsPressable
     {
         public const string Block = "ts-ibtn";
+        public const string NoIconLabelsClass = Block + "-host--no-icon-labels";
         public static readonly string[] Kinds = { "glass", "solid", "main", "plain" };
         public static readonly string[] Sizes = { "s", "m", "l" };
         public static readonly string[] Contexts = { "chrome", "field", "head" };
@@ -42,7 +43,15 @@ namespace TileStories.Services
             HookState();
             _hit.AddToClassList(Block + "__hit");
             hierarchy.Add(_hit);
-            RegisterCallback<GeometryChangedEvent>(_ => FitHit());
+            RegisterCallback<GeometryChangedEvent>(_ => { FitHit(); FitLabel(); });
+            RegisterCallback<AttachToPanelEvent>(_ => { Unhook(); ThemeController.IconLabelsChanged += ShowWords; AppWords.Changed += ShowWords; ShowWords(); });
+            RegisterCallback<DetachFromPanelEvent>(_ => Unhook());
+        }
+
+        private void Unhook()
+        {
+            ThemeController.IconLabelsChanged -= ShowWords;
+            AppWords.Changed -= ShowWords;
         }
 
         public float HitFloor { get => _hitFloor; set { _hitFloor = Mathf.Max(0f, value); FitHit(); } }
@@ -64,7 +73,7 @@ namespace TileStories.Services
         public override bool ContainsPoint(Vector2 localPoint) =>
             localPoint.x >= -_slop.x && localPoint.x <= layout.width + _slop.x && localPoint.y >= -_slop.y && localPoint.y <= layout.height + _slop.y;
 
-        [UxmlAttribute] public string Icon { get => _icon.Function; set { bool lit = ButtonStateRule.LitByDefault(_icon.Function); _icon.Function = value; _icon.Filled = _kind == "main" && TsIcons.IsPlayback(value); if (ButtonStateRule.LitByDefault(value) != lit) Cta = !lit; ShowState(); } }
+        [UxmlAttribute] public string Icon { get => _icon.Function; set { bool lit = ButtonStateRule.LitByDefault(_icon.Function); _icon.Function = value; _icon.Filled = _kind == "main" && TsIcons.IsPlayback(value); if (ButtonStateRule.LitByDefault(value) != lit) Cta = !lit; ShowState(); ShowWords(); } }
         [UxmlAttribute] public string Kind { get => _kind; set { _kind = Array.IndexOf(Kinds, value) >= 0 ? value : "glass"; TsParts.Modifier(this, Block, Kinds, _kind); _icon.Filled = _kind == "main" && TsIcons.IsPlayback(_icon.Function); ShowState(); } }
         [UxmlAttribute] public string Size { get => _size; set { _size = Array.IndexOf(Sizes, value) >= 0 ? value : "m"; TsParts.Modifier(this, Block, Sizes, _size); } }
         [UxmlAttribute] public string Context
@@ -86,16 +95,52 @@ namespace TileStories.Services
             {
                 _words = value ?? "";
                 tooltip = _words;
-                if (!_named || _words.Length == 0) { _label?.RemoveFromHierarchy(); _label = null; return; }
-                if (_label == null) { _label = new TsText("", _labelRole) { UnityBox = true, pickingMode = PickingMode.Ignore }; _label.AddToClassList(Block + "__label"); Add(_label); ShowLabel(); }
-                _label.Words = _words;
+                ShowWords();
             }
         }
         private string _words = "";
 
         [UxmlAttribute]
-        public bool Named { get => _named; set { _named = value; Label = _words; } }
+        public bool Named { get => _named; set { _named = value; ShowWords(); } }
         private bool _named;
+
+        public string LabelShown => _label?.Words ?? "";
+
+        private void ShowWords()
+        {
+            string words = _named && _words.Length > 0 ? _words : InRowWithNoRoom() || ChevronMark(_icon.Function) ? "" : ThemeController.IconLabel(_icon.Function);
+            if (words.Length == 0) { _label?.RemoveFromHierarchy(); _label = null; return; }
+            if (_label == null) { _label = new TsText("", _labelRole) { UnityBox = true, pickingMode = PickingMode.Ignore }; _label.AddToClassList(Block + "__label"); Add(_label); ShowLabel(); }
+            _label.Words = words;
+            FitLabel();
+        }
+
+        public bool LabelFits => _label != null && _label.style.visibility != Visibility.Hidden;
+
+        private void FitLabel()
+        {
+            if (_label == null || _named || parent == null || float.IsNaN(layout.width)) return;
+            float centre = layout.center.x, left = 0f, right = parent.layout.width;
+            foreach (var other in parent.Children())
+            {
+                if (other == this || other.resolvedStyle.display == DisplayStyle.None || float.IsNaN(other.layout.width)) continue;
+                if (Mathf.Abs(other.layout.center.y - layout.center.y) > layout.height / 2f) continue;
+                float mid = (other.layout.center.x + centre) / 2f;
+                if (other.layout.center.x < centre) left = Mathf.Max(left, mid); else right = Mathf.Min(right, mid);
+            }
+            float room = 2f * Mathf.Min(centre - left, right - centre);
+            float words = _label.MeasureTextSize(_label.text, 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x;
+            bool below = layout.y + _label.layout.yMax <= parent.layout.height + 0.5f;
+            _label.style.visibility = words <= room && below ? Visibility.Visible : Visibility.Hidden;
+        }
+
+        private static bool ChevronMark(string function) => function is TsIcons.Up or TsIcons.Down or TsIcons.Minimise or TsIcons.Forward;
+
+        private bool InRowWithNoRoom()
+        {
+            for (var e = parent; e != null; e = e.parent) if (e.ClassListContains(NoIconLabelsClass)) return true;
+            return false;
+        }
 
         public string LabelRole { get => _labelRole; set { _labelRole = value; ShowLabel(); } }
         public string LabelWeight { get => _labelWeight; set { _labelWeight = value; ShowLabel(); } }

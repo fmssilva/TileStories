@@ -58,6 +58,7 @@ namespace TileStories.Services
         {
             name = "ts-topbar";
             AddToClassList(RootClass);
+            AddToClassList(TsIconButton.NoIconLabelsClass);
             _top.AddToClassList(TopBandClass);
             TsSurface.Top(_top);
             Add(_top);

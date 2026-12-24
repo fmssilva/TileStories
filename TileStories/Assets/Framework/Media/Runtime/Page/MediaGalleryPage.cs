@@ -1,3 +1,6 @@
+// Media's gallery page: the place's media as one filterable grid.
+// MD-107, md-01, U-MD4b: one grid under the family's overline, Grid | Timeline in words when there is a timeline (MediaTimelineView),
+// on the kit's TsScrollPage.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,9 +13,6 @@ using TileStories.WallTime;
 
 namespace TileStories.Media
 {
-    // Media's gallery page: the place's media as one filterable grid.
-    // Media's gallery page (MD-107: one page, two places; md-01 on the screen, U-MD4b part 1): the place's media as one grid under the family's overline ("MEDIA", MD-567: no path line at the gallery level) and the top line (MD-168/184/480): the Segmented
-    // Grid | Timeline in words (shown only when GalleryFilterRule.HasTimeline; Timeline = MediaTimelineView, U-MD5b; Coming soon with no lanes); on the kit's TsScrollPage.
     public sealed class MediaGalleryPage : IDisposable
     {
         public const string Block = "md-gallery";
@@ -116,7 +116,7 @@ namespace TileStories.Media
             Strip.MaskFade(Strip.contentContainer, TsScroll.Mask.Edges);
             Scroll.Add(Strip);
             StripHead = new TsListRow { name = "strip-row", Bare = true, WallDot = true };
-            StripFilter = new TsIconButton("sliders", "glass", "m", OpenFromStrip) { name = "strip-filter" };
+            StripFilter = new TsIconButton(TsIcons.Filter, "glass", "m", OpenFromStrip) { name = "strip-filter" };
             StripHead.Trailing = StripFilter;
 
             Veil = Skeleton.Veil;

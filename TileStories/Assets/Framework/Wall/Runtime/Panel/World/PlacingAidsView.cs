@@ -10,7 +10,7 @@ namespace TileStories.Wall
 {
     public sealed class PlacingAidsView
     {
-        public const string HostName = "placing-aids", PhoneIcon = "phone", WalkIcon = "user";
+        public const string HostName = "placing-aids", PhoneIcon = TsIcons.TurnPhone, WalkIcon = TsIcons.You;
 
         private readonly VisualElement _host = new() { name = HostName, pickingMode = PickingMode.Ignore };
         private readonly VisualElement _party = new() { name = "placing-celebrate", pickingMode = PickingMode.Ignore };

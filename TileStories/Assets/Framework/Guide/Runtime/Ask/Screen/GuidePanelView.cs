@@ -95,13 +95,13 @@ namespace TileStories.Guide
                 Grabber.AddToClassList(Block + "__grab");
                 Grabber.pickingMode = PickingMode.Position;
                 Add(Grabber);
-                Gear = new TsIconButton("gear", "glass", "s", () => GearTapped?.Invoke()) { name = GearName, tooltip = AppWords.Get("ask_settings") };
+                Gear = new TsIconButton(TsIcons.Settings, "glass", "s", () => GearTapped?.Invoke()) { name = GearName, tooltip = AppWords.Get("ask_settings") };
                 Gear.AddToClassList(Block + "__close");
                 Head.Add(Gear);
-                Close = new TsIconButton("down", "glass", "s", () => Closed?.Invoke()) { name = CloseName, tooltip = AppWords.Get("dock_small") };
+                Close = new TsIconButton(TsIcons.Minimise, "glass", "s", () => Closed?.Invoke()) { name = CloseName, tooltip = AppWords.Get("dock_small") };
                 Close.AddToClassList(Block + "__close");
                 Head.Add(Close);
-                Up = new TsIconButton("up", "glass", "s", () => UpTapped?.Invoke()) { name = UpName, tooltip = AppWords.Get("ask_back_to_chat") };
+                Up = new TsIconButton(TsIcons.Up, "glass", "s", () => UpTapped?.Invoke()) { name = UpName, tooltip = AppWords.Get("ask_back_to_chat") };
                 Up.AddToClassList(Block + "__close");
                 Head.Add(Up);
             }
@@ -195,7 +195,7 @@ namespace TileStories.Guide
             var line = AskContextRule.Line(s.Context);
             string sig = string.Join("|", s.PlaceName, s.Minutes, s.Lit, s.Field, answering, line.EyebrowKey, line.Words, string.Join("^", s.Asks ?? new List<string>()), string.Join("^", (s.AskIcons ?? new Dictionary<string, string>()).Select(a => a.Key + a.Value)), s.Gear, s.Grab,
                 string.Join("^", (s.Rows ?? new List<(string, string, string)>()).Select(r => r.Key + r.Words)), AppWords.Get("ask_cta_line"),
-                s.Toured, s.ThreadVersion, s.Collapsed, s.Saying, LinkInk());
+                s.Toured, s.ThreadVersion, s.Collapsed, s.Saying, TsText.LinkInk(this));
             if (sig == _drawn) return;
             _drawn = sig;
             Pick = s.Lit ? ComponentPicks.GuideBody : null;
@@ -212,7 +212,7 @@ namespace TileStories.Guide
             Show(_sub, !s.Collapsed);
             string head = AppWords.Get(s.Toured ? "ask_cta_line" : "ask_cta_line_poor").Replace("{place}", s.PlaceName ?? "");
             _line.Words = s.Collapsed ? s.Saying ?? "" : answering ? AppWords.Get("ask_answering")
-                : (LinkInk() is string ink ? "<u color=#" + ink + ">" : "<u>") + head + "</u>";
+                : TsText.LinkMarkup(this, head);
             DrawThread(s.Thread);
             if (s.Collapsed)
             {
@@ -258,16 +258,7 @@ namespace TileStories.Guide
         public static bool Answering(GuidePanelState s) =>
             !s.Collapsed && s.Thread != null && s.Thread.Count > 0 && (s.Mood == GuideMood.Speak || s.Mood == GuideMood.Think);
 
-        public const string LinkToken = "--ts-link-line";
-        public const float LinkShare = 1f;
         private GuidePanelState _last;
-
-        private string LinkInk()
-        {
-            if (!ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour(LinkToken, out var gold)) return null;
-            gold.a *= LinkShare;
-            return UnityEngine.ColorUtility.ToHtmlStringRGBA(gold);
-        }
 
         public TextElement SayingText => Collapsed ? _line : null;
         public TextElement LastGuideBubble { get; private set; }

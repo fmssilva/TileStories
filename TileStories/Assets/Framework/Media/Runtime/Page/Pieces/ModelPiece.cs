@@ -85,7 +85,7 @@ namespace TileStories.Media
                 Points.Point(i + 1, () => PointTapped?.Invoke(address));
                 _points.Add((address, point));
             }
-            Hint = new TsButton(AppWords.Get("md_drag_to_turn"), "glass", "s") { name = "drag-to-turn", Icon = "turn3d", pickingMode = PickingMode.Ignore };
+            Hint = new TsButton(AppWords.Get("md_drag_to_turn"), "glass", "s") { name = "drag-to-turn", Icon = TsIcons.TurnModel, pickingMode = PickingMode.Ignore };
             Hint.AddToClassList(Block + "__hint");
             Hint.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
             Root.Add(Hint);

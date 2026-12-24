@@ -369,7 +369,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("tower", query, "a set query is searched at once, trimmed");
 
             bar.SetSuggestions(new List<string> { "religious" });
-            Assert.IsNotNull(bar.Suggestions.Q<Button>("suggestion-religious"), "one button per suggestion");
+            Assert.IsNotNull(bar.Suggestions.Q<TsListRow>("suggestion-religious"), "one kit row per suggestion");
             CollectionAssert.AreEqual(new[] { "religious" }, bar.SuggestionTerms);
         }
 

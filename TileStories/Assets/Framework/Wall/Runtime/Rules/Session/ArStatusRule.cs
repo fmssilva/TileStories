@@ -1,6 +1,7 @@
 // The AR button's pure rule: dot, notice, question, status panel rows.
 using System.Collections.Generic;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Wall
 {
@@ -97,17 +98,17 @@ namespace TileStories.Wall
             string id = Id(i);
             switch (id)
             {
-                case NoCam: return new ArNotice { Form = Mark, Icon = "camera", Title = "ar_nocam", Action = ActCamera };
-                case Flat: return i.OwnPhoto ? new ArNotice { Form = Notice, Icon = "image", Title = "main_flat", Action = ActLive } : new ArNotice { Form = Mark, Icon = "grid", Title = "main_flat" };
-                case Ask: return new ArNotice { Form = Notice, Icon = "scan", Title = "off_wall_title", Line = "off_wall_line", Ask = true };
+                case NoCam: return new ArNotice { Form = Mark, Icon = TsIcons.CameraOff, Title = "ar_nocam", Action = ActCamera };
+                case Flat: return i.OwnPhoto ? new ArNotice { Form = Notice, Icon = TsIcons.Media, Title = "main_flat", Action = ActLive } : new ArNotice { Form = Mark, Icon = TsIcons.Media, Title = "main_flat" };
+                case Ask: return new ArNotice { Form = Notice, Icon = TsIcons.ArPoint, Title = "off_wall_title", Line = "off_wall_line", Ask = true };
             }
             if (!i.HintsOn) return new ArNotice();
             switch (id)
             {
-                case Finding: return Words(i, FindWordsS, "scan", "ar_find", "ar_find_line");
-                case Again: return Words(i, AgainWordsS, "scan", "ar_again", "ar_again_line");
-                case Limited: return Words(i, 0, "wave", "ar_fast", "ar_fast_line");
-                case NoWall: return i.StateS >= LostWordsS ? Words(i, 0, "scan", "main_hint", "main_hint_line") : new ArNotice();
+                case Finding: return Words(i, FindWordsS, TsIcons.ArSearching, "ar_find", "ar_find_line");
+                case Again: return Words(i, AgainWordsS, TsIcons.ArRelocalising, "ar_again", "ar_again_line");
+                case Limited: return Words(i, 0, TsIcons.ArLimited, "ar_fast", "ar_fast_line");
+                case NoWall: return i.StateS >= LostWordsS ? Words(i, 0, TsIcons.ArPoint, "main_hint", "main_hint_line") : new ArNotice();
                 default: return new ArNotice();
             }
         }
@@ -118,15 +119,15 @@ namespace TileStories.Wall
             string id = Id(i), dot = Dot(i);
             var p = new ArStatusPanel { Dot = dot, State = "ar_st_" + dot, Do = DoOf(id) };
             p.Rows.Add(i.CameraOn && !i.CameraRefused
-                ? new ArPanelRow { Icon = "camera", Title = "ar_row_cam", Value = "ar_cam_on" }
-                : new ArPanelRow { Icon = "camera", Title = "ar_row_cam", Button = i.CameraRefused ? "ar_cam_open" : "ar_nocam_on", Key = ActCamera });
-            p.Rows.Add(new ArPanelRow { Icon = "frame", Title = "ar_row_track", Value = Quality(dot) });
+                ? new ArPanelRow { Icon = TsIcons.Camera, Title = "ar_row_cam", Value = "ar_cam_on" }
+                : new ArPanelRow { Icon = TsIcons.Camera, Title = "ar_row_cam", Button = i.CameraRefused ? "ar_cam_open" : "ar_nocam_on", Key = ActCamera });
+            p.Rows.Add(new ArPanelRow { Icon = TsIcons.ArFound, Title = "ar_row_track", Value = Quality(dot) });
             if (o.net)
-                p.Rows.Add(new ArPanelRow { Icon = "cloud", Title = "ar_row_net", Value = (i.Offline ? "ar_net_off" : i.Slow ? "ar_net_slow" : "ar_net_on") + "|" + (i.PackFull ? "ar_pack_full" : "ar_pack_basic") });
-            if (i.OwnPhoto) p.Actions.Add(new ArPanelRow { Icon = "ar", Title = "ar_back_on", Key = ActLive });
-            else if (id != Flat && id != NoCam && !i.NoAr) p.Actions.Add(new ArPanelRow { Icon = "image", Title = "ar_use_photo", Key = ActPhoto });
-            if (o.again && i.CanRelocalise && id != Flat && id != NoCam) p.Actions.Add(new ArPanelRow { Icon = "again", Title = "ar_find_again", Key = ActAgain });
-            p.Actions.Add(new ArPanelRow { Icon = "gear", Title = "ar_settings_link", Key = ActSettings });
+                p.Rows.Add(new ArPanelRow { Icon = i.Offline ? TsIcons.Offline : TsIcons.Cloud, Title = "ar_row_net", Value = (i.Offline ? "ar_net_off" : i.Slow ? "ar_net_slow" : "ar_net_on") + "|" + (i.PackFull ? "ar_pack_full" : "ar_pack_basic") });
+            if (i.OwnPhoto) p.Actions.Add(new ArPanelRow { Icon = TsIcons.Ar, Title = "ar_back_on", Key = ActLive });
+            else if (id != Flat && id != NoCam && !i.NoAr) p.Actions.Add(new ArPanelRow { Icon = TsIcons.Media, Title = "ar_use_photo", Key = ActPhoto });
+            if (o.again && i.CanRelocalise && id != Flat && id != NoCam) p.Actions.Add(new ArPanelRow { Icon = TsIcons.ArRelocalising, Title = "ar_find_again", Key = ActAgain });
+            p.Actions.Add(new ArPanelRow { Icon = TsIcons.Settings, Title = "ar_settings_link", Key = ActSettings });
             return p;
         }
 

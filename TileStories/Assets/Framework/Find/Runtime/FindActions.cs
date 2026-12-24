@@ -9,7 +9,7 @@ namespace TileStories.Find
         public const string Map = "map";
 
         public static void Register(ActionRegistry registry) =>
-            registry.Register(new ActionDef(Map, "Open the search's map", "compass", "main_bar_map", _ => Toggle(),
+            registry.Register(new ActionDef(Map, "Open the search's map", TsIcons.Map, "main_bar_map", _ => Toggle(),
                 offers: _ => Host() != null && Host().Panels.MinimapButton, scopes: new[] { ActionScope.App }));
 
         private static SearchUIHost Host() => Object.FindFirstObjectByType<SearchUIHost>();

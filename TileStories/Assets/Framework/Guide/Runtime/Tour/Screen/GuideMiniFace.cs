@@ -1,3 +1,6 @@
+// The guide's face of the Mini while the guide speaks.
+// The place's name with Step n of m, the capsule (progress; a tap pauses), -10 s and Stop, the caption, a step's picture box.
+// X while it speaks asks first or stops at once (MiniRule.CloseAsks). It reads the tour host; it holds no tour state.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,10 +12,6 @@ using TileStories.Wall;
 
 namespace TileStories.Guide
 {
-    // The guide's face of the Mini (the Lab's mini-player.js while the guide speaks): the place's name with "Step n of m", the capsule
-    // (ring = progress, a tap pauses or resumes) and -10 s (and Stop with the Stop controls), the caption row (the sentence being said),
-    // the picture box of a step that points at a block with a picture. It wants the Mini while a tour plays. X while it speaks asks first
-    // or stops at once as the guide's Stop says (MiniRule.CloseAsks). It reads the tour host; it holds no tour state.
     public sealed class GuideMiniFace : IMiniFace
     {
         public const string CapsuleName = "mini-capsule", BackName = "mini-back10", StopName = "mini-stop";
@@ -34,20 +33,15 @@ namespace TileStories.Guide
 
         public MiniFace Kind => MiniFace.Guide;
 
-        // The visitor's Captions (Settings > The guide); on until the Settings page has the switch
         public Func<bool> CaptionsOn { get; set; } = () => true;
 
-        // A picture of the wall's media by path (the card's media source), and the place's block whose step it is; null: no picture box
         public Func<string, Texture2D> LoadImage { get; set; }
         public Action<string> ReleaseImage { get; set; }
 
-        // X was tapped while the guide speaks: true = ask first ("Stop the visit?"), false = stop at once
         public event Action<bool> CloseTapped;
 
-        // The name or the line was tapped with the card face's job: open the card on the screen (the place's id)
         public event Action<string> OpenRequested;
 
-        // The picture box was tapped: the place's id and the block's key to open the card at
         public event Action<string, string> PopRequested;
 
         public bool Playing => _host()?.Runner?.Playing == true;
@@ -101,7 +95,6 @@ namespace TileStories.Guide
             }
             mini.OpenButton.tooltip = AppWords.Get(controls == MiniRule.ControlsLine ? (paused ? "gcap_resume" : "gcap_pause") : "mini_open_here");
             mini.CloseButton.tooltip = AppWords.Get("card_close");
-            // - the card's flow (WP-110): Up on the Mini -> the card at Half (the Name tap's way, OpenRequested)
             mini.End("up", AppWords.Get("mini_open_here"), () => OpenRequested?.Invoke(_host()?.Place?.id));
             DrawPop(mini, host, runner);
         }
@@ -121,8 +114,7 @@ namespace TileStories.Guide
             _capsule = null;
             _back = _stop = null;
             if (controls == MiniRule.ControlsLine) return;
-            // - WP-108: back 10 s at the left of the guide's capsule
-            _back = TsTransport.Key("back10", () => _host()?.Runner?.SeekBy(-TourRunner.SeekS), name: BackName);
+            _back = TsTransport.Key(TsIcons.Back10, () => _host()?.Runner?.SeekBy(-TourRunner.SeekS), name: BackName);
             _back.tooltip = AppWords.Get("dock_back10");
             mini.Controls.Add(_back);
             _capsule = new GuideCapsule { name = CapsuleName, Voice = () => _host()?.Voice?.Player?.Level ?? 0f };
@@ -130,7 +122,7 @@ namespace TileStories.Guide
             mini.Controls.Add(_capsule);
             if (MiniRule.StopButtonShown(controls, true))
             {
-                _stop = TsTransport.Key("stop", () => CloseTapped?.Invoke(MiniRule.CloseAsks(true, _settings()?.stop_undo)), name: StopName);
+                _stop = TsTransport.Key(TsIcons.Stop, () => CloseTapped?.Invoke(MiniRule.CloseAsks(true, _settings()?.stop_undo)), name: StopName);
                 _stop.tooltip = AppWords.Get("guide_stop_ask");
                 mini.Controls.Add(_stop);
             }

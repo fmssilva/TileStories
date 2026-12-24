@@ -2776,10 +2776,6 @@
            "name": "Bridge"
           },
           {
-           "key": "camera",
-           "name": "Camera"
-          },
-          {
            "key": "church",
            "name": "Church"
           },
@@ -3125,6 +3121,32 @@
          "cell": "theme",
          "help": "Colour: every icon's closed shapes fill with its group's colour (a soft offset print), a chosen icon with a veil of its face, a call to action's with gold; state icons colour only their warning part; arrows and lines stay plain. Line only: one ink. One choice per Style (Playful colour, Premium line by default).",
          "unity": "IconColourRule + TsIcon (Services/Ui/Components/Icons), ThemeController.SetIconColours; app/icons.json color (AppIconsSettings)"
+        },
+        {
+         "id": "app.design-system.elements.show-icon-labels",
+         "name": "Show icon labels",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:icons",
+         "block": "U-ICONS-2",
+         "mark": "new (round U-ICONS-2)",
+         "data": "D.app.icons.show_labels",
+         "field": "app.icons:show_labels",
+         "default": "false",
+         "help": "On: a short word under every icon button (Map, Save, Close…), the author's Label below when given, else the kit's word in the visitor's language. A button that already names itself keeps its own words. Off by default.",
+         "unity": "ThemeController.SetIconLabels + TsIconButton (Services/Ui); app/icons.json show_labels (AppIconsSettings)"
+        },
+        {
+         "id": "app.design-system.elements.icon-labels",
+         "name": "Icon labels",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:icons",
+         "block": "U-ICONS-2",
+         "mark": "new (round U-ICONS-2)",
+         "data": "D.app.icons.labels",
+         "help": "One Label per icon function, shown under the icon when Show icon labels is on. Empty: the kit's word. The drawing is named in each line's (i).",
+         "unity": "ElementRows.DrawLabels; app/icons.json labels [{function, word}] (AppIconsSettings)"
         },
         {
          "id": "app.design-system.playful-s-doodles-in-ui-icons",

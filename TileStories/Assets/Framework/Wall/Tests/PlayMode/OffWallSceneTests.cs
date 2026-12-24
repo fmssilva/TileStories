@@ -142,7 +142,7 @@ namespace TileStories.Tests
             Assert.AreEqual(AppWords.Get("off_wall_line"), Pop.View.Notice.Sub);
             var screen = Button(ArStatusRule.ActScreen);
             var go = Button(ArStatusRule.ActContinue);
-            Assert.AreEqual(("phone", AppWords.Get("off_wall_screen")), (screen.Icon, screen.Words.Replace("<u>", "").Replace("</u>", "")), "See it on screen, its icon");
+            Assert.AreEqual((TsIcons.ToScreen, AppWords.Get("off_wall_screen")), (screen.Icon, screen.Words.Replace("<u>", "").Replace("</u>", "")), "See it on screen, its icon");
             Assert.AreEqual(("ar", AppWords.Get("off_wall_continue")), (go.Icon, go.Words.Replace("<u>", "").Replace("</u>", "")), "Continue on the wall, its icon");
             yield return Wait(3f);
             Assert.IsTrue(Asking, "it never closes or jumps by itself");

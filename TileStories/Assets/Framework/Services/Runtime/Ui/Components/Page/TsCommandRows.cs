@@ -38,6 +38,7 @@ namespace TileStories.Services
         private void Capsule()
         {
             if (_form == One) TsSurface.Wear(this, ComponentPicks.Of(this, ComponentPicks.PagePanel), "l"); else TsSurface.Bare(this);
+            EnableInClassList(TsIconButton.NoIconLabelsClass, _form == One);
         }
 
         public const string FillClass = Block + "--fill";

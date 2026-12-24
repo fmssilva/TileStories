@@ -1,3 +1,6 @@
+// The Media item page (md-09, MD-475..489), one per open item.
+// On the app's PageView: the kit Top bar, the plate with the piece and the base bar's slots, the panel and the Item bar;
+// Full lays the picture over the page. Reads and writes the level's MediaItemState.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -10,9 +13,6 @@ using Stop = TileStories.Services.SheetStopRule.Stop;
 
 namespace TileStories.Media
 {
-    // The Media item page (md-09, MD-475..489), one per open item.
-    // On the app's PageView: the kit Top bar (Auto surface, M discs, the name over the path; in Full the kind and date while no path shows),
-    // the plate with the piece and the base bar's slots, the panel and the Item bar; Full lays the picture over the page. Reads and writes the level's MediaItemState.
     public sealed class MediaItemPage
     {
         public const string Block = "md-page";
@@ -344,7 +344,7 @@ namespace TileStories.Media
             TimeBar.ShowKnob(TimeBar.Width > 0f && length > 0f ? SegmentBarRule.XAt(_segments, now) : -1f);
             bool touched = !names && _touchedName != "" && Time.realtimeSinceStartup - _touchedAt < SegmentBarRule.NameSeconds;
             TimeBar.ShowTouched(touched ? _touchedName : "", _touchedX);
-            if (Keys.TryGetValue(KindCommandsRule.Play, out var play) && play is TsIconButton disc) disc.Icon = Playback.Playing ? "pause" : "play";
+            if (Keys.TryGetValue(KindCommandsRule.Play, out var play) && play is TsIconButton disc) disc.Icon = Playback.Playing ? TsIcons.Pause : TsIcons.Play;
             if (Keys.TryGetValue(KindCommandsRule.Speed, out var speed) && speed is TsButton pill) pill.Words = AudioSpeedRule.Label(Playback.Speed);
             if (Keys.TryGetValue(KindCommandsRule.Captions, out var cc)) TimeRows.ShowOn(cc, Video != null && Video.CaptionsOn);
             if (Keys.TryGetValue(KindCommandsRule.Words, out var words)) TimeRows.ShowOn(words, WordsOn);
@@ -487,8 +487,8 @@ namespace TileStories.Media
                 string.Format(AppWords.Get("md_soon_line"), place, count));
             string shortName = PlaceText.Visitor.Of(_media?.PlaceOf(subject)?.short_name);
             string seeAll = shortName != "" ? string.Format(AppWords.Get("md_soon_see_short"), shortName, count) : string.Format(AppWords.Get("md_soon_see_all"), count);
-            empty.Actions.Add(new TsButton(seeAll, "main", "m", SeeAll) { name = "see-all", Icon = "grid" });
-            empty.Actions.Add(new TsButton(AppWords.Get("md_soon_back"), "glass", "m", View.GoBack) { name = "soon-back", Icon = "back" });
+            empty.Actions.Add(new TsButton(seeAll, "main", "m", SeeAll) { name = "see-all", Icon = TsIcons.Gallery });
+            empty.Actions.Add(new TsButton(AppWords.Get("md_soon_back"), "glass", "m", View.GoBack) { name = "soon-back", Icon = TsIcons.Back });
             if (from == null) return;
             var source = new TsText(Name(from) + PointOf(from, missing.From), "caption") { name = "soon-from-name", pickingMode = PickingMode.Ignore, Lead = true };
             var row = MediaItemPanel.InfoRow(new TsText(AppWords.Get("md_soon_from"), "caption") { pickingMode = PickingMode.Ignore }, source);
@@ -550,14 +550,14 @@ namespace TileStories.Media
                     bool parts = command.Id == KindCommandsRule.Parts;
                     string words = string.Format(AppWords.Get("md_count"), AppWords.Get(parts ? "md_key_parts" : "md_key_tour"), command.Count);
                     var key = new TsButton(words, "outline", "s", parts ? () => UseParts(!Model.PartsOn) : ToggleTour)
-                        { name = parts ? "key-parts" : "key-tour", Icon = parts ? "grid" : "play", Form = ButtonStateRule.FormChecked };
+                        { name = parts ? "key-parts" : "key-tour", Icon = parts ? TsIcons.Points : TsIcons.GuidedTour, Form = ButtonStateRule.FormChecked };
                     key.AddToClassList(Block + "__key");
                     if (parts) PartsKey = key; else TourKey = key;
                     KindRow.Add(key);
                 }
                 else if (command.Id == KindCommandsRule.TurnWithPhone && Panorama != null)
                 {
-                    TurnKey = new TsIconButton("turnPhone", "glass", "m", UseGyro) { name = "turn-with-phone", Label = AppWords.Get("md_turn_with_phone"), Form = ButtonStateRule.FormChecked, Strong = Panorama.GyroOn };
+                    TurnKey = new TsIconButton(TsIcons.TurnPhone, "glass", "m", UseGyro) { name = "turn-with-phone", Label = AppWords.Get("md_turn_with_phone"), Form = ButtonStateRule.FormChecked, Strong = Panorama.GyroOn };
                     TurnKey.AddToClassList(Block + "__key");
                     KindRow.Add(TurnKey);
                 }
@@ -789,17 +789,17 @@ namespace TileStories.Media
 
         private static string IconOf(MediaRecord r) => MediaKindsRule.KindOf(r) switch
         {
-            MediaKindsRule.ThenNow => "compare",
-            MediaRecordKinds.Model => "turn3d",
+            MediaKindsRule.ThenNow => TsIcons.BeforeAfter,
+            MediaRecordKinds.Model => TsIcons.TurnModel,
             _ => "",
         };
 
         private static string IconOf(string slot) => slot switch
         {
-            CommonSlotsRule.Animate => "animate",
-            CommonSlotsRule.Compose => "compose",
-            CommonSlotsRule.OnTheWall => "onWall",
-            _ => "expand",
+            CommonSlotsRule.Animate => TsIcons.Animate,
+            CommonSlotsRule.Compose => TsIcons.Compose,
+            CommonSlotsRule.OnTheWall => TsIcons.OnTheWall,
+            _ => TsIcons.FullScreen,
         };
 
         private static string PointOf(MediaRecord record, string address)

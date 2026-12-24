@@ -41,7 +41,10 @@ Checks (each a section in the output):
   15 icon by name     U-ICONS-1 (23 Dec): a drawing name (UiIcons) as a string in an icon position (new TsIcon/TsIconButton/
                         TsAnimatedIcon("x"), Icon/Key/Glyph/Function = "x", Animate/AddTool/ShowTag("x"), ActionDef's icon, ItemRef's icon,
                         CardIconKeys.Glyph("x"), UXML icon="x") outside Ui/Components/Icons/: ask the function (TsIcons.Map). A content symbol
-                        (TsIcons.Symbols) is exempt. Runtime files and the demo pages (Dev/); baseline: domains U-ICONS-2, demos U-ICONS-DEMO
+                        (TsIcons.Symbols) is exempt. Runtime files and the demo pages (Dev/); baseline: Card U-CL-CARD-2, demos U-ICONS-DEMO.
+                        U-ICONS-2 (24 Dec): an old name kept as an alias (TsIcons.Aliases: "gear", "heart") counts as a drawing, and the
+                        wide positions count too: TsTransport.Key("x"), AddOption/AddKind(.., "x"), *Icon/*Icons = "x" or a list of them,
+                        the result arms of an *Icon*(..)/MarkOf(..) switch. Mirrored by IconRegistryTests.NoClientPageNamesADrawing
   16 icon outside the list  the same positions holding a name that is no function, alias, symbol or drawing: red, no baseline
   17 separators       U-KIT-SEP-1 (24 Dec): every separator is TsDivider (Ui/Components/Lists/): outside it no C# class named *Divider* or
                         *Separator* on VisualElement, no *Divider*/*Separator* element's height, background or border set by hand, and no
@@ -865,6 +868,12 @@ ICON_POSITIONS = [
 ]
 ICON_ASSIGN = re.compile(r"(?:\b(?:Icon|Glyph|Function|DefaultIcon|OutIcon|WallGlyph|IconKey)|\b\w*(?:[Ii]con|[Gg]lyph|[Mm]ark)\w*\.Key)\s*=(?!=)([^;{},\n]*)")
 ICON_UXML = re.compile(r"\b(?:icon|glyph|key)\s*=\s*" + _Q)
+ICON_WIDE = [
+    re.compile(r"\bTsTransport\s*\.\s*Key\s*\(\s*" + _Q),
+    re.compile(r"\b(?:AddOption|AddKind)\s*\([^;]*?,\s*" + _Q + r"\s*\)"),
+]
+ICON_FIELD = re.compile(r"\b\w*Icons?\s*=(?!=)\s*(?:new\b[^;]*?\{([^;]*?)\}|([^;{}\n]*))")
+ICON_SWITCH = re.compile(r"\b(?:\w*Icon\w*|MarkOf)\s*\([^)]*\)\s*=>\s*[^;]*?\bswitch\b([^;]*);")
 STRING = re.compile(_Q)
 
 
@@ -875,16 +884,17 @@ def icon_names():
     reg = (ICONS / "TsIcons.cs").read_text(encoding="utf-8")
     consts = dict(re.findall(r"\b(\w+)\s*=\s*\"(\w*)\"", reg))
     functions = {consts[n] for n in re.findall(r"\bF\(\s*(\w+)\s*,", reg) if n in consts}
-    functions |= set(re.findall(r'\["([\w-]+)"\]\s*=\s*\w+', reg))
+    drawings |= set(re.findall(r'\["([\w-]+)"\]\s*=\s*\w+', reg)) - functions
     block = re.search(r"Symbols\s*=\s*new\[\]\s*\{([^}]*)\}", reg)
     symbols = set(re.findall(r'"([\w-]+)"', block.group(1))) if block else set()
     return drawings, functions, symbols
 
 
 def icon_literals(p, text):
-    """The string names in icon positions of one file: [(name, line)]."""
+    """The string names in icon positions of one file: [(name, line, wide)]; wide = only §15 reads it (U-ICONS-2)."""
     if p.endswith(".uxml"):
         code, hits = text, [(m.group(1), m.start()) for m in ICON_UXML.finditer(text)]
+        return [(n, code.count("\n", 0, at) + 1, False) for n, at in hits if n]
     else:
         code = strip_comments(text, True)
         hits = [(m.group(1), m.start()) for rx in ICON_POSITIONS for m in rx.finditer(code)]
@@ -892,7 +902,23 @@ def icon_literals(p, text):
             expr = m.group(1)
             hits += [(s.group(1), m.start()) for s in STRING.finditer(expr)
                      if not re.search(r"(?:[=!]=|\+)\s*$", expr[:s.start()]) and not re.match(r"\s*(?:[=!]=|\+)", expr[s.end():])]
-    return [(n, code.count("\n", 0, at) + 1) for n, at in hits if n]
+    wide = [(m.group(1), m.start()) for rx in ICON_WIDE for m in rx.finditer(code)]
+    for m in ICON_FIELD.finditer(code):
+        body, at = m.group(1) if m.group(1) is not None else m.group(2), m.start(1) if m.group(1) is not None else m.start(2)
+        wide += [(s.group(1), at + s.start()) for s in STRING.finditer(body or "")
+                 if not re.match(r"\s*\]", body[s.end():]) and not re.search(r"(?:[=!]=|\+)\s*$", body[:s.start()])]
+    for m in ICON_SWITCH.finditer(code):
+        body = m.group(1)
+        wide += [(s.group(1), m.start(1) + s.start()) for s in STRING.finditer(body)
+                 if not re.match(r"\s*(?:=>|or\b|and\b|,\s*\w+\s*=>)", body[s.end():])]
+    out = [(n, code.count("\n", 0, at) + 1, False) for n, at in hits if n]
+    seen = {(n, line) for n, line, _ in out}
+    for n, at in wide:
+        line = code.count("\n", 0, at) + 1
+        if n and (n, line) not in seen:
+            seen.add((n, line))
+            out.append((n, line, True))
+    return out
 
 
 def icon_files(lint):
@@ -909,12 +935,12 @@ def check_icons(out, files, section):
     drawings, functions, symbols = icon_names()
     for p, text in files:
         by_name, unknown = [], []
-        for name, line in icon_literals(p, text):
+        for name, line, wide in icon_literals(p, text):
             if name in symbols or name in functions:
                 continue
             if name in drawings:
                 by_name.append((name, line))
-            else:
+            elif not wide:
                 unknown.append((name, line))
         if section == 15 and by_name:
             lines = ", ".join(f"{n}@{l}" for n, l in by_name[:8])

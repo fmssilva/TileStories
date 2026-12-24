@@ -109,6 +109,7 @@ namespace TileStories.Services
             name = "nav-bar";
             pickingMode = PickingMode.Ignore;
             AddToClassList(Block);
+            AddToClassList(TsIconButton.NoIconLabelsClass);
             Surface = Part("surface", PickingMode.Ignore);
             Add(Surface);
             Body = Part("body", PickingMode.Ignore);

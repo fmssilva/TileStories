@@ -1,3 +1,6 @@
+// The screens' registries against the Lab's fixture.
+// The Lab's screens, overlays and sections registered; Choose's questions, Settings' areas, Explore's sections per audience;
+// the action bar through ItemListRule (actions and words as the Lab's, icons the actions' own functions); the foot control slot.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,11 +12,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The screens' registries against the Lab's fixture.
-    // The screens' registries (the Lab's screen/router.js screenDef, overlayDef, sectionDef, sectionsOf; round L2c's three hosts on one
-    // item list; test15o's shell_lists and shell_bar kernels): the Lab's screens, overlays and sections registered; Choose's questions over
-    // every where-to-ask case, Settings' areas and Explore's sections per audience compared with the Lab's own sectionsOf; the action bar
-    // through ItemListRule; the foot control slot
     [Category("AppShell")]
     public class AppShellRegistryTests
     {
@@ -33,7 +31,6 @@ namespace TileStories.Editor.Tests
             var s2 = new ScreenRegistry();
             s2.Register(new ScreenDef("x", ""));
             CollectionAssert.AreEqual(new[] { "screens: \"x\" has no name for the Editor" }, s2.Problems());
-            // every Lab section: its name, line, own switch, fixed reason and offers as the Lab declares them
             foreach (var x in LabAppShellFixture.Sections)
             {
                 var d = shell.Sections.Find(x.Host, x.Key);
@@ -89,7 +86,8 @@ namespace TileStories.Editor.Tests
                 LabAppShellFixture.AskMode + LabAppShellFixture.AskText + LabAppShellFixture.AskLang, lab.askAudience + lab.askLength + lab.askInterests + lab.layout + lab.askStyle +
                 lab.askMode + lab.askText + lab.askLang, "D.app.onboarding's defaults");
             Assert.AreEqual(LabAppShellFixture.NoCam, new MainScreenSettings().noCam, "D.app.main.noCam");
-            CollectionAssert.AreEqual(LabAppShellFixture.QuickIcons.Select(q => q.Action + q.Icon + q.Word), lab.quickIcons.Select(q => q.action + q.icon + q.word));
+            CollectionAssert.AreEqual(LabAppShellFixture.QuickIcons.Select(q => q.Action + q.Word), lab.quickIcons.Select(q => q.action + q.word));
+            Assert.IsTrue(lab.quickIcons.All(q => q.icon == ""), "U-ICONS-2: a quick icon shows its action's own function, never the Lab's drawing name");
         }
 
         [Test]
@@ -108,8 +106,6 @@ namespace TileStories.Editor.Tests
                 if (k[0] == "soundFirst") { areas.Remove(areas.First(a => a.section == "sound")); areas.Insert(0, new SectionItem("sound")); }
                 if (k[0] == "lookOff") areas.First(a => a.section == "look").on = false;
                 string mine = string.Join(",", SectionRule.Shown(areas, shell.Sections, SectionRegistry.Settings));
-                // the deliberate difference: the Lab's sectionsOf drops an Off item even when the section is fixed (its Editor never
-                // writes one); here a fixed area always shows, in its place: the same as the case with it On
                 string want = k[0] == "lookOff" ? byCase["def," + k[1] + "," + k[2] + "," + k[3]] : kv.Value;
                 Assert.AreEqual(want, mine, kv.Key);
             }
@@ -156,7 +152,8 @@ namespace TileStories.Editor.Tests
             var spec = new ItemListSpec("Action bar › Buttons", ActionScope.App, ActionBarRule.Max, "button");
             Assert.AreEqual(LabAppShellFixture.MainBarMax, ActionBarRule.Max);
             var bar = new MainScreenSettings().buttons;
-            CollectionAssert.AreEqual(LabAppShellFixture.MainBar.Select(b => b.Action + b.Icon + b.Word), bar.Select(b => b.action + b.icon + b.word), "D.app.main.buttons.items");
+            CollectionAssert.AreEqual(LabAppShellFixture.MainBar.Select(b => b.Action + b.Word), bar.Select(b => b.action + b.word), "D.app.main.buttons.items");
+            Assert.IsTrue(bar.All(b => b.icon == ""), "U-ICONS-2: a bar item shows its action's own function");
             var shown = ItemListRule.Resolve(bar, registry, spec, new ActionContext()).Shown.Select(s => s.Action).ToList();
             CollectionAssert.AreEqual(new[] { "explore", "menu", "you" }, shown, "shell_bar: Explore · ✦ · You");
             Assert.IsTrue(ActionBarRule.Shows(shown.Count) && ActionBarRule.GuideInBar(shown, true) && !ActionBarRule.GuideInBar(shown, false));
@@ -212,20 +209,16 @@ namespace TileStories.Editor.Tests
             r.Register(new FootControlDef("city", "Today's city bar", "Geo"));
             r.Register(new FootControlDef("loupe", "The time loupe", "Find"));
             var s = new FootSlotState();
-            // the Lab's pairs (time-control.js tcShow closes the city bar; map-layers.js mlOpen closes the time control; time-loupe.js
-            // tlOpen closes the time control) ...
             Assert.AreEqual("", FootControlSlot.Open(s, "time", r));
             Assert.AreEqual("time", FootControlSlot.Open(s, "city", r), "Today's city takes the time control's place");
             Assert.AreEqual("city", FootControlSlot.Open(s, "time", r), "Through time takes the city bar's place");
             Assert.AreEqual("time", FootControlSlot.Open(s, "loupe", r), "the loupe takes the time control's place");
-            // ... and where the Lab lets two stand (the loupe beside the city bar, the time control over the loupe): one here too
             Assert.AreEqual("loupe", FootControlSlot.Open(s, "city", r), "decided: one control for all three (the Lab keeps the loupe)");
             Assert.AreEqual("", FootControlSlot.Open(s, "city", r), "the same control again: nothing leaves");
             Assert.IsFalse(FootControlSlot.Close(s, "time"));
             Assert.IsTrue(FootControlSlot.Close(s, "city"));
             Assert.AreEqual("", s.Open);
             Assert.Throws<ArgumentException>(() => FootControlSlot.Open(s, "compass", r), "a domain with no registered control");
-            // leaving the wall's home closes it, unless a scene holds it (a journey's time control)
             FootControlSlot.Open(s, "time", r);
             Assert.AreEqual("", FootControlSlot.ScreenChanged(s, FootControlSlot.OnWallHome("main", "closed")));
             Assert.AreEqual("time", FootControlSlot.ScreenChanged(s, FootControlSlot.OnWallHome("main", "half")), "a card opened");

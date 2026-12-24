@@ -1,12 +1,12 @@
+// The floating video: a playing video left small at the top right.
+// 1.2.9 > Item page > Leaving while playing = Floating video: a glass panel on the pages layer under the search:
+// the frame, play/pause, the progress, the time, X (stops the video).
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
 
 namespace TileStories.Media
 {
-    // The floating video: a playing video left small at the top right.
-    // With 1.2.9 > Item page > Leaving while playing = Floating video, closing a page with its video playing leaves this glass panel on the
-    // pages layer, right under the search (never over the bar): the frame, play/pause, the progress, the time, X (stops the video). A tap on
     public sealed class FloatingVideo
     {
         public const string Block = "md-float";
@@ -41,7 +41,7 @@ namespace TileStories.Media
             Root.Add(Frame);
             var row = new VisualElement { name = "row" };
             row.AddToClassList(Block + "__row");
-            PlayKey = new TsIconButton("pause", "glass", "s", Toggle) { name = "float-play", tooltip = AppWords.Get("md_key_play") };
+            PlayKey = new TsIconButton(TsIcons.Pause, "glass", "s", Toggle) { name = "float-play", tooltip = AppWords.Get("md_key_play") };
             row.Add(PlayKey);
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
             words.AddToClassList(Block + "__words");
@@ -51,7 +51,7 @@ namespace TileStories.Media
             Time.AddToClassList(Block + "__time");
             words.Add(Time);
             row.Add(words);
-            CloseKey = new TsIconButton("close", "glass", "s", () => Close(true)) { name = "float-close", tooltip = AppWords.Get("md_floating_close") };
+            CloseKey = new TsIconButton(TsIcons.Close, "glass", "s", () => Close(true)) { name = "float-close", tooltip = AppWords.Get("md_floating_close") };
             row.Add(CloseKey);
             Root.Add(row);
             layer.Add(Root);
@@ -92,7 +92,7 @@ namespace TileStories.Media
         {
             if (_video.Current == null || !_video.Current.Media || _video.State == CardVideoState.Idle) { Close(false); return; }
             Frame.image = _video.HasFrame ? _video.Texture : null;
-            PlayKey.Icon = _video.State == CardVideoState.Playing ? "pause" : "play";
+            PlayKey.Icon = _video.State == CardVideoState.Playing ? TsIcons.Pause : TsIcons.Play;
             float length = _video.Length;
             Progress.Value = length > 0f ? _video.Position / length : 0f;
             Time.text = AudioTimeRule.Format(_video.Position) + " / " + AudioTimeRule.Format(length);

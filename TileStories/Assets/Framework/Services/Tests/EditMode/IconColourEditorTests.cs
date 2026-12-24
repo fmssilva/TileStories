@@ -1,6 +1,6 @@
-// «Use icon colour» (1.2.4 Icons) on the real POI Editor window.
-// One choice per Style, bound by `field` to app/icons.json color: a click writes only the Style in the scope bar, one Undo step,
-// the record saves and reads back, empty = the defaults; the live applier carries it to a running app.
+// The 1.2.4 Icons rows on the real POI Editor window.
+// Colour: one choice per Style, a click writes only the scoped Style; labels: a box and a Label per function; each click one Undo step,
+// app/icons.json saves and reads back, no file = the defaults; the live applier carries it to a running app.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -120,6 +120,56 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual((false, true), (none.ColourOn(AppIconsSettings.Premium), none.ColourOn(AppIconsSettings.Playful)), "no file: the defaults");
             }
             finally { if (Directory.Exists(folder)) Directory.Delete(folder, true); }
+        }
+
+        [UnityTest]
+        public IEnumerator ShowIconLabels_AndALabel_AClickEach_OneUndo_AndTheFileRoundTrips()
+        {
+            const string Show = "app.design-system.elements.show-icon-labels", Labels = "app.design-system.elements.icon-labels";
+            yield return Open(AppIconsSettings.Premium);
+            var box = _rows.SingleOrDefault(r => r.Id == Show);
+            Assert.AreEqual(("Show icon labels", "switch", "false"), (box.Label, box.Family, box.Value), "the box, off by default");
+            Assert.IsTrue(_rows.Any(r => r.Id == Labels), "the Labels table is drawn");
+            int undo = _window.UndoStepsLeft;
+            EditorRowDrawers.PickForTest = (row, shown) => row.Id == Show ? "true" : null;
+            _window.Send(new Event { type = EventType.ExecuteCommand, commandName = "TileStoriesTestPick" });
+            EditorRowDrawers.PickForTest = null;
+            Assert.AreEqual((true, undo + 1), (Record.show_labels, _window.UndoStepsLeft), "a click turns it on, one Undo step");
+
+            EditorPartContext.SetOpen(Part, Labels, true);
+            yield return Repaint();
+            string mapRow = Labels + "." + TsIcons.Map;
+            var line = _rows.SingleOrDefault(r => r.Id == mapRow);
+            Assert.AreEqual((TsIcons.Of(TsIcons.Map).Meaning, "text", ""), (line.Label, line.Family, line.Value), "a line per function, named by its meaning, empty");
+            Assert.AreEqual(TsIcons.All.Count, _rows.Count(r => r.Id.StartsWith(Labels + ".")), "every function has its Label");
+            undo = _window.UndoStepsLeft;
+            EditorRowDrawers.PickForTest = (row, shown) => row.Id == mapRow ? "Planta" : null;
+            _window.Send(new Event { type = EventType.ExecuteCommand, commandName = "TileStoriesTestPick" });
+            EditorRowDrawers.PickForTest = null;
+            Assert.AreEqual(("Planta", undo + 1), (Record.LabelOf(TsIcons.Map), _window.UndoStepsLeft), "the word is the map's, one Undo step");
+            yield return _window.PressUndo();
+            Assert.AreEqual("", Record.LabelOf(TsIcons.Map), "Undo takes it off");
+            yield return _window.PressRedo();
+            Assert.AreEqual("Planta", Record.LabelOf(TsIcons.Map), "Redo puts it back");
+
+            string folder = Path.Combine(Path.GetFullPath("Temp"), "__IconLabelsEditorTests");
+            if (Directory.Exists(folder)) Directory.Delete(folder, true);
+            try
+            {
+                var documents = new WallDocumentSet { Config = TestWall.LoadWithoutSwitches() };
+                documents.Records[AppShellRegistrations.Icons.Id] = Record;
+                WallDataStore.Save(folder, documents, new SortedDictionary<string, string>(), out _);
+                var again = WallDataStore.LoadRecords(folder, AppDocumentFamilies.Build()).Record(AppShellRegistrations.Icons);
+                Assert.AreEqual((true, "Planta"), (again.show_labels, again.LabelOf(TsIcons.Map)), "app/icons.json keeps both");
+                AppDesignHost.ApplyIcons(again);
+                Assert.AreEqual("Planta", ThemeController.IconLabel(TsIcons.Map), "the app shows the author's word");
+            }
+            finally
+            {
+                ThemeController.SetIconLabels(false, null);
+                EditorPartContext.SetOpen(Part, Labels, false);
+                if (Directory.Exists(folder)) Directory.Delete(folder, true);
+            }
         }
 
         [Test]

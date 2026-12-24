@@ -22,6 +22,7 @@ namespace TileStories.Services
         public TsChevron(string direction, string form = Primary, Action clicked = null)
         {
             AddToClassList(Block);
+            AddToClassList(TsIconButton.NoIconLabelsClass);
             Button = new TsIconButton(TsIcons.Down, "glass", "s", clicked) { name = "button", Light = true };
             Add(Button);
             Disc = Button.Q(className: TsIconButton.Block + "__disc");

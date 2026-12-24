@@ -1,15 +1,12 @@
+// The app's one router: screens, sheet stops, overlays and path changes.
+// One RouterState; each call asks RouterRule and raises one Changed per change, in order, and PageReturned for a page shown again.
+// InnerBack: the shown page's own steps, asked before the path's line (MD-548); a page kind's icon is a function (the path list).
 using System;
 using System.Collections.Generic;
 using TileStories.Services;
 
 namespace TileStories.AppShell
 {
-    // The app's one router: every screen, sheet stop, overlay and path change goes through RouterRule here.
-    // One RouterState; each call asks the pure rule and raises one Changed per change it made, in order, and PageReturned for a page shown
-    // again (a "page" change going back). The launch's rule (AppFlowRule) moves the same state and hands its changes to Raise. Nothing is
-    // saved and nothing is logged (the v1 event list has no screen event). WallPictureOn: the camera's picture is there (true until the
-    // camera's own block). InnerBack: the shown page's own steps (the card's menu, row, Full → Half → Peek, its close), asked after the
-    // overlays and before the path's line (MD-548 with Q1; set by the screens host). OwnsBackKey: the screens host reads the Back key.
     public sealed class AppRouter : IScreenRouter
     {
         private readonly AppScreenSet _set;
@@ -18,12 +15,9 @@ namespace TileStories.AppShell
         public bool WallPictureOn { get; set; } = true;
         public Func<bool> InnerBack { get; set; }
         public bool OwnsBackKey { get; set; }
-        // An address's name (MD-518, NB-74: never stored): a screen key → its word; else the show-target registry's last node
         public Func<string, string> NameOf { get; set; } = DefaultName;
-        // An address's picture for the path's list (a media path, "" none: the row shows its kind's icon); composed at boot (AppScreens)
         public Func<string, string> PictureOf { get; set; } = _ => "";
 
-        // One change of what the phone shows
         public event Action<RouterChange> Changed;
         public event Action<string, object> PageReturned;
         public event Action PathChanged;
@@ -43,8 +37,6 @@ namespace TileStories.AppShell
 
         public bool IsOpen(string overlay) => RouterRule.IsOpen(State, overlay);
 
-        // Back: the top overlay, the shown page's own steps, one line of the path (the root: the path closed), the open sheet, the screen
-        // before; null when there is nothing to go back to
         public string Back()
         {
             if (State.Overlays.Count == 0 && InnerBack?.Invoke() == true) return "inner";
@@ -78,7 +70,6 @@ namespace TileStories.AppShell
 
         public void EndGuide() => RouterRule.EndGuide(State);
 
-        // The head's path in names: the base's word, the root's place (else its own name), the previous page's name
         public PathCrumbNames Crumb()
         {
             var c = RouterRule.Crumb(State);
@@ -106,18 +97,16 @@ namespace TileStories.AppShell
             return rows;
         }
 
-        // A page kind's icon in the path's list (MD-549; the app names its kinds, the kit's list only shows the icon)
         public static string IconOf(string kind) => kind switch
         {
-            "card" => "pin",
-            "gallery" => "gallery",
-            "item" or "viewer" => "image",
-            "story" => "tour",
-            "game" => "star",
+            "card" => TsIcons.Visit,
+            "gallery" => TsIcons.Gallery,
+            "item" or "viewer" => TsIcons.Media,
+            "story" => TsIcons.Story,
+            "game" => TsIcons.Games,
             _ => "",
         };
 
-        // Tell the listeners of changes a rule already made on State (the launch's); a page shown again also raises PageReturned
         public void Raise(IEnumerable<RouterChange> changes)
         {
             bool path = false;
@@ -130,7 +119,6 @@ namespace TileStories.AppShell
             NotePath(path);
         }
 
-        // PathChanged once when the path or the list moved (`changed`: a page change was raised) since the last note
         private void NotePath(bool changed)
         {
             string mark = PathMark();
@@ -139,7 +127,6 @@ namespace TileStories.AppShell
             PathChanged?.Invoke();
         }
 
-        // What a head and the list draw from: the path's pages and whether the list is open (a change raises PathChanged once)
         private string _lastMark = "";
         private string PathMark()
         {
@@ -159,15 +146,12 @@ namespace TileStories.AppShell
 
         private string Name(string address) => string.IsNullOrEmpty(address) ? "" : NameOf?.Invoke(address) ?? "";
 
-        // The place of a root page ("poi:<id>" of "poi:<id>/s:media"), "" when it is not a place's
         public static string PlaceOf(string address)
         {
             var segments = ShowTarget.Parse(address ?? "");
             return segments != null && segments.Count > 0 && segments[0].Prefix == ShowTarget.Place ? segments[0].ToString() : "";
         }
 
-        // The framework's names: a base's word (the wall, Explore, You); a page's name from the app's show targets: its deepest node that
-        // resolves (a viewer page under a block takes the block's name); "" when nothing resolves
         public static string DefaultName(string address)
         {
             if (address == RouterRule.Main) return AppWords.Get("main_bar_wall");

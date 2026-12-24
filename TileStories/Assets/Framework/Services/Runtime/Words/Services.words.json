@@ -345,6 +345,594 @@
       "where": "The Celebration's stamp in Playful: the piece is in its place (MD-144).",
       "cells": [{"key": "en", "value": "Yes!"}, {"key": "pt", "value": "Boa!"}],
       "lab": []
+    },
+    {
+      "key": "ic_model_3d",
+      "owner": "ap:icons",
+      "where": "The word under the model_3d icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "3D"}, {"key": "pt", "value": "3D"}],
+      "lab": []
+    },
+    {
+      "key": "ic_view_360",
+      "owner": "ap:icons",
+      "where": "The word under the view_360 icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "360°"}, {"key": "pt", "value": "360°"}],
+      "lab": []
+    },
+    {
+      "key": "ic_before_after",
+      "owner": "ap:icons",
+      "where": "The word under the before_after icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Then & now"}, {"key": "pt", "value": "Antes e agora"}],
+      "lab": []
+    },
+    {
+      "key": "ic_media",
+      "owner": "ap:icons",
+      "where": "The word under the media icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Media"}, {"key": "pt", "value": "Média"}],
+      "lab": []
+    },
+    {
+      "key": "ic_gallery",
+      "owner": "ap:icons",
+      "where": "The word under the gallery icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Gallery"}, {"key": "pt", "value": "Galeria"}],
+      "lab": []
+    },
+    {
+      "key": "ic_animate",
+      "owner": "ap:icons",
+      "where": "The word under the animate icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Animate"}, {"key": "pt", "value": "Animar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_compose",
+      "owner": "ap:icons",
+      "where": "The word under the compose icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Compose"}, {"key": "pt", "value": "Compor"}],
+      "lab": []
+    },
+    {
+      "key": "ic_on_the_wall",
+      "owner": "ap:icons",
+      "where": "The word under the on_the_wall icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "On the wall"}, {"key": "pt", "value": "Na parede"}],
+      "lab": []
+    },
+    {
+      "key": "ic_to_screen",
+      "owner": "ap:icons",
+      "where": "The word under the to_screen icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "On screen"}, {"key": "pt", "value": "No ecrã"}],
+      "lab": []
+    },
+    {
+      "key": "ic_full_screen",
+      "owner": "ap:icons",
+      "where": "The word under the full_screen icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Full screen"}, {"key": "pt", "value": "Ecrã inteiro"}],
+      "lab": []
+    },
+    {
+      "key": "ic_fit",
+      "owner": "ap:icons",
+      "where": "The word under the fit icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Fit"}, {"key": "pt", "value": "Caber"}],
+      "lab": []
+    },
+    {
+      "key": "ic_points",
+      "owner": "ap:icons",
+      "where": "The word under the points icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Points"}, {"key": "pt", "value": "Pontos"}],
+      "lab": []
+    },
+    {
+      "key": "ic_guided_tour",
+      "owner": "ap:icons",
+      "where": "The word under the guided_tour icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Tour"}, {"key": "pt", "value": "Visita"}],
+      "lab": []
+    },
+    {
+      "key": "ic_see_through",
+      "owner": "ap:icons",
+      "where": "The word under the see_through icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "See through"}, {"key": "pt", "value": "Ver através"}],
+      "lab": []
+    },
+    {
+      "key": "ic_turn_phone",
+      "owner": "ap:icons",
+      "where": "The word under the turn_phone icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Turn phone"}, {"key": "pt", "value": "Rodar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_play",
+      "owner": "ap:icons",
+      "where": "The word under the play icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Play"}, {"key": "pt", "value": "Tocar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_cc",
+      "owner": "ap:icons",
+      "where": "The word under the cc icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Captions"}, {"key": "pt", "value": "Legendas"}],
+      "lab": []
+    },
+    {
+      "key": "ic_video",
+      "owner": "ap:icons",
+      "where": "The word under the video icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Video"}, {"key": "pt", "value": "Vídeo"}],
+      "lab": []
+    },
+    {
+      "key": "ic_about",
+      "owner": "ap:icons",
+      "where": "The word under the about icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "About"}, {"key": "pt", "value": "Sobre"}],
+      "lab": []
+    },
+    {
+      "key": "ic_story",
+      "owner": "ap:icons",
+      "where": "The word under the story icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Stories"}, {"key": "pt", "value": "Histórias"}],
+      "lab": []
+    },
+    {
+      "key": "ic_guide",
+      "owner": "ap:icons",
+      "where": "The word under the guide icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Guide"}, {"key": "pt", "value": "Guia"}],
+      "lab": []
+    },
+    {
+      "key": "ic_listen",
+      "owner": "ap:icons",
+      "where": "The word under the listen icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Listen"}, {"key": "pt", "value": "Ouvir"}],
+      "lab": []
+    },
+    {
+      "key": "ic_games",
+      "owner": "ap:icons",
+      "where": "The word under the games icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Games"}, {"key": "pt", "value": "Jogos"}],
+      "lab": []
+    },
+    {
+      "key": "ic_visit",
+      "owner": "ap:icons",
+      "where": "The word under the visit icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Visit"}, {"key": "pt", "value": "Visitar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_community",
+      "owner": "ap:icons",
+      "where": "The word under the community icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Community"}, {"key": "pt", "value": "Comunidade"}],
+      "lab": []
+    },
+    {
+      "key": "ic_sources",
+      "owner": "ap:icons",
+      "where": "The word under the sources icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Sources"}, {"key": "pt", "value": "Fontes"}],
+      "lab": []
+    },
+    {
+      "key": "ic_search",
+      "owner": "ap:icons",
+      "where": "The word under the search icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Search"}, {"key": "pt", "value": "Procurar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_send",
+      "owner": "ap:icons",
+      "where": "The word under the send icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Send"}, {"key": "pt", "value": "Enviar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_filter",
+      "owner": "ap:icons",
+      "where": "The word under the filter icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Filter"}, {"key": "pt", "value": "Filtrar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_order",
+      "owner": "ap:icons",
+      "where": "The word under the order icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Order"}, {"key": "pt", "value": "Ordem"}],
+      "lab": []
+    },
+    {
+      "key": "ic_map",
+      "owner": "ap:icons",
+      "where": "The word under the map icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Map"}, {"key": "pt", "value": "Mapa"}],
+      "lab": []
+    },
+    {
+      "key": "ic_explore",
+      "owner": "ap:icons",
+      "where": "The word under the explore icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Explore"}, {"key": "pt", "value": "Explorar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_history",
+      "owner": "ap:icons",
+      "where": "The word under the history icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "History"}, {"key": "pt", "value": "Histórico"}],
+      "lab": []
+    },
+    {
+      "key": "ic_back",
+      "owner": "ap:icons",
+      "where": "The word under the back icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Back"}, {"key": "pt", "value": "Voltar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_close",
+      "owner": "ap:icons",
+      "where": "The word under the close icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Close"}, {"key": "pt", "value": "Fechar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_minimise",
+      "owner": "ap:icons",
+      "where": "The word under the minimise icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Minimise"}, {"key": "pt", "value": "Minimizar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_save",
+      "owner": "ap:icons",
+      "where": "The word under the save icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Save"}, {"key": "pt", "value": "Guardar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_share",
+      "owner": "ap:icons",
+      "where": "The word under the share icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Share"}, {"key": "pt", "value": "Partilhar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_download",
+      "owner": "ap:icons",
+      "where": "The word under the download icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Download"}, {"key": "pt", "value": "Descarregar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_cloud",
+      "owner": "ap:icons",
+      "where": "The word under the cloud icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Cloud"}, {"key": "pt", "value": "Nuvem"}],
+      "lab": []
+    },
+    {
+      "key": "ic_ar",
+      "owner": "ap:icons",
+      "where": "The word under the ar icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "AR"}, {"key": "pt", "value": "RA"}],
+      "lab": []
+    },
+    {
+      "key": "ic_you",
+      "owner": "ap:icons",
+      "where": "The word under the you icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "You"}, {"key": "pt", "value": "Tu"}],
+      "lab": []
+    },
+    {
+      "key": "ic_settings",
+      "owner": "ap:icons",
+      "where": "The word under the settings icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Settings"}, {"key": "pt", "value": "Definições"}],
+      "lab": []
+    },
+    {
+      "key": "ic_language",
+      "owner": "ap:icons",
+      "where": "The word under the language icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Language"}, {"key": "pt", "value": "Língua"}],
+      "lab": []
+    },
+    {
+      "key": "ic_text_size",
+      "owner": "ap:icons",
+      "where": "The word under the text_size icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Text size"}, {"key": "pt", "value": "Texto"}],
+      "lab": []
+    },
+    {
+      "key": "ic_mode",
+      "owner": "ap:icons",
+      "where": "The word under the mode icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Light/dark"}, {"key": "pt", "value": "Claro/escuro"}],
+      "lab": []
+    },
+    {
+      "key": "ic_sound",
+      "owner": "ap:icons",
+      "where": "The word under the sound icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Sound"}, {"key": "pt", "value": "Som"}],
+      "lab": []
+    },
+    {
+      "key": "ic_offline",
+      "owner": "ap:icons",
+      "where": "The word under the offline icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Offline"}, {"key": "pt", "value": "Sem rede"}],
+      "lab": []
+    },
+    {
+      "key": "ic_warning",
+      "owner": "ap:icons",
+      "where": "The word under the warning icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Warning"}, {"key": "pt", "value": "Aviso"}],
+      "lab": []
+    },
+    {
+      "key": "ic_error",
+      "owner": "ap:icons",
+      "where": "The word under the error icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Error"}, {"key": "pt", "value": "Erro"}],
+      "lab": []
+    },
+    {
+      "key": "ic_info",
+      "owner": "ap:icons",
+      "where": "The word under the info icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Info"}, {"key": "pt", "value": "Info"}],
+      "lab": []
+    },
+    {
+      "key": "ic_ar_searching",
+      "owner": "ap:icons",
+      "where": "The word under the ar_searching icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Searching"}, {"key": "pt", "value": "A procurar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_ar_point",
+      "owner": "ap:icons",
+      "where": "The word under the ar_point icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Point"}, {"key": "pt", "value": "Apontar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_ar_found",
+      "owner": "ap:icons",
+      "where": "The word under the ar_found icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Found"}, {"key": "pt", "value": "Encontrada"}],
+      "lab": []
+    },
+    {
+      "key": "ic_ar_limited",
+      "owner": "ap:icons",
+      "where": "The word under the ar_limited icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Limited"}, {"key": "pt", "value": "Limitada"}],
+      "lab": []
+    },
+    {
+      "key": "ic_ar_relocalising",
+      "owner": "ap:icons",
+      "where": "The word under the ar_relocalising icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Finding"}, {"key": "pt", "value": "A reencontrar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_ar_lost",
+      "owner": "ap:icons",
+      "where": "The word under the ar_lost icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Lost"}, {"key": "pt", "value": "Perdida"}],
+      "lab": []
+    },
+    {
+      "key": "ic_scale",
+      "owner": "ap:icons",
+      "where": "The word under the scale icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Scale"}, {"key": "pt", "value": "Escala"}],
+      "lab": []
+    },
+    {
+      "key": "ic_move",
+      "owner": "ap:icons",
+      "where": "The word under the move icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Move"}, {"key": "pt", "value": "Mover"}],
+      "lab": []
+    },
+    {
+      "key": "ic_reset",
+      "owner": "ap:icons",
+      "where": "The word under the reset icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Reset"}, {"key": "pt", "value": "Repor"}],
+      "lab": []
+    },
+    {
+      "key": "ic_undo",
+      "owner": "ap:icons",
+      "where": "The word under the undo icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Undo"}, {"key": "pt", "value": "Desfazer"}],
+      "lab": []
+    },
+    {
+      "key": "ic_check",
+      "owner": "ap:icons",
+      "where": "The word under the check icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Feito"}],
+      "lab": []
+    },
+    {
+      "key": "ic_up",
+      "owner": "ap:icons",
+      "where": "The word under the up icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Up"}, {"key": "pt", "value": "Cima"}],
+      "lab": []
+    },
+    {
+      "key": "ic_down",
+      "owner": "ap:icons",
+      "where": "The word under the down icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Down"}, {"key": "pt", "value": "Baixo"}],
+      "lab": []
+    },
+    {
+      "key": "ic_forward",
+      "owner": "ap:icons",
+      "where": "The word under the forward icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Open"}, {"key": "pt", "value": "Abrir"}],
+      "lab": []
+    },
+    {
+      "key": "ic_more",
+      "owner": "ap:icons",
+      "where": "The word under the more icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "More"}, {"key": "pt", "value": "Mais"}],
+      "lab": []
+    },
+    {
+      "key": "ic_add",
+      "owner": "ap:icons",
+      "where": "The word under the add icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Add"}, {"key": "pt", "value": "Adicionar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_mic",
+      "owner": "ap:icons",
+      "where": "The word under the mic icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Speak"}, {"key": "pt", "value": "Falar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_trash",
+      "owner": "ap:icons",
+      "where": "The word under the trash icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Delete"}, {"key": "pt", "value": "Apagar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_lock",
+      "owner": "ap:icons",
+      "where": "The word under the lock icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Locked"}, {"key": "pt", "value": "Fechado"}],
+      "lab": []
+    },
+    {
+      "key": "ic_spark",
+      "owner": "ap:icons",
+      "where": "The word under the spark icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Guide"}, {"key": "pt", "value": "Guia"}],
+      "lab": []
+    },
+    {
+      "key": "ic_sparkles",
+      "owner": "ap:icons",
+      "where": "The word under the sparkles icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "New"}, {"key": "pt", "value": "Novo"}],
+      "lab": []
+    },
+    {
+      "key": "ic_pause",
+      "owner": "ap:icons",
+      "where": "The word under the pause icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Pause"}, {"key": "pt", "value": "Pausa"}],
+      "lab": []
+    },
+    {
+      "key": "ic_stop",
+      "owner": "ap:icons",
+      "where": "The word under the stop icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Stop"}, {"key": "pt", "value": "Parar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_prev",
+      "owner": "ap:icons",
+      "where": "The word under the prev icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Previous"}, {"key": "pt", "value": "Anterior"}],
+      "lab": []
+    },
+    {
+      "key": "ic_next",
+      "owner": "ap:icons",
+      "where": "The word under the next icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}],
+      "lab": []
+    },
+    {
+      "key": "ic_back10",
+      "owner": "ap:icons",
+      "where": "The word under the back10 icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "−10 s"}, {"key": "pt", "value": "−10 s"}],
+      "lab": []
+    },
+    {
+      "key": "ic_fwd10",
+      "owner": "ap:icons",
+      "where": "The word under the fwd10 icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "+10 s"}, {"key": "pt", "value": "+10 s"}],
+      "lab": []
+    },
+    {
+      "key": "ic_compare",
+      "owner": "ap:icons",
+      "where": "The word under the compare icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Compare"}, {"key": "pt", "value": "Comparar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_arrow",
+      "owner": "ap:icons",
+      "where": "The word under the arrow icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "This way"}, {"key": "pt", "value": "Por aqui"}],
+      "lab": []
+    },
+    {
+      "key": "ic_camera_off",
+      "owner": "ap:icons",
+      "where": "The word under the camera_off icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "No camera"}, {"key": "pt", "value": "Sem câmara"}],
+      "lab": []
+    },
+    {
+      "key": "ic_camera",
+      "owner": "ap:icons",
+      "where": "The word under the camera icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Camera"}, {"key": "pt", "value": "Câmara"}],
+      "lab": []
+    },
+    {
+      "key": "ic_turn_model",
+      "owner": "ap:icons",
+      "where": "The word under the turn_model icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Turn"}, {"key": "pt", "value": "Rodar"}],
+      "lab": []
+    },
+    {
+      "key": "ic_style",
+      "owner": "ap:icons",
+      "where": "The word under the style icon when 1.2.4 Icons \u00abShow icon labels\u00bb is on (U-ICONS-2); an author's Label wins.",
+      "cells": [{"key": "en", "value": "Style"}, {"key": "pt", "value": "Estilo"}],
+      "lab": []
     }
   ]
 }

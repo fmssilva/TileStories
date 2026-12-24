@@ -28,3 +28,6 @@ Cada uma com dono ou recomendação; vinda do Refresh §10.9 (13 dez).
 - **Barra de topo (auditoria 24 Dez):** U-CL-CARD-2: o ✕ do cartão entra no `TsTopBar` (hoje `TsIconButton("close")` ao lado, `PoiCardSheetView.cs:213-221`); `NavMenuHeader` (`NavItems.cs` ~110) → `TsTopBar` InPanel; decidir se o slot de topo da navegação (`NavSlots.Top`) vai para `TsTopBar.Filters`. U-CL-CARD-3: chips do Takeover (`TakeoverView.cs:56-61`) → `View.Bar.Filters(...)`; renomear as classes `-head/-top/-band` dos blocos (G-H A6/A7/A9-A11).
 - **Prints U-TOPBAR-PRINTS (24 Dez):** cabeça do cartão meio/inteiro com faixa opaca vazia e bordo duro sobre a imagem, ✕ fora da barra; a cabeça da doca do mundo tem o mesmo padrão → corrigir as duas numa só cabeça `TsTopBar` de largura inteira na U-CL-CARD-2.
 - **Visto nos prints da U-WC2-DEPTH (24 Dez):** cartão About no Playful claro sobre a parede: texto escuro sobre fundo escuro, ilegível → primeira coisa na U-CL-CARD-2 (cor do texto pelo token do look, não local).
+
+## U-ICONS-2 (24 dez) — open
+- The card's own top bar (✕/⌄, Share) has no icon labels yet (opts out); its labels → U-CL-CARD-2.

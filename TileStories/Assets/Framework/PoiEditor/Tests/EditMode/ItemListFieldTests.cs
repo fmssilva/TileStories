@@ -1,3 +1,6 @@
+// The item-list row's edits: pick, move, remove and add.
+// ItemListEdits (what the Editor's ItemListField buttons call) on the Lab's actions; a pick takes the action's words, its icon stays the action's own;
+// add takes the first unused action, past the cap it still adds and the list warns, never locks.
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -5,21 +8,18 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The item-list row's edits: pick, move, remove and add, warned past the cap.
-    // The item-list row's edits (ItemListEdits, what the Editor's ItemListField buttons call) on the Lab's actions: pick, move, remove,
-    // add (the first unused action; past the cap it still adds and the list warns, never locks)
     [Category("PoiEditor")]
     public class ItemListFieldTests
     {
         private static readonly ItemListSpec Buttons = new ItemListSpec("On tap > Buttons", ActionScope.Place, 5, "button");
 
         [Test]
-        public void Pick_TakesTheActionsIconAndWords()
+        public void Pick_TakesTheActionsWords_ItsIconStaysTheActionsOwn()
         {
             var registry = LabActionsFixture.Registry();
             var item = new ItemRef("card", "lines", "tap_story");
             ItemListEdits.Pick(item, registry.Find("save"));
-            Assert.AreEqual(("save", "heart", "tap_save"), (item.action, item.icon, item.word));
+            Assert.AreEqual(("save", "", "tap_save"), (item.action, item.icon, item.word), "U-ICONS-2: \"\" = the action's own function");
         }
 
         [Test]

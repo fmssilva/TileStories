@@ -1,4 +1,7 @@
-﻿using System.Collections;
+﻿// The system notices' dock and the network notice on the real scene.
+// Offline docks the banner under the search, OK folds it to the mark, the mark opens it; back online shows Back online, then nothing;
+// a card open shows the mark only; Start hides the dock; the dock passes taps outside its notices.
+using System.Collections;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -10,9 +13,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The system notices' dock and the network's notice on the REAL LivingRoomScene (the network stand-in): offline docks the banner
-    // under the search, its OK (a real tap) folds it to the mark, the mark (a real tap) opens it again; back online shows Back online in
-    // the mark's place, then nothing; a card open shows the mark only; Start hides the dock; the dock passes taps outside its notices;
     [Category("AppShell")]
     public class SystemNoticeDockSceneTests : SearchSceneFixture
     {
@@ -55,7 +55,7 @@ namespace TileStories.Tests
             yield return Frames();
             var banner = Shown;
             Assert.IsNotNull(banner, "offline: the banner docks");
-            Assert.AreEqual((false, "warn", "cloud", true), (banner.Compact, banner.Status, banner.Icon, banner.Wide));
+            Assert.AreEqual((false, "warn", TsIcons.Offline, true), (banner.Compact, banner.Status, banner.Icon, banner.Wide));
             Assert.AreEqual((AppWords.Get("state_offline_title"), AppWords.Get("net_off_line")), (banner.Words, banner.Sub), "the words, through AppWords");
             var search = SearchBar();
             Assert.IsNotNull(search, "precondition: the wall's search bar");
