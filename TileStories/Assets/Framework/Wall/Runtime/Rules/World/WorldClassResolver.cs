@@ -76,7 +76,9 @@ namespace TileStories.Wall
             return new HandlingLimits(Of(h => h.size_min, HandlingLimits.SizeMinDefault), Of(h => h.size_max, HandlingLimits.SizeMaxDefault),
                 Of(h => h.turn_deg_cm, HandlingLimits.DegPerCmDefault), Of(h => h.inertia_s, HandlingLimits.InertiaDefault), Of(h => h.tilt_max, HandlingLimits.TiltMaxDefault),
                 Mag(m => m.pos_cm, HandlingLimits.MagnetCmDefault), Mag(m => m.rot_deg, HandlingLimits.MagnetTwistDefault), Mag(m => m.tilt_deg, HandlingLimits.MagnetTiltDefault),
-                Mag(m => m.scale, HandlingLimits.MagnetScaleDefault), Of(h => h.controls_hide_s, HandlingLimits.HideDefault));
+                Mag(m => m.scale, HandlingLimits.MagnetScaleDefault), Of(h => h.controls_hide_s, HandlingLimits.HideDefault),
+                -Of(h => h.depth_behind_m, -HandlingLimits.DepthMinDefault), Of(h => h.depth_max_m, HandlingLimits.DepthMaxDefault),
+                Of(h => h.near_m, HandlingLimits.NearDefault), Of(h => h.gizmo_hide_s, HandlingLimits.GizmoHideDefault));
         }
 
         public static double FlyOf(FlyKind kind, WorldDocument wall, WorldDocument app = null)

@@ -1,6 +1,6 @@
 // The flat-wall stage for the world container's scene tests and prints.
 // Shows the flat wall at zoom 2, pans so the place's marker sits at a screen share (x right, y up; outside 0..1 = off screen, zoom 4, the first side the pan reaches) and hides the markers crowding it.
-// Drag: one real finger (its own touchscreen, focus-free) from one pixel to another in steps; Fingers, Turn, DoubleTap, Hold: the same for two fingers, taps and a held finger.
+// Drag: one real finger (its own touchscreen, focus-free) from one pixel to another in steps; Fingers, Turn, DoubleTap, Hold: the same for two fingers, taps and a held finger; Touches: a scripted sequence of finger events. Calm: the AR stage without the room scan, the wall's photo on the wall plane (U-WC2-8h's move prints).
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -132,6 +132,55 @@ namespace TileStories.Tests
             {
                 if (screen != null && screen.added) InputSystem.RemoveDevice(screen);
             }
+        }
+
+        public static IEnumerator Touches(System.Action<int> after, params (int Id, UnityEngine.InputSystem.TouchPhase Phase, Vector2 Px)[] steps)
+        {
+            using var input = new BackgroundSafeInput();
+            var screen = BackgroundSafeInput.AddEnabled<Touchscreen>();
+            try
+            {
+                for (int i = 0; i < 2; i++) yield return null;
+                for (int k = 0; k < steps.Length; k++)
+                {
+                    var (id, phase, px) = steps[k];
+                    InputSystem.QueueStateEvent(screen, new TouchState { touchId = id, phase = phase, position = px, pressure = 1f });
+                    yield return null;
+                    yield return null;
+                    after?.Invoke(k);
+                }
+                for (int i = 0; i < 3; i++) yield return null;
+            }
+            finally
+            {
+                if (screen != null && screen.added) InputSystem.RemoveDevice(screen);
+            }
+        }
+
+        public static IEnumerator Calm(WallSession session, List<GameObject> made, List<Renderer> hidden)
+        {
+            var host = WallArSessionHost.Of(session);
+            TileStories.Data.AppScreensSettings screens = null;
+            var read = session.Documents.Read(TileStories.AppShell.AppShellRegistrations.Screens, r => screens = r);
+            while (read.MoveNext()) yield return read.Current;
+            host.ShowFlat(true, TileStories.AppShell.AppLaunchHost.Picture(session, screens));
+            for (int i = 0; i < 3; i++) yield return null;
+            var photo = host.FlatView != null ? host.FlatView.Photo : null;
+            Assert.IsNotNull(photo, "precondition: the wall has a photo");
+            var copy = new GameObject("Calm wall photo") { layer = photo.gameObject.layer };
+            copy.transform.SetParent(session.MarkerSpawnRoot, false);
+            var local = photo.transform.localPosition;
+            copy.transform.localPosition = new Vector3(local.x, local.y, WallPrintsBackdrop.WallDepthM);
+            copy.transform.localScale = photo.transform.localScale;
+            var sprite = copy.AddComponent<SpriteRenderer>();
+            var tex = photo.sprite.texture;
+            sprite.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), photo.sprite.pixelsPerUnit);
+            sprite.sortingOrder = -100;
+            made.Add(copy);
+            host.ShowFlat(false);
+            for (int i = 0; i < 3; i++) yield return null;
+            foreach (var r in Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None))
+                if (r.enabled && !r.transform.IsChildOf(session.MarkerSpawnRoot)) { r.enabled = false; hidden.Add(r); }
         }
 
         public static IEnumerator DoubleTap(Vector2 px)

@@ -1,28 +1,76 @@
-// A laid picture on the wall: one sprite, no document.
-// The piece's body (U-WC2-2, REPLAN risk 4): a SpriteRenderer on the wall's plane (the flat wall photo's own way: the built-in sprite material, never stripped from a device build), its size in metres; turned by the visitor's pose (U-WC2-8g). Made by group.Lay only.
+// A laid picture on the wall: one mesh, its ghost, its shadow.
+// The piece's body (U-WC2-2; U-WC2-8h): a quad mesh on the Sprites/Default material (WorldLineView's; Cull Off, so its back shows mirrored), its size in metres, turned by the visitor's pose; cut at the wall plane (PieceTransformRule.Clip): the part in front whole, the part behind a ghost at PieceLook.Ghost with a dashed edge, the back seen from between faded the same; a soft shadow on the wall grows with depth (PieceTransformRule.ShadowScale). Made by group.Lay only.
+// WorldPiece hands it the look each frame (PieceLook, read from the kit's tokens there); the mesh rebuilds only when the cut, the side seen or the look change.
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace TileStories.Wall
 {
+    public readonly struct PieceLook
+    {
+        public readonly float Ghost, DashM, GapM, DashWidthM;
+        public readonly Color Dash, Shadow;
+
+        public PieceLook(float ghost, Color dash, float dashM, float gapM, float dashWidthM, Color shadow) =>
+            (Ghost, Dash, DashM, GapM, DashWidthM, Shadow) = (ghost, dash, dashM, gapM, dashWidthM, shadow);
+    }
+
     public sealed class PictureQuadContent
     {
-        public GameObject Body { get; }
-        public SpriteRenderer Renderer { get; }
-        public Vector2 SizeM { get; private set; }
+        public const string ShaderName = "Sprites/Default";
+        private static Material _plain, _shade;
+        private static Texture2D _soft;
 
-        private readonly Sprite _sprite;
-        private readonly float _aspect;
+        public GameObject Body { get; }
+        public MeshRenderer Renderer { get; }
+        public GameObject ShadowBody { get; }
+        public Vector2 SizeM { get; private set; }
+        public int BackCorners { get; private set; }
+        public int FrontCorners { get; private set; } = 4;
+        public bool BackSeen { get; private set; }
+        public bool ShadowShown => ShadowBody.activeSelf;
+        public float ShadowScale { get; private set; }
+        public float FrontAlpha { get; private set; } = 1f;
+        public float GhostAlpha { get; private set; }
+
+        private readonly Mesh _mesh = new() { name = "Laid picture" };
+        private readonly Mesh _shadowMesh;
+        private readonly Material _picture;
+        private readonly MeshRenderer _shadowRenderer;
+        private int _key;
+        private readonly float[] _distance = new float[4];
+        private PieceLook _look = new(1f, Color.clear, 0f, 0f, 0f, Color.clear);
+        private readonly List<Vector3> _v = new();
+        private readonly List<Vector2> _uv = new();
+        private readonly List<Color> _c = new();
+        private readonly List<int> _pictureTris = new(), _dashTris = new();
+        private readonly Color[] _shadowColours = new Color[4];
+        private Color _shadowInk = Color.clear;
+
+        public int Builds { get; private set; }
+
+        private static readonly Vector3[] Unit = { new(-0.5f, 0.5f, 0f), new(0.5f, 0.5f, 0f), new(0.5f, -0.5f, 0f), new(-0.5f, -0.5f, 0f) };
+        private static readonly Vector2[] UnitUv = { new(0f, 1f), new(1f, 1f), new(1f, 0f), new(0f, 0f) };
 
         internal PictureQuadContent(Transform parent, int layer, Texture picture, Vector2 sizeM)
         {
             Body = new GameObject("Laid picture") { layer = layer };
             Body.transform.SetParent(parent, false);
-            var tex = picture as Texture2D != null ? (Texture2D)picture : Texture2D.whiteTexture;
-            _aspect = tex.width > 0 ? (float)tex.height / tex.width : 1f;
-            _sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), Mathf.Max(1, tex.width));
-            Renderer = Body.AddComponent<SpriteRenderer>();
-            Renderer.sprite = _sprite;
+            _mesh.MarkDynamic();
+            _picture = new Material(Plain()) { mainTexture = picture != null ? picture : Texture2D.whiteTexture };
+            Body.AddComponent<MeshFilter>().sharedMesh = _mesh;
+            Renderer = Body.AddComponent<MeshRenderer>();
+            Renderer.sharedMaterials = new[] { _picture, Plain() };
+            ShadowBody = new GameObject("Piece shadow") { layer = layer };
+            ShadowBody.transform.SetParent(parent, false);
+            _shadowMesh = Quad();
+            ShadowBody.AddComponent<MeshFilter>().sharedMesh = _shadowMesh;
+            _shadowRenderer = ShadowBody.AddComponent<MeshRenderer>();
+            _shadowRenderer.sharedMaterial = ShadowMaterial();
+            _shadowRenderer.sortingOrder = -1;
+            ShadowBody.SetActive(false);
             Size(sizeM);
+            Build(new List<Vector3>(Unit), new List<Vector2>(UnitUv), new List<Vector3>(), new List<Vector2>(), new List<bool>(), false);
         }
 
         public void Size(Vector2 sizeM)
@@ -39,13 +87,182 @@ namespace TileStories.Wall
             Body.transform.localScale = Scale(wall.lossyScale);
         }
 
+        public void Cut(Transform wall, Vector3 eye, PieceLook look)
+        {
+            var t = Body.transform;
+            var d = _distance;
+            bool behind = false;
+            for (int i = 0; i < 4; i++)
+            {
+                d[i] = -Vector3.Dot(t.TransformPoint(Unit[i]) - wall.position, wall.forward.normalized);
+                behind |= d[i] < 0f;
+            }
+            bool back = PieceTransformRule.BackSeen(eye, t.position, -t.forward);
+            int key = System.HashCode.Combine(back, Mathf.RoundToInt(look.Ghost * 1000f), look.Dash, Mathf.RoundToInt(look.DashM * 1e5f), Mathf.RoundToInt(look.DashWidthM * 1e5f), behind);
+            if (behind)
+                for (int i = 0; i < 4; i++) key = System.HashCode.Combine(key, Mathf.RoundToInt(d[i] * 1000f), Mathf.RoundToInt(SizeM.x * 1000f), Mathf.RoundToInt(SizeM.y * 1000f));
+            if (key == _key) return;
+            _key = key;
+            _look = look;
+            BackSeen = back;
+            var cut = PieceTransformRule.Clip(Unit, UnitUv, d);
+            Build(cut.Front, cut.FrontUv, cut.Back, cut.BackUv, cut.BackEdge, back);
+        }
+
+        public void Shade(Transform wall, Vector3 foot, Quaternion flat, float depthM, Color shadow)
+        {
+            ShadowScale = PieceTransformRule.ShadowScale(depthM);
+            bool on = ShadowScale > 0f && shadow.a > 0f;
+            if (ShadowBody.activeSelf != on) ShadowBody.SetActive(on);
+            if (!on) return;
+            var s = wall.lossyScale;
+            ShadowBody.transform.SetPositionAndRotation(foot - wall.forward * (WorldPiece.LiftM / 2f), flat);
+            ShadowBody.transform.localScale = new Vector3(SizeM.x * ShadowScale / Mathf.Max(1e-6f, s.x), SizeM.y * ShadowScale / Mathf.Max(1e-6f, s.y), 1f);
+            var c = shadow;
+            c.a /= ShadowScale * ShadowScale;
+            if (c == _shadowInk) return;
+            _shadowInk = c;
+            for (int i = 0; i < 4; i++) _shadowColours[i] = c;
+            _shadowMesh.colors = _shadowColours;
+        }
+
+        private void Build(List<Vector3> front, List<Vector2> frontUv, List<Vector3> back, List<Vector2> backUv, List<bool> outer, bool backSeen)
+        {
+            List<Vector3> v = _v;
+            List<Vector2> uv = _uv;
+            List<Color> c = _c;
+            List<int> picture = _pictureTris, dashes = _dashTris;
+            v.Clear(); uv.Clear(); c.Clear(); picture.Clear(); dashes.Clear();
+            Builds++;
+            GhostAlpha = _look.Ghost;
+            FrontAlpha = backSeen ? _look.Ghost : 1f;
+            BackCorners = back.Count;
+            FrontCorners = front.Count;
+            Fan(back, backUv, White(GhostAlpha), v, uv, c, picture);
+            Fan(front, frontUv, White(FrontAlpha), v, uv, c, picture);
+            if (back.Count >= 3 && _look.DashM > 0f && _look.Dash.a > 0f) Dashes(back, outer, v, uv, c, dashes);
+            _mesh.Clear();
+            _mesh.subMeshCount = 2;
+            _mesh.SetVertices(v);
+            _mesh.SetUVs(0, uv);
+            _mesh.SetColors(c);
+            _mesh.SetTriangles(picture, 0);
+            _mesh.SetTriangles(dashes, 1);
+            _mesh.RecalculateBounds();
+        }
+
+        private static Color White(float alpha)
+        {
+            var w = Color.white;
+            w.a = alpha;
+            return w;
+        }
+
+        private static void Fan(List<Vector3> poly, List<Vector2> polyUv, Color colour, List<Vector3> v, List<Vector2> uv, List<Color> c, List<int> t)
+        {
+            if (poly.Count < 3) return;
+            int at = v.Count;
+            for (int i = 0; i < poly.Count; i++)
+            {
+                v.Add(poly[i]);
+                uv.Add(polyUv[i]);
+                c.Add(colour);
+            }
+            for (int i = 1; i < poly.Count - 1; i++)
+            {
+                t.Add(at);
+                t.Add(at + i);
+                t.Add(at + i + 1);
+            }
+        }
+
+        private void Dashes(List<Vector3> poly, List<bool> outer, List<Vector3> v, List<Vector2> uv, List<Color> c, List<int> t)
+        {
+            var s = Body.transform.lossyScale;
+            float sx = Mathf.Max(1e-6f, Mathf.Abs(s.x)), sy = Mathf.Max(1e-6f, Mathf.Abs(s.y));
+            var colour = _look.Dash;
+            colour.a *= GhostAlpha;
+            for (int i = 0; i < poly.Count; i++)
+            {
+                if (i >= outer.Count || !outer[i]) continue;
+                Vector2 a = Metres(poly[i], sx, sy), b = Metres(poly[(i + 1) % poly.Count], sx, sy);
+                float len = Vector2.Distance(a, b);
+                if (len < 1e-5f) continue;
+                var dir = (b - a) / len;
+                var inward = new Vector2(dir.y, -dir.x) * _look.DashWidthM;
+                for (float at = 0f; at < len; at += _look.DashM + _look.GapM)
+                {
+                    float end = Mathf.Min(len, at + _look.DashM);
+                    int k = v.Count;
+                    Corner(a + dir * at, sx, sy, colour, v, uv, c);
+                    Corner(a + dir * end, sx, sy, colour, v, uv, c);
+                    Corner(a + dir * end + inward, sx, sy, colour, v, uv, c);
+                    Corner(a + dir * at + inward, sx, sy, colour, v, uv, c);
+                    t.Add(k); t.Add(k + 1); t.Add(k + 2);
+                    t.Add(k); t.Add(k + 2); t.Add(k + 3);
+                }
+            }
+        }
+
+        private static void Corner(Vector2 p, float sx, float sy, Color colour, List<Vector3> v, List<Vector2> uv, List<Color> c)
+        {
+            v.Add(new Vector3(p.x / sx, p.y / sy, 0f));
+            uv.Add(Vector2.zero);
+            c.Add(colour);
+        }
+
+        private static Vector2 Metres(Vector3 local, float sx, float sy) => new(local.x * sx, local.y * sy);
+
         private Vector3 Scale(Vector3 parent) =>
-            new(SizeM.x / Mathf.Max(1e-6f, parent.x), SizeM.y / Mathf.Max(1e-6f, _aspect) / Mathf.Max(1e-6f, parent.y), 1f);
+            new(SizeM.x / Mathf.Max(1e-6f, parent.x), SizeM.y / Mathf.Max(1e-6f, parent.y), 1f);
+
+        private static Mesh Quad()
+        {
+            var m = new Mesh { name = "Piece shadow" };
+            m.SetVertices(Unit);
+            m.SetUVs(0, UnitUv);
+            m.SetTriangles(new[] { 0, 1, 2, 0, 2, 3 }, 0);
+            m.colors = new[] { Color.clear, Color.clear, Color.clear, Color.clear };
+            return m;
+        }
+
+        private static Material Plain() => _plain != null ? _plain : _plain = new Material(Shader.Find(ShaderName)) { name = "World plain" };
+
+        private static Material ShadowMaterial()
+        {
+            if (_shade != null) return _shade;
+            _shade = new Material(Plain()) { name = "World shadow", mainTexture = Soft() };
+            return _shade;
+        }
+
+        private static Texture2D Soft()
+        {
+            if (_soft != null) return _soft;
+            const int n = 64;
+            _soft = new Texture2D(n, n, TextureFormat.RGBA32, false) { name = "Soft shadow", wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = Mathf.Abs((x + 0.5f) / n * 2f - 1f), w = Mathf.Abs((y + 0.5f) / n * 2f - 1f);
+                    float edge = Mathf.Max(u, w);
+                    byte a = (byte)(255f * Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(0.55f, 1f, edge)));
+                    Color32 ink = Color.white;
+                    ink.a = a;
+                    px[y * n + x] = ink;
+                }
+            _soft.SetPixels32(px);
+            _soft.Apply(false, true);
+            return _soft;
+        }
 
         public void Dispose()
         {
             if (Body != null) Object.Destroy(Body);
-            if (_sprite != null) Object.Destroy(_sprite);
+            if (ShadowBody != null) Object.Destroy(ShadowBody);
+            Object.Destroy(_mesh);
+            Object.Destroy(_shadowMesh);
+            Object.Destroy(_picture);
         }
     }
 }

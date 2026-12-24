@@ -1,5 +1,5 @@
-// A laid piece's own controls: close, size, reset, the held halo.
-// §19 R2 / §20e: ✕ at the piece's top-left, a column at its top-right: size (a one-finger drag on it sizes the piece), a free row kept for 8h's move, reset (shown once the piece differs from its automatic pose, until reset); the held halo (TsHalo Edged) while a finger holds it. Kit parts only, no words.
+// A laid piece's own controls: close, size, move, reset, the held halo.
+// §19 R2 / R3 / §20e: ✕ at the piece's top-left, a column at its top-right: size (a one-finger drag on it sizes the piece), move (opens the move arrows, PieceGizmoView; the chosen disc while open), reset (shown once the piece differs from its automatic pose, until reset); the held halo (TsHalo Edged) while a finger holds it. Kit parts only, no words.
 // WorldPiece drives it each frame (where, what shows); it sits in the world's own document under the screen UI (WorldLayer.WorldRoot), kept inside the free area.
 using System;
 using UnityEngine;
@@ -10,18 +10,18 @@ namespace TileStories.Wall
 {
     public sealed class PieceControlsView
     {
-        public const string HostName = "piece-controls", Size = "s";
+        public const string HostName = "piece-controls", Size = "s", Glass = "glass", Chosen = "main";
 
         private readonly VisualElement _host = new() { name = HostName, pickingMode = PickingMode.Ignore };
         private readonly VisualElement _haloHost = new() { name = "piece-held", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _column = new() { name = "piece-controls-column", pickingMode = PickingMode.Ignore };
-        private readonly VisualElement _free = new() { name = "piece-controls-free", pickingMode = PickingMode.Ignore };
         private Vector2 _sizeFrom;
         private int _sizePointer = -1;
 
         public TsIconButton Close { get; }
         public TsIconButton Scale { get; }
         public TsIconButton Reset { get; }
+        public TsIconButton Move { get; }
         public TsHalo Halo { get; } = new() { Edged = true, Shape = TsHalo.Box };
         public bool Shown { get; private set; }
         public bool ResetShown { get; private set; }
@@ -31,12 +31,13 @@ namespace TileStories.Wall
         public event Action<Vector2, Vector2> SizeDragged;
         public event Action SizeStarted, SizeEnded;
 
-        internal PieceControlsView(VisualElement root, Action close, Action reset)
+        internal PieceControlsView(VisualElement root, Action close, Action reset, Action move)
         {
             _host.StretchToParentSize();
             Close = new TsIconButton(TsIcons.Close, "glass", Size, close) { name = "piece-close" };
             Scale = new TsIconButton(TsIcons.Scale, "glass", Size) { name = "piece-scale" };
             Reset = new TsIconButton(TsIcons.Reset, "glass", Size, reset) { name = "piece-reset" };
+            Move = new TsIconButton(TsIcons.Move, Glass, Size, move) { name = "piece-move" };
             foreach (var e in new VisualElement[] { _haloHost, Close, _column })
             {
                 e.style.position = Position.Absolute;
@@ -45,9 +46,8 @@ namespace TileStories.Wall
             }
             _haloHost.Add(Halo);
             Halo.StretchToParentSize();
-            _free.style.height = Length.Percent(0);
             _column.Add(Scale);
-            _column.Add(_free);
+            _column.Add(Move);
             _column.Add(Reset);
             Scale.RegisterCallback<PointerDownEvent>(SizeDown, TrickleDown.TrickleDown);
             Scale.RegisterCallback<PointerMoveEvent>(SizeMove, TrickleDown.TrickleDown);
@@ -63,7 +63,7 @@ namespace TileStories.Wall
 
         public bool Attached => _host.panel != null;
 
-        internal void Show(Rect piece, Rect area, bool controls, bool reset, bool held, bool canClose, bool canSize, bool canReset)
+        internal void Show(Rect piece, Rect area, bool controls, bool reset, bool held, bool canClose, bool canSize, bool canReset, bool canMove = false, bool moving = false)
         {
             _haloHost.style.display = held ? DisplayStyle.Flex : DisplayStyle.None;
             if (held) Place(_haloHost, piece);
@@ -73,8 +73,11 @@ namespace TileStories.Wall
             Scale.style.visibility = controls ? Visibility.Visible : Visibility.Hidden;
             if (resetNow && !ResetShown) UiMotion.Enter(Reset, "fade");
             Reset.style.display = resetNow ? DisplayStyle.Flex : DisplayStyle.None;
-            _free.style.height = canSize && resetNow ? Disc() : 0f;
-            bool column = controls && canSize || resetNow;
+            Move.style.display = canMove && (controls || resetNow) ? DisplayStyle.Flex : DisplayStyle.None;
+            Move.style.visibility = controls ? Visibility.Visible : Visibility.Hidden;
+            string kind = moving ? Chosen : Glass;
+            if (Move.Kind != kind) Move.Kind = kind;
+            bool column = controls && (canSize || canMove) || resetNow;
             if (column && !(Shown || ResetShown)) UiMotion.Enter(_column, "fade");
             _column.style.display = column ? DisplayStyle.Flex : DisplayStyle.None;
             Shown = controls;

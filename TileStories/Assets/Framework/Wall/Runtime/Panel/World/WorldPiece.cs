@@ -1,8 +1,9 @@
 // A laid piece: dock to spot and back; the visitor handles it.
 // Leaves the dock and flies by WorldFlyRule (trail, printer tilt; spot on screen) or rests where the true angle from the free area's centre leaves it (EdgeGuideRule.Bearing; a corner zone = the corner), clear of the dock, the side rows and the Guide by the chevron's room (off screen, phone chevron at that angle; the person chevron where StandingFlow says), outline + arrow while carried, one overlap snap, then corners + cue + haptic + celebrate (§20); a Float piece rests in a free slot of the world, room for its bar kept (smaller when full); its bar (TsCommandRows world) under it by CommandRowsWidthRule; Return flies it back to its dock (no dock rect: the dock row, else the nearest edge), still counted by the budget and never touched until gone.
-// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass after its PieceGestures; every decision is a rule's (SnapAidRule, WorldFlyRule, PieceTransformRule). LiftM: 1 cm off the wall plane. A press moved past the slop lifts a snapped piece, a tap opens its bar and its controls (PieceControlsView); snap party Full then Soft; the bar folds after --ts-duration-bar-hold (not under a screen reader), one open at a time. U-WC2-8g: a Pose (the aids' centre and size, the visitor's twist, tilt and size with magnets), re-snap only near the automatic pose, Reset (double tap, its button) flies it home, Close (✕) flies it to its dock.
+// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass after its PieceGestures; every decision is a rule's (SnapAidRule, WorldFlyRule, PieceTransformRule). LiftM: 1 cm off the wall plane. A press moved past the slop lifts a snapped piece, a tap opens its bar and its controls (PieceControlsView); snap party Full then Soft; the bar folds after --ts-duration-bar-hold (not under a screen reader), one open at a time. U-WC2-8g: a Pose (the aids' centre and size, the visitor's twist, tilt and size with magnets), re-snap only near the automatic pose, Reset (double tap, its button) flies it home, Close (✕) flies it to its dock. U-WC2-8h: a Depth on the pose seats it off the wall (Seat; off the wall it stays in the room, never rested at the screen edge: PieceTransformRule.Guided), the move arrows (PieceGizmoView, Along: one axis, z with the depth and near limits), the body cut at the wall and its shadow (PictureQuadContent, the look read from the kit's tokens: Dress), the arrows close on a tap elsewhere or after gizmo_hide_s; WorldPiece.Tick is a profiler marker.
 using System;
 using System.Collections.Generic;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Accessibility;
 using TileStories.Data;
@@ -27,6 +28,8 @@ namespace TileStories.Wall
     public sealed class WorldPiece : MonoBehaviour
     {
         public const float LiftM = 0.01f;
+        public const string TickName = "WorldPiece.Tick";
+        private static readonly ProfilerMarker TickMarker = new(TickName);
         private static WorldPiece _open;
         public static Func<bool> ScreenReader = () => AssistiveSupport.isScreenReaderEnabled;
         public const string HoldToken = "--ts-duration-bar-hold";
@@ -52,9 +55,23 @@ namespace TileStories.Wall
         private PiecePose _pose = PiecePose.Auto, _raw = PiecePose.Auto, _turn0 = PiecePose.Auto;
         private PlacingAids _aids0;
         private PieceControlsView _controls;
+        private PieceGizmoView _gizmo;
+        private GizmoAxis _along;
+        private Vector3 _alongCentre;
+        private float _alongS0, _alongDepth0;
+        private Vector2 _alongAt0;
+        private double _gizmoAt = double.NegativeInfinity;
         private Vector2[] _quad;
+        private readonly Vector3[] _corners = new Vector3[4];
+        private readonly Vector2[] _seenQuad = new Vector2[4];
+        private readonly List<WallPoint> _pieceOnWall = new(4), _spotOnWall = new(4);
+        private HandlingLimits _limits;
+        private int _limitsFrame = -1;
+        private bool _alongPlane;
+        private Vector2 _alongZ;
+        private float _alongZPt;
         private bool _moved, _goHome, _resetting, _controlsOn, _coastTilt;
-        private int _pulls = 7;
+        private int _pulls = PieceTransformRule.PullAll & ~PieceTransformRule.PullPlace;
         private double _controlsAt = double.NegativeInfinity, _coastAt;
         private Vector2 _coastV, _lastDrag;
         private double _lastDragAt;
@@ -87,11 +104,22 @@ namespace TileStories.Wall
         public Vector3 Centre => _centre;
         public PiecePose Pose => _pose;
         public PieceControlsView Controls => _controls;
+        public PieceGizmoView Gizmo => _gizmo;
+        public bool GizmoOpen => _gizmo != null && _gizmo.Open;
+        public GizmoAxis Along => _along;
         public bool ControlsOpen => _controlsOn;
         public PlacingAids Handling => Camera.main != null && Camera.main.orthographic ? Aids.Flat() : Aids;
         public bool Handled => _moved || !_pose.IsAuto;
         public bool Held => _layer != null && _layer.Gestures.Held == this;
-        public HandlingLimits Limits => _layer != null ? WorldClassResolver.HandlingOf(_layer.World, _layer.App) : HandlingLimits.Default;
+        public HandlingLimits Limits
+        {
+            get
+            {
+                if (_layer == null) return HandlingLimits.Default;
+                if (_limitsFrame != Time.frameCount) (_limits, _limitsFrame) = (WorldClassResolver.HandlingOf(_layer.World, _layer.App), Time.frameCount);
+                return _limits;
+            }
+        }
         public PlacingAidsView View => _view;
         public PictureQuadContent Body => _body;
         public Vector3[] Spot => _spot?.Invoke();
@@ -123,7 +151,8 @@ namespace TileStories.Wall
             piece._view.Commands.Fold(true);
             piece._view.Commands.Unfolded += piece.OpenBar;
             piece._view.Commands.Touched += piece.TouchBar;
-            piece._controls = new PieceControlsView(layer.WorldRoot(), piece.Close, piece.ResetPose);
+            piece._controls = new PieceControlsView(layer.WorldRoot(), piece.Close, piece.ResetPose, piece.ToggleGizmo);
+            piece._gizmo = new PieceGizmoView(go.transform, seenLayer);
             piece._controls.SizeStarted += piece.BeginTurn;
             piece._controls.SizeDragged += piece.SizeBy;
             piece._controls.SizeEnded += piece.EndTurn;
@@ -160,6 +189,7 @@ namespace TileStories.Wall
             _body?.Dispose();
             _view?.Dispose();
             _controls?.Dispose();
+            _gizmo?.Dispose();
         }
 
         public void Back()
@@ -177,6 +207,8 @@ namespace TileStories.Wall
             _returnTo = to ?? _origin ?? AwayRect();
             _controlsOn = false;
             _coastTilt = false;
+            _gizmo.SetOpen(false, Time.unscaledTimeAsDouble);
+            _along = GizmoAxis.None;
             _flyS = -1;
             _settle = false;
             Group?.Returned(this);
@@ -211,6 +243,7 @@ namespace TileStories.Wall
 
         internal void Tick()
         {
+            using var tick = TickMarker.Auto();
             var cam = Camera.main;
             if (cam == null || _layer == null || _layer.Session == null) return;
             var wall = _layer.Session.MarkerSpawnRoot;
@@ -223,6 +256,7 @@ namespace TileStories.Wall
             {
                 _controls.Show(default, default, false, false, false, false, false, false);
                 ReturnTick(cam, wall);
+                Dress(cam, wall);
                 return;
             }
             Coast();
@@ -236,10 +270,11 @@ namespace TileStories.Wall
             var seenSpot = Seen(cam, spotCentre);
             SpotOnScreen = hasSpot && !seenSpot.Behind && seenSpot.X >= area.L && seenSpot.X <= area.Right && seenSpot.Y >= area.T && seenSpot.Y <= area.Bottom;
 
-            Overlap = hasSpot ? SnapAidRule.Overlap(OnWall(Corners(wall)), OnWall(spot)) : 0;
+            Overlap = hasSpot ? SnapAidRule.Overlap(OnWall(CornersNow(wall), _pieceOnWall), OnWall(spot, _spotOnWall)) : 0;
             var step = IsSnapped && hasSpot ? PlacingStep.Snapped : SnapAidRule.Step(hasSpot, SpotOnScreen, Carried, PieceTransformRule.Resnaps(_pose) ? Overlap : 0, aids);
             if (_goHome && hasSpot && SpotOnScreen && !Carried) step = _flyS >= 0 && _frame.Done ? PlacingStep.Snapped : PlacingStep.Fly;
             if (!aids.Fly && step == PlacingStep.Fly) step = PlacingStep.Target;
+            if (step == PlacingStep.Guide && !PieceTransformRule.Guided(Depth)) step = PlacingStep.Target;
             if (step == PlacingStep.Snapped && !IsSnapped && Flying) step = PlacingStep.Fly;
             Step = step;
 
@@ -286,9 +321,11 @@ namespace TileStories.Wall
             }
             else if (IsSnapped) _centre = spotCentre;
 
-            _body.Place(_centre - wall.forward * LiftM, Rotation(wall, Flying ? (float)(WorldFlyRule.TiltDeg * _frame.Tilt) : 0f), wall);
-            _quad = Quad(cam, Corners(wall));
-            SeenRect = Bounds(cam, Corners(wall));
+            _body.Place(Seat(wall) - wall.forward * LiftM, Rotation(wall, Flying ? (float)(WorldFlyRule.TiltDeg * _frame.Tilt) : 0f), wall);
+            Dress(cam, wall);
+            _quad ??= new Vector2[4];
+            QuadInto(cam, CornersNow(wall), _quad);
+            SeenRect = BoundsOf(_quad);
             DrawTrail();
             PlaceBar(frame, area);
             ShowControls(Area);
@@ -369,8 +406,8 @@ namespace TileStories.Wall
             var target = to.HasValue ? Under(cam, to.Value.center) : _from;
             _centre = Vector3.Lerp(_from, target, (float)_frame.Ease);
             Grow(Mathf.Lerp(_rest, _grow0, (float)_frame.Ease));
-            _body.Place(_centre - wall.forward * LiftM, Rotation(wall, (float)(WorldFlyRule.TiltDeg * (_kind == FlyKind.Print ? _frame.Ease : 0))), wall);
-            SeenRect = Bounds(cam, Corners(wall));
+            _body.Place(Seat(wall) - wall.forward * LiftM, Rotation(wall, (float)(WorldFlyRule.TiltDeg * (_kind == FlyKind.Print ? _frame.Ease : 0))), wall);
+            SeenRect = Bounds(cam, CornersNow(wall));
             DrawTrail();
             if (_frame.Done) Back();
         }
@@ -461,7 +498,7 @@ namespace TileStories.Wall
             Party = SnapAidRule.Party(Snaps, _resetting ? SnapCause.Reset : SnapCause.Placed);
             _resetting = _goHome = _moved = false;
             _raw = _pose = PiecePose.Auto;
-            _pulls = 15;
+            _pulls = PieceTransformRule.PullAll;
             Snaps++;
             var cam = Camera.main;
             var spot = Spot;
@@ -500,7 +537,7 @@ namespace TileStories.Wall
         {
             Carried = true;
             Floating = false;
-            _grab = _centre - Under(cam, at);
+            _grab = _centre - Under(cam, at, Depth);
             Landed();
         }
 
@@ -535,7 +572,9 @@ namespace TileStories.Wall
             }
             if (!Carried) return;
             if (SnapAidRule.Lifts(_travel, 0)) { _moved = true; _goHome = false; }
-            var c = Under(cam, at) + _grab;
+            var wall = _layer.Session.MarkerSpawnRoot;
+            var c = (Hits(cam, at, Depth, out var under) ? under + _grab : PieceTransformRule.PastPlane(RayAt(cam, at), Seat(wall), wall.forward, wall.right, (float)Limits.NearM) + wall.forward * Depth);
+            c = PieceTransformRule.OffNear(c - wall.forward * Depth, cam.transform.position, wall.forward, wall.right, (float)Limits.NearM) + wall.forward * Depth;
             var spot = Floating ? null : Spot;
             bool pulled = false;
             if (spot != null)
@@ -544,7 +583,7 @@ namespace TileStories.Wall
                 pulled = _pose.IsAuto && PieceTransformRule.PullsPlace(Vector3.Distance(c, home), Limits);
                 if (pulled) c = home;
             }
-            _pulls = (_pulls & ~8) | (pulled ? 8 : 0);
+            _pulls = (_pulls & ~PieceTransformRule.PullPlace) | (pulled ? PieceTransformRule.PullPlace : 0);
             _centre = c;
             _home = at;
             if (_spot == null) { _floatAt = _centre; RestRect = null; }
@@ -553,7 +592,7 @@ namespace TileStories.Wall
         internal void Regrab(Camera cam, Vector2 at)
         {
             _press ??= at;
-            if (Carried) _grab = _centre - Under(cam, at);
+            if (Carried) _grab = _centre - Under(cam, at, Depth);
         }
 
         internal bool Release()
@@ -588,7 +627,8 @@ namespace TileStories.Wall
                 var flat = wall.rotation * PieceTransformRule.Untilted(_pose).Turn;
                 var size = _body.SizeM / Mathf.Max(1e-4f, _pose.Scale);
                 Vector3 r = flat * Vector3.right * (size.x / 2f), u = flat * Vector3.up * (size.y / 2f);
-                var at1 = Bounds(cam, new[] { _centre - r + u, _centre + r + u, _centre + r - u, _centre - r - u });
+                var seat = Seat(wall);
+                var at1 = Bounds(cam, new[] { seat - r + u, seat + r + u, seat + r - u, seat - r - u });
                 seen = Mathf.Min(at1.width, at1.height);
             }
             Turn(_raw.With(scale: PieceTransformRule.Size(_turn0.Scale, span0, span, Limits, seen, KitTheme.Number(TouchToken))));
@@ -634,7 +674,7 @@ namespace TileStories.Wall
         {
             var l = Limits;
             _raw = raw;
-            Pull((_pulls & 8) | PieceTransformRule.Pulls(raw, l));
+            Pull((_pulls & PieceTransformRule.PullPlace) | PieceTransformRule.Pulls(raw, l));
             var shown = PieceTransformRule.Magnet(raw, l);
             if (!shown.IsAuto && IsSnapped) Lift();
             if (!shown.IsAuto) _goHome = false;
@@ -675,10 +715,10 @@ namespace TileStories.Wall
         private void ShowControls(Rect area)
         {
             bool held = Held;
-            if (held) Wake();
+            if (held || GizmoOpen) Wake();
             if (_controlsOn && !held && Time.unscaledTimeAsDouble - _controlsAt >= Limits.HideS) _controlsOn = false;
             bool on = _controlsOn && !Flying;
-            _controls.Show(SeenRect, area, on, Handled && !Flying && !_goHome, held, Aids.Can(PieceHandle.Close), Aids.Can(PieceHandle.Size), Aids.Can(PieceHandle.Reset));
+            _controls.Show(SeenRect, area, on, Handled && !Flying && !_goHome, held, Aids.Can(PieceHandle.Close), Aids.Can(PieceHandle.Size), Aids.Can(PieceHandle.Reset), Aids.Can(PieceHandle.Move), GizmoOpen);
         }
 
         public void ResetPose()
@@ -686,8 +726,9 @@ namespace TileStories.Wall
             if (this == null || Returning || !Handled) return;
             var before = (_raw, _pose, _centre, _moved, IsSnapped, Aids, _floatAt, _pulls, _goHome, _resetting);
             _raw = _pose = PiecePose.Auto;
-            _pulls = 15;
+            _pulls = PieceTransformRule.PullAll;
             _coastTilt = false;
+            _gizmoAt = Time.unscaledTimeAsDouble;
             Resize();
             Let();
             _moved = false;
@@ -719,42 +760,186 @@ namespace TileStories.Wall
             else Return();
         }
 
+        public const string GizmoAlphaToken = "--ts-cmp-gizmo-alpha", GhostToken = "--ts-cmp-piece-ghost", DashToken = "--ts-space-2", GapToken2 = "--ts-space-1";
+
+        private void Dress(Camera cam, Transform wall)
+        {
+            double now = Time.unscaledTimeAsDouble;
+            if (GizmoOpen && !Held && !Returning && now - _gizmoAt >= Limits.GizmoHideS) CloseGizmo();
+            float ptPerM = PieceTransformRule.Step(PtPerM(cam, wall));
+            ThemeController.TryResolverFor(_controls.Host, out var theme);
+            Color Ink(string token) => theme != null && theme.TryColour(token, out var c) ? c : Color.clear;
+            float Px(string token, float or) => theme != null && theme.TryPixels(token, out float v) ? v : or;
+            float m(float pt) => pt / Mathf.Max(1e-3f, ptPerM);
+            var look = new PieceLook(KitTheme.Number(GhostToken), Ink(LineRule.Dash), m(Px(DashToken, 8f)), m(Px(GapToken2, 4f)), m(Px(LineRule.DividerWidth, 2f)), Ink(LineRule.Shadow));
+            _body.Cut(wall, cam.transform.position, look);
+            _body.Shade(wall, _centre, wall.rotation * Quaternion.AngleAxis(_pose.Twist, Vector3.forward), Returning || Flying ? 0f : Depth, look.Shadow);
+            bool motion = UiMotion.Plays(_controls.Host, MotionRule.Cue);
+            _gizmo.Show(cam, wall, Seat(wall), _body.SizeM, Handling.Can(PieceHandle.Depth), (Ink(LineRule.AxisX), Ink(LineRule.AxisY), Ink(LineRule.AxisZ)),
+                KitTheme.Number(GizmoAlphaToken), (float)KitTheme.Number(TouchToken), now, motion);
+        }
+
+        private float PtPerM(Camera cam, Transform wall)
+        {
+            var seat = Seat(wall);
+            var a = Seen(cam, seat);
+            var b = Seen(cam, seat + wall.right.normalized * 0.1f);
+            return (float)Math.Sqrt((b.X - a.X) * (b.X - a.X) + (b.Y - a.Y) * (b.Y - a.Y)) / 0.1f;
+        }
+
+        public void ToggleGizmo()
+        {
+            if (GizmoOpen) CloseGizmo();
+            else OpenGizmo();
+        }
+
+        public void OpenGizmo()
+        {
+            if (this == null || Returning || !Aids.Can(PieceHandle.Move)) return;
+            _gizmo.SetOpen(true, Time.unscaledTimeAsDouble);
+            _gizmoAt = Time.unscaledTimeAsDouble;
+            ShowTheControls();
+        }
+
+        public bool CloseGizmo()
+        {
+            if (!GizmoOpen) return false;
+            _gizmo.SetOpen(false, Time.unscaledTimeAsDouble);
+            _gizmo.Hold(false);
+            _along = GizmoAxis.None;
+            Wake();
+            return true;
+        }
+
+        internal GizmoAxis GizmoHit(Vector2 pt) => GizmoOpen ? _gizmo.Hit(pt, (float)KitTheme.Number(TouchToken) / 2f) : GizmoAxis.None;
+
+        internal void BeginAlong(Camera cam, GizmoAxis axis, Vector2 at)
+        {
+            _along = axis;
+            _alongCentre = _centre;
+            _alongDepth0 = _raw.Depth;
+            _alongAt0 = at;
+            _travel = 0f;
+            _press = at;
+            _gizmoAt = Time.unscaledTimeAsDouble;
+            var wall = _layer.Session.MarkerSpawnRoot;
+            var ray = RayAt(cam, at);
+            _alongPlane = PieceTransformRule.OnPlane(ray, wall.forward);
+            (_alongZ, _alongZPt) = (_gizmo.ZScreen, _gizmo.ZPtPerM);
+            _gizmo.Hold(true);
+            if (axis != GizmoAxis.Z) _alongS0 = PieceTransformRule.Along(Seat(wall), _gizmo.AxisDir(axis), wall.forward, ray, _alongPlane);
+            Wake();
+        }
+
+        internal void AlongTo(Camera cam, Vector2 at)
+        {
+            if (_along == GizmoAxis.None || _layer == null) return;
+            var wall = _layer.Session.MarkerSpawnRoot;
+            _travel = Mathf.Max(_travel, Vector2.Distance(at, _alongAt0));
+            _gizmoAt = Time.unscaledTimeAsDouble;
+            Wake();
+            if (!SnapAidRule.Lifts(_travel, 0)) return;
+            if (_along == GizmoAxis.Z)
+            {
+                if (!Handling.Can(PieceHandle.Depth)) return;
+                float d = _alongDepth0 + PieceTransformRule.AlongScreen(at - _alongAt0, _alongZ, _alongZPt);
+                var eye = cam.transform.position - wall.position;
+                var n = -wall.forward.normalized;
+                var lateral = eye - n * Vector3.Dot(eye, n) - (_centre - wall.position - n * Vector3.Dot(_centre - wall.position, n));
+                d = PieceTransformRule.Depth(d, _alongDepth0, Limits, Vector3.Dot(eye, n) - Vector3.Dot(_centre - wall.position, n), lateral.magnitude);
+                if (IsSnapped) Lift();
+                _moved = true;
+                _goHome = false;
+                Turn(_raw.With(depth: d));
+                return;
+            }
+            if (!Aids.Can(PieceHandle.Move)) return;
+            var axis = _gizmo.AxisDir(_along);
+            var origin = _alongCentre - wall.forward * Depth;
+            float s = PieceTransformRule.Along(origin, axis, wall.forward, RayAt(cam, at), _alongPlane) - _alongS0;
+            s = PieceTransformRule.NearOnAxis(s, origin, axis, cam.transform.position, wall.forward, (float)Limits.NearM);
+            if (IsSnapped) Lift();
+            Carried = true;
+            Floating = false;
+            Landed();
+            _moved = true;
+            _goHome = false;
+            var c = _alongCentre + axis * s;
+            var spot = Floating ? null : Spot;
+            bool pulled = false;
+            if (spot != null)
+            {
+                var home = (spot[0] + spot[1] + spot[2] + spot[3]) / 4f;
+                pulled = _pose.IsAuto && PieceTransformRule.PullsPlace(Vector3.Distance(c, home), Limits);
+                if (pulled) c = home;
+            }
+            _pulls = (_pulls & ~PieceTransformRule.PullPlace) | (pulled ? PieceTransformRule.PullPlace : 0);
+            _centre = c;
+            if (_spot == null) { _floatAt = _centre; RestRect = null; }
+        }
+
+        internal void EndAlong()
+        {
+            _along = GizmoAxis.None;
+            _gizmo.Hold(false);
+            Let();
+            _gizmoAt = Time.unscaledTimeAsDouble;
+            Wake();
+        }
+
         public Vector2 OnPlane(Camera cam, Vector2 pt)
         {
             var wall = _layer.Session.MarkerSpawnRoot;
             var ray = cam.ScreenPointToRay(ScreenFrame.Of(cam).ToPx(pt));
-            var plane = new Plane(wall.forward, _centre);
+            var plane = new Plane(wall.forward, Seat(wall));
             var hit = plane.Raycast(ray, out float d) ? ray.GetPoint(d) : _centre;
             var v = hit - wall.position;
             return new Vector2(Vector3.Dot(v, wall.right.normalized), Vector3.Dot(v, wall.up.normalized));
         }
 
-        public Vector3[] Corners(Transform wall)
+        public Vector3[] Corners(Transform wall) => (Vector3[])CornersNow(wall).Clone();
+
+        private Vector3[] CornersNow(Transform wall)
         {
             var turn = Rotation(wall);
+            var seat = Seat(wall);
             Vector3 r = turn * Vector3.right * (_body.SizeM.x / 2f), u = turn * Vector3.up * (_body.SizeM.y / 2f);
-            return new[] { _centre - r + u, _centre + r + u, _centre + r - u, _centre - r - u };
+            (_corners[0], _corners[1], _corners[2], _corners[3]) = (seat - r + u, seat + r + u, seat + r - u, seat - r - u);
+            return _corners;
         }
 
-        public List<WallPoint> OnWall(IReadOnlyList<Vector3> world)
+        public List<WallPoint> OnWall(IReadOnlyList<Vector3> world) => OnWall(world, new List<WallPoint>(world.Count));
+
+        private List<WallPoint> OnWall(IReadOnlyList<Vector3> world, List<WallPoint> into)
         {
             var wall = _layer.Session.MarkerSpawnRoot;
-            var o = new List<WallPoint>(world.Count);
-            foreach (var p in world)
+            into.Clear();
+            Vector3 right = wall.right.normalized, up = wall.up.normalized;
+            for (int i = 0; i < world.Count; i++)
             {
-                var d = p - wall.position;
-                o.Add(new WallPoint(Vector3.Dot(d, wall.right.normalized), Vector3.Dot(d, wall.up.normalized)));
+                var d = world[i] - wall.position;
+                into.Add(new WallPoint(Vector3.Dot(d, right), Vector3.Dot(d, up)));
             }
-            return o;
+            return into;
         }
 
-        private Vector3 Under(Camera cam, Vector2 pt)
+        private Vector3 Under(Camera cam, Vector2 pt, float depth = 0f) => Hits(cam, pt, depth, out var at) ? at : _centre;
+
+        private bool Hits(Camera cam, Vector2 pt, float depth, out Vector3 at)
         {
             var wall = _layer.Session.MarkerSpawnRoot;
-            var ray = cam.ScreenPointToRay(ScreenFrame.Of(cam).ToPx(pt));
-            var plane = new Plane(wall.forward, wall.position);
-            return plane.Raycast(ray, out float d) ? ray.GetPoint(d) : _centre;
+            var ray = RayAt(cam, pt);
+            var plane = new Plane(wall.forward, wall.position - wall.forward * depth);
+            bool hit = plane.Raycast(ray, out float d);
+            at = hit ? ray.GetPoint(d) + wall.forward * depth : _centre;
+            return hit;
         }
+
+        private static Ray RayAt(Camera cam, Vector2 pt) => cam.ScreenPointToRay(ScreenFrame.Of(cam).ToPx(pt));
+
+        public float Depth => Handling.Can(PieceHandle.Depth) ? _pose.Depth : 0f;
+
+        public Vector3 Seat(Transform wall) => _centre - wall.forward * Depth;
 
         private static ScreenPoint Seen(Camera cam, Vector3 world)
         {
@@ -763,22 +948,32 @@ namespace TileStories.Wall
             return new ScreenPoint(pt.x, pt.y, s.z < 0);
         }
 
-        private Vector2 SeenSize(Camera cam, Transform wall) => Bounds(cam, Corners(wall)).size;
+        private Vector2 SeenSize(Camera cam, Transform wall) => Bounds(cam, CornersNow(wall)).size;
 
         private static Vector2[] Quad(Camera cam, Vector3[] corners)
         {
             var q = new Vector2[4];
+            QuadInto(cam, corners, q);
+            return q;
+        }
+
+        private static void QuadInto(Camera cam, Vector3[] corners, Vector2[] q)
+        {
             for (int i = 0; i < 4; i++)
             {
                 var p = Seen(cam, corners[i]);
                 q[i] = new Vector2((float)p.X, (float)p.Y);
             }
-            return q;
         }
 
-        private static Rect Bounds(Camera cam, Vector3[] corners)
+        private Rect Bounds(Camera cam, Vector3[] corners)
         {
-            var q = Quad(cam, corners);
+            QuadInto(cam, corners, _seenQuad);
+            return BoundsOf(_seenQuad);
+        }
+
+        private static Rect BoundsOf(Vector2[] q)
+        {
             float x0 = Mathf.Min(Mathf.Min(q[0].x, q[1].x), Mathf.Min(q[2].x, q[3].x)), x1 = Mathf.Max(Mathf.Max(q[0].x, q[1].x), Mathf.Max(q[2].x, q[3].x));
             float y0 = Mathf.Min(Mathf.Min(q[0].y, q[1].y), Mathf.Min(q[2].y, q[3].y)), y1 = Mathf.Max(Mathf.Max(q[0].y, q[1].y), Mathf.Max(q[2].y, q[3].y));
             return Rect.MinMaxRect(x0, y0, x1, y1);

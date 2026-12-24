@@ -7884,9 +7884,43 @@
           "step": 0.5,
           "unit": "s"
          },
-         "help": "A tap on a piece shows its controls around it (close, size, reset); they hide this long after the piece stops moving. Reset stays shown while the piece differs from its automatic place. Empty: the framework's (2 s).",
+         "help": "A tap on a piece shows its controls around it (close, size, move, reset); they hide this long after the piece stops moving. Reset stays shown while the piece differs from its automatic place. Empty: the framework's (2 s).",
          "block": "U-WC2-8g",
          "mark": "new (U-WC2-8g)"
+        },
+        {
+         "id": "app.design-system.in-the-world.handling-depth",
+         "name": "Handling › Depth range",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.handling.depth_behind_m",
+         "part": "ap:world",
+         "range": {
+          "min": 0,
+          "max": 5,
+          "step": 0.1,
+          "unit": "m"
+         },
+         "help": "How far the move arrows take a piece behind the wall and in front of it, and how near the camera it may ever come. Behind the wall it shows as a ghost; in front, its shadow on the wall grows. Not on the flat wall. Empty: the framework's (0.5 m behind, 2 m in front, never nearer than 0.3 m).",
+         "block": "U-WC2-8h",
+         "mark": "new (U-WC2-8h)"
+        },
+        {
+         "id": "app.design-system.in-the-world.handling-arrows-hide",
+         "name": "Handling › Move arrows hide after",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.handling.gizmo_hide_s",
+         "part": "ap:world",
+         "range": {
+          "min": 2,
+          "max": 20,
+          "step": 1,
+          "unit": "s"
+         },
+         "help": "The piece's move button opens three pairs of arrows; a tap elsewhere closes them, or they close this long after the last touch. Empty: the framework's (6 s).",
+         "block": "U-WC2-8h",
+         "mark": "new (U-WC2-8h)"
         },
         {
          "id": "app.design-system.in-the-world.handling-play",
@@ -7895,7 +7929,7 @@
          "status": "decided",
          "part": "ap:world",
          "source": "WorldStatesDemo",
-         "help": "Lays a piece on the running wall, turned and sized, with its controls open, seen from the View picked (front, 45 degrees left or right, the side, or between the piece and the wall). In the Game view Alt + drag orbits the piece and the wheel changes the distance (Editor only). Play first.",
+         "help": "Lays a piece on the running wall, turned and sized, with its controls and its move arrows open, at the Depth picked (on the wall, 60 cm in front, 30 cm behind, or through the wall), seen from the View picked (front, 45 degrees left or right, the side, or between the piece and the wall). In the Game view Alt + drag orbits the piece and the wheel changes the distance (Editor only). Play first.",
          "block": "U-WC2-8g",
          "mark": "new (U-WC2-8g)"
         },

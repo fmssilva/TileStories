@@ -1,11 +1,12 @@
 // Handling a laid piece on the real wall, by real fingers.
-// The LivingRoom flat wall, phone portrait (AR mode for the tilt and the views): a piece laid by group.Lay (WorldStatesDemo, the ▶'s call) and snapped, then moved, sized, twisted, tilted by real touches (WorldSceneStage.Fingers); magnets and their tick, the controls and their hide, Reset (double tap, its button, the toast's undo), ✕ to the dock and back, ‹ closing the controls first.
-// Prints: Front / 45° / Between × the 4 looks + the flat wall → TestEvidence/Wall/handling_*.png (tools/sheet.py → TestEvidence/rounds/U-WC2-8g/handling.jpg).
+// The LivingRoom flat wall, phone portrait (AR mode for the tilt, depth and views): a piece laid by group.Lay (WorldStatesDemo, the ▶'s call) and snapped, then moved, sized, twisted, tilted by real touches (WorldSceneStage.Fingers); magnets and their tick, the controls and their hide, Reset, ✕ to the dock and back, ‹ closing the controls first; U-WC2-8h: the move arrows (one axis each, depth and near limits, the first finger), the ghost, the back from between, the shadow, tap outside / idle, Reduce motion, ‹ order, the flat wall x/y, the frame cost.
+// Prints: handling_* (8g) and move_* (8h: arrows, 60 cm in front, 30 cm behind, through the wall, between × 4 looks + the flat wall) → TestEvidence/Wall; frame cost → TestEvidence/Wall/move_frame_cost.txt.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
@@ -412,6 +413,455 @@ namespace TileStories.Tests
             Assert.IsFalse(p.IsSnapped, "undone: no flight home left pending");
             Assert.AreEqual(turned.Twist, p.Pose.Twist, 1e-3f, "still turned");
             Assert.IsTrue(p.Controls.ResetShown, "and Reset is offered again");
+        }
+
+        private IEnumerator Arrows(List<WorldPiece> got, bool flat = false)
+        {
+            if (!flat) WallArSessionHost.Of(Session).ShowFlat(false);
+            yield return Snapped(got, flat);
+            var p = got[0];
+            yield return Finger(Px(Body(p)));
+            yield return Frames(2);
+            Assert.IsTrue(p.Controls.Move.resolvedStyle.display == DisplayStyle.Flex, "the move button shows in the column");
+            var picked = ScreenUIHit.Picked(Px(p.Controls.Move.worldBound.center));
+            if (flat && !p.Controls.Move.Contains(picked))
+            {
+                Debug.Log("[PieceHandling] flat wall: the move button is under " + Chain(picked) + " (§19 R2 open item c, U-WC2-7); opened by its call");
+                p.ToggleGizmo();
+            }
+            else yield return Finger(Px(p.Controls.Move.worldBound.center));
+            yield return Frames(3);
+            Assert.IsTrue(p.GizmoOpen, "a tap on move opens the arrows");
+        }
+
+        private static string Chain(VisualElement e)
+        {
+            var names = new List<string>();
+            for (; e != null && names.Count < 6; e = e.hierarchy.parent) names.Add(e is TsIconButton b ? "TsIconButton(" + b.Icon + ")" : string.IsNullOrEmpty(e.name) ? e.GetType().Name : e.name);
+            return names.Count == 0 ? "nothing" : string.Join(" < ", names);
+        }
+
+        private static (Vector2 From, Vector2 Dir) ArrowOf(WorldPiece p, GizmoAxis axis, int which)
+        {
+            var a = p.Gizmo.Seen.Where(x => x.Axis == axis).ToList()[which];
+            return (Vector2.Lerp(a.A, a.B, 0.6f), (a.B - a.A).normalized);
+        }
+
+        private IEnumerator DragArrow(WorldPiece p, GizmoAxis axis, int which, float pt)
+        {
+            var (from, dir) = ArrowOf(p, axis, which);
+            Assert.AreEqual(axis, p.GizmoHit(from), "the finger starts on the " + axis + " arrow");
+            yield return WorldSceneStage.Drag(Px(from), Px(from + dir * pt));
+            yield return Frames(3);
+        }
+
+        private float Seated(WorldPiece p) => Vector3.Distance(Camera.main.transform.position, p.Seat(Session.MarkerSpawnRoot));
+
+        [UnityTest]
+        public IEnumerator TheMoveButton_OpensTheArrows_EachArrowMovesOnlyItsAxis()
+        {
+            var got = new List<WorldPiece>();
+            yield return Arrows(got);
+            var p = got[0];
+            var wall = Session.MarkerSpawnRoot;
+            Assert.AreEqual(PieceControlsView.Chosen, p.Controls.Move.Kind, "the move disc is the chosen one while open");
+            Assert.IsTrue(p.Gizmo.HasZ && p.Gizmo.Seen.Count == 6, "in AR: three pairs");
+            var c0 = p.Centre;
+            yield return DragArrow(p, GizmoAxis.Z, 0, 50f);
+            Assert.Greater(p.Pose.Depth, 0.03f, "z: toward the visitor");
+            Assert.AreEqual(0f, Vector3.Distance(c0, p.Centre), 1e-4f, "z: never along the wall");
+            float depth = p.Pose.Depth;
+            yield return DragArrow(p, GizmoAxis.X, 1, 70f);
+            var d = p.Centre - c0;
+            Assert.Less(Vector3.Dot(d, wall.right.normalized), -0.03f, "x: along the wall");
+            Assert.AreEqual(0f, Vector3.Dot(d, wall.up.normalized), 2e-3f, "x: not up");
+            Assert.AreEqual(depth, p.Pose.Depth, 1e-5f, "x: not in depth");
+            c0 = p.Centre;
+            yield return DragArrow(p, GizmoAxis.Y, 0, 60f);
+            d = p.Centre - c0;
+            Assert.Greater(Vector3.Dot(d, wall.up.normalized), 0.03f, "y: up the wall");
+            Assert.AreEqual(0f, Vector3.Dot(d, wall.right.normalized), 2e-3f, "y: not along");
+            Assert.AreEqual(depth, p.Pose.Depth, 1e-5f, "y: not in depth");
+            Untouched(p, "move");
+            Assert.IsTrue(p.GizmoOpen, "the arrows stay open while used");
+            Assert.IsTrue(p.Controls.Shown, "and the controls with them");
+        }
+
+        [UnityTest]
+        public IEnumerator Depth_StopsAtItsLimits_AndNeverNearerThanNear()
+        {
+            var got = new List<WorldPiece>();
+            yield return Arrows(got);
+            var p = got[0];
+            var l = p.Limits;
+            float last = -1f;
+            for (int i = 0; i < 8 && !Mathf.Approximately(last, p.Pose.Depth); i++)
+            {
+                last = p.Pose.Depth;
+                yield return DragArrow(p, GizmoAxis.Z, 0, 120f);
+            }
+            Assert.Greater(p.Pose.Depth, 0.1f, "it came toward the camera");
+            Assert.LessOrEqual(p.Pose.Depth, (float)l.DepthMax + 1e-4f, "never past 2 m");
+            Assert.GreaterOrEqual(Seated(p), (float)l.NearM - 0.01f, "never nearer the camera than near_m");
+            last = 99f;
+            for (int i = 0; i < 12 && !Mathf.Approximately(last, p.Pose.Depth); i++)
+            {
+                last = p.Pose.Depth;
+                yield return DragArrow(p, GizmoAxis.Z, 1, 120f);
+            }
+            Assert.AreEqual((float)l.DepthMin, p.Pose.Depth, 1e-3f, "into the wall: stops at 0.5 m behind");
+            Assert.AreEqual(0, p.Body.FrontCorners, "all behind the wall: all ghost");
+            Assert.AreEqual(4, p.Body.BackCorners);
+        }
+
+        private float CamDepth(WorldPiece p)
+        {
+            var wall = Session.MarkerSpawnRoot;
+            var n = -wall.forward.normalized;
+            return Vector3.Dot(Camera.main.transform.position - p.Centre, n);
+        }
+
+        [UnityTest]
+        public IEnumerator Near_AFastZFlick_StopsShortOfTheCamera_OnTheSideItStarted_BothSides()
+        {
+            var got = new List<WorldPiece>();
+            yield return Arrows(got);
+            var p = got[0];
+            var near = (float)p.Limits.NearM;
+            var (from, dir) = ArrowOf(p, GizmoAxis.Z, 0);
+            yield return WorldSceneStage.Drag(Px(from), Px(from + dir * 1500f), 1);
+            yield return Frames(3);
+            Assert.Greater(p.Pose.Depth, 0.1f, "the flick brought it out");
+            Assert.Less(p.Pose.Depth, CamDepth(p), "a flick toward the camera: still on the wall's side, never thrown past it");
+            Assert.GreaterOrEqual(Seated(p), near - 0.01f, "never nearer than near_m");
+            p = WorldStatesDemo.Handling(Session, DemoView.Between, true, Place, DemoDepth.Front, true);
+            yield return Until(() => p != null && !p.Pose.IsAuto && p.GizmoOpen);
+            yield return Frames(4);
+            float cam = CamDepth(p);
+            Assert.Less(cam, p.Pose.Depth, "precondition: the camera between the piece and the wall");
+            var at = p.SeenRect.center;
+            p.BeginAlong(Camera.main, GizmoAxis.Z, at);
+            p.AlongTo(Camera.main, at - p.Gizmo.ZScreen * 3000f);
+            p.EndAlong();
+            yield return Frames(2);
+            Assert.GreaterOrEqual(p.Pose.Depth, cam - 1e-3f, "a flick from beyond the camera toward the wall: stops on its own side");
+            Assert.GreaterOrEqual(Seated(p), near - 0.01f, "and never nearer than near_m");
+        }
+
+        [UnityTest]
+        public IEnumerator Near_ABodyDragUnderTheCamera_StopsAtNear()
+        {
+            WallArSessionHost.Of(Session).ShowFlat(false);
+            var got = new List<WorldPiece>();
+            yield return Snapped(got, false);
+            var p = got[0];
+            var near = (float)p.Limits.NearM;
+            p.SetPose(new PiecePose(0f, Quaternion.identity, 1f, CamDepth(p) - 0.25f));
+            yield return Frames(4);
+            Assert.Less(Seated(p), near, "precondition: set nearer than near_m by call");
+            var c = new Vector2((float)ScreenFrame.Of(Camera.main).W / 2f, (float)ScreenFrame.Of(Camera.main).H * 0.4f);
+            yield return WorldSceneStage.Drag(Px(c + new Vector2(0f, 50f)), Px(c), 6);
+            yield return Frames(3);
+            Assert.GreaterOrEqual(Seated(p), near - 0.01f, "a body drag never brings it nearer than near_m: pushed to the limit");
+        }
+
+        [UnityTest]
+        public IEnumerator TheArrowsFinger_AloneDrivesIt_ItsLiftEndsTheGesture()
+        {
+            var got = new List<WorldPiece>();
+            yield return Arrows(got);
+            var p = got[0];
+            var wall = Session.MarkerSpawnRoot;
+            var c0 = p.Centre;
+            var (from, dir) = ArrowOf(p, GizmoAxis.X, 1);
+            var other = new Vector2(p.Area.xMax - 30, p.Area.yMax - 30);
+            var seen = new Vector3[8];
+            var along = new GizmoAxis[8];
+            yield return WorldSceneStage.Touches(k => { seen[k] = p.Centre; along[k] = p.Along; },
+                (1, UnityEngine.InputSystem.TouchPhase.Began, Px(from)),
+                (2, UnityEngine.InputSystem.TouchPhase.Began, Px(other)),
+                (2, UnityEngine.InputSystem.TouchPhase.Moved, Px(other + new Vector2(-90f, -90f))),
+                (1, UnityEngine.InputSystem.TouchPhase.Moved, Px(from + dir * 40f)),
+                (1, UnityEngine.InputSystem.TouchPhase.Moved, Px(from + dir * 80f)),
+                (1, UnityEngine.InputSystem.TouchPhase.Ended, Px(from + dir * 80f)),
+                (2, UnityEngine.InputSystem.TouchPhase.Moved, Px(other + new Vector2(-180f, -40f))),
+                (2, UnityEngine.InputSystem.TouchPhase.Ended, Px(other + new Vector2(-180f, -40f))));
+            Assert.AreEqual(GizmoAxis.X, along[1], "the first finger on the x arrow owns the gesture");
+            Assert.AreEqual(0f, Vector3.Distance(c0, seen[2]), 1e-4f, "the second finger moving: nothing");
+            Assert.Less(Vector3.Dot(seen[4] - c0, wall.right.normalized), Vector3.Dot(seen[3] - c0, wall.right.normalized) - 0.005f, "the arrow's finger drives it along x");
+            Assert.AreEqual(0f, Vector3.Dot(seen[4] - c0, wall.up.normalized), 2e-3f, "x only");
+            Assert.AreEqual(GizmoAxis.None, along[5], "its lift ends the gesture, the other finger still down");
+            Assert.AreEqual(0f, Vector3.Distance(seen[5], seen[6]), 1e-4f, "the finger left behind moves nothing");
+            Assert.AreEqual(1f, p.Pose.Scale, 1e-4f, "no pinch");
+            Assert.AreEqual(0f, p.Pose.Twist, 1e-3f, "no twist");
+        }
+
+        [UnityTest]
+        public IEnumerator Ghost_OnlyOnTheBackPart_ShadowOnlyInFront_GrowingWithDepth()
+        {
+            WallArSessionHost.Of(Session).ShowFlat(false);
+            var got = new List<WorldPiece>();
+            yield return Snapped(got, false);
+            var p = got[0];
+            Assert.AreEqual(0, p.Body.BackCorners, "on the wall: no ghost");
+            Assert.IsFalse(p.Body.ShadowShown, "on the wall: no shadow");
+            p.SetPose(new PiecePose(0f, Quaternion.AngleAxis(45f, Vector3.up), 1f));
+            yield return Frames(3);
+            Assert.Greater(p.Body.BackCorners, 2, "tilted through the wall: its back part is a ghost");
+            Assert.Greater(p.Body.FrontCorners, 2, "its front part stays whole");
+            Assert.AreEqual(1f, p.Body.FrontAlpha, 1e-4f, "the front part at full alpha");
+            Assert.AreEqual(KitTheme.Number(WorldPiece.GhostToken), p.Body.GhostAlpha, 1e-4f, "the ghost at --ts-cmp-piece-ghost");
+            p.SetPose(new PiecePose(0f, Quaternion.identity, 1f, -0.3f));
+            yield return Frames(3);
+            Assert.AreEqual(0, p.Body.FrontCorners, "30 cm behind: all ghost");
+            Assert.IsFalse(p.Body.ShadowShown, "behind: no shadow");
+            p.SetPose(new PiecePose(0f, Quaternion.identity, 1f, 0.3f));
+            yield return Frames(3);
+            Assert.AreEqual(0, p.Body.BackCorners, "in front: no ghost");
+            Assert.IsTrue(p.Body.ShadowShown, "in front: a shadow on the wall");
+            float near = p.Body.ShadowScale;
+            p.SetPose(new PiecePose(0f, Quaternion.identity, 1f, 0.6f));
+            yield return Frames(3);
+            Assert.Greater(p.Body.ShadowScale, near, "the shadow grows with depth");
+        }
+
+        [UnityTest]
+        public IEnumerator Between_TheBackFaceShows_FromInFront_TheFace()
+        {
+            WallArSessionHost.Of(Session).ShowFlat(false);
+            yield return Frames(4);
+            var p = WorldStatesDemo.Handling(Session, DemoView.Front, true, Place, DemoDepth.Front);
+            yield return Until(() => p != null && !p.Pose.IsAuto);
+            yield return Frames(4);
+            Assert.AreEqual(DemoViewRule.FrontM, p.Pose.Depth, 1e-4f, "60 cm in front");
+            Assert.IsFalse(p.Body.BackSeen, "from in front: its face");
+            Assert.AreEqual(1f, p.Body.FrontAlpha, 1e-4f);
+            p = WorldStatesDemo.Handling(Session, DemoView.Between, true, Place, DemoDepth.Front);
+            yield return Until(() => p != null && !p.Pose.IsAuto);
+            yield return Frames(4);
+            Assert.IsTrue(p.Body.BackSeen, "from between the piece and the wall: its back");
+            var f = ScreenFrame.Of(Camera.main);
+            Assert.IsTrue(new Rect(0f, 0f, (float)f.W, (float)f.H).Contains(p.SeenRect.center), "off the wall it stays in the room, in view: never rested at the screen edge though its spot is out of view: " + p.SeenRect);
+            Assert.IsFalse(p.SpotOnScreen, "precondition: its wall spot is out of view");
+            Assert.AreEqual(KitTheme.Number(WorldPiece.GhostToken), p.Body.FrontAlpha, 1e-4f, "the back faded like the ghost");
+        }
+
+        [UnityTest]
+        public IEnumerator TapOutside_Or6sIdle_ClosesTheArrows()
+        {
+            var got = new List<WorldPiece>();
+            yield return Arrows(got);
+            var p = got[0];
+            var area = p.Area;
+            var spots = new[] { new Vector2(area.xMin + 30, area.yMin + 30), new Vector2(area.xMax - 30, area.yMin + 30), new Vector2(area.xMin + 30, area.yMax - 30), new Vector2(area.xMax - 30, area.yMax - 30) };
+            var keep = new Rect(p.SeenRect.x - 70, p.SeenRect.y - 70, p.SeenRect.width + 140, p.SeenRect.height + 140);
+            var outside = spots.First(x => !keep.Contains(x));
+            yield return Finger(Px(outside));
+            yield return Frames(2);
+            Assert.IsFalse(p.GizmoOpen, "a tap outside closes the arrows");
+            p.OpenGizmo();
+            yield return Frames(2);
+            Assert.IsTrue(p.GizmoOpen);
+            yield return new WaitForSecondsRealtime((float)p.Limits.GizmoHideS - 1f);
+            Assert.IsTrue(p.GizmoOpen, "still open before gizmo_hide_s");
+            yield return new WaitForSecondsRealtime(1.4f);
+            Assert.IsFalse(p.GizmoOpen, "idle: they close after gizmo_hide_s (6 s)");
+        }
+
+        [UnityTest]
+        public IEnumerator FirstFingerOnAnArrow_ThePieceKeepsIt_OneAxisOnly()
+        {
+            var got = new List<WorldPiece>();
+            yield return Arrows(got);
+            var p = got[0];
+            p.SetPose(new PiecePose(0f, Quaternion.identity, 1f, 0.2f));
+            yield return Frames(3);
+            var wall = Session.MarkerSpawnRoot;
+            var c0 = p.Centre;
+            var (from, dir) = ArrowOf(p, GizmoAxis.X, 1);
+            var other = new Vector2(p.Area.xMax - 30, p.Area.yMax - 30);
+            yield return WorldSceneStage.Fingers(new[] { Px(from), Px(other) }, new[] { Px(from + dir * 80f), Px(other + new Vector2(-60f, -60f)) }, 8);
+            yield return Frames(3);
+            Assert.Less(Vector3.Dot(p.Centre - c0, wall.right.normalized), -0.03f, "the arrow's finger moved it along x");
+            Assert.AreEqual(0f, Vector3.Dot(p.Centre - c0, wall.up.normalized), 2e-3f, "the second finger did nothing");
+            Assert.AreEqual(1f, p.Pose.Scale, 1e-4f, "no pinch");
+            Assert.AreEqual(0f, p.Pose.Twist, 1e-3f, "no twist");
+            Assert.AreEqual(0.2f, p.Pose.Depth, 1e-4f, "no depth");
+        }
+
+        [UnityTest]
+        public IEnumerator ReduceMotion_NoPulse_NoEasedClose()
+        {
+            var got = new List<WorldPiece>();
+            yield return Arrows(got);
+            var p = got[0];
+            float alpha = KitTheme.Number(WorldPiece.GizmoAlphaToken), peak = 0f;
+            for (float t = Time.realtimeSinceStartup; Time.realtimeSinceStartup - t < 1.2f;) { peak = Mathf.Max(peak, p.Gizmo.Alpha); yield return null; }
+            Assert.Greater(peak, alpha + 0.05f, "motion on: the arrows pulse once as they open");
+            p.CloseGizmo();
+            yield return null;
+            Assert.IsTrue(p.Gizmo.Drawn, "motion on: they fade out");
+            yield return new WaitForSecondsRealtime((float)KitTheme.Double("--ts-duration-exit") + 0.3f);
+            Assert.IsFalse(p.Gizmo.Drawn, "faded out after --ts-duration-exit");
+            p.Controls.Host.AddToClassList(UiMotion.ReducedClass);
+            try
+            {
+                p.OpenGizmo();
+                peak = 0f;
+                for (float t = Time.realtimeSinceStartup; Time.realtimeSinceStartup - t < 1.2f;) { yield return null; peak = Mathf.Max(peak, p.Gizmo.Alpha); }
+                Assert.AreEqual(alpha, peak, 1e-4f, "Reduce motion: no pulse");
+                p.CloseGizmo();
+                yield return null;
+                yield return null;
+                Assert.IsFalse(p.Gizmo.Drawn, "Reduce motion: gone at once");
+            }
+            finally { p.Controls.Host.RemoveFromClassList(UiMotion.ReducedClass); }
+        }
+
+        [UnityTest]
+        public IEnumerator Back_ClosesTheArrowsFirst_ThenTheControls_ThenReturns()
+        {
+            var got = new List<WorldPiece>();
+            yield return Arrows(got);
+            var p = got[0];
+            Assert.IsTrue(WorldStage.Current.ReturnLaid(), "‹ is used");
+            Assert.IsFalse(p.GizmoOpen, "first: the arrows close");
+            Assert.IsTrue(p.ControlsOpen, "the controls stay");
+            Assert.IsTrue(WorldStage.Current.ReturnLaid());
+            Assert.IsFalse(p.ControlsOpen, "then the controls");
+            Assert.IsFalse(p.Returning);
+            Assert.IsTrue(WorldStage.Current.ReturnLaid());
+            Assert.IsTrue(p.Returning, "then the pieces go back");
+        }
+
+        [UnityTest]
+        public IEnumerator FlatWall_MoveShowsXYOnly()
+        {
+            var got = new List<WorldPiece>();
+            yield return Arrows(got, true);
+            var p = got[0];
+            Assert.IsFalse(p.Gizmo.HasZ, "the flat wall: no depth arrows");
+            Assert.AreEqual(4, p.Gizmo.Seen.Count, "x and y pairs only");
+            Assert.IsFalse(p.Gizmo.Seen.Any(x => x.Axis == GizmoAxis.Z));
+            p.SetPose(new PiecePose(20f, Quaternion.identity, 1f));
+            yield return Frames(3);
+            var c0 = p.Centre;
+            yield return DragArrow(p, GizmoAxis.Y, 0, 40f);
+            Assert.Greater(Vector3.Distance(c0, p.Centre), 0.005f, "y moves it");
+            Assert.AreEqual(0f, p.Depth, "never off the photo");
+        }
+
+        [UnityTest]
+        public IEnumerator Move_FrameCost_Noted()
+        {
+            WallArSessionHost.Of(Session).ShowFlat(false);
+            var got = new List<WorldPiece>();
+            yield return Snapped(got, false);
+            var p = got[0];
+            using var rec = ProfilerRecorder.StartNew(ProfilerCategory.Scripts, WorldPiece.TickName, 4);
+            using var gc = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Allocated In Frame", 4);
+            double Mean(List<long> ns) => ns.Count == 0 ? 0 : ns.Average() / 1e6;
+            var rest = new List<long>();
+            var tickBytes = new List<long>();
+            var frameBytes = new List<long>();
+            for (int i = 0; i < 120; i++)
+            {
+                yield return null;
+                if (rec.LastValue > 0) rest.Add(rec.LastValue);
+                frameBytes.Add(gc.LastValue);
+            }
+            for (int i = 0; i < 60; i++)
+            {
+                yield return null;
+                long b0 = System.GC.GetAllocatedBytesForCurrentThread();
+                p.Tick();
+                tickBytes.Add(System.GC.GetAllocatedBytesForCurrentThread() - b0);
+            }
+            p.OpenGizmo();
+            yield return new WaitForSecondsRealtime((float)KitTheme.Double("--ts-duration-pulse") + 0.3f);
+            Assert.AreEqual(KitTheme.Number(WorldPiece.GizmoAlphaToken), p.Gizmo.Alpha, 1e-4f, "precondition: the open pulse is over");
+            int gizmo0 = p.Gizmo.Builds, body0 = p.Body.Builds;
+            var openBytes = new List<long>();
+            for (int i = 0; i < 60; i++)
+            {
+                yield return null;
+                long b0 = System.GC.GetAllocatedBytesForCurrentThread();
+                p.Tick();
+                openBytes.Add(System.GC.GetAllocatedBytesForCurrentThread() - b0);
+            }
+            int gizmoBuilds = p.Gizmo.Builds - gizmo0, bodyBuilds = p.Body.Builds - body0;
+            Assert.AreEqual(0, gizmoBuilds, "at rest the arrows' mesh is not rebuilt; last change: " + p.Gizmo.Changed);
+            Assert.AreEqual(0, bodyBuilds, "at rest the body's mesh is not rebuilt");
+            p.CloseGizmo();
+            p.SetPose(new PiecePose(0f, Quaternion.AngleAxis(45f, Vector3.up), 1f, 0.15f));
+            p.OpenGizmo();
+            yield return Frames(3);
+            var moving = new List<long>();
+            for (int i = 0; i < 120; i++)
+            {
+                p.SetPose(new PiecePose(0f, Quaternion.AngleAxis(45f + (i % 2) * 0.5f, Vector3.up), 1f, 0.15f));
+                yield return null;
+                if (rec.LastValue > 0) moving.Add(rec.LastValue);
+            }
+            Assert.Greater(rest.Count, 60, "the marker was recorded");
+            Assert.Greater(moving.Count, 60);
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            string text = "WorldPiece.Tick (Editor, Play mode, one piece; ms per frame, mean of 120 frames)\n"
+                + "at rest on the wall, arrows closed, depth 0 (the pre-8h comparable state): " + Mean(rest).ToString("0.000", inv) + "\n"
+                + "GC per WorldPiece.Tick at rest, arrows closed: " + tickBytes.Average().ToString("0", inv) + " B; arrows open, at rest: " + openBytes.Average().ToString("0", inv) + " B\n"
+                + "GC Allocated In Frame at rest (the whole Editor frame, all systems): " + frameBytes.Average().ToString("0", inv) + " B\n"
+                + "mesh rebuilds over 60 frames at rest with the arrows open: arrows " + gizmoBuilds + ", body " + bodyBuilds + "\n"
+                + "through the wall (ghost + cut rebuilt each frame), 15 cm out (shadow), arrows open: " + Mean(moving).ToString("0.000", System.Globalization.CultureInfo.InvariantCulture) + "\n"
+                + "draw calls: piece 1 (picture + dashes: 2 sub-meshes), shadow +1 when in front, arrows +1 when open\n";
+            File.WriteAllText(TestEvidence.PathFor("Wall", "move_frame_cost.txt"), text);
+            Debug.Log("[PieceHandling] " + text);
+        }
+
+        private static readonly (DemoView View, DemoDepth Depth, string Name)[] MoveCases =
+        {
+            (DemoView.Front, DemoDepth.Wall, "arrows"), (DemoView.Left45, DemoDepth.Front, "front60"), (DemoView.Front, DemoDepth.Behind, "behind30"),
+            (DemoView.Left45, DemoDepth.Through, "through"), (DemoView.Between, DemoDepth.Front, "between"),
+        };
+
+        [UnityTest, Explicit("print walk")]
+        public IEnumerator Prints_Move_Arrows_Depth_FourLooks_AndFlatWall()
+        {
+            var made = new List<GameObject>();
+            var scan = new List<Renderer>();
+            yield return WorldSceneStage.Calm(Session, made, scan);
+            try
+            {
+                foreach (var (view, depth, name) in MoveCases)
+                    foreach (var (theme, mode) in Looks)
+                    {
+                        ThemeController.SetTheme(theme);
+                        ThemeController.SetMode(mode);
+                        var p = WorldStatesDemo.Handling(Session, view, true, Place, depth, true);
+                        yield return Until(() => p != null && !p.Pose.IsAuto);
+                        yield return new WaitForSecondsRealtime(2.0f);
+                        p.ShowTheControls();
+                        if (!p.GizmoOpen) p.OpenGizmo();
+                        yield return Frames(3);
+                        yield return Shot("move_" + name + "_" + theme + "_" + mode);
+                        Assert.IsTrue(p.GizmoOpen, "the arrows are open in the print");
+                    }
+            }
+            finally
+            {
+                foreach (var r in scan) if (r != null) r.enabled = true;
+                foreach (var g in made) if (g != null) Object.Destroy(g);
+            }
+            ThemeController.SetTheme("premium");
+            ThemeController.SetMode("light");
+            yield return WorldSceneStage.Flat(Session, Place, new Vector2(0.5f, 0.62f), _hidden);
+            var flat = WorldStatesDemo.Handling(Session, DemoView.Front, true, Place, DemoDepth.Wall, true);
+            yield return Until(() => flat != null && !flat.Pose.IsAuto);
+            yield return new WaitForSecondsRealtime(2.0f);
+            flat.ShowTheControls();
+            if (!flat.GizmoOpen) flat.OpenGizmo();
+            yield return Frames(3);
+            yield return Shot("move_flat_premium_light");
+            Assert.IsFalse(flat.Gizmo.HasZ, "flat wall: x/y only");
         }
 
         private IEnumerator Shot(string name)

@@ -1,5 +1,5 @@
 // 1.2.8 › Handling: each row writes app/world.json › handling; ▶ shows it.
-// One real pick per row (its own value, one Undo step, Reset to the framework's), the View popup and the ▶ (greyed until Play, then the Handling demo in the view picked).
+// One real pick per row (its own value, one Undo step, Reset to the framework's; U-WC2-8h: Depth range, Move arrows hide after), the View and Depth popups and the ▶ (greyed until Play, then the Handling demo in the view and depth picked).
 // Picks ride on the window's TestPick command (Inherit.PickForTest, EditorRowDrawers.PickForTest, POIEditorToolWindow.PopupPickForTest).
 using System.Collections;
 using System.Linq;
@@ -21,6 +21,7 @@ namespace TileStories.Editor.Tests
         private readonly System.Collections.Generic.List<(string id, string family, string label, string help, string value)> _drawn = new();
         private PoiEditorWindowHost _window;
         private DemoView? _shown;
+        private DemoDepth? _deep;
 
         private IEditorPartHost Host => (IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", Instance).GetValue(_window.Editor);
 
@@ -29,8 +30,9 @@ namespace TileStories.Editor.Tests
         {
             _drawn.Clear();
             _shown = null;
+            _deep = null;
             EditorRowDrawers.DrawnProbe = (id, family, label, help, value) => _drawn.Add((id, family, label, help, value));
-            WorldRows.HandleForTest = v => _shown = v;
+            WorldRows.HandleForTest = (v, d) => (_shown, _deep) = (v, d);
         }
 
         [TearDown]
@@ -92,6 +94,10 @@ namespace TileStories.Editor.Tests
                 ("Magnet: tilt (deg)", "2", l => l.MagnetTilt, 2),
                 ("Magnet: size (%)", "20", l => l.MagnetScale, 0.2),
                 ("Controls hide after (s)", "3", l => l.HideS, 3),
+                ("Behind the wall at most (m)", "0.3", l => l.DepthMin, -0.3),
+                ("In front at most (m)", "1.5", l => l.DepthMax, 1.5),
+                ("Never nearer the camera (m)", "0.4", l => l.NearM, 0.4),
+                ("Move arrows hide after (s)", "8", l => l.GizmoHideS, 8),
             };
             foreach (var (label, typed, read, want) in cases)
             {
@@ -104,10 +110,13 @@ namespace TileStories.Editor.Tests
             Type("Largest (x)", "reset");
             Assert.AreEqual(HandlingLimits.SizeMaxDefault, Read.SizeMax, 1e-9, "Reset: the framework's again");
             Assert.IsFalse(WorldCell.IsSet(Stored.size_max));
+            StringAssert.Contains("\"depth_behind_m\":0.3", JsonUtility.ToJson(Host.Record(WallRegistrations.AppWorld)), "app/world.json › handling › depth_behind_m");
+            Type("In front at most (m)", "reset");
+            Assert.AreEqual(HandlingLimits.DepthMaxDefault, Read.DepthMax, 1e-9, "Reset: the framework's 2 m again");
         }
 
         [UnityTest]
-        public IEnumerator ThePlay_IsGreyedOutOfPlay_ThenShowsTheHandlingDemo_InTheViewPicked()
+        public IEnumerator ThePlay_IsGreyedOutOfPlay_ThenShowsTheHandlingDemo_InTheViewAndDepthPicked()
         {
             yield return Open();
             var play = _drawn.FirstOrDefault(d => d.id == WorldRows.HandlingPlayRow);
@@ -119,7 +128,7 @@ namespace TileStories.Editor.Tests
             EditorRowDrawers.PickForTest = null;
             WorldRows.PlayingForTest = () => true;
             yield return Repaint();
-            POIEditorToolWindow.PopupPickForTest = label => label == "View" ? DemoView.Between.ToString() : null;
+            POIEditorToolWindow.PopupPickForTest = label => label == "View" ? DemoView.Between.ToString() : label == "Depth" ? DemoDepth.Front.ToString() : null;
             _window.Send(new Event { type = EventType.ExecuteCommand, commandName = "TileStoriesTestPick" });
             POIEditorToolWindow.PopupPickForTest = null;
             yield return Repaint();
@@ -129,6 +138,7 @@ namespace TileStories.Editor.Tests
             _window.Send(new Event { type = EventType.ExecuteCommand, commandName = "TileStoriesTestPick" });
             EditorRowDrawers.PickForTest = null;
             Assert.AreEqual(DemoView.Between, _shown, "in Play the ▶ shows the Handling demo from the view picked");
+            Assert.AreEqual(DemoDepth.Front, _deep, "at the depth picked");
         }
     }
 }

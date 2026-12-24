@@ -71,6 +71,7 @@ namespace TileStories.Services
         public const string HandOvershoot = "--ts-hand-overshoot", HandOvershootDrift = "--ts-hand-overshoot-drift", HandSoft = "--ts-hand-soft";
         public const string HandShapeWobble = "--ts-hand-shape-wobble", HandShapeWaves = "--ts-hand-shape-waves", HandCornerJitter = "--ts-hand-corner-jitter";
         public const string Accent = "--ts-accent";
+        public const string AxisX = "--ts-danger", AxisY = "--ts-positive", AxisZ = Accent, Shadow = "--ts-glass-shadow";
         public const string GradientHead = "linear-gradient(";
 
         public static readonly string[] Tokens =

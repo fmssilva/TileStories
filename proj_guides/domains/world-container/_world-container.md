@@ -360,7 +360,7 @@ Este é o plano único: junta §11-§18, §20-§20e (o mais novo ganha) e as rec
 - Faz: botão **mover** (coluna da direita, entre escala e Repor) mostra 3 pares de setas 3D translúcidas relativas à peça (x vermelho, y verde, z azul); arrastar uma seta move só nesse eixo (z = para o visitante / para dentro da parede); toque fora ou ~6 s parado fecha. Profundidade −0,5 m…+2 m, nunca a < 0,3 m da câmara; à frente da parede, sombra suave que cresce com a profundidade; a parte atrás da parede = fantasma (~45 %, bordo tracejado, recorte no plano da parede); entre a peça e a parede vê-se o verso (espelhado, esbatido).
 - Design: cores `--ts-danger` / `--ts-positive` / `--ts-accent`; alfas novos `--ts-cmp-gizmo-alpha`, `--ts-cmp-piece-ghost` (valores na U-WC2-7); função de ícone nova `move`.
 - Código: `PieceGizmoView` (peça do contentor) · `PieceTransformRule` + eixo e profundidade · `PictureQuadContent` com 2 faces + recorte no shader.
-- Editor: 1.2.8 › Handling + Depth range · Dados: `handling {depth_min_m -0.5, depth_max_m 2, near_m 0.3, gizmo_hide_s 6}` · Settings: `motion.reduce` · Navegação: ‹ fecha primeiro o gizmo.
+- Editor: 1.2.8 › Handling + Depth range · Dados: `handling {depth_behind_m 0.5 (distância positiva atrás da parede; uma célula vazia não guarda negativos), depth_max_m 2, near_m 0.3, gizmo_hide_s 6}` (U-WC2-8h) · Settings: `motion.reduce` · Navegação: ‹ fecha primeiro o gizmo.
 - Demo: Handling com View «Between piece and wall» e órbita.
 - Aceitação: cada seta move só o seu eixo · limites de profundidade e da câmara · fantasma só na parte de trás · verso visto de entre · parede plana: o mover só mostra x/y · custo de frame no tablet anotado · prints 4 looks.
 

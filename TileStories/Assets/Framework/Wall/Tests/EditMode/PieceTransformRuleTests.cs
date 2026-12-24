@@ -1,5 +1,6 @@
 // Handling a piece: each axis alone, limits, magnets on both sides.
-// PieceTransformRule (pure): size 0.25-4x and the touch floor, twist wrap, tilt 15 deg/cm and its cap, one axis per gesture, magnets in and out, re-snap only at the automatic pose, the coast, the masks.
+// PieceTransformRule (pure): size 0.25-4x and the touch floor, twist wrap, tilt 15 deg/cm and its cap, one axis per gesture, magnets in and out, re-snap only at the automatic pose, the coast, the masks; U-WC2-8h: an arrow moves one axis, depth and near limits on both sides, the depth magnet, the cut at the wall, the back seen from between, the shadow, the z arrow head-on.
+using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 using TileStories.Data;
@@ -110,6 +111,114 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0.5, PieceTransformRule.Coast(1, 0.15, 0.3, false), 1e-9);
             Assert.AreEqual(0, PieceTransformRule.Coast(1, 0.3, 0.3, false), 1e-9);
             Assert.AreEqual(0, PieceTransformRule.Coast(1, 0, 0.3, true), 1e-9, "reduce motion: no inertia");
+        }
+
+        [Test]
+        public void Along_TheFingerRayOnTheAxis_MovesOnlyThatAxis()
+        {
+            var eye = new Vector3(0f, 0f, -1f);
+            var ray0 = new Ray(eye, (new Vector3(0f, 0f, 0f) - eye).normalized);
+            var ray = new Ray(eye, (new Vector3(0.2f, 0.15f, 0f) - eye).normalized);
+            bool plane = PieceTransformRule.OnPlane(ray0, Vector3.forward);
+            Assert.IsTrue(plane, "facing the wall: the wall-parallel plane");
+            float x = PieceTransformRule.Along(Vector3.zero, Vector3.right, Vector3.forward, ray, plane) - PieceTransformRule.Along(Vector3.zero, Vector3.right, Vector3.forward, ray0, plane);
+            float y = PieceTransformRule.Along(Vector3.zero, Vector3.up, Vector3.forward, ray, plane) - PieceTransformRule.Along(Vector3.zero, Vector3.up, Vector3.forward, ray0, plane);
+            Assert.AreEqual(0.2f, x, 1e-4, "x: the finger's own x on the axis, its y ignored");
+            Assert.AreEqual(0.15f, y, 1e-4, "y: its own y");
+            Assert.AreEqual(0f, PieceTransformRule.Along(Vector3.zero, Vector3.forward, new Ray(eye, Vector3.forward)), 1e-6, "a ray along the axis: no move");
+            var graze = new Ray(new Vector3(-1f, 0f, -0.01f), Vector3.right);
+            Assert.IsFalse(PieceTransformRule.OnPlane(graze, Vector3.forward), "grazing: the closest point on the line, chosen once for the gesture");
+            Assert.AreEqual(0f, PieceTransformRule.Along(Vector3.zero, Vector3.up, Vector3.forward, graze, false), 1e-4, "a grazing ray: the closest point, never a far plane hit");
+            Assert.AreEqual(0.1f, PieceTransformRule.AlongScreen(new Vector2(-30f, 30f), new Vector2(-1f, 1f), 424.26f), 1e-3, "z: travel along the arrow's screen line");
+            Assert.AreEqual(0f, PieceTransformRule.AlongScreen(new Vector2(30f, 30f), new Vector2(-1f, 1f), 400f), 1e-6, "across the arrow: nothing");
+        }
+
+        [Test]
+        public void Depth_StopsAtItsLimits_AndNeverNearerTheCameraThanNear_BothSides()
+        {
+            Assert.AreEqual(2f, PieceTransformRule.Depth(2.5, 1.9, L, 10, 5), 1e-6, "2 m in front at most");
+            Assert.AreEqual(-0.5f, PieceTransformRule.Depth(-0.9, -0.4, L, 10, 5), 1e-6, "0.5 m behind at most");
+            Assert.AreEqual(1.99f, PieceTransformRule.Depth(1.99, 1.9, L, 10, 5), 1e-6, "just inside: free");
+            Assert.AreEqual(0.7f, PieceTransformRule.Depth(0.8, 0.5, L, 1.0, 0), 1e-5, "camera 1 m out in front: stops 0.3 m short");
+            Assert.AreEqual(0.69f, PieceTransformRule.Depth(0.69, 0.5, L, 1.0, 0), 1e-5, "0.31 m away: free");
+            Assert.AreEqual(1.3f, PieceTransformRule.Depth(1.2, 1.5, L, 1.0, 0), 1e-5, "coming from beyond the camera: stops on its own side");
+            Assert.AreEqual(0.8f, PieceTransformRule.Depth(0.8, 0.5, L, 1.0, 0.35), 1e-5, "camera 0.35 m aside: never nearer than 0.3 m anyway");
+            float aside = PieceTransformRule.Depth(0.95, 0.5, L, 1.0, 0.2);
+            Assert.AreEqual(1.0 - System.Math.Sqrt(0.09 - 0.04), aside, 1e-5, "0.2 m aside: the sphere's edge");
+        }
+
+        [Test]
+        public void Near_AFlickPastTheCamera_StaysOnTheSideItStarted_ForDepthAndBothFlatAxes()
+        {
+            Assert.AreEqual(0.7f, PieceTransformRule.Depth(1.9, 0.5, L, 1.0, 0), 1e-5, "a flick from the wall side past the camera: stops 0.3 m short, never jumps beyond");
+            Assert.AreEqual(1.3f, PieceTransformRule.Depth(0.1, 1.8, L, 1.0, 0), 1e-5, "a flick from beyond the camera toward the wall: stops on its side");
+            Assert.AreEqual(1.0f, PieceTransformRule.Depth(1.9, 0.5, L, 1.0, 0.5), 1e-5, "camera well aside: still never past its plane");
+            Assert.AreEqual(1.8f, PieceTransformRule.Depth(2.5, 0.5, L, 2.1, 0), 1e-5, "the far limit and the camera together: the nearer stop wins");
+            var eye = new Vector3(0.5f, 0f, -0.1f);
+            Assert.AreEqual(0.5f - Mathf.Sqrt(0.09f - 0.01f), PieceTransformRule.NearOnAxis(2f, Vector3.zero, Vector3.right, eye, Vector3.forward, 0.3f), 1e-5, "x: a flick toward the camera stops at the near disc");
+            Assert.AreEqual(2f, PieceTransformRule.NearOnAxis(2f, Vector3.zero, Vector3.right, eye + new Vector3(0f, 0.4f, 0f), Vector3.forward, 0.3f), 1e-5, "the axis misses the near disc: free");
+            Assert.AreEqual(-0.5f + Mathf.Sqrt(0.08f), PieceTransformRule.NearOnAxis(-2f, Vector3.zero, Vector3.right, new Vector3(-0.5f, 0f, -0.1f), Vector3.forward, 0.3f), 1e-5, "from the far side: stops on that side");
+            var pushed = PieceTransformRule.OffNear(new Vector3(0.45f, 0f, 0f), eye, Vector3.forward, Vector3.right, 0.3f);
+            Assert.AreEqual(0.3f, Vector3.Distance(pushed, eye), 1e-4, "a body drag under the camera: pushed to the near limit");
+            Assert.AreEqual(new Vector3(1f, 0f, 0f), PieceTransformRule.OffNear(new Vector3(1f, 0f, 0f), eye, Vector3.forward, Vector3.right, 0.3f), "far enough: untouched");
+            var past = PieceTransformRule.PastPlane(new Ray(new Vector3(0f, 0f, 0.5f), new Vector3(1f, 0f, -1f).normalized), new Vector3(0f, 0f, 0.8f), Vector3.forward, Vector3.right, 0.3f);
+            Assert.AreEqual(new Vector3(0.3f, 0f, 0.8f), past, "its plane behind the finger's ray: stops at the limit the way the finger points");
+        }
+
+        [Test]
+        public void DepthMagnet_PullsNearTheWall_AndOnlyDepthZeroReSnaps()
+        {
+            Assert.IsTrue(PieceTransformRule.Guided(0), "on the wall: rested at the screen edge when its spot is out of view");
+            Assert.IsFalse(PieceTransformRule.Guided(0.6), "off the wall: it stays in the room");
+            var cm = (float)L.MagnetCm / 100f;
+            Assert.AreEqual(0f, PieceTransformRule.Magnet(new PiecePose(0, Quaternion.identity, 1f, cm - 0.001f), L).Depth, "just inside: back on the wall");
+            Assert.AreEqual(cm + 0.001f, PieceTransformRule.Magnet(new PiecePose(0, Quaternion.identity, 1f, cm + 0.001f), L).Depth, 1e-6, "just outside: held");
+            Assert.IsTrue(PieceTransformRule.Entered(PieceTransformRule.Pulls(new PiecePose(0, Quaternion.identity, 1f, 0.5f), L), PieceTransformRule.Pulls(new PiecePose(0, Quaternion.identity, 1f, 0.05f), L)), "entering the depth magnet ticks");
+            Assert.IsFalse(new PiecePose(0, Quaternion.identity, 1f, 0.2f).IsAuto, "a piece off the wall is not automatic");
+            Assert.IsFalse(PieceTransformRule.Resnaps(PieceTransformRule.Magnet(new PiecePose(0, Quaternion.identity, 1f, 0.2f), L)), "no re-snap off the wall");
+            Assert.AreEqual(0.4f, new PiecePose(0, Quaternion.identity, 1f).With(depth: 0.4f).Depth, 1e-6);
+        }
+
+        private static readonly Vector3[] Square = { new(-0.5f, 0.5f, 0f), new(0.5f, 0.5f, 0f), new(0.5f, -0.5f, 0f), new(-0.5f, -0.5f, 0f) };
+        private static readonly Vector2[] SquareUv = { new(0f, 1f), new(1f, 1f), new(1f, 0f), new(0f, 0f) };
+
+        private static float Area(List<Vector3> p)
+        {
+            float a = 0f;
+            for (int i = 0; i < p.Count; i++) a += p[i].x * p[(i + 1) % p.Count].y - p[(i + 1) % p.Count].x * p[i].y;
+            return Mathf.Abs(a) / 2f;
+        }
+
+        [Test]
+        public void Clip_TheGhostIsOnlyThePartBehindTheWall()
+        {
+            var front = PieceTransformRule.Clip(Square, SquareUv, new[] { 0.1f, 0.1f, 0.1f, 0.1f });
+            Assert.AreEqual(4, front.Front.Count);
+            Assert.AreEqual(0, front.Back.Count, "all in front: no ghost");
+            var behind = PieceTransformRule.Clip(Square, SquareUv, new[] { -0.1f, -0.1f, -0.1f, -0.1f });
+            Assert.AreEqual(0, behind.Front.Count);
+            Assert.AreEqual(4, behind.Back.Count, "all behind: all ghost");
+            Assert.IsTrue(behind.BackEdge.TrueForAll(e => e), "all its edges dashed");
+            var cut = PieceTransformRule.Clip(Square, SquareUv, new[] { 0.3f, -0.1f, -0.1f, 0.3f });
+            Assert.AreEqual(1f, Area(cut.Front) + Area(cut.Back), 1e-5, "the two parts make the piece");
+            Assert.AreEqual(0.25f, Area(cut.Back), 1e-5, "the back quarter behind the wall");
+            Assert.AreEqual(0.25f, cut.Back[0].x, 1e-5, "cut where the distance crosses 0");
+            Assert.AreEqual(0.75f, cut.BackUv[0].x, 1e-5, "its uv follows");
+            Assert.AreEqual(1, cut.BackEdge.FindAll(e => !e).Count, "the cut line is the one undashed edge");
+        }
+
+        [Test]
+        public void BackSeen_FromBetween_Shadow_GrowsInFront_ZArrowHeadOn()
+        {
+            Assert.IsFalse(PieceTransformRule.BackSeen(new Vector3(0, 0, -2), new Vector3(0, 0, -0.6f), Vector3.back), "from in front: the face");
+            Assert.IsTrue(PieceTransformRule.BackSeen(new Vector3(0.5f, 0, -0.3f), new Vector3(0, 0, -0.6f), Vector3.back), "from between the piece and the wall: the back");
+            Assert.AreEqual(0f, PieceTransformRule.ShadowScale(0), "on the wall: no shadow");
+            Assert.AreEqual(0f, PieceTransformRule.ShadowScale(-0.3), "behind: no shadow");
+            Assert.Greater(PieceTransformRule.ShadowScale(1.0), PieceTransformRule.ShadowScale(0.6), "grows with depth");
+            Assert.Greater(PieceTransformRule.ShadowScale(0.01), 1f);
+            Assert.IsTrue(PieceTransformRule.HeadOn(new Vector2(2f, 1f), 24f));
+            Assert.AreEqual(new Vector2(-1f, 1f).normalized, PieceTransformRule.ArrowScreenDir(new Vector2(2f, 1f), 24f), "head-on: the mockup's diagonal, down-left = toward you");
+            Assert.AreEqual(new Vector2(0f, 1f), PieceTransformRule.ArrowScreenDir(new Vector2(0f, 60f), 24f), "seen from aside: its own direction");
         }
 
         [Test]

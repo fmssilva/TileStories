@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Off the wall, Flight, Visitor position, Handling with its View: markers hidden, the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again.
+// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Off the wall, Flight, Visitor position, Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between): markers hidden, the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -152,7 +152,13 @@ namespace TileStories.Wall
         public const string HandlingOwner = "demo:handling";
         public static readonly PiecePose Sample = new(12f, Quaternion.AngleAxis(25f, new Vector3(1f, 1f, 0f).normalized), 1.3f);
 
-        public static WorldPiece Handling(WallSession session, DemoView view = DemoView.Front, bool turned = true, string poiId = null)
+        public static PiecePose PoseFor(DemoDepth depth, DemoView view)
+        {
+            var tilt = view == DemoView.Between && depth == DemoDepth.Front ? Quaternion.identity : Sample.Tilt;
+            return new PiecePose(Sample.Twist, tilt, Sample.Scale, DemoViewRule.Metres(depth));
+        }
+
+        public static WorldPiece Handling(WallSession session, DemoView view = DemoView.Front, bool turned = true, string poiId = null, DemoDepth depth = DemoDepth.Wall, bool arrows = false)
         {
             var layer = WorldLayer.Of(session);
             if (layer == null) return null;
@@ -160,7 +166,8 @@ namespace TileStories.Wall
             string place = PlaceOf(session, poiId);
             if (place == null) return null;
             var group = layer.Place(place);
-            Look(session, group, place, view, turned ? Sample.Scale : 1f);
+            bool after = turned && view == DemoView.Between && DemoViewRule.Metres(depth) > 0f;
+            Look(session, group, place, after ? DemoView.Front : view, turned ? Sample.Scale : 1f, turned && !after ? DemoViewRule.Metres(depth) : 0f);
             foreach (var m in session.SpawnedMarkers)
                 if (m != null && m.gameObject.activeSelf)
                 {
@@ -181,7 +188,9 @@ namespace TileStories.Wall
             void Turn(WorldPiece p)
             {
                 p.Snapped -= Turn;
-                p.SetPose(Sample);
+                p.SetPose(PoseFor(depth, view));
+                if (arrows) p.OpenGizmo();
+                if (after) Look(session, group, place, view, Sample.Scale, DemoViewRule.Metres(depth));
             }
             Thumbnail = new TsPictureLink(WallPanelDemo.Guide(session, place).Photo as Texture2D, "", WallPanelDemo.Guide(session, place).Name, LayIt) { name = "demo-thumbnail" };
             DemoDock.Add(Thumbnail);
@@ -191,7 +200,7 @@ namespace TileStories.Wall
 
         private static readonly List<GameObject> HiddenMarkers = new();
 
-        public static void Look(WallSession session, PlaceWorldGroup group, string place, DemoView view, float scale = 1f)
+        public static void Look(WallSession session, PlaceWorldGroup group, string place, DemoView view, float scale = 1f, float depthM = 0f)
         {
 #if UNITY_EDITOR
             var cam = Camera.main;
@@ -202,8 +211,9 @@ namespace TileStories.Wall
             var centre = (spot[0] + spot[1] + spot[2] + spot[3]) / 4f;
             float width = Vector3.Distance(spot[0], spot[1]) * scale;
             float d = DemoViewRule.Distance(width, (float)StandingRule.Hfov(cam.fieldOfView, cam.aspect));
-            mock.Place(DemoViewRule.Of(view, centre, wall.forward, wall.up, d, cam.fieldOfView, DemoViewRule.Raise));
-            MockLocalizationProvider.OrbitTarget = () => centre;
+            mock.Place(DemoViewRule.Of(view, centre, wall.forward, wall.up, d, cam.fieldOfView, DemoViewRule.Raise, depthM));
+            var seat = centre - wall.forward * depthM;
+            MockLocalizationProvider.OrbitTarget = () => seat;
 #endif
         }
 

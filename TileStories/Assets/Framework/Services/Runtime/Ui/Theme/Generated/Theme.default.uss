@@ -942,6 +942,10 @@
     --ts-cmp-commands-world-max: 0.9;
     /* U-WC2-4: the printer's picture leaves the dock tilted this much (deg), straight on landing (s7a) */
     --ts-cmp-print-tilt: -8;
+    /* U-WC2-8h: the move arrows' alpha (placeholder for U-WC2-7) */
+    --ts-cmp-gizmo-alpha: 0.55;
+    /* U-WC2-8h: a piece's part behind the wall and its back seen from between (placeholder for U-WC2-7) */
+    --ts-cmp-piece-ghost: 0.45;
     /* U-CL K9b (AT-198): was ReadAlongBandRule's GlideShare */
     --ts-readalong-glide-share: 0.55;
     /* U-CL K9b (AT-198): was ReadAlongBandRule's NewLineShare */
@@ -2122,6 +2126,8 @@
     --ts-cmp-placing-rest-share: 0.42;
     --ts-cmp-commands-world-max: 0.9;
     --ts-cmp-print-tilt: -8;
+    --ts-cmp-gizmo-alpha: 0.55;
+    --ts-cmp-piece-ghost: 0.45;
     --ts-readalong-glide-share: 0.55;
     --ts-readalong-newline-share: 0.5;
     --ts-readalong-sentence-share: 0.6;

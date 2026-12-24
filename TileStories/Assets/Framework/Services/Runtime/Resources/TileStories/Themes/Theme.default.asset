@@ -3379,6 +3379,17 @@ MonoBehaviour:
       state: 0
       note: 'U-WC2-4: the printer''s picture leaves the dock tilted this much (deg),
         straight on landing (s7a)'
+    - name: --ts-cmp-gizmo-alpha
+      value: 0.55
+      role: 
+      state: 0
+      note: 'U-WC2-8h: the move arrows'' alpha (placeholder for U-WC2-7)'
+    - name: --ts-cmp-piece-ghost
+      value: 0.45
+      role: 
+      state: 0
+      note: 'U-WC2-8h: a piece''s part behind the wall and its back seen from between
+        (placeholder for U-WC2-7)'
     - name: --ts-readalong-glide-share
       value: 0.55
       role: 

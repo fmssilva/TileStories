@@ -575,11 +575,13 @@ namespace TileStories.Editor
         private static string ModeKeyOf(WorldTurnMode m) => m == WorldTurnMode.Cap ? "cap" : m == WorldTurnMode.Face ? "face" : m == WorldTurnMode.Up ? "up" : "plane";
 
         public const string HandlingSizeRow = AppPrefix + "handling-size", HandlingTurnRow = AppPrefix + "handling-turn", HandlingTiltRow = AppPrefix + "handling-tilt",
-            HandlingMagnetsRow = AppPrefix + "handling-magnets", HandlingHideRow = AppPrefix + "handling-hide", HandlingPlayRow = AppPrefix + "handling-play";
+            HandlingMagnetsRow = AppPrefix + "handling-magnets", HandlingHideRow = AppPrefix + "handling-hide", HandlingPlayRow = AppPrefix + "handling-play",
+            HandlingDepthRow = AppPrefix + "handling-depth", HandlingArrowsHideRow = AppPrefix + "handling-arrows-hide";
         public const string HandleWords = "▶ Handle a piece on the Game view";
 
-        internal static Action<DemoView> HandleForTest;
+        internal static Action<DemoView, DemoDepth> HandleForTest;
         private static DemoView _view;
+        private static DemoDepth _depth;
 
         private static WorldHandling Handling(WorldDocument w) => w.handling ??= new WorldHandling();
         private static WorldMagnet Magnet(WorldDocument w) => Handling(w).magnet ??= new WorldMagnet();
@@ -626,7 +628,19 @@ namespace TileStories.Editor
         private static void DrawHandlingHide(EditorPartContext ctx, EditorIndex.Row row) =>
             HandlingNumber(ctx, row, "Controls hide after (s)", w => Handling(w).controls_hide_s, (w, v) => Handling(w).controls_hide_s = v, HandlingLimits.HideDefault, 1f, 10f, 0.5f);
 
-        public static string HandlingWhat() => "one finger moves · pinch sizes · two fingers tilt (not on the flat wall) · twist turns · double tap or Reset: back to its place · ✕ back to its dock";
+        [EditorRow(HandlingDepthRow)]
+        private static void DrawHandlingDepth(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            HandlingNumber(ctx, row, "Behind the wall at most (m)", w => Handling(w).depth_behind_m, (w, v) => Handling(w).depth_behind_m = v, -HandlingLimits.DepthMinDefault, 0f, 2f, 0.1f);
+            HandlingNumber(ctx, row, "In front at most (m)", w => Handling(w).depth_max_m, (w, v) => Handling(w).depth_max_m = v, HandlingLimits.DepthMaxDefault, 0f, 5f, 0.1f);
+            HandlingNumber(ctx, row, "Never nearer the camera (m)", w => Handling(w).near_m, (w, v) => Handling(w).near_m = v, HandlingLimits.NearDefault, 0.1f, 1f, 0.05f);
+        }
+
+        [EditorRow(HandlingArrowsHideRow)]
+        private static void DrawHandlingArrowsHide(EditorPartContext ctx, EditorIndex.Row row) =>
+            HandlingNumber(ctx, row, "Move arrows hide after (s)", w => Handling(w).gizmo_hide_s, (w, v) => Handling(w).gizmo_hide_s = v, HandlingLimits.GizmoHideDefault, 2f, 20f, 1f);
+
+        public static string HandlingWhat() => "one finger moves · pinch sizes · two fingers tilt (not on the flat wall) · twist turns · move: arrows along the wall, up, and toward you or into the wall (not on the flat wall) · double tap or Reset: back to its place · ✕ back to its dock";
 
         [EditorRow(HandlingPlayRow)]
         private static void DrawHandlingPlay(EditorPartContext ctx, EditorIndex.Row row)
@@ -635,13 +649,16 @@ namespace TileStories.Editor
             var keys = DemoViewRule.Views.Select(v => v.ToString()).ToArray();
             string picked = POIEditorToolWindow.DrawPopupField("View", _view.ToString(), keys, DemoViewRule.Views.Select(DemoViewRule.Name).ToArray(), row.Help);
             if (Enum.TryParse(picked, out DemoView v)) _view = v;
+            var depths = DemoViewRule.Depths.Select(d => d.ToString()).ToArray();
+            string deep = POIEditorToolWindow.DrawPopupField("Depth", _depth.ToString(), depths, DemoViewRule.Depths.Select(DemoViewRule.Name).ToArray(), row.Help);
+            if (Enum.TryParse(deep, out DemoDepth dd)) _depth = dd;
             bool go;
             using (new EditorGUI.DisabledScope(!playing))
                 go = EditorRowDrawers.Press(row, playing ? HandleWords : PlayFirst);
             if (go && playing)
             {
-                if (HandleForTest != null) HandleForTest(_view);
-                else WorldStatesDemo.Handling(UnityEngine.Object.FindFirstObjectByType<WallSession>(), _view);
+                if (HandleForTest != null) HandleForTest(_view, _depth);
+                else WorldStatesDemo.Handling(UnityEngine.Object.FindFirstObjectByType<WallSession>(), _view, depth: _depth, arrows: true);
             }
             using (new EditorGUI.IndentLevelScope())
                 POIEditorToolWindow.DrawReadOnlyField("What the visitor can do", HandlingWhat());

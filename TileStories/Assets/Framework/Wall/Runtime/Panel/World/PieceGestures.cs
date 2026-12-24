@@ -1,5 +1,5 @@
 // The laid pieces' touches: the first finger decides, once.
-// §3 touch table: a gesture whose first finger begins on screen UI, a piece's controls or a wall panel is theirs; on a piece's bar a tap is the bar's, a drag past the slop the piece's; on a piece (the topmost) the piece's, else the wall's; later fingers join it. One finger moves, two lock one axis (PieceTransformRule.Split): size, twist, tilt; a tap shows the controls and the bar, a double tap resets.
+// §3 touch table: a gesture whose first finger begins on screen UI, a piece's controls or a wall panel is theirs; on an open move arrow (U-WC2-8h) the piece's, one axis from the touch's start, only that finger drives it and its lift ends it, later fingers ignored; on a piece's bar a tap is the bar's, a drag past the slop the piece's; on a piece (the topmost) the piece's, else the wall's; later fingers join it; a gesture begun anywhere but on a piece, its controls or its bar closes that piece's arrows. One finger moves, two lock one axis (PieceTransformRule.Split): size, twist, tilt; a tap shows the controls and the bar, a double tap resets.
 // One per WorldLayer, ticked before the pieces; one ScreenUIHit claim; the wall is inert while a piece is held (WorldLayer.Hold). In the Editor only: the mouse is one finger, the wheel sizes, Shift+drag tilts, Ctrl+drag twists; Alt is the demo's orbit. Trace: the last decisions, for test messages.
 using System;
 using System.Collections.Generic;
@@ -24,6 +24,11 @@ namespace TileStories.Wall
         private bool _two, _mouseKeys;
         private Vector2 _a0, _b0, _barAt;
         private HandleAxis _axis;
+        private GizmoAxis _arrow;
+        private int _arrowId = NoId;
+        private const int NoId = int.MinValue;
+        private readonly List<int> _gone = new();
+        private readonly List<Vector2> _pts = new();
         private double _lastTap = -1;
         private WorldPiece _lastTapped;
 
@@ -53,7 +58,38 @@ namespace TileStories.Wall
             if (_who == Owner.Piece || _who == Owner.Bar) return _piece != null && !_piece.Returning;
             if (_who != Owner.None) return false;
             var cam = Camera.main;
-            return cam != null && Hit(ScreenFrame.Of(cam).ToPt(px)) != null;
+            if (cam == null) return false;
+            var pt = ScreenFrame.Of(cam).ToPt(px);
+            return Arrow(pt).Piece != null || Hit(pt) != null;
+        }
+
+        private (WorldPiece Piece, GizmoAxis Axis) Arrow(Vector2 pt)
+        {
+            (WorldPiece, GizmoAxis) best = (null, GizmoAxis.None);
+            foreach (var g in _layer.Places)
+                foreach (var p in g.Pieces)
+                {
+                    if (p == null || p.Returning || !p.GizmoOpen) continue;
+                    var a = p.GizmoHit(pt);
+                    if (a != GizmoAxis.None && (best.Item1 == null || p.Order > best.Item1.Order)) best = (p, a);
+                }
+            return best;
+        }
+
+        private WorldPiece OwnerOf(VisualElement picked)
+        {
+            if (picked == null) return null;
+            foreach (var g in _layer.Places)
+                foreach (var p in g.Pieces)
+                    if (p != null && (p.Controls.Host.Contains(picked) || p.Commands.Contains(picked))) return p;
+            return null;
+        }
+
+        private void CloseArrows(WorldPiece keep)
+        {
+            foreach (var g in _layer.Places)
+                foreach (var p in g.Pieces)
+                    if (p != null && p != keep && p.CloseGizmo()) Note("arrows closed");
         }
 
         private WorldPiece Hit(Vector2 pt)
@@ -71,13 +107,14 @@ namespace TileStories.Wall
             if (cam == null) return;
             var frame = ScreenFrame.Of(cam);
             bool began = false;
-            var gone = new List<int>();
+            var gone = _gone;
+            gone.Clear();
             foreach (var t in EnhancedTouch.Touch.activeTouches)
             {
                 var pt = frame.ToPt(t.screenPosition);
                 if (t.phase == UnityEngine.InputSystem.TouchPhase.Began && !_ids.Contains(t.touchId))
                 {
-                    if (_ids.Count == 0) Begin(frame, t.startScreenPosition);
+                    if (_ids.Count == 0) Begin(frame, t.startScreenPosition, t.touchId);
                     _ids.Add(t.touchId);
                     _from[t.touchId] = frame.ToPt(t.startScreenPosition);
                     began = true;
@@ -92,6 +129,7 @@ namespace TileStories.Wall
                 foreach (var v in _at.Values)
                     if (SnapAidRule.Lifts(v.x - _barAt.x, v.y - _barAt.y)) { Promote(cam); break; }
             if (_who == Owner.Piece) Drive(cam, began);
+            if (_arrow != GizmoAxis.None && gone.Contains(_arrowId)) { End(true); return; }
             foreach (var id in gone) { _ids.Remove(id); _at.Remove(id); _from.Remove(id); }
             if (_ids.Count == 0 && _who != Owner.None) End(true);
             else if (gone.Count > 0 && _who == Owner.Piece) Rebase(cam);
@@ -105,7 +143,7 @@ namespace TileStories.Wall
             bool alt = Keyboard.current != null && (Keyboard.current.leftAltKey.isPressed || Keyboard.current.rightAltKey.isPressed);
             if (m.leftButton.wasPressedThisFrame && !alt && _ids.Count == 0)
             {
-                Begin(frame, px);
+                Begin(frame, px, MouseId);
                 _ids.Add(MouseId);
                 _from[MouseId] = frame.ToPt(px);
                 began = true;
@@ -115,15 +153,29 @@ namespace TileStories.Wall
             else gone.Add(MouseId);
         }
 
-        private void Begin(ScreenFrame frame, Vector2 startPx)
+        private void Begin(ScreenFrame frame, Vector2 startPx, int id)
         {
             var pt = frame.ToPt(startPx);
             _two = false;
             _axis = HandleAxis.None;
+            _arrow = GizmoAxis.None;
+            _arrowId = id;
             var picked = ScreenUIHit.Picked(startPx);
             bool bar = Within(picked, PlacingAidsView.CommandsName);
-            if (ScreenOwns(picked) || OnPanel(pt)) { _who = Owner.Screen; Note("screen " + Path(picked) + " at " + pt); return; }
+            if (ScreenOwns(picked) || OnPanel(pt)) { CloseArrows(OwnerOf(picked)); _who = Owner.Screen; Note("screen " + Path(picked) + " at " + pt); return; }
+            var arrow = Arrow(pt);
+            if (arrow.Piece != null)
+            {
+                CloseArrows(arrow.Piece);
+                (_piece, _arrow) = arrow;
+                _who = Owner.Piece;
+                _hold = _layer.Hold();
+                _mouseKeys = false;
+                Note("arrow " + _arrow + " at " + pt);
+                return;
+            }
             _piece = Hit(pt);
+            CloseArrows(_piece != null ? _piece : bar ? OwnerOf(picked) : null);
             if (_piece == null) { _who = bar ? Owner.Screen : Owner.Wall; Note((bar ? "bar " : "wall ") + "at " + pt); return; }
             if (bar) { _who = Owner.Bar; _barAt = pt; Note("bar over a piece at " + pt); return; }
             Note("piece at " + pt);
@@ -189,7 +241,15 @@ namespace TileStories.Wall
 
         private void Drive(Camera cam, bool began)
         {
-            var pts = new List<Vector2>();
+            if (_arrow != GizmoAxis.None)
+            {
+                if (!_at.TryGetValue(_arrowId, out var at)) return;
+                if (_piece.Along == GizmoAxis.None) _piece.BeginAlong(cam, _arrow, _from.TryGetValue(_arrowId, out var start) ? start : at);
+                _piece.AlongTo(cam, at);
+                return;
+            }
+            var pts = _pts;
+            pts.Clear();
             foreach (var id in _ids)
                 if (_at.TryGetValue(id, out var v)) pts.Add(v);
             if (pts.Count == 0) return;
@@ -264,7 +324,9 @@ namespace TileStories.Wall
 
         private void Rebase(Camera cam)
         {
-            var pts = new List<Vector2>();
+            if (_arrow != GizmoAxis.None) return;
+            var pts = _pts;
+            pts.Clear();
             foreach (var id in _ids)
                 if (_at.TryGetValue(id, out var v)) pts.Add(v);
             if (pts.Count >= 2) { (_a0, _b0) = (pts[0], pts[1]); _axis = HandleAxis.None; _piece.BeginTurn(); }
@@ -273,7 +335,8 @@ namespace TileStories.Wall
 
         private void End(bool release)
         {
-            if (_who == Owner.Piece && _piece != null && release)
+            if (_who == Owner.Piece && _piece != null && _arrow != GizmoAxis.None) _piece.EndAlong();
+            else if (_who == Owner.Piece && _piece != null && release)
             {
                 if (_two || _mouseKeys) _piece.EndTurn();
                 bool tap = !_two && !_mouseKeys && _piece.Release();
@@ -293,6 +356,8 @@ namespace TileStories.Wall
             _who = Owner.None;
             _piece = null;
             _two = _mouseKeys = false;
+            _arrow = GizmoAxis.None;
+            _arrowId = NoId;
             _ids.Clear();
             _at.Clear();
             _from.Clear();

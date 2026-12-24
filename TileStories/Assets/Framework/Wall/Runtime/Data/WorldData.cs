@@ -114,9 +114,14 @@ namespace TileStories.Data
         public float tilt_max = WorldCell.Empty;
         public WorldMagnet magnet = new WorldMagnet();
         public float controls_hide_s = WorldCell.Empty;
+        public float depth_behind_m = WorldCell.Empty;
+        public float depth_max_m = WorldCell.Empty;
+        public float near_m = WorldCell.Empty;
+        public float gizmo_hide_s = WorldCell.Empty;
 
         public bool IsEmpty => !WorldCell.IsSet(size_min) && !WorldCell.IsSet(size_max) && !WorldCell.IsSet(turn_deg_cm) && !WorldCell.IsSet(inertia_s)
-            && !WorldCell.IsSet(tilt_max) && (magnet?.IsEmpty ?? true) && !WorldCell.IsSet(controls_hide_s);
+            && !WorldCell.IsSet(tilt_max) && (magnet?.IsEmpty ?? true) && !WorldCell.IsSet(controls_hide_s)
+            && !WorldCell.IsSet(depth_behind_m) && !WorldCell.IsSet(depth_max_m) && !WorldCell.IsSet(near_m) && !WorldCell.IsSet(gizmo_hide_s);
     }
 
     [Serializable]
