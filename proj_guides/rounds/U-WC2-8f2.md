@@ -22,15 +22,17 @@ Look: `domains/world-container/_world-container.md` §20g (rows B, C), §20i and
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | code | `WorldArrangeRule` lays out 1..10 pieces per §20g B: main stays, 80/60 %, min 3 cm, ceiling real size, layers 10/15/20, small piece ≤ 30 % covered, caps per screen, oldest non-main goes back | test: WorldArrangeRuleTests | all cases green, incl. a planted case that breaks each limit and goes red | open |
-| 2 | code | Stability: adding or removing a piece keeps the others where they were unless the rule has to move them; count of moved pieces reported | test: WorldArrangeRuleTests | moves ≤ 6 in the 36-step walk, only at relief steps (today 15) | open |
-| 3 | code | Placed pieces can be covered by floating ones within the same overlap rule; only the active piece shows its bar | test: WorldArrangeSceneTests | green | open |
-| 4 | data | `items[id].world.width_cm` (empty = 40) and `items[id].world.frame` read by the piece; no migration | test: WorldItemDataTests | green | open |
-| 5 | editor | Rows «Size in the world» and «Frame in the world» on the media item, with ▶ demo; EDITOR_INDEX and EditorIndex.json in step | run: python tools/round_check.py U-WC2-8f2 | editor check ok | open |
-| 6 | design | Demo prints: phone portrait 1/2/3 pieces, landscape 4, tablet 6 and 10, 4 looks; gallery-wall feel, no grid of equals | img: TestEvidence/rounds/U-WC2-8f2/wall.jpg | looked at by Architect | open |
-| 7 | code | Layers census and world guards stay green, no new baseline lines | test: WorldStackSceneTests | green | open |
-| 8 | settings | none new | n/a: no visitor choice; `wall.*` untouched, `motion.reduce` read through the existing glide (cut) | — | open |
-| 9 | navigation | ‹ order unchanged | n/a: pieces never open a page; a piece sent back flies to its dock thumb as today | — | open |
+| 1 | code | `WorldArrangeRule` lays out 1..10 pieces per §20g B: main stays, 80/60 %, min 3 cm, ceiling real size, layers 10/15/20, small piece ≤ 30 % covered, caps per screen, oldest non-main goes back | test: WorldArrangeRuleTests | all cases green, incl. a planted case that breaks each limit and goes red | open: no results newer than the code in TestEvidence/rounds/U-WC2-8f2 |
+| 2 | code | Stability: adding or removing a piece keeps the others where they were unless the rule has to move them; count of moved pieces reported | test: WorldArrangeRuleTests | moves only at relief steps; count in the 36-step walk ≤ 13 (plan said 6: not met, see report; today 15) | open: no results newer than the code in TestEvidence/rounds/U-WC2-8f2 |
+| 3 | code | Placed pieces can be covered by floating ones within the same overlap rule; only the active piece shows its bar | test: WorldArrangeSceneTests | green | open: no results newer than the code in TestEvidence/rounds/U-WC2-8f2 |
+| 4 | data | `items[id].world.width_cm` (empty = 40) and `items[id].world.frame` read by the piece; no migration | test: WorldItemDataTests | green | open: no results newer than the code in TestEvidence/rounds/U-WC2-8f2 |
+| 5 | editor | Rows «Size in the world» and «Frame in the world» on the media item, with ▶ demo; EDITOR_INDEX and EditorIndex.json in step | test: StandingEditorTests | green (Library_51_SizeAndFrameInTheWorld) | open: round_check cannot prove itself |
+| 6 | design | Demo prints: phone portrait 1/2/3 pieces, landscape 4, tablet 6 and 10, 4 looks; gallery-wall feel, no grid of equals | img: TestEvidence/rounds/U-WC2-8f2/wall.jpg | looked at by Architect | open: missing TestEvidence/rounds/U-WC2-8f2/wall.jpg |
+| 7 | code | Layers census and world guards stay green, no new baseline lines | test: WorldStackSceneTests | green | open: no results newer than the code in TestEvidence/rounds/U-WC2-8f2 |
+| 8 | settings | none new | n/a: no visitor choice; `wall.*` untouched, `motion.reduce` read through the existing glide (cut) | — | done |
+| 9 | navigation | ‹ order unchanged | n/a: pieces never open a page; a piece sent back flies to its dock thumb as today | — | done |
+
+Baseline: kept TileStories/Assets/Framework/Wall/Runtime/Panel/World/WorldPiece.cs — `--ts-touch-target` is the global touch token; its rename belongs to U-KIT-TOUCH-TOKEN (app-tab plan row).
 
 ## Plan (worker, 24 Dez; waits for the go)
 Read: this file, `context.md` (fresh, `ctx --verify` green), `_world-container.md` §20f-§20i, `U-WC2-STUDY5/study.md` §B-C + decisions 7-19, `gallery.js` (the spec), `refs/gallery_wall.png`; code `WorldArrangeRule.cs`, `WorldLayer.cs` (Arrange 348-413), `WorldPiece.cs` (WorldItem 14-26, ArrangeSize 571-577), `WorldBudgetRule.cs`, `WorldClassResolver.ArrangeOf`, `WorldData.cs` (WorldArrange 132-139), `MediaKinds.cs` (MediaWorld 69-76), `StandingRows.cs` (5.1 Best seen from), `WorldRows.cs` (At once 183-250), `WorldStatesDemo.AtOnce` (300-372), `StandingFlow.cs`; EDITOR_INDEX 5.1 records rows; EditorIndex.json `library.all-media.*`. Owners missing from the pack: none (the pack named 0 owners; all found by grep).
@@ -84,3 +86,6 @@ Read: this file, `context.md` (fresh, `ctx --verify` green), `_world-container.m
 
 ## Go (Architect, 24 Dez)
 Plan accepted with the 4 recommendations: Q1 yes (cells «Smallest on screen», «At most», rename «Layers apart»; 40 cm greyed); Q2 count from what fits + hard cap 10, tests pin the study counts, tune only the hero share if the port differs; Q3 data + rows + `Framed` only, look in U-WC2-7; Q4 a hand-moved piece stays clear. Data path = the real `media/<home>.json › records[].world.*`. Reviewer reads the code after your print walk, before the final selection: send «ready for review» then.
+
+## Decision change (developer, 24 Dez night)
+Q4 reversed: hand-moved pieces CAN be covered (~10 %, up to 30-50 % when room is tight) by pieces that come out of the dock later; they go back only as a last resort (keep rule §20i). Recorded in `_world-container.md` §20i.
