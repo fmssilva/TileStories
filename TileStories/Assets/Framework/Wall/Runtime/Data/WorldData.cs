@@ -63,8 +63,11 @@ namespace TileStories.Data
     public class WorldPlacing
     {
         public float snap_overlap = WorldCell.Empty;
+        public string hold = "";
+        public float keep_share = WorldCell.Empty;
+        public float back_share = WorldCell.Empty;
 
-        public bool IsEmpty => !WorldCell.IsSet(snap_overlap);
+        public bool IsEmpty => !WorldCell.IsSet(snap_overlap) && !WorldCell.IsSet(hold) && !WorldCell.IsSet(keep_share) && !WorldCell.IsSet(back_share);
     }
 
     [Serializable]

@@ -8135,13 +8135,51 @@
          "mark": "new (U-WC2-2)"
         },
         {
+         "id": "app.design-system.in-the-world.placing-hold",
+         "name": "Placing hints › After it snaps",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.placing.hold",
+         "part": "ap:world",
+         "options": [
+          {
+           "key": "follow",
+           "name": "Follows the visitor"
+          },
+          {
+           "key": "stay",
+           "name": "Stays on the wall"
+          }
+         ],
+         "help": "What a snapped piece does when the visitor turns the phone away. Follows the visitor: the piece being read lets go of its place when less than Lets go under of it is in view, waits fully in view at the edge nearest its place with the phone chevron pointing the true way, and flies back with a soft celebration when Comes back at of its place is in view again; a piece the visitor moved, and the phone held down, never follow. Stays on the wall: it stays snapped and leaves the screen with the wall (games and composing always stay). The play button lays and snaps a piece in this mode, then turns the phone away and back on the running wall (Play first). Empty: the framework's (Follows the visitor).",
+         "block": "U-WC2-8c",
+         "mark": "new (U-WC2-8c)"
+        },
+        {
+         "id": "app.design-system.in-the-world.placing-shares",
+         "name": "Placing hints › Lets go under · Comes back at",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.placing.keep_share",
+         "part": "ap:world",
+         "range": {
+          "min": 20,
+          "max": 95,
+          "step": 5,
+          "unit": "%"
+         },
+         "help": "For a piece that follows the visitor: it lets go of its place once less than Lets go under of its place is in the camera's free area for 0.3 s, and comes back once Comes back at is in view again. The gap between the two keeps it from flickering at the edge. Comes back at must be above Lets go under, else a warning and the framework's pair. Empty: the framework's (50 % and 60 %).",
+         "block": "U-WC2-8c",
+         "mark": "new (U-WC2-8c)"
+        },
+        {
          "id": "app.design-system.in-the-world.placing-sequence",
          "name": "Placing hints › The sequence (read only)",
          "kind": "passive",
          "status": "decided",
          "part": "ap:world",
          "source": "SnapAidRule",
-         "help": "Read only: the aids are steps of one sequence, never options: the piece leaves the dock, flies to its spot (on the screen) or rests at the screen side nearest it with the phone chevron (off the screen), shows the dashed outline and the arrow while the visitor carries it, snaps by the overlap above, then the corners, the sound, the vibration and the celebration. Games and Compose only switch aids off and raise the overlap; the visitor's Hints and Pointers settings hide the outline and arrow, or the chevron. The play button lays a piece on the running wall (Play first).",
+         "help": "Read only: the aids are steps of one sequence, never options: the piece leaves the dock, flies to its spot (on the screen) or rests at the screen side nearest it with the phone chevron (off the screen), shows the dashed outline and the arrow while the visitor carries it, snaps by the overlap above, then the corners, the sound, the vibration and the celebration; after the snap the piece follows the visitor or stays on the wall (After it snaps). Games and Compose only switch aids off and raise the overlap; the visitor's Hints and Pointers settings hide the outline and arrow, or the chevron. The play button lays a piece on the running wall (Play first).",
          "block": "U-WC2-2",
          "mark": "new (U-WC2-2)"
         },
@@ -13800,6 +13838,44 @@
        "help": "A piece snaps into its place on the wall once it covers this share of its spot. Empty: the App tab's (1.2.8) (10 %).",
        "block": "U-WC2-2",
        "mark": "new (U-WC2-2)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.placing-hold",
+       "name": "Placing hints › After it snaps",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.placing.hold",
+       "part": "g:world",
+       "options": [
+        {
+         "key": "follow",
+         "name": "Follows the visitor"
+        },
+        {
+         "key": "stay",
+         "name": "Stays on the wall"
+        }
+       ],
+       "help": "What a snapped piece does on this wall when the visitor turns the phone away: Follows the visitor (waits at the edge, flies back) or Stays on the wall. Empty: the App tab's (1.2.8) (Follows the visitor).",
+       "block": "U-WC2-8c",
+       "mark": "new (U-WC2-8c)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.placing-shares",
+       "name": "Placing hints › Lets go under · Comes back at",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.placing.keep_share",
+       "part": "g:world",
+       "range": {
+        "min": 20,
+        "max": 95,
+        "step": 5,
+        "unit": "%"
+       },
+       "help": "On this wall: a following piece lets go under this share of its place in view and comes back at the second. Comes back at must be above Lets go under. Empty: the App tab's (1.2.8) (50 % and 60 %).",
+       "block": "U-WC2-8c",
+       "mark": "new (U-WC2-8c)"
       },
       {
        "id": "global.orientation-lod-zoom-displacement.world.off-wall-ask-after",

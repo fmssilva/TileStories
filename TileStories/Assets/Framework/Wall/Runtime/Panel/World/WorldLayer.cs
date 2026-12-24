@@ -1,6 +1,6 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
 // The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add), a Dock row replaces the Control rows that hold it; the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
-// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: one below the lowest, ties by name), the screen obstacles (ScreenObstacles) and a world box on screen (OnScreenPx, the glass).
+// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: one below the lowest, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched) and the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -47,8 +47,30 @@ namespace TileStories.Wall
 
         private void OnEnable() => Gestures.Enable();
 
+        public WorldPiece Active { get; private set; }
+
+        internal void Touch(WorldPiece piece) => Active = piece;
+
+        internal void Gone(WorldPiece piece)
+        {
+            if (Active == piece) Active = null;
+        }
+
+        private LookAwayStatus _look = new();
+
+        public bool Lowered => _look.State == LookState.Lowered;
+
+        private void Look(double dt)
+        {
+            var cam = Camera.main;
+            if (cam == null || cam.orthographic) { _look = new LookAwayStatus(); return; }
+            double pitch = Mathf.Asin(Mathf.Clamp(-cam.transform.forward.y, -1f, 1f)) * Mathf.Rad2Deg;
+            _look = LookAwayRule.Step(_look, new LookAwayInput { Dt = dt, TiltDeg = pitch });
+        }
+
         private void LateUpdate()
         {
+            Look(Time.unscaledDeltaTime);
             Gestures.Tick();
             Gestures.Wheel();
             OffWall.Tick(Time.unscaledDeltaTime);

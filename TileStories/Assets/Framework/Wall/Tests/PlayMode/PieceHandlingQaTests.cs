@@ -109,6 +109,7 @@ namespace TileStories.Tests
             if (distanceM > 0f) Aim(piece, view, distanceM);
             yield return Frames(4);
             Assert.IsTrue(piece.IsSnapped && piece.Pose.IsAuto, "precondition: snapped, the automatic pose");
+            Assert.IsFalse(piece.Away, "precondition: the camera's aim keeps its place in view (Follow holds it on the wall)");
             _played.Played.Clear();
             _trace = new GameObject("PoseTrace").AddComponent<PoseTrace>();
             _trace.Follow(piece, Wall);

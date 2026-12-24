@@ -1,6 +1,6 @@
 // Guiding to the place: one mechanism for a place off screen.
 // Stages InView, Edge (< 2 m), Squeeze (2-4 m), Burst (>= 4 m, Away, Lost), Rest (Lowered); the chevron blinks, the glow fixed on glass (AT-24/27/34..43). Pure.
-// Bearing (U-WC2-8b, §20d): the true angle from the free area's centre to the place, its exit side, a corner zone (15 % of a side's end: Along rests the piece in the corner); Toward: the one behind-the-camera rule (a non-finite place = behind, straight down; an empty area guides nowhere).
+// Bearing (U-WC2-8b, §20d): the true angle from the free area's centre to the place, its exit side, a corner zone (15 % of a side's end: Along rests the piece in the corner); Toward: the one behind-the-camera rule (a non-finite place = behind, straight down; an empty area guides nowhere); Nearest (U-WC2-8c): a place still inside leaves by its nearest side.
 using System;
 using TileStories.Services;
 
@@ -101,6 +101,18 @@ namespace TileStories.Wall
             if (Inside(p, area)) return new EdgeBearing(deg, EdgeSide.None, EdgeSide.None, p.X, p.Y);
             var (side, x, y) = Exit(new ScreenPoint(cx, cy), p, area);
             return new EdgeBearing(deg, side, CornerOf(side, x, y, area), x, y);
+        }
+
+        public static EdgeBearing Nearest(ScreenPoint place, ScreenRect area)
+        {
+            var b = Bearing(place, area);
+            if (b.Off || !(area.W > 0) || !(area.H > 0)) return b;
+            double l = b.X - area.L, r = area.Right - b.X, t = b.Y - area.T, d = area.Bottom - b.Y, m = Math.Min(Math.Min(l, r), Math.Min(t, d));
+            var side = m == l ? EdgeSide.Left : m == r ? EdgeSide.Right : m == t ? EdgeSide.Top : EdgeSide.Bottom;
+            double x = side == EdgeSide.Left ? area.L : side == EdgeSide.Right ? area.Right : b.X;
+            double y = side == EdgeSide.Top ? area.T : side == EdgeSide.Bottom ? area.Bottom : b.Y;
+            double deg = Math.Atan2(y - (area.T + area.H / 2), x - (area.L + area.W / 2)) * 180 / Math.PI;
+            return new EdgeBearing(deg < 0 ? deg + 360 : deg, side, CornerOf(side, x, y, area), x, y);
         }
 
         public static EdgeSide CornerOf(EdgeSide side, double x, double y, ScreenRect area)

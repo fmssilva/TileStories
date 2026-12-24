@@ -1,6 +1,6 @@
 // Guiding to the place: stages, edges, squeeze, lights and the true angle.
 // EdgeGuideRule on a 390 x 844 pt phone, 1 pt per cm unless said: distance off the screen, the stage between the levels' pair, the look rule,
-// the first crossing on four edges, the squeeze and the blink; U-WC2-8b: one bearing per octant and behind, the corner zone, from the free area's centre.
+// the first crossing on four edges, the squeeze and the blink; U-WC2-8b: one bearing per octant and behind, the corner zone, from the free area's centre; U-WC2-8c: Nearest.
 using NUnit.Framework;
 using TileStories.Data;
 using TileStories.Services;
@@ -258,6 +258,26 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(side, b.Side, $"{deg}: the side the ray meets first");
                 Assert.AreEqual(System.Math.Atan2(b.Y - cy, b.X - cx) * 180 / System.Math.PI, deg > 180 ? deg - 360 : deg, 1e-6, $"{deg}: the exit on the ray");
             }
+        }
+
+        [Test]
+        public void Nearest_APlaceStillInside_LeavesByItsNearestSide_OutsideItIsTheBearing()
+        {
+            var tl = EdgeGuideRule.Nearest(new ScreenPoint(30, 140), Free);
+            Assert.AreEqual(EdgeSide.Top, tl.Side, "20 pt from the top, 30 from the left: the top");
+            Assert.AreEqual(EdgeSide.Left, tl.Corner, "in the top-left corner zone");
+            Assert.AreEqual((30.0, 120.0), (tl.X, tl.Y), "on the area's edge");
+            Assert.IsTrue(tl.Off, "a side to rest by");
+            var right = EdgeGuideRule.Nearest(new ScreenPoint(380, 400), Free);
+            Assert.AreEqual((EdgeSide.Right, EdgeSide.None), (right.Side, right.Corner));
+            Assert.AreEqual(System.Math.Atan2(400 - (Free.T + Free.H / 2), 390 - Free.W / 2) * 180 / System.Math.PI, right.Deg, 1e-6, "the angle from the centre to that edge point");
+            var bottom = EdgeGuideRule.Nearest(new ScreenPoint(200, 670), Free);
+            Assert.AreEqual(EdgeSide.Bottom, bottom.Side);
+            var out1 = new ScreenPoint(-200, 300);
+            var b = EdgeGuideRule.Bearing(out1, Free);
+            var n = EdgeGuideRule.Nearest(out1, Free);
+            Assert.AreEqual((b.Deg, b.Side, b.X, b.Y), (n.Deg, n.Side, n.X, n.Y), "off the area: the true bearing");
+            Assert.IsFalse(EdgeGuideRule.Nearest(new ScreenPoint(10, 10), new ScreenRect(0, 0, 0, 0)).Off, "no area: nowhere");
         }
     }
 }

@@ -1,6 +1,6 @@
 // Placing a piece on the real wall, by a real drag.
 // The LivingRoom flat wall, phone portrait: a piece laid on the place by group.Lay (WorldStatesDemo.Lay, the same call the Editor's ▶ makes), carried by a real finger (the Input System touchscreen).
-// The drop ends with the piece's first corner outside its spot at ~40 % overlap, so a «first corner inside» rule fails it. U-WC2-8a: drag out and soft re-snap, the bar's fold. U-WC2-8b: the true angle on the free area (WorldStatesDemo.Toward). The walk chevron and a real bar tap under the screen documents. Prints: states, off screen, angles, re-snap in the 4 looks, Azu beside a bottom block.
+// The drop ends with the piece's first corner outside its spot at ~40 % overlap, so a «first corner inside» rule fails it. U-WC2-8a: drag out and soft re-snap, the bar's fold. U-WC2-8b: the true angle on the free area (WorldStatesDemo.Toward). The flat wall: no visitor position, no person chevron nor pill (U-WC2-8c); a real bar tap under the screen documents. Prints: states, off screen, angles, re-snap in the 4 looks, Azu beside a bottom block.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -170,7 +170,7 @@ namespace TileStories.Tests
                 EdgeSide.Top => r.yMin,
                 _ => (float)f.H - r.yMax,
             };
-            Assert.Less(gap, 80f, "pressed to that side (" + piece.RestSide + ", gap " + gap + " pt)");
+            Assert.Less(gap, 80f + (float)WorldLayer.Gap + EdgeIndicatorView.AngleReach, "pressed to that side, the chevron's room kept (" + piece.RestSide + ", gap " + gap + " pt)");
             var edge = piece.View.Edge;
             Assert.AreEqual(piece.RestSide, edge.Side, "the chevron on that side");
             Assert.AreEqual(PlacingAidsView.PhoneIcon, edge.Icon, "with the phone icon");
@@ -221,6 +221,8 @@ namespace TileStories.Tests
                 }
             var disc = Box(edge.IconAt, d);
             Assert.IsTrue(Within(disc, area), what + ": the phone disc inside the free area " + area + ", at " + disc);
+            var seen = piece.SeenRect;
+            Assert.IsFalse(chevron.Overlaps(new Rect(seen.x + 2f, seen.y + 2f, seen.width - 4f, seen.height - 4f)), what + ": the chevron beside the piece, never on it: " + chevron + " / " + seen);
             if (layer.Azu.Seen && layer.Azu.Box.W > 0)
             {
                 var azu = new ScreenRect(layer.Azu.Box.X, layer.Azu.Box.Y, layer.Azu.Box.W, layer.Azu.Box.H);
@@ -271,35 +273,22 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheWalkChevron_InsideTheFreeArea_ClearOfTheRows()
+        public IEnumerator TheFlatWall_NoVisitorPosition_NoPersonChevron_NoPill()
         {
             yield return Stage(new Vector2(0.5f, 0.4f));
             var layer = WorldLayer.Of(Session);
-            foreach (float deg in new[] { 0f, 90f, 180f })
-            {
-                var laid = WorldStatesDemo.Toward(Session, deg, dock: true, walk: StandingHint.Left);
-                Assert.IsNotNull(laid, "the demo lays it");
-                var piece = laid[0];
-                var walk = piece.View.Walk;
-                float t = Time.realtimeSinceStartup;
-                while (walk.Side == EdgeSide.None && Time.realtimeSinceStartup - t < 5f) yield return null;
-                yield return Frames(3);
-                string what = "toward " + deg + ", walk " + walk.Side;
-                Assert.AreNotEqual(EdgeSide.None, walk.Side, what + ": the person chevron shows");
-                CheckAngle(piece, what);
-                var area = piece.Area;
-                float d = walk.ChevronSize * 1.4f;
-                var wc = Box(walk.ChevronAt, d);
-                var wi = Box(walk.IconAt, d);
-                Assert.IsTrue(Within(wc, area) && Within(wi, area), what + ": the person chevron and its disc inside the free area " + area + ": " + wc + " / " + wi);
-                foreach (var o in layer.ScreenObstacles())
-                {
-                    Assert.IsFalse(wc.Overlaps(o), what + ": the person chevron clear of " + o);
-                    Assert.IsFalse(wi.Overlaps(o), what + ": its disc clear of " + o);
-                }
-                var edge = piece.View.Edge;
-                Assert.IsFalse(wc.Overlaps(Box(edge.ChevronAt, d)) || wi.Overlaps(Box(edge.IconAt, d)), what + ": never over the phone block");
-            }
+            var laid = WorldStatesDemo.Toward(Session, 180f, dock: true, walk: StandingHint.Left);
+            Assert.IsNotNull(laid, "the demo lays it");
+            var piece = laid[0];
+            yield return new WaitForSecondsRealtime(1.5f);
+            Assert.IsTrue(Camera.main.orthographic, "precondition: the flat wall");
+            CheckAngle(piece, "toward 180, a visitor stood off to the left");
+            Assert.AreEqual(StandingHint.Ok, layer.Standing.Hint, "the flat wall has no visitor position (§19): no hint");
+            Assert.AreEqual(EdgeSide.None, piece.View.Walk.Side, "no person chevron: one phone chevron only");
+            Assert.AreEqual(StandingHint.Ok, layer.Standing.Pill, "no «Move this way» pill");
+            var notices = TileStories.AppShell.AppNoticesHost.Current;
+            var dock = notices != null ? notices.Dock : null;
+            Assert.IsTrue(dock == null || dock.Of(WallRegistrations.StandId) == null, "nothing in the notices' dock");
         }
 
         [UnityTest]

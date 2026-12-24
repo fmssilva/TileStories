@@ -1,5 +1,5 @@
 // World class, snap, lost wall wait, flights, fill, handling, by level.
-// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; SnapOverlapOf, AskAfterOf, FillOf, HandlingOf: wall > app > code; FlyOf: wall > app > the theme's token.
+// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; SnapOverlapOf, HoldOf, KeepOf, AskAfterOf, FillOf, HandlingOf: wall > app > code; FlyOf: wall > app > the theme's token.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -67,6 +67,21 @@ namespace TileStories.Wall
         {
             double? v = Rule(wall, app, w => w.placing?.snap_overlap ?? WorldCell.Empty);
             return v.HasValue && v.Value > 0 && v.Value <= 1 ? v.Value : PlacingAids.VisitOverlap;
+        }
+
+        public const string Follow = "follow", Stay = "stay";
+
+        public static PlacingHold HoldOf(WorldDocument wall, WorldDocument app = null)
+        {
+            string k = WorldCell.IsSet(wall?.placing?.hold) ? wall.placing.hold : WorldCell.IsSet(app?.placing?.hold) ? app.placing.hold : "";
+            return string.Equals(k?.Trim(), Stay, StringComparison.OrdinalIgnoreCase) ? PlacingHold.Stay : PlacingHold.Follow;
+        }
+
+        public static KeepShares KeepOf(WorldDocument wall, WorldDocument app = null)
+        {
+            double k = Rule(wall, app, w => w.placing?.keep_share ?? WorldCell.Empty) ?? SnapAidRule.KeepDefault;
+            double b = Rule(wall, app, w => w.placing?.back_share ?? WorldCell.Empty) ?? SnapAidRule.BackDefault;
+            return k > 0 && b > k && b <= 1 ? new KeepShares(k, b) : KeepShares.Default;
         }
 
         public static HandlingLimits HandlingOf(WorldDocument wall, WorldDocument app = null)

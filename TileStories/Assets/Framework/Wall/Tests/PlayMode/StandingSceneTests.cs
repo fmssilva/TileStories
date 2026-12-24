@@ -1,5 +1,5 @@
 // Where to stand, on the real LivingRoom wall.
-// The flat wall, phone portrait: a piece laid by WorldStatesDemo.Standing (the 1.2.8 ▶'s call), the visitor stood in; the person chevron pairs with the phone's on its side, never covering it;
+// AR, phone portrait (U-WC2-8c: the flat wall has no visitor position, WorldPlacingSceneTests proves none shows): a piece laid by WorldStatesDemo.Standing (the 1.2.8 ▶'s call), the visitor stood in; off the place (TurnAway) the person chevron pairs with the phone's on its side, in the free area, never covering it;
 // one pill at a time through the slot, never over a sentence of the guide (another slot client waits too); wall.hints off hides chevron and pill, never Too close. Prints: standing_* (4 looks).
 using System.Collections;
 using System.Collections.Generic;
@@ -70,11 +70,20 @@ namespace TileStories.Tests
             while (!ok() && Time.realtimeSinceStartup - t < seconds) yield return null;
         }
 
-        private IEnumerator Stand(StandingHint hint, bool two = false, float at = 0.35f)
+        private IEnumerator Stand(StandingHint hint, bool two = false, bool off = false)
         {
-            yield return WorldSceneStage.Flat(Session, Place, new Vector2(0.5f, at), _hidden);
+            WallArSessionHost.Of(Session).ShowFlat(false);
+            yield return Frames(2);
+            Assert.IsFalse(Camera.main.orthographic, "precondition: AR (the flat wall has no visitor position)");
             var laid = WorldStatesDemo.Standing(Session, hint, two);
             Assert.IsNotNull(laid, "laid through WorldStatesDemo.Standing");
+            if (off)
+            {
+                yield return Until(() => laid[0].IsSnapped && !laid[0].Flying && !laid[0].Settling);
+                Assert.IsTrue(WorldStatesDemo.TurnAway(Session, true), "the Mock turns the phone off the place");
+                yield return new WaitForSecondsRealtime(0.5f);
+                yield return Until(() => !laid[0].Flying, 2f);
+            }
             yield return Until(() => Flow.Hint == hint, 5f);
             Assert.AreEqual(hint, Flow.Hint, "the visitor stood in for " + hint + " (back " + Flow.Back.ToString("0.00") + " m, best " + Flow.Best.Back.ToString("0.00") + " m)");
             yield return Frames(3);
@@ -174,7 +183,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator OffScreen_ThePersonChevronPairsWithThePhones_SameSide_NeverCovering()
         {
-            yield return Stand(StandingHint.Left, false, 1.6f);
+            yield return Stand(StandingHint.Left, off: true);
             var piece = Flow.Lead;
             var phone = piece.View.Edge;
             var walk = piece.View.Walk;
@@ -182,6 +191,14 @@ namespace TileStories.Tests
             Assert.AreEqual(phone.Side, walk.Side, "the person chevron on the phone's side");
             Assert.IsTrue(walk.Paired, "paired with it");
             Assert.GreaterOrEqual(Vector2.Distance(walk.ChevronAt, phone.ChevronAt), walk.ChevronSize * 1.4f, "never covering the phone's plate");
+            float d = walk.ChevronSize * 1.4f;
+            Rect Box(Vector2 c) => new(c.x - d / 2f, c.y - d / 2f, d, d);
+            bool Within(Rect r, Rect a) => r.xMin >= a.xMin - 0.5f && r.xMax <= a.xMax + 0.5f && r.yMin >= a.yMin - 0.5f && r.yMax <= a.yMax + 0.5f;
+            Rect wc = Box(walk.ChevronAt), wi = Box(walk.IconAt);
+            Assert.IsTrue(Within(wc, piece.Area) && Within(wi, piece.Area), "the person chevron and its disc inside the free area " + piece.Area + ": " + wc + " / " + wi);
+            foreach (var o in WorldLayer.Of(Session).ScreenObstacles())
+                Assert.IsFalse(wc.Overlaps(o) || wi.Overlaps(o), "the person chevron clear of " + o);
+            Assert.IsFalse(wc.Overlaps(Box(phone.ChevronAt)) || wi.Overlaps(Box(phone.IconAt)), "never over the phone block");
             yield return Shot("standing_off_pair");
         }
 

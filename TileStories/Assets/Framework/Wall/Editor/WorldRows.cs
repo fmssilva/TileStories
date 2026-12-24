@@ -1,4 +1,5 @@
 // In the world rows: 1.2.8 (App), 2.5 (this wall), each client's cell.
+// U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -166,6 +167,73 @@ namespace TileStories.Editor
             if (got != own) doc.placing.snap_overlap = WorldCell.IsSet(got) ? got / 100f : WorldCell.Empty;
         }
 
+        public const string AppHoldRow = AppPrefix + "placing-hold", WallHoldRow = WallPrefix + "placing-hold", AppSharesRow = AppPrefix + "placing-shares", WallSharesRow = WallPrefix + "placing-shares";
+        public static readonly string[] HoldKeys = { WorldClassResolver.Follow, WorldClassResolver.Stay }, HoldNames = { "Follows the visitor", "Stays on the wall" };
+        public const string HoldLabel = "After it snaps", KeepLabel = "Lets go under (%)", BackLabel = "Comes back at (%)";
+        public static readonly string[] HoldWords = { "▶ Lay and snap on the Game view", "▶ Turn away on the Game view", "▶ Turn back on the Game view" };
+        public const string BadPair = "Comes back at must be above Lets go under: the framework's 50 % / 60 % apply.";
+
+        internal static Action<int> HoldForTest;
+        private static int _holdStep;
+        public static int HoldStep => _holdStep;
+
+        [EditorRow(AppHoldRow)] private static void AppHold(EditorPartContext ctx, EditorIndex.Row row) => Hold(ctx, row, Level.App);
+        [EditorRow(WallHoldRow)] private static void WallHold(EditorPartContext ctx, EditorIndex.Row row) => Hold(ctx, row, Level.Wall);
+        [EditorRow(AppSharesRow)] private static void AppShares(EditorPartContext ctx, EditorIndex.Row row) => Shares(ctx, row, Level.App);
+        [EditorRow(WallSharesRow)] private static void WallShares(EditorPartContext ctx, EditorIndex.Row row) => Shares(ctx, row, Level.Wall);
+
+        private static void Hold(EditorPartContext ctx, EditorIndex.Row row, Level l)
+        {
+            var doc = Doc(ctx, l);
+            var app = App(ctx);
+            doc.placing ??= new WorldPlacing();
+            app.placing ??= new WorldPlacing();
+            bool fromApp = l == Level.Wall && WorldCell.IsSet(app.placing.hold);
+            doc.placing.hold = Inherit.Choice(HoldLabel, doc.placing.hold, fromApp ? app.placing.hold : WorldClassResolver.Follow, fromApp ? AppTab : Code, HoldKeys, HoldNames, row.Help);
+            if (l != Level.App) return;
+            bool playing = PlayingForTest?.Invoke() ?? Application.isPlaying;
+            if (!playing) _holdStep = 0;
+            bool go;
+            using (new EditorGUI.DisabledScope(!playing))
+                go = EditorRowDrawers.Press(row, playing ? HoldWords[_holdStep] : PlayFirst);
+            if (!go || !playing) return;
+            if (HoldForTest != null) HoldForTest(_holdStep);
+            else
+            {
+                var wall = UnityEngine.Object.FindFirstObjectByType<WallSession>();
+                if (_holdStep == 0) WorldStatesDemo.Hold(wall, WorldClassResolver.HoldOf(Wall(ctx), app));
+                else WorldStatesDemo.TurnAway(wall, _holdStep == 1);
+            }
+            _holdStep = _holdStep == 1 ? 2 : 1;
+        }
+
+        private static void Shares(EditorPartContext ctx, EditorIndex.Row row, Level l)
+        {
+            var doc = Doc(ctx, l);
+            var app = App(ctx);
+            doc.placing ??= new WorldPlacing();
+            app.placing ??= new WorldPlacing();
+            float Pct(float v) => WorldCell.IsSet(v) ? Mathf.Round(v * 100f) : WorldCell.Empty;
+            var r = row.Range;
+            float Share(string label, float own, float appV, double code)
+            {
+                bool fromApp = l == Level.Wall && WorldCell.IsSet(appV);
+                float o = Pct(own);
+                float got = Inherit.Number(label, o, (fromApp ? appV : code) * 100.0, fromApp ? AppTab : Code, (float)(r?.Min ?? 20), (float)(r?.Max ?? 95), (float)(r?.Step ?? 5), row.Help);
+                return got == o ? own : WorldCell.IsSet(got) ? got / 100f : WorldCell.Empty;
+            }
+            doc.placing.keep_share = Share(KeepLabel, doc.placing.keep_share, app.placing.keep_share, SnapAidRule.KeepDefault);
+            doc.placing.back_share = Share(BackLabel, doc.placing.back_share, app.placing.back_share, SnapAidRule.BackDefault);
+            if (WarnsPair(l == Level.App ? null : Wall(ctx), app)) EditorGUILayout.HelpBox(BadPair, MessageType.Warning);
+        }
+
+        public static bool WarnsPair(WorldDocument w, WorldDocument app)
+        {
+            double k = w != null && WorldCell.IsSet(w.placing?.keep_share ?? WorldCell.Empty) ? w.placing.keep_share : WorldCell.IsSet(app?.placing?.keep_share ?? WorldCell.Empty) ? app.placing.keep_share : SnapAidRule.KeepDefault;
+            double b = w != null && WorldCell.IsSet(w.placing?.back_share ?? WorldCell.Empty) ? w.placing.back_share : WorldCell.IsSet(app?.placing?.back_share ?? WorldCell.Empty) ? app.placing.back_share : SnapAidRule.BackDefault;
+            return !(k > 0 && b > k && b <= 1);
+        }
+
         public const string ItsPlaceRow = "library.all-media.its-place";
 
         [EditorRow(ItsPlaceRow)]
@@ -187,7 +255,7 @@ namespace TileStories.Editor
             r.world.w = POIEditorToolWindow.DrawReferencePopupField(row.Name, r.world.w ?? "", keys, names, true, row.Help) ?? "";
         }
 
-        public static string Sequence() => "leaves the dock › flies to its spot, or rests at the side nearest it with the phone chevron › outline and arrow while carried › snaps at the overlap › corners, sound, vibration, celebration";
+        public static string Sequence() => "leaves the dock › flies to its spot, or rests at the side nearest it with the phone chevron › outline and arrow while carried › snaps at the overlap › corners, sound, vibration, celebration › Follows: turned away it waits at the edge, back in view it flies home (soft); Stays: it stays on the wall";
 
         [EditorRow(SequenceRow)]
         private static void DrawSequence(EditorPartContext ctx, EditorIndex.Row row)

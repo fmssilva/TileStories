@@ -1,6 +1,6 @@
 // Placing a piece: one overlap snap rule, each step's aids.
 // _world-container.md §13, §20: a piece snaps by its overlap with its spot (the spot's share it covers, on the wall plane); the aids are steps of one sequence, never options.
-// Pure: WorldPiece runs it, 1.2.8 › Placing hints reads it, games change the masks (PlacingAids, its Handle); U-WC2-8a: Party (Full, Soft, None), Lifts, BarFolds; U-WC2-8g: Handle, a reset never celebrates.
+// Pure: WorldPiece runs it, 1.2.8 › Placing hints reads it, games change the masks (PlacingAids, its Handle); U-WC2-8a: Party (Full, Soft, None), Lifts, BarFolds; U-WC2-8g: Handle, a reset never celebrates; U-WC2-8c: Hold (Follow, Stay), Keep (lets go under keep for LetGoS, back at back, never back while lowered), Share, Follows, a return is Soft.
 using System;
 using System.Collections.Generic;
 using TileStories.Services;
@@ -11,7 +11,9 @@ namespace TileStories.Wall
 
     public enum SnapParty { None, Soft, Full }
 
-    public enum SnapCause { Placed, Found, Reset }
+    public enum SnapCause { Placed, Found, Reset, Back }
+
+    public enum PlacingHold { Follow, Stay }
 
     [Flags]
     public enum PieceHandle { None = 0, Move = 1, Size = 2, Tilt = 4, Twist = 8, Depth = 16, Close = 32, Reset = 64, All = 127 }
@@ -23,24 +25,27 @@ namespace TileStories.Wall
         public readonly bool Outline, Arrow, Edge, Fly, Celebrate;
         public readonly double SnapOverlap;
         public readonly PieceHandle Handle;
+        public readonly PlacingHold Hold;
 
-        public PlacingAids(bool outline, bool arrow, bool edge, bool fly, bool celebrate, double snapOverlap, PieceHandle handle = PieceHandle.All)
+        public PlacingAids(bool outline, bool arrow, bool edge, bool fly, bool celebrate, double snapOverlap, PieceHandle handle = PieceHandle.All, PlacingHold hold = PlacingHold.Follow)
         {
-            (Outline, Arrow, Edge, Fly, Celebrate, Handle) = (outline, arrow, edge, fly, celebrate, handle);
+            (Outline, Arrow, Edge, Fly, Celebrate, Handle, Hold) = (outline, arrow, edge, fly, celebrate, handle, hold);
             SnapOverlap = Math.Max(0.01, Math.Min(1, snapOverlap));
         }
 
-        public static PlacingAids Visit(double snapOverlap = VisitOverlap) => new(true, true, true, true, true, snapOverlap);
+        public static PlacingAids Visit(double snapOverlap = VisitOverlap, PlacingHold hold = PlacingHold.Follow) => new(true, true, true, true, true, snapOverlap, PieceHandle.All, hold);
 
-        public static PlacingAids Game(double snapOverlap) => new(false, false, true, false, true, snapOverlap, PieceHandle.Move | PieceHandle.Reset);
+        public static PlacingAids Game(double snapOverlap) => new(false, false, true, false, true, snapOverlap, PieceHandle.Move | PieceHandle.Reset, PlacingHold.Stay);
 
-        public PlacingAids Carried() => new(Outline, Arrow, Edge, false, Celebrate, SnapOverlap, Handle);
+        public static PlacingAids Compose(double snapOverlap = VisitOverlap) => new(true, true, true, true, true, snapOverlap, PieceHandle.All, PlacingHold.Stay);
 
-        public PlacingAids Seen(bool hints, bool pointers) => new(Outline && hints, Arrow && hints, Edge && pointers, Fly, Celebrate, SnapOverlap, Handle);
+        public PlacingAids Carried() => new(Outline, Arrow, Edge, false, Celebrate, SnapOverlap, Handle, Hold);
+
+        public PlacingAids Seen(bool hints, bool pointers) => new(Outline && hints, Arrow && hints, Edge && pointers, Fly, Celebrate, SnapOverlap, Handle, Hold);
 
         public bool Can(PieceHandle h) => (Handle & h) == h;
 
-        public PlacingAids Flat() => new(Outline, Arrow, Edge, Fly, Celebrate, SnapOverlap, Handle & ~(PieceHandle.Tilt | PieceHandle.Depth));
+        public PlacingAids Flat() => new(Outline, Arrow, Edge, Fly, Celebrate, SnapOverlap, Handle & ~(PieceHandle.Tilt | PieceHandle.Depth), Hold);
     }
 
     public readonly struct PlacingShow
@@ -50,8 +55,46 @@ namespace TileStories.Wall
         public PlacingShow(bool outline, bool arrow, bool edge, bool corners) => (Outline, Arrow, Edge, Corners) = (outline, arrow, edge, corners);
     }
 
+    public readonly struct KeepShares
+    {
+        public readonly double Keep, Back;
+
+        public KeepShares(double keep, double back) => (Keep, Back) = (keep, back);
+
+        public static KeepShares Default => new(SnapAidRule.KeepDefault, SnapAidRule.BackDefault);
+    }
+
     public static class SnapAidRule
     {
+        public const double KeepDefault = 0.5, BackDefault = 0.6, LetGoS = 0.3;
+
+        public static PlacingHold HoldOf(PlacingAids aids, PlacingHold data) => aids.Hold == PlacingHold.Stay ? PlacingHold.Stay : data;
+
+        public static bool Follows(PlacingHold hold, bool handled, bool active) => hold == PlacingHold.Follow && !handled && active;
+
+        public static (bool Held, double UnderS) Keep(double share, bool wasHeld, double underS, double dt, KeepShares s, bool lowered = false)
+        {
+            if (!wasHeld) return (!lowered && share + 1e-9 >= s.Back, 0);
+            if (share + 1e-9 >= s.Keep) return (true, 0);
+            double under = underS + Math.Max(0, dt);
+            return under + 1e-9 >= LetGoS ? (false, 0) : (true, under);
+        }
+
+        public static double Share(IReadOnlyList<ScreenPoint> quad, ScreenRect area)
+        {
+            if (quad == null || quad.Count < 3 || area.W <= 0 || area.H <= 0) return 0;
+            var poly = new List<WallPoint>(quad.Count);
+            foreach (var p in quad)
+            {
+                if (p.Behind) return 0;
+                poly.Add(new WallPoint(p.X, p.Y));
+            }
+            double whole = Math.Abs(WallShapeRule.Area(poly));
+            if (whole < 1e-9) return 0;
+            var box = new[] { new WallPoint(area.L, area.T), new WallPoint(area.Right, area.T), new WallPoint(area.Right, area.Bottom), new WallPoint(area.L, area.Bottom) };
+            return Math.Min(1, Math.Abs(WallShapeRule.Area(Clip(poly, box))) / whole);
+        }
+
         public static double Overlap(IReadOnlyList<WallPoint> piece, IReadOnlyList<WallPoint> spot)
         {
             if (piece == null || spot == null || piece.Count < 3 || spot.Count < 3) return 0;
@@ -73,7 +116,7 @@ namespace TileStories.Wall
         public const double LiftSlop = 10;
 
         public static SnapParty Party(int earlierSnaps, SnapCause cause) =>
-            cause != SnapCause.Placed ? SnapParty.None : earlierSnaps <= 0 ? SnapParty.Full : SnapParty.Soft;
+            cause == SnapCause.Back ? SnapParty.Soft : cause != SnapCause.Placed ? SnapParty.None : earlierSnaps <= 0 ? SnapParty.Full : SnapParty.Soft;
 
         public static bool Lifts(double dx, double dy) => dx * dx + dy * dy > LiftSlop * LiftSlop;
 

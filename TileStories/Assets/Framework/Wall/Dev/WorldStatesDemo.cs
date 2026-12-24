@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Off the wall, Flight, Visitor position, Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between): markers hidden, the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again.
+// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between): markers hidden, the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -60,16 +60,65 @@ namespace TileStories.Wall
             return Lay(session, layer.Place(place), place, false);
         }
 
-        public static WorldPiece Lay(WallSession session, PlaceWorldGroup group, string place, bool carried, Rect? origin = null)
+        public static WorldPiece Hold(WallSession session, PlacingHold hold, string poiId = null)
+        {
+            var layer = WorldLayer.Of(session);
+            string place = PlaceOf(session, poiId);
+            if (layer == null || place == null) return null;
+            Reset(session);
+            var group = layer.Place(place);
+            Look(session, group, place, DemoView.Front);
+            return Lay(session, group, place, false, null, hold);
+        }
+
+        public static bool TurnedAway => _facing.HasValue || _panned.HasValue;
+        private static Pose? _facing;
+        private static Vector2? _panned;
+        public const float TurnShare = 0.75f, PanShare = 0.9f;
+
+        public static bool TurnAway(WallSession session, bool away)
+        {
+            var cam = Camera.main;
+            if (cam == null || session == null) return false;
+            var flat = Object.FindFirstObjectByType<FlatWallView>();
+            if (cam.orthographic && flat != null)
+            {
+                if (away == _panned.HasValue) return true;
+                var by = new Vector2(-PanShare * Screen.width, 0f);
+                flat.Pan(away ? by : -_panned.Value);
+                _panned = away ? by : (Vector2?)null;
+                return true;
+            }
+#if UNITY_EDITOR
+            if (!session.TryGetComponent(out MockLocalizationProvider mock)) return false;
+            if (away)
+            {
+                _facing ??= new Pose(cam.transform.position, cam.transform.rotation);
+                float yaw = TurnShare * (float)StandingRule.Hfov(cam.fieldOfView, cam.aspect);
+                mock.Place(new Pose(_facing.Value.position, Quaternion.AngleAxis(yaw, Vector3.up) * _facing.Value.rotation));
+            }
+            else if (_facing.HasValue)
+            {
+                mock.Place(_facing.Value);
+                _facing = null;
+            }
+            return true;
+#else
+            return false;
+#endif
+        }
+
+        public static WorldPiece Lay(WallSession session, PlaceWorldGroup group, string place, bool carried, Rect? origin = null, PlacingHold hold = PlacingHold.Follow)
         {
             var item = new WorldItem { Id = "demo-" + place, Picture = WallPanelDemo.Guide(session, place).Photo };
             item.World.w = WorldMediaRule.Address(place);
-            var piece = group.Lay(item, carried ? Aids(session).Carried() : Aids(session), origin ?? DockRect());
+            var aids = Aids(session, hold);
+            var piece = group.Lay(item, carried ? aids.Carried() : aids, origin ?? DockRect());
             Commands(piece);
             return piece;
         }
 
-        private static PlacingAids Aids(WallSession session) => PlacingAids.Visit(WorldClassResolver.SnapOverlapOf(WorldLayer.Of(session).World, WorldLayer.Of(session).App));
+        private static PlacingAids Aids(WallSession session, PlacingHold hold = PlacingHold.Follow) => PlacingAids.Visit(WorldClassResolver.SnapOverlapOf(WorldLayer.Of(session).World, WorldLayer.Of(session).App), hold);
 
         public static readonly string[] BarIcons = { "eye", "sparkle", "ar", "expand" };
 
@@ -327,12 +376,18 @@ namespace TileStories.Wall
             if (layer == null || place == null) return null;
             Reset(session);
             var group = layer.Place(place);
+            Look(session, group, place, DemoView.Front);
             var laid = new List<WorldPiece> { LayEntry(session, group, place, place, two ? GalleryEntry : "") };
             if (two)
             {
                 string other = session.SpawnedMarkers.Where(m => m != null && m.PoiId != place && m.gameObject.activeInHierarchy).Select(m => m.PoiId)
                     .FirstOrDefault(o => WallPanelDemo.Guide(session, o).Photo != null);
                 if (other != null) laid.Add(LayEntry(session, group, other, other, GalleryEntry));
+            }
+            if (hint == StandingHint.StepBack)
+            {
+                double tooClose = session.Config?.standing?.too_close_m ?? WallStanding.TooCloseDefaultM;
+                foreach (var p in laid) if (p != null) p.Item.World.stand_m = (float)(tooClose + StandingRule.OkBandM + StepM);
             }
             var flow = layer.Standing;
             flow.Forget();
@@ -349,7 +404,7 @@ namespace TileStories.Wall
             return laid[0];
         }
 
-        private static WorldPiece LayEntry(WallSession session, PlaceWorldGroup group, string photoOf, string spotOf, string entry)
+        public static WorldPiece LayEntry(WallSession session, PlaceWorldGroup group, string photoOf, string spotOf, string entry)
         {
             var item = new WorldItem { Id = "demo-" + photoOf, Picture = WallPanelDemo.Guide(session, photoOf).Photo, Entry = entry };
             item.World.w = WorldMediaRule.Address(spotOf);
@@ -396,6 +451,9 @@ namespace TileStories.Wall
             var layer = WorldLayer.Of(session);
             if (layer == null) return;
             if (OnTapHost.Actions != null) OnTapHost.Of(session).Close(false);
+            if (TurnedAway) TurnAway(session, false);
+            _facing = null;
+            _panned = null;
             if (Printing != null)
             {
                 var printer = Printing;

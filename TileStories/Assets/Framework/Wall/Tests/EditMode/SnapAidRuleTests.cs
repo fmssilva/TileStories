@@ -1,6 +1,6 @@
 // The one overlap snap rule, the aids mask, the steps.
 // §20: one value, the piece's overlap with its spot: 10 % snaps, 9 % not; games raise it and switch the outline and arrow off; the visitor's Hints and Pointers hide aids; no spot = Float.
-// Pure, on the wall plane (metres).
+// Pure, on the wall plane (metres). U-WC2-8c: Hold (Follow, Stay), the 50/60 Keep with its 0.3 s (lowered: lets go, never back), the spot's share of the free area, who follows, the data.
 using System.Collections.Generic;
 using NUnit.Framework;
 using TileStories.Data;
@@ -162,6 +162,113 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(SnapAidRule.BarFolds(3.9, 4, false), "before the hold: open");
             Assert.IsTrue(SnapAidRule.BarFolds(4, 4, false), "at the hold: folds");
             Assert.IsFalse(SnapAidRule.BarFolds(60, 4, true), "a screen reader on: stays open");
+        }
+
+        private static ScreenPoint[] Quad(double x, double y, double w, double h, bool behind = false) =>
+            new[] { new ScreenPoint(x, y, behind), new ScreenPoint(x + w, y), new ScreenPoint(x + w, y + h), new ScreenPoint(x, y + h) };
+
+        [Test]
+        public void TheShare_IsTheQuadsAreaInsideTheFreeArea_ZeroBehindTheCamera()
+        {
+            var area = new ScreenRect(0, 100, 390, 600);
+            Assert.AreEqual(1, SnapAidRule.Share(Quad(50, 200, 100, 100), area), 1e-9, "inside");
+            Assert.AreEqual(0.5, SnapAidRule.Share(Quad(-50, 200, 100, 100), area), 1e-9, "half off the left");
+            Assert.AreEqual(0.25, SnapAidRule.Share(Quad(-50, 50, 100, 100), area), 1e-9, "a corner: a quarter");
+            Assert.AreEqual(0, SnapAidRule.Share(Quad(400, 200, 100, 100), area), 1e-9, "off");
+            Assert.AreEqual(0, SnapAidRule.Share(Quad(50, 200, 100, 100, behind: true), area), 1e-9, "a corner behind the camera: nothing seen");
+            Assert.AreEqual(0, SnapAidRule.Share(null, area));
+        }
+
+        [Test]
+        public void TheKeep_HysteresisOnBothSidesOfEachThreshold()
+        {
+            var s = KeepShares.Default;
+            Assert.AreEqual((0.5, 0.6), (s.Keep, s.Back), "the framework's pair");
+            Assert.IsTrue(SnapAidRule.Keep(0.50, true, 0, 1, s).Held, "held at 50 %");
+            Assert.IsTrue(SnapAidRule.Keep(0.49, true, 0, 0.1, s).Held, "under 50 %: still held before the let-go time");
+            Assert.IsFalse(SnapAidRule.Keep(0.49, true, 0, 0.3, s).Held, "under 50 % for 0.3 s: lets go");
+            Assert.IsFalse(SnapAidRule.Keep(0.59, false, 0, 1, s).Held, "let go: 59 % does not bring it back");
+            Assert.IsTrue(SnapAidRule.Keep(0.60, false, 0, 0, s).Held, "let go: 60 % brings it back");
+            Assert.IsTrue(SnapAidRule.Keep(0.55, true, 0, 5, s).Held, "between the two, held stays held");
+            Assert.IsFalse(SnapAidRule.Keep(0.55, false, 0, 5, s).Held, "between the two, let go stays let go");
+        }
+
+        [Test]
+        public void TheKeep_LetsGoAfter03s_AReturnAboveResetsTheTimer()
+        {
+            var s = KeepShares.Default;
+            var k = SnapAidRule.Keep(0.3, true, 0, 0.29, s);
+            Assert.IsTrue(k.Held, "0.29 s under");
+            Assert.AreEqual(0.29, k.UnderS, 1e-9);
+            var back = SnapAidRule.Keep(0.8, true, k.UnderS, 0.1, s);
+            Assert.AreEqual((true, 0.0), back, "back above keep: the timer starts again");
+            Assert.IsTrue(SnapAidRule.Keep(0.3, true, back.UnderS, 0.29, s).Held, "so another 0.29 s does not let go");
+            Assert.IsFalse(SnapAidRule.Keep(0.3, true, 0.29, SnapAidRule.LetGoS - 0.29, s).Held, "0.3 s in a row lets go");
+        }
+
+        [Test]
+        public void WhoFollows_OnlyTheActiveUntouchedPieceInFollow()
+        {
+            Assert.IsTrue(SnapAidRule.Follows(PlacingHold.Follow, false, true));
+            Assert.IsFalse(SnapAidRule.Follows(PlacingHold.Stay, false, true), "Stay never follows");
+            Assert.IsFalse(SnapAidRule.Follows(PlacingHold.Follow, true, true), "a piece the visitor moved stays where he put it");
+            Assert.IsFalse(SnapAidRule.Follows(PlacingHold.Follow, false, false), "only the active piece follows");
+        }
+
+        [Test]
+        public void TheKeep_Lowered_StillLetsGo_NeverBringsItBack()
+        {
+            var s = KeepShares.Default;
+            Assert.IsTrue(SnapAidRule.Keep(0.9, true, 0, 1, s, lowered: true).Held, "lowered, its place in view: held");
+            Assert.IsTrue(SnapAidRule.Keep(0.2, true, 0, 0.1, s, lowered: true).Held, "lowered, under 50 %: the same 0.3 s");
+            Assert.IsFalse(SnapAidRule.Keep(0.2, true, 0, 0.3, s, lowered: true).Held, "lowered with the piece on the wall: it still lets go, never frozen on the wall");
+            Assert.IsFalse(SnapAidRule.Keep(1.0, false, 0, 1, s, lowered: true).Held, "lowered: never back, even with its place in view");
+            Assert.IsTrue(SnapAidRule.Keep(1.0, false, 0, 1, s, lowered: false).Held, "level again: back");
+        }
+
+        [Test]
+        public void TheHold_GamesAndComposeStay_AVisitTakesTheData()
+        {
+            Assert.AreEqual(PlacingHold.Follow, PlacingAids.Visit().Hold, "a visit follows by default");
+            Assert.AreEqual(PlacingHold.Stay, PlacingAids.Game(0.5).Hold);
+            Assert.AreEqual(PlacingHold.Stay, PlacingAids.Compose().Hold);
+            Assert.IsTrue(PlacingAids.Compose().Can(PieceHandle.All), "Compose handles everything");
+            Assert.AreEqual(PlacingHold.Stay, PlacingAids.Compose().Carried().Seen(false, false).Flat().Hold, "the masks keep the hold");
+            Assert.AreEqual(PlacingHold.Stay, SnapAidRule.HoldOf(PlacingAids.Visit(), PlacingHold.Stay), "the developer's Stay turns a visit to Stay");
+            Assert.AreEqual(PlacingHold.Follow, SnapAidRule.HoldOf(PlacingAids.Visit(), PlacingHold.Follow));
+            Assert.AreEqual(PlacingHold.Stay, SnapAidRule.HoldOf(PlacingAids.Game(0.5), PlacingHold.Follow), "a game's Stay always wins");
+            Assert.AreEqual(SnapParty.Soft, SnapAidRule.Party(0, SnapCause.Back), "a return is soft");
+            Assert.AreEqual(SnapParty.Soft, SnapAidRule.Party(4, SnapCause.Back));
+        }
+
+        [Test]
+        public void TheHoldData_DefaultsAppThenWall_ABadPairFallsBack_OldFilesLoad()
+        {
+            Assert.AreEqual(PlacingHold.Follow, WorldClassResolver.HoldOf(null, null));
+            var k = WorldClassResolver.KeepOf(null, null);
+            Assert.AreEqual((0.5, 0.6), (k.Keep, k.Back));
+            var app = new AppWorldDocument { placing = new WorldPlacing { hold = "stay", keep_share = 0.4f, back_share = 0.7f } };
+            var wall = new WorldDocument();
+            Assert.AreEqual(PlacingHold.Stay, WorldClassResolver.HoldOf(wall, app), "the App tab's");
+            k = WorldClassResolver.KeepOf(wall, app);
+            Assert.AreEqual(0.4, k.Keep, 1e-6);
+            Assert.AreEqual(0.7, k.Back, 1e-6);
+            wall.placing.hold = "follow";
+            wall.placing.back_share = 0.3f;
+            Assert.AreEqual(PlacingHold.Follow, WorldClassResolver.HoldOf(wall, app), "the wall's over the App tab's");
+            k = WorldClassResolver.KeepOf(wall, app);
+            Assert.AreEqual((0.5, 0.6), (k.Keep, k.Back), "back under keep: the framework's pair");
+            wall.placing.hold = " Stay ";
+            Assert.AreEqual(PlacingHold.Stay, WorldClassResolver.HoldOf(wall, null), "the key read case-insensitive, trimmed");
+            wall.placing.hold = "upside-down";
+            Assert.AreEqual(PlacingHold.Follow, WorldClassResolver.HoldOf(wall, null), "an unknown key: Follow");
+            var old = UnityEngine.JsonUtility.FromJson<AppWorldDocument>("{\"format\":\"app.world\",\"version\":1,\"placing\":{\"snap_overlap\":0.2}}");
+            Assert.AreEqual("", old.placing.hold, "an old file loads without the new keys");
+            Assert.IsFalse(WorldCell.IsSet(old.placing.keep_share));
+            Assert.AreEqual(PlacingHold.Follow, WorldClassResolver.HoldOf(null, old));
+            Assert.IsTrue(new WorldPlacing().IsEmpty);
+            Assert.IsFalse(new WorldPlacing { hold = "stay" }.IsEmpty);
+            Assert.IsFalse(new WorldPlacing { keep_share = 0.5f }.IsEmpty);
         }
 
         private static bool PointIn(WallPoint p, List<WallPoint> box) => p.X > box[0].X && p.X < box[1].X && p.Y > box[2].Y && p.Y < box[0].Y;

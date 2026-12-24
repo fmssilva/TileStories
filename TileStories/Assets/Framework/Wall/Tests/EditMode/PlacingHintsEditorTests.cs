@@ -1,5 +1,5 @@
 // Placing hints, its wall override and «Its place on the wall».
-// One real pick per row kind: the overlap (own value in %, one Undo step, Reset), the sequence's ▶ (greyed until Play, then lays a piece), the w: picker (a place by name, written as w:<id>).
+// One real pick per row kind: the overlap (own value in %, one Undo step, Reset), the sequence's ▶ (greyed until Play, then lays a piece), the w: picker (a place by name, written as w:<id>); U-WC2-8c: After it snaps (Stay, its ▶ lay › away › back), the two shares with the bad-pair warning, 2.5's own.
 // Picks ride on the window's TestPick command (Inherit.PickForTest, EditorRowDrawers.PickForTest, POIEditorToolWindow.PopupPickForTest).
 using System.Collections;
 using System.Linq;
@@ -47,6 +47,7 @@ namespace TileStories.Editor.Tests
             POIEditorToolWindow.PopupPickForTest = null;
             WorldRows.PlayingForTest = null;
             WorldRows.LayForTest = null;
+            WorldRows.HoldForTest = null;
             foreach (var p in new[] { AppPart, WallPart }) EditorPartContext.SetOpen(p, null, false);
             EditorPartContext.Forget(MediaRecordRows.RecordsPart);
             foreach (var n in new[] { AppNode, WallNode, "library.all-media" }) OutlineFolds.ForgetNode(n);
@@ -71,9 +72,11 @@ namespace TileStories.Editor.Tests
             _window.PaintNow();
         }
 
-        private void Type(string value)
+        private void Type(string value) => Pick(Label, value);
+
+        private void Pick(string label, string value)
         {
-            Inherit.PickForTest = l => l == Label ? value : null;
+            Inherit.PickForTest = l => l == label ? value : null;
             _window.Send(new Event { type = EventType.ExecuteCommand, commandName = "TileStoriesTestPick" });
             Inherit.PickForTest = null;
         }
@@ -132,6 +135,72 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("\"placing\":{\"snap_overlap\":0.3", json, "world.json › placing.snap_overlap");
             var back = JsonUtility.FromJson<WorldDocument>(json);
             Assert.AreEqual(0.3f, back.placing.snap_overlap, 1e-6, "round trip");
+        }
+
+        [UnityTest]
+        public IEnumerator AppTab_AfterItSnaps_StayIsItsOwn_OneUndo_ThePlayLaysTurnsAwayAndBack()
+        {
+            yield return Open("app", AppNode, AppPart);
+            var steps = new System.Collections.Generic.List<int>();
+            WorldRows.HoldForTest = steps.Add;
+            Assert.AreEqual(PlacingHold.Follow, WorldClassResolver.HoldOf(null, Host.Record(WallRegistrations.AppWorld)), "precondition: the framework's Follow");
+            int undo = _window.UndoStepsLeft;
+            Pick(WorldRows.HoldLabel, WorldClassResolver.Stay);
+            Assert.AreEqual("stay", Host.Record(WallRegistrations.AppWorld).placing.hold, "app/world.json › placing.hold");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+            Assert.AreEqual(PlacingHold.Stay, WorldClassResolver.HoldOf(null, Host.Record(WallRegistrations.AppWorld)), "the rule reads it");
+            Pick(WorldRows.HoldLabel, "reset");
+            Assert.AreEqual("", Host.Record(WallRegistrations.AppWorld).placing.hold, "Reset: the framework's again");
+
+            yield return Repaint();
+            var row = _drawn.FirstOrDefault(d => d.id == WorldRows.AppHoldRow);
+            Assert.AreEqual("press", row.family, "After it snaps draws its ▶");
+            Assert.AreEqual(WorldRows.PlayFirst, row.value, "out of Play: Press Play first");
+            Press(WorldRows.AppHoldRow);
+            Assert.AreEqual(0, steps.Count, "greyed: nothing out of Play");
+            WorldRows.PlayingForTest = () => true;
+            foreach (int want in new[] { 0, 1, 2, 1 })
+            {
+                yield return Repaint();
+                Assert.AreEqual(WorldRows.HoldWords[want], _drawn.First(d => d.id == WorldRows.AppHoldRow).value);
+                Press(WorldRows.AppHoldRow);
+                Assert.AreEqual(want, steps[steps.Count - 1], "the press does what its words say");
+            }
+            Assert.AreEqual(4, steps.Count, "once a press: lay, away, back, away");
+        }
+
+        [UnityTest]
+        public IEnumerator AppTab_TheShares_InPercent_ABadPairWarns()
+        {
+            yield return Open("app", AppNode, AppPart);
+            int undo = _window.UndoStepsLeft;
+            Pick(WorldRows.KeepLabel, "40");
+            Assert.AreEqual(0.4f, Host.Record(WallRegistrations.AppWorld).placing.keep_share, 1e-6, "typed in %, kept as a share");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+            Pick(WorldRows.BackLabel, "70");
+            var k = WorldClassResolver.KeepOf(null, Host.Record(WallRegistrations.AppWorld));
+            Assert.AreEqual(0.4, k.Keep, 1e-6);
+            Assert.AreEqual(0.7, k.Back, 1e-6, "the rule reads both");
+            Assert.IsFalse(WorldRows.WarnsPair(null, Host.Record(WallRegistrations.AppWorld)));
+            Pick(WorldRows.BackLabel, "30");
+            Assert.IsTrue(WorldRows.WarnsPair(null, Host.Record(WallRegistrations.AppWorld)), "back under keep: the warning");
+            k = WorldClassResolver.KeepOf(null, Host.Record(WallRegistrations.AppWorld));
+            Assert.AreEqual((0.5, 0.6), (k.Keep, k.Back), "and the framework's pair applies");
+            var json = JsonUtility.ToJson(Host.Record(WallRegistrations.AppWorld));
+            StringAssert.Contains("\"keep_share\":0.4", json);
+        }
+
+        [UnityTest]
+        public IEnumerator Wall_25_AfterItSnaps_InheritsTheApps_ItsOwnWins_NoPlay()
+        {
+            yield return Open("global", WallNode, WallPart);
+            Host.Record(WallRegistrations.AppWorld).placing = new WorldPlacing { hold = "stay" };
+            yield return Repaint();
+            Assert.AreEqual(PlacingHold.Stay, WorldClassResolver.HoldOf(Host.Record(WallRegistrations.World), Host.Record(WallRegistrations.AppWorld)), "empty: the App tab's");
+            Assert.IsFalse(_drawn.Any(d => d.id == WorldRows.WallHoldRow && d.family == "press"), "the ▶ lives on the App tab's row only");
+            Pick(WorldRows.HoldLabel, WorldClassResolver.Follow);
+            Assert.AreEqual("follow", Host.Record(WallRegistrations.World).placing.hold, "world.json › placing.hold");
+            Assert.AreEqual(PlacingHold.Follow, WorldClassResolver.HoldOf(Host.Record(WallRegistrations.World), Host.Record(WallRegistrations.AppWorld)), "the wall wins");
         }
 
         [UnityTest]
