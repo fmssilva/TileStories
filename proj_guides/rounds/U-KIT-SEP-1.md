@@ -1,7 +1,7 @@
 # U-KIT-SEP-1 · app-tab kit · one Separators family (5 levels) in TsDivider
 Size: M
-Stage: plan
-Base: (set at go; after U-KIT-TOPBAR is committed)
+Stage: build
+Base: e58f620
 Paths: TileStories/Assets/Framework/Services/Runtime/Ui/Components/Lists/*; TileStories/Assets/Framework/Services/LookKit/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/TsTopBar.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Components.uss; TileStories/Assets/Framework/Services/Editor/Theme/ThemeTableImport.cs; TileStories/Assets/Framework/Card/Runtime/**; TileStories/Assets/Framework/Card/Dev/**; TileStories/Assets/Framework/PoiEditor/Editor/DetailCard/**; TileStories/Assets/Framework/PoiEditor/Tests/EditMode/**; TileStories/Assets/Framework/Media/Dev/**; TileStories/Assets/Framework/TestKit/EditMode/Guards/**; tools/kit_lint.py; tools/kit_lint.baseline; TileStories/Assets/Framework/Services/Editor/Design/LineRows.cs; TileStories/Assets/Framework/Services/Dev/**; TileStories/Assets/Framework/Services/Tests/**; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset; TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss; TileStories/Assets/Framework/Card/Tests/**; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; proj_guides/domains/app-tab/{valores.md,kit.md,_app-tab.md}; TestEvidence/rounds/U-KIT-SEP-1/*
 Model: Opus, medium
 
