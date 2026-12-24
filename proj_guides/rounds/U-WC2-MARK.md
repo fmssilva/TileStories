@@ -1,7 +1,7 @@
 # U-WC2-MARK · world-container · wall marks under the pieces
 Size: M
-Stage: plan
-Base: 322dcf2
+Stage: build
+Base: d443194
 Paths: TileStories/Assets/Framework/Wall/Runtime/Rules/*; TileStories/Assets/Framework/Wall/Runtime/Panel/World/*; TileStories/Assets/Framework/Wall/Runtime/Markers/*; TileStories/Assets/Framework/Wall/Runtime/FlatWall/*; TileStories/Assets/Framework/Wall/Runtime/Lines/*; TileStories/Assets/Framework/Wall/Editor/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; proj_guides/domains/world-container/*; TestEvidence/rounds/U-WC2-MARK/*
 Model: Opus, medium
 
