@@ -1,6 +1,6 @@
 # U-WORLD-FACES · world-container · distance from the wall measured along each face's own normal (U-shaped and round walls)
 Size: M
-Stage: plan
+Stage: build (go 25 Dez; starts after U-WC2-8f2 closes)
 Base: ffcbaaf62
 Paths: TileStories/Assets/Framework/Wall/Runtime/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/Wall/Editor/*; TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Tests/*; tools/kit_lint.py; tools/kit_lint.baseline; tools/tests/*; proj_guides/domains/world-container/_world-container.md; TestEvidence/rounds/U-WORLD-FACES/*
 Model: Opus, medium
@@ -109,3 +109,6 @@ Flat walls (Panorama, any wall without `joins`): `RootFrames` = today's line, ev
 2. Clusters across a corner — **rec.: never join markers of two faces** (a cluster's disc would float inside the U); the face is a key in `ClusterGrouping.Group`.
 3. Editor ▶ for a U (3.1.2 faces seen from above) — **rec.: later round**, none now (row 5: none new).
 4. Round wall data shape — **rec.: many short faces in `faces[]`** (12 in the test), no new `arc` key (§20i says «círculo = muitos troços»).
+
+## Go (Architect, 25 Dez)
+Accepted: Q1 yes (points mapped onto their face, not only the direction); option A (`WallFaces` owner, one child Transform per face under `MarkerSpawnRoot`, readers swap root for face, flat walls unchanged); Q2 clusters never join two faces; Q3 the Editor ▶ for a U wall goes to a later round (noted in `_world-container.md` §19); Q4 round wall = 12 short faces, no new key. Build after 8f2 closes (WorldPiece.cs, WorldStatesDemo.cs overlap).
