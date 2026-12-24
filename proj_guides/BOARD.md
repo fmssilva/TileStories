@@ -4,11 +4,11 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 ## 10. Quadro
 ### 10.0 Agora (ler primeiro depois de compactar) · 24 Dez
 **Ramos, por ordem (um no Unity de cada vez; se um parar à espera dele, passa ao seguinte):**
-1. **Barra de topo (kit):** U-KIT-TOPBAR-C a corrigir 3 defeitos do print (faixa não ocupa a largura, pé com linha, barra com caminho opaca) → prints finais para ele → U-KIT-DOCKHEAD (rec. C) → U-CL-CARD-2 (cabeça do cartão + doca + ícones do Cartão).
+1. **Barra de topo (kit):** U-KIT-TOPBAR-C ✓ (80d9820) → 🔔 curva da barra em páginas que rolam (rec. C, página de revisão 3d) → U-KIT-DOCKHEAD (rec. C) → U-CL-CARD-2 (cabeça do cartão + doca + ícones do Cartão; texto de ajuda «Glass» desatualizado em `POIEditorToolWindow.DetailCardHelp.cs:54-58`).
 2. **Ferramentas:** U-UNITY-UNFOCUS (S; Unity não salta nos testes) logo a seguir à TOPBAR-C.
 3. **Helpers + camadas do mundo:** U-KIT-HELPERS-1 (L; escolhas feitas, `app-tab/_app-tab.md`) → U-WORLD-LAYERS-1 (M; §20h do contentor).
 4. **Contentor no mundo:** U-WC2-8f2 (parede de quadros, moldura por peça, §20g/§20i) → U-KIT-HELPERS-2 → 8i (boneco 3D) → 8d → 8e → U-WC2-6 (3 pontos no Editor) → U-WC2-6b → U-WC2-7 (pele) → clientes (§19b).
-5. **Kit, resto:** U-ICONS-DEMO (S) · U-KIT-ITEM (painéis do item, `media/_media.md` §6) · U-SET2 (linhas do Editor das Definições) · U-THEME-RENAME (tokens mortos) · U-HEALTH (vermelhos antigos: LiveSync `standing.*`, On tap instável, ComponentKitViewTests).
+5. **Kit, resto:** U-ICONS-DEMO (S) · U-KIT-ITEM (painéis do item, `media/_media.md` §6) · U-SET2 (linhas do Editor das Definições) · U-THEME-RENAME (tokens mortos, incl. `--ts-topbar-gradient-ramp`, knee, knee-alpha, veil, alpha; `--ts-page-ground` translúcido) · U-HEALTH (vermelhos antigos: LiveSync `standing.*`, On tap instável, ComponentKitViewTests).
 **À espera dele:** prints finais da barra de topo (vêm da TOPBAR-C); sala de teste (marcadores do meio da sala à frente das peças, rec. aceitar); ícone de mover (reenviar o desenho, se o quiser igual).
 **Disco:** 6,5 GB livres; ele apaga `C:\tsdw`, `C:\tsgu1`, `tsgu1b`, `tsmd21`, `tsq9`, `npl`, `C:\c`, `C:\Temp` (cópias temporárias de agentes; regra nova em `__AI_worker.md`).
 
