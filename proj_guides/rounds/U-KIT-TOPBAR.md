@@ -1,7 +1,7 @@
 # U-KIT-TOPBAR · app-tab kit · top bar with an optional filter bar inside
 Size: M
 Stage: build
-Base: b06adab
+Base: d020f9d
 Paths: TileStories/Assets/Framework/Services/Runtime/Ui/Components/Lists/TsDivider.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Lists/Lists.uss; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Nav/SubRowArc.cs; TileStories/Assets/Framework/Services/Editor/Design/LineRows.cs; TileStories/Assets/Framework/Services/Editor/Design/BarRows.cs; TileStories/Assets/Framework/Services/Editor/Theme/ThemeTableImport.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Components/ComponentPicks.cs; TileStories/Assets/Framework/AppShell/Runtime/AppMediaHost.cs; TileStories/Assets/Framework/AppShell/Tests/PlayMode/**; TileStories/Assets/Framework/PoiEditor/Tests/EditMode/**; proj_guides/domains/app-tab/valores.md; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset; TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss; TileStories/Assets/Framework/Services/Dev/**; TileStories/Assets/Framework/Services/Tests/**; TileStories/Assets/Framework/Media/Runtime/**; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; tools/kit_lint.baseline; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/_app-tab.md; proj_guides/domains/media/_media.md; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Fields/TsField.cs
 Model: Opus + medium
 
@@ -15,6 +15,9 @@ Look: `domains/media/_media.md` §3 «Decidido 22 Dez» (top bar + filters); `do
 - Mockups (open all): `proj_guides/domains/media/unity/md-02b.jpg`, `md-03` prints referenced in `_media.md` §3.
 - Owners: code `TsTopBar`, `TsScrollPage.Pinned` · Editor 1.2.5 row + demo page `DemoTopBars` · data n/a · settings n/a.
 - Restrictions: two stages in one round: **A** = option sheet only (3 options for line strength × fade stop, 4 looks, Media gallery with filters open), then stop and report for his pick; **B** (after his pick, the Architect sends it) = build. Kit tokens only (level-2 light line token); Unity behind; prints only through a print-walk test.
+
+## Stage B go (Architect, 24 Dez)
+His pick (23 Dez night): **option A, the thin line**, as the default seam between the top bar and its filters; the family default for bars stays today's light line (B) — `_app-tab.md` U-KIT-SEP row: 5 levels, no rule limiting levels, the developer picks any level anywhere. Set A's values as the shipped `light` form tokens (no test-only styles left), finish rows 2 and 4, rerun the named fixtures by test_names, prints in 4 looks. The MediaControls fading-field red carried from U-ICONS-1 is yours to close here if it is in Paths.
 
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
