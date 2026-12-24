@@ -12077,17 +12077,17 @@ MonoBehaviour:
           note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white
             rim, the same in the 4 looks; from valores.md'
         - name: --ts-line-light
-          value: {r: 0.23921569, g: 0.21176471, b: 0.1764706, a: 0.35}
+          value: {r: 0.23921569, g: 0.21176471, b: 0.1764706, a: 0.21}
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         - name: --ts-line-light-glow
-          value: {r: 1, g: 1, b: 1, a: 0.9}
+          value: {r: 1, g: 1, b: 1, a: 0.54}
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -12394,23 +12394,23 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         - name: --ts-line-light-glow-width
           value:
-            value: 10
+            value: 6
             unit: 0
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         - name: --ts-cmp-topbar-filters-tail
           value:
-            value: 24
+            value: 12
             unit: 0
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         numbers:
         - name: --ts-glow-ring-a
           value: 0
@@ -13394,7 +13394,7 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         gradients: []
         picks:
         - name: --ts-el-disc-normal
@@ -14231,17 +14231,17 @@ MonoBehaviour:
           note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white
             rim, the same in the 4 looks; from valores.md'
         - name: --ts-line-light
-          value: {r: 1, g: 1, b: 1, a: 0.45}
+          value: {r: 1, g: 1, b: 1, a: 0.27}
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         - name: --ts-line-light-glow
-          value: {r: 1, g: 1, b: 1, a: 0.18}
+          value: {r: 1, g: 1, b: 1, a: 0.108}
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -14548,23 +14548,23 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         - name: --ts-line-light-glow-width
           value:
-            value: 10
+            value: 6
             unit: 0
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         - name: --ts-cmp-topbar-filters-tail
           value:
-            value: 24
+            value: 12
             unit: 0
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         numbers:
         - name: --ts-glow-ring-a
           value: 0
@@ -15565,7 +15565,7 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         gradients: []
         picks:
         - name: --ts-el-disc-normal
@@ -17116,17 +17116,17 @@ MonoBehaviour:
           note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white
             rim, the same in the 4 looks; from valores.md'
         - name: --ts-line-light
-          value: {r: 0.23921569, g: 0.21176471, b: 0.1764706, a: 0.35}
+          value: {r: 0.23921569, g: 0.21176471, b: 0.1764706, a: 0.21}
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         - name: --ts-line-light-glow
-          value: {r: 1, g: 1, b: 1, a: 0.9}
+          value: {r: 1, g: 1, b: 1, a: 0.54}
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -17509,23 +17509,23 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         - name: --ts-line-light-glow-width
           value:
-            value: 10
+            value: 6
             unit: 0
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         - name: --ts-cmp-topbar-filters-tail
           value:
-            value: 24
+            value: 12
             unit: 0
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         numbers:
         - name: --ts-glow-ring-a
           value: 1
@@ -18451,7 +18451,7 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         gradients: []
         picks:
         - name: --ts-el-disc-normal
@@ -19620,17 +19620,17 @@ MonoBehaviour:
           note: 'U-MD-B1-FIX (21 Dec): the chosen point''s blue line round its white
             rim, the same in the 4 looks; from valores.md'
         - name: --ts-line-light
-          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.5}
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.3}
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         - name: --ts-line-light-glow
-          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.2}
+          value: {r: 0.8392157, g: 0.8862745, b: 1, a: 0.12}
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         lengths:
         - name: --ts-surf-category-glow-size
           value:
@@ -20013,23 +20013,23 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         - name: --ts-line-light-glow-width
           value:
-            value: 10
+            value: 6
             unit: 0
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         - name: --ts-cmp-topbar-filters-tail
           value:
-            value: 24
+            value: 12
             unit: 0
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         numbers:
         - name: --ts-glow-ring-a
           value: 0.75
@@ -20885,7 +20885,7 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'U-KIT-TOPBAR: the level-2 light line (TsDivider light) and the top
-            bar''s filter-row tail; values = option B until the pick'
+            bar''s filter-row tail; values = option A (the thin line), his pick 23 Dec'
         gradients: []
         picks:
         - name: --ts-el-disc-normal

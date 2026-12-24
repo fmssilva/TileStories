@@ -1,6 +1,6 @@
-// U-CL KIT-U4A: App > 1.2.5 Level 4 · Components in the real POI Editor window: the level-4 rows (one surface pick per bar part, the bars'
-// sizes and options, the four references, the two demos) are the index's; one pick per part row writes its theme cell through the elements'
-// pick cell (its line marks kept); one slider per size; each reference and demo row does its one click. A pick edit or a look change
+// App > 1.2.5 Level 4 · Components in the real POI Editor.
+// Its rows are the index's (a surface pick per bar part, the sizes, options, references, three demos); a pick writes its cell (line marks kept),
+// a slider its size, each reference and demo its one click; a pick edit or a look change wears every bar again.
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -119,9 +119,9 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(("1.2.5", "Level 4 · Components"), (node.Number, node.Name), "Bars and rows are 1.2.5's, level 4 (AT-270)");
             var rows = node.RowsOf(BarRows.Part).ToList();
             var want = PickRows().Concat(MeasureRows()).Concat(OptionRows)
-                .Concat(new[] { BarRows.LabelGapRow, BarRows.SectionsRow, BarRows.DemoRow, BarRows.PageRow });
+                .Concat(new[] { BarRows.LabelGapRow, BarRows.SectionsRow, BarRows.DemoRow, BarRows.PageRow, BarRows.TopBarsRow });
             CollectionAssert.AreEquivalent(want, rows.Select(r => r.Id), "one row per part pick, the sizes, the bars' options, the references and the demos");
-            CollectionAssert.AreEqual(new[] { BarRows.DemoRow, BarRows.PageRow }, rows.TakeLast(2).Select(r => r.Id), "the two demos close the node");
+            CollectionAssert.AreEqual(new[] { BarRows.DemoRow, BarRows.PageRow, BarRows.TopBarsRow }, rows.TakeLast(3).Select(r => r.Id), "the three demos close the node");
             foreach (var row in rows)
             {
                 var d = _drawn.Single(x => x.Id == row.Id);
@@ -218,6 +218,17 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(Click(BarRows.PageRow, null), "precondition: the row took the press");
             yield return Repaint();
             CollectionAssert.AreEqual(new[] { ComponentGalleryHarness.Page.DemoComponents }, opened, "one pick opens the components page");
+        }
+
+        [UnityTest]
+        public IEnumerator TopBarsPage_OnePick_OpensIt()
+        {
+            var opened = new List<ComponentGalleryHarness.Page>();
+            BarRows.OpenForTest = opened.Add;
+            yield return Open("glass");
+            Assert.IsTrue(Click(BarRows.TopBarsRow, null), "precondition: the row took the press");
+            yield return Repaint();
+            CollectionAssert.AreEqual(new[] { ComponentGalleryHarness.Page.DemoTopBars }, opened, "one pick opens the top bars page, the top bar with its filters on it");
         }
 
         [UnityTest]

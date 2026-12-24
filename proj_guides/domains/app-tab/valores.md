@@ -66,10 +66,10 @@ KIT-FIX (19 Dec): os valores das palavras do developer nesse dia (forma do pince
 | `--ts-halo-state-pool-alpha` | 2 | halo de estado: opacidade da poça | `0.55` | `0.55` | `0.55` | `0.55` |
 | `--ts-divider` | 2 | divisória (linha do tempo, régua): cor = tinta 2 a 30 % | `rgba(61,54,45,.30)` | `rgba(217,209,195,.30)` | `rgba(61,54,45,.30)` | `rgba(220,214,245,.30)` |
 | `--ts-divider-width` | 2 | divisória: espessura | `2px` | `2px` | `2px` | `2px` |
-| `--ts-line-light` | 2 | linha de luz entre a barra de topo e os filtros (U-KIT-TOPBAR; opção B até ele escolher): a linha | `rgba(61,54,45,.35)` | `rgba(255,255,255,.45)` | `rgba(61,54,45,.35)` | `rgba(214,226,255,.50)` |
-| `--ts-line-light-glow` | 2 | linha de luz: o brilho à volta | `rgba(255,255,255,.90)` | `rgba(255,255,255,.18)` | `rgba(255,255,255,.90)` | `rgba(214,226,255,.20)` |
+| `--ts-line-light` | 2 | linha de luz entre a barra de topo e os filtros (U-KIT-TOPBAR; opção A, a fina, escolhida 23 Dez): a linha | `rgba(61,54,45,.21)` | `rgba(255,255,255,.27)` | `rgba(61,54,45,.21)` | `rgba(214,226,255,.30)` |
+| `--ts-line-light-glow` | 2 | linha de luz: o brilho à volta | `rgba(255,255,255,.54)` | `rgba(255,255,255,.108)` | `rgba(255,255,255,.54)` | `rgba(214,226,255,.12)` |
 | `--ts-line-light-width` | 2 | linha de luz: espessura da linha | `1px` | `1px` | `1px` | `1px` |
-| `--ts-line-light-glow-width` | 2 | linha de luz: altura do brilho | `10px` | `10px` | `10px` | `10px` |
+| `--ts-line-light-glow-width` | 2 | linha de luz: altura do brilho | `6px` | `6px` | `6px` | `6px` |
 | `--ts-line-light-fade` | 2 | linha de luz: forte ao centro, some nas pontas (posição, opacidade) | `0 0, 0.5 1, 1 0` | `0 0, 0.5 1, 1 0` | `0 0, 0.5 1, 1 0` | `0 0, 0.5 1, 1 0` |
 | `--ts-line-dash` | 2 | linha tracejada sobre uma imagem (arco da demo) | `rgba(255,255,255,.92)` | `rgba(255,255,255,.92)` | `rgba(255,255,255,.92)` | `rgba(255,255,255,.92)` |
 | `--ts-hand-ink` | 2 | pincel: tinta | — | — | `rgb(27,20,70)` | `rgb(255,248,236)` |
@@ -212,7 +212,7 @@ Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (1
 | --ts-navbar-bump-half · --ts-navbar-hi-rise · --ts-navbar-hi-size | 60 · 16 · 48 px | barra de navegação: meia largura do berço (NB-101; o berço é mais largo do que o disco de 50) · quanto o ✦ da barra principal sobe acima da barra · o disco do ✦ (maqueta barra-principal: 0,84 e 0,29 da altura da barra; a palavra «Guide» fica à vista) |
 | --ts-commands-well · -disc · -play · -row2 · -cta · -gap | 48 · 38 · 44 · 44 · 42 · 8 px; sem divisória; altura total 132 | linhas de comando |
 | --ts-topbar-fade-tail | 20 px | barra de topo: a faixa tem a altura do conteúdo (linha ou título grande) mais esta cauda do esvanecer (KIT-FIX) |
-| cauda com filtros (`--ts-cmp-topbar-filters-tail`) | 24 px | barra de topo com filtros dentro (U-KIT-TOPBAR; opção B até ele escolher): a faixa vai até ao pé dos filtros mais esta cauda do esvanecer |
+| cauda com filtros (`--ts-cmp-topbar-filters-tail`) | 12 px | barra de topo com filtros dentro (U-KIT-TOPBAR; opção A escolhida 23 Dez): a faixa vai até ao pé dos filtros mais esta cauda do esvanecer |
 | --ts-icon-stroke-bold | 2,6 | ícone escolhido ou ligado: o mesmo desenho em negrito (U-ICONS-1; o disco leve volta ao normal) |
 | --ts-disc-s · -m · -l | 36 · 44 · 56 | discos |
 | --ts-disc-point | 16 px | ponto da linha do tempo por escolher (E18; o escolhido é --ts-subrow-dot-chosen; maquetas sub-row e filtros: metade do escolhido) |

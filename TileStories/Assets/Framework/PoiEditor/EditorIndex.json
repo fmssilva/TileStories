@@ -2657,6 +2657,22 @@
          }
         },
         {
+         "id": "app.design-system.lines.divider-light",
+         "name": "Divider, light",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:lines",
+         "help": "How strong the light line is (a hair with a soft glow, strongest at the centre and gone at the ends; it parts the top bar from its filters): the hair's opacity over the page; its glow follows in proportion.",
+         "block": "U-KIT-TOPBAR",
+         "mark": "new (round U-KIT-TOPBAR)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
          "id": "app.design-system.lines.brush",
          "name": "Brush",
          "kind": "row",
@@ -4911,6 +4927,22 @@
          }
         },
         {
+         "id": "app.design-system.bars-rows.topbar-filters-tail",
+         "name": "Top bar, fade below the filters",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "When a page holds its filters inside the top bar: how far the fading band reaches below the filters, in points; the band is as tall as the filters plus this.",
+         "block": "U-KIT-TOPBAR",
+         "mark": "new (round U-KIT-TOPBAR)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0,
+          "max": 48,
+          "step": 1
+         }
+        },
+        {
          "id": "app.design-system.bars-rows.topbar-disc",
          "name": "Top bar discs",
          "kind": "row",
@@ -5968,6 +6000,17 @@
          "block": "U-CL-U4A",
          "mark": "new (round U-CL KIT-U4A)",
          "default": "components"
+        },
+        {
+         "id": "app.design-system.bars-rows.top-bars",
+         "name": "Top bar, with filters",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:bars-rows",
+         "help": "Opens the top bars page in the Game view, in the four looks: the top bar alone, with a second line, with three buttons, with its search, and with its filters inside under the light line.",
+         "block": "U-KIT-TOPBAR",
+         "mark": "new (round U-KIT-TOPBAR)",
+         "default": "top-bars"
         },
         {
          "id": "app.design-system.messages-guide.notice-plate",

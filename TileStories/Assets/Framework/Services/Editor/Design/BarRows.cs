@@ -1,6 +1,6 @@
 // App > 1.2.5 Level 4: Components > Bars and rows (KIT-U4A).
 // Each bar's or row's part picks its level-1 surface per Theme x Mode (ElementRows.PickCell; the elements inside keep their level-3 picks);
-// the bars' sizes are sliders (SurfaceRows.Cell); KIT-FIX: the top bar's discs, the search bar and its discs are picks; demo rows open the page.
+// sizes are sliders (SurfaceRows.Cell); KIT-FIX: top bar discs, search bar and its discs are picks; demo rows open their page (U-KIT-TOPBAR: top bars).
 using System.Collections.Generic;
 using System.Linq;
 using TileStories.DevTools;
@@ -14,7 +14,7 @@ namespace TileStories.Editor
         public const string Node = "app.design-system.bars-rows", Part = "ap:bars-rows", Prefix = Node + ".";
         public const string SectionsRow = Prefix + "card-bar-sections";
         public const string LabelGapRow = Prefix + "navbar-label-gap";
-        public const string DemoRow = Prefix + "demo-screen", PageRow = Prefix + "components-page";
+        public const string DemoRow = Prefix + "demo-screen", PageRow = Prefix + "components-page", TopBarsRow = Prefix + "top-bars";
 
         public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> DemoOf = new Dictionary<string, ComponentGalleryHarness.Page>
         {
@@ -38,6 +38,7 @@ namespace TileStories.Editor
             [Prefix + "navbar-hi-size"] = "--ts-navbar-hi-size",
             [Prefix + "navbar-bump-half"] = "--ts-navbar-bump-half",
             [Prefix + "topbar-fade-tail"] = "--ts-topbar-fade-tail",
+            [Prefix + "topbar-filters-tail"] = TsTopBar.FiltersTail,
         };
 
         public static IEnumerable<string> PickRows => ComponentPicks.BarTokens.Select(t => Prefix + t.Substring(ComponentPicks.Prefix.Length));
@@ -57,6 +58,14 @@ namespace TileStories.Editor
             if (!EditorRowDrawers.Press(row, "Open the components page >")) return;
             if (OpenForTest != null) OpenForTest(ComponentGalleryHarness.Page.DemoComponents);
             else EditorApplication.delayCall += () => SurfaceRows.Open(ComponentGalleryHarness.Page.DemoComponents);
+        }
+
+        [EditorRow(TopBarsRow)]
+        private static void DrawTopBars(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            if (!EditorRowDrawers.Press(row, "Open the top bars page >")) return;
+            if (OpenForTest != null) OpenForTest(ComponentGalleryHarness.Page.DemoTopBars);
+            else EditorApplication.delayCall += () => SurfaceRows.Open(ComponentGalleryHarness.Page.DemoTopBars);
         }
 
         [EditorRow(Prefix + "navbar-body")]
@@ -86,6 +95,7 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "navbar-hi-size")]
         [EditorRow(Prefix + "navbar-bump-half")]
         [EditorRow(Prefix + "topbar-fade-tail")]
+        [EditorRow(Prefix + "topbar-filters-tail")]
         private static void DrawMeasure(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Cell(ctx, row, Asset, MeasureOf[row.Id], "Bars and rows");
     }
 }

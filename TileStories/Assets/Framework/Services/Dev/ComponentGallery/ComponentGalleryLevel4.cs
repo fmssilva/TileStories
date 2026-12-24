@@ -1,5 +1,6 @@
-// U-CL KIT-U4A: level 4 of the App tab's demo -- the kit's real bars and rows at the decided prints' places (r3_d4_componentes): the card
-// bar over the level-3 screen, and the parts page (main bar, card bars with an end section chosen, command rows, sub-row lines).
+// The App tab's level-4 demo: the kit's real bars and rows.
+// At the decided prints' places (r3_d4_componentes): the card bar over the level-3 screen, the parts page (main bar, card bars, command rows,
+// sub-row lines) and the top bars page (alone, a second line, three buttons, the search, the filters inside: U-KIT-TOPBAR).
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -171,11 +172,11 @@ namespace TileStories.DevTools
             return screen;
         }
 
-        public static readonly float[] TopBarsAt = { 11f, 211f, 411f, 611f };
+        public static readonly float[] TopBarsAt = { 11f, 171f, 331f, 491f, 671f };
 
         public static VisualElement TopBars(VisualElement screen)
         {
-            TsTopBar Bar(string name, string sub, int trail, bool search, float y)
+            TsTopBar Bar(string name, string sub, int trail, bool search, float y, bool filters = false)
             {
                 var top = new TsTopBar(() => { }, null, null) { name = name };
                 top.SetTitle("The Ribeira Palace");
@@ -188,6 +189,13 @@ namespace TileStories.DevTools
                     var field = new TsField("search", "Search or ask") { name = name + "-search", Context = "chrome" };
                     top.Search(field, () => { }, "Filters", new VisualElement[] { TsTopBar.Slot("gear", "m"), TsTopBar.Slot("scan", "m") });
                 }
+                if (filters)
+                {
+                    var row = new TsChipRow { name = name + "-row" };
+                    row.Add(new TsChip("All", "filter", true));
+                    foreach (string kind in new[] { "Pictures", "Video", "Sound" }) row.Add(new TsChip(kind));
+                    top.Filters(row);
+                }
                 top.style.position = Position.Absolute;
                 top.style.left = 0f;
                 top.style.top = y;
@@ -198,6 +206,7 @@ namespace TileStories.DevTools
             screen.Add(Bar("top-line", "Belém · 1755", 1, false, TopBarsAt[1]));
             screen.Add(Bar("top-three", "", 3, false, TopBarsAt[2]));
             screen.Add(Bar("top-search", "", 2, true, TopBarsAt[3]));
+            screen.Add(Bar("top-filters", "", 1, false, TopBarsAt[4], true));
             return screen;
         }
 

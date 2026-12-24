@@ -1,6 +1,6 @@
-// U-CL KIT-U2: App > 1.2.3 Level 2 · Lines and light in the real POI Editor window: the level-2 rows (outlines, light line, disc light,
-// glows, divider, brush, control edges) are the index's, one pick per row writes its theme cell the screens read, and Demo screen opens
-// the level-2 wall picked. Found by key. On a copy of the theme.
+// App > 1.2.3 Lines and light, in the real POI Editor.
+// Its rows (outlines, light line, disc light, glows, divider and its light form, brush, control edges) are the index's; one pick per row writes
+// its theme cell the screens read (the light divider's glow follows); Demo screen opens the wall picked. Found by key, on a copy of the theme.
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -125,6 +125,24 @@ namespace TileStories.Editor.Tests
             }
             Assert.AreEqual(LineRows.DemoOf[others.Last()], opened[opened.Count - 2], "the wall picked before opens its demo screen");
             Assert.AreEqual(LineRows.DemoOf[wall], opened.Last(), wall + ": one pick opens that wall's level-2 demo screen");
+        }
+
+        [UnityTest]
+        public IEnumerator DividerLight_TheHairsStrength_TheGlowFollowsInProportion()
+        {
+            yield return Open("glass");
+            string style = "glass", mode = _copy.DefaultMode, rowId = LineRows.Prefix + "divider-light";
+            float ink = SurfaceRows.Own(_copy, style, mode, TsDivider.LightInk).Value, glow = SurfaceRows.Own(_copy, style, mode, TsDivider.LightGlow).Value;
+            Assume.That(ink, Is.GreaterThan(0.1f), "precondition: the hair shows");
+            float want = Mathf.Round(ink * 50f) / 100f;
+            EditorRowDrawers.PickForTest = (row, shown) => row.Id == rowId ? want.ToString(CultureInfo.InvariantCulture) : null;
+            _window.Send(InputEvent());
+            EditorRowDrawers.PickForTest = null;
+            Assert.AreEqual(want, SurfaceRows.Own(_copy, style, mode, TsDivider.LightInk).Value, 0.006f, "the row sets the hair");
+            Assert.AreEqual(glow * want / ink, SurfaceRows.Own(_copy, style, mode, TsDivider.LightGlow).Value, 0.011f, "the glow follows in proportion: one strength");
+            Undo.PerformUndo();
+            Assert.AreEqual(ink, SurfaceRows.Own(_copy, style, mode, TsDivider.LightInk).Value, 0.006f, "one Undo step restores the hair");
+            Assert.AreEqual(glow, SurfaceRows.Own(_copy, style, mode, TsDivider.LightGlow).Value, 0.006f, "and the glow");
         }
 
         [UnityTest]

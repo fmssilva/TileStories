@@ -208,6 +208,24 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void TheFiltersBand_IsPaintedLikeTheBand_WhenItsSurfaceComesAfterTheRow()
+        {
+            var host = new VisualElement();
+            var bar = Bar();
+            host.Add(bar);
+            bar.Filters(new VisualElement { name = "line" });
+            Assert.IsFalse(bar.FiltersBandPainted, "no band yet: the filters wear the bar's own glass top");
+            Assert.IsTrue(bar.FiltersBand.ClassListContains(TsSurface.TopClass));
+            bar.Surface = TsPanelBar.Page;
+            Assert.IsTrue(bar.FiltersBandPainted, "the surface set after Filters(row): the filters band follows the Band, painted");
+            Assert.IsFalse(bar.FiltersBand.ClassListContains(TsSurface.TopClass), "and drops the glass top");
+            var late = Bar();
+            late.BandIn(host, TsPanelBar.Page);
+            late.Filters(new VisualElement());
+            Assert.IsTrue(late.FiltersBandPainted, "a band first, then the row: painted too");
+        }
+
+        [Test]
         public void TheScrollPage_PinsIntoItsHostsHead_ElseItsOwnPinnedBar()
         {
             var page = new TsScrollPage("p", "Media", 3);

@@ -1,5 +1,6 @@
 // The Divider: the kit's one line between things, across or down.
-// Level 2 (AT-261/272): track and rail wear one look, --ts-divider*. Light (U-KIT-TOPBAR): the level-2 light line, a hair with a glow, both strongest at the centre and gone at the ends, --ts-line-light*.
+// Level 2 (AT-261/272): track and rail wear one look, --ts-divider*. Light (U-KIT-TOPBAR, across only): a hair with a glow, strongest at the centre,
+// gone at the ends (--ts-line-light*; LightTokens is its owner list); the seam of TsTopBar.Filters.
 using System;
 using System.Linq;
 using UnityEngine;
@@ -15,6 +16,7 @@ namespace TileStories.Services
         public static readonly string[] Forms = { Track, Rail, Light };
         public const string LightInk = "--ts-line-light", LightGlow = "--ts-line-light-glow", LightWidth = "--ts-line-light-width",
             LightGlowWidth = "--ts-line-light-glow-width", LightFade = "--ts-line-light-fade";
+        public static readonly string[] LightTokens = { LightInk, LightGlow, LightWidth, LightGlowWidth, LightFade };
         private static readonly string[] Ways = { "across", "down" };
         private string _form = Track;
 
@@ -33,19 +35,25 @@ namespace TileStories.Services
         }
 
         [UxmlAttribute] public string Form { get => _form; set { _form = Array.IndexOf(Forms, value) >= 0 ? value : Track; TsParts.Modifier(this, Block, Forms, _form); Size(); } }
-        [UxmlAttribute] public bool Down { get => ClassListContains(Block + "--down"); set => TsParts.Modifier(this, Block, Ways, value ? "down" : "across"); }
+        [UxmlAttribute] public bool Down { get => ClassListContains(Block + "--down"); set { TsParts.Modifier(this, Block, Ways, value ? "down" : "across"); Size(); } }
 
         public float Drawn { get; private set; }
-        private bool _sized;
+        private bool _sized, _none;
 
         private void Size()
         {
-            if (_form == Light && ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(LightGlowWidth, out float glow))
+            bool none = _form == Light && Down;
+            if (none != _none)
+            {
+                style.width = none ? 0f : StyleKeyword.Null;
+                _none = none;
+            }
+            if (!none && _form == Light && ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(LightGlowWidth, out float glow))
             {
                 if (!_sized || Mathf.Abs(style.height.value.value - glow) > 0.01f) style.height = glow;
                 _sized = true;
             }
-            else if (_sized && _form != Light)
+            else if (_sized && (none || _form != Light))
             {
                 style.height = StyleKeyword.Null;
                 _sized = false;
@@ -61,7 +69,6 @@ namespace TileStories.Services
             if (!theme.TryColour(LightGlow, out var glow)) { theme.Missing(LightGlow); return; }
             if (!theme.TryPixels(LightWidth, out float line)) { theme.Missing(LightWidth); return; }
             if (!theme.TryPixels(LightGlowWidth, out float halo)) { theme.Missing(LightGlowWidth); return; }
-            if (!_sized || Mathf.Abs(style.height.value.value - halo) > 0.01f) schedule.Execute(Size);
             if (!theme.TryStops(LightFade, out var fade) || fade.stops == null || fade.stops.Count < 2) { theme.Missing(LightFade); return; }
             float w = contentRect.width, h = contentRect.height;
             if (float.IsNaN(w) || w < 1f || float.IsNaN(h)) return;

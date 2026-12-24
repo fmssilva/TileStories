@@ -1,7 +1,9 @@
-// App > 1.2.3 Level 2 · Lines and light (U-CL KIT-U2, AT-274/275): one slider per level-2 look (the outline's widths, the light
-// line, the disc arc, the CTA and state halos, the divider, the Playful brush), one cell per Theme x Mode like the surfaces; an edit
-// writes the theme asset and its one sheet (SurfaceRows.Cell), so the level-2 demo screen follows.
+// App > 1.2.3 Lines and light: one slider per level-2 look.
+// Outline widths, the light line, the disc arc, CTA and state halos, the divider and its light form (its glow follows), the Playful brush (U-CL KIT-U2, U-KIT-TOPBAR);
+// one cell per Theme x Mode; an edit writes the theme asset and its sheet (SurfaceRows.Cell), so the level-2 demo screen follows.
 using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
 using TileStories.DevTools;
 using TileStories.Services;
 
@@ -29,6 +31,7 @@ namespace TileStories.Editor
             [Prefix + "halo-cta"] = LineRule.HaloCta,
             [Prefix + "halo-state"] = LineRule.StatePoolAlpha,
             [Prefix + "divider"] = LineRule.Divider,
+            [Prefix + "divider-light"] = TsDivider.LightInk,
             [Prefix + "brush"] = LineRule.HandNormal,
         };
 
@@ -51,5 +54,25 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "divider")]
         [EditorRow(Prefix + "brush")]
         private static void Draw(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Cell(ctx, row, Asset, TokenOf[row.Id], "Lines and light");
+
+        [EditorRow(Prefix + "divider-light")]
+        private static void DrawLight(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            var asset = Asset;
+            var before = asset == null ? new List<(string, string, float)>() : Looks(asset).ToList();
+            SurfaceRows.Cell(ctx, row, asset, TsDivider.LightInk, "Lines and light");
+            foreach (var (style, mode, ink) in before) FollowGlow(asset, style, mode, ink);
+        }
+
+        public static void FollowGlow(ThemeAsset asset, string style, string mode, float inkBefore)
+        {
+            float? ink = SurfaceRows.Own(asset, style, mode, TsDivider.LightInk), glow = SurfaceRows.Own(asset, style, mode, TsDivider.LightGlow);
+            if (ink == null || glow == null || inkBefore <= 0f || Mathf.Abs(ink.Value - inkBefore) < 1e-4f) return;
+            SurfaceRows.Set(asset, style, mode, TsDivider.LightGlow, glow.Value * ink.Value / inkBefore);
+            asset.ForgetResolvers();
+        }
+
+        private static IEnumerable<(string, string, float)> Looks(ThemeAsset asset) =>
+            from s in asset.Styles from m in s.modes let ink = SurfaceRows.Own(asset, s.key, m.key, TsDivider.LightInk) where ink != null select (s.key, m.key, ink.Value);
     }
 }

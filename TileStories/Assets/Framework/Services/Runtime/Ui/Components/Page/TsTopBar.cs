@@ -1,6 +1,6 @@
 // The Top bar (AT-65/136/204/214): one 48 pt row, level 1's top band.
-// The lead, the title over the path or a subtitle (Spare: a line only while no path shows), up to 3 TopBarDisc glass trail discs (TsSurface.Top, AT-273), as tall as the row or the large title
-// plus --ts-topbar-fade-tail (KIT-FIX); an optional search row; an optional filter row under a light line, its band grown to hold it (U-KIT-TOPBAR).
+// Lead, title over the path or a subtitle, up to 3 glass trail discs (AT-273), a band as tall as the row plus --ts-topbar-fade-tail (KIT-FIX), a search row;
+// Filters(row): a row under the light line on one band, solid (--ts-surf-glass-solid's opacity) to its foot + --ts-topbar-under, then the filters tail, painted like the Band (U-KIT-TOPBAR).
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -40,10 +40,10 @@ namespace TileStories.Services
         private readonly TsText _heading = new("", "heading") { name = "ts-topbar-heading", pickingMode = PickingMode.Ignore };
         private readonly List<VisualElement> _trail = new();
         private readonly VisualElement _top = new() { name = "ts-topbar-top" };
-        public const string FadeTail = "--ts-topbar-fade-tail", FiltersTail = "--ts-cmp-topbar-filters-tail";
+        public const string FadeTail = "--ts-topbar-fade-tail", FiltersTail = "--ts-cmp-topbar-filters-tail", Under = "--ts-topbar-under";
         public const string FiltersClass = RootClass + "__filters", FiltersBandClass = FiltersClass + "-band", FiltersLineClass = FiltersClass + "-line",
             FiltersRowClass = FiltersClass + "-row";
-        private float _tail, _filtersTail;
+        private float _tail, _filtersTail, _under;
         private VisualElement _filtersBox, _filtersBand;
         private FadePainter _filtersPaint;
         private bool _themeMedium;
@@ -127,6 +127,7 @@ namespace TileStories.Services
                     Band = new TsPanelBar(this, value, TsPanelBar.Top) { name = name + "-band" };
                     if (host != null) host.Insert(at, Band);
                     Band.Carries = true;
+                    WearFiltersBand();
                 }
                 else Band.Surface = value;
             }
@@ -138,6 +139,7 @@ namespace TileStories.Services
             Band.AddToClassList(BandInClass);
             host.Insert(0, Band);
             Band.Carries = true;
+            WearFiltersBand();
             return Band;
         }
 
@@ -156,6 +158,7 @@ namespace TileStories.Services
             bool themed = ThemeController.TryResolverFor(this, out var theme);
             _tail = themed && theme.TryPixels(FadeTail, out float t) ? t : 0f;
             _filtersTail = themed && theme.TryPixels(FiltersTail, out float f) ? f : _tail;
+            _under = themed && theme.TryPixels(Under, out float u) ? u : 0f;
             FitBand();
         }
 
@@ -172,18 +175,20 @@ namespace TileStories.Services
             if (Mathf.Abs(_filtersBox.style.top.value.value - foot) > 0.5f) _filtersBox.style.top = foot;
             float rows = _filtersBox.layout.height;
             if (float.IsNaN(rows) || rows <= 0f) return;
-            float band = rows + _filtersTail;
+            float solid = TopBarRule.SolidTo(rows, _under), band = solid + _filtersTail;
             if (Mathf.Abs(_filtersBand.style.height.value.value - band) > 0.5f) _filtersBand.style.height = band;
-            foreach (var v in _filtersBand.hierarchy.Children().OfType<TsVolume>()) v.TopFoot = rows;
+            foreach (var v in _filtersBand.hierarchy.Children().OfType<TsVolume>()) v.TopFoot = solid;
             if (_filtersPaint == null || !ThemeController.TryResolverFor(this, out var theme)) return;
-            if (!theme.TryColour("--ts-glass-sheet", out var sheet) || !theme.TryNumber("--ts-topbar-alpha", out float alpha)) return;
-            _filtersPaint.Options = new FadeOptions(TopBarRule.Page(sheet, alpha, rows, _filtersTail));
+            if (!theme.TryColour("--ts-glass-sheet", out var sheet) || !theme.TryColour(SurfaceRule.GlassSolid, out var opaque)) return;
+            _filtersPaint.Options = new FadeOptions(TopBarRule.Page(sheet, opaque.a, solid, _filtersTail));
         }
 
         public VisualElement FiltersRow { get; private set; }
         public VisualElement FiltersBox => _filtersBox;
         public VisualElement FiltersBand => _filtersBand;
         public TsDivider FiltersLine { get; private set; }
+        public bool FiltersBandPainted => _filtersPaint != null;
+        public IReadOnlyList<FadeStop> FiltersFade => _filtersPaint?.Options?.Stops;
         public bool FiltersShown => FiltersRow != null && _filtersBox != null;
 
         public float FiltersFoot => FiltersShown ? _filtersBox.worldBound.yMax : float.NaN;
@@ -209,8 +214,6 @@ namespace TileStories.Services
                 _filtersBox.AddToClassList(FiltersClass);
                 _filtersBand = new VisualElement { name = "ts-topbar-filters-band" };
                 _filtersBand.AddToClassList(FiltersBandClass);
-                if (Band != null) _filtersBand.AddManipulator(_filtersPaint = new FadePainter(new FadeOptions(null)));
-                else TsSurface.Top(_filtersBand);
                 _filtersBox.Add(_filtersBand);
                 FiltersLine = new TsDivider(TsDivider.Light) { name = "ts-topbar-filters-line" };
                 FiltersLine.AddToClassList(FiltersLineClass);
@@ -223,6 +226,23 @@ namespace TileStories.Services
             _filtersBox.Add(row);
             _filtersBox.style.display = DisplayStyle.Flex;
             SpanFilters();
+            WearFiltersBand();
+        }
+
+        private void WearFiltersBand()
+        {
+            if (_filtersBand == null) return;
+            bool painted = Band != null;
+            if (painted && _filtersPaint == null) _filtersBand.AddManipulator(_filtersPaint = new FadePainter(new FadeOptions(null)));
+            if (!painted && _filtersPaint != null)
+            {
+                _filtersBand.RemoveManipulator(_filtersPaint);
+                _filtersPaint = null;
+            }
+            if (!painted) TsSurface.Top(_filtersBand);
+            else _filtersBand.RemoveFromClassList(TsSurface.TopClass);
+            foreach (var v in _filtersBand.hierarchy.Children().OfType<TsVolume>()) v.style.display = painted ? DisplayStyle.None : DisplayStyle.Flex;
+            _filtersBand.MarkDirtyRepaint();
             FitBand();
         }
 

@@ -76,7 +76,7 @@ Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` 
 - **Botões sem etiqueta** (21 Dez): por omissão nenhum botão mostra etiqueta, em todo o lado; uma página só a mostra pedindo-a pelo nome, para um caso essencial, e essas exceções ficam no catálogo do kit (U-KIT-CLEAN linha 9).
 - **Cor por papel no Playful** (21 Dez): os balões do On Tap e os botões da barra do cartão voltam a ter a cor do seu papel (Guia, About, Media, Save) (confirmado na página, 21 Dez); exceção aprovada ao vidro único. Perdeu-se em KIT-U3 (19 Dez); corrige-se no kit (`ButtonStates.Paint`), com folha.
 - **Contentor que só arruma** (21 Dez): não pinta face nenhuma (transparência total); só as superfícies pintam o vidro, para não somar opacidade.
-- **Vidro opaco:** `--ts-surf-glass-solid` só nos usos listados aqui: o fundo «sólido» do palco de média (`.ts-media-stage--solid`, kit, MD-252) e a tecla escolhida do seletor no Premium (`.ts-segmented__item--on` elevada, 21 Dez: escolhido = cor cheia).
+- **Vidro opaco:** `--ts-surf-glass-solid` só nos usos listados aqui: o fundo «sólido» do palco de média (`.ts-media-stage--solid`, kit, MD-252) e a tecla escolhida do seletor no Premium (`.ts-segmented__item--on` elevada, 21 Dez: escolhido = cor cheia); a faixa dos filtros dentro da barra de topo fixada (U-KIT-TOPBAR, 24 Dez: a cor da folha com a opacidade do `--ts-surf-glass-solid`, as etiquetas passam por baixo dela; só a cauda esvanece).
 - **Comporta-se:** uma face dentro de outra sobe um passo: n1 sobre a parede, n2 sobre n1, n3 dentro de um afundado. Há mais dois tons: CTA (Guia) e invertido (aviso).
 - **Peças:** `TsSurface` (profundidade · tom · passo), `TsVolume`.
 - **Código:** `1_Surfaces/`
