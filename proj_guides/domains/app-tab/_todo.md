@@ -10,3 +10,4 @@ Cada uma com dono ou recomendação.
 - Movimento «drift» dos níveis 4-5 só provado por teste, sem print; tablet e deitado não impressos.
 
 - **U-KIT-TOUCH-TOKEN (S, 24 Dez):** `--ts-touch-target` é token global fora do prefixo (lido por 5 ficheiros .cs + USS); renomear para o prefixo certo do kit numa só ronda e tirar as linhas `Baseline: kept` que o citam (a 1.ª: WorldPiece, U-WC2-DEPTH).
+- **Texto dos ícones por língua (da U-ICONS-2, 24 Dez):** o «Label» do autor em Editor › Icons é hoje uma só palavra para todas as línguas; passa a célula por língua, como as outras palavras (`app/icons.json › labels` → palavras em `.words`). S.
