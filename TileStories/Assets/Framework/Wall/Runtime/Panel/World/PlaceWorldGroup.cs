@@ -1,6 +1,6 @@
 // One place in the world: state, one panel, laid pieces.
 // Enter sets the state and Apply shows each child as PlaceGroupRule's PlaceView says (the one applier: identity, region, page, laid pieces, others; the panel docks when its page says so or when it is Crowded by laid pieces). Open puts a content beside the place (WP-48);
-// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule; a slot waits while its piece still returns); ReturnAll and StopPrint act per owner; Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client.
+// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule; a slot waits while its piece still returns); ReturnAll and StopPrint act per owner; Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client. A spot is centred on the place's undisplaced symbol (a tab or a displacement never drags its piece).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -207,7 +207,7 @@ namespace TileStories.Wall
                 var m = Marker(placeId);
                 var root = _layer.Session.MarkerSpawnRoot;
                 if (m == null || root == null) return null;
-                Vector3 c = m.SymbolCentreWorld, r = root.right.normalized * (sizeM.x / 2f), u = root.up.normalized * (sizeM.y / 2f);
+                Vector3 c = m.SymbolCentreWorld + (m.UndisplacedWorldPosition - m.transform.position), r = root.right.normalized * (sizeM.x / 2f), u = root.up.normalized * (sizeM.y / 2f);
                 c -= root.forward * Vector3.Dot(c - root.position, root.forward);
                 return new[] { c - r + u, c + r + u, c + r - u, c - r - u };
             };

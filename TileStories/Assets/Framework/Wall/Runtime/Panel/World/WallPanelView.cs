@@ -1,6 +1,6 @@
 // The wall panel: any content put on the wall beside a place.
 // The wall panel: any content put on the wall beside a place, by the world container's rules. Per frame from its class (WorldClassResolver): anchor and line, spot (WorldSpotRule), size, turn, edge guide, the visitor's pinch/move/home; the laid pieces are hard obstacles (LaidRects), and when nothing fits clear of them even through the Fit ladder it raises Crowded (CrowdedChanged); its place group then docks it.
-// Made only by its place's PlaceWorldGroup (Spawn; D8 lives there); Make is the clients' old door, routed through the group.
+// Made only by its place's PlaceWorldGroup (Spawn; D8 lives there); Make is the clients' old door, routed through the group. Its renderers draw at WorldStackRule.Panel (Stack, every frame, for every client: over the pieces, under their controls).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -288,6 +288,15 @@ namespace TileStories.Wall
             Indicator?.RemoveFromHierarchy();
         }
 
+        private readonly List<Renderer> _drawn = new();
+
+        private void Stack()
+        {
+            GetComponentsInChildren(true, _drawn);
+            foreach (var r in _drawn)
+                if (r.sortingOrder != WorldStackRule.Panel) r.sortingOrder = WorldStackRule.Panel;
+        }
+
         private bool OwnsScreenPoint(Vector2 px)
         {
             if (!Placed || Hidden || Burst) return false;
@@ -304,6 +313,7 @@ namespace TileStories.Wall
             var fr = new WallPanelFrame(cam, _session.MarkerSpawnRoot, _anchor.transform.position, _frame);
             if (Placed) Gestures();
             Place(fr);
+            Stack();
             ShowChrome();
             Laid?.Invoke(this);
         }

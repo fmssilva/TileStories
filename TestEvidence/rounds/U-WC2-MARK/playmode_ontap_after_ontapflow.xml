@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="14" result="Passed" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-24 09:58:14Z" end-time="2026-12-24 09:59:25Z" duration="70.3898383">
+  <test-suite type="TestSuite" id="3352" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1996" result="Passed" start-time="2026-12-24 09:58:14Z" end-time="2026-12-24 09:59:25Z" duration="70.389838" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1962" result="Passed" start-time="2026-12-24 09:58:14Z" end-time="2026-12-24 09:59:25Z" duration="70.377051" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24360" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3345" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1962" result="Passed" start-time="2026-12-24 09:58:14Z" end-time="2026-12-24 09:59:25Z" duration="70.362915" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3346" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1962" result="Passed" start-time="2026-12-24 09:58:15Z" end-time="2026-12-24 09:59:25Z" duration="70.350282" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="3143" name="OnTapFlowTests" fullname="TileStories.Tests.OnTapFlowTests" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-24 09:58:15Z" end-time="2026-12-24 09:59:13Z" duration="58.029547" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 81ms.
+]]></output>
+            <test-case id="3151" name="About_OpensTheCard_AndOnTapGivesWay" fullname="TileStories.Tests.OnTapFlowTests.About_OpensTheCard_AndOnTapGivesWay" methodname="About_OpensTheCard_AndOnTapGivesWay" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" seed="1288382502" result="Passed" start-time="2026-12-24 09:58:17Z" end-time="2026-12-24 09:58:20Z" duration="3.444973" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3160" name="ARowEdit_ReachesTheOpenOnTap_AndTheFloatWaitsForItsLine" fullname="TileStories.Tests.OnTapFlowTests.ARowEdit_ReachesTheOpenOnTap_AndTheFloatWaitsForItsLine" methodname="ARowEdit_ReachesTheOpenOnTap_AndTheFloatWaitsForItsLine" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" seed="1329175126" result="Passed" start-time="2026-12-24 09:58:20Z" end-time="2026-12-24 09:58:23Z" duration="3.271024" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3150" name="ATapOnEmptySpace_ClosesOnTap" fullname="TileStories.Tests.OnTapFlowTests.ATapOnEmptySpace_ClosesOnTap" methodname="ATapOnEmptySpace_ClosesOnTap" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" seed="732910465" result="Passed" start-time="2026-12-24 09:58:23Z" end-time="2026-12-24 09:58:27Z" duration="3.598234" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3152" name="Guide_StartsThePlacesTour_AndOnTapCloses" fullname="TileStories.Tests.OnTapFlowTests.Guide_StartsThePlacesTour_AndOnTapCloses" methodname="Guide_StartsThePlacesTour_AndOnTapCloses" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" seed="1157526066" result="Passed" start-time="2026-12-24 09:58:27Z" end-time="2026-12-24 09:58:30Z" duration="3.388659" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="3155" name="Media_OpensItsKindsInPlace_TheChevronCloses_AKindOpensTheCardAtItsBlock" fullname="TileStories.Tests.OnTapFlowTests.Media_OpensItsKindsInPlace_TheChevronCloses_AKindOpensTheCardAtItsBlock" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-24 09:58:30Z" end-time="2026-12-24 09:58:43Z" duration="12.386256" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="3153" name="Media_OpensItsKindsInPlace_TheChevronCloses_AKindOpensTheCardAtItsBlock(&quot;premium&quot;)" fullname="TileStories.Tests.OnTapFlowTests.Media_OpensItsKindsInPlace_TheChevronCloses_AKindOpensTheCardAtItsBlock(&quot;premium&quot;)" methodname="Media_OpensItsKindsInPlace_TheChevronCloses_AKindOpensTheCardAtItsBlock" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" seed="630412522" result="Passed" start-time="2026-12-24 09:58:30Z" end-time="2026-12-24 09:58:36Z" duration="5.950007" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[OnTap] kinds premium: line 214 kinds 275 over True end False
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_5 variant= value=media
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="3154" name="Media_OpensItsKindsInPlace_TheChevronCloses_AKindOpensTheCardAtItsBlock(&quot;playful&quot;)" fullname="TileStories.Tests.OnTapFlowTests.Media_OpensItsKindsInPlace_TheChevronCloses_AKindOpensTheCardAtItsBlock(&quot;playful&quot;)" methodname="Media_OpensItsKindsInPlace_TheChevronCloses_AKindOpensTheCardAtItsBlock" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" seed="1339310203" result="Passed" start-time="2026-12-24 09:58:36Z" end-time="2026-12-24 09:58:43Z" duration="6.423612" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[OnTap] kinds playful: line 73 kinds 73 over False end False
+TileStories: [Card] event nav_jump wall=living_room poi=painting block=block_5 variant= value=media
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="3159" name="OffTheScreen_TheEdgeGuideTakesTheOpenPanel" fullname="TileStories.Tests.OnTapFlowTests.OffTheScreen_TheEdgeGuideTakesTheOpenPanel" methodname="OffTheScreen_TheEdgeGuideTakesTheOpenPanel" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" seed="749762703" result="Passed" start-time="2026-12-24 09:58:43Z" end-time="2026-12-24 09:58:45Z" duration="2.429461" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="3158" name="Save_SavesAndUnsaves_OnTapStaysOpen" fullname="TileStories.Tests.OnTapFlowTests.Save_SavesAndUnsaves_OnTapStaysOpen" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-24 09:58:45Z" end-time="2026-12-24 09:58:52Z" duration="6.902712" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="3156" name="Save_SavesAndUnsaves_OnTapStaysOpen(&quot;premium&quot;)" fullname="TileStories.Tests.OnTapFlowTests.Save_SavesAndUnsaves_OnTapStaysOpen(&quot;premium&quot;)" methodname="Save_SavesAndUnsaves_OnTapStaysOpen" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" seed="1468727996" result="Passed" start-time="2026-12-24 09:58:45Z" end-time="2026-12-24 09:58:49Z" duration="3.427523" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="3157" name="Save_SavesAndUnsaves_OnTapStaysOpen(&quot;playful&quot;)" fullname="TileStories.Tests.OnTapFlowTests.Save_SavesAndUnsaves_OnTapStaysOpen(&quot;playful&quot;)" methodname="Save_SavesAndUnsaves_OnTapStaysOpen" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" seed="598893954" result="Passed" start-time="2026-12-24 09:58:49Z" end-time="2026-12-24 09:58:52Z" duration="3.458456" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="3149" name="TheLineDrawsIn_TheEyebrowShowsTheCategory_ATapOnThePanel_IsAbout" fullname="TileStories.Tests.OnTapFlowTests.TheLineDrawsIn_TheEyebrowShowsTheCategory_ATapOnThePanel_IsAbout" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-24 09:58:52Z" end-time="2026-12-24 09:58:57Z" duration="5.343267" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="3147" name="TheLineDrawsIn_TheEyebrowShowsTheCategory_ATapOnThePanel_IsAbout(&quot;premium&quot;)" fullname="TileStories.Tests.OnTapFlowTests.TheLineDrawsIn_TheEyebrowShowsTheCategory_ATapOnThePanel_IsAbout(&quot;premium&quot;)" methodname="TheLineDrawsIn_TheEyebrowShowsTheCategory_ATapOnThePanel_IsAbout" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" seed="1518849956" result="Passed" start-time="2026-12-24 09:58:52Z" end-time="2026-12-24 09:58:54Z" duration="2.280639" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="3148" name="TheLineDrawsIn_TheEyebrowShowsTheCategory_ATapOnThePanel_IsAbout(&quot;playful&quot;)" fullname="TileStories.Tests.OnTapFlowTests.TheLineDrawsIn_TheEyebrowShowsTheCategory_ATapOnThePanel_IsAbout(&quot;playful&quot;)" methodname="TheLineDrawsIn_TheEyebrowShowsTheCategory_ATapOnThePanel_IsAbout" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" seed="1600491547" result="Passed" start-time="2026-12-24 09:58:54Z" end-time="2026-12-24 09:58:57Z" duration="3.040787" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="3146" name="TheMarker_OpensOnTapNotTheCard_EnteringFromItsAnchor_AndATapAgainCloses" fullname="TileStories.Tests.OnTapFlowTests.TheMarker_OpensOnTapNotTheCard_EnteringFromItsAnchor_AndATapAgainCloses" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-24 09:58:57Z" end-time="2026-12-24 09:59:11Z" duration="13.255105" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="3144" name="TheMarker_OpensOnTapNotTheCard_EnteringFromItsAnchor_AndATapAgainCloses(&quot;premium&quot;)" fullname="TileStories.Tests.OnTapFlowTests.TheMarker_OpensOnTapNotTheCard_EnteringFromItsAnchor_AndATapAgainCloses(&quot;premium&quot;)" methodname="TheMarker_OpensOnTapNotTheCard_EnteringFromItsAnchor_AndATapAgainCloses" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" seed="1683362778" result="Passed" start-time="2026-12-24 09:58:57Z" end-time="2026-12-24 09:59:04Z" duration="6.421474" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[OnTap] premium left in 0.72 s
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="3145" name="TheMarker_OpensOnTapNotTheCard_EnteringFromItsAnchor_AndATapAgainCloses(&quot;playful&quot;)" fullname="TileStories.Tests.OnTapFlowTests.TheMarker_OpensOnTapNotTheCard_EnteringFromItsAnchor_AndATapAgainCloses(&quot;playful&quot;)" methodname="TheMarker_OpensOnTapNotTheCard_EnteringFromItsAnchor_AndATapAgainCloses" classname="TileStories.Tests.OnTapFlowTests" runstate="Runnable" seed="1017774240" result="Passed" start-time="2026-12-24 09:59:04Z" end-time="2026-12-24 09:59:11Z" duration="6.823154" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[OnTap] playful left in 0.51 s
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="3161" name="OnTapSceneTests" fullname="TileStories.Tests.OnTapSceneTests" classname="TileStories.Tests.OnTapSceneTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-24 09:59:13Z" end-time="2026-12-24 09:59:25Z" duration="12.306401" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 26 POIs.
+[WallSession] Wall localised. Spawning 26 POIs.
+[WallSession] Ready 26/26 POIs in 49ms.
+]]></output>
+            <test-case id="3162" name="TheView_PremiumPanelAndPlayfulBunch_ClosedAndMediaOpen_InTheFourLooks" fullname="TileStories.Tests.OnTapSceneTests.TheView_PremiumPanelAndPlayfulBunch_ClosedAndMediaOpen_InTheFourLooks" methodname="TheView_PremiumPanelAndPlayfulBunch_ClosedAndMediaOpen_InTheFourLooks" classname="TileStories.Tests.OnTapSceneTests" runstate="Runnable" seed="870678059" result="Passed" start-time="2026-12-24 09:59:14Z" end-time="2026-12-24 09:59:25Z" duration="10.401650" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 26 places, 9.04 x 2.49 m
+[OnTap] painting premium light: InView box 78,331.248792993741 234x227.551181102362 panelPt 234 scale 0.92 fitK 1.00 buttons 4 | view (x:0.00, y:0.00, width:254.00, height:247.00) root (x:0.00, y:0.00, width:254.00, height:247.00) ws (254.00, 247.00) main - ramp 0.45 met True
+[OnTap] saved premium light: heart RGBA(0.784, 0.063, 0.180, 1.000) on RGBA(0.957, 0.941, 0.910, 0.700) = 5.18:1
+[OnTap] media premium light: box 78,240.965306559886 234x317.834645669291 panelPt 234 scale 0.92 fitK 1.00 tier Hard ws (254.00, 345.00) line string seen 25
+[OnTap] painting premium dark: InView box 78,331.248792993741 234x227.551181102362 panelPt 234 scale 0.92 fitK 1.00 buttons 4 | view (x:0.00, y:0.00, width:254.00, height:247.00) root (x:0.00, y:0.00, width:254.00, height:247.00) ws (254.00, 247.00) main - ramp 0.90 met True
+[OnTap] saved premium dark: heart RGBA(1.000, 0.420, 0.478, 1.000) on RGBA(0.000, 0.000, 0.000, 0.880) = 7.64:1
+[OnTap] media premium dark: box 78,240.965306559886 234x317.834645669291 panelPt 234 scale 0.92 fitK 1.00 tier Hard ws (254.00, 345.00) line string seen 25
+[OnTap] painting playful light: InView box 66.3000047206879,302.96000957489 257.399990558624x255.839990615845 panelPt 234 scale 0.78 fitK 1.00 buttons 4 | view (x:0.00, y:0.00, width:330.00, height:328.00) root (x:0.00, y:0.00, width:330.00, height:328.00) ws (330.00, 328.00) main (x:33.00, y:62.00, width:224.00, height:212.00) in (x:0.00, y:0.00, width:330.00, height:328.00) ramp 0.00 met False
+[OnTap] saved playful light: heart RGBA(1.000, 0.973, 0.925, 1.000) on RGBA(0.784, 0.063, 0.180, 1.000) = 5.57:1
+[OnTap] media playful light: box 15.9900065660477,184.400012969971 358.019986867905x374.39998626709 panelPt 234 scale 0.78 fitK 1.00 tier Hard ws (459.00, 480.00) line string seen 25
+[OnTap] painting playful dark: InView box 66.3000047206879,302.96000957489 257.399990558624x255.839990615845 panelPt 234 scale 0.78 fitK 1.00 buttons 4 | view (x:0.00, y:0.00, width:330.00, height:328.00) root (x:0.00, y:0.00, width:330.00, height:328.00) ws (330.00, 328.00) main (x:33.00, y:62.00, width:224.00, height:212.00) in (x:0.00, y:0.00, width:330.00, height:328.00) ramp 0.00 met False
+[OnTap] saved playful dark: heart RGBA(1.000, 0.973, 0.925, 1.000) on RGBA(0.702, 0.125, 0.184, 1.000) = 6.29:1
+[OnTap] media playful dark: box 15.9900065660477,184.400012969971 358.019986867905x374.39998626709 panelPt 234 scale 0.78 fitK 1.00 tier Hard ws (459.00, 480.00) line string seen 25
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 3 times: SearchSceneFixture's ready wait: 9 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 18 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

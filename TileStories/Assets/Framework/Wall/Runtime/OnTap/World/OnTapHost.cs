@@ -16,7 +16,7 @@ namespace TileStories.Wall
     {
         public const string HostName = "on tap";
         public const float PartMaxPx = 12f;
-        public const int SortingOrder = 50;
+        public const int SortingOrder = WorldStackRule.Panel;
 
         public static Func<ActionRegistry> Actions { get; set; }
 
@@ -103,8 +103,6 @@ namespace TileStories.Wall
         private void LateUpdate()
         {
             if (Panel == null) return;
-            foreach (var r in Panel.GetComponentsInChildren<Renderer>())
-                if (r.sortingOrder != SortingOrder) r.sortingOrder = SortingOrder;
             Animate();
         }
 

@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: floats from the other places' photos laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case): markers hidden, the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again.
+// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: floats from the other places' photos laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case): the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again. U-WC2-MARK: no state hides the wall's markers; they draw under the pieces (WorldStackRule) and the place's own one shows as a tab at its piece's edge.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -217,12 +217,6 @@ namespace TileStories.Wall
             var group = layer.Place(place);
             bool after = turned && view == DemoView.Between && DemoViewRule.Metres(depth) > 0f;
             Look(session, group, place, after ? DemoView.Front : view, turned ? Sample.Scale : 1f, turned && !after ? DemoViewRule.Metres(depth) : 0f);
-            foreach (var m in session.SpawnedMarkers)
-                if (m != null && m.gameObject.activeSelf)
-                {
-                    m.gameObject.SetActive(false);
-                    HiddenMarkers.Add(m.gameObject);
-                }
             var flow = layer.Standing;
             flow.PoseStandIn = () => Visitor(session, flow, StandingHint.Ok);
             OpenDock(session, layer, place);
@@ -246,8 +240,6 @@ namespace TileStories.Wall
             LayIt();
             return piece;
         }
-
-        private static readonly List<GameObject> HiddenMarkers = new();
 
         public static void Look(WallSession session, PlaceWorldGroup group, string place, DemoView view, float scale = 1f, float depthM = 0f, float widthM = 0f)
         {
@@ -555,8 +547,6 @@ namespace TileStories.Wall
             layer.Chosen.Clear();
             layer.Standing.PoseStandIn = null;
             layer.Standing.Forget();
-            foreach (var g in HiddenMarkers) if (g != null) g.SetActive(true);
-            HiddenMarkers.Clear();
             foreach (var m in session.SpawnedMarkers)
                 if (m != null) m.SetGivenWay(false, 0f);
         }

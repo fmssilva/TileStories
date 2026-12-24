@@ -1,5 +1,5 @@
 // The flat wall without AR: photo, markers, pan, pinch zoom
-// The camera turns orthographic on the wall's photo; one finger pans, two fingers zoom 1x..FlatWallRule.MaxZoom
+// The camera turns orthographic on the wall's photo; one finger pans, two fingers zoom 1x..FlatWallRule.MaxZoom; the photo at WorldStackRule.Wall
 // (never when a finger started on screen UI); its lens and LOD distance follow the zoom, so markers keep their screen size.
 using System.Collections.Generic;
 using UnityEngine;
@@ -105,7 +105,7 @@ namespace TileStories.Wall
             float scale = Mathf.Max(coverW / spriteW, coverH / spriteH);
             go.transform.localPosition = new Vector3(Extent.center.x, Extent.center.y, zFar + 0.05f);
             go.transform.localScale = new Vector3(scale, scale, 1f);
-            Photo.sortingOrder = -100;
+            Photo.sortingOrder = WorldStackRule.Wall;
         }
 
         private static int MarkerLayer(WallSession session)

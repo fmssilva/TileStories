@@ -1,6 +1,6 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
 // The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add), a Dock row replaces the Control rows that hold it; the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
-// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: one below the lowest, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule over the untouched Float pieces round the snapped anchor, solved again when the set, the free area, the screen's obstacles or which pieces stand in the way change, a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid).
+// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: one below the lowest, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule over the untouched Float pieces round the snapped anchor, solved again when the set, the free area, the screen's obstacles or which pieces stand in the way change, a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid). U-WC2-MARK: each piece's place in the world's draw order (StackOf, WorldStackRule: by Order, the held one last) and the tab (Tuck: a place's medallion (its symbol's undisplaced centre) under its own piece moves to the piece's nearest edge, never the edge its bar sits on (no bar shown: any edge), half showing, its label hidden; freed, the marker goes back to what it was before (displacement, label); Untuck on leaving the wall).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -56,6 +56,86 @@ namespace TileStories.Wall
             if (Active == piece) Active = null;
         }
 
+        private readonly List<StackPiece> _stack = new();
+
+        public int StackOf(WorldPiece piece)
+        {
+            _stack.Clear();
+            int me = -1;
+            foreach (var g in _groups.Values)
+                foreach (var p in g.Pieces)
+                {
+                    if (p == null) continue;
+                    if (p == piece) me = _stack.Count;
+                    _stack.Add(new StackPiece(p.Order, p.OnTheWall, p.Held || p.Carried));
+                }
+            if (me < 0) return WorldStackRule.Body(piece.OnTheWall, 0);
+            return WorldStackRule.Body(_stack[me].Laid, WorldStackRule.Rank(_stack, me));
+        }
+
+        private HashSet<string> _tucked = new(), _tuckNow = new();
+        private readonly Dictionary<string, MarkerView.Kept> _before = new();
+        private readonly Vector2[] _tuckQuad = new Vector2[4];
+
+        public IReadOnlyCollection<string> Tucked => _tucked;
+
+        private void Tuck()
+        {
+            var cam = Camera.main;
+            if (cam == null || Session == null) return;
+            var frame = ScreenFrame.Of(cam);
+            var area = FreeArea(frame);
+            Vector2 lo = frame.ToPx(new Vector2((float)area.L, (float)area.Bottom)), hi = frame.ToPx(new Vector2((float)area.Right, (float)area.T));
+            var screen = Rect.MinMaxRect(lo.x, lo.y, hi.x, hi.y);
+            _tuckNow.Clear();
+            foreach (var m in Session.SpawnedMarkers)
+            {
+                if (m == null || !m.isActiveAndEnabled || string.IsNullOrEmpty(m.PoiId) || !_groups.TryGetValue(m.PoiId, out var g)) continue;
+                var symbol = m.SymbolCentreWorld + (m.UndisplacedWorldPosition - m.transform.position);
+                Vector3 at = cam.WorldToScreenPoint(symbol);
+                if (at.z <= 0f) continue;
+                var p = (Vector2)at;
+                float r = Vector2.Distance(p, cam.WorldToScreenPoint(symbol + cam.transform.right * (m.SymbolDiameterWorld / 2f)));
+                bool was = _tucked.Contains(m.PoiId);
+                foreach (var piece in g.Pieces)
+                {
+                    var q = piece != null && !piece.Returning ? piece.SeenQuad : null;
+                    if (q == null || q.Count != 4) continue;
+                    for (int i = 0; i < 4; i++) _tuckQuad[i] = frame.ToPx(q[i]);
+                    if (!WorldStackRule.Covered(_tuckQuad, p, r, was)) continue;
+                    if (!was) _before[m.PoiId] = m.Keep();
+                    m.ApplyMarkerOffset(cam, WorldStackRule.Tuck(BoxOf(_tuckQuad), p, r, screen, WorldStackRule.BarEdge(piece.SeenRect, piece.BarRect)));
+                    m.SetLabelVisible(false);
+                    _tuckNow.Add(m.PoiId);
+                    break;
+                }
+            }
+            foreach (var id in _tucked)
+                if (!_tuckNow.Contains(id)) Free(id);
+            (_tucked, _tuckNow) = (_tuckNow, _tucked);
+        }
+
+        private void Untuck()
+        {
+            foreach (var id in _tucked) Free(id);
+            _tucked.Clear();
+        }
+
+        private void Free(string id)
+        {
+            if (Session == null) return;
+            if (!_before.Remove(id, out var kept)) return;
+            foreach (var m in Session.SpawnedMarkers)
+                if (m != null && m.PoiId == id) m.Restore(kept);
+        }
+
+        private static Rect BoxOf(Vector2[] q)
+        {
+            float x0 = Mathf.Min(Mathf.Min(q[0].x, q[1].x), Mathf.Min(q[2].x, q[3].x)), x1 = Mathf.Max(Mathf.Max(q[0].x, q[1].x), Mathf.Max(q[2].x, q[3].x));
+            float y0 = Mathf.Min(Mathf.Min(q[0].y, q[1].y), Mathf.Min(q[2].y, q[3].y)), y1 = Mathf.Max(Mathf.Max(q[0].y, q[1].y), Mathf.Max(q[2].y, q[3].y));
+            return Rect.MinMaxRect(x0, y0, x1, y1);
+        }
+
         private LookAwayStatus _look = new();
 
         public bool Lowered => _look.State == LookState.Lowered;
@@ -79,6 +159,7 @@ namespace TileStories.Wall
             foreach (var g in new List<PlaceWorldGroup>(_groups.Values)) g.Tick();
             _chosen?.Tick();
             _azu?.Tick();
+            Tuck();
         }
 
         private void OnDisable()
@@ -97,6 +178,7 @@ namespace TileStories.Wall
 
         public void LeaveTheWall()
         {
+            Untuck();
             foreach (var g in _groups.Values) g.Leave();
             _holds = 0;
             _visit++;

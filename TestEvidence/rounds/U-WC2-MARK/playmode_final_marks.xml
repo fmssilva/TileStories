@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="13" result="Passed" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:26:25Z" duration="36.2656183">
+  <test-suite type="TestSuite" id="3346" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1992" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:26:25Z" duration="36.265618" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="1958" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:26:25Z" duration="36.196343" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24360" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3341" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="1958" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:26:25Z" duration="36.170585" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3342" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="1958" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:26:25Z" duration="36.156438" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="3109" name="MarkerOverlapResolverTests" fullname="TileStories.Tests.MarkerOverlapResolverTests" classname="TileStories.Tests.MarkerOverlapResolverTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:25:49Z" duration="0.168776" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <test-case id="3117" name="ATuckedMarker_MovesWithItsWall_AndComesBackToItsTruePoint" fullname="TileStories.Tests.MarkerOverlapResolverTests.ATuckedMarker_MovesWithItsWall_AndComesBackToItsTruePoint" methodname="ATuckedMarker_MovesWithItsWall_AndComesBackToItsTruePoint" classname="TileStories.Tests.MarkerOverlapResolverTests" runstate="Runnable" seed="1342130966" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:25:49Z" duration="0.015260" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3115" name="Covered_InsideEnters_ARadiusOutsideHolds_FartherLeaves" fullname="TileStories.Tests.MarkerOverlapResolverTests.Covered_InsideEnters_ARadiusOutsideHolds_FartherLeaves" methodname="Covered_InsideEnters_ARadiusOutsideHolds_FartherLeaves" classname="TileStories.Tests.MarkerOverlapResolverTests" runstate="Runnable" seed="899065868" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:25:49Z" duration="0.001497" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3110" name="MarkerBillboard_CameraMoved_MarkerRotationMatchesCamera" fullname="TileStories.Tests.MarkerOverlapResolverTests.MarkerBillboard_CameraMoved_MarkerRotationMatchesCamera" methodname="MarkerBillboard_CameraMoved_MarkerRotationMatchesCamera" classname="TileStories.Tests.MarkerOverlapResolverTests" runstate="Runnable" seed="2008964067" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:25:49Z" duration="0.039465" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3111" name="MarkerBillboard_HasNoUpdateMethod_OnlyLateUpdate" fullname="TileStories.Tests.MarkerOverlapResolverTests.MarkerBillboard_HasNoUpdateMethod_OnlyLateUpdate" methodname="MarkerBillboard_HasNoUpdateMethod_OnlyLateUpdate" classname="TileStories.Tests.MarkerOverlapResolverTests" runstate="Runnable" seed="2130077692" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:25:49Z" duration="0.000607" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3116" name="RealRenderers_TheMarkerUnderTheLaidPiece_UnderTheFloatingOne_UnderTheArrows" fullname="TileStories.Tests.MarkerOverlapResolverTests.RealRenderers_TheMarkerUnderTheLaidPiece_UnderTheFloatingOne_UnderTheArrows" methodname="RealRenderers_TheMarkerUnderTheLaidPiece_UnderTheFloatingOne_UnderTheArrows" classname="TileStories.Tests.MarkerOverlapResolverTests" runstate="Runnable" seed="292066868" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:25:49Z" duration="0.072763" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3118" name="ThePrefabs_DrawTheirMarks_AtTheMarksBand" fullname="TileStories.Tests.MarkerOverlapResolverTests.ThePrefabs_DrawTheirMarks_AtTheMarksBand" methodname="ThePrefabs_DrawTheirMarks_AtTheMarksBand" classname="TileStories.Tests.MarkerOverlapResolverTests" runstate="Runnable" seed="488781250" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:25:49Z" duration="0.011048" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3113" name="TheRanks_ByOrder_TheHeldOneLast_EachBandApart" fullname="TileStories.Tests.MarkerOverlapResolverTests.TheRanks_ByOrder_TheHeldOneLast_EachBandApart" methodname="TheRanks_ByOrder_TheHeldOneLast_EachBandApart" classname="TileStories.Tests.MarkerOverlapResolverTests" runstate="Runnable" seed="440282725" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:25:49Z" duration="0.000984" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3112" name="TheStack_WallMarks_UnderLaid_UnderFloating_UnderThePanel_UnderTheControls_AtEveryRank" fullname="TileStories.Tests.MarkerOverlapResolverTests.TheStack_WallMarks_UnderLaid_UnderFloating_UnderThePanel_UnderTheControls_AtEveryRank" methodname="TheStack_WallMarks_UnderLaid_UnderFloating_UnderThePanel_UnderTheControls_AtEveryRank" classname="TileStories.Tests.MarkerOverlapResolverTests" runstate="Runnable" seed="711363464" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:25:49Z" duration="0.000523" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3114" name="Tuck_APointInsideItsPiece_GoesToTheNearestEdge_HalfShowing_NeverTheBarEdge" fullname="TileStories.Tests.MarkerOverlapResolverTests.Tuck_APointInsideItsPiece_GoesToTheNearestEdge_HalfShowing_NeverTheBarEdge" methodname="Tuck_APointInsideItsPiece_GoesToTheNearestEdge_HalfShowing_NeverTheBarEdge" classname="TileStories.Tests.MarkerOverlapResolverTests" runstate="Runnable" seed="635041490" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:25:49Z" duration="0.002300" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3125" name="MarkerUnderPieceSceneTests" fullname="TileStories.Tests.MarkerUnderPieceSceneTests" classname="TileStories.Tests.MarkerUnderPieceSceneTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-24 09:25:49Z" end-time="2026-12-24 09:26:25Z" duration="35.982839" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 426ms.
+]]></output>
+            <test-case id="3127" name="APieceOverAnotherPlaceAndACluster_TakesTheirTaps_TheyAreNotTucked" fullname="TileStories.Tests.MarkerUnderPieceSceneTests.APieceOverAnotherPlaceAndACluster_TakesTheirTaps_TheyAreNotTucked" methodname="APieceOverAnotherPlaceAndACluster_TakesTheirTaps_TheyAreNotTucked" classname="TileStories.Tests.MarkerUnderPieceSceneTests" runstate="Runnable" seed="1211468147" result="Passed" start-time="2026-12-24 09:25:53Z" end-time="2026-12-24 09:25:55Z" duration="1.923314" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3126" name="ASnappedPiece_TakesTheTapOverItsMedallion_TheTabOpensThePlace_ThePieceGoneTheMarkerIsBack" fullname="TileStories.Tests.MarkerUnderPieceSceneTests.ASnappedPiece_TakesTheTapOverItsMedallion_TheTabOpensThePlace_ThePieceGoneTheMarkerIsBack" methodname="ASnappedPiece_TakesTheTapOverItsMedallion_TheTabOpensThePlace_ThePieceGoneTheMarkerIsBack" classname="TileStories.Tests.MarkerUnderPieceSceneTests" runstate="Runnable" seed="838152879" result="Passed" start-time="2026-12-24 09:25:55Z" end-time="2026-12-24 09:25:59Z" duration="3.983017" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3128" name="InAR_LaidOverTheMarks_AwayItFloats_ItsMedallionFreed" fullname="TileStories.Tests.MarkerUnderPieceSceneTests.InAR_LaidOverTheMarks_AwayItFloats_ItsMedallionFreed" methodname="InAR_LaidOverTheMarks_AwayItFloats_ItsMedallionFreed" classname="TileStories.Tests.MarkerUnderPieceSceneTests" runstate="Runnable" seed="716822325" result="Passed" start-time="2026-12-24 09:25:59Z" end-time="2026-12-24 09:26:01Z" duration="1.723711" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3129" name="Prints_Snapped_ThreeFloating_FollowAway_FourLooks_AndTheFlatWall" fullname="TileStories.Tests.MarkerUnderPieceSceneTests.Prints_Snapped_ThreeFloating_FollowAway_FourLooks_AndTheFlatWall" methodname="Prints_Snapped_ThreeFloating_FollowAway_FourLooks_AndTheFlatWall" classname="TileStories.Tests.MarkerUnderPieceSceneTests" runstate="Explicit" seed="403802517" result="Passed" start-time="2026-12-24 09:26:01Z" end-time="2026-12-24 09:26:25Z" duration="24.683111" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="print walk" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[Card] default media key not found: azulejo_detail
+[Card] default media key not found: azulejo_detail
+[Card] default media key not found: azulejo_detail
+[Card] default media key not found: azulejo_detail
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 1 times: SearchSceneFixture's ready wait: 9 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

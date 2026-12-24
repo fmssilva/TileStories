@@ -258,7 +258,9 @@ namespace TileStories.Tests
             yield return Frames(3);
             Assert.IsTrue(p.Controls.ResetShown, "changed: Reset shows");
             Assert.IsTrue(p.Controls.HaloShown == false, "let go: no held halo");
-            yield return new WaitForSecondsRealtime((float)p.Limits.HideS + 0.3f);
+            float hideFrom = Time.realtimeSinceStartup;
+            while (p.Controls.Shown && Time.realtimeSinceStartup - hideFrom < (float)p.Limits.HideS + 0.6f) yield return null;
+            Assert.Greater(Time.realtimeSinceStartup - hideFrom, (float)p.Limits.HideS - 0.5f, "not before the hold ends");
             Assert.IsFalse(p.Controls.Shown, "the controls hide after the hold");
             Assert.IsTrue(p.Controls.ResetShown, "Reset stays while it differs");
             var reset = p.Controls.Reset.worldBound;

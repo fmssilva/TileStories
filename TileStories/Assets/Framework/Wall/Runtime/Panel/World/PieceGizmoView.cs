@@ -1,5 +1,5 @@
 // Move arrows: three pairs of 3D arrows on the wall's axes.
-// §19 R3: x along the wall red, y up green, z (toward the visitor / into the wall) blue: the kit's LineRule.AxisX/Y/Z at --ts-cmp-gizmo-alpha, laid over the piece at its seat, 1.6 touch targets long with a head a touch target thick whatever the distance (placeholder ratios, U-WC2-7); the head-on lean is held for a drag; its transform follows the seat and the wall, its mesh rebuilds only when the size, the look, the lean or the alpha change; seen head-on the z pair leans on the mockup's diagonal (PieceTransformRule.ArrowScreenDir); no z on the flat wall. One mesh, one draw call, drawn over the wall and the piece (a control, not a thing in the room: UI/Default, always in the build, ZTest Always); opens with one pulse, closes with a fade (none under Reduce motion).
+// §19 R3: x along the wall red, y up green, z (toward the visitor / into the wall) blue: the kit's LineRule.AxisX/Y/Z at --ts-cmp-gizmo-alpha, laid over the piece at its seat, 1.6 touch targets long with a head a touch target thick whatever the distance (placeholder ratios, U-WC2-7); the head-on lean is held for a drag; its transform follows the seat and the wall, its mesh rebuilds only when the size, the look, the lean or the alpha change; seen head-on the z pair leans on the mockup's diagonal (PieceTransformRule.ArrowScreenDir); no z on the flat wall. One mesh, one draw call, drawn over the wall and the piece (a control, not a thing in the room: UI/Default, always in the build, ZTest Always, at WorldStackRule.Controls); opens with one pulse, closes with a fade (none under Reduce motion).
 // WorldPiece drives it each frame (Show) and asks Hit for PieceGestures' first finger; Drag maps a finger to its axis. 3D only, no screen document.
 using System.Collections.Generic;
 using UnityEngine;
@@ -48,7 +48,7 @@ namespace TileStories.Wall
             _go.AddComponent<MeshFilter>().sharedMesh = _mesh;
             var r = _go.AddComponent<MeshRenderer>();
             r.sharedMaterial = _material != null ? _material : _material = OnTop();
-            r.sortingOrder = 1;
+            r.sortingOrder = WorldStackRule.Controls;
             _go.SetActive(false);
         }
 

@@ -1,21 +1,16 @@
+// One world line, anchor to panel: a core over a halo.
+// The world's one line (WP-45/47/59; the Lab's wpLineSvg / wpLineWidth): anchor centre to panel centre along WorldLineRule's points (straight, soft S, coil), at WorldStackRule's Lines band, under the marks and the panel (seen only between them); width = the Line class's (cm on the wall, its min px, at most ScreenScale.LineMaxPx; the halo HaloPt more each side), tones --ts-ontap-line over --ts-ontap-halo.
+// Two LineRenderers facing the camera. DrawIn grows the drawn share from the anchor (OT-39); Width is the core as last drawn; Draw takes two points or a polyline (the anchor first).
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace TileStories.Wall
 {
-    // One line in the world: from an anchor on the wall to a piece standing off it, a core over a halo, drawn behind the piece.
-    // The world's one line (WP-45, WP-47, WP-59; the Lab's wall-panel.js wpLineSvg / wpLineWidth; plan WC: WorldLineView): from the
-    // anchor's centre to the panel's centre along WorldLineRule's points (straight, a soft S, a coil), drawn behind the marker and the
-    // panel (sorting orders below theirs: it is seen only between them; no ring on the marker, no route round the model); its width is the
-    // Line class's (cm on the real wall, at least its min px, at most ScreenScale.LineMaxPx), its tones the style's (--ts-ontap-line over
-    // --ts-ontap-halo: one of the two always holds on the wall). Two LineRenderers facing the camera.
     public sealed class WorldLineView : MonoBehaviour
     {
-        // The halo's extra width round the core (pt each side)
         public const float HaloPt = (float)OnTapDecl.HaloPt;
-        // Under everything else on the wall (the markers, the regions, a model and the panel draw at 0 and above)
-        public const int HaloOrder = -20;
-        public const int CoreOrder = -19;
+        public const int HaloOrder = WorldStackRule.LineHalo;
+        public const int CoreOrder = WorldStackRule.LineCore;
 
         private LineRenderer _core;
         private LineRenderer _halo;
@@ -29,15 +24,12 @@ namespace TileStories.Wall
         public Vector3 To => _core != null && _core.positionCount > 0 ? _core.GetPosition(_core.positionCount - 1) : default;
         public int Count => _core != null ? _core.positionCount : 0;
         public Vector3 At(int i) => _core.GetPosition(i);
-        // The core's width (m) as last drawn
         public float WidthM => _core != null ? _core.startWidth : 0f;
 
-        // OT-39: the share of the line drawn from its anchor (the marker); DrawIn grows it from 0 to 1, Draw shows only that share
         public float Drawn { get; private set; } = 1f;
         private float _drawFrom = -1f, _drawS;
         private readonly List<Vector3> _part = new();
 
-        // Draw the line in from its anchor over `seconds` (0 or less: whole at once)
         public void DrawIn(float seconds)
         {
             _drawS = seconds;
@@ -52,7 +44,6 @@ namespace TileStories.Wall
             if (Drawn >= 1f) _drawFrom = -1f;
         }
 
-        // The first `share` of `points` along its length (the anchor first) into `into`: whole points, then the cut one
         public static void Part(IReadOnlyList<Vector3> points, float share, List<Vector3> into)
         {
             into.Clear();
@@ -104,10 +95,8 @@ namespace TileStories.Wall
             return lr;
         }
 
-        // Draw from `a` to `b`, the core `widthM` wide and the halo HaloPt more each side (`mPerPt`: metres per point at the line)
         public void Draw(Vector3 a, Vector3 b, float widthM, float mPerPt) => Draw(new[] { a, b }, widthM, mPerPt);
 
-        // Draw along `points` (the anchor first, the body's centre last)
         public void Draw(IReadOnlyList<Vector3> points, float widthM, float mPerPt)
         {
             if (points == null || points.Count < 2) { Hide(); return; }
