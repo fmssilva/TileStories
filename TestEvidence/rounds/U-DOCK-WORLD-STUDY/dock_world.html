@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>U-DOCK-WORLD-STUDY · A galeria no mundo e a barra de topo com filtros</title>
+<style>
+  :root{--gold:#C9A24A;--ink:#1d1a16;--ink2:#5d564c;--line:#d9d1c3}
+  *{box-sizing:border-box} body{margin:0;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#efe9de}
+  main{max-width:1320px;margin:0 auto;padding:24px 32px 80px}
+  h1{font:600 26px/1.2 Georgia,serif;margin:8px 0 4px} h2{font:600 20px/1.25 Georgia,serif;margin:34px 0 8px;border-top:1px solid var(--line);padding-top:16px}
+  h3{font:600 15px/1.3 "Segoe UI",sans-serif;margin:16px 0 6px} .sub{color:var(--ink2);margin:0 0 12px}
+  ul{margin:6px 0 10px 18px;padding:0} li{margin:2px 0}
+  .rec{display:inline-block;background:var(--gold);color:#fff;font:700 10px/1 sans-serif;letter-spacing:.08em;padding:4px 7px;border-radius:3px;vertical-align:middle;margin-left:6px}
+  .row{display:flex;gap:10px;flex-wrap:wrap} figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+  figure img{display:block;width:230px;border-radius:6px} figcaption{font-size:12px;color:var(--ink2);margin-top:6px;max-width:230px}
+  .tree{font:12px/1.5 Consolas,monospace;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px;white-space:pre;overflow:auto}
+  .new{color:#2f8a4f;font-weight:600}.chg{color:#c46a12;font-weight:600}.del{color:#a33;text-decoration:line-through}
+  table{border-collapse:collapse;background:#fff} td,th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body><main>
+<h1>A galeria no mundo (doca): onde vivem os filtros</h1>
+<p class="sub">Decide uma coisa: a linha e o painel de filtros da doca passam a ser o <code>TsTopBar.Filters</code>, e em que sítio. ~4 min.</p>
+
+<h2>Galeria no mundo · Versão recomendada (C)</h2>
+<ul>
+  <li><b>Hoje a pesquisa já não está lá:</b> com a galeria no mundo o cartão vai a Full, a pesquisa sai do caminho e em cima fica a cabeça do cartão (✕ · título · Ecrã‖Parede · ⌄).</li>
+  <li><b>C:</b> a cabeça da doca é o mesmo <code>TsTopBar</code> (forma InPanel, sem título) com <code>Filters</code>. Fechada fica igual a hoje.</li>
+  <li>Abertos, os filtros ficam presos na cabeça da doca, debaixo da linha A, e a doca sobe. Ficam junto ao polegar e ao botão que os abriu.</li>
+  <li>A câmara fica livre numa só faixa: 321 pt fechada e 177 pt aberta.</li>
+</ul>
+<div class="row">
+  <figure><img src="c_closed_pl.jpg"><figcaption><b>Opção C · fechado</b> (= hoje) <span class="rec">RECOMENDADO</span></figcaption></figure>
+  <figure><img src="c_open_pl.jpg"><figcaption><b>Opção C · filtros abertos</b> <span class="rec">RECOMENDADO</span></figcaption></figure>
+  <figure><img src="c_open_pd.jpg"><figcaption>Opção C · aberto · Premium escuro</figcaption></figure>
+  <figure><img src="c_open_yl.jpg"><figcaption>Opção C · aberto · Playful claro</figcaption></figure>
+  <figure><img src="c_open_yd.jpg"><figcaption>Opção C · aberto · Playful escuro</figcaption></figure>
+</div>
+
+<h2>Galeria no mundo · Hoje no Unity</h2>
+<ul>
+  <li>Doca = <code>TsSheet</code> dock (<code>AppMediaHost.MediaGalleryMount.Put</code>). Cabeça = a sua própria <code>__row</code> (<code>DockHeadRule</code>): «Grid ‖ Timeline» + «All · N ⚙». Na doca baixa a linha é «N media · ● N on the wall ⚙».</li>
+  <li>Filtros abertos: o <code>TsFilterPanel</code> entra <b>na rolagem</b> da doca e rola com a grelha (<code>MediaGalleryPage.Seat</code>).</li>
+  <li>Item no mundo: <b>ainda não existe</b>. A página do item é só de ecrã; o disco «On the wall» aparece mas não tem ação. Chega na U-MD10.</li>
+</ul>
+<div class="row">
+  <figure><img src="../../../proj_guides/domains/media/unity/md-04.jpg" style="width:700px"><figcaption style="max-width:700px">Unity hoje · doca alta, 4 looks (media/unity/md-04.jpg)</figcaption></figure>
+  <figure><img src="t_open_pl.jpg"><figcaption>Hoje · filtros abertos, refeito a partir do código (o painel na rolagem)</figcaption></figure>
+</div>
+
+<h2>Galeria no mundo · Opções também analisadas</h2>
+<h3>Opção C (recomendada) · TsTopBar com Filters dentro da doca</h3><p>Prints acima.</p>
+<h3>Opção A · a doca fica com a sua linha; o painel aberto sobe para a barra de topo</h3>
+<div class="row">
+  <figure><img src="a_closed_pl.jpg"><figcaption>Opção A · fechado</figcaption></figure>
+  <figure><img src="a_open_pl.jpg"><figcaption>Opção A · aberto (106 pt de câmara)</figcaption></figure>
+</div>
+<p>Porque não: toca-se em baixo e o painel abre em cima; a parede fica tapada dos dois lados.</p>
+<h3>Opção B · a barra de topo cheia por cima da câmara; a doca só com a grelha</h3>
+<div class="row">
+  <figure><img src="b_closed_pl.jpg"><figcaption>Opção B · fechado (266 pt)</figcaption></figure>
+  <figure><img src="b_open_pl.jpg"><figcaption>Opção B · aberto (52 pt)</figcaption></figure>
+</div>
+<p>Porque não: tapa a câmara mesmo fechada, fica longe do polegar e a doca perde a sua cabeça.</p>
+
+<h2>Galeria no mundo · Decisões a confirmar</h2>
+<ul>
+  <li>A linha de filtros da doca passa a ser <code>TsTopBar.Filters</code> → <b>Recomendado: sim, dentro da doca (C)</b>: um só dono do aspeto da faixa.</li>
+  <li>Painel aberto: preso ou na rolagem → <b>Recomendado: preso</b>, igual ao ecrã.</li>
+  <li>A doca sobe ao abrir → <b>Recomendado: sim, até Half</b>, e volta à altura anterior ao fechar.</li>
+  <li>Linha A na doca → <b>Recomendado: só com o painel aberto</b>.</li>
+  <li>Título em cima ou na doca → <b>Recomendado: em cima</b> (✕ ⌄ Ecrã‖Parede onde sempre estão).</li>
+  <li>Faixa opaca vazia da cabeça do cartão no mundo → <b>Recomendado: corrigir na U-CL-CARD-2</b>.</li>
+  <li>A fita (doca baixa) usa a mesma faixa → <b>Recomendado: sim</b>.</li>
+  <li>A doca do item no mundo (U-MD10) usa a mesma cabeça para os controlos → <b>Recomendado: sim</b>.</li>
+</ul>
+
+<h1>Maqueta final integrada</h1>
+<p><img src="dock_world.jpg" style="width:100%;max-width:1200px;border-radius:8px"></p>
+
+<h1>No Editor</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul><li>Nada novo para editar: 0 linhas novas. Só mudam os textos de 2 linhas «read only» de 1.2.6.</li><li>Os painéis de filtros (1.2.5) servem o ecrã e a doca.</li></ul>
+<h2>Estrutura recomendada da tab</h2>
+<div class="tree">1 App
+ ▸ 1.1 Profiles
+ ▾ 1.2 Styles
+   ▸ 1.2.1 Base · ▸ 1.2.2 Level 1 · Surfaces · ▸ 1.2.3 Level 2 · Lines and light · ▸ 1.2.4 Level 3 · Elements
+   ▾ 1.2.5 Level 4 · Components
+       Filters panel, body · Filters panel, inner box   (servem o ecrã e a doca)
+   ▾ 1.2.6 Level 5 · Pages and templates
+       <span class="chg">Sheet page (read only)</span>          «in the world the row is the dock's Top bar with Filters»
+       <span class="chg">Sheet › Free height (read only)</span> «its head: the Top bar (InPanel) with Filters; the panel opens in it»
+   ▸ 1.2.7 · ▸ 1.2.8 · ▸ 1.2.9 Media kit (› Breakpoints sem mudança)
+4 Detail Card ▸ 4.3 › Dock height by family (sem mudança)</div>
+
+<h1>Na estrutura do código</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul>
+  <li><code>TsSheet</code> (dock) deixa as suas camadas <code>_row/_filters/_controls/_gap</code> e liga <code>Top.Filters(row)</code>. <code>DockHeadRule</code> continua a decidir o conteúdo.</li>
+  <li><code>MediaGalleryPage.Seat</code>: o painel aberto vai sempre para a faixa da barra (no ecrã, a da página; no mundo, a da doca). Um só caminho.</li>
+  <li><code>PageView.SetPlace(World)</code> faz o mesmo. Guarda nova no <code>kit_lint</code>: nenhuma página usa <code>TsSheet.FilterRow/HeadRow</code>.</li>
+</ul>
+<h2>Estrutura de pastas</h2>
+<div class="tree">TileStories/Assets/Framework/
+ ▸ Album · Card · DevTools · Feedback · Find · Games · Geo · Guide · PoiEditor · Routes · SharedPlay · Stories · TestKit · Wall · WallTime
+ ▾ AppShell/Runtime/   AppMediaHost.cs (MediaGalleryMount.Put: sem mudança)
+ ▾ Media/Runtime/Page/
+     <span class="chg">MediaGalleryPage.cs</span>   (Seat: o painel na faixa da barra também na doca)
+     GalleryFilterBar.cs · MediaItemPage.cs · …
+ ▾ Services/Runtime/Ui/
+   ▾ Components/Surfaces/
+       <span class="chg">TsSheet.cs</span>           (dock: a cabeça = Top + Filters; <span class="del">_row/_filters/_controls/_gap</span>)
+       DockHeadRule.cs · DockHeightRule.cs · SheetMotion.cs
+   ▾ Components/Page/
+       <span class="chg">TsTopBar.cs</span>          (Filters na forma InPanel: sem banda própria)
+   ▾ Screens/
+       <span class="chg">PageView.cs</span>          (SetPlace(World): HeadRow → Dock.Top.Filters)</div>
+
+<h1>Nos dados</h1>
+<h2>O que muda e detalhes importantes</h2>
+<ul><li>Nada novo: <code>card.json › dock.height_cm</code>, <code>app/media.json › gallery.world_breaks</code>, o filtro em <code>MediaLineState.Filter</code>; a pinça do visitante em <code>MediaSettings.PinnedColumns</code>.</li></ul>
+
+<h1>O que construir (Lab) · Caminho Unity</h1>
+<ul>
+  <li>Lab: nada (a doca no Lab é anterior). Unity: ronda de kit S/M (U-KIT-DOCKHEAD) antes da U-CL-CARD-2. Prova: <code>TsSheetDockTests</code>, <code>DockSheetSceneTests</code>, <code>DockHeadRuleTests</code>, <code>MediaGallerySceneTests.Prints_Dock</code> nos 4 looks, fechado e aberto.</li>
+  <li><b>Depois de aprovado, atualizar</b> <code>EDITOR_INDEX.md</code> + <code>EditorIndex.json</code> (as 2 linhas de 1.2.6), <code>PROTOTYPE_STRUCTURE.md</code> e a estrutura Unity no <code>_6.0_Unity_Implementation_Plan.md</code>.</li>
+</ul>
+</main></body></html>
