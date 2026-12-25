@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>U-KIT-HELPERS-5 · the Helpers sheet faults, fixed at their owners</title>
+<style>
+body{font:15px/1.45 system-ui,sans-serif;margin:24px auto;max-width:1560px;color:#1d1d1d;background:#f4f1ec}
+h1{font-size:24px}h2{font-size:19px;margin-top:36px;border-top:1px solid #ccc;padding-top:14px}
+img{max-width:100%;border:1px solid #bbb;background:#fff}
+.q{background:#fff;border-left:4px solid #b88a2c;padding:8px 14px;margin:10px 0}
+.f{background:#fff;border-left:4px solid #a33;padding:8px 14px;margin:10px 0}
+.ok{background:#fff;border-left:4px solid #3a7;padding:8px 14px;margin:10px 0}
+td,th{border:1px solid #ccc;padding:4px 8px;text-align:left}table{border-collapse:collapse;background:#fff}
+</style></head><body>
+<h1>U-KIT-HELPERS-5 · the Helpers sheet again, with the faults fixed at their kit owners</h1>
+<p>Every image is a real Unity print, nothing staged. Phone portrait 390x844, 4 looks (Premium/Playful, light/dark). Fixtures:</p>
+<ul>
+<li><code>HelpersShowPrintsSceneTests</code>: the Panorama wall, the world container.</li>
+<li><code>HelpersPrintsSceneTests.Prints_BothWalls_FourLooks</code>: the 1.2.5 demo page.</li>
+<li><code>ComponentsEditorNodeTests.Prints_TheHelpersGroup_WithItsWrappedHelpLine</code>: the Editor.</li>
+</ul>
+<p>Raw prints are in <code>raw/</code>. The look reference is the decided mockup: <b>H1</b> (a gold lit strip on the camera-area edge with saturated chevrons) and <b>H13</b> (solid deep-gold corners over a dark under-line).
+The client prints frame the wall so it fills the camera area (fault f). Choice prints change values <b>only in memory, for the print</b>: the edge light's peak, form and colour, a gold fill on Next, the show-frame tokens and the wall stroke. Nothing is saved.</p>
+
+<h2>1 · The kit: 1.2.5 Helpers in the Editor and its demo page</h2>
+<img src="editor.jpg">
+<div class="ok">Fixed (e): the 1.2.5 node's help line wraps under its title inside the window. It is no longer cut. Owner: the Editor outline node line, using the outline's one sub-line style. Test: <code>TheNodesHelpLine_TooLongForItsLine_WrapsUnderIt_InsideTheWindow</code>.</div>
+<img src="b1_kit_page.jpg">
+<p>Look at: the demo page with the new run and light. The chevrons are 5 pt and full gold. The edge light is one soft gold strip on the run.</p>
+
+<h2>2 · Applied in a client (the world container, Panorama wall, framed)</h2>
+<img src="b2_world_a.jpg">
+<div class="ok">Fixed (a, f): the edge light is centred on the chevron run, which is glued to the camera-area edge. The light is the run's gold (<code>--ts-cmp-edge-glow-light</code> points to <code>--ts-wall-mark</code>). Its peak is .5, and it is a narrow strip, 36 pt deep and 110 pt long. Between pulses the run never fades below .85 (<code>--ts-cmp-helper-toward-low</code>, new). Measured: the run reads at ≥ 3:1 on the wall behind it at its faintest (4.87:1, <code>Toward_GlowCentredOnTheRun_TheRunLit_AtTheCameraEdge_UnderTheScreenUi</code>).</div>
+<img src="b2_world_b.jpg">
+<div class="ok">Fixed (b): the wall show frame has its own strokes: 5 pt gold, a 1.5 pt dark under-line and a 14 pt glow. Its breath never goes below .85 (<code>--ts-cmp-show-frame-wall-breath-low</code>), so the corners stay solid gold on the tiles. The screen frame is unchanged.</div>
+<div class="ok">Fixed (c): the goal rays are soft wedges that fade to clear (<code>SoftFill.Wedge</code>), at .4 by the panel. They now show over the wall. One goal is printed over the camera's dark surround (row «Goal over the camera's dark surround»): there they read as a strong sunburst. Check on a device over a real room.</div>
+<div class="f">Open (d): the minimap beacon is still not applied in a client. <code>HelperBeacon</code> has no client caller. This belongs to the Find/minimap client round. No code in this round.</div>
+
+<h2>3 · Choices in context (same frame, side by side)</h2>
+<img src="c1_edge_strength.jpg">
+<img src="c1_edge_zoom.jpg">
+<div class="q">Q1 · Edge light peak: 0.25 / 0.35 / 0.5 (now the default). <b>Recommendation: 0.5</b>. It reads as H1's lit strip in all 4 looks.</div>
+<div class="q">Q1b · Edge light colour: the run's gold (default, as in H1) vs the warm cream light (in memory, the column beside it). <b>Recommendation: the gold.</b> The cream reads as a pale haze.</div>
+<div class="q">Q1c · Form: Ellipse (default) vs Rim. The Rim's band now lies inside the area (<code>--ts-cmp-edge-rim-spread</code>), but it is still faint at today's rim width. <b>Recommendation: keep Ellipse.</b></div>
+<div class="q">Q2 · The diagonal figure run, kept as it is (block 2a). <b>Recommendation: your eye</b>. A straight arrow would become a <code>TsHelperFigure</code> option.</div>
+<img src="c4_next_button.jpg">
+<div class="q">Q4 · Goal Next: kit CTA (today) vs a filled gold pill. <b>Recommendation: keep the kit CTA.</b></div>
+<img src="c5_frame_strength.jpg">
+<div class="q">Q5 · Show-frame breath and glow on screen: .55/.14 (today) vs .70/.20. <b>Recommendation: keep .55/.14.</b> The wall has its own low now (.85).</div>
+<img src="c6_wall_stroke.jpg">
+<div class="q">Q6 · Wall show-frame stroke: 3 / 5 (default) / 7 pt (in memory). <b>Recommendation: 5.</b> Now that the breath holds .85, 5 pt reads as H13's solid corners.</div>
+
+<h2>4 · Settings: Reduce motion</h2>
+<img src="r_reduced.jpg">
+<p>Look at: under Reduce, Toward shows one still chevron with its still light. The figure stands with its still chevrons. Both show frames hold still with full corners. Full motion is shown beside each in <code>r_reduced_full.jpg</code>.</p>
+
+<table><tr><th>Fault</th><th>What</th><th>Owner</th><th>Now</th></tr>
+<tr><td>a</td><td>Toward glow below the run; pale run</td><td>EdgeIndicatorView + SoftFill + Helpers (toward-low) + edge tokens</td><td>fixed, ≥ 3:1 measured</td></tr>
+<tr><td>b</td><td>Wall show frame faint</td><td>WallHighlightView + ShowFrameRule.WallBreath + <code>--ts-cmp-show-frame-wall-*</code></td><td>fixed</td></tr>
+<tr><td>c</td><td>Goal rays heavy over the black</td><td>CelebrateEffect rays (SoftFill.Wedge, .4)</td><td>fixed; check on a device</td></tr>
+<tr><td>d</td><td>Minimap beacon not applied in a client</td><td>Find minimap client</td><td>open, later round</td></tr>
+<tr><td>e</td><td>1.2.5 help line cut</td><td>Editor outline node line</td><td>fixed</td></tr>
+<tr><td>f</td><td>Print framing (black under the wall)</td><td>HelpersShowPrintsSceneTests</td><td>fixed</td></tr>
+</table>
+<p>Not here: the Playful-light card title reads black on black. It is listed for U-KIT-DOCKHEAD (already on the BOARD).</p>
+</body></html>

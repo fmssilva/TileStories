@@ -10,7 +10,6 @@ namespace TileStories.Services
     public partial class TsGlint : VisualElement
     {
         public const string Block = "ts-glint";
-        private const int Segments = 28;
         private const float StrokeWidth = 3f;
 
         private GlintSpec _spec;
@@ -290,40 +289,11 @@ namespace TileStories.Services
         private static void Blob(MeshGenerationContext mgc, GlintBlob blob, Vector2 o, Color colour, float grow)
         {
             var stops = blob.Stops;
-            int rings = stops.Length / 2;
-            var verts = new Vertex[1 + (rings - 1) * Segments];
-            var idx = new System.Collections.Generic.List<ushort>();
-            float rad = blob.Angle * Mathf.Deg2Rad, cos = Mathf.Cos(rad), sin = Mathf.Sin(rad);
-            Vector2 centre = o + blob.Centre;
-            verts[0] = new Vertex { position = new Vector3(centre.x, centre.y, Vertex.nearZ), tint = Tint(colour, GlintRule.AlphaAt(blob, 0f)) };
-            for (int ring = 1; ring < rings; ring++)
-            {
-                float d = stops[ring * 2];
-                var c = Tint(colour, GlintRule.AlphaAt(blob, d));
-                for (int s = 0; s < Segments; s++)
-                {
-                    float a = s * Mathf.PI * 2f / Segments;
-                    float x = Mathf.Cos(a) * (blob.Rx * d + grow), y = Mathf.Sin(a) * (blob.Ry * d + grow);
-                    verts[1 + (ring - 1) * Segments + s] = new Vertex { position = new Vector3(centre.x + x * cos - y * sin, centre.y + x * sin + y * cos, Vertex.nearZ), tint = c };
-                }
-            }
-            for (int s = 0; s < Segments; s++)
-            {
-                int n = (s + 1) % Segments;
-                idx.Add(0); idx.Add((ushort)(1 + s)); idx.Add((ushort)(1 + n));
-                for (int ring = 2; ring < rings; ring++)
-                {
-                    int inner = 1 + (ring - 2) * Segments, outer = 1 + (ring - 1) * Segments;
-                    idx.Add((ushort)(inner + s)); idx.Add((ushort)(outer + s)); idx.Add((ushort)(outer + n));
-                    idx.Add((ushort)(inner + s)); idx.Add((ushort)(outer + n)); idx.Add((ushort)(inner + n));
-                }
-            }
-            var mesh = mgc.Allocate(verts.Length, idx.Count);
-            mesh.SetAllVertices(verts);
-            mesh.SetAllIndices(idx.ToArray());
+            var rings = new float[stops.Length / 2];
+            for (int ring = 1; ring < rings.Length; ring++) rings[ring] = stops[ring * 2];
+            SoftFill.Ellipse(mgc, o + blob.Centre, blob.Rx, blob.Ry, blob.Angle, colour, rings, d => GlintRule.AlphaAt(blob, d), grow);
         }
 
-        private static Color Tint(Color c, float alpha) => new(c.r, c.g, c.b, c.a * alpha);
 
         private void Stroke(MeshGenerationContext mgc, GlintStroke s, Vector2 o)
         {

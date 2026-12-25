@@ -112,9 +112,8 @@ namespace TileStories.Editor.Tests
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Edge/EdgeIndicatorView.cs"] = new()
             {
-                ["Bands"] = "shape: the glow's raster bands",
+                ["GlowRings"] = "shape: the edge light's falloff rings, centre to rim (one smooth mesh, SoftFill)",
                 ["ContrastMin"] = "a11y: the run's gold on its ink under-line, least contrast",
-                ["n"] = "shape: the edge light's tessellation steps",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Helpers/HelperBeacon.cs"] = new()
             {
@@ -319,11 +318,14 @@ namespace TileStories.Editor.Tests
             {
                 ["FirstLegAfterMs"] = "behaviour: the drift waits for the picture's first layout",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SoftFill.cs"] = new()
+            {
+                ["Segments"] = "shape: a soft ellipse's tessellation steps",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsGlint.cs"] = new()
             {
                 ["StateFade"] = "shape: the .slight line's gradient stops (transparent, 25 %, 50 %, 75 %, transparent; kit_types.html l.198; its colours are --ts-halo-state and --ts-glint-line; U-CL KIT-U2)",
                 ["ArcSteps"] = "shape: the disc arc's tessellation steps (U-CL KIT-U2)",
-                ["Segments"] = "shape: the glint blob's tessellation steps",
                 ["StrokeWidth"] = "shape: the V8 mock's hands() shine stroke (3 in its 32 pt box, scaled with it)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsHalo.cs"] = new()

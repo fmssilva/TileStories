@@ -412,6 +412,12 @@
     --ts-cmp-show-frame-point: 44px;
     /* U-KIT-HELPERS-4 (H13): the frame's faint gold glow, its width */
     --ts-cmp-show-frame-glow-width: 7px;
+    /* U-KIT-HELPERS-5: the show frame on the wall, its gold corners' stroke (the tiles need more than the screen's 3) */
+    --ts-cmp-show-frame-wall-stroke: 5px;
+    /* U-KIT-HELPERS-5: the show frame on the wall, the dark line under its corners */
+    --ts-cmp-show-frame-wall-under: 1.5px;
+    /* U-KIT-HELPERS-5: the show frame on the wall, its faint gold glow's width */
+    --ts-cmp-show-frame-wall-glow-width: 14px;
     /* U-KIT-HELPERS-4 (H13): the white light that runs the frame's edge once, its length */
     --ts-cmp-show-frame-run: 28px;
     /* U-CL K9b (AT-198): was ShowFrameRule's CloseDrawn */
@@ -491,15 +497,15 @@
     /* U-CL K9b (AT-198): was FullBalloonView's BandStroke */
     --ts-balloon-band-stroke: 1.6px;
     /* U-CL K9b (AT-198): was EdgeIndicatorView's GlowAlong */
-    --ts-edge-glow-along: 180px;
+    --ts-edge-glow-along: 110px;
     /* U-WC2-8b: the Angle glow ellipse's half-depth toward the target (~1 cm; across = --ts-edge-glow-along), §20e */
-    --ts-cmp-edge-glow-toward: 64px;
+    --ts-cmp-edge-glow-toward: 36px;
     /* U-KIT-HELPERS-1: the light run's chevron (H1) */
     --ts-cmp-helper-chevron: 22px;
     /* U-KIT-HELPERS-1: the gap between two chevrons of the run */
     --ts-cmp-helper-gap: 6px;
     /* U-KIT-HELPERS-1: the run's gold line; its ink under-line adds --ts-icon-stroke each side */
-    --ts-cmp-helper-stroke: 4px;
+    --ts-cmp-helper-stroke: 5px;
     /* U-KIT-HELPERS-1: the beacon's disc (H5) */
     --ts-cmp-helper-beacon: 12px;
     /* U-KIT-HELPERS-1: how far the beacon's rings spread past its disc */
@@ -1067,7 +1073,13 @@
     /* U-KIT-HELPERS-1: the edge light's low as it breathes with the run */
     --ts-cmp-helper-glow-low: 0.5;
     /* U-KIT-HELPERS-1: the edge light's peak at its centre (ellipse and rim), a soft lit edge (§20e/§20f) */
-    --ts-cmp-edge-glow-peak: 0.35;
+    --ts-cmp-edge-glow-peak: 0.5;
+    /* U-KIT-HELPERS-5: Toward's run never fades below this between pulses (the lit run of H1) */
+    --ts-cmp-helper-toward-low: 0.85;
+    /* U-KIT-HELPERS-5: the rim light's soft band, in rim widths, inside the area */
+    --ts-cmp-edge-rim-spread: 3.5;
+    /* U-KIT-HELPERS-5: the wall frame's corners at the low of their breath (H13: solid gold on the tiles) */
+    --ts-cmp-show-frame-wall-breath-low: 0.85;
     /* U-KIT-HELPERS-1: Playful's pop: a chevron's scale over 1 as it lights */
     --ts-cmp-helper-pop: 0.18;
     /* U-KIT-HELPERS-2: the pointer arrow length in the world (H3) */
@@ -1078,8 +1090,8 @@
     --ts-cmp-arrow-echo: 2;
     /* U-KIT-HELPERS-3: the route medal's side, a share of its host's shorter side */
     --ts-cmp-celebrate-medal: 0.32;
-    /* U-KIT-HELPERS-3: the slow rays behind a goal, their gold's alpha */
-    --ts-cmp-celebrate-rays: 0.16;
+    /* U-KIT-HELPERS-3: the slow rays behind a goal, their gold's alpha at the panel (U-KIT-HELPERS-5: soft, fading to clear) */
+    --ts-cmp-celebrate-rays: 0.4;
     /* U-KIT-HELPERS-3: a snap spark or star, a share of the piece's shorter side */
     --ts-cmp-celebrate-spark: 0.09;
     /* U-KIT-HELPERS-3: a goal spark or confetto, a share of the screen's shorter side */
@@ -1698,6 +1710,8 @@
     /* AT-221 (U-CL C5 p2): the CTA's line ink */
     --ts-line-cta-ink: var(--ts-line-ink);
     --ts-live-frost: rgba(253, 250, 243, 0.51);
+    /* U-KIT-HELPERS-5: the edge light's colour, the run's gold (H1: a gold lit strip; alpha from --ts-cmp-edge-glow-peak) */
+    --ts-cmp-edge-glow-light: var(--ts-wall-mark);
     --ts-live-glow: rgba(242, 181, 68, 0.4);
     --ts-talk-guide: rgba(238, 231, 218, 0.94);
     --ts-live-star: rgb(227, 161, 47);
@@ -1951,6 +1965,9 @@
     --ts-cmp-show-frame-under: 1px;
     --ts-cmp-show-frame-point: 44px;
     --ts-cmp-show-frame-glow-width: 7px;
+    --ts-cmp-show-frame-wall-stroke: 5px;
+    --ts-cmp-show-frame-wall-under: 1.5px;
+    --ts-cmp-show-frame-wall-glow-width: 14px;
     --ts-cmp-show-frame-run: 28px;
     --ts-cmp-show-frame-close: 32px;
     --ts-cmp-show-bar-width: 4px;
@@ -1990,11 +2007,11 @@
     --ts-balloon-halo: 2px;
     --ts-balloon-tail-stroke: 1.4px;
     --ts-balloon-band-stroke: 1.6px;
-    --ts-edge-glow-along: 180px;
-    --ts-cmp-edge-glow-toward: 64px;
+    --ts-edge-glow-along: 110px;
+    --ts-cmp-edge-glow-toward: 36px;
     --ts-cmp-helper-chevron: 22px;
     --ts-cmp-helper-gap: 6px;
-    --ts-cmp-helper-stroke: 4px;
+    --ts-cmp-helper-stroke: 5px;
     --ts-cmp-helper-beacon: 12px;
     --ts-cmp-helper-ripple: 14px;
     --ts-cmp-edge-rim-width: 2.6px;
@@ -2282,13 +2299,16 @@
     --ts-cmp-helper-rest: 0.14;
     --ts-cmp-helper-still: 0.42;
     --ts-cmp-helper-glow-low: 0.5;
-    --ts-cmp-edge-glow-peak: 0.35;
+    --ts-cmp-edge-glow-peak: 0.5;
+    --ts-cmp-helper-toward-low: 0.85;
+    --ts-cmp-edge-rim-spread: 3.5;
+    --ts-cmp-show-frame-wall-breath-low: 0.85;
     --ts-cmp-helper-pop: 0.18;
     --ts-cmp-arrow-cm: 12;
     --ts-cmp-arrow-lean: 30;
     --ts-cmp-arrow-echo: 2;
     --ts-cmp-celebrate-medal: 0.32;
-    --ts-cmp-celebrate-rays: 0.16;
+    --ts-cmp-celebrate-rays: 0.4;
     --ts-cmp-celebrate-spark: 0.09;
     --ts-cmp-celebrate-spark-goal: 0.035;
     --ts-cmp-celebrate-run: 2;
@@ -2682,6 +2702,7 @@
     --ts-period-lit-face: var(--ts-sheet-open);
     --ts-line-cta-ink: var(--ts-line-ink);
     --ts-live-frost: rgba(12, 11, 10, 0.875);
+    --ts-cmp-edge-glow-light: var(--ts-wall-mark);
     --ts-live-glow: rgba(242, 181, 68, 0.3);
     --ts-talk-guide: rgba(46, 44, 41, 0.92);
     --ts-live-star: rgb(255, 231, 174);

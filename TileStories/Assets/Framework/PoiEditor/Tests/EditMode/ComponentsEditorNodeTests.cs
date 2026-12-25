@@ -418,6 +418,40 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheNodesHelpLine_TooLongForItsLine_WrapsUnderIt_InsideTheWindow()
+        {
+            const string node = "app.design-system.ui-components";
+            OutlineFolds.SetNodeOpen("app.design-system", true);
+            yield return Open("glass");
+            yield return _window.Resize(900f);
+            yield return Repaint();
+            yield return Repaint();
+            string at = OutlineFolds.ProbePrefix + node;
+            Assert.IsTrue(_window.ScreenRects.TryGetValue(at + "#0", out var title), "1.2.5's fold line drawn");
+            Assert.IsTrue(_window.ScreenRects.TryGetValue(at + POIEditorToolWindow.SubProbe + "#0", out var sub), "its help line drawn");
+            float right = _window.RootScreen.x + _window.Width;
+            Assert.LessOrEqual(sub.xMax, right + 1f, "the help line inside the window: " + sub + " (window right " + right + ")");
+            Assert.GreaterOrEqual(sub.yMin, title.yMax - 1f, "too long for its line: under the title");
+            Assert.Greater(sub.height, EditorStyles.miniLabel.CalcSize(new GUIContent("x")).y * 1.5f, "wrapped onto more lines, never cut: " + sub.height);
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_TheHelpersGroup_WithItsWrappedHelpLine()
+        {
+            EditorPartContext.SetOpen(BarRows.Part, null, false);
+            EditorPartContext.SetOpen(MessageRows.Part, null, false);
+            OutlineFolds.SetNodeOpen("app.design-system", true);
+            OutlineFolds.SetNodeOpen("app.design-system.ui-components", true);
+            yield return Open("glass");
+            yield return Repaint();
+            yield return _window.ScrollTo(OutlineFolds.ProbePrefix + "app.design-system.ui-components#0");
+            yield return Repaint();
+            string to = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-KIT-HELPERS-5", "raw"));
+            System.IO.Directory.CreateDirectory(to);
+            _window.SavePrint(System.IO.Path.Combine(to, "editor.png"));
+        }
+
+        [UnityTest]
         public IEnumerator VisitorPosition_ShowsAsFigure_ReadOnly_ThePlayStepsEveryDemoState()
         {
             int walked = 0;

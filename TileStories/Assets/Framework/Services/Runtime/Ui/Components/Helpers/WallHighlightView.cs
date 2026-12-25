@@ -1,6 +1,6 @@
 // The show frame flush on the wall (H13): one flat line mesh.
-// The same ShowFrameRule as TsShowFrame, measured in points through target.PtPerM: the faint gold glow, the dark under-line, the gold corners, the entry's fly-in and one white run,
-// then the corners breathe; Reduced holds them still. Asked of Helpers.Show(Highlight) with World; the client gives the region's four Corners and seats it on the wall's Surface.
+// The same ShowFrameRule as TsShowFrame, measured in points through target.PtPerM, on the wall's own stroke tokens (--ts-cmp-show-frame-wall-*): the faint gold glow, the dark under-line, the gold corners, the entry's fly-in and one white run,
+// then the corners breathe, never below --ts-cmp-show-frame-wall-breath-low; Reduced holds them still. Asked of Helpers.Show(Highlight) with World; the client gives the region's four Corners and seats it on the wall's Surface.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -40,13 +40,13 @@ namespace TileStories.Services
             var gold = Colour(TsShowFrame.GoldToken, default);
             var under = Colour(TsShowFrame.UnderToken, default);
             var shine = Colour(TsShowFrame.RunToken, default);
-            float a = Phase.Alpha * Phase.Breath;
+            float a = Phase.Alpha * ShowFrameRule.WallBreath(Phase.Breath);
             Shapes.Begin();
             Shapes.Group(gold);
             Lines = 0;
-            for (int i = 0; i < 4; i++) Line(_drawn[i], _drawn[(i + 1) % 4], ShowFrameRule.GlowWidth, Faded(gold, ShowFrameRule.Glow * Phase.Alpha));
-            Corners(ShowFrameRule.Stroke + 2f * ShowFrameRule.Under, Faded(under, a));
-            Corners(ShowFrameRule.Stroke, Faded(gold, a));
+            for (int i = 0; i < 4; i++) Line(_drawn[i], _drawn[(i + 1) % 4], ShowFrameRule.WallGlowWidth, Faded(gold, ShowFrameRule.Glow * Phase.Alpha));
+            Corners(ShowFrameRule.WallStroke + 2f * ShowFrameRule.WallUnder, Faded(under, a));
+            Corners(ShowFrameRule.WallStroke, Faded(gold, a));
             if (Phase.Running) Run(Faded(shine, ShowFrameRule.RunAlpha(Phase.Run)));
             Shapes.Apply();
             Place(Vector3.zero, Quaternion.identity);
@@ -74,10 +74,10 @@ namespace TileStories.Services
             {
                 s += Vector2.Distance(_drawn[i], _drawn[(i + 1) % 4]);
                 if (s <= span.x || s >= span.y) continue;
-                Line(from, _drawn[(i + 1) % 4], ShowFrameRule.Stroke, colour);
+                Line(from, _drawn[(i + 1) % 4], ShowFrameRule.WallStroke, colour);
                 from = _drawn[(i + 1) % 4];
             }
-            Line(from, ShowFrameRule.Along(_drawn, span.y), ShowFrameRule.Stroke, colour);
+            Line(from, ShowFrameRule.Along(_drawn, span.y), ShowFrameRule.WallStroke, colour);
         }
 
         private Vector2 Toward(Vector2 a, Vector2 b)

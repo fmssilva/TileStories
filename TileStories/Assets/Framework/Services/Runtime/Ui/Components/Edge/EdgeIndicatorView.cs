@@ -1,6 +1,6 @@
 // The screen's edge a line leaves by, drawn for Helpers.
 // The light run (H1): RunLength gold chevrons with an ink under-line (RunInkToken: the over-picture ink, the wall behind does not change with the look's mode), no plate, a short streak, on one line with the gold phone disc (disc-path) at the true angle
-// (§20e; EdgeGuideRule picks the edge); the edge light (H2, --ts-cmp-edge-glow-peak): an ellipse on the run or the area's rim (§20f), for the phone and Toward alike (Area).
+// (§20e; EdgeGuideRule picks the edge); the edge light (H2, the run's gold --ts-cmp-edge-glow-light at --ts-cmp-edge-glow-peak): one soft mesh (SoftFill), an ellipse centred on the run or a band just inside the area's rim (§20f), for the phone and Toward alike (Area).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -12,7 +12,7 @@ namespace TileStories.Services
     [UxmlElement]
     public partial class EdgeIndicatorView : VisualElement
     {
-        public const string Block = "ts-edge-indicator", RunInkToken = "--ts-scrim-tint";
+        public const string Block = "ts-edge-indicator", RunInkToken = "--ts-scrim-tint", GlowLightToken = "--ts-cmp-edge-glow-light";
         public static float ChevronPt => KitTheme.Number("--ts-edge-chevron");
         public static float ChevronRoom => ChevronPt + KitTheme.Number("--ts-edge-chevron-room-gap");
         public static float AngleReach => ChevronPt * 1.4f * 2f + ChevronInset;
@@ -30,7 +30,6 @@ namespace TileStories.Services
         public static float GlowPeak => KitTheme.Number("--ts-cmp-edge-glow-peak");
         public static float RunStep => RunChevron * 0.5f + RunGap;
         private static float ChevronInset => KitTheme.Number("--ts-edge-chevron-inset");
-        private const int Bands = 7;
         public static float PlateR => ChevronPt * KitTheme.Number("--ts-edge-plate-share");
         public static float PlateRim => KitTheme.Number("--ts-edge-plate-rim");
         public const float ContrastMin = 3f;
@@ -526,103 +525,59 @@ namespace TileStories.Services
         }
 
         public Vector2 GlowCentre => ChevronAt;
+        public Color GlowColour { get; private set; }
+
+        private static readonly float[] GlowRings = { 0f, 0.15f, 0.3f, 0.45f, 0.6f, 0.75f, 0.9f, 1f };
+        public static float RimSpread => KitTheme.Number("--ts-cmp-edge-rim-spread");
+
+        public static float GlowAlphaAt(float peak, float d)
+        {
+            float k = 1f - Mathf.Clamp01(d) * Mathf.Clamp01(d);
+            return Mathf.Clamp01(peak) * k * k;
+        }
 
         private void PaintLight(MeshGenerationContext mgc)
         {
             if (Side == EdgeSide.None || !_ring.Resolve()) return;
-            if (_edgeLight == HelperLookRule.Rim) RimLight(mgc.painter2D, _ring.Gold, PeakNow, Area ?? GlowBox);
-            else Ellipse(mgc.painter2D, _ring.Gold, PeakNow);
+            var light = ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(GlowLightToken, out var lit) ? lit : _ring.Gold;
+            GlowColour = light;
+            if (_edgeLight == HelperLookRule.Rim) RimLight(mgc, light, PeakNow, Area ?? GlowBox);
+            else Ellipse(mgc, light, PeakNow);
         }
 
-        private void Ellipse(Painter2D p, Color gold, float peak)
+        private void Ellipse(MeshGenerationContext mgc, Color gold, float peak)
         {
             var u = Toward;
-            var v = new Vector2(-u.y, u.x);
-            float each = 1f - Mathf.Pow(1f - Mathf.Clamp01(peak), 1f / Bands);
-            var at = GlowCentre - GlowBox.position;
-            const int n = 48;
-            var ring = new List<Vector2>(n);
-            for (int i = Bands; i >= 1; i--)
-            {
-                float k = (float)i / Bands, toward = GlowToward * k, across = GlowAlong * k;
-                ring.Clear();
-                for (int j = 0; j < n; j++)
-                {
-                    float a = 2f * Mathf.PI * j / n;
-                    ring.Add(at + u * (toward * Mathf.Cos(a)) + v * (across * Mathf.Sin(a)));
-                }
-                p.BeginPath();
-                Path(p, ring);
-                if (Anchor is Rect piece) Path(p, Inside(piece, ring));
-                p.fillColor = WithAlpha(gold, each);
-                p.Fill(FillRule.OddEven);
-            }
+            float angle = Mathf.Atan2(u.y, u.x) * Mathf.Rad2Deg;
+            var hole = Anchor is Rect piece ? new Rect(piece.position - GlowBox.position, piece.size) : (Rect?)null;
+            SoftFill.Ellipse(mgc, GlowCentre - GlowBox.position, GlowToward, GlowAlong, angle, gold, GlowRings, d => GlowAlphaAt(peak, d), 0f, hole);
         }
 
-        private static List<Vector2> Inside(Rect box, List<Vector2> ring)
+        private void RimLight(MeshGenerationContext mgc, Color gold, float peak, Rect room)
         {
-            var poly = new List<Vector2> { new(box.xMin, box.yMin), new(box.xMax, box.yMin), new(box.xMax, box.yMax), new(box.xMin, box.yMax) };
-            float turn = Mathf.Sign(Cross(ring[1] - ring[0], ring[2] - ring[1]));
-            for (int e = 0; e < ring.Count && poly.Count > 0; e++)
-            {
-                Vector2 a = ring[e], b = ring[(e + 1) % ring.Count];
-                var kept = new List<Vector2>();
-                for (int i = 0; i < poly.Count; i++)
-                {
-                    Vector2 c = poly[i], d = poly[(i + 1) % poly.Count];
-                    bool cIn = turn * Cross(b - a, c - a) >= 0f, dIn = turn * Cross(b - a, d - a) >= 0f;
-                    if (cIn) kept.Add(c);
-                    if (cIn != dIn)
-                    {
-                        float ca = Cross(b - a, c - a), da = Cross(b - a, d - a);
-                        kept.Add(c + (d - c) * (ca / (ca - da)));
-                    }
-                }
-                poly = kept;
-            }
-            return poly;
-        }
-
-        private static float Cross(Vector2 a, Vector2 b) => a.x * b.y - a.y * b.x;
-
-        private static void Path(Painter2D p, List<Vector2> points)
-        {
-            if (points.Count < 3) return;
-            p.MoveTo(points[0]);
-            for (int i = 1; i < points.Count; i++) p.LineTo(points[i]);
-            p.ClosePath();
-        }
-
-        private void RimLight(Painter2D p, Color gold, float peak, Rect room)
-        {
-            float reach = RimReach, width = RimWidth, step = RunStep;
+            float reach = RimReach, half = RimWidth * RimSpread, step = RunStep;
+            var middle = room.center;
             var at = ChevronAt;
             var corners = new[] { new Vector2(room.xMin, room.yMin), new Vector2(room.xMax, room.yMin), new Vector2(room.xMax, room.yMax), new Vector2(room.xMin, room.yMax) };
-            p.lineCap = LineCap.Butt;
+            float Near(Vector2 p) => Mathf.Clamp01(peak) * Mathf.Clamp01(1f - Vector2.Distance(p, at) / reach);
             for (int side = 0; side < 4; side++)
             {
                 Vector2 a = corners[side], b = corners[(side + 1) % 4];
-                float length = Vector2.Distance(a, b);
-                int pieces = Mathf.Max(1, Mathf.CeilToInt(length / step));
+                var inward = new Vector2(a.y - b.y, b.x - a.x).normalized;
+                if (Vector2.Dot(inward, middle - (a + b) / 2f) < 0f) inward = -inward;
+                a += inward * half;
+                b += inward * half;
+                int pieces = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(a, b) / step));
                 for (int j = 0; j < pieces; j++)
                 {
                     var s0 = Vector2.Lerp(a, b, (float)j / pieces);
                     var s1 = Vector2.Lerp(a, b, (float)(j + 1) / pieces);
-                    float near = 1f - Vector2.Distance((s0 + s1) / 2f, at) / reach;
-                    if (near <= 0f) continue;
-                    for (int band = Bands; band >= 1; band--)
-                    {
-                        p.strokeColor = WithAlpha(gold, 1f - Mathf.Pow(1f - Mathf.Clamp01(peak * near), 1f / Bands));
-                        p.lineWidth = width * band;
-                        p.BeginPath();
-                        p.MoveTo(s0);
-                        p.LineTo(s1);
-                        p.Stroke();
-                    }
+                    float n0 = Near(s0), n1 = Near(s1);
+                    if (n0 <= 0f && n1 <= 0f) continue;
+                    SoftFill.Line(mgc, s0, s1, half, gold, n0, n1);
                 }
             }
         }
 
-        private static Color WithAlpha(Color c, float a) { c.a = a; return c; }
     }
 }

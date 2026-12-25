@@ -31,6 +31,13 @@ namespace TileStories.Services
         public static float BreathLow => KitTheme.Number("--ts-cmp-show-frame-breath-low");
         public static float Glow => KitTheme.Number("--ts-cmp-show-frame-glow");
         public static float GlowWidth => KitTheme.Number("--ts-cmp-show-frame-glow-width");
+        public const string WallStrokeToken = "--ts-cmp-show-frame-wall-stroke", WallUnderToken = "--ts-cmp-show-frame-wall-under", WallGlowWidthToken = "--ts-cmp-show-frame-wall-glow-width";
+        public static float WallStroke => KitTheme.Number(WallStrokeToken);
+        public static float WallUnder => KitTheme.Number(WallUnderToken);
+        public static float WallGlowWidth => KitTheme.Number(WallGlowWidthToken);
+        public static float WallBreathLow => KitTheme.Number("--ts-cmp-show-frame-wall-breath-low");
+
+        public static float WallBreath(float breath) => BreathLow >= 1f ? 1f : Mathf.Lerp(WallBreathLow, 1f, Mathf.InverseLerp(BreathLow, 1f, breath));
         public const float Settle = 0.6f, Click = 0.04f;
 
         public readonly struct Phase

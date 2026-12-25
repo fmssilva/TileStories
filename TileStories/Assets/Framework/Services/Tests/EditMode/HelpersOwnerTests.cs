@@ -1,6 +1,6 @@
 // Helpers, the helpers' one owner: Show, Celebrate, the census, Move, Hide, Dispose.
 // Show builds each kind's part on its host or under its world parent, seated by the client's seat (no seat = refused); the census lists a handle (a celebration too) while shown, Move follows the global choices unless the handle overrides them; no file in the world container's
-// folder builds, draws or pulses a helper, no client runtime folder plays a celebration or draws a highlight by itself (Azu's trail included); a planted one turns the guards red.
+// folder builds, draws or pulses a helper, no client runtime folder plays a celebration or draws a highlight by itself (Azu's trail included; a planted one turns the guards red); the wall frame on its own stroke tokens and breath low; the edge light and the goal's rays soft (SoftFill: smooth falloff, clear at the tip, the hole empty, one winding).
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -138,7 +138,7 @@ namespace TileStories.Editor.Tests
             off.Plate = 0f;
             h.Move(off);
             Assert.AreEqual(EdgeSide.None, edge.Side, "nothing present: hidden");
-            Assert.AreEqual(0.35f, edge.PeakNow, 1e-4f, "the edge light's peak: --ts-cmp-edge-glow-peak, a soft lit edge");
+            Assert.AreEqual(KitTheme.Number("--ts-cmp-edge-glow-peak"), edge.PeakNow, 1e-4f, "the edge light's peak: --ts-cmp-edge-glow-peak (H1: a lit gold strip)");
             edge.Peak = 0.5f;
             Assert.AreEqual(0.5f, edge.PeakNow, "a demo option overrides it");
         }
@@ -207,7 +207,7 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(Celebrating.IsMatch("var s = new TsStars();") && Celebrating.IsMatch("ConfettiRule.Burst(look, 7);"), "planted: the scan sees a celebration by hand");
         }
 
-        private static readonly Regex Highlighting = new(@"new\s+WallHighlightView\b|ShowFrameRule\.(CornerLength|At|Along|RunSpan|Perimeter|RunAlpha)\(|ShowFrameRule\.(Glow|GlowWidth|BreathLow|FlyFrom)\b");
+        private static readonly Regex Highlighting = new(@"new\s+WallHighlightView\b|ShowFrameRule\.(CornerLength|At|Along|RunSpan|Perimeter|RunAlpha)\(|ShowFrameRule\.(Glow|GlowWidth|BreathLow|FlyFrom|WallStroke|WallUnder|WallGlowWidth)\b");
 
         [Test]
         public void NoClientFolder_DrawsAHighlightByItself_TheFrameIsTheKitsOne()
@@ -277,6 +277,72 @@ namespace TileStories.Editor.Tests
             var off = HelperTarget.On(host);
             Assert.IsNull(Helpers.Celebrate(CelebrateKind.Snap, off, this), "Off: no layer");
             Assert.AreEqual(0, host.childCount);
+        }
+
+        [Test]
+        public void TheWallFrame_DrawsOnItsOwnStrokeTokens_StrongerThanTheScreens()
+        {
+            Assert.Greater(ShowFrameRule.WallStroke, ShowFrameRule.Stroke, "the wall's gold corners read stronger than the screen's (" + ShowFrameRule.WallStrokeToken + ")");
+            Assert.Greater(ShowFrameRule.WallUnder, ShowFrameRule.Under, "and the dark line under them (" + ShowFrameRule.WallUnderToken + ")");
+            Assert.Greater(ShowFrameRule.WallGlowWidth, ShowFrameRule.GlowWidth, "and the glow (" + ShowFrameRule.WallGlowWidthToken + ")");
+            string text = File.ReadAllText(Path.Combine(FrameworkPaths.Framework, "Services/Runtime/Ui/Components/Helpers/WallHighlightView.cs"));
+            foreach (string own in new[] { "ShowFrameRule.WallStroke", "ShowFrameRule.WallUnder", "ShowFrameRule.WallGlowWidth" }) StringAssert.Contains(own, text, "the wall frame reads " + own);
+            Assert.IsFalse(Regex.IsMatch(text, @"ShowFrameRule\.(Stroke|Under|GlowWidth)\b"), "the wall frame never draws on the screen's stroke tokens");
+            Assert.AreEqual(1f, ShowFrameRule.WallBreath(1f), 1e-5f, "the wall corners full at the top of their breath");
+            Assert.AreEqual(ShowFrameRule.WallBreathLow, ShowFrameRule.WallBreath(ShowFrameRule.BreathLow), 1e-5f, "and at the wall's own low at the bottom");
+            Assert.GreaterOrEqual(ShowFrameRule.WallBreathLow, 0.8f, "the breath never washes the wall corners out (H13: solid gold)");
+            StringAssert.Contains("ShowFrameRule.WallBreath(", text, "the wall frame breathes on its own low");
+        }
+
+        [Test]
+        public void TheEdgeLight_FallsOffSmoothly_FromThePeakToClear_NoBands()
+        {
+            foreach (float peak in new[] { 0.25f, 0.35f, 0.5f })
+            {
+                Assert.AreEqual(peak, EdgeIndicatorView.GlowAlphaAt(peak, 0f), 1e-5f, "the peak at the centre, on the run");
+                Assert.AreEqual(0f, EdgeIndicatorView.GlowAlphaAt(peak, 1f), 1e-5f, "clear at the rim");
+                float was = peak;
+                for (float d = 0.01f; d <= 1f; d += 0.01f)
+                {
+                    float a = EdgeIndicatorView.GlowAlphaAt(peak, d);
+                    Assert.LessOrEqual(a, was + 1e-6f, "never brighter outward (d " + d + ")");
+                    Assert.Less(was - a, peak * 0.05f, "no step a band would show (d " + d + ")");
+                    was = a;
+                }
+            }
+        }
+
+        [Test]
+        public void SoftFill_FadesToClear_LeavesTheHoleEmpty_OneWinding()
+        {
+            var gold = new Color(1f, 0.8f, 0.3f, 1f);
+            var hole = new Rect(-10f, -10f, 20f, 20f);
+            var (verts, idx) = SoftFill.EllipseMesh(Vector2.zero, 60f, 120f, 0f, gold, new[] { 0f, 0.25f, 0.5f, 0.75f, 1f }, d => 1f - d, 0f, hole);
+            Assert.Greater(idx.Count, 0, "the ellipse drawn");
+            foreach (var v in verts)
+                Assert.IsFalse(v.position.x > hole.xMin + 1e-3f && v.position.x < hole.xMax - 1e-3f && v.position.y > hole.yMin + 1e-3f && v.position.y < hole.yMax - 1e-3f,
+                    "no vertex inside the piece's hole: " + v.position);
+            AssertOneWinding(verts, idx, "ellipse");
+            var (wv, wi) = SoftFill.WedgeMesh(Vector2.zero, -10f, 10f, 40f, 120f, gold);
+            AssertOneWinding(wv, wi, "ray");
+            foreach (var v in wv)
+            {
+                float r = new Vector2(v.position.x, v.position.y).magnitude;
+                Assert.AreEqual(r > 100f ? 0f : 1f, v.tint.a / 255f, 0.02f, "a ray: full at the panel's rim, clear at the tip (r " + r + ")");
+            }
+            Assert.IsEmpty(SoftFill.WedgeMesh(Vector2.zero, -10f, 10f, 120f, 40f, gold).Verts, "a ray that starts past its tip: nothing");
+            var box = new Rect(0f, 0f, 200f, 100f);
+            Assert.AreEqual(100f, CelebrateEffect.Layer.RayNear(box, 0f), 1e-3f, "a ray starts at the panel's rim (side)");
+            Assert.AreEqual(50f, CelebrateEffect.Layer.RayNear(box, 90f), 1e-3f, "a ray starts at the panel's rim (top)");
+        }
+
+        private static void AssertOneWinding(List<UnityEngine.UIElements.Vertex> verts, List<ushort> idx, string what)
+        {
+            for (int t = 0; t < idx.Count; t += 3)
+            {
+                Vector3 a = verts[idx[t]].position, b = verts[idx[t + 1]].position, c = verts[idx[t + 2]].position;
+                Assert.GreaterOrEqual((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x), 0f, what + ": every triangle wound the same way");
+            }
         }
     }
 }

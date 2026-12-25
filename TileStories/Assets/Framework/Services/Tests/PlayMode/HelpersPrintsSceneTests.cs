@@ -80,7 +80,7 @@ namespace TileStories.Tests
                     CollectionAssert.AreEqual(new[] { 1, 2, 3, 5 }, lengths, where + ": the run lengths 1 · 2 · 3 · 5");
                     Assert.AreEqual(HelperLookRule.Rim, EdgesIn(root.Q("helpers-rim")).Single().EdgeLight, where + ": the rim form");
                     Assert.AreEqual(new[] { 0.25f, 0.35f, 0.5f }, new[] { "25", "35", "50" }.Select(k => EdgesIn(root.Q("helpers-peak-" + k)).Single().PeakNow).ToArray(), where + ": the three peak options");
-                    Assert.AreEqual(0.35f, EdgesIn(root.Q("helpers-right")).Single().PeakNow, 1e-4f, where + ": the token's peak by default");
+                    Assert.AreEqual(EdgeIndicatorView.GlowPeak, EdgesIn(root.Q("helpers-right")).Single().PeakNow, 1e-4f, where + ": the token's peak by default");
                     var beacon = root.Q("helpers-beacon").Q<TsMiniPlan>();
                     Assert.IsNotNull(beacon?.BeaconView, where + ": the beacon on the mini-plan");
                     Assert.AreEqual(look >= 2, beacon.BeaconView.Star, where + ": Premium disc, Playful star");

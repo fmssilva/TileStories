@@ -4,6 +4,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TileStories.DevTools;
+using TileStories.Services;
 using TileStories.Wall;
 
 namespace TileStories.Editor
@@ -35,7 +36,8 @@ namespace TileStories.Editor
         private static void DrawWallHighlight(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, WallHighlightLine());
 
         public static string WallHighlightLine() =>
-            "the show frame on the wall, one line mesh: " + DesignRows.ShowFrameLine().Split(';')[0] + "; no forms, nothing dimmed";
+            "the show frame on the wall, one line mesh: corners as on screen, " + ShowFrameRule.WallStroke + " pt gold + " + ShowFrameRule.WallUnder
+            + " pt dark line over a " + ShowFrameRule.WallGlowWidth + " pt gold glow at " + ShowFrameRule.Glow + "; no forms, nothing dimmed";
 
         [EditorRow(PageRow)]
         private static void DrawPage(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Demo(row, ref _wall, PageOf, OpenForTest);

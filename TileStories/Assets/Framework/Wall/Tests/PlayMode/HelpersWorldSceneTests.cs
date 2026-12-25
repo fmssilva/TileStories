@@ -1,6 +1,6 @@
 // The 3D helpers on the Panorama stage: drawn, seated, on screen.
 // Pointers (8 ways), the visitor figure (5 ways, arrival, S/M/L), the move arrows (head-on, 45°): each drawn at its row's order; the figure's feet in the free area, each chevron seen clear of the
-// figure, rows and buttons; the move arrows clear of every shown button, the place's leader line hidden; Toward inside the free area; cost per family. Prints (Explicit): 4 looks → rounds/U-KIT-HELPERS-2; the wall highlight's moments → rounds/U-KIT-HELPERS-4.
+// figure, rows and buttons; the move arrows clear of every shown button, the place's leader line hidden; Toward inside the free area, its glow centred on the run glued to the camera edge, the run lit from Toward's floor to full and ≥ 3:1 on the wall behind, the light the run's gold, under the screen UI; cost per family. Prints (Explicit): 4 looks → rounds/U-KIT-HELPERS-2; the wall highlight's moments → rounds/U-KIT-HELPERS-4.
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -153,6 +153,87 @@ namespace TileStories.Tests
             Assert.That(edge.ChevronAt.y, Is.InRange(free.yMin, free.yMax), "Toward: inside the free area");
             Assert.GreaterOrEqual(edge.ChevronGold.a, 0.99f, "Toward: the gold chevron");
             Layer.Chosen.Clear();
+        }
+
+        [UnityTest]
+        public IEnumerator Toward_GlowCentredOnTheRun_TheRunLit_AtTheCameraEdge_UnderTheScreenUi()
+        {
+            WorldStatesDemo.Reset(_session);
+            HelpersWorldDemo.Frame(_session, Layer);
+            yield return Wait(0.4f);
+            var far = WorldStatesDemo.FarOff(_session);
+            Assert.IsNotNull(far, "precondition: a place off screen");
+            Layer.Chosen.Show(far.PoiId, () => ChosenPlaceGuide.MarkerBox(far));
+            yield return Wait(1f);
+            var edge = Helpers.Live.Where(x => x.Owner is ChosenPlaceGuide && x.Kind == HelperKind.Toward).Select(x => x.Part<EdgeIndicatorView>()).Single();
+            Assert.AreNotEqual(EdgeSide.None, edge.Side, "Toward: shown");
+            Assert.IsTrue(edge.Area.HasValue, "Toward: given the camera's free area");
+            var free = edge.Area.Value;
+            var mid = Vector2.zero;
+            for (int i = 0; i < edge.RunLength; i++) mid += edge.RunAt(i);
+            mid /= edge.RunLength;
+            Assert.Less(Vector2.Distance(edge.GlowCentre, mid), 0.5f, "the glow centred on the run's middle: " + edge.GlowCentre + " vs " + mid);
+            Assert.Less(Mathf.Abs(edge.GlowColour.r - edge.ChevronGold.r) + Mathf.Abs(edge.GlowColour.g - edge.ChevronGold.g) + Mathf.Abs(edge.GlowColour.b - edge.ChevronGold.b), 0.02f,
+                "the edge light is the run's gold (" + EdgeIndicatorView.GlowLightToken + "): " + edge.GlowColour + " vs " + edge.ChevronGold);
+            float inset = Mathf.Max(edge.ChevronSize / 2f, edge.RunHalf) + KitTheme.Number("--ts-edge-chevron-inset");
+            float fromEdge = edge.Side switch
+            {
+                EdgeSide.Left => edge.ChevronAt.x - free.xMin,
+                EdgeSide.Right => free.xMax - edge.ChevronAt.x,
+                EdgeSide.Top => edge.ChevronAt.y - free.yMin,
+                _ => free.yMax - edge.ChevronAt.y,
+            };
+            Assert.AreEqual(inset, fromEdge, 1f, "the run glued to the camera area's " + edge.Side + " edge");
+            float low = 1f, high = 0f;
+            for (int f = 0; f < 120; f++)
+            {
+                yield return null;
+                for (int i = 0; i < edge.RunLength; i++)
+                {
+                    float a = edge.Run[i].resolvedStyle.opacity;
+                    low = Mathf.Min(low, a);
+                    high = Mathf.Max(high, a);
+                }
+            }
+            TestContext.Out.WriteLine("Toward run opacity " + low.ToString("F2", CultureInfo.InvariantCulture) + "-" + high.ToString("F2", CultureInfo.InvariantCulture)
+                + ", stage chevron " + edge.ChevronAlpha.ToString("F2", CultureInfo.InvariantCulture) + ", glow " + edge.GlowAlpha.ToString("F2", CultureInfo.InvariantCulture));
+            Assert.GreaterOrEqual(low, (float)Helpers.TowardLow - 0.01f, "the run never fades below Toward's floor (--ts-cmp-helper-toward-low)");
+            Assert.GreaterOrEqual(high, 0.99f, "each chevron lights fully in its turn");
+            yield return RunContrast(edge, low);
+            var docs = Object.FindObjectsByType<UnityEngine.UIElements.UIDocument>(FindObjectsSortMode.None).Where(d => d.isActiveAndEnabled && d.panelSettings != null).ToList();
+            var own = docs.First(d => d.rootVisualElement?.panel == edge.panel);
+            foreach (var d in docs.Where(d => d.panelSettings != own.panelSettings))
+                Assert.LessOrEqual(own.panelSettings.sortingOrder, d.panelSettings.sortingOrder, "the glow under the screen UI (" + d.name + ")");
+            Layer.Chosen.Clear();
+        }
+
+        private static IEnumerator RunContrast(EdgeIndicatorView edge, float low)
+        {
+            yield return new WaitForEndOfFrame();
+            var shot = ScreenCapture.CaptureScreenshotAsTexture();
+            try
+            {
+                Color ink = default;
+                Assert.IsTrue(ThemeController.TryResolverFor(edge, out var theme) && theme.TryColour(EdgeIndicatorView.RunInkToken, out ink), "the run's ink");
+                float scale = shot.width / edge.panel.visualTree.layout.width, r = EdgeIndicatorView.RunChevron * 0.8f, worst = float.MaxValue;
+                string at = "";
+                Color Over(Color c, Color bg) => Color.Lerp(bg, new Color(c.r, c.g, c.b, 1f), low * c.a);
+                for (int i = 0; i < edge.RunLength; i++)
+                    for (int k = 0; k < 8; k++)
+                    {
+                        var dir = new Vector2(Mathf.Cos(k * Mathf.PI / 4f), Mathf.Sin(k * Mathf.PI / 4f));
+                        if (Mathf.Abs(Vector2.Dot(dir, edge.Toward)) > 0.7f) continue;
+                        var p = UnityEngine.UIElements.VisualElementExtensions.LocalToWorld(edge, edge.RunAt(i) + dir * r);
+                        if (edge.Area is Rect free && !free.Contains(edge.RunAt(i) + dir * r)) continue;
+                        int x = Mathf.Clamp(Mathf.FloorToInt(p.x * scale), 0, shot.width - 1), y = Mathf.Clamp(shot.height - 1 - Mathf.FloorToInt(p.y * scale), 0, shot.height - 1);
+                        var bg = shot.GetPixel(x, y);
+                        float ratio = Mathf.Max(UIAccessibility.ContrastRatio(Over(edge.ChevronGold, bg), bg), UIAccessibility.ContrastRatio(Over(ink, bg), bg));
+                        if (ratio < worst) { worst = ratio; at = "chevron " + i + " over " + (Color32)bg; }
+                    }
+                TestContext.Out.WriteLine("Toward run vs the wall behind, worst " + worst.ToString("F2", CultureInfo.InvariantCulture) + ":1 at opacity " + low.ToString("F2", CultureInfo.InvariantCulture) + " (" + at + ")");
+                Assert.GreaterOrEqual(worst, EdgeIndicatorView.ContrastMin, "the run reads on the wall behind it at its faintest: " + at);
+            }
+            finally { Object.Destroy(shot); }
         }
 
         private static IEnumerator Cost(string family, List<string> lines)

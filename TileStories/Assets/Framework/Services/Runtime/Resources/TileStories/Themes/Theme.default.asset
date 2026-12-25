@@ -1620,6 +1620,27 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-KIT-HELPERS-4 (H13): the frame''s faint gold glow, its width'
+    - name: --ts-cmp-show-frame-wall-stroke
+      value:
+        value: 5
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-5: the show frame on the wall, its gold corners'' stroke (the tiles need more than the screen''s 3)'
+    - name: --ts-cmp-show-frame-wall-under
+      value:
+        value: 1.5
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-5: the show frame on the wall, the dark line under its corners'
+    - name: --ts-cmp-show-frame-wall-glow-width
+      value:
+        value: 14
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-5: the show frame on the wall, its faint gold glow''s width'
     - name: --ts-cmp-show-frame-run
       value:
         value: 28
@@ -1895,14 +1916,14 @@ MonoBehaviour:
       note: 'U-CL K9b (AT-198): was FullBalloonView''s BandStroke'
     - name: --ts-edge-glow-along
       value:
-        value: 180
+        value: 110
         unit: 0
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was EdgeIndicatorView''s GlowAlong'
     - name: --ts-cmp-edge-glow-toward
       value:
-        value: 64
+        value: 36
         unit: 0
       role: 
       state: 0
@@ -1924,7 +1945,7 @@ MonoBehaviour:
       note: 'U-KIT-HELPERS-1: the gap between two chevrons of the run'
     - name: --ts-cmp-helper-stroke
       value:
-        value: 4
+        value: 5
         unit: 0
       role: 
       state: 0
@@ -3711,11 +3732,26 @@ MonoBehaviour:
       state: 0
       note: 'U-KIT-HELPERS-1: the edge light''s low as it breathes with the run'
     - name: --ts-cmp-edge-glow-peak
-      value: 0.35
+      value: 0.5
       role: 
       state: 0
       note: "U-KIT-HELPERS-1: the edge light's peak at its centre (ellipse and rim),
         a soft lit edge (\xA720e/\xA720f)"
+    - name: --ts-cmp-helper-toward-low
+      value: 0.85
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-5: Toward''s run never fades below this between pulses (the lit run of H1)'
+    - name: --ts-cmp-edge-rim-spread
+      value: 3.5
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-5: the rim light''s soft band, in rim widths, inside the area'
+    - name: --ts-cmp-show-frame-wall-breath-low
+      value: 0.85
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-5: the wall frame''s corners at the low of their breath (H13: solid gold on the tiles)'
     - name: --ts-cmp-helper-pop
       value: 0.18
       role: 
@@ -3742,10 +3778,10 @@ MonoBehaviour:
       state: 0
       note: 'U-KIT-HELPERS-3: the route medal''s side, a share of its host''s shorter side'
     - name: --ts-cmp-celebrate-rays
-      value: 0.16
+      value: 0.4
       role: 
       state: 0
-      note: 'U-KIT-HELPERS-3: the slow rays behind a goal, their gold''s alpha'
+      note: 'U-KIT-HELPERS-3: the slow rays behind a goal, their gold''s alpha at the panel (U-KIT-HELPERS-5: soft, fading to clear)'
     - name: --ts-cmp-celebrate-spark
       value: 0.09
       role: 
@@ -6315,6 +6351,11 @@ MonoBehaviour:
         role: 
         state: 0
         note: 
+      - name: --ts-cmp-edge-glow-light
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-wall-mark
+        state: 1
+        note: 'U-KIT-HELPERS-5: the edge light''s colour, the run''s gold (H1: a gold lit strip; alpha from --ts-cmp-edge-glow-peak)'
       - name: --ts-live-glow
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.4}
         role: 
@@ -8009,6 +8050,11 @@ MonoBehaviour:
         role: 
         state: 0
         note: 
+      - name: --ts-cmp-edge-glow-light
+        value: {r: 0, g: 0, b: 0, a: 0}
+        role: --ts-wall-mark
+        state: 1
+        note: 'U-KIT-HELPERS-5: the edge light''s colour, the run''s gold (H1: a gold lit strip; alpha from --ts-cmp-edge-glow-peak)'
       - name: --ts-live-glow
         value: {r: 0.9490196, g: 0.70980394, b: 0.26666668, a: 0.3}
         role: 

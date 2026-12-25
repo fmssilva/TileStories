@@ -125,7 +125,7 @@ namespace TileStories.Services
             for (int i = 0; i < n; i++)
             {
                 double lit = HelperLookRule.Chevron(i, n, age, Pace, k);
-                if (toward) lit = System.Math.Max(lit, k.Still);
+                if (toward) lit = System.Math.Max(lit, Helpers.TowardLow);
                 edge.Light(i, (float)lit, (float)HelperLookRule.Scale(i, n, age, Pace, k, playful));
             }
             bool moving = HelperLookRule.Moving(Pace, age, k);
@@ -166,6 +166,8 @@ namespace TileStories.Services
         public static string SnapForm { get; private set; } = CelebrateRule.Rim;
         public static string GoalForm { get; private set; } = CelebrateRule.Stars;
         public static IReadOnlyList<HelperHandle> Live => Shown;
+
+        public static double TowardLow => KitTheme.Double("--ts-cmp-helper-toward-low");
 
         public static HelperTiming Timing => new(KitTheme.Double("--ts-duration-pulse"), KitTheme.Double("--ts-duration-helper-step"),
             KitTheme.Double("--ts-cmp-helper-rest"), KitTheme.Double("--ts-cmp-helper-still"), KitTheme.Double("--ts-cmp-helper-glow-low"),

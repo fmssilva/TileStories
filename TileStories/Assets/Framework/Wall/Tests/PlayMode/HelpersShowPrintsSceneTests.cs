@@ -1,6 +1,6 @@
-// The final Helpers sheet: every helper applied on the Panorama wall.
-// Phone portrait, 4 looks: Toward, placing aids, the phone aid turned away, pointers, figure ways with the pill, move arrows, snap and re-snap, goal and medal, the show frame on screen and on the wall;
-// the choices side by side (edge peak .25/.35/.5, Next kit CTA vs a gold fill, the frame's breath and glow one step stronger, in memory only); a Reduced column. Prints (Explicit) → rounds/U-HELPERS-SHOW/raw.
+// The final Helpers sheet: every helper applied on the Panorama wall (Fill).
+// Phone portrait, 4 looks: Toward (Ellipse and Rim; the gold light vs the warm light), placing aids, the phone aid turned away, pointers, figure ways with the pill, move arrows, snap and re-snap, goal and medal (one over the camera's dark surround), the show frame on screen and on the wall;
+// the choices side by side (edge peak .25/.35/.5, Next kit CTA vs a gold fill, the frame's breath and glow one step stronger, the wall frame's stroke 3/5/7, in memory only); a Reduced column. Prints (Explicit) → rounds/U-KIT-HELPERS-5/raw.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -19,14 +19,17 @@ namespace TileStories.Tests
         private const string BreathLow = "--ts-cmp-show-frame-breath-low", Glow = "--ts-cmp-show-frame-glow";
         private const float CloseM = 0.7f;
         private static readonly float[] Peaks = { 0.25f, 0.35f, 0.5f };
+        private static readonly float[] WallStrokes = { 3f, 5f, 7f };
         private readonly List<string> _written = new();
+        private readonly Dictionary<string, float> _was = new();
+        private (Dictionary<string, Color> Colours, Dictionary<string, string> Roles, Color Colour, string Role, EdgeIndicatorView Edge)? _light;
         private (MotionLevel Level, bool Cut) _motion;
 
         private static string Raw
         {
             get
             {
-                string to = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-HELPERS-SHOW", "raw"));
+                string to = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-KIT-HELPERS-5", "raw"));
                 Directory.CreateDirectory(to);
                 return to;
             }
@@ -47,6 +50,8 @@ namespace TileStories.Tests
             CelebrateDemo.Clear();
             HelpersWorldDemo.Pin = null;
             HelpersWorldDemo.Clear();
+            InMemory(null, _was);
+            PutBackLight();
             ThemeController.SetMotion(_motion.Level, _motion.Cut);
             yield return null;
         }
@@ -62,13 +67,63 @@ namespace TileStories.Tests
             _written.Add(name);
         }
 
-        private void Close() => WorldStatesDemo.Look(_session, Layer.Place(Place), Place, DemoView.Front, widthM: CloseM);
+        private void Close()
+        {
+            WorldStatesDemo.Look(_session, Layer.Place(Place), Place, DemoView.Front, widthM: CloseM);
+            Fill();
+        }
+
+        private void Fill()
+        {
+            var cam = Camera.main;
+            var face = MarkerOf(Place)?.Face;
+            if (cam == null || face == null || !_session.TryGetComponent(out MockLocalizationProvider mock)) return;
+            var drawn = _backdrop.Root.GetComponentsInChildren<Renderer>().Where(r => r.enabled).ToList();
+            if (drawn.Count == 0) return;
+            var bounds = drawn[0].bounds;
+            foreach (var r in drawn) bounds.Encapsulate(r.bounds);
+            var spot = cam.transform.position + cam.transform.forward * Vector3.Dot(face.position - cam.transform.position, cam.transform.forward);
+            float lo = float.MaxValue, hi = float.MinValue;
+            foreach (var c in Corners(bounds))
+            {
+                float up = Vector3.Dot(c - face.position, face.up);
+                lo = Mathf.Min(lo, up);
+                hi = Mathf.Max(hi, up);
+            }
+            var frame = TileStories.Services.ScreenFrame.Of(cam);
+            var free = Layer.FreeArea(frame);
+            float share = (float)(free.H / frame.H), half = Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad / 2f);
+            float faceH = hi - lo, seenH = Mathf.Min(faceH, 2f * Vector3.Distance(cam.transform.position, spot) * half * share);
+            float d = seenH / (2f * half * share);
+            float lift = (float)((free.T + free.H / 2.0) / frame.H - 0.5) * 2f * d * half;
+            float along = Vector3.Dot(spot - face.position, face.right);
+            var aim = face.position + face.right * along + face.up * ((lo + hi) / 2f + lift);
+            mock.Place(new Pose(aim - face.forward * d, Quaternion.LookRotation(face.forward, face.up)));
+        }
+
+        private static IEnumerable<Vector3> Corners(Bounds b)
+        {
+            for (int i = 0; i < 8; i++)
+                yield return new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z);
+        }
 
         private MarkerView MarkerOf(string id) => _session.SpawnedMarkers.FirstOrDefault(m => m != null && m.PoiId == id);
 
         private static HelperHandle Live(HelperKind kind, System.Func<object, bool> owner) => Helpers.Live.FirstOrDefault(h => !h.Disposed && h.Kind == kind && owner(h.Owner));
 
-        private IEnumerator TowardFarOff(string block, string look, float? peak = null)
+        private static readonly Color WarmLight = new(1f, 0.9098039f, 0.7058824f);
+
+        private void PutBackLight()
+        {
+            if (_light is not { } l) return;
+            l.Colours.Remove(EdgeIndicatorView.GlowLightToken);
+            if (l.Role != null) l.Roles[EdgeIndicatorView.GlowLightToken] = l.Role;
+            else l.Colours[EdgeIndicatorView.GlowLightToken] = l.Colour;
+            l.Edge?.GlowLayer.MarkDirtyRepaint();
+            _light = null;
+        }
+
+        private IEnumerator TowardFarOff(string block, string look, float? peak = null, string light = null, bool warm = false)
         {
             yield return Reset();
             Close();
@@ -80,7 +135,20 @@ namespace TileStories.Tests
             yield return Until(() => (edge = Live(HelperKind.Toward, o => o is ChosenPlaceGuide)?.Part<EdgeIndicatorView>()) != null && edge.Side != EdgeSide.None);
             Assert.IsNotNull(edge, look + ": Toward shown");
             edge.Peak = peak;
-            yield return Print(block, look, 1f);
+            Live(HelperKind.Toward, o => o is ChosenPlaceGuide).EdgeLight = light;
+            if (warm && ThemeController.TryResolverFor(edge, out var theme))
+            {
+                const System.Reflection.BindingFlags Own = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+                var colours = (Dictionary<string, Color>)typeof(ThemeResolver).GetField("_colours", Own).GetValue(theme);
+                var roles = (Dictionary<string, string>)typeof(ThemeResolver).GetField("_roles", Own).GetValue(theme);
+                string token = EdgeIndicatorView.GlowLightToken;
+                _light = (colours, roles, colours.TryGetValue(token, out var c) ? c : default, roles.TryGetValue(token, out var r) ? r : null, edge);
+                roles.Remove(token);
+                colours[token] = WarmLight;
+                edge.GlowLayer.MarkDirtyRepaint();
+            }
+            try { yield return Print(block, look, 1f); }
+            finally { PutBackLight(); }
             Layer.Chosen.Clear();
         }
 
@@ -124,10 +192,10 @@ namespace TileStories.Tests
             yield return Print(block, look, step == WorldStatesDemo.VisitorStep.Arrival ? 0.2f : 0.8f);
         }
 
-        private IEnumerator Celebrate(string form, string block, string look, bool gold = false)
+        private IEnumerator Celebrate(string form, string block, string look, bool gold = false, bool surround = false)
         {
             yield return Reset();
-            Close();
+            if (!surround) Close();
             yield return Wait(0.2f);
             CelebrateDemo.Play(_session, CelebrateDemo.Of(form));
             yield return Until(() => CelebrateDemo.Shown != null, CelebrateDemo.SnapWaitS + 3f);
@@ -144,25 +212,33 @@ namespace TileStories.Tests
             CelebrateDemo.Clear();
         }
 
-        private static void Stronger(bool on, Dictionary<string, float> was)
+        private static void InMemory(IReadOnlyDictionary<string, float> values, Dictionary<string, float> was)
         {
             var resolver = ThemeController.Load(ThemeController.DefaultThemeKey).SharedResolver;
             var numbers = (Dictionary<string, float>)typeof(ThemeResolver).GetField("_numbers", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(resolver);
+            var pixels = (Dictionary<string, float>)typeof(ThemeResolver).GetField("_pixels", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(resolver);
             var roles = (Dictionary<string, string>)typeof(ThemeResolver).GetField("_roles", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(resolver);
-            foreach (string token in new[] { BreathLow, Glow })
+            string Key(string token)
             {
-                string key = token;
-                while (roles.TryGetValue(key, out var next)) key = next;
-                if (on)
-                {
-                    was[key] = numbers[key];
-                    numbers[key] = token == BreathLow ? 0.7f : 0.2f;
-                }
-                else if (was.TryGetValue(key, out var v)) numbers[key] = v;
+                while (roles.TryGetValue(token, out var next)) token = next;
+                return token;
+            }
+            if (values == null)
+            {
+                foreach (var (key, v) in was) (numbers.ContainsKey(key) ? numbers : pixels)[key] = v;
+                was.Clear();
+                return;
+            }
+            foreach (var (token, v) in values)
+            {
+                string key = Key(token);
+                var into = numbers.ContainsKey(key) ? numbers : pixels;
+                if (!was.ContainsKey(key)) was[key] = into[key];
+                into[key] = v;
             }
         }
 
-        [UnityTest, Explicit("prints")]
+        [UnityTest, Explicit("prints"), Timeout(900000)]
         public IEnumerator Prints_TheHelpersSheet_FourLooks_TheChoices_AndReduced()
         {
             _written.Clear();
@@ -175,7 +251,12 @@ namespace TileStories.Tests
                     ThemeController.SetMode(mode);
                     string look = theme + "_" + mode;
                     yield return TowardFarOff("b2_toward", look);
-                    foreach (float p in Peaks) yield return TowardFarOff("c1_peak_" + Mathf.RoundToInt(p * 100), look, p);
+                    yield return TowardFarOff("c1_warm_light", look, warm: true);
+                    foreach (float p in Peaks)
+                    {
+                        yield return TowardFarOff("c1_peak_" + Mathf.RoundToInt(p * 100), look, p);
+                        yield return TowardFarOff("c1_rim_" + Mathf.RoundToInt(p * 100), look, p, HelperLookRule.Rim);
+                    }
 
                     yield return Reset();
                     Close();
@@ -209,6 +290,7 @@ namespace TileStories.Tests
                     yield return Celebrate("Re-snap", "b2_snap_resnap", look);
                     yield return Celebrate("Stars 3", "b2_goal_stars", look);
                     yield return Celebrate("Stars 3", "c4_next_gold", look, gold: true);
+                    yield return Celebrate("Stars 3", "c7_goal_dark_surround", look, surround: true);
                     yield return Celebrate("Medal", "b2_goal_medal", look);
 
                     foreach (var (moment, at) in new[] { ("fly", 0.16), ("run", 0.9), ("breathe", 2.5) })
@@ -216,14 +298,19 @@ namespace TileStories.Tests
                         yield return ScreenFrame("b2_frame_screen_" + moment, look, at);
                         yield return WallFrame("b2_frame_wall_" + moment, look, at);
                     }
-                    var was = new Dictionary<string, float>();
-                    Stronger(true, was);
+                    InMemory(new Dictionary<string, float> { [BreathLow] = 0.7f, [Glow] = 0.2f }, _was);
                     try
                     {
                         yield return ScreenFrame("c5_frame_screen_stronger", look, 2.5);
                         yield return WallFrame("c5_frame_wall_stronger", look, 2.5);
                     }
-                    finally { Stronger(false, was); }
+                    finally { InMemory(null, _was); }
+                    foreach (float w in WallStrokes)
+                    {
+                        InMemory(new Dictionary<string, float> { [ShowFrameRule.WallStrokeToken] = w }, _was);
+                        try { yield return WallFrame("c6_wall_stroke_" + Mathf.RoundToInt(w), look, 2.5); }
+                        finally { InMemory(null, _was); }
+                    }
                 }
 
                 foreach (var (theme, mode) in new[] { Looks[0], Looks[3] })
@@ -239,7 +326,7 @@ namespace TileStories.Tests
                     ThemeController.SetMotion(_motion.Level, _motion.Cut);
                 }
             }
-            Assert.AreEqual(Looks.Length * 24 + 2 * 4, _written.Count, string.Join(" ", _written));
+            Assert.AreEqual(Looks.Length * 32 + 2 * 4, _written.Count, string.Join(" ", _written));
         }
     }
 }

@@ -401,7 +401,7 @@ namespace TileStories.Services
                 var r = contentRect;
                 if (r.width <= 0f || r.height <= 0f) return;
                 var p = mgc.painter2D;
-                if (Rays) DrawRays(p);
+                if (Rays) DrawRays(mgc);
                 if (Form == CelebrateRule.Seal) DrawSheen(p, Bounds(_quad));
                 if (Still) return;
                 if (Form == CelebrateRule.Seal) DrawSeal(p);
@@ -514,7 +514,7 @@ namespace TileStories.Services
                 p.Fill();
             }
 
-            private void DrawRays(Painter2D p)
+            private void DrawRays(MeshGenerationContext mgc)
             {
                 var host = _panel != null ? (VisualElement)_panel : _medal;
                 if (host == null) return;
@@ -524,20 +524,20 @@ namespace TileStories.Services
                 float reach = Mathf.Max(box.width, box.height) * 0.8f, half = 180f / CelebrateRule.Rays * 0.45f;
                 var fill = _gold;
                 fill.a *= KitTheme.Number(RaysToken);
-                p.fillColor = fill;
                 for (int i = 0; i < CelebrateRule.Rays; i++)
                 {
                     float a = _rays + i * 360f / CelebrateRule.Rays;
-                    p.BeginPath();
-                    p.MoveTo(c);
-                    p.LineTo(c + Dir(a - half) * reach);
-                    p.LineTo(c + Dir(a + half) * reach);
-                    p.ClosePath();
-                    p.Fill();
+                    SoftFill.Wedge(mgc, c, a - half, a + half, RayNear(box, a), reach, fill);
                 }
             }
 
-            private static Vector2 Dir(float deg) => new(Mathf.Cos(deg * Mathf.Deg2Rad), Mathf.Sin(deg * Mathf.Deg2Rad));
+            public static float RayNear(Rect box, float deg)
+            {
+                var d = SoftFill.Dir(deg);
+                float tx = Mathf.Abs(d.x) > 1e-5f ? box.width / 2f / Mathf.Abs(d.x) : float.MaxValue;
+                float ty = Mathf.Abs(d.y) > 1e-5f ? box.height / 2f / Mathf.Abs(d.y) : float.MaxValue;
+                return Mathf.Min(tx, ty);
+            }
 
             private void DrawPieces(Painter2D p)
             {
