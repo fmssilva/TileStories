@@ -1,8 +1,8 @@
 # U-KIT-HELPERS-2 · app-tab · world helpers in 3D: the 3D arrow (H3), the visitor figure + green ground chevrons (H4-D), the move arrows (H6), the edge light of «Toward»
 Size: M
-Stage: plan (written, waiting for the go)
+Stage: build (go 25 Dez) (written, waiting for the go)
 Base: 847e4e5cd
-Paths: TileStories/Assets/Framework/Services/Runtime/Ui/Components/Helpers/*; TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Services/Dev/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Wall/Runtime/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/PoiEditor/Editor/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; proj_guides/domains/app-tab/*; proj_guides/domains/world-container/_world-container.md; tools/kit_lint.baseline; tools/token_lint.baseline; TestEvidence/rounds/U-KIT-HELPERS-2/*
+Paths: TileStories/Assets/Framework/Services/Runtime/Ui/Components/Helpers/*; TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Services/Dev/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Wall/Runtime/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/PoiEditor/Editor/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; proj_guides/domains/app-tab/*; proj_guides/domains/world-container/_world-container.md; tools/kit_lint.py; tools/tests/test_kit_lint.py; tools/kit_lint.baseline; TileStories/Assets/Framework/Apps/*/Data/app/helpers.json; tools/token_lint.baseline; TestEvidence/rounds/U-KIT-HELPERS-2/*
 Model: Opus, medium
 
 Goal: the world helpers that are still flat become the decided 3D ones, all drawn by the one Helpers owner (`Helpers.Show`, U-KIT-HELPERS-1) and seated through `WorldLayers.Seat`; the world container uses them with no drawing of its own.
@@ -86,3 +86,6 @@ Rec. **A**: a 3D stage in `Wall/Dev` (`WorldStatesDemo.Helpers3D(session, family
 3. Seat seam → rec. A (seat carried by the target).
 4. Demo → rec. A (3D stage in Wall/Dev, real camera).
 5. kit_lint §21 «helper by hand» to name the new parts (`tools/kit_lint.py` is outside Paths) → rec.: add it to Paths; else the scene census alone guards.
+
+## Go (Architect, 25 Dez)
+Accepted all 5: (1) the figure + its StandingFlow hookup land here; 8i keeps only its demo and scene acceptance (I update the BOARD). (2) one data key `app/helpers.json › figure_size` (S/M/L, default the decided one) with its Editor row. (3) the seat travels with the target (WorldLayers.Seat delegate). (4) the demo is a 3D stage in Wall/Dev on the real camera. (5) tools/kit_lint.py (+ its tests) added to Paths for §21. Build.
