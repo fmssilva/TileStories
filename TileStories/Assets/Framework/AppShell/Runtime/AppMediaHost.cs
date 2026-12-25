@@ -100,11 +100,11 @@ namespace TileStories.AppShell
             _filesRoot = filesRoot;
             _card = card;
             _time = time;
-            View = new PageView(layer, "md-item", "md-item-page", owner: AppMediaHost.Owner) { PathRouter = () => router };
+            View = TsItemPage.NewView(layer, "md-item", "md-item-page", AppMediaHost.Owner);
+            View.PathRouter = () => router;
             View.Path.Capture = () => AppMediaHost.LineOf(_media, View.Path.Address, _shown, Page?.State);
             View.Path.Restore = Restore;
             View.Path.Lost = Lost;
-            View.Path.BackInside = () => Page != null && Page.LeaveFull();
             Current = this;
             View.CloseAllRequested += () => { if (_media.IsOpen) _media.Close(); };
             MainScreenHost.PageOver = () => View.IsOpen;
@@ -171,7 +171,9 @@ namespace TileStories.AppShell
             _jump = "";
             if (Page != null && View.IsOpen && Page.Record?.id == item && _media.State.Page == Page.State && jump == "") return;
             var line = _media.Line;
-            if (View.IsOpen && jump == "" && !PathPage.Replaying) View.Clear(line.Address);
+            bool stay = View.IsOpen && jump == "" && !PathPage.Replaying;
+            var previous = stay ? Page : null;
+            if (stay) View.Clear(line.Address);
             else
             {
                 _under = LineUnder(line.Address);
@@ -180,7 +182,7 @@ namespace TileStories.AppShell
             _shown = line;
             var record = _media.Set?.Items.FirstOrDefault(r => r?.id == item) ?? _media.Records.FirstOrDefault(r => r?.id == item);
             Page = new MediaItemPage(_media, record, _media.State.Page, View, _time?.Invoke(), _card != null ? _card.Audio : null,
-                _card != null ? _card.VideoService : null, _card != null ? _card.Preview : null);
+                _card != null ? _card.VideoService : null, _card != null ? _card.Preview : null, previous);
             PoiCardHost.DressGuideFace?.Invoke(Page.ItemBar.Guide.Face);
             ShowAbout(record);
             Cover(true);

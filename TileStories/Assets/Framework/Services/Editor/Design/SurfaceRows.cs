@@ -228,7 +228,7 @@ namespace TileStories.Editor
             if (picked != null) SetHold(asset, (float)picked.Value, "Surfaces: " + row.Name);
         }
 
-        private static void Saved(ThemeAsset asset)
+        internal static void Saved(ThemeAsset asset)
         {
             asset.ForgetResolvers();
             if (!AssetDatabase.Contains(asset)) return;

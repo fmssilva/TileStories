@@ -9,7 +9,6 @@ namespace TileStories.Media
 {
     public sealed class SeeThroughRuler
     {
-        public const string Block = "md-seethrough";
 
         public VisualElement Root { get; }
         public TsIconButton Button { get; }
@@ -25,14 +24,13 @@ namespace TileStories.Media
         public SeeThroughRuler(SeeThroughRule.State state)
         {
             Root = new VisualElement { name = "md-seethrough" };
-            Root.AddToClassList(Block);
+            Root.AddToClassList(TsCommandRows.RulerClass);
             Button = new TsIconButton(TsIcons.SeeThrough, "glass", "m", () => Step(SeeThroughRule.Event.Tap)) { name = "see-through", Label = AppWords.Get("md_see_through"), Form = ButtonStateRule.FormChecked };
-            Button.AddToClassList(Block + "__button");
             Root.Add(Button);
             Ruler = new VisualElement { name = "ruler" };
-            Ruler.AddToClassList(Block + "__ruler");
+            Ruler.AddToClassList(TsCommandRows.RulerClass);
             Slider = new TsSlider(AppWords.Get("md_see_through"), state.Value) { name = "slider", ValueHidden = true };
-            Slider.AddToClassList(Block + "__slider");
+            Slider.AddToClassList(TsCommandRows.GrowClass);
             Slider.Track.RegisterValueChangedCallback(e => Step(SeeThroughRule.Event.Drag, e.newValue));
             Ruler.Add(Slider);
             Check = new TsIconButton(TsIcons.Check, "glass", "m", () => Step(SeeThroughRule.Event.Check)) { name = "check", tooltip = AppWords.Get("md_see_through_done") };

@@ -1,4 +1,5 @@
-// A sheet's height, stops and drag: the engine of the dock and the card.
+// A sheet's height, stops and drag: the dock's and the card's engine.
+// The item panel's too (U-KIT-ITEM): a client Snap decides the release, else the stops do.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -16,6 +17,7 @@ namespace TileStories.Services
         public float Floor { get; set; }
         public Func<float> Available { get; set; } = () => 0f;
         public Func<(float Height, float Below)> Magnet { get; set; }
+        public Func<float, float, (SheetStopRule.Stop Stop, float Height)> Snap { get; set; }
 
         public event Action<SheetStopRule.Stop, float> Released;
         public event Action<SheetStopRule.Stop> StopChanged;
@@ -55,7 +57,8 @@ namespace TileStories.Services
             SheetStopRule.Stop stop;
             float height;
             var magnet = Magnet?.Invoke() ?? (0f, 0f);
-            if (FreeHeight) (stop, height) = SheetStopRule.SnapFree(Stops, TargetHeight, velocity, available, Floor, magnet.Height, magnet.Below);
+            if (Snap != null) (stop, height) = Snap(TargetHeight, velocity);
+            else if (FreeHeight) (stop, height) = SheetStopRule.SnapFree(Stops, TargetHeight, velocity, available, Floor, magnet.Height, magnet.Below);
             else
             {
                 stop = SheetStopRule.Snap(Stops, TargetHeight, velocity, available);

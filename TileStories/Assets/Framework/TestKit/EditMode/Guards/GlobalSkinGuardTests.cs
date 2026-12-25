@@ -1,4 +1,4 @@
-// The global skin guard: domain sheets place kit parts but never paint them.
+// The global skin guard: domain sheets place kit parts, never paint them.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -214,7 +214,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Guide/Runtime/Mascot/Screen/Mascots.uss"] = (4, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss"] = (3, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Media/Runtime/Page/MediaGallery.uss"] = (1, "U-CL PROPAGATE: swapped for kit parts"),
-            ["Assets/Framework/Media/Runtime/Page/MediaPage.uss"] = (7, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Services/Runtime/Ui/Packs/Packs.uss"] = (5, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Services/Runtime/Ui/Path/Path.uss"] = (24, "U-CL PROPAGATE: swapped for kit parts"),
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = (19, "U-CL PROPAGATE: swapped for kit parts"),
@@ -263,12 +262,12 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(lower, "fewer look switches than allowed: lower the allowance:\n" + string.Join("\n", lower));
         }
 
-        [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x .ts-subrow__close { opacity: 0.9; }", "paint")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x .ts-subrow__close { opacity: 0.9; }", "paint")]
         [TestCase("Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss", ".card-x--on { background-color: var(--ts-ink); }", "state")]
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x { --hand-lw: 1.2; }", "hand")]
-        [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x .ts-bubble--solid { background-color: var(--ts-ink); }", "paint")]
-        [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x > .ts-icon { color: var(--ts-ink); }", "paint")]
-        [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x--lit { opacity: 0.5; }", "state")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x .ts-bubble--solid { background-color: var(--ts-ink); }", "paint")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x > .ts-icon { color: var(--ts-ink); }", "paint")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x--lit { opacity: 0.5; }", "state")]
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x--in { opacity: 0.5; }", "state")]
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".ts-style-balloons .md-x { margin-top: var(--ts-space-2); }", "look")]
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".ts-voice-editorial .md-x { margin-top: var(--ts-space-2); }", "look")]
@@ -458,10 +457,10 @@ namespace TileStories.Editor.Tests
         {
             var sheets = Directory.GetFiles("Assets/Framework", "*.uss", SearchOption.AllDirectories).Select(f => f.Replace('\\', '/'))
                 .Where(p => !p.StartsWith("Assets/Framework/Services/Runtime/Ui/")).ToList();
-            Assert.IsTrue(sheets.Any(p => p.EndsWith("/MediaPage.uss")), "precondition: the domains' sheets were read");
+            Assert.IsTrue(sheets.Any(p => p.EndsWith("/MediaGallery.uss")), "precondition: the domains' sheets were read");
             var found = sheets.SelectMany(p => ThumbPaint(p, File.ReadAllText(p))).ToList();
             Assert.IsEmpty(found, "a sheet paints its own thumb (wear TsMediaFrame.Thumb; keep its size):\n" + string.Join("\n", found));
-            const string planted = "Assets/Framework/Media/Runtime/Page/MediaPage.uss";
+            const string planted = "Assets/Framework/Media/Runtime/Page/MediaGallery.uss";
             Assert.AreEqual(1, ThumbPaint(planted, ".md-x__thumb { width: 48px; border-radius: var(--ts-radius-m); background-size: cover; }").Count, "a planted rounded, cropped thumb turns it red");
             Assert.IsEmpty(ThumbPaint(planted, ".md-x__thumb { width: var(--md-thumb); height: var(--md-thumb); }\n.md-x__card { border-radius: var(--ts-radius-m); background-size: cover; }"), "a thumb's size and another part's face stay green");
         }
@@ -671,7 +670,7 @@ namespace TileStories.Editor.Tests
         public void LayoutOnAKitPart_IsPlacement_AndStaysGreen()
         {
             var blocks = KitBlocks();
-            const string path = "Assets/Framework/Media/Runtime/Page/MediaPage.uss";
+            const string path = "Assets/Framework/Media/Runtime/Page/MediaGallery.uss";
             Assert.IsEmpty(Findings(path, ".md-x .ts-subrow__close { margin-top: var(--ts-space-2); flex-grow: 1; }", blocks));
         }
     }

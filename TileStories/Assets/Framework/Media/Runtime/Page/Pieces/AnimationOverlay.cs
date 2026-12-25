@@ -11,7 +11,6 @@ namespace TileStories.Media
 {
     public sealed class AnimationOverlay
     {
-        public const string Block = "md-anim";
         public const float DefaultLength = 20f;
 
         public static Action<MediaRecord, VisualElement, float> Painter;
@@ -34,9 +33,8 @@ namespace TileStories.Media
         public AnimationOverlay()
         {
             Layer = new VisualElement { name = "animation", pickingMode = PickingMode.Ignore };
-            Layer.AddToClassList(Block);
+            TsStage.Layer(Layer, centre: true);
             Again = new TsIconButton(TsIcons.Reset, "main", "l", () => { Seek(0f); Play(); }) { name = "again", Named = true, Label = AppWords.Get("md_again") };
-            Again.AddToClassList(Block + "__again");
             Again.style.display = DisplayStyle.None;
             Layer.Add(Again);
         }
@@ -97,14 +95,14 @@ namespace TileStories.Media
         {
             row.Clear();
             PlayKey = new TsIconButton(TsIcons.Pause, "main", "l", Toggle) { name = "key-play", tooltip = AppWords.Get("md_key_play"), focusable = false };
-            PlayKey.AddToClassList(MediaItemPage.Block + "__key");
+            PlayKey.AddToClassList(TsCommandRows.KeyClass);
             row.Add(PlayKey);
             Progress = new TsSlider("", 0f) { name = "progress", ValueHidden = true };
-            Progress.AddToClassList(Block + "__progress");
+            Progress.AddToClassList(TsCommandRows.GrowClass);
             Progress.Track.RegisterValueChangedCallback(e => Seek(e.newValue * Length));
             row.Add(Progress);
             Time = new TsText("", "caption") { name = "time", pickingMode = PickingMode.Ignore };
-            Time.AddToClassList(Block + "__time");
+            Time.AddToClassList(TsCommandRows.TimeClass);
             row.Add(Time);
             int styles = Record?.animation?.styles?.Count ?? 0;
             StyleKey = new TsButton(AppWords.Get("md_style"), "glass", "s") { name = "key-style", Icon = TsIcons.Style };

@@ -5,12 +5,11 @@ using TileStories.Services;
 
 namespace TileStories.Media
 {
-    // A video item's picture on the page (md-03): the poster, then the owner's frames, the caption over it.
+    // A video item's picture on the page (md-03): poster, frames, caption.
     // The frame is the poster (preview.image, else the first picture) until the card's video owner has a frame of this item, then its
     // texture; the caption of the moment (VttRule over the record's transcript) on the kit's caption badge over the frame's foot while CC
     public sealed class VideoPiece
     {
-        public const string Block = "md-video";
         public const float Aspect = 16f / 9f;
 
         public VisualElement Root { get; }
@@ -25,19 +24,19 @@ namespace TileStories.Media
         {
             _cues = cues ?? new List<VttRule.Cue>();
             Root = new VisualElement { name = "video" };
-            Root.AddToClassList(Block);
+            TsStage.Piece(Root);
             Root.AddToClassList(TsMediaFrame.Letterbox);
             Poster = new VisualElement { name = "poster", pickingMode = PickingMode.Ignore };
-            Poster.AddToClassList(Block + "__poster");
+            TsStage.Layer(Poster, cover: true);
             if (poster != null) TsMediaFrame.Show(Poster, poster);
             Root.Add(Poster);
             Frame = new Image { name = "frame", scaleMode = ScaleMode.ScaleAndCrop, pickingMode = PickingMode.Ignore };
-            Frame.AddToClassList(Block + "__frame");
+            TsStage.Layer(Frame, cover: true);
             Frame.style.display = DisplayStyle.None;
             Root.Add(Frame);
             Caption = new TsBadge("", "caption") { name = "caption" };
             Caption.Text.Align = "center";
-            Caption.AddToClassList(Block + "__caption");
+            TsStage.Caption(Caption);
             Root.Add(Caption);
             CaptionsOn = captionsOn;
             Show(null, 0f);

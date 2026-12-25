@@ -1,4 +1,4 @@
-// A sheet's vertical drag: the height follows the finger, then SheetMotion rests it.
+// A sheet's vertical drag: the height follows the finger; SheetMotion rests it.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -22,9 +22,10 @@ namespace TileStories.Services
             _draggingClass = draggingClass;
         }
 
-        public void TakeFrom(VisualElement area, bool ownOnly = false)
+        public void TakeFrom(VisualElement area, bool ownOnly = false, bool beforeItsButton = false)
         {
-            area.RegisterCallback<PointerDownEvent>(e => { if (!ownOnly || e.target == e.currentTarget) OnDown(e); });
+            area.RegisterCallback<PointerDownEvent>(e => { if (!ownOnly || e.target == e.currentTarget) OnDown(e); },
+                beforeItsButton ? TrickleDown.TrickleDown : TrickleDown.NoTrickleDown);
             area.RegisterCallback<PointerMoveEvent>(OnMove);
             area.RegisterCallback<PointerUpEvent>(OnUp);
         }

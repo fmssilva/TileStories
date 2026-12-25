@@ -115,7 +115,7 @@ namespace TileStories.Editor.Tests
         [TestCase(".md-x__close { position: absolute; top: var(--ts-bar-top); left: var(--ts-chrome-inset); }")]
         public void APlantedTopInASheet_TurnsTheGuardRed(string line)
         {
-            const string path = "Assets/Framework/Media/Runtime/Page/MediaPage.uss";
+            const string path = "Assets/Framework/Media/Runtime/Page/MediaGallery.uss";
             string text = File.ReadAllText(path);
             Assert.AreEqual(SheetFindings(path, text).Count + 1, SheetFindings(path, text + "\n" + line + "\n").Count, line);
         }
@@ -139,8 +139,8 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(CodeFindings(path, "var foot = new TsPanelBar(row, TsPanelBar.Gradient, TsPanelBar.Bottom);\n" +
                 "bool over = TopBarRule.OverPicture(reach, foot);\nvar veil = new TsBackdrop(TsBackdrop.Words, picture);\n" +
                 "// TopBarRule.Page(card, a, s, r) in a comment\n_fade.Options = FadeEdgeRule.Ink(ground, FadeEdges.Top, 24f, w, false);"), "a bottom bar, a rule read, a veil and a scroll fade");
-            Assert.IsEmpty(SheetFindings("Assets/Framework/Media/Runtime/Page/MediaPage.uss",
-                ".md-page__head { flex-shrink: 0; }\n.md-x__top-shade { opacity: 0; }\n.md-x__band { background-color: var(--ts-clear); }\n.md-x__card { height: var(--ts-space-6); }"),
+            Assert.IsEmpty(SheetFindings("Assets/Framework/Media/Runtime/Page/MediaGallery.uss",
+                ".md-gallery__head { flex-shrink: 0; }\n.md-x__top-shade { opacity: 0; }\n.md-x__band { background-color: var(--ts-clear); }\n.md-x__card { height: var(--ts-space-6); }"),
                 "placing a head, fading a shade out, a clear band and a card's height");
         }
     }

@@ -107,7 +107,7 @@ No tag means every depth and every audience.
 
 ## 4 · The tree
 
-Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 105 nodes, 1137 rows (1036 decided, 37 Unity-only, 64 later; 17 item lists). Nodes shown: 37 built, 27 built (part), 32 planned, 6 later, 3 LAB.
+Generated from `PoiEditor/EditorIndex.json` (index version 1, 2026-12-01): 10 tabs, 105 nodes, 1142 rows (1041 decided, 37 Unity-only, 64 later; 17 item lists). Nodes shown: 37 built, 27 built (part), 32 planned, 6 later, 3 LAB.
 Status: **decided** = settled in the Lab (data shape, rows, flow, look, Unity path): build it as written; **Unity-only** = Unity holds it already or builds it its own way (no Lab design: drawn locked or absent in the Lab); **later** = Unity backlog: not designed in the Lab; its block says when. A row's **Part** is the id of the hand-written part that draws it (§5.8).
 Shown: **built** = every part is drawn in Unity (a drawer, or a live row of the index); built (part): some are; **planned** = decided, waits for its milestone; **later** = designed in the Lab round before its milestone; **LAB** = only the Lab draws it; **generated** = a node's and a tab's `shown` is written by render_index.py from the C# sources (the [EditorPart] and [EditorRow] ids, the rows with a `field`), never typed; --check fails on a stale value; EditorShownRule is its twin in C#. The Editor dims every part without a registered drawer and shows its milestone as a chip; EditorPartRegistry fails a part whose block is in BuiltBlocks without a drawer.
 Block: the Unity milestone that builds it (_6.0 plan §4): M1 … M15 (M2.0 = M2's step 0, the design system; M2a · M2b · M2c = M2's three rounds); LAB = never built; none = no Unity part. A node or tab over several milestones lists them ("M1 · M12"); its parts and rows carry their own.
@@ -657,7 +657,7 @@ A bar, a row or a message only picks a surface (depth, tone, step) and its lines
 A tab shared by every style, beside Materials and Effects: the structure is the same in every style; the style dresses it and gives the effects' defaults. A page picks a template (the Detail Card Sheet page; a story, a block's page and a term Full page with hero; Explore and You List page; Settings Form page; the AR screen AR screen).
 
 - **Scope:** App · **Owner:** Services · **Status:** decided · **Block:** M2.1 · **Shown:** built
-- **Parts, in order:** `ap:tpl` Page templates (M2.1)
+- **Parts, in order:** `ap:tpl` Page templates (M2.1) · `ap:item` Item page (new; U-KIT-ITEM)
 - **Unity:** TsScreen forms page/paper/sheet/over (Kit/Page/TsScreen) + PageView; gallery TplSheet/TplFull/TplList/TplForm/TplAr
 - **Test:** its Test sub-foldout (DomainTest) and each row's demo hook
 
@@ -676,6 +676,11 @@ A tab shared by every style, beside Materials and Effects: the structure is the 
 | The card-only parts → card.card-controls | decided |  | `ap:tpl` | Navigation bar, Open Row, section opener, block frame, page foot, Next up: reference rows to 4.1, 4.2 and 4.6. |
 | Map | later · M9 |  | `ap:tpl` | A shared map component (moved up from 4.3's element look); waits on Unity's map engine. |
 | Demo screen | decided |  | `ap:tpl` | Opens a level-5 page template (sheet, full page, list, form, AR screen) of the component gallery in the Game view, in the four looks. *options Sheet · Full page · List · Form · AR screen; default "sheet".* |
+| Item block, smallest | decided |  | `ap:item` | The item block's smallest height on an item page, in cm on the screen: the description panel never covers more, so the item always shows whole. One value for every look. *range 3-6.* |
+| Panel, hides under | decided |  | `ap:item` | Let go with the description panel lower than this, in cm, and it hides: only the ⌃ stays to bring it back. A flick down hides it too. One value for every look. *range 0.5-2.* |
+| Magnet reach | decided |  | `ap:item` | Let go this near the item's natural base, in cm, and the divider snaps to it (half as near to the top: the panel's highest). Elsewhere the divider stays where it was let go; a flick up takes the panel to its highest. Under Reduce motion the snaps are instant. *range 0.2-1.5.* |
+| Full view, commands' seconds → app.design-system.media-kit.item-full-controls | decided |  | `ap:item` | Full view is a state of the item page, not a page on the path: the commands show for the client's seconds (Media: 1.2.9's row), then only ⌃ and the head's ‹ stay; a touch brings them back. ‹, the Full button and the phone's back leave it, and the page comes back as it was (panel height and scroll). |
+| Item page demo | decided |  | `ap:item` | Opens the item page skeleton with demo data in the Game view, in the four looks, at the picked moment: at rest, dragged, the panel at its highest or hidden with ⌃, full view with its commands and after their seconds, the play list's first playing, a numbered point open, the item laid in the world. *options At rest · Dragged · Panel highest · Panel hidden · Full, commands · Full, after the seconds · Animate playing · A point open · Item in the world; default "rest".* |
 
 ##### 1.2.7 · Effects and motion [D]
 

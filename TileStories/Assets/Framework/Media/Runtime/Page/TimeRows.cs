@@ -72,9 +72,9 @@ namespace TileStories.Media
                     disc.tooltip = AppWords.Get("md_key_" + id);
                     button = disc;
                 }
-                button.AddToClassList(MediaItemPage.Block + "__key");
+                button.AddToClassList(TsCommandRows.KeyClass);
                 button.focusable = false;
-                if (key.Main) button.AddToClassList(MediaItemPage.Block + "__key--main");
+                if (key.Main) button.AddToClassList(TsCommandRows.MainKeyClass);
                 row.Add(button);
                 made[id] = button;
             }

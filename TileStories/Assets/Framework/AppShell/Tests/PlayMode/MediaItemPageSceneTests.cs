@@ -145,7 +145,7 @@ namespace TileStories.Tests
             using (new CardTestInput.FixedGameViewSize(390, 844))
             {
                 yield return Open("m_procession", false);
-                Assert.IsFalse(Page.Q("entry-1").ClassListContains(MediaItemPanel.Block + "__entry--open") || Page.Q("entry-2").ClassListContains(MediaItemPanel.Block + "__entry--open"),
+                Assert.IsFalse(Page.Q("entry-1").ClassListContains(TsPointList.Block + "__entry--open") || Page.Q("entry-2").ClassListContains(TsPointList.Block + "__entry--open"),
                     "the points list starts closed");
                 var two = Page.Q<TsPointMarker>("point-2");
                 Assert.IsTrue(two.ClassListContains(TsPointMarker.CategoryClass + "2"), "point 2 wears category colour 2");
@@ -160,7 +160,7 @@ namespace TileStories.Tests
                 Assert.IsTrue(ThemeController.TryResolverFor(frame, out var theme) && theme.TryColour(TsShowFrame.GoldToken, out gold), "precondition: the gold");
                 Assert.AreEqual((Color32)gold, (Color32)frame.Ink, "the chosen frame is the kit's soft gold, never the point's colour");
                 var entry2 = Page.Q("entry-2");
-                Assert.IsTrue(entry2.ClassListContains(MediaItemPanel.Block + "__entry--open"), "its row opened");
+                Assert.IsTrue(entry2.ClassListContains(TsPointList.Block + "__entry--open"), "its row opened");
                 Assert.IsNotNull(entry2.Q<TsPanel>("entry-highlight"), "the highlight round the last tapped row");
                 Assert.AreEqual(headTop, entry2.Q("entry-row").worldBound.yMin - entry2.worldBound.yMin, 0.5f, "opening keeps the row's margins");
                 yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-1")));
@@ -244,14 +244,18 @@ namespace TileStories.Tests
                 yield return Open("m_procession", false);
                 yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("slot-full")));
                 yield return Frames(3);
-                Assert.IsTrue(Page.ClassListContains(MediaItemPage.Block + "--full"));
-                Assert.IsFalse(Page.ClassListContains(MediaItemPage.Block + "--bare"), "the commands show first");
+                Assert.IsTrue(Page.ClassListContains(TsItemPage.Block + "--full"));
+                Assert.IsFalse(Page.ClassListContains(TsItemPage.Block + "--bare"), "the commands show first");
+                var whole = Page.Q("md-item-page").worldBound;
+                var piece = Page.Q("md-picture").worldBound;
+                Assert.AreEqual(whole.yMin, piece.yMin, 1f, "the picture runs under the head (md-23)");
+                Assert.AreEqual(whole.yMax, piece.yMax, 1f, "and fills the page to its foot");
                 float wait = Media.Settings.item.full_controls_s > 0f ? Media.Settings.item.full_controls_s : MediaKitDefaults.FullControlsS;
                 yield return new WaitForSecondsRealtime(wait + 0.4f);
-                Assert.IsTrue(Page.ClassListContains(MediaItemPage.Block + "--bare"), "then only \u2303 stays");
+                Assert.IsTrue(Page.ClassListContains(TsItemPage.Block + "--bare"), "then only \u2303 stays");
                 yield return CardTestInput.Tap(Page.panel, Middle(Page.Q("stage")));
                 yield return Frames(3);
-                Assert.IsFalse(Page.ClassListContains(MediaItemPage.Block + "--bare"), "a touch brings them back");
+                Assert.IsFalse(Page.ClassListContains(TsItemPage.Block + "--bare"), "a touch brings them back");
             }
         }
 
@@ -278,7 +282,7 @@ namespace TileStories.Tests
                 yield return Frames(3);
                 Assert.AreEqual("d:d2", Media.State.Page.Point, "a point is tappable in Full");
                 Assert.IsTrue(Page.Q<TsPointMarker>("point-2").Chosen);
-                Assert.IsTrue(Page.ClassListContains(MediaItemPage.Block + "--full"), "and Full stays");
+                Assert.IsTrue(Page.ClassListContains(TsItemPage.Block + "--full"), "and Full stays");
             }
         }
 
@@ -589,7 +593,7 @@ namespace TileStories.Tests
                         var item = MediaPageMount.Current.Page;
                         var picture = item.Plate.Query<VisualElement>().Where(e => e.resolvedStyle.backgroundImage.texture != null).First()?.resolvedStyle.backgroundImage.texture;
 
-                        UiEffects.Play(item.Plate.Q(className: "md-page__stage") ?? item.Plate, EffectRoles.Celebrate);
+                        UiEffects.Play(item.Plate.Q(className: TsItemPage.Block + "__stage") ?? item.Plate, EffectRoles.Celebrate);
                         yield return new WaitForSecondsRealtime(0.45f);
                         yield return MediaPagePrints.Shot(run, "s16_lay", pair, "normal");
                         yield return new WaitForSecondsRealtime(1.2f);
@@ -719,6 +723,73 @@ namespace TileStories.Tests
             }
             finally
             {
+                _suffix = "";
+                _folder = Folder;
+                MediaPagePrints.Leave(Session);
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_ItemSkeleton([Values("final")] string run)
+        {
+            _folder = "rounds/U-KIT-ITEM/prints";
+            try
+            {
+                using (new CardTestInput.FixedGameViewSize(390, 844))
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        _suffix = "_" + pair;
+                        _with3D = true;
+                        yield return Open("m_procession", false);
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return Print("md_rest");
+                        var item = MediaPageMount.Current.Page.Item;
+                        float clock = 10f;
+                        var drag = item.Panel.Motion.Drag;
+                        drag.Clock = () => clock;
+                        drag.Begin(500f);
+                        for (int i = 1; i <= 4; i++) { clock += 0.5f; drag.To(500f - 30f * i); }
+                        drag.End();
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return Print("md_dragged");
+                        item.HidePanel();
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return Print("md_hidden");
+                        item.ShowPanel();
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("slot-full")));
+                        yield return Frames(6);
+                        yield return Print("md_full_shown");
+                        float wait = Media.Settings.item.full_controls_s > 0f ? Media.Settings.item.full_controls_s : MediaKitDefaults.FullControlsS;
+                        yield return new WaitForSecondsRealtime(wait + 0.6f);
+                        yield return Print("md_full_after");
+                        item.LeaveFull();
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsPointMarker>("point-2")));
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return Print("md_point");
+                        Media.Close();
+                        AppScreens.Router?.ClosePath();
+                        yield return Frames(2);
+                        yield return Open("m_procession", true);
+                        yield return CardTestInput.Settle(0.6f);
+                        yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("slot-full")));
+                        yield return Frames(6);
+                        yield return Print("md_full_path");
+                        Media.Close();
+                        SelectionEventBus.Clear();
+                        AppScreens.Router?.ClosePath();
+                        _with3D = false;
+                        yield return Frames(2);
+                    }
+                }
+            }
+            finally
+            {
+                _with3D = false;
                 _suffix = "";
                 _folder = Folder;
                 MediaPagePrints.Leave(Session);

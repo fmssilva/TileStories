@@ -387,7 +387,7 @@ namespace TileStories.Tests
                 Assert.AreEqual("m_room", ItemPage.Record.id);
                 Assert.AreEqual(DisplayStyle.None, Pano.PlanTile.resolvedStyle.display, "Full has no mini-plan (md-23): the dock would cover it");
                 yield return Frames(2);
-                Assert.IsFalse(ItemPage.View.Root.ClassListContains("md-page--no-labels"), "two keys fit: Full keeps their words (MD-585)");
+                Assert.IsFalse(ItemPage.View.Root.ClassListContains(TsItemPage.NoLabelsClass), "two keys fit: Full keeps their words (MD-585)");
                 Media.Close();
                 yield return Frames(2);
                 Assert.AreEqual(0, DeviceAttitude.Users, "the page left: its sensor follower let go");

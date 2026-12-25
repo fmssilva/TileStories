@@ -1,4 +1,5 @@
-// U-CL-PROP-MEDIA: composition proof on the App tab's demo pages and the Media prints: top bars are TsTopBar, taps live in kit controls, kit buttons wear the glass.
+// Composition proof on the demo pages and Media prints (U-CL-PROP-MEDIA).
+// Top bars are TsTopBar, taps live in kit controls, kit buttons wear the glass.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -46,14 +47,13 @@ namespace TileStories.Tests
         public static readonly List<Finding> Clients = new();
         public static readonly Dictionary<string, string> Known = new()
         {
-            ["(b) tap outside a kit control | VisualElement .md-page__stage"] = "Media: the stage's tap (chrome on/off) is the page's; proposal: TsMediaFrame owns a Tapped event",
-            ["(b) tap outside a kit control | VisualElement .md-picture"] = "Media: the picture's point taps; proposal: TsMediaFrame + TsPointMarker own them",
-            ["(b) tap outside a kit control | VisualElement .md-model"] = "Media: the 3D stage's orbit and point taps; proposal: TsMediaFrame owns the orbit gesture",
-            ["(b) tap outside a kit control | VisualElement .md-pano"] = "Media: the 360 view's look-around and point taps; proposal: TsMediaFrame owns the look gesture",
-            ["(b) tap outside a kit control | VisualElement .md-panel__entry"] = "Media: the point rows are hand-built; proposal: TsListRow (thumb, title, line, expand)",
-            ["(b) tap outside a kit control | TsText .unity-text-element .unity-label .ts-type in .md-panel__transcript"] = "Media: transcript lines seek on tap; proposal: a kit read-along list (TsReadAlong lines)",
+            ["(b) tap outside a kit control | VisualElement .ts-item-page__stage"] = "Kit: the item skeleton's stage touch shows full view's commands again (TsItemPage, U-KIT-ITEM)",
+            ["(b) tap outside a kit control | VisualElement .ts-stage"] = "Media: the pieces' point taps, orbit and look-around on the kit stage slot; proposal: TsMediaFrame owns the gestures",
+            ["(b) tap outside a kit control | TsPanel .ts-panel .ts-panel--glass .ts-surface in .ts-item-page__column"] = "Kit: the item panel drags and taps on its whole face (TsItemPanel's SheetMotion, U-KIT-ITEM)",
+            ["(b) tap outside a kit control | VisualElement .ts-point-list__entry"] = "Kit: the point rows' open/close tap (TsPointList, U-KIT-ITEM)",
+            ["(b) tap outside a kit control | TsText .unity-text-element .unity-label .ts-type in .ts-item-panel__section"] = "Media: transcript lines seek on tap; proposal: a kit read-along list (TsReadAlong lines)",
             ["(b) tap outside a kit control | TsText .unity-text-element .unity-label .ts-type in .guide-panel__head-words"] = "Guide domain: the head words open the panel; its round",
-            ["(b) tap outside a kit control | TsPanel .ts-panel .ts-panel--solid .ts-surface in .md-panel__points"] = "Media: the open point's card closes on tap; proposal: TsListRow's open state",
+            ["(b) tap outside a kit control | TsPanel .ts-panel .ts-panel--solid .ts-surface in .ts-point-list"] = "Kit: the open point's card closes on tap (TsPointList, U-KIT-ITEM)",
             ["(b) tap outside a kit control | VisualElement .unity-scroll-view__content-container .unity-scroll-view__content-container--horizontal .card-"] = "Card domain: the card's picture tracks (a ScrollView of its own); proposal: TsScroll strip, in the Card round",
             ["(b) tap outside a kit control | UIDocumentRootElement"] = "AppShell: the app root's own tap (close what floats); not a control",
             ["(b) tap outside a kit control | VisualElement .poi-card"] = "Card domain: the card's handle and header drag/tap; proposal: TsSheet's grabber and head",

@@ -3752,6 +3752,21 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-KIT-HELPERS-5: the wall frame''s corners at the low of their breath (H13: solid gold on the tiles)'
+    - name: --ts-cmp-item-block-min-cm
+      value: 4
+      role: 
+      state: 0
+      note: 'U-KIT-ITEM: the item block''s smallest height on an item page, in cm on the screen (the panel never covers more)'
+    - name: --ts-cmp-item-panel-hide-cm
+      value: 1
+      role: 
+      state: 0
+      note: 'U-KIT-ITEM: a panel let go under this height, in cm, hides and leaves only its up arrow'
+    - name: --ts-cmp-item-magnet-cm
+      value: 0.6
+      role: 
+      state: 0
+      note: 'U-KIT-ITEM: a panel let go this close to the item''s natural base, in cm, rests on it'
     - name: --ts-cmp-helper-pop
       value: 0.18
       role: 

@@ -12,7 +12,6 @@ namespace TileStories.Media
     // The view in a window, never black. Drag, pinch, double tap = the entry view; Turn with the phone; its points, path points and the mini-plan cone.
     public sealed class PanoramaPiece
     {
-        public const string Block = "md-pano";
         public const string AspectToken = "--ts-media-pano-aspect";
         private const float EaseShare = 0.25f;
         private const float SensorNoiseDegrees = 0.05f;
@@ -56,7 +55,7 @@ namespace TileStories.Media
             State = _target = Entry;
 
             Root = new VisualElement { name = "pano" };
-            Root.AddToClassList(Block);
+            TsStage.Piece(Root);
             Root.RegisterCallback<DetachFromPanelEvent>(_ => { _sensor?.Pause(); EndAttitude(); });
             Root.RegisterCallback<AttachToPanelEvent>(_ =>
             {
@@ -65,14 +64,14 @@ namespace TileStories.Media
                 _sensor?.Resume();
             });
             Surface = new VisualElement { name = "pano-surface", pickingMode = PickingMode.Ignore };
-            Surface.AddToClassList(Block + "__surface");
+            TsStage.Layer(Surface);
             Root.Add(Surface);
             Points = new TsPointLayer { name = "pano-points" };
             Root.Add(Points);
             PlanTile = new TsPanel("glass") { name = "plan-tile", pickingMode = PickingMode.Ignore };
-            PlanTile.AddToClassList(Block + "__plan");
+            TsStage.Corner(PlanTile, plate: true, offFull: true);
             Plan = new TsMiniPlan();
-            Plan.AddToClassList("md-plan");
+            TsStage.Plan(Plan);
             PlanTile.Add(Plan);
             PlanTile.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
             Root.Add(PlanTile);

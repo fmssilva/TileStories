@@ -1080,6 +1080,12 @@
     --ts-cmp-edge-rim-spread: 3.5;
     /* U-KIT-HELPERS-5: the wall frame's corners at the low of their breath (H13: solid gold on the tiles) */
     --ts-cmp-show-frame-wall-breath-low: 0.85;
+    /* U-KIT-ITEM: the item block's smallest height on an item page, in cm on the screen (the panel never covers more) */
+    --ts-cmp-item-block-min-cm: 4;
+    /* U-KIT-ITEM: a panel let go under this height, in cm, hides and leaves only its up arrow */
+    --ts-cmp-item-panel-hide-cm: 1;
+    /* U-KIT-ITEM: a panel let go this close to the item's natural base, in cm, rests on it */
+    --ts-cmp-item-magnet-cm: 0.6;
     /* U-KIT-HELPERS-1: Playful's pop: a chevron's scale over 1 as it lights */
     --ts-cmp-helper-pop: 0.18;
     /* U-KIT-HELPERS-2: the pointer arrow length in the world (H3) */
@@ -2303,6 +2309,9 @@
     --ts-cmp-helper-toward-low: 0.85;
     --ts-cmp-edge-rim-spread: 3.5;
     --ts-cmp-show-frame-wall-breath-low: 0.85;
+    --ts-cmp-item-block-min-cm: 4;
+    --ts-cmp-item-panel-hide-cm: 1;
+    --ts-cmp-item-magnet-cm: 0.6;
     --ts-cmp-helper-pop: 0.18;
     --ts-cmp-arrow-cm: 12;
     --ts-cmp-arrow-lean: 30;

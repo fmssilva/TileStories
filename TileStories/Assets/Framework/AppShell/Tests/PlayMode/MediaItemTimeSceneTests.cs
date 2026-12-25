@@ -15,9 +15,8 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The item page's time kinds on the REAL LivingRoom (U-MD7b): a video, an audio and a picture with animations, in-memory records over
-    // the wall's own clips, played through the card's real owners. Real taps: +10 / -10 move the time, a segment of the time bar seeks to
-    // its chapter, a transcript line seeks to its start and lights, Animate plays the first over the picture, swaps the kind row and
+    // The item page's time kinds on the real LivingRoom, by real taps.
+    // Video and audio time, chapters, transcript seek, Animate's in-page play list.
     [Category("AppShell")]
     [Category("Media")]
     public class MediaItemTimeSceneTests : SearchSceneFixture
@@ -254,7 +253,7 @@ namespace TileStories.Tests
             Assert.AreEqual(0, ItemPage.AnimationPlaying, "Animate plays the first at once (MD-140)");
             Assert.IsNotNull(ItemPage.KindRow.Q("progress"), "the kind row swaps to the animation's: play, progress, time, Style");
             var first = ItemPage.Panel.AnimationRows[0];
-            Assert.AreEqual("main", first.Q<TsIconButton>("anim-play").Kind, "the playing row is marked by its key (md-08: no chosen ring)");
+            Assert.AreEqual("main", first.Q<TsIconButton>("play-key").Kind, "the playing row is marked by its key (md-08: no chosen ring)");
             Assert.GreaterOrEqual(first.Progress, 0f, "and its progress line");
             yield return Seconds(0.45f);
             Assert.Greater(ItemPage.Panel.Scroll.scrollOffset.y, 10f, "the panel scrolled to Watch it come alive (MD-153)");
@@ -436,6 +435,34 @@ namespace TileStories.Tests
                 finally { MediaPagePrints.Leave(Session); }
             }
             Assert.IsEmpty(found, string.Join("\n", found));
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_ItemAnimate([Values("final")] string run)
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    foreach (string pair in MediaPagePrints.Pairs)
+                    {
+                        MediaPagePrints.Look(pair);
+                        yield return MediaPagePrints.Wall(Session, "normal");
+                        yield return Open("m_procession", null, true);
+                        yield return Tap(Page.Q("slot-animate"));
+                        ItemPage.Animation.Seek(8f);
+                        yield return Seconds(0.8f);
+                        yield return new WaitForEndOfFrame();
+                        var tex = ScreenCapture.CaptureScreenshotAsTexture();
+                        try { File.WriteAllBytes(TestEvidence.PathFor("rounds/U-KIT-ITEM/prints", "md_animate_" + pair + ".png"), tex.EncodeToPNG()); }
+                        finally { Object.Destroy(tex); }
+                        yield return Close();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.Settle(0.4f);
+                    }
+                }
+                finally { MediaPagePrints.Leave(Session); }
+            }
         }
 
         [UnityTest, Explicit("prints")]

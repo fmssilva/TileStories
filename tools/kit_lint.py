@@ -42,6 +42,10 @@ Checks (each a section in the output):
                         TsMoveArrows, U-KIT-HELPERS-2) built outside the kit (Services/Runtime/Ui:
                         its owner Helpers and the parts that hold one) by `new X(`/`new X {` or a typed field/property `X name = new(`; a client asks
                         Helpers.Show(kind, target, owner). Demos (Dev/) and tests are not read. Baseline: today's builders, each with its HELPERS round
+  22 item by hand      U-KIT-ITEM (25 Dec): an item page's divider, full view or Back inside done outside the kit (Services/Runtime/Ui): a
+                        `new SheetMotion(`, a `.Drag.TakeFrom(`, ItemSplitRule. / ItemFullRule. / FullViewRule, or `BackInside =`; a client page
+                        composes TsItemPage (kit.md L5) and hands it data. Demos (Dev/) and tests are not read. Mirrored by
+                        UiKitGuardTests.NoPageReimplementsTheItemSkeleton. Baseline: the card's own sheet drag (its Card round)
   15 icon by name     U-ICONS-1 (23 Dec): a drawing name (UiIcons) as a string in an icon position (new TsIcon/TsIconButton/
                         TsAnimatedIcon("x"), Icon/Key/Glyph/Function = "x", Animate/AddTool/ShowTag("x"), ActionDef's icon, ItemRef's icon,
                         CardIconKeys.Glyph("x"), UXML icon="x") outside Ui/Components/Icons/: ask the function (TsIcons.Map). A content symbol
@@ -842,6 +846,12 @@ OWNER_RULES = (
               (KIT_UI,),
               "a helper built by hand: ask the helpers' owner, Helpers.Show(kind, target, owner) (kit.md «Helpers»)",
               ("EdgeIndicatorView", "TsComet", "TsShowFrame", "TsHelperArrow", "TsHelperFigure", "TsMoveArrows")),
+    OwnerRule("22 item by hand", "item by hand",
+              r"\bnew\s+SheetMotion\s*\(|(?<=\.)Drag\s*\.\s*TakeFrom\s*\(|\b(?:ItemSplitRule|ItemFullRule|FullViewRule)\b|\bBackInside\s*=(?!=)",
+              # the item skeleton owns its divider, full view and Back inside (TsItemPage, TsItemPanel; U-KIT-ITEM)
+              (KIT_UI,),
+              "an item page's divider, full view or Back inside by hand: compose TsItemPage and hand it data (kit.md L5)",
+              ("SheetMotion", "TakeFrom", "ItemSplitRule", "ItemFullRule", "FullViewRule", "BackInside")),
 )
 
 
@@ -1215,10 +1225,10 @@ SECTION_OF_TAG = {"literal ratchet": "1 literal ratchet", "one glass": "7 one gl
                   "order in assets": "20 order in assets", **{r.tag: r.section for r in OWNER_RULES}}
 SECTION_ORDER = ["1 literal ratchet", "7 one glass", "8 client pages", "9 domain UI classes", "10 path by hand", "11 raw controls",
                  "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name", "16 icon outside the list", "18 world order by hand",
-                 "19 world depth by hand", "20 order in assets", "21 helper by hand", "other"]
+                 "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "other"]
 # sections born with U-KIT-GUARD2: every baseline line says why it stays (its finding, its round)
 REASONED = {"10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name",
-            "18 world order by hand", "19 world depth by hand", "20 order in assets", "21 helper by hand"}
+            "18 world order by hand", "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand"}
 NAMES_OWNER = re.compile(r"\bfinding \d+|\bU-[A-Z0-9]+")
 COUNTED = re.compile(r"^(.*) x(\d+) \(([^()]+)\)$")
 
@@ -1305,6 +1315,7 @@ BLOCK_WHY = {
     "19 world depth by hand": "offsets along the wall's normal outside WorldDepth (U-WORLD-LAYERS-0 snapshot); a line leaves with its round",
     "20 order in assets": "draw orders saved in scenes and prefabs (U-WORLD-LAYERS-0 snapshot); a line leaves with its round",
     "21 helper by hand": "helper parts built outside Helpers (U-KIT-HELPERS-1 snapshot); a line leaves with its HELPERS round",
+    "22 item by hand": "an item page's divider, full view or Back inside outside TsItemPage (U-KIT-ITEM snapshot); a reason a line",
     "other": "problems with no section tag",
 }
 

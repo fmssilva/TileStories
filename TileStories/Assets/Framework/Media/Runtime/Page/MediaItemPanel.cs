@@ -1,3 +1,6 @@
+// The Media item page's panel words, put in the kit's item panel.
+// The first line, group, heading, a 3D's part or stop, chapter, caption, credit, About, the points (the kit's TsPointList), the parts,
+// the transcript, the animations (the kit's TsPlayList), the invitations, Coming soon. The panel, its drag and stops are TsItemPage's.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,19 +8,14 @@ using UnityEngine.UIElements;
 using TileStories.Data;
 using TileStories.Services;
 using TileStories.Wall;
-using Stop = TileStories.Services.SheetStopRule.Stop;
 
 namespace TileStories.Media
 {
-    // The item page's glass panel: grabber, about, points and animations.
     public sealed class MediaItemPanel
     {
-        public const string Block = "md-panel";
-
-        public TsPanel Root { get; }
-        public VisualElement Grabber { get; }
-        public TsChevron Chevron { get; }
-        public ScrollView Scroll { get; }
+        public TsItemPanel Panel { get; }
+        public TsPanel Root => Panel.Root;
+        public TsScroll Scroll => Panel.Scroll;
         public TsText FirstLine { get; }
         public TsText Group { get; }
         public TsText Heading { get; }
@@ -25,11 +23,10 @@ namespace TileStories.Media
         public TsPointMarker CaptionPoint { get; }
         public VisualElement CreditRow { get; }
         public TsText Credit { get; }
-        private string _caption = "";
         public VisualElement About { get; }
-        public VisualElement Points { get; }
-        public TsText PointsTitle { get; }
-        public List<VisualElement> Entries { get; } = new();
+        public TsPointList Points { get; }
+        public TsText PointsTitle => Points.Title;
+        public List<VisualElement> Entries => Points.Entries;
         public VisualElement Invites { get; }
         public TsEmptyState Soon { get; private set; }
         public TsText Chapter { get; }
@@ -38,17 +35,14 @@ namespace TileStories.Media
         public TsText TranscriptHeading { get; }
         public List<TsText> Lines { get; } = new();
         public int LitLine { get; private set; } = -1;
-        private bool _follow;
-        public VisualElement Animations { get; }
-        public TsText AnimationsTitle { get; }
-        public List<TsListRow> AnimationRows { get; } = new();
-        public Stop Stop { get; private set; } = Stop.Half;
+        public TsPlayList Animations { get; }
+        public List<TsListRow> AnimationRows => Animations.Rows;
         public VisualElement Feature { get; }
         public VisualElement PartsList { get; }
         public List<TsListRow> PartRows { get; } = new();
+        public bool Headline { get; set; }
 
         public event Action<string> EntryTapped;
-        public event Action<Stop> StopChosen;
         public event Action<string> Invited;
         public event Action<string> LinkTapped;
         public event Action<float> LineTapped;
@@ -57,90 +51,57 @@ namespace TileStories.Media
         public event Action<string> PartTapped;
         public event Action<int> StopStepped;
 
-        public MediaItemPanel()
+        private string _caption = "", _title = "", _chapterTitle = "";
+        private bool _follow;
+        private readonly VisualElement _captionRow;
+
+        public MediaItemPanel() : this(new TsItemPanel(), new TsPointList(), new TsPlayList()) { }
+
+        public MediaItemPanel(TsItemPanel panel, TsPointList points, TsPlayList animations)
         {
-            Root = new TsPanel("glass") { name = "md-panel", Pick = ComponentPicks.PagePanel };
-            Root.AddToClassList(Block);
-            Grabber = new TsGrabber(Toggle);
-            Grabber.AddToClassList(Block + "__grabber");
-            Root.Add(Grabber);
-            Chevron = new TsChevron(TsChevron.Down, TsChevron.Primary, Toggle) { name = "chevron" };
-            Chevron.AddToClassList(Block + "__chevron");
-            Root.Add(Chevron);
-            var scroll = new TsScroll(ScrollViewMode.Vertical) { name = "scroll" };
-            scroll.MaskFade(scroll.contentContainer, TsScroll.Mask.Edges);
-            Scroll = scroll;
-            Scroll.AddToClassList(Block + "__scroll");
-            Root.Add(Scroll);
-            FirstLine = new TsText("", "caption") { name = "first-line", pickingMode = PickingMode.Ignore };
-            FirstLine.AddToClassList(Block + "__first");
-            Scroll.Add(FirstLine);
-            Group = new TsText("", "eyebrow") { name = "group", pickingMode = PickingMode.Ignore };
-            Group.AddToClassList(Block + "__group");
-            Group.style.display = DisplayStyle.None;
-            Scroll.Add(Group);
-            Heading = new TsText("", "title") { name = "heading", pickingMode = PickingMode.Ignore };
-            Heading.AddToClassList(Block + "__transcript-heading");
-            Heading.style.display = DisplayStyle.None;
-            Scroll.Add(Heading);
+            Panel = panel;
+            Points = points;
+            Animations = animations;
+            FirstLine = Text("first-line", "caption", TsItemPanel.FirstClass);
+            Group = Text("group", "eyebrow", null);
+            Heading = Text("heading", "title", TsItemPanel.HeadingClass);
             Feature = new VisualElement { name = "feature" };
-            Feature.AddToClassList(Block + "__feature");
+            Feature.AddToClassList(TsItemPanel.FeatureClass);
             Feature.style.display = DisplayStyle.None;
             Scroll.Add(Feature);
-            Chapter = Text("chapter", "eyebrow");
+            Chapter = Text("chapter", "eyebrow", TsItemPanel.ChapterClass);
             Scroll.Insert(Scroll.IndexOf(Heading), Chapter);
-            Caption = Text("caption", "body");
-            var captionRow = new VisualElement { name = "caption-row", pickingMode = PickingMode.Ignore };
-            captionRow.AddToClassList(Block + "__caption-row");
-            Scroll.Insert(Scroll.IndexOf(Caption), captionRow);
+            Caption = new TsText("", "body") { name = "caption", pickingMode = PickingMode.Ignore };
             CaptionPoint = new TsPointMarker(1) { name = "caption-point", pickingMode = PickingMode.Ignore };
-            CaptionPoint.AddToClassList(Block + "__caption-point");
             CaptionPoint.style.display = DisplayStyle.None;
             CaptionPoint.RegisterCallback<GeometryChangedEvent>(_ => IndentCaption());
-            captionRow.Add(Caption);
-            captionRow.Add(CaptionPoint);
+            _captionRow = TsItemPanel.LeadRow(Caption, CaptionPoint);
+            Scroll.Add(_captionRow);
             Credit = new TsText("", "caption") { name = "credit", pickingMode = PickingMode.Ignore, Lead = true };
-            CreditRow = InfoRow(Credit);
+            CreditRow = TsItemPanel.InfoRow(Credit);
             CreditRow.name = "credit-row";
             Scroll.Add(CreditRow);
             About = new VisualElement { name = "about" };
-            About.AddToClassList(Block + "__about");
             About.style.display = DisplayStyle.None;
             Scroll.Add(About);
-            Points = new VisualElement { name = "points" };
-            Points.AddToClassList(Block + "__points");
-            PointsTitle = new TsText("", "eyebrow") { name = "points-title", pickingMode = PickingMode.Ignore };
-            Points.Add(PointsTitle);
+            Points.EntryTapped += a => EntryTapped?.Invoke(a);
+            Points.LinkTapped += o => LinkTapped?.Invoke(o);
             Scroll.Add(Points);
-            PartsList = new VisualElement { name = "parts" };
-            PartsList.AddToClassList(Block + "__points");
+            PartsList = TsItemPanel.Section("parts");
             PartsList.style.display = DisplayStyle.None;
             Scroll.Add(PartsList);
-            Transcript = new VisualElement { name = "transcript" };
-            Transcript.AddToClassList(Block + "__transcript");
+            Transcript = TsItemPanel.Section("transcript");
             TranscriptTitle = new TsText("", "eyebrow") { name = "transcript-title", pickingMode = PickingMode.Ignore };
             Transcript.Add(TranscriptTitle);
-            TranscriptHeading = new TsText("", "title") { name = "transcript-heading", pickingMode = PickingMode.Ignore };
-            TranscriptHeading.AddToClassList(Block + "__transcript-heading");
+            TranscriptHeading = new TsText("", "heading") { name = "transcript-heading", pickingMode = PickingMode.Ignore };
+            TranscriptHeading.AddToClassList(TsItemPanel.HeadingClass);
             Transcript.Add(TranscriptHeading);
             Transcript.style.display = DisplayStyle.None;
             Scroll.Add(Transcript);
-            Animations = new VisualElement { name = "animations" };
-            Animations.AddToClassList(Block + "__animations");
-            AnimationsTitle = new TsText("", "eyebrow") { name = "animations-title", pickingMode = PickingMode.Ignore };
-            Animations.Add(AnimationsTitle);
-            Animations.style.display = DisplayStyle.None;
+            Animations.Played += i => AnimationTapped?.Invoke(i);
             Scroll.Add(Animations);
-            Invites = new VisualElement { name = "invites" };
-            Invites.AddToClassList(Block + "__invites");
+            Invites = TsItemPanel.Section("invites");
             Scroll.Add(Invites);
-        }
-
-        public void UseStop(Stop stop)
-        {
-            Stop = stop == Stop.Peek || stop == Stop.Dismissed ? Stop.Peek : Stop.Half;
-            Root.EnableInClassList(Block + "--peek", Stop == Stop.Peek);
-            Chevron.Direction = Stop == Stop.Peek ? TsChevron.Up : TsChevron.Down;
         }
 
         public void ShowWords(MediaRecord record, string firstLine)
@@ -163,22 +124,6 @@ namespace TileStories.Media
 
         public void ShowHeading(string words) => Words(Heading, words);
 
-        public static VisualElement InfoRow(params TsText[] words)
-        {
-            var row = new VisualElement { pickingMode = PickingMode.Ignore };
-            row.AddToClassList(Block + "__info");
-            var icon = new TsIcon(TsIcons.Info) { pickingMode = PickingMode.Ignore };
-            icon.AddToClassList(TsText.QuietClass);
-            row.Add(icon);
-            foreach (var w in words)
-            {
-                w.AddToClassList(Block + "__info-words");
-                if (row.childCount > 1) w.AddToClassList(Block + "__info-words--next");
-                row.Add(w);
-            }
-            return row;
-        }
-
         private void IndentCaption()
         {
             bool point = CaptionPoint.style.display != DisplayStyle.None && _caption != "";
@@ -195,25 +140,30 @@ namespace TileStories.Media
         public void ShowPoints(MediaRecord record, string chosen, IReadOnlyList<string> open, Texture2D picture,
             Func<string, (string Tag, string Words, Texture2D Thumb)> link, bool listed = true)
         {
-            foreach (var e in Entries) e.RemoveFromHierarchy();
-            Entries.Clear();
             var all = MediaPointRule.All(record);
-            Points.style.display = all.Count == 0 || !listed ? DisplayStyle.None : DisplayStyle.Flex;
             CaptionPoint.style.display = all.Count > 0 && !listed ? DisplayStyle.Flex : DisplayStyle.None;
             IndentCaption();
-            PointsTitle.Words = string.Format(AppWords.Get("md_in_this_picture"), all.Count);
-            for (int i = 0; i < all.Count; i++)
+            var entries = new List<TsPointList.Entry>();
+            foreach (var (point, home) in all)
             {
-                var (point, home) = all[i];
                 string address = MediaPointRule.PrefixOf(home) + ":" + point.id;
-                var box = BoxOf(point, home);
                 bool opened = address == chosen || (open != null && System.Linq.Enumerable.Contains(open, address));
-                var entry = Entry(point, i, picture, box, opened, address == chosen, opened ? link : null);
-                entry.name = "entry-" + (i + 1);
-                TsTap.Hook(entry, () => EntryTapped?.Invoke(address), look: TsTap.Looks.None);
-                Entries.Add(entry);
-                Points.Add(entry);
+                var entry = new TsPointList.Entry
+                {
+                    Address = address, Name = PlaceText.Visitor.Of(point.name), Text = PlaceText.Visitor.Of(point.text), Box = BoxOf(point, home),
+                    Open = opened, Chosen = address == chosen,
+                };
+                if (opened && link != null && !string.IsNullOrEmpty(point.opens))
+                {
+                    var (tag, words, thumb) = link(point.opens);
+                    entry.Opens = point.opens;
+                    entry.LinkTag = tag;
+                    entry.LinkWords = words;
+                    entry.LinkThumb = thumb;
+                }
+                entries.Add(entry);
             }
+            Points.Show(string.Format(AppWords.Get("md_in_this_picture"), all.Count), entries, picture, listed);
         }
 
         public void ShowPart(MediaPart part, string when, string opens)
@@ -234,14 +184,11 @@ namespace TileStories.Media
             Feature.Clear();
             Feature.style.display = index < 0 ? DisplayStyle.None : DisplayStyle.Flex;
             if (index < 0) return;
-            var head = new VisualElement { name = "stop-head" };
-            head.AddToClassList(Block + "__stop-head");
-            head.Add(new TsChevron(TsChevron.Left, TsChevron.Secondary, () => StopStepped?.Invoke(-1)) { name = "stop-previous", tooltip = AppWords.Get("md_stop_previous") });
             var eyebrow = new TsText(string.Format(AppWords.Get("md_stop_of"), index + 1, count), "eyebrow") { name = "stop-eyebrow", pickingMode = PickingMode.Ignore };
-            eyebrow.AddToClassList(Block + "__stop-eyebrow");
-            head.Add(eyebrow);
-            head.Add(new TsChevron(TsChevron.Right, TsChevron.Secondary, () => StopStepped?.Invoke(1)) { name = "stop-next", tooltip = AppWords.Get("md_stop_next") });
-            Feature.Add(head);
+            Feature.Add(TsItemPanel.StopHead(
+                new TsChevron(TsChevron.Left, TsChevron.Secondary, () => StopStepped?.Invoke(-1)) { name = "stop-previous", tooltip = AppWords.Get("md_stop_previous") },
+                eyebrow,
+                new TsChevron(TsChevron.Right, TsChevron.Secondary, () => StopStepped?.Invoke(1)) { name = "stop-next", tooltip = AppWords.Get("md_stop_next") }));
             if (!string.IsNullOrEmpty(text)) Feature.Add(new TsText(text, "body") { name = "stop-text", pickingMode = PickingMode.Ignore });
         }
 
@@ -274,8 +221,7 @@ namespace TileStories.Media
             {
                 if (invite.Id == InviteBlocksRule.ComesAlive)
                 {
-                    var eyebrow = new TsText(string.Format(AppWords.Get("md_invite_comes_alive"), invite.Count), "eyebrow") { name = "invite-" + invite.Id };
-                    Invites.Add(eyebrow);
+                    Invites.Add(new TsText(string.Format(AppWords.Get("md_invite_comes_alive"), invite.Count), "eyebrow") { name = "invite-" + invite.Id });
                     continue;
                 }
                 bool tiles = invite.Id == InviteBlocksRule.OnItsTiles;
@@ -289,18 +235,9 @@ namespace TileStories.Media
             FirstLine.style.display = DisplayStyle.None;
             Caption.style.display = CreditRow.style.display = Points.style.display = Invites.style.display = DisplayStyle.None;
             Soon = new TsEmptyState(title, line) { name = "soon" };
-            Soon.AddToClassList(Block + "__soon");
             Scroll.Add(Soon);
             return Soon;
         }
-
-        public void Reveal(int index)
-        {
-            if (index >= 0 && index < Entries.Count) TsScroll.GlideTo(Scroll, () => Points.layout.y);
-        }
-
-        public bool Headline { get; set; }
-        private string _title = "", _chapterTitle = "";
 
         public void ShowChapter(string eyebrow, string title = "")
         {
@@ -314,7 +251,7 @@ namespace TileStories.Media
             bool shown = on && cues != null && cues.Count > 0;
             Transcript.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
             if (shown) Scroll.Add(CreditRow);
-            else Scroll.Insert(Scroll.IndexOf(Caption.parent) + 1, CreditRow);
+            else Scroll.Insert(Scroll.IndexOf(_captionRow) + 1, CreditRow);
             TranscriptTitle.Words = title ?? "";
             Words(TranscriptHeading, heading);
             foreach (var l in Lines) { TsReadAlong.Of(l)?.Detach(); l.RemoveFromHierarchy(); }
@@ -325,7 +262,7 @@ namespace TileStories.Media
             {
                 float start = cue.Start;
                 var line = new TsText(cue.Text, "body") { name = "line-" + (Lines.Count + 1), Quiet = true };
-                line.AddToClassList(Block + "__line");
+                line.AddToClassList(TsItemPanel.LineClass);
                 TsTap.Hook(line, () => LineTapped?.Invoke(start), look: TsTap.Looks.None);
                 Transcript.Add(line);
                 Lines.Add(line);
@@ -343,14 +280,14 @@ namespace TileStories.Media
             {
                 if (LitLine >= 0 && LitLine < Lines.Count)
                 {
-                    Lines[LitLine].RemoveFromClassList(Block + "__line--lit");
+                    Lines[LitLine].RemoveFromClassList(TsItemPanel.LitClass);
                     Lines[LitLine].Quiet = true;
                     TsReadAlong.Of(Lines[LitLine])?.Clear();
                 }
                 LitLine = index;
                 if (index >= 0 && index < Lines.Count)
                 {
-                    Lines[index].AddToClassList(Block + "__line--lit");
+                    Lines[index].AddToClassList(TsItemPanel.LitClass);
                     Lines[index].Quiet = false;
                     _follow = true;
                 }
@@ -372,64 +309,18 @@ namespace TileStories.Media
 
         public void ShowAnimations(IReadOnlyList<(string Name, string Line, string About, Texture2D Thumb)> rows)
         {
-            foreach (var r in AnimationRows) r.RemoveFromHierarchy();
-            AnimationRows.Clear();
-            Animations.style.display = rows != null && rows.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            if (rows == null) return;
-            AnimationsTitle.Words = string.Format(AppWords.Get("md_invite_comes_alive"), rows.Count);
-            for (int i = 0; i < rows.Count; i++)
-            {
-                int index = i;
-                var row = new TsListRow(rows[i].Name, rows[i].Line) { name = "anim-" + (i + 1), About = rows[i].About };
-                row.AddToClassList(Block + "__anim");
-                if (rows[i].Thumb != null) row.Picture = rows[i].Thumb;
-                row.Tapped += () => AnimationTapped?.Invoke(index);
-                Animations.Add(row);
-                AnimationRows.Add(row);
-            }
+            var entries = new List<TsPlayList.Entry>();
+            if (rows != null) foreach (var r in rows) entries.Add(new TsPlayList.Entry(r.Name, r.Line, r.About, r.Thumb));
+            Animations.Show(string.Format(AppWords.Get("md_invite_comes_alive"), entries.Count), entries);
         }
 
-        public void MarkAnimation(int playing, float progress, bool paused, Action<int> play, Action<int> expand)
-        {
-            for (int i = 0; i < AnimationRows.Count; i++)
-            {
-                var row = AnimationRows[i];
-                bool on = i == playing;
-                row.Progress = on ? progress : -1f;
-                int index = i;
-                var end = row.Trailing;
-                if (end == null)
-                {
-                    end = new VisualElement { name = "end" };
-                    end.AddToClassList(Block + "__anim-end");
-                    end.Add(new TsIconButton(TsIcons.Play, "glass", "m", () => play?.Invoke(index)) { name = "anim-play" });
-                    if (row.About != "") end.Add(new TsChevron(TsChevron.Down, TsChevron.Secondary, () => expand?.Invoke(index)) { name = "anim-expand" });
-                    row.Trailing = end;
-                }
-                var key = end.Q<TsIconButton>("anim-play");
-                key.Kind = on ? "main" : "glass";
-                key.Icon = on && !paused ? TsIcons.Pause : TsIcons.Play;
-                var chevron = end.Q<TsChevron>("anim-expand");
-                if (chevron != null) chevron.Direction = row.Expanded ? TsChevron.Up : TsChevron.Down;
-            }
-        }
+        public void MarkAnimation(int playing, float progress, bool paused) => Animations.Mark(playing, progress, paused);
 
-        public void RevealAnimations()
-        {
-            if (Animations.style.display == DisplayStyle.None || float.IsNaN(Animations.layout.y)) return;
-            TsScroll.GlideTo(Scroll, () => Animations.layout.y);
-        }
-
-        private void Toggle()
-        {
-            UseStop(Stop == Stop.Peek ? Stop.Half : Stop.Peek);
-            StopChosen?.Invoke(Stop);
-        }
-
-        private TsText Text(string name, string role)
+        private TsText Text(string name, string role, string cls)
         {
             var t = new TsText("", role) { name = name, pickingMode = PickingMode.Ignore };
-            t.AddToClassList(Block + "__" + name);
+            if (cls != null) t.AddToClassList(cls);
+            t.style.display = DisplayStyle.None;
             Scroll.Add(t);
             return t;
         }
@@ -450,71 +341,16 @@ namespace TileStories.Media
 
         private const float ThumbShare = 0.25f, EquirectAspect = 2f;
 
-        private VisualElement Entry(MediaPoint point, int index, Texture2D picture, Rect box, bool open, bool chosen,
-            Func<string, (string Tag, string Words, Texture2D Thumb)> link)
-        {
-            var entry = new VisualElement();
-            entry.AddToClassList(Block + "__entry");
-            entry.EnableInClassList(Block + "__entry--open", open);
-            if (chosen)
-            {
-                var highlight = new TsPanel("nested") { name = "entry-highlight", pickingMode = PickingMode.Ignore };
-                highlight.AddToClassList(Block + "__entry-highlight");
-                entry.Add(highlight);
-            }
-            var head = new VisualElement { name = "entry-row", pickingMode = PickingMode.Ignore };
-            head.AddToClassList(Block + "__entry-row");
-            head.Add(new TsPointMarker(index + 1) { Chosen = chosen, pickingMode = PickingMode.Ignore });
-            head.Add(Thumb(picture, box));
-            var words = new VisualElement { pickingMode = PickingMode.Ignore };
-            words.AddToClassList(Block + "__entry-words");
-            words.Add(new TsText(PlaceText.Visitor.Of(point.name), "heading") { name = "entry-name", pickingMode = PickingMode.Ignore });
-            if (!open) words.Add(new TsText(PlaceText.Visitor.Of(point.text), "caption") { name = "entry-line", pickingMode = PickingMode.Ignore });
-            head.Add(words);
-            head.Add(new TsChevron(open ? TsChevron.Up : TsChevron.Down, TsChevron.Secondary) { name = "entry-chevron", pickingMode = PickingMode.Ignore });
-            entry.Add(head);
-            if (!open) return entry;
-            entry.Add(new TsText(PlaceText.Visitor.Of(point.text), "body") { name = "entry-text", pickingMode = PickingMode.Ignore });
-            if (string.IsNullOrEmpty(point.opens) || link == null) return entry;
-            var (tag, title, thumb) = link(point.opens);
-            var pill = new TsPictureLink(thumb, tag, title) { name = "link" };
-            pill.AddToClassList(Block + "__link");
-            string opens = point.opens;
-            pill.clicked += () => LinkTapped?.Invoke(opens);
-            entry.Add(pill);
-            return entry;
-        }
-
         private VisualElement Card(string id, Texture2D picture, string eyebrow, string line, string icon, bool cta)
         {
-            var card = new TsPanel("glass") { name = "invite-" + id };
-            card.AddToClassList(Block + "__invite");
             var thumb = new VisualElement { name = "thumb", pickingMode = PickingMode.Ignore };
-            thumb.AddToClassList(Block + "__invite-thumb");
             TsMediaFrame.Thumb(thumb, "m", false);
             if (picture != null) TsMediaFrame.Show(thumb, picture);
             else thumb.style.display = DisplayStyle.None;
-            card.Add(thumb);
             var words = new VisualElement { pickingMode = PickingMode.Ignore };
-            words.AddToClassList(Block + "__entry-words");
             words.Add(new TsText(eyebrow, "eyebrow") { pickingMode = PickingMode.Ignore });
             words.Add(new TsText(line, "body") { pickingMode = PickingMode.Ignore });
-            card.Add(words);
-            card.Add(new TsIconButton(icon, "glass", "l", () => Invited?.Invoke(id)) { Cta = cta });
-            return card;
-        }
-
-        private static VisualElement Thumb(Texture2D picture, Rect box)
-        {
-            var thumb = new VisualElement { pickingMode = PickingMode.Ignore };
-            thumb.AddToClassList(Block + "__thumb");
-            TsMediaFrame.Thumb(thumb, "round");
-            if (picture == null || box.width <= 0f || box.height <= 0f) return thumb;
-            TsMediaFrame.Show(thumb, picture);
-            thumb.style.backgroundSize = new BackgroundSize(Length.Percent(100f / box.width), Length.Percent(100f / box.height));
-            thumb.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Left, Length.Percent(box.width >= 1f ? 0f : box.x / (1f - box.width) * 100f));
-            thumb.style.backgroundPositionY = new BackgroundPosition(BackgroundPositionKeyword.Top, Length.Percent(box.height >= 1f ? 0f : box.y / (1f - box.height) * 100f));
-            return thumb;
+            return TsItemPanel.Card("invite-" + id, thumb, words, new TsIconButton(icon, "glass", "l", () => Invited?.Invoke(id)) { Cta = cta });
         }
     }
 }

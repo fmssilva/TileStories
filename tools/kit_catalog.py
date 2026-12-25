@@ -28,7 +28,7 @@ GALLERY = PROJECT / "Assets/Framework/Services/Dev/ComponentGallery"
 KIT_MD = ROOT / "proj_guides/domains/app-tab/kit.md"
 UI_BASES = {"VisualElement", "Button", "Label", "Toggle", "ScrollView", "TextField", "Image", "BindableElement"}
 # L5: the page skeletons a page is built on (a page = a skeleton + kit parts + data)
-SKELETONS = {"TsScreen", "PageView", "TsScrollPage", "PathPage"}
+SKELETONS = {"TsScreen", "PageView", "TsScrollPage", "PathPage", "TsItemPage"}
 # the skeletons that do not compose PathPage yet: skeleton -> the round that gives it one (U-KIT-AUDIT2 finding 1); shrink only
 SKELETONS_WITHOUT_PATH = {}
 COMPOSES_PATH = re.compile(r"\bnew\s+PathPage\b|:\s*PathPage\b|\bPathPage\s+\w+\s*[{;=]")

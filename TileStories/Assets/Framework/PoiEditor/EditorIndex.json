@@ -7724,6 +7724,12 @@
          "lab": [
           "ap:tpl"
          ]
+        },
+        {
+         "id": "ap:item",
+         "name": "Item page",
+         "status": "decided",
+         "block": "U-KIT-ITEM"
         }
        ],
        "rows": [
@@ -7908,6 +7914,118 @@
           }
          ],
          "default": "sheet"
+        },
+        {
+         "id": "app.design-system.templates.item-page.block-min",
+         "name": "Item block, smallest",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:item",
+         "block": "U-KIT-ITEM",
+         "mark": "new (round U-KIT-ITEM)",
+         "cell": "none",
+         "range": {
+          "min": 3,
+          "max": 6,
+          "step": 0.5
+         },
+         "help": "The item block's smallest height on an item page, in cm on the screen: the description panel never covers more, so the item always shows whole. One value for every look.",
+         "unity": "--ts-cmp-item-block-min-cm (Theme shared numbers) > TsItemPage, ItemSplitRule (Services/Ui/Components/Page); ItemPageRows (Services/Editor/Design)"
+        },
+        {
+         "id": "app.design-system.templates.item-page.panel-hide",
+         "name": "Panel, hides under",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:item",
+         "block": "U-KIT-ITEM",
+         "mark": "new (round U-KIT-ITEM)",
+         "cell": "none",
+         "range": {
+          "min": 0.5,
+          "max": 2,
+          "step": 0.1
+         },
+         "help": "Let go with the description panel lower than this, in cm, and it hides: only the ⌃ stays to bring it back. A flick down hides it too. One value for every look.",
+         "unity": "--ts-cmp-item-panel-hide-cm (Theme shared numbers) > ItemSplitRule.Release; ItemPageRows"
+        },
+        {
+         "id": "app.design-system.templates.item-page.magnet",
+         "name": "Magnet reach",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:item",
+         "block": "U-KIT-ITEM",
+         "mark": "new (round U-KIT-ITEM)",
+         "cell": "none",
+         "range": {
+          "min": 0.2,
+          "max": 1.5,
+          "step": 0.1
+         },
+         "help": "Let go this near the item's natural base, in cm, and the divider snaps to it (half as near to the top: the panel's highest). Elsewhere the divider stays where it was let go; a flick up takes the panel to its highest. Under Reduce motion the snaps are instant.",
+         "unity": "--ts-cmp-item-magnet-cm (Theme shared numbers) > ItemSplitRule.Release; ItemPageRows"
+        },
+        {
+         "id": "app.design-system.templates.item-page.full-controls",
+         "name": "Full view, commands' seconds",
+         "kind": "ref",
+         "status": "decided",
+         "part": "ap:item",
+         "block": "U-KIT-ITEM",
+         "mark": "new (round U-KIT-ITEM)",
+         "to": "app.design-system.media-kit.item-full-controls",
+         "help": "Full view is a state of the item page, not a page on the path: the commands show for the client's seconds (Media: 1.2.9's row), then only ⌃ and the head's ‹ stay; a touch brings them back. ‹, the Full button and the phone's back leave it, and the page comes back as it was (panel height and scroll)."
+        },
+        {
+         "id": "app.design-system.templates.item-page.demo",
+         "name": "Item page demo",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:item",
+         "block": "U-KIT-ITEM",
+         "mark": "new (round U-KIT-ITEM)",
+         "options": [
+          {
+           "key": "rest",
+           "name": "At rest"
+          },
+          {
+           "key": "dragged",
+           "name": "Dragged"
+          },
+          {
+           "key": "max",
+           "name": "Panel highest"
+          },
+          {
+           "key": "hidden",
+           "name": "Panel hidden"
+          },
+          {
+           "key": "full",
+           "name": "Full, commands"
+          },
+          {
+           "key": "bare",
+           "name": "Full, after the seconds"
+          },
+          {
+           "key": "animate",
+           "name": "Animate playing"
+          },
+          {
+           "key": "points",
+           "name": "A point open"
+          },
+          {
+           "key": "world",
+           "name": "Item in the world"
+          }
+         ],
+         "default": "rest",
+         "help": "Opens the item page skeleton with demo data in the Game view, in the four looks, at the picked moment: at rest, dragged, the panel at its highest or hidden with ⌃, full view with its commands and after their seconds, the play list's first playing, a numbered point open, the item laid in the world.",
+         "unity": "ComponentGalleryItemPage (Services/Dev/ComponentGallery), ItemPageRows (Services/Editor/Design)"
         }
        ]
       },
@@ -27167,9 +27285,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1137,
+  "rows": 1142,
   "rowsAddedFromLog": 96,
-  "decided": 1036,
+  "decided": 1041,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,

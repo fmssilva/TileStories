@@ -16,7 +16,7 @@ namespace TileStories.DevTools
         public enum Page { Kit, Start, Hello, Choose, Consent, Controls, Lists, Talk, Overlays, Media, Downloads, Guardian, Assent, Camera, CameraOff, Effects, Nav, Fields, States, Avatar, Recorder, Read, PageBars, PageMarks, MediaControls, Sheet, Timeline, Explore, TplSheet, TplFull, TplList, TplForm, TplAr, Marks, DemoV11Card, DemoV11Chat, DemoV11Cta,
             DemoV12Item, DemoV12Alerts, DemoV12Controls, DemoV12Cards, DemoV12CardBar, DemoV12HomeBar, DemoV12SubRow, DemoV12Media1, DemoV12Media2, DemoV12OnTap, DemoV12Parts, DemoSub1, DemoSub1b, DemoLevel1, DemoLevel1Dark, DemoLevel2, DemoLevel2Dark, DemoLevel3, DemoLevel3Dark, DemoDiscStates,
             DemoLevel4, DemoLevel4Dark, DemoComponents, DemoMessages, DemoTopBars, DemoSeparators, DemoSeparatorsDark, TapLooks, Icons,
-            DemoTopBarsMore, DemoTopBarsPage, DemoTopBarsShapes, Helpers, HelpersDark, Celebrations, CelebrationsDark }
+            DemoTopBarsMore, DemoTopBarsPage, DemoTopBarsShapes, Helpers, HelpersDark, Celebrations, CelebrationsDark, DemoItem }
 
         public static readonly (string style, string mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
@@ -76,7 +76,8 @@ namespace TileStories.DevTools
             Study.UseOptions(style);
             ThemeController.ApplyLook(col, style, mode, partOptions: Study.PartOptions());
             foreach (string c in _formatClasses) col.AddToClassList(c);
-            var built = ComponentGalleryHelpers.Shows(page) ? ComponentGalleryHelpers.Build(page, ComponentGalleryV12Page.Wall() ?? backdrop)
+            var built = ComponentGalleryItemPage.Shows(page) ? ComponentGalleryItemPage.Build(page, ComponentGalleryV12Page.Wall() ?? backdrop)
+                : ComponentGalleryHelpers.Shows(page) ? ComponentGalleryHelpers.Build(page, ComponentGalleryV12Page.Wall() ?? backdrop)
                 : ComponentGalleryCelebrations.Shows(page) ? ComponentGalleryCelebrations.Build(page, ComponentGalleryV12Page.Wall() ?? backdrop)
                 : ComponentGalleryLevels.Shows(page) ? ComponentGalleryLevels.Build(page, ComponentGalleryV12Page.Wall() ?? backdrop)
                 : ComponentGalleryV11Page.Shows(page) ? ComponentGalleryV11Page.Build(page, backdrop)
@@ -114,10 +115,11 @@ namespace TileStories.DevTools
                         look = i;
                         Build();
                         for (int f = 0; f < 4; f++) yield return null;
+                        if (Settle > 0f) yield return new WaitForSecondsRealtime(Settle);
                         if (AfterBuild != null) { AfterBuild(doc.rootVisualElement); for (int f = 0; f < 2; f++) yield return null; }
                         string file = Path.Combine(folder, page.ToString().ToLowerInvariant() + "_" + Looks[i].style + "_" + Looks[i].mode + "_" + fname + ".png");
                         float whole = WholeHeight(doc.rootVisualElement);
-                        if (whole <= doc.rootVisualElement.layout.height + 1f) Save(rt, file);
+                        if (OneScreen || whole <= doc.rootVisualElement.layout.height + 1f) Save(rt, file);
                         else
                         {
                             float scale = rt.width / doc.rootVisualElement.layout.width;
@@ -157,6 +159,10 @@ namespace TileStories.DevTools
         }
 
         public bool WriteRects;
+
+        public float Settle;
+
+        public bool OneScreen;
 
         public Action<VisualElement> AfterBuild;
 

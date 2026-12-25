@@ -402,7 +402,7 @@ namespace TileStories.Tests
             yield return OpenGalleryTile(0);
             string first = Router.Here;
             Item.Page.State.Point = "d:x";
-            Item.Page.State.PanelStop = SheetStopRule.Stop.Full;
+            Item.Page.State.Item.Mode = ItemSplitRule.Max;
             Media.Follow("poi:" + Lamp, Media.Address);
             yield return CardTestInput.Settle(0.5f);
             Assert.AreEqual(CardPath.AddressOf(Lamp), Router.Here, "a place link: the place's line");
@@ -412,7 +412,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.5f);
             Assert.AreEqual(first, Router.Here, "‹: the item's line");
             Assert.AreEqual("d:x", Item.Page.State.Point, "its point as left");
-            Assert.AreEqual(SheetStopRule.Stop.Full, Item.Page.State.PanelStop, "its panel stop as left");
+            Assert.AreEqual(ItemSplitRule.Max, Item.Page.State.Item.Mode, "its panel height as left");
         }
 
         [UnityTest]
@@ -439,7 +439,7 @@ namespace TileStories.Tests
 
             yield return OpenGalleryTile(0);
             string first = Router.Here, item = Media.State.Item;
-            Item.Page.State.PanelStop = SheetStopRule.Stop.Full;
+            Item.Page.State.Item.Mode = ItemSplitRule.Max;
             Item.Page.State.At = 3.25f;
             string other = Media.State.List.First(k => k != item);
             Media.Follow("poi:" + Painting + "/m:" + other, Media.Address);
@@ -453,7 +453,7 @@ namespace TileStories.Tests
             Assert.AreEqual(first, Router.Here, "‹: the first item's line");
             Assert.IsTrue(Item.View.IsOpen);
             Assert.AreEqual(item, Media.State.Item, "the first item again");
-            Assert.AreEqual(SheetStopRule.Stop.Full, Item.Page.State.PanelStop, "its panel as left");
+            Assert.AreEqual(ItemSplitRule.Max, Item.Page.State.Item.Mode, "its panel as left");
             Assert.AreEqual(3.25f, Item.Page.State.At, 0.001f, "its time as left (paused there)");
             Assert.AreEqual(shown, Media.State.List.Count, "its filtered list as left (not the whole set)");
             Assert.AreEqual(MediaRecordKinds.Picture, Media.State.Filter.Kind, "with its filter");
@@ -600,7 +600,7 @@ namespace TileStories.Tests
                     yield return Shot("open-item_" + look + "_2", B);
 
                     string item = Media.State.Item;
-                    Item.Page.State.PanelStop = SheetStopRule.Stop.Full;
+                    Item.Page.State.Item.Mode = ItemSplitRule.Max;
                     Media.Follow("poi:" + Painting + "/m:" + Media.State.List.First(k => k != item), Media.Address);
                     t += 10;
                     yield return CardTestInput.Settle(0.4f);

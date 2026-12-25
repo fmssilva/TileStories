@@ -11,6 +11,7 @@ namespace TileStories.Services
     public partial class TsCommandRows : VisualElement
     {
         public const string Block = "ts-commands";
+        public const string EmptyItemClass = Block + "--empty-item";
         public const string Floors = "floors", Banded = "banded", One = "one", World = "world";
         public static readonly string[] Forms = { Floors, Banded, One, World };
         private string _form = Floors;
@@ -42,6 +43,8 @@ namespace TileStories.Services
         }
 
         public const string FillClass = Block + "--fill";
+        public const string KeyClass = Block + "__key", MainKeyClass = KeyClass + "--main", GrowClass = Block + "__grow", TimeClass = Block + "__time",
+            TimeRowClass = Block + "__item--time", RulerClass = Block + "__ruler";
         [UxmlAttribute] public bool Fill { get => ClassListContains(FillClass); set => EnableInClassList(FillClass, value); }
 
         public const string FoldedClass = Block + "--folded", FoldToken = "--ts-duration-bar-fold";
@@ -158,6 +161,7 @@ namespace TileStories.Services
                 {
                     int shown = Shown(row);
                     floor.EnableInClassList(Block + "__floor--lone", shown == 1);
+                    EnableInClassList(EmptyItemClass, shown == 0);
                     if (shown > 0 && _form != One) TsSurface.Wear(floor, ComponentPicks.Of(floor, ComponentPicks.CommandsItem), "m"); else TsSurface.Bare(floor);
                 }
                 _well = Well;

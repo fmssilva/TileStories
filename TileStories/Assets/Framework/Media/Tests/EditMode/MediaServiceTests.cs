@@ -13,8 +13,8 @@ using Object = UnityEngine.Object;
 
 namespace TileStories.Editor.Tests
 {
-    // MediaService (MD-27, 114, 143, 364): one per session; the stack opens, steps, goes back and closes handing the origin back; a fifth
-    // level is refused; one playback at a time; the events in order; the records are the one list the card reads (CardHost delegates).
+    // MediaService (MD-27, 114, 143, 364): one per session.
+    // The stack opens, steps, goes back and closes handing the origin back; a fifth level is refused; one playback at a time; the events in order; the records are the one list the card reads (CardHost delegates).
     [Category("Media")]
     public class MediaServiceTests
     {
@@ -200,7 +200,7 @@ namespace TileStories.Editor.Tests
             var followed = new List<string>();
             s.Followed += (from, to, missing) => followed.Add(from + " -> " + to + (missing ? " (missing)" : ""));
             Assert.IsTrue(s.Open(set, "", new MediaOrigin("b:block_3")));
-            s.State.Page.PanelScroll = 120f;
+            s.State.Page.Item.Scroll = 120f;
             s.State.Page.At = 7f;
             Assert.IsTrue(s.Open(set, "m_1", null));
             s.State.Page.Point = "d:torreao";
@@ -215,7 +215,7 @@ namespace TileStories.Editor.Tests
 
             s.Back();
             CollectionAssert.AreEqual(new[] { MediaDepthRule.Gallery }, s.Levels, "Back as today: one level");
-            Assert.AreEqual((120f, 7f), (s.State.Page.PanelScroll, s.State.Page.At), "the gallery's own state comes back");
+            Assert.AreEqual((120f, 7f), (s.State.Page.Item.Scroll, s.State.Page.At), "the gallery's own state comes back");
             s.Back();
             Assert.IsFalse(s.IsOpen, "the last one closes");
         }

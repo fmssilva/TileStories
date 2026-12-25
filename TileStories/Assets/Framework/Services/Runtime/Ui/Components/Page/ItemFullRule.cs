@@ -1,12 +1,12 @@
-using TileStories.Data;
-
-namespace TileStories.Media
+// The item page's full view, pure (MD-72, 286, 529; U-KIT-ITEM).
+// The commands show for the client's seconds (none: the kit's 2), then only ⌃ and the head's ‹ stay;
+// a touch shows them again and restarts; under Reduce motion they go and come as a cut.
+namespace TileStories.Services
 {
-    // Full screen's commands (MD-72, 286, 529), pure: at 0 s the head, one row of commands and the item bar show; after the kit's
-    // seconds (item.full_controls_s, 1-3, empty 2) only the up arrow stays; a touch shows them again and the timer starts over;
-    // under Reduce motion they go and come as a cut (no fade). The Guide button leaves with them (U-MD15 reads Shown).
-    public static class FullViewRule
+    public static class ItemFullRule
     {
+        public const float DefaultControlsS = 2f;
+
         public enum View { Shown, Hidden }
 
         public readonly struct Result
@@ -23,10 +23,9 @@ namespace TileStories.Media
             }
         }
 
-        // `sinceShownS` = seconds since the commands last showed; `touched` = the visitor touched the screen this step
         public static Result Of(float sinceShownS, bool touched, bool reduceMotion, float controlsS)
         {
-            float limit = controlsS > 0f ? controlsS : MediaKitDefaults.FullControlsS;
+            float limit = controlsS > 0f ? controlsS : DefaultControlsS;
             if (touched) return new Result(View.Shown, true, reduceMotion);
             return new Result(sinceShownS < limit ? View.Shown : View.Hidden, false, reduceMotion);
         }

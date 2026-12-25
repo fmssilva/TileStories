@@ -12,7 +12,6 @@ namespace TileStories.Media
     // Its points (MD-405, 484) are the kit's Point layer over the picture (TsPointLayer: numbers, the chosen one's gold frame, its number beside it).
     public sealed class PicturePiece
     {
-        public const string Block = "md-picture";
 
         public VisualElement Root { get; }
         public VisualElement Fill => Frame.Fill;
@@ -31,9 +30,9 @@ namespace TileStories.Media
         {
             Picture = picture;
             Root = new VisualElement { name = "md-picture" };
-            Root.AddToClassList(Block);
+            TsStage.Piece(Root);
             Frame = new TsMediaFrame(picture) { name = "frame", Flush = true };
-            Frame.AddToClassList(Block + "__frame");
+            TsStage.Frame(Frame);
             Frame.pickingMode = PickingMode.Ignore;
             Root.Add(Frame.Fill);
             Root.Add(Frame);

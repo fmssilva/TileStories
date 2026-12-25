@@ -217,7 +217,10 @@ namespace TileStories.Tests
             Assert.AreEqual(GalleryBar.Collapsed, Page.Bar, "a scroll down collapses the bar");
             var head = Card.Sheet.Flow.Bar;
             Assert.AreSame(head.FiltersBox, Page.Line.parent, "the top line is pinned inside the card's top bar (U-KIT-TOPBAR)");
-            Assert.AreEqual(head.Bar.worldBound.yMax, head.FiltersBox.worldBound.yMin, 1f, "right under the head's row, no gap");
+            float words = head.Path.Shown ? Mathf.Max(head.Title.worldBound.yMax, head.Path.worldBound.yMax) : head.Title.worldBound.yMax;
+            float gap = 0f;
+            Assert.IsTrue(ThemeController.TryResolverFor(head, out var theme) && theme.TryPixels(SurfaceRule.TopLineGap, out gap), "precondition: the top line gap token");
+            Assert.AreEqual(words + gap, head.FiltersBox.worldBound.yMin, 1f, "the line the bar's line gap under the head's lowest words (U-KIT-TOPBAR-D)");
             Assert.AreEqual(Page.Root.worldBound.width, head.FiltersBox.worldBound.width, 1f, "across the whole page");
             Assert.Greater(head.TopBand.worldBound.yMax, head.FiltersBox.worldBound.yMax, "the bar's one band grown past the filters: only the height changes (U-KIT-TOPBAR-C)");
             Assert.AreEqual(DisplayStyle.None, Page.Pinned.resolvedStyle.display, "no second pinned bar");

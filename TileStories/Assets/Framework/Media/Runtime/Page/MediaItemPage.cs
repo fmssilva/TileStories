@@ -1,6 +1,6 @@
 // The Media item page (md-09, MD-475..489), one per open item.
-// On the app's PageView: the kit Top bar, the plate with the piece and the base bar's slots, the panel and the Item bar;
-// Full lays the picture over the page. Reads and writes the level's MediaItemState.
+// A client of the kit's item skeleton (TsItemPage): it hands the piece, keys, slots, words, points and animations;
+// full view and the divider are the skeleton's. Reads and writes the level's MediaItemState.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -15,30 +15,28 @@ namespace TileStories.Media
 {
     public sealed class MediaItemPage
     {
-        public const string Block = "md-page";
-        public const string TallestToken = "--ts-media-stage-tallest";
-
         public MediaRecord Record { get; }
         public MediaItemState State { get; }
         public PageView View { get; }
-        public TsPanelBar Head { get; }
-        public VisualElement Column { get; }
-        public TsPanel Plate { get; }
-        public VisualElement Stage { get; }
-        public TsCommandRows Commands { get; }
-        public VisualElement KindRow { get; }
-        public VisualElement BaseBar { get; }
+        public TsItemPage Item { get; }
+        public TsPanelBar Head => Item.Head;
+        public VisualElement Column => Item.Column;
+        public TsPanel Plate => Item.ItemBlock;
+        public VisualElement Stage => Item.Stage;
+        public TsCommandRows Commands => Item.Commands;
+        public VisualElement KindRow => Item.Commands.Item;
+        public VisualElement BaseBar => Item.Commands.All;
         public List<TsIconButton> Slots { get; } = new();
         public MediaItemPanel Panel { get; }
-        public TsItemBar ItemBar { get; }
-        public TsChevron FullUp { get; }
+        public TsItemBar ItemBar => Item.ItemBar;
+        public TsChevron FullUp => Item.FullUp;
         public PicturePiece Picture { get; private set; }
         public ThenNowPiece ThenNow { get; private set; }
         public TsIllustration Soon { get; private set; }
         public SeeThroughRuler SeeThrough { get; private set; }
         public TsSegmented SlideFade { get; private set; }
-        public bool IsFull => State.FullShownAt >= 0f;
-        public bool Bare { get; private set; }
+        public bool IsFull => Item.IsFull;
+        public bool Bare => Item.Bare;
         public IReadOnlyList<MediaRecord> List { get; }
         public VideoPiece Video { get; private set; }
         public AudioPiece Audio { get; private set; }
@@ -71,7 +69,7 @@ namespace TileStories.Media
         private float _touchedAt = -1f, _touchedX;
 
         public MediaItemPage(MediaService media, MediaRecord record, MediaItemState state, PageView view, TimeRule time, ICardAudio audio = null,
-            ICardVideo video = null, ICardPreview preview = null)
+            ICardVideo video = null, ICardPreview preview = null, MediaItemPage previous = null)
         {
             _preview = preview;
             _media = media;
@@ -83,43 +81,19 @@ namespace TileStories.Media
             State = state ?? new MediaItemState();
             View = view;
             List = (media?.State.List ?? new List<string>()).Select(Find).Where(r => r != null).ToList();
-            view.Root.AddToClassList(Block);
-            view.Bar.Surface = TsPanelBar.Auto;
-            Head = view.Bar.Band;
-            Head.AddToClassList(Block + "__head");
-            view.Bar.SetDiscs("m");
+            Item = new TsItemPage(view, State.Item, previous?.Item) { Fit = Fit, FullControlsS = _media?.Settings.item.full_controls_s ?? -1f };
             view.Bar.SetNames(AppWords.Get("md_close"), AppWords.Get("md_back"));
             view.Bar.Where.style.display = DisplayStyle.Flex;
             view.Bar.Where.tooltip = AppWords.Get("md_slot_on_the_wall");
             view.Bar.SetTitle(Name(record));
             view.Bar.Subtitle = "";
 
-            Column = Part(view.Page, "column");
-            Plate = new TsPanel("glass") { name = "plate", Pick = ComponentPicks.PagePanel };
-            Plate.AddToClassList(Block + "__plate");
-            Column.Add(Plate);
-            Stage = Part(Plate, "stage");
-            Stage.RegisterCallback<PointerDownEvent>(_ => Touched(), TrickleDown.TrickleDown);
-            Commands = new TsCommandRows { name = "commands", Fill = true };
-            Commands.AddToClassList(Block + "__commands");
-            Commands.Item.AddToClassList(Block + "__kinds");
-            Commands.All.AddToClassList(Block + "__base");
-            Plate.Add(Commands);
-            KindRow = Commands.Item;
-            BaseBar = Commands.All;
-            Panel = new MediaItemPanel();
-            Column.Add(Panel.Root);
+            Panel = new MediaItemPanel(Item.Panel, Item.Points, Item.PlayList);
             Panel.LinkTapped += opens => _media?.Follow(opens, Here());
-            ItemBar = new TsItemBar { name = "item-bar" };
-            ItemBar.AddToClassList(Block + "__itembar");
-            Column.Add(ItemBar);
-            FullUp = new TsChevron(TsChevron.Up, TsChevron.Primary, Touched) { name = "full-up", tooltip = AppWords.Get("md_show_controls") };
-            FullUp.AddToClassList(Block + "__full-up");
-            view.Page.Add(FullUp);
+            FullUp.tooltip = AppWords.Get("md_show_controls");
+            Item.FullChanged += _ => { if (Panorama != null && Record != null) Panel.ShowPoints(Record, State.Point, State.Open, PointsPicture, Link, PointsListed); };
 
             Draw();
-            Stage.RegisterCallback<GeometryChangedEvent>(_ => Fit());
-            view.Page.RegisterCallback<CustomStyleResolvedEvent>(Restyled);
             _lastTick = Time.realtimeSinceStartup;
             _clock = view.Page.schedule.Execute(Tick).Every(100);
             view.Closing += Closing;
@@ -147,19 +121,17 @@ namespace TileStories.Media
             else DrawPicture();
             DrawKinds();
             DrawSlots();
-            Panel.UseStop(State.PanelStop ?? Stop.Half);
             Panel.Headline = Panorama == null;
             Panel.ShowWords(Record, "");
             Panel.ShowPoints(Record, State.Point, State.Open, PointsPicture, Link, PointsListed);
             if (Panorama != null) { Panel.ShowGroup(GroupLine()); Panel.ShowHeading(Name(Record)); }
             Panel.ShowInvites(InviteBlocksRule.Of(Record, CommonSlotsRule.AnimationsOver(_media?.Records ?? new List<MediaRecord>(), Record), true,
                 _media?.Settings.item.invitations ?? ""), Picture?.Picture ?? ThenNow?.ThenPicture ?? Load(PosterOf(Record)));
-            Panel.EntryTapped += address => Apply(PointOpenRule.EntryTap(Record, State.Point, address, State.PanelStop, State.StopBeforePoint), address);
+            Panel.EntryTapped += address => Apply(PointOpenRule.EntryTap(Record, State.Point, address, PanelStop, State.StopBeforePoint), address);
             if (Model != null) ShowPartsList();
-            Panel.StopChosen += stop => State.PanelStop = stop;
             DrawAnimations();
             DrawItemBar();
-            ShowFull();
+            Item.FullLine = LineOf();
             View.Page.schedule.Execute(ShowLines);
         }
 
@@ -175,8 +147,7 @@ namespace TileStories.Media
         private void DrawModel()
         {
             Model = new ModelPiece(_preview, Record, _media?.Settings.item.stage_3d ?? "", PlaceText.Visitor);
-            Plate.Kind = "stage";
-            Plate.AddToClassList(Block + "__plate--model");
+            Item.UseStage(true);
             Model.PartChosen += ShowPart;
             Model.StopShown += ShowStop;
             Panel.PartTapped += id =>
@@ -194,8 +165,7 @@ namespace TileStories.Media
         private void DrawPanorama()
         {
             Panorama = new PanoramaPiece(_preview, Record, _media?.Set, Find, PlaceText.Visitor);
-            Plate.Kind = "stage";
-            Plate.AddToClassList(Block + "__plate--pano");
+            Item.UseStage(true);
             Panorama.PointTapped += TapPoint;
             Panorama.PathTapped += id => _media?.Go(id);
             Panorama.Choose(State.Point);
@@ -204,7 +174,9 @@ namespace TileStories.Media
         }
 
         private void TapPoint(string address) =>
-            Apply(PointTapRule.Tap(Record, State.Point, address, State.PanelStop, State.StopBeforePoint, _media?.Settings.item.point_label ?? ""), address);
+            Apply(PointTapRule.Tap(Record, State.Point, address, PanelStop, State.StopBeforePoint, _media?.Settings.item.point_label ?? ""), address);
+
+        private Stop PanelStop => Item.PanelHidden ? Stop.Peek : Stop.Half;
 
         private string GroupLine()
         {
@@ -254,14 +226,14 @@ namespace TileStories.Media
             string when = part != null && part.when != null && part.when.Count > 0 ? part.when[0].from ?? "" : "";
             Panel.ShowPart(part, when, part == null ? "" : PartsOverlayRule.Opens(part));
             ShowPartsList();
-            if (part != null) { State.PanelStop = Stop.Half; Panel.UseStop(Stop.Half); TsScroll.GlideTo(Panel.Scroll, () => 0f); }
+            if (part != null) { Item.ShowPanel(); Item.Panel.Glide(() => 0f); }
         }
 
         private void ShowStop(int index)
         {
             if (TourKey != null) TourKey.Strong = index >= 0;
             Panel.ShowStop(index, Model.Stops.Count, index >= 0 ? Model.Stops[index].Text : "");
-            if (index >= 0) { Panel.UseStop(Stop.Half); TsScroll.GlideTo(Panel.Scroll, () => 0f); }
+            if (index >= 0) { Item.ShowPanel(); Item.Panel.Glide(() => 0f); }
         }
 
         private void DrawTime(string kind)
@@ -283,8 +255,7 @@ namespace TileStories.Media
                 if (Audio.LoopClip != "" && _videoOwner != null) _videoOwner.PlayLoop(_loop = new VideoTrack(ItemPlayback.PoiOf(Record), Audio.LoopClip, "", true));
             }
             TimeBar = new TsProgress("time", 0f) { name = "time-bar" };
-            TimeBar.AddToClassList(Block + "__timebar");
-            Plate.Insert(Plate.IndexOf(Commands), TimeBar);
+            Item.Over.Add(TimeBar);
             TimeBar.Resized += _ => ShowTime();
             TimeBar.Touched += BarTouched;
             Panel.LineTapped += at => { Playback.Seek(at); ShowTime(); };
@@ -396,7 +367,6 @@ namespace TileStories.Media
                 && BaseOf(r) == Record.id).ToList();
             if (_animations.Count == 0) return;
             Animation = new AnimationOverlay();
-            Animation.Layer.AddToClassList(Block + "__overlay");
             Stage.Add(Animation.Layer);
             var thumb = Load(PictureOf(Record));
             Panel.ShowAnimations(_animations.Select(a => (Name(a), AnimationLine(a, _time, _media?.Records), PlaceText.Visitor.Of(a.caption), thumb)).ToList());
@@ -425,9 +395,10 @@ namespace TileStories.Media
             var settings = _media?.Settings.animate;
             var opened = AnimationViewRule.OnAnimate(_animations, (settings?.plays_first ?? MediaKitDefaults.On) != MediaKitDefaults.Off,
                 (settings?.scroll_to_list ?? MediaKitDefaults.On) != MediaKitDefaults.Off);
-            if (opened.Playing != "") PlayAnimation(_animations.FindIndex(a => a.id == opened.Playing));
+            int first = _animations.FindIndex(a => a.id == opened.Playing);
+            if (first == 0 || opened.ScrollToList) Item.PlayFirst(opened.ScrollToList, first == 0);
+            else if (first > 0) PlayAnimation(first);
             foreach (var slot in Slots) if (slot.name == "slot-" + CommonSlotsRule.Animate) slot.Strong = opened.AnimateSelected;
-            if (opened.ScrollToList) Panel.Scroll.schedule.Execute(() => Panel.RevealAnimations());
         }
 
         public void PlayAnimation(int index)
@@ -441,16 +412,9 @@ namespace TileStories.Media
             MarkAnimations();
         }
 
-        private void Expand(int index)
-        {
-            if (index < 0 || index >= Panel.AnimationRows.Count) return;
-            Panel.AnimationRows[index].Expanded = !Panel.AnimationRows[index].Expanded;
-            MarkAnimations();
-        }
-
         private void MarkAnimations() =>
             Panel.MarkAnimation(AnimationPlaying, Animation != null && Animation.Record != null ? Animation.At / Animation.Length : -1f,
-                Animation == null || !Animation.Playing, PlayAnimation, Expand);
+                Animation == null || !Animation.Playing);
 
         private void DrawThenNow()
         {
@@ -468,8 +432,7 @@ namespace TileStories.Media
 
         private void DrawSoon()
         {
-            Plate.Kind = "stage";
-            Plate.AddToClassList(Block + "__plate--soon");
+            Item.UseStage(false, true);
             Commands.style.display = DisplayStyle.None;
             Soon = new TsIllustration();
             Stage.Add(Soon);
@@ -491,7 +454,7 @@ namespace TileStories.Media
             empty.Actions.Add(new TsButton(AppWords.Get("md_soon_back"), "glass", "m", View.GoBack) { name = "soon-back", Icon = TsIcons.Back });
             if (from == null) return;
             var source = new TsText(Name(from) + PointOf(from, missing.From), "caption") { name = "soon-from-name", pickingMode = PickingMode.Ignore, Lead = true };
-            var row = MediaItemPanel.InfoRow(new TsText(AppWords.Get("md_soon_from"), "caption") { pickingMode = PickingMode.Ignore }, source);
+            var row = TsItemPanel.InfoRow(new TsText(AppWords.Get("md_soon_from"), "caption") { pickingMode = PickingMode.Ignore }, source);
             row.name = "soon-from";
             empty.Add(row);
         }
@@ -532,7 +495,7 @@ namespace TileStories.Media
             if (Playback != null)
             {
                 Keys = TimeRows.Build(KindRow, TimeRows.Keys(Record, Speeds, Playback.Speed), KeyTapped);
-                KindRow.AddToClassList(Block + "__kinds--time");
+                KindRow.AddToClassList(TsCommandRows.TimeRowClass);
                 KindRow.style.display = KindRow.childCount == 0 ? DisplayStyle.None : DisplayStyle.Flex;
                 ShowTime();
                 return;
@@ -551,14 +514,14 @@ namespace TileStories.Media
                     string words = string.Format(AppWords.Get("md_count"), AppWords.Get(parts ? "md_key_parts" : "md_key_tour"), command.Count);
                     var key = new TsButton(words, "outline", "s", parts ? () => UseParts(!Model.PartsOn) : ToggleTour)
                         { name = parts ? "key-parts" : "key-tour", Icon = parts ? TsIcons.Points : TsIcons.GuidedTour, Form = ButtonStateRule.FormChecked };
-                    key.AddToClassList(Block + "__key");
+                    key.AddToClassList(TsCommandRows.KeyClass);
                     if (parts) PartsKey = key; else TourKey = key;
                     KindRow.Add(key);
                 }
                 else if (command.Id == KindCommandsRule.TurnWithPhone && Panorama != null)
                 {
                     TurnKey = new TsIconButton(TsIcons.TurnPhone, "glass", "m", UseGyro) { name = "turn-with-phone", Label = AppWords.Get("md_turn_with_phone"), Form = ButtonStateRule.FormChecked, Strong = Panorama.GyroOn };
-                    TurnKey.AddToClassList(Block + "__key");
+                    TurnKey.AddToClassList(TsCommandRows.KeyClass);
                     KindRow.Add(TurnKey);
                 }
                 else if (command.Id == KindCommandsRule.SlideFade && ThenNow != null)
@@ -585,9 +548,13 @@ namespace TileStories.Media
                 if (slot.IsEmpty) { Commands.AddGap(); continue; }
                 string words = AppWords.Get("md_slot_" + slot.Id);
                 if (slot.Count > 0) words = string.Format(AppWords.Get("md_count"), words, slot.Count);
-                var button = new TsIconButton(IconOf(slot.Id), "glass", "m", slot.Id == CommonSlotsRule.Full || slot.Id == CommonSlotsRule.StepIn ? ToggleFull : null)
+                bool full = slot.Id == CommonSlotsRule.Full || slot.Id == CommonSlotsRule.StepIn;
+                var button = new TsIconButton(IconOf(slot.Id), "glass", "m", full ? Item.ToggleFull : null)
                     { name = "slot-" + slot.Id, Label = words, Cta = slot.Id == CommonSlotsRule.OnTheWall, Form = ButtonStateRule.FormChecked };
                 if (slot.Id == CommonSlotsRule.Animate || slot.Id == CommonSlotsRule.Compose || slot.Id == CommonSlotsRule.OnTheWall) button.Animate(IconOf(slot.Id));
+                if (slot.Id == CommonSlotsRule.Full) Item.FullKey(button);
+                else if (full) button.Strong = Item.IsFull;
+                Item.HideInFull(button, Playback != null && slot.Id != CommonSlotsRule.Full);
                 Slots.Add(Commands.AddSlot(button));
             }
         }
@@ -612,15 +579,16 @@ namespace TileStories.Media
         {
             State.Open = PointOpenRule.After(State.Open, tapped, result.Selected);
             State.Point = result.Selected;
-            State.PanelStop = result.PanelStop;
             State.StopBeforePoint = result.StopBefore;
             Picture?.Choose(State.Point);
             Panorama?.Choose(State.Point);
             Model?.ChoosePoint(State.Point);
             Panel.ShowPoints(Record, State.Point, State.Open, PointsPicture, Link, PointsListed);
-            Panel.UseStop(State.PanelStop ?? Stop.Half);
+            bool hide = result.PanelStop == Stop.Peek || result.PanelStop == Stop.Dismissed;
+            if (hide) Item.HidePanel();
             int entry = result.Entry;
-            if (entry >= 0) Panel.Scroll.schedule.Execute(() => Panel.Reveal(entry));
+            if (entry >= 0) Item.RevealPoint(entry);
+            else if (!hide && result.PanelStop != null) Item.ShowPanel();
         }
 
         private bool PointsListed => Panorama == null || IsFull || !string.IsNullOrEmpty(State.Point);
@@ -639,61 +607,6 @@ namespace TileStories.Media
             Picture?.SeeThrough(amount);
         }
 
-        private void DecideLabels()
-        {
-            if (!IsFull || _labelsDecided) return;
-            float need = 0f;
-            foreach (var row in new[] { KindRow, BaseBar })
-                foreach (var child in row.Children())
-                    if (child.resolvedStyle.display == DisplayStyle.Flex && !float.IsNaN(child.layout.width) && !child.ClassListContains(TsCommandRows.Block + "__gap"))
-                        need += child.layout.width + child.resolvedStyle.marginLeft + child.resolvedStyle.marginRight;
-            float room = Commands.contentRect.width;
-            if (float.IsNaN(room) || room <= 0f) return;
-            _labelsDecided = true;
-            View.Root.EnableInClassList(Block + "--no-labels", need > room);
-        }
-
-        private bool _labelsDecided;
-
-        public bool LeaveFull()
-        {
-            if (!IsFull) return false;
-            ToggleFull();
-            return true;
-        }
-
-        private void ToggleFull()
-        {
-            _labelsDecided = false;
-            View.Root.RemoveFromClassList(Block + "--no-labels");
-            State.FullShownAt = IsFull ? -1f : Time.realtimeSinceStartup;
-            ShowFull();
-        }
-
-        private void ShowFull()
-        {
-            View.Root.EnableInClassList(Block + "--full", IsFull);
-            Commands.Form = IsFull ? TsCommandRows.One : Plate.Kind == "stage" ? TsCommandRows.Banded : TsCommandRows.Floors;
-            if (Panorama != null && Record != null) Panel.ShowPoints(Record, State.Point, State.Open, PointsPicture, Link, PointsListed);
-            Head.Surface = TsPanelBar.Auto;
-            View.Bar.Spare = IsFull ? LineOf() : "";
-            Head.PictureReach = IsFull ? float.PositiveInfinity : float.NaN;
-            if (IsFull) Head.BringToFront(); else Head.SendToBack();
-            foreach (var s in Slots) if (s.name == "slot-" + CommonSlotsRule.Full || s.name == "slot-" + CommonSlotsRule.StepIn) s.Strong = IsFull;
-            bool time = IsFull && Playback != null;
-            foreach (var slot in Slots) slot.EnableInClassList(Block + "__slot--off-full", time && slot.name != "slot-" + CommonSlotsRule.Full);
-            Bare = false;
-            View.Root.RemoveFromClassList(Block + "--bare");
-            Fit();
-        }
-
-        private void Touched()
-        {
-            if (!IsFull) return;
-            State.FullShownAt = Time.realtimeSinceStartup;
-            Step(true);
-        }
-
         private void Tick()
         {
             float now = Time.realtimeSinceStartup, dt = now - _lastTick;
@@ -702,32 +615,17 @@ namespace TileStories.Media
             Soon?.Tick(dt);
             if (Playback != null) ShowTime(dt);
             if (Animation != null && Animation.Playing) { Animation.Tick(dt); MarkAnimations(); }
-            if (IsFull) Step(false);
         }
 
-        private void Step(bool touched)
+        private float Fit(TsItemPage.Fitting f)
         {
-            var result = FullViewRule.Of(Time.realtimeSinceStartup - State.FullShownAt, touched, !UiMotion.Plays(View.Root, MotionRule.Transition),
-                _media?.Settings.item.full_controls_s ?? -1f);
-            bool bare = result.View == FullViewRule.View.Hidden;
-            if (bare == Bare) return;
-            Bare = bare;
-            View.Root.EnableInClassList(Block + "--bare", bare);
-            View.Root.EnableInClassList(Block + "--cut", result.Cut);
-        }
-
-        private void Fit()
-        {
-            float w = Stage.contentRect.width;
-            if (float.IsNaN(w) || w <= 0f) return;
-            float tallest = IsFull ? View.Page.contentRect.height : KitTheme.Number(TallestToken);
-            if (tallest <= 0f) { if (_fitTries++ < 30) Stage.schedule.Execute(Fit); return; }
-            if (IsFull) { Picture?.Cover(w, tallest); Model?.Cover(w, tallest); Panorama?.Cover(w, tallest); }
-            else { Picture?.Fit(w, tallest); Model?.Fit(w, tallest); Panorama?.Fit(w, tallest); }
-            ThenNow?.Fit(w, tallest);
-            if (IsFull) { Video?.Cover(w, tallest); Audio?.Cover(w, tallest); }
-            else { Video?.Fit(w, tallest); Audio?.Fit(w, tallest); }
-            if (IsFull && (Playback != null || Model != null || Panorama != null) && !_labelsDecided) Stage.schedule.Execute(DecideLabels);
+            float w = f.Width, h = f.Height;
+            if (f.Cover) { Picture?.Cover(w, h); Model?.Cover(w, h); Panorama?.Cover(w, h); Video?.Cover(w, h); Audio?.Cover(w, h); }
+            else { Picture?.Fit(w, h); Model?.Fit(w, h); Panorama?.Fit(w, h); Video?.Fit(w, h); Audio?.Fit(w, h); }
+            ThenNow?.Fit(w, h);
+            VisualElement piece = Picture?.Root ?? ThenNow?.Root ?? Model?.Root ?? Panorama?.Root ?? Video?.Root ?? (VisualElement)Audio?.Root;
+            var height = piece?.style.height ?? new StyleLength(StyleKeyword.Auto);
+            return height.keyword == StyleKeyword.Undefined ? height.value.value : 0f;
         }
 
         private void ShowLines()
@@ -735,10 +633,6 @@ namespace TileStories.Media
             View.Bar.Subtitle = "";
             Panel.ShowWords(Record, LineOf());
         }
-
-        private int _fitTries;
-
-        private void Restyled(CustomStyleResolvedEvent _) => Fit();
 
         private string LineOf() => FirstLine(Record, _time, _media?.Records);
 
@@ -762,9 +656,6 @@ namespace TileStories.Media
             Animation?.Stop();
             Model?.Leave();
             Panorama?.Leave();
-            View.Page.UnregisterCallback<CustomStyleResolvedEvent>(Restyled);
-            View.Root.RemoveFromClassList(Block + "--full");
-            View.Root.RemoveFromClassList(Block + "--bare");
         }
 
         private MediaRecord Find(string id) =>
@@ -818,14 +709,6 @@ namespace TileStories.Media
             var segments = ShowTarget.Parse(address ?? "");
             return segments == null || segments.Count == 0 ? "" : (segments[segments.Count - 1].Prefix == ShowTarget.Detail || segments[segments.Count - 1].Prefix == ShowTarget.Point) && segments.Count > 1
                 ? segments[segments.Count - 2].Id : segments[segments.Count - 1].Id;
-        }
-
-        private static VisualElement Part(VisualElement parent, string name)
-        {
-            var e = new VisualElement { name = name };
-            e.AddToClassList(Block + "__" + name);
-            parent?.Add(e);
-            return e;
         }
     }
 }

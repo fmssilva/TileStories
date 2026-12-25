@@ -1,6 +1,6 @@
-// G-B (U-CL C5, AT-215): every button and control is the kit's. Sheet side: a domain rule whose subject is a control and paints it (kit
-// blocks and world bars, G-W, aside). Code side: a raw Button, Toggle, Slider, SliderInt, RadioButton or DropdownField outside the kit in a
-// UI Toolkit file (G-L keeps Label and TextField). Today's are a shrink-only allowance per file, each with the area round that rebuilds it.
+// G-B: every button and control is the kit's (U-CL C5, AT-215).
+// Sheet side: a domain rule painting a control (kit blocks and world bars, G-W, aside). Code side: a raw Button, Toggle, Slider, SliderInt,
+// RadioButton or DropdownField outside the kit in a UI Toolkit file (G-L keeps Label, TextField); a shrink-only allowance per file, each with its round.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -68,7 +68,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs"] = (1, "A14"),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchOverlayView.cs"] = (1, "A14"),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (2, "A14"),
-            ["Assets/Framework/Media/Runtime/Page/MediaPage.uss"] = (1, "A4"),
             ["Assets/Framework/Services/Runtime/Ui/Components/Controls/TsSlider.cs"] = (1, "K10: the kit's slider wraps Unity's Slider (its one owner)"),
             ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControl.uss"] = (1, "A13"),
             ["Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs"] = (2, "A13"),

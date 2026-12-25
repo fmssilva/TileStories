@@ -9,7 +9,6 @@ namespace TileStories.Media
 {
     public sealed class FloatingVideo
     {
-        public const string Block = "md-float";
         public const string Option = "floating_video";
 
         public static FloatingVideo Current { get; private set; }
@@ -31,29 +30,13 @@ namespace TileStories.Media
         {
             _video = video;
             _media = media;
-            Root = new TsPanel("glass") { name = "md-float" };
-            Root.AddToClassList(Block);
-            Frame = new Image { name = "frame", scaleMode = ScaleMode.ScaleAndCrop };
-            Frame.AddToClassList(Block + "__frame");
-            Frame.AddToClassList(TsMediaFrame.Letterbox);
-            if (poster != null) TsMediaFrame.Show(Frame, poster);
-            TsTap.Hook(Frame, Reopen, look: TsTap.Looks.None);
-            Root.Add(Frame);
-            var row = new VisualElement { name = "row" };
-            row.AddToClassList(Block + "__row");
-            PlayKey = new TsIconButton(TsIcons.Pause, "glass", "s", Toggle) { name = "float-play", tooltip = AppWords.Get("md_key_play") };
-            row.Add(PlayKey);
-            var words = new VisualElement { pickingMode = PickingMode.Ignore };
-            words.AddToClassList(Block + "__words");
-            Progress = new TsProgress("bar", 0f) { name = "progress", Thin = true };
-            words.Add(Progress);
-            Time = new TsText("", "small") { name = "time", pickingMode = PickingMode.Ignore };
-            Time.AddToClassList(Block + "__time");
-            words.Add(Time);
-            row.Add(words);
-            CloseKey = new TsIconButton(TsIcons.Close, "glass", "s", () => Close(true)) { name = "float-close", tooltip = AppWords.Get("md_floating_close") };
-            row.Add(CloseKey);
-            Root.Add(row);
+            var face = new TsFloatPlayer(poster, Toggle, () => Close(true), Reopen, AppWords.Get("md_key_play"), AppWords.Get("md_floating_close"));
+            Root = face.Root;
+            Frame = face.Frame;
+            PlayKey = face.PlayKey;
+            Progress = face.Progress;
+            Time = face.Time;
+            CloseKey = face.CloseKey;
             layer.Add(Root);
             _clock = Root.schedule.Execute(Tick).Every(100);
             Tick();

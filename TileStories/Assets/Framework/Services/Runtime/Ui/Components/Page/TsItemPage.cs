@@ -1,0 +1,418 @@
+// The item page skeleton (U-KIT-ITEM, level 5): one item over a PageView.
+// Head, the item block (stage, commands), one divider to the description panel (2 magnets, ⌃), the Item bar; full view a state of the
+// same page (not on the path); a play list and numbered points in the panel; on the wall the block is handed to the world (LayItem).
+using System;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace TileStories.Services
+{
+    public sealed class TsItemPage
+    {
+        public const string Block = "ts-item-page";
+        public const string FullClass = Block + "--full", BareClass = Block + "--bare", CutClass = Block + "--cut", NoLabelsClass = Block + "--no-labels",
+            HiddenClass = Block + "--panel-hidden", PullingClass = Block + "--pulling", WorldClass = Block + "--world", OffFullClass = Block + "__off-full";
+        public const string BlockMinToken = "--ts-cmp-item-block-min-cm", HideToken = "--ts-cmp-item-panel-hide-cm", MagnetToken = "--ts-cmp-item-magnet-cm",
+            TallestToken = "--ts-media-stage-tallest";
+        public const long ClockMs = 100;
+
+        public readonly struct Fitting
+        {
+            public readonly float Width;
+            public readonly float Height;
+            public readonly bool Cover;
+
+            public Fitting(float width, float height, bool cover)
+            {
+                Width = width;
+                Height = height;
+                Cover = cover;
+            }
+        }
+
+        public PageView View { get; }
+        public PathPage Path => View.Path;
+        public ItemPageState State { get; }
+        public TsPanelBar Head { get; }
+        public VisualElement Column { get; }
+        public TsPanel ItemBlock { get; }
+        public VisualElement Stage { get; }
+        public VisualElement Over { get; }
+        public TsCommandRows Commands { get; }
+        public TsItemPanel Panel { get; }
+        public TsChevron PanelUp { get; }
+        public TsItemBar ItemBar { get; }
+        public TsChevron FullUp { get; }
+        public TsPlayList PlayList { get; } = new();
+        public TsPointList Points { get; } = new();
+
+        public Func<Fitting, float> Fit { get; set; }
+        public float FullControlsS { get; set; } = -1f;
+        public string FullLine
+        {
+            get => _fullLine;
+            set
+            {
+                _fullLine = value ?? "";
+                if (IsFull) View.Bar.Spare = _fullLine;
+            }
+        }
+        public Func<VisualElement, IDisposable> LayItem { get; set; }
+
+        public bool IsFull => State.Full;
+        public bool Bare { get; private set; }
+        public bool PanelHidden => State.Mode == ItemSplitRule.Hidden || State.Mode == ItemSplitRule.Rest && Room.RestHides;
+        public PagePlace Place { get; private set; } = PagePlace.Screen;
+        public float PanelHeight => Panel.Motion.TargetHeight;
+        public ItemSplitRule.Room Room { get; private set; }
+
+        public event Action<bool> FullChanged;
+
+        private readonly ScrollPart _scroll;
+        private readonly IVisualElementScheduledItem _clock;
+        private TsIconButton _fullKey;
+        private IDisposable _laid;
+        private float _shownAt = -1f, _naturalFor = float.NaN, _natural;
+        private bool _labelsDecided, _left;
+        private string _fullLine = "";
+        private string _released = ItemSplitRule.Rest;
+        private IVisualElementScheduledItem _hiding;
+
+        public static PageView NewView(VisualElement layer, string rootName, string pageName, string owner)
+        {
+            var view = new PageView(layer, rootName, pageName, owner: owner);
+            view.Root.AddToClassList(Block);
+            view.Page.AddToClassList(Block + "__page");
+            return view;
+        }
+
+        public TsItemPage(PageView view, ItemPageState state, TsItemPage previous = null)
+        {
+            View = view ?? throw new ArgumentNullException(nameof(view));
+            State = state ?? new ItemPageState();
+            if (State.Fresh)
+            {
+                State.Mode = previous != null && previous.PanelHidden ? ItemSplitRule.Hidden : ItemSplitRule.Rest;
+                State.Full = State.Full || previous != null && previous.IsFull;
+            }
+            view.Root.AddToClassList(Block);
+            view.Bar.Surface = TsPanelBar.Auto;
+            view.Bar.SetDiscs("m");
+            Head = view.Bar.Band;
+            Head.AddToClassList(Block + "__head");
+
+            Column = Part(view.Page, "column");
+            ItemBlock = new TsPanel("glass") { name = "item-block", Pick = ComponentPicks.PagePanel };
+            ItemBlock.AddToClassList(Block + "__block");
+            Column.Add(ItemBlock);
+            Stage = Part(ItemBlock, "stage");
+            Stage.RegisterCallback<PointerDownEvent>(_ => Touched(), TrickleDown.TrickleDown);
+            Over = Part(ItemBlock, "over");
+            Commands = new TsCommandRows { name = "commands", Fill = true };
+            Commands.AddToClassList(Block + "__commands");
+            ItemBlock.Add(Commands);
+            Panel = new TsItemPanel();
+            Panel.Root.AddToClassList(Block + "__panel");
+            Column.Add(Panel.Root);
+            PanelUp = new TsChevron(TsChevron.Up, TsChevron.Primary, ShowPanel) { name = "panel-up" };
+            PanelUp.AddToClassList(Block + "__panel-up");
+            Column.Add(PanelUp);
+            Panel.Motion.Drag.TakeFrom(PanelUp, false, true);
+            ItemBar = new TsItemBar { name = "item-bar" };
+            ItemBar.AddToClassList(Block + "__itembar");
+            Column.Add(ItemBar);
+            FullUp = new TsChevron(TsChevron.Up, TsChevron.Primary, Touched) { name = "full-up" };
+            FullUp.AddToClassList(Block + "__full-up");
+            view.Page.Add(FullUp);
+
+            Panel.HideAsked += () => Rest(ItemSplitRule.Hidden, 0f, true);
+            Panel.Motion.Tapped += () => { if (PanelHidden) ShowPanel(); else Rest(ItemSplitRule.Hidden, 0f, true); };
+            Panel.Motion.Snap = (height, velocity) =>
+            {
+                var (mode, panel) = ItemSplitRule.Release(Room, height, velocity);
+                _released = mode;
+                return (mode == ItemSplitRule.Hidden ? SheetStopRule.Stop.Peek : SheetStopRule.Stop.Half, panel);
+            };
+            Panel.Motion.Released += (_, height) => Rest(_released, height, true);
+            Panel.Motion.HeightChanged += _ =>
+            {
+                if (!Panel.Motion.Drag.IsDragging) return;
+                Panel.Root.RemoveFromClassList(TsItemPanel.SettlingClass);
+                View.Root.EnableInClassList(PullingClass, View.Root.ClassListContains(HiddenClass) || View.Root.ClassListContains(PullingClass));
+                Lay();
+            };
+            Panel.Motion.Available = () => Room.Available;
+            _scroll = new ScrollPart(Panel.Scroll);
+            _scroll.Load(new PageState { Scroll = State.Scroll });
+            Panel.Scroll.verticalScroller.valueChanged += v => { if (!_scroll.Holding) State.Scroll = v; };
+
+            view.Path.BackInside = LeaveFull;
+            Column.RegisterCallback<GeometryChangedEvent>(_ => Lay());
+            ItemBlock.RegisterCallback<GeometryChangedEvent>(_ => Lay());
+            view.Page.RegisterCallback<CustomStyleResolvedEvent>(Restyled);
+            _clock = view.Page.schedule.Execute(Tick).Every(ClockMs);
+            view.WhenPageLeaves(Leave);
+            if (State.Full) _shownAt = Time.realtimeSinceStartup;
+            ShowFull();
+            ShowMode();
+        }
+
+        public void UseStage(bool stretch, bool grow = false)
+        {
+            ItemBlock.Kind = "stage";
+            ItemBlock.EnableInClassList(Block + "__block--stretch", stretch);
+            ItemBlock.EnableInClassList(Block + "__block--grow", grow);
+            ShowFull();
+        }
+
+        public void FullKey(TsIconButton key)
+        {
+            _fullKey = key;
+            if (key != null) key.Strong = IsFull;
+        }
+
+        public void HideInFull(VisualElement e, bool hide = true) => e?.EnableInClassList(OffFullClass, hide);
+
+        public bool LeaveFull()
+        {
+            if (!IsFull) return false;
+            ToggleFull();
+            return true;
+        }
+
+        public void ToggleFull()
+        {
+            if (!IsFull)
+            {
+                State.BeforeFull = new ItemPageState { Mode = State.Mode, PanelCm = State.PanelCm, LastCm = State.LastCm, LastMode = State.LastMode, Scroll = State.Scroll };
+                State.Full = true;
+                _shownAt = Time.realtimeSinceStartup;
+            }
+            else
+            {
+                State.Full = false;
+                var before = State.BeforeFull;
+                State.BeforeFull = null;
+                if (before != null)
+                {
+                    State.Mode = before.Mode;
+                    State.PanelCm = before.PanelCm;
+                    State.LastCm = before.LastCm;
+                    State.LastMode = before.LastMode;
+                    State.Scroll = before.Scroll;
+                    _scroll.Load(new PageState { Scroll = before.Scroll });
+                }
+            }
+            _labelsDecided = false;
+            View.Root.RemoveFromClassList(NoLabelsClass);
+            ShowFull();
+            ShowMode();
+            FullChanged?.Invoke(IsFull);
+        }
+
+        public void ShowPanel()
+        {
+            if (!PanelHidden) return;
+            string mode = State.LastMode == ItemSplitRule.Hidden || State.LastMode == "" ? ItemSplitRule.Rest : State.LastMode;
+            if (mode == ItemSplitRule.Rest && Room.RestHides) mode = ItemSplitRule.Max;
+            Rest(mode, mode == ItemSplitRule.Free ? DockHeightRule.ToPt(State.LastCm) : ItemSplitRule.HeightOf(Room, mode, 0f), true);
+        }
+
+        public void HidePanel() => Rest(ItemSplitRule.Hidden, 0f, true);
+
+        public void PlayFirst(bool scrollTo, bool playFirst)
+        {
+            if (PlayList.Rows.Count == 0) return;
+            ShowPanel();
+            if (playFirst)
+            {
+                PlayList.Play(0);
+                PlayList.Open(0, true);
+            }
+            if (scrollTo) GlideWhenLaid(PlayList);
+        }
+
+        public void RevealPoint(int index)
+        {
+            ShowPanel();
+            GlideWhenLaid(index >= 0 && index < Points.Entries.Count ? Points.Entries[index] : Points);
+        }
+
+        private void GlideWhenLaid(VisualElement target, int tries = 20)
+        {
+            Panel.Scroll.schedule.Execute(() =>
+            {
+                bool laid = !float.IsNaN(target.layout.height) && target.layout.height > 0f && Panel.Scroll.verticalScroller.highValue > 0f;
+                if (!laid && tries > 0) GlideWhenLaid(target, tries - 1);
+                else Panel.Glide(() => target.worldBound.y - Panel.Scroll.contentContainer.worldBound.y - Mathf.Max(0f, Panel.Chevron.worldBound.yMax - Panel.Scroll.worldBound.yMin));
+            }).ExecuteLater(ClockMs / 2);
+        }
+
+        public void SetPlace(PagePlace place)
+        {
+            bool world = place == PagePlace.World && LayItem != null;
+            Place = world ? PagePlace.World : PagePlace.Screen;
+            View.Root.EnableInClassList(WorldClass, world);
+            _laid?.Dispose();
+            _laid = null;
+            if (world)
+            {
+                ItemBlock.RemoveFromHierarchy();
+                _laid = LayItem(ItemBlock);
+            }
+            else if (ItemBlock.parent != Column) Column.Insert(0, ItemBlock);
+            _naturalFor = float.NaN;
+            Lay();
+        }
+
+        public void Touched()
+        {
+            if (!IsFull) return;
+            _shownAt = Time.realtimeSinceStartup;
+            Step(true);
+        }
+
+        private void Rest(string mode, float height, bool animate)
+        {
+            View.Root.RemoveFromClassList(PullingClass);
+            if (mode != ItemSplitRule.Hidden)
+            {
+                State.LastMode = mode;
+                State.LastCm = height / DockHeightRule.PtPerCm;
+            }
+            State.Mode = mode;
+            State.PanelCm = height / DockHeightRule.PtPerCm;
+            bool motion = animate && UiMotion.Plays(Panel.Root, MotionRule.Transition);
+            _hiding?.Pause();
+            _hiding = null;
+            if (mode == ItemSplitRule.Hidden && motion)
+            {
+                Panel.Settle(0f, true);
+                _hiding = Panel.Root.schedule.Execute(() => { _hiding = null; ShowMode(); });
+                _hiding.ExecuteLater((long)(KitTheme.Number("--ts-duration") * 1000f));
+                return;
+            }
+            View.Root.EnableInClassList(HiddenClass, false);
+            Panel.Settle(ItemSplitRule.HeightOf(Room, mode, height), motion);
+            ShowMode();
+        }
+
+        private void ShowMode()
+        {
+            View.Root.EnableInClassList(HiddenClass, PanelHidden && !IsFull);
+            Lay();
+        }
+
+        private void ShowFull()
+        {
+            View.Root.EnableInClassList(FullClass, IsFull);
+            Commands.Form = IsFull ? TsCommandRows.One : ItemBlock.Kind == "stage" ? TsCommandRows.Banded : TsCommandRows.Floors;
+            Head.Surface = IsFull ? TsPanelBar.Floating : TsPanelBar.Auto;
+            View.Bar.Spare = IsFull ? _fullLine : "";
+            Head.PictureReach = IsFull ? float.PositiveInfinity : float.NaN;
+            Head.BringToFront();
+            if (_fullKey != null) _fullKey.Strong = IsFull;
+            Bare = false;
+            View.Root.RemoveFromClassList(BareClass);
+            _naturalFor = float.NaN;
+            Lay();
+        }
+
+        private void Tick()
+        {
+            if (IsFull) Step(false);
+        }
+
+        private void Step(bool touched)
+        {
+            var result = ItemFullRule.Of(Time.realtimeSinceStartup - _shownAt, touched, !UiMotion.Plays(View.Root, MotionRule.Transition), FullControlsS);
+            View.Root.EnableInClassList(CutClass, result.Cut);
+            bool bare = result.View == ItemFullRule.View.Hidden;
+            if (bare == Bare) return;
+            Bare = bare;
+            View.Root.EnableInClassList(BareClass, bare);
+            Head.Surface = IsFull && !bare ? TsPanelBar.Floating : TsPanelBar.Auto;
+        }
+
+        private void Lay()
+        {
+            if (_left || Fit == null) return;
+            float w = Stage.contentRect.width;
+            if (float.IsNaN(w) || w <= 0f) return;
+            if (IsFull)
+            {
+                float h = View.Page.layout.height;
+                if (h > 0f) Fit(new Fitting(w, h, true));
+                if (!_labelsDecided) Stage.schedule.Execute(DecideLabels);
+                return;
+            }
+            float column = Column.contentRect.height;
+            if (float.IsNaN(column) || column <= 0f) return;
+            float tallest = KitTheme.Number(TallestToken);
+            if (tallest <= 0f) return;
+            bool world = Place == PagePlace.World;
+            float chrome = world ? 0f : Mathf.Max(0f, Safe(ItemBlock.layout.height) - Safe(Stage.layout.height));
+            float bar = ItemBar.resolvedStyle.display == DisplayStyle.None ? 0f : Safe(ItemBar.layout.height) + Safe(ItemBar.resolvedStyle.marginTop);
+            float up = PanelHidden ? Safe(PanelUp.layout.height) : 0f;
+            float gap = Safe(Panel.Root.resolvedStyle.marginTop);
+            if (!Mathf.Approximately(_naturalFor, w) && !world)
+            {
+                _naturalFor = w;
+                _natural = Fit(new Fitting(w, tallest, false));
+            }
+            float available = column - bar - gap;
+            Room = new ItemSplitRule.Room(available, world ? 0f : _natural + chrome, world ? 0f : DockHeightRule.ToPt(KitTheme.Number(BlockMinToken)),
+                DockHeightRule.ToPt(KitTheme.Number(HideToken)), DockHeightRule.ToPt(KitTheme.Number(MagnetToken)));
+            Panel.Motion.SetStops(new SheetStopRule.Stops(Room.Hide, Room.RestPanel, Room.MaxPanel));
+            bool dragging = Panel.Motion.Drag.IsDragging;
+            float panel = dragging ? Panel.Motion.TargetHeight : ItemSplitRule.HeightOf(Room, State.Mode, DockHeightRule.ToPt(State.PanelCm));
+            if (!dragging && _hiding == null && Mathf.Abs(Panel.Motion.TargetHeight - panel) > 0.5f) Panel.Settle(panel, false);
+            if (!dragging && State.Mode == ItemSplitRule.Rest) View.Root.EnableInClassList(HiddenClass, Room.RestHides && !IsFull);
+            if (world) return;
+            float room = Mathf.Max(0f, available - (PanelHidden && !dragging ? up : panel) - chrome);
+            Fit(new Fitting(w, State.Mode == ItemSplitRule.Rest && !dragging ? Mathf.Min(tallest, room) : room, false));
+        }
+
+        private void DecideLabels()
+        {
+            if (!IsFull || _labelsDecided) return;
+            float need = 0f;
+            foreach (var row in new[] { Commands.Item, Commands.All })
+                foreach (var child in row.Children())
+                    if (child.resolvedStyle.display == DisplayStyle.Flex && !float.IsNaN(child.layout.width) && !child.ClassListContains(TsCommandRows.Block + "__gap"))
+                        need += child.layout.width + child.resolvedStyle.marginLeft + child.resolvedStyle.marginRight;
+            float room = Commands.contentRect.width;
+            if (float.IsNaN(room) || room <= 0f) return;
+            _labelsDecided = true;
+            View.Root.EnableInClassList(NoLabelsClass, need > room);
+        }
+
+        private void Restyled(CustomStyleResolvedEvent _)
+        {
+            _naturalFor = float.NaN;
+            Lay();
+        }
+
+        private void Leave()
+        {
+            _left = true;
+            _clock.Pause();
+            _hiding?.Pause();
+            _laid?.Dispose();
+            _laid = null;
+            View.Page.UnregisterCallback<CustomStyleResolvedEvent>(Restyled);
+            foreach (var c in new[] { FullClass, BareClass, CutClass, NoLabelsClass, HiddenClass, PullingClass, WorldClass }) View.Root.RemoveFromClassList(c);
+            View.Bar.Spare = "";
+        }
+
+        private static float Safe(float v) => float.IsNaN(v) ? 0f : v;
+
+        private static VisualElement Part(VisualElement parent, string name)
+        {
+            var e = new VisualElement { name = name };
+            e.AddToClassList(Block + "__" + name);
+            parent?.Add(e);
+            return e;
+        }
+    }
+}

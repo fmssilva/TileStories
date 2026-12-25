@@ -133,6 +133,12 @@ class OwnerRuleTests(unittest.TestCase):
         self.assertEqual(["TsMoveArrows _arrows=new(", "new TsHelperArrow(", "new TsHelperFigure {"], sorted(hit("helper by hand", CARD, code)))
         self.assertEqual([], hit("helper by hand", "Assets/Framework/Services/Runtime/Ui/Components/Helpers/Helpers.cs", code))
 
+    def test_22_a_planted_item_divider_or_full_view_is_red_the_skeleton_not(self):
+        code = ("class P { void A() { var m = new SheetMotion(root, c); panel.Drag.TakeFrom(grab); var r = ItemSplitRule.Release(room, h, v); "
+                "var f = ItemFullRule.Of(t, false, false, 2f); view.Path.BackInside = () => true; bool same = BackInside == null; } }")
+        self.assertEqual(sorted(["new SheetMotion(", "Drag.TakeFrom(", "ItemSplitRule", "ItemFullRule", "BackInside="]), sorted(hit("item by hand", CARD, code)))
+        self.assertEqual([], hit("item by hand", "Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemPage.cs", code))
+
     def test_a_key_carries_its_count(self):
         out = kit_lint.Problems()
         kit_lint.check_owner_rule(rule("raw control"), out, [(CARD, "using UnityEngine.UIElements; class V { Button a = new Button(), b = new Button(); }")])

@@ -1,9 +1,10 @@
 // The UI kit's literal guard: no literal colour or px
-// No literal colour or px in a UI sheet, no literal colour or style value in a UI view: every value a token.
-// Today's legacy is a shrink-only allowance per file; a new file has none.
+// No literal colour or px in a UI sheet, no literal colour or style value in a UI view: every value a token; today's legacy is a shrink-only
+// allowance per file. No page builds an item page's divider, full view or Back inside by hand (kit_lint §22, U-KIT-ITEM): it composes TsItemPage.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 
 namespace TileStories.Editor.Tests
@@ -91,6 +92,41 @@ namespace TileStories.Editor.Tests
             }
             Assert.IsEmpty(fail, "literal colours or px in UI files (use a --ts-* token):\n" + string.Join("\n", fail));
             Assert.IsEmpty(lower, "fewer literals than allowed: lower the allowance:\n" + string.Join("\n", lower));
+        }
+
+        private static readonly Regex ItemByHand =
+            new(@"\bnew\s+SheetMotion\s*\(|(?<=\.)Drag\s*\.\s*TakeFrom\s*\(|\b(?:ItemSplitRule|ItemFullRule|FullViewRule)\b|\bBackInside\s*=(?!=)");
+        private static readonly Dictionary<string, int> ItemByHandKept = new()
+        {
+            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs"] = 1,
+        };
+        private static readonly string[] NotRead = { "/Tests/", "/TestKit/", "/Dev/", "/DevTools/", "/Editor/", "/Generated" };
+
+        public static int ItemByHandIn(string path, string text) =>
+            path.StartsWith("Assets/Framework/Services/Runtime/Ui/") ? 0 : ItemByHand.Matches(LiteralGuardSpec.StripComments(text ?? "", true)).Count;
+
+        [Test]
+        public void NoPageReimplementsTheItemSkeleton()
+        {
+            var files = new[] { "Assets/Framework", "Assets/Apps" }.Where(Directory.Exists)
+                .SelectMany(r => Directory.GetFiles(r, "*.cs", SearchOption.AllDirectories)).Select(f => f.Replace('\\', '/'))
+                .Where(p => !NotRead.Any(p.Contains)).ToList();
+            Assert.IsTrue(files.Contains("Assets/Framework/Media/Runtime/Page/MediaItemPage.cs"), "precondition: the Media item page is read");
+            var over = new List<string>();
+            foreach (string p in files)
+            {
+                int n = ItemByHandIn(p, File.ReadAllText(p));
+                ItemByHandKept.TryGetValue(p, out int kept);
+                if (n > kept) over.Add(p + ": " + n);
+            }
+            Assert.IsEmpty(over, "a page does an item page's divider, full view or Back inside by hand (compose TsItemPage, kit.md L5):\n" + string.Join("\n", over));
+            const string media = "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs";
+            string text = File.ReadAllText(media);
+            foreach (string planted in new[] { "var m = new SheetMotion(Root, \"x\");", "Panel.Drag.TakeFrom(Grabber);", "var r = ItemSplitRule.Release(room, h, v);",
+                "View.Path.BackInside = () => LeaveFull();" })
+                Assert.AreEqual(ItemByHandIn(media, text) + 1, ItemByHandIn(media, text + "\n" + planted + "\n"), "planted: " + planted);
+            Assert.AreEqual(0, ItemByHandIn("Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemPage.cs", "Panel.Motion.Snap = (h, v) => ItemSplitRule.Release(Room, h, v);"),
+                "the skeleton owns them");
         }
 
         [Test]

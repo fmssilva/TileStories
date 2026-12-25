@@ -10,7 +10,6 @@ namespace TileStories.Media
     // An audio item's picture: the effect's disc, rings and bars.
     public sealed class AudioPiece
     {
-        public const string Block = "md-audio";
 
         public VisualElement Root { get; }
         public AudioPictureRule.Picture Kind { get; }
@@ -33,8 +32,7 @@ namespace TileStories.Media
             _load = load;
             Kind = AudioPictureRule.Of(record);
             Root = new VisualElement { name = "audio" };
-            Root.AddToClassList(Block);
-            Root.AddToClassList(Block + "--" + Kind.ToString().ToLowerInvariant());
+            TsStage.Piece(Root, centre: true);
             Root.AddToClassList(Kind == AudioPictureRule.Picture.Effect ? TsMediaFrame.LetterboxSoft : TsMediaFrame.Letterbox);
             if (Kind == AudioPictureRule.Picture.Effect) DrawEffect();
             else DrawPicture();
@@ -95,7 +93,7 @@ namespace TileStories.Media
             Effect.Cover(_load(_record?.preview?.image ?? ""));
             Root.Add(Effect);
             Wave = new TsVoiceWave { name = "wave", pickingMode = PickingMode.Ignore };
-            Wave.AddToClassList(Block + "__wave");
+            TsStage.Wave(Wave);
             Wave.AddToClassList(TsVoiceWave.AccentClass);
             Root.Add(Wave);
         }
@@ -103,13 +101,13 @@ namespace TileStories.Media
         private void DrawPicture()
         {
             Picture = new VisualElement { name = "picture", pickingMode = PickingMode.Ignore };
-            Picture.AddToClassList(Block + "__picture");
+            TsStage.Layer(Picture, cover: true);
             if (Kind != AudioPictureRule.Picture.Video) TsMediaFrame.Show(Picture, _load(AudioPictureRule.PictureAt(_record, 0f)));
             Root.Add(Picture);
             if (Kind == AudioPictureRule.Picture.Video)
             {
                 Loop = new Image { name = "loop", scaleMode = ScaleMode.ScaleAndCrop, pickingMode = PickingMode.Ignore };
-                Loop.AddToClassList(Block + "__picture");
+                TsStage.Layer(Loop, cover: true);
                 Loop.style.display = DisplayStyle.None;
                 Root.Add(Loop);
             }
@@ -117,7 +115,7 @@ namespace TileStories.Media
             int count = 0;
             foreach (var p in _record.picture) if (!string.IsNullOrWhiteSpace(p)) count++;
             Dots = new TsDots(count, 0, "round") { name = "dots", OnScrim = true };
-            Dots.AddToClassList(Block + "__dots");
+            TsStage.Foot(Dots);
             Root.Add(Dots);
             Shown = -1;
             Show(0f, false, null, false, 0f);

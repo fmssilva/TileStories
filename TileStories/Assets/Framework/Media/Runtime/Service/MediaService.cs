@@ -172,7 +172,7 @@ namespace TileStories.Media
             bool keepFiltered = way == MediaOrigin.Kind.None ? fromGallery : MediaEntryRule.Of(way, item).List == MediaEntryRule.List.Filtered && fromGallery;
             if (!keepFiltered) State.List = CarouselRule.ListFor(set, "", false);
             level.List = State.List;
-            if (full && kind == MediaDepthRule.Item) level.Page.FullShownAt = Time.realtimeSinceStartup;
+            if (full && kind == MediaDepthRule.Item) level.Page.Item.Full = true;
             _stack.Add(level);
             Show(level);
             Opened?.Invoke();
@@ -297,12 +297,7 @@ namespace TileStories.Media
             return level;
         }
 
-        private static MediaItemState Again(MediaItemState page)
-        {
-            var copy = page.Copy();
-            if (copy.FullShownAt >= 0f) copy.FullShownAt = Time.realtimeSinceStartup;
-            return copy;
-        }
+        private static MediaItemState Again(MediaItemState page) => page.Copy();
 
         private string AddressOf(Level level) =>
             MediaAddressRule.Of(level.Kind, level.Set?.Subject, level.Missing != null ? ItemOf(level.Missing.Target) : level.Item, Origin?.Path);

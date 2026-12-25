@@ -309,6 +309,14 @@ namespace TileStories.Editor.Tests
                 ["TickMs"] = "behaviour: the light's tick (33 ms, the clock)",
                 ["MeshBase"] = "shape: the mesh's base a material paints over (UITK makes no mesh without a background, U-DC12)",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/ItemFullRule.cs"] = new()
+            {
+                ["DefaultControlsS"] = "behaviour: full view's commands stay 2 s when the client hands no seconds (Media hands its 1.2.9 row; U-KIT-ITEM)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemPage.cs"] = new()
+            {
+                ["ClockMs"] = "behaviour: the item page's tick (100 ms, the full view's clock; U-KIT-ITEM)",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SheetStopRule.cs"] = new()
             {
                 ["FlickHeightsPerSecond"] = "behaviour: the sheet's flick threshold",
@@ -549,8 +557,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs"] = (2, "A6"),
                 ["Assets/Framework/Find/Runtime/Screen/Search/SearchUIHost.cs"] = (2, "A14"),
                 ["Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanelView.cs"] = (2, "A3"),
-                ["Assets/Framework/Media/Runtime/Page/MediaItemPage.cs"] = (1, "A4"),
-                ["Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs"] = (2, "A4"),
                 ["Assets/Framework/Wall/Runtime/Session/Screen/ArStatusPanelView.cs"] = (2, "A2"),
             },
             ["G-I"] = new()

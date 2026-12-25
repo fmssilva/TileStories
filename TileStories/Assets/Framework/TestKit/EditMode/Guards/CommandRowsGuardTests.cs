@@ -1,6 +1,6 @@
-// G-CR (U-CL C6, AT-208/207, MD-475/476): an item's command rows are the kit's TsCommandRows; their faces, rule, insets and relief live in
-// Page.uss and the theme. No other sheet paints a command row (ts-commands*, a domain's __commands, the media page's kinds/base/rule/slot) and no
-// domain C# writes a style on one; placing, hiding and a row's own layout stay the domain's.
+// G-CR: an item's command rows are the kit's (U-CL C6, AT-207/208).
+// TsCommandRows' faces, rule, insets and relief live in Page.uss and the theme (MD-475/476); no other sheet paints a command row (ts-commands*,
+// a domain's __commands) and no domain C# writes a style on one; placing, hiding and a row's own layout stay the domain's.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -13,13 +13,13 @@ namespace TileStories.Editor.Tests
     public class CommandRowsGuardTests
     {
         private const string Owner = "Assets/Framework/Services/Runtime/Ui/Components/Page/Page.uss";
-        private const string Media = "Assets/Framework/Media/Runtime/Page/MediaPage.uss";
+        private const string Media = "Assets/Framework/Media/Runtime/Page/MediaGallery.uss";
         private static readonly string[] Roots = { "Assets/Framework", "Assets/Apps" };
         private static readonly string[] Skipped = { "/Tests/", "/TestKit/", "/Generated", "/Dev/", "/DevTools/", "/Editor/" };
         private static readonly Regex Comment = new(@"/\*.*?\*/", RegexOptions.Singleline);
         private static readonly Regex LineComment = new(@"//[^\n]*");
         private static readonly Regex Last = new(@"\.([a-z0-9_-]+)[^.\s>+~]*$");
-        private static readonly Regex Row = new(@"^(ts-commands(__[a-z-]+)?|md-page__(kinds|base|rule|slot|slot-gap)|[a-z0-9-]+__commands)(--[a-z0-9_-]+)?$");
+        private static readonly Regex Row = new(@"^(ts-commands(__[a-z-]+)?|[a-z0-9-]+__commands)(--[a-z0-9_-]+)?$");
         private static readonly Regex Paint = new(@"^(background-color|background-image|border(-(top|bottom|left|right))?-(color|width)|border(-(top|bottom)-(left|right))?-radius|--vol|-unity-background-image-tint-color)$");
         private static readonly Regex Clear = new(@"^(0(px)?|var\(--ts-clear\)|none)$");
         private static readonly Regex StyleWrite = new(@"\b(Commands|KindRow|BaseBar|Commands\.(Item|All|Rule|ItemFloor|AllFloor))\.style\.(backgroundColor|backgroundImage|borderTopLeftRadius|borderTopRightRadius|borderBottomLeftRadius|borderBottomRightRadius|borderTopWidth|borderBottomWidth|borderLeftWidth|borderRightWidth|borderTopColor|borderBottomColor)\s*=");
@@ -60,10 +60,10 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(found, "a command row painted outside the kit (wear TsCommandRows and its --ts-commands-* tokens, AT-208/207):\n" + string.Join("\n", found));
         }
 
-        [TestCase(".md-page__plate--model > .md-page__commands { background-color: var(--ts-surf-glass-panel); }")]
-        [TestCase(".md-page--full .md-page__commands { border-radius: var(--ts-radius-l); }")]
-        [TestCase(".md-page__rule { height: 1px; background-color: var(--ts-hair); }")]
-        [TestCase(".md-page__base > .ts-commands__floor--all { --vol: \"well\"; }")]
+        [TestCase(".md-gallery__plate > .md-gallery__commands { background-color: var(--ts-surf-glass-panel); }")]
+        [TestCase(".md-gallery--full .md-gallery__commands { border-radius: var(--ts-radius-l); }")]
+        [TestCase(".md-gallery__commands > .ts-commands__rule { height: 1px; background-color: var(--ts-hair); }")]
+        [TestCase(".md-gallery__commands > .ts-commands__floor--all { --vol: \"well\"; }")]
         public void APlantedPaintInASheet_TurnsTheGuardRed(string line)
         {
             string text = File.ReadAllText(Media);
@@ -82,9 +82,9 @@ namespace TileStories.Editor.Tests
         public void PlacingHidingALayoutAndAComment_StayGreen()
         {
             Assert.IsEmpty(SheetFindings(Media,
-                ".md-page--full .md-page__commands { position: absolute; left: var(--ts-media-side); }\n.md-page--bare .md-page__commands { opacity: 0; }\n" +
-                ".md-page__kinds > .ts-seg { margin-right: var(--ts-space-3); }\n.md-page__kinds--time { justify-content: space-between; }\n" +
-                ".md-page__base { border-width: 0; background-color: var(--ts-clear); }\n/* .md-page__commands { background-color: var(--ts-surf-glass-panel); } */"),
+                ".md-gallery--full .md-gallery__commands { position: absolute; left: var(--ts-media-side); }\n.md-gallery--bare .md-gallery__commands { opacity: 0; }\n" +
+                ".ts-commands__item > .ts-seg { margin-right: var(--ts-space-3); }\n.ts-commands__item--time { justify-content: space-between; }\n" +
+                ".md-gallery__commands { border-width: 0; background-color: var(--ts-clear); }\n/* .md-gallery__commands { background-color: var(--ts-surf-glass-panel); } */"),
                 "placement, hiding, a row's own layout, a clear host, a comment");
             Assert.IsEmpty(SheetFindings(Owner, ".ts-commands--banded { background-color: var(--ts-surf-glass-panel); }"), "the kit owns the rows' paint");
         }

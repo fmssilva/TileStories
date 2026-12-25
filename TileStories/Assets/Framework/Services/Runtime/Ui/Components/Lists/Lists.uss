@@ -80,3 +80,6 @@
 .ts-open-row-plate__preview { color: var(--ts-ink); white-space: nowrap; margin: 0; }
 .ts-open-row-plate__preview--fade { color: var(--ts-ink-3); margin-bottom: var(--ts-space-1); }
 .ts-open-row-plate .ts-open-row__words { color: var(--ts-ink); }
+
+/* The play list (TsPlayList, U-KIT-ITEM): each row's end, its ▶/❚❚ and ⌄. */
+.ts-play-list__end { flex-direction: row; align-items: center; }

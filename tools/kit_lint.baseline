@@ -455,17 +455,6 @@ Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss: .guide-strip (domain 
 Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.cs: class TourCaption (domain UI class)
 Assets/Framework/Media/Runtime/Page/MediaGallery.uss: .md-filters (domain USS block)
 Assets/Framework/Media/Runtime/Page/MediaGallery.uss: .md-gallery (domain USS block)
-Assets/Framework/Media/Runtime/Page/MediaPage.uss: .md-anim (domain USS block)
-Assets/Framework/Media/Runtime/Page/MediaPage.uss: .md-audio (domain USS block)
-Assets/Framework/Media/Runtime/Page/MediaPage.uss: .md-float (domain USS block)
-Assets/Framework/Media/Runtime/Page/MediaPage.uss: .md-model (domain USS block)
-Assets/Framework/Media/Runtime/Page/MediaPage.uss: .md-page (domain USS block)
-Assets/Framework/Media/Runtime/Page/MediaPage.uss: .md-panel (domain USS block)
-Assets/Framework/Media/Runtime/Page/MediaPage.uss: .md-pano (domain USS block)
-Assets/Framework/Media/Runtime/Page/MediaPage.uss: .md-picture (domain USS block)
-Assets/Framework/Media/Runtime/Page/MediaPage.uss: .md-plan (domain USS block)
-Assets/Framework/Media/Runtime/Page/MediaPage.uss: .md-seethrough (domain USS block)
-Assets/Framework/Media/Runtime/Page/MediaPage.uss: .md-video (domain USS block)
 Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs: class OnTapView (domain UI class)
 Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-panel (domain USS block)
 Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-pop (domain USS block)
@@ -600,3 +589,6 @@ Assets/Framework/Card/Runtime/Rules/ArPlacement/ArPlacementRule.cs: normal* x1 (
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/ScanFrameView.cs: TsShowFrame _frame=new( x1 (helper by hand) | why: H11 the scan frame, asks Helpers in U-KIT-HELPERS-4
 Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs: new TsShowFrame { x1 (helper by hand) | why: H13 the card's show mark, asks Helpers in U-KIT-HELPERS-3
 Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs: TsComet _comet=new( x1 (helper by hand) | why: H9 the mascot's jump trail, asks Helpers in U-KIT-HELPERS-3
+
+## 22 item by hand · an item page's divider, full view or Back inside outside TsItemPage (U-KIT-ITEM snapshot); a reason a line
+Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: new SheetMotion( x1 (item by hand) | why: the card's own sheet (an L5 sheet, not an item page) drags by the kit's SheetMotion; it moves to TsSheet in U-CL-CARD-2

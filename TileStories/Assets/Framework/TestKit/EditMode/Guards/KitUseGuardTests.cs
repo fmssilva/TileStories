@@ -335,14 +335,14 @@ namespace TileStories.Editor.Tests
         public void TheMediaPages_HoldNoColourAlphaOrEdgeOfTheirOwn()
         {
             var files = MediaFiles();
-            Assert.Greater(files.Count(f => f.EndsWith(".uss")), 1, "precondition: the Media sheets are read");
+            Assert.Greater(files.Count(f => f.EndsWith(".uss")), 0, "precondition: the Media sheet is read (the item page wears the kit since U-KIT-ITEM)");
             var hits = files.SelectMany(p => KitUseGuardSpec.ClientLooks(p, File.ReadAllText(p))).ToList();
             Assert.IsEmpty(hits, "G-E (Media): a client page wears kit parts and their picks, never a colour, alpha, ink or edge of its own:\n" + string.Join("\n", hits));
         }
 
-        [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x { background-color: rgba(0, 0, 0, 0.2); }")]
-        [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x { color: var(--ts-ink-2); }")]
-        [TestCase("Assets/Framework/Media/Runtime/Page/MediaPage.uss", ".md-x { opacity: 0.6; }")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x { background-color: rgba(0, 0, 0, 0.2); }")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x { color: var(--ts-ink-2); }")]
+        [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x { opacity: 0.6; }")]
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaGallery.uss", ".md-x { border-color: var(--ts-line); }")]
         [TestCase("Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "x.style.backgroundColor = c;")]
         public void APlantedLookInMedia_TurnsG_E_Red(string path, string line)

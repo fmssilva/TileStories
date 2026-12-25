@@ -116,6 +116,8 @@
 .ts-commands--fill > .ts-commands__floor--item.ts-commands__floor--lone { align-self: stretch; }
 .ts-commands__floor--all { margin-top: var(--ts-commands-gap); }
 .ts-commands__item { min-height: var(--ts-commands-well); flex-direction: row; align-items: center; padding: 0 var(--ts-space-1); }
+.ts-commands--empty-item > .ts-commands__floor--item > .ts-commands__item { min-height: 0; }
+.ts-commands--empty-item > .ts-commands__floor--all { margin-top: 0; }
 .ts-commands__all { height: var(--ts-commands-row2); flex-direction: row; align-items: center; justify-content: space-between; padding: 0 var(--ts-space-3); }
 .ts-commands__slot, .ts-commands__gap { flex-grow: 0; flex-basis: auto; align-items: center; }
 .ts-commands__gap { width: var(--ts-commands-disc); }
@@ -258,3 +260,95 @@
 .ts-scroll-page__overline { margin-bottom: var(--ts-space-3); }
 .ts-scroll-page__dots { position: absolute; top: var(--ts-space-3); right: var(--ts-space-4); }
 .ts-scroll-page--pinned .ts-scroll-page__overline { visibility: hidden; }
+
+/* The command rows' parts an item's top floor holds (U-KIT-ITEM): a key, a segmented, a growing slider or bar, a time, the ruler a command turns into. */
+.ts-commands__item > .ts-seg { flex-shrink: 0; margin-right: var(--ts-space-3); }
+.ts-commands__key { flex-shrink: 0; }
+.ts-commands__item > .ts-commands__key { margin-right: var(--ts-space-2); }
+.ts-commands__item--time { justify-content: space-between; }
+.ts-commands__grow { flex-grow: 1; margin: 0 var(--ts-space-3); }
+.ts-commands__time { margin: 0 var(--ts-space-3) 0 0; padding: 0; }
+.ts-commands__ruler { flex-grow: 1; flex-direction: row; align-items: center; }
+.ts-commands__ruler > .ts-commands__grow { margin: 0 var(--ts-space-2) 0 0; }
+
+/* The item page skeleton (TsItemPage, U-KIT-ITEM): the column of the item block (stage, over, commands), the panel or its ⌃, the Item bar.
+   Full (md-23): the item over the whole page, the head on glass, the commands one capsule over the Item bar; bare: only ⌃ and the head's ‹. */
+.ts-item-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: column; }
+.ts-item-page__page { flex-grow: 1; flex-shrink: 1; }
+.ts-item-page__head { flex-shrink: 0; }
+.ts-item-page__column { flex-grow: 1; flex-shrink: 1; padding: 0 var(--ts-media-side) var(--ts-media-side) var(--ts-media-side); }
+.ts-fmt-tablet-p .ts-item-page__column, .ts-fmt-tablet-l .ts-item-page__column { width: var(--ts-media-column); align-self: center; }
+.ts-item-page__block { flex-shrink: 0; padding: 0; overflow: hidden; }
+.ts-item-page__stage { flex-shrink: 0; width: 100%; align-items: center; overflow: hidden; }
+.ts-item-page__block--stretch > .ts-item-page__stage { align-items: stretch; }
+.ts-item-page__block--grow { flex-grow: 1; flex-shrink: 1; }
+.ts-item-page__block--grow > .ts-item-page__stage { flex-grow: 1; justify-content: center; }
+.ts-item-page__over > .ts-progress { margin-top: var(--ts-media-bar-lift); margin-bottom: var(--ts-media-bar-lift); padding: 0 var(--ts-space-3); }
+.ts-item-page__over > .ts-progress--named { margin-bottom: 0; }
+.ts-item-page__panel-up { flex-shrink: 0; align-self: center; margin-top: var(--ts-space-2); display: none; }
+.ts-item-page__itembar { flex-shrink: 0; margin-top: var(--ts-space-2); }
+.ts-item-page__full-up { position: absolute; right: var(--ts-space-3); bottom: var(--ts-space-3); display: none; }
+.ts-item-page--panel-hidden .ts-item-page__panel { display: none; }
+.ts-item-page--panel-hidden .ts-item-page__panel-up { display: flex; }
+.ts-item-page--pulling .ts-item-page__panel { display: flex; }
+.ts-item-page--pulling .ts-item-page__panel-up { position: absolute; opacity: 0; }
+.ts-item-page--full .ts-item-page__block { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-width: 0; border-radius: 0; background-color: var(--ts-clear); }
+.ts-item-page--full .ts-item-page__stage { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ts-item-page--full .ts-item-page__panel, .ts-item-page--full .ts-item-page__panel-up { display: none; }
+.ts-item-page--full .ts-item-page__column { position: absolute; left: 0; top: 0; right: 0; bottom: 0; width: auto; justify-content: flex-end; }
+.ts-item-page--full .ts-item-page__commands { position: absolute; left: var(--ts-media-side); right: var(--ts-media-side); bottom: var(--ts-media-full-commands-at); }
+.ts-item-page--full .ts-item-page__over { position: absolute; left: var(--ts-media-side); right: var(--ts-media-side); bottom: var(--ts-media-full-bar-at); }
+.ts-item-page--full .ts-item-page__over > .ts-progress { margin-top: 0; margin-bottom: 0; }
+.ts-item-page--full .ts-item-page__off-full { display: none; }
+.ts-item-page--full > .ts-item-page__head { position: absolute; left: var(--ts-media-side); right: var(--ts-media-side); top: var(--ts-media-side); }
+.ts-item-page--full .ts-item-page__commands, .ts-item-page--full .ts-item-page__itembar, .ts-item-page--full .ts-item-page__over, .ts-item-page--full .ts-topbar__head,
+.ts-item-page--full #ts-topbar-close, .ts-item-page--full #ts-topbar-where { transition-property: opacity; transition-duration: var(--ts-duration); }
+.ts-item-page--cut .ts-item-page__commands, .ts-item-page--cut .ts-item-page__itembar, .ts-item-page--cut .ts-item-page__over, .ts-item-page--cut .ts-topbar__head,
+.ts-item-page--cut #ts-topbar-close, .ts-item-page--cut #ts-topbar-where { transition-duration: 0s; }
+.ts-item-page--bare .ts-item-page__commands, .ts-item-page--bare .ts-item-page__itembar, .ts-item-page--bare .ts-item-page__over, .ts-item-page--bare .ts-topbar__head,
+.ts-item-page--bare #ts-topbar-close, .ts-item-page--bare #ts-topbar-where { opacity: 0; }
+.ts-item-page--bare .ts-item-page__full-up { display: flex; }
+.ts-item-page--full .ts-stage__caption { bottom: var(--ts-media-full-caption-at); }
+.ts-item-page--full .ts-stage.ts-media-stage--solid { background-color: var(--ts-clear); }
+.ts-item-page--full .ts-stage__off-full { display: none; }
+.ts-item-page--full .ts-stage__words-off-full > .ts-btn__words { display: none; }
+.ts-item-page--full .ts-commands__item > .ts-commands__key { margin-right: var(--ts-space-1); }
+.ts-item-page--full .ts-commands__item--time { flex-shrink: 1; padding: 0; }
+.ts-item-page--full .ts-commands__item--time .ts-btn { padding-left: var(--ts-space-2); padding-right: var(--ts-space-2); margin: 0; }
+.ts-item-page--full .ts-commands__item--time .ts-ibtn { margin: 0; }
+.ts-item-page--full.ts-item-page--no-labels .ts-commands__key > .ts-btn__words { display: none; }
+.ts-item-page--full.ts-item-page--no-labels .ts-item-page__commands .ts-ibtn__label { display: none; }
+.ts-item-page--full.ts-item-page--no-labels .ts-commands__all { padding: 0; }
+
+/* The item panel (TsItemPanel): glass under the item block, its grabber and ⌄, one scroll; its height the skeleton's (settling: a slide). */
+.ts-item-panel { flex-grow: 0; flex-shrink: 1; margin-top: var(--ts-space-2); padding: var(--ts-space-2) 0 0 0; overflow: hidden; }
+.ts-item-panel--settling { transition-property: height; transition-duration: var(--ts-duration); }
+.ts-item-panel__chevron { position: absolute; top: var(--ts-space-2); right: var(--ts-space-3); }
+.ts-item-panel__scroll { flex-grow: 1; flex-shrink: 1; padding: 0 var(--ts-space-4) var(--ts-space-4) var(--ts-space-4); }
+.ts-item-panel__first { margin: 0 0 var(--ts-space-1) 0; padding: 0; }
+.ts-item-panel__section { margin-top: var(--ts-space-3); }
+.ts-item-panel__chapter { margin: 0 0 var(--ts-space-2) 0; }
+.ts-item-panel__heading { margin: var(--ts-space-1) 0 var(--ts-space-2) 0; }
+.ts-item-panel__line { margin: 0; padding: var(--ts-space-1) 0; }
+.ts-item-panel__feature { margin-top: var(--ts-space-2); }
+.ts-item-panel__feature > .ts-btn { align-self: flex-start; margin-top: var(--ts-space-2); }
+.ts-item-panel__stop-row { flex-direction: row; align-items: center; }
+.ts-item-panel__stop-eyebrow { flex-grow: 1; -unity-text-align: middle-center; }
+.ts-item-panel__link { margin-top: var(--ts-space-3); align-self: flex-start; }
+.ts-item-panel__card { flex-direction: row; align-items: center; margin-top: var(--ts-space-2); padding: var(--ts-space-2); }
+.ts-item-panel__card-thumb { width: var(--ts-media-invite-thumb); height: var(--ts-media-invite-thumb); }
+.ts-item-panel__words { flex-grow: 1; flex-shrink: 1; margin: 0 var(--ts-space-2); }
+.ts-item-panel__lead-row { flex-direction: row; align-items: flex-start; }
+.ts-item-panel__lead-point { position: absolute; left: 0; top: 0; margin-right: var(--ts-space-1); }
+.ts-item-panel__lead-row > .ts-item-panel__lead { flex-shrink: 1; flex-grow: 1; }
+.ts-item-panel__info { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: var(--ts-space-3); }
+.ts-item-panel__info > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); margin-right: var(--ts-space-2); }
+.ts-item-panel__info-words { margin: 0; padding: 0; white-space: normal; flex-shrink: 1; }
+.ts-item-panel__info-words--next { margin-left: var(--ts-space-2); }
+
+/* The point list (TsPointList): numbered entries, the chosen one on the nested highlight, an open one with its text and link. */
+.ts-point-list__entry { flex-direction: column; margin-top: var(--ts-space-1); padding: var(--ts-space-2); border-radius: var(--ts-radius-l); }
+.ts-point-list__row { flex-direction: row; align-items: center; }
+.ts-point-list__highlight { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ts-point-list__text { margin-top: var(--ts-space-2); }
+.ts-point-list__thumb { width: var(--ts-media-thumb); height: var(--ts-media-thumb); }

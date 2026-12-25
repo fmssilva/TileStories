@@ -551,6 +551,55 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(HelperRows.PageOf[wall], opened.Last(), wall + ": one pick opens that wall's helpers page");
         }
 
+        private IEnumerator OpenItemPage()
+        {
+            ItemPageRows.AssetForTest = _copy;
+            EditorPartContext.SetOpen(ItemPageRows.Part, null, true);
+            OutlineFolds.SetNodeOpen(ItemPageRows.Node, true);
+            yield return Open("glass");
+        }
+
+        private static void CloseItemPage()
+        {
+            ItemPageRows.AssetForTest = null;
+            ItemPageRows.OpenForTest = null;
+            EditorPartContext.SetOpen(ItemPageRows.Part, null, false);
+            OutlineFolds.ForgetNode(ItemPageRows.Node);
+        }
+
+        [UnityTest]
+        public IEnumerator TheItemPage_SlidersWriteTheSharedTokens_OneUndoEach_TheDemoOpensAtItsMoment()
+        {
+            var opened = new List<string>();
+            ItemPageRows.OpenForTest = opened.Add;
+            try
+            {
+                yield return OpenItemPage();
+                var node = EditorIndex.Shared.Find(ItemPageRows.Node).Node;
+                Assert.AreEqual("1.2.6", node.Number, "the item page is a level-5 skeleton: 1.2.6");
+                CollectionAssert.AreEqual(new[] { ItemPageRows.BlockMinRow, ItemPageRows.HideRow, ItemPageRows.MagnetRow, ItemPageRows.FullRow, ItemPageRows.DemoRow },
+                    node.RowsOf(ItemPageRows.Part).Select(r => r.Id), "the three sizes, the full view's seconds (a reference), then the demo");
+                foreach (string rowId in ItemPageRows.TokenOf.Keys) Assert.AreEqual("number", _drawn.Single(x => x.Id == rowId).Family, rowId + ": a slider");
+                foreach (var (rowId, token) in ItemPageRows.TokenOf)
+                {
+                    float before = ItemPageRows.Own(_copy, token).Value;
+                    var range = node.RowsOf(ItemPageRows.Part).Single(r => r.Id == rowId).Range;
+                    float want = (float)(before > (range.Min + range.Max) / 2 ? range.Min : range.Max);
+                    Assert.IsTrue(Click(rowId, want.ToString(CultureInfo.InvariantCulture)), "precondition: the slider took the click");
+                    Assert.AreEqual(want, ItemPageRows.Own(_copy, token).Value, 0.01f, rowId + ": the slide wrote the theme's shared " + token);
+                    Undo.PerformUndo();
+                    Assert.AreEqual(before, ItemPageRows.Own(_copy, token).Value, 0.01f, rowId + ": one Undo step restores it");
+                }
+                Assert.AreEqual("ref", node.RowsOf(ItemPageRows.Part).Single(r => r.Id == ItemPageRows.FullRow).Kind, "the seconds stay 1.2.9's Media row");
+                Click(ItemPageRows.DemoRow, ComponentGalleryItemPage.Full);
+                yield return Repaint();
+                StringAssert.StartsWith(ItemPageRows.OpenWords, _drawn.Single(x => x.Id == ItemPageRows.DemoRow && x.Family == "press").Value, "a \u25b6 beside the pick");
+                Click(ItemPageRows.DemoRow, null);
+                CollectionAssert.Contains(opened, ComponentGalleryItemPage.Full, "\u25b6 opens the demo at the picked moment");
+            }
+            finally { CloseItemPage(); }
+        }
+
         private IEnumerator OpenCelebration()
         {
             EditorPartContext.SetOpen(CelebrationRows.Part, null, true);

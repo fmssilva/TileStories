@@ -274,7 +274,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 | Sob o título: caminho «Home › lugar › Media» a partir do 3.º nível; tipo · data só na 1.ª linha do painel | ✓ | `MediaItemPage.ShowLines()` deixa o subtítulo da barra vazio e põe tipo · data só no painel; o caminho vem do router (`PathCrumbFitRule.ShownFrom = 3`); md-06 e md-13 mostram «Home › Ribeira Palace › Media» (B1) | MD-567, 554, 572 |
 | Peça na moldura `TsMediaFrame`, nunca mais achatada que 2:1, altura máxima `--ts-media-stage-tallest` | ✓ | `ItemFrameRule`, `ItemFrameRuleTests`; print (foto larga enche, alta usa a altura) | MD-614, 616 |
 | Comandos em dois andares (andar do tipo + barra base de «slots») | ✓ | `TsCommandRows`, `KindCommandsRule`, `KindCommandsRuleTests` | MD-475, 230, 524 |
-| Barra de comandos à largura toda do painel (`TsCommandRows.Fill`) | ✓ | `MediaItemPage.cs:104`; print: pílula larga; a foto tem 1 só botão (◉) e fica quase vazia | dev 21 Dez |
+| Barra de comandos à largura toda do painel (`TsCommandRows.Fill`) | ✓ | `TsItemPage` (o esqueleto); print: pílula larga; a foto tem 1 só botão (◉) e fica quase vazia | dev 21 Dez |
 | Slots base: Animate · Compose · On the wall (CTA dourado) · Full / Step in (360), com ícones animados | ✓ | `CommonSlotsRule`, `button.Animate(…)`; GS IP `Full_ShowsItsCommands…`; só prova estática | MD-341, 475, 626 |
 | Painel de texto: cabeça fina com pega e ⌄; título, texto, crédito, About, «On its tiles», «In this picture · N» | ✓ | `MediaItemPanel`; IP `AnItemsAboutBlocks_ShowInItsPanel`; prints | MD-478..489, 579, 631 |
 | «How we know ›» escondido até haver sobreposição | ✓ | `MediaItemPanel` | MD-690 |
@@ -282,7 +282,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 | Passar de item não sai da página; cada item guarda ponto, scroll e tempo (só sessão) | ✓ | `MediaItemState`, `MediaItemState.Copy`; IP acima | MD-528, 516, 111 |
 | O visitante volta a encontrar velocidade, legendas e ecrã ou parede como deixou, entre visitas | ✗ | não existe registo de escolhas: `AppMediaHost` só guarda `place.last` na sessão (`AppMediaHost.cs:307-333`); é o gap M1, dono = Settings | MD-651..654, 670 |
 | Mini-reprodutor ao sair com som; sobe e volta ao mesmo ponto | ✓ | IT `LeavingWhilePlaying_TheMiniHoldsTheSound_AndUpBringsThePageBackAtTheSamePoint` | MD-590, 569 |
-| Ecrã inteiro: comandos escondem-se e um toque traz de volta; ⌃ | ✓ | `FullViewRule`; IP `Full_ShowsItsCommands_HidesThem_AndATouchBringsThemBack` | MD-595, 523 |
+| Ecrã inteiro: comandos escondem-se e um toque traz de volta; ⌃ | ✓ | do kit: `TsItemPage` + `ItemFullRule` (U-KIT-ITEM); IP `Full_ShowsItsCommands_HidesThem_AndATouchBringsThemBack`, `ItemSkeletonSceneTests` | MD-595, 523 |
 | Palavras do item num ficheiro próprio | ✓ | `Media/Runtime/Words/Media.words.json` (90 chaves `md_*`) | MD-584 |
 | Editor 1.2.9 › Item page: Leaving · 3D stage · Point label · Full controls · Captions · Speeds · Invitations | ✓ | `MediaKitRows` + `EditorIndex.json`: Invitations (App e parede), Captions at start e Speeds também na parede; ET `MediaKitRowsTests.Invitations_AndTheWallsCaptionsAndSpeeds_WriteOnlyTheirField_ResetInherits` (B1). Fica de fora: 1.2 Buttons › Labels «When they fit» (MD-585, kit) e 1.2.6 › Item page por conferir | MD-591, 614 |
 | Dados `places/<id>.json › media` (`MediaRecord`) | ~ | `PlaceMediaSetDataTests`, `MediaRecordDataTests`; não existe `media/<id>.json` | MD-109 |
@@ -292,14 +292,16 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 | Tempos só ao arrastar (sem «0:12 / 0:55» sempre à vista) | ✓ | print md-07 sem tempo; `TimeBar` mostra ao tocar | MD-586 |
 
 - **Peças:** `TsPanelBar`, `TsMediaFrame`, `TsCommandRows`, `TsPanel`, `TsItemBar`, `TsMini`.
-- **Código:** `Framework/Media/Runtime/Page/` (`MediaItemPage`, `MediaItemPanel`), `ItemFrameRule`, `KindCommandsRule`, `CommonSlotsRule`, `FullViewRule`.
+- **Código:** `Framework/Media/Runtime/Page/` (`MediaItemPage`, `MediaItemPanel`: clientes finos do esqueleto `TsItemPage`, U-KIT-ITEM), `ItemFrameRule`, `KindCommandsRule`, `CommonSlotsRule`; ecrã inteiro e divisor no kit (`ItemFullRule`, `ItemSplitRule`).
 - **Editor:** 1.2.9 › Item page · 1.2.6 › Item page
 - **Dados:** `places/<id>.json › media`
 - **Settings:** velocidade, legendas, ecrã ou parede e rodar com o telemóvel: chaves `visitor.view.*` do registo único de escolhas (Settings), a página lê «valor do visitante ?? omissão da app»; por registar (M1).
 
 **Decidido 21 Dez:** a barra de comandos ocupa a largura toda, mesmo só com 1 botão (Q2). Barra de topo: o caminho aparece a partir do 3.º nível, contando desde «Home» (Q1); tipo · data só no painel. **Bloco do item** (esqueleto de todas as páginas de item): um só painel de vidro com o palco e os comandos, sem painel intermédio (um contentor que só arruma não pinta nada); a barra dos comandos do item afundada; os botões com o vidro normal; escolhida a **a1** (folha `b1_options_a`, 21 Dez): sem painel à volta dos comandos, o andar do item afundado, os botões base no vidro. Botões sem etiqueta (regra do kit, `_app-tab.md`). As escolhas do visitante pertencem ao dono global das definições, a Média só lê e escreve chaves (M1). Tempos só ao arrastar (MD-586).
 
-**Decidido 22 Dez (esqueleto do item):** o comportamento da página de item é do **esqueleto do kit**, nunca de cada página: ecrã inteiro (o item expande-se na mesma página; os comandos ficam 2 s e somem, fica só o ⌃; MD-72/286), as paragens do painel de descrição (pega em cima, 3 paragens repartido · em cima · em baixo, deslizar para cima abre, o painel pode subir por cima do item e dos comandos; MD-43/71/96 — hoje só 2 paragens, na página da Média) e as listas que tocam dentro da página (Animate, §12). Hoje vivem em `MediaItemPage`/`MediaItemPanel` + `FullViewRule`: passam para o kit na ronda **U-KIT-ITEM** (`_app-tab.md`, plano por rondas); a Média só entrega dados.
+**Feito 25 Dez (U-KIT-ITEM):** esqueleto `TsItemPage` (L5) com `TsItemPanel`, `TsPlayList`, `TsPointList`, `TsStage`, `TsFloatPlayer`, regras `ItemSplitRule` + `ItemFullRule`; a Média é cliente fina (`FullViewRule` e `MediaPage.uss` saíram); demo na tab App; Editor 1.2.6 «Item page». Por fazer: desvanecer no topo do scroll do painel; etiquetas das teclas de comando; telemóvel deitado com painel ao lado (ronda própria).
+
+**Decidido 22 Dez (esqueleto do item):** o comportamento da página de item é do **esqueleto do kit**, nunca de cada página: ecrã inteiro (o item expande-se na mesma página; os comandos ficam 2 s e somem, fica só o ⌃; MD-72/286), as paragens do painel de descrição (pega em cima, 3 paragens repartido · em cima · em baixo, deslizar para cima abre, o painel pode subir por cima do item e dos comandos; MD-43/71/96 — hoje só 2 paragens, na página da Média) e as listas que tocam dentro da página (Animate, §12). Feito na **U-KIT-ITEM** (25 Dez): o esqueleto `TsItemPage` (com `TsItemPanel`, `TsPointList`, `TsPlayList`, `TsStage`, `TsFloatPlayer`) faz ecrã inteiro, divisor, ímanes, listas que tocam e pontos; `MediaItemPage`/`MediaItemPanel` só entregam dados; `MediaPage.uss` saiu (as peças vestem `TsStage`). A altura do painel e o scroll ficam por item (`MediaItemState.Item`, um `ItemPageState`); um item novo abre em repouso; um painel escondido fica escondido de item para item; voltar de um link aberto em ecrã inteiro volta em ecrã inteiro, com os comandos outra vez 2 s.
 
 **Decidido 22 Dez (os dois painéis ajustam-se de forma contínua; substitui as 3 paragens de MD-43/71):**
 - Um só divisor entre o bloco do item (item + comandos, em cima) e o painel de descrição (em baixo). Arrastar a pega do painel muda as duas alturas de forma contínua; o item encaixa-se sempre por inteiro no espaço que tem.
@@ -606,7 +608,7 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Fica:** imagem de bordo a bordo, comandos numa cápsula, barra de itens em baixo.
 - **Comporta-se:** os comandos somem ao fim de 2 s; um toque traz de volta. «See through» vira uma régua no mesmo sítio e começa em 50 % (MD-233).
 - **Peças:** `TsCommandRows`, `TsSlider`.
-- **Código:** `FullViewRule`, `SeeThroughRule`, `ZoomPanRule`
+- **Código:** `ItemFullRule` (kit, U-KIT-ITEM), `SeeThroughRule`, `ZoomPanRule`
 - **Editor:** 1.2.9 › Full screen commands
 - **Dados:** nada novo
 - **Prova:** `unity/md-15-full.jpg` (4 looks: comandos à vista, escondidos, See through a 50 %); `MediaItemPageSceneTests` (`Full_…`, `SeeThrough_…`, `TheMediaMini_XStopsTheSound_AndRemovesTheMini`). See through = a imagem fica translúcida sobre o que está atrás da página (no telemóvel, a câmara). Corrigido em U-MD-FULL-FIX: cápsula de vidro, pontos sempre à vista (fora do recorte ficam na borda), linha «Photo · 1662», sem quadrado. **Decidido 22 Dez:** os pontos ficam sempre à vista, mesmo quando os comandos se escondem. Ícone do botão escolhido no Playful e ponto inteiro na borda: corrigidos em U-KIT-FIX-E.

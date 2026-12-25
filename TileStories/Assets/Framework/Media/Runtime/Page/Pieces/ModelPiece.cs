@@ -13,7 +13,6 @@ namespace TileStories.Media
     // The model on the stage glass, turned, its parts painted, its tour, its points (md-16).
     public sealed class ModelPiece
     {
-        public const string Block = "md-model";
         public const string SeeThrough = "see_through", Solid = "solid";
         public static readonly string[] Families = { "stories", "media", "play", "guides", "visit", "community" };
         public const string AspectToken = "--ts-media-model-aspect", FadeToken = "--ts-media-part-fade";
@@ -64,14 +63,13 @@ namespace TileStories.Media
             Stops = ModelTourRule.Stops(record?.model, at);
 
             Root = new VisualElement { name = "model" };
-            Root.AddToClassList(Block);
-            Root.AddToClassList(Block + "--" + (stage == Solid ? Solid : SeeThrough).Replace('_', '-'));
+            TsStage.Piece(Root);
             Root.EnableInClassList(TsMediaFrame.StageSolid, stage == Solid);
             Surface = new VisualElement { name = "model-surface", pickingMode = PickingMode.Ignore };
-            Surface.AddToClassList(Block + "__surface");
+            TsStage.Layer(Surface);
             Root.Add(Surface);
             Chips = new VisualElement { name = "part-chips", pickingMode = PickingMode.Ignore };
-            Chips.AddToClassList(Block + "__chips");
+            TsStage.Layer(Chips);
             Root.Add(Chips);
             Points = new TsPointLayer { name = "model-points" };
             Root.Add(Points);
@@ -86,7 +84,7 @@ namespace TileStories.Media
                 _points.Add((address, point));
             }
             Hint = new TsButton(AppWords.Get("md_drag_to_turn"), "glass", "s") { name = "drag-to-turn", Icon = TsIcons.TurnModel, pickingMode = PickingMode.Ignore };
-            Hint.AddToClassList(Block + "__hint");
+            TsStage.Corner(Hint, wordsOffFull: true);
             Hint.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
             Root.Add(Hint);
 
@@ -228,7 +226,7 @@ namespace TileStories.Media
                 {
                     string id = part.id;
                     chip = new TsChip(PlaceText.Visitor.Of(part.name), "filter", false, () => Choose(ChosenPart == id ? "" : id)) { name = "part-" + id };
-                    chip.AddToClassList(Block + "__chip");
+                    TsStage.Chip(chip);
                     chip.RegisterCallback<PointerDownEvent>(e => e.StopPropagation());
                     chip.Dot(true, "ts-dot--" + FamilyOf(part));
                     _chips[id] = chip;

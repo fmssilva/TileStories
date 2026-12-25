@@ -17,7 +17,7 @@ namespace TileStories.Services
         public const string Top = "top", Bottom = "bottom";
         public const string SlotClass = TsIconButton.Block + "--in-" + TsIconButton.InHead;
         public static readonly string[] Surfaces = { Gradient, Opaque, Glass, OverMedia, Page, Auto, Floating };
-        private static readonly string[] Shows = { Gradient, Opaque, Glass, OverMedia, Page };
+        private static readonly string[] Shows = { Gradient, Opaque, Glass, OverMedia, Page, Floating };
         public static readonly string[] Sides = { Top, Bottom };
         private static readonly CustomStyleProperty<Color> FadeColour = new("--ts-panelbar-fade");
         private static readonly CustomStyleProperty<float> FadeFrom = new("--panelbar-fade-from");
