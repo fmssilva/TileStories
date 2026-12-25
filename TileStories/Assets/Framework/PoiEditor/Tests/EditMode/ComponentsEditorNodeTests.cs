@@ -1,6 +1,6 @@
 // App > 1.2.5 Level 4 · Components in the real POI Editor.
 // Its rows are the index's (bar surface picks, sizes, options, references, demos); a pick writes its cell, a slider its size, a demo its one click;
-// a look change wears every bar again; Helpers writes app/helpers.json and its 3D helpers' ▶ rows step on the running wall; 1.2.8 › Visitor position shows as Figure, its ▶ steps the demo's states.
+// a look change wears every bar again; Helpers writes app/helpers.json and its 3D helpers' ▶ rows step on the running wall; 1.2.8 › Visitor position shows as Figure, its ▶ steps the demo's states; Off the wall › Wall plan after, its ▶ reaches Away.
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -440,6 +440,55 @@ namespace TileStories.Editor.Tests
             {
                 StandingRows.WalkForTest = null;
                 WorldRows.PlayingForTest = null;
+                EditorPartContext.SetOpen(part, null, false);
+                OutlineFolds.ForgetNode(node);
+            }
+        }
+
+        private TileStories.Data.WorldDocument WorldRecord =>
+            ((IEditorPartHost)typeof(POIEditorToolWindow).GetProperty("HostOfParts", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(_window.Editor))
+            .Record(WallRegistrations.AppWorld);
+
+        [UnityTest]
+        public IEnumerator OffTheWall_WallPlanAfter_OwnInSeconds_OneUndo_ThePlayReachesAway()
+        {
+            const string node = "app.design-system.in-the-world", part = "ap:world";
+            var shown = typeof(WorldStatesDemo).GetProperty(nameof(WorldStatesDemo.OffWallShown));
+            var was = WorldStatesDemo.OffWallShown;
+            int played = 0;
+            WorldRows.OffWallForTest = () => { played++; shown.SetValue(null, WorldStatesDemo.OffWallNext); return true; };
+            EditorPartContext.SetOpen(part, null, true);
+            OutlineFolds.SetNodeOpen(node, true);
+            try
+            {
+                yield return Open("glass");
+                Assert.AreEqual(1.0, WorldClassResolver.PlanAfterOf(null, WorldRecord), 1e-9, "empty: the framework's 1 s");
+                int undo = _window.UndoStepsLeft;
+                Inherit.PickForTest = l => l == "Wall plan after (s)" ? "2" : null;
+                _window.Send(InputEvent());
+                Inherit.PickForTest = null;
+                Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "1.2.8 › Off the wall › Wall plan after (s) drawn and typed: one Undo step");
+                Assert.AreEqual(2.0, WorldClassResolver.PlanAfterOf(null, WorldRecord), 1e-6, "the rule reads app/world.json › off_wall.plan_after_s");
+                StringAssert.Contains("\"plan_after_s\":2", JsonUtility.ToJson(WorldRecord.off_wall));
+                WorldRows.PlayingForTest = () => true;
+                shown.SetValue(null, WorldStatesDemo.OffWallStage.Away);
+                var names = new List<string>();
+                int n = System.Enum.GetValues(typeof(WorldStatesDemo.OffWallStage)).Length;
+                for (int i = 0; i < n; i++)
+                {
+                    yield return Repaint();
+                    names.Add(_drawn.Single(x => x.Id == WorldRows.OffWallRow).Value);
+                    Click(WorldRows.OffWallRow, null);
+                }
+                Assert.AreEqual(n, played, "one state a press");
+                CollectionAssert.AreEqual(new[] { "Start", "Lost", "Continued", "Found", "Away" }.Select(x => "▶ " + x + " on the Game view"), names, "the ▶ steps Start, Lost, Continued, Found, then Away");
+            }
+            finally
+            {
+                Inherit.PickForTest = null;
+                WorldRows.OffWallForTest = null;
+                WorldRows.PlayingForTest = null;
+                shown.SetValue(null, was);
                 EditorPartContext.SetOpen(part, null, false);
                 OutlineFolds.ForgetNode(node);
             }

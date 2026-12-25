@@ -298,6 +298,13 @@
       "lab": [{"key": "en", "value": "Point at the wall to see everything again"}, {"key": "pt", "value": "Aponta para a parede para veres tudo outra vez"}]
     },
     {
+      "key": "plan_metre",
+      "owner": "wall:off",
+      "where": "The wall plan's scale bar (pointing away from the wall): one metre.",
+      "cells": [{"key": "en", "value": "1 m"}, {"key": "pt", "value": "1 m"}],
+      "lab": [{"key": "en", "value": "1 m"}, {"key": "pt", "value": "1 m"}]
+    },
+    {
       "key": "ar_found",
       "owner": "wall:off",
       "where": "The notice when the wall is found again after a real loss.",

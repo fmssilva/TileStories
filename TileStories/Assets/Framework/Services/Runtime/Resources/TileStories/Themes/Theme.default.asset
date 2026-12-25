@@ -2163,6 +2163,13 @@ MonoBehaviour:
       role: 
       state: 0
       note: U-CL A5 (was MediaPageTokens.uss --md-plan-size)
+    - name: --ts-cmp-mini-plan-wall-size
+      value:
+        value: 120
+        unit: 0
+      role: 
+      state: 0
+      note: U-WC2-8e the wall plan's tile (TsMiniPlan Wall)
     - name: --ts-media-plan-ring
       value:
         value: 2

@@ -1,6 +1,6 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
 // The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add), a Dock row replaces the Control rows that hold it; the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
-// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: at ScreenStack.World, the lowest doc's panel settings, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule's gallery wall over the untouched Float pieces round the snapped anchor (a piece the visitor moved stays where it is and may be covered like the others: Fixed; Was = the last arrangement: its kept slots stay, only a relief re-measures; a piece whose slot did not change is not glided), solved once per key, again when the set, the free area, the screen's obstacles (the open wall panels too) or which pieces stand in the way change (a TooFar one also by each TooFarStepM of the visitor's distance), a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each real-size box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid). U-WC2-MARK: each piece's place in the world's draw order (StackOf, WorldStackRule: by its distance from the wall (WallCm), a snapped one as the skin, the held one last) and the tab (Tuck: a place's medallion (its symbol's undisplaced centre) under its own piece moves to the piece's nearest edge, never the edge its bar sits on (no bar shown: any edge), half showing, its label hidden; freed, the marker goes back to what it was before (displacement, label); Untuck on leaving the wall); while a piece is held or its move arrows open, its place's leader line hides (LeaderHidden). U-WC2-SELECT-1: who goes back is WorldKeepRule's (the arrangement's Rank and FixedRank from each piece's facts, the budget's Over by entry; a touch renews a piece's age: Touch), the pinned snapped piece is the anchor, PieceOf finds an item already in the world.
+// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), the wall plan (WallPlan: top right of the free area while pointing away; a Notice row is the system notices' dock it slides under), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: at ScreenStack.World, the lowest doc's panel settings, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule's gallery wall over the untouched Float pieces round the snapped anchor (a piece the visitor moved stays where it is and may be covered like the others: Fixed; Was = the last arrangement: its kept slots stay, only a relief re-measures; a piece whose slot did not change is not glided), solved once per key, again when the set, the free area, the screen's obstacles (the open wall panels too) or which pieces stand in the way change (a TooFar one also by each TooFarStepM of the visitor's distance), a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each real-size box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid). U-WC2-MARK: each piece's place in the world's draw order (StackOf, WorldStackRule: by its distance from the wall (WallCm), a snapped one as the skin, the held one last) and the tab (Tuck: a place's medallion (its symbol's undisplaced centre) under its own piece moves to the piece's nearest edge, never the edge its bar sits on (no bar shown: any edge), half showing, its label hidden; freed, the marker goes back to what it was before (displacement, label); Untuck on leaving the wall); while a piece is held or its move arrows open, its place's leader line hides (LeaderHidden). U-WC2-SELECT-1: who goes back is WorldKeepRule's (the arrangement's Rank and FixedRank from each piece's facts, the budget's Over by entry; a touch renews a piece's age: Touch), the pinned snapped piece is the anchor, PieceOf finds an item already in the world.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,7 +10,7 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    public enum WorldRow { Top, Bar, Control, Side, Dock }
+    public enum WorldRow { Top, Bar, Control, Side, Dock, Notice }
 
     [DefaultExecutionOrder(210)]
     public sealed class WorldLayer : MonoBehaviour, IWorldStage
@@ -34,6 +34,9 @@ namespace TileStories.Wall
 
         public OffWallFlow OffWall => _offWall ??= new OffWallFlow(this);
         private OffWallFlow _offWall;
+
+        public WallPlanFlow WallPlan => _wallPlan ??= new WallPlanFlow(this);
+        private WallPlanFlow _wallPlan;
 
         public StandingFlow Standing => _standing ??= new StandingFlow(this);
         private StandingFlow _standing;
@@ -174,6 +177,7 @@ namespace TileStories.Wall
             Gestures.Tick();
             Gestures.Wheel();
             OffWall.Tick(Time.unscaledDeltaTime);
+            WallPlan.Tick(Time.unscaledDeltaTime);
             Standing.Tick(Time.unscaledDeltaTime);
             Arrange();
             foreach (var g in new List<PlaceWorldGroup>(_groups.Values)) g.Tick();
@@ -192,6 +196,7 @@ namespace TileStories.Wall
         {
             _chosen?.Dispose();
             _azu?.Dispose();
+            _wallPlan?.Dispose();
             LeaveTheWall();
             if (ReferenceEquals(WorldStage.Current, this)) WorldStage.Use(null);
         }
@@ -613,9 +618,12 @@ namespace TileStories.Wall
             return _worldDoc.rootVisualElement;
         }
 
-        public List<Rect> ScreenObstacles()
+        public List<Rect> ScreenObstacles() => Obstacles(true);
+
+        internal List<Rect> Obstacles(bool plan)
         {
             var o = new List<Rect>();
+            if (plan && _wallPlan?.Box is Rect seat) o.Add(seat);
             foreach (var role in new[] { WorldRow.Top, WorldRow.Bar, WorldRow.Dock, WorldRow.Side })
                 foreach (var r in Rows(role)) o.Add(new Rect((float)r.L, (float)r.T, (float)r.W, (float)r.H));
             if (_azu != null && _azu.Seen && _azu.Box.W > 0) o.Add(new Rect((float)_azu.Box.X, (float)_azu.Box.Y, (float)_azu.Box.W, (float)_azu.Box.H));

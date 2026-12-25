@@ -35,7 +35,7 @@ One row = one `SettingKey`. A reader asks `AppSettings.Service` by the id, never
 | wall.hints | bool | — | on | visitor, wall | R | 1.2.8 | WorldPiece (outline, arrow), StandingFlow (person chevron, pill) | — | yes |
 | wall.labels | bool | — | on | visitor, wall | R | 1.3.3 | the wall's labels (later) | — | yes |
 | wall.life | bool | — | on | visitor, wall | R | 1.3.3 | Wall Life (later) | — | yes |
-| wall.minimap | choice | auto · always · off | auto | visitor, wall | R | 1.3.3 | the wall's mini-map (later) | — | yes |
+| wall.minimap | choice | auto · always · off | auto | visitor, wall | R | 1.3.3 | WallPlanFlow (the wall plan when pointing away) | — | yes |
 | wall.photo | bool | — | off | visitor | R | 1.3.3 | the wall in AR (later) | — | yes |
 | wall.pointers | bool | — | on | visitor, wall | R | 1.3.3 | WorldPiece (placing edge), EdgeGuide (later) | — | yes |
 

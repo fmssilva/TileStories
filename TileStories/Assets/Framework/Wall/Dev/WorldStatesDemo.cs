@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only; Walk steps VisitorSteps (StandOff: the visitor that far off the best spot): the place to the left, right, far, near, diagonal, the arrival (off, then at the best spot once the hint shows), Toward (the chosen place farthest off screen); Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: 1-10 floats from the wall's card pictures (Pictures: distinct files, alternating shapes), real sizes AtOnceCm (the crowded card CrowdCm over a tall dock), every marker standing in front of the wall moved onto the wall plane (OnTheWall, MarkerCm, reseated; the test room's mid-room markers would stand in front of the gallery; Reset puts them back), one a 3D (Model: its still, no frame), the scroll flow (StaggerS: the snapped piece, then one float each), laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case), Record (5.1's ▶: one record's world data as a float): the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again. U-WC2-MARK: no state hides the wall's markers; they draw under the pieces (WorldStackRule) and the place's own one shows as a tab at its piece's edge. U-WC2-DEPTH: Layers (1.2.8 › World layers ▶, LayerViews: Front, 45°): the place's own snapped + 2 floats, the newest pushed back to PushedCm (PushBack) once they settle, and the reserved rows' placeholders (Reserve, seated through WorldLayers, each over what it must read against: Surface flat under the snapped piece's corner, 3D helpers under the move arrows, Opaque 3D 20 cm off over a float's corner, or where the caller says; U-WORLD-LAYERS-1); prints on the Panorama wall. Shape: the wall as its own faces, a U (UArmShare, two +90 turns) or Round12 (12 faces 30 degrees apart), in memory only, Reset puts its own back; each helper (Look, Reserve, OnTheWall, At) stands on its place's face (FaceOf), a placeholder only over a drawing within OverFaceCm of that face (U-WORLD-FACES). U-WC2-SELECT-1: KeepCases (1.2.8 › Which stay ▶ «Who stays»: the study's F1 and F3 before and after; Steps: f<importance> a float from its own thumbnail, s another place's snapped; Pin: the place's own snapped is the pinned item), laid one by one.
+// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall (Start, Lost, Continued, Found, Away: a piece laid, the Mock turns (right, or left: side −1) by AwayStepDeg till the whole wall leaves the free area, WallPlanFlow.SeenFrom), Flight, Visitor position (AR only; Walk steps VisitorSteps (StandOff: the visitor that far off the best spot): the place to the left, right, far, near, diagonal, the arrival (off, then at the best spot once the hint shows), Toward (the chosen place farthest off screen); Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: 1-10 floats from the wall's card pictures (Pictures: distinct files, alternating shapes), real sizes AtOnceCm (the crowded card CrowdCm over a tall dock), every marker standing in front of the wall moved onto the wall plane (OnTheWall, MarkerCm, reseated; the test room's mid-room markers would stand in front of the gallery; Reset puts them back), one a 3D (Model: its still, no frame), the scroll flow (StaggerS: the snapped piece, then one float each), laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case), Record (5.1's ▶: one record's world data as a float): the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again. U-WC2-MARK: no state hides the wall's markers; they draw under the pieces (WorldStackRule) and the place's own one shows as a tab at its piece's edge. U-WC2-DEPTH: Layers (1.2.8 › World layers ▶, LayerViews: Front, 45°): the place's own snapped + 2 floats, the newest pushed back to PushedCm (PushBack) once they settle, and the reserved rows' placeholders (Reserve, seated through WorldLayers, each over what it must read against: Surface flat under the snapped piece's corner, 3D helpers under the move arrows, Opaque 3D 20 cm off over a float's corner, or where the caller says; U-WORLD-LAYERS-1); prints on the Panorama wall. Shape: the wall as its own faces, a U (UArmShare, two +90 turns) or Round12 (12 faces 30 degrees apart), in memory only, Reset puts its own back; each helper (Look, Reserve, OnTheWall, At) stands on its place's face (FaceOf), a placeholder only over a drawing within OverFaceCm of that face (U-WORLD-FACES). U-WC2-SELECT-1: KeepCases (1.2.8 › Which stay ▶ «Who stays»: the study's F1 and F3 before and after; Steps: f<importance> a float from its own thumbnail, s another place's snapped; Pin: the place's own snapped is the pinned item), laid one by one.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -89,19 +89,23 @@ namespace TileStories.Wall
                 _panned = away ? by : (Vector2?)null;
                 return true;
             }
-#if UNITY_EDITOR
-            if (!session.TryGetComponent(out MockLocalizationProvider mock)) return false;
             if (away)
             {
                 _facing ??= new Pose(cam.transform.position, cam.transform.rotation);
                 float yaw = TurnShare * (float)StandingRule.Hfov(cam.fieldOfView, cam.aspect);
-                mock.Place(new Pose(_facing.Value.position, Quaternion.AngleAxis(yaw, Vector3.up) * _facing.Value.rotation));
+                return Face(session, new Pose(_facing.Value.position, Quaternion.AngleAxis(yaw, Vector3.up) * _facing.Value.rotation));
             }
-            else if (_facing.HasValue)
-            {
-                mock.Place(_facing.Value);
-                _facing = null;
-            }
+            if (!_facing.HasValue) return true;
+            bool back = Face(session, _facing.Value);
+            _facing = null;
+            return back;
+        }
+
+        private static bool Face(WallSession session, Pose pose)
+        {
+#if UNITY_EDITOR
+            if (session.TryGetComponent(out MockLocalizationProvider mock)) mock.Place(pose);
+            else Camera.main.transform.SetPositionAndRotation(pose.position, pose.rotation);
             return true;
 #else
             return false;
@@ -610,11 +614,11 @@ namespace TileStories.Wall
             "On 1 November 1755 the earthquake and the fire took it.",
         };
 
-        public enum OffWallStage { Start, Lost, Continued, Found }
+        public enum OffWallStage { Start, Lost, Continued, Found, Away }
 
-        public static OffWallStage OffWallShown { get; private set; } = OffWallStage.Found;
+        public static OffWallStage OffWallShown { get; private set; } = OffWallStage.Away;
 
-        public static OffWallStage OffWallNext => OffWallShown == OffWallStage.Found ? OffWallStage.Start : OffWallShown + 1;
+        public static OffWallStage OffWallNext => OffWallShown == OffWallStage.Away ? OffWallStage.Start : OffWallShown + 1;
 
         public static bool OffWallLost(WallSession session) =>
             session != null && session.TryGetComponent(out WallArSessionHost ar) && ar.DeviceStandIn == DeviceTracking.None;
@@ -652,11 +656,42 @@ namespace TileStories.Wall
                     if (layer.OffWall.Asking == "") return false;
                     layer.OffWall.Answer(OffWallAnswer.Continue);
                     return true;
+                case OffWallStage.Away:
+                    return Away(session, true, poiId);
                 default:
                     ar.DeviceStandIn = null;
                     if (mock != null) mock.Lock();
                     return true;
             }
+        }
+
+        public const float AwayStepDeg = 15f;
+
+        public static bool Away(WallSession session, bool away, string poiId = null, int side = 1)
+        {
+            var layer = WorldLayer.Of(session);
+            var cam = Camera.main;
+            if (layer == null || cam == null) return false;
+            if (!away) return TurnAway(session, false);
+            var ar = WallArSessionHost.Of(session);
+            if (ar != null) ar.DeviceStandIn = null;
+            if (!layer.Places.Any(g => g.Pieces.Any(p => p != null)))
+            {
+                string place = PlaceOf(session, poiId);
+                if (place == null) return false;
+                Lay(session, layer.Place(place), place, false);
+            }
+            StandWell(session);
+            if (_facing.HasValue) return true;
+            var from = new Pose(cam.transform.position, cam.transform.rotation);
+            for (float yaw = AwayStepDeg; yaw <= 180f; yaw += AwayStepDeg)
+            {
+                var pose = new Pose(from.position, Quaternion.AngleAxis(side < 0 ? -yaw : yaw, Vector3.up) * from.rotation);
+                if (layer.WallPlan.SeenFrom(pose) && yaw < 180f) continue;
+                _facing = from;
+                return Face(session, pose);
+            }
+            return false;
         }
 
         public static void StandWell(WallSession session)

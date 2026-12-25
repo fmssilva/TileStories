@@ -1,11 +1,11 @@
-// The wall view: looking away changes nothing; real loss fades, asks, finds.
-// Real loss = the localiser no longer knows the wall (Lost or Relocalising); the look (Away, Lowered) is never read. 0 to FadeAfterS nothing; then the wall's content
-// fades (Faded); at AskAfterS the question, once per place, waiting for the Guide, never closing by itself while lost; found after a fade: Found, shown FoundForS. Pure.
+// The wall view: pointing away shows the plan; loss fades, asks, finds.
+// Real loss = Lost or Relocalising: 0 to FadeAfterS nothing, then the wall's content fades (Faded); at AskAfterS the question, once per place, waiting for the Guide, never closing
+// by itself; found after a fade: Found, shown FoundForS. Plan (R8): auto after PlanAfterS with the whole wall out of the free area, always while known; never lost, lowered, flat, off. Pure.
 namespace TileStories.Wall
 {
     public static class WallViewRule
     {
-        public const double FadeAfterS = 1, AskAfterS = 2, FoundForS = 4, SettleS = 0.3;
+        public const double FadeAfterS = 1, AskAfterS = 2, FoundForS = 4, SettleS = 0.3, PlanAfterS = 1;
         private const double Eps = 1e-6;
 
         public static bool IsLoss(ArSessionState s) => s == ArSessionState.Lost || s == ArSessionState.Relocalising;
@@ -55,6 +55,21 @@ namespace TileStories.Wall
             step.FoundShown = next.FoundS >= 0;
             return step;
         }
+
+        public static WallPlanStatus Plan(WallPlanStatus prev, WallPlanInput inp)
+        {
+            prev = prev ?? new WallPlanStatus();
+            inp = inp ?? new WallPlanInput();
+            if (inp.Session == ArSessionState.Background) return new WallPlanStatus { AwayS = prev.AwayS, Shown = prev.Shown };
+            bool known = inp.Session == ArSessionState.Tracking || inp.Session == ArSessionState.Limited;
+            if (inp.Mode == WallPlanMode.Off || inp.Flat || inp.Lowered || !known) return new WallPlanStatus();
+            if (inp.Mode == WallPlanMode.Always) return new WallPlanStatus { Shown = true };
+            if (inp.WallInArea) return new WallPlanStatus();
+            double away = prev.AwayS + (inp.Dt > 0 ? inp.Dt : 0);
+            return new WallPlanStatus { AwayS = away, Shown = away + Eps >= inp.PlanAfterS };
+        }
+
+        public static WallPlanMode ModeOf(string setting) => setting == "always" ? WallPlanMode.Always : setting == "off" ? WallPlanMode.Off : WallPlanMode.Auto;
 
         public static WallViewStatus Answered(WallViewStatus status)
         {

@@ -1,5 +1,5 @@
-// The wall view's records: states, frame facts, memory, answer.
-// WallViewRule reads them (U-WC2-3, U-WC2-8d; _world-container.md §19 R7); OffWallFlow keeps the memory.
+// The wall view's records: states, frame facts, memory, answer, the plan.
+// WallViewRule reads them (U-WC2-3, U-WC2-8d, U-WC2-8e; _world-container.md §19 R7-R8); OffWallFlow and WallPlanFlow keep the memory.
 namespace TileStories.Wall
 {
     public enum WallView { OnWall, Lost, Settling }
@@ -36,5 +36,24 @@ namespace TileStories.Wall
         public bool FoundShown;
         public string Ask = "";
         public string Closed = "";
+    }
+
+    public enum WallPlanMode { Auto, Always, Off }
+
+    public sealed class WallPlanInput
+    {
+        public double Dt;
+        public ArSessionState Session = ArSessionState.Tracking;
+        public bool Lowered;
+        public bool Flat;
+        public bool WallInArea = true;
+        public WallPlanMode Mode = WallPlanMode.Auto;
+        public double PlanAfterS = WallViewRule.PlanAfterS;
+    }
+
+    public sealed class WallPlanStatus
+    {
+        public double AwayS;
+        public bool Shown;
     }
 }

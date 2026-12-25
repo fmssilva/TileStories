@@ -72,7 +72,7 @@ namespace TileStories.Wall
             if (session == null) return;
             NewVisit();
             var host = session.TryGetComponent(out WallArSessionHost ar) ? ar : null;
-            var state = SessionStandIn?.Invoke() ?? (host != null ? host.State : ArSessionState.Tracking);
+            var state = State();
             var group = OnTheWall();
             string place = group?.PoiId ?? "";
             bool still = !UiMotion.Plays(null, MotionRule.Transition);
@@ -113,6 +113,15 @@ namespace TileStories.Wall
             }
             if (was.View != _status.View || was.Asking != _status.Asking || was.Faded != _status.Faded || (was.FoundS >= 0) != FoundShown) Changed?.Invoke();
         }
+
+        internal ArSessionState State()
+        {
+            var session = _layer.Session;
+            var host = session != null && session.TryGetComponent(out WallArSessionHost ar) ? ar : null;
+            return SessionStandIn?.Invoke() ?? (host != null ? host.State : ArSessionState.Tracking);
+        }
+
+        internal string OpenPlace => OnTheWall()?.PoiId ?? "";
 
         private void NewVisit()
         {

@@ -1,5 +1,5 @@
-// WallViewRule: looking away changes nothing; a real loss fades, asks, finds.
-// Ten frames a second over the AR session's states; the look (Away, Lowered) is fed to prove it is never read (U-WC2-3, U-WC2-8d).
+// WallViewRule: looking away shows the plan; a real loss fades, asks, finds.
+// Ten frames a second over the AR session's states; the look (Away, Lowered) is fed to prove the loss never reads it (U-WC2-3, U-WC2-8d); the plan's Away (U-WC2-8e).
 using System.Collections.Generic;
 using NUnit.Framework;
 using TileStories.Wall;
@@ -199,6 +199,58 @@ namespace TileStories.Editor.Tests
         {
             var s = WallViewRule.Step(new WallViewStatus(), new WallViewInput { Dt = 0.3, Session = ArSessionState.Lost, FadeAfterS = 0.25 });
             Assert.IsTrue(s.Faded, "fade_after_s 0.25: faded at 0.3 s");
+        }
+    
+        private static WallPlanStatus Plan(WallPlanStatus s, double seconds, bool inArea, WallPlanMode mode = WallPlanMode.Auto, ArSessionState session = ArSessionState.Tracking, bool lowered = false, bool flat = false, double after = WallViewRule.PlanAfterS)
+        {
+            for (int i = 0; i < System.Math.Round(seconds * 10); i++)
+                s = WallViewRule.Plan(s, new WallPlanInput { Dt = 0.1, Session = session, Lowered = lowered, Flat = flat, WallInArea = inArea, Mode = mode, PlanAfterS = after });
+            return s;
+        }
+
+        [Test]
+        public void Plan_ShowsAfterOneSecondAway_HidesAtOnceWhenTheWallIsBack()
+        {
+            var s = Plan(new WallPlanStatus(), 0.9, false);
+            Assert.IsFalse(s.Shown, "0.9 s away: not yet");
+            s = Plan(s, 0.1, false);
+            Assert.IsTrue(s.Shown, "1 s away: the plan");
+            s = Plan(s, 0.1, true);
+            Assert.IsFalse(s.Shown, "any wall back: gone at once");
+            Assert.AreEqual(0, s.AwayS, "the clock starts again");
+            Assert.IsFalse(Plan(s, 0.5, false).Shown, "away again: another full second");
+        }
+
+        [Test]
+        public void Plan_NeverLost_NeverLowered_NeverFlat_NeverOff()
+        {
+            foreach (var st in new[] { ArSessionState.Lost, ArSessionState.Relocalising, ArSessionState.Localising })
+                Assert.IsFalse(Plan(new WallPlanStatus(), 5, false, session: st).Shown, st + ": the wall is not known, no plan");
+            Assert.IsFalse(Plan(new WallPlanStatus(), 5, false, lowered: true).Shown, "lowered: no plan");
+            Assert.IsFalse(Plan(new WallPlanStatus(), 5, false, flat: true).Shown, "flat wall: no plan");
+            Assert.IsFalse(Plan(new WallPlanStatus(), 5, false, WallPlanMode.Off).Shown, "wall.minimap off: never");
+            var shown = Plan(new WallPlanStatus(), 2, false);
+            Assert.IsFalse(Plan(shown, 0.1, false, session: ArSessionState.Lost).Shown, "a real loss hides it at once (only the question then)");
+            Assert.IsTrue(Plan(new WallPlanStatus(), 2, false, session: ArSessionState.Limited).Shown, "limited tracking still knows the wall");
+        }
+
+        [Test]
+        public void Plan_Always_ShowsOnTheWallToo_ButNeverLostLoweredFlat()
+        {
+            Assert.IsTrue(Plan(new WallPlanStatus(), 0.1, true, WallPlanMode.Always).Shown, "always: on the wall too, at once");
+            Assert.IsFalse(Plan(new WallPlanStatus(), 1, true, WallPlanMode.Always, ArSessionState.Lost).Shown, "always: never lost");
+            Assert.IsFalse(Plan(new WallPlanStatus(), 1, true, WallPlanMode.Always, lowered: true).Shown, "always: never lowered");
+            Assert.IsFalse(Plan(new WallPlanStatus(), 1, true, WallPlanMode.Always, flat: true).Shown, "always: never on the flat wall");
+            Assert.AreEqual(WallPlanMode.Always, WallViewRule.ModeOf("always"));
+            Assert.AreEqual(WallPlanMode.Off, WallViewRule.ModeOf("off"));
+            Assert.AreEqual(WallPlanMode.Auto, WallViewRule.ModeOf("auto"));
+        }
+
+        [Test]
+        public void Plan_After_IsRead()
+        {
+            Assert.IsFalse(Plan(new WallPlanStatus(), 1.5, false, after: 2).Shown, "plan_after_s 2: not at 1.5 s");
+            Assert.IsTrue(Plan(new WallPlanStatus(), 2, false, after: 2).Shown, "plan_after_s 2: at 2 s");
         }
     }
 }

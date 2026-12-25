@@ -1,9 +1,11 @@
 // The app's system notices: the dock and what shows in it.
-// On the boot's object: the dock on the screens' notices layer under the wall's search, hidden while a first page shows;
-// the network's notice, the visit pack's offer and a piece's reset undo (PieceResetToastView) drawn in it; where to stand (StandingPillView) beside the visitor figure, on the same layer; the look's pick redraws them.
+// On the boot's object: the dock on the screens' notices layer under the wall's search, hidden while a first page shows; the network's notice, the pack's offer and a piece's reset undo
+// in it; where to stand (StandingPillView) beside the visitor figure, same layer; the look's pick redraws them; the dock holding a notice is the wall's Notice row (the plan slides under it).
+using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
@@ -18,6 +20,8 @@ namespace TileStories.AppShell
         private readonly PackOfferView _offer = new PackOfferView();
         private readonly StandingPillView _standing = new StandingPillView();
         private readonly PieceResetToastView _reset = new PieceResetToastView();
+        private WorldLayer _rowed;
+        private Action _unrow;
 
         public SystemNoticeDock Dock => _dock;
 
@@ -52,7 +56,19 @@ namespace TileStories.AppShell
             _offer.Sync(_dock, AppUnprompted.Host);
             _standing.Sync(screens.NoticesLayer, _dock, AppUnprompted.Host, !firstPages);
             _reset.Sync(_dock);
+            Row();
         }
+
+        private void Row()
+        {
+            var layer = AppLaunchHost.Wall != null && AppLaunchHost.Wall.TryGetComponent(out WorldLayer l) ? l : null;
+            if (layer == _rowed) return;
+            _unrow?.Invoke();
+            _rowed = layer;
+            _unrow = layer != null ? layer.Add(WorldRow.Notice, () => _dock != null && _dock.childCount > 0 && _dock.resolvedStyle.display != DisplayStyle.None ? ScreenFrame.RectOf(_dock) : null) : null;
+        }
+
+        private void OnDestroy() => _unrow?.Invoke();
 
         private static VisualElement FindSearch()
         {

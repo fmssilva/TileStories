@@ -77,8 +77,9 @@ namespace TileStories.Data
         public float fade_after_s = WorldCell.Empty;
         public float ask_after_s = WorldCell.Empty;
         public float found_s = WorldCell.Empty;
+        public float plan_after_s = WorldCell.Empty;
 
-        public bool IsEmpty => !WorldCell.IsSet(fade_after_s) && !WorldCell.IsSet(ask_after_s) && !WorldCell.IsSet(found_s);
+        public bool IsEmpty => !WorldCell.IsSet(fade_after_s) && !WorldCell.IsSet(ask_after_s) && !WorldCell.IsSet(found_s) && !WorldCell.IsSet(plan_after_s);
     }
 
     [Serializable]

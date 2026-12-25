@@ -566,6 +566,7 @@
     --ts-media-strip-tile: 74px;
     /* U-CL A5 (was MediaPageTokens.uss --md-plan-size) */
     --ts-media-plan-size: 64px;
+    --ts-cmp-mini-plan-wall-size: 120px;
     /* U-CL A5 (was MediaPageTokens.uss --md-plan-ring) */
     --ts-media-plan-ring: 2px;
     /* U-CL A5 (was MediaPageTokens.uss --md-plan-dot-size) */
@@ -1996,6 +1997,7 @@
     --ts-media-full-caption-at: 240px;
     --ts-media-strip-tile: 74px;
     --ts-media-plan-size: 64px;
+    --ts-cmp-mini-plan-wall-size: 120px;
     --ts-media-plan-ring: 2px;
     --ts-media-plan-dot-size: 8px;
     --ts-topbar-gradient-ramp: 32px;

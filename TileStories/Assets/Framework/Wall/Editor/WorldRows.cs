@@ -421,8 +421,9 @@ namespace TileStories.Editor
         public const string AppFadeRow = AppPrefix + "off-wall-fade-after", WallFadeRow = WallPrefix + "off-wall-fade-after",
             AppAskRow = AppPrefix + "off-wall-ask-after", WallAskRow = WallPrefix + "off-wall-ask-after",
             AppFoundRow = AppPrefix + "off-wall-found-for", WallFoundRow = WallPrefix + "off-wall-found-for",
+            AppPlanRow = AppPrefix + "off-wall-plan-after", WallPlanRow = WallPrefix + "off-wall-plan-after",
             OffWallRow = AppPrefix + "off-wall-what", OffWallWordsRow = AppPrefix + "off-wall-words";
-        public static readonly string[] OffWallKeys = { "off_wall_title", "off_wall_line", "off_wall_continue", "off_wall_screen", "off_wall_point", "ar_found", "ar_found_ok" };
+        public static readonly string[] OffWallKeys = { "off_wall_title", "off_wall_line", "off_wall_continue", "off_wall_screen", "off_wall_point", "ar_found", "ar_found_ok", "plan_metre" };
 
         internal static Func<bool> OffWallForTest;
 
@@ -432,6 +433,8 @@ namespace TileStories.Editor
         [EditorRow(WallAskRow)] private static void WallAsk(EditorPartContext ctx, EditorIndex.Row row) => OffWallNumber(ctx, row, Level.Wall, w => w.ask_after_s, (w, v) => w.ask_after_s = v, WallViewRule.AskAfterS, false);
         [EditorRow(AppFoundRow)] private static void AppFound(EditorPartContext ctx, EditorIndex.Row row) => OffWallNumber(ctx, row, Level.App, w => w.found_s, (w, v) => w.found_s = v, WallViewRule.FoundForS, false);
         [EditorRow(WallFoundRow)] private static void WallFound(EditorPartContext ctx, EditorIndex.Row row) => OffWallNumber(ctx, row, Level.Wall, w => w.found_s, (w, v) => w.found_s = v, WallViewRule.FoundForS, false);
+        [EditorRow(AppPlanRow)] private static void AppPlan(EditorPartContext ctx, EditorIndex.Row row) => OffWallNumber(ctx, row, Level.App, w => w.plan_after_s, (w, v) => w.plan_after_s = v, WallViewRule.PlanAfterS, false);
+        [EditorRow(WallPlanRow)] private static void WallPlan(EditorPartContext ctx, EditorIndex.Row row) => OffWallNumber(ctx, row, Level.Wall, w => w.plan_after_s, (w, v) => w.plan_after_s = v, WallViewRule.PlanAfterS, false);
 
         private static void OffWallNumber(EditorPartContext ctx, EditorIndex.Row row, Level l, Func<WorldOffWall, float> get, Action<WorldOffWall, float> set, double code, bool head)
         {
@@ -441,7 +444,7 @@ namespace TileStories.Editor
             RuleNumber(ctx, row, l, w => get(w.off_wall ??= new WorldOffWall()), (w, v) => set(w.off_wall ??= new WorldOffWall(), v), code, Code);
         }
 
-        public static string OffWall() => "looking away fades nothing · a real loss: nothing for Fades after, then the wall's content fades (the page stays, the active piece freezes on the glass) · "
+        public static string OffWall() => "looking away fades nothing; the whole wall out of the free area for Wall plan after: the wall plan top right (Visitor settings › Wall plan) · a real loss: nothing for Fades after, then the wall's content fades (the page stays, the active piece freezes on the glass) · "
             + "asks once per place after Asks after · waits for the guide · never jumps · found again after a fade: the corners open, a light buzz, the green notice for Found notice for, the pieces fly back with no party · start-up is never a loss";
 
         public static string PlayOf(WorldStatesDemo.OffWallStage stage) => "▶ " + stage + " on the Game view";
@@ -474,6 +477,7 @@ namespace TileStories.Editor
                 POIEditorToolWindow.DrawReadOnlyField("Buttons", Words(OffWallKeys[2]) + " · " + Words(OffWallKeys[3]));
                 POIEditorToolWindow.DrawReadOnlyField("After Continue", Words(OffWallKeys[4]));
                 POIEditorToolWindow.DrawReadOnlyField("Found", Words(OffWallKeys[5]) + " · " + Words(OffWallKeys[6]));
+                POIEditorToolWindow.DrawReadOnlyField("Wall plan scale", Words(OffWallKeys[7]));
             }
         }
 

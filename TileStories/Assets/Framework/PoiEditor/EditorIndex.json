@@ -8689,15 +8689,32 @@
          "mark": "new (U-WC2-8d)"
         },
         {
+         "id": "app.design-system.in-the-world.off-wall-plan-after",
+         "name": "Off the wall › Wall plan after",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.off_wall.plan_after_s",
+         "part": "ap:world",
+         "range": {
+          "min": 0.5,
+          "max": 5,
+          "step": 0.5,
+          "unit": "s"
+         },
+         "help": "How long the whole wall must stay out of the free area of the screen (the wall known, the phone not lowered) before the wall plan shows top right under the head: the wall to scale with its places, the open one lit by the beacon, the visitor at the real distance with the camera's real view, a 1 m mark. It hides as soon as any of the wall is back, and never shows while the wall is really lost (only the question then) nor on the wall photo. A visitor can pick always or off (Settings). Empty: the framework's (1 s).",
+         "block": "U-WC2-8e",
+         "mark": "new (U-WC2-8e)"
+        },
+        {
          "id": "app.design-system.in-the-world.off-wall-what",
          "name": "Off the wall › What happens (read only)",
          "kind": "passive",
          "status": "decided",
          "part": "ap:world",
          "source": "WallViewRule",
-         "help": "Read only: looking away fades nothing and never asks. A real loss (Lost or Relocalising mid-visit): nothing for Fades after, then the wall's content fades, the page being read stays and the active piece (or the wall panel) freezes on the glass; after Asks after, once per place, the question: Continue as you are (closes it; the scan corners breathe and a pill says Point at the wall to see everything again) or Continue on screen (the same page on the screen, the same path line, the pieces to the dock); ‹ closes it. It waits for the guide's sentence and never closes or jumps by itself. Found again after a fade: the corners open (700 ms), one light buzz, the green notice with OK for Found notice for; the pieces fly back without a party. Start-up is never a loss: the scan corners and, at 3 s, Use the wall photo · Keep AR on. The play button shows the next state on the running wall: Start, Lost, Continued, Found (Play first).",
-         "block": "U-WC2-8d",
-         "mark": "changed (U-WC2-8d)"
+         "help": "Read only: looking away fades nothing and never asks. A real loss (Lost or Relocalising mid-visit): nothing for Fades after, then the wall's content fades, the page being read stays and the active piece (or the wall panel) freezes on the glass; after Asks after, once per place, the question: Continue as you are (closes it; the scan corners breathe and a pill says Point at the wall to see everything again) or Continue on screen (the same page on the screen, the same path line, the pieces to the dock); ‹ closes it. It waits for the guide's sentence and never closes or jumps by itself. Found again after a fade: the corners open (700 ms), one light buzz, the green notice with OK for Found notice for; the pieces fly back without a party. Start-up is never a loss: the scan corners and, at 3 s, Use the wall photo · Keep AR on. Pointing away (the whole wall out of the free area for Wall plan after): the wall plan top right, gone as soon as the wall is back. The play button shows the next state on the running wall: Start, Lost, Continued, Found, Away (Play first).",
+         "block": "U-WC2-8e",
+         "mark": "changed (U-WC2-8e)"
         },
         {
          "id": "app.design-system.in-the-world.off-wall-words",
@@ -8706,9 +8723,9 @@
          "status": "decided",
          "part": "ap:world",
          "source": "Wall.words.json",
-         "help": "Read only, in the scope bar's language (Wall.words.json): the question's eyebrow and message (off_wall_title, off_wall_line), its two buttons (off_wall_continue, off_wall_screen), the pill after Continue (off_wall_point), the found notice and its button (ar_found, ar_found_ok); a translator changes them with every interface word (8.3).",
-         "block": "U-WC2-8d",
-         "mark": "changed (U-WC2-8d)"
+         "help": "Read only, in the scope bar's language (Wall.words.json): the question's eyebrow and message (off_wall_title, off_wall_line), its two buttons (off_wall_continue, off_wall_screen), the pill after Continue (off_wall_point), the found notice and its button (ar_found, ar_found_ok), the wall plan's scale (plan_metre); a translator changes them with every interface word (8.3).",
+         "block": "U-WC2-8e",
+         "mark": "changed (U-WC2-8e)"
         },
         {
          "id": "app.design-system.in-the-world.fly-switch",
@@ -14352,6 +14369,23 @@
        "help": "How long the «Wall found» notice stays. Empty: the App tab's (1.2.8) (4 s).",
        "block": "U-WC2-8d",
        "mark": "new (U-WC2-8d)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.off-wall-plan-after",
+       "name": "Off the wall › Wall plan after",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.off_wall.plan_after_s",
+       "part": "g:world",
+       "range": {
+        "min": 0.5,
+        "max": 5,
+        "step": 0.5,
+        "unit": "s"
+       },
+       "help": "How long the wall must be out of view before the wall plan shows. Empty: the App tab's (1.2.8) (1 s).",
+       "block": "U-WC2-8e",
+       "mark": "new (U-WC2-8e)"
       },
       {
        "id": "global.orientation-lod-zoom-displacement.world.fly-switch",
@@ -26984,9 +27018,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1131,
+  "rows": 1133,
   "rowsAddedFromLog": 96,
-  "decided": 1030,
+  "decided": 1032,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,
