@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>U-HELPERS-SHOW · the Helpers, everything applied</title>
+<style>
+body{font:15px/1.45 system-ui,sans-serif;margin:24px auto;max-width:1560px;color:#1d1d1d;background:#f4f1ec}
+h1{font-size:24px}h2{font-size:19px;margin-top:36px;border-top:1px solid #ccc;padding-top:14px}
+img{max-width:100%;border:1px solid #bbb;background:#fff}
+.q{background:#fff;border-left:4px solid #b88a2c;padding:8px 14px;margin:10px 0}
+.f{background:#fff;border-left:4px solid #a33;padding:8px 14px;margin:10px 0}
+td,th{border:1px solid #ccc;padding:4px 8px;text-align:left}table{border-collapse:collapse;background:#fff}
+</style></head><body>
+<h1>U-HELPERS-SHOW · every Helper in the kit and applied on the wall</h1>
+<p>Every image is a real Unity print, nothing staged. Phone portrait 390x844, 4 looks (Premium/Playful, light/dark). Fixtures: <code>HelpersShowPrintsSceneTests</code> (Panorama wall, the world container) and <code>HelpersPrintsSceneTests.Prints_BothWalls_FourLooks</code> (the 1.2.5 demo page). Raw prints are in <code>raw/</code>.
+The choice prints change values <b>only in memory, for the print</b>: Toward's <code>Peak</code>, a gold fill on Next, the show-frame tokens. Nothing is saved.</p>
+
+<h2>1 · The kit: 1.2.5 Helpers in the Editor and its demo page</h2>
+<img src="editor.jpg">
+<p>Look at: the Helpers group (run length 2, edge light Ellipse, demo page, the play rows grey until Play, figure size M, the wall highlight's read-only line).</p>
+<div class="f">Fault: the 1.2.5 node's help line runs past the window's right edge and is cut ("...the beacor"). Owner: the Editor index node line (EditorTopLine / node help wrap).</div>
+<img src="b1_kit_page.jpg">
+<p>Look at: run at the edge, the corner under the search, down with the dock open, run lengths 1·2·3·5, the rim, peaks .25/.35/.50, the beacon on the mini-plan, the 4 motion lanes, and the show frame flying in, running, breathing and under Reduce. On the demo page the glow sits on the chevron run.</p>
+
+<h2>2 · Applied in a client (the world container, Panorama wall)</h2>
+<img src="b2_world_a.jpg">
+<p>Look at: Toward (the chevron run at the right edge and its glow), the piece flying to its spot, the phone aid (the phone turned away: the piece waits as a gold phone disc and the figure says «Move this way»), the 3D pointer arrows, the visitor figure going left and diagonal with its pill, the gold arrival, and the move arrows on a held piece.</p>
+<div class="f">Fault: in the client, Toward's edge glow is centred <b>below</b> the chevron run. It is a half-ellipse over the black area under the wall, not on the run. On the demo page it sits on the run. Owner: <code>EdgeIndicatorView</code> (the glow's anchor against the free area <code>Area</code>).</div>
+<div class="f">Fault: the place fly-in print shows the piece already almost at its spot. The aids live only in the first ~0.2 s on the demo wall, so the trail and target are not readable in a still. Owner: none (timing). Shown for completeness.</div>
+<img src="b2_world_b.jpg">
+<p>Look at: the snap Rim (gold rim and check), the soft re-snap, the goal panel with 3 stars and Next (kit CTA), the route Medal, and the show frame on screen (gold corners round the chosen marker) and on the wall, at fly 0.16 s, run 0.9 s and breathe 2.5 s.</p>
+<div class="f">Fault: the show frame <b>on the wall</b> reads very faint on the tiled wall: thin gold corners, hard to find even at 0.7 m framing. U-KIT-HELPERS-4's own wall prints show the same. Owner: <code>WallHighlightView</code> + the <code>--ts-cmp-show-frame-*</code> stroke and glow tokens (see choice 5).</div>
+<div class="f">Fault: the goal's rays are drawn over the camera's black surround (Panorama mock) as solid brown wedges. Over a real camera image they would sit over the room. Owner: <code>CelebrateEffect</code> rays (alpha .16 over black reads heavy). Check on device.</div>
+<div class="f">Not applied in a client: the minimap beacon on the search plate. Only the demo page draws it (<code>HelperBeacon</code> has no client caller yet). Owner: Find (the minimap on the search plate).</div>
+
+<h2>3 · Choices in context (same frame, side by side)</h2>
+<img src="c1_edge_strength.jpg">
+<div class="q">Q1 · Edge-light strength 0.25 / 0.35 (today) / 0.5. <b>Recommendation: 0.5</b>. It is the only one that reads on the light Premium wall, and it is still soft in the dark looks. This holds only once the glow is centred on the run (fault above).</div>
+<div class="q">Q2 · The diagonal figure run as it is now (rows 5 of block 2a: two chevrons above and beside the figure). No token gives a straight-arrow alternative, so it is not printed. <b>Recommendation: your eye</b>. If you want a straight arrow, it becomes a kit option in <code>TsHelperFigure</code>.</div>
+<div class="q">Q3 · The edge-glow blob at the plate edge: see Toward in block 2a and every row of choice 1. Today it is a large half-ellipse over the black under the wall. <b>Recommendation: fix its anchor (EdgeIndicatorView) before judging its size.</b></div>
+<img src="c4_next_button.jpg">
+<div class="q">Q4 · Goal Next: kit CTA (today) vs a filled gold pill (the mockup). The fill uses the look's <code>--ts-cta-gold</code>, applied by the test only. It reads pale cream in light and brown in dark, not the mockup's saturated gold. A true gold pill would need a new kit kind. <b>Recommendation: keep the kit CTA.</b></div>
+<img src="c5_frame_strength.jpg">
+<div class="q">Q5 · Show-frame breath/glow .55/.14 (today) vs one step stronger, .70/.20 (in memory). On screen the change is small. On the wall the frame stays faint either way: the stroke is what is thin, not the breath. <b>Recommendation: keep .55/.14, and look at the wall frame's stroke/width tokens in a later round.</b></div>
+
+<h2>4 · Settings: Reduce motion</h2>
+<img src="r_reduced.jpg">
+<p>Look at: under Reduce, Toward shows one still chevron, the figure stands with its still chevrons, and both show frames hold still with full corners (no fly-in, no run). Full is shown beside it for each.</p>
+
+<table><tr><th>Block</th><th>Fault</th><th>Owner</th></tr>
+<tr><td>1</td><td>1.2.5 node help line cut at the window edge</td><td>Editor node help line</td></tr>
+<tr><td>2a</td><td>Toward glow centred below the run, over the black</td><td>EdgeIndicatorView</td></tr>
+<tr><td>2b</td><td>Wall show frame very faint on the tiled wall</td><td>WallHighlightView + show-frame tokens</td></tr>
+<tr><td>2b</td><td>Goal rays heavy over the black surround</td><td>CelebrateEffect rays</td></tr>
+<tr><td>2b</td><td>Minimap beacon not applied in a client</td><td>Find minimap</td></tr>
+</table>
+</body></html>
