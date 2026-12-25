@@ -1,6 +1,6 @@
 // Where the visitor stands for the piece in hand, applied each frame.
 // One per WorldLayer, ticked with it: the newest laid piece (or its gallery entry) gives the spots' union; the camera's pose and fields of view, the wall's safe spots and Too close
-// go through StandingRule; it draws nothing: the lead piece's aids ask the helpers' owner for the person's run (Helpers Walk; wall.hints; Too close always), the pill goes to the notices' dock (StandingPillView). PoseStandIn: the stage's and tests' visitor. A TooFar arrangement asks the visitor to come closer. The flat wall has no visitor position (§19, U-WC2-8c): no hint, chevron nor pill. U-WORLD-FACES: the lead piece's face (WorldPiece.Wall) is the visitor's frame; each piece's box is measured on its own face (the developed x).
+// go through StandingRule; it draws nothing: the lead piece's aids ask the helpers' owner for the visitor figure (Helpers Walk, a 3D helper: Figure, its feet about its height above the free area's foot (FigureFoot: clear of the Guide, room for a back run), its way on the floor, ArrivedAt; wall.hints; Too close always), the pill goes to the notices' dock (StandingPillView). PoseStandIn: the stage's and tests' visitor. A TooFar arrangement asks the visitor to come closer. The flat wall has no visitor position (§19, U-WC2-8c): no hint, chevron nor pill. U-WORLD-FACES: the lead piece's face (WorldPiece.Wall) is the visitor's frame; each piece's box is measured on its own face (the developed x).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -36,20 +36,34 @@ namespace TileStories.Wall
             }
         }
 
+        public double ArrivedAt { get; private set; } = double.NaN;
+
         public EdgeSide SideFor(WorldPiece piece) =>
             piece != null && piece == Lead && Shown != StandingHint.Ok ? StandingRule.Side(Shown) : EdgeSide.None;
+
+        public Vector3 WayFor(WorldPiece piece, Transform wall)
+        {
+            if (piece == null || piece != Lead || Shown == StandingHint.Ok || wall == null) return Vector3.zero;
+            var w = StandingRule.Way(Shown);
+            return wall.right.normalized * (float)w.Along + wall.forward.normalized * (float)w.Into;
+        }
+
+        public float? ArrivedFor(WorldPiece piece) =>
+            piece != null && piece == Lead && Shown == StandingHint.Ok && !double.IsNaN(ArrivedAt) ? (float)(Time.unscaledTimeAsDouble - ArrivedAt) : null;
 
         public void Forget()
         {
             _status = new StandingStatus();
             Lead = null;
             Shown = Pill = StandingHint.Ok;
+            ArrivedAt = double.NaN;
         }
 
         internal void Tick(double dt)
         {
             var cam = Camera.main;
             var session = _layer.Session;
+            var lead = Lead;
             Lead = session != null ? Newest() : null;
             var wall = Lead != null ? Lead.Wall : null;
             if (cam == null || cam.orthographic || wall == null || Lead == null)
@@ -90,8 +104,31 @@ namespace TileStories.Wall
                 TooFar = _layer.Arranged?.TooFar ?? false,
             });
             bool hints = HintsOn;
+            var was = Shown;
             Shown = _status.Hint == StandingHint.TooClose || hints ? _status.Hint : StandingHint.Ok;
+            if (Shown != StandingHint.Ok) ArrivedAt = double.NaN;
+            else if (was != StandingHint.Ok && _status.Hint == StandingHint.Ok && hints && lead == Lead) ArrivedAt = Time.unscaledTimeAsDouble;
             Pill = _status.Pill == StandingHint.TooClose || hints ? _status.Pill : StandingHint.Ok;
+        }
+
+        public const float FigureM = 1.2f, FigureShare = 0.6f, FigureFoot = 1.1f;
+
+        public static HelperTarget Figure(Camera cam, Transform wall, Rect area, Vector3 way, float? arrived, string size = null)
+        {
+            if (cam == null || wall == null || way == Vector3.zero && !arrived.HasValue) return default;
+            size ??= Helpers.FigureSize;
+            var frame = ScreenFrame.Of(cam);
+            float pt = TsHelperFigure.SizePt(size);
+            var ray = cam.ScreenPointToRay(frame.ToPx(new Vector2(area.center.x, area.yMax - pt * FigureFoot)));
+            var plane = new Plane(wall.forward, wall.position);
+            float toWall = plane.Raycast(ray, out float hit) && hit > 0f ? hit : FigureM / FigureShare;
+            var feet = ray.GetPoint(Mathf.Min(FigureM, toWall * FigureShare));
+            var a = frame.ToPt(cam.WorldToScreenPoint(feet));
+            var b = frame.ToPt(cam.WorldToScreenPoint(feet + cam.transform.right * 0.1f));
+            return new HelperTarget
+            {
+                At = feet, Way = way, Eye = cam.transform.position, Up = Vector3.up, PtPerM = (a - b).magnitude / 0.1f, Arrived = arrived, Size = size,
+            };
         }
 
         public static List<StandSpot> Spots(WallStanding standing)

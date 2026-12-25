@@ -163,7 +163,7 @@ namespace TileStories.Editor.Tests
         {
             Assert.AreEqual(17, WorldStackRule.Layers.Count);
             CollectionAssert.AreEqual(System.Enum.GetValues(typeof(WorldLayerId)), WorldStackRule.Layers.Select(l => l.Id).ToArray(), "one row a layer id, in the id's order");
-            CollectionAssert.AreEquivalent(new[] { WorldLayerId.Helpers3D, WorldLayerId.Surface, WorldLayerId.Opaque3D }, WorldStackRule.Layers.Where(l => l.Reserved).Select(l => l.Id), "the reserved rows");
+            CollectionAssert.AreEquivalent(new[] { WorldLayerId.Surface, WorldLayerId.Opaque3D }, WorldStackRule.Layers.Where(l => l.Reserved).Select(l => l.Id), "the reserved rows");
             CollectionAssert.AreEqual(new[] { "Floating pieces", "Laid piece (snapped)", "Markers, clusters, labels" },
                 WorldStackRule.Layers.Where(l => l.By == LayerBy.Depth).Select(l => l.Name).ToArray(), "by depth: the floats, the skin and the marks, front to back");
             Assert.AreEqual(5, WorldStackRule.Layers.TakeWhile(l => l.By == LayerBy.Screen).Count(), "the screen first: always over the world");

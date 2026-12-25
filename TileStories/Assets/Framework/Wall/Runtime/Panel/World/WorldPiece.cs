@@ -1,5 +1,5 @@
 // A laid piece: dock to spot and back; the visitor handles it.
-// Leaves the dock and flies by WorldFlyRule (trail, printer tilt; spot on screen) or rests where the true angle from the free area's centre leaves it (EdgeGuideRule.Bearing; a corner zone = the corner), clear of the dock, the side rows and the Guide by the chevron's room (off screen, phone chevron at that angle; the person chevron where StandingFlow says), outline + arrow while carried, one overlap snap, then corners + cue + haptic + celebrate (§20); a Float piece rests in its slot of the layer's gallery (WorldLayer.Arrange, WorldArrangeRule: its size, its depth layer, a glide when its slot changes; WorldItem: WidthM from its record's width_cm, Framed from its frame and kind); its bar (TsCommandRows world) under it by CommandRowsWidthRule; Return flies it back to its dock (no dock rect: the dock row, else the nearest edge), still counted by the budget and never touched until gone.
+// Leaves the dock and flies by WorldFlyRule (trail, printer tilt; spot on screen) or rests where the true angle from the free area's centre leaves it (EdgeGuideRule.Bearing; a corner zone = the corner), clear of the dock, the side rows and the Guide by the chevron's room (off screen, phone chevron at that angle; the visitor figure on the floor where StandingFlow says, FigureAt), outline + arrow while carried, one overlap snap, then corners + cue + haptic + celebrate (§20); a Float piece rests in its slot of the layer's gallery (WorldLayer.Arrange, WorldArrangeRule: its size, its depth layer, a glide when its slot changes; WorldItem: WidthM from its record's width_cm, Framed from its frame and kind); its bar (TsCommandRows world) under it by CommandRowsWidthRule; Return flies it back to its dock (no dock rect: the dock row, else the nearest edge), still counted by the budget and never touched until gone.
 // Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass after its PieceGestures; every decision is a rule's (SnapAidRule, WorldFlyRule, PieceTransformRule). LiftM: 1 cm off the wall plane. A press moved past the slop lifts a snapped piece, a tap opens its bar and its controls (PieceControlsView); snap party Full then Soft; the bar folds after --ts-duration-bar-hold (not under a screen reader), one open at a time, never on another piece (OnAnother: above the piece, else inside it). U-WC2-8g: a Pose (the aids' centre and size, the visitor's twist, tilt and size with magnets), re-snap only near the automatic pose, Reset (double tap, its button) flies it home, Close (✕) flies it to its dock. U-WC2-8h: a Depth on the pose seats it off the wall (Seat; off the wall it stays in the room, never rested at the screen edge: PieceTransformRule.Guided), the move arrows (PieceGizmoView, Along: one axis, z with the depth and near limits), the body cut at the wall and its shadow (PictureQuadContent, the look read from the kit's tokens: Dress), the arrows close on a tap elsewhere or after gizmo_hide_s; WorldPiece.Tick is a profiler marker. U-WC2-8QA: a drag whose ray grazes the wall waits (PieceTransformRule.OnPlane); a re-snap after the first needs the place's magnet too (Resnaps); a turn is never a carry (BeginTurn lets go), so a piece turned back into its magnets re-snaps. U-WC2-8c: Follow (PieceFollow, SnapAidRule.Keep on its spot's share of the free area): the active, untouched snapped piece glides Away to the Guide rest, comes back by the settle flight with a Soft party; Stay, a moved or carried piece never follow; a lowered phone (WorldLayer.Lowered) still lets go, never brings it back, freezes it on the glass, no chevron; a place still in the area leaves by its nearest side (EdgeGuideRule.Nearest), the size eases with the flight, the chevron's room kept between the piece and the area's edge, a find with its place off rests it again; a moved piece is never pulled to the edge; a piece off the free area hides its bar. U-WC2-MARK: the body's draw order is the layer's (StackOf: on the wall while snapped and untouched, else floating), its seen quad (SeenQuad) tucks its place's medallion. U-WC2-DEPTH: floats start WorldDepth.FrontCm off the wall; WallCm (its body's distance from the wall) is the stack's key. U-WORLD-FACES: Wall = the face it stands in front of (its place's marker's, else the face nearest where it was let go, picked again after each carry; a new free piece the face its view ray hits; a free piece let go past a corner moves onto the face under the finger: Reface): every seat, body, drag plane and gizmo axis reads it. U-WC2-SELECT-1: its facts for WorldKeepRule (Facts: Pinned (PinnedBy, from WorldItem.Pinned or pinned in place), Importance, Touched, Order, active, moved).
 using System;
 using System.Collections.Generic;
@@ -173,12 +173,12 @@ namespace TileStories.Wall
             foreach (var m in layer.Session.SpawnedMarkers)
                 if (m != null) { seenLayer = m.gameObject.layer; break; }
             piece._body = new PictureQuadContent(go.transform, seenLayer, item.Picture, item.SizeM);
-            piece._view = new PlacingAidsView(WorldLayers.Root(layer, WorldLayerId.WorldScreen));
+            piece._view = new PlacingAidsView(WorldLayers.Root(layer, WorldLayerId.WorldScreen), go.transform.parent, seenLayer);
             piece._view.Commands.Fold(true);
             piece._view.Commands.Unfolded += piece.OpenBar;
             piece._view.Commands.Touched += piece.TouchBar;
             piece._controls = new PieceControlsView(WorldLayers.Root(layer, WorldLayerId.WorldScreen), piece.Close, piece.ResetPose, piece.ToggleGizmo);
-            piece._gizmo = new PieceGizmoView(go.transform, seenLayer);
+            piece._gizmo = new PieceGizmoView(go.transform, seenLayer, piece._controls.Host);
             piece._controls.SizeStarted += piece.BeginTurn;
             piece._controls.SizeDragged += piece.SizeBy;
             piece._controls.SizeEnded += piece.EndTurn;
@@ -442,7 +442,7 @@ namespace TileStories.Wall
             }
             var avoid = _layer.ScreenObstacles();
             _view.Show(show, quad, arrow, RestSide, (float)Bearing.Deg, SeenRect, Area, avoid);
-            _view.ShowWalk(_layer.Standing.SideFor(this), SeenRect, Area, avoid);
+            _view.ShowWalk(FigureAt(cam, wall));
         }
 
         private void FlyTo(Vector3 target, bool toSlot = false)
@@ -504,7 +504,7 @@ namespace TileStories.Wall
                 float seenW = SeenSize(cam, wall).x / Mathf.Max(1e-4f, _grow);
                 _grow0 = to.HasValue && seenW > 1f ? Mathf.Clamp(to.Value.width / seenW, 0.05f, 1f) : 1f;
                 _view.Show(default, null, null, EdgeSide.None, 0f, SeenRect, Area, null);
-                _view.ShowWalk(EdgeSide.None, SeenRect, Area, null);
+                _view.ShowWalk(default);
                 _view.Bar(null);
                 BarRect = null;
             }
@@ -964,8 +964,7 @@ namespace TileStories.Wall
             _body.Cut(wall, cam.transform.position, look);
             _body.Shade(wall, _centre, wall.rotation * Quaternion.AngleAxis(_pose.Twist, Vector3.forward), Returning || Flying ? 0f : SeatDepth, look.Shadow);
             bool motion = UiMotion.Plays(_controls.Host, MotionRule.Cue);
-            _gizmo.Show(cam, wall, Seat(wall), _body.SizeM, Handling.Can(PieceHandle.Depth), (Ink(LineRule.AxisX), Ink(LineRule.AxisY), Ink(LineRule.AxisZ)),
-                KitTheme.Number(GizmoAlphaToken), (float)KitTheme.Number(TouchToken), now, motion);
+            _gizmo.Show(cam, wall, Seat(wall), _body.SizeM, Handling.Can(PieceHandle.Depth), KitTheme.Number(GizmoAlphaToken), now, motion);
         }
 
         private float PtPerM(Camera cam, Transform wall)
@@ -1113,6 +1112,12 @@ namespace TileStories.Wall
             bool hit = plane.Raycast(ray, out float d);
             at = hit ? ray.GetPoint(d) + wall.forward * depth : _centre;
             return hit;
+        }
+
+        private HelperTarget FigureAt(Camera cam, Transform wall)
+        {
+            var flow = _layer.Standing;
+            return StandingFlow.Figure(cam, wall, Area, flow.WayFor(this, wall), flow.ArrivedFor(this));
         }
 
         private static Ray RayAt(Camera cam, Vector2 pt) => cam.ScreenPointToRay(ScreenFrame.Of(cam).ToPx(pt));

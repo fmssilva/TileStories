@@ -587,7 +587,7 @@ Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryMediaControls.cs:
 Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryPages.cs: icon by name x1 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
 Assets/Framework/Services/Dev/ComponentGallery/ComponentGallerySheet.cs: icon by name x2 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
 Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV11Page.cs: icon by name x1 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
-Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs: icon by name x24 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
+Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs: icon by name x23 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
 
 ## 18 world order by hand · draw orders written outside WorldStackRule (U-WORLD-LAYERS-0 snapshot); a line leaves with its round
 Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs: r.sortingOrder = OnTapHost.SortingOrder x1 (world order by hand) | why: the card on the wall writes the panel's alias (study #15); goes through group.Open (W7), U-CL-CARD-WORLD

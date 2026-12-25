@@ -1,6 +1,6 @@
 // Helpers, the helpers' one owner: Show, the census, Move, Hide, Dispose.
-// Show builds each kind's part on its host, the census lists a handle while it is on a panel, Move follows the global run length unless the handle
-// overrides it, Hide hides, Dispose takes it away; the Wall's clients build no helper and run no pulse.
+// Show builds each kind's part on its host (screen) or under its world parent, seated by the client's seat (3D: pointer, figure, move arrows; no seat = refused);
+// the census lists a handle while shown, Move follows the global choices unless the handle overrides them; no file in the world container's folder builds, draws or pulses a helper.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -45,7 +45,7 @@ namespace TileStories.Editor.Tests
             var host = new VisualElement();
             var want = new Dictionary<HelperKind, System.Type>
             {
-                [HelperKind.Turn] = typeof(EdgeIndicatorView), [HelperKind.Walk] = typeof(EdgeIndicatorView), [HelperKind.Toward] = typeof(EdgeIndicatorView),
+                [HelperKind.Turn] = typeof(EdgeIndicatorView), [HelperKind.Toward] = typeof(EdgeIndicatorView),
                 [HelperKind.Target] = typeof(TsShowFrame), [HelperKind.Highlight] = typeof(TsShowFrame), [HelperKind.CarryArrow] = typeof(TsComet),
                 [HelperKind.Trail] = typeof(TsComet), [HelperKind.Beacon] = typeof(HelperBeacon),
             };
@@ -57,7 +57,40 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(("h-" + kind, PickingMode.Ignore, kind), (h.View.name, h.View.pickingMode, h.Kind), kind + ": named, under every tap");
             }
             Assert.IsTrue(Helpers.Show(HelperKind.Turn, HelperTarget.On(host), this).Part<EdgeIndicatorView>().Angle, "Turn: the true angle");
-            Assert.IsTrue(Helpers.Show(HelperKind.Walk, HelperTarget.On(host), this).Part<EdgeIndicatorView>().Pair, "Walk: the person's pair");
+        }
+
+        [Test]
+        public void Show_InTheWorld_BuildsTheBody_UnderItsParent_SeatedByTheClient_LiveAtOnce_GoneOnDispose()
+        {
+            var world = new GameObject("helpers world");
+            try
+            {
+                var want = new Dictionary<HelperKind, System.Type>
+                {
+                    [HelperKind.Pointer] = typeof(TsHelperArrow), [HelperKind.Walk] = typeof(TsHelperFigure), [HelperKind.Move] = typeof(TsMoveArrows),
+                };
+                foreach (var (kind, type) in want)
+                {
+                    var seated = new List<(Renderer, bool)>();
+                    var h = Helpers.Show(kind, new HelperTarget { World = world.transform, Name = "w-" + kind, Seat = (r, under) => seated.Add((r, under)) }, this);
+                    Assert.IsTrue(Helpers.InTheWorld(kind) && h.InWorld && h.View == null, kind + ": a world helper");
+                    Assert.AreEqual(type, h.Body.GetType(), kind + ": its part");
+                    Assert.AreSame(world.transform, h.Body.Body.transform.parent, kind + ": under its world parent");
+                    Assert.AreEqual("w-" + kind, h.Body.Body.name);
+                    CollectionAssert.Contains(seated, (h.Body.Seen, false), kind + ": its body seated by the client");
+                    Assert.AreEqual(kind == HelperKind.Pointer ? 2 : 1, seated.Count, kind + ": every renderer seated (the pointer's shadow too, under)");
+                    Assert.AreSame(h, Helpers.Owning(h.Body.Seen), kind + ": the census knows its renderer");
+                    CollectionAssert.Contains(Helpers.Live, h, kind + ": live at once");
+                    Assert.IsFalse(h.Body.Drawn, kind + ": hidden until moved");
+                    var go = h.Body.Body;
+                    h.Dispose();
+                    Assert.IsTrue(go == null, kind + ": disposed, its body gone");
+                    CollectionAssert.DoesNotContain(Helpers.Live, h);
+                }
+                Assert.Throws<System.ArgumentException>(() => Helpers.Show(HelperKind.Pointer, new HelperTarget { World = world.transform }, this), "no seat: refused");
+                Assert.Throws<System.ArgumentException>(() => Helpers.Show(HelperKind.Walk, new HelperTarget { Seat = (r, u) => { } }, this), "no parent: refused");
+            }
+            finally { Object.DestroyImmediate(world); }
         }
 
         [Test]
@@ -110,26 +143,35 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0.5f, edge.PeakNow, "a demo option overrides it");
         }
 
-        private static readonly string[] Clients =
+        private const string ClientsDir = "Wall/Runtime/Panel/World";
+
+        private static readonly Dictionary<string, string> NotClients = new()
         {
-            "Wall/Runtime/Panel/World/PlacingAidsView.cs", "Wall/Runtime/Panel/World/WorldPiece.cs", "Wall/Runtime/Panel/World/ChosenPlaceGuide.cs",
-            "Wall/Runtime/Panel/World/WallPanelView.cs", "Wall/Runtime/Panel/World/StandingFlow.cs",
+            ["PictureQuadContent.cs"] = "the piece's own picture and shadow meshes: content, not a helper",
+            ["AzuWorldView.cs"] = "Azu's flight comet: Azu's own figure on the Screen UI row (§20h), not a container helper",
         };
 
+        private static IEnumerable<string> Clients =>
+            Directory.GetFiles(Path.Combine(FrameworkPaths.Framework, ClientsDir), "*.cs").Where(f => !NotClients.ContainsKey(Path.GetFileName(f)))
+                .Select(f => ClientsDir + "/" + Path.GetFileName(f)).Append("Wall/Dev/HelpersWorldDemo.cs");
+
         [Test]
-        public void TheWallsClients_BuildNoHelper_AndRunNoPulse_TheyAskHelpers()
+        public void TheWallsClients_BuildAndDrawNoHelper_AndRunNoPulse_TheyAskHelpers()
         {
-            var built = new Regex(@"new\s+(EdgeIndicatorView|TsComet|TsShowFrame)\b");
+            var built = new Regex(@"new\s+(EdgeIndicatorView|TsComet|TsShowFrame|TsHelperArrow|TsHelperFigure|TsMoveArrows|Mesh)\b|\.SetTriangles\(|\bMeshFilter\b");
             var pulse = new Regex(@"EdgeGuideRule\.(Blink|ChevronAlpha|GlowAlpha)|UiMotion\.Of\([^;]*MotionRule\.Cue|HelperLookRule\.");
-            int asking = 0;
+            int asking = 0, read = 0;
             foreach (string rel in Clients)
             {
                 string text = File.ReadAllText(Path.Combine(FrameworkPaths.Framework, rel));
                 Assert.IsFalse(built.IsMatch(text), rel + ": builds a helper part itself (" + built.Match(text).Value + ")");
                 Assert.IsFalse(pulse.IsMatch(text), rel + ": runs a pulse of its own (" + pulse.Match(text).Value + ")");
                 if (text.Contains("Helpers.Show(")) asking++;
+                read++;
             }
-            Assert.GreaterOrEqual(asking, 3, "PlacingAidsView, ChosenPlaceGuide and WallPanelView ask Helpers.Show");
+            Assert.GreaterOrEqual(read, 15, "every file in " + ClientsDir + " read, the two named ones aside");
+            foreach (string kept in NotClients.Keys) Assert.IsTrue(File.Exists(Path.Combine(FrameworkPaths.Framework, ClientsDir, kept)), kept + ": a kept file still there");
+            Assert.GreaterOrEqual(asking, 5, "PlacingAidsView, ChosenPlaceGuide, WallPanelView, PieceGizmoView and the 3D stage ask Helpers.Show");
         }
     }
 }

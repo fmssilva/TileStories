@@ -488,8 +488,6 @@
     --ts-balloon-band-stroke: 1.6px;
     /* U-CL K9b (AT-198): was EdgeIndicatorView's GlowAlong */
     --ts-edge-glow-along: 180px;
-    /* U-CL K9b (AT-198): was EdgeIndicatorView's GlowDepth */
-    --ts-edge-glow-depth: 26px;
     /* U-WC2-8b: the Angle glow ellipse's half-depth toward the target (~1 cm; across = --ts-edge-glow-along), §20e */
     --ts-cmp-edge-glow-toward: 64px;
     /* U-KIT-HELPERS-1: the light run's chevron (H1) */
@@ -506,8 +504,6 @@
     --ts-cmp-edge-rim-width: 2.6px;
     /* U-KIT-HELPERS-1: how far along the free area's rim the light reaches from the run */
     --ts-cmp-edge-rim-reach: 170px;
-    /* U-CL K9b (AT-198): was EdgeIndicatorView's MidDepth */
-    --ts-edge-mid-depth: 8px;
     /* U-CL K9b (AT-198): was EdgeIndicatorView's ChevronInset */
     --ts-edge-chevron-inset: 6px;
     /* U-CL K9b (AT-198): was EdgeIndicatorView's PlateRim */
@@ -952,7 +948,7 @@
     --ts-cmp-commands-world-max: 0.9;
     /* U-WC2-4: the printer's picture leaves the dock tilted this much (deg), straight on landing (s7a) */
     --ts-cmp-print-tilt: -8;
-    /* U-WC2-8h: the move arrows' alpha (placeholder for U-WC2-7) */
+    /* U-KIT-HELPERS-2: the move arrows open rising from this alpha to full colour (was their resting alpha, U-WC2-8h) */
     --ts-cmp-gizmo-alpha: 0.55;
     /* U-WC2-8h: a piece's part behind the wall and its back seen from between (placeholder for U-WC2-7) */
     --ts-cmp-piece-ghost: 0.45;
@@ -1062,6 +1058,48 @@
     --ts-cmp-edge-glow-peak: 0.35;
     /* U-KIT-HELPERS-1: Playful's pop: a chevron's scale over 1 as it lights */
     --ts-cmp-helper-pop: 0.18;
+    /* U-KIT-HELPERS-2: the pointer arrow length in the world (H3) */
+    --ts-cmp-arrow-cm: 12;
+    /* U-KIT-HELPERS-2: toward / away lean so the arrow is never end-on */
+    --ts-cmp-arrow-lean: 30;
+    /* U-KIT-HELPERS-2: the arrow echo copies, lit 1-2-3 */
+    --ts-cmp-arrow-echo: 2;
+    /* U-KIT-HELPERS-2: Premium arrow fill (fuller, near Playful) */
+    --ts-cmp-arrow-glass: 0.88;
+    /* U-KIT-HELPERS-2: the arrow's shadow on the wall, a share of the glass shadow */
+    --ts-cmp-arrow-shadow: 0.4;
+    /* U-KIT-HELPERS-2: the arrow's shadow falls this share of its lift down-right */
+    --ts-cmp-arrow-shadow-drop: 0.6;
+    /* U-KIT-HELPERS-2: the Premium arrow face, gold mixed this far toward the shine */
+    --ts-cmp-arrow-face-shine: 0.3;
+    /* U-KIT-HELPERS-2: the visitor figure on screen, M (= --ts-disc-m) */
+    --ts-cmp-standing-size: 44;
+    /* U-KIT-HELPERS-2: the visitor figure, S */
+    --ts-cmp-standing-size-s: 36;
+    /* U-KIT-HELPERS-2: the visitor figure, L */
+    --ts-cmp-standing-size-l: 56;
+    /* U-KIT-HELPERS-2: the figure glass fill */
+    --ts-cmp-standing-alpha: 0.94;
+    /* U-KIT-HELPERS-2: the arrival check rises this share of the figure height */
+    --ts-cmp-standing-check-rise: 0.3;
+    /* U-KIT-HELPERS-2: a move arrow length on screen (H6) */
+    --ts-cmp-gizmo-len: 26;
+    /* U-KIT-HELPERS-2: a move arrow thickness on screen */
+    --ts-cmp-gizmo-tube: 9;
+    /* U-KIT-HELPERS-2: an axis facing the camera turns this to the diagonal */
+    --ts-cmp-gizmo-snap: 15;
+    /* U-KIT-HELPERS-2: the back (into the wall) arrow, ghost */
+    --ts-cmp-gizmo-back-alpha: 0.35;
+    /* U-KIT-HELPERS-2: a z arrow seen near head-on lengthens up to 1 / this */
+    --ts-cmp-gizmo-min-seen: 0.3;
+    /* U-KIT-HELPERS-2: the 3D helpers' light floor (the unlit side) */
+    --ts-cmp-helper-light: 0.62;
+    /* U-KIT-HELPERS-2: the 3D helpers' rim light strength */
+    --ts-cmp-helper-rim: 0.35;
+    /* U-KIT-HELPERS-2: the 3D helpers' shine sharpness (a power) */
+    --ts-cmp-helper-shine: 24;
+    /* U-KIT-HELPERS-2: the Playful ink outline round a 3D arrow, chevron or check, a share of its size */
+    --ts-cmp-helper-outline: 0.06;
     /* U-KIT-HELPERS-1: the beacon's rings */
     --ts-cmp-helper-ripples: 2;
     /* U-CL K9b (AT-198): was ButtonStateRule's RoleHue (a look whose role tokens carry no hue) */
@@ -1919,7 +1957,6 @@
     --ts-balloon-tail-stroke: 1.4px;
     --ts-balloon-band-stroke: 1.6px;
     --ts-edge-glow-along: 180px;
-    --ts-edge-glow-depth: 26px;
     --ts-cmp-edge-glow-toward: 64px;
     --ts-cmp-helper-chevron: 22px;
     --ts-cmp-helper-gap: 6px;
@@ -1928,7 +1965,6 @@
     --ts-cmp-helper-ripple: 14px;
     --ts-cmp-edge-rim-width: 2.6px;
     --ts-cmp-edge-rim-reach: 170px;
-    --ts-edge-mid-depth: 8px;
     --ts-edge-chevron-inset: 6px;
     --ts-edge-plate-rim: 1.5px;
     --ts-edge-chevron-room-gap: 12px;
@@ -2210,6 +2246,27 @@
     --ts-cmp-helper-glow-low: 0.5;
     --ts-cmp-edge-glow-peak: 0.35;
     --ts-cmp-helper-pop: 0.18;
+    --ts-cmp-arrow-cm: 12;
+    --ts-cmp-arrow-lean: 30;
+    --ts-cmp-arrow-echo: 2;
+    --ts-cmp-arrow-glass: 0.88;
+    --ts-cmp-arrow-shadow: 0.4;
+    --ts-cmp-arrow-shadow-drop: 0.6;
+    --ts-cmp-arrow-face-shine: 0.3;
+    --ts-cmp-standing-size: 44;
+    --ts-cmp-standing-size-s: 36;
+    --ts-cmp-standing-size-l: 56;
+    --ts-cmp-standing-alpha: 0.94;
+    --ts-cmp-standing-check-rise: 0.3;
+    --ts-cmp-gizmo-len: 26;
+    --ts-cmp-gizmo-tube: 9;
+    --ts-cmp-gizmo-snap: 15;
+    --ts-cmp-gizmo-back-alpha: 0.35;
+    --ts-cmp-gizmo-min-seen: 0.3;
+    --ts-cmp-helper-light: 0.62;
+    --ts-cmp-helper-rim: 0.35;
+    --ts-cmp-helper-shine: 24;
+    --ts-cmp-helper-outline: 0.06;
     --ts-cmp-helper-ripples: 2;
     --ts-el-role-hue-guide: 43;
     --ts-el-role-hue-story: 206;
@@ -2737,6 +2794,7 @@
     --ts-family-media: rgb(14, 46, 92);
     --ts-family-play: rgb(91, 22, 17);
     --ts-family-visit: rgb(11, 53, 26);
+    --ts-line-axis-z: rgb(29, 94, 214);
     --ts-line-dash: rgba(255, 255, 255, 0.92);
     --ts-surf-glass-tint: rgb(244, 240, 232);
     --ts-surf-glass-solid: rgb(244, 240, 232);
@@ -2954,6 +3012,7 @@
     --ts-family-media: rgb(206, 224, 249);
     --ts-family-play: rgb(250, 206, 202);
     --ts-family-visit: rgb(195, 234, 204);
+    --ts-line-axis-z: rgb(122, 168, 255);
     --ts-line-dash: rgba(255, 255, 255, 0.92);
     --ts-ink-2: rgb(230, 223, 211);
     --ts-surf-glass-tint: rgb(0, 0, 0);
@@ -3259,6 +3318,7 @@
     --ts-family-media: rgb(14, 46, 92);
     --ts-family-play: rgb(91, 22, 17);
     --ts-family-visit: rgb(11, 53, 26);
+    --ts-line-axis-z: rgb(29, 94, 214);
     --ts-line-dash: rgba(255, 255, 255, 0.92);
     --ts-surf-glass-tint: rgb(244, 240, 232);
     --ts-surf-glass-solid: rgb(244, 240, 232);
@@ -3567,6 +3627,7 @@
     --ts-family-media: rgb(221, 233, 251);
     --ts-family-play: rgb(252, 221, 217);
     --ts-family-visit: rgb(215, 241, 221);
+    --ts-line-axis-z: rgb(147, 181, 238);
     --ts-line-dash: rgba(255, 255, 255, 0.92);
     --ts-surf-glass-tint: rgb(2, 4, 20);
     --ts-surf-glass-solid: rgb(2, 4, 20);

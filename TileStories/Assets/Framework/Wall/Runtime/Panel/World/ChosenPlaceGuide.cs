@@ -87,11 +87,12 @@ namespace TileStories.Wall
                 return;
             }
             _frame.Hide();
-            _indicator.Move(TargetOf(g));
+            _indicator.Move(TargetOf(g, area: Area));
         }
 
-        public static HelperTarget TargetOf(EdgeGuide g, bool small = false) => new()
+        public static HelperTarget TargetOf(EdgeGuide g, bool small = false, ScreenRect? area = null) => new()
         {
+            Area = area is ScreenRect a && a.W > 0 && a.H > 0 ? new Rect((float)a.L, (float)a.T, (float)a.W, (float)a.H) : null,
             Side = g.Side, Point = new Vector2((float)g.X, (float)g.Y), Chevron = (float)EdgeGuideRule.PlateAlpha(g.Stage), Glow = (float)EdgeGuideRule.GlowLevel(g.Stage),
             Plate = (float)EdgeGuideRule.PlateAlpha(g.Stage), Steady = EdgeGuideRule.Steady(g.Stage), Small = small,
         };

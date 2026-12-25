@@ -94,6 +94,15 @@ namespace TileStories.Wall
             return along > 0 ? StandingHint.Left : StandingHint.Right;
         }
 
+        public static (double Along, double Into) Way(StandingHint h) => h switch
+        {
+            StandingHint.StepBack or StandingHint.TooClose => (0, -1),
+            StandingHint.ComeCloser => (0, 1),
+            StandingHint.Left => (-1, 0),
+            StandingHint.Right => (1, 0),
+            _ => (0, 0),
+        };
+
         public static Services.EdgeSide Side(StandingHint h) => h switch
         {
             StandingHint.StepBack or StandingHint.TooClose => Services.EdgeSide.Bottom,

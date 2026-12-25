@@ -1886,13 +1886,6 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was EdgeIndicatorView''s GlowAlong'
-    - name: --ts-edge-glow-depth
-      value:
-        value: 26
-        unit: 0
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was EdgeIndicatorView''s GlowDepth'
     - name: --ts-cmp-edge-glow-toward
       value:
         value: 64
@@ -1952,13 +1945,6 @@ MonoBehaviour:
       state: 0
       note: 'U-KIT-HELPERS-1: how far along the free area''s rim the light reaches
         from the run'
-    - name: --ts-edge-mid-depth
-      value:
-        value: 8
-        unit: 0
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was EdgeIndicatorView''s MidDepth'
     - name: --ts-edge-chevron-inset
       value:
         value: 6
@@ -3424,7 +3410,7 @@ MonoBehaviour:
       value: 0.55
       role: 
       state: 0
-      note: 'U-WC2-8h: the move arrows'' alpha (placeholder for U-WC2-7)'
+      note: 'U-KIT-HELPERS-2: the move arrows open rising from this alpha to full colour (was their resting alpha, U-WC2-8h)'
     - name: --ts-cmp-piece-ghost
       value: 0.45
       role: 
@@ -3699,6 +3685,111 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-KIT-HELPERS-1: Playful''s pop: a chevron''s scale over 1 as it lights'
+    - name: --ts-cmp-arrow-cm
+      value: 12
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the pointer arrow length in the world (H3)'
+    - name: --ts-cmp-arrow-lean
+      value: 30
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: toward / away lean so the arrow is never end-on'
+    - name: --ts-cmp-arrow-echo
+      value: 2
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the arrow echo copies, lit 1-2-3'
+    - name: --ts-cmp-arrow-glass
+      value: 0.88
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: Premium arrow fill (fuller, near Playful)'
+    - name: --ts-cmp-arrow-shadow
+      value: 0.4
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the arrow''s shadow on the wall, a share of the glass shadow'
+    - name: --ts-cmp-arrow-shadow-drop
+      value: 0.6
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the arrow''s shadow falls this share of its lift down-right'
+    - name: --ts-cmp-arrow-face-shine
+      value: 0.3
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the Premium arrow face, gold mixed this far toward the shine'
+    - name: --ts-cmp-standing-size
+      value: 44
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the visitor figure on screen, M (= --ts-disc-m)'
+    - name: --ts-cmp-standing-size-s
+      value: 36
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the visitor figure, S'
+    - name: --ts-cmp-standing-size-l
+      value: 56
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the visitor figure, L'
+    - name: --ts-cmp-standing-alpha
+      value: 0.94
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the figure glass fill'
+    - name: --ts-cmp-standing-check-rise
+      value: 0.3
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the arrival check rises this share of the figure height'
+    - name: --ts-cmp-gizmo-len
+      value: 26
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: a move arrow length on screen (H6)'
+    - name: --ts-cmp-gizmo-tube
+      value: 9
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: a move arrow thickness on screen'
+    - name: --ts-cmp-gizmo-snap
+      value: 15
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: an axis facing the camera turns this to the diagonal'
+    - name: --ts-cmp-gizmo-back-alpha
+      value: 0.35
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the back (into the wall) arrow, ghost'
+    - name: --ts-cmp-gizmo-min-seen
+      value: 0.3
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: a z arrow seen near head-on lengthens up to 1 / this'
+    - name: --ts-cmp-helper-light
+      value: 0.62
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the 3D helpers'' light floor (the unlit side)'
+    - name: --ts-cmp-helper-rim
+      value: 0.35
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the 3D helpers'' rim light strength'
+    - name: --ts-cmp-helper-shine
+      value: 24
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the 3D helpers'' shine sharpness (a power)'
+    - name: --ts-cmp-helper-outline
+      value: 0.06
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-2: the Playful ink outline round a 3D arrow, chevron or check, a share of its size'
     - name: --ts-cmp-helper-ripples
       value: 2
       role: 
@@ -12089,6 +12180,11 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
+        - name: --ts-line-axis-z
+          value: {r: 0.11372549, g: 0.36862746, b: 0.8392157, a: 1}
+          role: 
+          state: 0
+          note: 'U-KIT-HELPERS-2: the move arrows'' z axis, a vivid blue in every look (H6)'
         - name: --ts-line-dash
           value: {r: 1, g: 1, b: 1, a: 0.92}
           role: 
@@ -14436,6 +14532,11 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
+        - name: --ts-line-axis-z
+          value: {r: 0.47843137, g: 0.65882355, b: 1, a: 1}
+          role: 
+          state: 0
+          note: 'U-KIT-HELPERS-2: the move arrows'' z axis, a vivid blue in every look (H6)'
         - name: --ts-line-dash
           value: {r: 1, g: 1, b: 1, a: 0.92}
           role: 
@@ -17524,6 +17625,11 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
+        - name: --ts-line-axis-z
+          value: {r: 0.11372549, g: 0.36862746, b: 0.8392157, a: 1}
+          role: 
+          state: 0
+          note: 'U-KIT-HELPERS-2: the move arrows'' z axis, a vivid blue in every look (H6)'
         - name: --ts-line-dash
           value: {r: 1, g: 1, b: 1, a: 0.92}
           role: 
@@ -20246,6 +20352,11 @@ MonoBehaviour:
           state: 0
           note: 'AT-272/269 (U-CL KIT-U3): App tab level 3 (picks, group colours),
             from valores.md'
+        - name: --ts-line-axis-z
+          value: {r: 0.5764706, g: 0.70980394, b: 0.93333334, a: 1}
+          role: 
+          state: 0
+          note: 'U-KIT-HELPERS-2: the move arrows'' z axis, a vivid blue in every look (H6)'
         - name: --ts-line-dash
           value: {r: 1, g: 1, b: 1, a: 0.92}
           role: 

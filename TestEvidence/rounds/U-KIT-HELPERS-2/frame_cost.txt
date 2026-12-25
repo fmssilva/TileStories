@@ -1,0 +1,4 @@
+stage, no helper: 16.70 ms/frame, 91 batches (Editor Play Mode)
+8 pointer arrows: 16.89 ms/frame, 107 batches (Editor Play Mode)
+visitor figure: 20.96 ms/frame, 92 batches (Editor Play Mode)
+piece in hand, move arrows (settled): 26.31 ms/frame, 81 batches (Editor Play Mode)

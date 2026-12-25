@@ -582,7 +582,7 @@ namespace TileStories.Wall
                 Indicator.Hold(_guidePhoto, _guideName);
                 Indicator.SmallTapped += () => SmallTapped?.Invoke();
             }
-            _guideHelper.Move(Hidden ? default : ChosenPlaceGuide.TargetOf(Guide, Burst));
+            _guideHelper.Move(Hidden ? default : ChosenPlaceGuide.TargetOf(Guide, Burst, _layer != null ? _layer.FreeArea(_frame) : null));
         }
 
         private static SpotBox FlatOf(WallPanelFrame fr, ScreenRect r, Vector3 plane)

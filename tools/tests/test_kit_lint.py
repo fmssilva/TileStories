@@ -1,5 +1,5 @@
 """kit_lint section 10 «path by hand» (U-KIT-PAGE): a runtime file that calls the router's path by hand is red, PathPage and the router are not.
-Sections 10 (back key) and 11-14 (U-KIT-GUARD2): a global owner's job planted in a domain file is red, its owner's file is not; the
+Sections 10 (back key), 11-14 (U-KIT-GUARD2) and 21 (the helpers, U-KIT-HELPERS-1/-2): a global owner's job planted in a domain file is red, its owner's file is not; the
 baseline only shrinks and its lines in 10-14 say why.
 
 Run: python tools/tests/test_kit_lint.py    (Python 3 standard library only; nothing under TileStories/Assets is written)
@@ -127,6 +127,11 @@ class OwnerRuleTests(unittest.TestCase):
         engine = "class M { void A() { transform.position = p; } }"
         self.assertEqual({}, rule("world by hand").hits("Assets/Framework/Wall/Runtime/Markers/World/MarkerView.cs", engine))
         self.assertEqual(["transform.position="], list(rule("world by hand").hits("Assets/Framework/Media/Runtime/Page/X.cs", engine)))
+
+    def test_21_a_planted_3d_helper_is_red_helpers_not(self):
+        code = "class V { TsMoveArrows _arrows = new(t, false); void A() { var a = new TsHelperArrow(t); var f = new TsHelperFigure { }; } }"
+        self.assertEqual(["TsMoveArrows _arrows=new(", "new TsHelperArrow(", "new TsHelperFigure {"], sorted(hit("helper by hand", CARD, code)))
+        self.assertEqual([], hit("helper by hand", "Assets/Framework/Services/Runtime/Ui/Components/Helpers/Helpers.cs", code))
 
     def test_a_key_carries_its_count(self):
         out = kit_lint.Problems()

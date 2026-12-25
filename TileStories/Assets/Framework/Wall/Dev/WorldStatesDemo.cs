@@ -488,7 +488,7 @@ namespace TileStories.Wall
         public static readonly List<Renderer> Placeholders = new();
         public static readonly (WorldLayerId Id, float Cm, string Token)[] Reserved =
         {
-            (WorldLayerId.Surface, 0f, "--ts-surf-category-3"), (WorldLayerId.Helpers3D, 12f, "--ts-surf-category-5"), (WorldLayerId.Opaque3D, 20f, "--ts-surf-category-1"),
+            (WorldLayerId.Surface, 0f, "--ts-surf-category-3"), (WorldLayerId.Opaque3D, 20f, "--ts-surf-category-1"),
         };
         public const float PlaceholderM = 0.12f;
 
@@ -512,7 +512,7 @@ namespace TileStories.Wall
                 go.name = "reserved " + id;
                 go.layer = seen;
                 go.transform.SetParent(root, false);
-                var over = at != null && at.TryGetValue(id, out var given) ? given : Over(id, face) ?? centre + face.right * ((i - 1) * PlaceholderM * 1.5f);
+                var over = at != null && at.TryGetValue(id, out var given) ? given : Over(id, face) ?? centre + face.right * ((i - 0.5f) * PlaceholderM * 1.5f);
                 go.transform.SetPositionAndRotation(WorldLayers.Place(face, WorldDepth.OnWall(over, face.position, face.forward), cm), face.rotation);
                 go.transform.localScale = Vector3.one * PlaceholderM / Mathf.Max(1e-4f, root.lossyScale.x);
                 var r = go.GetComponent<MeshRenderer>();
@@ -542,7 +542,6 @@ namespace TileStories.Wall
             var target = id switch
             {
                 WorldLayerId.Surface => Drawn(WorldLayerId.LaidPiece),
-                WorldLayerId.Helpers3D => Drawn(WorldLayerId.PieceControls) ?? Drawn(WorldLayerId.FloatingPieces),
                 _ => Drawn(WorldLayerId.FloatingPieces),
             };
             if (target == null) return null;
@@ -551,7 +550,6 @@ namespace TileStories.Wall
             return id switch
             {
                 WorldLayerId.Surface => b.center - wall.right * Half(wall.right) - wall.up * Half(wall.up),
-                WorldLayerId.Helpers3D => b.center,
                 _ => b.center + wall.right * Half(wall.right) + wall.up * Half(wall.up),
             };
         }
@@ -774,6 +772,7 @@ namespace TileStories.Wall
         {
             var layer = WorldLayer.Of(session);
             if (layer == null) return;
+            HelpersWorldDemo.Clear();
             Shape(session, WallShape.Own);
             if (OnTapHost.Actions != null) OnTapHost.Of(session).Close(false);
             if (TurnedAway) TurnAway(session, false);

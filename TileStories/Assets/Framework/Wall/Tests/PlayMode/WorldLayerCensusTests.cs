@@ -1,5 +1,5 @@
 // The census: each world drawer's own tag, order and distance.
-// Every renderer and world-space canvas under the wall (marker root, session, world layer) carries its own WorldLayerTag, sorts at its seat's order (WorldLayerTag.Order) and stands at its seat's distance (±1 cm); inherit: only the UI graphics inside a seated canvas (the marker's halo, ripple, glyph, cluster slices); no distance for lines (leader and panel line span), the move arrows (drawn with their piece), a shadow (toward the wall) and the flat wall's photo; a marker is measured where it really is (UndisplacedWorldPosition: a tab or displacement moves it on screen). A planted drawer of each kind is red.
+// Every renderer and world-space canvas under the wall (marker root, session, world layer) carries its own WorldLayerTag, sorts at its seat's order (WorldLayerTag.Order) and stands at its seat's distance (±1 cm); inherit: only the UI graphics inside a seated canvas (the marker's halo, ripple, glyph, cluster slices); no distance for lines (leader and panel line span), the move arrows (drawn with their piece), the 3D helpers (they stand where they point), a shadow (toward the wall) and the flat wall's photo; a marker is measured where it really is (UndisplacedWorldPosition: a tab or displacement moves it on screen). A planted drawer of each kind is red.
 // Screen side: the world's own document at ScreenStack.World under every other; the hosts moved to it (placing aids, the piece bar and controls, the chosen place's frame, a panel's chevron) sit only there. The room scene (LivingRoom) checks > 0 drawers and its documents at their ScreenStack rows.
 using System.Collections;
 using System.Collections.Generic;
@@ -22,7 +22,7 @@ namespace TileStories.Tests
     {
         private const string RoomPath = FrameworkPaths.Apps + "/LivingRoom/LivingRoomScene.unity";
         private const float DepthTolCm = 1f;
-        private static readonly WorldLayerId[] NoDistance = { WorldLayerId.Lines, WorldLayerId.PieceControls, WorldLayerId.WallPhoto };
+        private static readonly WorldLayerId[] NoDistance = { WorldLayerId.Lines, WorldLayerId.PieceControls, WorldLayerId.Helpers3D, WorldLayerId.WallPhoto };
         public static readonly string[] WorldHosts = { PlacingAidsView.HostName, PlacingAidsView.CommandsName, PieceControlsView.HostName, ChosenPlaceGuide.HostName };
 
         public static List<string> Strays(WallSession session, out int drawers, params Transform[] exempt)
@@ -116,8 +116,8 @@ namespace TileStories.Tests
             var planted = new[]
             {
                 Plant("planted untagged", null, 0f, 2f),
-                Plant("planted wrong order", WorldLayerId.Helpers3D, 12f, 12f),
-                Plant("planted wrong distance", WorldLayerId.Helpers3D, 12f, 3f),
+                Plant("planted wrong order", WorldLayerId.WallPanel, 12f, 12f),
+                Plant("planted wrong distance", WorldLayerId.WallPanel, 12f, 3f),
             };
             planted[1].GetComponent<Renderer>().sortingOrder = 5;
             var host = new VisualElement { name = PieceControlsView.HostName };

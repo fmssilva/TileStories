@@ -71,7 +71,7 @@ namespace TileStories.AppShell
         public static void ApplyHelpers(AppHelpersSettings helpers)
         {
             helpers ??= new AppHelpersSettings();
-            Helpers.Use(helpers.RunLength, helpers.EdgeLight);
+            Helpers.Use(helpers.RunLength, helpers.EdgeLight, helpers.FigureSize);
         }
 
         private static Dictionary<string, string> PartOptionsOf(AppComponentPicks c)

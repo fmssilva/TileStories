@@ -120,6 +120,58 @@ namespace TileStories.Editor.Tests
             {
                 ["points"] = "shape: the Playful beacon's star points (H5; U-KIT-HELPERS-1)",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Helpers/HelperShapes.cs"] = new()
+            {
+                ["Face"] = "contract: the shader's kind for a lit face (uv1.w 1) (U-KIT-HELPERS-2)",
+                ["Edge"] = "contract: the shader's kind for an edge in the look's ink (uv1.w 2) (U-KIT-HELPERS-2)",
+                ["Round"] = "contract: the shader's kind for a round body with an ink rim (uv1.w 3) (U-KIT-HELPERS-2)",
+                ["Shadow"] = "contract: the shader's kind for a flat unlit shadow (uv1.w -1) (U-KIT-HELPERS-2)",
+                ["MiterMost"] = "geometry: the outline's corner miter never longer than this many widths (sharp tips) (U-KIT-HELPERS-2)",
+                ["OutlineBack"] = "geometry: the outline sits this share of the depth behind the back face (draw order, unseen) (U-KIT-HELPERS-2)",
+                ["ArrowTris"] = "topology: the 7-point arrow polygon's triangles (U-KIT-HELPERS-2)",
+                ["QuadTris"] = "topology: a quad's two triangles (U-KIT-HELPERS-2)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Helpers/TsHelperArrow.cs"] = new()
+            {
+                ["Thick"] = "shape: the decided H3 shaft width, a share of the token length --ts-cmp-arrow-cm (U-KIT-HELPERS-2)",
+                ["HeadW"] = "shape: the decided H3 head width, a share of the length (U-KIT-HELPERS-2)",
+                ["HeadL"] = "shape: the decided H3 head length, a share of the length (U-KIT-HELPERS-2)",
+                ["Depth"] = "shape: the decided H3 extrusion depth, a share of the length (U-KIT-HELPERS-2)",
+                ["EchoGap"] = "shape: the gap between the echo copies, a share of the length (U-KIT-HELPERS-2)",
+                ["EchoShrink"] = "shape: each echo copy this share of the one before (U-KIT-HELPERS-2)",
+                ["ShadowDown"] = "geometry: the shadow falls down-right on the wall, its down part (a direction, its length is --ts-cmp-arrow-shadow-drop) (U-KIT-HELPERS-2)",
+                ["ShadowAcross"] = "geometry: the shadow falls down-right on the wall, its right part (U-KIT-HELPERS-2)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Helpers/TsHelperFigure.cs"] = new()
+            {
+                ["Ring"] = "shape: the decided H4-D floor ring radius, a share of the token height --ts-cmp-standing-size (U-KIT-HELPERS-2)",
+                ["RingWidth"] = "shape: the ring's band width, a share of the height (U-KIT-HELPERS-2)",
+                ["RingHeight"] = "shape: the ring's thickness, a share of the height (U-KIT-HELPERS-2)",
+                ["RunFrom"] = "shape: the first chevron past the ring, a share of the height (U-KIT-HELPERS-2)",
+                ["RunStep"] = "shape: the step between chevrons, a share of the height (U-KIT-HELPERS-2)",
+                ["ChevronLong"] = "shape: a chevron's length, a share of the height (U-KIT-HELPERS-2)",
+                ["ChevronWide"] = "shape: a chevron's width, a share of the height (U-KIT-HELPERS-2)",
+                ["Notch"] = "shape: a chevron's notch, a share of the height (U-KIT-HELPERS-2)",
+                ["ChevronDepth"] = "shape: a chevron's thickness, a share of the height (U-KIT-HELPERS-2)",
+                ["CheckSize"] = "shape: the arrival check's size, a share of the height (U-KIT-HELPERS-2)",
+                ["CheckFrom"] = "shape: the arrival check starts above the head, a share of the height (U-KIT-HELPERS-2)",
+                ["HeadClear"] = "geometry: a run leading away clears this many heights of head as seen from the eye (over the view's drop) (U-KIT-HELPERS-2)",
+                ["BodyClear"] = "geometry: and past the body's far side, a share of the height (U-KIT-HELPERS-2)",
+                ["LeastDrop"] = "geometry: the least view drop (sine) the run start reads, so a level view keeps the run near (U-KIT-HELPERS-2)",
+                ["DropStep"] = "geometry: the view drop rounded to this step, so the mesh rebuilds only when it moves (U-KIT-HELPERS-2)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Helpers/TsMoveArrows.cs"] = new()
+            {
+                ["Gap"] = "shape: the decided H6 gap off the piece's edge, a share of the token tube --ts-cmp-gizmo-tube (U-KIT-HELPERS-2)",
+                ["HeadWide"] = "shape: the head width, a share of the tube (U-KIT-HELPERS-2)",
+                ["HeadLong"] = "shape: the head length, a share of the arrow length (U-KIT-HELPERS-2)",
+                ["Depth"] = "shape: the extrusion depth, a share of the tube (U-KIT-HELPERS-2)",
+                ["PushStep"] = "geometry: an arrow over a control moves out this share of its length per step (U-KIT-HELPERS-2)",
+                ["PushMost"] = "geometry: at most this many steps out (four arrow lengths: past a control row under the piece) (U-KIT-HELPERS-2)",
+                ["X"] = "index: the x axis (U-KIT-HELPERS-2)",
+                ["Y"] = "index: the y axis (U-KIT-HELPERS-2)",
+                ["Z"] = "index: the z axis (U-KIT-HELPERS-2)",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Fields/FieldLinesRule.cs"] = new()
             {
                 ["One"] = "behaviour: a field's line counts",

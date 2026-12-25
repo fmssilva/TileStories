@@ -33,7 +33,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
 | DownloadsView* | .ts-downloads | `Ui/Packs/DownloadsView.cs` | Settings' Downloads area: the visit pack's size, state and button. | - | Pages |
-| EdgeIndicatorView | .ts-edge-indicator | `Ui/Components/Edge/EdgeIndicatorView.cs` | The screen's edge a line leaves by, drawn for Helpers. | Icon; Pair; Angle; RunLength; EdgeLight | Helpers, TapLooks, V12Page |
+| EdgeIndicatorView | .ts-edge-indicator | `Ui/Components/Edge/EdgeIndicatorView.cs` | The screen's edge a line leaves by, drawn for Helpers. | Icon; Angle; RunLength; EdgeLight | Helpers, TapLooks, V12Page |
 | FullBalloonView | .ts-full-balloon | `Ui/Components/Balloon/FullBalloonView.cs` | The App tab's Full balloon: a balloon, its line and the tape tied round it, laid out in its parent's px. | - | V12Page |
 | PathLineView* | .ts-path | `Ui/Path/PathLineView.cs` | The app's path line under a page title, from the router's crumb. | - | - |
 | PathListView* | .ts-path-list | `Ui/Path/PathListView.cs` | «Path history»: the path's pages in a glass panel. | - | - |
@@ -138,11 +138,14 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsVeil* | .ts-veil | `Ui/Components/Surfaces/TsVeil.cs` | The Veil: the mode's glass over what lies under a piece. | Form; Forms: glass, scrim | - |
 | TsVolume | .ts-volume | `Ui/Components/Surfaces/TsVolume.cs` | The volume child: VolumeRule's layers for a surface. | - | - |
 
-## Kit utilities (no level) (3)
+## Kit utilities (no level) (6)
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
 | HelperBeacon | .ts-helper-beacon | `Ui/Components/Helpers/HelperBeacon.cs` | The beacon (H5): a place to go to; asked of Helpers.Show. | - | - |
+| TsHelperArrow | - | `Ui/Components/Helpers/TsHelperArrow.cs` | The pointer arrow (H3): an extruded 3D arrow facing the camera. | - | - |
+| TsHelperFigure | - | `Ui/Components/Helpers/TsHelperFigure.cs` | The visitor figure (H4-D) and its green chevrons lying on the floor. | - | - |
+| TsMoveArrows | - | `Ui/Components/Helpers/TsMoveArrows.cs` | The move arrows (H6): three pairs of 3D arrows round a piece. | - | - |
 | TsParts | - | `Ui/Components/TsParts.cs` | The kit's shared parts: modifier classes, frame child, focus ring. | ContractNames: --hand, --vol, --wave-rest, --icon-stroke, --fade-, --masked-motif, --stamp-tilt, --type-caps, --chevron-, --itembar-, --timeline-, --demo-arc-, --panelbar-, --navbar-hi-grow, --loader-beat | TapLooks |
 | TsRing | - | `Ui/Components/TsRing.cs` | The focus ring, painted outside its part by the look's gap and width. | - | - |
 
@@ -168,7 +171,7 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | WorldPiece | `Wall/Runtime/Panel/World/WorldPiece.cs` | A laid piece: dock to spot and back; the visitor handles it. | Holds, Back, Return, Float, Find, OpenBar, FoldBar, SetPose, ShowTheControls, HideControls, ResetPose, Close, ToggleGizmo, OpenGizmo, CloseGizmo, Corners, OnWall, Seat |
 | WorldFlyRule | `Wall/Runtime/Rules/World/WorldFlyRule.cs` | A piece's flight between the screen and the wall (MD-329). | Token, Seconds, Frame, Away |
 | WorldPrintRule | `Wall/Runtime/Rules/World/WorldPrintRule.cs` | The printer: a picture leaves the dock and returns (MD-195/325). | Act |
-| StandingFlow | `Wall/Runtime/Panel/World/StandingFlow.cs` | Where the visitor stands for the piece in hand, applied each frame. | SideFor, Forget, Spots |
+| StandingFlow | `Wall/Runtime/Panel/World/StandingFlow.cs` | Where the visitor stands for the piece in hand, applied each frame. | SideFor, WayFor, ArrivedFor, Forget, Figure, Spots |
 | StandingRule | `Wall/Runtime/Rules/Session/StandingRule.cs` | Visitor position: a piece's best spot and the hint to reach it. | Hfov, Distance, Best, Step, Side, Word |
 
 ## Icons by function (84)

@@ -23,7 +23,7 @@ namespace TileStories.Tests
     {
         private const string ScenePath = FrameworkPaths.ComponentGalleryScene;
         private static readonly string[] Frames =
-            { "helpers-right", "helpers-corner", "helpers-dock", "helpers-pair", "helpers-lengths", "helpers-rim", "helpers-peak-25", "helpers-peak-35", "helpers-peak-50", "helpers-beacon", "helpers-motion" };
+            { "helpers-right", "helpers-corner", "helpers-dock", "helpers-lengths", "helpers-rim", "helpers-peak-25", "helpers-peak-35", "helpers-peak-50", "helpers-beacon", "helpers-motion" };
         private ComponentGalleryHarness _harness;
 
         [UnitySetUp]
@@ -78,8 +78,6 @@ namespace TileStories.Tests
                     }
                     var lengths = EdgesIn(root.Q("helpers-lengths")).Select(e => e.RunLength).ToArray();
                     CollectionAssert.AreEqual(new[] { 1, 2, 3, 5 }, lengths, where + ": the run lengths 1 · 2 · 3 · 5");
-                    Assert.AreEqual(2, EdgesIn(root.Q("helpers-pair")).Length, where + ": phone and person");
-                    Assert.IsTrue(EdgesIn(root.Q("helpers-pair")).Single(e => e.Pair).Paired, where + ": the person follows the phone's side");
                     Assert.AreEqual(HelperLookRule.Rim, EdgesIn(root.Q("helpers-rim")).Single().EdgeLight, where + ": the rim form");
                     Assert.AreEqual(new[] { 0.25f, 0.35f, 0.5f }, new[] { "25", "35", "50" }.Select(k => EdgesIn(root.Q("helpers-peak-" + k)).Single().PeakNow).ToArray(), where + ": the three peak options");
                     Assert.AreEqual(0.35f, EdgesIn(root.Q("helpers-right")).Single().PeakNow, 1e-4f, where + ": the token's peak by default");

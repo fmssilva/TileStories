@@ -206,7 +206,7 @@ namespace TileStories.Tests
                 Assert.IsNotNull(prefab, "precondition: the marker prefab");
                 var marker = Object.Instantiate(prefab, root.transform);
                 var body = new PictureQuadContent(root.transform, 0, null, Vector2.one);
-                var gizmo = new PieceGizmoView(root.transform, 0);
+                var gizmo = new PieceGizmoView(root.transform, 0, null);
                 yield return null;
                 int marks = int.MinValue;
                 foreach (var c in marker.GetComponentsInChildren<Canvas>(true)) marks = Mathf.Max(marks, c.sortingOrder);

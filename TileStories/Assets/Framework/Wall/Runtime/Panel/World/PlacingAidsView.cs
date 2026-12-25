@@ -1,6 +1,6 @@
 // A laid piece's screen aids, asked of Helpers.Show, one set a piece.
 // The target outline (Target), the carry arrow (CarryArrow), the flight's trail (Trail), the phone's light run glued to the piece (Turn: the true angle, the
-// edge light, kept in the free area), the person's run (Walk, beside the phone's), the snapped corners, the celebration and the piece's bar (TsCommandRows world).
+// edge light, kept in the free area), the visitor figure in the world (Walk, 3D Helpers), the snapped corners, the celebration and the piece's bar (TsCommandRows world).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -10,7 +10,7 @@ namespace TileStories.Wall
 {
     public sealed class PlacingAidsView
     {
-        public const string HostName = "placing-aids", PhoneIcon = TsIcons.TurnPhone, WalkIcon = TsIcons.You;
+        public const string HostName = "placing-aids", PhoneIcon = TsIcons.TurnPhone;
 
         private readonly VisualElement _host = new() { name = HostName, pickingMode = PickingMode.Ignore };
         private readonly VisualElement _party = new() { name = "placing-celebrate", pickingMode = PickingMode.Ignore };
@@ -20,7 +20,8 @@ namespace TileStories.Wall
         public TsShowFrame Frame => _frame.Part<TsShowFrame>();
         public TsComet Arrow => _arrow.Part<TsComet>();
         public EdgeIndicatorView Edge => _edge.Part<EdgeIndicatorView>();
-        public EdgeIndicatorView Walk => _walk.Part<EdgeIndicatorView>();
+        public TsHelperFigure Figure => _walk.Body3D<TsHelperFigure>();
+        public HelperHandle WalkHelper => _walk;
         public TsComet Trail => _trail.Part<TsComet>();
         public HelperHandle EdgeHelper => _edge;
         public const string CommandsName = "piece-commands";
@@ -30,7 +31,7 @@ namespace TileStories.Wall
         public int Celebrations { get; private set; }
         public int SoftCelebrations { get; private set; }
 
-        internal PlacingAidsView(VisualElement root)
+        internal PlacingAidsView(VisualElement root, Transform world, int layer)
         {
             _host.StretchToParentSize();
             _party.style.position = Position.Absolute;
@@ -40,8 +41,10 @@ namespace TileStories.Wall
             _frame = Helpers.Show(HelperKind.Target, HelperTarget.On(_host), this);
             _arrow = Helpers.Show(HelperKind.CarryArrow, HelperTarget.On(_host), this);
             _edge = Helpers.Show(HelperKind.Turn, HelperTarget.On(_host), this);
-            _walk = Helpers.Show(HelperKind.Walk, HelperTarget.On(_host, "walk-indicator"), this);
-            Walk.Lead = Edge;
+            _walk = Helpers.Show(HelperKind.Walk, new HelperTarget
+            {
+                Host = _host, Name = "Visitor figure", World = world, Layer = layer, Seat = (r, under) => WorldLayers.Seat(r, WorldLayerId.Helpers3D, under: under),
+            }, this);
             _host.Add(_party);
             _host.Add(Commands);
             AttachTo(root);
@@ -71,11 +74,10 @@ namespace TileStories.Wall
             });
         }
 
-        internal void ShowWalk(EdgeSide hint, Rect piece, Rect area, IReadOnlyList<Rect> avoid)
+        internal void ShowWalk(HelperTarget figure)
         {
-            var side = hint == EdgeSide.None ? EdgeSide.None : Edge.Side != EdgeSide.None ? Edge.Side : hint;
-            if (side == EdgeSide.Bottom) piece = WithBar(piece, Walk.ChevronSize * 1.4f);
-            _walk.Move(new HelperTarget { Side = side, Point = piece.center, Area = area, Avoid = WithOwnBar(avoid), Anchor = piece, Chevron = 1f, Plate = 1f });
+            figure.Host = _host;
+            _walk.Move(figure);
         }
 
         public Rect? BarBox

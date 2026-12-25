@@ -1,5 +1,5 @@
 // The Panorama dev wall staged for the world's draw-order tests and prints.
-// Loads the printed dev wall (mock AR) once, stands the camera at its face, resets the demo, the flat wall, the camera and the look after each test; Layers lays WorldStatesDemo.Layers and waits for the pieces to settle with the newest pushed back to 3 cm; Layers then stands the reserved rows' placeholders over what they read against (arrows: the move arrows open first); OpaqueOverThePanel opens the place's panel and stands them over it (Opaque 3D half over it, clearly in front; 3D helpers at its edge; Surface under its line); Shot prints the Game view to TestEvidence/Wall.
+// Loads the printed dev wall (mock AR) once, stands the camera at its face, resets the demo, the flat wall, the camera and the look after each test; Layers lays WorldStatesDemo.Layers and waits for the pieces to settle with the newest pushed back to 3 cm; Layers then stands the reserved rows' placeholders over what they read against (arrows: the move arrows open first); OpaqueOverThePanel opens the place's panel and stands them over it (Opaque 3D half over it, clearly in front; a real pointer arrow (HelpersWorldDemo) at its edge; Surface under its line); Shot prints the Game view to TestEvidence/Wall.
 // WorldStackSceneTests and WorldLayerCensusTests derive from it (U-WORLD-LAYERS-1); the scene unloads after each fixture.
 using System.Collections;
 using System.Collections.Generic;
@@ -156,13 +156,10 @@ namespace TileStories.Tests
             var b = panel.GetComponentsInChildren<Renderer>().Select(x => x.bounds).Aggregate((a, c) => { a.Encapsulate(c); return a; });
             var line = Object.FindObjectsByType<WorldLayerTag>(FindObjectsSortMode.None).Where(t => t.Layer == WorldLayerId.Lines && t.TryGetComponent(out LineRenderer lr) && lr.enabled)
                 .Select(t => t.GetComponent<LineRenderer>()).FirstOrDefault();
-            var at = new Dictionary<WorldLayerId, Vector3>
-            {
-                [WorldLayerId.Opaque3D] = b.center - wall.right * b.extents.x * 0.5f,
-                [WorldLayerId.Helpers3D] = b.center + wall.right * b.extents.x,
-            };
+            var at = new Dictionary<WorldLayerId, Vector3> { [WorldLayerId.Opaque3D] = b.center - wall.right * b.extents.x * 0.5f };
             if (line != null) at[WorldLayerId.Surface] = line.bounds.center;
             WorldStatesDemo.Reserve(_session, place, at);
+            HelpersWorldDemo.Pointer(_session, b.center + wall.right * b.extents.x, wall.right, "pointer over the panel");
             for (int i = 0; i < 3; i++) yield return null;
             var opaque = WorldStatesDemo.Placeholders.Single(r => r.GetComponent<WorldLayerTag>().Layer == WorldLayerId.Opaque3D);
             Assert.AreEqual(Layer.PanelCm, CmOf(panel.transform.position), 0.3f, "precondition: the panel at its own number off the wall");

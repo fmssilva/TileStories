@@ -5,7 +5,7 @@ using System;
 
 namespace TileStories.Services
 {
-    public enum HelperKind { Turn, Walk, Toward, Target, Highlight, CarryArrow, Trail, Beacon }
+    public enum HelperKind { Turn, Walk, Toward, Target, Highlight, CarryArrow, Trail, Beacon, Pointer, Move }
 
     public enum HelperPace { Run, Once, Still }
 

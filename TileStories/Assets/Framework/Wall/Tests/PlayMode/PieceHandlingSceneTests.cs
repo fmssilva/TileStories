@@ -693,14 +693,15 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator ReduceMotion_NoPulse_NoEasedClose()
+        public IEnumerator ReduceMotion_NoOpenRise_NoEasedClose()
         {
             var got = new List<WorldPiece>();
             yield return Arrows(got);
             var p = got[0];
-            float alpha = KitTheme.Number(WorldPiece.GizmoAlphaToken), peak = 0f;
-            for (float t = Time.realtimeSinceStartup; Time.realtimeSinceStartup - t < 1.2f;) { peak = Mathf.Max(peak, p.Gizmo.Alpha); yield return null; }
-            Assert.Greater(peak, alpha + 0.05f, "motion on: the arrows pulse once as they open");
+            float low = 1f, rise = (float)KitTheme.Double("--ts-duration-pulse") + 0.3f;
+            for (float t = Time.realtimeSinceStartup; Time.realtimeSinceStartup - t < rise;) { low = Mathf.Min(low, p.Gizmo.Alpha); yield return null; }
+            Assert.Less(low, 1f - 0.05f, "motion on: the arrows rise once as they open");
+            Assert.AreEqual(1f, p.Gizmo.Alpha, 1e-4f, "then full colour at rest");
             p.CloseGizmo();
             yield return null;
             Assert.IsTrue(p.Gizmo.Drawn, "motion on: they fade out");
@@ -710,9 +711,9 @@ namespace TileStories.Tests
             try
             {
                 p.OpenGizmo();
-                peak = 0f;
-                for (float t = Time.realtimeSinceStartup; Time.realtimeSinceStartup - t < 1.2f;) { yield return null; peak = Mathf.Max(peak, p.Gizmo.Alpha); }
-                Assert.AreEqual(alpha, peak, 1e-4f, "Reduce motion: no pulse");
+                low = 1f;
+                for (float t = Time.realtimeSinceStartup; Time.realtimeSinceStartup - t < 1.2f;) { yield return null; low = Mathf.Min(low, p.Gizmo.Alpha); }
+                Assert.AreEqual(1f, low, 1e-4f, "Reduce motion: no rise, full colour at once");
                 p.CloseGizmo();
                 yield return null;
                 yield return null;
@@ -782,7 +783,7 @@ namespace TileStories.Tests
             }
             p.OpenGizmo();
             yield return new WaitForSecondsRealtime((float)KitTheme.Double("--ts-duration-pulse") + 0.3f);
-            Assert.AreEqual(KitTheme.Number(WorldPiece.GizmoAlphaToken), p.Gizmo.Alpha, 1e-4f, "precondition: the open pulse is over");
+            Assert.AreEqual(1f, p.Gizmo.Alpha, 1e-4f, "precondition: the open rise is over");
             int gizmo0 = p.Gizmo.Builds, body0 = p.Body.Builds;
             var openBytes = new List<long>();
             for (int i = 0; i < 60; i++)

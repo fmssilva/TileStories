@@ -313,17 +313,9 @@ namespace TileStories.DevTools
             edge.RegisterCallback<GeometryChangedEvent>(_ => edge.Show(EdgeSide.Right, new Vector2(390f, 132f), 1f, 0f, true, 1f));
             var piece = new Rect(0f, 420f, 150f, 100f);
             var phonePair = new EdgeIndicatorView { name = "v12-part-edge-phone", Icon = "phone", Anchor = piece };
-            var walkPair = new EdgeIndicatorView { name = "v12-part-edge-walk", Icon = "user", Pair = true, Lead = phonePair, Anchor = piece };
-            foreach (var e in new[] { phonePair, walkPair })
-            {
-                Place(e, 0f, 0f, 390f, 620f);
-                phone.Add(e);
-            }
-            walkPair.RegisterCallback<GeometryChangedEvent>(_ =>
-            {
-                phonePair.Show(EdgeSide.Left, piece.center, 1f, 0f, false, 1f);
-                walkPair.Show(EdgeSide.Left, piece.center, 1f, 0f, false, 1f);
-            });
+            Place(phonePair, 0f, 0f, 390f, 620f);
+            phone.Add(phonePair);
+            phonePair.RegisterCallback<GeometryChangedEvent>(_ => phonePair.Show(EdgeSide.Left, piece.center, 1f, 0f, false, 1f));
             foreach (var (n, at, deg, side) in new[] { ("corner", new Rect(236f, 150f, 140f, 92f), 318f, EdgeSide.Top), ("down", new Rect(200f, 520f, 140f, 92f), 112f, EdgeSide.Bottom) })
             {
                 var angled = new EdgeIndicatorView { name = "v12-part-edge-angle-" + n, Icon = "phone", Angle = true, Anchor = at };

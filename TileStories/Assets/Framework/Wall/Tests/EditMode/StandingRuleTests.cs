@@ -1,6 +1,6 @@
-// Visitor position rule, the gallery's one Snap and the chevron pair.
+// Visitor position rule, its way and the gallery's one Snap.
 // StandingRule (U-WC2-5): his example at a ~67° field, a portrait phone, the own distance, the safe spots and Too close, TooFar asks to come closer; 0.2 m hysteresis, the 1.5 s wait, the pill's 4 s and 30 s;
-// WorldLayer.Admit: a gallery's pieces laid together are one Snap entry; EdgeIndicatorView.PairedAt keeps the pair apart and on screen.
+// WorldLayer.Admit: a gallery's pieces laid together are one Snap entry.
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
@@ -17,6 +17,17 @@ namespace TileStories.Editor.Tests
             for (double t = 0; t < seconds - 1e-9; t += step)
                 s = StandingRule.Step(s, new StandingInput { Dt = step, Along = along, Back = back, Best = best, TooCloseM = 1, Tracking = tracking });
             return s;
+        }
+
+        [Test]
+        public void Way_EachHint_OneStepOnTheFloor_BackAwayFromTheWall_OkStands()
+        {
+            Assert.AreEqual((0d, -1d), StandingRule.Way(StandingHint.StepBack), "step back: away from the wall");
+            Assert.AreEqual((0d, -1d), StandingRule.Way(StandingHint.TooClose));
+            Assert.AreEqual((0d, 1d), StandingRule.Way(StandingHint.ComeCloser), "come closer: into the wall");
+            Assert.AreEqual((-1d, 0d), StandingRule.Way(StandingHint.Left));
+            Assert.AreEqual((1d, 0d), StandingRule.Way(StandingHint.Right));
+            Assert.AreEqual((0d, 0d), StandingRule.Way(StandingHint.Ok), "in place: no way");
         }
 
         [Test]
@@ -137,20 +148,6 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(1, back, "another Snap sends the whole entry back (its one piece left)");
             }
             finally { Object.DestroyImmediate(go); }
-        }
-
-        [Test]
-        public void ThePair_SitsOneAndAHalfPlatesAlongTheEdge_NeverCovering_KeptOnScreen()
-        {
-            const float chevron = 24f, w = 390f, h = 844f;
-            float d = chevron * 1.4f;
-            var (c, i) = EdgeIndicatorView.PairedAt(EdgeSide.Right, new Vector2(360, 300), new Vector2(326, 300), w, h, chevron);
-            Assert.AreEqual(300 + d * 1.5f, c.y, 1e-3, "below the lead, 1.5 plates along");
-            Assert.AreEqual(360, c.x, 1e-3, "the same side");
-            Assert.AreEqual(c.y, i.y, 1e-3, "its icon in the same row");
-            Assert.GreaterOrEqual(c.y - 300, d, "never covering the lead's plate");
-            var (low, _) = EdgeIndicatorView.PairedAt(EdgeSide.Right, new Vector2(360, h - 20), new Vector2(326, h - 20), w, h, chevron);
-            Assert.Less(low.y, h - 20, "at the screen's foot it goes the other way, on screen");
         }
     }
 }

@@ -1,6 +1,6 @@
 // A place's marker on the wall: symbol, ring, badge, label, effects.
 // The uGUI world-space marker (POI_Marker.prefab: Symbol, Ring, Badge as MarkerCircleGlyphView / MarkerRingView, a TMP label, optional Pulse / Ripple / Halo effects): its look from MarkerVisualSettings, its label, visibility, density and selection alpha, and the tap target; a prefab without effects never animates.
-// Displacement and the tab under a piece (U-WC2-MARK) move the root by a screen offset (ApplyMarkerOffset) from a base kept in its parent's space, so a wall that moves (AR relocalisation, the flat wall) carries it; UndisplacedWorldPosition is where it really is; Keep / Restore hand the tab back the state it found (offset, label); StackOn: its canvas and its leader line seated in the Markers row at its distance from the wall, the line just under it (WorldLayers.Seat). Face: the face it stands on (StackOn, StandOn; else its session's spawn root, never a demo container), the one wall frame of its chosen box, pieces, panel and cluster (U-WORLD-FACES).
+// Displacement and the tab under a piece (U-WC2-MARK) move the root by a screen offset (ApplyMarkerOffset) from a base kept in its parent's space, so a wall that moves (AR relocalisation, the flat wall) carries it; UndisplacedWorldPosition is where it really is; Keep / Restore hand the tab back the state it found (offset, label); StackOn: its canvas and its leader line seated in the Markers row at its distance from the wall, the line just under it (WorldLayers.Seat). Face: the face it stands on (StackOn, StandOn; else its session's spawn root, never a demo container), the one wall frame of its chosen box, pieces, panel and cluster (U-WORLD-FACES). LeaderHidden: no leader line while its place's piece is in hand (WorldLayer).
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -531,11 +531,13 @@ namespace TileStories.Wall
                 leaderLine.Refresh(cam, settings);
         }
 
+        public bool LeaderHidden { get; set; }
+
         internal bool TryGetLeaderLineEnds(Camera cam, out Vector3 start, out Vector3 end, out float movedPx)
         {
             start = end = default;
             movedPx = 0f;
-            if (cam == null || !_visible || !_contentShown || symbol == null) return false;
+            if (cam == null || !_visible || !_contentShown || symbol == null || LeaderHidden) return false;
 
             Vector3 symbolCentre = symbol.RectTransform.position;
             float symbolRadius = symbol.RectTransform.TransformVector(new Vector3(symbol.RectTransform.rect.width, 0f, 0f)).magnitude * 0.5f;

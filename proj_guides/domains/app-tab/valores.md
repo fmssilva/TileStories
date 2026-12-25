@@ -89,6 +89,7 @@ KIT-FIX (19 Dec): os valores das palavras do developer nesse dia (forma do pince
 | `--ts-line-flourish-wobble` | 2 | linha importante: tremor do traço à mão (Playful), em pontos | `0` | `0` | `0.8` | `0.8` |
 | `--ts-line-flourish-draw-time` | 2 | linha importante: segundos do desenhar-se ao entrar | `1.6` | `1.6` | `1.6` | `1.6` |
 | `--ts-line-dash` | 2 | linha tracejada sobre uma imagem (arco da demo) | `rgba(255,255,255,.92)` | `rgba(255,255,255,.92)` | `rgba(255,255,255,.92)` | `rgba(255,255,255,.92)` |
+| `--ts-line-axis-z` | 2 | eixo z das setas de mover (H6): azul vivo em todos os looks, a frente viva e a de trás fantasma (`--ts-cmp-gizmo-back-alpha`; U-KIT-HELPERS-2) | `rgb(29,94,214)` | `rgb(122,168,255)` | `rgb(29,94,214)` | `rgb(147,181,238)` |
 | `--ts-hand-ink` | 2 | pincel: tinta | — | — | `rgb(27,20,70)` | `rgb(255,248,236)` |
 | `--ts-hand-ink-fine` | 2 | pincel: tinta fina (n3, afundado, disco leve) | — | — | `rgba(27,20,70,.35)` | `rgba(214,226,255,.45)` |
 | `--ts-hand-normal` | 2 | pincel normal | — | — | `1.6px` | `1.6px` |
@@ -260,6 +261,7 @@ Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (1
 | --ts-disc-s · -m · -l | 36 · 44 · 56 | discos |
 | --ts-disc-point | 16 px | ponto da linha do tempo por escolher (E18; o escolhido é --ts-subrow-dot-chosen; maquetas sub-row e filtros: metade do escolhido) |
 | --ts-cmp-helper-chevron · -gap · -stroke · -beacon · -ripple · --ts-cmp-edge-rim-width · -rim-reach · --ts-cmp-helper-run-length · -rest · -still · -glow-low · -pop · -ripples · --ts-duration-helper-step · --ts-cmp-edge-glow-peak | 22 · 6 · 4 · 12 · 14 · 2,6 · 170 px; pico da luz da borda 0,35 (elipse por baixo da peça e aro; opções 0,25 · 0,35 · 0,5 na página de demo); corrida 2 · repouso 0,14 · parado 0,42 · luz mínima 0,5 · salto 0,18 · 2 ondas; passo 0,18 s no pulso de 1,8 s (U-KIT-HELPERS-1: corrida de luz, Calmo uma corrida e parado, Reduzido parado 42/100) | ajudas de direção (Helpers, EdgeIndicatorView, HelperBeacon) |
+| --ts-cmp-arrow-cm · -lean · -echo · -glass · -shadow · -shadow-drop · -face-shine · --ts-cmp-standing-size · -s · -l · -alpha · -check-rise · --ts-cmp-gizmo-len · -tube · -snap · -back-alpha · -min-seen · -alpha · --ts-cmp-helper-light · -rim · -shine · -outline | seta 3D 12 cm no mundo, inclina 30° para a frente/trás, 2 cópias de eco, enchimento Premium 0,88, sombra 0,4 da sombra de vidro caída 0,6 do afastamento para baixo-direita, face Premium ouro 0,3 para o brilho · boneco 44 pt no ecrã (= --ts-disc-m), S 36 · L 56, quase cheio 0,94, o ✓ sobe 0,3 da altura · setas de mover 26 × 9 pt, eixo de frente roda 15° para a diagonal (alonga-se até 1/0,3 para se ver), a de trás a 0,35, cor cheia em repouso (abrem a subir de 0,55) · luz das ajudas 3D: piso 0,62, aro 0,35, brilho potência 24, contorno Playful a tinta 0,06 do tamanho (U-KIT-HELPERS-2: H3, H4-D, H6) | ajudas 3D (Helpers: TsHelperArrow, TsHelperFigure, TsMoveArrows) |
 
 ## Nome antigo → nome novo
 Os nomes de «Hoje» já não existem (U-KIT-CLEAN): `tools/token_lint.py` fica vermelho se um voltar. Entre parênteses, o nome de nível que guardou o valor de hoje até o desenho passar para o «Novo».

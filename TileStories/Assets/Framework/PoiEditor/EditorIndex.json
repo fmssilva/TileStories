@@ -7570,7 +7570,7 @@
           "max": 5,
           "step": 1
          },
-         "help": "How many chevrons light one after the other in the direction run (the phone's and the person's, and the guide to a place off screen). 2 by default: short, so a piece can sit at the screen's edge; 3 for games and tours with room; 5 reads as a runway.",
+         "help": "How many chevrons light one after the other in the direction run (the phone's, the visitor figure's on the floor, and the guide to a place off screen). 2 by default: short, so a piece can sit at the screen's edge; 3 for games and tours with room; 5 reads as a runway.",
          "unity": "EdgeIndicatorView RunLength, set by Helpers (Services/Ui); app/helpers.json run_length (AppHelpersSettings)"
         },
         {
@@ -7617,8 +7617,70 @@
           }
          ],
          "default": "normal",
-         "help": "Opens the Helpers page in the Game view, in the four looks: the direction run at each edge and a corner, with the dock open, the phone and person pair, run lengths 1, 2, 3 and 5, both edge lights, the beacon on the mini-plan, and the Calm and Reduce motion still forms.",
+         "help": "Opens the Helpers page in the Game view, in the four looks: the direction run at each edge and a corner, with the dock open, the phone run, run lengths 1, 2, 3 and 5, both edge lights, the beacon on the mini-plan, and the Calm and Reduce motion still forms.",
          "unity": "ComponentGalleryHelpers (Services/Dev/ComponentGallery), HelperRows (Services/Editor/Design)"
+        },
+        {
+         "id": "app.design-system.helpers.pointer-arrow",
+         "name": "Pointer arrow",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:helpers",
+         "block": "U-KIT-HELPERS-2",
+         "mark": "new (round U-KIT-HELPERS-2)",
+         "help": "Shows the 3D pointer arrow on the running wall in its eight directions (left, right, up, down, the diagonals, toward and away): an extruded arrow with two echo copies lit one after the other, its wide face turned to the camera, leaning 30 degrees when it points toward or away from the visitor, a soft shadow on the wall. Premium draws it fuller, close to Playful. Needs Play mode.",
+         "unity": "TsHelperArrow by Helpers.Show(Pointer) (Services/Ui), HelpersWorldDemo (Wall/Dev), HelperRows (Services/Editor/Design)"
+        },
+        {
+         "id": "app.design-system.helpers.visitor-figure",
+         "name": "Visitor figure",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:helpers",
+         "block": "U-KIT-HELPERS-2",
+         "mark": "new (round U-KIT-HELPERS-2)",
+         "help": "Each press shows the next way of the visitor figure on the running wall (left, right, closer, back, a diagonal, then the arrival): a ring with a pointer standing at the foot of the camera's free area, the green chevrons lying on the floor in real perspective toward where the visitor should walk. On arrival the figure turns gold, a gold check rises, then all of it goes. Needs Play mode.",
+         "unity": "TsHelperFigure by Helpers.Show(Walk) (Services/Ui), StandingFlow.Figure (Wall/Runtime), HelpersWorldDemo (Wall/Dev)"
+        },
+        {
+         "id": "app.design-system.helpers.figure-size",
+         "name": "Visitor figure, size",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:helpers",
+         "block": "U-KIT-HELPERS-2",
+         "mark": "new (round U-KIT-HELPERS-2)",
+         "data": "D.app.helpers.figure_size",
+         "field": "app.helpers:figure_size",
+         "cell": "none",
+         "options": [
+          {
+           "key": "s",
+           "name": "Small"
+          },
+          {
+           "key": "m",
+           "name": "Medium"
+          },
+          {
+           "key": "l",
+           "name": "Large"
+          }
+         ],
+         "default": "m",
+         "help": "The visitor figure's height on the screen, the same at any distance: Small 36 pt, Medium 44 pt, Large 56 pt. Medium by default; Large for walls seen from far, Small for busy screens.",
+         "unity": "Helpers.FigureSize (Services/Ui); app/helpers.json figure_size (AppHelpersSettings)"
+        },
+        {
+         "id": "app.design-system.helpers.move-arrows",
+         "name": "Move arrows",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:helpers",
+         "block": "U-KIT-HELPERS-2",
+         "mark": "new (round U-KIT-HELPERS-2)",
+         "help": "Each press shows the selected piece's move arrows from the next view (head-on, then 45 degrees to the side): six 3D arrows, the same arrow as the visitor figure's, left and right and up and down against the piece's edges, front and back from its centre; front vivid blue, back a ghost blue; an axis that points at the camera turns about 15 degrees to the diagonal so it stays readable. Needs Play mode.",
+         "unity": "TsMoveArrows by Helpers.Show(Move) (Services/Ui), PieceGizmoView (Wall/Runtime), WorldStatesDemo.Handling (Wall/Dev)"
         }
        ]
       },
@@ -8131,7 +8193,7 @@
          "status": "decided",
          "part": "ap:world",
          "source": "WorldStackRule",
-         "help": "What draws over what, front to back, one line a layer with what hides it, what it does when the wall is lost and who gives way: screen (dev overlays, system notices, pages, screen UI, the world's screen layer) always over the world; bands where depth ties or lies (piece controls, 3D helpers, the wall panel, the held piece, lines, the ghost, the wall photo); the surface flush on the wall in a fixed inner order; the rest by its real distance from the wall (floating pieces, a snapped piece as the wall's skin at 5.5 cm, markers with their leader lines); opaque 3D by the depth buffer. Reserved layers (3D helpers, surface, opaque 3D) have no client yet: the ▶ shows a placeholder for each. One door in code, WorldLayers.Seat over WorldStackRule; a client never sets an order (WorldStackGuardTests, the census WorldLayerCensusTests). The numbers you change live in their own rows: Classes › Marker and Classes › Wall panel › In front of the wall, At once › In front by.",
+         "help": "What draws over what, front to back, one line a layer with what hides it, what it does when the wall is lost and who gives way: screen (dev overlays, system notices, pages, screen UI, the world's screen layer) always over the world; bands where depth ties or lies (piece controls, 3D helpers, the wall panel, the held piece, lines, the ghost, the wall photo); the surface flush on the wall in a fixed inner order; the rest by its real distance from the wall (floating pieces, a snapped piece as the wall's skin at 5.5 cm, markers with their leader lines); opaque 3D by the depth buffer. Reserved layers (surface, opaque 3D) have no client yet: the ▶ shows a placeholder for each. One door in code, WorldLayers.Seat over WorldStackRule; a client never sets an order (WorldStackGuardTests, the census WorldLayerCensusTests). The numbers you change live in their own rows: Classes › Marker and Classes › Wall panel › In front of the wall, At once › In front by.",
          "block": "M3",
          "mark": "changed (round U-WORLD-LAYERS-1)"
         },
@@ -26843,9 +26905,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1122,
+  "rows": 1126,
   "rowsAddedFromLog": 96,
-  "decided": 1021,
+  "decided": 1025,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,

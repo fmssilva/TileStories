@@ -1,6 +1,6 @@
 // The App tab's Helpers demo page (1.2.5): every helper over a wall.
 // Frames over the normal or the interior wall, the screen UI on top (search, dock, nav bar), each helper asked of Helpers: the right edge, a corner,
-// the dock, the phone and person pair, run lengths 1-2-3-5, the rim light, the light's peak options, the mini-plan beacon, Full / Calm / Reduced.
+// the dock, run lengths 1-2-3-5, the rim light, the light's peak options, Toward with its edge light + the mini-plan beacon, Full / Calm / Reduced; the 3D helpers have their own stage on the running wall (HelpersWorldDemo).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -42,7 +42,6 @@ namespace TileStories.DevTools
             Add(scroll, "Run at the right edge · ellipse", "helpers-right", wall, tint, false, f => Turn(f, new Rect(Width - 128f, 120f, 116f, 76f), 0f));
             Add(scroll, "Corner under the search (315°)", "helpers-corner", wall, tint, false, f => Turn(f, new Rect(Width - 128f, Bar + 2 * Gap, 116f, 76f), 315f));
             Add(scroll, "Down, the dock open", "helpers-dock", wall, tint, true, f => Turn(f, new Rect(130f, f.Area.yMax - 80f, 116f, 76f), 90f));
-            Add(scroll, "Phone and person, one side", "helpers-pair", wall, tint, false, Pair);
             Add(scroll, "Run length 1 · 2 · 3 · 5", "helpers-lengths", wall, tint, false, Lengths);
             Add(scroll, "Edge light: rim", "helpers-rim", wall, tint, false, f => Turn(f, new Rect(Width - 128f, 120f, 116f, 76f), 20f, light: HelperLookRule.Rim));
             foreach (float peak in Peaks)
@@ -118,16 +117,6 @@ namespace TileStories.DevTools
                 Side = SideOf(deg), Deg = deg, Point = at.center, Anchor = at, Area = f.Area, Avoid = f.Screen, Chevron = 1f, Glow = 1f, Plate = 1f,
             }));
             return h;
-        }
-
-        private static void Pair(Frame f)
-        {
-            var at = new Rect(12f, 110f, 116f, 76f);
-            var phone = Turn(f, at, 180f);
-            var walk = Helpers.Show(HelperKind.Walk, HelperTarget.On(f.World, "helpers-pair-walk"), Owner);
-            walk.Pinned = Pin;
-            walk.Part<EdgeIndicatorView>().Lead = phone.Part<EdgeIndicatorView>();
-            f.Moves.Add(() => walk.Move(new HelperTarget { Side = EdgeSide.Left, Point = at.center, Anchor = at, Area = f.Area, Avoid = f.Screen, Chevron = 1f, Plate = 1f }));
         }
 
         private static void Lengths(Frame f)

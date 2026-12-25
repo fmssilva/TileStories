@@ -38,7 +38,8 @@ Checks (each a section in the output):
   14 world by hand     AddComponent<UIDocument>, worldSpaceSizeMode; in screen UI code or outside the wall's own 3D engine (Wall/Runtime)
                         also transform.(local)position =, WorldShowFrameRule.Project(, .WorldToScreenPoint( outside the world container
                         (WallPanelView, WorldLayer, WallPanelFrame, UiDocumentContent) and the app's screen document (AppScreensHost)
-  21 helper by hand    U-KIT-HELPERS-1 (24 Dec): a helper part (EdgeIndicatorView, TsComet, TsShowFrame) built outside the kit (Services/Runtime/Ui:
+  21 helper by hand    U-KIT-HELPERS-1 (24 Dec): a helper part (EdgeIndicatorView, TsComet, TsShowFrame; the 3D TsHelperArrow, TsHelperFigure,
+                        TsMoveArrows, U-KIT-HELPERS-2) built outside the kit (Services/Runtime/Ui:
                         its owner Helpers and the parts that hold one) by `new X(`/`new X {` or a typed field/property `X name = new(`; a client asks
                         Helpers.Show(kind, target, owner). Demos (Dev/) and tests are not read. Baseline: today's builders, each with its HELPERS round
   15 icon by name     U-ICONS-1 (23 Dec): a drawing name (UiIcons) as a string in an icon position (new TsIcon/TsIconButton/
@@ -835,11 +836,12 @@ OWNER_RULES = (
               "a world drawer's screen host is WorldLayers.Root(layer, WorldLayerId.WorldScreen) (under the screen UI) or its declared Screen UI row",
               ("ScreenRoot",)),
     OwnerRule("21 helper by hand", "helper by hand",
-              r"\bnew\s+(?:EdgeIndicatorView|TsComet|TsShowFrame)\s*[({]|\b(?:EdgeIndicatorView|TsComet|TsShowFrame)\s+\w+\s*(?:\{[^{}]*\}\s*)?=\s*new\s*[({]",
+              r"\bnew\s+(?:EdgeIndicatorView|TsComet|TsShowFrame|TsHelperArrow|TsHelperFigure|TsMoveArrows)\s*[({]"
+              r"|\b(?:EdgeIndicatorView|TsComet|TsShowFrame|TsHelperArrow|TsHelperFigure|TsMoveArrows)\s+\w+\s*(?:\{[^{}]*\}\s*)?=\s*new\s*[({]",
               # the kit builds them: Helpers (Ui/Components/Helpers) and the kit parts that hold one (TsPointLayer, TsRoughFrame)
               (KIT_UI,),
               "a helper built by hand: ask the helpers' owner, Helpers.Show(kind, target, owner) (kit.md «Helpers»)",
-              ("EdgeIndicatorView", "TsComet", "TsShowFrame")),
+              ("EdgeIndicatorView", "TsComet", "TsShowFrame", "TsHelperArrow", "TsHelperFigure", "TsMoveArrows")),
 )
 
 

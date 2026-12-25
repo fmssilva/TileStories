@@ -1,6 +1,6 @@
 // The helpers' one owner (kit L4): clients ask Show, never build parts.
-// Show(kind, target, owner) builds the kind's part (edge run, show frame, comet, beacon) on target.Host; the handle moves it per frame and runs the
-// light run's time through HelperLookRule and the motion gate (UiMotion.Of, Cue; Calm = one run); Live = the helpers on a panel (the census).
+// Show(kind, target, owner) builds the kind's part on target.Host (edge run, show frame, comet, beacon) or in the world under target.World, seated by
+// target.Seat (pointer arrow, visitor figure, move arrows); the handle moves it per frame on HelperLookRule's time and the motion gate; Live = the census.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,8 +17,18 @@ namespace TileStories.Services
         public Vector2 Point;
         public Rect? Anchor, Area;
         public IReadOnlyList<Rect> Avoid;
+        public Func<Vector3, Vector2> ToPt;
         public float Chevron, Glow, Plate;
         public bool Steady, Small;
+        public Transform World;
+        public int? Layer;
+        public Action<Renderer, bool> Seat;
+        public Vector3 At, Way, Eye, Right, Up, Out;
+        public Vector2 Half;
+        public float PtPerM, Lift, Alpha;
+        public float? Arrived;
+        public bool Depth;
+        public string Size;
 
         public static HelperTarget On(VisualElement host, string name = null) => new() { Host = host, Name = name, Plate = -1f };
     }
@@ -36,9 +46,19 @@ namespace TileStories.Services
             view.RegisterCallback<DetachFromPanelEvent>(_ => Helpers.Seen(this, false));
         }
 
+        internal HelperHandle(HelperKind kind, HelperBody body, object owner)
+        {
+            Kind = kind;
+            Body = body;
+            Owner = owner;
+            Helpers.Seen(this, true);
+        }
+
         public HelperKind Kind { get; }
         public object Owner { get; }
         public VisualElement View { get; }
+        public HelperBody Body { get; }
+        public bool InWorld => Body != null;
         public HelperPace Pace { get; private set; }
         public double? Pinned { get; set; }
         public int? RunLength { get; set; }
@@ -47,8 +67,25 @@ namespace TileStories.Services
 
         public T Part<T>() where T : VisualElement => View as T;
 
+        public T Body3D<T>() where T : HelperBody => Body as T;
+
+        private double Age()
+        {
+            double now = Time.unscaledTimeAsDouble;
+            if (double.IsNaN(_since)) _since = now;
+            return Pinned ?? now - _since;
+        }
+
         public void Move(HelperTarget t)
         {
+            if (Body != null)
+            {
+                if (Disposed) return;
+                if (t.Host != null) Body.Look = t.Host;
+                Body.Move(t, Age());
+                if (!Body.Drawn) _since = double.NaN;
+                return;
+            }
             if (View is not EdgeIndicatorView edge) return;
             edge.Area = t.Area;
             edge.Avoid = t.Avoid;
@@ -61,9 +98,7 @@ namespace TileStories.Services
                 edge.Show(EdgeSide.None, Vector2.zero, 0, 0, false);
                 return;
             }
-            double now = Time.unscaledTimeAsDouble;
-            if (double.IsNaN(_since)) _since = now;
-            double age = Pinned ?? now - _since;
+            double age = Age();
             Pace = HelperLookRule.PaceOf(UiMotion.Of(edge, MotionRule.Cue), UiMotion.LevelAt(edge).Calm);
             var k = Helpers.Timing;
             int n = edge.RunLength;
@@ -79,7 +114,8 @@ namespace TileStories.Services
 
         public void Hide()
         {
-            if (View is EdgeIndicatorView) Move(default);
+            if (Body != null) { Body.Hide(); _since = double.NaN; }
+            else if (View is EdgeIndicatorView) Move(default);
             else if (View is TsShowFrame frame) frame.Clear();
             else if (View is TsComet comet) comet.Clear();
             else if (View is HelperBeacon beacon) beacon.At(null);
@@ -90,7 +126,8 @@ namespace TileStories.Services
             if (Disposed) return;
             Disposed = true;
             Helpers.Seen(this, false);
-            View.RemoveFromHierarchy();
+            View?.RemoveFromHierarchy();
+            Body?.Dispose();
         }
     }
 
@@ -100,24 +137,35 @@ namespace TileStories.Services
 
         public static int RunLength { get; private set; } = HelperLookRule.RunDefault;
         public static string EdgeLight { get; private set; } = HelperLookRule.Ellipse;
+        public static string FigureSize { get; private set; } = HelperArrowRule.Medium;
         public static IReadOnlyList<HelperHandle> Live => Shown;
 
         public static HelperTiming Timing => new(KitTheme.Double("--ts-duration-pulse"), KitTheme.Double("--ts-duration-helper-step"),
             KitTheme.Double("--ts-cmp-helper-rest"), KitTheme.Double("--ts-cmp-helper-still"), KitTheme.Double("--ts-cmp-helper-glow-low"),
             KitTheme.Double("--ts-cmp-helper-pop"));
 
-        public static void Use(int runLength, string edgeLight)
+        public static void Use(int runLength, string edgeLight, string figureSize = HelperArrowRule.Medium)
         {
             RunLength = HelperLookRule.Run(runLength);
             EdgeLight = HelperLookRule.EdgeLight(edgeLight);
+            FigureSize = HelperArrowRule.Size(figureSize);
         }
 
         public static HelperHandle Show(HelperKind kind, HelperTarget target, object owner)
         {
+            if (InTheWorld(kind))
+            {
+                HelperBody body = kind switch
+                {
+                    HelperKind.Pointer => new TsHelperArrow(target),
+                    HelperKind.Walk => new TsHelperFigure(target),
+                    _ => new TsMoveArrows(target),
+                };
+                return new HelperHandle(kind, body, owner);
+            }
             VisualElement view = kind switch
             {
                 HelperKind.Turn => new EdgeIndicatorView { Icon = TsIcons.TurnPhone, Angle = true },
-                HelperKind.Walk => new EdgeIndicatorView { Icon = TsIcons.You, Pair = true },
                 HelperKind.Toward => new EdgeIndicatorView(),
                 HelperKind.Target => new TsShowFrame { Look = TsShowFrame.TargetLook },
                 HelperKind.Highlight => new TsShowFrame { Look = TsShowFrame.ShowLook },
@@ -135,6 +183,16 @@ namespace TileStories.Services
                 edge.EdgeLight = EdgeLight;
             }
             return handle;
+        }
+
+        public static bool InTheWorld(HelperKind kind) => kind is HelperKind.Pointer or HelperKind.Walk or HelperKind.Move;
+
+        public static HelperHandle Owning(Renderer r)
+        {
+            if (r == null) return null;
+            foreach (var h in Shown)
+                if (h.Body != null && (h.Body.Seen == r || h.Body is TsHelperArrow a && a.Shadow == r)) return h;
+            return null;
         }
 
         public static IEnumerable<HelperHandle> Of(object owner)

@@ -284,7 +284,7 @@ namespace TileStories.Tests
             Assert.IsTrue(Camera.main.orthographic, "precondition: the flat wall");
             CheckAngle(piece, "toward 180, a visitor stood off to the left");
             Assert.AreEqual(StandingHint.Ok, layer.Standing.Hint, "the flat wall has no visitor position (§19): no hint");
-            Assert.AreEqual(EdgeSide.None, piece.View.Walk.Side, "no person chevron: one phone chevron only");
+            Assert.IsFalse(piece.View.Figure.Drawn, "no visitor figure: one phone chevron only");
             Assert.AreEqual(StandingHint.Ok, layer.Standing.Pill, "no «Move this way» pill");
             var notices = TileStories.AppShell.AppNoticesHost.Current;
             var dock = notices != null ? notices.Dock : null;

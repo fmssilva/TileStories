@@ -1,6 +1,6 @@
 // App > 1.2.5 Level 4 · Components in the real POI Editor.
-// Its rows are the index's (a surface pick per bar part, the sizes, options, references, three demos); a pick writes its cell (line marks kept),
-// a slider its size, each reference and demo its one click; a pick edit or a look change wears every bar again; Helpers writes app/helpers.json.
+// Its rows are the index's (bar surface picks, sizes, options, references, demos); a pick writes its cell, a slider its size, a demo its one click;
+// a look change wears every bar again; Helpers writes app/helpers.json and its 3D helpers' ▶ rows step on the running wall.
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -344,9 +344,11 @@ namespace TileStories.Editor.Tests
         {
             yield return Open("glass");
             var rows = EditorIndex.Shared.Find(HelperRows.Node).Node.RowsOf(HelperRows.Part).Select(r => r.Id).ToList();
-            CollectionAssert.AreEqual(new[] { HelperRows.RunLengthRow, HelperRows.EdgeLightRow, HelperRows.PageRow }, rows, "run length, edge light, the demo last");
+            CollectionAssert.AreEqual(new[] { HelperRows.RunLengthRow, HelperRows.EdgeLightRow, HelperRows.PageRow, HelperRows.PointerRow, HelperRows.FigureRow,
+                HelperRows.FigureSizeRow, HelperRows.MoveRow }, rows, "run length, edge light, the page, then the 3D helpers, the figure's size beside it");
             Assert.AreEqual(("number", "2"), _drawn.Where(x => x.Id == HelperRows.RunLengthRow).Select(x => (x.Family, x.Value)).Single(), "a slider, default 2");
             Assert.AreEqual(("choice", "ellipse"), _drawn.Where(x => x.Id == HelperRows.EdgeLightRow).Select(x => (x.Family, x.Value)).Single(), "a pick, default ellipse");
+            Assert.AreEqual(("choice", "m"), _drawn.Where(x => x.Id == HelperRows.FigureSizeRow).Select(x => (x.Family, x.Value)).Single(), "a pick, default m");
 
             int undo = _window.UndoStepsLeft;
             Assert.IsTrue(Click(HelperRows.RunLengthRow, "4"), "precondition: the slider took the slide");
@@ -360,6 +362,50 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
             yield return _window.PressUndo();
             Assert.AreEqual("ellipse", HelpersRecord.edge_light, "one Undo step restores it");
+
+            Assert.IsTrue(Click(HelperRows.FigureSizeRow, "l"), "precondition: the pick took the click");
+            Assert.AreEqual("l", HelpersRecord.figure_size, "the pick wrote figure_size");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+            yield return _window.PressUndo();
+            Assert.AreEqual("m", HelpersRecord.figure_size, "one Undo step restores it");
+        }
+
+        [UnityTest]
+        public IEnumerator The3DHelpers_EachPlayRow_GreyOutOfPlay_InPlayEachPressShowsTheNextStep()
+        {
+            var steps = new List<(string Row, int At)>();
+            HelperRows.StepForTest = (row, at) => steps.Add((row, at));
+            try
+            {
+                yield return Open("glass");
+                foreach (var id in new[] { HelperRows.PointerRow, HelperRows.FigureRow, HelperRows.MoveRow })
+                {
+                    Assert.AreEqual(("press", WorldRows.PlayFirst), _drawn.Where(x => x.Id == id).Select(x => (x.Family, x.Value)).Single(), id + ": a greyed ▶ out of Play");
+                    Click(id, null);
+                }
+                Assert.IsEmpty(steps, "out of Play: nothing shows");
+                WorldRows.PlayingForTest = () => true;
+                yield return Repaint();
+                StringAssert.StartsWith(HelperRows.PointerWords, _drawn.Single(x => x.Id == HelperRows.PointerRow).Value);
+                for (int i = 0; i <= HelperRows.FigureSteps; i++) { Click(HelperRows.FigureRow, null); yield return Repaint(); }
+                for (int i = 0; i < 3; i++) { Click(HelperRows.MoveRow, null); yield return Repaint(); }
+                Click(HelperRows.PointerRow, null);
+                var figure = steps.Where(x => x.Row == HelperRows.FigureRow).Select(x => x.At).ToList();
+                Assert.AreEqual(HelperRows.FigureSteps + 1, figure.Count, "one step a press");
+                for (int i = 1; i < figure.Count; i++) Assert.AreEqual((figure[i - 1] + 1) % HelperRows.FigureSteps, figure[i], "each press, the next way");
+                CollectionAssert.AreEquivalent(Enumerable.Range(0, HelperRows.FigureSteps), figure.Distinct(), "every way and the arrival, then again");
+                Assert.AreEqual("arrival", HelperRows.FigureStep(HelperRows.FigureSteps - 1), "the arrival last");
+                var move = steps.Where(x => x.Row == HelperRows.MoveRow).Select(x => HelperRows.MoveViews[x.At]).ToList();
+                Assert.AreEqual(3, move.Count);
+                Assert.AreNotEqual(move[0], move[1], "the next press, the next view");
+                Assert.AreEqual(move[0], move[2], "two views, then again");
+                Assert.AreEqual((HelperRows.PointerRow, 0), steps.Last(), "the pointer shows its eight directions at once");
+            }
+            finally
+            {
+                HelperRows.StepForTest = null;
+                WorldRows.PlayingForTest = null;
+            }
         }
 
         [UnityTest]

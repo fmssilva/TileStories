@@ -201,7 +201,7 @@ namespace TileStories.Editor
             "--ts-duration-live-lights", "--ts-duration-live-rest", "--ts-duration-live-think", "--ts-duration-navbar-slide", "--ts-duration-show-bar-breath",
             "--ts-duration-show-bar-breath-after", "--ts-duration-show-bar-fade", "--ts-duration-show-frame-back", "--ts-duration-show-frame-close-after",
             "--ts-duration-show-frame-hold", "--ts-duration-show-frame-reduced-fade", "--ts-duration-show-frame-zoom", "--ts-edge-chevron-inset",
-            "--ts-edge-chevron-room-gap", "--ts-edge-glow-along", "--ts-edge-glow-depth", "--ts-edge-mid-depth", "--ts-edge-plate-rim", "--ts-edge-plate-share",
+            "--ts-edge-chevron-room-gap", "--ts-edge-glow-along", "--ts-edge-plate-rim", "--ts-edge-plate-share",
             "--ts-fade-strip", "--ts-line-halo-rim", "--ts-halo-spark-edge-alpha", "--ts-halo-spark-edge-width", "--ts-halo-spark-width", "--ts-halo-thin-share",
             "--ts-hand-dash-off", "--ts-hand-dash-on", "--ts-hand-tail-half-share", "--ts-hand-tall-pill", "--ts-illustration-corner-share",
             "--ts-illustration-dot-share", "--ts-illustration-line-share", "--ts-light-birth-share", "--ts-light-star", "--ts-live-speak-glow-max",

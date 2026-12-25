@@ -548,7 +548,7 @@ namespace TileStories.Tests
             yield return Until(() => !p.Flying, 2f);
             yield return Frames(3);
             CheckAway(p, "the flat wall panned away");
-            Assert.AreEqual(EdgeSide.None, p.View.Walk.Side, "the flat wall: no person chevron (no visitor position), one phone chevron");
+            Assert.IsFalse(p.View.Figure.Drawn, "the flat wall: no visitor figure (no visitor position), one phone chevron");
             Assert.AreEqual(StandingHint.Ok, WorldLayer.Of(Session).Standing.Pill, "and no «Move this way» pill");
             WorldStatesDemo.TurnAway(Session, false);
             yield return Until(() => !p.Away && !p.Settling, 2f);
