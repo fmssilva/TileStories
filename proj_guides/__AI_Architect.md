@@ -73,7 +73,7 @@ Architect only. Tech lead + the developer's only contact. A worker subagent code
 
 ## 6. Command and launch
 - **Primordial: I never brief a worker on HOW.** A round file holds what, the pack and restrictions, never steps. A gap or a wrong how → I fix its home (rule, skill, structure doc).
-- **The command:** one file `rounds/<id>.md` from `rounds/_TEMPLATE.md`: size, base, paths, goal, pack, acceptance rows with a proof each. Launch the `builder` agent: "Round <id>". One id per run. Closed → delete the file.
+- **The command:** one file `rounds/<id>.md` from `rounds/_TEMPLATE.md`: size, base, paths, goal, pack, acceptance rows with a proof each. Launch the `builder` agent: "Round <id>". One id per run. Closed → delete the file, only after the builder agent has ended (its stop hook needs the file; 25 Dez).
 - **The pack (mine, or the domain lead's):** the decisions in force word for word, **one decided mockup print per screen and look**, the owners. A new page without a decided print is not launched. `python tools/dec.py find "<feature>"` finds candidates; `stale` finds replaced lines without a mark; I resolve them, the worker never does.
 - **Size:** S = one owner, existing pattern → builds at once; M = inside decided patterns; L = new or shared kit part, new owner, new data shape. Doubt → the larger. S starts with `Stage: build`.
 - **Exception:** a new task type outside the normal flow (a script, an audit, a one-off) → a direct brief, and if it repeats, its how goes into a skill.
