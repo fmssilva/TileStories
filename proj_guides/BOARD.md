@@ -2,7 +2,15 @@
 Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o que aconteceu está no git e no chat. Ordens de ronda: `rounds/<id>.md`.
 
 ## 10. Quadro
-### 10.0 Agora (ler primeiro depois de compactar) · 24 Dez
+### 10.0 Agora (ler primeiro depois de compactar) · 25 Dez
+**Ponto de situação (curto):**
+- **No Unity:** U-KIT-HELPERS-5 (defeitos da folha dos Helpers, alinhar com as maquetas h1/h13) → reimprimir a folha → **folha final dos Helpers para ele** (5 escolhas: brilho 0,25/0,35/0,5 + elipse/contorno + dourado/creme, diagonal do boneco, CTA «Next», frame na parede 3/5/7, respirar do frame).
+- **Ao lado, sem Unity:** U-TOOLS-SPEED (round_check em paralelo + exige as 6 dimensões).
+- **A seguir no Unity, por ordem:** U-KIT-ITEM (painéis do item; desbloqueia U-WC2-6b) → U-WC2-6b (See through + fundo) → U-WC2-7 (pele do contentor, folhas de opções) → clientes do contentor (Média, On tap, cartão, Guia; §19b) → U-KIT-DOCKHEAD → U-CL-CARD-2 → U-ICONS-DEMO → U-SET2 → U-THEME-RENAME → U-HEALTH.
+- **Feito no domínio Helpers:** HELPERS-1..4 + SHOW (dono único `Helpers.Show`/`Celebrate`, frame único, boneco, setas 3D, festas).
+- **Feito no contentor no mundo:** 8a–8j, LAYERS-1, FACES, SELECT-1, U-WC2-6 (3 pontos no Editor).
+
+**Detalhe dos ramos (histórico curto e seguimentos):**
 **Ramos, por ordem (um no Unity de cada vez; se um parar à espera dele, passa ao seguinte):**
 1. **Barra de topo (kit):** U-KIT-TOPBAR-C ✓ (80d9820) → U-KIT-TOPBAR-D ✓ (2ad7e8a) → U-KIT-DOCKHEAD (C decidido) → U-CL-CARD-2 (cabeça do cartão + doca + ícones do Cartão; texto de ajuda «Glass» desatualizado em `POIEditorToolWindow.DetailCardHelp.cs:54-58`).
 2. **Ferramentas:** U-UNITY-UNFOCUS ✓ (a987fcb; ele confirma na próxima ronda com testes se o Unity ficou atrás).
