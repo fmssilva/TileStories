@@ -334,16 +334,37 @@
     },
     {
       "key": "celebrate_in_place",
-      "owner": "ap:motion",
-      "where": "The Celebration's words in Premium and under Reduce Motion: the piece is in its place (MD-144).",
+      "owner": "ap:celebrate",
+      "where": "The snap celebration Seal's words: the piece is in its place (MD-144).",
       "cells": [{"key": "en", "value": "In place"}, {"key": "pt", "value": "No lugar"}],
       "lab": []
     },
     {
       "key": "celebrate_yes",
-      "owner": "ap:motion",
-      "where": "The Celebration's stamp in Playful: the piece is in its place (MD-144).",
+      "owner": "ap:celebrate",
+      "where": "The snap celebration Burst's stamp: the piece is in its place (MD-144).",
       "cells": [{"key": "en", "value": "Yes!"}, {"key": "pt", "value": "Boa!"}],
+      "lab": []
+    },
+    {
+      "key": "celebrate_goal",
+      "owner": "ap:celebrate",
+      "where": "The game goal celebration's title (Stars and Confetti): a level or a game done.",
+      "cells": [{"key": "en", "value": "Well done!"}, {"key": "pt", "value": "Muito bem!"}],
+      "lab": []
+    },
+    {
+      "key": "celebrate_next",
+      "owner": "ap:celebrate",
+      "where": "The game goal panel's gold button when the game gives no words of its own: go on to the next level.",
+      "cells": [{"key": "en", "value": "Next"}, {"key": "pt", "value": "Seguinte"}],
+      "lab": []
+    },
+    {
+      "key": "celebrate_route",
+      "owner": "ap:celebrate",
+      "where": "The Medal's words: a route or a tour done (no score).",
+      "cells": [{"key": "en", "value": "Route complete!"}, {"key": "pt", "value": "Percurso completo!"}],
       "lab": []
     },
     {

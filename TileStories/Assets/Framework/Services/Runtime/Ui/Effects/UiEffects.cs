@@ -1,3 +1,6 @@
+// The one call a screen makes to play an effect by role.
+// The role resolves to a preset (EffectRoleRule: the part's own pick, else the style the element sits under), MotionRule decides its form (Reduce Motion,
+// Calm, Cuts), the theme gives its tokens (UiMotion.TokenReader), and the driver plays it; the Celebration role is a door to 1.2.7's snap form (CelebrateEffect).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,9 +9,6 @@ using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
-    // The one call a screen makes to play an effect by role.
-    // The role resolves to a preset (EffectRoleRule: the part's own pick, else the style the element sits under), MotionRule decides its
-    // form (Reduce Motion, Calm, Cuts: ThemeController's), the theme the element sits under gives its tokens (UiMotion.TokenReader), and
     public static class UiEffects
     {
         public static UiEffectDriver Driver { get; set; } = new UiEffectDriver();
@@ -37,7 +37,7 @@ namespace TileStories.Services
         {
             if (el == null) throw new ArgumentNullException(nameof(el));
             var preset = Resolve(el, role, pick).Motion;
-            if (preset.Family == MotionFamily.Celebrate) return CelebrateEffect.Play(el, preset.Key, Floor(FormOf(el, preset), floor), done);
+            if (preset.Family == MotionFamily.Celebrate) return CelebrateEffect.Door(el, pick, Floor(FormOf(el, preset), floor), done);
             if (preset.Keyframes.Count == 0)
                 throw new ArgumentException("effects: " + preset.Name + " is played by its own call (OpenFromOrigin, Turn, Parallax), not Play");
             var form = Floor(FormOf(el, preset), floor);
