@@ -314,7 +314,7 @@ namespace TileStories.Wall
             if (cam == null || _anchor == null) return;
             Resolve();
             _frame = ScreenFrame.Of(cam);
-            var fr = new WallPanelFrame(cam, _session.MarkerSpawnRoot, _anchor.transform.position, _frame);
+            var fr = new WallPanelFrame(cam, _anchor.Face, _anchor.transform.position, _frame);
             if (Placed) Gestures();
             Place(fr);
             Stack();
@@ -493,7 +493,7 @@ namespace TileStories.Wall
             Hidden = Docked || Class.Hide == WorldHide.Hide && ScreenBandRule.MiddleUnder(band, new ScreenRect(b.X, b.Y, b.W, b.H));
             Placed = true;
 
-            var lifted = (PlaneWall ? WorldDepth.OnWall(anchorW, _session.MarkerSpawnRoot.position, fr.Normal) : anchorW) + WorldDepth.Off(fr.Normal, Lift);
+            var lifted = (PlaneWall ? WorldDepth.OnWall(anchorW, _anchor.Face.position, fr.Normal) : anchorW) + WorldDepth.Off(fr.Normal, Lift);
             var centre = fr.UnderScreen(new Vector2((float)(b.X + b.W / 2), (float)(b.Y + b.H / 2)), lifted);
             var left = fr.UnderScreen(new Vector2((float)b.X, (float)(b.Y + b.H / 2)), lifted);
             var right = fr.UnderScreen(new Vector2((float)(b.X + b.W), (float)(b.Y + b.H / 2)), lifted);
@@ -501,7 +501,7 @@ namespace TileStories.Wall
             DesignPxPerCm = DesignSize.x / Mathf.Max(1e-4f, widthM * 100f);
             float idleM = widthM / (float)Math.Max(1e-6, b.W);
             var idle = fr.Cam.transform.right * (IdlePt.x * idleM) + fr.Cam.transform.up * (IdlePt.y * idleM);
-            transform.SetPositionAndRotation(centre + idle, _session.MarkerSpawnRoot.rotation * Quaternion.Euler(0f, (float)Turn, IdleDeg));
+            transform.SetPositionAndRotation(centre + idle, _anchor.Face.rotation * Quaternion.Euler(0f, (float)Turn, IdleDeg));
             float parent = transform.parent != null ? Mathf.Max(1e-6f, transform.parent.lossyScale.x) : 1f;
             transform.localScale = new Vector3((float)SquashX, (float)SquashY, 1f) * (widthM / Mathf.Max(1f, DesignSize.x * UnitsPerPanelPx) / parent);
             Content.Show(!(Hidden || Burst));

@@ -1,4 +1,6 @@
-// Map a developed x to its face, cm and metres in its chain's frame
+// Map a developed x to its face, its cm and the world
+// The faces (the U; _6.0 decision 6; Editor 3.1.2 places.the-wall.tracking). Pure: the developed x stays the one coordinate of sections, routes and the strip. A free face (joins "") starts a chain along +x; a joined face starts where the face it joins ends (EdgeToleranceCm), turned turn_deg (Unity's yaw: +90 turns +x to -z, toward the viewer); the U is one chain of three faces, two +90 turns. FaceAt: null in a gap, a shared edge belongs to the face starting there, a run's last face holds its right end (Slack: the data's floats); SpotOf; Frames (each chain at its own origin: its own tracking map; a broken chain has none, Problems names it); Position (metres in its chain's frame); Corners, CornerNear; Problems (English, names not ids: NameOf).
+// U-WORLD-FACES: RootFrames (the spawn root's frame: a free chain at its x0_cm, so free faces are today's flat wall), Pose (a face's frame keeps the developed x as its local x), Nearest (least distance to a face's floor segment), FaceOrNearest (in a gap the nearest by x). Lab origin: none (one flat plane); cm on the wall, metres in the world.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,25 +8,12 @@ using TileStories.Data;
 
 namespace TileStories.Wall
 {
-    // The faces (the U; _6.0 decision 6 and plan.md 2.3's first trap: "wall-space x must be the developed (unrolled) length with a
-    // list of faces mapping x to 3D"; Editor node 3.1.2 places.the-wall.tracking). Pure: the developed x stays the one coordinate of
-    // sections, routes, the strip and the strip camera; this rule maps a wall point to its face, to its face's cm, and to metres in
-    // its chain's frame.
-    //   - A free-standing face (joins "") starts a chain: its top-left corner at the origin, running along +x. Each dev-wall print
-    //     is its own chain, placed by its own tracking map.
-    //   - A joined face starts at the end of the face it joins, turned turn_deg about the vertical (+ toward the viewer). The U is
-    //     one chain of three faces with two +90 turns.
-    // Lab origin: none (the Lab's wall is one flat plane, D.wall.plane). Every value here is in cm on the wall and metres in the world.
     public static class WallFaceRule
     {
-        // Two faces closer than this are one edge (cm): a joined face starts where the face it joins ends, within it
         public const double EdgeToleranceCm = 0.5;
 
-        // The data's floats against a double position: an edge holds what lies within this of it (cm)
         public const double Slack = 1e-3;
 
-        // The face a developed x (cm) lies on, or null in a gap (a stretch no face shows: the dev wall's unprinted panel). A shared
-        // edge belongs to the face starting there; the last face of a run holds its own right end.
         public static WallFace FaceAt(IReadOnlyList<WallFace> faces, double xCm)
         {
             if (faces == null) return null;
@@ -39,7 +28,6 @@ namespace TileStories.Wall
             return null;
         }
 
-        // Where a wall point (cm) sits on its face, or null in a gap or past the face's height
         public static FaceSpot? SpotOf(IReadOnlyList<WallFace> faces, double xCm, double yCm)
         {
             var f = FaceAt(faces, xCm);
@@ -47,7 +35,6 @@ namespace TileStories.Wall
             return new FaceSpot(f, xCm - f.x0_cm, yCm);
         }
 
-        // Every face's frame, by id. A face whose chain is broken (it joins an unknown face, or a loop) has no frame: Problems names it
         public static Dictionary<string, FaceFrame> Frames(IReadOnlyList<WallFace> faces)
         {
             var byId = new Dictionary<string, WallFace>();
@@ -81,8 +68,57 @@ namespace TileStories.Wall
             return frame;
         }
 
-        // A wall point (cm) in metres in its chain's frame: along its face from the face's top-left corner, down by v. Null in a gap
-        // or on a face whose chain is broken
+        public static Dictionary<string, FaceFrame> RootFrames(IReadOnlyList<WallFace> faces)
+        {
+            var heads = new Dictionary<string, double>();
+            foreach (var f in faces ?? new List<WallFace>())
+                if (f != null && !string.IsNullOrEmpty(f.id) && string.IsNullOrEmpty(f.joins) && !heads.ContainsKey(f.id)) heads[f.id] = f.x0_cm / 100.0;
+            var frames = new Dictionary<string, FaceFrame>();
+            foreach (var kv in Frames(faces))
+            {
+                var fr = kv.Value;
+                double shift = heads.TryGetValue(fr.Chain, out var x0) ? x0 : 0;
+                frames[kv.Key] = new FaceFrame(fr.Chain, fr.OriginX + shift, fr.OriginZ, fr.DirX, fr.DirZ);
+            }
+            return frames;
+        }
+
+        public static (double X, double Z, double YawDeg) Pose(WallFace face, FaceFrame frame)
+        {
+            double x0 = face.x0_cm / 100.0, yaw = Math.Atan2(-frame.DirZ, frame.DirX) * 180 / Math.PI;
+            return (Snap(frame.OriginX - frame.DirX * x0), Snap(frame.OriginZ - frame.DirZ * x0), Snap(yaw));
+        }
+
+        public static WallFace Nearest(IReadOnlyList<WallFace> faces, IReadOnlyDictionary<string, FaceFrame> frames, double x, double z)
+        {
+            WallFace best = null;
+            double bestD = double.MaxValue;
+            foreach (var f in faces ?? new List<WallFace>())
+            {
+                if (f == null || f.w_cm <= 0 || frames == null || !frames.TryGetValue(f.id ?? "", out var fr)) continue;
+                double len = f.w_cm / 100.0, px = x - fr.OriginX, pz = z - fr.OriginZ;
+                double t = Math.Max(0, Math.Min(len, px * fr.DirX + pz * fr.DirZ));
+                double dx = px - fr.DirX * t, dz = pz - fr.DirZ * t, d = dx * dx + dz * dz;
+                if (d < bestD - 1e-9) { bestD = d; best = f; }
+            }
+            return best;
+        }
+
+        public static WallFace FaceOrNearest(IReadOnlyList<WallFace> faces, double xCm)
+        {
+            var on = FaceAt(faces, xCm);
+            if (on != null || faces == null) return on;
+            WallFace best = null;
+            double bestD = double.MaxValue;
+            foreach (var f in faces)
+            {
+                if (f == null || f.w_cm <= 0) continue;
+                double d = xCm < f.x0_cm ? f.x0_cm - xCm : Math.Max(0, xCm - f.x0_cm - f.w_cm);
+                if (d < bestD) { bestD = d; best = f; }
+            }
+            return best;
+        }
+
         public static WallSpot3? Position(IReadOnlyList<WallFace> faces, IReadOnlyDictionary<string, FaceFrame> frames, double xCm, double yCm)
         {
             var spot = SpotOf(faces, xCm, yCm);
@@ -91,7 +127,6 @@ namespace TileStories.Wall
             return new WallSpot3(spot.Value.Face.id, fr.Chain, fr.OriginX + fr.DirX * u, -spot.Value.V / 100.0, fr.OriginZ + fr.DirZ * u);
         }
 
-        // The corners between joined faces (the U's two), left to right
         public static List<FaceCorner> Corners(IReadOnlyList<WallFace> faces)
         {
             var byId = (faces ?? new List<WallFace>()).Where(f => f != null && !string.IsNullOrEmpty(f.id)).GroupBy(f => f.id).ToDictionary(g => g.Key, g => g.First());
@@ -99,7 +134,6 @@ namespace TileStories.Wall
                 .Select(f => new FaceCorner(f.joins, f.id, f.x0_cm, f.turn_deg)).OrderBy(c => c.XCm).ToList();
         }
 
-        // The corner within marginCm of a developed x, or null: a marker standing there, or a camera framing it, sees two faces
         public static FaceCorner? CornerNear(IReadOnlyList<WallFace> faces, double xCm, double marginCm)
         {
             foreach (var c in Corners(faces))
@@ -107,7 +141,6 @@ namespace TileStories.Wall
             return null;
         }
 
-        // What the Editor and the build check say of the faces (English, naming each face; empty = none)
         public static List<string> Problems(IReadOnlyList<WallFace> faces, WallUnits units)
         {
             var result = new List<string>();
@@ -138,7 +171,6 @@ namespace TileStories.Wall
             return result;
         }
 
-        // Unity's yaw (Quaternion.Euler(0, deg, 0) on a floor vector): +90 turns +x to -z
         public static (double X, double Z) Yaw(double x, double z, double deg)
         {
             double a = deg * Math.PI / 180, c = Math.Cos(a), s = Math.Sin(a);
@@ -150,7 +182,6 @@ namespace TileStories.Wall
 
         private static string Cm(double v) => v.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
 
-        // A face named by its English name, else its id ("Editor messages name things, not ids")
         public static string NameOf(WallFace f)
         {
             var en = f?.name?.FirstOrDefault(c => c != null && c.key == "en" && !string.IsNullOrEmpty(c.value));

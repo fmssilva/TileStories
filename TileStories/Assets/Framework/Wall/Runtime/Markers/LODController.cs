@@ -1,6 +1,6 @@
 // The LOD pipeline: which markers show, cluster or shrink
 // Every distance is the real 3D distance from the camera to the marker's undisplaced position, over DistanceScale (the flat wall's zoom);
-// it is the only writer of density state, and runs bands, crowding, clusters and displacement each cycle; a cluster's canvas sorts at its centroid's distance from the wall (WorldLayers.Seat, the Markers row).
+// it is the only writer of density state, and runs bands, crowding, clusters and displacement each cycle; a cluster's canvas sorts at its centroid's distance from the wall (WorldLayers.Seat, the Markers row). A cluster hangs under the spawn root (Parent), joins only markers of one face and sorts by its centroid's distance from that face (U-WORLD-FACES).
 using System.Collections.Generic;
 using UnityEngine;
 using TileStories.Data;
@@ -438,6 +438,8 @@ namespace TileStories.Wall
             }
         }
 
+        private Transform Parent => _wallSession != null ? _wallSession.MarkerSpawnRoot : transform;
+
         internal void ReconcileClusters(ref List<VisualUnit> visualUnits)
         {
             if (_settings == null || _camera == null || _clusterPrefab == null)
@@ -462,7 +464,7 @@ namespace TileStories.Wall
                 var sp = _camera.WorldToScreenPoint(aggregatable[i].worldPosition);
                 screenPos[aggregatable[i].poiId] = new Vector2(sp.x, sp.y);
             }
-            var groups = ClusterGrouping.Group(aggregatable, screenPos, _settings.density_radius_px);
+            var groups = ClusterGrouping.Group(aggregatable, screenPos, _settings.density_radius_px, u => u.marker != null ? u.marker.Face : null);
             if (groups.Count == 0)
             {
                 SweepStaleClusterViews(new List<MarkerClusterView>());
@@ -470,7 +472,6 @@ namespace TileStories.Wall
             }
 
             var bandEntries = _settings.bands != null && _settings.bands.Count > 0 ? _settings.bands : LodSettings.DefaultBands();
-            var spawnRoot = _wallSession != null ? _wallSession.MarkerSpawnRoot : transform;
             var iconLibrary = _wallSession != null ? _wallSession.WallIconLibrary : null;
             float fade = _settings.transition_fade_duration_s;
 
@@ -481,6 +482,7 @@ namespace TileStories.Wall
 
             foreach (var group in groups)
             {
+                var face = group[0].marker != null ? group[0].marker.Face : transform;
                 Vector3 centroid = ClusterGrouping.Centroid(group);
                 float centroidEff = ClusterGrouping.CentroidEffectiveDistance(centroid, _camera.transform.position) / Scale;
                 string signature = ClusterGrouping.Signature(ClusterGrouping.MemberIds(group));
@@ -489,13 +491,13 @@ namespace TileStories.Wall
                 bool isNew = view == null;
                 if (isNew)
                 {
-                    var go = Instantiate(_clusterPrefab, centroid, Quaternion.identity, spawnRoot);
+                    var go = Instantiate(_clusterPrefab, centroid, Quaternion.identity, Parent);
                     view = go.GetComponent<MarkerClusterView>();
                     if (view == null) continue;
 
                     var clusterBillboard = go.GetComponent<MarkerBillboard>();
                     if (clusterBillboard != null && _effectiveClusterOrientation != null)
-                        clusterBillboard.Configure(_effectiveClusterOrientation, "", spawnRoot);
+                        clusterBillboard.Configure(_effectiveClusterOrientation, "", Parent);
                 }
                 else
                     matchedViews.Add(view);
@@ -506,8 +508,8 @@ namespace TileStories.Wall
                     if (group[i].marker != null) memberViews.Add(group[i].marker);
                 if (isNew) view.Initialize(memberViews, iconLibrary, _settings);
                 else view.Refresh(memberViews, iconLibrary, _settings);
-                view.PositionAt(centroid, spawnRoot);
-                if (view.TryGetComponent(out Canvas clusterCanvas)) WorldLayers.Seat(clusterCanvas, WorldLayerId.Markers, WorldDepth.Cm(centroid, spawnRoot.position, spawnRoot.forward), WorldStackRule.MarkRank);
+                view.PositionAt(centroid, Parent);
+                if (view.TryGetComponent(out Canvas clusterCanvas)) WorldLayers.Seat(clusterCanvas, WorldLayerId.Markers, WorldDepth.Cm(centroid, face.position, face.forward), WorldStackRule.MarkRank);
 
                 float bandDistance = ClusterGrouping.RepresentativeDistance(group, _settings.cluster_band_source, centroidEff);
                 LodBand committedBand;

@@ -1074,15 +1074,50 @@ def check_world_order(lint, out, files=None):
     return len(files)
 
 
+FRAME_TAKEN = re.compile(r"\b(\w+)\s*=(?![=>])[^;]*\bMarkerSpawnRoot\b")
+FRAME_AXIS = r"\s*\.\s*(?:forward|right|up|rotation)\b"
+FRAME_SPELLED = re.compile(r"(?<![\w.])transform\s*\.\s*forward\b|\bFaces\s*\.\s*Root" + FRAME_AXIS + r"|\bnew\s+WallPanelFrame\s*\([^;]*\bMarkerSpawnRoot\b")
+
+
+def frame_rules(text):
+    """(scopes, owners and allowed) of WorldDepthGuardTests' FrameScopes, FrameOwners and FrameAllowed, Root/Dev resolved."""
+    consts = dict(re.findall(r'const string (Root|Dev) = "([^"]+)"', text))
+
+    def table(name):
+        body = text.split(name + " =", 1)[1].split("};", 1)[0]
+        return [consts[c] + p for c, p in re.findall(r'(Root|Dev)\s*\+\s*"([^"]+)"', body)]
+    return tuple(table("FrameScopes")), set(table("FrameOwners")) | set(table("FrameAllowed"))
+
+
+def frame_hits(p, text, scopes, exempt):
+    """{read: [lines]} of the spawn root's axes a world drawer reads itself (WorldDepthGuardTests.FrameStrays): its wall frame is
+    its face (WallFaces, U-WORLD-FACES)."""
+    if not p.startswith(scopes) or p in exempt or not any(n in text for n in ("MarkerSpawnRoot", "forward", "Faces")):
+        return {}
+    code, out = blanked(text), {}
+    for m in FRAME_SPELLED.finditer(code):
+        out.setdefault(re.sub(r"\s+", "", m.group(0))[:60], []).append(code.count("\n", 0, m.start()) + 1)
+    names = {"MarkerSpawnRoot"} | {m.group(1) for m in FRAME_TAKEN.finditer(code)}
+    read = re.compile(r"\b(?:" + "|".join(sorted(map(re.escape, names))) + ")" + FRAME_AXIS)
+    for m in read.finditer(code):
+        out.setdefault(re.sub(r"\s+", "", m.group(0)), []).append(code.count("\n", 0, m.start()) + 1)
+    return out
+
+
 def check_world_depth(lint, out, files=None):
     """19: an offset along the wall's normal (x.forward *, * x.forward, x.Normal *, normal *, localPosition.z =) outside WorldDepth and
-    the depth owners WorldDepthGuardTests names (and its allowed files)."""
+    the depth owners WorldDepthGuardTests names (and its allowed files); and a world drawer reading the spawn root's axes for its wall
+    frame instead of its face (FrameStrays, U-WORLD-FACES)."""
     files = files if files is not None else world_files(lint)
     text = DEPTH_GUARD.read_text(encoding="utf-8")
     owners = set(guard_owners(text)) | set(guard_paths(text, "Allowed"))
+    scopes, exempt = frame_rules(text)
     for p, code in files:
         for hit, at in depth_hits(p, code, owners).items():
             out.append(f"{p}:{at[0]}: {hit} x{len(at)}: a distance from the wall of its own; use WorldDepth (Off, OnWall, Cm, Lifted)",
+                       key=owner_key(p, hit, len(at), "world depth by hand"))
+        for hit, at in frame_hits(p, code, scopes, exempt).items():
+            out.append(f"{p}:{at[0]}: {hit} x{len(at)}: the spawn root's axis as a wall frame; stand on the face (MarkerView.Face, WorldPiece.Wall, WallFaces)",
                        key=owner_key(p, hit, len(at), "world depth by hand"))
     return len(files)
 

@@ -1,4 +1,6 @@
-// Dev-only Editor backdrop: a plane wall's printed faces and whole-wall picture behind its markers
+// Dev-only backdrop: the wall's printed faces and whole picture
+// The printed dev wall in the Editor (fake AR; _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md section 5): on a plane wall's session, under the markers' root, one unlit quad per face (<content>/Faces/face_<id>.png) and behind them the whole wall (<content>/panorama_manifest.json tiles), PrintDepthM / WallDepthM behind the markers; a face (x0, w, h) cm has its top-left at (x0 / 100, 0, 0) (Quad, FaceCentre: the places' own mapping). Textures load only in the Editor, by path: no scene, Resources or Addressables entry or device build carries one (PanoramaDeviceBuildTests).
+// Stand puts the main camera before a face's centre, far enough (FitMargin) for the whole face; an unknown face moves nothing. On a wall whose faces turn (WallFaces: the U, a round wall) each quad is cut at the faces' edges and stands on its own face (Piece); a faces edit rebuilds it (U-WORLD-FACES).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,12 +8,6 @@ using TileStories.Data;
 
 namespace TileStories.Wall
 {
-    // The printed dev wall in the Editor (fake AR; _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md section 5). On a plane wall's
-    // session it lays, under the markers' root, one unlit quad per face (its own print image, <content>/Faces/face_<face id>.png, over
-    // its stretch of the panel) and, behind them, the whole wall (the tiles <content>/panorama_manifest.json lists). A face at panel
-    // (x0, w, h) cm has its top-left corner at (x0 / 100, 0, 0) and is w / 100 x h / 100 m: the places' own mapping (ZonePlaces).
-    // Textures load only in the Editor, by path, so no scene, Resources folder or Addressables entry holds one and no device build
-    // carries one (PanoramaDeviceBuildTests). "Stand at" puts the main camera in front of a face's centre.
     [DisallowMultipleComponent]
     public sealed class WallPrintsBackdrop : MonoBehaviour
     {
@@ -33,40 +29,40 @@ namespace TileStories.Wall
         [Tooltip("Dev only. How far in front of the face the camera stands at least (m); farther when the whole face needs it to fit the view.")]
         [SerializeField] private float standDistanceM = 1.5f;
 
-        // The prints sit just behind the markers; the whole wall just behind the prints (m, away from the viewer)
         public const float PrintDepthM = 0.002f;
         public const float WallDepthM = 0.004f;
 
-        // How much farther than a tight fit the camera stands, so a face keeps a margin round it
         private const float FitMargin = 1.1f;
 
         private Transform _root;
+        private object _builtFaces;
 
         public Transform Root => _root;
         public string StandAt { get => standAt; set => standAt = value; }
 
-        // A stretch of the panel as a quad under the wall root: its centre and its size (m)
         public static (Vector3 Centre, Vector2 Size) Quad(double x0Cm, double wCm, double hCm, float depthM) =>
             (new Vector3((float)((x0Cm + wCm / 2) / 100.0), (float)(-hCm / 200.0), depthM), new Vector2((float)(wCm / 100.0), (float)(hCm / 100.0)));
 
-        // A face's centre in the wall root's frame (m): where "Stand at" looks
         public static Vector3 FaceCentre(WallFace face) => Quad(face.x0_cm, face.w_cm, face.h_cm, 0f).Centre;
 
         private void Update()
         {
-            if (_root != null || session == null || session.Config == null) return;
+            if (session == null || session.Config == null) return;
+            var faces = session.Config.plane?.faces;
+            if (_root != null && ReferenceEquals(faces, _builtFaces)) return;
+            bool first = _root == null;
+            if (_root != null) Destroy(_root.gameObject);
+            _builtFaces = faces;
             Build();
-            Stand(standAt);
+            if (first) Stand(standAt);
         }
 
-        // Put the main camera in front of a face's centre, looking at it, far enough for the whole face to fit the view (no face of that
-        // id: nothing moves)
         public bool Stand(string faceId)
         {
             var face = FaceOf(faceId);
             var cam = Camera.main;
             if (face == null || cam == null || session == null) return false;
-            var wall = session.MarkerSpawnRoot;
+            var wall = session.Faces.At(face.x0_cm + face.w_cm / 2);
             Vector3 centre = wall.TransformPoint(FaceCentre(face));
             Vector3 back = wall.TransformDirection(Vector3.back);
             float tanV = Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
@@ -108,14 +104,27 @@ namespace TileStories.Wall
         {
             var texture = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
             if (texture == null) { TileStories.Services.TsLog.Warn("[Backdrop] no picture at " + texturePath); return; }
+            var faces = session.Faces;
+            if (!faces.Turns) { Piece(name, texture, x0Cm, wCm, hCm, depthM, 0, 1, null); return; }
+            foreach (var f in session.Config.plane.faces)
+            {
+                double a = System.Math.Max(x0Cm, f.x0_cm), b = System.Math.Min(x0Cm + wCm, f.x0_cm + f.w_cm);
+                if (b - a > 0.01) Piece(name + " on " + f.id, texture, a, b - a, hCm, depthM, (a - x0Cm) / wCm, (b - a) / wCm, faces.At(a + (b - a) / 2));
+            }
+        }
+
+        private void Piece(string name, Texture2D texture, double x0Cm, double wCm, double hCm, float depthM, double u0, double du, Transform face)
+        {
             var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
             go.name = name;
             DestroyImmediate(go.GetComponent<Collider>());
             go.transform.SetParent(_root, false);
             var (centre, size) = Quad(x0Cm, wCm, hCm, depthM);
-            go.transform.localPosition = centre;
+            bool turned = face != null && face != session.Faces.Root;
+            go.transform.localPosition = turned ? face.localPosition + face.localRotation * centre : centre;
+            if (turned) go.transform.localRotation = face.localRotation;
             go.transform.localScale = new Vector3(size.x, size.y, 1f);
-            var material = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { mainTexture = texture };
+            var material = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { mainTexture = texture, mainTextureOffset = new Vector2((float)u0, 0f), mainTextureScale = new Vector2((float)du, 1f) };
             go.GetComponent<MeshRenderer>().sharedMaterial = material;
         }
 #endif

@@ -173,11 +173,10 @@ namespace TileStories.Wall
                 double gx = Math.Max(0, min - (x1 - x0)) / 2, gy = Math.Max(0, min - (y1 - y0)) / 2;
                 o.Add(new SpotBox(x0 - gx, y0 - gy, x1 - x0 + 2 * gx, y1 - y0 + 2 * gy));
             }
-            var root = _layer.Session.MarkerSpawnRoot;
             foreach (var m in _layer.Session.SpawnedMarkers)
             {
-                if (root == null || m == null || !m.gameObject.activeInHierarchy || m.GivenWay) continue;
-                Add(ChosenPlaceGuide.MarkerBox(m, root), ShowFrameRule.PointSize);
+                if (m == null || !m.gameObject.activeInHierarchy || m.GivenWay) continue;
+                Add(ChosenPlaceGuide.MarkerBox(m), ShowFrameRule.PointSize);
                 Add(m.LabelCornersWorld(), 0);
             }
             foreach (var p in _layer.Panels)

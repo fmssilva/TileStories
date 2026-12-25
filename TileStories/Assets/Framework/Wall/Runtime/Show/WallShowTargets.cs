@@ -30,7 +30,7 @@ namespace TileStories.Wall
                 if (parent == null || parent.Kind != MarkerKind || marker == null) { error = "an area sits in a place's marker"; return null; }
                 var rect = segment.Rect;
                 return Node(session, ShowTarget.ChildArea(parent.Path, rect), parent.Id, AreaKind, parent.Name,
-                    () => Inside(ChosenPlaceGuide.MarkerBox(marker, session.MarkerSpawnRoot), rect));
+                    () => Inside(ChosenPlaceGuide.MarkerBox(marker), rect));
             }
             if (parent != null) { error = "a wall target holds no " + segment.Prefix + ": (only an area, @x,y,w,h)"; return null; }
             var m = Marker(session, segment.Id);
@@ -46,7 +46,7 @@ namespace TileStories.Wall
             foreach (var p in session.Config?.pois ?? new List<POIData>())
                 if (p != null && p.id == segment.Id) { poi = p; break; }
             return Node(session, ShowTarget.Child("", ShowTarget.Wall, segment.Id), segment.Id, MarkerKind, PlaceText.Name(poi),
-                () => m != null ? ChosenPlaceGuide.MarkerBox(m, session.MarkerSpawnRoot) : null);
+                () => m != null ? ChosenPlaceGuide.MarkerBox(m) : null);
         }
 
         public IReadOnlyList<ShowNode> Children(ShowNode node) => Array.Empty<ShowNode>();

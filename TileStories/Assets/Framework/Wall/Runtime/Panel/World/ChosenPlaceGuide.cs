@@ -1,6 +1,6 @@
 // The chosen place always guided, and the Show frame on wall targets.
 // The card at Half (HalfTop: the sheet's top in the screen UI's points, set by the AppShell's root) guides to the chosen marker; a wall target shown
-// (DC-214, WallShowTargets) gets the kit frame (Helpers Highlight) or the light run toward it (Helpers Toward). Owned by the WorldLayer, ticked once a frame.
+// (DC-214, WallShowTargets) gets the kit frame (Helpers Highlight) or the light run toward it (Helpers Toward). Owned by the WorldLayer, ticked once a frame. MarkerBox: square on the marker's own face (MarkerView.Face).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -55,7 +55,7 @@ namespace TileStories.Wall
             else if (top.HasValue && cam != null)
             {
                 var marker = Chosen();
-                if (marker != null) { corners = MarkerBox(marker, _layer.Session.MarkerSpawnRoot); guiding = marker.PoiId; }
+                if (marker != null) { corners = MarkerBox(marker); guiding = marker.PoiId; }
             }
             Guiding = guiding;
             if (corners == null || cam == null) { Hide(); return; }
@@ -108,9 +108,10 @@ namespace TileStories.Wall
         public const float Room = 1.15f;
         public const float MarkerRing = 1.18f, DiscShare = 0.66f;
 
-        public static Vector3[] MarkerBox(MarkerView m, Transform root)
+        public static Vector3[] MarkerBox(MarkerView m)
         {
-            return WorldShowFrameRule.Square(m.SymbolCentreWorld, root.right, root.up, m.SymbolDiameterWorld * DiscShare * MarkerRing * Room);
+            var face = m.Face;
+            return WorldShowFrameRule.Square(m.SymbolCentreWorld, face.right, face.up, m.SymbolDiameterWorld * DiscShare * MarkerRing * Room);
         }
 
         private bool Ensure()

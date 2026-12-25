@@ -1,6 +1,6 @@
 // A laid piece: dock to spot and back; the visitor handles it.
 // Leaves the dock and flies by WorldFlyRule (trail, printer tilt; spot on screen) or rests where the true angle from the free area's centre leaves it (EdgeGuideRule.Bearing; a corner zone = the corner), clear of the dock, the side rows and the Guide by the chevron's room (off screen, phone chevron at that angle; the person chevron where StandingFlow says), outline + arrow while carried, one overlap snap, then corners + cue + haptic + celebrate (§20); a Float piece rests in its slot of the layer's gallery (WorldLayer.Arrange, WorldArrangeRule: its size, its depth layer, a glide when its slot changes; WorldItem: WidthM from its record's width_cm, Framed from its frame and kind); its bar (TsCommandRows world) under it by CommandRowsWidthRule; Return flies it back to its dock (no dock rect: the dock row, else the nearest edge), still counted by the budget and never touched until gone.
-// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass after its PieceGestures; every decision is a rule's (SnapAidRule, WorldFlyRule, PieceTransformRule). LiftM: 1 cm off the wall plane. A press moved past the slop lifts a snapped piece, a tap opens its bar and its controls (PieceControlsView); snap party Full then Soft; the bar folds after --ts-duration-bar-hold (not under a screen reader), one open at a time, never on another piece (OnAnother: above the piece, else inside it). U-WC2-8g: a Pose (the aids' centre and size, the visitor's twist, tilt and size with magnets), re-snap only near the automatic pose, Reset (double tap, its button) flies it home, Close (✕) flies it to its dock. U-WC2-8h: a Depth on the pose seats it off the wall (Seat; off the wall it stays in the room, never rested at the screen edge: PieceTransformRule.Guided), the move arrows (PieceGizmoView, Along: one axis, z with the depth and near limits), the body cut at the wall and its shadow (PictureQuadContent, the look read from the kit's tokens: Dress), the arrows close on a tap elsewhere or after gizmo_hide_s; WorldPiece.Tick is a profiler marker. U-WC2-8QA: a drag whose ray grazes the wall waits (PieceTransformRule.OnPlane); a re-snap after the first needs the place's magnet too (Resnaps); a turn is never a carry (BeginTurn lets go), so a piece turned back into its magnets re-snaps. U-WC2-8c: Follow (PieceFollow, SnapAidRule.Keep on its spot's share of the free area): the active, untouched snapped piece glides Away to the Guide rest, comes back by the settle flight with a Soft party; Stay, a moved or carried piece never follow; a lowered phone (WorldLayer.Lowered) still lets go, never brings it back, freezes it on the glass, no chevron; a place still in the area leaves by its nearest side (EdgeGuideRule.Nearest), the size eases with the flight, the chevron's room kept between the piece and the area's edge, a find with its place off rests it again; a moved piece is never pulled to the edge; a piece off the free area hides its bar. U-WC2-MARK: the body's draw order is the layer's (StackOf: on the wall while snapped and untouched, else floating), its seen quad (SeenQuad) tucks its place's medallion. U-WC2-DEPTH: floats start WorldDepth.FrontCm off the wall; WallCm (its body's distance from the wall) is the stack's key.
+// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass after its PieceGestures; every decision is a rule's (SnapAidRule, WorldFlyRule, PieceTransformRule). LiftM: 1 cm off the wall plane. A press moved past the slop lifts a snapped piece, a tap opens its bar and its controls (PieceControlsView); snap party Full then Soft; the bar folds after --ts-duration-bar-hold (not under a screen reader), one open at a time, never on another piece (OnAnother: above the piece, else inside it). U-WC2-8g: a Pose (the aids' centre and size, the visitor's twist, tilt and size with magnets), re-snap only near the automatic pose, Reset (double tap, its button) flies it home, Close (✕) flies it to its dock. U-WC2-8h: a Depth on the pose seats it off the wall (Seat; off the wall it stays in the room, never rested at the screen edge: PieceTransformRule.Guided), the move arrows (PieceGizmoView, Along: one axis, z with the depth and near limits), the body cut at the wall and its shadow (PictureQuadContent, the look read from the kit's tokens: Dress), the arrows close on a tap elsewhere or after gizmo_hide_s; WorldPiece.Tick is a profiler marker. U-WC2-8QA: a drag whose ray grazes the wall waits (PieceTransformRule.OnPlane); a re-snap after the first needs the place's magnet too (Resnaps); a turn is never a carry (BeginTurn lets go), so a piece turned back into its magnets re-snaps. U-WC2-8c: Follow (PieceFollow, SnapAidRule.Keep on its spot's share of the free area): the active, untouched snapped piece glides Away to the Guide rest, comes back by the settle flight with a Soft party; Stay, a moved or carried piece never follow; a lowered phone (WorldLayer.Lowered) still lets go, never brings it back, freezes it on the glass, no chevron; a place still in the area leaves by its nearest side (EdgeGuideRule.Nearest), the size eases with the flight, the chevron's room kept between the piece and the area's edge, a find with its place off rests it again; a moved piece is never pulled to the edge; a piece off the free area hides its bar. U-WC2-MARK: the body's draw order is the layer's (StackOf: on the wall while snapped and untouched, else floating), its seen quad (SeenQuad) tucks its place's medallion. U-WC2-DEPTH: floats start WorldDepth.FrontCm off the wall; WallCm (its body's distance from the wall) is the stack's key. U-WORLD-FACES: Wall = the face it stands in front of (its place's marker's, else the face nearest where it was let go, picked again after each carry; a new free piece the face its view ray hits; a free piece let go past a corner moves onto the face under the finger: Reface): every seat, body, drag plane and gizmo axis reads it.
 using System;
 using System.Collections.Generic;
 using Unity.Profiling;
@@ -144,11 +144,10 @@ namespace TileStories.Wall
 
         public event Action<WorldPiece> Snapped;
 
-        internal static WorldPiece Make(PlaceWorldGroup group, WorldLayer layer, WorldItem item, PlacingAids aids, Func<Vector3[]> spot, Rect? origin, FlyKind kind = FlyKind.Switch)
+        internal static WorldPiece Make(PlaceWorldGroup group, WorldLayer layer, WorldItem item, PlacingAids aids, Func<Vector3[]> spot, Rect? origin, FlyKind kind = FlyKind.Switch, Transform face = null)
         {
-            var root = layer.Session.MarkerSpawnRoot;
             var go = new GameObject("World piece " + item.Id);
-            go.transform.SetParent(root, false);
+            go.transform.SetParent(layer.Session.MarkerSpawnRoot, false);
             var piece = go.AddComponent<WorldPiece>();
             piece.Group = group;
             piece._layer = layer;
@@ -157,7 +156,7 @@ namespace TileStories.Wall
             piece._aids0 = aids;
             piece.Verb = WorldMediaRule.Verb(item.World);
             piece._spot = WorldMediaRule.Aided(piece.Verb) ? spot : null;
-            int seenLayer = root.gameObject.layer;
+            int seenLayer = go.transform.parent.gameObject.layer;
             foreach (var m in layer.Session.SpawnedMarkers)
                 if (m != null) { seenLayer = m.gameObject.layer; break; }
             piece._body = new PictureQuadContent(go.transform, seenLayer, item.Picture, item.SizeM);
@@ -176,9 +175,14 @@ namespace TileStories.Wall
             piece._unbudget = layer.Admit(piece.Verb, () => piece.Return(), item.Entry);
             piece.Order = layer.NextOrder();
             var cam = Camera.main;
+            piece._spotFace = face;
             var start = origin ?? new Rect(0, 0, 0, 0);
             piece._home = origin.HasValue || cam == null ? start.center : new Vector2((float)ScreenFrame.Of(cam).W / 2, (float)ScreenFrame.Of(cam).H * 0.75f);
-            piece._centre = cam != null ? piece.Under(cam, piece._home) : root.position;
+            var faces = layer.Session.Faces;
+            piece._wall = face != null || cam == null ? face : faces.Hit(RayAt(cam, piece._home));
+            var wall = piece.Wall;
+            piece._centre = cam != null ? WorldDepth.OnWall(cam.transform.position + cam.transform.forward * LookM, wall.position, wall.forward) : wall.position;
+            if (cam != null) piece._centre = piece.Under(cam, piece._home);
             piece.Floating = piece._spot == null;
             layer.Touch(piece);
             return piece;
@@ -302,7 +306,7 @@ namespace TileStories.Wall
             using var tick = TickMarker.Auto();
             var cam = Camera.main;
             if (cam == null || _layer == null || _layer.Session == null) return;
-            var wall = _layer.Session.MarkerSpawnRoot;
+            var wall = Wall;
             if (!_view.Attached) _view.AttachTo(WorldLayers.Root(_layer, WorldLayerId.WorldScreen));
             if (!_controls.Attached) _controls.AttachTo(WorldLayers.Root(_layer, WorldLayerId.WorldScreen));
             var frame = ScreenFrame.Of(cam);
@@ -440,7 +444,7 @@ namespace TileStories.Wall
                 _glide = false;
                 if (_fromDock && cam != null)
                 {
-                    float seenW = SeenSize(cam, _layer.Session.MarkerSpawnRoot).x / Mathf.Max(1e-4f, _grow);
+                    float seenW = SeenSize(cam, Wall).x / Mathf.Max(1e-4f, _grow);
                     _grow0 = seenW > 1f ? Mathf.Clamp(_origin.Value.width / seenW, 0.05f, 1f) : 1f;
                 }
                 _fromDock = false;
@@ -589,7 +593,7 @@ namespace TileStories.Wall
 
         internal ArrangePiece ArrangeSize(Camera cam, ScreenPoint pt)
         {
-            var wall = _layer.Session.MarkerSpawnRoot;
+            var wall = Wall;
             var at = Under(cam, new Vector2((float)pt.X, (float)pt.Y), Depth) - wall.forward * Depth;
             var size = Bounds(cam, CornersAt(wall, at, Item.SizeM * (_scale * _pose.Scale))).size;
             return new ArrangePiece(Item.Id + "#" + Order, size.x, size.y);
@@ -653,9 +657,29 @@ namespace TileStories.Wall
 
         private void Let()
         {
+            if (Carried && _spotFace == null && _dragRay.HasValue) Reface(_layer.Session.Faces.Hit(_dragRay.Value), _dragRay.Value);
+            _dragRay = null;
             _press = null;
             Carried = false;
         }
+
+        private Ray? _dragRay;
+
+        private void Reface(Transform face, Ray ray)
+        {
+            if (face == null || face == _wall) return;
+            _wall = face;
+            _centre = new Plane(face.forward, face.position).Raycast(ray, out float d) && d > 0f ? ray.GetPoint(d) : WorldDepth.OnWall(_centre, face.position, face.forward);
+            if (_spot == null) _floatAt = _centre;
+            _grab = Vector3.zero;
+            Wake();
+        }
+
+        private Transform _wall, _spotFace;
+
+        private const float LookM = 1.5f;
+
+        public Transform Wall => _wall != null ? _wall : (_wall = _spotFace != null ? _spotFace : _layer.Session.Faces.Near(_centre));
 
         public void OpenBar()
         {
@@ -717,7 +741,8 @@ namespace TileStories.Wall
             }
             if (!Carried) return;
             if (SnapAidRule.Lifts(_travel, 0)) { _moved = true; _goHome = false; }
-            var wall = _layer.Session.MarkerSpawnRoot;
+            var wall = Wall;
+            _dragRay = RayAt(cam, at);
             if (!PieceTransformRule.OnPlane(RayAt(cam, at), wall.forward)) return;
             float depth = SeatDepth;
             var c = (Hits(cam, at, depth, out var under) ? under + _grab : PieceTransformRule.PastPlane(RayAt(cam, at), Seat(wall), wall.forward, wall.right, (float)Limits.NearM) + wall.forward * depth);
@@ -768,7 +793,7 @@ namespace TileStories.Wall
         internal void TurnSize(double span0, double span)
         {
             var cam = Camera.main;
-            var wall = _layer != null && _layer.Session != null ? _layer.Session.MarkerSpawnRoot : null;
+            var wall = _layer != null && _layer.Session != null ? Wall : null;
             double seen = 0;
             if (cam != null && wall != null)
             {
@@ -972,7 +997,7 @@ namespace TileStories.Wall
             _travel = 0f;
             _press = at;
             _gizmoAt = Time.unscaledTimeAsDouble;
-            var wall = _layer.Session.MarkerSpawnRoot;
+            var wall = Wall;
             var ray = RayAt(cam, at);
             _alongPlane = PieceTransformRule.OnPlane(ray, wall.forward);
             (_alongZ, _alongZPt) = (_gizmo.ZScreen, _gizmo.ZPtPerM);
@@ -984,7 +1009,7 @@ namespace TileStories.Wall
         internal void AlongTo(Camera cam, Vector2 at)
         {
             if (_along == GizmoAxis.None || _layer == null) return;
-            var wall = _layer.Session.MarkerSpawnRoot;
+            var wall = Wall;
             _travel = Mathf.Max(_travel, Vector2.Distance(at, _alongAt0));
             _gizmoAt = Time.unscaledTimeAsDouble;
             Wake();
@@ -1053,7 +1078,7 @@ namespace TileStories.Wall
 
         private List<WallPoint> OnWall(IReadOnlyList<Vector3> world, List<WallPoint> into)
         {
-            var wall = _layer.Session.MarkerSpawnRoot;
+            var wall = Wall;
             into.Clear();
             Vector3 right = wall.right.normalized, up = wall.up.normalized;
             for (int i = 0; i < world.Count; i++)
@@ -1068,7 +1093,7 @@ namespace TileStories.Wall
 
         private bool Hits(Camera cam, Vector2 pt, float depth, out Vector3 at)
         {
-            var wall = _layer.Session.MarkerSpawnRoot;
+            var wall = Wall;
             var ray = RayAt(cam, pt);
             var plane = new Plane(wall.forward, wall.position - wall.forward * depth);
             bool hit = plane.Raycast(ray, out float d);

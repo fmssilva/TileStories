@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: 1-10 floats from the wall's card pictures (Pictures: distinct files, alternating shapes), real sizes AtOnceCm (the crowded card CrowdCm over a tall dock), every marker standing in front of the wall moved onto the wall plane (OnTheWall, MarkerCm, reseated; the test room's mid-room markers would stand in front of the gallery; Reset puts them back), one a 3D (Model: its still, no frame), the scroll flow (StaggerS: the snapped piece, then one float each), laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case), Record (5.1's ▶: one record's world data as a float): the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again. U-WC2-MARK: no state hides the wall's markers; they draw under the pieces (WorldStackRule) and the place's own one shows as a tab at its piece's edge. U-WC2-DEPTH: Layers (1.2.8 › World layers ▶, LayerViews: Front, 45°): the place's own snapped + 2 floats, the newest pushed back to PushedCm (PushBack) once they settle, and the reserved rows' placeholders (Reserve, seated through WorldLayers, each over what it must read against: Surface flat under the snapped piece's corner, 3D helpers under the move arrows, Opaque 3D 20 cm off over a float's corner, or where the caller says; U-WORLD-LAYERS-1); prints on the Panorama wall.
+// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: 1-10 floats from the wall's card pictures (Pictures: distinct files, alternating shapes), real sizes AtOnceCm (the crowded card CrowdCm over a tall dock), every marker standing in front of the wall moved onto the wall plane (OnTheWall, MarkerCm, reseated; the test room's mid-room markers would stand in front of the gallery; Reset puts them back), one a 3D (Model: its still, no frame), the scroll flow (StaggerS: the snapped piece, then one float each), laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case), Record (5.1's ▶: one record's world data as a float): the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again. U-WC2-MARK: no state hides the wall's markers; they draw under the pieces (WorldStackRule) and the place's own one shows as a tab at its piece's edge. U-WC2-DEPTH: Layers (1.2.8 › World layers ▶, LayerViews: Front, 45°): the place's own snapped + 2 floats, the newest pushed back to PushedCm (PushBack) once they settle, and the reserved rows' placeholders (Reserve, seated through WorldLayers, each over what it must read against: Surface flat under the snapped piece's corner, 3D helpers under the move arrows, Opaque 3D 20 cm off over a float's corner, or where the caller says; U-WORLD-LAYERS-1); prints on the Panorama wall. Shape: the wall as its own faces, a U (UArmShare, two +90 turns) or Round12 (12 faces 30 degrees apart), in memory only, Reset puts its own back; each helper (Look, Reserve, OnTheWall, At) stands on its place's face (FaceOf), a placeholder only over a drawing within OverFaceCm of that face (U-WORLD-FACES).
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -245,7 +245,7 @@ namespace TileStories.Wall
         {
 #if UNITY_EDITOR
             var cam = Camera.main;
-            var wall = session != null ? session.MarkerSpawnRoot : null;
+            var wall = FaceOf(session, place);
             if (cam == null || wall == null || cam.orthographic || !session.TryGetComponent(out MockLocalizationProvider mock)) return;
             var spot = group.Spot(place, Vector2.one * (float)WorldItem.DefaultWidthM)?.Invoke();
             if (spot == null) return;
@@ -429,11 +429,12 @@ namespace TileStories.Wall
             foreach (var marker in session.SpawnedMarkers)
             {
                 var at = marker != null ? marker.GetComponentInParent<POIAnchor>()?.transform : null;
-                if (at == null || at.parent != root || WorldDepth.Cm(marker.transform.position, root.position, root.forward) <= WorldDepth.MarkerCm + 0.01f) continue;
+                var face = marker != null ? marker.Face : null;
+                if (at == null || at.parent != root || WorldDepth.Cm(marker.transform.position, face.position, face.forward) <= WorldDepth.MarkerCm + 0.01f) continue;
                 if (!_moved.ContainsKey(at)) _moved[at] = at.localPosition;
-                var p = at.localPosition;
-                at.localPosition = new Vector3(p.x, p.y, 0f) + WorldDepth.Off(Vector3.forward, WorldDepth.MarkerCm);
-                marker.StackOn(root);
+                var p = face.InverseTransformPoint(at.position);
+                at.position = face.TransformPoint(new Vector3(p.x, p.y, 0f) + WorldDepth.Off(Vector3.forward, WorldDepth.MarkerCm));
+                marker.StackOn(face);
             }
         }
 
@@ -474,8 +475,9 @@ namespace TileStories.Wall
             var root = session != null ? session.MarkerSpawnRoot : null;
             string place = PlaceOf(session, poiId);
             if (layer == null || root == null || place == null) return;
+            var face = FaceOf(session, place);
             var spot = layer.Place(place).Spot(place, Vector2.one * (float)WorldItem.DefaultWidthM)?.Invoke();
-            var centre = spot != null ? (spot[0] + spot[1] + spot[2] + spot[3]) / 4f - root.up * (float)WorldItem.DefaultWidthM : root.position;
+            var centre = spot != null ? (spot[0] + spot[1] + spot[2] + spot[3]) / 4f - face.up * (float)WorldItem.DefaultWidthM : face.position;
             ThemeController.TryResolverFor(layer.WorldRoot(), out var theme);
             int seen = session.SpawnedMarkers.FirstOrDefault(m => m != null)?.gameObject.layer ?? root.gameObject.layer;
             for (int i = 0; i < Reserved.Length; i++)
@@ -486,8 +488,8 @@ namespace TileStories.Wall
                 go.name = "reserved " + id;
                 go.layer = seen;
                 go.transform.SetParent(root, false);
-                var over = at != null && at.TryGetValue(id, out var given) ? given : Over(id, root) ?? centre + root.right * ((i - 1) * PlaceholderM * 1.5f);
-                go.transform.SetPositionAndRotation(WorldLayers.Place(root, WorldDepth.OnWall(over, root.position, root.forward), cm), root.rotation);
+                var over = at != null && at.TryGetValue(id, out var given) ? given : Over(id, face) ?? centre + face.right * ((i - 1) * PlaceholderM * 1.5f);
+                go.transform.SetPositionAndRotation(WorldLayers.Place(face, WorldDepth.OnWall(over, face.position, face.forward), cm), face.rotation);
                 go.transform.localScale = Vector3.one * PlaceholderM / Mathf.Max(1e-4f, root.lossyScale.x);
                 var r = go.GetComponent<MeshRenderer>();
                 r.sharedMaterial = new Material(Shader.Find(id == WorldLayerId.Opaque3D ? "Universal Render Pipeline/Unlit" : "Sprites/Default"))
@@ -499,11 +501,20 @@ namespace TileStories.Wall
             }
         }
 
+        private static Transform FaceOf(WallSession session, string place)
+        {
+            if (session == null) return null;
+            var m = session.SpawnedMarkers.FirstOrDefault(v => v != null && v.PoiId == place);
+            return m != null ? m.Face : session.Faces.Root;
+        }
+
+        public const float OverFaceCm = 60f;
+
         private static Vector3? Over(WorldLayerId id, Transform wall)
         {
             Renderer Drawn(WorldLayerId layer) => Object.FindObjectsByType<WorldLayerTag>(FindObjectsSortMode.InstanceID)
                 .Where(t => t.Layer == layer && !t.OfRenderer.Under && t.TryGetComponent(out Renderer r) && r.enabled && r.gameObject.activeInHierarchy)
-                .Select(t => t.GetComponent<Renderer>()).FirstOrDefault();
+                .Select(t => t.GetComponent<Renderer>()).FirstOrDefault(r => Mathf.Abs(WorldDepth.Cm(r.bounds.center, wall.position, wall.forward)) < OverFaceCm);
             var target = id switch
             {
                 WorldLayerId.Surface => Drawn(WorldLayerId.LaidPiece),
@@ -684,7 +695,7 @@ namespace TileStories.Wall
 
         private static Vector3? At(WallSession session, double along, double back)
         {
-            var wall = session != null ? session.MarkerSpawnRoot : null;
+            var wall = session != null ? WorldLayer.Of(session)?.Standing.Lead?.Wall ?? session.Faces.Root : null;
             var cam = Camera.main;
             if (wall == null) return null;
             bool facing = cam != null && Vector3.Dot(cam.transform.position - wall.position, wall.forward) < 0;
@@ -699,10 +710,47 @@ namespace TileStories.Wall
             return new Rect((float)(f.W * 0.3), (float)(f.H * 0.72), (float)(f.W * 0.4), (float)(f.H * 0.1));
         }
 
+        public enum WallShape { Own, U, Round12 }
+
+        public const double UArmShare = 0.3;
+
+        public static WallShape Shaped { get; private set; }
+        private static List<WallFace> _ownFaces;
+
+        public static List<WallFace> FacesOf(WallShape shape, double widthCm, double heightCm)
+        {
+            var o = new List<WallFace>();
+            if (shape == WallShape.U)
+            {
+                double arm = widthCm * UArmShare;
+                o.Add(DemoFace("u_left", 0, arm, heightCm, "", 0));
+                o.Add(DemoFace("u_back", arm, widthCm - 2 * arm, heightCm, "u_left", 90));
+                o.Add(DemoFace("u_right", widthCm - arm, arm, heightCm, "u_back", 90));
+            }
+            else if (shape == WallShape.Round12)
+                for (int i = 0; i < 12; i++)
+                    o.Add(DemoFace("round_" + i, widthCm * i / 12, widthCm / 12, heightCm, i == 0 ? "" : "round_" + (i - 1), i == 0 ? 0 : 30));
+            return o;
+        }
+
+        private static WallFace DemoFace(string id, double x0, double w, double h, string joins, float turn) =>
+            new() { id = id, x0_cm = (float)x0, w_cm = (float)w, h_cm = (float)h, joins = joins, turn_deg = turn };
+
+        public static void Shape(WallSession session, WallShape shape)
+        {
+            var plane = session != null ? session.Config?.plane : null;
+            if (plane == null || shape == Shaped) return;
+            if (Shaped == WallShape.Own) _ownFaces = plane.faces;
+            var units = new WallUnits(plane);
+            session.ApplyFaces(shape == WallShape.Own ? _ownFaces : FacesOf(shape, units.WidthCm, units.HeightCm));
+            Shaped = shape;
+        }
+
         public static void Reset(WallSession session)
         {
             var layer = WorldLayer.Of(session);
             if (layer == null) return;
+            Shape(session, WallShape.Own);
             if (OnTapHost.Actions != null) OnTapHost.Of(session).Close(false);
             if (TurnedAway) TurnAway(session, false);
             _facing = null;

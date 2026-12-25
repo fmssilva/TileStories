@@ -1,6 +1,6 @@
 // Where the visitor stands for the piece in hand, applied each frame.
 // One per WorldLayer, ticked with it: the newest laid piece (or its gallery entry) gives the spots' union; the camera's pose and fields of view, the wall's safe spots and Too close
-// go through StandingRule; it draws nothing: the lead piece's aids ask the helpers' owner for the person's run (Helpers Walk; wall.hints; Too close always), the pill goes to the notices' dock (StandingPillView). PoseStandIn: the stage's and tests' visitor. A TooFar arrangement asks the visitor to come closer. The flat wall has no visitor position (§19, U-WC2-8c): no hint, chevron nor pill.
+// go through StandingRule; it draws nothing: the lead piece's aids ask the helpers' owner for the person's run (Helpers Walk; wall.hints; Too close always), the pill goes to the notices' dock (StandingPillView). PoseStandIn: the stage's and tests' visitor. A TooFar arrangement asks the visitor to come closer. The flat wall has no visitor position (§19, U-WC2-8c): no hint, chevron nor pill. U-WORLD-FACES: the lead piece's face (WorldPiece.Wall) is the visitor's frame; each piece's box is measured on its own face (the developed x).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -50,8 +50,8 @@ namespace TileStories.Wall
         {
             var cam = Camera.main;
             var session = _layer.Session;
-            var wall = session != null ? session.MarkerSpawnRoot : null;
-            Lead = Newest();
+            Lead = session != null ? Newest() : null;
+            var wall = Lead != null ? Lead.Wall : null;
             if (cam == null || cam.orthographic || wall == null || Lead == null)
             {
                 Forget();
@@ -59,14 +59,18 @@ namespace TileStories.Wall
             }
             var entry = Entry(Lead);
             float x0 = float.MaxValue, x1 = float.MinValue, y0 = float.MaxValue, y1 = float.MinValue;
-            Vector3 right = wall.right.normalized, up = wall.up.normalized, normal = wall.forward.normalized;
+            Vector3 right = wall.right.normalized, normal = wall.forward.normalized;
             foreach (var p in entry)
-                foreach (var c in p.Spot ?? p.Corners(wall))
+            {
+                var own = p.Wall;
+                Vector3 r = own.right.normalized, up = own.up.normalized;
+                foreach (var c in p.Spot ?? p.Corners(own))
                 {
-                    var d = c - wall.position;
-                    float a = Vector3.Dot(d, right), u = Vector3.Dot(d, up);
+                    var d = c - own.position;
+                    float a = Vector3.Dot(d, r), u = Vector3.Dot(d, up);
                     (x0, x1, y0, y1) = (Mathf.Min(x0, a), Mathf.Max(x1, a), Mathf.Min(y0, u), Mathf.Max(y1, u));
                 }
+            }
             var visitor = PoseStandIn?.Invoke() ?? cam.transform.position;
             var rel = visitor - wall.position;
             Along = Vector3.Dot(rel, right);

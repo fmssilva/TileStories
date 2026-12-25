@@ -55,6 +55,19 @@ namespace TileStories.Tests
         }
 
         [Test]
+        public void Group_TwoCloseMarkersOnTwoFaces_NeverJoin_OnOneFaceTheyDo()
+        {
+            var a = new VisualUnit { poiId = "p1" };
+            var b = new VisualUnit { poiId = "p2" };
+            var c = new VisualUnit { poiId = "p3" };
+            var screen = new Dictionary<string, Vector2> { ["p1"] = new Vector2(0, 0), ["p2"] = new Vector2(3, 4), ["p3"] = new Vector2(4, 3) };
+            var face = new Dictionary<string, string> { ["p1"] = "left", ["p2"] = "back", ["p3"] = "left" };
+            var groups = ClusterGrouping.Group(new List<VisualUnit> { a, b, c }, screen, 10f, u => face[u.poiId]);
+            Assert.AreEqual(2, groups.Count, "a cluster never spans a corner (U-WORLD-FACES Q2)");
+            CollectionAssert.AreEquivalent(new[] { "p1", "p3" }, groups.Find(g => g.Count == 2).ConvertAll(u => u.poiId), "the two on one face join");
+        }
+
+        [Test]
         public void Group_FarMarkers_SeparateGroups()
         {
             var a = new VisualUnit { poiId = "p1" };

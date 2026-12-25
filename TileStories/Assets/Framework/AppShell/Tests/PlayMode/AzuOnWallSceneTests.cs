@@ -111,7 +111,7 @@ namespace TileStories.Tests
         {
             var f = ScreenFrame.Of(Cam);
             var vp = Cam.projectionMatrix * Cam.worldToCameraMatrix;
-            var q = ChosenPlaceGuide.MarkerBox(m, Session.MarkerSpawnRoot)
+            var q = ChosenPlaceGuide.MarkerBox(m)
                 .Select(c => WorldShowFrameRule.Project(c, vp, Cam.pixelWidth, Cam.pixelHeight, f.PtPerPx)).ToList();
             double x0 = q.Min(p => p.X), y0 = q.Min(p => p.Y);
             return new SpotBox(x0, y0, q.Max(p => p.X) - x0, q.Max(p => p.Y) - y0);

@@ -1,6 +1,6 @@
 // The world's depth has one owner: WorldDepth, and the order reads it.
 // Every offset along the wall's normal a runtime file of the wall writes is WorldDepth's, WorldPiece's seat or PieceTransformRule's, or on Allowed with its reason; WorldStackRule sorts by distance from the wall, bands only where depth ties or lies (U-WC2-DEPTH, §20g A).
-// 1.2.8 on the real window: Classes › Marker and Classes › Wall panel › In front of the wall (5 / 10 cm, empty = the level under, one Undo) and the read-only World layers with its ▶ and its columns.
+// The wall frame a world drawer stands in front of is its face (WallFaces, U-WORLD-FACES): no drawer reads the spawn root's axes (forward, right, up, rotation) itself, but the owners and FrameAllowed with its reason. 1.2.8 on the real window: Classes › Marker and Classes › Wall panel › In front of the wall (5 / 10 cm, empty = the level under, one Undo) and the read-only World layers with its ▶ and its columns.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -29,6 +29,35 @@ namespace TileStories.Editor.Tests
         {
             [Root + "/Tracking/MockLocalizationProvider.cs"] = "the Editor's mock camera walks along its own forward, not the wall's",
         };
+        private const string Dev = "Assets/Framework/Wall/Dev";
+        public static readonly string[] FrameScopes =
+        {
+            Root + "/Markers/", Root + "/Panel/", Root + "/Lines/", Root + "/OnTap/", Root + "/Show/", Root + "/Session/", Dev + "/WorldStatesDemo.cs", Dev + "/WallPrintsBackdrop.cs",
+        };
+        private static readonly string[] FrameOwners = { Root + "/Session/WallFaces.cs", Root + "/Rules/World/WorldDepth.cs" };
+        private static readonly Dictionary<string, string> FrameAllowed = new()
+        {
+            [Root + "/Panel/World/AzuWorldView.cs"] = "Azu's size on screen: the root's scale at its origin (PtPerCm), no distance from a face",
+        };
+        private static readonly Regex Taken = new(@"\b(\w+)\s*=(?![=>])[^;]*\bMarkerSpawnRoot\b");
+        private const string Axis = @"\s*\.\s*(?:forward|right|up|rotation)\b";
+        private static readonly Regex Spelled = new(@"(?<![\w.])transform\s*\.\s*forward\b|\bFaces\s*\.\s*Root" + Axis + @"|\bnew\s+WallPanelFrame\s*\([^;]*\bMarkerSpawnRoot\b");
+
+        public static List<string> FrameStrays(string path, string code)
+        {
+            var o = new List<string>();
+            if (!FrameScopes.Any(path.StartsWith) || FrameOwners.Contains(path) || FrameAllowed.ContainsKey(path)) return o;
+            code = Comment.Replace(code, "");
+            foreach (var line in code.Split('\n'))
+                if (Spelled.IsMatch(line)) o.Add(line.Trim());
+            var names = new HashSet<string> { "MarkerSpawnRoot" };
+            foreach (Match m in Taken.Matches(code)) names.Add(m.Groups[1].Value);
+            var read = new Regex(@"\b(?:" + string.Join("|", names.Select(Regex.Escape)) + ")" + Axis);
+            foreach (var line in code.Split('\n'))
+                if (read.IsMatch(line) && !o.Contains(line.Trim())) o.Add(line.Trim());
+            return o;
+        }
+
         private static readonly Regex Normal = new(@"(?<!Vector3)\.forward\s*\*|\*\s*(?!Vector3\.)[\w\.]*\.forward\b");
         private static readonly Regex Comment = new(@"/\*.*?\*/|//[^\n]*", RegexOptions.Singleline);
 
@@ -51,6 +80,35 @@ namespace TileStories.Editor.Tests
                 foreach (var s in Strays(p, File.ReadAllText(p))) errors.Add(p + ": " + s + ": use WorldDepth (Off, OnWall, Cm)");
             }
             Assert.IsEmpty(errors, string.Join("\n", errors));
+        }
+
+        [Test]
+        public void TheWallFrame_IsItsFace_NoDrawerReadsTheSpawnRootsAxes()
+        {
+            var errors = new List<string>();
+            foreach (string dir in new[] { Root, Dev })
+                foreach (string file in Directory.GetFiles(dir, "*.cs", SearchOption.AllDirectories))
+                {
+                    string p = file.Replace('\\', '/');
+                    foreach (var s in FrameStrays(p, File.ReadAllText(p))) errors.Add(p + ": " + s + ": stand on the face (MarkerView.Face, WorldPiece.Wall, WallFaces)");
+                }
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+        }
+
+        [Test]
+        public void APlantedRootFrame_IsRed_TheFaceAndTheParent_AreNot()
+        {
+            string planted = Root + "/Panel/World/Planted.cs";
+            Assert.AreEqual(2, FrameStrays(planted, "var wall = _layer.Session.MarkerSpawnRoot;\nfloat cm = WorldDepth.Cm(p, wall.position, wall.forward);\nq = session.MarkerSpawnRoot.rotation;").Count,
+                "a frame taken from the spawn root, and the root's own axis: red");
+            Assert.AreEqual(0, FrameStrays(planted, "var wall = m.Face;\nfloat cm = WorldDepth.Cm(p, wall.position, wall.forward);\ngo.transform.SetParent(session.MarkerSpawnRoot, false);\nif (Session.MarkerSpawnRoot == null) return;").Count,
+                "the marker's face, parenting and a null check: green");
+            Assert.AreEqual(3, FrameStrays(planted, "var fr = new WallPanelFrame(cam, _session.MarkerSpawnRoot, at, f);\np = c - WorldDepth.Off(transform.forward, 5f);\nn = session.Faces.Root.forward;").Count,
+                "the old spellings: the panel's frame on the root, the drawer's own forward, the faces' root axis: red");
+            Assert.AreEqual(0, FrameStrays(planted, "var look = cam.transform.forward;\nvar fr = new WallPanelFrame(cam, _anchor.Face, at, f);").Count, "a camera's forward, the panel on its anchor's face: green");
+            Assert.AreEqual(1, FrameStrays(Root + "/Session/WallSession.cs", "var wall = MarkerSpawnRoot; q = wall.forward;").Count, "the session is a drawer too");
+            Assert.AreEqual(0, FrameStrays(Root + "/Session/WallFaces.cs", "var root = s.MarkerSpawnRoot; var r = root.rotation;").Count, "the owner");
+            Assert.AreEqual(0, FrameStrays(Root + "/Tracking/WallArSurface.cs", "var root = s.MarkerSpawnRoot; var r = root.rotation;").Count, "outside the world drawers (tracking: the root is its frame)");
         }
 
         [Test]

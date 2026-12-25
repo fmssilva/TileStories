@@ -62,7 +62,7 @@ namespace TileStories.Wall
             string address = WorldMediaRule.Address(PoiId);
             if (outline)
             {
-                _layer.Chosen.Show(address, () => ChosenPlaceGuide.MarkerBox(marker, session.MarkerSpawnRoot));
+                _layer.Chosen.Show(address, () => ChosenPlaceGuide.MarkerBox(marker));
                 _layer.Chosen.Look = TsShowFrame.TargetLook;
                 SpotShown = address;
             }
@@ -192,7 +192,7 @@ namespace TileStories.Wall
             if (item == null || _layer.Session == null) return null;
             string spotId = WorldMediaRule.Spot(item.World);
             var size = item.SizeM;
-            var piece = WorldPiece.Make(this, _layer, item, aids, Spot(spotId, size), origin, kind);
+            var piece = WorldPiece.Make(this, _layer, item, aids, Spot(spotId, size), origin, kind, spotId != null ? Marker(spotId)?.Face : null);
             _pieces.Add(piece);
             if (WorldMediaRule.Aided(piece.Verb) && spotId != null) Enter(PlaceState.Placing);
             Laid?.Invoke(piece);
@@ -205,10 +205,10 @@ namespace TileStories.Wall
             return () =>
             {
                 var m = Marker(placeId);
-                var root = _layer.Session.MarkerSpawnRoot;
-                if (m == null || root == null) return null;
-                Vector3 c = m.SymbolCentreWorld + (m.UndisplacedWorldPosition - m.transform.position), r = root.right.normalized * (sizeM.x / 2f), u = root.up.normalized * (sizeM.y / 2f);
-                c = WorldDepth.OnWall(c, root.position, root.forward);
+                var face = m != null ? m.Face : null;
+                if (face == null) return null;
+                Vector3 c = m.SymbolCentreWorld + (m.UndisplacedWorldPosition - m.transform.position), r = face.right.normalized * (sizeM.x / 2f), u = face.up.normalized * (sizeM.y / 2f);
+                c = WorldDepth.OnWall(c, face.position, face.forward);
                 return new[] { c - r + u, c + r + u, c + r - u, c - r - u };
             };
         }

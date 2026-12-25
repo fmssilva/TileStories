@@ -215,6 +215,24 @@ class WorldLayersTests(unittest.TestCase):
         self.assertEqual([], self.depths(kit_lint.WALL_RT + "/Panel/World/WorldPiece.cs", "class P { void A() { p = c - wall.forward * SeatDepth; } }"))
         self.assertEqual([], self.depths(kit_lint.KIT_UI + "Components/Show/X.cs", "class P { Vector2 A() => mid + normal * Bend; }"))
 
+    def test_19_a_world_drawer_reading_the_spawn_roots_axes_is_red_its_face_is_not(self):
+        scopes, exempt = kit_lint.frame_rules(kit_lint.DEPTH_GUARD.read_text(encoding="utf-8"))
+        drawer = kit_lint.WALL_RT + "/Panel/World/Planted.cs"
+        red = ("class P { void A() { var wall = _layer.Session.MarkerSpawnRoot;\n float cm = WorldDepth.Cm(p, wall.position, wall.forward);\n"
+               " q = session.MarkerSpawnRoot.rotation; } }")
+        self.assertEqual(["MarkerSpawnRoot.rotation", "wall.forward"], sorted(kit_lint.frame_hits(drawer, red, scopes, exempt)))
+        green = ("class P { void A() { var wall = m.Face; float cm = WorldDepth.Cm(p, wall.position, wall.forward);\n"
+                 " go.transform.SetParent(session.MarkerSpawnRoot, false); if (Session.MarkerSpawnRoot == null) return;"
+                 " // var root = session.MarkerSpawnRoot; root.forward\n } }")
+        self.assertEqual({}, kit_lint.frame_hits(drawer, green, scopes, exempt))
+        self.assertEqual({}, kit_lint.frame_hits(kit_lint.WALL_RT + "/Session/WallFaces.cs", red, scopes, exempt), "the owner")
+        self.assertEqual({}, kit_lint.frame_hits(kit_lint.WALL_RT + "/Tracking/WallArSurface.cs", red, scopes, exempt), "outside the drawers")
+        self.assertIn("Assets/Framework/Wall/Dev/WorldStatesDemo.cs", scopes)
+        old = ("class P { void A() { var fr = new WallPanelFrame(cam, _session.MarkerSpawnRoot, at, f);\n p = c - WorldDepth.Off(transform.forward, 5f);\n"
+               " n = session.Faces.Root.forward; var look = cam.transform.forward; } }")
+        self.assertEqual(3, len(kit_lint.frame_hits(drawer, old, scopes, exempt)), "the panel's frame on the root, a drawer's own forward, the faces' root axis")
+        self.assertIn(kit_lint.WALL_RT + "/Session/", scopes)
+
     def test_20_a_saved_order_or_line_renderer_is_red_a_zero_order_is_not(self):
         scene = ("--- !u!1 &10\nGameObject:\n  m_Name: Panel\n--- !u!114 &11\nMonoBehaviour:\n  m_GameObject: {fileID: 10}\n  m_SortingOrder: 3\n"
                  "--- !u!1 &20\nGameObject:\n  m_Name: Lead\n--- !u!120 &21\nLineRenderer:\n  m_GameObject: {fileID: 20}\n  m_SortingLayerID: 0\n  m_SortingOrder: 0\n"

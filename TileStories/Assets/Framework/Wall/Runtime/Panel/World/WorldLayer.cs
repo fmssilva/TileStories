@@ -371,7 +371,8 @@ namespace TileStories.Wall
             foreach (var v in _panels)
                 if (v != null && v.Shown && !v.Docked && !v.Crowded && v.Box.W > 0) obstacles.Add(new ScreenRect(v.Box.X, v.Box.Y, v.Box.W, v.Box.H));
             var key = new System.Text.StringBuilder(f.W > f.H ? "w" : "t").Append(anchor != null ? anchor.Order : 0);
-            var wall = Session != null ? Session.MarkerSpawnRoot : null;
+            var lead = anchor ?? (members.Count > 0 ? members[0] : null);
+            var wall = lead != null ? lead.Wall : null;
             if (Arranged != null && Arranged.TooFar && wall != null) key.Append('~').Append(Math.Round(Mathf.Abs(Vector3.Dot(cam.transform.position - wall.position, wall.forward)) / TooFarStepM));
             foreach (var p in members) key.Append(',').Append(p.Order);
             string set = key.ToString();

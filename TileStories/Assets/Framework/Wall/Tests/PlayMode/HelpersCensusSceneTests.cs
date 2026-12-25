@@ -49,7 +49,7 @@ namespace TileStories.Tests
             WorldStatesDemo.Reset(Session);
             var chosen = WorldLayer.Of(Session).Chosen;
             var marker = Marker(Place);
-            chosen.Show(Place, () => ChosenPlaceGuide.MarkerBox(marker, Session.MarkerSpawnRoot));
+            chosen.Show(Place, () => ChosenPlaceGuide.MarkerBox(marker));
             yield return Until(() => KindsOf<ChosenPlaceGuide>().Length >= 2);
             CollectionAssert.AreEqual(new[] { HelperKind.Toward, HelperKind.Highlight }.OrderBy(k => k), KindsOf<ChosenPlaceGuide>(),
                 "the chosen place: its Show frame and its chevron");

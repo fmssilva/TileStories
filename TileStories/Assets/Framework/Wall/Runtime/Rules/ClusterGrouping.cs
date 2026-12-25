@@ -1,6 +1,6 @@
 // Pure-static cluster geometry (spec §6.1). No MonoBehaviour, no Camera, no
 // scene: screen positions and world positions are passed in by the caller
-// (LODController.ReconcileClusters), so this entire class is Tier-0 testable.
+// (LODController.ReconcileClusters), so this entire class is Tier-0 testable. Group's faceOf (U-WORLD-FACES): two units of different faces never join (a disc across a corner would float inside the U); null = one face.
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,7 +10,7 @@ namespace TileStories.Wall
 {
     public static class ClusterGrouping
     {
-        public static List<List<VisualUnit>> Group(List<VisualUnit> aggregatable, IReadOnlyDictionary<string, Vector2> screenPos, float radiusPx)
+        public static List<List<VisualUnit>> Group(List<VisualUnit> aggregatable, IReadOnlyDictionary<string, Vector2> screenPos, float radiusPx, Func<VisualUnit, object> faceOf = null)
         {
             var groups = new List<List<VisualUnit>>();
             if (aggregatable == null || aggregatable.Count == 0) return groups;
@@ -33,7 +33,7 @@ namespace TileStories.Wall
                 for (int b = a + 1; b < valid.Count; b++)
                 {
                     int ib = valid[b];
-                    if ((pa - screenPos[aggregatable[ib].poiId]).sqrMagnitude <= r2)
+                    if ((pa - screenPos[aggregatable[ib].poiId]).sqrMagnitude <= r2 && (faceOf == null || Equals(faceOf(aggregatable[ia]), faceOf(aggregatable[ib]))))
                         Union(parent, rank, ia, ib);
                 }
             }

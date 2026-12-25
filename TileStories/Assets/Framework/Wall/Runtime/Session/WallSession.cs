@@ -1,6 +1,6 @@
 // Orchestrates a wall session: config, anchors and live marker edits
 // Loads the config, waits for localisation, spawns POI anchors; no position logic (POIPositionResolver decides; a wall-plane place's marker stands MarkerCm in front: UseMarkerCm, from the world container's Marker class).
-// The domains above the wall follow its typed lifecycle events.
+// The domains above the wall follow its typed lifecycle events. Faces (WallFaces) gives each place its face: its spot and turn on it (U-WORLD-FACES); ApplyFaces = a faces edit (3.1.2, the demo's U and round walls) stands every place again.
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -71,6 +71,10 @@ namespace TileStories.Wall
 
 public SpriteKeyLibrary WallIconLibrary => _symbols.Icons;
 public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor : transform;
+
+        private readonly WallFaces _faces = new();
+
+        public WallFaces Faces => _faces.Sync(MarkerSpawnRoot, _config?.plane?.faces);
 
         public SelectFilterSearchSettings SelectFilterSearch => _config?.select_filter_search;
 
@@ -209,8 +213,11 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             ConfigureBillboard(view.gameObject, anchor.Data.hierarchy_level_key);
         }
 
-        public void InitialiseMarkerLook(MarkerView view, POIAnchor anchor, HierarchyStyle? styleOverride) =>
+        public void InitialiseMarkerLook(MarkerView view, POIAnchor anchor, HierarchyStyle? styleOverride)
+        {
             view.Initialise(anchor, _visualSettings, MarkerEffectFlags.None, _effectDefaults, styleOverride);
+            view.StandOn(MarkerSpawnRoot);
+        }
 
         private LODController FindLodController()
         {
@@ -327,7 +334,7 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
                 anchor.Data.editor_rotation_x_deg = source.editor_rotation_x_deg;
                 anchor.Data.editor_rotation_deg = source.editor_rotation_deg;
                 anchor.Data.editor_rotation_z_deg = source.editor_rotation_z_deg;
-                billboard.SetAuthoredLocalRotation(AuthoredRotationOf(source));
+                billboard.SetAuthoredLocalRotation(Faces.Turn(marker.Face) * AuthoredRotationOf(source));
             }
         }
 
@@ -435,6 +442,14 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
 
         public float MarkerCm { get; private set; } = WorldDepth.MarkerCm;
 
+        public void ApplyFaces(List<WallFace> faces)
+        {
+            if (_config == null) return;
+            _config.plane ??= new WallPlaneData();
+            _config.plane.faces = faces ?? new List<WallFace>();
+            if (_didSpawn && ReconcileMarkers(out _)) RebuildRunningMarkers();
+        }
+
         public void UseMarkerCm(float cm)
         {
             if (Mathf.Approximately(cm, MarkerCm)) return;
@@ -460,6 +475,7 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             }
 
             var markers = new List<MarkerView>();
+            var faces = Faces;
             foreach (var poi in _config.pois)
             {
                 if (poi == null) continue;
@@ -470,17 +486,24 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
                     if (go != null) { _spawnedPOIs.Remove(go); DestroyMarker(go); changed = removed = true; }
                     continue;
                 }
-                var localPos = WorldDepth.Lifted(dataPos, _config.plane != null && _config.plane.w > 0f, MarkerCm);
-                if (go == null) { go = SpawnPlace(poi, localPos); changed = true; }
+                var localPos = faces.Lifted(dataPos, _config.plane != null && _config.plane.w > 0f, MarkerCm, out var face);
+                if (go == null) { go = SpawnPlace(poi, localPos, face); changed = true; }
                 else
                 {
                     var anchor = go.GetComponent<POIAnchor>();
                     if (!ReferenceEquals(anchor.Data, poi)) anchor.Initialise(poi);
                     if (go.transform.localPosition != localPos) { go.transform.localPosition = localPos; changed = true; }
+                    var turn = faces.Turn(face) * AuthoredRotationOf(poi);
+                    if (go.transform.localRotation != turn)
+                    {
+                        go.transform.localRotation = turn;
+                        go.GetComponentInChildren<MarkerBillboard>()?.SetAuthoredLocalRotation(turn);
+                        changed = true;
+                    }
                 }
                 var view = go.GetComponentInChildren<MarkerView>();
                 if (view == null) continue;
-                view.StackOn(MarkerSpawnRoot);
+                view.StackOn(face);
                 markers.Add(view);
             }
 
@@ -496,14 +519,14 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
             else DestroyImmediate(go);
         }
 
-        private GameObject SpawnPlace(POIData poi, Vector3 localPos)
+        private GameObject SpawnPlace(POIData poi, Vector3 localPos, Transform face)
         {
             var go = poiAnchorPrefab != null
                 ? Instantiate(poiAnchorPrefab, MarkerSpawnRoot)
                 : CreateAnchorOnlyObject(MarkerSpawnRoot, poi.id);
 
             go.transform.localPosition = localPos;
-            go.transform.localRotation = AuthoredRotationOf(poi);
+            go.transform.localRotation = Faces.Turn(face) * AuthoredRotationOf(poi);
             go.name = poi.id;
 
             var anchor = go.GetComponent<POIAnchor>() ?? go.AddComponent<POIAnchor>();
