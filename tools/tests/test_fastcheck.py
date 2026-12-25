@@ -398,15 +398,15 @@ class RoundCheckRunsTheFastChecks(unittest.TestCase):
             (tools / "kit_lint.py").write_text("import sys\nprint('a.cs:3: a literal')\nprint('kit_lint: 1 problems')\nsys.exit(1)\n", encoding="utf-8")
             (tools / "token_lint.py").write_text("print('token_lint: 0 problems')\n", encoding="utf-8")
             (tools / "kit_catalog.py").write_text("import sys\nsys.exit(0 if sys.argv[1:] == ['--check'] else 1)\n", encoding="utf-8")
-            results = dict(round_check.fast_checks(Path(d), False))
+            results = {r.name: r.why for r in round_check.fast_checks(Path(d), False)}
             self.assertEqual({"kit_lint", "token_lint", "kit_catalog"}, set(results))
             self.assertIsNone(results["kit_catalog"], "kit_catalog runs with --check")
             self.assertIn("a.cs:3: a literal", results["kit_lint"])
             self.assertIsNone(results["token_lint"])
 
     def test_the_real_checks_are_green_at_the_base(self):
-        for name, why in round_check.fast_checks(Path(round_check.ROOT), False):
-            self.assertIsNone(why, name)
+        for r in round_check.fast_checks(Path(round_check.ROOT), False):
+            self.assertIsNone(r.why, r.name)
 
 
 if __name__ == "__main__":

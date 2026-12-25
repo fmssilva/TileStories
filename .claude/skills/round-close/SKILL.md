@@ -8,7 +8,7 @@ description: TileStories worker's final report - 8 short fields, acceptance with
 - English, terse, at most 40 lines. First line exactly `Round: <id>`.
 
 1. **Result:** one line. A failure you caused comes first: visitor impact, then the fix.
-2. **Acceptance:** round_check's lines as printed. Unity skin: + the mockup | Unity sheet paths.
+2. **Acceptance:** round_check's lines as printed (one row per dimension: design, code, editor, data, settings, navigation; the `[s]` times show). Unity skin: + the mockup | Unity sheet paths.
 3. **Runs:** tier, fixtures, time, server «nudge» count.
 4. **Paths:** changed/added/deleted, one per line.
 5. **Decisions taken:** once each + reason; conflicting or missing decision IDs; proposed Editor index changes.

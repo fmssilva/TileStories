@@ -24,5 +24,7 @@ Look: `domains/<d>/_<d>.md` §<n>, §<n>; state of that doc: <maqueta | pronto>
 | 3 | editor | | run: python tools/<x>.py | | open |
 | 4 | data | | n/a: <reason> | | open |
 | 5 | settings | | n/a: <reason> | | open |
+| 6 | navigation | | n/a: <reason> | | open |
 
+One row at least per dimension (design, code, editor, data, settings, navigation): a proof, or `n/a: <reason>`; round_check is red without it.
 Proofs: `img:` · `test:` · `run:` · `file:` · `n/a: reason`. The Architect sets `Stage: build` on the go. Closed round → the file is deleted (git keeps it).

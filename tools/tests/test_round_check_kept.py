@@ -15,7 +15,8 @@ import round_check as rc  # noqa: E402
 
 HEAD = "| # | Dimension | Acceptance | Proof | Expected | State |\n|---|---|---|---|---|---|\n"
 ROWS = HEAD + "| 1 | design | d | file: p.jpg | - | open |\n| 2 | code | c | n/a: nothing changed here | - | open |\n" \
-       "| 3 | editor | e | n/a: nothing changed here | - | open |\n| 4 | data | d | n/a: nothing changed here | - | open |\n"
+       "| 3 | editor | e | n/a: nothing changed here | - | open |\n| 4 | data | d | n/a: nothing changed here | - | open |\n" \
+       "| 5 | settings | s | n/a: nothing changed here | - | open |\n| 6 | navigation | n | n/a: nothing changed here | - | open |\n"
 FILE = "TileStories/Assets/F/A.cs"
 
 

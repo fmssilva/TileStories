@@ -13,10 +13,12 @@ Proof cell, one kind per row:
   run: python tools/x.py args    exit 0 (only python scripts of this repo)
   file: path                     exists
   n/a: reason
+Every round needs a row per dimension: design, code, editor, data, settings, navigation (a proof, or `n/a: <reason>`).
 Every run also runs the fast checks (tools/kit_lint.py, token_lint.py, theme_values.py, kit_catalog.py --check, settings_lint.py: seconds, no Unity)
 and the structure checks (ctx.py --round <id> --verify: context.md fresh, its owners resolve; ctx.py --links --since <Base>
 --round <id>: registry rows, header lines and their limits); `--compile` adds tools/compile.py
-(dotnet build of Unity's .csproj files, ~1 min). A red fast check is a problem of the round, unless none of the round's
+(dotnet build of Unity's .csproj files, ~1 min). These checks and the acceptance proofs run in parallel; the output keeps
+its order and each check line ends with its time `[12.3 s]`. A red fast check is a problem of the round, unless none of the round's
 changed files is one of its inputs and another open round's Paths own changed ones: then it is a note «other round: <id>»
 (comments_check and the links lines: per file).
 Baselines: a file the round changed that tools/kit_lint.baseline or tools/token_lint.baseline still holds (kit_lint: the file's lines;
@@ -26,19 +28,22 @@ plan) or a decision id (MD-123, AT-275): then a note; a reason naming neither is
 State: the script writes `done` or `open: why`. The worker may only write `blocked: why`; it is reported as NOT VERIFIED.
 """
 import argparse
+import collections
+import concurrent.futures
 import fnmatch
 import glob
 import re
 import shlex
 import subprocess
 import sys
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = "TileStories/Assets"
 CODE = (".cs", ".uss", ".uxml")
-DIMENSIONS = ("design", "code", "editor", "data")
+DIMENSIONS = ("design", "code", "editor", "data", "settings", "navigation")
 KINDS = ("img", "test", "run", "file", "n/a")
 TIMEOUT = 600
 
@@ -319,27 +324,41 @@ def touched_rules(paths, root=ROOT):
     return out
 
 
+Result = collections.namedtuple("Result", "name why secs notes", defaults=(0.0, ()))  # a check: problem or None, seconds
+
+
+def parallel(jobs):
+    """Runs the callables at once (each starts subprocesses, so threads suffice); their results in the given order."""
+    if not jobs:
+        return []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(jobs)) as pool:
+        return [f.result() for f in [pool.submit(j) for j in jobs]]
+
+
+def fast_check(root, name):
+    """One Unity-free check of tools/ as a Result; None when its script is not in this root."""
+    script = root / "tools" / f"{name}.py"
+    if not script.is_file():
+        return None
+    start = time.monotonic()
+    try:
+        out = subprocess.run([sys.executable, str(script), *FAST_ARGS.get(name, [])], cwd=root, capture_output=True, text=True,
+                             encoding="utf-8", errors="replace", timeout=TIMEOUT)
+    except subprocess.TimeoutExpired:
+        return Result(name, f"over {TIMEOUT} s", time.monotonic() - start)
+    secs = time.monotonic() - start
+    if not out.returncode:
+        return Result(name, None, secs)
+    lines = [x for x in (out.stdout + out.stderr).splitlines() if x.strip()]
+    red = [x for x in lines if not x.startswith(("  known", "  ", "kit_lint:", "token_lint:", "theme_values:", "compile:", "settings_lint:"))] or lines
+    return Result(name, f"{name} red ({len(red)} lines), first: " + " | ".join(x.strip()[:140] for x in red[:3]), secs)
+
+
 def fast_checks(root, with_compile):
-    """The Unity-free checks of tools/: [(name, problem or None)]; a check whose script is not in this root is not run."""
+    """The Unity-free checks of tools/, run in parallel: [Result] in FAST_CHECKS order; a check whose script is not in this
+    root is not run."""
     names = list(FAST_CHECKS) + (["compile"] if with_compile else [])
-    results = []
-    for name in names:
-        script = root / "tools" / f"{name}.py"
-        if not script.is_file():
-            continue
-        try:
-            out = subprocess.run([sys.executable, str(script), *FAST_ARGS.get(name, [])], cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                                 timeout=TIMEOUT)
-        except subprocess.TimeoutExpired:
-            results.append((name, f"over {TIMEOUT} s"))
-            continue
-        lines = [x for x in (out.stdout + out.stderr).splitlines() if x.strip()]
-        if out.returncode:
-            red = [x for x in lines if not x.startswith(("  known", "  ", "kit_lint:", "token_lint:", "theme_values:", "compile:", "settings_lint:"))] or lines
-            results.append((name, f"{name} red ({len(red)} lines), first: " + " | ".join(x.strip()[:140] for x in red[:3])))
-        else:
-            results.append((name, None))
-    return results
+    return [r for r in parallel([lambda n=n: fast_check(root, n) for n in names]) if r]
 
 
 KEPT = re.compile(r"^Baseline:[ \t]*kept[ \t]+`?([^`\s]+)`?[ \t]+(?:—|–|--?)[ \t]*(\S.{6,})$", re.M)
@@ -432,36 +451,39 @@ def red_lines(text):
 
 
 def structure_checks(root, rid, base, owner=None):
-    """The project-by-levels checks (tools/ctx.py; red when this repo's own ctx.py is missing, skipped in other roots):
+    """The project-by-levels checks (tools/ctx.py; red when this repo's own ctx.py is missing, skipped in other roots), in
+    parallel, as [Result]:
     context = the round's context.md is fresh and every owner it names resolves;
     links   = every folder has its registry row within its limit, no row is stale, the round's pack names only owners
               that exist, every code file added or changed since Base has its header line within its limit.
-    A red line about a file another round in build owns is a note, not this round's red."""
+    A red line about a file another round in build owns is a note (Result.notes), not this round's red."""
     script = root / "tools" / "ctx.py"
     if not script.is_file():
-        return [("structure", "tools/ctx.py is missing")] if root.resolve() == ROOT.resolve() else []
+        return [Result("structure", "tools/ctx.py is missing")] if root.resolve() == ROOT.resolve() else []
     owner = owner or {}
-    results = []
-    for name, args in (("context", ["--round", rid, "--verify"]), ("links", ["--links", "--since", base, "--round", rid])):
+
+    def one(name, args):
+        start = time.monotonic()
         try:
             out = subprocess.run([sys.executable, str(script), *args], cwd=root, capture_output=True, text=True,
                                  encoding="utf-8", errors="replace", timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
-            results.append((name, f"over {TIMEOUT} s"))
-            continue
+            return Result(name, f"over {TIMEOUT} s", time.monotonic() - start)
+        secs = time.monotonic() - start
         if not out.returncode:
-            results.append((name, None))
-            continue
-        red = []
+            return Result(name, None, secs)
+        red, notes = [], []
         for item in red_lines(out.stdout + out.stderr):
             path = item.rsplit(" ", 1)[-1]
             other = next((owner[g] for g in owner if fnmatch.fnmatch(path, g)), None)
             if other:
-                print(f"note         {path} belongs to {other}, not judged here: {item[:120]}")
+                notes.append(f"{path} belongs to {other}, not judged here: {item[:120]}")
             else:
                 red.append(item)
-        results.append((name, f"{name} red ({len(red)}): " + " | ".join(x[:160] for x in red[:3]) if red else None))
-    return results
+        return Result(name, f"{name} red ({len(red)}): " + " | ".join(x[:160] for x in red[:3]) if red else None, secs, notes)
+
+    return parallel([lambda: one("context", ["--round", rid, "--verify"]),
+                     lambda: one("links", ["--links", "--since", base, "--round", rid])])
 
 
 def write_states(path, rows):
@@ -488,6 +510,7 @@ def main(argv=None, root=ROOT):
     ap.add_argument("--no-write", action="store_true")
     ap.add_argument("--compile", action="store_true", help="also dotnet-build Unity's .csproj files (tools/compile.py)")
     a = ap.parse_args(argv)
+    start = time.monotonic()
     path = root / "proj_guides" / "rounds" / f"{a.id}.md"
     if not path.is_file():
         print(f"round_check: no {path.relative_to(root).as_posix()}")
@@ -498,44 +521,54 @@ def main(argv=None, root=ROOT):
         print("round_check: the round file needs `Base: <commit>`")
         return 2
     files = changed(root, base)
-    rows, problems = judge(root, a.id, text, files), []
-    if not rows:
-        problems.append("no acceptance rows")
+    owner = others(root, a.id)
+    own, foreign = split_changes(root, base, globs, owner)
+    with_comments = any(f.endswith(".cs") for f in files) and (root / "tools" / "comments_check.py").is_file()
+
+    def comments():
+        t = time.monotonic()
+        return comment_findings(root, base, foreign), time.monotonic() - t
+
+    rows, (findings, comment_secs), fast, structure = parallel([
+        lambda: judge(root, a.id, text, files), lambda: comments() if with_comments else (None, 0.0),
+        lambda: fast_checks(root, a.compile), lambda: structure_checks(root, a.id, base, owner)])
+    problems = [] if rows else ["no acceptance rows"]
     present = {c[1].lower() for _, c, _ in rows}
     problems += [f"no row for {d} (use n/a: reason)" for d in DIMENSIONS if d not in present]
     if files and not globs:
         problems.append("no `Paths:` line")
     outside = [f for f in files if globs and not f.endswith(".meta") and not any(fnmatch.fnmatch(f, g) for g in globs)]
-    owner = others(root, a.id)
     for f in [f for f in outside if any(fnmatch.fnmatch(f, g) for g in owner)]:
         print(f"note         {f} belongs to {next(owner[g] for g in owner if fnmatch.fnmatch(f, g))}, not judged here")
         outside.remove(f)
     if outside:
         problems.append(f"{len(outside)} changed file(s) outside Paths: " + ", ".join(outside[:5]))
-    own, foreign = split_changes(root, base, globs, owner)
     owed, noted = baseline_debt(root, own, text, a.id)
     for f, why in noted:
         print(f"note         baseline kept: {f} — {why}")
     for f, what in owed:
         problems.append(f"baseline: {f} is touched and still owes {what}: clear its lines, or `Baseline: kept {f} — <reason naming the other round or decision>`")
-    if any(f.endswith(".cs") for f in files) and (root / "tools" / "comments_check.py").is_file():
-        mine, theirs = comment_findings(root, base, foreign)
+    if findings is not None:
+        mine, theirs = findings
         for other, n in sorted(theirs.items()):
             print(f"note         comments_check: {n} stray comment line(s) in files of other round: {other}")
+        print(f"{'OPEN' if mine else 'ok':12} fast check comments_check  [{comment_secs:.1f} s]")
         if mine:
             problems.append(f"comments_check: {len(mine)} stray comment line(s), first: {mine[0][:140]}")
-    for name, why in fast_checks(root, a.compile):
-        ids = other_rounds_cause(name, own, foreign) if why else []
+    for r in fast:
+        ids = other_rounds_cause(r.name, own, foreign) if r.why else []
         if ids:
-            print(f"{'note':12} fast check {name}  <- other round: {', '.join(ids)} ({why[:160]})")
+            print(f"{'note':12} fast check {r.name}  <- other round: {', '.join(ids)} ({r.why[:160]})  [{r.secs:.1f} s]")
             continue
-        print(f"{'ok' if not why else 'OPEN':12} fast check {name}" + (f"  <- {why}" if why else ""))
-        if why:
-            problems.append(why)
-    for name, why in structure_checks(root, a.id, base, owner):
-        print(f"{'ok' if not why else 'OPEN':12} fast check {name}" + (f"  <- {why}" if why else ""))
-        if why:
-            problems.append(why)
+        print(f"{'ok' if not r.why else 'OPEN':12} fast check {r.name}" + (f"  <- {r.why}" if r.why else "") + f"  [{r.secs:.1f} s]")
+        if r.why:
+            problems.append(r.why)
+    for r in structure:
+        for note in r.notes:
+            print(f"note         {note}")
+        print(f"{'ok' if not r.why else 'OPEN':12} fast check {r.name}" + (f"  <- {r.why}" if r.why else "") + f"  [{r.secs:.1f} s]")
+        if r.why:
+            problems.append(r.why)
     for i, c, state in rows:
         tag = "NOT VERIFIED" if state.startswith("blocked") else ("ok" if state == "done" else "OPEN")
         print(f"{tag:12} {c[0]} {c[1]}: {c[2][:70]}" + ("" if state == "done" else f"  <- {state}"))
@@ -545,7 +578,8 @@ def main(argv=None, root=ROOT):
         write_states(path, rows)
     n_open = sum(s.startswith("open") for _, _, s in rows) + len(problems)
     n_blocked = sum(s.startswith("blocked") for _, _, s in rows)
-    print(f"round_check {a.id}: {sum(s == 'done' for _, _, s in rows)} done, {n_open} open, {n_blocked} not verified")
+    print(f"round_check {a.id}: {sum(s == 'done' for _, _, s in rows)} done, {n_open} open, {n_blocked} not verified"
+          f"  [{time.monotonic() - start:.1f} s]")
     return 1 if n_open else 0
 
 
