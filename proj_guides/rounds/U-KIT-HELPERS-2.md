@@ -2,7 +2,7 @@
 Size: M
 Stage: build (go 25 Dez) (written, waiting for the go)
 Base: 847e4e5cd
-Paths: TileStories/Assets/Framework/AppShell/Runtime/AppDesignHost.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Helpers/*; TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Services/Dev/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Wall/Runtime/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/PoiEditor/Editor/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; proj_guides/domains/app-tab/*; proj_guides/domains/world-container/_world-container.md; tools/kit_lint.py; tools/tests/test_kit_lint.py; tools/kit_lint.baseline; TileStories/Assets/Framework/Apps/*/Data/app/helpers.json; tools/token_lint.baseline; TestEvidence/rounds/U-KIT-HELPERS-2/*
+Paths: TileStories/Assets/Framework/PoiEditor/Tests/EditMode/ComponentsEditorNodeTests.cs; TileStories/Assets/Framework/TestKit/EditMode/Guards/KitUseAllowances.cs; TileStories/Assets/Framework/AppShell/Runtime/AppDesignHost.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Helpers/*; TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Services/Dev/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Wall/Runtime/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/PoiEditor/Editor/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; proj_guides/domains/app-tab/*; proj_guides/domains/world-container/_world-container.md; tools/kit_lint.py; tools/tests/test_kit_lint.py; tools/kit_lint.baseline; TileStories/Assets/Framework/Apps/*/Data/app/helpers.json; tools/token_lint.baseline; TestEvidence/rounds/U-KIT-HELPERS-2/*
 Model: Opus, medium
 
 Goal: the world helpers that are still flat become the decided 3D ones, all drawn by the one Helpers owner (`Helpers.Show`, U-KIT-HELPERS-1) and seated through `WorldLayers.Seat`; the world container uses them with no drawing of its own.
@@ -26,16 +26,17 @@ Look: `TestEvidence/rounds/U-KIT-HELPERS/helpers2.html` + `captures2/` + `study2
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | code | H3, H4-D, H6 and Toward drawn by the Helpers owner; no world-container file draws its own arrow/figure/glow | test: HelpersCensusSceneTests | green; planted stray red | open |
-| 2 | code | H6 axis snap: an axis facing the camera turns ~15° to the diagonal; front vivid, back ghost | test: HelpersRuleTests | green | open |
-| 3 | code | H4 chevrons lie on the floor for every direction (left, right, forward, back, diagonals) | test: HelpersRuleTests | green | open |
-| 4 | code | world helpers seat through WorldLayers.Seat; census green, no new baseline lines | test: WorldLayerCensusTests | green | open |
-| 5 | code | motion: Full animates, Calm once, Reduced still | test: HelpersRuleTests | green | open |
-| 6 | editor | 1.2.5 rows + ▶ demo; EDITOR_INDEX + EditorIndex.json in step | test: (name in plan) + render_index --check | green | open |
-| 7 | design | demo page prints, 4 looks, each family beside its helpers2 capture | img: TestEvidence/rounds/U-KIT-HELPERS-2/helpers.jpg | looked at by Architect | open |
-| 8 | design | cost: ms/frame with the demo full, Editor | img: TestEvidence/rounds/U-KIT-HELPERS-2/helpers.jpg | number reported | open |
-| 9 | settings | motion level only | n/a: no new visitor key | — | open |
-| 10 | navigation | none | n/a | — | open |
+| 1 | code | H3, H4-D, H6 and Toward drawn by the Helpers owner; no world-container file draws its own arrow/figure/glow | test: HelpersCensusSceneTests | green; planted stray red | open: no results newer than the code in TestEvidence/rounds/U-KIT-HELPERS-2 |
+| 2 | code | H6 axis snap: an axis facing the camera turns ~15° to the diagonal; front vivid, back ghost | test: HelpersRuleTests | green | open: no results newer than the code in TestEvidence/rounds/U-KIT-HELPERS-2 |
+| 3 | code | H4 chevrons lie on the floor for every direction (left, right, forward, back, diagonals) | test: HelpersRuleTests | green | open: no results newer than the code in TestEvidence/rounds/U-KIT-HELPERS-2 |
+| 4 | code | world helpers seat through WorldLayers.Seat; census green, no new baseline lines | test: WorldLayerCensusTests | green | open: no results newer than the code in TestEvidence/rounds/U-KIT-HELPERS-2 |
+| 5 | code | motion: Full animates, Calm once, Reduced still | test: HelpersRuleTests | green | open: no results newer than the code in TestEvidence/rounds/U-KIT-HELPERS-2 |
+| 6 | editor | 1.2.5 rows + ▶ demo; EDITOR_INDEX + EditorIndex.json in step | test: ComponentsEditorNodeTests | green | open: no results newer than the code in TestEvidence/rounds/U-KIT-HELPERS-2 |
+| 7 | design | demo page prints, 4 looks, each family beside its helpers2 capture | img: TestEvidence/rounds/U-KIT-HELPERS-2/helpers.jpg | looked at by Architect | open: missing TestEvidence/rounds/U-KIT-HELPERS-2/helpers.jpg |
+| 8 | design | cost: ms/frame with the demo full, Editor | img: TestEvidence/rounds/U-KIT-HELPERS-2/helpers.jpg | number reported | open: missing TestEvidence/rounds/U-KIT-HELPERS-2/helpers.jpg |
+| 11 | data | one key app/helpers.json › figure_size (s · m · l, empty = m) | test: ComponentsEditorNodeTests | green | open |
+| 9 | settings | motion level only | n/a: no new visitor key | — | done |
+| 10 | navigation | none | n/a: no route, Back or page change (‹ still closes the gizmo first) | — | open: proof must start with img: / test: / run: / file: / n/a: |
 
 ## Plan (worker, 25 Dez)
 Read: context.md (L0, rules, L1 Wall + PoiEditor, kit card, app-tab rules, L2 Helpers), study2.md + captures2 `h3_light`, `h4_light`, `h6_light`, `_app-tab.md` Helpers row, `_world-container.md` R3/R6/§20g. Owners missing from the pack: none (`HelperMatcap` does not exist yet: it is born here).
@@ -89,3 +90,15 @@ Rec. **A**: a 3D stage in `Wall/Dev` (`WorldStatesDemo.Helpers3D(session, family
 
 ## Go (Architect, 25 Dez)
 Accepted all 5: (1) the figure + its StandingFlow hookup land here; 8i keeps only its demo and scene acceptance (I update the BOARD). (2) one data key `app/helpers.json › figure_size` (S/M/L, default the decided one) with its Editor row. (3) the seat travels with the target (WorldLayers.Seat delegate). (4) the demo is a 3D stage in Wall/Dev on the real camera. (5) tools/kit_lint.py (+ its tests) added to Paths for §21. Build.
+
+## Build notes (worker)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset — the theme's off-prefix names move in U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Services/Editor/Theme/ThemeTableImport.cs — its off-prefix token list moves in U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/LineRule.cs — shared theme names (--ts-danger, --ts-divider…) move in U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Edge/EdgeIndicatorView.cs — its --ts-edge-* names move in U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Helpers/TsHelperArrow.cs — reads the shared gold and shine (--ts-wall-mark, --ts-shine) until U-THEME-RENAME names them
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Helpers/TsHelperFigure.cs — reads the shared gold (--ts-wall-mark) until U-THEME-RENAME names it
+Baseline: kept TileStories/Assets/Framework/Wall/Runtime/Panel/World/WallPanelView.cs — --ts-wall-panel-halo/-line move in U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Wall/Runtime/Panel/World/WorldPiece.cs — --ts-touch-target is renamed in U-KIT-TOUCH-TOKEN
+Baseline: kept TileStories/Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs — its Project( leaves with group.Spot in U-CL-GUIDE-WORLD
+Baseline: kept TileStories/Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs — its demo icons go by function in U-ICONS-DEMO (only the pair demo left here); --ts-guide-star in U-THEME-RENAME
