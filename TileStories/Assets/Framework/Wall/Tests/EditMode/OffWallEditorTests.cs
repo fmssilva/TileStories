@@ -1,5 +1,5 @@
 // 1.2.8 › Off the wall and 2.5: one real pick per row.
-// Ask after (own value in s, one Undo step, Reset; the wall's wins), the ▶ (greyed until Play, then loses / finds the wall), the words read only.
+// Fades after, Ask after, Found notice for (own value in s, one Undo step, Reset; the wall's wins), the ▶ (greyed until Play, then the next state: Start, Lost, Continued, Found), the words read only.
 // Picks ride on the window's TestPick command (Inherit.PickForTest, EditorRowDrawers.PickForTest).
 using System.Collections;
 using System.Linq;
@@ -65,9 +65,9 @@ namespace TileStories.Editor.Tests
             _window.PaintNow();
         }
 
-        private void Type(string value)
+        private void Type(string value, string label = Label)
         {
-            Inherit.PickForTest = l => l == Label ? value : null;
+            Inherit.PickForTest = l => l == label ? value : null;
             _window.Send(new Event { type = EventType.ExecuteCommand, commandName = "TileStoriesTestPick" });
             Inherit.PickForTest = null;
         }
@@ -104,16 +104,38 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0, _played, "greyed: nothing out of Play");
             WorldRows.PlayingForTest = () => true;
             yield return Repaint();
-            Assert.AreEqual(WorldRows.LoseWords, _drawn.First(d => d.id == WorldRows.OffWallRow).value);
+            Assert.AreEqual(WorldRows.PlayOf(WorldStatesDemo.OffWallNext), _drawn.First(d => d.id == WorldRows.OffWallRow).value, "the ▶ names the state it plays next");
             Press(WorldRows.OffWallRow);
             Assert.AreEqual(1, _played, "in Play the ▶ plays the stage, once a press");
 
             var words = _drawn.FirstOrDefault(d => d.id == WorldRows.OffWallWordsRow);
             Assert.AreEqual("passive", words.family, "the words are read only");
-            StringAssert.Contains("We lost the wall.", words.value);
-            StringAssert.Contains("Point at the wall to find it again, or see it all on screen.", words.value);
-            Assert.AreEqual("See it on screen", AppWords.Get("off_wall_screen"));
-            Assert.AreEqual("Continue on the wall", AppWords.Get("off_wall_continue"));
+            StringAssert.Contains("Wall lost", words.value);
+            StringAssert.Contains("Point your phone at the wall to see everything again.", words.value);
+            Assert.AreEqual("Continue on screen", AppWords.Get("off_wall_screen"));
+            Assert.AreEqual("Continue as you are", AppWords.Get("off_wall_continue"));
+            Assert.AreEqual("Point at the wall to see everything again", AppWords.Get("off_wall_point"));
+            Assert.AreEqual("Wall found. AR is working again.", AppWords.Get("ar_found"));
+            Assert.AreEqual("OK", AppWords.Get("ar_found_ok"));
+        }
+
+        [UnityTest]
+        public IEnumerator AppTab_FadesAfter_And_FoundNoticeFor_OwnInSeconds_OneUndoEach_TheRulesReadThem()
+        {
+            yield return Open("app", AppNode, AppPart);
+            var app = Host.Record(WallRegistrations.AppWorld);
+            Assert.AreEqual(1.0, WorldClassResolver.FadeAfterOf(null, app), 1e-9, "the framework's 1 s");
+            Assert.AreEqual(4.0, WorldClassResolver.FoundForOf(null, app), 1e-9, "the framework's 4 s");
+            int undo = _window.UndoStepsLeft;
+            Type("2", "Fades after (s)");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+            Assert.AreEqual(2.0, WorldClassResolver.FadeAfterOf(null, Host.Record(WallRegistrations.AppWorld)), 1e-6);
+            Type("6", "Found notice for (s)");
+            Assert.AreEqual(undo + 2, _window.UndoStepsLeft, "one Undo step");
+            Assert.AreEqual(6.0, WorldClassResolver.FoundForOf(null, Host.Record(WallRegistrations.AppWorld)), 1e-6);
+            var json = JsonUtility.ToJson(Host.Record(WallRegistrations.AppWorld).off_wall);
+            StringAssert.Contains("\"fade_after_s\":2", json);
+            StringAssert.Contains("\"found_s\":6", json);
         }
 
         [UnityTest]
@@ -129,7 +151,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
             Assert.AreEqual(3.0, WorldClassResolver.AskAfterOf(Host.Record(WallRegistrations.World), Host.Record(WallRegistrations.AppWorld)), 1e-6, "the wall wins");
             var json = JsonUtility.ToJson(Host.Record(WallRegistrations.World));
-            StringAssert.Contains("\"off_wall\":{\"ask_after_s\":3", json, "world.json › off_wall.ask_after_s");
+            StringAssert.Contains("\"ask_after_s\":3", json, "world.json › off_wall.ask_after_s");
             Assert.AreEqual(3f, JsonUtility.FromJson<WorldDocument>(json).off_wall.ask_after_s, 1e-6, "round trip");
         }
     }

@@ -1,11 +1,12 @@
-// The wall view: looking away changes nothing; a real loss asks once.
-// Real loss = the localiser no longer knows the wall (Lost or Relocalising) for AskAfterS; the look (Away, Lowered) is never read.
-// The question waits for the Guide's sentence, never closes by itself while lost; the wall found again settles pieces for SettleS. Pure.
+// The wall view: looking away changes nothing; real loss fades, asks, finds.
+// Real loss = the localiser no longer knows the wall (Lost or Relocalising); the look (Away, Lowered) is never read. 0 to FadeAfterS nothing; then the wall's content
+// fades (Faded); at AskAfterS the question, once per place, waiting for the Guide, never closing by itself while lost; found after a fade: Found, shown FoundForS. Pure.
 namespace TileStories.Wall
 {
     public static class WallViewRule
     {
-        public const double AskAfterS = 2, SettleS = 0.3;
+        public const double FadeAfterS = 1, AskAfterS = 2, FoundForS = 4, SettleS = 0.3;
+        private const double Eps = 1e-6;
 
         public static bool IsLoss(ArSessionState s) => s == ArSessionState.Lost || s == ArSessionState.Relocalising;
 
@@ -22,14 +23,17 @@ namespace TileStories.Wall
                 next.LostS = prev.LostS;
                 next.SettledS = prev.SettledS;
                 next.Asking = prev.Asking;
+                next.Faded = prev.Faded;
+                next.FoundS = prev.FoundS;
             }
             else if (IsLoss(inp.Session))
             {
                 next.View = WallView.Lost;
                 next.LostS = prev.View == WallView.Lost ? prev.LostS + dt : dt;
+                next.Faded = prev.View == WallView.Lost && prev.Faded || next.LostS + Eps >= inp.FadeAfterS;
                 string place = inp.Place ?? "";
                 if (prev.Asking != "") next.Asking = prev.Asking;
-                else if (place != "" && !inp.Asked && !inp.GuideSpeaking && next.LostS >= inp.AskAfterS)
+                else if (place != "" && !inp.Asked && !inp.GuideSpeaking && next.LostS + Eps >= inp.AskAfterS)
                 {
                     next.Asking = place;
                     step.Ask = place;
@@ -42,15 +46,34 @@ namespace TileStories.Wall
                 bool settling = (prev.View == WallView.Lost || prev.View == WallView.Settling) && settled < inp.SettleS;
                 next.View = settling ? WallView.Settling : WallView.OnWall;
                 next.SettledS = settling ? settled : 0;
+                next.Faded = settling && prev.Faded;
+                step.Found = prev.View == WallView.Lost && prev.Faded;
+                double found = step.Found ? 0 : prev.FoundS >= 0 ? prev.FoundS + dt : -1;
+                next.FoundS = found >= 0 && found + Eps < inp.FoundForS ? found : -1;
             }
-            step.FloatPieces = next.View != WallView.OnWall;
+            step.Faded = next.Faded;
+            step.FoundShown = next.FoundS >= 0;
             return step;
         }
 
         public static WallViewStatus Answered(WallViewStatus status)
         {
+            var s = Copy(status);
+            s.Asking = "";
+            return s;
+        }
+
+        public static WallViewStatus FoundSeen(WallViewStatus status)
+        {
+            var s = Copy(status);
+            s.FoundS = -1;
+            return s;
+        }
+
+        private static WallViewStatus Copy(WallViewStatus status)
+        {
             status = status ?? new WallViewStatus();
-            return new WallViewStatus { View = status.View, LostS = status.LostS, SettledS = status.SettledS, Asking = "" };
+            return new WallViewStatus { View = status.View, LostS = status.LostS, SettledS = status.SettledS, Asking = status.Asking, Faded = status.Faded, FoundS = status.FoundS };
         }
     }
 }

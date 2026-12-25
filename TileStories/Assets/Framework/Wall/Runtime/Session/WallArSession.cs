@@ -1,17 +1,12 @@
-// The AR session's memory over ArSessionRule and its typed events
+// The AR session's memory over ArSessionRule and its typed events.
+// Plain C#: WallArSessionHost hands it each frame's facts; it keeps the status and raises each change once: StateChanged (one [ArSession] line, study event ar state),
+// ContentChanged, SteadyChanged, Resumed, WalkedOff; StepAway for a wall with no AR session; Restart: a new session from Localising (the demo's Start, U-WC2-8d).
 using System;
 using UnityEngine;
 using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    // Plain C# (testable with new): WallArSessionHost hands it each frame's facts, it keeps the status, asks ArSessionRule and raises
-    // what changed, each once:
-    //   - StateChanged (before, now): one `[ArSession]` log line and one study event `ar state` (what = the state; the first lock's
-    //     line carries ms = the time from the session's start to it);
-    //   - ContentChanged (the markers fade out / back), SteadyChanged (IArWall.IsLocalised, LookAwayRule's Tracking);
-    //   - Resumed (seconds away: WallTime's home after a pause, M4), WalkedOff (once per walk-off: a route or tour stops, M5 / M10).
-    // A wall with no AR session (the flat wall, no tracker) steps StepAway instead: only its Resumed, nothing else changes.
     public sealed class WallArSession
     {
         public const string MetricFeature = "ar", MetricEv = "state";
@@ -19,13 +14,10 @@ namespace TileStories.Wall
         public readonly ArSessionRules Rules = new ArSessionRules();
 
         public ArSessionStatus Status { get; private set; } = new ArSessionStatus();
-        // The last step's answer (null before the first)
         public ArSessionStep Last { get; private set; }
         public bool ContentShown { get; private set; } = true;
         public bool WallSteady { get; private set; }
-        // Seconds since the session started (SessionStarted, else the first step)
         public double RunS { get; private set; }
-        // Seconds from the start to the first lock (null until it)
         public double? LocaliseS { get; private set; }
 
         public event Action<ArSessionState, ArSessionState> StateChanged;
@@ -36,13 +28,19 @@ namespace TileStories.Wall
 
         private double? _awayS;
 
-        // The AR session started now (the camera allowed): the time to the first lock counts from here
         public void Started()
         {
             if (!LocaliseS.HasValue) RunS = 0;
         }
 
-        // One frame
+        public void Restart()
+        {
+            Status = new ArSessionStatus();
+            Last = null;
+            LocaliseS = null;
+            RunS = 0;
+        }
+
         public ArSessionStep Step(ArSessionInput input)
         {
             var before = Status;
@@ -80,7 +78,6 @@ namespace TileStories.Wall
             return step;
         }
 
-        // One frame of a wall with no AR session: the background alone, so the step back to the front raises Resumed
         public void StepAway(bool foreground, double dt)
         {
             var (awayS, resumed) = ArSessionRule.Away(_awayS, foreground, dt);
@@ -88,7 +85,6 @@ namespace TileStories.Wall
             if (resumed.HasValue) Resumed?.Invoke(resumed.Value);
         }
 
-        // The state's word in the study's lines and the dev panel (lower case, as the Lab's stand-ins)
         public static string NameOf(ArSessionState state) => state.ToString().ToLowerInvariant();
     }
 }

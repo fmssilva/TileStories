@@ -106,7 +106,8 @@ namespace TileStories.Wall
             bool hints = HintsOn;
             var was = Shown;
             Shown = _status.Hint == StandingHint.TooClose || hints ? _status.Hint : StandingHint.Ok;
-            if (Shown != StandingHint.Ok) ArrivedAt = double.NaN;
+            bool onWall = _layer.OffWall.View == WallView.OnWall;
+            if (Shown != StandingHint.Ok || !onWall) ArrivedAt = double.NaN;
             else if (was != StandingHint.Ok && _status.Hint == StandingHint.Ok && hints && lead == Lead) ArrivedAt = Time.unscaledTimeAsDouble;
             Pill = _status.Pill == StandingHint.TooClose || hints ? _status.Pill : StandingHint.Ok;
         }

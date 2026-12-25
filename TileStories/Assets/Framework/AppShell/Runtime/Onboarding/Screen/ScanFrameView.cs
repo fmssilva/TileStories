@@ -1,16 +1,17 @@
+// Finding the wall: four breathing corners, then their lock (corners open, LockMs).
+// The Lab's ar-states (L3f/L3g): at the camera's Allow they lock at the session's first lock, never before FindingMs; Hold (the lost wall, U-WC2-8d) breathes
+// until Found, corners only (no veil). Placed between the search and the bar; motion through UiMotion (a reduced motion neither breathes nor opens).
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.AppShell
 {
-    // Finding the wall: four breathing corners, then Wall found's lock.
-    // The Lab's world/ar-states.js arStartSession, arFrameHtml and ar-states.css (round L3f/L3g): at the camera's Allow the session
-    // starts; Finding the wall shows a light shade and four corners in the middle of the screen (between the search and the bar, a wall's
     public sealed class ScanFrameView : VisualElement
     {
         public const string Block = "scan-frame";
-        public const string LockClass = Block + "--lock", OutClass = Block + "--out";
+        public const string LockClass = Block + "--lock", OutClass = Block + "--out", DimClass = Block + "__dim";
         public const long FindingMs = 1800, LockMs = 700;
         public const float TopShare = 0.24f, BottomShare = 0.2f, WidthShare = 0.78f, Aspect = 1.7f, HeightOfWidth = 0.62f;
 
@@ -22,14 +23,19 @@ namespace TileStories.AppShell
         public TsShowFrame Frame => _frame;
         public bool Finding { get; private set; } = true;
         public bool Breathing { get; private set; }
+        public bool Hold { get; private set; }
 
-        public ScanFrameView()
+        public ScanFrameView(bool hold = false)
         {
+            Hold = hold;
             AddToClassList(Block);
             pickingMode = PickingMode.Ignore;
-            var dim = new VisualElement { pickingMode = PickingMode.Ignore };
-            dim.AddToClassList(Block + "__dim");
-            Add(dim);
+            if (!hold)
+            {
+                var dim = new VisualElement { pickingMode = PickingMode.Ignore };
+                dim.AddToClassList(DimClass);
+                Add(dim);
+            }
             _box = new VisualElement { pickingMode = PickingMode.Ignore };
             _box.AddToClassList(Block + "__box");
             _frame.AddToClassList(Block + "__frame");
@@ -42,23 +48,31 @@ namespace TileStories.AppShell
             RegisterCallback<AttachToPanelEvent>(_ =>
             {
                 schedule.Execute(Breathe).StartingIn(TsBackdrop.FirstLegAfterMs);
-                _lock = schedule.Execute(Found).StartingIn(FindingMs);
+                if (!Hold) _lock = schedule.Execute(TryLock).StartingIn(FindingMs).Every(100);
             });
         }
 
-        public static ScanFrameView Play(VisualElement layer)
+        public static ScanFrameView Play(VisualElement layer, bool hold = false)
         {
             if (layer == null) return null;
             layer.Query<ScanFrameView>().ForEach(old => old.RemoveFromHierarchy());
-            var view = new ScanFrameView();
+            var view = new ScanFrameView(hold);
             layer.Add(view);
             return view;
+        }
+
+        private void TryLock()
+        {
+            var wall = AppLaunchHost.Wall;
+            var ar = wall != null ? wall.GetComponent<WallArSessionHost>() : null;
+            if (ar == null || ar.Flat || ar.Session.Status.HadWall) Found();
         }
 
         public void Found()
         {
             if (!Finding) return;
             Finding = false;
+            Hold = false;
             _lock?.Pause();
             bool still = !(MotionRule.LevelOf(UiMotion.LevelAt(this)) == MotionLevel.Follow);
             AddToClassList(LockClass);

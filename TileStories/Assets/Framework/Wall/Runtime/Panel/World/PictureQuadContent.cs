@@ -33,6 +33,19 @@ namespace TileStories.Wall
         public float FrontAlpha { get; private set; } = 1f;
         public float GhostAlpha { get; private set; }
 
+        public float Alpha
+        {
+            get => _alpha;
+            set
+            {
+                _alpha = Mathf.Clamp01(value);
+                _picture.color = White(_alpha);
+                Renderer.enabled = _alpha > 0f;
+                _shadowRenderer.enabled = _alpha > 0f;
+            }
+        }
+        private float _alpha = 1f;
+
         private readonly Mesh _mesh = new() { name = "Laid picture" };
         private readonly Mesh _shadowMesh;
         private readonly Material _picture;

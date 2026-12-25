@@ -1,3 +1,4 @@
+// UI cues: defaults, the Editor's order, the visitor's gates.
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -5,9 +6,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The UI cues: the rule's gates, patterns and defaults, and the service.
-    // The UI cues (App > 1.4; the Lab's phone/feedback.js feedback): UiCueRule's gates, patterns and the Lab's six defaults, and
-    // UiCueService over the null haptics port and an isolated visitor store (its two switches, one moment, the shipped clips).
     [Category("Services")]
     public class UiCueTests
     {
@@ -38,7 +36,7 @@ namespace TileStories.Editor.Tests
         public void TheDefaults_AreTheLabsSixAndTheTwoSnapCues_InTheEditorsOrder_QuietByDefault()
         {
             var s = new UiCueSettings();
-            CollectionAssert.AreEqual(UiCueRule.Ids, s.cues.Select(c => c.id), "tap, select, open, found, collect, wrong, page, snapped, snap_hint");
+            CollectionAssert.AreEqual(UiCueRule.Ids, s.cues.Select(c => c.id), "tap, select, open, found, collect, wrong, page, snapped, snap_hint, wall_found");
             Assert.IsFalse(s.sound, "sounds are off until the author turns them on (quiet by default)");
             Assert.IsTrue(s.haptics, "haptics on");
             Assert.AreEqual("none", UiCueRule.Find(s, UiCueRule.SoftOops).hap, "Soft oops never buzzes");

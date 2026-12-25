@@ -8638,6 +8638,23 @@
          "mark": "new (U-WC2-8g)"
         },
         {
+         "id": "app.design-system.in-the-world.off-wall-fade-after",
+         "name": "Off the wall › Fades after",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.off_wall.fade_after_s",
+         "part": "ap:world",
+         "range": {
+          "min": 0.5,
+          "max": 5,
+          "step": 0.5,
+          "unit": "s"
+         },
+         "help": "How long the wall must be really lost before its content fades: markers, names, lines, regions, Wall Life and the other pieces in the world; the page being read stays and the active piece freezes on the glass. Shorter losses change nothing and bring no «Wall found». Empty: the framework's (1 s).",
+         "block": "U-WC2-8d",
+         "mark": "new (U-WC2-8d)"
+        },
+        {
          "id": "app.design-system.in-the-world.off-wall-ask-after",
          "name": "Off the wall › Ask after",
          "kind": "row",
@@ -8650,9 +8667,26 @@
           "step": 1,
           "unit": "s"
          },
-         "help": "How long the wall must be really lost (the localiser no longer knows where it is: the device lost tracking, or it has not found the wall again) before the question «We lost the wall.» shows, once per place in a visit, for a place with a page or a piece on the wall. Pointing away, a lowered phone or tired arms never count: nothing fades. Empty: the framework's (2 s).",
+         "help": "How long the wall must be really lost (the localiser no longer knows where it is: the device lost tracking, or it has not found the wall again) before the question shows («Wall lost» · «Point your phone at the wall to see everything again.»), once per place in a visit, for a place with a page or a piece in the world. Pointing away, a lowered phone or tired arms never count. Empty: the framework's (2 s).",
          "block": "U-WC2-3",
          "mark": "new (U-WC2-3)"
+        },
+        {
+         "id": "app.design-system.in-the-world.off-wall-found-for",
+         "name": "Off the wall › Found notice for",
+         "kind": "row",
+         "status": "decided",
+         "data": "D.app.world.off_wall.found_s",
+         "part": "ap:world",
+         "range": {
+          "min": 2,
+          "max": 10,
+          "step": 1,
+          "unit": "s"
+         },
+         "help": "How long the green notice «Wall found. AR is working again.» stays (its OK closes it sooner) when the wall is found again after a fade; the scan corners open and the phone buzzes lightly once (Sound and vibration). Start-up never shows it. Empty: the framework's (4 s).",
+         "block": "U-WC2-8d",
+         "mark": "new (U-WC2-8d)"
         },
         {
          "id": "app.design-system.in-the-world.off-wall-what",
@@ -8661,9 +8695,9 @@
          "status": "decided",
          "part": "ap:world",
          "source": "WallViewRule",
-         "help": "Read only: looking away fades nothing and never asks; a real loss puts the place's pieces afloat (the markers stay) and, after Ask after, asks once per place: See it on screen (the same page on the screen, the same path line) or Continue on the wall; Back closes it and stays on the wall. It waits for the guide's sentence and never closes or jumps by itself while the wall is lost. Found again: the pieces float 300 ms (--ts-duration-piece-settle), then settle. The play button loses the wall on the running stage with a laid piece, then finds it (Play first).",
-         "block": "U-WC2-3",
-         "mark": "new (U-WC2-3)"
+         "help": "Read only: looking away fades nothing and never asks. A real loss (Lost or Relocalising mid-visit): nothing for Fades after, then the wall's content fades, the page being read stays and the active piece (or the wall panel) freezes on the glass; after Asks after, once per place, the question: Continue as you are (closes it; the scan corners breathe and a pill says Point at the wall to see everything again) or Continue on screen (the same page on the screen, the same path line, the pieces to the dock); ‹ closes it. It waits for the guide's sentence and never closes or jumps by itself. Found again after a fade: the corners open (700 ms), one light buzz, the green notice with OK for Found notice for; the pieces fly back without a party. Start-up is never a loss: the scan corners and, at 3 s, Use the wall photo · Keep AR on. The play button shows the next state on the running wall: Start, Lost, Continued, Found (Play first).",
+         "block": "U-WC2-8d",
+         "mark": "changed (U-WC2-8d)"
         },
         {
          "id": "app.design-system.in-the-world.off-wall-words",
@@ -8672,9 +8706,9 @@
          "status": "decided",
          "part": "ap:world",
          "source": "Wall.words.json",
-         "help": "Read only: the question's two sentences and its two button words in the scope bar's language (Wall.words.json: off_wall_title, off_wall_line, off_wall_screen, off_wall_continue); a translator changes them with every interface word (8.3).",
-         "block": "U-WC2-3",
-         "mark": "new (U-WC2-3)"
+         "help": "Read only, in the scope bar's language (Wall.words.json): the question's eyebrow and message (off_wall_title, off_wall_line), its two buttons (off_wall_continue, off_wall_screen), the pill after Continue (off_wall_point), the found notice and its button (ar_found, ar_found_ok); a translator changes them with every interface word (8.3).",
+         "block": "U-WC2-8d",
+         "mark": "changed (U-WC2-8d)"
         },
         {
          "id": "app.design-system.in-the-world.fly-switch",
@@ -14269,6 +14303,23 @@
        "mark": "new (U-WC2-8f2)"
       },
       {
+       "id": "global.orientation-lod-zoom-displacement.world.off-wall-fade-after",
+       "name": "Off the wall › Fades after",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.off_wall.fade_after_s",
+       "part": "g:world",
+       "range": {
+        "min": 0.5,
+        "max": 5,
+        "step": 0.5,
+        "unit": "s"
+       },
+       "help": "How long the wall must be really lost before its content fades. Empty: the App tab's (1.2.8) (1 s).",
+       "block": "U-WC2-8d",
+       "mark": "new (U-WC2-8d)"
+      },
+      {
        "id": "global.orientation-lod-zoom-displacement.world.off-wall-ask-after",
        "name": "Off the wall › Ask after",
        "kind": "row",
@@ -14284,6 +14335,23 @@
        "help": "How long the wall must be really lost before the question shows. Empty: the App tab's (1.2.8) (2 s).",
        "block": "U-WC2-3",
        "mark": "new (U-WC2-3)"
+      },
+      {
+       "id": "global.orientation-lod-zoom-displacement.world.off-wall-found-for",
+       "name": "Off the wall › Found notice for",
+       "kind": "row",
+       "status": "decided",
+       "data": "D.wall.world.off_wall.found_s",
+       "part": "g:world",
+       "range": {
+        "min": 2,
+        "max": 10,
+        "step": 1,
+        "unit": "s"
+       },
+       "help": "How long the «Wall found» notice stays. Empty: the App tab's (1.2.8) (4 s).",
+       "block": "U-WC2-8d",
+       "mark": "new (U-WC2-8d)"
       },
       {
        "id": "global.orientation-lod-zoom-displacement.world.fly-switch",
@@ -26916,9 +26984,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1127,
+  "rows": 1131,
   "rowsAddedFromLog": 96,
-  "decided": 1026,
+  "decided": 1030,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,

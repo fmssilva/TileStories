@@ -1,10 +1,10 @@
 # Context: U-WC2-8d (generated: `python tools/ctx.py --round U-WC2-8d`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Wall/Runtime/Panel/World": "31c4afbd5434", "card:code:TileStories/Assets/Framework/Wall/Tests/EditMode": "36991eacbeb0", "card:data:app.world": "d9773eca6517", "card:kit parts": "edbc6ef02d81", "pack": "77e3513fea8e", "proj_guides/domains/world-container/_world-container.md#19": "246757eead19", "proj_guides/domains/world-container/_world-container.md#20": "e27875bc05b9"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Wall/Runtime/Panel/World": "31c4afbd5434", "card:code:TileStories/Assets/Framework/Wall/Tests/EditMode": "ded1996627fa", "card:data:app.world": "7fb75813d341", "card:kit parts": "e9010b5f3ee3", "pack": "34e9faa28fca", "proj_guides/domains/world-container/_world-container.md#19": "be1079ff2403", "proj_guides/domains/world-container/_world-container.md#20": "e27875bc05b9"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/world-container/_world-container.md S19; proj_guides/domains/world-container/_world-container.md S20.
 - Owners named: 8; names that resolve to nothing: 0.
-- Bytes per card: L0 4599, rules 1771, L1 Wall 6473, L1 AppShell 3491, L1 PoiEditor 3706, kit 4045, app-tab rules 11491, code:Framework/Wall/Runtime/Panel/World 546, code:Framework/Wall/Tests/EditMode 348, kit parts 921, data:app.world 1036, kit parts in Paths 2693, test fixtures 2073
+- Bytes per card: L0 4599, rules 1771, L1 Wall 6473, L1 AppShell 3491, L1 PoiEditor 3706, kit 4045, app-tab rules 11491, code:Framework/Wall/Runtime/Panel/World 546, code:Framework/Wall/Tests/EditMode 348, kit parts 930, data:app.world 1039, kit parts in Paths 2699, test fixtures 2073
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -25,7 +25,7 @@
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
 - TestKit (85; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
-- Wall (349; Wall L4) the painted wall in AR: config, session, tracking, markers, selection
+- Wall (350; Wall L4) the painted wall in AR: config, session, tracking, markers, selection
 - WallTime (79; WallTime L5) the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState, the time control, the...
 - Apps/: LivingRoom the only wall with real content; the dev... . Panorama the printed Panorama dev wall (PW1, _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md): three...
 
@@ -97,17 +97,17 @@ the painted wall in AR: config, session, tracking, markers, selection
 - Runtime/WallData/ (7) the wall's data files in memory (`_6.3_M1_Data_Kit` steps 1-2): pure
 - Runtime/WallLife/ (2) Wall Life: the effect director (EffectDirector) and its player over the rules
 - Runtime/Words/ (0) the domain's interface words, written by the words importer
-- Tests/ (142) the wall's tests
-- Tests/EditMode/ (94) EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, the LivingRoom scene wiring
+- Tests/ (143) the wall's tests
+- Tests/EditMode/ (95) EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, the LivingRoom scene wiring
 - Tests/PlayMode/ (48) PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
 
 ## editor nodes it owns (`ed:<number>`)
-- 1.2.8 In the world (31 rows, decided): every piece placed on the wall: the general rules, the classes, guiding to its...
+- 1.2.8 In the world (33 rows, decided): every piece placed on the wall: the general rules, the classes, guiding to its...
 - 2.1 Categories (1 rows, decided): the category table: words, colour, symbol
 - 2.2 Hierarchy Levels (1 rows, decided): what shows at each level of the wall, and the looks each level picks
 - 2.3 Labels and tags (4 rows, decided): the marker label looks and the tag looks
 - 2.4 Markers (8 rows, decided): the marker looks, the condition scale and the marker's time
-- 2.5 In the world (27 rows, decided): what this wall changes of the App tab's In the world (1.2.8): the same...
+- 2.5 In the world (29 rows, decided): what this wall changes of the App tab's In the world (1.2.8): the same...
 - 2.7 On tap (19 rows, decided): what a tap on a place shows: its looks, its buttons, where it stands
 - 3.1 The wall (0 rows, decided): the wall's own: identity and theme, tracking, standing, time, on the wall, questions
 - 3.1.1 Identity and theme (7 rows, decided): name and config, its media, its theme over the app's default, rights, sources, a...
@@ -351,11 +351,11 @@ the scene side: WorldLayer (band, rows, world.json, inert, budget), PlaceWorldGr
 - WorldPiece.cs -- A laid piece: dock to spot and back; the visitor handles it.
 - (17 more: `ctx.py --level L2 code:Framework/Wall/Runtime/Panel/World`)
 
-# L2 code: Framework/Wall/Tests/EditMode/ (94 .cs; TileStories.Editor.Tests)
+# L2 code: Framework/Wall/Tests/EditMode/ (95 .cs; TileStories.Editor.Tests)
 EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, the LivingRoom scene wiring
 
 - WorldOwnerGuardTests.cs -- The world container's guard: no world panel made outside it.
-- (93 more: `ctx.py --level L2 code:Framework/Wall/Tests/EditMode`)
+- (94 more: `ctx.py --level L2 code:Framework/Wall/Tests/EditMode`)
 
 # L2 design: the pack's kit parts (kit.md rows)
 
@@ -365,7 +365,7 @@ EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displaceme
 - demo pages: Icons, Levels, Pages, Templates, V11Page
 - TsNotice: file ``Ui/Components/Messages/TsNotice.cs`` . block .ts-message
 - A system notice or toast: the app speaking about itself.
-- options: Words; Kind; Status; Sub; Icon; Compact; Wide; Stack; Column; Below; Look; Kinds: system, toast; Statuses: info, warn, ok; Looks: disc, edge, tile
+- options: Words; Kind; Status; Sub; Eyebrow; Icon; Compact; Wide; Stack; Column; Below; Look; Kinds: system, toast; Statuses: info, warn, ok; Looks: disc, edge, tile
 - demo pages: Level4, Marks, Pages, V12Page
 - TsShowFrame: file ``Ui/Components/Show/TsShowFrame.cs`` . block .ts-show-frame
 - The App tab's "Show frame": camera corners round what is shown.
@@ -374,28 +374,28 @@ EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displaceme
 
 # L2 data: app.world = `Apps/<Wall>/Data/app/world.json` (record AppWorldDocument; owner Wall; scope App)
 
-- type `AppWorldDocument` (Wall/Runtime/Data/WorldData.cs): fields turn_mode, turn_cap, size_cm, size_min, size_max, size_open_cm, follow, pinch_max, hide, line_cm, lift_cm, guide_squeeze_m, guide_burst_m, IsEmpty, panel, azu, marker, label, line, patch, object3d, IsEmpty, snap_overlap, hold, keep_share, back_share, IsEmpty, ask_after_s, IsEmpty, switch_ms
-- Editor rows on it: 1.1 Premium (`D.app.themes.premium`); 1.1 Playful (`D.app.themes.playful`); 1.1 Theme a visitor starts on (`D.app.theme.theme`); 1.1 Mode a visitor starts on (`D.app.theme.mode`); 1.1 Audience (`D.app.defaultAudience`); 1.1 Depth (`D.app.defaultLength`); 1.1 The audiences (`D.app.audiences`); 1.1 Play first (`D.app.audiences.*.traits.playFirst`); 1.1 Time in plain words (`D.app.audiences.*.traits.plainTime`); 1.1 Distances (`D.app.audiences.*.traits.distance`); 1.1 Rewards (`D.app.audiences.*.traits.rewards`); 1.1 Depth (`D.app.depth`) (+238)
+- type `AppWorldDocument` (Wall/Runtime/Data/WorldData.cs): fields turn_mode, turn_cap, size_cm, size_min, size_max, size_open_cm, follow, pinch_max, hide, line_cm, lift_cm, guide_squeeze_m, guide_burst_m, IsEmpty, panel, azu, marker, label, line, patch, object3d, IsEmpty, snap_overlap, hold, keep_share, back_share, IsEmpty, fade_after_s, ask_after_s, found_s
+- Editor rows on it: 1.1 Premium (`D.app.themes.premium`); 1.1 Playful (`D.app.themes.playful`); 1.1 Theme a visitor starts on (`D.app.theme.theme`); 1.1 Mode a visitor starts on (`D.app.theme.mode`); 1.1 Audience (`D.app.defaultAudience`); 1.1 Depth (`D.app.defaultLength`); 1.1 The audiences (`D.app.audiences`); 1.1 Play first (`D.app.audiences.*.traits.playFirst`); 1.1 Time in plain words (`D.app.audiences.*.traits.plainTime`); 1.1 Distances (`D.app.audiences.*.traits.distance`); 1.1 Rewards (`D.app.audiences.*.traits.rewards`); 1.1 Depth (`D.app.depth`) (+240)
 
-# L2 design: kit parts the Paths files use (84, most used first; reuse them, never copy)
+# L2 design: kit parts the Paths files use (86, most used first; reuse them, never copy)
 
-- TsIcons, TsIconButton, TsTopBar, TsText, TsDivider, TsSurface, TsNavBar, TsIcon, EdgeIndicatorView, TsSheet, TsVolume, TsScreen, TsHalo, TsField, TsTimeline, PathPage, TsChevron, TsPanelBar, SubRowView, TsChoice, TsPanel, TsBackdrop, TsMaskedImage, TsCommandRows (+60 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIcons, TsIconButton, TsText, TsTopBar, TsDivider, TsSurface, TsNavBar, TsIcon, EdgeIndicatorView, TsSheet, TsHalo, TsVolume, TsScreen, TsChevron, TsPanel, TsField, TsTimeline, PathPage, TsPanelBar, SubRowView, TsChoice, TsSegmented, TsCommandRows, TsListRow (+62 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
 - The kit's icons by function: drawing, family, state pair, frames, mood.
 - options: -
-- demo pages: Icons, Level4, Pages
+- demo pages: Icons, Level4, Pages, V12Page
 - TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
 - The Icon button: the kit's disc in a 48 pt target.
 - options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
 - demo pages: Icons, Level4, Levels, Marks, MediaControls
-- TsTopBar: file ``Ui/Components/Page/TsTopBar.cs`` . block .ts-topbar
-- The Top bar (AT-65/136/204/214): every page head's one skeleton.
-- options: -
-- demo pages: Level4, Pages, Templates, V12Page
 - TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
 - A line of words in one type role, on its size token.
 - options: Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ...
 - demo pages: Effects, Helpers, Icons, Level4, Levels
+- TsTopBar: file ``Ui/Components/Page/TsTopBar.cs`` . block .ts-topbar
+- The Top bar (AT-65/136/204/214): every page head's one skeleton.
+- options: -
+- demo pages: Level4, Pages, Templates, V12Page
 - TsDivider: file ``Ui/Components/Lists/TsDivider.cs`` . block .ts-divider
 - The Divider: the kit's one separator, five levels from plain to artistic.
 - options: Form; Down; Fine; FormNames: Base line, Light line, Line with symbol, Tile line, Important line
@@ -425,4 +425,4 @@ EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displaceme
 - MediaB1Options.cs (AppShell/Tests/PlayMode) -- U-MD-B1 option sheets, test-only: (a) item block a1 bare commands + sunk item tier, a2 +; members: Block, PartColour, Fade, Colour, PhotoEffect, ModelEffect, Category, Palette8
 - PanoramaFixture.cs (Wall/Tests/EditMode) -- The Panorama dev wall (proj_guides/_6.5_Panorama_Dev_Wall: wall.json, zones/*.json, places/*.json) and the panel's facts (_6.0 section 9: about; members: Plane, Units, Sections, Faces, Face, Places, PlaceOrder, PacoOutline
 
-- Total 44434 bytes (budget 26271: one section 22000, each more 2500, + the rules block): WARNING over budget by 18163, nothing cut; biggest cards: app-tab rules 11491, L1 Wall 6473, L0 4599
+- Total 44452 bytes (budget 26271: one section 22000, each more 2500, + the rules block): WARNING over budget by 18181, nothing cut; biggest cards: app-tab rules 11491, L1 Wall 6473, L0 4599

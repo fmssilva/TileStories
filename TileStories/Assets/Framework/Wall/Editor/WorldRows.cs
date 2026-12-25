@@ -418,36 +418,42 @@ namespace TileStories.Editor
         [EditorRow(AgainRow)]
         private static void DrawAgain(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, Again());
 
-        public const string AppAskRow = AppPrefix + "off-wall-ask-after", WallAskRow = WallPrefix + "off-wall-ask-after", OffWallRow = AppPrefix + "off-wall-what",
-            OffWallWordsRow = AppPrefix + "off-wall-words";
-        public const string LoseWords = "▶ Lose the wall on the Game view", FindWords = "▶ Find the wall again";
-        public static readonly string[] OffWallKeys = { "off_wall_title", "off_wall_line", "off_wall_screen", "off_wall_continue" };
+        public const string AppFadeRow = AppPrefix + "off-wall-fade-after", WallFadeRow = WallPrefix + "off-wall-fade-after",
+            AppAskRow = AppPrefix + "off-wall-ask-after", WallAskRow = WallPrefix + "off-wall-ask-after",
+            AppFoundRow = AppPrefix + "off-wall-found-for", WallFoundRow = WallPrefix + "off-wall-found-for",
+            OffWallRow = AppPrefix + "off-wall-what", OffWallWordsRow = AppPrefix + "off-wall-words";
+        public static readonly string[] OffWallKeys = { "off_wall_title", "off_wall_line", "off_wall_continue", "off_wall_screen", "off_wall_point", "ar_found", "ar_found_ok" };
 
         internal static Func<bool> OffWallForTest;
 
-        [EditorRow(AppAskRow)] private static void AppAsk(EditorPartContext ctx, EditorIndex.Row row) => Ask(ctx, row, Level.App);
-        [EditorRow(WallAskRow)] private static void WallAsk(EditorPartContext ctx, EditorIndex.Row row) => Ask(ctx, row, Level.Wall);
+        [EditorRow(AppFadeRow)] private static void AppFade(EditorPartContext ctx, EditorIndex.Row row) => OffWallNumber(ctx, row, Level.App, w => w.fade_after_s, (w, v) => w.fade_after_s = v, WallViewRule.FadeAfterS, true);
+        [EditorRow(WallFadeRow)] private static void WallFade(EditorPartContext ctx, EditorIndex.Row row) => OffWallNumber(ctx, row, Level.Wall, w => w.fade_after_s, (w, v) => w.fade_after_s = v, WallViewRule.FadeAfterS, true);
+        [EditorRow(AppAskRow)] private static void AppAsk(EditorPartContext ctx, EditorIndex.Row row) => OffWallNumber(ctx, row, Level.App, w => w.ask_after_s, (w, v) => w.ask_after_s = v, WallViewRule.AskAfterS, false);
+        [EditorRow(WallAskRow)] private static void WallAsk(EditorPartContext ctx, EditorIndex.Row row) => OffWallNumber(ctx, row, Level.Wall, w => w.ask_after_s, (w, v) => w.ask_after_s = v, WallViewRule.AskAfterS, false);
+        [EditorRow(AppFoundRow)] private static void AppFound(EditorPartContext ctx, EditorIndex.Row row) => OffWallNumber(ctx, row, Level.App, w => w.found_s, (w, v) => w.found_s = v, WallViewRule.FoundForS, false);
+        [EditorRow(WallFoundRow)] private static void WallFound(EditorPartContext ctx, EditorIndex.Row row) => OffWallNumber(ctx, row, Level.Wall, w => w.found_s, (w, v) => w.found_s = v, WallViewRule.FoundForS, false);
 
-        private static void Ask(EditorPartContext ctx, EditorIndex.Row row, Level l)
+        private static void OffWallNumber(EditorPartContext ctx, EditorIndex.Row row, Level l, Func<WorldOffWall, float> get, Action<WorldOffWall, float> set, double code, bool head)
         {
-            EditorGUILayout.LabelField("Off the wall", EditorStyles.boldLabel);
+            if (head) EditorGUILayout.LabelField("Off the wall", EditorStyles.boldLabel);
             Doc(ctx, l).off_wall ??= new WorldOffWall();
             App(ctx).off_wall ??= new WorldOffWall();
-            RuleNumber(ctx, row, l, w => (w.off_wall ??= new WorldOffWall()).ask_after_s, (w, v) => (w.off_wall ??= new WorldOffWall()).ask_after_s = v, WallViewRule.AskAfterS, Code);
+            RuleNumber(ctx, row, l, w => get(w.off_wall ??= new WorldOffWall()), (w, v) => set(w.off_wall ??= new WorldOffWall(), v), code, Code);
         }
 
-        public static string OffWall() => "looking away fades nothing · a real loss floats the pieces and asks once per place after Ask after · waits for the guide · never jumps · found again: float "
-            + N(WallViewRule.SettleS * 1000) + " ms, then settle";
+        public static string OffWall() => "looking away fades nothing · a real loss: nothing for Fades after, then the wall's content fades (the page stays, the active piece freezes on the glass) · "
+            + "asks once per place after Asks after · waits for the guide · never jumps · found again after a fade: the corners open, a light buzz, the green notice for Found notice for, the pieces fly back with no party · start-up is never a loss";
+
+        public static string PlayOf(WorldStatesDemo.OffWallStage stage) => "▶ " + stage + " on the Game view";
 
         [EditorRow(OffWallRow)]
         private static void DrawOffWall(EditorPartContext ctx, EditorIndex.Row row)
         {
             bool playing = PlayingForTest?.Invoke() ?? Application.isPlaying;
             var wall = playing && OffWallForTest == null ? UnityEngine.Object.FindFirstObjectByType<WallSession>() : null;
-            bool lost = WorldStatesDemo.OffWallLost(wall);
             bool go;
             using (new EditorGUI.DisabledScope(!playing))
-                go = EditorRowDrawers.Press(row, !playing ? PlayFirst : lost ? FindWords : LoseWords);
+                go = EditorRowDrawers.Press(row, !playing ? PlayFirst : PlayOf(WorldStatesDemo.OffWallNext));
             if (go && playing)
             {
                 if (OffWallForTest != null) OffWallForTest();
@@ -462,9 +468,13 @@ namespace TileStories.Editor
         [EditorRow(OffWallWordsRow)]
         private static void DrawOffWallWords(EditorPartContext ctx, EditorIndex.Row row)
         {
-            EditorRowDrawers.Passive(row, Words(OffWallKeys[0]) + " " + Words(OffWallKeys[1]));
+            EditorRowDrawers.Passive(row, Words(OffWallKeys[0]) + " · " + Words(OffWallKeys[1]));
             using (new EditorGUI.IndentLevelScope())
+            {
                 POIEditorToolWindow.DrawReadOnlyField("Buttons", Words(OffWallKeys[2]) + " · " + Words(OffWallKeys[3]));
+                POIEditorToolWindow.DrawReadOnlyField("After Continue", Words(OffWallKeys[4]));
+                POIEditorToolWindow.DrawReadOnlyField("Found", Words(OffWallKeys[5]) + " · " + Words(OffWallKeys[6]));
+            }
         }
 
         public static readonly string[] FlyKeys = { "fly-switch", "fly-item", "fly-print" };

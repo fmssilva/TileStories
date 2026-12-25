@@ -548,7 +548,6 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardHost.cs: ThemeController.Motio
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: ReduceMotion x3 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-1
 Assets/Framework/Card/Runtime/Sheet/Screen/SectionSheets.cs: ReduceMotion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-1
 Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs: _reduceMotion x5 (motion read) | why: finding 3: the card's flag reaches Media via PoiCardHost → AppMediaHost → UiMotion.Of: U-CL-CARD-1
-Assets/Framework/Wall/Runtime/WallLife/EffectDirector.cs: ThemeController.ReduceCut x1 (motion read) | why: not in U-KIT-AUDIT2: the wall's effects read ReduceCut → UiMotion.Of: U-GLOBALS-S
 
 ## 13 hand scroll · scroll by hand outside TsScroll / PathPage (U-KIT-GUARD2 snapshot); a reason a line
 Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: scrollOffset= x1 (hand scroll) | why: finding 5: the plain ScrollView's offset by hand → TsScroll: U-CL-CARD-1

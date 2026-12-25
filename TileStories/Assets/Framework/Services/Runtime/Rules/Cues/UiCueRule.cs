@@ -1,10 +1,11 @@
+// What one UI cue plays now: its sound and haptic, each gated.
+// The cue ids in the Editor's order (Ids, About), the haptic names and strengths, a cue's pattern; Decide gates the author's cue by the visitor's sound and vibration.
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace TileStories.Services
 {
-    // What one UI cue plays now: its sound and haptic, each gated.
     public static class UiCueRule
     {
         public const string Tap = "tap";
@@ -16,12 +17,13 @@ namespace TileStories.Services
         public const string PageTurn = "page";
         public const string Snapped = "snapped";
         public const string SnapHint = "snap_hint";
+        public const string WallFound = "wall_found";
         public const string NoSound = "none";
         public const int SliderSteps = 10;
 
         public static int SliderStep(float value) => (int)Math.Floor(Math.Max(0f, Math.Min(1f, value)) * SliderSteps + 1e-4f);
 
-        public static readonly IReadOnlyList<string> Ids = new[] { Tap, Select, Open, Found, Reward, SoftOops, PageTurn, Snapped, SnapHint };
+        public static readonly IReadOnlyList<string> Ids = new[] { Tap, Select, Open, Found, Reward, SoftOops, PageTurn, Snapped, SnapHint, WallFound };
 
         public static readonly IReadOnlyDictionary<string, (string Name, string PlayedBy)> About = new Dictionary<string, (string, string)>
         {
@@ -34,6 +36,7 @@ namespace TileStories.Services
             [PageTurn] = ("Page turn", "an entry page, a card page"),
             [Snapped] = ("Snapped", "a piece snaps into its place on the wall"),
             [SnapHint] = ("Snap hint", "the guide's hint while placing a piece"),
+            [WallFound] = ("Wall found", "the wall found again after a real loss"),
         };
 
         public static readonly IReadOnlyList<(string Key, string Name)> HapticNames = new[]

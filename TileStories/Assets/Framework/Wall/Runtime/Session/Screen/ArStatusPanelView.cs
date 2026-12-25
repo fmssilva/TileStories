@@ -1,4 +1,5 @@
-// Out of the AR button: notice, mark, question or status panel.
+// Out of the AR button: notice, mark, question, found or status panel.
+// The question (U-WC2-8d): eyebrow, the action as its message, Continue as you are then Continue on screen, stacked soft; Found: Status ok with OK, no close.
 using System;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -23,8 +24,10 @@ namespace TileStories.Wall
         public void ShowNotice(ArNotice n, bool pick)
         {
             Clear();
-            Notice = new TsNotice(AppWords.Get(n.Title), "system", n.Warn ? "warn" : "info") { name = "ar-notice", Icon = n.Icon, Compact = n.Form == ArStatusRule.Mark };
+            Notice = new TsNotice(AppWords.Get(n.Title), "system", n.Ok ? "ok" : n.Warn ? "warn" : "info") { name = "ar-notice", Icon = n.Icon, Compact = n.Form == ArStatusRule.Mark };
+            if (n.Eyebrow != "") Notice.Eyebrow = AppWords.Get(n.Eyebrow);
             if (n.Line != "") Notice.Sub = AppWords.Get(n.Line);
+            if (n.Action == ArStatusRule.ActOk) Act(Notice.AddAction(AppWords.Get("ar_found_ok"), null), ArStatusRule.ActOk);
             if (n.Action == ArStatusRule.ActCamera) Act(Notice.AddAction(AppWords.Get("ar_nocam_on"), null), ArStatusRule.ActCamera);
             if (n.Action == ArStatusRule.ActLive) Act(Notice.AddAction(AppWords.Get("ar_back_on"), null), ArStatusRule.ActLive);
             if (pick)
@@ -34,11 +37,11 @@ namespace TileStories.Wall
             }
             if (n.Ask)
             {
-                Notice.Column = true;
+                Act(Notice.AddAction(AppWords.Get("off_wall_continue"), null), ArStatusRule.ActContinue).Icon = TsIcons.Check;
                 Act(Notice.AddAction(AppWords.Get("off_wall_screen"), null), ArStatusRule.ActScreen).Icon = TsIcons.ToScreen;
-                Act(Notice.AddAction(AppWords.Get("off_wall_continue"), null, "main"), ArStatusRule.ActContinue).Icon = TsIcons.Ar;
+                Notice.Column = true;
             }
-            else if (n.Form == ArStatusRule.Notice) Notice.Add(Close());
+            else if (n.Form == ArStatusRule.Notice && !n.Ok) Notice.Add(Close());
             Root.Add(Notice);
         }
 

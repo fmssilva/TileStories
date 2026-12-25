@@ -1,5 +1,5 @@
 // A place's state decides what each of its children shows.
-// A place's state decides what each of its children shows (_world-container.md §12; §20: a lost wall fades nothing). Kept = stays as the state before left it; Inert = the wall's taps do nothing (WorldLayer.Hold).
+// A place's state decides what each of its children shows (_world-container.md §12; §19 R7: a lost wall keeps the page, freezes the active piece, fades the rest). Kept = stays as the state before left it; Inert = the wall's taps do nothing (WorldLayer.Hold).
 // Pure: PlaceWorldGroup applies it, the Editor's 1.2.8 › Place states reads it.
 using System;
 using System.Collections.Generic;
@@ -7,7 +7,7 @@ using TileStories.Services;
 
 namespace TileStories.Wall
 {
-    public enum PlaceSeen { None, Shown, Chosen, Kept, Hidden, Inert, GiveWay, Dimmed, Leaves, Dock, Item, Arriving, Overlay, Float, Outline, Home, Beside, BesidePiece, LooksAtSpot }
+    public enum PlaceSeen { None, Shown, Chosen, Kept, Hidden, Inert, GiveWay, Dimmed, Leaves, Dock, Item, Arriving, Overlay, Frozen, Outline, Home, Beside, BesidePiece, LooksAtSpot }
 
     public readonly struct PlaceView
     {
@@ -32,7 +32,7 @@ namespace TileStories.Wall
             PlaceState.Inside => new PlaceView(PlaceSeen.Chosen, PlaceSeen.Shown, PlaceSeen.Leaves, PlaceSeen.Shown, PlaceSeen.Item, PlaceSeen.BesidePiece, PlaceSeen.Dimmed, false),
             PlaceState.Placing => new PlaceView(PlaceSeen.Shown, PlaceSeen.Outline, PlaceSeen.None, PlaceSeen.Dock, PlaceSeen.Arriving, PlaceSeen.LooksAtSpot, PlaceSeen.Inert, true),
             PlaceState.WallAnimating => new PlaceView(PlaceSeen.Hidden, PlaceSeen.None, PlaceSeen.None, PlaceSeen.Dock, PlaceSeen.Overlay, PlaceSeen.None, PlaceSeen.Hidden, false),
-            PlaceState.Lost => new PlaceView(PlaceSeen.Kept, PlaceSeen.Kept, PlaceSeen.Kept, PlaceSeen.Dock, PlaceSeen.Float, PlaceSeen.None, PlaceSeen.Kept, false),
+            PlaceState.Lost => new PlaceView(PlaceSeen.Kept, PlaceSeen.None, PlaceSeen.Frozen, PlaceSeen.Frozen, PlaceSeen.Frozen, PlaceSeen.None, PlaceSeen.Kept, false),
             PlaceState.Handling => new PlaceView(PlaceSeen.Inert, PlaceSeen.Kept, PlaceSeen.Kept, PlaceSeen.Kept, PlaceSeen.Kept, PlaceSeen.Kept, PlaceSeen.Inert, true),
             _ => new PlaceView(PlaceSeen.Shown, PlaceSeen.None, PlaceSeen.None, PlaceSeen.None, PlaceSeen.None, PlaceSeen.Home, PlaceSeen.Shown, false),
         };
@@ -60,7 +60,7 @@ namespace TileStories.Wall
             PlaceSeen.LooksAtSpot => "looks at the spot",
             PlaceSeen.Outline => "spot outline",
             PlaceSeen.Arriving => "arriving",
-            PlaceSeen.Float => "float until found",
+            PlaceSeen.Frozen => "the active one frozen on the glass, the rest fade",
             _ => s.ToString().ToLowerInvariant(),
         };
     }

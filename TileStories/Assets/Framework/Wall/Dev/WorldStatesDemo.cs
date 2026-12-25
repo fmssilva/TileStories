@@ -610,28 +610,66 @@ namespace TileStories.Wall
             "On 1 November 1755 the earthquake and the fire took it.",
         };
 
+        public enum OffWallStage { Start, Lost, Continued, Found }
+
+        public static OffWallStage OffWallShown { get; private set; } = OffWallStage.Found;
+
+        public static OffWallStage OffWallNext => OffWallShown == OffWallStage.Found ? OffWallStage.Start : OffWallShown + 1;
+
         public static bool OffWallLost(WallSession session) =>
             session != null && session.TryGetComponent(out WallArSessionHost ar) && ar.DeviceStandIn == DeviceTracking.None;
 
-        public static bool OffWall(WallSession session, string poiId = null)
+        public static bool OffWall(WallSession session, string poiId = null) => OffWall(session, OffWallNext, poiId);
+
+        public static bool OffWall(WallSession session, OffWallStage stage, string poiId = null)
         {
             var layer = WorldLayer.Of(session);
             if (layer == null) return false;
             var ar = WallArSessionHost.Of(session);
-            if (OffWallLost(session))
+            var mock = session.GetComponent<MockLocalizationProvider>();
+            OffWallShown = stage;
+            switch (stage)
             {
-                ar.DeviceStandIn = null;
-                if (session.TryGetComponent(out MockLocalizationProvider mock)) mock.Lock();
-                return false;
+                case OffWallStage.Start:
+                    Reset(session);
+                    layer.OffWall.Forget();
+                    ar.Session.Restart();
+                    ar.DeviceStandIn = DeviceTracking.None;
+                    return true;
+                case OffWallStage.Lost:
+                    ar.DeviceStandIn = null;
+                    if (mock != null) mock.Lock();
+                    if (!layer.Places.Any(g => g.Pieces.Any(p => p != null)))
+                    {
+                        string place = PlaceOf(session, poiId);
+                        if (place == null) return false;
+                        Lay(session, layer.Place(place), place, false);
+                    }
+                    StandWell(session);
+                    layer.StartCoroutine(LoseSoon(ar));
+                    return true;
+                case OffWallStage.Continued:
+                    if (layer.OffWall.Asking == "") return false;
+                    layer.OffWall.Answer(OffWallAnswer.Continue);
+                    return true;
+                default:
+                    ar.DeviceStandIn = null;
+                    if (mock != null) mock.Lock();
+                    return true;
             }
-            if (!layer.Places.Any(g => g.Pieces.Any(p => p != null)))
-            {
-                string place = PlaceOf(session, poiId);
-                if (place == null) return false;
-                Lay(session, layer.Place(place), place, false);
-            }
-            ar.DeviceStandIn = DeviceTracking.None;
-            return true;
+        }
+
+        public static void StandWell(WallSession session)
+        {
+            var flow = WorldLayer.Of(session)?.Standing;
+            if (flow != null) flow.PoseStandIn = () => Visitor(session, flow, StandingHint.Ok);
+        }
+
+        private static System.Collections.IEnumerator LoseSoon(WallArSessionHost ar)
+        {
+            while (ar != null && ar.State != ArSessionState.Tracking && ar.State != ArSessionState.Limited) yield return null;
+            yield return null;
+            if (ar != null) ar.DeviceStandIn = DeviceTracking.None;
         }
 
         public const string GalleryEntry = "demo:gallery";

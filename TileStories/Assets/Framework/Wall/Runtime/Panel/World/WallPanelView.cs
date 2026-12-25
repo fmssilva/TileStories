@@ -223,6 +223,17 @@ namespace TileStories.Wall
             }
         }
 
+        public bool Frozen => _glass.HasValue;
+
+        private (Vector3 at, Quaternion turn)? _glass;
+
+        internal void Freeze(bool on)
+        {
+            var cam = Camera.main;
+            if (on == Frozen || on && cam == null) return;
+            _glass = on ? (cam.transform.InverseTransformPoint(transform.position), Quaternion.Inverse(cam.transform.rotation) * transform.rotation) : null;
+        }
+
         public void SetHeld(bool held)
         {
             if (Held == held) return;
@@ -312,6 +323,13 @@ namespace TileStories.Wall
         {
             var cam = Camera.main;
             if (cam == null || _anchor == null) return;
+            if (_glass.HasValue)
+            {
+                transform.SetPositionAndRotation(cam.transform.TransformPoint(_glass.Value.at), cam.transform.rotation * _glass.Value.turn);
+                Line?.Hide();
+                Stack();
+                return;
+            }
             Resolve();
             _frame = ScreenFrame.Of(cam);
             var fr = new WallPanelFrame(cam, _anchor.Face, _anchor.transform.position, _frame);

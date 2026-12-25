@@ -1,5 +1,5 @@
 // World class, snap, lost wall wait, flights, fill, handling, arrange, by level.
-// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; MarkerCmOf (a marker in front of a flat wall): wall > app > WorldDepth.MarkerCm; PanelCmOf (the wall panel): wall > app > WorldDepth.PanelCm; SnapOverlapOf, HoldOf, KeepOf, AskAfterOf, FillOf, HandlingOf, ArrangeOf: wall > app > code; FlyOf: wall > app > the theme's token.
+// Its cell > the wall's world.json > the App tab's app/world.json > WorldClasses; MarkerCmOf (a marker in front of a flat wall): wall > app > WorldDepth.MarkerCm; PanelCmOf (the wall panel): wall > app > WorldDepth.PanelCm; SnapOverlapOf, HoldOf, KeepOf, AskAfterOf, FadeAfterOf, FoundForOf, FillOf, HandlingOf, ArrangeOf: wall > app > code; FlyOf: wall > app > the theme's token.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -122,10 +122,16 @@ namespace TileStories.Wall
             return v.HasValue && v.Value > 0 ? v.Value / 1000.0 : WorldFlyRule.Seconds(kind);
         }
 
-        public static double AskAfterOf(WorldDocument wall, WorldDocument app = null)
+        public static double AskAfterOf(WorldDocument wall, WorldDocument app = null) => OffWallOf(wall, app, w => w.ask_after_s, WallViewRule.AskAfterS);
+
+        public static double FadeAfterOf(WorldDocument wall, WorldDocument app = null) => OffWallOf(wall, app, w => w.fade_after_s, WallViewRule.FadeAfterS);
+
+        public static double FoundForOf(WorldDocument wall, WorldDocument app = null) => OffWallOf(wall, app, w => w.found_s, WallViewRule.FoundForS);
+
+        private static double OffWallOf(WorldDocument wall, WorldDocument app, Func<WorldOffWall, float> cell, double code)
         {
-            double? v = Rule(wall, app, w => w.off_wall?.ask_after_s ?? WorldCell.Empty);
-            return v.HasValue && v.Value > 0 ? v.Value : WallViewRule.AskAfterS;
+            double? v = Rule(wall, app, w => w.off_wall != null ? cell(w.off_wall) : WorldCell.Empty);
+            return v.HasValue && v.Value > 0 ? v.Value : code;
         }
 
         public static double FillOf(WorldDocument wall, WorldDocument app = null)

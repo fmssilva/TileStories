@@ -168,7 +168,7 @@
 
 .ts-ibtn--in-head.ts-ibtn--over-media > .ts-ibtn__disc > .ts-icon { color: var(--ts-on-scrim); }
 
-.ts-btn--tone-system.ts-btn--text > .ts-btn__words, .ts-style-balloons .ts-btn--tone-system.ts-btn--text > .ts-btn__words { color: var(--ts-system-ink); }
+.ts-btn--tone-system.ts-btn--text > .ts-btn__words, .ts-style-balloons .ts-btn--tone-system.ts-btn--text > .ts-btn__words { color: var(--ts-ink); }
 .ts-style-balloons .ts-btn--tone-system.ts-btn--text > .ts-frame { display: none; }
 .ts-btn--tone-system.ts-btn--main { background-color: var(--ts-notice-main-face); border-color: var(--ts-notice-main-face); }
 .ts-btn--tone-system.ts-btn--main > .ts-btn__words { color: var(--ts-notice-main-ink); }

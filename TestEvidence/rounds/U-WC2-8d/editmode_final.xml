@@ -1,0 +1,763 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="102" result="Failed(Child)" total="102" passed="100" failed="1" inconclusive="0" skipped="1" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 09:08:07Z" end-time="2026-12-25 09:11:58Z" duration="231.0329771">
+  <test-suite type="TestSuite" id="1000" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5153" result="Failed" site="Child" start-time="2026-12-25 09:08:07Z" end-time="2026-12-25 09:11:58Z" duration="231.032977" total="102" passed="100" failed="1" inconclusive="0" skipped="1" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1002" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="5107" result="Failed" site="Child" start-time="2026-12-25 09:08:07Z" end-time="2026-12-25 09:11:58Z" duration="230.815465" total="102" passed="100" failed="1" inconclusive="0" skipped="1" asserts="0">
+      <properties>
+        <property name="_PID" value="14456" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="6897" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5107" result="Failed" site="Child" start-time="2026-12-25 09:08:07Z" end-time="2026-12-25 09:11:58Z" duration="230.689713" total="102" passed="100" failed="1" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="6899" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="4306" result="Failed" site="Child" start-time="2026-12-25 09:08:07Z" end-time="2026-12-25 09:11:58Z" duration="230.600246" total="102" passed="100" failed="1" inconclusive="0" skipped="1" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="6900" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="4306" result="Failed" site="Child" start-time="2026-12-25 09:08:08Z" end-time="2026-12-25 09:11:58Z" duration="230.494566" total="102" passed="100" failed="1" inconclusive="0" skipped="1" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="6213" name="ArStatusRuleTests" fullname="TileStories.Editor.Tests.ArStatusRuleTests" classname="TileStories.Editor.Tests.ArStatusRuleTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-25 09:08:08Z" end-time="2026-12-25 09:08:08Z" duration="0.247822" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Wall" />
+              </properties>
+              <test-case id="6220" name="AfterContinue_TheMarkPointsAtTheWall_WithTheScanIcon" fullname="TileStories.Editor.Tests.ArStatusRuleTests.AfterContinue_TheMarkPointsAtTheWall_WithTheScanIcon" methodname="AfterContinue_TheMarkPointsAtTheWall_WithTheScanIcon" classname="TileStories.Editor.Tests.ArStatusRuleTests" runstate="Runnable" seed="308933181" result="Passed" start-time="2026-12-25 09:08:08Z" end-time="2026-12-25 09:08:08Z" duration="0.082974" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6221" name="Found_GreenWithOk_NoClose_StaysWhileTheFlowShowsIt_OnlyWhenTracking" fullname="TileStories.Editor.Tests.ArStatusRuleTests.Found_GreenWithOk_NoClose_StaysWhileTheFlowShowsIt_OnlyWhenTracking" methodname="Found_GreenWithOk_NoClose_StaysWhileTheFlowShowsIt_OnlyWhenTracking" classname="TileStories.Editor.Tests.ArStatusRuleTests" runstate="Runnable" seed="1176850662" result="Passed" start-time="2026-12-25 09:08:08Z" end-time="2026-12-25 09:08:08Z" duration="0.005289" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6214" name="TheDot_SaysTheState_TheCameraFirst_ThenThePhoto_ThenTheSession" fullname="TileStories.Editor.Tests.ArStatusRuleTests.TheDot_SaysTheState_TheCameraFirst_ThenThePhoto_ThenTheSession" methodname="TheDot_SaysTheState_TheCameraFirst_ThenThePhoto_ThenTheSession" classname="TileStories.Editor.Tests.ArStatusRuleTests" runstate="Runnable" seed="865389766" result="Passed" start-time="2026-12-25 09:08:08Z" end-time="2026-12-25 09:08:08Z" duration="0.000974" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6216" name="TheFold_FiveSeconds_TenWhenAsked_NeverForTheStatesThatStay" fullname="TileStories.Editor.Tests.ArStatusRuleTests.TheFold_FiveSeconds_TenWhenAsked_NeverForTheStatesThatStay" methodname="TheFold_FiveSeconds_TenWhenAsked_NeverForTheStatesThatStay" classname="TileStories.Editor.Tests.ArStatusRuleTests" runstate="Runnable" seed="2016534680" result="Passed" start-time="2026-12-25 09:08:08Z" end-time="2026-12-25 09:08:08Z" duration="0.007659" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6217" name="ThePanel_TheStateTheCameraTheTrackingTheConnection_ThenWhatToDo" fullname="TileStories.Editor.Tests.ArStatusRuleTests.ThePanel_TheStateTheCameraTheTrackingTheConnection_ThenWhatToDo" methodname="ThePanel_TheStateTheCameraTheTrackingTheConnection_ThenWhatToDo" classname="TileStories.Editor.Tests.ArStatusRuleTests" runstate="Runnable" seed="1064003541" result="Passed" start-time="2026-12-25 09:08:08Z" end-time="2026-12-25 09:08:08Z" duration="0.011775" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6218" name="ThePick_OnlyForTroubleStates_WithTheRowOn_AndAR" fullname="TileStories.Editor.Tests.ArStatusRuleTests.ThePick_OnlyForTroubleStates_WithTheRowOn_AndAR" methodname="ThePick_OnlyForTroubleStates_WithTheRowOn_AndAR" classname="TileStories.Editor.Tests.ArStatusRuleTests" runstate="Runnable" seed="670141933" result="Passed" start-time="2026-12-25 09:08:08Z" end-time="2026-12-25 09:08:08Z" duration="0.001220" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6219" name="TheQuestion_EyebrowWallLost_TheActionIsTheMessage_ScanIcon" fullname="TileStories.Editor.Tests.ArStatusRuleTests.TheQuestion_EyebrowWallLost_TheActionIsTheMessage_ScanIcon" methodname="TheQuestion_EyebrowWallLost_TheActionIsTheMessage_ScanIcon" classname="TileStories.Editor.Tests.ArStatusRuleTests" runstate="Runnable" seed="717869488" result="Passed" start-time="2026-12-25 09:08:08Z" end-time="2026-12-25 09:08:08Z" duration="0.000752" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6215" name="TheWords_AMarkBeforeTheirDelay_ThenTheNotice_NoneWithTheRowOff_TheMarksStay" fullname="TileStories.Editor.Tests.ArStatusRuleTests.TheWords_AMarkBeforeTheirDelay_ThenTheNotice_NoneWithTheRowOff_TheMarksStay" methodname="TheWords_AMarkBeforeTheirDelay_ThenTheNotice_NoneWithTheRowOff_TheMarksStay" classname="TileStories.Editor.Tests.ArStatusRuleTests" runstate="Runnable" seed="2140695228" result="Passed" start-time="2026-12-25 09:08:08Z" end-time="2026-12-25 09:08:08Z" duration="0.002073" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="3754" name="ComponentsEditorNodeTests" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" testcasecount="57" result="Passed" start-time="2026-12-25 09:08:08Z" end-time="2026-12-25 09:11:48Z" duration="220.423799" total="57" passed="57" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="PoiEditor" />
+              </properties>
+              <test-case id="3811" name="APickEdit_OrALookChange_WearsEveryBarAgain" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.APickEdit_OrALookChange_WearsEveryBarAgain" methodname="APickEdit_OrALookChange_WearsEveryBarAgain" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="214012225" result="Passed" start-time="2026-12-25 09:08:08Z" end-time="2026-12-25 09:08:09Z" duration="0.684805" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3783" name="CardBarSections_OneClick_ShowsTheCardsSections" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.CardBarSections_OneClick_ShowsTheCardsSections" methodname="CardBarSections_OneClick_ShowsTheCardsSections" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="230946227" result="Passed" start-time="2026-12-25 09:08:09Z" end-time="2026-12-25 09:08:16Z" duration="7.541175" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3788" name="ComponentsPage_OnePick_OpensIt" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.ComponentsPage_OnePick_OpensIt" methodname="ComponentsPage_OnePick_OpensIt" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1175978479" result="Passed" start-time="2026-12-25 09:08:16Z" end-time="2026-12-25 09:08:26Z" duration="9.603212" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="3787" name="DemoScreen_OnePick_OpensThatWall" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.DemoScreen_OnePick_OpensThatWall" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 09:08:26Z" end-time="2026-12-25 09:08:57Z" duration="30.968435" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="3785" name="DemoScreen_OnePick_OpensThatWall(&quot;normal&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.DemoScreen_OnePick_OpensThatWall(&quot;normal&quot;)" methodname="DemoScreen_OnePick_OpensThatWall" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1740196660" result="Passed" start-time="2026-12-25 09:08:26Z" end-time="2026-12-25 09:08:49Z" duration="22.830683" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3786" name="DemoScreen_OnePick_OpensThatWall(&quot;interior&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.DemoScreen_OnePick_OpensThatWall(&quot;interior&quot;)" methodname="DemoScreen_OnePick_OpensThatWall" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="145968599" result="Passed" start-time="2026-12-25 09:08:49Z" end-time="2026-12-25 09:08:57Z" duration="8.134343" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="3817" name="HelpersPage_OnePick_OpensThatWall" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.HelpersPage_OnePick_OpensThatWall" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 09:08:57Z" end-time="2026-12-25 09:09:17Z" duration="20.775936" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="3815" name="HelpersPage_OnePick_OpensThatWall(&quot;normal&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.HelpersPage_OnePick_OpensThatWall(&quot;normal&quot;)" methodname="HelpersPage_OnePick_OpensThatWall" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="409578043" result="Passed" start-time="2026-12-25 09:08:57Z" end-time="2026-12-25 09:09:09Z" duration="12.064123" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3816" name="HelpersPage_OnePick_OpensThatWall(&quot;interior&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.HelpersPage_OnePick_OpensThatWall(&quot;interior&quot;)" methodname="HelpersPage_OnePick_OpensThatWall" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="2127258760" result="Passed" start-time="2026-12-25 09:09:09Z" end-time="2026-12-25 09:09:17Z" duration="8.710446" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="3784" name="LabelGap_OneClick_StaysOnElementsTab" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.LabelGap_OneClick_StaysOnElementsTab" methodname="LabelGap_OneClick_StaysOnElementsTab" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="82725688" result="Passed" start-time="2026-12-25 09:09:17Z" end-time="2026-12-25 09:09:19Z" duration="1.668993" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3810" name="MessagesPage_OnePick_OpensIt" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.MessagesPage_OnePick_OpensIt" methodname="MessagesPage_OnePick_OpensIt" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1703257382" result="Passed" start-time="2026-12-25 09:09:19Z" end-time="2026-12-25 09:09:22Z" duration="3.022288" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="3806" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-12-25 09:09:22Z" end-time="2026-12-25 09:09:58Z" duration="35.623468" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="3791" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.notice-plate&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.notice-plate&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1060770605" result="Passed" start-time="2026-12-25 09:09:22Z" end-time="2026-12-25 09:09:25Z" duration="2.714142" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3792" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.toast-plate&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.toast-plate&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="486913418" result="Passed" start-time="2026-12-25 09:09:25Z" end-time="2026-12-25 09:09:27Z" duration="2.541827" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3793" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.guide-body&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.guide-body&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="22782947" result="Passed" start-time="2026-12-25 09:09:27Z" end-time="2026-12-25 09:09:30Z" duration="2.304055" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3794" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.guide-chip&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.guide-chip&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="232356695" result="Passed" start-time="2026-12-25 09:09:30Z" end-time="2026-12-25 09:09:32Z" duration="2.196722" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3795" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.bubble-mine&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.bubble-mine&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="780849983" result="Passed" start-time="2026-12-25 09:09:32Z" end-time="2026-12-25 09:09:34Z" duration="2.257810" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3796" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.bubble-guide&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.bubble-guide&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="453711303" result="Passed" start-time="2026-12-25 09:09:34Z" end-time="2026-12-25 09:09:37Z" duration="2.814961" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3797" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.choice&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.choice&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1819330101" result="Passed" start-time="2026-12-25 09:09:37Z" end-time="2026-12-25 09:09:39Z" duration="2.183685" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3798" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.choice-on&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.choice-on&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1331816988" result="Passed" start-time="2026-12-25 09:09:39Z" end-time="2026-12-25 09:09:41Z" duration="2.165998" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3799" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.mini-body&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.mini-body&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1624245463" result="Passed" start-time="2026-12-25 09:09:41Z" end-time="2026-12-25 09:09:44Z" duration="2.609382" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3800" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.transfer-plate&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.transfer-plate&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="675186248" result="Passed" start-time="2026-12-25 09:09:44Z" end-time="2026-12-25 09:09:46Z" duration="2.163847" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3801" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.transfer-action&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.transfer-action&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="251364412" result="Passed" start-time="2026-12-25 09:09:46Z" end-time="2026-12-25 09:09:48Z" duration="2.180582" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3802" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.balloon-body&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.balloon-body&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1809392227" result="Passed" start-time="2026-12-25 09:09:48Z" end-time="2026-12-25 09:09:50Z" duration="2.207662" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3803" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.balloon-tape&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.balloon-tape&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1720004490" result="Passed" start-time="2026-12-25 09:09:50Z" end-time="2026-12-25 09:09:53Z" duration="2.624562" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3804" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.openrow-plate&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.openrow-plate&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1809037862" result="Passed" start-time="2026-12-25 09:09:53Z" end-time="2026-12-25 09:09:56Z" duration="2.447026" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3805" name="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.animate-disc&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.messages-guide.animate-disc&quot;)" methodname="OnePick_PerMessageRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1727815904" result="Passed" start-time="2026-12-25 09:09:56Z" end-time="2026-12-25 09:09:58Z" duration="2.204156" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="3767" name="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerPartRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-25 09:09:58Z" end-time="2026-12-25 09:10:23Z" duration="25.675552" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="3756" name="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.navbar-body&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.navbar-body&quot;)" methodname="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="582386385" result="Passed" start-time="2026-12-25 09:09:58Z" end-time="2026-12-25 09:10:00Z" duration="2.296131" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3757" name="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.filters-body&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.filters-body&quot;)" methodname="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="233026696" result="Passed" start-time="2026-12-25 09:10:00Z" end-time="2026-12-25 09:10:02Z" duration="2.186446" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3758" name="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.filters-inner&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.filters-inner&quot;)" methodname="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1591803523" result="Passed" start-time="2026-12-25 09:10:02Z" end-time="2026-12-25 09:10:05Z" duration="2.643291" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3759" name="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.page-panel&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.page-panel&quot;)" methodname="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1545712726" result="Passed" start-time="2026-12-25 09:10:05Z" end-time="2026-12-25 09:10:07Z" duration="2.212861" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3760" name="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.subrow-body&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.subrow-body&quot;)" methodname="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="2139300874" result="Passed" start-time="2026-12-25 09:10:07Z" end-time="2026-12-25 09:10:09Z" duration="2.266297" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3761" name="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.subrow-well&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.subrow-well&quot;)" methodname="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="794409178" result="Passed" start-time="2026-12-25 09:10:09Z" end-time="2026-12-25 09:10:12Z" duration="2.237183" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3762" name="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.subrow-day&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.subrow-day&quot;)" methodname="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1395817850" result="Passed" start-time="2026-12-25 09:10:12Z" end-time="2026-12-25 09:10:14Z" duration="2.283917" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3763" name="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.commands-item&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.commands-item&quot;)" methodname="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="747237632" result="Passed" start-time="2026-12-25 09:10:14Z" end-time="2026-12-25 09:10:16Z" duration="2.626805" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3764" name="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.topbar-disc&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.topbar-disc&quot;)" methodname="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="2110334027" result="Passed" start-time="2026-12-25 09:10:17Z" end-time="2026-12-25 09:10:19Z" duration="2.235483" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3765" name="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.search&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.search&quot;)" methodname="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="14058355" result="Passed" start-time="2026-12-25 09:10:19Z" end-time="2026-12-25 09:10:21Z" duration="2.287997" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3766" name="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.search-disc&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OnePick_PerPartRow_WritesItsSurface_KeepsItsLines(&quot;app.design-system.bars-rows.search-disc&quot;)" methodname="OnePick_PerPartRow_WritesItsSurface_KeepsItsLines" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="918575913" result="Passed" start-time="2026-12-25 09:10:21Z" end-time="2026-12-25 09:10:23Z" duration="2.392712" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="3782" name="OneSlide_PerSizeRow_WritesItsCell" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-25 09:10:23Z" end-time="2026-12-25 09:10:57Z" duration="33.435826" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="3768" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.commands-well&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.commands-well&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1788800187" result="Passed" start-time="2026-12-25 09:10:23Z" end-time="2026-12-25 09:10:26Z" duration="2.378804" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3769" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.commands-disc&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.commands-disc&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1519518862" result="Passed" start-time="2026-12-25 09:10:26Z" end-time="2026-12-25 09:10:28Z" duration="2.613060" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3770" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.commands-play&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.commands-play&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="347571034" result="Passed" start-time="2026-12-25 09:10:28Z" end-time="2026-12-25 09:10:31Z" duration="2.296444" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3771" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.commands-row2&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.commands-row2&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1978072394" result="Passed" start-time="2026-12-25 09:10:31Z" end-time="2026-12-25 09:10:33Z" duration="2.238776" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3772" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.commands-cta&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.commands-cta&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="798108778" result="Passed" start-time="2026-12-25 09:10:33Z" end-time="2026-12-25 09:10:35Z" duration="2.285671" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3773" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.commands-gap&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.commands-gap&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1926986265" result="Passed" start-time="2026-12-25 09:10:35Z" end-time="2026-12-25 09:10:38Z" duration="2.280007" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3774" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-height&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-height&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="283265636" result="Passed" start-time="2026-12-25 09:10:38Z" end-time="2026-12-25 09:10:40Z" duration="2.691812" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3775" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-chosen&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-chosen&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="372128609" result="Passed" start-time="2026-12-25 09:10:40Z" end-time="2026-12-25 09:10:43Z" duration="2.297860" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3776" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-icon&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-icon&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="724140000" result="Passed" start-time="2026-12-25 09:10:43Z" end-time="2026-12-25 09:10:45Z" duration="2.257246" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3777" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-guide&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-guide&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="440285995" result="Passed" start-time="2026-12-25 09:10:45Z" end-time="2026-12-25 09:10:47Z" duration="2.297494" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3778" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-hi-rise&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-hi-rise&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="1145367240" result="Passed" start-time="2026-12-25 09:10:47Z" end-time="2026-12-25 09:10:49Z" duration="2.286047" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3779" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-hi-size&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-hi-size&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="125112890" result="Passed" start-time="2026-12-25 09:10:49Z" end-time="2026-12-25 09:10:52Z" duration="2.686708" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3780" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-bump-half&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.navbar-bump-half&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="308393925" result="Passed" start-time="2026-12-25 09:10:52Z" end-time="2026-12-25 09:10:55Z" duration="2.467547" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3781" name="OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.topbar-fade-tail&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.OneSlide_PerSizeRow_WritesItsCell(&quot;app.design-system.bars-rows.topbar-fade-tail&quot;)" methodname="OneSlide_PerSizeRow_WritesItsCell" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="735103821" result="Passed" start-time="2026-12-25 09:10:55Z" end-time="2026-12-25 09:10:57Z" duration="2.350887" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="3809" name="PinFace_ShowsItsDerivedValue_PerLook" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.PinFace_ShowsItsDerivedValue_PerLook" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 09:10:57Z" end-time="2026-12-25 09:10:59Z" duration="2.335370" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                </properties>
+                <test-case id="3807" name="PinFace_ShowsItsDerivedValue_PerLook(&quot;glass&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.PinFace_ShowsItsDerivedValue_PerLook(&quot;glass&quot;)" methodname="PinFace_ShowsItsDerivedValue_PerLook" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="557039428" result="Passed" start-time="2026-12-25 09:10:57Z" end-time="2026-12-25 09:10:58Z" duration="1.345574" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3808" name="PinFace_ShowsItsDerivedValue_PerLook(&quot;balloons&quot;)" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.PinFace_ShowsItsDerivedValue_PerLook(&quot;balloons&quot;)" methodname="PinFace_ShowsItsDerivedValue_PerLook" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="323147637" result="Passed" start-time="2026-12-25 09:10:58Z" end-time="2026-12-25 09:10:59Z" duration="0.988776" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="3813" name="The3DHelpers_EachPlayRow_GreyOutOfPlay_InPlayEachPressShowsTheNextStep" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.The3DHelpers_EachPlayRow_GreyOutOfPlay_InPlayEachPressShowsTheNextStep" methodname="The3DHelpers_EachPlayRow_GreyOutOfPlay_InPlayEachPressShowsTheNextStep" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="2001475816" result="Passed" start-time="2026-12-25 09:10:59Z" end-time="2026-12-25 09:11:20Z" duration="20.992835" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3812" name="TheHelpersGroup_DrawsItsRows_ASlideAndAPickWriteTheRecord_OneUndoEach" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.TheHelpersGroup_DrawsItsRows_ASlideAndAPickWriteTheRecord_OneUndoEach" methodname="TheHelpersGroup_DrawsItsRows_ASlideAndAPickWriteTheRecord_OneUndoEach" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="848735284" result="Passed" start-time="2026-12-25 09:11:20Z" end-time="2026-12-25 09:11:27Z" duration="6.879314" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3790" name="TheMessagesNode_DrawsItsRows_FromTheIndex" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.TheMessagesNode_DrawsItsRows_FromTheIndex" methodname="TheMessagesNode_DrawsItsRows_FromTheIndex" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="2074263728" result="Passed" start-time="2026-12-25 09:11:27Z" end-time="2026-12-25 09:11:28Z" duration="1.300800" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3755" name="TheNode_DrawsItsRows_FromTheIndex" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.TheNode_DrawsItsRows_FromTheIndex" methodname="TheNode_DrawsItsRows_FromTheIndex" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="2024319293" result="Passed" start-time="2026-12-25 09:11:28Z" end-time="2026-12-25 09:11:29Z" duration="0.934407" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3789" name="TopBarsPage_OnePick_OpensIt" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.TopBarsPage_OnePick_OpensIt" methodname="TopBarsPage_OnePick_OpensIt" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="331690868" result="Passed" start-time="2026-12-25 09:11:29Z" end-time="2026-12-25 09:11:32Z" duration="2.975926" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3814" name="VisitorPosition_ShowsAsFigure_ReadOnly_ThePlayStepsEveryDemoState" fullname="TileStories.Editor.Tests.ComponentsEditorNodeTests.VisitorPosition_ShowsAsFigure_ReadOnly_ThePlayStepsEveryDemoState" methodname="VisitorPosition_ShowsAsFigure_ReadOnly_ThePlayStepsEveryDemoState" classname="TileStories.Editor.Tests.ComponentsEditorNodeTests" runstate="Runnable" seed="183900948" result="Passed" start-time="2026-12-25 09:11:32Z" end-time="2026-12-25 09:11:48Z" duration="15.945628" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="4824" name="DesignSystemEditorTabTests" fullname="TileStories.Editor.Tests.DesignSystemEditorTabTests" classname="TileStories.Editor.Tests.DesignSystemEditorTabTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-25 09:11:48Z" end-time="2026-12-25 09:11:52Z" duration="3.458446" total="5" passed="3" failed="1" inconclusive="0" skipped="1" asserts="0">
+              <properties>
+                <property name="Category" value="Services" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="4828" name="ADesignJsonSavedBefore_ShowsTheNewCuesAsDefaults_AndDrawingWritesNothing" fullname="TileStories.Editor.Tests.DesignSystemEditorTabTests.ADesignJsonSavedBefore_ShowsTheNewCuesAsDefaults_AndDrawingWritesNothing" methodname="ADesignJsonSavedBefore_ShowsTheNewCuesAsDefaults_AndDrawingWritesNothing" classname="TileStories.Editor.Tests.DesignSystemEditorTabTests" runstate="Runnable" seed="2070703824" result="Passed" start-time="2026-12-25 09:11:48Z" end-time="2026-12-25 09:11:49Z" duration="0.946255" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="4829" name="AnEdit_IsOneUndoStep_InAppDesignJson_AndUndoTakesItBack" fullname="TileStories.Editor.Tests.DesignSystemEditorTabTests.AnEdit_IsOneUndoStep_InAppDesignJson_AndUndoTakesItBack" methodname="AnEdit_IsOneUndoStep_InAppDesignJson_AndUndoTakesItBack" classname="TileStories.Editor.Tests.DesignSystemEditorTabTests" runstate="Runnable" seed="2059202084" result="Passed" start-time="2026-12-25 09:11:49Z" end-time="2026-12-25 09:11:51Z" duration="1.576849" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="4826" name="EveryDesignPart_HasItsDrawer" fullname="TileStories.Editor.Tests.DesignSystemEditorTabTests.EveryDesignPart_HasItsDrawer" methodname="EveryDesignPart_HasItsDrawer" classname="TileStories.Editor.Tests.DesignSystemEditorTabTests" runstate="Runnable" seed="1587787371" result="Failed" start-time="2026-12-25 09:11:51Z" end-time="2026-12-25 09:11:51Z" duration="0.005403" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  ap:comp: drawn from its rows in the index
+  Expected: collection containing "ap:comp"
+  But was:  < "ap:look", "ap:surf", "ap:lines", "ap:elements", "ap:bars-rows", "ap:messages-guide", "ap:helpers", "ap:motion", "ap:type", "ap:frames"... >
+]]></message>
+                  <stack-trace><![CDATA[at NUnit.Framework.CollectionAssert.Contains (System.Collections.IEnumerable collection, System.Object actual, System.String message, System.Object[] args) [0x00007] in <f577cd9686154d6ab10efd7e65e64366>:0
+at TileStories.Editor.Tests.DesignSystemEditorTabTests.EveryDesignPart_HasItsDrawer () [0x00066] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\EditMode\DesignSystemEditorTabTests.cs:94
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="4825" name="PrintWalk_Cues_ShowTheSelectionTickRow" fullname="TileStories.Editor.Tests.DesignSystemEditorTabTests.PrintWalk_Cues_ShowTheSelectionTickRow" methodname="PrintWalk_Cues_ShowTheSelectionTickRow" classname="TileStories.Editor.Tests.DesignSystemEditorTabTests" runstate="Explicit" seed="825605833" result="Skipped" label="Explicit" start-time="2026-12-25 09:11:51Z" end-time="2026-12-25 09:11:51Z" duration="0.000129" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="_SKIPREASON" value="print walk: run by name" />
+                </properties>
+                <reason>
+                  <message><![CDATA[print walk: run by name]]></message>
+                </reason>
+              </test-case>
+              <test-case id="4827" name="TheAppTab_DrawsEveryPartOpen_WithoutWriting" fullname="TileStories.Editor.Tests.DesignSystemEditorTabTests.TheAppTab_DrawsEveryPartOpen_WithoutWriting" methodname="TheAppTab_DrawsEveryPartOpen_WithoutWriting" classname="TileStories.Editor.Tests.DesignSystemEditorTabTests" runstate="Runnable" seed="475103065" result="Passed" start-time="2026-12-25 09:11:51Z" end-time="2026-12-25 09:11:52Z" duration="0.924969" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="6296" name="OffWallEditorTests" fullname="TileStories.Editor.Tests.OffWallEditorTests" classname="TileStories.Editor.Tests.OffWallEditorTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 09:11:52Z" end-time="2026-12-25 09:11:57Z" duration="5.268690" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Wall" />
+              </properties>
+              <test-case id="6297" name="AppTab_AskAfter_OwnInSeconds_OneUndo_Reset_ThePlayLosesTheWall_TheWordsShown" fullname="TileStories.Editor.Tests.OffWallEditorTests.AppTab_AskAfter_OwnInSeconds_OneUndo_Reset_ThePlayLosesTheWall_TheWordsShown" methodname="AppTab_AskAfter_OwnInSeconds_OneUndo_Reset_ThePlayLosesTheWall_TheWordsShown" classname="TileStories.Editor.Tests.OffWallEditorTests" runstate="Runnable" seed="1392140826" result="Passed" start-time="2026-12-25 09:11:52Z" end-time="2026-12-25 09:11:55Z" duration="3.512285" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6298" name="AppTab_FadesAfter_And_FoundNoticeFor_OwnInSeconds_OneUndoEach_TheRulesReadThem" fullname="TileStories.Editor.Tests.OffWallEditorTests.AppTab_FadesAfter_And_FoundNoticeFor_OwnInSeconds_OneUndoEach_TheRulesReadThem" methodname="AppTab_FadesAfter_And_FoundNoticeFor_OwnInSeconds_OneUndoEach_TheRulesReadThem" classname="TileStories.Editor.Tests.OffWallEditorTests" runstate="Runnable" seed="2005735916" result="Passed" start-time="2026-12-25 09:11:55Z" end-time="2026-12-25 09:11:57Z" duration="1.480673" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6299" name="Wall_25_OverridesTheAppsAskAfter_SameShape_EmptyInheritsIt" fullname="TileStories.Editor.Tests.OffWallEditorTests.Wall_25_OverridesTheAppsAskAfter_SameShape_EmptyInheritsIt" methodname="Wall_25_OverridesTheAppsAskAfter_SameShape_EmptyInheritsIt" classname="TileStories.Editor.Tests.OffWallEditorTests" runstate="Runnable" seed="1963126092" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.274257" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="6300" name="OffWallOwnerTests" fullname="TileStories.Editor.Tests.OffWallOwnerTests" classname="TileStories.Editor.Tests.OffWallOwnerTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.474951" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Wall" />
+              </properties>
+              <test-case id="6302" name="APlantedClient_InMedia_IsRed_TheSameInTheFlowIsNot" fullname="TileStories.Editor.Tests.OffWallOwnerTests.APlantedClient_InMedia_IsRed_TheSameInTheFlowIsNot" methodname="APlantedClient_InMedia_IsRed_TheSameInTheFlowIsNot" classname="TileStories.Editor.Tests.OffWallOwnerTests" runstate="Runnable" seed="575810019" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000409" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6301" name="NoClient_FadesTheWall_OrTellsTheLossItself" fullname="TileStories.Editor.Tests.OffWallOwnerTests.NoClient_FadesTheWall_OrTellsTheLossItself" methodname="NoClient_FadesTheWall_OrTellsTheLossItself" classname="TileStories.Editor.Tests.OffWallOwnerTests" runstate="Runnable" seed="1362792480" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.472777" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="6324" name="PlaceGroupRuleTests" fullname="TileStories.Editor.Tests.PlaceGroupRuleTests" classname="TileStories.Editor.Tests.PlaceGroupRuleTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.018917" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Wall" />
+              </properties>
+              <test-case id="6326" name="ALostWall_FadesNothing_AndOnlyOnTapAndInsideHoldAPanel" fullname="TileStories.Editor.Tests.PlaceGroupRuleTests.ALostWall_FadesNothing_AndOnlyOnTapAndInsideHoldAPanel" methodname="ALostWall_FadesNothing_AndOnlyOnTapAndInsideHoldAPanel" classname="TileStories.Editor.Tests.PlaceGroupRuleTests" runstate="Runnable" seed="979856289" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.002862" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6325" name="EveryState_ShowsItsRow_ForTheSevenChildren" fullname="TileStories.Editor.Tests.PlaceGroupRuleTests.EveryState_ShowsItsRow_ForTheSevenChildren" methodname="EveryState_ShowsItsRow_ForTheSevenChildren" classname="TileStories.Editor.Tests.PlaceGroupRuleTests" runstate="Runnable" seed="942553991" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.002978" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6327" name="TheBudget_SnapOverlayPassOne_FloatTen_TheOldestOfItsKindGoesBack" fullname="TileStories.Editor.Tests.PlaceGroupRuleTests.TheBudget_SnapOverlayPassOne_FloatTen_TheOldestOfItsKindGoesBack" methodname="TheBudget_SnapOverlayPassOne_FloatTen_TheOldestOfItsKindGoesBack" classname="TileStories.Editor.Tests.PlaceGroupRuleTests" runstate="Runnable" seed="1955249872" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.004589" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6328" name="TheSnapCap_OneBesidesThePinned_ASecondReplacesTheFirst_TheBudgetByTheKeepRule" fullname="TileStories.Editor.Tests.PlaceGroupRuleTests.TheSnapCap_OneBesidesThePinned_ASecondReplacesTheFirst_TheBudgetByTheKeepRule" methodname="TheSnapCap_OneBesidesThePinned_ASecondReplacesTheFirst_TheBudgetByTheKeepRule" classname="TileStories.Editor.Tests.PlaceGroupRuleTests" runstate="Runnable" seed="606389604" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.006098" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="5610" name="UiCueTests" fullname="TileStories.Editor.Tests.UiCueTests" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.024609" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Services" />
+              </properties>
+              <test-case id="5614" name="ASavedListWithoutTheNewCues_StillPlaysThem_FromTheDefaults_AndStaysAsItWas" fullname="TileStories.Editor.Tests.UiCueTests.ASavedListWithoutTheNewCues_StillPlaysThem_FromTheDefaults_AndStaysAsItWas" methodname="ASavedListWithoutTheNewCues_StillPlaysThem_FromTheDefaults_AndStaysAsItWas" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="200951355" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.001886" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5619" name="EveryDefaultSound_HasItsClip" fullname="TileStories.Editor.Tests.UiCueTests.EveryDefaultSound_HasItsClip" methodname="EveryDefaultSound_HasItsClip" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="890949696" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.002372" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5616" name="Haptic_NeedsTheAppsHaptics_TheVisitorsVibration_AndAPattern_AtTheStrength" fullname="TileStories.Editor.Tests.UiCueTests.Haptic_NeedsTheAppsHaptics_TheVisitorsVibration_AndAPattern_AtTheStrength" methodname="Haptic_NeedsTheAppsHaptics_TheVisitorsVibration_AndAPattern_AtTheStrength" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="1888552429" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000813" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5618" name="Haptic_VibratesAlone_WithPlaysSwitchesStrengthAndOneMoment_NeverASound" fullname="TileStories.Editor.Tests.UiCueTests.Haptic_VibratesAlone_WithPlaysSwitchesStrengthAndOneMoment_NeverASound" methodname="Haptic_VibratesAlone_WithPlaysSwitchesStrengthAndOneMoment_NeverASound" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="1586029364" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.002763" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5617" name="Service_PlaysTheHapticThroughThePort_KeepsTheVisitorsSwitches_AndOnePressIsOneMoment" fullname="TileStories.Editor.Tests.UiCueTests.Service_PlaysTheHapticThroughThePort_KeepsTheVisitorsSwitches_AndOnePressIsOneMoment" methodname="Service_PlaysTheHapticThroughThePort_KeepsTheVisitorsSwitches_AndOnePressIsOneMoment" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="461753457" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000546" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5615" name="Sound_NeedsTheAppsSounds_TheVisitorsSounds_TheCueOn_AndAVolume" fullname="TileStories.Editor.Tests.UiCueTests.Sound_NeedsTheAppsSounds_TheVisitorsSounds_TheCueOn_AndAVolume" methodname="Sound_NeedsTheAppsSounds_TheVisitorsSounds_TheCueOn_AndAVolume" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="1961045167" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000268" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5611" name="TheDefaults_AreTheLabsSixAndTheTwoSnapCues_InTheEditorsOrder_QuietByDefault" fullname="TileStories.Editor.Tests.UiCueTests.TheDefaults_AreTheLabsSixAndTheTwoSnapCues_InTheEditorsOrder_QuietByDefault" methodname="TheDefaults_AreTheLabsSixAndTheTwoSnapCues_InTheEditorsOrder_QuietByDefault" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="1158343451" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000833" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5612" name="TheSelectionTick_IsItsOwnQuieterCue_AndAnOldDesignStillPlaysIt" fullname="TileStories.Editor.Tests.UiCueTests.TheSelectionTick_IsItsOwnQuieterCue_AndAnOldDesignStillPlaysIt" methodname="TheSelectionTick_IsItsOwnQuieterCue_AndAnOldDesignStillPlaysIt" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="1028964927" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000594" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5613" name="TheSnapCues_AreTheSoftChimeAtSixtyPercent_AndAHintWithNoSound" fullname="TileStories.Editor.Tests.UiCueTests.TheSnapCues_AreTheSoftChimeAtSixtyPercent_AndAHintWithNoSound" methodname="TheSnapCues_AreTheSoftChimeAtSixtyPercent_AndAHintWithNoSound" classname="TileStories.Editor.Tests.UiCueTests" runstate="Runnable" seed="1622721961" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000887" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="6535" name="WallViewRuleTests" fullname="TileStories.Editor.Tests.WallViewRuleTests" classname="TileStories.Editor.Tests.WallViewRuleTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.009150" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Wall" />
+              </properties>
+              <test-case id="6537" name="ALoss_FadesAt1s_NotBefore_ButAsksOnlyAt2s" fullname="TileStories.Editor.Tests.WallViewRuleTests.ALoss_FadesAt1s_NotBefore_ButAsksOnlyAt2s" methodname="ALoss_FadesAt1s_NotBefore_ButAsksOnlyAt2s" classname="TileStories.Editor.Tests.WallViewRuleTests" runstate="Runnable" seed="301444652" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.001217" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6538" name="ARealLoss_AsksOncePerPlace_LostThenRelocalisingCountsAsOne" fullname="TileStories.Editor.Tests.WallViewRuleTests.ARealLoss_AsksOncePerPlace_LostThenRelocalisingCountsAsOne" methodname="ARealLoss_AsksOncePerPlace_LostThenRelocalisingCountsAsOne" classname="TileStories.Editor.Tests.WallViewRuleTests" runstate="Runnable" seed="1074841838" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000462" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6546" name="FadeAfter_IsRead" fullname="TileStories.Editor.Tests.WallViewRuleTests.FadeAfter_IsRead" methodname="FadeAfter_IsRead" classname="TileStories.Editor.Tests.WallViewRuleTests" runstate="Runnable" seed="471306794" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000130" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6544" name="Found_OnlyAfterAFadedLoss_ShownFoundForS_ThenGone_SeenEarlier" fullname="TileStories.Editor.Tests.WallViewRuleTests.Found_OnlyAfterAFadedLoss_ShownFoundForS_ThenGone_SeenEarlier" methodname="Found_OnlyAfterAFadedLoss_ShownFoundForS_ThenGone_SeenEarlier" classname="TileStories.Editor.Tests.WallViewRuleTests" runstate="Runnable" seed="1193999481" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000451" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6536" name="LookingAway_FadesNothing_NeverAsks" fullname="TileStories.Editor.Tests.WallViewRuleTests.LookingAway_FadesNothing_NeverAsks" methodname="LookingAway_FadesNothing_NeverAsks" classname="TileStories.Editor.Tests.WallViewRuleTests" runstate="Runnable" seed="1695382389" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000605" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6539" name="NothingOnTheWall_NeverAsks_TheBackgroundIsNoLoss" fullname="TileStories.Editor.Tests.WallViewRuleTests.NothingOnTheWall_NeverAsks_TheBackgroundIsNoLoss" methodname="NothingOnTheWall_NeverAsks_TheBackgroundIsNoLoss" classname="TileStories.Editor.Tests.WallViewRuleTests" runstate="Runnable" seed="2073414863" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000169" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6543" name="Relocalised_SnappedPiecesFloat300Ms_ThenSettle_ReducedMotionAtOnce" fullname="TileStories.Editor.Tests.WallViewRuleTests.Relocalised_SnappedPiecesFloat300Ms_ThenSettle_ReducedMotionAtOnce" methodname="Relocalised_SnappedPiecesFloat300Ms_ThenSettle_ReducedMotionAtOnce" classname="TileStories.Editor.Tests.WallViewRuleTests" runstate="Runnable" seed="577273910" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000223" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6545" name="StartUp_LocalisingNeverFades_NeverAsks_NeverFound" fullname="TileStories.Editor.Tests.WallViewRuleTests.StartUp_LocalisingNeverFades_NeverAsks_NeverFound" methodname="StartUp_LocalisingNeverFades_NeverAsks_NeverFound" classname="TileStories.Editor.Tests.WallViewRuleTests" runstate="Runnable" seed="338336368" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000216" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6540" name="TheQuestion_NeverClosesOrJumpsByItself_WhileLost" fullname="TileStories.Editor.Tests.WallViewRuleTests.TheQuestion_NeverClosesOrJumpsByItself_WhileLost" methodname="TheQuestion_NeverClosesOrJumpsByItself_WhileLost" classname="TileStories.Editor.Tests.WallViewRuleTests" runstate="Runnable" seed="1346913911" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000871" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6542" name="TheQuestion_WaitsForTheGuidesSentence" fullname="TileStories.Editor.Tests.WallViewRuleTests.TheQuestion_WaitsForTheGuidesSentence" methodname="TheQuestion_WaitsForTheGuidesSentence" classname="TileStories.Editor.Tests.WallViewRuleTests" runstate="Runnable" seed="1316416282" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000177" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6541" name="TheWallFoundAgain_ClosesTheQuestion_CountedAsAsked" fullname="TileStories.Editor.Tests.WallViewRuleTests.TheWallFoundAgain_ClosesTheQuestion_CountedAsAsked" methodname="TheWallFoundAgain_ClosesTheQuestion_CountedAsAsked" classname="TileStories.Editor.Tests.WallViewRuleTests" runstate="Runnable" seed="925665715" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000175" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="6711" name="WorldOwnerGuardTests" fullname="TileStories.Editor.Tests.WorldOwnerGuardTests" classname="TileStories.Editor.Tests.WorldOwnerGuardTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:58Z" duration="0.541889" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Wall" />
+              </properties>
+              <test-case id="6713" name="APlantedWorldSpacePanel_InMedia_IsRed_TheSameInTheContainerIsNot" fullname="TileStories.Editor.Tests.WorldOwnerGuardTests.APlantedWorldSpacePanel_InMedia_IsRed_TheSameInTheContainerIsNot" methodname="APlantedWorldSpacePanel_InMedia_IsRed_TheSameInTheContainerIsNot" classname="TileStories.Editor.Tests.WorldOwnerGuardTests" runstate="Runnable" seed="314597249" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:57Z" duration="0.000589" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6712" name="NoClient_OpensAWorldPanelItself_BeyondItsAllowance" fullname="TileStories.Editor.Tests.WorldOwnerGuardTests.NoClient_OpensAWorldPanelItself_BeyondItsAllowance" methodname="NoClient_OpensAWorldPanelItself_BeyondItsAllowance" classname="TileStories.Editor.Tests.WorldOwnerGuardTests" runstate="Runnable" seed="1255493723" result="Passed" start-time="2026-12-25 09:11:57Z" end-time="2026-12-25 09:11:58Z" duration="0.536414" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6714" name="TheGuard_AndKitLintSection14_NameTheSameContainer" fullname="TileStories.Editor.Tests.WorldOwnerGuardTests.TheGuard_AndKitLintSection14_NameTheSameContainer" methodname="TheGuard_AndKitLintSection14_NameTheSameContainer" classname="TileStories.Editor.Tests.WorldOwnerGuardTests" runstate="Runnable" seed="769547342" result="Passed" start-time="2026-12-25 09:11:58Z" end-time="2026-12-25 09:11:58Z" duration="0.002517" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 9 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

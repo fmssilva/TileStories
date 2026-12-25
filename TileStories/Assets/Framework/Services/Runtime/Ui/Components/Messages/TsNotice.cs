@@ -1,6 +1,6 @@
 // A system notice or toast: the app speaking about itself.
 // Level 4 (U-CL KIT-U4B, AT-268): the plate wears its pick (a system notice the inverse tone, its state halo the state's colour); the
-// state disc is the level-3 status disc carrying the icon; two actions wear the same neutral face. Its tap goes through TsTap.
+// state disc is the level-3 status disc carrying the icon; two actions wear the same neutral face (Column: the soft tonal face, stacked); an Eyebrow over the words (U-WC2-8d). Its tap goes through TsTap.
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -16,11 +16,12 @@ namespace TileStories.Services
         public static readonly string[] Statuses = { "info", "warn", "ok" };
         public static readonly string[] Looks = { "disc", "edge", "tile" };
 
-        public const string NeutralAct = "glass";
+        public const string NeutralAct = "glass", ColumnAct = "tonal";
 
         private readonly TsStatusDot _disc = new("disc") { name = "status" };
         private readonly VisualElement _strip = new() { name = "strip", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _text = new() { name = "text", pickingMode = PickingMode.Ignore };
+        private readonly TsText _eyebrow = new("", "eyebrow") { UnityBox = true, name = "eyebrow", pickingMode = PickingMode.Ignore };
         private readonly TsText _words = new("", "chip") { UnityBox = true, name = "words", pickingMode = PickingMode.Ignore, Weight = "bold" };
         private readonly TsText _sub = new("", "small") { UnityBox = true, name = "sub", pickingMode = PickingMode.Ignore };
         private readonly VisualElement _acts = new() { name = "actions", pickingMode = PickingMode.Ignore };
@@ -43,6 +44,8 @@ namespace TileStories.Services
             _text.AddToClassList(Block + "__text");
             _words.AddToClassList(Block + "__words");
             _sub.AddToClassList(Block + "__sub");
+            _eyebrow.AddToClassList(Block + "__eyebrow");
+            _text.Add(_eyebrow);
             _text.Add(_words);
             _text.Add(_sub);
             Add(_text);
@@ -57,6 +60,7 @@ namespace TileStories.Services
             Status = status;
             Icon = "";
             Sub = "";
+            Eyebrow = "";
             ShowActions();
             ApplyLook();
             RegisterCallback<AttachToPanelEvent>(_ => ApplyLook());
@@ -85,6 +89,17 @@ namespace TileStories.Services
         }
 
         [UxmlAttribute]
+        public string Eyebrow
+        {
+            get => _eyebrow.text;
+            set
+            {
+                _eyebrow.text = value ?? "";
+                _eyebrow.style.display = _eyebrow.text == "" ? DisplayStyle.None : DisplayStyle.Flex;
+            }
+        }
+
+        [UxmlAttribute]
         public string Icon
         {
             get => _disc.Icon;
@@ -101,7 +116,7 @@ namespace TileStories.Services
 
         [UxmlAttribute] public bool Stack { get => ClassListContains(Block + "--stack"); set => EnableInClassList(Block + "--stack", value); }
 
-        [UxmlAttribute] public bool Column { get => ClassListContains(Block + "--column"); set { EnableInClassList(Block + "--column", value); if (value) Stack = true; } }
+        [UxmlAttribute] public bool Column { get => ClassListContains(Block + "--column"); set { EnableInClassList(Block + "--column", value); if (value) Stack = true; if (_kind == "system") SystemActs(); } }
 
         [UxmlAttribute]
         public bool Below
@@ -170,7 +185,7 @@ namespace TileStories.Services
             foreach (var b in _acts.Children().OfType<TsButton>())
             {
                 string bare = b.Words.Replace("<u>", "").Replace("</u>", "");
-                b.Kind = one ? "text" : NeutralAct;
+                b.Kind = one ? "text" : Column ? ColumnAct : NeutralAct;
                 b.Tone = one ? "system" : "";
                 b.Words = one && bare != "" ? "<u>" + bare + "</u>" : bare;
             }

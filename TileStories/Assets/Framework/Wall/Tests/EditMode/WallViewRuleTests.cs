@@ -1,5 +1,5 @@
-// WallViewRule: looking away changes nothing; a real loss asks once.
-// Ten frames a second over the AR session's states; the look (Away, Lowered) is fed to prove it is never read.
+// WallViewRule: looking away changes nothing; a real loss fades, asks, finds.
+// Ten frames a second over the AR session's states; the look (Away, Lowered) is fed to prove it is never read (U-WC2-3, U-WC2-8d).
 using System.Collections.Generic;
 using NUnit.Framework;
 using TileStories.Wall;
@@ -52,7 +52,7 @@ namespace TileStories.Editor.Tests
             {
                 var s = Run(60, ArSessionState.Tracking, look: look);
                 Assert.AreEqual(WallView.OnWall, s.Next.View, look + ": still on the wall");
-                Assert.IsFalse(s.FloatPieces, look + ": the pieces stay as they are");
+                Assert.IsFalse(s.Faded, look + ": nothing fades");
             }
             Run(60, ArSessionState.Limited, look: LookState.Away);
             Assert.AreEqual(WallView.OnWall, _status.View, "limited tracking is no loss");
@@ -60,11 +60,13 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void ABriefLoss_FloatsThePieces_ButNeverAsks()
+        public void ALoss_FadesAt1s_NotBefore_ButAsksOnlyAt2s()
         {
-            var s = Run(1.9, ArSessionState.Lost);
+            var s = Run(0.9, ArSessionState.Lost);
             Assert.AreEqual(WallView.Lost, s.Next.View);
-            Assert.IsTrue(s.FloatPieces, "lost: the pieces float");
+            Assert.IsFalse(s.Faded, "0-1 s: nothing");
+            s = Run(1.0, ArSessionState.Lost);
+            Assert.IsTrue(s.Faded, "1.9 s lost: the wall's content faded");
             CollectionAssert.IsEmpty(_asks, "under 2 s: no question");
             Run(0.1, ArSessionState.Tracking);
             CollectionAssert.IsEmpty(_asks);
@@ -136,16 +138,67 @@ namespace TileStories.Editor.Tests
             Run(1, ArSessionState.Lost);
             var s = Run(0.1, ArSessionState.Tracking);
             Assert.AreEqual(WallView.Settling, s.Next.View, "found: settling");
-            Assert.IsTrue(s.FloatPieces, "still afloat");
+            Assert.IsTrue(s.Faded, "still held");
             s = Run(0.1, ArSessionState.Tracking);
-            Assert.IsTrue(s.FloatPieces, "200 ms: afloat");
+            Assert.IsTrue(s.Faded, "200 ms: held");
             s = Run(0.2, ArSessionState.Tracking);
             Assert.AreEqual(WallView.OnWall, s.Next.View, "past 300 ms: settled");
-            Assert.IsFalse(s.FloatPieces);
+            Assert.IsFalse(s.Faded);
 
             Run(1, ArSessionState.Lost);
             s = Run(0.1, ArSessionState.Tracking, settle: 0);
             Assert.AreEqual(WallView.OnWall, s.Next.View, "reduced motion: settles at once");
+        }
+
+        [Test]
+        public void Found_OnlyAfterAFadedLoss_ShownFoundForS_ThenGone_SeenEarlier()
+        {
+            Run(0.5, ArSessionState.Lost);
+            var s = Run(0.1, ArSessionState.Tracking);
+            Assert.IsFalse(s.Found, "a glitch under Fades after: no Wall found");
+            Assert.IsFalse(s.FoundShown);
+            Run(1, ArSessionState.Tracking);
+            Run(1.5, ArSessionState.Relocalising);
+            s = Run(0.1, ArSessionState.Tracking);
+            Assert.IsTrue(s.Found, "found after a fade: once");
+            Assert.IsTrue(s.FoundShown);
+            s = Run(3.8, ArSessionState.Tracking);
+            Assert.IsFalse(s.Found, "raised once");
+            Assert.IsTrue(s.FoundShown, "still within 4 s");
+            s = Run(0.2, ArSessionState.Tracking);
+            Assert.IsFalse(s.FoundShown, "gone by itself at 4 s");
+            Run(2, ArSessionState.Lost);
+            Run(0.1, ArSessionState.Tracking);
+            _status = WallViewRule.FoundSeen(_status);
+            Assert.AreEqual(-1, _status.FoundS, "OK closes it sooner");
+            s = Run(0.1, ArSessionState.Tracking, place: "p1");
+            Assert.IsFalse(s.FoundShown);
+            s = Run(0.1, ArSessionState.Limited);
+            Run(1.5, ArSessionState.Lost);
+            s = Run(0.1, ArSessionState.Limited);
+            Assert.IsTrue(s.Found, "limited tracking counts as found");
+            s = WallViewRule.Step(_status, new WallViewInput { Dt = 0.1, Session = ArSessionState.Tracking, FoundForS = 0.15 });
+            _status = s.Next;
+            s = WallViewRule.Step(_status, new WallViewInput { Dt = 0.1, Session = ArSessionState.Tracking, FoundForS = 0.15 });
+            Assert.IsFalse(s.FoundShown, "found_s is read");
+        }
+
+        [Test]
+        public void StartUp_LocalisingNeverFades_NeverAsks_NeverFound()
+        {
+            var s = Run(60, ArSessionState.Localising);
+            Assert.IsFalse(s.Faded, "the first search is no loss");
+            CollectionAssert.IsEmpty(_asks, "start-up never asks");
+            s = Run(0.1, ArSessionState.Tracking);
+            Assert.IsFalse(s.Found, "the first lock is never Wall found");
+            Assert.IsFalse(s.FoundShown);
+        }
+
+        [Test]
+        public void FadeAfter_IsRead()
+        {
+            var s = WallViewRule.Step(new WallViewStatus(), new WallViewInput { Dt = 0.3, Session = ArSessionState.Lost, FadeAfterS = 0.25 });
+            Assert.IsTrue(s.Faded, "fade_after_s 0.25: faded at 0.3 s");
         }
     }
 }

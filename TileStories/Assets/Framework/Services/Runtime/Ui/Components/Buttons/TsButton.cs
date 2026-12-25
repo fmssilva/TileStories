@@ -98,7 +98,11 @@ namespace TileStories.Services
             bool check = Checked;
             var state = Shown;
             bool system = ClassListContains(Block + "--tone-system");
-            if (system && TsSurface.Worn(this)) { TsSurface.Bare(this); TsSurface.Ink(this, null); }
+            if (system)
+            {
+                if (TsSurface.Worn(this)) TsSurface.Bare(this);
+                TsSurface.Ink(this, null);
+            }
             if (system || !Worn(state, check))
                 ButtonStates.Show(this, Block, this, state, Role, TsHalo.Pill, _words, _icon);
             EnableInClassList(Block + "--checked", check);

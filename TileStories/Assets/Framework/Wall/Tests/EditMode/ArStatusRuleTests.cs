@@ -1,4 +1,4 @@
-// Tests for ArStatusRule: the AR button's dot, its notice or mark, its panel's rows, the fold.
+// ArStatusRule: dot, notice or mark, panel rows, fold, question, found.
 using System.Linq;
 using NUnit.Framework;
 using TileStories.Data;
@@ -88,6 +88,44 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(ArStatusRule.OffersPick(In(ArSessionState.Tracking), o), "a good session: no pick");
             Assert.IsFalse(ArStatusRule.OffersPick(In(ArSessionState.Limited), new ArPanelSettings { photo = false }), "Offer the wall's photo off");
             Assert.IsFalse(ArStatusRule.OffersPick(new ArStatusInput { State = ArSessionState.Lost, NoAr = true }, o), "no AR: nothing to offer");
+        }
+
+        [Test]
+        public void TheQuestion_EyebrowWallLost_TheActionIsTheMessage_ScanIcon()
+        {
+            var n = ArStatusRule.NoticeOf(new ArStatusInput { State = ArSessionState.Lost, StateS = 3, Asking = true });
+            Assert.AreEqual(ArStatusRule.Notice, n.Form);
+            Assert.AreEqual("off_wall_title", n.Eyebrow, "small eyebrow «Wall lost»");
+            Assert.AreEqual("off_wall_line", n.Title, "the message is the action");
+            Assert.AreEqual(TileStories.Services.TsIcons.ArSearching, n.Icon, "the scan icon");
+            Assert.IsTrue(n.Ask);
+            Assert.IsFalse(n.Ok, "no green");
+        }
+
+        [Test]
+        public void AfterContinue_TheMarkPointsAtTheWall_WithTheScanIcon()
+        {
+            var n = ArStatusRule.NoticeOf(new ArStatusInput { State = ArSessionState.Lost, StateS = 0.2, Continuing = true });
+            Assert.AreEqual(ArStatusRule.Mark, n.Form, "a pill, not a notice");
+            Assert.AreEqual("off_wall_point", n.Title);
+            Assert.AreEqual(TileStories.Services.TsIcons.ArSearching, n.Icon);
+            Assert.IsTrue(ArStatusRule.Stays(ArStatusRule.Id(new ArStatusInput { State = ArSessionState.Lost, Continuing = true })), "it stays while lost");
+        }
+
+        [Test]
+        public void Found_GreenWithOk_NoClose_StaysWhileTheFlowShowsIt_OnlyWhenTracking()
+        {
+            var i = new ArStatusInput { State = ArSessionState.Tracking, Found = true };
+            Assert.AreEqual(ArStatusRule.Found, ArStatusRule.Id(i));
+            Assert.AreEqual("ok", ArStatusRule.Dot(i));
+            var n = ArStatusRule.NoticeOf(i);
+            Assert.AreEqual("ar_found", n.Title);
+            Assert.AreEqual(ArStatusRule.ActOk, n.Action);
+            Assert.IsTrue(n.Ok, "the green status");
+            Assert.AreEqual(TileStories.Services.TsIcons.Check, n.Icon);
+            Assert.AreEqual(-1, ArStatusRule.FoldAfterS(ArStatusRule.Found, false), "the flow times it (found_s), not the fold");
+            Assert.AreEqual(ArStatusRule.NoWall, ArStatusRule.Id(new ArStatusInput { State = ArSessionState.Lost, Found = true }), "lost again: no found");
+            Assert.AreEqual(ArStatusRule.Finding, ArStatusRule.Id(new ArStatusInput { State = ArSessionState.Localising }), "start-up: the search, never found");
         }
     }
 }

@@ -18,7 +18,7 @@ namespace TileStories.Editor.Tests
             (PlaceState.Inside, new[] { PlaceSeen.Chosen, PlaceSeen.Shown, PlaceSeen.Leaves, PlaceSeen.Shown, PlaceSeen.Item, PlaceSeen.BesidePiece, PlaceSeen.Dimmed }, false),
             (PlaceState.Placing, new[] { PlaceSeen.Shown, PlaceSeen.Outline, PlaceSeen.None, PlaceSeen.Dock, PlaceSeen.Arriving, PlaceSeen.LooksAtSpot, PlaceSeen.Inert }, true),
             (PlaceState.WallAnimating, new[] { PlaceSeen.Hidden, PlaceSeen.None, PlaceSeen.None, PlaceSeen.Dock, PlaceSeen.Overlay, PlaceSeen.None, PlaceSeen.Hidden }, false),
-            (PlaceState.Lost, new[] { PlaceSeen.Kept, PlaceSeen.Kept, PlaceSeen.Kept, PlaceSeen.Dock, PlaceSeen.Float, PlaceSeen.None, PlaceSeen.Kept }, false),
+            (PlaceState.Lost, new[] { PlaceSeen.Kept, PlaceSeen.None, PlaceSeen.Frozen, PlaceSeen.Frozen, PlaceSeen.Frozen, PlaceSeen.None, PlaceSeen.Kept }, false),
             (PlaceState.Handling, new[] { PlaceSeen.Inert, PlaceSeen.Kept, PlaceSeen.Kept, PlaceSeen.Kept, PlaceSeen.Kept, PlaceSeen.Kept, PlaceSeen.Inert }, true),
         };
 

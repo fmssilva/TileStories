@@ -1,9 +1,10 @@
+// The UI cues' settings as the author writes them.
+// One UiCue a cue id (haptic, sound, volume); Defaults in UiCueRule's order (wall_found: U-WC2-8d).
 using System;
 using System.Collections.Generic;
 
 namespace TileStories.Services
 {
-    // The UI cues' settings as the author writes them.
     [Serializable]
     public class UiCueSettings
     {
@@ -44,6 +45,7 @@ namespace TileStories.Services
             new UiCue("page", "selection", "page", 0.7f),
             new UiCue("snapped", "success", "reward", 0.6f),
             new UiCue("snap_hint", "selection", "none", 1f),
+            new UiCue("wall_found", "light", "none", 1f),
         };
     }
 }

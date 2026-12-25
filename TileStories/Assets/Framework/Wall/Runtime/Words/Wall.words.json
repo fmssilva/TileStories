@@ -265,30 +265,51 @@
     {
       "key": "off_wall_title",
       "owner": "wall:off",
-      "where": "The lost-wall question's title (U-WC2-3): the localiser no longer knows where the wall is.",
-      "cells": [{"key": "en", "value": "We lost the wall."}, {"key": "pt", "value": "Perdemos a parede."}],
-      "lab": [{"key": "en", "value": "We lost the wall."}, {"key": "pt", "value": "Perdemos a parede."}]
+      "where": "The lost-wall question's eyebrow (U-WC2-8d): the localiser no longer knows where the wall is.",
+      "cells": [{"key": "en", "value": "Wall lost"}, {"key": "pt", "value": "Parede perdida"}],
+      "lab": [{"key": "en", "value": "Wall lost"}, {"key": "pt", "value": "Parede perdida"}]
     },
     {
       "key": "off_wall_line",
       "owner": "wall:off",
-      "where": "The lost-wall question's line under its title.",
-      "cells": [{"key": "en", "value": "Point at the wall to find it again, or see it all on screen."}, {"key": "pt", "value": "Aponta para a parede para a voltar a encontrar, ou vê tudo no ecrã."}],
-      "lab": [{"key": "en", "value": "Point at the wall to find it again, or see it all on screen."}, {"key": "pt", "value": "Aponta para a parede para a voltar a encontrar, ou vê tudo no ecrã."}]
+      "where": "The lost-wall question's message: the ideal action.",
+      "cells": [{"key": "en", "value": "Point your phone at the wall to see everything again."}, {"key": "pt", "value": "Aponta o telemóvel para a parede para veres tudo outra vez."}],
+      "lab": [{"key": "en", "value": "Point your phone at the wall to see everything again."}, {"key": "pt", "value": "Aponta o telemóvel para a parede para veres tudo outra vez."}]
     },
     {
       "key": "off_wall_screen",
       "owner": "wall:off",
       "where": "The lost-wall question's button: the same page on the screen.",
-      "cells": [{"key": "en", "value": "See it on screen"}, {"key": "pt", "value": "Ver no ecrã"}],
-      "lab": [{"key": "en", "value": "See it on screen"}, {"key": "pt", "value": "Ver no ecrã"}]
+      "cells": [{"key": "en", "value": "Continue on screen"}, {"key": "pt", "value": "Continuar no ecrã"}],
+      "lab": [{"key": "en", "value": "Continue on screen"}, {"key": "pt", "value": "Continuar no ecrã"}]
     },
     {
       "key": "off_wall_continue",
       "owner": "wall:off",
-      "where": "The lost-wall question's button: stay on the wall.",
-      "cells": [{"key": "en", "value": "Continue on the wall"}, {"key": "pt", "value": "Continuar na parede"}],
-      "lab": [{"key": "en", "value": "Continue on the wall"}, {"key": "pt", "value": "Continuar na parede"}]
+      "where": "The lost-wall question's button: close it, the piece stays as it is.",
+      "cells": [{"key": "en", "value": "Continue as you are"}, {"key": "pt", "value": "Continuar assim"}],
+      "lab": [{"key": "en", "value": "Continue as you are"}, {"key": "pt", "value": "Continuar assim"}]
+    },
+    {
+      "key": "off_wall_point",
+      "owner": "wall:off",
+      "where": "The pill after Continue as you are, while the wall is still lost.",
+      "cells": [{"key": "en", "value": "Point at the wall to see everything again"}, {"key": "pt", "value": "Aponta para a parede para veres tudo outra vez"}],
+      "lab": [{"key": "en", "value": "Point at the wall to see everything again"}, {"key": "pt", "value": "Aponta para a parede para veres tudo outra vez"}]
+    },
+    {
+      "key": "ar_found",
+      "owner": "wall:off",
+      "where": "The notice when the wall is found again after a real loss.",
+      "cells": [{"key": "en", "value": "Wall found. AR is working again."}, {"key": "pt", "value": "Parede encontrada. A RA voltou a funcionar."}],
+      "lab": [{"key": "en", "value": "Wall found. AR is working again."}, {"key": "pt", "value": "Parede encontrada. A RA voltou a funcionar."}]
+    },
+    {
+      "key": "ar_found_ok",
+      "owner": "wall:off",
+      "where": "The found notice's button: it closes.",
+      "cells": [{"key": "en", "value": "OK"}, {"key": "pt", "value": "OK"}],
+      "lab": [{"key": "en", "value": "OK"}, {"key": "pt", "value": "OK"}]
     },
     {
       "key": "stand_move",

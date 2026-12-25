@@ -42,8 +42,18 @@ namespace TileStories.Wall
 
         public void Enter(PlaceState state)
         {
+            if (state != PlaceState.Lost && _layer.OffWall.Holds(this, state, out var was))
+            {
+                if (state == PlaceState.Placing && was != PlaceState.Placing) _before = was;
+                if (State == PlaceState.Lost)
+                {
+                    Apply(Show);
+                    return;
+                }
+                state = PlaceState.Lost;
+            }
             if (state == State) return;
-            if (state == PlaceState.Placing) _before = State == PlaceState.Placing ? _before : State;
+            if (state == PlaceState.Placing) _before = State == PlaceState.Placing || State == PlaceState.Lost ? _before : State;
             State = state;
             bool inert = PlaceGroupRule.Of(state).Inert;
             if (inert && _hold == null) _hold = _layer.Hold();
@@ -77,12 +87,14 @@ namespace TileStories.Wall
                 _page = v.Page;
                 Redock(_panel);
                 _panel.SetHeld(v.Identity == PlaceSeen.Inert);
+                _panel.Freeze(v.Page == PlaceSeen.Frozen);
             }
             foreach (var p in _pieces)
             {
                 if (p == null) continue;
-                if (v.Laid == PlaceSeen.Float) p.Float();
-                else p.Find();
+                if (v.Laid != PlaceSeen.Frozen) p.Find();
+                else if (p == _layer.Active) p.Freeze();
+                else p.Fade(true);
             }
             bool othersGone = v.Others == PlaceSeen.Hidden || v.Others == PlaceSeen.Dimmed, ownGone = v.Identity == PlaceSeen.Hidden;
             if (!othersGone && !ownGone && !_faded) return;
@@ -202,6 +214,7 @@ namespace TileStories.Wall
             _pieces.Add(piece);
             if (WorldMediaRule.Aided(piece.Verb) && spotId != null) Enter(PlaceState.Placing);
             Laid?.Invoke(piece);
+            if (State == PlaceState.Lost) Apply(Show);
             return piece;
         }
 
@@ -234,7 +247,7 @@ namespace TileStories.Wall
             Settled();
         }
 
-        private void Settled()
+        internal void Settled()
         {
             if (State == PlaceState.Placing && _pieces.TrueForAll(p => p == null || p.IsSnapped || p.Floating || p.Returning)) Enter(_before == PlaceState.Placing ? PlaceState.Rest : _before);
         }

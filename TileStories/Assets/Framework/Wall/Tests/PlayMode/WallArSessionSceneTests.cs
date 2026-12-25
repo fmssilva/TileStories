@@ -1,5 +1,5 @@
 // The AR session on the real wall: lose, find, hint, flat wall
-// The real LivingRoomScene's mock tracker: lost, the markers stay (§20); the device back, Relocalising; the lock, the same markers.
+// The real LivingRoomScene's mock tracker: lost, the markers stay 1 s then fade; the device back, Relocalising; the lock, the same markers.
 // The hint comes out of the AR button after 1 s lost (not with its row off) and leaves on the find; no AR: the flat wall.
 using System.Collections;
 using System.Collections.Generic;
@@ -35,6 +35,8 @@ namespace TileStories.Tests
             if (AppNetwork.Service != null) AppNetwork.Service.StandIn = null;
             if (AppScreens.Router != null && AppScreens.Router.View != RouterRule.Main) AppScreens.Router.Go(RouterRule.Main, RouterRule.Closed, true);
             yield return Until(() => ar.State == ArSessionState.Tracking && Session.SpawnedMarkers.All(m => m == null || m.ContentShown));
+            WorldLayer.Of(Session)?.OffWall.Forget();
+            MainScreenHost.Current?.ArPop?.Reset();
             yield return Wait(MaxReveal() + 0.2f);
         }
 
@@ -50,7 +52,7 @@ namespace TileStories.Tests
 
         [Category("Core")]
         [UnityTest]
-        public IEnumerator LoseTheWall_TheMarkersStay_FindIt_RelocalisingThenTracking_TheSameMarkers()
+        public IEnumerator LoseTheWall_TheMarkersStay1s_ThenFade_FindIt_RelocalisingThenTracking_TheSameMarkersBack()
         {
             var ar = Ar;
             var before = Session.SpawnedMarkers.Where(m => m != null).ToList();
@@ -70,15 +72,15 @@ namespace TileStories.Tests
             Assert.AreEqual(ArSessionState.Lost, ar.State, "the device lost tracking: Lost");
             Assert.IsFalse(surface.IsLocalised, "lost: not steady (the card's place in AR waits)");
             Assert.AreEqual(1, changes, "one change for the card");
-            yield return Wait(2f + MaxReveal());
-            Assert.GreaterOrEqual(Time.realtimeSinceStartup - lostAt, 2f, "precondition: well past the old 1 s fade");
-            Assert.IsTrue(ar.ContentShown && before.All(m => m.ContentShown), "lost: nothing fades (§20)");
-            Assert.IsTrue(shown.All(m => AlphaOf(m) > 0.5f), "the drawn markers stay drawn");
+            yield return Wait(Mathf.Max(0f, (float)WallViewRule.FadeAfterS - 0.4f - (Time.realtimeSinceStartup - lostAt)));
+            Assert.IsTrue(ar.ContentShown && before.All(m => m.ContentShown), "lost under 1 s: nothing fades (§20)");
+            yield return Wait(1f + MaxReveal());
+            Assert.IsTrue(!ar.ContentShown && before.All(m => !m.ContentShown), "a real loss past 1 s: the wall's content fades (U-WC2-8d)");
 
             Mock.Device = DeviceTracking.Tracking;
             yield return Until(() => ar.State == ArSessionState.Relocalising);
             Assert.AreEqual(ArSessionState.Relocalising, ar.State, "the device back without a lock: Relocalising");
-            Assert.IsTrue(ar.ContentShown && before.All(m => m.ContentShown), "relocalising: shown");
+            Assert.IsFalse(ar.ContentShown, "relocalising: still faded until the lock");
             Assert.IsFalse(surface.IsLocalised, "relocalising: not steady");
             yield return Wait(0.5f);
             Assert.AreEqual(ArSessionState.Relocalising, ar.State, "waits for the lock");
@@ -129,8 +131,9 @@ namespace TileStories.Tests
 
             Ar.DeviceStandIn = null;
             Mock.Lock();
-            yield return Until(() => !pop.Open);
-            Assert.IsFalse(pop.Open, "found: the hint goes back into the button");
+            yield return Until(() => pop.View.Notice == null || pop.View.Notice.Words != AppWords.Get("main_hint"));
+            Assert.IsTrue(pop.View.Notice == null || pop.View.Notice.Words != AppWords.Get("main_hint"), "found: the hint goes back into the button");
+            Assert.IsTrue(!pop.Open || pop.StateId == ArStatusRule.Found, "only Wall found may follow a loss past 1 s (U-WC2-8d)");
             Assert.AreEqual("ok", pop.Button.Status);
         }
 

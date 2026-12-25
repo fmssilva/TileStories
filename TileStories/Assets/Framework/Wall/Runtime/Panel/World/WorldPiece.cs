@@ -233,6 +233,7 @@ namespace TileStories.Wall
         {
             if (this == null || Returning) return;
             Returning = true;
+            Unfreeze();
             Let();
             _returnTo = to ?? _origin ?? AwayRect();
             _controlsOn = false;
@@ -256,11 +257,54 @@ namespace TileStories.Wall
 
         public double FlySeconds => WorldClassResolver.FlyOf(_kind, _layer != null ? _layer.World : null, _layer != null ? _layer.App : null);
 
-        public void Float()
+        public bool Frozen => _glass.HasValue;
+        public float Alpha => _alpha;
+
+        public void Freeze()
         {
             Let();
             _follow.Float();
             Floating = true;
+            if (BarOpen) FoldBar(false);
+            var cam = Camera.main;
+            var body = _body.Body.transform;
+            if (cam != null) _glass = (cam.transform.InverseTransformPoint(body.position), Quaternion.Inverse(cam.transform.rotation) * body.rotation);
+        }
+
+        public void Fade(bool gone) => _alphaTo = gone ? 0f : 1f;
+
+        private bool Unfreeze()
+        {
+            _alphaTo = 1f;
+            if (!_glass.HasValue) return false;
+            _glass = null;
+            _centre = _body.Body.transform.position;
+            return true;
+        }
+
+        private (Vector3 at, Quaternion turn)? _glass;
+        private float _alpha = 1f, _alphaTo = 1f;
+
+        private void StepAlpha()
+        {
+            if (Mathf.Approximately(_alpha, _alphaTo)) return;
+            bool still = !UiMotion.Plays(_view.Host, MotionRule.Transition);
+            _alpha = still ? _alphaTo : Mathf.MoveTowards(_alpha, _alphaTo, Time.unscaledDeltaTime / Mathf.Max(1e-3f, OffWallFlow.SettleS));
+            _body.Alpha = _alpha;
+        }
+
+        private bool Still(Camera cam, Transform wall)
+        {
+            if (!_glass.HasValue && _alphaTo > 0f) return false;
+            if (_glass.HasValue)
+            {
+                var c = cam.transform;
+                _body.Body.transform.SetPositionAndRotation(c.TransformPoint(_glass.Value.at), c.rotation * _glass.Value.turn);
+            }
+            _controls.Show(default, default, false, false, false, false, false, false);
+            _view.Show(default, null, null, EdgeSide.None, 0f, SeenRect, Area, null);
+            _view.ShowWalk(default);
+            return true;
         }
 
         private void Stays() => _follow.Stay();
@@ -299,6 +343,7 @@ namespace TileStories.Wall
 
         public void Find()
         {
+            if (Unfreeze()) Floating = true;
             if (Floating && IsSnapped && _spot != null)
             {
                 var cam = Camera.main;
@@ -332,6 +377,8 @@ namespace TileStories.Wall
                 Dress(cam, wall);
                 return;
             }
+            StepAlpha();
+            if (Still(cam, wall)) return;
             Coast();
             var clear = _layer.PieceClear(this);
             var keys = AppSettings.Service;

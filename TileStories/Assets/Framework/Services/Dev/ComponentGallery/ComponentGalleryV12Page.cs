@@ -113,6 +113,15 @@ namespace TileStories.DevTools
             notice.Below = System.Array.Exists(actions, a => a == "Download" || a == "Try again");
             Place(notice, 14f, 74f, 362f, float.NaN);
             phone.Add(notice);
+            if (look == 2)
+            {
+                var asked = new TsNotice("Point your phone at the wall to see everything again.", "system", "info") { name = "v12-alert-eyebrow", Eyebrow = "Wall lost", Icon = TsIcons.ArSearching };
+                asked.AddAction("Continue as you are", () => { });
+                asked.AddAction("Continue on screen", () => { });
+                asked.Column = true;
+                Place(asked, 14f, 300f, 362f, float.NaN);
+                phone.Add(asked);
+            }
             return phone;
         }
 

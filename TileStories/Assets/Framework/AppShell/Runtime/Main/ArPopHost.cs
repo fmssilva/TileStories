@@ -1,4 +1,6 @@
-// The AR button's pop: notice, lost wall's question, or status panel.
+// The AR button's pop: notice, lost wall's question, found, or status panel.
+// U-WC2-8d: a notice the visitor did not ask for (the question, the mark, Found) goes in the system notices' dock, stacked with the others,
+// coming and going at once like them; the scan corners breathe while the visitor continues on the lost wall (ScanFrameView Hold) and open when the flow finds it.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -16,6 +18,9 @@ namespace TileStories.AppShell
         private bool _asked, _open, _leaving, _atButton;
         private string _id, _folded, _quiet, _drawn = "";
         private double _t0;
+        private OffWallFlow _flow;
+        private ScanFrameView _scan;
+        private AppNoticesHost _notices;
 
         public TsIconButton Button { get; set; }
         public System.Func<float> HeadFoot { get; set; }
@@ -43,7 +48,8 @@ namespace TileStories.AppShell
             _asked = false;
             _leaving = true;
             var pop = _view.Root;
-            UiEffects.Leave(pop, EffectRoles.EnterPanel, pivot: Pivot(), done: Gone);
+            if (Docked) Gone();
+            else UiEffects.Leave(pop, EffectRoles.EnterPanel, pivot: Pivot(), done: Gone);
         }
 
         public bool Question => _open && !_leaving && _id == ArStatusRule.Ask;
@@ -58,6 +64,7 @@ namespace TileStories.AppShell
         public void Sync(VisualElement root, bool shows)
         {
             var flow = OffWall;
+            Follow(flow, shows);
             if (flow != null) flow.GuideSpeaking = AppUnprompted.GuideSpeaking();
             if (_root != root)
             {
@@ -79,7 +86,7 @@ namespace TileStories.AppShell
             }
             input.StateS = Mathf.Max((float)input.StateS, (float)(Now - _t0));
             _atButton = shows && Button != null && Button.panel != null && Button.worldBound.height > 0f;
-            bool visible = _atButton || id == ArStatusRule.Ask && _root.panel != null;
+            bool visible = _atButton || (id == ArStatusRule.Ask || id == ArStatusRule.Found || id == ArStatusRule.NoWall && input.Continuing) && _root.panel != null;
             var notice = ArStatusRule.NoticeOf(input);
             bool wantNotice = notice.Form != "" && _folded != _id;
             bool wantPanel = _asked && Settings.form == ArStatusRule.FormStatus;
@@ -99,6 +106,7 @@ namespace TileStories.AppShell
                 else if (wantNotice) _view.ShowNotice(notice, notice.Pick && ArStatusRule.OffersPick(input, Settings));
                 else _view.Clear();
             }
+            Dock(!_asked && !wantPanel && _view.Notice != null && (id == ArStatusRule.Ask || id == ArStatusRule.Found || id == ArStatusRule.NoWall && input.Continuing));
             Place();
             if (!_open && !_leaving && (_view.Notice != null || _view.Panel != null)) Show(false);
             double fold = ArStatusRule.FoldAfterS(id, _asked);
@@ -112,6 +120,37 @@ namespace TileStories.AppShell
             _id = _folded = _quiet = null;
             _drawn = "";
             _view.Clear();
+            Dock(false);
+            Follow(null, false);
+            _scan?.RemoveFromHierarchy();
+            _scan = null;
+        }
+
+        public ScanFrameView Scan => _scan != null && _scan.parent != null ? _scan : null;
+
+        private void Follow(OffWallFlow flow, bool shows)
+        {
+            if (flow != _flow)
+            {
+                if (_flow != null) _flow.Found -= OnFound;
+                _flow = flow;
+                if (_flow != null) _flow.Found += OnFound;
+            }
+            bool searching = flow != null && flow.Continuing && flow.View == WallView.Lost;
+            var layer = AppLaunchHost.Host?.ScreensLayer;
+            if (searching && Scan == null && layer != null) _scan = ScanFrameView.Play(layer, true);
+            else if (!searching && Scan != null && Scan.Hold) { _scan.RemoveFromHierarchy(); _scan = null; }
+            var wall = AppLaunchHost.Wall;
+            var ar = wall != null ? WallArSessionHost.Of(wall) : null;
+            if (shows && layer != null && ar != null && !ar.Flat && ar.State == ArSessionState.Localising && layer.Q<ScanFrameView>() == null) ScanFrameView.Play(layer);
+        }
+
+        private void OnFound()
+        {
+            var layer = AppLaunchHost.Host?.ScreensLayer;
+            if (Scan == null && layer != null) _scan = ScanFrameView.Play(layer, true);
+            Scan?.Found();
+            _scan = null;
         }
 
         private static ArPanelSettings Settings => (AppLaunchHost.Settings.main?.arPanel) ?? new ArPanelSettings();
@@ -125,7 +164,8 @@ namespace TileStories.AppShell
             if (fresh) _drawn = "";
             var pop = _view.Root;
             pop.style.display = DisplayStyle.Flex;
-            pop.schedule.Execute(() => { if (_open && !_leaving) UiEffects.Enter(pop, EffectRoles.EnterPanel, pivot: Pivot()); });
+            if (Docked) return;
+            pop.schedule.Execute(() => { if (_open && !_leaving && !Docked) UiEffects.Enter(pop, EffectRoles.EnterPanel, pivot: Pivot()); });
         }
 
         private void Hide()
@@ -156,9 +196,36 @@ namespace TileStories.AppShell
             Button.tooltip = AppWords.Get("ar_btn") + " · " + AppWords.Get("ar_st_" + Dot);
         }
 
+        public bool Docked => _view.Root.parent is SystemNoticeDock;
+
+        private void Dock(bool on)
+        {
+            var pop = _view.Root;
+            if (on && _notices == null) _notices = AppNoticesHost.Current;
+            var dock = _notices != null ? _notices.Dock : null;
+            if (on && dock != null)
+            {
+                if (pop.parent != dock) dock.Put(Id, pop);
+                pop.style.position = Position.Relative;
+                pop.style.top = pop.style.left = pop.style.right = StyleKeyword.Null;
+                pop.style.width = StyleKeyword.Auto;
+                pop.style.maxWidth = StyleKeyword.None;
+                pop.style.alignSelf = Align.Stretch;
+                return;
+            }
+            if (pop.parent is not SystemNoticeDock docked || _root == null) return;
+            docked.Put(Id, null);
+            pop.name = ArStatusPanelView.PopClass;
+            pop.RemoveFromClassList(SystemNoticeDock.ItemClass);
+            pop.style.position = StyleKeyword.Null;
+            pop.style.width = pop.style.maxWidth = StyleKeyword.Null;
+            pop.style.alignSelf = StyleKeyword.Null;
+            _root.Add(pop);
+        }
+
         private void Place()
         {
-            if (_root == null) return;
+            if (_root == null || Docked) return;
             var r = _root.worldBound;
             var pop = _view.Root;
             if (!_atButton)
@@ -205,6 +272,8 @@ namespace TileStories.AppShell
                 PackFull = AppPacks.Service != null && AppPacks.Service.State == PackState.Done,
                 CanRelocalise = false,
                 Asking = OffWall != null && OffWall.Asking != "",
+                Continuing = OffWall != null && OffWall.Continuing,
+                Found = OffWall != null && OffWall.FoundShown,
             };
         }
 
@@ -217,6 +286,7 @@ namespace TileStories.AppShell
                 case ArStatusRule.ActCamera: Fold(); AppLaunchHost.TurnOnCamera(); break;
                 case ArStatusRule.ActScreen: Answer(OffWallAnswer.Screen); if (!PathPage.ToScreenHere()) MediaGalleryMount.Current?.ToScreen(); break;
                 case ArStatusRule.ActContinue: Answer(OffWallAnswer.Continue); break;
+                case ArStatusRule.ActOk: OffWall?.FoundSeen(); break;
                 case ArStatusRule.ActSettings: Fold(); AppActions.Current.Run(AppShellActions.Settings, new ActionContext { Host = "main", From = "the AR status panel" }); break;
                 default: Fold(); break;
             }
@@ -227,7 +297,7 @@ namespace TileStories.AppShell
         private void Answer(OffWallAnswer answer)
         {
             OffWall?.Answer(answer);
-            _folded = _quiet = ArStatusRule.NoWall;
+            _folded = _quiet = answer == OffWallAnswer.Screen ? ArStatusRule.NoWall : null;
             _asked = false;
             if (_open && !_leaving) Hide();
         }

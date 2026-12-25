@@ -1,4 +1,5 @@
-// The AR button's pure rule: dot, notice, question, status panel rows.
+// The AR button's pure rule: dot, notice, question, found, status panel rows.
+// U-WC2-8d: the lost wall's question (eyebrow, the action as its message), the mark after Continue as you are, Found (green, OK; the flow times it).
 using System.Collections.Generic;
 using TileStories.Data;
 using TileStories.Services;
@@ -19,18 +20,22 @@ namespace TileStories.Wall
         public bool PackFull;
         public bool CanRelocalise;
         public bool Asking;
+        public bool Continuing;
+        public bool Found;
     }
 
     public sealed class ArNotice
     {
         public string Form = "";
         public string Icon = "";
+        public string Eyebrow = "";
         public string Title = "";
         public string Line = "";
         public string Action = "";
         public bool Pick;
         public bool Ask;
         public bool Warn;
+        public bool Ok;
     }
 
     public sealed class ArPanelRow
@@ -55,8 +60,8 @@ namespace TileStories.Wall
     {
         public const string FormStatus = "status", FormState = "state";
         public const string Mark = "mark", Notice = "notice";
-        public const string Ok = "", Finding = "finding", Again = "reloc", Limited = "limited", NoWall = "nowall", Flat = "flat", NoCam = "nocam", Ask = "ask";
-        public const string ActPhoto = "photo", ActLive = "live", ActAgain = "again", ActSettings = "settings", ActCamera = "camera", ActKeep = "keep", ActScreen = "screen", ActContinue = "continue";
+        public const string Ok = "", Finding = "finding", Again = "reloc", Limited = "limited", NoWall = "nowall", Flat = "flat", NoCam = "nocam", Ask = "ask", Found = "found";
+        public const string ActPhoto = "photo", ActLive = "live", ActAgain = "again", ActSettings = "settings", ActCamera = "camera", ActKeep = "keep", ActScreen = "screen", ActContinue = "continue", ActOk = "ok";
         public const double FoldS = 5, FindWordsS = 3, AgainWordsS = 4, LostWordsS = 1;
 
         public static string Id(ArStatusInput i)
@@ -64,6 +69,7 @@ namespace TileStories.Wall
             if (!i.CameraOn || i.CameraRefused) return NoCam;
             if (i.NoAr || i.OwnPhoto) return Flat;
             if (i.Asking) return Ask;
+            if (i.Found && (i.State == ArSessionState.Tracking || i.State == ArSessionState.Limited)) return Found;
             switch (i.State)
             {
                 case ArSessionState.Localising: return Finding;
@@ -89,7 +95,7 @@ namespace TileStories.Wall
             }
         }
 
-        public static bool Stays(string id) => id == NoWall || id == NoCam || id == Ask;
+        public static bool Stays(string id) => id == NoWall || id == NoCam || id == Ask || id == Found;
 
         public static double FoldAfterS(string id, bool asked) => Stays(id) ? -1 : asked ? FoldS * 2 : FoldS;
 
@@ -100,8 +106,10 @@ namespace TileStories.Wall
             {
                 case NoCam: return new ArNotice { Form = Mark, Icon = TsIcons.CameraOff, Title = "ar_nocam", Action = ActCamera };
                 case Flat: return i.OwnPhoto ? new ArNotice { Form = Notice, Icon = TsIcons.Media, Title = "main_flat", Action = ActLive } : new ArNotice { Form = Mark, Icon = TsIcons.Media, Title = "main_flat" };
-                case Ask: return new ArNotice { Form = Notice, Icon = TsIcons.ArPoint, Title = "off_wall_title", Line = "off_wall_line", Ask = true };
+                case Ask: return new ArNotice { Form = Notice, Icon = TsIcons.ArSearching, Eyebrow = "off_wall_title", Title = "off_wall_line", Ask = true };
+                case Found: return new ArNotice { Form = Notice, Icon = TsIcons.Check, Title = "ar_found", Action = ActOk, Ok = true };
             }
+            if (id == NoWall && i.Continuing) return new ArNotice { Form = Mark, Icon = TsIcons.ArSearching, Title = "off_wall_point" };
             if (!i.HintsOn) return new ArNotice();
             switch (id)
             {
@@ -151,6 +159,7 @@ namespace TileStories.Wall
                 case Limited: return "ar_fast_line";
                 case NoWall: return "main_hint_line";
                 case Ask: return "off_wall_line";
+                case Found: return "ar_ok_line";
                 case Flat:
                 case NoCam: return "ar_do_flat";
                 default: return "ar_ok_line";

@@ -1,20 +1,11 @@
-// The wall's AR session host: frame facts in, markers' content out
+// The wall's AR session host: frame facts in, markers' content out.
+// One per WallSession (Of): steps WallArSession each frame (unscaled time, foreground, device tracking, locks); the markers' content channel (hidden, never destroyed;
+// clusters follow), WallSteady, the hint, Resumed/WalkedOff. Faded: the lost wall's fade, set only by OffWallFlow (U-WC2-8d). Flat: no session step. Dev stand-ins only from DevTools.
 using System;
 using UnityEngine;
 
 namespace TileStories.Wall
 {
-    // One per WallSession, on its object (WallArSessionHost.Of(session); the session attaches it at Awake). Thin: each frame it reads
-    // the facts (the real time since the last frame, unscaled, so a step out of the background carries the whole gap; the app in front;
-    // the tracker's device tracking; a lock since the last frame) and steps WallArSession (ArSessionRule). Its answer:
-    //   - the markers' content channel (MarkerView.SetContentShown; their clusters follow): hidden, never destroyed, same instances;
-    //   - WallSteady: IArWall.IsLocalised (WallArSurface) and LookAwayRule's Tracking for Guide and Routes;
-    //   - the hint (Hint: the main AR screen's record main.hint, drawn by AppShell);
-    //   - Resumed / WalkedOff (typed events of WallArSession).
-    // The flat wall (Flat, set by AppShell for a phone without AR): no session step, the content shown, never steady; FlatWallView draws it.
-    // It and a wall with no tracker still follow the background (WallArSession.StepAway): their step back to the front raises Resumed.
-    // Dev stand-ins (DeviceStandIn: lose / find; NoArStandIn: a phone without AR) are set only by the dev tools (DevTools); a release
-    // build never sets them.
     [DisallowMultipleComponent]
     public sealed class WallArSessionHost : MonoBehaviour
     {
@@ -30,12 +21,21 @@ namespace TileStories.Wall
         public WallArSession Session { get; } = new WallArSession();
 
         public ArSessionState State => Session.Status.State;
-        public bool ContentShown => _flat || Session.ContentShown;
-        // The wall is where the app thinks it is (never on the flat wall: nothing stands in the room)
+        public bool ContentShown => _flat || Session.ContentShown && !_faded;
+
+        public bool Faded
+        {
+            get => _faded;
+            internal set
+            {
+                if (_faded == value) return;
+                _faded = value;
+                ApplyContent(true);
+            }
+        }
+        private bool _faded;
         public bool WallSteady => !_flat && Session.WallSteady;
 
-        // The main AR screen's hint now: Lost (after its fade), Relocalising and Limited show the one system hint (decision 3); the
-        // first search (Localising) is the scan frame's, the flat wall shows none
         public TrackingHint Hint
         {
             get
@@ -46,10 +46,8 @@ namespace TileStories.Wall
             }
         }
 
-        // Dev stand-in for the device's tracking (null: the tracker's own)
         public DeviceTracking? DeviceStandIn { get; set; }
 
-        // Dev stand-in: behave as a phone without AR
         public bool NoArStandIn
         {
             get => _noArStandIn;
@@ -57,20 +55,15 @@ namespace TileStories.Wall
         }
         private bool _noArStandIn;
 
-        // The phone runs no AR (the tracker says so, or the dev stand-in)
         public bool NoAr => _noAr;
         public event Action NoArChanged;
 
-        // Raised when WallSteady changes (WallArSurface's LocalisationChanged)
         public event Action SteadyChanged;
-        // Raised when the hint to show changes
         public event Action HintChanged;
 
-        // The flat wall drawn now (null: none)
         public FlatWallView FlatView => _flatView;
         public bool Flat => _flat;
 
-        // The session's host, attached on first use
         public static WallArSessionHost Of(WallSession session)
         {
             if (session == null) return null;
@@ -99,10 +92,8 @@ namespace TileStories.Wall
             if (_flatView != null) Destroy(_flatView.gameObject);
         }
 
-        // The AR session started (AppShell, at the camera's Allow): the time to the first lock counts from now
         public void SessionStarted() => Session.Started();
 
-        // Show or leave the flat wall (AppShell: a phone without AR whose App > Main AR screen says the flat wall); photo: the wall's
         public void ShowFlat(bool on, Texture2D photo = null)
         {
             if (on == _flat && (!on || _flatView != null)) return;
@@ -122,8 +113,6 @@ namespace TileStories.Wall
             HintChanged?.Invoke();
         }
 
-        // The app in front or not: a device's pause and focus (the Editor ignores them: a test run behind other windows is no
-        // background); tests and the dev tools call it to plant a background
         public void SetForeground(bool front)
         {
             _paused = !front;
@@ -148,7 +137,6 @@ namespace TileStories.Wall
             double now = Time.realtimeSinceStartupAsDouble;
             double dt = _lastT < 0 ? 0 : now - _lastT;
             _lastT = now;
-            // - the flat wall has no session, nor has a wall with no tracker (a test's bare wall): only their background is followed
             if (_flat || _tracker == null)
             {
                 Session.StepAway(!_paused && !_unfocused, dt);
@@ -179,10 +167,8 @@ namespace TileStories.Wall
 
         private void OnSteadyChanged(bool _) => SteadyChanged?.Invoke();
 
-        // The content channel changed: the markers fade with their own reveal's length (out after a loss, back on a find)
         private void OnContentChanged(bool _) => ApplyContent(true);
 
-        // The marker set changed (a spawn, a reconcile): the new markers take the channel at once
         private void ApplyContentNow() => ApplyContent(false);
 
         private void ApplyContent(bool fade)
@@ -197,7 +183,6 @@ namespace TileStories.Wall
                 clusterFade = Mathf.Max(clusterFade, f);
                 marker.SetContentShown(shown, f);
             }
-            // - a cluster fades with its members, as long as the longest of theirs
             foreach (var cluster in FindObjectsByType<MarkerClusterView>(FindObjectsSortMode.None))
                 cluster.RefreshContent(clusterFade);
         }
@@ -206,11 +191,9 @@ namespace TileStories.Wall
             TileStories.Services.AppMetrics.Log(WallArSession.MetricFeature, WallArSession.MetricEv, "flat");
 
 #if UNITY_EDITOR
-        // Dev: lose the wall (Editor Play: the component's menu; a device: the dev panel)
         [ContextMenu("Dev: lose the wall")]
         private void DevLose() => DeviceStandIn = DeviceTracking.None;
 
-        // Dev: the device tracks again (the tracker's next lock finds the wall)
         [ContextMenu("Dev: find the wall")]
         private void DevFind() => DeviceStandIn = null;
 #endif
