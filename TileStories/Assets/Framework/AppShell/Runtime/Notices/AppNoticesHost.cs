@@ -1,6 +1,6 @@
 // The app's system notices: the dock and what shows in it.
 // On the boot's object: the dock on the screens' notices layer under the wall's search, hidden while a first page shows;
-// the network's notice, the visit pack's offer and where to stand (StandingPillView) and a piece's reset undo (PieceResetToastView) drawn in it; the look's pick redraws them.
+// the network's notice, the visit pack's offer and a piece's reset undo (PieceResetToastView) drawn in it; where to stand (StandingPillView) beside the visitor figure, on the same layer; the look's pick redraws them.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -50,7 +50,7 @@ namespace TileStories.AppShell
             if (_search != null && _search.resolvedStyle.display != DisplayStyle.None) _dock.Under(_search.worldBound, screens.NoticesLayer);
             _network.Sync(_dock, AppNetwork.Service, AppUnprompted.Host);
             _offer.Sync(_dock, AppUnprompted.Host);
-            _standing.Sync(_dock, AppUnprompted.Host);
+            _standing.Sync(screens.NoticesLayer, _dock, AppUnprompted.Host, !firstPages);
             _reset.Sync(_dock);
         }
 

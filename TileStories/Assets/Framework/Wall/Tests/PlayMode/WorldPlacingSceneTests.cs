@@ -287,8 +287,7 @@ namespace TileStories.Tests
             Assert.IsFalse(piece.View.Figure.Drawn, "no visitor figure: one phone chevron only");
             Assert.AreEqual(StandingHint.Ok, layer.Standing.Pill, "no «Move this way» pill");
             var notices = TileStories.AppShell.AppNoticesHost.Current;
-            var dock = notices != null ? notices.Dock : null;
-            Assert.IsTrue(dock == null || dock.Of(WallRegistrations.StandId) == null, "nothing in the notices' dock");
+            Assert.IsTrue(notices == null || notices.Standing.Notice == null, "no standing pill");
         }
 
         [UnityTest]

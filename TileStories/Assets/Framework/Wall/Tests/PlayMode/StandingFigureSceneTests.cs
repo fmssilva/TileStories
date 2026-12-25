@@ -1,6 +1,6 @@
 // The visitor figure on the Panorama wall: way, arrival, setting, motion.
 // WorldStatesDemo.Walk and StandOff stand a visitor off the best spot: the figure runs the right way in the 8 floor directions (a diagonal when both axes are off), turns gold with its check once,
-// never covers the phone chevron or a shown kit button; wall.hints off hides it; its chevrons follow the one motion door. Prints (Explicit): the 7 demo states in 4 looks → rounds/U-WC2-8i.
+// never covers the phone chevron or a shown kit button; wall.hints off hides it; its chevrons follow the one motion door; its pill beside it, never in the system notices' row (Too close with hints off: alone, same spot). Prints (Explicit): 7 states → U-WC2-8i; pills → U-WC2-8j.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -8,6 +8,7 @@ using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using TileStories.AppShell;
 using TileStories.Services;
 using TileStories.Wall;
 
@@ -29,6 +30,23 @@ namespace TileStories.Tests
             }
         }
 
+        private static string PillEvidence
+        {
+            get
+            {
+                string to = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-WC2-8j"));
+                Directory.CreateDirectory(to);
+                return to;
+            }
+        }
+
+        private static readonly (int W, int H, string Name)[] Formats = { (390, 844, "phone"), (844, 390, "phoneland"), (1180, 820, "tabletland") };
+        private static readonly WorldStatesDemo.VisitorStep?[] PillSteps =
+        {
+            WorldStatesDemo.VisitorStep.Left, WorldStatesDemo.VisitorStep.Right, WorldStatesDemo.VisitorStep.Far, WorldStatesDemo.VisitorStep.Near, WorldStatesDemo.VisitorStep.Diagonal, null,
+        };
+
+        private static StandingPillView Pill => AppNoticesHost.Current != null ? AppNoticesHost.Current.Standing : null;
         private StandingFlow Flow => Layer.Standing;
         private TsHelperFigure Figure => Flow.Lead != null ? Flow.Lead.View.Figure : null;
 
@@ -44,7 +62,129 @@ namespace TileStories.Tests
         {
             ThemeController.SetMotion(_motion, _cut);
             if (AppSettings.Service != null) AppSettings.Service.Set(WallRegistrations.Hints, "");
+            AppUnprompted.GuideSpeaking = () => false;
             yield return null;
+        }
+
+        private static string PillName(WorldStatesDemo.VisitorStep? step) => step.HasValue ? step.Value.ToString().ToLowerInvariant() : "tooclose_hintsoff";
+
+        private IEnumerator PillFor(WorldStatesDemo.VisitorStep? step, bool hintsOff)
+        {
+            yield return Reset();
+            if (hintsOff) AppSettings.Service.Set(WallRegistrations.Hints, false);
+            else AppSettings.Service.Set(WallRegistrations.Hints, "");
+            AppUnprompted.GuideSpeaking = () => false;
+            AppUnprompted.Host?.NewVisitor();
+            yield return null;
+            if (step.HasValue) WorldStatesDemo.Walk(_session, step.Value);
+            else Assert.IsNotNull(WorldStatesDemo.Standing(_session, StandingHint.TooClose), "precondition: a piece laid, the visitor too close");
+            string id = step.HasValue ? WallRegistrations.StandId : WallRegistrations.TooCloseId;
+            bool figure = !hintsOff;
+            yield return Until(() => Pill != null && Pill.Showing == id && Pill.At.HasValue && (!figure || Figure != null && Figure.Drawn), 6f);
+            yield return Wait(0.4f);
+            Assert.AreEqual(id, Pill?.Showing, PillName(step) + ": the pill shows (hint " + Flow.Shown + ", pill " + Flow.Pill + ")");
+            Assert.IsTrue(Pill.At.HasValue, PillName(step) + ": placed beside the figure");
+        }
+
+        private static float Apart(Rect a, Rect b)
+        {
+            float dx = Mathf.Max(0f, Mathf.Max(a.xMin - b.xMax, b.xMin - a.xMax)), dy = Mathf.Max(0f, Mathf.Max(a.yMin - b.yMax, b.yMin - a.yMax));
+            return Mathf.Sqrt(dx * dx + dy * dy);
+        }
+
+        private void BesideTheFigure(string what, bool figure)
+        {
+            var notice = Pill.Notice;
+            var box = notice.worldBound;
+            var dock = AppNoticesHost.Current.Dock;
+            Assert.AreNotEqual(dock, notice.parent, what + ": never in the system notices' row");
+            CollectionAssert.DoesNotContain(dock.Ids, Pill.Showing, what + ": nothing of it in the dock");
+            Assert.Less((box.position - Pill.At.Value.position).magnitude, 1.5f, what + ": drawn where placed " + box + " vs " + Pill.At.Value);
+            var area = Flow.Lead.Area;
+            Assert.IsTrue(area.Contains(box.min + Vector2.one) && area.Contains(box.max - Vector2.one), what + ": inside the free area " + area + ": " + box);
+            Assert.AreEqual(figure, Figure != null && Figure.Drawn, what + (figure ? ": the figure shows" : ": no figure"));
+            var near = Flow.FigureBox.Value;
+            Assert.LessOrEqual(Apart(box, near), TsHelperFigure.SizePt(Helpers.FigureSize), what + ": beside the figure, within its height " + near + ": " + box);
+            var keep = Layer.ScreenObstacles().Select(r => ("row", r)).Concat(HelpersWorldSceneTests.ShownButtons()).ToList();
+            if (dock.childCount > 0) keep.Add(("system notices", dock.worldBound));
+            var guide = Object.FindObjectsByType<UnityEngine.UIElements.UIDocument>(FindObjectsSortMode.None)
+                .Select(d => d.rootVisualElement == null ? null : UnityEngine.UIElements.UQueryExtensions.Q(d.rootVisualElement, AzuWorldView.FigureName)).FirstOrDefault(e => e != null && e.resolvedStyle.display != UnityEngine.UIElements.DisplayStyle.None);
+            if (guide != null) keep.Add(("the Guide", guide.worldBound));
+            if (figure)
+            {
+                var body = Box(Figure.FigureCorners);
+                Assert.LessOrEqual(Apart(box, body), TsHelperFigure.SizePt(Helpers.FigureSize), what + ": next to the figure's body " + body + ": " + box);
+                keep.Add(("the figure", body));
+                for (int c = 0; c < Figure.Run; c++) keep.Add(("chevron " + c, Box(Figure.RunCorners(c))));
+            }
+            UnityEngine.Debug.Log("[pill] " + what + " at " + box + " figure " + near + " area " + area);
+            foreach (var (name, r) in keep) Assert.IsFalse(box.Overlaps(r), what + ": the pill " + box + " clear of " + name + " " + r);
+        }
+
+        [UnityTest]
+        public IEnumerator ThePill_BesideTheFigure_NeverInTheSystemRow_PhoneAndLandscape()
+        {
+            foreach (var f in Formats)
+                using (new CardTestInput.FixedGameViewSize(f.W, f.H))
+                {
+                    yield return Wait(0.3f);
+                    foreach (var step in PillSteps)
+                    {
+                        bool off = !step.HasValue;
+                        yield return PillFor(step, off);
+                        BesideTheFigure(f.Name + " " + PillName(step), !off);
+                    }
+                }
+        }
+
+        [UnityTest]
+        public IEnumerator TooClose_HintsOff_OnlyThePill_InTheFiguresSpot()
+        {
+            yield return PillFor(null, false);
+            Assert.IsTrue(Figure.Drawn, "precondition: hints on, Too close draws the figure");
+            var with = Pill.At.Value;
+            yield return Reset();
+            AppSettings.Service.Set(WallRegistrations.Hints, false);
+            WorldStatesDemo.Walk(_session, WorldStatesDemo.VisitorStep.Left);
+            yield return Wait((float)StandingRule.WaitS + 1f);
+            Assert.AreEqual(StandingHint.Left, Flow.Hint, "precondition: the rule wants Left");
+            Assert.AreEqual("", Pill.Showing, "wall.hints off: no «Move this way»");
+            yield return PillFor(null, true);
+            Assert.IsFalse(Figure != null && Figure.Drawn, "wall.hints off: Too close without the figure");
+            Assert.AreEqual(WallRegistrations.TooCloseId, Pill.Showing, "Too close still shows: safety");
+            var alone = Pill.At.Value;
+            float h = TsHelperFigure.SizePt(Helpers.FigureSize);
+            UnityEngine.Debug.Log("[pill] too close with figure " + with + ", alone " + alone + ", figure " + h + " pt");
+            Assert.Less((with.center - alone.center).magnitude, h * 0.35f, "the same spot with or without the figure: " + with + " vs " + alone);
+            BesideTheFigure("too close, hints off", false);
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_ThePills_FourLooks_PhoneAndLandscape()
+        {
+            var written = new List<string>();
+            foreach (var f in Formats)
+                using (new CardTestInput.FixedGameViewSize(f.W, f.H))
+                {
+                    yield return Wait(0.3f);
+                    foreach (var (theme, mode) in f.Name == "phone" ? Looks : new[] { Looks[0], Looks[3] })
+                    {
+                        ThemeController.SetTheme(theme);
+                        ThemeController.SetMode(mode);
+                        foreach (var step in PillSteps)
+                        {
+                            yield return PillFor(step, !step.HasValue);
+                            yield return Wait(0.4f);
+                            yield return new WaitForEndOfFrame();
+                            var tex = ScreenCapture.CaptureScreenshotAsTexture();
+                            string name = "pill_" + f.Name + "_" + PillName(step) + "_" + theme + "_" + mode;
+                            try { File.WriteAllBytes(Path.Combine(PillEvidence, name + ".png"), tex.EncodeToPNG()); }
+                            finally { Object.Destroy(tex); }
+                            written.Add(name);
+                        }
+                    }
+                }
+            Assert.AreEqual(PillSteps.Length * (Looks.Length + 4), written.Count, string.Join(" ", written));
         }
 
         private IEnumerator Shown(StandingHint hint)

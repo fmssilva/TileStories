@@ -1,6 +1,6 @@
 // Where to stand, on the real LivingRoom wall.
 // AR portrait, a piece laid by WorldStatesDemo.Standing (flat wall: none, WorldPlacingSceneTests); the 3D visitor figure points the hint's way on the floor at the free area's foot,
-// beside the phone's run off the place too; one pill at a time through the slot, never over the guide; wall.hints off hides figure and pill, never Too close. Prints: standing_*.
+// beside the phone's run off the place too; one pill at a time through the slot beside the figure, never over the guide; wall.hints off hides figure and pill, never Too close (then without the figure). Prints: standing_*.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -24,6 +24,7 @@ namespace TileStories.Tests
         private static SystemNoticeDock Dock => AppNoticesHost.Current != null ? AppNoticesHost.Current.Dock : null;
         private static StandingPillView Pill => AppNoticesHost.Current.Standing;
         private StandingFlow Flow => WorldLayer.Of(Session).Standing;
+        private static TsNotice PillOf(string id) => Pill.Showing == id && Pill.Notice != null && Pill.Notice.panel != null ? Pill.Notice : null;
 
         [UnitySetUp]
         public IEnumerator Ready()
@@ -111,21 +112,21 @@ namespace TileStories.Tests
             Assert.Greater(Vector3.Dot(walk.Way, -piece.Wall.forward), 0.99f, "its run points away from the wall, on the floor");
             Assert.Greater(walk.Lit.Max(), 0f, "the run is lit");
             Assert.AreEqual(StandingHint.StepBack, Flow.Pill, "the rule wants its pill");
-            Assert.IsNull(Dock.Of(WallRegistrations.StandId), "never over a sentence of the guide");
+            Assert.IsNull(PillOf(WallRegistrations.StandId), "never over a sentence of the guide");
             Assert.AreEqual("", Pill.Showing);
 
             AppUnprompted.GuideSpeaking = () => false;
-            yield return Until(() => Dock.Of(WallRegistrations.StandId) != null, 2f);
-            var notice = Dock.Of(WallRegistrations.StandId) as TsNotice;
+            yield return Until(() => PillOf(WallRegistrations.StandId) != null, 2f);
+            var notice = PillOf(WallRegistrations.StandId);
             Assert.IsNotNull(notice, "the guide quiet: the pill shows");
             Assert.AreEqual(AppWords.Get(StandingRule.MoveWord), notice.Words, "one phrase for every direction: Move this way");
             Assert.AreEqual(("toast", StandingPillView.Icon, true), (notice.Kind, notice.Icon, notice.Compact), "a compact toast with the person icon");
             Assert.AreEqual(WallRegistrations.StandId, AppUnprompted.Host.Slot.Showing, "it holds the one slot while drawn");
-            CollectionAssert.AreEqual(new[] { WallRegistrations.StandId }, Dock.Ids, "one pill at a time");
+            CollectionAssert.DoesNotContain(Dock.Ids, WallRegistrations.StandId, "beside the figure, never in the system notices' row");
 
             yield return new WaitForSecondsRealtime((float)StandingRule.PillHoldS + 0.3f);
             yield return Frames(3);
-            Assert.IsNull(Dock.Of(WallRegistrations.StandId), "after 4 s only the chevron");
+            Assert.IsNull(PillOf(WallRegistrations.StandId), "after 4 s only the chevron");
             Assert.IsTrue(walk.Drawn, "the figure stays while the hint holds");
             Assert.AreEqual("", AppUnprompted.Host.Slot.Showing, "the slot freed");
         }
@@ -152,11 +153,11 @@ namespace TileStories.Tests
             Assert.IsNotNull(Dock.Of(PackOfferView.Id), "precondition: another client holds the slot");
             yield return Stand(StandingHint.ComeCloser);
             Assert.AreEqual(StandingHint.ComeCloser, Flow.Pill);
-            Assert.IsNull(Dock.Of(WallRegistrations.StandId), "one at a time: the stand pill waits");
+            Assert.IsNull(PillOf(WallRegistrations.StandId), "one at a time: the stand pill waits");
             Assert.Greater(Vector3.Dot(Flow.Lead.View.Figure.Way, Flow.Lead.Wall.forward), 0.99f, "the figure shows anyway: Come closer, toward the wall");
             AppNoticesHost.Current.Offer.Answer(Dock, AppUnprompted.Host, false);
-            yield return Until(() => Dock.Of(WallRegistrations.StandId) != null, 2f);
-            Assert.IsNotNull(Dock.Of(WallRegistrations.StandId), "the slot free: the pill");
+            yield return Until(() => PillOf(WallRegistrations.StandId) != null, 2f);
+            Assert.IsNotNull(PillOf(WallRegistrations.StandId), "the slot free: the pill");
         }
 
         [UnityTest]
@@ -167,14 +168,15 @@ namespace TileStories.Tests
             Assert.AreEqual(StandingHint.Ok, Flow.Shown, "wall.hints off: no hint shown");
             Assert.IsFalse(Flow.Lead.View.Figure.Drawn, "no visitor figure");
             yield return Frames(5);
-            Assert.IsNull(Dock.Of(WallRegistrations.StandId), "no pill");
+            Assert.IsNull(PillOf(WallRegistrations.StandId), "no pill");
 
             yield return Stand(StandingHint.TooClose);
             Assert.AreEqual(StandingHint.TooClose, Flow.Shown, "Too close is safety: shown whatever the setting");
-            Assert.IsTrue(Flow.Lead.View.Figure.Drawn, "Too close: the figure, away from the wall");
-            yield return Until(() => Dock.Of(WallRegistrations.TooCloseId) != null, 2f);
-            var notice = Dock.Of(WallRegistrations.TooCloseId) as TsNotice;
-            Assert.IsNotNull(notice, "its notice in the dock at once");
+            Assert.IsFalse(Flow.Lead.View.Figure.Drawn, "Too close with hints off: no figure");
+            yield return Until(() => PillOf(WallRegistrations.TooCloseId) != null, 2f);
+            var notice = PillOf(WallRegistrations.TooCloseId);
+            Assert.IsNotNull(notice, "its notice at once, where the figure would stand");
+            CollectionAssert.DoesNotContain(Dock.Ids, WallRegistrations.TooCloseId, "never in the system notices' row");
             Assert.AreEqual(("system", "warn"), (notice.Kind, notice.Status), "a system warning");
         }
 
@@ -219,7 +221,7 @@ namespace TileStories.Tests
                 yield return Stand(StandingHint.ComeCloser);
                 yield return Shot("standing_" + n + "_closer_" + theme + "_" + mode);
                 yield return Stand(StandingHint.Left);
-                yield return Until(() => Dock.Of(WallRegistrations.StandId) != null, 2f);
+                yield return Until(() => PillOf(WallRegistrations.StandId) != null, 2f);
                 yield return Shot("standing_" + n + "_left_" + theme + "_" + mode);
                 yield return Stand(StandingHint.StepBack, true);
                 yield return Shot("standing_" + n + "_two_" + theme + "_" + mode);

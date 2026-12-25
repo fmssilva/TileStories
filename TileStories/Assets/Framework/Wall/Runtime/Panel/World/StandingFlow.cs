@@ -1,6 +1,6 @@
 // Where the visitor stands for the piece in hand, applied each frame.
 // One per WorldLayer, ticked with it: the newest laid piece (or its gallery entry) gives the spots' union; the camera's pose and fields of view, the wall's safe spots and Too close
-// go through StandingRule; it draws nothing: the lead piece's aids ask the helpers' owner for the visitor figure (Helpers Walk, a 3D helper: Figure, its feet about its height above the free area's foot (FigureFoot: clear of the Guide, room for a back run), its way on the floor (a diagonal when both axes are off, StandingRule.Way), ArrivedAt; wall.hints; Too close always), the pill goes to the notices' dock (StandingPillView). PoseStandIn: the stage's and tests' visitor. A TooFar arrangement asks the visitor to come closer. The flat wall has no visitor position (§19, U-WC2-8c): no hint, chevron nor pill. U-WORLD-FACES: the lead piece's face (WorldPiece.Wall) is the visitor's frame; each piece's box is measured on its own face (the developed x).
+// go through StandingRule; it draws nothing: the lead piece's aids ask the helpers' owner for the visitor figure (Helpers Walk, a 3D helper: Figure, its feet about its height above the free area's foot (FigureFoot: clear of the Guide, room for a back run), its way on the floor (a diagonal when both axes are off, StandingRule.Way), ArrivedAt; wall.hints; Too close alone with hints off: no figure), the pill beside the figure (FigureBox, PillAt: the clear spot nearest it, above first, else at its side or slid past what it meets, clear of the screen rows, the Guide and the bar; StandingPillView draws it). PoseStandIn: the stage's and tests' visitor. A TooFar arrangement asks the visitor to come closer. The flat wall has no visitor position (§19, U-WC2-8c): no hint, chevron nor pill. U-WORLD-FACES: the lead piece's face (WorldPiece.Wall) is the visitor's frame; each piece's box is measured on its own face (the developed x).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -43,7 +43,7 @@ namespace TileStories.Wall
 
         public Vector3 WayFor(WorldPiece piece, Transform wall)
         {
-            if (piece == null || piece != Lead || Shown == StandingHint.Ok || wall == null) return Vector3.zero;
+            if (piece == null || piece != Lead || Shown == StandingHint.Ok || wall == null || !HintsOn) return Vector3.zero;
             var w = StandingRule.Way(Shown, Along - Best.Along, Back - Best.Back);
             return wall.right.normalized * (float)w.Along + wall.forward.normalized * (float)w.Into;
         }
@@ -130,6 +130,86 @@ namespace TileStories.Wall
             {
                 At = feet, Way = way, Eye = cam.transform.position, Up = Vector3.up, PtPerM = (a - b).magnitude / 0.1f, Arrived = arrived, Size = size,
             };
+        }
+
+        public Rect? FigureBox => Boxes()?.All;
+
+        public Rect? PillAt(Vector2 size, IEnumerable<Rect> more = null)
+        {
+            if (Boxes() is not { } boxes || size.x <= 0f) return null;
+            var (body, all) = boxes;
+            var avoid = _layer.ScreenObstacles();
+            if (more != null) avoid.AddRange(more);
+            if (Lead.View.BarBox is Rect bar) avoid.Add(bar);
+            return Beside(all, body, size, Lead.Area, avoid, (float)WorldLayer.Gap);
+        }
+
+        private (Rect Body, Rect All)? Boxes()
+        {
+            var cam = Camera.main;
+            if (Lead == null || cam == null || Lead.Area.width <= 0f) return null;
+            var area = Lead.Area;
+            float h = TsHelperFigure.SizePt(Helpers.FigureSize), ring = h * TsHelperFigure.Ring, feet = area.yMax - h * FigureFoot;
+            var body = Rect.MinMaxRect(area.center.x - ring, feet - h, area.center.x + ring, feet + ring / 2f);
+            var figure = Lead.View != null ? Lead.View.Figure : null;
+            if (figure == null || !figure.Drawn) return (body, body);
+            body = Grow(body, cam, figure.FigureCorners, area);
+            var all = body;
+            for (int c = 0; c < figure.Run; c++) all = Grow(all, cam, figure.RunCorners(c), area);
+            return (body, all);
+        }
+
+        public static Rect Beside(Rect figure, Rect body, Vector2 size, Rect area, IReadOnlyList<Rect> avoid, float gap)
+        {
+            float x = Mathf.Clamp(figure.center.x - size.x / 2f, area.xMin, Mathf.Max(area.xMin, area.xMax - size.x)), y = figure.center.y - size.y / 2f;
+            var above = new Rect(x, figure.yMin - gap - size.y, size.x, size.y);
+            var sides = new[] { above, new Rect(figure.xMax + gap, y, size.x, size.y), new Rect(figure.xMin - gap - size.x, y, size.x, size.y) };
+            var tries = new List<Rect>(sides);
+            if (avoid != null)
+                foreach (var at in sides)
+                    foreach (var r in avoid)
+                        if (r.Overlaps(at))
+                        {
+                            tries.Add(new Rect(r.xMax + gap, at.y, size.x, size.y));
+                            tries.Add(new Rect(r.xMin - gap - size.x, at.y, size.x, size.y));
+                            tries.Add(new Rect(at.x, r.yMin - gap - size.y, size.x, size.y));
+                            tries.Add(new Rect(at.x, r.yMax + gap, size.x, size.y));
+                        }
+            Rect? best = null;
+            float near = float.MaxValue;
+            foreach (var at in tries)
+            {
+                float d = Apart(at, body);
+                if (d < near - 0.5f && !at.Overlaps(figure) && Clear(at, area, avoid)) (best, near) = (at, d);
+            }
+            return best ?? above;
+        }
+
+        private static float Apart(Rect a, Rect b)
+        {
+            float dx = Mathf.Max(0f, Mathf.Max(a.xMin - b.xMax, b.xMin - a.xMax)), dy = Mathf.Max(0f, Mathf.Max(a.yMin - b.yMax, b.yMin - a.yMax));
+            return Mathf.Sqrt(dx * dx + dy * dy);
+        }
+
+        private static bool Clear(Rect at, Rect area, IReadOnlyList<Rect> avoid)
+        {
+            if (!area.Contains(at.min) || !area.Contains(at.max)) return false;
+            if (avoid != null) foreach (var r in avoid) if (r.Overlaps(at)) return false;
+            return true;
+        }
+
+        private static Rect Grow(Rect box, Camera cam, IEnumerable<Vector3> corners, Rect area)
+        {
+            var frame = ScreenFrame.Of(cam);
+            foreach (var c in corners)
+            {
+                var s = cam.WorldToScreenPoint(c);
+                if (s.z <= 0f) continue;
+                var p = frame.ToPt(s);
+                if (!area.Contains(p)) continue;
+                box = Rect.MinMaxRect(Mathf.Min(box.xMin, p.x), Mathf.Min(box.yMin, p.y), Mathf.Max(box.xMax, p.x), Mathf.Max(box.yMax, p.y));
+            }
+            return box;
         }
 
         public static List<StandSpot> Spots(WallStanding standing)
