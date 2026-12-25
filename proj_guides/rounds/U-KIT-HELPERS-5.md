@@ -1,8 +1,8 @@
 # U-KIT-HELPERS-5 · app-tab · fix what the Helpers sheet showed, then reprint the sheet
 Size: M
-Stage: plan
+Stage: build
 Base: 9b4726acd
-Paths: TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Dev/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Wall/Runtime/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/AppShell/Tests/PlayMode/ShowFrameSceneTests.cs; TileStories/Assets/Framework/PoiEditor/Editor/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; tools/kit_lint.baseline; tools/token_lint.baseline; TestEvidence/rounds/U-KIT-HELPERS-5/*
+Paths: TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Dev/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Wall/Runtime/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/AppShell/Tests/PlayMode/ShowFrameSceneTests.cs; TileStories/Assets/Framework/PoiEditor/Editor/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; tools/kit_lint.baseline; tools/token_lint.baseline; TileStories/Assets/Framework/PoiEditor/Tests/EditMode/ComponentsEditorNodeTests.cs; TestEvidence/rounds/U-KIT-HELPERS-5/*
 Model: Opus, medium
 
 Goal: the Helpers read as decided in every client print, so the final sheet shows the design and not faults. Fix each fault at its kit owner (token / kit part), never in Panorama or another client; then rerun HelpersShowPrintsSceneTests and rebuild the sheet (TestEvidence/rounds/U-HELPERS-SHOW layout) into this round's folder.
@@ -29,3 +29,11 @@ Out: the 5 open choices (decided by him on the reprinted sheet); new kit kinds; 
 | 5 | data | n/a: no data change | n/a: no data key | — | open |
 | 6 | settings | Reduced still on the run, figure and frame | test: ShowFrameSceneTests | green | open |
 | 7 | navigation | n/a: helpers | n/a: no path entry | — | open |
+
+## Go
+Plan accepted (TestEvidence/rounds/U-KIT-HELPERS-5/plan.md). Answers:
+1. ComponentsEditorNodeTests.cs added to Paths.
+2. Keep the Ellipse default (his 24 Dez note: the ellipse is the simple form, the lit rim of an invisible rectangle is the alternative he picks on the skin sheet); add a Rim column to the reprint's Toward row.
+3. Wall frame 5 / 1.5 / 14 pt, with the 3 · 5 · 7 pt comparison row in memory only.
+4. SoftFill as a shared drawing helper inside this M round: fine (one owner, lifted, TsGlint uses it).
+Measure fault a first, as planned. Leave others' dirty files alone.

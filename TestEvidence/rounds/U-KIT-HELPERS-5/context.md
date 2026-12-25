@@ -1,10 +1,10 @@
 # Context: U-KIT-HELPERS-5 (generated: `python tools/ctx.py --round U-KIT-HELPERS-5`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/TestKit/EditMode/Guards": "f6b66a4df88e", "pack": "9db667638ed8", "proj_guides/domains/app-tab/_app-tab.md#20": "da39a3ee5e6b"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/TestKit/EditMode/Guards": "f6b66a4df88e", "pack": "126eb69dcaff", "proj_guides/domains/app-tab/_app-tab.md#20": "da39a3ee5e6b"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/app-tab/_app-tab.md S20.
 - Owners named: 0; names that resolve to nothing: 0.
-- Bytes per card: L0 4599, rules 1771, L1 Wall 6485, L1 PoiEditor 3748, L1 TestKit 1787, code:Framework/TestKit/EditMode/Guards 3889, kit parts in Paths 2615, test fixtures 1605
+- Bytes per card: L0 4599, rules 1771, L1 Wall 6485, L1 PoiEditor 3748, L1 TestKit 1787, code:Framework/TestKit/EditMode/Guards 3889, kit parts in Paths 2800, test fixtures 1605
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -251,7 +251,7 @@ the architecture and kit-use guards over the whole project (domain shape, compos
 
 # L2 design: kit parts the Paths files use (92, most used first; reuse them, never copy)
 
-- TsIcons, TsText, TsIconButton, TsNavBar, TsTopBar, TsDivider, TsButton, TsIcon, TsSurface, TsPanelBar, TsChevron, TsPanel, EdgeIndicatorView, TsField, TsHalo, TsSheet, TsChip, TsListRow, TsTimeline, TsScreen, TsSegmented, TsTap, TsNotice, SubRowView (+68 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIcons, TsText, TsIconButton, TsNavBar, TsTopBar, TsDivider, TsButton, TsSurface, TsIcon, TsPanelBar, TsChevron, TsPanel, EdgeIndicatorView, TsField, TsHalo, TsSheet, TsChip, TsListRow, TsTimeline, TsScreen, TsSegmented, TsTap, TsNotice, SubRowView (+68 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
 - The kit's icons by function: drawing, family, state pair, frames, mood.
 - options: -
@@ -280,10 +280,10 @@ the architecture and kit-use guards over the whole project (domain shape, compos
 - The Button: main, tonal, glass, outline, text, soft, positive or CTA.
 - options: Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m
 - demo pages: Icons, Levels, Pages, Templates, V11Page
-- TsIcon: file ``Ui/Components/Icons/TsIcon.cs`` . block -
-- One UI line icon, drawn with Painter2D at the look's icon stroke.
-- options: Function; Bold; Filled
-- demo pages: Icons, Level4, MediaControls, Pages, Sheet
+- TsSurface: file ``Ui/Components/Surfaces/TsSurface.cs`` . block .ts-surface
+- TsSurface: the App tab's surfaces.
+- options: Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ...
+- demo pages: Levels, Pages, Separators, V11Page, V12Page
 
 # L2 test fixtures of Wall, PoiEditor, TestKit: print harnesses and helpers (reuse them, never copy)
 
@@ -295,4 +295,4 @@ the architecture and kit-use guards over the whole project (domain shape, compos
 - PanoramaFixture.cs (Wall/Tests/EditMode) -- The Panorama dev wall (proj_guides/_6.5_Panorama_Dev_Wall: wall.json, zones/*.json, places/*.json) and the panel's facts (_6.0 section 9: about; members: Plane, Units, Sections, Faces, Face, Places, PlaceOrder, PacoOutline
 - WorldSceneStage.cs (Wall/Tests/PlayMode) -- The flat-wall stage for the world container's scene tests and prints; members: Flat, Drag, Fingers, Turn, Hold, Touches, Calm, DoubleTap
 
-- Total 27318 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 3547, nothing cut; biggest cards: L1 Wall 6485, L0 4599, code:Framework/TestKit/EditMode/Guards 3889
+- Total 27503 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 3732, nothing cut; biggest cards: L1 Wall 6485, L0 4599, code:Framework/TestKit/EditMode/Guards 3889
