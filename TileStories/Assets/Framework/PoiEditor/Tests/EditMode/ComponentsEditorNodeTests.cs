@@ -1,6 +1,6 @@
 // App > 1.2.5 Level 4 · Components in the real POI Editor.
 // Its rows are the index's (bar surface picks, sizes, options, references, demos); a pick writes its cell, a slider its size, a demo its one click;
-// a look change wears every bar again; Helpers writes app/helpers.json and its 3D helpers' ▶ rows step on the running wall.
+// a look change wears every bar again; Helpers writes app/helpers.json and its 3D helpers' ▶ rows step on the running wall; 1.2.8 › Visitor position shows as Figure, its ▶ steps the demo's states.
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -15,6 +15,7 @@ using TileStories.AppShell;
 using TileStories.DevTools;
 using TileStories.Services;
 using TileStories.Tests;
+using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
@@ -405,6 +406,42 @@ namespace TileStories.Editor.Tests
             {
                 HelperRows.StepForTest = null;
                 WorldRows.PlayingForTest = null;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator VisitorPosition_ShowsAsFigure_ReadOnly_ThePlayStepsEveryDemoState()
+        {
+            int walked = 0;
+            var steps = new List<WorldStatesDemo.VisitorStep>();
+            StandingRows.WalkForTest = () => { walked++; steps.Add(StandingRows.Step); return true; };
+            const string node = "app.design-system.in-the-world", part = "ap:world";
+            EditorPartContext.SetOpen(part, null, true);
+            OutlineFolds.SetNodeOpen(node, true);
+            try
+            {
+                yield return Open("glass");
+                var shows = _drawn.Where(x => x.Id == StandingRows.ShowsRow).ToList();
+                Assert.AreEqual(1, shows.Count, "Shows as drawn once");
+                Assert.AreEqual(("passive", StandingRows.ShowsAs), (shows[0].Family, shows[0].Value), "Shows as: Figure, read only");
+                Assert.AreEqual(("press", WorldRows.PlayFirst), _drawn.Where(x => x.Id == StandingRows.WhatRow).Select(x => (x.Family, x.Value)).Single(), "a greyed ▶ out of Play");
+                Click(StandingRows.WhatRow, null);
+                Assert.AreEqual(0, walked, "out of Play: nothing");
+                WorldRows.PlayingForTest = () => true;
+                yield return Repaint();
+                Assert.AreEqual(StandingRows.WalkWords, _drawn.Single(x => x.Id == StandingRows.WhatRow).Value);
+                int n = WorldStatesDemo.VisitorSteps.Length;
+                for (int i = 0; i <= n; i++) { Click(StandingRows.WhatRow, null); yield return Repaint(); }
+                Assert.AreEqual(n + 1, walked, "one state a press");
+                CollectionAssert.AreEquivalent(WorldStatesDemo.VisitorSteps, steps.Take(n), "every state of the demo once: left, right, far, near, diagonal, arrival, Toward");
+                Assert.AreEqual(steps[0], steps[n], "then again");
+            }
+            finally
+            {
+                StandingRows.WalkForTest = null;
+                WorldRows.PlayingForTest = null;
+                EditorPartContext.SetOpen(part, null, false);
+                OutlineFolds.ForgetNode(node);
             }
         }
 

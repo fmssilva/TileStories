@@ -1,5 +1,5 @@
 // Visitor position rows: 1.2.8 and 2.5, 3.1.3 Standing, 5.1 Best seen from.
-// 1.2.8 › Visitor position (fill, what happens with its ▶, the words) and 2.5's fill; 3.1.3 the safe spots, Too close, the show's spot (wall.json › standing; ▶ stands there);
+// 1.2.8 › Visitor position (fill, shows as, what happens with its ▶ stepping WorldStatesDemo.VisitorSteps, the words) and 2.5's fill; 3.1.3 the safe spots, Too close, the show's spot (wall.json › standing; ▶ stands there);
 // 5.1 a record's Best seen from (Auto in grey from StandingRule over its Size in the world, or its own) and Stand here (the Scene view's camera at the spot). Picks ride on PickForTest and Inherit.PickForTest.
 using System;
 using System.Collections.Generic;
@@ -15,11 +15,11 @@ namespace TileStories.Editor
     public static class StandingRows
     {
         public const string AppFillRow = WorldRows.AppPrefix + "standing-fill", WallFillRow = WorldRows.WallPrefix + "standing-fill",
-            WhatRow = WorldRows.AppPrefix + "standing-what", WordsRow = WorldRows.AppPrefix + "standing-words";
+            WhatRow = WorldRows.AppPrefix + "standing-what", ShowsRow = WorldRows.AppPrefix + "standing-shows", WordsRow = WorldRows.AppPrefix + "standing-words";
         public const string SpotsRow = "places.the-wall.standing.safe-standing-spots", TooCloseRow = "places.the-wall.standing.too-close",
             ShowSpotRow = "places.the-wall.standing.a-spot-to-watch-the-show", BestRow = "library.all-media.best-seen-from";
         public const string FillLabel = "Fills the screen (%)", BestLabel = "Best seen from (m)", TooCloseLabel = "Too close (m)";
-        public const string WalkWords = "▶ Walk a visitor through the hints on the Game view", StandWords = "▶ Stand at the first spot on the Game view",
+        public const string ShowsAs = "Figure", WalkWords = "▶ Step the visitor position states on the Game view", StandWords = "▶ Stand at the first spot on the Game view",
             StandHere = "Stand here", AddSpot = "+ Add a spot", RemoveSpot = "Remove", ShowSpotOn = "A spot to watch the show";
         public const double PreviewVfov = 60, PreviewAspect = 390.0 / 844.0;
 
@@ -50,7 +50,7 @@ namespace TileStories.Editor
             if (got != own) doc.standing.fill = WorldCell.IsSet(got) ? got / 100f : WorldCell.Empty;
         }
 
-        public static string What() => "too near, too far or off to a side: the person chevron at the piece, a short pill now and then (one at a time, never over the guide) · waits "
+        public static string What() => "too near, too far or off to a side: the visitor figure at the free area's foot, its chevrons the way (a diagonal too), gold and a check on arrival; a short pill now and then (one at a time, never over the guide) · waits "
             + N(StandingRule.WaitS) + " s, leaves " + N(StandingRule.HysteresisM) + " m inside the " + N(StandingRule.OkBandM) + " m band · Too close: a safety notice, always";
 
         [EditorRow(WhatRow)]
@@ -60,23 +60,23 @@ namespace TileStories.Editor
             bool go;
             using (new EditorGUI.DisabledScope(!playing))
                 go = EditorRowDrawers.Press(row, playing ? WalkWords : WorldRows.PlayFirst);
-            if (go && playing)
-            {
-                if (WalkForTest != null) WalkForTest();
-                else Walk(UnityEngine.Object.FindFirstObjectByType<WallSession>());
-            }
+            if (go && playing) Walk();
             using (new EditorGUI.IndentLevelScope())
                 POIEditorToolWindow.DrawReadOnlyField("What happens", What());
         }
 
-        private static readonly StandingHint[] Walked = { StandingHint.TooClose, StandingHint.StepBack, StandingHint.ComeCloser, StandingHint.Left, StandingHint.Right, StandingHint.Ok };
-        private static int _walk;
+        public static WorldStatesDemo.VisitorStep Step { get; private set; } = WorldStatesDemo.VisitorSteps[^1];
 
-        private static void Walk(WallSession session)
+        private static void Walk()
         {
-            WorldStatesDemo.Standing(session, Walked[_walk % Walked.Length]);
-            _walk++;
+            var steps = WorldStatesDemo.VisitorSteps;
+            Step = steps[(Array.IndexOf(steps, Step) + 1) % steps.Length];
+            if (WalkForTest != null) WalkForTest();
+            else WorldStatesDemo.Walk(UnityEngine.Object.FindFirstObjectByType<WallSession>(), Step);
         }
+
+        [EditorRow(ShowsRow)]
+        private static void DrawShows(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, ShowsAs);
 
         [EditorRow(WordsRow)]
         private static void DrawWords(EditorPartContext ctx, EditorIndex.Row row)

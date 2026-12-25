@@ -141,7 +141,7 @@ namespace TileStories.Tests
             HelpersWorldDemo.Frame(_session, Layer);
             yield return Wait(0.4f);
             Assert.IsFalse(place.LeaderHidden, "put back: the leader line may show again");
-            var far = OffScreen();
+            var far = WorldStatesDemo.FarOff(_session);
             Assert.IsNotNull(far, "precondition: a place off screen");
             Layer.Chosen.Show(far.PoiId, () => ChosenPlaceGuide.MarkerBox(far));
             yield return Wait(1f);
@@ -195,13 +195,6 @@ namespace TileStories.Tests
             try { File.WriteAllBytes(Path.Combine(Evidence, name + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
             written.Add(name);
-        }
-
-        private MarkerView OffScreen()
-        {
-            var cam = Camera.main;
-            return _session.SpawnedMarkers.Where(m => m != null && m.gameObject.activeInHierarchy)
-                .OrderByDescending(m => Mathf.Abs(cam.WorldToViewportPoint(m.transform.position).x - 0.5f)).FirstOrDefault();
         }
 
         [UnityTest, Explicit("prints")]

@@ -1,6 +1,6 @@
 // Where the visitor stands for the piece in hand, applied each frame.
 // One per WorldLayer, ticked with it: the newest laid piece (or its gallery entry) gives the spots' union; the camera's pose and fields of view, the wall's safe spots and Too close
-// go through StandingRule; it draws nothing: the lead piece's aids ask the helpers' owner for the visitor figure (Helpers Walk, a 3D helper: Figure, its feet about its height above the free area's foot (FigureFoot: clear of the Guide, room for a back run), its way on the floor, ArrivedAt; wall.hints; Too close always), the pill goes to the notices' dock (StandingPillView). PoseStandIn: the stage's and tests' visitor. A TooFar arrangement asks the visitor to come closer. The flat wall has no visitor position (§19, U-WC2-8c): no hint, chevron nor pill. U-WORLD-FACES: the lead piece's face (WorldPiece.Wall) is the visitor's frame; each piece's box is measured on its own face (the developed x).
+// go through StandingRule; it draws nothing: the lead piece's aids ask the helpers' owner for the visitor figure (Helpers Walk, a 3D helper: Figure, its feet about its height above the free area's foot (FigureFoot: clear of the Guide, room for a back run), its way on the floor (a diagonal when both axes are off, StandingRule.Way), ArrivedAt; wall.hints; Too close always), the pill goes to the notices' dock (StandingPillView). PoseStandIn: the stage's and tests' visitor. A TooFar arrangement asks the visitor to come closer. The flat wall has no visitor position (§19, U-WC2-8c): no hint, chevron nor pill. U-WORLD-FACES: the lead piece's face (WorldPiece.Wall) is the visitor's frame; each piece's box is measured on its own face (the developed x).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -44,7 +44,7 @@ namespace TileStories.Wall
         public Vector3 WayFor(WorldPiece piece, Transform wall)
         {
             if (piece == null || piece != Lead || Shown == StandingHint.Ok || wall == null) return Vector3.zero;
-            var w = StandingRule.Way(Shown);
+            var w = StandingRule.Way(Shown, Along - Best.Along, Back - Best.Back);
             return wall.right.normalized * (float)w.Along + wall.forward.normalized * (float)w.Into;
         }
 

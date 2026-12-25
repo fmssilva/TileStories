@@ -1,5 +1,5 @@
 // The screen's edge a line leaves by, drawn for Helpers.
-// The light run (H1): RunLength gold chevrons with an ink under-line, no plate, a short streak, on one line with the gold phone disc (disc-path) at the true angle
+// The light run (H1): RunLength gold chevrons with an ink under-line (RunInkToken: the over-picture ink, the wall behind does not change with the look's mode), no plate, a short streak, on one line with the gold phone disc (disc-path) at the true angle
 // (§20e; EdgeGuideRule picks the edge); the edge light (H2, --ts-cmp-edge-glow-peak): an ellipse on the run or the area's rim (§20f), for the phone and Toward alike (Area).
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,7 +12,7 @@ namespace TileStories.Services
     [UxmlElement]
     public partial class EdgeIndicatorView : VisualElement
     {
-        public const string Block = "ts-edge-indicator";
+        public const string Block = "ts-edge-indicator", RunInkToken = "--ts-scrim-tint";
         public static float ChevronPt => KitTheme.Number("--ts-edge-chevron");
         public static float ChevronRoom => ChevronPt + KitTheme.Number("--ts-edge-chevron-room-gap");
         public static float AngleReach => ChevronPt * 1.4f * 2f + ChevronInset;
@@ -481,6 +481,7 @@ namespace TileStories.Services
         private void PaintChevron(MeshGenerationContext mgc, int i)
         {
             if (Side == EdgeSide.None || i >= _runLength || !Inks(out var gold, out var ink, out float inkW)) return;
+            if (ThemeController.TryResolverFor(this, out var theme) && theme.TryColour(RunInkToken, out var under)) ink = under;
             float g = RunChevron, stroke = RunStroke;
             var u = Toward;
             var v = new Vector2(-u.y, u.x);

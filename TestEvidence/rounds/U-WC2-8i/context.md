@@ -1,10 +1,10 @@
 # Context: U-WC2-8i (generated: `python tools/ctx.py --round U-WC2-8i`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Helpers": "baf628913c34", "card:code:TileStories/Assets/Framework/Wall/Runtime/Panel/World": "31c4afbd5434", "card:code:TileStories/Assets/Framework/Wall/Tests/EditMode": "36991eacbeb0", "card:data:app.world": "d9773eca6517", "pack": "e914e0b53e4e", "proj_guides/domains/world-container/_world-container.md#19": "133a86164f47", "proj_guides/domains/world-container/_world-container.md#20": "e27875bc05b9"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Helpers": "baf628913c34", "card:code:TileStories/Assets/Framework/Wall/Runtime/Panel/World": "31c4afbd5434", "card:code:TileStories/Assets/Framework/Wall/Tests/EditMode": "36991eacbeb0", "card:data:app.world": "d9773eca6517", "pack": "0f24e3a9d397", "proj_guides/domains/world-container/_world-container.md#19": "133a86164f47", "proj_guides/domains/world-container/_world-container.md#20": "e27875bc05b9"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/world-container/_world-container.md S19; proj_guides/domains/world-container/_world-container.md S20.
 - Owners named: 5; names that resolve to nothing: 0.
-- Bytes per card: L0 4599, rules 1771, L1 Wall 6473, L1 PoiEditor 3706, kit 4045, app-tab rules 11491, code:Framework/Services/Runtime/Ui/Components/Helpers 858, code:Framework/Wall/Runtime/Panel/World 546, code:Framework/Wall/Tests/EditMode 348, data:app.world 1036, kit parts in Paths 2602, test fixtures 1596
+- Bytes per card: L0 4599, rules 1771, L1 Wall 6473, L1 PoiEditor 3706, kit 4045, app-tab rules 11491, code:Framework/Services/Runtime/Ui/Components/Helpers 858, code:Framework/Wall/Runtime/Panel/World 546, code:Framework/Wall/Tests/EditMode 348, data:app.world 1036, kit parts in Paths 2603, test fixtures 1596
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -25,7 +25,7 @@
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
 - TestKit (85; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
-- Wall (348; Wall L4) the painted wall in AR: config, session, tracking, markers, selection
+- Wall (349; Wall L4) the painted wall in AR: config, session, tracking, markers, selection
 - WallTime (79; WallTime L5) the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState, the time control, the...
 - Apps/: LivingRoom the only wall with real content; the dev... . Panorama the printed Panorama dev wall (PW1, _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md): three...
 
@@ -97,9 +97,9 @@ the painted wall in AR: config, session, tracking, markers, selection
 - Runtime/WallData/ (7) the wall's data files in memory (`_6.3_M1_Data_Kit` steps 1-2): pure
 - Runtime/WallLife/ (2) Wall Life: the effect director (EffectDirector) and its player over the rules
 - Runtime/Words/ (0) the domain's interface words, written by the words importer
-- Tests/ (141) the wall's tests
+- Tests/ (142) the wall's tests
 - Tests/EditMode/ (94) EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, the LivingRoom scene wiring
-- Tests/PlayMode/ (47) PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
+- Tests/PlayMode/ (48) PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
 
 ## editor nodes it owns (`ed:<number>`)
 - 1.2.8 In the world (31 rows, decided): every piece placed on the wall: the general rules, the classes, guiding to its...
@@ -333,9 +333,9 @@ EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displaceme
 - type `AppWorldDocument` (Wall/Runtime/Data/WorldData.cs): fields turn_mode, turn_cap, size_cm, size_min, size_max, size_open_cm, follow, pinch_max, hide, line_cm, lift_cm, guide_squeeze_m, guide_burst_m, IsEmpty, panel, azu, marker, label, line, patch, object3d, IsEmpty, snap_overlap, hold, keep_share, back_share, IsEmpty, ask_after_s, IsEmpty, switch_ms
 - Editor rows on it: 1.1 Premium (`D.app.themes.premium`); 1.1 Playful (`D.app.themes.playful`); 1.1 Theme a visitor starts on (`D.app.theme.theme`); 1.1 Mode a visitor starts on (`D.app.theme.mode`); 1.1 Audience (`D.app.defaultAudience`); 1.1 Depth (`D.app.defaultLength`); 1.1 The audiences (`D.app.audiences`); 1.1 Play first (`D.app.audiences.*.traits.playFirst`); 1.1 Time in plain words (`D.app.audiences.*.traits.plainTime`); 1.1 Distances (`D.app.audiences.*.traits.distance`); 1.1 Rewards (`D.app.audiences.*.traits.rewards`); 1.1 Depth (`D.app.depth`) (+238)
 
-# L2 design: kit parts the Paths files use (31, most used first; reuse them, never copy)
+# L2 design: kit parts the Paths files use (48, most used first; reuse them, never copy)
 
-- TsIcons, TsIconButton, TsHalo, EdgeIndicatorView, TsText, TsDivider, TsMaskedImage, TsIcon, TsShowFrame, FullBalloonView, TsSurface, TsPictureLink, SubRowView, TsComet, TsCommandRows, TsButton, PathPage, TsNotice, TsTextPanel, TsMark, TsPanel, TsVolume, TsChevron, TsListRow (+7 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIcons, TsIconButton, EdgeIndicatorView, TsHalo, TsText, TsDivider, TsMaskedImage, TsIcon, TsShowFrame, TsSurface, FullBalloonView, TsPictureLink, SubRowView, TsComet, TsCommandRows, TsButton, PathPage, TsNotice, TsTextPanel, TsVolume, TsMark, TsPanel, TsChevron, TsListRow (+24 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
 - The kit's icons by function: drawing, family, state pair, frames, mood.
 - options: -
@@ -344,14 +344,14 @@ EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displaceme
 - The Icon button: the kit's disc in a 48 pt target.
 - options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
 - demo pages: Icons, Level4, Levels, Marks, MediaControls
-- TsHalo: file ``Ui/Components/Surfaces/TsHalo.cs`` . block .ts-halo
-- The CTA light round a lit part's shape, painted only outside it.
-- options: Shape; Radius; Sparks; Edged
-- demo pages: V12Page
 - EdgeIndicatorView: file ``Ui/Components/Edge/EdgeIndicatorView.cs`` . block .ts-edge-indicator
 - The screen's edge a line leaves by, drawn for Helpers.
 - options: Icon; Angle; RunLength; EdgeLight
 - demo pages: Helpers, TapLooks, V12Page
+- TsHalo: file ``Ui/Components/Surfaces/TsHalo.cs`` . block .ts-halo
+- The CTA light round a lit part's shape, painted only outside it.
+- options: Shape; Radius; Sparks; Edged
+- demo pages: V12Page
 - TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
 - A line of words in one type role, on its size token.
 - options: Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ...
@@ -379,4 +379,4 @@ EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displaceme
 - PanoramaFixture.cs (Wall/Tests/EditMode) -- The Panorama dev wall (proj_guides/_6.5_Panorama_Dev_Wall: wall.json, zones/*.json, places/*.json) and the panel's facts (_6.0 section 9: about; members: Plane, Units, Sections, Faces, Face, Places, PlaceOrder, PacoOutline
 - WorldSceneStage.cs (Wall/Tests/PlayMode) -- The flat-wall stage for the world container's scene tests and prints; members: Flat, Drag, Fingers, Turn, Hold, Touches, Calm, DoubleTap
 
-- Total 40400 bytes (budget 26271: one section 22000, each more 2500, + the rules block): WARNING over budget by 14129, nothing cut; biggest cards: app-tab rules 11491, L1 Wall 6473, L0 4599
+- Total 40401 bytes (budget 26271: one section 22000, each more 2500, + the rules block): WARNING over budget by 14130, nothing cut; biggest cards: app-tab rules 11491, L1 Wall 6473, L0 4599

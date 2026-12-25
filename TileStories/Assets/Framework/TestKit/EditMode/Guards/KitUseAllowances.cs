@@ -159,6 +159,7 @@ namespace TileStories.Editor.Tests
                 ["BodyClear"] = "geometry: and past the body's far side, a share of the height (U-KIT-HELPERS-2)",
                 ["LeastDrop"] = "geometry: the least view drop (sine) the run start reads, so a level view keeps the run near (U-KIT-HELPERS-2)",
                 ["DropStep"] = "geometry: the view drop rounded to this step, so the mesh rebuilds only when it moves (U-KIT-HELPERS-2)",
+                ["FloorRead"] = "geometry: a run leading away is drawn this many heights long in the view's depth over its drop, so it reads as big as a sideways run (U-WC2-8i)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Helpers/TsMoveArrows.cs"] = new()
             {

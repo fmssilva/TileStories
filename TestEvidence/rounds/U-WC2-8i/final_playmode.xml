@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="20" result="Passed" total="20" passed="17" failed="0" inconclusive="0" skipped="3" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 06:49:49Z" end-time="2026-12-25 06:52:27Z" duration="157.669284">
+  <test-suite type="TestSuite" id="3457" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2083" result="Passed" start-time="2026-12-25 06:49:49Z" end-time="2026-12-25 06:52:27Z" duration="157.669284" total="20" passed="17" failed="0" inconclusive="0" skipped="3" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2049" result="Passed" start-time="2026-12-25 06:49:49Z" end-time="2026-12-25 06:52:27Z" duration="157.635254" total="20" passed="17" failed="0" inconclusive="0" skipped="3" asserts="0">
+      <properties>
+        <property name="_PID" value="14456" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3452" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2049" result="Passed" start-time="2026-12-25 06:49:49Z" end-time="2026-12-25 06:52:27Z" duration="157.607145" total="20" passed="17" failed="0" inconclusive="0" skipped="3" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3453" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2049" result="Passed" start-time="2026-12-25 06:49:49Z" end-time="2026-12-25 06:52:27Z" duration="157.593706" total="20" passed="17" failed="0" inconclusive="0" skipped="3" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="3106" name="HelpersCensusSceneTests" fullname="TileStories.Tests.HelpersCensusSceneTests" classname="TileStories.Tests.HelpersCensusSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 06:49:49Z" end-time="2026-12-25 06:49:53Z" duration="3.797938" total="2" passed="1" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 253ms.
+]]></output>
+            <test-case id="3107" name="EveryContainerClient_AsksHelpers_TheCensusListsIt" fullname="TileStories.Tests.HelpersCensusSceneTests.EveryContainerClient_AsksHelpers_TheCensusListsIt" methodname="EveryContainerClient_AsksHelpers_TheCensusListsIt" classname="TileStories.Tests.HelpersCensusSceneTests" runstate="Runnable" seed="2126468676" result="Passed" start-time="2026-12-25 06:49:52Z" end-time="2026-12-25 06:49:53Z" duration="0.611403" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3108" name="Prints_Toward_TheEdgeLightOverTheDock_FourLooks" fullname="TileStories.Tests.HelpersCensusSceneTests.Prints_Toward_TheEdgeLightOverTheDock_FourLooks" methodname="Prints_Toward_TheEdgeLightOverTheDock_FourLooks" classname="TileStories.Tests.HelpersCensusSceneTests" runstate="Explicit" seed="835345492" result="Skipped" label="Explicit" start-time="2026-12-25 06:49:53Z" end-time="2026-12-25 06:49:53Z" duration="0.000139" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3109" name="HelpersWorldSceneTests" fullname="TileStories.Tests.HelpersWorldSceneTests" classname="TileStories.Tests.HelpersWorldSceneTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-25 06:49:53Z" end-time="2026-12-25 06:50:12Z" duration="19.354351" total="3" passed="2" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <output><![CDATA[No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] Panorama: 0 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[WallSession] Loaded 'Grande Panorama de Lisboa (printed dev wall)' -- 36 POIs.
+[WallSession] Wall localised. Spawning 36 POIs.
+[WallSession] Ready 36/36 POIs in 52ms.
+]]></output>
+            <test-case id="3110" name="EachFamily_IsDrawn_InItsRow_OnScreen" fullname="TileStories.Tests.HelpersWorldSceneTests.EachFamily_IsDrawn_InItsRow_OnScreen" methodname="EachFamily_IsDrawn_InItsRow_OnScreen" classname="TileStories.Tests.HelpersWorldSceneTests" runstate="Runnable" seed="1179080216" result="Passed" start-time="2026-12-25 06:49:54Z" end-time="2026-12-25 06:49:57Z" duration="2.989010" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[helpers] left chevron 0 (x:129.82, y:676.11, width:20.79, height:17.27) figure (x:174.01, y:635.15, width:41.98, height:60.74)
+[helpers] left chevron 1 (x:109.14, y:676.11, width:21.65, height:17.27) figure (x:174.01, y:635.15, width:41.98, height:60.74)
+[helpers] right chevron 0 (x:239.40, y:676.11, width:20.79, height:17.27) figure (x:174.01, y:635.15, width:41.98, height:60.74)
+[helpers] right chevron 1 (x:259.22, y:676.11, width:21.65, height:17.27) figure (x:174.01, y:635.15, width:41.98, height:60.74)
+[helpers] forward chevron 0 (x:181.92, y:618.18, width:26.16, height:12.32) figure (x:174.01, y:635.15, width:41.98, height:60.74)
+[helpers] forward chevron 1 (x:182.41, y:607.43, width:25.18, height:11.50) figure (x:174.01, y:635.15, width:41.98, height:60.74)
+[helpers] back chevron 0 (x:178.26, y:704.60, width:33.49, height:12.69) figure (x:174.01, y:635.15, width:41.98, height:60.74)
+[helpers] back chevron 1 (x:177.74, y:716.08, width:34.52, height:13.40) figure (x:174.01, y:635.15, width:41.98, height:60.74)
+[helpers] diagonal chevron 0 (x:225.84, y:645.68, width:23.82, height:16.48) figure (x:174.01, y:635.15, width:41.98, height:60.74)
+[helpers] diagonal chevron 1 (x:237.57, y:637.58, width:23.71, height:15.70) figure (x:174.01, y:635.15, width:41.98, height:60.74)
+]]></output>
+            </test-case>
+            <test-case id="3112" name="Prints_EveryFamily_FourLooks" fullname="TileStories.Tests.HelpersWorldSceneTests.Prints_EveryFamily_FourLooks" methodname="Prints_EveryFamily_FourLooks" classname="TileStories.Tests.HelpersWorldSceneTests" runstate="Explicit" seed="313210000" result="Skipped" label="Explicit" start-time="2026-12-25 06:49:57Z" end-time="2026-12-25 06:49:57Z" duration="0.000002" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+            </test-case>
+            <test-case id="3111" name="TheFrameCost_PerFamily_IsWritten" fullname="TileStories.Tests.HelpersWorldSceneTests.TheFrameCost_PerFamily_IsWritten" methodname="TheFrameCost_PerFamily_IsWritten" classname="TileStories.Tests.HelpersWorldSceneTests" runstate="Runnable" seed="1600380912" result="Passed" start-time="2026-12-25 06:49:57Z" end-time="2026-12-25 06:50:12Z" duration="14.696512" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[stage, no helper: 16.67 ms/frame, 84 batches (Editor Play Mode)
+8 pointer arrows: 16.67 ms/frame, 103 batches (Editor Play Mode)
+visitor figure: 16.69 ms/frame, 88 batches (Editor Play Mode)
+piece in hand, move arrows (settled): 21.10 ms/frame, 76 batches (Editor Play Mode)
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3340" name="StandingFigureSceneTests" fullname="TileStories.Tests.StandingFigureSceneTests" classname="TileStories.Tests.StandingFigureSceneTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-25 06:50:12Z" end-time="2026-12-25 06:52:09Z" duration="117.318989" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <output><![CDATA[No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] Panorama: 0 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[WallSession] Loaded 'Grande Panorama de Lisboa (printed dev wall)' -- 36 POIs.
+[WallSession] Wall localised. Spawning 36 POIs.
+[WallSession] Ready 36/36 POIs in 53ms.
+]]></output>
+            <test-case id="3342" name="Arrival_GoldWithItsCheck_Once_ThenAllFades" fullname="TileStories.Tests.StandingFigureSceneTests.Arrival_GoldWithItsCheck_Once_ThenAllFades" methodname="Arrival_GoldWithItsCheck_Once_ThenAllFades" classname="TileStories.Tests.StandingFigureSceneTests" runstate="Runnable" seed="1522984400" result="Passed" start-time="2026-12-25 06:50:13Z" end-time="2026-12-25 06:50:18Z" duration="4.814335" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3341" name="EightDirections_TheFigureRunsTheWayToTheBestSpot_EachChevronReadsLikeTheStraightRuns" fullname="TileStories.Tests.StandingFigureSceneTests.EightDirections_TheFigureRunsTheWayToTheBestSpot_EachChevronReadsLikeTheStraightRuns" methodname="EightDirections_TheFigureRunsTheWayToTheBestSpot_EachChevronReadsLikeTheStraightRuns" classname="TileStories.Tests.StandingFigureSceneTests" runstate="Runnable" seed="1093636003" result="Passed" start-time="2026-12-25 06:50:18Z" end-time="2026-12-25 06:50:33Z" duration="15.045914" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[figure] left body (x:174.01, y:635.15, width:41.98, height:60.74) chevrons 140/13.5 140/13.2
+[figure] right body (x:174.01, y:635.15, width:41.98, height:60.74) chevrons 140/13.5 140/13.2
+[figure] closer body (x:174.01, y:635.15, width:41.98, height:60.74) chevrons 138/10.5 123/9.8
+[figure] back body (x:174.01, y:635.15, width:41.98, height:60.74) chevrons 170/10.5 186/11.1
+[figure] closer-left body (x:174.01, y:635.15, width:41.98, height:60.74) chevrons 155/12.2 144/11.5
+[figure] closer-right body (x:174.01, y:635.15, width:41.98, height:60.74) chevrons 155/12.2 144/11.5
+[figure] back-left body (x:174.01, y:635.15, width:41.98, height:60.74) chevrons 173/13.2 184/13.7
+[figure] back-right body (x:174.01, y:635.15, width:41.98, height:60.74) chevrons 173/13.2 184/13.7
+]]></output>
+            </test-case>
+            <test-case id="3344" name="HintsOff_NoFigure" fullname="TileStories.Tests.StandingFigureSceneTests.HintsOff_NoFigure" methodname="HintsOff_NoFigure" classname="TileStories.Tests.StandingFigureSceneTests" runstate="Runnable" seed="622095471" result="Passed" start-time="2026-12-25 06:50:33Z" end-time="2026-12-25 06:50:36Z" duration="2.860610" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3347" name="Prints_TheSevenStates_FourLooks" fullname="TileStories.Tests.StandingFigureSceneTests.Prints_TheSevenStates_FourLooks" methodname="Prints_TheSevenStates_FourLooks" classname="TileStories.Tests.StandingFigureSceneTests" runstate="Explicit" seed="675133506" result="Passed" start-time="2026-12-25 06:50:36Z" end-time="2026-12-25 06:51:47Z" duration="71.147151" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3345" name="TheChevrons_FollowTheMotionDoor" fullname="TileStories.Tests.StandingFigureSceneTests.TheChevrons_FollowTheMotionDoor" methodname="TheChevrons_FollowTheMotionDoor" classname="TileStories.Tests.StandingFigureSceneTests" runstate="Runnable" seed="1344620480" result="Passed" start-time="2026-12-25 06:51:47Z" end-time="2026-12-25 06:51:52Z" duration="4.820907" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3343" name="TheFigure_NeverCoversThePhoneChevron_NorAShownButton" fullname="TileStories.Tests.StandingFigureSceneTests.TheFigure_NeverCoversThePhoneChevron_NorAShownButton" methodname="TheFigure_NeverCoversThePhoneChevron_NorAShownButton" classname="TileStories.Tests.StandingFigureSceneTests" runstate="Runnable" seed="392130628" result="Passed" start-time="2026-12-25 06:51:52Z" end-time="2026-12-25 06:51:54Z" duration="2.145931" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3346" name="Toward_OverTheWall_TheGoldRunAndItsGlowRead_InTheFourLooks_ClearOfTheGuideAndButtons" fullname="TileStories.Tests.StandingFigureSceneTests.Toward_OverTheWall_TheGoldRunAndItsGlowRead_InTheFourLooks_ClearOfTheGuideAndButtons" methodname="Toward_OverTheWall_TheGoldRunAndItsGlowRead_InTheFourLooks_ClearOfTheGuideAndButtons" classname="TileStories.Tests.StandingFigureSceneTests" runstate="Runnable" seed="592594850" result="Passed" start-time="2026-12-25 06:51:54Z" end-time="2026-12-25 06:52:09Z" duration="15.211055" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[toward] premium_light side Right at (350.00, 394.81) area (x:16.00, y:68.00, width:358.00, height:666.00) chevron 1 glow max 1 lit max 0.9999939 floor 0.42 glow min 1 gold RGBA(0.949, 0.710, 0.267, 1.000) runs (x:331.00, y:384.00, width:22.00, height:22.00) (x:348.00, y:384.00, width:22.00, height:22.00) opac 0.42,0.42
+[toward] premium_light pixels differ 50.1
+[toward] premium_light glow differs 11.9
+[toward] premium_dark side Right at (350.00, 394.81) area (x:16.00, y:68.00, width:358.00, height:666.00) chevron 1 glow max 1 lit max 0.9960185 floor 0.42 glow min 1 gold RGBA(0.949, 0.710, 0.267, 1.000) runs (x:331.00, y:384.00, width:22.00, height:22.00) (x:348.00, y:384.00, width:22.00, height:22.00) opac 1.00,0.42
+[toward] premium_dark pixels differ 50.1
+[toward] premium_dark glow differs 13.8
+[toward] playful_light side Right at (350.00, 394.81) area (x:16.00, y:68.00, width:358.00, height:666.00) chevron 1 glow max 1 lit max 0.9960185 floor 0.42 glow min 1 gold RGBA(0.949, 0.710, 0.267, 1.000) runs (x:329.09, y:382.09, width:25.83, height:25.83) (x:348.00, y:384.00, width:22.00, height:22.00) opac 1.00,0.42
+[toward] playful_light pixels differ 62.4
+[toward] playful_light glow differs 21.9
+[toward] playful_dark side Right at (350.00, 394.81) area (x:16.00, y:68.00, width:358.00, height:666.00) chevron 1 glow max 1 lit max 0.9960185 floor 0.42 glow min 1 gold RGBA(0.949, 0.710, 0.267, 1.000) runs (x:329.09, y:382.09, width:25.83, height:25.83) (x:348.00, y:384.00, width:22.00, height:22.00) opac 1.00,0.42
+[toward] playful_dark pixels differ 62.4
+[toward] playful_dark glow differs 23.3
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3348" name="StandingSceneTests" fullname="TileStories.Tests.StandingSceneTests" classname="TileStories.Tests.StandingSceneTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-25 06:52:09Z" end-time="2026-12-25 06:52:23Z" duration="13.218923" total="7" passed="6" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 39ms.
+]]></output>
+            <test-case id="3350" name="AnotherSlotClient_WaitsWhileTheGuideSpeaks_ShowsOnceItStops" fullname="TileStories.Tests.StandingSceneTests.AnotherSlotClient_WaitsWhileTheGuideSpeaks_ShowsOnceItStops" methodname="AnotherSlotClient_WaitsWhileTheGuideSpeaks_ShowsOnceItStops" classname="TileStories.Tests.StandingSceneTests" runstate="Runnable" seed="414545629" result="Passed" start-time="2026-12-25 06:52:12Z" end-time="2026-12-25 06:52:12Z" duration="0.495524" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3352" name="HintsOff_HidesTheFigureAndThePill_TooCloseStillShows" fullname="TileStories.Tests.StandingSceneTests.HintsOff_HidesTheFigureAndThePill_TooCloseStillShows" methodname="HintsOff_HidesTheFigureAndThePill_TooCloseStillShows" classname="TileStories.Tests.StandingSceneTests" runstate="Runnable" seed="502791890" result="Passed" start-time="2026-12-25 06:52:12Z" end-time="2026-12-25 06:52:13Z" duration="0.679331" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3353" name="OffScreen_TheFigureStandsAtTheFreeAreaFoot_BesideThePhoneRun" fullname="TileStories.Tests.StandingSceneTests.OffScreen_TheFigureStandsAtTheFreeAreaFoot_BesideThePhoneRun" methodname="OffScreen_TheFigureStandsAtTheFreeAreaFoot_BesideThePhoneRun" classname="TileStories.Tests.StandingSceneTests" runstate="Runnable" seed="358495315" result="Passed" start-time="2026-12-25 06:52:13Z" end-time="2026-12-25 06:52:15Z" duration="2.696197" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3355" name="Prints_FourLooks_StepBack_ComeCloser_LeftWithPill_TwoPieces" fullname="TileStories.Tests.StandingSceneTests.Prints_FourLooks_StepBack_ComeCloser_LeftWithPill_TwoPieces" methodname="Prints_FourLooks_StepBack_ComeCloser_LeftWithPill_TwoPieces" classname="TileStories.Tests.StandingSceneTests" runstate="Explicit" seed="1153227987" result="Skipped" label="Explicit" start-time="2026-12-25 06:52:15Z" end-time="2026-12-25 06:52:15Z" duration="0.000002" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="print walk" />
+              </properties>
+              <reason>
+                <message><![CDATA[print walk]]></message>
+              </reason>
+            </test-case>
+            <test-case id="3349" name="StepBack_TheFigureAtTheFreeAreaFoot_OnePill_TheGuideSpeaking_HoldsIt" fullname="TileStories.Tests.StandingSceneTests.StepBack_TheFigureAtTheFreeAreaFoot_OnePill_TheGuideSpeaking_HoldsIt" methodname="StepBack_TheFigureAtTheFreeAreaFoot_OnePill_TheGuideSpeaking_HoldsIt" classname="TileStories.Tests.StandingSceneTests" runstate="Runnable" seed="1498605339" result="Passed" start-time="2026-12-25 06:52:15Z" end-time="2026-12-25 06:52:20Z" duration="4.820663" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3351" name="TheSlotHeld_NoStandPill_ThenItShows" fullname="TileStories.Tests.StandingSceneTests.TheSlotHeld_NoStandPill_ThenItShows" methodname="TheSlotHeld_NoStandPill_ThenItShows" classname="TileStories.Tests.StandingSceneTests" runstate="Runnable" seed="889927448" result="Passed" start-time="2026-12-25 06:52:20Z" end-time="2026-12-25 06:52:22Z" duration="1.949927" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3354" name="TheTrackingLost_NoHint" fullname="TileStories.Tests.StandingSceneTests.TheTrackingLost_NoHint" methodname="TheTrackingLost_NoHint" classname="TileStories.Tests.StandingSceneTests" runstate="Runnable" seed="126817534" result="Passed" start-time="2026-12-25 06:52:22Z" end-time="2026-12-25 06:52:23Z" duration="0.455260" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3395" name="WorldPlacingSceneTests" fullname="TileStories.Tests.WorldPlacingSceneTests" classname="TileStories.Tests.WorldPlacingSceneTests" runstate="Runnable" testcasecount="23" result="Passed" start-time="2026-12-25 06:52:23Z" end-time="2026-12-25 06:52:27Z" duration="3.898206" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 33ms.
+]]></output>
+            <test-case id="3401" name="TheFlatWall_NoVisitorPosition_NoFigure_NoPill" fullname="TileStories.Tests.WorldPlacingSceneTests.TheFlatWall_NoVisitorPosition_NoFigure_NoPill" methodname="TheFlatWall_NoVisitorPosition_NoFigure_NoPill" classname="TileStories.Tests.WorldPlacingSceneTests" runstate="Runnable" seed="324428452" result="Passed" start-time="2026-12-25 06:52:24Z" end-time="2026-12-25 06:52:27Z" duration="2.091959" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[Card] default media key not found: azulejo_detail
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 3 times: SearchSceneFixture's ready wait: 9 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 5 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

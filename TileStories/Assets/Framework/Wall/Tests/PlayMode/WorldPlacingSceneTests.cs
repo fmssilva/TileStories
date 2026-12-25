@@ -273,7 +273,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheFlatWall_NoVisitorPosition_NoPersonChevron_NoPill()
+        public IEnumerator TheFlatWall_NoVisitorPosition_NoFigure_NoPill()
         {
             yield return Stage(new Vector2(0.5f, 0.4f));
             var layer = WorldLayer.Of(Session);

@@ -1,6 +1,6 @@
 // Visitor position: a piece's best spot and the hint to reach it.
 // Pure (U-WC2-5, _world-container.md §14): the piece fills a share of the screen (d = L / (2·tan(fov/2)·fill), the larger of width and height), an own distance wins,
-// the spot snaps to the wall's safe spots; Step turns the visitor's place into OK, Too close, Step back, Come closer (also while the arrangement is TooFar) or a step aside, with hysteresis, a wait and the pill's pace.
+// the spot snaps to the wall's safe spots; Step turns the visitor's place into OK, Too close, Step back, Come closer (also while the arrangement is TooFar) or a step aside, with hysteresis, a wait and the pill's pace; Way adds the other axis when it is out of the band too (a diagonal).
 using System;
 using System.Collections.Generic;
 
@@ -102,6 +102,15 @@ namespace TileStories.Wall
             StandingHint.Right => (1, 0),
             _ => (0, 0),
         };
+
+        public static (double Along, double Into) Way(StandingHint h, double offAlong, double offBack)
+        {
+            var w = Way(h);
+            if (h == StandingHint.Ok || h == StandingHint.TooClose) return w;
+            if (w.Along == 0 && Math.Abs(offAlong) > OkBandM) w.Along = offAlong > 0 ? -1 : 1;
+            if (w.Into == 0 && Math.Abs(offBack) > OkBandM) w.Into = offBack < 0 ? -1 : 1;
+            return w;
+        }
 
         public static Services.EdgeSide Side(StandingHint h) => h switch
         {

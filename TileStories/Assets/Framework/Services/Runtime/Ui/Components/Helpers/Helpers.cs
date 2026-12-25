@@ -1,6 +1,6 @@
 // The helpers' one owner (kit L4): clients ask Show, never build parts.
 // Show(kind, target, owner) builds the kind's part on target.Host (edge run, show frame, comet, beacon) or in the world under target.World, seated by
-// target.Seat (pointer arrow, visitor figure, move arrows); the handle moves it per frame on HelperLookRule's time and the motion gate; Live = the census.
+// target.Seat (pointer arrow, visitor figure, move arrows); the handle moves it per frame on HelperLookRule's time and the motion gate (Toward, a guide over the wall: never below the still alpha, its light steady); Live = the census.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -103,11 +103,16 @@ namespace TileStories.Services
             var k = Helpers.Timing;
             int n = edge.RunLength;
             bool playful = !edge.Glass;
+            bool toward = Kind == HelperKind.Toward;
             for (int i = 0; i < n; i++)
-                edge.Light(i, (float)HelperLookRule.Chevron(i, n, age, Pace, k), (float)HelperLookRule.Scale(i, n, age, Pace, k, playful));
+            {
+                double lit = HelperLookRule.Chevron(i, n, age, Pace, k);
+                if (toward) lit = System.Math.Max(lit, k.Still);
+                edge.Light(i, (float)lit, (float)HelperLookRule.Scale(i, n, age, Pace, k, playful));
+            }
             bool moving = HelperLookRule.Moving(Pace, age, k);
             edge.LightStreak(moving ? (float)HelperLookRule.Envelope(n, age, Pace, k) : 0f);
-            float glow = t.Steady ? t.Glow : t.Glow * (float)HelperLookRule.Glow(n, age, Pace, k);
+            float glow = t.Steady || toward ? t.Glow : t.Glow * (float)HelperLookRule.Glow(n, age, Pace, k);
             if (Kind == HelperKind.Turn) edge.ShowAngle(t.Side, t.Deg, t.Point, t.Chevron, glow, t.Plate);
             else edge.Show(t.Side, t.Point, t.Chevron, glow, t.Small, t.Plate);
         }

@@ -100,7 +100,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator StepBack_ThePersonChevronAtThePiece_OnePill_TheGuideSpeaking_HoldsIt()
+        public IEnumerator StepBack_TheFigureAtTheFreeAreaFoot_OnePill_TheGuideSpeaking_HoldsIt()
         {
             AppUnprompted.GuideSpeaking = () => true;
             yield return Stand(StandingHint.StepBack);
@@ -160,7 +160,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator HintsOff_HidesTheChevronAndThePill_TooCloseStillShows()
+        public IEnumerator HintsOff_HidesTheFigureAndThePill_TooCloseStillShows()
         {
             AppSettings.Service.Set(WallRegistrations.Hints, false);
             yield return Stand(StandingHint.Left);
