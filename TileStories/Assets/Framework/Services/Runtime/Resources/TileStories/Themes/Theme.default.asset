@@ -1921,7 +1921,8 @@ MonoBehaviour:
         unit: 0
       role: 
       state: 0
-      note: 'U-KIT-HELPERS-1: the run''s gold line; its ink under-line adds --ts-icon-stroke each side'
+      note: 'U-KIT-HELPERS-1: the run''s gold line; its ink under-line adds --ts-icon-stroke
+        each side'
     - name: --ts-cmp-helper-beacon
       value:
         value: 12
@@ -1949,7 +1950,8 @@ MonoBehaviour:
         unit: 0
       role: 
       state: 0
-      note: 'U-KIT-HELPERS-1: how far along the free area''s rim the light reaches from the run'
+      note: 'U-KIT-HELPERS-1: how far along the free area''s rim the light reaches
+        from the run'
     - name: --ts-edge-mid-depth
       value:
         value: 8
@@ -3366,16 +3368,6 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was TsLight''s BirthShare'
-    - name: --ts-topbar-fade-knee
-      value: 0.35
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was TopBarRule''s RampKnee'
-    - name: --ts-topbar-fade-knee-alpha
-      value: 0.55
-      role: 
-      state: 0
-      note: 'U-CL K9b (AT-198): was TopBarRule''s KneeAlpha'
     - name: --ts-hand-tail-half-share
       value: 0.8
       role: 
@@ -3678,7 +3670,8 @@ MonoBehaviour:
       value: 2
       role: 
       state: 0
-      note: 'U-KIT-HELPERS-1: chevrons in the run by default (app/helpers.json run_length, 1-5)'
+      note: 'U-KIT-HELPERS-1: chevrons in the run by default (app/helpers.json run_length,
+        1-5)'
     - name: --ts-cmp-helper-rest
       value: 0.14
       role: 
@@ -3688,7 +3681,8 @@ MonoBehaviour:
       value: 0.42
       role: 
       state: 0
-      note: 'U-KIT-HELPERS-1: the still form''s first chevron (Reduce motion, Calm after one run); the tip 1'
+      note: 'U-KIT-HELPERS-1: the still form''s first chevron (Reduce motion, Calm
+        after one run); the tip 1'
     - name: --ts-cmp-helper-glow-low
       value: 0.5
       role: 
@@ -3698,7 +3692,8 @@ MonoBehaviour:
       value: 0.35
       role: 
       state: 0
-      note: 'U-KIT-HELPERS-1: the edge light''s peak at its centre (ellipse and rim), a soft lit edge (§20e/§20f)'
+      note: "U-KIT-HELPERS-1: the edge light's peak at its centre (ellipse and rim),
+        a soft lit edge (\xA720e/\xA720f)"
     - name: --ts-cmp-helper-pop
       value: 0.18
       role: 
@@ -12632,6 +12627,13 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-surf-top-line-gap
+          value:
+            value: 8
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 0
@@ -12894,6 +12896,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-surf-top-max
+          value: 0.93
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-hold
+          value: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -13616,15 +13628,6 @@ MonoBehaviour:
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         fadeStops:
-        - name: --ts-surf-top-fade
-          value:
-            stops:
-            - {x: 0, y: 0.9}
-            - {x: 0.5, y: 0.45}
-            - {x: 1, y: 0}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-glint-fade
           value:
             stops:
@@ -14976,6 +14979,13 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-surf-top-line-gap
+          value:
+            value: 8
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 0
@@ -15245,6 +15255,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-surf-top-max
+          value: 0.94
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-hold
+          value: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -15977,15 +15997,6 @@ MonoBehaviour:
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         fadeStops:
-        - name: --ts-surf-top-fade
-          value:
-            stops:
-            - {x: 0, y: 0.9}
-            - {x: 0.5, y: 0.45}
-            - {x: 1, y: 0}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-glint-fade
           value:
             stops:
@@ -18142,6 +18153,13 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-surf-top-line-gap
+          value:
+            value: 8
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 1
@@ -18476,6 +18494,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-surf-top-max
+          value: 0.93
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-hold
+          value: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -19073,15 +19101,6 @@ MonoBehaviour:
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         fadeStops:
-        - name: --ts-surf-top-fade
-          value:
-            stops:
-            - {x: 0, y: 0.9}
-            - {x: 0.5, y: 0.45}
-            - {x: 1, y: 0}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-glint-fade
           value:
             stops:
@@ -20856,6 +20875,13 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-surf-top-line-gap
+          value:
+            value: 8
+            unit: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         numbers:
         - name: --ts-glow-ring-a
           value: 0.75
@@ -21215,6 +21241,16 @@ MonoBehaviour:
           role: 
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
+        - name: --ts-surf-top-max
+          value: 0.94
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
+        - name: --ts-surf-top-hold
+          value: 0
+          role: 
+          state: 0
+          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         durations: []
         easings: []
         fontStyles: []
@@ -21717,15 +21753,6 @@ MonoBehaviour:
           state: 0
           note: 'AT-274/275 (U-CL KIT-U2): App tab level 2, from valores.md'
         fadeStops:
-        - name: --ts-surf-top-fade
-          value:
-            stops:
-            - {x: 0, y: 0.9}
-            - {x: 0.5, y: 0.45}
-            - {x: 1, y: 0}
-          role: 
-          state: 0
-          note: 'AT-263 (U-CL KIT-U1): App tab level 1, from valores.md'
         - name: --ts-glint-fade
           value:
             stops:

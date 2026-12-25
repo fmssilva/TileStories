@@ -1,6 +1,6 @@
 // A page over its host: head, page area, path list.
-// The card's full view, the Media item page. Its PathPage puts it on the app's path: it opens from its button and closes back to it.
-// Sheet page form: the head Opaque with the Screen || Wall disc (MD-226/482), its head row on a dock in the world.
+// The card's full view, the Media item page, on the app's path (PathPage: opens from its button, closes back to it). Sheet form: the head
+// Opaque with the Screen || Wall disc (MD-226/482), its row on a dock in the world; else the head floats over the page, drawn after it (U-KIT-TOPBAR-D).
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
@@ -36,6 +36,7 @@ namespace TileStories.Services
         private IMediaSource _hostMedia;
         private Action _gone;
 
+        public const string HeadClass = "ts-pageview__head";
         public const string SheetClass = "ts-pageview--sheet", RowClass = "ts-pageview__row", PageClass = "ts-pageview__page", WorldClass = "ts-pageview--world";
 
         public PageView(VisualElement layer, string rootName, string pageName, bool sheetPage = false, string owner = null)
@@ -64,9 +65,11 @@ namespace TileStories.Services
             }
             else
             {
+                Root.Add(Page);
                 Root.Add(Bar);
                 Bar.Surface = TsPanelBar.Page;
-                Root.Add(Page);
+                Bar.Band.AddToClassList(HeadClass);
+                Bar.Band.RegisterCallback<GeometryChangedEvent>(e => { if (System.Math.Abs(Page.resolvedStyle.paddingTop - e.newRect.height) > 0.5f) Page.style.paddingTop = e.newRect.height; });
             }
             layer.Add(Root);
             Root.style.display = DisplayStyle.None;

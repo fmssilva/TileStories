@@ -1,6 +1,6 @@
-// The App tab's level-1 and level-2 values and level-3 picks and group colours, read from valores.md (never retyped): each token per look,
-// as the theme stores it («—» = the look has none). The geometry the table states in words becomes its own token; a line's gradient becomes
-// its stop colours and mid share; an element's pick («raised n2 +cta») stays words.
+// The App tab level 1-3 values, read from valores.md.
+// Each token per look as the theme stores it («—» = none); geometry stated in words becomes its own token (the top band's height and mask);
+// a line's gradient becomes its stop colours and mid share; an element's pick («raised n2 +cta») stays words.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -29,7 +29,7 @@ namespace TileStories.Editor
         private static readonly Regex Px = new(@"\(?(-?[\d]+(?:,\d+)?)\s*px");
         private static readonly Regex Spread = new(@"spread\s*[\u2212-]\s*([\d,]+)\s*px");
         private static readonly Regex Reach = new(@"0\s*\u2192\s*(\d+)\s*%");
-        private static readonly Regex TopFade = new(@"^\|\s*--ts-surf-top-fade\s*\|\s*(\d+)\s*%\s*\u2192\s*(\d+)\s*%\s*a\s*(\d+)\s*%\s*\u2192\s*(\d+)\s*%\s*em\s*(\d+)\s*px;.*?m\u00e1scara\s*(\d+)\s*%");
+        private static readonly Regex TopFade = new(@"^\|\s*--ts-surf-top-fade-height\s*\u00b7\s*--ts-surf-top-blur-mask\s*\|\s*(\d+)\s*px;.*?m\u00e1scara\s*(\d+)\s*%");
 
         public const string DiscPrefix = "--ts-disc-";
         public static readonly string[] BarPrefixes = { "--ts-navbar-", "--ts-commands-", "--ts-topbar-" };
@@ -126,9 +126,8 @@ namespace TileStories.Editor
         private static void Fade(List<Cell> cells, Match f)
         {
             string a(int g) => Pct(f.Groups[g].Value);
-            Each(cells, SurfaceRule.TopFade, "0 " + a(1) + ", " + a(3) + " " + a(2) + ", 1 " + a(4), TokenKind.Gradients);
-            Each(cells, SurfaceRule.TopFadeHeight, f.Groups[5].Value + "px", TokenKind.Lengths);
-            Each(cells, SurfaceRule.TopBlurMask, a(6), TokenKind.Numbers);
+            Each(cells, SurfaceRule.TopFadeHeight, f.Groups[1].Value + "px", TokenKind.Lengths);
+            Each(cells, SurfaceRule.TopBlurMask, a(2), TokenKind.Numbers);
         }
 
         private static void Each(List<Cell> cells, string token, string value, TokenKind kind)

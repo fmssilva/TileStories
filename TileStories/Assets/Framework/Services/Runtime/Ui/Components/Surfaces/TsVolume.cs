@@ -1,6 +1,6 @@
 ﻿// The volume child: VolumeRule's layers for a surface.
 // An old kind's --ts-surf-<kind>-volume/-drop or a level-1 surface's relief, shadow, glass face, gradient, sunk layers, outline, ring
-// and halos (Unity's linear blend); follows the brush's HandShape (KIT-FIX); a top band: TopBarRule's curve over its whole height.
+// and halos (Unity's linear blend); follows the brush's HandShape (KIT-FIX); a top band: TopBarRule's flat-then-fall over its whole height.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -29,7 +29,7 @@ namespace TileStories.Services
         private bool _top;
         private Color _topColour = ThemeColour.None;
         private float _topMask;
-        private List<Vector2> _topStops = new();
+        private float _topMax, _topMaxOwn = float.NaN, _topHold;
 
         public bool TopBand
         {
@@ -37,12 +37,19 @@ namespace TileStories.Services
             set { _top = value; _key = null; Refresh(); }
         }
 
-        public string TopCurve
+        public float TopMax
         {
-            get => _topCurve;
-            set { if (_topCurve == value) return; _topCurve = value; MarkDirtyRepaint(); }
+            get => float.IsNaN(_topMaxOwn) ? _topMax : _topMaxOwn;
+            set { if (_topMaxOwn.Equals(value)) return; _topMaxOwn = value; MarkDirtyRepaint(); }
         }
-        private string _topCurve = TopBarRule.Default;
+
+        public float TopMaxOwn => _topMaxOwn;
+
+        public float TopHold
+        {
+            get => _topHold;
+            set { if (Mathf.Abs(_topHold - value) < 0.01f) return; _topHold = value; MarkDirtyRepaint(); }
+        }
 
         public bool TopOverMedia
         {
@@ -174,7 +181,7 @@ namespace TileStories.Services
             var outer = new List<ShadowLayer>();
             _gradient = _reach = _topMask = 0f;
             _topColour = ThemeColour.None;
-            _topStops = new List<Vector2>();
+            _topMax = 0f;
             if (ThemeController.TryResolverFor(this, out var theme))
             {
                 var tokens = _surface is { } s ? new[] { s.Relief, s.Shadow } : _kind != "" ? new[] { "--ts-surf-" + _kind + "-volume", "--ts-surf-" + _kind + "-drop" } : new string[0];
@@ -191,7 +198,7 @@ namespace TileStories.Services
                 HandOn(Pick);
                 if (_top) Top(theme);
             }
-            string key = Pick + "#" + (Outline is { } o ? Key(o) : "") + "#" + string.Join("|", inset.ConvertAll(Key)) + "#" + string.Join("|", outer.ConvertAll(Key)) + "#" + _face + _gradient + _reach + "#" + _top + _topOverMedia + _topGlass + _topColour + _topMask + string.Join(",", _topStops);
+            string key = Pick + "#" + (Outline is { } o ? Key(o) : "") + "#" + string.Join("|", inset.ConvertAll(Key)) + "#" + string.Join("|", outer.ConvertAll(Key)) + "#" + _face + _gradient + _reach + "#" + _top + _topOverMedia + _topGlass + _topColour + _topMask + _topMax;
             if (key == _key) return;
             _key = key;
             _inset = inset;
@@ -255,27 +262,17 @@ namespace TileStories.Services
         {
             theme.TryColour(_topOverMedia ? SurfaceRule.TopOverMedia : _topGlass ? SurfaceRule.N1Face : SurfaceRule.PageTop, out _topColour);
             theme.TryNumber(SurfaceRule.TopBlurMask, out _topMask);
-            if (theme.TryStops(SurfaceRule.TopFade, out var stops) && stops.stops != null) _topStops = stops.stops;
+            if (!theme.TryNumber(SurfaceRule.TopMax, out _topMax)) _topMax = 0f;
         }
 
         private float Mask(float t) => t <= _topMask ? 1f : Mathf.Clamp01(1f - (t - _topMask) / Mathf.Max(0.001f, 1f - _topMask));
 
-        private float Stop(float t)
-        {
-            if (_topStops.Count == 0) return 0f;
-            if (t <= _topStops[0].x) return _topStops[0].y;
-            for (int i = 1; i < _topStops.Count; i++)
-                if (t <= _topStops[i].x)
-                    return Mathf.Lerp(_topStops[i - 1].y, _topStops[i].y, (t - _topStops[i - 1].x) / Mathf.Max(0.001f, _topStops[i].x - _topStops[i - 1].x));
-            return _topStops[_topStops.Count - 1].y;
-        }
-
         private void DrawTop(MeshGenerationContext mgc, RRect face)
         {
-            float Share(float y) => TopBarRule.Share(face.H <= 0f ? 0f : (y - face.Y) / face.H, _topCurve);
+            float max = TopMax;
             var blurred = _source?.BlurredFor(SurfaceRule.GlassBlur);
-            if (blurred != null) Emit(mgc, VolumeRule.Fill(face, y => White(Mask(Share(y)))), blurred);
-            Emit(mgc, VolumeRule.Fill(face, y => ThemeColour.WithAlpha(_topColour, Stop(Share(y)))), null);
+            if (blurred != null) Emit(mgc, VolumeRule.Fill(face, y => White(Mask(TopBarRule.Fall(y - face.Y, _topHold, face.H)))), blurred);
+            Emit(mgc, VolumeRule.Fill(face, y => ThemeColour.WithAlpha(_topColour, TopBarRule.Alpha(max, y - face.Y, _topHold, face.H))), null);
         }
 
         private static string Key(ShadowLayer l) => $"{l.X},{l.Y},{l.Blur},{l.Spread},{l.Colour},{l.Graded},{l.Mid},{l.MidAt},{l.Bottom}";

@@ -2330,6 +2330,60 @@
          }
         },
         {
+         "id": "app.design-system.surfaces.top-max",
+         "name": "Top bar max opacity",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "How solid the top bar's band is where it is flat: from the top of the screen down to its hold point, then it fades smoothly to nothing at its foot. One cell per Theme and Mode (default 93 % light, 94 % dark). A page may pass its own for one bar.",
+         "block": "U-KIT-TOPBAR-D",
+         "mark": "new (round U-KIT-TOPBAR-D)",
+         "cell": "theme-mode",
+         "range": {
+          "min": 0.8,
+          "max": 1,
+          "step": 0.01
+         }
+        },
+        {
+         "id": "app.design-system.surfaces.top-hold",
+         "name": "Top bar hold point",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "Where the top bar's band stops being flat. Auto: the middle of the bar's lowest line (the filters, else the path, else the title, the large title or the search row; a title on two lines counts whole), so each bar shape finds its own. Fixed: a share of the band's height, the same for every bar. One value for every look.",
+         "block": "U-KIT-TOPBAR-D",
+         "mark": "new (round U-KIT-TOPBAR-D)",
+         "cell": "none",
+         "options": [
+          {
+           "key": "auto",
+           "name": "Auto"
+          },
+          {
+           "key": "fixed",
+           "name": "Fixed %"
+          }
+         ],
+         "default": "auto"
+        },
+        {
+         "id": "app.design-system.surfaces.top-hold-share",
+         "name": "Top bar hold point: fixed share",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:surf",
+         "help": "With the hold point Fixed: the share of the band's height that stays flat (0.1 to 0.9). Greyed while the hold point is Auto.",
+         "block": "U-KIT-TOPBAR-D",
+         "mark": "new (round U-KIT-TOPBAR-D)",
+         "cell": "none",
+         "range": {
+          "min": 0.1,
+          "max": 0.9,
+          "step": 0.05
+         }
+        },
+        {
          "id": "app.design-system.looks.bright-light",
          "name": "Bright light",
          "kind": "row",
@@ -2371,9 +2425,9 @@
          "kind": "row",
          "status": "decided",
          "part": "ap:surf",
-         "help": "Opens the App tab's demo screen (level 1: every depth, step and tone) in the Game view, in the four looks, over the wall picked: normal or a dark interior. Every row above restyles it at once.",
+         "help": "Opens the App tab's demo screen in the Game view, in the four looks: level 1 (every depth, step and tone) over the wall picked, normal or a dark interior, or the top bar shapes (a large title, one on two lines, a bar with its own max opacity and one with a fixed hold point). Every row above restyles it at once.",
          "block": "U-CL-U1",
-         "mark": "new (round U-CL KIT-U1)",
+         "mark": "new (round U-CL KIT-U1; top bar shapes U-KIT-TOPBAR-D)",
          "options": [
           {
            "key": "normal",
@@ -2382,6 +2436,10 @@
           {
            "key": "interior",
            "name": "Dark interior"
+          },
+          {
+           "key": "top-bars",
+           "name": "Top bar shapes"
           }
          ],
          "default": "normal"
@@ -2516,8 +2574,7 @@
          "id": "ap:separators",
          "name": "Separators",
          "status": "decided",
-         "block": "U-KIT-SEP-1",
-         "inline": true
+         "block": "U-KIT-SEP-1"
         }
        ],
        "rows": [
@@ -7664,7 +7721,7 @@
          "status": "decided",
          "part": "ap:tpl",
          "mark": "new (U-MD6b-1)",
-         "help": "Read only: the bar at the top or the foot of a page, a panel or the dock. Top bar surfaces, chosen on their own by what is under the bar: Page (the sheet's own colour, nearly solid down to just under the buttons, then a short soft fade; no shadow under the bar) or Over a picture (no band: dark round buttons and a dark capsule for the title, with a light veil under the phone's status line). Other surfaces: Opaque (the page's own colour: the dock's head and the full pages'), Glass (the band) and Gradient (a bottom bar's fade). Forms: the Top bar (✕ or ‹ at the left, the title over the path, one or two round buttons at the right; the other place plain, lit as an option) or a row it carries (the item page's head).",
+         "help": "Read only: the bar at the top or the foot of a page, a panel or the dock. Top bar surfaces, chosen on their own by what is under the bar: Page (the sheet's own colour, flat at the top bar's max opacity down to the middle of its lowest line, then smooth to nothing just under it; no shadow under the bar) or Over a picture (no band: dark round buttons and a dark capsule for the title, with a light veil under the phone's status line). Other surfaces: Opaque (the page's own colour: the dock's head and the full pages'), Glass (the band) and Gradient (a bottom bar's fade). Forms: the Top bar (✕ or ‹ at the left, the title over the path, one or two round buttons at the right; the other place plain, lit as an option) or a row it carries (the item page's head).",
          "unity": "TsPanelBar (Services/Ui/Components/Surfaces) + TsTopBar (Components/Page), MD-482",
          "block": "M2.0"
         },
@@ -26775,9 +26832,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1112,
+  "rows": 1121,
   "rowsAddedFromLog": 96,
-  "decided": 1011,
+  "decided": 1020,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,

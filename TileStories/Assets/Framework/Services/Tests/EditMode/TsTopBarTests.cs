@@ -1,6 +1,6 @@
 ﻿// The Top bar's slots and forms: lead, trail, subtitle, four forms.
 // U-CL K2a/K2b: lead in the close's place, at most 3 trails, subtitle, panel and Pinned; U-KIT-TOPBAR: filters inside, the scroll page
-// pinning into its host's head; U-KIT-TOPBAR-C: its host and its one band.
+// pinning into its host's head; U-KIT-TOPBAR-C: its host and its one band; U-KIT-TOPBAR-D: a client's max opacity and hold point.
 using NUnit.Framework;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -233,23 +233,39 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheBand_IsOneLevelOneTopSurface_ItsCurvePicked_OverMediaInTheMediaInk()
+        public void TheBand_IsOneLevelOneTopSurface_OverMediaInTheMediaInk()
         {
             var bar = Bar();
             var volume = bar.TopBand.Q<TsVolume>();
             Assert.IsNotNull(volume, "the band's one painter");
             Assert.IsTrue(volume.TopBand);
-            Assert.AreEqual(TopBarRule.Default, bar.Curve, "the decided curve by default");
-            bar.Curve = TopBarRule.Linear;
-            Assert.AreEqual(TopBarRule.Linear, volume.TopCurve, "the option sheet's pick reaches the painter");
-            bar.Curve = "nope";
-            Assert.AreEqual(TopBarRule.Default, bar.Curve, "an unknown curve falls back");
             bar.OverMedia = true;
             Assert.IsTrue(volume.TopOverMedia, "over a picture: the same shape in the media ink");
             Assert.AreEqual("scrim", bar.Title.On, "over a picture: the title in the on-scrim ink, like its discs");
             bar.OverMedia = false;
             Assert.IsFalse(volume.TopOverMedia);
             Assert.AreEqual("", bar.Title.On);
+        }
+
+        [Test]
+        public void AClientsMaxOpacityAndHoldPoint_ChangeOnlyItsOwnBar_NaNIsTheTheme()
+        {
+            var bar = Bar();
+            var other = Bar();
+            var volume = bar.TopBand.Q<TsVolume>();
+            var otherVolume = other.TopBand.Q<TsVolume>();
+            Assert.IsNaN(bar.MaxOpacity, "the theme's max by default");
+            Assert.IsNaN(bar.HoldPoint, "the theme's hold point (auto) by default");
+            bar.MaxOpacity = 0.7f;
+            bar.HoldPoint = 0.6f;
+            Assert.AreEqual(0.7f, volume.TopMax, 1e-6f, "the client's max reaches its painter");
+            Assert.AreEqual(0.7f, bar.MaxOpacity, 1e-6f);
+            Assert.AreEqual(0.6f, bar.HoldPoint, 1e-6f);
+            Assert.IsNaN(other.MaxOpacity, "the other bar keeps the theme's max");
+            Assert.IsNaN(otherVolume.TopMaxOwn, "and its painter too");
+            Assert.IsNaN(other.HoldPoint, "and its hold point");
+            bar.MaxOpacity = float.NaN;
+            Assert.IsNaN(volume.TopMaxOwn, "NaN gives the theme back");
         }
 
         [Test]

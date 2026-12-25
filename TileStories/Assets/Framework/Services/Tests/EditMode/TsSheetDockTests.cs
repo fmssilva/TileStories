@@ -1,17 +1,18 @@
+// The dock sheet: free rests, flicks, its head and the sheet page.
+// The dock's parts on TsSheet, the Sheet page form, the list row's end disc (U-MD3b): release, flick, floor, handle, head layers, the
+// progress edge, a sheet page row flush on the screen; a dock measured on an 800 pt layer (Half 400), drags in steps on the test's clock.
 using NUnit.Framework;
 using UnityEngine.UIElements;
 using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The dock's parts on TsSheet, the Sheet page form, the list row's end disc (U-MD3b).
     [Category("Services")]
     public class TsSheetDockTests
     {
         private const float Available = 800f;
         private float _now;
 
-        // A dock measured on an 800 pt layer (Half = 400 pt), resting at `cm`, its clock in the test's hands
         private TsSheet Dock(float cm)
         {
             var dock = new TsSheet(true) { BlockCm = _ => cm };
@@ -24,7 +25,6 @@ namespace TileStories.Editor.Tests
             return dock;
         }
 
-        // A drag from panel y 500 by `dy` (up = negative) over `steps` steps of `seconds` each
         private void Drag(TsSheet dock, float dy, int steps, float seconds)
         {
             dock.Motion.Drag.Begin(500f);
@@ -142,7 +142,7 @@ namespace TileStories.Editor.Tests
             view.SetPlace(PagePlace.World);
             Assert.AreEqual(view.Dock.FilterRow, view.HeadRow.parent, "in the world the row is the dock's head");
             Assert.AreEqual(view.Root, view.Dock.parent);
-            Assert.AreEqual("toScreen", view.Bar.Where.Icon);
+            Assert.AreEqual(TsIcons.ToScreen, view.Bar.Where.Icon);
         }
 
         [Test]

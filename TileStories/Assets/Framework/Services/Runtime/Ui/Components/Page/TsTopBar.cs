@@ -1,6 +1,6 @@
 ﻿// The Top bar (AT-65/136/204/214): every page head's one skeleton.
-// Lead or ✕, title over the path or a subtitle, up to 3 glass trails, a search row, Filters(row) under line A; one band behind it all
-// (his rule, 24 Dez): its Host's full width from its top edge to the content's foot + the tail; Fade auto: off on an opaque page that never scrolls.
+// Lead or ✕, title over the path or a subtitle, up to 3 glass trails, a search row, Filters(row) under line A (one gap above and below it);
+// one band behind it all, host-wide from its top edge to the foot + tail, flat to the lowest element's middle (U-KIT-TOPBAR-D); Fade auto.
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -92,7 +92,9 @@ namespace TileStories.Services
             Head.Add(_spare);
             Path.Drawn += ShowSpare;
             ShowSpare();
-            Head.RegisterCallback<GeometryChangedEvent>(e => { if (Math.Abs(e.oldRect.width - e.newRect.width) > 0.5f) Path.Refresh(); });
+            Head.RegisterCallback<GeometryChangedEvent>(e => { if (Math.Abs(e.oldRect.width - e.newRect.width) > 0.5f) Path.Refresh(); FitBand(); });
+            Path.RegisterCallback<GeometryChangedEvent>(_ => FitBand());
+            Title.RegisterCallback<GeometryChangedEvent>(_ => FitBand());
             Bar.Add(Close);
             Bar.Add(Head);
             Bar.Add(Where);
@@ -186,11 +188,21 @@ namespace TileStories.Services
         public static bool Scrolls(VisualElement host) =>
             host.Query<ScrollView>().ToList().Any(s => s.contentContainer.layout.height > s.contentViewport.layout.height + 0.5f);
 
-        public string Curve
+        public float MaxOpacity
         {
-            get => TopVolume?.TopCurve ?? TopBarRule.Default;
-            set { if (TopVolume is { } v) v.TopCurve = Array.IndexOf(TopBarRule.Curves, value) >= 0 ? value : TopBarRule.Default; }
+            get => TopVolume?.TopMaxOwn ?? float.NaN;
+            set { if (TopVolume is { } v) v.TopMax = value; }
         }
+
+        public float HoldPoint
+        {
+            get => _holdPoint;
+            set { _holdPoint = value; FitBand(); }
+        }
+
+        public float HoldAt { get; private set; } = float.NaN;
+        public VisualElement HoldElement { get; private set; }
+        private float _holdPoint = float.NaN, _themeHold, _lineGap;
 
         private TsVolume TopVolume => _top.hierarchy.Children().OfType<TsVolume>().FirstOrDefault();
 
@@ -247,7 +259,10 @@ namespace TileStories.Services
                 _themeMedium = medium;
                 ShowCapsule();
             }
-            _tail = ThemeController.TryResolverFor(this, out var theme) && theme.TryPixels(FadeTail, out float t) ? t : 0f;
+            bool themed = ThemeController.TryResolverFor(this, out var theme);
+            _tail = themed && theme.TryPixels(FadeTail, out float t) ? t : 0f;
+            _themeHold = themed && theme.TryNumber(SurfaceRule.TopHold, out float hold) ? hold : 0f;
+            _lineGap = themed && theme.TryPixels(SurfaceRule.TopLineGap, out float gap) ? gap : 0f;
             FitBand();
         }
 
@@ -269,17 +284,48 @@ namespace TileStories.Services
             var origin = _top.parent == null || _top.parent == this ? me : _top.parent.worldBound;
             float dx = host == null || float.IsNaN(at.x) || float.IsNaN(me.x) ? 0f : at.x - me.x, dy = host == null || float.IsNaN(at.y) || float.IsNaN(me.y) ? 0f : at.y - me.y;
             float width = float.IsNaN(at.width) || at.width <= 0f ? layout.width : at.width;
+            var lowest = Lowest();
             if (FiltersShown)
             {
-                Near(_filtersBox, foot, dx, width);
+                float text = lowest == null || float.IsNaN(me.y) ? Bar.layout.yMax : lowest.worldBound.yMax - me.y;
+                var face = FiltersFace;
+                float inner = face == FiltersRow ? 0f : face.worldBound.yMin - FiltersRow.worldBound.yMin, top = text + _lineGap;
+                float pad = Mathf.Max(0f, _lineGap - (float.IsNaN(inner) ? 0f : inner));
+                if (Mathf.Abs(_filtersBox.resolvedStyle.paddingTop - pad) > 0.5f) _filtersBox.style.paddingTop = pad;
+                Near(_filtersBox, top, dx, width);
                 float rows = _filtersBox.layout.height;
-                if (!float.IsNaN(rows) && rows > 0f) foot += rows;
+                if (!float.IsNaN(rows) && rows > 0f) foot = Mathf.Max(foot, top + rows);
             }
             float oy = host == null || float.IsNaN(at.y) || float.IsNaN(origin.y) ? dy : at.y - origin.y, ox = host == null || float.IsNaN(at.x) || float.IsNaN(origin.x) ? dx : at.x - origin.x;
             Near(_top, oy, ox, width);
             float h = foot - dy + _tail;
             if (_head != null && host == _head && !float.IsNaN(at.height) && at.height > 0f) h = FiltersShown ? Mathf.Max(at.height, h) : at.height;
             if (Mathf.Abs(_top.resolvedStyle.height - h) > 0.5f) _top.style.height = h;
+            HoldElement = FiltersShown ? FiltersFace : lowest;
+            float bandTop = float.IsNaN(origin.y) ? me.y + dy : origin.y + oy;
+            float auto = HoldElement == null || float.IsNaN(bandTop) ? 0f : HoldElement.worldBound.center.y - bandTop;
+            HoldAt = TopBarRule.HoldOf(TopBarRule.HoldPx(float.IsNaN(_holdPoint) ? _themeHold : _holdPoint, float.IsNaN(auto) ? 0f : auto, h), h);
+            if (TopVolume is { } v) v.TopHold = HoldAt;
+        }
+
+        private VisualElement Lowest()
+        {
+            VisualElement low = null;
+            foreach (var e in new VisualElement[] { Title, Path, _subtitle, _spare, _heading, _large, SearchRow, _held })
+            {
+                if (e == null || e.panel == null || (e == Path && !Path.Shown) || !Showing(e)) continue;
+                var b = e.worldBound;
+                if (float.IsNaN(b.yMax) || b.height <= 0f) continue;
+                if (low == null || b.yMax > low.worldBound.yMax + 0.01f) low = e;
+            }
+            return low;
+        }
+
+        private bool Showing(VisualElement e)
+        {
+            for (var x = e; x != null && x != this; x = x.parent)
+                if (x.resolvedStyle.display == DisplayStyle.None) return false;
+            return true;
         }
 
         private static void Near(VisualElement e, float top, float left, float width)
@@ -295,6 +341,8 @@ namespace TileStories.Services
         public bool FiltersShown => FiltersRow != null && _filtersBox != null;
 
         public float FiltersFoot => FiltersShown ? _filtersBox.worldBound.yMax : float.NaN;
+
+        public VisualElement FiltersFace => FiltersRow?.Q(className: TsChip.Block) ?? FiltersRow;
 
         public void Filters(VisualElement row)
         {

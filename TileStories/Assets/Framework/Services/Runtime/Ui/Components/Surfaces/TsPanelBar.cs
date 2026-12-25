@@ -1,5 +1,5 @@
 ﻿// The Panel bar (1.2.6, MD-482): a page's top or bottom bar surface.
-// Under the row a client hands it; holding a TsTopBar it carries (the bar paints its one band), else Top: TopBarRule's curve, Bottom: a fade.
+// Under the row a client hands it; holding a TsTopBar it carries (the bar paints its one band), else Top: TopBarRule's flat-then-fall held to the row's middle, Bottom: a fade.
 using System;
 using System.Linq;
 using UnityEngine;
@@ -30,6 +30,7 @@ namespace TileStories.Services
         private float _fadeFrom;
         private Color _sheet, _dark;
         private float _top;
+        private VisualElement _row;
         private float _pictureReach = float.NaN, _foot = float.NaN;
 
         public TsPanelBar() : this(null, Gradient, Top) { }
@@ -38,6 +39,7 @@ namespace TileStories.Services
         {
             AddToClassList(Block + "--row");
             if (row == null) return;
+            _row = row;
             Add(row);
             EnableInClassList(Block + "--titled", row is TsTopBar bar && bar.Form != TsTopBar.Row);
             if (row is TsTopBar && side == Top) Carries = true;
@@ -69,7 +71,7 @@ namespace TileStories.Services
             if (!ThemeController.TryResolverFor(this, out var theme)) return;
             if (!theme.TryColour("--ts-glass-sheet", out _sheet)) _sheet = default;
             if (!theme.TryColour(SurfaceRule.TopOverMedia, out _dark)) _dark = default;
-            _top = theme.TryStops(SurfaceRule.TopFade, out var stops) && stops.stops is { Count: > 0 } s ? s[0].y : 0f;
+            if (!theme.TryNumber(SurfaceRule.TopMax, out _top)) _top = 0f;
         }
 
         public string Shown => _surface != Auto ? _surface : TopBarRule.OverPicture(_pictureReach, layout.height) ? OverMedia : Page;
@@ -89,7 +91,8 @@ namespace TileStories.Services
             if (_side == Top)
             {
                 var ink = shown == Page ? _sheet : shown == OverMedia ? _dark : _fadeColour;
-                _painter.Options = new FadeOptions(TopBarRule.Bar(ink, shown == Gradient ? _top * _fadeFrom : _top, h, TopBarRule.Default));
+                float hold = _row != null && _row.parent == this ? _row.layout.center.y : 0f;
+                _painter.Options = new FadeOptions(TopBarRule.Bar(ink, shown == Gradient ? _top * _fadeFrom : _top, hold, h));
                 return;
             }
             var from = _fadeColour;

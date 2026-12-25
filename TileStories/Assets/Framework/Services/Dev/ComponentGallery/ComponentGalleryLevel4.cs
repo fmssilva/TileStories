@@ -1,6 +1,6 @@
 ﻿// The App tab's level-4 demo: the kit's real bars and rows.
 // At the decided prints' places (r3_d4_componentes): the card bar over the level-3 screen, the parts page and the 4 top bars pages:
-// each bar in a full-width host a phone top tall (title, path, buttons; filters, card, dock; a scrolled PageView; 3 curves, onboarding).
+// each bar in a full-width host a phone top tall (title, path, buttons; filters, card, dock; a scrolled PageView; large, 2-line, max and hold overrides, onboarding).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,7 +23,7 @@ namespace TileStories.DevTools
         {
             var items = new List<TsNavBar.ItemLook>
             {
-                new() { Words = "Guide", Icon = "spark", SelectedIcon = "spark", IconToken = "--ts-guide-star", ChosenToken = "--ts-accent", Guide = true },
+                new() { Words = "Guide", Icon = "spark", SelectedIcon = "spark", IconToken = TsNavBar.GuideStar, ChosenToken = "--ts-accent", Guide = true },
             };
             foreach (var (words, icon, group) in Sections)
             {
@@ -174,13 +174,15 @@ namespace TileStories.DevTools
             return screen;
         }
 
-        public static readonly Page[] TopBarPages = { Page.DemoTopBars, Page.DemoTopBarsMore, Page.DemoTopBarsPage, Page.DemoTopBarsCurves };
+        public static readonly Page[] TopBarPages = { Page.DemoTopBars, Page.DemoTopBarsMore, Page.DemoTopBarsPage, Page.DemoTopBarsShapes };
         public static readonly (string name, Page page, float top, float height)[] TopBarHosts =
         {
             ("top-title", Page.DemoTopBars, 0f, 280f), ("top-path", Page.DemoTopBars, 282f, 280f), ("top-buttons", Page.DemoTopBars, 564f, 280f),
             ("top-filters", Page.DemoTopBarsMore, 0f, 280f), ("top-card", Page.DemoTopBarsMore, 282f, 280f), ("top-dock", Page.DemoTopBarsMore, 564f, 280f),
+            ("top-large", Page.DemoTopBarsShapes, 0f, 150f), ("top-large-2", Page.DemoTopBarsShapes, 152f, 190f),
+            ("top-max", Page.DemoTopBarsShapes, 344f, 112f), ("top-hold", Page.DemoTopBarsShapes, 458f, 112f),
         };
-        public const float CurvesHeight = 300f, OnboardingAt = 304f, OnboardingHeight = 84f, ScrolledBy = 120f;
+        public const float OnboardingAt = 574f, OnboardingHeight = 84f, ScrolledBy = 120f, DemoMax = 0.6f, DemoHold = 0.6f;
 
         public static VisualElement TopBars(VisualElement screen, Page page)
         {
@@ -225,8 +227,10 @@ namespace TileStories.DevTools
             }
             else if (page == Page.DemoTopBarsMore)
             {
-                var filters = Bar("top-filters", "The Ribeira Palace");
-                filters.AddTrail(TsTopBar.Slot(TsIcons.Map));
+                var filters = Bar("top-filters", "The royal procession");
+                filters.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Media"));
+                filters.AddTrail(TsTopBar.Slot(TsIcons.Share));
+                filters.AddTrail(TsTopBar.Slot(TsIcons.Info));
                 filters.Filters(Chips("top-filters"));
                 hosts["top-filters"].Add(filters);
                 var card = new TsTopBar(() => { }, () => { }, () => { }, () => { }, () => { }) { name = "top-card" };
@@ -268,14 +272,19 @@ namespace TileStories.DevTools
             }
             else
             {
-                float cw = (Width - 4f) / 3f;
-                for (int i = 0; i < TopBarRule.Curves.Length; i++)
-                {
-                    string curve = TopBarRule.Curves[i];
-                    var bar = Bar("top-curve-" + curve, ((char)('A' + i)).ToString());
-                    bar.Curve = curve;
-                    Host("top-curve-" + curve, i * (cw + 2f), 0f, cw, CurvesHeight).Add(bar);
-                }
+                var large = Bar("top-large", "The Ribeira Palace");
+                large.Form = TsTopBar.Large;
+                hosts["top-large"].Add(large);
+                var two = Bar("top-large-2", "The royal procession from the palace to the river");
+                two.Form = TsTopBar.Large;
+                hosts["top-large-2"].Add(two);
+                var max = Bar("top-max", "The royal procession");
+                max.Path.Use(() => new DemoPathRouter("Ribeira Palace", "Media"));
+                max.MaxOpacity = DemoMax;
+                hosts["top-max"].Add(max);
+                var hold = Bar("top-hold", "The Ribeira Palace");
+                hold.HoldPoint = DemoHold;
+                hosts["top-hold"].Add(hold);
                 var onboarding = new TsScreen(TsScreen.PaperForm) { name = "top-onboarding-host" };
                 onboarding.style.left = 0f;
                 onboarding.style.top = OnboardingAt;

@@ -857,8 +857,6 @@
 --ts-top-shade
 --ts-topbar-alpha
 --ts-topbar-fade
---ts-topbar-fade-knee
---ts-topbar-fade-knee-alpha
 --ts-topbar-fade-tail
 --ts-topbar-gradient-ramp
 --ts-topbar-line

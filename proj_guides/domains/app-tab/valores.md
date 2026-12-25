@@ -231,6 +231,9 @@ Uma paleta global de 8 cores para numerar e distinguir coisas (`_app-tab.md`, re
 | `--ts-surf-category-glow-size` | 1 | o brilho branco do ponto escolhido: desfoque | `3px` | `3px` | `3px` | `3px` |
 | `--ts-surf-category-glow-down` | 1 | o brilho branco do ponto escolhido: descida | `2px` | `2px` | `2px` | `2px` |
 | `--ts-surf-category-tint` | 1 | parte 3D do ponto escolhido: a cor do ponto misturada com branco nesta parte (suave, a textura vê-se; nunca cor cheia) | `0.45` | `0.45` | `0.45` | `0.45` |
+| `--ts-surf-top-max` | 1 | barra de topo: a opacidade máxima do degradê, plana do topo até ao ponto de segurar (U-KIT-TOPBAR-D, 25 Dez: claro 93 %, escuro 94 %; o Playful = o Premium do mesmo modo; um cliente pode passar a sua, `TsTopBar.MaxOpacity`) | `0.93` | `0.94` | `0.93` | `0.94` |
+| `--ts-surf-top-hold` | 1 | barra de topo: o ponto de segurar; 0 = automático, o meio do elemento mais baixo da barra (filtros, senão caminho, senão título / título grande / pesquisa; um título em 2 linhas: o elemento inteiro); um número 0,1-0,9 = fixo, essa parte da altura (U-KIT-TOPBAR-D; um cliente: `TsTopBar.HoldPoint`) | `0` | `0` | `0` | `0` |
+| `--ts-surf-top-line-gap` | 1 | barra de topo: o espaço acima e abaixo da linha A (caminho → linha = linha → filtros, um só token dos dois lados; U-KIT-TOPBAR-D) | `8px` | `8px` | `8px` | `8px` |
 
 ## Células só do tema (KIT-FIX)
 Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (19 Dec) e escritas aqui para `tools/theme_values.py` as guardar. O Unity não as lê (nível `asset`). «—» = não guardada aqui.
@@ -242,7 +245,7 @@ Duas células do tema que não vêm da maqueta: escolhidas no tema na KIT-FIX (1
 ## Medidas
 | Medida | Valor | Onde |
 |---|---|---|
-| --ts-surf-top-fade | 90 % → 45 % a 50 % → 0 % em 132 px; (regra dele, 24 Dez: um só degradê do topo do contentor-pai ao pé da barra, curva suave `TopBarRule`, escolha na folha de opções A linear · B suave · C segura em cima) (D, 21 Dec: sem desfoque o caminho escuro caía para 3.3:1 sobre a parede nítida) na barra de topo a altura vai do topo do contentor-pai ao pé do conteúdo (com filtros, ao pé dos filtros) + `--ts-topbar-fade-tail`; desfoque esvanece com máscara 45 % → 0 | barra de topo (a toda a largura) |
+| --ts-surf-top-fade-height · --ts-surf-top-blur-mask | 132 px; um só degradê do topo do contentor-pai ao pé da barra (regra dele, 24 Dez): plano a `--ts-surf-top-max` até ao ponto `--ts-surf-top-hold`, depois suave a 0 no pé (`TopBarRule`, U-KIT-TOPBAR-D, 25 Dez); na barra de topo a altura vai do topo do contentor-pai ao pé do conteúdo (com filtros, ao pé dos filtros) + `--ts-topbar-fade-tail` (D, 21 Dec: sem desfoque o caminho escuro caía para 3.3:1 sobre a parede nítida); desfoque esvanece com máscara 45 % → 0 | barra de topo (a toda a largura) |
 | --ts-surf-tone-cta-lights | as 3 luzes do Live (V11) por baixo do vidro CTA | painel do Guia |
 | --ts-line-outline-width · -fine · -chosen · -cta | 1,5 · 1 · 2,5 · 2 px | contorno |
 | --ts-glint-fade | 0 → 22 % → 78 % → 0 (horizontal), 1,5 px, a 2,5 px do topo | linha de luz |

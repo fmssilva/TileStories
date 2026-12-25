@@ -1,6 +1,6 @@
-// U-CL KIT-U1: App > 1.2.2 Level 1 · Surfaces in the real POI Editor window: the level-1 rows (faces, tones, blur, saturation, Bright light,
-// Shadows; the old panels' glass apart) are the index's, one pick writes its theme cell the screens read, and Demo screen opens the wall
-// picked. On a copy of the theme.
+// App > 1.2.2 Surfaces in the real POI Editor window.
+// The index's rows (faces, tones, blur, saturation, top bar max and hold point, Bright light, Shadows; old glass apart); a pick writes its
+// cell the screens read, the hold point every look; Demo screen opens its pick (level 1's walls, the top bar shapes). On a copy of the theme.
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -72,13 +72,15 @@ namespace TileStories.Editor.Tests
             var node = EditorIndex.Shared.Find(SurfaceRows.Node).Node;
             Assert.AreEqual(("1.2.2", "Level 1 · Surfaces"), (node.Number, node.Name), "Surfaces is 1.2.2, level 1 first after Base (AT-270)");
             var rows = node.RowsOf(SurfaceRows.Part).ToList();
-            CollectionAssert.AreEqual(Rows().Append(BrightRow).Append(ShadowsRow).Append(SurfaceRows.DemoRow), rows.Select(r => r.Id),
-                "one row per face, tone and glass value, Bright light and Shadows, then Demo screen: one place edits level 1");
+            CollectionAssert.AreEqual(Rows().Append(SurfaceRows.HoldRow).Append(SurfaceRows.HoldShareRow).Append(BrightRow).Append(ShadowsRow)
+                .Append(SurfaceRows.DemoRow), rows.Select(r => r.Id),
+                "one row per face, tone and glass value, the top bar's max and hold point, Bright light and Shadows, then Demo screen: one place edits level 1");
             foreach (var row in rows.Where(r => r.Id != SurfaceRows.DemoRow))
             {
                 var d = _drawn.Single(x => x.Id == row.Id);
                 bool slider = SurfaceRows.TokenOf.ContainsKey(row.Id);
-                Assert.AreEqual((row.Name, row.Help, slider ? "number" : "choice"), (d.Label, d.Help, d.Family), row.Id + ": the index's name and (i), a slider or a choice");
+                string family = slider ? "number" : row.Id == SurfaceRows.HoldShareRow ? "passive" : "choice";
+                Assert.AreEqual((row.Name, row.Help, family), (d.Label, d.Help, d.Family), row.Id + ": the index's name and (i), a slider, a choice or greyed while Auto");
                 if (slider) Assert.AreEqual(EditorIndex.CellThemeMode, row.Cell, row.Id + ": one design cell per Theme x Mode");
             }
             CollectionAssert.AreEqual(GlassRows.TokenOf.Keys.OrderBy(k => k), node.RowsOf(SurfaceRows.OldPart).Select(r => r.Id).OrderBy(k => k),
@@ -88,7 +90,7 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
-        public IEnumerator DemoScreen_OnePick_OpensThatWall([Values("normal", "interior")] string wall)
+        public IEnumerator DemoScreen_OnePick_OpensThatPage([Values("normal", "interior", "top-bars")] string wall)
         {
             var opened = new List<ComponentGalleryHarness.Page>();
             SurfaceRows.OpenForTest = opened.Add;
@@ -112,6 +114,34 @@ namespace TileStories.Editor.Tests
             {
                 SurfaceRows.OpenForTest = null;
             }
+        }
+
+        [UnityTest]
+        public IEnumerator TheHoldPoint_AutoOrFixed_WritesEveryLook_OneUndoStep()
+        {
+            _window = new PoiEditorWindowHost(TestWall.Load(), "_showGlobalMarker");
+            _window.SetWindowField("_selectedTab", "app");
+            yield return Repaint();
+            float[] All() => _copy.Styles.SelectMany(s => s.modes.Select(m => SurfaceRows.Own(_copy, s.key, m.key, SurfaceRule.TopHold) ?? -1f)).ToArray();
+            CollectionAssert.AreEqual(new[] { 0f, 0f, 0f, 0f }, All(), "precondition: Auto (0) in the 4 looks");
+            Assert.AreEqual("passive", _drawn.Single(x => x.Id == SurfaceRows.HoldShareRow).Family, "the share greyed while Auto");
+
+            EditorRowDrawers.PickForTest = (row, shown) => row.Id == SurfaceRows.HoldRow ? SurfaceRows.HoldFixed : null;
+            _window.Send(InputEvent());
+            EditorRowDrawers.PickForTest = null;
+            yield return Repaint();
+            foreach (float v in All()) Assert.AreEqual(SurfaceRows.HoldFixedFirst, v, 1e-4f, "Fixed: one share in every look");
+            Assert.AreEqual("number", _drawn.Single(x => x.Id == SurfaceRows.HoldShareRow).Family, "the share is a slider now");
+            Undo.IncrementCurrentGroup();
+
+            EditorRowDrawers.PickForTest = (row, shown) => row.Id == SurfaceRows.HoldShareRow ? "0.4" : null;
+            _window.Send(InputEvent());
+            EditorRowDrawers.PickForTest = null;
+            foreach (float v in All()) Assert.AreEqual(0.4f, v, 1e-4f, "the slider writes every look");
+            var resolver = _copy.ResolverFor(_copy.DefaultMode, new[] { "style-" + Cell().style });
+            Assert.IsTrue(resolver.TryNumber(SurfaceRule.TopHold, out float seen) && Mathf.Abs(seen - 0.4f) < 1e-4f, "what every bar resolves is the edit");
+            Undo.PerformUndo();
+            foreach (float v in All()) Assert.AreEqual(SurfaceRows.HoldFixedFirst, v, 1e-4f, "one Undo step restores every look");
         }
 
         [UnityTest]

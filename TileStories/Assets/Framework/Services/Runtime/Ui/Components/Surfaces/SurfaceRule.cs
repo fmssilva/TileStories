@@ -41,7 +41,7 @@ namespace TileStories.Services
         public const string SunkLipWidth = Prefix + "sunk-lip-width", SunkLipOutWidth = Prefix + "sunk-lip-out-width";
         public const string Inverse = Prefix + "tone-inverse", CtaFrost = Prefix + "tone-cta-frost";
         public const string PageTop = "--ts-top-fade", TopOverMedia = "--ts-topbar-over-media", Accent = "--ts-accent";
-        public const string TopFade = Prefix + "top-fade", TopFadeHeight = Prefix + "top-fade-height", TopBlurMask = Prefix + "top-blur-mask";
+        public const string TopMax = Prefix + "top-max", TopHold = Prefix + "top-hold", TopLineGap = Prefix + "top-line-gap", TopFadeHeight = Prefix + "top-fade-height", TopBlurMask = Prefix + "top-blur-mask";
         public const string DisabledAlpha = Prefix + "disabled-alpha";
 
         public static readonly string[] CategoryTokens =
@@ -57,7 +57,7 @@ namespace TileStories.Services
         {
             GlassTint, GlassA, GlassBlur, GlassSolid, PhotoPlate, N1Face, N2Face, N3Face, LightFace, FlatFace, Gradient, GradientReach, Saturate, Relief, N1Shadow, N2Shadow, N3Shadow,
             SunkFace, SunkShadowY, SunkShadowBlur, SunkShadowSpread, SunkShadow, SunkEdge, SunkRing, SunkLip, SunkLipOut,
-            SunkEdgeWidth, SunkRingWidth, SunkLipWidth, SunkLipOutWidth, Inverse, CtaFrost, TopFade, TopFadeHeight, TopBlurMask, DisabledAlpha,
+            SunkEdgeWidth, SunkRingWidth, SunkLipWidth, SunkLipOutWidth, Inverse, CtaFrost, TopMax, TopHold, TopLineGap, TopFadeHeight, TopBlurMask, DisabledAlpha,
         }.Concat(CategoryTokens).Append(CategoryInk).Append(CategoryChosen).Append(CategoryGlowAlpha).Append(CategoryGlowSize).Append(CategoryGlowDown).Append(CategoryTint).ToArray();
 
         public static readonly string[] GlassFaces = { N1Face, N2Face, N3Face, LightFace, FlatFace, SunkFace, CtaFrost };

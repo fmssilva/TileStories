@@ -26,7 +26,7 @@ SUNK_WIDTH = {"--ts-surf-sunk-edge": "--ts-surf-sunk-edge-width", "--ts-surf-sun
               "--ts-surf-sunk-lip": "--ts-surf-sunk-lip-width", "--ts-surf-sunk-lip-out": "--ts-surf-sunk-lip-out-width"}
 
 ROW = re.compile(r"^\|\s*`(--ts-[a-z0-9-]+)`\s*\|\s*([1-4]|asset)\s*\|([^|]*)\|(.*)\|\s*$")
-TOP_FADE = re.compile(r"^\|\s*--ts-surf-top-fade\s*\|\s*(\d+)\s*%\s*\u2192\s*(\d+)\s*%\s*a\s*(\d+)\s*%\s*\u2192\s*(\d+)\s*%\s*em\s*(\d+)\s*px;.*?m\u00e1scara\s*(\d+)\s*%")
+TOP_FADE = re.compile(r"^\|\s*--ts-surf-top-fade-height\s*\u00b7\s*--ts-surf-top-blur-mask\s*\|\s*(\d+)\s*px;.*?m\u00e1scara\s*(\d+)\s*%")
 DISC_MEASURE = re.compile(r"^\|\s*(--ts-(?:disc|navbar|commands|topbar)-[^|]*?)\s*\|\s*([^|;]*?)\s*(?:;[^|]*)?\|[^|]*\|\s*$")
 
 
@@ -225,9 +225,8 @@ def read_valores(text):
         if f:
             a = lambda g: num(float(f.group(g)) / 100)
             for lk in LOOKS:
-                cells.append(Cell("--ts-surf-top-fade", lk, f"0 {a(1)}, {a(3)} {a(2)}, 1 {a(4)}", "fade", where))
-                cells.append(Cell("--ts-surf-top-fade-height", lk, f.group(5) + "px", "length", where))
-                cells.append(Cell("--ts-surf-top-blur-mask", lk, a(6), "number", where))
+                cells.append(Cell("--ts-surf-top-fade-height", lk, f.group(1) + "px", "length", where))
+                cells.append(Cell("--ts-surf-top-blur-mask", lk, a(2), "number", where))
         d = DISC_MEASURE.match(line)
         if d:
             names = [x.strip() for x in d.group(1).split("\u00b7")]

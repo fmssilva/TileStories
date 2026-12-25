@@ -1,6 +1,6 @@
-// App > 1.2.2 Surfaces: glass opacity, inverse tone, blur, saturation per look.
-// One cell per Theme x Mode (U-CL KIT-U1, AT-263/265; one glass U-CL-PROP-MEDIA); Cell, shared with the lines', elements' and bars' sliders
-// (a halo's strength = its glow layer's alpha), writes the asset in one Undo step and regenerates its sheet; Demo opens a level's demo page.
+// App > 1.2.2 Surfaces: level-1 sliders, top bar max and hold point.
+// One cell per Theme x Mode (U-CL KIT-U1, AT-263/265), the hold point once for every look (U-KIT-TOPBAR-D); Cell, shared with the lines',
+// elements' and bars' sliders, writes the asset in one Undo step and regenerates its sheet; Demo opens level 1 or the top bar shapes.
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -16,12 +16,16 @@ namespace TileStories.Editor
     public static class SurfaceRows
     {
         public const string Node = "app.design-system.surfaces", Part = "ap:surf", OldPart = "ap:surf-old", Prefix = Node + ".";
+        public const string HoldRow = Prefix + "top-hold", HoldShareRow = Prefix + "top-hold-share";
+        public const string HoldAuto = "auto", HoldFixed = "fixed";
+        public const float HoldFixedFirst = 0.6f;
         public const string DemoRow = Prefix + "demo-screen", GalleryScene = "Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryScene.unity";
 
         public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> DemoOf = new Dictionary<string, ComponentGalleryHarness.Page>
         {
             ["normal"] = ComponentGalleryHarness.Page.DemoLevel1,
             ["interior"] = ComponentGalleryHarness.Page.DemoLevel1Dark,
+            ["top-bars"] = ComponentGalleryHarness.Page.DemoTopBarsShapes,
         };
 
         public static readonly IReadOnlyDictionary<string, string> TokenOf = new Dictionary<string, string>
@@ -30,6 +34,7 @@ namespace TileStories.Editor
             [Prefix + "tone-inverse"] = SurfaceRule.Inverse,
             [Prefix + "blur"] = SurfaceRule.GlassBlur,
             [Prefix + "saturation"] = SurfaceRule.Saturate,
+            [Prefix + "top-max"] = SurfaceRule.TopMax,
         };
 
         internal static ThemeAsset AssetForTest;
@@ -151,6 +156,7 @@ namespace TileStories.Editor
         [EditorRow(Prefix + "tone-inverse")]
         [EditorRow(Prefix + "blur")]
         [EditorRow(Prefix + "saturation")]
+        [EditorRow(Prefix + "top-max")]
         private static void Draw(EditorPartContext ctx, EditorIndex.Row row) => Cell(ctx, row, Asset, TokenOf[row.Id], "Surfaces");
 
         public static void Cell(EditorPartContext ctx, EditorIndex.Row row, ThemeAsset asset, string token, string undoName)
@@ -181,6 +187,49 @@ namespace TileStories.Editor
             if (picked == null) return;
             Undo.RecordObject(asset, undoName + ": " + row.Name);
             if (!Set(asset, style, mode, token, (float)picked.Value)) return;
+            Saved(asset);
+        }
+
+        public static float? Hold(ThemeAsset asset) => asset == null ? null : asset.Styles.SelectMany(s => s.modes.Select(m => Own(asset, s.key, m.key, SurfaceRule.TopHold))).FirstOrDefault(v => v != null);
+
+        public static void SetHold(ThemeAsset asset, float share, string undoName)
+        {
+            Undo.RecordObject(asset, undoName);
+            bool any = false;
+            foreach (var s in asset.Styles)
+                foreach (var m in s.modes)
+                    any |= Set(asset, s.key, m.key, SurfaceRule.TopHold, share);
+            if (any) Saved(asset);
+        }
+
+        [EditorRow(HoldRow)]
+        private static void DrawHold(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            var asset = Asset;
+            if (Hold(asset) is not { } now)
+            {
+                EditorRowDrawers.Passive(row, "no theme asset");
+                return;
+            }
+            string picked = EditorRowDrawers.Choice(row, now > 0f ? HoldFixed : HoldAuto, row.Options);
+            if (picked != null) SetHold(asset, picked == HoldFixed ? HoldFixedFirst : 0f, "Surfaces: " + row.Name);
+        }
+
+        [EditorRow(HoldShareRow)]
+        private static void DrawHoldShare(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            var asset = Asset;
+            if (Hold(asset) is not { } now || now <= 0f)
+            {
+                EditorRowDrawers.Passive(row, "Auto: the middle of the bar's lowest line");
+                return;
+            }
+            var picked = EditorRowDrawers.Number(row, now, false);
+            if (picked != null) SetHold(asset, (float)picked.Value, "Surfaces: " + row.Name);
+        }
+
+        private static void Saved(ThemeAsset asset)
+        {
             asset.ForgetResolvers();
             if (!AssetDatabase.Contains(asset)) return;
             EditorUtility.SetDirty(asset);

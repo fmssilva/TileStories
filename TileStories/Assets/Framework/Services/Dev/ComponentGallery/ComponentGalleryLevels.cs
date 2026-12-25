@@ -30,7 +30,7 @@ namespace TileStories.DevTools
             [Page.DemoTopBars] = new Vector4(1f, 1f, 1f, 0f),
             [Page.DemoTopBarsMore] = new Vector4(1f, 1f, 1f, 0f),
             [Page.DemoTopBarsPage] = new Vector4(1f, 1f, 1f, 0f),
-            [Page.DemoTopBarsCurves] = new Vector4(1f, 1f, 1f, 0f),
+            [Page.DemoTopBarsShapes] = new Vector4(1f, 1f, 1f, 0f),
             [Page.DemoSeparators] = new Vector4(1f, 1f, 1f, 0f),
             [Page.DemoSeparatorsDark] = new Vector4(0.42f, 0.8f, 1f, 0f),
         };
