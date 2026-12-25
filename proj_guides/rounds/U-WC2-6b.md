@@ -1,6 +1,6 @@
 # U-WC2-6b · world-container · See through (live + flat wall) and the Full view background, through the world container and the item skeleton
 Size: M
-Stage: plan
+Stage: build
 Base: 999e32412
 Paths: TileStories/Assets/Framework/Wall/*; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Dev/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/AppShell/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/PoiEditor/Editor/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/world-container/*; proj_guides/domains/media/_media.md; proj_guides/domains/app-tab/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; tools/kit_lint.baseline; tools/token_lint.baseline; tools/kit_lint.py; tools/tests/*; TestEvidence/rounds/U-WC2-6b/*
 Model: Opus, medium
@@ -27,3 +27,6 @@ Look: `domains/world-container/_world-container.md` §19 R10, §20–§20g; `dom
 | 6 | data | n/a: uses the existing `match[3]` fit; no new key | n/a: no data change | — | open |
 | 7 | settings | `wall.photo` (flat wall) picks the flat branch; Reduced motion → See through appears without a fade | test: SeeThroughSceneTests | green | open |
 | 8 | navigation | See through and Full are states of the same page (not in the path); ‹ leaves the state first and puts the world back as it was (marks live again) | test: SeeThroughSceneTests | green | open |
+
+## Go
+Plan A accepted (TestEvidence/rounds/U-WC2-6b/plan.md). Questions 1-7: the recommendations (A flat branch = piece laid at its spot over the flat wall photo; slider kept, token = first value; then-and-now and animation get See through; Full always takes its background from the world, demo proves it with a fitted picture; no spot → no key; look reference md-23 + snapped piece, skin in U-WC2-7; flat branch follows whether the flat wall is shown, AppLaunchHost untouched → settings round). Merged/deleted Media parts as in the plan table. Print the states in 4 looks and look at them beside md-23 / wc2 s6a/s6b before the reviewer.
