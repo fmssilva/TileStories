@@ -1,10 +1,10 @@
 # U-KIT-ITEM · app-tab · the item page skeleton in the kit (full view, continuous panels, in-page lists, points), Media becomes its first client
 Size: L
-Stage: plan
+Stage: build
 Base: 7a8f21874
-Paths: TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Dev/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/AppShell/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/PoiEditor/Tests/EditMode/ComponentsEditorNodeTests.cs; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/*; proj_guides/domains/media/_media.md; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; tools/kit_lint.baseline; tools/token_lint.baseline; TestEvidence/rounds/U-KIT-ITEM/*
+Paths: TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Dev/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/AppShell/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/PoiEditor/Tests/EditMode/ComponentsEditorNodeTests.cs; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/*; proj_guides/domains/media/_media.md; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; tools/kit_lint.baseline; tools/token_lint.baseline; tools/kit_lint.py; tools/kit_catalog.py; tools/tests/*; TestEvidence/rounds/U-KIT-ITEM/*
 Model: Opus, medium
-Unity: none during the plan stage (another round owns Unity); the build waits for my go and for Unity to be free.
+Unity: yours for the build (free now).
 
 Goal: the item page's behaviour lives in ONE kit skeleton (composes PathPage), never in a page: (1) full view = a state of the same page (no path entry; enter saves panel heights + scroll, exit restores; commands stay 2 s then hide, only the ⌃ stays; exit by the ‹ top-right always visible, the Full button, phone back; no drag-down exit, so zoom/pan inside the item never closes it); (2) one divider between the item block (item + commands) and the description panel, continuous drag, item always fits whole, item block min ~4 cm (token), 2 magnets on release (natural item base; < ~1 cm hides → ⌃), flick up = max / down = hide, Reduced = instant; (3) in-page lists that play (Animate: scroll to «Watch it come alive», play the first, open its ⌄ row; next by tap) and numbered points, both as skeleton features; (4) PagePlace.World hook: item block and panel decoupled (the world container owns the item; §16 / §19b), only the hook here, no world client code. MediaItemPage / MediaItemPanel / FullViewRule become thin clients that hand data.
 Replaces: Media's own copies of these behaviours (MediaItemPage, MediaItemPanel, FullViewRule); the 3-stop panel (MD-43/71).
@@ -26,3 +26,14 @@ Look: decided prints in TestEvidence/rounds/U-MD-* / media/unity md-0x (the item
 | 5 | data | n/a unless the plan finds a data key; panel height and scroll per item stay session memory in the page state | test: ItemSkeletonSceneTests | restore after link and back | open |
 | 6 | settings | Reduced motion → magnets instant, no slide | test: ItemSkeletonSceneTests | green | open |
 | 7 | navigation | full view not in the path; ‹ / back leaves full view first, then the page; back from a link restores heights, scroll, time | test: ItemSkeletonSceneTests | green | open |
+
+## Go
+Plan A accepted (TestEvidence/rounds/U-KIT-ITEM/plan.md): TsItemPage (L5, on PageView → PathPage), TsItemPanel / TsPlayList / TsPointList (L4), ItemSplitRule + ItemFullRule, ItemPageState held per item by Media, the 3 cm tokens, PagePlace.World hook only, kit_lint §22 + mirror guard with a planted case, ComponentGalleryItemPage demo + 1.2.6 rows. Answers:
+1. kit_lint.py, kit_catalog.py (and tools/tests) added to Paths.
+2. MediaPage.uss: the developer's rule is «a file a round touches is cleaned whole» → move the 9 stage-piece blocks to their kit owners in this round too (no Baseline: kept for it). If one piece has no kit owner yet, say which in the report.
+3. Back from a link opened in full view → back in full view, commands shown again for 2 s.
+4. Panel height per item; a new item opens at rest; a hidden panel stays hidden across items.
+5. 1.2.6 rows = sliders that write the tokens (option sheet), with ▶ to the demo.
+6. Full-screen seconds stay a Media data row in 1.2.9 handed to the skeleton.
+7. 3D parts list and tour stop panel stay Media panel sections.
+Reviewer before the final run. Prints vs the decided prints (item-aspeto, md-08, md-16, md-15-full) in 4 looks.
