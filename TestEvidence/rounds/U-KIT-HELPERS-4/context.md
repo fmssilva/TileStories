@@ -1,5 +1,5 @@
 # Context: U-KIT-HELPERS-4 (generated: `python tools/ctx.py --round U-KIT-HELPERS-4`; never edit by hand)
-<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-HELPERS/study2.md#7": "f0a4d4f956ac", "card:kit parts": "379284105a44", "pack": "7b219d5e9934"} -->
+<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-HELPERS/study2.md#7": "f0a4d4f956ac", "card:kit parts": "379284105a44", "pack": "b2caf894c9a5"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: TestEvidence/rounds/U-KIT-HELPERS/study2.md S7.
@@ -21,7 +21,7 @@
 - Media (182; Media L7) the media of a place and of the wall: the record (picture, video, audio, 3D, 360, animation), the place's...
 - PoiEditor (254; Editor) the POI Editor: the Editor assembly's home
 - Routes (0; no asm) routes, My list and suggestions (M10): today only its interface words
-- Services (603; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
+- Services (604; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
 - TestKit (85; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
