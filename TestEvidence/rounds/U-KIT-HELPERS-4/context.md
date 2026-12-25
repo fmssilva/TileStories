@@ -1,10 +1,10 @@
 # Context: U-KIT-HELPERS-4 (generated: `python tools/ctx.py --round U-KIT-HELPERS-4`; never edit by hand)
-<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-HELPERS/study2.md#7": "f0a4d4f956ac", "card:kit parts": "379284105a44", "pack": "b2caf894c9a5"} -->
+<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-HELPERS/study2.md#7": "f0a4d4f956ac", "card:kit parts": "a14b790983d5", "pack": "b2caf894c9a5"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: TestEvidence/rounds/U-KIT-HELPERS/study2.md S7.
 - Owners named: 1; names that resolve to nothing: 0.
-- Bytes per card: L0 4599, rules 1771, L1 Wall 6485, kit 4039, app-tab rules 12485, kit parts 261, kit parts in Paths 2802, test fixtures 1585
+- Bytes per card: L0 4599, rules 1771, L1 Wall 6485, kit 4039, app-tab rules 12485, kit parts 270, kit parts in Paths 2802, test fixtures 1585
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -262,7 +262,7 @@ the painted wall in AR: config, session, tracking, markers, selection
 - TsShowFrame: file ``Ui/Components/Show/TsShowFrame.cs`` . block .ts-show-frame
 - The App tab's "Show frame": camera corners round what is shown.
 - options: Look; Looks: show, scan, target
-- demo pages: V12Page
+- demo pages: Helpers, V12Page
 
 # L2 design: kit parts the Paths files use (89, most used first; reuse them, never copy)
 
@@ -310,4 +310,4 @@ the painted wall in AR: config, session, tracking, markers, selection
 - PanoramaFixture.cs (Wall/Tests/EditMode) -- The Panorama dev wall (proj_guides/_6.5_Panorama_Dev_Wall: wall.json, zones/*.json, places/*.json) and the panel's facts (_6.0 section 9: about; members: Plane, Units, Sections, Faces, Face, Places, PlaceOrder, PacoOutline
 - WorldSceneStage.cs (Wall/Tests/PlayMode) -- The flat-wall stage for the world container's scene tests and prints; members: Flat, Drag, Fingers, Turn, Hold, Touches, Calm, DoubleTap
 
-- Total 34769 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 10998, nothing cut; biggest cards: app-tab rules 12485, L1 Wall 6485, L0 4599
+- Total 34778 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 11007, nothing cut; biggest cards: app-tab rules 12485, L1 Wall 6485, L0 4599

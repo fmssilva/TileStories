@@ -18,10 +18,16 @@ Look: `TestEvidence/rounds/U-KIT-HELPERS/study2.md` §7 (rec. A, accepted 24 Dez
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | the frame in its 4 uses (wall region, point in a photo, look here, piece's spot) at fly-in, run, breathe, 4 looks; nothing dimmed | img: TestEvidence/rounds/U-KIT-HELPERS-4/frame.jpg | looked at, matches captures2 | open |
-| 2 | code | one owner on screen and on the wall; Reduced = still corners; no dimming | test: ShowFrameSceneTests | green | open |
-| 3 | code | guard: no client draws a highlight by itself (planted case red) | test: HelpersOwnerTests | green | open |
-| 4 | editor | 1.2.7 Show frame read-only row; 1.2.5 Wall highlight without forms | test: ComponentsEditorNodeTests | green | open |
-| 5 | data | n/a: no data key | n/a: no data change | — | open |
-| 6 | settings | motion.reduce → still corners | test: ShowFrameSceneTests | green | open |
-| 7 | navigation | n/a: an effect | n/a: no path entry | — | open |
+| 1 | design | the frame in its 4 uses (wall region, point in a photo, look here, piece's spot) at fly-in, run, breathe, 4 looks; nothing dimmed | img: TestEvidence/rounds/U-KIT-HELPERS-4/frame.jpg | looked at, matches captures2 | open: older than the code: TestEvidence/rounds/U-KIT-HELPERS-4/frame.jpg |
+| 2 | code | one owner on screen and on the wall; Reduced = still corners; no dimming | test: ShowFrameSceneTests | green | open: no results newer than the code in TestEvidence/rounds/U-KIT-HELPERS-4 |
+| 3 | code | guard: no client draws a highlight by itself (planted case red) | test: HelpersOwnerTests | green | open: no results newer than the code in TestEvidence/rounds/U-KIT-HELPERS-4 |
+| 4 | editor | 1.2.7 Show frame read-only row; 1.2.5 Wall highlight without forms | test: ComponentsEditorNodeTests | green | open: no results newer than the code in TestEvidence/rounds/U-KIT-HELPERS-4 |
+| 5 | data | n/a: no data key | n/a: no data change | — | done |
+| 6 | settings | motion.reduce → still corners | test: ShowFrameSceneTests | green | open: no results newer than the code in TestEvidence/rounds/U-KIT-HELPERS-4 |
+| 7 | navigation | n/a: an effect | n/a: no path entry | — | done |
+
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset — the whole theme's ~800 off-prefix names belong to the token rename (other domains' tokens)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss — generated from that asset, same reason
+Baseline: kept TileStories/Assets/Framework/Services/Editor/Theme/ThemeTableImport.cs — its K9b lists name every domain's tokens, same rename
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Show/TsShowFrame.cs — --ts-wall-mark and --ts-frame-under are shared with the Card, the marks and the celebrations
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/KitUseAllowances.cs — the names are other parts' allowances (glint, halo, hand)
