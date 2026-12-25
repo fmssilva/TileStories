@@ -600,4 +600,3 @@ Assets/Framework/Card/Runtime/Rules/ArPlacement/ArPlacementRule.cs: normal* x1 (
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/ScanFrameView.cs: TsShowFrame _frame=new( x1 (helper by hand) | why: H11 the scan frame, asks Helpers in U-KIT-HELPERS-4
 Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs: new TsShowFrame { x1 (helper by hand) | why: H13 the card's show mark, asks Helpers in U-KIT-HELPERS-3
 Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs: TsComet _comet=new( x1 (helper by hand) | why: H9 the mascot's jump trail, asks Helpers in U-KIT-HELPERS-3
-Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs: new TsComet { x1 (helper by hand) | why: H9 Azu's trail on the wall, asks Helpers in U-KIT-HELPERS-3

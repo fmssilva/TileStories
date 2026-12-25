@@ -1,6 +1,6 @@
-// Helpers, the helpers' one owner: Show, the census, Move, Hide, Dispose.
-// Show builds each kind's part on its host (screen) or under its world parent, seated by the client's seat (3D: pointer, figure, move arrows; no seat = refused);
-// the census lists a handle while shown, Move follows the global choices unless the handle overrides them; no file in the world container's folder builds, draws or pulses a helper.
+// Helpers, the helpers' one owner: Show, Celebrate, the census, Move, Hide, Dispose.
+// Show builds each kind's part on its host or under its world parent, seated by the client's seat (no seat = refused); the census lists a handle (a celebration too) while shown, Move follows the global choices unless the handle overrides them; no file in the world container's
+// folder builds, draws or pulses a helper, no client runtime folder plays a celebration by itself (Azu's trail included); a planted one turns the guards red.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -148,30 +148,95 @@ namespace TileStories.Editor.Tests
         private static readonly Dictionary<string, string> NotClients = new()
         {
             ["PictureQuadContent.cs"] = "the piece's own picture and shadow meshes: content, not a helper",
-            ["AzuWorldView.cs"] = "Azu's flight comet: Azu's own figure on the Screen UI row (§20h), not a container helper",
         };
 
         private static IEnumerable<string> Clients =>
             Directory.GetFiles(Path.Combine(FrameworkPaths.Framework, ClientsDir), "*.cs").Where(f => !NotClients.ContainsKey(Path.GetFileName(f)))
                 .Select(f => ClientsDir + "/" + Path.GetFileName(f)).Append("Wall/Dev/HelpersWorldDemo.cs");
 
-        [Test]
-        public void TheWallsClients_BuildAndDrawNoHelper_AndRunNoPulse_TheyAskHelpers()
+        private static readonly Regex Built = new(@"new\s+(EdgeIndicatorView|TsComet|TsShowFrame|TsHelperArrow|TsHelperFigure|TsMoveArrows|TsStars|CelebrateEffect|Mesh)\b|\.SetTriangles\(|\bMeshFilter\b");
+        private static readonly Regex Pulse = new(@"EdgeGuideRule\.(Blink|ChevronAlpha|GlowAlpha)|UiMotion\.Of\([^;]*MotionRule\.Cue|HelperLookRule\.");
+        private static readonly Regex Party = new(@"UiEffects\.Play\([^;]*Celebrate|CelebrateEffect\.(Play|Door)\(|ConfettiRule\.");
+
+        private static string Offence(string text)
         {
-            var built = new Regex(@"new\s+(EdgeIndicatorView|TsComet|TsShowFrame|TsHelperArrow|TsHelperFigure|TsMoveArrows|Mesh)\b|\.SetTriangles\(|\bMeshFilter\b");
-            var pulse = new Regex(@"EdgeGuideRule\.(Blink|ChevronAlpha|GlowAlpha)|UiMotion\.Of\([^;]*MotionRule\.Cue|HelperLookRule\.");
-            int asking = 0, read = 0;
+            foreach (var (rule, what) in new[] { (Built, "builds a helper part itself"), (Pulse, "runs a pulse of its own"), (Party, "plays a celebration by itself") })
+                if (rule.IsMatch(text)) return what + " (" + rule.Match(text).Value + ")";
+            return null;
+        }
+
+        [Test]
+        public void TheWallsClients_BuildAndDrawNoHelper_RunNoPulse_PlayNoCelebration_TheyAskHelpers()
+        {
+            int asking = 0, read = 0, celebrating = 0;
             foreach (string rel in Clients)
             {
                 string text = File.ReadAllText(Path.Combine(FrameworkPaths.Framework, rel));
-                Assert.IsFalse(built.IsMatch(text), rel + ": builds a helper part itself (" + built.Match(text).Value + ")");
-                Assert.IsFalse(pulse.IsMatch(text), rel + ": runs a pulse of its own (" + pulse.Match(text).Value + ")");
+                Assert.IsNull(Offence(text), rel);
                 if (text.Contains("Helpers.Show(")) asking++;
+                if (text.Contains("Helpers.Celebrate(")) celebrating++;
                 read++;
             }
-            Assert.GreaterOrEqual(read, 15, "every file in " + ClientsDir + " read, the two named ones aside");
+            Assert.GreaterOrEqual(read, 16, "every file in " + ClientsDir + " read, the kept one aside");
             foreach (string kept in NotClients.Keys) Assert.IsTrue(File.Exists(Path.Combine(FrameworkPaths.Framework, ClientsDir, kept)), kept + ": a kept file still there");
-            Assert.GreaterOrEqual(asking, 5, "PlacingAidsView, ChosenPlaceGuide, WallPanelView, PieceGizmoView and the 3D stage ask Helpers.Show");
+            Assert.GreaterOrEqual(asking, 6, "PlacingAidsView, ChosenPlaceGuide, WallPanelView, PieceGizmoView, AzuWorldView and the 3D stage ask Helpers.Show");
+            Assert.GreaterOrEqual(celebrating, 1, "the snap asks Helpers.Celebrate");
+            StringAssert.Contains("Helpers.Show(HelperKind.Trail", File.ReadAllText(Path.Combine(FrameworkPaths.Framework, ClientsDir, "AzuWorldView.cs")), "Azu's trail through the owner");
+        }
+
+        private static readonly Regex Celebrating = new(@"new\s+(TsStars|CelebrateEffect)\b|UiEffects\.Play\([^;]*Celebrate|CelebrateEffect\.(Play|Door)\(|ConfettiRule\.");
+
+        private static IEnumerable<string> EveryClient =>
+            Directory.GetDirectories(FrameworkPaths.Framework).Where(d => Path.GetFileName(d) != "Services" && Directory.Exists(Path.Combine(d, "Runtime")))
+                .SelectMany(d => Directory.GetFiles(Path.Combine(d, "Runtime"), "*.cs", SearchOption.AllDirectories));
+
+        [Test]
+        public void NoClientFolder_CelebratesByItself_TheyAskHelpersCelebrate()
+        {
+            var files = EveryClient.ToList();
+            foreach (string folder in new[] { "Wall", "Card", "Media", "AppShell", "Games" })
+                Assert.IsTrue(!Directory.Exists(Path.Combine(FrameworkPaths.Framework, folder, "Runtime"))
+                    || Directory.GetFiles(Path.Combine(FrameworkPaths.Framework, folder, "Runtime"), "*.cs", SearchOption.AllDirectories).Length == 0 || files.Any(f => f.Replace('\\', '/').Contains("/" + folder + "/Runtime/")),
+                    folder + ": its runtime folder is read");
+            Assert.GreaterOrEqual(files.Count, 500, "every client runtime file read");
+            foreach (string f in files)
+            {
+                string text = File.ReadAllText(f);
+                Assert.IsFalse(Celebrating.IsMatch(text), f + ": celebrates by itself (" + Celebrating.Match(text).Value + "); ask Helpers.Celebrate");
+            }
+            Assert.IsTrue(Celebrating.IsMatch("var s = new TsStars();") && Celebrating.IsMatch("ConfettiRule.Burst(look, 7);"), "planted: the scan sees a celebration by hand");
+        }
+
+        [Test]
+        public void TheGuard_TurnsRed_OnAPlantedTrailOrCelebration()
+        {
+            string clean = File.ReadAllText(Path.Combine(FrameworkPaths.Framework, ClientsDir, "AzuWorldView.cs"));
+            Assert.IsNull(Offence(clean), "precondition: the real file is clean");
+            foreach (string planted in new[] { "_comet = new TsComet();", "var l = new CelebrateEffect.Layer();", "CelebrateEffect.Play(CelebrateKind.Snap, \"rim\", t, false);",
+                "UiEffects.Play(_host, EffectRoles.Celebrate, done);", "var bits = ConfettiRule.Burst(look, 7);" })
+                Assert.IsNotNull(Offence(clean + "\n" + planted), "planted: " + planted);
+        }
+
+        [Test]
+        public void Celebrate_IsTheOwnersOwnDoor_InTheCensus_OffPlaysNothing()
+        {
+            _window = ScriptableObject.CreateInstance<EditorWindow>();
+            _window.titleContent = new GUIContent("HelpersOwnerTests");
+            UnityBehind.ShowUtility(_window);
+            var host = new VisualElement();
+            _window.rootVisualElement.Add(host);
+            Assert.Throws<System.ArgumentException>(() => Helpers.Show(HelperKind.Celebrate, HelperTarget.On(host), this), "Show refuses a celebration: Celebrate is its door");
+            Assert.Throws<System.ArgumentException>(() => Helpers.Celebrate(CelebrateKind.Snap, new HelperTarget(), this), "no host: refused");
+            var h = Helpers.Celebrate(CelebrateKind.Goal, HelperTarget.On(host, "goal"), this);
+            Assert.AreEqual((HelperKind.Celebrate, CelebrateKind.Goal, CelebrateRule.Stars), (h.Kind, h.Celebration.Kind, h.Celebration.Form));
+            Assert.AreSame(host, h.View.parent);
+            CollectionAssert.Contains(Helpers.Live, h, "in the census");
+            h.Dispose();
+            Assert.IsNull(h.View.parent, "disposed: gone");
+            Helpers.Use(HelperLookRule.RunDefault, HelperLookRule.Ellipse, snap: CelebrateRule.Off);
+            var off = HelperTarget.On(host);
+            Assert.IsNull(Helpers.Celebrate(CelebrateKind.Snap, off, this), "Off: no layer");
+            Assert.AreEqual(0, host.childCount);
         }
     }
 }

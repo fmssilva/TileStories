@@ -1,3 +1,6 @@
+// App > 1.2.7 Effects and motion > Effect defaults (U-FX3, AT-07).
+// One line per effect role, the scope bar's Theme picks the style; each line offers its own shelf and writes the theme asset (ThemeStyle.effects).
+// Celebrate is read only: the snap form is 1.2.7 Celebration's (app/helpers.json, U-KIT-HELPERS-3).
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -6,13 +9,11 @@ using TileStories.Services;
 
 namespace TileStories.Editor
 {
-    // App > 1.2.7 Effects and motion > Effect defaults (U-FX3, AT-07): the style's preset per effect role, one line per role (14), one cell per style: the
-    // scope bar's Theme picks the style it wears. Each line offers only its own shelf of the library (an enter role the Enter presets,
-    // a sound role the sounds...). The cell IS the style's pick in the theme asset (ThemeStyle.effects); an edit writes the asset and
     public static class EffectRoleRows
     {
         public const string RowId = "app.design-system.effect-defaults.per-role";
         private const string UndoName = "Effect per role";
+        public const string CelebrateWords = "edit in 1.2.7 Celebration";
 
         private static ThemeAsset Asset => ThemeController.Load(ThemeController.DefaultThemeKey);
 
@@ -78,7 +79,12 @@ namespace TileStories.Editor
                     Id = row.Id + "." + role, Name = EffectRoles.NameOf(role), Part = row.Part, Kind = EditorIndex.KindRow, Status = row.Status,
                     Help = row.Help, Default = EffectRoleRule.DefaultOf(EffectLibraryDefaults.Shared, style, role),
                 };
-                string mark = Own(asset, style, role) == null ? "" : " •";
+                if (role == EffectRoles.Celebrate)
+                {
+                    EditorRowDrawers.Passive(line, EditorRowDrawers.NameOf(Helpers.SnapForm) + " (" + CelebrateWords + ")");
+                    continue;
+                }
+                string mark = Own(asset, style, role) == null ? "" : " \u2022";
                 string picked = EditorRowDrawers.Choice(line, now, ShelfOf(library, role), mark: mark);
                 if (picked == null) continue;
                 Undo.RecordObject(asset, UndoName);

@@ -1,5 +1,5 @@
 // Azu's figure on the wall, a client of the world container.
-// Ticked in the WorldLayer's one pass after the chosen-place guide (it reads that pass's frame and edge guide); drawn on the Screen UI row (WorldLayers.Root: Azu is screen UI, §20h).
+// Ticked in the WorldLayer's one pass after the chosen-place guide (it reads that pass's frame and edge guide); drawn on the Screen UI row (WorldLayers.Root: Azu is screen UI, s20h).
 // Home: his corner at the band's bottom left (AzuWorldSpot.Home), idle; the root shows him only while he is home or on the wall.
 using System;
 using System.Collections.Generic;
@@ -12,12 +12,13 @@ namespace TileStories.Wall
 {
     public sealed class AzuWorldView
     {
-        public const string HostName = "azu-world", FigureName = "azu-world-figure";
+        public const string HostName = "azu-world", FigureName = "azu-world-figure", TrailName = "azu-world-comet";
         public const float TrailFadeS = 0.25f;
 
         private readonly WorldLayer _layer;
         private VisualElement _host, _figure, _still;
         private TsComet _comet;
+        private HelperHandle _trail;
         private ScreenPoint? _at;
         private string _key = "", _dressed, _side;
         private double _phase;
@@ -209,9 +210,10 @@ namespace TileStories.Wall
             var root = WorldLayers.Root(_layer, WorldLayerId.ScreenUi);
             if (root == null) return false;
             _host = new VisualElement { name = HostName, pickingMode = PickingMode.Ignore };
-            _host.style.position = Position.Absolute;
-            _host.style.left = _host.style.top = _host.style.right = _host.style.bottom = 0;
-            _comet = new TsComet { name = "azu-world-comet" };
+            _host.StretchToParentSize();
+            _trail?.Dispose();
+            _trail = Helpers.Show(HelperKind.Trail, HelperTarget.On(_host, TrailName), this);
+            _comet = _trail.Part<TsComet>();
             _figure = new VisualElement { name = FigureName, pickingMode = PickingMode.Ignore };
             _figure.style.position = Position.Absolute;
             _figure.style.display = DisplayStyle.None;
@@ -220,13 +222,16 @@ namespace TileStories.Wall
             _still.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
             _still.style.backgroundRepeat = new BackgroundRepeat(Repeat.NoRepeat, Repeat.NoRepeat);
             _figure.Add(_still);
-            _host.Add(_comet);
             _host.Add(_figure);
             root.Add(_host);
             _dressed = null;
             return true;
         }
 
-        internal void Dispose() => _host?.RemoveFromHierarchy();
+        internal void Dispose()
+        {
+            _trail?.Dispose();
+            _host?.RemoveFromHierarchy();
+        }
     }
 }

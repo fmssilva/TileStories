@@ -1,6 +1,6 @@
 // A laid piece's screen aids, asked of Helpers.Show, one set a piece.
-// The target outline (Target), the carry arrow (CarryArrow), the flight's trail (Trail), the phone's light run glued to the piece (Turn: the true angle, the
-// edge light, kept in the free area), the visitor figure in the world (Walk, 3D Helpers), the snapped corners, the celebration and the piece's bar (TsCommandRows world).
+// The target outline (Target), the carry arrow (CarryArrow), the flight's trail (Trail), the phone's light run glued to the piece (Turn: the true angle, the edge light, kept in
+// the free area), the visitor figure in the world (Walk, 3D Helpers), the snapped corners, the snap celebration (Helpers.Celebrate: Full = Snap, Soft = Resnap) and the bar.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -13,7 +13,6 @@ namespace TileStories.Wall
         public const string HostName = "placing-aids", PhoneIcon = TsIcons.TurnPhone;
 
         private readonly VisualElement _host = new() { name = HostName, pickingMode = PickingMode.Ignore };
-        private readonly VisualElement _party = new() { name = "placing-celebrate", pickingMode = PickingMode.Ignore };
 
         private readonly HelperHandle _frame, _arrow, _edge, _walk, _trail;
 
@@ -26,7 +25,8 @@ namespace TileStories.Wall
         public HelperHandle EdgeHelper => _edge;
         public const string CommandsName = "piece-commands";
         public TsCommandRows Commands { get; } = new() { name = CommandsName, Form = TsCommandRows.World };
-        public VisualElement Party => _party;
+        public const string PartyName = "placing-celebrate";
+        public HelperHandle Party { get; private set; }
         public VisualElement Host => _host;
         public int Celebrations { get; private set; }
         public int SoftCelebrations { get; private set; }
@@ -34,7 +34,6 @@ namespace TileStories.Wall
         internal PlacingAidsView(VisualElement root, Transform world, int layer)
         {
             _host.StretchToParentSize();
-            _party.style.position = Position.Absolute;
             Commands.style.position = Position.Absolute;
             Commands.style.display = DisplayStyle.None;
             _trail = Helpers.Show(HelperKind.Trail, HelperTarget.On(_host, "piece-trail"), this);
@@ -45,7 +44,6 @@ namespace TileStories.Wall
             {
                 Host = _host, Name = "Visitor figure", World = world, Layer = layer, Seat = (r, under) => WorldLayers.Seat(r, WorldLayerId.Helpers3D, under: under),
             }, this);
-            _host.Add(_party);
             _host.Add(Commands);
             AttachTo(root);
         }
@@ -123,28 +121,27 @@ namespace TileStories.Wall
             }
         }
 
-        internal void Celebrate(Rect spot, SnapParty kind, bool party)
+        internal void Celebrate(HelperTarget spot, SnapParty kind, bool party)
         {
             if (kind == SnapParty.None) return;
-            if (kind == SnapParty.Soft)
+            bool soft = kind == SnapParty.Soft;
+            if (soft) SoftCelebrations++;
+            else Celebrations++;
+            if (!party)
             {
-                SoftCelebrations++;
-                UiEffects.Attention(Frame);
-                UiCueService.Haptic(UiCueRule.Snapped, HapticKind.Light);
+                if (soft) UiCueService.Haptic(UiCueRule.Snapped, HapticKind.Light);
+                else UiEffects.Feedback(_host, UiCueRule.Snapped);
                 return;
             }
-            Celebrations++;
-            _party.style.left = spot.x;
-            _party.style.top = spot.y;
-            _party.style.width = spot.width;
-            _party.style.height = spot.height;
-            if (party) UiEffects.Play(_party, EffectRoles.Celebrate);
-            else UiEffects.Feedback(_party, UiCueRule.Snapped);
+            Party?.Dispose();
+            spot.Host = _host;
+            spot.Name = PartyName;
+            Party = Helpers.Celebrate(soft ? CelebrateKind.Resnap : CelebrateKind.Snap, spot, this);
         }
 
         internal void Dispose()
         {
-            foreach (var h in new[] { _trail, _frame, _arrow, _edge, _walk }) h.Dispose();
+            foreach (var h in new[] { _trail, _frame, _arrow, _edge, _walk, Party }) h?.Dispose();
             _host.RemoveFromHierarchy();
         }
     }

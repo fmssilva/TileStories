@@ -1,5 +1,5 @@
 // Applies the wall's app/design.json, app/icons.json and app/helpers.json to the running app.
-// Theme styles, knob cells, profile, cues, bright light, part options, icon colour per Style, icon labels, the helpers' run length and edge light; read on scene load
+// Theme styles, knob cells, profile, cues, bright light, part options, icon colour per Style, icon labels, the helpers' choices and celebrations; read on scene load
 // and on each live push (LivePlayModeDesignApplier), null = defaults. Bright light: Auto reads the AR camera's estimate.
 using System.Collections;
 using System.Collections.Generic;
@@ -71,7 +71,7 @@ namespace TileStories.AppShell
         public static void ApplyHelpers(AppHelpersSettings helpers)
         {
             helpers ??= new AppHelpersSettings();
-            Helpers.Use(helpers.RunLength, helpers.EdgeLight, helpers.FigureSize);
+            Helpers.Use(helpers.RunLength, helpers.EdgeLight, helpers.FigureSize, helpers.Snap, helpers.Goal);
         }
 
         private static Dictionary<string, string> PartOptionsOf(AppComponentPicks c)

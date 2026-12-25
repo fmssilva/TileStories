@@ -1,6 +1,6 @@
 // App > 1.2.5 Level 4 · Components in the real POI Editor.
 // Its rows are the index's (bar surface picks, sizes, options, references, demos); a pick writes its cell, a slider its size, a demo its one click;
-// a look change wears every bar again; Helpers writes app/helpers.json and its 3D helpers' ▶ rows step on the running wall; 1.2.8 › Visitor position shows as Figure, its ▶ steps the demo's states; Off the wall › Wall plan after, its ▶ reaches Away.
+// a look change wears every bar again; Helpers and 1.2.7 Celebration write app/helpers.json, their ▶ rows play on the running wall; 1.2.8 › Visitor position shows as Figure, its ▶ steps the demo's states; Off the wall › Wall plan after, its ▶ reaches Away.
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
@@ -507,6 +507,97 @@ namespace TileStories.Editor.Tests
                 yield return Repaint();
             }
             Assert.AreEqual(HelperRows.PageOf[wall], opened.Last(), wall + ": one pick opens that wall's helpers page");
+        }
+
+        private IEnumerator OpenCelebration()
+        {
+            EditorPartContext.SetOpen(CelebrationRows.Part, null, true);
+            OutlineFolds.SetNodeOpen(CelebrationRows.Node, true);
+            yield return Open("glass");
+        }
+
+        private static void CloseCelebration()
+        {
+            CelebrationRows.PlayForTest = null;
+            CelebrationRows.OpenForTest = null;
+            WorldRows.PlayingForTest = null;
+            EditorPartContext.SetOpen(CelebrationRows.Part, null, false);
+            OutlineFolds.ForgetNode(CelebrationRows.Node);
+        }
+
+        [UnityTest]
+        public IEnumerator TheCelebrationGroup_SnapAndGoalPicksWriteTheRecord_OneUndoEach()
+        {
+            try
+            {
+                yield return OpenCelebration();
+                var node = EditorIndex.Shared.Find(CelebrationRows.Node).Node;
+                Assert.AreEqual("1.2.7", node.Number, "Celebration sits in 1.2.7 Effects and motion");
+                CollectionAssert.AreEqual(new[] { CelebrationRows.SnapRow, CelebrationRows.GoalRow, CelebrationRows.PageRow, CelebrationRows.PlayRow },
+                    node.RowsOf(CelebrationRows.Part).Select(r => r.Id), "snap, goal, the page, then the play row");
+                Assert.AreEqual(("choice", "rim"), _drawn.Where(x => x.Id == CelebrationRows.SnapRow).Select(x => (x.Family, x.Value)).Single(), "a pick, default rim");
+                Assert.AreEqual(("choice", "stars"), _drawn.Where(x => x.Id == CelebrationRows.GoalRow).Select(x => (x.Family, x.Value)).Single(), "a pick, default stars");
+                CollectionAssert.AreEqual(new[] { "rim", "seal", "burst", "off" }, node.RowsOf(CelebrationRows.Part).First().Options.Select(o => o.Key));
+
+                int undo = _window.UndoStepsLeft;
+                Assert.IsTrue(Click(CelebrationRows.SnapRow, "seal"), "precondition: the pick took the click");
+                Assert.AreEqual("seal", HelpersRecord.celebrate.snap, "the pick wrote app/helpers.json's celebrate.snap");
+                Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+                yield return _window.PressUndo();
+                Assert.AreEqual("rim", HelpersRecord.celebrate.snap, "one Undo step restores it");
+
+                Assert.IsTrue(Click(CelebrationRows.GoalRow, "medal"), "precondition: the pick took the click");
+                Assert.AreEqual("medal", HelpersRecord.celebrate.goal, "the pick wrote celebrate.goal");
+                Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+                yield return _window.PressUndo();
+                Assert.AreEqual("stars", HelpersRecord.celebrate.goal, "one Undo step restores it");
+            }
+            finally { CloseCelebration(); }
+        }
+
+        [UnityTest]
+        public IEnumerator TheCelebrationPlay_GreysOutOfPlay_InPlayEachFormPlaysWithItsCost()
+        {
+            var played = new List<int>();
+            CelebrationRows.PlayForTest = played.Add;
+            try
+            {
+                yield return OpenCelebration();
+                Assert.AreEqual(WorldRows.PlayFirst, _drawn.Single(x => x.Id == CelebrationRows.PlayRow && x.Family == "press").Value, "a greyed \u25b6 out of Play");
+                Click(CelebrationRows.PlayRow, CelebrateDemo.Forms[1].Name);
+                Assert.IsEmpty(played, "out of Play: nothing plays");
+                WorldRows.PlayingForTest = () => true;
+                for (int at = 0; at < CelebrateDemo.Forms.Length; at++)
+                {
+                    Click(CelebrationRows.PlayRow, CelebrateDemo.Forms[at].Name);
+                    yield return Repaint();
+                    string words = _drawn.Single(x => x.Id == CelebrationRows.PlayRow && x.Family == "press").Value;
+                    StringAssert.StartsWith(CelebrationRows.PlayWords + " " + CelebrateDemo.Forms[at].Name, words, "the picked form named on its \u25b6");
+                    StringAssert.EndsWith("(" + CelebrationRows.Cost(at) + ")", words, "its particles against the budget beside it");
+                }
+                CollectionAssert.AreEqual(Enumerable.Range(0, CelebrateDemo.Forms.Length), played, "one click on a form plays that form");
+                foreach (var f in CelebrateDemo.Forms)
+                    Assert.LessOrEqual(CelebrateRule.Particles(f.Kind, f.Form, true, f.Stars), CelebrateRule.ParticleBudget, f.Name + ": within the budget");
+            }
+            finally { CloseCelebration(); }
+        }
+
+        [UnityTest]
+        public IEnumerator CelebrationPage_OnePick_OpensThatWall([Values("normal", "interior")] string wall)
+        {
+            var opened = new List<ComponentGalleryHarness.Page>();
+            CelebrationRows.OpenForTest = opened.Add;
+            try
+            {
+                yield return OpenCelebration();
+                foreach (var pick in new[] { wall }.Concat(CelebrationRows.PageOf.Keys.Where(k => k != wall)).Append(wall))
+                {
+                    Click(CelebrationRows.PageRow, pick);
+                    yield return Repaint();
+                }
+                Assert.AreEqual(CelebrationRows.PageOf[wall], opened.Last(), wall + ": one pick opens that wall's celebration page");
+            }
+            finally { CloseCelebration(); }
         }
     }
 }

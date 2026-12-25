@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="15" result="Failed(Child)" total="15" passed="9" failed="6" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 13:55:45Z" end-time="2026-12-25 13:57:02Z" duration="77.4702998">
+  <test-suite type="TestSuite" id="3505" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2121" result="Failed" site="Child" start-time="2026-12-25 13:55:45Z" end-time="2026-12-25 13:57:02Z" duration="77.470300" total="15" passed="9" failed="6" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2087" result="Failed" site="Child" start-time="2026-12-25 13:55:45Z" end-time="2026-12-25 13:57:02Z" duration="77.452334" total="15" passed="9" failed="6" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14456" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3498" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2087" result="Failed" site="Child" start-time="2026-12-25 13:55:45Z" end-time="2026-12-25 13:57:02Z" duration="77.435087" total="15" passed="9" failed="6" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3499" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2087" result="Failed" site="Child" start-time="2026-12-25 13:55:45Z" end-time="2026-12-25 13:57:02Z" duration="77.418676" total="15" passed="9" failed="6" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="2671" name="CelebrateEffectTests" fullname="TileStories.Tests.CelebrateEffectTests" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" testcasecount="11" result="Failed" site="Child" start-time="2026-12-25 13:55:45Z" end-time="2026-12-25 13:56:45Z" duration="60.035153" total="11" passed="6" failed="5" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Services" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="ParameterizedMethod" id="2686" name="ReduceMotion_TheStillForms_NoPieces" fullname="TileStories.Tests.CelebrateEffectTests.ReduceMotion_TheStillForms_NoPieces" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-25 13:55:45Z" end-time="2026-12-25 13:55:56Z" duration="11.172189" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="2684" name="ReduceMotion_TheStillForms_NoPieces(&quot;glass&quot;)" fullname="TileStories.Tests.CelebrateEffectTests.ReduceMotion_TheStillForms_NoPieces(&quot;glass&quot;)" methodname="ReduceMotion_TheStillForms_NoPieces" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" seed="47510085" result="Failed" start-time="2026-12-25 13:55:45Z" end-time="2026-12-25 13:55:51Z" duration="5.859388" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  glass: the still forms
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.CelebrateEffectTests+<ReduceMotion_TheStillForms_NoPieces>d__18.MoveNext () [0x0009d] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\CelebrateEffectTests.cs:256
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="2685" name="ReduceMotion_TheStillForms_NoPieces(&quot;balloons&quot;)" fullname="TileStories.Tests.CelebrateEffectTests.ReduceMotion_TheStillForms_NoPieces(&quot;balloons&quot;)" methodname="ReduceMotion_TheStillForms_NoPieces" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" seed="2035887790" result="Failed" start-time="2026-12-25 13:55:51Z" end-time="2026-12-25 13:55:56Z" duration="5.296314" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  balloons: the still forms
+  Expected: True
+  But was:  False
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.CelebrateEffectTests+<ReduceMotion_TheStillForms_NoPieces>d__18.MoveNext () [0x0009d] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\CelebrateEffectTests.cs:256
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="2675" name="Rim_RunsTheLight_ThenTheWave_ThenSparksOrStars_AndTheCheck" fullname="TileStories.Tests.CelebrateEffectTests.Rim_RunsTheLight_ThenTheWave_ThenSparksOrStars_AndTheCheck" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 13:55:56Z" end-time="2026-12-25 13:56:07Z" duration="10.860123" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="2673" name="Rim_RunsTheLight_ThenTheWave_ThenSparksOrStars_AndTheCheck(&quot;glass&quot;)" fullname="TileStories.Tests.CelebrateEffectTests.Rim_RunsTheLight_ThenTheWave_ThenSparksOrStars_AndTheCheck(&quot;glass&quot;)" methodname="Rim_RunsTheLight_ThenTheWave_ThenSparksOrStars_AndTheCheck" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" seed="2016086083" result="Passed" start-time="2026-12-25 13:55:56Z" end-time="2026-12-25 13:56:01Z" duration="5.404107" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2674" name="Rim_RunsTheLight_ThenTheWave_ThenSparksOrStars_AndTheCheck(&quot;balloons&quot;)" fullname="TileStories.Tests.CelebrateEffectTests.Rim_RunsTheLight_ThenTheWave_ThenSparksOrStars_AndTheCheck(&quot;balloons&quot;)" methodname="Rim_RunsTheLight_ThenTheWave_ThenSparksOrStars_AndTheCheck" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" seed="113684396" result="Passed" start-time="2026-12-25 13:56:01Z" end-time="2026-12-25 13:56:07Z" duration="5.414827" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="2680" name="TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay" fullname="TileStories.Tests.CelebrateEffectTests.TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-25 13:56:07Z" end-time="2026-12-25 13:56:23Z" duration="16.245474" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="2677" name="TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay(0)" fullname="TileStories.Tests.CelebrateEffectTests.TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay(0)" methodname="TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" seed="513599475" result="Failed" start-time="2026-12-25 13:56:07Z" end-time="2026-12-25 13:56:12Z" duration="5.338844" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the game's action, in the gold CTA
+  Expected string length 4 but was 0. Strings differ at index 0.
+  Expected: "Next"
+  But was:  <string.Empty>
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.CelebrateEffectTests+<TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay>d__16.MoveNext () [0x0015c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\CelebrateEffectTests.cs:208
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="2678" name="TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay(1)" fullname="TileStories.Tests.CelebrateEffectTests.TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay(1)" methodname="TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" seed="575578751" result="Failed" start-time="2026-12-25 13:56:12Z" end-time="2026-12-25 13:56:18Z" duration="5.420637" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the game's action, in the gold CTA
+  Expected string length 4 but was 0. Strings differ at index 0.
+  Expected: "Next"
+  But was:  <string.Empty>
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.CelebrateEffectTests+<TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay>d__16.MoveNext () [0x0015c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\CelebrateEffectTests.cs:208
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="2679" name="TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay(3)" fullname="TileStories.Tests.CelebrateEffectTests.TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay(3)" methodname="TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" seed="1395895047" result="Failed" start-time="2026-12-25 13:56:18Z" end-time="2026-12-25 13:56:23Z" duration="5.444265" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the game's action, in the gold CTA
+  Expected string length 4 but was 0. Strings differ at index 0.
+  Expected: "Next"
+  But was:  <string.Empty>
+  -----------^
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.CelebrateEffectTests+<TheGoalStars_PopOneTwoThree_TheGamesCount_TheGoldNext_AndTheyStay>d__16.MoveNext () [0x0015c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Services\Tests\PlayMode\CelebrateEffectTests.cs:208
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="2683" name="TheMedal_SpinsIn_ForARoute_AndConfettiIsAnOption" fullname="TileStories.Tests.CelebrateEffectTests.TheMedal_SpinsIn_ForARoute_AndConfettiIsAnOption" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-25 13:56:23Z" end-time="2026-12-25 13:56:34Z" duration="10.838464" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+              </properties>
+              <test-case id="2681" name="TheMedal_SpinsIn_ForARoute_AndConfettiIsAnOption(&quot;glass&quot;)" fullname="TileStories.Tests.CelebrateEffectTests.TheMedal_SpinsIn_ForARoute_AndConfettiIsAnOption(&quot;glass&quot;)" methodname="TheMedal_SpinsIn_ForARoute_AndConfettiIsAnOption" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" seed="685957710" result="Passed" start-time="2026-12-25 13:56:23Z" end-time="2026-12-25 13:56:29Z" duration="5.384038" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2682" name="TheMedal_SpinsIn_ForARoute_AndConfettiIsAnOption(&quot;balloons&quot;)" fullname="TileStories.Tests.CelebrateEffectTests.TheMedal_SpinsIn_ForARoute_AndConfettiIsAnOption(&quot;balloons&quot;)" methodname="TheMedal_SpinsIn_ForARoute_AndConfettiIsAnOption" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" seed="2104874205" result="Passed" start-time="2026-12-25 13:56:29Z" end-time="2026-12-25 13:56:34Z" duration="5.411806" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="2676" name="TheResnap_IsTheRunAndTheCheck_NoWaveNoSparks" fullname="TileStories.Tests.CelebrateEffectTests.TheResnap_IsTheRunAndTheCheck_NoWaveNoSparks" methodname="TheResnap_IsTheRunAndTheCheck_NoWaveNoSparks" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" seed="4466900" result="Passed" start-time="2026-12-25 13:56:34Z" end-time="2026-12-25 13:56:39Z" duration="5.422304" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="2672" name="TheRole_IsADoor_ToTheSnapForm_RimByDefault_TheShelfsPicksSealAndBurst_OffNothing" fullname="TileStories.Tests.CelebrateEffectTests.TheRole_IsADoor_ToTheSnapForm_RimByDefault_TheShelfsPicksSealAndBurst_OffNothing" methodname="TheRole_IsADoor_ToTheSnapForm_RimByDefault_TheShelfsPicksSealAndBurst_OffNothing" classname="TileStories.Tests.CelebrateEffectTests" runstate="Runnable" seed="249139482" result="Passed" start-time="2026-12-25 13:56:39Z" end-time="2026-12-25 13:56:45Z" duration="5.477453" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3049" name="CelebrateSceneTests" fullname="TileStories.Tests.CelebrateSceneTests" classname="TileStories.Tests.CelebrateSceneTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-12-25 13:56:45Z" end-time="2026-12-25 13:57:02Z" duration="17.379947" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 504ms.
+]]></output>
+            <test-case id="3052" name="MotionReduce_GivesTheStillForms_SoundAndVibrationOff_Silence" fullname="TileStories.Tests.CelebrateSceneTests.MotionReduce_GivesTheStillForms_SoundAndVibrationOff_Silence" methodname="MotionReduce_GivesTheStillForms_SoundAndVibrationOff_Silence" classname="TileStories.Tests.CelebrateSceneTests" runstate="Runnable" seed="1369768433" result="Passed" start-time="2026-12-25 13:56:48Z" end-time="2026-12-25 13:56:49Z" duration="0.954500" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3053" name="TheCostPerForm_IsWithinThePhoneBudget_AndWritten" fullname="TileStories.Tests.CelebrateSceneTests.TheCostPerForm_IsWithinThePhoneBudget_AndWritten" methodname="TheCostPerForm_IsWithinThePhoneBudget_AndWritten" classname="TileStories.Tests.CelebrateSceneTests" runstate="Runnable" seed="410866047" result="Failed" start-time="2026-12-25 13:56:49Z" end-time="2026-12-25 13:56:55Z" duration="5.473075" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  premium Seal: draw calls added
+  Expected: less than or equal to 4.0d
+  But was:  7.0d
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.CelebrateSceneTests+<TheCostPerForm_IsWithinThePhoneBudget_AndWritten>d__10.MoveNext () [0x0047a] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\CelebrateSceneTests.cs:185
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3050" name="TheFirstSnap_AsksTheOwner_OnItsCorners_ALaterOneIsSoft_FoundNone" fullname="TileStories.Tests.CelebrateSceneTests.TheFirstSnap_AsksTheOwner_OnItsCorners_ALaterOneIsSoft_FoundNone" methodname="TheFirstSnap_AsksTheOwner_OnItsCorners_ALaterOneIsSoft_FoundNone" classname="TileStories.Tests.CelebrateSceneTests" runstate="Runnable" seed="542942407" result="Passed" start-time="2026-12-25 13:56:55Z" end-time="2026-12-25 13:56:59Z" duration="4.105288" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3051" name="TheHelpersFile_GivesTheForms_DefaultsRimAndStars_TheGameGivesTheStars" fullname="TileStories.Tests.CelebrateSceneTests.TheHelpersFile_GivesTheForms_DefaultsRimAndStars_TheGameGivesTheStars" methodname="TheHelpersFile_GivesTheForms_DefaultsRimAndStars_TheGameGivesTheStars" classname="TileStories.Tests.CelebrateSceneTests" runstate="Runnable" seed="1700242681" result="Passed" start-time="2026-12-25 13:56:59Z" end-time="2026-12-25 13:57:02Z" duration="3.127275" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 2 times: SearchSceneFixture's ready wait: 9 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

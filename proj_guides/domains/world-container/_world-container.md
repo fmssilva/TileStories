@@ -469,6 +469,8 @@ Falta alguma coisa a um cliente → entra primeiro no esqueleto e na demo (§19)
 | Compose (Álbum) | `group.Lay(item, PlacingAids.Compose())` | Stay + `Handle` todo; as poses gravam-se com o álbum; desfazer/refazer = padrão do kit (só aqui) | nada | M11 Álbum |
 | Casca (vidro) | lê o retângulo da parede no ecrã ao `WorldLayer` | — | `AppGlassHost` (§14, `WorldToScreenPoint` ×2) | R1 (U-WC2-8b) |
 
+- **Festa do encaixe (U-KIT-HELPERS-3):** o contentor pede `Helpers.Celebrate(Snap | Resnap, piece.CelebrateTarget(cam), aids)` (cantos do lugar na parede, `Settle` 1,03→1); o 1.º encaixe = forma da 1.2.7 (Rim por omissão), o seguinte = suave (luz à volta + ✓, vibração leve, sem onda, faíscas nem som), Found = nada; o rasto do Azu vem de `Helpers.Show(Trail)`. Nenhum ficheiro de `Wall/Runtime/Panel/World` desenha festa ou rasto (`HelpersOwnerTests`).
+
 ## 19c. Por decidir (sigo a rec. até ele responder; aspeto vai para a U-WC2-7)
 1. **Perda a sério esvai?** §20 (22 Dez) «nada se esvai» vs a proposta dele no §20c (23 Dez): esvair o conteúdo da parede e manter a página. Aplicado o mais novo na R7; apontar para fora continua sem esvair nada. **Rec.: assim.**
 2. **Desfazer na visita:** a rec. do §20e era «Repor direto + desfazer o último», mas a regra do kit diz desfazer só onde se edita (Compose). **Rec.:** na visita só Repor (e o duplo toque); logo a seguir a um Repor, um toast do kit (`TsNotice` toast) «Reset · Undo» durante ~4 s desfaz esse Repor; desfazer passo a passo e a lista de ações ficam para o Compose.

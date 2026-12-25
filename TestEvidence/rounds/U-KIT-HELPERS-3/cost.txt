@@ -1,0 +1,20 @@
+U-KIT-HELPERS-3 · celebration cost per form, Editor Play Mode on the LivingRoom flat wall (390 x 844 pt).
+Rule: the budget counts the celebration's own drawing - glow, light run, wave, check, rays, sparks, stars (TsStars), medal - and not the kit parts it sits in (the goal's glass panel, its words, the chip and the CTA: hidden for the 'own' number, shown for the 'with kit parts' one).
+Budget: <= 4 batches added, <= 40 particles, no full-screen flash (largest filled surface - glow, panel, medal - under 50 % of the screen; particles fly, they fill nothing).
+Batches added = the median of 3 plays, each the median over the form's life minus the median of the 0.5 s just before it, same look; a play the Editor scene's own spells (about 80 batches up or down for a second) moved by 40 or more is played again.
+premium · Rim: +2.0 batches (own; plays 2, 2, 1), 10 particles (peak), largest filled surface 5 % of the screen
+premium · Re-snap: +0.0 batches (own; plays 0, 0, 0), 0 particles (peak), largest filled surface 5 % of the screen
+premium · Seal: +3.0 batches (own; plays 2, 3, 3), 10 particles (peak), largest filled surface 5 % of the screen
+premium · Burst: +2.0 batches (own; plays 4, 2, 2), 34 particles (peak), largest filled surface 0 % of the screen
+premium · Stars 3: +2.0 batches (own; plays 2, 2, 1), +6.0 with kit parts, 18 particles (peak), largest filled surface 17 % of the screen
+premium · Stars 1: +2.0 batches (own; plays 2, 2, 2), +6.0 with kit parts, 6 particles (peak), largest filled surface 17 % of the screen
+premium · Medal: +2.0 batches (own; plays 2, 2, 1), +3.0 with kit parts, 10 particles (peak), largest filled surface 5 % of the screen
+premium · Confetti: +1.0 batches (own; plays 1, 1, 1), +4.0 with kit parts, 34 particles (peak), largest filled surface 0 % of the screen
+playful · Rim: +2.0 batches (own; plays 3, 2, 2), 8 particles (peak), largest filled surface 5 % of the screen
+playful · Re-snap: +0.0 batches (own; plays 0, 0, 0), 0 particles (peak), largest filled surface 5 % of the screen
+playful · Seal: +2.0 batches (own; plays 2, 2, 3), 10 particles (peak), largest filled surface 5 % of the screen
+playful · Burst: +2.0 batches (own; plays 2, 4, 2), 34 particles (peak), largest filled surface 0 % of the screen
+playful · Stars 3: +2.0 batches (own; plays 2, 2, 2), +9.0 with kit parts, 18 particles (peak), largest filled surface 18 % of the screen
+playful · Stars 1: +2.0 batches (own; plays 2, 2, 2), +8.0 with kit parts, 6 particles (peak), largest filled surface 18 % of the screen
+playful · Medal: +2.0 batches (own; plays 2, 2, 2), +5.0 with kit parts, 34 particles (peak), largest filled surface 5 % of the screen
+playful · Confetti: +1.0 batches (own; plays 1, 1, 1), +5.0 with kit parts, 34 particles (peak), largest filled surface 0 % of the screen

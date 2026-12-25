@@ -17,6 +17,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | «Again» | `AnimationOverlay` (Media animation, at its end) | the one action left when a played animation ends; MD-559/589 name it |
 | the tabs' words (Explore · Guide · You; About · Stories · Media …) | `TsNavBar` (the app's and the card's nav bar) | a tab bar, not a button row: the sections' names (NB-02) |
 | «See it on screen» · «Continue on the wall» | `ArStatusPanelView` (the lost wall's question, U-WC2-3) | a question whose two answers must be read, each with its icon (§20b decided words) |
+| «Well done!» · «Route complete!» · «Next» (AppWords `celebrate_goal`, `celebrate_route`, `celebrate_next`) | `CelebrateEffect` goal forms: Stars panel, Medal, Confetti (`Helpers.Celebrate(Goal/Route)`, the client's Screen UI row) | a goal's panel says what was reached and its one gold CTA goes on; the client may pass its own words (`HelperTarget.NextWords`) (U-KIT-HELPERS-3, Go 4) |
 <!-- /hand-kept -->
 
 ## L5 page skeletons (4)
@@ -81,7 +82,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsVoiceRecorder* | .ts-vrec | `Ui/Components/Talk/TsVoiceRecorder.cs` | The Voice recorder: veil, tap plate, hold pill and gestures. | - | Pages |
 | TsVoiceWave* | .ts-wave | `Ui/Components/Talk/TsVoiceWave.cs` | The voice wave: rounded bars following a voice or a take. | - | - |
 
-## L3 elements (17)
+## L3 elements (18)
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
@@ -99,6 +100,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsProgress | .ts-progress | `Ui/Components/Messages/TsProgress.cs` | Progress as a bar, segments or a media time bar, with its two clocks. | Thin; Listening; Marks; Shapes: bar, segments, time | Levels, Marks, Pages |
 | TsSegmented | .ts-seg | `Ui/Components/Controls/TsSegmented.cs` | The Segmented control: two to five exclusive segments, the chosen one marked. | Selected; Size; Selections: thumb, fill, auto; Sizes: regular, compact | Levels, MediaControls, Pages, TapLooks, Templates |
 | TsSlider | .ts-slider | `Ui/Components/Controls/TsSlider.cs` | The Slider: Unity's Slider on the theme's tokens, with marks. | Words; Value; ValueHidden | Pages, V12Page |
+| TsStars | .ts-stars | `Ui/Components/Helpers/TsStars.cs` | The Stars (Level 3): 0-3 stars, the middle one larger. | Count | Celebrations |
 | TsStatusDot | .ts-status-dot | `Ui/Components/Buttons/TsStatusDot.cs` | The kit's one round mark: a status dot on a corner. | Cta; Kind; Icon; Tone; Size; On; Moment; Corner; Status; Kinds: status, wall, family, notice, stop, event, record, disc; Statuses: ok, look, limited, gone, error, off, chosen; Sizes: m, s; Families: stories, media, ... | Levels, Marks, Pages, V12Page |
 | TsSwitch | .ts-switch | `Ui/Components/Controls/TsSwitch.cs` | The Switch: Unity's Toggle drawn as a track and a knob. | - | Pages, Templates, V12Page |
 | TsTap* | - | `Ui/Components/Buttons/TsTap.cs` | The kit's one tap answer: press look, cue, then the action. | - | TapLooks |
@@ -115,7 +117,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsReadAlong* | - | `Ui/Components/Type/TsReadAlong.cs` | The read-along: lights the words being said in any text. | - | Pages, V11Page |
 | TsRoughFrame | .ts-rough-frame | `Ui/Components/Surfaces/TsRoughFrame.cs` | Playful's hand-drawn part, painted past its box. | Seed; TailAt; Tail; TailSide; Sides: bottom, top, left, right | - |
 | TsSpinner* | .ts-spinner | `Ui/Components/Type/TsSpinner.cs` | The spinner loader: a round track whose accent quarter turns. | - | Pages |
-| TsText* | .ts-type | `Ui/Components/Type/TsText.cs` | A line of words in one type role, on its size token. | Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ... | Effects, Helpers, Icons, Level4, Levels |
+| TsText* | .ts-type | `Ui/Components/Type/TsText.cs` | A line of words in one type role, on its size token. | Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ... | Celebrations, Effects, Helpers, Icons, Level4 |
 | TsTiles* | .ts-tiles | `Ui/Components/Type/TsTiles.cs` | The tiles loader: five azulejo tiles moving in turn (Premium breathes, Playful hops). | - | Pages |
 
 ## L1 surfaces (15)
@@ -168,7 +170,7 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | PlaceWorldGroup | `Wall/Runtime/Panel/World/PlaceWorldGroup.cs` | One place in the world: state, one panel, laid pieces. | Enter, Apply, Open, ClosePanel, Print, StopPrint, ReturnAll, Lay, Spot, Fit |
 | PlaceGroupRule | `Wall/Runtime/Rules/World/PlaceGroupRule.cs` | A place's state decides what each of its children shows. | Of, Row, HoldsAPanel, Name |
 | WorldBudgetRule | `Wall/Runtime/Rules/World/WorldBudgetRule.cs` | How many pieces the wall holds at once, by verb (MD-196). | Cap, Over |
-| WorldPiece | `Wall/Runtime/Panel/World/WorldPiece.cs` | A laid piece: dock to spot and back; the visitor handles it. | CornersOf, Holds, Back, Return, Freeze, Fade, Find, OpenBar, FoldBar, SetPose, ShowTheControls, HideControls, ResetPose, Close, ToggleGizmo, OpenGizmo, CloseGizmo, Corners, OnWall, Seat |
+| WorldPiece | `Wall/Runtime/Panel/World/WorldPiece.cs` | A laid piece: dock to spot and back; the visitor handles it. | CornersOf, Holds, Back, Return, Freeze, Fade, Find, CelebrateTarget, OpenBar, FoldBar, SetPose, ShowTheControls, HideControls, ResetPose, Close, ToggleGizmo, OpenGizmo, CloseGizmo, Corners, OnWall, Seat |
 | WorldFlyRule | `Wall/Runtime/Rules/World/WorldFlyRule.cs` | A piece's flight between the screen and the wall (MD-329). | Token, Seconds, Frame, Away |
 | WorldPrintRule | `Wall/Runtime/Rules/World/WorldPrintRule.cs` | The printer: a picture leaves the dock and returns (MD-195/325). | Act |
 | StandingFlow | `Wall/Runtime/Panel/World/StandingFlow.cs` | Where the visitor stands for the piece in hand, applied each frame. | SideFor, WayFor, ArrivedFor, Forget, Figure, PillAt, Beside, Spots |

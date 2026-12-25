@@ -1,10 +1,10 @@
 # Context: U-KIT-HELPERS-3 (generated: `python tools/ctx.py --round U-KIT-HELPERS-3`; never edit by hand)
-<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-HELPERS/study2.md#5": "0fc944b694f7", "pack": "fb60f37d7bb0"} -->
+<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-HELPERS/study2.md#5": "0fc944b694f7", "card:kit parts": "b4b8f25e4d2e", "pack": "83ff5d67b363"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: TestEvidence/rounds/U-KIT-HELPERS/study2.md S5.
-- Owners named: 0; names that resolve to nothing: 0.
-- Bytes per card: L0 4599, rules 1771, L1 Wall 6485, L1 PoiEditor 3706, kit 4030, app-tab rules 11491, kit parts in Paths 2796, test fixtures 1596
+- Owners named: 1; names that resolve to nothing: 0.
+- Bytes per card: L0 4599, rules 1771, L1 Wall 6485, L1 PoiEditor 3748, kit 4039, app-tab rules 12485, kit parts 221, kit parts in Paths 2802, test fixtures 1596
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -21,11 +21,11 @@
 - Media (182; Media L7) the media of a place and of the wall: the record (picture, video, audio, 3D, 360, animation), the place's...
 - PoiEditor (254; Editor) the POI Editor: the Editor assembly's home
 - Routes (0; no asm) routes, My list and suggestions (M10): today only its interface words
-- Services (598; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
+- Services (603; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
 - TestKit (85; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
-- Wall (362; Wall L4) the painted wall in AR: config, session, tracking, markers, selection
+- Wall (364; Wall L4) the painted wall in AR: config, session, tracking, markers, selection
 - WallTime (79; WallTime L5) the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState, the time control, the...
 - Apps/: LivingRoom the only wall with real content; the dev... . Panorama the printed Panorama dev wall (PW1, _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md): three...
 
@@ -42,7 +42,7 @@
 - 9 Publish: Is this wall ready, and what stops a build: every...
 
 ## design: the App tab kit (ids `kit:<Part>` or `kit:L<n>`; kit.md; Editor 1.2.2-1.2.6 = L1-L5)
-- L5 page skeletons 4 . L4 components 48 . L3 elements 17 . L2 lines and type 10 . L1 surfaces 15
+- L5 page skeletons 4 . L4 components 48 . L3 elements 18 . L2 lines and type 10 . L1 surfaces 15
 - a page = an L5 skeleton + the largest parts + data; only L1-L2 hold look values (tokens); a missing part goes into the kit first
 
 ## data families (ids `data:<family>`; one JSON a document under `Apps/<Wall>/Data/`; [owner])
@@ -76,7 +76,7 @@
 the painted wall in AR: config, session, tracking, markers, selection
 
 ## code folders (.cs files; line = what it holds, what does not go there; ids `code:Wall/<folder>`)
-- Dev/ (22) the wall's dev code and galleries (TileStories.DevTools by .asmref): the demo stages and preview grids (WallDemoHost), marker, cluster and orientation harnesses and scenes
+- Dev/ (23) the wall's dev code and galleries (TileStories.DevTools by .asmref): the demo stages and preview grids (WallDemoHost), marker, cluster and orientation harnesses and scenes
 - Dev/ClusterGallery/ (0) ClusterGalleryScene.unity: the Phase A cluster gallery
 - Dev/MarkerGallery/ (0) MarkerGalleryScene.unity: the Phase A marker gallery, its backdrop and a reference screenshot [sub: Backdrops, Screenshots]
 - Dev/OrientationGallery/ (0) OrientationGalleryScene.unity: the Phase A orientation gallery
@@ -97,9 +97,9 @@ the painted wall in AR: config, session, tracking, markers, selection
 - Runtime/WallData/ (7) the wall's data files in memory (`_6.3_M1_Data_Kit` steps 1-2): pure
 - Runtime/WallLife/ (2) Wall Life: the effect director (EffectDirector) and its player over the rules
 - Runtime/Words/ (0) the domain's interface words, written by the words importer
-- Tests/ (149) the wall's tests
+- Tests/ (150) the wall's tests
 - Tests/EditMode/ (98) EditMode (TileStories.Editor.Tests by .asmref): config, markers, LOD, displacement, the LivingRoom scene wiring
-- Tests/PlayMode/ (51) PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
+- Tests/PlayMode/ (52) PlayMode (TileStories.Tests.Runtime by .asmref): real markers, LOD, displacement, clusters, selection, tracking
 
 ## editor nodes it owns (`ed:<number>`)
 - 1.2.8 In the world (34 rows, decided): every piece placed on the wall: the general rules, the classes, guiding to its...
@@ -181,7 +181,7 @@ the POI Editor: the Editor assembly's home
 
 ## data families (`data:<family>`)
 - owns none
-- reads app.design=app/design.json [Services] . app.icons=app/icons.json [Services] . app.policy=app/policy.json [Services] . app.profiles=app/profiles.json [Services] . app.screens=app/screens.json [AppShell]
+- reads app.design=app/design.json [Services] . app.helpers=app/helpers.json [Services] . app.icons=app/icons.json [Services] . app.policy=app/policy.json [Services] . app.profiles=app/profiles.json [Services] . app.screens=app/screens.json [AppShell]
 
 ## settings (`set:<key>`)
 - none owned
@@ -245,8 +245,8 @@ the POI Editor: the Editor assembly's home
 - TsTransport -- The transport: one owner of the play, pause, seek...
 - TsVoiceRecorder -- The Voice recorder: veil, tap plate, hold pill and...
 - TsVoiceWave -- The voice wave: rounded bars following a voice or...
-## L3 elements (17)
-- TsAvatarButton, TsButton, TsButtonStack, TsChip, TsChipRow, TsField, TsIcon, TsIconButton, TsIcons, TsPeriodKey, TsPressable, TsProgress, TsSegmented, TsSlider, TsStatusDot, TsSwitch, TsTap
+## L3 elements (18)
+- TsAvatarButton, TsButton, TsButtonStack, TsChip, TsChipRow, TsField, TsIcon, TsIconButton, TsIcons, TsPeriodKey, TsPressable, TsProgress, TsSegmented, TsSlider, TsStars, TsStatusDot, TsSwitch, TsTap
 - L2 10, L1 15: lines, type and surfaces (look values live only there)
 
 ## Regras de todos os ecras
@@ -285,7 +285,8 @@ the POI Editor: the Editor assembly's home
   6. **Editor e dados:** cada escolha do autor tem a sua linha (skill `editor-rows`); dados no esquema de `places/<id>.json` / `app/*.json`.
   7. **Prova:** prints nos 4 looks; as guardas verdes: `kit_lint` (S10 caminho e Back fora do router, S11 controlos crus do Unity, S12 movimento fora da porta, S13 rolar a mao, S14 mundo a mao, S18-20 ordem e profundidade do mundo a mao), `kit_catalog --check` (esqueleto sem `PathPage`), `settings_lint` (chaves, `PlayerPrefs`), `token_lint`, `MotionGateGuardTests`; um ficheiro que a ronda toca sai da baseline (`round_check`). O plano escreve uma linha por passo: "do esqueleto" / "feito aqui" / "n/a + porque".
 - **Cinco niveis:** 1 superficies . 2 linhas e luz . 3 elementos . 4 componentes . 5 paginas. So os niveis 1 e 2 tem valores de aspeto; os outros escolhem (AT-272).
-- **Dourado** so em tres sitios: CTA, Guia e a indicacao do caminho para um lugar (AT-217). Excecoes escritas: a moldura do escolhido (abaixo) e a festa do encaixe no Premium, selo + faiscas, 1 s (22 Dez).
+- **Dourado** so em tres sitios: CTA, Guia e a indicacao do caminho para um lugar (AT-217). Excecoes escritas: a moldura do escolhido (abaixo), a festa do encaixe (Rim: brilho, luz a volta da peca, onda, faiscas e ok dourados, 1,2 s) e o painel do objetivo de jogo (estrelas, raios, CTA dourado) (U-KIT-HELPERS-3).
+- **Festas (U-KIT-HELPERS-3):** um so dono, `Helpers.Celebrate(kind, target, owner)` (Snap . Resnap . Goal . Route); formas em `app/helpers.json > celebrate{snap, goal}` (Rim/Seal/Burst/Off; Stars/Medal/Confetti), editaveis na 1.2.7 Celebration com > por forma; peca nova `TsStars` (L3, 0-3); Reduzir movimento = formas paradas; orcamento <= 4 draw calls, <= 40 particulas, sem flash de ecra inteiro (`TestEvidence/rounds/U-KIT-HELPERS-3/cost.txt`). O painel do objetivo nao e um aviso: fica na linha Screen UI do cliente, na placa do kit (`ComponentPicks.Search`, texto >= 5:1 sobre a parede nos 4 looks); toda forma de objetivo (Stars, Medal, Confetti) leva a acao do jogo no CTA, apanha os toques e fecha no CTA ou no < (`Helpers.Back`, primeiro passo do Back da app). Valores de aspeto em `--ts-cmp-celebrate-*`; a medalha usa o par estavel `--ts-wall-mark` / `--ts-on-wall-mark`.
 - **Acento** (o que esta escolhido): azul nos dois claros; marfim `#E2D8C6` no Premium escuro; azul-ceu `#93B5EE` no Playful escuro (AT-253).
 - **Cores dos grupos** (About, Media, Stories...) tem uma so casa, no tema; iguais na barra, no balao e nos botoes (AT-269).
 - **Cores de categoria** (21 Dez): uma paleta global de 8 cores com a maior distancia de cor entre elas, para numerar e distinguir coisas (primeiro uso: os pontos da Media); os valores do modo claro valem nos 4 looks; texto sempre branco; cada cor o mais clara e suave que o contraste do texto deixa. Casa: nivel 1 do tema (`--ts-surf-category-1..8`, valores em `valores.md`); escolhida a paleta B (21 Dez). O numero e a identidade (para daltonicos a cor so ajuda). Disco com aro branco nos 4 looks.
@@ -303,9 +304,16 @@ the POI Editor: the Editor assembly's home
 - **Desfazer / refazer** (21 Dez): so onde se edita: no runtime, as paginas que criam (Compose e afins), com um padrao partilhado do kit; no Editor offline, o do Editor (`DocumentHistory`). Nunca nas paginas de ver.
 - Codigo das pecas: `Framework/Services/Runtime/Ui/Components/`. Valores: `Theme.default.asset`. O Editor passa a 1.2.1 a 1.2.10 pela ordem dos niveis (AT-270); os numeros aqui ja sao os novos.
 
-# L2 design: kit parts the Paths files use (89, most used first; reuse them, never copy)
+# L2 design: the pack's kit parts (kit.md rows)
 
-- TsIcons, TsText, TsIconButton, TsNavBar, TsTopBar, TsDivider, TsButton, TsSurface, TsIcon, TsChevron, TsPanelBar, EdgeIndicatorView, TsPanel, TsField, TsListRow, TsSheet, TsHalo, TsTimeline, TsScreen, TsTap, TsVolume, TsStatusDot, SubRowView, TsNotice (+65 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsStars: file ``Ui/Components/Helpers/TsStars.cs`` . block .ts-stars
+- The Stars (Level 3): 0-3 stars, the middle one larger.
+- options: Count
+- demo pages: Celebrations
+
+# L2 design: kit parts the Paths files use (90, most used first; reuse them, never copy)
+
+- TsIcons, TsText, TsIconButton, TsNavBar, TsTopBar, TsDivider, TsButton, TsSurface, TsIcon, TsChevron, TsPanelBar, EdgeIndicatorView, TsPanel, TsField, TsListRow, TsSheet, TsHalo, TsTimeline, TsScreen, TsTap, TsVolume, TsStatusDot, SubRowView, TsNotice (+66 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
 - The kit's icons by function: drawing, family, state pair, frames, mood.
 - options: -
@@ -313,7 +321,7 @@ the POI Editor: the Editor assembly's home
 - TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
 - A line of words in one type role, on its size token.
 - options: Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ...
-- demo pages: Effects, Helpers, Icons, Level4, Levels
+- demo pages: Celebrations, Effects, Helpers, Icons, Level4
 - TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
 - The Icon button: the kit's disc in a 48 pt target.
 - options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
@@ -349,4 +357,4 @@ the POI Editor: the Editor assembly's home
 - PanoramaFixture.cs (Wall/Tests/EditMode) -- The Panorama dev wall (proj_guides/_6.5_Panorama_Dev_Wall: wall.json, zones/*.json, places/*.json) and the panel's facts (_6.0 section 9: about; members: Plane, Units, Sections, Faces, Face, Places, PlaceOrder, PacoOutline
 - WorldSceneStage.cs (Wall/Tests/PlayMode) -- The flat-wall stage for the world container's scene tests and prints; members: Flat, Drag, Fingers, Turn, Hold, Touches, Calm, DoubleTap
 
-- Total 37186 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 13415, nothing cut; biggest cards: app-tab rules 11491, L1 Wall 6485, L0 4599
+- Total 38508 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 14737, nothing cut; biggest cards: app-tab rules 12485, L1 Wall 6485, L0 4599

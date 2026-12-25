@@ -566,6 +566,7 @@
     --ts-media-strip-tile: 74px;
     /* U-CL A5 (was MediaPageTokens.uss --md-plan-size) */
     --ts-media-plan-size: 64px;
+    /* U-WC2-8e the wall plan's tile (TsMiniPlan Wall) */
     --ts-cmp-mini-plan-wall-size: 120px;
     /* U-CL A5 (was MediaPageTokens.uss --md-plan-ring) */
     --ts-media-plan-ring: 2px;
@@ -1065,6 +1066,20 @@
     --ts-cmp-arrow-lean: 30;
     /* U-KIT-HELPERS-2: the arrow echo copies, lit 1-2-3 */
     --ts-cmp-arrow-echo: 2;
+    /* U-KIT-HELPERS-3: the route medal's side, a share of its host's shorter side */
+    --ts-cmp-celebrate-medal: 0.32;
+    /* U-KIT-HELPERS-3: the slow rays behind a goal, their gold's alpha */
+    --ts-cmp-celebrate-rays: 0.16;
+    /* U-KIT-HELPERS-3: a snap spark or star, a share of the piece's shorter side */
+    --ts-cmp-celebrate-spark: 0.09;
+    /* U-KIT-HELPERS-3: a goal spark or confetto, a share of the screen's shorter side */
+    --ts-cmp-celebrate-spark-goal: 0.035;
+    /* U-KIT-HELPERS-3: the light run and the wave, times the mark line */
+    --ts-cmp-celebrate-run: 2;
+    /* U-KIT-HELPERS-3: the soft halo round the run and the sparks, times their width */
+    --ts-cmp-celebrate-halo: 2.5;
+    /* U-KIT-HELPERS-3: that halo's alpha (and the medal's inner ring and shine) */
+    --ts-cmp-celebrate-halo-a: 0.35;
     /* U-KIT-HELPERS-2: Premium arrow fill (fuller, near Playful) */
     --ts-cmp-arrow-glass: 0.88;
     /* U-KIT-HELPERS-2: the arrow's shadow on the wall, a share of the glass shadow */
@@ -2251,6 +2266,13 @@
     --ts-cmp-arrow-cm: 12;
     --ts-cmp-arrow-lean: 30;
     --ts-cmp-arrow-echo: 2;
+    --ts-cmp-celebrate-medal: 0.32;
+    --ts-cmp-celebrate-rays: 0.16;
+    --ts-cmp-celebrate-spark: 0.09;
+    --ts-cmp-celebrate-spark-goal: 0.035;
+    --ts-cmp-celebrate-run: 2;
+    --ts-cmp-celebrate-halo: 2.5;
+    --ts-cmp-celebrate-halo-a: 0.35;
     --ts-cmp-arrow-glass: 0.88;
     --ts-cmp-arrow-shadow: 0.4;
     --ts-cmp-arrow-shadow-drop: 0.6;

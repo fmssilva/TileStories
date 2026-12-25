@@ -3707,6 +3707,41 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-KIT-HELPERS-2: the arrow echo copies, lit 1-2-3'
+    - name: --ts-cmp-celebrate-medal
+      value: 0.32
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-3: the route medal''s side, a share of its host''s shorter side'
+    - name: --ts-cmp-celebrate-rays
+      value: 0.16
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-3: the slow rays behind a goal, their gold''s alpha'
+    - name: --ts-cmp-celebrate-spark
+      value: 0.09
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-3: a snap spark or star, a share of the piece''s shorter side'
+    - name: --ts-cmp-celebrate-spark-goal
+      value: 0.035
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-3: a goal spark or confetto, a share of the screen''s shorter side'
+    - name: --ts-cmp-celebrate-run
+      value: 2
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-3: the light run and the wave, times the mark line'
+    - name: --ts-cmp-celebrate-halo
+      value: 2.5
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-3: the soft halo round the run and the sparks, times their width'
+    - name: --ts-cmp-celebrate-halo-a
+      value: 0.35
+      role: 
+      state: 0
+      note: 'U-KIT-HELPERS-3: that halo''s alpha (and the medal''s inner ring and shine)'
     - name: --ts-cmp-arrow-glass
       value: 0.88
       role: 

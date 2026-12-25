@@ -1,6 +1,6 @@
-// The helpers' one owner (kit L4): clients ask Show, never build parts.
-// Show(kind, target, owner) builds the kind's part on target.Host (edge run, show frame, comet, beacon) or in the world under target.World, seated by
-// target.Seat (pointer arrow, visitor figure, move arrows); the handle moves it per frame on HelperLookRule's time and the motion gate (Toward, a guide over the wall: never below the still alpha, its light steady); Live = the census.
+// The helpers' one owner (kit L4): clients ask Show or Celebrate.
+// Show(kind, target, owner) builds the kind's part on target.Host (edge run, show frame, comet, beacon) or in the world under target.World, seated by target.Seat (pointer
+// arrow, visitor figure, move arrows), moved per frame on HelperLookRule's time and the motion gate; Celebrate plays app/helpers.json's form (CelebrateEffect); Live = the census; Back closes the newest goal.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -29,6 +29,11 @@ namespace TileStories.Services
         public float? Arrived;
         public bool Depth;
         public string Size;
+        public IReadOnlyList<Vector3> Corners;
+        public Action<float> Settle;
+        public int Stars;
+        public Action Next;
+        public string NextWords, Form;
 
         public static HelperTarget On(VisualElement host, string name = null) => new() { Host = host, Name = name, Plate = -1f };
     }
@@ -44,6 +49,7 @@ namespace TileStories.Services
             Owner = owner;
             view.RegisterCallback<AttachToPanelEvent>(_ => Helpers.Seen(this, true));
             view.RegisterCallback<DetachFromPanelEvent>(_ => Helpers.Seen(this, false));
+            if (view.panel != null) Helpers.Seen(this, true);
         }
 
         internal HelperHandle(HelperKind kind, HelperBody body, object owner)
@@ -58,9 +64,20 @@ namespace TileStories.Services
         public object Owner { get; }
         public VisualElement View { get; }
         public HelperBody Body { get; }
+        public CelebrateEffect.Layer Celebration => View as CelebrateEffect.Layer;
         public bool InWorld => Body != null;
         public HelperPace Pace { get; private set; }
-        public double? Pinned { get; set; }
+        private double? _pinned;
+
+        public double? Pinned
+        {
+            get => _pinned;
+            set
+            {
+                _pinned = value;
+                if (value.HasValue) Celebration?.Pin((float)value.Value);
+            }
+        }
         public int? RunLength { get; set; }
         public string EdgeLight { get; set; }
         public bool Disposed { get; private set; }
@@ -124,6 +141,7 @@ namespace TileStories.Services
             else if (View is TsShowFrame frame) frame.Clear();
             else if (View is TsComet comet) comet.Clear();
             else if (View is HelperBeacon beacon) beacon.At(null);
+            else if (View is CelebrateEffect.Layer layer) layer.Leave();
         }
 
         public void Dispose()
@@ -131,6 +149,7 @@ namespace TileStories.Services
             if (Disposed) return;
             Disposed = true;
             Helpers.Seen(this, false);
+            Celebration?.Leave();
             View?.RemoveFromHierarchy();
             Body?.Dispose();
         }
@@ -143,21 +162,50 @@ namespace TileStories.Services
         public static int RunLength { get; private set; } = HelperLookRule.RunDefault;
         public static string EdgeLight { get; private set; } = HelperLookRule.Ellipse;
         public static string FigureSize { get; private set; } = HelperArrowRule.Medium;
+        public static string SnapForm { get; private set; } = CelebrateRule.Rim;
+        public static string GoalForm { get; private set; } = CelebrateRule.Stars;
         public static IReadOnlyList<HelperHandle> Live => Shown;
 
         public static HelperTiming Timing => new(KitTheme.Double("--ts-duration-pulse"), KitTheme.Double("--ts-duration-helper-step"),
             KitTheme.Double("--ts-cmp-helper-rest"), KitTheme.Double("--ts-cmp-helper-still"), KitTheme.Double("--ts-cmp-helper-glow-low"),
             KitTheme.Double("--ts-cmp-helper-pop"));
 
-        public static void Use(int runLength, string edgeLight, string figureSize = HelperArrowRule.Medium)
+        public static void Use(int runLength, string edgeLight, string figureSize = HelperArrowRule.Medium, string snap = CelebrateRule.Rim, string goal = CelebrateRule.Stars)
         {
             RunLength = HelperLookRule.Run(runLength);
             EdgeLight = HelperLookRule.EdgeLight(edgeLight);
             FigureSize = HelperArrowRule.Size(figureSize);
+            SnapForm = CelebrateRule.SnapForm(snap);
+            GoalForm = CelebrateRule.GoalForm(goal);
+        }
+
+        public static bool Back()
+        {
+            for (int i = Shown.Count - 1; i >= 0; i--)
+                if (Shown[i].Celebration is { Snap: false, Closed: false } goal)
+                {
+                    goal.Close();
+                    return true;
+                }
+            return false;
+        }
+
+        public static HelperHandle Celebrate(CelebrateKind kind, HelperTarget target, object owner)
+        {
+            if (target.Host == null) throw new ArgumentException("a celebration needs its host", nameof(target));
+            string form = CelebrateRule.FormOf(kind, target.Form ?? SnapForm, target.Form ?? GoalForm);
+            if (kind == CelebrateKind.Snap) UiEffects.Feedback(target.Host, UiCueRule.Snapped);
+            else if (kind == CelebrateKind.Resnap) UiCueService.Haptic(UiCueRule.Snapped, HapticKind.Light);
+            else UiEffects.Feedback(target.Host, UiCueRule.Reward);
+            if (CelebrateRule.Seconds(kind, form) <= 0f) return null;
+            bool still = UiMotion.Of(target.Host, MotionRule.Feedback) != MotionForm.Play;
+            var layer = CelebrateEffect.Play(kind, form, target, still);
+            return new HelperHandle(HelperKind.Celebrate, layer, owner);
         }
 
         public static HelperHandle Show(HelperKind kind, HelperTarget target, object owner)
         {
+            if (kind == HelperKind.Celebrate) throw new ArgumentException("a celebration is asked of Helpers.Celebrate", nameof(kind));
             if (InTheWorld(kind))
             {
                 HelperBody body = kind switch

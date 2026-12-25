@@ -112,7 +112,8 @@
   "U-CL-U4B",
   "U-CL-U5",
   "U-ICONS-1",
-  "U-KIT-HELPERS-1"
+  "U-KIT-HELPERS-1",
+  "U-KIT-HELPERS-3"
  ],
  "indexParts": [
   "ap:look",
@@ -123,6 +124,7 @@
   "ap:messages-guide",
   "ap:helpers",
   "ap:motion",
+  "ap:celebrate",
   "ap:type",
   "ap:frames",
   "ap:fonts",
@@ -7926,6 +7928,12 @@
          "inline": true
         },
         {
+         "id": "ap:celebrate",
+         "name": "Celebration",
+         "status": "decided",
+         "block": "U-KIT-HELPERS-3"
+        },
+        {
          "id": "ap:fxdef",
          "name": "Effect defaults",
          "status": "decided",
@@ -7949,14 +7957,133 @@
          "unity": "EffectLibrary.Motion (MotionPreset)"
         },
         {
-         "id": "app.design-system.motion.celebration",
-         "name": "Celebration",
-         "kind": "passive",
+         "id": "app.design-system.celebration.snap",
+         "name": "Snap in place",
+         "kind": "row",
          "status": "decided",
-         "part": "ap:motion",
-         "mark": "new (U-MD2b)",
-         "help": "Read only: the moment a piece lands in its place. Gold seal (Premium: the seal drawn round it, a shine, 10 slow gold sparks, \"In place\", 1 s) · Confetti pop (Playful: 34 confetti in the role colours, \"Yes!\", 1.2 s) · Off. Under Reduce motion: a still shine and \"In place\". Each style's pick is in Effect per role.",
-         "unity": "EffectRoles.Celebrate + CelebrateEffect (Services/Ui/Effects/Celebrate), ConfettiRule, MD-144/305/315/624"
+         "part": "ap:celebrate",
+         "block": "U-KIT-HELPERS-3",
+         "mark": "new (round U-KIT-HELPERS-3)",
+         "data": "D.app.helpers.celebrate.snap",
+         "field": "app.helpers:celebrate.snap",
+         "cell": "none",
+         "options": [
+          {
+           "key": "rim",
+           "name": "Rim"
+          },
+          {
+           "key": "seal",
+           "name": "Seal"
+          },
+          {
+           "key": "burst",
+           "name": "Burst"
+          },
+          {
+           "key": "off",
+           "name": "Off"
+          }
+         ],
+         "default": "rim",
+         "help": "What a piece does when it lands in its place on the wall. Rim: it settles, a gold glow swells behind it, a light runs once round its edge, a wave spreads on the wall, then sparks (Premium) or stars (Playful) and a small check in its corner, 1.2 s, a light vibration. Seal: the gold seal drawn round it with a shine and \"In place\". Burst: confetti in the role colours and \"Yes!\". Off: the sound and vibration only. Snapping it again later plays the soft form, the light run and the check, with a light vibration and no sound; a piece flying back after the wall is found again gets none. Under Reduce motion: the still glow and the check (a re-snap: the still check only).",
+         "unity": "Helpers.Celebrate(Snap | Resnap) > CelebrateEffect (Services/Ui/Effects/Celebrate), CelebrateRule, ConfettiRule; app/helpers.json celebrate.snap (AppHelpersSettings)"
+        },
+        {
+         "id": "app.design-system.celebration.goal",
+         "name": "Game goal",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:celebrate",
+         "block": "U-KIT-HELPERS-3",
+         "mark": "new (round U-KIT-HELPERS-3)",
+         "data": "D.app.helpers.celebrate.goal",
+         "field": "app.helpers:celebrate.goal",
+         "cell": "none",
+         "options": [
+          {
+           "key": "stars",
+           "name": "Stars"
+          },
+          {
+           "key": "medal",
+           "name": "Medal"
+          },
+          {
+           "key": "confetti",
+           "name": "Confetti"
+          }
+         ],
+         "default": "stars",
+         "help": "What a game shows when a level or a game is done. Stars: a panel on the kit's plate, \"Well done!\", the stars the game gives (0 to 3) popping one after the other with sparks and slow gold rays behind. Medal: a gold medal spinning in with a short shower, rays behind and \"Route complete!\"; it is always the form for a route or a tour done, which has no score. Confetti: confetti over the screen and \"Well done!\". Every form carries the game's action in the CTA (Next) and stays until it is pressed or Back is; a tap on it never reaches the wall behind. Under Reduce motion: the still panel, stars and medal.",
+         "unity": "Helpers.Celebrate(Goal | Route) > CelebrateEffect, TsStars (Services/Ui/Components/Helpers); app/helpers.json celebrate.goal; the stars come from the game"
+        },
+        {
+         "id": "app.design-system.celebration.page",
+         "name": "Celebration page",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:celebrate",
+         "block": "U-KIT-HELPERS-3",
+         "mark": "new (round U-KIT-HELPERS-3)",
+         "options": [
+          {
+           "key": "normal",
+           "name": "Normal wall"
+          },
+          {
+           "key": "interior",
+           "name": "Interior wall"
+          }
+         ],
+         "default": "normal",
+         "help": "Opens the Celebration page in the Game view, in the four looks: every form held at a key moment (Rim at 0.3, 0.6 and 0.9 s, the soft re-snap, Seal, Burst, the stars 3 and 1 of 3, the Medal, Confetti) and the Reduce motion still forms, with the Stars part from 0 to 3.",
+         "unity": "ComponentGalleryCelebrations (Services/Dev/ComponentGallery), CelebrationRows (Services/Editor/Design)"
+        },
+        {
+         "id": "app.design-system.celebration.play",
+         "name": "Play a form",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:celebrate",
+         "block": "U-KIT-HELPERS-3",
+         "mark": "new (round U-KIT-HELPERS-3)",
+         "options": [
+          {
+           "key": "Rim",
+           "name": "Rim"
+          },
+          {
+           "key": "Re-snap",
+           "name": "Re-snap"
+          },
+          {
+           "key": "Seal",
+           "name": "Seal"
+          },
+          {
+           "key": "Burst",
+           "name": "Burst"
+          },
+          {
+           "key": "Stars 3",
+           "name": "Stars 3"
+          },
+          {
+           "key": "Stars 1",
+           "name": "Stars 1"
+          },
+          {
+           "key": "Medal",
+           "name": "Medal"
+          },
+          {
+           "key": "Confetti",
+           "name": "Confetti"
+          }
+         ],
+         "help": "Plays one form on the running wall: a snap form lays a piece on a place and celebrates it when it snaps; a goal form shows its panel over the screen until Next. Beside it: the form's particles against the phone budget (at most 4 draw calls and 40 particles a celebration, no full-screen flash). Needs Play mode.",
+         "unity": "CelebrateDemo (Wall/Dev), CelebrationRows (Services/Editor/Design)"
         },
         {
          "id": "app.design-system.effects.sound",
@@ -8503,7 +8630,7 @@
          "status": "decided",
          "part": "ap:world",
          "source": "SnapAidRule",
-         "help": "Read only: the first snap of a piece gets the full celebration (corners, sound, vibration, the celebration); when the visitor drags it out and snaps it again, a soft one: the corners flash and a light vibration, no sound and no celebration. A piece flying back after the wall is found again gets none.",
+         "help": "Read only: the first snap of a piece gets the full celebration (the 1.2.7 Celebration Snap in place form, its sound and vibration); when the visitor drags it out and snaps it again, a soft one: the light runs once round its edge and a small check shows, a light vibration, no wave, no sparks, no sound. A piece flying back after the wall is found again gets none.",
          "block": "U-WC2-8a",
          "mark": "new (U-WC2-8a)"
         },
@@ -27028,9 +27155,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1133,
+  "rows": 1136,
   "rowsAddedFromLog": 96,
-  "decided": 1032,
+  "decided": 1035,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,

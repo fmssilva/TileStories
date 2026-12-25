@@ -118,7 +118,7 @@ namespace TileStories.Tests
             Assert.AreNotEqual(HapticKind.None, UiCueService.Last.Haptic, "with a vibration");
             Assert.AreEqual(TsShowFrame.ShowLook, piece.View.Frame.Look, "the show corners on the snapped piece");
             Assert.IsNotNull(piece.View.Frame.Target);
-            Assert.IsNotNull(CelebrateEffect.LayerOf(piece.View.Party), "the celebration plays over the spot");
+            Assert.IsNotNull(piece.View.Party?.Celebration, "the celebration plays over the spot");
             Assert.AreEqual(PlaceState.Rest, group.State, "arrived: the place leaves Placing");
             Assert.IsFalse(layer.Inert, "and the wall takes taps again");
         }

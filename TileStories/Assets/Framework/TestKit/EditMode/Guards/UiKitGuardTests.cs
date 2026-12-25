@@ -53,7 +53,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = 36,
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs"] = 1,
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = 10,
-            ["Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs"] = 2,
+            ["Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs"] = 1,
             ["Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs"] = 3,
         };
 
