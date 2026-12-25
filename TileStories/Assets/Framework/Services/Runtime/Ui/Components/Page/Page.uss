@@ -312,6 +312,16 @@
 .ts-item-page--full .ts-stage.ts-media-stage--solid { background-color: var(--ts-clear); }
 .ts-item-page--full .ts-stage__off-full { display: none; }
 .ts-item-page--full .ts-stage__words-off-full > .ts-btn__words { display: none; }
+/* U-WC2-6b: the full ground (the item's own picture blurred, flat wall or no wall; live it stays clear over the camera), and See through:
+   the piece on its place on the wall, the page cleared to its head and the kind row's capsule (the ruler). */
+.ts-item-page__full-ground { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ts-item-page--see-through .ts-item-page__block { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-width: 0; border-radius: 0; background-color: var(--ts-clear); }
+.ts-item-page--see-through .ts-item-page__column { position: absolute; left: 0; top: 0; right: 0; bottom: 0; width: auto; justify-content: flex-end; }
+.ts-item-page--see-through .ts-item-page__stage, .ts-item-page--see-through .ts-item-page__over, .ts-item-page--see-through .ts-item-page__panel,
+.ts-item-page--see-through .ts-item-page__panel-up, .ts-item-page--see-through .ts-item-page__itembar, .ts-item-page--see-through .ts-item-page__full-up,
+.ts-item-page--see-through .ts-item-page__full-ground, .ts-item-page--see-through .ts-commands__all { display: none; }
+.ts-item-page--see-through .ts-item-page__commands { position: absolute; left: var(--ts-media-side); right: var(--ts-media-side); bottom: var(--ts-media-full-commands-at); }
+.ts-item-page--see-through > .ts-item-page__head { position: absolute; left: var(--ts-media-side); right: var(--ts-media-side); top: var(--ts-media-side); }
 .ts-item-page--full .ts-commands__item > .ts-commands__key { margin-right: var(--ts-space-1); }
 .ts-item-page--full .ts-commands__item--time { flex-shrink: 1; padding: 0; }
 .ts-item-page--full .ts-commands__item--time .ts-btn { padding-left: var(--ts-space-2); padding-right: var(--ts-space-2); margin: 0; }

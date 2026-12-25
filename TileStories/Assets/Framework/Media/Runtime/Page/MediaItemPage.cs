@@ -1,4 +1,4 @@
-// The Media item page (md-09, MD-475..489), one per open item.
+﻿// The Media item page (md-09, MD-475..489), one per open item.
 // A client of the kit's item skeleton (TsItemPage): it hands the piece, keys, slots, words, points and animations;
 // full view and the divider are the skeleton's. Reads and writes the level's MediaItemState.
 using System.Collections.Generic;
@@ -33,7 +33,6 @@ namespace TileStories.Media
         public PicturePiece Picture { get; private set; }
         public ThenNowPiece ThenNow { get; private set; }
         public TsIllustration Soon { get; private set; }
-        public SeeThroughRuler SeeThrough { get; private set; }
         public TsSegmented SlideFade { get; private set; }
         public bool IsFull => Item.IsFull;
         public bool Bare => Item.Bare;
@@ -120,6 +119,7 @@ namespace TileStories.Media
             else if (kind == MediaRecordKinds.Panorama) DrawPanorama();
             else DrawPicture();
             DrawKinds();
+            Item.UseItem(Record.id, Picture?.Picture ?? ThenNow?.ThenPicture ?? Load(PosterOf(Record)));
             DrawSlots();
             Panel.Headline = Panorama == null;
             Panel.ShowWords(Record, "");
@@ -139,7 +139,6 @@ namespace TileStories.Media
         {
             Picture = new PicturePiece(Load(Record.file), Record);
             Picture.PointTapped += TapPoint;
-            TsTap.Hook(Picture.Root, () => SeeThrough?.PieceTapped(), look: TsTap.Looks.None);
             Picture.Choose(State.Point);
             Stage.Add(Picture.Root);
         }
@@ -502,13 +501,7 @@ namespace TileStories.Media
             }
             foreach (var command in KindCommandsRule.Of(Record))
             {
-                if (command.Id == KindCommandsRule.SeeThrough)
-                {
-                    SeeThrough = new SeeThroughRuler(State.SeeThrough);
-                    SeeThrough.Changed += s => { State.SeeThrough = s; Through(); };
-                    KindRow.Add(SeeThrough.Root);
-                }
-                else if ((command.Id == KindCommandsRule.Parts || command.Id == KindCommandsRule.Tour) && Model != null)
+                if ((command.Id == KindCommandsRule.Parts || command.Id == KindCommandsRule.Tour) && Model != null)
                 {
                     bool parts = command.Id == KindCommandsRule.Parts;
                     string words = string.Format(AppWords.Get("md_count"), AppWords.Get(parts ? "md_key_parts" : "md_key_tour"), command.Count);
@@ -537,7 +530,6 @@ namespace TileStories.Media
                 }
             }
             KindRow.style.display = KindRow.childCount == 0 ? DisplayStyle.None : DisplayStyle.Flex;
-            Through();
         }
 
         private void DrawSlots()
@@ -600,18 +592,10 @@ namespace TileStories.Media
             return (AppWords.Get("md_kind_" + MediaKindsRule.KindOf(target)), Name(target), Load(PictureOf(target)));
         }
 
-        private void Through()
-        {
-            var s = State.SeeThrough;
-            float amount = s.Mode == SeeThroughRule.Mode.Slider || s.Selected ? s.Value : 0f;
-            Picture?.SeeThrough(amount);
-        }
-
         private void Tick()
         {
             float now = Time.realtimeSinceStartup, dt = now - _lastTick;
             _lastTick = now;
-            SeeThrough?.Tick(dt);
             Soon?.Tick(dt);
             if (Playback != null) ShowTime(dt);
             if (Animation != null && Animation.Playing) { Animation.Tick(dt); MarkAnimations(); }

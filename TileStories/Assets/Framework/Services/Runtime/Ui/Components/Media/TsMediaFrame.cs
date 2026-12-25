@@ -78,8 +78,6 @@ namespace TileStories.Services
 
         public static void Show(VisualElement part, StyleBackground picture) => part.style.backgroundImage = picture;
 
-        public static void Through(VisualElement part, float shown) => part.style.opacity = Mathf.Clamp01(shown);
-
         public static readonly string[] ThumbRadii = { "m", "s", "round" };
 
         public static void Thumb(VisualElement picture, string radius = "m", bool ground = true)

@@ -139,6 +139,15 @@ class OwnerRuleTests(unittest.TestCase):
         self.assertEqual(sorted(["new SheetMotion(", "Drag.TakeFrom(", "ItemSplitRule", "ItemFullRule", "BackInside="]), sorted(hit("item by hand", CARD, code)))
         self.assertEqual([], hit("item by hand", "Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemPage.cs", code))
 
+    def test_22_a_planted_see_through_or_ground_is_red_the_skeleton_not(self):
+        code = "class P { void A() { var s = ItemSeeThroughRule.Step(s, e); var g = new TsGlassSource { Blurry = true, Covers = true }; bool b = g.Blurry == true; } }"
+        self.assertEqual(sorted(["ItemSeeThroughRule", "Blurry=", "Covers="]), sorted(hit("item by hand", CARD, code)))
+        self.assertEqual([], hit("item by hand", "Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemPage.cs", code))
+        out = kit_lint.Problems()
+        kit_lint.out_item_selectors("Assets/Framework/Media/Runtime/Page/Media.uss",
+                                    "/* .ts-item-page--full { } */\n.ts-item-page--full .media-stage { opacity: 0; }\n.media-stage { }", out)
+        self.assertEqual(["Assets/Framework/Media/Runtime/Page/Media.uss: .ts-item-page--full .media-stage (item by hand)"], [k for k, _ in out])
+
     def test_a_key_carries_its_count(self):
         out = kit_lint.Problems()
         kit_lint.check_owner_rule(rule("raw control"), out, [(CARD, "using UnityEngine.UIElements; class V { Button a = new Button(), b = new Button(); }")])

@@ -21,7 +21,6 @@ namespace TileStories.Media
         public string Point = "";
         public List<string> Open = new List<string>();
         public SheetStopRule.Stop? StopBeforePoint;
-        public SeeThroughRule.State SeeThrough = new SeeThroughRule.State(SeeThroughRule.Mode.Button, 0f, false);
         public ItemPageState Item = new ItemPageState();
         public float At;
 

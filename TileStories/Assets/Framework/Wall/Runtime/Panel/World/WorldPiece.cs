@@ -24,6 +24,11 @@ namespace TileStories.Wall
 
         public const float DefaultWidthM = (float)(ArrangeShares.DefaultCm / 100.0);
 
+        public static WorldItem Of(MediaRecord record, Texture picture) => record == null ? null : new WorldItem
+        {
+            Id = record.id ?? "", Picture = picture, World = record.world ?? new MediaWorld(), Kind = record.kind == MediaRecordKinds.Model ? MediaKind.Model : MediaKind.Image,
+        };
+
         public float WidthM => WorldMediaRule.WidthM(World);
 
         public bool Framed => WorldMediaRule.Framed(World, Kind == MediaKind.Model);

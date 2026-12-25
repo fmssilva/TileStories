@@ -1086,6 +1086,10 @@
     --ts-cmp-item-panel-hide-cm: 1;
     /* U-KIT-ITEM: a panel let go this close to the item's natural base, in cm, rests on it */
     --ts-cmp-item-magnet-cm: 0.6;
+    /* U-WC2-6b: See through's first value: how much of the wall shows through the piece (the visitor's ruler moves it; the value in U-WC2-7) */
+    --ts-cmp-see-through: 0.5;
+    /* U-WC2-6b: the full view's ground on the flat wall: the picture blurred by this many points (MD-321; the value in U-WC2-7) */
+    --ts-cmp-full-ground-blur: 24;
     /* U-KIT-HELPERS-1: Playful's pop: a chevron's scale over 1 as it lights */
     --ts-cmp-helper-pop: 0.18;
     /* U-KIT-HELPERS-2: the pointer arrow length in the world (H3) */
@@ -2312,6 +2316,8 @@
     --ts-cmp-item-block-min-cm: 4;
     --ts-cmp-item-panel-hide-cm: 1;
     --ts-cmp-item-magnet-cm: 0.6;
+    --ts-cmp-see-through: 0.5;
+    --ts-cmp-full-ground-blur: 24;
     --ts-cmp-helper-pop: 0.18;
     --ts-cmp-arrow-cm: 12;
     --ts-cmp-arrow-lean: 30;

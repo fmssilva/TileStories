@@ -3767,6 +3767,16 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-KIT-ITEM: a panel let go this close to the item''s natural base, in cm, rests on it'
+    - name: --ts-cmp-see-through
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-WC2-6b: See through''s first value: how much of the wall shows through the piece (the visitor''s ruler moves it; the value in U-WC2-7)'
+    - name: --ts-cmp-full-ground-blur
+      value: 24
+      role: 
+      state: 0
+      note: 'U-WC2-6b: the full view''s ground on the flat wall: the picture blurred by this many points (MD-321; the value in U-WC2-7)'
     - name: --ts-cmp-helper-pop
       value: 0.18
       role: 

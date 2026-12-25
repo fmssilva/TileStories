@@ -313,6 +313,13 @@ namespace TileStories.Editor.Tests
             {
                 ["DefaultControlsS"] = "behaviour: full view's commands stay 2 s when the client hands no seconds (Media hands its 1.2.9 row; U-KIT-ITEM)",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Page/ItemSeeThroughRule.cs"] = new()
+            {
+                ["Again"] = "behaviour: See through's second tap goes to 100 % (MD-321; U-WC2-6b)",
+                ["IdleS"] = "behaviour: the ruler folds to the key after 4 s untouched (MD-321; U-WC2-6b)",
+                ["FirstDefault"] = "behaviour: the ruler's first value when the theme has no --ts-cmp-see-through (U-WC2-6b)",
+                ["Off"] = "behaviour: closed, nothing through (U-WC2-6b)",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemPage.cs"] = new()
             {
                 ["ClockMs"] = "behaviour: the item page's tick (100 ms, the full view's clock; U-KIT-ITEM)",

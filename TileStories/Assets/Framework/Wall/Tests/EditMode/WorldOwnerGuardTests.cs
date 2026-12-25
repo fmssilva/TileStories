@@ -1,6 +1,6 @@
 // The world container's guard: no world panel made outside it.
 // The world container's guard: no world-space panel and no wall panel made outside the container (U-WC2-1). kit_lint §14 keeps the hand-placing calls (UIDocument, positions, projections); this keeps the panel doors; both name the same owners.
-// Today's clients that still open their panel themselves are a shrink-only allowance, each with the round that moves it onto group.Open.
+// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b).
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -26,6 +26,9 @@ namespace TileStories.Editor.Tests
         };
 
         private static readonly Regex Door = new(@"\bPanelRenderMode\s*\.\s*WorldSpace\b|\bWallPanelView\s*\.\s*(?:Make|Spawn)\s*\(|AddComponent\s*<\s*WallPanelView\s*>|\bnew\s+PlaceWorldGroup\s*\(");
+        private static readonly Regex Sight = new(@"\bnew\s+SeeThroughView\s*\(|\bnew\s+PictureQuadContent\s*\(|\bWallSurfaceStep\s*\.\s*SeeThrough\b");
+        private static readonly Regex Ground = new(@"\b(?:Blurry|Covers)\s*=(?!=)|\.\s*Ground\s*\.\s*Show\s*\(");
+        public const string Kit = "Assets/Framework/Services/Runtime/Ui/";
         private static readonly Regex Comment = new(@"/\*.*?\*/|//[^\n]*", RegexOptions.Singleline);
         private static readonly Regex Text = new(@"@?""(?:[^""\\\n]|\\.)*""");
 
@@ -35,6 +38,12 @@ namespace TileStories.Editor.Tests
         {
             if (Owns(path)) return 0;
             return Door.Matches(Text.Replace(Comment.Replace(code, ""), "\"\"")).Count;
+        }
+
+        public static int Sights(string path, string code)
+        {
+            string bare = Text.Replace(Comment.Replace(code, ""), "\"\"");
+            return (Owns(path) ? 0 : Sight.Matches(bare).Count) + (path.StartsWith(Kit) ? 0 : Ground.Matches(bare).Count);
         }
 
         private static Dictionary<string, int> Scan()
@@ -71,11 +80,31 @@ namespace TileStories.Editor.Tests
         [Test]
         public void APlantedWorldSpacePanel_InMedia_IsRed_TheSameInTheContainerIsNot()
         {
-            const string planted = "var doc = go.AddComponent<UIDocument>(); doc.panelSettings.renderMode = PanelRenderMode.WorldSpace; // PanelRenderMode.WorldSpace\n" +
+            const string planted = "var doc = go.AddComponent<UIDocument>(); doc.panelSettings.renderMode = PanelRenderMode.WorldSpace;" + " // PanelRenderMode.WorldSpace\n" +
                                    "var p = WallPanelView.Make(session, id, \"panel\", null, content); var s = \"WallPanelView.Make(\";";
             Assert.AreEqual(2, Doors("Assets/Framework/Media/Runtime/Page/PlantedWorldPage.cs", planted), "a world-space panel and a panel door in Media: red (comments and strings do not count)");
             Assert.AreEqual(0, Doors("Assets/Framework/Wall/Runtime/Panel/World/PlaceWorldGroup.cs", planted), "the container itself may");
             Assert.AreEqual(1, Doors("Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs", "new PlaceWorldGroup(layer, id);"), "a group made by hand: red");
+        }
+
+        [Test]
+        public void NoClient_DrawsSeeThroughItself_ItAsksTheWorldStage()
+        {
+            var errors = new List<string>();
+            foreach (string root in SourceRoots.Runtime())
+                foreach (string file in Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories))
+                {
+                    string p = file.Replace('\\', '/');
+                    if (Sights(p, File.ReadAllText(p)) > 0) errors.Add(p + ": draws See through or the full background itself: TsItemPage asks WorldStage.Current (SeeThrough, Ground)");
+                }
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+            const string planted = "var v = new SeeThroughView(layer, item, spot, face, 0.5f); WorldLayers.Seat(r, WorldLayerId.Surface, (int)WallSurfaceStep.SeeThrough);";
+            Assert.AreEqual(2, Sights("Assets/Framework/Media/Runtime/Page/PlantedSeeThrough.cs", planted), "a sight drawn in Media: red");
+            Assert.AreEqual(0, Sights("Assets/Framework/Wall/Runtime/Panel/World/WorldLayer.cs", planted), "the container itself may");
+            Assert.AreEqual(0, Sights("Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemPage.cs", "_sight = WorldStage.Current?.SeeThrough(ItemId, Picture, value);"), "the door is no draw");
+            const string ground = "var g = new TsGlassSource { Blurry = true }; item.Ground.Show(picture, place, grade); bool b = g.Covers == true;";
+            Assert.AreEqual(2, Sights("Assets/Framework/Media/Runtime/Page/PlantedGround.cs", ground), "a full background set in Media: red");
+            Assert.AreEqual(0, Sights("Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemPage.cs", ground), "the skeleton sets it");
         }
 
         [Test]

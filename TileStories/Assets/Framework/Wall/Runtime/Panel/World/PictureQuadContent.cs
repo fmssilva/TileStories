@@ -1,6 +1,6 @@
 // A laid picture on the wall: one mesh, its ghost, its shadow.
 // The piece's body (U-WC2-2; U-WC2-8h): a quad mesh on the Sprites/Default material (WorldLineView's; Cull Off, so its back shows mirrored), its size in metres, turned by the visitor's pose; cut at the wall plane (PieceTransformRule.Clip): the part in front whole, the part behind a ghost at PieceLook.Ghost with a dashed edge, the back seen from between faded the same; a soft shadow on the wall grows with depth (PieceTransformRule.ShadowScale). Made by group.Lay only.
-// WorldPiece hands it the look each frame (PieceLook, read from the kit's tokens there) and its place in the world's draw order (Stack: WorldLayers.Seat, the shadow just under the body); the mesh rebuilds only when the cut, the side seen or the look change.
+// WorldPiece hands it the look each frame (PieceLook) and its draw order (Stack: WorldLayers.Seat, the shadow just under the body); the mesh rebuilds only when the cut, side or look change; SeeThrough: flush in the Surface row, no shadow, see-through by the amount (U-WC2-6b).
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -84,6 +84,19 @@ namespace TileStories.Wall
             Stack(WorldLayerId.LaidPiece, WorldDepth.SkinCm, 0);
             Size(sizeM);
             Build(new List<Vector3>(Unit), new List<Vector2>(UnitUv), new List<Vector3>(), new List<Vector2>(), new List<bool>(), false);
+        }
+
+        public bool SeeingThrough { get; private set; }
+
+        public void SeeThrough(float amount)
+        {
+            if (!SeeingThrough)
+            {
+                SeeingThrough = true;
+                WorldLayers.Seat(Renderer, WorldLayerId.Surface, 0f, (int)WallSurfaceStep.SeeThrough);
+                ShadowBody.SetActive(false);
+            }
+            Alpha = 1f - Mathf.Clamp01(amount);
         }
 
         public void Stack(WorldLayerId id, float cm, int rank)

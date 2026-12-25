@@ -86,13 +86,6 @@ namespace TileStories.Media
             Points.Choose(_addresses.IndexOf(address));
         }
 
-        public void SeeThrough(float amount)
-        {
-            float shown = 1f - Mathf.Clamp01(amount);
-            TsMediaFrame.Through(Frame, shown);
-            TsMediaFrame.Through(Fill, shown);
-        }
-
         private void Place() => Points.OnPicture(new Rect((Shape.Size.x - Shape.Picture.x) / 2f, (Shape.Size.y - Shape.Picture.y) / 2f, Shape.Picture.x, Shape.Picture.y));
     }
 }

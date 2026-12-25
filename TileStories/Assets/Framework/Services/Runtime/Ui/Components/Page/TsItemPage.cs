@@ -1,6 +1,6 @@
 // The item page skeleton (U-KIT-ITEM, level 5): one item over a PageView.
 // Head, the item block (stage, commands), one divider to the description panel (2 magnets, ⌃), the Item bar; full view a state of the
-// same page (not on the path); a play list and numbered points in the panel; on the wall the block is handed to the world (LayItem).
+// same page (not on the path), its ground and inert wall from the world (IWorldStage); See through a state too: the piece on its place, translucent (U-WC2-6b); panel lists, points; LayItem.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -11,7 +11,9 @@ namespace TileStories.Services
     {
         public const string Block = "ts-item-page";
         public const string FullClass = Block + "--full", BareClass = Block + "--bare", CutClass = Block + "--cut", NoLabelsClass = Block + "--no-labels",
-            HiddenClass = Block + "--panel-hidden", PullingClass = Block + "--pulling", WorldClass = Block + "--world", OffFullClass = Block + "__off-full";
+            HiddenClass = Block + "--panel-hidden", PullingClass = Block + "--pulling", WorldClass = Block + "--world", OffFullClass = Block + "__off-full",
+            SeeThroughClass = Block + "--see-through";
+        public const string GroundBlurToken = "--ts-cmp-full-ground-blur";
         public const string BlockMinToken = "--ts-cmp-item-block-min-cm", HideToken = "--ts-cmp-item-panel-hide-cm", MagnetToken = "--ts-cmp-item-magnet-cm",
             TallestToken = "--ts-media-stage-tallest";
         public const long ClockMs = 100;
@@ -45,6 +47,13 @@ namespace TileStories.Services
         public TsChevron FullUp { get; }
         public TsPlayList PlayList { get; } = new();
         public TsPointList Points { get; } = new();
+        public TsGlassSource Ground { get; } = new() { name = "full-ground", Blurry = true, Covers = true, BlurToken = GroundBlurToken };
+        public TsIconButton SeeThroughKey { get; private set; }
+        public VisualElement SeeThroughRuler { get; private set; }
+        public TsSlider SeeThroughSlider { get; private set; }
+        public TsIconButton SeeThroughCheck { get; private set; }
+        public string ItemId { get; private set; } = "";
+        public Texture Picture { get; private set; }
 
         public Func<Fitting, float> Fit { get; set; }
         public float FullControlsS { get; set; } = -1f;
@@ -60,6 +69,8 @@ namespace TileStories.Services
         public Func<VisualElement, IDisposable> LayItem { get; set; }
 
         public bool IsFull => State.Full;
+        public bool SeeingThrough => _sight != null;
+        public bool WallInert => _fullHold != null;
         public bool Bare { get; private set; }
         public bool PanelHidden => State.Mode == ItemSplitRule.Hidden || State.Mode == ItemSplitRule.Rest && Room.RestHides;
         public PagePlace Place { get; private set; } = PagePlace.Screen;
@@ -77,6 +88,9 @@ namespace TileStories.Services
         private string _fullLine = "";
         private string _released = ItemSplitRule.Rest;
         private IVisualElementScheduledItem _hiding;
+        private IWorldSight _sight;
+        private IDisposable _fullHold;
+        private float _idle;
 
         public static PageView NewView(VisualElement layer, string rootName, string pageName, string owner)
         {
@@ -124,6 +138,7 @@ namespace TileStories.Services
             FullUp = new TsChevron(TsChevron.Up, TsChevron.Primary, Touched) { name = "full-up" };
             FullUp.AddToClassList(Block + "__full-up");
             view.Page.Add(FullUp);
+            Ground.AddToClassList(Block + "__full-ground");
 
             Panel.HideAsked += () => Rest(ItemSplitRule.Hidden, 0f, true);
             Panel.Motion.Tapped += () => { if (PanelHidden) ShowPanel(); else Rest(ItemSplitRule.Hidden, 0f, true); };
@@ -146,7 +161,7 @@ namespace TileStories.Services
             _scroll.Load(new PageState { Scroll = State.Scroll });
             Panel.Scroll.verticalScroller.valueChanged += v => { if (!_scroll.Holding) State.Scroll = v; };
 
-            view.Path.BackInside = LeaveFull;
+            view.Path.BackInside = LeaveState;
             Column.RegisterCallback<GeometryChangedEvent>(_ => Lay());
             ItemBlock.RegisterCallback<GeometryChangedEvent>(_ => Lay());
             view.Page.RegisterCallback<CustomStyleResolvedEvent>(Restyled);
@@ -172,6 +187,83 @@ namespace TileStories.Services
         }
 
         public void HideInFull(VisualElement e, bool hide = true) => e?.EnableInClassList(OffFullClass, hide);
+
+        public void UseItem(string id, Texture picture)
+        {
+            ItemId = id ?? "";
+            Picture = picture;
+            ShowGround();
+            var stage = WorldStage.Current;
+            if (SeeThroughKey != null || stage == null || ItemId == "" || !stage.Sees(ItemId)) return;
+            SeeThroughKey = new TsIconButton(TsIcons.SeeThrough, "glass", "m", () => SeeThroughStep(ItemSeeThroughRule.Event.Tap))
+                { name = "see-through", Label = AppWords.Get("item_see_through"), Form = ButtonStateRule.FormChecked };
+            SeeThroughKey.AddToClassList(TsCommandRows.KeyClass);
+            SeeThroughRuler = new VisualElement { name = "see-through-ruler" };
+            SeeThroughRuler.AddToClassList(TsCommandRows.RulerClass);
+            SeeThroughSlider = new TsSlider(AppWords.Get("item_see_through"), State.SeeThrough.Value) { name = "see-through-slider", ValueHidden = true };
+            SeeThroughSlider.AddToClassList(TsCommandRows.GrowClass);
+            SeeThroughSlider.Track.RegisterValueChangedCallback(e => SeeThroughStep(ItemSeeThroughRule.Event.Drag, e.newValue));
+            SeeThroughRuler.Add(SeeThroughSlider);
+            SeeThroughCheck = new TsIconButton(TsIcons.Check, "glass", "m", () => SeeThroughStep(ItemSeeThroughRule.Event.Check))
+                { name = "see-through-check", tooltip = AppWords.Get("item_see_through_done") };
+            SeeThroughRuler.Add(SeeThroughCheck);
+            Commands.Item.Insert(0, SeeThroughRuler);
+            Commands.Item.Insert(0, SeeThroughKey);
+            Commands.Item.style.display = DisplayStyle.Flex;
+            ShowSeeThrough();
+        }
+
+        public bool LeaveState() => LeaveSeeThrough() || LeaveFull();
+
+        public bool LeaveSeeThrough()
+        {
+            if (!State.SeeThrough.On) return false;
+            State.SeeThrough = ItemSeeThroughRule.Off;
+            ShowSeeThrough();
+            return true;
+        }
+
+        private void SeeThroughStep(ItemSeeThroughRule.Event e, float amount = 0f)
+        {
+            float first = KitTheme.Number(ItemSeeThroughRule.FirstToken);
+            var next = ItemSeeThroughRule.Step(State.SeeThrough, e, amount, first > 0f ? first : ItemSeeThroughRule.FirstDefault);
+            if (e != ItemSeeThroughRule.Event.Idle) _idle = 0f;
+            if (next.Equals(State.SeeThrough)) return;
+            State.SeeThrough = next;
+            ShowSeeThrough();
+        }
+
+        private void ShowSeeThrough()
+        {
+            var s = State.SeeThrough;
+            if (SeeThroughKey != null)
+            {
+                bool open = s.Mode == ItemSeeThroughRule.Mode.Slider;
+                SeeThroughKey.style.display = open ? DisplayStyle.None : DisplayStyle.Flex;
+                SeeThroughKey.Strong = s.Selected;
+                SeeThroughRuler.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+                SeeThroughSlider.Value = s.Value;
+            }
+            bool on = s.On && !_left && SeeThroughKey != null;
+            if (on && _sight == null) _sight = WorldStage.Current?.SeeThrough(ItemId, Picture, s.Value);
+            else if (!on && _sight != null) { _sight.Dispose(); _sight = null; }
+            if (_sight != null) _sight.Amount = s.Value;
+            View.Root.EnableInClassList(SeeThroughClass, _sight != null);
+            Commands.Form = _sight != null || IsFull ? TsCommandRows.One : ItemBlock.Kind == "stage" ? TsCommandRows.Banded : TsCommandRows.Floors;
+            Head.Surface = _sight != null || IsFull ? TsPanelBar.Floating : TsPanelBar.Auto;
+            TsSurface.Off(ItemBlock, _sight != null || IsFull);
+        }
+
+        private void ShowGround()
+        {
+            bool full = IsFull && !_left;
+            if (full) _fullHold ??= WorldStage.Current?.Hold();
+            else { _fullHold?.Dispose(); _fullHold = null; }
+            bool picture = full && Picture != null && (WorldStage.Current?.Ground ?? WorldGround.Photo) == WorldGround.Photo;
+            if (!picture) { Ground.RemoveFromHierarchy(); Ground.Clear(); return; }
+            if (Ground.parent != View.Page) View.Page.Insert(0, Ground);
+            Ground.Show(Picture, new Vector4(1f, 1f, 0f, 0f), new Vector4(1f, 1f, 1f, 0f));
+        }
 
         public bool LeaveFull()
         {
@@ -306,11 +398,13 @@ namespace TileStories.Services
         private void ShowFull()
         {
             View.Root.EnableInClassList(FullClass, IsFull);
-            Commands.Form = IsFull ? TsCommandRows.One : ItemBlock.Kind == "stage" ? TsCommandRows.Banded : TsCommandRows.Floors;
-            Head.Surface = IsFull ? TsPanelBar.Floating : TsPanelBar.Auto;
+            Commands.Form = IsFull || SeeingThrough ? TsCommandRows.One : ItemBlock.Kind == "stage" ? TsCommandRows.Banded : TsCommandRows.Floors;
+            Head.Surface = IsFull || SeeingThrough ? TsPanelBar.Floating : TsPanelBar.Auto;
+            TsSurface.Off(ItemBlock, IsFull || SeeingThrough);
             View.Bar.Spare = IsFull ? _fullLine : "";
             Head.PictureReach = IsFull ? float.PositiveInfinity : float.NaN;
             Head.BringToFront();
+            ShowGround();
             if (_fullKey != null) _fullKey.Strong = IsFull;
             Bare = false;
             View.Root.RemoveFromClassList(BareClass);
@@ -321,6 +415,9 @@ namespace TileStories.Services
         private void Tick()
         {
             if (IsFull) Step(false);
+            if (State.SeeThrough.Mode != ItemSeeThroughRule.Mode.Slider) { _idle = 0f; return; }
+            _idle += ClockMs / 1000f;
+            SeeThroughStep(ItemSeeThroughRule.Event.Idle, _idle);
         }
 
         private void Step(bool touched)
@@ -400,8 +497,11 @@ namespace TileStories.Services
             _hiding?.Pause();
             _laid?.Dispose();
             _laid = null;
+            _sight?.Dispose();
+            _sight = null;
+            ShowGround();
             View.Page.UnregisterCallback<CustomStyleResolvedEvent>(Restyled);
-            foreach (var c in new[] { FullClass, BareClass, CutClass, NoLabelsClass, HiddenClass, PullingClass, WorldClass }) View.Root.RemoveFromClassList(c);
+            foreach (var c in new[] { FullClass, BareClass, CutClass, NoLabelsClass, HiddenClass, PullingClass, WorldClass, SeeThroughClass }) View.Root.RemoveFromClassList(c);
             View.Bar.Spare = "";
         }
 

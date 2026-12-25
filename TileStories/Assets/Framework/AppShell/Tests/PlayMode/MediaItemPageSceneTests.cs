@@ -16,7 +16,7 @@ using TileStories.Wall;
 namespace TileStories.Tests
 {
     // The Media item page on the REAL LivingRoom (U-MD6b-2), through MediaService.
-    // On the pages layer. Real taps: a point chosen and let go, See through's ruler, Full's commands hiding and back, a swipe on the Item bar, ‹ one page back.
+    // On the pages layer. Real taps: a point chosen and let go, Full's commands hiding and back, a swipe on the Item bar, ‹ one page back (See through: SeeThroughSceneTests).
     // Prints (Explicit): the seven screens (TestEvidence/U-MD6b/part2), the A5 gate, K8 audio, C4's stage and C6's command rows before and after.
     [Category("AppShell")]
     [Category("Media")]
@@ -204,35 +204,17 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator ThenAndNow_HasNoEye_AndADragMovesTheLine()
+        public IEnumerator ThenAndNow_ADragMovesTheLine()
         {
             using (new CardTestInput.FixedGameViewSize(390, 844))
             {
                 yield return Open("m_palace_then", false);
                 var page = MediaPageMount.Current.Page;
-                Assert.IsNull(page.SeeThrough, "then & now has no See through (Q3)");
                 float before = page.ThenNow.Position;
                 var compare = page.ThenNow.Root;
                 yield return CardTestInput.DragFrom(Page.panel, compare.worldBound.center, new Vector2(-compare.worldBound.width * 0.25f, 0f));
                 yield return Frames(3);
                 Assert.Less(page.ThenNow.Position, before - 0.1f, "a drag to the left moves the line left");
-            }
-        }
-
-        [UnityTest]
-        public IEnumerator SeeThrough_OpensItsRulerAtHalf_AndTheCheckClosesIt()
-        {
-            using (new CardTestInput.FixedGameViewSize(390, 844))
-            {
-                yield return Open("m_procession", false);
-                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("see-through")));
-                yield return Frames(3);
-                Assert.AreEqual((SeeThroughRule.Mode.Slider, SeeThroughRule.First), (Media.State.Page.SeeThrough.Mode, Media.State.Page.SeeThrough.Value));
-                Assert.Less(Page.Q("md-picture").Q("frame").resolvedStyle.opacity, 0.99f, "the camera shows through the picture");
-                yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("check")));
-                yield return Frames(3);
-                Assert.AreEqual(SeeThroughRule.Mode.Button, Media.State.Page.SeeThrough.Mode);
-                Assert.IsTrue(Media.State.Page.SeeThrough.Selected, "See through stays on");
             }
         }
 
@@ -709,12 +691,6 @@ namespace TileStories.Tests
                         float wait = Media.Settings.item.full_controls_s > 0f ? Media.Settings.item.full_controls_s : MediaKitDefaults.FullControlsS;
                         yield return new WaitForSecondsRealtime(wait + 0.6f);
                         yield return Print("full_hidden");
-                        Media.Close();
-                        AppScreens.Router?.ClosePath();
-                        yield return Open("m_procession", false);
-                        yield return CardTestInput.Tap(Page.panel, Middle(Page.Q<TsIconButton>("see-through")));
-                        yield return Frames(6);
-                        yield return Print("see_through");
                         Media.Close();
                         AppScreens.Router?.ClosePath();
                         yield return Frames(2);

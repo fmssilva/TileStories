@@ -608,10 +608,10 @@ Os números 1.2.x do Editor já são os novos (tab App, AT-270).
 - **Fica:** imagem de bordo a bordo, comandos numa cápsula, barra de itens em baixo.
 - **Comporta-se:** os comandos somem ao fim de 2 s; um toque traz de volta. «See through» vira uma régua no mesmo sítio e começa em 50 % (MD-233).
 - **Peças:** `TsCommandRows`, `TsSlider`.
-- **Código:** `ItemFullRule` (kit, U-KIT-ITEM), `SeeThroughRule`, `ZoomPanRule`
+- **Código:** `ItemFullRule` e `ItemSeeThroughRule` (kit: o esqueleto `TsItemPage` mostra a chave e a régua só a um item Encaixar com sítio, U-WC2-6b; a Media só chama `Item.UseItem(id, imagem)`), o desenho no mundo é do contentor (`SeeThroughView`, _world-container R10), `ZoomPanRule`
 - **Editor:** 1.2.9 › Full screen commands
 - **Dados:** nada novo
-- **Prova:** `unity/md-15-full.jpg` (4 looks: comandos à vista, escondidos, See through a 50 %); `MediaItemPageSceneTests` (`Full_…`, `SeeThrough_…`, `TheMediaMini_XStopsTheSound_AndRemovesTheMini`). See through = a imagem fica translúcida sobre o que está atrás da página (no telemóvel, a câmara). Corrigido em U-MD-FULL-FIX: cápsula de vidro, pontos sempre à vista (fora do recorte ficam na borda), linha «Photo · 1662», sem quadrado. **Decidido 22 Dez:** os pontos ficam sempre à vista, mesmo quando os comandos se escondem. Ícone do botão escolhido no Playful e ponto inteiro na borda: corrigidos em U-KIT-FIX-E.
+- **Prova:** `unity/md-15-full.jpg` (4 looks: comandos à vista, escondidos, See through a 50 %); `MediaItemPageSceneTests` (`Full_…`, `TheMediaMini_XStopsTheSound_AndRemovesTheMini`), `SeeThroughSceneTests` (U-WC2-6b). See through = a peça no seu sítio na parede, translúcida sobre a câmara (ao vivo) ou sobre a foto da parede (parede plana); o fundo do Full vem sempre do mundo (MD-321). Corrigido em U-MD-FULL-FIX: cápsula de vidro, pontos sempre à vista (fora do recorte ficam na borda), linha «Photo · 1662», sem quadrado. **Decidido 22 Dez:** os pontos ficam sempre à vista, mesmo quando os comandos se escondem. Ícone do botão escolhido no Playful e ponto inteiro na borda: corrigidos em U-KIT-FIX-E.
 
 ### Notas
 

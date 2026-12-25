@@ -246,7 +246,7 @@ namespace TileStories.Wall
             return faces?.At((corners[0].x + corners[2].x) / 2 * 100.0);
         }
 
-        private Transform FaceOf(string placeId, WorldItem item) =>
+        internal Transform FaceOf(string placeId, WorldItem item) =>
             item.Fit is WorldMatch m ? FaceAt(item.CornersOf(m)) : Marker(placeId)?.Face;
 
         public Func<Vector3[]> Spot(string placeId, Vector2 sizeM)

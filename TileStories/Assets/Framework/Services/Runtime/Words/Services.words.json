@@ -305,6 +305,20 @@
       "lab": []
     },
     {
+      "key": "item_see_through",
+      "owner": "md:kind_row",
+      "where": "The item page's See through key and its ruler (the piece on its place on the wall, translucent; a tap opens the ruler).",
+      "cells": [{"key": "en", "value": "See through"}, {"key": "pt", "value": "Ver através"}],
+      "lab": []
+    },
+    {
+      "key": "item_see_through_done",
+      "owner": "md:kind_row",
+      "where": "The See through ruler's check that closes it back into the key (screen readers).",
+      "cells": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Feito"}],
+      "lab": []
+    },
+    {
       "key": "item_bar_count",
       "owner": "md:item_bar",
       "where": "The item bar's count of the list the page opened with ({0} = this item, {1} = how many; filtered: only the filter's).",

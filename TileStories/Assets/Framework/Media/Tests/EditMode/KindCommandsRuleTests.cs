@@ -1,12 +1,13 @@
-﻿using System.Linq;
+﻿// KindCommandsRule: each kind's commands in order, ids only.
+// MD-475, 230, 524: the ones that need data appear only with it, with their counts («Parts · 4», «Tour · 2»); a record with nothing gives
+// each kind's minimum. U-WC2-6b: See through left for the item skeleton (a picture's row is empty here).
+using System.Linq;
 using NUnit.Framework;
 using TileStories.Data;
 using TileStories.Media;
 
 namespace TileStories.Editor.Tests
 {
-    // KindCommandsRule (MD-475, 230, 524): each kind's commands in order, ids only; the ones that need data appear only with it, with
-    // their counts («Parts · 4», «Tour · 2»); a record with nothing gives each kind's minimum.
     [Category("Media")]
     public class KindCommandsRuleTests
     {
@@ -15,8 +16,8 @@ namespace TileStories.Editor.Tests
         [Test]
         public void EachKind_ItsCommandsInOrder_TheMinimumWithNothing()
         {
-            Assert.AreEqual("see_through", Ids(new MediaRecord { kind = MediaRecordKinds.Picture }));
-            Assert.AreEqual("see_through", Ids(new MediaRecord { kind = "" }), "an empty kind is a picture");
+            Assert.AreEqual("", Ids(new MediaRecord { kind = MediaRecordKinds.Picture }), "See through is the item skeleton's key (U-WC2-6b)");
+            Assert.AreEqual("", Ids(new MediaRecord { kind = "" }), "an empty kind is a picture");
             Assert.AreEqual("slide_fade", Ids(new MediaRecord { kind = MediaRecordKinds.Picture, then_now = { now = "now.jpg" } }));
             Assert.AreEqual("speed back_10 play forward_10", Ids(new MediaRecord { kind = MediaRecordKinds.Video }));
             Assert.AreEqual("speed back_10 play forward_10", Ids(new MediaRecord { kind = MediaRecordKinds.Audio }), "audio without a transcript");

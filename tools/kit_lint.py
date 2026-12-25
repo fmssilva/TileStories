@@ -45,7 +45,9 @@ Checks (each a section in the output):
   22 item by hand      U-KIT-ITEM (25 Dec): an item page's divider, full view or Back inside done outside the kit (Services/Runtime/Ui): a
                         `new SheetMotion(`, a `.Drag.TakeFrom(`, ItemSplitRule. / ItemFullRule. / FullViewRule, or `BackInside =`; a client page
                         composes TsItemPage (kit.md L5) and hands it data. Demos (Dev/) and tests are not read. Mirrored by
-                        UiKitGuardTests.NoPageReimplementsTheItemSkeleton. Baseline: the card's own sheet drag (its Card round)
+                        UiKitGuardTests.NoPageReimplementsTheItemSkeleton. Baseline: the card's own sheet drag (its Card round).
+                        U-WC2-6b: See through's rule (ItemSeeThroughRule) and the full ground (a glass source's Blurry / Covers) are the
+                        skeleton's too, and a runtime sheet outside the kit styles no ts-item-page selector (its full, See through, ground)
   15 icon by name     U-ICONS-1 (23 Dec): a drawing name (UiIcons) as a string in an icon position (new TsIcon/TsIconButton/
                         TsAnimatedIcon("x"), Icon/Key/Glyph/Function = "x", Animate/AddTool/ShowTag("x"), ActionDef's icon, ItemRef's icon,
                         CardIconKeys.Glyph("x"), UXML icon="x") outside Ui/Components/Icons/: ask the function (TsIcons.Map). A content symbol
@@ -847,11 +849,12 @@ OWNER_RULES = (
               "a helper built by hand: ask the helpers' owner, Helpers.Show(kind, target, owner) (kit.md «Helpers»)",
               ("EdgeIndicatorView", "TsComet", "TsShowFrame", "TsHelperArrow", "TsHelperFigure", "TsMoveArrows")),
     OwnerRule("22 item by hand", "item by hand",
-              r"\bnew\s+SheetMotion\s*\(|(?<=\.)Drag\s*\.\s*TakeFrom\s*\(|\b(?:ItemSplitRule|ItemFullRule|FullViewRule)\b|\bBackInside\s*=(?!=)",
+              r"\bnew\s+SheetMotion\s*\(|(?<=\.)Drag\s*\.\s*TakeFrom\s*\(|\b(?:ItemSplitRule|ItemFullRule|FullViewRule|ItemSeeThroughRule)\b|\bBackInside\s*=(?!=)"
+              r"|\b(?:Blurry|Covers)\s*=(?!=)",
               # the item skeleton owns its divider, full view and Back inside (TsItemPage, TsItemPanel; U-KIT-ITEM)
               (KIT_UI,),
-              "an item page's divider, full view or Back inside by hand: compose TsItemPage and hand it data (kit.md L5)",
-              ("SheetMotion", "TakeFrom", "ItemSplitRule", "ItemFullRule", "FullViewRule", "BackInside")),
+              "an item page's divider, full view, See through, ground or Back inside by hand: compose TsItemPage and hand it data (kit.md L5)",
+              ("SheetMotion", "TakeFrom", "ItemSplitRule", "ItemFullRule", "FullViewRule", "ItemSeeThroughRule", "BackInside", "Blurry", "Covers")),
 )
 
 
@@ -888,6 +891,31 @@ def check_separators(lint, out):
                     out.append(f"{p}:{line}: {sel} draws a separator in the sheet: the line is TsDivider's, keep only its place (margin)",
                                key=f"{p}: {sel} (separator by hand)")
     return n
+
+
+# ---------- 22 (sheets): the item skeleton's selectors (U-WC2-6b) ----------
+ITEM_SELECTOR = re.compile(r"\.ts-item-page\b")
+
+
+def check_item_selectors(lint, out):
+    """A runtime sheet outside the kit that styles the item skeleton (its full view, See through, ground): the look is TsItemPage's."""
+    n = 0
+    for p in lint.project_files((".uss",)):
+        if p.startswith(KIT_UI) or "/Runtime/" not in p or any(x in p for x in ("/Tests/", "/Editor/", "/Generated/")):
+            continue
+        n += 1
+        out_item_selectors(p, lint.read(p), out)
+    return n
+
+
+def out_item_selectors(p, text, out):
+    code = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.S)
+    for m in re.finditer(r"([^{}]+)\{", code):
+        if ITEM_SELECTOR.search(m.group(1)):
+            line = code.count("\n", 0, m.start(1) + len(m.group(1)) - len(m.group(1).lstrip())) + 1
+            sel = m.group(1).strip().split("\n")[-1].strip()
+            out.append(f"{p}:{line}: {sel} styles the item skeleton: its full view, See through and ground are TsItemPage's (kit.md L5)",
+                       key=f"{p}: {sel} (item by hand)")
 
 
 # ---------- 15-16: icons by function (U-ICONS-1) ----------
@@ -1369,6 +1397,7 @@ def main():
     run("18 world order by hand", lambda: check_world_order(lint, out, worlds))
     run("19 world depth by hand", lambda: check_world_depth(lint, out, worlds))
     run("20 order in assets", lambda: check_order_in_assets(lint, out))
+    run("22 item by hand (sheets)", lambda: check_item_selectors(lint, out))
     found = {}
     for key, msg in out:
         found.setdefault(key, msg)

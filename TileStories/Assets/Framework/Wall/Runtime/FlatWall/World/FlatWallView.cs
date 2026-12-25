@@ -1,6 +1,6 @@
-// The flat wall without AR: photo, markers, pan, pinch zoom
+// The flat wall without AR: photo, markers, pan, zoom, a spot framed
 // The camera turns orthographic on the wall's photo; one finger pans, two fingers zoom 1x..FlatWallRule.MaxZoom; the photo seated in the Wall photo row (WorldLayers.Seat)
-// (never when a finger started on screen UI); its lens and LOD distance follow the zoom, so markers keep their screen size.
+// (never when a finger started on screen UI); its lens and LOD distance follow the zoom, so markers keep their screen size; Look frames a spot whole and centred (the pan bounds grow to hold it) and gives the way back (See through).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
@@ -33,6 +33,10 @@ namespace TileStories.Wall
         private Vector2 _dragStart, _lastPointer;
 
         public Rect Extent { get; private set; }
+
+        private Rect? _looked;
+
+        public Rect Bounds => _looked is Rect r ? FlatWallRule.Union(Extent, r) : Extent;
         public float Fit { get; private set; }
         public float Zoom { get; private set; } = 1f;
         public Vector2 Centre { get; private set; }
@@ -125,7 +129,7 @@ namespace TileStories.Wall
 
         private void Place()
         {
-            Centre = FlatWallRule.Clamp(Centre, _camera.orthographicSize, _camera.aspect, Extent);
+            Centre = FlatWallRule.Clamp(Centre, _camera.orthographicSize, _camera.aspect, Bounds);
             _camera.transform.position = _root.TransformPoint(new Vector3(Centre.x, Centre.y, _zNear - ViewDistanceM));
             _camera.transform.rotation = _root.rotation;
         }
@@ -141,6 +145,34 @@ namespace TileStories.Wall
         {
             Zoom = Mathf.Clamp(zoom, 1f, FlatWallRule.MaxZoom);
             Frame();
+        }
+
+        public System.Action Look(IReadOnlyList<Vector3> worldCorners)
+        {
+            if (_camera == null || worldCorners == null || worldCorners.Count < 4) return () => { };
+            float zoom = Zoom;
+            var centre = Centre;
+            var lo = new Vector2(float.MaxValue, float.MaxValue);
+            var hi = new Vector2(float.MinValue, float.MinValue);
+            foreach (var w in worldCorners)
+            {
+                var p = (Vector2)_root.InverseTransformPoint(w);
+                lo = Vector2.Min(lo, p);
+                hi = Vector2.Max(hi, p);
+            }
+            var spot = Rect.MinMaxRect(lo.x, lo.y, hi.x, hi.y);
+            var looked = _looked;
+            float half = FlatWallRule.Fit(Extent, _camera.aspect) / FlatWallRule.ZoomFor(spot, FlatWallRule.Fit(Extent, _camera.aspect), _camera.aspect);
+            _looked = FlatWallRule.Around(spot.center, half * _camera.aspect, half);
+            Centre = spot.center;
+            ZoomTo(FlatWallRule.ZoomFor(spot, FlatWallRule.Fit(Extent, _camera.aspect), _camera.aspect));
+            return () =>
+            {
+                if (_camera == null) return;
+                _looked = looked;
+                Centre = centre;
+                ZoomTo(zoom);
+            };
         }
 
         private void Frame()

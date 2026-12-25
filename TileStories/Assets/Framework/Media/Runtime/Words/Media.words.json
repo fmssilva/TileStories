@@ -102,20 +102,6 @@
       "lab": []
     },
     {
-      "key": "md_see_through",
-      "owner": "md:kind_row",
-      "where": "The picture's See through (the camera through the picture; a tap opens its ruler).",
-      "cells": [{"key": "en", "value": "See through"}, {"key": "pt", "value": "Ver através"}],
-      "lab": []
-    },
-    {
-      "key": "md_see_through_done",
-      "owner": "md:kind_row",
-      "where": "The ruler's check that closes it back into the button (screen readers).",
-      "cells": [{"key": "en", "value": "Done"}, {"key": "pt", "value": "Feito"}],
-      "lab": []
-    },
-    {
       "key": "md_slide",
       "owner": "md:kind_row",
       "where": "Then and now: the handle slides between the two pictures.",

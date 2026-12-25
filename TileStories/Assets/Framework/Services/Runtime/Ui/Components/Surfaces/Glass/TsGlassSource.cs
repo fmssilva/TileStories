@@ -1,4 +1,6 @@
-﻿// The world behind the glass (AT-263): shows a picture in place and keeps one blurred copy per blur token for the level-1 faces over it.
+﻿// The world behind the glass: a picture, its blurred copies.
+// Shows a picture in place and keeps one blurred copy per blur token for the level-1 faces over it;
+// Blurry shows the copy blurred by BlurToken itself, Covers fits the picture to cover the box (the item page's full ground on the flat wall, MD-321; U-WC2-6b).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -64,6 +66,20 @@ namespace TileStories.Services
 
         public bool Hidden { get => ClassListContains(Block + "--hidden"); set => EnableInClassList(Block + "--hidden", value); }
 
+        public bool Blurry { get; set; }
+
+        public bool Covers { get; set; }
+
+        public string BlurToken { get; set; } = SurfaceRule.GlassBlur;
+
+        public static Vector4 Cover(float boxW, float boxH, float pictureW, float pictureH)
+        {
+            if (boxW <= 0f || boxH <= 0f || pictureW <= 0f || pictureH <= 0f) return new Vector4(1f, 1f, 0f, 0f);
+            float box = boxW / boxH, picture = pictureW / pictureH;
+            float sx = picture > box ? box / picture : 1f, sy = picture > box ? 1f : picture / box;
+            return new Vector4(sx, sy, (1f - sx) / 2f, (1f - sy) / 2f);
+        }
+
         public bool HasWorld => _world != null;
 
         public void Clear()
@@ -125,15 +141,16 @@ namespace TileStories.Services
             if (w < 2 || h < 2) return;
             _material ??= new Material(Resources.Load<Shader>(ShaderPath) ?? throw new InvalidOperationException("no glass shader at Resources/" + ShaderPath));
             _sharp = Sized(_sharp, w, h);
-            _material.SetVector(PlaceId, _place);
+            _material.SetVector(PlaceId, Covers ? Cover(layout.width, layout.height, _world.width, _world.height) : _place);
             _material.SetVector(GradeId, _grade);
             Graphics.Blit(_world, _sharp, _material, CopyPass);
             style.backgroundImage = Background.FromRenderTexture(_sharp);
             theme.TryNumber(SurfaceRule.Saturate, out float saturate);
             int passes = 1;
-            if (theme.TryPixels(SurfaceRule.GlassBlur, out float sigma) && sigma > 0f) passes += Blur(SurfaceRule.GlassBlur, GlassBlurRule.Plan(sigma, ppp), saturate <= 0f ? 1f : saturate);
-            else if (_blurred.Remove(SurfaceRule.GlassBlur, out var none)) Free(none);
+            if ((theme.TryPixels(BlurToken, out float sigma) || theme.TryNumber(BlurToken, out sigma)) && sigma > 0f) passes += Blur(BlurToken, GlassBlurRule.Plan(sigma, ppp), saturate <= 0f ? 1f : saturate);
+            else if (_blurred.Remove(BlurToken, out var none)) Free(none);
             Retire();
+            if (Blurry && _blurred.TryGetValue(BlurToken, out var soft)) style.backgroundImage = Background.FromRenderTexture(soft);
             ReadGround();
             PassesLastBlur = passes;
             BlurCount++;

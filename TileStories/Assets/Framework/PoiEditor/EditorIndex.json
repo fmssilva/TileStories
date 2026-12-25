@@ -8450,7 +8450,7 @@
          "status": "decided",
          "part": "ap:world",
          "source": "WorldStackRule",
-         "help": "What draws over what, front to back, one line a layer with what hides it, what it does when the wall is lost and who gives way: screen (dev overlays, system notices, pages, screen UI, the world's screen layer) always over the world; bands where depth ties or lies (piece controls, 3D helpers, the wall panel, the held piece, lines, the ghost, the wall photo); the surface flush on the wall in a fixed inner order; the rest by its real distance from the wall (floating pieces, a snapped piece as the wall's skin at 5.5 cm, markers with their leader lines); opaque 3D by the depth buffer. Reserved layers (surface, opaque 3D) have no client yet: the ▶ shows a placeholder for each. One door in code, WorldLayers.Seat over WorldStackRule; a client never sets an order (WorldStackGuardTests, the census WorldLayerCensusTests). The numbers you change live in their own rows: Classes › Marker and Classes › Wall panel › In front of the wall, At once › In front by.",
+         "help": "What draws over what, front to back, one line a layer with what hides it, what it does when the wall is lost and who gives way: screen (dev overlays, system notices, pages, screen UI, the world's screen layer) always over the world; bands where depth ties or lies (piece controls, 3D helpers, the wall panel, the held piece, lines, the ghost, the wall photo); the surface flush on the wall in a fixed inner order; the rest by its real distance from the wall (floating pieces, a snapped piece as the wall's skin at 5.5 cm, markers with their leader lines); opaque 3D by the depth buffer. The surface layer's first client is See through (its own row); opaque 3D has none yet: the ▶ shows a placeholder for each reserved layer. One door in code, WorldLayers.Seat over WorldStackRule; a client never sets an order (WorldStackGuardTests, the census WorldLayerCensusTests). The numbers you change live in their own rows: Classes › Marker and Classes › Wall panel › In front of the wall, At once › In front by.",
          "block": "M3",
          "mark": "changed (round U-WORLD-LAYERS-1)"
         },
@@ -9062,6 +9062,27 @@
          "help": "The share of the screen a piece should fill when the visitor stands at its best spot: the app works out that distance from the piece's size and the camera's field of view (the larger of its width and height, so the piece fits whole), and snaps it to the wall's safe standing spots (3.1.3). A piece's own Best seen from (5.1) wins. Empty: 50 %.",
          "block": "U-WC2-5",
          "mark": "new (U-WC2-5)"
+        },
+        {
+         "id": "app.design-system.in-the-world.see-through",
+         "name": "See through",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "SeeThroughRule",
+         "help": "Read only: a picture, then and now or an animation that has a spot (w:) on its place shows a See through key on its item page; the key opens a ruler at the first value (--ts-cmp-see-through, 50 %; the App tab's token) and the piece is drawn on its spot, over the camera live or framed on the flat wall's photo, through to the wall by the ruler's amount; the page clears to the ruler and Done, and back leaves See through before the full view. Video, audio, 3D, 360 and a piece without a spot have no key. It is the world's surface layer, flush on the wall (World layers). The play button opens it on the running wall over the nearest place, one a press: the first value, 20 %, 80 %, closed (Play first).",
+         "block": "U-WC2-6b",
+         "mark": "new (U-WC2-6b)"
+        },
+        {
+         "id": "app.design-system.in-the-world.full-background",
+         "name": "Full background",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "help": "Read only: what a full item page stands on, always from the world: live, the camera with the wall's marks inert while it is open; on the flat wall, the picture behind, blurred like the glass. No page sets its own.",
+         "block": "U-WC2-6b",
+         "mark": "new (U-WC2-6b)"
         },
         {
          "id": "app.design-system.in-the-world.standing-shows",
@@ -27285,9 +27306,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1142,
+  "rows": 1144,
   "rowsAddedFromLog": 96,
-  "decided": 1041,
+  "decided": 1043,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,

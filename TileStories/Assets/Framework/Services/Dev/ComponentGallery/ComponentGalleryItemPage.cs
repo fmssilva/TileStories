@@ -1,6 +1,6 @@
 // The App tab's Item page demo (1.2.6): the item skeleton with data.
 // U-KIT-ITEM. One moment per print (Moment): at rest, dragged, the magnets, hidden with ⌃, full with its commands and after their seconds,
-// Animate playing its first, a point revealed, the item laid in the world. Only data is handed; every look is the kit's.
+// Animate playing its first, a point revealed, the item laid in the world; full stands on the picture, fitted and blurred (no world: U-WC2-6b). Only data, the look is the kit's.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -102,6 +102,7 @@ namespace TileStories.DevTools
                     return new Laid(e);
                 };
 
+            item.UseItem("demo/item", picture);
             if (Moment == Animate) item.PlayFirst(true, true);
             else if (Moment == Points) item.RevealPoint(1);
             else if (Moment == World) item.SetPlace(PagePlace.World);

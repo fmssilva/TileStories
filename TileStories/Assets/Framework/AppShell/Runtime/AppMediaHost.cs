@@ -1,6 +1,6 @@
 // Media's composition at boot and its two pages on the app's path.
 // The item page (MediaPageMount) and the card's gallery (MediaGalleryMount), PathPages of owner "media": the item grows from its tile,
-// a Media line handed back is MediaService.Return (paused), one left off the path closes Media; MD-677: the card's gallery has no line; on the wall its dock is the layer's Dock row.
+// a Media line handed back is MediaService.Return (paused), one left off the path closes Media; MD-677: the card's gallery has no line; on the wall its dock is the layer's Dock row; the layer reads its records by id (See through).
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -27,11 +27,13 @@ namespace TileStories.AppShell
         {
             if (session == null || router == null || pages == null) return null;
             var media = MediaService.Of(session);
+            var layer = WorldLayer.Of(session);
+            if (layer != null) layer.Records = id => media?.Set?.Items.FirstOrDefault(r => r?.id == id) ?? media?.Records.FirstOrDefault(r => r?.id == id);
             var page = new MediaPageMount(media, router, pages, card, () => WallTimeHost.Of(session)?.State?.Rule,
                 () => session.Config?.card_settings?.media_resources_path ?? "", hideUnder);
-            if (card == null) return page;
-            return new Both(page, new MediaGalleryMount(media, card, () => WallTimeHost.Of(session)?.State?.Rule,
-                () => WallTimeHost.Of(session)?.State, () => WallTimeHost.Of(session)?.Sweeper, () => router.View == RouterRule.Main, router, WorldLayer.Of(session)));
+            IDisposable mounts = card == null ? page : new Both(page, new MediaGalleryMount(media, card, () => WallTimeHost.Of(session)?.State?.Rule,
+                () => WallTimeHost.Of(session)?.State, () => WallTimeHost.Of(session)?.Sweeper, () => router.View == RouterRule.Main, router, layer));
+            return new Both(mounts, new Unlink(() => { if (layer != null) layer.Records = null; }));
         }
 
         public const string Owner = "media";
@@ -51,6 +53,19 @@ namespace TileStories.AppShell
         {
             var way = media.Origin?.Way ?? MediaOrigin.Kind.None;
             return media.Levels.Count >= 1 && media.Levels[0] == MediaDepthRule.Gallery && (way == MediaOrigin.Kind.CardBar || way == MediaOrigin.Kind.SeeAll);
+        }
+
+        private sealed class Unlink : IDisposable
+        {
+            private Action _undo;
+
+            public Unlink(Action undo) => _undo = undo;
+
+            public void Dispose()
+            {
+                _undo?.Invoke();
+                _undo = null;
+            }
         }
 
         private sealed class Both : IDisposable

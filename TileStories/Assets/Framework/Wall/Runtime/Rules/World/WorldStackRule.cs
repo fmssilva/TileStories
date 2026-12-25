@@ -145,7 +145,7 @@ namespace TileStories.Wall
             new WorldLayerRow(WorldLayerId.Markers, "Markers, clusters, labels", LayerBy.Depth, "by distance from the wall; a leader line just under its marker", "MarkerView, MarkerClusterView, MarkerLeaderLine",
                 "Classes › Marker › In front of the wall", WallRegistrations.Labels + " (labels)", "fade", "steps 2-3"),
             new WorldLayerRow(WorldLayerId.Lines, "Lines", LayerBy.Band, "always behind the marks", "WorldLineView", lostWall: "fade", givesWay: "off the ladder"),
-            new WorldLayerRow(WorldLayerId.Surface, "Surface (flush on the wall)", LayerBy.Surface, "a fixed inner order: map, then and now, time of day, repaint, patch, flat animation, highlight, See through", "Wall Life repaint and flat animation, the wall highlight (to come)",
+            new WorldLayerRow(WorldLayerId.Surface, "Surface (flush on the wall)", LayerBy.Surface, "a fixed inner order: map, then and now, time of day, repaint, patch, flat animation, highlight, See through", "SeeThroughView (PictureQuadContent); Wall Life repaint and flat animation, the wall highlight (to come)",
                 setting: WallRegistrations.TileLife, lostWall: "fade", givesWay: "off the ladder", reserved: true),
             new WorldLayerRow(WorldLayerId.Ghost, "Ghost (behind the wall)", LayerBy.Band, "in its piece's own mesh, under the front part", "PictureQuadContent"),
             new WorldLayerRow(WorldLayerId.WallPhoto, "Wall photo (flat wall)", LayerBy.Band, "at the back", "FlatWallView", setting: WallRegistrations.Photo),
