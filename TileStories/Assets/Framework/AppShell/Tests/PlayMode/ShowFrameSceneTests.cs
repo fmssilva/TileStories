@@ -1,5 +1,6 @@
-// The show frame on the real LivingRoom scene (U-DC15; DC-173, DC-174, DC-196, DC-199): the App tab's camera corners on a picture's
-// detail, the guide's zoom on a small one, its soft close, and a visitor's pinch taking it over.
+// The show frame on LivingRoom: corners, zoom, entry run, wall mesh.
+// U-DC15, DC-173/174/196/199: a big detail gets corners 28 % of the shorter side; a small one zooms by one factor with a soft close after 1.2 s; a pinch takes it over.
+// H13: a new frame flies in, runs one light, then breathes over a .14 glow, nothing dimmed; Reduce motion holds it still; on the wall the same rule draws one line mesh.
 using System.Collections;
 using System.IO;
 using System.Collections.Generic;
@@ -18,11 +19,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // - a big detail (over a third of the picture): the corners on it, no zoom; each corner 28 % of the shorter side within 12-26 pt
-    // - a small detail, square / tall / wide: the picture zooms by one factor min(0.8W/w, 0.8H/h, 4); the corners keep the detail's
-    //   shape and stay inside the picture; the soft ✕ comes after 1.2 s, never before; a tap on it takes the zoom back, the corners stay
-    // - a visitor's pinch (Ctrl + wheel, the desktop pinch) during the guide's zoom: the guide's zoom ends (no going back by itself) and
-    //   the corners stay on the detail where the visitor sees it
     [Category("AppShell")]
     public class ShowFrameSceneTests : SearchSceneFixture
     {
@@ -36,6 +32,9 @@ namespace TileStories.Tests
         {
             _tour?.Voice?.Stop();
             Card?.ShowMark.Clear();
+            HelpersWorldDemo.Clear();
+            HelpersWorldDemo.Pin = null;
+            Motion(ServicesSettings.MotionPhone);
             Look("premium", "light");
             SelectionEventBus.Clear();
             yield return null;
@@ -53,7 +52,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.IsOpen && Card.ShownPoiId == Painting, "precondition: the painting's card is open");
         }
 
-        // Show a detail of the picture (natural 0-1) and wait until its corners are drawn and the card stands still
         private IEnumerator ShowDetail(Rect natural)
         {
             Assert.IsTrue(Card.ShowBlock(Painting, Picture, CardShowMark.Mark.Detail(0, natural)), "the show runs");
@@ -71,7 +69,6 @@ namespace TileStories.Tests
         private VisualElement Frame => Card.ShowMark.On;
         private Vector2 FrameSize => new(Frame.layout.width, Frame.layout.height);
 
-        // The detail in the frame's space at 1x (scale-and-crop)
         private Rect DetailPx(Rect natural)
         {
             var texture = Frame.Q(className: "card-image__picture").resolvedStyle.backgroundImage.texture;
@@ -79,7 +76,6 @@ namespace TileStories.Tests
             return new Rect(at.x * FrameSize.x, at.y * FrameSize.y, at.width * FrameSize.x, at.height * FrameSize.y);
         }
 
-        // The detail where it shows now (the guide's zoom as it stands)
         private Rect DetailNow(Rect natural)
         {
             var d = DetailPx(natural);
@@ -164,7 +160,88 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.IsOpen);
         }
 
-        // ---- the visual walk (prints only; behaviour is the tests above) ----
+        private static void Motion(string pick) => AppProfileHost.Service?.Set(ProfileService.Motion, pick, ProfileService.SettingsSource);
+
+        [UnityTest]
+        public IEnumerator ANewFrame_FliesIn_RunsItsLightOnce_ThenOnlyTheCornersBreathe_NothingDimmed()
+        {
+            yield return Open();
+            Assert.IsTrue(Card.ShowBlock(Painting, Picture, CardShowMark.Mark.Detail(0, new Rect(0.1f, 0.15f, 0.6f, 0.6f))), "the show runs");
+            for (int i = 0; i < 240 && Card.ShowMark.Frame?.Target == null; i++) yield return null;
+            var frame = Card.ShowMark.Frame;
+            Assert.IsFalse(frame.Still, "precondition: full motion");
+            var first = frame.Phase;
+            Assert.Greater(first.Scale, 1.0001f, "it flies in from larger");
+            Assert.Less(first.Alpha, 1f, "and fades in");
+            Assert.IsFalse(first.Running);
+            bool ran = false;
+            float breathLow = 1f;
+            float end = Time.realtimeSinceStartup + ShowFrameRule.FlyS + ShowFrameRule.RunS + ShowFrameRule.BreathS + 0.3f;
+            while (Time.realtimeSinceStartup < end)
+            {
+                var p = frame.Phase;
+                if (p.Running) { ran = true; Assert.AreEqual(1f, p.Scale, 1e-4f, "the light runs once the corners clicked"); }
+                if (frame.Age > ShowFrameRule.FlyS + ShowFrameRule.RunS) { Assert.IsFalse(p.Running, "the light runs once"); breathLow = Mathf.Min(breathLow, p.Breath); }
+                yield return null;
+            }
+            Assert.IsTrue(ran, "one white light ran round the frame");
+            Assert.Greater(frame.RunInk.a, 0.8f, "its light resolves in this look (white, never clear)");
+            Assert.Greater(Mathf.Min(frame.RunInk.r, Mathf.Min(frame.RunInk.g, frame.RunInk.b)), 0.85f, "and is white");
+            Assert.Less(breathLow, 0.8f, "then the corners breathe");
+            Assert.AreEqual(ShowFrameRule.BreathLow, breathLow, 0.08f, "down to the token's low");
+            Assert.AreEqual(ShowFrameRule.Glow, frame.GlowAlpha, 1e-4f, "over the faint gold glow (.14)");
+            Assert.AreEqual(0.14f, ShowFrameRule.Glow, 1e-4f, "the decided glow");
+            Assert.AreEqual(0f, frame.resolvedStyle.backgroundColor.a, "nothing dimmed: the frame paints no surface");
+            Assert.AreEqual(1, frame.parent.Query<TsShowFrame>().ToList().Count, "one frame, no veil beside it");
+            Assert.AreEqual(1f, frame.parent.resolvedStyle.opacity, "the picture keeps its light");
+        }
+
+        [UnityTest]
+        public IEnumerator UnderReduceMotion_TheCornersStandStill_NoRun()
+        {
+            yield return Open();
+            Motion(ServicesSettings.MotionReduced);
+            yield return null;
+            yield return null;
+            yield return ShowDetail(new Rect(0.1f, 0.15f, 0.6f, 0.6f));
+            var frame = Card.ShowMark.Frame;
+            Assert.IsTrue(frame.Still, "Reduce motion: the motion door holds the cue");
+            float end = Time.realtimeSinceStartup + ShowFrameRule.FlyS + ShowFrameRule.RunS + 0.4f;
+            while (Time.realtimeSinceStartup < end)
+            {
+                var p = frame.Phase;
+                Assert.AreEqual((1f, 1f, false, 1f), (p.Scale, p.Alpha, p.Running, p.Breath), "still corners: no fly-in, no run, no breath");
+                yield return null;
+            }
+            Assert.AreEqual(ShowFrameRule.Glow, frame.GlowAlpha, 1e-4f, "the glow stays, still");
+        }
+
+        [UnityTest]
+        public IEnumerator OnTheWall_TheSameRule_DrivesOneLineMesh_FlushOnTheSurface_StillUnderReduce()
+        {
+            yield return Open();
+            Card.Sheet.SetStop(SheetStopRule.Stop.Peek);
+            yield return CardTestInput.UntilSettled(Sheet);
+            var h = HelpersWorldDemo.Highlight(Session);
+            Assert.IsNotNull(h, "precondition: a place framed on the wall");
+            yield return null;
+            var wall = h.Body3D<WallHighlightView>();
+            Assert.IsNotNull(wall, "the wall's highlight is the show frame's line mesh");
+            Assert.AreEqual(1, Helpers.Of(HelpersWorldDemo.Owner).Count(), "one owner, one helper");
+            var r = (MeshRenderer)h.Body.Seen;
+            Assert.AreEqual(WorldStackRule.Order(WorldLayerId.Surface, 0f, (int)WallSurfaceStep.Highlight), r.sortingOrder, "seated flush on the wall's Surface, its highlight step");
+            Assert.AreEqual(1, h.Body.Body.GetComponentsInChildren<MeshRenderer>(true).Length, "one mesh");
+            Assert.AreEqual(ShowFrameRule.CornerLength(wall.SizePt.x, wall.SizePt.y), wall.CornerPt, 1e-3f, "the corners by the screen's rule, in points");
+            bool ran = false;
+            float end = Time.realtimeSinceStartup + ShowFrameRule.FlyS + ShowFrameRule.RunS + 0.3f;
+            while (Time.realtimeSinceStartup < end) { ran |= wall.Phase.Running; yield return null; }
+            Assert.IsTrue(ran, "the light ran on the wall too");
+            Motion(ServicesSettings.MotionReduced);
+            yield return null;
+            yield return null;
+            Assert.AreEqual((1f, false, 1f), (wall.Phase.Scale, wall.Phase.Running, wall.Phase.Breath), "Reduce motion: still corners on the wall");
+        }
+
 
         private static string Look(string style, string mode)
         {
@@ -188,8 +265,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        // LY2 screens 7 (the block's gold bar), 8 (the corners on a detail) and 9 (the zoom on a small one), with the guide's Mini
-        // («Showing you»), per look and format
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_Bar_Corners_Zoom_FourLooks_ThreeFormats(
             [Values("premium", "playful")] string style, [Values("light", "dark")] string mode)

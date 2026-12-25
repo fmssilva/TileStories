@@ -397,27 +397,31 @@
     /* U-CL K9b (AT-198): was DemoHandRule's RingSize */
     --ts-demo-hand-ring: 40px;
     /* U-CL K9b (AT-198): was ShowFrameRule's CornerMin */
-    --ts-show-frame-corner-min: 12px;
+    --ts-cmp-show-frame-corner-min: 12px;
     /* U-CL K9b (AT-198): was ShowFrameRule's CornerMax */
-    --ts-show-frame-corner-max: 26px;
+    --ts-cmp-show-frame-corner-max: 26px;
     /* U-CL K9b (AT-198): was ShowFrameRule's Stroke */
-    --ts-show-frame-stroke: 3px;
+    --ts-cmp-show-frame-stroke: 3px;
     /* U-WC2-2: TsShowFrame target look, the dashed outline's dash */
     --ts-line-frame-dash: 8px;
     /* U-WC2-2: TsShowFrame target look, the dashed outline's gap */
     --ts-line-frame-gap: 6px;
     /* U-CL K9b (AT-198): was ShowFrameRule's Under */
-    --ts-show-frame-under: 1px;
+    --ts-cmp-show-frame-under: 1px;
     /* U-CL K9b (AT-198): was ShowFrameRule's PointSize */
-    --ts-show-frame-point: 44px;
+    --ts-cmp-show-frame-point: 44px;
+    /* U-KIT-HELPERS-4 (H13): the frame's faint gold glow, its width */
+    --ts-cmp-show-frame-glow-width: 7px;
+    /* U-KIT-HELPERS-4 (H13): the white light that runs the frame's edge once, its length */
+    --ts-cmp-show-frame-run: 28px;
     /* U-CL K9b (AT-198): was ShowFrameRule's CloseDrawn */
-    --ts-show-frame-close: 32px;
+    --ts-cmp-show-frame-close: 32px;
     /* U-CL K9b (AT-198): was ShowFrameRule's BarWidth */
-    --ts-show-bar-width: 4px;
+    --ts-cmp-show-bar-width: 4px;
     /* U-CL K9b (AT-198): was ShowFrameRule's BarGap */
-    --ts-show-bar-gap: 10px;
+    --ts-cmp-show-bar-gap: 10px;
     /* U-CL K9b (AT-198): was ShowFrameRule's BarInset */
-    --ts-show-bar-inset: 4px;
+    --ts-cmp-show-bar-inset: 4px;
     /* U-CL K9b (AT-198): was TsDemoHand's trail line width */
     --ts-demo-hand-trail-width: 6px;
     /* U-CL K9b (AT-198): was TsDemoHand's ripple line width */
@@ -915,9 +919,15 @@
     /* U-CL K9b (AT-198): was DemoHandRule's EdgeShare */
     --ts-demo-hand-edge-share: 1.3;
     /* U-CL K9b (AT-198): was ShowFrameRule's CornerShare */
-    --ts-show-frame-corner-share: 0.28;
+    --ts-cmp-show-frame-corner-share: 0.28;
+    /* U-KIT-HELPERS-4 (H13): the corners fly in from this scale */
+    --ts-cmp-show-frame-fly-from: 1.3;
+    /* U-KIT-HELPERS-4 (H13): the corners' breath, its low alpha */
+    --ts-cmp-show-frame-breath-low: 0.55;
+    /* U-KIT-HELPERS-4 (H13): the faint gold glow under the corners, its alpha */
+    --ts-cmp-show-frame-glow: 0.14;
     /* U-CL K9b (AT-198): was ShowFrameRule's BarBreathLow */
-    --ts-show-bar-breath-low: 0.78;
+    --ts-cmp-show-bar-breath-low: 0.78;
     /* U-CL K9b (AT-198): was TsHalo's SparkEdgeAlpha */
     --ts-halo-spark-edge-alpha: 0;
     /* U-CL K9b (AT-198): was TsHalo's ThinShare */
@@ -1230,6 +1240,12 @@
     --ts-duration-demo-hand-drag: 3s;
     /* U-CL K9b (AT-198): was ShowFrameRule's ZoomS */
     --ts-duration-show-frame-zoom: 0.6s;
+    /* U-KIT-HELPERS-4 (H13): the corners fly in and click */
+    --ts-duration-show-frame-fly: 0.48s;
+    /* U-KIT-HELPERS-4 (H13): the one white light round the edge */
+    --ts-duration-show-frame-run: 0.96s;
+    /* U-KIT-HELPERS-4 (H13): then the corners breathe, one breath */
+    --ts-duration-show-frame-breath: 1.8s;
     /* U-CL K9b (AT-198): was ShowFrameRule's BackS */
     --ts-duration-show-frame-back: 0.4s;
     /* U-CL K9b (AT-198): was ShowFrameRule's CloseAfterS */
@@ -1927,17 +1943,19 @@
     --ts-demo-hand-pill-h: 26px;
     --ts-demo-hand-pill-bob: 4px;
     --ts-demo-hand-ring: 40px;
-    --ts-show-frame-corner-min: 12px;
-    --ts-show-frame-corner-max: 26px;
-    --ts-show-frame-stroke: 3px;
+    --ts-cmp-show-frame-corner-min: 12px;
+    --ts-cmp-show-frame-corner-max: 26px;
+    --ts-cmp-show-frame-stroke: 3px;
     --ts-line-frame-dash: 8px;
     --ts-line-frame-gap: 6px;
-    --ts-show-frame-under: 1px;
-    --ts-show-frame-point: 44px;
-    --ts-show-frame-close: 32px;
-    --ts-show-bar-width: 4px;
-    --ts-show-bar-gap: 10px;
-    --ts-show-bar-inset: 4px;
+    --ts-cmp-show-frame-under: 1px;
+    --ts-cmp-show-frame-point: 44px;
+    --ts-cmp-show-frame-glow-width: 7px;
+    --ts-cmp-show-frame-run: 28px;
+    --ts-cmp-show-frame-close: 32px;
+    --ts-cmp-show-bar-width: 4px;
+    --ts-cmp-show-bar-gap: 10px;
+    --ts-cmp-show-bar-inset: 4px;
     --ts-demo-hand-trail-width: 6px;
     --ts-demo-hand-ripple-line: 2px;
     --ts-demo-hand-pill-line: 2.2px;
@@ -2192,8 +2210,11 @@
     --ts-demo-hand-trail-share: 0.8;
     --ts-demo-hand-ripple-edge-share: 0.6;
     --ts-demo-hand-edge-share: 1.3;
-    --ts-show-frame-corner-share: 0.28;
-    --ts-show-bar-breath-low: 0.78;
+    --ts-cmp-show-frame-corner-share: 0.28;
+    --ts-cmp-show-frame-fly-from: 1.3;
+    --ts-cmp-show-frame-breath-low: 0.55;
+    --ts-cmp-show-frame-glow: 0.14;
+    --ts-cmp-show-bar-breath-low: 0.78;
     --ts-halo-spark-edge-alpha: 0;
     --ts-halo-thin-share: 0.5;
     --ts-live-speak-width-max: 2;
@@ -2359,6 +2380,9 @@
     --ts-duration-demo-hand-pill-bob: 0.5s;
     --ts-duration-demo-hand-drag: 3s;
     --ts-duration-show-frame-zoom: 0.6s;
+    --ts-duration-show-frame-fly: 0.48s;
+    --ts-duration-show-frame-run: 0.96s;
+    --ts-duration-show-frame-breath: 1.8s;
     --ts-duration-show-frame-back: 0.4s;
     --ts-duration-show-frame-close-after: 1.2s;
     --ts-duration-show-frame-hold: 3s;

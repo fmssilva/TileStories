@@ -346,7 +346,15 @@ namespace TileStories.Editor.Tests
             yield return Open("glass");
             var rows = EditorIndex.Shared.Find(HelperRows.Node).Node.RowsOf(HelperRows.Part).Select(r => r.Id).ToList();
             CollectionAssert.AreEqual(new[] { HelperRows.RunLengthRow, HelperRows.EdgeLightRow, HelperRows.PageRow, HelperRows.PointerRow, HelperRows.FigureRow,
-                HelperRows.FigureSizeRow, HelperRows.MoveRow }, rows, "run length, edge light, the page, then the 3D helpers, the figure's size beside it");
+                HelperRows.FigureSizeRow, HelperRows.MoveRow, HelperRows.WallHighlightRow }, rows, "run length, edge light, the page, then the 3D helpers, the figure's size beside it, the wall highlight");
+            var wall = EditorIndex.Shared.AllNodes().SelectMany(n => n.Rows).First(r => r.Id == HelperRows.WallHighlightRow);
+            Assert.AreEqual(("passive", 0), (wall.Kind, wall.Options.Count), "1.2.5 › Wall highlight: read only, no forms to pick");
+            Assert.AreEqual(("passive", HelperRows.WallHighlightLine()), _drawn.Where(x => x.Id == HelperRows.WallHighlightRow).Select(x => (x.Family, x.Value)).Single(), "drawn as its read-only line");
+            StringAssert.Contains("nothing dimmed", HelperRows.WallHighlightLine());
+            var frame = EditorIndex.Shared.AllNodes().SelectMany(n => n.Rows).First(r => r.Id == "app.design-system.ui-components.show-frame");
+            Assert.AreEqual("passive", frame.Kind, "1.2.7 › Show frame stays read only");
+            StringAssert.Contains("nothing dims", frame.Help, "its help says the frame dims nothing");
+            StringAssert.Contains("flies in from", DesignRows.ShowFrameLine(), "its line tells the entry run");
             Assert.AreEqual(("number", "2"), _drawn.Where(x => x.Id == HelperRows.RunLengthRow).Select(x => (x.Family, x.Value)).Single(), "a slider, default 2");
             Assert.AreEqual(("choice", "ellipse"), _drawn.Where(x => x.Id == HelperRows.EdgeLightRow).Select(x => (x.Family, x.Value)).Single(), "a pick, default ellipse");
             Assert.AreEqual(("choice", "m"), _drawn.Where(x => x.Id == HelperRows.FigureSizeRow).Select(x => (x.Family, x.Value)).Single(), "a pick, default m");

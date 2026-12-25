@@ -7683,6 +7683,17 @@
          "mark": "new (round U-KIT-HELPERS-2)",
          "help": "Each press shows the selected piece's move arrows from the next view (head-on, then 45 degrees to the side): six 3D arrows, the same arrow as the visitor figure's, left and right and up and down against the piece's edges, front and back from its centre; front vivid blue, back a ghost blue; an axis that points at the camera turns about 15 degrees to the diagonal so it stays readable. Needs Play mode.",
          "unity": "TsMoveArrows by Helpers.Show(Move) (Services/Ui), PieceGizmoView (Wall/Runtime), WorldStatesDemo.Handling (Wall/Dev)"
+        },
+        {
+         "id": "app.design-system.helpers.wall-highlight",
+         "name": "Wall highlight",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:helpers",
+         "block": "U-KIT-HELPERS-4",
+         "mark": "new (round U-KIT-HELPERS-4)",
+         "help": "Read only: a region on the wall is shown by the App tab's one frame (1.2.7 Show frame), drawn flush on the wall: the gold corners with their dark line over a faint gold glow fly in and click, one white light runs round the edge once, then the corners breathe. No forms to pick, and nothing dims the wall around it; Reduce motion shows the corners still.",
+         "unity": "WallHighlightView by Helpers.Show(Highlight) with a world parent (Services/Ui/Components/Helpers): one line mesh on the wall's Surface, ShowFrameRule; HelpersWorldDemo.Highlight (Wall/Dev)"
         }
        ]
       },
@@ -8184,8 +8195,9 @@
          "status": "decided",
          "part": "ap:motion",
          "mark": "new (round U-DC15)",
-         "help": "Read only: the camera corners that show a detail: four gold corners with a dark line, 28 % of the shorter side (12-26 pt), 44 pt on a point; a small detail zooms in by one factor (at most 4x); a soft close after 1.2 s. Used by the card, the 3D model and the wall. How the guide uses it: 7.2 Focus.",
-         "unity": "ShowFrameRule (Services/Ui/Components/Show); TsShowFrame comes with the skin"
+         "help": "Read only: the App tab's one highlight, on the screen and on the wall: four gold corners with a dark line, 28 % of the shorter side (12-26 pt), 44 pt on a point, over a faint gold glow; a new one flies in and clicks, one white light runs round its edge, then the corners breathe; nothing dims around it; Reduce motion shows the corners still. A small detail zooms in by one factor (at most 4x); a soft close after 1.2 s. Used by the card, the 3D model, a chosen point, a piece's spot and the wall. How the guide uses it: 7.2 Focus.",
+         "unity": "ShowFrameRule (Services/Ui/Components/Show); TsShowFrame on the screen, WallHighlightView on the wall, both by Helpers.Show(Highlight)",
+         "block": "U-KIT-HELPERS-4"
         },
         {
          "id": "app.design-system.ui-components.demo-hand",
@@ -27155,9 +27167,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1136,
+  "rows": 1137,
   "rowsAddedFromLog": 96,
-  "decided": 1035,
+  "decided": 1036,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,

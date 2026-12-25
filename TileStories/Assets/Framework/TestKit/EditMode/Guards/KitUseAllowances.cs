@@ -216,6 +216,8 @@ namespace TileStories.Editor.Tests
                 ["SmallShare"] = "behaviour: when a detail is small enough to zoom",
                 ["Fill"] = "behaviour: the zoom factor's fill and cap",
                 ["BarMinLeft"] = "behaviour: the bar's clip floors (screen edge, too short to draw)",
+                ["Settle"] = "motion: the fly-in's share spent settling, then the click's small bump (H13, U-KIT-HELPERS-4)",
+                ["Still"] = "contract: the still phase, scale 1, alpha 1, no run, no breath (H13, U-KIT-HELPERS-4)",
             },
             ["Assets/Framework/Services/Runtime/Ui/Components/Show/TsDemoArc.cs"] = new()
             {

@@ -1,5 +1,5 @@
 // The 3D helpers' stage on the running wall (1.2.5 ▶).
-// The pointer arrows, the visitor figure, the move arrows. Pointers: the 8 decided directions on a grid in front of the wall; Figure: one way (or the arrival, S/M/L) at the free area's foot; the move arrows
+// The pointer arrows, the visitor figure, the move arrows, the wall highlight (the show frame's line mesh round a region). Pointers: the 8 decided directions on a grid in front of the wall; Figure: one way (or the arrival, S/M/L) at the free area's foot; the move arrows
 // come with WorldStatesDemo.Handling; the stage frames StageM of a place (WorldStatesDemo.Look). Each shown helper is asked of Helpers.Show, seated through WorldLayers.Seat, moved each frame by a hidden driver.
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,7 +10,7 @@ namespace TileStories.Wall
     public static class HelpersWorldDemo
     {
         public const string Owner = "helpers-world-demo";
-        public const float LiftCm = 12f, StageM = 1.5f;
+        public const float LiftCm = 12f, StageM = 1.5f, RegionM = 0.6f, FlushCm = 0.5f;
 
         public static readonly (string Name, Vector3 Way)[] Ways =
         {
@@ -104,6 +104,41 @@ namespace TileStories.Wall
                 return StandingFlow.Figure(cam, wall, new Rect((float)area.L, (float)area.T, (float)area.W, (float)area.H), way, now, size);
             });
             return h;
+        }
+
+        public static HelperHandle Highlight(WallSession session, Vector2? sizeM = null)
+        {
+            Clear();
+            var layer = WorldLayer.Of(session);
+            var wall = session != null ? session.Faces.Root : null;
+            if (layer == null || wall == null) return null;
+            Frame(session, layer);
+            string place = WorldStatesDemo.PlaceOf(session);
+            var spot = place == null ? null : layer.Place(place).Spot(place, sizeM ?? new Vector2(RegionM, RegionM * 0.75f));
+            if (spot == null) return null;
+            var h = Helpers.Show(HelperKind.Highlight, new HelperTarget
+            {
+                Host = WorldLayers.Root(layer, WorldLayerId.WorldScreen), Name = "Wall highlight", World = session.MarkerSpawnRoot, Layer = SeenLayer(session),
+                Seat = (r, under) => WorldLayers.Seat(r, WorldLayerId.Surface, rank: (int)WallSurfaceStep.Highlight),
+            }, Owner);
+            Keep(h, () =>
+            {
+                var cam = Camera.main;
+                var c = spot();
+                if (cam == null || c == null) return default;
+                for (int i = 0; i < 4; i++) c[i] = WorldLayers.Place(wall, c[i], FlushCm);
+                return new HelperTarget { Corners = c, Out = -wall.forward, PtPerM = PtPerM(cam, (c[0] + c[2]) / 2f, wall.right) };
+            });
+            return h;
+        }
+
+        public static float PtPerM(Camera cam, Vector3 at, Vector3 along)
+        {
+            var f = ScreenFrame.Of(cam);
+            var vp = cam.projectionMatrix * cam.worldToCameraMatrix;
+            var a = WorldShowFrameRule.Project(at, vp, cam.pixelWidth, cam.pixelHeight, f.PtPerPx);
+            var b = WorldShowFrameRule.Project(at + along.normalized * 0.1f, vp, cam.pixelWidth, cam.pixelHeight, f.PtPerPx);
+            return (float)System.Math.Sqrt((a.X - b.X) * (a.X - b.X) + (a.Y - b.Y) * (a.Y - b.Y)) * 10f;
         }
 
         public static Vector3? Frame(WallSession session, WorldLayer layer)

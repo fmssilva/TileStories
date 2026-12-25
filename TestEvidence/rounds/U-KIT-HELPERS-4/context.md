@@ -1,5 +1,5 @@
 # Context: U-KIT-HELPERS-4 (generated: `python tools/ctx.py --round U-KIT-HELPERS-4`; never edit by hand)
-<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-HELPERS/study2.md#7": "f0a4d4f956ac", "card:kit parts": "a14b790983d5", "pack": "b2caf894c9a5"} -->
+<!-- ctx-fingerprint {"TestEvidence/rounds/U-KIT-HELPERS/study2.md#7": "f0a4d4f956ac", "card:kit parts": "a14b790983d5", "pack": "01f2345d2772"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: TestEvidence/rounds/U-KIT-HELPERS/study2.md S7.

@@ -1,6 +1,6 @@
 // App > 1.2.5 Level 4: Components > Helpers (U-KIT-HELPERS-1, -2).
 // Run length, Edge light and the figure's Size are the index's field rows (app/helpers.json, AppHelpersSettings); this part draws the Helpers page row
-// and the 3D helpers' ▶ rows, each a next step on the running wall (HelpersWorldDemo, WorldStatesDemo.Handling): pointer, figure, move arrows.
+// and the 3D helpers' ▶ rows, each a next step on the running wall (HelpersWorldDemo, WorldStatesDemo.Handling): pointer, figure, move arrows; Wall highlight is read only.
 using System.Collections.Generic;
 using UnityEngine;
 using TileStories.DevTools;
@@ -12,7 +12,8 @@ namespace TileStories.Editor
     {
         public const string Node = "app.design-system.ui-components", Part = "ap:helpers", Prefix = "app.design-system.helpers.";
         public const string RunLengthRow = Prefix + "run-length", EdgeLightRow = Prefix + "edge-light", PageRow = Prefix + "helpers-page",
-            PointerRow = Prefix + "pointer-arrow", FigureRow = Prefix + "visitor-figure", FigureSizeRow = Prefix + "figure-size", MoveRow = Prefix + "move-arrows";
+            PointerRow = Prefix + "pointer-arrow", FigureRow = Prefix + "visitor-figure", FigureSizeRow = Prefix + "figure-size", MoveRow = Prefix + "move-arrows",
+            WallHighlightRow = Prefix + "wall-highlight";
         public const string PointerWords = "▶ The eight directions on the wall", FigureWords = "▶ Next way on the Game view", MoveWords = "▶ Next view on the Game view";
 
         public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> PageOf = new Dictionary<string, ComponentGalleryHarness.Page>
@@ -29,6 +30,12 @@ namespace TileStories.Editor
         private static int _figure, _move;
 
         public static int FigureSteps => HelpersWorldDemo.Walks.Length + 1;
+
+        [EditorRow(WallHighlightRow)]
+        private static void DrawWallHighlight(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, WallHighlightLine());
+
+        public static string WallHighlightLine() =>
+            "the show frame on the wall, one line mesh: " + DesignRows.ShowFrameLine().Split(';')[0] + "; no forms, nothing dimmed";
 
         [EditorRow(PageRow)]
         private static void DrawPage(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Demo(row, ref _wall, PageOf, OpenForTest);

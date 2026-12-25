@@ -1,6 +1,6 @@
 // Helpers, the helpers' one owner: Show, Celebrate, the census, Move, Hide, Dispose.
 // Show builds each kind's part on its host or under its world parent, seated by the client's seat (no seat = refused); the census lists a handle (a celebration too) while shown, Move follows the global choices unless the handle overrides them; no file in the world container's
-// folder builds, draws or pulses a helper, no client runtime folder plays a celebration by itself (Azu's trail included); a planted one turns the guards red.
+// folder builds, draws or pulses a helper, no client runtime folder plays a celebration or draws a highlight by itself (Azu's trail included); a planted one turns the guards red.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -154,7 +154,7 @@ namespace TileStories.Editor.Tests
             Directory.GetFiles(Path.Combine(FrameworkPaths.Framework, ClientsDir), "*.cs").Where(f => !NotClients.ContainsKey(Path.GetFileName(f)))
                 .Select(f => ClientsDir + "/" + Path.GetFileName(f)).Append("Wall/Dev/HelpersWorldDemo.cs");
 
-        private static readonly Regex Built = new(@"new\s+(EdgeIndicatorView|TsComet|TsShowFrame|TsHelperArrow|TsHelperFigure|TsMoveArrows|TsStars|CelebrateEffect|Mesh)\b|\.SetTriangles\(|\bMeshFilter\b");
+        private static readonly Regex Built = new(@"new\s+(EdgeIndicatorView|TsComet|TsShowFrame|WallHighlightView|TsHelperArrow|TsHelperFigure|TsMoveArrows|TsStars|CelebrateEffect|Mesh)\b|\.SetTriangles\(|\bMeshFilter\b");
         private static readonly Regex Pulse = new(@"EdgeGuideRule\.(Blink|ChevronAlpha|GlowAlpha)|UiMotion\.Of\([^;]*MotionRule\.Cue|HelperLookRule\.");
         private static readonly Regex Party = new(@"UiEffects\.Play\([^;]*Celebrate|CelebrateEffect\.(Play|Door)\(|ConfettiRule\.");
 
@@ -205,6 +205,46 @@ namespace TileStories.Editor.Tests
                 Assert.IsFalse(Celebrating.IsMatch(text), f + ": celebrates by itself (" + Celebrating.Match(text).Value + "); ask Helpers.Celebrate");
             }
             Assert.IsTrue(Celebrating.IsMatch("var s = new TsStars();") && Celebrating.IsMatch("ConfettiRule.Burst(look, 7);"), "planted: the scan sees a celebration by hand");
+        }
+
+        private static readonly Regex Highlighting = new(@"new\s+WallHighlightView\b|ShowFrameRule\.(CornerLength|At|Along|RunSpan|Perimeter|RunAlpha)\(|ShowFrameRule\.(Glow|GlowWidth|BreathLow|FlyFrom)\b");
+
+        [Test]
+        public void NoClientFolder_DrawsAHighlightByItself_TheFrameIsTheKitsOne()
+        {
+            var files = EveryClient.ToList();
+            Assert.GreaterOrEqual(files.Count, 500, "every client runtime file read");
+            foreach (string f in files)
+            {
+                string text = File.ReadAllText(f);
+                Assert.IsFalse(Highlighting.IsMatch(text), f + ": draws a highlight by itself (" + Highlighting.Match(text).Value + "); ask Helpers.Show(Highlight) or wear TsShowFrame");
+            }
+            string clean = File.ReadAllText(Path.Combine(FrameworkPaths.Framework, ClientsDir, "ChosenPlaceGuide.cs"));
+            Assert.IsFalse(Highlighting.IsMatch(clean) || Offence(clean) != null, "precondition: the real file is clean");
+            foreach (string planted in new[] { "var w = new WallHighlightView(t);", "float len = ShowFrameRule.CornerLength(w, h);", "var ph = ShowFrameRule.At(age, false);",
+                "c.a = ShowFrameRule.Glow;", "_frame = new TsShowFrame();" })
+                Assert.IsTrue(Highlighting.IsMatch(clean + "\n" + planted) || Offence(clean + "\n" + planted) != null, "planted: " + planted);
+        }
+
+        [Test]
+        public void AHighlight_WithAWorldParent_IsTheWallsLineMesh_SeatedByTheClient()
+        {
+            var world = new GameObject("highlight world");
+            try
+            {
+                var seated = new List<Renderer>();
+                var h = Helpers.Show(HelperKind.Highlight, new HelperTarget { World = world.transform, Name = "wh", Seat = (r, u) => seated.Add(r) }, this);
+                Assert.IsTrue(h.InWorld && h.View == null && h.Body is WallHighlightView, "a Highlight with World: the wall's frame");
+                CollectionAssert.AreEqual(new[] { h.Body.Seen }, seated, "its one renderer seated by the client");
+                h.Move(new HelperTarget { Corners = new[] { new Vector3(0f, 1f, 0f), new Vector3(1f, 1f, 0f), new Vector3(1f, 0f, 0f), new Vector3(0f, 0f, 0f) }, Out = Vector3.back, PtPerM = 200f });
+                var wall = h.Body3D<WallHighlightView>();
+                Assert.IsTrue(wall.Drawn, "drawn once moved");
+                Assert.AreEqual(ShowFrameRule.CornerLength(200f, 200f), wall.CornerPt, 1e-3f, "the corners by the screen's rule, in points");
+                Assert.AreEqual(1, world.GetComponentsInChildren<MeshRenderer>().Length, "one line mesh");
+                Assert.IsTrue(Helpers.Show(HelperKind.Highlight, HelperTarget.On(new VisualElement()), this).View is TsShowFrame, "without World: the screen's frame");
+                h.Dispose();
+            }
+            finally { Object.DestroyImmediate(world); }
         }
 
         [Test]

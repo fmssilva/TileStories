@@ -1,6 +1,6 @@
 // The App tab's Helpers demo page (1.2.5): every helper over a wall.
 // Frames over the normal or the interior wall, the screen UI on top (search, dock, nav bar), each helper asked of Helpers: the right edge, a corner,
-// the dock, run lengths 1-2-3-5, the rim light, the light's peak options, Toward with its edge light + the mini-plan beacon, Full / Calm / Reduced; the 3D helpers have their own stage on the running wall (HelpersWorldDemo).
+// the dock, run lengths 1-2-3-5, the rim light, the light's peak options, Toward with its edge light + the mini-plan beacon, Full / Calm / Reduced, the show frame's 4 uses at 3 moments + Reduced; the 3D helpers have their own stage on the running wall (HelpersWorldDemo).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -18,15 +18,17 @@ namespace TileStories.DevTools
         public static double? Pin = 0.27;
         public static readonly float[] Peaks = { 0.25f, 0.35f, 0.5f };
 
-        private static readonly Dictionary<Page, Vector4> Walls = new()
+        internal static readonly Dictionary<Page, Vector4> Walls = new()
         {
             [Page.Helpers] = new Vector4(1f, 1f, 1f, 0f),
             [Page.HelpersDark] = new Vector4(0.42f, 0.8f, 1f, 0f),
+            [Page.Celebrations] = new Vector4(1f, 1f, 1f, 0f),
+            [Page.CelebrationsDark] = new Vector4(0.42f, 0.8f, 1f, 0f),
         };
 
-        public static bool Shows(Page page) => Walls.ContainsKey(page);
+        public static bool Shows(Page page) => page is Page.Helpers or Page.HelpersDark;
 
-        private sealed class Frame
+        internal sealed class Frame
         {
             public VisualElement Root, World;
             public Rect Area;
@@ -49,10 +51,13 @@ namespace TileStories.DevTools
                     f => Turn(f, new Rect(Width - 128f, 120f, 116f, 76f), 0f).Part<EdgeIndicatorView>().Peak = peak);
             Add(scroll, "Toward a place off screen · beacon on the mini-plan", "helpers-beacon", wall, tint, false, Beacon);
             Add(scroll, "Full .09 s · Full .27 s · Calm after one run · Reduced", "helpers-motion", wall, tint, false, Motion);
+            foreach (var (words, key, at) in FrameMoments)
+                Add(scroll, "Highlight: the show frame " + words + " · a wall region, a point in a photo, look here, a piece's spot", "helpers-frame-" + key, wall, tint, false,
+                    f => Highlights(f, at, key == "reduced"));
             return scroll;
         }
 
-        private static void Add(ScrollView page, string words, string name, Texture2D wall, Vector4 tint, bool dock, System.Action<Frame> fill)
+        internal static void Add(ScrollView page, string words, string name, Texture2D wall, Vector4 tint, bool dock, System.Action<Frame> fill)
         {
             page.Add(new TsText(words, "caption") { name = name + "-words" });
             var f = Phone(name, wall, tint, dock);
@@ -62,7 +67,7 @@ namespace TileStories.DevTools
             f.Root.schedule.Execute(() => { foreach (var m in f.Moves) m(); }).Every(16);
         }
 
-        private static Frame Phone(string name, Texture2D wall, Vector4 tint, bool dock)
+        internal static Frame Phone(string name, Texture2D wall, Vector4 tint, bool dock)
         {
             var f = new Frame { Root = new VisualElement { name = name, pickingMode = PickingMode.Ignore } };
             Size(f.Root, Width, FrameH);
@@ -96,7 +101,7 @@ namespace TileStories.DevTools
             return f;
         }
 
-        private static VisualElement Piece(Frame f, Rect at)
+        internal static VisualElement Piece(Frame f, Rect at)
         {
             var piece = new TsMediaFrame(ComponentGalleryV12Page.Picture("paco_before_1755")) { name = f.Root.name + "-piece", pickingMode = PickingMode.Ignore };
             Place(piece, at.x, at.y, at.width, at.height);
@@ -175,6 +180,35 @@ namespace TileStories.DevTools
             }
         }
 
+        public static readonly (string Words, string Key, double At)[] FrameMoments =
+        {
+            ("flying in", "fly", 0.16), ("running its light", "run", 0.9), ("breathing", "breathe", 2.5), ("under Reduce motion", "reduced", 0.16),
+        };
+
+        private static void Highlights(Frame f, double at, bool reduced)
+        {
+            var lane = new VisualElement { name = f.Root.name + "-lane", pickingMode = PickingMode.Ignore };
+            Place(lane, 0f, 0f, Width, FrameH);
+            if (reduced) lane.AddToClassList(UiMotion.ReducedClass);
+            f.World.Add(lane);
+            var photo = new Rect(Width - 168f, f.Area.yMin + 6f, 156f, 88f);
+            Piece(f, photo);
+            lane.BringToFront();
+            var uses = new (string Name, HelperKind Kind, Rect At)[]
+            {
+                ("region", HelperKind.Highlight, new Rect(12f, f.Area.yMin + 6f, 150f, 88f)),
+                ("point", HelperKind.Highlight, new Rect(photo.x + 44f, photo.y + 16f, 52f, 40f)),
+                ("look", HelperKind.Highlight, new Rect(24f, f.Area.yMax - 62f, 96f, 56f)),
+                ("spot", HelperKind.Target, new Rect(Width - 162f, f.Area.yMax - 62f, 130f, 56f)),
+            };
+            foreach (var (name, kind, rect) in uses)
+            {
+                var h = Helpers.Show(kind, HelperTarget.On(lane, f.Root.name + "-" + name), Owner);
+                h.Pinned = at;
+                h.Part<TsShowFrame>().SetRect(rect);
+            }
+        }
+
         public static EdgeSide SideOf(float deg)
         {
             var d = EdgeIndicatorView.Direction(deg);
@@ -194,7 +228,7 @@ namespace TileStories.DevTools
             e.style.height = h;
         }
 
-        private static void Place(VisualElement e, float x, float y, float w, float h)
+        internal static void Place(VisualElement e, float x, float y, float w, float h)
         {
             e.style.position = Position.Absolute;
             e.style.left = x;

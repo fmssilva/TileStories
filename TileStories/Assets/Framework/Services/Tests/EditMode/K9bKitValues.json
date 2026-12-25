@@ -189,37 +189,37 @@
   "type": "TileStories.Services.ShowFrameRule",
   "member": "CornerShare",
   "value": "0.28",
-  "token": "--ts-show-frame-corner-share"
+  "token": "--ts-cmp-show-frame-corner-share"
  },
  {
   "type": "TileStories.Services.ShowFrameRule",
   "member": "CornerMin",
   "value": "12",
-  "token": "--ts-show-frame-corner-min"
+  "token": "--ts-cmp-show-frame-corner-min"
  },
  {
   "type": "TileStories.Services.ShowFrameRule",
   "member": "CornerMax",
   "value": "26",
-  "token": "--ts-show-frame-corner-max"
+  "token": "--ts-cmp-show-frame-corner-max"
  },
  {
   "type": "TileStories.Services.ShowFrameRule",
   "member": "Stroke",
   "value": "3",
-  "token": "--ts-show-frame-stroke"
+  "token": "--ts-cmp-show-frame-stroke"
  },
  {
   "type": "TileStories.Services.ShowFrameRule",
   "member": "Under",
   "value": "1",
-  "token": "--ts-show-frame-under"
+  "token": "--ts-cmp-show-frame-under"
  },
  {
   "type": "TileStories.Services.ShowFrameRule",
   "member": "PointSize",
   "value": "44",
-  "token": "--ts-show-frame-point"
+  "token": "--ts-cmp-show-frame-point"
  },
  {
   "type": "TileStories.Services.ShowFrameRule",
@@ -255,25 +255,25 @@
   "type": "TileStories.Services.ShowFrameRule",
   "member": "CloseDrawn",
   "value": "32",
-  "token": "--ts-show-frame-close"
+  "token": "--ts-cmp-show-frame-close"
  },
  {
   "type": "TileStories.Services.ShowFrameRule",
   "member": "BarWidth",
   "value": "4",
-  "token": "--ts-show-bar-width"
+  "token": "--ts-cmp-show-bar-width"
  },
  {
   "type": "TileStories.Services.ShowFrameRule",
   "member": "BarGap",
   "value": "10",
-  "token": "--ts-show-bar-gap"
+  "token": "--ts-cmp-show-bar-gap"
  },
  {
   "type": "TileStories.Services.ShowFrameRule",
   "member": "BarInset",
   "value": "4",
-  "token": "--ts-show-bar-inset"
+  "token": "--ts-cmp-show-bar-inset"
  },
  {
   "type": "TileStories.Services.ShowFrameRule",
@@ -285,7 +285,7 @@
   "type": "TileStories.Services.ShowFrameRule",
   "member": "BarBreathLow",
   "value": "0.78",
-  "token": "--ts-show-bar-breath-low"
+  "token": "--ts-cmp-show-bar-breath-low"
  },
  {
   "type": "TileStories.Services.ShowFrameRule",

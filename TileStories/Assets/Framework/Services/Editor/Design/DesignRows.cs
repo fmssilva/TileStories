@@ -223,7 +223,9 @@ namespace TileStories.Editor
 
         public static string ShowFrameLine() =>
             "corners " + UnityEngine.Mathf.RoundToInt(ShowFrameRule.CornerShare * 100f) + " % of the shorter side (" + ShowFrameRule.CornerMin + "-"
-            + ShowFrameRule.CornerMax + " pt), " + ShowFrameRule.Stroke + " pt gold + dark line; a point " + ShowFrameRule.PointSize + " pt; small (< 1/3 or < "
+            + ShowFrameRule.CornerMax + " pt), " + ShowFrameRule.Stroke + " pt gold + dark line over a gold glow at " + ShowFrameRule.Glow + "; flies in from "
+            + ShowFrameRule.FlyFrom + "x in " + ShowFrameRule.FlyS + " s, one light round it in " + ShowFrameRule.RunS + " s, then breathes every "
+            + ShowFrameRule.BreathS + " s; Reduce motion still; a point " + ShowFrameRule.PointSize + " pt; small (< 1/3 or < "
             + ShowFrameRule.SmallMin + " pt) zooms by one factor up to " + ShowFrameRule.MaxZoom + "x in " + ShowFrameRule.ZoomS + " s; close at "
             + ShowFrameRule.CloseAfterS + " s; a block's bar " + ShowFrameRule.BarWidth + " pt, " + ShowFrameRule.BarGap + " pt from it";
 

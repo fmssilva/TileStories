@@ -1,6 +1,6 @@
 // The 3D helpers on the Panorama stage: drawn, seated, on screen.
 // Pointers (8 ways), the visitor figure (5 ways, arrival, S/M/L), the move arrows (head-on, 45°): each drawn at its row's order; the figure's feet in the free area, each chevron seen clear of the
-// figure, rows and buttons; the move arrows clear of every shown button, the place's leader line hidden; Toward inside the free area; cost per family. Prints (Explicit): 4 looks → rounds/U-KIT-HELPERS-2.
+// figure, rows and buttons; the move arrows clear of every shown button, the place's leader line hidden; Toward inside the free area; cost per family. Prints (Explicit): 4 looks → rounds/U-KIT-HELPERS-2; the wall highlight's moments → rounds/U-KIT-HELPERS-4.
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -195,6 +195,34 @@ namespace TileStories.Tests
             try { File.WriteAllBytes(Path.Combine(Evidence, name + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
             written.Add(name);
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_WallHighlight_FlyRunBreathe_FourLooks()
+        {
+            string to = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-KIT-HELPERS-4"));
+            Directory.CreateDirectory(to);
+            int n = 0;
+            foreach (var (theme, mode) in Looks)
+            {
+                ThemeController.SetTheme(theme);
+                ThemeController.SetMode(mode);
+                yield return Reset();
+                foreach (var (moment, at) in new[] { ("fly", 0.16), ("run", 0.9), ("breathe", 2.5) })
+                {
+                    HelpersWorldDemo.Pin = at;
+                    var h = HelpersWorldDemo.Highlight(_session);
+                    Assert.IsNotNull(h?.Body3D<WallHighlightView>(), "the wall highlight on the stage");
+                    yield return Wait(0.6f);
+                    yield return new WaitForEndOfFrame();
+                    var tex = ScreenCapture.CaptureScreenshotAsTexture();
+                    try { File.WriteAllBytes(Path.Combine(to, "wall_" + moment + "_" + theme + "_" + mode + ".png"), tex.EncodeToPNG()); }
+                    finally { Object.Destroy(tex); }
+                    n++;
+                }
+                HelpersWorldDemo.Clear();
+            }
+            Assert.AreEqual(Looks.Length * 3, n);
         }
 
         [UnityTest, Explicit("prints")]

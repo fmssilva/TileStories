@@ -1,6 +1,6 @@
 // The helpers' one owner (kit L4): clients ask Show or Celebrate.
 // Show(kind, target, owner) builds the kind's part on target.Host (edge run, show frame, comet, beacon) or in the world under target.World, seated by target.Seat (pointer
-// arrow, visitor figure, move arrows), moved per frame on HelperLookRule's time and the motion gate; Celebrate plays app/helpers.json's form (CelebrateEffect); Live = the census; Back closes the newest goal.
+// arrow, visitor figure, move arrows; a Highlight with World = the frame's line mesh on the wall), moved per frame on the motion gate; Celebrate plays app/helpers.json's form; Live = the census.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -76,6 +76,7 @@ namespace TileStories.Services
             {
                 _pinned = value;
                 if (value.HasValue) Celebration?.Pin((float)value.Value);
+                if (View is TsShowFrame frame) frame.Pinned = value;
             }
         }
         public int? RunLength { get; set; }
@@ -206,12 +207,13 @@ namespace TileStories.Services
         public static HelperHandle Show(HelperKind kind, HelperTarget target, object owner)
         {
             if (kind == HelperKind.Celebrate) throw new ArgumentException("a celebration is asked of Helpers.Celebrate", nameof(kind));
-            if (InTheWorld(kind))
+            if (InTheWorld(kind) || OnTheWall(kind, target))
             {
                 HelperBody body = kind switch
                 {
                     HelperKind.Pointer => new TsHelperArrow(target),
                     HelperKind.Walk => new TsHelperFigure(target),
+                    HelperKind.Highlight => new WallHighlightView(target),
                     _ => new TsMoveArrows(target),
                 };
                 return new HelperHandle(kind, body, owner);
@@ -239,6 +241,8 @@ namespace TileStories.Services
         }
 
         public static bool InTheWorld(HelperKind kind) => kind is HelperKind.Pointer or HelperKind.Walk or HelperKind.Move;
+
+        public static bool OnTheWall(HelperKind kind, HelperTarget target) => kind == HelperKind.Highlight && target.World != null;
 
         public static HelperHandle Owning(Renderer r)
         {

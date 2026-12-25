@@ -1,5 +1,5 @@
 // The 3D helpers' one mesh builder; parts tinted by group.
-// Extruded arrow, chevron and check (Playful: an ink outline behind each, Outline), the floor ring, the visitor figure. uv1.w tells the shader the kind: 1 a lit face, 2 an edge in the look's ink,
+// Extruded arrow, chevron and check (Playful: an ink outline behind each, Outline), the floor ring, the visitor figure, a flat line on the wall (Line). uv1.w tells the shader the kind: 1 a lit face, 2 an edge in the look's ink,
 // 3 a round body with an ink rim, -1 a flat shadow. Built into reused lists, so a rebuild and a recolour make no garbage; the outline adds vertices, no draw call.
 using System.Collections.Generic;
 using UnityEngine;
@@ -295,6 +295,17 @@ namespace TileStories.Services
             int at0 = _v.Count;
             foreach (var p in Grown) Add(at + u * p.x + v * p.y, n, Edge, c);
             for (int i = 0; i < PolyTris.Count; i += 3) Tri(at0 + PolyTris[i], at0 + PolyTris[i + 2], at0 + PolyTris[i + 1]);
+        }
+
+        public void Line(Vector3 a, Vector3 b, Vector3 n, float width, Color c)
+        {
+            var d = b - a;
+            if (d.sqrMagnitude < 1e-12f) return;
+            var along = d.normalized * (width / 2f);
+            var side = Vector3.Cross(n, d).normalized * (width / 2f);
+            a -= along;
+            b += along;
+            Quad(a - side, b - side, b + side, a + side, n, Shadow, c);
         }
 
         private void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector3 n, float kind, Color ink)
