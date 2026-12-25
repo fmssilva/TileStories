@@ -1,7 +1,7 @@
 # U-HELPERS-SHOW · app-tab · the final Helpers sheet for the developer (everything applied, choices in context)
 Size: S
 Stage: build
-Base: 6c4494da4
+Base: a865d8f73
 Paths: TileStories/Assets/Framework/Services/Tests/PlayMode/*; TileStories/Assets/Framework/Wall/Tests/PlayMode/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/Services/Dev/*; TestEvidence/rounds/U-HELPERS-SHOW/*
 Model: Opus, medium
 
@@ -27,9 +27,9 @@ Out: changing values; HELPERS-1..4 code.
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | every block printed in 4 looks, real Unity, nothing staged; choices side by side | img: TestEvidence/rounds/U-HELPERS-SHOW/sheet.jpg | looked at, each block readable | open |
-| 2 | code | n/a: prints only | n/a: no runtime change | — | open |
-| 3 | editor | 1.2.5 Helpers page printed | img: TestEvidence/rounds/U-HELPERS-SHOW/editor.jpg | looked at | open |
-| 4 | data | n/a: no data change | n/a: prints only | — | open |
-| 5 | settings | Reduced motion column on the run, figure and frame | img: TestEvidence/rounds/U-HELPERS-SHOW/sheet.jpg | still in Reduced | open |
-| 6 | navigation | n/a: prints only | n/a: no path entry | — | open |
+| 1 | design | every block printed in 4 looks, real Unity, nothing staged; choices side by side | img: TestEvidence/rounds/U-HELPERS-SHOW/sheet.jpg | looked at, each block readable | done |
+| 2 | code | n/a: prints only | n/a: no runtime change | — | done |
+| 3 | editor | 1.2.5 Helpers page printed | img: TestEvidence/rounds/U-HELPERS-SHOW/editor.jpg | looked at | done |
+| 4 | data | n/a: no data change | n/a: prints only | — | done |
+| 5 | settings | Reduced motion column on the run, figure and frame | img: TestEvidence/rounds/U-HELPERS-SHOW/sheet.jpg | still in Reduced | done |
+| 6 | navigation | n/a: prints only | n/a: no path entry | — | done |

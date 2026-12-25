@@ -25,7 +25,7 @@
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
 - TestKit (85; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
-- Wall (364; Wall L4) the painted wall in AR: config, session, tracking, markers, selection
+- Wall (365; Wall L4) the painted wall in AR: config, session, tracking, markers, selection
 - WallTime (79; WallTime L5) the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState, the time control, the...
 - Apps/: LivingRoom the only wall with real content; the dev... . Panorama the printed Panorama dev wall (PW1, _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md): three...
 
@@ -72,7 +72,7 @@
 
 # L2 design: kit parts the Paths files use (84, most used first; reuse them, never copy)
 
-- TsText, TsIconButton, TsIcons, TsNavBar, TsButton, TsTopBar, TsIcon, TsPanel, TsSurface, TsListRow, TsChevron, TsTap, TsField, TsPanelBar, TsSegmented, TsChip, TsStatusDot, TsVolume, EdgeIndicatorView, TsProgress, TsSheet, TsAvatarButton, TsDivider, TsNotice (+60 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsText, TsIconButton, TsIcons, TsNavBar, TsButton, TsTopBar, TsIcon, TsPanel, TsSurface, TsListRow, TsChevron, TsTap, TsField, TsPanelBar, TsSegmented, TsChip, TsStatusDot, EdgeIndicatorView, TsVolume, TsProgress, TsSheet, TsAvatarButton, TsDivider, TsNotice (+60 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
 - A line of words in one type role, on its size token.
 - options: Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ...
