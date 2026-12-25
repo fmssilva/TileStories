@@ -1,6 +1,6 @@
 // Several pieces at once on the real wall: arranged, sent back, avoided.
-// WorldStatesDemo.AtOnce (1.2.8 › At once's ▶) in AR and on the flat wall: floats laid together from their own dock thumbnails make a gallery wall (the hero tier 0, the others at most 80 % or at the floor, layers 5/10 cm behind it, covered at most Overlap at most, one bar, every marker under the piece it sits on), six on a phone send the oldest non-heroes back to their own thumbnails, a snapped anchor keeps its spot and may be covered, the open card panel is an obstacle the gallery gives way to (never on a piece), an old document arranges by the defaults.
-// Prints (Explicit, one job a format): phone 1/2/3 + 1 snapped + 3 + the scroll flow (1 snapped, then 3), phone lying 4, tablet 6, 10 and 4 with a 3D, the flat wall 3, × 4 looks → TestEvidence/Wall/gallery_*.png, sheet TestEvidence/rounds/U-WC2-8f2/wall.jpg.
+// WorldStatesDemo.AtOnce (1.2.8 › At once's ▶) in AR and on the flat wall: floats laid together from their own dock thumbnails make a gallery wall (the hero tier 0, the others at most 80 % or at the floor, layers 5/10 cm behind it, covered at most Overlap at most, one bar, every marker under the piece it sits on), six on a phone send the oldest non-heroes back to their own thumbnails, a snapped anchor keeps its spot and may be covered, the open card panel is an obstacle the gallery gives way to (never on a piece), an old document arranges by the defaults. U-WC2-SELECT-1: an item page pins its item in place (no re-fly), it stays when room runs out, leaving unpins it and returns the page's own pieces.
+// Prints (Explicit, one job a format): phone 1/2/3 + 1 snapped + 3 + the scroll flow (1 snapped, then 3), phone lying 4, tablet 6, 10 and 4 with a 3D, the flat wall 3, × 4 looks → TestEvidence/Wall/gallery_*.png, sheet TestEvidence/rounds/U-WC2-8f2/wall.jpg. Who stays (KeepCases: F1 and F3 before and after, phone, Premium light) → TestEvidence/Wall/keep_*.png, sheet TestEvidence/rounds/U-WC2-SELECT-1/keep.jpg.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -329,6 +329,45 @@ namespace TileStories.Tests
             }
         }
 
+        private WorldItem PageItem(string id, Texture picture, bool pinned) =>
+            new() { Id = id, Picture = picture, Owner = "test:item-page", Pinned = pinned, World = new Data.MediaWorld { verb = Data.MediaWorldVerbs.Float, width_cm = 35 } };
+
+        [UnityTest]
+        public IEnumerator AnItemPage_PinsItsItemInPlace_NoReFly_TheHero_ItStaysWhenRoomRunsOut_LeavingUnpinsIt_ItsOwnPiecesReturn()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return Frames(4);
+                yield return Lay("3 floating");
+                var layer = WorldLayer.Of(Session);
+                var group = layer.Place(Place);
+                var laid = Live.OrderBy(p => p.Order).ToList();
+                Assert.AreEqual(3, laid.Count, "precondition: three in the gallery" + Why());
+                var item = laid[1];
+                var aids = PlacingAids.Visit(WorldClassResolver.SnapOverlapOf(layer.World, layer.App));
+                var got = group.Lay(PageItem(item.Item.Id, item.Item.Picture, true), aids);
+                Assert.AreSame(item, got, "the item already in the world is pinned in place, not laid again");
+                Assert.IsTrue(item.Pinned && !item.Flying, "pinned, no re-fly");
+                Assert.AreEqual(3, Live.Count(), "no new piece");
+                yield return Wait(WorldLayer.BackHoldS + 0.4f);
+                yield return Until(() => Live.All(p => !p.Flying), 4f);
+                Assert.AreEqual(0, item.Slot?.Tier ?? -1, "pinned and floating: it is the hero (it glides to the hero's slot)" + Why());
+                var more = new List<WorldPiece>();
+                for (int i = 0; i < 3; i++)
+                {
+                    more.Add(group.Lay(PageItem("test-linked-" + i, laid[0].Item.Picture, false), aids, WorldStatesDemo.DockRect()));
+                    yield return Wait(WorldLayer.BackHoldS + 0.4f);
+                    yield return Until(() => Live.Concat(more).Where(p => p != null && !p.Returning).All(p => !p.Flying), 4f);
+                }
+                Assert.IsFalse(item == null || item.Returning, "room ran out three times: the pinned item stays" + Why());
+                Assert.IsTrue(new[] { laid[0], laid[2] }.All(p => p == null || p.Returning), "the unpinned ones went back instead, the oldest first" + Why());
+                layer.Return("test:item-page");
+                yield return Frames(2);
+                Assert.IsTrue(more.All(p => p == null || p.Returning), "leaving the page: its own pieces return, as today");
+                Assert.IsTrue(item != null && !item.Returning && !item.Pinned, "the item laid by another owner stays, unpinned");
+            }
+        }
+
         [UnityTest]
         public IEnumerator TheFlatWall_TheSameArrangement()
         {
@@ -391,6 +430,38 @@ namespace TileStories.Tests
                         WorldStatesDemo.Reset(Session);
                         Camera.main.transform.SetPositionAndRotation(_camera.position, _camera.rotation);
                     }
+                }
+            }
+        }
+
+        [UnityTest, Explicit("print walk")]
+        public IEnumerator Prints_WhoStays_F1AndF3_BeforeAndAfter_PhonePremiumLight()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return Frames(4);
+                WallArSessionHost.Of(Session).ShowFlat(false);
+                for (int k = 0; k < WorldStatesDemo.KeepCases.Length; k++)
+                {
+                    var c = WorldStatesDemo.KeepCases[k];
+                    WorldStatesDemo.AtOnce(Session, c, Place);
+                    int n = c.Floats + (c.Snapped ? 1 : 0);
+                    yield return Until(() => WorldStatesDemo.AtOncePieces.Count == n, 4f + c.StaggerS * c.Floats);
+                    yield return Wait(WorldLayer.BackHoldS + 0.6f);
+                    yield return Until(() => Live.All(p => !p.Flying), 4f);
+                    yield return Shot("keep_" + k + "_" + c.Name.Substring(0, 2) + (c.Name.Contains("before") ? "_before" : "_after"), 1.2f);
+                    TestContext.WriteLine(c.Name + ": " + string.Join(", ", Live.OrderBy(p => p.Order).Select(p => p.Item.Id + " imp " + p.Item.Importance + (p.Pinned ? " pinned" : "") + (p.IsSnapped ? " snapped" : ""))));
+                    foreach (var open in Live.Where(p => p.BarOpen && p.BarRect.HasValue))
+                    {
+                        var bar = open.BarRect.Value;
+                        TestContext.WriteLine(c.Name + ": bar of " + open.Item.Id + " " + bar + (open.BarInside ? " inside its piece" : " outside") + ", piece " + open.SeenRect);
+                        foreach (var other in Live.Where(p => p != open))
+                            Assert.LessOrEqual(Share(bar, other.SeenRect), 0.05, c.Name + ": the open bar of " + open.Item.Id + " sits on another piece " + other.Item.Id);
+                        Assert.IsTrue(!open.BarInside || open.SeenRect.Overlaps(bar), c.Name + ": a bar inside sits inside its own piece");
+                    }
+                    WorldStatesDemo.Reset(Session);
+                    Camera.main.transform.SetPositionAndRotation(_camera.position, _camera.rotation);
+                    yield return Frames(2);
                 }
             }
         }

@@ -1,6 +1,6 @@
 // One place in the world: state, one panel, laid pieces.
 // Enter sets the state and Apply shows each child as PlaceGroupRule's PlaceView says (the one applier: identity, region, page, laid pieces, others; the panel docks when its page says so or when it is Crowded by laid pieces). Open puts a content beside the place (WP-48);
-// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule; a slot waits while its piece still returns); ReturnAll and StopPrint act per owner; Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client. A spot is centred on the place's undisplaced symbol (a tab or a displacement never drags its piece).
+// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule; a slot waits while its piece still returns); ReturnAll and StopPrint act per owner (ReturnAll(owner) unpins what that owner pinned in place); a Pinned item already in the world is pinned in place, never laid again (U-WC2-SELECT-1); Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client. A spot is centred on the place's undisplaced symbol (a tab or a displacement never drags its piece).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -152,6 +152,7 @@ namespace TileStories.Wall
                     p.Return(SlotOf(p) ?? p.Origin);
                     any = true;
                 }
+                else if (p != null && owner != null && p.PinnedBy == owner) p.Unpin();
             if (owner != null) StopPrint(owner);
             return any;
         }
@@ -190,6 +191,11 @@ namespace TileStories.Wall
         public WorldPiece Lay(WorldItem item, PlacingAids aids, Rect? origin = null, FlyKind kind = FlyKind.Switch)
         {
             if (item == null || _layer.Session == null) return null;
+            if (item.Pinned && _layer.PieceOf(item.Id) is WorldPiece there)
+            {
+                there.Pin(item.Owner);
+                return there;
+            }
             string spotId = WorldMediaRule.Spot(item.World);
             var size = item.SizeM;
             var piece = WorldPiece.Make(this, _layer, item, aids, Spot(spotId, size), origin, kind, spotId != null ? Marker(spotId)?.Face : null);

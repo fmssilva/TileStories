@@ -619,22 +619,22 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheBudget_AFourthFloat_SendsTheOldestBack_ASecondSnapTheSnappedOne_ThePanelsStay()
+        public IEnumerator TheBudget_AnEleventhFloat_SendsTheOldestNonHeroBack_ASecondSnapTheSnappedOne_ThePanelsStay()
         {
             yield return Panel(WallPanelDemo.CardSize);
             var layer = WorldLayer.Of(Session);
             var back = new List<string>();
             var gone = new List<System.Action>();
-            for (int i = 1; i <= 4; i++)
+            for (int i = 1; i <= ArrangeShares.AtMostCap + 1; i++)
             {
                 string name = "float " + i;
                 gone.Add(layer.Admit(WorldVerb.Float, () => back.Add(name)));
             }
-            CollectionAssert.AreEqual(new[] { "float 1" }, back, "a 4th float sends the oldest back to the dock");
+            CollectionAssert.AreEqual(new[] { "float 2" }, back, "an 11th float (the cap, U-WC2-8f2) sends the oldest that is not the first back (WorldKeepRule: the first laid is the hero)");
             gone.Add(layer.Admit(WorldVerb.Snap, () => back.Add("snap 1")));
             gone.Add(layer.Admit(WorldVerb.Snap, () => back.Add("snap 2")));
-            CollectionAssert.AreEqual(new[] { "float 1", "snap 1" }, back, "a 2nd snap sends the snapped one back");
-            Assert.AreEqual(4, layer.Laid.Count, "3 floats and 1 snap on the wall");
+            CollectionAssert.AreEqual(new[] { "float 2", "snap 1" }, back, "a 2nd snap sends the snapped one back");
+            Assert.AreEqual(ArrangeShares.AtMostCap + 1, layer.Laid.Count, "10 floats and 1 snap on the wall");
             yield return Frames(2);
             Assert.IsTrue(View != null && View.Shown, "the place's panel is no laid piece: it stays");
             foreach (var g in gone) g();

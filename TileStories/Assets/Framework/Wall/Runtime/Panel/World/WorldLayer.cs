@@ -1,6 +1,6 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
 // The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add), a Dock row replaces the Control rows that hold it; the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
-// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: at ScreenStack.World, the lowest doc's panel settings, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule's gallery wall over the untouched Float pieces round the snapped anchor (a piece the visitor moved stays where it is and may be covered like the others: Fixed; Was = the last arrangement: its kept slots stay, only a relief re-measures; a piece whose slot did not change is not glided), solved once per key, again when the set, the free area, the screen's obstacles (the open wall panels too) or which pieces stand in the way change (a TooFar one also by each TooFarStepM of the visitor's distance), a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each real-size box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid). U-WC2-MARK: each piece's place in the world's draw order (StackOf, WorldStackRule: by its distance from the wall (WallCm), a snapped one as the skin, the held one last) and the tab (Tuck: a place's medallion (its symbol's undisplaced centre) under its own piece moves to the piece's nearest edge, never the edge its bar sits on (no bar shown: any edge), half showing, its label hidden; freed, the marker goes back to what it was before (displacement, label); Untuck on leaving the wall).
+// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: at ScreenStack.World, the lowest doc's panel settings, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule's gallery wall over the untouched Float pieces round the snapped anchor (a piece the visitor moved stays where it is and may be covered like the others: Fixed; Was = the last arrangement: its kept slots stay, only a relief re-measures; a piece whose slot did not change is not glided), solved once per key, again when the set, the free area, the screen's obstacles (the open wall panels too) or which pieces stand in the way change (a TooFar one also by each TooFarStepM of the visitor's distance), a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each real-size box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid). U-WC2-MARK: each piece's place in the world's draw order (StackOf, WorldStackRule: by its distance from the wall (WallCm), a snapped one as the skin, the held one last) and the tab (Tuck: a place's medallion (its symbol's undisplaced centre) under its own piece moves to the piece's nearest edge, never the edge its bar sits on (no bar shown: any edge), half showing, its label hidden; freed, the marker goes back to what it was before (displacement, label); Untuck on leaving the wall). U-WC2-SELECT-1: who goes back is WorldKeepRule's (the arrangement's Rank and FixedRank from each piece's facts, the budget's Over by entry; a touch renews a piece's age: Touch), the pinned snapped piece is the anchor, PieceOf finds an item already in the world.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -49,7 +49,11 @@ namespace TileStories.Wall
 
         public WorldPiece Active { get; private set; }
 
-        internal void Touch(WorldPiece piece) => Active = piece;
+        internal void Touch(WorldPiece piece)
+        {
+            Active = piece;
+            piece.Renew(NextOrder());
+        }
 
         internal void Gone(WorldPiece piece)
         {
@@ -193,6 +197,14 @@ namespace TileStories.Wall
 
         public IReadOnlyCollection<PlaceWorldGroup> Places => _groups.Values;
 
+        public WorldPiece PieceOf(string itemId)
+        {
+            foreach (var g in _groups.Values)
+                foreach (var p in g.Pieces)
+                    if (p != null && !p.Returning && p.Item.Id == itemId) return p;
+            return null;
+        }
+
         public PlaceWorldGroup Place(string poiId)
         {
             if (string.IsNullOrEmpty(poiId)) return null;
@@ -245,29 +257,36 @@ namespace TileStories.Wall
             public WorldVerb Verb;
             public string Entry = "";
             public readonly List<Action> Backs = new();
+            public readonly List<Func<KeepFacts>> Facts = new();
+
+            public KeepFacts Keep(int at) => Facts.Count == 0 ? new KeepFacts(at) : WorldKeepRule.Merge(Facts.ConvertAll(f => f()));
         }
 
         private readonly List<Piece> _laid = new();
 
         public IReadOnlyList<WorldVerb> Laid => _laid.ConvertAll(p => p.Verb);
 
-        public Action Admit(WorldVerb verb, Action back, string entry = "")
+        public Action Admit(WorldVerb verb, Action back, string entry = "", Func<KeepFacts> facts = null)
         {
             var piece = string.IsNullOrEmpty(entry) ? null : _laid.Find(p => p.Verb == verb && p.Entry == entry);
             var gone = new List<Piece>();
             if (piece == null)
             {
-                gone = WorldBudgetRule.Over(Laid, verb).ConvertAll(i => _laid[i]);
+                var keep = new List<KeepFacts>();
+                for (int i = 0; i < _laid.Count; i++) keep.Add(_laid[i].Keep(i));
+                gone = WorldBudgetRule.Over(Laid, verb, keep, facts != null && facts().Pinned).ConvertAll(i => _laid[i]);
                 foreach (var p in gone) _laid.Remove(p);
                 piece = new Piece { Verb = verb, Entry = entry ?? "" };
                 _laid.Add(piece);
             }
             piece.Backs.Add(back);
+            if (facts != null) piece.Facts.Add(facts);
             foreach (var p in gone)
                 foreach (var b in new List<Action>(p.Backs)) b?.Invoke();
             return () =>
             {
                 piece.Backs.Remove(back);
+                if (facts != null) piece.Facts.Remove(facts);
                 if (piece.Backs.Count == 0) _laid.Remove(piece);
             };
         }
@@ -360,7 +379,7 @@ namespace TileStories.Wall
                     if (p == null) continue;
                     var role = p.Role;
                     if (role == ArrangeRole.Member) members.Add(p);
-                    else if (role == ArrangeRole.Anchor && p.RestPicture.HasValue && (anchor == null || p.Order > anchor.Order)) anchor = p;
+                    else if (role == ArrangeRole.Anchor && p.RestPicture.HasValue && (anchor == null || p.Pinned && !anchor.Pinned || p.Pinned == anchor.Pinned && p.Order > anchor.Order)) anchor = p;
                     if (role == ArrangeRole.Obstacle || role == ArrangeRole.Anchor) others.Add(p);
                 }
             members.Sort((a, b) => a.Order.CompareTo(b.Order));
@@ -374,15 +393,18 @@ namespace TileStories.Wall
             var lead = anchor ?? (members.Count > 0 ? members[0] : null);
             var wall = lead != null ? lead.Wall : null;
             if (Arranged != null && Arranged.TooFar && wall != null) key.Append('~').Append(Math.Round(Mathf.Abs(Vector3.Dot(cam.transform.position - wall.position, wall.forward)) / TooFarStepM));
-            foreach (var p in members) key.Append(',').Append(p.Order);
+            foreach (var p in members) key.Append(',').Append(p.Order).Append(p.Pinned ? "p" : "");
             string set = key.ToString();
             Keyed(key.Append('|'), area);
             foreach (var o in obstacles) Keyed(key.Append(';'), o);
             var moved = new List<ScreenRect>();
+            var movers = new List<WorldPiece>();
             foreach (var p in others)
                 if (p != anchor && p.Laid is Rect r && r.width > 0)
                 {
-                    (p.Handled && !p.Carried && !p.Flying ? moved : obstacles).Add(new ScreenRect(r.x, r.y, r.width, r.height));
+                    bool mover = p.Handled && !p.Carried && !p.Flying;
+                    (mover ? moved : obstacles).Add(new ScreenRect(r.x, r.y, r.width, r.height));
+                    if (mover) movers.Add(p);
                     key.Append('#').Append(p.Order);
                 }
             string k = key.ToString();
@@ -395,13 +417,16 @@ namespace TileStories.Wall
                 return;
             }
             var mid = new ScreenPoint(area.L + area.W / 2, area.T + area.H / 2);
+            var rank = WorldKeepRule.Values(members.ConvertAll(p => p.Facts), anchor != null);
             var input = new ArrangeInput
             {
                 Area = area,
                 Pieces = members.ConvertAll(p => p.ArrangeSize(cam, mid)),
                 Obstacles = obstacles,
                 Fixed = moved,
-                Near = members[0].Near(cam, area),
+                Rank = rank,
+                FixedRank = Never(WorldKeepRule.Values(movers.ConvertAll(p => p.Facts), true), movers),
+                Near = members[WorldKeepRule.Hero(members.ConvertAll(p => p.Facts))].Near(cam, area),
                 Shares = WorldClassResolver.ArrangeOf(World, App),
                 PtPerCm = WorldSizeRule.DpPerCm,
                 Gap = KitTheme.Number(WorldPiece.GapToken),
@@ -432,6 +457,13 @@ namespace TileStories.Wall
             for (int i = 0; i < members.Count; i++)
                 if (!(arr.Slots[i] is ArrangeSlot now && before?.Of(input.Pieces[i].Id) is ArrangeSlot was && now.Rect.Equals(was.Rect))) members[i].ArrangeTo(arr.Slots[i]);
             foreach (int i in arr.Back) members[i].Return();
+            foreach (int i in arr.FixedBack) movers[i].Return();
+        }
+
+        private static List<double> Never(List<double> rank, List<WorldPiece> pieces)
+        {
+            for (int i = 0; i < rank.Count; i++) if (pieces[i].Pinned) rank[i] = double.PositiveInfinity;
+            return rank;
         }
 
         private static void Keyed(System.Text.StringBuilder key, ScreenRect r) =>

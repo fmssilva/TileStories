@@ -1,5 +1,5 @@
 // A place's 7 states, what each child shows; the budget's caps.
-// A place's 7 states and what each child shows (§12, §20); the budget's caps. The table is the decision's (_world-container.md §12), with §20's newer lost wall: nothing fades, a snapped piece floats until found.
+// A place's 7 states and what each child shows (§12, §20); the budget's caps. The table is the decision's (_world-container.md §12), with §20's newer lost wall: nothing fades, a snapped piece floats until found. The budget by WorldKeepRule: 1 snapped besides the pinned one, the least important float first (U-WC2-SELECT-1).
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -55,6 +55,21 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { 0 }, WorldBudgetRule.Over(laid, WorldVerb.Snap), "a 2nd snap: the snapped one goes back");
             CollectionAssert.IsEmpty(WorldBudgetRule.Over(laid, WorldVerb.Pass), "the first pass: room");
             CollectionAssert.IsEmpty(WorldBudgetRule.Over(Enumerable.Repeat(WorldVerb.Float, ArrangeShares.AtMostCap - 1).ToList(), WorldVerb.Float), "a 10th float: room");
+        }
+
+        [Test]
+        public void TheSnapCap_OneBesidesThePinned_ASecondReplacesTheFirst_TheBudgetByTheKeepRule()
+        {
+            var snaps = new List<WorldVerb> { WorldVerb.Snap, WorldVerb.Snap };
+            var facts = new List<KeepFacts> { new(1, pinned: true), new(2) };
+            CollectionAssert.AreEqual(new[] { 1 }, WorldBudgetRule.Over(snaps, WorldVerb.Snap, facts), "a 2nd unpinned snap replaces the 1st, never the pinned one");
+            CollectionAssert.IsEmpty(WorldBudgetRule.Over(snaps.Take(1).ToList(), WorldVerb.Snap, facts.Take(1).ToList()), "the pinned one does not count: one more snaps beside it");
+            CollectionAssert.IsEmpty(WorldBudgetRule.Over(new List<WorldVerb> { WorldVerb.Snap }, WorldVerb.Snap, new List<KeepFacts> { new(1) }, pinnedAdding: true), "a pinned newcomer sends no snapped piece back");
+            var floats = Enumerable.Repeat(WorldVerb.Float, ArrangeShares.AtMostCap).ToList();
+            var ff = Enumerable.Range(0, ArrangeShares.AtMostCap).Select(i => new KeepFacts(i, i == 3 ? 9 : 1)).ToList();
+            CollectionAssert.AreEqual(new[] { 3 }, WorldBudgetRule.Over(floats, WorldVerb.Float, ff), "an 11th float: the least important goes, not the oldest");
+            ff[0] = new KeepFacts(0, 10);
+            CollectionAssert.AreEqual(new[] { 3 }, WorldBudgetRule.Over(floats, WorldVerb.Float, ff), "the hero (first laid) is never demoted by its importance");
         }
     }
 }

@@ -1,6 +1,6 @@
 // Several pieces at once: a gallery wall in the free area's points.
 // The first piece (or the snapped anchor) is the hero; the others at 80 % / 60 % of their real size (never above it, floor MinCm on the long side: under it the floor wins, TooFar), laid outward alternating sides, then rows below (round an anchor with no room below: the rows above it); depth hero 0, the others LayerCm × 1 / 2 over WorldDepth.FrontCm. Tight: no air → overlap → smaller → overlap 40-50 % (a piece keeps 70 % of the floor uncovered) → smaller hero → the oldest non-hero back, the newcomer in its slot. Was (the last arrangement): kept slots stay, only newcomers are laid; no room beside them = Recompose (Moved counts the kept ones that moved). Covered = what the pieces in front of it (deeper layer, then newer) hide.
-// Rank (optional, default = the order laid): the lowest is the hero, the highest kept, the lowest non-hero goes back first (the seam for U-WC2-SELECT-1). Pure (spec: U-WC2-STUDY5 gallery.js); Broken names each limit an arrangement breaks, and no solve it returns breaks one; one cover limit (the overlap in force) for the anchor, the hero and the hand-moved; obstacles leaving no room send all back; Fixed: pieces the visitor moved, kept where they are, covered like the others (their box inset by half the overlap share); RoleOf: returning = none, moved = obstacle (WorldLayer hands a moved, untouched-now piece as Fixed); no area = all Back, not Solved.
+// Rank (optional, default = the order laid; WorldKeepRule.Values): the lowest is the hero, the highest kept, the lowest non-hero goes back first; FixedRank (optional): when even the top piece (the newcomer) has no slot, the hand-moved go back one by one, the lowest first (+∞ never), FixedBack names them. Pure (spec: U-WC2-STUDY5 gallery.js); Broken names each limit an arrangement breaks, and no solve it returns breaks one; one cover limit (the overlap in force) for the anchor, the hero and the hand-moved; obstacles leaving no room send all back; Fixed: pieces the visitor moved, kept where they are, covered like the others (their box inset by half the overlap share); RoleOf: returning = none, moved = obstacle (WorldLayer hands a moved, untouched-now piece as Fixed); no area = all Back, not Solved.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -55,9 +55,27 @@ namespace TileStories.Wall
         public ArrangeShares Shares = ArrangeShares.Default;
         public double PtPerCm = WorldSizeRule.DpPerCm, Gap = 8;
         public Arrangement Was;
-        public List<double> Rank;
+        public List<double> Rank, FixedRank;
 
         public double RankOf(int i) => Rank != null && i < Rank.Count ? Rank[i] : i;
+
+        public int Top
+        {
+            get
+            {
+                int t = 0;
+                for (int i = 1; i < (Pieces?.Count ?? 0); i++) if (RankOf(i) >= RankOf(t)) t = i;
+                return t;
+            }
+        }
+
+        internal ArrangeInput Without(IReadOnlyCollection<int> fixedGone)
+        {
+            var o = (ArrangeInput)MemberwiseClone();
+            o.Fixed = (Fixed ?? new List<ScreenRect>()).Where((_, i) => !fixedGone.Contains(i)).ToList();
+            o.FixedRank = null;
+            return o;
+        }
 
         public int Hero
         {
@@ -74,7 +92,7 @@ namespace TileStories.Wall
     {
         public readonly List<ArrangeSlot?> Slots = new();
         public readonly List<string> Ids = new();
-        public readonly List<int> Back = new();
+        public readonly List<int> Back = new(), FixedBack = new();
         public double Overlap;
         public ArrangeRelief Relief;
         public int Moved;
@@ -108,6 +126,25 @@ namespace TileStories.Wall
         }
 
         public static Arrangement Of(ArrangeInput input)
+        {
+            var a = Solve(input);
+            int nf = input.Fixed?.Count ?? 0;
+            if (input.FixedRank == null || nf == 0 || (input.Pieces?.Count ?? 0) == 0) return a;
+            int top = input.Top;
+            if (!a.Back.Contains(top)) return a;
+            var gone = new List<int>();
+            foreach (int f in Enumerable.Range(0, nf).Where(i => !(i < input.FixedRank.Count && double.IsPositiveInfinity(input.FixedRank[i]))).OrderBy(i => i < input.FixedRank.Count ? input.FixedRank[i] : i).ThenBy(i => i))
+            {
+                gone.Add(f);
+                var b = Solve(input.Without(gone));
+                if (b.Back.Contains(top)) continue;
+                b.FixedBack.AddRange(gone.OrderBy(x => x));
+                return b;
+            }
+            return a;
+        }
+
+        private static Arrangement Solve(ArrangeInput input)
         {
             var sh = input.Shares.Valid ? input.Shares : ArrangeShares.Default;
             var pieces = input.Pieces ?? new List<ArrangePiece>();

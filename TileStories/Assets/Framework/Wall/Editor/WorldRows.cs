@@ -1,5 +1,5 @@
 // In the world rows: 1.2.8 (App), 2.5 (this wall), each client's cell.
-// U-WC2-DEPTH: World layers (read only, WorldStackRule.Layers, its ▶ Layers: head-on, 45°, pushed back) and Classes › Marker › In front of the wall. U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at. U-WC2-8f: At once › Overlap · Overlap at most, the At once ▶ (WorldStatesDemo.AtOnce, one case a press); U-WC2-8f2: Layers apart (step_cm) · Smallest on screen · At most. U-WORLD-LAYERS-1: World layers lists the typed rows (WorldLayerId) with what hides each, the lost wall and who gives way; Classes › Wall panel › In front of the wall (WorldClassResolver.PanelCmOf, empty 10 cm).
+// U-WC2-DEPTH: World layers (read only, WorldStackRule.Layers, its ▶ Layers: head-on, 45°, pushed back) and Classes › Marker › In front of the wall. U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at. U-WC2-8f: At once › Overlap · Overlap at most, the At once ▶ (WorldStatesDemo.AtOnce, one case a press); U-WC2-8f2: Layers apart (step_cm) · Smallest on screen · At most. U-WORLD-LAYERS-1: World layers lists the typed rows (WorldLayerId) with what hides each, the lost wall and who gives way; Classes › Wall panel › In front of the wall (WorldClassResolver.PanelCmOf, empty 10 cm). U-WC2-SELECT-1: At once › Which stay (read only, WorldKeepRule.Line) and its ▶ Who stays (WorldStatesDemo.KeepCases, one case a press).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -174,7 +174,7 @@ namespace TileStories.Editor
             return string.Join(" · ", PlaceGroupRule.Children.Zip(PlaceGroupRule.Row(v), (c, x) => c + " " + PlaceGroupRule.Name(x))) + (v.Inert ? " · the wall inert" : "");
         }
 
-        public static string AtOnce() => string.Join(" · ", WorldBudgetRule.Verbs.Select(v => v + " " + WorldBudgetRule.Cap(v))) + "; one more sends the oldest back, and so does no room even at Overlap at most";
+        public static string AtOnce() => string.Join(" · ", WorldBudgetRule.Verbs.Select(v => v + " " + WorldBudgetRule.Cap(v))) + " (Snap: besides the pinned one); one more sends back the first in Which stay, and so does no room even at Overlap at most";
 
         public const string AtOnceWords = "▶ Several pieces on the Game view";
         internal static Func<int, bool> AtOnceForTest;
@@ -193,6 +193,24 @@ namespace TileStories.Editor
             if (AtOnceForTest != null) AtOnceForTest(_atOnceStep);
             else WorldStatesDemo.AtOnce(UnityEngine.Object.FindFirstObjectByType<WallSession>(), WorldStatesDemo.AtOnceCases[_atOnceStep]);
             _atOnceStep = (_atOnceStep + 1) % WorldStatesDemo.AtOnceCases.Length;
+        }
+
+        public const string WhichStayRow = AppPrefix + "which-stay", WhoStaysWords = "▶ Who stays";
+        internal static Func<int, bool> WhoStaysForTest;
+        private static int _keepStep;
+
+        [EditorRow(WhichStayRow)]
+        private static void DrawWhichStay(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            EditorRowDrawers.Passive(row, WorldKeepRule.Line);
+            bool playing = PlayingForTest?.Invoke() ?? Application.isPlaying;
+            bool go;
+            using (new EditorGUI.DisabledScope(!playing))
+                go = EditorRowDrawers.Press(row, playing ? WhoStaysWords + " (" + WorldStatesDemo.KeepCases[_keepStep].Name + ")" : PlayFirst);
+            if (!go || !playing) return;
+            if (WhoStaysForTest != null) WhoStaysForTest(_keepStep);
+            else WorldStatesDemo.AtOnce(UnityEngine.Object.FindFirstObjectByType<WallSession>(), WorldStatesDemo.KeepCases[_keepStep]);
+            _keepStep = (_keepStep + 1) % WorldStatesDemo.KeepCases.Length;
         }
 
         public const string AppArrangeRow = AppPrefix + "arrange-overlap", WallArrangeRow = WallPrefix + "arrange-overlap",

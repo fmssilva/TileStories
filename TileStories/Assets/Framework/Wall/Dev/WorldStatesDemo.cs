@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: 1-10 floats from the wall's card pictures (Pictures: distinct files, alternating shapes), real sizes AtOnceCm (the crowded card CrowdCm over a tall dock), every marker standing in front of the wall moved onto the wall plane (OnTheWall, MarkerCm, reseated; the test room's mid-room markers would stand in front of the gallery; Reset puts them back), one a 3D (Model: its still, no frame), the scroll flow (StaggerS: the snapped piece, then one float each), laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case), Record (5.1's ▶: one record's world data as a float): the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again. U-WC2-MARK: no state hides the wall's markers; they draw under the pieces (WorldStackRule) and the place's own one shows as a tab at its piece's edge. U-WC2-DEPTH: Layers (1.2.8 › World layers ▶, LayerViews: Front, 45°): the place's own snapped + 2 floats, the newest pushed back to PushedCm (PushBack) once they settle, and the reserved rows' placeholders (Reserve, seated through WorldLayers, each over what it must read against: Surface flat under the snapped piece's corner, 3D helpers under the move arrows, Opaque 3D 20 cm off over a float's corner, or where the caller says; U-WORLD-LAYERS-1); prints on the Panorama wall. Shape: the wall as its own faces, a U (UArmShare, two +90 turns) or Round12 (12 faces 30 degrees apart), in memory only, Reset puts its own back; each helper (Look, Reserve, OnTheWall, At) stands on its place's face (FaceOf), a placeholder only over a drawing within OverFaceCm of that face (U-WORLD-FACES).
+// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: 1-10 floats from the wall's card pictures (Pictures: distinct files, alternating shapes), real sizes AtOnceCm (the crowded card CrowdCm over a tall dock), every marker standing in front of the wall moved onto the wall plane (OnTheWall, MarkerCm, reseated; the test room's mid-room markers would stand in front of the gallery; Reset puts them back), one a 3D (Model: its still, no frame), the scroll flow (StaggerS: the snapped piece, then one float each), laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case), Record (5.1's ▶: one record's world data as a float): the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again. U-WC2-MARK: no state hides the wall's markers; they draw under the pieces (WorldStackRule) and the place's own one shows as a tab at its piece's edge. U-WC2-DEPTH: Layers (1.2.8 › World layers ▶, LayerViews: Front, 45°): the place's own snapped + 2 floats, the newest pushed back to PushedCm (PushBack) once they settle, and the reserved rows' placeholders (Reserve, seated through WorldLayers, each over what it must read against: Surface flat under the snapped piece's corner, 3D helpers under the move arrows, Opaque 3D 20 cm off over a float's corner, or where the caller says; U-WORLD-LAYERS-1); prints on the Panorama wall. Shape: the wall as its own faces, a U (UArmShare, two +90 turns) or Round12 (12 faces 30 degrees apart), in memory only, Reset puts its own back; each helper (Look, Reserve, OnTheWall, At) stands on its place's face (FaceOf), a placeholder only over a drawing within OverFaceCm of that face (U-WORLD-FACES). U-WC2-SELECT-1: KeepCases (1.2.8 › Which stay ▶ «Who stays»: the study's F1 and F3 before and after; Steps: f<importance> a float from its own thumbnail, s another place's snapped; Pin: the place's own snapped is the pinned item), laid one by one.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -108,9 +108,9 @@ namespace TileStories.Wall
 #endif
         }
 
-        public static WorldPiece Lay(WallSession session, PlaceWorldGroup group, string place, bool carried, Rect? origin = null, PlacingHold hold = PlacingHold.Follow)
+        public static WorldPiece Lay(WallSession session, PlaceWorldGroup group, string place, bool carried, Rect? origin = null, PlacingHold hold = PlacingHold.Follow, bool pinned = false)
         {
-            var item = new WorldItem { Id = "demo-" + place, Picture = WallPanelDemo.Guide(session, place).Photo };
+            var item = new WorldItem { Id = "demo-" + place, Picture = WallPanelDemo.Guide(session, place).Photo, Pinned = pinned, Owner = pinned ? AtOnceOwner : "" };
             item.World.w = WorldMediaRule.Address(place);
             var aids = Aids(session, hold);
             var piece = group.Lay(item, carried ? aids.Carried() : aids, origin ?? DockRect());
@@ -302,12 +302,22 @@ namespace TileStories.Wall
         {
             public readonly string Name;
             public readonly int Floats;
-            public readonly bool Snapped, Tight, Crowd, Model;
+            public readonly bool Snapped, Tight, Crowd, Model, Pin;
             public readonly float StaggerS;
+            public readonly string[] Steps;
 
             public AtOnceCase(string name, int floats, bool snapped = false, bool tight = false, bool crowd = false, bool model = false, float staggerS = 0f) =>
-                (Name, Floats, Snapped, Tight, Crowd, Model, StaggerS) = (name, floats, snapped, tight, crowd, model, staggerS);
+                (Name, Floats, Snapped, Tight, Crowd, Model, StaggerS, Pin, Steps) = (name, floats, snapped, tight, crowd, model, staggerS, false, null);
+
+            public AtOnceCase(string name, string steps, bool pin) =>
+                (Name, Steps, Floats, Snapped, Pin, StaggerS, Tight, Crowd, Model) = (name, steps.Split(' '), steps.Split(' ').Length, pin, pin, WorldStatesDemo.StaggerS, false, false, false);
         }
+
+        public static readonly AtOnceCase[] KeepCases =
+        {
+            new("F1 before: importance 1, 2, 5", "f1 f2 f5", false), new("F1 after: then 6, 3, none", "f1 f2 f5 f6 f3 f0", false),
+            new("F3 before: the item pinned + 1, 2, 5", "f1 f2 f5", true), new("F3 after: two more snapped, then 6", "f1 f2 f5 s s f6", true),
+        };
 
         public static readonly AtOnceCase[] AtOnceCases =
         {
@@ -341,49 +351,63 @@ namespace TileStories.Wall
             var photos = session.SpawnedMarkers.Where(m => m != null && m.PoiId != place).Select(m => m.PoiId).Distinct().Where(o => WallPanelDemo.Guide(session, o).Photo != null).ToList();
             if (photos.Count == 0) photos.Add(place);
             var pictures = Pictures(session);
-            var thumbs = new List<(TsPictureLink link, WorldItem item)>();
+            var thumbs = new List<(TsPictureLink link, WorldItem item, string snapOf)>();
+            var steps = c.Steps ?? Enumerable.Repeat("f", c.Floats).ToArray();
+            int floats = 0, snaps = 0;
             if (c.Snapped)
             {
                 var own = new TsPictureLink(WallPanelDemo.Guide(session, place).Photo as Texture2D, "", WallPanelDemo.Guide(session, place).Name) { name = "at-once-own" };
                 row.Add(own);
                 AtOnceThumbnails.Add(own);
             }
-            for (int i = 0; i < c.Floats; i++)
+            foreach (var step in steps)
             {
+                if (step == "s")
+                {
+                    thumbs.Add((null, null, photos[snaps++ % photos.Count]));
+                    continue;
+                }
+                int i = floats++;
                 string o = photos[i % photos.Count];
                 var picture = pictures.Count > 0 ? pictures[i % pictures.Count] : WallPanelDemo.Guide(session, o).Photo;
                 var item = new WorldItem { Id = "at-once-" + i + "-" + o, Picture = picture, Owner = AtOnceOwner };
                 item.World.verb = MediaWorldVerbs.Float;
                 item.World.width_cm = c.Crowd ? CrowdCm : AtOnceCm[i % AtOnceCm.Length];
                 if (c.Model && i == 1) item.Kind = MediaKind.Model;
+                item.Importance = step.Length > 1 ? int.Parse(step.Substring(1)) : 0;
                 var link = new TsPictureLink(item.Picture as Texture2D, "", WallPanelDemo.Guide(session, o).Name) { name = "at-once-" + i };
                 row.Add(link);
                 AtOnceThumbnails.Add(link);
-                thumbs.Add((link, item));
+                thumbs.Add((link, item, null));
             }
             DemoPage = new PathPage(AtOnceOwner, DemoDock) { Router = () => null, Motion = false };
             DemoPage.Open(AtOnceOwner, "demo");
             void LayAll()
             {
-                if (c.Snapped) AtOncePieces.Add(Lay(session, group, place, false, Rect(AtOnceThumbnails[0])));
+                if (c.Snapped) AtOncePieces.Add(Lay(session, group, place, false, Rect(AtOnceThumbnails[0]), pinned: c.Pin));
                 if (c.StaggerS > 0f) { session.StartCoroutine(Stagger()); return; }
-                foreach (var (link, item) in thumbs) LayOne(link, item);
+                foreach (var (link, item, snapOf) in thumbs) LayOne(link, item, snapOf);
                 laid?.Invoke(AtOncePieces);
             }
-            void LayOne(TsPictureLink link, WorldItem item)
+            void LayOne(TsPictureLink link, WorldItem item, string snapOf)
             {
+                if (snapOf != null)
+                {
+                    AtOncePieces.Add(LayEntry(session, group, snapOf, snapOf, ""));
+                    return;
+                }
                 var piece = group.Lay(item, Aids(session), Rect(link) ?? DockRect());
                 Commands(piece);
                 AtOncePieces.Add(piece);
             }
             System.Collections.IEnumerator Stagger()
             {
-                foreach (var (link, item) in thumbs)
+                foreach (var (link, item, snapOf) in thumbs)
                 {
                     float t = Time.realtimeSinceStartup;
                     while (Time.realtimeSinceStartup - t < c.StaggerS) yield return null;
                     if (DemoDock == null) yield break;
-                    LayOne(link, item);
+                    LayOne(link, item, snapOf);
                 }
                 laid?.Invoke(AtOncePieces);
             }

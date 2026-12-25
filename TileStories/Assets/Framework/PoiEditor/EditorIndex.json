@@ -8286,9 +8286,20 @@
          "status": "decided",
          "part": "ap:world",
          "source": "WorldBudgetRule",
-         "help": "Read only: how many pieces the wall holds at the same time, by how each sits: snapped, over a snapped one, floating (up to 10), passing. How many floating pieces fit is the gallery's (At once › Overlap and the cells below): one more than fits sends the oldest that is not the first back to its dock. The play button lays several pieces on the running wall, one case a press: one to three floating, a fourth, six, ten, one snapped with two, three or five floating, a tight free area, pieces too large for the card to stay beside them (Play first).",
+         "help": "Read only: how many pieces the wall holds at the same time, by how each sits: snapped, over a snapped one, floating (up to 10), passing. How many floating pieces fit is the gallery's (At once › Overlap and the cells below): one more than fits sends back the first in Which stay (untagged: the oldest that is not the first). The play button lays several pieces on the running wall, one case a press: one to three floating, a fourth, six, ten, one snapped with two, three or five floating, a tight free area, pieces too large for the card to stay beside them (Play first).",
          "block": "U-WC2-1",
          "mark": "new (U-WC2-1)"
+        },
+        {
+         "id": "app.design-system.in-the-world.which-stay",
+         "name": "At once › Which stay",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "WorldKeepRule",
+         "help": "Read only: when there is no room, who goes back to its dock first, from kept longest to first back: the pinned piece (the open item page's own item, the picture the Guide is showing) never goes while its page is open; then the newest or last touched; then the first laid (the main one, whatever its importance); then the ones the visitor moved by hand (only as the last resort, the oldest first); then the rest by their block's importance in its three groups (1-3, 4-6, 7-10; the lower group goes first, the oldest of a group first, a touch renews a piece's age). Snapped pieces go back only for another snapped one: one besides the pinned one. A piece sent back never comes back by itself. No new field: the block's importance (Places › a POI › Card) decides; with no importance every piece counts as 1, so the oldest goes. The play button lays one flow a press on the running wall: About with tagged pictures, before and after, and an item page with its item pinned, before and after two more snapped ones (Play first).",
+         "block": "U-WC2-SELECT-1",
+         "mark": "new (U-WC2-SELECT-1)"
         },
         {
          "id": "app.design-system.in-the-world.arrange-overlap",
@@ -16962,7 +16973,7 @@
          "status": "decided",
          "data": "D.poi.card.tags",
          "part": "mcard",
-         "help": "On each block's collapsed row: 1-10 in the three groups' colours, Never after them; a block's Tell me more importance in its foldout.",
+         "help": "On each block's collapsed row: 1-10 in the three groups' colours, Never after them; a block's Tell me more importance in its foldout. It decides what each Depth tells, and which pictures stay in the world when there is no room (the lower group goes back first; 1.2.8 › At once › Which stay).",
          "block": "M3"
         },
         {
@@ -26832,9 +26843,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1121,
+  "rows": 1122,
   "rowsAddedFromLog": 96,
-  "decided": 1020,
+  "decided": 1021,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,
