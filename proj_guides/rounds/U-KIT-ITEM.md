@@ -1,7 +1,7 @@
 # U-KIT-ITEM · app-tab · the item page skeleton in the kit (full view, continuous panels, in-page lists, points), Media becomes its first client
 Size: L
 Stage: build
-Base: 7a8f21874
+Base: c7c98dd67
 Paths: TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Dev/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/AppShell/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/PoiEditor/Tests/EditMode/ComponentsEditorNodeTests.cs; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/app-tab/*; proj_guides/domains/media/_media.md; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; tools/kit_lint.baseline; tools/token_lint.baseline; tools/kit_lint.py; tools/kit_catalog.py; tools/tests/*; TestEvidence/rounds/U-KIT-ITEM/*
 Model: Opus, medium
 Unity: yours for the build (free now).
@@ -19,13 +19,13 @@ Look: decided prints in TestEvidence/rounds/U-MD-* / media/unity md-0x (the item
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | design | skeleton demo + Media item page in 4 looks: rest, panel dragged, magnets, hidden ⌃, full view with commands and after 2 s, Animate playing in page, points | img: TestEvidence/rounds/U-KIT-ITEM/item.jpg | looked at vs the decided prints | open |
-| 2 | code | one skeleton owns full view, divider, magnets, in-page lists, points; Media hands data only | test: ItemSkeletonSceneTests | green | open |
-| 3 | code | guard: a page re-implementing full view / panel drag goes red (planted) | test: UiKitGuardTests | green | open |
-| 4 | editor | App-tab node for the item skeleton (rows + ▶ demo); min height and magnets read from tokens | test: ComponentsEditorNodeTests | green | open |
-| 5 | data | n/a unless the plan finds a data key; panel height and scroll per item stay session memory in the page state | test: ItemSkeletonSceneTests | restore after link and back | open |
-| 6 | settings | Reduced motion → magnets instant, no slide | test: ItemSkeletonSceneTests | green | open |
-| 7 | navigation | full view not in the path; ‹ / back leaves full view first, then the page; back from a link restores heights, scroll, time | test: ItemSkeletonSceneTests | green | open |
+| 1 | design | skeleton demo + Media item page in 4 looks: rest, panel dragged, magnets, hidden ⌃, full view with commands and after 2 s, Animate playing in page, points | img: TestEvidence/rounds/U-KIT-ITEM/item.jpg | looked at vs the decided prints | done |
+| 2 | code | one skeleton owns full view, divider, magnets, in-page lists, points; Media hands data only | test: ItemSkeletonSceneTests | green | done |
+| 3 | code | guard: a page re-implementing full view / panel drag goes red (planted) | test: UiKitGuardTests | green | done |
+| 4 | editor | App-tab node for the item skeleton (rows + ▶ demo); min height and magnets read from tokens | test: ComponentsEditorNodeTests | green | done |
+| 5 | data | n/a unless the plan finds a data key; panel height and scroll per item stay session memory in the page state | test: ItemSkeletonSceneTests | restore after link and back | done |
+| 6 | settings | Reduced motion → magnets instant, no slide | test: ItemSkeletonSceneTests | green | done |
+| 7 | navigation | full view not in the path; ‹ / back leaves full view first, then the page; back from a link restores heights, scroll, time | test: ItemSkeletonSceneTests | green | done |
 
 ## Go
 Plan A accepted (TestEvidence/rounds/U-KIT-ITEM/plan.md): TsItemPage (L5, on PageView → PathPage), TsItemPanel / TsPlayList / TsPointList (L4), ItemSplitRule + ItemFullRule, ItemPageState held per item by Media, the 3 cm tokens, PagePlace.World hook only, kit_lint §22 + mirror guard with a planted case, ComponentGalleryItemPage demo + 1.2.6 rows. Answers:
@@ -37,3 +37,26 @@ Plan A accepted (TestEvidence/rounds/U-KIT-ITEM/plan.md): TsItemPage (L5, on Pag
 6. Full-screen seconds stay a Media data row in 1.2.9 handed to the skeleton.
 7. 3D parts list and tour stop panel stay Media panel sections.
 Reviewer before the final run. Prints vs the decided prints (item-aspeto, md-08, md-16, md-15-full) in 4 looks.
+
+## Baseline
+
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/Theme.default.asset — the theme's off-prefix names move to level names in U-THEME-RENAME (this round adds 3 --ts-cmp-item-* tokens only)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Theme/Generated/Theme.default.uss — generated from the theme; its off-prefix names go with U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/AppShell/Tests/PlayMode/MediaGallerySceneTests.cs — test lines read the theme's off-prefix tokens (--ts-topbar-under, --ts-media-strip-tile); they follow U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsPanelBar.cs — reads the theme's off-prefix tokens (--ts-glass-sheet, --ts-panelbar-fade); they move with U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs — reads --ts-media-model-aspect / --ts-media-part-fade, renamed in U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Media/Runtime/Page/Pieces/PanoramaPiece.cs — reads --ts-media-pano-aspect, renamed in U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Lists/Lists.uss — the kit sheet's off-prefix names are renamed in U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Media/Media.uss — the kit sheet's off-prefix names are renamed in U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Mini/Mini.uss — the kit sheet's off-prefix names are renamed in U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/Page.uss — the kit sheet's off-prefix names are renamed in U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemPage.cs — reads --ts-media-stage-tallest (the stage's tallest, shared with Media), renamed in U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Edge/EdgeIndicatorView.cs — not touched by this round (U-KIT-HELPERS-5 commit after the base); its names go with U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsGlint.cs — not touched by this round (U-KIT-HELPERS-5 commit after the base); its names go with U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Effects/Celebrate/CelebrateEffect.cs — not touched by this round (U-KIT-HELPERS-5 commit after the base); its names go with U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/CommandRowsGuardTests.cs — planted test lines quote off-prefix names; they follow U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/ControlGuardTests.cs — test lines quote off-prefix names; they follow U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/GlobalSkinGuardTests.cs — planted test lines quote off-prefix names; they follow U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/KitUseAllowances.cs — allowance reasons quote off-prefix names; they follow U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/KitUseGuardTests.cs — planted test lines quote off-prefix names; they follow U-THEME-RENAME
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/PageTopGuardTests.cs — planted test lines quote off-prefix names; they follow U-THEME-RENAME
