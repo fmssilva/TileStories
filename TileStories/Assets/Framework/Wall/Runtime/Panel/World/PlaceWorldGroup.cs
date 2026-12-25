@@ -1,6 +1,6 @@
 // One place in the world: state, one panel, laid pieces.
 // Enter sets the state and Apply shows each child as PlaceGroupRule's PlaceView says (the one applier: identity, region, page, laid pieces, others; the panel docks when its page says so or when it is Crowded by laid pieces). Open puts a content beside the place (WP-48);
-// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule; a slot waits while its piece still returns); ReturnAll and StopPrint act per owner (ReturnAll(owner) unpins what that owner pinned in place); a Pinned item already in the world is pinned in place, never laid again (U-WC2-SELECT-1); Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client. A spot is centred on the place's undisplaced symbol (a tab or a displacement never drags its piece).
+// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule; a slot waits while its piece still returns); ReturnAll and StopPrint act per owner (ReturnAll(owner) unpins what that owner pinned in place); a Pinned item already in the world is pinned in place, never laid again (U-WC2-SELECT-1); Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client. A Snap spot is its item's 3 points, else its place's outline box (WorldMatchRule, U-WC2-6), else centred on the place's undisplaced symbol at the item's size (a tab or a displacement never drags its piece).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -209,14 +209,45 @@ namespace TileStories.Wall
                 return there;
             }
             string spotId = WorldMediaRule.Spot(item.World);
-            var size = item.SizeM;
-            var piece = WorldPiece.Make(this, _layer, item, aids, Spot(spotId, size), origin, kind, spotId != null ? Marker(spotId)?.Face : null);
+            var spot = Spot(spotId, item);
+            var piece = WorldPiece.Make(this, _layer, item, aids, spot, origin, kind, spotId != null ? FaceOf(spotId, item) : null);
             _pieces.Add(piece);
             if (WorldMediaRule.Aided(piece.Verb) && spotId != null) Enter(PlaceState.Placing);
             Laid?.Invoke(piece);
             if (State == PlaceState.Lost) Apply(Show);
             return piece;
         }
+
+        public Func<Vector3[]> Spot(string placeId, WorldItem item)
+        {
+            item.Fit = null;
+            var session = _layer.Session;
+            if (string.IsNullOrEmpty(placeId) || session == null || WorldMediaRule.Verb(item.World) != WorldVerb.Snap) return Spot(placeId, item.SizeM);
+            var fit = Fit(session.Config, placeId, item);
+            if (fit == null) return Spot(placeId, item.SizeM);
+            item.Fit = fit;
+            var corners = item.CornersOf(fit.Value);
+            return () =>
+            {
+                var face = FaceAt(corners);
+                if (face == null) return null;
+                var world = new Vector3[4];
+                for (int i = 0; i < 4; i++) world[i] = WorldDepth.OnWall(face.TransformPoint(corners[i]), face.position, face.forward);
+                return world;
+            };
+        }
+
+        public static WorldMatch? Fit(WallConfigData config, string placeId, WorldItem item) =>
+            WorldMatchRule.Solve(item.World?.match, item.Aspect) ?? WorldMatchRule.Box(config?.pois?.Find(p => p != null && p.id == placeId), config?.plane, item.Aspect, item.Shape);
+
+        private Transform FaceAt(Vector3[] corners)
+        {
+            var faces = _layer.Session != null ? _layer.Session.Faces : null;
+            return faces?.At((corners[0].x + corners[2].x) / 2 * 100.0);
+        }
+
+        private Transform FaceOf(string placeId, WorldItem item) =>
+            item.Fit is WorldMatch m ? FaceAt(item.CornersOf(m)) : Marker(placeId)?.Face;
 
         public Func<Vector3[]> Spot(string placeId, Vector2 sizeM)
         {

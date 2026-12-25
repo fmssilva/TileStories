@@ -1,4 +1,6 @@
-// Library > 5.1 All media (each record, its rows) and Places > 3.3.4 Media (a place's set)
+// The 5.1 media records and a place's 3.3.4 media set.
+// 5.1: every record, then every card media with no record yet (written with its id on its first edit, DC-241), each a foldout by name, never the id; a row shows only for the kinds it serves; In the world's ▶ is PieceRows.Play (U-WC2-6).
+// 3.3.4: the set PlaceMediaSource reads (its own list, else the card's media greyed), each a link to its record; MD-109's ranges warn, never block; «Make this order the place's own» writes media.items (one Undo, a question before dropping ids that name no record).
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -14,16 +16,6 @@ using TileStories.WallTime;
 
 namespace TileStories.Editor
 {
-    // The media records' rows (MD-31, 302, 109, 142; DC-241):
-    //   - 5.1 The records: every record of the wall, then every card media with no record yet (in memory, id ""), each a foldout
-    //     collapsed to its name (else its file's name; never the id), its kind and its date. Its rows are the index's, drawn on the record
-    //     (EditorPartContext.ForItem); a row shows only for the kinds it serves. A card media's record is written on its first edit:
-    //     it gets its id (RegionLookupRule.NewRecordId) and joins the wall's records; an untouched one writes nothing.
-    //   - 3.3.4 The place's media: the set PlaceMediaSource reads (its own list, else the card's media greyed «from the card»), each a
-    //     link to its record in 5.1; MD-109's ranges warn (never block); «Make this order the place's own» writes media.items; Media
-    //     blocks on the card (MD-142).
-    // The 3D and 360 fields are MediaModelPanoramaRows'; animation fields stay read only until their editor (U-MD9); About is read only
-    // (the card's block editor takes a place's blocks only). Words name things, never ids.
     public static class MediaRecordRows
     {
         public const string RecordsRow = "library.all-media.the-records";
@@ -33,20 +25,14 @@ namespace TileStories.Editor
         public const string PlaceSetRow = "places.a-poi.media.the-place-s-media", MakeOwnRow = "places.a-poi.media.make-own-order",
             MediaBlocksRow = "places.a-poi.media.media-blocks";
 
-        // The question asked before «Make this order the place's own» drops ids that name no record
         [EditorQuestion] internal const string DropMissingQuestion = "media-drop-missing";
 
-        // The declared word fields the rows edit (their cells)
         public static readonly ScopeField Alt = new ScopeField("MediaRecord.alt", ScopeKind.Words);
         public static readonly ScopeField Caption = new ScopeField("MediaRecord.caption", ScopeKind.Words);
         public static readonly ScopeField Credit = new ScopeField("MediaRecord.credit", ScopeKind.Words);
 
-        // ---- 5.1: the records ----
-
-        // A record's foldout key: its id, else its file (a card media with no record yet)
         public static string KeyOf(MediaRecord r) => !string.IsNullOrEmpty(r?.id) ? r.id : "file:" + RegionLookupRule.Key(r?.file);
 
-        // The records 5.1 lists: the wall's, in their order, then each card media with no record (the first place that shows it), once
         public static List<(MediaRecord Record, string Place)> Listed(WallConfigData config, IReadOnlyList<MediaRecord> media)
         {
             var list = (media ?? new List<MediaRecord>()).Where(r => r != null).Select(r => (r, "")).ToList();
@@ -98,12 +84,10 @@ namespace TileStories.Editor
                             using (new EditorGUI.IndentLevelScope())
                                 foreach (var inner in child.Rows) EditorRowDispatch.DrawOne(item, EditorIndex.Shared, node, inner);
                     }
-                // - the first edit of a card media: its record is written, with its id (DC-241); its foldout stays open under the id
                 if (fresh && JsonUtility.ToJson(r) != before) Keep(media, r, place, key);
             }
         }
 
-        // A card media's record joins the wall's records with a new id (its foldout state moves to the id)
         public static void Keep(List<MediaRecord> media, MediaRecord r, string place, string fileKey = null)
         {
             r.id = RegionLookupRule.NewRecordId(media, place);
@@ -111,7 +95,6 @@ namespace TileStories.Editor
             if (fileKey != null && EditorPartContext.IsOpen(RecordsPart, fileKey)) EditorPartContext.SetOpen(RecordsPart, r.id, true);
         }
 
-        // The rows a kind uses (the others never show on it)
         public static bool Serves(string rowId, MediaRecord r)
         {
             string kind = string.IsNullOrEmpty(r?.kind) ? MediaRecordKinds.Picture : r.kind;
@@ -130,7 +113,6 @@ namespace TileStories.Editor
             }
         }
 
-        // Open one record in 5.1 (a link from a place's set): the part, its foldout, the node
         public static void Open(EditorPartContext ctx, MediaRecord r)
         {
             EditorPartContext.SetOpen(RecordsPart, null, true);
@@ -151,7 +133,6 @@ namespace TileStories.Editor
         [EditorRow(P + "caption")] private static void DrawCaption(EditorPartContext c, EditorIndex.Row row) { if (R(c) is MediaRecord r) r.caption = EditorRowDrawers.WordCell(c, row.Name, r.caption, Caption, row.Help); }
         [EditorRow(P + "credit")] private static void DrawCredit(EditorPartContext c, EditorIndex.Row row) { if (R(c) is MediaRecord r) r.credit = EditorRowDrawers.WordCell(c, row.Name, r.credit, Credit, row.Help); }
 
-        // x, y as fractions of the picture ("0.5, 0.4"); empty = its centre
         [EditorRow(P + "focus")]
         private static void DrawFocus(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -164,7 +145,6 @@ namespace TileStories.Editor
         public static string FocusText(float[] focus) =>
             focus == null || focus.Length < 2 ? "" : N(focus[0]) + ", " + N(focus[1]);
 
-        // Two numbers 0-1 (anything else: the centre, empty)
         public static float[] ParseFocus(string typed)
         {
             var parts = (typed ?? "").Split(new[] { ',', ' ', ';' }, StringSplitOptions.RemoveEmptyEntries);
@@ -179,7 +159,6 @@ namespace TileStories.Editor
             if (R(ctx) is MediaRecord r) r.highlight = POIEditorToolWindow.DrawToggleField(row.Name, r.highlight, row.Help);
         }
 
-        // Then & now: the picture of today, another picture record by name, or the wall itself
         [EditorRow(P + "now")]
         private static void DrawNow(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -203,9 +182,10 @@ namespace TileStories.Editor
             if (!(R(ctx) is MediaRecord r)) return;
             r.world ??= new MediaWorld();
             r.world.verb = POIEditorToolWindow.DrawPopupField(row.Name, r.world.verb ?? "", VerbKeys, VerbWords, row.Help);
+            using (new EditorGUI.IndentLevelScope())
+                PieceRows.Play(ctx, row, r);
         }
 
-        // Where it was taken: latitude, longitude and the way it faces (the wall or a model spot read only, with the world's links)
         [EditorRow(P + "spot")]
         private static void DrawSpot(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -258,7 +238,6 @@ namespace TileStories.Editor
                 r.audio_picture = POIEditorToolWindow.DrawPopupField(row.Name, r.audio_picture ?? "", AudioPictureKeys, AudioPictureWords, row.Help);
         }
 
-        // A video's preview: the stretch the gallery plays silently (seconds; 0-0 = none)
         [EditorRow(P + "preview")]
         private static void DrawPreview(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -270,7 +249,6 @@ namespace TileStories.Editor
             if (!Mathf.Approximately(to, r.preview.to)) r.preview.to = Mathf.Max(0f, to);
         }
 
-        // About: read only here (its blocks are edited with the card's block editor when that editor takes a record's list)
         [EditorRow(P + "about")]
         private static void DrawAbout(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -280,7 +258,6 @@ namespace TileStories.Editor
                 + string.Join(", ", blocks.Select(b => EditorRowDrawers.NameOf(b.kind ?? ""))));
         }
 
-        // The animation's look: this wall's Wall Life looks by name, its own marked (read only until Animate, U-MD9)
         [EditorRow(P + "effect-preset")]
         private static void DrawPreset(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -303,7 +280,6 @@ namespace TileStories.Editor
             r.animation.preset = look.id;
         }
 
-        // A button in the value column, its (i) in the column every row's sits in; true when pressed (or a test presses its label)
         public static bool ActionRow(string label, string tip, string help, bool enabled)
         {
             POIEditorToolWindow.DrawEditorRow(out float rowWidth, out _);
@@ -319,7 +295,6 @@ namespace TileStories.Editor
             return press;
         }
 
-        // Every place whose set holds it and the wall's set, each a link
         [EditorRow(P + "used-in-n-places")]
         private static void DrawUses(EditorPartContext ctx, EditorIndex.Row row)
         {
@@ -331,7 +306,6 @@ namespace TileStories.Editor
                     if (POIEditorToolWindow.DrawLinkField(u.Name, "Open " + EditorIndex.Shared.NumberOf(u.Node) + " >") || MediaKitRows.Pressed("Open: " + u.Name)) ctx.SelectNode(u.Node);
         }
 
-        // The sets that hold a record: each place's (its own list or its card's media), then the wall's
         public static List<(string Name, string Node)> UsesOf(WallDocumentSet docs, MediaRecord r)
         {
             var uses = PlacesOf(docs, r).Select(poi => (PlaceName(poi), "places.a-poi")).ToList();
@@ -340,7 +314,6 @@ namespace TileStories.Editor
             return uses;
         }
 
-        // The places whose set holds a record, in the wall's order (each place's own list or its card's media)
         public static List<POIData> PlacesOf(WallDocumentSet docs, MediaRecord r)
         {
             var places = new List<POIData>();
@@ -357,7 +330,6 @@ namespace TileStories.Editor
             return places;
         }
 
-        // A record's home (MD-441): the first place, in the wall's order, whose set holds it ("poi:<id>"); none = "" (it needs a place)
         public static string HomeOf(WallDocumentSet docs, MediaRecord r)
         {
             var first = PlacesOf(docs, r).FirstOrDefault();
@@ -369,8 +341,6 @@ namespace TileStories.Editor
             string name = PlaceText.Name(poi, WordAt.Author);
             return string.IsNullOrEmpty(name) ? "A place with no name" : name;
         }
-
-        // ---- 3.3.4: a place's set ----
 
         private static IReadOnlyList<MediaFile> Files(EditorPartContext ctx, POIData poi) =>
             CardMediaFilesRule.Files(poi, ctx.Documents?.Config?.card_settings, BlockRegistry.Shared);
@@ -418,13 +388,10 @@ namespace TileStories.Editor
             if (press) MakeOwn(poi, media, files);
         }
 
-        // There is something to write: a set from the card, or an own list with ids that name no record
         public static bool CanMakeOwn(POIData poi, IReadOnlyList<MediaRecord> media, IReadOnlyList<MediaFile> files) =>
             PlaceMediaSource.IsExplicit(poi) ? PlaceMediaSource.Unknown(poi, media).Count > 0
                 : PlaceMediaSource.Set(poi, media, files).Items.Count > 0;
 
-        // The set shown now becomes the place's own list (one Undo step: the window's draw pass); a card media with no record gets its
-        // record. Dropping ids that name no record asks first. Returns whether it wrote
         public static bool MakeOwn(POIData poi, List<MediaRecord> media, IReadOnlyList<MediaFile> files)
         {
             int missing = PlaceMediaSource.Unknown(poi, media).Count;
@@ -458,7 +425,6 @@ namespace TileStories.Editor
         private static string D(double v) => v.ToString("0.#####", CultureInfo.InvariantCulture);
     }
 
-    // Media's words in the Editor: a kind's name, a record's title (its name, else its file's; never the id), MD-109's warnings
     public static class MediaEditorWords
     {
         public static string Kind(string kind) => kind switch
@@ -485,7 +451,6 @@ namespace TileStories.Editor
             _ => EditorRowDrawers.NameOf(kind ?? "").ToLowerInvariant(),
         };
 
-        // Its name, else its file's name ("paco_gallery_1"); never its id
         public static string Title(MediaRecord r)
         {
             if (r == null) return "";
@@ -498,14 +463,12 @@ namespace TileStories.Editor
             return name == "" ? "A media with no file" : name;
         }
 
-        // A record's foldout title: "paco_gallery_1 · Photo · 1755" (its date, own or proposed, when it has one)
         public static string Heading(MediaRecord r, TimeRule time)
         {
             string date = MediaWhenRule.Date(r, time);
             return Title(r) + " · " + Kind(MediaKindsRule.KindOf(r)) + (date == "" ? "" : " · " + date) + (string.IsNullOrEmpty(r?.id) ? " · from a card" : "");
         }
 
-        // "Photos: 3 (a place reads best with at least 5)."
         public static string Limit((string Kind, int Count, int Min, int Max) l)
         {
             string plural = Plural(l.Kind);
@@ -513,7 +476,6 @@ namespace TileStories.Editor
             return head + ": " + l.Count + " (a place reads best with " + (l.Count < l.Min ? "at least " + l.Min : "at most " + l.Max) + ").";
         }
 
-        // MD-109's ranges in words: "photos 5-30, videos 0-3, ..."
         public static string Ranges() =>
             string.Join(", ", new[] { MediaRecordKinds.Picture, MediaRecordKinds.Video, MediaRecordKinds.Audio, MediaKindsRule.ThenNow,
                 MediaRecordKinds.Animation, MediaRecordKinds.Model, MediaRecordKinds.Panorama }

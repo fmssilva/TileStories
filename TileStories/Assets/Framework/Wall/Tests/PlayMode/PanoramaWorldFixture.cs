@@ -1,5 +1,5 @@
 // The Panorama dev wall staged for the world's draw-order tests and prints.
-// Loads the printed dev wall (mock AR) once, stands the camera at its face, resets the demo, the flat wall, the camera and the look after each test; Layers lays WorldStatesDemo.Layers and waits for the pieces to settle with the newest pushed back to 3 cm; Layers then stands the reserved rows' placeholders over what they read against (arrows: the move arrows open first); OpaqueOverThePanel opens the place's panel and stands them over it (Opaque 3D half over it, clearly in front; a real pointer arrow (HelpersWorldDemo) at its edge; Surface under its line); Shot prints the Game view to TestEvidence/Wall.
+// Loads the printed dev wall (mock AR) once, stands the camera at its face, resets the demo, the flat wall, the camera and the look after each test; Layers lays WorldStatesDemo.Layers and waits for the pieces to settle with the newest pushed back to 3 cm; Layers then stands the reserved rows' placeholders over what they read against (arrows: the move arrows open first); OpaqueOverThePanel steps the camera back to PanelRoomFrame (the snapped piece on its place's real box, U-WC2-6, leaves no room beside it at the Layers frame; the move arrows opened again, their hide clock restarted), opens the place's panel and stands them over it (Opaque 3D half over it, clearly in front; a real pointer arrow (HelpersWorldDemo) at its edge; Surface under its line); Shot prints the Game view to TestEvidence/Wall.
 // WorldStackSceneTests and WorldLayerCensusTests derive from it (U-WORLD-LAYERS-1); the scene unloads after each fixture.
 using System.Collections;
 using System.Collections.Generic;
@@ -143,10 +143,16 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
+        protected const float PanelRoomFrame = 2.4f;
+
         protected IEnumerator OpaqueOverThePanel()
         {
             string place = Place;
             var group = Layer.Place(place);
+            var snapped = WorldStatesDemo.AtOncePieces.FirstOrDefault(p => p != null && p.IsSnapped);
+            bool arrows = snapped != null && snapped.GizmoOpen;
+            WorldStatesDemo.Look(_session, group, place, DemoView.Front, 1f, 0f, PanelRoomFrame * (float)WorldItem.DefaultWidthM);
+            yield return Wait(0.4f);
             group.Open(WorldClasses.Panel, null, WallPanelDemo.Card(_session, place));
             WallPanelView panel = null;
             yield return Until(() => (panel = OpenPanel) != null);
@@ -160,6 +166,7 @@ namespace TileStories.Tests
             if (line != null) at[WorldLayerId.Surface] = line.bounds.center;
             WorldStatesDemo.Reserve(_session, place, at);
             HelpersWorldDemo.Pointer(_session, b.center + wall.right * b.extents.x, wall.right, "pointer over the panel");
+            if (arrows) snapped.OpenGizmo();
             for (int i = 0; i < 3; i++) yield return null;
             var opaque = WorldStatesDemo.Placeholders.Single(r => r.GetComponent<WorldLayerTag>().Layer == WorldLayerId.Opaque3D);
             Assert.AreEqual(Layer.PanelCm, CmOf(panel.transform.position), 0.3f, "precondition: the panel at its own number off the wall");

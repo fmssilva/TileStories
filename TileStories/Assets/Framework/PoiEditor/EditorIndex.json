@@ -843,7 +843,7 @@
        "kind": "row",
        "status": "Unity-only",
        "part": "tools:scene",
-       "help": "A model's offset, Compare's corners, Wall Life anchors, a zone's shape, the georeference's control points.",
+       "help": "A model's offset, Compare's corners, Wall Life anchors, a zone's shape, the georeference's control points; an item's place on the wall (Place it: a picture's corners, a model's anchor; Match 3 points), from 5.1.",
        "block": "M1"
       },
       {
@@ -19048,7 +19048,7 @@
          "status": "decided",
          "owner": "media",
          "part": "ml:all",
-         "help": "How it shows on the wall: Fit (on its place, aligned), Float (near the place), Pass (across the wall), Over (on a fitted picture); with a place on the wall it fits with the placing hints, without one it floats.",
+         "help": "How it shows on the wall: Fit (on its place, aligned), Float (near the place), Pass (across the wall), Over (on a fitted picture); with a place on the wall it fits with the placing hints, without one it floats. The play button shows it on the running wall as it says: fitting, it flies to its place and snaps (Play first).",
          "block": "U-MD1b",
          "mark": "new (MD-270, U-MD1b)",
          "data": "D.media[].world"
@@ -19060,10 +19060,15 @@
          "status": "decided",
          "owner": "media",
          "part": "ml:all",
-         "help": "The place on the wall this picture fits, by name: the piece flies there and snaps with the placing hints (1.2.8). Empty: it floats near its place. Shown when In the world fits a place or is automatic.",
-         "block": "U-WC2-2",
-         "mark": "new (U-WC2-2)",
-         "data": "D.media[].world.w"
+         "help": "The place on the wall this item fits, by name, and how it sits there. With no points it fills its place's outline at its own shape (a place with no outline: at its marker, its own size). Place it (the default): the item at half strength over the wall in the Scene view, with move, turn and size handles; letting go writes its 3 points (one Undo a drag). Match 3 points (precise): click a point on the item, then the same point on the wall, three times; a 4th pair only shows the error in cm. Back to the place's box clears the points. Shown when In the world fits a place or is automatic.",
+         "block": "U-WC2-6",
+         "mark": "new (U-WC2-2), points (U-WC2-6)",
+         "data": "D.media[].world.w · world.match",
+         "check": {
+          "group": "publish.data-checks",
+          "severity": "warn",
+          "line": "Fits with no place"
+         }
         },
         {
          "id": "library.all-media.best-seen-from",
@@ -19079,9 +19084,14 @@
           "step": 0.1,
           "unit": "m"
          },
-         "help": "How far from the wall the visitor sees this piece best. Empty (grey): Auto, the distance where it fills the share of the screen set in 1.2.8 (Visitor position), for the phone preview's camera; then snapped to the wall's safe standing spots. Stand here puts the Scene view's camera at that spot, facing the piece (a place on the wall first).",
+         "help": "How far from the wall the visitor sees this piece best. Empty (grey): Auto, the distance where it fills the share of the screen set in 1.2.8 (Visitor position), for the phone preview's camera; then snapped to the wall's safe standing spots. Auto measures its real size: its place's box or its 3 points, else its Size in the world. Stand here puts the Scene view's camera at that spot, facing the piece's centre on its own face of the wall (a place on the wall first).",
          "block": "U-WC2-5",
-         "mark": "new (U-WC2-5)"
+         "mark": "new (U-WC2-5)",
+         "check": {
+          "group": "publish.data-checks",
+          "severity": "warn",
+          "line": "Outside the safe spots"
+         }
         },
         {
          "id": "library.all-media.size-in-the-world",
@@ -19096,7 +19106,7 @@
           "step": 1,
           "unit": "cm"
          },
-         "help": "Its real width in the world when it floats (the height comes from the picture, never distorted). The visitor sees it at this size, smaller only when several pieces share the screen, never larger. Empty (grey): 40 cm. A piece that fits its place on the wall takes the place's size (read only). The play button lays it floating on the running wall (Play first).",
+         "help": "Its real width in the world when it floats (the height comes from the picture, never distorted). The visitor sees it at this size, smaller only when several pieces share the screen, never larger. Empty (grey): 40 cm. A piece that fits its place on the wall takes the place's size (read only). Place it shows a floating item at half strength on the wall in the Scene view: sizing it there writes only this size, never a position.",
          "block": "U-WC2-8f2",
          "mark": "new (U-WC2-8f2)"
         },
@@ -19107,7 +19117,7 @@
          "status": "decided",
          "data": "D.media[].world.frame",
          "part": "ml:all",
-         "help": "Whether it shows the frame round it in the world, to tell overlapping pictures apart. By its kind (grey): on for pictures and videos, off for 3D; or On, or Off. The frame's look comes later (U-WC2-7). The play button lays it floating on the running wall (Play first).",
+         "help": "Whether it shows the frame round it in the world, to tell overlapping pictures apart. By its kind (grey): on for pictures and videos, off for 3D; or On, or Off. The frame's look comes later (U-WC2-7).",
          "block": "U-WC2-8f2",
          "mark": "new (U-WC2-8f2)"
         },

@@ -1,6 +1,6 @@
 // Visitor position rows: 1.2.8 and 2.5, 3.1.3 Standing, 5.1 Best seen from.
 // 1.2.8 › Visitor position (fill, shows as, what happens with its ▶ stepping WorldStatesDemo.VisitorSteps, the words) and 2.5's fill; 3.1.3 the safe spots, Too close, the show's spot (wall.json › standing; ▶ stands there);
-// 5.1 a record's Best seen from (Auto in grey from StandingRule over its Size in the world, or its own) and Stand here (the Scene view's camera at the spot). Picks ride on PickForTest and Inherit.PickForTest.
+// 5.1 a record's Best seen from (Auto in grey from StandingRule over its real size: its place's box or 3 points, else its Size in the world; or its own) and Stand here (the Scene view's camera before the spot's centre on its own face, U-WC2-6). Picks ride on PickForTest and Inherit.PickForTest.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -155,7 +155,7 @@ namespace TileStories.Editor
             string test = Pick(ShowSpotOn);
             if (test != null) on = test == "true";
             show.has_spot = on;
-            if (!on) return;
+            if (!WorldSpotRows.AtLayout(ShowSpotRow, on)) return;
             using (new EditorGUI.IndentLevelScope())
             {
                 show.x_m = Number("Show › Along the wall (m)", show.x_m, -50, 50, 0.1f, "Where the finale is watched from, along the wall.");
@@ -170,7 +170,17 @@ namespace TileStories.Editor
                 : POIEditorToolWindow.MediaAssetFor(r.file, settings?.media_resources_path, MediaKind.Image, settings?.default_media_library_resources_path) as Texture;
         }
 
-        public static Vector2 SizeOf(MediaRecord r, WallConfigData config) => new WorldItem { Picture = PictureOf(r, config), World = r?.world ?? new MediaWorld() }.SizeM;
+        public static WorldItem ItemOf(MediaRecord r, WallConfigData config)
+        {
+            bool model = r?.kind == MediaRecordKinds.Model;
+            var item = new WorldItem { Picture = model ? null : PictureOf(r, config), World = r?.world ?? new MediaWorld(), Kind = model ? MediaKind.Model : MediaKind.Image,
+                Box = WorldSpotScene.ModelBox(r, config) };
+            string place = WorldMediaRule.Spot(item.World);
+            if (place != null && WorldMediaRule.Verb(item.World) == WorldVerb.Snap) item.Fit = PlaceWorldGroup.Fit(config, place, item);
+            return item;
+        }
+
+        public static Vector2 SizeOf(MediaRecord r, WallConfigData config) => ItemOf(r, config).SizeM;
 
         public static double AutoOf(WallStanding standing, AppWorldDocument app, WorldDocument wall, Vector2 size)
         {
@@ -198,25 +208,40 @@ namespace TileStories.Editor
             using (new EditorGUI.IndentLevelScope())
             using (new EditorGUI.DisabledScope(!can))
                 if (Button(StandHere, can ? StandHere : StandHere + " (a place on the wall first)") && can)
-                    Stand(ctx, place, r.world.stand_m > 0 ? r.world.stand_m : auto, standing);
+                    Stand(ctx, r, r.world.stand_m > 0 ? r.world.stand_m : auto, standing);
         }
 
-        private static void Stand(EditorPartContext ctx, string placeId, double back, WallStanding standing)
+        private static void Stand(EditorPartContext ctx, MediaRecord r, double back, WallStanding standing)
         {
-            var pois = ctx.Documents?.Config?.pois;
-            var poi = pois?.Find(p => p != null && p.id == placeId);
-            if (poi == null || !POIPositionResolver.TryResolvePosition(poi, out var local, false)) return;
-            var session = UnityEngine.Object.FindFirstObjectByType<WallSession>();
-            var root = session != null ? session.MarkerSpawnRoot : null;
-            Vector3 at = root != null ? root.TransformPoint(local) : local;
-            Vector3 right = root != null ? root.right.normalized : Vector3.right, normal = root != null ? -root.forward.normalized : Vector3.back;
-            var best = StandingRule.Best(Vector3.Dot(at - (root != null ? root.position : Vector3.zero), right), back, back, StandingFlow.Spots(standing),
-                standing?.too_close_m ?? WallStanding.TooCloseDefaultM);
-            Vector3 eye = at + right * (float)(best.Along - Vector3.Dot(at - (root != null ? root.position : Vector3.zero), right)) + normal * (float)best.Back;
+            var config = ctx.Documents?.Config;
+            string place = WorldMediaRule.Spot(r.world);
+            var poi = config?.pois?.Find(p => p != null && p.id == place);
+            if (poi == null) return;
+            var item = ItemOf(r, config);
+            Vector3 centre;
+            if (item.Fit is WorldMatch fit)
+            {
+                var c = item.CornersOf(fit);
+                centre = (c[0] + c[2]) / 2f;
+            }
+            else if (POIPositionResolver.TryResolvePosition(poi, out var local, false)) centre = local;
+            else return;
+            var face = FaceAt(centre.x);
+            var best = StandingRule.Best(centre.x, back, back, StandingFlow.Spots(standing), standing?.too_close_m ?? WallStanding.TooCloseDefaultM);
+            var stand = new Vector3((float)best.Along, centre.y, centre.z - (float)best.Back);
+            Vector3 at = face != null ? face.TransformPoint(centre) : centre, eye = face != null ? face.TransformPoint(stand) : stand;
             if (StandHereForTest != null) { StandHereForTest(eye, at); return; }
             var view = SceneView.lastActiveSceneView;
             if (view == null) return;
-            view.LookAt(at, Quaternion.LookRotation(at - eye, Vector3.up), (float)best.Back, false, false);
+            float fov = view.cameraSettings != null ? view.cameraSettings.fieldOfView : 60f;
+            view.LookAt(at, Quaternion.LookRotation(at - eye, face != null ? face.up : Vector3.up), Vector3.Distance(at, eye) * Mathf.Sin(fov * 0.5f * Mathf.Deg2Rad), false, true);
+        }
+
+        private static Transform FaceAt(double xM)
+        {
+            var session = UnityEngine.Object.FindFirstObjectByType<WallSession>();
+            if (session == null) return null;
+            return Application.isPlaying && session.Config != null ? session.Faces.At(xM * 100.0) : session.MarkerSpawnRoot;
         }
 
         private static float Number(string label, float value, float min, float max, float step, string help)

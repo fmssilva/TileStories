@@ -374,27 +374,6 @@ namespace TileStories.Editor
             return !(k > 0 && b > k && b <= 1);
         }
 
-        public const string ItsPlaceRow = "library.all-media.its-place";
-
-        [EditorRow(ItsPlaceRow)]
-        private static void DrawItsPlace(EditorPartContext ctx, EditorIndex.Row row)
-        {
-            if (!(ctx.Item is MediaRecord r)) return;
-            r.world ??= new MediaWorld();
-            string verb = r.world.verb ?? "";
-            if (verb != "" && verb != MediaWorldVerbs.Fit) return;
-            var pois = ctx.Documents?.Config?.pois ?? new List<POIData>();
-            var keys = new List<string>();
-            var names = new List<string>();
-            for (int i = 0; i < pois.Count; i++)
-            {
-                if (pois[i] == null || string.IsNullOrEmpty(pois[i].id)) continue;
-                keys.Add(WorldMediaRule.Address(pois[i].id));
-                names.Add(EditorNames.Poi(i, pois[i]));
-            }
-            r.world.w = POIEditorToolWindow.DrawReferencePopupField(row.Name, r.world.w ?? "", keys, names, true, row.Help) ?? "";
-        }
-
         public static string Sequence() => "leaves the dock › flies to its spot, or rests at the side nearest it with the phone chevron › outline and arrow while carried › snaps at the overlap › corners, sound, vibration, celebration › Follows: turned away it waits at the edge, back in view it flies home (soft); Stays: it stays on the wall";
 
         [EditorRow(SequenceRow)]

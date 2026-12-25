@@ -1,6 +1,6 @@
 // The parts of a media record: kinds, verbs, chapters, world, views, points.
 // MediaRecord, media/<id>.json; framework shapes (MD-330); every date is a WallTime TimeTag list (MD-348); empty = the framework's value, never written.
-// MediaWorld (MD-196, 270): verb, w: spot, float depth (-1 = framework's), pass path, stand_m (Best seen from, -1 = Auto), width_cm (Size in the world, -1 = 40 cm), frame (MediaFrames, "" = by kind).
+// MediaWorld (MD-196, 270): verb, w: spot, float depth (-1 = framework's), pass path, stand_m (Best seen from, -1 = Auto), width_cm (Size in the world, -1 = 40 cm), frame (MediaFrames, "" = by kind), match (U-WC2-6: 3 item ↔ wall point pairs, a 4th only measures; empty = the w: box).
 using System;
 using System.Collections.Generic;
 using TileStories.Services;
@@ -81,6 +81,14 @@ namespace TileStories.Data
         public float stand_m = -1f;
         public float width_cm = -1f;
         public string frame = "";
+        public List<MediaMatch> match = new List<MediaMatch>();
+    }
+
+    [Serializable]
+    public class MediaMatch
+    {
+        public float[] item = new float[0];
+        public float[] wall = new float[0];
     }
 
     [Serializable]

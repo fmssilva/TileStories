@@ -1,6 +1,6 @@
 // Dev-only backdrop: the wall's printed faces and whole picture
 // The printed dev wall in the Editor (fake AR; _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md section 5): on a plane wall's session, under the markers' root, one unlit quad per face (<content>/Faces/face_<id>.png) and behind them the whole wall (<content>/panorama_manifest.json tiles), PrintDepthM / WallDepthM behind the markers; a face (x0, w, h) cm has its top-left at (x0 / 100, 0, 0) (Quad, FaceCentre: the places' own mapping). Textures load only in the Editor, by path: no scene, Resources or Addressables entry or device build carries one (PanoramaDeviceBuildTests).
-// Stand puts the main camera before a face's centre, far enough (FitMargin) for the whole face; an unknown face moves nothing. On a wall whose faces turn (WallFaces: the U, a round wall) each quad is cut at the faces' edges and stands on its own face (Piece); a faces edit rebuilds it (U-WORLD-FACES).
+// BuildInEditMode lays the same quads, never saved, under the Scene view's «Place it» (WorldSpotScene, U-WC2-6); ClearEditMode takes them away. Stand puts the main camera before a face's centre, far enough (FitMargin) for the whole face; an unknown face moves nothing. On a wall whose faces turn (WallFaces: the U, a round wall) each quad is cut at the faces' edges and stands on its own face (Piece); a faces edit rebuilds it (U-WORLD-FACES).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -53,8 +53,22 @@ namespace TileStories.Wall
             bool first = _root == null;
             if (_root != null) Destroy(_root.gameObject);
             _builtFaces = faces;
-            Build();
+            Build(session.Config.plane);
             if (first) Stand(standAt);
+        }
+
+        public void BuildInEditMode(WallPlaneData plane)
+        {
+            if (Application.isPlaying || _root != null || session == null || plane == null) return;
+            Build(plane);
+            foreach (var t in _root.GetComponentsInChildren<Transform>(true)) t.gameObject.hideFlags = HideFlags.DontSave;
+        }
+
+        public void ClearEditMode()
+        {
+            if (Application.isPlaying || _root == null) return;
+            DestroyImmediate(_root.gameObject);
+            _root = null;
         }
 
         public bool Stand(string faceId)
@@ -75,12 +89,11 @@ namespace TileStories.Wall
         private WallFace FaceOf(string id) =>
             string.IsNullOrEmpty(id) || session?.Config?.plane?.faces == null ? null : session.Config.plane.faces.Find(f => f != null && f.id == id);
 
-        private void Build()
+        private void Build(WallPlaneData plane)
         {
             _root = new GameObject("WallPrintsBackdrop").transform;
             _root.SetParent(session.MarkerSpawnRoot, false);
 #if UNITY_EDITOR
-            var plane = session.Config.plane;
             if (showPrints && plane?.faces != null)
                 foreach (var face in plane.faces)
                     if (face != null) Add("Print " + face.id, contentFolder + "/Faces/face_" + face.id + ".png", face.x0_cm, face.w_cm, face.h_cm, PrintDepthM);
@@ -105,7 +118,7 @@ namespace TileStories.Wall
             var texture = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
             if (texture == null) { TileStories.Services.TsLog.Warn("[Backdrop] no picture at " + texturePath); return; }
             var faces = session.Faces;
-            if (!faces.Turns) { Piece(name, texture, x0Cm, wCm, hCm, depthM, 0, 1, null); return; }
+            if (!faces.Turns || session.Config?.plane == null) { Piece(name, texture, x0Cm, wCm, hCm, depthM, 0, 1, null); return; }
             foreach (var f in session.Config.plane.faces)
             {
                 double a = System.Math.Max(x0Cm, f.x0_cm), b = System.Math.Min(x0Cm + wCm, f.x0_cm + f.w_cm);

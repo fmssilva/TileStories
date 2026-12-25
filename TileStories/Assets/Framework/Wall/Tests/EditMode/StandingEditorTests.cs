@@ -1,6 +1,6 @@
 // Visitor position rows on the real window: one pick per row type.
 // 1.2.8 › Visitor position (fill, ▶ greyed until Play, the words) and 2.5's fill; 3.1.3 Standing (+ Add a spot, Remove, Too close, the show's spot, ▶ stands there);
-// 5.1 Best seen from (Auto, own value, Reset, Stand here), Size in the world and Frame in the world (greyed default, own, Reset, ▶ lays it). One Undo step an edit; wall.json › standing and media world round trip.
+// 5.1 Best seen from (Auto, own value, Reset, Stand here), Size in the world and Frame in the world (greyed default, own, Reset), In the world's one ▶ lays it. One Undo step an edit; wall.json › standing and media world round trip.
 using System.Collections;
 using System.Linq;
 using System.Reflection;
@@ -20,6 +20,7 @@ namespace TileStories.Editor.Tests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
         private const string AppNode = "app.design-system.in-the-world", AppPart = "ap:world", WallNode = "global.orientation-lod-zoom-displacement", WallPart = "g:world";
+        private const string InTheWorldRow = "library.all-media.in-the-world";
         private const string PlacesNode = "places.the-wall", StandingNode = "places.the-wall.standing", SpotsPart = "wall:spots", LeashPart = "wall:leash";
         private readonly System.Collections.Generic.List<(string id, string family, string label, string help, string value)> _drawn = new();
         private PoiEditorWindowHost _window;
@@ -286,12 +287,12 @@ namespace TileStories.Editor.Tests
             var laid = new System.Collections.Generic.List<MediaRecord>();
             PieceRows.LayForTest = r => { laid.Add(r); return true; };
             yield return Repaint();
-            Assert.AreEqual(WorldRows.PlayFirst, _drawn.First(d => d.id == PieceRows.SizeRow && d.family == "press").value, "out of Play: Press Play first");
-            Press(PieceRows.SizeRow);
+            Assert.AreEqual(WorldRows.PlayFirst, _drawn.First(d => d.id == InTheWorldRow && d.family == "press").value, "out of Play: Press Play first");
+            Press(InTheWorldRow);
             Assert.AreEqual(0, laid.Count, "greyed out of Play");
             WorldRows.PlayingForTest = () => true;
             yield return Repaint();
-            Press(PieceRows.FrameRow);
+            Press(InTheWorldRow);
             Assert.AreEqual(1, laid.Count, "in Play the ▶ lays the record");
             Assert.AreSame(Made(), laid[0]);
         }

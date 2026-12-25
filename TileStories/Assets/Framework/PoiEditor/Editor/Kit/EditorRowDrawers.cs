@@ -278,9 +278,9 @@ namespace TileStories.Editor
                 POIEditorToolWindow.TableCellRectProbe?.Invoke("list:" + listField + "|" + id + "|" + control, 0, GUILayoutUtility.GetLastRect());
         }
 
-        public static bool Press(EditorIndex.Row row, string words)
+        public static bool Press(EditorIndex.Row row, string words, string label = null)
         {
-            bool go = POIEditorToolWindow.DrawLinkField(row.Name, words, row.Help, hideLabel: IsFlat(row));
+            bool go = POIEditorToolWindow.DrawLinkField(label ?? row.Name, words, row.Help, hideLabel: IsFlat(row));
             if (TestPick(row, words) != null) go = true;
             Drawn(row, "press", words);
             return go;
