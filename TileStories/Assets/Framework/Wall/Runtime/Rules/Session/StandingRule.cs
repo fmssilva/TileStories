@@ -1,6 +1,6 @@
 // Visitor position: a piece's best spot and the hint to reach it.
 // Pure (U-WC2-5, _world-container.md §14): the piece fills a share of the screen (d = L / (2·tan(fov/2)·fill), the larger of width and height), an own distance wins,
-// the spot snaps to the wall's safe spots; Step turns the visitor's place into OK, Too close, Step back, Come closer or a step aside, with hysteresis, a wait and the pill's pace.
+// the spot snaps to the wall's safe spots; Step turns the visitor's place into OK, Too close, Step back, Come closer (also while the arrangement is TooFar) or a step aside, with hysteresis, a wait and the pill's pace.
 using System;
 using System.Collections.Generic;
 
@@ -84,6 +84,7 @@ namespace TileStories.Wall
         {
             bool close = was == StandingHint.TooClose ? inp.Back < inp.TooCloseM + HysteresisM : inp.Back < inp.TooCloseM;
             if (close) return StandingHint.TooClose;
+            if (inp.TooFar) return StandingHint.ComeCloser;
             double back = inp.Back - inp.Best.Back, along = inp.Along - inp.Best.Along;
             double Band(StandingHint h, StandingHint other) => was == h || was == other ? OkBandM - HysteresisM : OkBandM;
             double outBack = Math.Abs(back) - Band(StandingHint.StepBack, StandingHint.ComeCloser);

@@ -1,6 +1,6 @@
 // The parts of a media record: kinds, verbs, chapters, world, views, points.
 // MediaRecord, media/<id>.json; framework shapes (MD-330); every date is a WallTime TimeTag list (MD-348); empty = the framework's value, never written.
-// MediaWorld (MD-196, 270): verb, w: spot, float depth (-1 = framework's), pass path, stand_m (Best seen from, -1 = Auto).
+// MediaWorld (MD-196, 270): verb, w: spot, float depth (-1 = framework's), pass path, stand_m (Best seen from, -1 = Auto), width_cm (Size in the world, -1 = 40 cm), frame (MediaFrames, "" = by kind).
 using System;
 using System.Collections.Generic;
 using TileStories.Services;
@@ -17,6 +17,12 @@ namespace TileStories.Data
     {
         public const string Fit = "fit", Float = "float", Pass = "pass", Over = "over";
         public static readonly string[] All = { Fit, Float, Pass, Over };
+    }
+
+    public static class MediaFrames
+    {
+        public const string ByKind = "", On = "on", Off = "off";
+        public static readonly string[] All = { ByKind, On, Off };
     }
 
     public static class MediaStands
@@ -73,6 +79,8 @@ namespace TileStories.Data
         public float depth = -1f;
         public List<WallKnot> path = new List<WallKnot>();
         public float stand_m = -1f;
+        public float width_cm = -1f;
+        public string frame = "";
     }
 
     [Serializable]

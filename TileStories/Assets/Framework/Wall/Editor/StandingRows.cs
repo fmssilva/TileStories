@@ -1,6 +1,6 @@
 // Visitor position rows: 1.2.8 and 2.5, 3.1.3 Standing, 5.1 Best seen from.
 // 1.2.8 › Visitor position (fill, what happens with its ▶, the words) and 2.5's fill; 3.1.3 the safe spots, Too close, the show's spot (wall.json › standing; ▶ stands there);
-// 5.1 a record's Best seen from (Auto in grey from StandingRule, or its own) and Stand here (the Scene view's camera at the spot). Picks ride on PickForTest and Inherit.PickForTest.
+// 5.1 a record's Best seen from (Auto in grey from StandingRule over its Size in the world, or its own) and Stand here (the Scene view's camera at the spot). Picks ride on PickForTest and Inherit.PickForTest.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -163,13 +163,14 @@ namespace TileStories.Editor
             }
         }
 
-        public static Vector2 SizeOf(MediaRecord r, WallConfigData config)
+        public static Texture PictureOf(MediaRecord r, WallConfigData config)
         {
             var settings = config?.card_settings;
-            var picture = string.IsNullOrEmpty(r?.file) ? null
+            return string.IsNullOrEmpty(r?.file) ? null
                 : POIEditorToolWindow.MediaAssetFor(r.file, settings?.media_resources_path, MediaKind.Image, settings?.default_media_library_resources_path) as Texture;
-            return new WorldItem { Picture = picture }.SizeM;
         }
+
+        public static Vector2 SizeOf(MediaRecord r, WallConfigData config) => new WorldItem { Picture = PictureOf(r, config), World = r?.world ?? new MediaWorld() }.SizeM;
 
         public static double AutoOf(WallStanding standing, AppWorldDocument app, WorldDocument wall, Vector2 size)
         {

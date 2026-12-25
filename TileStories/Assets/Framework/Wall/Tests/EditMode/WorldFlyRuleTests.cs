@@ -1,7 +1,8 @@
 // The flight, the printer, the pieces at once and the resting clear.
-// 300/400/450 ms by kind (the theme's, app/world.json › fly overrides, the wall's wins); Reduce motion appears in place; a live target; the printer's out / still / back; ≤ 3 Float;
+// 300/400/450 ms by kind (the theme's, app/world.json › fly overrides, the wall's wins); Reduce motion appears in place; a live target; the printer's out / still / back; ≤ 10 Float;
 // a guided piece slides past the dock and the Guide (SnapAidRule.Rest); where a Float rests: WorldArrangeRuleTests. Pure.
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using TileStories.Data;
 using TileStories.Services;
@@ -67,11 +68,12 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void AtMostThreeFloat_TheFourthSendsTheOldestBack_OneSnap()
+        public void AtMostTenFloat_TheEleventhSendsTheOldestBack_OneSnap()
         {
-            var laid = new List<WorldVerb> { WorldVerb.Float, WorldVerb.Snap, WorldVerb.Float, WorldVerb.Float };
+            var laid = new List<WorldVerb> { WorldVerb.Float, WorldVerb.Snap };
+            laid.AddRange(Enumerable.Repeat(WorldVerb.Float, ArrangeShares.AtMostCap - 1));
             CollectionAssert.AreEqual(new[] { 0 }, WorldBudgetRule.Over(laid, WorldVerb.Float), "the oldest Float goes back");
-            CollectionAssert.IsEmpty(WorldBudgetRule.Over(new List<WorldVerb> { WorldVerb.Float, WorldVerb.Float }, WorldVerb.Float), "a third fits");
+            CollectionAssert.IsEmpty(WorldBudgetRule.Over(Enumerable.Repeat(WorldVerb.Float, ArrangeShares.AtMostCap - 1).ToList(), WorldVerb.Float), "a tenth fits");
             CollectionAssert.AreEqual(new[] { 1 }, WorldBudgetRule.Over(laid, WorldVerb.Snap), "one Snap");
         }
 

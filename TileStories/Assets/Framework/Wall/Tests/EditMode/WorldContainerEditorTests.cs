@@ -90,7 +90,7 @@ namespace TileStories.Editor.Tests
             var atOnce = _drawn.FirstOrDefault(d => d.id == WorldRows.AtOnceRow);
             Assert.AreEqual("passive", atOnce.family, "At once is read only");
             StringAssert.Contains("Snap 1", atOnce.value);
-            StringAssert.Contains("Float 3", atOnce.value);
+            StringAssert.Contains("Float 10", atOnce.value);
             Assert.AreEqual(WorldRows.AtOnce(), atOnce.value, "the rule's caps");
             foreach (var s in PlaceGroupRule.States)
                 StringAssert.Contains("Identity ", WorldRows.StateLine(s), "each state's line names its children");
@@ -129,8 +129,11 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
             Pick(WorldRows.OverlapMaxLabel, "60");
             Pick(WorldRows.StepLabel, "15");
+            Pick(WorldRows.MinLabel, "4");
+            Pick(WorldRows.AtMostLabel, "6");
             var a = WorldClassResolver.ArrangeOf(null, Host.Record(WallRegistrations.AppWorld));
-            Assert.AreEqual((0.2, 0.6, 15.0), (System.Math.Round(a.Overlap, 4), System.Math.Round(a.Max, 4), System.Math.Round(a.StepCm, 4)), "the rule reads all three");
+            Assert.AreEqual((0.2, 0.6, 15.0, 4.0, 6), (System.Math.Round(a.Overlap, 4), System.Math.Round(a.Max, 4), System.Math.Round(a.LayerCm, 4), System.Math.Round(a.MinCm, 4), a.AtMost),
+                "the rule reads all five");
             Assert.IsFalse(WorldRows.WarnsOverlap(null, Host.Record(WallRegistrations.AppWorld)));
             Pick(WorldRows.OverlapMaxLabel, "10");
             Assert.IsTrue(WorldRows.WarnsOverlap(null, Host.Record(WallRegistrations.AppWorld)), "at most under Overlap: the warning");
@@ -166,10 +169,10 @@ namespace TileStories.Editor.Tests
             Host.Record(WallRegistrations.AppWorld).arrange = new WorldArrange { step_cm = 20f };
             yield return Repaint();
             Assert.IsFalse(_drawn.Any(d => d.id == WorldRows.AtOnceRow), "the ▶ lives on the App tab only");
-            Assert.AreEqual(20, WorldClassResolver.ArrangeOf(Host.Record(WallRegistrations.World), Host.Record(WallRegistrations.AppWorld)).StepCm, 1e-6, "empty: the App tab's");
+            Assert.AreEqual(20, WorldClassResolver.ArrangeOf(Host.Record(WallRegistrations.World), Host.Record(WallRegistrations.AppWorld)).LayerCm, 1e-6, "empty: the App tab's");
             Pick(WorldRows.StepLabel, "5");
             Assert.AreEqual(5f, Host.Record(WallRegistrations.World).arrange.step_cm, 1e-6, "world.json › arrange.step_cm");
-            Assert.AreEqual(5, WorldClassResolver.ArrangeOf(Host.Record(WallRegistrations.World), Host.Record(WallRegistrations.AppWorld)).StepCm, 1e-6, "the wall wins");
+            Assert.AreEqual(5, WorldClassResolver.ArrangeOf(Host.Record(WallRegistrations.World), Host.Record(WallRegistrations.AppWorld)).LayerCm, 1e-6, "the wall wins");
         }
     }
 }

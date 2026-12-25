@@ -1,6 +1,6 @@
 // Visitor position rows on the real window: one pick per row type.
 // 1.2.8 › Visitor position (fill, ▶ greyed until Play, the words) and 2.5's fill; 3.1.3 Standing (+ Add a spot, Remove, Too close, the show's spot, ▶ stands there);
-// 5.1 Best seen from (Auto, own value, Reset, Stand here). One Undo step an edit; wall.json › standing and media stand_m round trip.
+// 5.1 Best seen from (Auto, own value, Reset, Stand here), Size in the world and Frame in the world (greyed default, own, Reset, ▶ lays it). One Undo step an edit; wall.json › standing and media world round trip.
 using System.Collections;
 using System.Linq;
 using System.Reflection;
@@ -46,6 +46,7 @@ namespace TileStories.Editor.Tests
             StandingRows.PickForTest = null;
             StandingRows.WalkForTest = StandingRows.StandForTest = null;
             StandingRows.StandHereForTest = null;
+            PieceRows.LayForTest = null;
             POIEditorToolWindow.PopupPickForTest = null;
             WorldRows.PlayingForTest = null;
             foreach (var p in new[] { AppPart, WallPart, SpotsPart, LeashPart }) EditorPartContext.SetOpen(p, null, false);
@@ -238,6 +239,61 @@ namespace TileStories.Editor.Tests
 
             Type(StandingRows.BestLabel, "reset");
             Assert.LessOrEqual(Made().world.stand_m, 0f, "Reset: Auto again");
+        }
+
+        [UnityTest]
+        public IEnumerator Library_51_SizeAndFrameInTheWorld_GreyedDefault_Own_OneUndo_Reset_ThePlayLaysIt()
+        {
+            var config = TestWall.Load();
+            var records = WallDataStore.LoadAuthoring(TestPaths.WallData, null).Documents.Items(WallRegistrations.Media);
+            string file = MediaRecordRows.Listed(config, records).Select(x => x.Record).FirstOrDefault(r => r.id == "" && r.kind == MediaRecordKinds.Picture)?.file;
+            Assert.IsNotNull(file, "precondition: a card picture with no record yet");
+            _window = new PoiEditorWindowHost(config, "_showPoiCardContent");
+            OutlineFolds.SetNodeOpen("library.all-media", true);
+            EditorPartContext.SetOpen(MediaRecordRows.RecordsPart, null, true);
+            EditorPartContext.SetOpen(MediaRecordRows.RecordsPart, "file:" + file, true);
+            _window.SetWindowField("_selectedTab", "library");
+            yield return Repaint();
+            POIEditorToolWindow.PopupPickForTest = label => label == "Its place on the wall" ? WorldMediaRule.Address("painting") : null;
+            Send();
+            POIEditorToolWindow.PopupPickForTest = null;
+            yield return Repaint();
+            MediaRecord Made() => Host.Documents.Items(WallRegistrations.Media).Single(r => r.file == file);
+            Assert.AreEqual(PieceRows.FromPlace, _drawn.First(d => d.id == PieceRows.SizeRow).value, "fitting its place: the place's size, read only");
+
+            Made().world.w = "";
+            yield return Repaint();
+            Assert.LessOrEqual(Made().world.width_cm, 0f, "no own size");
+            Assert.AreEqual(WorldItem.DefaultWidthM, new WorldItem { World = Made().world }.WidthM, 1e-6, "empty: the 40 cm default");
+            int undo = _window.UndoStepsLeft;
+            Type(PieceRows.SizeLabel, "55");
+            Assert.AreEqual(55f, Made().world.width_cm, 1e-5, "its own size");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+            Assert.AreEqual(0.55f, StandingRows.SizeOf(Made(), Host.Documents.Config).x, 1e-5, "Best seen from's Auto measures the own size");
+            Type(PieceRows.SizeLabel, "reset");
+            Assert.LessOrEqual(Made().world.width_cm, 0f, "Reset: the default again");
+
+            Assert.AreEqual(PieceRows.ByKind(Made()), "On", "a picture: framed by its kind");
+            undo = _window.UndoStepsLeft;
+            Type(PieceRows.FrameLabel, MediaFrames.Off);
+            Assert.AreEqual(MediaFrames.Off, Made().world.frame, "its own: off");
+            Assert.AreEqual(undo + 1, _window.UndoStepsLeft, "one Undo step");
+            Assert.IsFalse(new WorldItem { World = Made().world }.Framed);
+            Assert.AreEqual(MediaFrames.Off, JsonUtility.FromJson<MediaWorld>(JsonUtility.ToJson(Made().world)).frame, "media › world.frame round trip");
+            Type(PieceRows.FrameLabel, "reset");
+            Assert.AreEqual(MediaFrames.ByKind, Made().world.frame, "Reset: by its kind");
+
+            var laid = new System.Collections.Generic.List<MediaRecord>();
+            PieceRows.LayForTest = r => { laid.Add(r); return true; };
+            yield return Repaint();
+            Assert.AreEqual(WorldRows.PlayFirst, _drawn.First(d => d.id == PieceRows.SizeRow && d.family == "press").value, "out of Play: Press Play first");
+            Press(PieceRows.SizeRow);
+            Assert.AreEqual(0, laid.Count, "greyed out of Play");
+            WorldRows.PlayingForTest = () => true;
+            yield return Repaint();
+            Press(PieceRows.FrameRow);
+            Assert.AreEqual(1, laid.Count, "in Play the ▶ lays the record");
+            Assert.AreSame(Made(), laid[0]);
         }
     }
 }

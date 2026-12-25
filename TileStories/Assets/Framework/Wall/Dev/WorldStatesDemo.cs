@@ -1,6 +1,6 @@
 // The place-states stage: one place on the running wall, each state.
 // The world container's place-states stage (Dev; TileStories.DevTools): one place on the running wall put in each state of PlaceGroupRule; the group applies each state's look (PlaceView), the stage only opens On tap, the card and lays a piece.
-// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: floats from the other places' photos laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case): the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again. U-WC2-MARK: no state hides the wall's markers; they draw under the pieces (WorldStackRule) and the place's own one shows as a tab at its piece's edge. U-WC2-DEPTH: Layers (1.2.8 › World layers ▶, LayerViews: Front, 45°): the place's own snapped + 3 floats, the newest pushed back to PushedCm (PushBack) once they settle, and the reserved rows' placeholders (Reserve, seated through WorldLayers, each over what it must read against: Surface flat under the snapped piece's corner, 3D helpers under the move arrows, Opaque 3D 20 cm off over a float's corner, or where the caller says; U-WORLD-LAYERS-1); prints on the Panorama wall.
+// 1.2.8's ▶ (Place states, Placing hints with Toward: the place whose spot lies farthest off at that angle on the flat wall, a dock open; Follow / Stay (Hold: laid and snapped in that mode, TurnAway: the Mock yaws the camera by TurnShare 0.75 of the horizontal field of view, the flat wall pans by PanShare 0.9 of the screen width; again turns back), Off the wall, Flight, Visitor position (AR only: Standing frames the place from the front, Step back asks the piece to be seen from Too close + the Ok band + StepM; the flat wall has none), Handling with its View and Depth (the move arrows open; Between with a depth: laid and posed from the front, then the camera steps between), At once (AtOnceCases: 1-10 floats from the wall's card pictures (Pictures: distinct files, alternating shapes), real sizes AtOnceCm (the crowded card CrowdCm over a tall dock), every marker standing in front of the wall moved onto the wall plane (OnTheWall, MarkerCm, reseated; the test room's mid-room markers would stand in front of the gallery; Reset puts them back), one a 3D (Model: its still, no frame), the scroll flow (StaggerS: the snapped piece, then one float each), laid together from their own thumbnails in the dock, the place's own snapped, a tall dock for the tight case), Record (5.1's ▶: one record's world data as a float): the visitor standing well, the camera framing the piece), 3.1.3's ▶ and the prints (WorldLayerHoldSceneTests, WorldPlacingSceneTests, OffWallSceneTests, WorldPrintSceneTests, StandingSceneTests, PieceHandlingSceneTests, WorldArrangeSceneTests) call the same Show, Lay, OffWall, Print, Standing, Handling; the docks are kit parts only; Handling's dock thumbnail lays the piece again. U-WC2-MARK: no state hides the wall's markers; they draw under the pieces (WorldStackRule) and the place's own one shows as a tab at its piece's edge. U-WC2-DEPTH: Layers (1.2.8 › World layers ▶, LayerViews: Front, 45°): the place's own snapped + 2 floats, the newest pushed back to PushedCm (PushBack) once they settle, and the reserved rows' placeholders (Reserve, seated through WorldLayers, each over what it must read against: Surface flat under the snapped piece's corner, 3D helpers under the move arrows, Opaque 3D 20 cm off over a float's corner, or where the caller says; U-WORLD-LAYERS-1); prints on the Panorama wall.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -302,15 +302,23 @@ namespace TileStories.Wall
         {
             public readonly string Name;
             public readonly int Floats;
-            public readonly bool Snapped, Tight, Crowd;
+            public readonly bool Snapped, Tight, Crowd, Model;
+            public readonly float StaggerS;
 
-            public AtOnceCase(string name, int floats, bool snapped = false, bool tight = false, bool crowd = false) => (Name, Floats, Snapped, Tight, Crowd) = (name, floats, snapped, tight, crowd);
+            public AtOnceCase(string name, int floats, bool snapped = false, bool tight = false, bool crowd = false, bool model = false, float staggerS = 0f) =>
+                (Name, Floats, Snapped, Tight, Crowd, Model, StaggerS) = (name, floats, snapped, tight, crowd, model, staggerS);
         }
 
         public static readonly AtOnceCase[] AtOnceCases =
         {
-            new("1 floating", 1), new("2 floating", 2), new("3 floating", 3), new("a 4th floating", 4), new("1 snapped + 2", 2, true), new("1 snapped + 3", 3, true), new("tight", 3, false, true), new("crowded card", 3, false, false, true),
+            new("1 floating", 1), new("2 floating", 2), new("3 floating", 3), new("a 4th floating", 4), new("6 floating", 6), new("10 floating", 10),
+            new("1 snapped + 2", 2, true), new("1 snapped + 3", 3, true), new("1 snapped + 5", 5, true), new("4 with a 3D", 4, model: true),
+            new("1 snapped, then 3 by scrolling", 3, true, staggerS: StaggerS), new("tight", 3, false, true), new("crowded card", 10, false, false, true),
         };
+
+        public const float StaggerS = 0.8f;
+
+        public static readonly float[] AtOnceCm = { 50, 40, 35, 45, 40, 40, 30, 45, 35, 30 };
 
         public const string AtOnceOwner = "demo:at-once";
         public const float AtOnceFrame = 1.2f, TightFrame = 0.6f, TightDock = 55f;
@@ -322,6 +330,7 @@ namespace TileStories.Wall
             string place = PlaceOf(session, poiId);
             if (layer == null || place == null) return;
             Reset(session);
+            OnTheWall(session, place);
             var group = layer.Place(place);
             float wide = Camera.main != null ? Mathf.Pow(Mathf.Max(1f, Camera.main.aspect), 1.5f) : 1f;
             Look(session, group, place, view, 1f, 0f, (c.Tight ? TightFrame : AtOnceFrame) * wide * (float)WorldItem.DefaultWidthM);
@@ -331,6 +340,7 @@ namespace TileStories.Wall
             DemoDock.Add(row);
             var photos = session.SpawnedMarkers.Where(m => m != null && m.PoiId != place).Select(m => m.PoiId).Distinct().Where(o => WallPanelDemo.Guide(session, o).Photo != null).ToList();
             if (photos.Count == 0) photos.Add(place);
+            var pictures = Pictures(session);
             var thumbs = new List<(TsPictureLink link, WorldItem item)>();
             if (c.Snapped)
             {
@@ -341,8 +351,11 @@ namespace TileStories.Wall
             for (int i = 0; i < c.Floats; i++)
             {
                 string o = photos[i % photos.Count];
-                var item = new WorldItem { Id = "at-once-" + i + "-" + o, Picture = WallPanelDemo.Guide(session, o).Photo, Owner = AtOnceOwner };
+                var picture = pictures.Count > 0 ? pictures[i % pictures.Count] : WallPanelDemo.Guide(session, o).Photo;
+                var item = new WorldItem { Id = "at-once-" + i + "-" + o, Picture = picture, Owner = AtOnceOwner };
                 item.World.verb = MediaWorldVerbs.Float;
+                item.World.width_cm = c.Crowd ? CrowdCm : AtOnceCm[i % AtOnceCm.Length];
+                if (c.Model && i == 1) item.Kind = MediaKind.Model;
                 var link = new TsPictureLink(item.Picture as Texture2D, "", WallPanelDemo.Guide(session, o).Name) { name = "at-once-" + i };
                 row.Add(link);
                 AtOnceThumbnails.Add(link);
@@ -353,11 +366,24 @@ namespace TileStories.Wall
             void LayAll()
             {
                 if (c.Snapped) AtOncePieces.Add(Lay(session, group, place, false, Rect(AtOnceThumbnails[0])));
+                if (c.StaggerS > 0f) { session.StartCoroutine(Stagger()); return; }
+                foreach (var (link, item) in thumbs) LayOne(link, item);
+                laid?.Invoke(AtOncePieces);
+            }
+            void LayOne(TsPictureLink link, WorldItem item)
+            {
+                var piece = group.Lay(item, Aids(session), Rect(link) ?? DockRect());
+                Commands(piece);
+                AtOncePieces.Add(piece);
+            }
+            System.Collections.IEnumerator Stagger()
+            {
                 foreach (var (link, item) in thumbs)
                 {
-                    var piece = group.Lay(item, Aids(session), Rect(link) ?? DockRect());
-                    Commands(piece);
-                    AtOncePieces.Add(piece);
+                    float t = Time.realtimeSinceStartup;
+                    while (Time.realtimeSinceStartup - t < c.StaggerS) yield return null;
+                    if (DemoDock == null) yield break;
+                    LayOne(link, item);
                 }
                 laid?.Invoke(AtOncePieces);
             }
@@ -371,7 +397,59 @@ namespace TileStories.Wall
 
         public static List<WorldPiece> AtOncePieces { get; } = new();
 
-        public static readonly AtOnceCase LayersCase = new("layers", 3, true);
+        public const float CrowdCm = 150f, StepAspect = 0.2f;
+
+        public static List<Texture2D> Pictures(WallSession session)
+        {
+            var config = session != null ? session.Config : null;
+            var all = new List<Texture2D>();
+            if (config?.pois == null) return all;
+            var media = new ResourcesMediaSource(config.card_settings != null ? config.card_settings.media_resources_path : "");
+            var seen = new HashSet<string>();
+            foreach (var poi in config.pois)
+                foreach (var f in TileStories.Card.CardMediaFilesRule.Files(poi, config.card_settings, TileStories.Card.BlockRegistry.Shared))
+                    if (f.Kind == MediaRecordKinds.Picture && seen.Add(f.File) && media.Load<Texture2D>(f.File) is Texture2D t && t.height > 0) all.Add(t);
+            var order = new List<Texture2D>();
+            while (all.Count > 0)
+            {
+                float last = order.Count > 0 ? (float)order[^1].width / order[^1].height : 0f;
+                var next = all.FirstOrDefault(t => Mathf.Abs((float)t.width / t.height - last) >= StepAspect) ?? all[0];
+                order.Add(next);
+                all.Remove(next);
+            }
+            return order;
+        }
+
+        private static readonly Dictionary<Transform, Vector3> _moved = new();
+
+        private static void OnTheWall(WallSession session, string place)
+        {
+            var root = session != null ? session.MarkerSpawnRoot : null;
+            if (root == null) return;
+            foreach (var marker in session.SpawnedMarkers)
+            {
+                var at = marker != null ? marker.GetComponentInParent<POIAnchor>()?.transform : null;
+                if (at == null || at.parent != root || WorldDepth.Cm(marker.transform.position, root.position, root.forward) <= WorldDepth.MarkerCm + 0.01f) continue;
+                if (!_moved.ContainsKey(at)) _moved[at] = at.localPosition;
+                var p = at.localPosition;
+                at.localPosition = new Vector3(p.x, p.y, 0f) + WorldDepth.Off(Vector3.forward, WorldDepth.MarkerCm);
+                marker.StackOn(root);
+            }
+        }
+
+        private static void BackInTheRoom()
+        {
+            foreach (var kv in _moved)
+                if (kv.Key != null)
+                {
+                    kv.Key.localPosition = kv.Value;
+                    var m = kv.Key.GetComponentInChildren<MarkerView>();
+                    if (m != null && kv.Key.parent != null) m.StackOn(kv.Key.parent);
+                }
+            _moved.Clear();
+        }
+
+        public static readonly AtOnceCase LayersCase = new("layers", 2, true);
         public static readonly DemoView[] LayerViews = { DemoView.Front, DemoView.Left45 };
         public const float PushedCm = 3f;
 
@@ -561,6 +639,25 @@ namespace TileStories.Wall
             return laid[0];
         }
 
+        public const string RecordOwner = "demo:record";
+
+        public static WorldPiece Record(WallSession session, MediaWorld world, Texture picture, MediaKind kind, string poiId = null)
+        {
+            var layer = WorldLayer.Of(session);
+            string place = PlaceOf(session, poiId);
+            if (layer == null || place == null) return null;
+            Reset(session);
+            var group = layer.Place(place);
+            var item = new WorldItem { Id = "record-" + place, Picture = picture != null ? picture : WallPanelDemo.Guide(session, place).Photo, Owner = RecordOwner, Kind = kind };
+            item.World.verb = MediaWorldVerbs.Float;
+            item.World.width_cm = world?.width_cm ?? -1f;
+            item.World.frame = world?.frame ?? "";
+            Look(session, group, place, DemoView.Front, 1f, 0f, AtOnceFrame * item.WidthM);
+            var piece = group.Lay(item, Aids(session), DockRect());
+            Commands(piece);
+            return piece;
+        }
+
         public static WorldPiece LayEntry(WallSession session, PlaceWorldGroup group, string photoOf, string spotOf, string entry)
         {
             var item = new WorldItem { Id = "demo-" + photoOf, Picture = WallPanelDemo.Guide(session, photoOf).Photo, Entry = entry };
@@ -618,6 +715,7 @@ namespace TileStories.Wall
                 printer.Group?.StopPrint(PrintOwner);
                 printer.Close();
             }
+            BackInTheRoom();
             foreach (var g in layer.Places.ToList())
             {
                 foreach (var p in g.Pieces.ToList()) if (p != null) p.Back();

@@ -1,6 +1,6 @@
 // How a media sits in the world: verb and spot.
 // MD-196/216/250: Fit on its w: spot = Snap; Float near the place (no aids); Pass along a path; Over on the snapped piece. "" = auto: Snap with a spot, else Float.
-// Pure: group.Lay asks it; a Snap without a spot floats.
+// Pure: group.Lay asks it; a Snap without a spot floats. WidthM: width_cm (≤ 0 = ArrangeShares.DefaultCm); Framed: frame on/off, "" = by kind (picture, video on; 3D off).
 using TileStories.Data;
 
 namespace TileStories.Wall
@@ -31,5 +31,14 @@ namespace TileStories.Wall
         }
 
         public static bool Aided(WorldVerb verb) => verb == WorldVerb.Snap;
+
+        public static float WidthM(MediaWorld world) => (float)((world != null && world.width_cm > 0 ? world.width_cm : ArrangeShares.DefaultCm) / 100.0);
+
+        public static bool Framed(MediaWorld world, bool model) => (world?.frame ?? "") switch
+        {
+            MediaFrames.On => true,
+            MediaFrames.Off => false,
+            _ => !model,
+        };
     }
 }

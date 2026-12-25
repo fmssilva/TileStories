@@ -1,5 +1,5 @@
 // Visitor position rule, the gallery's one Snap and the chevron pair.
-// StandingRule (U-WC2-5): his example at a ~67° field, a portrait phone, the own distance, the safe spots and Too close; 0.2 m hysteresis, the 1.5 s wait, the pill's 4 s and 30 s;
+// StandingRule (U-WC2-5): his example at a ~67° field, a portrait phone, the own distance, the safe spots and Too close, TooFar asks to come closer; 0.2 m hysteresis, the 1.5 s wait, the pill's 4 s and 30 s;
 // WorldLayer.Admit: a gallery's pieces laid together are one Snap entry; EdgeIndicatorView.PairedAt keeps the pair apart and on screen.
 using System.Collections.Generic;
 using NUnit.Framework;
@@ -68,6 +68,18 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(EdgeSide.Bottom, StandingRule.Side(StandingHint.StepBack));
             Assert.AreEqual(EdgeSide.Top, StandingRule.Side(StandingHint.ComeCloser));
             Assert.AreEqual(EdgeSide.Left, StandingRule.Side(StandingHint.Left));
+        }
+
+        [Test]
+        public void TooFar_TheGalleryRaisedAPiece_AsksToComeCloser_AfterTheWait_TooCloseStillWins()
+        {
+            var best = new StandSpot(0, 3);
+            StandingStatus s = null;
+            for (int i = 0; i < 20; i++) s = StandingRule.Step(s, new StandingInput { Dt = 0.1, Along = 0, Back = 3, Best = best, TooCloseM = 1, TooFar = true });
+            Assert.AreEqual(StandingHint.ComeCloser, s.Hint, "at the best spot but the floor raised a piece: come closer");
+            Assert.AreEqual(StandingHint.ComeCloser, s.Pill, "its pill once");
+            s = StandingRule.Step(s, new StandingInput { Dt = 0.1, Along = 0, Back = 0.8, Best = best, TooCloseM = 1, TooFar = true });
+            Assert.AreEqual(StandingHint.TooClose, s.Hint, "Too close wins over TooFar");
         }
 
         [Test]

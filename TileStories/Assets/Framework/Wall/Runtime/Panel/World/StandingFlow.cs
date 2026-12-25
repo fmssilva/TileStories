@@ -1,6 +1,6 @@
 // Where the visitor stands for the piece in hand, applied each frame.
 // One per WorldLayer, ticked with it: the newest laid piece (or its gallery entry) gives the spots' union; the camera's pose and fields of view, the wall's safe spots and Too close
-// go through StandingRule; it draws nothing: the lead piece's aids ask the helpers' owner for the person's run (Helpers Walk; wall.hints; Too close always), the pill goes to the notices' dock (StandingPillView). PoseStandIn: the stage's and tests' visitor. The flat wall has no visitor position (§19, U-WC2-8c): no hint, chevron nor pill.
+// go through StandingRule; it draws nothing: the lead piece's aids ask the helpers' owner for the person's run (Helpers Walk; wall.hints; Too close always), the pill goes to the notices' dock (StandingPillView). PoseStandIn: the stage's and tests' visitor. A TooFar arrangement asks the visitor to come closer. The flat wall has no visitor position (§19, U-WC2-8c): no hint, chevron nor pill.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -83,6 +83,7 @@ namespace TileStories.Wall
                 Back = Back,
                 Best = Best,
                 TooCloseM = standing.too_close_m,
+                TooFar = _layer.Arranged?.TooFar ?? false,
             });
             bool hints = HintsOn;
             Shown = _status.Hint == StandingHint.TooClose || hints ? _status.Hint : StandingHint.Ok;

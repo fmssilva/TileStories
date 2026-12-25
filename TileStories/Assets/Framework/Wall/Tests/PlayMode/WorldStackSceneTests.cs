@@ -1,5 +1,5 @@
 // The real Panorama wall: draw order follows distance from the wall.
-// On the printed dev wall (mock AR), WorldStatesDemo.Layers lays the place's own piece snapped and 3 floats, the newest pushed back to 3 cm: from the front and at 45°, every marker (5 cm) and cluster is under every float in front of it and under the skin, over the pushed-back one (U-WC2-DEPTH). The wall panel stands its own number off the wall (10 cm), whatever the marker's cell (U-WORLD-LAYERS-1).
+// On the printed dev wall (mock AR), WorldStatesDemo.Layers lays the place's own piece snapped and 2 floats, the newest pushed back to 3 cm: from the front and at 45°, every marker (5 cm) and cluster is under every float in front of it and under the skin, over the pushed-back one (U-WC2-DEPTH). The wall panel stands its own number off the wall (10 cm), whatever the marker's cell (U-WORLD-LAYERS-1).
 // Prints (Explicit): head-on and 45° × 4 looks + the flat wall, with the move arrows open and the reserved rows' placeholders over what they read against, + the Opaque 3D placeholder half over an open panel → TestEvidence/Wall/depth_*.png, sheet TestEvidence/rounds/U-WORLD-LAYERS-1/layers.jpg; the walk ends with no piece, no tab, no flat camera, the look and the camera as found; the scene unloads after. The flat wall has no depth handle: nothing pushed back there.
 using System.Collections;
 using System.Collections.Generic;
@@ -67,7 +67,7 @@ namespace TileStories.Tests
                 }
             }
             var floats = pieces.Where(p => p != skin && p != back).ToList();
-            Assert.AreEqual(2, floats.Count);
+            Assert.AreEqual(1, floats.Count);
             foreach (var f in floats)
             {
                 Assert.GreaterOrEqual(f.WallCm, WorldDepth.FrontCm - 0.1f, "a float starts at FrontCm");

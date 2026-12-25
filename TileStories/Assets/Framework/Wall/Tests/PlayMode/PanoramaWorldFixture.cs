@@ -112,10 +112,10 @@ namespace TileStories.Tests
             string place = Place;
             Assert.IsNotNull(place, "precondition: a place in view");
             WorldStatesDemo.Layers(_session, view, place);
-            yield return Until(() => WorldStatesDemo.AtOncePieces.Count == 4 && WorldStatesDemo.AtOncePieces.All(p => p != null && !p.Flying && !p.Settling)
+            yield return Until(() => WorldStatesDemo.AtOncePieces.Count == 3 && WorldStatesDemo.AtOncePieces.All(p => p != null && !p.Flying && !p.Settling)
                 && WorldStatesDemo.AtOncePieces.Where(p => !p.IsSnapped).All(p => p.Slot.HasValue));
             yield return Wait(0.6f);
-            Assert.AreEqual(4, WorldStatesDemo.AtOncePieces.Count, "precondition: the snapped piece and 3 floats laid");
+            Assert.AreEqual(3, WorldStatesDemo.AtOncePieces.Count, "precondition: the snapped piece and 2 floats laid (a phone holds 3 at the 3 cm floor, U-WC2-8f2)");
             var back = WorldStatesDemo.PushedBack;
             Assert.IsNotNull(back, "precondition: the newest float to push back");
             for (int i = 0; i < 3 && !Camera.main.orthographic && Mathf.Abs(back.WallCm - WorldStatesDemo.PushedCm) > 0.25f; i++)

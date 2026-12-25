@@ -105,7 +105,8 @@ namespace TileStories.Wall
         public static ArrangeShares ArrangeOf(WorldDocument wall, WorldDocument app = null)
         {
             double Of(Func<WorldArrange, float> f, double code) => Rule(wall, app, w => w.arrange != null ? f(w.arrange) : WorldCell.Empty) ?? code;
-            var a = new ArrangeShares(Of(x => x.overlap, ArrangeShares.OverlapDefault), Of(x => x.overlap_max, ArrangeShares.MaxDefault), Of(x => x.step_cm, ArrangeShares.StepCmDefault));
+            var a = new ArrangeShares(Of(x => x.overlap, ArrangeShares.OverlapDefault), Of(x => x.overlap_max, ArrangeShares.MaxDefault), Of(x => x.step_cm, ArrangeShares.LayerCmDefault),
+                Of(x => x.min_cm, ArrangeShares.MinCmDefault), (int)Math.Round(Of(x => x.at_most, ArrangeShares.AtMostDefault)));
             return a.Valid ? a : ArrangeShares.Default;
         }
 

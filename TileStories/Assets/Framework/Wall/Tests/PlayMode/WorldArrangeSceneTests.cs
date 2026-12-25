@@ -1,6 +1,6 @@
 // Several pieces at once on the real wall: arranged, sent back, avoided.
-// WorldStatesDemo.AtOnce (1.2.8 › At once's ▶) in AR and on the flat wall: floats laid together from their own dock thumbnails arrange in one grid (overlap, the newest nearer), a 4th sends the oldest back to its own thumbnail, a snapped anchor keeps its spot, the card panel stands clear of the laid pieces or docks when crowded, an old document arranges by the defaults.
-// Prints (Explicit): 4 formats × 4 looks × (2, 3 floating, 1 snapped + 2) + the flat wall → TestEvidence/Wall/arrange_*.png, sheet TestEvidence/rounds/U-WC2-8f/arrange.jpg.
+// WorldStatesDemo.AtOnce (1.2.8 › At once's ▶) in AR and on the flat wall: floats laid together from their own dock thumbnails make a gallery wall (the hero tier 0, the others at most 80 % or at the floor, layers 5/10 cm behind it, covered at most Overlap at most, one bar, every marker under the piece it sits on), six on a phone send the oldest non-heroes back to their own thumbnails, a snapped anchor keeps its spot and may be covered, the open card panel is an obstacle the gallery gives way to (never on a piece), an old document arranges by the defaults.
+// Prints (Explicit, one job a format): phone 1/2/3 + 1 snapped + 3 + the scroll flow (1 snapped, then 3), phone lying 4, tablet 6, 10 and 4 with a 3D, the flat wall 3, × 4 looks → TestEvidence/Wall/gallery_*.png, sheet TestEvidence/rounds/U-WC2-8f2/wall.jpg.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -76,7 +76,7 @@ namespace TileStories.Tests
 
         private static WorldStatesDemo.AtOnceCase Case(string name) => WorldStatesDemo.AtOnceCases.First(c => c.Name == name);
 
-        private IEnumerator Lay(string name, bool flat = false)
+        private IEnumerator Lay(string name, bool flat = false, float waitS = 4f)
         {
             if (flat) yield return WorldSceneStage.Flat(Session, Place, new Vector2(0.5f, 0.45f), _hidden);
             else WallArSessionHost.Of(Session).ShowFlat(false);
@@ -85,9 +85,11 @@ namespace TileStories.Tests
             var c = Case(name);
             WorldStatesDemo.AtOnce(Session, c, Place);
             int n = c.Floats + (c.Snapped ? 1 : 0);
-            yield return Until(() => WorldStatesDemo.AtOncePieces.Count == n);
+            yield return Until(() => WorldStatesDemo.AtOncePieces.Count == n, waitS + c.StaggerS * c.Floats);
             Assert.AreEqual(n, WorldStatesDemo.AtOncePieces.Count, "precondition: the demo laid " + n + " pieces through group.Lay");
             yield return Until(() => Live.All(p => !p.Flying && (p.IsSnapped || p.Floating && p.Slot.HasValue)), 5f);
+            yield return Wait(WorldLayer.BackHoldS + 0.3f);
+            yield return Until(() => Live.All(p => !p.Flying), 4f);
             yield return Frames(4);
         }
 
@@ -100,7 +102,7 @@ namespace TileStories.Tests
             var layer = WorldLayer.Of(Session);
             var area = layer.FreeArea(ScreenFrame.Of(Camera.main));
             var arr = layer.Arranged;
-            return " [free area " + area.L + "," + area.T + "," + area.W + "×" + area.H + "; back " + (arr == null ? "-" : string.Join(",", arr.Back)) + "; grid " + (arr == null ? "-" : arr.Columns + "×" + arr.Rows)
+            return " [free area " + area.L + "," + area.T + "," + area.W + "×" + area.H + "; back " + (arr == null ? "-" : string.Join(",", arr.Back)) + "; relief " + (arr == null ? "-" : arr.Relief + " overlap " + arr.Overlap)
                 + "; pieces " + string.Join(" | ", WorldStatesDemo.AtOncePieces.Select(p => p == null ? "gone" : p.Item.Id + (p.Returning ? " returning" : "") + " " + p.SeenRect))
                 + "; camera " + Camera.main.transform.position + " " + Camera.main.transform.eulerAngles + " fov " + Camera.main.fieldOfView + " aspect " + Camera.main.aspect + " ortho " + Camera.main.orthographic + " screen " + Screen.width + "×" + Screen.height + "]";
         }
@@ -111,93 +113,102 @@ namespace TileStories.Tests
             return under.width * under.height > 0 ? w * h / (under.width * under.height) : 0;
         }
 
-        private void Arranged(List<WorldPiece> floats, string what)
+        private void Gallery(List<WorldPiece> floats, string what, WorldPiece anchor = null)
         {
             var layer = WorldLayer.Of(Session);
             var area = layer.FreeArea(ScreenFrame.Of(Camera.main));
             what += Why();
             Assert.IsNotNull(layer.Arranged, what + ": arranged");
+            double max = WorldClassResolver.ArrangeOf(layer.World, layer.App).Max;
+            var all = anchor != null ? floats.Prepend(anchor).ToList() : floats;
             for (int i = 0; i < floats.Count; i++)
             {
                 var p = floats[i].SeenRect;
                 Assert.IsTrue(floats[i].Slot.HasValue, what + ": piece " + i + " has its slot");
-                Assert.IsTrue(p.xMin >= area.L - 1 && p.xMax <= area.Right + 1 && p.yMin >= area.T - 1 && p.yMax <= area.Bottom + 1, what + ": piece " + i + " inside the free area: " + p);
-                if (i == 0) continue;
-                var older = floats[i - 1].SeenRect;
-                Assert.AreEqual(0.1f, floats[i].ArrangeDepth - floats[i - 1].ArrangeDepth, 1e-3f, what + ": piece " + i + " 10 cm in front of the one before");
-                bool sameRow = Mathf.Abs(older.y - p.y) < 2f;
-                if (sameRow)
+                Assert.IsTrue(p.xMin >= area.L - 2 && p.xMax <= area.Right + 2 && p.yMin >= area.T - 2 && p.yMax <= area.Bottom + 2, what + ": piece " + i + " inside the free area: " + p);
+                double covered = all.Where(o => o != floats[i]).Sum(o => Share(p, o.SeenRect));
+                Assert.LessOrEqual(covered, max + 0.05, what + ": piece " + i + " covered at most Overlap at most");
+            }
+            if (anchor == null && floats.Count > 1)
+            {
+                var hero = floats[0];
+                Assert.AreEqual(0, hero.Slot.Value.Tier, what + ": the first piece is the hero");
+                foreach (var o in floats.Skip(1))
                 {
-                    Assert.Greater(p.xMin, older.xMin, what + ": piece " + i + " to the right of the one before, over it");
-                    Assert.AreEqual(layer.Arranged.Overlap, Share(older, p), 0.015, what + ": piece " + i + " covers the arrangement's share of the one before's area: " + older + " / " + p);
+                    Assert.Greater(o.Slot.Value.Tier, 0, what + ": a satellite, never a grid of equals");
+                    var sr = o.Slot.Value.Rect;
+                    Assert.IsTrue(o.Slot.Value.Scale <= 0.82 || System.Math.Max(sr.W, sr.H) <= ArrangeShares.MinCmDefault * WorldSizeRule.DpPerCm + 1, what + ": a satellite at most 80 % of its real size, or at the floor");
+                    float d = o.ArrangeDepth - hero.ArrangeDepth;
+                    Assert.IsTrue(Mathf.Abs(d - 0.05f) < 2e-3f || Mathf.Abs(d - 0.10f) < 2e-3f, what + ": a layer 5 or 10 cm behind the hero's front, not " + d);
                 }
-                else
-                {
-                    Assert.GreaterOrEqual(p.yMin, older.yMax - 1f, what + ": piece " + i + " on the next row, below the one before (rows never overlap): " + older + " / " + p);
-                    for (int j = 0; j < i; j++) Assert.Less(Share(floats[j].SeenRect, p), 1e-3, what + ": piece " + i + " over no piece of the row above");
-                }
+            }
+            Assert.LessOrEqual(all.Count(x => x.BarOpen), 1, what + ": only the active piece shows its bar");
+            var root = Session.MarkerSpawnRoot;
+            foreach (var m in Session.SpawnedMarkers.Where(m => m != null && m.isActiveAndEnabled && m.TryGetComponent(out Canvas _)))
+            {
+                var sp = Camera.main.WorldToScreenPoint(m.transform.position);
+                var at = new Vector2(sp.x, Screen.height - sp.y) * (float)ScreenFrame.Of(Camera.main).PtPerPx;
+                foreach (var x in all.Where(x => x.SeenRect.Contains(at)))
+                    Assert.Less(m.GetComponent<Canvas>().sortingOrder, x.Body.Renderer.sortingOrder, what + ": marker " + m.PoiId + " at " + WorldDepth.Cm(m.transform.position, root.position, root.forward).ToString("0.0") + " cm draws under the piece " + x.Item.Id + " it sits on");
             }
         }
 
         private static Rect Own(int i) => ScreenFrame.RectOf(WorldStatesDemo.AtOnceThumbnails[i]) is ScreenRect r ? new Rect((float)r.L, (float)r.T, (float)r.W, (float)r.H) : default;
 
         [UnityTest]
-        public IEnumerator ThreeFloating_OneGrid_TenPercent_NewestNearer_InsideTheFreeArea()
+        public IEnumerator ThreeFloating_AGalleryWall_TheHeroLargest_Layers_InsideTheFreeArea_OneBar()
         {
             yield return Lay("3 floating");
             var layer = WorldLayer.Of(Session);
             var floats = Live.OrderBy(p => p.Order).ToList();
-            Assert.AreEqual(3, floats.Count, "all three stay out" + Why());
-            Assert.IsNotNull(layer.Arranged, "arranged" + Why());
-            Assert.IsEmpty(layer.Arranged.Back, "none sent back" + Why());
+            Assert.Greater(floats.Count, 1, "a gallery, not one piece" + Why());
             Assert.IsTrue(floats.All(p => p.Floating), "they float");
-            Assert.AreEqual(0.1, layer.Arranged.Overlap, 1e-6, "room: 10 %" + Why());
-            Arranged(floats, "AR");
-            var newest = floats[2];
-            Assert.IsTrue(newest.BarOpen, "the newest's bar open");
-            Assert.IsFalse(floats[0].BarOpen || floats[1].BarOpen, "the older ones folded");
+            Gallery(floats, "AR");
+            Assert.IsTrue(floats[floats.Count - 1].BarOpen, "the newest is the active one, its bar open");
         }
 
         [UnityTest]
-        public IEnumerator AFourth_SendsTheOldestBack_ToItsOwnThumbnail_TheBudgetHoldsThree_NoPathEntry()
+        public IEnumerator TenOnAPhone_TheOldestNonHeroGoBack_ToTheirOwnThumbnails_TheHeroStays_NoPathEntry()
         {
-            WallArSessionHost.Of(Session).ShowFlat(false);
-            yield return Frames(2);
             int paths = 0;
             void Count() => paths++;
-            if (AppScreens.Router != null) AppScreens.Router.PathChanged += Count;
-            try
+            using (new CardTestInput.FixedGameViewSize(390, 844))
             {
-                WorldStatesDemo.AtOnce(Session, Case("a 4th floating"), Place);
-                yield return Until(() => WorldStatesDemo.AtOncePieces.Count == 4);
-                var all = WorldStatesDemo.AtOncePieces.ToList();
-                Assert.AreEqual(4, all.Count, "precondition: four laid together");
-                var first = all[0];
-                Assert.IsTrue(first != null && first.Returning, "the oldest float goes back at once (budget ≤ 3 Float)");
-                var own = Own(0);
-                Assert.Greater(own.width, 0f, "precondition: its own thumbnail");
-                Assert.Less(Vector2.Distance(first.Origin.Value.center, own.center), 2f, "it returns to its own thumbnail, not another's");
-                Assert.Greater(Vector2.Distance(own.center, Own(1).center), 4f, "precondition: the thumbnails apart");
-                Assert.AreEqual(3, WorldLayer.Of(Session).Laid.Count(v => v == WorldVerb.Float), "three floats on the wall");
-                float was = Vector2.Distance(first.SeenRect.center, own.center);
-                yield return Frames(6);
-                if (first != null && first.SeenRect.width > 0) Assert.Less(Vector2.Distance(first.SeenRect.center, own.center), was + 1f, "flying towards it");
-                yield return Until(() => first == null, 2f);
-                Assert.IsTrue(first == null, "it flew back and left the wall");
-                yield return Until(() => Live.All(p => !p.Flying), 3f);
+                WallArSessionHost.Of(Session).ShowFlat(false);
                 yield return Frames(4);
-                Assert.AreEqual(3, Live.Count(), "three arranged");
-                Arranged(Live.OrderBy(p => p.Order).ToList(), "after the 4th");
-                Assert.AreEqual(0, paths, "no path entry");
-            }
-            finally
-            {
-                if (AppScreens.Router != null) AppScreens.Router.PathChanged -= Count;
+                if (AppScreens.Router != null) AppScreens.Router.PathChanged += Count;
+                try
+                {
+                    WorldStatesDemo.AtOnce(Session, Case("10 floating"), Place);
+                    yield return Until(() => WorldStatesDemo.AtOncePieces.Count == 10);
+                    var all = WorldStatesDemo.AtOncePieces.ToList();
+                    Assert.AreEqual(10, all.Count, "precondition: ten laid together");
+                    Assert.AreEqual(10, WorldLayer.Of(Session).Laid.Count(v => v == WorldVerb.Float), "the budget holds them (10); what fits is the gallery's");
+                    yield return Until(() => all.Skip(1).Any(p => p == null || p.Returning), 4f);
+                    var back = Enumerable.Range(0, 10).Where(i => all[i] == null || all[i].Returning).ToList();
+                    Assert.IsNotEmpty(back, "no room for ten on a phone: some go back" + Why());
+                    Assert.IsFalse(back.Contains(0), "never the hero" + Why());
+                    foreach (int i in back)
+                        if (all[i] != null) Assert.Less(Vector2.Distance(all[i].Origin.Value.center, Own(i).center), 2f, "piece " + i + " returns to its own thumbnail");
+                    CollectionAssert.AreEqual(Enumerable.Range(1, back.Count).ToList(), back, "the oldest non-heroes, oldest first" + Why());
+                    yield return Until(() => Live.All(p => !p.Flying), 5f);
+                    yield return Frames(4);
+                    var kept = Live.OrderBy(p => p.Order).ToList();
+                    Assert.AreEqual(10 - back.Count, kept.Count, "the rest stay" + Why());
+                    Assert.AreSame(all[0], kept[0], "the hero stays");
+                    Assert.IsTrue(kept.Contains(all[9]), "the newest stays out");
+                    Gallery(kept, "after ten");
+                    Assert.AreEqual(0, paths, "no path entry");
+                }
+                finally
+                {
+                    if (AppScreens.Router != null) AppScreens.Router.PathChanged -= Count;
+                }
             }
         }
 
         [UnityTest]
-        public IEnumerator Tight_TheOverlapGrowsOrTheOldestGoesBack_ToItsOwnThumbnail()
+        public IEnumerator Tight_TheOverlapGrowsOrTheOldestNonHeroGoesBack_TheHeroAndTheNewestStay()
         {
             WallArSessionHost.Of(Session).ShowFlat(false);
             yield return Frames(2);
@@ -207,19 +218,15 @@ namespace TileStories.Tests
             {
                 WorldStatesDemo.AtOnce(Session, Case("tight"), Place);
                 yield return Until(() => WorldStatesDemo.AtOncePieces.Count == 3);
-                yield return Until(() => WorldStatesDemo.AtOncePieces[0] == null || WorldStatesDemo.AtOncePieces[0].Returning);
-                var oldest = WorldStatesDemo.AtOncePieces[0];
-                Assert.IsTrue(oldest == null || oldest.Returning, "no room at Overlap at most 10 % (a free area " + layer.FreeArea(ScreenFrame.Of(Camera.main)).H + " pt tall): the oldest goes back");
-                if (oldest != null) Assert.Less(Vector2.Distance(oldest.Origin.Value.center, Own(0).center), 2f, "to its own thumbnail");
+                yield return Until(() => Live.All(p => !p.Flying) && layer.Arranged != null, 5f);
+                yield return Wait(WorldLayer.BackHoldS + 0.3f);
                 yield return Until(() => Live.All(p => !p.Flying), 5f);
-                var kept = Live.OrderBy(p => p.Order).ToList();
                 var all = WorldStatesDemo.AtOncePieces;
-                Assert.IsTrue(kept.Contains(all[2]), "the newest stays out");
-                int firstKept = all.IndexOf(kept[0]);
-                Assert.IsTrue(all.Take(firstKept).All(p => p == null || p.Returning), "only older ones go back, the oldest first");
-                Assert.IsNotNull(layer.Arranged, "the ones left are arranged again");
-                Assert.IsEmpty(layer.Arranged.Back, "with room for them");
-                Arranged(kept, "tight");
+                var kept = Live.OrderBy(p => p.Order).ToList();
+                Assert.IsTrue(kept.Contains(all[0]), "the hero stays" + Why());
+                Assert.IsTrue(kept.Count == 1 || kept.Contains(all[2]), "only the hero fits, or the newest stays out with it" + Why());
+                Assert.LessOrEqual(layer.Arranged.Overlap, 0.1 + 1e-6, "Overlap at most caps the ladder");
+                Gallery(kept, "tight");
             }
             finally
             {
@@ -228,20 +235,20 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator ASnappedAnchor_KeepsItsSpot_TheFloatsCoverAtMostTenPercentOfIt()
+        public IEnumerator ASnappedAnchor_KeepsItsSpot_TheFloatsMayCoverIt_UpToTheLaddersMax_OneBar()
         {
-            yield return Lay("1 snapped + 2");
+            yield return Lay("1 snapped + 3");
             var snap = Live.First(p => p.IsSnapped);
-            var floats = Live.Where(p => !p.IsSnapped).OrderBy(p => p.Order).ToList();
-            Assert.AreEqual(2, floats.Count);
             var pic = snap.SeenRect;
-            foreach (var x in floats)
-            {
-                var cut = Rect.MinMaxRect(Mathf.Max(x.SeenRect.xMin, pic.xMin), Mathf.Max(x.SeenRect.yMin, pic.yMin), Mathf.Min(x.SeenRect.xMax, pic.xMax), Mathf.Min(x.SeenRect.yMax, pic.yMax));
-                bool covers = cut.width > 1f && cut.height > 1f;
-                Assert.IsFalse(covers && cut.width > pic.width * 0.12f && cut.height > pic.height * 0.12f, "at most 10 % of a side: " + x.SeenRect + " over " + pic);
-                Assert.Greater(x.ArrangeDepth, 0f, "in front of the anchor");
-            }
+            var floats = Live.Where(p => !p.IsSnapped).OrderBy(p => p.Order).ToList();
+            Assert.Greater(floats.Count, 0, "floats beside it" + Why());
+            Gallery(floats, "anchor", snap);
+            double covered = floats.Sum(x => Share(pic, x.SeenRect));
+            Assert.LessOrEqual(covered, WorldClassResolver.ArrangeOf(WorldLayer.Of(Session).World, WorldLayer.Of(Session).App).Max + 0.05, "the anchor may be covered, at most the ladder's max: " + covered);
+            foreach (var x in floats) Assert.Greater(x.ArrangeDepth, 0f, "in front of the anchor");
+            yield return Frames(10);
+            Assert.IsTrue(snap.IsSnapped, "it stays snapped");
+            Assert.Less(Vector2.Distance(snap.SeenRect.center, pic.center), 2f, "and keeps its spot");
         }
 
         [UnityTest]
@@ -252,36 +259,46 @@ namespace TileStories.Tests
             var view = WallPanelView.Make(Session, Place, WorldClasses.Panel, null, WallPanelDemo.Card(Session, Place));
             _panels.Add(view);
             yield return Until(() => view != null && view.Placed, 2f);
+            bool Clear()
+            {
+                var b = new Rect((float)view.Box.X, (float)view.Box.Y, (float)view.Box.W, (float)view.Box.H);
+                return layer.LaidRects().All(r => !(b.xMin < r.L + r.W - 2f && b.xMax > r.L + 2f && b.yMin < r.T + r.H - 2f && b.yMax > r.T + 2f));
+            }
+            yield return Until(() => Clear() && Live.All(p => !p.Flying), WorldLayer.BackHoldS + 2f);
             yield return Frames(6);
             Assert.IsNotNull(view, "the card panel opens");
             Assert.IsFalse(view.Crowded, "precondition: room for it beside the pieces");
+            Assert.Greater(layer.LaidRects().Count, 0, "the pieces stay on the wall, round the card (it is an obstacle of the gallery)");
             var box = new Rect((float)view.Box.X, (float)view.Box.Y, (float)view.Box.W, (float)view.Box.H);
             foreach (var r in layer.LaidRects())
             {
                 var laid = new Rect((float)r.L, (float)r.T, (float)r.W, (float)r.H);
                 Assert.IsFalse(box.xMin < laid.xMax - 2f && box.xMax > laid.xMin + 2f && box.yMin < laid.yMax - 2f && box.yMax > laid.yMin + 2f,
-                    "the card never on a laid piece: " + box + " / " + laid);
+                    "the card never on a laid piece: " + box + " / " + laid + " (crowded " + view.Crowded + ", docked " + view.Docked + ")" + Why());
             }
         }
 
         [UnityTest]
-        public IEnumerator TheCardPanel_NoRoomClearOfTheLaidPieces_ShrinksThenDocks_ComesBackWhenTheyGo()
+        public IEnumerator TheCardPanel_InACrowdedGallery_ThePiecesGiveWay_TheCardStaysShown_NeverOnAPiece()
         {
             yield return Lay("crowded card");
-            var group = WorldLayer.Of(Session).Place(Place);
+            int before = Live.Count();
+            var layer = WorldLayer.Of(Session);
+            var group = layer.Place(Place);
             try
             {
                 var view = group.Open(WorldClasses.Panel, null, WallPanelDemo.Card(Session, Place));
                 Assert.IsNotNull(view, "the card panel opens through its place group");
-                yield return Until(() => view.Placed && view.Crowded, 2f);
-                Assert.IsTrue(view.Crowded, "no spot clear of the laid pieces even through the Fit ladder" + Why());
-                Assert.IsTrue(view.Docked, "so the place group docks it");
-                Assert.IsTrue(view.Hidden && !view.Shown, "never shown on a laid piece");
-                foreach (var p in Live.ToList()) p.Return();
-                yield return Until(() => !view.Crowded, 3f);
-                yield return Frames(2);
-                Assert.IsFalse(view.Crowded, "the pieces gone: room again");
-                Assert.IsFalse(view.Docked, "it comes back from the dock");
+                bool Clear()
+                {
+                    var b = new Rect((float)view.Box.X, (float)view.Box.Y, (float)view.Box.W, (float)view.Box.H);
+                    return layer.LaidRects().All(r => !(b.xMin < r.L + r.W - 2f && b.xMax > r.L + 2f && b.yMin < r.T + r.H - 2f && b.yMax > r.T + 2f));
+                }
+                yield return Until(() => view.Placed && Clear() && Live.All(p => !p.Flying), WorldLayer.BackHoldS + 3f);
+                yield return Frames(6);
+                Assert.IsTrue(view.Shown || view.Docked, "the card is shown, or docked when even the Fit ladder finds no spot" + Why());
+                Assert.IsTrue(Clear(), "never shown on a laid piece: the gallery treats the open card as an obstacle" + Why());
+                Assert.LessOrEqual(Live.Count(), before, "pieces with no room clear of the card go back to the dock" + Why());
             }
             finally
             {
@@ -303,8 +320,8 @@ namespace TileStories.Tests
                 yield return Lay("2 floating");
                 var floats = Live.OrderBy(p => p.Order).ToList();
                 Assert.AreEqual(2, floats.Count, "both out" + Why());
-                Assert.AreEqual(ArrangeShares.OverlapDefault, layer.Arranged.Overlap, 1e-6, "the framework's 10 %");
-                Arranged(floats, "old document");
+                Assert.AreEqual(ArrangeShares.Default.Overlap, WorldClassResolver.ArrangeOf(layer.World, old).Overlap, 1e-6, "the framework's shares");
+                Gallery(floats, "old document");
             }
             finally
             {
@@ -318,9 +335,9 @@ namespace TileStories.Tests
             yield return Lay("3 floating", flat: true);
             Assert.IsTrue(Camera.main.orthographic, "precondition: the flat wall");
             var floats = Live.OrderBy(p => p.Order).ToList();
-            Assert.AreEqual(3, floats.Count);
+            Assert.Greater(floats.Count, 1, "a gallery" + Why());
             Assert.IsTrue(floats.All(p => p.Slot.HasValue), "arranged");
-            Arranged(floats, "flat");
+            Gallery(floats, "flat");
         }
 
         private static IEnumerator Shot(string name, float settleS = 0.6f)
@@ -332,36 +349,49 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        [UnityTest, Explicit("print walk")]
-        public IEnumerator Prints_AtOnce_FourFormats_FourLooks_AndTheFlatWall()
+        private static readonly (string format, int w, int h, string[] cases)[] Walk =
         {
-            foreach (var (format, w, h) in Formats)
-                using (new CardTestInput.FixedGameViewSize(w, h))
+            ("phone", 390, 844, new[] { "1 floating", "2 floating", "3 floating", "1 snapped + 3", "1 snapped, then 3 by scrolling" }),
+            ("phone_land", 844, 390, new[] { "a 4th floating" }),
+            ("tablet", 820, 1180, new[] { "6 floating", "10 floating", "4 with a 3D" }),
+        };
+
+        [UnityTest, Explicit("print walk")]
+        public IEnumerator Prints_Gallery_OneFormat_FourLooks([Values("phone", "phone_land", "tablet", "flat")] string format)
+        {
+            if (format == "flat")
+            {
+                foreach (var (theme, mode) in Looks)
                 {
-                    yield return Frames(4);
-                    foreach (var (theme, mode) in Looks)
+                    ThemeController.SetTheme(theme);
+                    ThemeController.SetMode(mode);
+                    yield return Lay("3 floating", flat: true);
+                    yield return Shot("gallery_flat_3floating_" + theme + "_" + mode, 1.2f);
+                    WorldStatesDemo.Reset(Session);
+                    WallArSessionHost.Of(Session).ShowFlat(false);
+                    yield return Frames(2);
+                    Camera.main.transform.SetPositionAndRotation(_camera.position, _camera.rotation);
+                }
+                yield break;
+            }
+            var (_, w, h, cases) = Walk.First(x => x.format == format);
+            using (new CardTestInput.FixedGameViewSize(w, h))
+            {
+                yield return Frames(4);
+                foreach (var (theme, mode) in Looks)
+                {
+                    ThemeController.SetTheme(theme);
+                    ThemeController.SetMode(mode);
+                    foreach (var c in cases)
                     {
-                        ThemeController.SetTheme(theme);
-                        ThemeController.SetMode(mode);
-                        foreach (var c in new[] { "2 floating", "3 floating", format.StartsWith("tablet") ? "1 snapped + 3" : "1 snapped + 2" })
-                        {
-                            yield return Lay(c);
-                            yield return Shot("arrange_" + format + "_" + c.Replace(" ", "").Replace("+", "_") + "_" + theme + "_" + mode, 1.2f);
-                            WorldStatesDemo.Reset(Session);
-                            Camera.main.transform.SetPositionAndRotation(_camera.position, _camera.rotation);
-                        }
+                        yield return Lay(c);
+                        yield return Wait(WorldLayer.BackHoldS + 0.4f);
+                        yield return Until(() => Live.All(p => !p.Flying), 4f);
+                        yield return Shot("gallery_" + format + "_" + c.Replace(" ", "").Replace("+", "_").Replace(",", "_") + "_" + theme + "_" + mode, 1.2f);
+                        WorldStatesDemo.Reset(Session);
+                        Camera.main.transform.SetPositionAndRotation(_camera.position, _camera.rotation);
                     }
                 }
-            foreach (var (theme, mode) in Looks)
-            {
-                ThemeController.SetTheme(theme);
-                ThemeController.SetMode(mode);
-                yield return Lay("3 floating", flat: true);
-                yield return Shot("arrange_flat_3floating_" + theme + "_" + mode, 1.2f);
-                WorldStatesDemo.Reset(Session);
-                WallArSessionHost.Of(Session).ShowFlat(false);
-                yield return Frames(2);
-                Camera.main.transform.SetPositionAndRotation(_camera.position, _camera.rotation);
             }
         }
     }

@@ -1,6 +1,6 @@
 // Visitor position's records: the hint, a safe spot, a frame's facts, memory.
 // StandingRule reads them (U-WC2-5, _world-container.md §14); StandingFlow keeps the memory. Metres in the wall's frame:
-// Along to the visitor's right facing the wall, Back out from the wall.
+// Along to the visitor's right facing the wall, Back out from the wall; TooFar: the gallery's floor raised a piece (WorldArrangeRule).
 namespace TileStories.Wall
 {
     public enum StandingHint { Ok, TooClose, StepBack, ComeCloser, Left, Right }
@@ -23,6 +23,7 @@ namespace TileStories.Wall
         public double Back;
         public StandSpot Best;
         public double TooCloseM = 1;
+        public bool TooFar;
     }
 
     public sealed class StandingStatus

@@ -134,8 +134,10 @@ namespace TileStories.Data
         public float overlap = WorldCell.Empty;
         public float overlap_max = WorldCell.Empty;
         public float step_cm = WorldCell.Empty;
+        public float min_cm = WorldCell.Empty;
+        public float at_most = WorldCell.Empty;
 
-        public bool IsEmpty => !WorldCell.IsSet(overlap) && !WorldCell.IsSet(overlap_max) && !WorldCell.IsSet(step_cm);
+        public bool IsEmpty => !WorldCell.IsSet(overlap) && !WorldCell.IsSet(overlap_max) && !WorldCell.IsSet(step_cm) && !WorldCell.IsSet(min_cm) && !WorldCell.IsSet(at_most);
     }
 
     [Serializable]

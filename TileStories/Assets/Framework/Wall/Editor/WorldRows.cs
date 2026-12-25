@@ -1,5 +1,5 @@
 // In the world rows: 1.2.8 (App), 2.5 (this wall), each client's cell.
-// U-WC2-DEPTH: World layers (read only, WorldStackRule.Layers, its ▶ Layers: head-on, 45°, pushed back) and Classes › Marker › In front of the wall. U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at. U-WC2-8f: At once › Overlap · Overlap at most · In front by, the At once ▶ (WorldStatesDemo.AtOnce, one case a press). U-WORLD-LAYERS-1: World layers lists the typed rows (WorldLayerId) with what hides each, the lost wall and who gives way; Classes › Wall panel › In front of the wall (WorldClassResolver.PanelCmOf, empty 10 cm).
+// U-WC2-DEPTH: World layers (read only, WorldStackRule.Layers, its ▶ Layers: head-on, 45°, pushed back) and Classes › Marker › In front of the wall. U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at. U-WC2-8f: At once › Overlap · Overlap at most, the At once ▶ (WorldStatesDemo.AtOnce, one case a press); U-WC2-8f2: Layers apart (step_cm) · Smallest on screen · At most. U-WORLD-LAYERS-1: World layers lists the typed rows (WorldLayerId) with what hides each, the lost wall and who gives way; Classes › Wall panel › In front of the wall (WorldClassResolver.PanelCmOf, empty 10 cm).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -196,14 +196,19 @@ namespace TileStories.Editor
         }
 
         public const string AppArrangeRow = AppPrefix + "arrange-overlap", WallArrangeRow = WallPrefix + "arrange-overlap",
-            AppStepRow = AppPrefix + "arrange-step", WallStepRow = WallPrefix + "arrange-step";
-        public const string OverlapLabel = "Overlap (%)", OverlapMaxLabel = "Overlap at most (%)", StepLabel = "In front by (cm)";
+            AppStepRow = AppPrefix + "arrange-step", WallStepRow = WallPrefix + "arrange-step",
+            AppMinRow = AppPrefix + "arrange-min", WallMinRow = WallPrefix + "arrange-min", AppAtMostRow = AppPrefix + "arrange-at-most", WallAtMostRow = WallPrefix + "arrange-at-most";
+        public const string OverlapLabel = "Overlap (%)", OverlapMaxLabel = "Overlap at most (%)", StepLabel = "Layers apart (cm)", MinLabel = "Smallest on screen (cm)", AtMostLabel = "At most";
         public const string BadOverlap = "Overlap at most must not be under Overlap, nor over 90 %: the framework's 10 % / 50 % apply.";
 
         [EditorRow(AppArrangeRow)] private static void AppArrange(EditorPartContext ctx, EditorIndex.Row row) => Arrange(ctx, row, Level.App);
         [EditorRow(WallArrangeRow)] private static void WallArrange(EditorPartContext ctx, EditorIndex.Row row) => Arrange(ctx, row, Level.Wall);
         [EditorRow(AppStepRow)] private static void AppStep(EditorPartContext ctx, EditorIndex.Row row) => ArrangeStep(ctx, row, Level.App);
         [EditorRow(WallStepRow)] private static void WallStep(EditorPartContext ctx, EditorIndex.Row row) => ArrangeStep(ctx, row, Level.Wall);
+        [EditorRow(AppMinRow)] private static void AppMin(EditorPartContext ctx, EditorIndex.Row row) => ArrangeMin(ctx, row, Level.App);
+        [EditorRow(WallMinRow)] private static void WallMin(EditorPartContext ctx, EditorIndex.Row row) => ArrangeMin(ctx, row, Level.Wall);
+        [EditorRow(AppAtMostRow)] private static void AppAtMost(EditorPartContext ctx, EditorIndex.Row row) => ArrangeAtMost(ctx, row, Level.App);
+        [EditorRow(WallAtMostRow)] private static void WallAtMost(EditorPartContext ctx, EditorIndex.Row row) => ArrangeAtMost(ctx, row, Level.Wall);
 
         private static void Arrange(EditorPartContext ctx, EditorIndex.Row row, Level l)
         {
@@ -226,16 +231,28 @@ namespace TileStories.Editor
             if (WarnsOverlap(l == Level.App ? null : Wall(ctx), app)) EditorGUILayout.HelpBox(BadOverlap, MessageType.Warning);
         }
 
-        private static void ArrangeStep(EditorPartContext ctx, EditorIndex.Row row, Level l)
+        private static void ArrangeStep(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            ArrangeCell(ctx, row, l, StepLabel, a => a.step_cm, (a, v) => a.step_cm = v, ArrangeShares.LayerCmDefault, 0, (float)ArrangeShares.LayerCmCap, 1);
+
+        private static void ArrangeMin(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            ArrangeCell(ctx, row, l, MinLabel, a => a.min_cm, (a, v) => a.min_cm = v, ArrangeShares.MinCmDefault, 1, (float)ArrangeShares.MinCmCap, 0.5f);
+
+        private static void ArrangeAtMost(EditorPartContext ctx, EditorIndex.Row row, Level l) =>
+            ArrangeCell(ctx, row, l, AtMostLabel, a => a.at_most, (a, v) => a.at_most = WorldCell.IsSet(v) ? Mathf.Round(v) : v, ArrangeShares.AtMostDefault, 1, ArrangeShares.AtMostCap, 1);
+
+        private static void ArrangeCell(EditorPartContext ctx, EditorIndex.Row row, Level l, string label, Func<WorldArrange, float> get, Action<WorldArrange, float> set,
+            double code, float min, float max, float step)
         {
             var doc = Doc(ctx, l);
             var app = App(ctx);
             doc.arrange ??= new WorldArrange();
             app.arrange ??= new WorldArrange();
-            bool fromApp = l == Level.Wall && WorldCell.IsSet(app.arrange.step_cm);
+            bool fromApp = l == Level.Wall && WorldCell.IsSet(get(app.arrange));
             var r = row.Range;
-            doc.arrange.step_cm = Inherit.Number(StepLabel, doc.arrange.step_cm, fromApp ? app.arrange.step_cm : ArrangeShares.StepCmDefault, fromApp ? AppTab : Code,
-                (float)(r?.Min ?? 0), (float)(r?.Max ?? 50), (float)(r?.Step ?? 1), row.Help);
+            float own = get(doc.arrange);
+            float got = Inherit.Number(label, own, fromApp ? get(app.arrange) : code, fromApp ? AppTab : Code,
+                (float)(r?.Min ?? min), (float)(r?.Max ?? max), (float)(r?.Step ?? step), row.Help);
+            if (got != own) set(doc.arrange, got);
         }
 
         public static bool WarnsOverlap(WorldDocument w, WorldDocument app)
@@ -245,7 +262,7 @@ namespace TileStories.Editor
                 if (w?.arrange != null && WorldCell.IsSet(f(w.arrange))) return f(w.arrange);
                 return app?.arrange != null && WorldCell.IsSet(f(app.arrange)) ? f(app.arrange) : code;
             }
-            return !new ArrangeShares(Of(a => a.overlap, ArrangeShares.OverlapDefault), Of(a => a.overlap_max, ArrangeShares.MaxDefault), ArrangeShares.StepCmDefault).Valid;
+            return !new ArrangeShares(Of(a => a.overlap, ArrangeShares.OverlapDefault), Of(a => a.overlap_max, ArrangeShares.MaxDefault), ArrangeShares.LayerCmDefault).Valid;
         }
 
         public const string AppSnapRow = AppPrefix + "placing-snap", WallSnapRow = WallPrefix + "placing-snap", SequenceRow = AppPrefix + "placing-sequence",

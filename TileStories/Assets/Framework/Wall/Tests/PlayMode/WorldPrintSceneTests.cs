@@ -126,8 +126,9 @@ namespace TileStories.Tests
             }
             var arranged = layer.Arranged;
             Assert.IsNotNull(arranged, "the two Float are arranged (WorldLayer.Arrange)");
-            double share = System.Math.Max(WorldArrangeRule.Covered(Sr(floats[0].SeenRect), Sr(floats[1].SeenRect)), WorldArrangeRule.Covered(Sr(floats[1].SeenRect), Sr(floats[0].SeenRect)));
-            Assert.LessOrEqual(share, arranged.Overlap + 0.05, "the two Float overlap at most the arrangement's share: " + floats[0].SeenRect + " / " + floats[1].SeenRect);
+            Assert.IsTrue(floats[0].Slot.HasValue && floats[1].Slot.HasValue, "both Float have their slot");
+            double share = WorldArrangeRule.Share(floats[0].Slot.Value.Rect, floats[1].Slot.Value.Rect);
+            Assert.LessOrEqual(share, arranged.Overlap + 0.05, "the two Float slots overlap at most the arrangement's share (of the smaller's area, the gallery's measure): " + floats[0].SeenRect + " / " + floats[1].SeenRect);
             var all = p.Slots.Select(s => s.Piece).ToList();
             foreach (var x in all)
                 foreach (var y in all)

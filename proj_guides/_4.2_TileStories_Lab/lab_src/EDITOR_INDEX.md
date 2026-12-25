@@ -2028,6 +2028,8 @@ Help, not a section: the Kinds and cues reference (what each kind can be and do)
 | › Highlight | decided | `D.media[].highlight` | `ml:all` | A starred picture joins the card's Best of after the wow kinds (animation, 3D, then & now, 360, video). |
 | › Now (then & now) | decided | `D.media[].then_now.now` | `ml:all` | Makes this picture a then & now: its now is another picture or the wall itself. Empty: a plain picture. |
 | › In the world | decided | `D.media[].world` | `ml:all` | How it shows on the wall: Fit (on its place, aligned), Float (near the place), Pass (across the wall), Over (on a fitted picture); with a place on the wall it fits with the placing hints, without one it floats. |
+| › Size in the world | decided | `D.media[].world.width_cm` | `ml:all` | Its real width in the world when it floats (height from the picture); smaller only when several pieces share the screen, never larger. Empty (grey): 40 cm; a piece fitting its place takes the place's size (read only). ▶ lays it floating (U-WC2-8f2). *range 3-500 cm.* |
+| › Frame in the world | decided | `D.media[].world.frame` | `ml:all` | The frame round it in the world: by its kind (grey: on for pictures and videos, off for 3D), On or Off; the look comes with U-WC2-7. ▶ lays it floating (U-WC2-8f2). |
 | › Where it was taken | decided | `D.media[].spot` | `ml:all` | Where it was taken or where the view stands: a place on the wall, a point of a 3D model, or a map position. |
 | › Chapters (read only) | decided |  | `ml:all` | Read only here: its chapters by time and name (edited with the player's timeline in a later block). |
 | › Transcript | decided | `D.media[].transcript` | `ml:all` | The timed words of a video or a sound (a .vtt file): the read-along and the captions. |
