@@ -1,4 +1,6 @@
 // The kit's one tap answer: press look, cue, then the action.
+// A tap is the finger's (TapRule): a press that ends where it began answers even when its element moved under the finger meanwhile
+// (U-ITEM-BACK: ‹ riding a page's open motion through a slow frame lost the click).
 using System;
 using UnityEngine.UIElements;
 
@@ -32,7 +34,7 @@ namespace TileStories.Services
                 tapped?.Invoke();
             };
             if (target is Button button) button.clicked += tap._answered;
-            else target.AddManipulator(tap._clickable = new Clickable(tap._answered));
+            else target.AddManipulator(tap._clickable = Still(tap._answered));
             return tap;
         }
 
@@ -52,6 +54,31 @@ namespace TileStories.Services
         public void Press()
         {
             if (Target.enabledInHierarchy && Look == Looks.Style) UiEffects.Play(Face, EffectRoles.Press);
+        }
+
+        public static Clickable Still(Action clicked) => new StillClick(clicked);
+
+        private sealed class StillClick : Clickable
+        {
+            private UnityEngine.Vector2 _down;
+            private bool _answered;
+
+            public StillClick(Action clicked) : base(clicked) => clickedWithEventInfo += _ => _answered = true;
+
+            protected override void ProcessDownEvent(EventBase evt, UnityEngine.Vector2 localPosition, int pointerId)
+            {
+                if (evt is IPointerEvent p) _down = p.position;
+                base.ProcessDownEvent(evt, localPosition, pointerId);
+            }
+
+            protected override void ProcessUpEvent(EventBase evt, UnityEngine.Vector2 localPosition, int pointerId)
+            {
+                _answered = false;
+                base.ProcessUpEvent(evt, localPosition, pointerId);
+                if (_answered || evt is not IPointerEvent p || !target.enabledInHierarchy || target.panel == null) return;
+                float screen = target.panel.visualTree.layout.height;
+                if (TapRule.IsTap(((UnityEngine.Vector2)p.position - _down).magnitude, 0, screen)) Invoke(evt);
+            }
         }
     }
 }

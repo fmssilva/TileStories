@@ -9,8 +9,8 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Real pointer input for the POI Detail Card tests: UI Toolkit pointer events sent to the panel at a panel position, so the panel
-    // picks the element under the point exactly as a finger's events would; a drag is spread over frames so the sheet measures a real speed.
+    // Real pointer input for scene tests: pointer events sent to the panel.
+    // The panel picks the element under the point as a finger's events would; a drag is spread over frames so the sheet measures a real speed.
     // Also the card's settle waits, contrast reads and the pinned Game view size.
     public static class CardTestInput
     {
@@ -223,6 +223,8 @@ namespace TileStories.Tests
             yield return null;
         }
 
+        public static void MouseDown(IPanel panel, Vector2 position) => Send(panel, EventType.MouseDown, position);
+        public static void MouseUp(IPanel panel, Vector2 position) => Send(panel, EventType.MouseUp, position);
         public static void TouchDown(IPanel panel, Vector2 position) => Send(panel, EventType.MouseDown, position, UnityEngine.PointerType.Touch);
         public static void TouchMove(IPanel panel, Vector2 position) => Send(panel, EventType.MouseDrag, position, UnityEngine.PointerType.Touch);
         public static void TouchUp(IPanel panel, Vector2 position) => Send(panel, EventType.MouseUp, position, UnityEngine.PointerType.Touch);

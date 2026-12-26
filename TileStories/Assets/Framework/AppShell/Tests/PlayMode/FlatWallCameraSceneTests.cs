@@ -228,7 +228,8 @@ namespace TileStories.Tests
                     yield return Open("m_snap");
                     var page = Screens.PagesLayer.Q("md-item");
                     Assert.IsTrue(Media.IsOpen && page != null, "precondition: the item page open");
-                    Screens.PressBack();
+                    var back = page.Q("ts-topbar-back");
+                    yield return CardTestInput.Tap(back.panel, back.worldBound.center);
                     for (int i = 0; i < 120 && Media.IsOpen; i++) yield return null;
                     for (int i = 0; i < 120 && Ar.FlatView != null && !Mathf.Approximately(Ar.FlatView.Zoom, zoom); i++) yield return null;
                     seen.Add((photo ? "photo" : "live") + ": open " + Media.IsOpen + ", view " + (AppScreens.Router.View == view)
@@ -236,7 +237,7 @@ namespace TileStories.Tests
                         + ", zoom " + (Ar.FlatView == null || Mathf.Approximately(Ar.FlatView.Zoom, zoom)) + ", roots " + ItemRoots());
                 }
                 const string Left = ": open False, view True, here True, flat True, lens True, zoom True, roots 1";
-                Assert.AreEqual("live" + Left + " | photo" + Left, string.Join(" | ", seen), "‹ (the app's Back) leaves the page to the wall, on the photo as live");
+                Assert.AreEqual("live" + Left + " | photo" + Left, string.Join(" | ", seen), "a real tap on ‹ leaves the page to the wall, on the photo as live");
             }
         }
 

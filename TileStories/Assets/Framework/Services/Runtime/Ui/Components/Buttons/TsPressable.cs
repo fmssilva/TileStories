@@ -13,6 +13,7 @@ namespace TileStories.Services
         public TsPressable(string block, Action clicked = null) : base(clicked)
         {
             _block = block;
+            clickable = TsTap.Still(clicked);
             RemoveFromClassList(ussClassName);
             AddToClassList(block);
         }
