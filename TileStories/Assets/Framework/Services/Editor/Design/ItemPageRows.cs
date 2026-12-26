@@ -1,6 +1,6 @@
 // App > 1.2.6 Level 5: Pages and templates > Item page (U-KIT-ITEM).
 // The divider's three sizes are sliders that write the theme's shared cm tokens (one option sheet for every look); the full view's seconds are
-// 1.2.9's Media row (a reference row); the demo row opens the item page demo in the Game view at a picked moment.
+// 1.2.9's Media row (a reference row); the demo row opens the item page demo in the Game view at a picked moment; Scroll page in the world opens its page (U-MD11).
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -14,7 +14,7 @@ namespace TileStories.Editor
     {
         public const string Node = "app.design-system.templates", Part = "ap:item", Prefix = "app.design-system.templates.item-page.";
         public const string BlockMinRow = Prefix + "block-min", HideRow = Prefix + "panel-hide", MagnetRow = Prefix + "magnet",
-            FullRow = Prefix + "full-controls", DemoRow = Prefix + "demo";
+            FullRow = Prefix + "full-controls", DemoRow = Prefix + "demo", ScrollWorldRow = Prefix + "scroll-page-world";
         public const string OpenWords = "\u25b6 Open the demo";
 
         public static readonly IReadOnlyDictionary<string, string> TokenOf = new Dictionary<string, string>
@@ -77,6 +77,16 @@ namespace TileStories.Editor
             }
             ComponentGalleryItemPage.Moment = _moment;
             EditorApplication.delayCall += () => SurfaceRows.Open(ComponentGalleryHarness.Page.DemoItem);
+        }
+
+        internal static System.Action OpenScrollWorldForTest;
+
+        [EditorRow(ScrollWorldRow)]
+        private static void DrawScrollWorld(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            if (!EditorRowDrawers.Press(row, OpenWords, "")) return;
+            if (OpenScrollWorldForTest != null) OpenScrollWorldForTest();
+            else EditorApplication.delayCall += () => SurfaceRows.Open(ComponentGalleryHarness.Page.PageBars);
         }
     }
 }

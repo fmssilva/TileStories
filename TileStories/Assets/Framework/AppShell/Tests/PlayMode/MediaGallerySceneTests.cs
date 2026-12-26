@@ -36,7 +36,7 @@ namespace TileStories.Tests
         public IEnumerator Restore()
         {
             if (Media.IsOpen) Media.Close();
-            MediaGalleryMount.Current?.ForgetLast();
+            MediaSettings.PlaceChoice = PagePlaceRule.Default;
             if (_recordsBefore != null)
             {
                 CardHost.Of(Session).UseMedia(_recordsBefore);
@@ -555,7 +555,7 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, Card.Sheet.PageStrip.resolvedStyle.display, "no compact strip over the wall (MD-677 is the screen's)");
             Assert.AreEqual(DisplayStyle.None, Page.Overline.resolvedStyle.display, "no overline in the dock");
             int onWall = GalleryFilterRule.OnWall(Media.Set.Items);
-            Assert.AreEqual(6, onWall, "precondition: six records with a place on the wall");
+            Assert.AreEqual(9, onWall, "precondition: nine records with a place on the wall (U-MD11: m_painting_3, 4, 5)");
             if (Page.Layout == GridLayout.Grid) Assert.AreSame(Mount.Dock.FilterRow, Page.Line.parent, "the line on the dock's head row");
             else Assert.AreSame(Mount.Dock.FilterRow, Page.StripHead.parent, "layout C's head on the dock's head row");
             Assert.AreEqual(DockHead.FilterRow, Mount.Dock.Head, "DockHeadRule: 2+ kinds = the filter row");
@@ -618,8 +618,8 @@ namespace TileStories.Tests
             table.Append("260 -> " + Page.Layout + "; ");
             Assert.AreEqual(GridLayout.Strip, Page.Layout, "260: layout C (md-28)");
             Assert.AreSame(Mount.Dock.FilterRow, Page.StripHead.parent, "the strip's head on the head row");
-            Assert.AreEqual(string.Format(AppWords.Get("md_gal_strip"), Page.Tiles.Count, 6), Page.StripHead.Words,
-                "13 media . (dot) 6 on the wall (MD-388; the items shown, MD-702)");
+            Assert.AreEqual(string.Format(AppWords.Get("md_gal_strip"), Page.Tiles.Count, 9), Page.StripHead.Words,
+                "13 media . (dot) 9 on the wall (MD-388; the items shown, MD-702)");
             Assert.IsTrue(Page.StripHead.WallDot, "the dot in the wall's gold (a bare list row's words, U-CL A5)");
             Assert.AreEqual(DisplayStyle.Flex, Page.Strip.resolvedStyle.display);
             Assert.AreEqual(DisplayStyle.None, Page.Grid.resolvedStyle.display);
@@ -1222,7 +1222,7 @@ namespace TileStories.Tests
                         yield return HoldAt(260f);
                         yield return Print("e1_dock_low_" + pair, folder);
                         Media.Close();
-                        MediaGalleryMount.Current?.ForgetLast();
+                        MediaSettings.PlaceChoice = PagePlaceRule.Default;
                         AppScreens.Router?.ClosePath();
                         SelectionEventBus.Clear();
                         yield return CardTestInput.UntilSettled(Card.Sheet);
@@ -1260,7 +1260,7 @@ namespace TileStories.Tests
                         yield return HoldAt(260f);
                         yield return MediaPagePrints.Shot(run, "s05_dock_low", pair, wall);
                         Media.Close();
-                        MediaGalleryMount.Current?.ForgetLast();
+                        MediaSettings.PlaceChoice = PagePlaceRule.Default;
                         AppScreens.Router?.ClosePath();
                         SelectionEventBus.Clear();
                         yield return CardTestInput.UntilSettled(Card.Sheet);

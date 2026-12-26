@@ -1,6 +1,6 @@
 // Media's composition at boot and its two pages on the app's path.
 // The item page (MediaPageMount) and the card's gallery (MediaGalleryMount), PathPages of owner "media": the item grows from its tile,
-// a Media line handed back is MediaService.Return (paused), one left off the path closes Media; MD-677: the card's gallery has no line; on the wall its dock is the layer's Dock row; the layer reads its records by id (See through).
+// a Media line handed back is MediaService.Return (paused), one left off the path closes Media; MD-677: the card's gallery has no line; its place is the visitor's media.place (U-MD11), on the wall its dock prints its tiles through its skeleton; the layer reads its records by id (See through, the printer).
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -32,7 +32,7 @@ namespace TileStories.AppShell
             var page = new MediaPageMount(media, router, pages, card, () => WallTimeHost.Of(session)?.State?.Rule,
                 () => session.Config?.card_settings?.media_resources_path ?? "", hideUnder);
             IDisposable mounts = card == null ? page : new Both(page, new MediaGalleryMount(media, card, () => WallTimeHost.Of(session)?.State?.Rule,
-                () => WallTimeHost.Of(session)?.State, () => WallTimeHost.Of(session)?.Sweeper, () => router.View == RouterRule.Main, router, layer));
+                () => WallTimeHost.Of(session)?.State, () => WallTimeHost.Of(session)?.Sweeper, () => router.View == RouterRule.Main, router));
             return new Both(mounts, new Unlink(() => { if (layer != null) layer.Records = null; }));
         }
 
@@ -248,10 +248,8 @@ namespace TileStories.AppShell
         private readonly Func<bool> _wallShown;
         private readonly IScreenRouter _router;
         private PoiCardSheetView _hooked;
-        private PagePlace _last = PagePlaceRule.Default;
         private PathPage _path;
         private MediaLineState _shown;
-        private readonly Action _undock;
 
         public MediaGalleryPage Page { get; private set; }
         public VideoPreviewPool Previews { get; private set; }
@@ -260,13 +258,11 @@ namespace TileStories.AppShell
         public static MediaGalleryMount Current { get; private set; }
 
         public static void ResetStaticState() => Current = null;
-        public void ForgetLast() => _last = PagePlaceRule.Default;
 
         public MediaGalleryMount(MediaService media, PoiCardHost card, Func<TimeRule> time, Func<TimeState> clock, Func<TimeSweepRunner> sweeper = null,
-            Func<bool> wallShown = null, IScreenRouter router = null, WorldLayer layer = null)
+            Func<bool> wallShown = null, IScreenRouter router = null)
         {
             _media = media;
-            _undock = layer?.Add(WorldRow.Dock, () => Place == PagePlace.World && Dock?.panel != null ? ScreenFrame.RectOf(Dock.Surface) : null);
             _router = router;
             _wallShown = wallShown ?? (() => false);
             _card = card;
@@ -303,7 +299,6 @@ namespace TileStories.AppShell
                 if (_hooked.Flow.WhereIntercept == TakeWhere) _hooked.Flow.WhereIntercept = null;
             }
             Shut();
-            _undock?.Invoke();
             if (Current == this) Current = null;
         }
 
@@ -326,7 +321,7 @@ namespace TileStories.AppShell
             Previews = VideoPreviewPool.Players(() => _card.Media);
             Page.UseMotion(_card.Preview, _card.VideoService, _card.ReduceMotionShown, _card.ShownPoiId, Previews);
             sheet.Flow.WhereIntercept = TakeWhere;
-            Put(PagePlaceRule.Open(_last, sheet.MayGoOnWallFamily(BuiltInFamilies.Media), _wallShown()));
+            Put(PagePlaceRule.Open(MediaSettings.PlaceChoice, sheet.MayGoOnWallFamily(BuiltInFamilies.Media), _wallShown()));
             if (_router == null || AppMediaHost.InCardGallery(_media) || _media.Levels.LastOrDefault() != MediaDepthRule.Gallery) return;
             _shown = _media.Line;
             _path = Page.Skeleton.Path;
@@ -342,7 +337,6 @@ namespace TileStories.AppShell
         public bool ToScreen()
         {
             if (Page == null || _card?.Sheet == null || Place != PagePlace.World) return false;
-            _last = PagePlace.Screen;
             Put(PagePlace.Screen);
             return true;
         }
@@ -353,7 +347,7 @@ namespace TileStories.AppShell
             if (Page == null || sheet == null) return false;
             var to = PagePlaceRule.Toggle(Place, sheet.MayGoOnWallFamily(BuiltInFamilies.Media), _wallShown());
             if (to == Place) return false;
-            _last = to;
+            MediaSettings.PlaceChoice = to;
             Put(to);
             return true;
         }
@@ -379,7 +373,7 @@ namespace TileStories.AppShell
                 sheet.PageSlot.Add(Page.Root);
                 sheet.ShowPage(true, BuiltInFamilies.Media);
             }
-            if (DevLog.IsOn(LogDomain.Card)) DevLog.Detail(LogDomain.Card, "[Media] the gallery's place: " + place + " (last " + _last + ")");
+            if (DevLog.IsOn(LogDomain.Card)) DevLog.Detail(LogDomain.Card, "[Media] the gallery's place: " + place + " (chosen " + MediaSettings.PlaceChoice + ")");
         }
 
         private void Shut()

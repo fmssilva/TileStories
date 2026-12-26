@@ -29,5 +29,8 @@
         "quake"
       ]
     }
-  ]
+  ],
+  "world": {
+    "verb": "float"
+  }
 }

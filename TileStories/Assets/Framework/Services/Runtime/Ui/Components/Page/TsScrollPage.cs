@@ -1,6 +1,8 @@
 // The scroll page: a page body that scrolls inside its host.
 // Level 5 (U-KIT-SCAN C5): the eyebrow over the content, the scroller, the veil an Over panel closes on, the pinned top bar a page's top line
-// rides when it scrolls away (Pin: into the host's Head as its filter row, else the own pinned bar), a pinch's dots, and its PathPage.
+// rides when it scrolls away (Pin: into the host's Head as its filter row, else the own pinned bar), a pinch's dots, and its PathPage; PagePlace.World (U-MD11): in a dock over the wall its slots print past the scroller's edge (the page's, or the one it names: a strip prints past its left) by the world door (WorldStage.Print), a printed piece's tap is PrintTapped.
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -99,8 +101,71 @@ namespace TileStories.Services
             }
         }
 
+        public PagePlace Place { get; private set; } = PagePlace.Screen;
+        public bool Printing => _print != null;
+        public event Action<string> PrintTapped;
+
+        private VisualElement _dock;
+        private IWorldPrint _print;
+        private IReadOnlyList<WorldSlot> _slots = Array.Empty<WorldSlot>();
+        private string _printOwner = "", _printPlace = "";
+        private ScrollView _along;
+
+        public void PlaceIn(PagePlace place, VisualElement dock = null)
+        {
+            var to = place == PagePlace.World && dock != null && WorldStage.Current != null ? PagePlace.World : PagePlace.Screen;
+            var into = to == PagePlace.World ? dock : null;
+            if (to == Place && into == _dock && (to == PagePlace.Screen || _print != null)) return;
+            (Place, _dock) = (to, into);
+            Reprint();
+        }
+
+        public void Print(string owner, string placeId, IReadOnlyList<WorldSlot> slots, ScrollView along = null)
+        {
+            bool again = _print != null && (owner ?? "") == _printOwner && (placeId ?? "") == _printPlace && along == _along;
+            (_printOwner, _printPlace, _along, _slots) = (owner ?? "", placeId ?? "", along, slots ?? Array.Empty<WorldSlot>());
+            if (again) _print.Use(_slots);
+            else Reprint();
+        }
+
+        private void Reprint()
+        {
+            StopPrint();
+            if (Place != PagePlace.World || _slots.Count == 0 || WorldStage.Current == null) return;
+            _print = WorldStage.Current.Print(new WorldPrintAsk
+            {
+                Owner = _printOwner, PlaceId = _printPlace, Across = Across, Lead = 1, Line = PrintLine, Dock = () => ScreenFrame.RectOf(_dock),
+            });
+            if (_print == null) return;
+            _print.Tapped += OnPrintTapped;
+            _print.Use(_slots);
+        }
+
+        private bool Across => _along != null && _along.mode == ScrollViewMode.Horizontal;
+
+        private double? PrintLine()
+        {
+            var along = _along ?? Scroll;
+            if (along.panel == null) return null;
+            return ScreenFrame.RectOf(along.contentViewport) is ScreenRect r ? Across ? r.L : r.T : null;
+        }
+
+        private void OnPrintTapped(string itemId) => PrintTapped?.Invoke(itemId);
+
+        public void StopPrint()
+        {
+            if (_print == null) return;
+            _print.Tapped -= OnPrintTapped;
+            _print.Dispose();
+            _print = null;
+        }
+
         public void Open(string address, string kind, VisualElement origin = null, string baseAddress = "") => Path.Enter(address, kind, origin, baseAddress);
 
-        public void Close() => Path.Close();
+        public void Close()
+        {
+            StopPrint();
+            Path.Close();
+        }
     }
 }

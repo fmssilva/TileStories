@@ -1,5 +1,5 @@
 // The screens host: the router's views; Back asks inner steps first.
-// IScreenLeave: a screen whose words leave before the view itself.
+// IScreenLeave: a screen whose words leave before the view itself; the card gallery on the wall is a Back step of its own (U-MD11).
 // HideUnderPages keeps the world's aids document (an item page on the wall uses its bar; a screen page's ground covers it).
 using System.Collections.Generic;
 using System.Linq;
@@ -77,7 +77,7 @@ namespace TileStories.AppShell
             EntryLayer = Layer(LayerClass);
             AppScreens.Router.Changed += OnChanged;
             AppScreens.Router.OwnsBackKey = true;
-            AppScreens.Router.InnerBack = () => Helpers.Back() || QuestionBack() || PathPage.BackInsideHere() || WorldStage.Current?.ReturnLaid() == true || CardInnerBack();
+            AppScreens.Router.InnerBack = () => Helpers.Back() || QuestionBack() || PathPage.BackInsideHere() || WorldStage.Current?.ReturnLaid() == true || GalleryOffTheWall() || CardInnerBack();
             AppFormatHost.Apply();
         }
 
@@ -187,6 +187,8 @@ namespace TileStories.AppShell
             var main = MainScreenHost.Current;
             return main != null && main.ArPop.CloseQuestion();
         }
+
+        private static bool GalleryOffTheWall() => MediaPageMount.Current?.View.IsOpen != true && MediaGalleryMount.Current?.ToScreen() == true;
 
         private bool CardInnerBack()
         {

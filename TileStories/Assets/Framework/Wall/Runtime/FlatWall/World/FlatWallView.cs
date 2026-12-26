@@ -1,6 +1,6 @@
 // The flat wall without AR: photo, markers, pan, zoom, a spot framed
 // The camera turns orthographic on the wall's photo; one finger pans, two fingers zoom 1x..FlatWallRule.MaxZoom; the photo seated in the Wall photo row (WorldLayers.Seat)
-// (never when a finger started on screen UI); its lens and LOD distance follow the zoom, so markers keep their screen size; Look frames a spot whole and centred, or in a part of the screen (an item page's free area, U-MD10) (the pan bounds grow to hold it) and gives the way back (See through).
+// (never when a finger started on screen UI); its lens and LOD distance follow the zoom, so markers keep their screen size; Look frames a spot whole and centred, or in a part of the screen (an item page's free area, U-MD10) (the pan bounds grow to hold it) and gives the way back (See through); a view made while another still holds the camera takes its rest and its paused parts over (U-MD11: one made and one destroyed in the same frame), so the camera always comes back to its AR pose.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
@@ -42,6 +42,14 @@ namespace TileStories.Wall
         public Vector2 Centre { get; private set; }
         public float Size => _camera != null ? _camera.orthographicSize : 0f;
         public Camera ViewCamera => _camera;
+        public bool HandedOn { get; private set; }
+
+        private FlatWallView Before(Camera cam)
+        {
+            foreach (var v in FindObjectsByType<FlatWallView>(FindObjectsSortMode.None))
+                if (v != this && v._camera == cam && !v.HandedOn) return v;
+            return null;
+        }
         public SpriteRenderer Photo { get; private set; }
 
         public static FlatWallView Make(WallSession session, Texture2D photo)
@@ -74,13 +82,25 @@ namespace TileStories.Wall
             Extent = FlatWallRule.Extent(points);
             _zNear = zNear;
 
-            _cameraParent = cam.transform.parent;
-            _cameraLocalPos = cam.transform.localPosition;
-            _cameraLocalRot = cam.transform.localRotation;
-            _wasOrthographic = cam.orthographic;
-            _wasSize = cam.orthographicSize;
-            _wasFov = cam.fieldOfView;
-            _wasMask = cam.cullingMask;
+            var before = Before(cam);
+            if (before != null)
+            {
+                before.HandedOn = true;
+                (_cameraParent, _cameraLocalPos, _cameraLocalRot) = (before._cameraParent, before._cameraLocalPos, before._cameraLocalRot);
+                (_wasOrthographic, _wasSize, _wasFov, _wasMask) = (before._wasOrthographic, before._wasSize, before._wasFov, before._wasMask);
+                _paused.AddRange(before._paused);
+                before._paused.Clear();
+            }
+            else
+            {
+                _cameraParent = cam.transform.parent;
+                _cameraLocalPos = cam.transform.localPosition;
+                _cameraLocalRot = cam.transform.localRotation;
+                _wasOrthographic = cam.orthographic;
+                _wasSize = cam.orthographicSize;
+                _wasFov = cam.fieldOfView;
+                _wasMask = cam.cullingMask;
+            }
             _layer = MarkerLayer(session);
             cam.cullingMask = 1 << _layer;
             Pause(cam.GetComponent<ARCameraBackground>());
@@ -227,8 +247,9 @@ namespace TileStories.Wall
         private void OnDestroy()
         {
             EnhancedTouch.EnhancedTouchSupport.Disable();
-            if (_lod != null) _lod.DistanceScale = null;
             if (Photo != null && Photo.sprite != null) Destroy(Photo.sprite);
+            if (HandedOn) return;
+            if (_lod != null) _lod.DistanceScale = null;
             if (_camera == null) return;
             _camera.orthographic = _wasOrthographic;
             _camera.orthographicSize = _wasSize;

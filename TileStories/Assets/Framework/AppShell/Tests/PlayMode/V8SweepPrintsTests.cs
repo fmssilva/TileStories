@@ -246,7 +246,7 @@ namespace TileStories.Tests
                 Assert.IsNotNull(MediaGalleryMount.Current?.Page, "the gallery page in the card");
                 yield return Frames(8);
                 yield return Shot("media_gallery");
-                MediaGalleryMount.Current?.ForgetLast();
+                MediaSettings.PlaceChoice = PagePlaceRule.Default;
                 SelectionEventBus.Clear();
                 yield return CardTestInput.UntilSettled(Card.Sheet);
                 var records = Records();

@@ -8026,6 +8026,17 @@
          "default": "rest",
          "help": "Opens the item page skeleton with demo data in the Game view, in the four looks, at the picked moment: at rest, dragged, the panel at its highest or hidden with ⌃, full view with its commands and after their seconds, the play list's first playing, a numbered point open, the item laid in the world (a stand-in world without a wall; on the running wall: 1.2.8 › The item page in the world).",
          "unity": "ComponentGalleryItemPage (Services/Dev/ComponentGallery), ItemPageRows (Services/Editor/Design)"
+        },
+        {
+         "id": "app.design-system.templates.item-page.scroll-page-world",
+         "name": "Scroll page in the world",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:item",
+         "help": "Opens the page bars demo in the Game view at the scroll page in the world (U-MD11): in a dock over a stand-in wall, the page's skeleton prints its first row through the world door, a scroll prints the rows past its edge; on the running wall: 1.2.8 › The gallery on the wall.",
+         "unity": "ComponentGalleryPages (Services/Dev/ComponentGallery), DemoWorldStage, ItemPageRows (Services/Editor/Design)",
+         "block": "U-MD11",
+         "mark": "new (U-MD11)"
         }
        ]
       },
@@ -9042,7 +9053,7 @@
          "status": "decided",
          "part": "ap:world",
          "source": "WorldFlyRule",
-         "help": "Read only: a trail behind every flight; Reduce motion: the piece appears in place; up to 10 floating at once, as many as the gallery wall fits (the oldest goes back); a printed picture that fits the wall snaps at its spot, one that does not rests in the world above the dock, clear of the guide, and stays there when the dock closes; scrolling back returns it; Back and leaving the page fly every laid piece back to its dock. Each laid piece carries its bar (the type's buttons) centred on its base. The play button opens the printer on the running stage (Play first).",
+         "help": "Read only: a trail behind every flight; Reduce motion: the piece appears in place; up to 10 floating at once, as many as the gallery wall fits (the oldest goes back); a printed picture that fits the wall snaps at its spot, one that does not rests in the world above the dock, clear of the guide, and stays there when the dock closes; scrolling back returns it; a tap on a printed picture opens its item page on that piece, the other printed pieces stepping back until ‹; Back and leaving the page fly every laid piece back to its dock. Each laid piece carries its bar (the type's buttons) centred on its base. The play button opens the printer on the running stage (Play first).",
          "block": "U-WC2-4",
          "mark": "new (U-WC2-4)"
         },
@@ -9084,6 +9095,17 @@
          "help": "The Media item page on the running wall, through its skeleton and the world container (U-MD10): the visitor's Wall choice (media.place) opens a picture, a then and now, an animation or a video in the world, its piece laid at its place (with a spot) or floating, its commands on the piece's bar, the page's description and its item bar in the dock; full fades the piece in place, See through draws it on its spot, ‹ leaves a state, then the page, and the piece flies back. 3D, 360 and audio stay on the screen. The play button steps through it on the nearest place, one a press: snapped, full, See through, a video floating, closed (Play first).",
          "block": "U-MD10",
          "mark": "new (U-MD10)"
+        },
+        {
+         "id": "app.design-system.in-the-world.gallery",
+         "name": "The gallery on the wall",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "GalleryWorldDemo",
+         "help": "The Media gallery on the running wall (U-MD11): with the visitor's Wall choice (media.place) the place's gallery opens in its dock over the wall and prints its items through the world container: the first at once, more as the dock's strip scrolls past its edge; a redraw keeps the printed pieces or flies them back; 3D, 360 and audio never print. A tap on a printed piece opens its item page in the world on the same piece; ‹ leaves the item, then the wall, and the pieces fly back. What stays follows Which stay. The play button steps through it on the nearest place, one a press: the card, on the wall, scrolled, a piece tapped, back, closed (Play first).",
+         "block": "U-MD11",
+         "mark": "new (U-MD11)"
         },
         {
          "id": "app.design-system.in-the-world.full-background",
@@ -27328,9 +27350,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1145,
+  "rows": 1148,
   "rowsAddedFromLog": 96,
-  "decided": 1044,
+  "decided": 1047,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,

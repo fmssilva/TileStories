@@ -90,6 +90,13 @@ namespace TileStories.Tests
 
         private string _towerFile;
 
+        private string PicturesSeen()
+        {
+            var slot = Sheet.Stack.SlotOfBlock(Gallery);
+            return slot == null ? "no slot" : string.Join(" | ", CardImage.FramesIn(slot).Select(f => string.Join(".", f.GetClasses().Take(3)) + ":" + (f.Q(className: "card-image__picture") ?? f).resolvedStyle.backgroundImage.texture?.name))
+                + " images " + string.Join(",", BlockMediaRule.Images(Session.Config.pois.Single(p => p.id == Painting).card.blocks.Single(b => b.key == Gallery)));
+        }
+
         private Texture TakeoverPicture() =>
             Sheet.Takeover.Page?.Q(className: "card-image__picture")?.resolvedStyle.backgroundImage.texture;
 
@@ -150,6 +157,7 @@ namespace TileStories.Tests
             var media = MediaService.Of(Session);
             Assert.IsTrue(media.IsOpen && media.Levels.Last() == MediaDepthRule.Item, "Media's item page opened from the picture's preview");
             Assert.IsTrue(media.Set.Items.Any(r => r.id == media.State.Item || r.file == media.State.Item), "the item is a record of the painting's media set: " + media.State.Item);
+            Assert.AreEqual("m_painting_tower", media.State.Item, "m:1 opens the block's second picture, the target's record, not the place's hero (U-MD11): " + PicturesSeen());
             Assert.IsTrue(MediaPageMount.Current.View.IsOpen, "the item page is up");
             Assert.AreEqual(PagePlace.Screen, MediaPageMount.Current.View.Place, "in the visitor's chosen place: Screen");
             Assert.IsFalse(Sheet.Takeover.IsOpen, "not the Card's own page");
@@ -170,8 +178,10 @@ namespace TileStories.Tests
             Assert.IsTrue(Show(path), "the show runs");
             yield return UntilEnded();
             var media = MediaService.Of(Session);
-            Assert.IsTrue(media.IsOpen && media.Levels.Last() == MediaDepthRule.Item, "Media's item page opened from the picture's preview");
+            Assert.IsTrue(media.IsOpen && media.Levels.Last() == MediaDepthRule.Item, "Media's item page opened from the picture's preview: open " + media.IsOpen + " levels " + string.Join(",", media.Levels) + " log " + string.Join(" / ", Director.Log) + " " + PicturesSeen());
             var page = MediaPageMount.Current.Page.Item;
+            Assert.AreEqual(Path.GetFileNameWithoutExtension(_towerFile), Path.GetFileNameWithoutExtension(media.Set.Items.FirstOrDefault(r => r.id == media.State.Item)?.file ?? media.State.Item),
+                "m:1 opens the block's second picture on the wall too (U-MD11), not the place's hero");
             Assert.AreEqual(PagePlace.World, MediaPageMount.Current.View.Place, "in the visitor's chosen place: the wall (U-MD10); item " + page.ItemId);
             Assert.AreEqual(PagePlace.World, page.Place, "the skeleton put it in the world");
             Assert.IsNotNull(WorldLayer.Of(Session).PieceOf(page.ItemId), "its item laid by the container");

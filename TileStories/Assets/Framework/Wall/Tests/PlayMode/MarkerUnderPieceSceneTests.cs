@@ -1,5 +1,5 @@
 // The wall's marks under the pieces, by real taps on LivingRoom.
-// Real taps on LivingRoom: a snapped piece takes the tap over its medallion (another place's marker taken nearer the wall than the piece: the room's own markers sort by their depth, U-WC2-DEPTH), the tab (never on its bar's edge) opens the place in flat and AR, the piece gone the marker is back; floating pieces stack by their distance from the wall, then Order, and take the taps of another place's marker and a real POI_Cluster under them; a piece held by a real finger makes the wall inert; freed, a tucked marker gets back its displacement and hidden label.
+// Real taps on LivingRoom: a snapped piece takes the tap over its medallion (another place's marker taken nearer the wall than the piece: the room's own markers sort by their depth, U-WC2-DEPTH), the tab (never on its bar's edge) opens the place in flat and AR, the piece gone the marker is back; floating pieces stack by their distance from the wall, then Order, and take the taps of another place's marker and a real POI_Cluster under them; a room's marker under a piece draws under it, back at its depth once the piece is gone (U-MD11); a piece held by a real finger makes the wall inert; freed, a tucked marker gets back its displacement and hidden label.
 // Prints (Explicit): snapped, 3 floating, Follow away × 4 looks in AR + the flat wall snapped → TestEvidence/Wall/marks_*.png, sheet TestEvidence/rounds/U-WC2-MARK/marks.jpg; the walk ends with no flat camera, no piece, no tab left.
 using System.Collections;
 using System.Collections.Generic;
@@ -203,6 +203,35 @@ namespace TileStories.Tests
             yield return Frames(4);
             Assert.IsNull(Tap.OpenPoiId, "a tap on the covered marker opened nothing" + Why(piece));
             Assert.AreNotEqual(other.PoiId, SelectionEventBus.CurrentPoiId, "nor selected it");
+        }
+
+        [UnityTest]
+        public IEnumerator APieceOverARoomsPlace_DrawsOverItsMarkerWhileItCovers_ThePieceGoneTheMarkerKeepsItsDepth()
+        {
+            var laid = new List<WorldPiece>();
+            yield return Snapped(laid, flat: true);
+            var piece = laid[0];
+            var r = piece.SeenRect;
+            Vector2 px = ScreenFrame.Of(Camera.main).ToPx(new Vector2(r.xMin + r.width * 0.75f, r.yMin + r.height * 0.3f));
+            var room = Session.SpawnedMarkers.FirstOrDefault(m => m != null && m.PoiId != Place && m.gameObject.activeInHierarchy && Cm(m) > WorldDepth.SkinCm + 1f && m.GetComponent<Canvas>() != null);
+            Assert.IsNotNull(room, "precondition: a room's place, its marker off the wall nearer than the piece");
+            var canvas = room.GetComponent<Canvas>();
+            int own = WorldStackRule.Order(WorldLayerId.Markers, Cm(room), WorldStackRule.MarkRank);
+            Assert.Greater(own, piece.Body.Renderer.sortingOrder, "precondition: by its depth alone it would draw over the piece");
+            _moved.Add((room.transform, room.transform.position));
+            var ray = Camera.main.ScreenPointToRay(px);
+            var plane = new Plane(Session.MarkerSpawnRoot.forward, room.SymbolCentreWorld);
+            Assert.IsTrue(plane.Raycast(ray, out float d), "precondition: the point at the marker's depth");
+            room.transform.position += ray.GetPoint(d) - room.SymbolCentreWorld;
+            yield return Frames(4);
+            Assert.IsTrue(piece.Holds(Pt(Seen(room.SymbolCentreWorld))), "precondition: the room's medallion under the piece");
+            Assert.IsFalse(Layer.Tucked.Contains(room.PoiId), "another place's marker is never tucked");
+            Assert.Less(canvas.sortingOrder, piece.Body.Renderer.sortingOrder, "a piece over a medallion draws over it, whatever its depth (U-MD11)");
+
+            WorldStatesDemo.Reset(Session);
+            yield return Until(() => !Layer.Places.Any(g => g.Pieces.Any(p => p != null)), 5f);
+            yield return Frames(4);
+            Assert.AreEqual(own, canvas.sortingOrder, "the piece gone, the marker keeps its own depth");
         }
 
         [UnityTest]

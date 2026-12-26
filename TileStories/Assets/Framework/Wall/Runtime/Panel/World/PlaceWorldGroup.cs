@@ -1,6 +1,6 @@
 // One place in the world: state, one panel, laid pieces.
 // Enter sets the state and Apply shows each child as PlaceGroupRule's PlaceView says (the one applier: identity, region, page, laid pieces, others; the panel docks when its page says so or when it is Crowded by laid pieces). Open puts a content beside the place (WP-48);
-// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule; a slot waits while its piece still returns); ReturnAll and StopPrint act per owner (ReturnAll(owner) unpins what that owner pinned in place; ReturnAll() spares pinned pieces: an open item page's item stays and its place stays Inside when its panel closes, U-MD10); a Pinned item already in the world is pinned in place, never laid again (U-WC2-SELECT-1); Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client. A Snap spot is its item's 3 points, else its place's outline box (WorldMatchRule, U-WC2-6), else centred on the place's undisplaced symbol at the item's size (a tab or a displacement never drags its piece).
+// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule along y, or x Across; a Held slot prints at once and stays; a slot waits while its piece still returns; printed again, an item keeps its piece and a dropped one flies back, no return for RelistHoldS after a re-list while the page lays out; a second Fit on a taken spot floats near it, U-MD11); ReturnAll and StopPrint act per owner (ReturnAll(owner) unpins what that owner pinned in place; ReturnAll() spares pinned pieces (an open item page's item stays and its place stays Inside when its panel closes, U-MD10) and a page's printed ones (Paged: that page's ‹ leaves them, U-MD11); a Pinned item already in the world is pinned in place, never laid again (U-WC2-SELECT-1); Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client. A Snap spot is its item's 3 points, else its place's outline box (WorldMatchRule, U-WC2-6), else centred on the place's undisplaced symbol at the item's size (a tab or a displacement never drags its piece).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,6 +15,10 @@ namespace TileStories.Wall
         public Func<Rect?> Slot;
         public bool Printed { get; internal set; }
         public WorldPiece Piece { get; internal set; }
+        public bool Held;
+        public bool Across;
+        public bool Paged;
+        public Action<WorldPiece> Opens;
         internal Func<float?> Top;
         internal PlacingAids Aids;
     }
@@ -157,13 +161,27 @@ namespace TileStories.Wall
         public void Print(IEnumerable<PrintSlot> slots, Func<float?> dockTop, PlacingAids aids)
         {
             var add = new List<PrintSlot>(slots ?? Array.Empty<PrintSlot>());
+            var owners = new HashSet<string>();
+            foreach (var x in add) owners.Add(x.Item?.Owner ?? "");
+            var was = _print.FindAll(y => owners.Contains(y.Item?.Owner ?? ""));
+            _print.RemoveAll(y => owners.Contains(y.Item?.Owner ?? ""));
             foreach (var x in add)
             {
-                _print.RemoveAll(y => y.Item?.Owner == x.Item?.Owner);
                 (x.Top, x.Aids) = (dockTop, aids);
+                var old = was.Find(y => y.Piece != null && y.Item?.Id == x.Item?.Id);
+                if (old == null) continue;
+                was.Remove(old);
+                (x.Printed, x.Piece) = (old.Printed, old.Piece);
+                if (x.Piece != null) x.Piece.Opens = x.Opens;
             }
+            foreach (var y in was)
+                if (y.Piece != null && !y.Piece.Returning && !y.Piece.Pinned) y.Piece.Return(y.Piece.Origin);
             _print.AddRange(add);
+            _relistAt = Time.unscaledTime;
         }
+
+        public const float RelistHoldS = 0.4f;
+        private float _relistAt = float.NegativeInfinity;
 
         public void StopPrint(string owner = null)
         {
@@ -175,7 +193,7 @@ namespace TileStories.Wall
         {
             bool any = false;
             foreach (var p in new List<WorldPiece>(_pieces))
-                if (p != null && !p.Returning && (owner == null ? !p.Pinned : p.Item.Owner == owner))
+                if (p != null && !p.Returning && (owner == null ? !p.Pinned && !Paged(p) : p.Item.Owner == owner))
                 {
                     p.Return(SlotOf(p) ?? p.Origin);
                     any = true;
@@ -184,6 +202,10 @@ namespace TileStories.Wall
             if (owner != null) StopPrint(owner);
             return any;
         }
+
+        internal bool Printed(WorldPiece p) => _print.Exists(x => x.Piece == p);
+
+        private bool Paged(WorldPiece p) => _print.Exists(x => x.Piece == p && x.Paged);
 
         internal void Close(WorldPiece p) => p.Return(SlotOf(p) ?? p.Origin);
 
@@ -196,22 +218,26 @@ namespace TileStories.Wall
 
         private void PrintTick()
         {
+            bool settling = Time.unscaledTime - _relistAt < RelistHoldS;
             foreach (var x in new List<PrintSlot>(_print))
             {
                 float? top = x.Top?.Invoke();
                 var r = x.Slot?.Invoke();
                 if (!top.HasValue || !r.HasValue || x.Item == null) continue;
-                var act = WorldPrintRule.Act(r.Value.yMin, r.Value.yMax, top.Value, x.Printed);
+                var act = x.Held ? x.Printed ? PrintAct.Keep : PrintAct.Lay
+                    : x.Across ? WorldPrintRule.Act(r.Value.xMin, r.Value.xMax, top.Value, x.Printed) : WorldPrintRule.Act(r.Value.yMin, r.Value.yMax, top.Value, x.Printed);
                 if (act == PrintAct.Lay)
                 {
                     if (x.Piece != null && x.Piece.Returning) continue;
                     x.Printed = true;
                     x.Piece = Lay(x.Item, x.Aids, r, FlyKind.Print);
+                    if (x.Piece != null) x.Piece.Opens = x.Opens;
+                    if (x.Piece != null) _layer.Refade(x.Piece);
                 }
-                else if (act == PrintAct.Return)
+                else if (act == PrintAct.Return && !settling)
                 {
                     x.Printed = false;
-                    if (x.Piece != null && !x.Piece.Returning) x.Piece.Return(r);
+                    if (x.Piece != null && !x.Piece.Returning && !x.Piece.Pinned) x.Piece.Return(r);
                 }
             }
         }
@@ -225,6 +251,8 @@ namespace TileStories.Wall
                 return there;
             }
             string spotId = WorldMediaRule.Spot(item.World);
+            if (spotId != null && WorldMediaRule.Verb(item.World) == WorldVerb.Snap && _pieces.Exists(p => p && !p.Returning && p.Item.Id != item.Id
+                && p.Verb == WorldVerb.Snap && WorldMediaRule.Spot(p.Item.World) == spotId)) item.World = WorldMediaRule.Floated(item.World);
             var spot = Spot(spotId, item);
             var piece = WorldPiece.Make(this, _layer, item, aids, spot, origin, kind, spotId != null ? FaceOf(spotId, item) : null);
             _pieces.Add(piece);

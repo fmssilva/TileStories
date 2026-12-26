@@ -29,5 +29,9 @@
         "today"
       ]
     }
-  ]
+  ],
+  "world": {
+    "verb": "fit",
+    "w": "w:painting"
+  }
 }

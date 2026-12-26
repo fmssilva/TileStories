@@ -1,6 +1,6 @@
 // The item page skeleton (U-KIT-ITEM, level 5): one item over a PageView.
 // Head, the item block (stage, commands), one divider to the description panel (2 magnets, ⌃), the Item bar; full view a state of the
-// same page (not on the path), its ground and inert wall from the world (IWorldStage); See through a state too (U-WC2-6b); panel lists, points; PagePlace.World (U-MD10): the item laid by the world door (WorldStage.Lay), the commands lent to its bar (back on the page while full or See through), full fades it in place; a client's key and invitation follow the place (PlaceKey, PlaceInvite).
+// same page (not on the path), its ground and inert wall from the world (IWorldStage); See through a state too (U-WC2-6b); panel lists, points; PagePlace.World (U-MD10): the item laid by the world door (WorldStage.Lay), the commands lent to its bar and the block's over layer and caption to its Over box (back on the page while full or See through, U-MD11), full fades it in place; a client's key and invitation follow the place (PlaceKey, PlaceInvite); full drops the capsule's words when they do not fit, then whole item keys (U-MD11).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -85,7 +85,7 @@ namespace TileStories.Services
         private readonly IVisualElementScheduledItem _clock;
         private TsIconButton _fullKey;
         private IWorldLaid _laid;
-        private IDisposable _lent;
+        private IDisposable _lent, _overLent;
         private TsIconButton _placeKey;
         private float _shownAt = -1f, _naturalFor = float.NaN, _natural;
         private bool _labelsDecided, _left;
@@ -261,7 +261,7 @@ namespace TileStories.Services
             if (SeeThroughKey != null)
             {
                 bool open = s.Mode == ItemSeeThroughRule.Mode.Slider;
-                SeeThroughKey.style.display = open ? DisplayStyle.None : DisplayStyle.Flex;
+                SeeThroughKey.style.display = open ? DisplayStyle.None : StyleKeyword.Null;
                 SeeThroughKey.Strong = s.Selected;
                 SeeThroughRuler.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
                 SeeThroughSlider.Value = s.Value;
@@ -320,6 +320,7 @@ namespace TileStories.Services
             }
             _labelsDecided = false;
             View.Root.RemoveFromClassList(NoLabelsClass);
+            KeysBack();
             ShowFull();
             ShowMode();
             FullChanged?.Invoke(IsFull);
@@ -414,6 +415,8 @@ namespace TileStories.Services
         {
             _lent?.Dispose();
             _lent = null;
+            _overLent?.Dispose();
+            _overLent = null;
             if (_laid == null) return;
             _laid.Closed -= PieceClosed;
             _laid.Dispose();
@@ -428,14 +431,42 @@ namespace TileStories.Services
             {
                 ItemBlock.RemoveFromHierarchy();
                 _lent ??= Commands.LendTo(_laid.Bar);
+                _overLent ??= LendOver(_laid.Over);
             }
             else
             {
                 _lent?.Dispose();
                 _lent = null;
+                _overLent?.Dispose();
+                _overLent = null;
                 if (ItemBlock.parent != Column) Column.Insert(0, ItemBlock);
             }
             Lay();
+        }
+
+        private IDisposable LendOver(VisualElement to)
+        {
+            if (to == null) return null;
+            var moved = new System.Collections.Generic.List<(VisualElement Part, VisualElement From, int At)>();
+            foreach (var part in new System.Collections.Generic.List<VisualElement>(Over.Children())) moved.Add((part, Over, Over.IndexOf(part)));
+            foreach (var part in Stage.Query(className: TsStage.CaptionClass).ToList()) moved.Add((part, part.parent, part.parent.IndexOf(part)));
+            foreach (var m in moved) to.Add(m.Part);
+            return new Lent(() =>
+            {
+                for (int i = moved.Count - 1; i >= 0; i--)
+                {
+                    var (part, from, at) = moved[i];
+                    if (part.parent != to || from == null) continue;
+                    from.Insert(Math.Min(at, from.childCount), part);
+                }
+            });
+        }
+
+        private sealed class Lent : IDisposable
+        {
+            private Action _back;
+            public Lent(Action back) => _back = back;
+            public void Dispose() { _back?.Invoke(); _back = null; }
         }
 
         private ScreenRect? DockRect()
@@ -568,15 +599,34 @@ namespace TileStories.Services
         private void DecideLabels()
         {
             if (!IsFull || _labelsDecided) return;
-            float need = 0f;
-            foreach (var row in new[] { Commands.Item, Commands.All })
-                foreach (var child in row.Children())
-                    if (child.resolvedStyle.display == DisplayStyle.Flex && !float.IsNaN(child.layout.width) && !child.ClassListContains(TsCommandRows.Block + "__gap"))
-                        need += child.layout.width + child.resolvedStyle.marginLeft + child.resolvedStyle.marginRight;
             float room = Commands.contentRect.width;
             if (float.IsNaN(room) || room <= 0f) return;
             _labelsDecided = true;
-            View.Root.EnableInClassList(NoLabelsClass, need > room);
+            bool drop = Need(Commands.Item) + Need(Commands.All) > room;
+            View.Root.EnableInClassList(NoLabelsClass, drop);
+            if (drop) Stage.schedule.Execute(FitKeys);
+        }
+
+        private void FitKeys()
+        {
+            float room = Commands.contentRect.width;
+            if (!IsFull || float.IsNaN(room) || room <= 0f || Need(Commands.Item) + Need(Commands.All) <= room) return;
+            Commands.FitTo(room, 0f);
+        }
+
+        private static float Need(VisualElement row)
+        {
+            float need = 0f;
+            foreach (var child in row.Children())
+                if (child.resolvedStyle.display == DisplayStyle.Flex && !float.IsNaN(child.layout.width) && !child.ClassListContains(TsCommandRows.Block + "__gap"))
+                    need += child.layout.width + child.resolvedStyle.marginLeft + child.resolvedStyle.marginRight;
+            return need;
+        }
+
+        private void KeysBack()
+        {
+            foreach (var c in Commands.Item.Children()) c.RemoveFromClassList(TsCommandRows.DroppedClass);
+            foreach (var c in Commands.All.Children()) c.RemoveFromClassList(TsCommandRows.DroppedClass);
         }
 
         private void Restyled(CustomStyleResolvedEvent _)

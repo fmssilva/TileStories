@@ -133,6 +133,10 @@ class OwnerRuleTests(unittest.TestCase):
         self.assertEqual(3, len(hit("world call in a client", "Assets/Framework/Media/Runtime/Page/Planted.cs", code)))
         self.assertEqual([], hit("world call in a client", "Assets/Framework/Wall/Runtime/Panel/World/WorldLayer.cs", code))
         self.assertEqual([], hit("world call in a client", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "class P { void A() { Item.OpenIn(c); } }"))
+        printer = "class P { void A() { group.Print(new List<PrintSlot> { x }, () => t, a); group.StopPrint(owner); } }"
+        self.assertEqual(2, len(hit("world call in a client", "Assets/Framework/Media/Runtime/Page/Planted.cs", printer)))
+        self.assertEqual([], hit("world call in a client", "Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs",
+                                 "class P { void A() { Skeleton.Print(Block, id, slots, s); Skeleton.StopPrint(); } }"))
         stage = "class S { void A() { transform.position = p; transform.localPosition = q; } }"
         self.assertEqual([], hit("world by hand", "Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs", stage))
 

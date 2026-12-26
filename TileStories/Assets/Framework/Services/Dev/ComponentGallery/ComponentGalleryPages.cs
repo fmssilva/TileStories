@@ -339,6 +339,7 @@ namespace TileStories.DevTools
             pinnedShot.Add(pinned);
             page.Add(Section("Top bar in a panel (the avatar, the heading over its line) and pinned over a scroll (the gallery's line)", inPanel, pinnedShot));
             page.Add(Section("Scroll page (L5): the eyebrow over the content and a pinch's dots; scrolled, the pinned bar", ScrollPageShot(false), ScrollPageShot(true)));
+            page.Add(Section("Scroll page in the world (U-MD11): in a dock over a stand-in wall, its first row printed through the world door", ScrollPageWorldShot(backdrop)));
             page.Add(Section("Item bar: 1 of 12", ItemBarShot(backdrop, 12, 0)));
             page.Add(Section("Item bar: the filtered list, 2 of 5", ItemBarShot(backdrop, 5, 1)));
             return page;
@@ -455,6 +456,32 @@ namespace TileStories.DevTools
                 page.Dots.style.display = DisplayStyle.Flex;
             }
             return El("cg-frame cg-shot cg-shot--top", page.Root);
+        }
+
+        private static VisualElement ScrollPageWorldShot(Texture2D backdrop)
+        {
+            var wall = Picture(backdrop, "cg-shot cg-shot--top");
+            wall.name = "cg-scroll-world";
+            var dock = El("cg-frame");
+            var page = new TsScrollPage("cg-scroll-page", "Media", 6);
+            var rows = new[] { ("Ribeira Palace", "12 things to see", "grid"), ("The great earthquake", "1 November 1755", "clock"), ("The new square", "Pombaline", "compass") };
+            var slots = new List<WorldSlot>();
+            foreach (var (title, line, icon) in rows)
+            {
+                var row = new TsListRow(title, line, icon);
+                page.Scroll.Add(row);
+                slots.Add(new WorldSlot { ItemId = title, Picture = backdrop, Slot = () => ScreenFrame.RectOf(row) });
+            }
+            dock.Add(page.Root);
+            wall.Add(dock);
+            wall.RegisterCallback<AttachToPanelEvent>(_ =>
+            {
+                DemoWorldStage.UseIn(wall);
+                page.PlaceIn(PagePlace.World, dock);
+                page.Print("cg-scroll-page", "", slots);
+            });
+            wall.RegisterCallback<DetachFromPanelEvent>(_ => page.StopPrint());
+            return wall;
         }
 
         private static VisualElement PageMarks(Texture2D backdrop)

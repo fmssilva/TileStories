@@ -840,11 +840,11 @@ OWNER_RULES = (
               ("UIDocument", "worldSpaceSizeMode", "osition", "Project", "WorldTo"),
               scope=lambda p, code: _world_scope(p, code) or WORLD_ALWAYS.search(code) is not None),
     OwnerRule("14 world by hand", "world call in a client",
-              r"\.\s*Lay\s*\(|\bPlacingAids\s*\.|\bWorldLayer\b|\bWorldPiece\b|\bPlaceWorldGroup\b|\bWorldItem\b|\bWorldStage\s*\.",
-              # Media calls no world: its item page goes on the wall through the skeleton (TsItemPage.OpenIn -> WorldStage.Lay; U-MD10)
+              r"\.\s*Lay\s*\(|\bPlacingAids\s*\.|\bWorldLayer\b|\bWorldPiece\b|\bPlaceWorldGroup\b|\bWorldItem\b|\bWorldStage\s*\.|\bPrintSlot\b|\bPagePrint\b|\bStopPrint\s*\(\s*\w",
+              # Media calls no world: its item page goes on the wall through the skeleton (TsItemPage.OpenIn -> WorldStage.Lay; U-MD10), its gallery prints through its scroll page (TsScrollPage.Print -> WorldStage.Print; U-MD11)
               (),
               "a Media page hands the item skeleton data (TsItemPage.OpenIn); the world container lays it (WorldOwnerGuardTests.WorldCalls)",
-              ("Lay", "PlacingAids", "WorldLayer", "WorldPiece", "PlaceWorldGroup", "WorldItem", "WorldStage"),
+              ("Lay", "PlacingAids", "WorldLayer", "WorldPiece", "PlaceWorldGroup", "WorldItem", "WorldStage", "PrintSlot", "PagePrint", "StopPrint"),
               scope=lambda p, code: p.startswith("Assets/Framework/Media/Runtime/")),
     OwnerRule("14 world by hand", "screen root by hand",
               r"(?<=\.)ScreenRoot\s*\(",

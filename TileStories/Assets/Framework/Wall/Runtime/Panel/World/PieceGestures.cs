@@ -1,6 +1,6 @@
 // The laid pieces' touches: the first finger decides, once.
 // §3 touch table: a gesture whose first finger begins on screen UI, a piece's controls or a wall panel is theirs; on an open move arrow (U-WC2-8h) the piece's, one axis from the touch's start, only that finger drives it and its lift ends it, later fingers ignored; on a piece's bar a tap is the bar's, a drag past the slop the piece's; on a piece (the topmost) the piece's, else the wall's; later fingers join it; a gesture begun anywhere but on a piece, its controls or its bar closes that piece's arrows. One finger moves, two lock one axis on the fingers' own travel (PieceTransformRule.Split): size, twist, tilt (Roll: per finger cm); a lifted finger hands the gesture to the one left, which moves it on, never a tap; a tap shows the controls and the bar, a double tap resets.
-// One per WorldLayer, ticked before the pieces; one ScreenUIHit claim; the wall is inert while a piece is held (WorldLayer.Hold). In the Editor only: the mouse is one finger, the wheel sizes, Shift+drag tilts, Ctrl+drag twists; Alt is the demo's orbit. Trace: the last decisions, for test messages.
+// One per WorldLayer, ticked before the pieces; a faded piece (Gone) takes no touch (U-MD11); one ScreenUIHit claim; the wall is inert while a piece is held (WorldLayer.Hold). In the Editor only: the mouse is one finger, the wheel sizes, Shift+drag tilts, Ctrl+drag twists; Alt is the demo's orbit. Trace: the last decisions, for test messages.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -97,7 +97,7 @@ namespace TileStories.Wall
             WorldPiece best = null;
             foreach (var g in _layer.Places)
                 foreach (var p in g.Pieces)
-                    if (p != null && !p.Returning && p.Holds(pt) && (best == null || p.Order > best.Order)) best = p;
+                    if (p != null && !p.Returning && !p.Gone && p.Holds(pt) && (best == null || p.Order > best.Order)) best = p;
             return best;
         }
 

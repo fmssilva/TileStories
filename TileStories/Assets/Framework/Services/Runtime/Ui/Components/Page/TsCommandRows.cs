@@ -1,6 +1,6 @@
 ﻿// The Command rows: an item's two floors of commands (AT-208, MD-475/476).
 // Row 1 this item's (a sunk tier, also for one control: sized to it, or the full width with Fill), row 2 the ones every item has. KIT-U4A: no divider, --ts-commands-* sizes;
-// U-MD-B1 a1: the body paints nothing, the item tier its level-4 pick (sunk); One (Full, md-23) is one glass capsule; World (U-WC2-4): row 1 only, under a piece in the world; Folded (U-WC2-8a): the rows fade (motion gate) to one TsChevron tab that unfolds them; LendTo (U-MD10): both rows' commands, gaps left, move into another's item row (a piece's World bar) until given back; FitTo: whole keys leave (DroppedClass) so the rest fits, never clipped.
+// U-MD-B1 a1: the body paints nothing, the item tier its level-4 pick (sunk); One (Full, md-23) is one glass capsule, its keys named by their words (U-MD11; the item page drops them all when they do not fit); World (U-WC2-4): row 1 only, under a piece in the world; Folded (U-WC2-8a): the rows fade (motion gate) to one TsChevron tab that unfolds them; LendTo (U-MD10): both rows' commands, gaps left, move into another's item row (a piece's World bar) until given back; FitTo: whole keys leave (DroppedClass) so the rest fits, never clipped (One: the item keys first, then the row's, its last key, the way out, stays).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -40,6 +40,8 @@ namespace TileStories.Services
         {
             if (_form == One) TsSurface.Wear(this, ComponentPicks.Of(this, ComponentPicks.PagePanel), "l"); else TsSurface.Bare(this);
             EnableInClassList(TsIconButton.NoIconLabelsClass, _form == One);
+            EnableInClassList(TsIconButton.NamedLabelsClass, _form == One);
+            this.Query<TsIconButton>().ForEach(b => b.Reword());
         }
 
         public const string FillClass = Block + "--fill";
@@ -181,24 +183,39 @@ namespace TileStories.Services
         public int FitTo(float room, float gap)
         {
             var keys = new System.Collections.Generic.List<VisualElement>();
-            float need = gap;
-            foreach (var c in Item.Children())
+            bool one = _form == One;
+            float need = one ? Sides(Item) + Sides(All) : gap;
+            void Measure(VisualElement row)
             {
-                if (c.style.display == DisplayStyle.None) continue;
-                if (!c.ClassListContains(DroppedClass) && !float.IsNaN(c.layout.width) && c.layout.width > 0f) _widths[c] = c.layout.width;
-                if (!_widths.TryGetValue(c, out float w)) continue;
-                keys.Add(c);
-                need += w + gap;
+                foreach (var c in row.Children())
+                {
+                    if (c.style.display == DisplayStyle.None) continue;
+                    if (!c.ClassListContains(DroppedClass) && !float.IsNaN(c.layout.width) && c.layout.width > 0f)
+                        _widths[c] = c.layout.width + (one ? c.resolvedStyle.marginLeft + c.resolvedStyle.marginRight : gap);
+                    if (!_widths.TryGetValue(c, out float w)) continue;
+                    keys.Add(c);
+                    need += w;
+                }
             }
+            Measure(Item);
+            int items = keys.Count;
+            if (one) Measure(All);
             int dropped = 0;
-            foreach (var k in keys)
+            for (int i = 0; i < keys.Count; i++)
             {
-                bool keep = k.ClassListContains(MainKeyClass) || k is TsIconButton b && b.Strong;
+                var k = keys[i];
+                bool keep = k.ClassListContains(MainKeyClass) || k is TsIconButton b && b.Strong || i == keys.Count - 1 && i >= items;
                 bool drop = need > room && !keep;
-                if (drop) { need -= _widths[k] + gap; dropped++; }
+                if (drop) { need -= _widths[k]; dropped++; }
                 k.EnableInClassList(DroppedClass, drop);
             }
             return dropped;
+        }
+
+        private static float Sides(VisualElement row)
+        {
+            var st = row.resolvedStyle;
+            return st.paddingLeft + st.paddingRight + st.borderLeftWidth + st.borderRightWidth + st.marginLeft + st.marginRight;
         }
 
         private static int Shown(VisualElement row)

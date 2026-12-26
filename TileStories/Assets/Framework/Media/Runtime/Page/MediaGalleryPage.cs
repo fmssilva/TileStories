@@ -1,6 +1,6 @@
 // Media's gallery page: the place's media as one filterable grid.
 // MD-107, md-01, U-MD4b: one grid under the family's overline, Grid | Timeline in words when there is a timeline (MediaTimelineView),
-// on the kit's TsScrollPage.
+// on the kit's TsScrollPage; in the dock over the wall its tiles print onto the wall by the skeleton (Skeleton.Print, a printed piece's tap opens its item, U-MD11).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -64,6 +64,7 @@ namespace TileStories.Media
         private readonly List<MediaTileView> _tiles = new();
         private readonly List<MediaTileView> _pool = new();
         private readonly List<string> _loaded = new();
+        private readonly Dictionary<MediaTileView, Texture2D> _pictures = new();
 
         public MediaGalleryPage(MediaService media, IMediaSource files, Func<TimeRule> time, Func<TimeState> clock, Func<TimeSweepRunner> sweeper = null,
             string owner = null)
@@ -125,6 +126,7 @@ namespace TileStories.Media
             Scroll.verticalScroller.valueChanged += _ => Step(GalleryBarEvent.Scroll);
             Density = Skeleton.Dots;
             Density.name = "density";
+            Skeleton.PrintTapped += Printed;
             Grid.AddManipulator(Pinch);
             Pinch.Began += () => { _pinchFrom = Columns; _densityOff?.Pause(); ShowDensity(Columns); };
             Pinch.Changed += scale => ShowDensity(GridDensityRule.Columns(_pinchFrom, scale));
@@ -138,6 +140,8 @@ namespace TileStories.Media
         public void Dispose()
         {
             if (_media != null) _media.Changed -= Refresh;
+            Skeleton.PrintTapped -= Printed;
+            Skeleton.StopPrint();
             Unhook();
             Skeleton.Pin(null);
             Timeline.Dispose();
@@ -168,6 +172,7 @@ namespace TileStories.Media
                 ClearTiles();
                 Grid.Clear();
                 Timeline.Show(set, records, _reduceMotion);
+                Print();
             }
             else
             {
@@ -185,6 +190,7 @@ namespace TileStories.Media
             FiltersOpen = false;
             Filters.Root.style.display = DisplayStyle.None;
             Dock = dock;
+            Skeleton.PlaceIn(InDock ? PagePlace.World : PagePlace.Screen, dock?.Surface);
             Root.EnableInClassList(Block + "--dock", InDock);
             Line.EnableInClassList(Block + "__line--dock", InDock);
             Overline.style.display = InDock ? DisplayStyle.None : DisplayStyle.Flex;
@@ -517,10 +523,23 @@ namespace TileStories.Media
                     Strip.Add(tile.Root);
                 }
                 StartMotions();
+                Print();
                 return;
             }
             DrawRows(Grid, records, Columns, false);
             StartMotions();
+            Print();
+        }
+
+        private void Print() => Skeleton.Print(Block, _poiId, _tiles.Select(t => new WorldSlot
+        {
+            ItemId = t.Record?.id ?? "", Picture = _pictures.TryGetValue(t, out var p) ? p : null, Slot = () => ScreenFrame.RectOf(t.Root),
+        }).ToList(), InStrip ? Strip : null);
+
+        private void Printed(string itemId)
+        {
+            var tile = _tiles.FirstOrDefault(t => t.Record?.id == itemId);
+            if (tile != null) Open(tile, false);
         }
 
         private void DrawPeriods(IReadOnlyList<(TsMediaGrid Grid, List<MediaRecord> Items)> periods)
@@ -528,6 +547,7 @@ namespace TileStories.Media
             ClearTiles();
             foreach (var (grid, items) in periods) DrawRows(grid, items, Columns, true);
             if (_media != null && _media.IsOpen) StartMotions();
+            Print();
         }
 
         private void DrawRows(TsMediaGrid grid, List<MediaRecord> records, int columns, bool periods)
@@ -580,6 +600,7 @@ namespace TileStories.Media
             }
             string kind = MediaKindsRule.KindOf(record);
             tile.Bind(record, picture, ChipOf(record, kind));
+            _pictures[tile] = picture;
             bool audio = kind == MediaRecordKinds.Audio;
             tile.Shape(shape, markOnly, InDock && CommonSlotsRule.HasWallPlace(record), audio ? AudioLine(record) : "", audio ? MediaItemPage.Name(record) : "");
             if (!markOnly) tile.Chip.Icon = "";
@@ -639,6 +660,7 @@ namespace TileStories.Media
                 _pool.Add(tile);
             }
             _tiles.Clear();
+            _pictures.Clear();
             foreach (string path in _loaded) _files?.Release(path);
             _loaded.Clear();
         }

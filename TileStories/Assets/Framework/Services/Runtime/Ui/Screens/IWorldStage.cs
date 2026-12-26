@@ -1,8 +1,10 @@
 // The world container's door for the kit's skeletons (IWorldStage, WorldStage, WorldGround, IWorldSight).
 // Services never sees the wall, the composition root hands its layer in. A place's state (§12) decides its children; Hold makes the wall inert; ReturnLaid (‹) and Return (a page left) fly laid pieces back; Ground stands behind a full page;
-// Sees/SeeThrough lay an item translucent on its place (U-WC2-6b); Takes/Lay put an item page's item in the world (U-MD10): WorldAsk names it, IWorldLaid is the laid piece (its bar, live picture, Away while full, Closed). Current: null before a wall runs.
+// Sees/SeeThrough lay an item translucent on its place (U-WC2-6b); Takes/Lay put an item page's item in the world (U-MD10): WorldAsk names it, IWorldLaid the laid piece (bar, Over box, live picture, Away, Closed); Print (U-MD11): a page's slots leave its dock past its Line (WorldPrintAsk, IWorldPrint: Use re-lists, Tapped). Current: null before a wall runs.
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace TileStories.Services
 {
@@ -26,9 +28,33 @@ namespace TileStories.Services
         public Func<ScreenRect?> Dock;
     }
 
+    public sealed class WorldSlot
+    {
+        public string ItemId = "";
+        public Texture Picture;
+        public Func<ScreenRect?> Slot;
+    }
+
+    public sealed class WorldPrintAsk
+    {
+        public string Owner = "";
+        public string PlaceId = "";
+        public Func<double?> Line;
+        public bool Across;
+        public int Lead;
+        public Func<ScreenRect?> Dock;
+    }
+
+    public interface IWorldPrint : IDisposable
+    {
+        void Use(IReadOnlyList<WorldSlot> slots);
+        event Action<string> Tapped;
+    }
+
     public interface IWorldLaid : IDisposable
     {
         TsCommandRows Bar { get; }
+        VisualElement Over { get; }
         Texture Picture { set; }
         bool Away { set; }
         event Action Closed;
@@ -47,6 +73,7 @@ namespace TileStories.Services
         IWorldSight SeeThrough(string itemId, Texture picture, float amount);
         bool Takes(string itemId);
         IWorldLaid Lay(WorldAsk ask);
+        IWorldPrint Print(WorldPrintAsk ask);
     }
 
     public static class WorldStage

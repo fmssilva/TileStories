@@ -33,7 +33,7 @@ namespace TileStories.Tests
             if (Session != null)
             {
                 if (MediaService.Of(Session).IsOpen) MediaService.Of(Session).Close();
-                Mount?.ForgetLast();
+                MediaSettings.PlaceChoice = PagePlaceRule.Default;
                 AppScreens.Router?.ClosePath();
                 WorldStatesDemo.Reset(Session);
                 OnTapHost.Of(Session).Close(false);

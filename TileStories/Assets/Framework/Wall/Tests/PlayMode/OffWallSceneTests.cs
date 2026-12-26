@@ -56,7 +56,7 @@ namespace TileStories.Tests
             Mock.Lock();
             yield return Until(() => Ar.State == ArSessionState.Tracking);
             if (MediaService.Of(Session).IsOpen) MediaService.Of(Session).Close();
-            Mount?.ForgetLast();
+            MediaSettings.PlaceChoice = PagePlaceRule.Default;
             AppScreens.Router?.ClosePath();
             WorldStatesDemo.Reset(Session);
             Flow.Forget();
@@ -479,7 +479,7 @@ namespace TileStories.Tests
                 yield return Wait((float)WallViewRule.FoundForS + 0.5f);
                 yield return Shot("after", theme, mode);
                 if (MediaService.Of(Session).IsOpen) MediaService.Of(Session).Close();
-                Mount?.ForgetLast();
+                MediaSettings.PlaceChoice = PagePlaceRule.Default;
                 AppScreens.Router?.ClosePath();
                 WorldStatesDemo.Reset(Session);
                 SelectionEventBus.Clear();

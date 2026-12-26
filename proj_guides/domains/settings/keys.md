@@ -60,7 +60,7 @@ One row = one `SettingKey`. A reader asks `AppSettings.Service` by the id, never
 | media.columns | int | 0..6 | 0 | visitor | R | 1.2.9 | MediaGalleryPage | — | no |
 | media.compare | choice | slide · fade | slide | visitor | R | 1.2.9 | MediaItemPage | — | no |
 | media.gyro | bool | — | off | visitor | R | 1.2.9 | PanoramaPiece | — | no |
-| media.place | choice | wall · screen | screen | visitor | R | 1.2.9 | MediaItemPage | — | no |
+| media.place | choice | wall · screen | screen | visitor | R | 1.2.9 | MediaItemPage, MediaGalleryPage | — | no |
 | media.plan360 | bool | — | on | visitor | R | 1.2.9 | PanoramaPiece (B2) | — | no |
 | media.resume_ask | choice | ask · go_on · from_start | ask | wall | — (author only) | 1.2.9 | Media resume (B2) | — | no |
 | media.speed | float | 0.5 · 0.75 · 1 · 1.25 · 1.5 · 2 | 1 | visitor | R | 1.2.9 | ItemPlayback | — | no |

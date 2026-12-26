@@ -18,6 +18,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | the tabs' words (Explore · Guide · You; About · Stories · Media …) | `TsNavBar` (the app's and the card's nav bar) | a tab bar, not a button row: the sections' names (NB-02) |
 | «See it on screen» · «Continue on the wall» | `ArStatusPanelView` (the lost wall's question, U-WC2-3) | a question whose two answers must be read, each with its icon (§20b decided words) |
 | «Well done!» · «Route complete!» · «Next» (AppWords `celebrate_goal`, `celebrate_route`, `celebrate_next`) | `CelebrateEffect` goal forms: Stars panel, Medal, Confetti (`Helpers.Celebrate(Goal/Route)`, the client's Screen UI row) | a goal's panel says what was reached and its one gold CTA goes on; the client may pass its own words (`HelperTarget.NextWords`) (U-KIT-HELPERS-3, Go 4) |
+| the Full capsule keys' words («Full», «See through», «Share» … each key's own) | `TsCommandRows` form One (the item page's Full view, `TsItemPage`; never the world bar) | md-23: in Full the commands are one capsule whose keys are read, not guessed; all dropped together when they do not fit (U-MD11, Q8) |
 <!-- /hand-kept -->
 
 ## L5 page skeletons (5)
@@ -26,7 +27,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 |---|---|---|---|---|---|
 | PageView | - | `Ui/Screens/PageView.cs` | A page over its host: head, page area, path list. | - | ItemPage, Level4, Sheet, Templates |
 | PathPage | - | `Ui/Screens/PathPage.cs` | One page on the app's path: every page skeleton composes one (U-KIT-PAGE). | - | - |
-| TsItemPage | .ts-item-page | `Ui/Components/Page/TsItemPage.cs` | The item page skeleton (U-KIT-ITEM, level 5): one item over a PageView. | - | ItemPage |
+| TsItemPage | .ts-item-page | `Ui/Components/Page/TsItemPage.cs` | The item page skeleton (U-KIT-ITEM, level 5): one item over a PageView. | - | ItemPage, DemoWorldStage |
 | TsScreen | .ts-screen | `Ui/Components/Page/TsScreen.cs` | The page frame: one full screen of one form. | ScreenForm; DockAboveFoot | Level4, Templates, V12Page |
 | TsScrollPage | .ts-scroll-page | `Ui/Components/Page/TsScrollPage.cs` | The scroll page: a page body that scrolls inside its host. | - | Pages |
 
@@ -170,7 +171,7 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | entry | file | what | calls |
 |---|---|---|---|
 | IWorldStage | `Ui/Screens/IWorldStage.cs` | The world container's door for the kit's skeletons (IWorldStage, WorldStage, WorldGround, IWorldSight). | Use, ResetStaticState |
-| WorldLayer | `Wall/Runtime/Panel/World/WorldLayer.cs` | The wall's world layer: band, rows, places, inert count, pieces at once. | LeaveTheWall, PieceOf, Place, StateOf, Enter, Sees, Takes, Lay, SeeThrough, InertOf, Hold, Dispose, Keep, Admit, ReturnLaid, Undo, Return, PieceClear, LaidRects, FreeArea, Of, Use, Add, Rows, Covers, Band, ScreenRoot, WorldRoot, ScreenObstacles, OnScreenPx |
+| WorldLayer | `Wall/Runtime/Panel/World/WorldLayer.cs` | The wall's world layer: band, rows, places, inert count, pieces at once. | LeaveTheWall, PieceOf, Place, StateOf, Enter, Sees, Takes, Lay, Print, SeeThrough, InertOf, Hold, Dispose, Keep, Admit, ReturnLaid, Undo, Return, PieceClear, LaidRects, FreeArea, Of, Use, Add, Rows, Covers, Band, ScreenRoot, WorldRoot, ScreenObstacles, OnScreenPx |
 | WorldLayers | `Wall/Runtime/Panel/World/WorldLayers.cs` | The one door for depth and draw order in the world. | Seat, Tag, Root, Place |
 | WorldStackRule | `Wall/Runtime/Rules/World/WorldStackRule.cs` | The world's one draw order: distance from the wall, then bands. | Depth, Mark, Piece, Body, Shadow, Rank, Bodies, Order, Numbered, Range, LayerOf, Row, Inside, Covered, BarEdge, Edge, Tuck |
 | PlaceWorldGroup | `Wall/Runtime/Panel/World/PlaceWorldGroup.cs` | One place in the world: state, one panel, laid pieces. | Enter, Apply, Open, ClosePanel, Print, StopPrint, ReturnAll, Lay, Spot, Fit |

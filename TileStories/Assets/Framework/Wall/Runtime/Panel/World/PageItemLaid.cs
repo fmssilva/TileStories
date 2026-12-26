@@ -1,6 +1,6 @@
 // An item page's item laid in the world (IWorldLaid, U-MD10).
 // WorldLayer.Lay makes it: the piece pinned to the page, its bar held open, the page's head and dock as screen rows, the place Inside while it stands; Away fades it in place (the page full);
-// on the flat wall its spot is framed in the free area above the bar and the dock (FlatWallView.Look), put back after; Closed when the visitor closes the piece; Dispose flies it back, frees the rows, the place back to Rest.
+// on the flat wall its spot is framed in the free area above the bar and the dock (FlatWallView.Look), put back after; Closed when the visitor closes the piece; Over its box for the page's parts; Dispose flies it back (a piece it pinned in place, a printed one, is let go and stays, U-MD11), frees the rows, the place back to Rest; while it stands its piece stands alone (WorldLayer.StandAlone).
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -20,6 +20,9 @@ namespace TileStories.Wall
 
         public WorldPiece Piece => _piece;
         public TsCommandRows Bar => _piece != null ? _piece.Commands : null;
+        public UnityEngine.UIElements.VisualElement Over => _piece != null ? _piece.View.Over : null;
+        private readonly string _owner;
+        private readonly bool _inPlace;
         public Texture Picture { set { if (_piece != null) _piece.Body.Use(value); } }
         public bool Away { set { if (!_piece) return; _piece.KeptAway = value; _layer.Refade(_piece); } }
 
@@ -28,11 +31,14 @@ namespace TileStories.Wall
             _layer = layer;
             _group = group;
             _piece = piece;
+            _owner = ask.Owner ?? "";
+            _inPlace = piece.Item != null && piece.Item.Owner != _owner;
             piece.Closed += OnClosed;
             piece.HoldsBar = true;
             if (ask.Top != null) _rows.Add(layer.Add(WorldRow.Top, ask.Top));
             if (ask.Dock != null) _rows.Add(layer.Add(WorldRow.Dock, ask.Dock));
             group.HoldPage(true);
+            layer.StandAlone(piece, true);
             _framing = layer.StartCoroutine(Frame(ask));
         }
 
@@ -41,7 +47,6 @@ namespace TileStories.Wall
         private Coroutine _framing;
         private Action _flatBack;
 
-        // On the flat wall: its spot framed in the free area, room for its bar below; put back on Dispose
         private IEnumerator Frame(WorldAsk ask)
         {
             for (int i = 0; i < 30 && ask.Dock != null && ask.Dock() == null; i++) yield return null;
@@ -67,8 +72,14 @@ namespace TileStories.Wall
             _rows.Clear();
             if (_piece)
             {
+                _layer.StandAlone(_piece, false);
                 _piece.Closed -= OnClosed;
-                if (!_piece.Returning) _piece.Return();
+                if (_inPlace)
+                {
+                    _piece.HoldsBar = false;
+                    if (_piece.PinnedBy == _owner) _piece.Unpin();
+                }
+                else if (!_piece.Returning) _piece.Return();
             }
             _piece = null;
             _group?.HoldPage(false);

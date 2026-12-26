@@ -1,6 +1,6 @@
 // The world container's guard: no world panel made outside it.
 // The world container's guard: no world-space panel and no wall panel made outside the container (U-WC2-1). kit_lint §14 keeps the hand-placing calls (UIDocument, positions, projections); this keeps the panel doors; both name the same owners.
-// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b); no look line in the container or its clients: tokens only (U-WC2-7); Media calls no world at all, its item page goes on the wall through the skeleton (TsItemPage → WorldStage.Lay, U-MD10): WorldCalls.
+// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b); no look line in the container or its clients: tokens only (U-WC2-7); Media calls no world at all, its item page goes on the wall through the skeleton (TsItemPage → WorldStage.Lay, U-MD10), its gallery prints through its scroll page (TsScrollPage → WorldStage.Print, U-MD11): WorldCalls.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -51,7 +51,7 @@ namespace TileStories.Editor.Tests
 
         public static readonly Dictionary<string, int> WorldCallAllowed = new() { ["Assets/Framework/Media/Runtime/"] = 0 };
 
-        private static readonly Regex WorldCall = new(@"\.\s*Lay\s*\(|\bPlacingAids\s*\.|\bWorldLayer\b|\bWorldPiece\b|\bPlaceWorldGroup\b|\bWorldItem\b|\bWorldStage\s*\.");
+        private static readonly Regex WorldCall = new(@"\.\s*Lay\s*\(|\bPlacingAids\s*\.|\bWorldLayer\b|\bWorldPiece\b|\bPlaceWorldGroup\b|\bWorldItem\b|\bWorldStage\s*\.|\bPrintSlot\b|\bPagePrint\b|\bStopPrint\s*\(\s*\w");
 
         public static int WorldCalls(string path, string code) =>
             WorldCallAllowed.Keys.Any(path.StartsWith) ? WorldCall.Matches(Text.Replace(Comment.Replace(code, ""), "\"\"")).Count : 0;
@@ -77,6 +77,9 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(3, WorldCalls("Assets/Framework/Media/Runtime/Page/PlantedWorldPage.cs", planted), "a world call in Media: red (comments and strings do not count)");
             Assert.AreEqual(0, WorldCalls("Assets/Framework/Wall/Runtime/Panel/World/WorldLayer.cs", planted), "the container itself may");
             Assert.AreEqual(0, WorldCalls("Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "Item.OpenIn(MediaSettings.PlaceChoice);"), "the one call to the skeleton is no world call");
+            const string printer = "group.Print(new List<PrintSlot> { slot }, () => top, aids); group.StopPrint(owner);";
+            Assert.AreEqual(2, WorldCalls("Assets/Framework/Media/Runtime/Page/PlantedPrinter.cs", printer), "the container's printer called from Media: red");
+            Assert.AreEqual(0, WorldCalls("Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs", "Skeleton.Print(Block, _poiId, slots, InStrip ? Strip : null); Skeleton.StopPrint();"), "the gallery's one call to its skeleton is no world call");
         }
 
         public static int LookLines(string path, string code) =>

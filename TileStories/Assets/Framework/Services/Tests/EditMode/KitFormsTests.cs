@@ -122,7 +122,7 @@ namespace TileStories.Editor.Tests
             foreach (string form in new[] { TsCommandRows.Floors, TsCommandRows.One, TsCommandRows.World })
             {
                 rows.Form = form;
-                Assert.AreEqual(new[] { "ts-commands--" + form }, rows.GetClasses().Where(c => c.StartsWith("ts-commands--")).ToArray(), form);
+                Assert.AreEqual(new[] { "ts-commands--" + form }, rows.GetClasses().Where(c => TsCommandRows.Forms.Any(f => c == "ts-commands--" + f)).ToArray(), form);
             }
             rows.Form = TsCommandRows.Banded;
             Assert.AreEqual(TsCommandRows.Floors, rows.Form, "banded reads as the floors (KIT-U4A Q2)");
@@ -208,7 +208,7 @@ namespace TileStories.Editor.Tests
         {
             var demo = TileStories.DevTools.ComponentGalleryPages.Build(TileStories.DevTools.ComponentGalleryHarness.Page.PageBars, null);
             var pages = demo.Query(className: TsScrollPage.Block).ToList();
-            Assert.AreEqual(2, pages.Count, "the Page bars demo shows the scroll page twice");
+            Assert.AreEqual(3, pages.Count, "the Page bars demo shows the scroll page three times (at rest, scrolled, in the world: U-MD11)");
             var pinned = pages.Select(p => p.Q<TsTopBar>("pinned")).ToList();
             Assert.AreEqual(DisplayStyle.None, pinned[0].style.display.value, "at rest: no pinned bar");
             Assert.AreEqual(DisplayStyle.Flex, pinned[1].style.display.value, "scrolled: the pinned bar");

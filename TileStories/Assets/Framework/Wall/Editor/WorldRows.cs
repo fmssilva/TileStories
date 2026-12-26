@@ -1,5 +1,5 @@
 // In the world rows: 1.2.8 (App), 2.5 (this wall), each client's cell.
-// U-WC2-DEPTH: World layers (read only, WorldStackRule.Layers, its ▶ Layers: head-on, 45°, pushed back) and Classes › Marker › In front of the wall. U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at. U-WC2-8f: At once › Overlap · Overlap at most, the At once ▶ (WorldStatesDemo.AtOnce, one case a press); U-WC2-8f2: Layers apart (step_cm) · Smallest on screen · At most. U-WORLD-LAYERS-1: World layers lists the typed rows (WorldLayerId) with what hides each, the lost wall and who gives way; Classes › Wall panel › In front of the wall (WorldClassResolver.PanelCmOf, empty 10 cm). U-WC2-SELECT-1: At once › Which stay (read only, WorldKeepRule.Line) and its ▶ Who stays (WorldStatesDemo.KeepCases, one case a press). U-MD10: The item page in the world, its ▶ steps ItemPageWorldDemo.
+// U-WC2-DEPTH: World layers (read only, WorldStackRule.Layers, its ▶ Layers: head-on, 45°, pushed back) and Classes › Marker › In front of the wall. U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at. U-WC2-8f: At once › Overlap · Overlap at most, the At once ▶ (WorldStatesDemo.AtOnce, one case a press); U-WC2-8f2: Layers apart (step_cm) · Smallest on screen · At most. U-WORLD-LAYERS-1: World layers lists the typed rows (WorldLayerId) with what hides each, the lost wall and who gives way; Classes › Wall panel › In front of the wall (WorldClassResolver.PanelCmOf, empty 10 cm). U-WC2-SELECT-1: At once › Which stay (read only, WorldKeepRule.Line) and its ▶ Who stays (WorldStatesDemo.KeepCases, one case a press). U-MD10: The item page in the world, its ▶ steps ItemPageWorldDemo. U-MD11: The gallery on the wall, its ▶ steps GalleryWorldDemo.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -502,7 +502,7 @@ namespace TileStories.Editor
         }
 
         public static string Flight() => "a trail behind every flight · Reduce motion: it appears in place · at most " + WorldBudgetRule.Cap(WorldVerb.Float)
-            + " floating at once, the oldest goes back · scrolling back returns a printed picture · Back and leaving the page fly every laid piece back to its dock";
+            + " floating at once, the oldest goes back · scrolling back returns a printed picture · a tap on a printed picture opens its item page on it, the others step back until ‹ · Back and leaving the page fly every laid piece back to its dock";
 
         [EditorRow(FlightRow)]
         private static void DrawFlight(EditorPartContext ctx, EditorIndex.Row row)
@@ -884,6 +884,19 @@ namespace TileStories.Editor
             using (new EditorGUI.DisabledScope(!playing))
                 go = EditorRowDrawers.Press(row, playing ? ItemPageWords + " (" + ItemPageWorldDemo.Steps[next] + ")" : PlayFirst);
             if (go && playing) ItemPageWorldDemo.Next(UnityEngine.Object.FindFirstObjectByType<WallSession>());
+        }
+
+        public const string GalleryRow = AppPrefix + "gallery", GalleryWords = "▶ Next step of the gallery on the wall on the Game view";
+
+        [EditorRow(GalleryRow)]
+        private static void DrawGallery(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            bool playing = PlayingForTest?.Invoke() ?? Application.isPlaying;
+            int next = GalleryWorldDemo.Step + 1 >= GalleryWorldDemo.Steps.Length ? 0 : GalleryWorldDemo.Step + 1;
+            bool go;
+            using (new EditorGUI.DisabledScope(!playing))
+                go = EditorRowDrawers.Press(row, playing ? GalleryWords + " (" + GalleryWorldDemo.Steps[next] + ")" : PlayFirst);
+            if (go && playing) GalleryWorldDemo.Next(UnityEngine.Object.FindFirstObjectByType<WallSession>());
         }
 
         private static string N(double v) => v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);

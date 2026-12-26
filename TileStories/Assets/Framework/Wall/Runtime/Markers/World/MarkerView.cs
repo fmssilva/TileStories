@@ -1,6 +1,6 @@
 // A place's marker on the wall: symbol, ring, badge, label, effects.
 // The uGUI world-space marker (POI_Marker.prefab: Symbol, Ring, Badge as MarkerCircleGlyphView / MarkerRingView, a TMP label, optional Pulse / Ripple / Halo effects): its look from MarkerVisualSettings, its label, visibility, density and selection alpha, and the tap target; a prefab without effects never animates.
-// Displacement and the tab under a piece (U-WC2-MARK) move the root by a screen offset (ApplyMarkerOffset) from a base kept in its parent's space, so a wall that moves (AR relocalisation, the flat wall) carries it; UndisplacedWorldPosition is where it really is; Keep / Restore hand the tab back the state it found (offset, label); StackOn: its canvas and its leader line seated in the Markers row at its distance from the wall, the line just under it (WorldLayers.Seat). Face: the face it stands on (StackOn, StandOn; else its session's spawn root, never a demo container), the one wall frame of its chosen box, pieces, panel and cluster (U-WORLD-FACES). LeaderHidden: no leader line while its place's piece is in hand (WorldLayer).
+// Displacement and the tab under a piece (U-WC2-MARK) move the root by a screen offset (ApplyMarkerOffset) from a base kept in its parent's space, so a wall that moves (AR relocalisation, the flat wall) carries it; UndisplacedWorldPosition is where it really is; Keep / Restore hand the tab back the state it found (offset, label); SinkUnder: seated no nearer the camera than the piece over it (U-MD11); StackOn: its canvas and its leader line seated in the Markers row at its distance from the wall, the line just under it (WorldLayers.Seat). Face: the face it stands on (StackOn, StandOn; else its session's spawn root, never a demo container), the one wall frame of its chosen box, pieces, panel and cluster (U-WORLD-FACES). LeaderHidden: no leader line while its place's piece is in hand (WorldLayer).
 using System.Collections;
 using TMPro;
 using UnityEngine;
@@ -493,6 +493,15 @@ namespace TileStories.Wall
             if (wall == null) return;
             _face = wall;
             float cm = WorldDepth.Cm(transform.position, wall.position, wall.forward);
+            if (TryGetComponent(out Canvas canvas)) WorldLayers.Seat(canvas, WorldLayerId.Markers, cm, WorldStackRule.MarkRank);
+            if (TryGetComponent(out LineRenderer leader)) WorldLayers.Seat(leader, WorldLayerId.Markers, cm, WorldStackRule.LeaderRank);
+        }
+
+        public void SinkUnder(float pieceCm)
+        {
+            var face = Face;
+            if (face == null) return;
+            float cm = Mathf.Min(WorldDepth.Cm(UndisplacedWorldPosition, face.position, face.forward), pieceCm);
             if (TryGetComponent(out Canvas canvas)) WorldLayers.Seat(canvas, WorldLayerId.Markers, cm, WorldStackRule.MarkRank);
             if (TryGetComponent(out LineRenderer leader)) WorldLayers.Seat(leader, WorldLayerId.Markers, cm, WorldStackRule.LeaderRank);
         }

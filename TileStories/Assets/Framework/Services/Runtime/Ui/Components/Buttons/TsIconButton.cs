@@ -11,7 +11,7 @@ namespace TileStories.Services
     public partial class TsIconButton : TsPressable
     {
         public const string Block = "ts-ibtn";
-        public const string NoIconLabelsClass = Block + "-host--no-icon-labels";
+        public const string NoIconLabelsClass = Block + "-host--no-icon-labels", NamedLabelsClass = Block + "-host--named-labels";
         public static readonly string[] Kinds = { "glass", "solid", "main", "plain" };
         public static readonly string[] Sizes = { "s", "m", "l" };
         public static readonly string[] Contexts = { "chrome", "field", "head" };
@@ -108,7 +108,7 @@ namespace TileStories.Services
 
         private void ShowWords()
         {
-            string words = _named && _words.Length > 0 ? _words : InRowWithNoRoom() || ChevronMark(_icon.Function) ? "" : ThemeController.IconLabel(_icon.Function);
+            string words = (_named || InHost(NamedLabelsClass)) && _words.Length > 0 ? _words : InHost(NoIconLabelsClass) || ChevronMark(_icon.Function) ? "" : ThemeController.IconLabel(_icon.Function);
             if (words.Length == 0) { _label?.RemoveFromHierarchy(); _label = null; return; }
             if (_label == null) { _label = new TsText("", _labelRole) { UnityBox = true, pickingMode = PickingMode.Ignore }; _label.AddToClassList(Block + "__label"); Add(_label); ShowLabel(); }
             _label.Words = words;
@@ -119,7 +119,7 @@ namespace TileStories.Services
 
         private void FitLabel()
         {
-            if (_label == null || _named || parent == null || float.IsNaN(layout.width)) return;
+            if (_label == null || _named || InHost(NamedLabelsClass) || parent == null || float.IsNaN(layout.width)) return;
             float centre = layout.center.x, left = 0f, right = parent.layout.width;
             foreach (var other in parent.Children())
             {
@@ -136,11 +136,13 @@ namespace TileStories.Services
 
         private static bool ChevronMark(string function) => function is TsIcons.Up or TsIcons.Down or TsIcons.Minimise or TsIcons.Forward;
 
-        private bool InRowWithNoRoom()
+        private bool InHost(string hostClass)
         {
-            for (var e = parent; e != null; e = e.parent) if (e.ClassListContains(NoIconLabelsClass)) return true;
+            for (var e = parent; e != null; e = e.parent) if (e.ClassListContains(hostClass)) return true;
             return false;
         }
+
+        public void Reword() => ShowWords();
 
         public string LabelRole { get => _labelRole; set { _labelRole = value; ShowLabel(); } }
         public string LabelWeight { get => _labelWeight; set { _labelWeight = value; ShowLabel(); } }

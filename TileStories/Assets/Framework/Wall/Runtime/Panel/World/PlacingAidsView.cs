@@ -1,6 +1,6 @@
 // A laid piece's screen aids, asked of Helpers.Show, one set a piece.
 // The target outline (Target), the carry arrow (CarryArrow), the flight's trail (Trail), the phone's light run glued to the piece (Turn: the true angle, the edge light, kept in
-// the free area), the visitor figure in the world (Walk, 3D Helpers), the snapped corners, the snap celebration (Helpers.Celebrate: Full = Snap, Soft = Resnap) and the bar (ButtonsWidth: its keys as laid out).
+// the free area), the visitor figure in the world (Walk, 3D Helpers), the snapped corners, the snap celebration (Helpers.Celebrate: Full = Snap, Soft = Resnap), the bar (ButtonsWidth: its keys as laid out) and the Over box on the piece (a page's parts lent to it, U-MD11).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -25,6 +25,8 @@ namespace TileStories.Wall
         public HelperHandle EdgeHelper => _edge;
         public const string CommandsName = "piece-commands";
         public TsCommandRows Commands { get; } = new() { name = CommandsName, Form = TsCommandRows.World };
+        public const string OverName = "piece-over";
+        public VisualElement Over { get; } = new() { name = OverName, pickingMode = PickingMode.Ignore };
         public const string PartyName = "placing-celebrate";
         public HelperHandle Party { get; private set; }
         public VisualElement Host => _host;
@@ -36,6 +38,8 @@ namespace TileStories.Wall
             _host.StretchToParentSize();
             Commands.style.position = Position.Absolute;
             Commands.style.display = DisplayStyle.None;
+            Over.style.position = Position.Absolute;
+            Over.style.display = DisplayStyle.None;
             _trail = Helpers.Show(HelperKind.Trail, HelperTarget.On(_host, "piece-trail"), this);
             _frame = Helpers.Show(HelperKind.Target, HelperTarget.On(_host), this);
             _arrow = Helpers.Show(HelperKind.CarryArrow, HelperTarget.On(_host), this);
@@ -44,6 +48,7 @@ namespace TileStories.Wall
             {
                 Host = _host, Name = "Visitor figure", World = world, Layer = layer, Seat = (r, under) => WorldLayers.Seat(r, WorldLayerId.Helpers3D, under: under),
             }, this);
+            _host.Add(Over);
             _host.Add(Commands);
             AttachTo(root);
         }
@@ -110,6 +115,17 @@ namespace TileStories.Wall
             Commands.style.left = at.Value.x;
             Commands.style.top = at.Value.y;
             Commands.style.width = at.Value.width;
+        }
+
+        internal void Cover(Rect? at)
+        {
+            bool on = at.HasValue && Over.childCount > 0;
+            Over.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!on) return;
+            Over.style.left = at.Value.x;
+            Over.style.top = at.Value.y;
+            Over.style.width = at.Value.width;
+            Over.style.height = at.Value.height;
         }
 
         public int Buttons

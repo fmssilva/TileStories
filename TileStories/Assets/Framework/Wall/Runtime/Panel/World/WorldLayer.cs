@@ -1,6 +1,6 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
 // The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add), a Dock row replaces the Control rows that hold it; the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
-// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), the wall plan (WallPlan: top right of the free area while pointing away; a Notice row is the system notices' dock it slides under), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: at ScreenStack.World, the lowest doc's panel settings, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule's gallery wall over the untouched Float pieces round the snapped anchor (a piece the visitor moved stays where it is and may be covered like the others: Fixed; Was = the last arrangement: its kept slots stay, only a relief re-measures; a piece whose slot did not change is not glided), solved once per key, again when the set, the free area, the screen's obstacles (the open wall panels too) or which pieces stand in the way change (a TooFar one also by each TooFarStepM of the visitor's distance), a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each real-size box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid). U-WC2-MARK: each piece's place in the world's draw order (StackOf, WorldStackRule: by its distance from the wall (WallCm), a snapped one as the skin, the held one last) and the tab (Tuck: a place's medallion (its symbol's undisplaced centre) under its own piece moves to the piece's nearest edge, never the edge its bar sits on (no bar shown: any edge), half showing, its label hidden; freed, the marker goes back to what it was before (displacement, label); Untuck on leaving the wall); while a piece is held or its move arrows open, its place's leader line hides (LeaderHidden). U-WC2-SELECT-1: who goes back is WorldKeepRule's (the arrangement's Rank and FixedRank from each piece's facts, the budget's Over by entry; a touch renews a piece's age: Touch), the pinned snapped piece is the anchor, PieceOf finds an item already in the world. U-WC2-6b: the kit's door for a full page and See through: Ground (the camera live, the photo on the flat wall: Flat), Sees (SeeThroughRule.Offers on Records), SeeThrough (one SeeThroughView an item, ticked here). U-MD10: Takes and Lay put an item page's item in the world (WorldMediaRule.Takes; PageItemLaid: pinned to the page's address, the Visit aids, its rows, the place Inside); a See through fades the same item's laid piece while it stands (Refade: also while its page keeps it away).
+// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), the wall plan (WallPlan: top right of the free area while pointing away; a Notice row is the system notices' dock it slides under), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: at ScreenStack.World, the lowest doc's panel settings, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule's gallery wall over the untouched Float pieces round the snapped anchor (a piece the visitor moved stays where it is and may be covered like the others: Fixed; Was = the last arrangement: its kept slots stay, only a relief re-measures; a piece whose slot did not change is not glided), solved once per key, again when the set, the free area, the screen's obstacles (the open wall panels too) or which pieces stand in the way change (a TooFar one also by each TooFarStepM of the visitor's distance), a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each real-size box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid). U-WC2-MARK: each piece's place in the world's draw order (StackOf, WorldStackRule: by its distance from the wall (WallCm), a snapped one as the skin, the held one last) and the tab (Tuck: a place's medallion (its symbol's undisplaced centre) under its own piece moves to the piece's nearest edge, never the edge its bar sits on (no bar shown: any edge), half showing, its label hidden; freed, the marker goes back to what it was before (displacement, label); Untuck on leaving the wall); while a piece is held or its move arrows open, its place's leader line hides (LeaderHidden). U-WC2-SELECT-1: who goes back is WorldKeepRule's (the arrangement's Rank and FixedRank from each piece's facts, the budget's Over by entry; a touch renews a piece's age: Touch), the pinned snapped piece is the anchor, PieceOf finds an item already in the world. U-WC2-6b: the kit's door for a full page and See through: Ground (the camera live, the photo on the flat wall: Flat), Sees (SeeThroughRule.Offers on Records), SeeThrough (one SeeThroughView an item, ticked here). U-MD10: Takes and Lay put an item page's item in the world (WorldMediaRule.Takes; PageItemLaid: pinned to the page's address, the Visit aids, its rows, the place Inside); a See through fades the same item's laid piece while it stands (Refade: also while its page keeps it away). U-MD11: another place's medallion under a laid piece is seated under it while covered (MarkerView.SinkUnder; a room's place too), never tucked; a float keeps the depth order. Print hands a page's printer to its place (PagePrint); while an item page stands on a printed piece the other printed pieces fade (StandAlone, Alone) until it leaves.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -83,6 +83,7 @@ namespace TileStories.Wall
         private static StackPiece Stacked(WorldPiece p) => new(p.Order, p.OnTheWall && p.SeatDepth <= 0f, p.Held || p.Carried, p.WallCm);
 
         private HashSet<string> _tucked = new(), _tuckNow = new();
+        private HashSet<MarkerView> _sunk = new(), _sunkNow = new();
         private readonly Dictionary<string, MarkerView.Kept> _before = new();
         private readonly Vector2[] _tuckQuad = new Vector2[4];
 
@@ -103,35 +104,63 @@ namespace TileStories.Wall
                 PlaceWorldGroup g = null;
                 bool grouped = m.isActiveAndEnabled && !string.IsNullOrEmpty(m.PoiId) && _groups.TryGetValue(m.PoiId, out g);
                 m.LeaderHidden = grouped && InHand(g);
-                if (!grouped) continue;
+                if (!m.isActiveAndEnabled || string.IsNullOrEmpty(m.PoiId) || _groups.Count == 0) continue;
                 var symbol = m.SymbolCentreWorld + (m.UndisplacedWorldPosition - m.transform.position);
                 Vector3 at = cam.WorldToScreenPoint(symbol);
                 if (at.z <= 0f) continue;
                 var p = (Vector2)at;
                 float r = Vector2.Distance(p, cam.WorldToScreenPoint(symbol + cam.transform.right * (m.SymbolDiameterWorld / 2f)));
                 bool was = _tucked.Contains(m.PoiId);
-                foreach (var piece in g.Pieces)
+                var own = g != null ? CoveredBy(g, p, r, was, frame) : null;
+                if (own != null)
                 {
-                    var q = piece != null && !piece.Returning ? piece.SeenQuad : null;
-                    if (q == null || q.Count != 4) continue;
-                    for (int i = 0; i < 4; i++) _tuckQuad[i] = frame.ToPx(q[i]);
-                    if (!WorldStackRule.Covered(_tuckQuad, p, r, was)) continue;
                     if (!was) _before[m.PoiId] = m.Keep();
-                    m.ApplyMarkerOffset(cam, WorldStackRule.Tuck(BoxOf(_tuckQuad), p, r, screen, WorldStackRule.BarEdge(piece.SeenRect, piece.BarRect)));
+                    m.ApplyMarkerOffset(cam, WorldStackRule.Tuck(BoxOf(_tuckQuad), p, r, screen, WorldStackRule.BarEdge(own.SeenRect, own.BarRect)));
                     m.SetLabelVisible(false);
                     _tuckNow.Add(m.PoiId);
-                    break;
+                    continue;
+                }
+                if (LaidOver(g, p, frame))
+                {
+                    m.SinkUnder(WorldDepth.SkinCm);
+                    _sunkNow.Add(m);
                 }
             }
             foreach (var id in _tucked)
                 if (!_tuckNow.Contains(id)) Free(id);
             (_tucked, _tuckNow) = (_tuckNow, _tucked);
+            foreach (var m in _sunk)
+                if (m != null && !_sunkNow.Contains(m)) m.StackOn(m.Face);
+            (_sunk, _sunkNow) = (_sunkNow, _sunk);
+            _sunkNow.Clear();
+        }
+
+        private bool LaidOver(PlaceWorldGroup skip, Vector2 p, ScreenFrame frame)
+        {
+            foreach (var g in _groups.Values)
+                if (g != skip && CoveredBy(g, p, 0f, false, frame, laid: true) != null) return true;
+            return false;
+        }
+
+        private WorldPiece CoveredBy(PlaceWorldGroup g, Vector2 p, float r, bool was, ScreenFrame frame, bool laid = false)
+        {
+            foreach (var piece in g.Pieces)
+            {
+                var q = piece != null && !piece.Returning && !piece.Gone && (!laid || Stacked(piece).Laid) ? piece.SeenQuad : null;
+                if (q == null || q.Count != 4) continue;
+                for (int i = 0; i < 4; i++) _tuckQuad[i] = frame.ToPx(q[i]);
+                if (WorldStackRule.Covered(_tuckQuad, p, r, was)) return piece;
+            }
+            return null;
         }
 
         private void Untuck()
         {
             foreach (var id in _tucked) Free(id);
             _tucked.Clear();
+            foreach (var m in _sunk)
+                if (m != null) m.StackOn(m.Face);
+            _sunk.Clear();
             if (Session != null)
                 foreach (var m in Session.SpawnedMarkers)
                     if (m != null) m.LeaderHidden = false;
@@ -241,7 +270,16 @@ namespace TileStories.Wall
 
         public Func<string, MediaRecord> Records { get; set; }
 
-        public FlatWallView Flat => Session != null && Session.MarkerSpawnRoot != null ? Session.MarkerSpawnRoot.GetComponentInChildren<FlatWallView>() : null;
+        public FlatWallView Flat
+        {
+            get
+            {
+                if (Session == null || Session.MarkerSpawnRoot == null) return null;
+                foreach (var v in Session.MarkerSpawnRoot.GetComponentsInChildren<FlatWallView>())
+                    if (!v.HandedOn) return v;
+                return null;
+            }
+        }
 
         public WorldGround Ground => Flat != null ? WorldGround.Photo : WorldGround.Camera;
 
@@ -262,6 +300,13 @@ namespace TileStories.Wall
             var group = Place(WorldMediaRule.Spot(item.World) ?? ask.PlaceId);
             var piece = group?.Lay(item, PlacingAids.Visit(WorldClassResolver.SnapOverlapOf(World, App)), ask.Origin);
             return piece != null ? new PageItemLaid(this, group, piece, ask) : null;
+        }
+
+        public IWorldPrint Print(WorldPrintAsk ask)
+        {
+            if (ask == null || Session == null) return null;
+            var group = Place(ask.PlaceId);
+            return group != null ? new PagePrint(this, group, ask) : null;
         }
 
         public IWorldSight SeeThrough(string itemId, Texture picture, float amount)
@@ -287,7 +332,23 @@ namespace TileStories.Wall
             if (piece) Refade(piece);
         }
 
-        internal void Refade(WorldPiece piece) => piece.Fade(piece.KeptAway || _sights.Exists(s => s.Item.Id == piece.Item.Id));
+        internal void Refade(WorldPiece piece) => piece.Fade(piece.KeptAway || _sights.Exists(s => s.Item.Id == piece.Item.Id) || Ghosted(piece));
+
+        private WorldPiece _alone;
+
+        public WorldPiece Alone => _alone;
+
+        internal void StandAlone(WorldPiece piece, bool on)
+        {
+            if (on) _alone = piece;
+            else if (_alone == piece) _alone = null;
+            else return;
+            foreach (var g in _groups.Values)
+                foreach (var p in g.Pieces)
+                    if (p) Refade(p);
+        }
+
+        private bool Ghosted(WorldPiece p) => _alone && p != _alone && p.Group != null && p.Group.Printed(p);
 
         public static bool InertOf(WallSession session) => session != null && session.TryGetComponent(out WorldLayer layer) && layer.Inert;
 

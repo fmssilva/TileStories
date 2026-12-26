@@ -1,3 +1,5 @@
+// The card's bottom sheet: grab strip, close, pinned header, block stack.
+// Over the wall (MD-107) the page slot and the root let a tap through to the world (U-MD11: a printed piece opens).
 using System;
 using System.Collections.Generic;
 using TileStories.LookKit;
@@ -9,7 +11,6 @@ using TileStories.Wall;
 
 namespace TileStories.Card
 {
-    // The card's bottom sheet: grab strip, close, pinned header, block stack.
     public sealed class PoiCardSheetView : IBlockHost
     {
         public VisualElement Layer { get; }
@@ -108,6 +109,7 @@ namespace TileStories.Card
             PageSlot.style.top = wall ? head : StyleKeyword.Null;
             PageSlot.style.bottom = wall ? Stack.FootInset?.Invoke() ?? 0f : StyleKeyword.Null;
             PageSlot.pickingMode = wall ? PickingMode.Ignore : PickingMode.Position;
+            Root.pickingMode = wall ? PickingMode.Ignore : PickingMode.Position;
         }
 
         public VisualElement FootPiece { get; private set; }
