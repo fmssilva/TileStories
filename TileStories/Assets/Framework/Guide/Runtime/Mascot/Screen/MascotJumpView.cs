@@ -1,6 +1,6 @@
-// Azu's jump between two seen places: arc, comet, Playful lines and dust.
-// DC-191/192 (dc3 g6 strips): the Lab's azJump (0.576 s in-out, top 60 pt over the line, figure 1 → 0.75 → 0.3); the kit's comet behind (≤ 60 pt, TsComet.Settle after landing).
-// Playful, motion followed: 3 motion lines + 0.2 s dust at take-off and landing; Reduce Motion: out 0.2 s, in 0.2 s, no trail; Flying holds the rim's comet (DC-199); takes no finger.
+// Azu's jump between two places: path and timing; the kit draws it.
+// Its trail is asked of Helpers.Show(Trail): the comet and, Playful, its puffs.
+// DC-191/192: azJump 0.576 s, 60 pt lift, figure 1 → 0.75 → 0.3; comet ≤ 60 pt; puffs 0.2 s; Reduce Motion: a fade, no trail; Flying holds the rim's comet (DC-199).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -8,15 +8,13 @@ using TileStories.Services;
 
 namespace TileStories.Guide
 {
-    public sealed class MascotJumpView : VisualElement
+    public sealed class MascotJumpView
     {
         public const string Block = "mascot-jump";
         private const long FrameMs = 16;
-        private const float LineLen = 12f, LineGap = 6f, DustR = 4f, DustSpread = 14f;
 
         private readonly MascotFigureView _figure = new() { name = "mascot-jump-figure" };
-        private readonly TsComet _comet = new() { name = "mascot-jump-comet" };
-        private readonly VisualElement _marks = new() { name = "mascot-jump-marks", pickingMode = PickingMode.Ignore };
+        private readonly TsComet _comet;
         private readonly IVisualElementScheduledItem _tick;
         private Vector2 _from, _to, _control;
         private float _size, _start, _landedAt = -1f;
@@ -26,23 +24,18 @@ namespace TileStories.Guide
 
         public MascotJumpView()
         {
-            name = Block;
-            AddToClassList(Block);
-            pickingMode = PickingMode.Ignore;
-            style.position = Position.Absolute;
-            style.left = style.top = style.right = style.bottom = 0f;
+            Host = new VisualElement { name = Block, pickingMode = PickingMode.Ignore };
+            Host.StretchToParentSize();
+            _comet = Helpers.Show(HelperKind.Trail, HelperTarget.On(Host, "mascot-jump-comet"), this).Part<TsComet>();
+            _comet.Length = MascotPresence.TrailPt;
             _figure.style.position = Position.Absolute;
             _figure.style.display = DisplayStyle.None;
-            _marks.StretchToParentSize();
-            _marks.generateVisualContent += PaintMarks;
-            _comet.Length = MascotPresence.TrailPt;
-            Add(_comet);
-            Add(_marks);
-            Add(_figure);
-            _tick = schedule.Execute(Step).Every(FrameMs);
+            Host.Add(_figure);
+            _tick = Host.schedule.Execute(Step).Every(FrameMs);
             _tick.Pause();
         }
 
+        public VisualElement Host { get; }
         public bool Flying => _kind != MascotJump.None && _landedAt < 0f;
         public bool Playing => _kind != MascotJump.None;
         public MascotJump Kind => _kind;
@@ -69,7 +62,7 @@ namespace TileStories.Guide
             _figure.style.width = size;
             _figure.style.height = size * 1.35f;
             _figure.style.display = DisplayStyle.Flex;
-            BringToFront();
+            Host.BringToFront();
             _tick.Resume();
             Step();
         }
@@ -83,7 +76,6 @@ namespace TileStories.Guide
             _tick.Pause();
             _comet.Clear();
             _figure.style.display = DisplayStyle.None;
-            _marks.MarkDirtyRepaint();
             landed?.Invoke();
         }
 
@@ -109,8 +101,19 @@ namespace TileStories.Guide
                 float after = now - _landedAt;
                 if (_comet.Settle(after) && after >= MascotPresence.DustS) { Finish(); return; }
             }
-            _marks.MarkDirtyRepaint();
+            Puff(now);
         }
+
+        private void Puff(float now)
+        {
+            if (!_lines || _kind != MascotJump.Arc) return;
+            float sinceStart = now - _start, sinceLand = _landedAt < 0f ? -1f : now - _landedAt;
+            if (sinceStart < MascotPresence.DustS) _comet.Puff(Foot(_from), 1f - sinceStart / MascotPresence.DustS);
+            else if (sinceLand >= 0f && sinceLand < MascotPresence.DustS) _comet.Puff(Foot(_to), 1f - sinceLand / MascotPresence.DustS);
+            else if (_comet.Puffing > 0f) _comet.Puff(_to, 0f);
+        }
+
+        private Vector2 Foot(Vector2 at) => new(at.x, at.y + _size * 0.6f);
 
         private void Pose(float u)
         {
@@ -142,42 +145,6 @@ namespace TileStories.Guide
         {
             float a = 1f - e;
             return a * a * _from + 2f * a * e * _control + e * e * _to;
-        }
-
-        private void PaintMarks(MeshGenerationContext mgc)
-        {
-            if (!_lines || _kind != MascotJump.Arc || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour("--ts-ink", out var ink)) return;
-            float now = Clock(), sinceStart = now - _start, sinceLand = _landedAt < 0f ? -1f : now - _landedAt;
-            var p = mgc.painter2D;
-            if (sinceStart < MascotPresence.DustS) Puff(p, _from, ink, 1f - sinceStart / MascotPresence.DustS);
-            if (sinceLand >= 0f && sinceLand < MascotPresence.DustS) Puff(p, _to, ink, 1f - sinceLand / MascotPresence.DustS);
-        }
-
-        private void Puff(Painter2D p, Vector2 at, Color ink, float k)
-        {
-            var c = ink;
-            c.a = 0.55f * k;
-            p.lineCap = LineCap.Round;
-            p.lineWidth = 2f;
-            p.strokeColor = c;
-            float bottom = at.y + _size * 0.6f;
-            for (int i = 0; i < MascotPresence.MotionLines; i++)
-            {
-                float x = at.x + (i - 1) * LineGap;
-                p.BeginPath();
-                p.MoveTo(new Vector2(x, bottom + 2f));
-                p.LineTo(new Vector2(x, bottom + 2f + LineLen * (i == 1 ? 1f : 0.7f)));
-                p.Stroke();
-            }
-            c.a = 0.25f * k;
-            p.fillColor = c;
-            float spread = DustSpread * (1.6f - k * 0.6f);
-            for (int i = -1; i <= 1; i++)
-            {
-                p.BeginPath();
-                p.Arc(new Vector2(at.x + i * spread, bottom + LineLen + 4f), DustR * (i == 0 ? 1.3f : 1f), 0f, 360f);
-                p.Fill();
-            }
         }
     }
 }

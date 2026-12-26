@@ -43,12 +43,12 @@ namespace TileStories.Guide
         {
             var from = At(Place, _holder);
             var to = At(place, button);
-            var motion = MotionRule.LevelOf(UiMotion.LevelAt(Jump));
+            var motion = MotionRule.LevelOf(UiMotion.LevelAt(Jump?.Host));
             var kind = MascotPresence.Moves(Place, place, from.HasValue && to.HasValue, motion);
             float size = Mathf.Max(Size(_holder), Size(button));
             Place = place;
             _holder = button;
-            if (kind == MascotJump.None || Jump?.panel == null)
+            if (kind == MascotJump.None || Jump?.Host.panel == null)
             {
                 Jump?.Finish();
                 _flying = false;
@@ -57,7 +57,7 @@ namespace TileStories.Guide
             Jump.Finish();
             _flying = true;
             int jump = ++_jumps;
-            Jump.Play(Jump.WorldToLocal(from.Value), Jump.WorldToLocal(to.Value), size, kind,
+            Jump.Play(Jump.Host.WorldToLocal(from.Value), Jump.Host.WorldToLocal(to.Value), size, kind,
                 MascotPresence.Lines(kind, Playful(), motion), () => { if (jump == _jumps) _flying = false; });
         }
 

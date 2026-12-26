@@ -121,7 +121,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0.25f, MascotPresence.TrailFadeS, 1e-6f, "gone in 0.25 s: the kit comet's one token");
             Assert.AreEqual(TsComet.FadeS, MascotPresence.TrailFadeS, "one fade time: TsComet.FadeS (--ts-duration-trail-fade)");
             Assert.AreEqual(0.2f, MascotPresence.DustS, 1e-6f);
-            Assert.AreEqual(3, MascotPresence.MotionLines);
             Assert.AreEqual(0.576f, MascotPresence.Duration(MascotJump.Arc), 1e-6f, "the Lab's --ts-duration-slow x 1.6");
             Assert.AreEqual(0.4f, MascotPresence.Duration(MascotJump.Fade), 1e-6f, "out 0.2 s, in 0.2 s");
         }

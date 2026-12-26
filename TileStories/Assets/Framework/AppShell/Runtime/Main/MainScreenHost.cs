@@ -451,10 +451,10 @@ namespace TileStories.AppShell
                 StripCaption = () => _strip != null && _strip.panel != null && _strip.Caption.resolvedStyle.display != DisplayStyle.None ? _strip.Caption : null,
             };
             var jump = new MascotJumpView();
-            screens.Root.Add(jump);
+            screens.Root.Add(jump.Host);
             _presence = new MascotPresenceHost(jump) { HomeAt = HomeSpot, WallAt = () => _azuWall?.At };
             _azu = new AzuOnCardView(_presence) { Settings = () => AppLaunchHost.Wall?.Config?.guide?.mascot };
-            screens.Root.Insert(screens.Root.IndexOf(jump), _azu);
+            screens.Root.Insert(screens.Root.IndexOf(jump.Host), _azu);
             _foot = new VisualElement { name = "main-foot", pickingMode = PickingMode.Ignore };
             _foot.AddToClassList(FootClass);
             _foot.AddToClassList(TsSurface.OverWorldClass);

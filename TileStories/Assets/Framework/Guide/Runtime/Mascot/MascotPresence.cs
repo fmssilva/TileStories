@@ -1,6 +1,6 @@
 // Where the one Azu is (DC-192) and how he moves between places.
 // Priority (DC-192/199): recorder › open panel › out (card, wall) › show › Mini › float › bar › home; off = every button shows the ✦. Home ↔ wall: he walks (DC-301).
-// A jump between two seen places (DC-191/253): the arc (Lab azJump, 0.576 s, 60 pt lift) with the kit's comet (≤ 60 pt, fades in TsComet.FadeS); Playful 3 lines + dust; Reduce Motion: a fade, no trail.
+// A jump between two seen places (DC-191/253): the arc (Lab azJump, 0.576 s, 60 pt lift) with the kit's comet (≤ 60 pt, fades in TsComet.FadeS); Playful: the comet's puff; Reduce Motion: a fade, no trail.
 using TileStories.Services;
 
 namespace TileStories.Guide
@@ -23,7 +23,6 @@ namespace TileStories.Guide
     {
         public const float JumpS = 0.576f, ArcLift = 60f, MidScale = 0.75f, FadeS = 0.2f;
         public const float TrailPt = 60f, DustS = 0.2f;
-        public const int MotionLines = 3;
 
         public static float TrailFadeS => TsComet.FadeS;
 

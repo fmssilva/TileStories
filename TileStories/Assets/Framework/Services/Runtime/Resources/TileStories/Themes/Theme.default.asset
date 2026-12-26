@@ -1963,6 +1963,41 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was TsComet''s GlowWidth'
+    - name: --ts-cmp-comet-puff-line
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): a motion line''s length'
+    - name: --ts-cmp-comet-puff-gap
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): between the motion lines'
+    - name: --ts-cmp-comet-puff-stroke
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): a motion line''s width'
+    - name: --ts-cmp-comet-puff-dot
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): a dust puff''s radius'
+    - name: --ts-cmp-comet-puff-spread
+      value:
+        value: 14
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): between the dust puffs'
     - name: --ts-readalong-sliver
       value:
         value: 6
@@ -3652,6 +3687,16 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was TsComet''s GlowAlpha'
+    - name: --ts-cmp-comet-puff-line-alpha
+      value: 0.55
+      role: 
+      state: 0
+      note: 'U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): the motion lines'' ink alpha at the start'
+    - name: --ts-cmp-comet-puff-dust-alpha
+      value: 0.25
+      role: 
+      state: 0
+      note: 'U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): the dust''s ink alpha at the start'
     - name: --ts-line-ribbon-alpha
       value: 0.6
       role: 

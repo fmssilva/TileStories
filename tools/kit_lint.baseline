@@ -242,7 +242,6 @@ Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss: color: var(--text-seco
 Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: color: var(--ts-gold-ink) (client look)
 Assets/Framework/Guide/Runtime/Ask/Screen/GuidePanel.uss: color: var(--ts-ink) (client look)
 Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs: "--ts-glass-shadow" (client look)
-Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs: "--ts-ink" (client look)
 Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss: color: var(--ts-accent-text) (client look)
 Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss: color: var(--ts-ink) (client look)
 Assets/Framework/Wall/Runtime/Markers/World/MarkerCircleSpriteFactory.cs: new Color( (client look)
@@ -436,7 +435,6 @@ Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs: class AzuOnCardVi
 Assets/Framework/Guide/Runtime/Mascot/Screen/GuideCapsule.cs: class GuideCapsule (domain UI class)
 Assets/Framework/Guide/Runtime/Mascot/Screen/Mascot.uss: .mascot-figure (domain USS block)
 Assets/Framework/Guide/Runtime/Mascot/Screen/MascotFigureView.cs: class MascotFigureView (domain UI class)
-Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs: class MascotJumpView (domain UI class)
 Assets/Framework/Guide/Runtime/Tour/Screen/GuideCardStrip.cs: class GuideCardStrip (domain UI class)
 Assets/Framework/Guide/Runtime/Tour/Screen/GuideOptionsSheet.cs: class GuideOptionsSheet (domain UI class)
 Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss: .guide-capsule (domain USS block)
@@ -570,7 +568,6 @@ Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs: r.sortingOrder = O
 ## 21 helper by hand · helper parts built outside Helpers (U-KIT-HELPERS-1 snapshot); a line leaves with its HELPERS round
 Assets/Framework/AppShell/Runtime/Onboarding/Screen/ScanFrameView.cs: TsShowFrame _frame=new( x1 (helper by hand) | why: H11 the scan frame, asks Helpers in U-KIT-HELPERS-4
 Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs: new TsShowFrame { x1 (helper by hand) | why: H13 the card's show mark, asks Helpers in U-KIT-HELPERS-3
-Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs: TsComet _comet=new( x1 (helper by hand) | why: H9 the mascot's jump trail, asks Helpers in U-KIT-HELPERS-3
 
 ## 22 item by hand · an item page's divider, full view or Back inside outside TsItemPage (U-KIT-ITEM snapshot); a reason a line
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: new SheetMotion( x1 (item by hand) | why: the card's own sheet (an L5 sheet, not an item page) drags by the kit's SheetMotion; it moves to TsSheet in U-CL-CARD-2

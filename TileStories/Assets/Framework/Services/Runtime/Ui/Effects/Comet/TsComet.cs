@@ -1,6 +1,6 @@
 // The App tab effect «Comet»: a gold trail along a path.
 // A sharp gold head and a tail that fades along a path's last points; Ribbon: the whole path as a soft gold ribbon with an arrowhead (U-WC2-2).
-// FadeS: the trail's one fade time (DC-191, --ts-duration-trail-fade); Settle(since) fades it on the caller's clock and empties it at the end.
+// FadeS: the trail's one fade time (DC-191); Settle(since) fades it on the caller's clock; Puff(foot, k): Playful take-off and landing marks.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -11,13 +11,14 @@ namespace TileStories.Services
     public sealed partial class TsComet : VisualElement
     {
         public const string Block = "ts-comet";
-        public const string ColourToken = "--ts-wall-mark", WidthToken = "--ts-live-comet-width";
+        public const string ColourToken = "--ts-wall-mark", WidthToken = "--ts-live-comet-width", PuffInk = "--ts-ink";
         private static float GlowWidth => KitTheme.Number("--ts-comet-glow-width");
         private static float GlowAlpha => KitTheme.Number("--ts-comet-glow-alpha");
         public static float RibbonAlpha => KitTheme.Number("--ts-line-ribbon-alpha");
 
         private readonly List<Vector2> _path = new();
-        private float _fade = 1f;
+        private float _fade = 1f, _puff;
+        private Vector2 _foot;
 
         public TsComet()
         {
@@ -64,10 +65,20 @@ namespace TileStories.Services
             return false;
         }
 
+        public float Puffing => _puff;
+
+        public void Puff(Vector2 foot, float k)
+        {
+            _foot = foot;
+            _puff = Mathf.Clamp01(k);
+            MarkDirtyRepaint();
+        }
+
         public void Clear()
         {
             _path.Clear();
             _fade = 1f;
+            _puff = 0f;
             MarkDirtyRepaint();
         }
 
@@ -82,7 +93,9 @@ namespace TileStories.Services
 
         private void Paint(MeshGenerationContext mgc)
         {
-            if (_path.Count < 2 || _fade <= 0f || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour(ColourToken, out var gold)) return;
+            if (!ThemeController.TryResolverFor(this, out var theme)) return;
+            if (_puff > 0f && theme.TryColour(PuffInk, out var ink)) PaintPuff(mgc.painter2D, ink);
+            if (_path.Count < 2 || _fade <= 0f || !theme.TryColour(ColourToken, out var gold)) return;
             if (!theme.TryPixels(WidthToken, out float head)) { theme.Missing(WidthToken); return; }
             var p = mgc.painter2D;
             p.lineCap = LineCap.Round;
@@ -135,6 +148,29 @@ namespace TileStories.Services
             p.LineTo(tip - back * barb - side * barb);
             p.ClosePath();
             p.Fill();
+        }
+
+        private void PaintPuff(Painter2D p, Color ink)
+        {
+            float line = KitTheme.Number("--ts-cmp-comet-puff-line"), gap = KitTheme.Number("--ts-cmp-comet-puff-gap"), stroke = KitTheme.Number("--ts-cmp-comet-puff-stroke");
+            float dot = KitTheme.Number("--ts-cmp-comet-puff-dot"), spread = KitTheme.Number("--ts-cmp-comet-puff-spread") * (1.6f - _puff * 0.6f);
+            var c = ink;
+            c.a = KitTheme.Number("--ts-cmp-comet-puff-line-alpha") * _puff;
+            p.lineCap = LineCap.Round;
+            float top = _foot.y + stroke;
+            for (int i = -1; i <= 1; i++)
+            {
+                float x = _foot.x + i * gap;
+                Segment(p, new Vector2(x, top), new Vector2(x, top + line * (i == 0 ? 1f : 0.7f)), stroke, c);
+            }
+            c.a = KitTheme.Number("--ts-cmp-comet-puff-dust-alpha") * _puff;
+            p.fillColor = c;
+            for (int i = -1; i <= 1; i++)
+            {
+                p.BeginPath();
+                p.Arc(new Vector2(_foot.x + i * spread, _foot.y + line + dot), dot * (i == 0 ? 1.3f : 1f), 0f, 360f);
+                p.Fill();
+            }
         }
 
         private static void Segment(Painter2D p, Vector2 a, Vector2 b, float width, Color colour)

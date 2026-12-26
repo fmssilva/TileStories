@@ -1,6 +1,6 @@
-// One Azu (U-DC18; DC-190, DC-191, DC-192) on the real LivingRoom scene, through real taps: the place holding Azu wears his face, every other
-// Avatar button the ✦; the main bar's ✦ opens the panel from itself, stays Selected and closes it; a move is a jump with a short comet.
-// The prints test is the round's visual walk (TestEvidence/U-DC18/udc18_<what>_<look>.png).
+// One Azu (U-DC18; DC-190/191/192) on the real LivingRoom scene, through real taps.
+// The holder wears his face, other Avatar buttons the ✦; the bar's ✦ opens and closes the panel; a move is a jump with a short comet.
+// Prints: the round's visual walk (TestEvidence/U-DC18/udc18_<what>_<look>.png); Prints_Jump: U-GUIDE-SCREEN-KIT's jump (TestEvidence/rounds/).
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -92,7 +92,6 @@ namespace TileStories.Tests
             yield return UntilLanded();
         }
 
-        // The Avatar buttons on the screen wearing Azu's face now (the one-face guarantee: at most one)
         private static List<TsAvatarButton> Faces() =>
             Main.AvatarSlots.All.Where(e => AvatarSlots.Seen(e.Button) && !e.Button.Out).Select(e => e.Button).ToList();
 
@@ -234,7 +233,52 @@ namespace TileStories.Tests
             }
         }
 
-        // ---- the visual walk (prints only; behaviour is the tests above) ----
+        [UnityTest]
+        public IEnumerator TheJump_AsksHelpersForItsTrail_PlayfulPuffsAtTakeOff_CalmDoesNot()
+        {
+            yield return Ready();
+            Look("playful", "light");
+            yield return Frames(4);
+            var jump = Main.Presence.Jump;
+            Assert.AreEqual(1, Helpers.Of(jump).Count(h => h.Kind == HelperKind.Trail && h.Part<TsComet>() == jump.Comet), "U-GUIDE-SCREEN-KIT: the trail is asked of Helpers");
+            yield return Tap(Main.Bar.Hi);
+            Assert.Greater(jump.Comet.Puffing, 0f, "Playful, motion followed: the comet's puff at take-off");
+            yield return UntilLanded();
+            Assert.AreEqual(0f, jump.Comet.Puffing, "nothing stays on the screen");
+            Router.Close(GuideActions.Panel);
+            yield return Frames(4);
+            yield return UntilLanded();
+
+            ThemeController.SetMotion(MotionLevel.Calm, false);
+            yield return Tap(Main.Bar.Hi);
+            Assert.AreEqual(MascotJump.Arc, jump.Kind, "Calm: still the arc");
+            for (int i = 0; i < 120 && jump.Playing; i++)
+            {
+                Assert.AreEqual(0f, jump.Comet.Puffing, "Calm: the comet only");
+                yield return null;
+            }
+        }
+
+
+        [UnityTest, Explicit("U-GUIDE-SCREEN-KIT prints: the jump mid-flight, at the landing, landed")]
+        public IEnumerator Prints_Jump([Values("premium", "playful")] string style, [Values("light", "dark")] string mode)
+        {
+            const string Round = "rounds/U-GUIDE-SCREEN-KIT";
+            string look = Look(style, mode);
+            yield return Ready();
+            yield return Frames(6);
+            var jump = Main.Presence.Jump;
+            jump.Clock = () => Time.realtimeSinceStartup * 0.25f;
+            yield return Tap(Main.Bar.Hi);
+            for (int i = 0; i < 600 && jump.Flying && jump.Comet.Drawn < MascotPresence.TrailPt - 1f; i++) yield return null;
+            yield return Print("jump_mid_" + look, 0f, Round);
+            for (int i = 0; i < 600 && jump.Flying; i++) yield return null;
+            yield return Print("jump_land_" + look, 0f, Round);
+            for (int i = 0; i < 900 && jump.Playing; i++) yield return null;
+            jump.Clock = () => Time.realtimeSinceStartup;
+            yield return CardTestInput.EffectsDone();
+            yield return Print("jump_landed_" + look, 0.2f, Round);
+        }
 
         private static string Look(string style, string mode)
         {
@@ -249,12 +293,12 @@ namespace TileStories.Tests
             return style + "_" + mode;
         }
 
-        private static IEnumerator Print(string name, float wait = 0.4f)
+        private static IEnumerator Print(string name, float wait = 0.4f, string round = null)
         {
             if (wait > 0f) yield return new WaitForSecondsRealtime(wait);
             yield return new WaitForEndOfFrame();
             var tex = ScreenCapture.CaptureScreenshotAsTexture();
-            try { File.WriteAllBytes(TestEvidence.PathFor("U-DC18", "udc18_" + name + ".png"), tex.EncodeToPNG()); }
+            try { File.WriteAllBytes(TestEvidence.PathFor(round ?? "U-DC18", (round == null ? "udc18_" : "") + name + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
 
@@ -264,7 +308,6 @@ namespace TileStories.Tests
             string look = Look(style, mode);
             yield return Ready();
             yield return Frames(6);
-            // - 1: the main screen strip (tap ✦ -> the panel grows -> Azu hops -> the head, ✦ Selected)
             yield return Print("main0_" + look);
             Main.Presence.Jump.Clock = () => Time.realtimeSinceStartup * 0.25f;
             yield return Tap(Main.Bar.Hi);
@@ -278,7 +321,6 @@ namespace TileStories.Tests
             yield return Frames(4);
             yield return UntilLanded();
 
-            // - 2: Half, the card's panel; scrolled: the floating Guide; the panel open over the card
             yield return Open(Painting, SheetStopRule.Stop.Half);
             Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
             yield return Frames(6);
@@ -293,7 +335,6 @@ namespace TileStories.Tests
             yield return Frames(4);
             yield return CardTestInput.EffectsDone();
 
-            // - 3: Full, the bar's Guide item with and without the card's panel in view
             Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return CardTestInput.UntilSettled(Sheet, 0.6f);
             Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
@@ -303,7 +344,6 @@ namespace TileStories.Tests
             yield return ScrollPastThePanel();
             yield return Print("full_bar_" + look);
 
-            // - 4: the Mini alone, then the panel open over it
             Sheet.SetStop(SheetStopRule.Stop.Peek);
             yield return Frames(6);
             yield return CardTestInput.EffectsDone();

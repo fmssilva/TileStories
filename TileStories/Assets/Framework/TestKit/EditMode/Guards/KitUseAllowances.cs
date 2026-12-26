@@ -561,7 +561,6 @@ namespace TileStories.Editor.Tests
             ["G-P"] = new()
             {
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (2, "A3"),
-                ["Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs"] = (2, "A3"),
             },
             ["G-H"] = new()
             {

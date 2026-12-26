@@ -483,6 +483,16 @@
     --ts-hand-dash-off: 4px;
     /* U-CL K9b (AT-198): was TsComet's GlowWidth */
     --ts-comet-glow-width: 3px;
+    /* U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): a motion line's length */
+    --ts-cmp-comet-puff-line: 12px;
+    /* U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): between the motion lines */
+    --ts-cmp-comet-puff-gap: 6px;
+    /* U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): a motion line's width */
+    --ts-cmp-comet-puff-stroke: 2px;
+    /* U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): a dust puff's radius */
+    --ts-cmp-comet-puff-dot: 4px;
+    /* U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): between the dust puffs */
+    --ts-cmp-comet-puff-spread: 14px;
     /* U-CL K9b (AT-198): was ReadAlongBandRule's Sliver */
     --ts-readalong-sliver: 6px;
     /* U-CL K9b (AT-198): was TsReadAlong's PadX */
@@ -993,6 +1003,10 @@
     --ts-comet-tail-thin: 0.5;
     /* U-CL K9b (AT-198): was TsComet's GlowAlpha */
     --ts-comet-glow-alpha: 0.3;
+    /* U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): the motion lines' ink alpha at the start */
+    --ts-cmp-comet-puff-line-alpha: 0.55;
+    /* U-GUIDE-SCREEN-KIT: TsComet.Puff, Playful take-off and landing marks (DC-191): the dust's ink alpha at the start */
+    --ts-cmp-comet-puff-dust-alpha: 0.25;
     /* U-WC2-2: TsComet Ribbon, the arrow's alpha (~60 %, decided 22 Dec) */
     --ts-line-ribbon-alpha: 0.6;
     /* U-WC2-2: TsComet Ribbon, the arrow's side bend (share of its length) */
@@ -2099,6 +2113,11 @@
     --ts-hand-dash-on: 5px;
     --ts-hand-dash-off: 4px;
     --ts-comet-glow-width: 3px;
+    --ts-cmp-comet-puff-line: 12px;
+    --ts-cmp-comet-puff-gap: 6px;
+    --ts-cmp-comet-puff-stroke: 2px;
+    --ts-cmp-comet-puff-dot: 4px;
+    --ts-cmp-comet-puff-spread: 14px;
     --ts-readalong-sliver: 6px;
     --ts-readalong-pad-x: 4px;
     --ts-readalong-pad-y: 1px;
@@ -2360,6 +2379,8 @@
     --ts-comet-head-soft: 0.01;
     --ts-comet-tail-thin: 0.5;
     --ts-comet-glow-alpha: 0.3;
+    --ts-cmp-comet-puff-line-alpha: 0.55;
+    --ts-cmp-comet-puff-dust-alpha: 0.25;
     --ts-line-ribbon-alpha: 0.6;
     --ts-line-ribbon-bend: 0.18;
     --ts-cmp-placing-rest-share: 0.42;
