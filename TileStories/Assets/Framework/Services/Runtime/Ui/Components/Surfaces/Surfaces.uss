@@ -286,3 +286,5 @@
 .ts-textpanel > .ts-textpanel__title { margin-top: var(--ts-textpanel-title-gap); }
 .ts-textpanel > .ts-textpanel__body { margin-top: var(--ts-textpanel-body-gap); }
 .ts-glass-source--hidden { opacity: 0; }
+/* a baked picture face's edge (TsPlaceFloat's panel, OT-19): the glass edge round the picture */
+.ts-surface-edge--picture { border-width: 1px; border-color: var(--ts-glass-edge); }

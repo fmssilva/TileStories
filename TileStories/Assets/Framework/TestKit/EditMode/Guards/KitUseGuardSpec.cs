@@ -121,6 +121,7 @@ namespace TileStories.Editor.Tests
             [Kit + "Show/TsShowFrame.cs"] = "the show frame's corners in the CTA line or the point's colour (MD-667)",
             [Kit + "Timeline/TsTimeline.cs"] = "the lanes' dash in its element's ink",
             [Kit + "Edge/EdgeIndicatorView.cs"] = "the edge glow and chevron in the path gold (AT-217)",
+            [Kit + "Balloon/TsPlaceFloat.cs"] = "the place float's knot in the balloon material and the ink line (U-CL-WALL)",
         };
 
         public static readonly string[] LineOwners = new[]
@@ -187,15 +188,17 @@ namespace TileStories.Editor.Tests
             Kit + "Lists/TsOpenRow.cs", Kit + "Show/TsDemoArc.cs", Kit + "Show/TsShowFrame.cs", Kit + "Timeline/TsTimeline.cs",
             Kit + "Messages/Messages.uss", Kit + "Talk/Talk.uss", Kit + "Balloon/Balloon.uss", Kit + "Show/Show.uss",
             Kit + "Lists/Lists.uss", Kit + "Timeline/Timeline.uss", Kit + "Edge/Edge.uss",
+            Kit + "Balloon/TsPlaceFloat.cs", Kit + "Balloon/PlaceFloatRule.cs", Kit + "Balloon/PlaceFloat.uss",
         };
         private static readonly Regex ComponentClass = new(
-            @"\.ts-(topbar|filters|subrow|commands|transport|navbar|message|transfer|bubble|choice|mini|full-balloon|edge-indicator|animated-icon|open-row|demo-arc|show-frame|timeline)(?:\b|__|--)");
+            @"\.ts-(topbar|filters|subrow|commands|transport|navbar|message|transfer|bubble|choice|mini|full-balloon|edge-indicator|animated-icon|open-row|demo-arc|show-frame|timeline|place-float)(?:\b|__|--)");
         private static readonly Dictionary<string, string[]> OwnMeasures = new()
         {
             ["message"] = new[] { "message", "notice" },
             ["full-balloon"] = new[] { "full-balloon", "fullballoon", "balloon" },
             ["edge-indicator"] = new[] { "edge-indicator", "edge" },
             ["open-row"] = new[] { "open-row", "open" },
+            ["place-float"] = new[] { "place-float", "cmp-place-float" },
         };
         private static readonly Regex MeasureToken = new(@"^--ts-(?:space-|radius-|size-|icon|hand-|[a-z0-9-]*-(?:width|size)$)");
         private static readonly Regex TokenRead = new(@"^var\(\s*(--[a-z0-9-]+)\s*\)$");

@@ -19,6 +19,7 @@
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Nav/Nav.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Mini/Mini.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Balloon/Balloon.uss");
+@import url("/Assets/Framework/Services/Runtime/Ui/Components/Balloon/PlaceFloat.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Edge/Edge.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Show/Show.uss");
 @import url("/Assets/Framework/Services/Runtime/Ui/Components/Page/Page.uss");
@@ -31,7 +32,6 @@
 @import url("/Assets/Framework/AppShell/Runtime/Main/Main.uss");
 @import url("/Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss");
 @import url("/Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss");
-@import url("/Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Entry.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Choose.uss");
 @import url("/Assets/Framework/AppShell/Runtime/Onboarding/Screen/Camera.uss");

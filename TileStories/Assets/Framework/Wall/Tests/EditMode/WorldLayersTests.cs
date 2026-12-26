@@ -119,9 +119,9 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(WorldDepth.MarkerCm, WorldClassResolver.MarkerCmOf(wall, app), "the marker's own cell untouched");
             CollectionAssert.Contains(WorldClassResolver.Changed(WorldClasses.Panel, wall.classes.panel), "6 cm in front of the wall", "the collapsed row names it");
             StringAssert.Contains("lift 14 cm", OnTapRows.WidthsLine(14f), "2.7's declarations line reads the panel's number");
-            Assert.AreEqual(6, OnTapDepthRule.Of("lifted", default(TapFacing), 0, 0, 0, 1, null, null, 6).Z, 1e-6, "On tap lifts by the panel's number");
-            Assert.AreEqual(OnTapDecl.LiftMaxCm, OnTapDepthRule.Of("lifted", default(TapFacing), 0, 0, 0, 1, null, null, 20).Z, 1e-6, "capped at On tap's 12 cm");
-            Assert.AreEqual(WorldDepth.PanelCm, OnTapDepthRule.Of("lifted", default(TapFacing), 0, 0, 0, 1, null).Z, 1e-6, "empty: 10 cm");
+            Assert.AreEqual(6, PanelLiftRule.PlaneCm(PanelLift.Raised, 6, OnTapDecl.LiftMaxCm), 1e-6, "On tap lifts by the panel's number");
+            Assert.AreEqual(OnTapDecl.LiftMaxCm, PanelLiftRule.PlaneCm(PanelLift.Raised, 20, OnTapDecl.LiftMaxCm), 1e-6, "capped at On tap's 12 cm");
+            Assert.AreEqual(WorldDepth.PanelCm, PanelLiftRule.PlaneCm(PanelLift.Raised, WorldDepth.PanelCm, OnTapDecl.LiftMaxCm), 1e-6, "empty: 10 cm");
         }
     }
 }

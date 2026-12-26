@@ -1,6 +1,6 @@
-// G-PN (U-CL C4, AT-203, AT-207): a panel's face, edge and corners are the kit's (TsSurface, TsPanel, TsSheet, TsPanelBar); no domain paints its own.
-// A domain sheet's panel-like or kit-panel selector paints no ground, edge, corner, opacity or image; no domain C# reads a panel glass by name
-// or writes a style on a kit panel. Today's are a shrink-only allowance per file, each with its round.
+// G-PN: a panel's face, edge and corners are the kit's.
+// U-CL C4, AT-203/207 (TsSurface, TsPanel, TsSheet, TsPanelBar): a domain sheet's panel selector paints no ground, edge, corner, opacity
+// or image; no domain C# reads a panel glass by name or styles a kit panel. Today's are a shrink-only allowance per file, with its round.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -45,8 +45,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Card/Runtime/Sheet/Screen/OpenSectionView.cs"] = (2, "A7"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (6, "A7"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs"] = (1, "A7"),
-            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = (1, "A12"),
-            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = (1, "A12 (AT-261: the baked world face reads the panel glass, one token per role)"),
             ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (1, "A12"),
         };
 

@@ -7556,6 +7556,154 @@
          "default": "messages"
         },
         {
+         "id": "app.design-system.messages-guide.place-float",
+         "name": "Place float",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "help": "Opens the float a place opens on the wall when it is tapped (On tap) in the Game view: the balloon form, its words on the body, its keys on their strings with their tapes, the picture balloon and the knot. The panel form is the same part on a picture; the Balloon body and Balloon label tape rows above restyle it.",
+         "block": "U-CL-WALL",
+         "mark": "new (round U-CL-WALL)",
+         "default": "place-float",
+         "unity": "TsPlaceFloat (Services/Ui, level 4), filled by OnTapView (Wall)"
+        },
+        {
+         "id": "app.design-system.messages-guide.place-float-eyebrow-lines",
+         "name": "Place float, eyebrow lines at most",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "block": "U-CL-WALL",
+         "mark": "new (round U-CL-WALL)",
+         "cell": "none",
+         "range": {
+          "min": 1,
+          "max": 3,
+          "step": 1
+         },
+         "help": "How many lines the eyebrow may take on the float; past it, its last «·» part drops whole (never a cut word). 2 by default. One value for every look.",
+         "unity": "--ts-cmp-place-float-eyebrow-lines (Theme shared) > TsPlaceFloat; MessageRows"
+        },
+        {
+         "id": "app.design-system.messages-guide.place-float-eyebrow-share",
+         "name": "Place float, eyebrow width share",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "block": "U-CL-WALL",
+         "mark": "new (round U-CL-WALL)",
+         "cell": "none",
+         "range": {
+          "min": 0.5,
+          "max": 1,
+          "step": 0.02
+         },
+         "help": "The eyebrow's widest line as a share of the balloon body, so it wraps inside the balloon's round top. One value for every look.",
+         "unity": "--ts-cmp-place-float-eyebrow-share (Theme shared) > TsPlaceFloat; MessageRows"
+        },
+        {
+         "id": "app.design-system.messages-guide.place-float-body-cap",
+         "name": "Place float, body sway cap",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "block": "U-CL-WALL",
+         "mark": "new (round U-CL-WALL)",
+         "cell": "none",
+         "range": {
+          "min": 0,
+          "max": 20,
+          "step": 1
+         },
+         "help": "How far, in degrees, the closed balloon body may lean on its string. One value for every look.",
+         "unity": "--ts-cmp-place-float-body-cap (Theme shared) > TsPlaceFloat; MessageRows"
+        },
+        {
+         "id": "app.design-system.messages-guide.place-float-body-h",
+         "name": "Place float, balloon body height",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "block": "U-CL-WALL",
+         "mark": "new (round U-CL-WALL)",
+         "cell": "none",
+         "range": {
+          "min": 180,
+          "max": 260,
+          "step": 2
+         },
+         "help": "The balloon body's height in pt (its width is the On tap balloon width, --ts-ontap-balloon-w). Words that do not fit drop whole parts: the subtitle's last part first. One value for every look.",
+         "unity": "--ts-cmp-place-float-body-h (Theme shared) > TsPlaceFloat; MessageRows"
+        },
+        {
+         "id": "app.design-system.messages-guide.place-float-picture-top",
+         "name": "Place float, picture over the words",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "block": "U-CL-WALL",
+         "mark": "new (round U-CL-WALL)",
+         "cell": "none",
+         "range": {
+          "min": 80,
+          "max": 160,
+          "step": 2
+         },
+         "help": "On the panel, how much of the picture shows over the words, in pt. One value for every look.",
+         "unity": "--ts-cmp-place-float-picture-top (Theme shared) > TsPlaceFloat; MessageRows"
+        },
+        {
+         "id": "app.design-system.messages-guide.place-float-portrait",
+         "name": "Place float, picture balloon",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "block": "U-CL-WALL",
+         "mark": "new (round U-CL-WALL)",
+         "cell": "none",
+         "range": {
+          "min": 60,
+          "max": 110,
+          "step": 2
+         },
+         "help": "The picture balloon's size in pt, on the balloon form. One value for every look.",
+         "unity": "--ts-cmp-place-float-portrait (Theme shared) > TsPlaceFloat; MessageRows"
+        },
+        {
+         "id": "app.design-system.messages-guide.place-float-sub-in",
+         "name": "Place float, subtitle inset",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "block": "U-CL-WALL",
+         "mark": "new (round U-CL-WALL)",
+         "cell": "none",
+         "range": {
+          "min": 0,
+          "max": 32,
+          "step": 1
+         },
+         "help": "The subtitle's inset each side inside the balloon body, so its lines stay inside the narrowing balloon. One value for every look.",
+         "unity": "--ts-cmp-place-float-sub-in (Theme shared) > TsPlaceFloat; MessageRows"
+        },
+        {
+         "id": "app.design-system.messages-guide.place-float-knot",
+         "name": "Place float, knot",
+         "kind": "row",
+         "status": "decided",
+         "part": "ap:messages-guide",
+         "block": "U-CL-WALL",
+         "mark": "new (round U-CL-WALL)",
+         "cell": "none",
+         "range": {
+          "min": 1,
+          "max": 6,
+          "step": 0.2
+         },
+         "help": "The knot's radius where the strings meet, in pt. One value for every look.",
+         "unity": "--ts-cmp-place-float-knot (Theme shared) > TsPlaceFloat; MessageRows"
+        },
+        {
          "id": "app.design-system.helpers.run-length",
          "name": "Direction chevrons, run length",
          "kind": "row",
@@ -27394,9 +27542,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1152,
+  "rows": 1161,
   "rowsAddedFromLog": 96,
-  "decided": 1051,
+  "decided": 1060,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,

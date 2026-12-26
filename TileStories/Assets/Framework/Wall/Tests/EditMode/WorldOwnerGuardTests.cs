@@ -83,7 +83,7 @@ namespace TileStories.Editor.Tests
 
         public const string OnTap = "Assets/Framework/Wall/Runtime/OnTap/";
 
-        private static readonly Regex OnTapWorld = new(@"\bWallPanelView\s*\.\s*(?:Make|Spawn)\s*\(|\.\s*(?:Lift|IdlePt|IdleDeg)\s*=(?!=)|\.\s*Line\s*\.|\bDestroy\s*\(\s*\w*[Pp]anel|\bUiEffects\s*\.\s*Leave\s*\(|\bEffectDirector\s*\.\s*LoopsTaken\b|\bOnTapDepthRule\s*\.\s*Of\s*\(|\.\s*LineKind\s*=(?!=)|\.\s*HoldGuide\s*\(|\.\s*SetSelected\s*\(");
+        private static readonly Regex OnTapWorld = new(@"\bWallPanelView\s*\.\s*(?:Make|Spawn)\s*\(|\.\s*(?:Lift|IdlePt|IdleDeg)\s*=(?!=)|\.\s*Line\s*\.|\bDestroy\s*\(\s*\w*[Pp]anel|\bUiEffects\s*\.\s*Leave\s*\(|\bEffectDirector\s*\.\s*LoopsTaken\b|\.\s*LineKind\s*=(?!=)|\.\s*HoldGuide\s*\(|\.\s*SetSelected\s*\(");
 
         public static int OnTapWorldLines(string path, string code) =>
             path.StartsWith(OnTap) ? OnTapWorld.Matches(Text.Replace(Comment.Replace(code, ""), "\"\"")).Count : 0;

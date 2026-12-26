@@ -19,6 +19,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | «See it on screen» · «Continue on the wall» | `ArStatusPanelView` (the lost wall's question, U-WC2-3) | a question whose two answers must be read, each with its icon (§20b decided words) |
 | «Well done!» · «Route complete!» · «Next» (AppWords `celebrate_goal`, `celebrate_route`, `celebrate_next`) | `CelebrateEffect` goal forms: Stars panel, Medal, Confetti (`Helpers.Celebrate(Goal/Route)`, the client's Screen UI row) | a goal's panel says what was reached and its one gold CTA goes on; the client may pass its own words (`HelperTarget.NextWords`) (U-KIT-HELPERS-3, Go 4) |
 | the Full capsule keys' words («Full», «See through», «Share» … each key's own) | `TsCommandRows` form One (the item page's Full view, `TsItemPage`; never the world bar) | md-23: in Full the commands are one capsule whose keys are read, not guessed; all dropped together when they do not fit (U-MD11, Q8) |
+| the key words «Guide» · «About» · «Media» · «Save» (each key's own word) | `TsPlaceFloat` (On tap's place float, its row or its tied keys) | the decided ot5 prints read each key under its disc / on its tape; a place's few actions are named, not guessed (OT-01..134, U-CL-WALL Q1) |
 <!-- /hand-kept -->
 
 ## L5 page skeletons (5)
@@ -31,7 +32,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsScreen | .ts-screen | `Ui/Components/Page/TsScreen.cs` | The page frame: one full screen of one form. | ScreenForm; DockAboveFoot | Level4, Templates, V12Page |
 | TsScrollPage | .ts-scroll-page | `Ui/Components/Page/TsScrollPage.cs` | The scroll page: a page body that scrolls inside its host. | - | Pages |
 
-## L4 components (53)
+## L4 components (54)
 
 | part | block | file | what | options | demo pages |
 |---|---|---|---|---|---|
@@ -74,6 +75,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsOpenRow | .ts-open-row | `Ui/Components/Lists/TsOpenRow.cs` | The Open Row: a preview's last line that opens a page. | - | V12Page |
 | TsPeriodHead* | .ts-period | `Ui/Components/Timeline/TsPeriodHead.cs` | The period section header: date key, name, count, line to the end. | Words | - |
 | TsPictureLink* | .ts-plink | `Ui/Components/Media/TsPictureLink.cs` | The Picture link: a link to a media item, picture first. | Picture; Tag; Words | Pages, TapLooks |
+| TsPlaceFloat | .ts-place-float | `Ui/Components/Balloon/TsPlaceFloat.cs` | The place float: what a place opens on the wall (On tap). | - | V12Page |
 | TsPlayList* | .ts-play-list | `Ui/Components/Lists/TsPlayList.cs` | The Play list: an in-page list of things that play (U-KIT-ITEM, MD-139/153/559). | - | ItemPage |
 | TsPointLayer* | .ts-pointlayer | `Ui/Components/Page/TsPointLayer.cs` | The Point layer: numbered points over a picture, model or 360. | - | Pages |
 | TsPointList* | .ts-point-list | `Ui/Components/Page/TsPointList.cs` | The Point list: an item's numbered points in its panel (U-KIT-ITEM). | - | ItemPage |
@@ -283,6 +285,7 @@ Pairs: an action pair shows the NEXT action (playing → pause, on the wall → 
 
 | sheet | blocks |
 |---|---|
+| `Ui/Components/Balloon/PlaceFloat.uss` | .ts-glass-vol |
 | `Ui/Components/Components.uss` | .ts-celebrate |
 | `Ui/Components/Fields/Fields.uss` | .ts-field-group |
 | `Ui/Components/Lists/Lists.uss` | .ts-open-row-plate |

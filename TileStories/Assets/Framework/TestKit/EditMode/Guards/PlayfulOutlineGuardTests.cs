@@ -47,7 +47,7 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Effects/Celebrate/CelebrateEffect.cs"] = "effect",
             ["Assets/Framework/Services/Runtime/Ui/Effects/Comet/TsComet.cs"] = "effect",
             ["Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs"] = "the mascot's jump trail",
-            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = "the balloons' strings",
+            ["Assets/Framework/Services/Runtime/Ui/Components/Balloon/TsPlaceFloat.cs"] = "the place float's knot",
         };
 
         public static readonly Dictionary<string, (int count, string owner)> Allowed = new()

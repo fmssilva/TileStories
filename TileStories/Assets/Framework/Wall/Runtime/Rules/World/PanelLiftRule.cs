@@ -1,6 +1,6 @@
 // A wall panel's distance off the wall and its layered parts' shift.
 // Flat on the wall; Raised one plane at the Wall panel class's In front of the wall (empty: WorldDepth.PanelCm), never past the client's cap (On tap 12 cm, OT-36); Layered: the panel and its line at its base share of that plane,
-// each part at its own share, slid across by the angle it is seen at (parallax), at most maxPx. Pure; the panel applies it every frame (WorldPanel); OnTapDepthRule keeps the Lab's parity (PanelLiftRuleTests).
+// each part at its own share, slid across by the angle it is seen at (parallax), at most maxPx. Pure; the panel applies it every frame (WorldPanel); the panel's one depth owner (U-CL-WALL), PanelLiftRuleTests.
 using System;
 
 namespace TileStories.Wall

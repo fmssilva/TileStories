@@ -1,5 +1,6 @@
-// On tap's close check (U-OT13): the decided looks with no assert yet, by arithmetic on the rules, the theme's resolved tokens and the
-// Editor's offered options; the scene half (faces, lines, geometry as drawn in the four looks) is OnTapSceneTests' CloseCheck* steps
+// On tap's close check (U-OT13): decided looks proved by arithmetic.
+// On the rules, the theme's resolved tokens and the Editor's offered options; the scene half (faces, lines, geometry as drawn
+// in the four looks) is OnTapSceneTests' CloseCheck* steps.
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -21,7 +22,7 @@ namespace TileStories.Tests
             foreach (float pic in new[] { 0.5f, 0.75f, 1f, 1.5f, 2.4f })
                 foreach (float frame in new[] { 0.6f, 1f, 280f / 330f, 1.8f })
                 {
-                    var s = OnTapView.CoverScale(pic, frame);
+                    var s = PlaceFloatRule.CoverScale(pic, frame);
                     string at = "picture " + pic + " in frame " + frame;
                     Assert.AreEqual(1f, Mathf.Max(s.x, s.y), 1e-5f, at + ": one side whole (it covers)");
                     Assert.LessOrEqual(Mathf.Min(s.x, s.y), 1f + 1e-5f, at + ": the other cut, never shrunk under the frame");
@@ -35,9 +36,9 @@ namespace TileStories.Tests
             var k = new Vector2(145f, 322f);
             foreach (var slot in OnTapDecl.Bunch.Slots)
             {
-                var c = OnTapView.Centre + new Vector2((float)slot[0], (float)slot[1]);
+                var c = TsPlaceFloat.Centre + new Vector2((float)slot[0], (float)slot[1]);
                 const float foot = 27f;
-                var pts = OnTapView.TieS(k, c, foot);
+                var pts = PlaceFloatRule.TieS(k, c, foot);
                 string at = "slot " + slot[0] + "," + slot[1];
                 Assert.AreEqual(k, pts[0], at + ": from the knot");
                 Assert.Less(pts[1].y, k.y, at + ": rising from the knot");

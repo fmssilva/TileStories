@@ -614,13 +614,6 @@ MonoBehaviour:
       role: 
       state: 3
       note: 
-    - name: --ts-ontap-recess
-      value:
-        value: 16
-        unit: 0
-      role: 
-      state: 3
-      note: 
     - name: --ts-ontap-mini
       value:
         value: 46
@@ -768,6 +761,202 @@ MonoBehaviour:
       role: 
       state: 1
       note: U4B the place's anchor disc at the string's foot (balao print)
+    - name: --ts-cmp-place-float-picture-top
+      value:
+        value: 118
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the panel's room over its words for the picture
+    - name: --ts-cmp-place-float-pad-x
+      value:
+        value: 15
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the panel words' side room
+    - name: --ts-cmp-place-float-pad-foot
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the panel words' foot room
+    - name: --ts-cmp-place-float-sub-gap
+      value:
+        value: 2
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: over the subtitle
+    - name: --ts-cmp-place-float-sub-in
+      value:
+        value: 16
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float): the bunch subtitle's inset each side, so its lines stay inside the narrowing balloon (prints, U-CL-WALL)
+    - name: --ts-cmp-place-float-row-top
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the key row's top room
+    - name: --ts-cmp-place-float-row-side
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the key row's side room
+    - name: --ts-cmp-place-float-row-foot
+      value:
+        value: 10
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the key row's foot room
+    - name: --ts-cmp-place-float-kinds-in
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the panel Sub-row's inset
+    - name: --ts-cmp-place-float-height
+      value:
+        value: 330
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the float's first design height
+    - name: --ts-cmp-place-float-bunch-w
+      value:
+        value: 340
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the bunch's first design width
+    - name: --ts-cmp-place-float-body-h
+      value:
+        value: 212
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the bunch's main balloon height
+    - name: --ts-cmp-place-float-centre-x
+      value:
+        value: 145
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the main balloon's centre x
+    - name: --ts-cmp-place-float-centre-y
+      value:
+        value: 168
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the main balloon's centre y
+    - name: --ts-cmp-place-float-body-pad-top
+      value:
+        value: 8
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the balloon words' top room
+    - name: --ts-cmp-place-float-body-pad-x
+      value:
+        value: 30
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the balloon words' side room
+    - name: --ts-cmp-place-float-body-pad-foot
+      value:
+        value: 34
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the balloon words' foot room
+    - name: --ts-cmp-place-float-portrait
+      value:
+        value: 82
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the portrait balloon's picture
+    - name: --ts-cmp-place-float-knot
+      value:
+        value: 2.6
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the knot's dot radius
+    - name: --ts-cmp-place-float-knot-edge
+      value:
+        value: 1.4
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the knot's edge
+    - name: --ts-cmp-place-float-key-pad-y
+      value:
+        value: 4
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: room round a key balloon's pear (44 pt touch)
+    - name: --ts-cmp-place-float-key-pad-x
+      value:
+        value: 6
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: room round a key balloon's pear (44 pt touch)
+    - name: --ts-cmp-place-float-scroll-left
+      value:
+        value: 190
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the Scroll Sub-row's left of the centre
+    - name: --ts-cmp-place-float-scroll-over
+      value:
+        value: 36
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the Scroll Sub-row over the Media key
+    - name: --ts-cmp-place-float-scroll-w
+      value:
+        value: 120
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the Scroll Sub-row's width
+    - name: --ts-cmp-place-float-closed-w
+      value:
+        value: 185
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the closed bunch right of the centre
+    - name: --ts-cmp-place-float-closed-h
+      value:
+        value: 160
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the closed bunch below the centre
+    - name: --ts-cmp-place-float-tie-foot
+      value:
+        value: 27
+        unit: 0
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: a tie's foot before its balloon is laid out
     - name: --ts-subrow-close
       value:
         value: 26
@@ -4154,6 +4343,21 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'V12d (G-A D65): the tag''s centre below the balloon''s centre'
+    - name: --ts-cmp-place-float-body-cap
+      value: 8
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the main balloon's turn cap (deg)
+    - name: --ts-cmp-place-float-eyebrow-share
+      value: 0.72
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the balloon eyebrow's share of the body width
+    - name: --ts-cmp-place-float-eyebrow-lines
+      value: 2
+      role: 
+      state: 1
+      note: U-CL-WALL TsPlaceFloat (On tap's float), as built: the eyebrow's most lines: parts drop whole past it
     durations:
     - name: --ts-duration
       value: 0.22

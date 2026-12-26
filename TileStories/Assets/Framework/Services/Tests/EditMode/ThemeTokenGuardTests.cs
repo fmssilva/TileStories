@@ -7,8 +7,8 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // A var() whose token nobody defines paints transparent, silently. A token lives in one place: the app theme, the kit's token sheets
-    // or a domain's own sheets; these tests hold every name each domain's stylesheets use to one of them, and every name to ONE of them.
+    // Every var() token has one home: theme, kit sheets or domain sheets.
+    // A var() nobody defines paints transparent, silently; these tests hold each domain stylesheet's names to ONE of those homes.
     // Named exceptions: DeclaredOverTheTheme (AT-213 over-content) and the private allowances (a ratchet).
     [Category("Services")]
     public class ThemeTokenGuardTests
@@ -220,7 +220,6 @@ namespace TileStories.Tests
             ["Assets/Framework/Card/Runtime/Elements/ElementTokens.uss"] = (44, "A8 (D-17)"),
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss"] = (100, "A6"),
             ["Assets/Framework/Find/Runtime/Screen/Search/SearchUI.uss"] = (7, "A14"),
-            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = (4, "A12"),
             ["Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss"] = (2, "A12"),
         };
 

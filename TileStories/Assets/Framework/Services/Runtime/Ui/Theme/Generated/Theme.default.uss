@@ -180,7 +180,6 @@
     --ts-ontap-panel: 290px;
     --ts-ontap-piece: 128px;
     --ts-ontap-balloon-w: 232px;
-    --ts-ontap-recess: 16px;
     --ts-ontap-mini: 46px;
     --ts-ontap-arc: 104px;
     --ts-button-height-s: 40px;
@@ -210,6 +209,34 @@
     --ts-fullballoon-thumb-in: -14px;
     /* U4B the place's anchor disc at the string's foot (balao print) */
     --ts-fullballoon-anchor: 52px;
+    --ts-cmp-place-float-picture-top: 118px;
+    --ts-cmp-place-float-pad-x: 15px;
+    --ts-cmp-place-float-pad-foot: 2px;
+    --ts-cmp-place-float-sub-gap: 2px;
+    --ts-cmp-place-float-sub-in: 16px;
+    --ts-cmp-place-float-row-top: 8px;
+    --ts-cmp-place-float-row-side: 4px;
+    --ts-cmp-place-float-row-foot: 10px;
+    --ts-cmp-place-float-kinds-in: 8px;
+    --ts-cmp-place-float-height: 330px;
+    --ts-cmp-place-float-bunch-w: 340px;
+    --ts-cmp-place-float-body-h: 212px;
+    --ts-cmp-place-float-centre-x: 145px;
+    --ts-cmp-place-float-centre-y: 168px;
+    --ts-cmp-place-float-body-pad-top: 8px;
+    --ts-cmp-place-float-body-pad-x: 30px;
+    --ts-cmp-place-float-body-pad-foot: 34px;
+    --ts-cmp-place-float-portrait: 82px;
+    --ts-cmp-place-float-knot: 2.6px;
+    --ts-cmp-place-float-knot-edge: 1.4px;
+    --ts-cmp-place-float-key-pad-y: 4px;
+    --ts-cmp-place-float-key-pad-x: 6px;
+    --ts-cmp-place-float-scroll-left: 190px;
+    --ts-cmp-place-float-scroll-over: 36px;
+    --ts-cmp-place-float-scroll-w: 120px;
+    --ts-cmp-place-float-closed-w: 185px;
+    --ts-cmp-place-float-closed-h: 160px;
+    --ts-cmp-place-float-tie-foot: 27px;
     /* AT-79 (DC-94) the Sub-row close at 26 pt */
     --ts-subrow-close: 26px;
     --ts-subrow-close-icon: 16px;
@@ -1238,6 +1265,9 @@
     --ts-balloon-tag-tilt: -6;
     /* V12d (G-A D65): the tag's centre below the balloon's centre */
     --ts-balloon-tag-drop: 6;
+    --ts-cmp-place-float-body-cap: 8;
+    --ts-cmp-place-float-eyebrow-share: 0.72;
+    --ts-cmp-place-float-eyebrow-lines: 2;
     /* Motion */
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
@@ -1883,7 +1913,6 @@
     --ts-ontap-panel: 290px;
     --ts-ontap-piece: 128px;
     --ts-ontap-balloon-w: 232px;
-    --ts-ontap-recess: 16px;
     --ts-ontap-mini: 46px;
     --ts-ontap-arc: 104px;
     --ts-button-height-s: 40px;
@@ -1905,6 +1934,34 @@
     --ts-fullballoon-thumb: 64px;
     --ts-fullballoon-thumb-in: -14px;
     --ts-fullballoon-anchor: 52px;
+    --ts-cmp-place-float-picture-top: 118px;
+    --ts-cmp-place-float-pad-x: 15px;
+    --ts-cmp-place-float-pad-foot: 2px;
+    --ts-cmp-place-float-sub-gap: 2px;
+    --ts-cmp-place-float-sub-in: 16px;
+    --ts-cmp-place-float-row-top: 8px;
+    --ts-cmp-place-float-row-side: 4px;
+    --ts-cmp-place-float-row-foot: 10px;
+    --ts-cmp-place-float-kinds-in: 8px;
+    --ts-cmp-place-float-height: 330px;
+    --ts-cmp-place-float-bunch-w: 340px;
+    --ts-cmp-place-float-body-h: 212px;
+    --ts-cmp-place-float-centre-x: 145px;
+    --ts-cmp-place-float-centre-y: 168px;
+    --ts-cmp-place-float-body-pad-top: 8px;
+    --ts-cmp-place-float-body-pad-x: 30px;
+    --ts-cmp-place-float-body-pad-foot: 34px;
+    --ts-cmp-place-float-portrait: 82px;
+    --ts-cmp-place-float-knot: 2.6px;
+    --ts-cmp-place-float-knot-edge: 1.4px;
+    --ts-cmp-place-float-key-pad-y: 4px;
+    --ts-cmp-place-float-key-pad-x: 6px;
+    --ts-cmp-place-float-scroll-left: 190px;
+    --ts-cmp-place-float-scroll-over: 36px;
+    --ts-cmp-place-float-scroll-w: 120px;
+    --ts-cmp-place-float-closed-w: 185px;
+    --ts-cmp-place-float-closed-h: 160px;
+    --ts-cmp-place-float-tie-foot: 27px;
     --ts-subrow-close: 26px;
     --ts-subrow-close-icon: 16px;
     --ts-subrow-kind-pad-top: 5px;
@@ -2436,6 +2493,9 @@
     --ts-balloon-tag-gap: 10;
     --ts-balloon-tag-tilt: -6;
     --ts-balloon-tag-drop: 6;
+    --ts-cmp-place-float-body-cap: 8;
+    --ts-cmp-place-float-eyebrow-share: 0.72;
+    --ts-cmp-place-float-eyebrow-lines: 2;
     --ts-duration: 0.22s;
     --ts-duration-fast: 0.12s;
     --ts-duration-slow: 0.36s;

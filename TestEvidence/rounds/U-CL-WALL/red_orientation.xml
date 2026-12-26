@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="35" result="Failed(Child)" total="35" passed="33" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-26 20:05:56Z" end-time="2026-12-26 20:05:59Z" duration="2.8102369">
+  <test-suite type="TestSuite" id="1000" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5243" result="Failed" site="Child" start-time="2026-12-26 20:05:56Z" end-time="2026-12-26 20:05:59Z" duration="2.810237" total="35" passed="33" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1002" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="5197" result="Failed" site="Child" start-time="2026-12-26 20:05:58Z" end-time="2026-12-26 20:05:59Z" duration="1.363136" total="35" passed="33" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14456" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="7003" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5197" result="Failed" site="Child" start-time="2026-12-26 20:05:58Z" end-time="2026-12-26 20:05:59Z" duration="1.326422" total="35" passed="33" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="7004" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="807" result="Failed" site="Child" start-time="2026-12-26 20:05:58Z" end-time="2026-12-26 20:05:59Z" duration="1.249529" total="35" passed="33" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1821" name="MarkerOrientationResolverTests" fullname="TileStories.Tests.MarkerOrientationResolverTests" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" testcasecount="35" result="Failed" site="Child" start-time="2026-12-26 20:05:58Z" end-time="2026-12-26 20:05:59Z" duration="1.156065" total="35" passed="33" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1856" name="ClampPitch_BeyondMax_ClampsToMax" fullname="TileStories.Tests.MarkerOrientationResolverTests.ClampPitch_BeyondMax_ClampsToMax" methodname="ClampPitch_BeyondMax_ClampsToMax" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="912556680" result="Passed" start-time="2026-12-26 20:05:58Z" end-time="2026-12-26 20:05:58Z" duration="0.014809" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1860" name="OrientationSettings_CopyConstructor_CopiesEveryField" fullname="TileStories.Tests.MarkerOrientationResolverTests.OrientationSettings_CopyConstructor_CopiesEveryField" methodname="OrientationSettings_CopyConstructor_CopiesEveryField" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1547823367" result="Passed" start-time="2026-12-26 20:05:58Z" end-time="2026-12-26 20:05:59Z" duration="0.723586" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1851" name="ResolveChildLocalRotation_Inherit_IsIdentity" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveChildLocalRotation_Inherit_IsIdentity" methodname="ResolveChildLocalRotation_Inherit_IsIdentity" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="551979725" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000816" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1853" name="ResolveChildLocalRotation_IsPureZ" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveChildLocalRotation_IsPureZ" methodname="ResolveChildLocalRotation_IsPureZ" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="2127165803" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.001226" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1852" name="ResolveChildLocalRotation_WorldUp_CancelsRootRoll" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveChildLocalRotation_WorldUp_CancelsRootRoll" methodname="ResolveChildLocalRotation_WorldUp_CancelsRootRoll" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1784194428" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000598" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1848" name="ResolveRootRotation_AlwaysFacingCamera_NearCameraDoesNotFlipEdgeOn" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_AlwaysFacingCamera_NearCameraDoesNotFlipEdgeOn" methodname="ResolveRootRotation_AlwaysFacingCamera_NearCameraDoesNotFlipEdgeOn" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="344429645" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.001277" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1832" name="ResolveRootRotation_CameraFacingModes_ShowTheReadableSideToTheCamera" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_CameraFacingModes_ShowTheReadableSideToTheCamera" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.003123" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1829" name="ResolveRootRotation_CameraFacingModes_ShowTheReadableSideToTheCamera(&quot;yaw_only&quot;,&quot;view_plane&quot;)" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_CameraFacingModes_ShowTheReadableSideToTheCamera(&quot;yaw_only&quot;,&quot;view_plane&quot;)" methodname="ResolveRootRotation_CameraFacingModes_ShowTheReadableSideToTheCamera" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="912529666" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.001071" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1830" name="ResolveRootRotation_CameraFacingModes_ShowTheReadableSideToTheCamera(&quot;always_facing_camera&quot;,&quot;view_plane&quot;)" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_CameraFacingModes_ShowTheReadableSideToTheCamera(&quot;always_facing_camera&quot;,&quot;view_plane&quot;)" methodname="ResolveRootRotation_CameraFacingModes_ShowTheReadableSideToTheCamera" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="140635696" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000122" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1831" name="ResolveRootRotation_CameraFacingModes_ShowTheReadableSideToTheCamera(&quot;always_facing_camera&quot;,&quot;camera_position&quot;)" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_CameraFacingModes_ShowTheReadableSideToTheCamera(&quot;always_facing_camera&quot;,&quot;camera_position&quot;)" methodname="ResolveRootRotation_CameraFacingModes_ShowTheReadableSideToTheCamera" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1166234507" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000128" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1828" name="ResolveRootRotation_CameraPositionBasis_ForwardPointsAtCamera" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_CameraPositionBasis_ForwardPointsAtCamera" methodname="ResolveRootRotation_CameraPositionBasis_ForwardPointsAtCamera" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1377989289" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.001463" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1847" name="ResolveRootRotation_DegenerateLookDirection_ReturnsNotResolved" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_DegenerateLookDirection_ReturnsNotResolved" methodname="ResolveRootRotation_DegenerateLookDirection_ReturnsNotResolved" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1042181681" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000433" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1846" name="ResolveRootRotation_ModeOverride_BeatsWallSetting" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_ModeOverride_BeatsWallSetting" methodname="ResolveRootRotation_ModeOverride_BeatsWallSetting" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1469894311" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000380" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1823" name="ResolveRootRotation_ScreenUp_AlwaysFacingCamera_MarkerUpMatchesScreenUp" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_ScreenUp_AlwaysFacingCamera_MarkerUpMatchesScreenUp" methodname="ResolveRootRotation_ScreenUp_AlwaysFacingCamera_MarkerUpMatchesScreenUp" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1114983813" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000458" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1841" name="ResolveRootRotation_WallFixed_ReturnsParentTimesAuthored" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_WallFixed_ReturnsParentTimesAuthored" methodname="ResolveRootRotation_WallFixed_ReturnsParentTimesAuthored" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1949130471" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000342" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1845" name="ResolveRootRotation_WallFixed_SeenFromBehind_TurnsToBeRead" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_WallFixed_SeenFromBehind_TurnsToBeRead" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.098716" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1843" name="ResolveRootRotation_WallFixed_SeenFromBehind_TurnsToBeRead(151.9816f,342.3149f,8.911751f)" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_WallFixed_SeenFromBehind_TurnsToBeRead(151.9816f,342.3149f,8.911751f)" methodname="ResolveRootRotation_WallFixed_SeenFromBehind_TurnsToBeRead" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1371530185" result="Failed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.004386" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  a wall-fixed canvas is read from its front: never mirrored (the lamp on the flat wall photo, U-CL-WALL)
+  Expected: greater than 0.0f
+  But was:  -3.48457932f
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_WallFixed_SeenFromBehind_TurnsToBeRead (System.Single yaw, System.Single pitch, System.Single roll) [0x00071] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\EditMode\MarkerOrientationResolverTests.cs:233
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1844" name="ResolveRootRotation_WallFixed_SeenFromBehind_TurnsToBeRead(180.0f,0.0f,0.0f)" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_WallFixed_SeenFromBehind_TurnsToBeRead(180.0f,0.0f,0.0f)" methodname="ResolveRootRotation_WallFixed_SeenFromBehind_TurnsToBeRead" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1495197745" result="Failed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000225" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  a wall-fixed canvas is read from its front: never mirrored (the lamp on the flat wall photo, U-CL-WALL)
+  Expected: greater than 0.0f
+  But was:  -4.14299965f
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_WallFixed_SeenFromBehind_TurnsToBeRead (System.Single yaw, System.Single pitch, System.Single roll) [0x00071] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\EditMode\MarkerOrientationResolverTests.cs:233
+]]></stack-trace>
+                </failure>
+              </test-case>
+            </test-suite>
+            <test-case id="1842" name="ResolveRootRotation_WallFixed_UnaffectedByCameraPose" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_WallFixed_UnaffectedByCameraPose" methodname="ResolveRootRotation_WallFixed_UnaffectedByCameraPose" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="2073317611" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000435" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1827" name="ResolveRootRotation_WorldUp_AlwaysFacingCamera_MarkerUpMatchesGravity_RegardlessOfCameraRoll" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_WorldUp_AlwaysFacingCamera_MarkerUpMatchesGravity_RegardlessOfCameraRoll" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.095338" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1824" name="ResolveRootRotation_WorldUp_AlwaysFacingCamera_MarkerUpMatchesGravity_RegardlessOfCameraRoll(0.0f)" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_WorldUp_AlwaysFacingCamera_MarkerUpMatchesGravity_RegardlessOfCameraRoll(0.0f)" methodname="ResolveRootRotation_WorldUp_AlwaysFacingCamera_MarkerUpMatchesGravity_RegardlessOfCameraRoll" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="515094168" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.001065" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1825" name="ResolveRootRotation_WorldUp_AlwaysFacingCamera_MarkerUpMatchesGravity_RegardlessOfCameraRoll(45.0f)" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_WorldUp_AlwaysFacingCamera_MarkerUpMatchesGravity_RegardlessOfCameraRoll(45.0f)" methodname="ResolveRootRotation_WorldUp_AlwaysFacingCamera_MarkerUpMatchesGravity_RegardlessOfCameraRoll" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="857865705" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000179" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1826" name="ResolveRootRotation_WorldUp_AlwaysFacingCamera_MarkerUpMatchesGravity_RegardlessOfCameraRoll(90.0f)" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_WorldUp_AlwaysFacingCamera_MarkerUpMatchesGravity_RegardlessOfCameraRoll(90.0f)" methodname="ResolveRootRotation_WorldUp_AlwaysFacingCamera_MarkerUpMatchesGravity_RegardlessOfCameraRoll" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="293577052" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000127" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1839" name="ResolveRootRotation_YawOnly_HasNoPitchComponent" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_YawOnly_HasNoPitchComponent" methodname="ResolveRootRotation_YawOnly_HasNoPitchComponent" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="76130971" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000397" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1840" name="ResolveRootRotation_YawOnly_KeepsAuthoredXZTilt_RegardlessOfCameraRoll" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_YawOnly_KeepsAuthoredXZTilt_RegardlessOfCameraRoll" methodname="ResolveRootRotation_YawOnly_KeepsAuthoredXZTilt_RegardlessOfCameraRoll" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1359058510" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000498" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1838" name="ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.102248" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1833" name="ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera(0.0f)" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera(0.0f)" methodname="ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="194084106" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.001922" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1834" name="ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera(37.0f)" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera(37.0f)" methodname="ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="628171004" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000222" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1835" name="ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera(90.0f)" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera(90.0f)" methodname="ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="825014662" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000170" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1836" name="ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera(-120.0f)" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera(-120.0f)" methodname="ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="759212849" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000176" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1837" name="ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera(283.3f)" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera(283.3f)" methodname="ResolveRootRotation_YawOnly_UnderARotatedParent_StillShowsTheReadableSideToTheCamera" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1247539105" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000164" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1859" name="ResolveUpReference_SpawnRoot_UsesTransformUp" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveUpReference_SpawnRoot_UsesTransformUp" methodname="ResolveUpReference_SpawnRoot_UsesTransformUp" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1275127947" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000845" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1849" name="ResolveVerticalUp_ScreenUp_ReturnsScreenUpWorld" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveVerticalUp_ScreenUp_ReturnsScreenUpWorld" methodname="ResolveVerticalUp_ScreenUp_ReturnsScreenUpWorld" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="909756866" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000294" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1850" name="ResolveVerticalUp_WorldUp_ReturnsUpReference" fullname="TileStories.Tests.MarkerOrientationResolverTests.ResolveVerticalUp_WorldUp_ReturnsUpReference" methodname="ResolveVerticalUp_WorldUp_ReturnsUpReference" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="434844037" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000316" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1854" name="RootRollDeg_UnrolledRoot_IsZero" fullname="TileStories.Tests.MarkerOrientationResolverTests.RootRollDeg_UnrolledRoot_IsZero" methodname="RootRollDeg_UnrolledRoot_IsZero" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="889412463" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000358" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1855" name="Rotate2D_NinetyDegrees_MapsXToY" fullname="TileStories.Tests.MarkerOrientationResolverTests.Rotate2D_NinetyDegrees_MapsXToY" methodname="Rotate2D_NinetyDegrees_MapsXToY" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1615226688" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000241" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1822" name="ScreenUpWorld_UnrotatedCamera_EqualsCameraUp" fullname="TileStories.Tests.MarkerOrientationResolverTests.ScreenUpWorld_UnrotatedCamera_EqualsCameraUp" methodname="ScreenUpWorld_UnrotatedCamera_EqualsCameraUp" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="1855358171" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000372" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1858" name="ShouldUpdate_CameraDeltaMode_FalseBelowThreshold" fullname="TileStories.Tests.MarkerOrientationResolverTests.ShouldUpdate_CameraDeltaMode_FalseBelowThreshold" methodname="ShouldUpdate_CameraDeltaMode_FalseBelowThreshold" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="995003439" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000212" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1857" name="ShouldUpdate_IntervalMode_FalseBeforeInterval_TrueAfter" fullname="TileStories.Tests.MarkerOrientationResolverTests.ShouldUpdate_IntervalMode_FalseBeforeInterval_TrueAfter" methodname="ShouldUpdate_IntervalMode_FalseBeforeInterval_TrueAfter" classname="TileStories.Tests.MarkerOrientationResolverTests" runstate="Runnable" seed="721943304" result="Passed" start-time="2026-12-26 20:05:59Z" end-time="2026-12-26 20:05:59Z" duration="0.000151" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

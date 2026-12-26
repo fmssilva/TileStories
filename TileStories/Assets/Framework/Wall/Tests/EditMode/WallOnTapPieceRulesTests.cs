@@ -1,53 +1,15 @@
-// Tests for On tap's piece rules: depth, crop, row and exit
+// Tests for On tap's piece rules: crop, row and exit
+// The Lab's on-tap.js tapPictureCrop, tapClampFlat, tapSpotKeep, tapExit; on-tap-compose.js tcpFit (rounds L3b-L3c),
+// each matched with the Lab's own answers on fixed scenes (LabComposeExpected.Crops, Clamps, Rows, Exits).
 using System.Linq;
 using NUnit.Framework;
 using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The float's pieces (on-tap.js tapDepth, tapPictureCrop, tapClampFlat, tapSpotKeep, tapExit; on-tap-compose.js tcpFit; rounds L3b-L3c),
-    // each matched with the Lab's own answers on fixed scenes (LabComposeExpected.Depths, Crops, Clamps, Rows, Exits)
     [Category("Wall")]
     public class WallOnTapPieceRulesTests
     {
-        [Test]
-        public void TheDepth_AsTheLab_FlatLiftedLayered_LoweredUntilItFits_NoLeanWhileLayeredOrTurned()
-        {
-            var scenes = LabComposeExpected.Depths();
-            Assert.GreaterOrEqual(scenes.Count, 14);
-            const double pxPerCm = 8 * 390 / 1000.0;
-            foreach (var s in scenes)
-            {
-                // the float of 280 x 300 at (50, 100) whose seen box grows by G px a px of z, inside the band 8..382 x 60..780 (the Lab's z at 0.1 px)
-                bool Fits(double z)
-                {
-                    double zr = System.Math.Round(z, 1), x = 50 - zr * s.G, y = 100 - zr * s.G, w = 280 + 2 * zr * s.G, h = 300 + 2 * zr * s.G;
-                    return !(x < 8 - 1 || y < 60 - 1 || x + w > 382 + 1 || y + h > 780 + 1);
-                }
-                // - the scene's own turn (the Lab's hinge then; WallPanelTurnRule's now, OT-90): the depth given a turn is what is checked
-                var facing = new TapFacing(s.Hinge, s.Yaw > 0, System.Math.Abs(s.Yaw) - System.Math.Abs(s.Hinge), 0);
-                var d = OnTapDepthRule.Of(s.Lift, facing, s.Yaw, 0.5, 25, pxPerCm, Fits);
-                string what = s.Lift + " g" + s.G + " yaw " + s.Yaw + " " + s.Facing;
-                Assert.AreEqual(s.Joint, d.JointZ, 1e-5, what + ": where the line meets it");
-                if (s.Want > 0)
-                {
-                    Assert.AreEqual(s.Want, d.WantPx, 1e-5, what + ": the lift wanted");
-                    Assert.AreEqual(s.Z, d.Z, 1e-5, what + ": the lift after the refits");
-                    Assert.AreEqual(s.Lean, d.LeanDeg, 1e-9, what + ": the lean");
-                }
-                else Assert.AreEqual(0, d.Z, what);
-                if (s.Pieces.Length == 3)
-                {
-                    Assert.AreEqual(s.Pieces[0], d.PicZ, 0.051, what + ": the picture's plane");
-                    Assert.AreEqual(s.Pieces[1], d.WordsZ, 0.051, what + ": the words' plane");
-                    Assert.AreEqual(s.Pieces[2], d.BtnsZ, 0.051, what + ": the buttons' plane");
-                }
-            }
-            var never = OnTapDepthRule.Of("lifted", default(TapFacing), 0, 0, 25, pxPerCm, z => false);
-            Assert.AreEqual(4, never.Refits, "at most four refits");
-            Assert.AreEqual(10 * pxPerCm * 0.6 * 0.6 * 0.6 * 0.6, never.Z, 1e-9);
-        }
-
         [Test]
         public void TheCrop_AsTheLab_CoverCentredOnThePlace_InsideThePicture_AtOneScale()
         {

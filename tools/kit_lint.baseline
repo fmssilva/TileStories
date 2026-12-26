@@ -249,16 +249,6 @@ Assets/Framework/Wall/Runtime/Markers/World/MarkerCircleSpriteFactory.cs: new Co
 Assets/Framework/Wall/Runtime/Markers/World/MarkerClusterView.cs: new Color( (client look)
 Assets/Framework/Wall/Runtime/Markers/World/MarkerHaloEffect.cs: new Color( (client look)
 Assets/Framework/Wall/Runtime/Markers/World/MarkerRippleEffect.cs: new Color( (client look)
-Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss: -unity-background-image-tint-color: var(--ts-ink-2) (client look)
-Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss: border-color: var(--ts-glass-edge) (client look)
-Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss: border-color: var(--ts-line-ink) (client look)
-Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss: color: var(--ts-ink-2) (client look)
-Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs: "--ts-ink" (client look)
-Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs: "--ts-ink-2" (client look)
-Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs: "--ts-line-ink" (client look)
-Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs: "--ts-mat-balloon" (client look)
-Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs: "--ts-surf-glass-panel" (client look)
-Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs: new Color( (client look)
 Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss: --ts-surf-glass-panel (client look)
 Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss: background-color: var(--ts-surf-glass-panel) (client look)
 Assets/Framework/Wall/Runtime/Panel/World/WallPanel.uss: color: var(--ts-ink) (client look)
@@ -455,7 +445,6 @@ Assets/Framework/Guide/Runtime/Tour/Screen/GuideStrip.uss: .guide-strip (domain 
 Assets/Framework/Guide/Runtime/Tour/Screen/TourCaption.cs: class TourCaption (domain UI class)
 Assets/Framework/Media/Runtime/Page/MediaGallery.uss: .md-filters (domain USS block)
 Assets/Framework/Media/Runtime/Page/MediaGallery.uss: .md-gallery (domain USS block)
-Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs: class OnTapView (domain UI class)
 Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-panel (domain USS block)
 Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-pop (domain USS block)
 
@@ -513,7 +502,6 @@ Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Button( x1 (r
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new ScrollView( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Toggle( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
 Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs: new Button( x1 (raw control) | why: finding 16: the results list → TsList/TsListRow: U-CL-FIND
-Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 24: own tap → TsTap.Hook: U-CL-WALL
 Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs: new Button( x2 (raw control) | why: finding 28: plain buttons → TsIconButton: WallTime's U-CL round (F17)
 
 ## 12 motion read · motion read outside the gate UiMotion.Of (U-KIT-GUARD2 snapshot); a reason a line

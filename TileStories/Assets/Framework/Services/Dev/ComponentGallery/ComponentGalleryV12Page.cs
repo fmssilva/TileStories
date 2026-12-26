@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -289,20 +290,14 @@ namespace TileStories.DevTools
         private static VisualElement OnTap(Texture2D wall)
         {
             var phone = World("v12-ontap", 720f, wall);
-            ColorUtility.TryParseHtmlString(CategoryHex, out var category);
-            var main = new FullBalloonView(new TsIconButton("crown", "glass", "l") { Role = "story", name = "v12-balloon" })
-                { Eyebrow = "LISBON", EyebrowIcon = "crown", Date = "C. 1500 TO 1755", Title = "Ribeira Palace", Category = category, Picture = wall, Anchor = "crown", name = "v12-balloon-view" };
-            phone.Add(main);
-            main.Tie(new Vector2(150f, 235f), new Vector2(100f, 548f));
-            var knot = new Vector2(158f, 418f);
-            float y = 120f;
-            foreach (var (words, icon, role, hue) in new[] { ("Guide", "spark", "guide", FullBalloonView.CtaHue), ("About", "info", "story", "about"), ("Media", "image", "media", "media"), ("Save", "heart", "save", "visit") })
-            {
-                var small = new FullBalloonView(new TsIconButton(icon, "glass", "m") { Role = role, name = "v12-kind-" + words.ToLowerInvariant() }) { Tape = words, TapeBeside = true, Hue = hue, name = "v12-kind-view-" + words.ToLowerInvariant() };
-                phone.Add(small);
-                small.Tie(new Vector2(292f, y), knot);
-                y += 72f;
-            }
+            var words = new PlaceFloatWords { Eyebrow = "LISBON · C. 1500 TO 1755", Title = "Ribeira Palace", Subtitle = "The king's palace on the river, before the 1755 earthquake and the fire that followed it", Picture = wall };
+            var keys = new[] { ("guide", TsIcons.Guide, "Guide", "guide", true), ("card", TsIcons.About, "About", "story", false), ("media", TsIcons.Media, "Media", "media", false), ("save", TsIcons.Save, "Save", "save", false) }
+                .Select(k => new PlaceFloatKey { Action = k.Item1, Icon = k.Item2, Word = k.Item3, Role = k.Item4, Cta = k.Item5 }).ToArray();
+            var kinds = new[] { new PlaceFloatKey { Action = "gallery", Icon = TsIcons.Gallery, Word = "Gallery" }, new PlaceFloatKey { Action = "round", Icon = TsIcons.View360, Word = "360\u00b0" } };
+            var bunch = TileStories.Wall.OnTapView.BunchOf(TileStories.Wall.OnTapDecl.Bunch);
+            var place = new TsPlaceFloat(words, keys, kinds, true, bunch) { name = "v12-place-float" };
+            phone.Add(At(place, 20f, 150f, place.DesignSize.x, place.DesignSize.y));
+            place.RegisterCallback<GeometryChangedEvent>(_ => place.SplitAlong(null));
             return phone;
         }
 

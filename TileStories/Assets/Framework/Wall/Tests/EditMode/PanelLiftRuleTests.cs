@@ -1,5 +1,5 @@
-// The wall panel's lift: parity with On tap's depth, its cap.
-// PanelLiftRule (the container's, U-CL-WALL-WORLD) gives what OnTapDepthRule (the Lab's tapDepth) gives with no refit: flat 0, raised one plane capped
+// The wall panel's lift: its planes, its cap, its layered parts' slide.
+// PanelLiftRule, the panel's one depth owner (U-CL-WALL: the Lab's tapDepth and its refit/lean are gone): flat 0, raised one plane capped
 // at 12 cm (OT-36), layered the words' plane for the panel and each part slid by its share's difference from the words, seen at an angle.
 using System;
 using NUnit.Framework;
@@ -12,28 +12,26 @@ namespace TileStories.Editor.Tests
     {
         private static readonly TapLayerK K = OnTapDecl.LayerK;
 
-        [TestCase("flat", 4.0)]
-        [TestCase("lifted", 4.0)]
-        [TestCase("lifted", 10.0)]
-        [TestCase("lifted", 30.0)]
-        [TestCase("layered", 4.0)]
-        [TestCase("layered", 30.0)]
-        public void ThePanelsPlane_IsOnTapsDepth(string pick, double cellCm)
+        [TestCase("flat", 4.0, 0.0, 0.0)]
+        [TestCase("lifted", 4.0, 4.0, 4.0)]
+        [TestCase("lifted", 10.0, 10.0, 10.0)]
+        [TestCase("lifted", 30.0, 12.0, 12.0)]
+        [TestCase("layered", 4.0, 4.0, 2.6)]
+        [TestCase("layered", 30.0, 12.0, 7.8)]
+        public void ThePanelsPlane_FlatRaisedOrLayered_CappedAt12(string pick, double cellCm, double plane, double panel)
         {
-            var lab = OnTapDepthRule.Of(pick, default, 0, 0, 0, 1, null, K, cellCm);
             var lift = PanelLiftRule.Of(pick);
-            Assert.AreEqual(lab.Z, PanelLiftRule.PlaneCm(lift, cellCm, OnTapDecl.LiftMaxCm), 1e-9, "the plane");
-            Assert.AreEqual(lab.WordsZ, PanelLiftRule.PanelCm(lift, cellCm, OnTapDecl.LiftMaxCm, K.Words), 1e-9, "the panel (the words' plane)");
+            Assert.AreEqual(plane, PanelLiftRule.PlaneCm(lift, cellCm, OnTapDecl.LiftMaxCm), 1e-9, "the plane");
+            Assert.AreEqual(panel, PanelLiftRule.PanelCm(lift, cellCm, OnTapDecl.LiftMaxCm, K.Words), 1e-9, "the panel (the words' plane)");
         }
 
         [TestCase(4.0, 20.0)]
         [TestCase(30.0, -35.0)]
         public void ALayeredPart_SlidesByItsPlanesDifferenceFromTheWords(double cellCm, double seenDeg)
         {
-            var lab = OnTapDepthRule.Of("layered", default, 0, 0, 0, 1, null, K, cellCm);
-            double k = Math.Tan(seenDeg * Math.PI / 180);
-            Assert.AreEqual(-(lab.PicZ - lab.WordsZ) * k, PanelLiftRule.ShiftPx(PanelLift.Layered, cellCm, OnTapDecl.LiftMaxCm, K.Words, K.Pic, 1, seenDeg, 1e6), 1e-9, "the picture");
-            Assert.AreEqual(-(lab.BtnsZ - lab.WordsZ) * k, PanelLiftRule.ShiftPx(PanelLift.Layered, cellCm, OnTapDecl.LiftMaxCm, K.Words, K.Btns, 1, seenDeg, 1e6), 1e-9, "the buttons");
+            double z = Math.Min(cellCm, OnTapDecl.LiftMaxCm), k = Math.Tan(seenDeg * Math.PI / 180);
+            Assert.AreEqual(-(z * K.Pic - z * K.Words) * k, PanelLiftRule.ShiftPx(PanelLift.Layered, cellCm, OnTapDecl.LiftMaxCm, K.Words, K.Pic, 1, seenDeg, 1e6), 1e-9, "the picture");
+            Assert.AreEqual(-(z * K.Btns - z * K.Words) * k, PanelLiftRule.ShiftPx(PanelLift.Layered, cellCm, OnTapDecl.LiftMaxCm, K.Words, K.Btns, 1, seenDeg, 1e6), 1e-9, "the buttons");
         }
 
         [Test]

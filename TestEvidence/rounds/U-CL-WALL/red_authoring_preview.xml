@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-26 21:02:41Z" end-time="2026-12-26 21:02:44Z" duration="2.8964974">
+  <test-suite type="TestSuite" id="1000" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5245" result="Failed" site="Child" start-time="2026-12-26 21:02:41Z" end-time="2026-12-26 21:02:44Z" duration="2.896497" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1002" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="5199" result="Failed" site="Child" start-time="2026-12-26 21:02:43Z" end-time="2026-12-26 21:02:44Z" duration="1.015726" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14456" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="7007" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5199" result="Failed" site="Child" start-time="2026-12-26 21:02:43Z" end-time="2026-12-26 21:02:44Z" duration="0.969126" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="7008" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="810" result="Failed" site="Child" start-time="2026-12-26 21:02:43Z" end-time="2026-12-26 21:02:44Z" duration="0.902613" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1899" name="WallFixedAuthoringPreviewTests" fullname="TileStories.Tests.WallFixedAuthoringPreviewTests" classname="TileStories.Tests.WallFixedAuthoringPreviewTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-26 21:02:43Z" end-time="2026-12-26 21:02:44Z" duration="0.807184" total="3" passed="1" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1903" name="TheRunningMarker_StillTurnsToBeRead_FromBehind" fullname="TileStories.Tests.WallFixedAuthoringPreviewTests.TheRunningMarker_StillTurnsToBeRead_FromBehind" methodname="TheRunningMarker_StillTurnsToBeRead_FromBehind" classname="TileStories.Tests.WallFixedAuthoringPreviewTests" runstate="Runnable" seed="1165159692" result="Passed" start-time="2026-12-26 21:02:44Z" end-time="2026-12-26 21:02:44Z" duration="0.048631" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1902" name="WallFixedPreview_FromBehind_ShowsTheAuthoredFacing_AndSavesOrRevertsNothing" fullname="TileStories.Tests.WallFixedAuthoringPreviewTests.WallFixedPreview_FromBehind_ShowsTheAuthoredFacing_AndSavesOrRevertsNothing" classname="TileStories.Tests.WallFixedAuthoringPreviewTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-26 21:02:44Z" end-time="2026-12-26 21:02:44Z" duration="0.014489" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1900" name="WallFixedPreview_FromBehind_ShowsTheAuthoredFacing_AndSavesOrRevertsNothing(False)" fullname="TileStories.Tests.WallFixedAuthoringPreviewTests.WallFixedPreview_FromBehind_ShowsTheAuthoredFacing_AndSavesOrRevertsNothing(False)" methodname="WallFixedPreview_FromBehind_ShowsTheAuthoredFacing_AndSavesOrRevertsNothing" classname="TileStories.Tests.WallFixedAuthoringPreviewTests" runstate="Runnable" seed="1396341659" result="Failed" start-time="2026-12-26 21:02:44Z" end-time="2026-12-26 21:02:44Z" duration="0.008748" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the authoring preview shows the authored facing
+  Expected: less than 0.00999999978f
+  But was:  180.0f
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.WallFixedAuthoringPreviewTests.WallFixedPreview_FromBehind_ShowsTheAuthoredFacing_AndSavesOrRevertsNothing (System.Boolean verified) [0x0017d] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\EditMode\WallFixedAuthoringPreviewTests.cs:63
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1901" name="WallFixedPreview_FromBehind_ShowsTheAuthoredFacing_AndSavesOrRevertsNothing(True)" fullname="TileStories.Tests.WallFixedAuthoringPreviewTests.WallFixedPreview_FromBehind_ShowsTheAuthoredFacing_AndSavesOrRevertsNothing(True)" methodname="WallFixedPreview_FromBehind_ShowsTheAuthoredFacing_AndSavesOrRevertsNothing" classname="TileStories.Tests.WallFixedAuthoringPreviewTests" runstate="Runnable" seed="1841204768" result="Failed" start-time="2026-12-26 21:02:44Z" end-time="2026-12-26 21:02:44Z" duration="0.001248" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  the authoring preview shows the authored facing
+  Expected: less than 0.00999999978f
+  But was:  180.0f
+]]></message>
+                  <stack-trace><![CDATA[at TileStories.Tests.WallFixedAuthoringPreviewTests.WallFixedPreview_FromBehind_ShowsTheAuthoredFacing_AndSavesOrRevertsNothing (System.Boolean verified) [0x0017d] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\EditMode\WallFixedAuthoringPreviewTests.cs:63
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

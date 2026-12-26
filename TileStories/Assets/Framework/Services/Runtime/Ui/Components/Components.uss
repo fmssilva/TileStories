@@ -6,6 +6,8 @@
     height: var(--ts-icon-size);
     flex-shrink: 0;
 }
+/* a picture icon (a wall's category sprite) in the quiet ink, as TsText's quiet words */
+.ts-icon--sprite.ts-type--quiet { -unity-background-image-tint-color: var(--ts-ink-2); }
 
 .ts-frame {
     position: absolute;

@@ -104,7 +104,7 @@ namespace TileStories.Tests
                 anchor.SetSelected(true);
                 var view = Open(anchor.PoiId);
                 yield return Frames(6);
-                Debug.Log("[OnTap] " + anchor.PoiId + " " + style + " " + mode + ": " + _panel.Guide?.Stage + " box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " buttons " + view.Buttons.Count + " | view " + view.layout + " root " + _panel.Document.rootVisualElement.layout + " ws " + _panel.Document.worldSpaceSize
+                Debug.Log("[OnTap] " + anchor.PoiId + " " + style + " " + mode + ": " + _panel.Guide?.Stage + " box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " buttons " + view.Buttons.Count + " | view " + view.Root.layout + " root " + _panel.Document.rootVisualElement.layout + " ws " + _panel.Document.worldSpaceSize
                     + " main " + (view.Main != null ? view.Main.Balloon.layout + " in " + view.Main.layout : "-") + " ramp " + view.RampAlpha.ToString("F2") + " met " + view.RampMet);
                 yield return Print("open_" + style + "_" + mode);
                 CloseCheckClosed(view, anchor, style, mode);
@@ -114,21 +114,21 @@ namespace TileStories.Tests
                     var g = view.Button("guide");
                     Assert.IsFalse(string.IsNullOrEmpty(g.Icon), "OT-63: the Guide's icon");
                     Assert.IsNotNull(g.Q(className: TsIconButton.Block + "__disc"), "OT-63: the Guide's disc");
-                    Assert.IsNull(g.Q(className: TsIconButton.Block + "__label"), "AT-226: the Guide's disc without a word");
-                    Rect words = In(view.Q("ontap-words"), view), row = In(view.Q("ontap-row"), view);
+                    Assert.AreEqual("Guide", (g.Q(className: TsIconButton.Block + "__label") as TextElement)?.text, "kit.md Labels by opt-in (U-CL-WALL Q1, ot5): the Guide's word under its disc");
+                    Rect words = In(view.Root.Q("place-float-words"), view.Root), row = In(view.Root.Q("place-float-row"), view.Root);
                     Assert.AreEqual(row.yMin, words.yMax, 4f, "OT-80: the words right over the row");
-                    Assert.GreaterOrEqual(words.yMin, OnTapView.PictureTop - 1f, "OT-80: the picture's room on top");
+                    Assert.GreaterOrEqual(words.yMin, TsPlaceFloat.PictureTop - 1f, "OT-80: the picture's room on top");
                 }
                 else
                 {
-                    Assert.IsNotNull(view.Q("ontap-picture-balloon"), "OT-09: the picture balloon");
+                    Assert.IsNotNull(view.Root.Q("place-float-portrait-balloon"), "OT-09: the picture balloon");
                     for (int i = 0; i < view.Ties.Count; i++)
                     {
                         var slot = OnTapDecl.Bunch.Slots[i];
-                        Assert.AreEqual(OnTapView.Centre.x + (float)slot[0], view.Ties[i].Centre.x, 1f, "OT-79: " + view.Ties[i].name + " on its slot (x)");
-                        Assert.AreEqual(OnTapView.Centre.y + (float)slot[1], view.Ties[i].Centre.y, 1f, "OT-79: " + view.Ties[i].name + " on its slot (y)");
+                        Assert.AreEqual(TsPlaceFloat.Centre.x + (float)slot[0], view.Ties[i].Centre.x, 1f, "OT-79: " + view.Ties[i].name + " on its slot (x)");
+                        Assert.AreEqual(TsPlaceFloat.Centre.y + (float)slot[1], view.Ties[i].Centre.y, 1f, "OT-79: " + view.Ties[i].name + " on its slot (y)");
                     }
-                    Assert.Greater(view.Split.y, OnTapView.Centre.y + OnTapView.BodyH / 2f, "OT-74: the split knot under the main balloon");
+                    Assert.Greater(view.Split.y, TsPlaceFloat.Centre.y + TsPlaceFloat.BodyH / 2f, "OT-74: the split knot under the main balloon");
                 }
                 view.SetSaved(true);
                 yield return Frames(3);
@@ -150,19 +150,19 @@ namespace TileStories.Tests
                 else
                 {
                     Assert.AreEqual(DisplayStyle.None, _panel.HeldGlow.parent.resolvedStyle.display, "no panel glow round the bunch");
-                    Assert.AreEqual(TsHalo.Balloon, view.Main.Face.Q<TsHalo>(OnTapView.HeldGlowName)?.Shape, "the main balloon's pear lit");
-                    foreach (var t in view.Ties) Assert.AreEqual(TsHalo.Balloon, t.Face.Q<TsHalo>(OnTapView.HeldGlowName)?.Shape, t.name + "'s pear lit");
+                    Assert.AreEqual(TsHalo.Balloon, view.Main.Face.Q<TsHalo>(TsPlaceFloat.HeldGlowName)?.Shape, "the main balloon's pear lit");
+                    foreach (var t in view.Ties) Assert.AreEqual(TsHalo.Balloon, t.Face.Q<TsHalo>(TsPlaceFloat.HeldGlowName)?.Shape, t.name + "'s pear lit");
                 }
                 yield return Print("held_" + style + "_" + mode);
                 _panel.SetHeld(false);
                 yield return Frames(3);
                 Assert.AreEqual(DisplayStyle.None, _panel.HeldGlow.parent.resolvedStyle.display, "no glow once let go");
-                if (style == "playful") Assert.IsNull(view.Main.Face.Q<TsHalo>(OnTapView.HeldGlowName), "the balloons' glow gone once let go");
+                if (style == "playful") Assert.IsNull(view.Main.Face.Q<TsHalo>(TsPlaceFloat.HeldGlowName), "the balloons' glow gone once let go");
                 Assert.AreEqual(DisplayStyle.Flex, _panel.ResetButton.resolvedStyle.display, "the reset while moved");
                 yield return Print("moved_" + style + "_" + mode);
                 var docRoot = _panel.Document.rootVisualElement;
                 Rect reset = In(_panel.ResetButton.Q(className: TsIconButton.Block + "__disc"), docRoot);
-                foreach (var part in new[] { view.Q(className: OnTapView.Block + "__eyebrow"), view.Q("ontap-title"), view.Q("ontap-subtitle") })
+                foreach (var part in new[] { view.Root.Q(className: TsPlaceFloat.Block + "__eyebrow"), view.Root.Q("place-float-title"), view.Root.Q("place-float-subtitle") })
                     if (part != null) Assert.IsFalse(reset.Overlaps(In(part, docRoot)), style + " " + mode + ": the reset " + reset + " clear of " + part.name + " " + In(part, docRoot));
                 yield return FingerOn(_panel.Document, _panel.ResetButton);
                 yield return Frames(3);
@@ -170,15 +170,16 @@ namespace TileStories.Tests
                 Assert.AreEqual(DisplayStyle.None, _panel.ResetButton.resolvedStyle.display, "no reset at home");
                 double scale0 = _panel.Scale;
                 view.OpenMedia(true);
-                yield return Frames(2);
-                var ks = view.Kinds.resolvedStyle;
-                Assert.IsTrue(ks.scale.value.x < 0.999f || ks.scale.value.y < 0.999f || ks.opacity < 0.999f, style + " " + mode + ": the kinds enter (scale " + ks.scale.value + ", opacity " + ks.opacity + ")");
-                yield return Frames(28);
+                var ks = view.Kinds.style;
+                Vector3 kScale = ks.scale.keyword == StyleKeyword.Undefined ? ks.scale.value.value : Vector3.one;
+                float kOpacity = ks.opacity.keyword == StyleKeyword.Undefined ? ks.opacity.value : 1f;
+                Assert.IsTrue(kScale.x < 0.999f || kScale.y < 0.999f || kOpacity < 0.999f, style + " " + mode + ": the kinds enter, their first pose set at once (scale " + kScale + ", opacity " + kOpacity + ")");
+                yield return Frames(30);
                 Debug.Log("[OnTap] media " + style + " " + mode + ": box " + _panel.Box + " panelPt " + _panel.PanelPt.ToString("F0") + " scale " + _panel.Scale.ToString("F2") + " fitK " + _panel.FitK.ToString("F2") + " tier " + _panel.Tier + " ws " + _panel.Document.worldSpaceSize + " line " + _panel.LineKind + " seen " + (_panel.LineSeen?.Count ?? 0));
                 yield return Print("media_" + style + "_" + mode);
                 CloseCheckMedia(view, style, mode);
                 var k0 = view.Kinds.Kinds[0];
-                Assert.LessOrEqual(In(k0.Q<TsIcon>(), view).center.y, In(k0.Q(className: TsIconButton.Block + "__label"), view).yMin, "OT-64: " + k0.name + "'s icon over its word");
+                Assert.LessOrEqual(In(k0.Q<TsIcon>(), view.Root).center.y, In(k0.Q(className: TsIconButton.Block + "__label"), view.Root).yMin, "OT-64: " + k0.name + "'s icon over its word");
                 if (style == "premium") Assert.Greater(view.Content.DesignSize.y, closedH + 20f, "OT-75: the panel grew with Media open");
                 else Assert.AreEqual(view.Split, view.Main.TurnToward ?? Vector2.zero, "OT-121: the main balloon's foot toward the split knot");
                 var kinds = view.Kinds;
@@ -200,10 +201,10 @@ namespace TileStories.Tests
                     Assert.Greater(chev.center.x, kinds.layout.width / 2f, "at its right end");
                     Assert.AreEqual(0, view.Main.LinePoints.Count, "no knot -> main balloon segment");
                     var media = view.Ties[view.Buttons.ToList().IndexOf(view.Button(OnTapRule.MediaSlotKey))];
-                    Assert.AreEqual(media.Centre.y - OnTapView.ScrollOverMedia, kinds.layout.y, 1f, "the scroll's top by Media");
+                    Assert.AreEqual(media.Centre.y - TsPlaceFloat.ScrollOverMedia, kinds.layout.y, 1f, "the scroll's top by Media");
                     Assert.GreaterOrEqual(_panel.Scale, scale0 * 0.99, "the bunch slid, kept its closed scale (" + _panel.Tier + ")");
                     float main = 0f;
-                    Assert.IsTrue(ThemeController.TryResolverFor(view, out var th) && th.TryPixels(OnTapView.MainStringToken, out main), "precondition: the main string's token");
+                    Assert.IsTrue(ThemeController.TryResolverFor(view.Root, out var th) && th.TryPixels(TsPlaceFloat.MainLineToken, out main), "precondition: the main string's token");
                     Assert.AreEqual(main, _panel.ContentLineWidth ?? 0f, 1e-3f, "the main string at its token's width");
                     Assert.IsTrue(th.TryPixels(LineRule.OutlineWidth, out float tie), "precondition: the strings' token");
                     foreach (var t in view.Ties) Assert.AreEqual(tie, t.LineWidth, 1e-3f, "the strings at the kit's outline width");
@@ -242,7 +243,7 @@ namespace TileStories.Tests
             Assert.IsTrue(anchor.Selected && anchor.SymbolFillShown, l + "OT-128: the marker Selected, its shape filled");
             Near(anchor.LeaderLineColor, anchor.SymbolFill, l + "OT-128: in its category's colour");
             Assert.AreEqual(1f, anchor.AlphaNow, 0.01f, l + "OT-128: at full strength");
-            var mark = view.Q<TsMark>("ontap-mark");
+            var mark = view.Root.Q<TsMark>("place-float-mark");
             Assert.IsNotNull(mark, l + "OT-130: the name on the App tab's Highlight");
             Assert.AreEqual(OnTapPlaceWords.Of(Session, anchor.PoiId).Title, mark.Text.text, l + "OT-130: the place's name");
             var brush = Hand(mark);
@@ -259,13 +260,13 @@ namespace TileStories.Tests
                 Assert.AreEqual(kv.Value, b.Role, l + "OT-22/23: " + b.name + "'s role");
                 if (style != "playful") continue;
                 var face = Hand(Disc(b))?.Face ?? default;
-                Near(Tok(view, "--ts-el-role-" + kv.Value), face, l + "OT-22: " + b.name + "'s paper");
+                Near(Tok(view.Root, "--ts-el-role-" + kv.Value), face, l + "OT-22: " + b.name + "'s paper");
                 var tie = view.Ties[view.Buttons.ToList().IndexOf(b)];
                 Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(tie.TapeInk, Opaque(tie.TapeFace)), 4.5f, l + "OT-22: " + b.name + "'s tape words 4.5:1");
             }
             Assert.IsNotNull(_panel.Line, l + "precondition: the line");
-            Near(Tok(view, style == "premium" ? "--ts-ontap-line" : "--ts-hand-ink"), _panel.Line.Core, l + (style == "premium" ? "OT-19/58" : "OT 22 Dez: the strings' ink") + ": the line's core");
-            if (style == "premium") Near(Tok(view, "--ts-ontap-halo"), _panel.Line.Halo, l + "OT-19/58: the line's edge");
+            Near(Tok(view.Root, style == "premium" ? "--ts-ontap-line" : "--ts-hand-ink"), _panel.Line.Core, l + (style == "premium" ? "OT-19/58" : "OT 22 Dez: the strings' ink") + ": the line's core");
+            if (style == "premium") Near(Tok(view.Root, "--ts-ontap-halo"), _panel.Line.Halo, l + "OT-19/58: the line's edge");
             else Assert.Less(_panel.Line.Halo.a, 0.01f, l + "OT 22 Dez: one simple line, no edge");
             Assert.LessOrEqual(WorldLineView.HaloPt, 2f, l + "OT-19: a fine edge");
             if (style == "playful")
@@ -274,8 +275,8 @@ namespace TileStories.Tests
                 Assert.IsNotNull(main, l + "precondition: the main balloon's frame");
                 Assert.IsTrue(main.Volume, l + "OT-108: the main balloon's volume");
                 Assert.Greater(main.Lip, 0d, l + "OT-108: its lip");
-                Near(Tok(view, "--ts-mat-balloon-lip"), main.LipCol, l + "OT-108/110: the lip in --ts-mat-balloon-lip (the wall's gold)");
-                Near(Tok(view, "--ts-wall-mark"), main.LipCol, l + "OT-110: the wall's gold");
+                Near(Tok(view.Root, "--ts-mat-balloon-lip"), main.LipCol, l + "OT-108/110: the lip in --ts-mat-balloon-lip (the wall's gold)");
+                Near(Tok(view.Root, "--ts-wall-mark"), main.LipCol, l + "OT-110: the wall's gold");
             }
         }
 
@@ -286,7 +287,7 @@ namespace TileStories.Tests
             Assert.AreEqual(OnTapView.SavedRole, save.Role, l + "OT-131: the Saved role");
             var heart = save.Q<TsIcon>();
             Color ink = heart.resolvedStyle.color;
-            Near(Tok(view, "--ts-el-role-saved-ink"), ink, l + "OT-131: the heart in the Saved ink");
+            Near(Tok(view.Root, "--ts-el-role-saved-ink"), ink, l + "OT-131: the heart in the Saved ink");
             var vol = Disc(save).Q<TsVolume>();
             Color face = style == "premium" ? (vol != null ? vol.FaceColour : Disc(save).resolvedStyle.backgroundColor) : Hand(Disc(save))?.Face ?? default;
             float ratio = UIAccessibility.ContrastRatio(ink, Opaque(face));
@@ -310,7 +311,7 @@ namespace TileStories.Tests
             if (style == "premium")
             {
                 float dh = 0f;
-                Assert.IsTrue(ThemeController.TryResolverFor(view, out var theme) && theme.TryPixels("--ts-subrow-v12-disc", out dh), "precondition: the V12 panel-row disc's token");
+                Assert.IsTrue(ThemeController.TryResolverFor(view.Root, out var theme) && theme.TryPixels("--ts-subrow-v12-disc", out dh), "precondition: the V12 panel-row disc's token");
                 Assert.AreEqual(dh, disc.layout.height, 0.5f, l + "AT-255 (V12d, supersedes AT-219's r11 disc): the kind is the V12 panel-row disc");
                 var row = view.Kinds.SecondRow.resolvedStyle;
                 theme.TryPixels("--ts-subrow-row-radius", out float r);
@@ -318,13 +319,13 @@ namespace TileStories.Tests
                     Assert.AreEqual(r, corner, 0.5f, l + "OT-71/77: the raised row round at every corner, the top right too");
                 var rowStep = TsSurface.StepOf(view.Kinds.SecondRow);
                 Assert.AreNotEqual(SurfaceStep.Auto, rowStep, l + "OT-71: the raised row settles on a step");
-                Near(Tok(view, rowStep == SurfaceStep.N1 ? SurfaceRule.N1Face : rowStep == SurfaceStep.N2 ? SurfaceRule.N2Face : SurfaceRule.N3Face),
+                Near(Tok(view.Root, rowStep == SurfaceStep.N1 ? SurfaceRule.N1Face : rowStep == SurfaceStep.N2 ? SurfaceRule.N2Face : SurfaceRule.N3Face),
                     view.Kinds.SecondRow.hierarchy.Children().OfType<TsVolume>().First().FaceColour, l + "OT-71: the raised row on the bar, one level up");
             }
             else
             {
                 Color ground = default, ink = disc.Q<TsIcon>().resolvedStyle.color;
-                Assert.IsTrue(TsSurface.LookOf(disc) is { } look && ThemeController.TryResolverFor(view, out var theme) && theme.TryColour(look.Face, out ground), l + "precondition: the kind wears a surface pick");
+                Assert.IsTrue(TsSurface.LookOf(disc) is { } look && ThemeController.TryResolverFor(view.Root, out var theme) && theme.TryColour(look.Face, out ground), l + "precondition: the kind wears a surface pick");
                 Assert.Greater(ground.a, 0.5f, l + "precondition: the kind's drawn face");
                 Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(ink, Opaque(ground)), 4.5f, l + "KIT-U4A light disc (supersedes OT-106's pink): the icon 4.5:1");
             }
@@ -392,7 +393,7 @@ namespace TileStories.Tests
                     var view = Open(anchor.PoiId);
                     yield return Frames(8);
                     double shortPt = System.Math.Min(ScreenFrame.Of(Camera.main).W, ScreenFrame.Of(Camera.main).H);
-                    double floorPt = OnTapView.PanelW * OnTapView.MinScale;
+                    double floorPt = view.Float.PanelW() * OnTapView.MinScale;
                     double Expect(double k) => System.Math.Min(0.6 * shortPt, System.Math.Max(floorPt, System.Math.Max(0.2 * shortPt,
                         System.Math.Min(0.6 * shortPt, WorldSizeRule.OpenPt(6)) * k)));
                     foreach (var (at, zoom, k) in new[] { ("2m_open", 2f, 1.0), ("1m", 4f, System.Math.Sqrt(2)), ("4m", 1f, System.Math.Sqrt(0.5)) })
@@ -514,7 +515,7 @@ namespace TileStories.Tests
                         pressed = null;
                         yield return Finger(px);
                         yield return Frames(3);
-                        Assert.AreEqual(btn.name.Substring("ontap-".Length), pressed, style + " " + mode + ": the finger " + off + " pt off " + btn.name + " ran its action");
+                        Assert.AreEqual(btn.name.Substring("place-float-".Length), pressed, style + " " + mode + ": the finger " + off + " pt off " + btn.name + " ran its action");
                         if (view.MediaOpen) { view.OpenMedia(false); yield return Frames(6); }
                     }
                 }

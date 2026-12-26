@@ -125,7 +125,7 @@ namespace TileStories.Tests
             Assert.AreEqual(4, Host.View.Kinds.Kinds.Count, "Media's four kinds (the place's card holds each block)");
             Assert.IsTrue(Marker().Selected && Host.Marker == Marker(), "the tapped place's marker Selected");
             yield return new WaitForSecondsRealtime(0.8f);
-            Assert.AreEqual(1f, Host.View.resolvedStyle.opacity, 0.01f, "entered: fully seen");
+            Assert.AreEqual(1f, Host.View.Root.resolvedStyle.opacity, 0.01f, "entered: fully seen");
             var drawn = Host.Panel.GetComponentsInChildren<Renderer>();
             Assert.IsTrue(drawn.Length > 0 && drawn.All(r => r.sortingOrder == OnTapHost.SortingOrder), "drawn over the other places' markers (OT-67)");
             yield return Print("open_" + style);
@@ -156,13 +156,21 @@ namespace TileStories.Tests
             Assert.AreEqual(0f, Host.Panel.Line.Drawn, "the line starts at the marker, nothing drawn yet");
             yield return new WaitForSecondsRealtime(0.8f);
             Assert.AreEqual(1f, Host.Panel.Line.Drawn, "then whole");
-            var icon = Host.View.Q("ontap-category");
+            var icon = Host.View.Root.Q("place-float-category");
             Assert.IsNotNull(icon, "the eyebrow's category icon");
             Assert.AreEqual(Marker().CategoryIcon, icon.resolvedStyle.backgroundImage.sprite, "its marker's own icon");
             Assert.IsTrue(icon is TileStories.Services.TsIcon { Sprite: not null } && icon.ClassListContains(TileStories.Services.TsIcon.SpriteClass), "the kit's icon showing author art (TsIcon Sprite, D-10)");
             Assert.IsFalse(icon.ClassListContains(TileStories.Services.TsIcon.UssClass), "...sized by its place (the eyebrow), not the kit's icon box");
             Assert.AreEqual(icon.layout.width, icon.layout.height, 0.5f, "...a square");
-            yield return FingerOn(Host.Panel.Document, Host.View.Q("ontap-title"));
+            var title = Host.View.Root.Q("place-float-title");
+            var px = ScreenOf(Host.Panel.Document, title);
+            var hits = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+            UnityEngine.EventSystems.EventSystem.current.RaycastAll(new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current) { position = px }, hits);
+            var owner = style == "premium" ? Host.View.Root.Q("place-float-face") : Host.View.Root.Q("place-float-body");
+            var under = hits.Count > 0 ? hits[0].element : null;
+            while (under != null && under != owner) under = under.parent;
+            Assert.AreEqual(owner, under, "a finger on the title reaches the float's tappable body (" + owner?.name + ")");
+            yield return Finger(px);
             yield return Frames(6);
             Assert.AreEqual(Place, Card.ShownPoiId, "the panel's tap opened the card (About)");
             Assert.IsNull(Host.OpenPoiId, "On tap gave way to it");
@@ -285,10 +293,10 @@ namespace TileStories.Tests
             yield return null;
             Assert.IsTrue(Hidden(), "still hidden the next frame (no flash)");
             yield return new WaitForSecondsRealtime(1f);
-            Assert.AreEqual(1f, Host.View.resolvedStyle.opacity, 0.01f, "entered once the line reached it");
+            Assert.AreEqual(1f, Host.View.Root.resolvedStyle.opacity, 0.01f, "entered once the line reached it");
             yield return Print("live_body_balloon");
         }
 
-        private bool Hidden() => Host.View.resolvedStyle.visibility == Visibility.Hidden || Host.View.resolvedStyle.opacity < 0.01f;
+        private bool Hidden() => Host.View.Root.resolvedStyle.visibility == Visibility.Hidden || Host.View.Root.resolvedStyle.opacity < 0.01f;
     }
 }

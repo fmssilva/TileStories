@@ -36,7 +36,7 @@ namespace TileStories.Tests
         private WallArSessionHost Ar => WallArSessionHost.Of(Session);
         private MockLocalizationProvider Mock => Session.GetComponent<MockLocalizationProvider>();
         private MarkerView Marker(string id = Place) => Session.SpawnedMarkers.First(m => m != null && m.PoiId == id);
-        private static string Folder => Directory.CreateDirectory(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-CL-WALL-WORLD", "prints"))).FullName;
+        private static string Folder => Directory.CreateDirectory(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-CL-WALL", "prints"))).FullName;
 
         [UnitySetUp]
         public IEnumerator Keep()
@@ -191,7 +191,7 @@ namespace TileStories.Tests
             Assert.IsTrue(Marker().Selected, "its marker Selected (by the container)");
             Assert.AreEqual(1, Layer.Panels.Count(p => p != null), "one panel on the wall");
             yield return new WaitForSecondsRealtime(0.9f);
-            Assert.AreEqual(1f, Host.View.resolvedStyle.opacity, 0.01f, "entered");
+            Assert.AreEqual(1f, Host.View.Root.resolvedStyle.opacity, 0.01f, "entered");
 
             AzuClear("open");
             Host.Close();
@@ -284,7 +284,7 @@ namespace TileStories.Tests
                     var ask = ((WorldPanel)Host.Opened).Ask;
                     Assert.AreEqual(PanelLift.Layered, ask.Lift);
                     float dx = (float)PanelLiftRule.ShiftPx(PanelLift.Layered, cm, OnTapDecl.LiftMaxCm, ask.LiftBase, ask.PartShares[1], Host.Panel.DesignPxPerCm, Host.Panel.Seen, ask.PartMaxPx);
-                    var row = Host.View.Balloon ? Host.View.Ties.FirstOrDefault() : Host.View.Q("ontap-row");
+                    var row = Host.View.Balloon ? Host.View.Ties.FirstOrDefault() : Host.View.Root.Q("place-float-row");
                     if (row != null) Assert.AreEqual(dx, row.resolvedStyle.translate.x, 0.5f, "the buttons slid by the rule at the angle seen (" + Host.Panel.Seen.ToString("F1") + "°)");
                 }
             }
@@ -399,8 +399,8 @@ namespace TileStories.Tests
             yield return Frames(2);
             Assert.IsTrue(Host.Open(Place));
             yield return Frames(2);
-            Assert.AreEqual(1f, Host.View.resolvedStyle.opacity, 0.01f, "seen the first frame");
-            Assert.AreNotEqual(Visibility.Hidden, Host.View.resolvedStyle.visibility, "not waiting for the line");
+            Assert.AreEqual(1f, Host.View.Root.resolvedStyle.opacity, 0.01f, "seen the first frame");
+            Assert.AreNotEqual(Visibility.Hidden, Host.View.Root.resolvedStyle.visibility, "not waiting for the line");
             Assert.AreEqual(1f, Host.Panel.Line.Drawn, 1e-3f, "the line whole");
             yield return new WaitForSecondsRealtime(1.5f);
             Assert.AreEqual(Vector2.zero, Host.Panel.IdlePt, "no rest wave");
@@ -497,7 +497,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest, Explicit("the print walk")]
-        public IEnumerator Print_Open_Edge_Beside_Away_InTheFourLooks()
+        public IEnumerator Print_Open_Burst_Edge_Beside_Away_InTheFourLooks()
         {
             Lift("lifted");
             string other = Neighbour();
@@ -510,6 +510,16 @@ namespace TileStories.Tests
                 Assert.IsTrue(Host.Open(Place), theme + " " + mode);
                 yield return new WaitForSecondsRealtime(1.2f);
                 yield return Print("ontap_open_" + theme + "_" + mode);
+                var cam = Camera.main;
+                var home = cam.transform.position;
+                float halfW = cam.orthographicSize * cam.aspect;
+                float ax = (cam.WorldToViewportPoint(Marker().transform.position).x - 0.5f) * 2f * halfW;
+                cam.transform.position = home + cam.transform.right * (ax + halfW + 4f);
+                yield return Frames(6);
+                Debug.Log("[OnTapWorld] burst print " + theme + " " + mode + ": " + Host.Panel.Guide?.Stage);
+                yield return Print("ontap_burst_" + theme + "_" + mode);
+                cam.transform.position = home;
+                yield return Frames(4);
 
                 yield return Flat(new Vector2(1.45f, 0.55f));
                 yield return Frames(6);

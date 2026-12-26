@@ -102,6 +102,24 @@ namespace TileStories.Editor.Tests
                 ["PlaceWaves"] = "shape: the place string's half-waves (U4B)",
                 ["PinWaves"] = "shape: a pin string's half-waves (U4B)",
             },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Balloon/PlaceFloatRule.cs"] = new()
+            {
+                ["TieSteps"] = "shape: a tie string's tessellation steps (U-CL-WALL)",
+                ["KnotPull"] = "shape: the tie curve's pull at the knot, a share (U-CL-WALL, OT-48)",
+                ["KnotRise"] = "shape: the tie curve's rise at the knot in design px, scaled with the float (U-CL-WALL, OT-48)",
+                ["KnotRiseShare"] = "shape: the knot rise's share of the run (U-CL-WALL, OT-48)",
+                ["FootPull"] = "shape: the tie curve's pull at the key, a share (U-CL-WALL, OT-48)",
+                ["FootDrop"] = "shape: the tie curve's drop at the key in design px, scaled with the float (U-CL-WALL, OT-48)",
+                ["FootDropShare"] = "shape: the foot drop's share of the run (U-CL-WALL, OT-48)",
+            },
+            ["Assets/Framework/Services/Runtime/Ui/Components/Balloon/TsPlaceFloat.cs"] = new()
+            {
+                ["RampSize"] = "sampling: the scrim ramp's steps (no look value; U-CL-WALL)",
+                ["SampleCols"] = "sampling: the picture's columns read for the scrim (no look value; U-CL-WALL)",
+                ["SampleRows"] = "sampling: the picture's rows read for the scrim (no look value; U-CL-WALL)",
+                ["BakeK"] = "sampling: the baked face's pixels per design px (sharpness, no look value; U-CL-WALL)",
+                ["UnrollFrom"] = "motion: the kinds scroll's start height share as it unrolls (U-CL-WALL, OT-60)",
+            },
             ["Assets/Framework/Services/Runtime/Ui/Components/Buttons/AvatarBadgeRule.cs"] = new()
             {
                 ["OutContrast"] = "a11y: the badge's least contrast",
@@ -538,14 +556,12 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = (7, "A14"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (3, "A3"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs"] = (2, "A3"),
-                ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = (2, "A12"),
                 ["Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs"] = (1, "A12"),
             },
             ["G-P"] = new()
             {
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (2, "A3"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs"] = (2, "A3"),
-                ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = (1, "A12"),
             },
             ["G-H"] = new()
             {

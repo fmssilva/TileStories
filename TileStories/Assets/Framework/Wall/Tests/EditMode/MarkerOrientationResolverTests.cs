@@ -1,3 +1,6 @@
+// Pure tests for MarkerOrientationResolver (_2.1_Marker_Orientation.md v4)
+// No scene, no MonoBehaviour: every call is a plain static function.
+// wall_fixed is never read from behind (the lamp on the flat wall photo, U-CL-WALL).
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
@@ -6,8 +9,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Pure Tier-0 tests for MarkerOrientationResolver (_2.1_Marker_Orientation.md v4).
-    // No scene, no MonoBehaviour -- every call is a plain static function.
     [Category("Wall")]
     public class MarkerOrientationResolverTests
     {
@@ -81,17 +82,11 @@ namespace TileStories.Tests
                 settings, "", markerPos, camPos, cam.transform.forward,
                 screenUp, Vector3.up, Quaternion.identity, Quaternion.identity);
 
-            // Same forward sign convention as view_plane's camForward (points from camera
-            // into the scene), just computed per-marker instead of shared across all markers.
             Vector3 expectedFwd = (markerPos - camPos).normalized;
             Assert.Less(Vector3.Angle(result.Rotation * Vector3.forward, expectedFwd), 0.5f);
             Object.DestroyImmediate(go);
         }
 
-        // The side a visitor READS: a world-space uGUI canvas shows its front when its forward points
-        // AWAY from the viewer (a billboard copies the camera's rotation). Every camera-facing mode
-        // must turn that side to the camera, from any direction -- yaw_only once pointed its forward
-        // at the camera, so every yaw_only label read mirrored while every other test stayed green.
         [TestCase("yaw_only", "view_plane")]
         [TestCase("always_facing_camera", "view_plane")]
         [TestCase("always_facing_camera", "camera_position")]
@@ -103,7 +98,7 @@ namespace TileStories.Tests
             {
                 float yaw = i * 45f;
                 Vector3 camPos = markerPos + Quaternion.Euler(0f, yaw, 0f) * new Vector3(0f, (i % 3 - 1) * 0.8f, -3f);
-                Vector3 camForward = (markerPos - camPos).normalized;   // the camera looks at the marker
+                Vector3 camForward = (markerPos - camPos).normalized;
 
                 var result = MarkerOrientationResolver.ResolveRootRotation(
                     settings, "", markerPos, camPos, camForward,
@@ -117,10 +112,6 @@ namespace TileStories.Tests
             }
         }
 
-        // A real wall's markers hang under a ROTATED parent (the localised anchor turned to the wall's
-        // heading; the LOD demo field's root turned to the camera). yaw_only once measured the camera's
-        // yaw in world space and then applied it on top of the parent's own yaw, so every marker turned
-        // by the parent's yaw a second time -- invisible under the Editor's identity anchor.
         [TestCase(0f)]
         [TestCase(37f)]
         [TestCase(90f)]
@@ -149,7 +140,7 @@ namespace TileStories.Tests
         [Test]
         public void ResolveRootRotation_YawOnly_HasNoPitchComponent()
         {
-            var camPos = new Vector3(0, 5, -2); // camera well above the marker
+            var camPos = new Vector3(0, 5, -2);
             var go = CreateCamera(camPos, Quaternion.identity);
             var cam = go.GetComponent<Camera>();
             var settings = new OrientationSettings { vertical_alignment_mode = "world_up", facing_mode = "yaw_only" };
@@ -169,10 +160,10 @@ namespace TileStories.Tests
         public void ResolveRootRotation_YawOnly_KeepsAuthoredXZTilt_RegardlessOfCameraRoll()
         {
             var camPos = new Vector3(2, 0, -2);
-            var go = CreateCamera(camPos, Quaternion.Euler(0f, 0f, 60f)); // roll must not affect yaw_only at all
+            var go = CreateCamera(camPos, Quaternion.Euler(0f, 0f, 60f));
             var cam = go.GetComponent<Camera>();
             var settings = new OrientationSettings { vertical_alignment_mode = "world_up", facing_mode = "yaw_only" };
-            Quaternion authored = Quaternion.Euler(15f, 0f, 8f); // authored wall tilt on X/Z
+            Quaternion authored = Quaternion.Euler(15f, 0f, 8f);
 
             var result = MarkerOrientationResolver.ResolveRootRotation(
                 settings, "", Vector3.zero, camPos, cam.transform.forward,
@@ -211,10 +202,27 @@ namespace TileStories.Tests
                 settings, "", Vector3.zero, new Vector3(0, 0, -2), Vector3.forward,
                 Vector3.up, Vector3.up, Quaternion.identity, authored);
             var resultB = MarkerOrientationResolver.ResolveRootRotation(
-                settings, "", Vector3.zero, new Vector3(9, 4, 3), new Vector3(0.5f, 0.5f, 0.5f).normalized,
+                settings, "", Vector3.zero, new Vector3(3, 4, -9), new Vector3(0.5f, 0.5f, 0.5f).normalized,
                 Vector3.up, Vector3.up, Quaternion.identity, authored);
 
             Assert.Less(Quaternion.Angle(resultA.Rotation, resultB.Rotation), 0.01f);
+        }
+
+        [TestCase(151.9816f, 342.31494f, 8.911751f)]
+        [TestCase(180f, 0f, 0f)]
+        public void ResolveRootRotation_WallFixed_SeenFromBehind_TurnsToBeRead(float yaw, float pitch, float roll)
+        {
+            var settings = new OrientationSettings { facing_mode = "wall_fixed" };
+            Quaternion authored = Quaternion.Euler(pitch, yaw, roll);
+            var marker = new Vector3(-0.859f, -1.142f, -3.857f);
+            var cam = new Vector3(-0.859f, -1.142f, -8f);
+
+            var result = MarkerOrientationResolver.ResolveRootRotation(
+                settings, "", marker, cam, Vector3.forward, Vector3.up, Vector3.up, Quaternion.identity, authored, readFromFront: true);
+
+            Assert.IsTrue(result.Resolved);
+            Assert.Greater(Vector3.Dot(result.Rotation * Vector3.forward, marker - cam), 0f, "a wall-fixed canvas is read from its front: never mirrored (the lamp on the flat wall photo, U-CL-WALL)");
+            Assert.Less(Vector3.Angle(result.Rotation * Vector3.up, authored * Vector3.up), 0.01f, "it turns about its own up, its tilt kept");
         }
 
         [Test]
@@ -235,11 +243,10 @@ namespace TileStories.Tests
         [Test]
         public void ResolveRootRotation_DegenerateLookDirection_ReturnsNotResolved()
         {
-            // Camera directly above a world_up marker: forward is parallel to the up reference.
             var camPos = new Vector3(0, 5, 0);
             var settings = new OrientationSettings { vertical_alignment_mode = "world_up", facing_mode = "always_facing_camera" };
             Vector3 markerPos = Vector3.zero;
-            Vector3 camForward = (markerPos - camPos).normalized; // straight down
+            Vector3 camForward = (markerPos - camPos).normalized;
 
             var result = MarkerOrientationResolver.ResolveRootRotation(
                 settings, "", markerPos, camPos, camForward,
@@ -251,11 +258,6 @@ namespace TileStories.Tests
         [Test]
         public void ResolveRootRotation_AlwaysFacingCamera_NearCameraDoesNotFlipEdgeOn()
         {
-            // Visitor standing close to and mostly below a marker: a raw LookRotation would
-            // tip the marker to an ~85-degree pitch (steep, but NOT the near-parallel case
-            // ResolveRootRotation_DegenerateLookDirection_ReturnsNotResolved already covers -
-            // that guard triggers past ~87.4 degrees (dot > 0.999); this case must stay
-            // resolved and instead get caught by the hardcoded safety clamp).
             var settings = new OrientationSettings { vertical_alignment_mode = "world_up", facing_mode = "always_facing_camera" };
             var camPos = new Vector3(0.26f, -3f, 0f);
 
@@ -343,7 +345,6 @@ namespace TileStories.Tests
         [Test]
         public void ClampPitch_BeyondMax_ClampsToMax()
         {
-            // Looking almost straight up: pitch far beyond a 75-degree max.
             Quaternion steep = Quaternion.LookRotation(new Vector3(0f, 0.99f, 0.01f).normalized, Vector3.up);
 
             Quaternion clamped = MarkerOrientationResolver.ClampPitch(steep, Vector3.up, 75f);
@@ -390,8 +391,6 @@ namespace TileStories.Tests
             var original = new OrientationSettings();
             var fields = typeof(OrientationSettings).GetFields(BindingFlags.Public | BindingFlags.Instance);
 
-            // Mutate every field to a value guaranteed different from its default, so a
-            // field the copy constructor forgot shows up as a still-default value below.
             foreach (var field in fields)
             {
                 if (field.FieldType == typeof(string)) field.SetValue(original, "changed_" + field.Name);

@@ -143,7 +143,7 @@ namespace TileStories.Wall
 
         private PanelAsk Ask(OnTapView view, TapPlan plan, OnTapPlaceWords words)
         {
-            var idle = OnTapIdleRule.Of(OnTapIdleRule.LookOf(plan[OnTapComposeRule.Idle]), FormAt(view), view.Content.DesignSize.magnitude / 2);
+            var idle = OnTapIdleRule.Of(OnTapIdleRule.LookOf(plan[OnTapComposeRule.Idle]), FormAt(view.Root), view.Content.DesignSize.magnitude / 2);
             var k = OnTapDecl.LayerK;
             return new PanelAsk
             {
