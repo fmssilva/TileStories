@@ -1,8 +1,8 @@
 # U-MD10 · media · the item page in the world: the Media item page opens on the wall through the item skeleton (PagePlace.World) and the world container, one call, no world code in Media
 Size: L
-Stage: plan
+Stage: build
 Base: bf44a26d7
-Paths: TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/Wall/*; TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Dev/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/AppShell/*; TileStories/Assets/Framework/Guide/Tests/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/media/*; proj_guides/domains/world-container/*; proj_guides/domains/app-tab/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; tools/kit_lint.baseline; tools/token_lint.baseline; tools/kit_lint.py; tools/tests/*; TestEvidence/rounds/U-MD10/*
+Paths: TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/Wall/*; TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Dev/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/AppShell/*; TileStories/Assets/Framework/Guide/Tests/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; proj_guides/domains/media/*; proj_guides/domains/world-container/*; proj_guides/domains/app-tab/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; tools/kit_lint.baseline; tools/token_lint.baseline; tools/kit_lint.py; tools/tests/*; TestEvidence/rounds/U-MD10/*; TileStories/Assets/Apps/LivingRoom/Data/places/*; proj_guides/domains/settings/keys.md
 Model: Opus, medium
 
 Goal: with «Wall» chosen (`media.place`), the visitor opens a Media item and it opens in the world: the item laid at its place (snapped kinds) or floating (others) by the world container, the item page's panel and commands beside it, full view and See through as states of the same page; a Guide link to a picture with a Media sheet opens that item page on the screen or on the wall by the same choice.
@@ -27,3 +27,6 @@ Look: `domains/media/_media.md` §14–17 (with the 22 Dez note: §14–17 are d
 | 6 | data | n/a unless the plan finds a key; `media.place` is an existing settings key | n/a: no new data | — | open |
 | 7 | settings | `media.place` Screen/Wall picks the place; Reduced motion: the flight to the wall is instant | test: MediaWorldPageSceneTests | green | open |
 | 8 | navigation | the world item page is one path entry; full, See through, handling are states; ‹ leaves the state, then the page, and the world is put back (marks live) | test: MediaWorldPageSceneTests | green | open |
+
+## Go
+Plan A accepted (TestEvidence/rounds/U-MD10/plan.md). Q1 yes, LayItem removed. Q2 picture, then-now, animation, video this round; 3D → U-MD-3D-WORLD; 360 and audio stay on screen until a mockup. Q3 ✕ on the page's own piece = back to the screen, the choice unchanged. Q4 gallery → U-MD11. Q5 both paths added. Q6 full on the wall = the piece fades, full on the screen over the world's ground (MD-321). The two container fixes (‹ skips pieces pinned by an open page; See through fades the same item's laid piece) are in scope. Conflicts resolved as you named them (newer wins). Open the §20 HTML sheets beside your prints before the reviewer.
