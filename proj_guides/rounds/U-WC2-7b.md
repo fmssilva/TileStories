@@ -1,6 +1,6 @@
 # U-WC2-7b · world-container · the skin option sheet made decision-ready (staged like the mockups, options that differ), frame A matching its mockup, two inherited reds
 Size: M
-Stage: plan
+Stage: build
 Base: 7bf81182f
 Paths: TileStories/Assets/Framework/Wall/*; TileStories/Assets/Framework/Services/Runtime/*; TileStories/Assets/Framework/Services/Dev/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/PoiEditor/Tests/*; TileStories/Assets/Framework/TestKit/*; proj_guides/domains/world-container/*; proj_guides/domains/app-tab/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; tools/kit_lint.baseline; tools/token_lint.baseline; tools/sheet.py; tools/tests/*; TestEvidence/rounds/U-WC2-7b/*
 Model: Opus, medium
@@ -29,3 +29,6 @@ Look: `domains/world-container/_world-container.md` §19 R11, §20–§20i; fram
 | 6 | data | n/a: staging and look only | n/a: no data | — | open |
 | 7 | settings | n/a: no new setting (Reduced motion proved in U-WC2-7) | n/a: unchanged | — | open |
 | 8 | navigation | n/a: no page or state change | n/a: unchanged | — | open |
+
+## Go
+Plan accepted (TestEvidence/rounds/U-WC2-7b/plan.md). Q1 A (LivingRoom, the real item page in the world). Q2 A2: round the picture itself (mesh or a rounded mask at PieceFrameView/PictureQuadContent), not painted corners — overlapping photos must read with true rounded corners. Q3 yes, on a piece (check the token first). Q4 yes, defaults unchanged. Q5 that reading. Red 1: test bound follows the decided 2-chevron run; Red 2: ▶ row. Look at every skin_<part>.jpg beside its mockup at full size before the reviewer.
