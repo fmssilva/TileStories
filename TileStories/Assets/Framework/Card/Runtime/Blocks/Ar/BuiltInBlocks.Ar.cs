@@ -1,28 +1,25 @@
+// The ar family of BuiltInBlocks: the card's ties to the wall.
+// show_on_wall (_3.1 Tier 3, step 8B) lowers the card so the point's marker shows; place_in_ar (Tier 5, step 10B) lays the block's 3D model
+// in the world through the container (ArPlacementService: one model at a time, floating free by the point, Offset From Wall its world depth).
 using TileStories.Data;
 using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The ar family: what ties the card to the wall in front of the visitor (_3.1 Tier 3, step 8B). Part of BuiltInBlocks
-    // (BuiltInBlocks.cs registers every kind, in catalog order): each kind's key, variant and field constants first, then the
-    // definitions. place_in_ar (Tier 5, step 10B) places a 3D model at the point.
     public static partial class BuiltInBlocks
     {
         public const string ShowOnWallKind = "show_on_wall";
         public const string ShowOnWallButton = "button";
         public const string ShowOnWallWithNeighbours = "with_neighbours";
 
-        // How many neighbours the with_neighbours look names
         public const int ShowOnWallNeighbourCount = 3;
 
-        // Tier 3: one button that lowers the card so the point's marker shows on the wall
         public static readonly BlockKindDefinition ShowOnWall = new()
         {
             Key = ShowOnWallKind,
             IconKey = CardIconKeys.ShowOnWall,
             Family = BuiltInFamilies.Ar,
             Format = CardOptions.FormatModel,
-            // - the button lowers the card to the wall's camera view: nothing to see without the camera
             Needs = new[] { CardOptions.NeedCamera },
             LabelKey = CardStrings.Keys.KindShowOnWall,
             DisplayName = "Show On Wall",
@@ -49,15 +46,12 @@ namespace TileStories.Card
         public const string PlaceInArLabelField = "button_label";
         public const string PlaceInArKeepOnSwitchField = "keep_on_switch";
 
-        // Tier 5 (_3.1 step 10B): one button that places the block's 3D model in the world at this point of the wall (ArPlacementService,
-        // ONE model at a time) and lowers the card to its peek so the visitor sees it; while it stands, the same button takes it away
         public static readonly BlockKindDefinition PlaceInAr = new()
         {
             Key = PlaceInArKind,
             IconKey = CardIconKeys.Cube,
             Family = BuiltInFamilies.Ar,
             Format = CardOptions.FormatModel,
-            // - the model stands in the room through the camera
             Needs = new[] { CardOptions.NeedCamera },
             LabelKey = CardStrings.Keys.KindPlaceInAr,
             DisplayName = "Place In AR",
@@ -84,14 +78,14 @@ namespace TileStories.Card
                     Options = new[] { ArPlacementRule.AnchorPoiOnWall },
                     OptionLabels = new[] { "Point On Wall" },
                     ChoiceDefault = ArPlacementRule.AnchorPoiOnWall,
-                    Help = "Where the model stands. Point On Wall: at this point's position on the wall, pushed out towards the visitor by " +
-                           "Offset From Wall and facing them. Surface (a floor or table the phone's camera finds) is not available yet.",
+                    Help = "Where the model appears. Point On Wall: it floats in front of this point's part of the wall, on its ring, Offset From Wall " +
+                           "out and turned to the visitor, who can move, turn and resize it freely. Surface (a floor or table the phone's camera finds) is not available yet.",
                 },
                 new BlockFieldDefinition
                 {
                     Key = PlaceInArOffsetField, Type = BlockFieldType.Number, Label = "Offset From Wall (cm)",
                     NumberMin = 0f, NumberMax = 200f, NumberDefault = 10f,
-                    Help = "How far in front of the wall the model's centre stands, in centimetres (Point On Wall). 0 puts its centre on the wall.",
+                    Help = "How far in front of the wall the model floats, in centimetres (Point On Wall), from the wall to its back. 0 puts its back against the wall.",
                 },
                 new BlockFieldDefinition
                 {

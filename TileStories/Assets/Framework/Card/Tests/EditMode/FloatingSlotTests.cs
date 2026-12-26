@@ -1,3 +1,6 @@
+// The card's floating slot and the placed-model chip on a real sheet.
+// The Lamp's real card and shipped words; the chip over the owner's door (StandingPlacement: the real owner lays through the world, PoiCardPlaceInArSceneTests).
+// The layer's place, the Floating Button the wall picks, the dial's and radial's items through the overlay owner, every chip state; real fingers are PoiCardFloatingSceneTests'.
 using System;
 using System.IO;
 using System.Linq;
@@ -14,30 +17,45 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // FloatingSlotTests's shared ground: its set-up and helpers, so its own tests and its old-navigation ones stand on one fixture
     public abstract class FloatingSlotFixture
     {
         protected const string Lamp = "lamp";
 
         protected const string LampMilitary = "lamp_military";
 
-        protected ManualArWall _wall;
+        protected StandingPlacement _placement;
 
-        protected ScopedMediaSource _media;
+        protected sealed class StandingPlacement : ICardArPlacement
+        {
+            private ArPlacementRequest _standing;
+            public bool CanPlace => true;
+            public bool IsPlaced(string poiId, string blockKey) => _standing != null && _standing.Poi.id == poiId && _standing.BlockKey == blockKey;
+            public POIData PlacedPoi => _standing?.Poi;
+            public event Action Changed;
 
-        protected ArPlacementService _placement;
+            public bool Place(ArPlacementRequest request)
+            {
+                _standing = request;
+                Changed?.Invoke();
+                return true;
+            }
 
-        // - the Navigation Bar at the framework default (off): these tests measure the elements, never the wall's own bar (40-testing)
+            public void Remove()
+            {
+                if (_standing == null) return;
+                _standing = null;
+                Changed?.Invoke();
+            }
+        }
+
         protected static WallConfigData Shipped()
         {
             var config = TestWall.Load();
             config.card_settings.navigation.bar = new CardNavBarSettings();
-            // - ...and the placed model's chip at its framework default (the wall may turn it off)
             config.card_settings.navigation.placed_model_control = CardOptions.PlacedModelChip;
             return config;
         }
 
-        // The shipped wall with `floating` as its Floating Button, no Top Bar, the blocks Grouped By Family (8 sections on The Lamp)
         protected static WallConfigData With(string floating, string menu = CardOptions.NavNone, int barSlots = 5)
         {
             var wall = Shipped();
@@ -60,7 +78,6 @@ namespace TileStories.Editor.Tests
             sheet.Show(stack.Entries, context, SheetStopRule.Stop.Full, wall.card_settings.container.half_max_ratio);
         }
 
-        // The Lamp's own place_in_ar block (block_62: the framework arch, every other field its default) asks the owner to place it
         protected bool PlaceTheLampsArch(WallConfigData wall)
         {
             var lamp = wall.pois.Single(p => p.id == Lamp);
@@ -84,30 +101,14 @@ namespace TileStories.Editor.Tests
         [SetUp]
         public void TheRealOwner()
         {
-            _wall = new ManualArWall { Viewer = new Vector3(0f, 0f, -2f), MarkerDiameter = 0.1f };
-            _media = new ScopedMediaSource(new ResourcesMediaSource("") { FrameworkDefaults = CardMediaLibraryLookup.Framework });
-            _placement = new ArPlacementService(_wall, () => _media);
+            _placement = new StandingPlacement();
         }
 
-        [TearDown]
-        public void LetItGo()
-        {
-            _placement.Dispose();
-            _wall.Dispose();
-        }
     }
 
-    // The card's floating slot (FloatingSlot, _3.2 step 9, sections 4.2 and 5.4) on a REAL sheet with The Lamp's real card and the shipped
-    // words, and the placed-model chip over the REAL AR placement owner (ArPlacementService over a ManualArWall, placing the real framework
-    // arch through The Lamp's own block_62). Tier 0 of the structure: the layer's place (over the sheet, under the menu layer and the full
-    // view), the Floating Button the wall picks, the dial's and the radial's items through the card's one overlay owner (Back and a tap outside
-    // close them first), More on the radial, and every state of the chip -- placed or not, this card or another, the control off, released when
-    // the card closes. Real layout, real fingers and the visible rect are PoiCardFloatingSceneTests'.
     [Category("Card")]
     public class FloatingSlotTests : FloatingSlotFixture
     {
-        // Section 4.2: the floating layer is the card layer's child over the sheet, BELOW the menu layer (an open drawer covers it) and the full
-        // view -- paint order is child order
         [Test]
         public void TheFloatingLayer_SitsOverTheSheet_UnderTheMenuLayerAndTheFullView_AndIsHiddenWithNoCard()
         {
@@ -125,9 +126,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(PickingMode.Ignore, sheet.Floating.Root.pickingMode, "the row never takes a finger itself: a tap beside it reaches the camera");
         }
 
-        // The chip draws the ONE owner: nothing standing hides it; the card that placed the model says so and offers Remove (which takes it
-        // away); another point's card names the point and offers no Remove (a tap on it would open the placing card); Placed Model Control =
-        // None hides it; in Portuguese with its accents; and a closed card lets the owner go
         [Test]
         public void TheChip_DrawsTheOneOwner_ThisCardOffersRemove_AnotherNamesThePoint_NoneHidesIt_AndAClosedCardLetsGo()
         {
@@ -147,8 +145,8 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(sheet.Floating.IsShown, "the chip alone shows the slot");
 
             chip.Remove();
-            Assert.IsNull(_placement.Placed, "Remove takes the model away through the owner");
-            Assert.AreEqual(0, _wall.Root.childCount, "nothing left in the world");
+            Assert.IsNull(_placement.PlacedPoi, "Remove takes the model away through the owner");
+            Assert.IsNull(_placement.PlacedPoi, "nothing stands");
             Assert.AreEqual(PlacedModelChipRule.State.Hidden, chip.State, "and the chip goes");
             Assert.IsFalse(sheet.Floating.IsShown);
 
@@ -159,7 +157,7 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(DisplayStyle.None, chip.RemoveButton.style.display.value, "and offers NO Remove: only the first card does");
             Assert.AreEqual(PickingMode.Position, chip.Words.pickingMode, "its words lead to the card that placed it");
             chip.Remove();
-            Assert.IsNotNull(_placement.Placed, "Remove does nothing from another card");
+            Assert.IsNotNull(_placement.PlacedPoi, "Remove does nothing from another card");
 
             ShowCard(sheet, wall, LampMilitary, "pt");
             StringAssert.Contains("à parede", chip.Text.text, "Portuguese keeps its accents");

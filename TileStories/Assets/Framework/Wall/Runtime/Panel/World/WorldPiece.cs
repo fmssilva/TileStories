@@ -24,10 +24,21 @@ namespace TileStories.Wall
 
         public const float DefaultWidthM = (float)(ArrangeShares.DefaultCm / 100.0);
 
+        public GameObject Model;
+        public ModelSize Size3D;
+        public float MarkerM;
+        public Action Release;
+        public Func<(GameObject Model, Action Release)> Load;
+
         public static WorldItem Of(MediaRecord record, Texture picture) => record == null ? null : new WorldItem
         {
             Id = record.id ?? "", Picture = picture, World = record.world ?? new MediaWorld(), Kind = record.kind == MediaRecordKinds.Model ? MediaKind.Model : MediaKind.Image,
+            Size3D = ModelSize.Largest(record.model?.size_m ?? 0f),
         };
+
+        public bool IsModel => Kind == MediaKind.Model && Box.HasValue && (Model != null || Load != null);
+
+        public float ModelScale => Box is Bounds b ? Object3DRule.Scale(Size3D, b, MarkerM) : 1f;
 
         public float WidthM => WorldMediaRule.WidthM(World);
 
@@ -41,7 +52,7 @@ namespace TileStories.Wall
 
         public Bounds? Shape => Kind == MediaKind.Model ? Box : null;
 
-        public Vector2 SizeM => Fit is WorldMatch m ? WorldMatchRule.SizeM(m, Aspect, Shape) : new(WidthM, (float)(WidthM * Aspect));
+        public Vector2 SizeM => Fit is WorldMatch m ? WorldMatchRule.SizeM(m, Aspect, Shape) : IsModel ? Object3DRule.Face(Box.Value, ModelScale) : new(WidthM, (float)(WidthM * Aspect));
 
         public Vector3[] CornersOf(WorldMatch m) => WorldMatchRule.Corners(m, Aspect, Shape);
 
@@ -57,7 +68,7 @@ namespace TileStories.Wall
         public static Func<bool> ScreenReader = () => AssistiveSupport.isScreenReaderEnabled;
         public const string HoldToken = "--ts-duration-bar-hold";
 
-        private PictureQuadContent _body;
+        private IPieceBody _body;
         private PlacingAidsView _view;
         private WorldLayer _layer;
         private Func<Vector3[]> _spot;
@@ -148,13 +159,19 @@ namespace TileStories.Wall
         {
             get
             {
-                if (_layer == null) return HandlingLimits.Default;
-                if (_limitsFrame != Time.frameCount) (_limits, _limitsFrame) = (WorldClassResolver.HandlingOf(_layer.World, _layer.App), Time.frameCount);
-                return _limits;
+                var l = HandlingLimits.Default;
+                if (_layer != null)
+                {
+                    if (_limitsFrame != Time.frameCount) (_limits, _limitsFrame) = (WorldClassResolver.HandlingOf(_layer.World, _layer.App), Time.frameCount);
+                    l = _limits;
+                }
+                return Model != null ? l.ForModel : l;
             }
         }
         public PlacingAidsView View => _view;
-        public PictureQuadContent Body => _body;
+        public PictureQuadContent Body => _body as PictureQuadContent;
+        public Object3DContent Model => _body as Object3DContent;
+        public IPieceBody Shape => _body;
         public Vector3[] Spot => _spot?.Invoke();
         public int Snaps { get; private set; }
         public SnapParty Party { get; private set; } = SnapParty.None;
@@ -190,7 +207,8 @@ namespace TileStories.Wall
             int seenLayer = go.transform.parent.gameObject.layer;
             foreach (var m in layer.Session.SpawnedMarkers)
                 if (m != null) { seenLayer = m.gameObject.layer; break; }
-            piece._body = new PictureQuadContent(go.transform, seenLayer, item.Picture, item.SizeM);
+            if (item.IsModel && item.Model == null) (item.Model, item.Release) = item.Load();
+            piece._body = item.IsModel && item.Model != null ? new Object3DContent(go.transform, seenLayer, item, item.SizeM) : new PictureQuadContent(go.transform, seenLayer, item.Picture, item.SizeM);
             piece._view = new PlacingAidsView(WorldLayers.Root(layer, WorldLayerId.WorldScreen), go.transform.parent, seenLayer);
             piece._view.Commands.Fold(true);
             piece._view.Commands.Unfolded += piece.OpenBar;
@@ -300,7 +318,7 @@ namespace TileStories.Wall
             _alphaTo = 1f;
             if (!_glass.HasValue) return false;
             _glass = null;
-            _centre = _body.Body.transform.position;
+            _centre = Model != null ? Model.FaceAt : _body.Body.transform.position;
             return true;
         }
 
@@ -494,10 +512,12 @@ namespace TileStories.Wall
                 Resize();
             }
 
+            Stand3D(cam, wall);
             _body.Place(Seat(wall) - wall.forward * LiftM, Rotation(wall, Flying ? (float)(WorldFlyRule.TiltDeg * _frame.Tilt) : 0f), wall);
             Dress(cam, wall);
             _quad ??= new Vector2[4];
             QuadInto(cam, CornersNow(wall), _quad);
+            if (Model != null) SeenOf3D(cam, _quad);
             SeenRect = BoundsOf(_quad);
             DrawTrail();
             PlaceBar(frame, area);
@@ -562,7 +582,50 @@ namespace TileStories.Wall
             Resize();
         }
 
-        private void Resize() => _body.Size(Item.SizeM * (_scale * _grow * _pop * _pose.Scale));
+        private void Resize() => _body.Size(Item.SizeM * (_scale * _grow * _pop * _pose.Scale * _class3D));
+
+        private float _class3D = 1f, _yaw;
+        private double _spinS;
+
+        private void Stand3D(Camera cam, Transform wall)
+        {
+            var model = Model;
+            if (model == null) return;
+            bool pinned = IsSnapped && !Carried && !Away && !Flying && !_settle && _pose.IsAuto && Item.Fit.HasValue;
+            model.Pin = pinned ? (wall, Item.Fit.Value) : null;
+            float cls = Class3D(cam, wall, pinned);
+            if (Mathf.Abs(cls - _class3D) > 0.01f) { _class3D = cls; Resize(); }
+            bool floats = Verb == WorldVerb.Float;
+            if (!floats || Handled || Carried) { model.Yaw = _yaw; return; }
+            var cls3 = WorldClassResolver.Of(WorldClasses.Object3D, null, _layer.World, _layer.App);
+            var eye = Quaternion.Inverse(Rotation(wall)) * (cam.transform.position - Seat(wall));
+            float view = Object3DRule.ViewYaw(eye, cls3?.TurnCap ?? 0);
+            bool spins = Object3DRule.Spins(floats, Handled, UiMotion.Plays(_controls.Host, MotionRule.AmbientLoop) && !Flying);
+            if (spins) _spinS += Time.unscaledDeltaTime;
+            _yaw = view + Object3DRule.SpinDeg(_spinS, KitTheme.Number(Object3DRule.LapToken));
+            model.Yaw = _yaw;
+        }
+
+        private float Class3D(Camera cam, Transform wall, bool pinned = false)
+        {
+            if (Model == null || pinned || Item.Box is not Bounds box || cam == null) return 1f;
+            var f = ScreenFrame.Of(cam);
+            double longPt = Mathf.Max(box.size.x, box.size.y) * Item.ModelScale * PtPerM(cam, wall);
+            return (float)Object3DRule.ClassScale(longPt, Math.Min(f.W, f.H), WorldClassResolver.Of(WorldClasses.Object3D, null, _layer.World, _layer.App));
+        }
+
+        private void SeenOf3D(Camera cam, Vector2[] quad)
+        {
+            var c = Model.Corners8();
+            float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
+            foreach (var w in c)
+            {
+                var p = Seen(cam, w);
+                x0 = Mathf.Min(x0, (float)p.X); x1 = Mathf.Max(x1, (float)p.X);
+                y0 = Mathf.Min(y0, (float)p.Y); y1 = Mathf.Max(y1, (float)p.Y);
+            }
+            (quad[0], quad[1], quad[2], quad[3]) = (new Vector2(x0, y0), new Vector2(x1, y0), new Vector2(x1, y1), new Vector2(x0, y1));
+        }
 
         private Quaternion Rotation(Transform wall, float flyTiltDeg = 0f) => wall.rotation * Item.Turn * _pose.Turn * Quaternion.AngleAxis(flyTiltDeg, Vector3.forward);
 
@@ -664,14 +727,14 @@ namespace TileStories.Wall
             _arrange0 = _arrangeM;
             if (_slot is not ArrangeSlot slot)
             {
-                _arrange1 = _arrangeM;
+                _arrange1 = Item.World.depth >= 0f || Model != null ? WorldDepth.FloatM(0, WorldDepth.FrontOf(Item.World.depth)) : _arrangeM;
                 RestRect = null;
                 return _centre;
             }
-            _arrange1 = WorldDepth.FloatM(slot.DepthCm);
+            _arrange1 = WorldDepth.FloatM(slot.DepthCm, WorldDepth.FrontOf(Item.World.depth));
             var r = slot.Rect;
             var target = Under(cam, new Vector2((float)(r.L + r.W / 2), (float)(r.T + r.H / 2)), Depth + _arrange1);
-            float seen = Bounds(cam, CornersAt(wall, target - wall.forward * (Depth + _arrange1), Item.SizeM * (_scale * _pose.Scale))).height;
+            float seen = Bounds(cam, CornersAt(wall, target - wall.forward * (Depth + _arrange1), Item.SizeM * (_scale * _pose.Scale * Class3D(cam, wall)))).height;
             _rest = seen > 1f ? (float)(r.H / seen) : (float)slot.Scale;
             RestRect = WithBar(new Rect((float)r.L, (float)r.T, (float)r.W, (float)r.H));
             return target;
@@ -683,7 +746,7 @@ namespace TileStories.Wall
         {
             var wall = Wall;
             var at = Under(cam, new Vector2((float)pt.X, (float)pt.Y), Depth) - wall.forward * Depth;
-            var size = Bounds(cam, CornersAt(wall, at, Item.SizeM * (_scale * _pose.Scale))).size;
+            var size = Bounds(cam, CornersAt(wall, at, Item.SizeM * (_scale * _pose.Scale * Class3D(cam, wall)))).size;
             return new ArrangePiece(Item.Id + "#" + Order, size.x, size.y);
         }
 
@@ -1050,7 +1113,9 @@ namespace TileStories.Wall
             var seat = _layer.StackOf(this);
             _body.Stack(seat.Id, seat.Cm, seat.Rank);
             _body.Cut(wall, cam.transform.position, look);
-            _body.Shade(wall, _centre, wall.rotation * Quaternion.AngleAxis(_pose.Twist, Vector3.forward), Returning || Flying ? 0f : SeatDepth, look.Shadow);
+            float depth = Returning || Flying ? 0f : SeatDepth;
+            if (Model != null && Verb == WorldVerb.Float && !Returning && !Flying) depth = Mathf.Max(depth, WorldDepth.FrontOf(Item.World.depth) / 100f);
+            _body.Shade(wall, _centre, wall.rotation * Quaternion.AngleAxis(_pose.Twist, Vector3.forward), depth, look.Shadow);
             bool motion = UiMotion.Plays(_controls.Host, MotionRule.Cue);
             _body.Frame(new PieceFrameAsk(Item != null && Item.Framed, _layer.Active == this, ptPerM, now, PieceFrameRule.Phase(Order), !UiMotion.Plays(_controls.Host, MotionRule.AmbientLoop)));
             _gizmo.Show(cam, wall, Seat(wall), _body.SizeM, Handling.Can(PieceHandle.Depth), KitTheme.Number(GizmoAlphaToken), now, motion);

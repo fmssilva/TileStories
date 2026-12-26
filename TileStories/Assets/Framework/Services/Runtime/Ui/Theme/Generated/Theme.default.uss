@@ -155,6 +155,8 @@
     --ts-icon-button-main: var(--ts-icon-button-m);
     --ts-size-chip: 14px;
     --ts-size-eyebrow: 13px;
+    /* U-MD-3D-WORLD: a caption on a piece in the world (md-13): smaller than the page's, the piece is smaller than the screen */
+    --ts-size-caption-world: 12px;
     --ts-size-title-large: 32px;
     --ts-outline-width: 0px;
     --ts-size-display-xl: 64px;
@@ -926,6 +928,14 @@
     --ts-demo-hand-edge-share: 1.3;
     /* U-CL K9b (AT-198): was ShowFrameRule's CornerShare */
     --ts-cmp-show-frame-corner-share: 0.28;
+    /* U-MD-3D-WORLD: a floating model's ring, its half width as a share of the model's widest side (md-27) */
+    --ts-cmp-model-ring-share: 0.6;
+    /* U-MD-3D-WORLD: the ring's height over its width, an ellipse at the model's foot (md-27) */
+    --ts-cmp-model-ring-squash: 0.3;
+    /* U-MD-3D-WORLD: the ring's dashed line, as a share of its half width */
+    --ts-cmp-model-ring-line: 0.025;
+    /* U-MD-3D-WORLD: the ring's soft shadow, the piece shadow's alpha times this (it must read on a light wall, md-27) */
+    --ts-cmp-model-ring-shade: 2.5;
     /* U-KIT-HELPERS-4 (H13): the corners fly in from this scale */
     --ts-cmp-show-frame-fly-from: 1.3;
     /* U-KIT-HELPERS-4 (H13): the corners' breath, its low alpha */
@@ -1250,6 +1260,9 @@
     --ts-duration-piece-frame-lap-chosen: 6s;
     /* U-WC2-7: Azu's comet trail fades out this long after he lands */
     --ts-duration-trail-fade: 0.25s;
+    /* U-MD-3D-WORLD: one slow turn of a 3D model (a floating model in the world, a gallery tile's turntable), about 12 degrees
+       a second */
+    --ts-duration-model-lap: 30s;
     /* U-WC2-8a: the bar's fold to its tab */
     --ts-duration-bar-fold: 0.3s;
     --ts-duration-slower: 0.5s;
@@ -1846,6 +1859,7 @@
     --ts-icon-button-main: var(--ts-icon-button-m);
     --ts-size-chip: 14px;
     --ts-size-eyebrow: 13px;
+    --ts-size-caption-world: 12px;
     --ts-size-title-large: 32px;
     --ts-outline-width: 0px;
     --ts-size-display-xl: 64px;
@@ -2270,6 +2284,10 @@
     --ts-demo-hand-ripple-edge-share: 0.6;
     --ts-demo-hand-edge-share: 1.3;
     --ts-cmp-show-frame-corner-share: 0.28;
+    --ts-cmp-model-ring-share: 0.6;
+    --ts-cmp-model-ring-squash: 0.3;
+    --ts-cmp-model-ring-line: 0.025;
+    --ts-cmp-model-ring-shade: 2.5;
     --ts-cmp-show-frame-fly-from: 1.3;
     --ts-cmp-show-frame-breath-low: 0.55;
     --ts-cmp-show-frame-glow: 0.14;
@@ -2431,6 +2449,7 @@
     --ts-duration-piece-frame-lap: 12s;
     --ts-duration-piece-frame-lap-chosen: 6s;
     --ts-duration-trail-fade: 0.25s;
+    --ts-duration-model-lap: 30s;
     --ts-duration-bar-fold: 0.3s;
     --ts-duration-slower: 0.5s;
     --ts-duration-fade: 0.2s;
@@ -4282,6 +4301,7 @@
     --ts-size-panel-title: 23.4px;
     --ts-size-chip: 13px;
     --ts-size-eyebrow: 13px;
+    --ts-size-caption-world: 13px;
     --ts-size-title-large: 28.8px;
     --ts-size-display-xl: 57.6px;
     --ts-size-stat: 30.6px;
@@ -4329,6 +4349,7 @@
     --ts-size-panel-title: 29.3px;
     --ts-size-chip: 15.1px;
     --ts-size-eyebrow: 14px;
+    --ts-size-caption-world: 13px;
     --ts-size-title-large: 36px;
     --ts-size-display-xl: 72px;
     --ts-size-stat: 38.3px;
@@ -4376,6 +4397,7 @@
     --ts-size-panel-title: 29.3px;
     --ts-size-chip: 15.1px;
     --ts-size-eyebrow: 14px;
+    --ts-size-caption-world: 13px;
     --ts-size-title-large: 36px;
     --ts-size-display-xl: 72px;
     --ts-size-stat: 38.3px;
@@ -4427,6 +4449,7 @@
     --ts-size-panel-title: 32.5px;
     --ts-size-chip: 16.8px;
     --ts-size-eyebrow: 15.6px;
+    --ts-size-caption-world: 14.4px;
     --ts-size-title-large: 40px;
     --ts-size-display-xl: 80px;
     --ts-size-stat: 42.5px;
@@ -4474,6 +4497,7 @@
     --ts-size-panel-title: 32.5px;
     --ts-size-chip: 16.8px;
     --ts-size-eyebrow: 15.6px;
+    --ts-size-caption-world: 14.4px;
     --ts-size-title-large: 40px;
     --ts-size-display-xl: 80px;
     --ts-size-stat: 42.5px;
@@ -4522,6 +4546,7 @@
     --ts-size-panel-title: 31.2px;
     --ts-size-chip: 16.8px;
     --ts-size-eyebrow: 15.6px;
+    --ts-size-caption-world: 14.4px;
     --ts-size-title-large: 38.4px;
     --ts-size-display-xl: 76.8px;
     --ts-size-stat: 40.8px;
@@ -4569,6 +4594,7 @@
     --ts-size-panel-title: 39px;
     --ts-size-chip: 20.2px;
     --ts-size-eyebrow: 18.7px;
+    --ts-size-caption-world: 17.3px;
     --ts-size-title-large: 48px;
     --ts-size-display-xl: 96px;
     --ts-size-stat: 51px;
@@ -4616,6 +4642,7 @@
     --ts-size-panel-title: 39px;
     --ts-size-chip: 20.2px;
     --ts-size-eyebrow: 18.7px;
+    --ts-size-caption-world: 17.3px;
     --ts-size-title-large: 48px;
     --ts-size-display-xl: 96px;
     --ts-size-stat: 51px;
@@ -4664,6 +4691,7 @@
     --ts-size-panel-title: 35.4px;
     --ts-size-chip: 19px;
     --ts-size-eyebrow: 17.7px;
+    --ts-size-caption-world: 16.3px;
     --ts-size-title-large: 43.5px;
     --ts-size-display-xl: 87px;
     --ts-size-stat: 46.2px;
@@ -4711,6 +4739,7 @@
     --ts-size-panel-title: 44.2px;
     --ts-size-chip: 22.8px;
     --ts-size-eyebrow: 21.2px;
+    --ts-size-caption-world: 19.6px;
     --ts-size-title-large: 54.4px;
     --ts-size-display-xl: 108.8px;
     --ts-size-stat: 57.8px;
@@ -4758,6 +4787,7 @@
     --ts-size-panel-title: 44.2px;
     --ts-size-chip: 22.8px;
     --ts-size-eyebrow: 21.2px;
+    --ts-size-caption-world: 19.6px;
     --ts-size-title-large: 54.4px;
     --ts-size-display-xl: 108.8px;
     --ts-size-stat: 57.8px;

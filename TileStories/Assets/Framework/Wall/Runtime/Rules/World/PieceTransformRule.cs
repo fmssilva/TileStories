@@ -1,5 +1,5 @@
 // Handling a laid piece: turn, size, depth, the move arrows, limits, magnets.
-// §19 R2: twist in the wall's plane, tilt like a ball by the fingers' travel (Roll: degrees per finger cm at any distance, U-WC2-8QA), size 0.25-4x never under the touch target (Untilted); magnets near the automatic pose; one axis per two-finger gesture, locked on the fingers (Split); tilt coasts; a re-snap after the first needs every magnet, the place's too (Resnaps). §19 R3: an arrow moves one axis (Along: the finger's ray on the axis; z along its screen line, the mockup's diagonal when seen head-on), depth -0.5..2 m never nearer the camera than near_m, the face cut at the wall plane (Clip: front, ghost), the back seen from between, the shadow grows with depth (ShadowGrowPerM, --ts-cmp-piece-shadow-grow).
+// §19 R2: twist in the wall's plane, tilt like a ball by the fingers' travel (Roll: degrees per finger cm at any distance, U-WC2-8QA), size 0.25-4x never under the touch target (Untilted); magnets near the automatic pose; one axis per two-finger gesture, locked on the fingers (Split); tilt coasts; a re-snap after the first needs every magnet, the place's too (Resnaps). §19 R3: an arrow moves one axis (Along: the finger's ray on the axis; z along its screen line, the mockup's diagonal when seen head-on), depth -0.5..2 m never nearer the camera than near_m, the face cut at the wall plane (Clip: front, ghost), the back seen from between, the shadow grows with depth (ShadowGrowPerM, --ts-cmp-piece-shadow-grow). A 3D model turns free and never goes behind the wall (ForModel, U-MD-3D-WORLD).
 // Pure: WorldPiece keeps the pose, PieceGestures feeds the fingers, 1.2.8 › Handling writes the limits (WorldClassResolver.HandlingOf).
 using System;
 using System.Collections.Generic;
@@ -41,6 +41,8 @@ namespace TileStories.Wall
             (MagnetCm, MagnetTwist, MagnetTilt, MagnetScale, HideS) = (magnetCm, magnetTwist, magnetTilt, magnetScale, hideS);
             (DepthMin, DepthMax, NearM, GizmoHideS) = (Math.Min(0, depthMin), Math.Max(0, depthMax), Math.Max(0, nearM), gizmoHideS);
         }
+
+        public HandlingLimits ForModel => new(SizeMin, SizeMax, DegPerCm, InertiaS, double.PositiveInfinity, MagnetCm, MagnetTwist, MagnetTilt, MagnetScale, HideS, 0, DepthMax, NearM, GizmoHideS);
 
         public static HandlingLimits Default => new(SizeMinDefault, SizeMaxDefault, DegPerCmDefault, InertiaDefault, TiltMaxDefault, MagnetCmDefault, MagnetTwistDefault, MagnetTiltDefault, MagnetScaleDefault, HideDefault);
     }

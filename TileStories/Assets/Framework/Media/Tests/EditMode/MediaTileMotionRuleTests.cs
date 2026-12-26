@@ -1,3 +1,6 @@
+// MediaTileMotionRule: loops, the ring demo and the gallery's slow turn.
+// MD-676: the ring's path as built, the 3D sweep and the 360 pan with the subject following the drag; the gallery: a video or animation loops, a 3D or 360 turns.
+// The turn: one lap in --ts-duration-model-lap (30 s, the same token as a floating model in the world, U-MD-3D-WORLD).
 using NUnit.Framework;
 using UnityEngine;
 using TileStories.Data;
@@ -6,7 +9,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // MediaTileMotionRule (MD-156, 676): what moves in a Best of tile, the ring's path and fade, the subject's whole sweep.
     [Category("Media")]
     public class MediaTileMotionRuleTests
     {
@@ -55,9 +57,6 @@ namespace TileStories.Editor.Tests
             Assert.Less(pan.Position.x, MediaTileMotionRule.RingAt(MediaRecordKinds.Panorama, Tile, 0f).Position.x, "the 360's ring goes left");
         }
 
-        // MD-676: the ring's path stays as built; the 3D sweeps DemoSweepDegrees from 0.0 s to 3.0 s centred on its entry view (m10_b_motion:
-        // one flank, near front at 1.5 s, the other flank; the drag is sweep / sensitivity long, the visitor's sensitivity unchanged); the
-        // 360 pans DemoPanDegrees and ends on its entry view, the scene following a leftward drag
         [Test]
         public void TheSubject_SweepsTheMockupsTurn_ThroughItsOwnDragMaths_TheRingPathUnchanged()
         {
@@ -81,7 +80,6 @@ namespace TileStories.Editor.Tests
                 "a leftward drag turns the view right, ending on the entry view (the door in the middle)");
         }
 
-        // The gallery (U-MD4b p1b step 5): a video or painted animation loops, a 3D or 360 turns and keeps turning, Reduce Motion = still
         [Test]
         public void InGallery_VideoLoops_ModelAndPanoramaTurn_ReduceMotionStill()
         {
@@ -103,6 +101,7 @@ namespace TileStories.Editor.Tests
             float two = MediaTileMotionRule.Turning(start, 2f).Yaw - start.Yaw;
             Assert.AreEqual(MediaTileMotionRule.TurnDegreesPerSecond, Mathf.Abs(one), 0.01f, "one second turns TurnDegreesPerSecond");
             Assert.AreEqual(2f * one, two, 0.01f, "and keeps turning");
+            Assert.AreEqual(360f / 30f, MediaTileMotionRule.TurnDegreesPerSecond, 0.01f, "one lap in --ts-duration-model-lap, 30 s");
         }
     }
 }

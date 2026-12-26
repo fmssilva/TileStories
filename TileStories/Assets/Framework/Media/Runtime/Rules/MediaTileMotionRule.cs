@@ -1,16 +1,17 @@
+// How a Best of tile moves: loop, ring demo, slow turn.
+// MD-156, 676, m10_b_motion: a video or an animation loops (1.2.9 Autoplay); a 3D or a 360 gets the ring demo once (1.2.9 Hand demo): the ring drags across the tile in DemoHandRule.Drag's ease and the subject follows through its own drag maths (TurntableRule, PanoramaViewRule); the subject's drag is longer than the ring's.
+// In the gallery a 3D or a 360 turns slowly, one lap in --ts-duration-model-lap (the same token as a floating model in the world, U-MD-3D-WORLD). Pure.
 using UnityEngine;
 using TileStories.Data;
 using TileStories.Services;
+using TileStories.Wall;
 
 namespace TileStories.Media
 {
-    // How a Best of tile moves (MD-156, 676, m10_b_motion), pure. A video or an animation loops (1.2.9 Autoplay); a 3D or a 360 gets the
-    // ring demo once (1.2.9 Hand demo): the ring drags across the tile in DemoHandRule.Drag's ease and the subject follows through its
-    // own drag maths (TurntableRule at its sensitivity, PanoramaViewRule at the stage's). The subject's drag is longer than the ring's
     public static class MediaTileMotionRule
     {
         public enum Motion { Still, Loop, Ring, Turn }
-        public const float TurnDegreesPerSecond = 12f;
+        public static float TurnDegreesPerSecond => 360f / Mathf.Max(1f, KitTheme.Number(Object3DRule.LapToken));
 
         public const float RingY = 0.6f;
         public static readonly Vector2 ModelFrom = new(0.25f, RingY), ModelTo = new(0.68f, RingY);

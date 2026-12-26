@@ -33,8 +33,8 @@ namespace TileStories.Wall
             foreach (var s in slots ?? Array.Empty<WorldSlot>())
             {
                 var record = s == null || string.IsNullOrEmpty(s.ItemId) ? null : _layer.Records?.Invoke(s.ItemId);
-                if (!WorldMediaRule.Takes(record)) continue;
-                var item = WorldItem.Of(record, s.Picture);
+                var item = _layer.ItemOf(record, s.Picture);
+                if (item == null) continue;
                 item.Owner = item.Entry = _ask.Owner ?? "";
                 item.Importance = WorldMediaRule.Importance(record);
                 var slot = s.Slot;

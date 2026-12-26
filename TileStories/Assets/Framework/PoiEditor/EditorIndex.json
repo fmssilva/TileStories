@@ -8538,7 +8538,7 @@
          "status": "decided",
          "data": "D.app.world.classes.object3d",
          "part": "ap:world",
-         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the short side, hides, line 60 cm.",
+         "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the framework's (WorldClasses). Framework: a model laid in the world (the 3D item page, See it here in 3D; 1.2.8 › 3D in the world): turns up to 30°, the model's cm, 20-60 % of the short side, hides, line 60 cm.",
          "block": "M3",
          "mark": "new (round WC-L1)"
         },
@@ -9103,7 +9103,7 @@
          "status": "decided",
          "part": "ap:world",
          "source": "GalleryWorldDemo",
-         "help": "The Media gallery on the running wall (U-MD11): with the visitor's Wall choice (media.place) the place's gallery opens in its dock over the wall and prints its items through the world container: the first at once, more as the dock's strip scrolls past its edge; a redraw keeps the printed pieces or flies them back; 3D, 360 and audio never print. A tap on a printed piece opens its item page in the world on the same piece; ‹ leaves the item, then the wall, and the pieces fly back. What stays follows Which stay. The play button steps through it on the nearest place, one a press: the card, on the wall, scrolled, a piece tapped, back, closed (Play first).",
+         "help": "The Media gallery on the running wall (U-MD11): with the visitor's Wall choice (media.place) the place's gallery opens in its dock over the wall and prints its items through the world container: the first at once, more as the dock's strip scrolls past its edge; a redraw keeps the printed pieces or flies them back; a 3D model prints too (laid by the container, 3D in the world), 360 and audio never print. A tap on a printed piece opens its item page in the world on the same piece; ‹ leaves the item, then the wall, and the pieces fly back. What stays follows Which stay. The play button steps through it on the nearest place, one a press: the card, on the wall, scrolled, a piece tapped, back, closed (Play first).",
          "block": "U-MD11",
          "mark": "new (U-MD11)"
         },
@@ -9128,6 +9128,17 @@
          "help": "The Azu on the running wall, a child of its place (U-CL-GUIDE-WORLD): the place's state says where he stands, through the world container: home at the screen's bottom left; with a place shown (w:) he walks to its frame with his comet (Playful) or looks at it from home (Premium), and stands beside it, never over it; beside the open On tap panel, beside the laid piece while it is inside; looking at the spot while a piece is placed; hidden while the wall animates; with Reduce motion he appears there. He never covers a marker, a label, a panel or a side row, and steps out of his corner when an open panel or a side row (Through time) leaves him no room. The play button steps through it on the nearest place, one a press: home, to the chosen frame, beside On tap, beside a laid piece, looks while placing, hidden while animating, crowded (Through time open over his corner), Reduce motion, back home (Play first).",
          "block": "U-CL-GUIDE-WORLD",
          "mark": "new (U-CL-GUIDE-WORLD)"
+        },
+        {
+         "id": "app.design-system.in-the-world.model3d",
+         "name": "3D in the world",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "Object3DWorldDemo",
+         "help": "A 3D model on the running wall (U-MD-3D-WORLD), laid by the world container like a picture: the 3D item page with the visitor's Wall choice (media.place) and the card's See it here in 3D. It floats in front of its place over a dashed ring with a soft shadow, turned to the visitor up to the 3D object class's cap and turning slowly (one lap in the model lap time; Reduce motion: still, no flight); with 3 point pairs (5.1 › Its place on the wall › Match 3 points) it stands on its spot and the 4th pair only measures. Its size: Real size (5.1), else the model's own metres; held off its spot, 20-60 % of the short side. No frame; its commands sit under it; a two-finger turn turns it freely. The play button steps through it on the nearest place, one a press: floating on its ring, snapped by 3 points (the 4th pair's error shown), turned 120 deg, Full, Reduce motion, closed (Play first).",
+         "block": "U-MD-3D-WORLD",
+         "mark": "new (U-MD-3D-WORLD)"
         },
         {
          "id": "app.design-system.in-the-world.full-background",
@@ -9189,7 +9200,7 @@
          "status": "decided",
          "part": "ap:world",
          "source": "WorldClasses",
-         "help": "Read only: each client (On tap, asking one panel of the container (U-CL-WALL-WORLD), the card on the wall and its line, Azu, the markers, the chosen place at Half (DC-88: no cell of its own), the labels, Time's patches; the 3D object planned) with what its own cell changes, a › to its node; the other lines named with their homes.",
+         "help": "Read only: each client (On tap, asking one panel of the container (U-CL-WALL-WORLD), the card on the wall and its line, Azu, the markers, the chosen place at Half (DC-88: no cell of its own), the labels, Time's patches, the 3D object (the 3D item page and See it here in 3D, the framework's class, › 5.2 In the world)) with what its own cell changes, a › to its node; the other lines named with their homes.",
          "block": "M3",
          "mark": "moved (round WC-L1)"
         }
@@ -14503,7 +14514,7 @@
        "status": "decided",
        "data": "D.wall.world.classes.object3d",
        "part": "g:world",
-       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: a model placed on the wall (planned, with the 3D media): turns up to 30°, the model's cm, 20-60 % of the short side, hides, line 60 cm.",
+       "help": "A row of the classes table, collapsed (the class, who declares it, what this level changes): Turn (mode + cap) · Size (cm · at least · at most, the class's units; % = of the short side) · Under an open control · Line, at most (Wall panel, 3D object). Empty: the App tab's (1.2.8). Framework: a model laid in the world (the 3D item page, See it here in 3D; 1.2.8 › 3D in the world): turns up to 30°, the model's cm, 20-60 % of the short side, hides, line 60 cm.",
        "block": "M3",
        "mark": "new (round WC-L1)"
       },
@@ -19605,7 +19616,7 @@
            "status": "decided",
            "owner": "media",
            "part": "ml:all",
-           "help": "Its size in metres, so it can stand in the world at scale (a statue, a bridge, a lamp). 0: not said.",
+           "help": "Its size in metres on its largest side, so it can stand in the world at scale (a statue, a bridge, a lamp): the 3D item page and See it here in 3D lay it at this size. 0: not said (the model's own units are metres).",
            "block": "U-MD8a",
            "mark": "MD-331/332/350/356, U-MD8a",
            "data": "D.media[].model.size_m"
@@ -19957,6 +19968,17 @@
         "group": "publish.content",
         "severity": "blocks-build"
        }
+      },
+      {
+       "id": "library.media-looks.in-the-world",
+       "name": "In the world",
+       "kind": "ref",
+       "status": "decided",
+       "part": "lk:looks",
+       "help": "Reference: how a 3D model sits in the world (floating over its ring, or on its spot by 3 point pairs; no frame; its commands under it; turned to the visitor) is the world container's, shown and stepped in 1.2.8 › 3D in the world.",
+       "to": "app.design-system.in-the-world.model3d",
+       "block": "U-MD-3D-WORLD",
+       "mark": "new (U-MD-3D-WORLD)"
       },
       {
        "id": "library.media-looks.time-of-day-looks",
@@ -27372,9 +27394,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1149,
+  "rows": 1152,
   "rowsAddedFromLog": 96,
-  "decided": 1048,
+  "decided": 1051,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,

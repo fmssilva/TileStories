@@ -553,7 +553,6 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: scrollOffset= x2
 Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs: scrollOffset= x2 (hand scroll) | why: not a hand glide: Drive is TsScroll.GlideTo's drive callback (and the snap/period hold); the refill reset to top is the other: U-KIT-SKEL
 
 ## 14 world by hand · world placement outside the world container (U-KIT-GUARD2 snapshot); a reason a line
-Assets/Framework/Card/Runtime/ArPlacement/ArPlacementService.cs: transform.localPosition= x2 (world by hand) | why: finding 25: places the AR model by hand → group.Lay: U-WC2
 
 ## 15 icon by name · icons asked by drawing name outside the kit (U-ICONS-1 snapshot); a reason a line
 Assets/Framework/Card/Runtime/Audio/Screen/CardMiniFace.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass; U-ICONS-2 widened §15)
@@ -577,7 +576,6 @@ Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs: icon 
 Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs: r.sortingOrder = OnTapHost.SortingOrder x1 (world order by hand) | why: the card on the wall writes the panel's alias (study #15); goes through group.Open (W7), U-CL-CARD-WORLD
 
 ## 19 world depth by hand · offsets along the wall's normal outside WorldDepth (U-WORLD-LAYERS-0 snapshot); a line leaves with its round
-Assets/Framework/Card/Runtime/Rules/ArPlacement/ArPlacementRule.cs: normal* x1 (world depth by hand) | why: the 3D model's offset off the wall (study #16); Object3DContent, row O, U-MD-3D-WORLD
 
 ## 20 order in assets · draw orders saved in scenes and prefabs (U-WORLD-LAYERS-0 snapshot); a line leaves with its round
 

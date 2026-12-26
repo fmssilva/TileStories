@@ -1,6 +1,6 @@
 // Media's composition at boot and its two pages on the app's path.
 // The item page (MediaPageMount) and the card's gallery (MediaGalleryMount), PathPages of owner "media": the item grows from its tile,
-// a Media line handed back is MediaService.Return (paused), one left off the path closes Media; MD-677: the card's gallery has no line; its place is the visitor's media.place (U-MD11), on the wall its dock prints its tiles through its skeleton; the layer reads its records by id (See through, the printer).
+// a Media line handed back is MediaService.Return (paused), one left off the path closes Media; MD-677: the card's gallery has no line; its place is the visitor's media.place (U-MD11), on the wall its dock prints its tiles through its skeleton; the layer reads its records by id (See through, the printer) and loads a 3D record's model from the card's media (Models, U-MD-3D-WORLD).
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -28,12 +28,21 @@ namespace TileStories.AppShell
             if (session == null || router == null || pages == null) return null;
             var media = MediaService.Of(session);
             var layer = WorldLayer.Of(session);
-            if (layer != null) layer.Records = id => media?.Set?.Items.FirstOrDefault(r => r?.id == id) ?? media?.Records.FirstOrDefault(r => r?.id == id);
+            ResourcesMediaSource files = null;
+            if (layer != null)
+            {
+                layer.Records = id => media?.Set?.Items.FirstOrDefault(r => r?.id == id) ?? media?.Records.FirstOrDefault(r => r?.id == id);
+                layer.Models = () => card != null ? card.Files : files ??= new ResourcesMediaSource(session.Config?.card_settings?.media_resources_path ?? "")
+                {
+                    FrameworkDefaults = CardMediaLibraryLookup.Framework,
+                    WallDefaults = CardMediaLibraryLookup.WallFrom(session.Config?.card_settings?.default_media_library_resources_path),
+                };
+            }
             var page = new MediaPageMount(media, router, pages, card, () => WallTimeHost.Of(session)?.State?.Rule,
                 () => session.Config?.card_settings?.media_resources_path ?? "", hideUnder);
             IDisposable mounts = card == null ? page : new Both(page, new MediaGalleryMount(media, card, () => WallTimeHost.Of(session)?.State?.Rule,
                 () => WallTimeHost.Of(session)?.State, () => WallTimeHost.Of(session)?.Sweeper, () => router.View == RouterRule.Main, router));
-            return new Both(mounts, new Unlink(() => { if (layer != null) layer.Records = null; }));
+            return new Both(mounts, new Unlink(() => { if (layer != null) (layer.Records, layer.Models) = (null, null); }));
         }
 
         public const string Owner = "media";

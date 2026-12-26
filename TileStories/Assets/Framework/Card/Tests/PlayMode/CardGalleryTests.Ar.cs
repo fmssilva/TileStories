@@ -1,3 +1,6 @@
+// The ar family in the card gallery: show_on_wall and place_in_ar.
+// show_on_wall: a real tap lowers the card to its peek; its neighbours are the nearest points, a tap selects one.
+// place_in_ar (Q9 of U-MD-3D-WORLD): the button and its notes; no world here, so a tap lays nothing (the piece: PoiCardPlaceInArSceneTests).
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -15,7 +18,6 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // Phase A promises of the ar family: show_on_wall, place_in_ar.
     public partial class CardGalleryTests
     {
         [UnityTest]
@@ -34,7 +36,6 @@ namespace TileStories.Tests
             Assert.AreEqual(SheetStopRule.Stop.Peek, _harness.Sheet.Stop, "the card dropped to its peek so the wall shows");
             Assert.IsTrue(_harness.Sheet.IsOpen, "...and stays open");
 
-            // - the neighbours: the three nearest of four (the fourth is 30 m away), by their card titles
             yield return ShowBlock("show_on_wall_with_neighbours_short", v => view = (ShowOnWallBlockView)v);
             CollectionAssert.AreEqual(new[] { "near_a", "near_b", "near_c" }, view.Neighbours.Select(n => n.PoiId).ToList(), "nearest first, three at most");
             Assert.AreEqual("The chapel of Saint George with its bell tower and the old cemetery", view.Neighbours[2].Title.text);
@@ -46,12 +47,8 @@ namespace TileStories.Tests
             SelectionEventBus.ResetState();
         }
 
-        // place_in_ar (_3.1 step 10B.3, Phase A; placed state 15.2.3): the three states one block draws -- localised (the button), placed (the
-        // SAME button reads Remove from room and a line says it is placed, kept while the card rises again), not localised (disabled, and a
-        // line why) -- each through REAL taps on the gallery card, with the SAME ArPlacementService as the wall's over the harness's
-        // ManualArWall, and the real Framework model placed in the world.
         [UnityTest]
-        public IEnumerator PlaceInAr_ARealTapPlacesTheModelAndLowersTheCard_TheSameButtonRemovesIt_AndNotLocalisedTheButtonIsDisabledWithWhy()
+        public IEnumerator PlaceInAr_TheButtonFollowsTheWall_ATapWithNoWorldLaysNothing_AndNotLocalisedTheButtonIsDisabledWithWhy()
         {
             var placement = _harness.ArPlacementService;
             var wall = _harness.ArWall;
@@ -65,56 +62,12 @@ namespace TileStories.Tests
             Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(view.Button.worldBound.width, view.Button.worldBound.height), "the button is a tap target >= 44 px");
             yield return Render("Card_place_in_ar_localised");
 
-            // - a real tap: the model stands in the world where the rule says, and the card drops to its peek
             yield return ScrollAndTap(view.Button);
             yield return CardTestInput.Settle();
-            Assert.IsNotNull(placement.Placed, "a real tap placed the model");
-            Assert.AreSame(wall.Root, placement.Placed.transform.parent, "in the wall's frame");
-            Assert.AreEqual(1, wall.Root.childCount, "one model");
-            Assert.AreEqual(SheetStopRule.Stop.Peek, _harness.Sheet.Stop, "the card dropped to its peek so the model shows");
-            Assert.IsTrue(_harness.Sheet.IsOpen);
-            var poi = placement.Current.Poi;
-            Assert.IsTrue(POIPositionResolver.TryResolvePosition(poi, out var poiPosition, logErrors: false));
-            var expected = ArPlacementRule.Place(new ArPlacementRule.Input
-            {
-                PoiPosition = poiPosition, PoiRotation = WallSession.AuthoredRotationOf(poi), Viewer = null, OffsetCm = 10f,
-                ScaleMode = ArPlacementRule.ScaleRealSize, MarkerDiameter = wall.MarkerDiameter, WallScale = 1f,
-                ModelBounds = ArPlacementService.LocalBoundsOf(placement.Placed),
-            });
-            Assert.Less(Vector3.Distance(expected.LocalPosition, placement.Placed.transform.localPosition), 0.001f, "the defaults' pose: 10 cm out, real size");
-            Assert.AreEqual(1f, placement.Placed.transform.localScale.x, 0.0001f, "Real Size is the default");
+            Assert.IsNull(placement.Placed, "no world in the gallery: nothing laid");
+            Assert.IsFalse(view.IsPlaced);
+            Assert.AreEqual(SheetStopRule.Stop.Full, _harness.Sheet.Stop, "...and the card stays where it is");
 
-            // - placed: the SAME button now reads Remove from room (the card strings' words) and a line says where the model is
-            Assert.IsTrue(view.IsPlaced);
-            Assert.AreEqual("Remove from room", view.ButtonLabel.text, "placed: the button's words change");
-            Assert.AreEqual("Remove from room", view.Button.tooltip);
-            Assert.IsTrue(CardTestInput.IsShown(view.Note, view.Root), "placed: a line says so");
-            Assert.AreEqual("Placed by the wall", view.Note.text);
-            Assert.AreEqual(0f, _harness.Sheet.Stack.Scroll.scrollOffset.y, 0.5f, "the card was scrolled to its top before it lowered to the peek");
-
-            // - the card rises again: the model stays, the button still removes
-            _harness.Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
-            Assert.IsTrue(view.IsPlaced, "re-opening the card keeps the model placed");
-            Assert.IsNotNull(placement.Placed);
-            Assert.IsTrue(view.Button.enabledInHierarchy, "placed: Remove works");
-            Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(view.Button.worldBound.width, view.Button.worldBound.height), "the button is a tap target >= 44 px in its placed state too");
-            Assert.GreaterOrEqual(CardTestInput.Contrast(view.ButtonLabel.resolvedStyle.color, CardTestInput.EffectiveBackground(view.ButtonLabel)),
-                UIAccessibility.MinRatioNormalText, "the placed button's words read");
-            Assert.GreaterOrEqual(CardTestInput.Contrast(view.Note.resolvedStyle.color, CardTestInput.EffectiveBackground(view.Note)),
-                UIAccessibility.MinRatioNormalText, "the status line reads");
-            yield return Render("Card_place_in_ar_placed");
-
-            yield return ScrollAndTap(view.Button);
-            yield return CardTestInput.Settle();
-            Assert.IsNull(placement.Placed, "a real tap on the placed button took the model away");
-            Assert.AreEqual(0, wall.Root.childCount, "nothing left in the world");
-            Assert.IsFalse(view.IsPlaced, "the first state is back");
-            Assert.AreEqual("See it here in 3D", view.ButtonLabel.text, "...the button places again");
-            Assert.IsFalse(CardTestInput.IsShown(view.Note, view.Root), "...and the status line goes");
-            Assert.AreEqual(SheetStopRule.Stop.Full, _harness.Sheet.Stop, "Remove does not move the card");
-
-            // - the wall lost: disabled, a line says why, and a real tap places nothing and leaves the card where it is
             wall.IsLocalised = false;
             yield return CardTestInput.Settle();
             Assert.IsFalse(view.Button.enabledInHierarchy, "not localised: the button is disabled");
@@ -128,15 +81,12 @@ namespace TileStories.Tests
             yield return ScrollAndTap(view.Button);
             yield return CardTestInput.Settle();
             Assert.IsNull(placement.Placed, "a tap on the disabled button places nothing");
-            Assert.AreEqual(SheetStopRule.Stop.Full, _harness.Sheet.Stop, "...and the card stays where it is");
             wall.IsLocalised = true;
             yield return CardTestInput.Settle();
             Assert.IsTrue(view.Button.enabledInHierarchy, "the wall found again: the button works again");
 
-            // - the authored label and the Height scale: a real tap stands the arch 45 cm tall
             yield return ShowBlock("place_in_ar_button_long", v => view = (PlaceInArBlockView)v);
             Assert.AreEqual("Stand the tiled arch here in front of you, life size, and walk around it", view.ButtonLabel.text, "the authored Button Label wins");
-            // - a long label wraps inside the pill (the first capture showed it on one line, running off both sides)
             var card = _harness.Sheet.Root.worldBound;
             Assert.LessOrEqual(view.Button.worldBound.xMax, card.xMax + 0.5f, "the button stays inside the card");
             Assert.GreaterOrEqual(view.ButtonLabel.worldBound.xMin, view.Button.worldBound.xMin - 0.5f, "the words start inside the button");
@@ -144,21 +94,6 @@ namespace TileStories.Tests
             var oneLine = view.ButtonLabel.MeasureTextSize(view.ButtonLabel.text, 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined);
             Assert.Greater(oneLine.x, view.ButtonLabel.contentRect.width, "precondition: the words are wider than the button");
             Assert.GreaterOrEqual(view.ButtonLabel.contentRect.height, oneLine.y * 1.8f, "so they wrap onto more lines");
-            yield return ScrollAndTap(view.Button);
-            yield return CardTestInput.Settle();
-            Assert.IsNotNull(placement.Placed);
-            var renderers = placement.Placed.GetComponentsInChildren<Renderer>();
-            var box = renderers[0].bounds;
-            foreach (var r in renderers) box.Encapsulate(r.bounds);
-            Assert.AreEqual(0.45f, box.size.y, 0.005f, "Height 45 cm: the arch stands 45 cm tall in the world");
-
-            // - the card closing takes it away
-            _harness.Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
-            yield return CardTestInput.Tap(_harness.Sheet.CloseButton.panel, _harness.Sheet.CloseButton.worldBound.center);
-            yield return CardTestInput.Settle();
-            Assert.IsNull(placement.Placed, "closing the card removed the model");
-            Assert.AreEqual(0, wall.Root.childCount);
         }
     }
 }

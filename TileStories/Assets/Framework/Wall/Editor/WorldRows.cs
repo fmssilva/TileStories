@@ -1,5 +1,5 @@
 // In the world rows: 1.2.8 (App), 2.5 (this wall), each client's cell.
-// U-WC2-DEPTH: World layers (read only, WorldStackRule.Layers, its ▶ Layers: head-on, 45°, pushed back) and Classes › Marker › In front of the wall. U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at. U-WC2-8f: At once › Overlap · Overlap at most, the At once ▶ (WorldStatesDemo.AtOnce, one case a press); U-WC2-8f2: Layers apart (step_cm) · Smallest on screen · At most. U-WORLD-LAYERS-1: World layers lists the typed rows (WorldLayerId) with what hides each, the lost wall and who gives way; Classes › Wall panel › In front of the wall (WorldClassResolver.PanelCmOf, empty 10 cm). U-WC2-SELECT-1: At once › Which stay (read only, WorldKeepRule.Line) and its ▶ Who stays (WorldStatesDemo.KeepCases, one case a press). U-MD10: The item page in the world, its ▶ steps ItemPageWorldDemo. U-MD11: The gallery on the wall, its ▶ steps GalleryWorldDemo. U-CL-WALL-WORLD: On tap in the world, its ▶ steps OnTapWorldDemo. U-CL-GUIDE-WORLD: Azu in the world, its ▶ steps AzuWorldDemo.
+// U-WC2-DEPTH: World layers (read only, WorldStackRule.Layers, its ▶ Layers: head-on, 45°, pushed back) and Classes › Marker › In front of the wall. U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at. U-WC2-8f: At once › Overlap · Overlap at most, the At once ▶ (WorldStatesDemo.AtOnce, one case a press); U-WC2-8f2: Layers apart (step_cm) · Smallest on screen · At most. U-WORLD-LAYERS-1: World layers lists the typed rows (WorldLayerId) with what hides each, the lost wall and who gives way; Classes › Wall panel › In front of the wall (WorldClassResolver.PanelCmOf, empty 10 cm). U-WC2-SELECT-1: At once › Which stay (read only, WorldKeepRule.Line) and its ▶ Who stays (WorldStatesDemo.KeepCases, one case a press). U-MD10: The item page in the world, its ▶ steps ItemPageWorldDemo. U-MD11: The gallery on the wall, its ▶ steps GalleryWorldDemo. U-CL-WALL-WORLD: On tap in the world, its ▶ steps OnTapWorldDemo. U-CL-GUIDE-WORLD: Azu in the world, its ▶ steps AzuWorldDemo. U-MD-3D-WORLD: 3D in the world, its ▶ steps Object3DWorldDemo; Who uses it links the 3D object to 5.2 › In the world.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -576,8 +576,8 @@ namespace TileStories.Editor
                     }
                     if (c.Cell == null)
                     {
-                        if (c.Class == WorldClasses.Object3D) POIEditorToolWindow.DrawReadOnlyField(c.Name, cls + " · planned (with the 3D media, " + EditorIndex.Shared.NumberOf(c.Node) + ")");
-                        else if (POIEditorToolWindow.DrawLinkField(c.Name, cls + " · planned   Open " + EditorIndex.Shared.NumberOf(c.Node) + " >")) ctx.SelectNode(c.Node);
+                        string does = c.Class == WorldClasses.Object3D ? Object3DDoes : "planned";
+                        if (POIEditorToolWindow.DrawLinkField(c.Name, cls + " · " + does + "   Open " + EditorIndex.Shared.NumberOf(c.Node) + " >")) ctx.SelectNode(c.Node);
                         continue;
                     }
                     var own = WorldClassResolver.Changed(c.Class, c.Cell);
@@ -586,6 +586,8 @@ namespace TileStories.Editor
                     if (own.Count > 0) POIEditorToolWindow.DrawReadOnlyField("", "Its own: " + string.Join(", ", own), hideLabel: true);
                 }
         }
+
+        public const string Object3DDoes = "the 3D item page and See it here in 3D, the framework's class (no cell of its own)";
 
         public const string ChosenPlaceDoes = "card at Half: Show frame in view, edge glow + chevron off (under the card: bottom)";
 
@@ -602,7 +604,7 @@ namespace TileStories.Editor
                 ("The chosen place (Half card)", WorldClasses.Marker, "", null),
                 ("The labels", WorldClasses.Label, "global.labels-and-tags", null),
                 ("Time's patches", WorldClasses.Patch, "places.the-wall.the-wall-s-time", null),
-                ("A 3D object", WorldClasses.Object3D, "library.media-looks", null),
+                ("A 3D object", WorldClasses.Object3D, "library.media-looks.in-the-world", null),
             };
         }
 
@@ -910,6 +912,20 @@ namespace TileStories.Editor
             using (new EditorGUI.DisabledScope(!playing))
                 go = EditorRowDrawers.Press(row, playing ? OnTapWorldWords + " (" + OnTapWorldDemo.Steps[next] + ")" : PlayFirst);
             if (go && playing) OnTapWorldDemo.Next(UnityEngine.Object.FindFirstObjectByType<WallSession>());
+        }
+
+        public const string Model3DRow = AppPrefix + "model3d", Model3DWords = "▶ Next step of 3D in the world on the Game view";
+
+        [EditorRow(Model3DRow)]
+        private static void DrawModel3D(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            bool playing = PlayingForTest?.Invoke() ?? Application.isPlaying;
+            int next = Object3DWorldDemo.Step + 1 >= Object3DWorldDemo.Steps.Length ? 0 : Object3DWorldDemo.Step + 1;
+            bool go;
+            using (new EditorGUI.DisabledScope(!playing))
+                go = EditorRowDrawers.Press(row, playing ? Model3DWords + " (" + Object3DWorldDemo.Steps[next] + ")" : PlayFirst);
+            if (go && playing) Object3DWorldDemo.Next(UnityEngine.Object.FindFirstObjectByType<WallSession>());
+            if (Object3DWorldDemo.ErrorCm is double e) POIEditorToolWindow.DrawReadOnlyField("4th pair", N(e) + " cm off (it only measures)");
         }
 
         public const string AzuWorldRow = AppPrefix + "azu", AzuWorldWords = "▶ Next step of the Azu in the world on the Game view";

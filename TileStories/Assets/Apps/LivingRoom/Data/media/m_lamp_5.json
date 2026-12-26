@@ -1,0 +1,20 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_lamp_5",
+  "file": "default:azulejo_arch",
+  "kind": "model",
+  "model": {
+    "size_m": 0.5,
+    "entry_view": {
+      "has_view": true,
+      "pitch": 14.0,
+      "yaw": 158.0,
+      "zoom": 1.0
+    }
+  },
+  "name": "The tiled arch",
+  "world": {
+    "verb": "float"
+  }
+}

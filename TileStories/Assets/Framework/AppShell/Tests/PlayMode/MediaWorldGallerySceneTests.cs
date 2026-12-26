@@ -1,6 +1,6 @@
 // The Media gallery printed on the wall, REAL LivingRoom (U-MD11).
 // media.place Wall opens the card's gallery in its dock over the wall and its skeleton prints the tiles (one door call): the lead at once, more past the scroller's edge, a redraw keeps them;
-// 3D never; Screen prints nothing; a printed piece's tap opens its item page pinning the same piece; ‹ leaves the item, then the wall state (pieces back); Reduce motion lands at once; md-13 / md-23 carried fixes. Prints (Explicit): 4 looks.
+// 3D too (U-MD-3D-WORLD); Screen prints nothing; a printed piece's tap opens its item page pinning the same piece; ‹ leaves the item, then the wall state (pieces back); Reduce motion lands at once; md-13 / md-23 carried fixes. Prints (Explicit): 4 looks.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -52,7 +52,6 @@ namespace TileStories.Tests
 
         private static MediaRecord Copy(MediaRecord r) => JsonUtility.FromJson<MediaRecord>(JsonUtility.ToJson(r));
 
-        // The painting's own set, each picture with a world cell (the lead on its place, the rest floating), and a 3D that the world never takes
         private IEnumerator WithWorldCells()
         {
             for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
@@ -126,7 +125,7 @@ namespace TileStories.Tests
         private IEnumerator Landed(WorldPiece p, float cap = 4f) => Until(() => p == null || !p.Flying && p.SeenRect.width > 0f, cap);
 
         [UnityTest]
-        public IEnumerator TheWallChoice_PrintsTheLead_AStripScrollPrintsMore_ARedrawReusesThem_3DNever_ScrollBackReturns()
+        public IEnumerator TheWallChoice_PrintsTheLead_AStripScrollPrintsMore_ARedrawReusesThem_3DToo_ScrollBackReturns()
         {
             using (new CardTestInput.FixedGameViewSize(390, 844))
             {
@@ -137,7 +136,7 @@ namespace TileStories.Tests
                 yield return Until(() => Printed.Count >= 1);
                 var slots = Slots;
                 Assert.AreEqual(Page.Tiles.Count(t => WorldMediaRule.Takes(t.Record)), slots.Count, "one slot a tile the world takes (one call: every slot the gallery's)");
-                Assert.IsFalse(slots.Any(x => x.Item.Id == Model), "3D is never printed (U-MD-3D-WORLD)");
+                Assert.IsTrue(slots.Any(x => x.Item.Id == Model), "3D prints too, its model laid by the container (U-MD-3D-WORLD)");
                 Assert.AreEqual(Page.Tiles.First(t => WorldMediaRule.Takes(t.Record)).Record.id, slots[0].Item.Id, "the lead slot is the gallery's first tile");
                 Assert.IsTrue(slots[0].Held && slots[0].Printed, "the lead prints at once (Q1)");
                 Assert.AreEqual(1, Printed.Count, "only the lead before any scroll: " + string.Join(", ", Printed.Select(p => p.Item.Id)));

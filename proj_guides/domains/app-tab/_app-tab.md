@@ -72,7 +72,7 @@ Fonte: auditoria U-KIT-SCAN (21 Dez), `TestEvidence/rounds/U-KIT-SCAN/fixes.md` 
      | Superfície (`Surface (flush on the wall)`: ordem interna fixa mapa < então e agora < hora do dia < repintar < remendo < animação plana < moldura de destaque < See through; reservada) | superfície (−60…−32, passo 4) | `SeeThroughView` (`PictureQuadContent`, U-WC2-6b); a chegar: Wall Life K1/K2, `WallHighlightView` | — | `wall.life` | desvanece | fora da escada |
      | Fantasma (`Ghost (behind the wall)`: parte atrás da parede) | faixa (na malha da peça) | `PictureQuadContent` | — | — | — | — |
      | Foto da parede (`Wall photo (flat wall)`: parede plana) | faixa (−100) | `FlatWallView` | — | `wall.photo` | — | — |
-     | 3D opaco (`Opaque 3D`: modelos, peças com dobradiça; reservada) | opaco (buffer de profundidade) | (a chegar: `Object3DContent`) | — | `wall.life` (dobradiças) | desvanece | fora da escada |
+     | 3D opaco (`Opaque 3D`: modelos (U-MD-3D-WORLD), peças com dobradiça a chegar) | opaco (buffer de profundidade) | `Object3DContent` | — | `wall.life` (dobradiças) | desvanece | fora da escada |
 
      Cada linha nomeia entre plicas a sua linha de `WorldStackRule.Layers`, pela mesma ordem e com o mesmo «Por» (`python tools/doc_check.py` fica vermelho se a tabela e o código divergirem). Guardas rápidas sem Unity: `kit_lint` §18 (ordem escrita fora de `WorldStackRule`), §19 (desvio ao longo da normal da parede fora de `WorldDepth`), §20 (ordem guardada em cenas e prefabs); cada uma com baseline que só encolhe, cada linha com a ronda que a tira.
 

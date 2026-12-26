@@ -36,6 +36,16 @@ namespace TileStories.Card
 
         public PoiCardSheetView Sheet { get; private set; }
         public ResourcesMediaSource Media { get; private set; }
+
+        public ResourcesMediaSource Files => wallSession != null ? MediaOf(CardHost.Of(wallSession).CardSettings ?? new CardSettings()) : Media;
+
+        private ResourcesMediaSource MediaOf(CardSettings settings)
+        {
+            if (CardContextBuilder.NeedsMediaSource(Media?.Root, settings)) Media = new ResourcesMediaSource(settings.media_resources_path);
+            Media.FrameworkDefaults = CardMediaLibraryLookup.Framework;
+            Media.WallDefaults = CardMediaLibraryLookup.WallFrom(settings.default_media_library_resources_path);
+            return Media;
+        }
         public string ShownPoiId { get; private set; }
 
         private CardOwners _owners;
@@ -163,7 +173,7 @@ namespace TileStories.Card
             Sheet.Layer.RegisterCallback<GeometryChangedEvent>(_ => Sheet.PlaceBox());
             _tapOutside = new CardTapOutside(() => Clock(), () => wallSession != null ? CardHost.Of(wallSession).CardSettings : null,
                 () => (Sheet != null && Sheet.IsOpen) || OnTapHost.Current != null, CloseTheOpenLook);
-            _owners = CardOwners.ForWall(gameObject, wallSession, Sheet.Layer, () => Media, () => Clock(), () => Sheet != null && Sheet.IsOpen, OpenAudiosCard);
+            _owners = CardOwners.ForWall(gameObject, wallSession, Sheet.Layer, () => Files, () => Clock(), () => Sheet != null && Sheet.IsOpen, OpenAudiosCard);
             _owners.CloseRequested += SelectionEventBus.Clear;
             WireMiniFace();
             OnWall = new CardOnWallView(Sheet);
@@ -301,9 +311,7 @@ namespace TileStories.Card
             if (Application.isEditor || Debug.isDebugBuild)
                 foreach (var skipped in stack.Skipped) Debug.LogWarning(CardContextBuilder.SkipWarning(poiId, skipped));
 
-            if (CardContextBuilder.NeedsMediaSource(Media?.Root, settings)) Media = new ResourcesMediaSource(settings.media_resources_path);
-            Media.FrameworkDefaults = CardMediaLibraryLookup.Framework;
-            Media.WallDefaults = CardMediaLibraryLookup.WallFrom(settings.default_media_library_resources_path);
+            MediaOf(settings);
             var hostParts = new BlockBindContext
             {
                 Media = Media, MediaRecords = CardHost.Of(wallSession).MediaRecords, MarkerLook = wallSession.MarkerLook, State = StateOfThisWall(), Events = Events, Services = Services,

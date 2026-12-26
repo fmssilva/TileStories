@@ -23,7 +23,7 @@ namespace TileStories.Wall
         public UnityEngine.UIElements.VisualElement Over => _piece != null ? _piece.View.Over : null;
         private readonly string _owner;
         private readonly bool _inPlace;
-        public Texture Picture { set { if (_piece != null) _piece.Body.Use(value); } }
+        public Texture Picture { set { if (_piece != null) _piece.Shape.Use(value); } }
         public bool Away { set { if (!_piece) return; _piece.KeptAway = value; _layer.Refade(_piece); } }
 
         internal PageItemLaid(WorldLayer layer, PlaceWorldGroup group, WorldPiece piece, WorldAsk ask)

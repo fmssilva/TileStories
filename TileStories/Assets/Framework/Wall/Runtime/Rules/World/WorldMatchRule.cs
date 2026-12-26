@@ -1,6 +1,6 @@
 // The item's spot from point pairs, item to wall and back
-// U-WC2-6 (_world-container.md §13, §19 R9): the first 3 pairs solve position, turn and scale by least squares (Horn's quaternion); a 4th only measures (ErrorCm); too few or collinear = null (the w: box: Box, the place's outline round the item at its aspect, a model's front face by its bounds).
-// A picture's points are [u, v] from its top-left (0..1, v times height/width, y up), its corners [u, v] times width; a model's model-local metres, its corners and size its bounds' front face; wall points the place's data frame in metres (x developed, y up, as POIData.position).
+// U-WC2-6 (_world-container.md §13, §19 R9): the first 3 pairs solve position, turn and scale by least squares (Horn's quaternion); a 4th only measures (ErrorCm); too few or collinear = null (the w: box: Box, the place's outline round the item at its aspect, a model's back face by its bounds: +z goes into the wall, so a model stands in front of it, U-MD-3D-WORLD).
+// A picture's points are [u, v] from its top-left (0..1, v times height/width, y up), its corners [u, v] times width; a model's model-local metres, its corners and size its bounds' back face; wall points the place's data frame in metres (x developed, y up, as POIData.position).
 using System;
 using System.Collections.Generic;
 using TileStories.Data;
@@ -110,7 +110,7 @@ namespace TileStories.Wall
             if (model is Bounds b)
             {
                 Vector3 lo = b.min, hi = b.max;
-                return new[] { m.Apply(new Vector3(lo.x, hi.y, lo.z)), m.Apply(new Vector3(hi.x, hi.y, lo.z)), m.Apply(new Vector3(hi.x, lo.y, lo.z)), m.Apply(new Vector3(lo.x, lo.y, lo.z)) };
+                return new[] { m.Apply(new Vector3(lo.x, hi.y, hi.z)), m.Apply(new Vector3(hi.x, hi.y, hi.z)), m.Apply(new Vector3(hi.x, lo.y, hi.z)), m.Apply(new Vector3(lo.x, lo.y, hi.z)) };
             }
             float h = (float)aspect;
             return new[] { m.Apply(new Vector3(0, 0, 0)), m.Apply(new Vector3(1, 0, 0)), m.Apply(new Vector3(1, -h, 0)), m.Apply(new Vector3(0, -h, 0)) };
@@ -162,7 +162,7 @@ namespace TileStories.Wall
             {
                 if (m.size.x <= 0 || m.size.y <= 0) return null;
                 float s = (float)Math.Min(w / m.size.x, h / m.size.y);
-                var front = new Vector3(m.center.x, m.center.y, m.min.z);
+                var front = new Vector3(m.center.x, m.center.y, m.max.z);
                 return new WorldMatch(new Vector3((float)cx, (float)cy, 0f) - front * s, Quaternion.identity, s);
             }
             if (aspect <= 0) return null;

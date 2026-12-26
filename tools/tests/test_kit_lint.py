@@ -219,7 +219,7 @@ class BaselineTests(unittest.TestCase):
         self.assertEqual([], kit_lint.unreasoned(known))
         for s in ("10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand"):
             self.assertIn(s, blocks)
-        self.assertIn("Assets/Framework/Card/Runtime/ArPlacement/ArPlacementService.cs", kit_lint.baseline_files())
+        self.assertNotIn("Assets/Framework/Card/Runtime/ArPlacement/ArPlacementService.cs", kit_lint.baseline_files())
 
 
 class WorldLayersTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 // The world container's guard: no world panel made outside it.
 // The world container's guard: no world-space panel and no wall panel made outside the container (U-WC2-1). kit_lint §14 keeps the hand-placing calls (UIDocument, positions, projections); this keeps the panel doors; both name the same owners.
-// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b); no look line in the container or its clients: tokens only (U-WC2-7); Media calls no world at all, its item page goes on the wall through the skeleton (TsItemPage → WorldStage.Lay, U-MD10), its gallery prints through its scroll page (TsScrollPage → WorldStage.Print, U-MD11): WorldCalls; On tap asks one panel (Place(id).Open, U-CL-WALL-WORLD): OnTapWorldLines. The Azu, the chosen frame and the show targets project nothing: they read the layer's one pass (GuideProjects, U-CL-GUIDE-WORLD).
+// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b); no look line in the container or its clients: tokens only (U-WC2-7); Media calls no world at all, its item page goes on the wall through the skeleton (TsItemPage → WorldStage.Lay, U-MD10), its gallery prints through its scroll page (TsScrollPage → WorldStage.Print, U-MD11): WorldCalls; On tap asks one panel (Place(id).Open, U-CL-WALL-WORLD): OnTapWorldLines. The Azu, the chosen frame and the show targets project nothing: they read the layer's one pass (GuideProjects, U-CL-GUIDE-WORLD). The card's place_in_ar stands no model itself: it lays one (ArPlacementLines, U-MD-3D-WORLD).
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -104,6 +104,31 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(9, OnTapWorldLines("Assets/Framework/Wall/Runtime/OnTap/World/PlantedHost.cs", planted), "the lift, the wave, the line, the destroy, the leave, the line kind, the guide and the marker in On tap: red (comments and strings do not count)");
             Assert.AreEqual(0, OnTapWorldLines("Assets/Framework/Wall/Runtime/Panel/World/WorldPanel.cs", planted), "the container itself may");
             Assert.AreEqual(0, OnTapWorldLines("Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs", "var opened = WorldLayer.Of(_session).Place(poiId)?.Open(ask); bool lifted = a.Lift == b;"), "the one ask and a comparison are no world line");
+        }
+
+        public const string ArPlacement = "Assets/Framework/Card/Runtime/ArPlacement/";
+
+        private static readonly Regex Stands = new(@"\b(?:Object\s*\.\s*)?Instantiate\s*\(|\.\s*local(?:Position|Rotation|Scale)\s*=(?!=)|\.\s*(?:position|rotation)\s*=(?!=)|\.\s*Set(?:Local)?PositionAndRotation\s*\(|\.\s*SetParent\s*\(");
+
+        public static int ArPlacementLines(string path, string code) =>
+            path.StartsWith(ArPlacement) ? Stands.Matches(Text.Replace(Comment.Replace(code, ""), "\"\"")).Count : 0;
+
+        [Test]
+        public void ArPlacement_StandsNothingItself_ItLaysThroughTheContainer_APlantedLineIsRed()
+        {
+            var errors = new List<string>();
+            foreach (string file in Directory.GetFiles(ArPlacement, "*.cs", SearchOption.AllDirectories))
+            {
+                string p = file.Replace('\\', '/');
+                int n = ArPlacementLines(p, File.ReadAllText(p));
+                if (n > 0) errors.Add(p + ": " + n + " line(s) standing a model by hand: lay a WorldItem (WorldLayer.Of(session).Place(id).Lay), the container stands it (Object3DContent)");
+            }
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+            const string planted = "var m = Object.Instantiate(prefab, root); m.transform.localPosition = p; m.transform.localRotation = r; m.transform.localScale = s; m.transform.SetPositionAndRotation(a, b); " +
+                                   "/" + "/ m.transform.localScale = s;\n var t = \"Instantiate(\";";
+            Assert.AreEqual(5, ArPlacementLines("Assets/Framework/Card/Runtime/ArPlacement/PlantedPlacement.cs", planted), "an instantiate and four transform writes in the card's placement: red (comments and strings do not count)");
+            Assert.AreEqual(0, ArPlacementLines("Assets/Framework/Wall/Runtime/Panel/World/Object3DContent.cs", planted), "the container itself may");
+            Assert.AreEqual(0, ArPlacementLines("Assets/Framework/Card/Runtime/ArPlacement/ArPlacementService.cs", "var piece = group.Lay(item, PlacingAids.Visit()); bool same = a.localScale == b;"), "the one lay and a comparison are no hand placing");
         }
 
         public static int LookLines(string path, string code) =>

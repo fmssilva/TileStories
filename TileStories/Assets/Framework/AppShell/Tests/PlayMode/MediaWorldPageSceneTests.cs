@@ -1,5 +1,5 @@
 // The Media item page in the world on the REAL LivingRoom (U-MD10).
-// media.place picks the screen or the wall; the skeleton lays the item through the world door (one call from Media), snapped with a spot, floating else; 3D, 360, audio stay on the screen;
+// media.place picks the screen or the wall; the skeleton lays the item through the world door (one call from Media), snapped with a spot, floating else; 360, audio stay on the screen (3D: Media3DWorldSceneTests);
 // the On the wall key and the Where disc switch on one path line; full fades the piece, See through draws it; ‹ leaves the states, then the page, the world put back. Prints (Explicit): 4 looks.
 using System.Collections;
 using System.Collections.Generic;
@@ -39,7 +39,7 @@ namespace TileStories.Tests
             {
                 R("m_snap", MediaRecordKinds.Picture, new MediaWorld { verb = MediaWorldVerbs.Fit, w = WorldMediaRule.SpotPrefix + Place }),
                 Poster(R("m_video", MediaRecordKinds.Video, new MediaWorld { verb = MediaWorldVerbs.Float }, "video/lisbon_square_castle_55s.mp4")),
-                R("m_model", MediaRecordKinds.Model, new MediaWorld { verb = MediaWorldVerbs.Float }),
+                R("m_model", MediaRecordKinds.Model, new MediaWorld { verb = MediaWorldVerbs.Float }, "default:azulejo_arch"),
                 R("m_pano", MediaRecordKinds.Panorama, new MediaWorld { verb = MediaWorldVerbs.Float }),
                 R("m_audio", MediaRecordKinds.Audio, new MediaWorld { verb = MediaWorldVerbs.Float }),
                 R("m_plain", MediaRecordKinds.Picture, new MediaWorld()),
@@ -118,7 +118,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheScreenChoice_LaysNothing_And3D360Audio_StayOnTheScreen_ByTheWallChoiceToo()
+        public IEnumerator TheScreenChoice_LaysNothing_And360Audio_StayOnTheScreen_ByTheWallChoiceToo()
         {
             using (new CardTestInput.FixedGameViewSize(390, 844))
             {
@@ -126,11 +126,11 @@ namespace TileStories.Tests
                 Assert.AreEqual(PagePlace.Screen, Item.Place, "Screen: on the screen");
                 Assert.IsNull(Layer.PieceOf("m_snap"), "nothing laid");
                 Assert.IsNotNull(Item.ItemBlock.panel, "the item block in the page");
-                foreach (string id in new[] { "m_model", "m_pano", "m_audio", "m_plain" })
+                foreach (string id in new[] { "m_pano", "m_audio", "m_plain" })
                 {
                     Media.Close();
                     yield return Open(id, PagePlace.World);
-                    Assert.AreEqual(PagePlace.Screen, Item.Place, id + ": the world does not take it (3D waits U-MD-3D-WORLD; 360, audio a mockup; no world cell)");
+                    Assert.AreEqual(PagePlace.Screen, Item.Place, id + ": the world does not take it (360, audio a mockup; no world cell; 3D goes in since U-MD-3D-WORLD: Media3DWorldSceneTests)");
                     Assert.IsNull(Layer.PieceOf(id), id + ": nothing laid");
                     Assert.AreEqual(PagePlace.World, MediaSettings.PlaceChoice, id + ": the choice is not changed");
                 }
@@ -243,9 +243,9 @@ namespace TileStories.Tests
                 Assert.AreEqual(DisplayStyle.None, invite.resolvedStyle.display, "there: no more invitation");
                 Media.Close();
                 yield return Frames(4);
-                yield return Open("m_model", PagePlace.Screen);
-                var model = Page.Q("invite-" + InviteBlocksRule.OnItsTiles);
-                Assert.IsTrue(model == null || model.resolvedStyle.display == DisplayStyle.None, "3D not in the world yet: not invited");
+                yield return Open("m_pano", PagePlace.Screen);
+                var pano = Page.Q("invite-" + InviteBlocksRule.OnItsTiles);
+                Assert.IsTrue(pano == null || pano.resolvedStyle.display == DisplayStyle.None, "360 is not drawn in the world: not invited");
             }
         }
 
@@ -373,7 +373,6 @@ namespace TileStories.Tests
 
         private const string Procession = "m_painting_2", SquareFilm = "m_painting_8";
 
-        // The LivingRoom's own records (their world cells, U-MD10), read from the app's data as the app ships them
         private static List<MediaRecord> LivingRoom(params string[] ids) => ids.Select(id => JsonUtility.FromJson<MediaRecord>(
             System.IO.File.ReadAllText(System.IO.Path.Combine(Application.dataPath, "Apps/LivingRoom/Data/media", id + ".json")))).ToList();
 

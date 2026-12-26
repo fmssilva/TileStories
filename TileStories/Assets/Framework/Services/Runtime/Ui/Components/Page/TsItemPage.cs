@@ -1,6 +1,6 @@
 // The item page skeleton (U-KIT-ITEM, level 5): one item over a PageView.
 // Head, the item block (stage, commands), one divider to the description panel (2 magnets, ⌃), the Item bar; full view a state of the
-// same page (not on the path), its ground and inert wall from the world (IWorldStage); See through a state too (U-WC2-6b); panel lists, points; PagePlace.World (U-MD10): the item laid by the world door (WorldStage.Lay), the commands lent to its bar and the block's over layer and caption to its Over box (back on the page while full or See through, U-MD11), full fades it in place; a client's key and invitation follow the place (PlaceKey, PlaceInvite); full drops the capsule's words when they do not fit, then whole item keys (U-MD11); See through lets a tap through the page's empty area to its piece, which closes the ruler (PassThrough, IWorldSight.Tapped; U-CL-WALL-WORLD).
+// same page (not on the path), its ground and inert wall from the world (IWorldStage); See through a state too (U-WC2-6b); panel lists, points; PagePlace.World (U-MD10): the item laid by the world door (WorldStage.Lay), the commands lent to its bar and the block's over layer and caption to its Over box (back on the page while full or See through, U-MD11; laid out there by OverWorldClass: the time bar on the picture's bottom edge, the caption one plate above it, md-13), full fades it in place; a client's key and invitation follow the place (PlaceKey, PlaceInvite); full drops the capsule's words when they do not fit, then whole item keys (U-MD11); See through lets a tap through the page's empty area to its piece, which closes the ruler (PassThrough, IWorldSight.Tapped; U-CL-WALL-WORLD).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -11,7 +11,7 @@ namespace TileStories.Services
     {
         public const string Block = "ts-item-page";
         public const string FullClass = Block + "--full", BareClass = Block + "--bare", CutClass = Block + "--cut", NoLabelsClass = Block + "--no-labels",
-            HiddenClass = Block + "--panel-hidden", PullingClass = Block + "--pulling", WorldClass = Block + "--world", OffFullClass = Block + "__off-full",
+            HiddenClass = Block + "--panel-hidden", PullingClass = Block + "--pulling", WorldClass = Block + "--world", OffFullClass = Block + "__off-full", OverWorldClass = Block + "__over--world",
             SeeThroughClass = Block + "--see-through";
         public const string GroundBlurToken = "--ts-cmp-full-ground-blur";
         public const string BlockMinToken = "--ts-cmp-item-block-min-cm", HideToken = "--ts-cmp-item-panel-hide-cm", MagnetToken = "--ts-cmp-item-magnet-cm",
@@ -462,8 +462,10 @@ namespace TileStories.Services
             foreach (var part in new System.Collections.Generic.List<VisualElement>(Over.Children())) moved.Add((part, Over, Over.IndexOf(part)));
             foreach (var part in Stage.Query(className: TsStage.CaptionClass).ToList()) moved.Add((part, part.parent, part.parent.IndexOf(part)));
             foreach (var m in moved) to.Add(m.Part);
+            to.AddToClassList(OverWorldClass);
             return new Lent(() =>
             {
+                to.RemoveFromClassList(OverWorldClass);
                 for (int i = moved.Count - 1; i >= 0; i--)
                 {
                     var (part, from, at) = moved[i];

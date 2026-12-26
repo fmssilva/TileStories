@@ -149,7 +149,7 @@ namespace TileStories.Wall
                 setting: WallRegistrations.TileLife, lostWall: "fade", givesWay: "off the ladder", reserved: true),
             new WorldLayerRow(WorldLayerId.Ghost, "Ghost (behind the wall)", LayerBy.Band, "in its piece's own mesh, under the front part", "PictureQuadContent"),
             new WorldLayerRow(WorldLayerId.WallPhoto, "Wall photo (flat wall)", LayerBy.Band, "at the back", "FlatWallView", setting: WallRegistrations.Photo),
-            new WorldLayerRow(WorldLayerId.Opaque3D, "Opaque 3D", LayerBy.Opaque, "by the depth buffer: hides what stands behind it", "3D models, hinged pieces (to come)", setting: WallRegistrations.TileLife + " (hinged pieces)", lostWall: "fade", givesWay: "off the ladder", reserved: true),
+            new WorldLayerRow(WorldLayerId.Opaque3D, "Opaque 3D", LayerBy.Opaque, "by the depth buffer: hides what stands behind it", "Object3DContent (3D models); hinged pieces (to come)", setting: WallRegistrations.TileLife + " (hinged pieces)", lostWall: "fade", givesWay: "off the ladder"),
         };
 
         public static bool Inside(IReadOnlyList<Vector2> quad, Vector2 p)

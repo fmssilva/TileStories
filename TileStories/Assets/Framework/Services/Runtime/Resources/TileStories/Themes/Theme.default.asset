@@ -425,6 +425,13 @@ MonoBehaviour:
       role: 
       state: 1
       note: 
+    - name: --ts-size-caption-world
+      value:
+        value: 12
+        unit: 0
+      role: 
+      state: 0
+      note: 'U-MD-3D-WORLD: a caption on a piece in the world (md-13): smaller than the page''s, the piece is smaller than the screen'
     - name: --ts-size-title-large
       value:
         value: 32
@@ -3361,6 +3368,26 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-CL K9b (AT-198): was ShowFrameRule''s CornerShare'
+    - name: --ts-cmp-model-ring-share
+      value: 0.6
+      role: 
+      state: 0
+      note: 'U-MD-3D-WORLD: a floating model''s ring, its half width as a share of the model''s widest side (md-27)'
+    - name: --ts-cmp-model-ring-squash
+      value: 0.3
+      role: 
+      state: 0
+      note: 'U-MD-3D-WORLD: the ring''s height over its width, an ellipse at the model''s foot (md-27)'
+    - name: --ts-cmp-model-ring-line
+      value: 0.025
+      role: 
+      state: 0
+      note: 'U-MD-3D-WORLD: the ring''s dashed line, as a share of its half width'
+    - name: --ts-cmp-model-ring-shade
+      value: 2.5
+      role: 
+      state: 0
+      note: 'U-MD-3D-WORLD: the ring''s soft shadow, the piece shadow''s alpha times this (it must read on a light wall, md-27)'
     - name: --ts-cmp-show-frame-fly-from
       value: 1.3
       role: 
@@ -4195,6 +4222,12 @@ MonoBehaviour:
       role: 
       state: 0
       note: 'U-WC2-7: Azu''s comet trail fades out this long after he lands'
+    - name: --ts-duration-model-lap
+      value: 30
+      role: 
+      state: 0
+      note: 'U-MD-3D-WORLD: one slow turn of a 3D model (a floating model in the
+        world, a gallery tile''s turntable), about 12 degrees a second'
     - name: --ts-duration-bar-fold
       value: 0.3
       role: 

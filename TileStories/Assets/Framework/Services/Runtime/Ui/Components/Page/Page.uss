@@ -287,6 +287,11 @@
 .ts-item-page__block--grow > .ts-item-page__stage { flex-grow: 1; justify-content: center; }
 .ts-item-page__over > .ts-progress { margin-top: var(--ts-media-bar-lift); margin-bottom: var(--ts-media-bar-lift); padding: 0 var(--ts-space-3); }
 .ts-item-page__over > .ts-progress--named { margin-bottom: 0; }
+/* The over layer lent to a world piece (OverWorldClass, md-13): the time bar on the picture's bottom edge, the caption one dark plate just above it. */
+.ts-item-page__over--world { flex-direction: column-reverse; justify-content: flex-start; padding: 0 0 var(--ts-space-2) 0; }
+.ts-item-page__over--world > .ts-progress { margin: 0; padding: 0 var(--ts-space-3); }
+.ts-item-page__over--world > .ts-stage__caption { position: relative; left: auto; right: auto; bottom: auto; align-self: stretch; margin: 0 var(--ts-space-1) var(--ts-space-2) var(--ts-space-1); padding: var(--ts-space-1); background-color: var(--ts-scrim); }
+.ts-item-page__over--world > .ts-stage__caption > .ts-badge__words { color: var(--ts-on-scrim); font-size: var(--ts-size-caption-world); }
 .ts-item-page__panel-up { flex-shrink: 0; align-self: center; margin-top: var(--ts-space-2); display: none; }
 .ts-item-page__itembar { flex-shrink: 0; margin-top: var(--ts-space-2); }
 .ts-item-page__full-up { position: absolute; right: var(--ts-space-3); bottom: var(--ts-space-3); display: none; }
