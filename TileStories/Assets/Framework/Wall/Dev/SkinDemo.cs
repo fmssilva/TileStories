@@ -1,5 +1,5 @@
 // The skin stage: each world-container look staged like its mockup cell.
-// 1.2.8 › Skin's ▶ per token and the skin option prints (U-WC2-7, staged again U-WC2-7b): the place's item page open in the world (Media's own page, PagePlace.World; its head and panel are the layer's Top and Dock rows) over the wall, the part framed on the free area's centre at its mockup's share (Shares; DemoViewRule.Frame; on the flat wall its Look, then a few pans, as Toward's Aim: one pan is not exact); the panel's chevron at the edge and squeezed stay the wall panel's (EdgeGuideRule serves no piece).
+// 1.2.8 › Skin's ▶ per token and the skin option prints (U-WC2-7, staged again U-WC2-7b): the place's item page open in the world (Media's own page in PagePlace.World through the world door, U-MD10: its picture given a Fit cell if it has none) over the wall, the part framed on the free area's centre at its mockup's share (Shares; DemoViewRule.Frame; on the flat wall its Look, then a few pans, as Toward's Aim: one pan is not exact); the panel's chevron at the edge and squeezed stay the wall panel's (EdgeGuideRule serves no piece).
 // Ghost, shadow and arrows: the piece square to the wall, 30 cm behind it or 60 cm before it (Out), framed again on the seated piece's own size (a place's real box can be smaller), as m8/m7. Dev only: Show(part) on the place in view, Painting first (the mockups' place); Close puts the page and its rows away; nothing written to the wall's data. The paged parts stand on a place holding a picture (the one with most printed wall around it), framed again once the page's rows lay out (Reframe); edge and squeeze slide on the flat photo, never past it (FlatSlide).
 using System;
 using System.Collections.Generic;
@@ -42,7 +42,6 @@ namespace TileStories.Wall
 
         public static int At { get; private set; } = -1;
         public static TsItemPage Page { get; private set; }
-        private static readonly List<Action> Rows = new();
         private static string _place;
 
         public static Part Next(WallSession session)
@@ -213,28 +212,11 @@ namespace TileStories.Wall
         private static void OpenPage(WallSession session, WorldLayer layer, MediaSet set, MediaRecord item)
         {
             var media = MediaService.Of(session);
+            item.world ??= new MediaWorld();
+            if (string.IsNullOrEmpty(item.world.verb)) item.world.verb = MediaWorldVerbs.Fit;
             if (!media.Open(set, item.id, new MediaOrigin(set.Subject))) return;
             Page = MediaPageMount.Current.Page?.Item;
-            if (Page == null) return;
-            Page.LayItem = _ => new Nothing();
-            Page.SetPlace(PagePlace.World);
-            var page = Page;
-            Rows.Add(layer.Add(WorldRow.Top, () => ScreenFrame.RectOf(page.View.Bar)));
-            Rows.Add(layer.Add(WorldRow.Dock, () => Union(page.Panel.Root, page.Commands, page.ItemBar)));
-        }
-
-        private static ScreenRect? Union(params VisualElement[] parts)
-        {
-            double l = double.MaxValue, t = double.MaxValue, r = double.MinValue, b = double.MinValue;
-            foreach (var part in parts)
-            {
-                if (part == null || part.resolvedStyle.display == DisplayStyle.None || ScreenFrame.RectOf(part) is not ScreenRect rect || rect.W <= 0 || rect.H <= 0) continue;
-                l = Math.Min(l, rect.L);
-                t = Math.Min(t, rect.T);
-                r = Math.Max(r, rect.L + rect.W);
-                b = Math.Max(b, rect.T + rect.H);
-            }
-            return r > l && b > t ? new ScreenRect(l, t, r - l, b - t) : null;
+            Page?.SetPlace(PagePlace.World);
         }
 
         public static void Reframe(WallSession session, Part part, string poiId = null)
@@ -247,11 +229,8 @@ namespace TileStories.Wall
         public static void Close(WallSession session)
         {
             SeeThroughDemo.Close();
-            foreach (var undo in Rows) undo?.Invoke();
-            Rows.Clear();
             if (Page != null)
             {
-                Page.LayItem = null;
                 Page = null;
                 var media = MediaService.Of(session);
                 if (media != null && media.IsOpen) media.Close();
@@ -259,10 +238,5 @@ namespace TileStories.Wall
         }
 
         public static Part Of(string token) => Parts.First(p => p.Tokens.Contains(token)).Part;
-
-        private sealed class Nothing : IDisposable
-        {
-            public void Dispose() { }
-        }
     }
 }

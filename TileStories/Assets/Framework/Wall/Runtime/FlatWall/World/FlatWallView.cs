@@ -1,6 +1,6 @@
 // The flat wall without AR: photo, markers, pan, zoom, a spot framed
 // The camera turns orthographic on the wall's photo; one finger pans, two fingers zoom 1x..FlatWallRule.MaxZoom; the photo seated in the Wall photo row (WorldLayers.Seat)
-// (never when a finger started on screen UI); its lens and LOD distance follow the zoom, so markers keep their screen size; Look frames a spot whole and centred (the pan bounds grow to hold it) and gives the way back (See through).
+// (never when a finger started on screen UI); its lens and LOD distance follow the zoom, so markers keep their screen size; Look frames a spot whole and centred, or in a part of the screen (an item page's free area, U-MD10) (the pan bounds grow to hold it) and gives the way back (See through).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
@@ -147,7 +147,9 @@ namespace TileStories.Wall
             Frame();
         }
 
-        public System.Action Look(IReadOnlyList<Vector3> worldCorners)
+        public System.Action Look(IReadOnlyList<Vector3> worldCorners) => Look(worldCorners, new Rect(0f, 0f, 1f, 1f));
+
+        public System.Action Look(IReadOnlyList<Vector3> worldCorners, Rect view)
         {
             if (_camera == null || worldCorners == null || worldCorners.Count < 4) return () => { };
             float zoom = Zoom;
@@ -162,13 +164,16 @@ namespace TileStories.Wall
             }
             var spot = Rect.MinMaxRect(lo.x, lo.y, hi.x, hi.y);
             var looked = _looked;
-            float half = FlatWallRule.Fit(Extent, _camera.aspect) / FlatWallRule.ZoomFor(spot, FlatWallRule.Fit(Extent, _camera.aspect), _camera.aspect);
-            _looked = FlatWallRule.Around(spot.center, half * _camera.aspect, half);
-            Centre = spot.center;
-            ZoomTo(FlatWallRule.ZoomFor(spot, FlatWallRule.Fit(Extent, _camera.aspect), _camera.aspect));
+            float vw = Mathf.Clamp(view.width, 0.05f, 1f), vh = Mathf.Clamp(view.height, 0.05f, 1f), fit = FlatWallRule.Fit(Extent, _camera.aspect);
+            float to = FlatWallRule.ZoomFor(new Rect(0f, 0f, spot.width / vw, spot.height / vh), fit, _camera.aspect);
+            float half = fit / to;
+            var at = spot.center - new Vector2((view.center.x - 0.5f) * 2f * half * _camera.aspect, (view.center.y - 0.5f) * 2f * half);
+            _looked = FlatWallRule.Around(at, half * _camera.aspect, half);
+            Centre = at;
+            ZoomTo(to);
             return () =>
             {
-                if (_camera == null) return;
+                if (this == null || _camera == null) return;
                 _looked = looked;
                 Centre = centre;
                 ZoomTo(zoom);

@@ -35,6 +35,7 @@ namespace TileStories.Tests
             _tour?.Voice?.Stop();
             _tour?.Threads.Clear();
             if (Session?.Config?.guide != null) Session.Config.guide.focus = new FocusSettings();
+            MediaSettings.PlaceChoice = PagePlace.Screen;
             CardHost.Of(Session)?.UseMedia(null);
             ThemeController.SetMotion(MotionLevel.Follow, false);
             if (Router != null)
@@ -70,7 +71,7 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.IsOpen && Card.ShownPoiId == Painting, "precondition: the painting's card");
         }
 
-        private string TowerPath()
+        private string TowerPath(bool world = false)
         {
             var block = Session.Config.pois.Single(p => p.id == Painting).card.blocks.Single(b => b.key == Gallery);
             string file = _towerFile = BlockMediaRule.Images(block)[1];
@@ -79,6 +80,7 @@ namespace TileStories.Tests
                 new MediaRecord
                 {
                     id = "m_painting_tower", file = file,
+                    world = world ? new MediaWorld { verb = MediaWorldVerbs.Fit, w = WorldMediaRule.SpotPrefix + Painting } : new MediaWorld(),
                     regions = new List<MediaRegion> { new MediaRegion { id = "tower", rect = new[] { 0.1f, 0.2f, 0.25f, 0.4f },
                         name = new List<ScopeCell> { new ScopeCell("en", "the tower") } } },
                 },
@@ -152,6 +154,45 @@ namespace TileStories.Tests
             Assert.AreEqual(PagePlace.Screen, MediaPageMount.Current.View.Place, "in the visitor's chosen place: Screen");
             Assert.IsFalse(Sheet.Takeover.IsOpen, "not the Card's own page");
             Assert.IsFalse(Director.Hand.HandShown || Director.Hand.PillShown, "the hand and the pill are gone");
+        }
+
+        [UnityTest]
+        public IEnumerator TheGuidesLink_ToAPictureWithAWorldCell_OpensItsItemPage_OnTheWall_ByTheVisitorsChoice()
+        {
+            for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
+            MediaSettings.PlaceChoice = PagePlace.World;
+            string path = TowerPath(true);
+            for (int i = 0; i < 4 && MediaService.Of(Session).IsOpen; i++) MediaService.Of(Session).Close();
+            OnTheWall();
+            SelectionEventBus.Clear();
+            yield return CardTestInput.UntilSettled(Sheet);
+            yield return OpenAtTheTop();
+            Assert.IsTrue(Show(path), "the show runs");
+            yield return UntilEnded();
+            var media = MediaService.Of(Session);
+            Assert.IsTrue(media.IsOpen && media.Levels.Last() == MediaDepthRule.Item, "Media's item page opened from the picture's preview");
+            var page = MediaPageMount.Current.Page.Item;
+            Assert.AreEqual(PagePlace.World, MediaPageMount.Current.View.Place, "in the visitor's chosen place: the wall (U-MD10); item " + page.ItemId);
+            Assert.AreEqual(PagePlace.World, page.Place, "the skeleton put it in the world");
+            Assert.IsNotNull(WorldLayer.Of(Session).PieceOf(page.ItemId), "its item laid by the container");
+            for (int i = 0; i < 4 && media.IsOpen; i++) media.Close();
+            yield return Frames(30);
+        }
+
+        private void OnTheWall()
+        {
+            var media = MediaService.Of(Session);
+            var records = media.Records.Where(r => r != null && !string.IsNullOrEmpty(r.id)).ToList();
+            foreach (string json in Directory.GetFiles(Path.Combine(Application.dataPath, "Apps/LivingRoom/Data/media"), "*.json"))
+            {
+                var real = JsonUtility.FromJson<MediaRecord>(File.ReadAllText(json));
+                if (real != null && !records.Any(r => r.id == real.id)) records.Add(real);
+            }
+            var files = MediaService.FilesOf(Session.Config.pois.Single(p => p.id == Painting), Session.Config.card_settings).Where(f => f.Kind == MediaRecordKinds.Picture).Select(f => f.File).ToList();
+            records = records.Select(r => JsonUtility.FromJson<MediaRecord>(JsonUtility.ToJson(r))).ToList();
+            foreach (var r in records)
+                if (files.Contains(r.file)) r.world = new MediaWorld { verb = MediaWorldVerbs.Fit, w = WorldMediaRule.SpotPrefix + Painting };
+            CardHost.Of(Session).UseMedia(records);
         }
 
         [UnityTest]

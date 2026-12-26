@@ -1,6 +1,6 @@
 // The world container's guard: no world panel made outside it.
 // The world container's guard: no world-space panel and no wall panel made outside the container (U-WC2-1). kit_lint §14 keeps the hand-placing calls (UIDocument, positions, projections); this keeps the panel doors; both name the same owners.
-// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b); no look line (a colour, an alpha, a fade time, a gap or a size share as a raw number) in the container or its clients: tokens only (U-WC2-7).
+// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b); no look line in the container or its clients: tokens only (U-WC2-7); Media calls no world at all, its item page goes on the wall through the skeleton (TsItemPage → WorldStage.Lay, U-MD10): WorldCalls.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -16,7 +16,7 @@ namespace TileStories.Editor.Tests
         public static readonly string[] Owners =
         {
             "Assets/Framework/Wall/Runtime/Panel/World/", "Assets/Framework/Wall/Runtime/Rules/World/", "Assets/Framework/Wall/Runtime/Lines/World/",
-            "Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs",
+            "Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs", "Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs",
         };
 
         public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
@@ -48,6 +48,36 @@ namespace TileStories.Editor.Tests
             @"|\b(?:const|static\s+readonly)\s+(?:float|double)\s+(?:\w+\s*=\s*[^,;]+,\s*)*\w*(?:Alpha|Ghost|Glow|Opacity|Blur|Tint|Fade\w*S|Gap\w*Pt|Target\w*Pt)\w*\s*=\s*[0-9]*\.?[0-9]+" +
             @"|\b\w*(?:Size|Room)\s*\*\s*[0-9]*\.?[0-9]+f?\b" +
             @"|\.style\s*\.\s*(?:color|backgroundColor|border\w*Color|unityBackgroundImageTintColor)\s*=(?!=)");
+
+        public static readonly Dictionary<string, int> WorldCallAllowed = new() { ["Assets/Framework/Media/Runtime/"] = 0 };
+
+        private static readonly Regex WorldCall = new(@"\.\s*Lay\s*\(|\bPlacingAids\s*\.|\bWorldLayer\b|\bWorldPiece\b|\bPlaceWorldGroup\b|\bWorldItem\b|\bWorldStage\s*\.");
+
+        public static int WorldCalls(string path, string code) =>
+            WorldCallAllowed.Keys.Any(path.StartsWith) ? WorldCall.Matches(Text.Replace(Comment.Replace(code, ""), "\"\"")).Count : 0;
+
+        [Test]
+        public void Media_CallsNoWorld_ItsItemPageGoesThroughTheSkeleton_APlantedLineIsRed()
+        {
+            var errors = new List<string>();
+            foreach (var (dir, allowed) in WorldCallAllowed)
+            {
+                int n = 0;
+                foreach (string file in Directory.GetFiles(dir, "*.cs", SearchOption.AllDirectories))
+                {
+                    string p = file.Replace('\\', '/');
+                    int k = WorldCalls(p, File.ReadAllText(p));
+                    if (k > 0) errors.Add(p + ": " + k + " world call(s): hand the skeleton data (TsItemPage.OpenIn), the container lays it");
+                    n += k;
+                }
+                if (n > allowed) errors.Add(dir + ": " + n + " > its allowance " + allowed);
+            }
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+            const string planted = "var piece = WorldLayer.Of(session).Place(id).Lay(item, PlacingAids.Visit(), origin); /" + "/ group.Lay(\n var s = \"WorldStage.Current\";";
+            Assert.AreEqual(3, WorldCalls("Assets/Framework/Media/Runtime/Page/PlantedWorldPage.cs", planted), "a world call in Media: red (comments and strings do not count)");
+            Assert.AreEqual(0, WorldCalls("Assets/Framework/Wall/Runtime/Panel/World/WorldLayer.cs", planted), "the container itself may");
+            Assert.AreEqual(0, WorldCalls("Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "Item.OpenIn(MediaSettings.PlaceChoice);"), "the one call to the skeleton is no world call");
+        }
 
         public static int LookLines(string path, string code) =>
             Owns(path) || Clients.Contains(path) ? Look.Matches(Text.Replace(Comment.Replace(code, ""), "\"\"")).Count : 0;

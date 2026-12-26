@@ -38,6 +38,8 @@ Checks (each a section in the output):
   14 world by hand     AddComponent<UIDocument>, worldSpaceSizeMode; in screen UI code or outside the wall's own 3D engine (Wall/Runtime)
                         also transform.(local)position =, WorldShowFrameRule.Project(, .WorldToScreenPoint( outside the world container
                         (WallPanelView, WorldLayer, WallPanelFrame, UiDocumentContent) and the app's screen document (AppScreensHost)
+                        and the offscreen preview stage (CardPreviewStage, a render texture: §19c.6); U-MD10: a world call (.Lay(,
+                        PlacingAids., WorldLayer, WorldPiece, PlaceWorldGroup, WorldItem, WorldStage.) in Media's runtime (WorldOwnerGuardTests)
   21 helper by hand    U-KIT-HELPERS-1 (24 Dec): a helper part (EdgeIndicatorView, TsComet, TsShowFrame; the 3D TsHelperArrow, TsHelperFigure,
                         TsMoveArrows, U-KIT-HELPERS-2) built outside the kit (Services/Runtime/Ui:
                         its owner Helpers and the parts that hold one) by `new X(`/`new X {` or a typed field/property `X name = new(`; a client asks
@@ -831,10 +833,19 @@ OWNER_RULES = (
               # the world container (its panels, its layer, its frame) and the app's one screen document
               ("Assets/Framework/Wall/Runtime/Panel/World/WallPanelView.cs", "Assets/Framework/Wall/Runtime/Panel/World/WorldLayer.cs",
                "Assets/Framework/Wall/Runtime/Panel/World/WallPanelFrame.cs", "Assets/Framework/Wall/Runtime/Panel/World/UiDocumentContent.cs",
-               "Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs"),
+               "Assets/Framework/AppShell/Runtime/Router/AppScreensHost.cs",
+               # an offscreen preview stage drawn to a render texture, not the wall (_world-container.md §19c.6, U-MD10)
+               "Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs"),
               "what goes on the wall or in the world goes through the world container (PlaceWorldGroup, group.Lay, PagePlace.World)",
               ("UIDocument", "worldSpaceSizeMode", "osition", "Project", "WorldTo"),
               scope=lambda p, code: _world_scope(p, code) or WORLD_ALWAYS.search(code) is not None),
+    OwnerRule("14 world by hand", "world call in a client",
+              r"\.\s*Lay\s*\(|\bPlacingAids\s*\.|\bWorldLayer\b|\bWorldPiece\b|\bPlaceWorldGroup\b|\bWorldItem\b|\bWorldStage\s*\.",
+              # Media calls no world: its item page goes on the wall through the skeleton (TsItemPage.OpenIn -> WorldStage.Lay; U-MD10)
+              (),
+              "a Media page hands the item skeleton data (TsItemPage.OpenIn); the world container lays it (WorldOwnerGuardTests.WorldCalls)",
+              ("Lay", "PlacingAids", "WorldLayer", "WorldPiece", "PlaceWorldGroup", "WorldItem", "WorldStage"),
+              scope=lambda p, code: p.startswith("Assets/Framework/Media/Runtime/")),
     OwnerRule("14 world by hand", "screen root by hand",
               r"(?<=\.)ScreenRoot\s*\(",
               # the world's screen rows have one door (WorldLayers.Root: the world's screen layer, or Screen UI for Azu; U-WORLD-LAYERS-1)

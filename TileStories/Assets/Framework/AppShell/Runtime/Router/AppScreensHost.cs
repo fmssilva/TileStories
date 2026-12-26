@@ -1,5 +1,6 @@
 // The screens host: the router's views; Back asks inner steps first.
 // IScreenLeave: a screen whose words leave before the view itself.
+// HideUnderPages keeps the world's aids document (an item page on the wall uses its bar; a screen page's ground covers it).
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -126,7 +127,7 @@ namespace TileStories.AppShell
             foreach (var e in root.Children().ToList())
                 if (e != PagesLayer && e != OverlaysLayer && e != NoticesLayer && e != EntryLayer && !(e is PathListView)) Hide(e);
             foreach (var doc in FindObjectsByType<UIDocument>(FindObjectsSortMode.None))
-                if (doc != _document && doc.rootVisualElement != null && Under(doc)) Hide(doc.rootVisualElement);
+                if (doc != _document && doc.rootVisualElement != null && doc.name != WorldLayer.WorldDocumentName && Under(doc)) Hide(doc.rootVisualElement);
         }
 
         private bool Under(UIDocument doc)

@@ -1,6 +1,6 @@
 ﻿// The Top bar (AT-65/136/204/214): every page head's one skeleton.
 // Lead or ✕, title over the path or a subtitle, up to 3 glass trails, a search row, Filters(row) under line A (one gap above and below it);
-// one band behind it all, host-wide from its top edge to the foot + tail, flat to the lowest element's middle (U-KIT-TOPBAR-D); Fade auto.
+// one band behind it all, host-wide from its top edge to the foot + tail, flat to the lowest element's middle (U-KIT-TOPBAR-D); Fade auto; OnWhere settable (U-MD10).
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -70,7 +70,8 @@ namespace TileStories.Services
             BackChevron = Chevron("ts-topbar-back", TsChevron.Left, () => { if (!wasHeld()) onBack?.Invoke(); });
             Back = BackChevron.Button;
             wasHeld = LongPress.On(Back, () => onList?.Invoke());
-            Where = new TsIconButton(TsIcons.Map, "glass", "s", () => onWhere?.Invoke()) { name = "ts-topbar-where" };
+            OnWhere = onWhere;
+            Where = new TsIconButton(TsIcons.Map, "glass", "s", () => OnWhere?.Invoke()) { name = "ts-topbar-where" };
             Where.AddToClassList(RootClass + "__where");
             Where.Context = TsIconButton.InHead;
             Where.HeadPick = ComponentPicks.TopBarDisc;
@@ -115,6 +116,18 @@ namespace TileStories.Services
             Down.style.display = DownChevron.style.display = DisplayStyle.None;
             ShowForm();
         }
+
+        public Action OnWhere
+        {
+            get => _onWhere;
+            set
+            {
+                _onWhere = value;
+                if (Where != null) Where.style.display = value == null ? DisplayStyle.None : DisplayStyle.Flex;
+            }
+        }
+
+        private Action _onWhere;
 
         public TsPanelBar Band { get; private set; }
         public TsText LargeTitle => _large;

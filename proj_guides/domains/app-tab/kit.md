@@ -48,7 +48,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsChevron* | .ts-chevron | `Ui/Components/Page/TsChevron.cs` | The Chevron: Primary opens a panel or page, Secondary a row. | Form; Direction | Levels, Pages, Templates, V12Page |
 | TsChoice | .ts-choice | `Ui/Components/Talk/TsChoice.cs` | The Choice: a list or grid of options, the picked one marked. | Layout; Layouts: list, grid | Pages, V12Page |
 | TsComet* | .ts-comet | `Ui/Effects/Comet/TsComet.cs` | The App tab effect «Comet»: a gold trail along a path. | Ribbon | - |
-| TsCommandRows | .ts-commands | `Ui/Components/Page/TsCommandRows.cs` | The Command rows: an item's two floors of commands (AT-208, MD-475/476). | Form; Fill; Folded | Level4, Pages, V12Page |
+| TsCommandRows | .ts-commands | `Ui/Components/Page/TsCommandRows.cs` | The Command rows: an item's two floors of commands (AT-208, MD-475/476). | Form; Fill; Folded | Level4, Pages, V12Page, DemoWorldStage |
 | TsCompare* | .ts-compare | `Ui/Components/Media/TsCompare.cs` | The compare frame: then over now, cut at a handle or faded. | Framed | Pages |
 | TsDemoArc | .ts-demo-arc | `Ui/Components/Show/TsDemoArc.cs` | The demo ring's dashed arc: the turn path drawn over a 3D tile. | - | V12Page |
 | TsDemoHand* | - | `Ui/Components/Show/TsDemoHand.cs` | The App tab's «Demo hand» (1.2.7, DC-218): one layer over the whole screen that paints the guide's hand (the guidance finger, 30 x 39, | - | Marks |
@@ -79,7 +79,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsPointMarker* | .ts-pointmarker | `Ui/Components/Page/TsPointMarker.cs` | The Point marker: a numbered disc in its number's category colour. | Number; Chosen; Path | Pages, TapLooks |
 | TsScroll* | .ts-scroll | `Ui/Components/Page/TsScroll.cs` | The page scroller: no bars, fades its cuts, glides, carries drags. | FillPage; Centre | Level4 |
 | TsShowFrame | .ts-show-frame | `Ui/Components/Show/TsShowFrame.cs` | The App tab's «Show frame»: camera corners round what is shown. | Look; Looks: show, scan, target | Helpers, V12Page |
-| TsStage* | .ts-stage | `Ui/Components/Media/TsStage.cs` | The Stage: what stands in an item's frame, its slots (U-KIT-ITEM). | - | ItemPage |
+| TsStage* | .ts-stage | `Ui/Components/Media/TsStage.cs` | The Stage: what stands in an item's frame, its slots (U-KIT-ITEM). | - | ItemPage, DemoWorldStage |
 | TsStatusRow* | .ts-statusrow | `Ui/Components/Messages/TsStatusRow.cs` | The status row: a state told on its own glass row. | - | V12Page |
 | TsTimeline | .ts-timeline | `Ui/Components/Timeline/TsTimeline.cs` | The Timeline: Media's lanes, period grid, or dated story events. | Look; Direction | TapLooks, Timeline |
 | TsTopBar | .ts-topbar | `Ui/Components/Page/TsTopBar.cs` | The Top bar (AT-65/136/204/214): every page head's one skeleton. | - | Level4, Pages, Templates, V12Page |
@@ -170,7 +170,7 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | entry | file | what | calls |
 |---|---|---|---|
 | IWorldStage | `Ui/Screens/IWorldStage.cs` | The world container's door for the kit's skeletons (IWorldStage, WorldStage, WorldGround, IWorldSight). | Use, ResetStaticState |
-| WorldLayer | `Wall/Runtime/Panel/World/WorldLayer.cs` | The wall's world layer: band, rows, places, inert count, pieces at once. | LeaveTheWall, PieceOf, Place, StateOf, Enter, Sees, SeeThrough, InertOf, Hold, Dispose, Keep, Admit, ReturnLaid, Undo, Return, PieceClear, LaidRects, FreeArea, Of, Use, Add, Rows, Covers, Band, ScreenRoot, WorldRoot, ScreenObstacles, OnScreenPx |
+| WorldLayer | `Wall/Runtime/Panel/World/WorldLayer.cs` | The wall's world layer: band, rows, places, inert count, pieces at once. | LeaveTheWall, PieceOf, Place, StateOf, Enter, Sees, Takes, Lay, SeeThrough, InertOf, Hold, Dispose, Keep, Admit, ReturnLaid, Undo, Return, PieceClear, LaidRects, FreeArea, Of, Use, Add, Rows, Covers, Band, ScreenRoot, WorldRoot, ScreenObstacles, OnScreenPx |
 | WorldLayers | `Wall/Runtime/Panel/World/WorldLayers.cs` | The one door for depth and draw order in the world. | Seat, Tag, Root, Place |
 | WorldStackRule | `Wall/Runtime/Rules/World/WorldStackRule.cs` | The world's one draw order: distance from the wall, then bands. | Depth, Mark, Piece, Body, Shadow, Rank, Bodies, Order, Numbered, Range, LayerOf, Row, Inside, Covered, BarEdge, Edge, Tuck |
 | PlaceWorldGroup | `Wall/Runtime/Panel/World/PlaceWorldGroup.cs` | One place in the world: state, one panel, laid pieces. | Enter, Apply, Open, ClosePanel, Print, StopPrint, ReturnAll, Lay, Spot, Fit |

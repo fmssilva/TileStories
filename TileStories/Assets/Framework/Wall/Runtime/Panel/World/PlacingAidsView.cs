@@ -1,6 +1,6 @@
 // A laid piece's screen aids, asked of Helpers.Show, one set a piece.
 // The target outline (Target), the carry arrow (CarryArrow), the flight's trail (Trail), the phone's light run glued to the piece (Turn: the true angle, the edge light, kept in
-// the free area), the visitor figure in the world (Walk, 3D Helpers), the snapped corners, the snap celebration (Helpers.Celebrate: Full = Snap, Soft = Resnap) and the bar.
+// the free area), the visitor figure in the world (Walk, 3D Helpers), the snapped corners, the snap celebration (Helpers.Celebrate: Full = Snap, Soft = Resnap) and the bar (ButtonsWidth: its keys as laid out).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -118,8 +118,22 @@ namespace TileStories.Wall
             {
                 int n = 0;
                 foreach (var c in Commands.Item.Children())
-                    if (c.style.display != DisplayStyle.None) n++;
+                    if (c.style.display != DisplayStyle.None && !c.ClassListContains(TsCommandRows.DroppedClass)) n++;
                 return n;
+            }
+        }
+
+        public float ButtonsWidth
+        {
+            get
+            {
+                float w = 0f;
+                foreach (var c in Commands.Item.Children())
+                {
+                    if (c.style.display == DisplayStyle.None || c.resolvedStyle.display == DisplayStyle.None || float.IsNaN(c.layout.width)) continue;
+                    w += c.layout.width + c.resolvedStyle.marginLeft + c.resolvedStyle.marginRight;
+                }
+                return w;
             }
         }
 

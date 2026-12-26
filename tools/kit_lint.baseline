@@ -554,8 +554,6 @@ Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs: scrollOf
 
 ## 14 world by hand · world placement outside the world container (U-KIT-GUARD2 snapshot); a reason a line
 Assets/Framework/Card/Runtime/ArPlacement/ArPlacementService.cs: transform.localPosition= x2 (world by hand) | why: finding 25: places the AR model by hand → group.Lay: U-WC2
-Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs: transform.localPosition= x2 (world by hand) | why: not in U-KIT-AUDIT2: an offscreen preview stage (render texture), not the wall → U-WC2, or an owner exemption (a question to the Architect)
-Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs: transform.position= x1 (world by hand) | why: not in U-KIT-AUDIT2: an offscreen preview stage (render texture), not the wall → U-WC2, or an owner exemption (a question to the Architect)
 Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs: WorldShowFrameRule.Project( x3 (world by hand) | why: finding 25: projects the wall to place Azu by hand → group.Lay: U-WC2
 Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs: WorldShowFrameRule.Project( x1 (world by hand) | why: finding 25: projects the place's corners by hand → group.Lay: U-WC2
 

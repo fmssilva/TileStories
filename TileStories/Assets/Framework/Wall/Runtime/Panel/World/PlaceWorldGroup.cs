@@ -1,6 +1,6 @@
 // One place in the world: state, one panel, laid pieces.
 // Enter sets the state and Apply shows each child as PlaceGroupRule's PlaceView says (the one applier: identity, region, page, laid pieces, others; the panel docks when its page says so or when it is Crowded by laid pieces). Open puts a content beside the place (WP-48);
-// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule; a slot waits while its piece still returns); ReturnAll and StopPrint act per owner (ReturnAll(owner) unpins what that owner pinned in place); a Pinned item already in the world is pinned in place, never laid again (U-WC2-SELECT-1); Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client. A Snap spot is its item's 3 points, else its place's outline box (WorldMatchRule, U-WC2-6), else centred on the place's undisplaced symbol at the item's size (a tab or a displacement never drags its piece).
+// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule; a slot waits while its piece still returns); ReturnAll and StopPrint act per owner (ReturnAll(owner) unpins what that owner pinned in place; ReturnAll() spares pinned pieces: an open item page's item stays and its place stays Inside when its panel closes, U-MD10); a Pinned item already in the world is pinned in place, never laid again (U-WC2-SELECT-1); Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client. A Snap spot is its item's 3 points, else its place's outline box (WorldMatchRule, U-WC2-6), else centred on the place's undisplaced symbol at the item's size (a tab or a displacement never drags its piece).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -133,7 +133,23 @@ namespace TileStories.Wall
                 _layer.Leave(p);
                 UnityEngine.Object.Destroy(p.gameObject);
             }
-            if (PlaceGroupRule.HoldsAPanel(State)) Enter(PlaceState.Rest);
+            if (PlaceGroupRule.HoldsAPanel(State) && !HoldsAPage) Enter(PlaceState.Rest);
+        }
+
+        internal void HoldPage(bool on)
+        {
+            PlaceState from = on ? PlaceState.Rest : PlaceState.Inside, to = on ? PlaceState.Inside : PlaceState.Rest;
+            if (State == PlaceState.Placing) { if (_before == from || (on && _before == PlaceState.OnTap)) _before = to; }
+            else if (State == from || (on && State == PlaceState.OnTap)) Enter(to);
+        }
+
+        private bool HoldsAPage
+        {
+            get
+            {
+                foreach (var p in _pieces) if (p != null && p.HoldsBar && !p.Returning) return true;
+                return false;
+            }
         }
 
         public IReadOnlyList<PrintSlot> Printing => _print;
@@ -159,7 +175,7 @@ namespace TileStories.Wall
         {
             bool any = false;
             foreach (var p in new List<WorldPiece>(_pieces))
-                if (p != null && !p.Returning && (owner == null || p.Item.Owner == owner))
+                if (p != null && !p.Returning && (owner == null ? !p.Pinned : p.Item.Owner == owner))
                 {
                     p.Return(SlotOf(p) ?? p.Origin);
                     any = true;

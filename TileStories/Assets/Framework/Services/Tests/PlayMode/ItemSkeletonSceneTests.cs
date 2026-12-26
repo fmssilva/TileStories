@@ -1,6 +1,6 @@
 // The item page skeleton (TsItemPage, U-KIT-ITEM) on its demo page.
 // The divider: the item whole above a block minimum, the magnets on release, a flick, the hide line and ⌃, instant under Reduce motion; full view a
-// state (not on the path, ‹ leaves it first, the panel and scroll back); the state after a link and back; the play list, the points, the world hook.
+// state (not on the path, ‹ leaves it first, the panel and scroll back); the state after a link and back; the play list, the points, the world door (U-MD10).
 using System.Collections;
 using System.IO;
 using NUnit.Framework;
@@ -264,12 +264,12 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheWorldHook_LaysTheItemBlock_AndTheScreenTakesItBack()
+        public IEnumerator TheWorldDoor_TakesTheItemOffThePage_AndTheScreenGivesItBack()
         {
             yield return Show(ComponentGalleryItemPage.World);
             var item = ComponentGalleryItemPage.Shown;
             Assert.AreEqual(PagePlace.World, item.Place);
-            Assert.AreEqual("item-demo-world", item.ItemBlock.parent?.name, "the client's hook holds the item block");
+            Assert.IsNull(item.ItemBlock.panel, "the world stage (the demo's stand-in) shows the item; the page lends it its commands (U-MD10)");
             Assert.IsTrue(item.View.Root.ClassListContains(TsItemPage.WorldClass));
             item.SetPlace(PagePlace.Screen);
             yield return null;

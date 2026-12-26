@@ -1,4 +1,5 @@
-// Media's remembered choices as setting keys: columns, speed, compare, gyro, captions (sound.captions).
+// Media's remembered choices as setting keys: columns, speed, compare, gyro, captions, place.
+// PlaceChoice: media.place, screen or wall, the item page's one read and write (U-MD10).
 // Changed on their screen, kept for every visit (SE-26); the page reads a key at open and writes it on change.
 using TileStories.Services;
 
@@ -20,7 +21,7 @@ namespace TileStories.Media
             keys.Declare(new SettingKey(Compare, Owner, SettingArea.Media, SettingKind.Choice, Slide, options: "slide|fade", editorRow: "1.2.9", reader: "MediaItemPage", inSettings: false));
             keys.Declare(new SettingKey(Gyro, Owner, SettingArea.Media, SettingKind.Bool, "off", editorRow: "1.2.9", reader: "PanoramaPiece", inSettings: false));
             keys.Declare(new SettingKey(Plan360, Owner, SettingArea.Media, SettingKind.Bool, "on", editorRow: "1.2.9", reader: "PanoramaPiece (B2)", inSettings: false));
-            keys.Declare(new SettingKey(Place, Owner, SettingArea.Media, SettingKind.Choice, "screen", options: "wall|screen", editorRow: "1.2.9", reader: "MediaItemPage (B2)", inSettings: false));
+            keys.Declare(new SettingKey(Place, Owner, SettingArea.Media, SettingKind.Choice, "screen", options: "wall|screen", editorRow: "1.2.9", reader: "MediaItemPage", inSettings: false));
             keys.Declare(new SettingKey(ResumeAsk, Owner, SettingArea.Media, SettingKind.Choice, "ask", options: "ask|go_on|from_start", scope: SettingScope.Wall, editorRow: "1.2.9", reader: "Media resume (B2)", inSettings: false));
         }
 
@@ -30,6 +31,12 @@ namespace TileStories.Media
         {
             get => Keys.Int(Columns);
             set => Keys.Set(Columns, value);
+        }
+
+        public static PagePlace PlaceChoice
+        {
+            get => Keys.Choice(Place) == "wall" ? PagePlace.World : PagePlace.Screen;
+            set => Keys.Set(Place, value == PagePlace.World ? "wall" : "screen");
         }
 
         public static bool CaptionsOn(bool author) => Keys.Picked(Captions, out _) ? Keys.Bool(Captions) : author;

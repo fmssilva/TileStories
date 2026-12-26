@@ -128,6 +128,14 @@ class OwnerRuleTests(unittest.TestCase):
         self.assertEqual({}, rule("world by hand").hits("Assets/Framework/Wall/Runtime/Markers/World/MarkerView.cs", engine))
         self.assertEqual(["transform.position="], list(rule("world by hand").hits("Assets/Framework/Media/Runtime/Page/X.cs", engine)))
 
+    def test_14_a_planted_world_call_in_media_is_red_the_container_and_the_preview_stage_not(self):
+        code = "class P { void A() { var p = WorldLayer.Of(s).Place(id).Lay(item, PlacingAids.Visit(), o); } }"
+        self.assertEqual(3, len(hit("world call in a client", "Assets/Framework/Media/Runtime/Page/Planted.cs", code)))
+        self.assertEqual([], hit("world call in a client", "Assets/Framework/Wall/Runtime/Panel/World/WorldLayer.cs", code))
+        self.assertEqual([], hit("world call in a client", "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "class P { void A() { Item.OpenIn(c); } }"))
+        stage = "class S { void A() { transform.position = p; transform.localPosition = q; } }"
+        self.assertEqual([], hit("world by hand", "Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs", stage))
+
     def test_21_a_planted_3d_helper_is_red_helpers_not(self):
         code = "class V { TsMoveArrows _arrows = new(t, false); void A() { var a = new TsHelperArrow(t); var f = new TsHelperFigure { }; } }"
         self.assertEqual(["TsMoveArrows _arrows=new(", "new TsHelperArrow(", "new TsHelperFigure {"], sorted(hit("helper by hand", CARD, code)))

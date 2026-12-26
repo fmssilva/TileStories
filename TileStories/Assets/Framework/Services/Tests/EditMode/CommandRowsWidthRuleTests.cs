@@ -1,5 +1,5 @@
 // The world command bar's width and place (§20, §20b b4).
-// = the piece; never below the buttons at a finger each; never above 90 % of the screen; kept on screen at an edge; base below what is seen → up inside the piece.
+// = the piece; never below the buttons at a finger each, nor below its keys as laid out; never above 90 % of the screen; kept on screen at an edge; base below what is seen → up inside the piece.
 using NUnit.Framework;
 using TileStories.Services;
 
@@ -49,6 +49,16 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(inside);
             var (left, _) = CommandRowsWidthRule.Of(new ScreenRect(-60, 220, 140, 90), 4, Target, Gap, BarH, ScreenW, Seen, Gap);
             Assert.AreEqual(0, left.L, 1e-9);
+        }
+
+        [Test]
+        public void WiderKeysThanAFingerEach_TheBarTakesTheirLaidOutWidth_StillOnScreen()
+        {
+            var (bar, _) = CommandRowsWidthRule.Of(new ScreenRect(200, 160, 150, 120), 4, Target, Gap, BarH, ScreenW, Seen, Gap, 300);
+            Assert.AreEqual(300, bar.W, 1e-9, "a page's keys (a speed pill) as laid out");
+            Assert.AreEqual(Seen.Right - 300, bar.L, 1e-9, "slid in, never cut at the edge");
+            var (wide, _) = CommandRowsWidthRule.Of(new ScreenRect(200, 160, 150, 120), 4, Target, Gap, BarH, ScreenW, Seen, Gap, 900);
+            Assert.AreEqual(ScreenW, wide.W, 1e-9, "never wider than the screen");
         }
     }
 }

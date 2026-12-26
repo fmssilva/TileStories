@@ -8024,7 +8024,7 @@
           }
          ],
          "default": "rest",
-         "help": "Opens the item page skeleton with demo data in the Game view, in the four looks, at the picked moment: at rest, dragged, the panel at its highest or hidden with ⌃, full view with its commands and after their seconds, the play list's first playing, a numbered point open, the item laid in the world.",
+         "help": "Opens the item page skeleton with demo data in the Game view, in the four looks, at the picked moment: at rest, dragged, the panel at its highest or hidden with ⌃, full view with its commands and after their seconds, the play list's first playing, a numbered point open, the item laid in the world (a stand-in world without a wall; on the running wall: 1.2.8 › The item page in the world).",
          "unity": "ComponentGalleryItemPage (Services/Dev/ComponentGallery), ItemPageRows (Services/Editor/Design)"
         }
        ]
@@ -9073,6 +9073,17 @@
          "help": "Read only: a picture, then and now or an animation that has a spot (w:) on its place shows a See through key on its item page; the key opens a ruler at the first value (--ts-cmp-see-through, 50 %; the App tab's token) and the piece is drawn on its spot, over the camera live or framed on the flat wall's photo, through to the wall by the ruler's amount; the page clears to the ruler and Done, and back leaves See through before the full view. Video, audio, 3D, 360 and a piece without a spot have no key. It is the world's surface layer, flush on the wall (World layers). The play button opens it on the running wall over the nearest place, one a press: the first value, 20 %, 80 %, closed (Play first).",
          "block": "U-WC2-6b",
          "mark": "new (U-WC2-6b)"
+        },
+        {
+         "id": "app.design-system.in-the-world.item-page",
+         "name": "The item page in the world",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "ItemPageWorldDemo",
+         "help": "The Media item page on the running wall, through its skeleton and the world container (U-MD10): the visitor's Wall choice (media.place) opens a picture, a then and now, an animation or a video in the world, its piece laid at its place (with a spot) or floating, its commands on the piece's bar, the page's description and its item bar in the dock; full fades the piece in place, See through draws it on its spot, ‹ leaves a state, then the page, and the piece flies back. 3D, 360 and audio stay on the screen. The play button steps through it on the nearest place, one a press: snapped, full, See through, a video floating, closed (Play first).",
+         "block": "U-MD10",
+         "mark": "new (U-MD10)"
         },
         {
          "id": "app.design-system.in-the-world.full-background",

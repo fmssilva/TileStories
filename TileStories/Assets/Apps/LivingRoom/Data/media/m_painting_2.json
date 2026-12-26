@@ -29,5 +29,9 @@
         "c1700"
       ]
     }
-  ]
+  ],
+  "world": {
+    "verb": "fit",
+    "w": "w:painting"
+  }
 }

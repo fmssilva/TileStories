@@ -1,6 +1,6 @@
 ﻿// The Command rows: an item's two floors of commands (AT-208, MD-475/476).
 // Row 1 this item's (a sunk tier, also for one control: sized to it, or the full width with Fill), row 2 the ones every item has. KIT-U4A: no divider, --ts-commands-* sizes;
-// U-MD-B1 a1: the body paints nothing, the item tier its level-4 pick (sunk); One (Full, md-23) is one glass capsule; World (U-WC2-4): row 1 only, under a piece in the world; Folded (U-WC2-8a): the rows fade (motion gate) to one TsChevron tab that unfolds them.
+// U-MD-B1 a1: the body paints nothing, the item tier its level-4 pick (sunk); One (Full, md-23) is one glass capsule; World (U-WC2-4): row 1 only, under a piece in the world; Folded (U-WC2-8a): the rows fade (motion gate) to one TsChevron tab that unfolds them; LendTo (U-MD10): both rows' commands, gaps left, move into another's item row (a piece's World bar) until given back; FitTo: whole keys leave (DroppedClass) so the rest fits, never clipped.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -137,6 +137,68 @@ namespace TileStories.Services
             gap.AddToClassList(Block + "__gap");
             All.Add(gap);
             return gap;
+        }
+
+        public IDisposable LendTo(TsCommandRows other)
+        {
+            var moved = new System.Collections.Generic.List<(VisualElement Child, VisualElement Row, int At)>();
+            if (other == null || other == this) return new Lent(moved);
+            foreach (var row in new[] { Item, All })
+            {
+                var children = new System.Collections.Generic.List<VisualElement>(row.Children());
+                for (int i = 0; i < children.Count; i++)
+                {
+                    if (children[i].ClassListContains(Block + "__gap")) continue;
+                    moved.Add((children[i], row, i));
+                    other.Item.Add(children[i]);
+                }
+            }
+            other.Item.style.display = DisplayStyle.Flex;
+            return new Lent(moved);
+        }
+
+        private sealed class Lent : IDisposable
+        {
+            private System.Collections.Generic.List<(VisualElement Child, VisualElement Row, int At)> _moved;
+
+            public Lent(System.Collections.Generic.List<(VisualElement Child, VisualElement Row, int At)> moved) => _moved = moved;
+
+            public void Dispose()
+            {
+                if (_moved == null) return;
+                foreach (var (child, row, at) in _moved)
+                {
+                    child.RemoveFromClassList(DroppedClass);
+                    row.Insert(Mathf.Min(at, row.childCount), child);
+                }
+                _moved = null;
+            }
+        }
+
+        public const string DroppedClass = KeyClass + "--dropped";
+        private readonly System.Collections.Generic.Dictionary<VisualElement, float> _widths = new();
+
+        public int FitTo(float room, float gap)
+        {
+            var keys = new System.Collections.Generic.List<VisualElement>();
+            float need = gap;
+            foreach (var c in Item.Children())
+            {
+                if (c.style.display == DisplayStyle.None) continue;
+                if (!c.ClassListContains(DroppedClass) && !float.IsNaN(c.layout.width) && c.layout.width > 0f) _widths[c] = c.layout.width;
+                if (!_widths.TryGetValue(c, out float w)) continue;
+                keys.Add(c);
+                need += w + gap;
+            }
+            int dropped = 0;
+            foreach (var k in keys)
+            {
+                bool keep = k.ClassListContains(MainKeyClass) || k is TsIconButton b && b.Strong;
+                bool drop = need > room && !keep;
+                if (drop) { need -= _widths[k] + gap; dropped++; }
+                k.EnableInClassList(DroppedClass, drop);
+            }
+            return dropped;
         }
 
         private static int Shown(VisualElement row)

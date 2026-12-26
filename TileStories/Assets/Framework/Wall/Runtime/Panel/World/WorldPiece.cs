@@ -1,6 +1,6 @@
 // A laid piece: dock to spot and back; the visitor handles it.
 // Leaves the dock and flies by WorldFlyRule (trail, printer tilt; spot on screen) or rests where the true angle from the free area's centre leaves it (EdgeGuideRule.Bearing; a corner zone = the corner), clear of the dock, the side rows and the Guide by the chevron's room (off screen, phone chevron at that angle; the visitor figure on the floor where StandingFlow says, FigureAt), outline + arrow while carried, one overlap snap, then corners + cue + haptic + celebrate (s20); a Float piece rests in its slot of the layer's gallery (WorldLayer.Arrange, WorldArrangeRule: its size, its depth layer, a glide when its slot changes; WorldItem: WidthM from its record's width_cm, Framed from its frame and kind); its bar (TsCommandRows world) under it by CommandRowsWidthRule; Return flies it back to its dock (no dock rect: the dock row, else the nearest edge), still counted by the budget and never touched until gone.
-// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass after its PieceGestures; every decision is a rule's (SnapAidRule, WorldFlyRule, PieceTransformRule). LiftM: 1 cm off the wall plane. A press moved past the slop lifts a snapped piece, a tap opens its bar and its controls (PieceControlsView); snap party Full then Soft; the bar folds after --ts-duration-bar-hold (not under a screen reader), one open at a time, never on another piece (OnAnother: above the piece, else inside it). U-WC2-8g: a Pose (the aids' centre and size, the visitor's twist, tilt and size with magnets), re-snap only near the automatic pose, Reset (double tap, its button) flies it home, Close (X) flies it to its dock. U-WC2-8h: a Depth on the pose seats it off the wall (Seat; off the wall it stays in the room, never rested at the screen edge: PieceTransformRule.Guided), the move arrows (PieceGizmoView, Along: one axis, z with the depth and near limits), the body cut at the wall and its shadow (PictureQuadContent, the look read from the kit's tokens: Dress), the arrows close on a tap elsewhere or after gizmo_hide_s; WorldPiece.Tick is a profiler marker. U-WC2-8QA: a drag whose ray grazes the wall waits (PieceTransformRule.OnPlane); a re-snap after the first needs the place's magnet too (Resnaps); a turn is never a carry (BeginTurn lets go), so a piece turned back into its magnets re-snaps. U-WC2-8c: Follow (PieceFollow, SnapAidRule.Keep on its spot's share of the free area): the active, untouched snapped piece glides Away to the Guide rest, comes back by the settle flight with a Soft party; Stay, a moved or carried piece never follow; a lowered phone (WorldLayer.Lowered) still lets go, never brings it back, freezes it on the glass, no chevron; a place still in the area leaves by its nearest side (EdgeGuideRule.Nearest), the size eases with the flight, the chevron's room kept between the piece and the area's edge, a find with its place off rests it again; a moved piece is never pulled to the edge; a piece off the free area hides its bar. U-WC2-MARK: the body's draw order is the layer's (StackOf: on the wall while snapped and untouched, else floating), its seen quad (SeenQuad) tucks its place's medallion. U-WC2-DEPTH: floats start WorldDepth.FrontCm off the wall; WallCm (its body's distance from the wall) is the stack's key. U-WORLD-FACES: Wall = the face it stands in front of (its place's marker's, else the face nearest where it was let go, picked again after each carry; a new free piece the face its view ray hits; a free piece let go past a corner moves onto the face under the finger: Reface): every seat, body, drag plane and gizmo axis reads it. U-WC2-6: WorldItem.Fit (its place's box or its 3 points, WorldMatchRule) gives a fitted piece its spot's size and turn. U-WC2-SELECT-1: its facts for WorldKeepRule (Facts: Pinned (PinnedBy, from WorldItem.Pinned or pinned in place), Importance, Touched, Order, active, moved).
+// Made by PlaceWorldGroup.Lay, ticked by WorldLayer's one pass after its PieceGestures; every decision is a rule's (SnapAidRule, WorldFlyRule, PieceTransformRule). LiftM: 1 cm off the wall plane. A press moved past the slop lifts a snapped piece, a tap opens its bar and its controls (PieceControlsView); snap party Full then Soft; the bar folds after --ts-duration-bar-hold (not under a screen reader), one open at a time, never on another piece (OnAnother: above the piece, else inside it). U-WC2-8g: a Pose (the aids' centre and size, the visitor's twist, tilt and size with magnets), re-snap only near the automatic pose, Reset (double tap, its button) flies it home, Close (X) flies it to its dock. U-WC2-8h: a Depth on the pose seats it off the wall (Seat; off the wall it stays in the room, never rested at the screen edge: PieceTransformRule.Guided), the move arrows (PieceGizmoView, Along: one axis, z with the depth and near limits), the body cut at the wall and its shadow (PictureQuadContent, the look read from the kit's tokens: Dress), the arrows close on a tap elsewhere or after gizmo_hide_s; WorldPiece.Tick is a profiler marker. U-WC2-8QA: a drag whose ray grazes the wall waits (PieceTransformRule.OnPlane); a re-snap after the first needs the place's magnet too (Resnaps); a turn is never a carry (BeginTurn lets go), so a piece turned back into its magnets re-snaps. U-WC2-8c: Follow (PieceFollow, SnapAidRule.Keep on its spot's share of the free area): the active, untouched snapped piece glides Away to the Guide rest, comes back by the settle flight with a Soft party; Stay, a moved or carried piece never follow; a lowered phone (WorldLayer.Lowered) still lets go, never brings it back, freezes it on the glass, no chevron; a place still in the area leaves by its nearest side (EdgeGuideRule.Nearest), the size eases with the flight, the chevron's room kept between the piece and the area's edge, a find with its place off rests it again; a moved piece is never pulled to the edge; a piece off the free area hides its bar. U-WC2-MARK: the body's draw order is the layer's (StackOf: on the wall while snapped and untouched, else floating), its seen quad (SeenQuad) tucks its place's medallion. U-WC2-DEPTH: floats start WorldDepth.FrontCm off the wall; WallCm (its body's distance from the wall) is the stack's key. U-WORLD-FACES: Wall = the face it stands in front of (its place's marker's, else the face nearest where it was let go, picked again after each carry; a new free piece the face its view ray hits; a free piece let go past a corner moves onto the face under the finger: Reface): every seat, body, drag plane and gizmo axis reads it. U-WC2-6: WorldItem.Fit (its place's box or its 3 points, WorldMatchRule) gives a fitted piece its spot's size and turn. U-WC2-SELECT-1: its facts for WorldKeepRule (Facts: Pinned (PinnedBy, from WorldItem.Pinned or pinned in place), Importance, Touched, Order, active, moved). U-MD10: Closed (the visitor's ✕), for an item page's piece; HoldsBar: its bar (the page's commands) open while it stands, never folded by time or another piece; KeptAway: faded while its page is full (WorldLayer.Refade).
 using System;
 using System.Collections.Generic;
 using Unity.Profiling;
@@ -173,6 +173,7 @@ namespace TileStories.Wall
         internal KeepFacts Facts => new(Order, Item?.Importance ?? 0, Pinned, _layer != null && _layer.Active == this, Handled || Carried, Touched);
 
         public event Action<WorldPiece> Snapped;
+        public event Action<WorldPiece> Closed;
 
         internal static WorldPiece Make(PlaceWorldGroup group, WorldLayer layer, WorldItem item, PlacingAids aids, Func<Vector3[]> spot, Rect? origin, FlyKind kind = FlyKind.Switch, Transform face = null)
         {
@@ -290,6 +291,8 @@ namespace TileStories.Wall
 
         public void Fade(bool gone) => _alphaTo = gone ? 0f : 1f;
 
+        public bool KeptAway { get; set; }
+
         private bool Unfreeze()
         {
             _alphaTo = 1f;
@@ -321,6 +324,8 @@ namespace TileStories.Wall
             _controls.Show(default, default, false, false, false, false, false, false);
             _view.Show(default, null, null, EdgeSide.None, 0f, SeenRect, Area, null);
             _view.ShowWalk(default);
+            _view.Bar(null);
+            BarRect = null;
             return true;
         }
 
@@ -465,8 +470,8 @@ namespace TileStories.Wall
                 }
             }
             if (step == PlacingStep.Snapped && !IsSnapped) Snap(spotCentre);
-            if (step == PlacingStep.Float && !Flying && !Carried && !_barShown) OpenBar();
-            if (BarOpen && !Carried && SnapAidRule.BarFolds(Time.unscaledTimeAsDouble - _barTouched, KitTheme.Number(HoldToken), ScreenReader())) FoldBar();
+            if (!Flying && !Carried && (HoldsBar ? !BarOpen : step == PlacingStep.Float && !_barShown)) OpenBar();
+            if (BarOpen && !HoldsBar && !Carried && SnapAidRule.BarFolds(Time.unscaledTimeAsDouble - _barTouched, KitTheme.Number(HoldToken), ScreenReader())) FoldBar();
             if (IsSnapped && _settle && hasSpot)
             {
                 FlyTo(spotCentre);
@@ -610,8 +615,10 @@ namespace TileStories.Wall
                 return;
             }
             double target = KitTheme.Number(TouchToken), gap = KitTheme.Number(GapToken);
+            _view.Commands.FitTo((float)Math.Min(area.W, frame.W * CommandRowsWidthRule.MaxShare), (float)gap);
             float h = BarHeight();
-            var (bar, inside) = CommandRowsWidthRule.Of(new ScreenRect(SeenRect.x, SeenRect.y, SeenRect.width, SeenRect.height), n, target, gap, h, frame.W, area, gap);
+            var (bar, inside) = CommandRowsWidthRule.Of(new ScreenRect(SeenRect.x, SeenRect.y, SeenRect.width, SeenRect.height), n, target, gap, h, frame.W, area, gap,
+                _view.ButtonsWidth + (n + 1) * gap);
             if (!inside && OnAnother(bar))
             {
                 var above = new ScreenRect(bar.L, SeenRect.yMin - gap - h, bar.W, h);
@@ -767,10 +774,12 @@ namespace TileStories.Wall
 
         public Transform Wall => _wall != null ? _wall : (_wall = _spotFace != null ? _spotFace : _layer.Session.Faces.Near(_centre));
 
+        public bool HoldsBar { get; set; }
+
         public void OpenBar()
         {
             _layer?.Touch(this);
-            if (_open != null && _open != this && _open.BarOpen) _open.FoldBar(false);
+            if (_open != null && _open != this && _open.BarOpen && !_open.HoldsBar) _open.FoldBar(false);
             _open = this;
             BarOpen = _barShown = true;
             _barTouched = Time.unscaledTimeAsDouble;
@@ -1017,6 +1026,7 @@ namespace TileStories.Wall
             if (this == null || Returning) return;
             if (Group != null) Group.Close(this);
             else Return();
+            Closed?.Invoke(this);
         }
 
         public const string GizmoAlphaToken = "--ts-cmp-gizmo-alpha", GhostToken = "--ts-cmp-piece-ghost", DashToken = "--ts-space-2", GapToken2 = "--ts-space-1";

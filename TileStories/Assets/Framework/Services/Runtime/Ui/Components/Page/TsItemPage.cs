@@ -1,6 +1,6 @@
 // The item page skeleton (U-KIT-ITEM, level 5): one item over a PageView.
 // Head, the item block (stage, commands), one divider to the description panel (2 magnets, ⌃), the Item bar; full view a state of the
-// same page (not on the path), its ground and inert wall from the world (IWorldStage); See through a state too: the piece on its place, translucent (U-WC2-6b); panel lists, points; LayItem.
+// same page (not on the path), its ground and inert wall from the world (IWorldStage); See through a state too (U-WC2-6b); panel lists, points; PagePlace.World (U-MD10): the item laid by the world door (WorldStage.Lay), the commands lent to its bar (back on the page while full or See through), full fades it in place; a client's key and invitation follow the place (PlaceKey, PlaceInvite).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -66,7 +66,8 @@ namespace TileStories.Services
                 if (IsFull) View.Bar.Spare = _fullLine;
             }
         }
-        public Func<VisualElement, IDisposable> LayItem { get; set; }
+        public string PlaceId { get; set; } = "";
+        public bool Takes => !_left && ItemId != "" && WorldStage.Current?.Takes(ItemId) == true;
 
         public bool IsFull => State.Full;
         public bool SeeingThrough => _sight != null;
@@ -78,11 +79,14 @@ namespace TileStories.Services
         public ItemSplitRule.Room Room { get; private set; }
 
         public event Action<bool> FullChanged;
+        public event Action<PagePlace> PlaceChanged;
 
         private readonly ScrollPart _scroll;
         private readonly IVisualElementScheduledItem _clock;
         private TsIconButton _fullKey;
-        private IDisposable _laid;
+        private IWorldLaid _laid;
+        private IDisposable _lent;
+        private TsIconButton _placeKey;
         private float _shownAt = -1f, _naturalFor = float.NaN, _natural;
         private bool _labelsDecided, _left;
         private string _fullLine = "";
@@ -162,6 +166,7 @@ namespace TileStories.Services
             Panel.Scroll.verticalScroller.valueChanged += v => { if (!_scroll.Holding) State.Scroll = v; };
 
             view.Path.BackInside = LeaveState;
+            view.Path.ToScreen = () => { if (_left || Place != PagePlace.World) return false; SetPlace(PagePlace.Screen); return true; };
             Column.RegisterCallback<GeometryChangedEvent>(_ => Lay());
             ItemBlock.RegisterCallback<GeometryChangedEvent>(_ => Lay());
             view.Page.RegisterCallback<CustomStyleResolvedEvent>(Restyled);
@@ -186,6 +191,20 @@ namespace TileStories.Services
             if (key != null) key.Strong = IsFull;
         }
 
+        public void PlaceInvite(VisualElement invite)
+        {
+            _placeInvite = invite;
+            ShowPlace();
+        }
+
+        private VisualElement _placeInvite;
+
+        public void PlaceKey(TsIconButton key)
+        {
+            _placeKey = key;
+            ShowPlace();
+        }
+
         public void HideInFull(VisualElement e, bool hide = true) => e?.EnableInClassList(OffFullClass, hide);
 
         public void UseItem(string id, Texture picture)
@@ -193,6 +212,7 @@ namespace TileStories.Services
             ItemId = id ?? "";
             Picture = picture;
             ShowGround();
+            ShowPlace();
             var stage = WorldStage.Current;
             if (SeeThroughKey != null || stage == null || ItemId == "" || !stage.Sees(ItemId)) return;
             SeeThroughKey = new TsIconButton(TsIcons.SeeThrough, "glass", "m", () => SeeThroughStep(ItemSeeThroughRule.Event.Tap))
@@ -214,6 +234,8 @@ namespace TileStories.Services
         }
 
         public bool LeaveState() => LeaveSeeThrough() || LeaveFull();
+
+        public void ToggleSeeThrough() => SeeThroughStep(ItemSeeThroughRule.Event.Tap);
 
         public bool LeaveSeeThrough()
         {
@@ -252,6 +274,7 @@ namespace TileStories.Services
             Commands.Form = _sight != null || IsFull ? TsCommandRows.One : ItemBlock.Kind == "stage" ? TsCommandRows.Banded : TsCommandRows.Floors;
             Head.Surface = _sight != null || IsFull ? TsPanelBar.Floating : TsPanelBar.Auto;
             TsSurface.Off(ItemBlock, _sight != null || IsFull);
+            if (_laid != null && (_sight != null) == (_lent != null)) PlaceBlock();
         }
 
         private void ShowGround()
@@ -340,21 +363,93 @@ namespace TileStories.Services
             }).ExecuteLater(ClockMs / 2);
         }
 
+        public void OpenIn(PagePlace wanted) => SetPlace(PagePlaceRule.Open(wanted, Takes, WorldStage.Current != null));
+
+        public void TogglePlace()
+        {
+            var to = PagePlaceRule.Toggle(Place, Takes, WorldStage.Current != null);
+            if (to == Place) return;
+            SetPlace(to);
+            PlaceChanged?.Invoke(Place);
+        }
+
+        public void UseFace(Texture frame)
+        {
+            if (_laid != null && frame != null) _laid.Picture = frame;
+        }
+
         public void SetPlace(PagePlace place)
         {
-            bool world = place == PagePlace.World && LayItem != null;
-            Place = world ? PagePlace.World : PagePlace.Screen;
-            View.Root.EnableInClassList(WorldClass, world);
-            _laid?.Dispose();
+            var b = Stage.worldBound;
+            Rect? origin = Stage.panel != null && b.width >= 1f && b.height >= 1f ? b : null;
+            Unlay();
+            if (place == PagePlace.World && Takes)
+                _laid = WorldStage.Current.Lay(new WorldAsk
+                {
+                    ItemId = ItemId, PlaceId = PlaceId ?? "", Owner = Path.Address, Picture = Picture, Origin = origin,
+                    Top = () => ScreenFrame.RectOf(Head), Dock = DockRect,
+                });
+            if (_laid != null) _laid.Closed += PieceClosed;
+            Place = _laid != null ? PagePlace.World : PagePlace.Screen;
+            View.Root.EnableInClassList(WorldClass, _laid != null);
+            ShowPlace();
+            _naturalFor = float.NaN;
+            PlaceBlock();
+        }
+
+        private void ShowPlace()
+        {
+            View.SetPlace(Place);
+            bool can = Takes;
+            View.Bar.OnWhere = can || Place == PagePlace.World ? TogglePlace : null;
+            if (_placeInvite != null) _placeInvite.style.display = can && Place != PagePlace.World ? DisplayStyle.Flex : DisplayStyle.None;
+            if (_placeKey == null) return;
+            _placeKey.Strong = Place == PagePlace.World;
+            _placeKey.style.display = can ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private void PieceClosed() => View.Page.schedule.Execute(() => { if (!_left && Place == PagePlace.World) SetPlace(PagePlace.Screen); });
+
+        private void Unlay()
+        {
+            _lent?.Dispose();
+            _lent = null;
+            if (_laid == null) return;
+            _laid.Closed -= PieceClosed;
+            _laid.Dispose();
             _laid = null;
-            if (world)
+        }
+
+        private void PlaceBlock()
+        {
+            bool outside = _laid != null && !IsFull && _sight == null;
+            if (_laid != null) _laid.Away = IsFull;
+            if (outside)
             {
                 ItemBlock.RemoveFromHierarchy();
-                _laid = LayItem(ItemBlock);
+                _lent ??= Commands.LendTo(_laid.Bar);
             }
-            else if (ItemBlock.parent != Column) Column.Insert(0, ItemBlock);
-            _naturalFor = float.NaN;
+            else
+            {
+                _lent?.Dispose();
+                _lent = null;
+                if (ItemBlock.parent != Column) Column.Insert(0, ItemBlock);
+            }
             Lay();
+        }
+
+        private ScreenRect? DockRect()
+        {
+            double l = double.MaxValue, t = double.MaxValue, r = double.MinValue, bottom = double.MinValue;
+            foreach (var part in new VisualElement[] { Panel.Root, PanelUp, ItemBar })
+            {
+                if (ScreenFrame.RectOf(part) is not ScreenRect rect) continue;
+                l = Math.Min(l, rect.L);
+                t = Math.Min(t, rect.T);
+                r = Math.Max(r, rect.L + rect.W);
+                bottom = Math.Max(bottom, rect.T + rect.H);
+            }
+            return r > l && bottom > t ? new ScreenRect(l, t, r - l, bottom - t) : null;
         }
 
         public void Touched()
@@ -409,7 +504,7 @@ namespace TileStories.Services
             Bare = false;
             View.Root.RemoveFromClassList(BareClass);
             _naturalFor = float.NaN;
-            Lay();
+            PlaceBlock();
         }
 
         private void Tick()
@@ -495,10 +590,11 @@ namespace TileStories.Services
             _left = true;
             _clock.Pause();
             _hiding?.Pause();
-            _laid?.Dispose();
-            _laid = null;
             _sight?.Dispose();
             _sight = null;
+            Unlay();
+            View.SetPlace(PagePlace.Screen);
+            View.Bar.OnWhere = null;
             ShowGround();
             View.Page.UnregisterCallback<CustomStyleResolvedEvent>(Restyled);
             foreach (var c in new[] { FullClass, BareClass, CutClass, NoLabelsClass, HiddenClass, PullingClass, WorldClass, SeeThroughClass }) View.Root.RemoveFromClassList(c);

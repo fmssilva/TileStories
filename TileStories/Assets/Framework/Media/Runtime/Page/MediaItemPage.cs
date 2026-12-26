@@ -1,6 +1,6 @@
 ﻿// The Media item page (md-09, MD-475..489), one per open item.
 // A client of the kit's item skeleton (TsItemPage): it hands the piece, keys, slots, words, points and animations;
-// full view and the divider are the skeleton's. Reads and writes the level's MediaItemState.
+// full view, the divider and the world are the skeleton's. Reads and writes the level's MediaItemState; opens in media.place (OpenIn, U-MD10); «On its tiles» lays it (PlaceInvite: hidden once there or when it cannot go).
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -82,7 +82,6 @@ namespace TileStories.Media
             List = (media?.State.List ?? new List<string>()).Select(Find).Where(r => r != null).ToList();
             Item = new TsItemPage(view, State.Item, previous?.Item) { Fit = Fit, FullControlsS = _media?.Settings.item.full_controls_s ?? -1f };
             view.Bar.SetNames(AppWords.Get("md_close"), AppWords.Get("md_back"));
-            view.Bar.Where.style.display = DisplayStyle.Flex;
             view.Bar.Where.tooltip = AppWords.Get("md_slot_on_the_wall");
             view.Bar.SetTitle(Name(record));
             view.Bar.Subtitle = "";
@@ -120,6 +119,7 @@ namespace TileStories.Media
             else DrawPicture();
             DrawKinds();
             Item.UseItem(Record.id, Picture?.Picture ?? ThenNow?.ThenPicture ?? Load(PosterOf(Record)));
+            Item.PlaceId = _media?.PlaceOf(_media.Set?.Subject ?? "")?.id ?? "";
             DrawSlots();
             Panel.Headline = Panorama == null;
             Panel.ShowWords(Record, "");
@@ -132,6 +132,10 @@ namespace TileStories.Media
             DrawAnimations();
             DrawItemBar();
             Item.FullLine = LineOf();
+            Item.PlaceChanged += place => MediaSettings.PlaceChoice = place;
+            Item.OpenIn(MediaSettings.PlaceChoice);
+            Panel.Invited += id => { if (id == InviteBlocksRule.OnItsTiles && Item.Place != PagePlace.World) Item.TogglePlace(); };
+            Item.PlaceInvite(Panel.Invites.Q("invite-" + InviteBlocksRule.OnItsTiles));
             View.Page.schedule.Execute(ShowLines);
         }
 
@@ -319,6 +323,7 @@ namespace TileStories.Media
             if (Keys.TryGetValue(KindCommandsRule.Captions, out var cc)) TimeRows.ShowOn(cc, Video != null && Video.CaptionsOn);
             if (Keys.TryGetValue(KindCommandsRule.Words, out var words)) TimeRows.ShowOn(words, WordsOn);
             Video?.Show(Playback.Frame, now);
+            Item.UseFace(Playback.Frame);
             Audio?.Show(now, Playback.Playing, _loop != null && _videoOwner != null && _videoOwner.IsCurrent(_loop) && _videoOwner.HasFrame ? _videoOwner.Texture : null,
                 !UiMotion.Plays(View.Root, MotionRule.Idle), dt);
             ShowChapter(chapters, now);
@@ -541,10 +546,11 @@ namespace TileStories.Media
                 string words = AppWords.Get("md_slot_" + slot.Id);
                 if (slot.Count > 0) words = string.Format(AppWords.Get("md_count"), words, slot.Count);
                 bool full = slot.Id == CommonSlotsRule.Full || slot.Id == CommonSlotsRule.StepIn;
-                var button = new TsIconButton(IconOf(slot.Id), "glass", "m", full ? Item.ToggleFull : null)
+                var button = new TsIconButton(IconOf(slot.Id), "glass", "m", full ? Item.ToggleFull : slot.Id == CommonSlotsRule.OnTheWall ? Item.TogglePlace : null)
                     { name = "slot-" + slot.Id, Label = words, Cta = slot.Id == CommonSlotsRule.OnTheWall, Form = ButtonStateRule.FormChecked };
                 if (slot.Id == CommonSlotsRule.Animate || slot.Id == CommonSlotsRule.Compose || slot.Id == CommonSlotsRule.OnTheWall) button.Animate(IconOf(slot.Id));
                 if (slot.Id == CommonSlotsRule.Full) Item.FullKey(button);
+                else if (slot.Id == CommonSlotsRule.OnTheWall) Item.PlaceKey(button);
                 else if (full) button.Strong = Item.IsFull;
                 Item.HideInFull(button, Playback != null && slot.Id != CommonSlotsRule.Full);
                 Slots.Add(Commands.AddSlot(button));

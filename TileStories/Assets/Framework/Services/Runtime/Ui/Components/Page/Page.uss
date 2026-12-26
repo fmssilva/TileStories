@@ -137,6 +137,7 @@
 .ts-commands--world > .ts-commands__floor--all { display: none; }
 .ts-commands--world > .ts-commands__floor--item { align-self: stretch; }
 .ts-commands--world .ts-commands__item { justify-content: space-around; }
+.ts-commands--world .ts-commands__key--dropped { display: none; }
 .ts-commands--world .ts-commands__item > .ts-ibtn > .ts-ibtn__disc { width: var(--ts-commands-disc); height: var(--ts-commands-disc); }
 
 .ts-chevron {

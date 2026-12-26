@@ -27,7 +27,7 @@ namespace TileStories.Tests
         private static AppScreensHost Screens => Object.FindFirstObjectByType<AppScreensHost>();
         private MediaService Media => MediaService.Of(Session);
         private WorldLayer Layer => WorldLayer.Of(Session);
-        private VisualElement Page => Screens.PagesLayer.Q("md-item");
+        private VisualElement Page => MediaPageMount.Current?.View.Root;
         private TsIconButton Key => Page?.Q<TsIconButton>("see-through");
         private SeeThroughView Sight => Layer.Sights.FirstOrDefault();
 

@@ -1,6 +1,6 @@
 // A laid picture on the wall: one mesh, its ghost, its shadow.
 // The piece's body (U-WC2-2; U-WC2-8h): a quad mesh on the Sprites/Default material (WorldLineView's; Cull Off, so its back shows mirrored), its size in metres, turned by the visitor's pose; cut at the wall plane (PieceTransformRule.Clip): the part in front whole, the part behind a ghost at PieceLook.Ghost with a dashed edge, the back seen from between faded the same; a soft shadow on the wall grows with depth (PieceTransformRule.ShadowScale). Made by group.Lay only.
-// WorldPiece hands it the look each frame (PieceLook) and its draw order (Stack: WorldLayers.Seat, the shadow just under the body); the mesh rebuilds only when the cut, side or look change; SeeThrough: flush in the Surface row, no shadow, see-through by the amount (U-WC2-6b); Frame: PieceFrameView's quads, a third sub-mesh redone each frame (U-WC2-7), the picture, its ghost and its shadow rounded on the frame's contour (U-WC2-7b).
+// WorldPiece hands it the look each frame (PieceLook) and its draw order (Stack: WorldLayers.Seat, the shadow just under the body); the mesh rebuilds only when the cut, side or look change; SeeThrough: flush in the Surface row, no shadow, see-through by the amount (U-WC2-6b); Frame: PieceFrameView's quads, a third sub-mesh redone each frame (U-WC2-7), the picture, its ghost and its shadow rounded on the frame's contour (U-WC2-7b); Use swaps the picture (a video's live frame, U-MD10).
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -75,6 +75,11 @@ namespace TileStories.Wall
 
         private static readonly Vector3[] Unit = { new(-0.5f, 0.5f, 0f), new(0.5f, 0.5f, 0f), new(0.5f, -0.5f, 0f), new(-0.5f, -0.5f, 0f) };
         private static readonly Vector2[] UnitUv = { new(0f, 1f), new(1f, 1f), new(1f, 0f), new(0f, 0f) };
+
+        public void Use(Texture picture)
+        {
+            if (picture != null && _picture.mainTexture != picture) _picture.mainTexture = picture;
+        }
 
         internal PictureQuadContent(Transform parent, int layer, Texture picture, Vector2 sizeM)
         {

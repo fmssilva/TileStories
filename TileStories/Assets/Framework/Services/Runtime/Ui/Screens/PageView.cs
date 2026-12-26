@@ -120,11 +120,11 @@ namespace TileStories.Services
 
         public void SetPlace(PagePlace place)
         {
-            if (!IsSheetPage) return;
             Place = place;
             bool world = place == PagePlace.World;
-            Root.EnableInClassList(WorldClass, world);
             Bar.Where.Icon = world ? TsIcons.ToScreen : TsIcons.Map;
+            if (!IsSheetPage) return;
+            Root.EnableInClassList(WorldClass, world);
             HeadRow.RemoveFromHierarchy();
             Page.RemoveFromHierarchy();
             Dock.RemoveFromHierarchy();
