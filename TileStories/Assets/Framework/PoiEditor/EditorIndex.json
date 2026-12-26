@@ -7687,12 +7687,12 @@
         {
          "id": "app.design-system.helpers.wall-highlight",
          "name": "Wall highlight",
-         "kind": "passive",
+         "kind": "row",
          "status": "decided",
          "part": "ap:helpers",
          "block": "U-KIT-HELPERS-4",
          "mark": "new (round U-KIT-HELPERS-4)",
-         "help": "Read only: a region on the wall is shown by the App tab's one frame (1.2.7 Show frame), drawn flush on the wall with a thicker line than on screen, so it reads on the tiles: the gold corners with their dark line over a faint gold glow fly in and click, one white light runs round the edge once, then the corners breathe. No forms to pick, and nothing dims the wall around it; Reduce motion shows the corners still.",
+         "help": "Each press shows a region on the wall by the App tab's one frame (1.2.7 Show frame), drawn flush on the wall with a thicker line than on screen, so it reads on the tiles: the gold corners with their dark line over a faint gold glow fly in and click, one white light runs round the edge once, then the corners breathe. No forms to pick, and nothing dims the wall around it; Reduce motion shows the corners still. Needs Play mode.",
          "unity": "WallHighlightView by Helpers.Show(Highlight) with a world parent (Services/Ui/Components/Helpers): one line mesh on the wall's Surface, ShowFrameRule; HelpersWorldDemo.Highlight (Wall/Dev)"
         }
        ]

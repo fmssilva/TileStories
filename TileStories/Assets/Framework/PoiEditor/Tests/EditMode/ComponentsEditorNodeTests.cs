@@ -348,9 +348,9 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { HelperRows.RunLengthRow, HelperRows.EdgeLightRow, HelperRows.PageRow, HelperRows.PointerRow, HelperRows.FigureRow,
                 HelperRows.FigureSizeRow, HelperRows.MoveRow, HelperRows.WallHighlightRow }, rows, "run length, edge light, the page, then the 3D helpers, the figure's size beside it, the wall highlight");
             var wall = EditorIndex.Shared.AllNodes().SelectMany(n => n.Rows).First(r => r.Id == HelperRows.WallHighlightRow);
-            Assert.AreEqual(("passive", 0), (wall.Kind, wall.Options.Count), "1.2.5 › Wall highlight: read only, no forms to pick");
-            Assert.AreEqual(("passive", HelperRows.WallHighlightLine()), _drawn.Where(x => x.Id == HelperRows.WallHighlightRow).Select(x => (x.Family, x.Value)).Single(), "drawn as its read-only line");
-            StringAssert.Contains("nothing dimmed", HelperRows.WallHighlightLine());
+            Assert.AreEqual(("row", 0), (wall.Kind, wall.Options.Count), "1.2.5 › Wall highlight: a ▶, no forms to pick");
+            Assert.AreEqual(("press", WorldRows.PlayFirst), _drawn.Where(x => x.Id == HelperRows.WallHighlightRow).Select(x => (x.Family, x.Value)).Single(), "drawn as its ▶, greyed out of Play");
+            StringAssert.Contains("nothing dims", wall.Help);
             var frame = EditorIndex.Shared.AllNodes().SelectMany(n => n.Rows).First(r => r.Id == "app.design-system.ui-components.show-frame");
             Assert.AreEqual("passive", frame.Kind, "1.2.7 › Show frame stays read only");
             StringAssert.Contains("nothing dims", frame.Help, "its help says the frame dims nothing");
@@ -387,7 +387,7 @@ namespace TileStories.Editor.Tests
             try
             {
                 yield return Open("glass");
-                foreach (var id in new[] { HelperRows.PointerRow, HelperRows.FigureRow, HelperRows.MoveRow })
+                foreach (var id in new[] { HelperRows.PointerRow, HelperRows.FigureRow, HelperRows.MoveRow, HelperRows.WallHighlightRow })
                 {
                     Assert.AreEqual(("press", WorldRows.PlayFirst), _drawn.Where(x => x.Id == id).Select(x => (x.Family, x.Value)).Single(), id + ": a greyed ▶ out of Play");
                     Click(id, null);
@@ -398,6 +398,9 @@ namespace TileStories.Editor.Tests
                 StringAssert.StartsWith(HelperRows.PointerWords, _drawn.Single(x => x.Id == HelperRows.PointerRow).Value);
                 for (int i = 0; i <= HelperRows.FigureSteps; i++) { Click(HelperRows.FigureRow, null); yield return Repaint(); }
                 for (int i = 0; i < 3; i++) { Click(HelperRows.MoveRow, null); yield return Repaint(); }
+                Click(HelperRows.WallHighlightRow, null);
+                StringAssert.StartsWith(HelperRows.HighlightWords, _drawn.Single(x => x.Id == HelperRows.WallHighlightRow).Value);
+                Assert.AreEqual((HelperRows.WallHighlightRow, 0), steps.Last(), "the wall highlight shows on the wall");
                 Click(HelperRows.PointerRow, null);
                 var figure = steps.Where(x => x.Row == HelperRows.FigureRow).Select(x => x.At).ToList();
                 Assert.AreEqual(HelperRows.FigureSteps + 1, figure.Count, "one step a press");

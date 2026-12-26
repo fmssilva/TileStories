@@ -499,7 +499,10 @@ namespace TileStories.Tests
                 Assert.AreEqual(pressed, v.Box.X, 1, "still pressed against it");
                 Assert.AreEqual(v.PanelPt * v.SquashX, v.Box.W, 1, "the box as squeezed");
                 Assert.Greater(v.Indicator.GlowAlpha, 0f, "the edge glow lit");
-                Assert.Less(v.Indicator.ChevronAt.x, EdgeIndicatorView.ChevronPt + 10, "the chevron at the left edge");
+                Assert.Greater(v.Indicator.ChevronAt.x - v.Indicator.RunHalf, 0f, "the chevron run (H1, 2 chevrons) whole on the screen");
+                float keep = Mathf.Max(Mathf.Max(v.Indicator.ChevronSize / 2f, v.Indicator.ChevronSize * KitTheme.Number("--ts-edge-plate-share")), v.Indicator.RunHalf) + KitTheme.Number("--ts-edge-chevron-inset");
+                float left = v.Indicator.Area?.x ?? 0f;
+                Assert.LessOrEqual(v.Indicator.ChevronAt.x - left, keep + 1f, "held at the free area's left edge by its plate or its run, no further in (the run may lie over the panel's edge: R12 note)");
                 Assert.AreEqual((float)v.Guide.Y, v.Indicator.ChevronAt.y, 1f, "at the line's point, never the panel's middle (AT-42)");
                 Assert.IsFalse(v.Indicator.Small);
                 foreach (var (style, mode) in new[] { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") })
@@ -510,6 +513,7 @@ namespace TileStories.Tests
                     yield return Print("wc_guide_squeeze_" + style + "_" + mode);
                 }
 
+                v.HoldGuide(null, name);
                 yield return Off(home + right * ax, right, halfW, 5f);
                 Assert.AreEqual(EdgeStage.Burst, v.Guide.Stage, "5 m off");
                 Assert.AreEqual(Visibility.Hidden, v.Document.rootVisualElement.style.visibility.value, "the full panel gives way");
@@ -519,6 +523,8 @@ namespace TileStories.Tests
                 var small = v.Indicator.SmallPanel.worldBound;
                 Assert.AreEqual(v.Indicator.Arrow.worldBound.xMax, small.x, 12f, "no photo: the name pill joined to its path disc (U4B), not the retired fixed gap");
                 Assert.LessOrEqual(small.width, EdgeIndicatorView.SmallW * 1.5f, "no photo: the name pill, the kit chip's size (U4B M9 2)");
+                v.HoldGuide(photo, name);
+                yield return Frames(2);
                 Assert.AreEqual(name, v.Indicator.SmallPanel.Q<TsText>("edge-name").Words, "the place's name");
                 Assert.AreSame(photo, v.Indicator.SmallPanel.Q<Image>("edge-photo").image, "its photo");
                 Assert.AreEqual(1f, v.Indicator.GlowAlpha, 1e-4f, "lit and fixed (AT-41)");

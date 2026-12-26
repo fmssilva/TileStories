@@ -245,7 +245,8 @@ namespace TileStories.Wall
             return piece;
         }
 
-        public static void Look(WallSession session, PlaceWorldGroup group, string place, DemoView view, float scale = 1f, float depthM = 0f, float widthM = 0f, float slideM = 0f)
+        public static void Look(WallSession session, PlaceWorldGroup group, string place, DemoView view, float scale = 1f, float depthM = 0f, float widthM = 0f, float slideM = 0f,
+            float fill = DemoViewRule.Fill, float raise = DemoViewRule.Raise, bool fillWall = false)
         {
 #if UNITY_EDITOR
             var cam = Camera.main;
@@ -255,11 +256,23 @@ namespace TileStories.Wall
             if (spot == null) return;
             var centre = (spot[0] + spot[1] + spot[2] + spot[3]) / 4f + Vector3.ProjectOnPlane(spot[1] - spot[0], wall.forward).normalized * slideM;
             float width = widthM > 0f ? widthM : Vector3.Distance(spot[0], spot[1]) * scale;
-            float d = DemoViewRule.Distance(width, (float)StandingRule.Hfov(cam.fieldOfView, cam.aspect));
-            mock.Place(DemoViewRule.Of(view, centre, wall.forward, wall.up, d, cam.fieldOfView, DemoViewRule.Raise, depthM));
+            float d = DemoViewRule.Distance(width, (float)StandingRule.Hfov(cam.fieldOfView, cam.aspect), fill);
+            if (fillWall && PrintedSpan(centre) is var (top, bottom)) d = DemoViewRule.Within(d, raise, top, bottom, cam.fieldOfView);
+            mock.Place(DemoViewRule.Of(view, centre, wall.forward, wall.up, d, cam.fieldOfView, raise, depthM));
             var seat = WorldLayers.Place(wall, centre, depthM * 100f);
             MockLocalizationProvider.OrbitTarget = () => seat;
 #endif
+        }
+
+        internal static (float Top, float Bottom)? PrintedSpan(Vector3 at)
+        {
+            var root = UnityEngine.Object.FindFirstObjectByType<WallPrintsBackdrop>()?.Root;
+            if (root == null) return null;
+            var all = root.GetComponentsInChildren<Renderer>();
+            if (all.Length == 0) return null;
+            var b = all[0].bounds;
+            foreach (var r in all) b.Encapsulate(r.bounds);
+            return (b.max.y - at.y, at.y - b.min.y);
         }
 
         public static List<WorldPiece> Toward(WallSession session, float deg, bool dock = false, bool two = false, string poiId = null, StandingHint? walk = null)

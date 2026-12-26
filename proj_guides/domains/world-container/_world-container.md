@@ -455,6 +455,8 @@ Este é o plano único: junta §11-§18, §20-§20e (o mais novo ganha) e as rec
 
 **R12 · spike no aparelho (S) · na sessão do tablet (skill `device-session`)**
 - Braços em baixo mantém o tracking? · o que dá `None` · tempo em Relocalising e salto do Immersal · falsas perdas em 10 min · afinar 1 s / 2 s, 15°/cm, inércia, ímanes e limites · custo do fantasma (2 faces + recorte) e do boneco no tablet. Valores só nas linhas da 1.2.8.
+- **Julgar em movimento no tablet (U-WC2-7b: uma foto parada não decide; valor = o de hoje = maqueta):** sombra com profundidade (`--ts-cmp-piece-shadow-grow`, de frente a peça tapa-a) · setas de mover (`--ts-cmp-gizmo-alpha` é o início da subida, um só frame) · rasto do voo (`--ts-comet-glow-alpha`, `-width`) · luz do boneco (`--ts-cmp-helper-light`) · luz que corre na moldura (`--ts-cmp-piece-frame-run-alpha`, 2 pt no aro).
+- **Notas da U-WC2-7b:** o chevron da página da parede (H1, 2 chevrons) fica por cima do título do cartão quando a página encosta à borda (print `skin_edge.jpg`) → afinar com a barra/cartão; pausa do vídeo ao sair da parede não feita (sem dono de vídeo nos Paths).
 
 ## 19b. Clientes (cada um: uma chamada + dados; nada de pôr, encaixar, voar ou guiar)
 Falta alguma coisa a um cliente → entra primeiro no esqueleto e na demo (§19), nunca no cliente. Prova de cada um: a guarda verde, a sua linha na baseline / `Allowed` a zero, prints do cliente iguais aos da demo. Quando todos migrarem: `WorldOwnerGuardTests.Allowed` e a secção §14 da `kit_lint.baseline` ficam vazias.

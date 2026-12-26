@@ -1,6 +1,6 @@
 // App > 1.2.5 Level 4: Components > Helpers (U-KIT-HELPERS-1, -2).
 // Run length, Edge light and the figure's Size are the index's field rows (app/helpers.json, AppHelpersSettings); this part draws the Helpers page row
-// and the 3D helpers' ▶ rows, each a next step on the running wall (HelpersWorldDemo, WorldStatesDemo.Handling): pointer, figure, move arrows; Wall highlight is read only.
+// and the 3D helpers' ▶ rows, each a next step on the running wall (HelpersWorldDemo, WorldStatesDemo.Handling): pointer, figure, move arrows, the wall highlight (a level row edits a value or plays, U-WC2-7b).
 using System.Collections.Generic;
 using UnityEngine;
 using TileStories.DevTools;
@@ -15,7 +15,7 @@ namespace TileStories.Editor
         public const string RunLengthRow = Prefix + "run-length", EdgeLightRow = Prefix + "edge-light", PageRow = Prefix + "helpers-page",
             PointerRow = Prefix + "pointer-arrow", FigureRow = Prefix + "visitor-figure", FigureSizeRow = Prefix + "figure-size", MoveRow = Prefix + "move-arrows",
             WallHighlightRow = Prefix + "wall-highlight";
-        public const string PointerWords = "▶ The eight directions on the wall", FigureWords = "▶ Next way on the Game view", MoveWords = "▶ Next view on the Game view";
+        public const string PointerWords = "▶ The eight directions on the wall", HighlightWords = "▶ Show it on the wall", FigureWords = "▶ Next way on the Game view", MoveWords = "▶ Next view on the Game view";
 
         public static readonly IReadOnlyDictionary<string, ComponentGalleryHarness.Page> PageOf = new Dictionary<string, ComponentGalleryHarness.Page>
         {
@@ -33,11 +33,14 @@ namespace TileStories.Editor
         public static int FigureSteps => HelpersWorldDemo.Walks.Length + 1;
 
         [EditorRow(WallHighlightRow)]
-        private static void DrawWallHighlight(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, WallHighlightLine());
-
-        public static string WallHighlightLine() =>
-            "the show frame on the wall, one line mesh: corners as on screen, " + ShowFrameRule.WallStroke + " pt gold + " + ShowFrameRule.WallUnder
-            + " pt dark line over a " + ShowFrameRule.WallGlowWidth + " pt gold glow at " + ShowFrameRule.Glow + "; no forms, nothing dimmed";
+        private static void DrawWallHighlight(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            if (Pressed(row, HighlightWords)) Step(WallHighlightRow, 0, s =>
+            {
+                HelpersWorldDemo.Clear();
+                HelpersWorldDemo.Highlight(s);
+            });
+        }
 
         [EditorRow(PageRow)]
         private static void DrawPage(EditorPartContext ctx, EditorIndex.Row row) => SurfaceRows.Demo(row, ref _wall, PageOf, OpenForTest);

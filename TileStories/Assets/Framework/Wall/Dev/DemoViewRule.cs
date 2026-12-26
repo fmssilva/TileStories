@@ -1,6 +1,6 @@
 // Where the demo camera stands to see a handled piece's depth.
 // 1.2.8 › Handling's View and Depth rows and the prints: in front, 45 degrees left or right, from the side, or between (a piece in front of the wall: the camera between its plane and the wall, BetweenBack of the depth behind it and as far beside, looking at its back at 45 degrees; else 60 degrees, nearer); the depths of U-WC2-8h (every view aims at the piece's seat); the mock tracker takes the pose (MockLocalizationProvider.Place). Dev only (TileStories.DevTools).
-// Pure: the piece's foot on the wall, the wall's inward normal and up, the distance that fills Fill of the screen's width (Distance), the piece set Raise of the screen above its centre.
+// Pure: the piece's foot on the wall, the wall's inward normal and up, the distance that fills Fill of the screen's width (Distance), the piece set Raise of the screen above its centre; Frame: the fill and raise that set a box at Share of the free area, on its centre; Within: the distance near enough that a printed wall fills the view's height (U-WC2-7b).
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -48,8 +48,23 @@ namespace TileStories.Wall
             _ => 0f,
         };
 
+        public static (float Fill, float Raise) Frame(Rect free, float share, float boxAspect, float screenAspect)
+        {
+            float byWidth = share * free.width, byHeight = share * free.height / Mathf.Max(1e-4f, boxAspect * screenAspect);
+            return (Mathf.Max(1e-3f, Mathf.Min(byWidth, byHeight)), 0.5f - (free.y + free.height / 2f));
+        }
+
         public static float Distance(float widthM, float hfovDeg, float fill = Fill) =>
             widthM / 2f / (fill * Mathf.Tan(Mathf.Clamp(hfovDeg, 1f, 179f) * Mathf.Deg2Rad / 2f));
+
+        public static float Within(float distanceM, float raise, float topM, float bottomM, float vfovDeg)
+        {
+            float tan = Mathf.Tan(Mathf.Clamp(vfovDeg, 1f, 179f) * Mathf.Deg2Rad / 2f);
+            float d = distanceM;
+            if (1f - 2f * raise > 1e-3f) d = Mathf.Min(d, topM / ((1f - 2f * raise) * tan));
+            if (1f + 2f * raise > 1e-3f) d = Mathf.Min(d, bottomM / ((1f + 2f * raise) * tan));
+            return Mathf.Max(0.05f, d);
+        }
 
         public static Pose Of(DemoView v, Vector3 centre, Vector3 intoWall, Vector3 up, float distanceM = DistanceM, float vfovDeg = 0f, float raise = 0f, float depthM = 0f)
         {

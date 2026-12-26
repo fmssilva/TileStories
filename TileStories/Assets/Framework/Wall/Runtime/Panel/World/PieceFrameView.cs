@@ -1,6 +1,6 @@
 // A laid photo's or video's world frame: quads in its mesh.
 // PieceFrameRule's bands and light round the picture on a rounded contour (the kit's piece radius), in the kit's piece inks (ShowFrameRule.Piece: the Premium light look in all 4 looks, §20i): the raised shadow, glass rim (chosen gold), under-line, kit outline (chosen CTA) with the frame's gold glow; the light white, chosen gold with a white head, its halo past the rim.
-// PictureQuadContent appends it as its third sub-mesh each frame (WorldPiece.Dress asks); the sizes are points over the piece's points per metre; no garbage.
+// PictureQuadContent appends it as its third sub-mesh each frame (WorldPiece.Dress asks) and rounds the picture on the same contour (RadiusM); sizes in points over the piece's points per metre; no garbage.
 using System.Collections.Generic;
 using TileStories.Services;
 using UnityEngine;
@@ -34,7 +34,7 @@ namespace TileStories.Wall
             int from = v.Count;
             float hx = sizeM.x / 2f, hy = sizeM.y / 2f;
             float rim = m(PieceFrameRule.RimPt), under = m(PieceFrameRule.UnderPt), line = m(ink.LinePt);
-            float radius = Mathf.Min(m(ink.RadiusPt), Mathf.Min(hx, hy));
+            float radius = RadiusM(ask, sizeM);
             Contour(hx, hy, radius);
             var box = new Box(hx, hy, radius, metresPerUnit, alpha, v, uv, c, t);
             var clear = ink.Shadow;
@@ -54,6 +54,9 @@ namespace TileStories.Wall
             box.Light(rim + under, rim * PieceFrameRule.Halo, head, CometRule.TailShare, PieceFrameRule.RunAlpha(ask.Chosen), ink.Light, ink.Head);
             return v.Count - from;
         }
+
+        public static float RadiusM(PieceFrameAsk ask, Vector2 sizeM) =>
+            !ask.On || ask.PtPerM <= 0f ? 0f : Mathf.Min(ShowFrameRule.Piece(ask.Chosen).RadiusPt / ask.PtPerM, Mathf.Min(sizeM.x, sizeM.y) / 2f);
 
         private static void Contour(float hx, float hy, float r)
         {

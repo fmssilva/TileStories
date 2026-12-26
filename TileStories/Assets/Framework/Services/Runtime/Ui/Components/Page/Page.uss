@@ -272,7 +272,8 @@
 .ts-commands__ruler > .ts-commands__grow { margin: 0 var(--ts-space-2) 0 0; }
 
 /* The item page skeleton (TsItemPage, U-KIT-ITEM): the column of the item block (stage, over, commands), the panel or its ⌃, the Item bar.
-   Full (md-23): the item over the whole page, the head on glass, the commands one capsule over the Item bar; bare: only ⌃ and the head's ‹. */
+   Full (md-23): the item over the whole page, the head on glass, the commands one capsule over the Item bar; bare: only ⌃ and the head's ‹.
+   World (the item laid on the wall): the panel and the Item bar at the foot, the wall free between them and the head (wc2b/wc2d mockups, U-WC2-7b). */
 .ts-item-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; flex-direction: column; }
 .ts-item-page__page { flex-grow: 1; flex-shrink: 1; }
 .ts-item-page__head { flex-shrink: 0; }
@@ -288,6 +289,7 @@
 .ts-item-page__panel-up { flex-shrink: 0; align-self: center; margin-top: var(--ts-space-2); display: none; }
 .ts-item-page__itembar { flex-shrink: 0; margin-top: var(--ts-space-2); }
 .ts-item-page__full-up { position: absolute; right: var(--ts-space-3); bottom: var(--ts-space-3); display: none; }
+.ts-item-page--world .ts-item-page__column { justify-content: flex-end; }
 .ts-item-page--panel-hidden .ts-item-page__panel { display: none; }
 .ts-item-page--panel-hidden .ts-item-page__panel-up { display: flex; }
 .ts-item-page--pulling .ts-item-page__panel { display: flex; }

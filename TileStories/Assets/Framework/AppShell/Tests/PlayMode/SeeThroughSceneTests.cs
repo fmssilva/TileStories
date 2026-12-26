@@ -1,6 +1,6 @@
 // See through and the full background on the REAL LivingRoom.
 // U-WC2-6b, through MediaService and the item skeleton. The key only for a picture or animation with a spot; its ruler at the token's first value, the piece cut on its spot within the fit's 4th-pair error;
-// the flat wall framed on the spot and put back; Reduce motion: at once; ‹ leaves See through, then Full, the wall live again. Prints (Explicit): 4 looks, Full with the picture shrunk by hand (a pinch out) so its ground shows; the ground's blur options (U-WC2-7 skin, TokenTrial).
+// the flat wall framed on the spot and put back; Reduce motion: at once; ‹ leaves See through, then Full, the wall live again. Prints (Explicit): 4 looks, Full with the picture shrunk by hand (a pinch out) so its ground shows; the ground's blur options (U-WC2-7b skin, TokenTrial).
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -52,7 +52,7 @@ namespace TileStories.Tests
             double aspect = picture != null && picture.width > 0 ? (double)picture.height / picture.width : 0.75;
             MediaRecord R(string id, string kind, string w, string file = "images/paco_hotspots.jpg") => new()
             {
-                id = id, kind = kind, file = file, name = id, world = new MediaWorld { w = w, match = w != "" ? Match(aspect) : new List<MediaMatch>() },
+                id = id, kind = kind, file = file, name = id == "m_see" ? SeeName : id, world = new MediaWorld { w = w, match = w != "" ? Match(aspect) : new List<MediaMatch>() },
                 caption = new List<ScopeCell> { new ScopeCell("en", "The royal procession crosses the square, where the painter stood.") },
             };
             return new List<MediaRecord>
@@ -254,11 +254,12 @@ namespace TileStories.Tests
                 }
         }
 
-        private static string SkinRaw => Directory.CreateDirectory(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-WC2-7", "raw"))).FullName;
+        private static string SkinRaw => Directory.CreateDirectory(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-WC2-7b", "raw"))).FullName;
 
-        public static readonly (string Name, float Blur)[] GroundBlurs = { ("today", 24f), ("o016", 16f), ("o032", 32f) };
+        public const string SeeName = "The royal procession";
+        public static readonly (string Name, float Blur)[] GroundBlurs = { ("today", 24f), ("o012", 12f), ("o048", 48f) };
 
-        [UnityTest, Explicit("prints: the full ground's blur options, 4 looks (TestEvidence/rounds/U-WC2-7/raw)")]
+        [UnityTest, Explicit("prints: the full ground's blur options, 4 looks (TestEvidence/rounds/U-WC2-7b/raw)")]
         public IEnumerator Prints_TheFullGroundBlur_Options()
         {
             using (new CardTestInput.FixedGameViewSize(390, 844))

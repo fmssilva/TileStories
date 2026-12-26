@@ -1,0 +1,146 @@
+{
+ "_about": "U-WC2-7b skin option sheets: python tools/sheet.py --skin TestEvidence/rounds/U-WC2-7b/skin.json. crop = the mockup's close-up box as shares (x0, y0, x1, y1). The first option is the recommended (= today = the mockup's default). extra_zoom/extra_crop = a second close-up row and its mockup box (frame: the gallery, then the chosen corner, at the same width as FINAL.png: same_width). mockup_crop = the full row's mockup box (frame: FINAL.png's picture, not its notes). A missing expected print is red. Shadow, arrows, trail, the figure and the frame's running light are judged in motion on the tablet (§19 R12).",
+ "raw": "TestEvidence/rounds/U-WC2-7b/raw",
+ "out": "TestEvidence/rounds/U-WC2-7b",
+ "parts": [
+  {
+   "id": "frame",
+   "name": "Frame A in the world, beside FINAL.png (decided look; the running light is judged in motion, §19 R12)",
+   "mockup": "TestEvidence/rounds/U-WC2-FRAME-STUDY/shots/FINAL.png",
+   "crop": [
+    0.0,
+    0.14,
+    0.34,
+    0.67
+   ],
+   "options": [
+    "today"
+   ],
+   "extra_zoom": "_chosen",
+   "also": "frame.jpg",
+   "extra_crop": [
+    0.13,
+    0.41,
+    0.27,
+    0.55
+   ],
+   "same_width": true,
+   "mockup_crop": [
+    0.0,
+    0.0,
+    0.355,
+    1.0
+   ]
+  },
+  {
+   "id": "ghost",
+   "name": "Ghost through the wall (--ts-cmp-piece-ghost)",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/wc2d/m8_ghost.jpg",
+   "crop": [
+    0.2,
+    0.24,
+    0.8,
+    0.46
+   ],
+   "options": [
+    "today",
+    "o020",
+    "o075"
+   ]
+  },
+  {
+   "id": "edge",
+   "name": "Wall panel's chevron at the edge (--ts-cmp-edge-chevron-rest)",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/wc2/s2c_edge.jpg",
+   "crop": [
+    0.82,
+    0.36,
+    1.0,
+    0.48
+   ],
+   "options": [
+    "today",
+    "o025",
+    "o085"
+   ]
+  },
+  {
+   "id": "squeeze",
+   "name": "Wall panel squeezed at the edge (--ts-cmp-edge-squeeze-min)",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/wc2c/d1_diag.jpg",
+   "crop": [
+    0.45,
+    0.08,
+    1.0,
+    0.28
+   ],
+   "options": [
+    "today",
+    "o050",
+    "o090"
+   ]
+  },
+  {
+   "id": "see",
+   "name": "See through (--ts-cmp-see-through)",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/wc2/s6b_live_pl.jpg",
+   "crop": [
+    0.0,
+    0.25,
+    1.0,
+    0.65
+   ],
+   "options": [
+    "today",
+    "o025",
+    "o080"
+   ]
+  },
+  {
+   "id": "full",
+   "name": "Full ground's blur (--ts-cmp-full-ground-blur)",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/wc2/s6a_blur_pl.jpg",
+   "options": [
+    "today",
+    "o012",
+    "o048"
+   ],
+   "no_zoom": true
+  },
+  {
+   "id": "contrast",
+   "name": "Playful light: the About card's text on the glass (today, darker ink, stronger tint; in memory), its measured contrast in the close-up",
+   "mockup": "proj_guides/_4.2_TileStories_Lab/design_review/at1/u_cl/propagate/item__md-23.jpg",
+   "crop": [
+    0.52,
+    0.38,
+    0.76,
+    0.52
+   ],
+   "options": [
+    "today",
+    "ink",
+    "tint"
+   ],
+   "looks": [
+    "playful_light"
+   ]
+  },
+  {
+   "id": "decided",
+   "name": "Decided parts, shown not reopened",
+   "prefix": "",
+   "decided": true,
+   "options": [
+    "d1_phone_aid",
+    "d2_light_ellipse",
+    "d2_light_rim",
+    "d3_carried",
+    "d5_figure_pill",
+    "d6_lost",
+    "d7_inert",
+    "d14_controls"
+   ]
+  }
+ ]
+}
