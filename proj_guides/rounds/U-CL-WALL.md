@@ -1,8 +1,8 @@
 # U-CL-WALL · ontap · the On tap skin through the kit (no look lines left in the client)
 Size: M
-Stage: plan
+Stage: build
 Base: 8c4bc49fa
-Paths: TileStories/Assets/Framework/Wall/Runtime/OnTap/*; TileStories/Assets/Framework/Wall/Runtime/Rules/*; TileStories/Assets/Framework/Wall/Runtime/Panel/*; TileStories/Assets/Framework/Wall/Runtime/FlatWall/*; TileStories/Assets/Framework/Wall/Runtime/Markers/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/Services/Runtime/Ui/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; proj_guides/domains/ontap/*; proj_guides/domains/app-tab/*; proj_guides/domains/world-container/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; tools/kit_lint.baseline; tools/token_lint.baseline; tools/tests/*; TestEvidence/rounds/U-CL-WALL/*
+Paths: TileStories/Assets/Framework/Wall/Runtime/OnTap/*; TileStories/Assets/Framework/Wall/Runtime/Rules/*; TileStories/Assets/Framework/Wall/Runtime/Panel/*; TileStories/Assets/Framework/Wall/Runtime/FlatWall/*; TileStories/Assets/Framework/Wall/Runtime/Markers/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/Wall/Dev/*; TileStories/Assets/Framework/Services/Runtime/Ui/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/*; TileStories/Assets/Framework/Services/Editor/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/TestKit/EditMode/Guards/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; proj_guides/domains/ontap/*; proj_guides/domains/app-tab/*; proj_guides/domains/world-container/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; tools/kit_lint.baseline; tools/token_lint.baseline; tools/tests/*; TestEvidence/rounds/U-CL-WALL/*; TileStories/Assets/Framework/Wall/Runtime/Records/OnTapPieceRecords.cs; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*
 Model: Opus, medium
 
 Goal: the On tap panel on the wall is drawn only by kit parts and tokens. `OnTapView` keeps the place's content and calls the kit; its 8 kit_lint baseline lines (raw colours, look tokens read in the client, own ClickEvent) go to zero. The open look defects of the On tap are fixed at their kit owner.
@@ -96,3 +96,6 @@ Deleted: `Rules/OnTap/OnTapDepthRule.cs`; `WallOnTapPieceRulesTests` depth cases
 - **Q3** `--ts-ontap-panel` is 290 (phone) / 348 (tablet) in the decided format table, the client draws 280 → **take the token** (10 pt wider on a phone, the tablet width finally honoured); say if 280 must stay (then a format cell change).
 - **Q4** Option A vs B vs C (§2) → **A**.
 - **Q5** `_todo.md` «Decidido 26 Dez: no free spot on the edge → the small form» is behaviour (round Out: the container's rules) → **not built here**; it waits for the next On tap behaviour round.
+
+## Go
+Plan A accepted. Q1 yes (labels row for TsPlaceFloat in kit.md). Q2 both paths added. Q3 take the token (290/348). Q4 A. Q5 not here (next On tap behaviour round). OnTapDepthRule deleted with its tests. Fix defects 1-4 at their owners; reproduce 3 with a failing test first.
