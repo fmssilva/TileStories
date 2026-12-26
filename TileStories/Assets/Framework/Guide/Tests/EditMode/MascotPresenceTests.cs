@@ -1,4 +1,6 @@
-// MascotPresence (DC-192, DC-199, DC-191): one place holds Azu by the fixed priority, every other slot shows the ✦, how a move looks.
+// MascotPresence: one holder, the ✦ elsewhere, how a move looks.
+// DC-192/199: recorder › open panel › out (card, wall) › show › Mini › floating › bar › home; never two faces (all 2^n inputs).
+// DC-191/301: a move is none, a fade (Reduce Motion) or the arc with the comet (one fade time, TsComet.FadeS); home ↔ wall walks.
 using System;
 using System.Collections.Generic;
 using NUnit.Framework;
@@ -7,10 +9,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // - priority: recorder › open panel › out on the card › on the wall › show › Mini › floating › bar › home; mascot off: nowhere
-    // - each place's slot; the face only on the holder's slot; never two slots with the face in any input (all 2^n inputs)
-    // - a move: none when he stays, appears or either end is off the screen; Reduce Motion fades; else the arc with the comet; the
-    //   Playful lines only with the motion followed (Calm: comet only)
     [Category("Guide")]
     public class MascotPresenceTests
     {
@@ -21,7 +19,6 @@ namespace TileStories.Editor.Tests
             MascotOn = true, RecorderOpen = true, PanelOpen = true, OnCard = true, OnWall = true, Showing = true, MiniShown = true, FloatShown = true, BarShown = true,
         };
 
-        // Each fact in priority order, and the place it gives when it is the highest one on
         private static readonly (string Fact, MascotPlace Place)[] Ladder =
         {
             ("RecorderOpen", MascotPlace.Panel), ("PanelOpen", MascotPlace.Panel), ("OnCard", MascotPlace.Out), ("OnWall", MascotPlace.Wall),
@@ -40,11 +37,9 @@ namespace TileStories.Editor.Tests
         {
             for (int k = 0; k < Ladder.Length; k++)
             {
-                // - this fact and every lower one on, every higher one off: this fact's place
                 var input = All();
                 for (int h = 0; h < k; h++) input = Set(input, Ladder[h].Fact, false);
                 Assert.AreEqual(Ladder[k].Place, MascotPresence.Holder(input), Ladder[k].Fact + " over everything below it");
-                // - and alone
                 var alone = new PresenceInput { MascotOn = true };
                 alone = Set(alone, Ladder[k].Fact, true);
                 Assert.AreEqual(Ladder[k].Place, MascotPresence.Holder(alone), Ladder[k].Fact + " alone");
@@ -123,7 +118,8 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(MascotPresence.Lines(MascotJump.Arc, true, MotionLevel.Calm), "Calm: the comet only");
             Assert.IsFalse(MascotPresence.Lines(MascotJump.Fade, true, MotionLevel.Reduced));
             Assert.AreEqual(60f, MascotPresence.TrailPt, "DC-191: at most 60 pt");
-            Assert.AreEqual(0.25f, MascotPresence.TrailFadeS, 1e-6f, "gone in 0.25 s");
+            Assert.AreEqual(0.25f, MascotPresence.TrailFadeS, 1e-6f, "gone in 0.25 s: the kit comet's one token");
+            Assert.AreEqual(TsComet.FadeS, MascotPresence.TrailFadeS, "one fade time: TsComet.FadeS (--ts-duration-trail-fade)");
             Assert.AreEqual(0.2f, MascotPresence.DustS, 1e-6f);
             Assert.AreEqual(3, MascotPresence.MotionLines);
             Assert.AreEqual(0.576f, MascotPresence.Duration(MascotJump.Arc), 1e-6f, "the Lab's --ts-duration-slow x 1.6");

@@ -1,5 +1,5 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
-// The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add), a Dock row replaces the Control rows that hold it; the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
+// The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add), a Dock row replaces the Control rows that hold it; the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json), U-CL-GUIDE-WORLD: one projection pass a frame (See: SeenMarks, SeenPtPerCm; SeenAt/SeenQuad/SeenBox) for the Azu, the chosen frame, the show targets and Tuck; AzuHolder = the place a show guides, else the place whose state holds the Azu.
 // the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), the wall plan (WallPlan: top right of the free area while pointing away; a Notice row is the system notices' dock it slides under), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then an open On tap (U-CL-WALL-WORLD), then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: at ScreenStack.World, the lowest doc's panel settings, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule's gallery wall over the untouched Float pieces round the snapped anchor (a piece the visitor moved stays where it is and may be covered like the others: Fixed; Was = the last arrangement: its kept slots stay, only a relief re-measures; a piece whose slot did not change is not glided), solved once per key, again when the set, the free area, the screen's obstacles (the open wall panels too) or which pieces stand in the way change (a TooFar one also by each TooFarStepM of the visitor's distance), a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each real-size box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid). U-WC2-MARK: each piece's place in the world's draw order (StackOf, WorldStackRule: by its distance from the wall (WallCm), a snapped one as the skin, the held one last) and the tab (Tuck: a place's medallion (its symbol's undisplaced centre) under its own piece moves to the piece's nearest edge, never the edge its bar sits on (no bar shown: any edge), half showing, its label hidden; freed, the marker goes back to what it was before (displacement, label); Untuck on leaving the wall); while a piece is held or its move arrows open, its place's leader line hides (LeaderHidden). U-WC2-SELECT-1: who goes back is WorldKeepRule's (the arrangement's Rank and FixedRank from each piece's facts, the budget's Over by entry; a touch renews a piece's age: Touch), the pinned snapped piece is the anchor, PieceOf finds an item already in the world. U-WC2-6b: the kit's door for a full page and See through: Ground (the camera live, the photo on the flat wall: Flat), Sees (SeeThroughRule.Offers on Records), SeeThrough (one SeeThroughView an item, ticked here; SightAt: the sight a tap lands on, its quad or its item's piece; Aim: a quad's frame and edge guide in an area). U-MD10: Takes and Lay put an item page's item in the world (WorldMediaRule.Takes; PageItemLaid: pinned to the page's address, the Visit aids, its rows, the place Inside); a See through fades the same item's laid piece while it stands (Refade: also while its page keeps it away). U-MD11: another place's medallion under a laid piece is seated under it while covered (MarkerView.SinkUnder; a room's place too), never tucked; a float keeps the depth order. Print hands a page's printer to its place (PagePrint); while an item page stands on a printed piece the other printed pieces fade (StandAlone, Alone) until it leaves.
 using System;
 using System.Collections.Generic;
@@ -32,6 +32,75 @@ namespace TileStories.Wall
         public AzuWorldView Azu => _azu ??= new AzuWorldView(this);
         private AzuWorldView _azu;
         public SpotBox? AzuSpot => _azu?.Spot;
+
+        public (PlaceWorldGroup Group, AzuRole Role) AzuHolder()
+        {
+            PlaceWorldGroup best = null;
+            foreach (var g in _groups.Values)
+                if (g.AzuRole != AzuRole.Home && (best == null || PlaceGroupRule.AzuRank(g.AzuRole) > PlaceGroupRule.AzuRank(best.AzuRole))) best = g;
+            if (best != null && best.AzuRole == AzuRole.Hidden) return (best, AzuRole.Hidden);
+            string shown = _chosen != null && _chosen.ShownId != null && _chosen.Guiding == _chosen.ShownId ? _chosen.Place : null;
+            if (shown != null && Place(shown) is PlaceWorldGroup s) return (s, AzuRole.Shown);
+            return best != null ? (best, best.AzuRole) : (null, AzuRole.Home);
+        }
+
+        private readonly List<SpotBox> _seenMarks = new();
+        public IReadOnlyList<SpotBox> SeenMarks => _seenMarks;
+        public double SeenPtPerCm { get; private set; }
+
+        private void See()
+        {
+            _seenMarks.Clear();
+            SeenPtPerCm = 0;
+            var cam = Camera.main;
+            if (cam == null || Session == null) return;
+            var root = Session.MarkerSpawnRoot;
+            if (root != null)
+            {
+                var a = SeenAt(cam, root.position);
+                var b = SeenAt(cam, root.position + cam.transform.right * 0.01f);
+                if (!a.Behind && !b.Behind) SeenPtPerCm = Math.Sqrt((b.X - a.X) * (b.X - a.X) + (b.Y - a.Y) * (b.Y - a.Y));
+            }
+            foreach (var m in Session.SpawnedMarkers)
+            {
+                if (m == null || !m.gameObject.activeInHierarchy || m.GivenWay) continue;
+                if (SeenBox(cam, PlaceWorldGroup.FrameOf(m), ShowFrameRule.PointSize) is SpotBox mark) _seenMarks.Add(mark);
+                if (SeenBox(cam, m.LabelCornersWorld()) is SpotBox label) _seenMarks.Add(label);
+            }
+        }
+
+        public static ScreenPoint SeenAt(Camera cam, Vector3 at)
+        {
+            var f = ScreenFrame.Of(cam);
+            return WorldShowFrameRule.Project(at, cam.projectionMatrix * cam.worldToCameraMatrix, cam.pixelWidth, cam.pixelHeight, f.PtPerPx);
+        }
+
+        public static Vector2[] SeenQuad(Camera cam, Vector3[] corners)
+        {
+            if (cam == null || corners == null || corners.Length != 4) return null;
+            var q = new Vector2[4];
+            for (int i = 0; i < 4; i++)
+            {
+                var p = SeenAt(cam, corners[i]);
+                if (p.Behind) return null;
+                q[i] = new Vector2((float)p.X, (float)p.Y);
+            }
+            return q;
+        }
+
+        public static SpotBox? SeenBox(Camera cam, Vector3[] corners, double min = 0)
+        {
+            if (cam == null || corners == null || corners.Length == 0) return null;
+            double x0 = double.MaxValue, y0 = double.MaxValue, x1 = double.MinValue, y1 = double.MinValue;
+            foreach (var c in corners)
+            {
+                var p = SeenAt(cam, c);
+                if (p.Behind) return null;
+                x0 = Math.Min(x0, p.X); y0 = Math.Min(y0, p.Y); x1 = Math.Max(x1, p.X); y1 = Math.Max(y1, p.Y);
+            }
+            double gx = Math.Max(0, min - (x1 - x0)) / 2, gy = Math.Max(0, min - (y1 - y0)) / 2;
+            return new SpotBox(x0 - gx, y0 - gy, x1 - x0 + 2 * gx, y1 - y0 + 2 * gy);
+        }
 
         public OffWallFlow OffWall => _offWall ??= new OffWallFlow(this);
         private OffWallFlow _offWall;
@@ -107,10 +176,11 @@ namespace TileStories.Wall
                 m.LeaderHidden = grouped && InHand(g);
                 if (!m.isActiveAndEnabled || string.IsNullOrEmpty(m.PoiId) || _groups.Count == 0) continue;
                 var symbol = m.SymbolCentreWorld + (m.UndisplacedWorldPosition - m.transform.position);
-                Vector3 at = cam.WorldToScreenPoint(symbol);
-                if (at.z <= 0f) continue;
-                var p = (Vector2)at;
-                float r = Vector2.Distance(p, cam.WorldToScreenPoint(symbol + cam.transform.right * (m.SymbolDiameterWorld / 2f)));
+                var at = SeenAt(cam, symbol);
+                if (at.Behind) continue;
+                var p = frame.ToPx(new Vector2((float)at.X, (float)at.Y));
+                var rim = SeenAt(cam, symbol + cam.transform.right * (m.SymbolDiameterWorld / 2f));
+                float r = Vector2.Distance(p, frame.ToPx(new Vector2((float)rim.X, (float)rim.Y)));
                 bool was = _tucked.Contains(m.PoiId);
                 var own = g != null ? CoveredBy(g, p, r, was, frame) : null;
                 if (own != null)
@@ -204,6 +274,7 @@ namespace TileStories.Wall
         private void LateUpdate()
         {
             Look(Time.unscaledDeltaTime);
+            See();
             Gestures.Tick();
             Gestures.Wheel();
             OffWall.Tick(Time.unscaledDeltaTime);

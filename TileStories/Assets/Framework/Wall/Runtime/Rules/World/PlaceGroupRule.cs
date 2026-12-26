@@ -1,6 +1,6 @@
 // A place's state decides what each of its children shows.
 // A place's state decides what each of its children shows (_world-container.md §12; §19 R7: a lost wall keeps the page, freezes the active piece, fades the rest). Kept = stays as the state before left it; Inert = the wall's taps do nothing (WorldLayer.Hold).
-// Pure: PlaceWorldGroup applies it, the Editor's 1.2.8 › Place states reads it.
+// Pure: PlaceWorldGroup applies it, the Editor's 1.2.8 › Place states reads it. AzuOf: the Azu's role from the state (Kept = as before; U-CL-GUIDE-WORLD); AzuRank: who holds him when several places ask (hidden first).
 using System;
 using System.Collections.Generic;
 using TileStories.Services;
@@ -8,6 +8,8 @@ using TileStories.Services;
 namespace TileStories.Wall
 {
     public enum PlaceSeen { None, Shown, Chosen, Kept, Hidden, Inert, GiveWay, Dimmed, Leaves, Dock, Item, Arriving, Overlay, Frozen, Outline, Home, Beside, BesidePiece, LooksAtSpot }
+
+    public enum AzuRole { Home, Look, Beside, BesidePiece, Shown, Hidden }
 
     public readonly struct PlaceView
     {
@@ -38,6 +40,18 @@ namespace TileStories.Wall
         };
 
         public static IReadOnlyList<PlaceSeen> Row(PlaceView v) => new[] { v.Identity, v.Region, v.OnTap, v.Page, v.Laid, v.Azu, v.Others };
+
+        public static AzuRole AzuOf(PlaceSeen azu, AzuRole before) => azu switch
+        {
+            PlaceSeen.Beside => AzuRole.Beside,
+            PlaceSeen.BesidePiece => AzuRole.BesidePiece,
+            PlaceSeen.LooksAtSpot => AzuRole.Look,
+            PlaceSeen.Kept => before,
+            PlaceSeen.None => AzuRole.Hidden,
+            _ => AzuRole.Home,
+        };
+
+        public static int AzuRank(AzuRole r) => (int)r;
 
         public static bool HoldsAPanel(PlaceState s) => s == PlaceState.OnTap || s == PlaceState.Inside;
 

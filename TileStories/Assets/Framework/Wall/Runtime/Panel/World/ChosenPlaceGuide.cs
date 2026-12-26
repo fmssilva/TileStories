@@ -1,6 +1,6 @@
 // The chosen place always guided, and the Show frame on wall targets.
 // The card at Half (HalfTop: the sheet's top in the screen UI's points, set by the AppShell's root) guides to the chosen marker; a wall target shown
-// (DC-214, WallShowTargets) gets the kit frame (Helpers Highlight) or the light run toward it (Helpers Toward). Owned by the WorldLayer, ticked once a frame. MarkerBox: square on the marker's own face (MarkerView.Face).
+// (DC-214, WallShowTargets) gets the kit frame (Helpers Highlight) or the light run toward it (Helpers Toward). Owned by the WorldLayer, ticked once a frame. The frame is the place group's (group.Spot()); Place = the place guided (U-CL-GUIDE-WORLD).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -29,11 +29,16 @@ namespace TileStories.Wall
         public EdgeIndicatorView Indicator => _indicator?.Part<EdgeIndicatorView>();
         public bool InView => Guide != null && Guide.Stage == EdgeStage.InView && Frame != null && Frame.OnBand;
 
-        public void Show(string id, Func<Vector3[]> corners)
+        public void Show(string id, Func<Vector3[]> corners, string place = null)
         {
             _shown = corners;
             ShownId = corners != null ? id : null;
+            _shownPlace = corners != null ? place : null;
         }
+
+        private string _shownPlace;
+
+        public string Place { get; private set; }
 
         public string ShownId { get; private set; }
 
@@ -45,19 +50,21 @@ namespace TileStories.Wall
         {
             var cam = Camera.main;
             Vector3[] corners = null;
-            string guiding = null;
+            string guiding = null, place = null;
             double? top = HalfTop?.Invoke();
             if (_shown != null)
             {
                 corners = _shown();
                 guiding = corners != null ? ShownId : null;
+                place = guiding != null ? _shownPlace : null;
             }
             else if (top.HasValue && cam != null)
             {
-                var marker = Chosen();
-                if (marker != null) { corners = MarkerBox(marker); guiding = marker.PoiId; }
+                string id = SelectionEventBus.CurrentPoiId;
+                if (!string.IsNullOrEmpty(id) && _layer.Session != null && _layer.Place(id).Spot()() is Vector3[] spot) { corners = spot; guiding = place = id; }
             }
             Guiding = guiding;
+            Place = place;
             if (corners == null || cam == null) { Hide(); return; }
             if (!Ensure()) return;
 
@@ -90,24 +97,6 @@ namespace TileStories.Wall
             Side = g.Side, Point = new Vector2((float)g.X, (float)g.Y), Chevron = (float)EdgeGuideRule.PlateAlpha(g.Stage), Glow = (float)EdgeGuideRule.GlowLevel(g.Stage),
             Plate = (float)EdgeGuideRule.PlateAlpha(g.Stage), Steady = EdgeGuideRule.Steady(g.Stage), Small = small,
         };
-
-        private MarkerView Chosen()
-        {
-            string id = SelectionEventBus.CurrentPoiId;
-            if (string.IsNullOrEmpty(id) || _layer.Session == null) return null;
-            foreach (var m in _layer.Session.SpawnedMarkers)
-                if (m != null && m.PoiId == id && m.gameObject.activeInHierarchy) return m;
-            return null;
-        }
-
-        public const float Room = 1.15f;
-        public const float MarkerRing = 1.18f, DiscShare = 0.66f;
-
-        public static Vector3[] MarkerBox(MarkerView m)
-        {
-            var face = m.Face;
-            return WorldShowFrameRule.Square(m.SymbolCentreWorld, face.right, face.up, m.SymbolDiameterWorld * DiscShare * MarkerRing * Room);
-        }
 
         private bool Ensure()
         {

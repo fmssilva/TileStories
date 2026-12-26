@@ -1,6 +1,6 @@
 // Azu's figure on the wall, a client of the world container.
 // Ticked in the WorldLayer's one pass after the chosen-place guide (it reads that pass's frame and edge guide); drawn on the Screen UI row (WorldLayers.Root: Azu is screen UI, s20h).
-// Home: his corner at the band's bottom left (AzuWorldSpot.Home), idle; the root shows him only while he is home or on the wall; at home with no room off an open panel or a side row he steps out (Crowded: no spot taken).
+// Home: his corner at the band's bottom left (AzuWorldSpot.Home), idle; the root shows him only while he is home or on the wall; at home with no room off an open panel or a side row he steps out (Crowded). A child of its place (U-CL-GUIDE-WORLD): the holder (WorldLayer.AzuHolder) gives his target, the layer's one projection pass his obstacles; the trail settles by the kit comet's FadeS.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,8 +13,6 @@ namespace TileStories.Wall
     public sealed class AzuWorldView
     {
         public const string HostName = "azu-world", FigureName = "azu-world-figure", TrailName = "azu-world-comet";
-        public const string TrailFadeToken = "--ts-duration-trail-fade";
-        public static float TrailFadeS => KitTheme.Number(TrailFadeToken);
 
         private readonly WorldLayer _layer;
         private VisualElement _host, _figure, _still;
@@ -24,6 +22,9 @@ namespace TileStories.Wall
         private string _key = "", _dressed, _side;
         private double _phase;
         private float _last = -1f, _arrivedAt = -1f;
+        private AzuWorldTarget? _target;
+        private string _holder;
+        private int _lost;
 
         internal AzuWorldView(WorldLayer layer)
         {
@@ -51,6 +52,8 @@ namespace TileStories.Wall
         public SpotBox HomeBox { get; private set; }
         public SpotBox? Spot => Seen ? Box : _host != null && Shows() && HomeBox.W > 0 && !Crowded ? HomeBox : (SpotBox?)null;
         public bool Crowded { get; private set; }
+        public AzuRole Role { get; private set; } = AzuRole.Home;
+        public string Holder => _holder;
         public VisualElement Figure => _figure;
         public TsComet Trail => _comet;
 
@@ -69,25 +72,25 @@ namespace TileStories.Wall
             var f = ScreenFrame.Of(cam);
             var band = _layer.Band(f);
             var cls = WorldClassResolver.Of(WorldClasses.Azu, Cell(), _layer.World, _layer.App);
-            var root = _layer.Session.MarkerSpawnRoot;
-            double ptPerCm = PtPerCm(cam, f, root);
+            double ptPerCm = _layer.SeenPtPerCm;
             double d = ptPerCm > 0 ? ScreenScale.DistanceM(f.W, ptPerCm) : 1;
             SeenPt = AzuWorldSpot.SeenPt(cls, d, f.W, Math.Min(f.W, f.H));
             var (w, h) = AzuWorldSpot.BoxOf(SeenPt);
-            var obstacles = Obstacles(cam, f, band);
+            var obstacles = Obstacles(band);
             HomeBox = AzuWorldSpot.Home(band, w, h, obstacles);
             Crowded = Kept().Exists(k => WorldSpotRule.Hit(HomeBox, k, 0));
 
-            var chosen = _layer.Chosen;
-            AzuWorldTarget? target = null;
-            string shown = chosen.ShownId;
-            if (shown != null && chosen.Guiding == shown)
-            {
-                if (chosen.Frame != null && chosen.Frame.OnBand && chosen.Frame.Quad != null) target = new AzuWorldTarget(true, Bounds(chosen.Frame.Quad), EdgeSide.None, default);
-                else if (chosen.Guide != null) target = new AzuWorldTarget(false, default, chosen.Guide.Side, new ScreenPoint(chosen.Guide.X, chosen.Guide.Y));
-            }
+            var (group, role) = _layer.AzuHolder();
+            var target = TargetOf(cam, group, role, band);
+            if (target == null && role != AzuRole.Hidden && _target != null && _lost < WorldLayer.SteadyFrames) { _lost++; target = _target; role = Role; group = _layer.Place(_holder); }
+            else _lost = 0;
+            _target = target;
+            _holder = group?.PoiId;
+            Role = role;
+            string shown = role == AzuRole.Hidden ? null : _holder;
             double reach = ReachPt = ScreenScale.ReachPx(null, ptPerCm);
-            var place = AzuWorldSpot.Place(target, Walks(), band, HomeBox, obstacles, reach, _side);
+            bool walks = Walks() && role != AzuRole.Look;
+            var place = AzuWorldSpot.Place(target, walks, band, HomeBox, obstacles, reach, _side);
             if (place.Side != null) _side = place.Side;
             Place = place;
 
@@ -103,7 +106,7 @@ namespace TileStories.Wall
                 _at = dest;
                 Arrived = true;
                 Walking = false;
-                if (reduced) _comet.Clear();
+                if (reduced && _comet.Path.Count > 0) _comet.Clear();
             }
             else
             {
@@ -119,17 +122,12 @@ namespace TileStories.Wall
             Out = place.Out || !Arrived;
             if (Arrived) FacesLeft = place.FacesLeft;
             Pose = Walking ? AzuWorldSpot.Walk : place.Pose;
-            if (Arrived && _arrivedAt >= 0f)
-            {
-                float after = now - _arrivedAt;
-                _comet.Fade = 1f - Mathf.Clamp01(after / TrailFadeS);
-                if (after >= TrailFadeS) _comet.Clear();
-            }
+            if (Arrived && _arrivedAt >= 0f) _comet.Settle(now - _arrivedAt);
             else _comet.Fade = 1f;
 
             Box = new SpotBox(_at.Value.X - w / 2, _at.Value.Y - h / 2 - lift, w, h);
             bool hidden = cls != null && cls.Hide == WorldHide.Hide && ScreenBandRule.MiddleUnder(band, new ScreenRect(Box.X, Box.Y, Box.W, Box.H))
-                || !place.Out && Arrived && Crowded;
+                || !place.Out && Arrived && Crowded || role == AzuRole.Hidden;
             Draw(!hidden);
         }
 
@@ -166,50 +164,41 @@ namespace TileStories.Wall
         {
             var o = new List<SpotBox>();
             foreach (var p in _layer.Panels)
-                if (p != null && p.Shown) o.Add(p.Box);
+                if (p != null && p.Shown) o.Add(p.Drawn);
             foreach (var r in _layer.Rows(WorldRow.Side)) o.Add(new SpotBox(r.L, r.T, r.W, r.H));
             return o;
         }
 
-        private List<SpotBox> Obstacles(Camera cam, ScreenFrame f, ScreenBand band)
+        private List<SpotBox> Obstacles(ScreenBand band)
         {
-            var o = new List<SpotBox>();
-            var vp = cam.projectionMatrix * cam.worldToCameraMatrix;
-            void Add(Vector3[] corners, double min)
-            {
-                if (corners == null) return;
-                double x0 = double.MaxValue, y0 = double.MaxValue, x1 = double.MinValue, y1 = double.MinValue;
-                foreach (var c in corners)
-                {
-                    var p = WorldShowFrameRule.Project(c, vp, cam.pixelWidth, cam.pixelHeight, f.PtPerPx);
-                    if (p.Behind) return;
-                    x0 = Math.Min(x0, p.X); y0 = Math.Min(y0, p.Y); x1 = Math.Max(x1, p.X); y1 = Math.Max(y1, p.Y);
-                }
-                double gx = Math.Max(0, min - (x1 - x0)) / 2, gy = Math.Max(0, min - (y1 - y0)) / 2;
-                o.Add(new SpotBox(x0 - gx, y0 - gy, x1 - x0 + 2 * gx, y1 - y0 + 2 * gy));
-            }
-            foreach (var m in _layer.Session.SpawnedMarkers)
-            {
-                if (m == null || !m.gameObject.activeInHierarchy || m.GivenWay) continue;
-                Add(ChosenPlaceGuide.MarkerBox(m), ShowFrameRule.PointSize);
-                Add(m.LabelCornersWorld(), 0);
-            }
+            var o = new List<SpotBox>(_layer.SeenMarks);
             foreach (var p in _layer.Panels)
-                if (p != null && p.Shown) o.Add(p.Box);
+                if (p != null && p.Shown) o.Add(p.Drawn);
             foreach (var r in _layer.Rows(WorldRow.Side)) o.Add(new SpotBox(r.L, r.T, r.W, r.H));
             foreach (var r in band.Obstacles) o.Add(new SpotBox(r.L, r.T, r.W, r.H));
             return o;
         }
 
-        private static double PtPerCm(Camera cam, ScreenFrame f, Transform root)
+        private AzuWorldTarget? TargetOf(Camera cam, PlaceWorldGroup group, AzuRole role, ScreenBand band)
         {
-            if (root == null) return 0;
-            var vp = cam.projectionMatrix * cam.worldToCameraMatrix;
-            var a = WorldShowFrameRule.Project(root.position, vp, cam.pixelWidth, cam.pixelHeight, f.PtPerPx);
-            var b = WorldShowFrameRule.Project(root.position + root.right.normalized * 0.01f, vp, cam.pixelWidth, cam.pixelHeight, f.PtPerPx);
-            if (a.Behind || b.Behind) return 0;
-            return Math.Sqrt((b.X - a.X) * (b.X - a.X) + (b.Y - a.Y) * (b.Y - a.Y));
+            if (group == null || role == AzuRole.Home || role == AzuRole.Hidden) return null;
+            var chosen = _layer.Chosen;
+            if (role == AzuRole.Shown)
+            {
+                if (chosen.Frame != null && chosen.Frame.OnBand && chosen.Frame.Quad != null) return new AzuWorldTarget(true, Bounds(chosen.Frame.Quad), EdgeSide.None, default);
+                return chosen.Guide != null ? new AzuWorldTarget(false, default, chosen.Guide.Side, new ScreenPoint(chosen.Guide.X, chosen.Guide.Y)) : null;
+            }
+            ScreenRect? box = null;
+            if (role == AzuRole.BesidePiece && group.AzuPiece() is Rect r) box = new ScreenRect(r.x, r.y, r.width, r.height);
+            else if (role == AzuRole.Beside && group.Panel is WallPanelView panel && panel.Shown) box = ScreenOf(panel.Drawn);
+            if (box == null && WorldLayer.SeenQuad(cam, role == AzuRole.Look ? group.AzuSpot() : group.Spot()()) is Vector2[] q) box = Bounds(q);
+            if (box is not ScreenRect b) return null;
+            var c = new ScreenPoint(b.L + b.W / 2, b.T + b.H / 2);
+            bool on = c.X >= band.X0 && c.X <= band.X1 && c.Y >= band.Y0 && c.Y <= band.Y1;
+            return new AzuWorldTarget(on, b, EdgeSide.None, c);
         }
+
+        private static ScreenRect ScreenOf(SpotBox b) => new(b.X, b.Y, b.W, b.H);
 
         private static ScreenRect Bounds(Vector2[] q)
         {

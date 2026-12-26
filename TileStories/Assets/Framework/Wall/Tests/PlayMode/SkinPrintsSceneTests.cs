@@ -100,7 +100,7 @@ namespace TileStories.Tests
             yield return Wait(0.3f);
             var far = WorldStatesDemo.FarOff(Session);
             Assert.IsNotNull(far, "precondition: a place off screen");
-            Layer.Chosen.Show(far.PoiId, () => ChosenPlaceGuide.MarkerBox(far));
+            Layer.Chosen.Show(far.PoiId, () => PlaceWorldGroup.FrameOf(far));
             HelperHandle live = null;
             yield return SkinPrintWalk.Until(() => (live = Helpers.Live.FirstOrDefault(h => !h.Disposed && h.Kind == HelperKind.Toward && h.Owner is ChosenPlaceGuide)) != null
                 && live.Part<EdgeIndicatorView>() != null && live.Part<EdgeIndicatorView>().Side != EdgeSide.None);

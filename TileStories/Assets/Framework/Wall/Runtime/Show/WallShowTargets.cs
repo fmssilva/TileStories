@@ -8,7 +8,7 @@ namespace TileStories.Wall
 {
     // The wall's show targets: a place's marker (w:) and areas inside it.
     // The wall's show targets (DC-211/214/216): w:<place id> = that place's marker, "@x,y,w,h" an area inside its box. In view: Reach Marker (Go selects it as a tap does; nothing while the wall is inert); off: WorldMove and the edge guide.
-    // Show = the Show frame through the world layer's one pass; AppShowTargets registers it with the running wall.
+    // Show = the Show frame on the place group's frame (group.Spot()) through the world layer's one pass (SeenQuad); AppShowTargets registers it.
     public sealed class WallShowTargets : IShowResolver
     {
         public const string MarkerKind = "marker", AreaKind = "area";
@@ -29,8 +29,9 @@ namespace TileStories.Wall
                 var marker = Marker(session, parent?.Id);
                 if (parent == null || parent.Kind != MarkerKind || marker == null) { error = "an area sits in a place's marker"; return null; }
                 var rect = segment.Rect;
+                var frame = WorldLayer.Of(session).Place(parent.Id).Spot();
                 return Node(session, ShowTarget.ChildArea(parent.Path, rect), parent.Id, AreaKind, parent.Name,
-                    () => Inside(ChosenPlaceGuide.MarkerBox(marker), rect));
+                    () => Inside(frame(), rect));
             }
             if (parent != null) { error = "a wall target holds no " + segment.Prefix + ": (only an area, @x,y,w,h)"; return null; }
             var m = Marker(session, segment.Id);
@@ -46,7 +47,7 @@ namespace TileStories.Wall
             foreach (var p in session.Config?.pois ?? new List<POIData>())
                 if (p != null && p.id == segment.Id) { poi = p; break; }
             return Node(session, ShowTarget.Child("", ShowTarget.Wall, segment.Id), segment.Id, MarkerKind, PlaceText.Name(poi),
-                () => m != null ? ChosenPlaceGuide.MarkerBox(m) : null);
+                WorldLayer.Of(session).Place(segment.Id).Spot());
         }
 
         public IReadOnlyList<ShowNode> Children(ShowNode node) => Array.Empty<ShowNode>();
@@ -66,28 +67,14 @@ namespace TileStories.Wall
             var node = new ShowNode { Path = path, Prefix = ShowTarget.Wall, Id = id, Kind = kind, Name = name, InView = seen };
             node.Reach = seen
                 ? new Reach(ReachKind.Marker, go: () => { if (layer.Inert) return false; SelectionEventBus.Select(id); return true; })
-                : new Reach(ReachKind.WorldMove, go: () => { layer.Chosen.Show(path, corners); return Seen(layer, corners()); });
+                : new Reach(ReachKind.WorldMove, go: () => { layer.Chosen.Show(path, corners, id); return Seen(layer, corners()); });
             node.Quad = () => Quad(corners());
-            node.Show = _ => { layer.Chosen.Show(path, corners); return true; };
+            node.Show = _ => { layer.Chosen.Show(path, corners, id); return true; };
             node.Clear = () => { if (layer.Chosen.ShownId == path) layer.Chosen.Clear(); };
             return node;
         }
 
-        private static Vector2[] Quad(Vector3[] corners)
-        {
-            var cam = Camera.main;
-            if (cam == null || corners == null) return null;
-            var f = ScreenFrame.Of(cam);
-            var vp = cam.projectionMatrix * cam.worldToCameraMatrix;
-            var q = new Vector2[4];
-            for (int i = 0; i < 4; i++)
-            {
-                var p = WorldShowFrameRule.Project(corners[i], vp, cam.pixelWidth, cam.pixelHeight, f.PtPerPx);
-                if (p.Behind) return null;
-                q[i] = new Vector2((float)p.X, (float)p.Y);
-            }
-            return q;
-        }
+        private static Vector2[] Quad(Vector3[] corners) => WorldLayer.SeenQuad(Camera.main, corners);
 
         private static bool Seen(WorldLayer layer, Vector3[] corners)
         {

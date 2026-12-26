@@ -1,5 +1,6 @@
 // The App tab effect «Comet»: a gold trail along a path.
 // A sharp gold head and a tail that fades along a path's last points; Ribbon: the whole path as a soft gold ribbon with an arrowhead (U-WC2-2).
+// FadeS: the trail's one fade time (DC-191, --ts-duration-trail-fade); Settle(since) fades it on the caller's clock and empties it at the end.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -50,6 +51,17 @@ namespace TileStories.Services
             _path.Add(p);
             while (_path.Count > 2 && TailLength(1) > Length) _path.RemoveAt(0);
             MarkDirtyRepaint();
+        }
+
+        public const string FadeToken = "--ts-duration-trail-fade";
+        public static float FadeS => KitTheme.Number(FadeToken);
+
+        public bool Settle(float since)
+        {
+            float s = FadeS;
+            if (since >= s || s <= 0f) { if (_path.Count > 0 || _fade < 1f) Clear(); return true; }
+            Fade = 1f - Mathf.Clamp01(since / s);
+            return false;
         }
 
         public void Clear()

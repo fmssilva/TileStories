@@ -147,6 +147,14 @@ class OwnerRuleTests(unittest.TestCase):
         self.assertEqual([], hit("world line in on tap", "Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs",
                                  "class H { void A() { var o = WorldLayer.Of(s).Place(id)?.Open(ask); } }"))
 
+    def test_14_a_planted_projection_in_the_azu_the_frame_or_a_show_target_is_red_the_layer_not(self):
+        code = "class A { void T() { var p = WorldShowFrameRule.Project(c, vp, w, h, s); var q = cam.WorldToScreenPoint(x); } }"
+        for p in ("Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs", "Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs",
+                  "Assets/Framework/Wall/Runtime/Show/WallShowTargets.cs"):
+            self.assertEqual(2, len(hit("projection in the guide", p, code)), p)
+        self.assertEqual([], hit("projection in the guide", "Assets/Framework/Wall/Runtime/Panel/World/WorldLayer.cs", code))
+        self.assertEqual([], hit("projection in the guide", "Assets/Framework/Wall/Runtime/Show/WallShowTargets.cs", "class A { void T() { var q = layer.Seen.Quad(c); } }"))
+
     def test_21_a_planted_3d_helper_is_red_helpers_not(self):
         code = "class V { TsMoveArrows _arrows = new(t, false); void A() { var a = new TsHelperArrow(t); var f = new TsHelperFigure { }; } }"
         self.assertEqual(["TsMoveArrows _arrows=new(", "new TsHelperArrow(", "new TsHelperFigure {"], sorted(hit("helper by hand", CARD, code)))

@@ -93,7 +93,7 @@ namespace TileStories.Tests
             WorldStatesDemo.Reset(Session);
             var chosen = WorldLayer.Of(Session).Chosen;
             var marker = Marker(Place);
-            chosen.Show(Place, () => ChosenPlaceGuide.MarkerBox(marker));
+            chosen.Show(Place, () => PlaceWorldGroup.FrameOf(marker));
             yield return Until(() => KindsOf<ChosenPlaceGuide>().Length >= 2);
             CollectionAssert.AreEqual(new[] { HelperKind.Toward, HelperKind.Highlight }.OrderBy(k => k), KindsOf<ChosenPlaceGuide>(),
                 "the chosen place: its Show frame and its chevron");
@@ -119,7 +119,7 @@ namespace TileStories.Tests
             {
                 ThemeController.SetTheme(theme);
                 ThemeController.SetMode(mode);
-                chosen.Show(marker.PoiId, () => ChosenPlaceGuide.MarkerBox(marker));
+                chosen.Show(marker.PoiId, () => PlaceWorldGroup.FrameOf(marker));
                 var toward = (EdgeIndicatorView)null;
                 yield return Until(() => (toward = Helpers.Live.Where(h => h.Owner is ChosenPlaceGuide && h.Kind == HelperKind.Toward).Select(h => h.Part<EdgeIndicatorView>()).FirstOrDefault()) != null
                     && toward.Side != EdgeSide.None);

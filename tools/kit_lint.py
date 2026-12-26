@@ -792,6 +792,8 @@ def _world_scope(p, code):
     return "UnityEngine.UIElements" in code or not p.startswith("Assets/Framework/Wall/Runtime/")
 
 
+GUIDE_WORLD_FILES = ("Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs", "Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs")
+
 WORLD_ALWAYS = re.compile(r"AddComponent\s*<\s*UIDocument\s*>|\bworldSpaceSizeMode\b")
 
 OWNER_RULES = (
@@ -856,6 +858,13 @@ OWNER_RULES = (
               "On tap hands the container a PanelAsk (WorldLayer.Place(id).Open); it moves nothing in the world (WorldOwnerGuardTests.OnTapWorldLines)",
               ("WallPanelView", "Lift", "IdlePt", "IdleDeg", "Line", "Destroy", "Leave", "LoopsTaken", "OnTapDepthRule", "HoldGuide", "SetSelected"),
               scope=lambda p, code: p.startswith("Assets/Framework/Wall/Runtime/OnTap/")),
+    OwnerRule("14 world by hand", "projection in the guide",
+              r"\bWorldShowFrameRule\s*\.\s*Project\s*\(|(?<=\.)WorldTo(?:Screen|Viewport)Point\s*\(",
+              # the Azu, the chosen frame and the wall's show targets read the layer's one projection pass (WorldLayer.Seen; U-CL-GUIDE-WORLD)
+              (),
+              "the Azu, the chosen frame and the show targets read WorldLayer.Seen (one projection pass), never project themselves (WorldOwnerGuardTests.GuideProjects)",
+              ("Project", "WorldTo"),
+              scope=lambda p, code: p in GUIDE_WORLD_FILES or p.startswith("Assets/Framework/Wall/Runtime/Show/")),
     OwnerRule("14 world by hand", "screen root by hand",
               r"(?<=\.)ScreenRoot\s*\(",
               # the world's screen rows have one door (WorldLayers.Root: the world's screen layer, or Screen UI for Azu; U-WORLD-LAYERS-1)

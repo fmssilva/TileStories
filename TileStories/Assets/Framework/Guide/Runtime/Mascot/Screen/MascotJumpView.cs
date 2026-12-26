@@ -1,4 +1,6 @@
-// Azu's jump between two places on the screen: the arc, the short gold comet behind him, Playful's motion lines and dust.
+// Azu's jump between two seen places: arc, comet, Playful lines and dust.
+// DC-191/192 (dc3 g6 strips): the Lab's azJump (0.576 s in-out, top 60 pt over the line, figure 1 → 0.75 → 0.3); the kit's comet behind (≤ 60 pt, TsComet.Settle after landing).
+// Playful, motion followed: 3 motion lines + 0.2 s dust at take-off and landing; Reduce Motion: out 0.2 s, in 0.2 s, no trail; Flying holds the rim's comet (DC-199); takes no finger.
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -6,17 +8,10 @@ using TileStories.Services;
 
 namespace TileStories.Guide
 {
-    // DC-191, DC-192 (the dc3 strips g6_trail_strip, g6_one_strip): one layer over the screens that plays Azu's move from one place to
-    // another (MascotPresence.Moves). The arc is the Lab's azJump (world/guide-button.js): 0.576 s in-out, the top 60 pt above the
-    // straight line at half way, the figure 1 -> 0.75 there -> 0.3 and faded as it lands in the new place's button. Behind him the App
-    // tab's comet (TsComet: ≤ 60 pt, gone 0.25 s after the landing; nothing stays). Playful, motion followed: 3 hand-drawn motion lines and
-    // a dust puff for 0.2 s at the take-off and at the landing only. Reduce Motion: out 0.2 s, in 0.2 s, no trail. While he flies the
-    // other movements wait (Flying: the panel rim's comet stands still, DC-199). Takes no finger.
     public sealed class MascotJumpView : VisualElement
     {
         public const string Block = "mascot-jump";
         private const long FrameMs = 16;
-        // The motion lines' length and gap, the dust's puffs and spread (points)
         private const float LineLen = 12f, LineGap = 6f, DustR = 4f, DustSpread = 14f;
 
         private readonly MascotFigureView _figure = new() { name = "mascot-jump-figure" };
@@ -48,17 +43,13 @@ namespace TileStories.Guide
             _tick.Pause();
         }
 
-        // Azu is in the air (the other movements wait)
         public bool Flying => _kind != MascotJump.None && _landedAt < 0f;
-        // The jump or its trail still on the screen
         public bool Playing => _kind != MascotJump.None;
         public MascotJump Kind => _kind;
         public TsComet Comet => _comet;
         public VisualElement Figure => _figure;
-        // The clock (a test sets its own)
         public Func<float> Clock { get; set; } = () => Time.realtimeSinceStartup;
 
-        // Fly from `from` to `to` (screen points, this layer's space = the panel's), a figure `size` wide; `landed` when he is in
         public void Play(Vector2 from, Vector2 to, float size, MascotJump kind, bool lines, Action landed)
         {
             Finish();
@@ -66,7 +57,6 @@ namespace TileStories.Guide
             _from = from;
             _to = to;
             var mid = (from + to) * 0.5f + Vector2.down * MascotPresence.ArcLift;
-            // - a quadratic through `mid` at half way
             _control = 2f * mid - (from + to) * 0.5f;
             _size = size;
             _kind = kind;
@@ -84,7 +74,6 @@ namespace TileStories.Guide
             Step();
         }
 
-        // End now: landed, nothing left on the screen
         public void Finish()
         {
             if (_kind == MascotJump.None) return;
@@ -117,15 +106,12 @@ namespace TileStories.Guide
             }
             else
             {
-                // - after the landing: the comet fades out (0.25 s), the dust settles (0.2 s); then nothing stays
                 float after = now - _landedAt;
-                _comet.Fade = 1f - Mathf.Clamp01(after / MascotPresence.TrailFadeS);
-                if (after >= Mathf.Max(MascotPresence.TrailFadeS, MascotPresence.DustS)) { Finish(); return; }
+                if (_comet.Settle(after) && after >= MascotPresence.DustS) { Finish(); return; }
             }
             _marks.MarkDirtyRepaint();
         }
 
-        // The figure at `u` (0..1) of the jump: the arc (in-out) or the fade (out at the start, in at the end)
         private void Pose(float u)
         {
             Vector2 at;
@@ -158,7 +144,6 @@ namespace TileStories.Guide
             return a * a * _from + 2f * a * e * _control + e * e * _to;
         }
 
-        // Playful: 3 motion lines under the take-off and a dust puff, then the same at the landing; each 0.2 s
         private void PaintMarks(MeshGenerationContext mgc)
         {
             if (!_lines || _kind != MascotJump.Arc || !ThemeController.TryResolverFor(this, out var theme) || !theme.TryColour("--ts-ink", out var ink)) return;

@@ -1,3 +1,6 @@
+// The voice player's head, parts, controls and notice on a manual clock.
+// GuideVoicePlayer: the head over a clip and the words alone, every passed word in order, a missing part holding the head, pause/resume, seek, mute keeping time, speed, the 1.5 s notice.
+// The voice plays at sound.voice_volume (U-CL-GUIDE-WORLD). A silent ManualAudioOutput and a test-owned clock: no real-time wait.
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -8,11 +11,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The voice player's head, parts, controls and no-voice notice on a manual clock.
-    // The line being said, as its parts arrive (GuideVoicePlayer): the head over a clip and over the words alone, every passed word in
-    // order, a part not here yet holding the head, pause / resume from the word, seek to a word and by seconds, mute keeping the
-    // time, speed, and the "no voice" notice after 1.5 s of the words alone. A silent ManualAudioOutput and a test-owned clock: no
-    // real-time wait.
     [Category("Guide")]
     public class GuideVoicePlayerTests
     {
@@ -24,7 +22,6 @@ namespace TileStories.Editor.Tests
         private readonly List<AudioClip> _clips = new List<AudioClip>();
         private int _finished;
 
-        // Two sentences, five + four words
         private const string Line = "Kings lived here for centuries. Then the earthquake came.";
 
         [SetUp]
@@ -48,7 +45,6 @@ namespace TileStories.Editor.Tests
             _clips.Clear();
         }
 
-        // A silent clip of `seconds`
         private AudioClip Clip(float seconds)
         {
             var c = AudioClip.Create("t", Mathf.CeilToInt(seconds * 8000), 1, 8000, false);
@@ -56,7 +52,6 @@ namespace TileStories.Editor.Tests
             return c;
         }
 
-        // One word a half-second: s0, e0, s1, e1, ...
         private static List<float> Halves(int n) => Enumerable.Range(0, n).SelectMany(j => new[] { j * 0.5f, j * 0.5f + 0.5f }).ToList();
 
         [Test]
@@ -137,6 +132,28 @@ namespace TileStories.Editor.Tests
             _player.Supply(0, Clip(4.5f), Halves(9));
             _player.SetMuted(true);
             Assert.AreEqual((0f, true), (_output.Volume, _output.IsPlaying), "a muted clip plays silent, its time goes on");
+        }
+
+        [Test]
+        public void TheVoice_PlaysAtTheVisitorsVoiceVolume_FollowsAMidClipChange_MuteStaysSilent()
+        {
+            AppSettings.Service.Set(ServicesSettings.VoiceVolume, "0.5");
+            try
+            {
+                _player.Begin(Line, new[] { 9 });
+                _player.Supply(0, Clip(4.5f), Halves(9));
+                Assert.AreEqual(0.5f, _output.Volume, 0.0001f, "sound.voice_volume where the voice plays");
+                _player.SetMuted(true);
+                Assert.AreEqual(0f, _output.Volume, "muted: silent");
+                _player.SetMuted(false);
+                Assert.AreEqual(0.5f, _output.Volume, 0.0001f, "unmuted: the visitor's volume again");
+                AppSettings.Service.Set(ServicesSettings.VoiceVolume, "0.8");
+                Assert.AreEqual(0.8f, _output.Volume, 0.0001f, "changed mid-clip: heard at once");
+                _player.SetMuted(true);
+                AppSettings.Service.Set(ServicesSettings.VoiceVolume, "0.3");
+                Assert.AreEqual(0f, _output.Volume, "muted: a change keeps it silent");
+            }
+            finally { AppSettings.Service.Set(ServicesSettings.VoiceVolume, ""); }
         }
 
         [Test]

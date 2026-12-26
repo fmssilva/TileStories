@@ -171,11 +171,11 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | entry | file | what | calls |
 |---|---|---|---|
 | IWorldStage | `Ui/Screens/IWorldStage.cs` | The world container's door for the kit's skeletons (IWorldStage, WorldStage, WorldGround, IWorldSight). | Use, ResetStaticState |
-| WorldLayer | `Wall/Runtime/Panel/World/WorldLayer.cs` | The wall's world layer: band, rows, places, inert count, pieces at once. | LeaveTheWall, PieceOf, Place, StateOf, Enter, Sees, Takes, Lay, Print, SeeThrough, InertOf, Hold, Dispose, Keep, Admit, ReturnLaid, Undo, Return, PieceClear, LaidRects, FreeArea, Of, Use, Add, Rows, Covers, Band, ScreenRoot, WorldRoot, ScreenObstacles, OnScreenPx |
+| WorldLayer | `Wall/Runtime/Panel/World/WorldLayer.cs` | The wall's world layer: band, rows, places, inert count, pieces at once. | SeenAt, SeenQuad, SeenBox, LeaveTheWall, PieceOf, Place, StateOf, Enter, Sees, Takes, Lay, Print, SeeThrough, InertOf, Hold, Dispose, Keep, Admit, ReturnLaid, Undo, Return, PieceClear, LaidRects, FreeArea, Of, Use, Add, Rows, Covers, Band, ScreenRoot, WorldRoot, ScreenObstacles, OnScreenPx |
 | WorldLayers | `Wall/Runtime/Panel/World/WorldLayers.cs` | The one door for depth and draw order in the world. | Seat, Tag, Root, Place |
 | WorldStackRule | `Wall/Runtime/Rules/World/WorldStackRule.cs` | The world's one draw order: distance from the wall, then bands. | Depth, Mark, Piece, Body, Shadow, Rank, Bodies, Order, Numbered, Range, LayerOf, Row, Inside, Covered, BarEdge, Edge, Tuck |
-| PlaceWorldGroup | `Wall/Runtime/Panel/World/PlaceWorldGroup.cs` | One place in the world: state, one panel, laid pieces. | Enter, Apply, Open, ClosePanel, Print, StopPrint, ReturnAll, Lay, Spot, Fit |
-| PlaceGroupRule | `Wall/Runtime/Rules/World/PlaceGroupRule.cs` | A place's state decides what each of its children shows. | Of, Row, HoldsAPanel, Name |
+| PlaceWorldGroup | `Wall/Runtime/Panel/World/PlaceWorldGroup.cs` | One place in the world: state, one panel, laid pieces. | FrameOf, Spot, AzuSpot, AzuPiece, Enter, Apply, Open, ClosePanel, Print, StopPrint, ReturnAll, Lay, Fit |
+| PlaceGroupRule | `Wall/Runtime/Rules/World/PlaceGroupRule.cs` | A place's state decides what each of its children shows. | Of, Row, AzuOf, AzuRank, HoldsAPanel, Name |
 | WorldBudgetRule | `Wall/Runtime/Rules/World/WorldBudgetRule.cs` | How many pieces the wall holds at once, by verb (MD-196). | Cap, Over |
 | WorldPiece | `Wall/Runtime/Panel/World/WorldPiece.cs` | A laid piece: dock to spot and back; the visitor handles it. | Of, CornersOf, Holds, Back, Return, Freeze, Fade, Find, CelebrateTarget, OpenBar, FoldBar, SetPose, ShowTheControls, HideControls, ResetPose, Close, ToggleGizmo, OpenGizmo, CloseGizmo, Corners, OnWall, Seat |
 | WorldFlyRule | `Wall/Runtime/Rules/World/WorldFlyRule.cs` | A piece's flight between the screen and the wall (MD-329). | Token, Seconds, Frame, Away |

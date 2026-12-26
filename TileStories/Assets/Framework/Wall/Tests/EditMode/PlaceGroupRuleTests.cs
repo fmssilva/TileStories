@@ -46,6 +46,23 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void TheAzu_IsAChildOfThePlace_EachStateGivesHisRole_HiddenHoldsHimFirst()
+        {
+            AzuRole Of(PlaceState s, AzuRole before = AzuRole.Home) => PlaceGroupRule.AzuOf(PlaceGroupRule.Of(s).Azu, before);
+            Assert.AreEqual(AzuRole.Home, Of(PlaceState.Rest));
+            Assert.AreEqual(AzuRole.Beside, Of(PlaceState.OnTap), "§12: beside the On tap");
+            Assert.AreEqual(AzuRole.BesidePiece, Of(PlaceState.Inside), "§12: beside the page's piece");
+            Assert.AreEqual(AzuRole.Look, Of(PlaceState.Placing), "§12: looks at the spot");
+            Assert.AreEqual(AzuRole.Hidden, Of(PlaceState.WallAnimating));
+            Assert.AreEqual(AzuRole.Hidden, Of(PlaceState.Lost));
+            Assert.AreEqual(AzuRole.BesidePiece, Of(PlaceState.Handling, AzuRole.BesidePiece), "handling keeps him where he was");
+            Assert.Greater(PlaceGroupRule.AzuRank(AzuRole.Hidden), PlaceGroupRule.AzuRank(AzuRole.Shown), "a hiding place wins, then a show");
+            Assert.Greater(PlaceGroupRule.AzuRank(AzuRole.Shown), PlaceGroupRule.AzuRank(AzuRole.BesidePiece));
+            Assert.Greater(PlaceGroupRule.AzuRank(AzuRole.BesidePiece), PlaceGroupRule.AzuRank(AzuRole.Beside));
+            Assert.Greater(PlaceGroupRule.AzuRank(AzuRole.Beside), PlaceGroupRule.AzuRank(AzuRole.Look));
+        }
+
+        [Test]
         public void TheBudget_SnapOverlayPassOne_FloatTen_TheOldestOfItsKindGoesBack()
         {
             Assert.AreEqual(new[] { 1, 1, ArrangeShares.AtMostCap, 1 }, WorldBudgetRule.Verbs.Select(WorldBudgetRule.Cap).ToArray(), "MD-196, Float = the gallery's cap (U-WC2-8f2)");

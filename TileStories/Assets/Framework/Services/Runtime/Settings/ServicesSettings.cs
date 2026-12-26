@@ -31,7 +31,7 @@ namespace TileStories.Services
             keys.Declare(new SettingKey(SoundCues, Owner, SettingArea.Sound, SettingKind.Bool, "on", oldKeys: OldSounds, editorRow: "1.4", reader: "UiCueService"));
             keys.Declare(new SettingKey(SoundVibration, Owner, SettingArea.Sound, SettingKind.Bool, "on", oldKeys: OldVibration, editorRow: "1.4", reader: "UiCueService"));
             keys.Declare(new SettingKey(SoundPlace, Owner, SettingArea.Sound, SettingKind.Bool, "on", scope: both, editorRow: "1.3.3", reader: "audio mix (later)"));
-            keys.Declare(new SettingKey(VoiceVolume, Owner, SettingArea.Sound, SettingKind.Float, "1", range: "0..1", editorRow: "1.4", reader: "voice playback (later)"));
+            keys.Declare(new SettingKey(VoiceVolume, Owner, SettingArea.Sound, SettingKind.Float, "1", range: "0..1", editorRow: "1.4", reader: "GuideVoicePlayer"));
             keys.Declare(new SettingKey(MusicVolume, Owner, SettingArea.Sound, SettingKind.Float, "0.8", range: "0..1", editorRow: "1.4", reader: "the place's music (later)"));
             keys.Declare(new SettingKey(EffectsVolume, Owner, SettingArea.Sound, SettingKind.Float, "1", range: "0..1", editorRow: "1.4", reader: "UiCueService"));
             keys.Declare(new SettingKey(HapticStrength, Owner, SettingArea.Sound, SettingKind.Float, "1", range: "0..1", editorRow: "1.4", reader: "UiCueService"));

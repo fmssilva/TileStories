@@ -56,6 +56,35 @@ namespace TileStories.Wall
         public string AnchorId => _anchor != null ? _anchor.PoiId : null;
 
         public SpotBox Box { get; private set; }
+        public SpotBox Drawn
+        {
+            get
+            {
+                if (_drawnFrame == Time.frameCount) return _drawnBox;
+                _drawnFrame = Time.frameCount;
+                var root = _doc != null ? _doc.rootVisualElement : null;
+                var r0 = root?.worldBound ?? default;
+                if (root == null || root.panel == null || r0.width < 1 || r0.height < 1) return _drawnBox = Box;
+                var all = r0;
+                Grow(root, ref all);
+                double kx = Box.W / r0.width, ky = Box.H / r0.height;
+                return _drawnBox = new SpotBox(Box.X + (all.xMin - r0.xMin) * kx, Box.Y + (all.yMin - r0.yMin) * ky, all.width * kx, all.height * ky);
+            }
+        }
+
+        private int _drawnFrame = -1;
+        private SpotBox _drawnBox;
+
+        private static void Grow(VisualElement e, ref Rect all)
+        {
+            foreach (var c in e.Children())
+            {
+                if (c.resolvedStyle.display == DisplayStyle.None || c.resolvedStyle.visibility == Visibility.Hidden || c.resolvedStyle.opacity <= 0f) continue;
+                var b = c.worldBound;
+                if (b.width > 0 && b.height > 0 && !float.IsNaN(b.x)) all = Rect.MinMaxRect(Mathf.Min(all.xMin, b.xMin), Mathf.Min(all.yMin, b.yMin), Mathf.Max(all.xMax, b.xMax), Mathf.Max(all.yMax, b.yMax));
+                Grow(c, ref all);
+            }
+        }
         public ScreenPoint AnchorSeen { get; private set; }
         public double PanelPt { get; private set; }
         public double Scale { get; private set; } = 1;

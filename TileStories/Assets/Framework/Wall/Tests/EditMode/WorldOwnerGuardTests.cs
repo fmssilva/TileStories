@@ -1,6 +1,6 @@
 // The world container's guard: no world panel made outside it.
 // The world container's guard: no world-space panel and no wall panel made outside the container (U-WC2-1). kit_lint §14 keeps the hand-placing calls (UIDocument, positions, projections); this keeps the panel doors; both name the same owners.
-// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b); no look line in the container or its clients: tokens only (U-WC2-7); Media calls no world at all, its item page goes on the wall through the skeleton (TsItemPage → WorldStage.Lay, U-MD10), its gallery prints through its scroll page (TsScrollPage → WorldStage.Print, U-MD11): WorldCalls; On tap asks one panel (Place(id).Open, U-CL-WALL-WORLD): OnTapWorldLines.
+// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b); no look line in the container or its clients: tokens only (U-WC2-7); Media calls no world at all, its item page goes on the wall through the skeleton (TsItemPage → WorldStage.Lay, U-MD10), its gallery prints through its scroll page (TsScrollPage → WorldStage.Print, U-MD11): WorldCalls; On tap asks one panel (Place(id).Open, U-CL-WALL-WORLD): OnTapWorldLines. The Azu, the chosen frame and the show targets project nothing: they read the layer's one pass (GuideProjects, U-CL-GUIDE-WORLD).
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -211,6 +211,24 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(4, LookLines("Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs", timing), "a fade time, a gap, an edge keep and a room share as raw numbers: red (U-WC2-7 review)");
             const string token = "public static double EdgeChevron => KitTheme.Double(EdgeChevronToken); float g = KitTheme.Number(\"--ts-cmp-piece-ghost\"); " + "/" + "/ new Color(1,0,0)";
             Assert.AreEqual(0, LookLines("Assets/Framework/Wall/Runtime/Rules/World/EdgeGuideRule.cs", token), "a token read is no look line (comments and strings do not count)");
+        }
+
+        public static readonly string[] GuideWorld =
+        {
+            "Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs", "Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs", "Assets/Framework/Wall/Runtime/Show/WallShowTargets.cs",
+        };
+
+        private static readonly Regex Projects = new(@"\bWorldShowFrameRule\s*\.\s*Project\s*\(|(?<=\.)WorldTo(?:Screen|Viewport)Point\s*\(");
+
+        public static int GuideProjects(string code) => Projects.Matches(Text.Replace(Comment.Replace(code, ""), "\"\"")).Count;
+
+        [Test]
+        public void TheAzu_TheChosenFrame_AndTheShowTargets_ProjectNothing_APlantedLineIsRed()
+        {
+            foreach (string p in GuideWorld)
+                Assert.AreEqual(0, GuideProjects(File.ReadAllText(p)), p + ": projects the world itself; read the layer's one pass (WorldLayer.SeenMarks, SeenQuad, SeenBox; group.Spot())");
+            Assert.AreEqual(2, GuideProjects("var p = WorldShowFrameRule.Project(c, vp, w, h, s); var q = cam.WorldToScreenPoint(x);"), "a planted projection: red");
+            Assert.AreEqual(0, GuideProjects("var q = WorldLayer.SeenQuad(cam, corners); " + "/" + "/ WorldShowFrameRule.Project(c)"), "the layer's pass, a comment: not");
         }
 
         [Test]

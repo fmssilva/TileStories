@@ -9119,6 +9119,17 @@
          "mark": "new (U-CL-WALL-WORLD)"
         },
         {
+         "id": "app.design-system.in-the-world.azu",
+         "name": "Azu in the world",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "AzuWorldDemo",
+         "help": "The Azu on the running wall, a child of its place (U-CL-GUIDE-WORLD): the place's state says where he stands, through the world container: home at the screen's bottom left; with a place shown (w:) he walks to its frame with his comet (Playful) or looks at it from home (Premium), and stands beside it, never over it; beside the open On tap panel, beside the laid piece while it is inside; looking at the spot while a piece is placed; hidden while the wall animates; with Reduce motion he appears there. He never covers a marker, a label, a panel or a side row, and steps out of his corner when an open panel or a side row (Through time) leaves him no room. The play button steps through it on the nearest place, one a press: home, to the chosen frame, beside On tap, beside a laid piece, looks while placing, hidden while animating, crowded (Through time open over his corner), Reduce motion, back home (Play first).",
+         "block": "U-CL-GUIDE-WORLD",
+         "mark": "new (U-CL-GUIDE-WORLD)"
+        },
+        {
          "id": "app.design-system.in-the-world.full-background",
          "name": "Full background",
          "kind": "passive",

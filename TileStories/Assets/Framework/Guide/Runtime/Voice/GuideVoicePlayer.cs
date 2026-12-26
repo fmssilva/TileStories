@@ -1,3 +1,6 @@
+// The line being said, part by part: reading head and controls.
+// Lab voice.js recPlay / readalong.js markWord: parts (a clip, a sentence, or words alone at 170 wpm), every passed word lit in order; pause keeps the word, resume says it again, seek, mute keeps time, speed.
+// The words alone 1.5 s raise NoVoice; the voice plays at sound.voice_volume, heard mid-clip (0 when muted; U-CL-GUIDE-WORLD). Plain C#: GuideVoiceService ticks it; tests hand it a ManualAudioOutput and a clock.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,20 +8,10 @@ using TileStories.Services;
 
 namespace TileStories.Guide
 {
-    // The line being said, part by part: the reading head and the controls.
-    // The line being said, as its parts arrive: the reading head and the controls (the Lab's src/services/voice.js recPlay's tick,
-    // the controls pause, resume, seek, mute, speed; src/guide/readalong.js markWord).
-    //   - A line is said in parts: one clip for a rendered line, one per sentence for a live line, or the words alone (no clip: their
-    //     time is 170 words a minute, ReadAlongRule.TimedTimes). A part not here yet holds the head on its first word's threshold.
-    //   - Each frame the part's clock gives the word being said (ReadAlongRule.WordAt) and every word passed since the last frame is
-    //     lit in order, so a slow frame never skips one; a part that ends lights the rest of its words.
-    //   - Pause keeps the word; Resume says it again from its start. Seek moves to a word or by seconds over the parts already here.
-    //     Mute silences the voice and keeps its time (the words still move). Speed is the clip's rate and the words' pace.
-    //   - The words alone for 1.5 s raise NoVoice (the "no voice" notice); a voice speaking again, or Stop, lowers it.
-    // Plain C#: GuideVoiceService supplies the parts and ticks it; tests hand it a ManualAudioOutput and a clock.
     public sealed class GuideVoicePlayer
     {
-        // The words alone this long raise the "no voice" notice (_6.0 M5a; the Lab's voice.none)
+        public static float Volume => AppSettings.Service.Float(ServicesSettings.VoiceVolume);
+
         public const double NoVoiceAfterS = 1.5;
 
         private sealed class Part
@@ -28,7 +21,6 @@ namespace TileStories.Guide
             public AudioClip Clip;
             public List<float> Times = new List<float>();
 
-            // The part's length in seconds at speed 1
             public double Length => Clip != null ? Clip.length : Times.Count > 0 ? Times[Times.Count - 1] : 0;
         }
 
@@ -37,7 +29,6 @@ namespace TileStories.Guide
         private readonly List<Part> _parts = new List<Part>();
         private int _at = -1;
         private bool _started;
-        // the words alone: the clock when the part's time was 0 (at speed), and the part's time held by a pause
         private double _wordsT0, _heldT;
         private double _wordsSince = -1;
         private float _speed = 1f;
@@ -48,27 +39,22 @@ namespace TileStories.Guide
             _now = now;
         }
 
-        // The line's words (white-space split), the word being said (-1 before the first)
         public IReadOnlyList<string> Words { get; private set; } = new List<string>();
         public int Head { get; private set; } = -1;
         public bool Speaking { get; private set; }
         public bool Paused { get; private set; }
-        // The voice's loudness now, 0..1 (DC-108: the output's RMS; 0 when no clip plays)
         public float Level => _output != null ? _output.Level : 0f;
         public bool Muted { get; private set; }
         public bool Ended { get; private set; }
         public float Speed => _speed;
 
-        // Whether the part being said now is the words alone (no clip)
         public bool WordsAlone => Speaking && _at >= 0 && _at < _parts.Count && _parts[_at].Ready && _parts[_at].Clip == null;
         public bool NoVoice { get; private set; }
 
-        // The word times of the part being said, flat s0, e0, ... (empty while it is not here)
         public IReadOnlyList<float> PartTimes => _at >= 0 && _at < _parts.Count ? _parts[_at].Times : new List<float>();
         public int PartOffset => _at >= 0 && _at < _parts.Count ? _parts[_at].Offset : 0;
         public int PartCount => _parts.Count;
 
-        // The line's length in seconds at speed 1 over the parts here (the tour's seek across steps), and where the head is in it
         public double Length
         {
             get
@@ -90,13 +76,11 @@ namespace TileStories.Guide
             }
         }
 
-        // A word said (index in Words), the line said to its end, the "no voice" notice up or down, a seek (the head's new word)
         public event Action<int> Word;
         public event Action Finished;
         public event Action<bool> NoVoiceChanged;
         public event Action<int> Sought;
 
-        // Start a line: its text and how many words each part holds (they sum to the text's words); every part waits for Supply
         public void Begin(string text, IReadOnlyList<int> partWords)
         {
             StopOutput();
@@ -118,7 +102,6 @@ namespace TileStories.Guide
             _wordsSince = -1;
         }
 
-        // A part arrived: its clip (null = the words alone) and its word times (flat, at speed 1)
         public void Supply(int part, AudioClip clip, IReadOnlyList<float> times)
         {
             if (part < 0 || part >= _parts.Count) return;
@@ -126,14 +109,11 @@ namespace TileStories.Guide
             p.Clip = clip;
             p.Times = new List<float>(times ?? new List<float>());
             p.Ready = true;
-            // - the part being waited for starts at once (its first sound never waits for the next frame)
             if (part == _at && Speaking && !_started && !Paused) StartPart(p, 0);
         }
 
-        // Whether part i has arrived
         public bool IsReady(int part) => part >= 0 && part < _parts.Count && _parts[part].Ready;
 
-        // One frame: start a part that arrived, light every word passed, move to the next part at a part's end
         public void Tick()
         {
             if (!Speaking || Paused || _at < 0) return;
@@ -155,7 +135,6 @@ namespace TileStories.Guide
             Finished?.Invoke();
         }
 
-        // Hold the word being said
         public void Pause()
         {
             if (!Speaking || Paused) return;
@@ -168,7 +147,6 @@ namespace TileStories.Guide
             }
         }
 
-        // Say the held word again from its start
         public void Resume()
         {
             if (!Paused) return;
@@ -178,7 +156,6 @@ namespace TileStories.Guide
             StartPart(p, ReadAlongRule.SeekTime(p.Times, Mathf.Max(0, Head - p.Offset)));
         }
 
-        // Say the line from word k (Previous, Resume from a sentence); false when its part has not arrived
         public bool SeekTo(int k)
         {
             if (!Speaking && !Ended) return false;
@@ -195,7 +172,6 @@ namespace TileStories.Guide
             return true;
         }
 
-        // Move by `seconds` over the parts already here (minus: back), at speed 1; clamped to the line's start and the last part here
         public void SeekBy(double seconds)
         {
             if (_at < 0 || _at >= _parts.Count || !_parts[_at].Ready) return;
@@ -218,20 +194,17 @@ namespace TileStories.Guide
             }
         }
 
-        // The voice off (its time goes on, the words still move) or back on
         public void SetMuted(bool muted)
         {
             Muted = muted;
-            _output.Volume = muted ? 0f : 1f;
+            _output.Volume = muted ? 0f : Volume;
         }
 
-        // The clip's rate and the words' pace
         public void SetSpeed(float speed)
         {
             speed = speed > 0 ? speed : 1f;
             if (_at >= 0 && _at < _parts.Count && _started && _parts[_at].Clip == null)
             {
-                // - the words alone keep their place when the pace changes
                 double t = PartTime(_parts[_at]);
                 _speed = speed;
                 _wordsT0 = _now() - t / _speed;
@@ -240,7 +213,6 @@ namespace TileStories.Guide
             _output.Speed = speed;
         }
 
-        // Stop the line where it is (no Finished)
         public void Stop()
         {
             StopOutput();
@@ -248,6 +220,22 @@ namespace TileStories.Guide
             Paused = false;
             _wordsSince = -1;
             if (NoVoice) { NoVoice = false; NoVoiceChanged?.Invoke(false); }
+        }
+
+        private SettingsService _heard;
+
+        private void Listen()
+        {
+            var service = AppSettings.Service;
+            if (service == _heard) return;
+            if (_heard != null) _heard.Changed -= Heard;
+            _heard = service;
+            service.Changed += Heard;
+        }
+
+        private void Heard(string id)
+        {
+            if (id == ServicesSettings.VoiceVolume && _output != null) _output.Volume = Muted ? 0f : Volume;
         }
 
         private void StopOutput()
@@ -263,7 +251,8 @@ namespace TileStories.Guide
             {
                 _output.Load(p.Clip);
                 _output.Speed = _speed;
-                _output.Volume = Muted ? 0f : 1f;
+                Listen();
+                _output.Volume = Muted ? 0f : Volume;
                 _output.Time = (float)from;
                 _output.Play();
                 _wordsSince = -1;
@@ -277,7 +266,6 @@ namespace TileStories.Guide
             }
         }
 
-        // The part's time in seconds at speed 1
         private double PartTime(Part p)
         {
             if (p.Clip != null) return _output.Time;
@@ -295,7 +283,6 @@ namespace TileStories.Guide
             foreach (int q in lit) Word?.Invoke(q);
         }
 
-        // The words alone for 1.5 s (never while muted: the visitor's own choice) raise the notice once
         private void FollowNoVoice()
         {
             if (NoVoice || Muted || _wordsSince < 0 || !WordsAlone) return;

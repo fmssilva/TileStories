@@ -128,7 +128,7 @@ namespace TileStories.Tests
             yield return Wait(0.3f);
             var far = WorldStatesDemo.FarOff(_session);
             Assert.IsNotNull(far, "precondition: a place off screen");
-            Layer.Chosen.Show(far.PoiId, () => ChosenPlaceGuide.MarkerBox(far));
+            Layer.Chosen.Show(far.PoiId, () => PlaceWorldGroup.FrameOf(far));
             EdgeIndicatorView edge = null;
             yield return Until(() => (edge = Live(HelperKind.Toward, o => o is ChosenPlaceGuide)?.Part<EdgeIndicatorView>()) != null && edge.Side != EdgeSide.None);
             Assert.IsNotNull(edge, look + ": Toward shown");
@@ -157,7 +157,7 @@ namespace TileStories.Tests
             yield return Wait(0.3f);
             var near = MarkerOf(Place);
             Assert.IsNotNull(near, "precondition: the place's marker in view");
-            Layer.Chosen.Show(near.PoiId, () => ChosenPlaceGuide.MarkerBox(near));
+            Layer.Chosen.Show(near.PoiId, () => PlaceWorldGroup.FrameOf(near));
             HelperHandle h = null;
             yield return Until(() => (h = Live(HelperKind.Highlight, o => o is ChosenPlaceGuide)) != null);
             Assert.IsNotNull(h, look + ": the show frame on screen");

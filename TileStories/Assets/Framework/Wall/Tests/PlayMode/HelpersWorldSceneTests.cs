@@ -143,7 +143,7 @@ namespace TileStories.Tests
             Assert.IsFalse(place.LeaderHidden, "put back: the leader line may show again");
             var far = WorldStatesDemo.FarOff(_session);
             Assert.IsNotNull(far, "precondition: a place off screen");
-            Layer.Chosen.Show(far.PoiId, () => ChosenPlaceGuide.MarkerBox(far));
+            Layer.Chosen.Show(far.PoiId, () => PlaceWorldGroup.FrameOf(far));
             yield return Wait(1f);
             var edge = Helpers.Live.Where(x => x.Owner is ChosenPlaceGuide && x.Kind == HelperKind.Toward).Select(x => x.Part<EdgeIndicatorView>()).Single();
             Assert.AreNotEqual(EdgeSide.None, edge.Side, "Toward: shown");
@@ -163,7 +163,7 @@ namespace TileStories.Tests
             yield return Wait(0.4f);
             var far = WorldStatesDemo.FarOff(_session);
             Assert.IsNotNull(far, "precondition: a place off screen");
-            Layer.Chosen.Show(far.PoiId, () => ChosenPlaceGuide.MarkerBox(far));
+            Layer.Chosen.Show(far.PoiId, () => PlaceWorldGroup.FrameOf(far));
             yield return Wait(1f);
             var edge = Helpers.Live.Where(x => x.Owner is ChosenPlaceGuide && x.Kind == HelperKind.Toward).Select(x => x.Part<EdgeIndicatorView>()).Single();
             Assert.AreNotEqual(EdgeSide.None, edge.Side, "Toward: shown");

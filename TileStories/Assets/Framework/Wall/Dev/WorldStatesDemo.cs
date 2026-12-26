@@ -777,7 +777,7 @@ namespace TileStories.Wall
                     return shown ? At(session, flow.Best.Along, flow.Best.Back) : Visitor(session, flow, StandingHint.Left);
                 };
             }
-            if (step == VisitorStep.Toward && FarOff(session) is MarkerView far) layer.Chosen.Show(far.PoiId, () => ChosenPlaceGuide.MarkerBox(far));
+            if (step == VisitorStep.Toward && FarOff(session) is MarkerView far) layer.Chosen.Show(far.PoiId, () => PlaceWorldGroup.FrameOf(far));
             return laid;
         }
 

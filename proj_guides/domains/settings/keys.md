@@ -51,7 +51,7 @@ One row = one `SettingKey`. A reader asks `AppSettings.Service` by the id, never
 | sound.music_volume | float | 0..1 | 0.8 | visitor | R | 1.4 | the place's music (later) | — | yes |
 | sound.place | bool | — | on | visitor, wall | R | 1.3.3 | audio mix (later) | — | yes |
 | sound.vibration | bool | — | on | visitor | R | 1.4 | UiCueService | visitor.vibration | yes |
-| sound.voice_volume | float | 0..1 | 1 | visitor | R | 1.4 | voice playback (later) | — | yes |
+| sound.voice_volume | float | 0..1 | 1 | visitor | R | 1.4 | GuideVoicePlayer | — | yes |
 
 ## 5 · Media (remembered on their screen) · donos: Media
 

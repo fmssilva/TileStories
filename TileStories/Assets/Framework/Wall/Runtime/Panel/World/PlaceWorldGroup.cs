@@ -1,6 +1,6 @@
 // One place in the world: state, one panel, laid pieces.
 // Enter sets the state and Apply shows each child as PlaceGroupRule's PlaceView says (the one applier: identity, region, page, laid pieces, others; the panel docks when its page says so or when it is Crowded by laid pieces). Open puts a content beside the place (WP-48);
-// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule along y, or x Across; a Held slot prints at once and stays; a slot waits while its piece still returns; printed again, an item keeps its piece and a dropped one flies back, no return for RelistHoldS after a re-list while the page lays out; a second Fit on a taken spot floats near it, U-MD11); ReturnAll and StopPrint act per owner (ReturnAll(owner) unpins what that owner pinned in place; ReturnAll() spares pinned pieces (an open item page's item stays and its place stays Inside when its panel closes, U-MD10) and a page's printed ones (Paged: that page's ‹ leaves them, U-MD11); a Pinned item already in the world is pinned in place, never laid again (U-WC2-SELECT-1); Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client. A Snap spot is its item's 3 points, else its place's outline box (WorldMatchRule, U-WC2-6), else centred on the place's undisplaced symbol at the item's size (a tab or a displacement never drags its piece).
+// Lay lays a piece by the one aids sequence (WorldPiece); Print lays the pictures a dock's text scrolls past (WorldPrintRule along y, or x Across; a Held slot prints at once and stays; a slot waits while its piece still returns; printed again, an item keeps its piece and a dropped one flies back, no return for RelistHoldS after a re-list while the page lays out; a second Fit on a taken spot floats near it, U-MD11); ReturnAll and StopPrint act per owner (ReturnAll(owner) unpins what that owner pinned in place; ReturnAll() spares pinned pieces (an open item page's item stays and its place stays Inside when its panel closes, U-MD10) and a page's printed ones (Paged: that page's ‹ leaves them, U-MD11); a Pinned item already in the world is pinned in place, never laid again (U-WC2-SELECT-1); Close (a piece's ✕) sends one piece to its slot or dock. Placing and Handling hold the wall inert. Made by WorldLayer.Place, never by a client. A Snap spot is its item's 3 points, else its place's outline box (WorldMatchRule, U-WC2-6), else centred on the place's undisplaced symbol at the item's size (a tab or a displacement never drags its piece). U-CL-GUIDE-WORLD: Spot() = the place's chosen frame (FrameOf its marker); AzuRole from its state (PlaceGroupRule.AzuOf), AzuSpot/AzuPiece what the Azu looks at or stands beside.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -38,6 +38,33 @@ namespace TileStories.Wall
         private WallPanelView _panel;
         public IReadOnlyList<WorldPiece> Pieces => _pieces;
         public string SpotShown { get; private set; }
+        public AzuRole AzuRole { get; private set; } = AzuRole.Home;
+
+        public const float Room = 1.15f, MarkerRing = 1.18f, DiscShare = 0.66f;
+
+        public static Vector3[] FrameOf(MarkerView m)
+        {
+            if (m == null) return null;
+            var face = m.Face;
+            return WorldShowFrameRule.Square(m.SymbolCentreWorld, face.right, face.up, m.SymbolDiameterWorld * DiscShare * MarkerRing * Room);
+        }
+
+        public Func<Vector3[]> Spot() => () => Marker(PoiId) is MarkerView m && m.gameObject.activeInHierarchy ? FrameOf(m) : null;
+
+        public Vector3[] AzuSpot()
+        {
+            foreach (var p in _pieces)
+                if (p != null && !p.Returning && p.Spot is Vector3[] spot) return spot;
+            return Spot()();
+        }
+
+        public Rect? AzuPiece()
+        {
+            WorldPiece pick = null;
+            foreach (var p in _pieces)
+                if (p != null && !p.Returning && !p.Gone && p.SeenRect.width > 0 && (pick == null || p == _layer.Active)) pick = p;
+            return pick != null ? pick.SeenRect : null;
+        }
 
         public event Action<PlaceWorldGroup> Changed;
         public event Action<WorldPiece> Laid;
@@ -59,6 +86,7 @@ namespace TileStories.Wall
             if (state == State) return;
             if (state == PlaceState.Placing) _before = State == PlaceState.Placing || State == PlaceState.Lost ? _before : State;
             State = state;
+            AzuRole = PlaceGroupRule.AzuOf(PlaceGroupRule.Of(state).Azu, AzuRole);
             bool inert = PlaceGroupRule.Of(state).Inert;
             if (inert && _hold == null) _hold = _layer.Hold();
             else if (!inert && _hold != null) { _hold.Dispose(); _hold = null; }
@@ -76,7 +104,7 @@ namespace TileStories.Wall
             string address = WorldMediaRule.Address(PoiId);
             if (outline)
             {
-                _layer.Chosen.Show(address, () => ChosenPlaceGuide.MarkerBox(marker));
+                _layer.Chosen.Show(address, Spot());
                 _layer.Chosen.Look = TsShowFrame.TargetLook;
                 SpotShown = address;
             }
