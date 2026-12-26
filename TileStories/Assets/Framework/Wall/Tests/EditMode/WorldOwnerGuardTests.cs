@@ -1,6 +1,6 @@
 // The world container's guard: no world panel made outside it.
 // The world container's guard: no world-space panel and no wall panel made outside the container (U-WC2-1). kit_lint §14 keeps the hand-placing calls (UIDocument, positions, projections); this keeps the panel doors; both name the same owners.
-// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b).
+// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b); no look line (a colour, an alpha, a fade time, a gap or a size share as a raw number) in the container or its clients: tokens only (U-WC2-7).
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -31,6 +31,26 @@ namespace TileStories.Editor.Tests
         public const string Kit = "Assets/Framework/Services/Runtime/Ui/";
         private static readonly Regex Comment = new(@"/\*.*?\*/|//[^\n]*", RegexOptions.Singleline);
         private static readonly Regex Text = new(@"@?""(?:[^""\\\n]|\\.)*""");
+
+        public static readonly string[] Clients =
+        {
+            "Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", "Assets/Framework/Media/Runtime/Page/MediaItemPanel.cs", "Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs",
+            "Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs", "Assets/Framework/Card/Runtime/ArPlacement/ArPlacementService.cs", "Assets/Framework/AppShell/Runtime/AppGlassHost.cs",
+        };
+
+        public static readonly Dictionary<string, (int count, string why)> LookAllowed = new()
+        {
+            ["Assets/Framework/Wall/Runtime/Panel/World/PictureQuadContent.cs"] = (2, "white = the picture's own colours (no tint) and the soft shadow's mask texture, not a look"),
+            ["Assets/Framework/Wall/Runtime/Panel/World/PieceFrameView.cs"] = (2, "a band's fading end at zero alpha (the shadow's and the glow's outer edge), not a look"),
+        };
+
+        private static readonly Regex Look = new(@"\bnew\s+Color(?:32)?\s*\(|\bColor\s*\.\s*(?:white|black|red|green|blue|yellow|cyan|magenta|gray|grey)\b|\.\s*a\s*\*?=\s*[0-9]*\.?[0-9]+f?\s*;" +
+            @"|\b(?:const|static\s+readonly)\s+(?:float|double)\s+(?:\w+\s*=\s*[^,;]+,\s*)*\w*(?:Alpha|Ghost|Glow|Opacity|Blur|Tint|Fade\w*S|Gap\w*Pt|Target\w*Pt)\w*\s*=\s*[0-9]*\.?[0-9]+" +
+            @"|\b\w*(?:Size|Room)\s*\*\s*[0-9]*\.?[0-9]+f?\b" +
+            @"|\.style\s*\.\s*(?:color|backgroundColor|border\w*Color|unityBackgroundImageTintColor)\s*=(?!=)");
+
+        public static int LookLines(string path, string code) =>
+            Owns(path) || Clients.Contains(path) ? Look.Matches(Text.Replace(Comment.Replace(code, ""), "\"\"")).Count : 0;
 
         public static bool Owns(string path) => Owners.Any(o => o.EndsWith("/") ? path.StartsWith(o) : path == o);
 
@@ -105,6 +125,35 @@ namespace TileStories.Editor.Tests
             const string ground = "var g = new TsGlassSource { Blurry = true }; item.Ground.Show(picture, place, grade); bool b = g.Covers == true;";
             Assert.AreEqual(2, Sights("Assets/Framework/Media/Runtime/Page/PlantedGround.cs", ground), "a full background set in Media: red");
             Assert.AreEqual(0, Sights("Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemPage.cs", ground), "the skeleton sets it");
+        }
+
+        [Test]
+        public void NoWorldPart_OrClient_CarriesALookLine_ItReadsAToken()
+        {
+            var errors = new List<string>();
+            foreach (string root in SourceRoots.Runtime())
+                foreach (string file in Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories))
+                {
+                    string p = file.Replace('\\', '/');
+                    int n = LookLines(p, File.ReadAllText(p));
+                    LookAllowed.TryGetValue(p, out var a);
+                    if (n > a.count) errors.Add(p + ": " + n + " look line(s) (a colour, an alpha or a look number): read its --ts-cmp-* token (KitTheme) or a kit part" + (a.count > 0 ? " (allowed " + a.count + ": " + a.why + ")" : ""));
+                    else if (n < a.count) errors.Add(p + ": " + n + " < its allowance " + a.count + ": shrink it");
+                }
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+        }
+
+        [Test]
+        public void APlantedLookLine_InAWorldClient_IsRed_ATokenReadIsNot()
+        {
+            const string planted = "public const float GhostAlpha = 0.45f; var c = new Color(1f, 0.8f, 0.2f); ink.a = 0.5f; e.style.backgroundColor = Color.black;";
+            Assert.AreEqual(5, LookLines("Assets/Framework/Media/Runtime/Page/MediaItemPage.cs", planted), "a ghost alpha, a colour, an alpha and a painted background (with its colour) in a world client: red");
+            Assert.AreEqual(5, LookLines("Assets/Framework/Wall/Runtime/Panel/World/WorldPiece.cs", planted), "the container itself carries none either");
+            Assert.AreEqual(0, LookLines("Assets/Framework/Find/Runtime/Planted.cs", planted), "outside the world: kit_lint's");
+            const string timing = "public const float TrailFadeS = 0.25f; public const double LookGapPt = 32; public const double TouchTargetPt = 44; var a = WithBar(piece, Edge.ChevronSize * 1.4f);";
+            Assert.AreEqual(4, LookLines("Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs", timing), "a fade time, a gap, an edge keep and a room share as raw numbers: red (U-WC2-7 review)");
+            const string token = "public static double EdgeChevron => KitTheme.Double(EdgeChevronToken); float g = KitTheme.Number(\"--ts-cmp-piece-ghost\"); " + "/" + "/ new Color(1,0,0)";
+            Assert.AreEqual(0, LookLines("Assets/Framework/Wall/Runtime/Rules/World/EdgeGuideRule.cs", token), "a token read is no look line (comments and strings do not count)");
         }
 
         [Test]

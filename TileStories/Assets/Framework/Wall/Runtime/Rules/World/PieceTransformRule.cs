@@ -1,5 +1,5 @@
 // Handling a laid piece: turn, size, depth, the move arrows, limits, magnets.
-// §19 R2: twist in the wall's plane, tilt like a ball by the fingers' travel (Roll: degrees per finger cm at any distance, U-WC2-8QA), size 0.25-4x never under the touch target (Untilted); magnets near the automatic pose; one axis per two-finger gesture, locked on the fingers (Split); tilt coasts; a re-snap after the first needs every magnet, the place's too (Resnaps). §19 R3: an arrow moves one axis (Along: the finger's ray on the axis; z along its screen line, the mockup's diagonal when seen head-on), depth -0.5..2 m never nearer the camera than near_m, the face cut at the wall plane (Clip: front, ghost), the back seen from between, the shadow grows with depth (ShadowGrowPerM: placeholder for U-WC2-7).
+// §19 R2: twist in the wall's plane, tilt like a ball by the fingers' travel (Roll: degrees per finger cm at any distance, U-WC2-8QA), size 0.25-4x never under the touch target (Untilted); magnets near the automatic pose; one axis per two-finger gesture, locked on the fingers (Split); tilt coasts; a re-snap after the first needs every magnet, the place's too (Resnaps). §19 R3: an arrow moves one axis (Along: the finger's ray on the axis; z along its screen line, the mockup's diagonal when seen head-on), depth -0.5..2 m never nearer the camera than near_m, the face cut at the wall plane (Clip: front, ghost), the back seen from between, the shadow grows with depth (ShadowGrowPerM, --ts-cmp-piece-shadow-grow).
 // Pure: WorldPiece keeps the pose, PieceGestures feeds the fingers, 1.2.8 › Handling writes the limits (WorldClassResolver.HandlingOf).
 using System;
 using System.Collections.Generic;
@@ -114,7 +114,9 @@ namespace TileStories.Wall
         public static double Coast(double speed, double sinceRelease, double inertiaS, bool reduce) =>
             reduce || inertiaS <= 0 || sinceRelease >= inertiaS ? 0 : speed * (1 - sinceRelease / inertiaS);
 
-        public const float ShadowGrowPerM = 0.35f, ZLeanDeg = 35f, GrazeCos = 0.2f;
+        public const float ZLeanDeg = 35f, GrazeCos = 0.2f;
+        public const string ShadowGrowToken = "--ts-cmp-piece-shadow-grow";
+        public static float ShadowGrowPerM => TileStories.Services.KitTheme.Number(ShadowGrowToken);
 
         public static float Along(Vector3 origin, Vector3 axis, Ray ray)
         {

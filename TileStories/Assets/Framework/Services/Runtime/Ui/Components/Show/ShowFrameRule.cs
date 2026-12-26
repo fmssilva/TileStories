@@ -1,5 +1,5 @@
 // The show frame's pure shape: corners, its entry run, the block's bar.
-// 1.2.7 (DC-173, DC-174, DC-196, DC-210; H13): corners fly in from FlyFrom and click, one light runs the edge, then they breathe over a faint glow; Reduced = Still.
+// 1.2.7 (DC-173, DC-174, DC-196, DC-210; H13): corners fly in from FlyFrom and click, one light runs the edge, then they breathe over a faint glow; Reduced = Still. Piece: the inks of a piece's frame in the world (frame A, U-WC2-7), the Premium light look's in all 4 looks: glass rim (chosen: gold), corner radius, raised shadow.
 using UnityEngine;
 
 namespace TileStories.Services
@@ -39,6 +39,50 @@ namespace TileStories.Services
 
         public static float WallBreath(float breath) => BreathLow >= 1f ? 1f : Mathf.Lerp(WallBreathLow, 1f, Mathf.InverseLerp(BreathLow, 1f, breath));
         public const float Settle = 0.6f, Click = 0.04f;
+
+        public readonly struct PieceInks
+        {
+            public readonly Color Rim, Under, LineTop, LineBottom, Light, Head, Glow, Shadow;
+            public readonly float LinePt, RadiusPt, ShadowY, ShadowBlur;
+
+            public PieceInks(Color rim, Color under, Color lineTop, Color lineBottom, Color light, Color head, Color glow, float linePt, float radiusPt, Color shadow, float shadowY, float shadowBlur) =>
+                (Rim, Under, LineTop, LineBottom, Light, Head, Glow, LinePt, RadiusPt, Shadow, ShadowY, ShadowBlur) = (rim, under, lineTop, lineBottom, light, head, glow, linePt, radiusPt, shadow, shadowY, shadowBlur);
+        }
+
+        public const string PieceRadiusToken = "--ts-radius-s", PieceShadowToken = "--ts-shadow-raised", PieceRimChosenToken = "--ts-cmp-piece-frame-rim-gold";
+
+        private static readonly string[] PieceStyle = { "style-glass" };
+
+        public static PieceInks Piece(bool chosen)
+        {
+            var look = ThemeController.Load(ThemeController.DefaultThemeKey)?.ResolverFor("light", PieceStyle);
+            Color Ink(string token) => look != null && look.TryColour(token, out var k) ? k : default;
+            float Pt(string token) => look != null && (look.TryPixels(token, out float p) || look.TryNumber(token, out p)) ? p : 0f;
+            var rim = Ink("--ts-surf-glass-tint");
+            rim.a *= Pt("--ts-surf-glass-a");
+            var white = Ink("--ts-line-outline-top");
+            var gold = Ink("--ts-cta-gold");
+            var glow = gold;
+            glow.a *= Glow;
+            var shade = default(Color);
+            float y = 0f, blur = 0f;
+            if (look != null && look.TryShadow(PieceShadowToken, out var s) && s.layers != null && s.layers.Count > 0)
+            {
+                var layer = s.layers[0];
+                shade = string.IsNullOrEmpty(layer.colourRole) ? layer.colour : Ink(layer.colourRole);
+                (y, blur) = (layer.y, layer.blur);
+            }
+            float radius = Pt(PieceRadiusToken);
+            if (chosen)
+            {
+                var goldRim = gold;
+                goldRim.a *= KitTheme.Number(PieceRimChosenToken);
+                return new PieceInks(goldRim, Ink(UnderToken), Ink("--ts-line-outline-cta-top"), Ink("--ts-line-outline-cta-bottom"), gold, white, glow, Pt("--ts-line-outline-cta-width"), radius, shade, y, blur);
+            }
+            return new PieceInks(rim, Ink(UnderToken), white, Ink("--ts-line-outline-bottom"), white, white, default, Pt("--ts-line-outline-width"), radius, shade, y, blur);
+        }
+
+        private const string UnderToken = "--ts-frame-under";
 
         public readonly struct Phase
         {

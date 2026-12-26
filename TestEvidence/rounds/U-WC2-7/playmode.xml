@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="4" failed="0" inconclusive="0" skipped="1" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 22:49:08Z" end-time="2026-12-25 22:49:23Z" duration="14.1995562">
+  <test-suite type="TestSuite" id="3548" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2158" result="Passed" start-time="2026-12-25 22:49:08Z" end-time="2026-12-25 22:49:23Z" duration="14.199556" total="5" passed="4" failed="0" inconclusive="0" skipped="1" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2124" result="Passed" start-time="2026-12-25 22:49:08Z" end-time="2026-12-25 22:49:23Z" duration="14.020296" total="5" passed="4" failed="0" inconclusive="0" skipped="1" asserts="0">
+      <properties>
+        <property name="_PID" value="14456" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3543" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2124" result="Passed" start-time="2026-12-25 22:49:09Z" end-time="2026-12-25 22:49:23Z" duration="13.990866" total="5" passed="4" failed="0" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3544" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2124" result="Passed" start-time="2026-12-25 22:49:09Z" end-time="2026-12-25 22:49:23Z" duration="13.974446" total="5" passed="4" failed="0" inconclusive="0" skipped="1" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="3400" name="SkinPrintsSceneTests" fullname="TileStories.Tests.SkinPrintsSceneTests" classname="TileStories.Tests.SkinPrintsSceneTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-25 22:49:09Z" end-time="2026-12-25 22:49:14Z" duration="5.461276" total="1" passed="0" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <output><![CDATA[No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] Panorama: 0 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[WallSession] Loaded 'Grande Panorama de Lisboa (printed dev wall)' -- 36 POIs.
+[WallSession] Wall localised. Spawning 36 POIs.
+[WallSession] Ready 36/36 POIs in 1094ms.
+]]></output>
+            <test-case id="3401" name="Prints_TheSkinSheet_FourLooks_TodayAndTheOptions" fullname="TileStories.Tests.SkinPrintsSceneTests.Prints_TheSkinSheet_FourLooks_TodayAndTheOptions" methodname="Prints_TheSkinSheet_FourLooks_TodayAndTheOptions" classname="TileStories.Tests.SkinPrintsSceneTests" runstate="Explicit" seed="94081444" result="Skipped" label="Explicit" start-time="2026-12-25 22:49:14Z" end-time="2026-12-25 22:49:14Z" duration="0.000702" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="Timeout" value="1200000" />
+              </properties>
+              <reason>
+                <message><![CDATA[prints]]></message>
+              </reason>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3402" name="SkinSceneTests" fullname="TileStories.Tests.SkinSceneTests" classname="TileStories.Tests.SkinSceneTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-25 22:49:14Z" end-time="2026-12-25 22:49:23Z" duration="8.509332" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <output><![CDATA[No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] Panorama: 0 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[WallSession] Loaded 'Grande Panorama de Lisboa (printed dev wall)' -- 36 POIs.
+[WallSession] Wall localised. Spawning 36 POIs.
+[WallSession] Ready 36/36 POIs in 57ms.
+]]></output>
+            <test-case id="3405" name="EdgeLight_IsStillUnderReduced" fullname="TileStories.Tests.SkinSceneTests.EdgeLight_IsStillUnderReduced" methodname="EdgeLight_IsStillUnderReduced" classname="TileStories.Tests.SkinSceneTests" runstate="Runnable" seed="708124115" result="Passed" start-time="2026-12-25 22:49:15Z" end-time="2026-12-25 22:49:17Z" duration="1.753035" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3403" name="FrameLight_RunsWithMotion_StandsStillUnderReduced" fullname="TileStories.Tests.SkinSceneTests.FrameLight_RunsWithMotion_StandsStillUnderReduced" methodname="FrameLight_RunsWithMotion_StandsStillUnderReduced" classname="TileStories.Tests.SkinSceneTests" runstate="Runnable" seed="1683664593" result="Passed" start-time="2026-12-25 22:49:17Z" end-time="2026-12-25 22:49:20Z" duration="3.335405" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3404" name="FrameOfTheChosenPiece_IsTheGoldOne_AndAModelHasNone" fullname="TileStories.Tests.SkinSceneTests.FrameOfTheChosenPiece_IsTheGoldOne_AndAModelHasNone" methodname="FrameOfTheChosenPiece_IsTheGoldOne_AndAModelHasNone" classname="TileStories.Tests.SkinSceneTests" runstate="Runnable" seed="1904243760" result="Passed" start-time="2026-12-25 22:49:20Z" end-time="2026-12-25 22:49:22Z" duration="1.495633" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3406" name="Trail_DrawsNothingUnderReduced_ThePieceAppearsInPlace" fullname="TileStories.Tests.SkinSceneTests.Trail_DrawsNothingUnderReduced_ThePieceAppearsInPlace" methodname="Trail_DrawsNothingUnderReduced_ThePieceAppearsInPlace" classname="TileStories.Tests.SkinSceneTests" runstate="Runnable" seed="740052852" result="Passed" start-time="2026-12-25 22:49:22Z" end-time="2026-12-25 22:49:22Z" duration="0.634488" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 0 times
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

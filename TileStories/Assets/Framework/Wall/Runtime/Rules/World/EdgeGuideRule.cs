@@ -38,9 +38,10 @@ namespace TileStories.Wall
 
     public static class EdgeGuideRule
     {
-        public const double SqueezeMin = 0.7;
+        public const string SqueezeMinToken = "--ts-cmp-edge-squeeze-min", EdgeChevronToken = "--ts-cmp-edge-chevron-rest";
+        public static double SqueezeMin => KitTheme.Double(SqueezeMinToken);
         public const double ChevronPt = 26;
-        public const double EdgeChevron = 0.5;
+        public static double EdgeChevron => KitTheme.Double(EdgeChevronToken);
         public const double CornerShare = 0.15;
 
         public static double OffPt(ScreenPoint p, double w, double h)

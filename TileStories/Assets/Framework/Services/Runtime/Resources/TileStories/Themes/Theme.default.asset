@@ -3474,6 +3474,61 @@ MonoBehaviour:
       state: 0
       note: 'U-WC2-8h: a piece''s part behind the wall and its back seen from between
         (placeholder for U-WC2-7)'
+    - name: --ts-cmp-edge-chevron-rest
+      value: 0.5
+      role: 
+      state: 0
+      note: 'U-WC2-7: the light run''s alpha when the piece already sits at the edge and its spot is near (was EdgeGuideRule.EdgeChevron)'
+    - name: --ts-cmp-edge-squeeze-min
+      value: 0.7
+      role: 
+      state: 0
+      note: 'U-WC2-7: a piece pushed to the camera area''s edge shrinks to at most this share (was EdgeGuideRule.SqueezeMin)'
+    - name: --ts-cmp-piece-shadow-grow
+      value: 0.35
+      role: 
+      state: 0
+      note: 'U-WC2-7: a floating piece''s shadow on the wall grows by this share per metre off the wall (was PieceTransformRule.ShadowGrowPerM)'
+    - name: --ts-cmp-piece-frame-rim
+      value: 3
+      role: 
+      state: 0
+      note: 'U-WC2-7: the glass rim round a photo or video in the world, in points (frame A, the Premium light one in all 4 looks)'
+    - name: --ts-cmp-piece-frame-under
+      value: 0.75
+      role: 
+      state: 0
+      note: 'U-WC2-7: the dark line just outside the piece frame''s rim, in points'
+    - name: --ts-cmp-piece-frame-run-alpha
+      value: 0.25
+      role: 
+      state: 0
+      note: 'U-WC2-7: the faint light running round a piece''s frame'
+    - name: --ts-cmp-piece-frame-run-alpha-chosen
+      value: 0.9
+      role: 
+      state: 0
+      note: 'U-WC2-7: the gold light running round the chosen piece''s frame'
+    - name: --ts-cmp-panel-edge-keep
+      value: 44
+      role: 
+      state: 0
+      note: 'U-WC2-7: a wall panel keeps this far (pt) from the edge its place left by, a finger''s room'
+    - name: --ts-cmp-edge-chevron-bar-room
+      value: 1.4
+      role: 
+      state: 0
+      note: 'U-WC2-7: the phone''s chevron under a piece clears its bar by this many chevron sizes'
+    - name: --ts-cmp-piece-frame-rim-gold
+      value: 0.85
+      role: 
+      state: 0
+      note: 'U-WC2-7: the chosen piece''s rim, gold at this share (frame A)'
+    - name: --ts-cmp-piece-frame-halo
+      value: 2
+      role: 
+      state: 0
+      note: 'U-WC2-7: the frame''s running light spreads this many rims past the frame, so it reads against the wall'
     - name: --ts-readalong-glide-share
       value: 0.55
       role: 
@@ -4125,6 +4180,21 @@ MonoBehaviour:
       state: 3
       note: 'U-WC2-8a: a piece''s bar in the world stays open this long, then folds
         to its tab'
+    - name: --ts-duration-piece-frame-lap
+      value: 12
+      role: 
+      state: 0
+      note: 'U-WC2-7: one lap of the light round a piece''s frame'
+    - name: --ts-duration-piece-frame-lap-chosen
+      value: 6
+      role: 
+      state: 0
+      note: 'U-WC2-7: one lap of the gold light round the chosen piece''s frame'
+    - name: --ts-duration-trail-fade
+      value: 0.25
+      role: 
+      state: 0
+      note: 'U-WC2-7: Azu''s comet trail fades out this long after he lands'
     - name: --ts-duration-bar-fold
       value: 0.3
       role: 

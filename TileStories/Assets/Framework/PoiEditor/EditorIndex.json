@@ -9085,6 +9085,17 @@
          "mark": "new (U-WC2-6b)"
         },
         {
+         "id": "app.design-system.in-the-world.skin",
+         "name": "Skin",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "SkinDemo",
+         "help": "Read only: every look of the world container and the App tab token that holds its value: the frame round a laid photo or video (glass rim, dark under-line, a faint light running round it; the chosen piece in gold), the ghost of a piece behind the wall and its shadow, the move arrows, the light run at the edge of the camera area, See through and the full view's blurred ground, a flight's trail, the figure's light. One line per token with its value; its own play button shows that token's part on the running wall (Play first). The full view's blur is under See through › Full background. The values are the theme's (1.2.2-1.2.3), never a wall's.",
+         "block": "U-WC2-7",
+         "mark": "new (U-WC2-7)"
+        },
+        {
          "id": "app.design-system.in-the-world.standing-shows",
          "name": "Visitor position › Shows as (read only)",
          "kind": "passive",
@@ -27306,9 +27317,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1144,
+  "rows": 1145,
   "rowsAddedFromLog": 96,
-  "decided": 1043,
+  "decided": 1044,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,

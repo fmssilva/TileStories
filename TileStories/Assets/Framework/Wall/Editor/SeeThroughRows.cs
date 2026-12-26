@@ -1,6 +1,6 @@
 // See through rows: 1.2.8 › See through and Full background, read only.
 // See through's ▶ steps SeeThroughDemo on the running wall (the first value, the others, closed; live or on the flat wall, whichever the wall shows);
-// Full background names what a full page stands on (the camera with the marks inert live, the picture blurred on the flat wall). U-WC2-6b.
+// Full background names what a full page stands on (the camera with the marks inert live, the picture blurred on the flat wall) and the blur's token (U-WC2-7). U-WC2-6b.
 using System;
 using System.Globalization;
 using UnityEngine;
@@ -38,7 +38,12 @@ namespace TileStories.Editor
         private static string Now() => SeeThroughDemo.Open == null ? "" : " (" + N(SeeThroughDemo.Open.Amount * 100f) + " %)";
 
         [EditorRow(GroundRow)]
-        private static void DrawGround(EditorPartContext ctx, EditorIndex.Row row) => EditorRowDrawers.Passive(row, GroundWords);
+        private static void DrawGround(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            EditorRowDrawers.Passive(row, GroundWords);
+            using (new UnityEditor.EditorGUI.IndentLevelScope())
+                POIEditorToolWindow.DrawReadOnlyField("Blur · " + TsItemPage.GroundBlurToken, N(KitTheme.Number(TsItemPage.GroundBlurToken)) + " px (the flat wall's picture under a full page; the App tab's theme)");
+        }
 
         private static string N(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);
     }

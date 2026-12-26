@@ -1,6 +1,6 @@
 // A laid picture on the wall: one mesh, its ghost, its shadow.
 // The piece's body (U-WC2-2; U-WC2-8h): a quad mesh on the Sprites/Default material (WorldLineView's; Cull Off, so its back shows mirrored), its size in metres, turned by the visitor's pose; cut at the wall plane (PieceTransformRule.Clip): the part in front whole, the part behind a ghost at PieceLook.Ghost with a dashed edge, the back seen from between faded the same; a soft shadow on the wall grows with depth (PieceTransformRule.ShadowScale). Made by group.Lay only.
-// WorldPiece hands it the look each frame (PieceLook) and its draw order (Stack: WorldLayers.Seat, the shadow just under the body); the mesh rebuilds only when the cut, side or look change; SeeThrough: flush in the Surface row, no shadow, see-through by the amount (U-WC2-6b).
+// WorldPiece hands it the look each frame (PieceLook) and its draw order (Stack: WorldLayers.Seat, the shadow just under the body); the mesh rebuilds only when the cut, side or look change; SeeThrough: flush in the Surface row, no shadow, see-through by the amount (U-WC2-6b); Frame: PieceFrameView's quads, a third sub-mesh redone each frame (U-WC2-7).
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -56,7 +56,9 @@ namespace TileStories.Wall
         private readonly List<Vector3> _v = new();
         private readonly List<Vector2> _uv = new();
         private readonly List<Color> _c = new();
-        private readonly List<int> _pictureTris = new(), _dashTris = new();
+        private readonly List<int> _pictureTris = new(), _dashTris = new(), _frameTris = new();
+        private static readonly List<int> NoTris = new();
+        private int _bodyCount;
         private readonly Color[] _shadowColours = new Color[4];
         private Color _shadowInk = Color.clear;
 
@@ -73,7 +75,7 @@ namespace TileStories.Wall
             _picture = new Material(Plain()) { mainTexture = picture != null ? picture : Texture2D.whiteTexture };
             Body.AddComponent<MeshFilter>().sharedMesh = _mesh;
             Renderer = Body.AddComponent<MeshRenderer>();
-            Renderer.sharedMaterials = new[] { _picture, Plain() };
+            Renderer.sharedMaterials = new[] { _picture, Plain(), Plain() };
             ShadowBody = new GameObject("Piece shadow") { layer = layer };
             ShadowBody.transform.SetParent(parent, false);
             _shadowMesh = Quad();
@@ -87,6 +89,28 @@ namespace TileStories.Wall
         }
 
         public bool SeeingThrough { get; private set; }
+        public int FrameVertices { get; private set; }
+        public float FrameHead { get; private set; } = -1f;
+
+        public void Frame(PieceFrameAsk ask)
+        {
+            bool on = ask.On && !SeeingThrough;
+            if (!on && FrameVertices == 0) return;
+            int keep = _bodyCount;
+            _v.RemoveRange(keep, _v.Count - keep);
+            _uv.RemoveRange(keep, _uv.Count - keep);
+            _c.RemoveRange(keep, _c.Count - keep);
+            _frameTris.Clear();
+            var s = Body.transform.lossyScale;
+            float head = -1f;
+            FrameVertices = on ? PieceFrameView.Append(ask, SizeM, new Vector2(Mathf.Abs(s.x), Mathf.Abs(s.y)), _alpha * FrontAlpha, _v, _uv, _c, _frameTris, out head) : 0;
+            FrameHead = head;
+            _mesh.SetTriangles(NoTris, 2, false);
+            _mesh.SetVertices(_v);
+            _mesh.SetUVs(0, _uv);
+            _mesh.SetColors(_c);
+            _mesh.SetTriangles(_frameTris, 2, true);
+        }
 
         public void SeeThrough(float amount)
         {
@@ -173,13 +197,17 @@ namespace TileStories.Wall
             Fan(back, backUv, White(GhostAlpha), v, uv, c, picture);
             Fan(front, frontUv, White(FrontAlpha), v, uv, c, picture);
             if (back.Count >= 3 && _look.DashM > 0f && _look.Dash.a > 0f) Dashes(back, outer, v, uv, c, dashes);
+            _bodyCount = v.Count;
+            _frameTris.Clear();
+            FrameVertices = 0;
             _mesh.Clear();
-            _mesh.subMeshCount = 2;
+            _mesh.subMeshCount = 3;
             _mesh.SetVertices(v);
             _mesh.SetUVs(0, uv);
             _mesh.SetColors(c);
             _mesh.SetTriangles(picture, 0);
             _mesh.SetTriangles(dashes, 1);
+            _mesh.SetTriangles(_frameTris, 2);
             _mesh.RecalculateBounds();
         }
 

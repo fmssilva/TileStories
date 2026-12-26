@@ -1,6 +1,6 @@
 // See through and the full background on the REAL LivingRoom.
 // U-WC2-6b, through MediaService and the item skeleton. The key only for a picture or animation with a spot; its ruler at the token's first value, the piece cut on its spot within the fit's 4th-pair error;
-// the flat wall framed on the spot and put back; Reduce motion: at once; ‹ leaves See through, then Full, the wall live again. Prints (Explicit): 4 looks, Full with the picture shrunk by hand (a pinch out) so its ground shows.
+// the flat wall framed on the spot and put back; Reduce motion: at once; ‹ leaves See through, then Full, the wall live again. Prints (Explicit): 4 looks, Full with the picture shrunk by hand (a pinch out) so its ground shows; the ground's blur options (U-WC2-7 skin, TokenTrial).
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -251,6 +251,39 @@ namespace TileStories.Tests
                     yield return Full(pair, "4_full_flat_");
                     Media.Close();
                     yield return Frames(2);
+                }
+        }
+
+        private static string SkinRaw => Directory.CreateDirectory(Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "TestEvidence", "rounds", "U-WC2-7", "raw"))).FullName;
+
+        public static readonly (string Name, float Blur)[] GroundBlurs = { ("today", 24f), ("o016", 16f), ("o032", 32f) };
+
+        [UnityTest, Explicit("prints: the full ground's blur options, 4 looks (TestEvidence/rounds/U-WC2-7/raw)")]
+        public IEnumerator Prints_TheFullGroundBlur_Options()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+                foreach (string pair in MediaPagePrints.Pairs)
+                {
+                    MediaPagePrints.Leave(Session);
+                    MediaPagePrints.Look(pair);
+                    yield return MediaPagePrints.Wall(Session, "normal");
+                    foreach (var (name, blur) in GroundBlurs)
+                        using (new TokenTrial((TsItemPage.GroundBlurToken, blur)))
+                        {
+                            yield return Open("m_see");
+                            yield return Tap(Page.Q<TsIconButton>("slot-full"));
+                            var piece = Page.Q(className: "ts-item-page__stage");
+                            if (piece != null) piece.style.scale = new Scale(new Vector3(ShrunkShare, ShrunkShare, 1f));
+                            yield return Frames(12);
+                            Assert.IsNotNull(Page.Q<TsGlassSource>("full-ground"), pair + ": full stands on the picture");
+                            yield return new WaitForEndOfFrame();
+                            var tex = ScreenCapture.CaptureScreenshotAsTexture();
+                            try { File.WriteAllBytes(Path.Combine(SkinRaw, "full_" + name + "__" + pair + ".png"), tex.EncodeToPNG()); }
+                            finally { Object.Destroy(tex); }
+                            if (piece != null) piece.style.scale = StyleKeyword.Null;
+                            Media.Close();
+                            yield return Frames(2);
+                        }
                 }
         }
 

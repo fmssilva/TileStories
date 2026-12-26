@@ -1,6 +1,6 @@
 // The final Helpers sheet: every helper applied on the Panorama wall (Fill).
 // Phone portrait, 4 looks: Toward (Ellipse and Rim; the gold light vs the warm light), placing aids, the phone aid turned away, pointers, figure ways with the pill, move arrows, snap and re-snap, goal and medal (one over the camera's dark surround), the show frame on screen and on the wall;
-// the choices side by side (edge peak .25/.35/.5, Next kit CTA vs a gold fill, the frame's breath and glow one step stronger, the wall frame's stroke 3/5/7, in memory only); a Reduced column. Prints (Explicit) → rounds/U-KIT-HELPERS-5/raw.
+// the choices side by side (edge peak .25/.35/.5, Next kit CTA vs a gold fill, the frame's breath and glow one step stronger, the wall frame's stroke 3/5/7, in memory only: TokenTrial); a Reduced column. Prints (Explicit) → rounds/U-KIT-HELPERS-5/raw.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -21,7 +21,6 @@ namespace TileStories.Tests
         private static readonly float[] Peaks = { 0.25f, 0.35f, 0.5f };
         private static readonly float[] WallStrokes = { 3f, 5f, 7f };
         private readonly List<string> _written = new();
-        private readonly Dictionary<string, float> _was = new();
         private (Dictionary<string, Color> Colours, Dictionary<string, string> Roles, Color Colour, string Role, EdgeIndicatorView Edge)? _light;
         private (MotionLevel Level, bool Cut) _motion;
 
@@ -50,7 +49,6 @@ namespace TileStories.Tests
             CelebrateDemo.Clear();
             HelpersWorldDemo.Pin = null;
             HelpersWorldDemo.Clear();
-            InMemory(null, _was);
             PutBackLight();
             ThemeController.SetMotion(_motion.Level, _motion.Cut);
             yield return null;
@@ -212,32 +210,6 @@ namespace TileStories.Tests
             CelebrateDemo.Clear();
         }
 
-        private static void InMemory(IReadOnlyDictionary<string, float> values, Dictionary<string, float> was)
-        {
-            var resolver = ThemeController.Load(ThemeController.DefaultThemeKey).SharedResolver;
-            var numbers = (Dictionary<string, float>)typeof(ThemeResolver).GetField("_numbers", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(resolver);
-            var pixels = (Dictionary<string, float>)typeof(ThemeResolver).GetField("_pixels", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(resolver);
-            var roles = (Dictionary<string, string>)typeof(ThemeResolver).GetField("_roles", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(resolver);
-            string Key(string token)
-            {
-                while (roles.TryGetValue(token, out var next)) token = next;
-                return token;
-            }
-            if (values == null)
-            {
-                foreach (var (key, v) in was) (numbers.ContainsKey(key) ? numbers : pixels)[key] = v;
-                was.Clear();
-                return;
-            }
-            foreach (var (token, v) in values)
-            {
-                string key = Key(token);
-                var into = numbers.ContainsKey(key) ? numbers : pixels;
-                if (!was.ContainsKey(key)) was[key] = into[key];
-                into[key] = v;
-            }
-        }
-
         [UnityTest, Explicit("prints"), Timeout(900000)]
         public IEnumerator Prints_TheHelpersSheet_FourLooks_TheChoices_AndReduced()
         {
@@ -298,18 +270,15 @@ namespace TileStories.Tests
                         yield return ScreenFrame("b2_frame_screen_" + moment, look, at);
                         yield return WallFrame("b2_frame_wall_" + moment, look, at);
                     }
-                    InMemory(new Dictionary<string, float> { [BreathLow] = 0.7f, [Glow] = 0.2f }, _was);
-                    try
+                    using (new TokenTrial((BreathLow, 0.7f), (Glow, 0.2f)))
                     {
                         yield return ScreenFrame("c5_frame_screen_stronger", look, 2.5);
                         yield return WallFrame("c5_frame_wall_stronger", look, 2.5);
                     }
-                    finally { InMemory(null, _was); }
                     foreach (float w in WallStrokes)
                     {
-                        InMemory(new Dictionary<string, float> { [ShowFrameRule.WallStrokeToken] = w }, _was);
-                        try { yield return WallFrame("c6_wall_stroke_" + Mathf.RoundToInt(w), look, 2.5); }
-                        finally { InMemory(null, _was); }
+                        using (new TokenTrial((ShowFrameRule.WallStrokeToken, w)))
+                            yield return WallFrame("c6_wall_stroke_" + Mathf.RoundToInt(w), look, 2.5);
                     }
                 }
 

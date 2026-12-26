@@ -245,7 +245,7 @@ namespace TileStories.Wall
             return piece;
         }
 
-        public static void Look(WallSession session, PlaceWorldGroup group, string place, DemoView view, float scale = 1f, float depthM = 0f, float widthM = 0f)
+        public static void Look(WallSession session, PlaceWorldGroup group, string place, DemoView view, float scale = 1f, float depthM = 0f, float widthM = 0f, float slideM = 0f)
         {
 #if UNITY_EDITOR
             var cam = Camera.main;
@@ -253,7 +253,7 @@ namespace TileStories.Wall
             if (cam == null || wall == null || cam.orthographic || !session.TryGetComponent(out MockLocalizationProvider mock)) return;
             var spot = group.Spot(place, Vector2.one * (float)WorldItem.DefaultWidthM)?.Invoke();
             if (spot == null) return;
-            var centre = (spot[0] + spot[1] + spot[2] + spot[3]) / 4f;
+            var centre = (spot[0] + spot[1] + spot[2] + spot[3]) / 4f + Vector3.ProjectOnPlane(spot[1] - spot[0], wall.forward).normalized * slideM;
             float width = widthM > 0f ? widthM : Vector3.Distance(spot[0], spot[1]) * scale;
             float d = DemoViewRule.Distance(width, (float)StandingRule.Hfov(cam.fieldOfView, cam.aspect));
             mock.Place(DemoViewRule.Of(view, centre, wall.forward, wall.up, d, cam.fieldOfView, DemoViewRule.Raise, depthM));

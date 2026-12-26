@@ -1036,6 +1036,7 @@ namespace TileStories.Wall
             _body.Cut(wall, cam.transform.position, look);
             _body.Shade(wall, _centre, wall.rotation * Quaternion.AngleAxis(_pose.Twist, Vector3.forward), Returning || Flying ? 0f : SeatDepth, look.Shadow);
             bool motion = UiMotion.Plays(_controls.Host, MotionRule.Cue);
+            _body.Frame(new PieceFrameAsk(Item != null && Item.Framed, _layer.Active == this, ptPerM, now, PieceFrameRule.Phase(Order), !UiMotion.Plays(_controls.Host, MotionRule.AmbientLoop)));
             _gizmo.Show(cam, wall, Seat(wall), _body.SizeM, Handling.Can(PieceHandle.Depth), KitTheme.Number(GizmoAlphaToken), now, motion);
         }
 

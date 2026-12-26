@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Failed(Child)" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-25 23:31:17Z" end-time="2026-12-25 23:38:15Z" duration="417.6737101">
+  <test-suite type="TestSuite" id="3561" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2170" result="Failed" site="Child" start-time="2026-12-25 23:31:17Z" end-time="2026-12-25 23:38:15Z" duration="417.673710" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2136" result="Failed" site="Child" start-time="2026-12-25 23:31:17Z" end-time="2026-12-25 23:38:15Z" duration="417.470790" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14456" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3556" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2136" result="Failed" site="Child" start-time="2026-12-25 23:31:17Z" end-time="2026-12-25 23:38:15Z" duration="417.439421" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3557" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2136" result="Failed" site="Child" start-time="2026-12-25 23:31:17Z" end-time="2026-12-25 23:38:15Z" duration="417.424176" total="4" passed="3" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1552" name="SeeThroughSceneTests" fullname="TileStories.Tests.SeeThroughSceneTests" classname="TileStories.Tests.SeeThroughSceneTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-25 23:31:17Z" end-time="2026-12-25 23:31:38Z" duration="20.496935" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 1138ms.
+]]></output>
+            <test-case id="1559" name="Prints_TheFullGroundBlur_Options" fullname="TileStories.Tests.SeeThroughSceneTests.Prints_TheFullGroundBlur_Options" methodname="Prints_TheFullGroundBlur_Options" classname="TileStories.Tests.SeeThroughSceneTests" runstate="Explicit" seed="231616202" result="Passed" start-time="2026-12-25 23:31:24Z" end-time="2026-12-25 23:31:38Z" duration="13.794300" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints: the full ground's blur options, 4 looks (TestEvidence/rounds/U-WC2-7/raw)" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3401" name="SkinPrintsSceneTests" fullname="TileStories.Tests.SkinPrintsSceneTests" classname="TileStories.Tests.SkinPrintsSceneTests" runstate="Runnable" testcasecount="12" result="Failed" site="Child" start-time="2026-12-25 23:31:38Z" end-time="2026-12-25 23:38:15Z" duration="396.922943" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] Panorama: 0 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[WallSession] Loaded 'Grande Panorama de Lisboa (printed dev wall)' -- 36 POIs.
+[WallSession] Wall localised. Spawning 36 POIs.
+[WallSession] Ready 36/36 POIs in 53ms.
+]]></output>
+            <test-case id="3414" name="Prints_PlayfulLight_TheDockCardsContrast" fullname="TileStories.Tests.SkinPrintsSceneTests.Prints_PlayfulLight_TheDockCardsContrast" methodname="Prints_PlayfulLight_TheDockCardsContrast" classname="TileStories.Tests.SkinPrintsSceneTests" runstate="Explicit" seed="1274075258" result="Failed" start-time="2026-12-25 23:31:39Z" end-time="2026-12-25 23:31:44Z" duration="4.546169" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="Timeout" value="300000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the look's glass tint
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.SkinPrintsSceneTests+<Prints_PlayfulLight_TheDockCardsContrast>d__21.MoveNext () [0x00211] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\SkinPrintsSceneTests.cs:305
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="3413" name="Prints_TheDecidedParts_FourLooks" fullname="TileStories.Tests.SkinPrintsSceneTests.Prints_TheDecidedParts_FourLooks" methodname="Prints_TheDecidedParts_FourLooks" classname="TileStories.Tests.SkinPrintsSceneTests" runstate="Explicit" seed="1065564327" result="Passed" start-time="2026-12-25 23:31:44Z" end-time="2026-12-25 23:32:42Z" duration="58.331656" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="Timeout" value="900000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[TileStories: [ArSession] Localising
+TileStories: [ArSession] Tracking (was Localising) first lock in 0.7s
+TileStories: [ArSession] Lost (was Tracking)
+TileStories: [ArSession] Relocalising (was Lost)
+TileStories: [ArSession] Tracking (was Relocalising)
+TileStories: [ArSession] Localising
+TileStories: [ArSession] Tracking (was Localising) first lock in 0.6s
+TileStories: [ArSession] Lost (was Tracking)
+TileStories: [ArSession] Relocalising (was Lost)
+TileStories: [ArSession] Tracking (was Relocalising)
+TileStories: [ArSession] Localising
+TileStories: [ArSession] Tracking (was Localising) first lock in 0.7s
+TileStories: [ArSession] Lost (was Tracking)
+TileStories: [ArSession] Tracking (was Lost)
+TileStories: [ArSession] Localising
+TileStories: [ArSession] Tracking (was Localising) first lock in 0.7s
+TileStories: [ArSession] Lost (was Tracking)
+TileStories: [ArSession] Tracking (was Lost)
+]]></output>
+            </test-case>
+            <test-case id="3402" name="Prints_TheSkinSheet_FourLooks_TodayAndTheOptions" fullname="TileStories.Tests.SkinPrintsSceneTests.Prints_TheSkinSheet_FourLooks_TodayAndTheOptions" methodname="Prints_TheSkinSheet_FourLooks_TodayAndTheOptions" classname="TileStories.Tests.SkinPrintsSceneTests" runstate="Explicit" seed="397465735" result="Passed" start-time="2026-12-25 23:32:42Z" end-time="2026-12-25 23:38:15Z" duration="332.175746" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+                <property name="Timeout" value="1800000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[Waits] UntilSettled hit its cap 1 times: SearchSceneFixture's ready wait: 9 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

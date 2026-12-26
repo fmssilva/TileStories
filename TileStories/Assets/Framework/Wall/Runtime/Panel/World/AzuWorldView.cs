@@ -13,7 +13,8 @@ namespace TileStories.Wall
     public sealed class AzuWorldView
     {
         public const string HostName = "azu-world", FigureName = "azu-world-figure", TrailName = "azu-world-comet";
-        public const float TrailFadeS = 0.25f;
+        public const string TrailFadeToken = "--ts-duration-trail-fade";
+        public static float TrailFadeS => KitTheme.Number(TrailFadeToken);
 
         private readonly WorldLayer _layer;
         private VisualElement _host, _figure, _still;

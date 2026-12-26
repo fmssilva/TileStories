@@ -970,6 +970,30 @@
     --ts-cmp-gizmo-alpha: 0.55;
     /* U-WC2-8h: a piece's part behind the wall and its back seen from between (placeholder for U-WC2-7) */
     --ts-cmp-piece-ghost: 0.45;
+    /* U-WC2-7: the light run's alpha when the piece already sits at the edge and its spot is near (was
+       EdgeGuideRule.EdgeChevron) */
+    --ts-cmp-edge-chevron-rest: 0.5;
+    /* U-WC2-7: a piece pushed to the camera area's edge shrinks to at most this share (was EdgeGuideRule.SqueezeMin) */
+    --ts-cmp-edge-squeeze-min: 0.7;
+    /* U-WC2-7: a floating piece's shadow on the wall grows by this share per metre off the wall (was
+       PieceTransformRule.ShadowGrowPerM) */
+    --ts-cmp-piece-shadow-grow: 0.35;
+    /* U-WC2-7: the glass rim round a photo or video in the world, in points (frame A, the Premium light one in all 4 looks) */
+    --ts-cmp-piece-frame-rim: 3;
+    /* U-WC2-7: the dark line just outside the piece frame's rim, in points */
+    --ts-cmp-piece-frame-under: 0.75;
+    /* U-WC2-7: the faint light running round a piece's frame */
+    --ts-cmp-piece-frame-run-alpha: 0.25;
+    /* U-WC2-7: the gold light running round the chosen piece's frame */
+    --ts-cmp-piece-frame-run-alpha-chosen: 0.9;
+    /* U-WC2-7: a wall panel keeps this far (pt) from the edge its place left by, a finger's room */
+    --ts-cmp-panel-edge-keep: 44;
+    /* U-WC2-7: the phone's chevron under a piece clears its bar by this many chevron sizes */
+    --ts-cmp-edge-chevron-bar-room: 1.4;
+    /* U-WC2-7: the chosen piece's rim, gold at this share (frame A) */
+    --ts-cmp-piece-frame-rim-gold: 0.85;
+    /* U-WC2-7: the frame's running light spreads this many rims past the frame, so it reads against the wall */
+    --ts-cmp-piece-frame-halo: 2;
     /* U-CL K9b (AT-198): was ReadAlongBandRule's GlideShare */
     --ts-readalong-glide-share: 0.55;
     /* U-CL K9b (AT-198): was ReadAlongBandRule's NewLineShare */
@@ -1086,9 +1110,11 @@
     --ts-cmp-item-panel-hide-cm: 1;
     /* U-KIT-ITEM: a panel let go this close to the item's natural base, in cm, rests on it */
     --ts-cmp-item-magnet-cm: 0.6;
-    /* U-WC2-6b: See through's first value: how much of the wall shows through the piece (the visitor's ruler moves it; the value in U-WC2-7) */
+    /* U-WC2-6b: See through's first value: how much of the wall shows through the piece (the visitor's ruler moves it; the
+       value in U-WC2-7) */
     --ts-cmp-see-through: 0.5;
-    /* U-WC2-6b: the full view's ground on the flat wall: the picture blurred by this many points (MD-321; the value in U-WC2-7) */
+    /* U-WC2-6b: the full view's ground on the flat wall: the picture blurred by this many points (MD-321; the value in
+       U-WC2-7) */
     --ts-cmp-full-ground-blur: 24;
     /* U-KIT-HELPERS-1: Playful's pop: a chevron's scale over 1 as it lights */
     --ts-cmp-helper-pop: 0.18;
@@ -1218,6 +1244,12 @@
     --ts-duration-piece-settle: 0.3s;
     /* U-WC2-8a: a piece's bar in the world stays open this long, then folds to its tab */
     --ts-duration-bar-hold: 4s;
+    /* U-WC2-7: one lap of the light round a piece's frame */
+    --ts-duration-piece-frame-lap: 12s;
+    /* U-WC2-7: one lap of the gold light round the chosen piece's frame */
+    --ts-duration-piece-frame-lap-chosen: 6s;
+    /* U-WC2-7: Azu's comet trail fades out this long after he lands */
+    --ts-duration-trail-fade: 0.25s;
     /* U-WC2-8a: the bar's fold to its tab */
     --ts-duration-bar-fold: 0.3s;
     --ts-duration-slower: 0.5s;
@@ -2260,6 +2292,17 @@
     --ts-cmp-print-tilt: -8;
     --ts-cmp-gizmo-alpha: 0.55;
     --ts-cmp-piece-ghost: 0.45;
+    --ts-cmp-edge-chevron-rest: 0.5;
+    --ts-cmp-edge-squeeze-min: 0.7;
+    --ts-cmp-piece-shadow-grow: 0.35;
+    --ts-cmp-piece-frame-rim: 3;
+    --ts-cmp-piece-frame-under: 0.75;
+    --ts-cmp-piece-frame-run-alpha: 0.25;
+    --ts-cmp-piece-frame-run-alpha-chosen: 0.9;
+    --ts-cmp-panel-edge-keep: 44;
+    --ts-cmp-edge-chevron-bar-room: 1.4;
+    --ts-cmp-piece-frame-rim-gold: 0.85;
+    --ts-cmp-piece-frame-halo: 2;
     --ts-readalong-glide-share: 0.55;
     --ts-readalong-newline-share: 0.5;
     --ts-readalong-sentence-share: 0.6;
@@ -2385,6 +2428,9 @@
     --ts-duration-piece-print: 0.45s;
     --ts-duration-piece-settle: 0.3s;
     --ts-duration-bar-hold: 4s;
+    --ts-duration-piece-frame-lap: 12s;
+    --ts-duration-piece-frame-lap-chosen: 6s;
+    --ts-duration-trail-fade: 0.25s;
     --ts-duration-bar-fold: 0.3s;
     --ts-duration-slower: 0.5s;
     --ts-duration-fade: 0.2s;

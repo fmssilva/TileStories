@@ -68,9 +68,11 @@ namespace TileStories.Wall
             _edge.Move(new HelperTarget
             {
                 Side = on ? side : EdgeSide.None, Deg = deg, Point = piece.center, Area = area, Avoid = WithOwnBar(avoid),
-                Anchor = EdgeIndicatorView.Direction(deg).y > 0.3f ? WithBar(piece, Edge.ChevronSize * 1.4f) : piece, Chevron = 1f, Glow = 1f, Plate = 1f,
+                Anchor = EdgeIndicatorView.Direction(deg).y > 0.3f ? WithBar(piece, Edge.ChevronSize * KitTheme.Number(BarRoomToken)) : piece, Chevron = 1f, Glow = 1f, Plate = 1f,
             });
         }
+
+        public const string BarRoomToken = "--ts-cmp-edge-chevron-bar-room";
 
         internal void ShowWalk(HelperTarget figure)
         {

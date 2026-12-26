@@ -15,9 +15,10 @@ namespace TileStories.Wall
     [DefaultExecutionOrder(200)]
     public sealed class WallPanelView : MonoBehaviour
     {
-        public const double LookGapPt = 32;
-        public const double SpaceGapPt = 8;
-        public const double TouchTargetPt = 44;
+        public const string LookGapToken = "--ts-space-6", SpaceGapToken = "--ts-space-2", EdgeKeepToken = "--ts-cmp-panel-edge-keep", GiveWayToken = "--ts-duration-fast";
+        public static double LookGapPt => KitTheme.Double(LookGapToken);
+        public static double SpaceGapPt => KitTheme.Double(SpaceGapToken);
+        public static double TouchTargetPt => KitTheme.Double(EdgeKeepToken);
         public const float UnitsPerPanelPx = 0.01f;
         public const string RootClass = "ts-wall-panel";
         public const string PageClass = "ts-wall-panel__page";
@@ -552,7 +553,7 @@ namespace TileStories.Wall
 
         private readonly List<Vector3> _linePts = new();
 
-        public const float GiveWayFadeS = 0.12f;
+        public static float GiveWayFadeS => KitTheme.Number(GiveWayToken);
         private readonly HashSet<MarkerView> _givenWay = new();
 
         private void GiveWay(WallPanelFrame fr, bool shown)
