@@ -1,6 +1,6 @@
 // See through: an item's picture on its own place, translucent.
 // U-WC2-6b (§19 R10): one PictureQuadContent on the spot's corners (the 3-point fit), flush in the Surface row; live the camera shows through it, on the flat wall the photo, framed (FlatWallView.Look);
-// the wall is inert while it shows; it fades in over the kit's duration (Reduce motion: at once); Dispose puts the world back as it was. Made by WorldLayer.SeeThrough only.
+// the wall is inert while it shows; it fades in over the kit's duration (Reduce motion: at once); Dispose puts the world back as it was. Made by WorldLayer.SeeThrough only. U-CL-WALL-WORLD: a tap on the piece seen there raises Tapped (PieceGestures); its spot off the free area: the light run toward it (Helpers Toward, wall.pointers).
 using System;
 using UnityEngine;
 using TileStories.Services;
@@ -25,6 +25,10 @@ namespace TileStories.Wall
         public float Amount { get; set; }
         public Vector3[] Corners { get; private set; }
         public bool Gone { get; private set; }
+        public event Action Tapped;
+        public EdgeGuide Guide { get; private set; }
+        private HelperHandle _toward;
+        public EdgeIndicatorView Indicator => _toward?.Part<EdgeIndicatorView>();
 
         internal SeeThroughView(WorldLayer layer, WorldItem item, Func<Vector3[]> spot, Transform face, float amount)
         {
@@ -52,6 +56,7 @@ namespace TileStories.Wall
             Corners = corners;
             bool seen = corners != null && corners.Length == 4;
             Body.Body.SetActive(seen);
+            Toward(seen ? corners : null);
             if (!seen) return;
             if (!_framed)
             {
@@ -70,10 +75,55 @@ namespace TileStories.Wall
             Body.SeeThrough(1f - (1f - Amount) * _shown);
         }
 
+        internal void Tap() => Tapped?.Invoke();
+
+        internal bool Holds(Camera cam, Vector2 pt)
+        {
+            if (Gone || cam == null || Corners == null || Corners.Length != 4) return false;
+            var f = ScreenFrame.Of(cam);
+            var q = new Vector2[4];
+            for (int i = 0; i < 4; i++)
+            {
+                if (Vector3.Dot(Corners[i] - cam.transform.position, cam.transform.forward) <= 0f) return false;
+                q[i] = f.ToPt(WorldLayer.OnScreenPx(cam, Corners[i]));
+            }
+            float side = 0f;
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 a = q[i], b = q[(i + 1) % 4];
+                float c = (b.x - a.x) * (pt.y - a.y) - (b.y - a.y) * (pt.x - a.x);
+                if (Mathf.Abs(c) < 1e-6f) continue;
+                if (side != 0f && Mathf.Sign(c) != Mathf.Sign(side)) return false;
+                side = c;
+            }
+            return true;
+        }
+
+        private void Toward(Vector3[] corners)
+        {
+            var cam = Camera.main;
+            var root = WorldLayers.Root(_layer, WorldLayerId.WorldScreen);
+            if (cam == null || root == null) return;
+            var area = _layer.FreeArea(ScreenFrame.Of(cam));
+            bool on = corners != null && area.W > 0 && area.H > 0 && AppSettings.Service.Bool(WallRegistrations.Pointers);
+            Guide = null;
+            if (on)
+            {
+                var (frame, g) = WorldLayer.Aim(cam, corners, area);
+                Guide = g;
+                on = !(frame.OnBand && g.Stage == EdgeStage.InView);
+            }
+            if (!on) { _toward?.Move(default); return; }
+            _toward ??= Helpers.Show(HelperKind.Toward, HelperTarget.On(root), this);
+            _toward.Move(ChosenPlaceGuide.TargetOf(Guide, area: area));
+        }
+
         public void Dispose()
         {
             if (Gone) return;
             Gone = true;
+            _toward?.Dispose();
+            _toward = null;
             _hold?.Dispose();
             _hold = null;
             _flatBack?.Invoke();

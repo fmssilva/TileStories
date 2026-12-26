@@ -1,6 +1,6 @@
 // The lost wall applied: fade, Lost places, question, found notice.
 // One per WorldLayer, ticked with it: steps WallViewRule over the AR session; Faded turns the session's content channel off and puts every place in the world in Lost
-// (the page kept, the active piece frozen on the glass, the rest faded); Found plays one light haptic and shows FoundShown; Asking is the question's place (ArPopHost), asked once per place per visit (AppVisit's start).
+// (the page kept, the active piece frozen on the glass, the rest faded); Found plays one light haptic and shows FoundShown; Asking is the question's place (ArPopHost), asked once per place per visit (AppVisit's start), never for a place that only held its On tap (it freezes, U-CL-WALL-WORLD Q2).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -186,10 +186,12 @@ namespace TileStories.Wall
             {
                 if (g == null) continue;
                 if (_layer.Active != null && g.Pieces.Contains(_layer.Active)) return g;
-                if (inside == null && (g.Pieces.Count > 0 || g.State == PlaceState.Inside || g.State == PlaceState.Placing || g.State == PlaceState.Handling || g.State == PlaceState.Lost)) inside = g;
+                if (inside == null && (g.Pieces.Count > 0 || g.State == PlaceState.Inside || g.State == PlaceState.Placing || g.State == PlaceState.Handling || g.State == PlaceState.Lost && !OnlyOnTap(g))) inside = g;
             }
             return inside;
         }
+
+        private bool OnlyOnTap(PlaceWorldGroup g) => g.Pieces.Count == 0 && _lost.TryGetValue(g, out var before) && before == PlaceState.OnTap;
 
         private static void Log(string line)
         {

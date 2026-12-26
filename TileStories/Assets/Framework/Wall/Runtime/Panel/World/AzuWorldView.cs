@@ -1,6 +1,6 @@
 // Azu's figure on the wall, a client of the world container.
 // Ticked in the WorldLayer's one pass after the chosen-place guide (it reads that pass's frame and edge guide); drawn on the Screen UI row (WorldLayers.Root: Azu is screen UI, s20h).
-// Home: his corner at the band's bottom left (AzuWorldSpot.Home), idle; the root shows him only while he is home or on the wall.
+// Home: his corner at the band's bottom left (AzuWorldSpot.Home), idle; the root shows him only while he is home or on the wall; at home with no room off an open panel or a side row he steps out (Crowded: no spot taken).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -49,6 +49,8 @@ namespace TileStories.Wall
         public double SeenPt { get; private set; }
         public double ReachPt { get; private set; }
         public SpotBox HomeBox { get; private set; }
+        public SpotBox? Spot => Seen ? Box : _host != null && Shows() && HomeBox.W > 0 && !Crowded ? HomeBox : (SpotBox?)null;
+        public bool Crowded { get; private set; }
         public VisualElement Figure => _figure;
         public TsComet Trail => _comet;
 
@@ -74,6 +76,7 @@ namespace TileStories.Wall
             var (w, h) = AzuWorldSpot.BoxOf(SeenPt);
             var obstacles = Obstacles(cam, f, band);
             HomeBox = AzuWorldSpot.Home(band, w, h, obstacles);
+            Crowded = Kept().Exists(k => WorldSpotRule.Hit(HomeBox, k, 0));
 
             var chosen = _layer.Chosen;
             AzuWorldTarget? target = null;
@@ -125,7 +128,8 @@ namespace TileStories.Wall
             else _comet.Fade = 1f;
 
             Box = new SpotBox(_at.Value.X - w / 2, _at.Value.Y - h / 2 - lift, w, h);
-            bool hidden = cls != null && cls.Hide == WorldHide.Hide && ScreenBandRule.MiddleUnder(band, new ScreenRect(Box.X, Box.Y, Box.W, Box.H));
+            bool hidden = cls != null && cls.Hide == WorldHide.Hide && ScreenBandRule.MiddleUnder(band, new ScreenRect(Box.X, Box.Y, Box.W, Box.H))
+                || !place.Out && Arrived && Crowded;
             Draw(!hidden);
         }
 
@@ -156,6 +160,15 @@ namespace TileStories.Wall
                 _dressed = Pose;
                 Dress?.Invoke(_still, Pose);
             }
+        }
+
+        private List<SpotBox> Kept()
+        {
+            var o = new List<SpotBox>();
+            foreach (var p in _layer.Panels)
+                if (p != null && p.Shown) o.Add(p.Box);
+            foreach (var r in _layer.Rows(WorldRow.Side)) o.Add(new SpotBox(r.L, r.T, r.W, r.H));
+            return o;
         }
 
         private List<SpotBox> Obstacles(Camera cam, ScreenFrame f, ScreenBand band)

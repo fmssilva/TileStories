@@ -118,6 +118,7 @@ namespace TileStories.Wall
         public WallPanelView Open(string cls, Func<WorldCell> cell, IWallPanelContent content)
         {
             if (content == null || WorldClasses.Of(cls) == null) return null;
+            if (Asked != null && Asked.Ask.Content != content) Asked.Close(false);
             if (Panel != null) _panel.Take(cls, cell, content);
             else
             {
@@ -128,10 +129,30 @@ namespace TileStories.Wall
             return Panel;
         }
 
+        public IWorldPanel Open(PanelAsk ask)
+        {
+            if (ask?.Content == null) return null;
+            if (Asked != null && Asked.IsOpen) Asked.Close(false);
+            var panel = Open(ask.Class, ask.Cell, ask.Content);
+            if (panel == null) return null;
+            if (State == PlaceState.Rest || State == PlaceState.OnTap) Enter(ask.State);
+            Asked = new WorldPanel(_layer, this, panel, ask);
+            return Asked;
+        }
+
+        public WorldPanel Asked { get; private set; }
+
+        internal void ClosePanel(WorldPanel asked)
+        {
+            if (Asked == asked) Asked = null;
+            if (Panel != null && Panel.Content == asked.Ask.Content) ClosePanel();
+        }
+
         public void ClosePanel()
         {
             var p = Panel;
             _panel = null;
+            if (Asked != null && Asked.Panel == p) { var a = Asked; Asked = null; a.Close(false); }
             if (p != null)
             {
                 _layer.Leave(p);

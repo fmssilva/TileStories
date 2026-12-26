@@ -40,6 +40,8 @@ Checks (each a section in the output):
                         (WallPanelView, WorldLayer, WallPanelFrame, UiDocumentContent) and the app's screen document (AppScreensHost)
                         and the offscreen preview stage (CardPreviewStage, a render texture: §19c.6); U-MD10: a world call (.Lay(,
                         PlacingAids., WorldLayer, WorldPiece, PlaceWorldGroup, WorldItem, WorldStage.) in Media's runtime (WorldOwnerGuardTests)
+                        U-CL-WALL-WORLD: a world line (WallPanelView.Make, .Lift/.IdlePt/.IdleDeg =, .Line., Destroy(panel, UiEffects.Leave,
+                        LoopsTaken, OnTapDepthRule.Of, .LineKind =, .HoldGuide(, .SetSelected() in On tap's runtime: it asks one panel, Place(id).Open (WorldOwnerGuardTests.OnTapWorldLines)
   21 helper by hand    U-KIT-HELPERS-1 (24 Dec): a helper part (EdgeIndicatorView, TsComet, TsShowFrame; the 3D TsHelperArrow, TsHelperFigure,
                         TsMoveArrows, U-KIT-HELPERS-2) built outside the kit (Services/Runtime/Ui:
                         its owner Helpers and the parts that hold one) by `new X(`/`new X {` or a typed field/property `X name = new(`; a client asks
@@ -801,9 +803,9 @@ OWNER_RULES = (
     OwnerRule("11 raw controls", "raw control",
               r"\bnew\s+(?:Button|Toggle|Slider|SliderInt|TextField|ScrollView|Clickable)\s*[({]|RegisterCallback\s*<\s*(?:ClickEvent|PointerUpEvent)\s*>",
               # the kit makes the raw controls (MotionGateGuardTests.EveryKitTap owns its taps)
-              # (+ two named files whose own pointer read is no tap with a cue: On tap's idle timer, Media's veil close, a scrim with no
-              # cue by design like PathListView in MotionGateGuardTests.ClickAllowed; U-KIT-AUDIT2 finding 13)
-              (KIT_UI, "Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs", "Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs"),
+              # (+ one named file whose own pointer read is no tap with a cue: Media's veil close, a scrim with no cue by design like
+              # PathListView in MotionGateGuardTests.ClickAllowed; U-KIT-AUDIT2 finding 13; On tap's idle timer left with U-CL-WALL-WORLD)
+              (KIT_UI, "Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs"),
               "a raw Unity control or own tap: use the kit part (TsButton, TsIconButton, TsChoice, TsTransport, TsScroll, TsTap.Hook)",
               ("Button", "Toggle", "Slider", "TextField", "ScrollView", "Clickable", "ClickEvent", "PointerUpEvent"),
               skip=_lone_pointer_up),
@@ -846,6 +848,14 @@ OWNER_RULES = (
               "a Media page hands the item skeleton data (TsItemPage.OpenIn); the world container lays it (WorldOwnerGuardTests.WorldCalls)",
               ("Lay", "PlacingAids", "WorldLayer", "WorldPiece", "PlaceWorldGroup", "WorldItem", "WorldStage", "PrintSlot", "PagePrint", "StopPrint"),
               scope=lambda p, code: p.startswith("Assets/Framework/Media/Runtime/")),
+    OwnerRule("14 world by hand", "world line in on tap",
+              r"\bWallPanelView\s*\.\s*(?:Make|Spawn)\s*\(|\.\s*(?:Lift|IdlePt|IdleDeg)\s*=(?!=)|\.\s*Line\s*\.|\bDestroy\s*\(\s*\w*[Pp]anel"
+              r"|\bUiEffects\s*\.\s*Leave\s*\(|\bEffectDirector\s*\.\s*LoopsTaken\b|\bOnTapDepthRule\s*\.\s*Of\s*\(|\.\s*LineKind\s*=(?!=)|\.\s*HoldGuide\s*\(|\.\s*SetSelected\s*\(",
+              # On tap asks one panel (WorldLayer.Of(session).Place(id).Open(PanelAsk)); the lift, the wave, the line, the leave are the container's (U-CL-WALL-WORLD)
+              (),
+              "On tap hands the container a PanelAsk (WorldLayer.Place(id).Open); it moves nothing in the world (WorldOwnerGuardTests.OnTapWorldLines)",
+              ("WallPanelView", "Lift", "IdlePt", "IdleDeg", "Line", "Destroy", "Leave", "LoopsTaken", "OnTapDepthRule", "HoldGuide", "SetSelected"),
+              scope=lambda p, code: p.startswith("Assets/Framework/Wall/Runtime/OnTap/")),
     OwnerRule("14 world by hand", "screen root by hand",
               r"(?<=\.)ScreenRoot\s*\(",
               # the world's screen rows have one door (WorldLayers.Root: the world's screen layer, or Screen UI for Azu; U-WORLD-LAYERS-1)

@@ -555,7 +555,6 @@ Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs: scrollOf
 ## 14 world by hand · world placement outside the world container (U-KIT-GUARD2 snapshot); a reason a line
 Assets/Framework/Card/Runtime/ArPlacement/ArPlacementService.cs: transform.localPosition= x2 (world by hand) | why: finding 25: places the AR model by hand → group.Lay: U-WC2
 Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs: WorldShowFrameRule.Project( x3 (world by hand) | why: finding 25: projects the wall to place Azu by hand → group.Lay: U-WC2
-Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs: WorldShowFrameRule.Project( x1 (world by hand) | why: finding 25: projects the place's corners by hand → group.Lay: U-WC2
 
 ## 15 icon by name · icons asked by drawing name outside the kit (U-ICONS-1 snapshot); a reason a line
 Assets/Framework/Card/Runtime/Audio/Screen/CardMiniFace.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass; U-ICONS-2 widened §15)

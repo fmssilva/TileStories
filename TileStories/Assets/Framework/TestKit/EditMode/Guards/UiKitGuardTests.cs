@@ -52,7 +52,6 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Services/Runtime/Ui/Components/Media/TsMiniPlan.cs"] = 4,
             ["Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs"] = 1,
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTap.uss"] = 36,
-            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs"] = 1,
             ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = 10,
             ["Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs"] = 1,
             ["Assets/Framework/Wall/Runtime/Panel/World/ChosenPlaceGuide.cs"] = 3,

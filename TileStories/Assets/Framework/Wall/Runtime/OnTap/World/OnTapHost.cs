@@ -1,6 +1,6 @@
 // On tap's host: a marker's tap opens its On tap.
-// The flow (the Lab's on-tap.js; OT-11/14/15/17/39, plan U-OT5 4b): open the place's row (OnTapRule.Buttons over the app's one action registry, Actions, set by the composition root at boot) on a wall panel of its place's group.
-// Its lift starts from the panel's own (Classes › Wall panel › In front of the wall) through OnTapDepthRule; SortingOrder is the Wall panel band the card on the wall still reads (U-CL-CARD-WORLD).
+// The flow (the Lab's on-tap.js; OT-11/14/15/17, plan U-OT5 4b): the place's row (OnTapRule.Buttons over the app's one action registry, Actions, set by the composition root at boot) in an OnTapView, opened on its place by one call (PlaceWorldGroup.Open(PanelAsk), U-CL-WALL-WORLD):
+// the ask carries On tap's plan (line, entrance, lift and its layered parts, rest wave, marker); the container does the rest, ‹ included. SortingOrder is the Wall panel band the card on the wall still reads (U-CL-CARD-WORLD).
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -25,15 +25,12 @@ namespace TileStories.Wall
         private bool _subscribed;
 
         public OnTapView View { get; private set; }
-        public WallPanelView Panel { get; private set; }
+        public IWorldPanel Opened { get; private set; }
+        public WallPanelView Panel => Opened?.Panel;
         public string OpenPoiId { get; private set; }
         public OnTapSettings Settings => _settings ?? new OnTapSettings();
         public OnTapRow Row { get; private set; }
-        public MarkerView Marker { get; private set; }
-        public TapIdle Idle { get; private set; }
-        public TapDepth Depth { get; private set; }
-        private double _idleT, _upAt = -1e9;
-        private bool _down;
+        public MarkerView Marker => OpenPoiId != null && _session != null ? _session.SpawnedMarkers.FirstOrDefault(m => m != null && m.PoiId == OpenPoiId) : null;
 
         public event Action<string, bool> Ran;
 
@@ -100,36 +97,10 @@ namespace TileStories.Wall
             Close(false);
         }
 
-        private void LateUpdate()
-        {
-            if (Panel == null) return;
-            Animate();
-        }
-
-        private void Animate()
-        {
-            if (View == null) return;
-            var idle = Idle;
-            if (idle.Loops && !OnTapIdleRule.Held(_down, Time.unscaledTimeAsDouble - _upAt)) _idleT += Time.unscaledDeltaTime;
-            double wave = idle.Loops ? Math.Sin(2 * Math.PI * _idleT / idle.PeriodS) : 0;
-            Panel.IdlePt = new Vector2(0f, (float)(idle.AmpPt * wave));
-            Panel.IdleDeg = (float)(idle.TiltDeg * wave);
-            if (!Depth.Layered) return;
-            double k = Panel.DesignPxPerCm * Math.Tan(Panel.Seen * Math.PI / 180);
-            float Dx(double z) => Mathf.Clamp((float)(-(z - Depth.WordsZ) * k), -PartMaxPx, PartMaxPx);
-            View.Part(Dx(Depth.PicZ), Dx(Depth.BtnsZ));
-        }
-
         private static EffectForm FormAt(VisualElement view)
         {
             var motion = UiMotion.LevelAt(view);
             return motion.Reduce ? EffectForm.Reduced : motion.Calm ? EffectForm.Calm : EffectForm.Full;
-        }
-
-        private void TakeLoop(bool on)
-        {
-            var director = _session != null ? _session.GetComponent<EffectDirector>() : null;
-            if (director != null) director.LoopsTaken = on ? 1 : 0;
         }
 
         private void OnSelected(string poiId) => Close();
@@ -158,40 +129,32 @@ namespace TileStories.Wall
             var plan = Plan();
             var words = OnTapPlaceWords.Of(_session, poiId, AppWords.Language);
             var view = new OnTapView(words, row.Buttons, kinds, plan[OnTapComposeRule.Body] == "balloon");
-            var panel = WallPanelView.Make(_session, poiId, WorldClasses.Panel, () => Settings.world, view.Content);
-            if (panel == null) return false;
-            panel.HoldGuide(words.Picture, words.Title);
-            panel.LineKind = plan[OnTapComposeRule.Line] is string line && line != "" ? line : panel.LineKind;
-            view.Attach(panel);
-            (View, Panel, OpenPoiId, Row) = (view, panel, poiId, row);
-            Marker = _session.SpawnedMarkers.FirstOrDefault(m => m != null && m.PoiId == poiId);
-            if (Marker != null && OnTapComposeRule.MarkerOf(plan, true, false, false) == "show") Marker.SetSelected(true);
-            Depth = OnTapDepthRule.Of(plan[OnTapComposeRule.Lift], new TapFacing(0, false, 0, 0), 0, 0, 0, 1, null, null, panel.Lift);
-            panel.Lift = (float)(Depth.Layered ? Depth.WordsZ : Depth.Z);
-            var size = view.Content.DesignSize;
-            Idle = OnTapIdleRule.Of(OnTapIdleRule.LookOf(plan[OnTapComposeRule.Idle]), FormAt(view), size.magnitude / 2);
-            (_idleT, _upAt, _down) = (0, -1e9, false);
-            view.RegisterCallback<PointerDownEvent>(_ => _down = true, TrickleDown.TrickleDown);
-            view.RegisterCallback<PointerUpEvent>(_ => { _down = false; _upAt = Time.unscaledTimeAsDouble; }, TrickleDown.TrickleDown);
-            TakeLoop(Idle.Loops);
+            var opened = WorldLayer.Of(_session).Place(poiId)?.Open(Ask(view, plan, words));
+            if (opened == null) return false;
+            view.Attach(opened.Panel);
+            (View, Opened, OpenPoiId, Row) = (view, opened, poiId, row);
             view.Pressed += a => Press(place, a);
-            panel.SmallTapped += () => { if (OpenPoiId == poiId) OpenCardFromEdge(place); };
+            opened.SmallTapped += () => { if (OpenPoiId == poiId) OpenCardFromEdge(place); };
+            opened.Closed += () => { if (Opened == opened) (View, Opened, OpenPoiId, Row) = (null, null, null, null); };
             var save = registry.Find("save");
             if (save != null && view.Button("save") != null) view.SetSaved(ActionRegistry.LabelNow(save, place.Context()) != "");
-            float draw = 0f;
-            if (panel.Line != null)
-            {
-                draw = UiMotion.Plays(view, MotionRule.Entrance) && ThemeController.TryResolverFor(view, out var theme)
-                    && theme.TryNumber("--ts-duration-draw", out float d) ? d : 0f;
-                panel.Line.DrawIn(draw);
-            }
-            if (draw > 0f && OnTapComposeRule.EntranceAfterLine(plan[OnTapComposeRule.Entrance]) && isActiveAndEnabled)
-            {
-                view.style.opacity = 0f;
-                StartCoroutine(EnterAfter(view, draw));
-            }
-            else Enter(view);
             return true;
+        }
+
+        private PanelAsk Ask(OnTapView view, TapPlan plan, OnTapPlaceWords words)
+        {
+            var idle = OnTapIdleRule.Of(OnTapIdleRule.LookOf(plan[OnTapComposeRule.Idle]), FormAt(view), view.Content.DesignSize.magnitude / 2);
+            var k = OnTapDecl.LayerK;
+            return new PanelAsk
+            {
+                Class = WorldClasses.Panel, Cell = () => Settings.world, Content = view.Content, State = PlaceState.OnTap,
+                Line = plan[OnTapComposeRule.Line] is string line ? line : "", GuidePhoto = words.Picture, GuideName = words.Title,
+                Enter = view.Balloon ? "bounce_anchor" : "rise", EnterAfterLine = OnTapComposeRule.EntranceAfterLine(plan[OnTapComposeRule.Entrance]),
+                PartsEnter = view.Balloon ? "bounce_in" : "rise", EnterParts = view.Buttons.ToList<VisualElement>(),
+                Lift = PanelLiftRule.Of(plan[OnTapComposeRule.Lift]), LiftCapCm = OnTapDecl.LiftMaxCm, LiftBase = k.Words, PartShares = new[] { k.Pic, k.Btns }, PartsShifted = d => view.Part(d[0], d[1]), PartMaxPx = PartMaxPx,
+                Idle = new PanelIdle(idle.AmpPt, idle.TiltDeg, idle.PeriodS, OnTapDecl.IdleHoldS),
+                ChoosesMarker = OnTapComposeRule.MarkerOf(plan, true, false, false) == "show",
+            };
         }
 
         public TapPlan Plan() =>
@@ -214,22 +177,6 @@ namespace TileStories.Wall
             yield return null;
             if (OpenPoiId == null) Open(poiId);
         }
-
-        private IEnumerator EnterAfter(OnTapView view, float wait)
-        {
-            yield return new WaitForSecondsRealtime(wait);
-            if (view == null || View != view) yield break;
-            view.style.opacity = StyleKeyword.Null;
-            Enter(view);
-        }
-
-        private static void Enter(OnTapView view)
-        {
-            UiEffects.Enter(view, EffectRoles.EnterPanel, EnterPick(view), pivot: new Vector2(0.5f, 1f));
-            for (int i = 0; i < view.Buttons.Count; i++) UiEffects.Enter(view.Buttons[i], EffectRoles.EnterList, view.Balloon ? "bounce_in" : "rise", i + 1);
-        }
-
-        private static string EnterPick(OnTapView view) => view.Balloon ? "bounce_anchor" : "rise";
 
         private void Press(OnTapPlace place, string action)
         {
@@ -257,25 +204,9 @@ namespace TileStories.Wall
 
         public void Close(bool seen = true)
         {
-            var view = View;
-            var panel = Panel;
-            (View, Panel, OpenPoiId, Row) = (null, null, null, null);
-            (Idle, Depth) = (default, default);
-            if (Marker != null) Marker.SetSelected(false);
-            Marker = null;
-            TakeLoop(false);
-            if (panel == null) return;
-            if (OnTapExitRule.AtOnce(!seen, !UiMotion.Plays(view, MotionRule.Transition), view != null) || !isActiveAndEnabled)
-            {
-                if (view == null || panel.Content == view.Content) Destroy(panel.gameObject);
-                return;
-            }
-            view.pickingMode = PickingMode.Ignore;
-            view.SetEnabled(false);
-            panel.IdlePt = Vector2.zero;
-            panel.IdleDeg = 0f;
-            var content = view.Content;
-            UiEffects.Leave(view, EffectRoles.EnterPanel, EnterPick(view), new Vector2(0.5f, 1f), () => { if (panel != null && panel.Content == content) Destroy(panel.gameObject); });
+            var opened = Opened;
+            (View, Opened, OpenPoiId, Row) = (null, null, null, null);
+            opened?.Close(seen);
         }
     }
 }

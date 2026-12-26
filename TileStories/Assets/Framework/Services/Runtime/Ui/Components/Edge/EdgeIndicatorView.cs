@@ -14,7 +14,9 @@ namespace TileStories.Services
     {
         public const string Block = "ts-edge-indicator", RunInkToken = "--ts-scrim-tint", GlowLightToken = "--ts-cmp-edge-glow-light";
         public static float ChevronPt => KitTheme.Number("--ts-edge-chevron");
-        public static float ChevronRoom => ChevronPt + KitTheme.Number("--ts-edge-chevron-room-gap");
+        public static float ChevronRoom => ChevronPt + RoomGap;
+        public static float RoomGap => KitTheme.Number("--ts-edge-chevron-room-gap");
+        public static float Reach(float runHalf) => Mathf.Max(ChevronPt / 2f, runHalf) + ChevronInset + Mathf.Max(Mathf.Max(ChevronPt / 2f, PlateR), runHalf);
         public static float AngleReach => ChevronPt * 1.4f * 2f + ChevronInset;
         public static float GlowAlong => KitTheme.Number("--ts-edge-glow-along");
         public static float GlowToward => KitTheme.Number("--ts-cmp-edge-glow-toward");

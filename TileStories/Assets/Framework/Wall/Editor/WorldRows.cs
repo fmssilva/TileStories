@@ -1,5 +1,5 @@
 // In the world rows: 1.2.8 (App), 2.5 (this wall), each client's cell.
-// U-WC2-DEPTH: World layers (read only, WorldStackRule.Layers, its ▶ Layers: head-on, 45°, pushed back) and Classes › Marker › In front of the wall. U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at. U-WC2-8f: At once › Overlap · Overlap at most, the At once ▶ (WorldStatesDemo.AtOnce, one case a press); U-WC2-8f2: Layers apart (step_cm) · Smallest on screen · At most. U-WORLD-LAYERS-1: World layers lists the typed rows (WorldLayerId) with what hides each, the lost wall and who gives way; Classes › Wall panel › In front of the wall (WorldClassResolver.PanelCmOf, empty 10 cm). U-WC2-SELECT-1: At once › Which stay (read only, WorldKeepRule.Line) and its ▶ Who stays (WorldStatesDemo.KeepCases, one case a press). U-MD10: The item page in the world, its ▶ steps ItemPageWorldDemo. U-MD11: The gallery on the wall, its ▶ steps GalleryWorldDemo.
+// U-WC2-DEPTH: World layers (read only, WorldStackRule.Layers, its ▶ Layers: head-on, 45°, pushed back) and Classes › Marker › In front of the wall. U-WC2-8c: Placing hints › After it snaps (Follow / Stay, its ▶ lays, turns away and back) and Lets go under / Comes back at. U-WC2-8f: At once › Overlap · Overlap at most, the At once ▶ (WorldStatesDemo.AtOnce, one case a press); U-WC2-8f2: Layers apart (step_cm) · Smallest on screen · At most. U-WORLD-LAYERS-1: World layers lists the typed rows (WorldLayerId) with what hides each, the lost wall and who gives way; Classes › Wall panel › In front of the wall (WorldClassResolver.PanelCmOf, empty 10 cm). U-WC2-SELECT-1: At once › Which stay (read only, WorldKeepRule.Line) and its ▶ Who stays (WorldStatesDemo.KeepCases, one case a press). U-MD10: The item page in the world, its ▶ steps ItemPageWorldDemo. U-MD11: The gallery on the wall, its ▶ steps GalleryWorldDemo. U-CL-WALL-WORLD: On tap in the world, its ▶ steps OnTapWorldDemo.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -897,6 +897,19 @@ namespace TileStories.Editor
             using (new EditorGUI.DisabledScope(!playing))
                 go = EditorRowDrawers.Press(row, playing ? GalleryWords + " (" + GalleryWorldDemo.Steps[next] + ")" : PlayFirst);
             if (go && playing) GalleryWorldDemo.Next(UnityEngine.Object.FindFirstObjectByType<WallSession>());
+        }
+
+        public const string OnTapWorldRow = AppPrefix + "on-tap", OnTapWorldWords = "▶ Next step of On tap in the world on the Game view";
+
+        [EditorRow(OnTapWorldRow)]
+        private static void DrawOnTapWorld(EditorPartContext ctx, EditorIndex.Row row)
+        {
+            bool playing = PlayingForTest?.Invoke() ?? Application.isPlaying;
+            int next = OnTapWorldDemo.Step + 1 >= OnTapWorldDemo.Steps.Length ? 0 : OnTapWorldDemo.Step + 1;
+            bool go;
+            using (new EditorGUI.DisabledScope(!playing))
+                go = EditorRowDrawers.Press(row, playing ? OnTapWorldWords + " (" + OnTapWorldDemo.Steps[next] + ")" : PlayFirst);
+            if (go && playing) OnTapWorldDemo.Next(UnityEngine.Object.FindFirstObjectByType<WallSession>());
         }
 
         private static string N(double v) => v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);

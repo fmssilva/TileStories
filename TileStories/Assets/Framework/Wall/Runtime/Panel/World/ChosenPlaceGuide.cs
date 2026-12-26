@@ -69,14 +69,8 @@ namespace TileStories.Wall
             Area = new ScreenRect(l, t, r - l, b - t);
             _host.style.height = (float)b;
 
-            var vp = cam.projectionMatrix * cam.worldToCameraMatrix;
-            var seen = new ScreenPoint[4];
-            for (int i = 0; i < 4; i++) seen[i] = WorldShowFrameRule.Project(corners[i], vp, cam.pixelWidth, cam.pixelHeight, f.PtPerPx);
-            Frame = WorldShowFrameRule.Of(seen, Area);
-            var c = Frame.Toward;
-            var g = EdgeGuideRule.Always(new ScreenPoint(c.X - l, c.Y - t, c.Behind), Area.W, Area.H);
-            g.X += l;
-            g.Y += t;
+            var (frame, g) = WorldLayer.Aim(cam, corners, Area);
+            Frame = frame;
             Guide = g;
 
             if (Frame.OnBand && g.Stage == EdgeStage.InView)

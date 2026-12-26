@@ -1,6 +1,6 @@
 // The world container's guard: no world panel made outside it.
 // The world container's guard: no world-space panel and no wall panel made outside the container (U-WC2-1). kit_lint §14 keeps the hand-placing calls (UIDocument, positions, projections); this keeps the panel doors; both name the same owners.
-// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b); no look line in the container or its clients: tokens only (U-WC2-7); Media calls no world at all, its item page goes on the wall through the skeleton (TsItemPage → WorldStage.Lay, U-MD10), its gallery prints through its scroll page (TsScrollPage → WorldStage.Print, U-MD11): WorldCalls.
+// Clients still opening their own panel are a shrink-only allowance; See through is the container's, the full background the skeleton's (U-WC2-6b); no look line in the container or its clients: tokens only (U-WC2-7); Media calls no world at all, its item page goes on the wall through the skeleton (TsItemPage → WorldStage.Lay, U-MD10), its gallery prints through its scroll page (TsScrollPage → WorldStage.Print, U-MD11): WorldCalls; On tap asks one panel (Place(id).Open, U-CL-WALL-WORLD): OnTapWorldLines.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -22,7 +22,6 @@ namespace TileStories.Editor.Tests
         public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
         {
             ["Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs"] = (1, "the card on the wall onto group.Open (its client round, after U-WC2-6)"),
-            ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs"] = (1, "On tap onto group.Open (its client round, after U-WC2-6)"),
         };
 
         private static readonly Regex Door = new(@"\bPanelRenderMode\s*\.\s*WorldSpace\b|\bWallPanelView\s*\.\s*(?:Make|Spawn)\s*\(|AddComponent\s*<\s*WallPanelView\s*>|\bnew\s+PlaceWorldGroup\s*\(");
@@ -80,6 +79,31 @@ namespace TileStories.Editor.Tests
             const string printer = "group.Print(new List<PrintSlot> { slot }, () => top, aids); group.StopPrint(owner);";
             Assert.AreEqual(2, WorldCalls("Assets/Framework/Media/Runtime/Page/PlantedPrinter.cs", printer), "the container's printer called from Media: red");
             Assert.AreEqual(0, WorldCalls("Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs", "Skeleton.Print(Block, _poiId, slots, InStrip ? Strip : null); Skeleton.StopPrint();"), "the gallery's one call to its skeleton is no world call");
+        }
+
+        public const string OnTap = "Assets/Framework/Wall/Runtime/OnTap/";
+
+        private static readonly Regex OnTapWorld = new(@"\bWallPanelView\s*\.\s*(?:Make|Spawn)\s*\(|\.\s*(?:Lift|IdlePt|IdleDeg)\s*=(?!=)|\.\s*Line\s*\.|\bDestroy\s*\(\s*\w*[Pp]anel|\bUiEffects\s*\.\s*Leave\s*\(|\bEffectDirector\s*\.\s*LoopsTaken\b|\bOnTapDepthRule\s*\.\s*Of\s*\(|\.\s*LineKind\s*=(?!=)|\.\s*HoldGuide\s*\(|\.\s*SetSelected\s*\(");
+
+        public static int OnTapWorldLines(string path, string code) =>
+            path.StartsWith(OnTap) ? OnTapWorld.Matches(Text.Replace(Comment.Replace(code, ""), "\"\"")).Count : 0;
+
+        [Test]
+        public void OnTap_MovesNothingInTheWorld_ItAsksOnePanel_APlantedLineIsRed()
+        {
+            var errors = new List<string>();
+            foreach (string file in Directory.GetFiles(OnTap, "*.cs", SearchOption.AllDirectories))
+            {
+                string p = file.Replace('\\', '/');
+                int n = OnTapWorldLines(p, File.ReadAllText(p));
+                if (n > 0) errors.Add(p + ": " + n + " world line(s): the lift, the wave, the line, the leave and the destroy are the container's (WorldLayer.Of(session).Place(id).Open(PanelAsk))");
+            }
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+            const string planted = "Panel.Lift = cm; Panel.IdlePt = a; Panel.IdleDeg = t; Panel.Line.SetKind(k); Destroy(Panel.gameObject); UiEffects.Leave(el, role, pick, pivot, done); Panel.LineKind = k; Panel.HoldGuide(p, n); Marker.SetSelected(true); " +
+                                   "/" + "/ Panel.Lift = 0;\n var s = \"Panel.Lift = 1\";";
+            Assert.AreEqual(9, OnTapWorldLines("Assets/Framework/Wall/Runtime/OnTap/World/PlantedHost.cs", planted), "the lift, the wave, the line, the destroy, the leave, the line kind, the guide and the marker in On tap: red (comments and strings do not count)");
+            Assert.AreEqual(0, OnTapWorldLines("Assets/Framework/Wall/Runtime/Panel/World/WorldPanel.cs", planted), "the container itself may");
+            Assert.AreEqual(0, OnTapWorldLines("Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs", "var opened = WorldLayer.Of(_session).Place(poiId)?.Open(ask); bool lifted = a.Lift == b;"), "the one ask and a comparison are no world line");
         }
 
         public static int LookLines(string path, string code) =>

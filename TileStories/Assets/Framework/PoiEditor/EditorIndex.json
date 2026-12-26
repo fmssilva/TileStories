@@ -9108,6 +9108,17 @@
          "mark": "new (U-MD11)"
         },
         {
+         "id": "app.design-system.in-the-world.on-tap",
+         "name": "On tap in the world",
+         "kind": "passive",
+         "status": "decided",
+         "part": "ap:world",
+         "source": "OnTapWorldDemo",
+         "help": "A place's On tap panel on the running wall, asked of the world container (U-CL-WALL-WORLD): the container draws its line, lifts it off the wall (flat, in front up to 12 cm, or layered with the picture, words and buttons parting as the phone moves), plays its entrance and its idle wave, selects the place's marker and puts the place in On tap; one panel per place, and opening another place closes it. Near the screen's edge it squeezes, then a chevron points to it (only while Pointers is on); with the wall turned away or lost it stays frozen on the glass with no question; ‹ closes it before any laid piece. The play button steps through it on the nearest place, one a press: open, Media open, beside a laid piece, squeezed at 2 m, off screen at 4 m, away, lost, closed (Play first).",
+         "block": "U-CL-WALL-WORLD",
+         "mark": "new (U-CL-WALL-WORLD)"
+        },
+        {
          "id": "app.design-system.in-the-world.full-background",
          "name": "Full background",
          "kind": "passive",
@@ -9167,7 +9178,7 @@
          "status": "decided",
          "part": "ap:world",
          "source": "WorldClasses",
-         "help": "Read only: each client (On tap, the card on the wall and its line, Azu, the markers, the chosen place at Half (DC-88: no cell of its own), the labels, Time's patches; the 3D object planned) with what its own cell changes, a › to its node; the other lines named with their homes.",
+         "help": "Read only: each client (On tap, asking one panel of the container (U-CL-WALL-WORLD), the card on the wall and its line, Azu, the markers, the chosen place at Half (DC-88: no cell of its own), the labels, Time's patches; the 3D object planned) with what its own cell changes, a › to its node; the other lines named with their homes.",
          "block": "M3",
          "mark": "moved (round WC-L1)"
         }
@@ -27350,9 +27361,9 @@
  "counts": {
   "tabs": 10,
   "nodes": 105,
-  "rows": 1148,
+  "rows": 1149,
   "rowsAddedFromLog": 96,
-  "decided": 1047,
+  "decided": 1048,
   "unityOnly": 37,
   "later": 64,
   "itemLists": 17,

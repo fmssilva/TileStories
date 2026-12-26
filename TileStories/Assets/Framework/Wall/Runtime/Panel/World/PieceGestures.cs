@@ -1,5 +1,5 @@
 // The laid pieces' touches: the first finger decides, once.
-// §3 touch table: a gesture whose first finger begins on screen UI, a piece's controls or a wall panel is theirs; on an open move arrow (U-WC2-8h) the piece's, one axis from the touch's start, only that finger drives it and its lift ends it, later fingers ignored; on a piece's bar a tap is the bar's, a drag past the slop the piece's; on a piece (the topmost) the piece's, else the wall's; later fingers join it; a gesture begun anywhere but on a piece, its controls or its bar closes that piece's arrows. One finger moves, two lock one axis on the fingers' own travel (PieceTransformRule.Split): size, twist, tilt (Roll: per finger cm); a lifted finger hands the gesture to the one left, which moves it on, never a tap; a tap shows the controls and the bar, a double tap resets.
+// §3 touch table: a gesture whose first finger begins on screen UI, a piece's controls or a wall panel is theirs; on an open move arrow (U-WC2-8h) the piece's, one axis from the touch's start, only that finger drives it and its lift ends it, later fingers ignored; on a piece's bar a tap is the bar's, a drag past the slop the piece's; on a piece (the topmost) the piece's, else the wall's; later fingers join it; a gesture begun anywhere but on a piece, its controls or its bar closes that piece's arrows. One finger moves, two lock one axis on the fingers' own travel (PieceTransformRule.Split): size, twist, tilt (Roll: per finger cm); a lifted finger hands the gesture to the one left, which moves it on, never a tap; a tap shows the controls and the bar, a double tap resets; a tap on a See through (its quad or its item's piece) is the sight's (Tapped, U-CL-WALL-WORLD).
 // One per WorldLayer, ticked before the pieces; a faded piece (Gone) takes no touch (U-MD11); one ScreenUIHit claim; the wall is inert while a piece is held (WorldLayer.Hold). In the Editor only: the mouse is one finger, the wheel sizes, Shift+drag tilts, Ctrl+drag twists; Alt is the demo's orbit. Trace: the last decisions, for test messages.
 using System;
 using System.Collections.Generic;
@@ -31,6 +31,8 @@ namespace TileStories.Wall
         private readonly List<Vector2> _pts = new();
         private double _lastTap = -1;
         private WorldPiece _lastTapped;
+        private SeeThroughView _sight;
+        private Vector2 _sightAt;
 
         private enum Owner { None, Screen, Wall, Piece, Bar }
 
@@ -128,6 +130,10 @@ namespace TileStories.Wall
             if (_who == Owner.Bar)
                 foreach (var v in _at.Values)
                     if (SnapAidRule.Lifts(v.x - _barAt.x, v.y - _barAt.y)) { Promote(cam); break; }
+            if (_sight != null && _at.Count > 1) _sight = null;
+            if (_sight != null)
+                foreach (var v in _at.Values)
+                    if (SnapAidRule.Lifts(v.x - _sightAt.x, v.y - _sightAt.y)) { _sight = null; break; }
             if (_who == Owner.Piece) Drive(cam, began);
             if (_arrow != GizmoAxis.None && gone.Contains(_arrowId)) { End(true); return; }
             foreach (var id in gone) { _ids.Remove(id); _at.Remove(id); _from.Remove(id); }
@@ -172,6 +178,13 @@ namespace TileStories.Wall
                 _hold = _layer.Hold();
                 _mouseKeys = false;
                 Note("arrow " + _arrow + " at " + pt);
+                return;
+            }
+            if (!bar && Camera.main is { } cam && _layer.SightAt(cam, pt) is { } sight)
+            {
+                CloseArrows(null);
+                (_sight, _sightAt, _who) = (sight, pt, Owner.Wall);
+                Note("see through at " + pt);
                 return;
             }
             _piece = Hit(pt);
@@ -358,6 +371,8 @@ namespace TileStories.Wall
                     else (_lastTap, _lastTapped) = (now, _piece);
                 }
             }
+            if (release && _sight != null) _sight.Tap();
+            _sight = null;
             _hold?.Dispose();
             _hold = null;
             _who = Owner.None;

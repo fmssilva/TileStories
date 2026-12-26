@@ -485,7 +485,8 @@ namespace TileStories.Tests
                 Assert.AreEqual(EdgeStage.Edge, v.Guide.Stage, "1 m off: " + v.Guide.OffM.ToString("F2") + " m");
                 Assert.AreEqual(1, v.Guide.OffM, 0.05, "the distance read on the wall");
                 Assert.AreEqual(EdgeSide.Left, v.Guide.Side);
-                double pressed = System.Math.Max(band.X0, EdgeIndicatorView.ChevronRoom);
+                double Pressed() => System.Math.Max(band.X0, layer.FreeArea(f).L + EdgeIndicatorView.Reach(v.Indicator.RunHalf) + EdgeIndicatorView.RoomGap);
+                double pressed = Pressed();
                 Assert.AreEqual(pressed, v.Box.X, 1, "pressed against the edge the line leaves by, the chevron's room kept");
                 Assert.AreEqual(1, v.SquashX, 1e-9, "not squeezed yet");
                 Assert.Greater(v.Indicator.ChevronAlpha, 0f, "a soft chevron already (AT-27)");
@@ -496,7 +497,8 @@ namespace TileStories.Tests
                 Assert.AreEqual(EdgeStage.Squeeze, v.Guide.Stage, "3 m off");
                 Assert.AreEqual(0.85, v.SquashX, 0.02, "squeezed with the distance (AT-34)");
                 Assert.AreEqual(1, v.SquashY, 1e-9, "only across its edge");
-                Assert.AreEqual(pressed, v.Box.X, 1, "still pressed against it");
+                pressed = Pressed();
+                Assert.AreEqual(pressed, v.Box.X, 1, "still pressed against it, the chevron's reach kept outside it");
                 Assert.AreEqual(v.PanelPt * v.SquashX, v.Box.W, 1, "the box as squeezed");
                 Assert.Greater(v.Indicator.GlowAlpha, 0f, "the edge glow lit");
                 Assert.Greater(v.Indicator.ChevronAt.x - v.Indicator.RunHalf, 0f, "the chevron run (H1, 2 chevrons) whole on the screen");

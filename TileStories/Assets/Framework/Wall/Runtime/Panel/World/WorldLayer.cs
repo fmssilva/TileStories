@@ -1,6 +1,6 @@
 // The wall's world layer: band, rows, places, inert count, pieces at once.
 // The wall's world layer: the one screen band, the screen UI's rows, the panels, and the world container's skeleton (wall › place › piece). Each owner of a screen row registers its rectangle once (Add), a Dock row replaces the Control rows that hold it; the band is ScreenBandRule's. It holds the two levels (app/world.json, world.json),
-// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), the wall plan (WallPlan: top right of the free area while pointing away; a Notice row is the system notices' dock it slides under), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: at ScreenStack.World, the lowest doc's panel settings, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule's gallery wall over the untouched Float pieces round the snapped anchor (a piece the visitor moved stays where it is and may be covered like the others: Fixed; Was = the last arrangement: its kept slots stay, only a relief re-measures; a piece whose slot did not change is not glided), solved once per key, again when the set, the free area, the screen's obstacles (the open wall panels too) or which pieces stand in the way change (a TooFar one also by each TooFarStepM of the visitor's distance), a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each real-size box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid). U-WC2-MARK: each piece's place in the world's draw order (StackOf, WorldStackRule: by its distance from the wall (WallCm), a snapped one as the skin, the held one last) and the tab (Tuck: a place's medallion (its symbol's undisplaced centre) under its own piece moves to the piece's nearest edge, never the edge its bar sits on (no bar shown: any edge), half showing, its label hidden; freed, the marker goes back to what it was before (displacement, label); Untuck on leaving the wall); while a piece is held or its move arrows open, its place's leader line hides (LeaderHidden). U-WC2-SELECT-1: who goes back is WorldKeepRule's (the arrangement's Rank and FixedRank from each piece's facts, the budget's Over by entry; a touch renews a piece's age: Touch), the pinned snapped piece is the anchor, PieceOf finds an item already in the world. U-WC2-6b: the kit's door for a full page and See through: Ground (the camera live, the photo on the flat wall: Flat), Sees (SeeThroughRule.Offers on Records), SeeThrough (one SeeThroughView an item, ticked here). U-MD10: Takes and Lay put an item page's item in the world (WorldMediaRule.Takes; PageItemLaid: pinned to the page's address, the Visit aids, its rows, the place Inside); a See through fades the same item's laid piece while it stands (Refade: also while its page keeps it away). U-MD11: another place's medallion under a laid piece is seated under it while covered (MarkerView.SinkUnder; a room's place too), never tucked; a float keeps the depth order. Print hands a page's printer to its place (PagePrint); while an item page stands on a printed piece the other printed pieces fade (StandAlone, Alone) until it leaves.
+// the world panel settings, the pieces' one touch reader (Gestures, first in the pass), one PlaceWorldGroup per place (Place, its laid pieces ticked here), the lost wall (OffWall), the wall plan (WallPlan: top right of the free area while pointing away; a Notice row is the system notices' dock it slides under), where the visitor stands (Standing), the inert count (Hold; leaving the wall drops every hold), the pieces at once (Admit, WorldBudgetRule; a gallery's pieces laid together are one entry), what a resting piece keeps clear of (PieceClear: side rows, the Guide, the other pieces with their bars: the band's obstacles), the way back (ReturnLaid: open move arrows first, then open piece controls, then an open On tap (U-CL-WALL-WORLD), then Return), the last reset and its undo (LastReset, Undo), the world's own screen document under every screen document (WorldRoot: at ScreenStack.World, the lowest doc's panel settings, ties by name), the screen obstacles (ScreenObstacles), a world box on screen (OnScreenPx, the glass), the active piece (Active: the last laid or touched), the phone lowered (Lowered: LookAwayRule on the camera's pitch; never on the flat wall), the free area (FreeArea) and several pieces at once (Arrange: WorldArrangeRule's gallery wall over the untouched Float pieces round the snapped anchor (a piece the visitor moved stays where it is and may be covered like the others: Fixed; Was = the last arrangement: its kept slots stay, only a relief re-measures; a piece whose slot did not change is not glided), solved once per key, again when the set, the free area, the screen's obstacles (the open wall panels too) or which pieces stand in the way change (a TooFar one also by each TooFarStepM of the visitor's distance), a new set at once, a new screen once it has held for SteadyFrames (pieces move with the camera, so only their identity counts); a solve that sends pieces back is kept only once it has said so for BackHoldS (a camera still settling never sends one back); each real-size box measured at the area's centre, then once more at its slot, the second kept unless it sends more back; no room sends the oldest back; LaidRects for the panel to avoid). U-WC2-MARK: each piece's place in the world's draw order (StackOf, WorldStackRule: by its distance from the wall (WallCm), a snapped one as the skin, the held one last) and the tab (Tuck: a place's medallion (its symbol's undisplaced centre) under its own piece moves to the piece's nearest edge, never the edge its bar sits on (no bar shown: any edge), half showing, its label hidden; freed, the marker goes back to what it was before (displacement, label); Untuck on leaving the wall); while a piece is held or its move arrows open, its place's leader line hides (LeaderHidden). U-WC2-SELECT-1: who goes back is WorldKeepRule's (the arrangement's Rank and FixedRank from each piece's facts, the budget's Over by entry; a touch renews a piece's age: Touch), the pinned snapped piece is the anchor, PieceOf finds an item already in the world. U-WC2-6b: the kit's door for a full page and See through: Ground (the camera live, the photo on the flat wall: Flat), Sees (SeeThroughRule.Offers on Records), SeeThrough (one SeeThroughView an item, ticked here; SightAt: the sight a tap lands on, its quad or its item's piece; Aim: a quad's frame and edge guide in an area). U-MD10: Takes and Lay put an item page's item in the world (WorldMediaRule.Takes; PageItemLaid: pinned to the page's address, the Visit aids, its rows, the place Inside); a See through fades the same item's laid piece while it stands (Refade: also while its page keeps it away). U-MD11: another place's medallion under a laid piece is seated under it while covered (MarkerView.SinkUnder; a room's place too), never tucked; a float keeps the depth order. Print hands a page's printer to its place (PagePrint); while an item page stands on a printed piece the other printed pieces fade (StandAlone, Alone) until it leaves.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -31,6 +31,7 @@ namespace TileStories.Wall
 
         public AzuWorldView Azu => _azu ??= new AzuWorldView(this);
         private AzuWorldView _azu;
+        public SpotBox? AzuSpot => _azu?.Spot;
 
         public OffWallFlow OffWall => _offWall ??= new OffWallFlow(this);
         private OffWallFlow _offWall;
@@ -325,6 +326,17 @@ namespace TileStories.Wall
             return view;
         }
 
+        internal SeeThroughView SightAt(Camera cam, Vector2 pt)
+        {
+            for (int i = _sights.Count - 1; i >= 0; i--)
+            {
+                var s = _sights[i];
+                var piece = PieceOf(s.Item.Id);
+                if (s.Holds(cam, pt) || piece != null && !piece.Returning && piece.Holds(pt)) return s;
+            }
+            return null;
+        }
+
         internal void Forget(SeeThroughView view)
         {
             _sights.Remove(view);
@@ -435,6 +447,8 @@ namespace TileStories.Wall
                 foreach (var p in g.Pieces)
                     if (p != null && p.HideControls()) open = true;
             if (open) return true;
+            foreach (var g in _groups.Values)
+                if (g.Asked != null && g.Asked.IsOpen) { g.Asked.Close(); return true; }
             bool any = false;
             foreach (var g in new List<PlaceWorldGroup>(_groups.Values)) any |= g.ReturnAll();
             return any;
@@ -748,6 +762,20 @@ namespace TileStories.Wall
             if (cam == null) return default;
             Vector3 lo = cam.WorldToScreenPoint(box.min), hi = cam.WorldToScreenPoint(box.max);
             return Rect.MinMaxRect(lo.x, lo.y, hi.x, hi.y);
+        }
+
+        public static (WorldFrame Frame, EdgeGuide Guide) Aim(Camera cam, Vector3[] corners, ScreenRect area)
+        {
+            var f = ScreenFrame.Of(cam);
+            var vp = cam.projectionMatrix * cam.worldToCameraMatrix;
+            var seen = new ScreenPoint[4];
+            for (int i = 0; i < 4; i++) seen[i] = WorldShowFrameRule.Project(corners[i], vp, cam.pixelWidth, cam.pixelHeight, f.PtPerPx);
+            var frame = WorldShowFrameRule.Of(seen, area);
+            var c = frame.Toward;
+            var g = EdgeGuideRule.Always(new ScreenPoint(c.X - area.L, c.Y - area.T, c.Behind), area.W, area.H);
+            g.X += area.L;
+            g.Y += area.T;
+            return (frame, g);
         }
 
         public static Vector2 OnScreenPx(Camera cam, Vector3 at) => cam != null ? (Vector2)cam.WorldToScreenPoint(at) : default;

@@ -538,7 +538,6 @@ namespace TileStories.Editor.Tests
                 ["Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs"] = (7, "A14"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/AzuOnCardView.cs"] = (3, "A3"),
                 ["Assets/Framework/Guide/Runtime/Mascot/Screen/MascotJumpView.cs"] = (2, "A3"),
-                ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs"] = (2, "A12"),
                 ["Assets/Framework/Wall/Runtime/OnTap/World/OnTapView.cs"] = (2, "A12"),
                 ["Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs"] = (1, "A12"),
             },

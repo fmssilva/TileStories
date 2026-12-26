@@ -140,6 +140,13 @@ class OwnerRuleTests(unittest.TestCase):
         stage = "class S { void A() { transform.position = p; transform.localPosition = q; } }"
         self.assertEqual([], hit("world by hand", "Assets/Framework/Media/Runtime/Preview/CardPreviewStage.cs", stage))
 
+    def test_14_a_planted_world_line_in_on_tap_is_red_the_container_not(self):
+        code = "class H { void A() { Panel.Lift = cm; Panel.IdlePt = a; Panel.Line.SetKind(k); Destroy(Panel.gameObject); UiEffects.Leave(e, r, p, v, d); Panel.LineKind = k; Panel.HoldGuide(p, n); m.SetSelected(true); bool b = x.Lift == y; } }"
+        self.assertEqual(8, len(hit("world line in on tap", "Assets/Framework/Wall/Runtime/OnTap/World/Planted.cs", code)))
+        self.assertEqual([], hit("world line in on tap", "Assets/Framework/Wall/Runtime/Panel/World/WorldPanel.cs", code))
+        self.assertEqual([], hit("world line in on tap", "Assets/Framework/Wall/Runtime/OnTap/World/OnTapHost.cs",
+                                 "class H { void A() { var o = WorldLayer.Of(s).Place(id)?.Open(ask); } }"))
+
     def test_21_a_planted_3d_helper_is_red_helpers_not(self):
         code = "class V { TsMoveArrows _arrows = new(t, false); void A() { var a = new TsHelperArrow(t); var f = new TsHelperFigure { }; } }"
         self.assertEqual(["TsMoveArrows _arrows=new(", "new TsHelperArrow(", "new TsHelperFigure {"], sorted(hit("helper by hand", CARD, code)))

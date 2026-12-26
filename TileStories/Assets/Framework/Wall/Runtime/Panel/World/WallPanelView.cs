@@ -1,6 +1,6 @@
 // The wall panel: any content put on the wall beside a place.
 // The wall panel: any content put on the wall beside a place, by the world container's rules. Per frame from its class (WorldClassResolver): anchor and line, spot (WorldSpotRule), size, turn, edge guide, the visitor's pinch/move/home; the laid pieces are hard obstacles (LaidRects), and when nothing fits clear of them even through the Fit ladder it raises Crowded (CrowdedChanged); its place group then docks it.
-// Made only by its place's PlaceWorldGroup (Spawn; D8 lives there); Make is the clients' old door, routed through the group. Its renderers sit in the Wall panel row (Stack: WorldLayers.Seat, every frame, for every client: over the pieces, under their controls), Lift off the wall (its distance from a plane wall, whatever the marker's own; empty: Classes › Wall panel › In front of the wall, WorldLayer.PanelCm); its guide chevron on the world's screen layer.
+// Made only by its place's PlaceWorldGroup (Spawn; D8 lives there); Make is the clients' old door, routed through the group. Its renderers sit in the Wall panel row (Stack: WorldLayers.Seat, every frame, for every client: over the pieces, under their controls), Lift off the wall (its distance from a plane wall, whatever the marker's own; empty: Classes › Wall panel › In front of the wall, WorldLayer.PanelCm); its guide chevron on the world's screen layer, shown only while wall.pointers is on; pressed at an edge it keeps the chevron's reach free outside it and slides along it clear of the laid pieces first, then the side rows, the Azu (his spot is taken) and the wall plan (no clear spot: the least weighted overlap within the band; the pill and the Azu yield), the chevron following it; Touched while a finger holds it.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -37,6 +37,7 @@ namespace TileStories.Wall
         private double _lastTap = -1;
         private bool _wasMoved, _twoFingers;
         private ScreenFrame _frame;
+        private Vector2? _guideAt;
         private readonly SizeCalm _calm = new();
         private bool _portrait;
         private double _lastS;
@@ -90,6 +91,16 @@ namespace TileStories.Wall
         public float DesignPxPerCm { get; private set; }
         private Texture _guidePhoto;
         private string _guideName;
+
+        public bool Touched
+        {
+            get
+            {
+                if (_fingers.Count > 0) return true;
+                var m = UnityEngine.InputSystem.Mouse.current;
+                return UnityEngine.InputSystem.Touchscreen.current == null && m != null && m.leftButton.isPressed && OwnsScreenPoint(m.position.ReadValue());
+            }
+        }
 
         public event Action<bool> MovedChanged;
         public event Action<WallPanelView> Laid;
@@ -423,6 +434,8 @@ namespace TileStories.Wall
             foreach (var r in band.Obstacles) hard.Add(FlatOf(fr, r, anchorW));
             var free = new List<SpotBox>(hard);
             foreach (var r in _layer.LaidRects()) hard.Add(FlatOf(fr, r, anchorW));
+            var azu = _layer.AzuSpot;
+            if (azu is SpotBox az) hard.Add(FlatOf(fr, new ScreenRect(az.X, az.Y, az.W, az.H), anchorW));
             var soft = new List<SpotBox>();
             foreach (var m in _session.SpawnedMarkers)
                 if (m != null && m != _anchor && m.gameObject.activeInHierarchy) soft.Add(Around(fr.Flat(m.transform.position)));
@@ -465,14 +478,15 @@ namespace TileStories.Wall
             (SquashX, SquashY) = (across ? k : 1, across ? 1 : k);
             if (Guide.Stage == EdgeStage.Edge || Guide.Stage == EdgeStage.Squeeze)
             {
-                double sw = w * SquashX, sh = h * SquashY, cx = b.X + w / 2, cy = b.Y + h / 2, room = EdgeIndicatorView.ChevronRoom;
+                var area = _layer.FreeArea(f);
+                double sw = w * SquashX, sh = h * SquashY, cx = b.X + w / 2, cy = b.Y + h / 2, room = EdgeIndicatorView.Reach(Indicator?.RunHalf ?? 0f) + EdgeIndicatorView.RoomGap;
                 double Along(double at, double lo, double hi) => hi < lo ? (lo + hi) / 2 : Math.Max(lo, Math.Min(hi, at));
                 switch (Guide.Side)
                 {
-                    case EdgeSide.Left: cx = Math.Max(band.X0, room) + sw / 2; cy = Along(Guide.Y, band.Y0 + sh / 2, band.Y1 - sh / 2); break;
-                    case EdgeSide.Right: cx = Math.Min(band.X1, f.W - room) - sw / 2; cy = Along(Guide.Y, band.Y0 + sh / 2, band.Y1 - sh / 2); break;
-                    case EdgeSide.Top: cy = Math.Max(band.Y0, room) + sh / 2; cx = Along(Guide.X, band.X0 + sw / 2, band.X1 - sw / 2); break;
-                    case EdgeSide.Bottom: cy = Math.Min(band.Y1, f.H - room) - sh / 2; cx = Along(Guide.X, band.X0 + sw / 2, band.X1 - sw / 2); break;
+                    case EdgeSide.Left: cx = Math.Max(band.X0, area.L + room) + sw / 2; cy = Along(Guide.Y, band.Y0 + sh / 2, band.Y1 - sh / 2); break;
+                    case EdgeSide.Right: cx = Math.Min(band.X1, area.Right - room) - sw / 2; cy = Along(Guide.Y, band.Y0 + sh / 2, band.Y1 - sh / 2); break;
+                    case EdgeSide.Top: cy = Math.Max(band.Y0, area.T + room) + sh / 2; cx = Along(Guide.X, band.X0 + sw / 2, band.X1 - sw / 2); break;
+                    case EdgeSide.Bottom: cy = Math.Min(band.Y1, area.Bottom - room) - sh / 2; cx = Along(Guide.X, band.X0 + sw / 2, band.X1 - sw / 2); break;
                 }
                 foreach (var r in _layer.Rows(WorldRow.Side))
                 {
@@ -489,8 +503,17 @@ namespace TileStories.Wall
                         case EdgeSide.Bottom: cy = Math.Min(cy, r.T - SpaceGapPt - sh / 2); break;
                     }
                 }
+                var taken = new List<(ScreenRect R, int Weight)>();
+                foreach (var r in _layer.LaidRects()) taken.Add((r, 4));
+                foreach (var r in _layer.Rows(WorldRow.Side)) taken.Add((r, 2));
+                if (azu is SpotBox ab) taken.Add((new ScreenRect(ab.X, ab.Y, ab.W, ab.H), 1));
+                if (_layer.WallPlan.Box is Rect plan) taken.Add((new ScreenRect(plan.x, plan.y, plan.width, plan.height), 1));
+                (cx, cy) = ClearAlong(taken, cx, cy, sw, sh, across, band);
                 b = new SpotBox(cx - w / 2, cy - h / 2, w, h);
+                double c = EdgeIndicatorView.ChevronPt / 2.0;
+                _guideAt = across ? new Vector2((float)Guide.X, (float)Along(Guide.Y, cy - sh / 2 + c, cy + sh / 2 - c)) : new Vector2((float)Along(Guide.X, cx - sw / 2 + c, cx + sw / 2 - c), (float)Guide.Y);
             }
+            else _guideAt = null;
 
             double most = Math.Min((Class.PinchMax ?? Class.Max)?.Px(shortSide) ?? double.MaxValue, band.Height > 1 ? band.Height * bodyW / DesignSize.y : double.MaxValue);
             double z = WorldSizeRule.PinchZoom(State.Zoom, bodyW * s, bodyW * Content.MinScale, most);
@@ -601,7 +624,10 @@ namespace TileStories.Wall
                 Indicator.Hold(_guidePhoto, _guideName);
                 Indicator.SmallTapped += () => SmallTapped?.Invoke();
             }
-            _guideHelper.Move(Hidden ? default : ChosenPlaceGuide.TargetOf(Guide, Burst, _layer != null ? _layer.FreeArea(_frame) : null));
+            var target = Hidden ? default : ChosenPlaceGuide.TargetOf(Guide, Burst, _layer != null ? _layer.FreeArea(_frame) : null);
+            if (_guideAt is Vector2 at) target.Point = at;
+            if (!AppSettings.Service.Bool(WallRegistrations.Pointers)) target.Chevron = target.Glow = 0f;
+            _guideHelper.Move(target);
         }
 
         private static SpotBox FlatOf(WallPanelFrame fr, ScreenRect r, Vector3 plane)
@@ -613,6 +639,31 @@ namespace TileStories.Wall
                 x0 = Math.Min(x0, p.X); y0 = Math.Min(y0, p.Y); x1 = Math.Max(x1, p.X); y1 = Math.Max(y1, p.Y);
             }
             return new SpotBox(x0, y0, x1 - x0, y1 - y0);
+        }
+
+        private static (double X, double Y) ClearAlong(List<(ScreenRect R, int Weight)> taken, double cx, double cy, double sw, double sh, bool across, ScreenBand band)
+        {
+            double Cost(double x, double y)
+            {
+                double n = 0;
+                foreach (var (r, weight) in taken)
+                {
+                    double ow = Math.Min(x + sw / 2, r.Right) - Math.Max(x - sw / 2, r.L), oh = Math.Min(y + sh / 2, r.Bottom) - Math.Max(y - sh / 2, r.T);
+                    if (ow > 0 && oh > 0) n += weight * ow * oh;
+                }
+                return n;
+            }
+            double best = across ? cy : cx, at = best, cost = Cost(cx, cy);
+            if (cost <= 0) return (cx, cy);
+            double lo = across ? band.Y0 + sh / 2 : band.X0 + sw / 2, hi = across ? band.Y1 - sh / 2 : band.X1 - sw / 2;
+            foreach (var (r, _) in taken)
+                foreach (double raw in across ? new[] { r.T - SpaceGapPt - sh / 2, r.Bottom + SpaceGapPt + sh / 2 } : new[] { r.L - SpaceGapPt - sw / 2, r.Right + SpaceGapPt + sw / 2 })
+                {
+                    double c = hi < lo ? at : Math.Max(lo, Math.Min(hi, raw));
+                    double n = across ? Cost(cx, c) : Cost(c, cy);
+                    if (n < cost - 1e-6 || Math.Abs(n - cost) <= 1e-6 && Math.Abs(c - at) < Math.Abs(best - at)) { cost = n; best = c; }
+                }
+            return across ? (cx, best) : (best, cy);
         }
 
         private static SpotBox Around(SpotPoint p) => new(p.X - TouchTargetPt / 2, p.Y - TouchTargetPt / 2, TouchTargetPt, TouchTargetPt);

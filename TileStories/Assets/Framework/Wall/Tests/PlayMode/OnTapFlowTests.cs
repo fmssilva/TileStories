@@ -281,12 +281,14 @@ namespace TileStories.Tests
             Assert.AreEqual(Place, Host.OpenPoiId, "open again on the same place (the next frame)");
             Assert.IsTrue(Host.View.Balloon, "Compose > Body Balloon: the bunch");
             Assert.IsNull(Host.View.Button("save"), "Save taken out of Buttons: gone from the row");
-            Assert.AreEqual(0f, Host.View.style.opacity.value, 0.001f, "hidden while its line draws in");
+            Assert.IsTrue(Hidden(), "hidden while its line draws in");
             yield return null;
-            Assert.AreEqual(0f, Host.View.resolvedStyle.opacity, 0.01f, "still hidden the next frame (no flash)");
+            Assert.IsTrue(Hidden(), "still hidden the next frame (no flash)");
             yield return new WaitForSecondsRealtime(1f);
             Assert.AreEqual(1f, Host.View.resolvedStyle.opacity, 0.01f, "entered once the line reached it");
             yield return Print("live_body_balloon");
         }
+
+        private bool Hidden() => Host.View.resolvedStyle.visibility == Visibility.Hidden || Host.View.resolvedStyle.opacity < 0.01f;
     }
 }

@@ -1,6 +1,6 @@
 // The world container's door for the kit's skeletons (IWorldStage, WorldStage, WorldGround, IWorldSight).
 // Services never sees the wall, the composition root hands its layer in. A place's state (§12) decides its children; Hold makes the wall inert; ReturnLaid (‹) and Return (a page left) fly laid pieces back; Ground stands behind a full page;
-// Sees/SeeThrough lay an item translucent on its place (U-WC2-6b); Takes/Lay put an item page's item in the world (U-MD10): WorldAsk names it, IWorldLaid the laid piece (bar, Over box, live picture, Away, Closed); Print (U-MD11): a page's slots leave its dock past its Line (WorldPrintAsk, IWorldPrint: Use re-lists, Tapped). Current: null before a wall runs.
+// Sees/SeeThrough lay an item translucent on its place (U-WC2-6b; Tapped: a tap on the piece seen there, U-CL-WALL-WORLD); Takes/Lay put an item page's item in the world (U-MD10): WorldAsk names it, IWorldLaid the laid piece (bar, Over box, live picture, Away, Closed); Print (U-MD11): a page's slots leave its dock past its Line (WorldPrintAsk, IWorldPrint: Use re-lists, Tapped). Current: null before a wall runs.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,6 +15,7 @@ namespace TileStories.Services
     public interface IWorldSight : IDisposable
     {
         float Amount { get; set; }
+        event Action Tapped;
     }
 
     public sealed class WorldAsk

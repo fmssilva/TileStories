@@ -1,6 +1,6 @@
 // The item page skeleton (U-KIT-ITEM, level 5): one item over a PageView.
 // Head, the item block (stage, commands), one divider to the description panel (2 magnets, ⌃), the Item bar; full view a state of the
-// same page (not on the path), its ground and inert wall from the world (IWorldStage); See through a state too (U-WC2-6b); panel lists, points; PagePlace.World (U-MD10): the item laid by the world door (WorldStage.Lay), the commands lent to its bar and the block's over layer and caption to its Over box (back on the page while full or See through, U-MD11), full fades it in place; a client's key and invitation follow the place (PlaceKey, PlaceInvite); full drops the capsule's words when they do not fit, then whole item keys (U-MD11).
+// same page (not on the path), its ground and inert wall from the world (IWorldStage); See through a state too (U-WC2-6b); panel lists, points; PagePlace.World (U-MD10): the item laid by the world door (WorldStage.Lay), the commands lent to its bar and the block's over layer and caption to its Over box (back on the page while full or See through, U-MD11), full fades it in place; a client's key and invitation follow the place (PlaceKey, PlaceInvite); full drops the capsule's words when they do not fit, then whole item keys (U-MD11); See through lets a tap through the page's empty area to its piece, which closes the ruler (PassThrough, IWorldSight.Tapped; U-CL-WALL-WORLD).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -233,6 +233,12 @@ namespace TileStories.Services
             ShowSeeThrough();
         }
 
+        private void PassThrough()
+        {
+            var pick = SeeingThrough ? PickingMode.Ignore : PickingMode.Position;
+            foreach (var e in new[] { ItemBlock, Column, View.Page, View.Root }) if (e != null) e.pickingMode = pick;
+        }
+
         public bool LeaveState() => LeaveSeeThrough() || LeaveFull();
 
         public void ToggleSeeThrough() => SeeThroughStep(ItemSeeThroughRule.Event.Tap);
@@ -267,13 +273,18 @@ namespace TileStories.Services
                 SeeThroughSlider.Value = s.Value;
             }
             bool on = s.On && !_left && SeeThroughKey != null;
-            if (on && _sight == null) _sight = WorldStage.Current?.SeeThrough(ItemId, Picture, s.Value);
+            if (on && _sight == null)
+            {
+                _sight = WorldStage.Current?.SeeThrough(ItemId, Picture, s.Value);
+                if (_sight != null) _sight.Tapped += () => SeeThroughStep(ItemSeeThroughRule.Event.PieceTap);
+            }
             else if (!on && _sight != null) { _sight.Dispose(); _sight = null; }
             if (_sight != null) _sight.Amount = s.Value;
             View.Root.EnableInClassList(SeeThroughClass, _sight != null);
             Commands.Form = _sight != null || IsFull ? TsCommandRows.One : ItemBlock.Kind == "stage" ? TsCommandRows.Banded : TsCommandRows.Floors;
             Head.Surface = _sight != null || IsFull ? TsPanelBar.Floating : TsPanelBar.Auto;
             TsSurface.Off(ItemBlock, _sight != null || IsFull);
+            PassThrough();
             if (_laid != null && (_sight != null) == (_lent != null)) PlaceBlock();
         }
 
@@ -527,6 +538,7 @@ namespace TileStories.Services
             Commands.Form = IsFull || SeeingThrough ? TsCommandRows.One : ItemBlock.Kind == "stage" ? TsCommandRows.Banded : TsCommandRows.Floors;
             Head.Surface = IsFull || SeeingThrough ? TsPanelBar.Floating : TsPanelBar.Auto;
             TsSurface.Off(ItemBlock, IsFull || SeeingThrough);
+            PassThrough();
             View.Bar.Spare = IsFull ? _fullLine : "";
             Head.PictureReach = IsFull ? float.PositiveInfinity : float.NaN;
             Head.BringToFront();
