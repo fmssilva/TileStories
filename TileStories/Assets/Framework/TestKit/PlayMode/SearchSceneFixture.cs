@@ -1,4 +1,4 @@
-// Shared set-up for the wall-scene PlayMode suites
+﻿// Shared set-up for the wall-scene PlayMode suites
 // The real LivingRoom scene (WallSession, mock camera, EventSystem, SearchUI, the shipped config), acted on as a visitor
 // or the live Editor push does; pins the framework defaults and isolates the visitor state per test.
 using System.Collections;
@@ -68,7 +68,7 @@ namespace TileStories.Tests
             public HashSet<GameObject> Roots;
             public ICardEvents Events;
             public CardServices Services;
-            public System.Func<float> HostClock, DragClock, NavClock, LightClock, BarClock, ChromeClock;
+            public System.Func<float> HostClock, DragClock, NavClock, LightClock, BarClock;
             public IUrlOpener UrlOpener;
             public object Audio, Video, Preview, ArPlacement;
         }
@@ -251,7 +251,7 @@ namespace TileStories.Tests
                 Objects = SceneLeakGuard.ObjectCount(),
                 Events = Card.Events, Services = Card.Services, HostClock = Card.Clock,
                 DragClock = sheet.Drag.Clock, NavClock = sheet.Nav.Clock, LightClock = sheet.Stack.Light.Clock, BarClock = sheet.Slots.Bar.Drawing.Clock,
-                ChromeClock = sheet.Chrome.Clock, UrlOpener = sheet.UrlOpener,
+                UrlOpener = sheet.UrlOpener,
                 Audio = Card.Audio, Video = Card.VideoService, Preview = Card.PreviewService, ArPlacement = Card.ArPlacementService,
             };
             _atLoad.Guard = ReadTheWall();
@@ -283,7 +283,6 @@ namespace TileStories.Tests
             sheet.Nav.Clock = at.NavClock;
             sheet.Stack.Light.Clock = at.LightClock;
             sheet.Slots.Bar.Drawing.Clock = at.BarClock;
-            sheet.Chrome.Clock = at.ChromeClock;
             sheet.UrlOpener = at.UrlOpener;
             sheet.Layer.parent?.Q("test-still-backdrop")?.RemoveFromHierarchy();
             at.Statics.Restore();
