@@ -1,6 +1,6 @@
-// The dock sheet: free rests, flicks, its head and the sheet page.
+﻿// The dock sheet: free rests, flicks, its head and the sheet page.
 // The dock's parts on TsSheet, the Sheet page form, the list row's end disc (U-MD3b): release, flick, floor, handle, the head (its Top bar
-// In panel, U-KIT-DOCKHEAD; None holds no line), a flat panel and the rise to head + panel + a row, the progress edge, the sheet page's one seat.
+// In panel, U-KIT-DOCKHEAD; None holds no line), a flat panel and the rise to head + panel + a row, the progress edge, the sheet page's one seat, the room to the nav bar.
 using NUnit.Framework;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -240,6 +240,28 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(sheet.Surface.ClassListContains(TsSheet.Block + "--head-off"));
             sheet.HeadOff = false;
             Assert.IsFalse(sheet.Surface.ClassListContains(TsSheet.Block + "--head-off"));
+        }
+
+        [Test]
+        public void TheRoom_EndsAtTheNavBarsTop_InTheLayersUnits_NoBarIsTheFoot()
+        {
+            Assert.AreEqual(100f, DockHeightRule.Inset(0f, 800f, 800f, 700f), 1e-4f, "a bar's top 100 above the layer's foot: 100 less room");
+            Assert.AreEqual(50f, DockHeightRule.Inset(100f, 900f, 400f, 800f), 1e-4f, "in the layer's own units (a scaled panel)");
+            Assert.AreEqual(0f, DockHeightRule.Inset(0f, 800f, 800f, float.NaN), "no bar: the room is the screen's foot");
+            Assert.AreEqual(0f, DockHeightRule.Inset(0f, 800f, 800f, 820f), "a bar below the layer takes nothing");
+            Assert.AreEqual(0f, DockHeightRule.Inset(0f, 800f, 800f, 0f), "nor one at or above its top");
+        }
+
+        [Test]
+        public void TheStopsAndTheSavedCm_AreClampedToTheRoom()
+        {
+            float room = 800f - DockHeightRule.Inset(0f, 800f, 800f, 700f);
+            var stops = SheetStopRule.Compute(room, DockHeightRule.ToPt(DockHeightRule.FloorCm), 0.5f, 48f);
+            Assert.AreEqual(room - 48f, stops.Full, 1e-4f, "Full under the room, not the screen's foot");
+            Assert.AreEqual(room * 0.5f, stops.Half, 1e-4f);
+            Assert.AreEqual(room * 0.5f / DockHeightRule.PtPerCm, DockHeightRule.Clamp(40f, room), 1e-4f, "a saved 40 cm rests at half the room");
+            var dock = new TsSheet(true);
+            Assert.AreEqual(0f, dock.Inset, "a dock not laid out has no bar in its layer");
         }
 
         [Test]

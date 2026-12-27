@@ -1,4 +1,5 @@
-// How high the dock stands, in centimetres on the screen and in the sheet's panel units (MD-191, MD-400).
+// How high the dock stands, in centimetres and panel units (MD-191, MD-400).
+// Its room ends at the nav bar's top (U-KIT-DOCK-ROOM).
 using UnityEngine;
 
 namespace TileStories.Services
@@ -15,6 +16,13 @@ namespace TileStories.Services
         {
             float half = Mathf.Max(0f, availablePt) / 2f / PtPerCm;
             return Mathf.Clamp(cm, FloorCm, Mathf.Max(FloorCm, half));
+        }
+
+        public static float Inset(float layerTop, float layerBottom, float localHeight, float barTop)
+        {
+            float world = layerBottom - layerTop;
+            if (float.IsNaN(barTop) || float.IsNaN(world) || world <= 0f || barTop <= layerTop || barTop >= layerBottom) return 0f;
+            return (layerBottom - barTop) * (localHeight / world);
         }
 
         public static float Toggle(float currentCm, float blockCm, float halfCm) => Mathf.Abs(currentCm - blockCm) < 0.1f ? halfCm : blockCm;

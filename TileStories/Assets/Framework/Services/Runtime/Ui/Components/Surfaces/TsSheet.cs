@@ -1,6 +1,6 @@
 ﻿// The Sheet: Peek, Half or Full; the dock: free height, thin head.
 // The dock's head is its Top bar In panel (U-KIT-DOCKHEAD): one held line (DockHead's kind), a page's open panel under line A with the dock
-// raised to show head, panel and the page's room (capped at Full) and back; Seat is the one way a page goes into a dock.
+// raised to show head, panel and the page's room (capped at Full) and back; Seat is the one way a page goes into a dock; its room ends at the live nav bar's top (U-KIT-DOCK-ROOM).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,7 +14,7 @@ namespace TileStories.Services
         public const string Block = "ts-sheet";
         public static readonly string[] Stops = { "peek", "half", "full" };
         public const string DockClass = Block + "--dock", DraggingClass = Block + "--dragging";
-        public const string EdgeClass = Block + "__edge", NoRowClass = Block + "--no-row", GapClass = Block + "__gap";
+        public const string EdgeClass = Block + "__edge", NoRowClass = Block + "--no-row", GapClass = Block + "__gap", OverBarClass = Block + "--over-bar";
 
         private static readonly CustomStyleProperty<float> TopGapProperty = new("--ts-touch-target");
 
@@ -35,6 +35,9 @@ namespace TileStories.Services
         private float _topGap;
         private string _block = "";
         private bool _opening;
+        private float _inset;
+        private TsNavBar _bar;
+        private readonly HashSet<TsNavBar> _watched = new();
 
         public event Action<string> StopChanged;
         public event Action<float> HeightChanged;
@@ -64,7 +67,7 @@ namespace TileStories.Services
             _edge.AddToClassList(EdgeClass);
             _surface.Add(_edge);
             Progress = -1f;
-            Motion = new SheetMotion(_surface, DraggingClass) { FreeHeight = true, Floor = DockHeightRule.ToPt(DockHeightRule.FloorCm), Available = () => layout.height };
+            Motion = new SheetMotion(_surface, DraggingClass) { FreeHeight = true, Floor = DockHeightRule.ToPt(DockHeightRule.FloorCm), Available = () => Room };
             Motion.Drag.TakeFrom(_grab);
             Motion.Drag.TakeFrom(_gap);
             Motion.Drag.TakeFrom(_top, true);
@@ -74,6 +77,7 @@ namespace TileStories.Services
             Motion.Tapped += ToggleHeight;
             Motion.HeightChanged += h => HeightChanged?.Invoke(h);
             RegisterCallback<GeometryChangedEvent>(_ => Measure());
+            RegisterCallback<DetachFromPanelEvent>(_ => Unwatch());
             _surface.RegisterCallback<CustomStyleResolvedEvent>(e => { if (e.customStyle.TryGetValue(TopGapProperty, out float gap)) { _topGap = gap; Measure(); } });
             ShowHead();
         }
@@ -107,6 +111,8 @@ namespace TileStories.Services
         public VisualElement OpenPanel => _top.FiltersShown ? _top.FiltersRow : null;
 
         public TsTopBar Top => _top;
+        public float Room => Mathf.Max(0f, layout.height - _inset);
+        public float Inset => _inset;
         [UxmlAttribute] public string Title { get => _top.TitleText; set => _top.SetTitle(value); }
         [UxmlAttribute] public string Line { get => _top.Subtitle; set => _top.Subtitle = value; }
 
@@ -261,12 +267,66 @@ namespace TileStories.Services
         private void Measure()
         {
             if (!IsDock) return;
-            float available = layout.height;
-            if (float.IsNaN(available) || available <= 0f) return;
+            if (float.IsNaN(layout.height) || layout.height <= 0f) return;
+            FindBar();
+            _inset = _bar == null ? 0f : DockHeightRule.Inset(worldBound.yMin, worldBound.yMax, layout.height, BarTop(_bar));
+            _surface.style.bottom = _inset;
+            _surface.EnableInClassList(OverBarClass, _inset > 0f);
+            float available = Room;
+            if (available <= 0f) return;
             Motion.SetStops(SheetStopRule.Compute(available, Motion.Floor, 0.5f, _topGap));
             if (_opening) { _opening = false; RestAtCm(HeightCm(_block)); }
             else if (!Motion.Drag.IsDragging && (Motion.Stop == SheetStopRule.Stop.Half || Motion.Stop == SheetStopRule.Stop.Full)) Motion.ApplyHeight(Motion.Stops.HeightOf(Motion.Stop));
+            else if (!Motion.Drag.IsDragging && Motion.Stop == SheetStopRule.Stop.Peek && Motion.TargetHeight > Motion.Stops.Half) Motion.ApplyHeight(Motion.Stops.Half);
             Rise();
+        }
+
+        private void FindBar()
+        {
+            TsNavBar found = null;
+            Rect layer = worldBound;
+            panel?.visualTree.Query<TsNavBar>().ForEach(bar =>
+            {
+                if (_watched.Add(bar))
+                {
+                    bar.RegisterCallback<GeometryChangedEvent>(BarMoved);
+                    bar.Disc.RegisterCallback<GeometryChangedEvent>(BarMoved);
+                }
+                if (!bar.Shown.AtBottom || !Seen(bar)) return;
+                Rect at = bar.worldBound;
+                float top = BarTop(bar);
+                if (at.xMax <= layer.xMin || at.xMin >= layer.xMax || top <= layer.yMin || top >= layer.yMax) return;
+                if (found == null || top < BarTop(found)) found = bar;
+            });
+            _bar = found;
+        }
+
+        private void Unwatch()
+        {
+            foreach (var bar in _watched)
+            {
+                bar.UnregisterCallback<GeometryChangedEvent>(BarMoved);
+                bar.Disc.UnregisterCallback<GeometryChangedEvent>(BarMoved);
+            }
+            _watched.Clear();
+            _bar = null;
+        }
+
+        public static float BarTop(TsNavBar bar)
+        {
+            float top = bar.worldBound.yMax - bar.BarHeight;
+            var disc = bar.Disc.worldBound;
+            return bar.Disc.resolvedStyle.display == DisplayStyle.Flex && disc.height > 0f && !float.IsNaN(disc.yMin) ? Mathf.Min(top, disc.yMin) : top;
+        }
+
+        private void BarMoved(GeometryChangedEvent e) => Measure();
+
+        private static bool Seen(VisualElement e)
+        {
+            if (e.layout.height <= 0f || float.IsNaN(e.layout.height)) return false;
+            for (var at = e; at != null; at = at.hierarchy.parent)
+                if (at.resolvedStyle.display == DisplayStyle.None || at.resolvedStyle.visibility == Visibility.Hidden) return false;
+            return true;
         }
 
         private void Rest(SheetStopRule.Stop stop, float height) => Rest(stop, height, true);

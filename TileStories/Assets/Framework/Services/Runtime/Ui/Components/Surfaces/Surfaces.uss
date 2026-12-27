@@ -240,6 +240,7 @@
 
 .ts-sheet--dock { padding-bottom: 0; transition-property: height; }
 .ts-sheet--dock.ts-sheet--dragging { transition-duration: 0s; }
+.ts-sheet--dock.ts-sheet--over-bar { border-bottom-left-radius: var(--ts-radius-xl); border-bottom-right-radius: var(--ts-radius-xl); }
 .ts-sheet--dock > .ts-sheet__grab { align-self: stretch; width: auto; height: var(--ts-dock-grab-zone); justify-content: flex-start; padding-top: var(--ts-space-1); }
 .ts-sheet--dock > .ts-sheet__grab > .ts-grabber__bar { height: var(--ts-dock-grabber-height); }
 .ts-sheet--dock > .ts-sheet__head { flex-shrink: 0; padding: var(--ts-dock-head-gap) 0 var(--ts-space-2) 0; }

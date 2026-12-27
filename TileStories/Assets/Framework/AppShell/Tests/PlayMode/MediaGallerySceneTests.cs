@@ -1,6 +1,6 @@
 ﻿// Media's gallery page on the real LivingRoom painting, by real taps.
 // In the card (U-MD4b, md-01 / md-22): the bar's Media opens it, the Field the panel, a kind or period filters, a tile its item, Back returns with
-// the filter; the kits kinds order; in the dock (U-KIT-DOCKHEAD) line and panel ride its head, ‹ closes the panel first; Explicit prints.
+// the filter; the kits kinds order; in the dock (U-KIT-DOCKHEAD) line and panel ride its head, ‹ closes the panel first, its room ends at the nav bar's top; Explicit prints.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -584,6 +584,45 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator TheDocksRoom_EndsAtTheNavBarsTop_OpenAndLow_AndAtTheScreensFootWithNoBar()
+        {
+            yield return WithTheMockupKinds(6);
+            yield return OpenInDock();
+            var bar = Card.Sheet.Slots.Bar.Drawing;
+            float Top() => TsSheet.BarTop(bar);
+            Mount.Dock.SetStop("full");
+            yield return CardTestInput.Settle(0.6f);
+            yield return Tap(Page.Field);
+            yield return CardTestInput.Settle(0.8f);
+            var view = Page.Scroll.contentViewport.worldBound;
+            Debug.Log("[U-KIT-DOCK-ROOM] open: bar top " + Top() + " body top " + (bar.worldBound.yMax - bar.BarHeight) + " inset " + Mount.Dock.Inset + " room " + Mount.Dock.Room + " " + Measures());
+            Assert.AreEqual(Top(), Mount.Dock.Surface.worldBound.yMax, 1f, "the open dock ends at the nav bar's top");
+            Assert.LessOrEqual(view.yMax, Top() + 0.5f, "the grid's room ends above the nav bar");
+            var last = Page.Grid.Children().Where(r => r.resolvedStyle.display == DisplayStyle.Flex && r.worldBound.yMin < view.yMax).OrderBy(r => r.worldBound.yMax).LastOrDefault();
+            Assert.IsNotNull(last, "a grid row in view");
+            Assert.LessOrEqual(Mathf.Min(last.worldBound.yMax, view.yMax), Top() + 0.5f, "the last row seen is never behind the nav bar");
+            Assert.LessOrEqual(Mount.Dock.Motion.Stops.Full, Mount.Dock.Room + 0.5f, "Full is clamped to the room");
+            AppScreens.Router.Back();
+            yield return CardTestInput.Settle(0.6f);
+            Mount.Dock.BlockKey = Mount.Dock.BlockKey;
+            yield return CardTestInput.Settle(0.6f);
+            Debug.Log("[U-KIT-DOCK-ROOM] low: " + Measures());
+            Assert.AreEqual(Top(), Mount.Dock.Surface.worldBound.yMax, 1f, "low: no empty band under its row, the dock sits on the bar's top");
+            bar.style.display = DisplayStyle.None;
+            try
+            {
+                yield return CardTestInput.Settle(0.6f);
+                Debug.Log("[U-KIT-DOCK-ROOM] no bar: " + Measures());
+                Assert.AreEqual(0f, Mount.Dock.Inset, 0.01f, "no nav bar: the room is the layer's foot");
+                Assert.AreEqual(Mount.Dock.worldBound.yMax, Mount.Dock.Surface.worldBound.yMax, 1f);
+            }
+            finally { bar.style.display = StyleKeyword.Null; }
+            yield return CardTestInput.Settle(0.4f);
+            Assert.AreEqual(Top(), Mount.Dock.Surface.worldBound.yMax, 1f, "the bar back: the room ends at its top again");
+            yield return Tap(Card.Sheet.Flow.Where);
+        }
+
+        [UnityTest]
         public IEnumerator TheDock_ScalesWithItsHeight_ByARealHandleDrag_AndSideways()
         {
             yield return WithTheMockupKinds(6);
@@ -737,16 +776,17 @@ namespace TileStories.Tests
                 yield return OpenInDock();
                 Mount.Dock.Motion.ApplyHeight(Mount.Dock.Motion.Stops.Half);
                 yield return CardTestInput.Settle(0.6f);
-                Debug.Log("[U-KIT-DOCKHEAD] closed " + look + ": " + Measures());
+                Debug.Log("[U-KIT-DOCK-ROOM] closed " + look + ": " + Measures());
                 yield return Print("closed_" + look, DockFolder);
                 yield return Tap(Page.Field);
                 yield return CardTestInput.Settle(0.8f);
-                Debug.Log("[U-KIT-DOCKHEAD] open " + look + ": " + Measures());
+                Debug.Log("[U-KIT-DOCK-ROOM] open " + look + ": " + Measures());
                 yield return Print("open_" + look, DockFolder);
                 AppScreens.Router.Back();
                 yield return CardTestInput.Settle(0.6f);
-                yield return HoldAt(260f);
-                Debug.Log("[U-KIT-DOCKHEAD] low " + look + ": " + Measures());
+                yield return HandleTo(260f);
+                yield return Lift();
+                Debug.Log("[U-KIT-DOCK-ROOM] low " + look + ": " + Measures());
                 yield return Print("low_" + look, DockFolder);
             }
             using (new CardTestInput.FixedGameViewSize(844, 390))
@@ -754,13 +794,13 @@ namespace TileStories.Tests
                 yield return CardTestInput.Settle(0.8f);
                 Mount.Dock.Motion.ApplyHeight(Mount.Dock.Motion.Stops.Half);
                 yield return CardTestInput.Settle(0.6f);
-                Debug.Log("[U-KIT-DOCKHEAD] landscape " + look + ": " + Measures());
+                Debug.Log("[U-KIT-DOCK-ROOM] landscape " + look + ": " + Measures());
                 yield return Print("landscape_" + look, DockFolder);
             }
             yield return Tap(Card.Sheet.Flow.Where);
         }
 
-        private const string DockFolder = "rounds/U-KIT-DOCKHEAD/prints";
+        private const string DockFolder = "rounds/U-KIT-DOCK-ROOM/prints";
 
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_TopBar([Values("pl", "pd", "yl", "yd")] string look)
