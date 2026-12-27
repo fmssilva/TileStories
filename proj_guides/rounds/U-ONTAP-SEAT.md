@@ -2,7 +2,7 @@
 Size: S
 Stage: build
 Base: 62263afb0
-Paths: TileStories/Assets/Framework/Wall/Runtime/OnTap/*; TileStories/Assets/Framework/Wall/Runtime/Panel/World/WorldPanel.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Balloon/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/AppShell/Tests/PlayMode/CardFlowSceneTests.cs; TileStories/Assets/Framework/TestKit/*; TestEvidence/rounds/U-ONTAP-SEAT/*; TestEvidence/rounds/U-HEALTH/exceptions.md; proj_guides/BOARD.md
+Paths: TileStories/Assets/Framework/Wall/Runtime/Panel/World/WallPanelView.cs; TileStories/Assets/Framework/Wall/Runtime/Panel/World/AzuWorldView.cs; TileStories/Assets/Framework/Wall/Runtime/OnTap/*; TileStories/Assets/Framework/Wall/Runtime/Panel/World/WorldPanel.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Balloon/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/AppShell/Tests/PlayMode/CardFlowSceneTests.cs; TileStories/Assets/Framework/TestKit/*; TestEvidence/rounds/U-ONTAP-SEAT/*; TestEvidence/rounds/U-HEALTH/exceptions.md; proj_guides/BOARD.md
 Model: Opus, medium
 
 Goal: The first tap on an On tap panel's key (for example About) always lands, in every look. In Playful light the panel currently moves from world space to screen space just as the first touch lands. The key's bound changes from world units (0.93 wide) to screen pixels (56 px), the touch raycast finds nothing, and the tap is lost. The fix: the panel never changes seat under a live pointer, or picking keeps working through the change. The fix goes in the seat's owner, not in a page.
