@@ -144,7 +144,7 @@ namespace TileStories.Tests
             var openStops = Sheet.Stops;
             Assert.IsFalse(headerView.BarTitleShown, "precondition: at the top of Full the hero carries the title");
             Assert.IsTrue(CardTestInput.IsShown(headerView.HeroTitle, stack.Scroll.contentViewport), "the hero's title is in view");
-            var title = headerView.Root.Q<Label>("card-header-title");
+            var title = Sheet.Head.Title;
             Assert.AreEqual(WhiteSpace.NoWrap, title.resolvedStyle.whiteSpace, "the bar's title is one line: a long title is cut, never wrapped");
             yield return UntilFaded(title, 0f);
             Assert.Less(title.resolvedStyle.opacity, OpacityTolerance, "the bar's title is not shown");

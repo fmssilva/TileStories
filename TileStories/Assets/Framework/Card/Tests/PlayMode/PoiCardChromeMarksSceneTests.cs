@@ -1,6 +1,6 @@
 // Phase B of the card's chrome on the real LivingRoomScene.
 // The X and the settings marks read at 7:1 against what they are drawn over, on the real Game view's render, over every hero
-// picture and past the hero (the top band under the row); each stop's render is the evidence (TestEvidence/Premium/P1, P2).
+// picture; each stop's render is the evidence (TestEvidence/Premium/P1).
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -102,109 +102,6 @@ namespace TileStories.Tests
             System.IO.File.AppendAllText(TestEvidence.PathFor(Domain, "marks_ratios.txt"), string.Join("\n", report) + "\n");
             Debug.Log("[Card] Chrome marks " + poi + " " + mode + ": worst " + worstOfAll.ToString("0.00") + ":1 (" + worstWhat + ")");
             Assert.GreaterOrEqual(worstOfAll, Aaa, "the X and settings keep 7:1 against what they are drawn over -- worst: " + worstWhat + "\n" + string.Join("\n", report));
-        }
-
-        [UnityTest]
-        public IEnumerator AfterTheHero_TheChromeRowSitsOnItsTopBand_NoTextThroughIt_TheTitleBare_At7To1(
-            [Values("painting", "lamp")] string poi, [Values("light", "dark")] string mode,
-            [Values(CardOptions.TopBandFade, CardOptions.TopBandGlass)] string topBand)
-        {
-            const string P2 = "Premium/P2";
-            ThemeController.SetMode(mode);
-            CardHost.Of(Session).CardSettings.container.reduce_motion = true;
-            var copy = ConfigCopy();
-            copy.card_settings.container.reduce_motion = true;
-            copy.card_settings.container.top_band = topBand;
-            CardHost.Of(Session).ApplyCardSettings(copy);
-            yield return CardTestInput.Settle(0.3f);
-            ThemeController.SetMode(mode);
-            yield return null;
-            Assert.AreEqual(mode, ThemeController.CurrentMode, "precondition: the card shows " + mode);
-            bool fade = topBand == CardOptions.TopBandFade;
-            CardTestInput.HoldTheWallStill(Sheet);
-            SelectionEventBus.Select(poi);
-            yield return CardTestInput.Settle();
-            Sheet.SetStop(SheetStopRule.Stop.Full);
-            yield return CardTestInput.Settle();
-            var band = Sheet.TopBand;
-            Assert.IsTrue(Sheet.Root.ClassListContains(BlockStackView.BarsOnHeroClass), "precondition: at the top of Full the chrome is on the hero");
-            Assert.Less(band.resolvedStyle.opacity, 0.01f, "over the hero the band is gone (the picture shows to the top)");
-            Assert.AreEqual(!fade, band.Surface == TsPanelBar.Glass, "the band the wall's Top Band picks");
-
-            var scroll = Sheet.Stack.Scroll;
-            float range = scroll.contentContainer.layout.height - scroll.contentViewport.layout.height;
-            Assert.Greater(range, Header.HeroBottom() + 200f, "precondition: " + poi + "'s card scrolls its hero away");
-            scroll.scrollOffset = new Vector2(0f, Header.HeroBottom() + 200f);
-            yield return CardTestInput.Settle();
-            yield return CardTestInput.UntilStill(Sheet);
-            CardTestInput.HoldSectionsStill(Sheet);
-            Assert.IsFalse(Sheet.Root.ClassListContains(BlockStackView.BarsOnHeroClass), "precondition: past the hero");
-
-            var row = band.worldBound;
-            Assert.AreEqual(Sheet.Root.worldBound.yMin, row.yMin, OnePixel, "from the sheet's top");
-            Assert.AreEqual(Sheet.Root.worldBound.width, row.width, OnePixel, "edge to edge");
-            Assert.GreaterOrEqual(row.yMax, Sheet.CloseButton.worldBound.yMax - OnePixel, "below the X's touch target");
-            Assert.GreaterOrEqual(row.yMax, Sheet.Stack.HeaderSlot.worldBound.yMax - OnePixel, "below the title's row");
-            Assert.Greater(band.resolvedStyle.opacity, 0.99f, "past the hero the band shows");
-            Assert.IsTrue(CardTokenColours.TryResolve(band, "--ts-ink", out Color ink), "precondition: the theme's ink");
-            Assert.IsTrue(CardTokenColours.TryResolve(band, "--ts-surface", out Color surface), "precondition: the theme's surface");
-            float through;
-            if (fade)
-            {
-                Assert.AreEqual(0f, band.resolvedStyle.borderBottomWidth, 0.001f, "Fade: no hairline, no edge");
-                var stops = Sheet.TopBand.Fade.Stops;
-                Assert.Greater(stops.Count, 1, "precondition: Fade draws the Page surface");
-                Assert.IsTrue(CardTokenColours.TryResolve(band, PoiCardSheetView.CardColourToken, out Color card), "precondition: the card's colour");
-                float barUnder = CardTestInput.TokenPx("--ts-topbar-under");
-                float rowFoot = Mathf.Max(Sheet.CloseButton.worldBound.yMax, Sheet.Stack.HeaderSlot.worldBound.yMax) - row.yMin;
-                float strip = TopBarRule.SolidTo(Sheet.ButtonsFoot(), barUnder);
-                Assert.GreaterOrEqual(strip, rowFoot + barUnder - OnePixel, "the band reaches --ts-topbar-under under the row");
-                Assert.AreEqual(0.9f, LookKit.FadeRule.ColourAt(stops, 0f).a, 0.01f, "U-KIT-TOPBAR-C: the one gradient, 90 % at the top");
-                Assert.Less(LookKit.FadeRule.ColourAt(stops, strip, below: false).a, 0.02f, "...to nothing at the band's foot");
-                Assert.AreEqual(strip, band.Q(className: TsPanelBar.Block + "__fade").layout.height, OnePixel, "the surface as tall as the band");
-                var tint = LookKit.FadeRule.ColourAt(stops, rowFoot * 0.5f);
-                Assert.AreEqual(card.r, tint.r, 0.01f, "the card's own colour");
-                var t = tint.linear;
-                Color Over(Color under) => Color.Lerp(under.linear, new Color(t.r, t.g, t.b, 1f), tint.a).gamma;
-                through = CardTestInput.Contrast(Over(ink), Over(surface));
-            }
-            else
-            {
-                Assert.Greater(band.resolvedStyle.borderBottomWidth, 0f, "Glass: a hairline at its foot");
-                through = CardTestInput.Contrast(CardTestInput.GroundOver(band, ink, Sheet.Root), CardTestInput.GroundOver(band, surface, Sheet.Root));
-            }
-            if (!fade) Assert.Less(through, 1.25f, "block text under the band: " + through.ToString("0.00") + ":1 against its own page, seen through the band");
-            Assert.Less(Sheet.Handle.resolvedStyle.backgroundColor.a, 0.01f, "the grab row adds no second glass");
-            Assert.Less(Sheet.Stack.HeaderSlot.Q(className: "poi-card__header")?.resolvedStyle.backgroundColor.a ?? 0f, 0.01f, "nor the bar row");
-
-            var title = Header.Root.Q<Label>(className: "card-header__title");
-            Assert.IsNotNull(title, "precondition: the bar's title");
-            Assert.IsTrue(Header.BarTitleShown, "precondition: past the hero the bar shows the title");
-            Assert.AreEqual(0f, title.resolvedStyle.borderTopWidth + title.resolvedStyle.borderBottomWidth + title.resolvedStyle.borderLeftWidth
-                + title.resolvedStyle.borderRightWidth, 0.001f, "no outline round the title");
-            Assert.Less(title.resolvedStyle.backgroundColor.a, 0.01f, "no pill behind it");
-
-            var titleColour = title.resolvedStyle.color;
-            Texture2D drawn = null, under = null;
-            try
-            {
-                yield return ThemePixelSet.GrabStill($"band_{poi}_{mode}", null, r => drawn = r);
-                title.style.color = Color.clear;
-                yield return null;
-                yield return ThemePixelSet.GrabStill($"band_under_{poi}_{mode}", null, r => under = r);
-                var (ratio, worst, inked) = ThemePixelSet.RingContrast(drawn, under, ThemePixelSet.ScreenRectOf(title, drawn), titleColour);
-                Assert.Greater(inked, 0, "precondition: the title draws pixels");
-                System.IO.File.WriteAllBytes(TestEvidence.PathFor(P2, $"{poi}_{mode}_{topBand}_AfterTheHero.png"), drawn.EncodeToPNG());
-                System.IO.File.AppendAllText(TestEvidence.PathFor(P2, "band_ratios.txt"),
-                    $"{poi} {mode} {topBand}: title {ratio:0.00}:1 (worst {(Color32)worst}), text through the band {through:0.00}:1\n");
-                Assert.GreaterOrEqual(ratio, Aaa, "the title keeps 7:1 on the band: " + ratio.ToString("0.00") + ":1 (worst pixel " + (Color32)worst + ")");
-            }
-            finally
-            {
-                title.style.color = StyleKeyword.Null;
-                if (drawn != null) Object.Destroy(drawn);
-                if (under != null) Object.Destroy(under);
-            }
         }
     }
 }

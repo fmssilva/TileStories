@@ -1,3 +1,6 @@
+// The app's two faces end to end on the wall scene.
+// Theme type roles -> generated stylesheet -> the face each text is drawn with: body for every text, display for the display selectors;
+// bold body draws the Bold cut, a bold display title (the hero's) its own SemiBold cut, never a synthesized bold.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,22 +15,14 @@ using FontAsset = UnityEngine.TextCore.Text.FontAsset;
 
 namespace TileStories.Tests
 {
-    // The app's two faces end to end on the REAL wall scene (_3.3 P4.3, R12.3): the theme asset's type roles -> the generated stylesheet ->
-    // every screen's marked root -> the face each text is DRAWN with. Body (Atkinson Hyperlegible Next) for every text of every panel,
-    // display (Fraunces SemiBold) for exactly the theme's display selectors; and the weights through the UI assets' weight tables: a bold
-    // body text draws the Bold cut, a bold display title draws its own SemiBold cut -- never a synthesized bold, which TextCore draws (wider,
-    // smeared) when a weight table has no face for the weight asked.
     [Category("Services")]
     public class ThemeTypeTests : SearchSceneFixture
     {
-        // - a sample with wide and narrow letters and the Portuguese marks: two faces (or a real and a fake bold) never measure alike on it
         private const string Sample = "Castelo de São Jorge, Paço da Ribeira";
-        // - one panel pixel: two measures of the SAME face differ by less (layout rounding), two different faces by tens of pixels
         private const float SameFace = 1f;
 
         private static ThemeType Type => ThemeController.Load(ThemeController.DefaultThemeKey).Type;
         private static FontAsset Ui(string key) => Type.fontLibrary.GetUiFont(key);
-        // The theme's halo twins of its two faces (ThemeUssGenerator writes them on the themed root)
         private static readonly CustomStyleProperty<FontAsset> BodyHalo = new("--ts-font-body-halo");
         private static readonly CustomStyleProperty<FontAsset> DisplayHalo = new("--ts-font-display-halo");
 
@@ -44,7 +39,6 @@ namespace TileStories.Tests
             var wrong = new List<string>();
             var documents = Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None);
             Assert.GreaterOrEqual(documents.Length, 3, "precondition: the wall scene's screens (card, search, zoom)");
-            // - a display role reaches its own text and the texts inside it (the font is inherited)
             bool IsDisplay(VisualElement text)
             {
                 for (var e = text; e != null; e = e.parent) if (displayClasses.Any(e.ClassListContains)) return true;
@@ -53,7 +47,6 @@ namespace TileStories.Tests
             int haloCopies = 0;
             foreach (var document in documents)
             {
-                // - the theme's halo twins, read where the theme declares its faces (the themed root, .ts-app), as the hero reads them
                 var app = document.rootVisualElement.ClassListContains("ts-app") ? document.rootVisualElement : document.rootVisualElement.Q(className: "ts-app");
                 FontAsset bodyHalo = null, displayHalo = null;
                 app?.customStyle.TryGetValue(BodyHalo, out bodyHalo);
@@ -66,9 +59,6 @@ namespace TileStories.Tests
                     FontAsset expected;
                     if (text.ClassListContains(HeroWordsOnPicture.HaloClass))
                     {
-                        // - a halo copy of the hero's words (HeroWordsOnPicture's back label) draws the halo TWIN of the face of the word it
-                        //   lies under -- the wide SDF its glow needs lives only there; its word: the nearest shown label with its text that is
-                        //   not a copy
                         TextElement front = null;
                         for (var e = text.parent; e != null && front == null; e = e.parent)
                             front = e.Query<TextElement>().Where(t => t.text == text.text && !t.ClassListContains(HeroWordsOnPicture.HaloClass)
@@ -96,8 +86,6 @@ namespace TileStories.Tests
             Assert.IsEmpty(wrong, wrong.Count + " text(s) drawn in another face: " + string.Join("; ", wrong.Take(10)));
         }
 
-        // `-unity-font-style: bold` on body text draws the Atkinson Bold CUT (the weight table's 700): a bold label measures exactly like a
-        // label given the Bold asset itself, and unlike the Regular; rich text font-weight=500 draws the Medium cut the same way
         [UnityTest]
         public IEnumerator BoldAndMediumBodyText_DrawTheirOwnCuts_NotASynthesizedBold()
         {
@@ -126,14 +114,11 @@ namespace TileStories.Tests
             finally { foreach (var probe in new[] { regular, bold, boldCut, medium, mediumCut }) probe.RemoveFromHierarchy(); }
         }
 
-        // The card's title is a display role AND bold (About.uss): it must draw the Fraunces SemiBold cut as it is -- it measures exactly like
-        // the same words given the display face at normal weight. Without the display asset's weight 700 entry TextCore would fake a bold on
-        // top of the SemiBold (wider)
         [UnityTest]
         public IEnumerator TheBoldCardTitle_DrawsTheDisplayCutItself_NoSynthesizedBold()
         {
             yield return OpenFull("lamp");
-            var title = Card.Sheet.Root.Q<Label>(className: "card-header__title");
+            var title = Card.Sheet.Stack.HeaderView.HeroTitle;
             Assert.IsNotNull(title, "precondition: the card has its title");
             Assert.AreEqual(FontStyle.Bold, title.resolvedStyle.unityFontStyleAndWeight, "precondition: the title is styled bold (About.uss)");
             Assert.AreEqual(Ui(Type.displayFont), title.resolvedStyle.unityFontDefinition.fontAsset, "precondition: the title speaks in the display face");
@@ -152,7 +137,6 @@ namespace TileStories.Tests
             finally { plain.RemoveFromHierarchy(); }
         }
 
-        // An unwrapped label of `text` at the body size under `root` (it inherits the root's face), kept out of the layout's way
         private static Label Probe(VisualElement root, string text)
         {
             var label = new Label(text) { enableRichText = true, pickingMode = PickingMode.Ignore };

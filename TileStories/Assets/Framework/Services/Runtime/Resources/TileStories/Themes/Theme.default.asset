@@ -22958,7 +22958,6 @@ MonoBehaviour:
     bodyMediumFont: atkinson_next_medium
     bodyBoldFont: atkinson_next_bold
     displaySelectors:
-    - .card-header__title
     - .card-hero__title
     - .card-facts__value
     - .card-fun__paragraph
@@ -22968,7 +22967,6 @@ MonoBehaviour:
     - .card-rich__heading
     - .card-story__title
     - .card-text__dropcap
-    - .nav-menu__title
     - .nav-grid__open-title
     - .nav-rails__title-words
     - .card-section-opener__name

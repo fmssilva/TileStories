@@ -5780,7 +5780,6 @@
     --ts-entry-figure: 252px;
 }
 
-.ts-app.ts-theme-default .card-header__title,
 .ts-app.ts-theme-default .card-hero__title,
 .ts-app.ts-theme-default .card-facts__value,
 .ts-app.ts-theme-default .card-fun__paragraph,
@@ -5790,7 +5789,6 @@
 .ts-app.ts-theme-default .card-rich__heading,
 .ts-app.ts-theme-default .card-story__title,
 .ts-app.ts-theme-default .card-text__dropcap,
-.ts-app.ts-theme-default .nav-menu__title,
 .ts-app.ts-theme-default .nav-grid__open-title,
 .ts-app.ts-theme-default .nav-rails__title-words,
 .ts-app.ts-theme-default .card-section-opener__name,

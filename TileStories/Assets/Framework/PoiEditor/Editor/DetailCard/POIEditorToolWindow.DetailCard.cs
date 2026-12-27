@@ -1,11 +1,6 @@
-// POIEditorToolWindow.DetailCard.cs
-//
-// Partial: the third tab, "Detail Card" (_3.1_POI_Card_Blocks.md section 8.1). One section per card domain, like
-// Global Scene holds one per marker domain: Card Container (card_settings: the sheet, languages, media folder)
-// and Block Library (card_settings.kinds: every registered block kind, wall-wide) here; Navigation, Card Texts,
-// Glossary and Default Media in their own partials (CardNavigation.cs, CardTexts.cs, CardGlossary.cs,
-// CardDefaultMedia.cs). Style & Contrast (_3.3) joins later. Texts live in DetailCardHelp.cs; each POI's own blocks are Specific Marker >
-// Card Content (CardContent.cs).
+// Partial: the Detail Card tab's Card Container and Block Library sections.
+// One section per card domain (_3.1 section 8.1); Navigation, Card Texts, Glossary and Default Media are their own partials;
+// texts live in DetailCardHelp.cs; each POI's own blocks are Specific Marker > Card Content (CardContent.cs).
 
 using TileStories.AppShell;
 using System.Collections.Generic;
@@ -25,18 +20,12 @@ namespace TileStories.Editor
         private const float BlockLibraryFamilyColumnWidth = 80f;
         private const float BlockLibraryEnabledColumnWidth = 60f;
         private const float BlockLibraryVariantColumnWidth = 130f;
-        // A field-default row under its kind: indented in the Kind column, named "Default <field>"
         private const float BlockLibraryFieldDefaultIndent = 12f;
         private const string BlockLibraryFieldDefaultPrefix = "Default ";
-        // GUILayout's gap between the Details button and the (i) of a kind's row (the collapsed margin of two buttons), which a
-        // field-default row, with no Details button, reproduces as plain space
         private const float BlockLibraryDetailsToHelpGap = 4f;
-        // The margins the Family label and the Enabled toggle add to a kind's row, which a field-default row (plain space where those
-        // controls stand) reproduces so its popup starts under the Default Variant popups (measured on a 620 pt capture: 6 pt short)
         private const float BlockLibrarySkippedControlMargins = 6f;
 
         private static GUIStyle _blockLibraryFamilyStyle;
-        // The family word: mini type, vertically centred so it shares the kind name's line
         private static GUIStyle BlockLibraryFamilyStyle =>
             _blockLibraryFamilyStyle ??= new GUIStyle(EditorStyles.miniLabel) { alignment = TextAnchor.MiddleLeft, fixedHeight = 0f };
 
@@ -45,21 +34,16 @@ namespace TileStories.Editor
         private readonly TestGuideState _cardGlossaryTest = new TestGuideState();
         private readonly TestGuideState _cardDefaultMediaTest = new TestGuideState();
 
-        // The card's parts (EditorIndex.json), each today's section as it is, collapsed; the outline places them in tabs 4, 5 and 8.
-        // Every card drawer works on card_settings, made here when an old config lacks it.
         private CardSettings CardSettingsForDrawing() => _config.card_settings ??= new CardSettings();
 
-        // 4.1 Card: the card container
         [EditorPart("s1")]
         private void DrawCardContainerPart()
         {
             CardSettingsForDrawing();
             _showCardContainer = DrawFramedFoldout(ref _showCardContainer, DrawCardContainerSection, "Card Container", CardContainerSectionColor);
-            // - the Mini player's rows bound in the index (the guide's: its controls while it talks, its button with no tour; DC-45)
             _showCardMini = DrawFramedFoldout(ref _showCardMini, () => DrawBoundRows("s1"), "Mini Player", CardContainerSectionColor);
         }
 
-        // 4.2 Sections
         [EditorPart("s2")]
         private void DrawCardSectionsPart()
         {
@@ -67,28 +51,23 @@ namespace TileStories.Editor
             _showCardSections = DrawFramedFoldout(ref _showCardSections, DrawCardSectionsSection, "Sections", CardSectionsSectionColor);
         }
 
-        // 4.3 Blocks: the Block Library, with the block templates (4.5) inside it as they are today
         [EditorPart("s3", Covers = new[] { "tpl:blocks" })]
         private void DrawBlockLibraryPart()
         {
             CardSettingsForDrawing();
             _showCardBlockLibrary = DrawFramedFoldout(ref _showCardBlockLibrary, DrawBlockLibrarySection, "Block Library", BlockLibrarySectionColor);
-            // - the dock's heights by family (U-MD3a): the part's rows that have a drawer of their own
             _showCardDockHeights = DrawFramedFoldout(ref _showCardDockHeights, () => DrawDrawerRows("s3"), "Dock Height By Family (cm)", BlockLibrarySectionColor);
         }
 
-        // 4.6 Card controls: the navigation, the floating Guide button and the shared card components
         [EditorPart("s5")]
         private void DrawCardControlsPart()
         {
             CardSettingsForDrawing();
             _showCardNavigation = DrawFramedFoldout(ref _showCardNavigation, DrawCardNavigationSection, "Navigation", CardNavigationSectionColor);
-            // - the floating Guide button (DC-44, DC-50): its rows bound in the index
             _showCardGuideButton = DrawFramedFoldout(ref _showCardGuideButton, () => DrawBoundRows("s5"), "The Guide Button", CardNavigationSectionColor);
             _showCardComponents = DrawFramedFoldout(ref _showCardComponents, DrawCardComponentsSection, "Card Components", CardComponentsSectionColor);
         }
 
-        // 5.3 Framework stock: the card's default media
         [EditorPart("lib:stock")]
         private void DrawCardDefaultMediaPart()
         {
@@ -96,7 +75,6 @@ namespace TileStories.Editor
             _showCardDefaultMedia = DrawFramedFoldout(ref _showCardDefaultMedia, DrawCardDefaultMediaSection, "Default Media", CardDefaultMediaSectionColor);
         }
 
-        // 8.2 Terms: the glossary
         [EditorPart("w2")]
         private void DrawCardGlossaryPart()
         {
@@ -104,7 +82,6 @@ namespace TileStories.Editor
             _showCardGlossary = DrawFramedFoldout(ref _showCardGlossary, DrawCardGlossarySection, "Glossary", CardGlossarySectionColor);
         }
 
-        // 8.3 Texts check: the interface's words per language, and each word with no text (read-only)
         [EditorPart("w3")]
         private void DrawCardTextsPart()
         {
@@ -112,7 +89,6 @@ namespace TileStories.Editor
             _showCardTexts = DrawFramedFoldout(ref _showCardTexts, DrawCardTextsSection, "Texts check", CardTextsSectionColor);
         }
 
-        // A hand-drawn part's rows that the index binds by `field` (EditorRowDispatch draws each: its control, (i), Undo, save)
         private void DrawBoundRows(string partId)
         {
             var index = EditorIndex.Shared;
@@ -121,7 +97,6 @@ namespace TileStories.Editor
                     if (!string.IsNullOrEmpty(row.Field)) EditorRowDispatch.DrawOne(new EditorPartContext(partId, HostOfParts), index, node, row);
         }
 
-        // A hand-drawn part's rows that an [EditorRow] drawer draws (EditorRowDispatch: its control, (i), Undo, save)
         private void DrawDrawerRows(string partId)
         {
             var index = EditorIndex.Shared;
@@ -130,13 +105,11 @@ namespace TileStories.Editor
                     if (EditorRowRegistry.Drawers.ContainsKey(row.Id)) EditorRowDispatch.DrawOne(new EditorPartContext(partId, HostOfParts), index, node, row);
         }
 
-        // card_settings: whether the card opens, where, how it closes, which languages and where its media lives
         private void DrawCardContainerSection()
         {
             var s = _config.card_settings;
             s.enabled = DrawToggleField("Enable Detail Card", s.enabled, CardEnabledHelp);
 
-            // off hides the settings (their values are kept); the Test stays, like every domain's
             if (s.enabled)
             {
                 var c = s.container ??= new CardContainerSettings();
@@ -146,7 +119,6 @@ namespace TileStories.Editor
                 c.half_max_ratio = DrawSliderField("Half Height Max", c.half_max_ratio, CardContainerSettings.HalfMaxRatioMin,
                     CardContainerSettings.HalfMaxRatioMax, CardHalfHeightHelp);
                 c.full_height = DrawPopupField("Full Height", c.full_height, CardOptions.FullHeights, CardOptions.FullHeightLabels, CardFullHeightHelp);
-                c.top_band = DrawPopupField("Top Band", c.top_band, CardOptions.TopBands, CardOptions.TopBandLabels, CardTopBandHelp);
                 c.blocks = DrawPopupField("Blocks", c.blocks, CardOptions.Blocks, CardOptions.BlockLabels, CardBlocksHelp);
                 c.dismiss_on_tap_outside = DrawToggleField("Tap Outside Closes", c.dismiss_on_tap_outside, CardTapOutsideHelp);
                 c.keep_audio_on_close = DrawToggleField("Keep Audio Playing", c.keep_audio_on_close, CardKeepAudioHelp);
@@ -154,8 +126,6 @@ namespace TileStories.Editor
                 c.audio_android_output_poll = DrawToggleField("Android Earbud Check", c.audio_android_output_poll, CardAudioAndroidPollHelp);
                 c.reduce_motion = DrawToggleField("Reduce Motion", c.reduce_motion, CardReduceMotionHelp);
                 c.peek_next_card = DrawToggleField("Peek Next Card", c.peek_next_card, CardPeekNextHelp);
-                // - Placed Model Control is the AR placement's chip above the card, not navigation (_3.2 audit section 4): its row lives here,
-                //   its JSON key stays under card_settings.navigation so no config changes
                 var placement = s.navigation ??= new CardNavigationSettings();
                 placement.placed_model_control = DrawPopupField("Placed Model Control", placement.placed_model_control, CardOptions.PlacedModelControls,
                     CardOptions.PlacedModelControlLabels, CardPlacedModelControlHelp);
@@ -164,7 +134,6 @@ namespace TileStories.Editor
             DrawDomainTestSubSection(_cardContainerTest, CardSceneTestGuide, CardPlaymodeTestGuide, CardDeviceTestGuide, DrawCardTestRows);
         }
 
-        // The Test foldout's own rows: forget the saved answers, then the developer-only demo card and the gallery
         private void DrawCardTestRows()
         {
             DrawCardStateResetRow();
@@ -172,8 +141,6 @@ namespace TileStories.Editor
             DrawCardDemoRows();
         }
 
-        // Developer-only: Show demo card (+ which point, which stop) opens one card by itself in Play Mode, and Open Gallery loads the card's
-        // isolated test scene. Off by default; ignored by release builds (CardDemoRule); registered in DevFeatureBuildGuard.
         private void DrawCardDemoRows()
         {
             var demo = _config.card_settings.demo_card ??= new CardDemoSettings();
@@ -201,7 +168,6 @@ namespace TileStories.Editor
 
         internal void SetCardDemoStop(string stop) => _config.card_settings.demo_card.stop = stop;
 
-        // The Test row that forgets the last visitor on this computer: the app's New visitor
         private void DrawCardStateResetRow()
         {
             DrawEditorRow(out float rowWidth, out _, IndentLevel1);
@@ -212,8 +178,6 @@ namespace TileStories.Editor
             EditorRowEnd();
         }
 
-        // Forget the last visitor on this computer, as the app's New visitor does (AppStudy.NewVisitor: every slice New visitor clears
-        // is emptied in the visitor's store, the kept ones stay) and say which slices went and which stayed. Never touches the config.
         internal IReadOnlyList<string> ForgetVisitor()
         {
             var kept = AppSaveSlices.Build().Forget().Keep;
@@ -222,15 +186,12 @@ namespace TileStories.Editor
             return cleared;
         }
 
-        // The forget notice's words: the slices cleared and the slices kept, by name
         internal static string ForgetVisitorMessage(IReadOnlyList<string> cleared, IReadOnlyList<string> kept)
         {
             return "Cleared on this computer, for every wall: " + string.Join(", ", cleared) + ". Kept: " + string.Join(", ", kept) +
                    ". The consent is asked again, with a new anonymous id. The wall's data is untouched.";
         }
 
-        // Languages: one comma-separated list of the codes of 8.1's record (the first is the fallback); written only when the text
-        // changes (8.1 from rows replaces it, M2a3 part 4)
         private void DrawCardLanguagesRow(WallConfigData wall)
         {
             var current = WallLanguageRule.Codes(wall.langs);
@@ -245,8 +206,6 @@ namespace TileStories.Editor
                 EditorGUILayout.HelpBox(CardNoLanguageNote, MessageType.Warning);
         }
 
-        // The comma row's codes into the record: a kept code keeps its language (name, locale), a new one is named in its own words
-        // (LanguageNames), the order is the row's
         internal static void SetCardLanguageCodes(WallConfigData wall, IReadOnlyList<string> codes)
         {
             var langs = wall.langs ??= new WallLanguages();
@@ -255,8 +214,6 @@ namespace TileStories.Editor
                 .Select(c => kept.FirstOrDefault(l => l != null && l.code == c) ?? new WallLanguage { code = c, name = LanguageNames.Of(c) }).ToList();
         }
 
-        // card_settings.kinds: one row per registered kind (framework and app kinds alike). Drawing never writes:
-        // a kind without a row shows the defaults, and its row is created by the first real edit.
         private void DrawBlockLibrarySection()
         {
             var s = _config.card_settings;
@@ -272,7 +229,6 @@ namespace TileStories.Editor
                 GUILayout.Space(AddButtonRowRightMargin);
             }
 
-            // - by family, so an app's kind sits with its family (Ordered), not after every built-in one
             var kinds = BlockRegistry.Shared.Ordered;
             for (int i = 0; i < kinds.Count; i++)
             {
@@ -280,12 +236,10 @@ namespace TileStories.Editor
                 using (new TableRowScope())
                 {
                     GUILayout.Label(kind.DisplayName, GUILayout.Width(BlockLibraryKindColumnWidth));
-                    // - the mini style is shorter than the row and top-aligned: centred at the row's height it sits on the kind's line
                     GUILayout.Label(kind.Family, BlockLibraryFamilyStyle, GUILayout.Width(BlockLibraryFamilyColumnWidth), GUILayout.Height(EditorGUIUtility.singleLineHeight));
                     GUILayout.Space(TableGapBetweenGroups);
 
                     bool enabled = BlockLibraryRule.IsEnabled(s, kind.Key);
-                    // - the header is the card's identity: always on, so its switch is shown but locked
                     using (new EditorGUI.DisabledScope(kind.Key == BuiltInBlocks.HeaderKind))
                     {
                         bool toggled = EditorGUILayout.Toggle(enabled, GUILayout.Width(BlockLibraryEnabledColumnWidth));
@@ -308,31 +262,24 @@ namespace TileStories.Editor
                 DrawBlockLibraryFieldDefaults(kind, i);
             }
 
-            // - the wall's block templates (_3.3 R14.5): ready-made compositions a point's block is made from
             DrawBlockTemplatesTable();
 
             DrawDomainTestSubSection(_blockLibraryTest, BlockLibrarySceneTestGuide, BlockLibraryPlaymodeTestGuide, BlockLibraryDeviceTestGuide);
         }
 
-        // Under a kind's row, one row per field whose wall-wide default the Library sets (LibraryDefault, e.g. a model's Fit): its
-        // label across the Kind and Family columns, its options in the Default Variant column, its (i) in the (i) column. Drawing never writes: the
-        // row and its entry are made by the first real pick (SetBlockLibraryFieldDefault).
         private void DrawBlockLibraryFieldDefaults(BlockKindDefinition kind, int kindIndex)
         {
             foreach (var field in kind.Fields)
             {
                 if (!field.LibraryDefault) continue;
-                // - a default no block of the kind can use (the header's Fit while no header is drawn as a model) is not drawn; it is kept
                 if (!FieldVisibilityRule.IsShownInLibrary(field, kind, _config.card_settings, _config.pois)) continue;
                 using (new TableRowScope())
                 {
                     GUILayout.Space(BlockLibraryFieldDefaultIndent);
-                    // - the label spans the Kind AND Family columns (a default row has no family of its own): "Default Scale Mode" fits
                     GUILayout.Label(BlockLibraryFieldDefaultPrefix + field.Label, GUILayout.Width(BlockLibraryKindColumnWidth + BlockLibraryFamilyColumnWidth - BlockLibraryFieldDefaultIndent));
                     GUILayout.Space(TableGapBetweenGroups + BlockLibraryEnabledColumnWidth + BlockLibrarySkippedControlMargins);
                     if (field.Type == BlockFieldType.Toggle)
                     {
-                        // - a Toggle's default is a tick in the Default Variant column's own width
                         bool ticked = BlockLibraryRule.FlagDefault(_config.card_settings, kind, field);
                         bool edited = EditorGUILayout.Toggle(ticked, GUILayout.Width(EditorGUIUtility.singleLineHeight));
                         ReportTableCellRect("Block Library default " + kind.Key + "." + field.Key, kindIndex);
@@ -357,7 +304,6 @@ namespace TileStories.Editor
             }
         }
 
-        // Set a kind's Library default of one field (creates the kind's row and the entry on the first pick)
         internal void SetBlockLibraryFieldDefault(string kind, string fieldKey, string value)
         {
             var row = EnsureBlockLibraryRow(kind);
@@ -367,7 +313,6 @@ namespace TileStories.Editor
             else entry.value = value;
         }
 
-        // The Block Library row of a kind, created on the first edit (keeps its kind's defaults until changed)
         private BlockKindSetting EnsureBlockLibraryRow(string kind)
         {
             var s = _config.card_settings;

@@ -180,7 +180,6 @@ namespace TileStories.Editor.Tests
 
         private static readonly Dictionary<string, string> MarkTokens = new()
         {
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss :: --ts-icon-dot"] = "A7",
             ["Assets/Framework/Card/Runtime/Sheet/Screen/CardTokens.uss :: --ts-locator-dot"] = "A9",
         };
         private static readonly System.Text.RegularExpressions.Regex MarkToken = new(@"(?m)^\s*(--[a-z0-9-]*(?:dot|pill|badge|progress|segment)[a-z0-9-]*)\s*:");

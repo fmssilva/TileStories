@@ -30,7 +30,8 @@ namespace TileStories.Services
             ArLost = "ar_lost", Scale = "scale", Move = "move", Reset = "reset", Undo = "undo",
             Check = "check", Up = "up", Down = "down", Forward = "forward", More = "more", Add = "add", Mic = "mic", Trash = "trash",
             Lock = "lock", Spark = "spark", Sparkles = "sparkles", Pause = "pause", Stop = "stop", Prev = "prev", Next = "next",
-            Back10 = "back10", Fwd10 = "fwd10", Compare = "compare", Arrow = "arrow", CameraOff = "camera_off", Camera = "camera", TurnModel = "turn_model", Style = "style";
+            Back10 = "back10", Fwd10 = "fwd10", Compare = "compare", Arrow = "arrow", CameraOff = "camera_off", Camera = "camera", TurnModel = "turn_model", Style = "style",
+            Flip = "flip", ThumbUp = "thumb_up", ThumbDown = "thumb_down", Rating = "rating", Quote = "quote", Read = "read";
 
         public const string MediaFamily = "media", ArFamily = "ar", Guides = "guides", AboutFamily = "about", Stories = "stories", Cta = "cta",
             PlayFamily = "play", Nav = "nav", VisitFamily = "visit", CommunityFamily = "community", MoodFamily = "mood", App = "app", Meta = "meta";
@@ -123,6 +124,12 @@ namespace TileStories.Services
             F(Camera, "camera", App, "Camera"),
             F(TurnModel, "turn3d", MediaFamily, "Turn the model"),
             F(Style, "sparkle", MediaFamily, "Style"),
+            F(Flip, "turn", Nav, "Turn over"),
+            F(ThumbUp, "thumbUp", CommunityFamily, "I like it"),
+            F(ThumbDown, "thumbDown", CommunityFamily, "I don't like it"),
+            F(Rating, "star", CommunityFamily, "Rating"),
+            F(Quote, "quote", Stories, "Quote"),
+            F(Read, "lines", AboutFamily, "Read"),
         };
 
         public static readonly IReadOnlyDictionary<string, string> Aliases = new Dictionary<string, string>

@@ -47,6 +47,7 @@
 .ts-topbar--in-panel .ts-topbar__head { margin: 0; }
 .ts-topbar--in-panel .ts-topbar__lead { margin-right: var(--ts-space-2); }
 .ts-topbar--in-panel .ts-topbar__subtitle { white-space: normal; margin: var(--ts-space-1) 0 0 0; }
+.ts-topbar--in-panel.ts-topbar--inset { padding-left: var(--ts-space-3); padding-right: var(--ts-space-3); }
 .ts-topbar--pinned {
     position: absolute;
     left: 0;

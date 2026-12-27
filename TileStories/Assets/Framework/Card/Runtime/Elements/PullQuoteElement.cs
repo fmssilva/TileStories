@@ -1,12 +1,11 @@
+// The pull quote element (_3.3 R14.2): mark, words, who said it.
+// The tone colours the mark and the bar (neutral, family, accent; inverse on a dark plate); the words stay the page's ink.
+// Centred by default; the mark asks the Quote icon by function.
 using UnityEngine.UIElements;
 using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The pull quote element (_3.3 R14.2, the prototype's quote): an opening quotation mark drawn as a vector (no glyph a font must hold),
-    // the quoted words large in the display face, who said it under them, and a short bar closing it. The TONE colours the mark and the bar
-    // (neutral: the line colour, family, accent; inverse puts the whole quote on a dark plate); the words stay the page's ink. Centred by
-    // default (alignment Start lines everything up on the text's margin).
     public sealed class PullQuoteElement : VisualElement, IElementComponent
     {
         public VisualElement Root => this;
@@ -23,7 +22,7 @@ namespace TileStories.Card
         public PullQuoteElement()
         {
             ElementStyle.Init(this, BuiltInElements.PullQuote);
-            Mark = CardIconKeys.Glyph("quote");
+            Mark = CardIconKeys.Glyph(TsIcons.Quote);
             Mark.name = "ts-el-quote-mark";
             Mark.AddToClassList("ts-el-pull-quote__mark");
             Quote = new CardTextView("ts-el__paragraph");

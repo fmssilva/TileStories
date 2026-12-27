@@ -1,3 +1,6 @@
+// One video player on the card: the block and its full-screen page.
+// It plays nothing itself: every control asks the card's video owner (ICardVideo) and draws what it says, redrawing on Changed;
+// surface (poster, frames, a big play), controls (play / pause, seek, time, sound, full screen); icons by function.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,15 +10,6 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // One video player drawn on the card (_3.1 step 9B), shared by the video block (inline) and its full-screen page, so both draw the ONE
-    // playback the same way. It plays nothing itself: every control asks the card's video owner (ICardVideo) and the panel draws what the owner
-    // says -- the owner's picture as the surface's background while a frame of THIS video is there, else the poster -- and redraws on Changed.
-    //   surface   -- the poster (a CardImage), the video's frames over it, a big play button in the middle while the video is not playing
-    //   controls  -- play / pause, "time / length", the captions switch, the full-screen button (the block's only; the page has none)
-    //   scrubber  -- the bar to drag through the video (AudioScrubber, the audio guide's)
-    //   captions  -- the caption line of the moment (VttRule), while switched on
-    //   chapters  -- a button per chapter (ChapterRule) that jumps to it, the one playing lit (the Chapters look)
-    // Only classes here; Media.uss (and Guides.uss for the shared scrubber and chips) hold every size and colour.
     public sealed class VideoPanel
     {
         public VisualElement Root { get; }
@@ -39,10 +33,8 @@ namespace TileStories.Card
         public bool CaptionsShown { get; private set; }
         public IReadOnlyList<VttRule.Cue> Cues { get; private set; } = Array.Empty<VttRule.Cue>();
         public IReadOnlyList<ChapterRule.Chapter> Chapters { get; private set; } = Array.Empty<ChapterRule.Chapter>();
-        // The surface shows the owner's frames now (not the poster)
         public bool ShowsFrames { get; private set; }
 
-        // The full-screen button was tapped (the block opens the full-screen page)
         public event Action FullScreenRequested;
 
         private readonly List<Button> _chapterButtons = new();
@@ -50,7 +42,6 @@ namespace TileStories.Card
         private CardStrings _strings;
         private float _clipLength;
 
-        // `modifierClass`: the panel's place ("card-video--full" for the full-screen page)
         public VideoPanel(string modifierClass = null)
         {
             Root = new VisualElement { name = "card-video" };
@@ -99,7 +90,7 @@ namespace TileStories.Card
             FullScreenButton = new Button { name = "card-video-full-screen" };
             FullScreenButton.AddToClassList("card-video__full-screen");
             FullScreenButton.AddToClassList("card-tap");
-            var fullGlyph = CardIconKeys.Glyph("expand");
+            var fullGlyph = CardIconKeys.Glyph(TsIcons.FullScreen);
             fullGlyph.AddToClassList("card-video__full-screen-glyph");
             FullScreenButton.Add(fullGlyph);
             FullScreenButton.clicked += () => FullScreenRequested?.Invoke();
@@ -127,7 +118,6 @@ namespace TileStories.Card
             Root.Add(ChapterRow);
         }
 
-        // Show `track` through `video`: the poster from `media`, the clip's length (to draw before it plays), its captions and chapters
         public void Bind(VideoTrack track, ICardVideo video, IMediaSource media, string posterPath, float clipLength, IReadOnlyList<VttRule.Cue> cues,
             bool captionsOn, IReadOnlyList<ChapterRule.Chapter> chapters, CardStrings strings, bool offerFullScreen)
         {
@@ -141,7 +131,6 @@ namespace TileStories.Card
             Chapters = chapters ?? Array.Empty<ChapterRule.Chapter>();
             CaptionsShown = captionsOn && Cues.Count > 0;
 
-            // - no poster is an authored choice, not a missing file: a plain frame, never the "picture unavailable" words
             if (posterPath.Length > 0) Poster.Show(media, posterPath, strings);
             else Poster.Clear(null);
             Root.EnableInClassList("card-video--no-poster", posterPath.Length == 0);
@@ -183,14 +172,12 @@ namespace TileStories.Card
             ShowsFrames = false;
         }
 
-        // Turn the caption line on or off (the visitor's switch; view state, never stored)
         public void SetCaptionsShown(bool shown)
         {
             CaptionsShown = shown && Cues.Count > 0;
             Refresh();
         }
 
-        // Draw the panel as the video owner says it stands
         public void Refresh()
         {
             if (Track == null) return;
@@ -201,17 +188,13 @@ namespace TileStories.Card
 
             ShowsFrames = mine && _video.HasFrame && _video.Texture is RenderTexture;
             Frames.style.backgroundImage = ShowsFrames ? new StyleBackground(Background.FromRenderTexture((RenderTexture)_video.Texture)) : StyleKeyword.Null;
-            // - while frames show, the poster steps back: a video of another shape gets plain bars around it, never the poster's edges
             Root.EnableInClassList("card-video--frames", ShowsFrames);
-            // - the texture's pixels change every frame without UI Toolkit knowing: ask for a repaint
             if (ShowsFrames) Frames.MarkDirtyRepaint();
 
             PlayGlyph.Key = playing ? "pause" : "play";
             PlayButton.tooltip = _strings?.Get(playing ? CardStrings.Keys.AudioPause : CardStrings.Keys.AudioPlay) ?? "";
             PlayOverlay.tooltip = _strings?.Get(CardStrings.Keys.AudioPlay) ?? "";
             PlayOverlay.style.display = playing || !ClipAvailable ? DisplayStyle.None : DisplayStyle.Flex;
-            // - before the first play, this video is not "mine" yet (IsCurrent is false until Start()): only the
-            //   centre overlay shows. Once started, the bar's own play/pause stays visible even while paused.
             PlayButton.style.display = mine ? DisplayStyle.Flex : DisplayStyle.None;
             Root.EnableInClassList("card-video--playing", playing);
             Root.EnableInClassList("card-video--unavailable", !ClipAvailable);
@@ -229,12 +212,10 @@ namespace TileStories.Card
             for (int i = 0; i < _chapterButtons.Count; i++) _chapterButtons[i].EnableInClassList("card-video__chapter--current", i == lit);
         }
 
-        // The visitor's video holds the player and it is this panel's (a header loop of the same clip is not)
         private bool IsMine() => _video != null && Track != null && _video.IsCurrent(Track) && !_video.PlayingLoop;
 
         private void Toggle() => _video?.Toggle(Track);
 
-        // A chapter button: play this video if it is not the one playing (or resume it), then jump to the chapter
         private void JumpTo(float start)
         {
             if (_video == null || !ClipAvailable) return;

@@ -1,6 +1,6 @@
 // G-T: a page's top is the one kit top bar's.
 // AT-204, his rule 24 Dez: no other code draws top stops or a top Panel bar, no domain sheet paints its own top band, and no head
-// element (✕, ‹, menu) sits on the bar's line (--ts-bar-top) outside TsTopBar; allowances only for the card's head (U-CL-CARD-2).
+// element (✕, ‹, menu) sits on the bar's line (--ts-bar-top) outside TsTopBar; no allowance left (U-CL-CARD-2: the card wears it).
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -31,10 +31,7 @@ namespace TileStories.Editor.Tests
         private static readonly Regex BandToken = new(@"^--[a-z0-9-]*(top-(fade|shade|band)|chrome-band|topbar|top-bar)[a-z0-9-]*$");
         private static readonly Regex Zero = new(@"^0(px)?$");
 
-        public static readonly Dictionary<string, (int count, string owner)> Allowed = new()
-        {
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss"] = (3, "U-CL-CARD-2: the card's own ✕, menu and title row on the bar's line, beside the kit bar"),
-        };
+        public static readonly Dictionary<string, (int count, string owner)> Allowed = new();
 
         private static bool Paints(Dictionary<string, string> props) => props.Any(p =>
             (p.Key == "background-color" && !p.Value.Contains("--ts-clear")) || p.Key == "background-image" || p.Key == "height"

@@ -181,7 +181,6 @@ Assets/Framework/Card/Runtime/Navigation/Screen/NavBarView.cs: "--ts-accent" (cl
 Assets/Framework/Card/Runtime/Navigation/Screen/NavBarView.cs: "--ts-ink" (client look)
 Assets/Framework/Card/Runtime/Navigation/Screen/NavBarView.cs: "--ts-ink-2" (client look)
 Assets/Framework/Card/Runtime/Navigation/Screen/NavBarView.cs: "--ts-surface" (client look)
-Assets/Framework/Card/Runtime/Navigation/Screen/NavSlots.cs: TsSurface.Wear( (client look)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: background-color: var(--ts-accent) (client look)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: background-color: var(--ts-ink-3) (client look)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: background-color: var(--ts-scrim) (client look)
@@ -213,7 +212,6 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: -unity-background-image-
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-bar) (client look)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-bg) (client look)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-glass-sheet) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-ink) (client look)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-surface) (client look)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: background-color: var(--ts-wall-mark) (client look)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-bottom-color: var(--ts-line) (client look)
@@ -228,8 +226,6 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-top-color: var(--
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-top-color: var(--ts-line) (client look)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: border-top-color: var(--ts-surface) (client look)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: color: var(--ts-ink) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: color: var(--ts-on-scrim) (client look)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: "--ts-glass-sheet" (client look)
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: TsSurface.Wear( (client look)
 Assets/Framework/Find/Runtime/Screen/Minimap/MinimapView.cs: TsSurface.Wear( (client look)
 Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs: TsSurface.Wear( (client look)
@@ -307,7 +303,6 @@ Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-section (domain USS 
 Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-status (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-steps (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/About/About.uss: .card-swatches (domain USS block)
-Assets/Framework/Card/Runtime/Blocks/About/About.uss: .poi-card (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Ar/Ar.uss: .card-icon (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Ar/Ar.uss: .card-place-in-ar (domain USS block)
 Assets/Framework/Card/Runtime/Blocks/Ar/Ar.uss: .card-show-on-wall (domain USS block)
@@ -366,7 +361,6 @@ Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-contents (d
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-drawer (domain USS block)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-facets (domain USS block)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-item (domain USS block)
-Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-menu (domain USS block)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-next-up (domain USS block)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-pager (domain USS block)
 Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss: .nav-progress (domain USS block)
@@ -386,9 +380,7 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-block-bleed (domai
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-block-frame (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-block-heading (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-block-slot (domain USS block)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-header (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-hero (domain USS block)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-icon (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-menu (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-open-section (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-pager (domain USS block)
@@ -453,49 +445,44 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: GoBack( x2 (back
 Assets/Framework/Card/Runtime/Sheet/Screen/TakeoverView.cs: GoBack( x1 (back key) | why: not in U-KIT-AUDIT2: the full view's own GoBack, called by the card's Back chain: U-CL-CARD-1
 
 ## 11 raw controls · raw Unity controls and own taps outside the kit (U-KIT-GUARD2 snapshot, U-KIT-AUDIT2 findings); a reason a line
-Assets/Framework/Card/Runtime/ArPlacement/Screen/PlacedModelChipView.cs: new Button( x2 (raw control) | why: not in U-KIT-AUDIT2: plain buttons on the placed-model chip → TsChip/TsIconButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/About/ActionsBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/About/FunFactBlockView.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/About/QuickFactsBlockView.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Ar/PlaceInArBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Ar/ShowOnWallBlockView.cs: new Button( x2 (raw control) | why: finding 6: plain buttons → TsButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Guides/AudioGuideBlockView.cs: new Button { x1 (raw control) | why: finding 6: plain transport button → TsTransport: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: new Clickable( x2 (raw control) | why: finding 7: own picture taps → TsTap.Hook: U-CL-CARD-2
+Assets/Framework/Card/Runtime/ArPlacement/Screen/PlacedModelChipView.cs: new Button( x2 (raw control) | why: not in U-KIT-AUDIT2: plain buttons on the placed-model chip → TsChip/TsIconButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/About/ActionsBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/About/QuickFactsBlockView.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Ar/PlaceInArBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Ar/ShowOnWallBlockView.cs: new Button( x2 (raw control) | why: finding 6: plain buttons → TsButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Guides/AudioGuideBlockView.cs: new Button { x1 (raw control) | why: finding 6: plain transport button → TsTransport: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: new Clickable( x2 (raw control) | why: finding 7: own picture taps → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: new ScrollView( x1 (raw control) | why: finding 5: plain ScrollView → TsScroll: U-CL-CARD-1
-Assets/Framework/Card/Runtime/Blocks/Media/GalleryMediaLook.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Media/HotspotImageBlockView.cs: new Button( x2 (raw control) | why: finding 6: plain buttons → TsButton/TsIconButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Media/PreviewBlockView.cs: new Button { x1 (raw control) | why: not in U-KIT-AUDIT2: plain button → TsButton/TsIconButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Media/VideoBlockView.cs: new Button { x1 (raw control) | why: not in U-KIT-AUDIT2: plain button → TsTransport: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs: new Button { x3 (raw control) | why: finding 6: plain transport buttons → TsTransport: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs: new Button( x1 (raw control) | why: finding 6: plain transport button → TsTransport: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Navigation/NavContentsBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Play/CollectBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Play/KnowledgeCheckBlockView.cs: new Button( x2 (raw control) | why: finding 6: plain answer buttons → TsChoice: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Stories/DialogueBlockView.cs: new Button( x2 (raw control) | why: finding 6: plain choice buttons → TsChoice: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Stories/StoryChaptersBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: new Button( x1 (raw control) | why: not in U-KIT-AUDIT2 (line 60): plain button → TsButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-2
+Assets/Framework/Card/Runtime/Blocks/Media/GalleryMediaLook.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Media/HotspotImageBlockView.cs: new Button( x2 (raw control) | why: finding 6: plain buttons → TsButton/TsIconButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Media/VideoBlockView.cs: new Button { x1 (raw control) | why: not in U-KIT-AUDIT2: plain button → TsTransport: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs: new Button { x3 (raw control) | why: finding 6: plain transport buttons → TsTransport: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs: new Button( x1 (raw control) | why: finding 6: plain transport button → TsTransport: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Navigation/NavContentsBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Play/CollectBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Play/KnowledgeCheckBlockView.cs: new Button( x2 (raw control) | why: finding 6: plain answer buttons → TsChoice: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Stories/DialogueBlockView.cs: new Button( x2 (raw control) | why: finding 6: plain choice buttons → TsChoice: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Stories/StoryChaptersBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: new Button( x1 (raw control) | why: not in U-KIT-AUDIT2 (line 60): plain button → TsButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: new ScrollView( x1 (raw control) | why: finding 5: plain ScrollView → TsScroll: U-CL-CARD-1
-Assets/Framework/Card/Runtime/Blocks/Visit/TodayMapBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Blocks/Visit/WallLocatorBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Elements/ComposedBlockView.cs: new Clickable( x1 (raw control) | why: finding 7: own tap → TsTap.Hook: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Elements/PageFootView.cs: new Button( x2 (raw control) | why: finding 10: nav piece with plain buttons → TsButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Elements/PictureElement.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Elements/PicturePairElement.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Elements/VideoElement.cs: new Clickable( x1 (raw control) | why: finding 7: own tap → TsTap.Hook: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Navigation/Screen/CardChromeView.cs: RegisterCallback<PointerUpEvent> x1 (raw control) | why: not in U-KIT-AUDIT2: a lone PointerUp as the chrome's tap → TsTap.Hook: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Navigation/Screen/CardMenuOverlay.cs: new Clickable( x1 (raw control) | why: finding 7: own tap → TsTap.Hook: U-CL-CARD-2
+Assets/Framework/Card/Runtime/Blocks/Visit/TodayMapBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Blocks/Visit/WallLocatorBlockView.cs: new Button( x1 (raw control) | why: finding 6: plain button → TsButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Elements/ComposedBlockView.cs: new Clickable( x1 (raw control) | why: finding 7: own tap → TsTap.Hook: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Elements/PageFootView.cs: new Button( x2 (raw control) | why: finding 10: nav piece with plain buttons → TsButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Elements/PictureElement.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Elements/PicturePairElement.cs: new Clickable( x1 (raw control) | why: finding 7: own picture tap → TsTap.Hook: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Elements/VideoElement.cs: new Clickable( x1 (raw control) | why: finding 7: own tap → TsTap.Hook: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Navigation/Screen/CardChromeView.cs: RegisterCallback<PointerUpEvent> x1 (raw control) | why: not in U-KIT-AUDIT2: a lone PointerUp as the chrome's tap → TsTap.Hook: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Navigation/Screen/CardMenuOverlay.cs: new Clickable( x1 (raw control) | why: finding 7: own tap → TsTap.Hook: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Navigation/Screen/DrawerTreeNavView.cs: new ScrollView( x1 (raw control) | why: finding 5: plain ScrollView → TsScroll: U-CL-CARD-1
-Assets/Framework/Card/Runtime/Navigation/Screen/NavItems.cs: new Button( x3 (raw control) | why: finding 10: nav items with plain buttons → TsButton/TsIconButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Navigation/Screen/NextUpNavView.cs: new Button( x1 (raw control) | why: finding 10: plain button → TsButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Navigation/Screen/ProgressMapNavView.cs: new Button( x1 (raw control) | why: finding 10: plain button → TsButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Rules/Blocks/ActionsRule.cs: new Button( x1 (raw control) | why: finding 6 (ActionsBlockView's builder): plain button → TsButton: U-CL-CARD-2
+Assets/Framework/Card/Runtime/Navigation/Screen/NextUpNavView.cs: new Button( x1 (raw control) | why: finding 10: plain button → TsButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Navigation/Screen/ProgressMapNavView.cs: new Button( x1 (raw control) | why: finding 10: plain button → TsButton: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Rules/Blocks/ActionsRule.cs: new Button( x1 (raw control) | why: finding 6 (ActionsBlockView's builder): plain button → TsButton: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Sheet/Screen/BlockFullView.cs: new ScrollView( x1 (raw control) | why: finding 5: plain ScrollView → TsScroll: U-CL-CARD-1
 Assets/Framework/Card/Runtime/Sheet/Screen/BlockStackView.cs: new ScrollView( x1 (raw control) | why: finding 5: plain ScrollView → TsScroll: U-CL-CARD-1
-Assets/Framework/Card/Runtime/Sheet/Screen/CardTextView.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 7: own link tap → TsTap.Hook: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Sheet/Screen/CompactRowView.cs: new Button( x2 (raw control) | why: finding 10: plain buttons → TsButton/TsIconButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: new Button( x1 (raw control) | why: not in U-KIT-AUDIT2 (line 232): plain button on the sheet → TsIconButton: U-CL-CARD-2
-Assets/Framework/Card/Runtime/Time/Screen/CardTimeChip.cs: new Button( x1 (raw control) | why: finding 10: plain button as a chip → TsChip: U-CL-CARD-2
+Assets/Framework/Card/Runtime/Sheet/Screen/CardTextView.cs: RegisterCallback<ClickEvent> x1 (raw control) | why: finding 7: own link tap → TsTap.Hook: U-CL-CARD-3
+Assets/Framework/Card/Runtime/Time/Screen/CardTimeChip.cs: new Button( x1 (raw control) | why: finding 10: plain button as a chip → TsChip: U-CL-CARD-3
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Button( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new ScrollView( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
 Assets/Framework/Find/Runtime/Screen/Filter/FilterTrayView.cs: new Toggle( x1 (raw control) | why: finding 16: the tray rebuilds TsFilterPanel (own ScrollView, button, toggle): U-CL-FIND
@@ -541,23 +528,12 @@ Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs: scrollOf
 ## 14 world by hand · world placement outside the world container (U-KIT-GUARD2 snapshot); a reason a line
 
 ## 15 icon by name · icons asked by drawing name outside the kit (U-ICONS-1 snapshot); a reason a line
-Assets/Framework/Card/Runtime/Audio/Screen/CardMiniFace.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass; U-ICONS-2 widened §15)
-Assets/Framework/Card/Runtime/Blocks/About/FunFactBlockView.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
-Assets/Framework/Card/Runtime/Blocks/Community/FeedbackBlockView.cs: icon by name x2 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
-Assets/Framework/Card/Runtime/Blocks/Media/PreviewBlockView.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass; U-ICONS-2 widened §15)
-Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass; U-ICONS-2 widened §15)
-Assets/Framework/Card/Runtime/Elements/PullQuoteElement.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
-Assets/Framework/Card/Runtime/Sheet/CardActions.cs: icon by name x2 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
-Assets/Framework/Card/Runtime/Sheet/CardShowActions.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass)
-Assets/Framework/Card/Runtime/Sheet/Screen/CompactRowView.cs: icon by name x1 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass; U-ICONS-2 widened §15)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: icon by name x2 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass; U-ICONS-2 widened §15)
 Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryLevels.cs: icon by name x5 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
 Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryMediaControls.cs: icon by name x4 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
 Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV11Page.cs: icon by name x1 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
 Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs: icon by name x23 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
 
 ## 18 world order by hand · draw orders written outside WorldStackRule (U-WORLD-LAYERS-0 snapshot); a line leaves with its round
-Assets/Framework/Card/Runtime/OnWall/World/CardOnWallView.cs: r.sortingOrder = OnTapHost.SortingOrder x1 (world order by hand) | why: the card on the wall writes the panel's alias (study #15); goes through group.Open (W7), U-CL-CARD-WORLD
 
 ## 19 world depth by hand · offsets along the wall's normal outside WorldDepth (U-WORLD-LAYERS-0 snapshot); a line leaves with its round
 
@@ -568,4 +544,4 @@ Assets/Framework/AppShell/Runtime/Onboarding/Screen/ScanFrameView.cs: TsShowFram
 Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs: new TsShowFrame { x1 (helper by hand) | why: H13 the card's show mark, asks Helpers in U-KIT-HELPERS-3
 
 ## 22 item by hand · an item page's divider, full view or Back inside outside TsItemPage (U-KIT-ITEM snapshot); a reason a line
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: new SheetMotion( x1 (item by hand) | why: the card's own sheet (an L5 sheet, not an item page) drags by the kit's SheetMotion; it moves to TsSheet in U-CL-CARD-2
+Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: new SheetMotion( x1 (item by hand) | why: the card's own sheet (an L5 sheet, not an item page) drags by the kit's SheetMotion; it moves to TsSheet in U-CL-CARD-SHEET

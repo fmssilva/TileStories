@@ -326,7 +326,6 @@ namespace TileStories.Card
             (_shownEntries, _shownContext, _shownSettings) = (stack.Entries, context, settings);
             Sheet.Show(stack.Entries, context, CardSheetOptions.OpenStop(settings.container.open_stop), settings.container.half_max_ratio);
             Sheet.Flow.Words(context.Strings?.Get(CardStrings.Keys.WhereWall) ?? "", context.Strings?.Get(CardStrings.Keys.FlowDown) ?? "");
-            Sheet.Flow.SetTitle(Sheet.Stack.HeaderView?.TitleText ?? "");
             if (OnWall != null && OnWall.Shown && OnWall.PoiId == poiId) OnWall.Open(wallSession, poiId, stack.Entries, context, settings);
             FlowChanged();
             if (context.Time != null) (_timeChip ??= new CardTimeChip()).Bind(Sheet.Stack, context.Time, context.Strings);
@@ -414,7 +413,6 @@ namespace TileStories.Card
             _tapOutside.Poll(Pointer.current);
             if (ScreenRouter.Current?.OwnsBackKey != true && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Sheet.Back();
             _owners?.MiniDriver?.Tick();
-            OnWall?.KeepOnTop();
         }
 
         public bool HandleScreenTap(Vector2 down, Vector2 up, float downTime, float upTime) => _tapOutside.HandleScreenTap(down, up, downTime, upTime);

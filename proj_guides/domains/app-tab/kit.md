@@ -185,7 +185,7 @@ with every laid piece (`WorldLayer.Standing`: the person chevron and the pill); 
 | StandingFlow | `Wall/Runtime/Panel/World/StandingFlow.cs` | Where the visitor stands for the piece in hand, applied each frame. | SideFor, WayFor, ArrivedFor, Forget, Figure, PillAt, Beside, Spots |
 | StandingRule | `Wall/Runtime/Rules/Session/StandingRule.cs` | Visitor position: a piece's best spot and the hint to reach it. | Hfov, Distance, Best, Step, Side, Word |
 
-## Icons by function (84)
+## Icons by function (90)
 
 A page asks for a function, never a drawing: `new TsIconButton(TsIcons.Map)`, `Icon = TsIcons.Close` (kit_lint sections 15-16).
 Chosen or on draws the same drawing bold (`TsIcon.Bold`, `--ts-icon-stroke-bold`); a pair shows its second drawing when on
@@ -280,6 +280,12 @@ Pairs: an action pair shows the NEXT action (playing → pause, on the wall → 
 | camera | Camera | camera | app | Camera | - |
 | turn_model | TurnModel | turn3d | media | Turn the model | - |
 | style | Style | sparkle | media | Style | - |
+| flip | Flip | turn | nav | Turn over | - |
+| thumb_up | ThumbUp | thumbUp | community | I like it | - |
+| thumb_down | ThumbDown | thumbDown | community | I don't like it | - |
+| rating | Rating | star | community | Rating | - |
+| quote | Quote | quote | stories | Quote | - |
+| read | Read | lines | about | Read | - |
 
 ## USS blocks no class owns
 

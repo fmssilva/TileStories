@@ -1,31 +1,25 @@
+// The generic compact row (_3.2 section 6.2): one line per Expandable block.
+// The family icon, the block's words and its format and minutes, a chevron; open, a full-view button joins it (none for a kind with
+// its own full view); it draws only what CompactRowRule says; its buttons are the kit's.
 using UnityEngine.UIElements;
 using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The generic COMPACT ROW (_3.2 section 6.2, step 12): one look for every kind, drawn by the stack for a block whose display is Expandable
-    // (BlockDisplayRule.ShowsCompact). One tappable line -- the family icon in its colour, the block's words (CompactRowRule) and under them
-    // its format and minutes, a chevron -- that opens the block in place; open, the chevron turns over and a full-view button joins it at the
-    // end (none for a kind whose own view offers a full screen: BlockKindDefinition.OffersOwnFullView). It draws only what CompactRowRule says and loads nothing: the stack binds the block's real view under it when it is opened.
-    // Only classes here; CardParts.uss holds every size and colour.
     public sealed class CompactRowView
     {
-        // The class an open row wears (the chevron turns over, the full-view button shows): what a test reads
         public const string ExpandedClass = "card-compact--expanded";
 
         public VisualElement Root { get; }
-        // The whole line: a tap opens or closes the block
         public Button Toggle { get; }
         public VisualElement Icon { get; }
         public Label Words { get; }
         public Label Meta { get; }
         public TsChevron Chevron { get; }
-        // Shown only while the row is open: the block in the full view over the card
         public Button FullView { get; }
 
         public bool IsExpanded { get; private set; }
 
-        // Raised by a tap on the line / on the full-view button
         public event System.Action Toggled;
         public event System.Action FullViewRequested;
 
@@ -38,8 +32,7 @@ namespace TileStories.Card
         {
             Root = new VisualElement { name = "card-compact" };
             Root.AddToClassList("card-compact");
-            Toggle = new Button(() => Toggled?.Invoke()) { name = "card-compact-toggle" };
-            Toggle.AddToClassList("card-compact__toggle");
+            Toggle = new TsPressable("card-compact__toggle", () => Toggled?.Invoke()) { name = "card-compact-toggle" };
             Toggle.AddToClassList("card-tap");
             Icon = CardIconKeys.Slot();
             Icon.AddToClassList("card-compact__icon");
@@ -57,10 +50,9 @@ namespace TileStories.Card
             Toggle.Add(Icon);
             Toggle.Add(texts);
             Toggle.Add(Chevron);
-            FullView = new Button(() => FullViewRequested?.Invoke()) { name = "card-compact-full-view" };
-            FullView.AddToClassList("card-compact__full-view");
+            FullView = new TsPressable("card-compact__full-view", () => FullViewRequested?.Invoke()) { name = "card-compact-full-view" };
             FullView.AddToClassList("card-tap");
-            var glyph = CardIconKeys.Glyph("expand");
+            var glyph = CardIconKeys.Glyph(TsIcons.FullScreen);
             glyph.AddToClassList("card-compact__full-view-glyph");
             glyph.pickingMode = PickingMode.Ignore;
             FullView.Add(glyph);
@@ -69,8 +61,6 @@ namespace TileStories.Card
             _tint = new NavTint(Root);
         }
 
-        // Draw `row` (CompactRowRule) with the card's words for opening / closing it and for the full view. `offersFullView` false: the block's
-        // own view, once open, already offers a full screen (BlockKindDefinition.OffersOwnFullView), so the row draws no second button
         public void Show(CompactRowRule.Row row, CardStrings strings, bool offersFullView = true)
         {
             _offersFullView = offersFullView;
@@ -88,7 +78,6 @@ namespace TileStories.Card
             SetExpanded(IsExpanded);
         }
 
-        // Open or closed: the chevron's way, the full-view button, and the line's name (what a tap on it will do, then the block's words)
         public void SetExpanded(bool expanded)
         {
             IsExpanded = expanded;

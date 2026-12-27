@@ -1,4 +1,4 @@
-// The card's bottom sheet: grab strip, close, pinned header, block stack.
+// The card's bottom sheet: grab strip, kit head, header, block stack.
 // Over the wall (MD-107) the page slot and the root let a tap through to the world (U-MD11: a printed piece opens).
 using System;
 using System.Collections.Generic;
@@ -16,13 +16,8 @@ namespace TileStories.Card
         public VisualElement Layer { get; }
         public VisualElement Root { get; }
         public VisualElement Handle { get; }
-        public TsPanelBar TopBand { get; }
-        public const string TopBandClass = "poi-card__band";
-        public float BandFoot => _solid + (_topBandGlass ? 0f : _barRamp);
-        public const string TopBandGlassClass = "poi-card--band-glass";
-        public const string CardColourToken = "--ts-glass-sheet";
-        private bool _topBandGlass;
-        public Button CloseButton { get; }
+        public TsTopBar Head => Flow.Bar;
+        public TsIconButton CloseButton => Flow.Close;
         public VisualElement CloseGlyph => CloseButton.Q(className: "ts-icon");
         public CardFlowHeader Flow { get; }
         public BlockStackView Stack { get; }
@@ -35,7 +30,8 @@ namespace TileStories.Card
         public TakeoverView Takeover { get; }
         public BlockFullView FullView { get; }
         public CardMenuOverlay Overlay { get; }
-        public Button MenuButton { get; }
+        public TsIconButton MenuButton { get; }
+        public const string MenuName = "poi-card-menu-button";
         public FloatingSlot Floating { get; }
         public SheetMotion Motion { get; }
         public SheetDrag Drag => Motion.Drag;
@@ -93,9 +89,8 @@ namespace TileStories.Card
             PageStrip.style.display = tiled ? DisplayStyle.Flex : DisplayStyle.None;
             PageSlot.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
             Root.EnableInClassList(OverWallClass, wall);
-            Flow.Where.Icon = wall ? "toScreen" : on ? "onWall" : "map";
+            Flow.Where.Icon = wall ? TsIcons.ToScreen : on ? TsIcons.OnTheWall : TsIcons.Map;
             PlacePageRoom();
-            TopBand.style.visibility = on && !wall ? Visibility.Hidden : StyleKeyword.Null;
             Stack.Scroll.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
             Flow.TitleIn(on || Stack.BarShowsTitle);
             UpdateBarOverHero();
@@ -103,7 +98,8 @@ namespace TileStories.Card
 
         private void PlacePageRoom()
         {
-            float head = _solid <= 0f ? Stack.LandingInset : _solid - _barUnder;
+            float foot = ButtonsFoot();
+            float head = float.IsNaN(foot) ? Stack.LandingInset : foot;
             bool wall = PageOverWall && PageShown;
             PageSlot.style.paddingTop = wall ? 0f : head;
             PageSlot.style.top = wall ? head : StyleKeyword.Null;
@@ -195,7 +191,8 @@ namespace TileStories.Card
             Root.Insert(Root.IndexOf(Stack.Footer), BottomArea);
             BottomArea.Add(Stack.Footer);
             Floating = new FloatingSlot(this);
-            Slots = new NavSlots(Root, Stack.Scroll, BottomArea, navElements ?? NavElementRegistry.Shared);
+            Flow = new CardFlowHeader(Root, RequestClose);
+            Slots = new NavSlots(Root, Head, BottomArea, navElements ?? NavElementRegistry.Shared);
             Stack.FootInset = () => (Slots.BottomKey == NavBarView.ElementKey ? Slots.Bar.Drawing.FootClearance : 0f) + FootPieceRoom;
             Chrome = new CardChromeView(this);
             Pager = new CardPagerView(Root, Stack.Scroll, Layout, Nav);
@@ -212,32 +209,12 @@ namespace TileStories.Card
             PageStrip.Add(stripRow);
             PageSlot.Add(PageStrip);
 
-            CloseButton = new TsIconButton("close", "glass", "s", RequestClose) { name = "poi-card-close", Context = TsIconButton.InHead };
-            CloseButton.AddToClassList("poi-card__close");
-            CloseButton.RegisterCallback<GeometryChangedEvent>(_ => PlaceTopStrip());
-            Root.RegisterCallback<GeometryChangedEvent>(_ => PlaceTopStrip());
-            Root.Add(CloseButton);
-
-            Flow = new CardFlowHeader(Root, CloseButton);
-            TopBand = Flow.Bar.BandIn(Root, TsPanelBar.Page);
-            TopBand.name = "poi-card-band";
-            TopBand.AddToClassList(TopBandClass);
-            TopBand.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.ModeChanged -= PlaceTopStrip; ThemeController.ModeChanged += PlaceTopStrip; });
-            TopBand.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.ModeChanged -= PlaceTopStrip);
-            TopBand.RegisterCallback<CustomStyleResolvedEvent>(_ => PlaceTopStrip());
-            TopBand.RegisterCallback<GeometryChangedEvent>(_ =>
-            {
-                PlaceTopStrip();
-                RecomputeStops();
-            });
-
-            MenuButton = new Button(() => Overlay.OpenMenu()) { name = "poi-card-menu-button" };
-            MenuButton.AddToClassList("poi-card__menu-button");
-            var menuIcon = CardIconKeys.Slot();
-            CardIconKeys.Set(menuIcon, CardIconKeys.Menu);
-            MenuButton.Add(menuIcon);
-            Root.Add(MenuButton);
-            foreach (var floating in new[] { TopBand, Handle, Stack.HeaderSlot, Slots.Top, CloseButton, MenuButton, Flow.Root })
+            MenuButton = TsTopBar.Slot(TsIcons.More, "s", () => Overlay.OpenMenu());
+            MenuButton.name = MenuName;
+            Head.AddTrail(MenuButton);
+            Head.Bar.RegisterCallback<GeometryChangedEvent>(_ => PlaceHead());
+            Head.RegisterCallback<GeometryChangedEvent>(_ => PlaceHead());
+            foreach (var floating in new[] { Handle, Stack.HeaderSlot, Flow.Root })
                 floating.BringToFront();
 
             Layer.Add(Root);
@@ -260,6 +237,7 @@ namespace TileStories.Card
             Drag.Enabled = () => IsOpen;
             Drag.TakeFrom(Handle);
             Drag.TakeFrom(Stack.HeaderSlot);
+            foreach (var headSpace in HeadSpaces) Drag.TakeFrom(headSpace, true);
             Motion.Released += (stop, _) =>
             {
                 if (stop == SheetStopRule.Stop.Dismissed) RequestClose();
@@ -291,10 +269,6 @@ namespace TileStories.Card
         {
             _halfMaxRatio = CardSheetOptions.HalfRatio(halfMaxRatio);
             _fullHeight = context.Settings?.container?.full_height ?? CardOptions.FullHeightTop;
-            _topBandGlass = context.Settings?.container?.top_band == CardOptions.TopBandGlass;
-            TopBand.Surface = _topBandGlass ? TsPanelBar.Glass : TsPanelBar.Page;
-            Root.EnableInClassList(TopBandGlassClass, _topBandGlass);
-            PlaceTopStrip();
             NameClose(context.Strings);
             context.Host ??= this;
             FullViewOpener.KeepAcrossRebind(context);
@@ -312,6 +286,7 @@ namespace TileStories.Card
                 ? Layout.ParkedAtBind(CardNavModel.Build(entries, _registry, context.Settings, key => state?.Seen(poiId, key) ?? false), context)
                 : null;
             Stack.Bind(entries, context, parked);
+            Flow.SetTitle(Stack.HeaderView?.TitleText ?? "");
             Root.EnableInClassList(UiMotion.ReducedClass, context.ReduceMotion);
             Layer.EnableInClassList(UiMotion.ReducedClass, context.ReduceMotion);
             Guide.Bind(context.Poi?.id);
@@ -343,11 +318,11 @@ namespace TileStories.Card
         private void UpdateBarOverHero()
         {
             var header = Stack.HeaderView;
-            float heroBottom = !PageShown && header != null && header.HasPicture && header.HeroPart.panel != null ? header.HeroPart.worldBound.yMax : float.NaN;
-            bool onPicture = Flow != null && Flow.Shown && TopBarRule.OverPicture(heroBottom, Flow.Root.worldBound.yMax);
+            bool heroSeen = header != null && header.HasPicture && header.HeroPart.panel != null && header.HeroPart.worldBound.yMin < Root.worldBound.yMax - 1f;
+            float heroBottom = !PageShown && heroSeen ? header.HeroPart.worldBound.yMax : float.NaN;
+            bool onPicture = Flow != null && TopBarRule.OverPicture(heroBottom, Flow.Root.worldBound.yMax);
             Root.EnableInClassList(HeadOnPictureClass, onPicture);
             if (Flow != null) Flow.Bar.OverMedia = onPicture;
-            ((TsIconButton)CloseButton).OverMedia = onPicture;
             var bar = Slots.Bar;
             if (Slots.TopKey != NavBarView.ElementKey && Slots.BottomKey != NavBarView.ElementKey) return;
             var band = bar.Drawing.Row.worldBound;
@@ -525,8 +500,7 @@ namespace TileStories.Card
         {
             bool shown = Slots.MenuView != null;
             MenuButton.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
-            MenuButton.tooltip = _context?.Strings?.Get(CardStrings.Keys.NavMenu) ?? "";
-            Root.EnableInClassList("poi-card--has-menu", shown);
+            MenuButton.Label = _context?.Strings?.Get(CardStrings.Keys.NavMenu) ?? "";
         }
 
         public void Hide()
@@ -635,7 +609,7 @@ namespace TileStories.Card
         private void NameClose(CardStrings strings)
         {
             var crumb = Path.Router?.Crumb();
-            CloseButton.tooltip = crumb != null && crumb.BaseKey != "" ? AppWords.Get("path_close_" + crumb.BaseKey) : strings?.Get(CardStrings.Keys.Close) ?? "";
+            CloseButton.Label = crumb != null && crumb.BaseKey != "" ? AppWords.Get("path_close_" + crumb.BaseKey) : strings?.Get(CardStrings.Keys.Close) ?? "";
         }
 
         private void BackOnePage() => Path.Page.Previous();
@@ -647,7 +621,7 @@ namespace TileStories.Card
             var router = Path.Router;
             if (router == null || !IsOpen) return;
             if (Stop == SheetStopRule.Stop.Half) SetStop(SheetStopRule.Stop.Full);
-            PathList = PathListView.Open(Flow.Root, TopBand, router, Context?.Media) ?? PathList;
+            PathList = PathListView.Open(Flow.Root, Root, router, Context?.Media) ?? PathList;
         }
 
         public void OpenTakeover(string name, int pageCount, int startPage, TakeoverPageDrawer drawPage) =>
@@ -690,8 +664,8 @@ namespace TileStories.Card
             var stops = SheetStopRule.Compute(available, peek, _halfMaxRatio, topGap);
             Motion.SetStops(Box.OneStop ? new SheetStopRule.Stops(stops.Peek, stops.Full, stops.Full) : stops);
             float stackTop = float.IsNaN(Stack.Scroll.layout.yMin) ? 0f : Stack.Scroll.layout.yMin;
-            float landing = Slots.TopView != null && !float.IsNaN(Slots.Top.layout.yMax) ? Slots.Top.layout.yMax - stackTop : peek;
-            if (_solid > 0f) landing = Mathf.Max(landing, BandFoot - stackTop);
+            float foot = HeadFoot();
+            float landing = float.IsNaN(foot) ? peek : Mathf.Max(peek, foot - stackTop);
             Stack.SetInsets(peek, landing);
             float hero = HeroWithPiece(HeroMost);
             float barClear = HeroPiece == null && NavBarRule.ClearsHeroFoot(_context?.Settings?.navigation) ? _barClear : 0f;
@@ -794,32 +768,36 @@ namespace TileStories.Card
             return 0f;
         }
     
+        private VisualElement[] HeadSpaces => new[] { Head, Head.Bar, Head.Head };
+
+        public bool DragsFrom(VisualElement picked) =>
+            picked == Handle || picked == Stack.HeaderSlot || Stack.HeaderSlot.Contains(picked) || System.Array.IndexOf(HeadSpaces, picked) >= 0;
+
         public float ButtonsFoot()
         {
-            float foot = CloseButton.layout.yMax;
-            if (float.IsNaN(foot) || foot <= 0f) return float.NaN;
-            if (Flow != null && Flow.Shown)
-                foreach (var e in new VisualElement[] { Flow.Root, Flow.Where, Flow.Down, Flow.Back, Flow.Path })
-                    if (e.resolvedStyle.display == DisplayStyle.Flex && e.panel != null && !float.IsNaN(e.worldBound.yMax))
-                        foot = Mathf.Max(foot, Root.WorldToLocal(e.worldBound.max).y);
-            return foot;
+            var row = Head.Bar.worldBound;
+            if (Head.panel == null || float.IsNaN(row.yMax) || row.height <= 0f) return float.NaN;
+            return Root.WorldToLocal(row.max).y;
         }
 
-        private float _barUnder, _barRamp, _solid;
-
-        private void PlaceTopStrip()
+        public float HeadFoot()
         {
-            if (ThemeController.TryResolverFor(TopBand, out var theme))
-            {
-                if (!theme.TryPixels("--ts-topbar-under", out _barUnder)) _barUnder = 0f;
-                if (!theme.TryPixels("--ts-topbar-fade", out _barRamp)) _barRamp = 0f;
-            }
             float foot = ButtonsFoot();
-            float height = TopBarRule.SolidTo(foot, _barUnder);
-            if (height <= 0f) return;
-            _solid = height;
-            if (Mathf.Abs(TopBand.resolvedStyle.height - height) > 0.01f) TopBand.style.height = height;
-            TopBand.Foot = foot;
+            if (float.IsNaN(foot) || !Head.FiltersShown || float.IsNaN(Head.FiltersFoot)) return foot;
+            return Mathf.Max(foot, Root.WorldToLocal(new Vector2(0f, Head.FiltersFoot)).y);
         }
-}
+
+        private float _placedFoot = float.NaN;
+
+        private void PlaceHead()
+        {
+            float foot = HeadFoot();
+            if (float.IsNaN(foot) || Mathf.Abs(foot - _placedFoot) < 0.5f) return;
+            _placedFoot = foot;
+            float row = ButtonsFoot();
+            if (!float.IsNaN(row) && Mathf.Abs(Stack.HeaderSlot.resolvedStyle.height - row) > 0.5f) Stack.HeaderSlot.style.height = row;
+            PlacePageRoom();
+            RecomputeStops();
+        }
+    }
 }

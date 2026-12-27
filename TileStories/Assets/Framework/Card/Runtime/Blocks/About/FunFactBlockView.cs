@@ -1,3 +1,6 @@
+// The fun_fact block (_3.1 Tier 1): one small card per fact.
+// Headed by its Heading, else «Did you know?»; flip (DC-308): a tap on the kit's tap turns a fact with a Back, its heading turns it
+// back; postcard: the fact at once on a tilted card. The hint asks the Flip icon by function.
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -5,11 +8,6 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The fun_fact block (_3.1 Tier 1): one small card per fact, headed by the fact's own Heading, else "Did you know?" (CardStrings),
-    // in small caps. Two looks -- flip (DC-308): the front shows the fact and, when the fact has a Back, «⟲ Tap to reveal»; a tap on
-    // the card turns it to its back, a tap on its heading turns it to the front again (a tap on the back's text is left to the text:
-    // a glossary word opens there); a fact with no Back is just shown, nothing to turn. Postcard: the fact shown at once on a tilted
-    // postcard. Each text is a CardTextView (paragraphs, glossary words). Only classes here.
     public sealed class FunFactBlockView : IBlockView
     {
         public sealed class Fact
@@ -20,9 +18,7 @@ namespace TileStories.Card
             public Label HintWords;
             public CardTextView Text;
             public CardTextView Back;
-            // Turned to its back
             public bool Revealed;
-            // Has a back to turn to (the flip look and a Back text)
             public bool Turns;
         }
 
@@ -62,7 +58,7 @@ namespace TileStories.Card
                 var fact = _facts.Take();
                 string own = read.ItemText(item, BuiltInBlocks.FunFactHeadingField);
                 fact.Heading.Words = own.Length > 0 ? own : cardHeading;
-                fact.Heading.style.color = StyleKeyword.Null;  // an open section inks it again (SectionSheets)
+                fact.Heading.style.color = StyleKeyword.Null;
                 fact.HintWords.text = hint;
                 fact.Text.Bind(paragraphs, context.Glossary);
                 fact.Back.Bind(back, context.Glossary);
@@ -80,7 +76,6 @@ namespace TileStories.Card
             _variantClass = null;
         }
 
-        // Turn a fact to its back or its front (a fact with nothing behind it stays on its front)
         public void SetRevealed(Fact fact, bool revealed)
         {
             revealed &= fact.Turns;
@@ -93,15 +88,13 @@ namespace TileStories.Card
             else fact.Text.CloseDefinition();
         }
 
-        private void OnTap(Fact fact, ClickEvent evt)
+        private void OnTap(Fact fact, bool heading)
         {
             if (!fact.Turns) return;
             if (!fact.Revealed) SetRevealed(fact, true);
-            // - once turned only the heading turns it back: a tap on the text belongs to the text (glossary words)
-            else if (evt.target == fact.Heading) SetRevealed(fact, false);
+            else if (heading) SetRevealed(fact, false);
         }
 
-        // One fact's small card, its tap wired once (the pool keeps it for every later bind)
         private Fact NewFact()
         {
             var fact = new Fact
@@ -114,13 +107,14 @@ namespace TileStories.Card
             fact.Heading.AddToClassList("card-fun__heading");
             fact.Hint.AddToClassList("card-fun__hint");
             fact.HintWords.AddToClassList("card-fun__hint-words");
-            fact.Hint.Add(new TsIcon("turn"));
+            fact.Hint.Add(new TsIcon(TsIcons.Flip));
             fact.Hint.Add(fact.HintWords);
             fact.Box.Add(fact.Heading);
             fact.Box.Add(fact.Text.Root);
             fact.Box.Add(fact.Back.Root);
             fact.Box.Add(fact.Hint);
-            fact.Box.RegisterCallback<ClickEvent>(evt => OnTap(fact, evt));
+            TsTap.Hook(fact.Box, () => OnTap(fact, false), look: TsTap.Looks.None);
+            TsTap.Hook(fact.Heading, () => OnTap(fact, true), look: TsTap.Looks.None);
             return fact;
         }
     }

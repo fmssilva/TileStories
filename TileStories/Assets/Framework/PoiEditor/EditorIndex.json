@@ -18037,7 +18037,7 @@
      "owner": "card",
      "status": "decided",
      "sub": "how the sheet opens and looks, the next card's peek, the mini player",
-     "help": "The card's default-look picks (the sheet and top band) are design cells (Style · Mode).",
+     "help": "The card's default-look picks (the sheet) are design cells (Style · Mode).",
      "block": "M1 · M12",
      "shown": "built (part)",
      "data": [
@@ -18090,7 +18090,7 @@
        "status": "decided",
        "data": "D.card.cardCfg",
        "part": "s1",
-       "help": "Scroll · Accordion, Open one at a time, top band, swipe strips.",
+       "help": "Scroll · Accordion, Open one at a time, swipe strips.",
        "block": "M1"
       },
       {
@@ -18172,7 +18172,7 @@
        "status": "decided",
        "data": "D.card.cardCfg",
        "part": "s1",
-       "help": "The sheet and top band picks.",
+       "help": "The sheet picks.",
        "block": "M1"
       },
       {

@@ -1,3 +1,6 @@
+// The Detail Card tab's Editor tests: its rows and popups for real.
+// Card Container, Block Library, Navigation and Card Content: drawn, picked, undone; every card_settings field edited.
+// U-CL-CARD-2: no Top Band row, no top_band field.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -16,7 +19,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // DetailCardEditorTabTests's shared ground: its set-up and helpers, so its own tests and its old-navigation ones stand on one fixture
     public abstract class DetailCardEditorTabFixture
     {
         protected const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
@@ -311,7 +313,6 @@ namespace TileStories.Editor.Tests
                         {
                             "open_stop" => (string)c.GetValue(s.container) == CardOptions.StopHalf ? CardOptions.StopPeek : CardOptions.StopHalf,
                             "full_height" => CardOptions.FullHeightCameraStrip,
-                            "top_band" => CardOptions.TopBandGlass,
                             "blocks" => CardOptions.BlocksCards,
                             _ => CardOptions.AudioQueue,
                         })));
@@ -325,8 +326,8 @@ namespace TileStories.Editor.Tests
                     edits.Add((f.Name, s => (s.dock ??= new CardDockSettings()).height_cm.Add(new CardDockHeight { family = BuiltInFamilies.About, cm = 7.5f })));
                 else Assert.Fail("no edit for card_settings field " + f.Name);
             }
-            Assert.AreEqual(10 + 1 + 11 + 20 + 3, edits.Count,
-                "every card_settings field (walked by reflection) has an edit: 10 wall-level (sections, on_the_wall and dock among them; the languages are the wall's own) + 1 components + 11 container (blocks the 11th) + 20 navigation (bar the 20th) + 3 demo card");
+            Assert.AreEqual(10 + 1 + 10 + 20 + 3, edits.Count,
+                "every card_settings field (walked by reflection) has an edit: 10 wall-level (sections, on_the_wall and dock among them; the languages are the wall's own) + 1 components + 10 container (no top_band: the head is the kit bar, U-CL-CARD-2) + 20 navigation (bar the 20th) + 3 demo card");
 
             foreach (var (name, change) in edits)
             {
@@ -575,6 +576,20 @@ namespace TileStories.Editor.Tests
             CollectionAssert.DoesNotContain(drawn.Select(d => d.Title).ToList(), "Default Mode", "the card's own Default Mode row is gone");
             Assert.AreEqual(AppThemePicks.ModeLight, _window.Record(TileStories.AppShell.AppShellRegistrations.Design).theme.mode, "a new wall opens light (D1)");
             Assert.IsNull(typeof(CardSettings).GetField("default_mode"), "the card's settings hold no mode");
+        }
+
+        [UnityTest]
+        public IEnumerator CardContainer_DrawsNoTopBandRow_TheCardsHeadIsTheKitBar()
+        {
+            var config = TwoPoiConfig();
+            _window = new PoiEditorWindowHost(config, "_showCardContainer");
+            OpenTab("card");
+            yield return _window.WaitForRepaint();
+            var drawn = new List<(string Title, Rect Rect)>();
+            yield return HelpTitlesDrawn(drawn);
+            Assert.Greater(drawn.Count, 3, "precondition: Card Container draws its rows");
+            CollectionAssert.DoesNotContain(drawn.Select(d => d.Title).ToList(), "Top Band", "the Top Band row is gone (U-CL-CARD-2)");
+            Assert.IsNull(typeof(CardContainerSettings).GetField("top_band"), "the card's settings hold no top band: its head is the kit bar");
         }
 
         [UnityTest]

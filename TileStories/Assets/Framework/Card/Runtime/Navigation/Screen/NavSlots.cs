@@ -1,3 +1,6 @@
+// The card sheet's navigation slots: TOP, BOTTOM and the MENU's element.
+// TOP is the card head's filter row (TsTopBar.Filters) while no page pins its own there; BOTTOM closes the bottom area; the MENU the overlay draws.
+// Which element is NavSlotRule's, when it shows CardChromeRule's; elements pooled per key; the Navigation Bar draws its own.
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
@@ -6,9 +9,6 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The card sheet's navigation slots (_3.2 section 4.2): TOP between the header and the stack, BOTTOM closing the bottom area, MENU
-    // drawn by the overlay owner; which element is NavSlotRule's, when it shows CardChromeRule's (CardChromeView); elements pooled per key.
-    // The slots wear the kit: the top a solid surface, the bottom a strip, both off while they hold the Navigation Bar (it draws its own).
     public sealed class NavSlots
     {
         public VisualElement Top { get; }
@@ -26,22 +26,23 @@ namespace TileStories.Card
 
         private readonly NavElementRegistry _registry;
         private readonly VisualElement _sheetRoot;
+        private readonly TsTopBar _head;
         private readonly Dictionary<string, ElementPool<INavElementView>> _pools = new();
 
-        public NavSlots(VisualElement sheetRoot, ScrollView stackScroll, VisualElement bottomArea, NavElementRegistry registry)
+        public NavSlots(VisualElement sheetRoot, TsTopBar head, VisualElement bottomArea, NavElementRegistry registry)
         {
             _registry = registry;
             _sheetRoot = sheetRoot;
+            _head = head;
             Top = new VisualElement { name = "poi-card-nav-top" };
             Top.AddToClassList("poi-card__nav-top");
-            TsSurface.Wear(Top, "solid", "l", false);
-            sheetRoot.Insert(sheetRoot.IndexOf(stackScroll), Top);
             Top.style.display = DisplayStyle.None;
             Bottom = new VisualElement { name = "poi-card-nav-bottom" };
             Bottom.AddToClassList("poi-card__nav-bottom");
             TsSurface.Strip(Bottom, true);
             bottomArea.Add(Bottom);
             Bottom.style.display = DisplayStyle.None;
+            head.FiltersChanged += () => { if (_head.FiltersRow == null && TopView != null) _head.Filters(Top); };
         }
 
         public void Bind(CardNavModel model, NavController nav, BlockBindContext context)
@@ -60,6 +61,7 @@ namespace TileStories.Card
             var bottom = BindSlot(Bottom, NavSlotRule.BottomElement(settings, model, ElementOf(NavSlotKeys.Bottom)), model, nav, context);
             BottomView = bottom.View;
             BottomKey = bottom.Key;
+            SeatTop();
             string menuKey = NavSlotRule.MenuElement(settings, model, ElementOf(NavSlotKeys.Menu));
             if (menuKey != null && PoolOf(menuKey).Take() is { } menu)
             {
@@ -84,7 +86,7 @@ namespace TileStories.Card
             host.pickingMode = PickingMode.Ignore;
             Top.EnableInClassList(TopBarClass, !bottom);
             Bottom.EnableInClassList(BottomBarClass, bottom);
-            TsSurface.Off(host, true);
+            if (bottom) TsSurface.Off(host, true);
             _sheetRoot.EnableInClassList(SheetBarBottomClass, bottom);
             if (bottom)
             {
@@ -96,7 +98,15 @@ namespace TileStories.Card
                 TopView = Bar;
                 TopKey = NavBarView.ElementKey;
             }
+            SeatTop();
         }
+
+        private void SeatTop()
+        {
+            if (_head.FiltersRow == null || _head.FiltersRow == Top) _head.Filters(TopView != null ? Top : null);
+        }
+
+        public bool TopHidden { set { if (_head.FiltersRow == Top) _head.FiltersHidden = value; } }
 
         public void Unbind()
         {
@@ -110,7 +120,6 @@ namespace TileStories.Card
             }
             Top.RemoveFromClassList(TopBarClass);
             Bottom.RemoveFromClassList(BottomBarClass);
-            TsSurface.Off(Top, false);
             TsSurface.Off(Bottom, false);
             Top.pickingMode = PickingMode.Position;
             Bottom.pickingMode = PickingMode.Position;
@@ -126,6 +135,7 @@ namespace TileStories.Card
             MenuKey = null;
             Top.style.display = DisplayStyle.None;
             Bottom.style.display = DisplayStyle.None;
+            SeatTop();
         }
 
         private (INavElementView View, string Key) BindSlot(VisualElement slot, string key, CardNavModel model, NavController nav, BlockBindContext context)

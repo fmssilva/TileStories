@@ -275,9 +275,10 @@ namespace TileStories.Tests
         public static Rect VisibleStack(PoiCardSheetView sheet)
         {
             var reach = ReachableStack(sheet);
-            var band = sheet.TopBand;
-            if (band.resolvedStyle.display == DisplayStyle.None || band.resolvedStyle.opacity < 0.01f) return reach;
-            float top = Mathf.Max(reach.yMin, sheet.Root.worldBound.yMin + sheet.BandFoot);
+            var head = sheet.Head;
+            float foot = sheet.HeadFoot();
+            if (head.resolvedStyle.display == DisplayStyle.None || head.resolvedStyle.opacity < 0.01f || float.IsNaN(foot)) return reach;
+            float top = Mathf.Max(reach.yMin, sheet.Root.worldBound.yMin + foot);
             return Rect.MinMaxRect(reach.xMin, top, reach.xMax, Mathf.Max(top, reach.yMax));
         }
 
@@ -326,12 +327,9 @@ namespace TileStories.Tests
         public static float UnderTheTopShade(VisualElement e)
         {
             float top = e.worldBound.yMin;
-            var band = e.panel.visualTree.Q("poi-card-band");
-            if (band == null || band.resolvedStyle.display != DisplayStyle.Flex) return top;
-            top = Mathf.Max(top, band.worldBound.yMax);
-            var fade = band.Q("fade");
-            if (fade != null && band.resolvedStyle.opacity > 0f && fade.resolvedStyle.display == DisplayStyle.Flex) top = Mathf.Max(top, fade.worldBound.yMax);
-            return top;
+            var band = e.panel.visualTree.Q<TsTopBar>(CardFlowHeader.Block)?.TopBand;
+            if (band == null || band.resolvedStyle.display != DisplayStyle.Flex || band.resolvedStyle.opacity <= 0f) return top;
+            return Mathf.Max(top, band.worldBound.yMax);
         }
 
         public static IEnumerator TapInReach(PoiCardSheetView sheet, VisualElement e)
@@ -425,7 +423,7 @@ namespace TileStories.Tests
             Box(sheet.Slots.Top);
             Box(sheet.Slots.Bottom);
             Box(sheet.BottomArea);
-            text.Append(sheet.TopBand.resolvedStyle.opacity.ToString("F2")).Append('|');
+            text.Append(sheet.Head.resolvedStyle.opacity.ToString("F2")).Append('|');
             if (sheet.Slots.Bar != null && sheet.Slots.Bar.Drawing.Sliding) text.Append("bar sliding ").Append(sheet.Slots.Bar.Drawing.Centre.ToString("F1")).Append('|');
             int running = RunningTransitions(sheet.Layer.panel);
             if (running > 0) text.Append(running).Append(" transitions|");

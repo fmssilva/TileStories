@@ -1,5 +1,5 @@
-/* The media family's looks (_3.1 Tier 2) and the card's picture parts: CardImage, the header's hero, the gallery, the
-   full-screen view (TakeoverView), before / after and zoom. Written only with var(--ts-*) tokens (CardTokens.uss).
+/* The media family's looks and the card's picture parts.
+   CardImage, the header's hero, the gallery, the full-screen view (TakeoverView), before / after and zoom (_3.1 Tier 2). Written only with var(--ts-*) tokens (CardTokens.uss).
    Added to the card by its host after CardParts.uss (PoiCardHost / CardGalleryHarness blockStyles). */
 
 /* ---- CardImage: one picture in a clipped frame; the "unavailable" words instead of a picture that cannot be shown ---- */
@@ -173,6 +173,11 @@
     white-space: normal;
     margin: 0 0 var(--ts-space-1) 0;
     padding: 0;
+}
+
+/* One title on the screen: while the card's head shows the place's name (HeroRule.BarShowsTitle), the hero's own title steps out */
+.card-hero--title-handed .card-hero__title {
+    opacity: 0;
 }
 
 .card-hero--narrow .card-hero__title {

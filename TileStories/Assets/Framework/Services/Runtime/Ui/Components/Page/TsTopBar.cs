@@ -317,9 +317,10 @@ namespace TileStories.Services
             float h = foot - dy + _tail;
             if (_head != null && host == _head && !float.IsNaN(at.height) && at.height > 0f) h = FiltersShown ? Mathf.Max(at.height, h) : at.height;
             if (Mathf.Abs(_top.resolvedStyle.height - h) > 0.5f) _top.style.height = h;
-            HoldElement = FiltersShown ? FiltersFace : lowest;
+            HoldElement = FiltersShown ? FiltersFace : lowest ?? (Bar.resolvedStyle.display == DisplayStyle.None ? null : Bar);
             float bandTop = float.IsNaN(origin.y) ? me.y + dy : origin.y + oy;
             float auto = HoldElement == null || float.IsNaN(bandTop) ? 0f : HoldElement.worldBound.center.y - bandTop;
+            if (host != null && host != _head && !float.IsNaN(at.height) && at.height > 0f && at.height < foot - dy + _tail) auto = Mathf.Max(auto, at.height);
             HoldAt = TopBarRule.HoldOf(TopBarRule.HoldPx(float.IsNaN(_holdPoint) ? _themeHold : _holdPoint, float.IsNaN(auto) ? 0f : auto, h), h);
             if (TopVolume is { } v) v.TopHold = HoldAt;
         }
@@ -354,7 +355,20 @@ namespace TileStories.Services
         public VisualElement FiltersRow { get; private set; }
         public VisualElement FiltersBox => _filtersBox;
         public TsDivider FiltersLine { get; private set; }
-        public bool FiltersShown => FiltersRow != null && _filtersBox != null;
+        public bool FiltersShown => FiltersRow != null && _filtersBox != null && !_filtersHidden;
+        private bool _filtersHidden;
+
+        public bool FiltersHidden
+        {
+            get => _filtersHidden;
+            set
+            {
+                if (_filtersHidden == value) return;
+                _filtersHidden = value;
+                if (_filtersBox != null) _filtersBox.style.visibility = value ? Visibility.Hidden : StyleKeyword.Null;
+                FitBand();
+            }
+        }
 
         public float FiltersFoot => FiltersShown ? _filtersBox.worldBound.yMax : float.NaN;
 
@@ -370,10 +384,12 @@ namespace TileStories.Services
                 if (FiltersRow.parent == _filtersBox) FiltersRow.RemoveFromHierarchy();
             }
             FiltersRow = row;
+            _filtersHidden = false;
             if (row == null)
             {
                 if (_filtersBox != null) _filtersBox.style.display = DisplayStyle.None;
                 FitBand();
+                FiltersChanged?.Invoke();
                 return;
             }
             if (_filtersBox == null)
@@ -387,11 +403,19 @@ namespace TileStories.Services
                 _filtersBox.RegisterCallback<GeometryChangedEvent>(_ => FitBand());
             }
             row.AddToClassList(FiltersRowClass);
+            _filtersBox.style.visibility = _filtersHidden ? Visibility.Hidden : StyleKeyword.Null;
             if (row is TsFilterPanel flat) flat.Flat = _form == InPanel;
             _filtersBox.Add(row);
             _filtersBox.style.display = DisplayStyle.Flex;
             FitBand();
+            FiltersChanged?.Invoke();
         }
+
+        public event Action FiltersChanged;
+
+        public const string InsetClass = RootClass + "--inset";
+
+        public bool Inset { get => ClassListContains(InsetClass); set => EnableInClassList(InsetClass, value); }
 
         public bool WhereLit { get => Where.Cta; set => Where.Cta = value; }
 

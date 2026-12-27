@@ -706,9 +706,10 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator ARealJumpToEachGroup_LandsItsStartWholeBelowTheTopBand([Values(CardOptions.TopBandFade, CardOptions.TopBandGlass)] string band)
+        public IEnumerator ARealJumpToEachGroup_LandsItsStartWholeBelowTheHead()
         {
-            yield return Open(c => c.container.top_band = band);
+            const string band = "head";
+            yield return Open();
             var bar = Sheet.Slots.Bar;
             Assert.IsNotNull(bar, "precondition: the default Navigation Bar");
             Assert.Greater(bar.Entries.Count, 2, "precondition: the Ribeira Palace has several groups");
@@ -725,11 +726,12 @@ namespace TileStories.Tests
                 Assert.IsNotNull(section, "precondition: group " + i + "'s first block sits in an open section");
                 Assert.IsTrue(Stack.Sheets.IsFirstShown(slot), "precondition: the jump lands the section, its Start in view");
                 Assert.IsFalse(Sheet.Root.Q(className: BlockStackView.BarsOnHeroClass) != null || Sheet.Root.ClassListContains(BlockStackView.BarsOnHeroClass),
-                    "precondition: past the hero, the Top Band is drawn");
+                    "precondition: past the hero");
                 var start = section.Open.Edge.worldBound;
-                float bandFoot = Sheet.Root.worldBound.yMin + Sheet.BandFoot;
+                var pinned = Sheet.Stack.HeaderSlot;
+                float bandFoot = Sheet.Root.worldBound.yMin + Mathf.Max(Sheet.HeadFoot(), pinned.layout.yMax + pinned.resolvedStyle.marginBottom);
                 string what = $"{band} group {i} '{bar.Drawing.Items[bar.Actions.Count + i].Label.text}'";
-                Assert.GreaterOrEqual(start.yMin, bandFoot - onePixel, what + ": the Start's top below the Top Band's foot (" + start.yMin + " vs " + bandFoot + ")");
+                Assert.GreaterOrEqual(start.yMin, bandFoot - onePixel, what + ": the Start's top below the head's foot (" + start.yMin + " vs " + bandFoot + ")");
                 float range = Scroll.contentContainer.layout.height - Scroll.contentViewport.layout.height;
                 if (Scroll.scrollOffset.y < range - 1f)
                 {

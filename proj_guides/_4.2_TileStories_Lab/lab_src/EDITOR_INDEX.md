@@ -53,7 +53,7 @@ The rule for every value that varies by the visitor's options. It is the Lab's `
 
 | Kind | Varies by | Fields (the Lab's declarations) |
 |---|---|---|
-| design | Style · Mode | the theme's closed choices, the app's and a wall's (`D.app.theme.*`, `D.wall.theme.*`: accent, roundness, density, glass, motion, edges, cards, shadows, focus); the card's section start, dividers and motion, each section's start, the top band; the capture frame; every component option that declares it (`components/registry.js`) |
+| design | Style · Mode | the theme's closed choices, the app's and a wall's (`D.app.theme.*`, `D.wall.theme.*`: accent, roundness, density, glass, motion, edges, cards, shadows, focus); the card's section start, dividers and motion, each section's start; the capture frame; every component option that declares it (`components/registry.js`) |
 | words | Language · Audience | content words: the blocks' and the story's elements, Open Row words, the hero's title, eyebrow and line, the sections' names, the guide's steps (Says, Tell me more, After the gesture, the asks), the quiz (question, answers, why, hint), the guess, the find's name, the tour's end questions, the terms' names, definitions and phrases, the props' and medals' names, the mascot's introduction and every word a guidance item owns |
 | ui | Language | the app's own words (`D.words.tx`: the word table) |
 | a row's own list | as declared | the mascot's character (`D.guide.azuModel`), Idle variety (`D.guide.idleOn`) and the ladder (`D.guide.ladder.*`): Audience; the guidance's At most a tour: Depth; Talkativeness's pace and ratio (`D.guidance.pace`, `D.guidance.ratio.*.*`): Audience × Depth |
@@ -1896,7 +1896,7 @@ Setting up a card, in order: 4.3 Blocks (elements and their named styles, the bl
 
 *how the sheet opens and looks, the next card's peek, the mini player*
 
-The card's default-look picks (the sheet and top band) are design cells (Style · Mode).
+The card's default-look picks (the sheet) are design cells (Style · Mode).
 
 - **Scope:** App · **Owner:** The card · **Status:** decided · **Block:** M1 · M12 · **Shown:** built (part) 1 of 2
 - **Data:** `D.card.cardCfg`, `container`, `navigation.layout`, `accordion_one_open`
@@ -1907,12 +1907,12 @@ The card's default-look picks (the sheet and top band) are design cells (Style �
 | Row | Status | Data | Part | What it is |
 |---|---|---|---|---|
 | Sheet | decided | `D.card.cardCfg` | `s1` | Enable, opens at, half max, full, tap outside, the phone's Back. |
-| Card layout | decided | `D.card.cardCfg` | `s1` | Scroll · Accordion, Open one at a time, top band, swipe strips. |
+| Card layout | decided | `D.card.cardCfg` | `s1` | Scroll · Accordion, Open one at a time, swipe strips. |
 | Next card peek | decided | `D.card.cardCfg` | `s1` | At Peek a chip names the next place in the wall's order; a tap opens its card at Half. |
 | Mini player → app.design-system.ui-components | decided |  | `s1` | Reference: the Mini player is one shared component (1.2.5 › Mini body): its look, resume and keeping the audio; its place on the main screen is 1.3.4's. |
 | Mini player › Controls while the guide talks | decided | `D.guide.miniCtl` | `s1` | Row 1 of the Mini while the guide talks, minimised or on the wall: the capsule and -10 s (the default) · the capsule, -10 s and Stop · Tap on the line (no buttons). Row 2 is the live caption. The guide strip at the foot of the card (half and full screen) takes the same choice; its Up to the guide options is always there. *field guide:tour.mini_ctl; options The capsule and -10 s · The capsule, -10 s and Stop · Tap on the line; default "pause".* |
 | Mini player › The guide's button with no tour | decided | `D.guide.ask.mini_cta` | `s1` | While the card stands minimised (the Mini only, or the tablet and the Mini) and no tour plays: the guide's lit Avatar button in the Mini (the default), its tap opening the guide's panel over the Mini with the place's questions; Hidden leaves the Mini to the place. While the guide talks its capsule stands there instead. *field guide:ask.mini_cta; options The lit button · Hidden; default true.* |
-| Look | decided | `D.card.cardCfg` | `s1` | The sheet and top band picks. |
+| Look | decided | `D.card.cardCfg` | `s1` | The sheet picks. |
 | Mode a visitor starts on → app.design-system.looks | decided |  | `s1` | Reference: light or dark until the visitor picks is 1.2.1 Looks' (its one row). |
 | **Sound** | decided |  | `s1snd` | The cue each card event plays (one pick each from 1.4's cues, with its own Try). |
 | › The card opens (cue) | decided | `D.card.sound.open` | `s1snd` | The cue this card event plays, or None. *default "open".* *Note: Options: None + each cue of 1.4; default open/tap/jump/slide/locate (each equals its own id).* |

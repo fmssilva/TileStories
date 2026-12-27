@@ -1,3 +1,6 @@
+// The hero's measuring instrument (_3.3 P4.4a), run on demand.
+// The Lamp and The Painting, two languages: the sheet's stops, the pinned header, the head's title and the hero's frame, noted per case;
+// Peek, Half and Full rendered, cropped to the sheet.
 using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
@@ -11,10 +14,6 @@ using System.Linq;
 
 namespace TileStories.Tests
 {
-    // The measuring instrument of _3.3 P4.4a (the header and the hero), run only while TestEvidence/Hero/MEASURING names a phase
-    // (LookMeasure): The Lamp and The Painting, English and Portuguese, on the card's default navigation (the Navigation Bar; another
-    // component's options are measured in that component's own fixture) -- the sheet's three stops, the pinned header's height, the
-    // title's height and the hero's frame, noted per case; Peek, Half and Full rendered, cropped to the sheet.
     [Category("Card")]
     [MeasuringOnly(LookMeasure.Hero)]
     public class HeroMeasureSceneTests : SearchSceneFixture
@@ -26,22 +25,19 @@ namespace TileStories.Tests
         public IEnumerator TheCard_AtPeekHalfAndFull([ValueSource(nameof(Pois))] string poi, [ValueSource(nameof(Languages))] string language)
         {
             string phase = LookMeasure.RequirePhase(LookMeasure.Hero);
-            // - the card opens in the first language of the wall's list
             Session.Config.langs = WallLanguageRule.Of(language, language == "en" ? "pt" : "en");
             SelectionEventBus.Select(poi);
             yield return CardTestInput.Settle();
             var sheet = Card.Sheet;
             Assert.IsTrue(sheet.IsOpen, "precondition: " + poi + "'s card is open");
-            // - the test owns time: the hero's pan holds still at its start for every render (the pan itself: PoiCardHeroSceneTests)
             var hero = sheet.Stack.HeaderView;
             var realClock = hero.Clock;
             hero.Clock = () => 0f;
-            // - and the card's moving light (glass, rim) and the live wall behind the glass hold still too, or no render ever settles
             CardTestInput.HoldTheWallStill(sheet);
 
             sheet.SetStop(SheetStopRule.Stop.Half);
             yield return CardTestInput.Settle();
-            var title = sheet.Root.Q(className: "card-header__title");
+            var title = sheet.Head.Title;
             Assert.IsNotNull(title, "precondition: the card has its title");
             var heroPart = hero.HeroPart;
             var stops = sheet.Stops;

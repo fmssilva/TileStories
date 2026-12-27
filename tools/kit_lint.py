@@ -54,6 +54,10 @@ Checks (each a section in the output):
                         `.HeadRow`, `.ControlRow` or `.Top`, any `.FilterRow` / `.ControlRow`, or any `.Top.Hold(` / `.Top.Filters(`; the dock's head is its Top bar In panel and a
                         page reaches it only by TsSheet.Seat / SetLine / Panel (or its skeleton's SetLine / Panel). Demos (Dev/) and tests
                         are not read. No baseline: born at 0.
+  24 card head by hand U-CL-CARD-2 (27 Dec): in the card (Framework/Card), a ✕ / ‹ / ⌄ made outside the kit Top bar (a
+                        `new TsIconButton(TsIcons.Close|Back|Down`, `TsTopBar.Slot(TsIcons.Close|Back|Down`, a tappable
+                        `new TsChevron(TsChevron.Left|Down, look, tapped)`) or a head row class of its own
+                        (`class …MenuHeader` / `…HeadRow`); the card's heads (Peek, Half, Full, menu) are TsTopBar's. No baseline: born at 0.
                         U-WC2-6b: See through's rule (ItemSeeThroughRule) and the full ground (a glass source's Blurry / Covers) are the
                         skeleton's too, and a runtime sheet outside the kit styles no ts-item-page selector (its full, See through, ground)
   15 icon by name     U-ICONS-1 (23 Dec): a drawing name (UiIcons) as a string in an icon position (new TsIcon/TsIconButton/
@@ -895,6 +899,15 @@ OWNER_RULES = (
               (KIT_UI,),
               "a page's hand on a dock's head: TsSheet.Seat(page, line) / SetLine / Panel, or its skeleton's SetLine / Panel (kit.md TsSheet)",
               ("FilterRow", "HeadRow", "ControlRow", "Top")),
+    OwnerRule("24 card head by hand", "card head by hand",
+              r"\bnew\s+TsIconButton\s*\(\s*TsIcons\s*\.\s*(?:Close|Back|Down)\b|\bTsTopBar\s*\.\s*Slot\s*\(\s*TsIcons\s*\.\s*(?:Close|Back|Down)\b"
+              r"|\bnew\s+TsChevron\s*\(\s*TsChevron\s*\.\s*(?:Left|Down)\s*,[^,;()]*,"
+              r"|\bclass\s+\w*(?:MenuHeader|HeadRow)\b",
+              # the card's heads are the kit Top bar's: its Close, Back and Down (U-CL-CARD-2)
+              (KIT_UI,),
+              "a card head by hand: the card's ✕, ‹ and ⌄ and its menu's head are TsTopBar's (Close, Back, Down; Form InPanel for a menu)",
+              ("TsIconButton", "Slot", "TsChevron", "MenuHeader", "HeadRow"),
+              scope=lambda p, code: p.startswith("Assets/Framework/Card/")),
 )
 
 
@@ -1293,10 +1306,10 @@ SECTION_OF_TAG = {"literal ratchet": "1 literal ratchet", "one glass": "7 one gl
                   "order in assets": "20 order in assets", **{r.tag: r.section for r in OWNER_RULES}}
 SECTION_ORDER = ["1 literal ratchet", "7 one glass", "8 client pages", "9 domain UI classes", "10 path by hand", "11 raw controls",
                  "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name", "16 icon outside the list", "18 world order by hand",
-                 "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "other"]
+                 "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "24 card head by hand", "other"]
 # sections born with U-KIT-GUARD2: every baseline line says why it stays (its finding, its round)
 REASONED = {"10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name",
-            "18 world order by hand", "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand"}
+            "18 world order by hand", "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "24 card head by hand"}
 NAMES_OWNER = re.compile(r"\bfinding \d+|\bU-[A-Z0-9]+")
 COUNTED = re.compile(r"^(.*) x(\d+) \(([^()]+)\)$")
 
@@ -1385,6 +1398,7 @@ BLOCK_WHY = {
     "21 helper by hand": "helper parts built outside Helpers (U-KIT-HELPERS-1 snapshot); a line leaves with its HELPERS round",
     "22 item by hand": "an item page's divider, full view or Back inside outside TsItemPage (U-KIT-ITEM snapshot); a reason a line",
     "23 dock head by hand": "never baselined: a page reaches the dock's head by TsSheet.Seat / SetLine / Panel (U-KIT-DOCKHEAD)",
+    "24 card head by hand": "never baselined: the card's heads are TsTopBar's (U-CL-CARD-2)",
     "other": "problems with no section tag",
 }
 

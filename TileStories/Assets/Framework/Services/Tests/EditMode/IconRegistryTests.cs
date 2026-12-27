@@ -316,12 +316,7 @@ namespace TileStories.Editor.Tests
         private const string IconsOwner = "Assets/Framework/Services/Runtime/Ui/Components/Icons/";
         private static readonly Dictionary<string, int> StillByName = new()
         {
-            ["Assets/Framework/Card/Runtime/Audio/Screen/CardMiniFace.cs"] = 1, ["Assets/Framework/Card/Runtime/Blocks/About/FunFactBlockView.cs"] = 1,
-            ["Assets/Framework/Card/Runtime/Blocks/Community/FeedbackBlockView.cs"] = 3, ["Assets/Framework/Card/Runtime/Blocks/Media/PreviewBlockView.cs"] = 1,
-            ["Assets/Framework/Card/Runtime/Blocks/Media/VideoPanel.cs"] = 1, ["Assets/Framework/Card/Runtime/Blocks/Play/CollectBlockView.cs"] = 1,
-            ["Assets/Framework/Card/Runtime/Elements/PullQuoteElement.cs"] = 1, ["Assets/Framework/Card/Runtime/Sheet/CardActions.cs"] = 2,
-            ["Assets/Framework/Card/Runtime/Sheet/CardShowActions.cs"] = 1, ["Assets/Framework/Card/Runtime/Sheet/Screen/CompactRowView.cs"] = 1,
-            ["Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs"] = 2,
+            ["Assets/Framework/Card/Runtime/Blocks/Play/CollectBlockView.cs"] = 1,
             ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryLevels.cs"] = 5, ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryMediaControls.cs"] = 4,
             ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryPages.cs"] = 2, ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGallerySheet.cs"] = 2,
             ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV11Page.cs"] = 1, ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs"] = 22,

@@ -1,8 +1,6 @@
-// POIEditorToolWindow.DetailCardHelp.cs
-//
-// Partial: every text of the Detail Card tab and of Specific Marker > Card Content -- option labels, (i) help
-// texts and the Scene / Playmode / Device Test guides. Framework-authored and app-agnostic: they name Editor Tab
-// controls, never a project doc, a code file or one wall's own content (_5.1_Editor_Tab.md, "Domain Manual Tests").
+// Partial: every text of the Detail Card tab and of Card Content.
+// Option labels, (i) help texts and the Scene / Playmode / Device Test guides; Framework-authored and app-agnostic:
+// they name Editor Tab controls, never a project doc, a code file or one wall's own content.
 
 using System.Collections.Generic;
 using System.Linq;
@@ -13,9 +11,7 @@ namespace TileStories.Editor
 {
     public partial class POIEditorToolWindow
     {
-        // Open At labels, in CardOptions.OpenStops order
         private static readonly string[] CardOpenStopLabels = { "Peek (title only)", "Half" };
-        // Demo Stop labels, in CardOptions.DemoStops order
         private static readonly string[] CardDemoStopLabels = { "Peek (title only)", "Half", "Full" };
 
         private const string CardEnabledHelp =
@@ -32,7 +28,6 @@ namespace TileStories.Editor
         private const string CardNoLanguageNote =
             "No language: card texts cannot be written. Add at least one language code in Languages.";
 
-        // {0} = the field's label, {1} = the language code
         private const string PerLanguageAssetRowHelp =
             "The {0} a visitor reading in '{1}' gets: a file recorded or written in that language, inside the Media Folder. Empty: " +
             "the {0} above, the same file for every language.";
@@ -50,12 +45,6 @@ namespace TileStories.Editor
         private const string CardHalfHeightHelp =
             "The most of the screen height the Half stop may cover (0.25 to 0.40). Keeps the wall visible above the card; " +
             "dragging up again opens it full.";
-
-        private const string CardTopBandHelp =
-            "What the card's top row (the close and settings marks, the card's title) sits on once the visitor scrolled past the hero's " +
-            "picture. Fade (the default): the card's own colour, solid behind the row, then fading to nothing below it, so the content " +
-            "dissolves under the row with no edge. Glass: a dense glass band with a thin line at its foot. Over the hero's picture neither " +
-            "shows: the marks sit on the picture.";
 
         private const string CardFullHeightHelp =
             "How high the card rises at its Full stop. To The Top (the default): up to the top of the screen, below the phone's status bar " +
@@ -92,7 +81,6 @@ namespace TileStories.Editor
             "end of a swipe the last card is whole. Off: whole cards only, at rest and at the end. A strip whose cards all fit shows no " +
             "slice either way.";
 
-        // Placed Model Control moved here from Navigation (_3.2 audit section 4): it is the AR placement's chip, not a way to move in the card
         internal const string CardBlockEmphasisHelp =
             "How this block's frame stands out among the others. Normal (the default): an opaque surface inside a metal rim, with a soft " +
             "shadow in Light. Featured: a deeper shadow and a larger title -- for the one or two blocks the card should push. Quiet: a " +
@@ -183,6 +171,8 @@ namespace TileStories.Editor
             "- Full Height: at full, To The Top reaches the top of the screen; set Leave A Camera Strip and the open card drops to leave a " +
             "strip of the camera above it, at once. Drag the grabber down or press Back: the card lowers to Half either way.\n" +
             "- Close it three ways: the X; drag it down below the title; tap empty camera space (only while Tap Outside Closes is on).\n" +
+            "- The head: the X, the title and the card's buttons sit inside the app's one top bar, full width from the top edge, its fade " +
+            "under them over the picture and the text alike. Its look is the theme's (1.2.2 Surfaces); the card has no head row of its own.\n" +
             "- Tap another marker while it is open: the card keeps its height and shows the new point.\n" +
             "- Enable Detail Card off: a tap still selects the marker, no card opens.\n" +
             "- Languages: put another language first; the card shows that language (a missing text falls back to the FIRST language, then " +
@@ -226,7 +216,6 @@ namespace TileStories.Editor
             "and session files are kept. The notice names what was cleared and what was kept. It never changes the wall's data. " +
             "A card open in Play Mode closes.";
 
-        // Why one question row of a Knowledge Check is not shown for the look it will be drawn in
         internal static string CardQuestionProblemText(int rowNumber, KnowledgeCheckRule.Problem problem, string variant)
         {
             string row = "Row " + rowNumber + " of Questions is not shown: ";
@@ -313,7 +302,6 @@ namespace TileStories.Editor
             "GLOSSARY\n" +
             "- Tap a linked word with a real finger: the definition opens; a slow drag across the text scrolls the card instead.";
 
-        // _3.1 step 13
         private const string CardDefaultMediaLibraryHelp =
             "This wall's own default media library, if it has one: a CardMediaLibrary asset (Create > TileStories > Card Media " +
             "Library) placed inside a Resources folder of the wall, written as the part after Resources/ (a framework default " +
@@ -350,38 +338,30 @@ namespace TileStories.Editor
             "DEFAULT MEDIA\n" +
             "- Open a point whose card uses a default picture, audio clip or video: it shows exactly as it did in Play Mode.";
 
-        // A Color field holds text that is not a colour the card accepts
         internal static string CardColorInvalidText(string fieldLabel, string typed) =>
             fieldLabel + " '" + typed.Trim() + "' is not a colour: write it as #RRGGBB (for example #1F3F8F), or pick it. " +
             "Until then the card leaves this row out.";
 
-        // A Url field holds text that is not a link the card opens (WebLinkRule)
         internal static string CardUrlInvalidText(string fieldLabel, string typed) =>
             fieldLabel + " '" + typed.Trim() + "' is not a web link the card opens: write the whole address, starting with https:// " +
             "(for example https://maps.example.org/place). Until then the card shows no button for it.";
 
-        // A Time field holds text TimeCodeRule cannot read
         internal static string CardTimeInvalidText(string fieldLabel, string typed) =>
             fieldLabel + " '" + typed.Trim() + "' is not a time: write minutes:seconds (1:30), hours:minutes:seconds (1:02:03) or seconds (90). " +
             "Until then the card leaves this row out.";
 
-        // A Compare Points block names its own point in Compare With
         internal const string CardCompareWithItselfNote =
             "Compare With is this point itself: the card shows the same condition twice. Pick another point.";
 
-        // The card offers one action in more than one place (RepeatedActionRule): the action, how many times, and every offer by what the
-        // Editor shows (the kind, its look, the button's own words), never a block key
         internal static string CardRepeatedActionText(RepeatedActionRule.Repeat repeat, string targetName = "")
         {
             var offers = new List<string>();
             foreach (var offer in repeat.Offers) offers.Add(CardOfferName(offer));
-            // - an Open Block repeat is about ONE target (two buttons to different blocks are no repeat): say which
             string what = "\"" + CardActionName(repeat.Action) + "\"" + (targetName.Length > 0 ? " to " + targetName : "");
             return "This card offers " + what + " " + repeat.Offers.Count + " times: " + string.Join("; ", offers) +
                    ". Keep the one that suits the card and delete the others.";
         }
 
-        // Why a BlockRef field's pick leads nowhere (BlockRefRule.Check), naming the block it points at as Card Content does
         internal static string CardBlockRefProblemText(string label, BlockRefRule.Problem problem, string targetName) => problem switch
         {
             BlockRefRule.Problem.Blank => label + ": no block is picked, so the card leaves this jump out. Pick the block it should open.",
@@ -397,14 +377,12 @@ namespace TileStories.Editor
             _ => "",
         };
 
-        // One offer as the developer finds it in Card Content: "Actions (sticky_cta, pinned to the footer) saying \"See it\""
         private static string CardOfferName(RepeatedActionRule.Offer offer)
         {
             string name = offer.Definition.DisplayName + " (" + offer.Variant + (offer.Pinned ? ", pinned to the footer" : "") + ")";
             return offer.Words.Length > 0 ? name + " saying \"" + offer.Words + "\"" : name;
         }
 
-        // An action as the Actions block's Action row names it
         private static string CardActionName(string action)
         {
             var field = BuiltInBlocks.Actions.Field(BuiltInBlocks.ActionsItemsField)?.ItemFields?.FirstOrDefault(f => f.Key == BuiltInBlocks.ActionsActionField);
@@ -412,18 +390,13 @@ namespace TileStories.Editor
             return at >= 0 && field.OptionLabels != null ? field.OptionLabels[at] : action;
         }
 
-        // A Poll block holds more options with words than it shows
         internal static string CardPollExtraOptionsText(int hidden) =>
             "A poll shows at most " + PollRule.MaxOptions + " options: the last " + hidden + (hidden == 1 ? " option is" : " options are") + " not shown. Delete " +
             (hidden == 1 ? "it" : "them") + " or merge options.";
 
-        // A Dialogue block has rows that will not show, listed by their row number in the Lines table
         internal static string CardDialogueEmptyRowsText(IReadOnlyList<int> rows) =>
             "Not shown: " + (rows.Count == 1 ? "line " : "lines ") + string.Join(", ", rows) + " (a row with no words in Line).";
 
-        // A Dialogue block holds a Reply whose Choice has no words, so the visitor can never pick it: the row (its number in the Lines table), the
-        // reply and the Choice to write. Choice n shows only once Choice n-1 has words, so when an earlier Choice is empty too the text names THAT
-        // Choice first, a field the developer can see
         internal static string CardDialogueHiddenReplyText(DialogueRule.HiddenReply reply)
         {
             string head = "Line " + reply.Row + ": Reply " + reply.Slot + " has text but Choice " + reply.Slot + " is empty: ";
@@ -433,23 +406,18 @@ namespace TileStories.Editor
                   reply.Slot + " to see it.";
         }
 
-        // A block with Show After Reading on is not the last content block of the card
         internal const string CardShowAfterReadingMidCardNote =
             "Show After Reading is on, but this block is not the last one before Sources: it appears when the visitor reaches the end of the card, " +
             "so here it would appear above them, where nobody is looking, and push the blocks below it down. Move it to the end of the card " +
             "(only Sources may follow it), or turn Show After Reading off.";
 
-        // An Actions block in the Sticky look holds more buttons than the one it shows
         internal static string CardStickyExtraButtonsText(int hidden) =>
             "Sticky shows only the first button: the other " + hidden + (hidden == 1 ? " row is" : " rows are") +
             " not shown. Pick Circles or Pill Row to show every button.";
 
-        // A block text links a word the Glossary does not have
         internal static string CardGlossaryMissingText(IReadOnlyList<string> terms) =>
             "Not in the Glossary (Detail Card > Glossary), shown as plain text: " + string.Join(", ", terms) + ".";
 
-        // Why a block of Card Content would not show (BlockStackBuilder's reason), in the Editor's words. `field` is the
-        // field the reason names (MissingRequired, NoCompleteRow): the words follow its type.
         internal static string CardBlockSkipText(BlockStackBuilder.SkipReason reason, BlockFieldDefinition field, string notForThisPointNote = null) => reason switch
         {
             BlockStackBuilder.SkipReason.NotForThisPoint => "Not shown: " + (notForThisPointNote ?? "this kind has nothing to show for this point."),
@@ -476,7 +444,6 @@ namespace TileStories.Editor
             };
         }
 
-        // "no row of Swatches is complete: each needs Name and Colour (a colour written as #RRGGBB)"
         private static string CardNoCompleteRowText(BlockFieldDefinition field)
         {
             var needed = new List<string>();
@@ -494,13 +461,10 @@ namespace TileStories.Editor
                    + (time ? " (a time written as 1:30)" : "");
         }
 
-        // What is wrong with a picture field, for the warning under it and the "Not shown" line. `problem` None = say
-        // what the field takes (the builder's reason carries no detail).
         internal static string CardMediaProblemText(string label, MediaKind kind, MediaPathProblem problem)
         {
             string types = string.Join(" / ", MediaPathRule.ExtensionsOf(kind)).Replace(".", "").ToUpperInvariant();
             string noun = CardMediaNoun(kind);
-            // - the acronym's first letter decides the article: "an MP3", "a PNG", "a VTT"
             string article = "AEFHILMNORSX".IndexOf(types.Length > 0 ? types[0] : ' ') >= 0 ? "an " : "a ";
             return problem switch
             {
@@ -511,7 +475,6 @@ namespace TileStories.Editor
             };
         }
 
-        // What the Editor calls a file of this media kind
         internal static string CardMediaNoun(MediaKind kind) => kind switch
         {
             MediaKind.Audio => "audio file",
@@ -522,24 +485,19 @@ namespace TileStories.Editor
             _ => "picture",
         };
 
-        // A header picture look that lacks what it needs (Picture; Split Then Now: both pictures)
         internal static string CardHeaderNeedsPictureText(string variant) => variant == BuiltInBlocks.HeaderVideoLoop
             ? "The " + variant + " look needs a Loop Clip (an MP4 or WEBM inside the Media Folder): until then the card shows the text-only look."
             : "The " + variant + " look needs " + (variant == BuiltInBlocks.HeaderSplitThenNow ? "Picture and Second Picture" : "Picture") +
               " (pictures inside the Media Folder): until then the card shows the text-only look.";
 
-        // _3.3 P4.4b part 2: a hero title that wraps to 3 or more lines on a phone (HeroTitleFitRule, measured in the real display face)
         internal static string CardHeroTitleLinesText(string language, string title, int lines) =>
             "Title (" + language + ") \"" + title + "\" takes " + lines + " lines in the card's picture on a phone: its words push the picture up and out of view. "
             + "Shorten it to two lines (the Subtitle can carry the rest).";
 
-        // A picture path that is fine by the rule but has no file behind it (deleted or renamed after it was picked)
         internal static string CardMediaMissingText(string label, string path, MediaKind kind = MediaKind.Image) => kind == MediaKind.Image
             ? label + ": no picture \"" + path + "\" in the Media Folder any more. The card shows its \"picture unavailable\" frame until another is picked."
             : label + ": no " + CardMediaNoun(kind) + " \"" + path + "\" in the Media Folder any more. The card shows it as unavailable until another is picked.";
 
-        // _3.1 step 13: the picked default key no longer exists in either default media library (renamed, or the wall's
-        // own library no longer has it and the Framework's never did)
         internal static string CardUnknownDefaultKeyText(string label, string key) =>
             label + ": the default key \"" + key + "\" is not in the wall's own default library nor the Framework's. The card shows it as unavailable until another is picked.";
     }

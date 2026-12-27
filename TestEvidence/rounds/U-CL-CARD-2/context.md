@@ -1,17 +1,17 @@
 # Context: U-CL-CARD-2 (generated: `python tools/ctx.py --round U-CL-CARD-2`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes": "f96c0004d572", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page": "680a81576c43", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces": "c1e614345e4b", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Theme": "2acb6f9c3494", "card:kit parts": "34606552a104", "pack": "84ebb42f3001", "proj_guides/domains/app-tab/_app-tab.md#20-33": "18a29917a456"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes": "f96c0004d572", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Icons": "171441ed4fb4", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page": "680a81576c43", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces": "c1e614345e4b", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Theme": "2acb6f9c3494", "card:kit parts": "34606552a104", "pack": "2a7d9fdee392", "proj_guides/domains/app-tab/_app-tab.md#20-33": "18a29917a456"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/app-tab/_app-tab.md lines 20-33.
 - Owners named: 2; names that resolve to nothing: 0.
-- Bytes per card: L0 4599, rules 1771, L1 Card 4751, L1 PoiEditor 3748, L1 TestKit 1813, kit 4515, app-tab rules 14221, code:Framework/Services/Runtime/Ui/Components/Page 1978, code:Framework/Services/Runtime/Ui/Components/Surfaces 3331, code:Framework/Services/Runtime/Resources/TileStories/Themes 195, code:Framework/Services/Runtime/Ui/Theme 1119, kit parts 448, kit parts in Paths 2839, test fixtures 1137
+- Bytes per card: L0 4599, rules 1771, L1 Card 4759, L1 PoiEditor 3748, L1 TestKit 1813, kit 4515, app-tab rules 14221, code:Framework/Services/Runtime/Ui/Components/Page 1978, code:Framework/Services/Runtime/Ui/Components/Surfaces 3331, code:Framework/Services/Runtime/Ui/Components/Icons 661, code:Framework/Services/Runtime/Resources/TileStories/Themes 195, code:Framework/Services/Runtime/Ui/Theme 1119, kit parts 448, kit parts in Paths 2839, test fixtures 1137
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
 ## code `TileStories/Assets/Framework/<Domain>` (.cs files; ids `code:<path>`)
 - Album (0; no asm) the album, keepsakes and What next (M11): today only its interface words
 - AppShell (143; AppShell L15) the composition root: what names every owner
-- Card (430; Card L8) the card: sheet, blocks, elements, navigation, media viewers, audio, video, preview, AR placement
+- Card (431; Card L8) the card: sheet, blocks, elements, navigation, media viewers, audio, video, preview, AR placement
 - DevTools (27; DevTools) assembly TileStories.DevTools (Editor and development builds only, namespace TileStories.DevTools): the...
 - Feedback (24; Feedback L14) consent, opinion and corrections, the study's surveys (M13): the questionnaire engine, its rules and words
 - Find (40; Find L7) the one finder: the search index, query state, filter, results and the minimap
@@ -97,8 +97,8 @@ the card: sheet, blocks, elements, navigation, media viewers, audio, video, prev
 - Runtime/Time/ (1) the card's view of the wall's time: Screen/CardTimeChip (reads the wall's TimeState) [sub: Screen]
 - Runtime/Video/ (1) the card video views (the video owner lives in Media/Runtime/Playback) [sub: Screen]
 - Runtime/Words/ (0) the domain's interface words, written by the words importer
-- Tests/ (170) the card's tests
-- Tests/EditMode/ (96) EditMode (TileStories.Editor.Tests by .asmref): the block contract, elements, navigation, the card's rules and words
+- Tests/ (171) the card's tests
+- Tests/EditMode/ (97) EditMode (TileStories.Editor.Tests by .asmref): the block contract, elements, navigation, the card's rules and words
 - Tests/Live/ (7) TileStories.Editor.Tests.Live: the EditMode fixtures that ENTER Play Mode (10-45 s each); PlayModeEntryRuleTests keeps them here and only them
 - Tests/PlayMode/ (67) PlayMode (TileStories.Tests.Runtime by .asmref): the card scene, the Phase A gallery, media, navigation, preview
 
@@ -121,7 +121,7 @@ the card: sheet, blocks, elements, navigation, media viewers, audio, video, prev
 - none owned
 
 ## kit parts its code uses (`kit:<Part>`)
-- PageView, PathLineView, PathListView, PathPage, TsAnimatedIcon, TsAvatarButton, TsBadge, TsButton, TsChevron, TsChip, TsCompare, TsDemoHand, TsDivider, TsHalo, TsIcon, TsIconButton, TsIcons, TsLight, TsListRow, TsMaterial, TsMediaTile, TsMini, TsNavBar, TsOpenRow, TsPanelBar, TsProgress, TsReadAlong, TsShowFrame, TsStatusDot, TsSurface, TsText, TsTimeline, TsTopBar
+- PageView, PathLineView, PathListView, PathPage, TsAnimatedIcon, TsAvatarButton, TsBadge, TsButton, TsChevron, TsChip, TsCompare, TsDemoHand, TsDivider, TsHalo, TsIcon, TsIconButton, TsIcons, TsLight, TsListRow, TsMaterial, TsMediaTile, TsMini, TsNavBar, TsOpenRow, TsPressable, TsProgress, TsReadAlong, TsShowFrame, TsStatusDot, TsSurface, TsTap, TsText, TsTimeline, TsTopBar
 
 # L1 PoiEditor (`Framework/PoiEditor`; asm Editor -> Wall, Card, WallTime, Media, Geo, Guide, Feedback, Find, Data, Services.Ui, Services, LookKit, AppShell, DevTools)
 
@@ -377,6 +377,16 @@ the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS; SheetStopRul
 - TsVolume.cs -- The volume child: VolumeRule's layers for a surface.
 - VolumeRule.cs -- Premium's volume as geometry: shadow lists in, rows out.
 
+# L2 code: Framework/Services/Runtime/Ui/Components/Icons/ (6 .cs; TileStories.Services.Ui)
+the UI line icons: their drawings, the path reader, the icon view
+
+- IconColourRule.cs -- Which colour fills an icon's closed shapes and inks its mood mark.
+- IconPathRule.cs -- One drawing step of an icon: move, line, curve, close.
+- TsAnimatedIcon.cs -- An animated UI icon: its function's frames in a smooth endless loop.
+- TsIcon.cs -- One UI line icon, drawn with Painter2D at the look's icon stroke.
+- TsIcons.cs -- The kit's icons by function: drawing, family, state pair, frames, mood.
+- UiIcons.cs -- The UI icons' drawings, generated from the Lab's UI_ICONS.
+
 # L2 code: Framework/Services/Runtime/Resources/TileStories/Themes/ (0 .cs; TileStories.Services)
 Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes/Theme.default)
 
@@ -408,7 +418,7 @@ the theme: ThemeAsset, ThemeController, the generated USS and the .tss every pan
 
 # L2 design: kit parts the Paths files use (97, most used first; reuse them, never copy)
 
-- TsText, TsIconButton, TsDivider, TsNavBar, TsIcon, TsButton, TsSurface, TsChevron, TsLight, TsPanelBar, TsChip, TsPanel, TsField, TsTimeline, TsListRow, TsSheet, TsAvatarButton, TsProgress, TsVolume, TsScreen, SubRowView, TsSegmented, TsTap, TsItemPage (+73 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsText, TsIconButton, TsDivider, TsNavBar, TsIcon, TsButton, TsSurface, TsChevron, TsLight, TsChip, TsPanelBar, TsPanel, TsField, TsTimeline, TsListRow, TsSheet, TsAvatarButton, TsProgress, TsTap, TsVolume, TsScreen, SubRowView, TsSegmented, TsItemPage (+73 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
 - A line of words in one type role, on its size token.
 - options: Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ...
@@ -450,4 +460,4 @@ the theme: ThemeAsset, ThemeController, the generated USS and the .tss every pan
 - CardGalleryChecks.cs (Card/Tests/PlayMode) -- The generic Phase A checks of ONE block entry on the gallery card (_3.1 section 7,; members: OnePixel, Render, PixelAt, PixelExactlyAt, ScreenPixel, ShowEntry, SettledBlock, AssertBlockEntry
 - PreviewPixels.cs (Card/Tests/PlayMode) -- Reads what a preview's RenderTexture really drew (the stage clears to transparent black, so "drawn" means; members: DrawnBounds, AssertDrawnInsideWithMargin, At, Average
 
-- Total 47857 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 24086, nothing cut; biggest cards: app-tab rules 14221, L1 Card 4751, L0 4599
+- Total 48679 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 24908, nothing cut; biggest cards: app-tab rules 14221, L1 Card 4759, L0 4599

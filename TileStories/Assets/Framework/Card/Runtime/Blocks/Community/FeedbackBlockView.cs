@@ -1,3 +1,6 @@
+// The feedback block (_3.1 Tier 3): one question, answered once.
+// Thumbs (up and down, each with its words) or stars (one to five, filled up to the vote); the question is the block's, else the card's
+// words; the vote is remembered (CardLocalState) and reported (CardEvent); icons by function (Rating, ThumbUp, ThumbDown).
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -5,23 +8,13 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The feedback block (_3.1 Tier 3): one question asked of the visitor, answered once.
-    //   thumbs -- a thumb up and a thumb down, each with its words under it
-    //   stars  -- one to five stars; the vote fills the stars up to it
-    // The question is the block's own, else the card's wording for the look (CardStrings). A vote is remembered through the
-    // card's CardLocalState (the block opens showing it as given, with the thank-you) and reported ONCE as a feedback event
-    // through ICardEvents; there is no changing it and no backend. The thumbs and stars are painted vector glyphs
-    // (TsIcon: outlined while off, filled once voted; no glyph font, no picture). Only classes here; Community.uss
-    // draws it.
     public sealed class FeedbackBlockView : IBlockView
     {
-        // One thing the visitor can tap: a thumb or a star
         public sealed class Vote
         {
             public TsButton Button;
             public TsIcon Glyph;
             public Label Text;
-            // What it votes (FeedbackRule: thumbs 1 up / 0 down, stars 1..5)
             public int Value;
         }
 
@@ -31,7 +24,6 @@ namespace TileStories.Card
         public Label Thanks { get; }
         public IReadOnlyList<Vote> Votes => _votes.Shown;
 
-        // The vote given (-1 = none yet)
         public int Voted { get; private set; } = -1;
 
         private readonly ElementPool<Vote> _votes;
@@ -81,11 +73,11 @@ namespace TileStories.Card
             Thanks.text = _strings?.Get(CardStrings.Keys.FeedbackThanks) ?? "";
 
             if (stars)
-                for (int star = 1; star <= FeedbackRule.StarCount; star++) Add(star, "star");
+                for (int star = 1; star <= FeedbackRule.StarCount; star++) Add(star, TsIcons.Rating);
             else
             {
-                Add(FeedbackRule.ThumbUp, "thumbUp");
-                Add(FeedbackRule.ThumbDown, "thumbDown");
+                Add(FeedbackRule.ThumbUp, TsIcons.ThumbUp);
+                Add(FeedbackRule.ThumbDown, TsIcons.ThumbDown);
             }
             Voted = FeedbackRule.Stored(_variant, _state?.Vote(_poiId, _blockKey) ?? -1);
             ShowVoted();
@@ -101,8 +93,6 @@ namespace TileStories.Card
             _variantClass = null;
         }
 
-        // Give the vote `value` (a vote this look can have; a block already voted on keeps its vote): remember it, tell the
-        // events sink once, show it as given
         public void Cast(int value)
         {
             if (Voted >= 0 || !FeedbackRule.IsValid(_variant, value)) return;
@@ -112,7 +102,6 @@ namespace TileStories.Card
             ShowVoted();
         }
 
-        // The block as it stands: nothing picked, or the vote given (thumbs: that thumb; stars: every star up to it) and the thank-you
         private void ShowVoted()
         {
             bool voted = Voted >= 0;
@@ -121,7 +110,6 @@ namespace TileStories.Card
             foreach (var vote in _votes.Shown)
             {
                 bool on = voted && (stars ? vote.Value <= Voted : vote.Value == Voted);
-                // - a thumb: the kit's Selected face; a star: filled (the shape says it, not only the colour)
                 vote.Button.Strong = on && !stars;
                 vote.Glyph.Filled = on;
             }
@@ -133,10 +121,9 @@ namespace TileStories.Card
             var vote = _votes.Take();
             vote.Value = value;
             vote.Glyph.Key = shape;
-            bool stars = shape == "star";
-            // - a thumb is a tonal TsButton with its icon and words (they say what each thumb means); a star is the bare glyph
+            bool stars = shape == TsIcons.Rating;
             vote.Button.Kind = stars ? "text" : "tonal";
-            vote.Button.Icon = stars ? "" : value == FeedbackRule.ThumbUp ? "thumbUp" : "thumbDown";
+            vote.Button.Icon = stars ? "" : value == FeedbackRule.ThumbUp ? TsIcons.ThumbUp : TsIcons.ThumbDown;
             vote.Glyph.style.display = stars ? DisplayStyle.Flex : DisplayStyle.None;
             vote.Text.text = stars ? "" : _strings?.Get(value == FeedbackRule.ThumbUp ? CardStrings.Keys.FeedbackThumbUp : CardStrings.Keys.FeedbackThumbDown) ?? "";
             vote.Text.style.display = stars ? DisplayStyle.None : DisplayStyle.Flex;
@@ -147,12 +134,10 @@ namespace TileStories.Card
             Row.Add(vote.Button);
         }
 
-        // One vote button: a tap casts whichever value it carries at the time
         private Vote NewVote()
         {
-            // - the star is painted (TsIcon): outlined while off, filled once voted
             var button = new TsButton("", "tonal", "m");
-            var vote = new Vote { Button = button, Glyph = CardIconKeys.Glyph("star"), Text = button.Q<Label>(className: TsButton.Block + "__words") };
+            var vote = new Vote { Button = button, Glyph = CardIconKeys.Glyph(TsIcons.Rating), Text = button.Q<Label>(className: TsButton.Block + "__words") };
             button.AddToClassList("card-feedback__vote");
             button.AddToClassList("card-tap");
             vote.Glyph.AddToClassList("card-feedback__glyph");

@@ -186,7 +186,7 @@ namespace TileStories.Tests
             var strip = Card.Sheet.PageStrip;
             Assert.AreEqual(DisplayStyle.Flex, strip.resolvedStyle.display, "the card's compact strip shows over the page (MD-677, md-01)");
             Assert.Greater(strip.worldBound.height, 0f);
-            Assert.AreEqual(Card.Sheet.TopBand.worldBound.yMax - CardTestInput.TokenPx("--ts-topbar-under"), strip.worldBound.yMin, 1f, "flush under the head's buttons (md-01)");
+            Assert.AreEqual(Card.Sheet.Root.worldBound.yMin + Card.Sheet.ButtonsFoot(), strip.worldBound.yMin, 1f, "flush under the head's buttons (md-01)");
             Assert.AreEqual(Card.Sheet.Root.worldBound.yMin, Card.Sheet.PageSlot.worldBound.yMin, 1f, "the page's paper from the card's top: nothing behind the card under the head's fade");
             var presence = MainScreenHost.Current.Presence;
             Assert.AreNotEqual(MascotPlace.Out, presence.Place, "Azu is not out over the gallery");
@@ -546,7 +546,7 @@ namespace TileStories.Tests
             Assert.IsTrue(Page.InDock);
             Assert.AreSame(Card.Sheet.PageSlot, Mount.Dock.parent, "the dock in the card's page slot");
             Assert.IsTrue(Card.Sheet.PageOverWall, "the card's page over the wall");
-            Assert.AreEqual("toScreen", Card.Sheet.Flow.Where.Icon, "the disc shows the screen's glyph (MD-278)");
+            Assert.AreEqual(TsIcons.ToScreen, Card.Sheet.Flow.Where.Icon, "the disc shows the screen's glyph (MD-278)");
             Assert.AreNotSame(Card.Sheet.Flow.Where, Card.Sheet.Flow.Where.focusController?.focusedElement, "the disc left raised, no focus ring after the tap");
             Assert.AreEqual(SheetStopRule.Stop.Full, Card.Sheet.Stop, "the card's head at the top");
             Assert.Greater(Card.Sheet.Slots.Bar.Drawing.worldBound.height, 0f, "the card's bar stays");

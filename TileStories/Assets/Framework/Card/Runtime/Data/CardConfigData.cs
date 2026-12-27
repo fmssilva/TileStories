@@ -177,7 +177,6 @@ namespace TileStories.Data
         public string open_stop = CardOptions.StopPeek;
         public float half_max_ratio = 0.40f;
         public string full_height = CardOptions.FullHeightTop;
-        public string top_band = CardOptions.TopBandFade;
         public string blocks = CardOptions.BlocksOpen;
         public bool dismiss_on_tap_outside = true;
         public bool keep_audio_on_close = true;
@@ -278,11 +277,6 @@ namespace TileStories.Data
         public const string FullHeightCameraStrip = "camera_strip";
         public static readonly string[] FullHeights = { FullHeightTop, FullHeightCameraStrip };
         public static readonly string[] FullHeightLabels = { "To The Top", "Leave A Camera Strip" };
-
-        public const string TopBandFade = "fade";
-        public const string TopBandGlass = "glass";
-        public static readonly string[] TopBands = { TopBandFade, TopBandGlass };
-        public static readonly string[] TopBandLabels = { "Fade", "Glass" };
 
         public const string BlocksOpen = "open";
         public const string BlocksCards = "cards";

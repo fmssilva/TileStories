@@ -1,3 +1,6 @@
+// The card's face of the Mini (Detail Card > 4.1 Mini player).
+// The place's photo and name (a tap opens the card), the card's audio read-out and play / pause, ✕ (closes the card or ends the audio);
+// it wants the Mini while the card stands minimised or a card's audio plays; icons by function (TsIcons).
 using System;
 using UnityEngine;
 using TileStories.Media;
@@ -6,9 +9,6 @@ using TileStories.Data;
 
 namespace TileStories.Card
 {
-    // The card's face of the Mini (Detail Card > 4.1 Mini player; the Lab's mini-player.js): the place's photo and name (a tap opens the
-    // card on the screen), the card's audio read-out and play / pause while an audio plays, X (closes the card; with no card open it ends
-    // the audio). It wants the Mini while the card stands minimised (the app: the card's Peek stop) or an audio started in a card plays on
     public sealed class CardMiniFace : IMiniFace
     {
         public const string AudioButtonName = "mini-audio-play", GuideButtonName = "mini-guide";
@@ -96,7 +96,7 @@ namespace TileStories.Card
         public void Bind(TsMini mini)
         {
             _mini = mini;
-            _play = new TsIconButton("play", "glass", "s", OnPlay) { name = AudioButtonName, Form = ButtonStateRule.FormChecked };
+            _play = new TsIconButton(TsIcons.Play, "glass", "s", OnPlay) { name = AudioButtonName, Form = ButtonStateRule.FormChecked };
             mini.Controls.Add(_play);
             _guide = new TsAvatarButton(AvatarBadgeRule.S, OnGuide) { name = GuideButtonName, State = AvatarState.Cta };
             _guide.AddToClassList(GuideButtonClass);
@@ -148,7 +148,7 @@ namespace TileStories.Card
             }
             mini.Name(placed ? PlaceName : current?.Title ?? "", sub, placed ? _photo : null);
             _play.style.display = active ? UnityEngine.UIElements.DisplayStyle.Flex : UnityEngine.UIElements.DisplayStyle.None;
-            _play.Icon = playing ? "pause" : "play";
+            _play.Icon = playing ? TsIcons.Pause : TsIcons.Play;
             _guide.style.display = placed && GuideButtonOn != null && GuideButtonOn() ? UnityEngine.UIElements.DisplayStyle.Flex : UnityEngine.UIElements.DisplayStyle.None;
             _play.tooltip = _strings?.Get(playing ? CardStrings.Keys.AudioPause : CardStrings.Keys.AudioPlay) ?? "";
             mini.OpenButton.tooltip = _strings?.Get(CardStrings.Keys.MiniPlayerOpen) ?? "";
@@ -166,10 +166,10 @@ namespace TileStories.Card
             string line = MiniPlayerRule.MediaLine(held.Index, held.Count, position, AppWords.Get("md_n_of"));
             mini.Name(MediaItemPage.Name(held.Record), line, held.Cover);
             mini.Pic.style.display = UnityEngine.UIElements.DisplayStyle.Flex;
-            _mark.Key = audio ? "headphones" : "play";
+            _mark.Key = audio ? TsIcons.Listen : TsIcons.Play;
             _mark.style.display = UnityEngine.UIElements.DisplayStyle.Flex;
             _play.style.display = UnityEngine.UIElements.DisplayStyle.Flex;
-            _play.Icon = playing ? "pause" : "play";
+            _play.Icon = playing ? TsIcons.Pause : TsIcons.Play;
             _play.Strong = playing;
             _play.tooltip = AppWords.Get("md_key_play");
             _guide.style.display = GuideButtonOn != null && GuideButtonOn() ? UnityEngine.UIElements.DisplayStyle.Flex : UnityEngine.UIElements.DisplayStyle.None;

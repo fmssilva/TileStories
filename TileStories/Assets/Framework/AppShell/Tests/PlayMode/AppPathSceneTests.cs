@@ -794,7 +794,7 @@ namespace TileStories.Tests
             for (float x = strip.xMin + 2f; x < strip.xMax && float.IsNaN(at.x); x += 2f)
             {
                 var picked = panel.Pick(new Vector2(x, strip.center.y));
-                if (picked == Sheet.Handle || picked == Sheet.Stack.HeaderSlot || Sheet.Stack.HeaderSlot.Contains(picked)) at.x = x;
+                if (Sheet.DragsFrom(picked)) at.x = x;
             }
             Assert.IsFalse(float.IsNaN(at.x), "the card's top is open to a finger at Half " + strip);
             float now = 0f;

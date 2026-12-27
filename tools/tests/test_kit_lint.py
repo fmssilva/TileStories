@@ -191,6 +191,29 @@ class OwnerRuleTests(unittest.TestCase):
                 "view.HeadRow.Add(r); var t = bar.Top; Dock.Head = DockHead.None; } }")
         self.assertEqual([], hit("dock head by hand", CARD, code))
 
+    def test_24_a_card_head_by_hand_is_red(self):
+        code = ("class NavMenuHeader { } class P { void A() { var x = new TsIconButton(TsIcons.Close, \"glass\", \"s\", c); "
+                "bar.AddTrail(TsTopBar.Slot(TsIcons.Down)); var b = new TsIconButton( TsIcons . Back ); } }")
+        self.assertEqual(sorted(["class NavMenuHeader", "new TsIconButton(TsIcons.Close", "TsTopBar.Slot(TsIcons.Down", "new TsIconButton(TsIcons.Back"]),
+                         sorted(hit("card head by hand", "Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs", code)))
+        self.assertEqual([], hit("card head by hand", "Assets/Framework/Services/Runtime/Ui/Components/Page/TsTopBar.cs", code))
+        self.assertEqual([], hit("card head by hand", "Assets/Framework/Media/Runtime/Page/MediaPage.cs", code))
+
+    def test_24_a_hand_chevron_and_a_head_row_are_red(self):
+        code = ("class CardHeadRow { } class P { void A() { var back = new TsChevron(TsChevron.Left, TsChevron.Primary, () => Go()); "
+                "var down = new TsChevron( TsChevron . Down , TsChevron.Primary, Lower); } }")
+        self.assertEqual(sorted(["class CardHeadRow", "new TsChevron(TsChevron.Left, TsChevron.Primary,", "new TsChevron(TsChevron.Down , TsChevron.Primary,"]),
+                         sorted(hit("card head by hand", "Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs", code)))
+
+    def test_24_a_passive_chevron_is_green(self):
+        code = "class P { void A() { Chevron = new TsChevron(TsChevron.Down, TsChevron.Secondary) { Passive = true }; var c = new TsChevron(direction, TsChevron.Secondary, Go); } }"
+        self.assertEqual([], hit("card head by hand", "Assets/Framework/Card/Runtime/Sheet/Screen/CompactRowView.cs", code))
+
+    def test_24_the_kit_bar_is_green(self):
+        code = ("class P { void A() { var bar = new TsTopBar(Close, Back, List) { Form = TsTopBar.InPanel }; bar.SetClose(c); "
+                "bar.AddTrail(TsTopBar.Slot(TsIcons.More, \"s\", Open)); var h = new HeaderBlockView(); } }")
+        self.assertEqual([], hit("card head by hand", "Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs", code))
+
     def test_a_key_carries_its_count(self):
         out = kit_lint.Problems()
         kit_lint.check_owner_rule(rule("raw control"), out, [(CARD, "using UnityEngine.UIElements; class V { Button a = new Button(), b = new Button(); }")])

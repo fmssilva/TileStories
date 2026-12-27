@@ -1,3 +1,6 @@
+// The measuring instrument of a look change: before and after.
+// Runs only while TestEvidence/<domain>/MEASURING names the phase; each phase writes its renders and measures.txt;
+// the gallery and the real card on the wall, cropped to the sheet (LookMeasure).
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -17,15 +20,6 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // The measuring instrument of a change of LOOK (_3.3 P4.3, the app's faces -> TestEvidence/Typeface; P4.4a the header and the hero ->
-    // TestEvidence/Hero, HeroMeasureSceneTests): the same renders and numbers taken before and after, then put side by side. Not a suite
-    // member: it runs only while TestEvidence/<domain>/MEASURING exists, and that file's one
-    // word names the phase ("before" or "after"); each phase writes TestEvidence/<domain>/<phase>/ (renders + measures.txt), and the
-    // "after" phase also writes compare/<name>.png = before | after for every render both phases hold. Renders: the P4.1 gallery set
-    // (ThemePixelSetTests' entries) and the real card -- The Lamp and The Painting, English and Portuguese, at Peek, Half and Full,
-    // cropped to the sheet -- plus one block under the P0 glare layer (35 % white, _3.3 R8 S2c). Numbers: the sheet's three stops and the
-    // header's heights, per card and language.
-    // Skips a measuring fixture when its tests are built -- before any scene loads -- unless TestEvidence/<domain>/MEASURING exists
     [System.AttributeUsage(System.AttributeTargets.Class | System.AttributeTargets.Method)]
     internal sealed class MeasuringOnlyAttribute : NUnitAttribute, NUnit.Framework.Interfaces.IApplyToTest
     {
@@ -33,7 +27,6 @@ namespace TileStories.Tests
 
         public MeasuringOnlyAttribute(string domain) { _domain = domain; }
 
-        // Mark the test skipped (no set-up runs) while its switch file is missing
         public void ApplyToTest(NUnit.Framework.Internal.Test test)
         {
             if (test.RunState == NUnit.Framework.Interfaces.RunState.NotRunnable || TestEvidence.IsOn(_domain, "MEASURING")) return;
@@ -45,17 +38,13 @@ namespace TileStories.Tests
 
     internal static class LookMeasure
     {
-        // The type change of P4.3 and the header / hero of P4.4a measure into their own folders
         public const string Typeface = "Typeface";
         public const string Hero = "Hero";
-        // The palettes of P4.4b: phases before (today's dark), light and dark -- the same renders in each mode
         public const string Palette = "Palette";
         private const int Gap = 8;
 
-        // The domain the gallery and card renders measure into: Palette while its switch file exists, else Typeface
         public static string ActiveLook => File.Exists(Path.Combine(TestEvidence.Root, Palette, "MEASURING")) ? Palette : Typeface;
 
-        // The phase the switch file names, or ignore the test when there is none
         public static string RequirePhase(string domain)
         {
             string switchFile = Path.Combine(TestEvidence.Root, domain, "MEASURING");
@@ -67,7 +56,6 @@ namespace TileStories.Tests
             return phase;
         }
 
-        // Save the still screen (or `cropTo`) as <phase>/<name>.png; in a later phase also compare/<phase>/<name>.png beside its before
         public static IEnumerator Render(string domain, string phase, string name, VisualElement cropTo = null)
         {
             Texture2D render = null;
@@ -81,13 +69,11 @@ namespace TileStories.Tests
             finally { Object.Destroy(render); }
         }
 
-        // Hold the hero's pan still for a render (since P4.4a a wide hero picture pans: the picture would never hold still)
         public static void FreezeHero(PoiCardSheetView sheet)
         {
             var header = sheet.Stack.HeaderView;
             if (header != null) header.Clock = () => 0f;
             CardTestInput.HoldTheWallStill(sheet);
-            // - the palette phases render the card in their own mode (before = today's tree, untouched)
             if (ActiveLook == Palette)
             {
                 string phase = File.ReadAllText(Path.Combine(TestEvidence.Root, Palette, "MEASURING")).Trim();
@@ -95,14 +81,12 @@ namespace TileStories.Tests
             }
         }
 
-        // One line of measures.txt for this phase
         public static void Note(string domain, string phase, string line)
         {
             File.AppendAllText(TestEvidence.PathFor(domain + "/" + phase, "measures.txt"), line + "\n");
             Debug.Log("[" + domain + "] " + phase + ": " + line);
         }
 
-        // before | gap | after on one canvas, tops aligned (a taller one keeps its height)
         private static void WriteSideBySide(string domain, string beforePath, Texture2D after, string name)
         {
             var before = new Texture2D(2, 2);
@@ -113,7 +97,6 @@ namespace TileStories.Tests
                 var sheet = new Texture2D(w, h, TextureFormat.RGBA32, false);
                 var fill = Enumerable.Repeat((Color32)Color.magenta, w * h).ToArray();
                 sheet.SetPixels32(fill);
-                // - textures run bottom-up: align the TOPS
                 sheet.SetPixels(0, h - before.height, before.width, before.height, before.GetPixels());
                 sheet.SetPixels(before.width + Gap, h - after.height, after.width, after.height, after.GetPixels());
                 sheet.Apply();
@@ -124,7 +107,6 @@ namespace TileStories.Tests
         }
     }
 
-    // The P4.1 gallery set (block looks, a block under glare, the full view), rendered for the type comparison
     [Category("Services")]
     public class TypefaceMeasureGalleryTests
     {
@@ -170,7 +152,6 @@ namespace TileStories.Tests
             yield return LookMeasure.Render(LookMeasure.ActiveLook, _phase, "block_" + name);
         }
 
-        // The rich text block under the P0 glare layer: a white sheet at 35 % over the whole screen (sun on the glass, _3.3 R8 S2c)
         [UnityTest]
         public IEnumerator ABlockUnderGlare()
         {
@@ -200,7 +181,6 @@ namespace TileStories.Tests
         }
     }
 
-    // The real card on the wall: two cards x two languages x three stops, cropped to the sheet, with the stops and header heights noted
     [Category("Services")]
     public class TypefaceMeasureSceneTests : SearchSceneFixture
     {
@@ -211,7 +191,6 @@ namespace TileStories.Tests
         public IEnumerator TheCard_AtPeekHalfAndFull([ValueSource(nameof(Pois))] string poi, [ValueSource(nameof(Languages))] string language)
         {
             string phase = LookMeasure.RequirePhase(LookMeasure.ActiveLook);
-            // - the card opens in the first language of the wall's list
             Session.Config.langs = WallLanguageRule.Of(language, language == "en" ? "pt" : "en");
             SelectionEventBus.Select(poi);
             yield return CardTestInput.Settle();
@@ -222,7 +201,7 @@ namespace TileStories.Tests
             sheet.SetStop(SheetStopRule.Stop.Half);
             yield return CardTestInput.Settle();
             var header = sheet.Stack.HeaderSlot;
-            var title = sheet.Root.Q(className: "card-header__title");
+            var title = sheet.Head.Title;
             Assert.IsNotNull(title, "precondition: the card has its title");
             var stops = sheet.Stops;
             LookMeasure.Note(LookMeasure.ActiveLook, phase, $"{poi} {language}: stops peek {stops.Peek:0.0} half {stops.Half:0.0} full {stops.Full:0.0}; " +

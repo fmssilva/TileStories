@@ -1,5 +1,5 @@
-﻿// U-DC22: the card's top band, hero words and formats on LivingRoom
-// The kit top bar's band with the card's colour fading under the buttons; phone/tablet x portrait/landscape.
+﻿// U-DC22: the card's head, hero words and formats on LivingRoom.
+// The card's head is the kit top bar, its gradient full width (U-CL-CARD-2); phone/tablet x portrait/landscape.
 // Prints: TestEvidence/U-DC22/<state>_<format>_<style>_<mode>.png.
 using System.Collections;
 using System.Collections.Generic;
@@ -101,15 +101,6 @@ namespace TileStories.Tests
             }
         }
 
-        private float ButtonsFoot()
-        {
-            float foot = Sheet.CloseButton.layout.yMax;
-            foreach (var e in new VisualElement[] { Sheet.Flow.Root, Sheet.Flow.Where, Sheet.Flow.Down })
-                if (e != null && e.resolvedStyle.display == DisplayStyle.Flex && e.panel != null)
-                    foot = Mathf.Max(foot, Sheet.Root.WorldToLocal(e.worldBound.max).y);
-            return foot;
-        }
-
         private IEnumerator PageButtonUnderTheRow()
         {
             float rowMid = Sheet.CloseButton.worldBound.center.y;
@@ -128,57 +119,42 @@ namespace TileStories.Tests
         private void LogTop(string tag)
         {
             Debug.Log("[U-DC22] " + tag + ": close " + Sheet.CloseButton.worldBound + " head " + Sheet.Flow.Root.worldBound + " down "
-                + Sheet.Flow.Down.worldBound + " foot " + ButtonsFoot() + " strip " + Sheet.TopBand.worldBound + " band " + Sheet.TopBand.worldBound
+                + Sheet.Flow.Down.worldBound + " foot " + Sheet.ButtonsFoot() + " band " + Sheet.Head.TopBand.worldBound
                 + " sheet " + Sheet.Root.worldBound + " scroll " + Sheet.Stack.Scroll.contentViewport.worldBound);
         }
 
         [UnityTest]
-        public IEnumerator TheTopBar_HasNoBandOverThePicture_AndThePageSurfacePastIt()
+        public IEnumerator TheCardsHead_IsTheKitBar_ItsGradientFullWidth_FromTheTop_AtHalfAndFull()
         {
+            void AssertHead(string where)
+            {
+                var head = Sheet.Head;
+                Assert.AreSame(Sheet.Root, head.Host, where + ": the card is the bar's host");
+                Assert.IsTrue(head.FadeShown, where + ": the bar's own gradient shows, over the hero too");
+                var band = head.TopBand.worldBound;
+                var card = Sheet.Root.worldBound;
+                Assert.AreEqual(card.yMin, band.yMin, 0.6f, where + ": from the card's top edge");
+                Assert.AreEqual(card.width, band.width, 0.6f, where + ": the card's full width");
+                Assert.GreaterOrEqual(band.yMax + 0.5f, head.Bar.worldBound.yMax, where + ": under the whole row");
+                foreach (var mark in new VisualElement[] { Sheet.CloseButton, Sheet.MenuButton }.Where(m => m.resolvedStyle.display == DisplayStyle.Flex))
+                {
+                    Assert.IsTrue(head.Bar.Contains(mark), where + ": " + mark.name + " is a part of the bar's row");
+                    var picked = Sheet.Root.panel.Pick(mark.worldBound.center);
+                    Assert.IsTrue(picked == mark || mark.Contains(picked), where + ": a tap on " + mark.name + " reaches it (picked " + picked?.name + ")");
+                }
+            }
             yield return Open();
-            float under = CardTestInput.TokenPx("--ts-topbar-under");
-            void AssertReach(string where) =>
-                Assert.AreEqual(Sheet.ButtonsFoot() + under, Sheet.TopBand.layout.height, 0.5f, where + ": the solid reach, --ts-topbar-under under the buttons");
-            AssertReach("Half");
-            Assert.IsTrue(Sheet.Root.ClassListContains(PoiCardSheetView.HeadOnPictureClass), "Half: the head over the hero's picture");
-            yield return new WaitForSecondsRealtime(0.6f);
-            Assert.AreEqual(0f, Sheet.TopBand.resolvedStyle.opacity, 0.01f, "Half: no band over the picture");
+            AssertHead("Half");
+            Assert.AreEqual(DisplayStyle.None, Sheet.Head.Title.resolvedStyle.display, "precondition: Half shows no title over the hero");
+            Assert.AreSame(Sheet.Head.Bar, Sheet.Head.HoldElement, "Half, no title: the hold point is the buttons' row");
+            Assert.AreEqual(Sheet.Head.Bar.worldBound.center.y - Sheet.Head.TopBand.worldBound.yMin, Sheet.Head.HoldAt, 1f, "...at its middle");
             yield return Full();
-            AssertReach("Full, over the hero");
+            AssertHead("Full, over the hero");
             Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, Sheet.Stack.HeaderView.HeroBottom() + 300f);
             yield return Frames(4);
             yield return new WaitForSecondsRealtime(0.6f);
             Assert.IsFalse(Sheet.Root.ClassListContains(PoiCardSheetView.HeadOnPictureClass), "precondition: past the hero");
-            AssertReach("Full, past the hero");
-            var cut = Sheet.TopBand.Fade.Stops;
-            float strip = Sheet.TopBand.layout.height;
-            Assert.AreEqual(0.9f, LookKit.FadeRule.ColourAt(cut, 0f).a, 0.01f, "U-KIT-TOPBAR-C: the one gradient, 90 % at the top");
-            Assert.AreEqual(0.45f, LookKit.FadeRule.ColourAt(cut, strip * 0.5f).a, 0.01f, "...half way at half its height (smooth curve)");
-            Assert.Less(LookKit.FadeRule.ColourAt(cut, strip, below: false).a, 0.01f, "...to nothing at its foot: no solid band");
-            Assert.AreEqual(1f, Sheet.TopBand.resolvedStyle.opacity, 0.01f, "the Page surface shows past the hero");
-        }
-
-        [UnityTest]
-        public IEnumerator TheCardsHead_HostsTheOneBand_ToItsFoot_UnderTheCloseAndMenu_WhichStayTappable()
-        {
-            yield return Full();
-            Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, Sheet.Stack.HeaderView.HeroBottom() + 300f);
-            yield return Frames(4);
-            yield return new WaitForSecondsRealtime(0.6f);
-            var bar = Sheet.Flow.Bar;
-            Assert.AreSame(Sheet.TopBand, bar.Host, "the card's head strip is the band's host, not the whole card");
-            Assert.AreSame(Sheet.TopBand, bar.TopBand.parent, "the band in the head, the card's back layer");
-            var head = Sheet.TopBand.worldBound;
-            var band = bar.TopBand.worldBound;
-            Assert.AreEqual(head.yMin, band.yMin, 0.6f, "from the head's top edge");
-            Assert.AreEqual(head.width, band.width, 0.6f, "the head's full width");
-            Assert.AreEqual(Sheet.ButtonsFoot() + CardTestInput.TokenPx("--ts-topbar-under"), band.height, 0.6f, "to the head's foot");
-            Assert.AreEqual(DisplayStyle.Flex, Sheet.CloseButton.resolvedStyle.display, "precondition: the ✕ shows at Full");
-            foreach (var mark in new VisualElement[] { Sheet.CloseButton, Sheet.MenuButton }.Where(m => m.resolvedStyle.display == DisplayStyle.Flex))
-            {
-                var picked = Sheet.Root.panel.Pick(mark.worldBound.center);
-                Assert.IsTrue(picked == mark || mark.Contains(picked), mark.name + ": a tap on it reaches it, the band never takes it (picked " + picked?.name + ")");
-            }
+            AssertHead("Full, past the hero");
         }
 
         [UnityTest]
@@ -327,13 +303,85 @@ namespace TileStories.Tests
                     yield return PageButtonUnderTheRow();
                     LogTop("full scrolled " + look);
                     yield return Print("3_full_scrolled_phone_" + look);
-                    Sheet.TopBand.style.opacity = 0f;
+                    Sheet.Head.TopBand.style.opacity = 0f;
                     yield return new WaitForSecondsRealtime(0.6f);
                     yield return Print("3b_full_scrolled_nocut_phone_" + look);
-                    Sheet.TopBand.style.opacity = StyleKeyword.Null;
+                    Sheet.Head.TopBand.style.opacity = StyleKeyword.Null;
                     SelectionEventBus.Clear();
                     yield return CardTestInput.EffectsDone();
                 }
+            }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_CardHead()
+        {
+            IEnumerator Shot(string name)
+            {
+                yield return new WaitForSecondsRealtime(0.5f);
+                yield return new WaitForEndOfFrame();
+                var tex = ScreenCapture.CaptureScreenshotAsTexture();
+                try { File.WriteAllBytes(TestEvidence.PathFor("rounds/U-CL-CARD-2/prints", name + ".png"), tex.EncodeToPNG()); }
+                finally { Object.Destroy(tex); }
+            }
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                yield return null;
+                foreach (var (style, mode) in Looks)
+                {
+                    string look = Look(style, mode);
+                    yield return Open(SheetStopRule.Stop.Peek);
+                    yield return Shot("peek_" + look);
+                    yield return Open();
+                    Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+                    yield return Frames(8);
+                    yield return Shot("half_" + look);
+                    Sheet.Head.TopBand.style.visibility = Visibility.Hidden;
+                    yield return Shot("half_noband_" + look);
+                    Sheet.Head.TopBand.style.visibility = StyleKeyword.Null;
+                    yield return Full();
+                    Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
+                    yield return Frames(8);
+                    yield return Shot("full_" + look);
+                    Sheet.Head.TopBand.style.visibility = Visibility.Hidden;
+                    yield return Shot("full_noband_" + look);
+                    Sheet.Head.TopBand.style.visibility = StyleKeyword.Null;
+                    Sheet.Stack.Scroll.scrollOffset = new Vector2(0f, Sheet.Stack.HeaderView.HeroBottom() + 300f);
+                    yield return Frames(8);
+                    yield return Shot("full_scrolled_" + look);
+                    Sheet.Path.OpenOther("lamp");
+                    SelectionEventBus.Select("lamp");
+                    yield return CardTestInput.UntilSettled(Sheet);
+                    Sheet.SetStop(SheetStopRule.Stop.Half);
+                    yield return CardTestInput.UntilSettled(Sheet, 0.6f);
+                    yield return Shot("back_" + look);
+                    SelectionEventBus.Clear();
+                    yield return CardTestInput.EffectsDone();
+                }
+                CardSettings Now() => JsonUtility.FromJson<CardSettings>(JsonUtility.ToJson(CardHost.Of(Session).CardSettings));
+                var shipped = ConfigCopy();
+                shipped.card_settings = Now();
+                var drawer = ConfigCopy();
+                drawer.card_settings = Now();
+                drawer.card_settings.navigation.menu = BuiltInNavElements.DrawerTree;
+                drawer.card_settings.navigation.bar.enabled = false;
+                CardHost.Of(Session).ApplyCardSettings(drawer);
+                try
+                {
+                    foreach (var (style, mode) in Looks)
+                    {
+                        string look = Look(style, mode);
+                        yield return Full();
+                        Assert.AreEqual(DisplayStyle.Flex, Sheet.MenuButton.resolvedStyle.display, "precondition: the drawer waits behind the menu button");
+                        Sheet.Overlay.OpenMenu();
+                        yield return Frames(8);
+                        yield return Shot("menu_" + look);
+                        Sheet.Overlay.Close();
+                        SelectionEventBus.Clear();
+                        yield return CardTestInput.EffectsDone();
+                    }
+                }
+                finally { CardHost.Of(Session).ApplyCardSettings(shipped); }
             }
         }
 

@@ -43,22 +43,10 @@
     --ts-chip-words-max: 220px;
     /* What a part not reached yet fades to (the progress map's pieces ahead of the one being read) */
     --ts-ahead-opacity: 0.35;
-    /* The chrome (_3.3 S4 third round, v5): each touch target's inset from the sheet's side, so its disc sits v5's 16 pt in; the disc
-       (and its radius, half of it) and the thin mark inside it */
-    --ts-chrome-inset: 12px;
-    --ts-chrome-disc-radius: 18px;
-    --ts-chrome-mark: 16px;
-    /* The menu button (_3.2 step 8) sits left of the settings disc (its inset + one touch target); with it the bar keeps both ends clear
-       of the buttons the same way, so its title stays centred */
-    --ts-menu-button-right: 56px;
-    --ts-header-end-with-menu: 104px;
     /* The menus over the card (_3.2 step 8). The drawer takes most of a phone's width and never more than a comfortable reading column
        (so on a tablet it stays a drawer); a kind's line starts under its section's words (row padding + icon + its gap) */
     --ts-drawer-width: 85%;
     --ts-drawer-kind-indent: 46px;
-
-    /* Line icons drawn in USS (the close X): their length and stroke */
-    --ts-icon-dot: 6px;
 
     /* The status block's rings: the main one and each step of the scale */
     --ts-status-ring-size: 56px;
@@ -74,8 +62,7 @@
     /* A colour sample (swatches) */
     --ts-swatch-size: 44px;
 
-    /* The bar (_3.3 P4.4a): its centred title keeps clear of the X and of settings at both ends (the inset + one touch target + a gap); its
-       place and height are the floating chrome's (--ts-bar-top, --ts-bar-height) */
+    /* The header slot (_3.3 P4.4a): its ends keep clear of the head's buttons (one touch target + a gap); its height is the head row's */
     --ts-header-end: 64px;
 
     /* A person's monogram (the photo's place until Tier 2 images) */
@@ -94,10 +81,6 @@
     --ts-hero-line-size: 15px;
     /* the gap under the hero's last row (the actions) and the foot of what the sheet shows: the words sit low, the picture clear */
     --ts-hero-words-inset: 4px;
-    /* the floating chrome (S4a review): the slim bar's top and the strip's top (the bar's foot + a gap); the top band's reach is the kit
-       Top bar's own (PoiCardSheetView.TopBand) */
-    --ts-bar-top: 2px;
-    --ts-nav-float-top: 54px;
     /* OPEN sections (_3.3 P3, v6's Sections): the side gutter (and minus it: a picture's bleed to the screen's edges), the section's top over its
        eyebrow (the first's a little less), its foot, the space over a block after the first, the eyebrow and its 28 x 3 rule,
        the start's tiles (24 with 1 pt joints, top corners 24) and wave, the gap a drawn start keeps under a divider (the divider itself: TsDivider) */
