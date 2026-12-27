@@ -6,26 +6,20 @@ using NUnit.Framework;
 
 namespace TileStories.Editor.Tests
 {
-    // The redesign quarantine (_6.0 section 9), in one place: the tests that guard a look or an element the plan redesigns -- the card's
-    // looks before the global tokens G1-G43, the Cards container look Open replaced, the navigation elements kept only until their
-    // rebuild. Each carries [Ignore("redesign: <what it measures>; <what revisits it>, <its block id>")] and is never fixed: the block that
-    // redesigns its subject rewrites or deletes it. Tests of stable contracts (data, rules, flows, the Editor's save and undo, tracking)
-    // never enter. The list below and the attributes in the source must agree, and Count is the number of quarantined test methods.
+    // The redesign quarantine (_6.0 section 9), in one place.
+    // The tests that guard a look or element the plan redesigns (the card's looks before G1-G43, the Cards container look, the navigation elements until their rebuild) carry [Ignore("redesign: <what>; <block id>")] and are never fixed: their block rewrites or deletes them.
+    // Stable contracts never enter. The list and the source attributes agree; Count is the number of quarantined test methods.
     public static class RedesignQuarantine
     {
         public const string ReasonPrefix = "redesign: ";
 
-        // The quarantined test methods (a whole class counts each of its tests)
-        public const int Count = 49;
+        public const int Count = 48;
 
-        // What carries the attribute: a whole fixture by its class, or one test by Class.Method
         public static readonly IReadOnlyList<string> Entries = new[]
         {
-            // - the Cards container look, superseded by Open (M2)
             "TileStories.Tests.ThemeFrameSceneTests",
             "TileStories.Tests.SectionSheetSceneTests",
             "TileStories.Tests.CardLightSceneTests",
-            // - the card's looks before the global tokens (M2)
             "TileStories.Tests.PoiCardBrightPageSceneTests",
             "TileStories.Tests.PoiCardChromeMarksSceneTests",
             "TileStories.Tests.PoiCardHeroSceneTests.EveryWordOfTheHero_ReadsAgainstThePictureRightAroundItsLetters",
@@ -49,14 +43,12 @@ namespace TileStories.Editor.Tests
             "TileStories.Tests.CardStoryMediaGalleryTests.EveryMediaSheet_OnItsPage_EveryWidthAndFrame_FitsAndItsWordsReadSevenToOne_InBothModes",
             "TileStories.Tests.PoiCardFullViewSiblingsSceneTests.TheCardsIcons_RenderAsOneSheet_OnAnUnreadChipAndOnTheChipBeingRead",
             "TileStories.Tests.PoiCardPageChromeSceneTests.AFullBleedPicture_ReachesThePhonesEdges_WhileTheTextKeepsItsGutter",
-            // - the navigation elements kept until their rebuild (after the pilot)
             "TileStories.Tests.PoiCardLayoutSceneTests.Tabs_WithTheBarOffAndNeitherBar_UsesTheFamilyPager_AndACardWithNothingToSwitchBetweenScrolls",
             "TileStories.Tests.PoiCardPaintingSceneTests.LampResidential_DrawsItsContentsBlock_AndNothingOfItsCardIsLeftOut",
             "TileStories.Editor.Tests.CardLayoutRuleTests.TheContentsRows_SectionsFirstByDefault_AlwaysForTheCardsOwnBlock_AndEveryBlockWhereAsked",
             "TileStories.Editor.Tests.CardLayoutRuleTests.TheOpenersWordsAndThePagersName_PerLayout_TabsDropTheOpenersWords_PagesDropThePagersName",
         };
 
-        // The quarantine as the assemblies declare it: every class or method whose [Ignore] reason starts "redesign: ", with its reason
         public static Dictionary<string, string> Declared()
         {
             var found = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -73,7 +65,6 @@ namespace TileStories.Editor.Tests
             return found;
         }
 
-        // The number of test methods the quarantine skips (a whole class: each of its tests)
         public static int QuarantinedTestMethods()
         {
             int n = 0;
@@ -86,13 +77,11 @@ namespace TileStories.Editor.Tests
             return n;
         }
 
-        // The framework's two test assemblies (PlayMode and EditMode), as loaded
         private static IEnumerable<Type> TestTypes() =>
             AppDomain.CurrentDomain.GetAssemblies()
                 .Where(a => a.GetName().Name == "TileStories.Tests.Runtime" || a.GetName().Name == "TileStories.Editor.Tests")
                 .SelectMany(a => a.GetTypes());
 
-        // Every [Ignore] reason of every test assembly (redesign or not), by Class or Class.Method
         public static Dictionary<string, string> AllIgnoreReasons()
         {
             var found = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -112,7 +101,6 @@ namespace TileStories.Editor.Tests
             return found;
         }
 
-        // A reason ends with the id of the block that revisits it: "..., M2b", "..., M12a", "... T1b", "... PUB"
         public static bool EndsWithABlock(string reason) =>
             reason != null && System.Text.RegularExpressions.Regex.IsMatch(reason, @"(^|[\s,;])([A-Z]{1,3}\d+[a-z]?\d*|PUB|PR)$");
 
@@ -128,7 +116,6 @@ namespace TileStories.Editor.Tests
 
         private static string RedesignReason(MemberInfo member)
         {
-            // - the reason as written in the source (the constructor's argument): reading IgnoreAttribute.Reason overflowed the stack in this NUnit build
             var ignore = member.GetCustomAttributesData().FirstOrDefault(d => d.AttributeType == typeof(IgnoreAttribute));
             if (ignore == null || ignore.ConstructorArguments.Count == 0) return null;
             string reason = ignore.ConstructorArguments[0].Value as string;
@@ -139,7 +126,6 @@ namespace TileStories.Editor.Tests
     [Category("TestKit")]
     public class RedesignQuarantineTests
     {
-        // The list and the attributes agree, line for line
         [Test]
         public void TheListAndTheIgnoreAttributes_NameTheSameTests()
         {
@@ -152,7 +138,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(RedesignQuarantine.Entries.Count, RedesignQuarantine.Entries.Distinct().Count(), "each entry once");
         }
 
-        // Every [Ignore] of every test assembly ends with its block's id: a quarantine no block owns is never closed
         [Test]
         public void EveryIgnore_EndsWithTheIdOfTheBlockThatRevisitsIt()
         {
@@ -162,7 +147,6 @@ namespace TileStories.Editor.Tests
             Assert.IsEmpty(nameless, "an [Ignore] that names no block (end its reason with \", M2b\" or the block that revisits it):\n  " + string.Join("\n  ", nameless));
         }
 
-        // The block rule on planted reasons: an id at the end passes, a block named only in words or an id mid-sentence does not
         [Test]
         public void TheBlockRule_TakesAnIdAtTheEnd_AndNothingElse()
         {
@@ -174,7 +158,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(RedesignQuarantine.EndsWithABlock(null));
         }
 
-        // Every reason says what the test measures and which block revisits it ("redesign: <what>; <block>")
         [Test]
         public void EveryReason_SaysWhatItMeasures_AndTheBlockThatRevisitsIt()
         {
@@ -187,7 +170,6 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // The documented count is the number of test methods the quarantine really skips
         [Test]
         public void TheCount_IsTheNumberOfQuarantinedTestMethods()
         {

@@ -49,6 +49,7 @@ namespace TileStories.Editor.Tests
             EditorPartContext.FoldoutProbe = null;
             foreach (string part in OpenParts) EditorPartContext.SetOpen(part, null, false);
             EditorPartContext.SetOpen("p:x", "r.more", false);
+            EditorPartContext.SetOpen(ItemPageRows.Part, null, false);
             _window?.Close();
             _window = null;
             foreach (var left in Resources.FindObjectsOfTypeAll<PlantedWindow>()) left.Close();
@@ -327,6 +328,7 @@ namespace TileStories.Editor.Tests
         [UnityTest]
         public IEnumerator BasesPartsAndPages_DrawTheIndexsRows_InOrder_WithTheirOwnersValues_AndTheRefsJump()
         {
+            EditorPartContext.SetOpen(ItemPageRows.Part, null, true);
             yield return OpenApp(TestWall.Load());
             foreach (string part in new[] { "ap:fonts", "ap:icons", "ap:colours" })
                 Assert.IsFalse(EditorPartRegistry.Drawers.ContainsKey(part), part + ": no hand drawer, drawn from its rows");
@@ -341,8 +343,9 @@ namespace TileStories.Editor.Tests
                 && pageRows.Any(r => EditorRowDispatch.IsLive(Index, pages, r)), "precondition: 1.2.1's type parts, 1.2.4's Icons and 1.2.6 each hold built, bound rows");
             foreach (var (node, rows) in new[] { (baseNode, baseRows), (elements, iconRows), (pages, pageRows) })
             {
-                var drawn = _drawn.Where(d => rows.Any(r => r.Id == d.Id)).ToList();
-                CollectionAssert.AreEqual(rows.Select(r => r.Id), drawn.Select(d => d.Id), node.Number + ": every row, in the index's order");
+                var seen = _drawn.Where(d => rows.Any(r => r.Id == d.Id)).ToList();
+                var drawn = seen.Where((d, i) => !(i > 0 && seen[i - 1].Id == d.Id && d.Family == "press")).ToList();
+                CollectionAssert.AreEqual(rows.Select(r => r.Id), drawn.Select(d => d.Id), node.Number + ": every row, in the index's order (a picker and its own button are one row)");
                 foreach (var row in rows)
                 {
                     var d = drawn.Single(x => x.Id == row.Id);

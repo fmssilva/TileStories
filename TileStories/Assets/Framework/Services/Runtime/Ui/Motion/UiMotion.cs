@@ -49,7 +49,7 @@ namespace TileStories.Services
             {
                 if (e.ClassListContains(ReducedClass)) return new MotionResolved(true, false, MotionReason.Wall);
                 if (e.ClassListContains(CalmClass)) return new MotionResolved(false, true, MotionReason.Wall);
-                if (e.ClassListContains(ThemeController.AppClass)) return new MotionResolved(false, false, MotionReason.None);
+                if (e.ClassListContains(ThemeController.AppClass)) break;
             }
             return MotionNow();
         }

@@ -80,11 +80,7 @@ namespace TileStories.Tests
             foreach (var o in _tracked) if (o != null) Object.Destroy(o);
             _tracked.Clear();
 
-            var wallScene = SceneManager.GetSceneByPath(ScenePath);
-            SceneManager.SetActiveScene(SceneManager.CreateScene("AfterLodWallSceneTest"));
-            if (wallScene.IsValid() && wallScene.isLoaded)
-                yield return SceneManager.UnloadSceneAsync(wallScene);
-            yield return null;
+            yield return AppTestScene.Leave(ScenePath, "AfterLodWallSceneTest");
             _layoutGuard.End();
             CollectionAssert.IsEmpty(_unexpectedErrors, "the wall scene logged errors while the demo field ran");
         }

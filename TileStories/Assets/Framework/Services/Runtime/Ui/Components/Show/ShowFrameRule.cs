@@ -43,10 +43,10 @@ namespace TileStories.Services
         public readonly struct PieceInks
         {
             public readonly Color Rim, Under, LineTop, LineBottom, Light, Head, Glow, Shadow;
-            public readonly float LinePt, RadiusPt, ShadowY, ShadowBlur;
+            public readonly float LinePt, RadiusPt, ShadowY, ShadowBlur, GlowPt;
 
-            public PieceInks(Color rim, Color under, Color lineTop, Color lineBottom, Color light, Color head, Color glow, float linePt, float radiusPt, Color shadow, float shadowY, float shadowBlur) =>
-                (Rim, Under, LineTop, LineBottom, Light, Head, Glow, LinePt, RadiusPt, Shadow, ShadowY, ShadowBlur) = (rim, under, lineTop, lineBottom, light, head, glow, linePt, radiusPt, shadow, shadowY, shadowBlur);
+            public PieceInks(Color rim, Color under, Color lineTop, Color lineBottom, Color light, Color head, Color glow, float linePt, float radiusPt, Color shadow, float shadowY, float shadowBlur, float glowPt) =>
+                (Rim, Under, LineTop, LineBottom, Light, Head, Glow, LinePt, RadiusPt, Shadow, ShadowY, ShadowBlur, GlowPt) = (rim, under, lineTop, lineBottom, light, head, glow, linePt, radiusPt, shadow, shadowY, shadowBlur, glowPt);
         }
 
         public const string PieceRadiusToken = "--ts-radius-s", PieceShadowToken = "--ts-shadow-raised", PieceRimChosenToken = "--ts-cmp-piece-frame-rim-gold";
@@ -77,9 +77,9 @@ namespace TileStories.Services
             {
                 var goldRim = gold;
                 goldRim.a *= KitTheme.Number(PieceRimChosenToken);
-                return new PieceInks(goldRim, Ink(UnderToken), Ink("--ts-line-outline-cta-top"), Ink("--ts-line-outline-cta-bottom"), gold, white, glow, Pt("--ts-line-outline-cta-width"), radius, shade, y, blur);
+                return new PieceInks(goldRim, Ink(UnderToken), Ink("--ts-line-outline-cta-top"), Ink("--ts-line-outline-cta-bottom"), gold, white, glow, Pt("--ts-line-outline-cta-width"), radius, shade, y, blur, GlowWidth);
             }
-            return new PieceInks(rim, Ink(UnderToken), white, Ink("--ts-line-outline-bottom"), white, white, default, Pt("--ts-line-outline-width"), radius, shade, y, blur);
+            return new PieceInks(rim, Ink(UnderToken), white, Ink("--ts-line-outline-bottom"), white, white, default, Pt("--ts-line-outline-width"), radius, shade, y, blur, GlowWidth);
         }
 
         private const string UnderToken = "--ts-frame-under";

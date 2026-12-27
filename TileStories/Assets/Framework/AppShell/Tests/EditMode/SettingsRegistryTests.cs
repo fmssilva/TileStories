@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Text.RegularExpressions;
 using NUnit.Framework;
 using TileStories.AppShell;
 using TileStories.Media;
@@ -142,8 +141,6 @@ namespace TileStories.Editor.Tests
             var slices = AppSaveSlices.Build();
             Assert.GreaterOrEqual(keys.All.Count, 40, "every domain's keys");
             var forget = slices.Forget().Clear;
-            string index = File.ReadAllText(Path.Combine(FrameworkPaths.Framework, "PoiEditor", "EditorIndex.json"));
-            var nodes = new HashSet<string>(Regex.Matches(index, "\"number\":\\s*\"([0-9.]+)\"").Cast<Match>().Select(m => m.Groups[1].Value));
             foreach (var k in keys.All)
             {
                 if (k.Stored)
@@ -152,7 +149,7 @@ namespace TileStories.Editor.Tests
                     CollectionAssert.Contains(forget, k.Slice, k.Id + ": New visitor clears it");
                 }
                 if (k.Default != "") Assert.IsTrue(k.Accepts(k.Default, out _), k.Id + ": its default");
-                if (k.EditorRow != "") CollectionAssert.Contains(nodes, k.EditorRow, k.Id + ": its Editor node");
+                if (k.EditorRow != "") Assert.IsNotNull(EditorIndex.Shared.Find(k.EditorRow).Node, k.Id + ": its Editor node, an id of the index (" + k.EditorRow + ")");
             }
             Assert.AreEqual(keys.All.Count(k => k.Stored), keys.All.Where(k => k.Stored).Select(k => k.StoreKey).Distinct().Count(), "no store key twice");
             Assert.AreEqual("0.8", keys.Of(ServicesSettings.MusicVolume).Default, "the music's volume starts at 0.8 (22 Dec)");

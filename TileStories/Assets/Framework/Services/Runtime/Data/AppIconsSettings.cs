@@ -13,6 +13,7 @@ namespace TileStories.Services
         public const string Colour = "colour", Line = "line", Premium = IconColourDefault.Premium, Playful = IconColourDefault.Playful;
         public static readonly ScopeField ColorField = new ScopeField("app.icons.color", ScopeDimension.Theme);
 
+        [Scoped(ScopeDimension.Theme)]
         public List<ScopeCell> color = Defaults();
         public bool show_labels;
         public List<IconLabel> labels = new List<IconLabel>();

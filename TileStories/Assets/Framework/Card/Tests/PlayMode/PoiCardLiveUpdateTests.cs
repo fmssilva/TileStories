@@ -16,12 +16,9 @@ namespace TileStories.Tests
     // The open card follows live edits (_3.1 step 12), on the REAL LivingRoomScene: what LivePlayModeCardApplier hands to the running wall
     // (CardHost.Of(WallSession).ApplyCardSettings, the runtime seam a PlayMode test can reach; the applier and the real window are proven in EditMode by
     // LivePlayModeCardTests) rebinds the open card in place -- new text, a block added or deleted, another look -- with the sheet's stop and
-    // the stack's scroll kept, and never touches a POI's name, category, summary or keywords. Then the developer-only demo card: off by
-    // default, and when on it opens the chosen POI's card at the chosen stop by itself.
     [Category("Card")]
     public class PoiCardLiveUpdateTests : SearchSceneFixture
     {
-        // The card's own Peek stop, the app's bar aside (SearchSceneFixture.TheCardsOwnPeek)
         protected override bool TheCardsOwnPeek => true;
 
         private PoiCardSheetView Sheet => Card.Sheet;
@@ -34,7 +31,6 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilSettled(Card.Sheet);
         }
 
-        // Push an edit the way the applier does: on a private copy of the running config, through the wall's own seam
         private IEnumerator Push(Action<WallConfigData> edit)
         {
             var copy = ConfigCopy();
@@ -60,11 +56,7 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.2f);
         }
 
-        // ---------------- the open card follows the edit ----------------
 
-        // A live push rebinds the open card's views before the stack attaches them again: the hero's Words On Picture fits only once its
-        // view is on a panel (a text measure off a panel has no DPI -- Unity warned once per word with a stack trace, ~136 MB of the
-        // Editor log per full EditMode run) and fits again after the attach, the same words measured and the tone painted
         [UnityTest]
         public IEnumerator ALivePush_RefitsTheHerosWordsOnceOnThePanel_MeasuringNoTextOffIt()
         {
@@ -143,7 +135,6 @@ namespace TileStories.Tests
             Assert.AreEqual(buttons, Sheet.Stack.BoundViews.OfType<ShowOnWallBlockView>().Count());
         }
 
-        // How many contiguous family runs a shown stack has (9 families in 15 runs = several families are split up)
         private static int RunCount(List<string> families)
         {
             int runs = 0;
@@ -152,22 +143,23 @@ namespace TileStories.Tests
             return runs;
         }
 
-        // The family of each block the card really bound, in stack order
-        private List<string> ShownFamilies() =>
-            Sheet.Stack.BoundKinds.Select(k => BlockRegistry.Shared.TryGet(k, out var d) ? d.Family : "?").ToList();
+        private List<string> ShownFamilies()
+        {
+            var kinds = Sheet.Stack.BoundKinds;
+            var views = Sheet.Stack.BoundViews.ToList();
+            Assert.AreEqual(kinds.Count, views.Count, "precondition: every bound block has its view");
+            var bestOf = Sheet.Stack.ViewOfBlock(BlockStackBuilder.MediaMainKey);
+            bool Auto(int i) => bestOf != null && (views[i] == bestOf || (i > 0 && views[i - 1] == bestOf && kinds[i] == kinds[i - 1]));
+            return Enumerable.Range(0, kinds.Count).Select(i => Auto(i) ? BuiltInFamilies.About
+                : BlockRegistry.Shared.TryGet(kinds[i], out var d) ? d.Family : "?").ToList();
+        }
 
-        // Where a family's blocks sit in the shown stack
         private List<int> PositionsOf(string family)
         {
             var families = ShownFamilies();
             return Enumerable.Range(0, families.Count).Where(i => families[i] == family).ToList();
         }
 
-        // Put the first block that is NOT of `family` at the top of the viewport. That is where the Block Orders really
-        // differ on this wall: the card opens with a long About run in every order, and what FOLLOWS it is Stories when
-        // the blocks keep their authored places and Media when they are grouped by family.
-        // (Two earlier render positions came out pixel-identical -- the top of the card, and the first Media block --
-        // because About opens the card in every order and the first Media block is the same gallery either way.)
         private IEnumerator ScrollToFirstBlockAfterTheRunOf(string family)
         {
             var families = ShownFamilies();
@@ -182,10 +174,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
         }
 
-        // _3.2 step 1, Phase B on the real LivingRoomScene: The Lamp authors its two Sources blocks before its actions and its Tier 5
-        // blocks, yet its card ends with them under the default Block Order (end_families_last, which is exactly what Sources At The End
-        // used to do). Switched live to `authored` they sit where they were written; switched live to `by_family` every family becomes
-        // ONE contiguous run and Sources still close the card. Relative order only, on real block keys (40-testing 4.2.4b).
         [UnityTest]
         public IEnumerator BlockOrder_TheLampsCardRendersInAllThreeOrders_AndTheOptionIsLive()
         {
@@ -198,29 +186,24 @@ namespace TileStories.Tests
             yield return OpenFull("lamp");
             var views = Sheet.Stack.BoundViews.ToList();
             Assert.AreEqual(2, views.OfType<SourcesBlockView>().Count(), "precondition: both Sources blocks are shown");
-            // - _3.3 P3d: the sticky call to action is left out under the default bottom bar (Sticky Action Automatic), by that rule, not by
-            //   the ordering
             int leftOut = NavBarRule.StickyActionShown(CardHost.Of(Session).CardSettings.navigation) ? 0
                 : lamp.card.blocks.Count(b => b.kind == BuiltInBlocks.ActionsKind && b.variant == BuiltInBlocks.ActionsStickyCta);
-            Assert.AreEqual(lamp.card.blocks.Count - leftOut, views.Count, "nothing was dropped by ordering them");
+            Assert.IsNotNull(Sheet.Stack.ViewOfBlock(BlockStackBuilder.MediaMainKey), "precondition: the auto Best of is on the card (U-MD12)");
+            Assert.AreEqual(lamp.card.blocks.Count - leftOut + 1, views.Count, "nothing was dropped by ordering them (+ the auto Best of)");
             Assert.Greater(ShownFamilies().Distinct().Count(), 3, "precondition: the Lamp's card really spans several families");
 
-            // the default (by family) closes the card with the Sources too
             Assert.IsTrue(views.Skip(views.Count - 2).All(v => v is SourcesBlockView), "default: the two Sources blocks close the card");
             yield return ScrollToFirstBlockAfterTheRunOf(BuiltInFamilies.About);
             yield return CardGalleryChecks.Render("Card_BlockOrder_default_390");
             Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
             yield return CardTestInput.Settle();
 
-            // authored: every block exactly where Card Content wrote it
             yield return Push(c => c.card_settings.navigation.block_order = CardOptions.BlockOrderAuthored);
             views = Sheet.Stack.BoundViews.ToList();
-            Assert.AreEqual(authoredAt, views.FindIndex(v => v is SourcesBlockView), "authored: the first Sources block is back where the config wrote it");
+            Assert.AreEqual(authoredAt + 1, views.FindIndex(v => v is SourcesBlockView), "authored: the first Sources block is back where the config wrote it (+1: the auto Best of after the quick facts, U-MD12)");
             Assert.IsFalse(views[views.Count - 1] is SourcesBlockView, "authored: the card no longer ends with sources");
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the sheet kept its stop");
 
-            // - precondition for the whole by_family claim: the authored order really DOES scatter a family over several
-            //   runs, so "every family is one contiguous run" below is something the default does not already satisfy
             yield return Push(c => c.card_settings.navigation.block_order = CardOptions.BlockOrderEndFamiliesLast);
             var defaultFamilies = ShownFamilies();
             Assert.Greater(RunCount(defaultFamilies), defaultFamilies.Distinct().Count(),
@@ -228,10 +211,9 @@ namespace TileStories.Tests
                 + " runs for " + defaultFamilies.Distinct().Count() + " families; if these were equal, the card would already "
                 + "be grouped and the by_family assertions below would prove nothing");
 
-            // by_family: one contiguous run per family, in the registered family order, Sources last
             yield return Push(c => c.card_settings.navigation.block_order = CardOptions.BlockOrderByFamily);
             var families = ShownFamilies();
-            Assert.AreEqual(lamp.card.blocks.Count - leftOut, families.Count,
+            Assert.AreEqual(lamp.card.blocks.Count - leftOut + 1, families.Count,
                 "by_family: still every block, only reordered (the sticky CTA left out as above)");
             foreach (string family in families.Distinct())
             {
@@ -242,7 +224,6 @@ namespace TileStories.Tests
             Assert.AreEqual(families.Distinct().Count(), RunCount(families),
                 "by_family: exactly one run per family (the default needed " + RunCount(defaultFamilies) + " runs for the same card)");
 
-            // - the runs follow the registered family Order, compared relatively (never a hard index)
             var orders = families.Distinct().Select(f => BlockRegistry.Shared.TryGetFamily(f, out var d) ? d.Order : int.MaxValue).ToList();
             CollectionAssert.AreEqual(orders.OrderBy(o => o), orders, "by_family: the runs follow the families' registered Order");
             Assert.IsTrue(Sheet.Stack.BoundViews.Skip(families.Count - 2).All(v => v is SourcesBlockView),
@@ -252,15 +233,12 @@ namespace TileStories.Tests
             Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
             yield return CardTestInput.Settle();
 
-            // back to the default, live
             yield return Push(c => c.card_settings.navigation.block_order = CardOptions.BlockOrderEndFamiliesLast);
             views = Sheet.Stack.BoundViews.ToList();
             Assert.IsTrue(views.Skip(views.Count - 2).All(v => v is SourcesBlockView), "default again: they close the card again");
             Assert.Greater(views.FindIndex(v => v is SourcesBlockView), authoredAt, "default again: the sources moved back down from where they were written");
         }
 
-        // 15.4.6 on the real LivingRoomScene: The Lamp's related carousel (three written points: more than fit whole) shows a slice of its
-        // third card at rest while Peek Next Card is on (the shipped default); switched off live, its cards are whole, on again, the slice
         [UnityTest]
         public IEnumerator PeekNextCard_TheLampsCarouselShowsASliceOfTheNextCard_AndTheContainerOptionIsLive()
         {
@@ -286,7 +264,6 @@ namespace TileStories.Tests
             Assert.AreEqual(slice, CutAtTheRightEdge(carousel), tol, "on again: the slice is back");
         }
 
-        // How much of the card the strip's right edge cuts shows in the strip (0 when the edge falls between cards)
         private static float CutAtTheRightEdge(RelatedBlockView carousel)
         {
             Rect strip = carousel.Track.contentViewport.worldBound;
@@ -302,7 +279,6 @@ namespace TileStories.Tests
         public IEnumerator AnotherVariant_IsDrawnOnTheOpenCard()
         {
             yield return OpenFull("lamp");
-            // - the Today Map has two looks (static, bridge) and its view names the look on its root
             BlockRegistry.Shared.TryGet("today_map", out var definition);
             Assert.GreaterOrEqual(definition.Variants.Count, 2, "precondition: the kind has another look to change to");
             string current = BlockLibraryRule.DefaultVariant(CardHost.Of(Session).CardSettings, definition);
@@ -325,10 +301,6 @@ namespace TileStories.Tests
             yield return OpenFull("lamp");
             Sheet.SetStop(SheetStopRule.Stop.Half);
             yield return CardTestInput.Settle();
-            // - the peek content (title, chip) does not change with the ratio: work out what the new
-            //   ratio must give directly from the rule itself (SheetStopRule.Compute), rather than a loose "smaller than before"
-            //   guess -- with a pinned block this tall, a looser ratio can already be clamped up to peek, so "smaller" is not
-            //   always true; "exactly what the formula says" always is (--ts-sheet-top-gap is 48, DraggingUp_GoesToHalf's own check)
             float expectedHalfAfter = SheetStopRule.Compute(Sheet.Layer.layout.height, Sheet.Stops.Peek, CardContainerSettings.HalfMaxRatioMin, 48f).Half;
             Assert.AreEqual("Close", Sheet.Context.Strings.Get(CardStrings.Keys.Close), "precondition: the framework's wording");
             Assert.AreEqual("Back to Home", Sheet.CloseButton.tooltip, "precondition: on the path the X is named for its base (NB-71)");
@@ -351,8 +323,6 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator TheFirstLivePushOfARun_AppliesEveryDomainOnce_ButTheDemosBeingOffClosesNoCard_AndAMarkerSwapStillClearsTheSelection()
         {
-            // - found by the real-window test: the first push of a Play run hands every domain its settings, and the demo domains rebuilt the marker
-            //   set and cleared the selection each time, so the developer's first edit closed the card being read
             yield return OpenFull("lamp");
             var config = ConfigCopy();
             WallDemoHost.Of(Session).ApplyDemoField(config.demo_field);
@@ -363,7 +333,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.IsOpen, "and the open card stays open");
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop);
 
-            // - a demo really replacing the marker set is still a new search set: the selection goes (the rule this fix kept)
             var on = ConfigCopy().demo_field;
             on.enabled = true;
             WallDemoHost.Of(Session).ApplyDemoField(on);
@@ -412,7 +381,6 @@ namespace TileStories.Tests
 
             yield return Push(c =>
             {
-                // - the edit the developer made: a card. The rest of this copy is deliberately different, as if another window edit rode along
                 SetHeading(LampBlock(c, "quick_facts"), "Only the card");
                 var copyLamp = c.pois.Single(p => p.id == "lamp");
                 copyLamp.name = PlaceText.Words("Not the lamp");
@@ -431,7 +399,6 @@ namespace TileStories.Tests
         private static string BlockFieldValueOf(POIData poi, string kind) =>
             new BlockFieldReader(poi.card.blocks.First(b => b.kind == kind), new WordAt("en", "expert")).Text(BlockKindDefinition.HeadingField);
 
-        // ---------------- the developer-only demo card ----------------
 
         private static void Demo(WallConfigData c, bool enabled, string poi, string stop)
         {

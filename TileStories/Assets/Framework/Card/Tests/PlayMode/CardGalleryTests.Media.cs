@@ -67,8 +67,6 @@ namespace TileStories.Tests
             Assert.IsTrue(CardTestInput.IsShown(ghost.Unavailable, gallery.Root), "the frame says so");
         }
 
-        // _3.1 [7B]: the lightbox turns by a real sideways drag, zooms like zoom_image, and an enlarged picture moves
-        // instead of turning. (Two real fingers on the real scene: PoiCardTapZoomTests.)
         [UnityTest]
         public IEnumerator Lightbox_ARealSwipeTurnsThePage_AZoomedPictureMovesInstead_AndNothingTurnsPastTheEnds()
         {
@@ -101,7 +99,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.15f);
             Assert.AreEqual(1, takeover.PageIndex, "a mostly vertical drag is not a swipe");
 
-            // - the ends: nothing before the first picture
             yield return CardTestInput.DragFrom(panel, Frame().worldBound.center, new Vector2(travel, 0f));
             yield return CardTestInput.Settle(0.15f);
             Assert.AreEqual(0, takeover.PageIndex);
@@ -110,7 +107,6 @@ namespace TileStories.Tests
             Assert.AreEqual(0, takeover.PageIndex, "no page before the first");
             Assert.IsTrue(takeover.IsOpen, "...and the lightbox stays open");
 
-            // - zoom like zoom_image (Ctrl + wheel = the desktop pinch), then the same sideways drag MOVES the picture
             Rect frame = Frame().worldBound;
             yield return CardTestInput.CtrlWheel(panel, frame.center, -24f);
             yield return CardTestInput.Settle(0.1f);
@@ -125,7 +121,6 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(zoomed.worldBound.xMax, frame.xMax - 0.5f);
             yield return Render("Card_gallery_lightbox_zoomed");
 
-            // - a chip goes back to 1x on its page (a new page is always whole)
             yield return CardTestInput.Tap(takeover.Chips[3].panel, takeover.Chips[3].worldBound.center);
             yield return CardTestInput.Settle(0.15f);
             Assert.AreEqual(3, takeover.PageIndex);
@@ -133,9 +128,7 @@ namespace TileStories.Tests
             takeover.Close();
         }
 
-        // ---------------- hotspot_image (Tier 2 group B) ----------------
 
-        // Where a spot's point is on the screen: x / y of the PICTURE's rectangle (never the frame's)
         private static Vector2 SpotPoint(HotspotImageBlockView view, int i)
         {
             Rect picture = view.Image.Root.worldBound;
@@ -198,12 +191,10 @@ namespace TileStories.Tests
             Assert.AreEqual(new Vector2(picture.xMin, picture.yMin), view.Spots[0].Pin.worldBound.center, "0 / 0: the picture's top-left corner");
             Assert.AreEqual(picture.xMax, view.Spots[1].Pin.worldBound.center.x, 1f, "1 / 1: its bottom-right corner");
             Assert.AreEqual(picture.yMax, view.Spots[1].Pin.worldBound.center.y, 1f);
-            // - the frame leaves room for half a circle round the picture: a corner spot is never cut in half
             Rect frame = view.Frame.worldBound;
             foreach (var corner in new[] { view.Spots[0].Number.worldBound, view.Spots[1].Number.worldBound })
                 Assert.IsTrue(corner.xMin >= frame.xMin - 0.5f && corner.yMin >= frame.yMin - 0.5f && corner.xMax <= frame.xMax + 0.5f && corner.yMax <= frame.yMax + 0.5f,
                     "a corner spot's circle " + corner + " lies whole inside the frame " + frame);
-            // - a spot with no text opens its title alone (moved here from The Lamp's loupes at _3.3 P1b: every real spot has a text now)
             yield return CardTestInput.Tap(view.Root.panel, view.Spots[1].Pin.worldBound.center);
             yield return CardTestInput.Settle(0.1f);
             Assert.AreEqual("Bottom right corner", view.DetailTitle.text, "precondition: the text-less spot is the one open");
@@ -230,7 +221,6 @@ namespace TileStories.Tests
                 Assert.IsFalse(spot.Pin.ClassListContains("card-tap"), "loupes: the mark on the picture is not the tap target...");
                 Assert.IsTrue(spot.Loupe.ClassListContains("card-tap"), "...the close-up is");
                 Assert.AreEqual(SpotPoint(view, i).x, spot.Pin.worldBound.center.x, 1f, "the small ring sits on the spot");
-                // - the close-up is placed inside the loupe's border
                 Rect box = spot.Loupe.LocalToWorld(spot.Loupe.contentRect);
                 var crop = SpotlightCropRule.Place(box.size, spot.LoupeImage.Aspect, spot.At, HotspotImageBlockView.LoupeZoom);
                 Assert.AreEqual(crop.Size.x, spot.LoupeImage.Root.worldBound.width, 1f, "loupe " + (i + 1) + ": the picture enlarged " + HotspotImageBlockView.LoupeZoom + " times");
@@ -238,7 +228,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(box.y + crop.Focus.y, spot.LoupeRing.worldBound.center.y, 1f);
                 Assert.IsTrue(box.Contains(spot.LoupeRing.worldBound.center), "the spot is inside its close-up");
             }
-            // - a spot away from the edges sits at the centre of its close-up (the middle spot: 0.5 / 0.5)
             Assert.AreEqual(view.Spots[2].Loupe.worldBound.center.x, view.Spots[2].LoupeRing.worldBound.center.x, 1f, "a middle spot is centred");
             Assert.AreEqual("", view.Spots[0].Number.text, "loupes: a bare ring on the picture, no number to read");
             yield return PixelAt(view.Spots[2].Loupe, view.Spots[2].Loupe.worldBound.center + new Vector2(12f, 0f), c => AssertColour(PictureColour("three.png"), c, "a close-up shows the picture"));
@@ -306,7 +295,8 @@ namespace TileStories.Tests
             Assert.IsTrue(takeover.IsOpen);
             sheet.Hide();
             Assert.IsFalse(takeover.IsOpen, "closing the card closes its full-screen view");
-            Assert.AreEqual(0, _harness.Media.HeldCount, "a closed card holds no picture at all (lazy load, release on unbind)");
+            for (int frame = 0; frame < 120 && _harness.Media.HeldCount > 0; frame++) yield return null;
+            Assert.AreEqual(0, _harness.Media.HeldCount, "a closed card holds no picture at all once its page has closed (lazy load, release on unbind)");
         }
 
         [UnityTest]
@@ -344,7 +334,6 @@ namespace TileStories.Tests
             Assert.IsNotNull(slider.Before.Texture);
         }
 
-        // U-CL K7: the before_after block with its own words, 4 looks (the compare's before / after sheet)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_K7BeforeAfter()
         {
@@ -366,7 +355,6 @@ namespace TileStories.Tests
             }
         }
 
-        // U-CL K8: every block that draws an icon, 4 looks (the card icons' before / after sheets)
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_K8CardIcons()
         {

@@ -128,7 +128,6 @@ namespace TileStories.Guide
                 name = AskName, PlaceholderShort = AppWords.Get("ask_bar_ph_short"), Lines = FieldLinesRule.UpTo, Lift = "raised", Context = "chrome",
             };
             AskBar.AddToClassList(Block + "__ask");
-            if (place == GuidePanelPlace.Card) AskBar.Placeholder = AppWords.Get("ask_bar_ph_short");
             AskBar.AddAskTools(words => { if (!string.IsNullOrWhiteSpace(words)) Asked?.Invoke(words); });
             _askRow.AddToClassList(Block + "__ask-row");
             _askRow.Add(AskBar);

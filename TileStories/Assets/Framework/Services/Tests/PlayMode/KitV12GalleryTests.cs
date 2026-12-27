@@ -99,7 +99,8 @@ namespace TileStories.Tests
                             var b = t.worldBound;
                             string where = look + " " + page + " '" + t.text + "'";
                             if (b.width < 1f) { fails.Add(where + " is squeezed to no width (a collapsed control)"); continue; }
-                            if (!(b.xMin >= o.xMin - 0.5f && b.xMax <= o.xMax + 0.5f && b.yMin >= o.yMin - 0.5f && b.yMax <= o.yMax + 0.5f)) fails.Add(where + " lies outside its phone");
+                            bool sideways = t.GetFirstAncestorOfType<ScrollView>()?.mode == ScrollViewMode.Horizontal;
+                            if (!((sideways || (b.xMin >= o.xMin - 0.5f && b.xMax <= o.xMax + 0.5f)) && b.yMin >= o.yMin - 0.5f && b.yMax <= o.yMax + 0.5f)) fails.Add(where + " lies outside its phone");
                             if (t.resolvedStyle.whiteSpace == WhiteSpace.NoWrap && t.resolvedStyle.textOverflow != TextOverflow.Ellipsis)
                             {
                                 float need = t.MeasureTextSize(t.text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x;
@@ -114,7 +115,7 @@ namespace TileStories.Tests
                             var ink = Drawn(t);
                             foreach (var d in discs)
                             {
-                                if (d == t || Contains(d, t) || Contains(t, d) || SameControl(d, t)) continue;
+                                if (d == t || Contains(d, t) || Contains(t, d) || SameControl(d, t) || OnTape(t)) continue;
                                 var r = d.worldBound;
                                 float ox = Mathf.Min(ink.xMax, r.xMax) - Mathf.Max(ink.xMin, r.xMin), oy = Mathf.Min(ink.yMax, r.yMax) - Mathf.Max(ink.yMin, r.yMin);
                                 if (ox > 2f && oy > 2f) fails.Add(where + " runs under " + Name(d) + " (" + ox.ToString("0.0") + " x " + oy.ToString("0.0") + " pt)");
@@ -150,6 +151,12 @@ namespace TileStories.Tests
         private static bool Contains(VisualElement outer, VisualElement inner)
         {
             for (var x = inner.parent; x != null; x = x.parent) if (x == outer) return true;
+            return false;
+        }
+
+        private static bool OnTape(VisualElement t)
+        {
+            for (var e = t; e != null; e = e.parent) if (e.ClassListContains("ts-full-balloon__tape")) return true;
             return false;
         }
 

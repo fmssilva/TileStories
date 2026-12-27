@@ -8,8 +8,10 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
+using TileStories.AppShell;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Media;
 using TileStories.Services;
 using TileStories.Wall;
 
@@ -26,9 +28,20 @@ namespace TileStories.Tests
         private BlockStackView Stack => Sheet.Stack;
         private ScrollView Scroll => Stack.Scroll;
 
+        private AppUnpromptedHost _savedHost;
+
+        [UnitySetUp]
+        public IEnumerator HoldTheOffers()
+        {
+            _savedHost = AppUnprompted.Host;
+            AppUnprompted.Host = new AppUnpromptedHost(AppUnprompted.Build(), () => 0, () => "sections") { Busy = () => "a print holds still" };
+            yield return null;
+        }
+
         [UnityTearDown]
         public IEnumerator BackToLight()
         {
+            AppUnprompted.Host = _savedHost;
             ThemeController.SetMode(CardOptions.ModeLight);
             yield return null;
         }
@@ -721,6 +734,14 @@ namespace TileStories.Tests
                 yield return CardTestInput.TouchDrag(Sheet.Root.panel, button.worldBound.center, Vector2.zero, frames: 1);
                 yield return CardTestInput.Settle(0.8f);
                 yield return CardTestInput.UntilStill(Sheet);
+                var families = bar.Entries[i].Item.Families;
+                if (families != null && families.Count > 0 && families[0] == BuiltInFamilies.Media)
+                {
+                    Assert.IsTrue(MediaService.Of(Session).IsOpen, "MD-326: the bar's Media opens the gallery, no jump");
+                    MediaService.Of(Session).Close();
+                    yield return CardTestInput.Settle(0.5f);
+                    continue;
+                }
                 var slot = Stack.SlotOfBlock(bar.Entries[i].FirstTarget);
                 var section = Stack.Sheets.SheetOf(slot);
                 Assert.IsNotNull(section, "precondition: group " + i + "'s first block sits in an open section");

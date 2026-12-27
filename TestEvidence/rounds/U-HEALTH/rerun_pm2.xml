@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="19" result="Failed(Child)" total="19" passed="16" failed="2" inconclusive="0" skipped="1" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-27 17:36:37Z" end-time="2026-12-27 17:38:47Z" duration="129.6305725">
+  <test-suite type="TestSuite" id="3618" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2220" result="Failed" site="Child" start-time="2026-12-27 17:36:37Z" end-time="2026-12-27 17:38:47Z" duration="129.630573" total="19" passed="16" failed="2" inconclusive="0" skipped="1" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2186" result="Failed" site="Child" start-time="2026-12-27 17:36:37Z" end-time="2026-12-27 17:38:47Z" duration="129.606254" total="19" passed="16" failed="2" inconclusive="0" skipped="1" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3613" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2186" result="Failed" site="Child" start-time="2026-12-27 17:36:37Z" end-time="2026-12-27 17:38:47Z" duration="129.550712" total="19" passed="16" failed="2" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3614" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2186" result="Failed" site="Child" start-time="2026-12-27 17:36:37Z" end-time="2026-12-27 17:38:47Z" duration="129.534047" total="19" passed="16" failed="2" inconclusive="0" skipped="1" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1133" name="CardFlowSceneTests" fullname="TileStories.Tests.CardFlowSceneTests" classname="TileStories.Tests.CardFlowSceneTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-27 17:36:37Z" end-time="2026-12-27 17:38:08Z" duration="90.552997" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 223ms.
+]]></output>
+            <test-case id="1135" name="OnTapGuide_OpensTheTabletAndTheGuidesMini_BackTenLeftOfTheCapsule" fullname="TileStories.Tests.CardFlowSceneTests.OnTapGuide_OpensTheTabletAndTheGuidesMini_BackTenLeftOfTheCapsule" methodname="OnTapGuide_OpensTheTabletAndTheGuidesMini_BackTenLeftOfTheCapsule" classname="TileStories.Tests.CardFlowSceneTests" runstate="Runnable" seed="2018129295" result="Passed" start-time="2026-12-27 17:36:41Z" end-time="2026-12-27 17:36:47Z" duration="6.199223" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1134" name="TheFiveStates_ByRealTaps_InTheFourLooks" fullname="TileStories.Tests.CardFlowSceneTests.TheFiveStates_ByRealTaps_InTheFourLooks" methodname="TheFiveStates_ByRealTaps_InTheFourLooks" classname="TileStories.Tests.CardFlowSceneTests" runstate="Runnable" seed="1210438687" result="Failed" start-time="2026-12-27 17:36:47Z" end-time="2026-12-27 17:37:16Z" duration="28.668516" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  On tap > About -> Half
+  Expected: Half
+  But was:  Closed
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.CardFlowSceneTests.AssertAt (TileStories.Card.CardFlowRule+Place place, System.String why) [0x00000] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\CardFlowSceneTests.cs:92
+at TileStories.Tests.CardFlowSceneTests+<TheFiveStates_ByRealTaps_InTheFourLooks>d__14.MoveNext () [0x00451] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\CardFlowSceneTests.cs:125
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[CardFlow] ontap cam (-2.08, 0.40, -5.83) marker px (195.00, 253.20, 6.48) ontap seen TileStories.Wall.ScreenPoint dist 0.74 scale 0.92
+[CardFlow] at Half: cam (-2.08, 0.40, -5.83) marker px (195.00, 253.20, 6.48)
+[CardFlow] tablet _premium_light: stage InView box 78,222.799957275391 234x336 scale 0.60 anchor painting seen TileStories.Wall.ScreenPoint marker px (195.00, 253.20, 6.48) screen 390x844 cam (-2.08, 0.13, -5.83) dist 0.25
+[CardFlow] ontap cam (-2.08, 0.40, -5.83) marker px (195.00, 253.20, 6.48) ontap seen TileStories.Wall.ScreenPoint dist 0.74 scale 0.92
+[CardFlow] at Half: cam (-2.08, 0.40, -5.83) marker px (195.00, 253.20, 6.48)
+[CardFlow] tablet _premium_dark: stage InView box 78,222.799957275391 234x336 scale 0.60 anchor painting seen TileStories.Wall.ScreenPoint marker px (195.00, 253.20, 6.48) screen 390x844 cam (-2.08, 0.13, -5.83) dist 0.25
+[CardFlow] ontap cam (-2.08, 0.40, -5.83) marker px (195.00, 253.20, 6.48) ontap seen TileStories.Wall.ScreenPoint dist 0.74 scale 0.78
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1136" name="TheGuideOnTheCard_StripAndOptions_ByRealTaps_InTheFourLooks" fullname="TileStories.Tests.CardFlowSceneTests.TheGuideOnTheCard_StripAndOptions_ByRealTaps_InTheFourLooks" methodname="TheGuideOnTheCard_StripAndOptions_ByRealTaps_InTheFourLooks" classname="TileStories.Tests.CardFlowSceneTests" runstate="Runnable" seed="443640603" result="Passed" start-time="2026-12-27 17:37:16Z" end-time="2026-12-27 17:38:08Z" duration="52.192721" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[U-DC3] strip foot 482 -> -218 bar True
+[U-DC3] Next not tapped: the tour's last step (1 of 1)
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3444" name="PlacingHoldSceneTests" fullname="TileStories.Tests.PlacingHoldSceneTests" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" testcasecount="16" result="Failed" site="Child" start-time="2026-12-27 17:38:08Z" end-time="2026-12-27 17:38:47Z" duration="38.975888" total="16" passed="14" failed="1" inconclusive="0" skipped="1" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+]]></output>
+            <test-case id="3454" name="AMovedPiece_StaysWhereItWasPut" fullname="TileStories.Tests.PlacingHoldSceneTests.AMovedPiece_StaysWhereItWasPut" methodname="AMovedPiece_StaysWhereItWasPut" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="990451262" result="Passed" start-time="2026-12-27 17:38:10Z" end-time="2026-12-27 17:38:12Z" duration="2.118355" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3445" name="ARealTurn_LetsGoAfter03s_WaitsInTheFreeArea_ComesBackSoft" fullname="TileStories.Tests.PlacingHoldSceneTests.ARealTurn_LetsGoAfter03s_WaitsInTheFreeArea_ComesBackSoft" methodname="ARealTurn_LetsGoAfter03s_WaitsInTheFreeArea_ComesBackSoft" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="1583505303" result="Passed" start-time="2026-12-27 17:38:12Z" end-time="2026-12-27 17:38:14Z" duration="1.741552" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3459" name="FlatWall_APanAway_FollowsTheSameWay" fullname="TileStories.Tests.PlacingHoldSceneTests.FlatWall_APanAway_FollowsTheSameWay" methodname="FlatWall_APanAway_FollowsTheSameWay" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="200794744" result="Passed" start-time="2026-12-27 17:38:14Z" end-time="2026-12-27 17:38:16Z" duration="2.361720" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3448" name="LostOnTheWall_FoundWithItsPlaceOff_RestsAtTheEdge_NeverHomeFirst" fullname="TileStories.Tests.PlacingHoldSceneTests.LostOnTheWall_FoundWithItsPlaceOff_RestsAtTheEdge_NeverHomeFirst" methodname="LostOnTheWall_FoundWithItsPlaceOff_RestsAtTheEdge_NeverHomeFirst" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="364556646" result="Passed" start-time="2026-12-27 17:38:16Z" end-time="2026-12-27 17:38:19Z" duration="2.761717" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [ArSession] Lost (was Tracking)
+TileStories: [ArSession] Tracking (was Lost)
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3447" name="LostWhileAway_FoundWithItsPlaceStillOff_StaysAway_NoFlightHome" fullname="TileStories.Tests.PlacingHoldSceneTests.LostWhileAway_FoundWithItsPlaceStillOff_StaysAway_NoFlightHome" methodname="LostWhileAway_FoundWithItsPlaceStillOff_StaysAway_NoFlightHome" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="1159839587" result="Passed" start-time="2026-12-27 17:38:19Z" end-time="2026-12-27 17:38:23Z" duration="4.172675" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [ArSession] Lost (was Tracking)
+TileStories: [ArSession] Tracking (was Lost)
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3457" name="PointersAndHintsOff_HideTheirAids_ThePieceStillHolds" fullname="TileStories.Tests.PlacingHoldSceneTests.PointersAndHintsOff_HideTheirAids_ThePieceStillHolds" methodname="PointersAndHintsOff_HideTheirAids_ThePieceStillHolds" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="2020324119" result="Passed" start-time="2026-12-27 17:38:23Z" end-time="2026-12-27 17:38:25Z" duration="1.743178" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3460" name="Prints_Follow_FourLooks_AndTheFlatWall" fullname="TileStories.Tests.PlacingHoldSceneTests.Prints_Follow_FourLooks_AndTheFlatWall" methodname="Prints_Follow_FourLooks_AndTheFlatWall" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Explicit" seed="469637697" result="Skipped" label="Explicit" start-time="2026-12-27 17:38:25Z" end-time="2026-12-27 17:38:25Z" duration="0.000286" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="print walk" />
+              </properties>
+              <reason>
+                <message><![CDATA[print walk]]></message>
+              </reason>
+            </test-case>
+            <test-case id="3458" name="ReduceMotion_ComesBackWithoutAFlight" fullname="TileStories.Tests.PlacingHoldSceneTests.ReduceMotion_ComesBackWithoutAFlight" methodname="ReduceMotion_ComesBackWithoutAFlight" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="901109617" result="Passed" start-time="2026-12-27 17:38:25Z" end-time="2026-12-27 17:38:27Z" duration="1.931544" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3452" name="Stay_LeavesWithTheWall" fullname="TileStories.Tests.PlacingHoldSceneTests.Stay_LeavesWithTheWall" methodname="Stay_LeavesWithTheWall" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="1389756827" result="Passed" start-time="2026-12-27 17:38:27Z" end-time="2026-12-27 17:38:28Z" duration="1.284315" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3453" name="TheDevelopersStay_TurnsAVisitToStay_AGamesStayAlwaysWins" fullname="TileStories.Tests.PlacingHoldSceneTests.TheDevelopersStay_TurnsAVisitToStay_AGamesStayAlwaysWins" methodname="TheDevelopersStay_TurnsAVisitToStay_AGamesStayAlwaysWins" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="466602278" result="Passed" start-time="2026-12-27 17:38:28Z" end-time="2026-12-27 17:38:29Z" duration="1.279470" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3451" name="ThePhoneLowered_AMovedPiece_StaysWhereItWasPut" fullname="TileStories.Tests.PlacingHoldSceneTests.ThePhoneLowered_AMovedPiece_StaysWhereItWasPut" methodname="ThePhoneLowered_AMovedPiece_StaysWhereItWasPut" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="1019485849" result="Passed" start-time="2026-12-27 17:38:29Z" end-time="2026-12-27 17:38:32Z" duration="2.969874" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3456" name="ThePhoneLowered_Freezes_NoChevron_LevelAgainComesBack" fullname="TileStories.Tests.PlacingHoldSceneTests.ThePhoneLowered_Freezes_NoChevron_LevelAgainComesBack" methodname="ThePhoneLowered_Freezes_NoChevron_LevelAgainComesBack" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="668124198" result="Passed" start-time="2026-12-27 17:38:32Z" end-time="2026-12-27 17:38:35Z" duration="3.055584" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3450" name="ThePhoneLowered_WithThePieceStillOnTheWall_StillLetsGo_NeverFrozenOnTheWall" fullname="TileStories.Tests.PlacingHoldSceneTests.ThePhoneLowered_WithThePieceStillOnTheWall_StillLetsGo_NeverFrozenOnTheWall" methodname="ThePhoneLowered_WithThePieceStillOnTheWall_StillLetsGo_NeverFrozenOnTheWall" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="671363394" result="Passed" start-time="2026-12-27 17:38:35Z" end-time="2026-12-27 17:38:38Z" duration="2.895346" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3446" name="ThePlaceStraddlesACorner_ItsCentreStillInside_RestsByTheNearestSide" fullname="TileStories.Tests.PlacingHoldSceneTests.ThePlaceStraddlesACorner_ItsCentreStillInside_RestsByTheNearestSide" methodname="ThePlaceStraddlesACorner_ItsCentreStillInside_RestsByTheNearestSide" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="1544284017" result="Passed" start-time="2026-12-27 17:38:38Z" end-time="2026-12-27 17:38:40Z" duration="1.759736" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3449" name="TheSize_EasesAlongTheFlight_OutAndBack" fullname="TileStories.Tests.PlacingHoldSceneTests.TheSize_EasesAlongTheFlight_OutAndBack" methodname="TheSize_EasesAlongTheFlight_OutAndBack" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="305364549" result="Failed" start-time="2026-12-27 17:38:40Z" end-time="2026-12-27 17:38:43Z" duration="3.517321" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  let go: never faster than the ease-out allows, a long frame included (2.930149/s)
+  Expected: less than 1.69968498f
+  But was:  2.93014884f
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.PlacingHoldSceneTests+<TheSize_EasesAlongTheFlight_OutAndBack>d__32.MoveNext () [0x0031f] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\PlacingHoldSceneTests.cs:339
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3455" name="TwoPieces_OnlyTheActiveFollows" fullname="TileStories.Tests.PlacingHoldSceneTests.TwoPieces_OnlyTheActiveFollows" methodname="TwoPieces_OnlyTheActiveFollows" classname="TileStories.Tests.PlacingHoldSceneTests" runstate="Runnable" seed="614410695" result="Passed" start-time="2026-12-27 17:38:43Z" end-time="2026-12-27 17:38:47Z" duration="3.593846" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 37ms.
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 4 times: SearchSceneFixture's ready wait: 9 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 9 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

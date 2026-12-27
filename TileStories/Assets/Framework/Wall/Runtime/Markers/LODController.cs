@@ -482,7 +482,7 @@ namespace TileStories.Wall
 
             foreach (var group in groups)
             {
-                var face = group[0].marker != null ? group[0].marker.Face : transform;
+                var face = group[0].marker != null && group[0].marker.Face != null ? group[0].marker.Face : transform;
                 Vector3 centroid = ClusterGrouping.Centroid(group);
                 float centroidEff = ClusterGrouping.CentroidEffectiveDistance(centroid, _camera.transform.position) / Scale;
                 string signature = ClusterGrouping.Signature(ClusterGrouping.MemberIds(group));

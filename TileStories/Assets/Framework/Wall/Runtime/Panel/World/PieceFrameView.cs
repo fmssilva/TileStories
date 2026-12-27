@@ -48,7 +48,7 @@ namespace TileStories.Wall
             {
                 var none = ink.Glow;
                 none.a = 0f;
-                box.Band(rim + under, rim + under + m(ShowFrameRule.GlowWidth), ink.Glow, none);
+                box.Band(rim + under, rim + under + m(ink.GlowPt), ink.Glow, none);
             }
             head = PieceFrameRule.Head(ask.Now, ask.Phase, PieceFrameRule.LapS(ask.Chosen), ask.Still);
             box.Light(rim + under, rim * PieceFrameRule.Halo, head, CometRule.TailShare, PieceFrameRule.RunAlpha(ask.Chosen), ink.Light, ink.Head);

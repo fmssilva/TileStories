@@ -15,6 +15,7 @@ namespace TileStories.Services
         public const string Block = "ts-subrow";
         public const string LayoutOption = "layout";
         public static readonly string[] LayoutValues = { "row", "scroll" };
+        public const string KindOnPaperClass = TsIconButton.Block + "--on-paper";
 
         public const string WellOption = "well";
         public static readonly string[] WellLooks = { "raised", "sunk", "glow" };
@@ -253,6 +254,7 @@ namespace TileStories.Services
         {
             var kind = new TsIconButton(icon, "glass", "s", clicked) { Named = true, Label = words, Form = ButtonStateRule.FormChecked };
             kind.AddToClassList(Block + "__kind");
+            kind.EnableInClassList(KindOnPaperClass, _layout == "scroll");
             _subs.Add(kind);
             _kinds.Add(kind);
             ShowKinds();
@@ -325,7 +327,7 @@ namespace TileStories.Services
             if (_row.panel != null && _layout == "row" && !Head) TsSurface.Wear(_row, ComponentPicks.Of(this, ComponentPicks.SubRowBody), "l");
             else if (_row.panel != null) TsSurface.Bare(_row);
             bool scroll = _layout == "scroll";
-            foreach (var kind in _kinds) { kind.Face = ""; kind.Light = true; }
+            foreach (var kind in _kinds) { kind.Face = ""; kind.Light = true; kind.EnableInClassList(KindOnPaperClass, scroll); }
             Chevron.Wear(TsChevron.OnPaper, scroll);
         }
 

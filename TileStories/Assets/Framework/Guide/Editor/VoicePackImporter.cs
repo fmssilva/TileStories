@@ -16,27 +16,20 @@ using TileStories.Wall;
 
 namespace TileStories.Editor
 {
-    // A wall's voice packs, made again from the Lab's rendered lines (Guide kit README section 3 "The voice"; _6.0 section 9: the packs
-    // stay out of git, regenerable from the words). For each wall: every line the guide can say (AppSpokenLines: each domain's
-    // registered lines -- Guide's tours, recaps, intro sets and end lines; AppShell's Azu's welcome -- per wall language, {name} filled)
-    // is keyed (VoiceLineKey), found in the guide's voice set in voicebench/out, and its clip copied to
-    // Apps/<Wall>/Content/Voice/<set>/<lang>/<key>.mp3 beside that language's manifest.json (git-ignored); the Addressables group
-    // voice-<set>-<lang> (made here, git-ignored too) then holds exactly those files, at <set>/<lang>/<key> and <set>/<lang>/manifest.
-    // A line the set never rendered is reported by its source, not invented: no paid call is ever made here.
-    // Run by TileStories > Voice > Import voice packs and by DeviceBuild before every device build (a fresh clone has no packs).
+    // A wall's voice packs, made again from the Lab's rendered lines.
+    // For each wall in the build, every line the guide can say (AppSpokenLines, per language) is keyed, found in voicebench/out and copied
+    // beside its manifest under Apps/<Wall>/Content/Voice (git-ignored) into group voice-<set>-<lang>; an unrendered line is reported, never made.
     public static class VoicePackImporter
     {
         public const string ContentVoiceFolder = "Content/Voice";
         public const string ManifestFile = "manifest.json";
         public const string GroupPrefix = "voice-";
 
-        // What one import did: the lines put in the packs, the lines no set rendered ("<wall> <lang> <source>: \"words\"")
         public sealed class Report
         {
             public readonly List<string> Imported = new List<string>();
             public readonly List<string> Missing = new List<string>();
 
-            // One line: the count in the packs, and the lines not rendered counted by source
             public override string ToString() =>
                 "[Voice] " + Imported.Count + " line(s) in the packs" + (Missing.Count == 0 ? "" : "; not rendered: " + string.Join(", ",
                     Missing.GroupBy(m => m.Split(':')[0]).Select(g => g.Key + " " + g.Count())));
@@ -45,18 +38,16 @@ namespace TileStories.Editor
         [MenuItem("TileStories/Voice/Import voice packs")]
         private static void ImportFromMenu() => Debug.Log(ImportAll().ToString());
 
-        // Every wall that has a data folder
         public static Report ImportAll()
         {
             var report = new Report();
             if (!Directory.Exists(FrameworkPaths.Apps)) return report;
             var sets = VoicebenchSets.Parse(File.ReadAllText(Path.Combine(EditorPaths.VoicebenchOut, "voicesets.js"), Encoding.UTF8));
             foreach (string wall in Directory.GetDirectories(FrameworkPaths.Apps).Select(p => p.Replace('\\', '/')))
-                if (Directory.Exists(wall + "/Data")) Import(wall, sets, report);
+                if (Directory.Exists(wall + "/Data") && EditorBuildSettings.scenes.Any(s => s.enabled && s.path.StartsWith(wall + "/"))) Import(wall, sets, report);
             return report;
         }
 
-        // The lines one wall says, by language: every registered line (AppSpokenLines) in the wall's languages, with its source
         public static Dictionary<string, List<SpokenLine>> LinesOf(WallConfigData config, WordTable framework)
         {
             var context = new SpokenLineContext
@@ -116,14 +107,11 @@ namespace TileStories.Editor
             foreach (var group in written) FillGroup(group.Key, group.Value);
         }
 
-        // The Addressables group of a set's language (a group name cannot hold "/")
         public static string GroupOf(string set, string lang) => GroupPrefix + set + "-" + lang;
 
-        // The group holds exactly these files at these addresses
         private static void FillGroup(string groupName, List<(string Path, string Address)> files)
         {
             var settings = AddressableAssetSettingsDefaultObject.GetSettings(true);
-            // - this Addressables version defaults to "do not build with the player": a device build would then ship no pack
             settings.BuildAddressablesWithPlayerBuild = AddressableAssetSettings.PlayerBuildOption.BuildWithPlayer;
             var group = settings.FindGroup(groupName)
                 ?? settings.CreateGroup(groupName, false, false, true, null, typeof(BundledAssetGroupSchema), typeof(ContentUpdateGroupSchema));
@@ -142,8 +130,6 @@ namespace TileStories.Editor
             AssetDatabase.SaveAssets();
         }
 
-        // A pack file's .meta with a GUID made from its path, written before Unity imports it: the files and their .meta are
-        // git-ignored, so a random GUID would differ on every machine and every import would rewrite the committed group assets
         private static void PinGuid(string assetPath)
         {
             string meta = assetPath + ".meta";

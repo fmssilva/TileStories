@@ -442,7 +442,7 @@ public Transform MarkerSpawnRoot => correctionAnchor != null ? correctionAnchor 
 
         public float MarkerCm { get; private set; } = WorldDepth.MarkerCm;
 
-        public void ApplyFaces(List<WallFace> faces)
+        internal void ApplyFaces(List<WallFace> faces)
         {
             if (_config == null) return;
             _config.plane ??= new WallPlaneData();

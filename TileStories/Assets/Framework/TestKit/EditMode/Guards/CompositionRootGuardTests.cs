@@ -12,16 +12,12 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The composition root's hand lists, guarded: AppActions.Build, AppDocumentFamilies.Build, AppSaveSlices.Build, AppMetricEvents.Build,
-    // AppOfflineForms.Build, AppUnprompted.Build, AppSpokenLines.Build.
-    // AppShell is the one place that names each domain's registration (10-structure 1.4), so a domain that writes its
-    // `<Domain>Actions.Register(ActionRegistry)` or `<Domain>Registrations.Register(WallDocumentFamilyRegistry)` must also add its line
-    // there. Found by reflection over the shipping runtime assemblies (SourceRoots.RuntimeAssemblies): each such Register is run on an
-    // empty registry, and every key it adds must be in the composed one. A domain with no such class passes.
+    // The composition root's hand lists, guarded: every domain registration composed.
+    // AppActions, AppDocumentFamilies, AppSaveSlices, AppMetricEvents, AppOfflineForms, AppUnprompted, AppSpokenLines (.Build): AppShell alone names each domain's registration (10-structure 1.4); a domain's <Domain>Actions.Register or <Domain>Registrations.Register adds its line there.
+    // Found by reflection over the shipping runtime assemblies (SourceRoots.RuntimeAssemblies): each Register runs on an empty registry and every key it adds must be in the composed one; the kit names no domain.
     [Category("TestKit")]
     public class CompositionRootGuardTests
     {
-        // Every public static `void Register(<registry>)` of a type whose name ends with the suffix, as (type name, call)
         private static List<(string Owner, Action<T> Register)> Registers<T>(IEnumerable<Assembly> assemblies, string suffix)
         {
             var found = new List<(string, Action<T>)>();
@@ -34,7 +30,6 @@ namespace TileStories.Editor.Tests
             return found.OrderBy(r => r.Item1, StringComparer.Ordinal).ToList();
         }
 
-        // "<owner>: <key>" for every key a domain's Register adds to a fresh registry that the composed registry lacks
         public static List<string> NotComposed<T>(IEnumerable<(string Owner, Action<T> Register)> registers, Func<T> fresh,
             Func<T, IEnumerable<string>> keys, IEnumerable<string> composed)
         {
@@ -131,7 +126,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(missing, "a domain registers an unprompted thing AppUnprompted.Build never calls: add its Register line there");
         }
 
-        // A handed-in record nobody composes is named; AppShell's own (the consent) is composed
         [Test]
         public void APlantedUnpromptedThingNobodyComposes_Fails()
         {
@@ -144,7 +138,6 @@ namespace TileStories.Editor.Tests
                 NotComposed(planted, () => new UnpromptedRegistry(), ThingIds, ThingIds(AppUnprompted.Build())));
         }
 
-        // A handed-in form nobody composes is named; the card's own is composed
         [Test]
         public void APlantedOfflineFormNobodyComposes_Fails()
         {
@@ -159,7 +152,6 @@ namespace TileStories.Editor.Tests
 
         private sealed class PlantedRecord { }
 
-        // A handed-in document family nobody composes is named; the app's own (app/profiles.json) is composed
         [Test]
         public void APlantedDocumentFamilyNobodyComposes_Fails()
         {
@@ -172,7 +164,6 @@ namespace TileStories.Editor.Tests
                 NotComposed(planted, () => new WallDocumentFamilyRegistry(), FamilyIds, FamilyIds(AppDocumentFamilies.Build())));
         }
 
-        // A handed-in feature nobody composes is named
         [Test]
         public void APlantedMetricEventNobodyComposes_Fails()
         {
@@ -185,7 +176,6 @@ namespace TileStories.Editor.Tests
                 NotComposed(planted, () => new MetricEventList(), EventFeatures, EventFeatures(AppMetricEvents.Build())));
         }
 
-        // A handed-in slice nobody composes is named; the card's own is composed
         [Test]
         public void APlantedSaveSliceNobodyComposes_Fails()
         {
@@ -198,7 +188,6 @@ namespace TileStories.Editor.Tests
                 NotComposed(planted, () => new SaveSliceRegistry(), SliceIds, SliceIds(AppSaveSlices.Build())));
         }
 
-        // The check catches what it is for, on handed-in registrations: an uncomposed action fails; no registration passes
         [Test]
         public void APlantedRegisterNobodyComposes_Fails_AndADomainWithNoneIsFine()
         {
@@ -215,7 +204,6 @@ namespace TileStories.Editor.Tests
 
         private static void CardRegister(ActionRegistry registry) => TileStories.Card.CardActions.Register(registry);
 
-        // A domain's screen sections take their own switch beside the registry (Register(SectionRegistry, Func<bool>)): run with none
         private static List<(string Owner, Action<SectionRegistry> Register)> SectionRegisters()
         {
             var found = new List<(string, Action<SectionRegistry>)>();
@@ -244,8 +232,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "GeoRegistrations: explore › near" }, NotComposed(planted, () => new SectionRegistry(), SectionKeys, composed));
         }
 
-        // U-CL K10 (C1-22): each domain declares its actions' roles; the snapshot is the Lab's ACTION_ROLES the kit's table held (it
-        // derived a role from the key) -- every composed action keeps the role it had
         private static readonly IReadOnlyDictionary<string, ActionRole> LabRoles = new Dictionary<string, ActionRole>
         {
             ["card"] = ActionRole.Story, ["take"] = ActionRole.Story, ["story"] = ActionRole.Story,
@@ -265,12 +251,9 @@ namespace TileStories.Editor.Tests
             CollectionAssert.IsEmpty(wrong, "an action's role moved from the Lab's");
         }
 
-        // U-CL K10 (C2-23, C1-22, C2-18): the kit (Services/Runtime/Ui) names no domain -- no domain key (an action, a screen, an
-        // overlay, a section, computed from the composition root) is a key of a kit table: a case label, an index or a switch arm
         public const string KitFolder = FrameworkPaths.Framework + "/Services/Runtime/Ui";
         private static readonly Regex KeyUse = new Regex("(?:case\\s+|\\[\\s*|\\bor\\s+)\"([a-z0-9_]+)\"|\"([a-z0-9_]+)\"\\s*(?:=>|or\\b|\\]\\s*=)");
 
-        // The domain keys the composition root registers
         public static HashSet<string> DomainKeys()
         {
             var screens = AppScreens.Build();
@@ -281,7 +264,6 @@ namespace TileStories.Editor.Tests
             return keys;
         }
 
-        // "<file>:<line>: <key>" for every domain key a source text uses as a table key
         public static List<string> DomainKeysIn(string file, string text, ISet<string> keys)
         {
             var found = new List<string>();
@@ -299,11 +281,11 @@ namespace TileStories.Editor.Tests
             return found;
         }
 
-        // The kit's own tables and words that a domain's key may share: not a domain's table (each with its reason)
         private static readonly Dictionary<string, string> KitOwnTables = new()
         {
             ["UiIcons.cs"] = "the icon library: keyed on icon names, which a domain's key may share (gallery, tour, map)",
             ["IconPathRule.cs"] = "the SVG reader: keyed on SVG element names (path)",
+            ["TsIcons.cs"] = "the icon registry's old-name aliases: keyed on drawing names, which a domain's key may share (tour)",
         };
 
         private static readonly Dictionary<string, string> KitOwnWords = new()
@@ -325,7 +307,6 @@ namespace TileStories.Editor.Tests
                 found.AddRange(DomainKeysIn(file, File.ReadAllText(f), keys).Where(hit => !KitOwnWords.ContainsKey(hit.Substring(hit.LastIndexOf(' ') + 1))));
             }
             CollectionAssert.IsEmpty(found, "a kit file keys a table on a domain's key: the domain registers it (its role, its icon) instead");
-            // - the check catches what it is for: a kit table keyed on a domain's actions fails, a word that is no key passes
             CollectionAssert.AreEqual(new[] { "planted.cs:1: then_now", "planted.cs:2: card" },
                 DomainKeysIn("planted.cs", "[\"then_now\"] = 1,\n\"card\" => \"pin\",\n// case \"tour\":\nTsSurface.Wear(x, \"card\");", keys));
         }

@@ -113,6 +113,9 @@ namespace TileStories.Editor.Tests
             "app.design-system.ui-components.components-navigation-bar-highlight-look", "app.design-system.ui-components.sub-row-well-look",
             "app.design-system.ui-components.sub-row-period-keys",
         };
+        private static readonly string[] PlaceFloatSizes =
+            { "-eyebrow-lines", "-eyebrow-share", "-body-cap", "-body-h", "-picture-top", "-portrait", "-sub-in", "-knot" };
+
         private static readonly string[] MessageOptionRows =
             { "app.design-system.components.app-state-notices", "app.design-system.materials.glass-aurora", "app.design-system.materials.live-light" };
 
@@ -243,8 +246,9 @@ namespace TileStories.Editor.Tests
             var node = EditorIndex.Shared.Find(MessageRows.Node).Node;
             Assert.AreEqual("1.2.5", node.Number, "Messages and Guide are 1.2.5's, level 4 (AT-270)");
             var rows = node.RowsOf(MessageRows.Part).ToList();
-            CollectionAssert.AreEqual(ComponentPicks.MessageTokens.Select(MessageRows.RowOf).Concat(MessageOptionRows).Append(MessageRows.PageRow), rows.Select(r => r.Id),
-                "one row per level-4 message token, in the picks' order, the messages' options, then the page");
+            CollectionAssert.AreEqual(ComponentPicks.MessageTokens.Select(MessageRows.RowOf).Concat(MessageOptionRows).Append(MessageRows.PageRow)
+                .Append(MessageRows.FloatRow).Concat(PlaceFloatSizes.Select(size => MessageRows.FloatRow + size)), rows.Select(r => r.Id),
+                "one row per level-4 message token, in the picks' order, the messages' options, the page, then the place float and its eight sizes");
             foreach (var row in rows)
             {
                 var d = _drawn.Single(x => x.Id == row.Id);
@@ -580,8 +584,8 @@ namespace TileStories.Editor.Tests
                 yield return OpenItemPage();
                 var node = EditorIndex.Shared.Find(ItemPageRows.Node).Node;
                 Assert.AreEqual("1.2.6", node.Number, "the item page is a level-5 skeleton: 1.2.6");
-                CollectionAssert.AreEqual(new[] { ItemPageRows.BlockMinRow, ItemPageRows.HideRow, ItemPageRows.MagnetRow, ItemPageRows.FullRow, ItemPageRows.DemoRow },
-                    node.RowsOf(ItemPageRows.Part).Select(r => r.Id), "the three sizes, the full view's seconds (a reference), then the demo");
+                CollectionAssert.AreEqual(new[] { ItemPageRows.BlockMinRow, ItemPageRows.HideRow, ItemPageRows.MagnetRow, ItemPageRows.FullRow, ItemPageRows.DemoRow, ItemPageRows.ScrollWorldRow },
+                    node.RowsOf(ItemPageRows.Part).Select(r => r.Id), "the three sizes, the full view's seconds (a reference), the demo, then the scroll page in the world (U-MD11)");
                 foreach (string rowId in ItemPageRows.TokenOf.Keys) Assert.AreEqual("number", _drawn.Single(x => x.Id == rowId).Family, rowId + ": a slider");
                 foreach (var (rowId, token) in ItemPageRows.TokenOf)
                 {

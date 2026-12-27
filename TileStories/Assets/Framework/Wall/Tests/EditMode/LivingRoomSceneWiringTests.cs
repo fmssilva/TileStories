@@ -76,8 +76,9 @@ namespace TileStories.Tests
                 var searchDocument = Only<SearchUIHost>(scene).GetComponent<UIDocument>();
                 Assert.AreSame(Only<SearchUIHost>(scene), Ref(card, "searchUI"), "the card tells this scene's search UI when it covers the top (6C)");
                 Assert.AreSame(searchDocument.panelSettings, cardDocument.panelSettings, "one shared runtime panel");
-                Assert.AreEqual(2, cardDocument.sortingOrder, "sort order 2");
-                Assert.Greater(cardDocument.sortingOrder, searchDocument.sortingOrder, "the card draws above the search UI");
+                Assert.AreEqual(ScreenStackId.Card, card.GetComponent<ScreenSeat>().Layer, "the card sits on the screen stack's card row");
+                Assert.AreEqual(ScreenStackId.Ui, searchDocument.GetComponent<ScreenSeat>().Layer, "the search UI sits on the screen stack's UI row");
+                Assert.Greater(ScreenStack.Of(ScreenStackId.Card), ScreenStack.Of(ScreenStackId.Ui), "the card draws above the search UI");
             }
             finally
             {

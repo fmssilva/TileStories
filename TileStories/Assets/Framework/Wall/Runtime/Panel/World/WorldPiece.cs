@@ -65,8 +65,16 @@ namespace TileStories.Wall
         public const string TickName = "WorldPiece.Tick";
         private static readonly ProfilerMarker TickMarker = new(TickName);
         private static WorldPiece _open;
-        public static Func<bool> ScreenReader = () => AssistiveSupport.isScreenReaderEnabled;
+        public static Func<bool> ScreenReader = ScreenReaderOn;
         public const string HoldToken = "--ts-duration-bar-hold";
+
+        public static void ResetStaticState()
+        {
+            _open = null;
+            ScreenReader = ScreenReaderOn;
+        }
+
+        private static bool ScreenReaderOn() => AssistiveSupport.isScreenReaderEnabled;
 
         private IPieceBody _body;
         private PlacingAidsView _view;

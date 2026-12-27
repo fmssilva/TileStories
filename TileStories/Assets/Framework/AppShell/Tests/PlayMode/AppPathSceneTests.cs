@@ -41,6 +41,8 @@ namespace TileStories.Tests
             SelectionEventBus.Clear();
             if (AppProfile.Service != null && AppProfile.Service.Profile.lang != "en") AppProfile.Service.Set(ProfileService.Lang, "en", ProfileService.BarSource);
             if (Router != null && Router.View != RouterRule.Main) Router.Go(RouterRule.Main);
+            ThemeController.SetTheme("premium");
+            ThemeController.SetMode("light");
             yield return CardTestInput.Settle(0.3f);
         }
 

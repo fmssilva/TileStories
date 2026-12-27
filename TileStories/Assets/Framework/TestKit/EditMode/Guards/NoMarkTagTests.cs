@@ -1,4 +1,5 @@
-// The words being said light up one way: the App tab's read-along, never a rich-text mark or a label per word.
+// The words being said light up one way: the read-along.
+// DC-176: TsReadAlong (App tab) paints the reading behind any text; no `<mark>` rich-text highlight, no caption label per word; the `<u>` underline is only a link's (Links). Scanned: the framework's C# outside Tests/.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -8,9 +9,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // DC-176: TsReadAlong (App tab) paints the reading behind any text; the `<mark>` rich-text highlight is rejected and the caption's label
-    // per word is gone; the `<u>` underline is only a link's. Scanned: the framework's C# outside Tests/ folders; TsReadAlong.cs may name the tag in its comments, this guard
-    // names both to plant them.
     [Category("TestKit")]
     public class NoMarkTagTests
     {
@@ -18,12 +16,10 @@ namespace TileStories.Editor.Tests
         private const string Self = "TestKit/EditMode/Guards/NoMarkTagTests.cs";
         private static readonly Regex MarkTag = new(@"<mark\b");
         private static readonly Regex WordLabels = new(@"\bWordLabels\b");
-        // The `<u>` underline is a link's (the glossary's term, the guide panel's invitation, a notice's text button), never the word being
-        // said (U-DC13: the guide strip's last one went): only these files may build it
         private static readonly Regex Underline = new(@"<u>");
         private static readonly string[] Links =
         {
-            "Card/Runtime/Rules/Elements/GlossaryMarkup.cs", "Guide/Runtime/Ask/Screen/GuidePanelView.cs", "Services/Runtime/Ui/Components/Messages/TsNotice.cs",
+            "Card/Runtime/Rules/Elements/GlossaryMarkup.cs", "Services/Runtime/Ui/Components/Type/TsText.cs", "Services/Runtime/Ui/Components/Messages/TsNotice.cs",
         };
 
         private static List<(string Path, string Source)> Sources()
@@ -47,7 +43,6 @@ namespace TileStories.Editor.Tests
                 "a <u> underline outside the links: the word being said lights through TsReadAlong");
         }
 
-        // The mutation proof: a planted tag or word-label list turns the guard red
         [Test]
         public void APlantedMark_OrWordLabels_IsCaught()
         {

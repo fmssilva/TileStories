@@ -67,9 +67,7 @@ namespace TileStories.Services
 
         protected bool Playful => Look != null && LookOf(Look) is var l && l.Root != null ? l.Playful : ThemeController.IsPlayful();
 
-        protected HelperPace Pace => Look != null
-            ? HelperLookRule.PaceOf(UiMotion.Of(Look, MotionRule.Cue), UiMotion.LevelAt(Look).Calm)
-            : HelperLookRule.PaceOf(MotionRule.Of(MotionRule.Cue, UiMotion.MotionNow(), UiMotion.UnderReduce), UiMotion.MotionNow().Calm);
+        protected HelperPace Pace => HelperLookRule.PaceOf(UiMotion.Of(Look, MotionRule.Cue), UiMotion.LevelAt(Look).Calm);
 
         protected Color Colour(string token, Color or) =>
             Look != null && LookOf(Look).Theme is ThemeResolver theme && theme.TryColour(token, out var c) ? c : or;

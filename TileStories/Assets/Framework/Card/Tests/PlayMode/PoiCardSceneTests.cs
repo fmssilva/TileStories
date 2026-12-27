@@ -349,7 +349,7 @@ namespace TileStories.Tests
                 "one block per kind and variant of Tiers 1 to 4 (the sticky look left out by the default bar), nothing skipped");
             var lampConfig = FindHost.Of(Session).SearchPois.First(p => p.id == "lamp");
             CollectionAssert.IsEmpty(BlockStackBuilder.Build(lampConfig, LiveSettings, BlockRegistry.Shared, FindHost.Of(Session).SearchPois).Skipped, "no authored block skipped");
-            var variants = Sheet.Stack.BoundViews.Select(v => v.Root.GetClasses().FirstOrDefault(c => c.Contains("--"))).Where(c => c != null).ToList();
+            var variants = Sheet.Stack.BoundViews.SelectMany(v => v.Root.GetClasses().Where(c => c.StartsWith("card-") && c.Contains("--"))).ToList();
             foreach (string look in new[] { "card-timeline--vertical", "card-timeline--horizontal", "card-person--row", "card-person--card" })
                 CollectionAssert.Contains(variants, look, "each variant on the card");
             CollectionAssert.IsEmpty(Sheet.Stack.HeroActionViews, "the hero holds no Listen (DC-02) and the default bar no sticky action");

@@ -20,7 +20,8 @@ namespace TileStories.Editor.Tests
     {
         private const BindingFlags Instance = BindingFlags.NonPublic | BindingFlags.Instance;
         private static readonly string[] Parts = { "ap:tok", "ap:uicues", "ap:acts" };
-        private static readonly string[] IndexParts = { "ap:look", "ap:type", "ap:frames", "ap:motion", "ap:fonts", "ap:icons", "ap:comp", "ap:fxdef" };
+        private static readonly string[] IndexParts = { "ap:look", "ap:type", "ap:frames", "ap:motion", "ap:fonts", "ap:icons",
+            "ap:surf", "ap:lines", "ap:elements", "ap:bars-rows", "ap:messages-guide", "ap:helpers", "ap:celebrate", "ap:fxdef" };
         private static readonly string[] Shows = { "_showTokens", "_showCues", "_showActions" };
 
         private PoiEditorWindowHost _window;

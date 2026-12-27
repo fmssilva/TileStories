@@ -48,6 +48,7 @@ namespace TileStories.Guide
         private float _downAt, _hintAt = -1f;
         private Vector2 _down, _last, _grab;
         private bool _scrolling;
+        private int _holdDueFrame = -1;
         private Rect _carry;
         private VisualElement _hintRoot;
 
@@ -218,7 +219,8 @@ namespace TileStories.Guide
                 _figure.style.opacity = fade;
                 if (!HintDone && !Carried) StartHint();
             }
-            if (_pointer >= 0 && !Carried && !_scrolling && Clock() - _downAt >= DropHomeRule.LongPressS) PickUp();
+            bool due = _pointer >= 0 && !Carried && !_scrolling && Clock() - _downAt >= DropHomeRule.LongPressS;
+            if (LongPress.DueOnLaterFrame(due, ref _holdDueFrame, Time.frameCount)) PickUp();
             TickHint();
             _marks.MarkDirtyRepaint();
         }
@@ -229,6 +231,7 @@ namespace TileStories.Guide
             StopHint();
             _pointer = e.pointerId;
             _downAt = Clock();
+            _holdDueFrame = -1;
             _down = _last = e.position;
             _scrolling = false;
             _figure.CapturePointer(e.pointerId);

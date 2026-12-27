@@ -11,7 +11,7 @@ namespace TileStories.Find
         public const string View = "find.view";
 
         public static void Register(SettingsRegistry keys) =>
-            keys.Declare(new SettingKey(View, Owner, SettingArea.Visit, SettingKind.Choice, "", options: "list|map", editorRow: "1.3.7", reader: "ViewModeControl (U-SET2)", inSettings: false));
+            keys.Declare(new SettingKey(View, Owner, SettingArea.Visit, SettingKind.Choice, "", options: "list|map", editorRow: "app.screens.find", reader: "ViewModeControl (U-SET2)", inSettings: false));
 
         public static void Register(SaveSliceRegistry slices) =>
             slices.Register(new SaveSliceDecl("find", Owner, new[] { RecentSearchesManager.PREFS_KEY, ViewModeControl.LastViewPrefsKey }, block: "M10"));

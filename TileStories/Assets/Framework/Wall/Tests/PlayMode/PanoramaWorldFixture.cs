@@ -51,11 +51,7 @@ namespace TileStories.Tests
         [UnityOneTimeTearDown]
         public IEnumerator UnloadTheScene()
         {
-            SelectionEventBus.ResetState();
-            var scene = SceneManager.GetSceneByPath(ScenePath);
-            SceneManager.SetActiveScene(SceneManager.CreateScene("After" + GetType().Name));
-            if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
-            yield return null;
+            yield return AppTestScene.Leave(ScenePath, "After" + GetType().Name);
         }
 
         [UnitySetUp]

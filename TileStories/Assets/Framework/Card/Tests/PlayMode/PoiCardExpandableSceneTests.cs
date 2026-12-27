@@ -19,18 +19,9 @@ namespace TileStories.Tests
     // Phase B of step 12 (_3.2 section 6.2: the compact row, Display Expandable, the full view of any block) on the REAL LivingRoomScene, with
     // real taps on the real card and the card's REAL owners (the app's preview stage loading the real glb, the AR placement on the mock-
     // localised wall). Only the sound and picture DEVICES are stand-ins (ManualAudioOutput / ManualVideoOutput, as in every audio / video
-    // scene test): time passes when the test says. Everything is asserted on the OWNER and the counts, never on pixels:
-    //   - The Lamp with every block Expandable binds no view and holds no file in its 59 rows; a real tap opens a row (its view bound, the
-    //     preview owner holds its slot), a real tap closes it (the slot and every file given back)
-    //   - each owner that serves ONE block at a time, used in the full view and handed back: audio, video, preview, AR placement -- open
-    //     the full view by a real tap on the open row's button, use the owner there, close it with a real tap on Back, and the card's own
-    //     view of the block works again
-    //   - a language switch, a live edit and Reduce Motion with the full view open: it stays, redrawn; another point closes it
-    //   - renders at 390 px in English and Portuguese: the rows, one open, the full view
     [Category("Card")]
     public class PoiCardExpandableSceneTests : SearchSceneFixture
     {
-        // A fresh wall before every test: every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back
         protected override string ReloadsEachTest => "every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back";
 
         private const string Lamp = "lamp";
@@ -55,7 +46,6 @@ namespace TileStories.Tests
             _videoOut = new ManualVideoOutput();
             _video = new CardVideoService(_videoOut, () => Card.Media);
             Card.UseVideoService(_video);
-            // - a language picked on the chip is remembered in this throwaway state, never in the developer's own PlayerPrefs
             Card.State = new CardLocalState(new MemoryCardStateStore(), FindHost.Of(Session).SearchConfig.wall_id);
             yield break;
         }
@@ -69,9 +59,7 @@ namespace TileStories.Tests
             yield break;
         }
 
-        // ---------------- helpers ----------------
 
-        // The Lamp's blocks `keys` (all of them when none is named) shown Expandable, pushed through the live seam (display is content)
         private IEnumerator Expandable(params string[] keys)
         {
             var copy = ConfigCopy();
@@ -101,16 +89,11 @@ namespace TileStories.Tests
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "precondition: the card rests at full");
         }
 
-        // Scroll `target` into the card's view and wait until it holds still there: a long scroll collapses the header, which moves the
-        // content for a few frames after it -- a tap sent while it moves can land its finger-up on another element (the click is lost), and
-        // a scroll asked before the stack's new range is laid out is clamped short. Found by this fixture (two taps lost in one run, both
-        // green alone): the precondition is a target in view AND still for three frames, not a fixed wait
         private IEnumerator InViewAndStill(VisualElement target)
         {
             var scroll = Stack.Scroll;
             Rect last = default;
             int still = 0;
-            // - "in view" = where a finger reaches it: not under the floating header or strip (_3.3 S4a), not under the bottom area
             for (int frame = 0; frame < 240 && still < 3; frame++)
             {
                 var reach = CardTestInput.ReachableStack(Sheet);
@@ -126,7 +109,6 @@ namespace TileStories.Tests
             Assert.AreEqual(3, still, "precondition: " + target.name + " holds still before the tap");
         }
 
-        // A real tap on an element of the card's stack, once it is in view and still
         private IEnumerator TapInStack(VisualElement target)
         {
             yield return InViewAndStill(target);
@@ -134,7 +116,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // A real tap on a compact row's line (scrolled into view first)
         private IEnumerator TapRow(string key)
         {
             var row = Stack.CompactRowOf(key);
@@ -142,20 +123,16 @@ namespace TileStories.Tests
             yield return TapInStack(row.Toggle);
         }
 
-        // A real tap on an open row's full-view button: the block in the full view
         private IEnumerator TapFullView(string key)
         {
             var row = Stack.CompactRowOf(key);
             Assert.IsTrue(row.IsExpanded, "precondition: " + key + "'s row is open (its button shows only then)");
             yield return TapInStack(row.FullView);
-            // - the page zooms out of the row (U-FX3): taps wait for its end
             yield return CardTestInput.EffectsDone();
             Assert.IsTrue(Sheet.FullView.IsOpen, "a real tap on the button opened the full view");
             Assert.AreEqual(key, Sheet.FullView.BlockKey);
         }
 
-        // The full view of a block whose row draws no full-view button (a video: its player offers its own full screen, step 13): asked
-        // through the host seam a bento tile and the breadcrumb use (IBlockHost.OpenFullView)
         private IEnumerator OpenFullViewThroughTheHost(string key)
         {
             Assert.AreEqual(DisplayStyle.None, Stack.CompactRowOf(key).FullView.resolvedStyle.display, "precondition: the row offers no button of its own");
@@ -165,7 +142,6 @@ namespace TileStories.Tests
             Assert.AreEqual(key, Sheet.FullView.BlockKey);
         }
 
-        // A real tap on something in the full view (it is not in the card's scroll)
         private static IEnumerator Tap(VisualElement e)
         {
             Assert.IsTrue(e.panel != null && e.worldBound.width > 0f, "precondition: " + e.name + " is laid out on the panel");
@@ -176,6 +152,7 @@ namespace TileStories.Tests
         private IEnumerator TapBack()
         {
             yield return Tap(Sheet.Takeover.Back);
+            yield return CardTestInput.EffectsDone();
             Assert.IsFalse(Sheet.FullView.IsOpen, "a real tap on Back closed the full view");
         }
 
@@ -194,7 +171,6 @@ namespace TileStories.Tests
             Assert.IsTrue(condition(), "timed out waiting for " + what);
         }
 
-        // ---------------- the acceptance: count what is bound ----------------
 
         [Category("Core")]
         [Category("CardSmoke")]
@@ -206,8 +182,6 @@ namespace TileStories.Tests
             var keys = LampKeys();
             var rows = keys.Where(k => Stack.CompactRowOf(k) != null).ToList();
             Assert.AreEqual(59, rows.Count, "every scrolling block of The Lamp is a row (61 less the header and the footer CTA)");
-            // - the default Navigation Bar floats at the bottom: Sticky Action Automatic leaves the sticky CTA
-            //   out of the card (no footer, no hero pill, _3.3 P3d)
             Assert.IsFalse(NavBarRule.StickyActionShown(Live.navigation), "precondition: the default bar leaves the sticky call to action out");
             Assert.AreEqual(1, Stack.BoundViews.Count, "only the header binds a stack view (bound: " + string.Join(", ", Stack.BoundViews.Select(v => v.GetType().Name)) + ")");
             CollectionAssert.IsEmpty(Stack.HeroActionViews, "and the hero none (DC-02: no Listen)");
@@ -216,7 +190,6 @@ namespace TileStories.Tests
                 Assert.IsNull(Stack.ViewOfBlock(key), key + ": no view");
                 Assert.AreEqual(0, Stack.HeldMediaOf(key), key + ": no file");
             }
-            // - MD-676: the auto Best of follows the card's Expandable layout: one more row, no view, no file until a tap
             Assert.IsNotNull(Stack.CompactRowOf(BlockStackBuilder.MediaMainKey), "the auto Best of is a row like the others (MD-676)");
             Assert.IsNull(Stack.ViewOfBlock(BlockStackBuilder.MediaMainKey), "the Best of row: no view");
             Assert.AreEqual(0, Stack.HeldMediaOf(BlockStackBuilder.MediaMainKey), "the Best of row: no file");
@@ -226,7 +199,6 @@ namespace TileStories.Tests
             int files = Card.Media.LoadedCount;
             Assert.AreEqual(Stack.HeldMedia, files, "every file the card's media source holds belongs to the three whole blocks");
 
-            // - a real tap on the inline model's row: its view, its preview slot, its fallback picture
             yield return TapRow("block_59");
             Assert.IsTrue(Stack.IsExpanded("block_59"), "the tap opened it");
             var model = Stack.ViewOfBlock("block_59") as ModelTurntableBlockView;
@@ -234,7 +206,6 @@ namespace TileStories.Tests
             CollectionAssert.AreEquivalent(new[] { "block_59" }, Card.PreviewService.HeldKeys, "the preview owner holds the block's slot");
             yield return WaitFor(() => model.ShowsSubject, "the real glb to load into the slot");
 
-            // - a real tap closes it: the owner and the card's media give everything back
             yield return TapRow("block_59");
             Assert.IsFalse(Stack.IsExpanded("block_59"), "the second tap closed it");
             CollectionAssert.IsEmpty(Card.PreviewService.HeldKeys, "the slot released");
@@ -242,9 +213,7 @@ namespace TileStories.Tests
             Assert.AreEqual(files, Card.Media.LoadedCount, "the card holds exactly what it held before the row opened");
         }
 
-        // ---------------- one full-screen control per open row (_3.2 step 13, 1.2) ----------------
 
-        // The buttons in a block's slot that show a full-screen glyph and are really drawn (laid out, every ancestor displayed)
         private int VisibleFullScreenControls(string key)
         {
             var slot = Stack.SlotOfBlock(key);
@@ -280,13 +249,11 @@ namespace TileStories.Tests
             Assert.AreEqual(1, VisibleFullScreenControls("block_2"), "an open text row: the row's own full-view button");
             Assert.AreEqual(DisplayStyle.Flex, Stack.CompactRowOf("block_2").FullView.resolvedStyle.display);
 
-            // - the one that remains really works: the player's button opens its full screen
             yield return TapInStack(video.Panel.FullScreenButton);
             Assert.IsTrue(Sheet.Takeover.IsOpen, "a real tap on the player's button opened the full screen");
             yield return TapBack();
         }
 
-        // ---------------- one owner at a time: handed over to the full view and back ----------------
 
         [UnityTest]
         public IEnumerator Audio_PlayedInTheFullView_IsWhatTheCardsPlayerShowsAfter_AndTheCardsPlayerStillControlsIt()
@@ -345,7 +312,6 @@ namespace TileStories.Tests
             Assert.AreEqual(CardVideoState.Paused, _video.State, "the card's panel answers: a real tap pauses it");
             yield return TapInStack(cards.Panel.PlayButton);
             Assert.AreEqual(CardVideoState.Playing, _video.State);
-            // - closing its row: nothing left to watch it on
             yield return TapRow("block_56");
             Assert.AreEqual(CardVideoState.Paused, _video.State, "a real tap closing the row paused the video");
         }
@@ -358,7 +324,6 @@ namespace TileStories.Tests
             yield return TapRow("block_59");
             var cards = (ModelTurntableBlockView)Stack.ViewOfBlock("block_59");
             yield return WaitFor(() => cards.ShowsSubject, "the card's model");
-            // - The Lamp's other 3D / 360 blocks are inline and hold their own slots: the owner's whole set is compared, before and after
             var held = Card.PreviewService.HeldKeys.ToList();
             CollectionAssert.Contains(held, "block_59", "precondition: the open row holds its slot");
             yield return TapFullView("block_59");
@@ -410,7 +375,6 @@ namespace TileStories.Tests
             Assert.IsNull(Card.ArPlacementService.Placed, "the card's button removes it: the owner answers the card again");
         }
 
-        // ---------------- the full view survives a rebind ----------------
 
         [UnityTest]
         public IEnumerator TheFullView_SurvivesTheLanguageSwitch_ALiveEdit_AndReduceMotion_WithItsVideoPlaying_AndAnotherPointClosesIt()
@@ -424,7 +388,6 @@ namespace TileStories.Tests
             Assert.AreEqual(CardVideoState.Playing, _video.State, "precondition: playing in the full view");
             Assert.AreEqual("On film", Sheet.Takeover.TitleText);
 
-            // - the language switched from the visitor's Settings (WP-113: none on the card) while the full view is open
             yield return CardTestInput.SwitchToNextLanguage(Sheet);
             Assert.IsTrue(Sheet.FullView.IsOpen, "the language switch kept the full view");
             Assert.AreEqual("block_56", Sheet.FullView.BlockKey);
@@ -452,7 +415,6 @@ namespace TileStories.Tests
             Assert.AreNotEqual(CardVideoState.Playing, _video.State, "and its video stops with the old card");
         }
 
-        // ---------------- what it looks like ----------------
 
         [UnityTest]
         public IEnumerator Renders_TheRows_OneOpen_AndTheFullView_InEnglishAndPortuguese()
@@ -494,7 +456,6 @@ namespace TileStories.Tests
             }
         }
 
-        // MD-676 walk: the Lamp all-Expandable, the auto Best of row closed (no file) and a real tap opening it
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_TheAutoBestOfRow_ClosedThenOpenedByATap()
         {
@@ -516,7 +477,6 @@ namespace TileStories.Tests
             Debug.Log("[U-MD4b] Best of row after a second tap: open " + Stack.IsExpanded(BlockStackBuilder.MediaMainKey) + ", files " + Stack.HeldMediaOf(BlockStackBuilder.MediaMainKey));
         }
 
-        // The Lamp's block keys in the stack's order
         private List<string> LampKeys()
         {
             var keys = new List<string>();

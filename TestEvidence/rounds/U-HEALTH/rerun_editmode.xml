@@ -1,0 +1,774 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="82" result="Passed" total="82" passed="81" failed="0" inconclusive="0" skipped="1" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-27 18:14:17Z" end-time="2026-12-27 18:14:28Z" duration="11.0141649">
+  <test-suite type="TestSuite" id="1000" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5258" result="Passed" start-time="2026-12-27 18:14:17Z" end-time="2026-12-27 18:14:28Z" duration="11.014165" total="82" passed="81" failed="0" inconclusive="0" skipped="1" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1002" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="5212" result="Passed" start-time="2026-12-27 18:14:17Z" end-time="2026-12-27 18:14:28Z" duration="10.930047" total="82" passed="81" failed="0" inconclusive="0" skipped="1" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="7023" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5212" result="Passed" start-time="2026-12-27 18:14:17Z" end-time="2026-12-27 18:14:28Z" duration="10.830248" total="82" passed="81" failed="0" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="7025" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="4402" result="Passed" start-time="2026-12-27 18:14:17Z" end-time="2026-12-27 18:14:27Z" duration="9.756358" total="25" passed="24" failed="0" inconclusive="0" skipped="1" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="7026" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="4402" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:27Z" duration="9.659005" total="25" passed="24" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="3734" name="BlockTemplatesTests" fullname="TileStories.Editor.Tests.BlockTemplatesTests" classname="TileStories.Editor.Tests.BlockTemplatesTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.481955" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="PoiEditor" />
+              </properties>
+              <test-case id="3737" name="NewBlock_CopiesEveryRow_FreshIdsAndKey_TheLooks_NoContent_AndRemembersTheTemplate" fullname="TileStories.Editor.Tests.BlockTemplatesTests.NewBlock_CopiesEveryRow_FreshIdsAndKey_TheLooks_NoContent_AndRemembersTheTemplate" methodname="NewBlock_CopiesEveryRow_FreshIdsAndKey_TheLooks_NoContent_AndRemembersTheTemplate" classname="TileStories.Editor.Tests.BlockTemplatesTests" runstate="Runnable" seed="1986219459" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.162287" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3738" name="Reapply_AddsExactlyTheMissingRows_InTheirTemplatePlace_NeverTouchingTheRowsTheBlockHas" fullname="TileStories.Editor.Tests.BlockTemplatesTests.Reapply_AddsExactlyTheMissingRows_InTheirTemplatePlace_NeverTouchingTheRowsTheBlockHas" methodname="Reapply_AddsExactlyTheMissingRows_InTheirTemplatePlace_NeverTouchingTheRowsTheBlockHas" classname="TileStories.Editor.Tests.BlockTemplatesTests" runstate="Runnable" seed="1544899173" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.046435" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3739" name="Reapply_OnRowsInAnotherOrder_KeepsThemWhereTheyAre_AndAddsWhatTheLongestMatchingRunLacks" fullname="TileStories.Editor.Tests.BlockTemplatesTests.Reapply_OnRowsInAnotherOrder_KeepsThemWhereTheyAre_AndAddsWhatTheLongestMatchingRunLacks" methodname="Reapply_OnRowsInAnotherOrder_KeepsThemWhereTheyAre_AndAddsWhatTheLongestMatchingRunLacks" classname="TileStories.Editor.Tests.BlockTemplatesTests" runstate="Runnable" seed="293395058" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.041849" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3736" name="SaveAs_KeepsEveryRowsStructure_DropsEveryWordAndFile_AndTheBlockNowNamesIt" fullname="TileStories.Editor.Tests.BlockTemplatesTests.SaveAs_KeepsEveryRowsStructure_DropsEveryWordAndFile_AndTheBlockNowNamesIt" methodname="SaveAs_KeepsEveryRowsStructure_DropsEveryWordAndFile_AndTheBlockNowNamesIt" classname="TileStories.Editor.Tests.BlockTemplatesTests" runstate="Runnable" seed="212475587" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.045550" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3740" name="TemplateKeys_AreNeverHandedOutWhileABlockNamesThem_DuplicateCopies_AndABuiltInCannotBeRemoved" fullname="TileStories.Editor.Tests.BlockTemplatesTests.TemplateKeys_AreNeverHandedOutWhileABlockNamesThem_DuplicateCopies_AndABuiltInCannotBeRemoved" methodname="TemplateKeys_AreNeverHandedOutWhileABlockNamesThem_DuplicateCopies_AndABuiltInCannotBeRemoved" classname="TileStories.Editor.Tests.BlockTemplatesTests" runstate="Runnable" seed="47538365" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.040507" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3735" name="TheBuiltInMagazine_IsTheShippedStorysStructure_RowForRow_WithNoContent_AndTheShortOne_TitleLedeParagraphPicture" fullname="TileStories.Editor.Tests.BlockTemplatesTests.TheBuiltInMagazine_IsTheShippedStorysStructure_RowForRow_WithNoContent_AndTheShortOne_TitleLedeParagraphPicture" methodname="TheBuiltInMagazine_IsTheShippedStorysStructure_RowForRow_WithNoContent_AndTheShortOne_TitleLedeParagraphPicture" classname="TileStories.Editor.Tests.BlockTemplatesTests" runstate="Runnable" seed="397487724" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.039109" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="2288" name="CardDividerDataTests" fullname="TileStories.Editor.Tests.CardDividerDataTests" classname="TileStories.Editor.Tests.CardDividerDataTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.083559" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Card" />
+              </properties>
+              <test-case id="2291" name="AnOldAzulejoOrMosaicSection_KeepsItsPattern_TheNewTileLineTakesTheLooks" fullname="TileStories.Editor.Tests.CardDividerDataTests.AnOldAzulejoOrMosaicSection_KeepsItsPattern_TheNewTileLineTakesTheLooks" methodname="AnOldAzulejoOrMosaicSection_KeepsItsPattern_TheNewTileLineTakesTheLooks" classname="TileStories.Editor.Tests.CardDividerDataTests" runstate="Runnable" seed="1469315567" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.006964" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2289" name="TheDividerElement_StoresAFormName_OldValuesReadAsTheirForm" fullname="TileStories.Editor.Tests.CardDividerDataTests.TheDividerElement_StoresAFormName_OldValuesReadAsTheirForm" methodname="TheDividerElement_StoresAFormName_OldValuesReadAsTheirForm" classname="TileStories.Editor.Tests.CardDividerDataTests" runstate="Runnable" seed="1226404196" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.000453" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2292" name="ThePaintingsEl9_AnOldAzulejo_PaintsTheSymbolLine_AndKeepsItsStoredValue" fullname="TileStories.Editor.Tests.CardDividerDataTests.ThePaintingsEl9_AnOldAzulejo_PaintsTheSymbolLine_AndKeepsItsStoredValue" methodname="ThePaintingsEl9_AnOldAzulejo_PaintsTheSymbolLine_AndKeepsItsStoredValue" classname="TileStories.Editor.Tests.CardDividerDataTests" runstate="Runnable" seed="684941900" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.073504" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2290" name="TheSectionsDivider_StoresNoneOrAForm_OldValuesReadAsTheirForm" fullname="TileStories.Editor.Tests.CardDividerDataTests.TheSectionsDivider_StoresNoneOrAForm_OldValuesReadAsTheirForm" methodname="TheSectionsDivider_StoresNoneOrAForm_OldValuesReadAsTheirForm" classname="TileStories.Editor.Tests.CardDividerDataTests" runstate="Runnable" seed="1454988493" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.000581" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="5754" name="FixtureLeakLedgerTests" fullname="TileStories.Editor.Tests.FixtureLeakLedgerTests" classname="TileStories.Editor.Tests.FixtureLeakLedgerTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.019524" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="TestKit" />
+                <property name="Category" value="Core" />
+              </properties>
+              <test-case id="5756" name="AOneTimeTearDownLeak_IsBlamedOnItsOwnFixture" fullname="TileStories.Editor.Tests.FixtureLeakLedgerTests.AOneTimeTearDownLeak_IsBlamedOnItsOwnFixture" methodname="AOneTimeTearDownLeak_IsBlamedOnItsOwnFixture" classname="TileStories.Editor.Tests.FixtureLeakLedgerTests" runstate="Runnable" seed="891256752" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.001744" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5757" name="AParameterisedFixture_IsKeyedWithItsArguments" fullname="TileStories.Editor.Tests.FixtureLeakLedgerTests.AParameterisedFixture_IsKeyedWithItsArguments" methodname="AParameterisedFixture_IsKeyedWithItsArguments" classname="TileStories.Editor.Tests.FixtureLeakLedgerTests" runstate="Runnable" seed="268194963" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.000261" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5755" name="APlantedLeak_FailsTheNextFixture_NamingTheOneThatLeftIt" fullname="TileStories.Editor.Tests.FixtureLeakLedgerTests.APlantedLeak_FailsTheNextFixture_NamingTheOneThatLeftIt" methodname="APlantedLeak_FailsTheNextFixture_NamingTheOneThatLeftIt" classname="TileStories.Editor.Tests.FixtureLeakLedgerTests" runstate="Runnable" seed="148703035" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.000335" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="5126" name="LongPressFrameTests" fullname="TileStories.Editor.Tests.LongPressFrameTests" classname="TileStories.Editor.Tests.LongPressFrameTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.099186" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Services" />
+                <property name="Category" value="Core" />
+              </properties>
+              <test-case id="5127" name="AReleaseInTheSameFrame_KeepsItATap" fullname="TileStories.Editor.Tests.LongPressFrameTests.AReleaseInTheSameFrame_KeepsItATap" methodname="AReleaseInTheSameFrame_KeepsItATap" classname="TileStories.Editor.Tests.LongPressFrameTests" runstate="Runnable" seed="1429966896" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.001039" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="5128" name="StillHeldOnALaterFrame_IsAHold" fullname="TileStories.Editor.Tests.LongPressFrameTests.StillHeldOnALaterFrame_IsAHold" methodname="StillHeldOnALaterFrame_IsAHold" classname="TileStories.Editor.Tests.LongPressFrameTests" runstate="Runnable" seed="1679811596" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:18Z" duration="0.000444" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="6841" name="WorldSpotEditorTests" fullname="TileStories.Editor.Tests.WorldSpotEditorTests" classname="TileStories.Editor.Tests.WorldSpotEditorTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:27Z" duration="8.899036" total="10" passed="9" failed="0" inconclusive="0" skipped="1" asserts="0">
+              <properties>
+                <property name="Category" value="Wall" />
+              </properties>
+              <test-case id="6843" name="Library_51_AFloatingRecord_PlaceIt_WritesOnlyItsSize" fullname="TileStories.Editor.Tests.WorldSpotEditorTests.Library_51_AFloatingRecord_PlaceIt_WritesOnlyItsSize" methodname="Library_51_AFloatingRecord_PlaceIt_WritesOnlyItsSize" classname="TileStories.Editor.Tests.WorldSpotEditorTests" runstate="Runnable" seed="749636186" result="Passed" start-time="2026-12-27 18:14:18Z" end-time="2026-12-27 18:14:20Z" duration="1.637303" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6844" name="Library_51_InTheWorld_OnePlay_LaysTheRecord_StandHere_LooksAtTheSpot" fullname="TileStories.Editor.Tests.WorldSpotEditorTests.Library_51_InTheWorld_OnePlay_LaysTheRecord_StandHere_LooksAtTheSpot" methodname="Library_51_InTheWorld_OnePlay_LaysTheRecord_StandHere_LooksAtTheSpot" classname="TileStories.Editor.Tests.WorldSpotEditorTests" runstate="Runnable" seed="93951937" result="Passed" start-time="2026-12-27 18:14:20Z" end-time="2026-12-27 18:14:21Z" duration="1.410675" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6842" name="Library_51_ItsPlace_PlaceIt_OneDragOneUndo_Match3Points_FourthMeasures_BackToTheBox" fullname="TileStories.Editor.Tests.WorldSpotEditorTests.Library_51_ItsPlace_PlaceIt_OneDragOneUndo_Match3Points_FourthMeasures_BackToTheBox" methodname="Library_51_ItsPlace_PlaceIt_OneDragOneUndo_Match3Points_FourthMeasures_BackToTheBox" classname="TileStories.Editor.Tests.WorldSpotEditorTests" runstate="Runnable" seed="1746270115" result="Passed" start-time="2026-12-27 18:14:21Z" end-time="2026-12-27 18:14:23Z" duration="1.263722" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6848" name="Library_51_Match_ClicksOnTheItemAndTheWallFace_EachPairOneStep_UndoThenAPairAgain" fullname="TileStories.Editor.Tests.WorldSpotEditorTests.Library_51_Match_ClicksOnTheItemAndTheWallFace_EachPairOneStep_UndoThenAPairAgain" methodname="Library_51_Match_ClicksOnTheItemAndTheWallFace_EachPairOneStep_UndoThenAPairAgain" classname="TileStories.Editor.Tests.WorldSpotEditorTests" runstate="Runnable" seed="1856371032" result="Passed" start-time="2026-12-27 18:14:23Z" end-time="2026-12-27 18:14:24Z" duration="1.072094" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6847" name="Library_51_PlaceIt_DragUndoDragAgain_OneStepEach_TheRecordFoundAgain_ThePreviewFollows" fullname="TileStories.Editor.Tests.WorldSpotEditorTests.Library_51_PlaceIt_DragUndoDragAgain_OneStepEach_TheRecordFoundAgain_ThePreviewFollows" methodname="Library_51_PlaceIt_DragUndoDragAgain_OneStepEach_TheRecordFoundAgain_ThePreviewFollows" classname="TileStories.Editor.Tests.WorldSpotEditorTests" runstate="Runnable" seed="2063891281" result="Passed" start-time="2026-12-27 18:14:24Z" end-time="2026-12-27 18:14:25Z" duration="0.719079" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6846" name="Places_313_TheShowsSpot_OneUndo" fullname="TileStories.Editor.Tests.WorldSpotEditorTests.Places_313_TheShowsSpot_OneUndo" methodname="Places_313_TheShowsSpot_OneUndo" classname="TileStories.Editor.Tests.WorldSpotEditorTests" runstate="Runnable" seed="1262072123" result="Passed" start-time="2026-12-27 18:14:25Z" end-time="2026-12-27 18:14:25Z" duration="0.881289" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6851" name="PrintWalk_ItsPlace_PlaceIt_Match_FourthPoint_StandHere_Tab9_DarkSkin" fullname="TileStories.Editor.Tests.WorldSpotEditorTests.PrintWalk_ItsPlace_PlaceIt_Match_FourthPoint_StandHere_Tab9_DarkSkin" methodname="PrintWalk_ItsPlace_PlaceIt_Match_FourthPoint_StandHere_Tab9_DarkSkin" classname="TileStories.Editor.Tests.WorldSpotEditorTests" runstate="Explicit" seed="914200296" result="Skipped" label="Explicit" start-time="2026-12-27 18:14:25Z" end-time="2026-12-27 18:14:25Z" duration="0.000257" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="_SKIPREASON" value="print walk: run by name" />
+                </properties>
+                <reason>
+                  <message><![CDATA[print walk: run by name]]></message>
+                </reason>
+              </test-case>
+              <test-case id="6849" name="Scene_EndsOnPlay_OnAScriptReload_AndOnTheWindowsClose_ThePreviewGone" fullname="TileStories.Editor.Tests.WorldSpotEditorTests.Scene_EndsOnPlay_OnAScriptReload_AndOnTheWindowsClose_ThePreviewGone" methodname="Scene_EndsOnPlay_OnAScriptReload_AndOnTheWindowsClose_ThePreviewGone" classname="TileStories.Editor.Tests.WorldSpotEditorTests" runstate="Runnable" seed="1516300195" result="Passed" start-time="2026-12-27 18:14:25Z" end-time="2026-12-27 18:14:26Z" duration="0.511504" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6850" name="Scene_OnThePanoramaWall_ThePrintedWallComesAndGoesWithTheMode" fullname="TileStories.Editor.Tests.WorldSpotEditorTests.Scene_OnThePanoramaWall_ThePrintedWallComesAndGoesWithTheMode" methodname="Scene_OnThePanoramaWall_ThePrintedWallComesAndGoesWithTheMode" classname="TileStories.Editor.Tests.WorldSpotEditorTests" runstate="Runnable" seed="949347732" result="Passed" start-time="2026-12-27 18:14:26Z" end-time="2026-12-27 18:14:27Z" duration="1.123532" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="6845" name="Tab9_FitsWithNoPlace_AndOutsideTheSafeSpots_ByName" fullname="TileStories.Editor.Tests.WorldSpotEditorTests.Tab9_FitsWithNoPlace_AndOutsideTheSafeSpots_ByName" methodname="Tab9_FitsWithNoPlace_AndOutsideTheSafeSpots_ByName" classname="TileStories.Editor.Tests.WorldSpotEditorTests" runstate="Runnable" seed="1828861327" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:27Z" duration="0.179278" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+        <test-suite type="TestSuite" id="7024" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="810" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:28Z" duration="0.972842" total="57" passed="57" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1003" name="BuildGateRuleTests" fullname="TileStories.Tests.BuildGateRuleTests" classname="TileStories.Tests.BuildGateRuleTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:27Z" duration="0.111497" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <test-case id="1009" name="Attended_TheGateAsks" fullname="TileStories.Tests.BuildGateRuleTests.Attended_TheGateAsks" methodname="Attended_TheGateAsks" classname="TileStories.Tests.BuildGateRuleTests" runstate="Runnable" seed="1055357526" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:27Z" duration="0.004421" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="DevSwitches_NoneOn_Pass_TheArgument_Warn_Else_Ask" fullname="TileStories.Tests.BuildGateRuleTests.DevSwitches_NoneOn_Pass_TheArgument_Warn_Else_Ask" methodname="DevSwitches_NoneOn_Pass_TheArgument_Warn_Else_Ask" classname="TileStories.Tests.BuildGateRuleTests" runstate="Runnable" seed="335415775" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:27Z" duration="0.000431" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="Reasons_NameTheSwitch_AndTheCount" fullname="TileStories.Tests.BuildGateRuleTests.Reasons_NameTheSwitch_AndTheCount" methodname="Reasons_NameTheSwitch_AndTheCount" classname="TileStories.Tests.BuildGateRuleTests" runstate="Runnable" seed="1857673701" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:27Z" duration="0.001020" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="TheArgument_WarnsAndBuilds" fullname="TileStories.Tests.BuildGateRuleTests.TheArgument_WarnsAndBuilds" methodname="TheArgument_WarnsAndBuilds" classname="TileStories.Tests.BuildGateRuleTests" runstate="Runnable" seed="2062453411" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:27Z" duration="0.002524" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[DevFeatureBuildCheck] built with -allowDevSwitches: LivingRoom: Add effects demo grid is ON
+]]></output>
+            </test-case>
+            <test-case id="1006" name="Unattended_ASwitchOn_FailsTheBuild_NamingIt" fullname="TileStories.Tests.BuildGateRuleTests.Unattended_ASwitchOn_FailsTheBuild_NamingIt" methodname="Unattended_ASwitchOn_FailsTheBuild_NamingIt" classname="TileStories.Tests.BuildGateRuleTests" runstate="Runnable" seed="1961029883" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:27Z" duration="0.001304" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorDecision] unattended: "Developer-only switch is ON" -> Cancel
+]]></output>
+            </test-case>
+            <test-case id="1007" name="Unattended_StandInsInTheScene_FailTheBuild_WithTheCount_AndKeepTheRig" fullname="TileStories.Tests.BuildGateRuleTests.Unattended_StandInsInTheScene_FailTheBuild_WithTheCount_AndKeepTheRig" methodname="Unattended_StandInsInTheScene_FailTheBuild_WithTheCount_AndKeepTheRig" classname="TileStories.Tests.BuildGateRuleTests" runstate="Runnable" seed="902893403" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:27Z" duration="0.001330" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorDecision] unattended: "POI Editor stand-in markers in the scene" -> Cancel
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1091" name="EditorDecisionTests" fullname="TileStories.Tests.EditorDecisionTests" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:28Z" duration="0.807312" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="PoiEditor" />
+            </properties>
+            <test-case id="1095" name="AHiddenQuestion_AnswersConfirm_WithoutBeingAsked_AndTheResetMenuBringsItBack" fullname="TileStories.Tests.EditorDecisionTests.AHiddenQuestion_AnswersConfirm_WithoutBeingAsked_AndTheResetMenuBringsItBack" methodname="AHiddenQuestion_AnswersConfirm_WithoutBeingAsked_AndTheResetMenuBringsItBack" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="570587422" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:27Z" duration="0.003025" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1094" name="AScriptedClickOnAButtonThatWasNotOffered_IsACancel" fullname="TileStories.Tests.EditorDecisionTests.AScriptedClickOnAButtonThatWasNotOffered_IsACancel" methodname="AScriptedClickOnAButtonThatWasNotOffered_IsACancel" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="687114024" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:27Z" duration="0.000449" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1093" name="Ask_HandsTheResponderTheExactQuestion_AndReturnsItsAnswer" fullname="TileStories.Tests.EditorDecisionTests.Ask_HandsTheResponderTheExactQuestion_AndReturnsItsAnswer" methodname="Ask_HandsTheResponderTheExactQuestion_AndReturnsItsAnswer" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="1186214245" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:27Z" duration="0.000408" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1117" name="BuildGate_Cancel_OrEvenAStrayAlternative_StopsTheBuild" fullname="TileStories.Tests.EditorDecisionTests.BuildGate_Cancel_OrEvenAStrayAlternative_StopsTheBuild" methodname="BuildGate_Cancel_OrEvenAStrayAlternative_StopsTheBuild" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="1628617748" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:27Z" duration="0.000652" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1116" name="BuildGate_SaveClearAndBuild_SavesBothCopies_ClearsTheRig" fullname="TileStories.Tests.EditorDecisionTests.BuildGate_SaveClearAndBuild_SavesBothCopies_ClearsTheRig" methodname="BuildGate_SaveClearAndBuild_SavesBothCopies_ClearsTheRig" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="1257464713" result="Passed" start-time="2026-12-27 18:14:27Z" end-time="2026-12-27 18:14:28Z" duration="0.320062" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Config validation issues (after load): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[POIEditor] 2 positions synced (skipped 0 missing scene objects).
+[EditorNotice] Config validation issues (before save): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B edited (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Saved 3 file(s), removed 0, in C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[POIEditorRigSafety] Saved and cleared the rig.
+]]></output>
+            </test-case>
+            <test-case id="1100" name="ClearRig_Cancel_KeepsEveryMarker" fullname="TileStories.Tests.EditorDecisionTests.ClearRig_Cancel_KeepsEveryMarker" methodname="ClearRig_Cancel_KeepsEveryMarker" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="190842174" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.002882" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1099" name="ClearRig_ClearAnyway_ClearsTheRig" fullname="TileStories.Tests.EditorDecisionTests.ClearRig_ClearAnyway_ClearsTheRig" methodname="ClearRig_ClearAnyway_ClearsTheRig" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="684799673" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.002071" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[POIEditor] Cleared POIEditorRig children.
+]]></output>
+            </test-case>
+            <test-case id="1101" name="ClearRig_InSync_NeverAsks" fullname="TileStories.Tests.EditorDecisionTests.ClearRig_InSync_NeverAsks" methodname="ClearRig_InSync_NeverAsks" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="1589054861" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.002246" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[POIEditor] Cleared POIEditorRig children.
+]]></output>
+            </test-case>
+            <test-case id="1107" name="DeletePoi_Delete_RemovesItFromConfigAndRig_Cancel_KeepsIt" fullname="TileStories.Tests.EditorDecisionTests.DeletePoi_Delete_RemovesItFromConfigAndRig_Cancel_KeepsIt" methodname="DeletePoi_Delete_RemovesItFromConfigAndRig_Cancel_KeepsIt" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="1407620540" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.012697" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1120" name="DevSwitchBuildCheck_BuildAnyway_LetsTheBuildGoOn_Cancel_StopsIt" fullname="TileStories.Tests.EditorDecisionTests.DevSwitchBuildCheck_BuildAnyway_LetsTheBuildGoOn_Cancel_StopsIt" methodname="DevSwitchBuildCheck_BuildAnyway_LetsTheBuildGoOn_Cancel_StopsIt" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="1720853475" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000690" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1121" name="DevSwitchBuildCheck_NoFindingsOrTheArgument_AsksNothing" fullname="TileStories.Tests.EditorDecisionTests.DevSwitchBuildCheck_NoFindingsOrTheArgument_AsksNothing" methodname="DevSwitchBuildCheck_NoFindingsOrTheArgument_AsksNothing" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="3194938" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.001243" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[DevFeatureBuildCheck] built with -allowDevSwitches: x: y is ON
+]]></output>
+            </test-case>
+            <test-case id="1110" name="Gate_Labels_SaySaveOnlyWhenThereIsSomethingToSave_AndAWindowToSaveIt" fullname="TileStories.Tests.EditorDecisionTests.Gate_Labels_SaySaveOnlyWhenThereIsSomethingToSave_AndAWindowToSaveIt" methodname="Gate_Labels_SaySaveOnlyWhenThereIsSomethingToSave_AndAWindowToSaveIt" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="1041220893" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000640" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1108" name="IdentityDeleteGuard_AsksOnlyWhenPoisStillUseTheRow_AndSaysHowMany" fullname="TileStories.Tests.EditorDecisionTests.IdentityDeleteGuard_AsksOnlyWhenPoisStillUseTheRow_AndSaysHowMany" methodname="IdentityDeleteGuard_AsksOnlyWhenPoisStillUseTheRow_AndSaysHowMany" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="520043820" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000593" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1115" name="PlayGate_Cancel_StopsPlay_AndChangesNothing" fullname="TileStories.Tests.EditorDecisionTests.PlayGate_Cancel_StopsPlay_AndChangesNothing" methodname="PlayGate_Cancel_StopsPlay_AndChangesNothing" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="257364781" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.018982" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Config validation issues (after load): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+]]></output>
+            </test-case>
+            <test-case id="1112" name="PlayGate_ClearAndPlay_WhenAllIsSaved_WritesNoFile_ClearsTheRig" fullname="TileStories.Tests.EditorDecisionTests.PlayGate_ClearAndPlay_WhenAllIsSaved_WritesNoFile_ClearsTheRig" methodname="PlayGate_ClearAndPlay_WhenAllIsSaved_WritesNoFile_ClearsTheRig" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="1697230032" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.019288" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Config validation issues (after load): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[POIEditorRigSafety] Cleared the rig (nothing saved).
+]]></output>
+            </test-case>
+            <test-case id="1113" name="PlayGate_ClearAndPlay_WithNoEditorOpen_ClearsTheRig" fullname="TileStories.Tests.EditorDecisionTests.PlayGate_ClearAndPlay_WithNoEditorOpen_ClearsTheRig" methodname="PlayGate_ClearAndPlay_WithNoEditorOpen_ClearsTheRig" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="549445385" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.001606" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[POIEditorRigSafety] Cleared the rig (nothing saved).
+]]></output>
+            </test-case>
+            <test-case id="1114" name="PlayGate_PlayWithDuplicates_LeavesTheRigAndTheFiles" fullname="TileStories.Tests.EditorDecisionTests.PlayGate_PlayWithDuplicates_LeavesTheRigAndTheFiles" methodname="PlayGate_PlayWithDuplicates_LeavesTheRigAndTheFiles" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="1914510384" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.018273" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Config validation issues (after load): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+]]></output>
+            </test-case>
+            <test-case id="1111" name="PlayGate_SaveClearAndPlay_SavesToConfigAndStreamingAssets_ClearsTheRig_AndPlays" fullname="TileStories.Tests.EditorDecisionTests.PlayGate_SaveClearAndPlay_SavesToConfigAndStreamingAssets_ClearsTheRig_AndPlays" methodname="PlayGate_SaveClearAndPlay_SavesToConfigAndStreamingAssets_ClearsTheRig_AndPlays" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="976539882" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.073641" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Config validation issues (after load): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[POIEditor] 2 positions synced (skipped 0 missing scene objects).
+[EditorNotice] Config validation issues (before save): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B edited (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Saved 3 file(s), removed 0, in C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[POIEditorRigSafety] Saved and cleared the rig.
+]]></output>
+            </test-case>
+            <test-case id="1106" name="Reload_Cancel_ChangesNothing" fullname="TileStories.Tests.EditorDecisionTests.Reload_Cancel_ChangesNothing" methodname="Reload_Cancel_ChangesNothing" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="2037135825" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.019882" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Config validation issues (after load): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+]]></output>
+            </test-case>
+            <test-case id="1105" name="Reload_DiscardAndReload_DropsTheMoveAndTheEdit_AndLeavesTheFileAlone" fullname="TileStories.Tests.EditorDecisionTests.Reload_DiscardAndReload_DropsTheMoveAndTheEdit_AndLeavesTheFileAlone" methodname="Reload_DiscardAndReload_DropsTheMoveAndTheEdit_AndLeavesTheFileAlone" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="709971779" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.105897" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Config validation issues (after load): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[POIEditor] Populated 2 markers under POIEditorRig.
+]]></output>
+            </test-case>
+            <test-case id="1103" name="Reload_NothingToLose_AsksNothing_AndRebuildsTheRigFromTheFile" fullname="TileStories.Tests.EditorDecisionTests.Reload_NothingToLose_AsksNothing_AndRebuildsTheRigFromTheFile" methodname="Reload_NothingToLose_AsksNothing_AndRebuildsTheRigFromTheFile" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="437960009" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.027685" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Config validation issues (after load): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[POIEditor] Populated 2 markers under POIEditorRig.
+]]></output>
+            </test-case>
+            <test-case id="1102" name="Reload_Question_ListsExactlyWhatWouldBeDropped" fullname="TileStories.Tests.EditorDecisionTests.Reload_Question_ListsExactlyWhatWouldBeDropped" methodname="Reload_Question_ListsExactlyWhatWouldBeDropped" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="1136964403" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000641" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1104" name="Reload_SaveAndReload_SavesTheMoveAndTheEdit_ThenReloadsThem" fullname="TileStories.Tests.EditorDecisionTests.Reload_SaveAndReload_SavesTheMoveAndTheEdit_ThenReloadsThem" methodname="Reload_SaveAndReload_SavesTheMoveAndTheEdit_ThenReloadsThem" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="1594536664" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.066828" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Config validation issues (after load): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[POIEditor] 2 positions synced (skipped 0 missing scene objects).
+[EditorNotice] Config validation issues (before save): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B edited (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Saved 3 file(s), removed 0, in C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[EditorNotice] Config validation issues (after load): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B edited (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[POIEditor] Populated 2 markers under POIEditorRig.
+]]></output>
+            </test-case>
+            <test-case id="1092" name="Resolve_EscAndAnythingUnexpected_Cancel_AndSlot2OnlyWhenOffered" fullname="TileStories.Tests.EditorDecisionTests.Resolve_EscAndAnythingUnexpected_Cancel_AndSlot2OnlyWhenOffered" methodname="Resolve_EscAndAnythingUnexpected_Cancel_AndSlot2OnlyWhenOffered" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="791022475" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000826" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1118" name="RigSafety_HasNoOptOut_NoSettingAndNoMenuItem" fullname="TileStories.Tests.EditorDecisionTests.RigSafety_HasNoOptOut_NoSettingAndNoMenuItem" methodname="RigSafety_HasNoOptOut_NoSettingAndNoMenuItem" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="1172881769" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.001583" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1119" name="RigSafety_WithNoRigInTheScene_NeverAsks_ForPlayOrBuild" fullname="TileStories.Tests.EditorDecisionTests.RigSafety_WithNoRigInTheScene_NeverAsks_ForPlayOrBuild" methodname="RigSafety_WithNoRigInTheScene_NeverAsks_ForPlayOrBuild" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="2019475720" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000966" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1098" name="Unattended_AResponderStillWins" fullname="TileStories.Tests.EditorDecisionTests.Unattended_AResponderStillWins" methodname="Unattended_AResponderStillWins" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="1067286036" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000654" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1096" name="Unattended_EveryDecisionReturnsItsSafeDefault" fullname="TileStories.Tests.EditorDecisionTests.Unattended_EveryDecisionReturnsItsSafeDefault" methodname="Unattended_EveryDecisionReturnsItsSafeDefault" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="968450808" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.077056" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Config validation issues (after load): - 1. A (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+- 2. B (<empty>): No Hierarchy Level is assigned. This POI renders at the framework's fallback size, with no label.
+  Fix: Global Scene > Hierarchy Levels: add at least one row, then assign it to this POI below.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[EditorDecision] unattended: "POI Editor stand-in markers in the scene" -> Cancel
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[EditorDecision] unattended: "POI Editor stand-in markers in the scene" -> Cancel
+[EditorDecision] unattended: "Developer-only switch is ON" -> Cancel
+[EditorDecision] unattended: "Uncaptured or unsynced positions" -> Cancel
+[POIEditor] Loaded 2 POIs from C:\Users\franc\Desktop\TileStories\TileStories\Temp\__EditorDecisionTests\Data
+[EditorDecision] unattended: "Reload the wall's data?" -> Cancel
+[EditorDecision] unattended: "Delete POI?" -> Cancel
+[EditorDecision] unattended: "Edit Verified Positions" -> Cancel
+[EditorDecision] unattended: "Category still in use" -> Cancel
+[EditorDecision] unattended: "Drop the missing items?" -> Cancel
+[EditorDecision] unattended: "Delete this template?" -> Cancel
+[EditorDecision] unattended: "Replace this card's blocks?" -> Cancel
+]]></output>
+            </test-case>
+            <test-case id="1097" name="Unattended_IgnoresDontAskAgain_AndAnswersTheSafeDefault" fullname="TileStories.Tests.EditorDecisionTests.Unattended_IgnoresDontAskAgain_AndAnswersTheSafeDefault" methodname="Unattended_IgnoresDontAskAgain_AndAnswersTheSafeDefault" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="67117710" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.001676" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorDecision] unattended: "Edit Verified Positions" -> Cancel
+]]></output>
+            </test-case>
+            <test-case id="1109" name="Unverify_Unlock_Unlocks_Cancel_StaysLocked_AndOffersDontAskAgain" fullname="TileStories.Tests.EditorDecisionTests.Unverify_Unlock_Unlocks_Cancel_StaysLocked_AndOffersDontAskAgain" methodname="Unverify_Unlock_Unlocks_Cancel_StaysLocked_AndOffersDontAskAgain" classname="TileStories.Tests.EditorDecisionTests" runstate="Runnable" seed="139448915" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.015338" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1122" name="EditorNoticeTests" fullname="TileStories.Tests.EditorNoticeTests" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.032655" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="PoiEditor" />
+            </properties>
+            <test-case id="1135" name="ClearRig_WithAnEmptyRig_AlsoQueuesTheNotice" fullname="TileStories.Tests.EditorNoticeTests.ClearRig_WithAnEmptyRig_AlsoQueuesTheNotice" methodname="ClearRig_WithAnEmptyRig_AlsoQueuesTheNotice" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="1441310848" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.002192" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Nothing to clear: POIEditorRig has no children.
+]]></output>
+            </test-case>
+            <test-case id="1134" name="ClearRig_WithNothingToClear_QueuesANoticeInsteadOfOpeningAModal" fullname="TileStories.Tests.EditorNoticeTests.ClearRig_WithNothingToClear_QueuesANoticeInsteadOfOpeningAModal" methodname="ClearRig_WithNothingToClear_QueuesANoticeInsteadOfOpeningAModal" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="621959356" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.003339" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Nothing to clear: POIEditorRig has no children.
+]]></output>
+            </test-case>
+            <test-case id="1136" name="ConfigValidation_WithIssues_QueuesOneNoticeListingThem" fullname="TileStories.Tests.EditorNoticeTests.ConfigValidation_WithIssues_QueuesOneNoticeListingThem" methodname="ConfigValidation_WithIssues_QueuesOneNoticeListingThem" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="529500501" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.001953" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Config validation issues (after load): - LOD > Crowding (Shrink Starts At = 9, Crowded At = 3): Shrink Starts At must be strictly less than Crowded At, or crowded markers never shrink or fade.
+  Fix: Lower Shrink Starts At or raise Crowded At, or click Suggest Values under Distance Bands to set both.
+
+Some configuration needs attention. Fix or add the missing entries noted above; affected items fall back to framework defaults at runtime until fixed.
+]]></output>
+            </test-case>
+            <test-case id="1137" name="ConfigValidation_WithNoIssues_QueuesNothing" fullname="TileStories.Tests.EditorNoticeTests.ConfigValidation_WithNoIssues_QueuesNothing" methodname="ConfigValidation_WithNoIssues_QueuesNothing" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="1692425876" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.001373" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1123" name="Discrete_Notice_IsDueImmediately_AndTakenOnce" fullname="TileStories.Tests.EditorNoticeTests.Discrete_Notice_IsDueImmediately_AndTakenOnce" methodname="Discrete_Notice_IsDueImmediately_AndTakenOnce" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="967587624" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000922" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Invalid path: Please choose a file inside this Unity project.
+]]></output>
+            </test-case>
+            <test-case id="1130" name="FacingPreviewWarning_CarriesTheKey_AndStaysSilentOnceHidden" fullname="TileStories.Tests.EditorNoticeTests.FacingPreviewWarning_CarriesTheKey_AndStaysSilentOnceHidden" methodname="FacingPreviewWarning_CarriesTheKey_AndStaysSilentOnceHidden" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="1634401074" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.002487" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Facing has no visible effect: Facing is Always Facing Camera and Scene-Mode Preview is ON (Global Scene > Orientation): the marker always faces the camera, so changing the X/Y/Z facing shows no change here.
+]]></output>
+            </test-case>
+            <test-case id="1138" name="FacingWarnings_UseGestureTiming_AndTheRightTitles" fullname="TileStories.Tests.EditorNoticeTests.FacingWarnings_UseGestureTiming_AndTheRightTitles" methodname="FacingWarnings_UseGestureTiming_AndTheRightTitles" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="898154613" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.001527" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Facing has no visible effect: Facing is Always Facing Camera and Scene-Mode Preview is ON (Global Scene > Orientation): the marker always faces the camera, so changing the X/Y/Z facing shows no change here.
+]]></output>
+            </test-case>
+            <test-case id="1133" name="FormatList_CapsALongReport_AndSaysHowManyMore" fullname="TileStories.Tests.EditorNoticeTests.FormatList_CapsALongReport_AndSaysHowManyMore" methodname="FormatList_CapsALongReport_AndSaysHowManyMore" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="646412305" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000732" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1132" name="FormatList_ShowsEachFindingWithValueAndFix_ThenTheGuidance" fullname="TileStories.Tests.EditorNoticeTests.FormatList_ShowsEachFindingWithValueAndFix_ThenTheGuidance" methodname="FormatList_ShowsEachFindingWithValueAndFix_ThenTheGuidance" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="258145424" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000633" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1124" name="Gesture_Notice_WaitsForTheQuietPeriod_AndEachRepeatRestartsIt" fullname="TileStories.Tests.EditorNoticeTests.Gesture_Notice_WaitsForTheQuietPeriod_AndEachRepeatRestartsIt" methodname="Gesture_Notice_WaitsForTheQuietPeriod_AndEachRepeatRestartsIt" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="652575459" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000617" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Locked: msg
+]]></output>
+            </test-case>
+            <test-case id="1128" name="HiddenNotice_IsNeverQueued_ButOtherNoticesAre" fullname="TileStories.Tests.EditorNoticeTests.HiddenNotice_IsNeverQueued_ButOtherNoticesAre" methodname="HiddenNotice_IsNeverQueued_ButOtherNoticesAre" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="727328129" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000681" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] t: advice
+[EditorNotice] t: a refusal explanation
+]]></output>
+            </test-case>
+            <test-case id="1127" name="HiddenState_IsUnitysOwnOptOut_AndUnhideRestoresIt" fullname="TileStories.Tests.EditorNoticeTests.HiddenState_IsUnitysOwnOptOut_AndUnhideRestoresIt" methodname="HiddenState_IsUnitysOwnOptOut_AndUnhideRestoresIt" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="256947341" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000516" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1125" name="NewNoticeReplacesThePendingOne_EmptyMessagesAreIgnored_MissingTitleGetsADefault" fullname="TileStories.Tests.EditorNoticeTests.NewNoticeReplacesThePendingOne_EmptyMessagesAreIgnored_MissingTitleGetsADefault" methodname="NewNoticeReplacesThePendingOne_EmptyMessagesAreIgnored_MissingTitleGetsADefault" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="1398605232" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000670" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] A: first
+[EditorNotice] B: second
+[EditorNotice] Notice: no title
+]]></output>
+            </test-case>
+            <test-case id="1129" name="ResetHiddenMessages_CoversEveryHideableNoticeAndQuestion" fullname="TileStories.Tests.EditorNoticeTests.ResetHiddenMessages_CoversEveryHideableNoticeAndQuestion" methodname="ResetHiddenMessages_CoversEveryHideableNoticeAndQuestion" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="1485434624" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.000831" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1131" name="ResultOfTheDevelopersOwnClick_IsNeverHideable" fullname="TileStories.Tests.EditorNoticeTests.ResultOfTheDevelopersOwnClick_IsNeverHideable" methodname="ResultOfTheDevelopersOwnClick_IsNeverHideable" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="2037374382" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.001569" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Nothing to clear: POIEditorRig has no children.
+]]></output>
+            </test-case>
+            <test-case id="1126" name="Unattended_ANoticeIsLoggedOnce_StaysReadable_AndOpensNoWindow" fullname="TileStories.Tests.EditorNoticeTests.Unattended_ANoticeIsLoggedOnce_StaysReadable_AndOpensNoWindow" methodname="Unattended_ANoticeIsLoggedOnce_StaysReadable_AndOpensNoWindow" classname="TileStories.Tests.EditorNoticeTests" runstate="Runnable" seed="446473962" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.001640" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[EditorNotice] Would be modal: msg
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1191" name="OrientationEditModePreviewTests" fullname="TileStories.Tests.OrientationEditModePreviewTests" classname="TileStories.Tests.OrientationEditModePreviewTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.016884" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="PoiEditor" />
+            </properties>
+            <test-case id="1192" name="ApplyOrientationPreview_RotatesRig_WithoutTouchingConfigAngles" fullname="TileStories.Tests.OrientationEditModePreviewTests.ApplyOrientationPreview_RotatesRig_WithoutTouchingConfigAngles" methodname="ApplyOrientationPreview_RotatesRig_WithoutTouchingConfigAngles" classname="TileStories.Tests.OrientationEditModePreviewTests" runstate="Runnable" seed="1946516873" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.005293" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1196" name="ApplyOrientationPreview_TicksLabelAndBadge_AndRestoreResetsThem" fullname="TileStories.Tests.OrientationEditModePreviewTests.ApplyOrientationPreview_TicksLabelAndBadge_AndRestoreResetsThem" methodname="ApplyOrientationPreview_TicksLabelAndBadge_AndRestoreResetsThem" classname="TileStories.Tests.OrientationEditModePreviewTests" runstate="Runnable" seed="205879033" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.003919" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1195" name="ApplyOrientationPreview_WallFixed_MatchesResolveRootRotation_ForSameInputs" fullname="TileStories.Tests.OrientationEditModePreviewTests.ApplyOrientationPreview_WallFixed_MatchesResolveRootRotation_ForSameInputs" methodname="ApplyOrientationPreview_WallFixed_MatchesResolveRootRotation_ForSameInputs" classname="TileStories.Tests.OrientationEditModePreviewTests" runstate="Runnable" seed="975348761" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.001465" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1194" name="CapturePositions_WhilePreviewActive_DoesNotOverwriteAuthoredRotation" fullname="TileStories.Tests.OrientationEditModePreviewTests.CapturePositions_WhilePreviewActive_DoesNotOverwriteAuthoredRotation" methodname="CapturePositions_WhilePreviewActive_DoesNotOverwriteAuthoredRotation" classname="TileStories.Tests.OrientationEditModePreviewTests" runstate="Runnable" seed="568535021" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.002136" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[POIEditor] 1 positions synced (skipped 0 missing scene objects).
+]]></output>
+            </test-case>
+            <test-case id="1193" name="PreviewOnOffCycle_LeavesEveryEditorRotationValueByteIdentical" fullname="TileStories.Tests.OrientationEditModePreviewTests.PreviewOnOffCycle_LeavesEveryEditorRotationValueByteIdentical" methodname="PreviewOnOffCycle_LeavesEveryEditorRotationValueByteIdentical" classname="TileStories.Tests.OrientationEditModePreviewTests" runstate="Runnable" seed="103322737" result="Passed" start-time="2026-12-27 18:14:28Z" end-time="2026-12-27 18:14:28Z" duration="0.001692" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 9 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

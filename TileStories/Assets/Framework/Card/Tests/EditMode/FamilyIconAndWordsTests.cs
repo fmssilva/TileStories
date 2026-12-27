@@ -10,10 +10,9 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // What a navigation element needs to draw a family and a kind (_3.2 step 6): every family registered in the app's registry has an icon
-    // the card's set really draws and a colour the app theme really holds, and every kind has words in English and Portuguese.
-    // Read over BlockRegistry.Shared -- the framework's families and kinds AND the app's -- so a tenth family or a new kind cannot be
-    // registered without them. Icons: the kit's drawings (CardIconKeys). Colours: the theme asset, through the resolver C# paints with.
+    // Every family: a drawn icon and theme colours; every kind: words.
+    // Over BlockRegistry.Shared (framework and app): icons resolve through the TsIcons registry (CardIconKeys), colours through the
+    // theme asset's resolver (contrast, section-sheet ink/glass, living-glass lights), words in English and Portuguese.
     [Category("Card")]
     public class FamilyIconAndWordsTests
     {
@@ -42,8 +41,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(families.Count, families.Select(f => f.IconKey).Distinct().Count(), "one icon per family");
         }
 
-        // The family colours are never shown alone, but they still must read against the card (WCAG 1.4.11, non-text 3:1) -- checked on the
-        // theme's values, in every mode, against that mode's surface
         [Test]
         public void EveryFamilyColour_ReadsAtThreeToOne_OnTheCardsSurface()
         {
@@ -62,10 +59,6 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // A section sheet (_3.3 P4.4c1) paints its family's colours BY NAME: the pill's ink and the sheet's glass are derived from the family's
-        // colour token (SectionSheetRule.InkOf / GlassOf). A name the theme lacks would paint transparent with no warning (R8 S1), so every
-        // registered family -- an app's own included -- must find both in every mode: the ink >= 7:1 on its fill (the opener's words), the
-        // glass translucent (the camera stays present, D8)
         [Test]
         public void EveryRegisteredFamily_FindsItsSectionColours_InEveryMode()
         {
@@ -88,9 +81,6 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // The living glass and the rim light (_3.3 P4.4c2) read their colours BY NAME too (SectionSheetRule.LightOf / Light2Of / SweepOf), and
-        // a missing one paints nothing with no warning: every registered family finds all three in every mode, the lights translucent (the
-        // glass stays glass). R11 v3: the rim light is full strength on light metal and about half, and narrower, on dark
         [Test]
         public void EveryRegisteredFamily_FindsItsLights_InEveryMode_TheRimLightHalfAndNarrowerOnDark()
         {
@@ -132,14 +122,12 @@ namespace TileStories.Editor.Tests
             foreach (string key in CardIconKeys.All) DrawnByTheKit(key, key);
         }
 
-        // An icon of the set is drawn by the App tab's TsIcon (AT-177: every card word maps to a UiIcons key)
         private static void DrawnByTheKit(string key, string who) =>
-            Assert.IsNotEmpty(TileStories.Services.UiIcons.Of(CardIconKeys.KitKeyOf(key)), who + ": the kit's TsIcon draws " + key);
+            Assert.IsTrue(TsIcons.Resolves(CardIconKeys.KitKeyOf(key)), who + ": the kit's TsIcon draws " + key + " (TsIcons registry)");
 
         [Test]
         public void EveryRegisteredKind_HasWordsForAVisitor_InEnglishAndPortuguese()
         {
-            // - the framework's word files, under the test wall's own words (an app's kind is named by its wall's words)
             var words = WordKeyChecks.Framework.WithWall(TestWall.Load().card_settings.strings);
             var kinds = BlockRegistry.Shared.All;
             Assert.Greater(kinds.Count, 30, "precondition: the framework's kinds and the app's are registered");

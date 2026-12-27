@@ -1,4 +1,4 @@
-﻿/* Type and states: the type roles' sizes and inks, the loaders (tiles, spinner). */
+﻿/* Type and states: role sizes and inks, the loaders (tiles, spinner). */
 .ts-type--flush { color: var(--ts-ink); padding: 0; margin: 0; white-space: normal; }
 .ts-type--display-xl { font-size: var(--ts-display-size); }
 .ts-type--display { font-size: var(--ts-size-display); }
@@ -105,3 +105,4 @@
 .ts-style-balloons .ts-mark > .ts-mark__words { color: var(--ts-el-role-guide-ink); }
 
 .ts-read-along { position: absolute; }
+.ts-item-page__over--world > .ts-stage__caption > .ts-badge__words { font-size: var(--ts-size-caption-world); }

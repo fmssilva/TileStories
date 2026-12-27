@@ -1,4 +1,5 @@
-// The node-number guard (ED-13): code names an Editor node by its id; its number is a label the tab order may change.
+// The node-number guard (ED-13): code names an Editor node by id.
+// Its number is a label the tab order may change; a value that only looks like a node number is allow-listed with why.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -18,6 +19,9 @@ namespace TileStories.Editor.Tests
             ["Assets/Framework/Wall/Runtime/Rules/OnTap/OnTapIdleRule.cs :: \"3.2\""] = "the Sway's period in seconds, a value",
             ["Assets/Framework/Wall/Runtime/Rules/OnTap/OnTapIdleRule.cs :: \"1.5\""] = "the Sway's calm value, a value",
             ["Assets/Framework/Services/Runtime/Ui/Theme/Rules/ScreenFormatRule.cs :: \"1.2\""] = "a tablet's type scale, a value",
+            ["Assets/Framework/Services/Runtime/Settings/ServicesSettings.cs :: \"0.8\""] = "the music's volume default (22 Dec), a value",
+            ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryTapLooks.cs :: \"0.3\""] = "a demo volume step, a value",
+            ["Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryTapLooks.cs :: \"0.6\""] = "a demo volume step, a value",
         };
 
         private static readonly Regex Literal = new(@"""(\d+(?:\.\d+)+)""");

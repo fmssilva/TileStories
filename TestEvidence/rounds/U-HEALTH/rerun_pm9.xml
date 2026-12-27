@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Failed(Child)" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-27 18:10:15Z" end-time="2026-12-27 18:11:57Z" duration="102.1921262">
+  <test-suite type="TestSuite" id="3620" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2220" result="Failed" site="Child" start-time="2026-12-27 18:10:15Z" end-time="2026-12-27 18:11:57Z" duration="102.192126" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2186" result="Failed" site="Child" start-time="2026-12-27 18:10:15Z" end-time="2026-12-27 18:11:57Z" duration="102.178236" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3613" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2186" result="Failed" site="Child" start-time="2026-12-27 18:10:15Z" end-time="2026-12-27 18:11:57Z" duration="102.145914" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3614" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2186" result="Failed" site="Child" start-time="2026-12-27 18:10:15Z" end-time="2026-12-27 18:11:57Z" duration="102.132972" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1133" name="CardFlowSceneTests" fullname="TileStories.Tests.CardFlowSceneTests" classname="TileStories.Tests.CardFlowSceneTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-27 18:10:15Z" end-time="2026-12-27 18:11:57Z" duration="102.130301" total="3" passed="2" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 80ms.
+]]></output>
+            <test-case id="1135" name="OnTapGuide_OpensTheTabletAndTheGuidesMini_BackTenLeftOfTheCapsule" fullname="TileStories.Tests.CardFlowSceneTests.OnTapGuide_OpensTheTabletAndTheGuidesMini_BackTenLeftOfTheCapsule" methodname="OnTapGuide_OpensTheTabletAndTheGuidesMini_BackTenLeftOfTheCapsule" classname="TileStories.Tests.CardFlowSceneTests" runstate="Runnable" seed="1326191845" result="Passed" start-time="2026-12-27 18:10:17Z" end-time="2026-12-27 18:10:22Z" duration="5.532337" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1134" name="TheFiveStates_ByRealTaps_InTheFourLooks" fullname="TileStories.Tests.CardFlowSceneTests.TheFiveStates_ByRealTaps_InTheFourLooks" methodname="TheFiveStates_ByRealTaps_InTheFourLooks" classname="TileStories.Tests.CardFlowSceneTests" runstate="Runnable" seed="319037639" result="Failed" start-time="2026-12-27 18:10:22Z" end-time="2026-12-27 18:11:04Z" duration="42.044366" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  On tap > About -> Half (ran effects 0 events key@(x:0.82, y:-0.12, width:0.93, height:0.97) keyAfter@(x:215.31, y:179.02, width:55.97, height:57.95) [1516 hit nothing n0 touch Began@(343.09, 437.83) module InputSystemUIInputModule] [1517 hit nothing n0 touch Began@(343.09, 437.83) module InputSystemUIInputModule] capture )
+  Expected: Half
+  But was:  Closed
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.CardFlowSceneTests.AssertAt (TileStories.Card.CardFlowRule+Place place, System.String why) [0x00000] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\CardFlowSceneTests.cs:92
+at TileStories.Tests.CardFlowSceneTests+<TheFiveStates_ByRealTaps_InTheFourLooks>d__14.MoveNext () [0x0087c] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\AppShell\Tests\PlayMode\CardFlowSceneTests.cs:151
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[CardFlow] ontap cam (-2.08, 0.40, -5.83) marker px (195.00, 253.20, 6.48) ontap seen TileStories.Wall.ScreenPoint dist 0.74 scale 0.92
+[CardFlow] at Half: cam (-2.08, 0.40, -5.83) marker px (195.00, 253.20, 6.48)
+[CardFlow] tablet _premium_light: stage InView box 78,222.799957275391 234x336 scale 0.60 anchor painting seen TileStories.Wall.ScreenPoint marker px (195.00, 253.20, 6.48) screen 390x844 cam (-2.08, 0.13, -5.83) dist 0.25
+[CardFlow] ontap cam (-2.08, 0.40, -5.83) marker px (195.00, 253.20, 6.48) ontap seen TileStories.Wall.ScreenPoint dist 0.74 scale 0.92
+[CardFlow] at Half: cam (-2.08, 0.40, -5.83) marker px (195.00, 253.20, 6.48)
+[CardFlow] tablet _premium_dark: stage InView box 78,222.799957275391 234x336 scale 0.60 anchor painting seen TileStories.Wall.ScreenPoint marker px (195.00, 253.20, 6.48) screen 390x844 cam (-2.08, 0.13, -5.83) dist 0.25
+[CardFlow] ontap cam (-2.08, 0.40, -5.83) marker px (195.00, 253.20, 6.48) ontap seen TileStories.Wall.ScreenPoint dist 0.74 scale 0.78
+[CardFlow] at Half: cam (-2.08, 0.40, -5.83) marker px (195.00, 253.20, 6.48)
+[CardFlow] tablet _playful_light: stage InView box 78,222.799957275391 234x336 scale 0.60 anchor painting seen TileStories.Wall.ScreenPoint marker px (195.00, 253.20, 6.48) screen 390x844 cam (-2.08, 0.13, -5.83) dist 0.25
+[CardFlow] ontap cam (-2.08, 0.40, -5.83) marker px (195.00, 253.20, 6.48) ontap seen TileStories.Wall.ScreenPoint dist 0.74 scale 0.78
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="1136" name="TheGuideOnTheCard_StripAndOptions_ByRealTaps_InTheFourLooks" fullname="TileStories.Tests.CardFlowSceneTests.TheGuideOnTheCard_StripAndOptions_ByRealTaps_InTheFourLooks" methodname="TheGuideOnTheCard_StripAndOptions_ByRealTaps_InTheFourLooks" classname="TileStories.Tests.CardFlowSceneTests" runstate="Runnable" seed="406972822" result="Passed" start-time="2026-12-27 18:11:04Z" end-time="2026-12-27 18:11:57Z" duration="52.660782" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 37ms.
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[U-DC3] strip foot 482 -> -218 bar True
+[U-DC3] Next not tapped: the tour's last step (1 of 1)
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 2 times: SearchSceneFixture's ready wait: 9 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -187,9 +187,12 @@ namespace TileStories.Tests
                 {
                     SelectionEventBus.ResetState();
                 }
-                var scene = SceneManager.GetSceneByPath(RoomPath);
-                SceneManager.SetActiveScene(SceneManager.CreateScene("AfterWorldLayerCensusRoom"));
-                if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
+            }
+
+            [UnityTearDown]
+            public IEnumerator LeaveTheRoom()
+            {
+                yield return AppTestScene.Leave(RoomPath, "AfterWorldLayerCensusRoom");
             }
         }
     }

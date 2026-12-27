@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-27 18:35:00Z" end-time="2026-12-27 18:35:00Z" duration="0.6707893">
+  <test-suite type="TestSuite" id="3619" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5258" result="Passed" start-time="2026-12-27 18:35:00Z" end-time="2026-12-27 18:35:00Z" duration="0.670789" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="3621" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="5212" result="Passed" start-time="2026-12-27 18:35:00Z" end-time="2026-12-27 18:35:00Z" duration="0.573091" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="9642" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5212" result="Passed" start-time="2026-12-27 18:35:00Z" end-time="2026-12-27 18:35:00Z" duration="0.469929" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="9644" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="4402" result="Passed" start-time="2026-12-27 18:35:00Z" end-time="2026-12-27 18:35:00Z" duration="0.377525" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="9645" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="4402" result="Passed" start-time="2026-12-27 18:35:00Z" end-time="2026-12-27 18:35:00Z" duration="0.276026" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="6477" name="DefaultsPinnedTests" fullname="TileStories.Editor.Tests.DefaultsPinnedTests" classname="TileStories.Editor.Tests.DefaultsPinnedTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-27 18:35:00Z" end-time="2026-12-27 18:35:00Z" duration="0.121485" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="PoiEditor" />
+              </properties>
+              <test-case id="6478" name="EveryDataRecordsInitializers_AreThePinnedOnes" fullname="TileStories.Editor.Tests.DefaultsPinnedTests.EveryDataRecordsInitializers_AreThePinnedOnes" methodname="EveryDataRecordsInitializers_AreThePinnedOnes" classname="TileStories.Editor.Tests.DefaultsPinnedTests" runstate="Runnable" seed="685327848" result="Passed" start-time="2026-12-27 18:35:00Z" end-time="2026-12-27 18:35:00Z" duration="0.021186" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="8373" name="FixtureLeakLedgerTests" fullname="TileStories.Editor.Tests.FixtureLeakLedgerTests" classname="TileStories.Editor.Tests.FixtureLeakLedgerTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-27 18:35:00Z" end-time="2026-12-27 18:35:00Z" duration="0.083694" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="TestKit" />
+                <property name="Category" value="Core" />
+              </properties>
+              <test-case id="8375" name="AOneTimeTearDownLeak_IsBlamedOnItsOwnFixture" fullname="TileStories.Editor.Tests.FixtureLeakLedgerTests.AOneTimeTearDownLeak_IsBlamedOnItsOwnFixture" methodname="AOneTimeTearDownLeak_IsBlamedOnItsOwnFixture" classname="TileStories.Editor.Tests.FixtureLeakLedgerTests" runstate="Runnable" seed="2047808295" result="Passed" start-time="2026-12-27 18:35:00Z" end-time="2026-12-27 18:35:00Z" duration="0.005047" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8376" name="AParameterisedFixture_IsKeyedWithItsArguments" fullname="TileStories.Editor.Tests.FixtureLeakLedgerTests.AParameterisedFixture_IsKeyedWithItsArguments" methodname="AParameterisedFixture_IsKeyedWithItsArguments" classname="TileStories.Editor.Tests.FixtureLeakLedgerTests" runstate="Runnable" seed="2119011243" result="Passed" start-time="2026-12-27 18:35:00Z" end-time="2026-12-27 18:35:00Z" duration="0.000314" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="8374" name="APlantedLeak_FailsTheNextFixture_NamingTheOneThatLeftIt" fullname="TileStories.Editor.Tests.FixtureLeakLedgerTests.APlantedLeak_FailsTheNextFixture_NamingTheOneThatLeftIt" methodname="APlantedLeak_FailsTheNextFixture_NamingTheOneThatLeftIt" classname="TileStories.Editor.Tests.FixtureLeakLedgerTests" runstate="Runnable" seed="1788262780" result="Passed" start-time="2026-12-27 18:35:00Z" end-time="2026-12-27 18:35:00Z" duration="0.000453" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

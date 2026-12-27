@@ -93,6 +93,7 @@
 }
 .ts-ibtn__disc > .ts-icon { width: var(--ts-icon-size); height: var(--ts-icon-size); color: var(--ts-ink); }
 .ts-ibtn__label { color: var(--ts-ink); margin-top: var(--ts-space-1); padding: 0; }
+.ts-ibtn--on-paper > .ts-ibtn__label { color: var(--ts-scroll-ink); }
 .ts-ibtn--s > .ts-ibtn__disc { width: var(--ts-chrome-disc); height: var(--ts-chrome-disc); }
 .ts-ibtn--l > .ts-ibtn__disc { width: var(--ts-icon-button-l); height: var(--ts-icon-button-l); }
 .ts-ibtn--l > .ts-ibtn__disc > .ts-icon { width: var(--ts-audio-glyph); height: var(--ts-audio-glyph); }

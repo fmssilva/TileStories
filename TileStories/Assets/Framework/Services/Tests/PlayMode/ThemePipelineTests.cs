@@ -45,8 +45,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The panel's resolved value of every theme colour (declared on the marked root by the generated rule, so it is in that root's
-        // customStyle) is exactly the value C# reads from the asset
         [UnityTest]
         public IEnumerator EveryThemeColour_ThePanelResolves_IsTheColourCSharpReads()
         {
@@ -54,7 +52,6 @@ namespace TileStories.Tests
             var root = Card.GetComponent<UIDocument>().rootVisualElement;
             var colours = Theme.Mode(Theme.DefaultMode).tokens.colours;
             Assert.Greater(colours.Count, 30, "precondition: the theme's colours");
-            // - the look's value as C# resolves the asset (a role reads its palette colour; the shown style's values lie over the mode's)
             Assert.IsTrue(ThemeController.TryResolverFor(root, out var look), "precondition: the marked root's look resolves");
             foreach (var token in colours)
             {
@@ -68,7 +65,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The card's roots declare only the card's OWN tokens now; the theme's arrive by inheritance, and each root still paints with them
         [UnityTest]
         public IEnumerator TheCardsRoots_DeclareOnlyTheirOwnTokens_AndPaintWithTheThemesByInheritance()
         {
@@ -81,22 +77,15 @@ namespace TileStories.Tests
             Assert.IsFalse(sheet.Root.customStyle.TryGetValue(new CustomStyleProperty<Color>("--ts-surface"), out _),
                 "the sheet no longer declares a theme colour itself (it would hide the theme's modes)");
 
-            // - the six roots that carry the card's token classes: each sits under the marked root and paints with the theme's values
-            // - the sheet has no ground of its own since P4.4b: its bar is see-through glass (S4a review), the stack between blocks is glass
             AssertPaints(sheet.Root.resolvedStyle.backgroundColor, "--ts-clear", "the sheet");
-            // - the title bar is clear since P2: the chrome band behind the row is its ground
             AssertPaints(sheet.Stack.HeaderSlot.resolvedStyle.backgroundColor, "--ts-clear", "the title bar");
-            // - the Navigation Bar is painted in C# (one path: fill and hairline), its colours read by name from the theme it sits under
-            var bar = sheet.Slots.Bar;
-            Assert.AreEqual(CardOptions.NavBarSolid, NavBarRule.Fill(bar.Settings), "precondition: the framework default bar is Solid");
-            AssertPaints(bar.Drawing.PaintedFill, "--ts-bar", "the Navigation Bar's fill");
-            AssertPaints(bar.Drawing.PaintedLine, "--ts-hair", "the Navigation Bar's hairline");
+            var barFace = sheet.Slots.Bar.Drawing.Body.Q<TsVolume>();
+            Assert.IsTrue(barFace != null && barFace.FaceColour.a > 0f, "the Navigation Bar's body is a kit surface that paints its own face (U-CL KIT-U4A 4cd4a6ea3: --ts-cmp-navbar-body raised n1; no C# fill)");
             Assert.IsTrue(CardTokenColours.TryResolve(sheet.Root, "--ts-glass-sheet", out var paper), "precondition: the card's theme holds --ts-glass-sheet");
             Assert.AreEqual((Color32)paper, (Color32)sheet.Stack.Scroll.resolvedStyle.backgroundColor, "the stack between blocks paints --ts-glass-sheet as the card's style resolves it (DC-10)");
             Assert.IsTrue(MiniProbe.Of(Card).Root.ClassListContains("ts-panel--glass"), "the Mini is the kit's glass panel (the kit's own paints are ComponentKitViewTests')");
             AssertPaints(sheet.Overlay.Scrim.resolvedStyle.backgroundColor, "--ts-scrim", "the menu layer's scrim");
             AssertPaints(sheet.Takeover.Root.resolvedStyle.backgroundColor, "--ts-bg", "the full view");
-            // - the scales arrive the same way (a hidden root, like the floating slot here, has no layout to read: the shown sheet is measured)
             Assert.AreEqual(CardTestInput.TokenPx("--ts-line-width"), sheet.Root.resolvedStyle.borderTopWidth, 0.01f, "the sheet's top edge is the theme's --ts-line-width");
             Assert.AreEqual(CardTestInput.TokenPx("--ts-radius-l"), sheet.Root.resolvedStyle.borderTopLeftRadius, 0.01f, "its corners are the theme's --ts-radius-l");
             foreach (var root in new[] { sheet.Root, MiniProbe.Of(Card).Root, sheet.Overlay.Root, sheet.Floating.Root, sheet.Takeover.Root })

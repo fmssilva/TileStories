@@ -8,12 +8,9 @@ using UnityEngine;
 
 namespace TileStories.Tests
 {
-    // Tier-0 structural tests for the taxonomy table layout gaps (marker / badge /
-    // outline tables). These prove the two shared gap constants exist, that the
-    // three old per-table magic gaps are gone, and that both table renderers
-    // actually insert the between-groups spacer at every logical boundary in
-    // header and rows -- the regression that previously let the Color and Search
-    // Keywords columns collide with no spacer between them.
+    // Table layout gaps in the marker, badge and outline tables.
+    // The two shared gap constants exist, the old per-table magic gaps are gone, and both renderers
+    // put the between-groups spacer at every group boundary in header and rows (Color and Search Keywords once collided).
     [Category("PoiEditor")]
     public class POIEditorTableLayoutTests
     {
@@ -49,7 +46,6 @@ namespace TileStories.Tests
             return count;
         }
 
-        // The rhythm lives in two constants; both must be positive and tuned here.
         [Test]
         public void Gap_Constants_ExistAndPositive()
         {
@@ -61,9 +57,6 @@ namespace TileStories.Tests
                 "Within-group element spacing should be tighter than between-group spacing so columns still read as groups");
         }
 
-        // The header pad for the Symbol/Style column is just the within-group gap
-        // (no separate select button any more), so the info button sits DIRECTLY
-        // OVER the preview thumbnail column.
         [Test]
         public void SymbolColumnPad_DerivedFromWithinGroupGap()
         {
@@ -72,8 +65,6 @@ namespace TileStories.Tests
                 "Header pad must equal the within-group gap so the info button is directly over the preview column");
         }
 
-        // The three old per-table magic gaps must be gone from the compiled class,
-        // not just its source.
         [Test]
         public void Gap_Constants_OldScatteredGapsRemoved()
         {
@@ -95,12 +86,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The shared marker/badge renderer must insert the between-groups gap at 2 of
-        // its 4 boundaries in both the header row and the data rows (4 call sites) --
-        // the Symbol-to-Color boundary uses the larger TableGapBeforeColor and the
-        // pre-delete boundary uses the larger TableGapBeforeDelete (see the next tests),
-        // both because the standard gap read as visually too tight there (developer
-        // screenshot feedback, 2026-09-18).
         [Test]
         public void SharedSymbolTable_GapBetweenGroups_AllBoundaries()
         {
@@ -109,8 +94,6 @@ namespace TileStories.Tests
                 "Marker/badge renderer needs the between-groups gap at 2 of its 4 boundaries x (header + rows)");
         }
 
-        // The Symbol-to-Color boundary (header + row) uses the larger, dedicated
-        // TableGapBeforeColor gap instead of the standard between-groups gap.
         [Test]
         public void SharedSymbolTable_GapBeforeColor_LargerThanBetweenGroups()
         {
@@ -121,8 +104,6 @@ namespace TileStories.Tests
                 "The pre-color gap must be larger than the standard between-groups gap");
         }
 
-        // The delete button boundary (header + row) uses the larger, dedicated
-        // TableGapBeforeDelete gap instead of the standard between-groups gap.
         [Test]
         public void SharedSymbolTable_GapBeforeDelete_LargerThanBetweenGroups()
         {
@@ -133,9 +114,6 @@ namespace TileStories.Tests
                 "The pre-delete gap must be larger than the standard between-groups gap");
         }
 
-        // Same invariant for the outline table's own inline renderer, for the 3 boundaries that use
-        // the standard gap (key->style, keywords->trash, plus the right-edge clearance is separate).
-        // The Style->Color boundary is the shared table's own TableGapBeforeColor case, below.
         [Test]
         public void OutlineTable_GapBetweenGroups_AllBoundaries()
         {
@@ -144,9 +122,6 @@ namespace TileStories.Tests
                 "Outline renderer needs the between-groups gap at 3 of its boundaries x (header + rows)");
         }
 
-        // The Outline Style-to-Color boundary (header + row) reuses the shared table's larger,
-        // dedicated TableGapBeforeColor gap instead of the standard between-groups gap (developer
-        // feedback, 2026-09-22: the standard gap read as visually tight there).
         [Test]
         public void OutlineTable_GapBeforeColor_LargerThanBetweenGroups()
         {
@@ -157,19 +132,10 @@ namespace TileStories.Tests
                 "The pre-color gap must be larger than the standard between-groups gap");
         }
 
-        // The specific past bug: when "Per outline type" is off (Color column hidden),
-        // TableGapBeforeColor fired unconditionally before the (skipped) Color group and
-        // TableGapBetweenGroups fired again right after -- two gaps back to back with
-        // nothing drawn between them, in both the header and the row loop. The fix moved
-        // TableGapBeforeColor inside the same `if (showColorColumn)` block as the Color
-        // group itself, so it is only ever reserved once, alongside the group it precedes.
         [Test]
         public void OutlineTable_GapBeforeColor_OnlyReservedWhenColorColumnShown()
         {
             string src = ReadSource(@"Framework\PoiEditor\Editor\MarkerConfig\POIEditorToolWindow.MarkerDesign.cs");
-            // Whitespace-agnostic: the row-loop guard sits one indent level deeper than the header's,
-            // so this only requires "if (showColorColumn) { GUILayout.Space(TableGapBeforeColor);"
-            // with any amount of whitespace/newlines between the tokens, not an exact indent match.
             var guardedPattern = new Regex(@"if\s*\(showColorColumn\)\s*\{\s*GUILayout\.Space\(TableGapBeforeColor\);");
             int guardedCount = guardedPattern.Matches(src).Count;
             Assert.That(guardedCount, Is.GreaterThanOrEqualTo(2),
@@ -179,29 +145,23 @@ namespace TileStories.Tests
                 "Every TableGapBeforeColor call must be inside the showColorColumn guard -- none unconditional.");
         }
 
-        // The specific past bug: no spacer between the Color group and the Search
-        // Keywords group. Verify a between-groups spacer sits immediately before the
-        // Search Keywords title in both renderers' header blocks.
         [Test]
         public void BothRenderers_GapAfterColorGroup_Present()
         {
             string shared = ReadSource(@"Framework\PoiEditor\Editor\Kit\POIEditorToolWindow.SymbolTable.cs");
             string outline = ReadSource(@"Framework\PoiEditor\Editor\MarkerConfig\POIEditorToolWindow.MarkerDesign.cs");
 
-            int srcPos = shared.IndexOf("// Group 4: Search keywords", StringComparison.Ordinal);
+            int srcPos = shared.IndexOf("EditorGUILayout.LabelField(\"Search Keywords\"", StringComparison.Ordinal);
             Assert.That(srcPos, Is.GreaterThanOrEqualTo(0), "Marker/badge header must still show the Search Keywords title");
             Assert.That(shared.IndexOf("GUILayout.Space(TableGapBetweenGroups)", srcPos - 200, StringComparison.Ordinal), Is.GreaterThanOrEqualTo(0),
                 "A between-groups spacer must sit immediately before the Search Keywords title");
 
-            int outlineSrcPos = outline.IndexOf("// Group 4: Search keywords", StringComparison.Ordinal);
+            int outlineSrcPos = outline.IndexOf("EditorGUILayout.LabelField(\"Search Keywords\"", StringComparison.Ordinal);
             Assert.That(outlineSrcPos, Is.GreaterThanOrEqualTo(0), "Outline header must still show the Search Keywords title");
             Assert.That(outline.IndexOf("GUILayout.Space(TableGapBetweenGroups)", outlineSrcPos - 200, StringComparison.Ordinal), Is.GreaterThanOrEqualTo(0),
                 "A between-groups spacer must sit immediately before the Search Keywords title");
         }
 
-        // Within-group spacing must exist inside the Symbol group and the keywords
-        // edit/suggest pair in the marker renderer, and inside the Outline Style
-        // group in the outline renderer.
         [Test]
         public void BothRenderers_GapWithinGroup_Present()
         {
@@ -214,9 +174,6 @@ namespace TileStories.Tests
                 "Outline renderer needs within-group spacing for details and the style trio");
         }
 
-        // Color group widths must exist and stay consistent: the whole group is
-        // picker + hex (the pair is flush -- GUILayout's default inter-control
-        // spacing is already there), and the header label uses exactly that total.
         [Test]
         public void ColorGroup_WidthConstants_DerivedCorrectly()
         {
@@ -228,9 +185,6 @@ namespace TileStories.Tests
                 "ColorGroupWidth must be picker + hex so the header lines up with rows; the pair is flush by design");
         }
 
-        // The dead-cell regression: the color group must NOT contain the old flat
-        // draw-only swatch pattern (GetRect + DrawRect painted over the real picker)
-        // anywhere in the shared renderer that hosts DrawColorSwatchAndHex.
         [Test]
         public void ColorGroup_NoDeadFlatSwatchPattern()
         {
@@ -240,8 +194,6 @@ namespace TileStories.Tests
                 "Reserved-rect ColorField hack must be replaced by a real GUILayout ColorField");
         }
 
-        // The color group's first cell must be the REAL working color picker, forced
-        // wide through the named constant (not a magic pixel number).
         [Test]
         public void ColorGroup_RealPickerIsFirstCellAndWide()
         {
@@ -252,8 +204,6 @@ namespace TileStories.Tests
                 "The real picker must be forced wide via the ColorPickerWidth constant");
         }
 
-        // Both header blocks must size the Color title with the derived group width,
-        // never a stale magic 150f (60+90 without the within-group gap).
         [Test]
         public void ColorGroup_HeaderLabelsUseDerivedWidth()
         {
@@ -267,8 +217,6 @@ namespace TileStories.Tests
             Assert.IsFalse(shared.Contains("GUILayout.Width(150f)"), "Marker/badge table must not hold the stale 150f Color width");
         }
 
-        // Non-table row layout: the two row constants must exist and be sane so the
-        // whole window can be retuned from one place.
         [Test]
         public void SectionRow_ConstantsExistAndSane()
         {
@@ -278,8 +226,6 @@ namespace TileStories.Tests
                 "MaxRowWidth must be a sensible cap so rows stay readable but do not span the whole window");
         }
 
-        // Pure width rule: row usable width = max(MinRowWidth,
-        // min(remaining visible row width, MaxRowWidth)).
         [Test]
         public void EditorRowWidth_PureRule()
         {
@@ -297,18 +243,12 @@ namespace TileStories.Tests
                 "Zero visible panel must still meet MinRowWidth");
         }
 
-        // The INDENT is part of the width budget: the row's right edge is
-        // min(visible panel, MaxRowWidth) measured from x=0, so deepening the indent
-        // narrows the content instead of pushing the right edge further out. This is the
-        // invariant behind "change the indent and the right limit always stays aligned" --
-        // before it, indent + MaxRowWidth drifted the right edge rightwards by the indent,
-        // which is why the (extra-indented) Verified button overhung the coordinate fields.
         [Test]
         public void EditorRowWidthForIndent_RightEdgeStaysAlignedAcrossIndents()
         {
             float margin = ReflectGapConstant("AddButtonRowRightMargin");
             float cap = ReflectGapConstant("MaxRowWidth");
-            const float view = 900f; // wide panel -> the MaxRowWidth cap is the active limit
+            const float view = 900f;
 
             float wideEdgeAt0 = 0f + global::TileStories.Editor.POIEditorToolWindow.EditorRowWidthForIndent(view, margin, 0f);
             float wideEdgeAt1 = 15f + global::TileStories.Editor.POIEditorToolWindow.EditorRowWidthForIndent(view, margin, 15f);
@@ -321,7 +261,6 @@ namespace TileStories.Tests
             Assert.That(wideEdgeAt2, Is.EqualTo(wideEdgeAt0).Within(0.001f),
                 "Right edge must not move when the indent deepens (two levels)");
 
-            // On a NARROW panel the panel itself is the limit, and the edge still holds.
             const float narrow = 300f;
             float narrowEdgeAt0 = 0f + global::TileStories.Editor.POIEditorToolWindow.EditorRowWidthForIndent(narrow, margin, 0f);
             float narrowEdgeAt2 = 30f + global::TileStories.Editor.POIEditorToolWindow.EditorRowWidthForIndent(narrow, margin, 30f);
@@ -329,18 +268,12 @@ namespace TileStories.Tests
             Assert.That(narrowEdgeAt2, Is.EqualTo(narrowEdgeAt0).Within(0.001f),
                 "Right edge must stay pinned to the narrow panel across indents too");
 
-            // Content must actually shrink as the indent deepens (not just stay put).
             float wideContentAt0 = global::TileStories.Editor.POIEditorToolWindow.EditorRowWidthForIndent(view, margin, 0f);
             float wideContentAt2 = global::TileStories.Editor.POIEditorToolWindow.EditorRowWidthForIndent(view, margin, 30f);
             Assert.That(wideContentAt2, Is.LessThan(wideContentAt0),
                 "Deeper indent must narrow the content when the cap is active");
         }
 
-        // The +Add button under the taxonomy table delegates to the shared
-        // DrawAddButtonRow (transparent indent spacer + real button in one row).
-        // The rendered layout (side-by-side, width = max(Min, min(visible, Max)))
-        // is asserted by POIEditorAddButtonRowRenderTests against real
-        // GUILayoutUtility rects from a live window's OnGUI pass.
         [Test]
         public void AddButtonRow_MarkerTable_UsesDrawAddButtonRow()
         {
@@ -353,9 +286,6 @@ namespace TileStories.Tests
             Assert.IsFalse(src.Contains("GUI.Button(new Rect("),
                 "The old manual-Rect button path must be gone (it bypassed the GUILayout indent)");
 
-            // The shared row's indent spacer is a TRANSPARENT borderless button
-            // whose width is the runtime indent (so the +Add row aligns with
-            // the child rows without any visible fill).
             Assert.IsTrue(rowLayout.Contains("GUILayout.Button(GUIContent.none, spacerStyle"),
                 "The indent spacer must be a real button (real layout geometry)");
             Assert.IsTrue(rowLayout.Contains("spacerStyle.border = new RectOffset(0, 0, 0, 0)"),
@@ -369,13 +299,6 @@ namespace TileStories.Tests
         }
 
 
-        // The SharedRow system covers FIELD rows too, not just buttons: the four
-        // LodZoom field helpers and all direct labelled rows (Global toggles/popups/
-        // Effects sliders, SpecificMarker status toggles/sliders/dropdowns/keyword
-        // fields, Position rotation+XYZ) must open DrawEditorRow and cap the control
-        // with GUILayout.Width(row)-style + ExpandWidth(false). This is a full-source
-        // sweep guard: any regression to a plain full-width EditorGUILayout call here
-        // fails. Taxonomy table cells (fixed column widths) are intentionally exempt.
         [Test]
         public void FieldRows_UseSharedRow()
         {
@@ -385,8 +308,6 @@ namespace TileStories.Tests
             string specific = ReadSource(@"Framework\PoiEditor\Editor\Places\POIEditorToolWindow.SpecificMarker.cs");
             string position = ReadSource(@"Framework\PoiEditor\Editor\Places\POIEditorToolWindow.PositionTabs.cs");
 
-            // Every shared field drawer is itself one shared row: it opens DrawEditorRow, closes with
-            // EditorRowEnd, and leaves indentLevel to the row (DrawEditorRow already zeroes it).
             string[] drawers = { "DrawScalarField", "DrawIntField", "DrawToggleField", "DrawPopupField", "DrawReferencePopupField",
                 "DrawSliderField", "DrawIntSliderField", "DrawColorField" };
             var bodies = rows.Split(new[] { "internal static " }, System.StringSplitOptions.None);
@@ -399,13 +320,8 @@ namespace TileStories.Tests
             }
             Assert.IsTrue(rows.Contains("GUILayout.ExpandWidth(false)"), "drawer controls use ExpandWidth(false)");
 
-            // Global scene direct field rows (badge/marker/outline toggles + popups).
             AssertFieldRowsUseSharedRow(global, new string[] { "Enable badge", "Background shape", "Badge back shape", "Enable outline", "Outline Color" });
 
-            // Effects section: every parameter row goes through the shared field helpers (which open
-            // the shared row themselves); a raw EditorGUILayout field call here would bypass the
-            // indent, width cap and right margin. The only hand-built rows are the foldout header
-            // and the note, which open DrawEditorRow explicitly.
             string effects = ReadSource(@"Framework\PoiEditor\Editor\MarkerConfig\POIEditorToolWindow.Effects.cs");
             foreach (string label in new[] { "Amplitude", "Inner alpha", "Base alpha", "Tint Color", "Enable effects" })
                 Assert.IsTrue(effects.Contains("\"" + label + "\""), "Effects row must still be present: " + label);
@@ -414,17 +330,11 @@ namespace TileStories.Tests
             foreach (string raw in new[] { "EditorGUILayout.Slider(", "EditorGUILayout.FloatField(", "EditorGUILayout.TextField(" })
                 Assert.IsFalse(effects.Contains(raw), "Effects must not draw a raw " + raw + " outside the shared helpers");
             Assert.IsTrue(effects.Contains("DrawEditorRow(") && effects.Contains("EditorRowEnd()"), "Header and note rows open and close the shared row");
-            // Select, Filter & Search hand-built rows (the text, Vector3 and Try a Query rows): each control
-            // sits inside its own DrawEditorRow ... EditorRowEnd, every other row is a shared drawer
             AssertInsideSharedRow(search, "EditorGUILayout.TextField(label, value", "No-Results Message text row");
             AssertInsideSharedRow(search, "EditorGUILayout.Vector3Field(label, value", "Bounds Vector3 row");
             AssertInsideSharedRow(search, "EditorGUILayout.TextField(\"Try a Query\"", "Try a Query row");
             foreach (string raw in new[] { "EditorGUILayout.EnumPopup(", "EditorGUILayout.Popup(", "EditorGUILayout.Slider(", "EditorGUILayout.FloatField(" })
                 Assert.IsFalse(search.Contains(raw), "Select, Filter & Search must not draw a raw " + raw + " (use the shared drawers)");
-            // SpecificMarker per-POI rows: every labelled field goes through a shared drawer (which
-            // opens the shared row and carries the (i) help), the reference popups through
-            // DrawReferencePopupField so a stale key is never rewritten; only the custom symbol row
-            // (label + thumbnail + Sprite field) is hand-built on DrawEditorRow.
             AssertFieldRowsUseSharedRow(specific, new string[] { "Custom symbol" });
             foreach (string call in new[] { "DrawToggleField(\"Use Custom Symbol\"", "DrawToggleField(\"Has status\"",
                          "DrawToggleField(\"Status unknown\"", "DrawSliderField(\"Status %\"", "DrawReferencePopupField(\"Category\"",
@@ -433,13 +343,9 @@ namespace TileStories.Tests
                 Assert.IsTrue(specific.Contains(call), "per-POI row must use the shared drawer: " + call);
             foreach (string raw in new[] { "EditorGUILayout.Popup(", "EditorGUILayout.Toggle(", "EditorGUILayout.Slider(" })
                 Assert.IsFalse(specific.Contains(raw), "per-POI rows must not draw a raw " + raw);
-            // Position rotation slider + XYZ row.
             AssertFieldRowsUseSharedRow(position, new string[] { "Rotation", "X" });
         }
 
-        // A labelled FIELD row is a shared row if DrawEditorRow(out float ..Row) opens it,
-        // the control is capped with GUILayout.Width(..Row) + ExpandWidth(false), and
-        // EditorRowEnd closes it. Each asserted label must be present in the source.
         private static void AssertFieldRowsUseSharedRow(string src, string[] labels)
         {
             Assert.IsTrue(src.Contains("DrawEditorRow(out float ") && src.Contains("EditorRowEnd()"),
@@ -450,9 +356,6 @@ namespace TileStories.Tests
                 Assert.IsTrue(src.Contains(label), "Field label must still be present: " + label);
         }
 
-        // All standalone ADD rows must go through the shared DrawEditorRow (transparent
-        // indent spacer + width = max(MinRowWidth, min(visible panel, MaxRowWidth))).
-        // Covers Global Scene, LOD, Search & Filter, and Specific Marker +Add rows.
         [Test]
         public void AddButtonRows_UseSharedRowWhereConverted()
         {
@@ -470,19 +373,8 @@ namespace TileStories.Tests
             AssertInsideSharedRow(search, "\"+ Add synonym group\"", "Synonym group");
             AssertInsideSharedRow(search, "\"+ Add keyword field\"", "Keyword field");
             AssertSharedRow(specific, "+ Add first", "SpecificMarker first");
-            // "Verified" is intentionally NOT a shared row anymore: it moved from a
-            // standalone full-width row inside the Position foldout's content to a
-            // compact inline button on the foldout's own HEADER row (right-aligned next
-            // to the "Position" title, via DrawFramedFoldout's rightAlignTrailing), so it
-            // sizes to its own text instead of the shared row's capped width.
         }
 
-        // A button is a shared row: DrawEditorRow + GUILayout.Width(rowWidth) +
-        // ExpandWidth(false) + EditorRowEnd, and its label text is still present.
-        // The "+ Add POI before/after/near" separators are row-pairs; each is a
-        // shared row with two half-width buttons (sepHalf), still capped by the
-        // route through DrawEditorRow.
-        // Precise form: the control sits between a DrawEditorRow( and the EditorRowEnd() that closes it
         private static void AssertInsideSharedRow(string src, string control, string what)
         {
             int at = src.IndexOf(control, System.StringComparison.Ordinal);

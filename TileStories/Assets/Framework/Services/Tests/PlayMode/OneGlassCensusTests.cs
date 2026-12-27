@@ -116,6 +116,7 @@ namespace TileStories.Tests
                     : Signals.Any(s => classes.Contains(s)) ? "signal (not a surface)"
                     : tokens.Any(n => Tones.Any(x => n.StartsWith(x))) || classes.Contains("ts-surf--chosen") ? "solid (approved: state tone)"
                     : tokens.Any(n => n.StartsWith("--ts-mat-")) ? "solid (approved: Playful drawing)"
+                    : classes.Contains("ts-screen--paper") ? "solid (approved: paper ground)"
                     : tinted && c.a > 0.98f ? (ApprovedSolid.Any(s => classes.Contains(s)) ? "solid (approved)" : "solid")
                     : "other";
                 string key = owner + "|" + classes + "|" + ColorUtility.ToHtmlStringRGBA(c);

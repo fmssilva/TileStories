@@ -61,11 +61,11 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        private void PoseCamera(float yawDeg, float rollDeg)
+        private void PoseCamera(float yawDeg, float rollDeg, float z = -2f)
         {
             var forward = Quaternion.Euler(0f, yawDeg, 0f) * Vector3.forward;
             var up = Quaternion.AngleAxis(rollDeg, forward) * Vector3.up;
-            _cam.transform.SetPositionAndRotation(new Vector3(0f, 0f, -2f), Quaternion.LookRotation(forward, up));
+            _cam.transform.SetPositionAndRotation(new Vector3(0f, 0f, z), Quaternion.LookRotation(forward, up));
         }
 
         private WallSession SpawnWall()
@@ -156,7 +156,7 @@ namespace TileStories.Tests
             var poi = _config.pois[0];
             poi.editor_rotation_x_deg = 0f; poi.editor_rotation_deg = 0f; poi.editor_rotation_z_deg = 0f;
             _config.orientation_settings.facing_mode = "wall_fixed";
-            PoseCamera(40f, 0f);
+            PoseCamera(40f, 0f, -8f);
             var ws = SpawnWall();
             var marker = ws.SpawnedMarkers.First(m => m.name == poi.id);
             yield return new WaitForSeconds(Settle);
@@ -184,7 +184,7 @@ namespace TileStories.Tests
             var poi = _config.pois[0];
             poi.editor_rotation_x_deg = 0f; poi.editor_rotation_deg = 0f; poi.editor_rotation_z_deg = 0f;
             _config.orientation_settings.facing_mode = "wall_fixed";
-            PoseCamera(0f, 0f);
+            PoseCamera(0f, 0f, -8f);
             var ws = SpawnWall();
             var marker = ws.SpawnedMarkers.First(m => m.name == poi.id);
             yield return new WaitForSeconds(Settle);
@@ -220,7 +220,7 @@ namespace TileStories.Tests
             var poiA = _config.pois.First(p => p.hierarchy_level_key == levelA.key);
             var poiB = _config.pois.First(p => p.hierarchy_level_key != levelA.key);
             foreach (var p in new[] { poiA, poiB }) { p.editor_rotation_x_deg = 0f; p.editor_rotation_deg = 0f; p.editor_rotation_z_deg = 0f; }
-            PoseCamera(40f, 0f);
+            PoseCamera(40f, 0f, -8f);
             var ws = SpawnWall();
             var a = ws.SpawnedMarkers.First(m => m.name == poiA.id);
             var b = ws.SpawnedMarkers.First(m => m.name == poiB.id);

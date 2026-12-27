@@ -1,10 +1,10 @@
 # Context: U-HEALTH (generated: `python tools/ctx.py --round U-HEALTH`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes": "f96c0004d572", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components": "2af7f9149993", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light": "4678868ba78d", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Effects/Comet": "2ef6f9222b07", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Screens": "445c7012715d", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Theme": "2acb6f9c3494", "card:ed:1.2.5": "bac33bae752d", "card:kit parts": "ce75962dd447", "pack": "5b1ad31d3d95", "proj_guides/domains/app-tab/_app-tab.md#10": "c09b65e2073e"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes": "f96c0004d572", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components": "2af7f9149993", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/Light": "4678868ba78d", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Effects/Comet": "2ef6f9222b07", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Screens": "445c7012715d", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Theme": "2acb6f9c3494", "card:ed:1.2.5": "bac33bae752d", "card:kit parts": "ce75962dd447", "pack": "0d676510e7c0", "proj_guides/domains/app-tab/_app-tab.md#10": "c09b65e2073e"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/app-tab/_app-tab.md S10.
 - Owners named: 10; names that resolve to nothing: 0.
-- Bytes per card: L0 4599, rules 1771, L1 TestKit 1813, L1 AppShell 3503, L1 Media 4402, L1 Card 4759, L1 Wall 6494, L1 WallTime 2248, L1 PoiEditor 3748, L1 Guide 4106, L1 Find 1757, code:Framework/Services/Runtime/Ui/Components/Surfaces/Light 668, code:Framework/Services/Runtime/Ui/Effects/Comet 373, code:Framework/Services/Runtime/Ui/Screens 806, code:Framework/Services/Runtime/Ui/Components 2661, code:Framework/Services/Runtime/Ui/Theme 1119, code:Framework/Services/Runtime/Resources/TileStories/Themes 195, kit parts 1750, ed:1.2.5 8071, kit parts in Paths 2630, test fixtures 2411
+- Bytes per card: L0 4599, rules 1771, L1 TestKit 1822, L1 AppShell 3503, L1 Media 4402, L1 Card 4759, L1 Wall 6494, L1 WallTime 2248, L1 PoiEditor 3748, L1 Guide 4106, L1 Find 1757, code:Framework/Services/Runtime/Ui/Components/Surfaces/Light 668, code:Framework/Services/Runtime/Ui/Effects/Comet 373, code:Framework/Services/Runtime/Ui/Screens 806, code:Framework/Services/Runtime/Ui/Components 2661, code:Framework/Services/Runtime/Ui/Theme 1119, code:Framework/Services/Runtime/Resources/TileStories/Themes 195, kit parts 1750, ed:1.2.5 8071, kit parts in Paths 2630, test fixtures 2411
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -19,12 +19,12 @@
 - Geo (4; Geo L6) the city and its map layers (M9); since M4 the wall's georeference record (geo.json) and its site handed...
 - Guide (87; Guide L9) the guide (_6.10_Guide_Kit; born in M1 with one tour step): the tour, its voice packs; later the dock, the...
 - Media (177; Media L7) the media of a place and of the wall: the record (picture, video, audio, 3D, 360, animation), the place's...
-- PoiEditor (254; Editor) the POI Editor: the Editor assembly's home
+- PoiEditor (253; Editor) the POI Editor: the Editor assembly's home
 - Routes (0; no asm) routes, My list and suggestions (M10): today only its interface words
-- Services (624; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
+- Services (625; Services L1) the shared ground every domain reads (words, media, audio, saves, metrics, speech, paths, the theme)...
 - SharedPlay (0; no asm) several phones (M8): today only its interface words
 - Stories (0; no asm) stories, moments and the wall's scenes (M6): today only its interface words
-- TestKit (85; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
+- TestKit (89; Editor.Tests) the test assemblies' homes: shared fixtures and the architecture guards
 - Wall (396; Wall L4) the painted wall in AR: config, session, tracking, markers, selection
 - WallTime (79; WallTime L5) the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState, the time control, the...
 - Apps/: LivingRoom the only wall with real content; the dev... . Panorama the printed Panorama dev wall (PW1, _6.5_Panorama_Dev_Wall/printed_dev_wall/HANDOFF.md): three...
@@ -76,9 +76,9 @@
 the test assemblies' homes: shared fixtures and the architecture guards
 
 ## code folders (.cs files; line = what it holds, what does not go there; ids `code:TestKit/<folder>`)
-- EditMode/ (65) assembly TileStories.Editor.Tests: the shared EditMode fixtures and the source-scanning guards
+- EditMode/ (66) assembly TileStories.Editor.Tests: the shared EditMode fixtures and the source-scanning guards
 - EditMode/Guards/ (36) the architecture and kit-use guards over the whole project (domain shape, composition root, kit use, skins) and their allowances. Not a domain's own tests (its Tests/ folder)
-- PlayMode/ (20) assembly TileStories.Tests.Runtime: the shared PlayMode fixtures (TestPaths, TestEvidence, FixedFrameForTheRun, ReferenceCard)
+- PlayMode/ (23) assembly TileStories.Tests.Runtime: the shared PlayMode fixtures (TestPaths, TestEvidence, FixedFrameForTheRun, ReferenceCard)
 
 ## editor nodes it owns (`ed:<number>`)
 
@@ -89,7 +89,7 @@ the test assemblies' homes: shared fixtures and the architecture guards
 - none owned
 
 ## kit parts its code uses (`kit:<Part>`)
-- EdgeIndicatorView, FullBalloonView, PageView, PathLineView, PathListView, ScrollPaper, SubRowArc, SubRowView, TsAnimatedIcon, TsAvatarButton, TsBackdrop, TsBadge, TsBubble, TsButton, TsChevron, TsChip, TsChoice, TsComet, TsCommandRows, TsDemoArc, TsDemoHand, TsDivider, TsDots, TsFade, TsField, TsFilterPanel, TsGlassSource, TsGlint, TsHalo, TsIcon, TsIconButton, TsIcons, TsIllustration, TsItemPage, TsLight, TsListRow, TsLiveGround, TsMaskedImage, TsMaterial, TsMediaFrame, TsMini, TsMiniPlan, TsNavBar, TsNotice, TsOpenRow, TsPanel, TsPanelBar, TsPeriodKey, TsPlaceFloat, TsPressable, TsProgress, TsReadAlong, TsRoughFrame, TsScreen, TsSegmented, TsSheet, TsShowFrame, TsSlider, TsStatusDot, TsSurface, TsSwitch, TsTap, TsText, TsTiles, TsTimeline, TsTopBar, TsTransport, TsVoiceRecorder, TsVoiceWave, TsVolume
+- EdgeIndicatorView, FullBalloonView, PageView, PathLineView, PathListView, ScrollPaper, SubRowArc, SubRowView, TsAnimatedIcon, TsAvatarButton, TsBackdrop, TsBadge, TsBubble, TsButton, TsChevron, TsChip, TsChoice, TsComet, TsCommandRows, TsDemoArc, TsDemoHand, TsDivider, TsDots, TsFade, TsField, TsFilterPanel, TsGlassSource, TsGlint, TsHalo, TsIcon, TsIconButton, TsIcons, TsIllustration, TsItemPage, TsLight, TsListRow, TsLiveGround, TsMaskedImage, TsMaterial, TsMediaFrame, TsMini, TsMiniPlan, TsNavBar, TsNotice, TsOpenRow, TsPanel, TsPanelBar, TsPeriodKey, TsPlaceFloat, TsPressable, TsProgress, TsReadAlong, TsRoughFrame, TsScreen, TsSegmented, TsSheet, TsShowFrame, TsSlider, TsStars, TsStatusDot, TsSurface, TsSwitch, TsTap, TsText, TsTiles, TsTimeline, TsTopBar, TsTransport, TsVoiceRecorder, TsVoiceWave, TsVolume
 
 # L1 AppShell (`Framework/AppShell`; asm AppShell L15 -> Feedback, Card, Guide, Find, Media, Geo, WallTime, Wall, Data, Services.Ui, Services, LookKit, Lofelt.NiceVibrations)
 
@@ -326,9 +326,9 @@ the wall's time (`_6.6_M1_WallTime_Kit`): the axes and stops, the one TimeState,
 the POI Editor: the Editor assembly's home
 
 ## code folders (.cs files; line = what it holds, what does not go there; ids `code:PoiEditor/<folder>`)
-- Editor/ (157) assembly TileStories.Editor (never ships): the POI Editor window, one partial class across many files, and EditorPaths
+- Editor/ (156) assembly TileStories.Editor (never ships): the POI Editor window, one partial class across many files, and EditorPaths
 - Editor/AssetPaths/ (2) the window's asset path helpers
-- Editor/ConfigData/ (4) the window's config load, save and history
+- Editor/ConfigData/ (3) the window's config load, save and history
 - Editor/DetailCard/ (22) the Detail Card tab: card settings, blocks, words, glossary
 - Editor/Documents/ (12) the wall's data files on disk [sub: Bake, Migrations, Validation]
 - Editor/Kit/ (18) reusable pieces every section draws through: rows, tables, layout, keyword lists [sub: Icons]
@@ -621,19 +621,19 @@ unity: ComponentPicks (theme picks --ts-cmp-*, valores.md) worn by TsSurface.Wea
 
 # L2 design: kit parts the Paths files use (92, most used first; reuse them, never copy)
 
-- TsIcons, TsIconButton, TsText, TsDivider, TsTopBar, TsIcon, TsButton, TsNavBar, EdgeIndicatorView, TsChevron, TsChip, TsSheet, TsItemPage, TsNotice, TsPanel, TsTimeline, TsVolume, TsHalo, TsProgress, TsReadAlong, TsPanelBar, SubRowView, TsShowFrame, TsListRow (+68 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsIcons, TsText, TsIconButton, TsDivider, TsTopBar, TsNavBar, TsButton, TsIcon, TsChevron, EdgeIndicatorView, TsChip, TsPanelBar, TsPanel, TsNotice, TsSheet, TsItemPage, TsListRow, TsVolume, TsTimeline, TsHalo, TsProgress, TsSegmented, SubRowView, TsReadAlong (+68 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
 - The kit's icons by function: drawing, family, state pair, frames, mood.
 - options: -
 - demo pages: Icons, ItemPage, Level4, Pages, Sheet
-- TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
-- The Icon button: the kit's disc in a 48 pt target.
-- options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
-- demo pages: Icons, ItemPage, Level4, Levels, Marks
 - TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
 - A line of words in one type role, on its size token.
 - options: Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ...
 - demo pages: Celebrations, Effects, Helpers, Icons, ItemPage
+- TsIconButton: file ``Ui/Components/Buttons/TsIconButton.cs`` . block .ts-ibtn
+- The Icon button: the kit's disc in a 48 pt target.
+- options: Icon; Kind; Size; Context; OverMedia; Label; Named; Kinds: glass, solid, main, plain; Sizes: s, m, l; Contexts: chrome, field, head; Faces: balloon
+- demo pages: Icons, ItemPage, Level4, Levels, Marks
 - TsDivider: file ``Ui/Components/Lists/TsDivider.cs`` . block .ts-divider
 - The Divider: the kit's one separator, five levels from plain to artistic.
 - options: Form; Down; Fine; FormNames: Base line, Light line, Line with symbol, Tile line, Important line
@@ -642,18 +642,18 @@ unity: ComponentPicks (theme picks --ts-cmp-*, valores.md) worn by TsSurface.Wea
 - The Top bar (AT-65/136/204/214): every page head's one skeleton.
 - options: -
 - demo pages: Level4, Pages, Templates, V12Page
-- TsIcon: file ``Ui/Components/Icons/TsIcon.cs`` . block -
-- One UI line icon, drawn with Painter2D at the look's icon stroke.
-- options: Function; Bold; Filled
-- demo pages: Icons, Level4, MediaControls, Pages, Sheet
-- TsButton: file ``Ui/Components/Buttons/TsButton.cs`` . block .ts-btn
-- The Button: main, tonal, glass, outline, text, soft, positive or CTA.
-- options: Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m
-- demo pages: Icons, Levels, Pages, Templates, V11Page
 - TsNavBar: file ``Ui/Components/Nav/TsNavBar.cs`` . block .ts-navbar
 - The Navigation bar: one painted bar of items, one chosen.
 - options: -
 - demo pages: Level4, Pages, Templates, V11Page, V12Page
+- TsButton: file ``Ui/Components/Buttons/TsButton.cs`` . block .ts-btn
+- The Button: main, tonal, glass, outline, text, soft, positive or CTA.
+- options: Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m
+- demo pages: Icons, Levels, Pages, Templates, V11Page
+- TsIcon: file ``Ui/Components/Icons/TsIcon.cs`` . block -
+- One UI line icon, drawn with Painter2D at the look's icon stroke.
+- options: Function; Bold; Filled
+- demo pages: Icons, Level4, MediaControls, Pages, Sheet
 
 # L2 test fixtures of TestKit, AppShell, Media, Card, Wall, WallTime, PoiEditor, Guide, Find: print harnesses and helpers (reuse them, never copy)
 
@@ -667,4 +667,4 @@ unity: ComponentPicks (theme picks --ts-cmp-*, valores.md) worn by TsSurface.Wea
 - LabAppShellFixture.cs (AppShell/Tests/EditMode) -- GENERATED by _compile_check/export_lab_appshell.js from the committed Lab (2026-12-03): do not edit; members: readonly
 - LabComposeExpected.cs (Wall/Tests/EditMode) -- GENERATED by _compile_check/export_lab_compose.js from the committed Lab at b6799de: src/world/on-tap-compose.js (sha1 6bc017786646), src/world/on-tap.js; members: Parts, Bunches, Scrims, Arcs
 
-- Total 61660 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 37889, nothing cut; biggest cards: ed:1.2.5 8071, L1 Wall 6494, L1 Card 4759
+- Total 61669 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 37898, nothing cut; biggest cards: ed:1.2.5 8071, L1 Wall 6494, L1 Card 4759

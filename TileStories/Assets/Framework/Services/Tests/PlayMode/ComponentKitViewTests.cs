@@ -273,7 +273,7 @@ namespace TileStories.Tests
         private static IEnumerable<(string what, VisualElement owner, HandShapeKind shape, string face)> DrawnParts(Look l) => new[]
         {
             ("solid panel", (VisualElement)l.Solid, HandShapeKind.Box, "--ts-surf-raised-n1-face"),
-            ("glass panel", l.Glass, HandShapeKind.Box, "--ts-surf-raised-n1-face"),
+            ("glass panel", l.Glass, HandShapeKind.Box, ""),
             ("Ink plate", l.Ink, HandShapeKind.Box, ""),
             ("sheet", Part(l.Sheet, "ts-sheet"), HandShapeKind.Box, ""),
             ("choice", l.Choice.Q(className: "ts-choice__opt"), HandShapeKind.Box, ""),
@@ -302,6 +302,7 @@ namespace TileStories.Tests
                     Assert.Greater(spec.W, 0d, $"{l}: the {what}'s frame has its part's width");
                     AssertColour(face == "" ? new Color(0, 0, 0, 0) : Token(l, face), spec.Face, $"{l}: the {what}'s face ({(face == "" ? "clear" : face)})");
                 }
+                if (l.Style != "premium") AssertColour(Token(l, "--ts-surf-raised-n1-face"), l.Glass.resolvedStyle.backgroundColor, $"{l}: the glass panel's face is its own background (U-KIT-DOCKHEAD)");
             }
         }
 
@@ -469,7 +470,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator Icon_APlainOne_DrawsAtItsLooksStroke_PlayfulDarkThinner()
+        public IEnumerator Icon_APlainOne_DrawsAtItsLooksStroke()
         {
             var icons = new List<(Look l, TsIcon i)>();
             foreach (var l in _looks)
@@ -480,8 +481,8 @@ namespace TileStories.Tests
             }
             for (int f = 0; f < 4; f++) yield return null;
             foreach (var (l, i) in icons)
-                Assert.AreEqual(Px(l, TsIcon.StrokeToken) * (l.Style == "playful" ? 0.6f : 1f), i.Stroke, 0.01f, $"{l}: the look's icon stroke (Playful light too since G-A: the V11 mock's outline glyphs)");
-            Assert.AreEqual(1.8f, icons.First(p => p.l.Style == "playful" && p.l.Mode == "dark").i.Stroke, 0.01f, "AT-212: Playful dark's glyphs one lighter step, at 1.8");
+                Assert.AreEqual(Px(l, TsIcon.StrokeToken), i.Stroke, 0.01f, $"{l}: the look's icon stroke (U-ICONS-1/2: Premium 1.5, Playful 2, valores.md)");
+            Assert.AreEqual(2f, icons.First(p => p.l.Style == "playful" && p.l.Mode == "dark").i.Stroke, 0.01f, "U-ICONS-1: Playful 2 in both modes");
         }
 
         [UnityTest]

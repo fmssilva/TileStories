@@ -235,6 +235,31 @@ namespace TileStories.Editor
             "--ts-media-part-4", "--ts-media-part-5", "--ts-media-part-6", "--ts-media-part-fade",
         };
 
+        public static readonly string[] WorldHelperTokens =
+        {
+            "--ts-cmp-arrow-cm", "--ts-cmp-arrow-echo", "--ts-cmp-arrow-face-shine", "--ts-cmp-arrow-glass", "--ts-cmp-arrow-lean", "--ts-cmp-arrow-shadow",
+            "--ts-cmp-arrow-shadow-drop", "--ts-cmp-celebrate-halo", "--ts-cmp-celebrate-halo-a", "--ts-cmp-celebrate-medal", "--ts-cmp-celebrate-rays",
+            "--ts-cmp-celebrate-run", "--ts-cmp-celebrate-spark", "--ts-cmp-celebrate-spark-goal", "--ts-cmp-comet-puff-dot", "--ts-cmp-comet-puff-dust-alpha",
+            "--ts-cmp-comet-puff-gap", "--ts-cmp-comet-puff-line", "--ts-cmp-comet-puff-line-alpha", "--ts-cmp-comet-puff-spread", "--ts-cmp-comet-puff-stroke",
+            "--ts-cmp-edge-chevron-bar-room", "--ts-cmp-edge-chevron-rest", "--ts-cmp-edge-glow-light", "--ts-cmp-edge-glow-peak", "--ts-cmp-edge-glow-toward",
+            "--ts-cmp-edge-rim-reach", "--ts-cmp-edge-rim-spread", "--ts-cmp-edge-rim-width", "--ts-cmp-edge-squeeze-min", "--ts-cmp-full-ground-blur",
+            "--ts-cmp-gizmo-alpha", "--ts-cmp-gizmo-back-alpha", "--ts-cmp-gizmo-len", "--ts-cmp-gizmo-min-seen", "--ts-cmp-gizmo-snap", "--ts-cmp-gizmo-tube",
+            "--ts-cmp-helper-beacon", "--ts-cmp-helper-chevron", "--ts-cmp-helper-gap", "--ts-cmp-helper-glow-low", "--ts-cmp-helper-light", "--ts-cmp-helper-outline",
+            "--ts-cmp-helper-pop", "--ts-cmp-helper-rest", "--ts-cmp-helper-rim", "--ts-cmp-helper-ripple", "--ts-cmp-helper-ripples", "--ts-cmp-helper-run-length",
+            "--ts-cmp-helper-shine", "--ts-cmp-helper-still", "--ts-cmp-helper-stroke", "--ts-cmp-helper-toward-low", "--ts-cmp-item-block-min-cm",
+            "--ts-cmp-item-magnet-cm", "--ts-cmp-item-panel-hide-cm", "--ts-cmp-mini-plan-wall-size", "--ts-cmp-model-ring-line", "--ts-cmp-model-ring-shade",
+            "--ts-cmp-model-ring-share", "--ts-cmp-model-ring-squash", "--ts-cmp-panel-edge-keep", "--ts-cmp-piece-frame-halo", "--ts-cmp-piece-frame-rim",
+            "--ts-cmp-piece-frame-rim-gold", "--ts-cmp-piece-frame-run-alpha", "--ts-cmp-piece-frame-run-alpha-chosen", "--ts-cmp-piece-frame-under",
+            "--ts-cmp-piece-ghost", "--ts-cmp-piece-shadow-grow", "--ts-cmp-see-through", "--ts-cmp-show-frame-breath-low", "--ts-cmp-show-frame-fly-from",
+            "--ts-cmp-show-frame-glow", "--ts-cmp-show-frame-glow-width", "--ts-cmp-show-frame-run", "--ts-cmp-show-frame-wall-breath-low",
+            "--ts-cmp-show-frame-wall-glow-width", "--ts-cmp-show-frame-wall-stroke", "--ts-cmp-show-frame-wall-under", "--ts-cmp-standing-alpha",
+            "--ts-cmp-standing-check-rise", "--ts-cmp-standing-size", "--ts-cmp-standing-size-l", "--ts-cmp-standing-size-s", "--ts-duration-helper-step",
+            "--ts-duration-model-lap", "--ts-duration-piece-frame-lap", "--ts-duration-piece-frame-lap-chosen", "--ts-duration-show-frame-breath",
+            "--ts-duration-show-frame-fly", "--ts-duration-show-frame-run", "--ts-duration-trail-fade", "--ts-size-caption-world",
+        };
+
+        private static readonly (string token, string reason) IconStroke = ("--ts-icon-stroke", "U-ICONS-2: Premium 1.5, Playful 2 (valores.md)");
+
         private static readonly string[] V11Shared = { "--ts-live-ground", "--ts-live-glow-blur", "--ts-hand-nested" };
         private static readonly string[] GAShared = { "--ts-chip-height", "--ts-chip-pad-x", "--ts-size-chip", "--ts-size-lead", "--ts-size-button", "--ts-size-field",
             "--ts-light-star", "--ts-live-star", "--ts-halo-spark-width", "--ts-halo-spark-edge-alpha", "--ts-avatar-m", "--ts-button-pad", "--ts-link-line", "--ts-dot-ok", "--ts-dot-ring",
@@ -245,7 +270,7 @@ namespace TileStories.Editor
             "--ts-size-title", "--ts-size-heading", "--ts-navbar-label",
             "--ts-tag", "--ts-wall-label", "--ts-bar", "--ts-world-edge", "--ts-balloon-string",
             "--ts-line-frame-dash", "--ts-line-frame-gap", "--ts-line-ribbon-alpha", "--ts-line-halo-edge", "--ts-line-halo-edge-ink", "--ts-line-ribbon-bend", "--ts-cmp-placing-rest-share", "--ts-cmp-place-float-body-cap", "--ts-cmp-place-float-body-h", "--ts-cmp-place-float-body-pad-foot", "--ts-cmp-place-float-body-pad-top", "--ts-cmp-place-float-body-pad-x", "--ts-cmp-place-float-bunch-w", "--ts-cmp-place-float-centre-x", "--ts-cmp-place-float-centre-y", "--ts-cmp-place-float-closed-h", "--ts-cmp-place-float-closed-w", "--ts-cmp-place-float-eyebrow-lines", "--ts-cmp-place-float-eyebrow-share", "--ts-cmp-place-float-height", "--ts-cmp-place-float-key-pad-x", "--ts-cmp-place-float-key-pad-y", "--ts-cmp-place-float-kinds-in", "--ts-cmp-place-float-knot", "--ts-cmp-place-float-knot-edge", "--ts-cmp-place-float-pad-foot", "--ts-cmp-place-float-pad-x", "--ts-cmp-place-float-picture-top", "--ts-cmp-place-float-portrait", "--ts-cmp-place-float-row-foot", "--ts-cmp-place-float-row-side", "--ts-cmp-place-float-row-top", "--ts-cmp-place-float-scroll-left", "--ts-cmp-place-float-scroll-over", "--ts-cmp-place-float-scroll-w", "--ts-cmp-place-float-sub-gap", "--ts-cmp-place-float-sub-in", "--ts-cmp-place-float-tie-foot", "--ts-duration-piece-fly", "--ts-duration-piece-settle", "--ts-duration-bar-hold", "--ts-duration-bar-fold", "--ts-duration-piece-fly-item", "--ts-duration-piece-print", "--ts-cmp-print-tilt", "--ts-cmp-commands-world-max" }
-            .Concat(KitTokens).Concat(K9bTokens).Concat(A5Tokens).Concat(V11Shared).Concat(GAShared).ToHashSet();
+            .Concat(KitTokens).Concat(K9bTokens).Concat(A5Tokens).Concat(WorldHelperTokens).Concat(V11Shared).Concat(GAShared).Append(IconStroke.token).ToHashSet();
 
         public static readonly IReadOnlyDictionary<string, (string font, string reason)> UnityDisplayFaces = new Dictionary<string, (string, string)>
         {
@@ -363,6 +388,11 @@ namespace TileStories.Editor
         private static readonly string[] BarSizes = { "--ts-commands-cta", "--ts-commands-disc", "--ts-commands-play", "--ts-commands-row2", "--ts-commands-well",
             "--ts-navbar-guide", "--ts-topbar-fade-tail", "--ts-navbar-chosen", "--ts-navbar-height", "--ts-navbar-hi-rise", "--ts-navbar-hi-size" };
         private const string InkFloor = "U-CL KIT-FIX / U-CL-PROP-MEDIA: the dark looks' second ink lifted to the 5:1 text floor on the deep base, Unity ahead of the Lab";
+        private const string DividerNote = "U-KIT-SEP-1: the Divider's light, symbol, tiles and flourish tokens, from valores.md";
+        private static readonly string[] IconColours = IconColourRule.TintFamilies.Select(f => IconColourRule.FamilyPrefix + f + IconColourRule.TintSuffix)
+            .Concat(new[] { "warn", "offline", "error" }.Select(m => IconColourRule.MoodPrefix + m))
+            .Concat(new[] { IconColourRule.ChosenTint, IconColourRule.CtaTint, IconColourRule.Offset }).ToArray();
+        private const string IconColoursNote = "U-ICONS-PLAYFUL-B: the icons' family tints, moods, chosen/CTA tints and fill offset, Unity ahead of the Lab";
         private const string BarSizesNote = "U-CL KIT-U4A / KIT-FIX: the bars' sizes per look, Unity ahead of the Lab";
         public static readonly (string place, string[] tokens, string reason)[] UnityAheadAt =
         {
@@ -400,6 +430,10 @@ namespace TileStories.Editor
             ("style:balloons/mode:light", SurfaceRule.Tokens, SurfaceTokenImport.Note), ("style:balloons/mode:dark", SurfaceRule.Tokens, SurfaceTokenImport.Note),
             ("style:glass/mode:light", LineRule.Tokens, SurfaceTokenImport.LineNote), ("style:glass/mode:dark", LineRule.Tokens, SurfaceTokenImport.LineNote),
             ("style:balloons/mode:light", LineRule.Tokens, SurfaceTokenImport.LineNote), ("style:balloons/mode:dark", LineRule.Tokens, SurfaceTokenImport.LineNote),
+            ("style:glass/mode:light", TsDivider.Tokens, DividerNote), ("style:glass/mode:dark", TsDivider.Tokens, DividerNote),
+            ("style:balloons/mode:light", TsDivider.Tokens, DividerNote), ("style:balloons/mode:dark", TsDivider.Tokens, DividerNote),
+            ("style:glass/mode:light", IconColours, IconColoursNote), ("style:glass/mode:dark", IconColours, IconColoursNote),
+            ("style:balloons/mode:light", IconColours, IconColoursNote), ("style:balloons/mode:dark", IconColours, IconColoursNote),
             ("style:glass/mode:light", ButtonStateRule.Tokens, SurfaceTokenImport.ElementNote), ("style:glass/mode:dark", ButtonStateRule.Tokens, SurfaceTokenImport.ElementNote),
             ("style:balloons/mode:light", ButtonStateRule.Tokens, SurfaceTokenImport.ElementNote), ("style:balloons/mode:dark", ButtonStateRule.Tokens, SurfaceTokenImport.ElementNote),
             ("knob:accent/marigold/mode:dark", new[] { "--ts-on-accent" }, "AT-253/255 (U-CL V12): Playful dark's ink on the sky accent = the V12d mock's navy"),

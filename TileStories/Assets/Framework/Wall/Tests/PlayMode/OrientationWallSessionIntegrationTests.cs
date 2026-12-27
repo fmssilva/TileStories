@@ -121,6 +121,7 @@ namespace TileStories.Tests
             poi.editor_rotation_x_deg = 12f;
             poi.editor_rotation_deg = 34f;
             poi.editor_rotation_z_deg = 56f;
+            _camGO.transform.position = new Vector3(0f, 0f, -8f);
 
             var ws = BuildAndSpawn(_config);
             yield return null;

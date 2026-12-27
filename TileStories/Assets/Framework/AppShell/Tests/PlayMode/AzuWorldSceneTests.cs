@@ -200,6 +200,7 @@ namespace TileStories.Tests
                         .Append('\t').Append(Guide.Frame?.OnBand).Append('\t').Append(Guide.Guide?.Stage).Append('\n');
                     yield return null;
                 }
+                yield return null;
                 if (Azu.Trail.Path.Count > 0) left++;
                 _node.Clear();
                 yield return Until(() => !Azu.Out, "back home " + i);

@@ -1,8 +1,6 @@
-// Azu on the card (U-DC20; DC-157, DC-172, DC-193..195, LY2-06) on the real LivingRoom scene: the guide shows a detail of the story's
-// picture; Playful, Azu walks out of his button and sits on the picture's edge (or stands at the screen edge without a sit_on pose);
-// a real long press picks him up (the card does not scroll), a drop by his button sends him home, elsewhere he stays; a drag without
-// the long press scrolls the card; Premium: he stays and the button's face looks toward the thing. The prints test is the round's visual
-// walk (TestEvidence/U-DC20/udc20_<what>_<look>.png).
+// Azu on the card on the real LivingRoom scene (U-DC20; DC-157, DC-172, DC-193..195, LY2-06).
+// Playful: he walks out and sits on the picture's edge; a long press picks him up, a drop by his button sends him home.
+// Premium: he stays and the button's face looks toward the thing; the prints test is the visual walk (TestEvidence/U-DC20).
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -88,7 +86,6 @@ namespace TileStories.Tests
             return style + "_" + mode;
         }
 
-        // The mascot has a sit_on pose (its idle still stands in: the data's picture pick, DC-198) or none (the explorer today)
         private void SitOn(bool has)
         {
             Session.Config.guide.mascot = new MascotSettings();
@@ -100,7 +97,6 @@ namespace TileStories.Tests
             });
         }
 
-        // The painting's card at Full from its top; the story's picture gets a named detail, the tower
         private IEnumerator Open()
         {
             for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
@@ -135,7 +131,6 @@ namespace TileStories.Tests
             return "poi:" + Painting + "/b:" + Story + "/m:0/d:tower";
         }
 
-        // The guide shows the tower; the corners stand on it
         private IEnumerator ShowTheTower()
         {
             string target = TowerPath();
@@ -174,7 +169,7 @@ namespace TileStories.Tests
             yield return ShowTheTower();
             yield return OutAndLanded();
             Assert.AreEqual(MascotPlace.Out, Main.Presence.Place, "MascotPresence: out on the card");
-            Assert.AreEqual(AzuSpotKind.Sit, Azu.Spot.Kind, "sitting on the picture's edge");
+            Assert.AreEqual(AzuSpotKind.Sit, Azu.Spot.Kind, "sitting on the picture's edge: picture " + Card.ShowMark.On.worldBound + ", head foot " + (Card.Sheet.Root.worldBound.yMin + Card.Sheet.HeadFoot()));
             var picture = Card.ShowMark.On.worldBound;
             float feet = Azu.Box.yMin + AzuPlacement.FeetAt * Azu.Box.height;
             Assert.AreEqual(picture.yMin + AzuPlacement.LegsPt, feet, 1f, "only the legs over the picture");
@@ -183,7 +178,6 @@ namespace TileStories.Tests
             Assert.AreEqual(MascotContract.SitOn, Azu.Figure.Played.Pose, "sit_on played");
             Assert.AreEqual(MascotProfile.StillClass(MascotProfile.Default, MascotContract.Idle), Azu.Figure.Played.Picture, "by the still the data names");
 
-            // - the show ends: he jumps home
             Card.ShowMark.Clear();
             yield return Until(() => !Azu.Out, "the show ended: he goes home");
             yield return UntilLanded();
@@ -218,20 +212,17 @@ namespace TileStories.Tests
             var panel = Azu.panel;
             var scroll = Sheet.Stack.Scroll;
 
-            // - a drag on him without the long press: the card scrolls, he is not picked up
             float y0 = scroll.scrollOffset.y;
             yield return CardTestInput.TouchDrag(panel, Azu.Box.center, new Vector2(0f, -60f), 8);
             yield return Frames(3);
             Assert.IsFalse(Azu.Carried, "no long press: not picked up");
             Assert.Greater(scroll.scrollOffset.y, y0 + 20f, "the drag scrolled the card");
             yield return CardTestInput.UntilStill(Sheet);
-            // - back to the top: the picture (and he on it) under the card's top row again
             scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, y0);
             yield return CardTestInput.UntilStill(Sheet);
             yield return Frames(3);
             Assert.IsTrue(Azu.Seen, "precondition: still on the card, in view");
 
-            // - a long press (0.35 s): lifted; a drag then carries him, the card does not move
             var at = Azu.Box.center;
             CardTestInput.TouchDown(panel, at);
             yield return new WaitForSecondsRealtime(0.25f);
@@ -250,7 +241,6 @@ namespace TileStories.Tests
             Assert.IsFalse(Azu.Carried);
             Assert.IsTrue(Azu.Dropped && Azu.Out && Azu.Seen, "dropped elsewhere: he stays");
 
-            // - picked up again and dropped by his button: home
             at = Azu.Box.center;
             var home = Azu.ZoneCentre;
             CardTestInput.TouchDown(panel, at);
@@ -313,7 +303,6 @@ namespace TileStories.Tests
             Assert.IsNull(Azu.Looking, "the show ended: the face is itself again");
             Assert.IsFalse(looking.Mirror);
 
-            // - Reduce Motion in Playful: the same (no walk)
             Look("playful", "light");
             ThemeController.SetMotion(MotionLevel.Reduced, false);
             yield return ShowTheTower();
@@ -322,7 +311,6 @@ namespace TileStories.Tests
             Assert.IsNotNull(Azu.Looking, "and looks");
         }
 
-        // ---- the visual walk (prints only; behaviour is the tests above) ----
 
         private static IEnumerator Print(string name, float wait = 0.4f)
         {
@@ -333,7 +321,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(tex); }
         }
 
-        // The picture and its corners in view, Azu landed (the hint skipped: it shows once, printed apart)
         private IEnumerator Shown(bool sitOn)
         {
             DeviceStateStore.Current.Set(AzuOnCardView.HintKey, "1");
@@ -361,17 +348,14 @@ namespace TileStories.Tests
         public IEnumerator Prints_AzuOnTheCard([Values("premium", "playful")] string style, [Values("light", "dark")] string mode)
         {
             string look = Look(style, mode);
-            // - 1: sitting (sit_on) / Premium: the button looks
             yield return Shown(true);
             yield return Print((style == "playful" ? "sit_" : "look_") + look);
             yield return Clear();
             if (style != "playful") yield break;
-            // - 2: no sit_on: standing at the screen edge
             yield return Shown(false);
             yield return Print("stand_" + look);
             yield return Clear();
             if (mode != "light") yield break;
-            // - 3: the drag strip: long press, carried far, in the zone, dropped home
             yield return Shown(true);
             var panel = Azu.panel;
             var at = Azu.Box.center;
@@ -390,7 +374,6 @@ namespace TileStories.Tests
             Main.Presence.Jump.Clock = () => Time.realtimeSinceStartup;
             yield return UntilLanded();
             yield return Clear();
-            // - 4: the hint, once
             DeviceStateStore.Current.Remove(AzuOnCardView.HintKey);
             yield return Open();
             SitOn(true);

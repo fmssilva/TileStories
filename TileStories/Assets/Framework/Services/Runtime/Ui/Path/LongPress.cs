@@ -1,6 +1,6 @@
 // A long press on a button: held Seconds, `held` runs.
 // NB-70 (‹'s path list): the button's action asks the returned Func first, true = a hold, skip the click; a drift past Slop is a drag.
-// Real press time: the hold fires one panel tick after Seconds, so a release from a slow frame lands first (U-ITEM-BACK).
+// Real press time: a hold fires one panel tick after Seconds, or on a later frame than it fell due (DueOnLaterFrame), so a slow frame's release lands first.
 using System;
 using UnityEngine.UIElements;
 
@@ -41,6 +41,13 @@ namespace TileStories.Services
                 fired = false;
                 return was;
             };
+        }
+
+        public static bool DueOnLaterFrame(bool due, ref int dueFrame, int frame)
+        {
+            if (!due) { dueFrame = -1; return false; }
+            if (dueFrame < 0) { dueFrame = frame; return false; }
+            return frame > dueFrame;
         }
     }
 }

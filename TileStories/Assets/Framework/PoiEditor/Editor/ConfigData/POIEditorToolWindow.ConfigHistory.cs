@@ -1,3 +1,6 @@
+// The POI Editor window's wall documents, their history and its popups.
+// One document set (the config and a record per family); edits found by comparing the documents around the drawing; one undo step per gesture, per-document undo/redo; popups write in a mutation scope of their own;
+// Scene handles edit through EditFromScene (one history step, the unsaved flag, the rig refresh, the live Play push; no open window = the edit alone).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,13 +16,9 @@ namespace TileStories.Editor
 {
     public partial class POIEditorToolWindow
     {
-        // The wall's document families (every domain's), built once per window
         private WallDocumentFamilyRegistry Families => _families ??= AppDocumentFamilies.Build();
         private WallDocumentFamilyRegistry _families;
 
-        // The wall's ONE document set: the config (this window's _config) and one record per record family. The dirty check, undo and
-        // redo, Save and the live push read it. The records come with the load; a window handed only a config (a test's host) reads
-        // them from the wall's data folder on first use.
         private WallDocumentSet Documents
         {
             get
@@ -31,7 +30,6 @@ namespace TileStories.Editor
         }
         private WallDocumentSet _documentSet;
 
-        // Edits are found by comparing the documents around the drawing: the config's text and each record's
         private void DrawConfigMutationScope(Action drawContent, bool refreshRigOnChange)
         {
             if (_config == null)
@@ -40,8 +38,6 @@ namespace TileStories.Editor
                 return;
             }
 
-            // - drawing never writes (DrawingNeverWritesTests): Layout and Repaint cannot change the data, so they are not compared
-            //   (most IMGUI events are these two; each comparison serialises the whole wall)
             var e = Event.current;
             if (e != null && (e.type == EventType.Layout || e.type == EventType.Repaint) && !_recordingPopupEdit)
             {
@@ -67,10 +63,6 @@ namespace TileStories.Editor
             LivePlayModeConfigPush.PushToRunningWall(_config, changed, Documents);
         }
 
-        // A popup (the curated symbol picker, a Details note) writes back from its OWN OnGUI, after
-        // this window's DrawConfigMutationScope has already closed -- so the write skipped undo, the
-        // unsaved flag, the rig refresh and the live Play Mode push. Every popup is built by one of
-        // these two factories, which give its write-back a mutation scope of its own.
         private ExistingSymbolPickerPopup CreateSymbolPickerPopup(Action<string> assignKey)
         {
             EnsureDefaultIconLibraryLoaded();
@@ -78,8 +70,6 @@ namespace TileStories.Editor
                 key => ApplyPopupEdit(() => assignKey(key)), IsStillEditing(_config));
         }
 
-        // _3.1 step 13: the default-media key picker, filtered to one MediaKind, offering the wall's own default
-        // library (if configured) and the Framework's shipped one
         private CardMediaDefaultPickerPopup CreateCardMediaDefaultPickerPopup(MediaKind kind, Action<string> assignKey)
         {
             var wall = CardMediaLibraryLookup.WallFrom(_config?.card_settings?.default_media_library_resources_path);
@@ -88,11 +78,6 @@ namespace TileStories.Editor
                 key => ApplyPopupEdit(() => assignKey(key)), IsStillEditing(_config));
         }
 
-        // _3.2 step 17b: the Card Starter picker of one point. A pick goes through ApplyCardStarter: the question first on a point with
-        // blocks, then the starter inside ONE mutation scope. The point is held by id and found again on every pick; the picker closes once
-        // the config it was opened on is replaced (undo, reload) or the point is gone. After the sets and Start from scratch, under a second
-        // line, the wall's block templates (_3.3 R14.5): a template pick ADDS one block made from it (no question: nothing is replaced, and
-        // it is one undo step), where a set replaces the point's blocks
         private NamedOptionPickerPopup CreateCardStarterPickerPopup(string poiId)
         {
             POIData Point() => _config?.pois?.Find(p => p != null && p.id == poiId);
@@ -116,8 +101,6 @@ namespace TileStories.Editor
                 () => stillEditing() && Point() != null);
         }
 
-        // Card Content's "+ From a template...": the wall's block templates (the built-ins, a line, the wall's own); a pick adds ONE block made
-        // from it to the point, in one undo step. The point is held by id; the picker closes once the config or the point is gone
         private NamedOptionPickerPopup CreateBlockTemplatePickerPopup(string poiId)
         {
             POIData Point() => _config?.pois?.Find(p => p != null && p.id == poiId);
@@ -137,22 +120,16 @@ namespace TileStories.Editor
                 () => stillEditing() && Point() != null);
         }
 
-        // Same rule for a free-text note popup (one undo step per keystroke: its field lives in another window, see ActiveEditGesture)
         private EntryDetailsPopup CreateDetailsPopup(string title, Func<string> get, Action<string> set)
         {
             return new EntryDetailsPopup(title, get, value => ApplyPopupEdit(() => set(value)), IsStillEditing(_config));
         }
 
-        // A popup stays open next to the window, but its get/set close over a row of the config it was
-        // opened on. Undo/redo and a reload REPLACE _config, so after one that row is a dead copy: the
-        // popup must close instead of writing into it. True while this window is alive and still holds
-        // that same config object.
         private Func<bool> IsStillEditing(WallConfigData openedOn)
         {
             return () => this != null && openedOn != null && ReferenceEquals(_config, openedOn);
         }
 
-        // Run a popup's edit inside a mutation scope, then repaint so the window shows the new value
         private void ApplyPopupEdit(Action edit)
         {
             _recordingPopupEdit = true;
@@ -161,12 +138,8 @@ namespace TileStories.Editor
             Repaint();
         }
 
-        // ---- Grouped undo: one history step per gesture, not per keystroke / drag frame ----
         private bool _recordingPopupEdit;
 
-        // Which control the current edit comes from: the text field being typed in, or the control the mouse
-        // holds (a slider drag). Null for a one-shot edit (a toggle click, a popup pick, a button) and for a
-        // popup's edit -- a popup's controls live in ANOTHER window, so this window cannot see its focus.
         private string ActiveEditGesture()
         {
             if (_recordingPopupEdit) return null;
@@ -175,15 +148,12 @@ namespace TileStories.Editor
             return null;
         }
 
-        // A gesture ends as soon as focus / the mouse leaves its control, even for one event: typing into the
-        // same cell again later is a NEW undo step (IMGUI control ids are stable, so the id alone can't tell)
         private void EndEditGestureIfFocusMoved()
         {
             if (_history.Gesture != null && ActiveEditGesture() != _history.Gesture)
                 _history.EndGesture();
         }
 
-        // Record one edit as a step of the per-document history; returns the document keys it changed (null = a whole-wall step)
         private IReadOnlyList<string> RecordConfigChange(IReadOnlyDictionary<string, string> before, IReadOnlyDictionary<string, string> after)
         {
             if (_isApplyingHistory)
@@ -193,7 +163,6 @@ namespace TileStories.Editor
             return step == null ? null : KeysOf(step);
         }
 
-        // The whole set's documents: the config's (below) and the records' texts by their file keys
         private IReadOnlyDictionary<string, string> DocumentsOf(string configJson, SortedDictionary<string, string> records)
         {
             var config = DocumentsOf(configJson);
@@ -204,9 +173,6 @@ namespace TileStories.Editor
             return all;
         }
 
-        // The wall's documents (WallDataFiles.DocumentTexts) for a config text; a config that cannot split (a place id that is not a
-        // file name, two places sharing an id -- a test's hand-made wall, a place half added) is one whole-wall document instead.
-        // The last answer is kept: the next edit's "before" is this edit's "after".
         private IReadOnlyDictionary<string, string> DocumentsOf(string configJson)
         {
             if (configJson == _documentsJson) return _documents;
@@ -216,7 +182,6 @@ namespace TileStories.Editor
             return _documents;
         }
 
-        // The key a whole-wall step uses (no family: the live push re-checks every domain)
         private const string WholeWallDocument = "#whole-wall";
         private string _documentsJson;
         private IReadOnlyDictionary<string, string> _documents;
@@ -227,7 +192,6 @@ namespace TileStories.Editor
             return keys.Contains(WholeWallDocument) ? null : keys;
         }
 
-        // Forget the history; the records are read again with the next use (a config handed in without a load)
         private void InitializeConfigHistory()
         {
             _history.Clear();
@@ -239,7 +203,6 @@ namespace TileStories.Editor
         private bool CanUndoConfigChange() => _history.CanUndo;
         private bool CanRedoConfigChange() => _history.CanRedo;
 
-        // How many steps undo can still take (the tests' window host reads it)
         internal int UndoStepsLeft => _history.UndoStepsLeft;
 
         private void UndoConfigChange()
@@ -254,8 +217,6 @@ namespace TileStories.Editor
             if (step != null) ApplyHistoryStep(step, undo: false);
         }
 
-        // Put one step's documents back (their before on undo, their after on redo): only those documents change, the wall is
-        // assembled again from them, then the rig and a running wall follow
         private void ApplyHistoryStep(DocumentHistory.Step step, bool undo)
         {
             var current = DocumentsOf(JsonUtility.ToJson(_config, prettyPrint: false), Documents.RecordTexts(Families));
@@ -264,10 +225,8 @@ namespace TileStories.Editor
             foreach (var p in _config.pois ?? new List<POIData>()) if (p != null) idsBefore.Add(p.id);
 
             _isApplyingHistory = true;
-            // - the records' documents go back to their records; the rest is the config
             Documents.RestoreRecords(restored, Families);
             foreach (string key in restored.Keys.Where(k => Families.Records.Any(f => f.Owns(k))).ToList()) restored.Remove(key);
-            // - a whole-wall document left after the step means that side of it could not split: it is the wall
             _config = restored.TryGetValue(WholeWallDocument, out var whole)
                 ? JsonUtility.FromJson<WallConfigData>(whole)
                 : WallDataFiles.AssembleTexts(restored);
@@ -276,7 +235,6 @@ namespace TileStories.Editor
             _isApplyingHistory = false;
 
             _hasUnsavedChanges = true;
-            // - an undone add or delete: the rig gains or loses that place's marker, as the running wall does (the places applier)
             ReconcileRigPlaces(idsBefore);
             RefreshRigVisuals();
             LivePlayModeConfigPush.PushToRunningWall(_config, KeysOf(step), Documents);
@@ -304,5 +262,21 @@ namespace TileStories.Editor
                 e.Use();
             }
         }
+
+        internal static bool EditFromScene(Action edit)
+        {
+            var window = FindOpenEditorWithConfig();
+            if (window == null)
+            {
+                edit?.Invoke();
+                return false;
+            }
+            window.ApplyPopupEdit(edit);
+            return true;
+        }
+
+        internal static UnityEngine.Object SceneOwner() => FindOpenEditorWithConfig();
+
+        internal static WallDocumentSet SceneDocuments() => FindOpenEditorWithConfig()?.Documents;
     }
 }

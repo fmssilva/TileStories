@@ -97,9 +97,9 @@ namespace TileStories.Editor.Tests
                 Assert.IsNotEmpty(family.Owner, family.Id);
                 Assert.AreEqual(family.IsConfig, family.RecordType == null, family.Id + ": a record family names its record, a config family none");
             }
-            CollectionAssert.AreEqual(new[] { "app.world", "app.on-tap", "app.profiles", "app.design", "app.icons", "app.screens", "app.policy", "app.feedback", "app.media" },
+            CollectionAssert.AreEqual(new[] { "app.world", "app.on-tap", "app.profiles", "app.design", "app.icons", "app.helpers", "app.screens", "app.policy", "app.feedback", "app.media" },
                 families.Where(f => f.Scope == WallDocumentScope.App).Select(f => f.Id),
-                "The world container's definition, On tap's, the App tab's design, icons, profiles, screens, policy, feedback and media-kit files are the app's; every other family is the wall's");
+                "The world container's definition, On tap's, the App tab's design, icons, helpers, profiles, screens, policy, feedback and media-kit files are the app's; every other family is the wall's");
             var world = Families.FamilyOf("world.json");
             Assert.AreEqual(("world", WallDocumentScope.Wall, typeof(WorldDocument), "Wall"), (world.Id, world.Scope, world.RecordType, world.Owner),
                 "the world container's general rules: the wall's world.json");

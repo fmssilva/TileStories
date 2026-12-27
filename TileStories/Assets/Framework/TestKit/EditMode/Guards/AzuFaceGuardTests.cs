@@ -1,5 +1,5 @@
-// Azu in the kit is the Guide's mascot, the 3D explorer (KIT-U4B #8, AT-262): every kit avatar face is dressed by TsAvatarButton.DressFace
-// (MascotProfile.Dress, stock = explorer), and no kit sheet or C# names a mascot picture or the old tile Azu. A static source scan.
+// Azu in the kit is the Guide's mascot, the 3D explorer.
+// KIT-U4B #8, AT-262: every kit avatar face is dressed by TsAvatarButton.DressFace (MascotProfile.Dress, stock = explorer), and no kit sheet or C# names a mascot picture or the old tile Azu. A static source scan.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -15,19 +15,15 @@ namespace TileStories.Editor.Tests
         public const string MiniOwner = KitUseGuardSpec.Kit + "Mini/TsMini.cs";
         public const string Profile = "Assets/Framework/Guide/Runtime/Mascot/MascotProfile.cs";
 
-        // A mascot picture: its face class, its still or face file, the Guide's picture folder, its model, or the old tile Azu
         private static readonly Regex MascotPicture = new(
             @"ts-mascot--|MascotStill|Mascot/Screen/|explorer_(?:idle|point|look)|explorer\.glb|tile[-_ ]?azu(?!lejo)|\bazu[-_ ]?tile|\bazu[-_]?(?:still|sprite|picture|portrait)\b|\bazu\.(?:png|jpe?g|svg|psd)\b",
             RegexOptions.IgnoreCase);
-        // A face picture set by hand on a face, avatar, Azu or mascot element
         private static readonly Regex FacePicture = new(
             @"\b(?:_?(?:[Ff]ace|[Aa]vatar|[Aa]zu(?!lejo)|[Mm]ascot)\w*|\w*(?:Face|Avatar|Azu(?!lejo)|Mascot)\w*)\.style\.backgroundImage\s*=(?!=)");
-        // A guide face built outside TsAvatarButton (its __face / __face-picture class)
         private static readonly Regex FaceClass = new(@"""[a-z0-9-]*__face(?:-picture)?""");
         private static readonly Regex Dressed = new(@"\bTsAvatarButton\.DressFace\s*\?\.\s*Invoke\s*\(");
         private static readonly Regex StringLiteral = new(@"@""(?:[^""]|"""")*""|""(?:[^""\\\n]|\\.)*""");
 
-        // The lines of a kit file that name a mascot picture, paint a face by hand, or build a guide face without DressFace
         public static List<string> Hits(string path, string text)
         {
             string p = (path ?? "").Replace('\\', '/');
@@ -81,7 +77,7 @@ namespace TileStories.Editor.Tests
         [TestCase(MiniOwner, "x.AddToClassList(\"ts-mascot--explorer\");", 1)]
         [TestCase(MiniOwner, "var f = new VisualElement(); f.AddToClassList(Block + \"__face\");", 1)]
         [TestCase(MiniOwner, "var t = Resources.Load<Texture2D>(\"Guide/tile_azu\");", 1)]
-        [TestCase(KitUseGuardSpec.Kit + "Mini/Mini.uss", ".ts-mini__face { background-image: url(\"/Assets/Framework/Guide/Runtime/Mascot/Screen/MascotStill.png\"); }", 1)]
+        [TestCase(KitUseGuardSpec.Kit + "Mini/Mini.uss", ".ts-mini__face { background-image: url(\"/Assets/Framework/Guide/Runtime/Mascot/Screen/PlantedStill.png\"); }", 1)]
         [TestCase(KitUseGuardSpec.Kit + "Mini/Mini.uss", ".ts-mini__face { background-image: resource(\"azu-tile\"); }", 1)]
         [TestCase(MiniOwner, "var a = new TsAvatarButton(AvatarBadgeRule.S) { BadgeShown = false };", 0)]
         [TestCase(MiniOwner, "var i = new TsIcon(\"azulejo\");", 0)]

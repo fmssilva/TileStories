@@ -81,7 +81,7 @@ namespace TileStories.Services
             GlintLine, GlintWidth, GlintY, GlintInset, GlintFade, ArcWidth, ArcX, ArcY, ArcW, ArcH, ArcTurn, ArcAlpha,
             HaloCta, HaloPoint, HaloState, StateLine, StateInset, StateGlow, StatePool, StatePoolDrop, StatePoolInset, StatePoolAlpha, Divider, DividerWidth, Dash,
             HandInk, HandInkFine, HandNormal, HandSmall, HandFine, HandCta, HandWobble, HandWidthSlow, HandWidthFast, HandTaper, HandTaperFloor, HandStep,
-            HandOvershoot, HandOvershootDrift, HandSoft, HandShapeWobble, HandShapeWaves, HandCornerJitter,
+            HandOvershoot, HandOvershootDrift, HandSoft, HandShapeWobble, HandShapeWaves, HandCornerJitter, AxisZ,
         };
 
         public static LinePick Of(bool brush, SurfaceDepth depth, SurfaceTone tone, SurfaceStep step, bool disc, LineMark mark = LineMark.None)

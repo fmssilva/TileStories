@@ -148,6 +148,7 @@ namespace TileStories.Editor.Tests
         private static readonly Dictionary<string, string> NotClients = new()
         {
             ["PictureQuadContent.cs"] = "the piece's own picture and shadow meshes: content, not a helper",
+            ["Object3DContent.cs"] = "the 3D piece's own body (IPieceBody: the model, its bounds, its ring): content, not a helper",
         };
 
         private static IEnumerable<string> Clients =>

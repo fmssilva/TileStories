@@ -7,8 +7,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The launch over a memory store: first run, later launch, Start Off.
-    // The launch over a memory store: Start's hand-over after its hold and ready, a later launch, Start Off, New visitor, the formats' sheet.
+    // The launch: Start's hand-over, later launch, Start Off, New visitor, formats' sheet.
+    // Over a memory store; on a tablet every title size x 1.25 and every other size x 1.2 (LY-03), a phone's factors 1.
     [Category("AppShell")]
     public class AppLaunchTests
     {
@@ -59,7 +59,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void StartHandsOver_OnlyAfterBothHoldAndReady_InEitherOrder()
         {
-            // - ready first, then the hold
             AppLaunchHost.Begin(_store, new AppScreensSettings());
             Assert.AreEqual((false, false), (AppLaunchHost.State.StartHeld, AppLaunchHost.State.StartReady), "precondition: neither done");
             AppLaunchHost.Ready();
@@ -67,7 +66,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual((false, true), (AppLaunchHost.State.StartHeld, AppLaunchHost.State.StartReady));
             AppLaunchHost.Hold();
             Assert.AreEqual(RouterRule.Main, AppScreens.Router.View, "both done: it hands over");
-            // - the hold first, then ready
             AppLaunchHost.Begin(_store, new AppScreensSettings());
             Assert.AreEqual(RouterRule.Start, AppScreens.Router.View, "precondition: Start again");
             AppLaunchHost.Hold();
@@ -132,18 +130,16 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual("", fresh.start.picture, "no picture: the framework's stock tile picture");
         }
 
-        // LY-03 (the Lab's themeTextRules, L3e): on a tablet every title size x 1.25 and every other size x 1.2, over the text step, app-wide;
-        // a phone's factors are 1 (no rule)
         [Test]
         public void TheSheet_ScalesEverySizeOnATablet_TitlesBy125_TheRestBy12()
         {
             var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<ThemeAsset>(FrameworkPaths.ThemeDefaultAsset);
             var rules = GeneratedSheetSpec.Rules(theme.ToTable());
             var m = rules.First(r => r.Selector == ".ts-app.ts-theme-default.ts-fmt-tablet-p.ts-text-m");
-            Assert.AreEqual("30px", m.Declarations.First(d => d.Name == "--ts-size-title").Uss, "title 24 x 1.25");
+            Assert.AreEqual("27.5px", m.Declarations.First(d => d.Name == "--ts-size-title").Uss, "title 22 x 1.25");
             Assert.AreEqual("19.2px", m.Declarations.First(d => d.Name == "--ts-size-body").Uss, "body 16 x 1.2");
             var l = rules.First(r => r.Selector == ".ts-app.ts-theme-default.ts-fmt-tablet-l.ts-text-l");
-            Assert.AreEqual("36px", l.Declarations.First(d => d.Name == "--ts-size-title").Uss, "title 24 x step 1.2 x 1.25");
+            Assert.AreEqual("33px", l.Declarations.First(d => d.Name == "--ts-size-title").Uss, "title 22 x 1.2 x 1.25");
             Assert.IsFalse(rules.Any(r => r.Selector.Contains(".ts-fmt-phone-") && r.Selector.Contains(".ts-text-") && r.Declarations.Any(d => d.Name.StartsWith("--ts-size-"))),
                 "a phone's factors are 1: no rule");
         }

@@ -17,9 +17,6 @@ namespace TileStories.Tests
     // The entries into Media from the card on the REAL LivingRoom (U-MD12; MD-326 as MediaEntryRule reads it): the painting's set made
     // explicit gets the Best of in About; a real tap on a tile opens that item (the way in CardBlock, the list All), the router's Back
     // returns to the card and ClosePath empties the path; "Explore all" opens Media's gallery (SeeAll; the card's own page, MD-677), and so
-    // does a tap anywhere else on the Best of but a tile (MD-684: its words, its overline; a tile still opens only its item); the guide's show of a Best of
-    // record (one of its 3 tiles, MD-676) walks the card (its section, the block) to the tile, and the tile's Go opens the item. The Best
-    // of's motion (MD-156, U-MD12c): the 3D and 360 tiles get the ring once, follow it and rest; off screen it pauses; Reduce Motion keeps every tile still.
     [Category("AppShell")]
     [Category("Media")]
     public class MediaEntriesSceneTests : SearchSceneFixture
@@ -157,8 +154,6 @@ namespace TileStories.Tests
             Assert.IsFalse(Card.Sheet.PageShown, "Back: the card's blocks again");
         }
 
-        // MD-684: the whole Best of is one way to the gallery (the words, the overline), the same SeeAll as Explore all; a tile tap opens
-        // only its item, never the gallery as well
         [UnityTest]
         public IEnumerator TheWholeBestOf_OpensTheGallery_ATileOnlyItsItem([Values("sentence", "overline")] string part)
         {
@@ -183,7 +178,6 @@ namespace TileStories.Tests
             Assert.AreEqual(MediaOrigin.Kind.CardBlock, Media.Origin.Way);
         }
 
-        // MD-697: the strip look (a place with few media) is one tap target too: its overline opens the gallery, a tile only its item
         [UnityTest]
         public IEnumerator TheWholeStrip_OpensTheGallery_ATileOnlyItsItem()
         {
@@ -220,7 +214,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Media.IsOpen, "the hand's tap on the tile opens the item");
         }
 
-        // ---- the Best of's motion (MD-156, m10_b_motion) ----
 
         [UnityTest]
         public IEnumerator The3DAnd360Tiles_GetTheRingOnce_FollowIt_ThenRest_AndTheStillAnimationHasNoTag()
@@ -236,7 +229,7 @@ namespace TileStories.Tests
             Assert.AreEqual(stage, model.Tile.Root.resolvedStyle.backgroundColor, "the 3D on the beige stage (MD-679, --ts-media-stage light)");
             Assert.AreEqual(stage, pano.Tile.Root.resolvedStyle.backgroundColor, "the 360 too");
             yield return Until(() => model.Seconds > 1f, 5f);
-            Assert.Greater(model.Seconds, 1f, "the ring started once the tile was wholly in view");
+            Assert.Greater(model.Seconds, 1f, "the ring started once the tile was wholly in view: stop " + Card.Sheet.Stop + ", tile " + model.Tile.Root.worldBound + ", view " + Card.Sheet.Stack.Scroll.contentViewport.worldBound);
             Assert.AreEqual(model.Seconds, pano.Seconds, 0.2f, "both run together, as the print");
             Assert.AreEqual(DisplayStyle.Flex, model.Ring.resolvedStyle.display, "the ring shows while it drags");
             Assert.AreEqual(DisplayStyle.Flex, model.Arc.resolvedStyle.display, "the dashed arc over the 3D while it turns");

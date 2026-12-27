@@ -9,6 +9,7 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
+    [Category("Wall")]
     public class WorldMatchRuleTests
     {
         private static void Same(WorldMatch want, WorldMatch? got)

@@ -32,7 +32,7 @@ namespace TileStories.AppShell
             new Entry(typeof(MarkerOverlapResolver), MarkerOverlapResolver.ResetWarnings, "_warnedOnce"),
             new Entry(typeof(SelectionEventBus), SelectionEventBus.ResetStaticState,
                 "CurrentPoiId", "OnMarkerSelected", "OnSelectionCleared", "OnClusterSelected"),
-            new Entry(typeof(ThemeController), ThemeController.ResetStaticState, "Mode", "Theme", "Picks", "AppCells", "ThemeStyles", "Text", "Motion", "ReduceCut", "SunBright", "Format", "PartPicks", "PartOptionsChanged", "FormatChanged", "ModeChanged", "MotionChanged", "Marked", "Tables"),
+            new Entry(typeof(ThemeController), ThemeController.ResetStaticState, "Mode", "Theme", "Picks", "AppCells", "ThemeStyles", "Text", "Motion", "ReduceCut", "SunBright", "Format", "PartPicks", "PartOptionsChanged", "FormatChanged", "ModeChanged", "MotionChanged", "Marked", "Tables", "IconColours", "_iconDefaults", "IconColourChanged", "IconLabels", "IconLabelsOn", "IconLabelsChanged"),
             new Entry(typeof(DeviceAttitude), DeviceAttitude.ResetStaticState, "_users"),
             new Entry(typeof(ButtonStates), ButtonStates.ResetStaticState, "Restyled"),
             new Entry(typeof(UiCueService), UiCueService.ResetStaticState, "Settings", "Haptics", "Last", "_lastAt", "_source", "Clips"),
@@ -47,7 +47,7 @@ namespace TileStories.AppShell
             new Entry(typeof(AppScreens), AppScreens.ResetStaticState, "Current", "Router", "Views"),
             new Entry(typeof(ScreenRouter), ScreenRouter.ResetStaticState, "Current"),
             new Entry(typeof(WorldStage), WorldStage.ResetStaticState, "Current"),
-            new Entry(typeof(PathPage), PathPage.ResetStaticState, "_live", "Replaying"),
+            new Entry(typeof(PathPage), PathPage.ResetStaticState, "_live", "Replaying", "_attached"),
             new Entry(typeof(CardPath), CardPath.ResetStaticState, "_attached"),
             new Entry(typeof(AppLaunch), AppLaunch.ResetStaticState, "Preset"),
             new Entry(typeof(TileStories.Guide.GuideVoiceService), TileStories.Guide.GuideVoiceService.ResetStaticState, "Notice"),
@@ -73,7 +73,7 @@ namespace TileStories.AppShell
             new Entry(typeof(AppVisit), AppVisit.ResetStaticState, "Clock"),
             new Entry(typeof(MediaPort), MediaPort.ResetStaticState, "Resolve"),
             new Entry(typeof(TileStories.Media.MediaService), TileStories.Media.MediaService.ResetStaticState, "FilesOf", "Targets"),
-            new Entry(typeof(AppUnprompted), AppUnprompted.ResetStaticState, "Host"),
+            new Entry(typeof(AppUnprompted), AppUnprompted.ResetStaticState, "Host", "GuideSpeaking"),
             new Entry(typeof(MediaPageMount), MediaPageMount.ResetStaticState, "Current"),
             new Entry(typeof(MediaGalleryMount), MediaGalleryMount.ResetStaticState, "Current"),
             new Entry(typeof(MainScreenHost), MainScreenHost.ResetStaticState, "PageOver"),
@@ -82,6 +82,8 @@ namespace TileStories.AppShell
             new Entry(typeof(VoiceActivityIndicatorView), VoiceActivityIndicatorView.ResetStaticState, "s_unknownStyleLogged"),
             new Entry(typeof(AppGlassHost), AppGlassHost.ResetStaticState, "Source", "LastRenderMs", "Renders", "_flat", "_frames", "_grade", "_world"),
             new Entry(typeof(TsGlassSource), TsGlassSource.ResetStaticState, "_app", "AppChanged"),
+            new Entry(typeof(Helpers), Helpers.ResetStaticState, "Shown", "RunLength", "EdgeLight", "FigureSize", "SnapForm", "GoalForm"),
+            new Entry(typeof(WorldPiece), WorldPiece.ResetStaticState, "_open", "ScreenReader"),
         };
 
         public static void ResetAll()

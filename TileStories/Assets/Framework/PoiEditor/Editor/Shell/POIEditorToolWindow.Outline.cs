@@ -296,10 +296,11 @@ namespace TileStories.Editor
             }
             using (new EditorGUILayout.HorizontalScope())
             {
-                GUILayout.Space(indented.x - line.x + NodeFoldStyle.padding.left);
-                GUILayout.Label(sub, OutlineSubStyle);
+                float lead = indented.x - line.x + NodeFoldStyle.padding.left;
+                GUILayout.Space(lead);
+                GUILayout.Label(sub, OutlineSubStyle, GUILayout.MaxWidth(Mathf.Max(0f, position.width - line.x - lead - GUI.skin.verticalScrollbar.fixedWidth)));
+                if (Event.current.type == EventType.Repaint) TableCellRectProbe?.Invoke(OutlineFolds.ProbePrefix + node.Id + SubProbe, 0, GUILayoutUtility.GetLastRect());
             }
-            if (Event.current.type == EventType.Repaint) TableCellRectProbe?.Invoke(OutlineFolds.ProbePrefix + node.Id + SubProbe, 0, GUILayoutUtility.GetLastRect());
             return now;
         }
 

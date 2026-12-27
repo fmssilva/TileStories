@@ -177,7 +177,7 @@
 
 /* One title on the screen: while the card's head shows the place's name (HeroRule.BarShowsTitle), the hero's own title steps out */
 .card-hero--title-handed .card-hero__title {
-    opacity: 0;
+    visibility: hidden;
 }
 
 .card-hero--narrow .card-hero__title {

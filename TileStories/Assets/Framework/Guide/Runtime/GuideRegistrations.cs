@@ -28,15 +28,15 @@ namespace TileStories.Guide
         public static void Register(SettingsRegistry keys)
         {
             const SettingScope both = SettingScope.Visitor | SettingScope.Wall;
-            keys.Declare(new SettingKey(Voice, Owner, SettingArea.Guide, SettingKind.Choice, "recorded", options: "recorded|phone", editorRow: "1.3.3", reader: "GuideVoiceResolver (U-SET2)"));
-            keys.Declare(new SettingKey(Speed, Owner, SettingArea.Guide, SettingKind.Float, "1", options: "0.75|1|1.25|1.5", editorRow: "1.3.3", reader: "GuideVoiceResolver (U-SET2)"));
-            keys.Declare(new SettingKey(Tips, Owner, SettingArea.Guide, SettingKind.Choice, "all", options: "all|essentials|off", editorRow: "1.3.3", reader: "guidance (later)"));
-            keys.Declare(new SettingKey(Music, Owner, SettingArea.Guide, SettingKind.Bool, "off", editorRow: "1.3.3", reader: "Guide (later)"));
-            keys.Declare(new SettingKey(Games, Owner, SettingArea.Guide, SettingKind.Bool, "on", editorRow: "1.3.3", reader: "the tour (later)"));
-            keys.Declare(new SettingKey(Quiz, Owner, SettingArea.Guide, SettingKind.Bool, "off", editorRow: "1.3.3", reader: "the tour (later)"));
-            keys.Declare(new SettingKey(Suggest, Owner, SettingArea.Guide, SettingKind.Choice, "visit", options: "visit|looks|off", editorRow: "1.3.3", reader: "Guide (later)"));
-            keys.Declare(new SettingKey(MascotOn, Owner, SettingArea.Guide, SettingKind.Bool, "on", scope: both, editorRow: "7.1", reader: "Guide (later)"));
-            keys.Declare(new SettingKey(Mascot, Owner, SettingArea.Guide, SettingKind.Choice, "", optionsFrom: "the mascot catalogue", scope: both, editorRow: "7.1", reader: "MascotProfile (U-SET2)", inSettings: false));
+            keys.Declare(new SettingKey(Voice, Owner, SettingArea.Guide, SettingKind.Choice, "recorded", options: "recorded|phone", editorRow: "app.screens.settings-and-you", reader: "GuideVoiceResolver (U-SET2)"));
+            keys.Declare(new SettingKey(Speed, Owner, SettingArea.Guide, SettingKind.Float, "1", options: "0.75|1|1.25|1.5", editorRow: "app.screens.settings-and-you", reader: "GuideVoiceResolver (U-SET2)"));
+            keys.Declare(new SettingKey(Tips, Owner, SettingArea.Guide, SettingKind.Choice, "all", options: "all|essentials|off", editorRow: "app.screens.settings-and-you", reader: "guidance (later)"));
+            keys.Declare(new SettingKey(Music, Owner, SettingArea.Guide, SettingKind.Bool, "off", editorRow: "app.screens.settings-and-you", reader: "Guide (later)"));
+            keys.Declare(new SettingKey(Games, Owner, SettingArea.Guide, SettingKind.Bool, "on", editorRow: "app.screens.settings-and-you", reader: "the tour (later)"));
+            keys.Declare(new SettingKey(Quiz, Owner, SettingArea.Guide, SettingKind.Bool, "off", editorRow: "app.screens.settings-and-you", reader: "the tour (later)"));
+            keys.Declare(new SettingKey(Suggest, Owner, SettingArea.Guide, SettingKind.Choice, "visit", options: "visit|looks|off", editorRow: "app.screens.settings-and-you", reader: "Guide (later)"));
+            keys.Declare(new SettingKey(MascotOn, Owner, SettingArea.Guide, SettingKind.Bool, "on", scope: both, editorRow: "guide.the-mascot", reader: "Guide (later)"));
+            keys.Declare(new SettingKey(Mascot, Owner, SettingArea.Guide, SettingKind.Choice, "", optionsFrom: "the mascot catalogue", scope: both, editorRow: "guide.the-mascot", reader: "MascotProfile (U-SET2)", inSettings: false));
         }
 
         public static void Register(SaveSliceRegistry slices)

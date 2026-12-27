@@ -345,7 +345,16 @@ namespace TileStories.Tests
             for (int i = 0; i < 10 && scroll.scrollOffset.y < header.HeroBottom() + 120f; i++) yield return dragStack(-120f);
             yield return dragStack(30f);
             Assert.IsFalse(HeroRule.InView(scroll.scrollOffset.y, header.HeroBottom()), "precondition: the hero scrolled away (offset "
-                + scroll.scrollOffset.y + ", hero bottom " + header.HeroBottom() + ")");
+                + scroll.scrollOffset.y + ", hero bottom " + header.HeroBottom() + ", stop " + sheet.Stop + ", the finger starts on " + PickedAt(sheet) + ", content " + scroll.contentContainer.layout.height + ", view " + scroll.contentViewport.layout.height + ")");
+        }
+
+        private static string PickedAt(PoiCardSheetView sheet)
+        {
+            var at = ReachableStack(sheet);
+            var parts = new System.Collections.Generic.List<string>();
+            for (var e = sheet.Stack.Scroll.panel.Pick(new Vector2(at.center.x, at.yMax - Mathf.Min(20f, at.height * 0.5f))); e != null && parts.Count < 6; e = e.parent)
+                parts.Add(e.name.Length > 0 ? e.name : e.GetClasses().FirstOrDefault());
+            return string.Join(" < ", parts) + " (reach " + at + ")";
         }
 
         public static void HoldTheWallStill(PoiCardSheetView sheet)

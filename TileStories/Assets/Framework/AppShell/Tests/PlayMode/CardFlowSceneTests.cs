@@ -120,9 +120,15 @@ namespace TileStories.Tests
                 yield return new WaitForSecondsRealtime(0.8f);
                 yield return Print("ontap" + look);
                 Debug.Log("[CardFlow] ontap cam " + Cam.transform.position + " marker px " + Cam.WorldToScreenPoint(anchor.transform.position) + " ontap seen " + OnTap.Panel.AnchorSeen + " dist " + OnTap.Panel.DistanceM.ToString("F2") + " scale " + OnTap.Panel.Scale.ToString("F2"));
-                yield return FingerOn(OnTap.Panel.Document, OnTap.View.Button(CardActions.Card));
+                string ran = "";
+                void Ran(string id, bool ok) => ran += id + " ";
+                OnTap.Ran += Ran;
+                var key = OnTap.View.Button(CardActions.Card);
+                string before = key.worldBound.ToString();
+                yield return FingerOn(OnTap.Panel.Document, key);
                 yield return Frames(6);
-                AssertAt(CardFlowRule.Place.Half, "On tap > About -> Half");
+                OnTap.Ran -= Ran;
+                AssertAt(CardFlowRule.Place.Half, "On tap > About -> Half (ran " + ran + "; key " + before + " then " + key.worldBound + ")");
                 yield return Frames(6);
                 if (Card.Sheet.Slots.Bar?.Drawing != null) Assert.AreEqual(-1, Card.Sheet.Slots.Bar.Drawing.ChosenIndex, "NB-02: no section chosen at Half");
                 Assert.AreEqual(DisplayStyle.None, Card.Sheet.Slots.Bar.Root.resolvedStyle.display, "WP-114: no section bar at Half");

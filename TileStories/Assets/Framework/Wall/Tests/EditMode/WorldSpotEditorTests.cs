@@ -428,7 +428,7 @@ namespace TileStories.Editor.Tests
             finally
             {
                 WorldSpotScene.End();
-                if (!string.IsNullOrEmpty(back)) EditorSceneManager.OpenScene(back, OpenSceneMode.Single);
+                if (!string.IsNullOrEmpty(back)) EditorSceneManager.OpenScene(back, OpenSceneMode.Single); else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             }
             yield return null;
         }
@@ -546,7 +546,7 @@ namespace TileStories.Editor.Tests
                 if (_view != null) _view.Close();
                 _view = null;
                 if (main != null) main.LookAt(pivot, rotation, size, false, true);
-                if (!string.IsNullOrEmpty(back)) EditorSceneManager.OpenScene(back, OpenSceneMode.Single);
+                if (!string.IsNullOrEmpty(back)) EditorSceneManager.OpenScene(back, OpenSceneMode.Single); else EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             }
         }
     }

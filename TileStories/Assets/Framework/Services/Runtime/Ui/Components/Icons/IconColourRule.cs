@@ -1,6 +1,8 @@
 // Which colour fills an icon's closed shapes and inks its mood mark.
 // U-ICONS-PLAYFUL-B: nothing while the Style's «Use icon colour» is off; else chosen veil > CTA gold > the function's family tint;
 // a state icon (mood) never fills, only its marked part takes the mood colour; open drawings never fill (IconPathRule.ClosedShapes).
+using System.Linq;
+
 namespace TileStories.Services
 {
     public enum IconFace { Plain, Strong, Cta }
@@ -11,6 +13,8 @@ namespace TileStories.Services
         public const string MoodPrefix = "--ts-icon-mood-", TintSuffix = "-tint", FamilyPrefix = "--ts-family-";
 
         public static readonly string[] TintFamilies = { "media", "about", "stories", "play", "visit", "navigation", "app" };
+        public static readonly string[] Tokens = TintFamilies.Select(f => FamilyPrefix + f + TintSuffix).Concat(new[] { CtaTint, ChosenTint, Offset })
+            .Concat(new[] { TsIcons.MoodWarn, TsIcons.MoodOffline, TsIcons.MoodError }.Select(m => MoodPrefix + m)).ToArray();
 
         public static string TintToken(IconFunction f, IconFace face, bool colourOn)
         {

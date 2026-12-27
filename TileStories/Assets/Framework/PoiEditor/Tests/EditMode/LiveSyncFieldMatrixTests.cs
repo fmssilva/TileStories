@@ -352,6 +352,9 @@ namespace TileStories.Editor.Tests
             { "pois[].note", "[AuthorOnly] the author's note, never read at runtime (PW1 0251415)" },
             { "pois[].regions", "a place's region shapes: no running reader until regions are drawn on the wall (PW1 0251415)" },
             { "pois[].today.name", "a place's name today: no running reader yet, normalised at load only (PW1 0251415)" },
+            { "standing.spots", "read every tick from session.Config by StandingFlow, live by construction (StandingSceneTests); 3.1.3 (U-WC2-5)" },
+            { "standing.too_close_m", "read every tick from session.Config by StandingFlow, live by construction (StandingSceneTests); 3.1.3 (U-WC2-5)" },
+            { "standing.show_spot", "read every tick from session.Config by StandingFlow, live by construction (StandingSceneTests); 3.1.3 (U-WC2-5)" },
         };
 
         [Test]

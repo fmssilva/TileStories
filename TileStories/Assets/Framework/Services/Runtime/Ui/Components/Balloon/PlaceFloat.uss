@@ -4,8 +4,8 @@
     --ts-wall-panel-line: var(--ts-ontap-line);
     --ts-wall-panel-halo: var(--ts-ontap-halo);
 }
-.ts-place-float__face { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
-.ts-glass-vol .ts-place-float--panel > .ts-place-float__face > .ts-volume { display: flex; --vol: "picture"; }
+.ts-place-float__plate { position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-top-left-radius: var(--ts-radius-l); border-top-right-radius: var(--ts-radius-l); border-bottom-left-radius: var(--ts-radius-l); border-bottom-right-radius: var(--ts-radius-l); }
+.ts-glass-vol .ts-place-float--panel > .ts-place-float__plate > .ts-volume { display: flex; --vol: "picture"; }
 .ts-place-float__stack { position: absolute; left: 0; top: 0; right: 0; }
 .ts-place-float--panel .ts-place-float__words { padding: 0 var(--ts-cmp-place-float-pad-x) var(--ts-cmp-place-float-pad-foot) var(--ts-cmp-place-float-pad-x); }
 .ts-place-float__eyebrow { flex-direction: row; align-items: center; }

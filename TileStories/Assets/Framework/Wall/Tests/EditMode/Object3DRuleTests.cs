@@ -8,6 +8,7 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
+    [Category("Wall")]
     public class Object3DRuleTests
     {
         private static readonly Bounds Arch = new(new Vector3(0.05f, 0.3f, -0.02f), new Vector3(0.4f, 0.6f, 0.1f));

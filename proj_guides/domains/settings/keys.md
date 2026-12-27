@@ -6,70 +6,70 @@ One row = one `SettingKey`. A reader asks `AppSettings.Service` by the id, never
 
 | id | kind | options | default | scope | store | Editor | reader | old names | in Settings |
 |---|---|---|---|---|---|---|---|---|---|
-| look.lang | choice | the wall's languages, phone | — | visitor, wall | P `ts.profile.lang` | 8.1 | LanguageRule | — | yes |
-| look.mode | choice | the theme's modes, phone | phone | visitor, wall | P `ts.profile.mode` | 1.2 | ProfileRule | — | yes |
-| look.text | choice | phone · s · m · l · xl | phone | visitor | P `ts.profile.text` | 1.3.3 | TextStepRule | — | yes |
-| look.theme | choice | the wall's themes | — | visitor, wall | P `ts.profile.theme` | 1.2 | ProfileService | ts.profile.style | yes |
+| look.lang | choice | the wall's languages, phone | — | visitor, wall | P `ts.profile.lang` | words.languages | LanguageRule | — | yes |
+| look.mode | choice | the theme's modes, phone | phone | visitor, wall | P `ts.profile.mode` | app.design-system | ProfileRule | — | yes |
+| look.text | choice | phone · s · m · l · xl | phone | visitor | P `ts.profile.text` | app.screens.settings-and-you | TextStepRule | — | yes |
+| look.theme | choice | the wall's themes | — | visitor, wall | P `ts.profile.theme` | app.design-system | ProfileService | ts.profile.style | yes |
 
 ## 2 · The guide · donos: Guide, Services
 
 | id | kind | options | default | scope | store | Editor | reader | old names | in Settings |
 |---|---|---|---|---|---|---|---|---|---|
-| guide.audience | choice | App 1.1 audiences | — | visitor | P `ts.profile.audience` | 1.1 | ProfileRule | — | yes |
-| guide.games | bool | — | on | visitor | R | 1.3.3 | the tour (later) | — | yes |
+| guide.audience | choice | App 1.1 audiences | — | visitor | P `ts.profile.audience` | app.profiles | ProfileRule | — | yes |
+| guide.games | bool | — | on | visitor | R | app.screens.settings-and-you | the tour (later) | — | yes |
 | guide.interests | list | App 1.1 interests | — | visitor | P `ts.profile.interests` | — | Guide | — | yes |
-| guide.length | choice | App 1.1 depths | — | visitor | P `ts.profile.length` | 1.1 | ProfileRule | — | yes |
-| guide.mascot | choice | the mascot catalogue | — | visitor, wall | R | 7.1 | MascotProfile (U-SET2) | — | no |
-| guide.mascot_on | bool | — | on | visitor, wall | R | 7.1 | Guide (later) | — | yes |
-| guide.music | bool | — | off | visitor | R | 1.3.3 | Guide (later) | — | yes |
-| guide.quiz | bool | — | off | visitor | R | 1.3.3 | the tour (later) | — | yes |
-| guide.speed | float | 0.75 · 1 · 1.25 · 1.5 | 1 | visitor | R | 1.3.3 | GuideVoiceResolver (U-SET2) | — | yes |
-| guide.suggest | choice | visit · looks · off | visit | visitor | R | 1.3.3 | Guide (later) | — | yes |
-| guide.tips | choice | all · essentials · off | all | visitor | R | 1.3.3 | guidance (later) | — | yes |
-| guide.voice | choice | recorded · phone | recorded | visitor | R | 1.3.3 | GuideVoiceResolver (U-SET2) | — | yes |
+| guide.length | choice | App 1.1 depths | — | visitor | P `ts.profile.length` | app.profiles | ProfileRule | — | yes |
+| guide.mascot | choice | the mascot catalogue | — | visitor, wall | R | guide.the-mascot | MascotProfile (U-SET2) | — | no |
+| guide.mascot_on | bool | — | on | visitor, wall | R | guide.the-mascot | Guide (later) | — | yes |
+| guide.music | bool | — | off | visitor | R | app.screens.settings-and-you | Guide (later) | — | yes |
+| guide.quiz | bool | — | off | visitor | R | app.screens.settings-and-you | the tour (later) | — | yes |
+| guide.speed | float | 0.75 · 1 · 1.25 · 1.5 | 1 | visitor | R | app.screens.settings-and-you | GuideVoiceResolver (U-SET2) | — | yes |
+| guide.suggest | choice | visit · looks · off | visit | visitor | R | app.screens.settings-and-you | Guide (later) | — | yes |
+| guide.tips | choice | all · essentials · off | all | visitor | R | app.screens.settings-and-you | guidance (later) | — | yes |
+| guide.voice | choice | recorded · phone | recorded | visitor | R | app.screens.settings-and-you | GuideVoiceResolver (U-SET2) | — | yes |
 
 ## 3 · The wall · donos: Wall
 
 | id | kind | options | default | scope | store | Editor | reader | old names | in Settings |
 |---|---|---|---|---|---|---|---|---|---|
-| wall.hints | bool | — | on | visitor, wall | R | 1.2.8 | WorldPiece (outline, arrow), StandingFlow (person chevron, pill) | — | yes |
-| wall.labels | bool | — | on | visitor, wall | R | 1.3.3 | the wall's labels (later) | — | yes |
-| wall.life | bool | — | on | visitor, wall | R | 1.3.3 | Wall Life (later) | — | yes |
-| wall.minimap | choice | auto · always · off | auto | visitor, wall | R | 1.3.3 | WallPlanFlow (the wall plan when pointing away) | — | yes |
-| wall.photo | bool | — | off | visitor | R | 1.3.3 | the wall in AR (later) | — | yes |
-| wall.pointers | bool | — | on | visitor, wall | R | 1.3.3 | WorldPiece (placing edge), EdgeGuide (later) | — | yes |
+| wall.hints | bool | — | on | visitor, wall | R | app.design-system.in-the-world | WorldPiece (outline, arrow), StandingFlow (person chevron, pill) | — | yes |
+| wall.labels | bool | — | on | visitor, wall | R | app.screens.settings-and-you | the wall's labels (later) | — | yes |
+| wall.life | bool | — | on | visitor, wall | R | app.screens.settings-and-you | Wall Life (later) | — | yes |
+| wall.minimap | choice | auto · always · off | auto | visitor, wall | R | app.screens.settings-and-you | WallPlanFlow (the wall plan when pointing away) | — | yes |
+| wall.photo | bool | — | off | visitor | R | app.screens.settings-and-you | the wall in AR (later) | — | yes |
+| wall.pointers | bool | — | on | visitor, wall | R | app.screens.settings-and-you | WorldPiece (placing edge), EdgeGuide (later) | — | yes |
 
 ## 4 · Sound and motion · donos: Services
 
 | id | kind | options | default | scope | store | Editor | reader | old names | in Settings |
 |---|---|---|---|---|---|---|---|---|---|
 | motion.reduce | choice | phone · full · calm · reduced | phone | visitor | P `ts.profile.motion` | — | ProfileRule, MotionRule | — | yes |
-| sound.captions | bool | — | on | visitor | R | 1.2.9 | VideoPiece, Guide | — | yes |
-| sound.cues | bool | — | on | visitor | R | 1.4 | UiCueService | visitor.sounds | yes |
-| sound.effects_volume | float | 0..1 | 1 | visitor | R | 1.4 | UiCueService | — | yes |
-| sound.haptic_strength | float | 0..1 | 1 | visitor | R | 1.4 | UiCueService | — | yes |
-| sound.music_volume | float | 0..1 | 0.8 | visitor | R | 1.4 | the place's music (later) | — | yes |
-| sound.place | bool | — | on | visitor, wall | R | 1.3.3 | audio mix (later) | — | yes |
-| sound.vibration | bool | — | on | visitor | R | 1.4 | UiCueService | visitor.vibration | yes |
-| sound.voice_volume | float | 0..1 | 1 | visitor | R | 1.4 | GuideVoicePlayer | — | yes |
+| sound.captions | bool | — | on | visitor | R | app.design-system.media-kit | VideoPiece, Guide | — | yes |
+| sound.cues | bool | — | on | visitor | R | app.sound-and-haptics | UiCueService | visitor.sounds | yes |
+| sound.effects_volume | float | 0..1 | 1 | visitor | R | app.sound-and-haptics | UiCueService | — | yes |
+| sound.haptic_strength | float | 0..1 | 1 | visitor | R | app.sound-and-haptics | UiCueService | — | yes |
+| sound.music_volume | float | 0..1 | 0.8 | visitor | R | app.sound-and-haptics | the place's music (later) | — | yes |
+| sound.place | bool | — | on | visitor, wall | R | app.screens.settings-and-you | audio mix (later) | — | yes |
+| sound.vibration | bool | — | on | visitor | R | app.sound-and-haptics | UiCueService | visitor.vibration | yes |
+| sound.voice_volume | float | 0..1 | 1 | visitor | R | app.sound-and-haptics | GuideVoicePlayer | — | yes |
 
 ## 5 · Media (remembered on their screen) · donos: Media
 
 | id | kind | options | default | scope | store | Editor | reader | old names | in Settings |
 |---|---|---|---|---|---|---|---|---|---|
-| media.columns | int | 0..6 | 0 | visitor | R | 1.2.9 | MediaGalleryPage | — | no |
-| media.compare | choice | slide · fade | slide | visitor | R | 1.2.9 | MediaItemPage | — | no |
-| media.gyro | bool | — | off | visitor | R | 1.2.9 | PanoramaPiece | — | no |
-| media.place | choice | wall · screen | screen | visitor | R | 1.2.9 | MediaItemPage, MediaGalleryPage | — | no |
-| media.plan360 | bool | — | on | visitor | R | 1.2.9 | PanoramaPiece (B2) | — | no |
-| media.resume_ask | choice | ask · go_on · from_start | ask | wall | — (author only) | 1.2.9 | Media resume (B2) | — | no |
-| media.speed | float | 0.5 · 0.75 · 1 · 1.25 · 1.5 · 2 | 1 | visitor | R | 1.2.9 | ItemPlayback | — | no |
+| media.columns | int | 0..6 | 0 | visitor | R | app.design-system.media-kit | MediaGalleryPage | — | no |
+| media.compare | choice | slide · fade | slide | visitor | R | app.design-system.media-kit | MediaItemPage | — | no |
+| media.gyro | bool | — | off | visitor | R | app.design-system.media-kit | PanoramaPiece | — | no |
+| media.place | choice | wall · screen | screen | visitor | R | app.design-system.media-kit | MediaItemPage, MediaGalleryPage | — | no |
+| media.plan360 | bool | — | on | visitor | R | app.design-system.media-kit | PanoramaPiece (B2) | — | no |
+| media.resume_ask | choice | ask · go_on · from_start | ask | wall | — (author only) | app.design-system.media-kit | Media resume (B2) | — | no |
+| media.speed | float | 0.5 · 0.75 · 1 · 1.25 · 1.5 · 2 | 1 | visitor | R | app.design-system.media-kit | ItemPlayback | — | no |
 
 ## 6 · Your visit · donos: Find, Services
 
 | id | kind | options | default | scope | store | Editor | reader | old names | in Settings |
 |---|---|---|---|---|---|---|---|---|---|
-| find.view | choice | list · map | — | visitor | R | 1.3.7 | ViewModeControl (U-SET2) | — | no |
-| visit.maps | choice | ask · google · apple · phone | ask | visitor | R | 1.3.3 | Geo (later) | — | yes |
+| find.view | choice | list · map | — | visitor | R | app.screens.find | ViewModeControl (U-SET2) | — | no |
+| visit.maps | choice | ask · google · apple · phone | ask | visitor | R | app.screens.settings-and-you | Geo (later) | — | yes |
 
 Count: 40 keys (39 stored for the visitor, 1 the author's only).

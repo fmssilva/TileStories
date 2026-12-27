@@ -260,7 +260,7 @@ namespace TileStories.Services
 
         private void BuildPanel(IReadOnlyList<PlaceFloatKey> keys)
         {
-            _face.AddToClassList(Block + "__face");
+            _face.AddToClassList(Block + "__plate");
             _face.AddToClassList(PictureEdgeClass);
             _face.Add(new TsVolume { name = "volume" });
             Add(_face);

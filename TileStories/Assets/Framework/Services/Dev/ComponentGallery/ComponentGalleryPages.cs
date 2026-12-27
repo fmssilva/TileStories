@@ -473,6 +473,7 @@ namespace TileStories.DevTools
                 slots.Add(new WorldSlot { ItemId = title, Picture = backdrop, Slot = () => ScreenFrame.RectOf(row) });
             }
             wall.Add(dock);
+            page.PlaceIn(PagePlace.World, dock);
             wall.RegisterCallback<AttachToPanelEvent>(_ =>
             {
                 DemoWorldStage.UseIn(wall);

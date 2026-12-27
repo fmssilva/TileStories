@@ -13,14 +13,14 @@ namespace TileStories.Editor.Tests
         [SetUp, TearDown]
         public void Reset() => Helpers.ResetStaticState();
 
-        private static (HelperHandle Handle, EdgeIndicatorView Edge) Shown(string mark, double at)
+        private static (HelperHandle Handle, EdgeIndicatorView Edge) Shown(string mark, double at, HelperKind kind = HelperKind.Turn)
         {
             var app = new VisualElement();
             app.AddToClassList(ThemeController.AppClass);
             var host = new VisualElement();
             if (mark != null) host.AddToClassList(mark);
             app.Add(host);
-            var handle = Helpers.Show(HelperKind.Toward, HelperTarget.On(host, "motion"), host);
+            var handle = Helpers.Show(kind, HelperTarget.On(host, "motion"), host);
             handle.Pinned = at;
             var target = HelperTarget.On(host);
             target.Side = EdgeSide.Right;
@@ -48,6 +48,8 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual((0.42f, 1f), (edge.RunAlpha(0), edge.RunAlpha(1)), "rest toward the tip, the tip lit");
             Assert.AreEqual(0f, edge.StreakAlpha, "no streak");
             Assert.AreEqual(1f, edge.GlowAlpha, 1e-4f, "the light held full");
+            var (_, toward) = Shown(UiMotion.ReducedClass, 0.09, HelperKind.Toward);
+            Assert.AreEqual(((float)Helpers.TowardLow, 1f), (toward.RunAlpha(0), toward.RunAlpha(1)), "Toward holds its rest at its floor, --ts-cmp-helper-toward-low");
         }
 
         [Test]

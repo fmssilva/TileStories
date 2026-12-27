@@ -674,20 +674,8 @@
  {
   "type": "TileStories.Services.EdgeIndicatorView",
   "member": "GlowAlong",
-  "value": "180",
+  "value": "110",
   "token": "--ts-edge-glow-along"
- },
- {
-  "type": "TileStories.Services.EdgeIndicatorView",
-  "member": "GlowDepth",
-  "value": "26",
-  "token": "--ts-edge-glow-depth"
- },
- {
-  "type": "TileStories.Services.EdgeIndicatorView",
-  "member": "MidDepth",
-  "value": "8",
-  "token": "--ts-edge-mid-depth"
  },
  {
   "type": "TileStories.Services.EdgeIndicatorView",

@@ -17,14 +17,10 @@ namespace TileStories.Tests
     // The card's NavController (_3.2 step 3) on the REAL LivingRoomScene with The Lamp's real card: a jump raises the sheet and lands
     // the target block's slot top at the viewport's top (measured against the viewport itself, never a pixel constant), a late jump is
     // clamped to the range, Jump Opens Card To / Jump Motion / reduce motion do what they say, the spy is frozen while a jump glides
-    // and follows a real finger drag afterwards, the model is rebuilt on a live edit (scroll kept), a reveal and a point switch, a block
-    // asking the host jumps through the same controller, and every jump raises one nav_jump event.
     public partial class PoiCardNavSceneTests : SearchSceneFixture
     {
-        // A fresh wall before every test: the search UI keeps its field and results between tests, no reset seam (red on a shared wall: Escape_WhileTheSearchFieldHoldsTheWords)
         protected override string ReloadsEachTest => "the search UI keeps its field and results between tests, no reset seam (red on a shared wall: Escape_WhileTheSearchFieldHoldsTheWords)";
 
-        // The key a test jump reports as its element (no navigation element exists yet: step 5 adds the first)
         private const string Element = "scene_test_element";
         private const string Lamp = "lamp";
         private const string Painting = "painting";
@@ -41,7 +37,6 @@ namespace TileStories.Tests
 
         private RecordingCardEvents _events;
 
-        // An in-memory card state (a run never touches the developer's saved answers) and a sink that keeps the events
         [UnitySetUp]
         public IEnumerator UseAnInMemoryCardStateAndRecordTheEvents()
         {
@@ -51,16 +46,13 @@ namespace TileStories.Tests
             yield break;
         }
 
-        // ---------------- helpers ----------------
 
-        // One screen pixel in panel units: the run's pinned frame decides it, so it is measured, not assumed
         private float OnePixel => Sheet.Layer.panel.visualTree.layout.height / Screen.height;
 
         private float Range => NavScrollRule.Range(Scroll.contentContainer.layout.height, Scroll.contentViewport.layout.height);
 
         private VisualElement Slot(string blockKey) => Sheet.Stack.SlotOfBlock(blockKey);
 
-        // Where a slot's top sits in the viewport (0 = at its top), from the two elements' own screen rects
         private float TopInViewport(string blockKey) => Sheet.Stack.LandingElement(Slot(blockKey)).worldBound.yMin - Scroll.contentViewport.worldBound.yMin
             - Sheet.Stack.LandingInset;
 
@@ -83,7 +75,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
         }
 
-        // Push an edit the way the Editor's live applier does: a private copy of the running config, through the wall's own seam
         private IEnumerator Push(System.Action<WallConfigData> edit)
         {
             var copy = ConfigCopy();
@@ -92,7 +83,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
         }
 
-        // The last section whose first block can land at the viewport's top without the clamp, read at the current stop's geometry
         private int LatestUnclampedSection()
         {
             for (int i = Nav.Model.Sections.Count - 1; i >= 0; i--)
@@ -100,11 +90,9 @@ namespace TileStories.Tests
             return -1;
         }
 
-        // The section the reader is in, read from the SCREEN: the spy's own rule over each section's first slot as drawn
         private int SectionUnderTheSpyLine() =>
             CardTestInput.SectionUnderTheSpyLine(Scroll, Nav.Model, Sheet.Stack.SlotOfBlock);
 
-        // --ts-duration as the theme writes it (seconds): the one place the card's motion length lives
         private static float DurationToken()
         {
             var match = Regex.Match(CardTestInput.TokenFiles(), @"--ts-duration:\s*([0-9.]+)s\s*;");
@@ -112,13 +100,11 @@ namespace TileStories.Tests
             return float.Parse(match.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
         }
 
-        // ---------------- jumps ----------------
 
         [Category("Core")]
         [UnityTest]
         public IEnumerator AJumpFromPeek_RaisesTheCardToFullFirst_ThenLandsALateFamilysFirstBlockAtTheViewportTop_AndReportsOneNavJump()
         {
-            // - the section is chosen at Full's geometry (where the jump will land), then the card goes back to peek
             yield return Open(Lamp, SheetStopRule.Stop.Full);
             Assert.GreaterOrEqual(Nav.Model.Sections.Count, 3, "precondition: The Lamp's card has several sections");
             int index = LatestUnclampedSection();
@@ -147,10 +133,6 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator AJumpToABlockInTheFinalScreen_IsClampedToTheRange_AndTheSpyNamesTheLastSection()
         {
-            // - the case comes from the MEASURED layout, never a typed key: the first of the wall's long cards (The Lamp, then The Painting)
-            //   with a block in its final screen, and of those the lowest -- a navigation target or not. Since _3.3 P1b The Lamp's lowest
-            //   block (its Sources) is taller than the screen, so its top CAN reach the viewport's; the top strip (_3.2 step 5a) had already
-            //   done the same to its last TARGET
             string block = null;
             foreach (string poi in new[] { Lamp, Painting })
             {
@@ -168,13 +150,9 @@ namespace TileStories.Tests
             yield return Landed();
             Assert.AreEqual(Range, Scroll.scrollOffset.y, OnePixel, "clamped: the stack rests at the end of its range");
             Assert.Greater(TopInViewport(block), 0f, "so the block's top sits lower in the viewport");
-            // - _3.3 P4.4c1b: the LAST RUN's section -- the section of the card's last target laid out in the scroll (on an interleaved order
-            //   not the section whose first target comes last: The Lamp ends In AR, not Listen)
             Assert.AreEqual(LastRunsSection(), Nav.Current, "at the end of the range the last run's section is named: " + Nav.Model.Sections[LastRunsSection()].Key);
         }
 
-        // The section of the card's last target that sits shown in the scroll -- the last run the spy can name (read from the model and the
-        // stack's slots, never from Model.Runs)
         private int LastRunsSection()
         {
             var shown = Nav.Model.Targets.Where(t => Slot(t) != null && Sheet.Stack.IsInScroll(Slot(t)) && Slot(t).resolvedStyle.display == DisplayStyle.Flex).ToList();
@@ -217,7 +195,6 @@ namespace TileStories.Tests
             yield return Landed();
         }
 
-        // ---------------- the spy ----------------
 
         [UnityTest]
         public IEnumerator WhileASmoothJumpGlides_TheSpyStaysOnItsSection_ThenIsReleasedToTheScroll()
@@ -243,7 +220,6 @@ namespace TileStories.Tests
                 Assert.AreNotEqual(target, passing, "precondition: the glide is passing ANOTHER section (" + passing + ")");
                 Assert.AreEqual(target, Nav.Current, "frozen: the spy names the jump's section, not the one passing by");
 
-                // - past the glide AND the settle window (both one motion length): the jump must be over
                 now = Nav.Duration * 3f;
                 yield return Landed();
                 CollectionAssert.AreEqual(new[] { target }, changes, "one change for the whole jump: no flicker through the sections it passed");
@@ -254,7 +230,6 @@ namespace TileStories.Tests
                 Nav.CurrentChanged -= changes.Add;
             }
 
-            // - released: a real finger drag back up moves the spy again
             var viewport = Scroll.contentViewport.worldBound;
             yield return CardTestInput.TouchDrag(Scroll.panel, viewport.center, new Vector2(0f, viewport.height * 0.6f));
             yield return CardTestInput.Settle(0.6f);
@@ -269,14 +244,12 @@ namespace TileStories.Tests
             var viewport = Scroll.contentViewport.worldBound;
             var named = new List<int>();
 
-            // 1. one short drag from the top
             yield return CardTestInput.TouchDrag(Scroll.panel, viewport.center, new Vector2(0f, -viewport.height * 0.3f));
             yield return CardTestInput.Settle(0.6f);
             Assert.Greater(Scroll.scrollOffset.y, OnePixel, "precondition: a finger drag really scrolls the stack");
             Assert.AreEqual(SectionUnderTheSpyLine(), Nav.Current, "offset " + Scroll.scrollOffset.y + ": the section on screen");
             named.Add(Nav.Current);
 
-            // 2. drags until the reader is past the middle of the card
             for (int drag = 0; drag < 60 && Scroll.scrollOffset.y < Range * 0.5f; drag++)
             {
                 yield return CardTestInput.TouchDrag(Scroll.panel, viewport.center, new Vector2(0f, -viewport.height * 0.6f));
@@ -288,7 +261,6 @@ namespace TileStories.Tests
             Assert.AreEqual(SectionUnderTheSpyLine(), Nav.Current, "offset " + Scroll.scrollOffset.y + ": the section on screen");
             named.Add(Nav.Current);
 
-            // 3. drags to the very end
             for (int drag = 0; drag < 80 && Scroll.scrollOffset.y < Range - NavScrollRule.EndTolerance; drag++)
             {
                 yield return CardTestInput.TouchDrag(Scroll.panel, viewport.center, new Vector2(0f, -viewport.height * 0.6f));
@@ -302,7 +274,6 @@ namespace TileStories.Tests
             Assert.AreEqual(3, named.Distinct().Count(), "three offsets, three different sections named (" + string.Join(", ", named) + ")");
         }
 
-        // ---------------- rebuilt with the card ----------------
 
         [UnityTest]
         public IEnumerator ALiveEdit_RebuildsTheModel_AndKeepsTheScrollAndTheSection()
@@ -314,7 +285,6 @@ namespace TileStories.Tests
             var before = Nav.Model;
             float scrolled = Scroll.scrollOffset.y;
             string section = Nav.CurrentSection.Key;
-            // - DC-16: AR has no section of its own, its blocks are part of the group that joins it (Media)
             string arSection = NavBarRule.DefaultJoins[BuiltInFamilies.Ar];
             int arBefore = before.Sections.Single(s => s.Key == arSection).Count;
 
@@ -359,8 +329,7 @@ namespace TileStories.Tests
             Assert.IsTrue(Nav.Model.ShowsNavigation, "precondition: The Lamp's long card shows navigation");
             SelectionEventBus.Select("lamp_military");
             yield return CardTestInput.Settle();
-            // - DC-02/DC-15: its audio guide is a block of the card now (no hero chip), a target like the other four
-            Assert.AreEqual(5, Nav.Model.TargetCount, "Lamp - Military's own model: its 5 targets (_3.2 4.4; DC-15)");
+            Assert.AreEqual(6, Nav.Model.TargetCount, "Lamp - Military's own model: its 5 targets + the auto media strip (_3.2 4.4; DC-15; U-MD12)");
             Assert.IsFalse(Nav.Model.ShowsNavigation);
             Assert.AreEqual(0, Nav.Current, "a new point starts in its first section");
 
@@ -371,7 +340,6 @@ namespace TileStories.Tests
             Assert.IsFalse(Nav.JumpTo(0, Element), "a closed card jumps nowhere");
         }
 
-        // ---------------- a block asking the host ----------------
 
         [UnityTest]
         public IEnumerator ABlockAsksTheHost_ToScrollToABlock_ThroughTheSameController_ButNeverToAHiddenOne()

@@ -8,11 +8,9 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // The App tab's read-along on real text (DC-175, DC-176, LY2-07): a block's three lines, a caption on dark glass and a bubble, laid
-    // out on a real runtime panel (the shared PanelSettings' copy drawing into a texture, on a host the scene never saves). The glyph
-    // quads group into the text's words (DC-234), one band per line from the tail to the head, the tail kept on the line above at a
-    // break; the head glides through its word, Reduce Motion steps word by word; the look's head and tail tokens per mode; Detach
-    // leaves no layer.
+    // The App tab's read-along on real text, on a real runtime panel.
+    // Glyph quads group into words (DC-234), one band per line from tail to head; Reduce Motion steps word by word.
+    // The look's head and tail tokens per mode; Detach leaves no layer (DC-175, DC-176, LY2-07).
     [Category("Services")]
     public class TsReadAlongViewTests
     {
@@ -66,7 +64,6 @@ namespace TileStories.Tests
             return root;
         }
 
-        // A body text on `root` with the read-along on it, once its glyphs are grouped into words
         private IEnumerator Read(VisualElement root, System.Action<TsReadAlong> got, TextElement text = null, VisualElement holder = null)
         {
             text ??= new TsText(Words, "body");
@@ -108,8 +105,8 @@ namespace TileStories.Tests
             Assert.IsTrue(paint.HasUnderline, "the head word underlined");
             Assert.LessOrEqual(paint.Bands[1].X1, paint.Head.Value.xMin + 0.5f, "the band stops where the head starts (never lit twice)");
             Assert.Greater(paint.Bands[1].X1, read.Words[first2].xMax, "the space before the head is lit too: no hole");
-            Assert.AreEqual(0.58f, paint.HeadAlpha, 0.01f, "Premium light head: 46 % as seen (58 % in the linear blend)");
-            Assert.AreEqual(0.44f, read.TailColour.a, 0.01f, "the tail's strongest: 34 % as seen (44 % linear)");
+            Assert.AreEqual(0.735f, paint.HeadAlpha, 0.01f, "Premium light head: 58 % as seen (73.5 % in the linear blend, AT-261)");
+            Assert.AreEqual(0.60f, read.TailColour.a, 0.01f, "the tail's strongest: 44 % as seen (60 % linear, AT-261)");
         }
 
         [UnityTest]

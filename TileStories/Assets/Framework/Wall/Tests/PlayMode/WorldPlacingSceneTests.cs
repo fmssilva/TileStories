@@ -383,7 +383,8 @@ namespace TileStories.Tests
             Assert.IsTrue(piece.IsSnapped, "precondition: the visit flight snapped it");
             Assert.AreEqual(1, piece.Snaps);
             Assert.AreEqual(1, piece.View.Celebrations);
-            Assert.AreEqual(1, haptics.Played.Count, "one cue's haptic");
+            Assert.AreEqual(1, haptics.Played.Count, "one cue's haptic; last " + UiCueService.Last.Cue + "/" + UiCueService.Last.Haptic + "/" + UiCueService.Last.Level
+                + " vib " + UiCueService.VibrationOn + " sink " + (UiCueService.Haptics == haptics) + " set " + JsonUtility.ToJson(UiCueService.Settings));
             into.Add(piece);
             into.Add(haptics);
         }

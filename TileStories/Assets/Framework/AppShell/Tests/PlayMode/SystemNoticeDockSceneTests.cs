@@ -134,7 +134,7 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheThreeLooks_InEveryStyleAndMode_AreASolidInversePlate_EachItsOwnShape()
+        public IEnumerator TheThreeLooks_InEveryStyleAndMode_WearTheOneGlass_EachItsOwnShape()
         {
             Net.StandIn = NetState.Offline;
             yield return Frames();
@@ -154,9 +154,12 @@ namespace TileStories.Tests
                         bool hand = frame != null && frame.resolvedStyle.display == DisplayStyle.Flex && frame.Spec != null && frame.Spec.Shape != null;
                         var vol = plate.Q<TsVolume>();
                         var bg = hand && frame.Spec.Face.a > 0.05f ? frame.Spec.Face : vol != null ? vol.FaceColour : plate.resolvedStyle.backgroundColor;
-                        Assert.GreaterOrEqual(bg.a, 0.93f, at + (hand ? ": the hand frame's face solid, never glass" : ": the inverse face token, near solid (U4B M1), never glass"));
-                        float lum = 0.2126f * bg.linear.r + 0.7152f * bg.linear.g + 0.0722f * bg.linear.b;
-                        Assert.IsTrue(mode == "light" ? lum < 0.2f : lum > 0.5f, at + ": the inverse plate (dark in light mode, light in dark mode): " + lum);
+                        Color glass = default, ground = default;
+                        Assert.IsTrue(ThemeController.TryResolverFor(plate, out var theme) && theme.TryColour("--ts-surf-tone-inverse", out glass) && theme.TryColour("--ts-sheet-open", out ground), at + ": the look's tokens resolve");
+                        Assert.Less(Vector4.Distance(glass, bg), 0.02f, at + (hand ? ": the hand frame's face" : ": the plate") + " wears the one glass (valores --ts-surf-tone-inverse, 21 Dec, aae73a8b3): " + bg);
+                        var words = plate.Query<TextElement>().ToList().FirstOrDefault(t => !string.IsNullOrEmpty(t.text) && t.resolvedStyle.display == DisplayStyle.Flex);
+                        Assert.IsNotNull(words, at + ": the notice's words");
+                        Assert.GreaterOrEqual(Contrast(words.resolvedStyle.color, Color.Lerp(ground, bg, bg.a)), 4.5f, at + ": the words read on the plate over the paper ground (AA)");
                         var icon = plate.Q<TsStatusDot>() as VisualElement ?? plate.Q<VisualElement>("icon");
                         Assert.AreEqual(look == "edge", plate.Q("strip").resolvedStyle.display == DisplayStyle.Flex && plate.Q("strip").Q<TsVolume>() != null, at + ": the edge strip (a level-1 face in the state hue, not the retired border) only on Edge strip");
                         var iconVol = icon.Q<TsVolume>();
@@ -164,6 +167,13 @@ namespace TileStories.Tests
                         if (look == "disc") Assert.GreaterOrEqual(icon.resolvedStyle.borderTopLeftRadius * 2f, icon.resolvedStyle.width - 1f, at + ": a round disc");
                     }
                 }
+        }
+
+        private static float Contrast(Color a, Color b)
+        {
+            float L(Color c) => 0.2126f * c.linear.r + 0.7152f * c.linear.g + 0.0722f * c.linear.b;
+            float x = L(a), y = L(b);
+            return (Mathf.Max(x, y) + 0.05f) / (Mathf.Min(x, y) + 0.05f);
         }
     }
 }

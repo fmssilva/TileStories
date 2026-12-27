@@ -24,12 +24,12 @@ namespace TileStories.Wall
         public static void Register(SettingsRegistry keys)
         {
             const SettingScope both = SettingScope.Visitor | SettingScope.Wall;
-            keys.Declare(new SettingKey(Labels, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.3.3", reader: "the wall's labels (later)"));
-            keys.Declare(new SettingKey(Pointers, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.3.3", reader: "WorldPiece (placing edge), EdgeGuide (later)"));
-            keys.Declare(new SettingKey(TileLife, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.3.3", reader: "Wall Life (later)"));
-            keys.Declare(new SettingKey(Minimap, Owner, SettingArea.Wall, SettingKind.Choice, "auto", options: "auto|always|off", scope: both, editorRow: "1.3.3", reader: "WallPlanFlow (the wall plan when pointing away)"));
-            keys.Declare(new SettingKey(Photo, Owner, SettingArea.Wall, SettingKind.Bool, "off", editorRow: "1.3.3", reader: "the wall in AR (later)"));
-            keys.Declare(new SettingKey(Hints, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "1.2.8", reader: "WorldPiece (outline, arrow), StandingFlow (person chevron, pill)"));
+            keys.Declare(new SettingKey(Labels, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "app.screens.settings-and-you", reader: "the wall's labels (later)"));
+            keys.Declare(new SettingKey(Pointers, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "app.screens.settings-and-you", reader: "WorldPiece (placing edge), EdgeGuide (later)"));
+            keys.Declare(new SettingKey(TileLife, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "app.screens.settings-and-you", reader: "Wall Life (later)"));
+            keys.Declare(new SettingKey(Minimap, Owner, SettingArea.Wall, SettingKind.Choice, "auto", options: "auto|always|off", scope: both, editorRow: "app.screens.settings-and-you", reader: "WallPlanFlow (the wall plan when pointing away)"));
+            keys.Declare(new SettingKey(Photo, Owner, SettingArea.Wall, SettingKind.Bool, "off", editorRow: "app.screens.settings-and-you", reader: "the wall in AR (later)"));
+            keys.Declare(new SettingKey(Hints, Owner, SettingArea.Wall, SettingKind.Bool, "on", scope: both, editorRow: "app.design-system.in-the-world", reader: "WorldPiece (outline, arrow), StandingFlow (person chevron, pill)"));
         }
 
         public static int VersionOf(string family) => Versions.TryGetValue(family ?? "", out int version) ? version

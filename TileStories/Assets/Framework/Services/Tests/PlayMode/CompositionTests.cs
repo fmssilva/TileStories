@@ -25,7 +25,7 @@ namespace TileStories.Tests
     {
         private const string ScenePath = FrameworkPaths.ComponentGalleryScene;
         public static readonly string[] Controls = { "TsButton", "TsIconButton", "TsAvatarButton", "TsChip", "TsChipRow", "TsSegmented", "TsSlider", "TsSwitch", "TsField", "TsListRow", "TsOpenRow", "TsMediaTile", "TsPictureLink", "TsPressable", "TsChevron", "TsPointMarker" };
-        public static readonly string[] Gestures = { "TsItemBar", "TsTimeline", "TsCompare", "TsSheet", "TsGrabber", "TsNavBar", "TsTopBar", "TsPanelBar", "TsFilterPanel", "TsTransport", "TsMini", "TsCommandRows", "TsVoiceRecorder", "TsMediaGrid", "TsScroll", "TsProgress", "EdgeIndicatorView", "TsMiniPlan", "TsChoice", "TsBubble", "TsNotice", "TsTextPanel", "TsMaskedImage", "TsDots" };
+        public static readonly string[] Gestures = { "TsItemBar", "TsTimeline", "TsCompare", "TsSheet", "TsGrabber", "TsNavBar", "TsTopBar", "TsPanelBar", "TsFilterPanel", "TsTransport", "TsMini", "TsCommandRows", "TsVoiceRecorder", "TsMediaGrid", "TsScroll", "TsProgress", "EdgeIndicatorView", "TsMiniPlan", "TsChoice", "TsBubble", "TsNotice", "TsTextPanel", "TsMaskedImage", "TsDots", "TsPlaceFloat" };
         public static readonly string[] Buttons = { "TsButton", "TsIconButton", "TsAvatarButton", "TsChip", "TsSegmented" };
         private static readonly long[] Taps = { EventBase<ClickEvent>.TypeId(), EventBase<PointerDownEvent>.TypeId(), EventBase<PointerUpEvent>.TypeId() };
         private static readonly FieldInfo Registry = typeof(CallbackEventHandler).GetField("m_CallbackRegistry", BindingFlags.Instance | BindingFlags.NonPublic);

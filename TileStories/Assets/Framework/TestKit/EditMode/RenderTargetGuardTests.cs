@@ -7,15 +7,9 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // The render-target rule of _3.3 R15.2, held by a scan of the source of EVERY domain. Each target has its folders: a domain's
-    // Runtime/**/World/ (uGUI), Runtime/**/Screen/ (UI Toolkit, the screen panel), a domain's Runtime/Blocks/ and Runtime/Elements/ (UI
-    // Toolkit, ANY panel -- screen or world; the card's today). What draws on any panel must not depend on the card's SHEET, so drawing a
-    // block on a world panel later is a hosting job, not a rewrite:
-    //   - Blocks/ and Elements/ never name a sheet / host type, the screen PanelSettings or Screen.width / height
-    //   - no UnityEngine.UI / TMPro in a UI Toolkit folder (Screen/, Blocks/, Elements/)
-    //   - no UnityEngine.UIElements in World/
-    // The views that break the rule TODAY are listed in ONE allow-list below, a reason per line (S2 removes the sheet ones; the world panels' UI Toolkit is decided, UP-10), and an entry the scan
-    // no longer needs fails the test, so the list can only shrink. Comments and string literals are not code and are not scanned.
+    // The render-target rule (_3.3 R15.2), held by a scan of every domain.
+    // Runtime/**/World/ is uGUI, Runtime/**/Screen/ UI Toolkit on the screen, Blocks/ and Elements/ UI Toolkit on any panel: they never name a sheet or host type, the screen PanelSettings or Screen.width/height; no UnityEngine.UI or TMPro in a UI Toolkit folder, no UnityEngine.UIElements in World/.
+    // Today's breaks are in ONE allow-list, a reason per line (the world panels' UI Toolkit is decided, UP-10); a stale line fails, so it only shrinks. Comments and strings are not scanned.
     [Category("TestKit")]
     public class RenderTargetGuardTests
     {
@@ -31,16 +25,13 @@ namespace TileStories.Tests
         private static readonly Regex Ugui = new(@"\bUnityEngine\.UI(?![A-Za-z0-9_])|\bTMPro\b");
         private static readonly Regex Uitk = new(@"\bUnityEngine\.UIElements\b");
 
-        // Comments, then string / char literals, blanked in ONE left-to-right pass (a "//" inside a string is not a comment)
         private static readonly Regex NotCode = new(
             @"//[^\n]*|/\*.*?\*/|@""(?:[^""]|"""")*""|""(?:[^""\\\n]|\\.)*""|'(?:[^'\\\n]|\\.)'", RegexOptions.Singleline);
 
-        // - "folder/relative/File.cs | rule": the views S2 untangles, each with why it names the sheet today
         private static readonly Dictionary<string, string> AllowList = new()
         {
             ["Card/Runtime/Blocks/Navigation/NavContentsBlockView.cs | " + SheetType] =
                 "holds the sheet's NavController (_nav) for the model and the jump: S2 reads both through BlockBindContext",
-            // The world container's panels are UI Toolkit documents in World Space by decision (UP-10, WP-69): these stay, not S2's
             ["Wall/Runtime/Panel/World/WallPanelView.cs | " + UitkInWorld] = "owns the panel's World Space UIDocument (UP-10)",
             ["Wall/Runtime/Panel/World/UiDocumentContent.cs | " + UitkInWorld] = "a UI Toolkit element as a panel's content (WP-69)",
             ["Wall/Runtime/Panel/World/WorldLayer.cs | " + UitkInWorld] = "reads the screen rows' UI Toolkit bounds to bound the world's band",
@@ -49,17 +40,23 @@ namespace TileStories.Tests
             ["Wall/Runtime/OnTap/World/OnTapHost.cs | " + UitkInWorld] = "holds On tap's element hidden until its entrance (style.opacity; OT-31, WP-69)",
             ["Wall/Runtime/Panel/World/ChosenPlaceGuide.cs | " + UitkInWorld] = "the chosen place's Show frame and edge guide, drawn on the WorldLayer's UI Toolkit host (DC-88, UP-10)",
             ["Wall/Runtime/Panel/World/AzuWorldView.cs | " + UitkInWorld] = "Azu's figure on the wall, drawn on the WorldLayer's UI Toolkit host (DC-178, UP-10)",
+            ["Wall/Runtime/Panel/World/PageItemLaid.cs | " + UitkInWorld] = "an item page's item laid in the world: the page's head and dock as UI Toolkit screen rows (U-MD10, UP-10)",
+            ["Wall/Runtime/Panel/World/PieceControlsView.cs | " + UitkInWorld] = "a laid piece's kit controls in the world's own UI Toolkit document (WorldLayer.WorldRoot, UP-10)",
+            ["Wall/Runtime/Panel/World/PieceGestures.cs | " + UitkInWorld] = "the laid pieces' touches: a finger on screen UI or a piece's controls is theirs (ScreenUIHit, UP-10)",
+            ["Wall/Runtime/Panel/World/PieceGizmoView.cs | " + UitkInWorld] = "the move arrows (TsMoveArrows) seated in the piece controls row's UI Toolkit host (UP-10)",
+            ["Wall/Runtime/Panel/World/PlacingAidsView.cs | " + UitkInWorld] = "a laid piece's screen aids (Helpers.Show) drawn on the world's UI Toolkit screen layer (UP-10)",
+            ["Wall/Runtime/Panel/World/WallPlanFlow.cs | " + UitkInWorld] = "the wall plan's kit TsMiniPlan on the world's UI Toolkit screen layer (UP-10)",
+            ["Wall/Runtime/Panel/World/WorldLayers.cs | " + UitkInWorld] = "the depth and draw-order door: gives the screen rows their UI Toolkit host (WorldRoot, UP-10)",
+            ["Wall/Runtime/Panel/World/WorldPanel.cs | " + UitkInWorld] = "an asked wall panel's coming, rest and going: its parts are the panel's UI Toolkit elements (UP-10)",
+            ["Wall/Runtime/Panel/World/WorldPanelAsk.cs | " + UitkInWorld] = "what a client hands its place to open a panel: its UI Toolkit content and parts (UP-10)",
         };
 
-        // The folders of each render target under a root; a violation is reported as "path relative to the root | rule"
         private sealed class Targets
         {
             public string Root;
             public IEnumerable<string> AnyPanel, Screen, World;
         }
 
-        // The real layout, every domain: a domain's Runtime/Blocks/ and Runtime/Elements/ draw on any panel; every Runtime/**/Screen/ folder
-        // is the screen panel; every Runtime/**/World/ folder is uGUI in the world. Paths are relative to Framework/.
         private static Targets Real() => new()
         {
             Root = FrameworkPaths.Framework,
@@ -75,12 +72,10 @@ namespace TileStories.Tests
                 .Where(d => Regex.IsMatch(d.Substring(FrameworkPaths.Framework.Length), @"^/[^/]+/Runtime/"))
                 .OrderBy(d => d, System.StringComparer.Ordinal).ToList();
 
-        // Every .cs under the folders (a folder nested in another is read once)
         private static List<string> Files(IEnumerable<string> folders) =>
             folders.Where(Directory.Exists).SelectMany(d => Directory.GetFiles(d, "*.cs", SearchOption.AllDirectories))
                 .Select(p => p.Replace('\\', '/')).Distinct().ToList();
 
-        // The violations of every .cs in the targets' folders, as "relative path | rule"
         private static List<string> Scan(Targets targets)
         {
             var found = new List<string>();
@@ -103,7 +98,6 @@ namespace TileStories.Tests
             return found.Distinct().OrderBy(s => s, System.StringComparer.Ordinal).ToList();
         }
 
-        // The scan reads the real folders: not vacuous (every target's folders hold the code the rule is about)
         [Test]
         public void TheScan_ReadsTheRealFolders()
         {
@@ -124,7 +118,6 @@ namespace TileStories.Tests
                 "today the any-panel folders of every domain are the card's Blocks/ and Elements/");
         }
 
-        // Every violation the scan finds is in the allow-list with a reason, and every allow-list line is still a violation
         [Test]
         public void EveryViolation_IsAllowListedWithAReason_AndNoAllowListLineIsStale()
         {
@@ -136,8 +129,6 @@ namespace TileStories.Tests
             Assert.IsTrue(AllowList.Values.All(reason => !string.IsNullOrWhiteSpace(reason)), "every allow-list line says why");
         }
 
-        // The scan catches what it is for, on planted files in a throwaway ui root: each forbidden reference is red and names its file,
-        // while the same words in a comment or a string are not code
         [Test]
         public void ThePlantedViolations_AreFound_ByFileAndRule_AndCommentsAreNot()
         {

@@ -1,3 +1,4 @@
+// The POI Editor's scene rig: build, refresh, capture and clear its markers.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -24,28 +25,17 @@ namespace TileStories.Editor
                 var child = rig.Find(poi.id);
                 if (child == null) continue;
 
-                // Config is the source of truth for the edit-scene yaw; re-apply on
-                // every visual refresh so undo/redo/field edits don't drift the
-                // Scene-view preview away from the stored angle.
                 child.localRotation = PoiRotationResolver.ToEulerQuaternion(poi.editor_rotation_x_deg, poi.editor_rotation_deg, poi.editor_rotation_z_deg);
 
-                // Reuse shared configuration logic.
                 ConfigureRigChild(poi, child, settings);
             }
         }
 
-        // Resolve the wall-level marker look (its WallMarkerStyle included) ONCE per
-        // refresh -- the same MarkerVisualSettings.Resolve the running wall uses (_2.2.1 section 5).
-        // Passes _wallFontLibrary too (2026-09-24 fix): without it, a wall's own font override
-        // rendered correctly in Play Mode (WallSession resolves it) but never in the Scene-view
-        // rig, since Resolve silently treats a missing font library as "use the framework default".
         private MarkerVisualSettings PrepareRigVisuals()
         {
             return MarkerVisualSettings.Resolve(_config, _wallIconLibrary, _wallFontLibrary);
         }
 
-        // Configures a single rig child with all visual settings (MarkerView, POIAnchor, etc.).
-        // Shared by PopulateRig, RefreshRigVisuals and the per-POI add-flow so all use identical setup.
         internal void ConfigureRigChild(POIData poi, Transform child, MarkerVisualSettings settings)
         {
             if (_config == null || child == null) return;
@@ -123,7 +113,6 @@ namespace TileStories.Editor
 
         private Transform GetExistingRig()
         {
-            // Search for POIEditorRig in the scene
             var rigObject = GameObject.Find("POIEditorRig");
             return rigObject != null ? rigObject.transform : null;
         }
@@ -134,8 +123,13 @@ namespace TileStories.Editor
             if (existing != null)
                 return existing;
 
+            var anchor = GameObject.Find("PlacementCorrectionAnchor");
+            if (anchor == null)
+                return null;
+
             var go = new GameObject("POIEditorRig");
             Undo.RegisterCreatedObjectUndo(go, "Create POIEditorRig");
+            go.transform.SetParent(anchor.transform, false);
             go.transform.localPosition = Vector3.zero;
             go.transform.localRotation = Quaternion.identity;
             go.transform.localScale = Vector3.one;
@@ -148,11 +142,6 @@ namespace TileStories.Editor
             return rig != null ? rig.childCount : 0;
         }
 
-        // "Load & Populate Rig": reload the wall's data and rebuild the rig from it. The reload replaces
-        // the in-memory config AND every rig marker, so when that would lose work (markers moved
-        // since the last save, unsaved config edits) ONE question lists what, and every button does
-        // exactly what it says: Save & Reload keeps the work (saved first), Discard & Reload drops
-        // it, Cancel changes nothing. Nothing to lose = no question.
         private void LoadAndPopulateRig()
         {
             int movedCount = 0;
@@ -164,15 +153,14 @@ namespace TileStories.Editor
             {
                 var answer = EditorDecision.Ask(BuildReloadQuestion(movedCount, hasUnsavedEdits));
                 if (answer == DecisionAnswer.Confirm)
-                    SaveAllToJson(); // CapturePositions + SaveConfig: the reload then reads the work back
+                    SaveAllToJson();
                 else if (answer != DecisionAnswer.Alternative)
-                    return; // Cancel (or Esc / X) -> stay, lose nothing.
+                    return;
             }
 
             PopulateRig();
         }
 
-        // Pure: the Load & Populate question, listing exactly what a reload would drop
         internal static DecisionRequest BuildReloadQuestion(int movedCount, bool hasUnsavedEdits)
         {
             var lines = new List<string> { "Reloading replaces the config and every rig marker with what the saved data holds. It would drop:" };
@@ -189,10 +177,6 @@ namespace TileStories.Editor
             };
         }
 
-        // Bring the rig's markers in line with the config's places after an Undo or Redo (idsBefore: the places before the step):
-        // a gone place's marker leaves; a place the step brought back gets one at its stored position, only when the rig showed
-        // every place before (Play clears the rig: an Undo there must not lay a stand-in set over the running wall). Markers that
-        // stay keep their place (an Edit Mode drag not yet saved is kept); in Play they take their stored one (a drag is written at once)
         private void ReconcileRigPlaces(ICollection<string> idsBefore)
         {
             var rig = GetExistingRig();
@@ -261,9 +245,6 @@ namespace TileStories.Editor
                 return;
             }
 
-            // Rebuilding the rig IS what Load & Populate means, and LoadAndPopulateRig already asked
-            // about anything that would be lost, so the old markers go without a further question
-            // (undoable with Edit > Undo, like Clear Rig).
             for (int i = rig.childCount - 1; i >= 0; i--)
                 Undo.DestroyObjectImmediate(rig.GetChild(i).gameObject);
 
@@ -325,7 +306,6 @@ namespace TileStories.Editor
                     continue;
                 }
 
-                // Rig is at origin, so localPosition == world position
                 Vector3 localPos = markerTransform.localPosition;
 
                 poi.position = new PositionData
@@ -335,15 +315,6 @@ namespace TileStories.Editor
                     z = localPos.z
                 };
 
-                // Capture the marker's full edit-scene rotation (pitch/yaw/roll) so the
-                // developer's scene-rotate tool changes persist into config on Save. The
-                // Y axis maps to the legacy editor_rotation_deg (yaw); X/Z are the new
-                // pitch/roll fields added alongside it. Skipped while Edit-Mode orientation
-                // preview is active (_2.1_Marker_Orientation.md section 14) -- the rig's
-                // current localRotation is the PREVIEW, not an authored edit, and capturing
-                // it would silently corrupt the stored angles.
-                // Also skipped for a Verified POI: its facing is locked, so the rig can only
-                // differ from the stored angles by an edit the lock is about to revert.
                 if (_config.orientation_settings?.edit_mode_preview_enabled != true && !poi.position_verified)
                 {
                     Vector3 euler = markerTransform.localRotation.eulerAngles;
@@ -360,9 +331,6 @@ namespace TileStories.Editor
             Repaint();
         }
 
-        // Block 7 (_2.1_Marker_Orientation.md section 14): Edit-Mode orientation preview.
-        // True only while a preview tick has actually run this session; used to know
-        // whether the rig's rotations need restoring when the toggle switches off.
         private bool _orientationPreviewWasActive;
 
         private void HandleOrientationPreviewSceneGui(SceneView sceneView)
@@ -382,12 +350,6 @@ namespace TileStories.Editor
             sceneView.Repaint();
         }
 
-        // The single orientation evaluation per repaint, decoupled from SceneView so it
-        // is directly testable (mirrors SyncPoiRotationFromScene's own "pure logic,
-        // Tier-0 testable" split). Calls the SAME MarkerOrientationResolver the Play-Mode
-        // path (MarkerBillboard.LateUpdate) uses -- never a parallel implementation.
-        // MonoBehaviour.LateUpdate does not tick in Edit Mode, which is why this exists
-        // at all rather than just letting the rig's MarkerBillboard components run.
         internal void ApplyOrientationPreview(Camera previewCamera)
         {
             Transform rig = GetExistingRig();
@@ -418,10 +380,6 @@ namespace TileStories.Editor
             }
         }
 
-        // Label and Badge counter-rotate independently of the root (MarkerChildOrientation).
-        // MarkerBillboard.Configure is NOT used here: it snapshots the root's localRotation as
-        // "authored", and under preview that rotation is the preview itself. Configure only the
-        // children, then Tick them against the root's final rotation, like MarkerBillboard does.
         private static void TickPreviewChildren(Transform marker, OrientationSettings settings, Vector3 screenUp, Vector3 upReference)
         {
             foreach (var childOrientation in marker.GetComponentsInChildren<MarkerChildOrientation>(true))
@@ -434,9 +392,6 @@ namespace TileStories.Editor
             }
         }
 
-        // Restores every rig child's localRotation from the stored config angles.
-        // Called when preview switches off, so a preview session never leaves the rig
-        // showing a rotation that was never actually authored.
         internal void RestoreRigRotationsFromConfig()
         {
             Transform rig = GetExistingRig();
@@ -448,7 +403,6 @@ namespace TileStories.Editor
                 if (child == null) continue;
                 child.localRotation = PoiRotationResolver.ToEulerQuaternion(poi.editor_rotation_x_deg, poi.editor_rotation_deg, poi.editor_rotation_z_deg);
 
-                // "inherit" resolves to identity, so this puts Label/Badge back exactly as authored.
                 TickPreviewChildren(child, new OrientationSettings(), Vector3.up, Vector3.up);
             }
         }

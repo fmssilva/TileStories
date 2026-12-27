@@ -21,23 +21,23 @@ namespace TileStories.Services
         public static void Register(SettingsRegistry keys)
         {
             const SettingScope both = SettingScope.Visitor | SettingScope.Wall;
-            keys.Declare(new SettingKey(LookTheme, Owner, SettingArea.Look, SettingKind.Choice, "", optionsFrom: "the wall's themes", scope: both, field: "theme", oldKeys: OldTheme, editorRow: "1.2", reader: "ProfileService"));
-            keys.Declare(new SettingKey(LookMode, Owner, SettingArea.Look, SettingKind.Choice, "phone", optionsFrom: "the theme's modes, phone", scope: both, field: "mode", editorRow: "1.2", reader: "ProfileRule"));
-            keys.Declare(new SettingKey(LookText, Owner, SettingArea.Look, SettingKind.Choice, "phone", options: "phone|s|m|l|xl", field: "text", editorRow: "1.3.3", reader: "TextStepRule"));
-            keys.Declare(new SettingKey(LookLang, Owner, SettingArea.Look, SettingKind.Choice, "", optionsFrom: "the wall's languages, phone", scope: both, field: "lang", editorRow: "8.1", reader: "LanguageRule"));
-            keys.Declare(new SettingKey(GuideAudience, Owner, SettingArea.Guide, SettingKind.Choice, "", optionsFrom: "App 1.1 audiences", field: "audience", editorRow: "1.1", reader: "ProfileRule"));
-            keys.Declare(new SettingKey(GuideLength, Owner, SettingArea.Guide, SettingKind.Choice, "", optionsFrom: "App 1.1 depths", field: "length", editorRow: "1.1", reader: "ProfileRule"));
+            keys.Declare(new SettingKey(LookTheme, Owner, SettingArea.Look, SettingKind.Choice, "", optionsFrom: "the wall's themes", scope: both, field: "theme", oldKeys: OldTheme, editorRow: "app.design-system", reader: "ProfileService"));
+            keys.Declare(new SettingKey(LookMode, Owner, SettingArea.Look, SettingKind.Choice, "phone", optionsFrom: "the theme's modes, phone", scope: both, field: "mode", editorRow: "app.design-system", reader: "ProfileRule"));
+            keys.Declare(new SettingKey(LookText, Owner, SettingArea.Look, SettingKind.Choice, "phone", options: "phone|s|m|l|xl", field: "text", editorRow: "app.screens.settings-and-you", reader: "TextStepRule"));
+            keys.Declare(new SettingKey(LookLang, Owner, SettingArea.Look, SettingKind.Choice, "", optionsFrom: "the wall's languages, phone", scope: both, field: "lang", editorRow: "words.languages", reader: "LanguageRule"));
+            keys.Declare(new SettingKey(GuideAudience, Owner, SettingArea.Guide, SettingKind.Choice, "", optionsFrom: "App 1.1 audiences", field: "audience", editorRow: "app.profiles", reader: "ProfileRule"));
+            keys.Declare(new SettingKey(GuideLength, Owner, SettingArea.Guide, SettingKind.Choice, "", optionsFrom: "App 1.1 depths", field: "length", editorRow: "app.profiles", reader: "ProfileRule"));
             keys.Declare(new SettingKey(GuideInterests, Owner, SettingArea.Guide, SettingKind.List, "", optionsFrom: "App 1.1 interests", field: "interests", reader: "Guide"));
-            keys.Declare(new SettingKey(SoundCues, Owner, SettingArea.Sound, SettingKind.Bool, "on", oldKeys: OldSounds, editorRow: "1.4", reader: "UiCueService"));
-            keys.Declare(new SettingKey(SoundVibration, Owner, SettingArea.Sound, SettingKind.Bool, "on", oldKeys: OldVibration, editorRow: "1.4", reader: "UiCueService"));
-            keys.Declare(new SettingKey(SoundPlace, Owner, SettingArea.Sound, SettingKind.Bool, "on", scope: both, editorRow: "1.3.3", reader: "audio mix (later)"));
-            keys.Declare(new SettingKey(VoiceVolume, Owner, SettingArea.Sound, SettingKind.Float, "1", range: "0..1", editorRow: "1.4", reader: "GuideVoicePlayer"));
-            keys.Declare(new SettingKey(MusicVolume, Owner, SettingArea.Sound, SettingKind.Float, "0.8", range: "0..1", editorRow: "1.4", reader: "the place's music (later)"));
-            keys.Declare(new SettingKey(EffectsVolume, Owner, SettingArea.Sound, SettingKind.Float, "1", range: "0..1", editorRow: "1.4", reader: "UiCueService"));
-            keys.Declare(new SettingKey(HapticStrength, Owner, SettingArea.Sound, SettingKind.Float, "1", range: "0..1", editorRow: "1.4", reader: "UiCueService"));
-            keys.Declare(new SettingKey(SoundCaptions, Owner, SettingArea.Sound, SettingKind.Bool, "on", editorRow: "1.2.9", reader: "VideoPiece, Guide"));
+            keys.Declare(new SettingKey(SoundCues, Owner, SettingArea.Sound, SettingKind.Bool, "on", oldKeys: OldSounds, editorRow: "app.sound-and-haptics", reader: "UiCueService"));
+            keys.Declare(new SettingKey(SoundVibration, Owner, SettingArea.Sound, SettingKind.Bool, "on", oldKeys: OldVibration, editorRow: "app.sound-and-haptics", reader: "UiCueService"));
+            keys.Declare(new SettingKey(SoundPlace, Owner, SettingArea.Sound, SettingKind.Bool, "on", scope: both, editorRow: "app.screens.settings-and-you", reader: "audio mix (later)"));
+            keys.Declare(new SettingKey(VoiceVolume, Owner, SettingArea.Sound, SettingKind.Float, "1", range: "0..1", editorRow: "app.sound-and-haptics", reader: "GuideVoicePlayer"));
+            keys.Declare(new SettingKey(MusicVolume, Owner, SettingArea.Sound, SettingKind.Float, "0.8", range: "0..1", editorRow: "app.sound-and-haptics", reader: "the place's music (later)"));
+            keys.Declare(new SettingKey(EffectsVolume, Owner, SettingArea.Sound, SettingKind.Float, "1", range: "0..1", editorRow: "app.sound-and-haptics", reader: "UiCueService"));
+            keys.Declare(new SettingKey(HapticStrength, Owner, SettingArea.Sound, SettingKind.Float, "1", range: "0..1", editorRow: "app.sound-and-haptics", reader: "UiCueService"));
+            keys.Declare(new SettingKey(SoundCaptions, Owner, SettingArea.Sound, SettingKind.Bool, "on", editorRow: "app.design-system.media-kit", reader: "VideoPiece, Guide"));
             keys.Declare(new SettingKey(MotionReduce, Owner, SettingArea.Sound, SettingKind.Choice, MotionPhone, options: "phone|full|calm|reduced", field: "motion", reader: "ProfileRule, MotionRule"));
-            keys.Declare(new SettingKey(VisitMaps, Owner, SettingArea.Visit, SettingKind.Choice, "ask", options: "ask|google|apple|phone", editorRow: "1.3.3", reader: "Geo (later)"));
+            keys.Declare(new SettingKey(VisitMaps, Owner, SettingArea.Visit, SettingKind.Choice, "ask", options: "ask|google|apple|phone", editorRow: "app.screens.settings-and-you", reader: "Geo (later)"));
         }
     }
 }

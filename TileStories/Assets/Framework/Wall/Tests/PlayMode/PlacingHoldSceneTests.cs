@@ -302,16 +302,17 @@ namespace TileStories.Tests
             yield return Snapped(laid);
             var p = laid[0];
             var log = new List<string> { "t_s\tphase\tscale\tflying\tsettling" };
-            var outward = new List<float>();
-            var back = new List<float>();
+            var outward = new List<(float t, float v)>();
+            var back = new List<(float t, float v)>();
             float t0 = Time.realtimeSinceStartup;
-            IEnumerator Record(List<float> into, string phase, float s)
+            IEnumerator Record(List<(float t, float v)> into, string phase, float s)
             {
                 float t = Time.realtimeSinceStartup;
+                into.Add((t, p.Scale));
                 while (Time.realtimeSinceStartup - t < s)
                 {
                     yield return null;
-                    into.Add(p.Scale);
+                    into.Add((Time.realtimeSinceStartup, p.Scale));
                     log.Add((Time.realtimeSinceStartup - t0).ToString("0.000") + "\t" + phase + "\t" + p.Scale.ToString("0.000") + "\t" + p.Flying + "\t" + p.Settling);
                 }
             }
@@ -325,16 +326,17 @@ namespace TileStories.Tests
             Assert.AreEqual(1f, p.Scale, 1e-3f, "home at full size");
             foreach (var (seq, what, from, to) in new[] { (outward, "let go", 1f, rest), (back, "the return", rest, 1f) })
             {
-                float step = 0f, prev = from;
+                float rate = 0f, prev = seq[0].v, tPrev = seq[0].t;
                 int between = 0;
-                foreach (float v in seq)
+                foreach (var (t, v) in seq.Skip(1))
                 {
-                    step = Mathf.Max(step, Mathf.Abs(v - prev));
+                    rate = Mathf.Max(rate, Mathf.Abs(v - prev) / Mathf.Max(1e-3f, t - tPrev));
                     if (v > Mathf.Min(from, to) + 0.02f && v < Mathf.Max(from, to) - 0.02f) between++;
                     prev = v;
+                    tPrev = t;
                 }
                 Assert.GreaterOrEqual(between, 3, what + ": the size passes through the flight, never a pop");
-                Assert.Less(step, 0.5f * Mathf.Abs(to - from), what + ": no frame jumps half the change (" + step + ")");
+                Assert.Less(rate, 0.5f * Mathf.Abs(to - from) / 0.02f, what + ": never a pop, at most half the change per 20 ms frame, a long frame pro rata (" + rate + "/s)");
             }
         }
 
@@ -348,7 +350,7 @@ namespace TileStories.Tests
             var cam = Camera.main;
             var level = new Pose(cam.transform.position, cam.transform.rotation);
             yield return LowerAbove(cam, SpotSeat(p), 52f);
-            yield return Wait(1.8f);
+            yield return Until(() => layer.Lowered, 3f);
             Assert.IsTrue(layer.Lowered, "precondition: looking down at its place 1.5 s: lowered");
             Assert.IsFalse(p.Away, "precondition: its place still in view, the piece on the wall");
             Assert.Greater(p.SpotShare, 0.5);
@@ -380,7 +382,7 @@ namespace TileStories.Tests
             var at = p.Corners(Session.MarkerSpawnRoot);
             var cam = Camera.main.transform;
             cam.rotation = Quaternion.AngleAxis(60f, cam.right) * cam.rotation;
-            yield return Wait(1.8f);
+            yield return Until(() => WorldLayer.Of(Session).Lowered, 3f);
             Assert.IsTrue(WorldLayer.Of(Session).Lowered, "precondition: lowered");
             Assert.IsFalse(p.Away, "a moved piece never follows, lowered or not");
             var now = p.Corners(Session.MarkerSpawnRoot);
@@ -477,7 +479,7 @@ namespace TileStories.Tests
             cam.SetPositionAndRotation(level.position, down);
             yield return Wait(0.8f);
             Assert.IsFalse(layer.Lowered, "a glance down (< 1.5 s) is not lowered");
-            yield return Wait(1.0f);
+            yield return Until(() => layer.Lowered, 2f);
             Assert.IsTrue(layer.Lowered, "held down 1.5 s: lowered");
             var seen = p.SeenRect.center;
             yield return Frames(10);

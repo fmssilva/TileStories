@@ -10,9 +10,8 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The build guard for developer-only switches (_5.1 "Dev-only features and build safety"): which
-    // switches ON in a config would really change the shipped app, per kind of build. The modal
-    // "Build anyway?" dialog is not clicked by tests; its decision logic is what is proven here.
+    // The build guard for developer-only switches (_5.1 Dev-only features).
+    // Which switches ON in a config would really change the shipped app, per kind of build. The modal "Build anyway?" dialog is not clicked by tests; its decision logic is what is proven here.
     [Category("AppShell")]
     public class DevFeatureBuildGuardTests
     {
@@ -23,8 +22,6 @@ namespace TileStories.Editor.Tests
             return config;
         }
 
-        // A key in a build: the keys file's NAME_KEY values of 16+ characters are looked for, ids and regions are not; a file holding one
-        // is named, never the value
         [Test]
         public void SecretsInAssets_TheKeysAreLookedFor_AFileHoldingOneIsNamed_NeverTheKey()
         {
@@ -86,7 +83,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ReleaseFlag_MatchesWhatTheRuntimeReallyDoes()
         {
-            // The guard's "ignored in release builds" claim is a claim about EffectsPreviewSpawner: assert it.
             var effectsSwitch = DevFeatureBuildGuard.Registry.Single(r => r.Name == "Add effects demo grid");
             Assert.IsFalse(effectsSwitch.ActiveInReleaseBuild);
             Assert.IsFalse(EffectsPreviewSpawner.IsAllowed(isEditor: false, isDebugBuild: false), "release must ignore the grid");
@@ -179,7 +175,6 @@ namespace TileStories.Editor.Tests
             StringAssert.Contains("Detail Card > Card Container > Test", messages[0], "it says where to turn it off");
             StringAssert.Contains("Save All to JSON", messages[0]);
             Assert.IsEmpty(DevFeatureBuildGuard.ActiveMessages(config, developmentBuild: false), "release builds ignore the demo card");
-            // - a wall saved before the demo card existed has no such block: never a crash, never a report
             config.card_settings.demo_card = null;
             Assert.IsEmpty(DevFeatureBuildGuard.ActiveMessages(config, developmentBuild: true));
             config.card_settings = null;
@@ -194,7 +189,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(CardDemoRule.IsAllowed(isEditor: false, isDebugBuild: false), "release must ignore the demo card");
             Assert.IsTrue(CardDemoRule.IsAllowed(isEditor: false, isDebugBuild: true), "development builds DO show it");
             Assert.IsFalse(new CardDemoSettings().enabled, "the switch is OFF by default");
-            // - what the shipped LivingRoom config says must not trip the guard
             Assert.IsEmpty(DevFeatureBuildGuard.ActiveMessages(ShippedConfig(), developmentBuild: true), "the shipped wall holds no developer switch ON");
         }
 
@@ -210,20 +204,29 @@ namespace TileStories.Editor.Tests
             }
         }
 
-        // The dev panel's lose / find and phone-without-AR (M3c): its section is DevTools' (compiled only into the Editor and development
-        // builds), and no shipped source sets the AR session host's stand-ins outside the Editor (the host's own menu is UNITY_EDITOR)
         [Test]
         public void TheWallSessionStandIns_LiveInDevTools_AndNoShippedSourceSetsThem()
         {
             Assert.AreEqual("TileStories.DevTools", typeof(TileStories.DevTools.WallSessionSection).Assembly.GetName().Name);
             var asmdef = File.ReadAllText(Path.Combine(FrameworkPaths.Framework, "DevTools", "TileStories.DevTools.asmdef"));
             StringAssert.Contains("UNITY_EDITOR || DEVELOPMENT_BUILD", asmdef, "DevTools never reaches a release build");
+            var guid = System.Text.RegularExpressions.Regex.Match(File.ReadAllText(Path.Combine(FrameworkPaths.Framework, "DevTools", "TileStories.DevTools.asmdef.meta")), @"guid:\s*(\w+)").Groups[1].Value;
+            Assert.IsNotEmpty(guid, "the DevTools asmdef's GUID is read");
+            var devFolders = Directory.GetDirectories(FrameworkPaths.Framework).Select(d => Path.Combine(d, "Dev")).Where(Directory.Exists).ToList();
+            Assert.IsNotEmpty(devFolders, "the domains' Dev folders are found");
+            foreach (var dev in devFolders)
+            {
+                Assert.IsEmpty(Directory.GetFiles(dev, "*.asmdef", SearchOption.AllDirectories), dev + " has no assembly of its own: it compiles into TileStories.DevTools");
+                Assert.AreEqual(1, Directory.GetFiles(dev, "*.asmref").Length, dev + " joins TileStories.DevTools through one .asmref");
+                foreach (var asmref in Directory.GetFiles(dev, "*.asmref", SearchOption.AllDirectories))
+                    StringAssert.Contains("GUID:" + guid, File.ReadAllText(asmref), asmref + " references TileStories.DevTools: a <Domain>/Dev folder never reaches a release build");
+            }
             int scanned = 0;
             foreach (var root in SourceRoots.Runtime())
             foreach (var file in Directory.GetFiles(root, "*.cs", SearchOption.AllDirectories))
             {
-                // - DevTools is the stand-ins' home (never in a release build: the asmdef's constraint above)
-                if (file.Replace(Path.DirectorySeparatorChar, '/').Contains("/DevTools/")) continue;
+                string path = file.Replace(Path.DirectorySeparatorChar, '/');
+                if (path.Contains("/DevTools/") || System.Text.RegularExpressions.Regex.IsMatch(path, @"/Framework/[^/]+/Dev/")) continue;
                 scanned++;
                 bool editorOnly = false;
                 foreach (var line in File.ReadAllLines(file))

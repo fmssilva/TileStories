@@ -361,12 +361,7 @@ namespace TileStories.Tests
         private IEnumerator UnloadTheWall()
         {
             RestoreDevSwitches();
-            SelectionEventBus.ResetState();
-            var wallScene = SceneManager.GetSceneByPath(ScenePath);
-            SceneManager.SetActiveScene(SceneManager.CreateScene("AfterSearchSceneTest"));
-            if (wallScene.IsValid() && wallScene.isLoaded)
-                yield return SceneManager.UnloadSceneAsync(wallScene);
-            yield return null;
+            yield return AppTestScene.Leave(ScenePath, "AfterSearchSceneTest");
             _loaded = false;
             _atLoad = null;
         }
@@ -465,12 +460,24 @@ namespace TileStories.Tests
         protected IEnumerator FingerOn(UIDocument doc, VisualElement el)
         {
             Assert.IsNotNull(el?.panel, "a live element of the panel");
-            var px = ScreenOf(doc, el);
+            Vector2 px = default;
             var hits = new List<RaycastResult>();
-            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = px }, hits);
-            var reached = hits.Count > 0 ? hits[0].element : null;
-            var under = reached;
-            while (under != null && under != el) under = under.parent;
+            VisualElement reached = null, under = null;
+            float t0 = Time.realtimeSinceStartup;
+            Vector2 last = new Vector2(float.NaN, float.NaN);
+            int still = 0;
+            while (true)
+            {
+                px = ScreenOf(doc, el);
+                hits.Clear();
+                EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = px }, hits);
+                reached = under = hits.Count > 0 ? hits[0].element : null;
+                while (under != null && under != el) under = under.parent;
+                still = under == el && UiEffects.Driver.Playing == 0 && (px - last).sqrMagnitude < 4f ? still + 1 : 0;
+                last = px;
+                if (still >= 3 || Time.realtimeSinceStartup - t0 > 2.5f) break;
+                yield return null;
+            }
             Assert.AreEqual(el, under, "a finger at " + px + " reaches " + el.name + " (it reached " + (reached?.name ?? (hits.Count > 0 ? HitPath(hits[0].gameObject) : "nothing")) + ")");
             yield return Finger(px);
         }

@@ -5,13 +5,13 @@
   "file": "default:azulejo_arch",
   "kind": "model",
   "model": {
-    "size_m": 0.5,
     "entry_view": {
       "has_view": true,
       "pitch": 14.0,
       "yaw": 158.0,
       "zoom": 1.0
-    }
+    },
+    "size_m": 0.5
   },
   "name": "The tiled arch",
   "world": {

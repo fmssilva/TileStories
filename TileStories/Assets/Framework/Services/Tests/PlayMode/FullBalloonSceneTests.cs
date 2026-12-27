@@ -141,7 +141,9 @@ namespace TileStories.Tests
                     var frame = face.Q<TsRoughFrame>("frame");
                     Assert.IsNotNull(frame?.Spec, at + ": the pear is drawn");
                     Assert.AreEqual(HandShapeKind.Balloon, frame.Spec.Shape, at + ": a pear, not a disc");
-                    Assert.Greater(v.TapeFace.a, 0.85f, at + ": the tape is the paper tape, near opaque (--ts-mat-paper-tape, U4B)");
+                    Color glass = default;
+                    Assert.IsTrue(ThemeController.TryResolverFor(l.Root, out var theme) && theme.TryColour("--ts-surf-raised-n3-face", out glass), at + ": the one glass resolves");
+                    Assert.Less(Vector4.Distance(glass, v.TapeFace), 0.02f, at + ": a key's tape is raised n3, the one glass (valores --ts-cmp-balloon-tape): " + v.TapeFace);
                     Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(v.TapeInk, v.TapeFace), 4.5f, at + ": its words read on it");
                 }
                 Assert.AreEqual(FullBalloonRule.CapDeg, l.Views[5].TurnDeg, 1e-3f, l + ": pulled from far left: held at the cap");

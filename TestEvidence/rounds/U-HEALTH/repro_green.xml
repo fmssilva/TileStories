@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-27 09:09:47Z" end-time="2026-12-27 09:09:55Z" duration="8.6477556">
+  <test-suite type="TestSuite" id="3618" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2220" result="Passed" start-time="2026-12-27 09:09:47Z" end-time="2026-12-27 09:09:55Z" duration="8.647756" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2186" result="Passed" start-time="2026-12-27 09:09:47Z" end-time="2026-12-27 09:09:55Z" duration="8.628514" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="55644" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3613" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2186" result="Passed" start-time="2026-12-27 09:09:47Z" end-time="2026-12-27 09:09:55Z" duration="8.598508" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3614" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2186" result="Passed" start-time="2026-12-27 09:09:47Z" end-time="2026-12-27 09:09:55Z" duration="8.585279" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1053" name="AppPathSceneTests" fullname="TileStories.Tests.AppPathSceneTests" classname="TileStories.Tests.AppPathSceneTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-12-27 09:09:47Z" end-time="2026-12-27 09:09:53Z" duration="6.136515" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 171ms.
+]]></output>
+            <test-case id="1055" name="SectionPage_TitleAlone_CloseLeft_BackRight_OneRow" fullname="TileStories.Tests.AppPathSceneTests.SectionPage_TitleAlone_CloseLeft_BackRight_OneRow" methodname="SectionPage_TitleAlone_CloseLeft_BackRight_OneRow" classname="TileStories.Tests.AppPathSceneTests" runstate="Runnable" seed="1790249389" result="Passed" start-time="2026-12-27 09:09:50Z" end-time="2026-12-27 09:09:53Z" duration="3.218346" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1786" name="CardGalleryTests" fullname="TileStories.Tests.CardGalleryTests" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" testcasecount="307" result="Passed" start-time="2026-12-27 09:09:53Z" end-time="2026-12-27 09:09:54Z" duration="1.399133" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <test-case id="1789" name="FunFact_Flip_ATapTurnsToTheBack_ATapOnTheTextKeepsIt_ATapOnTheHeadingTurnsItBack" fullname="TileStories.Tests.CardGalleryTests.FunFact_Flip_ATapTurnsToTheBack_ATapOnTheTextKeepsIt_ATapOnTheHeadingTurnsItBack" methodname="FunFact_Flip_ATapTurnsToTheBack_ATapOnTheTextKeepsIt_ATapOnTheHeadingTurnsItBack" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="208610642" result="Passed" start-time="2026-12-27 09:09:53Z" end-time="2026-12-27 09:09:54Z" duration="1.384044" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3110" name="FixtureLeakGuardTests" fullname="TileStories.Tests.FixtureLeakGuardTests" classname="TileStories.Tests.FixtureLeakGuardTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-27 09:09:54Z" end-time="2026-12-27 09:09:55Z" duration="1.043851" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="3112" name="ACleanState_NamesNothing" fullname="TileStories.Tests.FixtureLeakGuardTests.ACleanState_NamesNothing" methodname="ACleanState_NamesNothing" classname="TileStories.Tests.FixtureLeakGuardTests" runstate="Runnable" seed="1664471809" result="Passed" start-time="2026-12-27 09:09:54Z" end-time="2026-12-27 09:09:54Z" duration="0.050576" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3111" name="APlantedLeftover_IsNamedAndCleared" fullname="TileStories.Tests.FixtureLeakGuardTests.APlantedLeftover_IsNamedAndCleared" methodname="APlantedLeftover_IsNamedAndCleared" classname="TileStories.Tests.FixtureLeakGuardTests" runstate="Runnable" seed="1880007834" result="Passed" start-time="2026-12-27 09:09:54Z" end-time="2026-12-27 09:09:55Z" duration="0.065698" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="3113" name="LeavingTheLivingRoom_LeavesNoAppScreens" fullname="TileStories.Tests.FixtureLeakGuardTests.LeavingTheLivingRoom_LeavesNoAppScreens" methodname="LeavingTheLivingRoom_LeavesNoAppScreens" classname="TileStories.Tests.FixtureLeakGuardTests" runstate="Runnable" seed="1064279541" result="Passed" start-time="2026-12-27 09:09:55Z" end-time="2026-12-27 09:09:55Z" duration="0.913140" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[ImmersalSDK] PlatformSupport: Could not find ARCameraManager.
+ComponentTaskCriticalException: Could not find ARCameraManager.
+Immersal.XR.ARFoundationSupport.ConfigurePlatform (Immersal.XR.IPlatformConfiguration configuration) (at ./Library/PackageCache/com.immersal.core@5b0f144e2350/Runtime/Scripts/XR/Platforms/ARFoundationSupport.cs:119)
+Immersal.XR.ARFoundationSupport.ConfigurePlatform () (at ./Library/PackageCache/com.immersal.core@5b0f144e2350/Runtime/Scripts/XR/Platforms/ARFoundationSupport.cs:105)
+Immersal.ImmersalSDK.ConfigurePlatform () (at ./Library/PackageCache/com.immersal.core@5b0f144e2350/Runtime/Scripts/ImmersalSDK.cs:338)
+UnityEngine.Debug:LogException(Exception)
+Immersal.ImmersalSDK:AbortWithException(Exception, String) (at ./Library/PackageCache/com.immersal.core@5b0f144e2350/Runtime/Scripts/ImmersalSDK.cs:425)
+Immersal.<ConfigurePlatform>d__65:MoveNext() (at ./Library/PackageCache/com.immersal.core@5b0f144e2350/Runtime/Scripts/ImmersalSDK.cs:343)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1:Start(<ConfigurePlatform>d__65&)
+Immersal.ImmersalSDK:ConfigurePlatform()
+Immersal.<ConfigureComponents>d__63:MoveNext() (at ./Library/PackageCache/com.immersal.core@5b0f144e2350/Runtime/Scripts/ImmersalSDK.cs:294)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1:SetResult(Boolean)
+Immersal.<RegisterAndLoadMaps>d__64:MoveNext() (at ./Library/PackageCache/com.immersal.core@5b0f144e2350/Runtime/Scripts/ImmersalSDK.cs:332)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetResult()
+Immersal.XR.<RegisterAndLoadMap>d__6:MoveNext() (at ./Library/PackageCache/com.immersal.core@5b0f144e2350/Runtime/Scripts/XR/MapManager.cs:70)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1:SetResult(Boolean)
+Immersal.XR.<LoadMap>d__7:MoveNext() (at ./Library/PackageCache/com.immersal.core@5b0f144e2350/Runtime/Scripts/XR/MapManager.cs:139)
+System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1:SetResult(Boolean)
+Immersal.XR.<TryToLoadMap>d__8:MoveNext() (at ./Library/PackageCache/com.immersal.core@5b0f144e2350/Runtime/Scripts/XR/MapManager.cs:158)
+UnityEngine.UnitySynchronizationContext:ExecuteTasks()
+
+[Waits] UntilSettled hit its cap 1 times: SearchSceneFixture's ready wait: 9 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 3 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
