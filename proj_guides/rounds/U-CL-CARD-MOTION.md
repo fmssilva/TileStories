@@ -1,7 +1,7 @@
 # U-CL-CARD-MOTION · card (client) · ‹ through the app path; Reduce Motion only from UiMotion
 Size: M
 Stage: build
-Base: fc5187b1c (build after U-CL-CARD-SHEET closes)
+Base: 657c87ea7
 Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/AppShell/Runtime/AppMediaHost.cs; TileStories/Assets/Framework/Services/Runtime/Navigation/ScreenRegistries.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Screens/PathPage.cs; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/TestKit/PlayMode/VisitorMotion.cs; tools/notes/TestKit.tsv; TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/defaults_pinned.json; TileStories/Assets/Framework/Media/Runtime/Page/*; TileStories/Assets/Framework/AppShell/Runtime/Router/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/Services/Runtime/Ui/Path/*; TileStories/Assets/Framework/Services/Runtime/Ui/Motion/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/TsScroll.cs; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/PoiEditor/*; tools/kit_lint.baseline; TestEvidence/rounds/U-CL-CARD-MOTION/*; proj_guides/domains/app-tab/_app-tab.md; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/kit_use_audit.md; proj_guides/BOARD.md
 Model: Opus, medium
 
@@ -153,3 +153,5 @@ Paths extended with the files your plan needs. Build starts only when I send «b
 
 ## Handed over by U-CL-CARD-SHEET
 - `NavController` jump glide (audit C5, NavController.cs:240) still has its own glide: it holds its landing after the glide, and its test spy is frozen. Move it to `TsScroll.GlideTo(seconds)` plus a kit «hold landing» option, and update the spy. Its baseline line is tagged U-CL-CARD-MOTION.
+- Go addendum: add a «hold landing» option to `TsScroll.GlideTo`, and move the NavController jump onto it.
+- SwipeGrab now lives in `Services/Runtime/Gestures` (namespace Services).
