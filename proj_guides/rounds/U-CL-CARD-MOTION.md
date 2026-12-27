@@ -2,7 +2,7 @@
 Size: M
 Stage: build
 Base: 657c87ea7
-Paths: TileStories/Assets/Framework/TestKit/PlayMode/SearchSceneFixture.cs; TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/AppShell/Runtime/AppMediaHost.cs; TileStories/Assets/Framework/Services/Runtime/Navigation/ScreenRegistries.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Screens/PathPage.cs; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/TestKit/PlayMode/VisitorMotion.cs; tools/notes/TestKit.tsv; TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/defaults_pinned.json; TileStories/Assets/Framework/Media/Runtime/Page/*; TileStories/Assets/Framework/AppShell/Runtime/Router/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/Services/Runtime/Ui/Path/*; TileStories/Assets/Framework/Services/Runtime/Ui/Motion/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/TsScroll.cs; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/PoiEditor/*; tools/kit_lint.baseline; TestEvidence/rounds/U-CL-CARD-MOTION/*; proj_guides/domains/app-tab/_app-tab.md; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/kit_use_audit.md; proj_guides/BOARD.md
+Paths: TileStories/Assets/Framework/Services/Runtime/Rules/Motion/GlideToRule.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/SheetStopRule.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/TsSheet.cs; TileStories/Assets/Framework/TestKit/PlayMode/SearchSceneFixture.cs; TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/AppShell/Runtime/AppMediaHost.cs; TileStories/Assets/Framework/Services/Runtime/Navigation/ScreenRegistries.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Screens/PathPage.cs; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/TestKit/PlayMode/VisitorMotion.cs; tools/notes/TestKit.tsv; TileStories/Assets/Framework/PoiEditor/Tests/EditMode/Data/defaults_pinned.json; TileStories/Assets/Framework/Media/Runtime/Page/*; TileStories/Assets/Framework/AppShell/Runtime/Router/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/Services/Runtime/Ui/Path/*; TileStories/Assets/Framework/Services/Runtime/Ui/Motion/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/TsScroll.cs; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/PoiEditor/*; tools/kit_lint.baseline; TestEvidence/rounds/U-CL-CARD-MOTION/*; proj_guides/domains/app-tab/_app-tab.md; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/kit_use_audit.md; proj_guides/BOARD.md
 Model: Opus, medium
 
 Goal: The card's ‹ and Escape go through the app's path. `PathPage.BackInsideHere` closes the card's inner things first, then the card. There is no card-only Back chain left. Every card motion asks `UiMotion.Of` whether to move, the same as every other page, so the visitor's single Reduce Motion choice reaches the card. The card's page turns use the kit's paged glide.
@@ -32,13 +32,13 @@ Out:
 ## Acceptance
 | # | Dimension | Acceptance | Proof | Expected | State |
 |---|---|---|---|---|---|
-| 1 | navigation | Back from each inner card state (a section open, full view, takeover, menu) gives the same page as today, through the router; no card Escape reader is left (grep 0) | test: PoiCardNavSceneTests | green | open |
-| 2 | settings | With Reduce Motion set in Settings (UiMotion Reduced), the card's motions (sheet spring, element motion, pager turn, header) are instant; with Full, they animate. The card has no ReduceMotion flag left (grep 0) | test: ElementMotionRuleTests (+ a card case through UiMotion) | green | open |
-| 3 | code | The pager turns through the kit's paged glide, with no own settle timer or inset poll | test: PoiCardPagesSceneTests | green | open |
-| 4 | data | The card's reduce-motion field is removed or mapped (the plan decides); an old wall JSON with the field still loads | test: CardContextBuilderTests (+ an old-JSON case) | green | open |
-| 5 | editor | The Detail Card reduce-motion row is gone or links to the Motion row; EditorIndex.json agrees | test: EditorIndexTests | green | open |
-| 6 | design | Back and motion prints: the card after each ‹, and Full vs Reduced mid-motion, in 2 looks | img: TestEvidence/rounds/U-CL-CARD-MOTION/motion.jpg | same pages; Reduced still | open |
-| 7 | code | kit_lint §10 and §12 lines for the card and MediaGalleryPage cleared | run: python tools/kit_lint.py | 0 problems; lines removed | open |
+| 1 | navigation | Back from each inner card state (a section open, full view, takeover, menu) gives the same page as today, through the router; no card Escape reader is left (grep 0) | test: PoiCardNavSceneTests | green | open: PoiCardNavSceneTests did not run |
+| 2 | settings | With Reduce Motion set in Settings (UiMotion Reduced), the card's motions (sheet spring, element motion, pager turn, header) are instant; with Full, they animate. The card has no ReduceMotion flag left (grep 0) | test: ElementMotionRuleTests (+ a card case through UiMotion) | green | open: ElementMotionRuleTests (+ a card case through UiMotion) did not run |
+| 3 | code | The pager turns through the kit's paged glide, with no own settle timer or inset poll | test: PoiCardPagesSceneTests | green | open: PoiCardPagesSceneTests did not run |
+| 4 | data | The card's reduce-motion field is removed or mapped (the plan decides); an old wall JSON with the field still loads | test: CardContextBuilderTests (+ an old-JSON case) | green | open: CardContextBuilderTests (+ an old-JSON case) did not run |
+| 5 | editor | The Detail Card reduce-motion row is gone or links to the Motion row; EditorIndex.json agrees | test: EditorIndexTests | green | done |
+| 6 | design | Back and motion prints: the card after each ‹, and Full vs Reduced mid-motion, in 2 looks | img: TestEvidence/rounds/U-CL-CARD-MOTION/motion.jpg | same pages; Reduced still | open: missing TestEvidence/rounds/U-CL-CARD-MOTION/motion.jpg |
+| 7 | code | kit_lint §10 and §12 lines for the card and MediaGalleryPage cleared | run: python tools/kit_lint.py | 0 problems; lines removed | done |
 
 ## Plan (worker, 27 Dez; on top of U-CL-CARD-SHEET's outcome; waits for the go)
 
@@ -150,6 +150,28 @@ L0, L1 Card, Media, AppShell, PoiEditor (context.md); kit card TsScroll; code: A
 5. Calm reaches the card, as UiMotion defines it.
 6. Delete `OwnsBackKey`.
 Paths extended with the files your plan needs. Build starts only when I send «build», after U-CL-CARD-SHEET closes.
+
+### Baseline kept (build)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Blocks/About/HeroWordsOnPicture.cs — U-CL-CARD-3 (the card's blocks, elements and local look tokens move to the theme there)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Blocks/Media/GalleryMediaLook.cs — U-CL-CARD-3 (its own picture tap → TsTap.Hook, finding 7)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Elements/CarouselElement.cs — U-CL-CARD-3 (the elements' own UI class)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Elements/ComposedBlockView.cs — U-CL-CARD-3 (its own tap → TsTap.Hook, finding 7; preview tokens)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Navigation/Screen/CardChromeView.cs — U-CL-CARD-3 (the chrome's lone PointerUp → TsTap.Hook)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Navigation/Screen/CardPagerView.cs — U-CL-CARD-3 (the card's blocks, elements and local look tokens move to the theme there)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/IBlockView.cs — U-CL-CARD-3 (the card's blocks, elements and local look tokens move to the theme there)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/OpenSectionView.cs — U-CL-CARD-3 (the card's blocks, elements and local look tokens move to the theme there)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss — U-CL-CARD-3 (the card's blocks, elements and local look tokens move to the theme there)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs — U-CL-CARD-3 (the card's blocks, elements and local look tokens move to the theme there)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/CardLightSceneTests.cs — U-CL-CARD-3 (the test reads the card tokens it measures)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/CardStoryGalleryTests.cs — U-CL-CARD-3 (the test reads the card tokens it measures)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardFullHeightSceneTests.cs — U-CL-CARD-3 (the test reads the card tokens it measures)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardHeroSceneTests.cs — U-CL-CARD-3 (the test reads the card tokens it measures)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardNavBarSceneTests.cs — U-CL-CARD-3 (the test reads the card tokens it measures)
+Baseline: kept TileStories/Assets/Framework/Card/Tests/PlayMode/PoiCardSectionsSceneTests.cs — U-CL-CARD-3 (the test reads the card tokens it measures)
+Baseline: kept TileStories/Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs — U-MD11 (Media's strip tile token; its rename is Media look work)
+Baseline: kept TileStories/Assets/Framework/AppShell/Tests/PlayMode/MediaGallerySceneTests.cs — U-MD11 (the test reads Media's strip tile token)
+Baseline: kept TileStories/Assets/Framework/AppShell/Tests/PlayMode/MediaEntriesSceneTests.cs — MD-614 (the test reads Media's stage token)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/TsScroll.cs — AT-198 (the kit's fade strip token, kept by name)
 
 ## Handed over by U-CL-CARD-SHEET
 - `NavController` jump glide (audit C5, NavController.cs:240) still has its own glide: it holds its landing after the glide, and its test spy is frozen. Move it to `TsScroll.GlideTo(seconds)` plus a kit «hold landing» option, and update the spy. Its baseline line is tagged U-CL-CARD-MOTION.
