@@ -1,6 +1,6 @@
 ﻿// Media's gallery page on the real LivingRoom painting, by real taps.
-// In the card (U-MD4b, md-01 / md-22): the card bar's Media opens it, the Field opens the panel, a kind or period filters, a tile
-// opens its item and Back returns with the filter; the rail keeps the kit's kinds order; Explicit prints feed md-01 / md-22.
+// In the card (U-MD4b, md-01 / md-22): the bar's Media opens it, the Field the panel, a kind or period filters, a tile its item, Back returns with
+// the filter; the kits kinds order; in the dock (U-KIT-DOCKHEAD) line and panel ride its head, ‹ closes the panel first; Explicit prints.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -506,7 +506,7 @@ namespace TileStories.Tests
 
         private string Measures() =>
             "dock " + Mount.Dock.Surface.worldBound + " target " + Mount.Dock.Motion.TargetHeight + " stops " + Mount.Dock.Motion.Stops.Peek + "/" + Mount.Dock.Motion.Stops.Half + "/" + Mount.Dock.Motion.Stops.Full
-            + " layer " + Mount.Dock.worldBound + " row " + Mount.Dock.HeadRow.worldBound + " content " + Mount.Dock.contentContainer.worldBound + " layout " + Page.Layout + " " + Page.Columns
+            + " layer " + Mount.Dock.worldBound + " line " + Mount.Dock.HeadLine?.worldBound + " content " + Mount.Dock.contentContainer.worldBound + " layout " + Page.Layout + " " + Page.Columns
             + " field " + Page.Field.worldBound + " '" + Page.Field.Lead + Page.Field.Rest + "' slot " + Card.Sheet.PageSlot.worldBound + " bar " + Card.Sheet.Slots.Bar.Drawing.worldBound
             + " tiles " + string.Join(" ", Page.Tiles.Take(8).Select(t => t.TileShape + ":" + t.Root.worldBound + (t.WallDot.resolvedStyle.display == DisplayStyle.Flex ? "*" : "")));
 
@@ -556,8 +556,8 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, Page.Overline.resolvedStyle.display, "no overline in the dock");
             int onWall = GalleryFilterRule.OnWall(Media.Set.Items);
             Assert.AreEqual(9, onWall, "precondition: nine records with a place on the wall (U-MD11: m_painting_3, 4, 5)");
-            if (Page.Layout == GridLayout.Grid) Assert.AreSame(Mount.Dock.FilterRow, Page.Line.parent, "the line on the dock's head row");
-            else Assert.AreSame(Mount.Dock.FilterRow, Page.StripHead.parent, "layout C's head on the dock's head row");
+            Assert.AreSame(Page.Layout == GridLayout.Grid ? Page.Line : Page.StripHead, Mount.Dock.HeadLine, "the page's line held in the dock's head (its Top bar), seated by the one path");
+            Assert.AreSame(Mount.Dock, Page.Root.parent, "the page in the dock's body (TsSheet.Seat)");
             Assert.AreEqual(DockHead.FilterRow, Mount.Dock.Head, "DockHeadRule: 2+ kinds = the filter row");
             Assert.AreEqual(string.Format(AppWords.Get("md_gal_lead"), AppWords.Get("md_gal_all_items"), Media.State.List.Count), Page.Field.Lead, "the Field: All · N, as on the screen (MD-699, md-01)");
             Assert.AreEqual("", Page.Field.Rest, "...and nothing after it: no all time, no wall count (MD-699)");
@@ -617,7 +617,7 @@ namespace TileStories.Tests
             yield return HandleTo(260f);
             table.Append("260 -> " + Page.Layout + "; ");
             Assert.AreEqual(GridLayout.Strip, Page.Layout, "260: layout C (md-28)");
-            Assert.AreSame(Mount.Dock.FilterRow, Page.StripHead.parent, "the strip's head on the head row");
+            Assert.AreSame(Page.StripHead, Mount.Dock.HeadLine, "the strip's head held in the same band");
             Assert.AreEqual(string.Format(AppWords.Get("md_gal_strip"), Page.Tiles.Count, 9), Page.StripHead.Words,
                 "13 media . (dot) 9 on the wall (MD-388; the items shown, MD-702)");
             Assert.IsTrue(Page.StripHead.WallDot, "the dot in the wall's gold (a bare list row's words, U-CL A5)");
@@ -644,28 +644,37 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheStripsButton_RaisesTheDock_WithThePanelOpen_APeriodMovesTheClock()
+        public IEnumerator TheStripsButton_RaisesTheDock_WithThePanelOpen_APeriodMovesTheClock_BackClosesItFirst()
         {
             yield return OpenInDock();
             yield return HandleTo(220f);
             yield return Lift();
             Assume.That(Page.Layout, Is.EqualTo(GridLayout.Strip), "precondition: the dock low");
+            float low = Mount.Dock.Motion.TargetHeight;
             yield return Tap(Page.StripFilter);
             yield return CardTestInput.Settle(0.6f);
-            Assert.AreEqual(Mount.Dock.Motion.Stops.Half, Mount.Dock.Motion.TargetHeight, 1f, "the dock rose to its half");
+            Assert.Greater(Mount.Dock.Motion.TargetHeight, low + 1f, "the dock rose");
+            var first = Page.Tiles[0].Root.worldBound;
+            bool full = Mount.Dock.Motion.TargetHeight >= Mount.Dock.Motion.Stops.Full - 1f;
+            Assert.IsTrue(full || first.yMax <= Mount.Dock.Surface.worldBound.yMax + 1f, "to show a full row under the panel (or Full): row " + first + " dock " + Mount.Dock.Surface.worldBound);
             Assert.IsTrue(Page.FiltersOpen, "with the panel open");
+            Assert.AreSame(Page.Panel, Mount.Dock.OpenPanel, "held in the dock's head under line A, not in the scroll");
             Assert.AreSame(Page.Panel.Body, Page.Filters.Root.parent);
             double before = Clock.ValueOf(Clock.Rule.YearsId);
             var points = Page.Filters.Points.ToList();
             int at = points.FindIndex(st => TimeRule.StopIndex(Clock.Rule.YearsAxis, st.id) != (int)before);
             Assume.That(at, Is.GreaterThanOrEqualTo(0));
-            Page.Scroll.ScrollTo(Page.Filters.Rows.PeriodDots[at]);
-            yield return CardTestInput.Settle(0.3f);
             yield return Tap(Page.Filters.Rows.PeriodDots[at]);
             double after = Clock.ValueOf(Clock.Rule.YearsId);
             Debug.Log("[U-MD4b p2] period tap in the dock: years " + before + " -> " + after);
             Assert.AreNotEqual(before, after, "a period tap in the dock moves the wall's clock (MD-51)");
             Assert.IsNotNull(Media.State.Filter.Period, "and filters");
+            AppScreens.Router.Back();
+            yield return CardTestInput.Settle(0.6f);
+            Assert.IsFalse(Page.FiltersOpen, "the app's ‹ closes the open filters first");
+            Assert.IsNull(Mount.Dock.OpenPanel);
+            Assert.AreEqual(PagePlace.World, Mount.Place, "the gallery stays in the dock");
+            Assert.AreEqual(low, Mount.Dock.Motion.TargetHeight, 1f, "the dock back at its earlier height");
         }
 
         [UnityTest]
@@ -726,30 +735,32 @@ namespace TileStories.Tests
                 ThemeController.SetMode(look[1] == 'l' ? "light" : "dark");
                 yield return WithTheMockupKinds(6);
                 yield return OpenInDock();
-                Debug.Log("[U-MD4b p2] opened " + look + ": " + Measures());
-                yield return Print("dock_open_" + look);
-                foreach (float pt in new[] { 440f, 300f, 260f })
-                {
-                    yield return HoldAt(pt);
-                    Debug.Log("[U-MD4b p2] " + pt + " " + look + ": " + Measures());
-                    yield return Print("dock_" + pt + "_" + look);
-                }
-                yield return HoldAt(440f);
-                yield return Tap(Page.Views.Items[1]);
+                Mount.Dock.Motion.ApplyHeight(Mount.Dock.Motion.Stops.Half);
                 yield return CardTestInput.Settle(0.6f);
-                yield return Print("dock_timeline_" + look);
-                yield return Tap(Page.Views.Items[0]);
+                Debug.Log("[U-KIT-DOCKHEAD] closed " + look + ": " + Measures());
+                yield return Print("closed_" + look, DockFolder);
+                yield return Tap(Page.Field);
+                yield return CardTestInput.Settle(0.8f);
+                Debug.Log("[U-KIT-DOCKHEAD] open " + look + ": " + Measures());
+                yield return Print("open_" + look, DockFolder);
+                AppScreens.Router.Back();
+                yield return CardTestInput.Settle(0.6f);
+                yield return HoldAt(260f);
+                Debug.Log("[U-KIT-DOCKHEAD] low " + look + ": " + Measures());
+                yield return Print("low_" + look, DockFolder);
             }
-            if (look != "pl") yield break;
             using (new CardTestInput.FixedGameViewSize(844, 390))
             {
                 yield return CardTestInput.Settle(0.8f);
                 Mount.Dock.Motion.ApplyHeight(Mount.Dock.Motion.Stops.Half);
                 yield return CardTestInput.Settle(0.6f);
-                Debug.Log("[U-MD4b p2] landscape: " + Measures());
-                yield return Print("dock_landscape_pl");
+                Debug.Log("[U-KIT-DOCKHEAD] landscape " + look + ": " + Measures());
+                yield return Print("landscape_" + look, DockFolder);
             }
+            yield return Tap(Card.Sheet.Flow.Where);
         }
+
+        private const string DockFolder = "rounds/U-KIT-DOCKHEAD/prints";
 
         [UnityTest, Explicit("prints")]
         public IEnumerator Prints_TopBar([Values("pl", "pd", "yl", "yd")] string look)

@@ -1,6 +1,6 @@
-// The Filters panel (KIT-U4A, D2; Media mockup panel): an eyebrow (caps, its lead rule; Titled off: none, as in the dock), then one inner box -- a head row (the client's segmented control and field
-// button), a row of kinds, the body (the client's sub-row or time well), a foot (an order button, the count, the close chevron). The panel
-// and its inner box wear their level-4 picks (--ts-cmp-filters-body, -inner); every part inside keeps its own level-3 pick. No domain rule.
+// The Filters panel (KIT-U4A, D2): an eyebrow, then one inner box.
+// The eyebrow: caps, its lead rule (Titled off: none, as in the dock). The box: a head row (the client's segmented control and field button), a row of
+// kinds, the body (sub-row or time well), a foot (order, count, close). Panel and box wear level-4 picks (--ts-cmp-filters-body, -inner), none when Flat (on a dock's surface).
 using System;
 using UnityEngine.UIElements;
 
@@ -23,12 +23,12 @@ namespace TileStories.Services
         {
             name = "ts-filters";
             AddToClassList(Block);
-            ComponentPicks.Wear(this, ComponentPicks.FiltersBody);
+            ComponentPicks.Wear(this, ComponentPicks.FiltersBody, worn: () => !Flat);
             Title = new TsText(title ?? "", "eyebrow") { name = "ts-filters-title", pickingMode = PickingMode.Ignore, Caps = true, LeadRule = true };
             Title.AddToClassList(Block + "__title");
             Add(Title);
             Inner = Part("inner");
-            ComponentPicks.Wear(Inner, ComponentPicks.FiltersInner);
+            ComponentPicks.Wear(Inner, ComponentPicks.FiltersInner, worn: () => !Flat);
             Add(Inner);
             Head = Part("head");
             Kinds = Part("kinds");
@@ -45,6 +45,19 @@ namespace TileStories.Services
             Foot.Add(Count);
             Foot.Add(Close);
             Kinds.style.display = Head.style.display = DisplayStyle.None;
+        }
+
+        public bool Flat
+        {
+            get => ClassListContains(Block + "--flat");
+            set
+            {
+                if (Flat == value) return;
+                EnableInClassList(Block + "--flat", value);
+                if (panel == null) return;
+                foreach (var (part, token) in new[] { ((VisualElement)this, ComponentPicks.FiltersBody), (Inner, ComponentPicks.FiltersInner) })
+                    if (value) TsSurface.Bare(part); else TsSurface.Wear(part, ComponentPicks.Of(part, token), "l", null);
+            }
         }
 
         public bool Titled { get => !ClassListContains(Block + "--untitled"); set => EnableInClassList(Block + "--untitled", !value); }

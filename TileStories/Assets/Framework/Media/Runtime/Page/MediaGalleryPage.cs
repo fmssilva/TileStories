@@ -188,9 +188,10 @@ namespace TileStories.Media
             Unhook();
             if (Bar != GalleryBar.Open) Place(GalleryBar.Open);
             FiltersOpen = false;
+            Skeleton.Panel(null);
             Filters.Root.style.display = DisplayStyle.None;
             Dock = dock;
-            Skeleton.PlaceIn(InDock ? PagePlace.World : PagePlace.Screen, dock?.Surface);
+            Skeleton.PlaceIn(InDock ? PagePlace.World : PagePlace.Screen, dock);
             Root.EnableInClassList(Block + "--dock", InDock);
             Line.EnableInClassList(Block + "__line--dock", InDock);
             Overline.style.display = InDock ? DisplayStyle.None : DisplayStyle.Flex;
@@ -198,7 +199,6 @@ namespace TileStories.Media
             Columns = ScreenColumns();
             if (InDock)
             {
-                dock.Add(Root);
                 dock.HeightChanged += Scale;
                 dock.RegisterCallback<GeometryChangedEvent>(Rescale);
                 dock.Motion.Magnet = StripMagnet;
@@ -206,6 +206,7 @@ namespace TileStories.Media
             }
             else
             {
+                Skeleton.SetLine(null);
                 Line.RemoveFromHierarchy();
                 StripHead.RemoveFromHierarchy();
             }
@@ -282,9 +283,8 @@ namespace TileStories.Media
         private void OpenFromStrip()
         {
             if (!InDock) return;
-            Dock.SetStop("half");
-            Scale(Dock.Motion.TargetHeight);
             ShowFilters(true);
+            Scale(Dock.Motion.TargetHeight);
         }
 
         public void UseMotion(ICardPreview preview, ICardVideo video, bool reduceMotion, string poiId, VideoPreviewPool previews = null)
@@ -402,18 +402,15 @@ namespace TileStories.Media
         {
             if (InDock)
             {
-                var head = InStrip ? StripHead : Line;
                 (InStrip ? Line : StripHead).RemoveFromHierarchy();
-                if (head.parent != Dock.FilterRow) Dock.FilterRow.Add(head);
+                Skeleton.SetLine(InStrip ? StripHead : Line);
                 if (FiltersOpen)
                 {
                     Panel.SetHead();
                     Panel.SetBody(Filters.Root);
-                    Top.Insert(0, Panel);
-                    return;
                 }
-                Panel.RemoveFromHierarchy();
-                Top.Add(Filters.Root);
+                else Top.Add(Filters.Root);
+                Skeleton.Panel(FiltersOpen ? Panel : null, CloseFilters, RowRoom);
                 return;
             }
             StripHead.RemoveFromHierarchy();
@@ -427,6 +424,7 @@ namespace TileStories.Media
                 Panel.RemoveFromHierarchy();
                 Top.Add(Filters.Root);
             }
+            Skeleton.Panel(FiltersOpen ? Panel : null, CloseFilters);
             var held = FiltersOpen ? Panel : Line;
             if (Bar != GalleryBar.Open)
             {
@@ -435,6 +433,13 @@ namespace TileStories.Media
             }
             Skeleton.Pin(null);
             Top.Insert(0, held);
+        }
+
+        private float RowRoom()
+        {
+            if (_tiles.Count == 0) return 0f;
+            Rect top = Skeleton.Root.worldBound, tile = _tiles[0].Root.worldBound;
+            return float.IsNaN(top.yMin) || float.IsNaN(tile.yMax) ? 0f : Mathf.Max(0f, tile.yMax + Scroll.scrollOffset.y - top.yMin);
         }
 
         private void DrawFilters(MediaSet set, GalleryFilter filter, TimeRule time, int shown)

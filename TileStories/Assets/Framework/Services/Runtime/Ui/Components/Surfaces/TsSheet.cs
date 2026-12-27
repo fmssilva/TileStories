@@ -1,4 +1,6 @@
-// The Sheet: Peek, Half or Full with its grabber; the dock: free height, thin head.
+﻿// The Sheet: Peek, Half or Full; the dock: free height, thin head.
+// The dock's head is its Top bar In panel (U-KIT-DOCKHEAD): one held line (DockHead's kind), a page's open panel under line A with the dock
+// raised to show head, panel and the page's room (capped at Full) and back; Seat is the one way a page goes into a dock.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,8 +14,7 @@ namespace TileStories.Services
         public const string Block = "ts-sheet";
         public static readonly string[] Stops = { "peek", "half", "full" };
         public const string DockClass = Block + "--dock", DraggingClass = Block + "--dragging";
-        public const string RowClass = Block + "__row", RowOnClass = Block + "__row-layer--on", EdgeClass = Block + "__edge";
-        public const string NoRowClass = Block + "--no-row", GapClass = Block + "__gap";
+        public const string EdgeClass = Block + "__edge", NoRowClass = Block + "--no-row", GapClass = Block + "__gap";
 
         private static readonly CustomStyleProperty<float> TopGapProperty = new("--ts-touch-target");
 
@@ -24,9 +25,13 @@ namespace TileStories.Services
         private readonly VisualElement _body = new() { name = "body" };
         private string _stop = "half";
 
-        private readonly VisualElement _row, _gap, _filters, _controls, _edge;
+        private readonly VisualElement _edge, _gap;
         private readonly Dictionary<string, float> _cmByBlock = new();
+        private readonly Dictionary<DockHead, VisualElement> _lines = new();
         private DockHead _head = DockHead.None;
+        private float _beforePanel = float.NaN;
+        private Func<float> _room;
+        private bool _draggedSince, _rise;
         private float _topGap;
         private string _block = "";
         private bool _opening;
@@ -51,23 +56,21 @@ namespace TileStories.Services
             if (!dock) { SetStop("half"); return; }
             _surface.AddToClassList(DockClass);
             _grab.Tap = null;
-            _row = new VisualElement { name = "row" };
-            _row.AddToClassList(RowClass);
+            _top.SetClose(null);
             _gap = new VisualElement { name = "gap" };
             _gap.AddToClassList(GapClass);
-            _filters = RowLayer("filters");
-            _controls = RowLayer("controls");
+            _surface.Insert(_surface.IndexOf(_top) + 1, _gap);
             _edge = new VisualElement { name = "edge", pickingMode = PickingMode.Ignore };
             _edge.AddToClassList(EdgeClass);
-            _surface.Insert(_surface.IndexOf(_body), _row);
-            _surface.Insert(_surface.IndexOf(_body), _gap);
             _surface.Add(_edge);
             Progress = -1f;
             Motion = new SheetMotion(_surface, DraggingClass) { FreeHeight = true, Floor = DockHeightRule.ToPt(DockHeightRule.FloorCm), Available = () => layout.height };
             Motion.Drag.TakeFrom(_grab);
             Motion.Drag.TakeFrom(_gap);
-            Motion.Drag.TakeFrom(_row, true);
+            Motion.Drag.TakeFrom(_top, true);
+            _top.RegisterCallback<GeometryChangedEvent>(_ => Rise());
             Motion.Released += Rest;
+            Motion.Released += (_, _) => _draggedSince = true;
             Motion.Tapped += ToggleHeight;
             Motion.HeightChanged += h => HeightChanged?.Invoke(h);
             RegisterCallback<GeometryChangedEvent>(_ => Measure());
@@ -95,22 +98,13 @@ namespace TileStories.Services
             hierarchy.Add(_surface);
         }
 
-        private VisualElement RowLayer(string id)
-        {
-            var layer = new VisualElement { name = id };
-            layer.AddToClassList(Block + "__row-layer");
-            _row.Add(layer);
-            return layer;
-        }
-
         public override VisualElement contentContainer => _body ?? this;
         public VisualElement Surface => _surface;
         public string Stop => _stop;
         public bool IsDock => Motion != null;
         public SheetMotion Motion { get; }
-        public VisualElement HeadRow => _row;
-        public VisualElement FilterRow => _filters;
-        public VisualElement ControlRow => _controls;
+        public VisualElement HeadLine => _top.Held;
+        public VisualElement OpenPanel => _top.FiltersShown ? _top.FiltersRow : null;
 
         public TsTopBar Top => _top;
         [UxmlAttribute] public string Title { get => _top.TitleText; set => _top.SetTitle(value); }
@@ -148,14 +142,79 @@ namespace TileStories.Services
             }
         }
 
+        public void Seat(VisualElement page, VisualElement line, DockHead head = DockHead.FilterRow)
+        {
+            if (page != null && page.parent != this) Add(page);
+            SetLine(head, line);
+            Head = head;
+        }
+
+        public void SetLine(DockHead kind, VisualElement row)
+        {
+            if (kind == DockHead.None) return;
+            if (row == null) _lines.Remove(kind);
+            else _lines[kind] = row;
+            if (kind == _head) ShowHead();
+        }
+
+        public void Panel(VisualElement panel, Func<float> room = null)
+        {
+            if (!IsDock || OpenPanel == panel) return;
+            _room = room;
+            bool was = OpenPanel != null;
+            _top.Filters(panel);
+            ShowHead();
+            if (panel != null && !was)
+            {
+                _draggedSince = false;
+                _beforePanel = float.NaN;
+                _rise = true;
+                Rise();
+                schedule.Execute(Rise).Every(TsTopBar.RecheckMs).Until(() => !_rise || _draggedSince);
+            }
+            else if (panel == null && was)
+            {
+                if (!float.IsNaN(_beforePanel) && !_draggedSince) Rest(Mathf.Abs(_beforePanel - Motion.Stops.Half) < 0.5f ? SheetStopRule.Stop.Half : SheetStopRule.Stop.Peek, _beforePanel);
+                _beforePanel = float.NaN;
+                _rise = false;
+            }
+        }
+
+        public static float RiseTo(float now, float need, float full) => now >= need - 0.5f ? now : Mathf.Min(need, full);
+
+        private void Rise()
+        {
+            if (!_rise || _draggedSince || _opening || OpenPanel == null || Motion.Stops.Full <= 0f || Motion.Drag.IsDragging) return;
+            float need = Need();
+            if (float.IsNaN(need)) return;
+            float to = RiseTo(Motion.TargetHeight, need, Motion.Stops.Full);
+            if (to <= Motion.TargetHeight + 0.5f) return;
+            if (float.IsNaN(_beforePanel)) _beforePanel = Motion.TargetHeight;
+            var stop = to >= Motion.Stops.Full - 0.5f ? SheetStopRule.Stop.Full : to >= Motion.Stops.Half - 0.5f ? SheetStopRule.Stop.Half : SheetStopRule.Stop.Peek;
+            Rest(stop, to, false);
+        }
+
+        private float Need()
+        {
+            Rect surface = _surface.worldBound, body = _body.worldBound, panel = OpenPanel.worldBound;
+            if (float.IsNaN(surface.yMin) || float.IsNaN(body.yMin) || float.IsNaN(panel.height) || panel.height <= 0f) return float.NaN;
+            float room = _room?.Invoke() ?? 0f;
+            return body.yMin - surface.yMin + (float.IsNaN(room) ? 0f : Mathf.Max(0f, room));
+        }
+
         private void ShowHead()
         {
-            if (_row == null) return;
-            _surface.EnableInClassList(NoRowClass, _head == DockHead.None);
-            _filters.EnableInClassList(RowOnClass, _head == DockHead.FilterRow);
-            _controls.EnableInClassList(RowOnClass, _head == DockHead.PageControls);
-            _filters.pickingMode = _head == DockHead.FilterRow ? PickingMode.Position : PickingMode.Ignore;
-            _controls.pickingMode = _head == DockHead.PageControls ? PickingMode.Position : PickingMode.Ignore;
+            if (!IsDock) return;
+            var line = _head == DockHead.None ? null : _lines.TryGetValue(_head, out var row) ? row : null;
+            bool shown = line != null || OpenPanel != null;
+            _surface.EnableInClassList(NoRowClass, !shown);
+            _top.style.display = shown ? DisplayStyle.Flex : DisplayStyle.None;
+            foreach (var other in _lines.Values)
+                if (other != line) other.RemoveFromHierarchy();
+            var was = _top.Held;
+            if (was == line) return;
+            _top.Hold(line);
+            if (line != null && was != null && line.panel != null) UiMotion.Enter(line, "fade");
         }
 
         public float Progress
@@ -207,9 +266,12 @@ namespace TileStories.Services
             Motion.SetStops(SheetStopRule.Compute(available, Motion.Floor, 0.5f, _topGap));
             if (_opening) { _opening = false; RestAtCm(HeightCm(_block)); }
             else if (!Motion.Drag.IsDragging && (Motion.Stop == SheetStopRule.Stop.Half || Motion.Stop == SheetStopRule.Stop.Full)) Motion.ApplyHeight(Motion.Stops.HeightOf(Motion.Stop));
+            Rise();
         }
 
-        private void Rest(SheetStopRule.Stop stop, float height)
+        private void Rest(SheetStopRule.Stop stop, float height) => Rest(stop, height, true);
+
+        private void Rest(SheetStopRule.Stop stop, float height, bool keep)
         {
             if (stop == SheetStopRule.Stop.Dismissed)
             {
@@ -222,12 +284,13 @@ namespace TileStories.Services
             _dim.EnableInClassList(Block + "__dim--on", _stop == "full");
             Motion.SetStop(stop);
             Motion.ApplyHeight(height);
-            if (stop != SheetStopRule.Stop.Full) _cmByBlock[_block] = height / DockHeightRule.PtPerCm;
+            if (keep && stop != SheetStopRule.Stop.Full) _cmByBlock[_block] = height / DockHeightRule.PtPerCm;
             if (was != _stop) StopChanged?.Invoke(_stop);
         }
 
         private void ToggleHeight()
         {
+            _draggedSince = true;
             float half = Motion.Stops.Half / DockHeightRule.PtPerCm;
             float own = DockHeightRule.Clamp(BlockCm?.Invoke(_block) ?? DockHeightRule.FloorCm, Motion.Available());
             float to = DockHeightRule.Toggle(Motion.TargetHeight / DockHeightRule.PtPerCm, own, half);

@@ -12,7 +12,7 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 
 **Detalhe dos ramos (histórico curto e seguimentos):**
 **Ramos, por ordem (um no Unity de cada vez; se um parar à espera dele, passa ao seguinte):**
-1. **Barra de topo (kit):** U-KIT-TOPBAR-C ✓ (80d9820) → U-KIT-TOPBAR-D ✓ (2ad7e8a) → U-KIT-DOCKHEAD (C decidido) → U-CL-CARD-2 (cabeça do cartão + doca + ícones do Cartão; texto de ajuda «Glass» desatualizado em `POIEditorToolWindow.DetailCardHelp.cs:54-58`).
+1. **Barra de topo (kit):** U-KIT-TOPBAR-C ✓ (80d9820) → U-KIT-TOPBAR-D ✓ (2ad7e8a) → U-KIT-DOCKHEAD ✓ (doca = barra de topo do kit + filtros lisos C; ‹ fecha filtros primeiro; seguimentos: grelha da galeria sem mosaico grande → Média; doca baixa com espaço vazio por baixo da fila → ronda da doca) → U-CL-CARD-2 (cabeça do cartão + doca + ícones do Cartão; texto de ajuda «Glass» desatualizado em `POIEditorToolWindow.DetailCardHelp.cs:54-58`).
 2. **Ferramentas:** U-UNITY-UNFOCUS ✓ (a987fcb; ele confirma na próxima ronda com testes se o Unity ficou atrás).
 3. **Helpers + camadas do mundo:** U-KIT-HELPERS-1 ✓ (29b0cbc; 🔔 pico do brilho da borda 0,25/0,35/0,5 na página de revisão; luz da borda do Toward → HELPERS-2) → U-WORLD-LAYERS-1 ✓ (06cb5ba).
 4. **Contentor no mundo:** U-WC2-8f2 ✓ (d2caa67) → U-WORLD-FACES ✓ (7fb55e3) → U-WC2-SELECT-1 ✓ (b020db8) → U-KIT-HELPERS-2 ✓ (0dd4f36) → 8i ✓ (df42aab) → 8d ✓ → 8j ✓ → 8d → 8e ✓ → U-WC2-6 (3 pontos no Editor) → U-WC2-6b → U-WC2-7 (pele) → clientes (§19b).
@@ -105,8 +105,6 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 
 ### 10.9 Pontas soltas
 - Vivem no `_todo.md` de cada domínio (`proj_guides/domains/<d>/_todo.md`; transversais: `domains/_todo_geral.md`). Leio o do domínio antes de planear a ronda dele.
-- **Defeito de aspeto (24 Dez, visto na U-WORLD-LAYERS-1 e já na U-WC2-DEPTH):** no Playful claro, o título e o texto do About na doca do mundo quase não se leem (escuro sobre escuro) → corrigir no dono (token/peça do kit da doca), U-KIT-DOCKHEAD.
-- **Defeito de aspeto (25 Dez, visto na U-WC2-8f2):** telemóvel deitado — o texto do About da doca do mundo sobe por cima da barra de pesquisa. Dono: a cabeça da doca → U-KIT-DOCKHEAD (prints com o telemóvel deitado).
 - **A fazer na ronda do painel do mundo (25 Dez, da U-WC2-8f2):** um caso de teste «painel apertado → vai para a doca»; com a galeria a dar lugar ao painel, esse caminho quase nunca acontece e ficou sem teste próprio.
 - **Da U-KIT-TOPBAR-D (25 Dez):** (a) todas as `TsChipRow` ganham espaço para a sombra dos chips (hoje só na barra de topo) → próxima ronda do kit que toque em `TsChipRow`; (b) `GlobalSkinGuardTests` já vermelho antes da ronda (Explore.uss, MediaPage.uss, Nav.uss) → U-HEALTH.
 - **Vermelho do Azu (24 Dez, visto na U-KIT-HELPERS-1, não causado por ela):** `AzuWorldSceneTests` Playful «comet gone» falha às vezes: o Azu chegou (Beside, parado) mas ficam 16 pontos do rasto depois de TrailFadeS + 0,1 s → o rasto deixa de esvair ao chegar, ou o relógio do esvair recomeça (`AzuWorldView.cs:89-91`). A mensagem do teste já diz o estado → U-HEALTH (parte Azu).

@@ -201,7 +201,7 @@ namespace TileStories.DevTools
 
             var list = new TsChoice("list");
             list.AddOption("Expert", "Dates, sources and the details", "expert");
-            list.AddOption("Fun", "Short stories, games and a playful guide", "people");
+            list.AddOption("Fun", "Short stories, games and a playful guide", TsIcons.Community);
             list.Select(0);
             var grid = new TsChoice("grid");
             grid.AddOption("Premium", "Calm and elegant", "sparkles");
@@ -462,7 +462,7 @@ namespace TileStories.DevTools
         {
             var wall = Picture(backdrop, "cg-shot cg-shot--top");
             wall.name = "cg-scroll-world";
-            var dock = El("cg-frame");
+            var dock = new TsSheet(true) { name = "cg-scroll-dock", BlockCm = _ => 6f };
             var page = new TsScrollPage("cg-scroll-page", "Media", 6);
             var rows = new[] { ("Ribeira Palace", "12 things to see", "grid"), ("The great earthquake", "1 November 1755", "clock"), ("The new square", "Pombaline", "compass") };
             var slots = new List<WorldSlot>();
@@ -472,11 +472,11 @@ namespace TileStories.DevTools
                 page.Scroll.Add(row);
                 slots.Add(new WorldSlot { ItemId = title, Picture = backdrop, Slot = () => ScreenFrame.RectOf(row) });
             }
-            dock.Add(page.Root);
             wall.Add(dock);
             wall.RegisterCallback<AttachToPanelEvent>(_ =>
             {
                 DemoWorldStage.UseIn(wall);
+                dock.Open("demo");
                 page.PlaceIn(PagePlace.World, dock);
                 page.Print("cg-scroll-page", "", slots);
             });

@@ -553,8 +553,6 @@ Assets/Framework/Card/Runtime/Sheet/Screen/CompactRowView.cs: icon by name x1 (i
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: icon by name x2 (icon by name) | why: U-CL-CARD-2 (card buttons and icons in one pass; U-ICONS-2 widened §15)
 Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryLevels.cs: icon by name x5 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
 Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryMediaControls.cs: icon by name x4 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
-Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryPages.cs: icon by name x1 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
-Assets/Framework/Services/Dev/ComponentGallery/ComponentGallerySheet.cs: icon by name x2 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
 Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV11Page.cs: icon by name x1 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
 Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryV12Page.cs: icon by name x23 (icon by name) | why: U-ICONS-DEMO (demo pages to the registry; U-ICONS-2 widened §15)
 

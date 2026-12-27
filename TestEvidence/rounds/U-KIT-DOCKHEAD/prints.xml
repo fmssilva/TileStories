@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-27 01:13:40Z" end-time="2026-12-27 01:16:48Z" duration="187.7113393">
+  <test-suite type="TestSuite" id="3625" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2226" result="Passed" start-time="2026-12-27 01:13:40Z" end-time="2026-12-27 01:16:48Z" duration="187.711339" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2192" result="Passed" start-time="2026-12-27 01:13:42Z" end-time="2026-12-27 01:16:48Z" duration="185.845174" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="14456" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3620" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2192" result="Passed" start-time="2026-12-27 01:13:42Z" end-time="2026-12-27 01:16:48Z" duration="185.813390" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3621" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2192" result="Passed" start-time="2026-12-27 01:13:42Z" end-time="2026-12-27 01:16:48Z" duration="185.797946" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1313" name="MediaGallerySceneTests" fullname="TileStories.Tests.MediaGallerySceneTests" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" testcasecount="76" result="Passed" start-time="2026-12-27 01:13:42Z" end-time="2026-12-27 01:15:16Z" duration="93.284132" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 9468ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="1335" name="Prints_Dock" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Explicit" testcasecount="4" result="Passed" start-time="2026-12-27 01:14:13Z" end-time="2026-12-27 01:15:14Z" duration="60.687500" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="1331" name="Prints_Dock(&quot;pl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock(&quot;pl&quot;)" methodname="Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="716754901" result="Passed" start-time="2026-12-27 01:14:13Z" end-time="2026-12-27 01:14:34Z" duration="21.106098" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[Card] default media key not found: azulejo_arch
+[U-KIT-DOCKHEAD] closed pl: dock (x:0.00, y:408.00, width:390.00, height:354.00) target 354.5 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) line (x:16.00, y:427.00, width:358.00, height:40.00) content (x:16.00, y:475.00, width:358.00, height:287.00) layout Grid 4 field (x:263.00, y:427.00, width:111.00, height:40.00) 'All · 13' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:475.00, width:84.00, height:71.00)* Square:(x:108.00, y:475.00, width:83.00, height:70.00) Square:(x:199.00, y:475.00, width:84.00, height:71.00) Square:(x:291.00, y:475.00, width:83.00, height:70.00) Square:(x:16.00, y:554.00, width:84.00, height:71.00)* Square:(x:108.00, y:554.00, width:83.00, height:70.00)* Square:(x:199.00, y:554.00, width:84.00, height:71.00)* Square:(x:291.00, y:554.00, width:83.00, height:70.00)*
+[U-KIT-DOCKHEAD] open pl: dock (x:0.00, y:373.00, width:390.00, height:389.00) target 389 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) line (x:16.00, y:392.00, width:358.00, height:40.00) content (x:16.00, y:691.00, width:358.00, height:71.00) layout Grid 4 field (x:263.00, y:392.00, width:111.00, height:40.00) 'All · 13' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:691.00, width:84.00, height:71.00)* Square:(x:108.00, y:691.00, width:83.00, height:70.00) Square:(x:199.00, y:691.00, width:84.00, height:71.00) Square:(x:291.00, y:691.00, width:83.00, height:70.00) Square:(x:16.00, y:770.00, width:84.00, height:71.00)* Square:(x:108.00, y:770.00, width:83.00, height:70.00)* Square:(x:199.00, y:770.00, width:84.00, height:71.00)* Square:(x:291.00, y:770.00, width:83.00, height:70.00)*
+[U-KIT-DOCKHEAD] low pl: dock (x:0.00, y:502.00, width:390.00, height:260.00) target 260 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) line (x:16.00, y:521.00, width:358.00, height:40.00) content (x:16.00, y:569.00, width:358.00, height:193.00) layout Strip 4 field (x:263.00, y:427.00, width:111.00, height:40.00) 'All · 13' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:569.00, width:74.00, height:74.00)* Square:(x:98.00, y:569.00, width:74.00, height:74.00) Square:(x:180.00, y:569.00, width:74.00, height:74.00) Square:(x:262.00, y:569.00, width:74.00, height:74.00) Square:(x:344.00, y:569.00, width:74.00, height:74.00)* Square:(x:426.00, y:569.00, width:74.00, height:74.00)* Square:(x:508.00, y:569.00, width:74.00, height:74.00)* Square:(x:590.00, y:569.00, width:74.00, height:74.00)*
+[U-KIT-DOCKHEAD] landscape pl: dock (x:485.00, y:119.00, width:359.00, height:189.00) target 188.9764 stops 188.9764/188.9764/258 layer (x:485.00, y:50.00, width:359.00, height:258.00) line (x:501.00, y:138.00, width:327.00, height:40.00) content (x:501.00, y:186.00, width:327.00, height:122.00) layout Strip 4 field (x:263.00, y:427.00, width:111.00, height:40.00) 'All · 13' slot (x:485.00, y:50.00, width:359.00, height:258.00) bar (x:495.00, y:282.00, width:339.00, height:88.00) tiles Square:(x:501.00, y:186.00, width:74.00, height:74.00)* Square:(x:583.00, y:186.00, width:74.00, height:74.00) Square:(x:665.00, y:186.00, width:74.00, height:74.00) Square:(x:747.00, y:186.00, width:74.00, height:74.00) Square:(x:829.00, y:186.00, width:74.00, height:74.00)* Square:(x:911.00, y:186.00, width:74.00, height:74.00)* Square:(x:993.00, y:186.00, width:74.00, height:74.00)* Square:(x:1075.00, y:186.00, width:74.00, height:74.00)*
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1332" name="Prints_Dock(&quot;pd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock(&quot;pd&quot;)" methodname="Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="456670484" result="Passed" start-time="2026-12-27 01:14:34Z" end-time="2026-12-27 01:14:47Z" duration="12.788248" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-KIT-DOCKHEAD] closed pd: dock (x:0.00, y:408.00, width:390.00, height:354.00) target 354.5 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) line (x:16.00, y:427.00, width:358.00, height:40.00) content (x:16.00, y:475.00, width:358.00, height:287.00) layout Grid 4 field (x:263.00, y:427.00, width:111.00, height:40.00) 'All · 13' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:475.00, width:84.00, height:71.00)* Square:(x:108.00, y:475.00, width:83.00, height:70.00) Square:(x:199.00, y:475.00, width:84.00, height:71.00) Square:(x:291.00, y:475.00, width:83.00, height:70.00) Square:(x:16.00, y:554.00, width:84.00, height:71.00)* Square:(x:108.00, y:554.00, width:83.00, height:70.00)* Square:(x:199.00, y:554.00, width:84.00, height:71.00)* Square:(x:291.00, y:554.00, width:83.00, height:70.00)*
+[U-KIT-DOCKHEAD] open pd: dock (x:0.00, y:373.00, width:390.00, height:389.00) target 389 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) line (x:16.00, y:392.00, width:358.00, height:40.00) content (x:16.00, y:691.00, width:358.00, height:71.00) layout Grid 4 field (x:263.00, y:392.00, width:111.00, height:40.00) 'All · 13' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:691.00, width:84.00, height:71.00)* Square:(x:108.00, y:691.00, width:83.00, height:70.00) Square:(x:199.00, y:691.00, width:84.00, height:71.00) Square:(x:291.00, y:691.00, width:83.00, height:70.00) Square:(x:16.00, y:770.00, width:84.00, height:71.00)* Square:(x:108.00, y:770.00, width:83.00, height:70.00)* Square:(x:199.00, y:770.00, width:84.00, height:71.00)* Square:(x:291.00, y:770.00, width:83.00, height:70.00)*
+[U-KIT-DOCKHEAD] low pd: dock (x:0.00, y:502.00, width:390.00, height:260.00) target 260 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) line (x:16.00, y:521.00, width:358.00, height:40.00) content (x:16.00, y:569.00, width:358.00, height:193.00) layout Strip 4 field (x:263.00, y:427.00, width:111.00, height:40.00) 'All · 13' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:569.00, width:74.00, height:74.00)* Square:(x:98.00, y:569.00, width:74.00, height:74.00) Square:(x:180.00, y:569.00, width:74.00, height:74.00) Square:(x:262.00, y:569.00, width:74.00, height:74.00) Square:(x:344.00, y:569.00, width:74.00, height:74.00)* Square:(x:426.00, y:569.00, width:74.00, height:74.00)* Square:(x:508.00, y:569.00, width:74.00, height:74.00)* Square:(x:590.00, y:569.00, width:74.00, height:74.00)*
+[U-KIT-DOCKHEAD] landscape pd: dock (x:485.00, y:119.00, width:359.00, height:189.00) target 188.9764 stops 188.9764/188.9764/258 layer (x:485.00, y:50.00, width:359.00, height:258.00) line (x:501.00, y:138.00, width:327.00, height:40.00) content (x:501.00, y:186.00, width:327.00, height:122.00) layout Strip 4 field (x:263.00, y:427.00, width:111.00, height:40.00) 'All · 13' slot (x:485.00, y:50.00, width:359.00, height:258.00) bar (x:495.00, y:282.00, width:339.00, height:88.00) tiles Square:(x:501.00, y:186.00, width:74.00, height:74.00)* Square:(x:583.00, y:186.00, width:74.00, height:74.00) Square:(x:665.00, y:186.00, width:74.00, height:74.00) Square:(x:747.00, y:186.00, width:74.00, height:74.00) Square:(x:829.00, y:186.00, width:74.00, height:74.00)* Square:(x:911.00, y:186.00, width:74.00, height:74.00)* Square:(x:993.00, y:186.00, width:74.00, height:74.00)* Square:(x:1075.00, y:186.00, width:74.00, height:74.00)*
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1333" name="Prints_Dock(&quot;yl&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock(&quot;yl&quot;)" methodname="Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="2061667301" result="Passed" start-time="2026-12-27 01:14:47Z" end-time="2026-12-27 01:15:00Z" duration="13.012031" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-KIT-DOCKHEAD] closed yl: dock (x:0.00, y:408.00, width:390.00, height:354.00) target 354.5 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) line (x:16.00, y:426.00, width:358.00, height:40.00) content (x:16.00, y:474.00, width:358.00, height:288.00) layout Grid 4 field (x:260.00, y:426.00, width:114.00, height:40.00) 'All · 13' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:474.00, width:84.00, height:71.00)* Square:(x:108.00, y:474.00, width:83.00, height:70.00) Square:(x:199.00, y:474.00, width:84.00, height:71.00) Square:(x:291.00, y:474.00, width:83.00, height:70.00) Square:(x:16.00, y:553.00, width:84.00, height:71.00)* Square:(x:108.00, y:553.00, width:83.00, height:70.00)* Square:(x:199.00, y:553.00, width:84.00, height:71.00)* Square:(x:291.00, y:553.00, width:83.00, height:70.00)*
+[U-KIT-DOCKHEAD] open yl: dock (x:0.00, y:373.00, width:390.00, height:389.00) target 389 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) line (x:16.00, y:391.00, width:358.00, height:40.00) content (x:16.00, y:691.00, width:358.00, height:71.00) layout Grid 4 field (x:260.00, y:391.00, width:114.00, height:40.00) 'All · 13' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:691.00, width:84.00, height:71.00)* Square:(x:108.00, y:691.00, width:83.00, height:70.00) Square:(x:199.00, y:691.00, width:84.00, height:71.00) Square:(x:291.00, y:691.00, width:83.00, height:70.00) Square:(x:16.00, y:770.00, width:84.00, height:71.00)* Square:(x:108.00, y:770.00, width:83.00, height:70.00)* Square:(x:199.00, y:770.00, width:84.00, height:71.00)* Square:(x:291.00, y:770.00, width:83.00, height:70.00)*
+[U-KIT-DOCKHEAD] low yl: dock (x:0.00, y:502.00, width:390.00, height:260.00) target 260 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) line (x:16.00, y:520.00, width:358.00, height:40.00) content (x:16.00, y:568.00, width:358.00, height:194.00) layout Strip 4 field (x:260.00, y:426.00, width:114.00, height:40.00) 'All · 13' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:568.00, width:74.00, height:74.00)* Square:(x:98.00, y:568.00, width:74.00, height:74.00) Square:(x:180.00, y:568.00, width:74.00, height:74.00) Square:(x:262.00, y:568.00, width:74.00, height:74.00) Square:(x:344.00, y:568.00, width:74.00, height:74.00)* Square:(x:426.00, y:568.00, width:74.00, height:74.00)* Square:(x:508.00, y:568.00, width:74.00, height:74.00)* Square:(x:590.00, y:568.00, width:74.00, height:74.00)*
+[U-KIT-DOCKHEAD] landscape yl: dock (x:485.00, y:119.00, width:359.00, height:189.00) target 188.9764 stops 188.9764/188.9764/258 layer (x:485.00, y:50.00, width:359.00, height:258.00) line (x:501.00, y:137.00, width:327.00, height:40.00) content (x:501.00, y:185.00, width:327.00, height:123.00) layout Strip 4 field (x:260.00, y:426.00, width:114.00, height:40.00) 'All · 13' slot (x:485.00, y:50.00, width:359.00, height:258.00) bar (x:495.00, y:282.00, width:339.00, height:88.00) tiles Square:(x:501.00, y:185.00, width:74.00, height:74.00)* Square:(x:583.00, y:185.00, width:74.00, height:74.00) Square:(x:665.00, y:185.00, width:74.00, height:74.00) Square:(x:747.00, y:185.00, width:74.00, height:74.00) Square:(x:829.00, y:185.00, width:74.00, height:74.00)* Square:(x:911.00, y:185.00, width:74.00, height:74.00)* Square:(x:993.00, y:185.00, width:74.00, height:74.00)* Square:(x:1075.00, y:185.00, width:74.00, height:74.00)*
+
+IgnoreFailingMessages:true
+]]></output>
+              </test-case>
+              <test-case id="1334" name="Prints_Dock(&quot;yd&quot;)" fullname="TileStories.Tests.MediaGallerySceneTests.Prints_Dock(&quot;yd&quot;)" methodname="Prints_Dock" classname="TileStories.Tests.MediaGallerySceneTests" runstate="Runnable" seed="132436466" result="Passed" start-time="2026-12-27 01:15:00Z" end-time="2026-12-27 01:15:14Z" duration="13.746408" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[U-KIT-DOCKHEAD] closed yd: dock (x:0.00, y:408.00, width:390.00, height:354.00) target 354.5 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) line (x:16.00, y:426.00, width:358.00, height:40.00) content (x:16.00, y:474.00, width:358.00, height:288.00) layout Grid 4 field (x:260.00, y:426.00, width:114.00, height:40.00) 'All · 13' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:474.00, width:84.00, height:71.00)* Square:(x:108.00, y:474.00, width:83.00, height:70.00) Square:(x:199.00, y:474.00, width:84.00, height:71.00) Square:(x:291.00, y:474.00, width:83.00, height:70.00) Square:(x:16.00, y:553.00, width:84.00, height:71.00)* Square:(x:108.00, y:553.00, width:83.00, height:70.00)* Square:(x:199.00, y:553.00, width:84.00, height:71.00)* Square:(x:291.00, y:553.00, width:83.00, height:70.00)*
+[U-KIT-DOCKHEAD] open yd: dock (x:0.00, y:373.00, width:390.00, height:389.00) target 389 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) line (x:16.00, y:391.00, width:358.00, height:40.00) content (x:16.00, y:691.00, width:358.00, height:71.00) layout Grid 4 field (x:260.00, y:391.00, width:114.00, height:40.00) 'All · 13' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:691.00, width:84.00, height:71.00)* Square:(x:108.00, y:691.00, width:83.00, height:70.00) Square:(x:199.00, y:691.00, width:84.00, height:71.00) Square:(x:291.00, y:691.00, width:83.00, height:70.00) Square:(x:16.00, y:770.00, width:84.00, height:71.00)* Square:(x:108.00, y:770.00, width:83.00, height:70.00)* Square:(x:199.00, y:770.00, width:84.00, height:71.00)* Square:(x:291.00, y:770.00, width:83.00, height:70.00)*
+[U-KIT-DOCKHEAD] low yd: dock (x:0.00, y:502.00, width:390.00, height:260.00) target 260 stops 188.9764/354.5/709 layer (x:0.00, y:53.00, width:390.00, height:709.00) line (x:16.00, y:520.00, width:358.00, height:40.00) content (x:16.00, y:568.00, width:358.00, height:194.00) layout Strip 4 field (x:260.00, y:426.00, width:114.00, height:40.00) 'All · 13' slot (x:0.00, y:53.00, width:390.00, height:709.00) bar (x:10.00, y:736.00, width:370.00, height:88.00) tiles Square:(x:16.00, y:568.00, width:74.00, height:74.00)* Square:(x:98.00, y:568.00, width:74.00, height:74.00) Square:(x:180.00, y:568.00, width:74.00, height:74.00) Square:(x:262.00, y:568.00, width:74.00, height:74.00) Square:(x:344.00, y:568.00, width:74.00, height:74.00)* Square:(x:426.00, y:568.00, width:74.00, height:74.00)* Square:(x:508.00, y:568.00, width:74.00, height:74.00)* Square:(x:590.00, y:568.00, width:74.00, height:74.00)*
+[U-KIT-DOCKHEAD] landscape yd: dock (x:485.00, y:119.00, width:359.00, height:189.00) target 188.9764 stops 188.9764/188.9764/258 layer (x:485.00, y:50.00, width:359.00, height:258.00) line (x:501.00, y:137.00, width:327.00, height:40.00) content (x:501.00, y:185.00, width:327.00, height:123.00) layout Strip 4 field (x:260.00, y:426.00, width:114.00, height:40.00) 'All · 13' slot (x:485.00, y:50.00, width:359.00, height:258.00) bar (x:495.00, y:282.00, width:339.00, height:88.00) tiles Square:(x:501.00, y:185.00, width:74.00, height:74.00)* Square:(x:583.00, y:185.00, width:74.00, height:74.00) Square:(x:665.00, y:185.00, width:74.00, height:74.00) Square:(x:747.00, y:185.00, width:74.00, height:74.00) Square:(x:829.00, y:185.00, width:74.00, height:74.00)* Square:(x:911.00, y:185.00, width:74.00, height:74.00)* Square:(x:993.00, y:185.00, width:74.00, height:74.00)* Square:(x:1075.00, y:185.00, width:74.00, height:74.00)*
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1604" name="SeeThroughSceneTests" fullname="TileStories.Tests.SeeThroughSceneTests" classname="TileStories.Tests.SeeThroughSceneTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-27 01:15:16Z" end-time="2026-12-27 01:15:45Z" duration="29.588649" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="AppShell" />
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 37ms.
+]]></output>
+            <test-case id="1610" name="Prints_4Looks" fullname="TileStories.Tests.SeeThroughSceneTests.Prints_4Looks" methodname="Prints_4Looks" classname="TileStories.Tests.SeeThroughSceneTests" runstate="Explicit" seed="322926305" result="Passed" start-time="2026-12-27 01:15:17Z" end-time="2026-12-27 01:15:45Z" duration="27.715319" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints: 4 looks (TestEvidence/rounds/U-WC2-6b/prints)" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="3536" name="WorldArrangeSceneTests" fullname="TileStories.Tests.WorldArrangeSceneTests" classname="TileStories.Tests.WorldArrangeSceneTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-27 01:15:45Z" end-time="2026-12-27 01:16:07Z" duration="22.396035" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 36ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="3550" name="Prints_Gallery_OneFormat_FourLooks" fullname="TileStories.Tests.WorldArrangeSceneTests.Prints_Gallery_OneFormat_FourLooks" classname="TileStories.Tests.WorldArrangeSceneTests" runstate="Explicit" testcasecount="4" result="Passed" start-time="2026-12-27 01:15:47Z" end-time="2026-12-27 01:16:06Z" duration="18.225098" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="print walk" />
+              </properties>
+              <test-case id="3547" name="Prints_Gallery_OneFormat_FourLooks(&quot;phone_land&quot;)" fullname="TileStories.Tests.WorldArrangeSceneTests.Prints_Gallery_OneFormat_FourLooks(&quot;phone_land&quot;)" methodname="Prints_Gallery_OneFormat_FourLooks" classname="TileStories.Tests.WorldArrangeSceneTests" runstate="Runnable" seed="247340364" result="Passed" start-time="2026-12-27 01:15:47Z" end-time="2026-12-27 01:16:06Z" duration="18.202135" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+[Card] default media key not found: azulejo_detail
+[Card] default media key not found: azulejo_detail
+[Card] default media key not found: azulejo_detail
+[Card] default media key not found: azulejo_detail
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 37ms.
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="3595" name="WorldStackSceneTests" fullname="TileStories.Tests.WorldStackSceneTests" classname="TileStories.Tests.WorldStackSceneTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-27 01:16:07Z" end-time="2026-12-27 01:16:48Z" duration="40.523508" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <output><![CDATA[No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] Panorama: 0 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[WallSession] Loaded 'Grande Panorama de Lisboa (printed dev wall)' -- 36 POIs.
+[WallSession] Wall localised. Spawning 36 POIs.
+[WallSession] Ready 36/36 POIs in 90ms.
+]]></output>
+            <test-case id="3606" name="Prints_Layers_HeadOnAnd45_FourLooks_AndTheFlatWall" fullname="TileStories.Tests.WorldStackSceneTests.Prints_Layers_HeadOnAnd45_FourLooks_AndTheFlatWall" methodname="Prints_Layers_HeadOnAnd45_FourLooks_AndTheFlatWall" classname="TileStories.Tests.WorldStackSceneTests" runstate="Explicit" seed="66185428" result="Passed" start-time="2026-12-27 01:16:11Z" end-time="2026-12-27 01:16:48Z" duration="37.250654" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="print walk" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[TileStories: [FlatWall] shown: 36 places, 18.15 x 1.24 m
+TileStories: [FlatWall] left
+[Waits] UntilSettled hit its cap 9 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.MediaGallerySceneTests.Prints_Dock("pd") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,222.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,625.0,390.0,3892.0,1.00;0.0,4517.0,390.0,1932.0,1.00;0.0,6449.0,390.0,3083.0,1.00;0.0,9532.0,390.0,1579.0,1.00;0.0,11111.0,390.0,1230.0,1.00;0.0,12341.0,390.0,657.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.00| || TileStories.Tests.MediaGallerySceneTests.Prints_Dock("yl") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4107.0,1.00;0.0,4735.0,390.0,2060.0,1.00;0.0,6795.0,390.0,3137.0,1.00;0.0,9932.0,390.0,1627.0,1.00;0.0,11559.0,390.0,1259.0,1.00;0.0,12818.0,390.0,708.0,1.00;0.0,0.0,0.0,0.0,0.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;0.02| || TileStories.Tests.MediaGallerySceneTests.Prints_Dock("yd") (cap 0.45 s): 0.0,843.0,390.0,1.0,1.00;0.0|0.0,844.0,0.0,0.0,1.00;0.0,843.0,0.0,0.0,0.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaGallerySceneTests.Prints_Dock("yd") (cap 0.45 s): 0.0,797.0,0.0,0.0,1.00;0.0|0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,798.0,0.0,0.0,1.00;0.0,1658.0,0.0,0.0,1.00;0.0,5765.0,0.0,0.0,1.00;0.0,7825.0,0.0,0.0,1.00;0.0,10962.0,0.0,0.0,1.00;0.0,12589.0,0.0,0.0,1.00;0.0,13848.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,0.00;0.0,797.0,0.0,0.0,1.00;0.0,797.0,0.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 4 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

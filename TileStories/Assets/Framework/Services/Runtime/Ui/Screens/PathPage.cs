@@ -1,6 +1,6 @@
 // One page on the app's path: every page skeleton composes one (U-KIT-PAGE).
 // Open visits its line (the page on top kept first) and grows from its button; a line of its own handed back is restored; a line that
-// left its own off the path lets it go back into that button; one its owner reopens later keeps its state. Off the path only the motion; Shut flies its laid pieces back (WorldStage.Return).
+// left its own off the path lets it go back into that button; one its owner reopens later keeps its state. Off the path only the motion; Shut flies its laid pieces back (WorldStage.Return); a shown page off the path still takes ‹ inside first.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -68,6 +68,7 @@ namespace TileStories.Services
     public sealed class PathPage
     {
         private static readonly List<PathPage> _live = new();
+        private static readonly List<PathPage> _attached = new();
 
         public static bool Replaying { get; private set; }
 
@@ -85,9 +86,9 @@ namespace TileStories.Services
         {
             Owner = owner ?? "";
             _root = root ?? throw new ArgumentNullException(nameof(root));
-            root.RegisterCallback<AttachToPanelEvent>(_ => Hook());
-            root.RegisterCallback<DetachFromPanelEvent>(_ => Unhook());
-            if (root.panel != null) Hook();
+            root.RegisterCallback<AttachToPanelEvent>(_ => { Hook(); if (!_attached.Contains(this)) _attached.Add(this); });
+            root.RegisterCallback<DetachFromPanelEvent>(_ => { Unhook(); _attached.Remove(this); });
+            if (root.panel != null) { Hook(); _attached.Add(this); }
         }
 
         public string Owner { get; }
@@ -112,6 +113,8 @@ namespace TileStories.Services
         }
 
         private IScreenRouter Live => Router?.Invoke();
+
+        private bool Shown => _root.panel != null && _root.resolvedStyle.display != DisplayStyle.None && _root.worldBound.width > 0;
 
         public void Add(IPagePart part)
         {
@@ -190,6 +193,8 @@ namespace TileStories.Services
         {
             foreach (var page in _live.ToArray())
                 if (page.IsHere && page.BackInside?.Invoke() == true) return true;
+            foreach (var page in _attached.ToArray())
+                if (page.Address == "" && page.Shown && page.BackInside?.Invoke() == true) return true;
             return false;
         }
 
@@ -240,6 +245,7 @@ namespace TileStories.Services
         {
             Replaying = false;
             _live.Clear();
+            _attached.Clear();
         }
 
         private PageState Fresh() => new() { Owner = Owner, Address = Address, Own = Capture?.Invoke() };

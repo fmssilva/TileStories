@@ -1,6 +1,6 @@
 // A page over its host: head, page area, path list.
 // The card's full view, the Media item page, on the app's path (PathPage: opens from its button, closes back to it). Sheet form: the head
-// Opaque with the Screen || Wall disc (MD-226/482), its row on a dock in the world; else the head floats over the page, drawn after it (U-KIT-TOPBAR-D).
+// Opaque with the Screen || Wall disc (MD-226/482), in the world its row and page seated in the kit dock (TsSheet.Seat, U-KIT-DOCKHEAD); else the head floats over the page, drawn after it (U-KIT-TOPBAR-D).
 using System;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
@@ -125,14 +125,13 @@ namespace TileStories.Services
             Bar.Where.Icon = world ? TsIcons.ToScreen : TsIcons.Map;
             if (!IsSheetPage) return;
             Root.EnableInClassList(WorldClass, world);
+            Dock.SetLine(DockHead.FilterRow, null);
             HeadRow.RemoveFromHierarchy();
             Page.RemoveFromHierarchy();
             Dock.RemoveFromHierarchy();
             if (world)
             {
-                Dock.FilterRow.Add(HeadRow);
-                Dock.Add(Page);
-                Dock.Head = DockHead.FilterRow;
+                Dock.Seat(Page, HeadRow);
                 Root.Add(Dock);
             }
             else

@@ -1,4 +1,5 @@
-// The ComponentGallery's Sheet page: the dock, the sheet's Fit and Side, the Sheet page form, demo data.
+// The ComponentGallery's Sheet page: the dock and the sheet's demos.
+// The dock's head is the Top bar In panel (closed, filters open, low, controls, none); the sheet's Fit and Side, the Sheet page form, demo data.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -15,30 +16,33 @@ namespace TileStories.DevTools
             var page = new ScrollView(ScrollViewMode.Vertical) { verticalScrollerVisibility = ScrollerVisibility.Hidden, horizontalScrollerVisibility = ScrollerVisibility.Hidden };
             page.AddToClassList("cg-page");
             page.AddToClassList("cg-sheet-page");
-            page.Add(Section("md-10: the thin head, the filters (Media) at half",
-                Dock(backdrop, "sheet-media", DockHead.FilterRow, StageCm / 2f, d =>
+            page.Add(Section("md-10: the dock's head is the Top bar In panel, the filters' line held (Media), at half",
+                Dock(backdrop, "sheet-media", DockHead.FilterRow, StageCm / 2f, MediaLine("sheet-media"), d => d.Add(Line(Shot(backdrop), Shot(backdrop))))));
+            page.Add(Section("U-KIT-DOCKHEAD: the filters open, held under line A; the dock rose to Half",
+                Dock(backdrop, "sheet-open", DockHead.FilterRow, FreeCm, MediaLine("sheet-open"), d =>
                 {
-                    d.FilterRow.Add(ComponentGalleryMediaControls.Head("Grid", "Timeline", "All" + Dot + "12", Dot + "all time" + Dot + "story", "sheet-media"));
                     d.Add(Line(Shot(backdrop), Shot(backdrop)));
+                    d.Panel(Filters("sheet-open"));
                 })));
+            page.Add(Section("The low dock: the same band, the strip's line",
+                Dock(backdrop, "sheet-low", DockHead.FilterRow, 0f, StripLine(), d => d.Add(Line(Shot(backdrop), Shot(backdrop), Shot(backdrop))))));
             page.Add(Section("md-10: the filters (Animate), list rows with their end discs (MD-393)",
-                Dock(backdrop, "sheet-animate", DockHead.FilterRow, StageCm / 2f, d =>
+                Dock(backdrop, "sheet-animate", DockHead.FilterRow, StageCm / 2f, ComponentGalleryMediaControls.Head3(), d =>
                 {
-                    d.FilterRow.Add(ComponentGalleryMediaControls.Head3());
                     d.Add(Row(backdrop, "The earthquake", "the whole wall" + Dot + "1 Nov 1755" + Dot + "0:40", "row-1"));
                     d.Add(Row(backdrop, "The city rises again", "the wall around it" + Dot + "1756-1775" + Dot + "0:30", "row-2"));
                 })));
             page.Add(Section("The page's controls and the 3 pt progress edge (MD-266, 267)",
-                Dock(backdrop, "sheet-controls", DockHead.PageControls, FreeCm, d =>
+                Dock(backdrop, "sheet-controls", DockHead.PageControls, FreeCm, Controls(), d =>
                 {
-                    d.ControlRow.Add(Controls());
+                    d.SetLine(DockHead.FilterRow, ComponentGalleryMediaControls.Head3());
                     d.Progress = 0.35f;
                     d.Add(new TsText("The palace stood by the river for 250 years.", "body"));
                 })));
             page.Add(Section("No row: the content 16 pt from the top",
-                Dock(backdrop, "sheet-none", DockHead.None, FreeCm, d => d.Add(new TsText("The palace stood by the river for 250 years.", "body")))));
+                Dock(backdrop, "sheet-none", DockHead.None, FreeCm, null, d => d.Add(new TsText("The palace stood by the river for 250 years.", "body")))));
             page.Add(Section("Peek 3 cm (MD-164)",
-                Dock(backdrop, "sheet-peek", DockHead.FilterRow, 0f, d => d.FilterRow.Add(ComponentGalleryMediaControls.Head3()))));
+                Dock(backdrop, "sheet-peek", DockHead.FilterRow, 0f, ComponentGalleryMediaControls.Head3(), _ => { })));
             page.Add(Section("Fit: the sheet as tall as its content (U-CL K3b)", Classic(backdrop, "sheet-fit", s => s.Fit = true)));
             page.Add(Section("Side: the whole height at the right; its client sizes the layer (U-CL K3b)", Classic(backdrop, "sheet-side", s =>
             {
@@ -54,21 +58,45 @@ namespace TileStories.DevTools
         {
             var stage = Stage(backdrop, name + "-stage");
             var sheet = new TsSheet("Ribeira Palace", "Royal" + Dot + "lost in 1755") { name = name };
-            sheet.Add(new TsListRow("Stories", "", "chat") { Trailing = new TsIcon("chev") });
-            sheet.Add(new TsListRow("Tours", "", "tour") { Trailing = new TsIcon("chev") });
+            sheet.Add(new TsListRow("Stories", "", "chat") { Trailing = new TsIcon(TsIcons.Forward) });
+            sheet.Add(new TsListRow("Tours", "", "tour") { Trailing = new TsIcon(TsIcons.Forward) });
             set(sheet);
             stage.Add(sheet);
             return stage;
         }
 
-        private static VisualElement Dock(Texture2D backdrop, string name, DockHead head, float cm, System.Action<TsSheet> fill)
+        private static VisualElement Dock(Texture2D backdrop, string name, DockHead head, float cm, VisualElement line, System.Action<TsSheet> fill)
         {
             var stage = Stage(backdrop, name + "-stage");
-            var dock = new TsSheet(true) { name = name, Head = head, BlockCm = _ => cm };
-            fill(dock);
+            var dock = new TsSheet(true) { name = name, BlockCm = _ => cm };
+            dock.Seat(null, line, head);
             stage.Add(dock);
             dock.Open("demo");
+            fill(dock);
             return stage;
+        }
+
+        internal static VisualElement MediaLine(string name) =>
+            ComponentGalleryMediaControls.Head("Grid", "Timeline", "All" + Dot + "13", "", name);
+
+        private static VisualElement StripLine() =>
+            new TsListRow { name = "sheet-low-row", Bare = true, WallDot = true, Words = "13 media" + Dot + "3 on the wall", Trailing = new TsIconButton(TsIcons.Filter, "glass", "m") { name = "sheet-low-filter" } };
+
+        internal static TsFilterPanel Filters(string name)
+        {
+            var panel = new TsFilterPanel("") { name = name + "-panel", Titled = false };
+            panel.SetHead();
+            var kinds = new TsChipRow { name = name + "-kinds" };
+            kinds.Add(new TsChip("All", "filter", true));
+            foreach (string kind in new[] { "3D", "360\u00b0", "Animations", "Then & now" }) kinds.Add(new TsChip(kind));
+            var eras = new TsChipRow { name = name + "-eras" };
+            foreach (string era in new[] { "Manueline", "Philippine", "Baroque", "Pombaline" }) eras.Add(new TsChip(era));
+            var body = new VisualElement();
+            body.Add(kinds);
+            body.Add(eras);
+            panel.SetBody(body);
+            panel.SetFoot(null, "13 shown");
+            return panel;
         }
 
         private static VisualElement SheetPage(Texture2D backdrop, PagePlace place)
@@ -92,7 +120,7 @@ namespace TileStories.DevTools
 
         private static VisualElement Controls()
         {
-            var left = Line(new TsIconButton("pause", "glass", "s") { name = "ctl-pause" }, new TsIconButton("stop", "glass", "s") { name = "ctl-stop" });
+            var left = Line(new TsIconButton(TsIcons.Pause, "glass", "s") { name = "ctl-pause" }, new TsIconButton(TsIcons.Stop, "glass", "s") { name = "ctl-stop" });
             var row = new VisualElement { name = "ctl-row" };
             row.AddToClassList("cg-sheet-controls");
             row.Add(left);
@@ -101,7 +129,7 @@ namespace TileStories.DevTools
         }
 
         private static TsListRow Row(Texture2D backdrop, string words, string line, string name) =>
-            new TsListRow(words, line) { name = name, Picture = backdrop, Trailing = new TsIconButton("play", "glass", "m") { name = name + "-play" } };
+            new TsListRow(words, line) { name = name, Picture = backdrop, Trailing = new TsIconButton(TsIcons.Play, "glass", "m") { name = name + "-play" } };
 
         private static VisualElement Stage(Texture2D backdrop, string name)
         {

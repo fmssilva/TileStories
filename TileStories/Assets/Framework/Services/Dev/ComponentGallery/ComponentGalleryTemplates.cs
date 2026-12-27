@@ -1,4 +1,6 @@
-// U-CL K4 page templates (1.2.6, AT-13/14), kit parts on TsScreen: Sheet (PageView's sheet form), Full with hero (picture backdrop, head, // scroll, nav bar), List (a large head over a list), Form (paper form, controls, a button stack) and AR (over form, a dock).
+// U-CL K4 page templates (1.2.6, AT-13/14): kit parts on TsScreen.
+// Sheet (PageView's sheet form), Full with hero (picture backdrop, head, scroll, nav bar), List (a large head over a list), Form (paper form,
+// controls, a button stack) and AR (over form, a dock with its filters open, U-KIT-DOCKHEAD).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -74,12 +76,12 @@ namespace TileStories.DevTools
             var stage = Stage(backdrop, "tpl-ar");
             var screen = new TsScreen(TsScreen.OverForm) { name = "tpl-ar-screen" };
             Wear(screen, Head("The Ribeira Palace", false, true));
-            var dock = new TsSheet(true) { name = "tpl-ar-dock", Head = DockHead.FilterRow, BlockCm = _ => 6f };
-            dock.FilterRow.Add(new TsSegmented(new[] { "Grid", "Timeline" }, 0, "auto") { Size = "compact" });
-            dock.Add(new TsListRow("Lights on at dusk", "0:20" + Dot + "loops") { Picture = backdrop });
+            var dock = new TsSheet(true) { name = "tpl-ar-dock", BlockCm = _ => 6f };
+            dock.Seat(new TsListRow("Lights on at dusk", "0:20" + Dot + "loops") { Picture = backdrop }, ComponentGallerySheet.MediaLine("tpl-ar"));
             screen.Dock = dock;
             stage.Add(screen);
             dock.Open("demo");
+            dock.Panel(ComponentGallerySheet.Filters("tpl-ar"));
             return stage;
         }
 

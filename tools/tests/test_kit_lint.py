@@ -175,6 +175,22 @@ class OwnerRuleTests(unittest.TestCase):
                                     "/* .ts-item-page--full { } */\n.ts-item-page--full .media-stage { opacity: 0; }\n.media-stage { }", out)
         self.assertEqual(["Assets/Framework/Media/Runtime/Page/Media.uss: .ts-item-page--full .media-stage (item by hand)"], [k for k, _ in out])
 
+    def test_23_a_hand_on_the_docks_head_is_red_the_kit_not(self):
+        code = ("class P { void A() { Dock.FilterRow.Add(r); var h = dock.HeadRow; Mount.Dock.ControlRow.Add(c); _dock.Top.Hold(r); "
+                "var x = sheet.FilterRow; } }")
+        self.assertEqual(sorted(["Dock.FilterRow", "dock.HeadRow", "Dock.ControlRow", "_dock.Top", ".FilterRow"]),
+                         sorted(hit("dock head by hand", CARD, code)))
+        self.assertEqual([], hit("dock head by hand", "Assets/Framework/Services/Runtime/Ui/Screens/PageView.cs", code))
+
+    def test_23_the_heads_hold_or_filters_by_any_name_is_red(self):
+        code = "class P { void A() { sheet.Top.Hold(row); Mount.Surface.Top . Filters(panel); var t = bar.Top; } }"
+        self.assertEqual(sorted([".Top.Hold(", ".Top.Filters("]), sorted(hit("dock head by hand", CARD, code)))
+
+    def test_23_the_one_way_in_is_green(self):
+        code = ("class P { void A() { Dock.Seat(page, line); Dock.SetLine(DockHead.FilterRow, row); Dock.Panel(panel); Skeleton.SetLine(Line); "
+                "view.HeadRow.Add(r); var t = bar.Top; Dock.Head = DockHead.None; } }")
+        self.assertEqual([], hit("dock head by hand", CARD, code))
+
     def test_a_key_carries_its_count(self):
         out = kit_lint.Problems()
         kit_lint.check_owner_rule(rule("raw control"), out, [(CARD, "using UnityEngine.UIElements; class V { Button a = new Button(), b = new Button(); }")])

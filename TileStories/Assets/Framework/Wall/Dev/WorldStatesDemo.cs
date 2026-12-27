@@ -163,13 +163,7 @@ namespace TileStories.Wall
             var p = Printing = new Printer { Group = layer.Place(place) };
             var guide = WallPanelDemo.Guide(session, place);
             p.Dock = new TsTextPanel("About", guide.Name, "") { name = "print-dock" };
-            p.Dock.style.position = Position.Absolute;
-            p.Dock.style.left = p.Dock.style.right = Length.Percent(3);
-            var bars = layer.Rows(WorldRow.Bar);
-            float rootH = root.worldBound.height;
-            if (bars.Count > 0 && rootH > 0) p.Dock.style.bottom = rootH - (float)bars[0].T + (float)WorldLayer.Gap;
-            else p.Dock.style.bottom = Length.Percent(2);
-            p.Dock.style.height = Length.Percent(20);
+            Seat(p.Dock, layer, root, 20f);
             p.Text = new TsScroll { name = "print-text" };
             p.Text.style.flexGrow = 1;
             p.Dock.Add(p.Text);
@@ -596,16 +590,26 @@ namespace TileStories.Wall
             var root = WorldLayers.Root(layer, WorldLayerId.ScreenUi);
             if (root == null) return;
             DemoDock = new TsTextPanel("About", WallPanelDemo.Guide(session, place).Name, PrintWords[0]) { name = "demo-dock" };
-            DemoDock.style.position = Position.Absolute;
-            DemoDock.style.left = DemoDock.style.right = Length.Percent(3);
-            var bars = layer.Rows(WorldRow.Bar);
-            float rootH = root.worldBound.height;
-            if (bars.Count > 0 && rootH > 0) DemoDock.style.bottom = rootH - (float)bars[0].T + (float)WorldLayer.Gap;
-            else DemoDock.style.bottom = Length.Percent(2);
-            DemoDock.style.height = Length.Percent(heightPct);
+            Seat(DemoDock, layer, root, heightPct);
             root.Add(DemoDock);
             var shown = DemoDock;
             _undock = layer.Add(WorldRow.Dock, () => ScreenFrame.RectOf(shown));
+        }
+
+        private static void Seat(VisualElement dock, WorldLayer layer, VisualElement root, float heightPct)
+        {
+            dock.style.position = Position.Absolute;
+            float rootW = root.worldBound.width, rootH = root.worldBound.height, gap = (float)WorldLayer.Gap;
+            var bars = layer.Rows(WorldRow.Bar);
+            var bar = bars.FirstOrDefault(b => b.W > b.H);
+            var rail = bars.FirstOrDefault(b => b.H > b.W);
+            dock.style.left = Length.Percent(3);
+            dock.style.right = rail.H > 0 && rootW > 0 ? rootW - (float)rail.L + gap : Length.Percent(3);
+            if (rootH <= 0) { dock.style.bottom = Length.Percent(2); dock.style.height = Length.Percent(heightPct); return; }
+            float bottom = bar.W > 0 ? rootH - (float)bar.T + gap : rootH * 0.02f;
+            float top = layer.Rows(WorldRow.Top).Select(t => (float)(t.T + t.H) + gap).DefaultIfEmpty(0f).Max();
+            dock.style.bottom = bottom;
+            dock.style.height = Mathf.Max(0f, Mathf.Min(rootH * heightPct / 100f, rootH - bottom - top));
         }
 
         public static void Scroll(Printer p, float to)

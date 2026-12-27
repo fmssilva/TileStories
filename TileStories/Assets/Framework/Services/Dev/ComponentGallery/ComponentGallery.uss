@@ -103,7 +103,7 @@
 .cg-sheet-line { flex-shrink: 0; flex-direction: row; align-items: flex-start; }
 .cg-sheet-shot { flex-grow: 1; flex-basis: 0; height: var(--ts-demo-stage-m); overflow: hidden; margin-right: var(--ts-space-2); border-top-left-radius: var(--ts-radius-m); border-top-right-radius: var(--ts-radius-m); border-bottom-left-radius: var(--ts-radius-m); border-bottom-right-radius: var(--ts-radius-m); }
 .cg-sheet-controls { flex-grow: 1; flex-direction: row; align-items: center; justify-content: space-between; }
-.ts-sheet__row-layer > .cg-md-head, .ts-pageview__row > .cg-md-head { flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.ts-pageview__row > .cg-md-head { flex-grow: 1; flex-shrink: 1; min-width: 0; }
 .cg-sheet-page > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container { padding: var(--ts-space-4) 0; }
 .cg-sheet-page .cg-section > .ts-type { margin-left: var(--ts-space-4); margin-right: var(--ts-space-4); }
 .cg-tl-stage { height: var(--ts-demo-stage-l); overflow: hidden; }

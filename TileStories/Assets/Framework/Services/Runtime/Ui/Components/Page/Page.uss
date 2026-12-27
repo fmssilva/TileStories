@@ -78,6 +78,9 @@
    top padding so the chips stand the same gap under it (U-KIT-TOPBAR-D) */
 .ts-topbar__filters { position: absolute; left: 0; top: 0; padding: 0; }
 .ts-topbar__filters-line { position: absolute; left: 0; top: 0; right: 0; translate: 0 -50%; }
+/* In panel (the dock's head, U-KIT-DOCKHEAD): the panel stands in the flow under the held row, line A on its top edge one gap under the row */
+.ts-topbar--in-panel > .ts-topbar__filters { position: relative; margin-top: var(--ts-surf-top-line-gap); padding-top: var(--ts-surf-top-line-gap); }
+.ts-topbar--in-panel > .ts-topbar__held { flex-direction: row; align-items: center; justify-content: space-between; }
 /* the chips scroll edge to edge; the room round them inside the scroll's clip holds their raised shadow whole (no hard edge at its foot) */
 .ts-topbar__filters-row { margin: 0; }
 .ts-topbar__filters-row .ts-chiprow__scroll .unity-scroll-view__content-container { padding: var(--ts-space-2) var(--ts-space-4) var(--ts-space-5) var(--ts-space-4); }
@@ -208,7 +211,7 @@
 /* the head floats over the page and is drawn after it: the page's top padding is the head's height (C#), what scrolls up goes under the band */
 .ts-pageview__head { position: absolute; left: 0; top: 0; right: 0; }
 .ts-pageview--sheet > .ts-pageview__page { padding: 0 var(--ts-space-4); background-color: var(--ts-surf-raised-n1-face); }
-.ts-sheet__row-layer > .ts-pageview__row { flex-grow: 1; flex-shrink: 1; min-width: 0; height: auto; padding: 0; background-color: var(--ts-clear); }
+.ts-topbar__held.ts-pageview__row { flex-grow: 1; flex-shrink: 1; min-width: 0; height: auto; padding: 0; background-color: var(--ts-clear); }
 
 .ts-screen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 .ts-screen--page { --ts-page-ground: var(--ts-surf-raised-n1-face); overflow: hidden; background-color: var(--ts-page-ground); }

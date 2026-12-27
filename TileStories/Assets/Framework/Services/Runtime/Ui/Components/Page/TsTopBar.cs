@@ -1,6 +1,6 @@
 ﻿// The Top bar (AT-65/136/204/214): every page head's one skeleton.
-// Lead or ✕, title over the path or a subtitle, up to 3 glass trails, a search row, Filters(row) under line A (one gap above and below it);
-// one band behind it all, host-wide from its top edge to the foot + tail, flat to the lowest element's middle (U-KIT-TOPBAR-D); Fade auto; OnWhere settable (U-MD10).
+// Lead or ✕, title over the path or a subtitle, 3 trails, a search row, Filters(row) under line A (one gap each side); one band host-wide from its top to
+// the foot + tail, flat to the lowest element's middle (TOPBAR-D); Fade auto; OnWhere settable (U-MD10); In panel (the dock's head, U-KIT-DOCKHEAD): no band, a held row, Filters in the flow (a filter panel flat on its surface).
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -304,10 +304,13 @@ namespace TileStories.Services
                 var face = FiltersFace;
                 float inner = face == FiltersRow ? 0f : face.worldBound.yMin - FiltersRow.worldBound.yMin, top = text + _lineGap;
                 float pad = Mathf.Max(0f, _lineGap - (float.IsNaN(inner) ? 0f : inner));
-                if (Mathf.Abs(_filtersBox.resolvedStyle.paddingTop - pad) > 0.5f) _filtersBox.style.paddingTop = pad;
-                Near(_filtersBox, top, dx, width);
-                float rows = _filtersBox.layout.height;
-                if (!float.IsNaN(rows) && rows > 0f) foot = Mathf.Max(foot, top + rows);
+                if (_form != InPanel)
+                {
+                    if (Mathf.Abs(_filtersBox.resolvedStyle.paddingTop - pad) > 0.5f) _filtersBox.style.paddingTop = pad;
+                    Near(_filtersBox, top, dx, width);
+                    float rows = _filtersBox.layout.height;
+                    if (!float.IsNaN(rows) && rows > 0f) foot = Mathf.Max(foot, top + rows);
+                }
             }
             float oy = host == null || float.IsNaN(at.y) || float.IsNaN(origin.y) ? dy : at.y - origin.y, ox = host == null || float.IsNaN(at.x) || float.IsNaN(origin.x) ? dx : at.x - origin.x;
             Near(_top, oy, ox, width);
@@ -363,6 +366,7 @@ namespace TileStories.Services
             if (FiltersRow != null)
             {
                 FiltersRow.RemoveFromClassList(FiltersRowClass);
+                if (FiltersRow is TsFilterPanel was) was.Flat = false;
                 if (FiltersRow.parent == _filtersBox) FiltersRow.RemoveFromHierarchy();
             }
             FiltersRow = row;
@@ -383,6 +387,7 @@ namespace TileStories.Services
                 _filtersBox.RegisterCallback<GeometryChangedEvent>(_ => FitBand());
             }
             row.AddToClassList(FiltersRowClass);
+            if (row is TsFilterPanel flat) flat.Flat = _form == InPanel;
             _filtersBox.Add(row);
             _filtersBox.style.display = DisplayStyle.Flex;
             FitBand();
@@ -492,6 +497,8 @@ namespace TileStories.Services
             row.AddToClassList(RootClass + "__held");
             Insert(IndexOf(Bar) + 1, row);
         }
+
+        public VisualElement Held => _held;
 
         public VisualElement SearchRow { get; private set; }
         public TsField SearchField { get; private set; }

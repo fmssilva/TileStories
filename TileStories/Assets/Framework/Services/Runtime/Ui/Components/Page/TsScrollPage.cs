@@ -1,6 +1,6 @@
 // The scroll page: a page body that scrolls inside its host.
 // Level 5 (U-KIT-SCAN C5): the eyebrow over the content, the scroller, the veil an Over panel closes on, the pinned top bar a page's top line
-// rides when it scrolls away (Pin: into the host's Head as its filter row, else the own pinned bar), a pinch's dots, and its PathPage; PagePlace.World (U-MD11): in a dock over the wall its slots print past the scroller's edge (the page's, or the one it names: a strip prints past its left) by the world door (WorldStage.Print), a printed piece's tap is PrintTapped.
+// rides when it scrolls away (Pin: into the host's Head as its filter row, else the own pinned bar), a pinch's dots, and its PathPage (‹ closes an open Panel first); PagePlace.World (U-MD11): seated in a kit dock (TsSheet.Seat: its Line held in the dock's head, its Panel under line A, U-KIT-DOCKHEAD) over the wall its slots print past the scroller's edge (the page's, or the one it names: a strip prints past its left) by the world door (WorldStage.Print), a printed piece's tap is PrintTapped.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -47,6 +47,49 @@ namespace TileStories.Services
             Path = new PathPage(owner ?? name, Root);
             Path.Hide = Path.Leave;
             Path.Add(new ScrollPart(Scroll));
+            Path.BackInside = ClosePanel;
+        }
+
+        private TsSheet _sheet;
+        private VisualElement _line, _panel;
+        private Action _closePanel;
+        private Func<float> _room;
+
+        public VisualElement Line => _line;
+        public VisualElement OpenPanel => _panel;
+
+        public void SetLine(VisualElement row)
+        {
+            _line = row;
+            _sheet?.SetLine(DockHead.FilterRow, row);
+        }
+
+        public void Panel(VisualElement panel, Action close = null, Func<float> room = null)
+        {
+            _panel = panel;
+            _closePanel = panel == null ? null : close;
+            _room = room;
+            _sheet?.Panel(panel, room);
+        }
+
+        private bool ClosePanel()
+        {
+            if (_panel == null || _closePanel == null) return false;
+            _closePanel();
+            return true;
+        }
+
+        public void PlaceIn(PagePlace place, TsSheet sheet)
+        {
+            if (_sheet != sheet && _sheet != null)
+            {
+                _sheet.Panel(null);
+                _sheet.SetLine(DockHead.FilterRow, null);
+            }
+            _sheet = sheet;
+            _sheet?.Seat(Root, _line);
+            _sheet?.Panel(_panel, _room);
+            PlaceAt(place, sheet?.Surface);
         }
 
         private TsTopBar _head;
@@ -111,7 +154,7 @@ namespace TileStories.Services
         private string _printOwner = "", _printPlace = "";
         private ScrollView _along;
 
-        public void PlaceIn(PagePlace place, VisualElement dock = null)
+        private void PlaceAt(PagePlace place, VisualElement dock)
         {
             var to = place == PagePlace.World && dock != null && WorldStage.Current != null ? PagePlace.World : PagePlace.Screen;
             var into = to == PagePlace.World ? dock : null;

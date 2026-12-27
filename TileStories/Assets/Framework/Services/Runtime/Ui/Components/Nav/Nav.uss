@@ -199,6 +199,7 @@
 .ts-filters__title { margin: 0 0 var(--ts-space-2) var(--ts-space-2); }
 .ts-filters--untitled > .ts-filters__title { display: none; }
 .ts-filters__inner { padding: var(--ts-space-2); }
+.ts-filters--flat, .ts-filters--flat > .ts-filters__inner { padding: 0; }
 .ts-filters__head { flex-direction: row; justify-content: space-between; align-items: center; }
 /* the head keeps inside the inner box: the Segmented gives up side room down to its words, the Field button down to its lead (its rest fades) */
 .ts-filters__head > * { flex-shrink: 1; min-width: 0; }

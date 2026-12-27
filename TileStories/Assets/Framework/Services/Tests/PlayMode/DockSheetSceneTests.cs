@@ -1,3 +1,6 @@
+// The dock (TsSheet) on the Sheet page, real touches, real panel.
+// Free height (slow drag rests, flick snaps, handle tap toggles block and half), Peek 3 cm, the thin head's measures (MD-650), its Top bar In panel
+// (U-KIT-DOCKHEAD): one line, the filters flat under line A raising it to show a row and back, ‹ closing them first; the progress edge, the end discs.
 using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
@@ -12,11 +15,6 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // The dock (TsSheet) on the gallery's Sheet page, real touches on the real panel (Premium light).
-    // Free height: a slow drag rests where the finger leaves it, a flick snaps, the handle's tap toggles the block's height and half;
-    // Peek 3 cm; the thin head's measures (md-10 R13: handle 36 x 4 at 4 pt, the row 40 pt 6 pt under the grab zone, MD-650, the content at 66 pt or 16 with no row,
-    // sides 16); the head's states and the progress edge; the end discs in one column. The drag's clock counts frames (no frame rate
-    // decides a flick).
     [Category("Services")]
     public class DockSheetSceneTests
     {
@@ -52,7 +50,6 @@ namespace TileStories.Tests
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
         }
 
-        // The dock `name`, scrolled into the view, its clock the test's
         private IEnumerator Show(string name, System.Action<TsSheet> got)
         {
             var dock = _root.Q<TsSheet>(name);
@@ -64,7 +61,6 @@ namespace TileStories.Tests
 
         private static VisualElement Grab(TsSheet dock) => dock.Surface.Q("grabber");
 
-        // A press on the handle moved `dy` (up = negative) over `steps` frames, each `seconds` long on the drag's clock, then lifted
         private IEnumerator Drag(TsSheet dock, float dy, int steps, float seconds)
         {
             int first = Time.frameCount;
@@ -102,12 +98,12 @@ namespace TileStories.Tests
             TsSheet dock = null;
             yield return Show("sheet-controls", d => dock = d);
             float from = dock.Motion.TargetHeight;
-            var row = dock.HeadRow.worldBound;
+            var row = dock.HeadLine.worldBound;
             int first = Time.frameCount;
             dock.Motion.Drag.Clock = () => (Time.frameCount - first) * 0.1f;
             var at = new Vector2(row.xMin + 24f, row.yMin - 2f);
             var picked = dock.panel.Pick(at);
-            Assert.AreEqual("gap", picked?.name, "2 pt over the row: the drag's layer, not a button's touch target (" + picked?.worldBound + ", row " + row + ")");
+            Assert.AreEqual("gap", picked?.name, "2 pt over the row: the head's gap strip, the drag's, not a button's touch target (" + picked?.worldBound + ", row " + row + ")");
             yield return CardTestInput.DragFrom(dock.panel, at, new Vector2(0f, -18f), 10);
             yield return Settled();
             Assert.AreEqual(from + 18f, dock.Motion.TargetHeight, Slack, "the 6 pt over the row is the drag's (MD-650)");
@@ -148,7 +144,7 @@ namespace TileStories.Tests
             Assert.AreEqual(36f, bar.width, Slack, "the handle 36 pt wide");
             Assert.AreEqual(4f, bar.height, Slack, "and 4 pt high");
             Assert.AreEqual(4f, bar.yMin - surface.yMin, Slack + 1f, "4 pt from the top (the top line counted)");
-            var row = dock.HeadRow.worldBound;
+            var row = dock.HeadLine.worldBound;
             Assert.AreEqual(40f, row.height, Slack, "one 40 pt row");
             Assert.AreEqual(16f, row.xMin - surface.xMin, Slack, "sides 16 pt");
             Assert.AreEqual(16f, surface.xMax - row.xMax, Slack);
@@ -160,22 +156,55 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheHeadStates_OneLayerShown_TheEdgeWhilePlaying()
+        public IEnumerator TheHeadStates_OneLineHeld_AFadeIn_TheEdgeWhilePlaying()
         {
             TsSheet dock = null;
             yield return Show("sheet-controls", d => dock = d);
             yield return Settled();
-            Assert.AreEqual(1f, dock.ControlRow.resolvedStyle.opacity, 0.01f, "PageControls shown");
-            Assert.AreEqual(0f, dock.FilterRow.resolvedStyle.opacity, 0.01f, "the filters faded out");
+            Assert.AreEqual("ctl-row", dock.HeadLine?.name, "PageControls held");
             var edge = dock.Surface.Q(className: TsSheet.EdgeClass);
             Assert.AreEqual(3f, edge.layout.height, Slack, "the 3 pt progress edge");
             Assert.AreEqual(dock.Surface.layout.width * 0.35f, edge.layout.width, 1f, "as far as the page played");
             dock.Head = DockHead.FilterRow;
             yield return null;
-            Assert.Less(dock.FilterRow.resolvedStyle.opacity, 1f, "a cross-fade, not a cut");
+            Assert.AreEqual("md10-wall-seg", dock.HeadLine.Q<TsSegmented>()?.name, "the filters' line held in its place");
+            Assert.Less(dock.HeadLine.resolvedStyle.opacity, 1f, "a fade in by the motion gate, not a cut");
             yield return Settled();
-            Assert.AreEqual(1f, dock.FilterRow.resolvedStyle.opacity, 0.01f);
-            Assert.AreEqual(0f, dock.ControlRow.resolvedStyle.opacity, 0.01f);
+            Assert.AreEqual(1f, dock.HeadLine.resolvedStyle.opacity, 0.01f);
+        }
+
+        [UnityTest]
+        public IEnumerator TheFiltersOpen_FlatUnderLineA_DockRisesToShowARow_BackClosesThemFirst_TheDockReturns()
+        {
+            TsSheet dock = null;
+            yield return Show("sheet-low", d => dock = d);
+            var page = new TsScrollPage("dock-page", "", 4);
+            page.SetLine(dock.HeadLine);
+            page.PlaceIn(PagePlace.World, dock);
+            yield return Settled();
+            float before = dock.Motion.TargetHeight;
+            Assert.Less(before, dock.Motion.Stops.Half - 1f, "precondition: the block's height under Half");
+            const float Row = 80f;
+            TsFilterPanel panel = ComponentGallerySheet.Filters("dock-test");
+            page.Panel(panel, () => page.Panel(null), () => Row);
+            yield return Settled();
+            Assert.IsTrue(panel.Flat, "flat on the dock's surface");
+            var line = dock.Top.FiltersLine.worldBound;
+            float above = line.center.y - dock.HeadLine.worldBound.yMax, below = panel.worldBound.yMin - line.center.y;
+            Assert.Greater(above, 1f, "line A under the held line");
+            Assert.AreEqual(above, below, Slack, "one gap each side of line A");
+            Assert.Greater(dock.contentContainer.worldBound.yMin, panel.worldBound.yMax - Slack, "held in the head: the content below it, not under it");
+            float room = dock.Surface.worldBound.yMax - dock.contentContainer.worldBound.yMin;
+            bool full = dock.Surface.layout.height >= dock.Motion.Stops.Full - Slack;
+            Assert.IsTrue(full || room >= Row - Slack, "the dock rose to show a row under the panel (or Full): room " + room);
+            Assert.Greater(dock.Surface.layout.height, before, "it rose");
+            page.Path.Back();
+            yield return Settled();
+            Assert.IsNull(dock.OpenPanel, "‹ closes the open filters first");
+            Assert.AreEqual(before, dock.Surface.layout.height, Slack, "and the dock comes back to its earlier height");
+            Assert.IsFalse(page.Path.BackInside(), "nothing left inside: the next ‹ is the page's");
+            page.PlaceIn(PagePlace.Screen, (TsSheet)null);
+            page.Root.RemoveFromHierarchy();
         }
 
         [UnityTest]

@@ -50,6 +50,10 @@ Checks (each a section in the output):
                         `new SheetMotion(`, a `.Drag.TakeFrom(`, ItemSplitRule. / ItemFullRule. / FullViewRule, or `BackInside =`; a client page
                         composes TsItemPage (kit.md L5) and hands it data. Demos (Dev/) and tests are not read. Mirrored by
                         UiKitGuardTests.NoPageReimplementsTheItemSkeleton. Baseline: the card's own sheet drag (its Card round).
+  23 dock head by hand U-KIT-DOCKHEAD (26 Dec): a page's hand on a dock's head outside the kit (Services/Runtime/Ui): a `<x>Dock.FilterRow`,
+                        `.HeadRow`, `.ControlRow` or `.Top`, any `.FilterRow` / `.ControlRow`, or any `.Top.Hold(` / `.Top.Filters(`; the dock's head is its Top bar In panel and a
+                        page reaches it only by TsSheet.Seat / SetLine / Panel (or its skeleton's SetLine / Panel). Demos (Dev/) and tests
+                        are not read. No baseline: born at 0.
                         U-WC2-6b: See through's rule (ItemSeeThroughRule) and the full ground (a glass source's Blurry / Covers) are the
                         skeleton's too, and a runtime sheet outside the kit styles no ts-item-page selector (its full, See through, ground)
   15 icon by name     U-ICONS-1 (23 Dec): a drawing name (UiIcons) as a string in an icon position (new TsIcon/TsIconButton/
@@ -885,6 +889,12 @@ OWNER_RULES = (
               (KIT_UI,),
               "an item page's divider, full view, See through, ground or Back inside by hand: compose TsItemPage and hand it data (kit.md L5)",
               ("SheetMotion", "TakeFrom", "ItemSplitRule", "ItemFullRule", "FullViewRule", "ItemSeeThroughRule", "BackInside", "Blurry", "Covers")),
+    OwnerRule("23 dock head by hand", "dock head by hand",
+              r"\b\w*[Dd]ock\s*\.\s*(?:FilterRow|HeadRow|ControlRow|Top)\b|(?<!DockHead)\.(?:FilterRow|ControlRow)\b|\.Top\s*\.\s*(?:Hold|Filters)\s*\(",
+              # the dock's head is the kit's (TsSheet: its Top bar In panel; a page seats itself by Seat / SetLine / Panel; U-KIT-DOCKHEAD)
+              (KIT_UI,),
+              "a page's hand on a dock's head: TsSheet.Seat(page, line) / SetLine / Panel, or its skeleton's SetLine / Panel (kit.md TsSheet)",
+              ("FilterRow", "HeadRow", "ControlRow", "Top")),
 )
 
 
@@ -1283,10 +1293,10 @@ SECTION_OF_TAG = {"literal ratchet": "1 literal ratchet", "one glass": "7 one gl
                   "order in assets": "20 order in assets", **{r.tag: r.section for r in OWNER_RULES}}
 SECTION_ORDER = ["1 literal ratchet", "7 one glass", "8 client pages", "9 domain UI classes", "10 path by hand", "11 raw controls",
                  "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name", "16 icon outside the list", "18 world order by hand",
-                 "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "other"]
+                 "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand", "other"]
 # sections born with U-KIT-GUARD2: every baseline line says why it stays (its finding, its round)
 REASONED = {"10 path by hand", "11 raw controls", "12 motion read", "13 hand scroll", "14 world by hand", "15 icon by name",
-            "18 world order by hand", "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand"}
+            "18 world order by hand", "19 world depth by hand", "20 order in assets", "21 helper by hand", "22 item by hand", "23 dock head by hand"}
 NAMES_OWNER = re.compile(r"\bfinding \d+|\bU-[A-Z0-9]+")
 COUNTED = re.compile(r"^(.*) x(\d+) \(([^()]+)\)$")
 
@@ -1374,6 +1384,7 @@ BLOCK_WHY = {
     "20 order in assets": "draw orders saved in scenes and prefabs (U-WORLD-LAYERS-0 snapshot); a line leaves with its round",
     "21 helper by hand": "helper parts built outside Helpers (U-KIT-HELPERS-1 snapshot); a line leaves with its HELPERS round",
     "22 item by hand": "an item page's divider, full view or Back inside outside TsItemPage (U-KIT-ITEM snapshot); a reason a line",
+    "23 dock head by hand": "never baselined: a page reaches the dock's head by TsSheet.Seat / SetLine / Panel (U-KIT-DOCKHEAD)",
     "other": "problems with no section tag",
 }
 

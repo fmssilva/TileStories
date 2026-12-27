@@ -1,5 +1,5 @@
 // The Sub-row: the second row a client's open button shows.
-// OT-44/49; its kinds (AddKind) at the compact size (OT-57/64). Over its width the kinds space so the next shows half (MD-128), the fade wears the panel's face; dot labels never touch (U-KIT-FIX-C).
+// OT-44/49; its kinds (AddKind) at the compact size (OT-57/64). Over its width the kinds space so the next shows half (MD-128), the fade wears the panel's face; dot labels never touch (U-KIT-FIX-C); on a flat filter panel (a dock's head) its time well is bare.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -70,7 +70,7 @@ namespace TileStories.Services
             Slide.RegisterCallback<GeometryChangedEvent>(_ => Measure());
             _subs.RegisterCallback<GeometryChangedEvent>(_ => Measure());
             Slide.horizontalScroller.valueChanged += _ => Measure();
-            ComponentPicks.Wear(_periods, ComponentPicks.SubRowWell, "m");
+            ComponentPicks.Wear(_periods, ComponentPicks.SubRowWell, "m", () => !OnFlatPanel(this));
             _periods.Add(_keys);
             _dots.Add(Track());
             _dots.RegisterCallback<GeometryChangedEvent>(_ => SpreadWords(_dots));
@@ -108,6 +108,13 @@ namespace TileStories.Services
         public string ShownPeriodLook => "raised";
 
         public VisualElement Periods => _periods;
+
+        private static bool OnFlatPanel(VisualElement e)
+        {
+            for (var p = e.parent; p != null; p = p.parent)
+                if (p is TsFilterPanel { Flat: true }) return true;
+            return false;
+        }
         public IReadOnlyList<Button> PeriodKeys => _periodKeys;
         public IReadOnlyList<Button> PeriodDots => _periodDots;
         public int ChosenKey { get => _chosenKey; set { _chosenKey = value; ShowPeriods(); } }

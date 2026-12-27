@@ -7928,9 +7928,9 @@
          "part": "ap:tpl",
          "block": "U-MD3b",
          "mark": "new (U-MD3b)",
-         "help": "Read only: the page in a sheet. Its head on the Panel bar Opaque (close, the name over the path, the Screen || Wall disc, back), one head row (the page's filters or its controls) and the content. On the screen the row sits flush under the head; in the world the head stays on top and the row and the content ride the dock at the foot. Thin head only.",
+         "help": "Read only: the page in a sheet. Its head on the Panel bar Opaque (close, the name over the path, the Screen || Wall disc, back), one head row (the page's filters or its controls) and the content. On the screen the row sits flush under the head. In the world the head stays on top; the dock's head is the Top bar In panel (no title): the row held, and the open filters under line A, the dock rising to Half and back.",
          "note": "Decided MD-226, MD-257, MD-264, MD-278, MD-337. With no world host yet (U-MD10) the disc shows the page on the wall the card's way (MD-599).",
-         "unity": "PageView (sheetPage: SheetHead, HeadRow, Dock, Place, TogglePlace) + PagePlaceRule"
+         "unity": "PageView (sheetPage: SheetHead, HeadRow, Dock, Place, TogglePlace; the dock seats it by TsSheet.Seat) + PagePlaceRule"
         },
         {
          "id": "app.design-system.looks.formats-the-tablet-layout",

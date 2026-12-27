@@ -1,6 +1,6 @@
 // The dock sheet: free rests, flicks, its head and the sheet page.
-// The dock's parts on TsSheet, the Sheet page form, the list row's end disc (U-MD3b): release, flick, floor, handle, head layers, the
-// progress edge, a sheet page row flush on the screen; a dock measured on an 800 pt layer (Half 400), drags in steps on the test's clock.
+// The dock's parts on TsSheet, the Sheet page form, the list row's end disc (U-MD3b): release, flick, floor, handle, the head (its Top bar
+// In panel, U-KIT-DOCKHEAD; None holds no line), a flat panel and the rise to head + panel + a row, the progress edge, the sheet page's one seat.
 using NUnit.Framework;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -93,18 +93,77 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
-        public void TheHead_ShowsOneLayer_NoneHidesTheRow()
+        public void TheHead_IsTheTopBarInPanel_NoTitle_OneLineHeld_NoneHidesIt()
         {
             var dock = new TsSheet(true);
+            Assert.AreEqual(TsTopBar.InPanel, dock.Top.Form, "the dock's head is the kit's Top bar, In panel");
+            Assert.AreEqual("", dock.Top.TitleText, "no title: the title lives in the card's head");
             Assert.IsTrue(dock.Surface.ClassListContains(TsSheet.NoRowClass), "None by default: the content 16 pt from the top");
-            dock.Head = DockHead.FilterRow;
+            Assert.AreEqual(DisplayStyle.None, dock.Top.style.display.value, "no line: no head");
+            var filters = new VisualElement { name = "filters" };
+            var controls = new VisualElement { name = "controls" };
+            dock.Seat(null, filters);
+            dock.SetLine(DockHead.PageControls, controls);
             Assert.IsFalse(dock.Surface.ClassListContains(TsSheet.NoRowClass));
-            Assert.IsTrue(dock.FilterRow.ClassListContains(TsSheet.RowOnClass));
-            Assert.IsFalse(dock.ControlRow.ClassListContains(TsSheet.RowOnClass));
+            Assert.AreSame(filters, dock.HeadLine, "the filters' line held");
+            Assert.AreSame(dock.Top, filters.parent, "in the Top bar, not a row of the sheet's own");
             dock.Head = DockHead.PageControls;
-            Assert.IsFalse(dock.FilterRow.ClassListContains(TsSheet.RowOnClass), "one row: the other fades out");
-            Assert.IsTrue(dock.ControlRow.ClassListContains(TsSheet.RowOnClass));
-            Assert.AreEqual(PickingMode.Ignore, dock.FilterRow.pickingMode, "the hidden layer takes no tap");
+            Assert.AreSame(controls, dock.HeadLine, "one line at a time: the page's controls");
+            Assert.IsNull(filters.parent, "the other line leaves");
+            dock.Head = DockHead.None;
+            Assert.IsNull(dock.HeadLine);
+            Assert.IsTrue(dock.Surface.ClassListContains(TsSheet.NoRowClass));
+        }
+
+        [Test]
+        public void DockHeadNone_TakesThePagesLineOutOfItsBody_TooNotOnlyTheOtherLine()
+        {
+            var dock = new TsSheet(true);
+            var page = new VisualElement { name = "page" };
+            var line = new VisualElement { name = "line" };
+            dock.Seat(page, line);
+            page.Add(line);
+            dock.Head = DockHead.None;
+            Assert.IsNull(dock.HeadLine, "None holds no line");
+            Assert.IsNull(line.parent, "and the page's line is not left in its body");
+            dock.Head = DockHead.FilterRow;
+            Assert.AreSame(dock.Top, line.parent, "back to the filters: the line held again");
+        }
+
+        [Test]
+        public void APanel_IsHeldUnderLineA_FlatOnTheDock_AndLeavesItsPicksWhenItGoes()
+        {
+            var dock = Dock(4f);
+            dock.Seat(null, new VisualElement());
+            var panel = new TsFilterPanel("") { Titled = false };
+            dock.Panel(panel);
+            Assert.AreSame(panel, dock.OpenPanel);
+            Assert.AreSame(dock.Top.FiltersBox, panel.parent, "held in the head under line A");
+            Assert.IsTrue(panel.Flat, "flat on the dock's surface: no box of its own");
+            dock.Panel(null);
+            Assert.IsNull(dock.OpenPanel);
+            Assert.IsNull(panel.parent);
+            Assert.IsFalse(panel.Flat, "off the dock it wears its picks again");
+        }
+
+        [Test]
+        public void TheRise_OnlyUp_ToHeadPanelAndARow_CappedAtFull()
+        {
+            Assert.AreEqual(500f, TsSheet.RiseTo(200f, 500f, 760f), "up to head, panel and the page's room");
+            Assert.AreEqual(760f, TsSheet.RiseTo(200f, 900f, 760f), "capped at Full");
+            Assert.AreEqual(600f, TsSheet.RiseTo(600f, 500f, 760f), "already tall enough: it stays");
+        }
+
+        [Test]
+        public void APanel_ADragMeanwhile_IsKept()
+        {
+            var low = Dock(4f);
+            low.Seat(null, new VisualElement());
+            low.Panel(new VisualElement());
+            Drag(low, 40f, 10, 0.1f);
+            float dragged = low.Motion.TargetHeight;
+            low.Panel(null);
+            Assert.AreEqual(dragged, low.Motion.TargetHeight, 0.5f, "the visitor's drag meanwhile wins: no return");
         }
 
         [Test]
@@ -125,7 +184,7 @@ namespace TileStories.Editor.Tests
         {
             var sheet = new TsSheet("Ribeira Palace", "");
             Assert.IsFalse(sheet.IsDock);
-            Assert.IsNull(sheet.HeadRow);
+            Assert.IsNull(sheet.HeadLine);
             Assert.IsNull(sheet.Motion);
             Assert.IsTrue(sheet.Surface.ClassListContains("ts-sheet--half"));
         }
@@ -140,7 +199,12 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(TsPanelBar.Opaque, view.SheetHead.Surface);
             Assert.AreEqual("map", view.Bar.Where.Icon, "V12d (AT-255, Q-V12-1): the head offers the wall with the plain map disc");
             view.SetPlace(PagePlace.World);
-            Assert.AreEqual(view.Dock.FilterRow, view.HeadRow.parent, "in the world the row is the dock's head");
+            Assert.AreSame(view.HeadRow, view.Dock.HeadLine, "in the world the row is the dock's held line");
+            Assert.AreSame(view.Dock, view.Page.parent, "the page seated in the dock (TsSheet.Seat, the one path)");
+            view.SetPlace(PagePlace.Screen);
+            Assert.AreEqual(view.Root, view.HeadRow.parent, "back on the screen, flush under the head");
+            Assert.IsNull(view.Dock.HeadLine);
+            view.SetPlace(PagePlace.World);
             Assert.AreEqual(view.Root, view.Dock.parent);
             Assert.AreEqual(TsIcons.ToScreen, view.Bar.Where.Icon);
         }
