@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-27 19:28:57Z" end-time="2026-12-27 19:29:09Z" duration="12.305726">
+  <test-suite type="TestSuite" id="3622" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2223" result="Failed" site="Child" start-time="2026-12-27 19:28:57Z" end-time="2026-12-27 19:29:09Z" duration="12.305726" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2189" result="Failed" site="Child" start-time="2026-12-27 19:28:57Z" end-time="2026-12-27 19:29:09Z" duration="12.285181" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3617" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2189" result="Failed" site="Child" start-time="2026-12-27 19:28:57Z" end-time="2026-12-27 19:29:09Z" duration="12.238210" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3618" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2189" result="Failed" site="Child" start-time="2026-12-27 19:28:57Z" end-time="2026-12-27 19:29:09Z" duration="12.223296" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="3552" name="WorldPanelSeatTests" fullname="TileStories.Tests.WorldPanelSeatTests" classname="TileStories.Tests.WorldPanelSeatTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-27 19:28:57Z" end-time="2026-12-27 19:29:09Z" duration="12.219979" total="2" passed="0" failed="2" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Wall" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 179ms.
+]]></output>
+            <test-case id="3553" name="AFingerOnAKey_HoldsTheSeat_TheTapLands_TheSeatMovesAfterTheLift" fullname="TileStories.Tests.WorldPanelSeatTests.AFingerOnAKey_HoldsTheSeat_TheTapLands_TheSeatMovesAfterTheLift" methodname="AFingerOnAKey_HoldsTheSeat_TheTapLands_TheSeatMovesAfterTheLift" classname="TileStories.Tests.WorldPanelSeatTests" runstate="Runnable" seed="553999076" result="Failed" start-time="2026-12-27 19:29:00Z" end-time="2026-12-27 19:29:02Z" duration="1.609326" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  a finger down on the panel holds its seat
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.WorldPanelSeatTests+<>c__DisplayClass6_0+<<AFingerOnAKey_HoldsTheSeat_TheTapLands_TheSeatMovesAfterTheLift>g__Pending|0>d.MoveNext () [0x00034] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\WorldPanelSeatTests.cs:72
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="3554" name="Playful_TheAzuBesideAnOpenOnTap_LeavesItsSeatStill" fullname="TileStories.Tests.WorldPanelSeatTests.Playful_TheAzuBesideAnOpenOnTap_LeavesItsSeatStill" methodname="Playful_TheAzuBesideAnOpenOnTap_LeavesItsSeatStill" classname="TileStories.Tests.WorldPanelSeatTests" runstate="Runnable" seed="885763877" result="Failed" start-time="2026-12-27 19:29:02Z" end-time="2026-12-27 19:29:09Z" duration="7.600105" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the Azu arrives beside it (kind Beside, walking True)
+  Expected: True
+  But was:  False
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.WorldPanelSeatTests+<Playful_TheAzuBesideAnOpenOnTap_LeavesItsSeatStill>d__7.MoveNext () [0x000f2] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Wall\Tests\PlayMode\WorldPanelSeatTests.cs:110
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 34ms.
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 2 times: SearchSceneFixture's ready wait: 9 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 1 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

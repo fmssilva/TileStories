@@ -1,6 +1,6 @@
 // Azu's figure on the wall, a client of the world container.
 // Ticked in the WorldLayer's one pass after the chosen-place guide (it reads that pass's frame and edge guide); drawn on the Screen UI row (WorldLayers.Root: Azu is screen UI, s20h).
-// Home: his corner at the band's bottom left (AzuWorldSpot.Home), idle; the root shows him only while he is home or on the wall; at home with no room off an open panel or a side row he steps out (Crowded). A child of its place (U-CL-GUIDE-WORLD): the holder (WorldLayer.AzuHolder) gives his target, the layer's one projection pass his obstacles; the trail settles by the kit comet's FadeS.
+// Home: his corner at the band's bottom left (AzuWorldSpot.Home), idle; the root shows him only while he is home or on the wall; at home with no room off an open panel or a side row he steps out (Crowded). Spot, what a panel keeps clear of: where he is going while he walks, never his hops (U-ONTAP-SEAT). A child of its place (U-CL-GUIDE-WORLD): the holder (WorldLayer.AzuHolder) gives his target, the layer's one projection pass his obstacles; the trail settles by the kit comet's FadeS.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -50,7 +50,7 @@ namespace TileStories.Wall
         public double SeenPt { get; private set; }
         public double ReachPt { get; private set; }
         public SpotBox HomeBox { get; private set; }
-        public SpotBox? Spot => Seen ? Box : _host != null && Shows() && HomeBox.W > 0 && !Crowded ? HomeBox : (SpotBox?)null;
+        public SpotBox? Spot => Seen ? (Walking ? Place.Box : Box) : _host != null && Shows() && HomeBox.W > 0 && !Crowded ? HomeBox : (SpotBox?)null;
         public bool Crowded { get; private set; }
         public AzuRole Role { get; private set; } = AzuRole.Home;
         public string Holder => _holder;

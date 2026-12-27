@@ -1,6 +1,6 @@
 // The wall panel: any content put on the wall beside a place.
 // The wall panel: any content put on the wall beside a place, by the world container's rules. Per frame from its class (WorldClassResolver): anchor and line, spot (WorldSpotRule), size, turn, edge guide, the visitor's pinch/move/home; the laid pieces are hard obstacles (LaidRects), and when nothing fits clear of them even through the Fit ladder it raises Crowded (CrowdedChanged); its place group then docks it.
-// Made only by its place's PlaceWorldGroup (Spawn; D8 lives there); Make is the clients' old door, routed through the group. Its renderers sit in the Wall panel row (Stack: WorldLayers.Seat, every frame, for every client: over the pieces, under their controls), Lift off the wall (its distance from a plane wall, whatever the marker's own; empty: Classes › Wall panel › In front of the wall, WorldLayer.PanelCm); its guide chevron on the world's screen layer, shown only while wall.pointers is on; pressed at an edge it keeps the chevron's reach free outside it and slides along it clear of the laid pieces first, then the side rows, the Azu (his spot is taken) and the wall plan (no clear spot: the least weighted overlap within the band; the pill and the Azu yield), the chevron following it; Touched while a finger holds it.
+// Made only by its place's PlaceWorldGroup (Spawn; D8 lives there); Make is the clients' old door, routed through the group. Its renderers sit in the Wall panel row (Stack: WorldLayers.Seat, every frame, for every client: over the pieces, under their controls), Lift off the wall (its distance from a plane wall, whatever the marker's own; empty: Classes › Wall panel › In front of the wall, WorldLayer.PanelCm); its guide chevron on the world's screen layer, shown only while wall.pointers is on; pressed at an edge it keeps the chevron's reach free outside it and slides along it clear of the laid pieces first, then the side rows, the Azu (his spot is taken) and the wall plan (no clear spot: the least weighted overlap within the band; the pill and the Azu yield), the chevron following it; Touched while a finger holds it, and while one finger holds it the seat holds (HoldsSeat: the tap lands where it went down; the next seat after the lift, U-ONTAP-SEAT).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -32,6 +32,8 @@ namespace TileStories.Wall
         private UIDocument _doc;
         private Func<Vector2, bool> _claim;
         private readonly Dictionary<int, Vector2> _fingers = new();
+        private readonly HashSet<int> _live = new();
+        private readonly List<int> _gone = new();
         private bool _pinching;
         private double _span0, _mx0, _my0, _z0, _dx0, _dy0;
         private double _lastTap = -1;
@@ -130,6 +132,8 @@ namespace TileStories.Wall
                 return UnityEngine.InputSystem.Touchscreen.current == null && m != null && m.leftButton.isPressed && OwnsScreenPoint(m.position.ReadValue());
             }
         }
+
+        public bool HoldsSeat => Placed && Touched && !_twoFingers;
 
         public event Action<bool> MovedChanged;
         public event Action<WallPanelView> Laid;
@@ -375,7 +379,7 @@ namespace TileStories.Wall
             _frame = ScreenFrame.Of(cam);
             var fr = new WallPanelFrame(cam, _anchor.Face, _anchor.transform.position, _frame);
             if (Placed) Gestures();
-            Place(fr);
+            if (!HoldsSeat) Place(fr);
             Stack();
             ShowChrome();
             Laid?.Invoke(this);
@@ -403,6 +407,11 @@ namespace TileStories.Wall
 
         private void Gestures()
         {
+            _live.Clear();
+            foreach (var t in EnhancedTouch.Touch.activeTouches) _live.Add(t.touchId);
+            _gone.Clear();
+            foreach (var id in _fingers.Keys) if (!_live.Contains(id)) _gone.Add(id);
+            foreach (var id in _gone) _fingers.Remove(id);
             foreach (var t in EnhancedTouch.Touch.activeTouches)
             {
                 int id = t.touchId;

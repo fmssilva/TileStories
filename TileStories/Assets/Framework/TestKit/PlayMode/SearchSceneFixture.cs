@@ -428,7 +428,9 @@ namespace TileStories.Tests
         private Touchscreen _finger;
         private int _touchId = 1;
 
-        protected IEnumerator Finger(Vector2 px)
+        protected IEnumerator Finger(Vector2 px) => Finger(px, null);
+
+        protected IEnumerator Finger(Vector2 px, System.Func<IEnumerator> whileDown, Vector2? liftAt = null)
         {
             if (_finger == null || !_finger.added)
             {
@@ -438,7 +440,13 @@ namespace TileStories.Tests
             int id = _touchId++;
             InputSystem.QueueStateEvent(_finger, new TouchState { touchId = id, phase = UnityEngine.InputSystem.TouchPhase.Began, position = px, pressure = 1f });
             for (int i = 0; i < 2; i++) yield return null;
-            InputSystem.QueueStateEvent(_finger, new TouchState { touchId = id, phase = UnityEngine.InputSystem.TouchPhase.Ended, position = px, pressure = 1f });
+            if (whileDown != null) yield return whileDown();
+            if (liftAt is Vector2 to)
+            {
+                InputSystem.QueueStateEvent(_finger, new TouchState { touchId = id, phase = UnityEngine.InputSystem.TouchPhase.Moved, position = to, pressure = 1f });
+                for (int i = 0; i < 2; i++) yield return null;
+            }
+            InputSystem.QueueStateEvent(_finger, new TouchState { touchId = id, phase = UnityEngine.InputSystem.TouchPhase.Ended, position = liftAt ?? px, pressure = 1f });
             for (int i = 0; i < 3; i++) yield return null;
             yield return new WaitForSecondsRealtime(0.45f);
         }
