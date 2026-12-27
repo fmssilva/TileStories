@@ -1,5 +1,5 @@
-// The ComponentGallery's Sheet page: the dock and the sheet's demos.
-// The dock's head is the Top bar In panel (closed, filters open, low, controls, none); the sheet's Fit and Side, the Sheet page form, demo data.
+﻿// The ComponentGallery's Sheet page: the dock and the sheet's demos.
+// The dock's head is the Top bar In panel (closed, filters open, low, controls, none); the sheet's Fit and Side, its stops form (the card's), the Sheet page form, demo data.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -49,6 +49,22 @@ namespace TileStories.DevTools
                 s.Side = true;
                 s.style.left = new Length(40, LengthUnit.Percent);
             })));
+            page.Add(Section("Stops form (U-CL-CARD-SHEET, the card): the client's content on Peek, Half and Full; drag the head, it springs to a stop",
+                Stops(backdrop, "sheet-stops", s => s.Rest(SheetStopRule.Stop.Half))));
+            page.Add(Section("PeekFrom: Peek ends at the client's head foot; HalfRatio 0.4: Half at 40 % of the room",
+                Stops(backdrop, "sheet-stops-peek", s => { s.HalfRatio = 0.4f; s.Rest(SheetStopRule.Stop.Peek); })));
+            page.Add(Section("TopGap: Full leaves the client's gap above it",
+                Stops(backdrop, "sheet-stops-full", s => { s.TopGap = () => DockHeightRule.ToPt(1f); s.Rest(SheetStopRule.Stop.Full); })));
+            page.Add(Section("OneStop + Side: held sideways, Half is Full, at the right",
+                Stops(backdrop, "sheet-stops-side", s =>
+                {
+                    s.OneStop = true;
+                    s.Side = true;
+                    s.style.left = new Length(40, LengthUnit.Percent);
+                    s.Rest(SheetStopRule.Stop.Half);
+                })));
+            page.Add(Section("GrabZone: only the areas the client names drag (here the head line); Paper off: the switch its client's paper keys on (a page over the wall)",
+                Stops(backdrop, "sheet-stops-clear", s => { s.Paper = false; s.Rest(SheetStopRule.Stop.Half); })));
             page.Add(Section("Sheet page on the screen: the head, the row flush under it, the content", SheetPage(backdrop, PagePlace.Screen)));
             page.Add(Section("Sheet page in the world: the head on top, the dock at the foot", SheetPage(backdrop, PagePlace.World)));
             return page;
@@ -62,6 +78,24 @@ namespace TileStories.DevTools
             sheet.Add(new TsListRow("Tours", "", "tour") { Trailing = new TsIcon(TsIcons.Forward) });
             set(sheet);
             stage.Add(sheet);
+            return stage;
+        }
+
+        private static VisualElement Stops(Texture2D backdrop, string name, System.Action<TsSheet> set)
+        {
+            var stage = Stage(backdrop, name + "-stage");
+            var sheet = new TsSheet(TsSheet.Form.Stops) { name = name };
+            var head = new TsListRow("Ribeira Palace", "Royal" + Dot + "lost in 1755") { name = name + "-head", Bare = true };
+            sheet.Surface.Add(head);
+            var scroll = new TsScroll { name = name + "-scroll" };
+            scroll.AddToClassList(TsSheet.PaperClass);
+            scroll.Add(new TsListRow("Stories", "", "chat") { Trailing = new TsIcon(TsIcons.Forward) });
+            scroll.Add(new TsListRow("Tours", "", "tour") { Trailing = new TsIcon(TsIcons.Forward) });
+            sheet.Surface.Add(scroll);
+            sheet.PeekFrom = () => head.layout.yMax;
+            sheet.GrabZone(head);
+            stage.Add(sheet);
+            set(sheet);
             return stage;
         }
 

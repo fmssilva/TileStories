@@ -80,7 +80,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsPointLayer* | .ts-pointlayer | `Ui/Components/Page/TsPointLayer.cs` | The Point layer: numbered points over a picture, model or 360. | - | Pages |
 | TsPointList* | .ts-point-list | `Ui/Components/Page/TsPointList.cs` | The Point list: an item's numbered points in its panel (U-KIT-ITEM). | - | ItemPage |
 | TsPointMarker* | .ts-pointmarker | `Ui/Components/Page/TsPointMarker.cs` | The Point marker: a numbered disc in its number's category colour. | Number; Chosen; Path | Pages, TapLooks |
-| TsScroll* | .ts-scroll | `Ui/Components/Page/TsScroll.cs` | The page scroller: no bars, fades its cuts, glides, carries drags. | FillPage; Centre | Level4 |
+| TsScroll* | .ts-scroll | `Ui/Components/Page/TsScroll.cs` | The page scroller: no bars, fades cuts, glides, reveals, places, drags. | FillPage; Centre | Level4, Sheet |
 | TsShowFrame | .ts-show-frame | `Ui/Components/Show/TsShowFrame.cs` | The App tab's «Show frame»: camera corners round what is shown. | Look; Looks: show, scan, target | Helpers, V12Page |
 | TsStage* | .ts-stage | `Ui/Components/Media/TsStage.cs` | The Stage: what stands in an item's frame, its slots (U-KIT-ITEM). | - | ItemPage, DemoWorldStage |
 | TsStatusRow* | .ts-statusrow | `Ui/Components/Messages/TsStatusRow.cs` | The status row: a state told on its own glass row. | - | V12Page |
@@ -143,7 +143,7 @@ Buttons carry no label by default. A page shows a label only for an essential ca
 | TsMaterial* | - | `Ui/Components/Surfaces/TsMaterial.cs` | Dresses a non-panel element in one of the theme's wear materials (balloon, frame: the paper card pinned with tape). | Kinds: balloon, frame | Pages |
 | TsPanel* | .ts-panel | `Ui/Components/Surfaces/TsPanel.cs` | The Panel: the container that wears a surface kind (TsSurface); lit (CTA), with its head. | Kind; Size; Cta; Sizes: s, m, l | Helpers, MediaControls, Pages, Templates, V11Page |
 | TsPanelBar* | .ts-panelbar | `Ui/Components/Surfaces/TsPanelBar.cs` | The Panel bar (1.2.6, MD-482): a page's top or bottom bar surface. | Surface; Side | Pages, Templates, V12Page |
-| TsSheet* | .ts-sheet | `Ui/Components/Surfaces/TsSheet.cs` | The Sheet: Peek, Half or Full; the dock: free height, thin head. | Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full | Pages, Sheet, Templates |
+| TsSheet* | .ts-sheet | `Ui/Components/Surfaces/TsSheet.cs` | Sheet: Peek/Half/Full; stops form --ts-duration; dock --ts-duration-slow (longer free-height travel). | Title; Line; Stacked; GrabberOff; Fit; Side; HeadOff; Stops: peek, half, full | Pages, Sheet, Templates |
 | TsSurface | .ts-surface | `Ui/Components/Surfaces/TsSurface.cs` | TsSurface: the App tab's surfaces. | Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ... | Levels, Pages, Separators, V11Page, V12Page |
 | TsTextPanel* | .ts-textpanel | `Ui/Components/Surfaces/TsTextPanel.cs` | The text panel (V12d item page, AT-255): a glass panel with its grab handle on its top edge, the eyebrow, the title and the body, | - | V12Page |
 | TsVeil* | .ts-veil | `Ui/Components/Surfaces/TsVeil.cs` | The Veil: the mode's glass over what lies under a piece. | Form; Forms: glass, scrim | - |

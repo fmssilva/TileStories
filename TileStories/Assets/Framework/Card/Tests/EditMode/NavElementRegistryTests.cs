@@ -1,19 +1,18 @@
+﻿// The navigation elements as data: registry, strip arithmetic, swipe axis.
+// NavElementRegistry's refusals and an app's own element; NavStripRule; SwipeGrabRule (which axis a finger's move belongs to).
 using System;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The navigation elements as data (_3.2 step 5a): NavElementRegistry has BlockRegistry's shape -- its refusals, and an app's own
-    // element registered with zero Framework edits --, NavStripRule (the strip's sideways arithmetic) and SwipeGrabRule (which axis a
-    // finger's move belongs to).
     [Category("Card")]
     public class NavElementRegistryTests
     {
-        // An app's own element: the registry only needs one to register
         protected sealed class AppDotsView : INavElementView
         {
             public VisualElement Root { get; } = new VisualElement { name = "app-dots" };
@@ -25,7 +24,6 @@ namespace TileStories.Editor.Tests
 
         protected const string AppKey = "app_dots";
 
-        // - it lists BLOCKS, one dot each (not sections)
         protected static NavElementDefinition AppDots(string slot = NavSlotKeys.Top) => new(AppKey, slot, "App Dots", "One dot per block.", NavChoice.Blocks);
 
         [Test]
@@ -36,7 +34,6 @@ namespace TileStories.Editor.Tests
             Assert.Throws<ArgumentException>(() => registry.Register(new NavElementDefinition(" ", NavSlotKeys.Top, "x", "x", NavChoice.Sections), () => new AppDotsView()));
             Assert.Throws<ArgumentException>(() => registry.Register(new NavElementDefinition(CardOptions.NavNone, NavSlotKeys.Top, "x", "x", NavChoice.Sections), () => new AppDotsView()),
                 "'none' is what a wall stores for no element: no element may be called that");
-            // - the in-flow nav blocks (step 11) are kinds, not a slot of the sheet: no element is registered for one
             var unbuilt = Assert.Throws<ArgumentException>(() => registry.Register(AppDots("in_flow"), () => new AppDotsView()));
             StringAssert.Contains("'in_flow'", unbuilt.Message, "the refusal names the slot");
             CollectionAssert.AreEqual(new[] { NavSlotKeys.Top, NavSlotKeys.Bottom, NavSlotKeys.Menu }, NavSlotKeys.Built,
@@ -59,13 +56,9 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0f, NavStripRule.Clamp(-20f, 600f, 390f), "never past its start");
             Assert.AreEqual(210f, NavStripRule.Clamp(500f, 600f, 390f), "never past its end");
             Assert.AreEqual(0f, NavStripRule.MaxOffset(float.NaN, 390f), "not laid out yet");
-            // - an item already in view: unchanged
             Assert.AreEqual(50f, NavStripRule.OffsetToShow(100f, 80f, 390f, 600f, 50f));
-            // - to the right: its end meets the right edge
             Assert.AreEqual(500f - 390f, NavStripRule.OffsetToShow(420f, 80f, 390f, 600f, 0f));
-            // - to the left: its start meets the left edge
             Assert.AreEqual(30f, NavStripRule.OffsetToShow(30f, 80f, 390f, 600f, 150f));
-            // - the last item: clamped to the end, never beyond
             Assert.AreEqual(210f, NavStripRule.OffsetToShow(560f, 40f, 390f, 600f, 0f));
             Assert.AreEqual(40f, NavStripRule.OffsetToShow(float.NaN, 80f, 390f, 600f, 40f), "an item not laid out keeps the offset");
         }

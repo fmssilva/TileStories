@@ -1,0 +1,12 @@
+phone Bottom Peek: stops 0.0 / 337.6 / 844.0, rests at Peek, card 0.0 x 0.0
+phone Bottom Half: stops 50.0 / 337.6 / 844.0, rests at Half, card 338.0 x 390.0
+phone Bottom Full: stops 50.0 / 337.6 / 844.0, rests at Full, card 844.0 x 390.0
+phoneland Side Peek: stops 0.0 / 390.0 / 390.0, rests at Peek, card 0.0 x 0.0
+phoneland Side Half: stops 48.0 / 390.0 / 390.0, rests at Full, card 390.0 x 360.0
+phoneland Side Full: stops 48.0 / 390.0 / 390.0, rests at Full, card 390.0 x 360.0
+tablet Column Peek: stops 0.0 / 472.0 / 1100.0, rests at Peek, card 0.0 x 0.0
+tablet Column Half: stops 50.0 / 472.0 / 1100.0, rests at Half, card 472.0 x 640.0
+tablet Column Full: stops 50.0 / 472.0 / 1100.0, rests at Full, card 1100.0 x 640.0
+tabletland Side Peek: stops 0.0 / 820.0 / 820.0, rests at Peek, card 0.0 x 0.0
+tabletland Side Half: stops 48.0 / 820.0 / 820.0, rests at Full, card 820.0 x 440.0
+tabletland Side Full: stops 48.0 / 820.0 / 820.0, rests at Full, card 820.0 x 440.0

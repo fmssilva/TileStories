@@ -21,11 +21,11 @@ Size: S = one file, a swap to an existing part; M = several files or a part's wi
 
 | # | file:line | what is local | kit owner | size | baselined / new |
 |---|---|---|---|---|---|
-| C1 | Sheet/Screen/PoiCardSheetView.cs:176, PoiCard.uss:9 | the card's own sheet: stops, drag (kit `SheetMotion` wired by hand), surface, 19 domain blocks, own glass (PoiCard.uss:25) | TsSheet | L | §22, §7, §8 ×20, §9 ×19 (U-CL-CARD-SHEET) |
-| C2 | Sheet/Screen/PoiCardHost.cs:118, PoiCardSheetView.cs:162, TakeoverView.cs:21 | Escape read by the card; inner Back chain (NavBackRule → Takeover.GoBack) | router / PathPage | M | §10 ×4 (U-CL-CARD-1) |
-| C3 | BlockStackView.cs:247, BlockFullView.cs:27, PoiCardSheetView.cs:388, PoiCardHost.cs:403 | plain ScrollView, offset by hand, scroll restored over two ticks | TsScroll; PathPage Capture/Restore | M | §11, §13 (U-CL-CARD-1) |
-| C4 | 14 files: ElementMotion.cs:10, HeaderBlockView.cs:49, CardContextBuilder.cs:38, Data/CardConfigData.cs:59, CardPagerView.cs:49, OpenSectionView.cs:63 … | the card's own ReduceMotion flag, fed by the wall data | UiMotion.Of | M | §12 ×19 (U-CL-CARD-1) |
-| C5 | Navigation/Screen/NavController.cs:240, CardChromeView.cs:45, Blocks/Stories/DialogueBlockView.cs:164, Sheet/Screen/CardShowMark.cs:209 | own glide `Every(16)` / ScrollTo | TsScroll.GlideTo | S | §13 (U-CL-CARD-1) |
+| C1 | Sheet/Screen/PoiCardSheetView.cs:176, PoiCard.uss:9 | the card's own sheet: stops, drag (kit `SheetMotion` wired by hand), surface, 19 domain blocks, own glass (PoiCard.uss:25) | TsSheet | L | done U-CL-CARD-SHEET: TsSheet stops form (§22, sheet §8 lines and `.poi-card-layer` off); kept: the paper colour `--ts-glass-sheet` (§7, not the one glass: the kit refuses it) and content §8/§9 → U-CL-CARD-3 |
+| C2 | Sheet/Screen/PoiCardHost.cs:118, PoiCardSheetView.cs:162, TakeoverView.cs:21 | Escape read by the card; inner Back chain (NavBackRule → Takeover.GoBack) | router / PathPage | M | §10 ×4 (U-CL-CARD-MOTION) |
+| C3 | BlockStackView.cs:247, BlockFullView.cs:27, PoiCardSheetView.cs:388, PoiCardHost.cs:403 | plain ScrollView, offset by hand, scroll restored over two ticks | TsScroll; PathPage Capture/Restore | M | done U-CL-CARD-SHEET: TsScroll + `TsScroll.Place`; rebind and Restore through CardPath's ScrollPart, no timer |
+| C4 | 14 files: ElementMotion.cs:10, HeaderBlockView.cs:49, CardContextBuilder.cs:38, Data/CardConfigData.cs:59, CardPagerView.cs:49, OpenSectionView.cs:63 … | the card's own ReduceMotion flag, fed by the wall data | UiMotion.Of | M | §12 ×19 (U-CL-CARD-MOTION) |
+| C5 | Navigation/Screen/NavController.cs:240, CardChromeView.cs:45, Blocks/Stories/DialogueBlockView.cs:164, Sheet/Screen/CardShowMark.cs:209 | own glide `Every(16)` / ScrollTo | TsScroll.GlideTo | S | done U-CL-CARD-SHEET for CardChromeView (GlideTo seconds) and DialogueBlockView (`TsScroll.Reveal`); kept: NavController (its jump holds the landing after the glide: GlideTo has no hold) → U-CL-CARD-MOTION; CardShowMark → U-CL-CARD-WORLD (C13) |
 | C6 | Navigation/Screen/CardPagerView.cs:176, :279 | own page-turn settle timer and inset poll | TsScroll.GlideTo (paged) | M | new (flag part in §12) |
 | C7 | Sheet/Screen/SwipeGrab.cs:55 (used by KnowledgeCheck, Carousel, CardPager, NavStrip, BlockFullView, PoiCardSheetView) | the card's own one-finger swipe owner: slop, late capture, hand-off | kit gap: gesture part | M | new |
 | C8 | Sheet/Screen/ZoomPanSurface.cs:42 | own pinch / pan frame (kit PinchRule, local gesture) | kit gap: gesture part, zoom-pan form | M | new |
@@ -59,7 +59,7 @@ Size: S = one file, a swap to an existing part; M = several files or a part's wi
 
 | # | file:line | what is local | kit owner | size | baselined / new |
 |---|---|---|---|---|---|
-| M1 | Page/MediaGalleryPage.cs:31 | the card's ReduceMotion flag | UiMotion.Of | S | §12 (U-CL-CARD-1) |
+| M1 | Page/MediaGalleryPage.cs:31 | the card's ReduceMotion flag | UiMotion.Of | S | §12 (U-CL-CARD-MOTION) |
 | M2 | Page/MediaGalleryPage.cs:273, :322, :328 | own density-pill and grid-swap timers (`DensityShownMs` 1000) | UiMotion.Enter / Exit + duration token | S | new |
 | M3 | Page/MediaGallery.uss:9, :23 | 2 domain blocks; own fade transition | TsScrollPage / TsVeil | S | §9 ×2; transition new |
 | M4 | Page/MediaTileMotion.cs:99 | own tile motion tick, no motion gate | TsMediaTile + UiMotion.Of | S | new |

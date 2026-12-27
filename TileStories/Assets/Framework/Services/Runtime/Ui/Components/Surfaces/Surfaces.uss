@@ -250,6 +250,24 @@
 .ts-sheet--no-row > .ts-sheet__gap { display: none; }
 .ts-sheet--no-row > .ts-sheet__body { margin-top: var(--ts-space-1); }
 .ts-sheet__edge { position: absolute; left: 0; top: 0; height: var(--ts-dock-progress); background-color: var(--ts-accent); }
+/* The stops form (U-CL-CARD-SHEET, the card): no padding, clear, radius-l, its own line; springs over --ts-duration (the dock over --ts-duration-slow).
+   Its paper parts (ts-sheet__paper) wear the one glass; Paper off (--clear) clears them. A client with its own paper colour names it under
+   .ts-sheet--paper (Paper on): a client's closer style sheet outranks any kit rule in UI Toolkit, whatever the specificity */
+.ts-sheet--stops {
+    padding: 0;
+    background-color: var(--ts-clear);
+    border-color: var(--ts-line);
+    border-top-left-radius: var(--ts-radius-l);
+    border-top-right-radius: var(--ts-radius-l);
+    transition-property: height;
+    transition-duration: var(--ts-duration);
+}
+.ts-sheet--stops.ts-sheet--dragging { transition-duration: 0s; }
+.ts-sheet--stops.ts-sheet--side { top: auto; border-top-right-radius: 0; border-bottom-left-radius: var(--ts-radius-l); }
+.ts-style-balloons .ts-sheet--stops { border-top-width: var(--ts-line-width); overflow: hidden; }
+.ts-style-balloons .ts-sheet--stops.ts-sheet--side { border-top-width: 0; }
+.ts-sheet__paper { background-color: var(--ts-surf-raised-n1-face); }
+.ts-sheet--clear .ts-sheet__paper { background-color: var(--ts-clear); }
 
 .ts-fade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; --fade-colour: var(--ts-page-ground); }
 

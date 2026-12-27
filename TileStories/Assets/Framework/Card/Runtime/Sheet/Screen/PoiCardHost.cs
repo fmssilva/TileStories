@@ -1,4 +1,4 @@
-// The POI Detail Card in a wall scene: its one MonoBehaviour
+﻿// The POI Detail Card in a wall scene: its one MonoBehaviour
 // On the scene object PoiCard with its own UIDocument; listens to the selection bus, asks the wall for the POI and settings,
 // builds the blocks and context, and closes on a tap on empty camera space (CardTapOutside).
 using System.Collections.Generic;
@@ -395,12 +395,7 @@ namespace TileStories.Card
         public void Rebind()
         {
             if (ShownPoiId == null || Sheet == null) return;
-            var scroll = Sheet.Stack.Scroll;
-            var offset = scroll.scrollOffset;
-            Show(ShownPoiId);
-            scroll.scrollOffset = offset;
-            int ticks = 0;
-            scroll.schedule.Execute(() => scroll.scrollOffset = offset).Every(0).Until(() => ticks++ >= 2);
+            Sheet.Path.KeepScroll(() => Show(ShownPoiId));
         }
 
         private void ApplyDemo() => Demo?.Apply(CardHost.Of(wallSession).CardSettings, FindHost.Of(wallSession).SearchPois,

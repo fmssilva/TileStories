@@ -1,6 +1,6 @@
-﻿// The Sheet: Peek, Half or Full; the dock: free height, thin head.
-// The dock's head is its Top bar In panel (U-KIT-DOCKHEAD): one held line (DockHead's kind), a page's open panel under line A with the dock
-// raised to show head, panel and the page's room (capped at Full) and back; Seat is the one way a page goes into a dock; its room ends at the live nav bar's top (U-KIT-DOCK-ROOM).
+﻿// Sheet: Peek/Half/Full; stops form --ts-duration; dock --ts-duration-slow (longer free-height travel).
+// The dock: thin head = its Top bar In panel (DockHead, Seat, Panel; U-KIT-DOCKHEAD), room to the live nav bar's top (U-KIT-DOCK-ROOM); --ts-duration-slow, its decided spring.
+// The stops form (U-CL-CARD-SHEET): client content on Surface, GrabZone, PeekFrom, HalfRatio, TopGap, OneStop, Paper; springs as the card always did; one spring for both is a later look round's.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,6 +14,7 @@ namespace TileStories.Services
         public const string Block = "ts-sheet";
         public static readonly string[] Stops = { "peek", "half", "full" };
         public const string DockClass = Block + "--dock", DraggingClass = Block + "--dragging";
+        public const string StopsClass = Block + "--stops", PaperClass = Block + "__paper", ClearClass = Block + "--clear", PaperOnClass = Block + "--paper";
         public const string EdgeClass = Block + "__edge", NoRowClass = Block + "--no-row", GapClass = Block + "__gap", OverBarClass = Block + "--over-bar";
 
         private static readonly CustomStyleProperty<float> TopGapProperty = new("--ts-touch-target");
@@ -22,7 +23,8 @@ namespace TileStories.Services
         private readonly VisualElement _surface = new() { name = "surface" };
         private readonly TsGrabber _grab;
         private readonly TsTopBar _top;
-        private readonly VisualElement _body = new() { name = "body" };
+        private readonly VisualElement _body;
+        private readonly Form _form;
         private string _stop = "half";
 
         private readonly VisualElement _edge, _gap;
@@ -43,20 +45,30 @@ namespace TileStories.Services
         public event Action<float> HeightChanged;
         public event Action CloseRequested;
 
+        public enum Form { Fixed, Dock, Stops }
+
         public TsSheet() : this("", "") { }
 
         public TsSheet(string title, string line, string stop = "half")
         {
-            Build(out _grab, out _top);
+            Build(out _grab, out _top, out _body);
             Title = title;
             Line = line;
             SetStop(stop);
         }
 
-        public TsSheet(bool dock)
+        public TsSheet(bool dock) : this(dock ? Form.Dock : Form.Fixed) { }
+
+        public TsSheet(Form form)
         {
-            Build(out _grab, out _top);
-            if (!dock) { SetStop("half"); return; }
+            _form = form;
+            if (form == Form.Stops)
+            {
+                BuildStops();
+                return;
+            }
+            Build(out _grab, out _top, out _body);
+            if (form == Form.Fixed) { SetStop("half"); return; }
             _surface.AddToClassList(DockClass);
             _grab.Tap = null;
             _top.SetClose(null);
@@ -82,7 +94,24 @@ namespace TileStories.Services
             ShowHead();
         }
 
-        private void Build(out TsGrabber grab, out TsTopBar top)
+        private void BuildStops()
+        {
+            AddToClassList(Block + "__layer");
+            pickingMode = PickingMode.Ignore;
+            _surface.AddToClassList(Block);
+            _surface.AddToClassList(StopsClass);
+            Paper = true;
+            hierarchy.Add(_surface);
+            Motion = new SheetMotion(_surface, DraggingClass) { Available = () => layout.height };
+            Motion.Released += (stop, _) =>
+            {
+                if (stop == SheetStopRule.Stop.Dismissed) CloseRequested?.Invoke();
+                else Rest(stop);
+            };
+            RegisterCallback<GeometryChangedEvent>(_ => Restop());
+        }
+
+        private void Build(out TsGrabber grab, out TsTopBar top, out VisualElement body)
         {
             AddToClassList(Block + "__layer");
             pickingMode = PickingMode.Ignore;
@@ -97,24 +126,26 @@ namespace TileStories.Services
             top = new TsTopBar(() => SetStop("peek"), null, null) { name = "head", Form = TsTopBar.InPanel };
             top.AddToClassList(Block + "__head");
             _surface.Add(top);
-            _body.AddToClassList(Block + "__body");
-            _surface.Add(_body);
+            body = new VisualElement { name = "body" };
+            body.AddToClassList(Block + "__body");
+            _surface.Add(body);
             hierarchy.Add(_surface);
         }
 
         public override VisualElement contentContainer => _body ?? this;
         public VisualElement Surface => _surface;
         public string Stop => _stop;
-        public bool IsDock => Motion != null;
-        public SheetMotion Motion { get; }
-        public VisualElement HeadLine => _top.Held;
-        public VisualElement OpenPanel => _top.FiltersShown ? _top.FiltersRow : null;
+        public bool IsDock => _form == Form.Dock;
+        public bool IsStops => _form == Form.Stops;
+        public SheetMotion Motion { get; private set; }
+        public VisualElement HeadLine => _top?.Held;
+        public VisualElement OpenPanel => _top != null && _top.FiltersShown ? _top.FiltersRow : null;
 
         public TsTopBar Top => _top;
         public float Room => Mathf.Max(0f, layout.height - _inset);
         public float Inset => _inset;
-        [UxmlAttribute] public string Title { get => _top.TitleText; set => _top.SetTitle(value); }
-        [UxmlAttribute] public string Line { get => _top.Subtitle; set => _top.Subtitle = value; }
+        [UxmlAttribute] public string Title { get => _top?.TitleText ?? ""; set => _top?.SetTitle(value); }
+        [UxmlAttribute] public string Line { get => _top?.Subtitle ?? ""; set { if (_top != null) _top.Subtitle = value; } }
 
         [UxmlAttribute] public bool Stacked { get => _surface.ClassListContains(Block + "--stacked"); set => _surface.EnableInClassList(Block + "--stacked", value); }
         [UxmlAttribute] public bool GrabberOff { get => _surface.ClassListContains(Block + "--grabber-off"); set => _surface.EnableInClassList(Block + "--grabber-off", value); }
@@ -122,9 +153,77 @@ namespace TileStories.Services
         [UxmlAttribute] public bool Side { get => _surface.ClassListContains(Block + "--side"); set => _surface.EnableInClassList(Block + "--side", value); }
         [UxmlAttribute] public bool HeadOff { get => _surface.ClassListContains(Block + "--head-off"); set => _surface.EnableInClassList(Block + "--head-off", value); }
 
+        public Func<float> PeekFrom { get; set; }
+        public Func<float> TopGap { get; set; }
+        public float HalfRatio { get; set; } = 0.5f;
+        public bool OneStop { get; set; }
+        public bool Paper
+        {
+            get => _surface.ClassListContains(PaperOnClass);
+            set
+            {
+                _surface.EnableInClassList(PaperOnClass, value);
+                _surface.EnableInClassList(ClearClass, !value);
+            }
+        }
+        public SheetStopRule.Stop StopAt => Motion?.Stop ?? SheetStopRule.Stop.Dismissed;
+
+        public void GrabZone(VisualElement area, bool ownOnly = false, bool swipe = false)
+        {
+            if (Motion == null) return;
+            if (!swipe)
+            {
+                Motion.Drag.TakeFrom(area, ownOnly);
+                return;
+            }
+            var grab = new SwipeGrab(area, SwipeGrabRule.ClaimsVertical);
+            float startY = 0f;
+            grab.Claimed += start => { startY = start.y; Motion.Drag.Begin(start.y); };
+            grab.Moved += travel => Motion.Drag.To(startY + travel.y);
+            grab.Released += _ => Motion.Drag.End();
+            grab.Cancelled += Motion.Drag.End;
+        }
+
+        public bool Restop()
+        {
+            if (!IsStops) return false;
+            float available = Motion.Available();
+            if (float.IsNaN(available) || available <= 0f) return false;
+            float peek = PeekFrom?.Invoke() ?? 0f;
+            float gap = OneStop ? 0f : TopGap?.Invoke() ?? 0f;
+            var stops = SheetStopRule.Compute(available, float.IsNaN(peek) ? 0f : peek, HalfRatio, float.IsNaN(gap) ? 0f : gap);
+            Motion.SetStops(OneStop ? new SheetStopRule.Stops(stops.Peek, stops.Full, stops.Full) : stops);
+            if (Motion.Stop != SheetStopRule.Stop.Dismissed && !Motion.Drag.IsDragging) Motion.ApplyHeight(Motion.Stops.HeightOf(Motion.Stop));
+            return true;
+        }
+
+        public void Rest(SheetStopRule.Stop stop)
+        {
+            if (!IsStops) return;
+            if (OneStop && stop == SheetStopRule.Stop.Half) stop = SheetStopRule.Stop.Full;
+            if (stop == SheetStopRule.Stop.Dismissed)
+            {
+                Motion.SetStop(stop);
+                Motion.Drag.Forget();
+                _surface.RemoveFromClassList(DraggingClass);
+                Motion.ApplyHeight(0f);
+                return;
+            }
+            Motion.SetStop(stop);
+            if (!Motion.Drag.IsDragging) Motion.ApplyHeight(Motion.Stops.HeightOf(stop));
+            string was = _stop;
+            _stop = stop == SheetStopRule.Stop.Full ? "full" : stop == SheetStopRule.Stop.Half ? "half" : "peek";
+            if (was != _stop) StopChanged?.Invoke(_stop);
+        }
+
         public void SetStop(string stop)
         {
             string to = Array.IndexOf(Stops, stop) >= 0 ? stop : "half";
+            if (IsStops)
+            {
+                Rest(ToStop(to));
+                return;
+            }
             bool changed = to != _stop;
             _stop = to;
             _dim.EnableInClassList(Block + "__dim--on", _stop == "full");
@@ -367,7 +466,7 @@ namespace TileStories.Services
 
         private void Next()
         {
-            if (IsDock) return;
+            if (IsDock || IsStops) return;
             SetStop(Stops[(Array.IndexOf(Stops, _stop) + 1) % Stops.Length]);
         }
     }

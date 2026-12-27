@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -244,12 +244,7 @@ namespace TileStories.Card
             HeaderSlot = new VisualElement { name = "poi-card-header" };
             HeaderSlot.AddToClassList("poi-card__header");
             headerParent.Add(HeaderSlot);
-            Scroll = new ScrollView(ScrollViewMode.Vertical)
-            {
-                name = "poi-card-stack",
-                verticalScrollerVisibility = ScrollerVisibility.Hidden,
-                horizontalScrollerVisibility = ScrollerVisibility.Hidden,
-            };
+            Scroll = new TsScroll { name = "poi-card-stack" };
             Scroll.AddToClassList("poi-card__stack");
             scrollParent.Add(Scroll);
             Light = TsLight.Of(Scroll);
@@ -367,7 +362,7 @@ namespace TileStories.Card
             BindHeroActions(entries, context);
             if (reopen != null)
                 foreach (string key in reopen) Expand(key);
-            Scroll.scrollOffset = UnityEngine.Vector2.zero;
+            TsScroll.Place(Scroll, 0f);
             HeaderView?.OnStackScrolled(0f);
             UpdateBarTitle();
             RimLight.Update();
@@ -483,7 +478,7 @@ namespace TileStories.Card
                 OffsetAfter.KeepOpened => AccordionRule.OffsetAfterClosingFor(now, rowTop, removed, BoundOf(openedKey) is { } opened ? TopInScroll(opened.Slot.Root) : float.NaN),
                 _ => now,
             };
-            if (!offset.Equals(now)) Scroll.scrollOffset = new UnityEngine.Vector2(Scroll.scrollOffset.x, offset);
+            if (!offset.Equals(now)) TsScroll.Place(Scroll, offset);
             ExpandedChanged?.Invoke(blockKey);
             return true;
         }

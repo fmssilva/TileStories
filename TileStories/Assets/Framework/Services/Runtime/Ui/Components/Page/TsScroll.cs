@@ -1,4 +1,5 @@
-// The page scroller: no bars, fades its cuts, glides, carries drags.
+﻿// The page scroller: no bars, fades cuts, glides, reveals, places, drags.
+// A glide runs over --ts-duration-slow or the client's seconds; Place is the one instant offset.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -53,12 +54,13 @@ namespace TileStories.Services
         public EffectHandle GlideTo(VisualElement target, Action done = null) =>
             GlideTo(this, () => target.worldBound.y - contentContainer.worldBound.y, done);
 
-        public static EffectHandle GlideTo(ScrollView scroll, Func<float> targetY, Action done = null, Action<float> drive = null, Action finish = null)
+        public static EffectHandle GlideTo(ScrollView scroll, Func<float> targetY, Action done = null, Action<float> drive = null, Action finish = null,
+            float seconds = float.NaN)
         {
-            drive ??= y => scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, y);
+            drive ??= y => Place(scroll, y);
             float Clamped() => Mathf.Clamp(targetY(), 0f, Mathf.Max(0f, scroll.verticalScroller.highValue));
             float from = scroll.scrollOffset.y;
-            double seconds = EnterExitPresetRule.Seconds(UiMotion.TokenReader(scroll)(GlideToken));
+            if (float.IsNaN(seconds)) seconds = (float)EnterExitPresetRule.Seconds(UiMotion.TokenReader(scroll)(GlideToken));
             if (!UiMotion.Plays(scroll, MotionRule.ScrollTo) || seconds <= 0 || Mathf.Abs(Clamped() - from) < 0.5f)
             {
                 UiEffects.Driver.Cancel(scroll, EffectSlot.Motion);
@@ -75,7 +77,17 @@ namespace TileStories.Services
                 finish: () => { scroll.UnregisterCallback(grabbed, TrickleDown.TrickleDown); finish?.Invoke(); }, done: done);
         }
 
-        public static void Drag(ScrollView scroll, float dy) => scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, scroll.scrollOffset.y - dy);
+        public static EffectHandle Reveal(ScrollView scroll, VisualElement target, Action done = null)
+        {
+            Rect view = scroll.contentViewport.worldBound, at = target.worldBound;
+            float now = scroll.scrollOffset.y;
+            float to = at.yMax > view.yMax ? now + Mathf.Min(at.yMax - view.yMax, at.yMin - view.yMin) : at.yMin < view.yMin ? now - (view.yMin - at.yMin) : now;
+            return float.IsNaN(to) ? null : GlideTo(scroll, () => to, done);
+        }
+
+        public static void Place(ScrollView scroll, float y) => scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, y);
+
+        public static void Drag(ScrollView scroll, float dy) => Place(scroll, scroll.scrollOffset.y - dy);
 
         private void Refade(GeometryChangedEvent e) => Fade();
 

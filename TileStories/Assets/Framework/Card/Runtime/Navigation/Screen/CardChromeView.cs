@@ -1,9 +1,10 @@
-// Shows and hides the card's chrome as CardChromeRule decides (_3.2 section 4.3).
+﻿// Shows and hides the card's chrome as CardChromeRule decides (_3.2 section 4.3).
 // The top row (the head's filter row: hidden keeps its place and height), the bottom area (footer + bottom slot), the footer alone;
 // re-decided on a stop, a scroll or a size change; keeps the scroll's memory and the end in view when the area comes back.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
@@ -42,8 +43,6 @@ namespace TileStories.Card
                 _fingerOnStack = true;
                 StopGliding();
             }, TrickleDown.TrickleDown);
-            _glide = stack.Scroll.schedule.Execute(Glide).Every(16);
-            _glide.Pause();
             stack.Scroll.RegisterCallback<PointerUpEvent>(_ => FingerLifted(), TrickleDown.TrickleDown);
             stack.Scroll.RegisterCallback<PointerCancelEvent>(_ => FingerLifted(), TrickleDown.TrickleDown);
         }
@@ -155,33 +154,16 @@ namespace TileStories.Card
             float from = scroll.scrollOffset.y;
             float kept = CardChromeRule.KeepTheEnd(from, scroll.contentContainer.layout.height, viewportBefore, viewport);
             if (Mathf.Approximately(kept, from)) return;
-            _glideFrom = from;
-            _glideTo = kept;
-            _glideStart = Clock();
-            _glideDuration = AreaDuration();
-            Glide();
-            if (!float.IsNaN(_glideTo)) _glide.Resume();
+            _gliding = TsScroll.GlideTo(scroll, () => kept, () => _gliding = false, seconds: AreaDuration()) != null;
         }
 
-        public System.Func<float> Clock { get; set; } = () => Time.realtimeSinceStartup;
-        public bool Gliding => !float.IsNaN(_glideTo);
-
-        private float _glideFrom, _glideTo = float.NaN, _glideStart, _glideDuration;
-        private IVisualElementScheduledItem _glide;
-
-        private void Glide()
-        {
-            if (float.IsNaN(_glideTo)) return;
-            var scroll = _sheet.Stack.Scroll;
-            float offset = CardChromeRule.GlideOffset(_glideFrom, _glideTo, Clock() - _glideStart, _glideDuration);
-            scroll.scrollOffset = new Vector2(scroll.scrollOffset.x, offset);
-            if (offset == _glideTo) StopGliding();
-        }
+        private bool _gliding;
 
         private void StopGliding()
         {
-            _glideTo = float.NaN;
-            _glide?.Pause();
+            if (!_gliding) return;
+            _gliding = false;
+            UiEffects.Driver.Cancel(_sheet.Stack.Scroll, EffectSlot.Motion);
         }
 
         private float AreaDuration()

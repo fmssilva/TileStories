@@ -5,37 +5,7 @@
    Written ONLY with the --ts-* tokens of CardTokens.uss: no literal colour, size or radius here or in C# (_3.1 section 3,
    _3.3). UI Toolkit USS only: no web-CSS gap / cursor / calc (UI Toolkit drops them with a warning). */
 
-/* The full area the sheet rests at the bottom of; lets taps through to the camera view */
-.poi-card-layer {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-}
-
-/* The sheet: its height is its stop (set by the view), animated between stops */
-.poi-card {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    overflow: hidden;
-    /* no ground of its own (_3.3 P4.4b): the chrome rows are opaque (--ts-bar), the stack between them is the glass */
-    background-color: var(--ts-clear);
-    border-top-left-radius: var(--ts-radius-l);
-    border-top-right-radius: var(--ts-radius-l);
-    border-top-width: var(--ts-line-width);
-    border-top-color: var(--ts-line);
-    transition-property: height;
-    transition-duration: var(--ts-duration);
-    transition-timing-function: var(--ts-ease);
-}
-
-/* While a finger drags the sheet it follows the finger, no animation */
-.poi-card--dragging {
-    transition-duration: 0s;
-}
+/* The layer and the sheet are the kit's TsSheet, stops form (U-CL-CARD-SHEET): its shape, line, spring and paper (TsSheet.PaperClass) */
 
 /* The grab zone at the top: a full-width, clear drag target (no grabber bar, WP-112) */
 .poi-card__handle {
@@ -136,9 +106,14 @@
     transition-timing-function: var(--ts-ease-in-out);
 }
 
-.poi-card__stack {
-    /* the sheet's ground between the blocks (DC-10): the App tab's Sheet glass paper -- Premium's glass, Playful's solid opaque paper */
+/* The card's paper colour on the kit sheet's paper parts (the stack, the page slot; DC-10): the App tab's Sheet glass paper -- Premium's
+   glass, Playful's solid opaque paper -- while the sheet's Paper is on; off (a page over the wall, MD-226) the kit clears them */
+.ts-sheet--paper .poi-card__stack,
+.ts-sheet--paper .poi-card__page-slot {
     background-color: var(--ts-glass-sheet);
+}
+
+.poi-card__stack {
     flex-grow: 1;
     flex-shrink: 1;
     /* the scroll gives up its space first, so a pinned footer stays inside the card at every stop */
@@ -154,17 +129,11 @@
     right: 0;
     top: 0;
     bottom: 0;
-    background-color: var(--ts-glass-sheet);
 }
 
 /* the page's own scroll ends above the card's floating bar (U-CL A5: the card's token, read by the card; Media's gallery) */
 .poi-card__page-slot > * > .ts-scroll > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
     padding-bottom: var(--ts-navbar-clearance);
-}
-
-/* A page over the wall (PoiCardSheetView.ShowPage overWall, MD-226): the slot between the head and the bar, no paper (the wall seen) */
-.poi-card--over-wall .poi-card__page-slot {
-    background-color: var(--ts-clear);
 }
 
 /* ---- every content block ---- */
@@ -519,7 +488,6 @@
    Off an open sheet the open parts never draw */
 .poi-card__stack--open {
     background-image: none;
-    background-color: var(--ts-glass-sheet);
 }
 
 .card-open-section__ground,
@@ -709,15 +677,6 @@
 /* The block the guide shows (CardShowMark, DC-156/221, LY2-21): the gold bar at its left (placed and breathed in C#) */
 .card-show__bar { background-color: var(--ts-wall-mark); border-radius: var(--ts-space-1); }
 
-/* LY-09: held sideways the sheet is a side sheet on the right at full height (PoiCardSheetView.PlaceBox sizes the layer): its open side
-   is the left, rounded top and bottom, a line along it */
-.poi-card--side {
-    border-top-right-radius: 0;
-    border-bottom-left-radius: var(--ts-radius-l);
-    border-top-width: 0;
-    border-left-width: var(--ts-line-width);
-    border-left-color: var(--ts-line);
-}
 /* LY-10: a phone held sideways: the compact hero, no overline (it met the top row) */
 .poi-card--compact .card-hero__eyebrow {
     display: none;

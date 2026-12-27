@@ -1,4 +1,5 @@
-// The card's bottom sheet: grab strip, kit head, header, block stack.
+﻿// The card's bottom sheet: a kit TsSheet in its stops form.
+// It holds the grab strip, the kit head, the header and the block stack (U-CL-CARD-SHEET).
 // Over the wall (MD-107) the page slot and the root let a tap through to the world (U-MD11: a printed piece opens).
 using System;
 using System.Collections.Generic;
@@ -13,7 +14,8 @@ namespace TileStories.Card
 {
     public sealed class PoiCardSheetView : IBlockHost
     {
-        public VisualElement Layer { get; }
+        public TsSheet Sheet { get; }
+        public VisualElement Layer => Sheet;
         public VisualElement Root { get; }
         public VisualElement Handle { get; }
         public TsTopBar Head => Flow.Bar;
@@ -33,11 +35,9 @@ namespace TileStories.Card
         public TsIconButton MenuButton { get; }
         public const string MenuName = "poi-card-menu-button";
         public FloatingSlot Floating { get; }
-        public SheetMotion Motion { get; }
+        public SheetMotion Motion => Sheet.Motion;
         public SheetDrag Drag => Motion.Drag;
-        public const string DraggingClass = "poi-card--dragging";
-        private readonly SwipeGrab _stripDrag;
-        private float _stripDragStartY;
+        public const string DraggingClass = TsSheet.DraggingClass;
         public CardGuideButton Guide { get; }
         public Func<bool> GuideButtonOn { get; set; }
         public bool GuideHeld
@@ -89,6 +89,7 @@ namespace TileStories.Card
             PageStrip.style.display = tiled ? DisplayStyle.Flex : DisplayStyle.None;
             PageSlot.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
             Root.EnableInClassList(OverWallClass, wall);
+            Sheet.Paper = !wall;
             Flow.Where.Icon = wall ? TsIcons.ToScreen : on ? TsIcons.OnTheWall : TsIcons.Map;
             PlacePageRoom();
             Stack.Scroll.style.visibility = on ? Visibility.Hidden : StyleKeyword.Null;
@@ -103,7 +104,6 @@ namespace TileStories.Card
             bool wall = PageOverWall && PageShown;
             PageSlot.style.paddingTop = wall ? 0f : head;
             PageSlot.style.top = wall ? head : StyleKeyword.Null;
-            PageSlot.style.bottom = wall ? Stack.FootInset?.Invoke() ?? 0f : StyleKeyword.Null;
             PageSlot.pickingMode = wall ? PickingMode.Ignore : PickingMode.Position;
             Root.pickingMode = wall ? PickingMode.Ignore : PickingMode.Position;
         }
@@ -116,6 +116,7 @@ namespace TileStories.Card
         private VisualElement SlotPiece => FootPieceInSlot ? FootPiece : HeroPiece;
 
         public event Action CloseRequested;
+        public event Action Shown;
 
         public event Action<SheetStopRule.Stop> StopChanged;
 
@@ -153,7 +154,6 @@ namespace TileStories.Card
         private SheetStopRule.Stop _heroStop = SheetStopRule.Stop.Dismissed;
         private float _barClear;
         private float _barHeroMargin;
-        private float _halfMaxRatio = CardContainerSettings.HalfMaxRatioMax;
         private string _fullHeight = CardOptions.FullHeightTop;
 
         private BlockBindContext _context;
@@ -163,17 +163,17 @@ namespace TileStories.Card
 
         public PoiCardSheetView(VisualElement parent, BlockRegistry registry, IEnumerable<StyleSheet> styleSheets, NavElementRegistry navElements = null)
         {
-            Layer = new VisualElement { name = "poi-card-layer", pickingMode = PickingMode.Ignore };
+            Sheet = new TsSheet(TsSheet.Form.Stops) { name = "poi-card-layer", PeekFrom = PeekHeight, TopGap = FullTopGap };
             Layer.AddToClassList("poi-card-layer");
             Layer.AddToClassList(TsSurface.OverContentClass);
             foreach (var sheet in styleSheets)
                 if (sheet != null) Layer.styleSheets.Add(sheet);
 
-            Root = new VisualElement { name = "poi-card" };
+            Root = Sheet.Surface;
+            Root.name = "poi-card";
             Root.AddToClassList("ts-card");
             Root.AddToClassList("ts-theme-default");
             Root.AddToClassList("poi-card");
-            Motion = new SheetMotion(Root, DraggingClass) { Available = () => Layer.layout.height };
 
             Handle = new VisualElement { name = "poi-card-handle" };
             Handle.AddToClassList("poi-card__handle");
@@ -198,6 +198,8 @@ namespace TileStories.Card
             Pager = new CardPagerView(Root, Stack.Scroll, Layout, Nav);
             PageSlot = new VisualElement { name = "poi-card-page-slot" };
             PageSlot.AddToClassList(PageSlotClass);
+            PageSlot.AddToClassList(TsSheet.PaperClass);
+            Stack.Scroll.AddToClassList(TsSheet.PaperClass);
             Stack.Scroll.parent.Insert(Stack.Scroll.parent.IndexOf(Stack.Scroll) + 1, PageSlot);
             PageSlot.style.display = DisplayStyle.None;
             Root.RegisterCallback<GeometryChangedEvent>(_ => { if (PageOverWall) PlacePageRoom(); });
@@ -217,7 +219,6 @@ namespace TileStories.Card
             foreach (var floating in new[] { Handle, Stack.HeaderSlot, Flow.Root })
                 floating.BringToFront();
 
-            Layer.Add(Root);
             Guide = new CardGuideButton();
             Layer.Add(Guide.Layer);
             Takeover = new TakeoverView(Layer);
@@ -235,19 +236,12 @@ namespace TileStories.Card
             parent.Add(Layer);
 
             Drag.Enabled = () => IsOpen;
-            Drag.TakeFrom(Handle);
-            Drag.TakeFrom(Stack.HeaderSlot);
-            foreach (var headSpace in HeadSpaces) Drag.TakeFrom(headSpace, true);
-            Motion.Released += (stop, _) =>
-            {
-                if (stop == SheetStopRule.Stop.Dismissed) RequestClose();
-                else SetStop(stop);
-            };
-            _stripDrag = new SwipeGrab(Slots.Top, SwipeGrabRule.ClaimsVertical);
-            _stripDrag.Claimed += start => { _stripDragStartY = start.y; Drag.Begin(start.y); };
-            _stripDrag.Moved += travel => Drag.To(_stripDragStartY + travel.y);
-            _stripDrag.Released += _ => Drag.End();
-            _stripDrag.Cancelled += Drag.End;
+            Sheet.GrabZone(Handle);
+            Sheet.GrabZone(Stack.HeaderSlot);
+            foreach (var headSpace in HeadSpaces) Sheet.GrabZone(headSpace, true);
+            Sheet.CloseRequested += RequestClose;
+            Motion.StopChanged += Stopped;
+            Sheet.GrabZone(Slots.Top, swipe: true);
             parent.RegisterCallback<GeometryChangedEvent>(_ => PlaceBox());
             Layer.RegisterCallback<AttachToPanelEvent>(_ => { ThemeController.FormatChanged -= PlaceBox; ThemeController.FormatChanged += PlaceBox; PlaceBox(); });
             Layer.RegisterCallback<DetachFromPanelEvent>(_ => ThemeController.FormatChanged -= PlaceBox);
@@ -267,7 +261,7 @@ namespace TileStories.Card
 
         public void Show(IReadOnlyList<BlockStackBuilder.Entry> entries, BlockBindContext context, SheetStopRule.Stop openStop, float halfMaxRatio)
         {
-            _halfMaxRatio = CardSheetOptions.HalfRatio(halfMaxRatio);
+            Sheet.HalfRatio = CardSheetOptions.HalfRatio(halfMaxRatio);
             _fullHeight = context.Settings?.container?.full_height ?? CardOptions.FullHeightTop;
             NameClose(context.Strings);
             context.Host ??= this;
@@ -295,6 +289,7 @@ namespace TileStories.Card
             SetStop(IsOpen ? Stop : openStop);
             Floating.Bind(context);
             FullViewOpener.ReopenAfterRebind();
+            Shown?.Invoke();
         }
 
         private void BindNav()
@@ -518,9 +513,7 @@ namespace TileStories.Card
             if (MenuButton != null) ShowMenuButton();
             Chrome?.Unbind();
             Stack.UnbindAll();
-            SetStopState(SheetStopRule.Stop.Dismissed);
-            Drag.Forget();
-            Motion.ApplyHeight(0f);
+            Sheet.Rest(SheetStopRule.Stop.Dismissed);
             Root.style.display = DisplayStyle.None;
         }
 
@@ -535,7 +528,7 @@ namespace TileStories.Card
         {
             if (!IsOpen) return;
             Takeover.Close();
-            Stack.Scroll.scrollOffset = Vector2.zero;
+            TsScroll.Place(Stack.Scroll, 0f);
             SetStop(SheetStopRule.Stop.Peek);
         }
 
@@ -632,37 +625,38 @@ namespace TileStories.Card
         public void SetStop(SheetStopRule.Stop stop)
         {
             if (stop == SheetStopRule.Stop.Dismissed) { Hide(); return; }
-            SetStopState(stop);
+            Sheet.Rest(stop);
             RecomputeStops();
         }
 
-        private void SetStopState(SheetStopRule.Stop stop)
+        private void Stopped(SheetStopRule.Stop stop)
         {
-            stop = CardBoxRule.StopFor(Box, stop);
-            if (stop == Stop) return;
-            Motion.SetStop(stop);
             Stack.UpdateBarTitle();
             Chrome?.Apply();
             Floating?.Refresh();
             UpdateBarOverHero();
             StopChanged?.Invoke(stop);
+            if (stop != SheetStopRule.Stop.Dismissed) RecomputeStops();
+        }
+
+        private float PeekHeight()
+        {
+            var slot = Stack.HeaderSlot;
+            return float.IsNaN(slot.layout.yMax) ? 0f : slot.layout.yMax + slot.resolvedStyle.marginBottom;
+        }
+
+        private float FullTopGap()
+        {
+            float topGap = CardSheetOptions.FullTopGap(_fullHeight, _topGap);
+            if (Box.Kind != CardBoxRule.Kind.Column || TopReserve == null) return topGap;
+            float reserve = TopReserve();
+            return float.IsNaN(reserve) ? topGap : Mathf.Max(topGap, reserve);
         }
 
         public void RecomputeStops()
         {
-            float available = Layer.layout.height;
-            if (float.IsNaN(available) || available <= 0f) return;
-            var slot = Stack.HeaderSlot;
-            float peek = float.IsNaN(slot.layout.yMax) ? 0f : slot.layout.yMax + slot.resolvedStyle.marginBottom;
-            float topGap = CardSheetOptions.FullTopGap(_fullHeight, _topGap);
-            if (Box.Kind == CardBoxRule.Kind.Column && TopReserve != null)
-            {
-                float reserve = TopReserve();
-                if (!float.IsNaN(reserve)) topGap = Mathf.Max(topGap, reserve);
-            }
-            if (Box.OneStop) topGap = 0f;
-            var stops = SheetStopRule.Compute(available, peek, _halfMaxRatio, topGap);
-            Motion.SetStops(Box.OneStop ? new SheetStopRule.Stops(stops.Peek, stops.Full, stops.Full) : stops);
+            if (!Sheet.Restop()) return;
+            float peek = PeekHeight();
             float stackTop = float.IsNaN(Stack.Scroll.layout.yMin) ? 0f : Stack.Scroll.layout.yMin;
             float foot = HeadFoot();
             float landing = float.IsNaN(foot) ? peek : Mathf.Max(peek, foot - stackTop);
@@ -671,7 +665,6 @@ namespace TileStories.Card
             float barClear = HeroPiece == null && NavBarRule.ClearsHeroFoot(_context?.Settings?.navigation) ? _barClear : 0f;
             KeepReadingPlace(hero);
             Stack.HeaderView?.SetHeroLayout(hero, HeroRule.WordsBottom(hero, HeroRule.VisibleAt(Stops, Stop), barClear), Stack.TopInset);
-            if (IsOpen && !Drag.IsDragging) Motion.ApplyHeight(Stops.HeightOf(Stop));
             Chrome?.Apply();
             UpdateBarOverHero();
         }
@@ -687,7 +680,7 @@ namespace TileStories.Card
             float scrolled = Stack.Scroll.scrollOffset.y;
             bool atTop = float.IsNaN(scrolled) || scrolled <= HeroRule.Tolerance;
             header.HeroEases = change && atTop;
-            if (change && !atTop) Stack.Scroll.scrollOffset = new Vector2(Stack.Scroll.scrollOffset.x, Mathf.Max(0f, scrolled + hero - was));
+            if (change && !atTop) TsScroll.Place(Stack.Scroll, Mathf.Max(0f, scrolled + hero - was));
         }
 
         internal void PlaceBox()
@@ -713,6 +706,8 @@ namespace TileStories.Card
                 Offset(Layer.style.width, new StyleLength(box.Width), v => Layer.style.width = v);
             }
             Root.EnableInClassList(SideClass, box.Kind == CardBoxRule.Kind.Side);
+            Sheet.Side = box.Kind == CardBoxRule.Kind.Side;
+            Sheet.OneStop = box.OneStop;
             Root.EnableInClassList(ColumnClass, box.Kind == CardBoxRule.Kind.Column);
             Root.EnableInClassList(CompactClass, box.Compact);
             bool changed = box.Kind != Box.Kind || !Mathf.Approximately(box.Width, Box.Width) || !Mathf.Approximately(box.HeroMax, Box.HeroMax);

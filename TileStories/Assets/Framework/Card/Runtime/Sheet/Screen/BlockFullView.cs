@@ -1,4 +1,4 @@
-// A block in full view: its second view in the takeover.
+﻿// A block in full view: its second view in the takeover.
 // Bound through the takeover's media scope (BlockBindContext.FullView) while the card's own view stays bound under it; the page scrolls,
 // a view that fills the screen takes its height; among its siblings a swipe or a chip turns to the next. Its PathPage keeps the scroll.
 using System;
@@ -24,14 +24,8 @@ namespace TileStories.Card
         {
             _takeover = takeover;
             _views = views;
-            Scroll = new ScrollView(ScrollViewMode.Vertical)
-            {
-                name = "card-full-view",
-                verticalScrollerVisibility = ScrollerVisibility.Hidden,
-                horizontalScrollerVisibility = ScrollerVisibility.Hidden,
-            };
+            Scroll = new TsScroll { name = "card-full-view", FillPage = true };
             Scroll.AddToClassList("card-full-view");
-            Scroll.contentViewport.RegisterCallback<GeometryChangedEvent>(e => Scroll.contentContainer.style.minHeight = e.newRect.height);
 
             var swipe = new SwipeGrab(Scroll.contentViewport, travel => TurnsBetweenBlocks && SwipeGrabRule.ClaimsPointer(travel), leavesToParts: true);
             swipe.Moved += travel => Scroll.style.translate = new Translate(
@@ -67,7 +61,7 @@ namespace TileStories.Card
                 full.FullView = true;
                 view.Bind(entry.Instance, full);
                 view.Root.AddToClassList(BlockClass);
-                Scroll.scrollOffset = UnityEngine.Vector2.zero;
+                TsScroll.Place(Scroll, 0f);
                 Scroll.Add(view.Root);
                 container.Add(Scroll);
                 View = view;

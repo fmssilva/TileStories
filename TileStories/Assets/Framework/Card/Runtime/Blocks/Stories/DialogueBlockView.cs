@@ -1,3 +1,6 @@
+﻿// The dialogue block: a conversation told one line at a time.
+// Chat bubbles; Continue shows the next line, a line may offer up to three replies (DialogueRule), Start again begins it over;
+// how far the visitor got is view state, never stored; the buttons are revealed in the card's scroll (TsScroll.Reveal).
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -5,15 +8,8 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The dialogue block (_3.1 Tier 3, step 8B; look choices): a conversation told one line at a time, as chat bubbles. The first
-    // line shows when the card opens; each tap on Continue shows the next. A line may offer up to three replies (DialogueRule:
-    // one choice level, flat slots): Continue then gives way to the replies, the one picked appears as the visitor's own bubble,
-    // the speaker's answer follows, and the conversation goes on. At the end Start again begins it over.
-    // How far the visitor has got is VIEW state: it starts again at every bind and is never stored (CardLocalState is for what
-    // the visitor did, not where they are in a block). Only classes here; Stories.uss draws it.
     public sealed class DialogueBlockView : IBlockView
     {
-        // One bubble of the thread: who speaks and what is said; the visitor's own replies sit on the other side
         public sealed class Bubble
         {
             public VisualElement Box;
@@ -21,7 +17,6 @@ namespace TileStories.Card
             public Label Text;
         }
 
-        // One reply the visitor may pick
         public sealed class ChoiceButton
         {
             public Button Button;
@@ -37,13 +32,10 @@ namespace TileStories.Card
         public IReadOnlyList<Bubble> Bubbles => _bubbles.Shown;
         public IReadOnlyList<ChoiceButton> Choices => _choices.Shown;
 
-        // How many lines of the block have been said (replies and answers are not counted); view state
         public int Reached { get; private set; }
 
-        // How many lines the block has
         public int Count => _lines.Count;
 
-        // Whether the conversation waits for the visitor to pick a reply
         public bool AwaitsChoice => _awaiting != null;
 
         private readonly List<DialogueRule.Line> _lines = new();
@@ -99,7 +91,6 @@ namespace TileStories.Card
             _variantClass = null;
         }
 
-        // Begin the conversation: only its first line is said
         public void Restart()
         {
             ClearThread();
@@ -109,7 +100,6 @@ namespace TileStories.Card
             Refresh();
         }
 
-        // Say the next line (nothing while a reply is awaited or when the conversation has ended)
         public void ContinueTapped()
         {
             if (_awaiting != null || Reached >= _lines.Count) return;
@@ -118,7 +108,6 @@ namespace TileStories.Card
             KeepActionsInView();
         }
 
-        // The visitor picks reply `index` of the line just said: it appears as their own bubble, the speaker's answer follows
         public void Pick(int index)
         {
             var line = _awaiting;
@@ -134,11 +123,9 @@ namespace TileStories.Card
         private void Say(DialogueRule.Line line, bool visitor)
         {
             AddBubble(line.Speaker, line.Text, visitor);
-            // - a line with replies waits for the visitor to pick one
             _awaiting = line.Choices.Count > 0 ? line : null;
         }
 
-        // What the visitor can do now: pick a reply, continue, start again -- or nothing (a one-line block)
         private void Refresh()
         {
             _choices.ReleaseAll();
@@ -153,15 +140,13 @@ namespace TileStories.Card
             bool ended = _awaiting == null && Reached >= _lines.Count;
             ChoicesColumn.style.display = _awaiting != null ? DisplayStyle.Flex : DisplayStyle.None;
             Continue.style.display = _awaiting == null && !ended ? DisplayStyle.Flex : DisplayStyle.None;
-            // - a conversation of one line has nothing to start again
             Again.style.display = ended && _lines.Count > 1 ? DisplayStyle.Flex : DisplayStyle.None;
             Actions.style.display = _awaiting != null || !ended || _lines.Count > 1 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        // The buttons move down as the thread grows: bring them into view (only after the visitor's own tap, never on open)
         private void KeepActionsInView()
         {
-            Root.schedule.Execute(() => Root.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(Actions));
+            Root.schedule.Execute(() => { if (Root.GetFirstAncestorOfType<ScrollView>() is { } scroll) TsScroll.Reveal(scroll, Actions); });
         }
 
         private void ClearThread()
@@ -180,7 +165,6 @@ namespace TileStories.Card
             Thread.Add(bubble.Box);
         }
 
-        // One chat bubble: who speaks over what they say
         private static Bubble NewBubble()
         {
             var bubble = new Bubble { Box = new VisualElement(), Speaker = new Label(), Text = new Label() };
@@ -192,7 +176,6 @@ namespace TileStories.Card
             return bubble;
         }
 
-        // The reply button of slot `slot`: a tap picks that reply of the line waiting for one
         private ChoiceButton NewChoice(int slot)
         {
             var choice = new ChoiceButton { Button = new Button(), Label = new Label { pickingMode = PickingMode.Ignore } };
@@ -207,7 +190,6 @@ namespace TileStories.Card
         private static (Button, Label) PillButton(string className, System.Action onClick)
         {
             var button = new Button(onClick);
-            // - the card's one pill shape (CardParts.uss), as story_chapters' and knowledge_check's buttons
             button.AddToClassList("card-pill");
             button.AddToClassList("card-tap");
             button.AddToClassList("card-dialogue__button");

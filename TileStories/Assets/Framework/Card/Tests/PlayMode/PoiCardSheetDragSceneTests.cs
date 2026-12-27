@@ -1,3 +1,5 @@
+﻿// The card's sheet drag: fling to Full, drag to dismiss, spring to stops.
+// The shared ground (set-up and helpers) of its own tests and its old-navigation ones; the sheet is the kit's TsSheet stops form.
 using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
@@ -9,23 +11,18 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // PoiCardSheetDragSceneTests's shared ground: its set-up and helpers, so its own tests and its old-navigation ones stand on one fixture
     public abstract class PoiCardSheetDragSceneFixture : SearchSceneFixture
     {
-        // The card's own Peek stop, the app's bar aside (SearchSceneFixture.TheCardsOwnPeek)
         protected override bool TheCardsOwnPeek => true;
 
         protected const string Lamp = "lamp";
 
-        protected const string DraggingClass = "poi-card--dragging";
+        protected const string DraggingClass = TsSheet.DraggingClass;
 
-        // A slow move's time per event (s): 30 units in 0.1 s is 300 units/s, far under a flick (1.2 heights/s, ~1000 at 844)
         protected const float SlowStep = 0.1f;
 
-        // A fast move's time per event (s): 15 units in 0.01 s is 1500 units/s, over a flick at any phone height up to 1250
         protected const float FastStep = 0.01f;
 
-        // A float's rounding on panel coordinates: the height is the start plus the finger's travel, nothing else
         protected const float Exact = 0.01f;
 
         protected PoiCardSheetView Sheet => Card.Sheet;
@@ -57,7 +54,6 @@ namespace TileStories.Tests
             Assert.AreEqual(Sheet.Stops.HeightOf(stop), Sheet.TargetHeight, Exact, "precondition: at that stop's height");
         }
 
-        // Move the finger to `at`, `seconds` of the drag's clock after the last event
         protected IEnumerator MoveTo(IPanel panel, Vector2 at, float seconds)
         {
             _now += seconds;
@@ -66,13 +62,6 @@ namespace TileStories.Tests
         }
     }
 
-    // SheetDrag (_3.2 chunk D: the sheet's vertical drag, out of PoiCardSheetView) on the REAL LivingRoomScene with The Lamp's card, real
-    // touch events sent to the panel, and the drag's own clock (SheetDrag.Clock) so a "slow" or a "fast" move is what the test says:
-    //   - while the finger is down the sheet's height IS the finger's travel (panel units, exact) and the drag class is on; a slow release
-    //     snaps to the nearest stop and takes the class off
-    //   - the SPEED decides, not only the distance: the same 30 units up from Peek stay at Peek slowly and reach Half as a flick
-    //   - a drag past the top holds at Full; one pulled below 60 % of the peek closes the card through CloseRequested, as the X does
-    //   - the top strip takes nothing at touch-down; once a move is clearly vertical the sheet follows it from where the finger went down
     [Category("Card")]
     public class PoiCardSheetDragSceneTests : PoiCardSheetDragSceneFixture
     {
@@ -89,7 +78,6 @@ namespace TileStories.Tests
             yield return null;
             Assert.IsTrue(Sheet.Drag.IsDragging, "the grabber takes the finger at touch-down");
             Assert.IsTrue(Sheet.Root.ClassListContains(DraggingClass), "the drag class is on: no height transition under the finger");
-            // - the last move goes 60 % of the way to Half (P4.4a: Peek is the 57 px bar, so a fixed 100 was nearer Peek)
             float far = (Sheet.Stops.Half - Sheet.Stops.Peek) * 0.6f;
             foreach (float up in new[] { 20f, 60f, far })
             {
@@ -102,7 +90,6 @@ namespace TileStories.Tests
             Assert.IsFalse(Sheet.Drag.IsDragging, "the finger lifted: the drag is over");
             Assert.IsFalse(Sheet.Root.ClassListContains(DraggingClass), "the class is off: the sheet animates to its stop");
 
-            // - 60 % of the way up from Peek is nearer Half than Peek (the precondition says by how much)
             float released = rest + far;
             Assert.Less(Mathf.Abs(released - Sheet.Stops.Half), Mathf.Abs(released - Sheet.Stops.Peek),
                 "precondition: " + released + " is nearer Half (" + Sheet.Stops.Half + ") than Peek (" + Sheet.Stops.Peek + ")");
@@ -150,7 +137,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop);
 
-            // - back at Peek, then pulled down: a slow release under 60 % of the peek is the visitor pulling the card away
             Sheet.SetStop(SheetStopRule.Stop.Peek);
             yield return CardTestInput.Settle();
             at = Sheet.Handle.worldBound.center;

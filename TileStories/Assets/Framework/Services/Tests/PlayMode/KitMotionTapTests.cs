@@ -1,4 +1,4 @@
-// Kit scroll-to by the gate; taps through TsTap; the selection tick.
+﻿// Kit scroll-to by the gate, Place, glide time; sheet swipe zone; TsTap taps.
 using System.Collections;
 using NUnit.Framework;
 using UnityEditor;
@@ -94,6 +94,55 @@ namespace TileStories.Tests
             goal = target.worldBound.y - scroll.contentContainer.worldBound.y;
             Assert.IsNull(scroll.GlideTo(target), "Reduced: scroll to is a cut");
             Assert.AreEqual(goal, scroll.scrollOffset.y, 1f, "landed at once");
+        }
+
+        [UnityTest]
+        public IEnumerator Place_MovesAtOnce_AndGlideToSeconds_TravelsForTheClientsTime()
+        {
+            var scroll = TallScroll();
+            yield return Frames(3);
+            TsScroll.Place(scroll, 640f);
+            Assert.AreEqual(640f, scroll.scrollOffset.y, 0.5f, "placed in the same call");
+            yield return Frames(3);
+            Assert.AreEqual(640f, scroll.scrollOffset.y, 0.5f, "and it stays: no glide moved it");
+
+            const float seconds = 0.6f;
+            bool done = false;
+            float started = Time.realtimeSinceStartup;
+            Assert.IsNotNull(TsScroll.GlideTo(scroll, () => 1640f, () => done = true, seconds: seconds), "1000 to travel: a glide");
+            float half = started + seconds * 0.5f;
+            while (Time.realtimeSinceStartup < half) yield return null;
+            Assert.IsFalse(done, "half its time in, still on its way");
+            Assert.That(scroll.scrollOffset.y, Is.GreaterThan(641f).And.LessThan(1639f), "part way there");
+            float until = started + seconds * 3f;
+            while (!done && Time.realtimeSinceStartup < until) yield return null;
+            Assert.IsTrue(done, "it arrives");
+            Assert.AreEqual(seconds, Time.realtimeSinceStartup - started, 0.2f, "over the client's seconds, not the token's");
+            Assert.AreEqual(1640f, scroll.scrollOffset.y, 0.5f);
+        }
+
+        [UnityTest]
+        public IEnumerator AStopsSheet_SwipeZone_TakesAVerticalDrag_NotASidewaysOne()
+        {
+            var sheet = new TsSheet(TsSheet.Form.Stops) { PeekFrom = () => 100f };
+            var strip = new VisualElement { name = "strip" };
+            strip.style.height = 60f;
+            strip.Add(new TsIconButton(TsIcons.More, "glass", "m") { name = "strip-key" });
+            sheet.Surface.Add(strip);
+            sheet.GrabZone(strip, swipe: true);
+            _root.Add(sheet);
+            yield return Frames(3);
+            sheet.Rest(SheetStopRule.Stop.Half);
+            yield return Frames(3);
+            float half = sheet.Motion.TargetHeight;
+            Assert.Greater(half, 100f, "precondition: the sheet rests at Half");
+            yield return CardTestInput.TouchDrag(_root.panel, strip.worldBound.center, new Vector2(120f, 0f));
+            Assert.AreEqual(half, sheet.Motion.TargetHeight, 0.5f, "a sideways swipe is not the sheet's");
+            yield return CardTestInput.TouchDrag(_root.panel, sheet.Q("strip-key").worldBound.center, new Vector2(0f, -300f), 4);
+            Assert.AreEqual(SheetStopRule.Stop.Full, sheet.StopAt, "a swipe up from the key's row raises the sheet");
+            Assert.AreEqual("full", sheet.Stop);
+            Assert.AreEqual(sheet.Motion.Stops.Full, sheet.Motion.TargetHeight, 0.5f);
+            sheet.RemoveFromHierarchy();
         }
 
         [UnityTest]

@@ -30,6 +30,7 @@ namespace TileStories.Tests
 
         private static readonly (string Style, string Mode)[] Looks =
             { ("premium", "light"), ("premium", "dark"), ("playful", "light"), ("playful", "dark") };
+        private const string CardHeadPrints = "rounds/U-CL-CARD-SHEET/prints";
         private static readonly (int W, int H, string Name)[] Formats =
             { (390, 844, "phone"), (844, 390, "phoneland"), (820, 1180, "tablet"), (1180, 820, "tabletland") };
 
@@ -321,9 +322,26 @@ namespace TileStories.Tests
                 yield return new WaitForSecondsRealtime(0.5f);
                 yield return new WaitForEndOfFrame();
                 var tex = ScreenCapture.CaptureScreenshotAsTexture();
-                try { File.WriteAllBytes(TestEvidence.PathFor("rounds/U-CL-CARD-2/prints", name + ".png"), tex.EncodeToPNG()); }
+                try { File.WriteAllBytes(TestEvidence.PathFor(CardHeadPrints, name + ".png"), tex.EncodeToPNG()); }
                 finally { Object.Destroy(tex); }
             }
+            var stops = new List<string>();
+            foreach (var f in Formats)
+                using (new CardTestInput.FixedGameViewSize(f.W, f.H))
+                {
+                    yield return null;
+                    foreach (var stop in new[] { SheetStopRule.Stop.Peek, SheetStopRule.Stop.Half, SheetStopRule.Stop.Full })
+                    {
+                        yield return Open(stop);
+                        yield return Frames(8);
+                        stops.Add(f.Name + " " + Sheet.Box.Kind + " " + stop + ": stops " + Sheet.Stops.Peek.ToString("0.0") + " / " + Sheet.Stops.Half.ToString("0.0")
+                            + " / " + Sheet.Stops.Full.ToString("0.0") + ", rests at " + Sheet.Stop + ", card " + Sheet.Root.layout.height.ToString("0.0")
+                            + " x " + Sheet.Root.layout.width.ToString("0.0"));
+                    }
+                    SelectionEventBus.Clear();
+                    yield return CardTestInput.EffectsDone();
+                }
+            File.WriteAllLines(TestEvidence.PathFor(CardHeadPrints, "stops.txt"), stops);
             using (new CardTestInput.FixedGameViewSize(390, 844))
             {
                 yield return null;

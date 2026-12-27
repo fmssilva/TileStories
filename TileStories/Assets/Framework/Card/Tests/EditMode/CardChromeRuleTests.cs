@@ -1,3 +1,5 @@
+﻿// CardChromeRule: the chrome per stop, the scroll's hide and return, the floor.
+// At The Lamp's measured numbers and just above them; the bottom area is one pair (footer + bar), Full Only hides the bar alone at Half.
 using NUnit.Framework;
 using TileStories.Card;
 using TileStories.Data;
@@ -5,23 +7,15 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // CardChromeRule (_3.2 step 5b, section 4.3): what chrome the card shows at each stop, how the scroll hides and brings back the bottom
-    // area (the two travel thresholds, a turn, the top and the end), and THE FLOOR -- no chrome where it would leave the stack less than a
-    // heading and two lines beside the strip, one line beside the footer, the strip giving way first -- at The Lamp's measured numbers and just above them.
-    // Since step 7a the bottom area is a PAIR (the footer and the bottom bar under it): one floor for both, they go and come back together,
-    // and Show Navigation At = Full Only hides the bar alone at Half (it is navigation; the footer is not).
     [Category("Card")]
     public class CardChromeRuleTests
     {
-        // The Lamp at 390 x 844, measured at step 5b (PoiCardChromeSceneTests measures them again on the real card): the sheet at Half and
-        // Full, everything above the strip (the grab zone 24 + its border 1 + the header 206), the strip, the sticky footer, the stack
         private const float LampHalf = 337.6f;
         private const float LampFull = 796f;
         private const float LampHeader = 231f;
         private const float LampStrip = 49f;
         private const float LampFooter = 81f;
         private const float LampContent = 13669f;
-        // The bottom bar (bottom_bar at 390 px: icon + word in a touch-target slot, 52 px measured by PoiCardBottomBarSceneTests)
         private const float LampBar = 52f;
 
         private static CardChromeRule.Input Lamp(SheetStopRule.Stop stop, string showAt = CardOptions.ShowNavHalfAndFull, bool scrollHid = false) => new()
@@ -31,7 +25,6 @@ namespace TileStories.Editor.Tests
             TopHeight = LampStrip, FooterHeight = LampFooter, ContentHeight = LampContent,
         };
 
-        // The Lamp with a Bottom Bar under its footer
         private static CardChromeRule.Input LampWithBar(SheetStopRule.Stop stop, string showAt = CardOptions.ShowNavHalfAndFull, bool scrollHid = false)
         {
             var input = Lamp(stop, showAt, scrollHid);
@@ -40,7 +33,6 @@ namespace TileStories.Editor.Tests
             return input;
         }
 
-        // A sheet with room for the strip, the footer AND the floor: only the stop and the options decide
         private static CardChromeRule.Input Roomy(SheetStopRule.Stop stop, string showAt)
         {
             var input = Lamp(stop, showAt);
@@ -54,12 +46,9 @@ namespace TileStories.Editor.Tests
             return state;
         }
 
-        // ---------------- the Navigation Bar floating at the bottom (v5) ----------------
-
         [Test]
         public void AFloatingBottomBar_ShowsOverTheWholeHero_ItTakesNoRoom_WhileAnInFlowBarWaitsForTheHero()
         {
-            // - at rest on the hero: the whole view is hero (it ends far below the view)
             var input = LampWithBar(SheetStopRule.Stop.Full);
             input.HasTop = false;
             input.HeroBottom = 2000f;
@@ -76,8 +65,6 @@ namespace TileStories.Editor.Tests
             input.BottomNavAfterHero = true;
             Assert.IsFalse(CardChromeRule.Decide(input).BottomNav, "Show After The Hero: it still waits for the hero");
         }
-
-        // ---------------- the stop and Show Navigation At ----------------
 
         [Test]
         public void EveryStop_WithBothShowNavigationAtOptions_ShowsWhatTheStopAllows()
@@ -110,8 +97,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(chrome.Top);
             Assert.IsFalse(chrome.Bottom);
         }
-
-        // ---------------- the scroll ----------------
 
         [Test]
         public void MovingDown_HidesTheBottomArea_OnlyPastHideAfterTravel_AddedUpOverSmallMoves()
@@ -160,23 +145,15 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(CardChromeRule.AtEnd(0f, 50f, 100f), "a stack that does not scroll is at its top, never at its end");
         }
 
-        // ---------------- the resting end (_3.3 R10.8: Finished = the scroll has reached its end) ----------------
-
-        // The Lamp with Next Up at Full, as measured on the real card (_3.3 R10.8): the content once the waiting block is revealed, the
-        // viewport with the bottom area away and back (the footer 81 + the bar 66 = 147)
         private const float EndContent = 19151f;
         private const float AwayViewport = 690f;
         private const float BackViewport = 543f;
         private const float EndArea = AwayViewport - BackViewport;
-        // Where the area comes back: the end of the range with the area AWAY (147 short of the real one). Left there (before the fix) the
-        // stack rested short under the area -- measured at true rest 125 short after the loop's last turn
         private static float OldRest => NavScrollRule.Range(EndContent, AwayViewport);
         private static float RealEnd => NavScrollRule.Range(EndContent, BackViewport);
 
         private static bool IsAtEnd(float offset, float viewport) => offset >= NavScrollRule.Range(EndContent, viewport) - NavScrollRule.EndTolerance;
 
-        // The chrome's two viewports: the area comes back at the end and takes 147 px off the viewport -- the stack follows, so it rests at
-        // the end of the range with the area shown (the one NavScrollRule reads); anywhere else, or a viewport that grew, nothing moves
         [Test]
         public void TheBottomAreaComingBackAtTheEnd_KeepsTheEnd_InTheViewportItLeaves()
         {
@@ -193,31 +170,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0f, CardChromeRule.KeepTheEnd(0f, 500f, AwayViewport, BackViewport), "a stack that does not scroll stays at its top");
         }
 
-        // The glide (_3.3 S2b): from the old rest to the kept end over the area's own duration and curve -- starts where it was, ends exactly
-        // at the end, ease-out (more than half the way in the first third), never past the end; no duration (Reduce Motion) = the end at once
-        [Test]
-        public void TheKeptEnd_IsReachedByAGlide_OverTheAreasDuration_OrAtOnceWithNoDuration()
-        {
-            const float duration = 0.22f;
-            Assert.AreEqual(OldRest, CardChromeRule.GlideOffset(OldRest, RealEnd, 0f, duration), 0.01f, "it starts where the stack was");
-            Assert.AreEqual(RealEnd, CardChromeRule.GlideOffset(OldRest, RealEnd, duration, duration), "it ends exactly at the end");
-            Assert.AreEqual(RealEnd, CardChromeRule.GlideOffset(OldRest, RealEnd, 5f, duration), "and stays there");
-            float third = CardChromeRule.GlideOffset(OldRest, RealEnd, duration / 3f, duration);
-            Assert.Greater(third - OldRest, EndArea * 0.5f, "decelerating: more than half the way in the first third (the bar's ease-out)");
-            float last = OldRest;
-            for (int i = 1; i <= 22; i++)
-            {
-                float now = CardChromeRule.GlideOffset(OldRest, RealEnd, i * 0.01f, duration);
-                Assert.GreaterOrEqual(now, last, "it only moves towards the end (frame " + i + ")");
-                Assert.LessOrEqual(now, RealEnd, "never past it");
-                last = now;
-            }
-            Assert.AreEqual(RealEnd, CardChromeRule.GlideOffset(OldRest, RealEnd, 0f, 0f), "no duration: at once");
-            Assert.AreEqual(RealEnd, CardChromeRule.GlideOffset(OldRest, RealEnd, float.NaN, duration), "an unknown time: the end");
-        }
-
-        // The end zone: with the area shown, "at the end" is the range WITHOUT it, so the area never hides within its own height of the end
-        // -- before, a move down there hid it, the grown viewport clamped the stack back and the area came again: drags rested 147 short
         [Test]
         public void TheEnd_ForTheChrome_IsTheRangeWithoutTheArea_SoItNeverHidesWithinItsOwnHeightOfTheEnd()
         {
@@ -226,7 +178,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(CardChromeRule.AtEnd(RealEnd - EndArea - 2f, EndContent, BackViewport, EndArea), "past the area's height: not the end");
             Assert.AreEqual(CardChromeRule.AtEnd(OldRest, EndContent, AwayViewport), CardChromeRule.AtEnd(OldRest, EndContent, BackViewport, EndArea),
                 "the same point whether the area is away (its own viewport) or shown (its height given back)");
-            // - a reader at the kept end moves up 50 and down 40: the area stays (the old end, read on the shown viewport, hid it)
             var state = CardChromeRule.Next(default, EndArea, false, true, CardOptions.HideOnScrollDown);
             float offset = RealEnd;
             foreach (float delta in new[] { -50f, 40f })
@@ -239,8 +190,6 @@ namespace TileStories.Editor.Tests
                 "the old reading of the end (the shown viewport's range) hides it there");
         }
 
-        // A SHORT last block (120 px, under The Lamp's real numbers): at the old rest it is still under the area -- not on screen, never seen,
-        // its section not read; at the kept end it is seen and its section is the one read (NavScrollRule's own end rule)
         [Test]
         public void AtTheKeptEnd_AShortLastBlock_IsSeenAndItsSectionRead_WhereTheOldRestHidItUnderTheArea()
         {
@@ -254,8 +203,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(2, NavScrollRule.CurrentSection(sectionTops, kept, EndContent, BackViewport), "kept end: its section is the one read");
         }
 
-        // A TALL last block (951 px, taller than the 543 px viewport -- The Lamp's Sources): already on screen and past the spy line at the old
-        // rest, but the scroll's END (R10.8: Finished, the reading of the card) is reached only at the kept end
         [Test]
         public void AtTheKeptEnd_ATallLastBlock_IsTheScrollsEnd_WhereTheOldRestWasNot()
         {
@@ -269,8 +216,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(2, NavScrollRule.CurrentSection(new[] { 0f, 9000f, top }, kept, EndContent, BackViewport), "and its section read");
         }
 
-        // _3.2 audit F1 (mutation 23): reaching the top brings the area back on its own, however small the move up was (a small move up
-        // alone is not past ShowAfterTravel); the same at the end after a small move down
         [Test]
         public void ReachingTheTopAfterASmallMoveUp_BringsTheBottomAreaBack_AndSoDoesTheEndAfterASmallMoveDown()
         {
@@ -285,8 +230,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(atEnd.BottomHidden, "the stack reached its end: the area is back");
         }
 
-        // _3.2 audit F1 (mutations 25 and 27): the two travels are exact -- exactly HideAfterTravel down hides nothing, exactly
-        // ShowAfterTravel up brings nothing back; one unit past each does
         [Test]
         public void TheTwoTravelsAreExact_TheLimitItselfChangesNothing_OneUnitPastItDoes()
         {
@@ -303,7 +246,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(Scroll(upToLimit, CardOptions.HideOnScrollDown, -past).BottomHidden, "a hair past it: back");
         }
 
-        // A jump moving the stack is not the reader moving: its scroll never hides the bottom area (the bar a visitor just tapped stays)
         [Test]
         public void AJumpsScroll_IsNoReading_AndHidesNothing()
         {
@@ -331,8 +273,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(LampFull - LampHeader - LampStrip, CardChromeRule.Viewport(Lamp(SheetStopRule.Stop.Full, scrollHid: true), chrome), 0.001f,
                 "and its height went to the stack");
         }
-
-        // ---------------- the floor ----------------
 
         [Test]
         public void TheFloor_AtTheLampsHalf_KeepsTheFooter_AndTheStripGivesWayFirst()
@@ -379,7 +319,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheStrip_WithTheFooterScrolledAway_NeedsTheFloorBesideItselfOnly()
         {
-            // - the footer slid away while reading: the strip comes back as soon as it alone leaves the floor
             var input = Lamp(SheetStopRule.Stop.Half, scrollHid: true);
             input.SheetHeight = LampHeader + LampStrip + CardChromeRule.MinStackViewport;
             var chrome = CardChromeRule.Decide(input);
@@ -392,7 +331,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void TheFloor_ForTheBottomArea_WithNoStrip_IsOneLine()
         {
-            // - the bottom bar of step 7 gets the floor for free: it is measured as the bottom area, whatever fills it
             var input = Lamp(SheetStopRule.Stop.Half);
             input.HasTop = false;
             input.SheetHeight = LampHeader + LampFooter + CardChromeRule.MinStackViewportUnderFooter;
@@ -435,10 +373,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(unmeasured.Top && unmeasured.Bottom, "a sheet not laid out yet: no floor to apply, the stop decides");
         }
 
-        // ---------------- the bottom area as a pair (step 7a) ----------------
-
-        // The Lamp at Half with a Bottom Bar: 106.6 px under the header cannot hold footer 81 + bar 52 + one line, so the WHOLE area goes
-        // (never half an area) and so does the strip -- the stack gets every pixel. The rule working, not a bug: Full has room for all
         [Test]
         public void TheLampAtHalf_WithABottomBar_GivesTheWholeRoomToTheStack_AndFullShowsEverything()
         {
@@ -458,7 +392,6 @@ namespace TileStories.Editor.Tests
                 "the stack keeps what the three leave");
         }
 
-        // One floor measures the pair, just above and below it: room for footer + bar + one line shows both, half a pixel less shows neither
         [Test]
         public void TheFloor_MeasuresTheFooterAndTheBarTogether()
         {
@@ -472,7 +405,6 @@ namespace TileStories.Editor.Tests
             chrome = CardChromeRule.Decide(input);
             Assert.IsFalse(chrome.Bottom || chrome.BottomNav, "half a pixel less: neither -- the footer does not stay without its bar");
 
-            // - the strip still needs its own floor beside the whole pair
             input.HasTop = true;
             input.SheetHeight = LampHeader + LampStrip + LampFooter + LampBar + CardChromeRule.MinStackViewport;
             Assert.IsTrue(CardChromeRule.Decide(input).Top, "room for the strip, the pair and the floor");
@@ -482,7 +414,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(chrome.Bottom && chrome.BottomNav, "the pair stays");
         }
 
-        // A card with a bar and no sticky footer: the area is the bar alone, with the same one-line floor
         [Test]
         public void ABarWithNoFooter_IsTheWholeArea()
         {
@@ -500,7 +431,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(CardChromeRule.Decide(input).Bottom, "neither part: no area");
         }
 
-        // Hide While Scrolling slides the PAIR away, and both come back together
         [Test]
         public void TheScroll_HidesTheFooterAndTheBarTogether()
         {
@@ -514,7 +444,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(chrome.Bottom && chrome.BottomNav, "the scroll gave them back together");
         }
 
-        // Show Navigation At applies to the NAVIGATION: Full Only hides the bar at Half, the footer (no navigation) stays; nothing at peek
         [Test]
         public void ShowNavigationAt_FullOnly_HidesTheBarAtHalf_TheFooterStays()
         {

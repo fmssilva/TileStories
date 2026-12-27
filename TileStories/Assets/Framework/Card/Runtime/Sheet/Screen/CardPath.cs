@@ -1,6 +1,6 @@
-// The card's own line on the app's path: the sheet's PathPage.
+﻿// The card's own line on the app's path: the sheet's PathPage.
 // A place's card = one line "poi:<id>" (kind card); its PathPage keeps the stop and the stack's scroll before a page opens over it and shows
-// it again as it was; the full view's lines are its takeover's. Without a router (dev scenes, Edit Mode fixtures) nothing is visited.
+// it again as it was (once the sheet shows that place: no timer); a rebind keeps the scroll through the same part; the full view's lines are its takeover's. Without a router (dev scenes, Edit Mode fixtures) nothing is visited.
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -21,6 +21,7 @@ namespace TileStories.Card
 
         private readonly PoiCardSheetView _sheet;
         private readonly ScrollPart _scroll;
+        private System.Action _pending;
 
         public PathPage Page { get; }
 
@@ -30,6 +31,7 @@ namespace TileStories.Card
             _scroll = new ScrollPart(sheet.Stack.Scroll);
             Page = new PathPage(Kind, sheet.Root) { Motion = false, Capture = () => new CardPageState { Stop = sheet.Stop }, Restore = Restore, Lost = Lost };
             Page.Add(_scroll);
+            sheet.Shown += () => _pending?.Invoke();
             sheet.Root.RegisterCallback<AttachToPanelEvent>(_ => { if (!_attached.Contains(this)) _attached.Add(this); });
             sheet.Root.RegisterCallback<DetachFromPanelEvent>(_ => _attached.Remove(this));
             if (sheet.Root.panel != null) _attached.Add(this);
@@ -92,22 +94,34 @@ namespace TileStories.Card
 
         private void Restore(PageState state)
         {
+            _pending = null;
             var segments = ShowTarget.Parse(state.Address);
             if (segments == null || segments.Count != 1 || segments[0].Prefix != ShowTarget.Place) return;
             string poi = segments[0].Id;
             _sheet.Takeover.Close();
             if (_sheet.Context?.Poi?.id != poi && SelectionEventBus.CurrentPoiId != poi) SelectionEventBus.Select(poi);
             if (!(state.Own is CardPageState card)) return;
-            _sheet.Root.schedule.Execute(() =>
+            _pending = () =>
             {
                 if (!_sheet.IsOpen || _sheet.Context?.Poi?.id != poi) return;
+                _pending = null;
                 if (card.Stop != SheetStopRule.Stop.Dismissed && card.Stop != _sheet.Stop) _sheet.SetStop(card.Stop);
                 _scroll.Load(state);
-            }).ExecuteLater(120);
+            };
+            _pending();
+        }
+
+        public void KeepScroll(System.Action rebind)
+        {
+            var state = new PageState();
+            _scroll.Save(state);
+            rebind();
+            if (!float.IsNaN(state.Scroll)) _scroll.Load(state);
         }
 
         private void Lost()
         {
+            _pending = null;
             _sheet.Takeover.Close();
             if (ScreenRouter.Current?.Here == "" && _sheet.IsOpen) SelectionEventBus.Clear();
         }
