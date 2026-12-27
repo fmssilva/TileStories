@@ -1,10 +1,10 @@
 # Context: U-CL-CARD-2 (generated: `python tools/ctx.py --round U-CL-CARD-2`; never edit by hand)
-<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page": "680a81576c43", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces": "c1e614345e4b", "card:kit parts": "34606552a104", "pack": "7cb93bf04840", "proj_guides/domains/app-tab/_app-tab.md#20-33": "ed23d666ba4d"} -->
+<!-- ctx-fingerprint {"card:code:TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes": "f96c0004d572", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page": "680a81576c43", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces": "c1e614345e4b", "card:code:TileStories/Assets/Framework/Services/Runtime/Ui/Theme": "2acb6f9c3494", "card:kit parts": "34606552a104", "pack": "84ebb42f3001", "proj_guides/domains/app-tab/_app-tab.md#20-33": "18a29917a456"} -->
 
 - The floor, not the ceiling: plan from these cards, and descend with `ctx.py --level L2 <id>` (or L1 of any domain) wherever the plan needs more. The plan lists the nodes it read and any owner missing here (= a question).
 - Sources: proj_guides/domains/app-tab/_app-tab.md lines 20-33.
 - Owners named: 2; names that resolve to nothing: 0.
-- Bytes per card: L0 4599, rules 1771, L1 Card 4751, L1 PoiEditor 3748, L1 TestKit 1813, kit 4515, app-tab rules 14221, code:Framework/Services/Runtime/Ui/Components/Page 1978, code:Framework/Services/Runtime/Ui/Components/Surfaces 3331, kit parts 448, kit parts in Paths 2836, test fixtures 1137
+- Bytes per card: L0 4599, rules 1771, L1 Card 4751, L1 PoiEditor 3748, L1 TestKit 1813, kit 4515, app-tab rules 14221, code:Framework/Services/Runtime/Ui/Components/Page 1978, code:Framework/Services/Runtime/Ui/Components/Surfaces 3331, code:Framework/Services/Runtime/Resources/TileStories/Themes 195, code:Framework/Services/Runtime/Ui/Theme 1119, kit parts 448, kit parts in Paths 2839, test fixtures 1137
 
 # L0 project (always; 5 dimensions, one line a node; descend: `ctx.py --level L1 <Domain>`, `--level L2 <id>`)
 
@@ -377,6 +377,24 @@ the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS; SheetStopRul
 - TsVolume.cs -- The volume child: VolumeRule's layers for a surface.
 - VolumeRule.cs -- Premium's volume as geometry: shadow lists in, rows out.
 
+# L2 code: Framework/Services/Runtime/Resources/TileStories/Themes/ (0 .cs; TileStories.Services)
+Theme.default.asset: the shipped theme (ThemeController loads TileStories/Themes/Theme.default)
+
+
+# L2 code: Framework/Services/Runtime/Ui/Theme/ (15 .cs; TileStories.Services.Ui)
+the theme: ThemeAsset, ThemeController, the generated USS and the .tss every panel loads
+
+- Fonts/ (0) the app's two faces as static TMP + UI Toolkit (+ halo) font assets; README.txt says how they are built
+- Generated/ (0) Theme.default.uss: GENERATED from the theme asset by ThemeUssGenerator; never edited by hand
+- KitTheme.cs -- A pure kit rule's theme read (U-CL K9b, KIT-17/18, C2-2): the kit's...
+- Rules/ (8) the theme table's pure rules: resolve, design cells, the one generated sheet
+- ThemeAsset.cs -- The app's look as DATA (_3.3 R12.1, M2.0): the ONE source of...
+- ThemeAssetTable.cs -- The ThemeAsset read as the kit's ThemeTable, values written the Lab's way.
+- ThemeColour.cs -- The theme's colour reading and arithmetic (U-KIT-CLEAN): CSS colour text to a...
+- ThemeController.cs -- Marks a screen's root with the app's look: the sheet's root classes.
+- ThemeResolver.cs -- A theme's values for one look, for C# (_3.3 R12.1): the card's...
+- ThemeTable.cs -- The kinds of a theme token, in the order every set lays...
+
 # L2 design: the pack's kit parts (kit.md rows)
 
 - TsIcons: file ``Ui/Components/Icons/TsIcons.cs`` . block -
@@ -388,9 +406,9 @@ the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS; SheetStopRul
 - options: -
 - demo pages: Level4, Pages, Templates, V12Page
 
-# L2 design: kit parts the Paths files use (96, most used first; reuse them, never copy)
+# L2 design: kit parts the Paths files use (97, most used first; reuse them, never copy)
 
-- TsText, TsIconButton, TsDivider, TsNavBar, TsIcon, TsButton, TsChevron, TsSurface, TsPanelBar, TsChip, TsLight, TsPanel, TsTimeline, TsField, TsSheet, TsListRow, TsAvatarButton, TsProgress, TsScreen, TsSegmented, TsTap, TsStatusDot, TsHalo, TsVolume (+72 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
+- TsText, TsIconButton, TsDivider, TsNavBar, TsIcon, TsButton, TsSurface, TsChevron, TsLight, TsPanelBar, TsChip, TsPanel, TsField, TsTimeline, TsListRow, TsSheet, TsAvatarButton, TsProgress, TsVolume, TsScreen, SubRowView, TsSegmented, TsTap, TsItemPage (+73 more); the full rows of the first 8 below, the rest `--level L2 kit:<Part>`
 - TsText: file ``Ui/Components/Type/TsText.cs`` . block .ts-type
 - A line of words in one type role, on its size token.
 - options: Caps; Gold; Quiet; Lead; Words; Role; Weight; UnityBox; Italic; Ellipsis; Align; On; LeadRule; WallDot; Roles: display-xl, display, title, heading, body, open, label, lead, chip, caption, small, tab, eyebrow, stat, ...
@@ -415,14 +433,14 @@ the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS; SheetStopRul
 - The Button: main, tonal, glass, outline, text, soft, positive or CTA.
 - options: Words; Kind; Size; Icon; Full; Kinds: main, tonal, glass, outline, outline-bold, text, positive, cta; Sizes: s, m
 - demo pages: Icons, Levels, Pages, Templates, V11Page
-- TsChevron: file ``Ui/Components/Page/TsChevron.cs`` . block .ts-chevron
-- The Chevron: Primary opens a panel or page, Secondary a row.
-- options: Form; Direction
-- demo pages: Levels, Pages, Templates, V12Page
 - TsSurface: file ``Ui/Components/Surfaces/TsSurface.cs`` . block .ts-surface
 - TsSurface: the App tab's surfaces.
 - options: Kinds: glass, solid, ink, well, stage, card, nested, bar, sheet, stack; Sizes: s, m, l; LevelSizes: s, m, l, round; Hues: about, stories, media, play, visit, guides, community, animate; Inks: about, stories, media, ...
 - demo pages: Levels, Pages, Separators, V11Page, V12Page
+- TsChevron: file ``Ui/Components/Page/TsChevron.cs`` . block .ts-chevron
+- The Chevron: Primary opens a panel or page, Secondary a row.
+- options: Form; Direction
+- demo pages: Levels, Pages, Templates, V12Page
 
 # L2 test fixtures of Card, PoiEditor, TestKit: print harnesses and helpers (reuse them, never copy)
 
@@ -432,4 +450,4 @@ the Panel, Sheet, Top bar, Dialog and RoughFrame, their family USS; SheetStopRul
 - CardGalleryChecks.cs (Card/Tests/PlayMode) -- The generic Phase A checks of ONE block entry on the gallery card (_3.1 section 7,; members: OnePixel, Render, PixelAt, PixelExactlyAt, ScreenPixel, ShowEntry, SettledBlock, AssertBlockEntry
 - PreviewPixels.cs (Card/Tests/PlayMode) -- Reads what a preview's RenderTexture really drew (the stage clears to transparent black, so "drawn" means; members: DrawnBounds, AssertDrawnInsideWithMargin, At, Average
 
-- Total 46237 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 22466, nothing cut; biggest cards: app-tab rules 14221, L1 Card 4751, L0 4599
+- Total 47857 bytes (budget 23771: one section 22000, each more 2500, + the rules block): WARNING over budget by 24086, nothing cut; biggest cards: app-tab rules 14221, L1 Card 4751, L0 4599

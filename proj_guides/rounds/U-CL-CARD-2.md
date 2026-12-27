@@ -1,8 +1,8 @@
 # U-CL-CARD-2 · detail-card · the card head is the kit top bar
 Size: M
-Stage: plan
+Stage: build
 Base: 8a46b4b69
-Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/*; TileStories/Assets/Framework/Services/Runtime/Ui/Icons/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/PoiEditor/Editor/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/TestKit/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; proj_guides/domains/detail-card/*; proj_guides/domains/app-tab/*; tools/kit_lint.py; tools/kit_lint.baseline; tools/token_lint.baseline; tools/tests/*; TestEvidence/rounds/U-CL-CARD-2/*
+Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Surfaces/*; TileStories/Assets/Framework/Services/Runtime/Ui/Icons/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/PoiEditor/Editor/*; TileStories/Assets/Framework/PoiEditor/EditorIndex.json; TileStories/Assets/Framework/TestKit/*; proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md; proj_guides/domains/detail-card/*; proj_guides/domains/app-tab/*; tools/kit_lint.py; tools/kit_lint.baseline; tools/token_lint.baseline; tools/tests/*; TestEvidence/rounds/U-CL-CARD-2/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/PoiEditor/Tests/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/*; TileStories/Assets/Framework/Services/Runtime/Ui/Theme/*
 Model: Opus, medium
 
 Goal: the detail card (Half, Full, menu) wears the kit `TsTopBar` like the dock does since U-KIT-DOCKHEAD: ✕/‹, title and action buttons inside one full-width bar with the decided curve; the card's own head code is gone. The card's About text reads in all 4 looks. The card asks its icons by function.
@@ -24,8 +24,18 @@ Look: `proj_guides/domains/app-tab/_app-tab.md` rows U-KIT-TOPBAR-C, U-KIT-TOPBA
 | 2 | code | the card has no own head row or close button; `NavMenuHeader` gone or a thin `TsTopBar` client | test: PageTopGuardTests, CardHeadTests | green | open |
 | 3 | code | `CardOnWallView` keeps no sortingOrder of its own | test: WorldLayerCensusTests | green | open |
 | 4 | code | kit_lint red if a card page builds its own head row | run: python tools/tests/test_kit_lint.py | OK | open |
-| 5 | code | card icons asked by function (no drawing names), Share/✕/⌄ with label fields | test: IconFunctionGuardTests | green | open |
+| 5 | code | card icons asked by function (no drawing names), Share/✕/⌄ with label fields | test: CardHeadTests | green | open |
 | 6 | editor | detail-card help text describes the bar rule (no «Glass» band); no new card-local head rows | file: the help file | updated | open |
-| 7 | data | n/a: no data change | n/a: no data change | | open |
+| 7 | data | the unused `top_band` field and its Top Band row leave `CardConfigData` and the Editor; no wall JSON holds it | test: DetailCardEditorTabTests | green | open |
 | 8 | settings | n/a: no visitor setting | n/a: no visitor setting | | open |
-| 9 | navigation | ‹/✕ in the card bar keep today's path behaviour (menu ‹ back, Full ✕ closes to Half/closed as today) | test: CardSheetSceneTests | green | open |
+| 9 | navigation | ‹/✕ in the card bar keep today's path behaviour (menu ‹ back, Full ✕ closes to Half/closed as today) | test: PoiCardSceneTests, CardFlowSceneTests | green | open |
+
+## Go (27 Dez, Architect)
+Plan accepted as returned, with every recommendation:
+- Q1 Paths: AppShell/Tests, PoiEditor/Tests, the theme assets and Theme/ added (above). Wall/Tests: run only.
+- Q2 Baselines: re-label untouched lines to U-CL-CARD-3; keep PoiCard.uss/Navigation.uss → U-CL-CARD-3, PoiCardHost + ReduceMotion/GoBack/scrollOffset → U-CL-CARD-1, VideoPanel/PullQuote → U-CL-CARD-3; the SheetMotion line → new round U-CL-CARD-SHEET (I add it to `_app-tab.md`).
+- Q3 Top Band: delete the row, the field and its labels.
+- Q4 Band over the hero at Half: the bar's own gradient everywhere, as the decided `top-card` demo.
+- Q5 Size: whole round.
+- `NavSlots.Top` → `TsTopBar.Filters`. Proof names fixed in the table (CardHeadTests new; PoiCardSceneTests + CardFlowSceneTests).
+- Defects 8 and 9: fix at the token/surface owner after the step-1 print; if the owner is a theme value, it changes for all clients — show it in card.jpg beside the old crop.
