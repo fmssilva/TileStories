@@ -1,6 +1,4 @@
-// The card's OPEN sections on the real scene with real input.
-// The default Blocks Open, every option value (the divider as each TsDivider form), the start tiles' reveal and drift, Reduce
-// Motion still, and the tint band (_3.3 fourth round).
+// The card's open sections on the real scene with real input.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -43,7 +41,14 @@ namespace TileStories.Tests
         {
             AppUnprompted.Host = _savedHost;
             ThemeController.SetMode(CardOptions.ModeLight);
+            VisitorMotion.Restore();
             yield return null;
+        }
+
+        private static void PickMotion(bool reduce)
+        {
+            if (reduce) VisitorMotion.Reduced();
+            else VisitorMotion.Full();
         }
 
         private IEnumerator Push(System.Action<CardSettings> edit)
@@ -80,6 +85,44 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
             CardTestInput.HoldSectionsStill(Sheet);
             yield return CardTestInput.UntilStill(Sheet);
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_ASectionRevealMidWay_FullAndReduced()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    foreach (var (style, mode) in TwoLooks)
+                    {
+                        string look = PickLook(style, mode);
+                        foreach (bool reduce in new[] { false, true })
+                        {
+                            PickMotion(reduce);
+                            yield return Open();
+                            double now = 0;
+                            var clock = Sections[0].Open.Clock;
+                            foreach (var s in Sections) s.Open.Clock = () => now;
+                            var section = Sections[1];
+                            float viewport = Scroll.contentViewport.layout.height;
+                            Scroll.scrollOffset = new Vector2(0f, Mathf.Max(0f, Stack.TopInScroll(section.Root) - viewport * 0.75f));
+                            yield return CardTestInput.Settle(0.3f);
+                            now = 0.2;
+                            for (int frame = 0; frame < 4; frame++) yield return null;
+                            if (reduce) Assert.AreEqual(1f, section.Open.Progress, "Reduced: the section shows whole at once");
+                            else Assert.That(section.Open.Progress, Is.GreaterThan(0f).And.LessThan(1f), "Full: caught part way through its reveal");
+                            yield return RoundPrint("U-CL-CARD-MOTION", "reveal_mid_" + (reduce ? "reduced_" : "full_") + look);
+                            foreach (var s in Sections) s.Open.Clock = clock;
+                        }
+                    }
+                }
+                finally
+                {
+                    VisitorMotion.Restore();
+                    PickLook("premium", "light");
+                }
+            }
         }
 
         private IEnumerator Save(string name)
@@ -425,9 +468,9 @@ namespace TileStories.Tests
         public IEnumerator RealDrags_TheStartRowsTilesFollowItsPlace_BothWays_EveryPassOrOnce_ReduceMotionWholeThroughout(string pass)
         {
             bool reduce = pass == "reduce", once = pass == CardOptions.SectionReplayOnce;
+            if (reduce) VisitorMotion.Reduced();
             yield return Open(c =>
             {
-                c.container.reduce_motion = reduce;
                 if (once) c.sections.replay = CardOptions.SectionReplayOnce;
             });
             var bar = Sheet.Slots.Bar;
@@ -527,14 +570,16 @@ namespace TileStories.Tests
         {
             foreach (bool reduce in new[] { false, true })
             {
-                yield return Open(c => c.container.reduce_motion = reduce);
+                PickMotion(reduce);
+                yield return Open();
                 var row = Sections[1];
                 yield return ShowSection(row);
                 yield return EveryTileOfTheStartRowIsDrawnWhole(row, reduce ? "reduced" : "revealed");
             }
             foreach (bool reduce in new[] { false, true })
             {
-                yield return Open(c => { c.sections.motion = CardOptions.SectionMotionDrift; c.sections.divider = CardOptions.SectionDividerAzulejo; c.container.reduce_motion = reduce; });
+                PickMotion(reduce);
+                yield return Open(c => { c.sections.motion = CardOptions.SectionMotionDrift; c.sections.divider = CardOptions.SectionDividerAzulejo; });
                 var section = Sections[1];
                 Assert.AreEqual(DisplayStyle.None, section.Open.Divider.resolvedStyle.display, "a Tiles start stands alone: no divider before it");
                 double now = 0;
@@ -546,7 +591,7 @@ namespace TileStories.Tests
                 Assert.AreEqual(0f, section.Open.StartTileOptions.Offset, "the Start never slides: it rests");
                 Assert.IsTrue(AllWhole(section, 16), "...and is whole up there");
 
-                yield return Open(c => { c.sections.motion = CardOptions.SectionMotionDrift; c.sections.divider = CardOptions.SectionDividerMosaic; c.sections.start = CardOptions.SectionStartFade; c.container.reduce_motion = reduce; });
+                yield return Open(c => { c.sections.motion = CardOptions.SectionMotionDrift; c.sections.divider = CardOptions.SectionDividerMosaic; c.sections.start = CardOptions.SectionStartFade; });
                 section = Sections[1];
                 Assert.AreEqual(DisplayStyle.Flex, section.Open.Divider.resolvedStyle.display, "precondition: before a Fade start the divider is drawn");
                 Assert.AreEqual(TsDivider.Mosaic, section.Open.Divider.PatternNow, "an old mosaic card keeps its mosaic pattern");

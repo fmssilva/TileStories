@@ -18104,6 +18104,17 @@
        "block": "M1"
       },
       {
+       "id": "card.card.reduce-motion",
+       "name": "Reduce Motion",
+       "kind": "ref",
+       "status": "decided",
+       "part": "s1",
+       "help": "Reference: the card moves as the whole app does. Set for the whole wall in 1.5 Policy, Motion level; each visitor changes it in Settings.",
+       "to": "app.policy",
+       "shows": "D.app.theme.motion",
+       "block": "M1"
+      },
+      {
        "id": "card.card.mini-player",
        "name": "Mini player",
        "kind": "ref",

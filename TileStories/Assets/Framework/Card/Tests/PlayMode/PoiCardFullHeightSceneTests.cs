@@ -1,6 +1,6 @@
 // The wall's Full Height on the real LivingRoom card, pushed live.
-// The Lamp, pushed as the POI Editor pushes a Card Container edit. To The Top: at Full the sheet's top is the card layer's top; Leave A Camera Strip keeps --ts-sheet-top-gap of camera; Peek and Half never move.
-// Either way a real drag down on the grab strip or the head, or the system Back, takes it from Full to Half; the X closes it.
+// To The Top vs Leave A Camera Strip at Full; Peek and Half never move.
+// A drag down or system Back takes Full to Half; the X closes it.
 using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
@@ -110,7 +110,7 @@ namespace TileStories.Tests
 
             Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return RestAt(SheetStopRule.Stop.Full);
-            Assert.IsTrue(Sheet.Back(), "the system Back is the card's at Full");
+            Assert.IsTrue(Sheet.Sheet.Back(true), "the system Back is the card's at Full");
             yield return RestAt(SheetStopRule.Stop.Half);
 
             Sheet.SetStop(SheetStopRule.Stop.Full);

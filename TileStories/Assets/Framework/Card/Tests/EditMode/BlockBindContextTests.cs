@@ -1,3 +1,5 @@
+// BlockBindContext.ForBlock copies every public field to the block's own copy.
+// Walks the fields by reflection, never by name, so a field added later cannot be dropped.
 using System;
 using System.Collections.Generic;
 using System.Reflection;
@@ -10,14 +12,9 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // BlockBindContext.ForBlock (_3.1 10A-fix): BlockStackView.Bind used to rebuild each block's own BlockBindContext by
-    // copying fields one by one, so a field added later (Preview, in 10A.2b.3) was silently dropped until someone
-    // remembered the copy. ForBlock now copies through reflection instead, so this test -- which itself walks every
-    // public field by reflection, never by name -- proves every one of them actually reaches the block's own copy.
     [Category("Card")]
     public class BlockBindContextTests
     {
-        // A block never calls these; they only need to exist as distinct, checkable references.
         private sealed class StubHost : IBlockHost
         {
             public SheetStopRule.Stop Stop => SheetStopRule.Stop.Half;
@@ -99,7 +96,6 @@ namespace TileStories.Editor.Tests
                 Audio = new StubAudio(),
                 Video = new StubVideo(),
                 Preview = new CardPreviewService(new ManualPreviewStage(), () => null),
-                ReduceMotion = true,
             };
 
             var blockMedia = new ResourcesMediaSource("this_blocks_own_scoped_media");

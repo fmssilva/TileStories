@@ -60,7 +60,7 @@ namespace TileStories.Card
         private string _tintToken;
         private string _textToken;
         private Texture2D _image;
-        private bool _reduceMotion;
+        private bool _revealStill;
         private float _groundTop;
         private string _groupToken;
         private readonly List<VisualElement> _labels = new();
@@ -103,13 +103,12 @@ namespace TileStories.Card
         }
 
         public void Show(SectionSheetRule.Run run, SectionStyleRule.Style style, int position, string groupColourToken, string name, Texture2D image,
-            bool reduceMotion, bool words)
+            bool words)
         {
             Style = style;
             Position = position;
             _image = image;
-            _reduceMotion = reduceMotion;
-            _revealOptions.ReduceMotion = reduceMotion;
+            _revealStill = !UiMotion.Plays(_host, MotionRule.Entrance);
             _tintToken = SectionStyleRule.TintToken(style.Colour, groupColourToken);
             _groupToken = string.IsNullOrEmpty(groupColourToken) ? SectionStyleRule.AccentToken : groupColourToken;
             _textToken = SectionStyleRule.TextOf(string.IsNullOrEmpty(groupColourToken) ? SectionStyleRule.AccentToken : groupColourToken);
@@ -122,7 +121,7 @@ namespace TileStories.Card
             Divider.Form = shown ? divider : TsDivider.Track;
             Divider.Pattern = style.DividerPattern;
             Divider.Picture = divider == TsDivider.Tiles ? image : null;
-            Divider.Motion = reduceMotion || style.Motion == CardOptions.SectionMotionStill ? TsDivider.Still
+            Divider.Motion = style.Motion == CardOptions.SectionMotionStill ? TsDivider.Still
                 : style.Motion == CardOptions.SectionMotionDrift ? TsDivider.Drift : TsDivider.Auto;
             bool drawnStart = style.Start == CardOptions.SectionStartTiles || style.Start == CardOptions.SectionStartWave;
             Gap.style.display = drawnStart && Divider.style.display == DisplayStyle.Flex ? DisplayStyle.Flex : DisplayStyle.None;
@@ -141,7 +140,7 @@ namespace TileStories.Card
             ApplyReveal();
         }
 
-        private bool Reveals => (Style.Motion == CardOptions.SectionMotionReveal || Style.Motion == CardOptions.SectionMotionDrift) && !_reduceMotion;
+        private bool Reveals => (Style.Motion == CardOptions.SectionMotionReveal || Style.Motion == CardOptions.SectionMotionDrift) && !_revealStill;
 
         public void Finish()
         {

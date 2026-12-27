@@ -1,6 +1,4 @@
-﻿// Shows and hides the card's chrome as CardChromeRule decides (_3.2 section 4.3).
-// The top row (the head's filter row: hidden keeps its place and height), the bottom area (footer + bottom slot), the footer alone;
-// re-decided on a stop, a scroll or a size change; keeps the scroll's memory and the end in view when the area comes back.
+﻿// The card's chrome: the bottom area that slides and gives way.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -47,7 +45,7 @@ namespace TileStories.Card
             stack.Scroll.RegisterCallback<PointerCancelEvent>(_ => FingerLifted(), TrickleDown.TrickleDown);
         }
 
-        public void Bind(CardNavigationSettings nav, bool reduceMotion)
+        public void Bind(CardNavigationSettings nav)
         {
             _nav = nav;
             Scroll = default;
@@ -55,7 +53,7 @@ namespace TileStories.Card
             _keepTheEnd = false;
             _endToKeepFrom = float.NaN;
             _lastOffset = _sheet.Stack.Scroll.scrollOffset.y;
-            _sheet.Root.EnableInClassList(InstantClass, reduceMotion);
+            _sheet.Root.EnableInClassList(InstantClass, !UiMotion.Plays(_sheet.Root, MotionRule.Transition));
             Apply();
         }
 
@@ -153,7 +151,7 @@ namespace TileStories.Card
             float viewport = scroll.contentViewport.layout.height;
             float from = scroll.scrollOffset.y;
             float kept = CardChromeRule.KeepTheEnd(from, scroll.contentContainer.layout.height, viewportBefore, viewport);
-            if (Mathf.Approximately(kept, from)) return;
+            if (Mathf.Approximately(kept, from) || _sheet.Nav.IsJumping) return;
             _gliding = TsScroll.GlideTo(scroll, () => kept, () => _gliding = false, seconds: AreaDuration()) != null;
         }
 

@@ -1,6 +1,6 @@
 ﻿// Media's gallery page on the real LivingRoom painting, by real taps.
-// In the card (U-MD4b, md-01 / md-22): the bar's Media opens it, the Field the panel, a kind or period filters, a tile its item, Back returns with
-// the filter; the kits kinds order; in the dock (U-KIT-DOCKHEAD) line and panel ride its head, ‹ closes the panel first, its room ends at the nav bar's top; Explicit prints.
+// In the card and the dock: filters, kind order, a tile opens its item, Back returns with the filter.
+// Includes Explicit prints.
 using System.Collections;
 using System.IO;
 using System.Linq;
@@ -46,6 +46,7 @@ namespace TileStories.Tests
             AppScreens.Router?.ClosePath();
             Clock?.Home();
             MediaPagePrints.Leave(Session);
+            VisitorMotion.Restore();
             yield return null;
         }
 
@@ -302,7 +303,8 @@ namespace TileStories.Tests
                 Assert.IsFalse(lead.Playing, "...its owner given back");
             }
             Assert.LessOrEqual(pool.Leased, VideoPreviewPool.Cap);
-            Page.UseMotion(null, Card.VideoService, true, Place, pool);
+            VisitorMotion.Reduced();
+            Page.UseMotion(null, Card.VideoService, Place, pool);
             yield return null;
             Assert.IsTrue(Page.Motions.All(m => m.Motion == MediaTileMotionRule.Motion.Still), "Reduce Motion: every tile still");
             Assert.AreEqual(0, pool.Leased, "...and no owner leased");

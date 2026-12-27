@@ -1,6 +1,5 @@
 ﻿// The card's bottom sheet: a kit TsSheet in its stops form.
-// It holds the grab strip, the kit head, the header and the block stack (U-CL-CARD-SHEET).
-// Over the wall (MD-107) the page slot and the root let a tap through to the world (U-MD11: a printed piece opens).
+// Holds the grab strip, kit head, header and block stack; over the wall, taps pass through to the world.
 using System;
 using System.Collections.Generic;
 using TileStories.LookKit;
@@ -159,8 +158,6 @@ namespace TileStories.Card
         private BlockBindContext _context;
         internal BlockBindContext Context => _context;
 
-        public bool BackStepsDown => NavBackRule.StepsDown(_context?.Settings?.navigation);
-
         public PoiCardSheetView(VisualElement parent, BlockRegistry registry, IEnumerable<StyleSheet> styleSheets, NavElementRegistry navElements = null)
         {
             Sheet = new TsSheet(TsSheet.Form.Stops) { name = "poi-card-layer", PeekFrom = PeekHeight, TopGap = FullTopGap };
@@ -240,6 +237,7 @@ namespace TileStories.Card
             Sheet.GrabZone(Stack.HeaderSlot);
             foreach (var headSpace in HeadSpaces) Sheet.GrabZone(headSpace, true);
             Sheet.CloseRequested += RequestClose;
+            Sheet.InnerBack = InnerThings;
             Motion.StopChanged += Stopped;
             Sheet.GrabZone(Slots.Top, swipe: true);
             parent.RegisterCallback<GeometryChangedEvent>(_ => PlaceBox());
@@ -271,6 +269,7 @@ namespace TileStories.Card
             context.Overlay = Overlay;
             context.Nav = Nav;
             _context = context;
+            Sheet.BackSteps = NavBackRule.StepsDown(context.Settings?.navigation);
             _entries = entries;
             var state = context.State;
             string poiId = context.Poi?.id;
@@ -281,8 +280,6 @@ namespace TileStories.Card
                 : null;
             Stack.Bind(entries, context, parked);
             Flow.SetTitle(Stack.HeaderView?.TitleText ?? "");
-            Root.EnableInClassList(UiMotion.ReducedClass, context.ReduceMotion);
-            Layer.EnableInClassList(UiMotion.ReducedClass, context.ReduceMotion);
             Guide.Bind(context.Poi?.id);
             BindNav();
             Root.style.display = DisplayStyle.Flex;
@@ -304,7 +301,7 @@ namespace TileStories.Card
             Slots.Bind(Nav.Model, Nav, _context);
             Floating.Refresh();
             ShowMenuButton();
-            Chrome.Bind(_context.Settings?.navigation, _context.ReduceMotion);
+            Chrome.Bind(_context.Settings?.navigation);
             UpdateBarOverHero();
         }
 
@@ -560,34 +557,14 @@ namespace TileStories.Card
             if (IsOpen) Nav.JumpToBlock(blockKey, elementKey);
         }
 
-        public bool Back()
+        private bool InnerThings()
         {
             switch (NavBackRule.Next(_context?.Settings?.navigation, Takeover.IsOpen, Overlay.IsOpen, Stack.OpenRows.Count > 0, Stop))
             {
-                case NavBackRule.Step.CloseFullView: Takeover.GoBack(); return true;
+                case NavBackRule.Step.CloseFullView: Takeover.View.Path.Back(); return true;
                 case NavBackRule.Step.CloseOverlay: Overlay.Close(); return true;
                 case NavBackRule.Step.CollapseRow: Stack.Collapse(AccordionRule.ClosedByBack(Stack.OpenRows)); return true;
-                case NavBackRule.Step.LowerToHalf: SetStop(SheetStopRule.Stop.Half); return true;
-                case NavBackRule.Step.LowerToPeek: SetStop(SheetStopRule.Stop.Peek); return true;
-                case NavBackRule.Step.CloseCard: RequestClose(); return true;
                 default: return false;
-            }
-        }
-
-        public bool InnerBack(bool root)
-        {
-            switch (NavBackRule.Next(_context?.Settings?.navigation, Takeover.IsOpen, Overlay.IsOpen, Stack.OpenRows.Count > 0, Stop))
-            {
-                case NavBackRule.Step.CloseFullView: Takeover.GoBack(); return true;
-                case NavBackRule.Step.CloseOverlay: Overlay.Close(); return true;
-                case NavBackRule.Step.CollapseRow: Stack.Collapse(AccordionRule.ClosedByBack(Stack.OpenRows)); return true;
-                case NavBackRule.Step.LowerToHalf: SetStop(SheetStopRule.Stop.Half); return true;
-                case NavBackRule.Step.LowerToPeek: SetStop(SheetStopRule.Stop.Peek); return true;
-                case NavBackRule.Step.CloseCard:
-                    if (!root) return false;
-                    RequestClose();
-                    return true;
-                default: return root;
             }
         }
 

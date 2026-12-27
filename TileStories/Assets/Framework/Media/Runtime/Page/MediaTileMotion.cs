@@ -1,3 +1,5 @@
+// A Best of tile's motion: video loop or 3D/360 ring.
+// Off screen = paused; Still: nothing moves (how: MediaTileMotionRule).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -6,14 +8,6 @@ using TileStories.Services;
 
 namespace TileStories.Media
 {
-    // A Best of tile's motion (MD-156, m10_b_motion; how: MediaTileMotionRule). Loop: a video plays muted in its span through the card's
-    // ONE video owner (ICardVideo.PlayLoop), an animation through its painter, the «Playing» tag while it moves. Ring: the tile shows its
-    // 3D or 360 through the card's preview owner (its own slot) and, the first time the tile is wholly in view, a TsDemoRing drags across
-    // it for 3 s (a dashed arc over a 3D while it runs); the subject follows, then the ring fades and the tile rests where it stopped.
-    // Off screen (no part of the tile in its scroll's view, or the sheet hides the blocks) = paused. Still: nothing moves; a 3D or 360
-    // with no cover picture shows its entry view rendered once. In the gallery (`gallery`, MediaTileMotionRule.InGallery): a video
-    // loops through a muted preview owner it leases from the gallery's pool while any of it is in view (VideoPreviewPool, MD-698; none
-    // free = its cover), a 3D or 360 turns slowly while any of it is in view (Turn; paused off screen), Reduce Motion = Still.
     public sealed class MediaTileMotion
     {
         private const long TickMs = 33;
@@ -21,10 +15,8 @@ namespace TileStories.Media
         public MediaTileView Tile { get; }
         public MediaTileMotionRule.Motion Motion { get; }
         public string Kind { get; }
-        // The ring's clock (s; -1: not started yet) and whether it has rested
         public float Seconds { get; private set; } = -1f;
         public bool Rested { get; private set; }
-        // Moving now (a loop's frames, the ring's drag): the clock ran on the last tick
         public bool Paused { get; private set; } = true;
         public TurntableState Turntable { get; private set; }
         public PanoramaViewState Panorama { get; private set; }
@@ -32,7 +24,6 @@ namespace TileStories.Media
         public TsDemoArc Arc { get; }
         public ICardPreviewSlot Slot { get; }
         public VideoTrack Loop { get; }
-        // A test holds the clock (prints at 0 / 1.5 / 3 s): ticks change nothing
         public bool Held { get; set; }
 
         private readonly ICardPreview _preview;
@@ -47,9 +38,8 @@ namespace TileStories.Media
         private float _loopAt;
         private bool _stopped;
 
-        // `key`: the preview slot's (unique per tile); `playing`: the tag's words; `revealed`: the sheet shows the blocks now
         public MediaTileMotion(MediaTileView tile, string key, string poiId, ICardPreview preview, ICardVideo video, MediaKitSettings kit,
-            bool reduceMotion, string playing, Func<bool> revealed, bool gallery = false, VideoPreviewPool pool = null)
+            string playing, Func<bool> revealed, bool gallery = false, VideoPreviewPool pool = null)
         {
             Tile = tile;
             var record = tile.Record;
@@ -60,9 +50,10 @@ namespace TileStories.Media
             _pool = pool;
             _playing = playing ?? "";
             _revealed = revealed ?? (() => true);
-            var motion = gallery ? MediaTileMotionRule.InGallery(Kind, reduceMotion, AnimationOverlay.Painter != null)
-                : MediaTileMotionRule.Of(Kind, kit, reduceMotion, AnimationOverlay.Painter != null);
-            // - one loop holds the card's one video player (or a pooled preview owner): a video tile given neither stays still
+            bool still = !UiMotion.Plays(tile.Root, Kind == MediaRecordKinds.Video ? MotionRule.Video
+                : Kind == MediaRecordKinds.Model || Kind == MediaRecordKinds.Panorama ? MotionRule.AutoSpin : MotionRule.AmbientLoop);
+            var motion = gallery ? MediaTileMotionRule.InGallery(Kind, still, AnimationOverlay.Painter != null)
+                : MediaTileMotionRule.Of(Kind, kit, still, AnimationOverlay.Painter != null);
             Motion = motion == MediaTileMotionRule.Motion.Loop && Kind == MediaRecordKinds.Video && video == null && pool == null ? MediaTileMotionRule.Motion.Still : motion;
             var entry = MediaViewRule.EntryOf(record);
             Turntable = _turnStart = MediaViewRule.IsSet(entry) ? TurntableRule.From(entry) : TurntableState.Start;
@@ -99,7 +90,6 @@ namespace TileStories.Media
             if (Motion != MediaTileMotionRule.Motion.Still) _tick = tile.Root.schedule.Execute(t => Tick(t.deltaTime / 1000f)).Every(TickMs);
         }
 
-        // The tile leaves (its block unbinds, the card closes): the slot and the loop go back, the ring and the arc are removed
         public void Stop()
         {
             if (_stopped) return;
@@ -124,7 +114,6 @@ namespace TileStories.Media
             Tile.ShowTag("");
         }
 
-        // Show the ring demo at `seconds` (a test's held clock; the tick's own way there)
         public void At(float seconds)
         {
             Seconds = Mathf.Max(0f, seconds);
@@ -139,7 +128,6 @@ namespace TileStories.Media
             Render();
         }
 
-        // One tick of `deltaSeconds`: paused while no part of the tile is in view; the ring starts once the tile is wholly in view
         public void Tick(float deltaSeconds)
         {
             if (_stopped || Held) return;
@@ -171,7 +159,6 @@ namespace TileStories.Media
 
         public bool IsReady => Slot != null && !Slot.IsLoading && !Slot.Failed;
 
-        // Moving frames in the tile now: the loop's video holds the player, or the animation paints
         public bool Playing => Motion == MediaTileMotionRule.Motion.Loop && !Paused &&
             (Loop != null ? _video != null && _video.IsCurrent(Loop) && _video.PlayingLoop && _video.HasFrame : AnimationOverlay.Painter != null);
 
@@ -191,7 +178,6 @@ namespace TileStories.Media
             Tile.ShowTag(Playing ? _playing : "");
         }
 
-        // The video loop in view or not: a pooled owner is leased while seen (and ticked) and given back when not
         private void LoopSeen(bool seen)
         {
             if (seen && _video == null && _pool != null)
@@ -239,7 +225,6 @@ namespace TileStories.Media
             Arc?.Show(arc);
         }
 
-        // The tile against its scroll's view: any of it seen, all of it seen (no scroll: both); the sheet hiding the blocks: neither (also out of sight under a page over them: the one video player goes to the page's tile)
         private (bool Seen, bool Whole) InView()
         {
             if (Tile.Root.panel == null || !_revealed() || Tile.Root.resolvedStyle.visibility != Visibility.Visible) return (false, false);

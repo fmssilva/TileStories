@@ -1,3 +1,5 @@
+// The pages layout on the real scene with real touches.
+// Asserted on the stack, controller, pager and owners, never on pixels.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,22 +17,9 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of step 14 (_3.2 section 6.1, the pages layout) on the REAL LivingRoomScene with real touches and the card's REAL owners (the
-    // preview stage, the video owner over a stand-in picture device). The layout is pushed through the live seam, as the POI Editor's
-    // Layout row does. Asserted on the stack, the controller, the pager and the OWNERS, never on pixels:
-    //   - THE RULE: a vertical drag inside a page scrolls it and never turns it; a sideways drag turns it and never scrolls it; a diagonal is
-    //     judged once, as it leaves the slop, and stays what it was judged (a mostly-sideways one never scrolls however far it then goes up, a
-    //     mostly-vertical one never turns however far it then goes sideways)
-    //   - SwipePageRule on the real card: a short swipe slides back, the first and last pages go no further, one page per swipe; every
-    //     turn reports one nav_jump
-    //   - a page left lets its media go (the preview slot, the playing video), exactly as a tab put away
-    //   - a part that drags by itself keeps its drags: the gallery's strip scrolls, the 3D stage turns, the page stays
-    //   - the arriving page binds nothing mid-swipe, listing its blocks as compact rows until the turn
-    //   - a card with nothing to switch between scrolls
     [Category("Card")]
     public class PoiCardPagesSceneTests : SearchSceneFixture
     {
-        // A fresh wall before every test: every test hands the card its own manual devices (ManualAudioOutput and co), which no reset gives back
         protected override string ReloadsEachTest => "every test hands the card its own manual devices (ManualAudioOutput and co), which no reset gives back";
 
         protected const string Lamp = "lamp";
@@ -87,9 +76,6 @@ namespace TileStories.Tests
             yield break;
         }
 
-        // ---------------- helpers ----------------
-
-        // The wall's navigation edited and pushed through the live seam, as a POI Editor row does
         protected IEnumerator UseNavigation(Action<CardNavigationSettings> edit)
         {
             var copy = ConfigCopy();
@@ -118,17 +104,14 @@ namespace TileStories.Tests
             Assert.AreEqual(rest, Sheet.Root.layout.height, OnePixel, "precondition: the sheet rests at its full height");
         }
 
-        // The pages are on and rest: no slide going, no jump gliding
         protected IEnumerator Rested()
         {
-            for (int frame = 0; frame < 600 && (Nav.IsJumping || Sheet.Root.ClassListContains(CardPagerView.SettlingClass)); frame++) yield return null;
+            for (int frame = 0; frame < 600 && (Nav.IsJumping || Sheet.Pager.Turning); frame++) yield return null;
             Assert.IsFalse(Nav.IsJumping, "the jump came to rest");
             yield return CardTestInput.Settle(0.2f);
             Assert.AreEqual(0f, Pager.Offset, "the page rests in its place");
         }
 
-        // A point at the page's right edge, inside the peek: there the press lands on the stack's content itself (its inset), never on a
-        // part of a block -- the plain place a thumb starts a page swipe from
         protected Vector2 EdgePoint(float atY)
         {
             var viewport = Scroll.contentViewport.worldBound;
@@ -140,7 +123,6 @@ namespace TileStories.Tests
 
         protected Vector2 EdgePoint() => EdgePoint(Scroll.contentViewport.worldBound.center.y);
 
-        // A point at the page's LEFT side, for a swipe to the right, on plain content (no part that drags by itself under it)
         protected Vector2 LeftPoint()
         {
             var viewport = Scroll.contentViewport.worldBound;
@@ -151,7 +133,6 @@ namespace TileStories.Tests
             return p;
         }
 
-        // The page has stopped coasting after a fling: its scroll offset the same for a few frames
         protected IEnumerator Still()
         {
             float last = float.NaN;
@@ -167,7 +148,6 @@ namespace TileStories.Tests
 
         protected int SectionIndex(string family) => Nav.Model.Sections.ToList().FindIndex(s => s.Key == family);
 
-        // A block's top lands at the viewport's top (relative, one pixel), or the page's end clamps it
         protected void AssertLanded(string block, string name)
         {
             var slot = Stack.SlotOfBlock(block);
@@ -177,7 +157,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(Range, Scroll.scrollOffset.y, OnePixel, name + ": a late block clamps at the end of the range");
         }
 
-        // Every target of section `shown` drawn, every other one set aside (no view) -- what the page shows
         protected void AssertShowsOnly(int shown, string when)
         {
             var sections = Nav.Model.Sections;
@@ -189,8 +168,6 @@ namespace TileStories.Tests
                 }
         }
 
-        // A finger put down, moved through `path` (offsets from where it went down, one per frame) and lifted; `everyFrame` looks at the card
-        // while the finger is still down
         protected IEnumerator HandDrag(Vector2 start, IEnumerable<Vector2> path, Action<Vector2> everyFrame = null)
         {
             var panel = Sheet.Root.panel;
@@ -208,13 +185,87 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // `to` reached in `frames` equal steps
         protected static IEnumerable<Vector2> Line(Vector2 from, Vector2 to, int frames)
         {
             for (int i = 1; i <= frames; i++) yield return Vector2.Lerp(from, to, (float)i / frames);
         }
 
-        // ---------------- the rule that must not break ----------------
+        [UnityTest]
+        public IEnumerator TheFirstBind_ReadsThePeek_WithNoSizeChange_AndATurnRestsThroughTheKitsGlide()
+        {
+            yield return OpenFull(Lamp);
+            Assert.IsFalse(Pager.IsOn, "precondition: scroll first");
+            yield return UsePages();
+            for (int frame = 0; frame < 10; frame++) yield return null;
+            Assert.IsTrue(Pager.IsOn, "the live edit turned pages on, at the same size");
+            float peek = Scroll.contentContainer.resolvedStyle.paddingRight;
+            Assert.Greater(peek, 0f, "the peek inset resolved");
+            Assert.AreEqual(Scroll.contentViewport.layout.width - peek, Pager.PageWidth, 0.5f, "page width = viewport less the peek, read with no size change");
+            yield return HandDrag(EdgePoint(), Line(Vector2.zero, new Vector2(-Pager.PageWidth * SwipePageRule.MinTravelShare * 0.5f, 0f), 6));
+            yield return Rested();
+            Assert.IsFalse(Pager.Turning, "the glide landed");
+        }
+
+        [UnityTest]
+        public IEnumerator UnderReduced_ATurnLandsAtOnce_ThePageChangesAndTheGlideIsDone()
+        {
+            VisitorMotion.Reduced();
+            try
+            {
+                yield return OpenFull(Lamp);
+                yield return UsePages();
+                yield return Rested();
+                Assert.AreEqual(0, Page, "precondition: the first page");
+                yield return HandDrag(EdgePoint(), Line(Vector2.zero, new Vector2(-Pager.PageWidth * 0.5f, 0f), 12));
+                Assert.AreEqual(1, Page, "the swipe turned the page");
+                Assert.IsFalse(Pager.Turning, "Reduced: no glide left running");
+                Assert.AreEqual(0f, Pager.Offset, "the page rests in its place at once");
+            }
+            finally { VisitorMotion.Restore(); }
+        }
+
+        [UnityTest, Explicit("prints")]
+        public IEnumerator Prints_APageTurnMidGlide_FullAndReduced()
+        {
+            using (new CardTestInput.FixedGameViewSize(390, 844))
+            {
+                try
+                {
+                    foreach (var (style, mode) in TwoLooks)
+                    {
+                        string look = PickLook(style, mode);
+                        foreach (bool reduced in new[] { false, true })
+                        {
+                            if (reduced) VisitorMotion.Reduced();
+                            else VisitorMotion.Full();
+                            yield return OpenFull(Lamp);
+                            yield return UsePages();
+                            yield return Rested();
+                            double now = 0;
+                            var driver = UiEffects.Driver;
+                            UiEffects.Driver = new UiEffectDriver(() => now);
+                            try
+                            {
+                                yield return HandDrag(EdgePoint(), Line(Vector2.zero, new Vector2(-Pager.PageWidth * 0.4f, 0f), 10));
+                                now = EnterExitPresetRule.Seconds(UiMotion.TokenReader(Scroll)(TsScroll.PageToken)) * 0.5;
+                                for (int frame = 0; frame < 4; frame++) yield return null;
+                                yield return RoundPrint("U-CL-CARD-MOTION", "pager_mid_" + (reduced ? "reduced_" : "full_") + look);
+                                now = 10;
+                            }
+                            finally { UiEffects.Driver = driver; }
+                            yield return Rested();
+                            SelectionEventBus.Clear();
+                            yield return CardTestInput.Settle(0.4f);
+                        }
+                    }
+                }
+                finally
+                {
+                    VisitorMotion.Restore();
+                    PickLook("premium", "light");
+                }
+            }
+        }
 
         [UnityTest]
         public IEnumerator AVerticalDragScrollsThePage_AndNeverTurnsIt_ASidewaysDragTurnsIt_AndNeverScrollsIt()
@@ -227,9 +278,7 @@ namespace TileStories.Tests
             AssertShowsOnly(0, "opened");
             Assert.Greater(Range, 100f, "precondition: the first page is taller than the viewport, so it really scrolls (range " + Range + ")");
 
-            // - CLEARLY VERTICAL: the page scrolls; it never moves sideways and never turns
             float y0 = Scroll.scrollOffset.y;
-            // - inside the reach: the floating bar covers the viewport's foot
             var reach = CardTestInput.ReachableStack(Sheet);
             var down = new Vector2(reach.center.x, reach.yMin + reach.height * 0.8f);
             bool movedSideways = false;
@@ -239,11 +288,9 @@ namespace TileStories.Tests
             Assert.AreEqual(0, Page, "nor turned");
             Assert.IsEmpty(NavJumps, "no jump");
 
-            // - CLEARLY SIDEWAYS on a page at rest (a page still coasting is the next test's): the page follows the finger and turns; the scroll never moves while the finger is down
             yield return Still();
             float y1 = Scroll.scrollOffset.y;
             float scrolled = 0f, followed = 0f;
-            // - what is DRAWN, not only what the pager means: a block of the page and the next page's cue, from their own rest positions
             var block = Stack.SlotOfBlock(Nav.Model.Sections[0].Targets[0]);
             float blockRest = block.worldBound.xMin, viewportRest = Scroll.contentViewport.worldBound.xMin;
             yield return HandDrag(EdgePoint(), Line(Vector2.zero, new Vector2(-Pager.PageWidth * 0.5f, 0f), 12), _ =>
@@ -264,10 +311,6 @@ namespace TileStories.Tests
             Assert.AreEqual(Nav.Model.Sections[1].Key, jump.Value, "and the section it landed on");
         }
 
-        // A finger landing on a page that still COASTS from a flick stops it, and that touch is the scroll's: UI Toolkit's ScrollView captures its
-        // content at the touch that stops a fling and then hands the finger's moves to it alone (a phone's list does the same). A sideways move
-        // then neither scrolls nor turns the page; the next swipe, on the still page, turns it. Whether a flick coasts depends on the frame time
-        // of its last moves, so the test flicks until one does (the precondition), then judges
         [UnityTest]
         public IEnumerator AFingerOnACoastingPage_OnlyStopsIt_AndTheNextSwipeTurnsIt()
         {
@@ -280,7 +323,6 @@ namespace TileStories.Tests
             {
                 Scroll.scrollOffset = Vector2.zero;
                 yield return Still();
-                // - a fast flick: big steps over few frames, released at speed
                 var flickStart = new Vector2(viewport.center.x, viewport.yMin + viewport.height * 0.85f);
                 CardTestInput.TouchDown(panel, flickStart);
                 yield return null;
@@ -291,7 +333,6 @@ namespace TileStories.Tests
                 }
                 CardTestInput.TouchUp(panel, flickStart + new Vector2(0f, -viewport.height * 0.6f));
                 float released = Scroll.scrollOffset.y;
-                // - the fling's animation runs on the panel scheduler: watch a few frames for it to move the page
                 for (int frame = 0; frame < 5 && !coasting; frame++)
                 {
                     yield return null;
@@ -328,8 +369,6 @@ namespace TileStories.Tests
             Assert.AreEqual(0, Page);
             var start = EdgePoint(Scroll.contentViewport.worldBound.yMin + Scroll.contentViewport.worldBound.height * 0.7f);
 
-            // - MOSTLY SIDEWAYS at the slop (30 degrees), then it turns up steeply: the pager took it, the page never scrolls, and on release
-            //   the whole travel is not clearly sideways, so nothing turns either
             float y0 = Scroll.scrollOffset.y;
             float scrolled = 0f;
             var path = Line(Vector2.zero, new Vector2(-16f, -9f), 2).Concat(Line(new Vector2(-16f, -9f), new Vector2(-40f, -240f), 14));
@@ -338,7 +377,6 @@ namespace TileStories.Tests
             yield return Rested();
             Assert.AreEqual(0, Page, "not clearly sideways over its whole travel: no turn, the page slid back");
 
-            // - a 30-degree diagonal all the way: sideways at the slop, and sideways enough to turn
             int jumps = NavJumps.Count;
             float y1 = Scroll.scrollOffset.y;
             scrolled = 0f;
@@ -349,7 +387,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1, Page, "and turns it");
             Assert.AreEqual(jumps + 1, NavJumps.Count, "one jump");
 
-            // - MOSTLY VERTICAL at the slop (60 degrees), then far sideways: the ScrollView took it, the page never follows nor turns
             float y2 = Scroll.scrollOffset.y;
             bool movedSideways = false;
             var steep = Line(Vector2.zero, new Vector2(-8f, -14f), 2).Concat(Line(new Vector2(-8f, -14f), new Vector2(-300f, -60f), 14));
@@ -360,8 +397,6 @@ namespace TileStories.Tests
             Assert.Greater(Scroll.scrollOffset.y, y2 + 5f, "the drag scrolled the page instead (" + y2 + " -> " + Scroll.scrollOffset.y + ")");
         }
 
-        // SwipePageRule on the real card: a swipe short of a fifth of the page slides back; the first page has nothing before it and the last
-        // nothing after (no wrap), and towards nothing the page only gives a little; one page per swipe however long
         [UnityTest]
         public IEnumerator AShortSwipeSlidesBack_TheFirstAndLastPagesGoNoFurther_AndOneSwipeTurnsOnePage()
         {
@@ -378,7 +413,6 @@ namespace TileStories.Tests
             Assert.AreEqual(0, Page, "a swipe short of the threshold: no turn");
             Assert.IsEmpty(NavJumps);
 
-            // - a swipe to the RIGHT starts at the page's left side (a finger that runs off the screen's edge sends nothing)
             float least = 0f;
             yield return HandDrag(LeftPoint(), Line(Vector2.zero, new Vector2(Pager.PageWidth * 0.6f, 0f), 10), _ => least = Mathf.Max(least, Pager.Offset));
             Assert.AreEqual(Pager.PageWidth * 0.6f * SwipePageRule.EdgeResistance, least, 1f, "towards no page the first page only gives a fraction");
@@ -390,7 +424,6 @@ namespace TileStories.Tests
             yield return Rested();
             Assert.AreEqual(1, Page, "a long swipe still turns ONE page");
 
-            // - to the last page with real swipes (one swipe, one page), then try past it
             for (int i = Page; i < count - 1; i++)
             {
                 yield return HandDrag(EdgePoint(), Line(Vector2.zero, new Vector2(-Pager.PageWidth * 0.6f, 0f), 10));
@@ -405,9 +438,6 @@ namespace TileStories.Tests
             Assert.AreEqual(jumps, NavJumps.Count, "and no jump");
         }
 
-        // ---------------- the owners ----------------
-
-        // Exactly as a tab put away (step 13): a page the visitor left holds no view and no file -- asked of the OWNERS
         [UnityTest]
         public IEnumerator APageLeft_LetsItsMediaGo_ThePlayingVideoAndThePreviewSlot()
         {
@@ -426,7 +456,6 @@ namespace TileStories.Tests
             yield return null;
             Assert.AreEqual(CardVideoState.Playing, _video.State, "a real tap played the video");
 
-            // - a real swipe to the next page, from the page's edge beside the playing video
             yield return HandDrag(EdgePoint(video.Panel.PlayOverlay.worldBound.center.y), Line(Vector2.zero, new Vector2(-Pager.PageWidth * 0.5f, 0f), 10));
             yield return Rested();
             Assert.AreEqual(media + 1, Page, "the swipe turned the page");
@@ -437,15 +466,12 @@ namespace TileStories.Tests
             foreach (string key in Nav.Model.Sections[media].Targets)
                 Assert.AreEqual(0, Stack.HeldMediaOf(key), key + ": no file held while its page is left");
 
-            // - a real swipe back to Media (to the right, from the page's left side)
             yield return HandDrag(LeftPoint(), Line(Vector2.zero, new Vector2(Pager.PageWidth * 0.6f, 0f), 10));
             yield return Rested();
             Assert.AreEqual(media, Page, "the swipe back turned to Media");
             CollectionAssert.Contains(Card.PreviewService.HeldKeys, "block_59", "back on Media: the slot is taken again");
         }
 
-        // A part that drags by itself keeps its drags inside a page (SwipeGrabRule.LeavesToPart): the gallery's strip scrolls sideways and the
-        // inline 3D stage turns -- the page neither follows nor turns
         [UnityTest]
         public IEnumerator InsideAPage_AStripStillSwipes_AndThe3DStageStillTurns_ThePageStays()
         {
@@ -503,12 +529,6 @@ namespace TileStories.Tests
                 Assert.IsNotNull(Stack.ViewOfBlock(key), key + " drawn again in the one scroll");
         }
 
-        // ---------------- the arriving page (_3.2 step 15a, Part 1: the step 14 mid-swipe finding) ----------------
-
-        // MEASURED, not assumed: while a sideways drag holds the page half way, the neighbouring page has NO view bound (its blocks bind at the
-        // turn, one page at a time, which is how a page left lets its media go), so the cue that slides in used to be its title alone. It now
-        // lists the page's blocks as the card's compact rows -- words read from data, no view, no file -- from the moment the drag is claimed
-        // until the turn is done
         [UnityTest]
         public IEnumerator TheArrivingPage_BindsNothingMidSwipe_ButListsItsBlocksAsCompactRows_UntilTheTurn()
         {
@@ -533,7 +553,6 @@ namespace TileStories.Tests
             yield return null;
             Assert.Less(Pager.Offset, -Pager.PageWidth * 0.3f, "precondition: the page is held half way (" + Pager.Offset + ")");
 
-            // - what is bound on the neighbouring page: nothing
             foreach (string key in arriving.Targets)
             {
                 Assert.IsTrue(Stack.IsParked(key), key + ": the arriving page is still set aside mid-swipe");
@@ -541,7 +560,6 @@ namespace TileStories.Tests
             }
             Assert.AreEqual(held, Stack.HeldMedia, "no file was loaded for it");
 
-            // - what the cue shows instead of a title alone: one compact row per block, in the card's words, drawn inside the cue
             Assert.AreEqual(arriving.Targets.Count, Pager.NextRows.Count, "a row per block of the arriving page");
             for (int i = 0; i < arriving.Targets.Count; i++)
             {
@@ -549,7 +567,6 @@ namespace TileStories.Tests
                 Assert.IsNotEmpty(Pager.NextRows[i].Words.text, "row " + i + " has words");
             }
             var cue = Pager.Peek.worldBound;
-            // - the WHOLE scroll slides with the finger, so its viewport is no frame of reference: the visible area is the sheet's
             var visible = Sheet.Root.worldBound;
             var first = Pager.NextRows[0].Words.worldBound;
             Assert.GreaterOrEqual(first.yMin, cue.yMin, "the first row is inside the cue's top");
@@ -558,7 +575,6 @@ namespace TileStories.Tests
             Assert.Less(first.xMin, visible.xMax - OnePixel, "and starts on screen, beside the page being left (" + first.xMin + " of " + visible.xMax + ")");
             Assert.AreSame(Pager.Peek, Pager.NextRows[0].Root.parent.parent, "the rows sit in the cue's list");
 
-            // - the turn: the real views bind, the teaser is gone
             CardTestInput.TouchUp(panel, start + new Vector2(-Pager.PageWidth * 0.45f, 0f));
             yield return Rested();
             Assert.AreEqual(1, Page, "the page turned");

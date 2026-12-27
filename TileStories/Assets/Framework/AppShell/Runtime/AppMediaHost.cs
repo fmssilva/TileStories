@@ -1,6 +1,6 @@
 // Media's composition at boot and its two pages on the app's path.
-// The item page (MediaPageMount) and the card's gallery (MediaGalleryMount), PathPages of owner "media": the item grows from its tile,
-// a Media line handed back is MediaService.Return (paused), one left off the path closes Media; MD-677: the card's gallery has no line; its place is the visitor's media.place (U-MD11), on the wall its dock prints its tiles through its skeleton; the layer reads its records by id (See through, the printer) and loads a 3D record's model from the card's media (Models, U-MD-3D-WORLD).
+// The item page (MediaPageMount) and the card's gallery (MediaGalleryMount) are PathPages of owner "media".
+// A Media line handed back returns paused; the gallery has no line (MD-677): its place is the visitor's media.place.
 using System;
 using System.Linq;
 using UnityEngine.UIElements;
@@ -328,7 +328,7 @@ namespace TileStories.AppShell
             }
             Page = new MediaGalleryPage(_media, _card.Media, _time, _clock, _sweeper, AppMediaHost.Owner);
             Previews = VideoPreviewPool.Players(() => _card.Media);
-            Page.UseMotion(_card.Preview, _card.VideoService, _card.ReduceMotionShown, _card.ShownPoiId, Previews);
+            Page.UseMotion(_card.Preview, _card.VideoService, _card.ShownPoiId, Previews);
             sheet.Flow.WhereIntercept = TakeWhere;
             Put(PagePlaceRule.Open(MediaSettings.PlaceChoice, sheet.MayGoOnWallFamily(BuiltInFamilies.Media), _wallShown()));
             if (_router == null || AppMediaHost.InCardGallery(_media) || _media.Levels.LastOrDefault() != MediaDepthRule.Gallery) return;

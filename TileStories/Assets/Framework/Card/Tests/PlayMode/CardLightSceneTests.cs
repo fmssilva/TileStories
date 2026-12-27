@@ -1,3 +1,5 @@
+// The card's moving light on the real scene.
+// Drift, sweep, Reduce Motion.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +15,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The card's moving light on the real scene: drift, sweep, Reduce Motion.
     [Category("Card")]
     [Ignore("redesign: the Cards look's living glass and rim light on the render; the Cards container look, superseded by Open, M2b")]
     public class CardLightSceneTests : SearchSceneFixture
@@ -35,6 +36,7 @@ namespace TileStories.Tests
         public IEnumerator RestoreTheMode()
         {
             ThemeController.SetMode("");
+            VisitorMotion.Restore();
             yield return null;
         }
 
@@ -56,14 +58,6 @@ namespace TileStories.Tests
         {
             Light.Clock = () => seconds;
             Light.Tick();
-        }
-
-        private IEnumerator Push(System.Action<WallConfigData> edit)
-        {
-            var copy = ConfigCopy();
-            edit(copy);
-            CardHost.Of(Session).ApplyCardSettings(copy);
-            yield return CardTestInput.Settle(0.3f);
         }
 
         private IEnumerator TapMode(string mode)
@@ -205,7 +199,8 @@ namespace TileStories.Tests
             yield return GlassStrip(sheet, c => at6 = c);
             float moving = Difference(at0, at6);
 
-            yield return Push(c => c.card_settings.container.reduce_motion = true);
+            VisitorMotion.Reduced();
+            yield return CardTestInput.Settle(0.3f);
             Assert.IsTrue(Sheet.Root.ClassListContains(UiMotion.ReducedClass), "Reduce Motion reached the card's light");
             yield return ShowFirstSheet(s => sheet = s);
             foreach (var s in ShownSheets().Where(s => !s.Run.Bare))
@@ -347,7 +342,8 @@ namespace TileStories.Tests
             Assert.Less(material.GetFloat(TsLight.ArcId), lightArc, "narrower on dark metal");
             Assert.AreEqual(darkArc, material.GetFloat(TsLight.ArcId));
 
-            yield return Push(c => c.card_settings.container.reduce_motion = true);
+            VisitorMotion.Reduced();
+            yield return CardTestInput.Settle(0.3f);
             Stack.Scroll.scrollOffset = new Vector2(0f, 700f);
             yield return CardTestInput.Settle(0.6f);
             Assert.AreEqual(0f, MaterialOf(Stack.RimLight.Layer).GetFloat(TsLight.AnimateId), "Reduce Motion: _Animate 0");
@@ -463,7 +459,8 @@ namespace TileStories.Tests
                 yield return CardTestInput.Settle(0.6f);
                 yield return Sequence("sweep_" + mode, Stack.RimLight.LitSlot);
             }
-            yield return Push(c => c.card_settings.container.reduce_motion = true);
+            VisitorMotion.Reduced();
+            yield return CardTestInput.Settle(0.3f);
             SectionSheets.Sheet first = null;
             yield return ShowFirstSheet(s => first = s);
             yield return Sequence("reduced_glass_dark", Stack.Scroll.contentViewport, frames: 3);

@@ -1,7 +1,4 @@
 // Partial: the Detail Card tab's Card Container and Block Library sections.
-// One section per card domain (_3.1 section 8.1); Navigation, Card Texts, Glossary and Default Media are their own partials;
-// texts live in DetailCardHelp.cs; each POI's own blocks are Specific Marker > Card Content (CardContent.cs).
-
 using TileStories.AppShell;
 using System.Collections.Generic;
 using UnityEditor;
@@ -97,6 +94,16 @@ namespace TileStories.Editor
                     if (!string.IsNullOrEmpty(row.Field)) EditorRowDispatch.DrawOne(new EditorPartContext(partId, HostOfParts), index, node, row);
         }
 
+        private const string ReduceMotionRow = "card.card.reduce-motion";
+
+        private void DrawIndexRow(string partId, string rowId)
+        {
+            var index = EditorIndex.Shared;
+            foreach (var node in index.AllNodes())
+                foreach (var row in EditorIndex.AllRows(node.RowsOf(partId)))
+                    if (row.Id == rowId) EditorRowDispatch.DrawOne(new EditorPartContext(partId, HostOfParts), index, node, row);
+        }
+
         private void DrawDrawerRows(string partId)
         {
             var index = EditorIndex.Shared;
@@ -124,7 +131,7 @@ namespace TileStories.Editor
                 c.keep_audio_on_close = DrawToggleField("Keep Audio Playing", c.keep_audio_on_close, CardKeepAudioHelp);
                 c.audio_when_another_starts = DrawPopupField("Audio Overlap", c.audio_when_another_starts, CardOptions.AudioModes, CardOptions.AudioModeLabels, CardAudioSwitchHelp);
                 c.audio_android_output_poll = DrawToggleField("Android Earbud Check", c.audio_android_output_poll, CardAudioAndroidPollHelp);
-                c.reduce_motion = DrawToggleField("Reduce Motion", c.reduce_motion, CardReduceMotionHelp);
+                DrawIndexRow("s1", ReduceMotionRow);
                 c.peek_next_card = DrawToggleField("Peek Next Card", c.peek_next_card, CardPeekNextHelp);
                 var placement = s.navigation ??= new CardNavigationSettings();
                 placement.placed_model_control = DrawPopupField("Placed Model Control", placement.placed_model_control, CardOptions.PlacedModelControls,

@@ -32,6 +32,7 @@ namespace TileStories.Tests
         public IEnumerator BackToLight()
         {
             ThemeController.SetMode(CardOptions.ModeLight);
+            VisitorMotion.Restore();
             yield return null;
         }
 
@@ -42,7 +43,7 @@ namespace TileStories.Tests
             [ValueSource(nameof(HeroPictures))] string poi, [Values("light", "dark")] string mode)
         {
             ThemeController.SetMode(mode);
-            CardHost.Of(Session).CardSettings.container.reduce_motion = true;
+            VisitorMotion.Reduced();
             CardTestInput.HoldTheWallStill(Sheet);
             SelectionEventBus.Select(poi);
             yield return CardTestInput.Settle();

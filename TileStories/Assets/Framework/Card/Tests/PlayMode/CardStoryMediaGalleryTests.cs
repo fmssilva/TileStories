@@ -1,3 +1,5 @@
+// The story's media and motion on the real gallery card.
+// Every element in each width, frame and theme on its page, then real taps and drags.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -17,16 +19,6 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // Phase A of the story's MEDIA and MOTION (_3.3 S2b) on the real gallery card (Assets/Dev/CardGallery), fed CardGalleryDefinitions.Story:
-    //   - every media element x its width (inset / full bleed) x its frame (rectangle / arch) x light / dark on its PAGE: the frame in its
-    //     proportion and shape, edge to edge or in the margins, the pictures loaded, nothing outside the 390 pt frame, captions and credits
-    //     >= 7:1 on the render; the carousel's first item on the text's margin and its strip bleeding off the edge
-    //   - real input: a tap on a picture opens the shared viewer and Back returns to the PAGE at its scroll; a sideways drag on the carousel
-    //     moves the strip and rests an item on the margin while the page stays, an up / down drag on it scrolls the page and not the strip; the
-    //     video plays in place through the card's one video owner, or opens the player (the takeover) and Back returns to the page, paused
-    //   - motion on the test's clock, frame sequences every 0.1 s over 1 s (TestEvidence/Card/Story/Motion/): a reveal (rows fading in and
-    //     rising one by one), a parallax scroll (the picture inside its frame, never an edge), a slow zoom (one mover: the pan beside it holds);
-    //     the block's entry on the card; Reduce Motion = identical frames
     [Category("Card")]
     public class CardStoryMediaGalleryTests
     {
@@ -64,21 +56,18 @@ namespace TileStories.Tests
         public IEnumerator TearDown()
         {
             ThemeController.SetMode(CardOptions.ModeLight);
+            VisitorMotion.Restore();
             var scene = SceneManager.GetSceneByPath(ScenePath);
             SceneManager.SetActiveScene(SceneManager.CreateScene("AfterCardStoryMediaGalleryTest"));
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
         }
 
-        // ---------------- helpers ----------------
-
-        // Show a story entry at the full stop in `mode` (Reduce Motion on the wall when `reduce`) and hand back its card view (the preview)
         private IEnumerator ShowStory(string content, string mode, bool reduce, System.Action<ComposedBlockView> got)
         {
             ThemeController.SetMode(mode);
+            if (reduce) VisitorMotion.Reduced();
             var entry = EntryOf(content);
-            CardGalleryChecks.ShowEntry(_harness, reduce
-                ? new CardGalleryDefinitions.Entry(entry.Kind, entry.Variant, entry.Content, entry.Block, entry.Setup, wall => wall.card_settings.container.reduce_motion = true)
-                : entry);
+            CardGalleryChecks.ShowEntry(_harness, entry);
             CardTestInput.HoldTheWallStill(_harness.Sheet);
             IBlockView view = null;
             yield return CardGalleryChecks.SettledBlock(_harness, entry.Name, v => view = v);
@@ -86,8 +75,6 @@ namespace TileStories.Tests
             got((ComposedBlockView)view);
         }
 
-        // A REAL tap on the preview opens the page; the page's motion runs on this test's clock from its first frame when `onClock` (the
-        // pooled page view is handed the clock, then the page is opened again: its rows enter at the clock's time), else it is settled
         private IEnumerator OpenPage(ComposedBlockView preview, bool onClock, System.Action<ComposedBlockView> got)
         {
             yield return TapPreview(preview);
@@ -117,7 +104,6 @@ namespace TileStories.Tests
 
         private ScrollView PageScroll => _harness.Sheet.FullView.Scroll;
 
-        // The render now, saved under TestEvidence/Card/Story/<folder>; `use` reads it before it is destroyed
         private static IEnumerator Capture(string folder, string name, System.Action<Texture2D> use)
         {
             yield return new WaitForEndOfFrame();
@@ -130,7 +116,6 @@ namespace TileStories.Tests
             finally { Object.Destroy(shot); }
         }
 
-        // The pixels of a panel rect on a render (the region a frame sequence compares)
         private static Color32[] Region(Texture2D shot, VisualElement inPanel, Rect rect)
         {
             var pixels = new List<Color32>();
@@ -141,8 +126,6 @@ namespace TileStories.Tests
             return pixels.ToArray();
         }
 
-        // Every shown label of `root` inside the 390 pt frame and the visible page, and >= 7:1 on the render (its words read in the light). A
-        // carousel's strip clips its items by design (they bleed off the edge): a label is judged inside the strip's viewport only
         private void AssertWordsFitAndRead(VisualElement root, Texture2D shot, string what, List<string> failures, ref int judged)
         {
             Rect frame = _harness.Frame.worldBound;
@@ -162,8 +145,6 @@ namespace TileStories.Tests
             }
         }
 
-        // ---------------- every media element x width x frame x mode ----------------
-
         [Ignore("redesign: every story media width x frame x mode on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator EveryMediaSheet_OnItsPage_EveryWidthAndFrame_FitsAndItsWordsReadSevenToOne_InBothModes(
@@ -177,7 +158,6 @@ namespace TileStories.Tests
             yield return ShowStory(content, mode, false, v => preview = v);
             yield return OpenPage(preview, false, v => page = v);
             Assert.AreEqual(sheetRows.Count, page.Shown.Count, content + ": one page row per option");
-            // - the page's side margin as the page draws it: its own padding IS --ts-el-page-inset (a component token: Components.uss)
             float inset = page.Page.resolvedStyle.paddingLeft;
             Assert.Greater(inset, 0f, "precondition: the page has its text margin");
             Rect pageBox = page.Page.worldBound;
@@ -195,7 +175,6 @@ namespace TileStories.Tests
                 page.Motion.Finish();
                 Assert.IsTrue(component.Root.ClassListContains("ts-el--width-" + (width == BuiltInElements.WidthFullBleed ? "full-bleed" : "inset")), what + ": its width class");
                 Assert.IsTrue(component.Root.ClassListContains("ts-el--frame-" + shape), what + ": its frame class");
-                // - edge to edge = the page's own width; inset = inside the text's margins
                 float expectedWidth = width == BuiltInElements.WidthFullBleed ? pageBox.width : pageBox.width - 2f * inset;
                 Assert.AreEqual(expectedWidth, component.Root.worldBound.width, 1f, what + ": " + width + " is " + expectedWidth + " wide");
 
@@ -233,7 +212,6 @@ namespace TileStories.Tests
             Assert.Greater(judged, 0, content + ": words were judged (not vacuous)");
         }
 
-        // The carousel strip's clipping viewport a label sits in (null: none)
         private static VisualElement StripOf(VisualElement e)
         {
             for (var p = e.parent; p != null; p = p.parent)
@@ -253,10 +231,6 @@ namespace TileStories.Tests
             _ => new List<MediaFrame>(),
         };
 
-        // ---------------- real input ----------------
-
-        // A real tap on a picture opens the shared viewer (its caption and credit); Back returns to the PAGE at the scroll it had; the pair's
-        // second picture opens the viewer over both at the second; on the preview a picture takes no finger (the whole block opens the page)
         [UnityTest]
         public IEnumerator ARealTapOnAPicture_OpensTheViewer_AndBackReturnsToThePageAtItsScroll()
         {
@@ -283,14 +257,12 @@ namespace TileStories.Tests
             StringAssert.Contains("the palace front", caption.text, "its caption under it");
             yield return Capture("Taps", "viewer_light", null);
 
-            // - Back: the page again, at the scroll it was left at
             yield return CardTestInput.Tap(takeover.Back.panel, takeover.Back.worldBound.center);
             yield return CardTestInput.Settle(0.4f);
             Assert.IsTrue(_harness.Sheet.FullView.IsOpen, "Back returned to the story's page, not the card");
             Assert.AreEqual(blockKey, _harness.Sheet.FullView.BlockKey);
             Assert.AreEqual(offset, PageScroll.scrollOffset.y, 1f, "...at the scroll the visitor left it");
 
-            // - the pair: its second picture opens the viewer over both, at the second
             page = (ComposedBlockView)_harness.Sheet.FullView.View;
             page.Motion.Finish();
             var pair = page.Shown.Select(s => s.Component).OfType<PicturePairElement>().Single();
@@ -301,14 +273,11 @@ namespace TileStories.Tests
             yield return CardTestInput.Tap(takeover.Back.panel, takeover.Back.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
             Assert.IsTrue(_harness.Sheet.FullView.IsOpen, "and back to the page");
-            // - a second Back: the card
             yield return CardTestInput.Tap(takeover.Back.panel, takeover.Back.worldBound.center);
             yield return CardTestInput.Settle(0.3f);
             Assert.IsFalse(takeover.IsOpen, "Back from the page: the card");
         }
 
-        // A REAL sideways drag on the carousel moves its strip and rests an item on the text's margin while the page stays; a REAL up / down
-        // drag that starts on it scrolls the page and leaves the strip (R10.5: horizontal = the block, vertical = the page)
         [UnityTest]
         public IEnumerator TheCarousel_ASidewaysDragMovesTheStripAndSnaps_AVerticalOneScrollsThePage()
         {
@@ -324,7 +293,6 @@ namespace TileStories.Tests
             Assert.IsTrue(PageScroll.contentViewport.worldBound.Contains(on), "precondition: the strip is in view");
             float page0 = PageScroll.scrollOffset.y;
 
-            // - sideways: past one item and a bit, released -> an item's start on the margin
             yield return CardTestInput.TouchDrag(strip.Viewport.panel, on, new Vector2(-200f, 6f), 14);
             yield return CardTestInput.Settle(0.5f);
             float inset = strip.Row.resolvedStyle.paddingLeft;
@@ -336,7 +304,6 @@ namespace TileStories.Tests
             Assert.AreEqual(page0, PageScroll.scrollOffset.y, 1f, "the page did not scroll");
             yield return Capture("Taps", "carousel_swiped_light", null);
 
-            // - vertical, starting on the strip: the page scrolls, the strip stays
             float strip0 = strip.Offset;
             Assert.Greater(PageScroll.verticalScroller.highValue, page0 + 100f, "precondition: the page can scroll on");
             yield return CardTestInput.TouchDrag(strip.Viewport.panel, strip.Viewport.worldBound.center, new Vector2(4f, -160f), 14);
@@ -345,8 +312,6 @@ namespace TileStories.Tests
             Assert.AreEqual(strip0, strip.Offset, 0.5f, "...and leaves the strip where it was");
         }
 
-        // The video, Play In Place: a real tap on its poster plays it where it was through the card's ONE video owner (the gallery's), the
-        // teaser giving way to the shared player; closing the page pauses it
         [UnityTest]
         public IEnumerator ARealTapOnTheVideoPoster_PlaysItInPlace_ThroughTheCardsOneVideoOwner()
         {
@@ -374,8 +339,6 @@ namespace TileStories.Tests
             Assert.AreEqual(CardVideoState.Paused, owner.State, "leaving the page paused the video it played in place");
         }
 
-        // The video, Open The Player: a real tap on the poster opens the card's full-screen player (the existing takeover) over the owner's
-        // playback; Back returns to the PAGE and the video pauses
         [UnityTest]
         public IEnumerator ARealTapOnTheVideoPoster_OpensThePlayer_AndBackReturnsToThePage([Values("light", "dark")] string mode)
         {
@@ -403,10 +366,6 @@ namespace TileStories.Tests
             Assert.IsTrue(owner.IsCurrent(track) && owner.State == CardVideoState.Paused, "...and the story's video paused");
         }
 
-        // ---------------- motion: frame sequences on the test's clock ----------------
-
-        // A reveal: the page opens on the test's clock -- its first rows fade in and rise one by one (Stagger apart), each at rest from its
-        // duration; a row below the fold waits hidden until a scroll brings it past the enter line. Frames every 0.1 s over 1 s
         [UnityTest]
         public IEnumerator AReveal_RowsFadeInAndRiseOneByOne_AsAFrameSequence_AndReduceMotionIsIdenticalFrames([Values(false, true)] bool reduce)
         {
@@ -414,7 +373,7 @@ namespace TileStories.Tests
             ComposedBlockView preview = null, page = null;
             yield return ShowStory(content, CardOptions.ModeLight, reduce, v => preview = v);
             yield return OpenPage(preview, true, v => page = v);
-            Assert.AreEqual(reduce, page.Motion.ReduceMotion);
+            Assert.AreEqual(reduce, page.Motion.Count == 0, "the visitor's Reduce Motion binds no row to move (" + page.Motion.Count + " bound)");
             var rows = page.Shown.Select(s => s.Component.Root).ToList();
             Rect visible = PageScroll.contentViewport.worldBound;
             var first = rows.Where(r => r.worldBound.yMin < visible.yMin + visible.height * ElementMotionRule.EnterLine).Take(3).ToList();
@@ -438,7 +397,6 @@ namespace TileStories.Tests
                 for (int f = 1; f < shots.Count; f++) CollectionAssert.AreEqual(shots[0], shots[f], "Reduce Motion: frame " + f + " identical to the first");
                 yield break;
             }
-            // - one by one: at every frame a row is never ahead of the row before it, and at 0.1 s the first is further than the third
             for (int f = 0; f < opacities.Count; f++)
                 for (int r = 1; r < 3; r++)
                     Assert.LessOrEqual(opacities[f][r], opacities[f][r - 1] + 1e-4f, "frame " + f + ": row " + r + " never ahead of row " + (r - 1));
@@ -452,7 +410,6 @@ namespace TileStories.Tests
                         string.Join(" | ", opacities.Select(o => string.Join(",", o.Select(v => v.ToString("0.000"))))) + ")");
             Assert.AreEqual(0f, first[0].resolvedStyle.translate.y, 0.01f, "at rest: in its place");
 
-            // - the row below the fold: scrolled to the view's centre (past the enter line) at t, it reveals from t
             PageScroll.scrollOffset = new Vector2(0f, below.layout.y - PageScroll.contentViewport.layout.height * 0.5f);
             yield return null;
             var box = below.parent.ChangeCoordinatesTo(PageScroll.contentViewport, below.layout);
@@ -465,16 +422,12 @@ namespace TileStories.Tests
             page.Motion.Tick();
             yield return null;
             Assert.That(below.resolvedStyle.opacity, Is.InRange(0.5f, 0.99f), "halfway: past half-faded (decelerating)");
-            // - rows that enter in the same tick follow one by one, Stagger apart: how many enter with `below` (the row before it may enter in the
-            //   same scroll) depends on the view's height, so "at rest" is the whole reveal PLUS the longest stagger, never a hand-counted 1
             _time = 5f + ElementMotionRule.RevealDuration + ElementMotionRule.StaggerDelay(ElementMotionRule.MaxStaggerSteps);
             page.Motion.Tick();
             yield return null;
             Assert.AreEqual(1f, below.resolvedStyle.opacity, 1e-3f, "at rest");
         }
 
-        // A parallax scroll: the picture lags the page inside its clipped frame by its distance to the view's centre (never showing an edge) as
-        // the page scrolls 30 pt a frame; Reduce Motion: the picture still in its frame at every scroll
         [UnityTest]
         public IEnumerator AParallaxScroll_MovesThePictureInsideItsFrame_AsAFrameSequence_AndReduceMotionKeepsItStill([Values(false, true)] bool reduce)
         {
@@ -484,7 +437,6 @@ namespace TileStories.Tests
             yield return OpenPage(preview, true, v => page = v);
             var picture = page.Shown.Select(s => s.Component).OfType<PictureElement>().Single();
             Assert.AreEqual(!reduce, picture.ClassListContains(ElementMotion.MovesPictureClass), "the moving picture overhangs its frame (not under Reduce Motion)");
-            // - start with the picture low in the view, then scroll it up through the centre
             var viewport = PageScroll.contentViewport;
             float start = Mathf.Max(0f, picture.layout.y - viewport.layout.height * 0.8f);
             PageScroll.scrollOffset = new Vector2(0f, start);
@@ -505,7 +457,6 @@ namespace TileStories.Tests
                 {
                     Assert.LessOrEqual(drawn.yMin, frame.yMin + 0.5f, "frame " + f + ": never an empty edge at the top");
                     Assert.GreaterOrEqual(drawn.yMax, frame.yMax - 0.5f, "frame " + f + ": nor at the bottom");
-                    // - the expected offset from the rule, on the picture's box measured in the view
                     var box = picture.parent.ChangeCoordinatesTo(viewport, picture.layout);
                     float room = (picture.Frame.Picture.layout.height - picture.Frame.Root.layout.height) * 0.5f;
                     float expected = ElementMotionRule.ParallaxOffset(box.center.y, viewport.layout.height * 0.5f, ElementOptions.StrengthSubtle, room);
@@ -519,13 +470,10 @@ namespace TileStories.Tests
                 foreach (float o in offsets) Assert.AreEqual(0f, o, 0.5f, "Reduce Motion: the picture still, centred in its frame");
                 yield break;
             }
-            // - parallax: as the page goes up, the picture LAGS -- it moves down inside its frame (the prototype's sign)
             Assert.Greater(offsets[10] - offsets[0], 10f, "the picture lagged the page inside its frame (" + offsets[0] + " -> " + offsets[10] + ")");
             for (int f = 1; f < offsets.Count; f++) Assert.GreaterOrEqual(offsets[f], offsets[f - 1] - 0.5f, "frame " + f + ": one direction");
         }
 
-        // A slow zoom: the picture nearest the view's centre pushes in slowly (one mover): the strong pan lower down holds still until it is
-        // the nearer one; frames every 0.1 s over 1 s; Reduce Motion: identical frames
         [UnityTest]
         public IEnumerator ASlowZoom_PushesInSlowly_OneMoverAtATime_AsAFrameSequence_AndReduceMotionIsIdenticalFrames([Values(false, true)] bool reduce)
         {
@@ -537,7 +485,6 @@ namespace TileStories.Tests
             Assert.AreEqual(2, pictures.Count, "precondition: the zoom and the pan");
             var zoom = pictures[0];
             var pan = pictures[1];
-            // - the zoom at the view's centre
             var viewport = PageScroll.contentViewport;
             PageScroll.scrollOffset = new Vector2(0f, Mathf.Max(0f, zoom.layout.center.y - viewport.layout.height * 0.5f));
             yield return null;
@@ -565,7 +512,6 @@ namespace TileStories.Tests
             for (int f = 1; f < scales.Count; f++) Assert.Greater(scales[f], scales[f - 1], "frame " + f + ": pushing in");
             Assert.Less(scales[10] - 1f, ElementMotionRule.ZoomMax - 1f, "slow: one second is a fraction of the push-in");
 
-            // - the pan to the centre: it becomes the mover, the zoom holds
             PageScroll.scrollOffset = new Vector2(0f, Mathf.Max(0f, pan.layout.center.y - viewport.layout.height * 0.5f));
             yield return null;
             float held = zoom.Frame.Picture.resolvedStyle.scale.value.x;
@@ -582,7 +528,6 @@ namespace TileStories.Tests
             Assert.AreNotEqual(pan0, pan.Frame.Picture.resolvedStyle.translate.x, "the pan travels");
         }
 
-        // The block's entry on the card: the preview rises and fades in on the test's clock as it enters the stack's view; Reduce Motion: there
         [UnityTest]
         public IEnumerator TheStorysPreview_RisesOntoTheCard_OnItsEntry([Values(false, true)] bool reduce)
         {

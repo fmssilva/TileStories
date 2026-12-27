@@ -1,17 +1,13 @@
+// The carousel element: a swiped strip of captioned pictures.
+// A NavStrip, not a horizontal ScrollView: sideways moves the strip, up or down scrolls the page.
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The carousel element (_3.3 R14.2, the P4.4b review's App Store style): a strip of pictures the reader swipes through, each in a frame of
-    // the strip's one proportion (ElementMediaRule.CarouselAspect) with its caption and credit under it. Full bleed (its default) the strip runs
-    // edge to edge while its first item lines up with the text's margin, so items bleed off the edges as it moves; a released swipe rests an
-    // item on that margin (NavStrip.SnapsToItems). The strip is a NavStrip, not a horizontal ScrollView: its SwipeGrab takes a finger only once
-    // it moves clearly sideways (R10.5: horizontal = the block, vertical = the card), so a drag up or down still scrolls the page or the card.
-    // A swipe is its only gesture (R17.4: fixed). Items are made once and reused; any panel (R15.2).
     public sealed class CarouselElement : VisualElement, IElementComponent
     {
-        // One item of the strip: its figure, frame and words
         public sealed class Item
         {
             public VisualElement Figure;
@@ -19,14 +15,11 @@ namespace TileStories.Card
             public MediaCaption Words;
         }
 
-        // The row glides onto its item after a release (not under Reduce Motion: it rests there at once)
         public const string GlidesClass = "ts-el-carousel__row--glides";
-        // The last item keeps no gap after it (USS has no sibling selector)
         private const string LastClass = "ts-el-carousel__item--last";
 
         public VisualElement Root => this;
         public NavStrip Strip { get; }
-        // The items shown now, in order
         public IReadOnlyList<Item> Items => _shown;
 
         private readonly List<Item> _pool = new();
@@ -44,7 +37,7 @@ namespace TileStories.Card
         {
             Unbind();
             ElementStyle.Apply(this, row, context);
-            Strip.Row.EnableInClassList(GlidesClass, !(context.Block?.ReduceMotion ?? false));
+            Strip.Row.EnableInClassList(GlidesClass, UiMotion.Plays(this, MotionRule.ScrollTo));
             bool arch = ElementStyle.IsArch(row, context);
             foreach (var media in row.Media)
             {

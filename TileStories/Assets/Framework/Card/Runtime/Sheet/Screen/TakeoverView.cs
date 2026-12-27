@@ -150,8 +150,6 @@ namespace TileStories.Card
 
         public void WhenPageLeaves(Action release) => View.WhenPageLeaves(release);
 
-        public void GoBack() => View.GoBack();
-
         public void Close() => View.Close();
 
         private string ShownAddress() => PageIndex >= 0 && PageIndex < PageCount ? _addressOfPage?.Invoke(PageIndex) ?? "" : "";

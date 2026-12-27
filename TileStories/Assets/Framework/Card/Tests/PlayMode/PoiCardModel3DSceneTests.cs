@@ -1,3 +1,5 @@
+// model_3d turntable and Display Takeover on the real LivingRoomScene.
+// Closing the card releases every preview slot; the room scan fixture covers Fit = Visible.
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
@@ -12,12 +14,6 @@ using TileStories.Media;
 
 namespace TileStories.Tests
 {
-    // Phase B of model_3d, turntable (_3.1 step 10A.2b.3) and Display Takeover (10A.3.1): the REAL LivingRoomScene, its
-    // shipped config and the real CardPreviewStage behind PoiCardHost. The Lamp holds two turntable blocks: block_58,
-    // the Framework's own `default:azulejo_arch`, is Display Takeover (a teaser on the card, full screen through a
-    // second slot); block_59, the LivingRoom-only `146267-LivingRoom2-tex.glb` test fixture (a real room scan, never
-    // a Framework default), stays Display Inline with Fit Visible (a real one-finger drag rotates it right on the card). Closing the
-    // card releases every slot (PreviewService.ReleaseAll through PoiCardHost.Close).
     [Category("Card")]
     public class PoiCardModel3DSceneTests : SearchSceneFixture
     {
@@ -57,7 +53,6 @@ namespace TileStories.Tests
             Sheet.Stack.Scroll.ScrollTo(Sheet.Stack.SlotOf(roomScan));
             yield return CardTestInput.Settle(0.2f);
             Assert.AreEqual(CardOptions.DisplayInline, roomScan.Display);
-            // - the hollow scan is the fixture of Fit = Visible (_3.1 step 14); the arch keeps the default, so both choices run here
             Assert.AreEqual(ModelFitMode.Visible, roomScan.Fit, "block_59's authored Fit reached the real card");
             Assert.AreEqual(ModelFitMode.YawSafe, teaser.Fit, "block_58 sets no Fit: the default Yaw Safe");
             Assert.IsTrue(roomScan.ShowsModel, "the real CardPreviewStage rendered this block's model");
@@ -115,9 +110,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
         }
 
-        // 10A.3.2, Phase B: Lamp - Religious's header is model_turntable on `default:azulejo_arch` (the Framework's own
-        // default-key Fallback picture `default:azulejo_detail`): at peek only the title shows, at half and full the
-        // hero shows the model, auto-spin turns it and a real drag rotates it.
         [Category("CardSmoke")]
         [UnityTest]
         public IEnumerator LampReligious_HeaderShowsTheModel_AtHalfAndFull_OnlyTheTitleAtPeek_ARealDragRotatesIt()
@@ -128,7 +120,6 @@ namespace TileStories.Tests
             Assert.IsTrue(header.HasHero, "the real config's model_turntable header has a hero");
             var model = header.ModelView;
             Assert.AreEqual(SheetStopRule.Stop.Peek, Sheet.Stop);
-            // - the app's card flow: the Mini holds the Peek stop and the card draws nothing there (WP-110); the card's own peek shows the title part
             if (Card.PeekIsTheMini) Assert.AreEqual(DisplayStyle.None, Sheet.Root.resolvedStyle.display, "at Peek the Mini holds the stop: no card drawn");
             else Assert.IsTrue(header.PeekPart.worldBound.height > 0f, "the title part is what the peek stop shows");
 
@@ -144,8 +135,6 @@ namespace TileStories.Tests
             yield return Capture("Religious_Header_Model_Half");
 
             float before = model.State.Yaw;
-            // - _3.3 S4a: the hero is the whole sheet at Full, so Half shows only its top -- the finger goes down in the middle of the stage's
-            //   part a finger reaches, not at the stage's centre (below the screen)
             var reach = CardTestInput.ReachableStack(Sheet);
             var frame = model.Frame.worldBound;
             float top = Mathf.Max(frame.yMin, reach.yMin), bottom = Mathf.Min(frame.yMax, reach.yMax);
@@ -157,7 +146,6 @@ namespace TileStories.Tests
             Sheet.SetStop(SheetStopRule.Stop.Full);
             yield return CardTestInput.Settle(0.4f);
             Assert.IsTrue(model.ShowsModel);
-            // - 10A.3-fix.2: dragged to another angle, the header's arch used to touch the frame's bottom edge at Full
             PreviewPixels.AssertDrawnInsideWithMargin(model.Texture, "the header's model after a real drag, at full");
             yield return Capture("Religious_Header_Model_Full");
 
@@ -165,9 +153,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
         }
 
-        // 10A.3-fix.1, Phase B: the header's auto-spin clock (TurntableState.IdleSeconds grows only while a tick really runs)
-        // stands still while the card rests at peek -- the header's hero sits under the sheet there, hidden -- and runs
-        // at half. The same model, the same frames: the half stop is the positive control that the clock CAN run.
         [UnityTest]
         public IEnumerator LampReligious_HeaderModelAutoSpin_TicksOnlyWhileTheCardIsAbovePeek()
         {
@@ -197,15 +182,18 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
         }
 
-        // _3.3 R1: Reduce Motion stops the header's turntable. With it on, Lamp - Religious's header model stands still for the whole auto-spin
-        // pause and 2 s past it (no tick asked: its idle clock does not move either); with it off, the same wait sees it turn -- the positive
-        // control that the clock and the spin CAN run here. Pushed through the live seam, the card opened after it
+        [UnityTearDown]
+        public IEnumerator RestoreVisitorMotion()
+        {
+            VisitorMotion.Restore();
+            yield return null;
+        }
+
         [UnityTest]
         public IEnumerator LampReligious_HeaderTurntable_StandsStillUnderReduceMotion_AndTurnsWithout([Values(true, false)] bool reduceMotion)
         {
-            var copy = ConfigCopy();
-            copy.card_settings.container.reduce_motion = reduceMotion;
-            CardHost.Of(Session).ApplyCardSettings(copy);
+            if (reduceMotion) VisitorMotion.Reduced();
+            else VisitorMotion.Full();
             yield return CardTestInput.Settle(0.3f);
             SelectionEventBus.Select("lamp_religious");
             yield return CardTestInput.Settle();
@@ -218,7 +206,6 @@ namespace TileStories.Tests
             float yaw = model.State.Yaw, idle = model.State.IdleSeconds;
             float wait = TurntableRule.AutoSpinResumeAfter + 2f;
             float start = Time.unscaledTime;
-            // - waits end on a condition (the model turned), never past the pause + 2 s
             while (Time.unscaledTime - start < wait && Mathf.Approximately(yaw, model.State.Yaw)) yield return null;
             if (reduceMotion)
             {
@@ -232,9 +219,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
         }
 
-        // The same law for a model block IN the stack (the Lamp's inline room scan, Auto Spin on): it ticks at half with the block
-        // in view, stops when the card is lowered to peek (the block is then only a stage under the sheet), and stops when it is
-        // scrolled out of the viewport at half.
         [UnityTest]
         public IEnumerator TheLamp_InlineRoomScanAutoSpin_TicksOnlyWhileInViewAndAbovePeek()
         {
@@ -276,11 +260,6 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle();
         }
 
-        // Opens and closes the Lamp once first: CardPreviewStage builds its shared rig (camera + key + fill light +
-        // rig root, 4 GameObjects) lazily on first use and correctly keeps it for reuse across every later slot --
-        // the same "one owner beside the card, never released" shape as CardAudioPlayer/CardVideoPlayer. The baseline
-        // for a leak check is taken AFTER that one-time cost, so it measures only the per-handle objects Release()
-        // actually owns (the model root + the instantiated model, per slot).
         private IEnumerator OpenAndCloseOnceToBuildTheRig()
         {
             yield return OpenFull("lamp");

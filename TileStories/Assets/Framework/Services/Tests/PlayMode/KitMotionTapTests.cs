@@ -1,4 +1,4 @@
-﻿// Kit scroll-to by the gate, Place, glide time; sheet swipe zone; TsTap taps.
+﻿// Kit scroll-to, Place, glide time, paged glide, swipe zone, taps.
 using System.Collections;
 using NUnit.Framework;
 using UnityEditor;
@@ -119,6 +119,48 @@ namespace TileStories.Tests
             Assert.IsTrue(done, "it arrives");
             Assert.AreEqual(seconds, Time.realtimeSinceStartup - started, 0.2f, "over the client's seconds, not the token's");
             Assert.AreEqual(1640f, scroll.scrollOffset.y, 0.5f);
+        }
+
+        [UnityTest]
+        public IEnumerator GlidePage_GlidesTheValueOverTheDuration_AFingerStopsIt_ReducedLandsAtOnce()
+        {
+            var scroll = TallScroll();
+            yield return Frames(3);
+            float seconds = (float)EnterExitPresetRule.Seconds(UiMotion.TokenReader(scroll)(TsScroll.PageToken));
+            Assert.Greater(seconds, 0f, "precondition: the page turn's --ts-duration");
+            var seen = new System.Collections.Generic.List<float>();
+            bool done = false;
+            float started = Time.realtimeSinceStartup;
+            Assert.IsNotNull(TsScroll.GlidePage(scroll, 0f, -300f, seen.Add, () => done = true), "a turn under way");
+            float until = started + seconds * 4f + 1f;
+            while (!done && Time.realtimeSinceStartup < until) yield return null;
+            Assert.IsTrue(done, "it lands");
+            Assert.AreEqual(-300f, seen[seen.Count - 1], 0.5f, "on the value asked");
+            Assert.IsTrue(seen.Exists(v => v < -1f && v > -299f), "through the values between: a glide, not a jump");
+            for (int i = 1; i < seen.Count; i++) Assert.LessOrEqual(seen[i], seen[i - 1] + 0.01f, "one way only");
+            Assert.AreEqual(seconds, Time.realtimeSinceStartup - started, 0.25f, "over --ts-duration");
+            Assert.AreEqual(StyleKeyword.Null, scroll.style.translate.keyword, "the scroll's own translate is never written: the client draws");
+
+            done = false;
+            seen.Clear();
+            Assert.IsNotNull(TsScroll.GlidePage(scroll, 0f, 300f, seen.Add, () => done = true));
+            using (var down = PointerDownEvent.GetPooled())
+            {
+                down.target = scroll.contentViewport;
+                scroll.contentViewport.SendEvent(down);
+            }
+            int stoppedAt = seen.Count;
+            float past = Time.realtimeSinceStartup + seconds * 2f;
+            while (Time.realtimeSinceStartup < past) yield return null;
+            Assert.IsFalse(done, "a finger stopped it: no landing");
+            Assert.AreEqual(stoppedAt, seen.Count, "and it draws no more");
+
+            scroll.EnableInClassList(UiMotion.ReducedClass, true);
+            done = false;
+            seen.Clear();
+            Assert.IsNull(TsScroll.GlidePage(scroll, 0f, -300f, seen.Add, () => done = true), "Reduced: a transition is no glide");
+            Assert.IsTrue(done, "landed at once");
+            CollectionAssert.AreEqual(new[] { -300f }, seen, "one value: the landing");
         }
 
         [UnityTest]

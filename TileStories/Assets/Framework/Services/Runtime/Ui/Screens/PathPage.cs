@@ -99,6 +99,7 @@ namespace TileStories.Services
         public Action<PageState> Restore { get; set; }
         public Action Lost { get; set; }
         public Func<bool> BackInside { get; set; }
+        public Func<bool> BackLast { get; set; }
         public Func<bool> ToScreen { get; set; }
         public Action Hide { get; set; }
         public bool Motion { get; set; } = true;
@@ -187,6 +188,20 @@ namespace TileStories.Services
             var router = Live;
             var rows = router?.List();
             if (rows != null && rows.Count >= 2) router.ReturnTo(rows[1].Address);
+        }
+
+        public static bool BackLastHere()
+        {
+            foreach (var page in _live.ToArray())
+                if (page.IsHere && page.BackLast?.Invoke() == true) return true;
+            return false;
+        }
+
+        public static bool BackLastShown()
+        {
+            foreach (var page in _attached.ToArray())
+                if (page.Shown && page.BackLast?.Invoke() == true) return true;
+            return false;
         }
 
         public static bool BackInsideHere()

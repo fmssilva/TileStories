@@ -1,3 +1,5 @@
+// The card's video on the real LivingRoomScene, with real taps.
+// Only the video and audio devices are stand-ins, so the 200 s clip costs no waiting.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,15 +17,9 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of the video (_3.1 step 9B): the REAL LivingRoomScene, its shipped config and the fixture's real castle clip loaded through the
-    // card's own media source. The Lamp holds an inline video (captions) and a chapters video in the takeover display; Lamp - Military's header
-    // is the video loop. Every action is a real tap on the panel. Only the video DEVICE is a stand-in (a ManualVideoOutput that decodes nothing)
-    // and the audio device a silent one, so the 200 s clip never costs 200 s of waiting; PoiCardRealVideoTests puts the real VideoPlayer under
-    // the same card.
     [Category("Card")]
     public class PoiCardVideoSceneTests : SearchSceneFixture
     {
-        // A fresh wall before every test: every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back
         protected override string ReloadsEachTest => "every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back";
 
         private const string ClipPath = "video/lisbon_square_castle_55s.mp4";
@@ -55,6 +51,7 @@ namespace TileStories.Tests
         {
             _video.CardClosed();
             _videoOut.Release();
+            VisitorMotion.Restore();
             yield break;
         }
 
@@ -63,7 +60,6 @@ namespace TileStories.Tests
         private VideoBlockView Teaser => Videos.Single(v => v.Display == CardOptions.DisplayTakeover);
         private AudioGuideBlockView Guide => Sheet.Stack.BoundViews.OfType<AudioGuideBlockView>().Single();
 
-        // A real tap on the card's audio guide: the card at Full, at rest, the player scrolled into a finger's reach (DC-02: no hero Listen)
         private IEnumerator TapGuide()
         {
             Sheet.SetStop(SheetStopRule.Stop.Full);
@@ -73,7 +69,6 @@ namespace TileStories.Tests
         }
         private HeaderBlockView Header => (HeaderBlockView)Sheet.Stack.BoundViews[0];
 
-        // Video (and audio) time pass in steps the test chooses: the devices move, the owners take their step
         private void Advance(float seconds)
         {
             _now += seconds;
@@ -116,8 +111,6 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, inline.Panel.ChapterRow.resolvedStyle.display, "the inline look: no chapter buttons");
             Assert.AreEqual(CardVideoState.Idle, _video.State, "opening a card plays nothing by itself");
 
-            // - each tap first scrolls its own button into view and checks it is there (a tap outside the view once left the captions
-            //   off and read as a caption-timing failure, 2026-09-29): the timing itself is the stand-in device's, exact to the second
             yield return CardTestInput.TapInReach(Sheet, inline.Panel.PlayOverlay);
             Assert.AreEqual(CardVideoState.Playing, _video.State, "a real tap started it");
             Assert.AreEqual("lisbon_square_castle_55s", _videoOut.Clip.name, "the real clip, through the card's media source");
@@ -127,7 +120,6 @@ namespace TileStories.Tests
             Advance(1f);
             yield return null;
             Assert.IsTrue(inline.Panel.ShowsFrames, "the first frame arrived");
-            // - the class was set during the tick: one more panel update resolves its style
             yield return null;
             Assert.AreEqual(DisplayStyle.None, inline.Panel.Poster.Root.resolvedStyle.display, "the poster stepped back");
 
@@ -138,7 +130,6 @@ namespace TileStories.Tests
             Assert.AreEqual("Walking across the Praça do Comércio, under the yellow arcades, towards the statue of Joseph I.", inline.Panel.CaptionLine.text,
                 "at 0:12 the first cue (0 s to 20.5 s, the square), its accents intact");
             Assert.AreEqual("0:12 / 0:54", inline.Panel.TimeText.text);
-            // - the caption line sits under the bar: bring it on screen for the capture
             Sheet.Stack.Scroll.ScrollTo(inline.Panel.CaptionLine);
             yield return CardTestInput.Settle(0.2f);
             Assert.IsTrue(CardTestInput.IsShown(inline.Panel.CaptionLine, Sheet.Root), "the caption line is on screen");
@@ -167,9 +158,6 @@ namespace TileStories.Tests
             Assert.AreEqual("play", Inline.Panel.PlayGlyph.Key);
         }
 
-        // _3.1 [9B follow-up], step 15.1: the visitor starts the Lamp's narration while another point's still plays (the wall's Audio Overlap
-        // is Switch: the other one fades out for half a second), then taps the video inside that half-second. The narration used to start when
-        // the fade ended, under the video; now the pause the video asked for is kept
         [UnityTest]
         public IEnumerator AVideoTappedWhileAnotherPointsNarrationFadesIntoTheLamps_LeavesTheLampsNarrationPaused_AndTheVideoPlays()
         {
@@ -210,8 +198,6 @@ namespace TileStories.Tests
             Assert.AreEqual(DisplayStyle.None, teaser.Panel.Root.resolvedStyle.display, "the takeover display: no player on the card");
             Assert.AreEqual("0:54", teaser.TeaserLength.text);
             Assert.AreEqual("castle_photo_1", teaser.TeaserPoster.Texture.name);
-            // - to the teaser's own button, where a finger reaches it (not under the floating bar): the tap below lands there with no
-            //   further scroll, so this is the offset Back must give back
             yield return CardTestInput.IntoReach(Sheet, teaser.TeaserButton);
             float offset = Sheet.Stack.Scroll.scrollOffset.y;
             Assert.Greater(offset, 500f, "precondition: the card is scrolled far down");
@@ -251,7 +237,6 @@ namespace TileStories.Tests
             Assert.AreEqual("Capítulo a capítulo", Sheet.Stack.HeadingOf(Teaser).Words);
             Assert.AreEqual("Ecrã inteiro", Inline.Panel.FullScreenButton.tooltip);
             Assert.AreEqual("Legendas", Inline.Panel.CaptionsButton.Words);
-            // - _3.3 P1b: Per Language media -- the Portuguese card reads the clip's Portuguese captions, not the English file
             Assert.AreEqual(3, Inline.Panel.Cues.Count, "the Portuguese captions file loaded and parsed");
             StringAssert.StartsWith("A atravessar a Praça do Comércio", Inline.Panel.Cues[0].Text, "its first cue is Portuguese");
             Assert.AreEqual("Reproduzir", Inline.Panel.PlayButton.tooltip);
@@ -289,10 +274,10 @@ namespace TileStories.Tests
             Assert.IsTrue(_video.PlayingLoop, "still playing past the clip's end: it loops");
             yield return Capture("Military_Header_Loop_Playing");
 
-            Live.container.reduce_motion = true;
+            VisitorMotion.Reduced();
             yield return Select("lamp");
             yield return OpenFull("lamp_military");
-            Assert.AreEqual(CardVideoState.Idle, _video.State, "Reduce Motion: no loop is asked for");
+            Assert.AreEqual(CardVideoState.Idle, _video.State, "the visitor's Reduce Motion: no loop is asked for");
             Assert.IsFalse(Header.LoopShowsFrames);
             Assert.AreEqual("castle_photo_1", Header.Picture.Texture.name, "the poster only");
             Sheet.Stack.Scroll.scrollOffset = Vector2.zero;

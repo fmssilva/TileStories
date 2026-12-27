@@ -1,3 +1,5 @@
+// The Page Chrome on a real sheet with the shipped cards.
+// TearDown closes every sheet, so a gyro panorama gives the device sensor back (static count).
 using System;
 using System.IO;
 using System.Linq;
@@ -12,18 +14,11 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The Page Chrome (_3.3 S2c) on a REAL sheet with the shipped wall's real cards, no panel (Phase B taps and looks for real):
-    //   - the head (AP1b): ✕ and ‹ draw no word, their tooltips their names (‹ «Back one page»; ✕ off the path the card's Close); the
-    //     page's name as its title, left out for a page with a big title of its own (the story)
-    //   - the foot: Previous / Next naming the neighbouring pages in the card's words, one card at either end, none for a page alone
-    //   - the wall's switch hides the foot, and a block's own override replaces it for that block's page only; the head is always whole
     [Category("Card")]
     public class PageChromeSheetTests
     {
         private static WallConfigData Shipped() => TestWall.Load();
 
-        // Every sheet a test opened: closed in TearDown, so a page turned onto a gyro panorama gives the device's sensor back (its count is
-        // static and the Panorama tests that run after read it)
         private readonly System.Collections.Generic.List<PoiCardSheetView> _sheets = new();
 
         private PoiCardSheetView Sheet()
@@ -67,7 +62,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(AppWords.Get("path_back"), back.tooltip, "‹: one page back");
             Assert.AreNotEqual("path_back", back.tooltip, "the word exists");
             Assert.AreEqual(context.Strings.Get(CardStrings.Keys.Close), close.tooltip, "✕ off the path: the card's Close");
-            // - AT-144: the Top bar's buttons stand in its row (TsTopBar.Bar): the lead ✕ first, ‹ after the title
             var row = sheet.Takeover.Bar.Bar;
             Assert.AreEqual(0, row.IndexOf(close), "✕ in the lead slot");
             Assert.Less(row.IndexOf(close), row.IndexOf(sheet.Takeover.Bar.BackChevron), "✕ at the left, ‹ at the right");
@@ -110,7 +104,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void APageAlone_HasNoFoot_ABackThatClosesLeavesNoFootBehind()
         {
-            // - a family of one: the wall's bar keeps Listen apart (Media holds the guide by default, DC-16)
             var wall = ReferenceCard.WithListenApart(Shipped());
             var sheet = Sheet();
             ShowCard(sheet, wall, "lamp");
@@ -120,7 +113,7 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(FootIsOnThePage(sheet), "nothing to turn to: no foot");
             sheet.OpenFullView("block_58");
             Assert.IsTrue(FootIsOnThePage(sheet));
-            Assert.IsTrue(sheet.Back());
+            Assert.IsTrue(sheet.Sheet.Back(true));
             Assert.IsFalse(FootIsOnThePage(sheet), "closed: the foot left the page");
         }
 
@@ -143,8 +136,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(sheet.FullView.Scroll.contentContainer.childCount, 1, "just the page");
         }
 
-        // The S2c review: a page that shows a big title of its own (the story) is not named again in the head (its path is the context); a
-        // neighbour without one (a rich text) shows its name as the head's title, on the same open view
         [Test]
         public void TheStorysPage_IsNotNamedAgain_ANeighbourWithoutATitleIsNamed()
         {
@@ -194,13 +185,11 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(storyKey, sheet.FullView.BlockKey, "precondition: the story's page is open");
             Assert.IsFalse(FootIsOnThePage(sheet), "the story's override hides its Previous / Next row");
 
-            // - turn to a neighbour that has no override: the wall's choice (both on) is back, on the same open view
             int at = siblings.IndexOf(storyKey);
             sheet.Takeover.ShowPage(at == 0 ? 1 : at - 1);
             Assert.AreNotEqual(storyKey, sheet.FullView.BlockKey);
             Assert.IsTrue(FootIsOnThePage(sheet), "another block follows the wall: the foot is back");
 
-            // - Override off: the story follows the wall again, its values kept in the row
             row.fields.Find(f => f.key == BlockSurfaces.OverrideKey).flag = false;
             sheet.Hide();
             ShowCard(sheet, wall, PaintingStory.PaintingId);

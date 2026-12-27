@@ -54,6 +54,7 @@ namespace TileStories.Tests
         public IEnumerator TearDown()
         {
             ThemeController.SetMode(CardOptions.ModeLight);
+            VisitorMotion.Restore();
             var scene = SceneManager.GetSceneByPath(ScenePath);
             SceneManager.SetActiveScene(SceneManager.CreateScene("AfterCardStoryGalleryTest"));
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
@@ -416,12 +417,12 @@ namespace TileStories.Tests
         public IEnumerator UnderReduceMotion_AShiningOpenRow_IsPlain()
         {
             var entry = EntryOf(CardGalleryDefinitions.StoryEmphasisPrefix + ElementOptions.EmphasisShine);
-            CardGalleryChecks.ShowEntry(_harness, new CardGalleryDefinitions.Entry(entry.Kind, entry.Variant, entry.Content, entry.Block, entry.Setup,
-                wall => wall.card_settings.container.reduce_motion = true));
+            VisitorMotion.Reduced();
+            CardGalleryChecks.ShowEntry(_harness, new CardGalleryDefinitions.Entry(entry.Kind, entry.Variant, entry.Content, entry.Block, entry.Setup));
             IBlockView view = null;
             yield return CardGalleryChecks.SettledBlock(_harness, entry.Name, v => view = v);
             var row = ((ComposedBlockView)view).OpenRow;
-            Assert.AreEqual(ElementOptions.EmphasisPlain, row.Emphasis, "Reduce Motion: plain");
+            Assert.AreEqual(ElementOptions.EmphasisPlain, row.Emphasis, "the visitor's Reduce Motion: plain");
             float time = 0f;
             row.Clock = () => time;
             var tints = new HashSet<Color32>();

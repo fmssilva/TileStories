@@ -326,8 +326,8 @@ namespace TileStories.Editor.Tests
                     edits.Add((f.Name, s => (s.dock ??= new CardDockSettings()).height_cm.Add(new CardDockHeight { family = BuiltInFamilies.About, cm = 7.5f })));
                 else Assert.Fail("no edit for card_settings field " + f.Name);
             }
-            Assert.AreEqual(10 + 1 + 10 + 20 + 3, edits.Count,
-                "every card_settings field (walked by reflection) has an edit: 10 wall-level (sections, on_the_wall and dock among them; the languages are the wall's own) + 1 components + 10 container (no top_band: the head is the kit bar, U-CL-CARD-2) + 20 navigation (bar the 20th) + 3 demo card");
+            Assert.AreEqual(10 + 1 + 9 + 20 + 3, edits.Count,
+                "every card_settings field (walked by reflection) has an edit: 10 wall-level (sections, on_the_wall and dock among them; the languages are the wall's own) + 1 components + 9 container (no reduce_motion: the app's motion level, U-CL-CARD-MOTION) (no top_band: the head is the kit bar, U-CL-CARD-2) + 20 navigation (bar the 20th) + 3 demo card");
 
             foreach (var (name, change) in edits)
             {
@@ -1412,21 +1412,23 @@ namespace TileStories.Editor.Tests
         }
 
         [UnityTest]
-        public IEnumerator TheReduceMotionRow_IsDrawnOff_ARealClickTurnsItOn_AndCtrlZTakesItBack()
+        public IEnumerator TheReduceMotionRow_IsAReference_ToTheOneMotionLevel_AndDrawingWritesNothing()
         {
+            var drawn = new List<(string Id, string Family, string Value)>();
             _window = new PoiEditorWindowHost(ShippedConfig(), "_showCardContainer");
             OpenTab("card");
-            yield return _window.WaitForRepaint();
+            EditorRowDrawers.DrawnProbe = (id, family, label, help, value) => drawn.Add((id, family, value));
+            try { yield return _window.WaitForRepaint(); }
+            finally { EditorRowDrawers.DrawnProbe = null; }
             _window.RectOf("Reduce Motion");
+            var row = drawn.FirstOrDefault(d => d.Id == "card.card.reduce-motion");
+            Assert.AreEqual("ref", row.Family, "the card's Reduce Motion is a reference row, no switch of its own");
+            var (_, policy) = EditorIndex.Shared.Find("app.policy");
+            Assert.IsNotNull(policy, "precondition: the page that holds the one Motion level row");
+            Assert.IsTrue(EditorIndex.AllRows(policy.Rows).Any(r => r.Id == "app.design-system.looks.motion-level"), "precondition: the Motion level row is on it");
+            StringAssert.Contains(policy.Number + " " + policy.Name, row.Value, "it names where the motion is set (1.5)");
+            Assert.IsNull(typeof(CardContainerSettings).GetField("reduce_motion"), "the card's container has no motion field");
             Assert.IsFalse(_window.Unsaved, "drawing the row writes nothing");
-            Assert.IsFalse(_window.Config.card_settings.container.reduce_motion, "off in the shipped wall: header loops play");
-
-            _window.Click("Reduce Motion");
-            yield return _window.WaitForRepaint();
-            Assert.IsTrue(_window.Config.card_settings.container.reduce_motion, "a real click turned it on");
-            Assert.IsTrue(_window.Unsaved);
-            yield return _window.PressUndo();
-            Assert.IsFalse(_window.Config.card_settings.container.reduce_motion, "Ctrl+Z");
         }
 
         [UnityTest]

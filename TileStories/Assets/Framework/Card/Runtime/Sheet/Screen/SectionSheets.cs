@@ -199,7 +199,7 @@ namespace TileStories.Card
             sheet.Open.InkLabels(labels);
             if (shownNow == sheet.Shown) return;
             sheet.Shown = shownNow;
-            sheet.Open.Show(sheet.Run, style, position, colour, name, DividerImage(style), _context?.ReduceMotion ?? false, OpenerWords);
+            sheet.Open.Show(sheet.Run, style, position, colour, name, DividerImage(style), OpenerWords);
         }
 
         private Texture2D DividerImage(SectionStyleRule.Style style)

@@ -1,3 +1,5 @@
+// Full view breadcrumb and sibling swipe on the real LivingRoomScene.
+// Real touches and Escape; asked of each owner (video, preview).
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,26 +17,12 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of step 16 (_3.2 section 5.7: the full view's breadcrumb up the ontology and the sibling swipe, F4) on the REAL LivingRoomScene with
-    // real touches, a real Escape and the card's REAL owners (the preview stage loading the real glb and panorama; the video owner over a stand-in
-    // picture device, ManualVideoOutput: time passes when the test says). Asked of the OWNERS, per owner, as step 12 did:
-    //   - VIDEO: Lamp - Residential's castle video played in the full view, a REAL swipe to the next video -- the first pauses and its full-view binding is
-    //     gone, the owner holds nothing new; a real tap plays the second: the owner FOLLOWED (the second current, the first not)
-    //   - PREVIEW: the 3D model in the full view holds its own `::takeover` slot; a real tap on the next chip hands it to the next model's own
-    //     slot (the first given back, the card's own slots untouched), and on to the panorama's
-    //   - a real swipe and a real chip tap move between siblings and the breadcrumb follows; a REAL Escape returns to the CARD at the block the
-    //     visitor came from (the scroll unmoved), never to the previous sibling (NN/g, Budiu 2017)
-    //   - the breadcrumb's section pill, tapped for real, closes the full view and moves the card to that section (one nav_jump, "breadcrumb")
-    //   - a family of one (Listen) draws no chips, and a real swipe there turns nothing
-    //   - renders: the Media full view with the breadcrumb and the chips, EN and PT, and Listen's with none
     [Category("Card")]
     public class PoiCardFullViewSiblingsSceneTests : SearchSceneFixture
     {
-        // A fresh wall before every test: every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back
         protected override string ReloadsEachTest => "every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back";
 
         private const string Lamp = "lamp";
-        // - the point with two DIFFERENT clips in one family (The Lamp's two videos share one clip: to the one owner they are the same video)
         private const string Residential = "lamp_residential";
 
         private PoiCardSheetView Sheet => Card.Sheet;
@@ -81,9 +69,6 @@ namespace TileStories.Tests
             yield break;
         }
 
-        // ---------------- helpers ----------------
-
-        // The shipped wall pushed through the live seam in `language` (the wall's first language)
         private IEnumerator UseLanguage(string language)
         {
             var copy = ConfigCopy();
@@ -110,7 +95,6 @@ namespace TileStories.Tests
             yield return CardTestInput.UntilSettled(Card.Sheet, 0.2f);
         }
 
-        // Scroll the CARD until `target` is inside its visible part and still for three frames
         private IEnumerator InViewAndStill(VisualElement target)
         {
             Rect last = default;
@@ -126,7 +110,6 @@ namespace TileStories.Tests
             Assert.AreEqual(3, still, "precondition: " + target.name + " is in view and still");
         }
 
-        // Open `key` in the full view through the host seam a bento tile and an open row's button use (IBlockHost.OpenFullView)
         private IEnumerator OpenFullViewOf(string key)
         {
             Sheet.OpenFullView(key);
@@ -135,7 +118,6 @@ namespace TileStories.Tests
             Assert.AreEqual(key, Sheet.FullView.BlockKey);
         }
 
-        // A real sideways swipe across the full view's page, from 75% of its width to 15% (the finger moving LEFT brings the next sibling)
         private IEnumerator SwipeThePage(int direction, float atHeight = 0.5f)
         {
             var page = Sheet.FullView.Scroll.contentViewport.worldBound;
@@ -145,13 +127,11 @@ namespace TileStories.Tests
             yield return CardTestInput.Settle(0.3f);
         }
 
-        // A real tap on the chip of page `page`, brought into the strip's view first
         private IEnumerator TapChip(int page)
         {
             var chip = Takeover.Chips[page];
             for (int frame = 0; frame < 60 && !Takeover.ChipStrip.worldBound.Contains(chip.worldBound.center); frame++)
             {
-                // - the strip keeps the CURRENT chip in view; step towards the target through the chips that are, as a visitor would
                 int step = page > Takeover.PageIndex ? 1 : -1;
                 var visible = Takeover.Chips.Children().Where(c => Takeover.ChipStrip.worldBound.Contains(c.worldBound.center)).ToList();
                 var towards = step > 0 ? visible.Last() : visible.First();
@@ -178,9 +158,6 @@ namespace TileStories.Tests
 
         private List<string> Siblings(string key) => FullViewSiblingRule.Siblings(Nav.Model, BlockRegistry.Shared, key).ToList();
 
-        // ---------------- tests ----------------
-
-        // THE RISK of the step, on the video owner: a block played in the full view, a REAL swipe hands the page to the next video
         [Category("Core")]
         [UnityTest]
         public IEnumerator Video_PlayedInTheFullView_ARealSwipeToTheNextVideo_PausesTheFirst_AndTheOwnerFollowsTheSecond()
@@ -188,7 +165,6 @@ namespace TileStories.Tests
             yield return OpenFull(Residential);
             var siblings = Siblings("block_4");
             Assert.AreEqual(siblings.IndexOf("block_4") + 1, siblings.IndexOf("block_7"), "precondition: the second video is the next sibling");
-            // - the visitor reads the first video on the card, then opens it full screen
             yield return InViewAndStill(Stack.SlotOfBlock("block_4"));
             float cardOffset = Scroll.scrollOffset.y;
             yield return OpenFullViewOf("block_4");
@@ -216,7 +192,6 @@ namespace TileStories.Tests
             Assert.IsTrue(_video.IsCurrent(secondTrack), "the owner FOLLOWED: the second is current");
             Assert.IsFalse(_video.IsCurrent(firstTrack), "and the first released");
 
-            // - Back: the CARD, at the block the visitor came from -- never the previous sibling
             yield return PressEscape();
             Assert.IsFalse(Takeover.IsOpen, "a real Escape closed the full view");
             Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the card did not move down");
@@ -225,7 +200,6 @@ namespace TileStories.Tests
                 "the block the visitor came from is still in view");
         }
 
-        // The preview owner: each 3D / 360 block in the full view takes its OWN `::takeover` slot; a real chip tap hands it on
         [UnityTest]
         public IEnumerator Preview_ARealChipTapHandsTheFullViewSlotToTheNextModel_AndOnToThePanorama_TheCardsOwnSlotsUntouched()
         {
@@ -254,8 +228,6 @@ namespace TileStories.Tests
             CollectionAssert.AreEquivalent(held, Card.PreviewService.HeldKeys, "Back gave back ONLY the full view's slot");
         }
 
-        // _3.2 step 17a: every icon of the card's set at three times its size, once on the surface of an unread chip and once on the accent fill of
-        // the chip being read -- a contact sheet for the eye (the new kind icons: do they draw, do they read, do they survive the on-accent colour)
         [Ignore("redesign: a contact sheet of the card's icons, no behaviour asserted; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator TheCardsIcons_RenderAsOneSheet_OnAnUnreadChipAndOnTheChipBeingRead()
@@ -314,15 +286,11 @@ namespace TileStories.Tests
                 yield return OpenFull(Lamp);
                 yield return OpenFullViewOf("block_58");
                 Assert.Greater(Takeover.PageCount, 1, "precondition: Media has siblings");
-                // - every opening after the first reuses the chips: the current one must still be centred in view (the PT render found it out
-                //   of view, measured against the chips' stale layout), with its neighbours a tap away
                 var strip = Takeover.ChipStrip.worldBound;
                 int at = Takeover.PageIndex;
                 foreach (int i in new[] { at - 1, at, at + 1 })
                     Assert.IsTrue(strip.Contains(Takeover.Chips[i].worldBound.center), language + ": chip " + i + " in view around the current " + at
                         + " (" + Takeover.Chips[i].worldBound + " in " + strip + ")");
-                // - _3.2 step 17a: a chip is its block's KIND icon, not a number; the one being read says what it is, its words WHOLE at 390 px
-                //   (no ellipsis for The Lamp's headings), and every chip is still a whole touch target. Named by the block's words for a reader
                 var siblingKeys = Siblings("block_58");
                 for (int i = 0; i < Takeover.PageCount; i++)
                 {
@@ -343,12 +311,11 @@ namespace TileStories.Tests
                 Assert.IsTrue(strip.Contains(Takeover.Chips[at].worldBound.min) && strip.Contains(Takeover.Chips[at].worldBound.max),
                     language + ": the whole current chip is inside the strip at 390 px (" + Takeover.Chips[at].worldBound + " in " + strip + ")");
                 yield return CardGalleryChecks.Render("FullView_Lamp_media_" + language + "_390");
-                Assert.IsTrue(Sheet.Back());
+                Assert.IsTrue(Sheet.Sheet.Back(true));
                 yield return CardTestInput.Settle(0.2f);
             }
 
             yield return UseLanguage("en");
-            // - a family of one: the wall's bar keeps Listen apart (Media holds the guide by default, DC-16)
             CardHost.Of(Session).ApplyCardSettings(ReferenceCard.WithListenApart(ConfigCopy()));
             yield return CardTestInput.Settle(0.3f);
             yield return OpenFull(Lamp);

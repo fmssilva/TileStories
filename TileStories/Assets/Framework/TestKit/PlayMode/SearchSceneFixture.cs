@@ -1,6 +1,5 @@
-﻿// Shared set-up for the wall-scene PlayMode suites
-// The real LivingRoom scene (WallSession, mock camera, EventSystem, SearchUI, the shipped config), acted on as a visitor
-// or the live Editor push does; pins the framework defaults and isolates the visitor state per test.
+﻿// Shared set-up for the wall-scene PlayMode suites.
+// Real LivingRoom scene, framework defaults pinned, visitor state isolated per test.
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -68,7 +67,7 @@ namespace TileStories.Tests
             public HashSet<GameObject> Roots;
             public ICardEvents Events;
             public CardServices Services;
-            public System.Func<float> HostClock, DragClock, NavClock, LightClock, BarClock;
+            public System.Func<float> HostClock, DragClock, LightClock, BarClock;
             public IUrlOpener UrlOpener;
             public object Audio, Video, Preview, ArPlacement;
         }
@@ -250,7 +249,7 @@ namespace TileStories.Tests
                 Roots = new HashSet<GameObject>(SceneManager.GetSceneByPath(ScenePath).GetRootGameObjects()),
                 Objects = SceneLeakGuard.ObjectCount(),
                 Events = Card.Events, Services = Card.Services, HostClock = Card.Clock,
-                DragClock = sheet.Drag.Clock, NavClock = sheet.Nav.Clock, LightClock = sheet.Stack.Light.Clock, BarClock = sheet.Slots.Bar.Drawing.Clock,
+                DragClock = sheet.Drag.Clock, LightClock = sheet.Stack.Light.Clock, BarClock = sheet.Slots.Bar.Drawing.Clock,
                 UrlOpener = sheet.UrlOpener,
                 Audio = Card.Audio, Video = Card.VideoService, Preview = Card.PreviewService, ArPlacement = Card.ArPlacementService,
             };
@@ -280,7 +279,6 @@ namespace TileStories.Tests
             Card.Services = at.Services;
             Card.Clock = at.HostClock;
             sheet.Drag.Clock = at.DragClock;
-            sheet.Nav.Clock = at.NavClock;
             sheet.Stack.Light.Clock = at.LightClock;
             sheet.Slots.Bar.Drawing.Clock = at.BarClock;
             sheet.UrlOpener = at.UrlOpener;
@@ -550,5 +548,24 @@ namespace TileStories.Tests
             try { File.WriteAllBytes(TestEvidence.PathFor("Search", "Search_" + name + ".png"), tex.EncodeToPNG()); }
             finally { Object.Destroy(tex); }
         }
+
+        protected static IEnumerator RoundPrint(string round, string name)
+        {
+            yield return new WaitForEndOfFrame();
+            var tex = ScreenCapture.CaptureScreenshotAsTexture();
+            try { File.WriteAllBytes(TestEvidence.PathFor("rounds/" + round, name + ".png"), tex.EncodeToPNG()); }
+            finally { Object.Destroy(tex); }
+        }
+
+        protected static string PickLook(string style, string mode)
+        {
+            AppProfileHost.Service?.Set(ProfileService.Theme, style, ProfileService.SettingsSource);
+            AppProfileHost.Service?.Set(ProfileService.Mode, mode, ProfileService.SettingsSource);
+            ThemeController.SetTheme(style);
+            ThemeController.SetMode(mode);
+            return style + "_" + mode;
+        }
+
+        protected static readonly (string Style, string Mode)[] TwoLooks = { ("premium", "light"), ("playful", "dark") };
     }
 }

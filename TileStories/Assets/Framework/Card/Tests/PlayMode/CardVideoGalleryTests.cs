@@ -1,3 +1,5 @@
+// The video on the real gallery card, with real pointer events.
+// Video time moves only through AdvanceVideo, so no assertion waits for a clip.
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
@@ -15,11 +17,6 @@ using UnityEditor.SceneManagement;
 
 namespace TileStories.Tests
 {
-    // Phase A of the video (_3.1 step 9B, 40-testing.md 4.4): both looks, the takeover teaser and the header's loop on the real gallery card,
-    // driven with REAL pointer events (the play button, a chapter button, the captions switch, the full-screen button, the takeover's Back)
-    // over the card's real video service and sound coordinator. The video device is the gallery's ManualVideoOutput and video time moves only
-    // through AdvanceVideo, so no assertion waits for a clip; what the screen shows is read off a real render (CardGalleryChecks.PixelAt). The
-    // generic fit / contrast / tap-target / heading / render checks of every entry are CardGalleryTests' own (the video entries are in its list).
     [Category("Card")]
     public class CardVideoGalleryTests
     {
@@ -43,7 +40,6 @@ namespace TileStories.Tests
             }
             Assert.IsNotNull(_harness, "the gallery scene holds CardGalleryHarness");
             _harness.EnsureBuilt();
-            // - video and audio time are numbers the test sets: real time never moves a clip
             _harness.AutoAdvanceVideo = false;
             _harness.AutoAdvanceAudio = false;
             yield return null;
@@ -52,6 +48,7 @@ namespace TileStories.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            VisitorMotion.Restore();
             var scene = SceneManager.GetSceneByPath(ScenePath);
             SceneManager.SetActiveScene(SceneManager.CreateScene("AfterCardVideoGalleryTest"));
             if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
@@ -80,21 +77,16 @@ namespace TileStories.Tests
             yield return CardTestInput.Tap(target.panel, target.worldBound.center);
         }
 
-        // Bring `target` where a finger reaches on the card's stack (above the floating Navigation Bar), then tap it for
-        // real (CardTestInput.TapInReach)
         private IEnumerator TapInReach(VisualElement target) => CardTestInput.TapInReach(_harness.Sheet, target);
 
-        // The colour a render shows in the middle of `surface`
         private static IEnumerator ColourIn(VisualElement surface, System.Action<Color> got)
         {
             yield return CardGalleryChecks.PixelAt(surface, surface.worldBound.center, got);
         }
 
-        // The hero's picture (poster or loop) where no word or tone covers it: its upper part (_3.3 P4.4a, S4a, v5)
         private static IEnumerator PictureColourIn(HeaderBlockView header, System.Action<Color> got)
         {
             var hero = header.HeroPart.worldBound;
-            // - _3.3 S4a: the top shade darkens the hero's top behind the floating bars -- the picture is read under its foot
             float top = CardTestInput.UnderTheTopShade(header.HeroPart);
             var at = new Vector2(hero.center.x, top + 12f);
             var tone = header.Words.Painter.Options;
@@ -104,8 +96,6 @@ namespace TileStories.Tests
         }
 
         private static bool Near(Color a, Color b) => Mathf.Abs(a.r - b.r) < 0.05f && Mathf.Abs(a.g - b.g) < 0.05f && Mathf.Abs(a.b - b.b) < 0.05f;
-
-        // ---------------- the inline look ----------------
 
         [UnityTest]
         public IEnumerator Inline_ARealTapOnPlay_PlaysThisVideo_ThePosterStaysUntilTheFirstFrame_ThenTheFrames_AndTheButtonsPauseAndResume()
@@ -124,13 +114,11 @@ namespace TileStories.Tests
             Assert.AreEqual("Full screen", panel.FullScreenButton.tooltip);
             foreach (var button in new[] { panel.PlayOverlay, panel.FullScreenButton, panel.CaptionsButton })
             {
-                // - a kit part's finger target is its TouchBound (the chip's hit strip, AT-54), never only its drawing
                 var hit = button is TsPressable kit ? kit.TouchBound : button.worldBound;
                 Assert.IsTrue(UIAccessibility.MeetsMinTapTarget(hit.width, hit.height), button.name + " is finger-sized: " + hit);
             }
             Assert.AreEqual(CardVideoState.Idle, Video.State, "nothing plays until asked");
             Color seen = default;
-            // - a point beside the round play button (its glyph sits in the middle of the surface)
             Vector2 Beside(VisualElement s) => new Vector2(s.worldBound.x + s.worldBound.width * 0.2f, s.worldBound.center.y);
             yield return CardGalleryChecks.PixelAt(panel.Surface, Beside(panel.Surface), c => seen = c);
             Assert.IsTrue(Near(PosterColour, seen), "the poster shows: " + seen);
@@ -218,8 +206,6 @@ namespace TileStories.Tests
             yield return CardGalleryChecks.Render("Card_video_inline_noposter_plain");
         }
 
-        // ---------------- the chapters look ----------------
-
         [UnityTest]
         public IEnumerator Chapters_RunInTimeOrder_ARealTapOnOneJumpsThere_AndTheChapterPlayingIsLit()
         {
@@ -262,31 +248,23 @@ namespace TileStories.Tests
             Rect card = _harness.Sheet.Root.worldBound;
             foreach (var chip in panel.ChapterButtons)
                 Assert.LessOrEqual(chip.worldBound.xMax, card.xMax + 0.5f, chip.text + " stays inside the card");
-            // - the wrap itself: the chip's words laid out at the chip's own width are more than one of its lines tall (_3.3 P4.3: "taller than
-            //   a touch target" stood for it until Atkinson's shorter lines made a two-line chip exactly 48 + 1 px)
             var first = panel.ChapterButtons[0];
             float line = first.MeasureTextSize("0:00", 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).y;
             float words = first.MeasureTextSize(first.text, first.contentRect.width, VisualElement.MeasureMode.Exactly, 0, VisualElement.MeasureMode.Undefined).y;
             Assert.Greater(line, 0f, "precondition: one line of the chip has a height");
             float shortWords = first.MeasureTextSize("0:00  Gate", first.contentRect.width, VisualElement.MeasureMode.Exactly, 0, VisualElement.MeasureMode.Undefined).y;
             Assert.Less(shortWords, 1.5f * line, "precondition: the measure tells one line from two (a short name at the same width is one line)");
-            // - halfway between one line and two: a second line adds a line's advance (18.5 of a 19 px first line in Atkinson), not a whole box
             Assert.Greater(words, 1.5f * line, "a long name wraps onto a second line (" + words + " px of text, one line " + line + ")");
             yield return TapInReach(panel.ChapterButtons[7]);
             Assert.AreEqual(90f, Video.Position, 0.01f, "the last button: 1:30");
             yield return CardGalleryChecks.Render("Card_video_chapters_longchapters");
         }
 
-        // ---------------- full screen ----------------
-
         [UnityTest]
         public IEnumerator FullScreen_ShowsTheSamePlayback_NothingRestarts_AndBackReturnsToTheCardWhereItWas()
         {
             VideoBlockView view = null;
             yield return Show("video_chapters_poster", v => view = v);
-            // - at the half stop, where the phone-sized card is shorter than header + video, so the stack really scrolls to the video:
-            //   Back must then give back BOTH a stop that is not the default Full and a scroll that is not 0 (at Full the lone block fits
-            //   the 390 x 844 frame -- nothing to scroll, nothing proven)
             var scroll = _harness.Sheet.Stack.Scroll;
             _harness.Sheet.SetStop(SheetStopRule.Stop.Half);
             yield return CardTestInput.Settle();
@@ -294,7 +272,6 @@ namespace TileStories.Tests
             Assert.AreEqual(1, Output.LoadCount, "the real tap on play loaded the clip");
             _harness.AdvanceVideo(3f);
             yield return TapInReach(view.Panel.CaptionsButton);
-            // - into reach, read the scroll Back must give back, then the tap (a second scroll between them would move what is read)
             yield return CardTestInput.IntoReach(_harness.Sheet, view.Panel.FullScreenButton);
             float offset = scroll.scrollOffset.y;
             Assert.Greater(offset, 0f, "precondition: the card is scrolled to the video");
@@ -313,8 +290,6 @@ namespace TileStories.Tests
             Assert.IsTrue(full.CaptionsShown, "the visitor's captions choice came along");
             Assert.AreEqual(3, full.ChapterButtons.Count, "and the chapter buttons");
             Assert.AreEqual(DisplayStyle.None, full.FullScreenButton.resolvedStyle.display, "no full-screen button on the full-screen view");
-            // - full screen the picture takes ALL the height the screen leaves it (more on a taller phone): the panel fills the page and
-            //   nothing is left empty under its last part
             Rect page = takeover.Page.worldBound;
             Assert.AreEqual(page.yMax, full.Root.worldBound.yMax, 1f, "the full-screen panel fills the page");
             Assert.AreEqual(page.yMax, full.ChapterRow.worldBound.yMax + full.ChapterRow.resolvedStyle.marginBottom, 2f, "the chapter buttons sit at the page's bottom: the picture took the rest");
@@ -366,8 +341,6 @@ namespace TileStories.Tests
             Assert.AreEqual(0, _harness.Media.RefCount("short.mp4"), "the clip was given back");
         }
 
-        // ---------------- the video and the audio guide on one card ----------------
-
         [UnityTest]
         public IEnumerator OnOneCard_ARealTapOnTheVideo_PausesTheAudioGuide_AndARealTapOnTheAudio_PausesTheVideo()
         {
@@ -394,8 +367,6 @@ namespace TileStories.Tests
             Assert.AreEqual(CardAudioState.Playing, _harness.AudioService.State);
             Assert.AreEqual(CardVideoState.Paused, Video.State, "the audio started: the video paused");
         }
-
-        // ---------------- the header's loop ----------------
 
         [UnityTest]
         public IEnumerator TheHeadersLoop_ShowsItsPosterFirst_ThenMutedLoopingFrames_AndGivesWayToTheVisitorsVideo()
@@ -438,8 +409,8 @@ namespace TileStories.Tests
         public IEnumerator WithReduceMotionOn_TheHeaderShowsOnlyItsPoster_AndNoLoopIsPlayed()
         {
             var entry = new CardGalleryDefinitions.Entry(BuiltInBlocks.VideoKind, BuiltInBlocks.VideoInline, "reducemotion",
-                CardGalleryDefinitions.VideoBlock(BuiltInBlocks.VideoInline, "short.mp4", null, null, null), setup: LoopHeader,
-                wallSetup: wall => wall.card_settings.container.reduce_motion = true);
+                CardGalleryDefinitions.VideoBlock(BuiltInBlocks.VideoInline, "short.mp4", null, null, null), setup: LoopHeader);
+            VisitorMotion.Reduced();
             yield return ShowCustom(entry);
             var header = (HeaderBlockView)_harness.Sheet.Stack.BoundViews[0];
             _harness.Sheet.Stack.Scroll.scrollOffset = Vector2.zero;
@@ -451,10 +422,9 @@ namespace TileStories.Tests
             Color seen = default;
             yield return PictureColourIn(header, c => seen = c);
             Assert.IsTrue(Near(PosterColour, seen), "only the poster: " + seen);
-            yield return CardGalleryChecks.Render("Card_header_video_loop_reduce_motion");
+            yield return CardGalleryChecks.Render("Card_header_video_loop_reduced");
         }
 
-        // A card whose header is the video loop look over the gallery's long clip, the wide picture as its poster
         private static void LoopHeader(POIData poi)
         {
             var header = poi.card.blocks[0];

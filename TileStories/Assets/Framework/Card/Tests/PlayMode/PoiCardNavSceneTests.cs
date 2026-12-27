@@ -1,3 +1,5 @@
+// The card's NavController on the real LivingRoomScene.
+// Jumps land the slot top at the viewport's top, measured on the viewport, never a pixel constant.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,9 +16,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The card's NavController (_3.2 step 3) on the REAL LivingRoomScene with The Lamp's real card: a jump raises the sheet and lands
-    // the target block's slot top at the viewport's top (measured against the viewport itself, never a pixel constant), a late jump is
-    // clamped to the range, Jump Opens Card To / Jump Motion / reduce motion do what they say, the spy is frozen while a jump glides
     public partial class PoiCardNavSceneTests : SearchSceneFixture
     {
         protected override string ReloadsEachTest => "the search UI keeps its field and results between tests, no reset seam (red on a shared wall: Escape_WhileTheSearchFieldHoldsTheWords)";
@@ -73,6 +72,13 @@ namespace TileStories.Tests
             for (int frame = 0; frame < 600 && Nav.IsJumping; frame++) yield return null;
             Assert.IsFalse(Nav.IsJumping, "the jump came to rest");
             yield return CardTestInput.Settle(0.3f);
+        }
+
+        [UnityTearDown]
+        public IEnumerator RestoreVisitorMotion()
+        {
+            VisitorMotion.Restore();
+            yield return null;
         }
 
         private IEnumerator Push(System.Action<WallConfigData> edit)
@@ -185,7 +191,8 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator ReduceMotion_SetsASmoothJumpAtOnce()
         {
-            yield return Push(c => c.card_settings.container.reduce_motion = true);
+            VisitorMotion.Reduced();
+            yield return CardTestInput.Settle(0.3f);
             yield return Open(Lamp, SheetStopRule.Stop.Full);
             Assert.AreEqual(CardOptions.JumpMotionSmooth, ConfigCopy().card_settings.navigation.jump_motion, "precondition: Jump Motion is smooth");
             int index = LatestUnclampedSection();
@@ -206,8 +213,9 @@ namespace TileStories.Tests
             Assert.AreEqual(0, Nav.Current, "precondition: the card starts in its first section");
             var changes = new List<int>();
             Nav.CurrentChanged += changes.Add;
-            float now = 0f;
-            Nav.Clock = () => now;
+            double now = 0;
+            var driver = UiEffects.Driver;
+            UiEffects.Driver = new UiEffectDriver(() => now);
             try
             {
                 Assert.IsTrue(Nav.JumpTo(target, Element));
@@ -226,7 +234,7 @@ namespace TileStories.Tests
             }
             finally
             {
-                Nav.Clock = () => Time.unscaledTime;
+                UiEffects.Driver = driver;
                 Nav.CurrentChanged -= changes.Add;
             }
 

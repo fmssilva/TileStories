@@ -1,6 +1,6 @@
-﻿// The card's own line on the app's path: the sheet's PathPage.
-// A place's card = one line "poi:<id>" (kind card); its PathPage keeps the stop and the stack's scroll before a page opens over it and shows
-// it again as it was (once the sheet shows that place: no timer); a rebind keeps the scroll through the same part; the full view's lines are its takeover's. Without a router (dev scenes, Edit Mode fixtures) nothing is visited.
+﻿// The card's own line on the app's path: its PathPage.
+// Keeps the stop and the stack's scroll before a page opens over it, then shows them again.
+// ‹ (TsSheet.AnswerBack) after every other owner: inner things, then its stops; a line a link brought skips the stops.
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -30,6 +30,7 @@ namespace TileStories.Card
             _sheet = sheet;
             _scroll = new ScrollPart(sheet.Stack.Scroll);
             Page = new PathPage(Kind, sheet.Root) { Motion = false, Capture = () => new CardPageState { Stop = sheet.Stop }, Restore = Restore, Lost = Lost };
+            sheet.Sheet.AnswerBack(Page, () => Root, () => !ByLink);
             Page.Add(_scroll);
             sheet.Shown += () => _pending?.Invoke();
             sheet.Root.RegisterCallback<AttachToPanelEvent>(_ => { if (!_attached.Contains(this)) _attached.Add(this); });
@@ -77,6 +78,10 @@ namespace TileStories.Card
         }
 
         public IScreenRouter Router => _sheet.Root.panel != null ? ScreenRouter.Current : null;
+
+        private bool Root => Router == null || Router.List().Count <= 1;
+
+        private bool ByLink => Router != null && Router.List().Count > 0 && Router.List()[0].Here && Router.List()[0].Jump == PathJump.Link;
 
         public void Open(string poiId)
         {

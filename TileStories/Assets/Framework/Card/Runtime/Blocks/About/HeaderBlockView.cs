@@ -59,7 +59,7 @@ namespace TileStories.Card
         private string _title = "";
         private readonly Label _subtitle;
         private string _variant;
-        private bool _reduceMotion;
+        private bool _loopStill, _scrollStill;
         private float _scrollY;
         private Vector2 _focus;
         private float _zoom = 1f;
@@ -156,7 +156,8 @@ namespace TileStories.Card
             string title = read.Text(BlockStackBuilder.HeaderTitleField);
             _title = title.Length > 0 ? title : PlaceText.Name(context.Poi);
             HeroTitle.text = _title;
-            _reduceMotion = context.ReduceMotion;
+            _loopStill = !UiMotion.Plays(Root, MotionRule.AmbientLoop);
+            _scrollStill = !UiMotion.Plays(Root, MotionRule.ScrollEffect);
 
             Eyebrow.Words = read.Text(BuiltInBlocks.HeaderEyebrowField);
             Eyebrow.EnableInClassList("card-hero__eyebrow--empty", Eyebrow.Words.Length == 0);
@@ -237,7 +238,7 @@ namespace TileStories.Card
         {
             if (!HasPicture || HeroPart.panel == null) return;
             bool still = _variant != BuiltInBlocks.HeaderModelTurntable && _variant != BuiltInBlocks.HeaderSplitThenNow && !LoopShowsFrames;
-            Words.Fit(WordsOnPicture, ToneSpread, HeroPart, new[] { Text, Actions }, still ? Picture : null, Media, Frame, Motion, _reduceMotion,
+            Words.Fit(WordsOnPicture, ToneSpread, HeroPart, new[] { Text, Actions }, still ? Picture : null, Media, Frame, Motion, _loopStill,
                 Overflow, TextRise);
         }
 
@@ -250,9 +251,9 @@ namespace TileStories.Card
         {
             _scrollY = scrollY;
             if (!HasHero) return;
-            TextRise = _lifts ? HeroMotionRule.TextRise(scrollY, _reduceMotion) : 0f;
-            TextOpacity = Mathf.Min(_lifts ? HeroMotionRule.LiftOpacity(scrollY, HeroPart.panel == null ? float.NaN : HeroPart.layout.height, _reduceMotion) : 1f,
-                HeroMotionRule.TextOpacity(WordsTopAtRest(), WordsTopInView(scrollY), FadeTop, _reduceMotion));
+            TextRise = _lifts ? HeroMotionRule.TextRise(scrollY, _scrollStill) : 0f;
+            TextOpacity = Mathf.Min(_lifts ? HeroMotionRule.LiftOpacity(scrollY, HeroPart.panel == null ? float.NaN : HeroPart.layout.height, _scrollStill) : 1f,
+                HeroMotionRule.TextOpacity(WordsTopAtRest(), WordsTopInView(scrollY), FadeTop, _scrollStill));
             Foot.style.translate = new Translate(0f, TextRise);
             Foot.style.opacity = TextOpacity;
             Words.Rise(TextRise);
@@ -287,7 +288,7 @@ namespace TileStories.Card
                 var modelInstance = new BlockInstanceData { key = (instance?.key ?? "") + "::header_model" };
                 modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DModelField, asset = read.ValidAsset(BuiltInBlocks.HeaderModelField, MediaKind.Model) });
                 modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DFallbackField, asset = read.ValidAsset(BuiltInBlocks.HeaderImageField, MediaKind.Image) });
-                modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DAutoSpinField, flag = !context.ReduceMotion });
+                modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DAutoSpinField, flag = UiMotion.Plays(Root, MotionRule.AutoSpin) });
                 modelInstance.fields.Add(new BlockFieldValue { key = BuiltInBlocks.Model3DFitField, value = BlockLibraryRule.Choice(context.Settings,
                     BuiltInBlocks.Header, BuiltInBlocks.Header.Field(BuiltInBlocks.HeaderModelFitField), read) });
                 ModelView.Bind(modelInstance, context);
@@ -301,7 +302,7 @@ namespace TileStories.Card
             if (_variant == BuiltInBlocks.HeaderImageParallax)
             {
                 Motion = BlockLibraryRule.Choice(context.Settings, BuiltInBlocks.Header, BuiltInBlocks.Header.Field(BuiltInBlocks.HeaderHeroMotionField), read);
-                Moving = HeroMotionRule.Moves(Motion, _reduceMotion);
+                Moving = HeroMotionRule.Moves(Motion, _loopStill);
                 if (Moving) _tick = HeroPart.schedule.Execute(Animate).Every(33);
             }
             else if (_variant == BuiltInBlocks.HeaderVideoLoop)
@@ -312,7 +313,7 @@ namespace TileStories.Card
                 if (_video != null)
                 {
                     _video.Changed += RefreshLoop;
-                    if (!context.ReduceMotion) _video.PlayLoop(LoopTrack);
+                    if (UiMotion.Plays(Root, MotionRule.Video)) _video.PlayLoop(LoopTrack);
                 }
                 RefreshLoop();
             }
@@ -423,9 +424,9 @@ namespace TileStories.Card
         private void PlaceMedia()
         {
             float now = Clock?.Invoke() ?? 0f;
-            PanOffset = HeroMotionRule.PanOffset(Motion, _reduceMotion, now, Overflow);
-            ZoomScale = HeroMotionRule.Scale(Motion, _reduceMotion, now, Overflow);
-            ParallaxOffset = HeroMotionRule.Parallax(_scrollY, Frame.layout.height, _reduceMotion);
+            PanOffset = HeroMotionRule.PanOffset(Motion, _loopStill, now, Overflow);
+            ZoomScale = HeroMotionRule.Scale(Motion, _loopStill, now, Overflow);
+            ParallaxOffset = HeroMotionRule.Parallax(_scrollY, Frame.layout.height, _scrollStill);
             Media.style.translate = new Translate(PanOffset, ParallaxOffset);
             Media.style.scale = new Scale(new Vector2(ZoomScale, ZoomScale));
         }

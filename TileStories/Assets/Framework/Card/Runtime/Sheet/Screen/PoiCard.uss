@@ -99,13 +99,6 @@
     padding-right: var(--ts-page-peek);
 }
 
-.card-pager--settling .poi-card__stack,
-.card-pager--settling .card-pager__peek {
-    transition-property: translate, left;
-    transition-duration: var(--ts-duration);
-    transition-timing-function: var(--ts-ease-in-out);
-}
-
 /* The card's paper colour on the kit sheet's paper parts (the stack, the page slot; DC-10): the App tab's Sheet glass paper -- Premium's
    glass, Playful's solid opaque paper -- while the sheet's Paper is on; off (a page over the wall, MD-226) the kit clears them */
 .ts-sheet--paper .poi-card__stack,

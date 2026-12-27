@@ -321,7 +321,7 @@ namespace TileStories.Tests
             UiEffects.Driver = new UiEffectDriver(() => t);
             try
             {
-                Takeover.GoBack();
+                Takeover.View.Path.Back();
                 yield return Frames(3);
                 t = 0.1;
                 yield return Frames(2);
@@ -418,6 +418,43 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
+        public IEnumerator ALinkedCard_ItsMenuClosesFirst_ThenBackGoesAlongThePath_NotDownItsStops()
+        {
+            yield return OpenCardsGallery();
+            yield return OpenGalleryTile(0);
+            string first = Router.Here;
+            Media.Follow("poi:" + Lamp, Media.Address);
+            yield return CardTestInput.Settle(0.5f);
+            Assert.AreEqual(CardPath.AddressOf(Lamp), Router.Here, "precondition: the linked card's line");
+            var stop = Sheet.Stop;
+            Sheet.Overlay.Open("back-test", new VisualElement(), null);
+            Assert.IsTrue(Sheet.Overlay.IsOpen, "precondition: a menu over the linked card");
+            Router.Back();
+            yield return CardTestInput.Settle(0.3f);
+            Assert.IsFalse(Sheet.Overlay.IsOpen, "‹ 1: the menu closed");
+            Assert.AreEqual(CardPath.AddressOf(Lamp), Router.Here, "still the card's line");
+            Assert.AreEqual(stop, Sheet.Stop, "and the card where it was");
+            Router.Back();
+            yield return CardTestInput.Settle(0.5f);
+            Assert.AreEqual(first, Router.Here, "‹ 2: back along the path, not down the card's stops");
+        }
+
+        [UnityTest]
+        public IEnumerator ACardWithNoPathLine_StillStepsDownItsStops()
+        {
+            yield return OpenCard(Lamp);
+            Sheet.SetStop(SheetStopRule.Stop.Full);
+            yield return CardTestInput.UntilSettled(Sheet);
+            var path = Router.State.History;
+            path.RemoveRange(1, path.Count - 1);
+            Assert.AreEqual("", Router.Here, "precondition: no line on the path");
+            Router.Back();
+            yield return CardTestInput.UntilSettled(Sheet);
+            Assert.IsTrue(Sheet.IsOpen, "the card stays open");
+            Assert.AreEqual(SheetStopRule.Stop.Half, Sheet.Stop, "‹: Full -> Half, as the base did");
+        }
+
+        [UnityTest]
         public IEnumerator MediaItem_FromTheCardsGallery_BackAsLeft_TheFilter_ThenThePanelTimeAndFilterAfterALink()
         {
             yield return OpenCardsGallery();
@@ -511,7 +548,7 @@ namespace TileStories.Tests
                     yield return Frames(3);
                     t = 30;
                     yield return CardTestInput.Settle(0.3f);
-                    Takeover.GoBack();
+                    Takeover.View.Path.Back();
                     yield return Frames(3);
                     t = 40;
                     yield return Frames(2);
@@ -519,7 +556,7 @@ namespace TileStories.Tests
                     yield return Shot("return-as-left_" + look + "_1");
 
                     t = 50;
-                    Takeover.GoBack();
+                    Takeover.View.Path.Back();
                     yield return Frames(3);
                     yield return Shot("close-block_" + look + "_0");
                     t = 50.15;
@@ -548,7 +585,7 @@ namespace TileStories.Tests
                 yield return Shot("reduce_open_premium_light_1");
                 t = 110;
                 yield return Frames(2);
-                Takeover.GoBack();
+                Takeover.View.Path.Back();
                 yield return Frames(3);
                 t = 110.1;
                 yield return Frames(2);

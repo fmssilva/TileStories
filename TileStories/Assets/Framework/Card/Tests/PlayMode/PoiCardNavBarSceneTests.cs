@@ -1,3 +1,4 @@
+// The Navigation Bar on the real scene with real input.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,9 +13,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The Navigation Bar on the REAL scene (_3.3 S4 third round, v5; NavBarView) with the Ribeira Palace's card and real input:
-    //   - the framework's default bar: floating at the bottom, Solid with its shadow, Raised (the edge bent into a bump under the chosen
-    //     group, its icon riding up in a disc of its group's colour), over the hero from the start -- the hero's words rise clear of it
     [Category("Card")]
     public class PoiCardNavBarSceneTests : SearchSceneFixture
     {
@@ -33,6 +31,7 @@ namespace TileStories.Tests
         {
             ThemeController.SetMode(CardOptions.ModeLight);
             ThemeController.SetPartOptions(null);
+            VisitorMotion.Restore();
             yield return null;
         }
 
@@ -635,7 +634,7 @@ namespace TileStories.Tests
             [Values(CardOptions.NavBarBottom, CardOptions.NavBarTop)] string position, [Values("light", "dark")] string mode)
         {
             ThemeController.SetMode(mode);
-            CardHost.Of(Session).CardSettings.container.reduce_motion = true;
+            VisitorMotion.Reduced();
             var report = new List<string>();
             float worst = float.MaxValue;
             string worstWhat = "";
@@ -750,7 +749,7 @@ namespace TileStories.Tests
         [UnityTest]
         public IEnumerator IconColour_EveryGroupsIconReadsOnEveryFill_AndEachChosenDiscWearsItsGroup_LightAndDark([Values("light", "dark")] string mode)
         {
-            CardHost.Of(Session).CardSettings.container.reduce_motion = true;
+            VisitorMotion.Reduced();
             var report = new List<string>();
             float worst = float.MaxValue;
             string worstWhat = "";

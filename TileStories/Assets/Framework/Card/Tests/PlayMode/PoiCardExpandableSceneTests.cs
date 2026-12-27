@@ -1,3 +1,5 @@
+// Expandable blocks and the full view on the real LivingRoomScene.
+// Real taps and real card owners; only the sound and picture devices are stand-ins.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -16,9 +18,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of step 12 (_3.2 section 6.2: the compact row, Display Expandable, the full view of any block) on the REAL LivingRoomScene, with
-    // real taps on the real card and the card's REAL owners (the app's preview stage loading the real glb, the AR placement on the mock-
-    // localised wall). Only the sound and picture DEVICES are stand-ins (ManualAudioOutput / ManualVideoOutput, as in every audio / video
     [Category("Card")]
     public class PoiCardExpandableSceneTests : SearchSceneFixture
     {
@@ -56,6 +55,7 @@ namespace TileStories.Tests
             Card.ArPlacement?.Remove();
             _video.CardClosed();
             _videoOut.Release();
+            VisitorMotion.Restore();
             yield break;
         }
 
@@ -404,8 +404,9 @@ namespace TileStories.Tests
             Assert.IsTrue(Sheet.FullView.IsOpen, "a live edit kept it");
             Assert.AreEqual("Em filme", Sheet.Takeover.TitleText, "with the edited words");
 
-            yield return Push(c => c.card_settings.container.reduce_motion = true);
-            Assert.IsTrue(Sheet.FullView.IsOpen, "Reduce Motion switched on live kept it");
+            VisitorMotion.Reduced();
+            yield return CardTestInput.Settle(0.3f);
+            Assert.IsTrue(Sheet.FullView.IsOpen, "the visitor's Reduce Motion switched on live kept it");
             Assert.AreEqual(CardVideoState.Playing, _video.State, "the visitor's own video plays on (Reduce Motion stills only the header's loop)");
 
             SelectionEventBus.Select(LampMilitary);

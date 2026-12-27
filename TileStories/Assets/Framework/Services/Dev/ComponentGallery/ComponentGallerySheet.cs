@@ -1,5 +1,4 @@
-﻿// The ComponentGallery's Sheet page: the dock and the sheet's demos.
-// The dock's head is the Top bar In panel (closed, filters open, low, controls, none); the sheet's Fit and Side, its stops form (the card's), the Sheet page form, demo data.
+﻿// The ComponentGallery's Sheet page: the dock and sheet demos.
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Services;
@@ -65,9 +64,37 @@ namespace TileStories.DevTools
                 })));
             page.Add(Section("GrabZone: only the areas the client names drag (here the head line); Paper off: the switch its client's paper keys on (a page over the wall)",
                 Stops(backdrop, "sheet-stops-clear", s => { s.Paper = false; s.Rest(SheetStopRule.Stop.Half); })));
+            page.Add(Section("TsScroll.GlidePage (U-CL-CARD-MOTION): a paged scroll turns to the next page and lands; left Full, right Reduced (lands at once)",
+                Paged(backdrop, "sheet-paged", false), Paged(backdrop, "sheet-paged-reduced", true)));
             page.Add(Section("Sheet page on the screen: the head, the row flush under it, the content", SheetPage(backdrop, PagePlace.Screen)));
             page.Add(Section("Sheet page in the world: the head on top, the dock at the foot", SheetPage(backdrop, PagePlace.World)));
             return page;
+        }
+
+        private static VisualElement Paged(Texture2D backdrop, string name, bool reduced)
+        {
+            var stage = Stage(backdrop, name + "-stage");
+            if (reduced) stage.AddToClassList(UiMotion.ReducedClass);
+            var scroll = new TsScroll { name = name };
+            scroll.AddToClassList(TsSheet.PaperClass);
+            scroll.style.position = Position.Absolute;
+            scroll.style.left = 0f;
+            scroll.style.right = 0f;
+            scroll.style.top = 0f;
+            scroll.style.bottom = 0f;
+            foreach (var (words, line) in new[] { ("About", "The palace by the river"), ("Stories", "The great earthquake") })
+                scroll.Add(new TsListRow(words, line, "book") { Trailing = new TsIcon(TsIcons.Forward) });
+            stage.Add(scroll);
+            int page = 0;
+            scroll.schedule.Execute(() =>
+            {
+                if (scroll.panel == null) return;
+                float width = scroll.layout.width;
+                float to = page == 0 ? -width : 0f;
+                page = 1 - page;
+                TsScroll.GlidePage(scroll, page == 1 ? 0f : -width, to, x => scroll.style.translate = new Translate(x, 0f));
+            }).Every(2400);
+            return stage;
         }
 
         private static VisualElement Classic(Texture2D backdrop, string name, System.Action<TsSheet> set)

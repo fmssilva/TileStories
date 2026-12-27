@@ -1,3 +1,5 @@
+// The Gallery's media looks (best_of, wow), drawn from the place's media.
+// A tile tap opens Media at that record; a tap elsewhere or "Explore all" opens the gallery.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -9,17 +11,6 @@ using TileStories.Wall;
 
 namespace TileStories.Card
 {
-    // The Gallery's media looks (MD-141, 142, 156, 319, 602; md-25): drawn from the place's media set (BlockBindContext.PlaceMedia),
-    // never from the block's rows. Each tile is a MediaTileView; a tap opens Media at that record (BlockBindContext.OpenMedia: CardBlock).
-    //   best_of -- the overline "MEDIA . N" (a rule and the section eyebrow, in the accent), the sentence in the title face, the
-    //              mosaic (MediaHighlightsRule.Pick, MD-676: the big tile, then a column of two), and the row link "Explore all N" (Media's gallery over the whole set: OpenMedia with no record = the SeeAll way, MD-597 as
-    //              answered 14 Dec)
-    // In every look a tap anywhere on the block but a tile (and «Explore all») opens the gallery, the same call (MD-684, MD-697)
-    //   wow     -- the overline of one wow kind ("Comes alive . N") and one wide tile of that kind (BlockStackBuilder.WowKindOf): its
-    //              plate "<name> . and N more" and the Animate disc (ly_best_c2)
-    //   strip   -- a place with few media: the overline and one row of its tiles, no sentence
-    // The tiles are MediaHighlightsRule.Tiles. The card's show targets and show mark find each tile as a picture (CardImage.FramesIn)
-    // of the block (m:<record>, the gold corners: MD-537). Only classes here; Media.uss holds every size and colour.
     public sealed class GalleryMediaLook
     {
         public const string Block = "card-media-look";
@@ -30,12 +21,10 @@ namespace TileStories.Card
         public TsText Sentence { get; }
         public VisualElement Mosaic { get; }
         public TsListRow Explore { get; }
-        // The wow tile's Animate disc (its icon plays once, resting on the still glyph; Reduce Motion: still)
         public VisualElement WowDisc { get; }
         public TsAnimatedIcon WowIcon { get; }
         public IReadOnlyList<MediaTileView> Tiles => _shown;
         public IReadOnlyList<MediaRecord> Picks => _picks;
-        // The tiles' motion (MediaTileMotion: Best of and wow; the strip stays still)
         public IReadOnlyList<MediaTileMotion> Motions => _motions;
 
         private readonly List<MediaTileView> _pool = new();
@@ -51,7 +40,6 @@ namespace TileStories.Card
         {
             Root = new VisualElement { name = Block };
             Root.AddToClassList(Block);
-            // - the overline: the kit's eyebrow with its lead rule (U-CL A5, D-14), one element
             OverlineWords = new TsText("", "eyebrow") { name = "overline", pickingMode = PickingMode.Ignore, LeadRule = true };
             OverlineWords.AddToClassList(Block + "__overline");
             Overline = OverlineWords;
@@ -161,7 +149,6 @@ namespace TileStories.Card
             OpenGallery();
         }
 
-        // The wow tile (ly_best_c2): its plate «<name> · and N more» (the name alone when it is the only one), and the Animate disc
         private void Wow(MediaTileView tile, int count, System.Func<string, string> get)
         {
             string name = tile.Record?.name ?? "";
@@ -175,8 +162,6 @@ namespace TileStories.Card
 
         public MediaTileMotion MotionOf(string record) => _motions.FirstOrDefault(m => m.Tile.Record?.id == record);
 
-        // Each tile's motion (MD-156): its own preview slot, keyed by the block and the record; the card's one video player goes to the
-        // first video tile only
         private void StartMotions(BlockBindContext context, BlockInstanceData instance)
         {
             string playing = context.Strings?.Get(CardStrings.Keys.BestOfPlaying) ?? "";
@@ -188,7 +173,7 @@ namespace TileStories.Card
                 bool video = tile.Kind == MediaRecordKinds.Video && !videoGiven;
                 videoGiven |= video;
                 _motions.Add(new MediaTileMotion(tile, "bo:" + (instance?.key ?? "") + ":" + tile.Record?.id, context.Poi?.id ?? "", context.Preview,
-                    video ? context.Video : null, context.MediaKit, context.ReduceMotion, playing, Revealed));
+                    video ? context.Video : null, context.MediaKit, playing, Revealed));
             }
         }
 

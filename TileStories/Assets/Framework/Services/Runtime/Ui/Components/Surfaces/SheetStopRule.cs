@@ -1,4 +1,5 @@
-// The App tab's sheet stops: TsSheet's and the card's (its own options: CardSheetOptions, in Card).
+// The App tab's sheet stops, for TsSheet and the card.
+// One Back on a stops sheet: Full -> Half -> Peek; from Peek the sheet asks to close.
 using UnityEngine;
 
 namespace TileStories.Services
@@ -44,6 +45,9 @@ namespace TileStories.Services
         }
 
         public static bool CoversScreenTop(Stop stop) => stop == Stop.Full;
+
+        public static Stop BackFrom(Stop stop, bool oneStop) =>
+            stop == Stop.Full ? (oneStop ? Stop.Peek : Stop.Half) : stop == Stop.Half ? Stop.Peek : Stop.Dismissed;
 
         public static bool RevealsBlocks(Stop stop) => stop == Stop.Half || stop == Stop.Full;
 

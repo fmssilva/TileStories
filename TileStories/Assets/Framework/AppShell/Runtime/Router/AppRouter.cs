@@ -14,7 +14,6 @@ namespace TileStories.AppShell
         public RouterState State { get; } = new RouterState();
         public bool WallPictureOn { get; set; } = true;
         public Func<bool> InnerBack { get; set; }
-        public bool OwnsBackKey { get; set; }
         public Func<string, string> NameOf { get; set; } = DefaultName;
         public Func<string, string> PictureOf { get; set; } = _ => "";
 

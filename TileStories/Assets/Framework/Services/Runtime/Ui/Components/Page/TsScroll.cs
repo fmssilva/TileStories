@@ -1,4 +1,4 @@
-﻿// The page scroller: no bars, fades cuts, glides, reveals, places, drags.
+﻿// The page scroller: no bars; glides, pages, reveals, drags.
 // A glide runs over --ts-duration-slow or the client's seconds; Place is the one instant offset.
 using System;
 using System.Collections.Generic;
@@ -14,7 +14,7 @@ namespace TileStories.Services
         public const string Block = "ts-scroll";
         public const string CentreClass = Block + "--centre";
         public const string FadeStripToken = "--ts-fade-strip";
-        public const string GlideToken = "--ts-duration-slow";
+        public const string GlideToken = "--ts-duration-slow", PageToken = "--ts-duration";
         public const string GlideEase = "ease-out-cubic";
         public enum Mask { Off, Cut, Edges }
 
@@ -55,25 +55,60 @@ namespace TileStories.Services
             GlideTo(this, () => target.worldBound.y - contentContainer.worldBound.y, done);
 
         public static EffectHandle GlideTo(ScrollView scroll, Func<float> targetY, Action done = null, Action<float> drive = null, Action finish = null,
-            float seconds = float.NaN)
+            float seconds = float.NaN, float hold = 0f)
         {
             drive ??= y => Place(scroll, y);
             float Clamped() => Mathf.Clamp(targetY(), 0f, Mathf.Max(0f, scroll.verticalScroller.highValue));
-            float from = scroll.scrollOffset.y;
             if (float.IsNaN(seconds)) seconds = (float)EnterExitPresetRule.Seconds(UiMotion.TokenReader(scroll)(GlideToken));
-            if (!UiMotion.Plays(scroll, MotionRule.ScrollTo) || seconds <= 0 || Mathf.Abs(Clamped() - from) < 0.5f)
+            return Glide(scroll, scroll, MotionRule.ScrollTo, seconds, scroll.scrollOffset.y, hold > 0f ? targetY : Clamped, drive, finish, done, hold);
+        }
+
+        public static EffectHandle GlidePage(ScrollView scroll, float from, float to, Action<float> drive, Action done = null)
+        {
+            float seconds = (float)EnterExitPresetRule.Seconds(UiMotion.TokenReader(scroll)(PageToken));
+            return Glide(scroll, scroll.contentViewport, MotionRule.Transition, seconds, from, () => to, drive, null, done);
+        }
+
+        private static EffectHandle Glide(ScrollView scroll, VisualElement host, string kind, float seconds, float from, Func<float> to,
+            Action<float> drive, Action finish, Action done, float hold = 0f)
+        {
+            if (!UiMotion.Plays(scroll, kind)) seconds = 0f;
+            if (hold > 0f) return Held(scroll, host, Mathf.Max(0f, seconds), from, to, drive, finish, done, hold);
+            if (seconds <= 0 || Mathf.Abs(to() - from) < 0.5f)
             {
-                UiEffects.Driver.Cancel(scroll, EffectSlot.Motion);
-                drive(Clamped());
+                UiEffects.Driver.Cancel(host, EffectSlot.Motion);
+                drive(to());
                 finish?.Invoke();
                 done?.Invoke();
                 return null;
             }
             EventCallback<PointerDownEvent> grabbed = null;
-            grabbed = _ => UiEffects.Driver.Cancel(scroll, EffectSlot.Motion);
+            grabbed = _ => UiEffects.Driver.Cancel(host, EffectSlot.Motion);
             scroll.RegisterCallback(grabbed, TrickleDown.TrickleDown);
-            return UiEffects.Driver.Play(scroll, EffectSlot.Motion, seconds, 0, _ => EffectPose.Rest,
-                extra: t => drive(Mathf.Lerp(from, Clamped(), (float)EffectCurveRule.Ease(GlideEase, t))),
+            return UiEffects.Driver.Play(host, EffectSlot.Motion, seconds, 0, _ => EffectPose.Rest,
+                extra: t => drive(Mathf.Lerp(from, to(), (float)EffectCurveRule.Ease(GlideEase, t))),
+                finish: () => { scroll.UnregisterCallback(grabbed, TrickleDown.TrickleDown); finish?.Invoke(); }, done: done);
+        }
+
+        private static EffectHandle Held(ScrollView scroll, VisualElement host, float seconds, float from, Func<float> to, Action<float> drive,
+            Action finish, Action done, float hold)
+        {
+            float total = GlideToRule.Longest(seconds, hold), last = float.NaN;
+            EventCallback<PointerDownEvent> grabbed = null;
+            grabbed = _ => UiEffects.Driver.Cancel(host, EffectSlot.Motion);
+            scroll.RegisterCallback(grabbed, TrickleDown.TrickleDown);
+            return UiEffects.Driver.Play(host, EffectSlot.Motion, total, 0, _ => EffectPose.Rest,
+                extra: t =>
+                {
+                    float elapsed = (float)t * total, landing = to();
+                    float p = seconds > 0f ? Mathf.Clamp01(elapsed / seconds) : 1f;
+                    drive(Mathf.Lerp(from, landing, (float)EffectCurveRule.Ease(GlideEase, p)));
+                    bool landed = landing.Equals(last) && Mathf.Abs(scroll.scrollOffset.y - landing) <= GlideToRule.LandingTolerance;
+                    last = landing;
+                    if (t >= 1 || !GlideToRule.Held(elapsed, seconds, hold, landed)) return;
+                    UiEffects.Driver.Cancel(host, EffectSlot.Motion);
+                    done?.Invoke();
+                },
                 finish: () => { scroll.UnregisterCallback(grabbed, TrickleDown.TrickleDown); finish?.Invoke(); }, done: done);
         }
 

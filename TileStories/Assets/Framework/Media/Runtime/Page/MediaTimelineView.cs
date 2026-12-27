@@ -1,6 +1,6 @@
 // The gallery's Timeline view: the grid by the wall's periods.
-// The gallery's Timeline view (AT-209, M19; MD-07, 600): the filtered set as one gallery grid by the wall's periods (TimelineLanesRule), on TsTimeline's periods look; the chosen period lit (CTA). A visitor's scroll to another period writes the wall's clock (TimelineClockRule,
-// a sweep stops first); a move of the clock by anyone else, or a period chosen in the filter panel (Choose), glides its header to the top.
+// The filtered set as one grid by the wall's periods (TimelineLanesRule); the chosen period is lit.
+// A visitor's scroll to another period writes the wall's clock (TimelineClockRule).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -55,11 +55,10 @@ namespace TileStories.Media
             set => Timeline.style.display = value ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        public void Show(MediaSet set, IReadOnlyList<MediaRecord> records, bool reduceMotion)
+        public void Show(MediaSet set, IReadOnlyList<MediaRecord> records)
         {
             var time = _time?.Invoke();
             Listen(_clock?.Invoke());
-            Timeline.EnableInClassList(UiMotion.ReducedClass, reduceMotion);
             Timeline.ClearLanes();
             _lanes.Clear();
             _stops.Clear();

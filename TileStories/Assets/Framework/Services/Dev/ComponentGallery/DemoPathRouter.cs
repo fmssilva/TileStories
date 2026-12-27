@@ -16,7 +16,6 @@ namespace TileStories.DevTools
         public string View => "";
         public string Stop => "";
         public string Here => "";
-        public bool OwnsBackKey => false;
         public PathCrumbNames Crumb() => _crumb;
         public IReadOnlyList<PathRow> List() => Array.Empty<PathRow>();
         public void Go(string screen, string stop = null, bool reset = false) { }

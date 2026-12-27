@@ -1,6 +1,6 @@
 // Media's gallery page: the place's media as one filterable grid.
-// MD-107, md-01, U-MD4b: one grid under the family's overline, Grid | Timeline in words when there is a timeline (MediaTimelineView),
-// on the kit's TsScrollPage; in the dock over the wall its tiles print onto the wall by the skeleton (Skeleton.Print, a printed piece's tap opens its item, U-MD11).
+// One grid under the family's overline, Grid | Timeline when there is a timeline, on TsScrollPage.
+// In the dock over the wall its tiles print onto the wall (Skeleton.Print).
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,7 +33,6 @@ namespace TileStories.Media
         private ICardPreview _preview;
         private ICardVideo _video;
         private VideoPreviewPool _previews;
-        private bool _reduceMotion;
         private string _poiId = "";
         public TsDots Density { get; }
         public const long DensityShownMs = 1000;
@@ -171,12 +170,12 @@ namespace TileStories.Media
             {
                 ClearTiles();
                 Grid.Clear();
-                Timeline.Show(set, records, _reduceMotion);
+                Timeline.Show(set, records);
                 Print();
             }
             else
             {
-                Timeline.Show(null, null, _reduceMotion);
+                Timeline.Show(null, null);
                 DrawGrid(records);
             }
             ShowView();
@@ -287,9 +286,9 @@ namespace TileStories.Media
             Scale(Dock.Motion.TargetHeight);
         }
 
-        public void UseMotion(ICardPreview preview, ICardVideo video, bool reduceMotion, string poiId, VideoPreviewPool previews = null)
+        public void UseMotion(ICardPreview preview, ICardVideo video, string poiId, VideoPreviewPool previews = null)
         {
-            (_preview, _video, _reduceMotion, _poiId, _previews) = (preview, video, reduceMotion, poiId ?? "", previews);
+            (_preview, _video, _poiId, _previews) = (preview, video, poiId ?? "", previews);
             Refresh();
         }
 
@@ -302,7 +301,7 @@ namespace TileStories.Media
                 bool video = tile.Kind == MediaRecordKinds.Video && !videoGiven && _previews == null;
                 videoGiven |= video;
                 _motions.Add(new MediaTileMotion(tile, "gal:" + tile.Record?.id, _poiId, _preview, video ? _video : null, _media?.Settings,
-                    _reduceMotion, "", () => Root.panel != null && Root.resolvedStyle.display != DisplayStyle.None, true, _previews));
+                    "", () => Root.panel != null && Root.resolvedStyle.display != DisplayStyle.None, true, _previews));
             }
         }
 

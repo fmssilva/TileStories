@@ -185,6 +185,22 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void BackLastHere_AsksOnlyThePageShown_AndOnlyItsLastSteps()
+        {
+            var card = Page("card");
+            int inside = 0, last = 0;
+            card.BackInside = () => { inside++; return false; };
+            card.BackLast = () => { last++; return true; };
+            card.Open("poi:a", "card");
+            Assert.IsTrue(PathPage.BackLastHere(), "the card shown takes its last steps");
+            Assert.AreEqual((0, 1), (inside, last), "through its last hook only");
+            var item = Page("media");
+            item.Open("poi:a/m:1", "item");
+            Assert.IsFalse(PathPage.BackLastHere(), "the item shown has none; the card under it is not asked");
+            Assert.AreEqual(1, last);
+        }
+
+        [Test]
         public void Show_KeepsOneLine_ItsAddressFollowing()
         {
             var block = Page("full");

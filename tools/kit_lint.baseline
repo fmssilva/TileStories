@@ -381,7 +381,6 @@ Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-block-slot (domain
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-hero (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-menu (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-open-section (domain USS block)
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-pager (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-rim-light (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-section (domain USS block)
 Assets/Framework/Card/Runtime/Sheet/Screen/PoiCard.uss: .card-section-opener (domain USS block)
@@ -436,10 +435,6 @@ Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-panel (domain USS
 Assets/Framework/Wall/Runtime/Session/Screen/ArStatus.uss: .ar-pop (domain USS block)
 
 ## 10 path by hand · the path and Back outside the router (U-KIT-PAGE, U-KIT-GUARD2); a reason a line
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardHost.cs: OwnsBackKey x1 (back key) | why: finding 11: the card reads Escape itself (Sheet.Back) → router / PathPage: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardHost.cs: escapeKey x1 (back key) | why: finding 11: the card reads Escape itself (Sheet.Back) → router / PathPage: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: GoBack( x2 (back key) | why: not in U-KIT-AUDIT2: the card's inner Back chain (NavBackRule → Takeover.GoBack) outside the router: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Sheet/Screen/TakeoverView.cs: GoBack( x1 (back key) | why: not in U-KIT-AUDIT2: the full view's own GoBack, called by the card's Back chain: U-CL-CARD-MOTION
 
 ## 11 raw controls · raw Unity controls and own taps outside the kit (U-KIT-GUARD2 snapshot, U-KIT-AUDIT2 findings); a reason a line
 Assets/Framework/Card/Runtime/ArPlacement/Screen/PlacedModelChipView.cs: new Button( x2 (raw control) | why: not in U-KIT-AUDIT2: plain buttons on the placed-model chip → TsChip/TsIconButton: U-CL-CARD-3
@@ -485,32 +480,11 @@ Assets/Framework/Find/Runtime/Screen/Results/ResultsListView.cs: new Button( x1 
 Assets/Framework/WallTime/Runtime/Control/Screen/TimeControlView.cs: new Button( x2 (raw control) | why: finding 28: plain buttons → TsIconButton: WallTime's U-CL round (F17)
 
 ## 12 motion read · motion read outside the gate UiMotion.Of (U-KIT-GUARD2 snapshot); a reason a line
-Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs: ReduceMotion x3 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Blocks/About/HeaderBlockView.cs: _reduceMotion x10 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Blocks/CardContextBuilder.cs: ReduceMotion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Blocks/CardContextBuilder.cs: reduce_motion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Blocks/Media/GalleryMediaLook.cs: ReduceMotion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Data/CardConfigData.cs: reduce_motion x1 (motion read) | why: finding 3: the wall data's reduce_motion feeds the card's own flag; leaves with it: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Elements/CarouselElement.cs: ReduceMotion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Elements/ComposedBlockView.cs: ReduceMotion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Elements/ElementMotion.cs: ReduceMotion x4 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Navigation/Screen/CardPagerView.cs: ReduceMotion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Navigation/Screen/CardPagerView.cs: _reduceMotion x3 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Navigation/Screen/NavController.cs: ReduceMotion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Sheet/Screen/IBlockView.cs: ReduceMotion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Sheet/Screen/OpenSectionView.cs: ReduceMotion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Sheet/Screen/OpenSectionView.cs: _reduceMotion x3 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardHost.cs: ReduceMotion x2 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardHost.cs: ThemeController.Motion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Sheet/Screen/PoiCardSheetView.cs: ReduceMotion x3 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Card/Runtime/Sheet/Screen/SectionSheets.cs: ReduceMotion x1 (motion read) | why: finding 3: the card's own motion flag (context.ReduceMotion from the wall data) → UiMotion.Of: U-CL-CARD-MOTION
-Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs: _reduceMotion x5 (motion read) | why: finding 3: the card's flag reaches Media via PoiCardHost → AppMediaHost → UiMotion.Of: U-CL-CARD-MOTION
 
 ## 13 hand scroll · scroll by hand outside TsScroll / PathPage (U-KIT-GUARD2 snapshot); a reason a line
 Assets/Framework/Card/Runtime/Blocks/Media/GalleryBlockView.cs: scrollOffset= x1 (hand scroll) | why: finding 5: the plain ScrollView's offset by hand → TsScroll: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Blocks/Visit/RelatedBlockView.cs: scrollOffset= x1 (hand scroll) | why: finding 5: the plain ScrollView's offset by hand → TsScroll: U-CL-CARD-3
 Assets/Framework/Card/Runtime/Navigation/Screen/DrawerTreeNavView.cs: scrollOffset= x1 (hand scroll) | why: finding 5: the plain ScrollView's offset by hand → TsScroll: U-CL-CARD-3
-Assets/Framework/Card/Runtime/Navigation/Screen/NavController.cs: scrollOffset= x1 (hand scroll) | why: finding 4: the nav jump glides then holds its landing (NavScrollRule.JumpDone) with a frozen spy; TsScroll.GlideTo has no hold: U-CL-CARD-MOTION
 Assets/Framework/Card/Runtime/Sheet/Screen/CardShowMark.cs: ScrollTo( x1 (hand scroll) | why: finding 5: hand ScrollTo → TsScroll.GlideTo; the show mark moves to Helpers.Show (C13): U-CL-CARD-WORLD
 Assets/Framework/Services/Runtime/Ui/Components/Timeline/TsTimeline.cs: scrollOffset= x2 (hand scroll) | why: not a hand glide: Drive is TsScroll.GlideTo's drive callback (and the snap/period hold); the refill reset to top is the other: U-KIT-SKEL
 

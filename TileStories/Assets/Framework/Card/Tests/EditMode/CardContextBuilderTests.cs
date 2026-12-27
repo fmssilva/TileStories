@@ -1,3 +1,5 @@
+// What a card is bound with, on the real LivingRoom wall.
+// Expected words are read from their sources, never retyped.
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -12,15 +14,11 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // CardContextBuilder (_3.1 15.4.2): what a card is bound with, decided once for both hosts. On the REAL LivingRoom wall (its en + pt
-    // Languages, its glossary, the framework's word files); expected words are read from their sources, never retyped. The hosts'
-    // real cards (PoiCardSceneTests, PoiCardLanguageSceneTests, CardGalleryTests) prove the context reaches every block.
     [Category("Card")]
     public class CardContextBuilderTests
     {
         private static WallConfigData Wall() => TestWall.Load();
 
-        // A word of the framework's word files in one language, as the table itself holds it
         private static string TableWord(string key, string lang) => WordKeyChecks.Framework.Get(key, lang, "expert");
 
         [Test]
@@ -63,13 +61,34 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(TableWord(CardStrings.Keys.Close, "pt"), context.Strings.Get(CardStrings.Keys.Close), "the card's words in Portuguese");
             var keep = wall.card_settings.glossary.First(g => g.term == "keep");
             Assert.AreEqual(new WordAt("pt", "expert").Of(keep.definition), context.Glossary.Definition("keep"), "the glossary in Portuguese");
-            Assert.IsFalse(context.ReduceMotion, "the shipped wall moves");
-
-            wall.card_settings.container.reduce_motion = true;
             wall.card_settings.strings.Add(new WordEntry { key = CardStrings.Keys.Close, cells = { new ScopeCell("pt", "Sair") } });
             var again = CardContextBuilder.Build(new BlockBindContext(), lamp, wall, wall.card_settings, "pt", WordKeyChecks.Framework);
             Assert.AreEqual("Sair", again.Strings.Get(CardStrings.Keys.Close), "a wall's own wording wins over the framework's");
-            Assert.IsTrue(again.ReduceMotion, "Reduce Motion reaches the card");
+        }
+
+        [Test]
+        public void AnOldWallWithReduceMotion_StillLoads_TheKeyIgnored_AndTheContextHasNoMotionOfItsOwn()
+        {
+            var wall = Wall();
+            var c = wall.card_settings.container;
+            c.open_stop = CardOptions.StopHalf;
+            c.peek_next_card = false;
+            string json = JsonUtility.ToJson(wall);
+            const string Container = "\"container\":{";
+            Assert.AreEqual(1, Regex.Matches(json, Regex.Escape(Container)).Count, "precondition: one container in the saved wall");
+            string old = json.Replace(Container, Container + "\"reduce_motion\":true,");
+            StringAssert.Contains("\"reduce_motion\":true", old, "precondition: the old key is in the text");
+
+            var loaded = JsonUtility.FromJson<WallConfigData>(old);
+            Assert.AreEqual(CardOptions.StopHalf, loaded.card_settings.container.open_stop, "the container's other fields load");
+            Assert.IsFalse(loaded.card_settings.container.peek_next_card);
+            Assert.AreEqual(c.half_max_ratio, loaded.card_settings.container.half_max_ratio);
+            Assert.AreEqual(wall.pois.Count, loaded.pois.Count, "and the rest of the wall");
+            Assert.IsNull(typeof(CardContainerSettings).GetField("reduce_motion"), "the wall data has no motion switch of the card's own");
+            Assert.IsNull(typeof(BlockBindContext).GetField("ReduceMotion"), "nor the card's context");
+            var context = CardContextBuilder.Build(new BlockBindContext(), loaded.pois.First(p => p.id == "lamp"), loaded, loaded.card_settings, "en",
+                WordKeyChecks.Framework);
+            Assert.IsNotNull(context.Settings, "the old wall's card binds");
         }
 
         [Test]
@@ -79,7 +98,6 @@ namespace TileStories.Editor.Tests
             var context = CardContextBuilder.Build(null, lamp, null, null, "pt", WordKeyChecks.Framework);
             Assert.IsNotNull(context.Settings, "a missing settings object reads as the defaults");
             Assert.AreEqual("pt", context.At.Lang, "the card's words are read in its language only");
-            Assert.IsFalse(context.ReduceMotion);
         }
 
         [Test]
@@ -95,8 +113,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void BothHosts_BuildTheirContextHere_NeverByHand()
         {
-            // - the two hosts once copied the same words / glossary / fallback wiring by hand; one copy drifting is how a block reads
-            //   one language on the wall and another in the gallery
             foreach (string path in new[] { FrameworkPaths.Cards + "/PoiCardHost.cs", FrameworkPaths.CardDev + "/CardGalleryHarness.cs" })
             {
                 string code = Regex.Replace(File.ReadAllText(path), @"//.*", "");

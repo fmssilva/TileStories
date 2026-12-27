@@ -1,3 +1,5 @@
+// Open Block buttons and system Back (Escape), with real input.
+// Back closes the full view, steps the sheet down, closes at Peek; nothing when Back Button = none.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,16 +16,11 @@ using TileStories.Services;
 
 namespace TileStories.Tests
 {
-    // _3.2 step 4 on the REAL LivingRoomScene, with real input: The Lamp's Open Block buttons (a real tap scrolls the card to their
-    // block, through the same NavController every element uses), and system Back -- the Escape key of a real Input System keyboard
-    // (where Android's Back arrives in a Unity player): it closes the full view, steps the sheet down Full -> Half -> Peek, closes the
-    // card at Peek like the X, and does nothing with Back Button = none. First of all: Escape is not already taken by the search.
     public partial class PoiCardNavSceneTests
     {
         private BackgroundSafeInput _backgroundInput;
         private Keyboard _keyboard;
 
-        // The keyboard a test presses goes away with the test (and the input settings it was added under are given back)
         [UnityTearDown]
         public IEnumerator RemoveTheTestKeyboard()
         {
@@ -34,8 +31,6 @@ namespace TileStories.Tests
             yield break;
         }
 
-        // A real press and release of Escape on an Input System keyboard (added under BackgroundSafeInput: a run with Unity in the
-        // background still delivers it), one frame each, the way a person's key arrives
         private IEnumerator PressEscape()
         {
             if (_keyboard == null)
@@ -49,12 +44,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // ---------------- Escape and the search (the probe the brief asks for BEFORE Back is wired) ----------------
-
-        // The search UI listens to Escape nowhere in its own code, but its TextField is UI Toolkit's: does a real Escape change anything the
-        // search shows? In this scene UI Toolkit takes its input from the EventSystem's InputSystemUIInputModule, so a real Escape reaches
-        // the focused field as ONE NavigationCancelEvent (the UI Cancel action; no KeyDownEvent) -- found by probing it, 2026-10-15. The
-        // precondition is that this cancel really arrived; then the words, the search, its results and the focus are all unchanged
         [UnityTest]
         public IEnumerator Escape_WhileTheSearchFieldHoldsTheWords_LeavesTheSearchAsItWas()
         {
@@ -64,7 +53,7 @@ namespace TileStories.Tests
             var cancels = new List<VisualElement>();
             Host.Root.RegisterCallback<NavigationCancelEvent>(e => cancels.Add(e.target as VisualElement), TrickleDown.TrickleDown);
             field.Focus();
-            string typed = PlaceText.Editor(ConfigCopy().pois.Single(p => p.id == "lamp").name);   // the wall's own word for the Lamp, read from its config
+            string typed = PlaceText.Editor(ConfigCopy().pois.Single(p => p.id == "lamp").name);
             field.value = typed;
             yield return Wait(0.4f);
             Assert.AreEqual(typed, Host.Query, "precondition: the search ran on the typed words");
@@ -84,9 +73,6 @@ namespace TileStories.Tests
             Assert.AreSame(focused, field.panel.focusController.focusedElement, "and the focus");
         }
 
-        // ---------------- Open Block: a real tap on The Lamp's buttons ----------------
-
-        // The Lamp's pill-row Actions block and its Open Block rows, read from the wall's own config (never re-typed)
         private (string Block, List<string> Targets) LampsOpenBlockButtons()
         {
             var lamp = ConfigCopy().pois.Single(p => p.id == Lamp);
@@ -103,7 +89,6 @@ namespace TileStories.Tests
             return default;
         }
 
-        // The bound Actions view of a block of the open card, and its button that opens `target`
         private ActionsBlockView.Action OpenBlockButton(string actionsBlock, string target)
         {
             var slot = Slot(actionsBlock);
@@ -119,7 +104,6 @@ namespace TileStories.Tests
             Assert.AreEqual(2, targets.Count, "precondition: two Open Block rows, to two DIFFERENT blocks");
             Assert.AreNotEqual(targets[0], targets[1]);
             yield return Open(Lamp, SheetStopRule.Stop.Full);
-            // - at Full's geometry (where the jump lands): the first target lands without the clamp, the second one is the card's end
             Assert.Less(Sheet.Stack.LandingTop(Slot(targets[0])), Range - OnePixel, "precondition: " + targets[0] + " can land at the top without the clamp");
             var view = Sheet.Stack.BoundViews.OfType<ActionsBlockView>().Single(v => Sheet.Stack.SlotOf(v) == Slot(actions));
             CollectionAssert.AreEqual(new[] { BuiltInBlocks.ActionShowOnWall, BuiltInBlocks.ActionOpenBlock, BuiltInBlocks.ActionOpenBlock },
@@ -127,7 +111,6 @@ namespace TileStories.Tests
             Assert.AreEqual(Sheet.Stack.HeadingOf(Sheet.Stack.BoundViews.Single(v => Sheet.Stack.SlotOf(v) == Slot(targets[0]))).Words,
                 OpenBlockButton(actions, targets[0]).Label.text, "a button with no words of its own says its block's heading");
 
-            // - the pill row as a visitor sees it, with the Open Block icon (judged item by item in _3.2's step 4 proof)
             Scroll.ScrollTo(view.Root);
             yield return CardTestInput.Settle(0.3f);
             yield return Capture("Card_OpenBlock_PillRow_Lamp_390");
@@ -164,8 +147,6 @@ namespace TileStories.Tests
                 "the button to the deleted block is gone; Show On The Wall and the other Open Block stay");
         }
 
-        // ---------------- system Back: real Escape presses ----------------
-
         [UnityTest]
         public IEnumerator RealEscapePresses_CloseTheFullView_ThenStepFullHalfPeek_ThenCloseTheCardLikeTheX()
         {
@@ -198,27 +179,63 @@ namespace TileStories.Tests
         }
 
         [UnityTest]
-        public IEnumerator BackButtonNone_RealEscapeLeavesTheCardAsItIs_AndSwitchingItBackLiveStepsDownAgain()
+        public IEnumerator BackButtonNone_RealEscapeGoesBackAlongThePath_AndSwitchingItBackLiveStepsDownAgain()
         {
             yield return Push(c => c.card_settings.navigation.back_button = CardOptions.BackButtonNone);
             yield return Open(Lamp, SheetStopRule.Stop.Full);
-            IBlockHost host = Sheet;
-            host.OpenTakeover("Back test", 1, 0, (takeover, container, media, page) => container.Add(new Label("page")));
-            yield return null;
+            Assert.AreEqual(CardPath.AddressOf(Lamp), ScreenRouter.Current.Here, "precondition: the card's line is the path's page shown");
 
-            yield return PressEscape();
             yield return PressEscape();
             yield return CardTestInput.Settle();
-            Assert.IsTrue(Sheet.Takeover.IsOpen, "none: the full view stays open");
-            Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "none: the card stays at Full");
-            Assert.AreEqual(Lamp, SelectionEventBus.CurrentPoiId, "none: still selected");
+            Assert.IsFalse(Sheet.IsOpen, "none: no step down, the path's Back closes the card");
+            Assert.AreEqual("", ScreenRouter.Current.Here, "its line left the path");
+            Assert.IsNull(SelectionEventBus.CurrentPoiId, "like the X");
 
-            // - the option is live: the next press follows the wall's new setting (a live edit rebinds the open card)
             yield return Push(c => c.card_settings.navigation.back_button = CardOptions.BackButtonStepDown);
-            Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "precondition: the live edit kept the card's stop");
-            Assert.IsFalse(Sheet.Takeover.IsOpen, "precondition: a rebind replaces the full view of the old card (PoiCardSheetView.Show)");
+            yield return Open(Lamp, SheetStopRule.Stop.Full);
             yield return PressEscape();
             Assert.AreEqual(SheetStopRule.Stop.Half, Sheet.Stop, "step_down again: Full -> Half");
+        }
+
+        [UnityTest]
+        public IEnumerator TheRoutersBack_WalksTheCardsInnerSteps_ThroughItsPathPage_ThenItsLine()
+        {
+            var router = ScreenRouter.Current;
+            Assert.IsNotNull(router, "precondition: the app's router");
+            yield return Open(Lamp, SheetStopRule.Stop.Full);
+            string card = CardPath.AddressOf(Lamp);
+            Assert.AreEqual(card, router.Here, "precondition: the card's line is Here");
+
+            Sheet.Overlay.Open("back-test", new VisualElement(), null);
+            Assert.IsTrue(Sheet.Overlay.IsOpen, "precondition: a menu over the card");
+            Assert.AreEqual("inner", router.Back(), "‹ 1: an inner step");
+            Assert.IsFalse(Sheet.Overlay.IsOpen, "the menu closed");
+            Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "and only that");
+            Assert.AreEqual(card, router.Here);
+
+            string block = Nav.Model.Sections[0].Targets[0];
+            Sheet.OpenFullView(block);
+            yield return CardTestInput.Settle(0.4f);
+            Assert.IsTrue(Sheet.Takeover.IsOpen, "precondition: the block's full view");
+            Assert.AreNotEqual(card, router.Here, "precondition: its own line on the path (" + router.Here + ")");
+            router.Back();
+            yield return CardTestInput.Settle(0.4f);
+            Assert.IsFalse(Sheet.Takeover.IsOpen, "‹ 2: the full view closed");
+            Assert.AreEqual(card, router.Here, "the card's line again");
+            Assert.AreEqual(SheetStopRule.Stop.Full, Sheet.Stop, "the card where it was");
+
+            Assert.AreEqual("inner", router.Back());
+            Assert.AreEqual(SheetStopRule.Stop.Half, Sheet.Stop, "‹ 3: Full -> Half");
+            yield return CardTestInput.Settle();
+            Assert.AreEqual("inner", router.Back());
+            Assert.AreEqual(SheetStopRule.Stop.Peek, Sheet.Stop, "‹ 4: Half -> Peek");
+            Assert.AreEqual(card, router.Here, "still the card's line");
+            yield return CardTestInput.Settle();
+            router.Back();
+            yield return CardTestInput.Settle();
+            Assert.IsFalse(Sheet.IsOpen, "‹ 5: at Peek the card closes like the X");
+            Assert.IsNull(SelectionEventBus.CurrentPoiId);
+            Assert.AreEqual("", router.Here, "the path is empty");
         }
     }
 }

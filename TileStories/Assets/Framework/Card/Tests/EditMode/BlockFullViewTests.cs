@@ -1,3 +1,5 @@
+// "Open in full view" for any block, on a real sheet.
+// The full view binds a second pooled view and unbinds it before the takeover returns its files.
 using System;
 using System.IO;
 using System.Linq;
@@ -12,11 +14,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // "Open in full view" for any block (_3.2 step 12, BlockFullView) on a REAL sheet with The Lamp's real card, the shipped words and the
-    // wall's real media folder: the full view binds a SECOND pooled view of the block's kind through the takeover's own scope while the card's
-    // own view stays bound and keeps its files; leaving unbinds that view BEFORE the takeover gives its files back and returns it to the pool;
-    // the full view survives a rebind of the same point (a language switch, a live edit, reduce motion) and closes for another point, Back,
-    // a lowered card and a block not on the card. The owners handed over and back with real input are PoiCardExpandableSceneTests'.
     [Category("Card")]
     public class BlockFullViewTests
     {
@@ -63,17 +60,15 @@ namespace TileStories.Editor.Tests
             Assert.IsInstanceOf<GalleryBlockView>(full, "a view of the same kind");
             Assert.AreNotSame(cards, full, "a SECOND view: the card's own is not moved");
             Assert.AreSame(cards, sheet.Stack.ViewOfBlock("block_29"), "the card's view is still bound in its slot");
-            // - parent is the LOGICAL parent in UI Toolkit: the ScrollView, whose content container holds it (hierarchy.parent)
             Assert.AreSame(sheet.FullView.Scroll, full.Root.parent, "drawn in the full view's own scroll...");
             Assert.AreSame(sheet.FullView.Scroll.contentContainer, full.Root.hierarchy.parent);
             Assert.AreSame(sheet.Takeover.Page, sheet.FullView.Scroll.parent, "...on the takeover's page");
             Assert.IsTrue(full.Root.ClassListContains(BlockFullView.BlockClass), "growing to the page's height");
             Assert.AreEqual(cardFiles, sheet.Stack.HeldMediaOf("block_29"), "the card's files are untouched");
             Assert.Greater(sheet.Takeover.HeldMedia, 0, "the full view loads its own through its own scope");
-            // - the head's title (AP1b): the words its row would show
             Assert.AreEqual("In pictures", sheet.Takeover.TitleText, "the head's title: the words its row would show");
 
-            Assert.IsTrue(sheet.Back(), "Back closes the full view first");
+            Assert.IsTrue(sheet.Sheet.Back(true), "Back closes the full view first");
             Assert.IsFalse(sheet.FullView.IsOpen);
             Assert.IsNull(sheet.FullView.View);
             Assert.IsNull(full.Root.parent, "the second view left the page");
@@ -128,20 +123,17 @@ namespace TileStories.Editor.Tests
             ShowCard(sheet, wall, media);
             sheet.OpenFullView("block_2");
 
-            // - the language switch: the same point bound again -- the full view stays, drawn in Portuguese
             ShowCard(sheet, wall, media, language: "pt");
             Assert.IsTrue(sheet.FullView.IsOpen, "still open after the language switch");
             Assert.AreEqual("block_2", sheet.FullView.BlockKey);
             Assert.AreEqual("A história", sheet.Takeover.Bar.TitleText, "its head's name in the new language");
 
-            // - a live edit that turns Reduce Motion on: the same point again, the full view bound with it
-            wall.card_settings.container.reduce_motion = true;
+            wall.card_settings.container.peek_next_card = !wall.card_settings.container.peek_next_card;
             ShowCard(sheet, wall, media, language: "pt");
             Assert.IsTrue(sheet.FullView.IsOpen, "still open after a live edit");
             Assert.IsInstanceOf<RichTextBlockView>(sheet.FullView.View, "a view of the kind bound again");
             CollectionAssert.DoesNotContain(sheet.Stack.BoundViews, sheet.FullView.View, "never one the card itself is showing");
 
-            // - a live edit that deletes the block: nothing to reopen
             var poi = wall.pois.Single(p => p.id == Lamp);
             var removed = poi.card.blocks.Single(b => b.key == "block_2");
             poi.card.blocks.Remove(removed);

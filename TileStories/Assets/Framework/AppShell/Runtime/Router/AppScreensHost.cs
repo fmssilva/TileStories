@@ -76,8 +76,7 @@ namespace TileStories.AppShell
             NoticesLayer = Layer(LayerClass);
             EntryLayer = Layer(LayerClass);
             AppScreens.Router.Changed += OnChanged;
-            AppScreens.Router.OwnsBackKey = true;
-            AppScreens.Router.InnerBack = () => Helpers.Back() || QuestionBack() || PathPage.BackInsideHere() || WorldStage.Current?.ReturnLaid() == true || GalleryOffTheWall() || CardInnerBack();
+            AppScreens.Router.InnerBack = () => Helpers.Back() || QuestionBack() || PathPage.BackInsideHere() || WorldStage.Current?.ReturnLaid() == true || GalleryOffTheWall() || LastSteps();
             AppFormatHost.Apply();
         }
 
@@ -94,7 +93,6 @@ namespace TileStories.AppShell
             if (AppScreens.Router != null)
             {
                 AppScreens.Router.Changed -= OnChanged;
-                AppScreens.Router.OwnsBackKey = false;
                 AppScreens.Router.InnerBack = null;
             }
             if (_sheet != null) _sheet.StopChanged -= OnCardStop;
@@ -171,15 +169,14 @@ namespace TileStories.AppShell
         {
             var shows = _wall != null ? GuideTourHost.Of(_wall)?.Shows : null;
             if (shows != null && shows.Playing) shows.Stop();
-            if (KeyKeptByCard()) return;
             if (AppScreens.Router.Back() == null) ToBackground();
         }
 
-        private bool KeyKeptByCard()
+        private static bool LastSteps()
         {
-            if (_sheet == null || !_sheet.IsOpen || _card == null || _sheet.BackStepsDown || AppScreens.Router.State.Overlays.Count > 0) return false;
-            string card = CardPath.AddressOf(_card.ShownPoiId), here = AppScreens.Router.Here;
-            return here == "" || here == card || here.StartsWith(card + "/");
+            var path = AppScreens.Router.State.History;
+            if (path.Count < 2) return PathPage.BackLastShown();
+            return path[path.Count - 1].Screen == AppScreens.Router.View && PathPage.BackLastHere();
         }
 
         private static bool QuestionBack()
@@ -189,16 +186,6 @@ namespace TileStories.AppShell
         }
 
         private static bool GalleryOffTheWall() => MediaPageMount.Current?.View.IsOpen != true && MediaGalleryMount.Current?.ToScreen() == true;
-
-        private bool CardInnerBack()
-        {
-            if (_sheet == null || !_sheet.IsOpen || _card == null) return false;
-            var path = AppScreens.Router.State.History;
-            if (path.Count < 2) return _sheet.Back();
-            var shown = path[path.Count - 1];
-            if (AppScreens.Router.View != shown.Screen || shown.Address != CardPath.AddressOf(_card.ShownPoiId)) return false;
-            return _sheet.InnerBack(path.Count == 2);
-        }
 
         private void OnApplicationFocus(bool focused)
         {

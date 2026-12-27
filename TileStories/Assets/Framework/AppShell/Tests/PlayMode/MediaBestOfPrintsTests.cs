@@ -1,4 +1,5 @@
-// Best of prints (Explicit; U-MD12c, MD-676 in U-MD4b): Best of, motion, wow, captions; TestEvidence/U-MD4b/<id>.png at x2 (390 pt on 780 px).
+// Best of prints (Explicit): motion, wow and captions.
+// Saved to TestEvidence/U-MD4b/<id>.png at x2 (390 pt on 780 px).
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -58,6 +59,7 @@ namespace TileStories.Tests
             if (place != null && _before != null) place.media = _before;
             _before = null;
             LookAs("premium", "light");
+            VisitorMotion.Restore();
             yield return null;
         }
 
@@ -248,18 +250,12 @@ namespace TileStories.Tests
             using (new CardTestInput.FixedGameViewSize(390, 844))
             {
                 for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
-                var container = Session.Config.card_settings.container;
-                bool before = container.reduce_motion;
-                container.reduce_motion = true;
-                try
-                {
-                    yield return OpenCardAtTheBestOf(Records());
-                    yield return CardTestInput.Settle(1.5f);
-                    yield return Print("reduce_motion");
-                    var look = LookOf(BuiltInBlocks.GalleryBestOf);
-                    Debug.Log("[U-MD12c] reduce motion: " + string.Join(", ", look.Motions.Select(m => m.Tile.Record.id + " " + m.Motion + " ring " + (m.Ring != null))));
-                }
-                finally { container.reduce_motion = before; }
+                VisitorMotion.Reduced();
+                yield return OpenCardAtTheBestOf(Records());
+                yield return CardTestInput.Settle(1.5f);
+                yield return Print("reduced_motion");
+                var look = LookOf(BuiltInBlocks.GalleryBestOf);
+                Debug.Log("[U-MD12c] reduce motion: " + string.Join(", ", look.Motions.Select(m => m.Tile.Record.id + " " + m.Motion + " ring " + (m.Ring != null))));
             }
         }
 

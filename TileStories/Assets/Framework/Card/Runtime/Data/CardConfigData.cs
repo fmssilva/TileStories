@@ -182,7 +182,6 @@ namespace TileStories.Data
         public bool keep_audio_on_close = true;
         public string audio_when_another_starts = CardOptions.AudioSwitch;
         public bool audio_android_output_poll;
-        public bool reduce_motion;
         public bool peek_next_card = true;
 
         public const float HalfMaxRatioMin = 0.25f;

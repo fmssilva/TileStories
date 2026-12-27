@@ -1,3 +1,5 @@
+// Show After Reading across the layouts, with real scrolls and taps.
+// One rule for the three layouts; pages wait until every section was read to its end.
 using System;
 using System.Collections;
 using System.Linq;
@@ -13,13 +15,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Show After Reading across the layouts (_3.2 step 14, ContentSeenRule.HasReadCard: ONE rule the three layouts share) on the REAL
-    // LivingRoomScene with real wheel scrolls and real taps, a fresh in-memory card state (nothing read before). The Lamp's true / false
-    // question (block_44, Show After Reading) waits for the card to be read:
-    //   - scroll: the end of the one stack is the end of the card (unchanged): half way it waits, at the end it shows
-    //   - pages: one section at a time -- the end of the SHORTEST section is not the card; only once every
-    //     section was read to its end does the question show. Tabs park sections the same way (CardLayoutView.Reading): the rule's case by
-    //     case is CardLocalStateTests.TheCard_IsRead_WhenTheShownPartIsAtItsEnd_AndEverySectionSetAsideWasReadToItsEnd
     [Category("Card")]
     public class PoiCardShowAfterReadingSceneTests : SearchSceneFixture
     {
@@ -41,13 +36,10 @@ namespace TileStories.Tests
             yield break;
         }
 
-        // ---------------- helpers ----------------
-
         private IEnumerator UseLayout(string layout)
         {
             var copy = ConfigCopy();
             copy.card_settings.navigation.layout = layout;
-            // - the tabs and pages layouts' own switch, the Family Pager, draws only while the Navigation Bar is off
             copy.card_settings.navigation.bar.enabled = false;
             CardHost.Of(Session).ApplyCardSettings(copy);
             yield return CardTestInput.Settle(0.3f);
@@ -72,14 +64,12 @@ namespace TileStories.Tests
             Assert.IsTrue(Stack.TryGetEntryOfBlock(Question, out _), "precondition: The Lamp holds the waiting question");
         }
 
-        // No jump gliding, no page sliding
         private IEnumerator Rested()
         {
-            for (int frame = 0; frame < 600 && (Nav.IsJumping || Sheet.Root.ClassListContains(CardPagerView.SettlingClass)); frame++) yield return null;
+            for (int frame = 0; frame < 600 && (Nav.IsJumping || Sheet.Pager.Turning); frame++) yield return null;
             yield return CardTestInput.Settle(0.3f);
         }
 
-        // Real wheel notches down to the end of what the stack shows now
         private IEnumerator ReadToTheEnd(string what)
         {
             for (int notch = 0; notch < 400 && Scroll.scrollOffset.y < Range - ContentSeenRule.EndTolerance; notch++)
@@ -88,7 +78,6 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(Scroll.scrollOffset.y, Range - ContentSeenRule.EndTolerance - OnePixel, "precondition: " + what + " read to its end");
         }
 
-        // A real tap on the Family Pager's chevron towards section `index`, as many times as it takes
         private IEnumerator TurnTo(int index)
         {
             var pager = Sheet.Slots.TopView as FamilyPagerNavView;
@@ -102,8 +91,6 @@ namespace TileStories.Tests
             Assert.AreEqual(index, Sheet.Layout.ShownSection, "precondition: the chevrons turned to page " + index);
         }
 
-        // In a layout of one section at a time: the shortest section first, then every other one read to its
-        // end, the question waiting until the last
         private IEnumerator ReadSectionBySection(Func<int, IEnumerator> show)
         {
             var sections = Nav.Model.Sections;
@@ -126,8 +113,6 @@ namespace TileStories.Tests
             Assert.IsTrue(Stack.ContentSeen);
             Assert.IsTrue(Nav.Model.Sections.SelectMany(s => s.Targets).Contains(Question), "and it is a target of the rebuilt map");
         }
-
-        // ---------------- the three layouts ----------------
 
         [Category("CardSmoke")]
         [UnityTest]

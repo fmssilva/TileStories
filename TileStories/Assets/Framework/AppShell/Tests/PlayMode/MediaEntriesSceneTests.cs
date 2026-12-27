@@ -1,3 +1,5 @@
+// Entries into Media from the card on the real LivingRoom.
+// A tile tap opens that item, Back returns to the card; "Explore all" opens the gallery.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,9 +16,6 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The entries into Media from the card on the REAL LivingRoom (U-MD12; MD-326 as MediaEntryRule reads it): the painting's set made
-    // explicit gets the Best of in About; a real tap on a tile opens that item (the way in CardBlock, the list All), the router's Back
-    // returns to the card and ClosePath empties the path; "Explore all" opens Media's gallery (SeeAll; the card's own page, MD-677), and so
     [Category("AppShell")]
     [Category("Media")]
     public class MediaEntriesSceneTests : SearchSceneFixture
@@ -44,14 +43,10 @@ namespace TileStories.Tests
             new MediaRecord { id = "m_e_tower", file = "images/castle_photo_1.jpg" },
         };
 
-        private bool _reduceBefore;
-        private bool _reduceSet;
-
         [UnityTearDown]
         public IEnumerator Restore()
         {
-            if (_reduceSet) Session.Config.card_settings.container.reduce_motion = _reduceBefore;
-            _reduceSet = false;
+            VisitorMotion.Restore();
             if (Media.IsOpen) Media.Close();
             AppScreens.Router?.ClosePath();
             CardHost.Of(Session)?.UseMedia(null);
@@ -275,9 +270,8 @@ namespace TileStories.Tests
         public IEnumerator ReduceMotion_KeepsEveryTileStill_NoRing_The3DShowsItsEntryView()
         {
             for (int i = 0; i < 120 && Session.Config == null; i++) yield return null;
-            _reduceBefore = Session.Config.card_settings.container.reduce_motion;
-            _reduceSet = true;
-            Session.Config.card_settings.container.reduce_motion = true;
+            VisitorMotion.Reduced();
+            yield return null;
             yield return OpenCardAtTheBestOf(MotionRecords());
             var model = BestOf.MotionOf("m_e_model");
             Assert.AreEqual(MediaTileMotionRule.Motion.Still, model.Motion);

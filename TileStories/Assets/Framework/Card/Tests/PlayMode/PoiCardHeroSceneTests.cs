@@ -1,3 +1,5 @@
+// The header's hero on the real LivingRoomScene.
+// Motion on the test's clock, still under Reduce Motion; words keep 4.5:1 on every hero picture.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,17 +19,11 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // The header's hero on the REAL LivingRoomScene (_3.3 P4.4a, S4a; HeroRule / HeroMotionRule / HeroActionsRule): the hero is the
-    // screen at Full, its words whole at Half (the hero's sticky action is the Navigation Bar's option: its fixture's); the drift, the zoom, the parallax and the words' rise run on
-    // the test's clock and stop under Reduce Motion (frame sequences saved for the eye); the glow lies only behind the words, a fade with no
-    // edge; and every word keeps 4.5:1 against the picture right about its letters on every hero picture of the wall, EN / PT, light / dark
     [Category("Card")]
     public class PoiCardHeroSceneTests : SearchSceneFixture
     {
-        // The card's own Peek stop, the app's bar aside (SearchSceneFixture.TheCardsOwnPeek)
         protected override bool TheCardsOwnPeek => true;
 
-        // A fresh wall before every test: every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back
         protected override string ReloadsEachTest => "every test hands the card its own manual devices (audio, video, preview or AR output), which no reset gives back";
 
         protected PoiCardSheetView Sheet => Card.Sheet;
@@ -42,7 +38,6 @@ namespace TileStories.Tests
 
         protected const string Domain = "Hero";
 
-        // The hero's words over a picture read at 4.5:1 (the project's contrast policy for words over a picture; the cloud is worked out for it)
         protected const float HeroWordsMinRatio = HeroWordsOnPicture.WordsRatio;
 
         protected ManualAudioOutput _out;
@@ -79,7 +74,6 @@ namespace TileStories.Tests
             yield return null;
         }
 
-        // Push an edit the way the Editor's live applier does: a private copy of the running config
         protected IEnumerator Push(System.Action<WallConfigData> edit)
         {
             var copy = ConfigCopy();
@@ -96,22 +90,16 @@ namespace TileStories.Tests
             field.value = value;
         }
 
-        // ---------------- the words: 4.5:1 against the picture about their letters ----------------
-
         protected static IEnumerable<string> HeroPictures() => new[] { "lamp", "painting", "lamp_military", "lamp_religious" };
 
         [UnityTearDown]
         public IEnumerator BackToLight()
         {
             ThemeController.SetMode(CardOptions.ModeLight);
+            VisitorMotion.Restore();
             yield return null;
         }
 
-        // ---------------- the title's lines (P4.4b part 2) ----------------
-
-        // The Editor's 3-line notice predicts the hero's lines with HeroTitleFitRule over the display face's glyph advances, on a 390 pt
-        // phone's line less the foot's padding: held here against the REAL hero label -- its own resolved face and size, its own width, the
-        // lines it really draws -- for titles of one, two and three lines
         [UnityTest]
         public IEnumerator TheTitleFitRule_CountsTheLinesTheRealHeroDraws_OnThePhonesLine()
         {
@@ -133,7 +121,6 @@ namespace TileStories.Tests
                 Assert.IsNotNull(font, "precondition: the hero's title draws in a UI Toolkit font asset");
                 StringAssert.StartsWith("Fraunces", font.faceInfo.familyName, "the display face (R12.3)");
                 float size = label.resolvedStyle.fontSize, width = label.contentRect.width;
-                // - what the Editor assumes (HeroTitleMeasure): the narrow hero size, the 390 pt line less --ts-space-5 each side
                 Assert.AreEqual(CardTestInput.TokenPx("--ts-size-hero-narrow"), size, 0.01f, "a phone's hero uses the narrow size");
                 Assert.AreEqual(Sheet.Root.worldBound.width - 2f * CardTestInput.TokenPx("--ts-space-5"), width, OnePixel, "the line is the phone less the foot's padding"
                     + " (the words' foot " + Header.Text.worldBound.yMax + ", their actions " + Header.Actions.resolvedStyle.display + " to " + Header.Actions.worldBound.yMax
@@ -150,10 +137,6 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(counted[2], HeroTitleFitRule.NoticeAtLines, "precondition: a title past the notice's threshold (" + counted[2] + " lines)");
         }
 
-        // ---------------- Full: the whole hero is the screen, its words at its foot ----------------
-
-        // _3.3 S4a review: the hero is the whole sheet at Full (its picture runs up under the floating bars) and its words block
-        // sits at its foot, whatever the stop (so Half shows the picture's top; Full the whole hero); on the default bar
         [UnityTest]
         [TestCase("lamp", "pt", ExpectedResult = null)]
         [TestCase("painting", "en", Category = "Core", ExpectedResult = null)]
@@ -168,13 +151,11 @@ namespace TileStories.Tests
             float share = CardTestInput.TokenPx("--ts-hero-piece-full");
             Assert.AreEqual(HeroRule.Height(Sheet.Stops, CardTestInput.TokenPx("--ts-hero-min-height"), piece, SheetStopRule.Stop.Full, share), hero.height, OnePixel,
                 "the hero's height is the rule's");
-            // - with the guide's panel after it (DC-324), the hero is its share of Full (its head where the mockup has it); else the whole sheet
             Assert.AreEqual(piece ? Mathf.Max(Sheet.Stops.Half, share * Sheet.Stops.Full) : Sheet.Stops.Full, hero.height, OnePixel,
                 piece ? "...its share of Full, the guide's panel after it" : "...the whole sheet at Full");
             Assert.AreEqual(Sheet.Root.worldBound.yMin, hero.yMin, OnePixel, "its top at the sheet's top: the bars float over its picture");
             Assert.AreEqual(view.yMin, hero.yMin, OnePixel, "...and the view starts there too");
             Assert.LessOrEqual(Header.Foot.worldBound.yMax, view.yMax + OnePixel, "its words and actions end inside the view: " + Header.Foot.worldBound + " in " + view);
-            // - a Navigation Bar floating at the bottom from the start lies over the hero's foot: the words rise clear of it (v5)
             float barClear = NavBarRule.ClearsHeroFoot(CardHost.Of(Session).CardSettings.navigation) ? CardTestInput.TokenPx("--ts-navbar-clearance") : 0f;
             Assert.AreEqual(view.yMax - barClear, Header.Foot.worldBound.yMax, OnePixel, "...at its very foot (HeroRule.WordsBottom), clear of a bottom bar");
             Assert.AreEqual(Sheet.Root.worldBound.width, hero.width, OnePixel, "full width");
@@ -182,21 +163,15 @@ namespace TileStories.Tests
                 Assert.IsTrue(view.Contains(label.worldBound.min) && view.Contains(label.worldBound.max - Vector2.one * OnePixel), label.name + " wholly in view");
             Assert.IsFalse(Header.BarTitleShown, "the hero carries the title, the bar none");
 
-            // - DC-02: no Listen pill in the hero (the audio plays in its block); the default bar leaves the sticky action out
             Assert.AreEqual(0, Stack.HeroActionViews.Count, "no hero action on the default card");
             yield return LookMeasure.Render(Domain, "check", $"full_{poi}_{language}", Sheet.Root);
         }
-
-        // ---------------- real taps ----------------
-
-        // ---------------- motion ----------------
 
         [UnityTest]
         public IEnumerator ThePan_CrossesTheWholePictureOnTheClock_ReduceMotionHoldsItsCentre_ZoomAndNone()
         {
             yield return Open("lamp", "en", SheetStopRule.Stop.Half);
             Assert.AreEqual(HeroMotionRule.PanZoom, Header.Motion, "Hero Motion's default: pan and zoom (_3.3 S4a)");
-            // - the pan alone first (a zoom scales the drawn picture, which this measures in place)
             yield return Push(c => SetHeaderField(c, "lamp", BuiltInBlocks.HeaderHeroMotionField, HeroMotionRule.Pan));
             float t = 0f;
             Header.Clock = () => t;
@@ -227,8 +202,8 @@ namespace TileStories.Tests
             Assert.AreEqual(-Header.Overflow, HeroMotionRule.PanOffset(HeroMotionRule.Pan, false, period / 2f, Header.Overflow), 0.01f);
             Assert.LessOrEqual(Header.Overflow / (period / 2f), HeroMotionRule.MaxPanSpeed + 0.01f, "the full-screen crop drifts slowly: " + Header.Overflow + " pt in " + period / 2f + " s");
 
-            // - Reduce Motion (live): the picture holds its centre, nothing is scheduled
-            yield return Push(c => c.card_settings.container.reduce_motion = true);
+            VisitorMotion.Reduced();
+            yield return CardTestInput.Settle(0.3f);
             Header.Clock = () => t;
             Assert.IsFalse(Header.Moving, "reduce motion: the picture does not move by itself");
             foreach (float at in new[] { 3f, 9f })
@@ -237,10 +212,10 @@ namespace TileStories.Tests
                 Header.Animate();
                 Assert.AreEqual(-Header.Overflow / 2f, Header.PanOffset, 0.01f, "its centre, still, at " + at + " s");
             }
-            yield return LookMeasure.Render(Domain, "frames", "pan_reduce_motion", Header.HeroPart);
+            yield return LookMeasure.Render(Domain, "frames", "pan_reduced", Header.HeroPart);
 
-            // - Zoom and None (the header's own Hero Motion, live)
-            yield return Push(c => { c.card_settings.container.reduce_motion = false; SetHeaderField(c, "lamp", BuiltInBlocks.HeaderHeroMotionField, HeroMotionRule.Zoom); });
+            VisitorMotion.Full();
+            yield return Push(c => SetHeaderField(c, "lamp", BuiltInBlocks.HeaderHeroMotionField, HeroMotionRule.Zoom));
             Header.Clock = () => t;
             Assert.AreEqual(HeroMotionRule.Zoom, Header.Motion);
             t = HeroMotionRule.PanPeriod / 2f;
@@ -249,7 +224,6 @@ namespace TileStories.Tests
             Assert.AreEqual(-Header.Overflow / 2f, Header.PanOffset, 0.01f, "...around the centre");
             yield return null;
             Assert.AreEqual(HeroMotionRule.ZoomMax, Header.Media.resolvedStyle.scale.value.x, 0.001f, "drawn as a scale");
-            // - Pan And Zoom (the default, live): half way through its period the picture is at its far side AND pushed in
             yield return Push(c => SetHeaderField(c, "lamp", BuiltInBlocks.HeaderHeroMotionField, HeroMotionRule.PanZoom));
             Header.Clock = () => t;
             Assert.IsTrue(Header.Moving, "pan and zoom moves by itself");
@@ -280,19 +254,18 @@ namespace TileStories.Tests
                 float y = Scroll.scrollOffset.y;
                 Assert.AreEqual(offsets[i], y, 0.5f, "precondition: the stack scrolls that far");
                 Assert.AreEqual(HeroMotionRule.TextRise(y, false), Header.TextRise, 0.01f, "the words rise at " + y);
-                // - the words block fades as one, by its place in the view (HeroMotionRule.TextOpacity)
                 Assert.AreEqual(Header.TextOpacity, Header.Foot.resolvedStyle.opacity, 0.01f, "...and fade as one block");
                 if (i == 0) Assert.AreEqual(1f, Header.TextOpacity, 0.01f, "at rest the words, low on the picture, are whole");
                 Assert.AreEqual(HeroMotionRule.Parallax(y, Header.Frame.layout.height, false), Header.ParallaxOffset, 0.01f, "the picture lags");
                 Assert.AreEqual(HeroRule.BarShowsTitle(Sheet.Stop, y, Header.HeroTitleBottom()), Header.BarTitleShown, "the bar takes the title exactly when the rule says, at " + y);
                 yield return LookMeasure.Render(Domain, "frames", $"scroll_{i}_{offsets[i]:0}", Sheet.Root);
             }
-            // - the words sit at the foot of the picture since S4a's review: the title leaves the view once the hero is scrolled past
             Scroll.scrollOffset = new Vector2(0f, Header.HeroHeight);
             yield return null;
             yield return null;
             Assert.IsTrue(Header.BarTitleShown, "scrolled past the hero: its title is gone, the bar carries it");
-            yield return Push(c => c.card_settings.container.reduce_motion = true);
+            VisitorMotion.Reduced();
+            yield return CardTestInput.Settle(0.3f);
             Scroll.scrollOffset = new Vector2(0f, 120f);
             yield return null;
             yield return null;
@@ -301,19 +274,18 @@ namespace TileStories.Tests
             Assert.AreEqual(0f, Header.ParallaxOffset, 0.01f, "...the picture too");
         }
 
-        // _3.3 S4a: every hero picture of the test wall, in English and Portuguese, light and dark -- each word of the hero against the picture
-        // RIGHT AROUND ITS LETTERS (a ring 2-3 px about its strokes, as drawn: where the halo and the glow darken the picture), at the worst
-        // such pixel
         [Ignore("redesign: each hero word's contrast ring on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator EveryWordOfTheHero_ReadsAgainstThePictureRightAroundItsLetters([ValueSource(nameof(HeroPictures))] string poi,
             [Values("en", "pt")] string language, [Values("light", "dark")] string mode,
             [Values(SheetStopRule.Stop.Half, SheetStopRule.Stop.Full)] SheetStopRule.Stop stop)
         {
-            // - the looks that move by themselves are measured still: the video loop on its poster, the turntable at rest (Reduce Motion);
-            //   the image parallax across its drift (start, a quarter, the far side)
             bool pans = poi == "lamp" || poi == "painting";
-            if (!pans) yield return Push(c => c.card_settings.container.reduce_motion = true);
+            if (!pans)
+            {
+                VisitorMotion.Reduced();
+                yield return CardTestInput.Settle(0.3f);
+            }
             ThemeController.SetMode(mode);
             yield return Open(poi, language, stop);
             Assert.IsTrue(Header.HasPicture, "precondition: " + poi + " has a hero picture");
@@ -337,15 +309,12 @@ namespace TileStories.Tests
                 try
                 {
                     yield return ThemePixelSet.GrabStill($"words_{poi}_{language}_{mode}_{stop}_{share}", null, r => drawn = r);
-                    // - the letters made clear, their halo kept: what is under and around each letter
                     foreach (var l in words) l.style.color = new Color(colours[l].r, colours[l].g, colours[l].b, 0f);
                     yield return ThemePixelSet.GrabStill($"under_{poi}_{language}_{mode}_{stop}_{share}", null, r => under = r);
                     foreach (var l in words)
                     {
                         var area = ThemePixelSet.ScreenRectOf(l, drawn);
                         Assert.Greater(area.width * area.height, 0, "precondition: " + l.name + " covers pixels");
-                        // - each word against the picture RIGHT AROUND its letters, as drawn (the shade and the halo are part of it): the
-                        //   worst pixel of the ring 2-3 px out from its strokes (ThemePixelSet.RingContrast)
                         var (ratio, worst, letters) = ThemePixelSet.RingContrast(drawn, under, area, colours[l]);
                         Assert.Greater(letters, 0, "precondition: '" + l.text + "' draws letters");
                         string what = l.name.Length > 0 ? l.name : l.ClassListContains("card-audio__title") ? "listen" : "action";
@@ -366,14 +335,9 @@ namespace TileStories.Tests
             Assert.GreaterOrEqual(worstOfAll, HeroWordsMinRatio, "every word of the hero keeps 4.5:1 against the picture about its letters -- worst: " + worstWhat);
         }
 
-        // What Words On Picture's layer laid on the picture, read off two renders of the same hero (with / without the layer, the words and the
-        // bar out of both): per pixel the alpha the panel blended (linear light: A = (bare - laid) / (bare - shade), where the bare picture is
-        // bright enough to tell) -- at the words (each word grown by the ring a reader sees), next to what the layer's own rule says it draws
-        // there, and over the hero's far side (its top-right quarter as seen); the bare picture's mean brightness at the words
         protected sealed class ToneMeasure
         {
             public float Strength, AtWords, Expected, FarSide, Ground;
-            // How many of the hero's pixels the layer visibly darkens (a laid alpha over 0.05, where the bare picture can tell)
             public int Words, Far, Laid;
         }
 
@@ -399,7 +363,6 @@ namespace TileStories.Tests
                 System.IO.File.WriteAllBytes(TestEvidence.PathFor("Premium/P3c/tone", $"{poi}_{stop}_with.png"), with.EncodeToPNG());
                 System.IO.File.WriteAllBytes(TestEvidence.PathFor("Premium/P3c/tone", $"{poi}_{stop}_without.png"), without.EncodeToPNG());
 
-                // - a render pixel's centre in the panel (the render is the hero cut to the screen, rows bottom-up)
                 float perPixel = ThemePixelSet.PanelUnitsPerPixel(Header.HeroPart);
                 float renderBottom = hero.yMin + with.height * perPixel, seenHeight = with.height * perPixel;
                 Vector2 Panel(int x, int y) => new(hero.xMin + (x + 0.5f) * perPixel, renderBottom - (y + 0.5f) * perPixel);
@@ -453,11 +416,6 @@ namespace TileStories.Tests
             result(m);
         }
 
-        // The P3c addendum's Words On Picture at its default, Tone + Halo: the words wear the halo (a close shade and a glow); the tone the
-        // panel lays at the words is the one its rule draws at the strength the hero worked out (+-0.06: 8-bit renders); over the hero's far
-        // side it lays ~nothing (light falling off, no edge) -- at FULL, where the hero is the screen (the P3c review, second pass a: at Half
-        // the visible strip is mostly words and what tone remains may reach its top; Half's own check is the next test). Renders and measures
-        // in TestEvidence/Premium/P3c/tone/
         [Ignore("redesign: the hero tone's strength on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator TheTone_IsDrawnAtTheWorkedOutStrength_AtTheWords_AndIsNothingAtTheFarSide([Values("lamp", "painting")] string poi,
@@ -483,13 +441,6 @@ namespace TileStories.Tests
             Assert.Less(m.FarSide, 0.01f, $"{poi} {stop}: the tone's alpha at the far side ~0 ({m.FarSide:0.0000})");
         }
 
-        // The halo's second layer (the P3c review, second pass a): a back label under EVERY word of the hero -- the same words, in the same
-        // box (+-1 px), inside the tone layer (so it rises and fades with the words) -- and what the two layers lay in the ring a reader sees
-        // round the letters (2-3 px out, ThemePixelSet.RingContrast's ring), MEASURED on the render under Halo Only (no tone darkening the
-        // picture there): the halo on against the halo off, the letters made clear in both, on The Lamp and The Painting at Full over their
-        // bright pictures. Round the title it takes a visible share off the ring's brightest pixel (measured 0.10-0.26); round the small
-        // words it reaches ~2 px only (the font's SDF reach), so the tone never counts on it: every word's number is logged
-        // (TestEvidence/Premium/P3c/halo/cover.txt). Halo Only keeps the second layer; Edge Scrim draws none
         [Ignore("redesign: the hero halo's two layers on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator TheHalo_IsTwoLayers_ABackLabelUnderEveryWord_AndOnTheRenderItDarkensTheRingRoundTheTitle([Values("lamp", "painting")] string poi)
@@ -515,13 +466,11 @@ namespace TileStories.Tests
                 Assert.AreEqual(CardTestInput.TokenPx("--ts-text-halo-wide-width"), back.resolvedStyle.unityTextOutlineWidth, 0.01f,
                     "'" + front.text + "': the back label's close outline");
                 Assert.AreEqual(front.resolvedStyle.fontSize, back.resolvedStyle.fontSize, 0.01f, "'" + front.text + "': the same size");
-                // - the same face in its halo twin (FontAtlasBuilder: "<face> UITK Halo", the wide SDF only the glow needs, _3.3 P3e)
                 var frontFace = front.resolvedStyle.unityFontDefinition.fontAsset;
                 var backFace = back.resolvedStyle.unityFontDefinition.fontAsset;
                 Assert.IsNotNull(frontFace, "precondition: '" + front.text + "' draws a UI Toolkit font asset");
                 Assert.AreEqual(frontFace.name + " Halo", backFace?.name, "'" + front.text + "': the back label draws the word's face's halo twin");
                 var box = front.LocalToWorld(front.contentRect);
-                // - its CONTENT box (its own box is grown by the halo's reach, so a cut word clips past its glow)
                 var under = back.LocalToWorld(back.contentRect);
                 Assert.AreEqual(box.xMin, under.xMin, OnePixel, "'" + front.text + "': the back label lies under the word");
                 Assert.AreEqual(box.yMin, under.yMin, OnePixel);
@@ -529,7 +478,6 @@ namespace TileStories.Tests
                 Assert.AreEqual(box.height, under.height, OnePixel);
             }
 
-            // - the cover is the halo's own: read under Halo Only (no tone darkening the picture at the words), the same words
             yield return Push(c => SetHeaderField(c, poi, BuiltInBlocks.HeaderWordsOnPictureField, HeroWordsRule.HaloOnly));
             SelectionEventBus.Clear();
             yield return CardTestInput.Settle();
@@ -542,7 +490,6 @@ namespace TileStories.Tests
             InkRects.ShownLabels(Header.Text, words);
             InkRects.ShownLabels(Header.Actions, words);
             Assert.AreEqual(words.Count, Header.Words.HaloLabels.Count, "Halo Only: a back label under every word");
-            // - three renders: as drawn (to find the letters), the letters clear with the halo (both layers), the letters clear without it
             var colours = words.ToDictionary(l => l, l => l.resolvedStyle.color);
             Texture2D drawn = null, haloed = null, bare = null;
             var report = new List<string>();
@@ -579,11 +526,8 @@ namespace TileStories.Tests
             System.IO.File.AppendAllText(TestEvidence.PathFor("Premium/P3c/halo", "cover.txt"), string.Join("\n", report) + "\n");
             Debug.Log("[Card] Halo cover " + poi + ": the title " + title.ToString("0.000") + "\n" + string.Join("\n", report));
             Assert.IsFalse(float.IsNaN(title), "precondition: the title was measured");
-            // - a twentieth: five times an 8-bit render's noise (~0.01), under the 0.10-0.26 measured round the title across runs (the pan's
-            //   start frame lands the brightest texel a pixel either way)
             Assert.GreaterOrEqual(title, 0.05f, "the two-layer halo darkens the ring round the title's letters\n" + string.Join("\n", report));
 
-            // - Edge Scrim draws no second layer
             yield return Push(c => SetHeaderField(c, poi, BuiltInBlocks.HeaderWordsOnPictureField, HeroWordsRule.EdgeScrim));
             SelectionEventBus.Clear();
             yield return CardTestInput.Settle();
@@ -593,11 +537,6 @@ namespace TileStories.Tests
             Assert.AreEqual(0, Header.Words.HaloLabels.Count, "...and no back label");
         }
 
-        // What the halo takes off the BRIGHTEST pixel of the ring 2-3 px round the letters of one word (the ring of ThemePixelSet.RingContrast:
-        // the letters found where `drawn` differs from `haloed` toward the ink) -- the pixel a word's contrast is judged on, and the one the
-        // tone's strength is worked out for (the brightest picture under the word): the drawn alpha of the halo's colour (luminance `haloY`)
-        // that brings the ring's brightest bare pixel (`bare`) down to its brightest haloed one (`haloed`). A ring pixel the glow barely
-        // reaches over a dark part of the picture never decides it
         private static (float Cover, int Ring) RingCover(Texture2D drawn, Texture2D haloed, Texture2D bare, RectInt area, Color ink, float haloY)
         {
             Color32[] a = drawn.GetPixels32(), h = haloed.GetPixels32(), b = bare.GetPixels32();
@@ -632,14 +571,10 @@ namespace TileStories.Tests
                     brightestBare = Mathf.Max(brightestBare, ToneRule.Luminance((Color)b[i]));
                     brightestHaloed = Mathf.Max(brightestHaloed, ToneRule.Luminance((Color)h[i]));
                 }
-            // - a ring with no bright picture to tell the halo on (0.1 over the halo's own luminance) proves nothing: no ring
             if (brightestBare - haloY < 0.1f) return (0f, 0);
             return (Mathf.Clamp01((brightestBare - brightestHaloed) / (brightestBare - haloY)), ring);
         }
 
-        // The look's options, each drawing what it says (Words On Picture pushed live, The Painting at Full -- where the far-side check
-        // holds): Edge Scrim -- no halo (no glow, no outline) and a scrim rising from the words' foot (darker at the words than over the far
-        // side); Halo Only -- the halo and nothing on the picture (the layer draws nothing: the two renders are the same)
         [Ignore("redesign: every Words On Picture look on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator EveryWordsOnPictureLook_DrawsWhatItSays()
@@ -673,10 +608,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The developer's P3c review of the renders: scrolling, the words rise faster than the picture -- the tone's darkening rises with them
-        // but the layer stays over the whole hero, so the picture's foot under the risen words keeps its darkening: on the render, where the
-        // layer's foot used to end (the hero's foot + the rise) the darkening runs on with no step (less than 0.08 of alpha across 8 px, a step
-        // the eye sees). The Painting at Full, scrolled 140 by the stack
         [Ignore("redesign: the tone's rise on a scroll, pixel steps on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator Scrolling_TheToneRisesWithTheWords_AndThePicturesFootKeepsItsDarkening_NoCutEdge()
@@ -696,7 +627,6 @@ namespace TileStories.Tests
             Assert.AreEqual(Header.TextRise, Header.Words.Risen, 0.01f, "its gradient rises with the words");
             Assert.AreEqual(Header.TextRise, Header.Words.HaloLayer.resolvedStyle.translate.y, 0.01f, "...and the halo with them");
 
-            // - two renders, words and bar out: with the layer and without it; the laid alpha down columns across the words' side
             float cut = Header.HeroPart.worldBound.yMax + Header.TextRise;
             Assert.Less(cut, Sheet.Root.worldBound.yMax - 20f, "precondition: the old cut line lies on the screen");
             float shadeY = ToneRule.Luminance(layer.Colour);
@@ -742,9 +672,6 @@ namespace TileStories.Tests
             }
         }
 
-        // Tone Spread (the header's field, pushed live): on The Painting at Full the least spread lays its darkening over fewer of the hero's
-        // pixels than the most, both drawn at the strength the hero works out -- and at the least, every word still reads at 4.5:1 on the
-        // render (the grow keeps the words in the dense part; the strength adapts)
         [Ignore("redesign: Tone Spread's coverage on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator ToneSpread_LessDarkensLessOfThePicture_AndEveryWordStillReads()
@@ -775,7 +702,6 @@ namespace TileStories.Tests
                       $"{laid[HeroWordsRule.SpreadMax]} px at {HeroWordsRule.SpreadMax}");
             Assert.Less(laid[HeroWordsRule.SpreadMin], laid[HeroWordsRule.SpreadMax], "less spread darkens less of the picture");
 
-            // - at the least spread every word still reads (the card is open at it now)
             var words = new List<Label>();
             InkRects.ShownLabels(Header.Text, words);
             InkRects.ShownLabels(Header.Actions, words);
@@ -802,8 +728,6 @@ namespace TileStories.Tests
             }
         }
 
-        // The P3c addendum's ADAPTIVE tone: on every hero of the wall at Half the tone is only as strong as its picture needs -- the hero whose
-        // picture under the words is darkest gets less than the one whose picture is lightest; a truly dark picture gets none at all
         [Ignore("redesign: the adaptive tone of a dark hero on the render; the card onto the global tokens G1-G43, M2b")]
         [UnityTest]
         public IEnumerator ADarkHero_GetsLessToneThanALightOne_TheToneIsOnlyAsStrongAsThePictureNeeds()
@@ -811,9 +735,8 @@ namespace TileStories.Tests
             var measured = new List<(string Poi, ToneMeasure M)>();
             foreach (string poi in HeroPictures())
             {
-                // - every picture read still (Reduce Motion: the picture at its centre, the video loop on its poster), so what lies under the
-                //   words is what is compared -- a pan would carry a dark spot's words over the picture's bright parts too
-                yield return Push(c => c.card_settings.container.reduce_motion = true);
+                VisitorMotion.Reduced();
+                yield return CardTestInput.Settle(0.3f);
                 SelectionEventBus.Clear();
                 yield return CardTestInput.Settle();
                 yield return Open(poi, "en", SheetStopRule.Stop.Half);
@@ -822,7 +745,6 @@ namespace TileStories.Tests
                 yield return null;
                 ToneMeasure m = null;
                 yield return MeasureTone(poi, SheetStopRule.Stop.Half, r => m = r);
-                // - a look with no still picture (the turntable) draws the most the tone gives, by design: not a picture to compare
                 if (!Header.Words.ReadsPicture)
                 {
                     Assert.AreEqual(1f / Header.Words.Painter.Options.Peak, m.Strength, 1e-4f, poi + ": nothing still to read, a full peak");
@@ -839,11 +761,9 @@ namespace TileStories.Tests
             Assert.Less(darkest.M.AtWords, lightest.M.AtWords, $"the dark hero ({darkest.Poi}) gets less tone than the light one ({lightest.Poi})\n" + table);
             Assert.Less(darkest.M.Strength, lightest.M.Strength, "...because it needs less\n" + table);
 
-            // - every hero of the wall has bright spots under its words: a truly DARK picture (the night-blue fixture, pushed live as The
-            //   Lamp's hero) gets no tone at all -- and its words still read past 4.5:1 on the render
+            VisitorMotion.Reduced();
             yield return Push(c =>
             {
-                c.card_settings.container.reduce_motion = true;
                 var image = c.pois.First(p => p.id == "lamp").card.blocks.First(b => b.kind == BuiltInBlocks.HeaderKind)
                     .fields.First(f => f.key == BuiltInBlocks.HeaderImageField);
                 image.asset = "images/night_hero.png";
@@ -879,15 +799,12 @@ namespace TileStories.Tests
             }
         }
 
-        // P2 PART 5 (v6 wordsBottom / shadeBottom): at Half and at Full the hero's words -- eyebrow, title, line -- sit at the foot of
-        // what the visitor SEES of the hero (not at the hero's own foot, below the half sheet), above the Navigation Bar floating at the bottom,
-        // their shade moving with them; the title reads at 4.5:1 on the real render. Renders in TestEvidence/Premium/P2/.
         [UnityTest]
         [TestCase("lamp", SheetStopRule.Stop.Half, ExpectedResult = null)]
         [TestCase("painting", SheetStopRule.Stop.Full, ExpectedResult = null)]
         public IEnumerator AtHalfAndFull_TheWordsSitAtTheFootOfWhatTheVisitorSees_AboveTheBar_AtTheWordsRatio(string poi, SheetStopRule.Stop stop)
         {
-            CardHost.Of(Session).CardSettings.container.reduce_motion = true;
+            VisitorMotion.Reduced();
             yield return Open(poi, "en", stop);
             Header.Clock = () => 0f;
             Header.Animate();
@@ -902,16 +819,13 @@ namespace TileStories.Tests
             Assert.AreEqual(NavBarView.ElementKey, Sheet.Slots.BottomKey, "precondition: the framework's bar floats at the bottom");
             float barTop = Mathf.Min(bar.Drawing.Row.worldBound.yMin, bar.Drawing.Disc.resolvedStyle.display == DisplayStyle.Flex ? bar.Drawing.Disc.worldBound.yMin : float.MaxValue);
             Assert.LessOrEqual(words.yMax, barTop + OnePixel, "the words end above the bar and its disc");
-            // - at the foot of what shows: the bar's clearance under them, no more (the rule's place, from the hero's top = the sheet's top)
             float clearance = CardTestInput.TokenPx("--ts-navbar-clearance");
             Assert.AreEqual(sheet.yMax - clearance, words.yMax, OnePixel, "the words at the visible foot, the bar's clearance under them");
-            // - their tone with them: anchored at the words' foot, as laid out at this stop
             var tone = Header.Words.Painter.Options;
             Assert.IsNotNull(tone, "precondition: the tone is drawn");
             float inkFoot = Header.Words.Inks.Max(i => i.Rect.yMax) + Header.ToneLayer.worldBound.yMin;
             Assert.LessOrEqual(inkFoot, words.yMax + OnePixel, "precondition: the ink lies inside the words' block");
             Assert.AreEqual(inkFoot, tone.Anchor.y + Header.ToneLayer.worldBound.yMin, OnePixel, "the tone anchored at the words' ink foot, at this stop");
-            // - the title at 4.5:1 on the render
             var title = Header.HeroTitle;
             var colour = title.resolvedStyle.color;
             Texture2D drawn = null, under = null;
@@ -934,17 +848,13 @@ namespace TileStories.Tests
             }
         }
 
-        // _3.3 P3a review (b): at rest (no scroll) the hero's words -- eyebrow, title, line -- are WHOLE at Half and at Full, with the
-        // card's motion ON (Reduce Motion would hide the fade): their resolved opacity (the product up to the sheet) is 1 and the ink the
-        // visitor sees (the words' colour at that opacity over the ring's worst ground pixel) reads >= 4.5:1 on the real render; a scroll then
-        // fades them exactly as HeroMotionRule says for that offset, never brighter as they climb. Measurements in TestEvidence/Premium/P3b/
         [UnityTest]
         [TestCase("lamp", SheetStopRule.Stop.Full, ExpectedResult = null)]
         [TestCase("painting", SheetStopRule.Stop.Half, ExpectedResult = null)]
         public IEnumerator AtRest_TheWordsAreWholeAtTheWordsRatio_AtHalfAndFull_AndOnlyTheScrollFadesThem(string poi, SheetStopRule.Stop stop)
         {
-            Assert.IsFalse(CardHost.Of(Session).CardSettings.container.reduce_motion, "precondition: the card's motion is on (the default)");
             yield return Open(poi, "en", stop);
+            Assert.IsTrue(UiMotion.Plays(Sheet.Root, MotionRule.ScrollEffect), "precondition: the visitor's motion is on (the default)");
             Header.Clock = () => 0f;
             Header.Animate();
             yield return CardTestInput.UntilStill(Sheet);
@@ -962,7 +872,6 @@ namespace TileStories.Tests
             foreach (var e in labels.Cast<VisualElement>())
                 report.Add($"{poi} {stop} at rest: '{(e is Label l ? l.text : e.name)}' opacity {Seen(e):0.000}");
 
-            // - the contrast of the ink as SEEN: its colour at its opacity over the ring's worst ground
             float Luminance(Color c) => 0.2126f * c.linear.r + 0.7152f * c.linear.g + 0.0722f * c.linear.b;
             var colours = labels.ToDictionary(l => l, l => l.resolvedStyle.color);
             Texture2D drawn = null, under = null;
@@ -996,10 +905,7 @@ namespace TileStories.Tests
                 Assert.AreEqual(1f, Seen(e), 0.001f, $"{poi} {stop}: at rest '{(e is Label l ? l.text : e.name)}' is whole\n" + string.Join("\n", report));
             Assert.GreaterOrEqual(worst, HeroWordsMinRatio, $"{poi} {stop}: every word reads >= 4.5:1 as seen\n" + string.Join("\n", report));
 
-            // - the scroll fades them, as the rule says for each offset, never brighter as they climb
             float restTop = Header.HeroPart.layout.y + Header.Foot.layout.y;
-            // - offsets along the words' own way to their fade's end (the scroll that brings them there: they rise TextRiseFactor faster;
-            //   words resting close under the chrome still fade over MinFadeSpan)
             float way = Mathf.Max(restTop - Stack.LandingInset, HeroMotionRule.MinFadeSpan) / (1f + HeroMotionRule.TextRiseFactor);
             float last = 1f;
             foreach (float offset in new[] { 0.15f, 0.35f, 0.55f, 0.75f, 0.9f }.Select(f => Mathf.Round(f * way)))
@@ -1010,7 +916,6 @@ namespace TileStories.Tests
                 float y = Scroll.scrollOffset.y;
                 Assert.AreEqual(offset, y, 0.5f, "precondition: the stack scrolls that far");
                 float nowTop = restTop - y + Header.TextRise;
-                // - DC-03 (DC-296): out over the hero's first 60 %, never later than the old cap by the row
                 float expected = Mathf.Min(HeroMotionRule.LiftOpacity(y, Header.HeroPart.layout.height, false),
                     HeroMotionRule.TextOpacity(restTop, nowTop, Stack.LandingInset, false));
                 Assert.AreEqual(expected, Header.Foot.resolvedStyle.opacity, 0.01f, $"{poi} {stop}: at {y:0} the words fade as the rule says");

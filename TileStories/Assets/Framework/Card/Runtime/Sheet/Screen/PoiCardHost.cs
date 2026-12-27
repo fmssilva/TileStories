@@ -171,6 +171,7 @@ namespace TileStories.Card
             Sheet.GuideButtonOn = () => (wallSession?.Config?.guide?.ask?.half_button ?? AskOptions.Floating) != AskOptions.Hidden;
             Sheet.StopChanged += stop => { if (searchUI != null) searchUI.SetTopCoveredByCard(SheetStopRule.CoversScreenTop(stop)); };
             Sheet.Layer.RegisterCallback<GeometryChangedEvent>(_ => Sheet.PlaceBox());
+            UiMotion.Follow(Sheet.Root, Rebind);
             _tapOutside = new CardTapOutside(() => Clock(), () => wallSession != null ? CardHost.Of(wallSession).CardSettings : null,
                 () => (Sheet != null && Sheet.IsOpen) || OnTapHost.Current != null, CloseTheOpenLook);
             _owners = CardOwners.ForWall(gameObject, wallSession, Sheet.Layer, () => Files, () => Clock(), () => Sheet != null && Sheet.IsOpen, OpenAudiosCard);
@@ -230,7 +231,6 @@ namespace TileStories.Card
         }
 
         private System.Collections.Generic.IReadOnlyList<BlockStackBuilder.Entry> _shownEntries;
-        public bool ReduceMotionShown => _shownContext?.ReduceMotion ?? ProfileReduce;
         private BlockBindContext _shownContext;
         private CardSettings _shownSettings;
 
@@ -321,8 +321,6 @@ namespace TileStories.Card
             };
             var context = CardContextBuilder.Build(hostParts, poi, FindHost.Of(wallSession).SearchConfig, settings, language,
                 AppWords.Table, _shownAudience);
-            _shownReduce = ProfileReduce;
-            context.ReduceMotion |= _shownReduce;
             (_shownEntries, _shownContext, _shownSettings) = (stack.Entries, context, settings);
             Sheet.Show(stack.Entries, context, CardSheetOptions.OpenStop(settings.container.open_stop), settings.container.half_max_ratio);
             Sheet.Flow.Words(context.Strings?.Get(CardStrings.Keys.WhereWall) ?? "", context.Strings?.Get(CardStrings.Keys.FlowDown) ?? "");
@@ -342,15 +340,12 @@ namespace TileStories.Card
         }
 
         private string _shownLanguage = "", _shownAudience = "", _shownLength = "";
-        private bool _shownReduce;
         private ProfileService _profile;
-
-        private static bool ProfileReduce => AppProfile.Service?.Resolved.Motion.Reduce ?? false;
 
         private void OnProfileChanged()
         {
             var options = AppProfile.Service?.Resolved.Options;
-            if ((AppProfile.Service?.Language.Lang ?? _shownLanguage) != _shownLanguage || ProfileReduce != _shownReduce
+            if ((AppProfile.Service?.Language.Lang ?? _shownLanguage) != _shownLanguage
                 || (options?.Audience ?? "") != _shownAudience || (options?.Length ?? "") != _shownLength) Rebind();
         }
 
@@ -406,7 +401,6 @@ namespace TileStories.Card
             if (Sheet == null) return;
             Sheet.Root.style.display = MiniHoldsPeek && _owners?.MiniDriver?.Shown == true ? DisplayStyle.None : DisplayStyle.Flex;
             _tapOutside.Poll(Pointer.current);
-            if (ScreenRouter.Current?.OwnsBackKey != true && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Sheet.Back();
             _owners?.MiniDriver?.Tick();
         }
 
@@ -573,7 +567,7 @@ namespace TileStories.Card
             var slot = Sheet?.Stack.SlotOfBlock(blockKey);
             if (slot == null) yield break;
             ShowMark.Focus = () => wallSession?.Config?.guide?.focus;
-            ShowMark.Still = _shownReduce || ThemeController.Motion != MotionLevel.Follow;
+            ShowMark.Still = !UiMotion.Plays(slot, MotionRule.Cue);
             var page = Sheet.Takeover.IsOpen ? Sheet.Takeover.Page : null;
             if (page != null) ShowMark.Show(page, mark.Kind == CardShowMark.Kind.Block ? CardShowMark.Mark.Picture(0) : mark);
             else

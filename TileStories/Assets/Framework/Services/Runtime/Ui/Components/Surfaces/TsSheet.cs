@@ -1,6 +1,5 @@
-﻿// Sheet: Peek/Half/Full; stops form --ts-duration; dock --ts-duration-slow (longer free-height travel).
-// The dock: thin head = its Top bar In panel (DockHead, Seat, Panel; U-KIT-DOCKHEAD), room to the live nav bar's top (U-KIT-DOCK-ROOM); --ts-duration-slow, its decided spring.
-// The stops form (U-CL-CARD-SHEET): client content on Surface, GrabZone, PeekFrom, HalfRatio, TopGap, OneStop, Paper; springs as the card always did; one spring for both is a later look round's.
+﻿// The kit sheet: a dock form and a Peek/Half/Full stops form.
+// Stops form Back: the client's inner things first, then a stop down, then close on the path's first page.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -167,6 +166,28 @@ namespace TileStories.Services
             }
         }
         public SheetStopRule.Stop StopAt => Motion?.Stop ?? SheetStopRule.Stop.Dismissed;
+
+        public Func<bool> InnerBack { get; set; }
+        public bool BackSteps { get; set; } = true;
+
+        public void AnswerBack(PathPage page, Func<bool> root, Func<bool> stops = null) =>
+            page.BackLast = () => Back(root?.Invoke() ?? true, stops?.Invoke() ?? true);
+
+        public bool Back(bool root, bool stops = true)
+        {
+            if (!IsStops || !BackSteps || StopAt == SheetStopRule.Stop.Dismissed) return false;
+            if (InnerBack?.Invoke() == true) return true;
+            if (!stops) return false;
+            var next = SheetStopRule.BackFrom(StopAt, OneStop);
+            if (next != SheetStopRule.Stop.Dismissed)
+            {
+                Rest(next);
+                return true;
+            }
+            if (!root) return false;
+            CloseRequested?.Invoke();
+            return true;
+        }
 
         public void GrabZone(VisualElement area, bool ownOnly = false, bool swipe = false)
         {

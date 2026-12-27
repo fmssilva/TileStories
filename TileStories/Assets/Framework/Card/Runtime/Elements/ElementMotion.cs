@@ -1,27 +1,17 @@
+// The motion driver of a composed row's elements.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The motion of one composed block's rows (_3.3 R17.3, R6, R11 v4): ONE driver per composed view, run on its clock, writing only
-    // opacity, translate and scale (never a layout property -- the AR camera runs beside the card). ElementMotionRule decides every number:
-    //   - an entering row (reveal / slide in) waits hidden until its top crosses the enter line of the view it scrolls in, then fades in and
-    //     travels to its place; rows entering together follow one by one (the block's own entry -- the preview rising onto the card -- is one
-    //     more entering row)
-    //   - a picture with parallax moves inside its frame with the scroll; a slow zoom or a pan moves by itself, and only ONE such row plays at
-    //     a time in view (ElementMotionRule.Mover): the others stop where they are, off-screen ones included
-    //   - Reduce Motion: everything still, at rest from the first frame (the rule, not a per-row switch)
-    // The view it measures against is the nearest ScrollView around the block (the card's stack, the full view's page, a world panel's own
-    // scroll), found on the panel it is drawn on: it never names the card's sheet (R15.2). Plain C#, owned by ComposedBlockView.
     public sealed class ElementMotion
     {
-        // A row whose pictures move wears this: its pictures overhang their frames on every side (Components.uss), so nothing shows an edge
         public const string MovesPictureClass = "ts-el--moves-picture";
 
-        // One moving thing: a row (or the block itself), what moves of it, its effect and strength, and where it stands
         private sealed class Moving
         {
             public VisualElement Root;
@@ -30,18 +20,13 @@ namespace TileStories.Card
             public string Strength;
             public bool Entered;
             public float Start;
-            // How long a slow zoom / pan has played (it pauses while another row is the mover)
             public float Played;
         }
 
-        // The time motion reads, in seconds (real time unless a test hands its own)
         public Func<float> Clock { get; set; } = () => Time.realtimeSinceStartup;
-        public bool ReduceMotion { get; private set; }
-        // How many things are bound to move (rows and the block's entry), and the row playing its slow zoom / pan now (null: none)
         public int Count => _moving.Count;
         public VisualElement Mover { get; private set; }
 
-        // The effect bound for the row drawn by `root` ("" when that row moves in no way: none, or not bound here)
         public string EffectOf(VisualElement root)
         {
             foreach (var m in _moving)
@@ -72,25 +57,19 @@ namespace TileStories.Card
             });
         }
 
-        // A new binding: nothing moves yet; `reduceMotion` = everything still
-        public void Bind(bool reduceMotion)
-        {
-            Unbind();
-            ReduceMotion = reduceMotion;
-        }
+        public void Bind() => Unbind();
 
-        // `root` moves with `effect` (ElementMotionRule.EffectOf's answer) at `strength`; `pictures` are the pictures it moves inside their
-        // frames (a parallax / zoom / pan), none for a row that only enters
         public void Add(VisualElement root, IReadOnlyList<VisualElement> pictures, string effect, string strength)
         {
-            if (root == null || ReduceMotion || effect == null || effect == ElementOptions.MotionNone) return;
+            if (root == null || effect == null || effect == ElementOptions.MotionNone) return;
+            string kind = ElementMotionRule.KindOf(effect);
+            if (kind == "" || !UiMotion.Plays(_owner, kind)) return;
             bool movesPicture = ElementMotionRule.MovesPicture(effect) && pictures != null && pictures.Count > 0;
             if (!ElementMotionRule.Enters(effect) && !movesPicture) return;
             root.EnableInClassList(MovesPictureClass, movesPicture);
             _moving.Add(new Moving { Root = root, Pictures = movesPicture ? pictures : Array.Empty<VisualElement>(), Effect = effect, Strength = strength });
         }
 
-        // Every row added: draw the first frame now (an entering row not yet in view hidden before it is ever painted), then run
         public void Start()
         {
             _last = float.NaN;
@@ -102,7 +81,6 @@ namespace TileStories.Card
             Run();
         }
 
-        // The binding ends: every row at rest (its component goes back to its pool), nothing ticks
         public void Unbind()
         {
             foreach (var m in _moving) Rest(m);
@@ -112,7 +90,6 @@ namespace TileStories.Card
             _tick.Pause();
         }
 
-        // Settle every entering row at its place now, as if each had entered long ago (what a test asks before it judges a render)
         public void Finish()
         {
             float now = Clock();
@@ -124,7 +101,6 @@ namespace TileStories.Card
             Tick();
         }
 
-        // One frame at Clock's time (also what a test calls after moving its clock)
         public void Tick()
         {
             if (_moving.Count == 0) return;
@@ -139,7 +115,6 @@ namespace TileStories.Card
             var boxes = new List<Rect>(_moving.Count);
             foreach (var m in _moving)
             {
-                // - the row's own box, never its drawn one: its own translate must not move the line it is judged against
                 var box = view != null && m.Root.parent != null ? m.Root.parent.ChangeCoordinatesTo(view, m.Root.layout) : new Rect(float.NaN, float.NaN, 0f, 0f);
                 boxes.Add(box);
                 float visible = float.IsNaN(box.height) || box.height <= 0f || float.IsNaN(height) ? 0f
@@ -173,7 +148,6 @@ namespace TileStories.Card
                     }
                     continue;
                 }
-                // - a slow zoom / pan plays only while it is THE mover; the others hold where they stopped
                 if (i != mover) continue;
                 m.Played += step;
                 foreach (var picture in m.Pictures)
@@ -190,11 +164,10 @@ namespace TileStories.Card
 
         private void Run()
         {
-            if (_owner.panel != null && _moving.Count > 0 && !ReduceMotion) _tick.Resume();
+            if (_owner.panel != null && _moving.Count > 0) _tick.Resume();
             else _tick.Pause();
         }
 
-        // How far a picture overhangs its frame on each side (x, y), from their laid-out sizes
         private static Vector2 RoomOf(VisualElement picture)
         {
             var frame = picture.parent;

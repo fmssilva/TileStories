@@ -1,3 +1,5 @@
+// The full view among its siblings, on a real sheet.
+// No panel; real swipes, taps and owners are Phase B's.
 using System;
 using System.IO;
 using System.Linq;
@@ -12,15 +14,6 @@ using TileStories.Services;
 
 namespace TileStories.Editor.Tests
 {
-    // The full view among its siblings (_3.2 section 5.7, step 16) on a REAL sheet with The Lamp's real card, the shipped words and the wall's
-    // real media folder -- what a turn does, with no panel (Phase B swipes and taps for real, and asks the owners):
-    //   - a Media block opens as one page of the 14 Media blocks, at its own place; the breadcrumb is "<title> > Media > <its words>"; a chip per
-    //     sibling named by its words, the current one marked
-    //   - a turn binds the next sibling's second view through the takeover's scope and gives the previous one's back, the breadcrumb and the
-    //     chip follow, the card's own views never move; a chip goes straight to its sibling
-    //   - Back closes the full view (never the previous sibling): the card where it was
-    //   - a family of one (Listen, kept apart by the wall's bar) has no chips; a block of no section (the sources) has no section in its breadcrumb
-    //   - a language switch keeps the sibling shown, in the new words
     [Category("Card")]
     public class FullViewSiblingsSheetTests
     {
@@ -70,12 +63,10 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(i == at, takeover.Chips[i].ClassListContains(TakeoverView.CurrentChipClass), "chip " + i + " marked or not");
             }
 
-            // - a turn: the next sibling's second view, the previous one given back, the card's own views untouched
             var first = sheet.FullView.View;
             takeover.Turn(+1);
             string next = siblings[at + 1];
             Assert.AreEqual(next, sheet.FullView.BlockKey, "the next sibling");
-            // - block_58 and block_59 are both 3D models: the pool hands the SAME view back, unbound and bound again (never instantiated anew)
             Assert.AreEqual(first.GetType(), sheet.FullView.View.GetType(), "precondition: two blocks of one kind");
             Assert.AreEqual(1, sheet.FullView.Scroll.contentContainer.Children().Count(c => c.ClassListContains(BlockFullView.BlockClass)),
                 "ONE view on the page: the previous binding left it");
@@ -87,7 +78,6 @@ namespace TileStories.Editor.Tests
             foreach (var pair in cardsOwn) Assert.AreSame(pair.Value, sheet.Stack.ViewOfBlock(pair.Key), pair.Key + ": the card's own view never moves");
             Assert.AreEqual(cardFiles, siblings.Sum(k => sheet.Stack.HeldMediaOf(k)), "and the card's files are untouched");
 
-            // - a chip: straight to its sibling; past the ends nothing turns
             takeover.ShowPage(0);
             Assert.AreEqual(siblings[0], sheet.FullView.BlockKey);
             takeover.Turn(-1);
@@ -96,8 +86,7 @@ namespace TileStories.Editor.Tests
             takeover.Turn(+1);
             Assert.AreEqual(siblings[siblings.Count - 1], sheet.FullView.BlockKey, "no page after the last");
 
-            // - Back: the CARD, never the previous sibling
-            Assert.IsTrue(sheet.Back());
+            Assert.IsTrue(sheet.Sheet.Back(true));
             Assert.IsFalse(takeover.IsOpen, "one Back closes the full view");
             Assert.AreEqual(SheetStopRule.Stop.Full, sheet.Stop, "the card where it was");
             Assert.AreEqual(0, takeover.HeldMedia, "the full view holds nothing");
@@ -109,7 +98,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void AFamilyOfOne_HasNoChips_ABlockOfNoSection_NoSectionInItsCrumb_AndALanguageSwitchKeepsTheSiblingShown()
         {
-            // - a family of one: the wall's bar keeps Listen apart (Media holds the guide by default, DC-16)
             var wall = ReferenceCard.WithListenApart(Shipped());
             var media = new ResourcesMediaSource(wall.card_settings.media_resources_path);
             var sheet = Sheet();
@@ -120,7 +108,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1, sheet.Takeover.PageCount, "Listen: one page");
             Assert.AreEqual(DisplayStyle.None, sheet.Takeover.ChipStrip.style.display.value, "no chips");
             Assert.IsFalse(sheet.FullView.TurnsBetweenBlocks, "nothing to swipe to");
-            // - the audio guide has no heading of its own: its row's words are its kind's, the section's own word -- said once, not twice
             Assert.AreEqual(context.Strings.Get(listen.LabelKey), sheet.Nav.RowOf(listen.Targets[0]).Words, "precondition: the block's words repeat the section's");
             Assert.AreEqual(context.Strings.Get(listen.LabelKey), sheet.Takeover.TitleText, "its head names it once");
 
@@ -130,7 +117,6 @@ namespace TileStories.Editor.Tests
             Assert.IsTrue(sheet.FullView.IsOpen, "precondition: the sources open in the full view");
             Assert.AreEqual(sheet.Nav.RowOf(source).Words, sheet.Takeover.TitleText, "a block of no section: its name");
 
-            // - a turn, then the language switch: the sibling the visitor turned to stays, in Portuguese
             sheet.OpenFullView("block_56");
             sheet.Takeover.Turn(+1);
             string shown = sheet.FullView.BlockKey;
@@ -142,15 +128,12 @@ namespace TileStories.Editor.Tests
             sheet.Hide();
         }
 
-        // The block's own heading in `language`, "" when it authors none (the chip's accessible name is that heading where there is one)
         private static string AuthoredHeading(BlockInstanceData block, string language)
         {
             var field = block.fields.Find(f => f.key == BlockKindDefinition.HeadingField);
             return new WordAt(language, "expert").Of(field?.text);
         }
 
-        // _3.2 step 17a: a sibling chip carries its block's KIND icon instead of its number, the chip of the page being read adds that block's
-        // words after its icon, every other chip stays an icon; each chip is named for a screen reader by its block's heading, in both languages
         [TestCase("en")]
         [TestCase("pt")]
         public void TheSiblingChips_CarryTheirKindsIcon_TheCurrentOneSaysWhatItIs_AndEveryOneIsNamedByItsBlocksHeading(string language)
@@ -176,7 +159,6 @@ namespace TileStories.Editor.Tests
                 Assert.AreEqual(DisplayStyle.Flex, takeover.ChipIcon(i).style.display.value, when + ": the icon is drawn");
                 Assert.IsTrue(takeover.Chips[i].ClassListContains(TakeoverView.IconChipClass), when + ": an icon chip");
                 Assert.AreEqual(takeover.Chips[i].tooltip, ((TsChip)takeover.Chips[i]).Words, when + ": no number on it any more, its name (shown when current)");
-                // - the accessible name: the block's own heading where it has one, else the words its row shows
                 string heading = AuthoredHeading(block, language);
                 if (heading.Length > 0)
                 {
@@ -184,7 +166,6 @@ namespace TileStories.Editor.Tests
                     withHeading++;
                 }
                 Assert.AreEqual(sheet.Nav.RowOf(siblings[i]).Words, takeover.Chips[i].tooltip, when + ": and always by the words its row shows");
-                // - only the page being read says its words
                 bool current = i == at;
                 Assert.AreEqual(current ? DisplayStyle.Flex : DisplayStyle.None, takeover.ChipWords(i).style.display.value, when + ": words only on the current chip");
                 if (current) Assert.AreEqual(takeover.Chips[i].tooltip, takeover.ChipWords(i).text, when + ": the current chip reads its block's words");
@@ -192,7 +173,6 @@ namespace TileStories.Editor.Tests
             Assert.Greater(withHeading, 3, "precondition: several Media blocks of The Lamp author a heading in " + language);
             Assert.Greater(icons.Distinct().Count(), 3, "the 14 Media blocks show several different icons, not one");
 
-            // - a turn moves the words with the page; a chip tap goes to its page and the words follow
             takeover.Turn(+1);
             Assert.AreEqual(DisplayStyle.None, takeover.ChipWords(at).style.display.value, "the chip left shows an icon again");
             Assert.AreEqual(DisplayStyle.Flex, takeover.ChipWords(at + 1).style.display.value, "the chip arrived at says its words");
@@ -200,7 +180,6 @@ namespace TileStories.Editor.Tests
             sheet.Hide();
         }
 
-        // A takeover that is not a sibling set (the gallery's lightbox: pictures, not blocks of different kinds) keeps its page numbers
         [Test]
         public void ALightboxOfPictures_KeepsItsPageNumbers_NoIconsNoNames()
         {

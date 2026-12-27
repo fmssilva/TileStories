@@ -1,3 +1,4 @@
+// The view of every composed block.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -6,7 +7,6 @@ using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The view of every composed block kind: one view, two surfaces.
     public sealed class ComposedBlockView : IBlockView
     {
         public const string RootClass = "ts-composed";
@@ -98,7 +98,7 @@ namespace TileStories.Card
 
             var scope = ElementScope.Of(context.Poi, instance, _blocks);
             string familyToken = FamilyTokenOf(scope.HolderKind);
-            Motion.Bind(context.ReduceMotion);
+            Motion.Bind();
             if (!IsPage && BlockSurfaces.PreviewEntry(instance) == ElementOptions.PreviewEntryRise)
                 Motion.Add(Root, null, ElementOptions.MotionReveal, ElementOptions.StrengthSubtle);
             if (IsPage) DrawPage(scope, familyToken);

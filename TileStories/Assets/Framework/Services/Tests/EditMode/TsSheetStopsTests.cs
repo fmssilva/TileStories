@@ -1,5 +1,5 @@
-// TsSheet's stops form: stops from options, release, dismiss, Stop.
-// U-CL-CARD-SHEET: the card's sheet; its swipe zone and TsScroll.Place/GlideTo time: KitMotionTapTests.
+// TsSheet's stops form: stops from options, release, dismiss, Back.
+// Its swipe zone and glide time are KitMotionTapTests'.
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -33,6 +33,48 @@ namespace TileStories.Editor.Tests
                 sheet.Motion.Drag.To(500f + dy * i / steps);
             }
             sheet.Motion.Drag.End();
+        }
+
+        [Test]
+        public void Back_InnerThingsFirst_ThenTheStopsDown_ThenAsksToClose_AtTheRootOnly()
+        {
+            var sheet = Sheet(SheetStopRule.Stop.Full);
+            int inner = 1, closes = 0;
+            sheet.InnerBack = () => inner-- > 0;
+            sheet.CloseRequested += () => closes++;
+            var page = new PathPage("demo", new VisualElement());
+            bool root = false;
+            sheet.AnswerBack(page, () => root);
+
+            Assert.IsTrue(page.BackLast(), "‹ 1: the client's inner thing");
+            Assert.AreEqual(SheetStopRule.Stop.Full, sheet.StopAt, "and only that");
+            Assert.IsTrue(page.BackLast());
+            Assert.AreEqual(SheetStopRule.Stop.Half, sheet.StopAt, "‹ 2: Full -> Half");
+            Assert.IsTrue(page.BackLast());
+            Assert.AreEqual(SheetStopRule.Stop.Peek, sheet.StopAt, "‹ 3: Half -> Peek");
+            Assert.IsFalse(page.BackLast(), "‹ 4 at Peek, not the root: the path's");
+            Assert.AreEqual(0, closes);
+            root = true;
+            Assert.IsTrue(page.BackLast(), "at the root it asks to close");
+            Assert.AreEqual(1, closes);
+
+            var linked = Sheet(SheetStopRule.Stop.Full);
+            int menu = 1;
+            linked.InnerBack = () => menu-- > 0;
+            var linkedPage = new PathPage("demo", new VisualElement());
+            linked.AnswerBack(linkedPage, () => false, () => false);
+            Assert.IsTrue(linkedPage.BackLast(), "no stops (a linked line): its inner thing still closes first");
+            Assert.IsFalse(linkedPage.BackLast(), "then the path's, never a stop down");
+            Assert.AreEqual(SheetStopRule.Stop.Full, linked.StopAt);
+
+            var none = Sheet(SheetStopRule.Stop.Full);
+            none.BackSteps = false;
+            Assert.IsFalse(none.Back(true), "BackSteps off: no step of its own");
+            Assert.AreEqual(SheetStopRule.Stop.Full, none.StopAt);
+            var one = Sheet(SheetStopRule.Stop.Full);
+            one.OneStop = true;
+            Assert.IsTrue(one.Back(true));
+            Assert.AreEqual(SheetStopRule.Stop.Peek, one.StopAt, "one stop: Full -> Peek");
         }
 
         [Test]

@@ -1,15 +1,15 @@
+// Motion and media maths of the composed blocks, pure.
+// Every expectation is worked out from the rule's own constants.
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 using TileStories.Card;
 using TileStories.Data;
+using TileStories.Services;
+using UnityEngine.UIElements;
 
 namespace TileStories.Editor.Tests
 {
-    // The motion and media maths of the composed blocks (_3.3 S2b: R17.3, R6, R11 v4, the P4.4b carousel), pure: when a row has entered the
-    // view, how rows that enter together follow one another, a reveal's pose frame by frame, parallax inside a frame's room, the slow zoom and
-    // the pan there and back, the ONE row that moves by itself, Reduce Motion as a rule; a frame's proportion and an arch's top; where a
-    // snapping strip rests. The numbers are a phone's (an 844 pt view) and every expectation is worked out from the rule's own constants.
     [Category("Card")]
     public class ElementMotionRuleTests
     {
@@ -18,8 +18,6 @@ namespace TileStories.Editor.Tests
         [Test]
         public void ARow_HasEnteredTheView_OnceItsTopCrossesTheEnterLine_AndUntilItIsWhollyAbove()
         {
-            // - judged half a pixel either side of the line: exactly ON it is no real input (the product's last bit depends on the runtime's
-            //   float precision), so "<" and "<=" there are the same rule
             float line = View * ElementMotionRule.EnterLine;
             Assert.IsFalse(ElementMotionRule.Entered(line + 1f, line + 200f, View), "its top under the line: not yet");
             Assert.IsFalse(ElementMotionRule.Entered(line + 0.5f, line + 200f, View), "half a pixel under the line: not yet");
@@ -50,7 +48,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1f, ElementMotionRule.RevealProgress(10f), "and stays at rest");
             Assert.Greater(ElementMotionRule.RevealProgress(ElementMotionRule.RevealDuration / 3f), 0.5f, "decelerating: past half in the first third");
 
-            // - frame by frame (every 0.1 s over 1 s): opacity only grows, the rise only shrinks, at rest from the duration on
             float lastOpacity = -1f, lastRise = float.MaxValue;
             for (int f = 0; f <= 10; f++)
             {
@@ -77,7 +74,6 @@ namespace TileStories.Editor.Tests
         {
             const float centre = View / 2f, room = 40f;
             Assert.AreEqual(0f, ElementMotionRule.ParallaxOffset(centre, centre, ElementOptions.StrengthSubtle, room), "at the centre: at rest");
-            // - a picture 200 below the centre sits 0.1 x 200 = 20 up inside its frame; above the centre, down
             Assert.AreEqual(-200f * ElementMotionRule.ParallaxFactor, ElementMotionRule.ParallaxOffset(centre + 200f, centre, ElementOptions.StrengthSubtle, room), 1e-4f);
             Assert.AreEqual(200f * ElementMotionRule.ParallaxFactor, ElementMotionRule.ParallaxOffset(centre - 200f, centre, ElementOptions.StrengthSubtle, room), 1e-4f);
             Assert.AreEqual(-200f * ElementMotionRule.ParallaxFactor * ElementMotionRule.StrongFactor,
@@ -96,7 +92,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(1f, ElementMotionRule.ZoomScale(ElementMotionRule.ZoomPeriod, ElementOptions.StrengthSubtle), 1e-5f, "back after one period");
             Assert.AreEqual(1f + (ElementMotionRule.ZoomMax - 1f) * ElementMotionRule.StrongFactor,
                 ElementMotionRule.ZoomScale(ElementMotionRule.ZoomPeriod / 2f, ElementOptions.StrengthStrong), 1e-5f, "strong: twice the push-in");
-            // - slow: over one second (the frame sequence's span) a subtle zoom moves well under 1 %
             Assert.Less(ElementMotionRule.ZoomScale(1f, ElementOptions.StrengthSubtle) - 1f, 0.01f, "slow");
             Assert.Greater(ElementMotionRule.ZoomScale(1f, ElementOptions.StrengthSubtle), 1f, "but moving");
 
@@ -113,11 +108,11 @@ namespace TileStories.Editor.Tests
         {
             var rows = new List<(bool, float, float)>
             {
-                (false, 1f, 0f),     // a parallax picture at the centre: moves with the scroll, never counted
-                (true, 0f, 10f),     // a zoom out of view: stopped
-                (true, 0.5f, 300f),  // a pan in view, far from the centre
-                (true, 1f, -120f),   // a zoom in view, nearer (above the centre)
-                (true, 1f, 120f),    // a zoom as near, below: the first of equals wins
+                (false, 1f, 0f),
+                (true, 0f, 10f),
+                (true, 0.5f, 300f),
+                (true, 1f, -120f),
+                (true, 1f, 120f),
             };
             Assert.AreEqual(3, ElementMotionRule.Mover(rows));
             rows[3] = (true, 0f, -120f);
@@ -136,6 +131,49 @@ namespace TileStories.Editor.Tests
         }
 
         [Test]
+        public void KindOf_NamesTheMotionKindTheGateIsAskedFor_EachEffect()
+        {
+            Assert.AreEqual(MotionRule.Entrance, ElementMotionRule.KindOf(ElementOptions.MotionReveal));
+            Assert.AreEqual(MotionRule.Entrance, ElementMotionRule.KindOf(ElementOptions.MotionSlideIn));
+            Assert.AreEqual(MotionRule.ScrollEffect, ElementMotionRule.KindOf(ElementOptions.MotionParallax), "parallax moves with the scroll");
+            Assert.AreEqual(MotionRule.AmbientLoop, ElementMotionRule.KindOf(ElementOptions.MotionSlowZoom), "a loop the visitor did not start");
+            Assert.AreEqual(MotionRule.AmbientLoop, ElementMotionRule.KindOf(ElementOptions.MotionPan));
+            Assert.AreEqual("", ElementMotionRule.KindOf(ElementOptions.MotionNone), "none moves nothing");
+            Assert.AreEqual("", ElementMotionRule.KindOf(ElementOptions.MotionAuto), "Auto is resolved before (EffectOf)");
+            foreach (string effect in ElementOptions.Motions)
+            {
+                string kind = ElementMotionRule.KindOf(effect);
+                if (kind != "") Assert.DoesNotThrow(() => MotionRule.Of(kind, default, ReducedTransition.Fade), effect + ": a kind MotionRule knows");
+            }
+        }
+
+        [Test]
+        public void CardMotionGate_TheElementMotionAsksTheGate_ReducedStill_CalmNoLoop_FullMoves()
+        {
+            int Bound(string levelClass)
+            {
+                var page = new VisualElement();
+                if (levelClass != "") page.AddToClassList(levelClass);
+                var owner = new VisualElement();
+                page.Add(owner);
+                var motion = new ElementMotion(owner);
+                motion.Bind();
+                var picture = new VisualElement();
+                foreach (string effect in new[] { ElementOptions.MotionReveal, ElementOptions.MotionParallax, ElementOptions.MotionSlowZoom })
+                {
+                    var row = new VisualElement();
+                    owner.Add(row);
+                    motion.Add(row, new[] { picture }, effect, ElementOptions.StrengthSubtle);
+                }
+                return motion.Count;
+            }
+            Assert.AreEqual(MotionLevel.Follow, ThemeController.Motion, "precondition: the visitor's level is the full one");
+            Assert.AreEqual(0, Bound(UiMotion.ReducedClass), "Reduced: every row still, at rest");
+            Assert.AreEqual(2, Bound(UiMotion.CalmClass), "Calm: the reveal and the parallax move, the slow zoom stands");
+            Assert.AreEqual(3, Bound(""), "full: all three move");
+        }
+
+        [Test]
         public void AFrame_FollowsItsPicturesProportion_BetweenAFourByFivePortraitAndATwoByOnePanorama()
         {
             Assert.AreEqual(16f / 9f, ElementMediaRule.FrameAspect(16f / 9f), 1e-5f, "a wide picture keeps its proportion");
@@ -150,8 +188,6 @@ namespace TileStories.Editor.Tests
             Assert.AreEqual(0f, ElementMediaRule.ArchRadius(float.NaN, 100f));
         }
 
-        // The story's carousel (App Store style): items 280 wide, 10 apart, seen through a 374 strip (390 less its 16 pt left inset, the
-        // viewport's padding) -- a released strip rests on the nearest item start, and the last ones against the end
         [Test]
         public void ASnappingStrip_RestsOnTheNearestItemStart_AndTheLastAgainstTheEnd()
         {
