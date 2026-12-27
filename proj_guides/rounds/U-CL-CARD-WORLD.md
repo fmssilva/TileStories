@@ -1,8 +1,8 @@
 # U-CL-CARD-WORLD · card (client) · the card on the wall through the world container; card world bits through the kit
 Size: L
-Stage: plan
+Stage: build
 Base: 7ae1359b9
-Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/Wall/Runtime/Panel/World/*; TileStories/Assets/Framework/Wall/Runtime/OnTap/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Helpers/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/TestKit/*; tools/kit_lint.baseline; TestEvidence/rounds/U-CL-CARD-WORLD/*; proj_guides/domains/world-container/_world-container.md; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/kit_use_audit.md; proj_guides/BOARD.md
+Paths: TileStories/Assets/Framework/Wall/Dev/WallPanelDemo.cs; TileStories/Assets/Framework/Wall/Dev/OnTapWorldDemo.cs; TileStories/Assets/Framework/Services/Dev/ComponentGallery/ComponentGalleryHelpers.cs; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Page/TsScroll.cs; TileStories/Assets/Framework/PoiEditor/Tests/EditMode/LiveSyncFieldMatrixTests.cs; proj_guides/rounds/U-CL-CARD-WORLD.progress.md; TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/Wall/Runtime/Panel/World/*; TileStories/Assets/Framework/Wall/Runtime/OnTap/*; TileStories/Assets/Framework/Wall/Tests/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/Helpers/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/AppShell/Tests/*; TileStories/Assets/Framework/TestKit/*; tools/kit_lint.baseline; TestEvidence/rounds/U-CL-CARD-WORLD/*; proj_guides/domains/world-container/_world-container.md; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/kit_use_audit.md; proj_guides/BOARD.md
 Model: Opus, medium
 
 Goal: The card on the wall (tablet) is one container call. It works like the On tap: `WorldLayer.Of(session).Place(id).Open(PanelAsk)` → `IWorldPanel`, with the card as the panel's UI document. The container draws the line, the entrance and exit, the seat and the edge guide. «Wall» in the card swaps the content in the same container as the On tap (D8: one panel per place). The card's world bits go through the kit:
@@ -52,3 +52,16 @@ Look: the world container's decided look. Reference: `proj_guides/domains/world-
 | 7 | data | `card_settings.on_the_wall` keeps its shape, and an old wall loads | test: CardContextBuilderTests | green | open |
 | 8 | settings | n/a: no visitor choice changes (media.place stays the visitor's screen/wall choice) | n/a: unchanged | | open |
 | 9 | navigation | ‹ from the card on the wall goes through the app path (U-CL-CARD-MOTION) and closes the panel, as on screen | test: AppPathSceneTests | green | open |
+
+## Go (Architect, 27 Dez)
+Plan: `TestEvidence/rounds/U-CL-CARD-WORLD/plan.md` is accepted.
+- Gaps G1-G5 go into the container and Helpers first, each with its demo line.
+- Q1: the Paths are added.
+- Q2: show mark option A. Helpers gains the corners, bar and ring forms plus a follow target. The zoom maths stays in ZoomPanRule (MD-530).
+- Q3: ‹ (or a close from the world) closes the panel, and the card goes to the Mini.
+- Q4: accepted. «You are here» hides on the flat wall.
+- Q5: Remove is an icon button, unless kit.md's «Labels by opt-in» lists it.
+- Q6: «Show blocks up to» is left out, so row 6 proves the three world rows. I'll put it on the BOARD.
+- Q7: the style's entrance only. The screen-to-wall flight (WP-62) waits for a later container round, also on the BOARD.
+- The card body cut at the frame's sides is the card's look, so it goes to U-CL-CARD-3, not this round.
+- L round: send «ready for review» when the code is done and you've looked at the prints. Run the final selection once, after the review.
