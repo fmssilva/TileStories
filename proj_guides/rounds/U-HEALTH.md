@@ -1,8 +1,8 @@
 # U-HEALTH · tests · a clean, honest suite before the domains are finished
 Size: L
-Stage: plan
+Stage: build
 Base: 2008d0513
-Paths: TileStories/Assets/Framework/*/Tests/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/AppShell/*; TileStories/Assets/Framework/Services/Runtime/Ui/Screens/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/*; TileStories/Assets/Framework/Services/Runtime/Ui/Theme/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/*; .claude/skills/unity-test-run/*; .claude/skills/unity-playmode-fixture/*; tools/*; proj_guides/BOARD.md; TestEvidence/rounds/U-HEALTH/*
+Paths: TileStories/Assets/Framework/*/Tests/*; TileStories/Assets/Framework/TestKit/*; TileStories/Assets/Framework/AppShell/*; TileStories/Assets/Framework/Services/Runtime/Ui/Screens/*; TileStories/Assets/Framework/Services/Runtime/Ui/Components/*; TileStories/Assets/Framework/Services/Runtime/Ui/Theme/*; TileStories/Assets/Framework/Services/Runtime/Resources/TileStories/Themes/*; .claude/skills/unity-test-run/*; .claude/skills/unity-playmode-fixture/*; tools/*; proj_guides/BOARD.md; TestEvidence/rounds/U-HEALTH/*; TileStories/Assets/Framework/Media/*; TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/Wall/*; TileStories/Assets/Framework/WallTime/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/Guide/*; TileStories/Assets/Framework/Find/*; proj_guides/domains/app-tab/valores.md
 Model: Opus, medium
 
 Goal: every red in the Unity suite has a cause and an owner. The state leak between fixtures is gone, the old known reds are fixed (or each is moved to a named round with its cause), and a FULL run (EditMode + PlayMode) ends green apart from a short written list of named exceptions. Later rounds can then trust their own reds.
@@ -34,3 +34,11 @@ Look: n/a (tests). The sources are the BOARD §10.9 lines that name U-HEALTH (li
 | 9 | settings | n/a: no visitor setting | n/a: tests only | | open |
 | 10 | navigation | n/a: no path change | n/a: tests only | | open |
 | 11 | code | the test-run skill says how to select by fixture name, never a regex that also runs Prints_* | file: .claude/skills/unity-test-run/SKILL.md | updated | open |
+
+## Go (27 Dez, Architect)
+Plan accepted: leak fix option A (`AppTestScene.Leave()` + `FixtureLeakGuard` with planted red); chunks by exact fixture names (`tools/test_chunks.py`); kinds (a)-(f) per red; CORE by category `Core`.
+- Q1: yes. The Unity owner (you) restarts Unity before the discovery FULL and before the final FULL (skill `unity-test-run` §7, kill only the Unity PID you checked). No Lab runs meanwhile.
+- Q2: yes. The domain paths are added above, but touch only files a red names, and list them in the report.
+- Q3: yes. `Baseline: kept <file> — <domain CL round or U-KIT-USE-AUDIT>` for a foreign file you touch only for a 1-2 line red fix.
+- Q4: yes. List them all with owners; never force a decision-bound fix.
+- The ~0.3 s hitch → long press: if a real hitch on a phone can turn a tap into a hold, fix it at `TsTap` (time and frames), because that is a product bug.
