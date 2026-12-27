@@ -150,3 +150,6 @@ L0, L1 Card, Media, AppShell, PoiEditor (context.md); kit card TsScroll; code: A
 5. Calm reaches the card, as UiMotion defines it.
 6. Delete `OwnsBackKey`.
 Paths extended with the files your plan needs. Build starts only when I send «build», after U-CL-CARD-SHEET closes.
+
+## Handed over by U-CL-CARD-SHEET
+- `NavController` jump glide (audit C5, NavController.cs:240) still has its own glide: it holds its landing after the glide, and its test spy is frozen. Move it to `TsScroll.GlideTo(seconds)` plus a kit «hold landing» option, and update the spy. Its baseline line is tagged U-CL-CARD-MOTION.
