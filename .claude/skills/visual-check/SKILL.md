@@ -15,6 +15,7 @@ Rules: `40` §1, §5.
 - **Judge each print as a designer** against `30` §3 (references §3.1, looks §3.2); Premium never a dark blob or two boxes that read as a broken design:
   - spread and grouping: nothing piled up, nothing covering text, related things together, equal gaps;
   - scrim: the lightest that keeps 4.5:1, a smooth ramp; in light mode try a light scrim + dark text;
+  - **the critical eye:** would this print pass in a top-tier modern app (Premium and Playful each in its own mood)? Name the weakest thing on each print (flat, dated, cramped, generic) and fix it at its kit owner, or flag it in the report with a proposal; «it renders» is never the bar;
   - one focal point; nothing clipped; contrast on the real pixels (`30` §3 glass rule); targets ≥ 44 pt;
   - UX along the flow: can the visitor see the state, find the action, leave, go back, stop, undo? Pieces over pictures light (glass), not black boxes.
 - **Fix and recapture until each print is good.** A print you would not ship = not done. Unsure between two = both printed side by side, the question in the report.

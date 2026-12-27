@@ -3,6 +3,13 @@ Só o que está aberto. Atualizado a cada ronda, no mesmo sítio, sem diário: o
 
 ## 10. Quadro
 ### 10.0 Agora (ler primeiro depois de compactar) · 25 Dez
+**Plano global (27 Dez, aceite por ele: acabar bem a app atual antes de domínios novos):**
+1. **Fechar o kit global e a saúde dos testes primeiro:** U-CL-CARD-2 → **U-HEALTH** (fuga de estado + vermelhos antigos; provas limpas para tudo o que vem) → U-KIT-DOCK-ROOM → U-ICONS-DEMO → U-THEME-RENAME (nomes dos tokens) → **U-KIT-USE-AUDIT** (sem Unity: lista, por domínio, tudo o que ainda é local em vez de kit/token; alimenta as rondas de cada domínio).
+2. **Acabar os domínios grandes, no ecrã e no mundo, cada um a usar só o kit:** Cartão (U-CL-CARD-SHEET → U-CL-CARD-WORLD → U-CL-CARD-3) → Média (galeria, todos os tipos de item, Animate bloco D) → Guia IA → Definições (U-SET2 → U-SET3).
+3. **Só depois domínios novos** (Lay it on the wall, Compose, Find, jogos).
+- **Testes:** U-HEALTH agora; depois CORE no fim de cada domínio (não a cada ronda); FULL antes de um build de aparelho.
+- **Cada ronda que toca um ficheiro limpa-o inteiro** (é assim que o kit chega aos clientes sem rondas só de propagação).
+
 **Ponto de situação (curto):**
 - **Helpers:** U-KIT-HELPERS-5 ✓ (folha alinhada com h1/h13: corrida dourada 5 pt, faixa de luz dourada na borda, frame na parede legível, raios suaves .4, `SoftFill`) → **folha final dos Helpers na página de revisão, à espera dele** (5 escolhas: brilho 0,25/0,35/0,5 + elipse/contorno + dourado/creme, diagonal do boneco, CTA «Next», frame na parede 3/5/7, respirar do frame).
 - U-TOOLS-SPEED ✓ (round_check em paralelo, 54 s → 24 s; exige as 6 dimensões, incl. definições e navegação).
