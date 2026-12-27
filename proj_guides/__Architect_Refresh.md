@@ -59,7 +59,7 @@ Ler depois de cada compactação e sempre que o developer pedir. §0-§7 = resum
 **Build:** implementar e compilar → **volta visual** (prints de cada ação, julgados como design; `visual-check`) → print feio bloqueia → testes da funcionalidade → commit.
 - O design serve o uso; só elementos da tab App (elemento → override → elemento novo que ele decide); imagens grandes atrás, volume, um ponto focal; contraste de texto ≥ 4,5:1 nos píxeis finais (opacidades só no tema); cada toque responde, Reduzir movimento respeitado; uma só maneira de fazer cada coisa; Editor: cada linha muda a app, tudo dentro do seu componente.
 
-**Fechar:** `round_check` verde → revisor novo (M e L) → abro os prints. **Pronto** = prova aberta por mim; palavras de estado não são prova.
+**Fechar:** `round_check` verde → revisor novo (M e L) → abro os prints. Apago o ficheiro da ronda só depois de o builder entregar o relatório final (o hook dele precisa do ficheiro): digo-lhe «fecha e entrega» e espero. **Pronto** = prova aberta por mim; palavras de estado não são prova.
 
 **Testes:** só os que o brief nomeia; CORE e FULL só por ordem minha; nunca «por segurança»; nunca bloquear uma ronda à espera de uma fila. Cadência: §10.8.
 
