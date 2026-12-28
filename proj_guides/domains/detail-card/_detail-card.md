@@ -80,8 +80,8 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 | No cartão | Dono da função | Peça | Toque abre | O cartão guarda | Decisões |
 |---|---|---|---|---|---|
 | **Best of** (1 grande + 2, «MEDIA · 12», frase, «Explore all 12 ›») | Média | `GalleryMediaLook` + `MediaTileView` (kit `TsMediaTile`) em `TsMediaGrid`; `MediaHighlightsRule.Pick` | mosaico → página do item (`OpenMedia(key)`); resto do bloco e «Explore all» → galeria (`OpenMedia("")`) | nada: lê o conjunto do lugar | MD-141, 156, 602, 676, 669, 681, 684, 697; Média §1 e §25 (22 Dez) |
-| **Faixa** (lugar pobre, < 4 médias) | Média | `GalleryMediaLook` forma `strip` | idem | nada | MD-142 |
-| **Bloco «uau»** (no máx. 1: «Comes alive · 3»; ≥ 2 do mesmo tipo; cartão ≤ 6 blocos) | Média | `GalleryMediaLook` forma `wow` + `TsAnimatedIcon` | idem | nada | MD-142, `ly_best_c2` |
+| **Faixa** (lugar pobre, < 4 médias) | Média | `GalleryMediaLook` forma «strip» | idem | nada | MD-142 |
+| **Bloco «uau»** (no máx. 1: «Comes alive · 3»; ≥ 2 do mesmo tipo; cartão ≤ 6 blocos) | Média | `GalleryMediaLook` forma «wow» + `TsAnimatedIcon` | idem | nada | MD-142, `ly_best_c2` |
 | Média na barra | Média | `MediaGalleryPage` montada na ranhura do cartão (`MediaGalleryMount`, `AppMediaHost.cs`) | a galeria, ⌄ do cartão, sem caminho | nada | MD-107, 638, 677, 567 |
 | Imagens das histórias | Média (página do item) | elementos `PictureElement`/`PicturePairElement`/`CarouselElement` (ficam: ilustração) | página do item desse registo | a imagem no texto | Média §21 (22 Dez), 28 Dez |
 | Vídeo das histórias | Média | `VideoElement` como cartaz em ciclo mudo (`MediaTileMotion`) | página do item | o cartaz | 28 Dez, MD-698 |
@@ -95,32 +95,32 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 
 ### 2.1 Pré-visualização da Média (o único bloco de média do cartão)
 - **Design/kit:** `TsMediaGrid` + `TsMediaTile` (por `MediaTileView`), `TsText` eyebrow e título, `TsListRow` «Explore all», `TsAnimatedIcon` (uau); vídeo/animação em ciclo mudo e 3D/360 em volta lenta (`MediaTileMotion`, ≤ 3, parado com Reduzir movimento, MD-698). Maqueta `domains/media/screens/md-25-entries.jpg` (**ver aqui:** só o painel da esquerda: «ITS LIFE», «— MEDIA · 12», a frase, o mosaico grande «Playing» + «Comes alive · 3», os dois pequenos 3D · 360°, «Explore all 12 ›»); looks `_4.2_TileStories_Lab/design_review/md2_media/ly_best_*.jpg`. Segue o modo do cartão (Expandable quando todos os outros o são, MD-676).
-- **Código:** ficam `Card/Runtime/Blocks/Media/GalleryMediaLook.cs`, `BlockStackBuilder.AddMediaBlocks`, `Media/Runtime/Rules/MediaHighlightsRule.cs`, `MediaTileView`, `MediaTileMotion`. O `GalleryBlockView` perde as 4 formas do autor e a caixa de luz: fica só como invólucro do `GalleryMediaLook`, ou o `GalleryMediaLook` passa a ser a vista do bloco (o plano escolhe; **nunca** uma 2.ª vista nova). O tipo `gallery` fica só com `best_of`, `strip`, `wow`, sempre sintetizados.
+- **Código:** ficam `Card/Runtime/Blocks/Media/GalleryMediaLook.cs`, `BlockStackBuilder.AddMediaBlocks`, `Media/Runtime/Rules/MediaHighlightsRule.cs`, `MediaTileView`, `MediaTileMotion`. O `GalleryBlockView` perde as 4 formas do autor e a caixa de luz: fica só como invólucro do `GalleryMediaLook`, ou o `GalleryMediaLook` passa a ser a vista do bloco (o plano escolhe; **nunca** uma 2.ª vista nova). O tipo «gallery» fica só com «best_of», «strip», «wow», sempre sintetizados.
 - **Editor:** ficam 3.3.4 «Media blocks on the card» (Auto · Best of only · None), 5.1 › Highlight ☆, 1.2.9 › Gallery. Saem 3.3.6 «A media block's media», «Before and After · Two stops», «Media here cells», as formas de galeria em 5.2 («The presentation › Gallery layout», «Carousel · Order», «Picture viewer») e 4.6 «Picture viewer · Video player».
-- **Dados:** `places/<id>.json › media` (`items` explícito depois da R1; `blocks` ""/best_of/none); `media/<id>.json › highlight`. O cartão não guarda nada.
+- **Dados:** `places/<id>.json › media` (`items` explícito depois da R1; `blocks` ""/best_of/none); media/<id>.json › highlight. O cartão não guarda nada.
 - **Settings:** nenhuma no cartão (as do visitante são da Média: `media.place`, `media.speed`, `sound.captions`).
 - **Navegação:** mosaico → página do item na camada de páginas, caminho «Home › lugar › Media», lista All, ‹ volta ao cartão no mesmo scroll (`PathPage`, MD-326); resto do bloco → galeria com ⌄ do cartão; outro botão da barra fecha a galeria (MD-677).
 
 ### 2.2 Blocos de média do autor (saem todos)
-`gallery` (carousel · grid · filmstrip · stack), `zoom_image`, `hotspot_image`, `video` (inline · chapters), `before_after`, `model_3d`, `panorama_360`.
+«gallery» (carousel · grid · filmstrip · stack), `zoom_image`, `hotspot_image`, `video` (inline · chapters), `before_after`, `model_3d`, `panorama_360`.
 - **Design/kit:** nenhum. As vistas cheias já existem na Média (página do item §6-§13: `TsItemPage`, `PicturePiece`, `VideoPiece`, `ThenNowPiece`, `ModelPiece`, `PanoramaPiece`, pontos `TsPointLayer`).
 - **Código (apagar):** `GalleryBlockView` (formas do autor + caixa de luz), `ZoomImageBlockView`, `ZoomPanSurface`, `HotspotImageBlockView`, `HotspotPinRule`, `VideoBlockView`, `VideoPanel`, `BeforeAfterBlockView`, `ModelTurntableBlockView`, `PanoramaBlockView`, `PreviewBlockView`, as definições em `BuiltInBlocks.Media.cs` (menos a `gallery` sintetizada), as partes de `Media.uss` do cartão; `RegionRectRule`/`EquirectRule` do Cartão se ficarem sem clientes (já delegam na Média, MD-434/473). `ZoomPanRule` já é da Média (MD-530).
-- **Editor:** saem as linhas do §2.1 e 4.3 «Video · Captions on at start» (a omissão é 1.2.9 › Item page › Captions, App e parede); 4.3 «In the world» deixa de listar estes tipos; `EditorIndex` regenerado.
+- **Editor:** saem as linhas do §2.1 e 4.3 «Video · Captions on at start» (a omissão é 1.2.9 › Item page › Captions, App e parede); 4.3 «In the world» deixa de listar estes tipos; EditorIndex regenerado.
 - **Dados:** os campos passam aos registos na R1; depois o cartão salta estes tipos ao ler e a gravação tira-os.
 - **Settings:** `captions_start` por bloco → omissão da app/parede (1.2.9) + escolha do visitante `sound.captions`; a MD-674 (três vias por bloco) cai com os blocos.
 - **Navegação:** nenhuma; o caminho até à média é a pré-visualização (§2.1) ou a barra.
 
 ### 2.3 Guia áudio e Mini
 - **Design/kit:** nenhum bloco. O áudio é um registo `audio`: linha larga na galeria e no Best of (capa, «AUDIO · 3:11 · 3 CHAPTERS», ▶ só desenhado: o toque abre o item), página md-04, Mini md-24. O «Listen» já saiu do herói e não é secção (DC-02, DC-15, DC-16): o dc-01 não o mostra. Maquetas: `domains/media/screens/md-04-item-audio.jpg` (**ver aqui:** «Words», a frase acesa), `md-24-media-mini.jpg` (**ver aqui:** capa, capítulo, progresso, ❚❚), `screens/dc-06-mini.jpg` (**ver aqui:** a 2.ª linha do Mini = sobretítulo do herói, DC-315).
-- **Código:** apagar `Blocks/Guides/AudioGuideBlockView.cs`, `BuiltInBlocks.Guides.cs` e a junção Guides → Media em `NavBarRule.DefaultJoins`. `CardMiniFace` fica com a cara do lugar (foto, nome, toque abre o cartão, ✕) e o ↺10 do Guia (DC-364); o ramo de áudio do cartão sai (o som é sempre o `MediaService.Held`). `CardAudioCoordinator` sai («Keep Audio Playing» = 1.2.9 › Leaving while playing). **Mover/renomear:** `Card/Runtime/Video/Screen/CardVideoPlayer.cs` → Média; `CardAudioService`, `CardVideoService`, `ICardAudio`, `ICardVideo`, `CardAudioPlayer`, `CardPreviewService/Stage` → `Media*` (já vivem em `Media/Runtime/`, só o nome é do cartão).
+- **Código:** apagar `Blocks/Guides/AudioGuideBlockView.cs`, `BuiltInBlocks.Guides.cs` e a junção Guides → Media em `NavBarRule.DefaultJoins`. `CardMiniFace` fica com a cara do lugar (foto, nome, toque abre o cartão, ✕) e o ↺10 do Guia (DC-364); o ramo de áudio do cartão sai (o som é sempre o `MediaService.Held`). `CardAudioCoordinator` sai («Keep Audio Playing» = 1.2.9 › Leaving while playing). **Mover/renomear:** `Card/Runtime/Video/Screen/CardVideoPlayer.cs` → Média; `CardAudioService`, `CardVideoService`, `ICardAudio`, `ICardVideo`, `CardAudioPlayer`, CardPreviewService/Stage → `Media*` (já vivem em `Media/Runtime/`, só o nome é do cartão).
 - **Editor:** saem 4.3 «Audio guide · Captions on at start» e «Audio guide · Speeds» (ficam 1.2.9 › Item page › Captions, Speeds); 4.1 «Mini player» perde «Keep Audio Playing».
-- **Dados:** já movidos na U-MD7b (`MediaRecordsMove` AudioGuide: `m_lamp_3`, `m_lamp_economic_1`, `m_lamp_military_1` com `transcript`); falta tirar os blocos e `card_settings.container.keep_audio_on_close`.
+- **Dados:** já movidos na U-MD7b (`MediaRecordsMove` AudioGuide: m_lamp_3, m_lamp_economic_1, m_lamp_military_1 com `transcript`); falta tirar os blocos e `card_settings.container.keep_audio_on_close`.
 - **Settings:** `media.speed`, `sound.captions` (Média).
 - **Navegação:** linha de áudio → página do áudio; sair com som → Mini; ⌃/toque no Mini → item no mesmo ponto (Média §22).
 
 ### 2.4 Histórias e os seus elementos de média
 - **Design/kit:** o bloco História é a pré-visualização da história (imagem, sobretítulo, título, 3 linhas, «Watch», «Tell it on the wall», «Read the story ›»); `screens/dc-14-stories-block.jpg` (**ver aqui:** a imagem na coluna, os dois botões tonais, «Read the story ›», «STORIES HERE» em lista). Texto em `TsText`/`TsList`/`TsNotice` (E2a ✓, E2b R5); imagens em `TsMediaFrame` Plain (B3b2 ✓); pé `TsPageLink` (E1 ✓).
-- **Código:** ficam `Elements/*` (adaptadores da E1). `PictureElement`, `PicturePairElement`, `CarouselElement`: o toque passa a `OpenMedia(key)` do registo do ficheiro. `VideoElement` perde o leitor no sítio e passa a cartaz em ciclo mudo que abre o item. **Apagar:** `Elements/PictureViewer.cs`; o tipo «visualizador» de `CardPath` (`ViewerKind`/`ViewerAddress`).
+- **Código:** ficam Elements/* (adaptadores da E1). `PictureElement`, `PicturePairElement`, `CarouselElement`: o toque passa a OpenMedia(key) do registo do ficheiro. `VideoElement` perde o leitor no sítio e passa a cartaz em ciclo mudo que abre o item. **Apagar:** `Elements/PictureViewer.cs`; o tipo «visualizador» de `CardPath` (ViewerKind/ViewerAddress).
 - **Editor:** a opção «Tap» dos elementos de imagem fica «Opens the item» · «None»; ajuda: «abre a página do item quando a imagem tem ficha na Média».
 - **Dados:** nada novo. Uma imagem de história só abre o item se o seu ficheiro tiver registo (nasce também com o 1.º pormenor desenhado, DC-241); sem registo o toque não faz nada (pergunta 4, só confirmar).
 - **Settings:** nenhuma.
@@ -128,7 +128,7 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 
 ### 2.5 Vista cheia de um bloco (Takeover)
 - **Design/kit:** esqueleto `TsScrollPage` (L5) + `TsTopBar.Filters` (chips dos irmãos, opção decidida 22 Dez) + `TsPageLink` no pé. A função é do cartão: o bloco aberto na sua página (DC-11, CA-09).
-- **Código:** `TakeoverView`, `BlockFullView`, `CardFullViewOpener` compõem o `TsScrollPage` (saem o `PageView`, o `TsScroll` e o `SwipeGrab` próprios); os chips → `View.Bar.Filters(...)`; `CardPath` fica (é o `PathPage` do cartão). `OpenTakeover` sai de `IBlockView`, `CardFullViewOpener`, `PoiCardSheetView` e `CardOnWallView` quando a R4 lhe tirar os últimos clientes.
+- **Código:** `TakeoverView`, `BlockFullView`, `CardFullViewOpener` compõem o `TsScrollPage` (saem o `PageView`, o `TsScroll` e o `SwipeGrab` próprios); os chips → `View.Bar.Filters(...)`; `CardPath` fica (é o `PathPage` do cartão). OpenTakeover sai de `IBlockView`, `CardFullViewOpener`, `PoiCardSheetView` e `CardOnWallView` quando a R4 lhe tirar os últimos clientes.
 - **Editor:** 4.6 «Back · Breadcrumb · Top bar · Page chrome» sem mudança.
 - **Dados:** nenhum. **Settings:** nenhuma.
 - **Navegação:** `PathPage` do esqueleto: ‹ volta ao bloco como o deixaste (U-KIT-PAGE); voltar do telemóvel pelo `PathPage.BackLast`.
@@ -162,7 +162,7 @@ Estados vazios: secção sem blocos não aparece; a barra só com ≥ 2 secçõe
 - `place_in_ar`: o mesmo que «On the wall» da página do item 3D (`group.Lay`, U-MD-3D-WORLD); passa a chamar a página do item 3D aberta na parede (pergunta 3).
 
 ### 2.10 Cartão na parede e o Guia a mostrar
-- **Na parede:** `CardOnWallView` é cliente fino do contentor (U-CL-CARD-WORLD); a ordem de desenho já é só do `WorldStackRule`. Só lhe sai o `OpenTakeover` (R6).
+- **Na parede:** `CardOnWallView` é cliente fino do contentor (U-CL-CARD-WORLD); a ordem de desenho já é só do `WorldStackRule`. Só lhe sai o OpenTakeover (R6).
 - **Mostrar:** `CardShowTargets` regista os alvos do cartão; os cantos e a barra dourada vêm do kit (`TsShowFrame`, Helpers). O zoom de pormenor dentro do cartão (`CardShowMark` `Mark.Picture` + glide do `ZoomPanRule`) sai: um `d:` abre a página do item com a moldura no pormenor (DC-245, Média §21 22 Dez). O aspeto do `screens/dc-09-zoom.jpg` (**ver aqui:** cantos dourados, ✕ suave) continua a valer, agora na página do item.
 
 ## 3. O que se apaga e o que fica
