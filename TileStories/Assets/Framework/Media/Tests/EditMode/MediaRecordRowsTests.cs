@@ -1,3 +1,5 @@
+// The media records' rows (MediaRecordRows, DC-241, MD-302, 109) in 5.1 and 3.3.4.
+// Names, never ids; an untouched card media writes nothing, its first edit gives it its record; Make own writes the shown set.
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,10 +15,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The media records' rows (MediaRecordRows, DC-241, MD-302, 109): 5.1 lists every record and every card media with no record, each
-    // titled by its name (else its file's), never by its id; an untouched card media writes nothing, its first edit gives it its record
-    // and id (one Undo step); 3.3.4's «Make this order the place's own» writes the shown set, and asks first only when it drops ids
-    // (one real test per button); MD-109's limits read as words, never ids
     [Category("Media")]
     public class MediaRecordRowsTests
     {
@@ -88,6 +86,7 @@ namespace TileStories.Editor.Tests
         {
             var config = TestWall.Load();
             var place = Painting(config);
+            place.media.items = new List<string>();
             var media = new List<MediaRecord>();
             var files = FilesOf(config, place);
             var shown = PlaceMediaSource.Set(place, media, files).Items.Select(r => r.file).ToList();
@@ -100,7 +99,6 @@ namespace TileStories.Editor.Tests
             Assert.IsFalse(MediaRecordRows.CanMakeOwn(place, media, files), "already its own order");
         }
 
-        // «Drop N missing»: the ids that name no record leave the list
         [Test]
         public void MakeOwn_Drop_DropsTheMissingIds()
         {
@@ -111,7 +109,6 @@ namespace TileStories.Editor.Tests
             CollectionAssert.AreEqual(new[] { "m_p_1" }, place.media.items);
         }
 
-        // «Cancel»: nothing changes
         [Test]
         public void MakeOwn_Cancel_KeepsTheList()
         {
@@ -125,11 +122,12 @@ namespace TileStories.Editor.Tests
             StringAssert.DoesNotContain("m_p_9", asked.Message, "names no id");
         }
 
-        // DC-241 on the real window: a card media drawn open writes nothing; its first edit gives it its record and id, one Undo step
         [UnityTest]
         public IEnumerator UntouchedRecord_WritesNothing_ItsFirstEditGivesItsRecord()
         {
             var config = TestWall.Load();
+            config.pois.First(p => p.id == "lamp_religious").card.blocks.First(b => b.kind == BuiltInBlocks.HeaderKind)
+                .fields.First(f => f.key == BuiltInBlocks.HeaderImageField).asset = "images/castle_map.jpg";
             var records = WallDataStore.LoadAuthoring(TestPaths.WallData, null).Documents.Items(WallRegistrations.Media);
             string file = MediaRecordRows.Listed(config, records).Select(x => x.Record).FirstOrDefault(r => r.id == "" && r.kind == MediaRecordKinds.Picture)?.file;
             Assert.IsNotNull(file, "precondition: a card picture has no record yet (the LivingRoom ships " + records.Count + ")");

@@ -1,0 +1,42 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_lamp_7",
+  "caption": [
+    {
+      "key": "en|expert",
+      "value": "The river and the 25 de Abril Bridge, seen from the castle walls. Photo, 2014."
+    },
+    {
+      "key": "en|fun",
+      "value": "The river and the 25 de Abril Bridge, seen from the castle walls. Photo, 2014."
+    },
+    {
+      "key": "pt|expert",
+      "value": "O rio e a Ponte 25 de Abril, vistos das muralhas do castelo. Fotografia, 2014."
+    },
+    {
+      "key": "pt|fun",
+      "value": "O rio e a Ponte 25 de Abril, vistos das muralhas do castelo. Fotografia, 2014."
+    }
+  ],
+  "credit": [
+    {
+      "key": "en|expert",
+      "value": "jad99, CC BY-SA 2.0"
+    },
+    {
+      "key": "en|fun",
+      "value": "jad99, CC BY-SA 2.0"
+    },
+    {
+      "key": "pt|expert",
+      "value": "jad99, CC BY-SA 2.0"
+    },
+    {
+      "key": "pt|fun",
+      "value": "jad99, CC BY-SA 2.0"
+    }
+  ],
+  "file": "images/castle_gallery_2.jpg"
+}

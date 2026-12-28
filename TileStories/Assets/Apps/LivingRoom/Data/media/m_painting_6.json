@@ -22,6 +22,233 @@
   ],
   "file": "images/paco_hotspots.jpg",
   "name": "The painting to explore",
+  "regions": [
+    {
+      "id": "d545a9e",
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "The domed tower"
+        },
+        {
+          "key": "en|fun",
+          "value": "The domed tower"
+        },
+        {
+          "key": "pt|expert",
+          "value": "O torreão"
+        },
+        {
+          "key": "pt|fun",
+          "value": "O torreão"
+        }
+      ],
+      "rect": [
+        0.29,
+        0.28,
+        0.04,
+        0.04
+      ],
+      "text": [
+        {
+          "key": "en|expert",
+          "value": "The Torreão, the corner tower with its dome, was the palace's landmark from the river."
+        },
+        {
+          "key": "en|fun",
+          "value": "The Torreão, the corner tower with its dome, was the palace's landmark from the river."
+        },
+        {
+          "key": "pt|expert",
+          "value": "O torreão, a torre de canto com a sua cúpula, era o ex-líbris do paço visto do rio."
+        },
+        {
+          "key": "pt|fun",
+          "value": "O torreão, a torre de canto com a sua cúpula, era o ex-líbris do paço visto do rio."
+        }
+      ]
+    },
+    {
+      "id": "de61d4b",
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "A slender tower"
+        },
+        {
+          "key": "en|fun",
+          "value": "A slender tower"
+        },
+        {
+          "key": "pt|expert",
+          "value": "Uma torre esguia"
+        },
+        {
+          "key": "pt|fun",
+          "value": "Uma torre esguia"
+        }
+      ],
+      "rect": [
+        0.54,
+        0.31,
+        0.04,
+        0.04
+      ],
+      "text": [
+        {
+          "key": "en|expert",
+          "value": "A slim tower rises behind the long palace front."
+        },
+        {
+          "key": "en|fun",
+          "value": "A slim tower rises behind the long palace front."
+        },
+        {
+          "key": "pt|expert",
+          "value": "Uma torre esguia ergue-se por trás da longa fachada do paço."
+        },
+        {
+          "key": "pt|fun",
+          "value": "Uma torre esguia ergue-se por trás da longa fachada do paço."
+        }
+      ]
+    },
+    {
+      "id": "d7f9db8",
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "The stone quay"
+        },
+        {
+          "key": "en|fun",
+          "value": "The stone quay"
+        },
+        {
+          "key": "pt|expert",
+          "value": "O cais de pedra"
+        },
+        {
+          "key": "pt|fun",
+          "value": "O cais de pedra"
+        }
+      ],
+      "rect": [
+        0.28,
+        0.66,
+        0.04,
+        0.04
+      ],
+      "text": [
+        {
+          "key": "en|expert",
+          "value": "A stone quay reached out into the river, where royal and merchant boats landed. The river steps of the square, the Cais das Colunas, still serve that purpose."
+        },
+        {
+          "key": "en|fun",
+          "value": "A stone quay reached out into the river, where royal and merchant boats landed. The river steps of the square, the Cais das Colunas, still serve that purpose."
+        },
+        {
+          "key": "pt|expert",
+          "value": "Um cais de pedra avançava pelo rio, onde atracavam barcos reais e de mercadores. Os degraus do rio da praça, o Cais das Colunas, ainda cumprem essa função."
+        },
+        {
+          "key": "pt|fun",
+          "value": "Um cais de pedra avançava pelo rio, onde atracavam barcos reais e de mercadores. Os degraus do rio da praça, o Cais das Colunas, ainda cumprem essa função."
+        }
+      ]
+    },
+    {
+      "id": "db00d5c",
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "Coaches in the yard"
+        },
+        {
+          "key": "en|fun",
+          "value": "Coaches in the yard"
+        },
+        {
+          "key": "pt|expert",
+          "value": "Carruagens no terreiro"
+        },
+        {
+          "key": "pt|fun",
+          "value": "Carruagens no terreiro"
+        }
+      ],
+      "rect": [
+        0.8,
+        0.66,
+        0.04,
+        0.04
+      ],
+      "text": [
+        {
+          "key": "en|expert",
+          "value": "Coaches cross the open yard, where the court showed itself to the city."
+        },
+        {
+          "key": "en|fun",
+          "value": "Coaches cross the open yard, where the court showed itself to the city."
+        },
+        {
+          "key": "pt|expert",
+          "value": "Carruagens atravessam o terreiro aberto, onde a corte se mostrava à cidade."
+        },
+        {
+          "key": "pt|fun",
+          "value": "Carruagens atravessam o terreiro aberto, onde a corte se mostrava à cidade."
+        }
+      ]
+    },
+    {
+      "id": "dea7676",
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "The town on the hill"
+        },
+        {
+          "key": "en|fun",
+          "value": "The town on the hill"
+        },
+        {
+          "key": "pt|expert",
+          "value": "A cidade na colina"
+        },
+        {
+          "key": "pt|fun",
+          "value": "A cidade na colina"
+        }
+      ],
+      "rect": [
+        0.86,
+        0.2,
+        0.04,
+        0.04
+      ],
+      "text": [
+        {
+          "key": "en|expert",
+          "value": "Behind the palace the old town climbs the hill in towers and roofs."
+        },
+        {
+          "key": "en|fun",
+          "value": "Behind the palace the old town climbs the hill in towers and roofs."
+        },
+        {
+          "key": "pt|expert",
+          "value": "Por trás do paço, a cidade velha sobe a colina em torres e telhados."
+        },
+        {
+          "key": "pt|fun",
+          "value": "Por trás do paço, a cidade velha sobe a colina em torres e telhados."
+        }
+      ]
+    }
+  ],
   "when": [
     {
       "axis": "years",

@@ -15,3 +15,8 @@ Só o que não é dos §1–13 (esses estão em `_media.md`). Cada uma com dono 
 - Chip dourado «In place» sobre o selo dourado: contraste por medir (§16).
 
 - **Barra de topo (auditoria 24 Dez):** renomear `md-item-page__head` e `md-panel__stop-head` (entradas G-H A4 só de nome) para a lista G-H descer a 0; a página Animações nasce sobre o esqueleto da galeria (barra de topo e filtros de graça).
+
+## U-CARD-MEDIA-DATA (28 Dez)
+- Nome do registo: a ajuda do 5.1 › Name diz «só no Editor», mas o `HeadlineRule` mostra-o ao visitante quando a legenda tem uma só frase. Os títulos dos blocos vídeo e 3D foram para o `name` só em inglês (o registo não tem nome por língua): **rec.** um nome por língua no registo (como `panorama.name`) e a ajuda do 5.1 corrigida, numa ronda da Média.
+- Parede Panorama: as palavras do castelo (`castelo_de_sao_jorge.json` e os registos que recebeu) têm células sem língua (`"|expert"`); o movimento copiou-as tal como estão. **Rec.:** corrigir as chaves para `en|…`/`pt|…` na próxima ronda que mexa nos dados da Panorama.
+- Castle Keep (`lamp_military`): as legendas e créditos da sua galeria diferiam das do St George's Castle; o registo de cada ficheiro é um só e ficou com as do castelo (o primeiro lugar). **Rec.:** se o autor quiser palavras por lugar, a Média decide uma legenda por conjunto (pergunta para o líder da Média).

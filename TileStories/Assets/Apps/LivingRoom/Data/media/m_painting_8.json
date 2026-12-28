@@ -20,12 +20,86 @@
       "value": "A praça hoje"
     }
   ],
+  "chapters": [
+    {
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "The square"
+        },
+        {
+          "key": "en|fun",
+          "value": "The square"
+        },
+        {
+          "key": "pt|expert",
+          "value": "A praça"
+        },
+        {
+          "key": "pt|fun",
+          "value": "A praça"
+        }
+      ]
+    },
+    {
+      "at": 20.0,
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "The view"
+        },
+        {
+          "key": "en|fun",
+          "value": "The view"
+        },
+        {
+          "key": "pt|expert",
+          "value": "A vista"
+        },
+        {
+          "key": "pt|fun",
+          "value": "A vista"
+        }
+      ]
+    },
+    {
+      "at": 28.0,
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "In the castle"
+        },
+        {
+          "key": "en|fun",
+          "value": "In the castle"
+        },
+        {
+          "key": "pt|expert",
+          "value": "No castelo"
+        },
+        {
+          "key": "pt|fun",
+          "value": "No castelo"
+        }
+      ]
+    }
+  ],
   "file": "video/lisbon_square_castle_55s.mp4",
   "kind": "video",
   "length": 55.0,
   "name": "The square today, on film",
   "picture": [
     "video/lisbon_square_castle_poster.jpg"
+  ],
+  "preview": {
+    "image": "video/lisbon_square_castle_poster.jpg"
+  },
+  "transcript": "video/lisbon_square_castle_55s.vtt",
+  "transcript_by_language": [
+    {
+      "key": "pt",
+      "value": "video/lisbon_square_castle_55s_pt.vtt"
+    }
   ],
   "when": [
     {

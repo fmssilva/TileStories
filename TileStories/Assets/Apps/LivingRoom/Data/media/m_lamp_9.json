@@ -1,0 +1,42 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_lamp_9",
+  "caption": [
+    {
+      "key": "en|expert",
+      "value": "A tower and the wall walk against an evening sky. Photo, 2009."
+    },
+    {
+      "key": "en|fun",
+      "value": "A tower and the wall walk against an evening sky. Photo, 2009."
+    },
+    {
+      "key": "pt|expert",
+      "value": "Uma torre e o caminho de ronda contra o céu do fim da tarde. Fotografia, 2009."
+    },
+    {
+      "key": "pt|fun",
+      "value": "Uma torre e o caminho de ronda contra o céu do fim da tarde. Fotografia, 2009."
+    }
+  ],
+  "credit": [
+    {
+      "key": "en|expert",
+      "value": "Robert Nyman, CC BY 2.0"
+    },
+    {
+      "key": "en|fun",
+      "value": "Robert Nyman, CC BY 2.0"
+    },
+    {
+      "key": "pt|expert",
+      "value": "Robert Nyman, CC BY 2.0"
+    },
+    {
+      "key": "pt|fun",
+      "value": "Robert Nyman, CC BY 2.0"
+    }
+  ],
+  "file": "images/castle_gallery_4.jpg"
+}

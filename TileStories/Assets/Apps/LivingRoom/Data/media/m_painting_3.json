@@ -20,6 +20,24 @@
       "value": "As ruínas da Ópera do Tejo depois do terramoto."
     }
   ],
+  "credit": [
+    {
+      "key": "en|expert",
+      "value": "Public domain"
+    },
+    {
+      "key": "en|fun",
+      "value": "Public domain"
+    },
+    {
+      "key": "pt|expert",
+      "value": "Domínio público"
+    },
+    {
+      "key": "pt|fun",
+      "value": "Domínio público"
+    }
+  ],
   "file": "images/paco_gallery_2.jpg",
   "name": "Opera ruins after the earthquake",
   "when": [

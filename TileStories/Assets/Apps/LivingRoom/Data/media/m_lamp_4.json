@@ -8,7 +8,25 @@
     "entry_view": {
       "has_view": true,
       "yaw": 90.0
-    }
+    },
+    "name": [
+      {
+        "key": "en|expert",
+        "value": "The tiled room"
+      },
+      {
+        "key": "en|fun",
+        "value": "The tiled room"
+      },
+      {
+        "key": "pt|expert",
+        "value": "A sala de azulejos"
+      },
+      {
+        "key": "pt|fun",
+        "value": "A sala de azulejos"
+      }
+    ]
   },
   "when": [
     {

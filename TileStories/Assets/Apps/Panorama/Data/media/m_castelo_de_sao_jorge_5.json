@@ -6,6 +6,10 @@
   "kind": "video",
   "length": 55.0,
   "name": "Short video",
+  "preview": {
+    "image": "video/lisbon_square_castle_poster.jpg"
+  },
+  "transcript": "video/lisbon_square_castle_55s.vtt",
   "when": [
     {
       "from": "2000"

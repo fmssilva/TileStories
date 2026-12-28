@@ -1,3 +1,5 @@
+// The Before / after move on a LivingRoom copy without records (MD-303).
+// Only before_after moves, into then and now records; the places and their lists are not touched; a second run finds nothing.
 using System;
 using System.IO;
 using System.Linq;
@@ -10,11 +12,6 @@ using TileStories.Wall;
 
 namespace TileStories.Editor.Tests
 {
-    // The Before / after move on a copy of the LivingRoom (MD-303, 580): only before_after moves (the Audio Guide and the 360's heading
-    // wait for their blocks); the before's file becomes a then and now record over the after's; the places and their media.items are never
-    // written; a second run finds nothing to do. The copy is saved once first, so a file the editor would rewrite anyway (a field the
-    // data lacks, written with its default) is not taken for the move's. The copy leaves out the wall's media records: the LivingRoom
-    // carries the move's result already (run once, U-MD6b-2), and the copy is the wall as it was before it
     [Category("Media")]
     public class MediaRecordsMoveBeforeAfterTests
     {
@@ -51,6 +48,7 @@ namespace TileStories.Editor.Tests
             var load = WallDataStore.LoadAuthoring(copy, null);
             CollectionAssert.IsEmpty(load.Refused);
             var places = load.Config.pois.Where(p => p.card.blocks.Any(b => b.kind == BuiltInBlocks.BeforeAfterKind)).Select(p => p.id).ToList();
+            var lists = load.Config.pois.ToDictionary(p => p.id, p => string.Join(",", p.media?.items ?? new System.Collections.Generic.List<string>()));
             CollectionAssert.IsNotEmpty(places, "precondition: the LivingRoom has before/after blocks");
 
             int had = load.Documents.Items(WallRegistrations.Media).Count;
@@ -71,7 +69,7 @@ namespace TileStories.Editor.Tests
             foreach (string id in places)
             {
                 var place = again.Config.pois.First(p => p.id == id);
-                Assert.IsTrue(place.media == null || place.media.items == null || place.media.items.Count == 0, id + ": media.items never written");
+                Assert.AreEqual(lists[id], string.Join(",", place.media?.items ?? new System.Collections.Generic.List<string>()), id + ": its list untouched");
                 string before = place.card.blocks.First(b => b.kind == BuiltInBlocks.BeforeAfterKind).fields.First(f => f.key == BuiltInBlocks.BeforeAfterBeforeField).asset;
                 var then = RegionLookupRule.RecordOf(records, before);
                 Assert.IsNotNull(then, id + ": the before has its record");

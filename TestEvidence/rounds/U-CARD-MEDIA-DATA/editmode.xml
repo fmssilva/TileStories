@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="55" result="Passed" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:56Z" duration="16.5235584">
+  <test-suite type="TestSuite" id="1000" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5300" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:56Z" duration="16.523558" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1002" name="TileStories.Editor.Tests.dll" fullname="EditModeRunSetUp" classname="EditModeRunSetUp" runstate="Runnable" testcasecount="5254" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:56Z" duration="16.406132" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="7071" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="5254" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:56Z" duration="16.370138" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="7073" name="Editor" fullname="TileStories.Editor" runstate="Runnable" testcasecount="4444" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:56Z" duration="16.342969" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="7074" name="Tests" fullname="TileStories.Editor.Tests" runstate="Runnable" testcasecount="4444" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:56Z" duration="16.317627" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="2268" name="CardConfigRoundTripTests" fullname="TileStories.Editor.Tests.CardConfigRoundTripTests" classname="TileStories.Editor.Tests.CardConfigRoundTripTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.515837" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Card" />
+              </properties>
+              <test-case id="2270" name="AConfigWrittenBeforeTheCard_LoadsWithTheDefaults_AndEveryPoiGetsAnEmptyCard" fullname="TileStories.Editor.Tests.CardConfigRoundTripTests.AConfigWrittenBeforeTheCard_LoadsWithTheDefaults_AndEveryPoiGetsAnEmptyCard" methodname="AConfigWrittenBeforeTheCard_LoadsWithTheDefaults_AndEveryPoiGetsAnEmptyCard" classname="TileStories.Editor.Tests.CardConfigRoundTripTests" runstate="Runnable" seed="1025753587" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.055081" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2271" name="AnExplicitNullCard_IsRepairedOnLoad" fullname="TileStories.Editor.Tests.CardConfigRoundTripTests.AnExplicitNullCard_IsRepairedOnLoad" methodname="AnExplicitNullCard_IsRepairedOnLoad" classname="TileStories.Editor.Tests.CardConfigRoundTripTests" runstate="Runnable" seed="1384931" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.000588" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2273" name="AnOldConfigNamingRetiredElements_LoadsCleanly_OnTheNavigationBarDefault" fullname="TileStories.Editor.Tests.CardConfigRoundTripTests.AnOldConfigNamingRetiredElements_LoadsCleanly_OnTheNavigationBarDefault" methodname="AnOldConfigNamingRetiredElements_LoadsCleanly_OnTheNavigationBarDefault" classname="TileStories.Editor.Tests.CardConfigRoundTripTests" runstate="Runnable" seed="719666757" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.403043" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2269" name="EveryCardField_WalkedByReflection_SurvivesAJsonRoundTrip" fullname="TileStories.Editor.Tests.CardConfigRoundTripTests.EveryCardField_WalkedByReflection_SurvivesAJsonRoundTrip" methodname="EveryCardField_WalkedByReflection_SurvivesAJsonRoundTrip" classname="TileStories.Editor.Tests.CardConfigRoundTripTests" runstate="Runnable" seed="1858252739" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.005925" asserts="0">
+                <properties>
+                  <property name="Category" value="Core" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2272" name="TheShippedWall_LoadsWithItsCard_AndKeepsEveryPoiIdentityTheSearchTestsRelyOn" fullname="TileStories.Editor.Tests.CardConfigRoundTripTests.TheShippedWall_LoadsWithItsCard_AndKeepsEveryPoiIdentityTheSearchTestsRelyOn" methodname="TheShippedWall_LoadsWithItsCard_AndKeepsEveryPoiIdentityTheSearchTestsRelyOn" classname="TileStories.Editor.Tests.CardConfigRoundTripTests" runstate="Runnable" seed="1976945898" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.039742" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="2394" name="CardMediaFilesRuleTests" fullname="TileStories.Editor.Tests.CardMediaFilesRuleTests" classname="TileStories.Editor.Tests.CardMediaFilesRuleTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.010671" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Card" />
+              </properties>
+              <test-case id="2398" name="AnUnflaggedFileField_IsNotMedia_AndTheRegistryRefusesTheFlagOnAWordField" fullname="TileStories.Editor.Tests.CardMediaFilesRuleTests.AnUnflaggedFileField_IsNotMedia_AndTheRegistryRefusesTheFlagOnAWordField" methodname="AnUnflaggedFileField_IsNotMedia_AndTheRegistryRefusesTheFlagOnAWordField" classname="TileStories.Editor.Tests.CardMediaFilesRuleTests" runstate="Runnable" seed="1421991860" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.003188" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2397" name="APerLanguageField_IsOneMedia_ItsOwnFile_AndAStockKeyIsNeverThePlaces" fullname="TileStories.Editor.Tests.CardMediaFilesRuleTests.APerLanguageField_IsOneMedia_ItsOwnFile_AndAStockKeyIsNeverThePlaces" methodname="APerLanguageField_IsOneMedia_ItsOwnFile_AndAStockKeyIsNeverThePlaces" classname="TileStories.Editor.Tests.CardMediaFilesRuleTests" runstate="Runnable" seed="1042996099" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.000528" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2395" name="TheFlaggedFields_AreTheTenDecided_EachAFileField" fullname="TileStories.Editor.Tests.CardMediaFilesRuleTests.TheFlaggedFields_AreTheTenDecided_EachAFileField" methodname="TheFlaggedFields_AreTheTenDecided_EachAFileField" classname="TileStories.Editor.Tests.CardMediaFilesRuleTests" runstate="Runnable" seed="587092739" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.000966" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="2396" name="TheShownOrder_NotTheRawOrder_AndKindsFromTheField" fullname="TileStories.Editor.Tests.CardMediaFilesRuleTests.TheShownOrder_NotTheRawOrder_AndKindsFromTheField" methodname="TheShownOrder_NotTheRawOrder_AndKindsFromTheField" classname="TileStories.Editor.Tests.CardMediaFilesRuleTests" runstate="Runnable" seed="1938415427" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.002864" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="3546" name="MediaRecordDataTests" fullname="TileStories.Editor.Tests.MediaRecordDataTests" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.030204" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Media" />
+              </properties>
+              <test-case id="3561" name="AnEmptyRecordWritesNothingButItsHeader_AndOnlyWhatIsSetIsWritten" fullname="TileStories.Editor.Tests.MediaRecordDataTests.AnEmptyRecordWritesNothingButItsHeader_AndOnlyWhatIsSetIsWritten" methodname="AnEmptyRecordWritesNothingButItsHeader_AndOnlyWhatIsSetIsWritten" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="1428567583" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.008352" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3560" name="AnOldU_DC16Record_ReadsUnchanged_WithEveryNewFieldAtItsDefault" fullname="TileStories.Editor.Tests.MediaRecordDataTests.AnOldU_DC16Record_ReadsUnchanged_WithEveryNewFieldAtItsDefault" methodname="AnOldU_DC16Record_ReadsUnchanged_WithEveryNewFieldAtItsDefault" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="4624094" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.002084" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="3552" name="EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter" fullname="TileStories.Editor.Tests.MediaRecordDataTests.EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.005648" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="3547" name="EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter(&quot;{\&quot;id\&quot;:\&quot;m_paco_2\&quot;,\&quot;kind\&quot;:\&quot;picture\&quot;,\&quot;file\&quot;:\&quot;paco_gallery_1.jpg\&quot;,\&quot;name\&quot;:\&quot;Royal procession, 23 April 1662\&quot;,\&quot;caption\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The royal procession in the square\&quot;}],\&quot;when\&quot;:[{\&quot;axis\&quot;:\&quot;years\&quot;,\&quot;from\&quot;:\&quot;1662\&quot;,\&quot;to\&quot;:\&quot;1662\&quot;}],\&quot;highlight\&quot;:true,\&quot;focus\&quot;:[0.5,0.47],\&quot;spot\&quot;:{\&quot;lat\&quot;:38.7075,\&quot;lon\&quot;:-9.1364,\&quot;facing_deg\&quot;:200},\&quot;world\&quot;:{\&quot;verb\&quot;:\&quot;fit\&quot;,\&quot;w\&quot;:\&quot;w:paco\&quot;}}&quot;)" fullname="TileStories.Editor.Tests.MediaRecordDataTests.EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter(&quot;{\&quot;id\&quot;:\&quot;m_paco_2\&quot;,\&quot;kind\&quot;:\&quot;picture\&quot;,\&quot;file\&quot;:\&quot;paco_gallery_1.jpg\&quot;,\&quot;name\&quot;:\&quot;Royal procession, 23 April 1662\&quot;,\&quot;caption\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The royal procession in the square\&quot;}],\&quot;when\&quot;:[{\&quot;axis\&quot;:\&quot;years\&quot;,\&quot;from\&quot;:\&quot;1662\&quot;,\&quot;to\&quot;:\&quot;1662\&quot;}],\&quot;highlight\&quot;:true,\&quot;focus\&quot;:[0.5,0.47],\&quot;spot\&quot;:{\&quot;lat\&quot;:38.7075,\&quot;lon\&quot;:-9.1364,\&quot;facing_deg\&quot;:200},\&quot;world\&quot;:{\&quot;verb\&quot;:\&quot;fit\&quot;,\&quot;w\&quot;:\&quot;w:paco\&quot;}}&quot;)" methodname="EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="823349459" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.001320" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3548" name="EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter(&quot;{\&quot;id\&quot;:\&quot;m_miradouro_1\&quot;,\&quot;kind\&quot;:\&quot;panorama\&quot;,\&quot;file\&quot;:\&quot;miradouro_n.jpg\&quot;,\&quot;name\&quot;:\&quot;Viewpoint, north corner\&quot;,\&quot;when\&quot;:[{\&quot;axis\&quot;:\&quot;years\&quot;,\&quot;stops\&quot;:[\&quot;today\&quot;]}],\&quot;spot\&quot;:{\&quot;w\&quot;:\&quot;w:miradouro\&quot;},\&quot;panorama\&quot;:{\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;North corner\&quot;}],\&quot;group\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The terrace\&quot;}],\&quot;order\&quot;:1,\&quot;entry_view\&quot;:{\&quot;yaw\&quot;:120,\&quot;pitch\&quot;:0},\&quot;north\&quot;:12,\&quot;links\&quot;:[{\&quot;to\&quot;:\&quot;m_miradouro_2\&quot;,\&quot;yaw\&quot;:200,\&quot;pitch\&quot;:-5}],\&quot;points\&quot;:[{\&quot;id\&quot;:\&quot;p3f9a21\&quot;,\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The castle\&quot;}],\&quot;yaw\&quot;:75,\&quot;pitch\&quot;:4,\&quot;opens\&quot;:\&quot;m:m_castelo_1\&quot;}]},\&quot;preview\&quot;:{\&quot;from\&quot;:0,\&quot;to\&quot;:90}}&quot;)" fullname="TileStories.Editor.Tests.MediaRecordDataTests.EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter(&quot;{\&quot;id\&quot;:\&quot;m_miradouro_1\&quot;,\&quot;kind\&quot;:\&quot;panorama\&quot;,\&quot;file\&quot;:\&quot;miradouro_n.jpg\&quot;,\&quot;name\&quot;:\&quot;Viewpoint, north corner\&quot;,\&quot;when\&quot;:[{\&quot;axis\&quot;:\&quot;years\&quot;,\&quot;stops\&quot;:[\&quot;today\&quot;]}],\&quot;spot\&quot;:{\&quot;w\&quot;:\&quot;w:miradouro\&quot;},\&quot;panorama\&quot;:{\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;North corner\&quot;}],\&quot;group\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The terrace\&quot;}],\&quot;order\&quot;:1,\&quot;entry_view\&quot;:{\&quot;yaw\&quot;:120,\&quot;pitch\&quot;:0},\&quot;north\&quot;:12,\&quot;links\&quot;:[{\&quot;to\&quot;:\&quot;m_miradouro_2\&quot;,\&quot;yaw\&quot;:200,\&quot;pitch\&quot;:-5}],\&quot;points\&quot;:[{\&quot;id\&quot;:\&quot;p3f9a21\&quot;,\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The castle\&quot;}],\&quot;yaw\&quot;:75,\&quot;pitch\&quot;:4,\&quot;opens\&quot;:\&quot;m:m_castelo_1\&quot;}]},\&quot;preview\&quot;:{\&quot;from\&quot;:0,\&quot;to\&quot;:90}}&quot;)" methodname="EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="47167206" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.000856" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3549" name="EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter(&quot;{\&quot;id\&quot;:\&quot;m_ponte_1\&quot;,\&quot;kind\&quot;:\&quot;model\&quot;,\&quot;file\&quot;:\&quot;ponte.glb\&quot;,\&quot;name\&quot;:\&quot;The bridge, c. 1890\&quot;,\&quot;when\&quot;:[{\&quot;axis\&quot;:\&quot;years\&quot;,\&quot;from\&quot;:\&quot;c. 1890\&quot;,\&quot;to\&quot;:\&quot;c. 1890\&quot;}],\&quot;model\&quot;:{\&quot;entry_view\&quot;:{\&quot;yaw\&quot;:30,\&quot;pitch\&quot;:10},\&quot;size_m\&quot;:220,\&quot;stands\&quot;:\&quot;ground\&quot;,\&quot;parts\&quot;:[{\&quot;id\&quot;:\&quot;pt1\&quot;,\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The iron arch\&quot;}],\&quot;nodes\&quot;:[\&quot;Arch_L\&quot;,\&quot;Arch_R\&quot;],\&quot;color\&quot;:\&quot;role.accent\&quot;,\&quot;when\&quot;:[{\&quot;axis\&quot;:\&quot;years\&quot;,\&quot;stops\&quot;:[\&quot;c1890\&quot;]}]},{\&quot;id\&quot;:\&quot;pt2\&quot;,\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The toll house\&quot;}],\&quot;nodes\&quot;:[\&quot;Toll\&quot;],\&quot;opens\&quot;:\&quot;m:m_ponte_toll\&quot;}],\&quot;points\&quot;:[{\&quot;id\&quot;:\&quot;p8c01d2\&quot;,\&quot;part\&quot;:\&quot;pt1\&quot;,\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The 1890 plaque\&quot;}],\&quot;opens\&quot;:\&quot;m:m_ponte_plaque\&quot;}],\&quot;tour\&quot;:{\&quot;stops\&quot;:[{\&quot;part\&quot;:\&quot;pt1\&quot;},{\&quot;point\&quot;:\&quot;p8c01d2\&quot;},{\&quot;view\&quot;:{\&quot;yaw\&quot;:200,\&quot;pitch\&quot;:20}}]}},\&quot;preview\&quot;:{\&quot;image\&quot;:\&quot;ponte_cover.jpg\&quot;,\&quot;from\&quot;:0,\&quot;to\&quot;:360}}&quot;)" fullname="TileStories.Editor.Tests.MediaRecordDataTests.EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter(&quot;{\&quot;id\&quot;:\&quot;m_ponte_1\&quot;,\&quot;kind\&quot;:\&quot;model\&quot;,\&quot;file\&quot;:\&quot;ponte.glb\&quot;,\&quot;name\&quot;:\&quot;The bridge, c. 1890\&quot;,\&quot;when\&quot;:[{\&quot;axis\&quot;:\&quot;years\&quot;,\&quot;from\&quot;:\&quot;c. 1890\&quot;,\&quot;to\&quot;:\&quot;c. 1890\&quot;}],\&quot;model\&quot;:{\&quot;entry_view\&quot;:{\&quot;yaw\&quot;:30,\&quot;pitch\&quot;:10},\&quot;size_m\&quot;:220,\&quot;stands\&quot;:\&quot;ground\&quot;,\&quot;parts\&quot;:[{\&quot;id\&quot;:\&quot;pt1\&quot;,\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The iron arch\&quot;}],\&quot;nodes\&quot;:[\&quot;Arch_L\&quot;,\&quot;Arch_R\&quot;],\&quot;color\&quot;:\&quot;role.accent\&quot;,\&quot;when\&quot;:[{\&quot;axis\&quot;:\&quot;years\&quot;,\&quot;stops\&quot;:[\&quot;c1890\&quot;]}]},{\&quot;id\&quot;:\&quot;pt2\&quot;,\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The toll house\&quot;}],\&quot;nodes\&quot;:[\&quot;Toll\&quot;],\&quot;opens\&quot;:\&quot;m:m_ponte_toll\&quot;}],\&quot;points\&quot;:[{\&quot;id\&quot;:\&quot;p8c01d2\&quot;,\&quot;part\&quot;:\&quot;pt1\&quot;,\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The 1890 plaque\&quot;}],\&quot;opens\&quot;:\&quot;m:m_ponte_plaque\&quot;}],\&quot;tour\&quot;:{\&quot;stops\&quot;:[{\&quot;part\&quot;:\&quot;pt1\&quot;},{\&quot;point\&quot;:\&quot;p8c01d2\&quot;},{\&quot;view\&quot;:{\&quot;yaw\&quot;:200,\&quot;pitch\&quot;:20}}]}},\&quot;preview\&quot;:{\&quot;image\&quot;:\&quot;ponte_cover.jpg\&quot;,\&quot;from\&quot;:0,\&quot;to\&quot;:360}}&quot;)" methodname="EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="1138284987" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.001184" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3550" name="EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter(&quot;{\&quot;id\&quot;:\&quot;m_paco_7\&quot;,\&quot;kind\&quot;:\&quot;video\&quot;,\&quot;file\&quot;:\&quot;quake.mp4\&quot;,\&quot;name\&quot;:\&quot;The morning of 1755\&quot;,\&quot;length\&quot;:55,\&quot;when\&quot;:[{\&quot;zoom\&quot;:\&quot;hl_quake\&quot;,\&quot;stops\&quot;:[\&quot;z0940\&quot;]}],\&quot;chapters\&quot;:[{\&quot;at\&quot;:0,\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The square\&quot;}]},{\&quot;at\&quot;:21,\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The shaking\&quot;}],\&quot;part\&quot;:\&quot;w:paco\&quot;}],\&quot;transcript\&quot;:\&quot;quake.en.vtt\&quot;,\&quot;preview\&quot;:{\&quot;from\&quot;:12,\&quot;to\&quot;:15}}&quot;)" fullname="TileStories.Editor.Tests.MediaRecordDataTests.EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter(&quot;{\&quot;id\&quot;:\&quot;m_paco_7\&quot;,\&quot;kind\&quot;:\&quot;video\&quot;,\&quot;file\&quot;:\&quot;quake.mp4\&quot;,\&quot;name\&quot;:\&quot;The morning of 1755\&quot;,\&quot;length\&quot;:55,\&quot;when\&quot;:[{\&quot;zoom\&quot;:\&quot;hl_quake\&quot;,\&quot;stops\&quot;:[\&quot;z0940\&quot;]}],\&quot;chapters\&quot;:[{\&quot;at\&quot;:0,\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The square\&quot;}]},{\&quot;at\&quot;:21,\&quot;name\&quot;:[{\&quot;key\&quot;:\&quot;en|expert\&quot;,\&quot;value\&quot;:\&quot;The shaking\&quot;}],\&quot;part\&quot;:\&quot;w:paco\&quot;}],\&quot;transcript\&quot;:\&quot;quake.en.vtt\&quot;,\&quot;preview\&quot;:{\&quot;from\&quot;:12,\&quot;to\&quot;:15}}&quot;)" methodname="EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="736115123" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.000681" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="3551" name="EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter(&quot;{\&quot;id\&quot;:\&quot;m_paco_9\&quot;,\&quot;kind\&quot;:\&quot;animation\&quot;,\&quot;name\&quot;:\&quot;The palace lights up\&quot;,\&quot;length\&quot;:20,\&quot;animation\&quot;:{\&quot;base\&quot;:{\&quot;m\&quot;:\&quot;m_paco_2\&quot;},\&quot;owner\&quot;:\&quot;m_paco_2\&quot;,\&quot;preset\&quot;:\&quot;windows_glow\&quot;,\&quot;styles\&quot;:[\&quot;windows_glow_comic\&quot;],\&quot;loops\&quot;:\&quot;\&quot;}}&quot;)" fullname="TileStories.Editor.Tests.MediaRecordDataTests.EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter(&quot;{\&quot;id\&quot;:\&quot;m_paco_9\&quot;,\&quot;kind\&quot;:\&quot;animation\&quot;,\&quot;name\&quot;:\&quot;The palace lights up\&quot;,\&quot;length\&quot;:20,\&quot;animation\&quot;:{\&quot;base\&quot;:{\&quot;m\&quot;:\&quot;m_paco_2\&quot;},\&quot;owner\&quot;:\&quot;m_paco_2\&quot;,\&quot;preset\&quot;:\&quot;windows_glow\&quot;,\&quot;styles\&quot;:[\&quot;windows_glow_comic\&quot;],\&quot;loops\&quot;:\&quot;\&quot;}}&quot;)" methodname="EveryExample_RoundTrips_ThroughJsonUtility_AndThroughTheCanonicalWriter" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="531793992" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.000499" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="3558" name="TheAnimation_KeepsItsBase_UnderTheJsonKeyBase_AndItsLookIds_WithNoCalmField" fullname="TileStories.Editor.Tests.MediaRecordDataTests.TheAnimation_KeepsItsBase_UnderTheJsonKeyBase_AndItsLookIds_WithNoCalmField" methodname="TheAnimation_KeepsItsBase_UnderTheJsonKeyBase_AndItsLookIds_WithNoCalmField" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="1466863782" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.000353" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3556" name="ThePanorama_IsOneView_WithGroupLinksAndPoints_AndItsSpotAndWhenAreTheRecords" fullname="TileStories.Editor.Tests.MediaRecordDataTests.ThePanorama_IsOneView_WithGroupLinksAndPoints_AndItsSpotAndWhenAreTheRecords" methodname="ThePanorama_IsOneView_WithGroupLinksAndPoints_AndItsSpotAndWhenAreTheRecords" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="1700560443" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.001901" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3553" name="ThePicture_HoldsItsFields" fullname="TileStories.Editor.Tests.MediaRecordDataTests.ThePicture_HoldsItsFields" methodname="ThePicture_HoldsItsFields" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="732380056" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.001449" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3563" name="TheRecordHoldsNoOwnDateType_EveryDateFieldIsATimeTagList" fullname="TileStories.Editor.Tests.MediaRecordDataTests.TheRecordHoldsNoOwnDateType_EveryDateFieldIsATimeTagList" methodname="TheRecordHoldsNoOwnDateType_EveryDateFieldIsATimeTagList" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="34377413" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.000352" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3562" name="TheRecordStaysInTileStoriesData_ThoughItsFolderHoldsTheMediaAssembly" fullname="TileStories.Editor.Tests.MediaRecordDataTests.TheRecordStaysInTileStoriesData_ThoughItsFolderHoldsTheMediaAssembly" methodname="TheRecordStaysInTileStoriesData_ThoughItsFolderHoldsTheMediaAssembly" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="1452899928" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.000414" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3559" name="TheRemainingFields_RoundTrip_ThenAndNow_AudioPicture_AltAndTranscriptByLanguage_About" fullname="TileStories.Editor.Tests.MediaRecordDataTests.TheRemainingFields_RoundTrip_ThenAndNow_AudioPicture_AltAndTranscriptByLanguage_About" methodname="TheRemainingFields_RoundTrip_ThenAndNow_AudioPicture_AltAndTranscriptByLanguage_About" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="749712249" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.001959" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3555" name="TheThreeDViews_HoldPartsPointsAndATour_WithoutRoomsOrFloors" fullname="TileStories.Editor.Tests.MediaRecordDataTests.TheThreeDViews_HoldPartsPointsAndATour_WithoutRoomsOrFloors" methodname="TheThreeDViews_HoldPartsPointsAndATour_WithoutRoomsOrFloors" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="216963833" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.001498" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3557" name="TheVideo_HoldsChaptersThatLightThePart_ATranscriptAndItsLength" fullname="TileStories.Editor.Tests.MediaRecordDataTests.TheVideo_HoldsChaptersThatLightThePart_ATranscriptAndItsLength" methodname="TheVideo_HoldsChaptersThatLightThePart_ATranscriptAndItsLength" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="613977364" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.000927" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3554" name="TheWhen_IsWallTimesTagList_AndItsWordsAreReadByTimeTagRule" fullname="TileStories.Editor.Tests.MediaRecordDataTests.TheWhen_IsWallTimesTagList_AndItsWordsAreReadByTimeTagRule" methodname="TheWhen_IsWallTimesTagList_AndItsWordsAreReadByTimeTagRule" classname="TileStories.Editor.Tests.MediaRecordDataTests" runstate="Runnable" seed="146313164" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:40Z" duration="0.002850" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="3564" name="MediaRecordRowsTests" fullname="TileStories.Editor.Tests.MediaRecordRowsTests" classname="TileStories.Editor.Tests.MediaRecordRowsTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-28 21:49:40Z" end-time="2026-12-28 21:49:42Z" duration="1.234421" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Media" />
+              </properties>
+              <test-case id="3566" name="ARowShows_OnlyForTheKindsItServes" fullname="TileStories.Editor.Tests.MediaRecordRowsTests.ARowShows_OnlyForTheKindsItServes" methodname="ARowShows_OnlyForTheKindsItServes" classname="TileStories.Editor.Tests.MediaRecordRowsTests" runstate="Runnable" seed="1737776797" result="Passed" start-time="2026-12-28 21:49:41Z" end-time="2026-12-28 21:49:41Z" duration="0.001961" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3570" name="MakeOwn_Cancel_KeepsTheList" fullname="TileStories.Editor.Tests.MediaRecordRowsTests.MakeOwn_Cancel_KeepsTheList" methodname="MakeOwn_Cancel_KeepsTheList" classname="TileStories.Editor.Tests.MediaRecordRowsTests" runstate="Runnable" seed="1738311509" result="Passed" start-time="2026-12-28 21:49:41Z" end-time="2026-12-28 21:49:41Z" duration="0.002739" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3569" name="MakeOwn_Drop_DropsTheMissingIds" fullname="TileStories.Editor.Tests.MediaRecordRowsTests.MakeOwn_Drop_DropsTheMissingIds" methodname="MakeOwn_Drop_DropsTheMissingIds" classname="TileStories.Editor.Tests.MediaRecordRowsTests" runstate="Runnable" seed="853953689" result="Passed" start-time="2026-12-28 21:49:41Z" end-time="2026-12-28 21:49:41Z" duration="0.001155" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3568" name="MakeOwn_WritesTheCardsOrder_AndGivesEachCardMediaItsRecord" fullname="TileStories.Editor.Tests.MediaRecordRowsTests.MakeOwn_WritesTheCardsOrder_AndGivesEachCardMediaItsRecord" methodname="MakeOwn_WritesTheCardsOrder_AndGivesEachCardMediaItsRecord" classname="TileStories.Editor.Tests.MediaRecordRowsTests" runstate="Runnable" seed="1758246182" result="Passed" start-time="2026-12-28 21:49:41Z" end-time="2026-12-28 21:49:41Z" duration="0.050216" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3567" name="TheLimits_ReadAsWords" fullname="TileStories.Editor.Tests.MediaRecordRowsTests.TheLimits_ReadAsWords" methodname="TheLimits_ReadAsWords" classname="TileStories.Editor.Tests.MediaRecordRowsTests" runstate="Runnable" seed="724510949" result="Passed" start-time="2026-12-28 21:49:41Z" end-time="2026-12-28 21:49:41Z" duration="0.001175" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3565" name="TheRecordsList_HoldsEveryCardMedia_NamedNeverById" fullname="TileStories.Editor.Tests.MediaRecordRowsTests.TheRecordsList_HoldsEveryCardMedia_NamedNeverById" methodname="TheRecordsList_HoldsEveryCardMedia_NamedNeverById" classname="TileStories.Editor.Tests.MediaRecordRowsTests" runstate="Runnable" seed="1465402574" result="Passed" start-time="2026-12-28 21:49:41Z" end-time="2026-12-28 21:49:41Z" duration="0.049104" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3571" name="UntouchedRecord_WritesNothing_ItsFirstEditGivesItsRecord" fullname="TileStories.Editor.Tests.MediaRecordRowsTests.UntouchedRecord_WritesNothing_ItsFirstEditGivesItsRecord" methodname="UntouchedRecord_WritesNothing_ItsFirstEditGivesItsRecord" classname="TileStories.Editor.Tests.MediaRecordRowsTests" runstate="Runnable" seed="1522135501" result="Passed" start-time="2026-12-28 21:49:41Z" end-time="2026-12-28 21:49:42Z" duration="1.088172" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="3572" name="MediaRecordsMoveBeforeAfterTests" fullname="TileStories.Editor.Tests.MediaRecordsMoveBeforeAfterTests" classname="TileStories.Editor.Tests.MediaRecordsMoveBeforeAfterTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-28 21:49:42Z" end-time="2026-12-28 21:49:43Z" duration="0.940679" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Media" />
+              </properties>
+              <test-case id="3573" name="TheLivingRoom_DryRun_ThenRun_OnlyBeforeAfter_RecordsOnly_AndASecondRunIsEmpty" fullname="TileStories.Editor.Tests.MediaRecordsMoveBeforeAfterTests.TheLivingRoom_DryRun_ThenRun_OnlyBeforeAfter_RecordsOnly_AndASecondRunIsEmpty" methodname="TheLivingRoom_DryRun_ThenRun_OnlyBeforeAfter_RecordsOnly_AndASecondRunIsEmpty" classname="TileStories.Editor.Tests.MediaRecordsMoveBeforeAfterTests" runstate="Runnable" seed="431197832" result="Passed" start-time="2026-12-28 21:49:42Z" end-time="2026-12-28 21:49:43Z" duration="0.939710" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="3574" name="MediaRecordsMovePanoramaTests" fullname="TileStories.Editor.Tests.MediaRecordsMovePanoramaTests" classname="TileStories.Editor.Tests.MediaRecordsMovePanoramaTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.047204" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Media" />
+              </properties>
+              <test-case id="3576" name="AHeadingOfZero_WhenAuthored_IsAViewToo_AndNoHeadingIsNothingToMove" fullname="TileStories.Editor.Tests.MediaRecordsMovePanoramaTests.AHeadingOfZero_WhenAuthored_IsAViewToo_AndNoHeadingIsNothingToMove" methodname="AHeadingOfZero_WhenAuthored_IsAViewToo_AndNoHeadingIsNothingToMove" classname="TileStories.Editor.Tests.MediaRecordsMovePanoramaTests" runstate="Runnable" seed="171745389" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.001888" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3575" name="AnAuthoredHeading_IsPlannedAsTheEntryView_InWords_AndNothingIsWritten" fullname="TileStories.Editor.Tests.MediaRecordsMovePanoramaTests.AnAuthoredHeading_IsPlannedAsTheEntryView_InWords_AndNothingIsWritten" methodname="AnAuthoredHeading_IsPlannedAsTheEntryView_InWords_AndNothingIsWritten" classname="TileStories.Editor.Tests.MediaRecordsMovePanoramaTests" runstate="Runnable" seed="1722625773" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.001100" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3577" name="ARecordThatHasASetEntryView_KeepsIt_AndAnUnsetOneTakesTheHeading" fullname="TileStories.Editor.Tests.MediaRecordsMovePanoramaTests.ARecordThatHasASetEntryView_KeepsIt_AndAnUnsetOneTakesTheHeading" methodname="ARecordThatHasASetEntryView_KeepsIt_AndAnUnsetOneTakesTheHeading" classname="TileStories.Editor.Tests.MediaRecordsMovePanoramaTests" runstate="Runnable" seed="1141376503" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.000688" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3579" name="TheLivingRoom_HasMovedItsLampHeading_NothingLeftToPlan" fullname="TileStories.Editor.Tests.MediaRecordsMovePanoramaTests.TheLivingRoom_HasMovedItsLampHeading_NothingLeftToPlan" methodname="TheLivingRoom_HasMovedItsLampHeading_NothingLeftToPlan" classname="TileStories.Editor.Tests.MediaRecordsMovePanoramaTests" runstate="Runnable" seed="867592671" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.040239" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3578" name="TheRun_WritesTheEntryView_TheBlocksStartHeadingLeaves_AndASecondPlanIsEmpty" fullname="TileStories.Editor.Tests.MediaRecordsMovePanoramaTests.TheRun_WritesTheEntryView_TheBlocksStartHeadingLeaves_AndASecondPlanIsEmpty" methodname="TheRun_WritesTheEntryView_TheBlocksStartHeadingLeaves_AndASecondPlanIsEmpty" classname="TileStories.Editor.Tests.MediaRecordsMovePanoramaTests" runstate="Runnable" seed="1537776549" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.000647" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="3580" name="MediaRecordsMoveTests" fullname="TileStories.Editor.Tests.MediaRecordsMoveTests" classname="TileStories.Editor.Tests.MediaRecordsMoveTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:56Z" duration="13.147265" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Media" />
+              </properties>
+              <test-case id="3584" name="AudioGuide_NamesTheRecordFromTheEnglishTitle_AndALaterPlaceWithTheSameClipKeepsItsLine" fullname="TileStories.Editor.Tests.MediaRecordsMoveTests.AudioGuide_NamesTheRecordFromTheEnglishTitle_AndALaterPlaceWithTheSameClipKeepsItsLine" methodname="AudioGuide_NamesTheRecordFromTheEnglishTitle_AndALaterPlaceWithTheSameClipKeepsItsLine" classname="TileStories.Editor.Tests.MediaRecordsMoveTests" runstate="Runnable" seed="2141038267" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.002856" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3585" name="Gallery_CaptionAndCredit_FillOnlyAnEmptyRecordField_InEveryLanguage" fullname="TileStories.Editor.Tests.MediaRecordsMoveTests.Gallery_CaptionAndCredit_FillOnlyAnEmptyRecordField_InEveryLanguage" methodname="Gallery_CaptionAndCredit_FillOnlyAnEmptyRecordField_InEveryLanguage" classname="TileStories.Editor.Tests.MediaRecordsMoveTests" runstate="Runnable" seed="905192668" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.003941" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3587" name="Hotspot_SpotsBecomeBoxedPoints_TheSecondBlockMergesItsLinks_AndAMediaBlockLinkNamesItsRecord" fullname="TileStories.Editor.Tests.MediaRecordsMoveTests.Hotspot_SpotsBecomeBoxedPoints_TheSecondBlockMergesItsLinks_AndAMediaBlockLinkNamesItsRecord" methodname="Hotspot_SpotsBecomeBoxedPoints_TheSecondBlockMergesItsLinks_AndAMediaBlockLinkNamesItsRecord" classname="TileStories.Editor.Tests.MediaRecordsMoveTests" runstate="Runnable" seed="919656269" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.004735" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3590" name="Items_TheImplicitSetBecomesTheList_InTheCardsOrder_AndAnOwnListOnlyGainsWhatItLacks" fullname="TileStories.Editor.Tests.MediaRecordsMoveTests.Items_TheImplicitSetBecomesTheList_InTheCardsOrder_AndAnOwnListOnlyGainsWhatItLacks" methodname="Items_TheImplicitSetBecomesTheList_InTheCardsOrder_AndAnOwnListOnlyGainsWhatItLacks" classname="TileStories.Editor.Tests.MediaRecordsMoveTests" runstate="Runnable" seed="1630899596" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.002578" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3589" name="ModelAndPanorama_NamesAndPreviews_AStockViewOnlyNamesItsRecord" fullname="TileStories.Editor.Tests.MediaRecordsMoveTests.ModelAndPanorama_NamesAndPreviews_AStockViewOnlyNamesItsRecord" methodname="ModelAndPanorama_NamesAndPreviews_AStockViewOnlyNamesItsRecord" classname="TileStories.Editor.Tests.MediaRecordsMoveTests" runstate="Runnable" seed="1765658964" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.001580" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3581" name="Plan_GivesTheRecords_AndWritesNothing" fullname="TileStories.Editor.Tests.MediaRecordsMoveTests.Plan_GivesTheRecords_AndWritesNothing" methodname="Plan_GivesTheRecords_AndWritesNothing" classname="TileStories.Editor.Tests.MediaRecordsMoveTests" runstate="Runnable" seed="705187996" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.001653" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3583" name="Plan_KeepsARecordThatExists_AndListsItAsChanged" fullname="TileStories.Editor.Tests.MediaRecordsMoveTests.Plan_KeepsARecordThatExists_AndListsItAsChanged" methodname="Plan_KeepsARecordThatExists_AndListsItAsChanged" classname="TileStories.Editor.Tests.MediaRecordsMoveTests" runstate="Runnable" seed="1720930849" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.000647" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3582" name="Plan_MovesOnlyTheKindsAsked" fullname="TileStories.Editor.Tests.MediaRecordsMoveTests.Plan_MovesOnlyTheKindsAsked" methodname="Plan_MovesOnlyTheKindsAsked" classname="TileStories.Editor.Tests.MediaRecordsMoveTests" runstate="Runnable" seed="1069570860" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:43Z" duration="0.000310" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3592" name="Prints_AllMedia_TheMovedRecordsOpen" fullname="TileStories.Editor.Tests.MediaRecordsMoveTests.Prints_AllMedia_TheMovedRecordsOpen" methodname="Prints_AllMedia_TheMovedRecordsOpen" classname="TileStories.Editor.Tests.MediaRecordsMoveTests" runstate="Explicit" seed="404009671" result="Passed" start-time="2026-12-28 21:49:43Z" end-time="2026-12-28 21:49:56Z" duration="13.054540" asserts="0">
+                <properties>
+                  <property name="_JOINTYPE" value="UnityCombinatorial" />
+                  <property name="_SKIPREASON" value="print walk: run by name" />
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[[Words] no word file holds the key 'living_room_kind_size_comparison': the key is shown
+]]></output>
+              </test-case>
+              <test-case id="3591" name="TheLivingRoom_HasMovedItsMediaBlocks_EachListIsTheCardsSet_NothingLeftToPlan" fullname="TileStories.Editor.Tests.MediaRecordsMoveTests.TheLivingRoom_HasMovedItsMediaBlocks_EachListIsTheCardsSet_NothingLeftToPlan" methodname="TheLivingRoom_HasMovedItsMediaBlocks_EachListIsTheCardsSet_NothingLeftToPlan" classname="TileStories.Editor.Tests.MediaRecordsMoveTests" runstate="Runnable" seed="992508824" result="Passed" start-time="2026-12-28 21:49:56Z" end-time="2026-12-28 21:49:56Z" duration="0.064380" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3588" name="Video_ChaptersTranscriptPreviewAndName_MoveOnce" fullname="TileStories.Editor.Tests.MediaRecordsMoveTests.Video_ChaptersTranscriptPreviewAndName_MoveOnce" methodname="Video_ChaptersTranscriptPreviewAndName_MoveOnce" classname="TileStories.Editor.Tests.MediaRecordsMoveTests" runstate="Runnable" seed="249440009" result="Passed" start-time="2026-12-28 21:49:56Z" end-time="2026-12-28 21:49:56Z" duration="0.003352" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3586" name="ZoomImage_CaptionMoves_AndAStockFileIsNotTheWallsMedia" fullname="TileStories.Editor.Tests.MediaRecordsMoveTests.ZoomImage_CaptionMoves_AndAStockFileIsNotTheWallsMedia" methodname="ZoomImage_CaptionMoves_AndAStockFileIsNotTheWallsMedia" classname="TileStories.Editor.Tests.MediaRecordsMoveTests" runstate="Runnable" seed="852448535" result="Passed" start-time="2026-12-28 21:49:56Z" end-time="2026-12-28 21:49:56Z" duration="0.000476" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="3675" name="PlaceMediaSetDataTests" fullname="TileStories.Editor.Tests.PlaceMediaSetDataTests" classname="TileStories.Editor.Tests.PlaceMediaSetDataTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-28 21:49:56Z" end-time="2026-12-28 21:49:56Z" duration="0.383145" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="Category" value="Media" />
+              </properties>
+              <test-case id="3678" name="ANullMedia_OrNullItems_ReadAsAnEmptySet_NeverNull" fullname="TileStories.Editor.Tests.PlaceMediaSetDataTests.ANullMedia_OrNullItems_ReadAsAnEmptySet_NeverNull" methodname="ANullMedia_OrNullItems_ReadAsAnEmptySet_NeverNull" classname="TileStories.Editor.Tests.PlaceMediaSetDataTests" runstate="Runnable" seed="323189092" result="Passed" start-time="2026-12-28 21:49:56Z" end-time="2026-12-28 21:49:56Z" duration="0.002146" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3676" name="APlaceWithMedia_ReadsItsSet_AndItsFileKeepsOnlyWhatIsSet" fullname="TileStories.Editor.Tests.PlaceMediaSetDataTests.APlaceWithMedia_ReadsItsSet_AndItsFileKeepsOnlyWhatIsSet" methodname="APlaceWithMedia_ReadsItsSet_AndItsFileKeepsOnlyWhatIsSet" classname="TileStories.Editor.Tests.PlaceMediaSetDataTests" runstate="Runnable" seed="1709690693" result="Passed" start-time="2026-12-28 21:49:56Z" end-time="2026-12-28 21:49:56Z" duration="0.001736" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3677" name="APlaceWithoutMedia_ReadsAnEmptySet" fullname="TileStories.Editor.Tests.PlaceMediaSetDataTests.APlaceWithoutMedia_ReadsAnEmptySet" methodname="APlaceWithoutMedia_ReadsAnEmptySet" classname="TileStories.Editor.Tests.PlaceMediaSetDataTests" runstate="Runnable" seed="2102344695" result="Passed" start-time="2026-12-28 21:49:56Z" end-time="2026-12-28 21:49:56Z" duration="0.001243" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3679" name="TheGuard_RestoresANullSet_AndANullItemsList" fullname="TileStories.Editor.Tests.PlaceMediaSetDataTests.TheGuard_RestoresANullSet_AndANullItemsList" methodname="TheGuard_RestoresANullSet_AndANullItemsList" classname="TileStories.Editor.Tests.PlaceMediaSetDataTests" runstate="Runnable" seed="2093417900" result="Passed" start-time="2026-12-28 21:49:56Z" end-time="2026-12-28 21:49:56Z" duration="0.001596" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="3680" name="TheLivingRoom_OpensAndSaves_EveryFileByteIdentical_ThePlacesIncluded" fullname="TileStories.Editor.Tests.PlaceMediaSetDataTests.TheLivingRoom_OpensAndSaves_EveryFileByteIdentical_ThePlacesIncluded" methodname="TheLivingRoom_OpensAndSaves_EveryFileByteIdentical_ThePlacesIncluded" classname="TileStories.Editor.Tests.PlaceMediaSetDataTests" runstate="Runnable" seed="397049985" result="Passed" start-time="2026-12-28 21:49:56Z" end-time="2026-12-28 21:49:56Z" duration="0.372072" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 8 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

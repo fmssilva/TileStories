@@ -68,5 +68,6 @@
   ],
   "file": "audio/guide_castle_en.mp3",
   "kind": "audio",
-  "name": "Audio guide with chapters"
+  "name": "Audio guide with chapters",
+  "transcript": "audio/guide_castle_en.vtt"
 }

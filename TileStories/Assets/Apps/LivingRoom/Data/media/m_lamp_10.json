@@ -1,0 +1,235 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_lamp_10",
+  "file": "images/castle_then.jpg",
+  "regions": [
+    {
+      "id": "d4fb2a3",
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "The castle on its hill"
+        },
+        {
+          "key": "en|fun",
+          "value": "The castle on its hill"
+        },
+        {
+          "key": "pt|expert",
+          "value": "O castelo na sua colina"
+        },
+        {
+          "key": "pt|fun",
+          "value": "O castelo na sua colina"
+        }
+      ],
+      "opens": "poi:lamp/b:block_2",
+      "rect": [
+        0.38,
+        0.07,
+        0.04,
+        0.04
+      ],
+      "text": [
+        {
+          "key": "en|expert",
+          "value": "The fortress crowns the hilltop: on the tile panel a cluster of towers and roofs above the town."
+        },
+        {
+          "key": "en|fun",
+          "value": "The fortress crowns the hilltop: on the tile panel a cluster of towers and roofs above the town."
+        },
+        {
+          "key": "pt|expert",
+          "value": "A fortaleza coroa o cume: no painel de azulejos, um conjunto de torres e telhados sobre a cidade."
+        },
+        {
+          "key": "pt|fun",
+          "value": "A fortaleza coroa o cume: no painel de azulejos, um conjunto de torres e telhados sobre a cidade."
+        }
+      ]
+    },
+    {
+      "id": "df6b752",
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "A tall tower"
+        },
+        {
+          "key": "en|fun",
+          "value": "A tall tower"
+        },
+        {
+          "key": "pt|expert",
+          "value": "Uma torre alta"
+        },
+        {
+          "key": "pt|fun",
+          "value": "Uma torre alta"
+        }
+      ],
+      "opens": "poi:lamp/m:m_lamp_2",
+      "rect": [
+        0.71,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "text": [
+        {
+          "key": "en|expert",
+          "value": "A tall tower closes the castle on the right."
+        },
+        {
+          "key": "en|fun",
+          "value": "A tall tower closes the castle on the right."
+        },
+        {
+          "key": "pt|expert",
+          "value": "Uma torre alta fecha o castelo à direita."
+        },
+        {
+          "key": "pt|fun",
+          "value": "Uma torre alta fecha o castelo à direita."
+        }
+      ]
+    },
+    {
+      "id": "d2a17d6",
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "The wall on the slope"
+        },
+        {
+          "key": "en|fun",
+          "value": "The wall on the slope"
+        },
+        {
+          "key": "pt|expert",
+          "value": "A muralha na encosta"
+        },
+        {
+          "key": "pt|fun",
+          "value": "A muralha na encosta"
+        }
+      ],
+      "rect": [
+        0.08,
+        0.26,
+        0.04,
+        0.04
+      ],
+      "text": [
+        {
+          "key": "en|expert",
+          "value": "The curtain wall runs down the hillside and ties the castle to the town below."
+        },
+        {
+          "key": "en|fun",
+          "value": "The curtain wall runs down the hillside and ties the castle to the town below."
+        },
+        {
+          "key": "pt|expert",
+          "value": "A cortina de muralhas desce a encosta e liga o castelo à cidade lá em baixo."
+        },
+        {
+          "key": "pt|fun",
+          "value": "A cortina de muralhas desce a encosta e liga o castelo à cidade lá em baixo."
+        }
+      ]
+    },
+    {
+      "id": "d1fe3e6",
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "The cathedral"
+        },
+        {
+          "key": "en|fun",
+          "value": "The cathedral"
+        },
+        {
+          "key": "pt|expert",
+          "value": "A catedral"
+        },
+        {
+          "key": "pt|fun",
+          "value": "A catedral"
+        }
+      ],
+      "rect": [
+        0.42,
+        0.64,
+        0.04,
+        0.04
+      ],
+      "text": [
+        {
+          "key": "en|expert",
+          "value": "Twin towers that match the Sé, the cathedral of Lisbon, one of the oldest churches in the city."
+        },
+        {
+          "key": "en|fun",
+          "value": "Twin towers that match the Sé, the cathedral of Lisbon, one of the oldest churches in the city."
+        },
+        {
+          "key": "pt|expert",
+          "value": "Duas torres gémeas que correspondem à Sé, a catedral de Lisboa, uma das igrejas mais antigas da cidade."
+        },
+        {
+          "key": "pt|fun",
+          "value": "Duas torres gémeas que correspondem à Sé, a catedral de Lisboa, uma das igrejas mais antigas da cidade."
+        }
+      ]
+    },
+    {
+      "id": "d0f2554",
+      "name": [
+        {
+          "key": "en|expert",
+          "value": "A bell tower"
+        },
+        {
+          "key": "en|fun",
+          "value": "A bell tower"
+        },
+        {
+          "key": "pt|expert",
+          "value": "Uma torre sineira"
+        },
+        {
+          "key": "pt|fun",
+          "value": "Uma torre sineira"
+        }
+      ],
+      "rect": [
+        0.86,
+        0.33,
+        0.04,
+        0.04
+      ],
+      "text": [
+        {
+          "key": "en|expert",
+          "value": "A bell tower rises over the houses of the lower town."
+        },
+        {
+          "key": "en|fun",
+          "value": "A bell tower rises over the houses of the lower town."
+        },
+        {
+          "key": "pt|expert",
+          "value": "Uma torre sineira ergue-se sobre as casas da cidade baixa."
+        },
+        {
+          "key": "pt|fun",
+          "value": "Uma torre sineira ergue-se sobre as casas da cidade baixa."
+        }
+      ]
+    }
+  ]
+}

@@ -7257,6 +7257,21 @@
   "editor_rotation_z_deg": 8.911751,
   "has_status": true,
   "hierarchy_level_key": "level_1",
+  "media": {
+    "items": [
+      "m_lamp_12",
+      "m_lamp_6",
+      "m_lamp_7",
+      "m_lamp_8",
+      "m_lamp_9",
+      "m_lamp_2",
+      "m_painting_7",
+      "m_lamp_10",
+      "m_painting_8",
+      "m_lamp_11",
+      "m_lamp_3"
+    ]
+  },
   "name": [
     {
       "key": "en",

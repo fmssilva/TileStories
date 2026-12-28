@@ -290,6 +290,11 @@
   "category": "residential",
   "has_status": true,
   "hierarchy_level_key": "level_4",
+  "media": {
+    "items": [
+      "m_painting_8"
+    ]
+  },
   "name": [
     {
       "key": "en",

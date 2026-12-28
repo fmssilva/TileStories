@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-28 21:38:47Z" end-time="2026-12-28 21:40:13Z" duration="85.8405986">
+  <test-suite type="TestSuite" id="3693" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2280" result="Passed" start-time="2026-12-28 21:38:47Z" end-time="2026-12-28 21:40:13Z" duration="85.840599" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2246" result="Passed" start-time="2026-12-28 21:38:47Z" end-time="2026-12-28 21:40:13Z" duration="85.759235" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="3688" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2246" result="Passed" start-time="2026-12-28 21:38:47Z" end-time="2026-12-28 21:40:13Z" duration="85.683893" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="3689" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2246" result="Passed" start-time="2026-12-28 21:38:47Z" end-time="2026-12-28 21:40:13Z" duration="85.668699" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="2754" name="MediaRecordsMovePrintsTests" fullname="TileStories.Tests.MediaRecordsMovePrintsTests" classname="TileStories.Tests.MediaRecordsMovePrintsTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-28 21:38:47Z" end-time="2026-12-28 21:40:10Z" duration="83.368191" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 508ms.
+]]></output>
+            <test-suite type="ParameterizedMethod" id="2757" name="Prints_GalleriesAndItems" fullname="TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems" classname="TileStories.Tests.MediaRecordsMovePrintsTests" runstate="Explicit" testcasecount="2" result="Passed" start-time="2026-12-28 21:38:51Z" end-time="2026-12-28 21:40:08Z" duration="77.496598" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="_SKIPREASON" value="prints" />
+              </properties>
+              <test-case id="2756" name="Prints_GalleriesAndItems(&quot;after&quot;)" fullname="TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems(&quot;after&quot;)" methodname="Prints_GalleriesAndItems" classname="TileStories.Tests.MediaRecordsMovePrintsTests" runstate="Runnable" seed="281988439" result="Passed" start-time="2026-12-28 21:38:51Z" end-time="2026-12-28 21:40:08Z" duration="77.469701" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[
+IgnoreFailingMessages:true
+TileStories: [FlatWall] shown: 18 places, 1.84 x 2.49 m
+[Card] media not found: Resources/LivingRoom/CardMedia/audio/guide_castle_en
+[Card] media not found: Resources/LivingRoom/CardMedia/audio/guide_paco_en
+TileStories: [FlatWall] left
+
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="2758" name="MediaServiceSceneTests" fullname="TileStories.Tests.MediaServiceSceneTests" classname="TileStories.Tests.MediaServiceSceneTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-28 21:40:10Z" end-time="2026-12-28 21:40:13Z" duration="2.295330" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Media" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 37ms.
+]]></output>
+            <test-case id="2760" name="TheBootComposedThePort_AndThePaintingsImplicitSetIsItsCardsFiles" fullname="TileStories.Tests.MediaServiceSceneTests.TheBootComposedThePort_AndThePaintingsImplicitSetIsItsCardsFiles" methodname="TheBootComposedThePort_AndThePaintingsImplicitSetIsItsCardsFiles" classname="TileStories.Tests.MediaServiceSceneTests" runstate="Runnable" seed="383387001" result="Passed" start-time="2026-12-28 21:40:12Z" end-time="2026-12-28 21:40:12Z" duration="0.232959" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2759" name="TheCardReadsMediasRecords_TheSameList_AndALiveSwapReachesBoth" fullname="TileStories.Tests.MediaServiceSceneTests.TheCardReadsMediasRecords_TheSameList_AndALiveSwapReachesBoth" methodname="TheCardReadsMediasRecords_TheSameList_AndALiveSwapReachesBoth" classname="TileStories.Tests.MediaServiceSceneTests" runstate="Runnable" seed="1142670538" result="Passed" start-time="2026-12-28 21:40:12Z" end-time="2026-12-28 21:40:12Z" duration="0.183636" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 31 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5862.0,1.00;0.0,14769.0,390.0,1544.0,1.00;0.0,16313.0,390.0,2015.0,1.00;0.0,18328.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,4969.0,1.00;0.0,5587.0,390.0,2283.0,1.00;0.0,7870.0,390.0,5862.0,1.00;0.0,13732.0,390.0,1544.0,1.00;0.0,15276.0,390.0,2015.0,1.00;0.0,17291.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,222.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,625.0,390.0,3987.0,1.00;0.0,4612.0,390.0,1970.0,1.00;0.0,6582.0,390.0,3195.0,1.00;0.0,9777.0,390.0,1487.0,1.00;0.0,11264.0,390.0,1243.0,1.00;0.0,12507.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6624.0,0.0,0.0,1.00;0.0,8907.0,0.0,0.0,1.00;0.0,14769.0,0.0,0.0,1.00;0.0,16313.0,0.0,0.0,1.00;0.0,18328.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5862.0,1.00;0.0,14769.0,390.0,1544.0,1.00;0.0,16313.0,390.0,2015.0,1.00;0.0,18328.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5862.0,1.00;0.0,14769.0,390.0,1544.0,1.00;0.0,16313.0,390.0,2015.0,1.00;0.0,18328.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5862.0,1.00;0.0,14769.0,390.0,1544.0,1.00;0.0,16313.0,390.0,2015.0,1.00;0.0,18328.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5862.0,1.00;0.0,14769.0,390.0,1544.0,1.00;0.0,16313.0,390.0,2015.0,1.00;0.0,18328.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5862.0,1.00;0.0,14769.0,390.0,1544.0,1.00;0.0,16313.0,390.0,2015.0,1.00;0.0,18328.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,5642.0,0.0,0.0,1.00;0.0,7612.0,0.0,0.0,1.00;0.0,10807.0,0.0,0.0,1.00;0.0,12294.0,0.0,0.0,1.00;0.0,13537.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5862.0,1.00;0.0,14769.0,390.0,1544.0,1.00;0.0,16313.0,390.0,2015.0,1.00;0.0,18328.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,215.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,618.0,390.0,4969.0,1.00;0.0,5587.0,390.0,2283.0,1.00;0.0,7870.0,390.0,5862.0,1.00;0.0,13732.0,390.0,1544.0,1.00;0.0,15276.0,390.0,2015.0,1.00;0.0,17291.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,3987.0,1.00;0.0,5642.0,390.0,1970.0,1.00;0.0,7612.0,390.0,3195.0,1.00;0.0,10807.0,390.0,1487.0,1.00;0.0,12294.0,390.0,1243.0,1.00;0.0,13537.0,390.0,728.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,0.0,0.0,1.00;0.0|0.0,795.0,0.0,0.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,0.0,0.0,1.00;0.0,6624.0,0.0,0.0,1.00;0.0,8907.0,0.0,0.0,1.00;0.0,14769.0,0.0,0.0,1.00;0.0,16313.0,0.0,0.0,1.00;0.0,18328.0,0.0,0.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,0.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5862.0,1.00;0.0,14769.0,390.0,1544.0,1.00;0.0,16313.0,390.0,2015.0,1.00;0.0,18328.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,5264.0,1.00;0.0,6919.0,390.0,2398.0,1.00;0.0,9317.0,390.0,5926.0,1.00;0.0,15243.0,390.0,1589.0,1.00;0.0,16832.0,390.0,2073.0,1.00;0.0,18905.0,390.0,1208.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,217.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,620.0,390.0,5264.0,1.00;0.0,5884.0,390.0,2398.0,1.00;0.0,8282.0,390.0,5926.0,1.00;0.0,14208.0,390.0,1589.0,1.00;0.0,15797.0,390.0,2073.0,1.00;0.0,17870.0,390.0,1208.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,217.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,620.0,390.0,852.0,1.00;0.0,1472.0,390.0,1050.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,0.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4217.0,1.00;0.0,5872.0,390.0,2081.0,1.00;0.0,7953.0,390.0,3256.0,1.00;0.0,11209.0,390.0,1548.0,1.00;0.0,12757.0,390.0,1266.0,1.00;0.0,14023.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4217.0,1.00;0.0,4845.0,390.0,2081.0,1.00;0.0,6926.0,390.0,3256.0,1.00;0.0,10182.0,390.0,1548.0,1.00;0.0,11730.0,390.0,1266.0,1.00;0.0,12996.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,5264.0,1.00;0.0,6919.0,390.0,2398.0,1.00;0.0,9317.0,390.0,5926.0,1.00;0.0,15243.0,390.0,1589.0,1.00;0.0,16832.0,390.0,2073.0,1.00;0.0,18905.0,390.0,1208.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,5264.0,1.00;0.0,6919.0,390.0,2398.0,1.00;0.0,9317.0,390.0,5926.0,1.00;0.0,15243.0,390.0,1589.0,1.00;0.0,16832.0,390.0,2073.0,1.00;0.0,18905.0,390.0,1208.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,5264.0,1.00;0.0,6919.0,390.0,2398.0,1.00;0.0,9317.0,390.0,5926.0,1.00;0.0,15243.0,390.0,1589.0,1.00;0.0,16832.0,390.0,2073.0,1.00;0.0,18905.0,390.0,1208.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,844.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,861.0,390.0,5264.0,1.00;0.0,6125.0,390.0,2398.0,1.00;0.0,8523.0,390.0,5926.0,1.00;0.0,14449.0,390.0,1589.0,1.00;0.0,16038.0,390.0,2073.0,1.00;0.0,18111.0,390.0,1208.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4217.0,1.00;0.0,5872.0,390.0,2081.0,1.00;0.0,7953.0,390.0,3256.0,1.00;0.0,11209.0,390.0,1548.0,1.00;0.0,12757.0,390.0,1266.0,1.00;0.0,14023.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,0.0,390.0,844.0,1.00;0.0|0.0,1.0,390.0,466.0,1.00;8.0,387.0,374.0,225.0,1.00;0.0,1.0,0.0,0.0,1.00;0.0,628.0,390.0,4217.0,1.00;0.0,4845.0,390.0,2081.0,1.00;0.0,6926.0,390.0,3256.0,1.00;0.0,10182.0,390.0,1548.0,1.00;0.0,11730.0,390.0,1266.0,1.00;0.0,12996.0,390.0,765.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,5264.0,1.00;0.0,6919.0,390.0,2398.0,1.00;0.0,9317.0,390.0,5926.0,1.00;0.0,15243.0,390.0,1589.0,1.00;0.0,16832.0,390.0,2073.0,1.00;0.0,18905.0,390.0,1208.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.MediaRecordsMovePrintsTests.Prints_GalleriesAndItems("after") (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,5264.0,1.00;0.0,6919.0,390.0,2398.0,1.00;0.0,9317.0,390.0,5926.0,1.00;0.0,15243.0,390.0,1589.0,1.00;0.0,16832.0,390.0,2073.0,1.00;0.0,18905.0,390.0,1208.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,844.0,390.0,0.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || SearchSceneFixture's ready wait: 12 markers revealing
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 2 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,5 +1,6 @@
-// The one-time move of the card's Audio Guide and Before / after blocks into media records (MD-303).
-// Each kind runs in the block that changes its view (MD-580): Before / after in U-MD6b, the Audio Guide in U-MD7b, the 360's heading in U-MD8b.
+// Moves the card's media blocks into media records and each place's list.
+// MD-303, MD-580 as changed 28 Dez: Plan only reads (lines in words); Apply writes into the documents handed in, the caller saves.
+// A record field is filled only when empty; a stock file gets only an existing record's 360 name; an own list only gains missing files.
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -11,107 +12,74 @@ using TileStories.Wall;
 
 namespace TileStories.Editor
 {
-    // A place's audio_guide and before_after blocks hold media the records will own (as WorldDocumentMove moved world.json's rules):
-    //   - an audio_guide's clip → an audio record, its captions file as the record's transcript;
-    //   - a before_after's after → a picture record; its before → a picture record whose then_now.now is the after's;
-    //   - a 360's authored Start Heading → its record's entry view, and the field leaves the block (MD-494's exit, U-MD8b).
-    // A file that already has a record keeps it (a before's record gains its then_now). The place's media.items is never written (MD-580):
-    // its implicit set finds the new records by file, and a list of only the recorded files would drop the card's other pictures; the
-    // one place change is a moved Start Heading's field, taken off its block. Plan reads and writes nothing; Apply writes the plan into
-    // the documents handed in (the caller saves), for the kinds asked only.
     public static class MediaRecordsMove
     {
-        // The kinds a run moves (each in its own block, MD-580)
         [System.Flags]
-        public enum Moves { AudioGuide = 1, BeforeAfter = 2, StartHeading = 4, All = AudioGuide | BeforeAfter | StartHeading }
+        public enum Moves
+        {
+            AudioGuide = 1, BeforeAfter = 2, StartHeading = 4, Gallery = 8, ZoomImage = 16, Hotspot = 32, Video = 64, Model = 128, Panorama = 256,
+            Items = 512,
+            All = AudioGuide | BeforeAfter | StartHeading | Gallery | ZoomImage | Hotspot | Video | Model | Panorama | Items,
+        }
 
-        // One place's move: the records made or changed
         public sealed class PlacePlan
         {
             public POIData Place;
             public readonly List<MediaRecord> Added = new List<MediaRecord>();
             public readonly List<MediaRecord> Changed = new List<MediaRecord>();
-            // What the move does, in words (the place's name, never an id)
             public readonly List<string> Lines = new List<string>();
-            // It filled in a record an earlier place of this run made (that place's Added holds the record)
             public bool Touched;
-            // The panorama_360 blocks whose Start Heading leaves them on Apply (the documents' own blocks)
             public readonly List<BlockInstanceData> Headings = new List<BlockInstanceData>();
+            public List<string> Items;
         }
 
-        // The move, read only: every place with a block of the kinds asked, in the wall's order. The records handed back are copies (a
-        // changed record is a changed copy): the documents are never touched
+        public static readonly string[] LeavingKinds =
+        {
+            BuiltInBlocks.GalleryKind, BuiltInBlocks.BeforeAfterKind, BuiltInBlocks.ZoomImageKind, BuiltInBlocks.HotspotImageKind,
+            BuiltInBlocks.VideoKind, BuiltInBlocks.Model3DKind, BuiltInBlocks.Panorama360Kind, BuiltInBlocks.AudioGuideKind,
+        };
+
+        private sealed class Run
+        {
+            public List<MediaRecord> Work;
+            public List<MediaRecord> Media;
+            public PlacePlan Plan;
+            public POIData Place;
+            public string Name;
+        }
+
         public static List<PlacePlan> Plan(WallDocumentSet documents, Moves moves = Moves.All)
         {
             var plans = new List<PlacePlan>();
             var config = documents?.Config;
             if (config?.pois == null) return plans;
             var media = documents.Items(WallRegistrations.Media);
-            // - the records as the move would leave them (copies), so a later place sees an earlier place's new ids
             var work = media.Where(r => r != null).Select(Copy).ToList();
             foreach (var place in config.pois)
             {
                 if (place?.card?.blocks == null) continue;
-                var plan = new PlacePlan { Place = place };
+                var run = new Run { Work = work, Media = media, Plan = new PlacePlan { Place = place }, Place = place, Name = PlaceText.EditorName(place) };
                 foreach (var block in place.card.blocks)
                 {
                     if (block == null) continue;
-                    if (block.kind == BuiltInBlocks.AudioGuideKind && (moves & Moves.AudioGuide) != 0)
-                    {
-                        string clip = Asset(block, BuiltInBlocks.AudioGuideClipField);
-                        if (clip == "") continue;
-                        bool had = RegionLookupRule.RecordOf(work, clip) != null;
-                        var r = Record(work, plan, place.id, clip, MediaRecordKinds.Audio, media);
-                        string captions = Asset(block, BuiltInBlocks.AudioGuideCaptionsField);
-                        if (captions != "" && string.IsNullOrEmpty(r.transcript)) { r.transcript = captions; Mark(plan, r, media); plan.Touched = true; }
-                        // - the record's name is the block's English title (U-MD7b Q11): the item page's head and the Mini show it
-                        string title = English(block, BuiltInBlocks.AudioGuideTitleField);
-                        if (title != "" && string.IsNullOrEmpty(r.name)) { r.name = title; Mark(plan, r, media); plan.Touched = true; }
-                        plan.Lines.Add(PlaceText.EditorName(place) + " \u00b7 Audio guide: " + r.file + (had ? " (its record)" : " (new record)")
-                            + (r.transcript != "" ? ", transcript " + r.transcript : "") + (r.name != "" ? ", named \u00ab" + r.name + "\u00bb" : ""));
-                    }
-                    else if (block.kind == BuiltInBlocks.BeforeAfterKind && (moves & Moves.BeforeAfter) != 0)
-                    {
-                        string before = Asset(block, BuiltInBlocks.BeforeAfterBeforeField), after = Asset(block, BuiltInBlocks.BeforeAfterAfterField);
-                        if (before == "" || after == "") continue;
-                        bool hadThen = RegionLookupRule.RecordOf(work, before) != null;
-                        var now = Record(work, plan, place.id, after, MediaRecordKinds.Picture, media);
-                        var then = Record(work, plan, place.id, before, MediaRecordKinds.Picture, media);
-                        then.then_now ??= new MediaThenNow();
-                        if (then.then_now.now == now.id) continue;
-                        then.then_now.now = now.id;
-                        Mark(plan, then, media);
-                        plan.Lines.Add(PlaceText.EditorName(place) + " \u00b7 Before / after: " + then.file + (hadThen ? " (its record)" : " (new record)")
-                            + " now " + now.file);
-                    }
-                    else if (block.kind == BuiltInBlocks.Panorama360Kind && (moves & Moves.StartHeading) != 0)
-                    {
-                        // - an authored Start Heading (the field is on the block, 0 included) becomes the record's entry view (MD-350, 468)
-                        string file = Asset(block, BuiltInBlocks.Panorama360PanoramaField);
-                        var heading = block.fields?.Find(x => x != null && x.key == BuiltInBlocks.Panorama360StartHeadingField);
-                        if (file == "" || heading == null) continue;
-                        bool existed = RegionLookupRule.RecordOf(work, file) != null;
-                        var r = Record(work, plan, place.id, file, MediaRecordKinds.Panorama, media);
-                        r.panorama ??= new MediaPanorama();
-                        plan.Headings.Add(block);
-                        if (MediaViewRule.IsSet(r.panorama.entry_view))
-                        {
-                            plan.Lines.Add(PlaceText.EditorName(place) + " · 360 view: Start Heading leaves the block (its record's entry view stands)");
-                            continue;
-                        }
-                        r.panorama.entry_view = new MediaView { has_view = true, yaw = Mathf.Repeat(heading.number, 360f) };
-                        Mark(plan, r, media);
-                        plan.Lines.Add(PlaceText.EditorName(place) + " · 360 view: entry view yaw " + Mathf.Round(r.panorama.entry_view.yaw * 10f) / 10f
-                            + (existed ? " (its record)" : " (new record)"));
-                    }
+                    if (block.kind == BuiltInBlocks.AudioGuideKind && Has(moves, Moves.AudioGuide)) AudioGuide(run, block);
+                    else if (block.kind == BuiltInBlocks.BeforeAfterKind && Has(moves, Moves.BeforeAfter)) BeforeAfter(run, block);
+                    else if (block.kind == BuiltInBlocks.GalleryKind && Has(moves, Moves.Gallery)) Gallery(run, block);
+                    else if (block.kind == BuiltInBlocks.ZoomImageKind && Has(moves, Moves.ZoomImage)) ZoomImage(run, block);
+                    else if (block.kind == BuiltInBlocks.HotspotImageKind && Has(moves, Moves.Hotspot)) Hotspot(run, block);
+                    else if (block.kind == BuiltInBlocks.VideoKind && Has(moves, Moves.Video)) Video(run, block);
+                    else if (block.kind == BuiltInBlocks.Model3DKind && Has(moves, Moves.Model)) Model(run, block);
+                    if (block.kind == BuiltInBlocks.Panorama360Kind && Has(moves, Moves.StartHeading)) StartHeading(run, block);
+                    if (block.kind == BuiltInBlocks.Panorama360Kind && Has(moves, Moves.Panorama)) Panorama(run, block);
                 }
-                if (plan.Added.Count == 0 && plan.Changed.Count == 0 && !plan.Touched && plan.Headings.Count == 0) continue;
+                if (Has(moves, Moves.Items)) Items(run, config.card_settings);
+                var plan = run.Plan;
+                if (plan.Added.Count == 0 && plan.Changed.Count == 0 && !plan.Touched && plan.Headings.Count == 0 && plan.Items == null) continue;
                 plans.Add(plan);
             }
             return plans;
         }
 
-        // Write a plan into the documents: the new records join the wall's, the changed ones replace theirs (the places are not touched)
         public static void Apply(WallDocumentSet documents, List<PlacePlan> plans)
         {
             var media = documents.Items(WallRegistrations.Media);
@@ -124,45 +92,347 @@ namespace TileStories.Editor
                 }
                 media.AddRange(plan.Added);
                 foreach (var block in plan.Headings) block.fields?.RemoveAll(f => f != null && f.key == BuiltInBlocks.Panorama360StartHeadingField);
+                if (plan.Items == null) continue;
+                plan.Place.media ??= new PlaceMediaSet();
+                plan.Place.media.items = new List<string>(plan.Items);
             }
         }
 
-        // The file's record in the work list, made (and listed as added) when it has none
-        private static MediaRecord Record(List<MediaRecord> work, PlacePlan plan, string place, string file, string kind, List<MediaRecord> media)
+        private static bool Has(Moves moves, Moves kind) => (moves & kind) != 0;
+
+        private static void AudioGuide(Run run, BlockInstanceData block)
         {
-            var r = RegionLookupRule.RecordOf(work, file);
+            string clip = Asset(block, BuiltInBlocks.AudioGuideClipField);
+            if (clip == "") return;
+            bool had = Known(run, clip);
+            var r = Record(run, clip, MediaRecordKinds.Audio);
+            string captions = Asset(block, BuiltInBlocks.AudioGuideCaptionsField);
+            if (captions != "" && string.IsNullOrEmpty(r.transcript)) { r.transcript = captions; Touch(run, r); }
+            string title = English(block?.fields?.Find(x => x != null && x.key == BuiltInBlocks.AudioGuideTitleField)?.text);
+            if (title != "" && string.IsNullOrEmpty(r.name)) { r.name = title; Touch(run, r); }
+            run.Plan.Lines.Add(run.Name + " \u00b7 Audio guide: " + r.file + (had ? " (its record)" : " (new record)")
+                + (r.transcript != "" ? ", transcript " + r.transcript : "") + (r.name != "" ? ", named \u00ab" + r.name + "\u00bb" : ""));
+        }
+
+        private static void BeforeAfter(Run run, BlockInstanceData block)
+        {
+            string before = Asset(block, BuiltInBlocks.BeforeAfterBeforeField), after = Asset(block, BuiltInBlocks.BeforeAfterAfterField);
+            if (before == "" || after == "") return;
+            bool hadThen = Known(run, before);
+            var now = Record(run, after, MediaRecordKinds.Picture);
+            var then = Record(run, before, MediaRecordKinds.Picture);
+            then.then_now ??= new MediaThenNow();
+            if (then.then_now.now == now.id) return;
+            then.then_now.now = now.id;
+            Mark(run, then);
+            run.Plan.Lines.Add(run.Name + " \u00b7 Before / after: " + then.file + (hadThen ? " (its record)" : " (new record)") + " now " + now.file);
+        }
+
+        private static void StartHeading(Run run, BlockInstanceData block)
+        {
+            string file = Asset(block, BuiltInBlocks.Panorama360PanoramaField);
+            var heading = block.fields?.Find(x => x != null && x.key == BuiltInBlocks.Panorama360StartHeadingField);
+            if (file == "" || heading == null) return;
+            bool existed = Known(run, file);
+            var r = Record(run, file, MediaRecordKinds.Panorama);
+            r.panorama ??= new MediaPanorama();
+            run.Plan.Headings.Add(block);
+            if (MediaViewRule.IsSet(r.panorama.entry_view))
+            {
+                run.Plan.Lines.Add(run.Name + " \u00b7 360 view: Start Heading leaves the block (its record's entry view stands)");
+                return;
+            }
+            r.panorama.entry_view = new MediaView { has_view = true, yaw = Mathf.Repeat(heading.number, 360f) };
+            Mark(run, r);
+            run.Plan.Lines.Add(run.Name + " \u00b7 360 view: entry view yaw " + Mathf.Round(r.panorama.entry_view.yaw * 10f) / 10f
+                + (existed ? " (its record)" : " (new record)"));
+        }
+
+        private static void Gallery(Run run, BlockInstanceData block)
+        {
+            var rows = block.fields?.Find(x => x != null && x.key == BuiltInBlocks.GalleryItemsField)?.items ?? new List<BlockItemData>();
+            foreach (var row in rows)
+            {
+                string file = Usable(ItemField(row, BuiltInBlocks.GalleryImageField)?.asset);
+                if (file == "") continue;
+                var said = new List<string>();
+                var r = Target(run, file, MediaRecordKinds.Picture, said);
+                Words(run, r, ItemField(row, BuiltInBlocks.GalleryCaptionField)?.text, x => x.caption, (x, v) => x.caption = v, "caption", said);
+                Words(run, r, ItemField(row, BuiltInBlocks.GalleryCreditField)?.text, x => x.credit, (x, v) => x.credit = v, "credit", said);
+                Line(run, "Gallery", r, said);
+            }
+        }
+
+        private static void ZoomImage(Run run, BlockInstanceData block)
+        {
+            string file = Usable(Asset(block, BuiltInBlocks.ZoomImageImageField));
+            if (file == "") return;
+            var said = new List<string>();
+            var r = Target(run, file, MediaRecordKinds.Picture, said);
+            Words(run, r, Field(block, BuiltInBlocks.ZoomImageCaptionField)?.text, x => x.caption, (x, v) => x.caption = v, "caption", said);
+            Line(run, "Zoom image", r, said);
+        }
+
+        private static void Hotspot(Run run, BlockInstanceData block)
+        {
+            string file = Usable(Asset(block, BuiltInBlocks.HotspotImageField));
+            if (file == "") return;
+            var said = new List<string>();
+            var r = Target(run, file, MediaRecordKinds.Picture, said);
+            r.regions ??= new List<MediaRegion>();
+            int added = 0, merged = 0;
+            foreach (var spot in Field(block, BuiltInBlocks.HotspotItemsField)?.items ?? new List<BlockItemData>())
+            {
+                var title = ItemField(spot, BuiltInBlocks.HotspotTitleField)?.text ?? new List<ScopeCell>();
+                if (English(title) == "") continue;
+                float x = ItemField(spot, BuiltInBlocks.HotspotXField)?.number ?? 0.5f, y = ItemField(spot, BuiltInBlocks.HotspotYField)?.number ?? 0.5f;
+                float side = RegionRectRule.MinSide;
+                var rect = RegionRectRule.Stored(RegionRectRule.Clean(new Rect(x - side / 2f, y - side / 2f, side, side)));
+                string opens = Opens(run, ItemField(spot, BuiltInBlocks.HotspotOpensBlockField)?.value);
+                var same = r.regions.FirstOrDefault(p => p != null && p.rect != null && p.rect.SequenceEqual(rect) && English(p.name) == English(title));
+                if (same != null)
+                {
+                    if (opens == "" || !string.IsNullOrEmpty(same.opens)) continue;
+                    same.opens = opens;
+                    merged++;
+                    continue;
+                }
+                r.regions.Add(new MediaRegion
+                {
+                    id = RegionRectRule.NewId(MediaPointRule.All(r).Select(p => p.Point.id)),
+                    name = Cells(title), text = Cells(ItemField(spot, BuiltInBlocks.HotspotTextField)?.text), opens = opens, rect = rect,
+                });
+                added++;
+            }
+            if (added + merged > 0) Touch(run, r);
+            if (added > 0) said.Add(added + " points");
+            if (merged > 0) said.Add(merged + " links on its points");
+            Line(run, "Hotspot", r, said);
+        }
+
+        private static void Video(Run run, BlockInstanceData block)
+        {
+            string file = Usable(Asset(block, BuiltInBlocks.VideoClipField));
+            if (file == "") return;
+            var said = new List<string>();
+            var r = Target(run, file, MediaRecordKinds.Video, said);
+            Name(run, r, English(Field(block, BuiltInBlocks.VideoTitleField)?.text), said);
+            Preview(run, r, Usable(Asset(block, BuiltInBlocks.VideoPosterField)), said);
+            var captions = Field(block, BuiltInBlocks.VideoCaptionsField);
+            string own = Usable(captions?.asset);
+            var languages = (captions?.asset_by_language ?? new List<ScopeCell>()).Where(c => c != null && !string.IsNullOrWhiteSpace(c.value)).ToList();
+            if (string.IsNullOrEmpty(r.transcript) && (r.transcript_by_language?.Count ?? 0) == 0 && (own != "" || languages.Count > 0))
+            {
+                r.transcript = own;
+                r.transcript_by_language = languages.Where(c => !string.IsNullOrWhiteSpace(c.key)).Select(c => new ScopeCell(c.key, c.value.Trim())).ToList();
+                Touch(run, r);
+                said.Add("transcript" + (r.transcript_by_language.Count > 0 ? " (+ " + string.Join(", ", r.transcript_by_language.Select(c => c.key)) + ")" : ""));
+                if (languages.Any(c => string.IsNullOrWhiteSpace(c.key))) said.Add("a captions file with no language left out");
+            }
+            var rows = Field(block, BuiltInBlocks.VideoChaptersField)?.items ?? new List<BlockItemData>();
+            var chapters = new List<MediaChapter>();
+            foreach (var row in rows)
+            {
+                var label = ItemField(row, BuiltInBlocks.VideoChapterLabelField)?.text;
+                if (English(label) == "" || !TimeCodeRule.TryParse(ItemField(row, BuiltInBlocks.VideoChapterTimeField)?.value, out float at)) continue;
+                chapters.Add(new MediaChapter { at = at, name = Cells(label) });
+            }
+            if (chapters.Count > 0)
+            {
+                if ((r.chapters?.Count ?? 0) == 0) { r.chapters = chapters.OrderBy(c => c.at).ToList(); Touch(run, r); said.Add(chapters.Count + " chapters"); }
+                else said.Add("its own chapters stay");
+            }
+            Line(run, "Video", r, said);
+        }
+
+        private static void Model(Run run, BlockInstanceData block)
+        {
+            string file = Usable(Asset(block, BuiltInBlocks.Model3DModelField));
+            if (file == "") return;
+            var said = new List<string>();
+            var r = Target(run, file, MediaRecordKinds.Model, said);
+            Name(run, r, English(Field(block, BuiltInBlocks.Model3DTitleField)?.text), said);
+            Preview(run, r, Usable(Asset(block, BuiltInBlocks.Model3DFallbackField)), said);
+            Line(run, "3D model", r, said);
+        }
+
+        private static void Panorama(Run run, BlockInstanceData block)
+        {
+            string file = Asset(block, BuiltInBlocks.Panorama360PanoramaField);
+            if (file == "") return;
+            bool stock = Usable(file) == "";
+            var said = new List<string>();
+            var r = stock ? RegionLookupRule.RecordOf(run.Work, file) : Target(run, file, MediaRecordKinds.Panorama, said);
+            if (r == null) return;
+            if (stock) said.Add("its record");
+            r.panorama ??= new MediaPanorama();
+            Words(run, r, Field(block, BuiltInBlocks.Panorama360TitleField)?.text, x => x.panorama.name, (x, v) => x.panorama.name = v, "360 name", said);
+            if (!stock) Preview(run, r, Usable(Asset(block, BuiltInBlocks.Panorama360FallbackField)), said);
+            Line(run, "360 view", r, said);
+        }
+
+        private static void Items(Run run, CardSettings settings)
+        {
+            var place = run.Place;
+            if (!place.card.blocks.Any(b => b != null && LeavingKinds.Contains(b.kind))) return;
+            var files = CardMediaFilesRule.Files(place, settings ?? new CardSettings(), BlockRegistry.Shared);
+            var list = new List<string>(place.media?.items ?? new List<string>());
+            bool own = list.Count > 0;
+            var gained = new List<string>();
+            int made = 0;
+            var seen = new HashSet<string>();
+            foreach (var f in files)
+            {
+                string key = RegionLookupRule.Key(f.File);
+                if (key == "" || !seen.Add(key)) continue;
+                if (!Known(run, key)) made++;
+                var r = Record(run, key, f.Kind);
+                if (list.Contains(r.id)) continue;
+                list.Add(r.id);
+                gained.Add(r.file);
+            }
+            if (gained.Count == 0) return;
+            run.Plan.Items = list;
+            run.Plan.Lines.Add(run.Name + " \u00b7 List: " + (own
+                ? "its own list gains " + string.Join(", ", gained) + " at its end"
+                : list.Count + " media in the card's order") + (made > 0 ? " (" + made + " new records)" : ""));
+        }
+
+        private static string Opens(Run run, string blockKey)
+        {
+            string key = (blockKey ?? "").Trim();
+            if (key == "") return "";
+            string root = ShowTarget.Child("", ShowTarget.Place, run.Place.id);
+            var target = run.Place.card.blocks.FirstOrDefault(b => b != null && b.key == key);
+            string file = target == null ? "" : Usable(MainFile(target));
+            if (file == "") return ShowTarget.Child(root, ShowTarget.Block, key);
+            var r = Record(run, file, KindOf(target.kind));
+            return MediaAddressRule.Item(MediaSet.PlacePrefix + run.Place.id, r.id);
+        }
+
+        private static string MainFile(BlockInstanceData block) => block.kind switch
+        {
+            BuiltInBlocks.GalleryKind => ItemField(Field(block, BuiltInBlocks.GalleryItemsField)?.items?.FirstOrDefault(), BuiltInBlocks.GalleryImageField)?.asset ?? "",
+            BuiltInBlocks.BeforeAfterKind => Asset(block, BuiltInBlocks.BeforeAfterBeforeField),
+            BuiltInBlocks.ZoomImageKind => Asset(block, BuiltInBlocks.ZoomImageImageField),
+            BuiltInBlocks.HotspotImageKind => Asset(block, BuiltInBlocks.HotspotImageField),
+            BuiltInBlocks.VideoKind => Asset(block, BuiltInBlocks.VideoClipField),
+            BuiltInBlocks.Model3DKind => Asset(block, BuiltInBlocks.Model3DModelField),
+            BuiltInBlocks.Panorama360Kind => Asset(block, BuiltInBlocks.Panorama360PanoramaField),
+            BuiltInBlocks.AudioGuideKind => Asset(block, BuiltInBlocks.AudioGuideClipField),
+            _ => "",
+        };
+
+        private static string KindOf(string blockKind) => blockKind switch
+        {
+            BuiltInBlocks.VideoKind => MediaRecordKinds.Video,
+            BuiltInBlocks.Model3DKind => MediaRecordKinds.Model,
+            BuiltInBlocks.Panorama360Kind => MediaRecordKinds.Panorama,
+            BuiltInBlocks.AudioGuideKind => MediaRecordKinds.Audio,
+            _ => MediaRecordKinds.Picture,
+        };
+
+        private static MediaRecord Target(Run run, string file, string kind, List<string> said)
+        {
+            said.Add(Known(run, file) ? "its record" : "new record");
+            return Record(run, file, kind);
+        }
+
+        private static void Words(Run run, MediaRecord r, List<ScopeCell> cells, System.Func<MediaRecord, List<ScopeCell>> get,
+            System.Action<MediaRecord, List<ScopeCell>> set, string what, List<string> said)
+        {
+            var given = Cells(cells);
+            if (given.Count == 0) return;
+            var has = get(r) ?? new List<ScopeCell>();
+            if (has.Any(c => c != null && !string.IsNullOrWhiteSpace(c.value)))
+            {
+                if (English(has) != English(given)) said.Add("its own " + what + " stays");
+                return;
+            }
+            set(r, given);
+            Touch(run, r);
+            said.Add(what);
+        }
+
+        private static void Name(Run run, MediaRecord r, string title, List<string> said)
+        {
+            if (title == "") return;
+            if (!string.IsNullOrEmpty(r.name)) { if (r.name != title) said.Add("its own name stays"); return; }
+            r.name = title;
+            Touch(run, r);
+            said.Add("named \u00ab" + title + "\u00bb");
+        }
+
+        private static void Preview(Run run, MediaRecord r, string image, List<string> said)
+        {
+            if (image == "") return;
+            r.preview ??= new MediaPreview();
+            if (!string.IsNullOrEmpty(r.preview.image)) return;
+            r.preview.image = image;
+            Touch(run, r);
+            said.Add("preview " + image);
+        }
+
+        private static void Line(Run run, string kind, MediaRecord r, List<string> said)
+        {
+            if (said.Count <= 1) return;
+            run.Plan.Lines.Add(run.Name + " \u00b7 " + kind + ": " + r.file + " (" + said[0] + "), " + string.Join(", ", said.Skip(1)));
+        }
+
+        private static bool Known(Run run, string file) => RegionLookupRule.RecordOf(run.Work, file) != null;
+
+        private static MediaRecord Record(Run run, string file, string kind)
+        {
+            var r = RegionLookupRule.RecordOf(run.Work, file);
             if (r != null) return r;
-            r = new MediaRecord { id = RegionLookupRule.NewRecordId(work, place), kind = kind, file = RegionLookupRule.Key(file) };
-            work.Add(r);
-            plan.Added.Add(r);
+            r = new MediaRecord { id = RegionLookupRule.NewRecordId(run.Work, run.Place.id), kind = kind, file = RegionLookupRule.Key(file) };
+            run.Work.Add(r);
+            run.Plan.Added.Add(r);
             return r;
         }
 
-        // A record the wall already had, changed by the move
-        private static void Mark(PlacePlan plan, MediaRecord r, List<MediaRecord> media)
+        private static void Touch(Run run, MediaRecord r)
         {
-            if (plan.Added.Contains(r) || plan.Changed.Contains(r)) return;
-            if (media.Any(m => m != null && m.id == r.id)) plan.Changed.Add(r);
+            Mark(run, r);
+            run.Plan.Touched = true;
         }
 
-        // A field's file: its own, else its first language's
+        private static void Mark(Run run, MediaRecord r)
+        {
+            var plan = run.Plan;
+            if (plan.Added.Contains(r) || plan.Changed.Contains(r)) return;
+            if (run.Media.Any(m => m != null && m.id == r.id)) plan.Changed.Add(r);
+        }
+
+        private static string Usable(string file)
+        {
+            string f = (file ?? "").Trim();
+            return f.StartsWith(MediaPathRule.DefaultKeyPrefix) ? "" : f;
+        }
+
+        private static BlockFieldValue Field(BlockInstanceData block, string key) => block?.fields?.Find(x => x != null && x.key == key);
+
+        private static BlockItemFieldValue ItemField(BlockItemData item, string key) => item?.fields?.Find(x => x != null && x.key == key);
+
         private static string Asset(BlockInstanceData block, string key)
         {
-            var f = block.fields?.Find(x => x != null && x.key == key);
+            var f = Field(block, key);
             if (f == null) return "";
             string own = (f.asset ?? "").Trim();
             if (own != "") return own;
             return (f.asset_by_language ?? new List<ScopeCell>()).Select(c => (c?.value ?? "").Trim()).FirstOrDefault(v => v != "") ?? "";
         }
 
-        // A text field's English words ("" none): its "en" cell, else its first written one
-        private static string English(BlockInstanceData block, string key)
+        private static List<ScopeCell> Cells(List<ScopeCell> cells) =>
+            (cells ?? new List<ScopeCell>()).Where(c => c != null && !string.IsNullOrWhiteSpace(c.value)).Select(c => new ScopeCell(c.key, c.value)).ToList();
+
+        private static string English(List<ScopeCell> cells)
         {
-            var cells = block.fields?.Find(x => x != null && x.key == key)?.text ?? new List<ScopeCell>();
-            var en = cells.FirstOrDefault(c => c != null && (c.key == "en" || (c.key ?? "").StartsWith("en|")) && !string.IsNullOrWhiteSpace(c.value));
-            return (en ?? cells.FirstOrDefault(c => c != null && !string.IsNullOrWhiteSpace(c.value)))?.value?.Trim() ?? "";
+            var list = cells ?? new List<ScopeCell>();
+            var en = list.FirstOrDefault(c => c != null && (c.key == "en" || (c.key ?? "").StartsWith("en|")) && !string.IsNullOrWhiteSpace(c.value));
+            return (en ?? list.FirstOrDefault(c => c != null && !string.IsNullOrWhiteSpace(c.value)))?.value?.Trim() ?? "";
         }
 
-        private static MediaRecord Copy(MediaRecord r) => UnityEngine.JsonUtility.FromJson<MediaRecord>(UnityEngine.JsonUtility.ToJson(r));
+        private static MediaRecord Copy(MediaRecord r) => JsonUtility.FromJson<MediaRecord>(JsonUtility.ToJson(r));
     }
 }

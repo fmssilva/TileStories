@@ -68,6 +68,11 @@
   "category": "economic",
   "has_status": true,
   "hierarchy_level_key": "level_5",
+  "media": {
+    "items": [
+      "m_lamp_economic_1"
+    ]
+  },
   "name": [
     {
       "key": "en",

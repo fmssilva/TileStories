@@ -445,6 +445,16 @@
   "editor_rotation_z_deg": 6.49914,
   "has_status": true,
   "hierarchy_level_key": "level_3",
+  "media": {
+    "items": [
+      "m_lamp_military_2",
+      "m_lamp_6",
+      "m_lamp_7",
+      "m_lamp_8",
+      "m_lamp_9",
+      "m_lamp_military_1"
+    ]
+  },
   "name": [
     {
       "key": "en",

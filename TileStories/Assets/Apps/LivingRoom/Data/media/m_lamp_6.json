@@ -1,0 +1,42 @@
+{
+  "format": "media",
+  "version": 1,
+  "id": "m_lamp_6",
+  "caption": [
+    {
+      "key": "en|expert",
+      "value": "The cobbled approach to the castle, with the walls and a tower ahead. Photo, 2010."
+    },
+    {
+      "key": "en|fun",
+      "value": "The cobbled approach to the castle, with the walls and a tower ahead. Photo, 2010."
+    },
+    {
+      "key": "pt|expert",
+      "value": "A subida empedrada ao castelo, com as muralhas e uma torre em frente. Fotografia, 2010."
+    },
+    {
+      "key": "pt|fun",
+      "value": "A subida empedrada ao castelo, com as muralhas e uma torre em frente. Fotografia, 2010."
+    }
+  ],
+  "credit": [
+    {
+      "key": "en|expert",
+      "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+    },
+    {
+      "key": "en|fun",
+      "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+    },
+    {
+      "key": "pt|expert",
+      "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+    },
+    {
+      "key": "pt|fun",
+      "value": "Ricardo Tulio Gandelman, CC BY 2.0"
+    }
+  ],
+  "file": "images/castle_gallery_1.jpg"
+}

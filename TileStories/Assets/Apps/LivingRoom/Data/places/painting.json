@@ -5898,6 +5898,20 @@
   "has_status": true,
   "hierarchy_level_key": "level_1",
   "lost_in": 1755,
+  "media": {
+    "items": [
+      "m_painting_1",
+      "m_painting_2",
+      "m_painting_3",
+      "m_painting_4",
+      "m_painting_5",
+      "m_lamp_2",
+      "m_painting_6",
+      "m_painting_7",
+      "m_painting_8",
+      "m_lamp_economic_1"
+    ]
+  },
   "name": [
     {
       "key": "en",

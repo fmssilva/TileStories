@@ -20,6 +20,24 @@
       "value": "A Praça do Comércio vista do rio, hoje."
     }
   ],
+  "credit": [
+    {
+      "key": "en|expert",
+      "value": "Jakub Hałun, CC BY 4.0"
+    },
+    {
+      "key": "en|fun",
+      "value": "Jakub Hałun, CC BY 4.0"
+    },
+    {
+      "key": "pt|expert",
+      "value": "Jakub Hałun, CC BY 4.0"
+    },
+    {
+      "key": "pt|fun",
+      "value": "Jakub Hałun, CC BY 4.0"
+    }
+  ],
   "file": "images/paco_gallery_4.jpg",
   "name": "The square from the river today",
   "when": [
