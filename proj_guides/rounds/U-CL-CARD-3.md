@@ -1,0 +1,35 @@
+# U-CL-CARD-3 · detail-card · the card's blocks, elements and nav use only the kit
+Size: L
+Stage: plan
+Base: 399fdeef0
+Paths: TileStories/Assets/Framework/Card/*; TileStories/Assets/Framework/ArPlacement/*; TileStories/Assets/Framework/Services/Runtime/Ui/*; TileStories/Assets/Framework/Services/Runtime/Gestures/*; TileStories/Assets/Framework/Services/Runtime/Theme/*; TileStories/Assets/Framework/Services/Dev/ComponentGallery/*; TileStories/Assets/Framework/Services/Editor/Design/*; TileStories/Assets/Framework/Services/Tests/*; TileStories/Assets/Framework/PoiEditor/*; TileStories/Assets/Framework/TestKit/*; tools/kit_lint.py; tools/kit_lint.baseline; tools/token_lint.baseline; tools/tests/*; proj_guides/domains/detail-card/_todo.md; proj_guides/_4.2_TileStories_Lab/design_review/decisions/detail-card.md; proj_guides/domains/app-tab/_app-tab.md; proj_guides/domains/app-tab/kit.md; proj_guides/domains/app-tab/kit_use_audit.md
+Model: Opus, high
+
+Goal: the detail card becomes a thin client of the kit. Every block, element and the card's nav call the largest kit part (TsChoice, TsChip, TsBubble, TsMediaTile/Grid, TsPointLayer, TsProgress, TsNavBar …); the 150 card-local size tokens and the 135 look lines leave for theme tokens; the three kit gaps the card still needs enter the kit first on App tab option sheets. The card looks the same or closer to its mockups, in 4 looks.
+Replaces: audit rows C7–C32 still open (`domains/app-tab/kit_use_audit.md` §(a) Card, §(c) item 4) → migrated; CardTokens.uss / ElementTokens.uss local sizes → theme; the card's per-block .uss look lines → deleted where the kit part draws them.
+Out: card behaviour, data and Editor rows stay (no new feature); Media, Guide, Wall clients are their own rounds; no new look decided here except what the option sheets put to him.
+Look: no `_detail-card.md` yet: decisions in `proj_guides/_4.2_TileStories_Lab/design_review/decisions/detail-card.md` (+ `card.md`); canonical screens `proj_guides/domains/detail-card/screens/` (18 prints); open items `proj_guides/domains/detail-card/_todo.md`; state: maqueta.
+
+## Pack
+- Decisions in force:
+  - `_app-tab.md` §2 / CLAUDE.md 7–8: a look defect is fixed at its App-tab owner; a missing element enters the kit first; look values picked from Unity option sheets on the App tab demo pages.
+  - Audit (b) gaps for this round: 5 reading light (C12), 6 ring mark (C31), 10 card size tokens → theme home (C29). Each: kit part / token first, demo row + option sheet if it has a look choice, then the card uses it.
+  - Follow-ups owned by this round (BOARD): (1) FloatingSlot places the placed-model chip from the sheet's layout height, not its seen top (translate), so at Half the chip sits above the screen — place it from the seen top and reshoot the chip; (2) clipped facts (U-CL-CARD-WORLD review); (3) Playful: the card's tab bar (Guide/About/…) lets the page title read through (weak glass over text) — fix at the kit owner of that glass; (4) HeaderBlockView's hand-written auto-spin gate goes (UiMotion AutoSpin now owns it, U-KIT-GESTURE); (5) AudioScrubber (C9) → TsProgress time shape + `Gesture`; (6) the `--ts-chevron` decision is closed (deleted in U-CL-CARD-WORLD).
+  - U-ICONS-CARD: the card's icons are register functions; U-KIT-GESTURE(-2): gestures only through `Gesture`.
+  - Size: the plan splits this L into slices (e.g. a: kit gaps + tokens; b: blocks C14–C25; c: nav C27 + .uss C26/C28–C30), each closable alone with its own prints.
+- Mockups (open all): `proj_guides/domains/detail-card/screens/*.jpg` per screen; `TestEvidence/rounds/U-CL-CARD-WORLD/` sheet for the wall form.
+- Owners: Card blocks/elements/nav · kit parts named in the audit rows · theme tokens · kit_lint / token_lint baselines.
+- Restrictions: the plan lists, per audit row, the kit part used (or «kit gap → new part, option sheet») and the prints that prove it; the 4.x Editor rows must keep driving the card (no dead row).
+
+## Acceptance
+| # | Dimension | Acceptance | Proof | Expected | State |
+|---|---|---|---|---|---|
+| 1 | design | Every card block and the card nav, before / after, 4 looks, beside the mockup | img: TestEvidence/rounds/U-CL-CARD-3/card_blocks.jpg | same or closer to the mockup; nothing clipped | open |
+| 2 | design | Kit gaps (reading light, ring mark) on their App tab demo pages with option sheets | img: TestEvidence/rounds/U-CL-CARD-3/kit_gaps.jpg | options in 4 looks | open |
+| 3 | code | Audit rows C7–C32 closed; the card's kit_lint / token_lint baseline lines gone except those naming a later round | run: python tools/kit_lint.py | card lines only with a round | open |
+| 4 | code | Card-local size tokens moved to theme; CardTokens.uss / ElementTokens.uss hold no size literal | run: python tools/token_lint.py | green | open |
+| 5 | code | The follow-ups (chip at Half, clipped facts, tab-bar glass, auto-spin gate, AudioScrubber) each proven | test: the plan names them | green | open |
+| 6 | editor | The 4.x card rows still drive the card live | test: the plan names them | green, no dead row | open |
+| 7 | data | Saved cards load unchanged | test: the plan names them | green | open |
+| 8 | settings | n/a unless the plan finds a visitor choice | n/a: the plan confirms | | open |
+| 9 | navigation | Card Back / path unchanged (TsSheet owns Back) | test: the plan names them | green | open |
