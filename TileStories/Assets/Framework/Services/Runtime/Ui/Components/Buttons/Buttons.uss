@@ -41,6 +41,7 @@
 .ts-btn--wrap > .ts-btn__words { white-space: normal; }
 
 .ts-btn--s { height: var(--ts-button-height-s); padding: 0 var(--ts-space-4); }
+.ts-btn--hug { align-self: flex-start; flex-shrink: 1; max-width: 100%; }
 .ts-btn--full { width: 100%; height: auto; min-height: var(--ts-touch-target); white-space: normal; padding-top: var(--ts-space-1); padding-bottom: var(--ts-space-1); }
 .ts-btn--full > .ts-btn__words { white-space: normal; }
 .ts-btn--full.ts-btn--s { min-height: var(--ts-button-height-s); }

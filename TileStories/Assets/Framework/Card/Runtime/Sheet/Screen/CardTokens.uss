@@ -51,15 +51,11 @@
     /* The media gallery's second print's tilt (Media.uss; the fun_fact postcard reads the theme's --ts-el-postcard-tilt) */
     --ts-postcard-tilt: -1.5deg;
 
-    /* Numbered markers (directions) and the line that joins steps */
-    --ts-step-number: 32px;
+    /* the line that joins steps */
     --ts-rail-width: 2px;
 
     /* The header slot (_3.3 P4.4a): its ends keep clear of the head's buttons (one touch target + a gap); its height is the head row's */
     --ts-header-end: 64px;
-
-    /* A person's monogram (the photo's place until Tier 2 images) */
-    --ts-monogram-size: 48px;
 
     /* The hero (_3.3 P4.4a, S4a): the whole of Full's view under the bar, never shorter than this (HeroRule.Height). A plain number (panel
        units) read by PoiCardSheetView on this card root; the outline of its Listen button on the plate */
@@ -122,11 +118,6 @@
     /* the arrow badge a spot that opens a block wears (step 10): a dark disc with a light edge over the picture, its radius half its size */
     --ts-hotspot-jump: 20px;
     --ts-hotspot-jump-radius: 10px;
-    /* wall_locator (Visit.uss): the strip's height, a POI's dot, this POI's dot, the visitor's ring */
-    --ts-locator-height: 24px;
-    --ts-locator-dot: 8px;
-    --ts-locator-self: 18px;
-    --ts-locator-you: 16px;
     /* today_map (Visit.uss): a bridge side's small picture (the wall's, today's map) */
     --ts-today-thumb: 120px;
     /* related (Visit.uss): a carousel card's width and picture height */
@@ -136,11 +127,6 @@
        units, no "px": a CustomStyleProperty<float> does not parse a dimension) by CardTrackFit on this card root, like --ts-sheet-top-gap;
        small enough that two whole cards still fit the phone strip beside it */
     --ts-track-peek: 32;
-    --ts-vote-size: 64px;
-    --ts-vote-glyph: 28px;
-    /* collect (Play.uss): the stamp's round badge, and the thin progress bar under the count */
-    --ts-stamp-size: 56px;
-    --ts-stamp-radius: 28px;
     /* audio_guide (Guides.uss): the play / pause glyph inside its round button, the scrubber's thin track and its knob (and the
        knob's radius, half its size), the caption line's minimum height (so switching captions on does not move the block) */
     --ts-audio-track: 4px;

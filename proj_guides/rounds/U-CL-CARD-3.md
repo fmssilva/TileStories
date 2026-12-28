@@ -40,8 +40,13 @@ Each slice commits on its own after I look at its sheet: message «U-CL-CARD-3 <
 
 ## Build notes
 - B1: `GlobalSkinGuardTests.EveryDomainSheet…` red on PoiCard.uss `.ts-sheet--paper .poi-card__stack / __page-slot` paint (from U-CL-CARD-SHEET 657c87ea7) goes to slice D, which owns PoiCard.uss.
+- B3a: `PoiCardLiveUpdateTests.AnEditedText…` scroll-keep red on the long lamp card (17272 expected, 953 got) is the card's → slice D (sheet / scroll). Diagnosis: KeepScroll's hold reaches 17272 and releases; then a second, unkept Show rebuilds the stack content from 0. Passed 27 Dec (U-HEALTH); U-CL-CARD-WORLD (7a8dc81e7) landed after and never ran it. Fix: find the second Show (live push → rebind) and keep the scroll through it, or let one Show carry the edit; a ScrollPart pass-count change did not help (reverted).
 
 ## Baselines
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Blocks/Visit/Visit.uss — U-CL-CARD-3 slice B3b (its today_map / related rules go with the picture blocks)
+Baseline: kept TileStories/Assets/Framework/Card/Runtime/Navigation/Screen/Navigation.uss — U-CL-CARD-3 slice C (the card nav looks move to kit parts there)
+Baseline: kept TileStories/Assets/Framework/Services/Runtime/Ui/Components/Buttons/TsButton.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
+Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/KitUseGuardTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/TestKit/EditMode/Guards/PanelGuardTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/Services/Tests/PlayMode/CardMarksSceneTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)
 Baseline: kept TileStories/Assets/Framework/Services/Tests/EditMode/ThemeTokenGuardTests.cs — U-THEME-RENAME (the off-prefix --ts-* names move to level names kit-wide, _app-tab.md plan row)

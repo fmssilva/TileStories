@@ -1,6 +1,6 @@
-// The wall_locator block: where this POI is along its wall.
-// WallAxisRule over the running wall's POIs, nothing authored. strip: a dot per POI, this one marked and titled, the visitor's «You are here» following WorldLayer.Standing (IBlockHost.ViewerMoved; none on the flat wall);
-// neighbours: the nearest POI on each side as kit chips with their side's chevron (TsChip, C33) by card title, a tap selects it (IBlockHost.SelectPoi). Only classes and positions here; Visit.uss draws it.
+// The wall_locator block: where this POI stands along its wall (WallAxisRule).
+// strip: a TsAxis with an event dot per other POI, this one the marked «now» dot, the visitor's ring following WorldLayer.Standing
+// (IBlockHost.ViewerMoved), named in a legend; neighbours: the nearest POI each side as TsChips, a tap selects it.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -14,14 +14,14 @@ namespace TileStories.Card
     {
         public VisualElement Root { get; }
         public VisualElement Strip { get; }
-        public VisualElement Track { get; }
-        public VisualElement Self { get; }
-        public Label SelfTitle { get; }
-        public VisualElement You { get; }
+        public TsAxis Track { get; }
+        public TsStatusDot Self { get; }
+        public TsText SelfTitle { get; }
+        public TsStatusDot You { get; }
         public VisualElement YouLegend { get; }
-        public Label YouLabel { get; }
+        public TsText YouLabel { get; }
         public IReadOnlyList<VisualElement> Dots => _dots;
-        public VisualElement NeighbourRow { get; }
+        public TsGrid NeighbourRow { get; }
         public TsChip Left { get; }
         public Label LeftTitle { get; }
         public TsChip Right { get; }
@@ -46,37 +46,23 @@ namespace TileStories.Card
             Root.AddToClassList("card-locator");
 
             Strip = new VisualElement();
-            Strip.AddToClassList("card-locator__strip");
-            Track = new VisualElement { pickingMode = PickingMode.Ignore };
-            Track.AddToClassList("card-locator__track");
-            var line = new VisualElement { pickingMode = PickingMode.Ignore };
-            line.AddToClassList("card-locator__line");
-            Track.Add(line);
-            Self = new VisualElement { pickingMode = PickingMode.Ignore };
-            Self.AddToClassList("card-locator__dot");
-            Self.AddToClassList("card-locator__dot--self");
-            You = new VisualElement { pickingMode = PickingMode.Ignore };
-            You.AddToClassList("card-locator__you");
-            Track.Add(You);
-            Track.Add(Self);
-            var labels = new VisualElement { pickingMode = PickingMode.Ignore };
-            labels.AddToClassList("card-locator__legend");
-            SelfTitle = new Label { pickingMode = PickingMode.Ignore };
-            SelfTitle.AddToClassList("card-locator__legend-text");
-            YouLabel = new Label { pickingMode = PickingMode.Ignore };
-            YouLabel.AddToClassList("card-locator__legend-text");
-            labels.Add(LegendItem("card-locator__dot--self", SelfTitle));
-            YouLegend = LegendItem("card-locator__you", YouLabel);
-            labels.Add(YouLegend);
+            Track = new TsAxis();
+            You = Track.Place(YouMark(), 0f);
+            Self = Track.Place(SelfMark(), 0f);
+            SelfTitle = new TsText("", "caption") { Quiet = true, pickingMode = PickingMode.Ignore };
+            YouLabel = new TsText("", "caption") { Quiet = true, pickingMode = PickingMode.Ignore };
+            var legend = new TsGrid(2);
+            legend.Put(new TsBeside(SelfMark(), centred: true)).Add(SelfTitle);
+            YouLegend = legend.Put(new TsBeside(YouMark(), centred: true));
+            YouLegend.Add(YouLabel);
             Strip.Add(Track);
-            Strip.Add(labels);
+            Strip.Add(legend);
 
-            NeighbourRow = new VisualElement();
-            NeighbourRow.AddToClassList("card-locator__neighbours");
-            (Left, LeftTitle) = NeighbourButton("card-locator__neighbour--left", TsIcons.Back, false, () => Pick(LeftPoiId));
-            (Right, RightTitle) = NeighbourButton("card-locator__neighbour--right", TsIcons.Forward, true, () => Pick(RightPoiId));
-            NeighbourRow.Add(Left);
-            NeighbourRow.Add(Right);
+            NeighbourRow = new TsGrid(2);
+            (Left, LeftTitle) = NeighbourButton(TsIcons.Back, false, () => Pick(LeftPoiId));
+            (Right, RightTitle) = NeighbourButton(TsIcons.Forward, true, () => Pick(RightPoiId));
+            NeighbourRow.Put(new VisualElement()).Add(Left);
+            NeighbourRow.Put(new VisualElement()).Add(Right);
 
             Root.Add(Strip);
             Root.Add(NeighbourRow);
@@ -129,16 +115,17 @@ namespace TileStories.Card
                 if (_places.Ids[i] == selfId) continue;
                 var dot = _dotPool.Count > 0 ? _dotPool[_dotPool.Count - 1] : NewDot();
                 if (_dotPool.Count > 0) _dotPool.RemoveAt(_dotPool.Count - 1);
-                dot.style.left = Length.Percent(ShareOf(_places.Along[i]) * 100f);
-                Track.Insert(0, dot);
+                Track.Place(dot, ShareOf(_places.Along[i]));
+                dot.SendToBack();
+                Track.Line.SendToBack();
                 _dots.Add(dot);
             }
             int self = _places.IndexOf(selfId);
             SelfShare = self >= 0 ? ShareOf(_places.Along[self]) : -1f;
             Self.style.display = self >= 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            Self.style.left = Length.Percent(Mathf.Max(0f, SelfShare) * 100f);
-            SelfTitle.text = BlockStackBuilder.CardTitleOf(context.Poi, context.At);
-            YouLabel.text = context.Strings?.Get(CardStrings.Keys.WallLocatorYou) ?? "";
+            Track.Place(Self, Mathf.Max(0f, SelfShare));
+            SelfTitle.Words = BlockStackBuilder.CardTitleOf(context.Poi, context.At);
+            YouLabel.Words = context.Strings?.Get(CardStrings.Keys.WallLocatorYou) ?? "";
             PlaceViewer();
             _following = _host;
             if (_following != null) _following.ViewerMoved += PlaceViewer;
@@ -156,7 +143,7 @@ namespace TileStories.Card
             YouShare = Mathf.Clamp01(ShareOf(_places.Axis.Along(viewer)));
             You.style.display = DisplayStyle.Flex;
             YouLegend.style.display = DisplayStyle.Flex;
-            You.style.left = Length.Percent(YouShare * 100f);
+            Track.Place(You, YouShare);
         }
 
         private float ShareOf(float along) => _max - _min > 1e-4f ? (along - _min) / (_max - _min) : 0.5f;
@@ -179,30 +166,15 @@ namespace TileStories.Card
             if (!string.IsNullOrEmpty(poiId)) _host?.SelectPoi(poiId);
         }
 
-        private static VisualElement LegendItem(string markClass, Label text)
-        {
-            var item = new VisualElement { pickingMode = PickingMode.Ignore };
-            item.AddToClassList("card-locator__legend-item");
-            var mark = new VisualElement { pickingMode = PickingMode.Ignore };
-            mark.AddToClassList("card-locator__legend-mark");
-            mark.AddToClassList(markClass);
-            item.Add(mark);
-            item.Add(text);
-            return item;
-        }
+        private static TsStatusDot SelfMark() => new("event") { On = true, Marked = true, pickingMode = PickingMode.Ignore };
 
-        private static VisualElement NewDot()
-        {
-            var dot = new VisualElement { pickingMode = PickingMode.Ignore };
-            dot.AddToClassList("card-locator__dot");
-            return dot;
-        }
+        private static TsStatusDot YouMark() => new("status") { Status = "off", pickingMode = PickingMode.Ignore };
 
-        private static (TsChip, Label) NeighbourButton(string sideClass, string chevron, bool atEnd, System.Action clicked)
+        private static TsStatusDot NewDot() => new("event") { pickingMode = PickingMode.Ignore };
+
+        private static (TsChip, Label) NeighbourButton(string chevron, bool atEnd, System.Action clicked)
         {
             var chip = new TsChip("", "suggestion", clicked: clicked) { Icon = chevron, IconAtEnd = atEnd };
-            chip.AddToClassList("card-locator__neighbour");
-            chip.AddToClassList(sideClass);
             return (chip, chip.Q<Label>("words"));
         }
     }

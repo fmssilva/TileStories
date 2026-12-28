@@ -131,6 +131,7 @@
 .ts-status-dot--tone-ok { background-color: var(--ts-system-ok); }
 .ts-status-dot--stop { width: var(--ts-disc-point); height: var(--ts-disc-point); border-width: var(--ts-line-width); border-color: var(--ts-control-edge); background-color: var(--ts-surface); }
 .ts-status-dot--stop.ts-status-dot--on { width: var(--ts-subrow-dot-chosen); height: var(--ts-subrow-dot-chosen); background-color: var(--ts-accent); border-width: 0; }
+.ts-status-dot--stop > .ts-icon { width: var(--ts-space-4); height: var(--ts-space-4); color: var(--ts-on-accent); }
 .ts-status-dot--stop > .ts-halo { display: none; }
 .ts-status-dot--stop.ts-status-dot--on > .ts-halo { display: flex; }
 .ts-status-dot--moment > .ts-ring { display: flex; color: var(--ts-wall-mark); }

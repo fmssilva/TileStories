@@ -1,24 +1,27 @@
+// The practical_info block (_3.1 Tier 1 group B): visit-planning facts.
+// rows: a lined one-column TsGrid; each row a TsBeside: the set's icon on a still TsIconButton disc, the label (caption) over
+// the value. A row with no drawn icon keeps the disc's space, hidden, so the words line up; a row with no label is left out.
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
+using TileStories.Services;
 
 namespace TileStories.Card
 {
-    // The practical_info block (_3.1 Tier 1 group B): what a visitor needs to plan a visit. rows: one row per item -- an icon
-    // from the kit's line icons (CardIconKeys, the same the actions use), the label and the value -- split by hairlines.
-    // A row with no icon keeps its words in line with the others (the icon's space stays); a row with no label is left out
-    // (ItemIsComplete). Only classes here; Visit.uss draws it.
     public sealed class PracticalInfoBlockView : IBlockView
     {
         public sealed class Row
         {
             public VisualElement Box;
-            public VisualElement Icon;
-            public Label Label;
-            public Label Value;
+            public string Key;
+            public TsIconButton Badge;
+            public TsIcon Icon => Badge.Q<TsIcon>();
+            public TsText Label;
+            public TsText Value;
         }
 
         public VisualElement Root { get; }
+        public TsGrid List { get; }
         public IReadOnlyList<Row> Rows => _rows.Shown;
 
         private readonly ElementPool<Row> _rows = new(_ => NewRow(), row => row.Box.RemoveFromHierarchy());
@@ -29,6 +32,8 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-practical" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-practical");
+            List = new TsGrid(1, lined: true);
+            Root.Add(List);
         }
 
         public void Bind(BlockInstanceData instance, BlockBindContext context)
@@ -42,17 +47,16 @@ namespace TileStories.Card
             {
                 if (!BlockFieldReader.ItemIsComplete(item, rowFields)) continue;
                 var row = _rows.Take();
-                // - only the practical keys: an action's icon (or a stale word) draws nothing, the words stay in line
+                List.Put(row.Box);
                 string icon = read.ItemValue(item, BuiltInBlocks.PracticalInfoIconField);
                 bool drawn = System.Array.IndexOf(BuiltInBlocks.PracticalInfoIcons, icon) >= 0;
-                CardIconKeys.Set(row.Icon, drawn ? icon : null);
-                // - no icon: no empty badge either, but its space stays so every row's words start on one line
-                row.Icon.style.visibility = drawn ? Visibility.Visible : Visibility.Hidden;
-                row.Label.text = read.ItemText(item, BuiltInBlocks.PracticalInfoLabelField);
+                row.Key = drawn ? icon : null;
+                row.Badge.Icon = drawn ? CardIconKeys.KitKeyOf(icon) : TsIcons.About;
+                row.Badge.style.visibility = drawn ? Visibility.Visible : Visibility.Hidden;
+                row.Label.Words = read.ItemText(item, BuiltInBlocks.PracticalInfoLabelField);
                 string value = read.ItemText(item, BuiltInBlocks.PracticalInfoValueField);
-                row.Value.text = value;
+                row.Value.Words = value;
                 row.Value.style.display = value.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-                Root.Add(row.Box);
             }
         }
 
@@ -63,20 +67,15 @@ namespace TileStories.Card
             _variantClass = null;
         }
 
-        // One row: its icon beside the label and value
         private static Row NewRow()
         {
-            var row = new Row { Box = new VisualElement(), Icon = CardIconKeys.Slot(), Label = new Label(), Value = new Label() };
-            row.Box.AddToClassList("card-practical__row");
-            row.Icon.AddToClassList("card-practical__icon");
-            var words = new VisualElement();
-            words.AddToClassList("card-practical__words");
-            row.Label.AddToClassList("card-practical__label");
-            row.Value.AddToClassList("card-practical__value");
-            words.Add(row.Label);
-            words.Add(row.Value);
-            row.Box.Add(row.Icon);
-            row.Box.Add(words);
+            var badge = new TsIconButton(TsIcons.About, "solid", "s") { focusable = false, pickingMode = PickingMode.Ignore };
+            badge.Query<VisualElement>().ForEach(e => e.pickingMode = PickingMode.Ignore);
+            var row = new Row { Badge = badge, Label = new TsText("", "caption") { Quiet = true }, Value = new TsText("", "label") { Weight = "bold" } };
+            var beside = new TsBeside(badge);
+            beside.Add(row.Label);
+            beside.Add(row.Value);
+            row.Box = beside;
             return row;
         }
     }

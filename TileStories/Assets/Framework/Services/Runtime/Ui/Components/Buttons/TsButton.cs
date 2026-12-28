@@ -1,4 +1,5 @@
 ﻿// The Button: main, tonal, glass, outline, text, soft, positive or CTA.
+// Hug: as wide as its words at the start of a column, shrinking to the column (then the words wrap).
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -38,8 +39,8 @@ namespace TileStories.Services
 
         private void Fit()
         {
-            float box = layout.width;
-            if (float.IsNaN(box) || box <= 0f || _words.text.Length == 0) return;
+            float box = Hug && parent != null ? parent.contentRect.width : layout.width;
+            if (panel == null || float.IsNaN(box) || box <= 0f || _words.text.Length == 0) return;
             float side = KitTheme.Number("--ts-button-pad"), tight = KitTheme.Number("--ts-space-2");
             float icon = _icon != null && _icon.parent == this ? _icon.layout.width + _icon.resolvedStyle.marginRight : 0f;
             float need = _words.MeasureTextSize(_words.text, 0f, MeasureMode.Undefined, 0f, MeasureMode.Undefined).x + icon;
@@ -92,6 +93,8 @@ namespace TileStories.Services
         }
 
         [UxmlAttribute] public bool Full { get => ClassListContains(Block + "--full"); set => EnableInClassList(Block + "--full", value); }
+
+        [UxmlAttribute] public bool Hug { get => ClassListContains(Block + "--hug"); set => EnableInClassList(Block + "--hug", value); }
 
         protected override void ShowState()
         {

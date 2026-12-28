@@ -1,5 +1,5 @@
 // A list row: icon, words, line, value and a trailing part.
-// Value: a fact row's value at its end; a long value drops under its words (DC-306).
+// Value: a fact row's value at its end; a long value drops under its words (DC-306). Mark: the client's leading mark.
 using System;
 using UnityEngine.UIElements;
 
@@ -17,6 +17,8 @@ namespace TileStories.Services
         private VisualElement _well;
         private VisualElement _picture;
         private VisualElement _trailing;
+        private VisualElement _mark;
+        private float _gap;
         private Label _about;
         private TsText _value;
         private TsProgress _progress;
@@ -134,10 +136,11 @@ namespace TileStories.Services
         private void PlaceValue()
         {
             float room = contentRect.width;
-            if (_value == null || float.IsNaN(room) || room <= 0f) return;
+            if (_value == null || panel == null || float.IsNaN(room) || room <= 0f) return;
             float words = _words.MeasureTextSize(_words.text, float.NaN, MeasureMode.Undefined, float.NaN, MeasureMode.Undefined).x;
             float value = _value.MeasureTextSize(_value.text, float.NaN, MeasureMode.Undefined, float.NaN, MeasureMode.Undefined).x;
-            EnableInClassList(BelowClass, words + _text.resolvedStyle.marginRight + value > room);
+            if (!ClassListContains(BelowClass)) _gap = _text.resolvedStyle.marginRight;
+            EnableInClassList(BelowClass, words + _gap + value > room);
         }
 
         [UxmlAttribute] public bool Expanded { get => ClassListContains(Block + "--expanded"); set { EnableInClassList(Block + "--expanded", value); ShowAbout(); } }
@@ -177,6 +180,20 @@ namespace TileStories.Services
             if (_about == null) return;
             _about.style.display = Expanded ? DisplayStyle.Flex : DisplayStyle.None;
             if (_progress != null) _progress.BringToFront();
+        }
+
+        public VisualElement Mark
+        {
+            get => _mark;
+            set
+            {
+                _mark?.RemoveFromHierarchy();
+                _mark = value;
+                if (value == null) return;
+                value.AddToClassList(Block + "__mark");
+                value.pickingMode = PickingMode.Ignore;
+                Insert(IndexOf(_text), value);
+            }
         }
 
         public const string EndDiscClass = "ts-row__end--disc";

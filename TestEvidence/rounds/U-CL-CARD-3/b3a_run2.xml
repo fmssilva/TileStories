@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="18" result="Failed(Child)" total="18" passed="16" failed="2" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-28 11:45:32Z" end-time="2026-12-28 11:46:36Z" duration="63.9097405">
+  <test-suite type="TestSuite" id="3679" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2270" result="Failed" site="Child" start-time="2026-12-28 11:45:32Z" end-time="2026-12-28 11:46:36Z" duration="63.909741" total="18" passed="16" failed="2" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="SetUpFixture" id="1052" name="TileStories.Tests.Runtime.dll" fullname="FixedFrameForTheRun" classname="FixedFrameForTheRun" runstate="Runnable" testcasecount="2236" result="Failed" site="Child" start-time="2026-12-28 11:45:32Z" end-time="2026-12-28 11:46:36Z" duration="63.844987" total="18" passed="16" failed="2" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="34884" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="3674" name="TileStories" fullname="TileStories" runstate="Runnable" testcasecount="2236" result="Failed" site="Child" start-time="2026-12-28 11:45:32Z" end-time="2026-12-28 11:46:36Z" duration="63.774882" total="18" passed="16" failed="2" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="3675" name="Tests" fullname="TileStories.Tests" runstate="Runnable" testcasecount="2236" result="Failed" site="Child" start-time="2026-12-28 11:45:32Z" end-time="2026-12-28 11:46:36Z" duration="63.751360" total="18" passed="16" failed="2" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1800" name="CardGalleryTests" fullname="TileStories.Tests.CardGalleryTests" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" testcasecount="307" result="Failed" site="Child" start-time="2026-12-28 11:45:33Z" end-time="2026-12-28 11:45:34Z" duration="1.799711" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1891" name="PracticalInfo_EachRowWearsItsIconFromTheOneSet_TheWordsLineUp_AndARowWithNoLabelIsLeftOut" fullname="TileStories.Tests.CardGalleryTests.PracticalInfo_EachRowWearsItsIconFromTheOneSet_TheWordsLineUp_AndARowWithNoLabelIsLeftOut" methodname="PracticalInfo_EachRowWearsItsIconFromTheOneSet_TheWordsLineUp_AndARowWithNoLabelIsLeftOut" classname="TileStories.Tests.CardGalleryTests" runstate="Runnable" seed="1711733783" result="Failed" start-time="2026-12-28 11:45:33Z" end-time="2026-12-28 11:45:34Z" duration="1.775653" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  every row's words start on one line
+  Expected: 24.0d +/- 0.5d
+  But was:  92.0d
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.CardGalleryTests+<PracticalInfo_EachRowWearsItsIconFromTheOneSet_TheWordsLineUp_AndARowWithNoLabelIsLeftOut>d__68.MoveNext () [0x002b9] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Card\Tests\PlayMode\CardGalleryTests.Visit.cs:42
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2379" name="PoiCardLiveUpdateTests" fullname="TileStories.Tests.PoiCardLiveUpdateTests" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" testcasecount="16" result="Failed" site="Child" start-time="2026-12-28 11:45:34Z" end-time="2026-12-28 11:46:33Z" duration="58.282640" total="16" passed="15" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+TileStories: [WallTime] LivingRoom: 2 axes
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 388ms.
+]]></output>
+            <test-case id="2382" name="ABlockAddedAndDeleted_ReachesTheOpenCard_InItsPlace" fullname="TileStories.Tests.PoiCardLiveUpdateTests.ABlockAddedAndDeleted_ReachesTheOpenCard_InItsPlace" methodname="ABlockAddedAndDeleted_ReachesTheOpenCard_InItsPlace" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="1111497944" result="Passed" start-time="2026-12-28 11:45:37Z" end-time="2026-12-28 11:45:41Z" duration="3.348779" asserts="0">
+              <properties>
+                <property name="Category" value="Core" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2390" name="ACardPush_NeverTouchesAPointsNameCategorySummaryOrKeywords" fullname="TileStories.Tests.PoiCardLiveUpdateTests.ACardPush_NeverTouchesAPointsNameCategorySummaryOrKeywords" methodname="ACardPush_NeverTouchesAPointsNameCategorySummaryOrKeywords" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="2100990200" result="Passed" start-time="2026-12-28 11:45:41Z" end-time="2026-12-28 11:45:41Z" duration="0.572035" asserts="0">
+              <properties>
+                <property name="Category" value="CardSmoke" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2380" name="ALivePush_RefitsTheHerosWordsOnceOnThePanel_MeasuringNoTextOffIt" fullname="TileStories.Tests.PoiCardLiveUpdateTests.ALivePush_RefitsTheHerosWordsOnceOnThePanel_MeasuringNoTextOffIt" methodname="ALivePush_RefitsTheHerosWordsOnceOnThePanel_MeasuringNoTextOffIt" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="1503197706" result="Passed" start-time="2026-12-28 11:45:41Z" end-time="2026-12-28 11:45:45Z" duration="3.809485" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2381" name="AnEditedText_ShowsOnTheOpenCard_TheStopAndTheScrollAndThePointAreKept" fullname="TileStories.Tests.PoiCardLiveUpdateTests.AnEditedText_ShowsOnTheOpenCard_TheStopAndTheScrollAndThePointAreKept" methodname="AnEditedText_ShowsOnTheOpenCard_TheStopAndTheScrollAndThePointAreKept" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="1704680858" result="Failed" start-time="2026-12-28 11:45:45Z" end-time="2026-12-28 11:45:48Z" duration="2.969533" asserts="0">
+              <properties>
+                <property name="Category" value="Core" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  the stack kept its scroll: the reader is not thrown back to the top
+  Expected: 17492.0d +/- 2.0d
+  But was:  953.0d
+]]></message>
+                <stack-trace><![CDATA[at TileStories.Tests.PoiCardLiveUpdateTests+<AnEditedText_ShowsOnTheOpenCard_TheStopAndTheScrollAndThePointAreKept>d__10.MoveNext () [0x00190] in C:\Users\franc\Desktop\TileStories\TileStories\Assets\Framework\Card\Tests\PlayMode\PoiCardLiveUpdateTests.cs:106
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2389" name="AnEditWhileTheCardIsClosed_ChangesNothingOnScreen_AndTheNextOpenShowsIt" fullname="TileStories.Tests.PoiCardLiveUpdateTests.AnEditWhileTheCardIsClosed_ChangesNothingOnScreen_AndTheNextOpenShowsIt" methodname="AnEditWhileTheCardIsClosed_ChangesNothingOnScreen_AndTheNextOpenShowsIt" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="1728636072" result="Passed" start-time="2026-12-28 11:45:48Z" end-time="2026-12-28 11:45:52Z" duration="3.423983" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 44ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2385" name="AnotherVariant_IsDrawnOnTheOpenCard" fullname="TileStories.Tests.PoiCardLiveUpdateTests.AnotherVariant_IsDrawnOnTheOpenCard" methodname="AnotherVariant_IsDrawnOnTheOpenCard" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="78571914" result="Passed" start-time="2026-12-28 11:45:52Z" end-time="2026-12-28 11:45:55Z" duration="2.953137" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2383" name="BlockOrder_TheLampsCardRendersInAllThreeOrders_AndTheOptionIsLive" fullname="TileStories.Tests.PoiCardLiveUpdateTests.BlockOrder_TheLampsCardRendersInAllThreeOrders_AndTheOptionIsLive" methodname="BlockOrder_TheLampsCardRendersInAllThreeOrders_AndTheOptionIsLive" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="877395920" result="Passed" start-time="2026-12-28 11:45:55Z" end-time="2026-12-28 11:46:03Z" duration="8.600359" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 38ms.
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2388" name="EnableDetailCardOff_ClosesTheOpenCard_AndOnAgain_ItStaysClosedUntilAPointIsSelected" fullname="TileStories.Tests.PoiCardLiveUpdateTests.EnableDetailCardOff_ClosesTheOpenCard_AndOnAgain_ItStaysClosedUntilAPointIsSelected" methodname="EnableDetailCardOff_ClosesTheOpenCard_AndOnAgain_ItStaysClosedUntilAPointIsSelected" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="125824399" result="Passed" start-time="2026-12-28 11:46:03Z" end-time="2026-12-28 11:46:07Z" duration="3.428361" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2384" name="PeekNextCard_TheLampsCarouselShowsASliceOfTheNextCard_AndTheContainerOptionIsLive" fullname="TileStories.Tests.PoiCardLiveUpdateTests.PeekNextCard_TheLampsCarouselShowsASliceOfTheNextCard_AndTheContainerOptionIsLive" methodname="PeekNextCard_TheLampsCarouselShowsASliceOfTheNextCard_AndTheContainerOptionIsLive" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="539400468" result="Passed" start-time="2026-12-28 11:46:07Z" end-time="2026-12-28 11:46:11Z" duration="4.247024" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2386" name="TheCardSettings_ReachTheOpenCard_TheHalfCapTheCloseWordingAndTheBlockLibrary" fullname="TileStories.Tests.PoiCardLiveUpdateTests.TheCardSettings_ReachTheOpenCard_TheHalfCapTheCloseWordingAndTheBlockLibrary" methodname="TheCardSettings_ReachTheOpenCard_TheHalfCapTheCloseWordingAndTheBlockLibrary" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="420438381" result="Passed" start-time="2026-12-28 11:46:11Z" end-time="2026-12-28 11:46:14Z" duration="2.825708" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+[Card] lamp: block 'block_6' (quick_facts) not shown: KindDisabled
+[Card] lamp: block 'block_7' (quick_facts) not shown: KindDisabled
+[Card] lamp: block 'block_8' (quick_facts) not shown: KindDisabled
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2395" name="TheDemoCard_AnAlreadySelectedPoint_IsNotDeselectedByTheDemo" fullname="TileStories.Tests.PoiCardLiveUpdateTests.TheDemoCard_AnAlreadySelectedPoint_IsNotDeselectedByTheDemo" methodname="TheDemoCard_AnAlreadySelectedPoint_IsNotDeselectedByTheDemo" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="352775715" result="Passed" start-time="2026-12-28 11:46:14Z" end-time="2026-12-28 11:46:17Z" duration="3.353293" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2391" name="TheDemoCard_IsOffByDefault_TheShippedWallOpensNoCardByItself" fullname="TileStories.Tests.PoiCardLiveUpdateTests.TheDemoCard_IsOffByDefault_TheShippedWallOpensNoCardByItself" methodname="TheDemoCard_IsOffByDefault_TheShippedWallOpensNoCardByItself" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="525674765" result="Passed" start-time="2026-12-28 11:46:17Z" end-time="2026-12-28 11:46:18Z" duration="0.818953" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2394" name="TheDemoCard_Off_NoPointPicked_OrAPointTheWallLacks_OpensNothing_AndSwitchingItOffKeepsTheOpenCard" fullname="TileStories.Tests.PoiCardLiveUpdateTests.TheDemoCard_Off_NoPointPicked_OrAPointTheWallLacks_OpensNothing_AndSwitchingItOffKeepsTheOpenCard" methodname="TheDemoCard_Off_NoPointPicked_OrAPointTheWallLacks_OpensNothing_AndSwitchingItOffKeepsTheOpenCard" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="1321277093" result="Passed" start-time="2026-12-28 11:46:18Z" end-time="2026-12-28 11:46:21Z" duration="3.645147" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2393" name="TheDemoCard_ReopensOnlyWhenItsRequestChanges_AVisitorsCloseSticksThroughOtherEdits" fullname="TileStories.Tests.PoiCardLiveUpdateTests.TheDemoCard_ReopensOnlyWhenItsRequestChanges_AVisitorsCloseSticksThroughOtherEdits" methodname="TheDemoCard_ReopensOnlyWhenItsRequestChanges_AVisitorsCloseSticksThroughOtherEdits" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="1872371837" result="Passed" start-time="2026-12-28 11:46:21Z" end-time="2026-12-28 11:46:26Z" duration="4.324029" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2392" name="TheDemoCard_WhenSwitchedOn_OpensThatPointsCard_AtTheChosenStop" fullname="TileStories.Tests.PoiCardLiveUpdateTests.TheDemoCard_WhenSwitchedOn_OpensThatPointsCard_AtTheChosenStop" methodname="TheDemoCard_WhenSwitchedOn_OpensThatPointsCard_AtTheChosenStop" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="1082995294" result="Passed" start-time="2026-12-28 11:46:26Z" end-time="2026-12-28 11:46:28Z" duration="2.426487" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+            <test-case id="2387" name="TheFirstLivePushOfARun_AppliesEveryDomainOnce_ButTheDemosBeingOffClosesNoCard_AndAMarkerSwapStillClearsTheSelection" fullname="TileStories.Tests.PoiCardLiveUpdateTests.TheFirstLivePushOfARun_AppliesEveryDomainOnce_ButTheDemosBeingOffClosesNoCard_AndAMarkerSwapStillClearsTheSelection" methodname="TheFirstLivePushOfARun_AppliesEveryDomainOnce_ButTheDemosBeingOffClosesNoCard_AndAMarkerSwapStillClearsTheSelection" classname="TileStories.Tests.PoiCardLiveUpdateTests" runstate="Runnable" seed="1240931414" result="Passed" start-time="2026-12-28 11:46:28Z" end-time="2026-12-28 11:46:33Z" duration="4.352796" asserts="0">
+              <properties>
+                <property name="Category" value="Core" />
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="2539" name="PoiCardSceneTests" fullname="TileStories.Tests.PoiCardSceneTests" classname="TileStories.Tests.PoiCardSceneTests" runstate="Runnable" testcasecount="39" result="Passed" start-time="2026-12-28 11:46:33Z" end-time="2026-12-28 11:46:36Z" duration="3.610040" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties>
+              <property name="Category" value="Card" />
+            </properties>
+            <output><![CDATA[
+IgnoreFailingMessages:true
+No active UnityEngine.XR.ARSubsystems.XRCameraSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+No active UnityEngine.XR.XRInputSubsystem is available. Please ensure that a valid loader configuration exists in the XR project settings.
+TileStories: [WallTime] LivingRoom: 2 axes
+No active UnityEngine.XR.ARSubsystems.XRSessionSubsystem is available. This feature is either not supported on the current platform, or you may need to enable a provider in <b>Project Settings</b> > <b>XR Plug-in Management</b>.
+[WallSession] Localized before config loaded. Waiting for config...
+TileStories: [ArSession] Tracking first lock in 0.0s
+[ARFoundationSupport] Running AR Foundation Platform in Unity Editor will result in failed updates.
+[WallSession] Loaded 'Living Room (Dev Test)' -- 18 POIs.
+[WallSession] Wall localised. Spawning 18 POIs.
+[WallSession] Ready 18/18 POIs in 43ms.
+]]></output>
+            <test-case id="2556" name="TheLamp_PracticalInfo_EveryRowWithItsIcon" fullname="TileStories.Tests.PoiCardSceneTests.TheLamp_PracticalInfo_EveryRowWithItsIcon" methodname="TheLamp_PracticalInfo_EveryRowWithItsIcon" classname="TileStories.Tests.PoiCardSceneTests" runstate="Runnable" seed="1616032777" result="Passed" start-time="2026-12-28 11:46:35Z" end-time="2026-12-28 11:46:36Z" duration="1.635514" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[
+IgnoreFailingMessages:true
+
+IgnoreFailingMessages:true
+[Waits] UntilSettled hit its cap 12 times: SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.PoiCardLiveUpdateTests.ABlockAddedAndDeleted_ReachesTheOpenCard_InItsPlace (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5891.0,1.00;0.0,14798.0,390.0,1544.0,1.00;0.0,16342.0,390.0,2233.0,1.00;0.0,18575.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 9 markers revealing || TileStories.Tests.PoiCardLiveUpdateTests.AnEditWhileTheCardIsClosed_ChangesNothingOnScreen_AndTheNextOpenShowsIt (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5891.0,1.00;0.0,14798.0,390.0,1544.0,1.00;0.0,16342.0,390.0,2233.0,1.00;0.0,18575.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.PoiCardLiveUpdateTests.BlockOrder_TheLampsCardRendersInAllThreeOrders_AndTheOptionIsLive (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5891.0,1.00;0.0,14798.0,390.0,1544.0,1.00;0.0,16342.0,390.0,2233.0,1.00;0.0,18575.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardLiveUpdateTests.EnableDetailCardOff_ClosesTheOpenCard_AndOnAgain_ItStaysClosedUntilAPointIsSelected (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5891.0,1.00;0.0,14798.0,390.0,1544.0,1.00;0.0,16342.0,390.0,2233.0,1.00;0.0,18575.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardLiveUpdateTests.PeekNextCard_TheLampsCarouselShowsASliceOfTheNextCard_AndTheContainerOptionIsLive (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5891.0,1.00;0.0,14798.0,390.0,1544.0,1.00;0.0,16342.0,390.0,2233.0,1.00;0.0,18575.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardLiveUpdateTests.TheDemoCard_AnAlreadySelectedPoint_IsNotDeselectedByTheDemo (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5891.0,1.00;0.0,14798.0,390.0,1544.0,1.00;0.0,16342.0,390.0,2233.0,1.00;0.0,18575.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || SearchSceneFixture's ready wait: 12 markers revealing || TileStories.Tests.PoiCardSceneTests.TheLamp_PracticalInfo_EveryRowWithItsIcon (cap 0.45 s): 0.0,794.0,390.0,50.0,1.00;0.0|0.0,795.0,390.0,844.0,1.00;0.0,795.0,0.0,0.0,1.00;0.0,1655.0,390.0,4969.0,1.00;0.0,6624.0,390.0,2283.0,1.00;0.0,8907.0,390.0,5891.0,1.00;0.0,14798.0,390.0,1544.0,1.00;0.0,16342.0,390.0,2233.0,1.00;0.0,18575.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00| || TileStories.Tests.PoiCardSceneTests.TheLamp_PracticalInfo_EveryRowWithItsIcon (cap 0.20 s): 0.0,0.0,390.0,844.0,1.00;15516.0|0.0,-15515.0,390.0,844.0,1.00;0.0,-15515.0,0.0,0.0,1.00;0.0,-14655.0,390.0,4969.0,1.00;0.0,-9686.0,390.0,2283.0,1.00;0.0,-7403.0,390.0,5891.0,1.00;0.0,-1512.0,390.0,1544.0,1.00;0.0,32.0,390.0,2233.0,1.00;0.0,2265.0,390.0,1146.0,1.00;0.0,0.0,NaN,NaN,1.00;0.0,736.0,390.0,108.0,1.00;0.0,844.0,390.0,0.0,1.00;1.00|
+[Waits] shared walls reloaded 1 times: TileStories.Tests.PoiCardLiveUpdateTests.AnotherVariant_IsDrawnOnTheOpenCard left 1 more objects
+<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [TestRunnerNoThrottle] Restored Interaction Mode after test run.
+[TestRun] fixture times: 3 fixtures -> C:\Users\franc\Desktop\TileStories\TileStories\TestEvidence\Harness\fixture_times.csv
+Saving results to: C:/Users/franc/AppData/LocalLow/DefaultCompany/TileStories\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

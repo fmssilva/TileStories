@@ -12,12 +12,9 @@ using TileStories.Wall;
 
 namespace TileStories.Tests
 {
-    // Phase B of the visit family on the real LivingRoomScene: wall_locator, today_map, related (carousel, next_along_wall), practical_info.
+    // Phase B of the visit family on the real LivingRoomScene.
     public partial class PoiCardSceneTests
     {
-        // _3.1 step 7B: The Lamp's wall_locator on the real wall: the strip lays out the RUNNING wall's POIs by the one
-        // along-the-wall rule with the scene camera as the visitor; a real tap on a neighbour selects it through the
-        // selection bus -- the same OnMarkerSelected a marker tap raises (zoom-on-select listens to it) -- and the card rebinds
         [UnityTest]
         public IEnumerator TheLamp_WallLocator_LaysOutTheRunningWall_WithTheCamera_AndARealTapOnANeighbourOpensItsCard()
         {
@@ -39,8 +36,6 @@ namespace TileStories.Tests
 
             var neighbours = locators[1];
             Assert.AreEqual("Next to it on the wall", Sheet.Stack.HeadingOf(neighbours).Words);
-            // - the nearest running place on each side by the one rule (WallAxisRule; its ties go by id): the running wall decides, never a
-            //   fixed name (the dev test places leave the running wall unless switched on, U-DC2, and turn its axis)
             var (left, right) = places.NeighboursOf("lamp");
             Assert.IsNotNull(left, "precondition: The Lamp has a place on its left");
             Assert.AreEqual(left.id, neighbours.LeftPoiId, "the nearest place on the left along the room's wall");
@@ -64,16 +59,12 @@ namespace TileStories.Tests
             Assert.AreEqual(BlockStackBuilder.CardTitleOf(left, new WordAt("en", "expert")), Header.TitleText, "its own header");
         }
 
-        // What the card would hand to the device (the IUrlOpener seam: nothing leaves Unity)
         private sealed class RecordingOpener : IUrlOpener
         {
             public readonly System.Collections.Generic.List<string> Opened = new();
             public void Open(string url) => Opened.Add(url);
         }
 
-        // _3.1 step 7B: The Lamp's today_map on the real wall: the map from the wall's media folder, the castle's
-        // coordinates, a real tap on Directions hands exactly the authored link to the device once, the bridge shows the
-        // header's own picture; in Portuguese the card's words
         [UnityTest]
         public IEnumerator TheLamp_TodayMap_ARealTapOnDirectionsOpensTheAuthoredLink_TheBridgeShowsTheHeadersPicture()
         {
@@ -113,7 +104,6 @@ namespace TileStories.Tests
             Assert.AreEqual("Do painel a hoje", Sheet.Stack.HeadingOf(bridge).Words, "the wall's Portuguese heading");
         }
 
-        // The ids one real tap makes the selection bus announce (the event a marker tap raises), tapping `target` on its panel
         private IEnumerator TapAndCollectSelections(VisualElement target, System.Collections.Generic.List<string> raised)
         {
             System.Action<string> probe = raised.Add;
@@ -126,9 +116,6 @@ namespace TileStories.Tests
             finally { SelectionEventBus.OnMarkerSelected -= probe; }
         }
 
-        // _3.1 step 7C: The Lamp's related carousel on the real wall: the written Points in the written order (Lamp - Military
-        // first), each named by its card title; a real tap on a card selects that POI through the selection bus -- exactly one
-        // OnMarkerSelected, as a marker tap raises -- and the card rebinds to it
         [UnityTest]
         public IEnumerator TheLamp_RelatedCarousel_ARealTapOnACardSelectsThatPoiThroughTheBus_AndTheCardRebinds()
         {
@@ -157,9 +144,6 @@ namespace TileStories.Tests
             CollectionAssert.IsEmpty(Sheet.Stack.BoundViews.OfType<RelatedBlockView>().ToList(), "Lamp - Military's short card has no related block");
         }
 
-        // _3.1 step 7C: The Lamp's next_along_wall on the running wall goes where the wall's axis says: the picked (nearest) point
-        // with the smallest place to the RIGHT of The Lamp -- worked out here from WallAxisRule.Places alone, not from the rule
-        // under test -- and a real tap on the button selects it through the bus
         [UnityTest]
         public IEnumerator TheLamp_NextAlongWall_GoesToTheNeighbourTheWallAxisSays_ARealTapSelectsIt()
         {
@@ -188,8 +172,6 @@ namespace TileStories.Tests
             Assert.AreEqual(target, Card.ShownPoiId, "the card rebound to the neighbour");
         }
 
-        // _3.1 step 7C: at the wall's right end there is nothing to the right: next_along_wall wraps to the nearest point on the
-        // left. Run on the real wall by giving its rightmost POI such a block in memory (the running session only)
         [UnityTest]
         public IEnumerator NextAlongWall_AtTheWallsRightEnd_WrapsLeftOnTheRunningWall_ARealTapSelectsThatPoint()
         {
@@ -219,7 +201,7 @@ namespace TileStories.Tests
         {
             yield return OpenFull("lamp");
             var info = Sheet.Stack.BoundViews.OfType<PracticalInfoBlockView>().Single();
-            CollectionAssert.AreEqual(new[] { "time", "ticket", "access", "location", "light", "info" }, info.Rows.Select(r => CardIconKeys.KeyOf(r.Icon)));
+            CollectionAssert.AreEqual(new[] { "time", "ticket", "access", "location", "light", "info" }, info.Rows.Select(r => r.Key));
             CollectionAssert.AreEqual(new[] { "Open", "Tickets", "Getting in", "Where", "Best light", "Good to know" }, info.Rows.Select(r => r.Label.text));
             Sheet.Stack.Scroll.ScrollTo(info.Root);
             yield return CardTestInput.UntilSettled(Sheet, 0.2f);

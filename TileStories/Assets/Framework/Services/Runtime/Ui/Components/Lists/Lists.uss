@@ -14,6 +14,7 @@
     height: var(--ts-size-row-thumb);
     margin-right: var(--ts-space-3);
 }
+.ts-row__mark { flex-shrink: 0; margin-right: var(--ts-space-3); }
 .ts-row__well { flex-shrink: 0; align-items: center; justify-content: center; }
 .ts-row__well > .ts-row__icon { margin-right: 0; color: var(--ts-ink-2); }
 .ts-row__text { flex-grow: 1; flex-shrink: 1; }
@@ -122,3 +123,7 @@
 .ts-pager__track { flex-direction: row; }
 .ts-pager__page { width: 100%; flex-shrink: 0; }
 .ts-pager__nav { flex-direction: row; justify-content: space-between; margin-top: var(--ts-space-2); }
+/* the axis: a line across its middle, its marks centred on their places */
+.ts-axis { height: var(--ts-space-5); margin: var(--ts-space-2) var(--ts-space-3); }
+.ts-axis__line { position: absolute; left: 0; right: 0; top: 50%; }
+.ts-axis__mark { position: absolute; top: 50%; translate: -50% -50%; }

@@ -1,6 +1,6 @@
-// The show_on_wall block: a kit button showing the card's marker.
-// The button lowers the card to its peek (IBlockHost.ShowOnWall). with_neighbours: the nearest points on the wall (RelatedPoisRule's nearest) as kit chips by their card titles, a tap selects one (IBlockHost.SelectPoi);
-// the point stays selected; the button and the chips are the kit's (TsButton, TsChip; C33, U-CL-CARD-WORLD), Ar.uss only lays them out.
+// The show_on_wall block: a kit button that shows the card's marker.
+// The TsButton lowers the card to its peek (IBlockHost.ShowOnWall). with_neighbours: the nearest points (RelatedPoisRule)
+// as TsChips in a wrapped TsChipRow under a TsText caption; a tap selects one (IBlockHost.SelectPoi).
 using System.Collections.Generic;
 using UnityEngine.UIElements;
 using TileStories.Data;
@@ -20,8 +20,8 @@ namespace TileStories.Card
         public VisualElement Root { get; }
         public TsButton Button { get; }
         public Label ButtonLabel { get; }
-        public Label Caption { get; }
-        public VisualElement NeighboursRow { get; }
+        public TsText Caption { get; }
+        public TsChipRow NeighboursRow { get; }
         public IReadOnlyList<Neighbour> Neighbours => _neighbours.Shown;
 
         private readonly ElementPool<Neighbour> _neighbours;
@@ -33,14 +33,11 @@ namespace TileStories.Card
             Root = new VisualElement { name = "card-show-on-wall" };
             Root.AddToClassList("card-block");
             Root.AddToClassList("card-show-on-wall");
-            Button = new TsButton("", "tonal", clicked: () => _host?.ShowOnWall()) { name = "card-show-on-wall-button", Icon = TsIcons.OnTheWall };
-            Button.AddToClassList("card-show-on-wall__button");
+            Button = new TsButton("", "tonal", clicked: () => _host?.ShowOnWall()) { name = "card-show-on-wall-button", Icon = TsIcons.OnTheWall, Hug = true };
             ButtonLabel = Button.Q<Label>("words");
             Root.Add(Button);
-            Caption = new Label();
-            Caption.AddToClassList("card-show-on-wall__caption");
-            NeighboursRow = new VisualElement();
-            NeighboursRow.AddToClassList("card-show-on-wall__neighbours");
+            Caption = new TsText("", "caption") { Quiet = true, Below = true };
+            NeighboursRow = new TsChipRow(true);
             Root.Add(Caption);
             Root.Add(NeighboursRow);
             _neighbours = new ElementPool<Neighbour>(_ => NewNeighbour(), neighbour => neighbour.Button.RemoveFromHierarchy());
@@ -64,7 +61,7 @@ namespace TileStories.Card
                 neighbour.Button.tooltip = neighbour.Button.Words;
                 NeighboursRow.Add(neighbour.Button);
             }
-            Caption.text = context.Strings?.Get(CardStrings.Keys.ShowOnWallNearby) ?? "";
+            Caption.Words = context.Strings?.Get(CardStrings.Keys.ShowOnWallNearby) ?? "";
             bool any = _neighbours.Shown.Count > 0;
             Caption.style.display = any ? DisplayStyle.Flex : DisplayStyle.None;
             NeighboursRow.style.display = any ? DisplayStyle.Flex : DisplayStyle.None;
@@ -85,7 +82,6 @@ namespace TileStories.Card
             {
                 if (!string.IsNullOrEmpty(neighbour.PoiId)) _host?.SelectPoi(neighbour.PoiId);
             });
-            neighbour.Button.AddToClassList("card-show-on-wall__neighbour");
             neighbour.Title = neighbour.Button.Q<Label>("words");
             return neighbour;
         }

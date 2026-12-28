@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
@@ -20,25 +20,21 @@ namespace TileStories.Tests
     public partial class CardGalleryTests
     {
 
-        private static bool DrawnByKit(VisualElement icon) =>
-            CardIconKeys.GlyphOf(icon) is { } kit && kit.resolvedStyle.display == DisplayStyle.Flex && kit.worldBound.width > 0f && UiIcons.Of(kit.Key) != "";
-
-        private static Color IconInk(VisualElement icon) => CardIconKeys.GlyphOf(icon).resolvedStyle.color;
-
         [UnityTest]
         public IEnumerator PracticalInfo_EachRowWearsItsIconFromTheOneSet_TheWordsLineUp_AndARowWithNoLabelIsLeftOut()
         {
             PracticalInfoBlockView info = null;
             yield return ShowBlock("practical_info_rows_long", v => info = (PracticalInfoBlockView)v);
-            CollectionAssert.AreEqual(BuiltInBlocks.PracticalInfoIcons.OrderBy(k => k), info.Rows.Select(r => CardIconKeys.KeyOf(r.Icon)).OrderBy(k => k), "every icon of the set once");
+            CollectionAssert.AreEqual(BuiltInBlocks.PracticalInfoIcons.OrderBy(k => k), info.Rows.Select(r => r.Key).OrderBy(k => k), "every icon of the set once");
             var drawings = new System.Collections.Generic.HashSet<string>();
             foreach (var row in info.Rows)
             {
-                Assert.IsTrue(DrawnByKit(row.Icon), CardIconKeys.KeyOf(row.Icon) + ": drawn by the kit's TsIcon");
-                drawings.Add(CardIconKeys.GlyphOf(row.Icon).Key);
-                Assert.IsTrue(row.Icon.worldBound.Overlaps(CardIconKeys.GlyphOf(row.Icon).worldBound), CardIconKeys.KeyOf(row.Icon) + ": its line inside the icon");
-                Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(IconInk(row.Icon), CardTestInput.EffectiveBackground(row.Icon)),
-                    UIAccessibility.MinRatioLargeTextOrUIComponent, CardIconKeys.KeyOf(row.Icon) + ": the icon reads on its badge (3:1, a UI component)");
+                Assert.IsTrue(row.Icon.resolvedStyle.display == DisplayStyle.Flex && row.Icon.worldBound.width > 0f && UiIcons.Of(row.Icon.Key) != "", row.Key + ": drawn by the kit's TsIcon");
+                Assert.AreEqual(new TsIcon(CardIconKeys.KitKeyOf(row.Key)).Key, row.Icon.Key, row.Key + ": the card word's kit icon");
+                drawings.Add(row.Icon.Key);
+                Assert.IsTrue(row.Badge.worldBound.Overlaps(row.Icon.worldBound), row.Key + ": its line inside the badge");
+                Assert.GreaterOrEqual(UIAccessibility.ContrastRatio(row.Icon.resolvedStyle.color, CardTestInput.EffectiveBackground(row.Icon)),
+                    UIAccessibility.MinRatioLargeTextOrUIComponent, row.Key + ": the icon reads on its badge (3:1, a UI component)");
             }
             Assert.AreEqual(info.Rows.Count, drawings.Count, "six different pictures");
             for (int i = 1; i < info.Rows.Count; i++)
@@ -46,12 +42,13 @@ namespace TileStories.Tests
                 Assert.AreEqual(info.Rows[0].Label.worldBound.xMin, info.Rows[i].Label.worldBound.xMin, 0.5f, "every row's words start on one line");
                 Assert.Greater(info.Rows[i].Box.resolvedStyle.borderTopWidth, 0f, "a hairline between rows");
             }
-            Assert.GreaterOrEqual(info.Rows[0].Value.worldBound.yMin, info.Rows[0].Label.worldBound.yMax - 0.5f, "the value under its label");
+            var first = info.Rows[0];
+            Assert.GreaterOrEqual(first.Value.worldBound.yMin, first.Label.worldBound.yMax - 0.5f, "the value under its label");
 
             yield return ShowBlock("practical_info_rows_partial", v => info = (PracticalInfoBlockView)v);
             CollectionAssert.AreEqual(new[] { "Open", "Tickets", "Where" }, info.Rows.Select(r => r.Label.text), "a row with no label is left out");
-            Assert.AreEqual(Visibility.Hidden, info.Rows[0].Icon.resolvedStyle.visibility, "no icon picked: no empty badge");
-            Assert.AreEqual(Visibility.Hidden, info.Rows[1].Icon.resolvedStyle.visibility, "an action's icon is not a row icon: none drawn");
+            Assert.AreEqual(Visibility.Hidden, info.Rows[0].Badge.resolvedStyle.visibility, "no icon picked: no empty badge");
+            Assert.AreEqual(Visibility.Hidden, info.Rows[1].Badge.resolvedStyle.visibility, "an action's icon is not a row icon: none drawn");
             Assert.AreEqual(info.Rows[0].Label.worldBound.xMin, info.Rows[2].Label.worldBound.xMin, 0.5f, "...and the words still line up");
             Assert.IsFalse(CardTestInput.IsShown(info.Rows[2].Value, info.Root), "no value written: none shown");
         }

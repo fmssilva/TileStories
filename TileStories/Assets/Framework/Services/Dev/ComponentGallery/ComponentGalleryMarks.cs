@@ -1,5 +1,5 @@
 // The ComponentGallery's Marks pages: progress, dots, status dots and word pills;
-// the card's marks (U-CL-CARD-3): rings, fact rows, the reading light (held still), block, talk and stories parts.
+// the card's marks (U-CL-CARD-3): rings, fact rows, the reading light (held still), block, talk, stories and place parts.
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -47,6 +47,7 @@ namespace TileStories.DevTools
             page.Add(Section("Reading light: the block being read lights its rim, in its family's colour (C12)", Reading()));
             page.Add(Blocks());
             page.Add(Talk());
+            page.Add(Places());
             return page;
         }
 
@@ -80,6 +81,24 @@ namespace TileStories.DevTools
             return Section("Block parts (U-CL-CARD-3): grid, lined grid, steps on a rail, beside a ring, tilted panel, sample, marked event",
                 Cell("Grid, 2 columns", grid), Cell("Lined grid", lined), Cell("Count badges on a rail", steps), Cell("Beside, centred", ring),
                 Cell("Tilted panel", tilted), Cell("Sample", sample), events);
+        }
+
+        private static VisualElement Places()
+        {
+            var hug = new VisualElement { name = "marks-button-hug" };
+            hug.Add(new TsButton("Show me where it is", "tonal", "m") { Icon = TsIcons.OnTheWall, Hug = true });
+            hug.Add(new TsText("Point the camera at the wall first, then place it.", "caption") { Quiet = true, Below = true });
+            var axis = new TsAxis { name = "marks-axis" };
+            axis.Place(new TsStatusDot("stop"), 0.1f);
+            axis.Place(new TsStatusDot("stop"), 0.8f);
+            axis.Place(new TsStatusDot("status") { Status = "off" }, 0.6f);
+            axis.Place(new TsStatusDot("stop") { On = true }, 0.4f);
+            var row = new TsListRow("The siege") { name = "marks-row-mark", Trailing = new TsText("3 min", "caption") { Quiet = true } };
+            var read = new TsStatusDot("stop") { On = true };
+            read.Add(new TsIcon(TsIcons.Check));
+            row.Mark = read;
+            return Section("Place parts (U-CL-CARD-3 B3a): a hugging button with a note below, an axis of stops, a row with a leading mark",
+                Cell("Button, hug + text below", hug), Cell("Axis", axis), Cell("Row with mark (a stop holding a tick)", row));
         }
 
         private static VisualElement Talk()

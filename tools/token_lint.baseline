@@ -440,10 +440,6 @@
 --ts-locate-teal-hi
 --ts-locate-teal-lo
 --ts-locate-teal-rim
---ts-locator-dot
---ts-locator-height
---ts-locator-self
---ts-locator-you
 --ts-loupe-radius
 --ts-loupe-size
 --ts-map-casing
@@ -501,7 +497,6 @@
 --ts-mini-bottom
 --ts-mini-max-width
 --ts-minimap-dot-edge
---ts-monogram-size
 --ts-navbar-bump-half
 --ts-navbar-chosen
 --ts-navbar-clear
@@ -731,8 +726,6 @@
 --ts-spring-gentle
 --ts-spring-snappy
 --ts-stagger
---ts-stamp-radius
---ts-stamp-size
 --ts-start-ramp
 --ts-start-ramp-body
 --ts-state-ink-on-strong-above
@@ -742,7 +735,6 @@
 --ts-state-strong-saturation
 --ts-statusrow-gap
 --ts-statusrow-pad
---ts-step-number
 --ts-subrow-arc-fade
 --ts-subrow-arc-sweep
 --ts-subrow-close
@@ -856,8 +848,6 @@
 --ts-video-overlay
 --ts-video-overlay-glyph
 --ts-video-overlay-radius
---ts-vote-glyph
---ts-vote-size
 --ts-wall-label
 --ts-wall-label-ink
 --ts-wall-mark

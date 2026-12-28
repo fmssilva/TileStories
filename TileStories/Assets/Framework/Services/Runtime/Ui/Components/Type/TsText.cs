@@ -16,7 +16,7 @@ namespace TileStories.Services
         public static readonly string[] Ons = { "", "scrim", "picture" };
         private static readonly CustomStyleProperty<float> CapsProperty = new("--type-caps");
         public const string CapsClass = Block + "--caps";
-        public const string FlushClass = Block + "--flush", ParagraphClass = Block + "--paragraph";
+        public const string FlushClass = Block + "--flush", ParagraphClass = Block + "--paragraph", BelowClass = Block + "--below";
         public const string LeadRuleClass = Block + "--lead-rule";
         public const char WallDotGlyph = '\u25cf';
         public const string WallDotToken = "--ts-wall-mark";
@@ -34,6 +34,8 @@ namespace TileStories.Services
         [UxmlAttribute] public bool Quiet { get => ClassListContains(QuietClass); set => EnableInClassList(QuietClass, value); }
         [UxmlAttribute] public bool Lead { get => ClassListContains(LeadClass); set => EnableInClassList(LeadClass, value); }
         [UxmlAttribute] public bool Paragraph { get => ClassListContains(ParagraphClass); set => EnableInClassList(ParagraphClass, value); }
+
+        [UxmlAttribute] public bool Below { get => ClassListContains(BelowClass); set => EnableInClassList(BelowClass, value); }
 
         public TsText(string words, string role = "body")
         {
