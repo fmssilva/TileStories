@@ -14,14 +14,16 @@ Proof cell, one kind per row:
   file: path                     exists
   n/a: reason
 Every round needs a row per dimension: design, code, editor, data, settings, navigation (a proof, or `n/a: <reason>`).
-Every run also runs the fast checks (tools/kit_lint.py, token_lint.py, theme_values.py, kit_catalog.py --check, settings_lint.py: seconds, no Unity)
+Every run also runs the fast checks (tools/kit_lint.py, token_lint.py, theme_values.py, kit_catalog.py --check, settings_lint.py,
+owner_lint.py: seconds, no Unity)
 and the structure checks (ctx.py --round <id> --verify: context.md fresh, its owners resolve; ctx.py --links --since <Base>
 --round <id>: registry rows, header lines and their limits); `--compile` adds tools/compile.py
 (dotnet build of Unity's .csproj files, ~1 min). These checks and the acceptance proofs run in parallel; the output keeps
 its order and each check line ends with its time `[12.3 s]`. A red fast check is a problem of the round, unless none of the round's
 changed files is one of its inputs and another open round's Paths own changed ones: then it is a note «other round: <id>»
 (comments_check and the links lines: per file).
-Baselines: a file the round changed that tools/kit_lint.baseline or tools/token_lint.baseline still holds (kit_lint: the file's lines;
+Baselines: a file the round changed that tools/kit_lint.baseline, owner_lint.baseline or token_lint.baseline still holds (kit_lint and
+owner_lint: the file's lines;
 token_lint: an off-prefix name the file names) is open until its lines are gone, unless the round file has a line
 `Baseline: kept <file> — <reason>` whose reason names another round (U-…, with a file in proj_guides/rounds/ or a row in a domain
 plan) or a decision id (MD-123, AT-275): then a note; a reason naming neither is open.
@@ -228,6 +230,7 @@ KIT_MD = "proj_guides/domains/app-tab/kit.md"
 CHECK_INPUTS = {"kit_lint": [ASSETS + "/*"], "token_lint": [ASSETS + "/*"],
                 "theme_values": [ASSETS + "/*", "proj_guides/domains/app-tab/valores.md"],
                 "kit_catalog": [ASSETS + "/*", KIT_MD], "compile": [ASSETS + "/*"],
+                "owner_lint": [ASSETS + "/*", "tools/owners.json"],
                 "settings_lint": [ASSETS + "/*", "proj_guides/domains/settings/keys.md", "tools/settings_catalog.py"]}
 
 
@@ -258,7 +261,7 @@ def comment_findings(root, base, foreign):
     return mine, theirs
 
 
-FAST_CHECKS = ("kit_lint", "token_lint", "theme_values", "kit_catalog", "settings_lint", "test_lint")
+FAST_CHECKS = ("kit_lint", "token_lint", "theme_values", "kit_catalog", "settings_lint", "test_lint", "owner_lint")
 FAST_ARGS = {"kit_catalog": ["--check"], "test_lint": ["--prints"]}  # kit.md is what the code gives
 
 # The rules a round's changed files are judged on, one line each: (the check that judges it, the Paths it concerns: a
@@ -280,7 +283,8 @@ TOUCHED_RULES = (
     ("token_lint", ASSETS + "/", None),
     ("theme_values", ASSETS + "/", None),
     ("settings_lint", ASSETS + "/", None),
-    ("baseline", ASSETS + "/", "a file the round changes that tools/kit_lint.baseline or token_lint.baseline still holds: its lines go, "
+    ("owner_lint", ASSETS + "/", None),
+    ("baseline", ASSETS + "/", "a file the round changes that tools/kit_lint.baseline, owner_lint.baseline or token_lint.baseline still holds: its lines go, "
                                "or the round file says `Baseline: kept <file> — <reason>`"),
     ("kit_catalog", ASSETS + "/Framework/Services/Runtime/Ui", "kit.md is what the code gives: after changing a kit "
                                                                "part run `python tools/kit_catalog.py`"),
@@ -366,14 +370,14 @@ BASELINE_FILE = re.compile(r"^(Assets/[^:]+?\.(?:cs|uss|uxml))(?::| \()")
 
 
 def baseline_lines(root):
-    """{TileStories/<file>: [kit_lint baseline keys]} and the token_lint baseline's names."""
+    """{TileStories/<file>: {baseline name: [its lines]}} of the kit_lint and owner_lint baselines, and the token_lint baseline's names."""
     files, names = {}, []
-    kit = root / "tools" / "kit_lint.baseline"
-    if kit.is_file():
-        for line in kit.read_text(encoding="utf-8").splitlines():
+    for source in ("kit_lint", "owner_lint"):
+        held = root / "tools" / f"{source}.baseline"
+        for line in held.read_text(encoding="utf-8").splitlines() if held.is_file() else []:
             m = BASELINE_FILE.match(line) if line and not line.startswith("#") else None
             if m:
-                files.setdefault("TileStories/" + m.group(1), []).append(line.split(" | why: ")[0])
+                files.setdefault("TileStories/" + m.group(1), {}).setdefault(source, []).append(line.split(" | why: ")[0])
     tok = root / "tools" / "token_lint.baseline"
     if tok.is_file():
         names = [x.strip() for x in tok.read_text(encoding="utf-8").splitlines() if x.strip().startswith("--ts-")]
@@ -418,8 +422,8 @@ def baseline_debt(root, own, text, own_id=None):
     owed, noted = [], []
     for f in sorted(x for x in own if x.startswith(ASSETS + "/")):
         what = []
-        if f in files:
-            what.append(f"{len(files[f])} kit_lint.baseline line(s), first: {files[f][0][len(f) - len('TileStories/'):][:90]}")
+        for source, lines in files.get(f, {}).items():
+            what.append(f"{len(lines)} {source}.baseline line(s), first: {lines[0][len(f) - len('TileStories/'):][:90]}")
         path = root / f
         if names and path.is_file() and f.endswith((".cs", ".uss", ".uxml", ".asset")):
             body = path.read_text(encoding="utf-8", errors="replace")

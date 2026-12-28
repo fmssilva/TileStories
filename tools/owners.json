@@ -1,0 +1,224 @@
+{
+ "scan": [
+  "Assets/Framework",
+  "Assets/Apps"
+ ],
+ "skip": [
+  "*/Tests/*",
+  "*/TestKit/*",
+  "*/Dev/*",
+  "*/DevTools/*"
+ ],
+ "owners": [
+  {
+   "function": "picture full screen / zoom-pan",
+   "owner": [
+    "Assets/Framework/Media/Runtime/Page/Pieces/PicturePiece.cs"
+   ],
+   "words": "picture image photo full screen fullscreen zoom pan pinch lightbox viewer takeover",
+   "signatures": [
+    "ZoomPanSurface",
+    "PictureViewer",
+    "OpenTakeover\\(",
+    "Gesture\\.Pinch\\("
+   ],
+   "allowed": [
+    {
+     "glob": "Assets/Framework/Media/*",
+     "reason": "Média owns the pages of a record"
+    },
+    {
+     "glob": "Assets/Framework/Services/Runtime/*",
+     "reason": "the kit's own parts"
+    }
+   ]
+  },
+  {
+   "function": "video / audio player and controls",
+   "owner": [
+    "Assets/Framework/Media/Runtime/Page/Pieces/VideoPiece.cs",
+    "Assets/Framework/Media/Runtime/Page/Pieces/AudioPiece.cs",
+    "Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemPage.cs"
+   ],
+   "words": "video audio player controls play pause seek scrubber speed captions transport",
+   "signatures": [
+    "VideoPanel",
+    "\\.Seek\\(",
+    "SetSpeed\\(",
+    "TsTransport\\.Key\\("
+   ],
+   "allowed": [
+    {
+     "glob": "Assets/Framework/Media/*",
+     "reason": "Média owns the pages of a record"
+    },
+    {
+     "glob": "Assets/Framework/Services/Runtime/*",
+     "reason": "the kit's own parts"
+    },
+    {
+     "glob": "Assets/Framework/Guide/*",
+     "reason": "the Guide's voice tour is its own sound, not a media record: its player and dock keys"
+    }
+   ]
+  },
+  {
+   "function": "3D / 360 viewer",
+   "owner": [
+    "Assets/Framework/Media/Runtime/Page/Pieces/ModelPiece.cs",
+    "Assets/Framework/Media/Runtime/Page/Pieces/PanoramaPiece.cs"
+   ],
+   "words": "3d model 360 panorama turntable viewer rotate spin",
+   "signatures": [
+    "PreviewBlockView",
+    "ICardPreview\\.(Render|Turn)",
+    "TurntableRule",
+    "PanoramaViewRule"
+   ],
+   "allowed": [
+    {
+     "glob": "Assets/Framework/Media/*",
+     "reason": "Média owns the pages of a record"
+    }
+   ]
+  },
+  {
+   "function": "then/now slider",
+   "owner": [
+    "Assets/Framework/Media/Runtime/Page/Pieces/ThenNowPiece.cs"
+   ],
+   "words": "then now before after compare slider",
+   "signatures": [
+    "new TsCompare\\b"
+   ],
+   "allowed": [
+    {
+     "glob": "Assets/Framework/Media/*",
+     "reason": "Média owns the pages of a record"
+    },
+    {
+     "glob": "Assets/Framework/Services/Runtime/*",
+     "reason": "the kit's own parts"
+    }
+   ]
+  },
+  {
+   "function": "points on a picture",
+   "owner": [
+    "Assets/Framework/Services/Runtime/Ui/Components/Page/TsPointLayer.cs"
+   ],
+   "words": "points pins hotspot picture loupe regions marks",
+   "signatures": [
+    "class \\w*Hotspot\\w*View"
+   ],
+   "allowed": []
+  },
+  {
+   "function": "gallery",
+   "owner": [
+    "Assets/Framework/Media/Runtime/Page/MediaGalleryPage.cs"
+   ],
+   "words": "gallery carousel grid filmstrip pictures collection",
+   "signatures": [
+    "class \\w*Gallery\\w*View"
+   ],
+   "allowed": [
+    {
+     "glob": "Assets/Framework/Media/*",
+     "reason": "Média owns the pages of a record"
+    }
+   ]
+  },
+  {
+   "function": "Mini / audio held",
+   "owner": [
+    "Assets/Framework/Media/Runtime/Rules/MiniPlayerRule.cs",
+    "Assets/Framework/Services/Runtime/Ui/Components/Mini/TsMini.cs"
+   ],
+   "words": "mini player held audio playing background keep",
+   "signatures": [
+    "new TsMini\\b",
+    "AudioVisible\\s*=(?!=)"
+   ],
+   "allowed": [
+    {
+     "glob": "Assets/Framework/Media/*",
+     "reason": "Média owns the pages of a record"
+    },
+    {
+     "glob": "Assets/Framework/Services/Runtime/*",
+     "reason": "the kit's own parts"
+    },
+    {
+     "glob": "Assets/Framework/AppShell/*",
+     "reason": "the composition root may build the shell"
+    },
+    {
+     "glob": "Assets/Framework/Card/Runtime/Sheet/Screen/CardOwners.cs",
+     "reason": "builds the app's one Mini shell from the kit part itself, no second Mini"
+    }
+   ]
+  },
+  {
+   "function": "page skeleton",
+   "owner": [
+    "Assets/Framework/Services/Runtime/Ui/Components/Page/TsScrollPage.cs",
+    "Assets/Framework/Services/Runtime/Ui/Components/Page/TsItemPage.cs",
+    "Assets/Framework/Services/Runtime/Ui/Components/Page/TsScreen.cs",
+    "Assets/Framework/Services/Runtime/Ui/Screens/PathPage.cs"
+   ],
+   "words": "page skeleton full view screen scroll path back",
+   "signatures": [
+    "new PageView\\(",
+    "new PathPage\\("
+   ],
+   "allowed": [
+    {
+     "glob": "Assets/Framework/Services/Runtime/Ui/*",
+     "reason": "the kit's L5 skeletons"
+    },
+    {
+     "glob": "Assets/Framework/Card/Runtime/Sheet/Screen/CardPath.cs",
+     "reason": "the card sheet's own page on the path, composed on PathPage (merge_audit 1b)"
+    }
+   ]
+  },
+  {
+   "function": "world draw order",
+   "owner": [
+    "Assets/Framework/Wall/Runtime/Rules/World/WorldStackRule.cs"
+   ],
+   "words": "world wall draw order stacking sorting on top",
+   "signatures": [
+    "sortingOrder\\s*=(?!=)"
+   ],
+   "allowed": [
+    {
+     "glob": "Assets/Framework/Wall/*",
+     "reason": "the world container's own code"
+    },
+    {
+     "glob": "Assets/Framework/Services/Runtime/Ui/Screens/ScreenStack.cs",
+     "reason": "orders the screen documents, not anything in the world"
+    }
+   ]
+  },
+  {
+   "function": "nav bar / top bar",
+   "owner": [
+    "Assets/Framework/Services/Runtime/Ui/Components/Nav/TsNavBar.cs",
+    "Assets/Framework/Services/Runtime/Ui/Components/Page/TsTopBar.cs"
+   ],
+   "words": "nav navigation bar top bar tabs bottom",
+   "signatures": [
+    "class \\w*(Bar|Tabs)NavView"
+   ],
+   "allowed": [
+    {
+     "glob": "Assets/Framework/Services/Runtime/*",
+     "reason": "the kit's own parts"
+    }
+   ]
+  }
+ ]
+}
